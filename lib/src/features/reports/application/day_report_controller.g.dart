@@ -60,7 +60,7 @@ final class DayReportControllerProvider
 }
 
 String _$dayReportControllerHash() =>
-    r'1232b626c4bf09cdd0c4570e4ce18a1c30584ed8';
+    r'21ffb44562d0f504b635bd52eb2681212f1a5f81';
 
 /// One day of report. A day with unsaved changes stays in memory (switching
 /// day or tab doesn't lose it) until it is saved. Without network, the day

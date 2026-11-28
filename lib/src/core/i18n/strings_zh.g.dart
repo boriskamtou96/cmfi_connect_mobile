@@ -354,6 +354,7 @@ class _Translations$reminder$zh extends Translations$reminder$fr {
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
+	@override late final _Translations$reminder$comeback$zh comeback = _Translations$reminder$comeback$zh._(_root);
 	@override String get title => '你的今日汇报';
 	@override String get body => '在今天结束前，花一分钟记下你的读经、祷告……';
 	@override String get channel => '汇报提醒';
@@ -2684,6 +2685,24 @@ class _Translations$reports$timer$zh extends Translations$reports$timer$fr {
 	@override String get pickEmpty => '你的报告中没有按时间计算的项目。';
 	@override String todayMinutes({required Object time}) => '今天 ${time}';
 	@override String get notYet => '今天还没有';
+}
+
+// Path: reminder.comeback
+class _Translations$reminder$comeback$zh extends Translations$reminder$comeback$fr {
+	_Translations$reminder$comeback$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get channel => '温和提醒';
+	@override String get day3Title => '主在等你';
+	@override String get day3Body => '写一句今天的事吧？哪怕只填一项也好。';
+	@override String get day7Title => '已经一周了';
+	@override String get day7Body => '随时都可以从你现在的地方重新开始。';
+	@override String get day21Title => '你的位置一直都在';
+	@override String get day21Body => '你的报告在等你，不需要补上什么。';
+	@override String get setting => '我停了几天时提醒我';
+	@override String get settingText => '最多 3 句短短的话，之后不再打扰';
 }
 
 // Path: export.doc
@@ -5227,6 +5246,15 @@ extension on TranslationsZh {
 			'reports.timer.pickEmpty' => '你的报告中没有按时间计算的项目。',
 			'reports.timer.todayMinutes' => ({required Object time}) => '今天 ${time}',
 			'reports.timer.notYet' => '今天还没有',
+			'reminder.comeback.channel' => '温和提醒',
+			'reminder.comeback.day3Title' => '主在等你',
+			'reminder.comeback.day3Body' => '写一句今天的事吧？哪怕只填一项也好。',
+			'reminder.comeback.day7Title' => '已经一周了',
+			'reminder.comeback.day7Body' => '随时都可以从你现在的地方重新开始。',
+			'reminder.comeback.day21Title' => '你的位置一直都在',
+			'reminder.comeback.day21Body' => '你的报告在等你，不需要补上什么。',
+			'reminder.comeback.setting' => '我停了几天时提醒我',
+			'reminder.comeback.settingText' => '最多 3 句短短的话，之后不再打扰',
 			'reminder.title' => '你的今日汇报',
 			'reminder.body' => '在今天结束前，花一分钟记下你的读经、祷告……',
 			'reminder.channel' => '汇报提醒',
@@ -5360,6 +5388,8 @@ extension on TranslationsZh {
 			'more.logoutPendingTitle' => '还有未发送的汇报',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '有 ${n} 天的汇报是在没有网络时保存的，尚未发送。如果现在退出登录，这些汇报将会丢失。', ), 
 			'more.logoutAnyway' => '仍然退出',
+			_ => null,
+		} ?? switch (path) {
 			'more.admin' => '管理',
 			'more.staff' => '团队与角色',
 			'more.manageEvents' => '管理活动',
@@ -5369,8 +5399,6 @@ extension on TranslationsZh {
 			'more.copyright' => ({required Object year}) => '© ${year} Christian Missionary Fellowship International. 保留所有权利。',
 			'authorities.title' => '我的属灵带领者',
 			'authorities.intro' => '在与神同行的路上陪伴你的人：你的门训者和其他带领者。',
-			_ => null,
-		} ?? switch (path) {
 			'authorities.discipleMaker' => '门训者',
 			'authorities.discipleMakerOf' => ({required Object name}) => '门训者：${name}',
 			'authorities.noDiscipleMaker' => '还没有门训者',
@@ -5874,6 +5902,8 @@ extension on TranslationsZh {
 			'ministry.previous' => '上一个国家',
 			'ministry.next' => '下一个国家',
 			'ministry.number' => ({required Object n}) => '第 ${n} 个国家',
+			_ => null,
+		} ?? switch (path) {
 			'ministry.since' => ({required Object year}) => '自 ${year} 年起',
 			'ministry.pray' => '祷告',
 			'ministry.prayTitle' => ({required Object country}) => '为${country}祷告',
@@ -5883,8 +5913,6 @@ extension on TranslationsZh {
 			'ministry.purpose' => '我们的目标',
 			'ministry.nations' => '国家',
 			'ministry.search' => '搜索国家',
-			_ => null,
-		} ?? switch (path) {
 			'ministry.none' => '没有匹配的国家',
 			'ministry.homeText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '遍及 ${n} 个国家', ), 
 			'ministry.nationsSubtitle' => '地球与逐国之旅',
@@ -6388,6 +6416,8 @@ extension on TranslationsZh {
 			'disciples.upToDate' => '你的门徒最近都填写了报告。',
 			'disciples.daysShort' => ({required Object n}) => '${n}天',
 			'disciples.never' => '还没有报告',
+			_ => null,
+		} ?? switch (path) {
 			'disciples.since' => ({required Object days}) => '已有 ${days} 没有报告',
 			'disciples.remind' => '提醒',
 			'disciples.reminded' => '已提醒',
@@ -6397,8 +6427,6 @@ extension on TranslationsZh {
 			'disciples.showAll' => ({required Object n}) => '查看其余 ${n} 位',
 			'disciples.showLess' => '收起',
 			'disciples.overdueHidden' => ({required Object n}) => '${n} 人未分享报告：无从得知。',
-			_ => null,
-		} ?? switch (path) {
 			'weekStory.title' => '你与神同在的一周',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from}至${to}',
 			'weekStory.intro' => '回顾这一周你与主同在的点滴。',
@@ -6902,6 +6930,8 @@ extension on TranslationsZh {
 			'journey.go' => '继续',
 			'journey.groups.faithfulness' => '忠心',
 			'journey.groups.prayer' => '祷告',
+			_ => null,
+		} ?? switch (path) {
 			'journey.groups.word' => '话语',
 			'journey.groups.souls' => '灵魂',
 			'journey.groups.together' => '同行',
@@ -6911,8 +6941,6 @@ extension on TranslationsZh {
 			'journey.steps.streak7.text' => '连续 7 天提交报告。',
 			'journey.steps.streak30.title' => '与神同行一个月',
 			'journey.steps.streak30.text' => '连续 30 天提交报告。',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.streak100.title' => '一百天',
 			'journey.steps.streak100.text' => '连续 100 天提交报告。',
 			'journey.steps.streak365.title' => '整整一年',

@@ -46,6 +46,7 @@ import '../../prayer/presentation/prayer_screen.dart';
 import '../../prayer/presentation/widgets/topic_row.dart';
 import '../../premium/application/premium_end.dart';
 import '../../profile/application/social_photo_import.dart';
+import '../../reports/application/comeback_nudges.dart';
 import '../../reports/application/in_app_sendings.dart';
 import '../../reports/application/pending_reports.dart';
 import '../../reports/application/report_reminder.dart';
@@ -54,6 +55,7 @@ import '../../reports/application/report_timer.dart';
 import '../../reports/application/reports_providers.dart';
 import '../../reports/application/today_widget.dart';
 import '../../reports/domain/report_sending.dart';
+import '../../reports/infrastructure/reports_api.dart';
 import '../../seek_first/application/seek_first.dart';
 import '../../souls/application/souls.dart';
 import '../../teachings/application/now_playing.dart';
@@ -234,7 +236,8 @@ class SignedInTasks extends HookConsumerWidget {
         final sendDay = sendingDayOf(payload);
         final week = weekStoryOf(payload);
         final year = yearStoryOf(payload);
-        if (payload == ReportReminder.payload) {
+        if (payload == ReportReminder.payload ||
+            payload == ComebackNudges.payload) {
           openToday();
         } else if (payload == BiblePlan.payload && context.mounted) {
           context.router.push(const BiblePlanRoute());
@@ -473,9 +476,35 @@ class SignedInTasks extends HookConsumerWidget {
         }
       }
 
+      // the gentle words after a few days without a report: from the last
+      // day the server knows, or the day kept on the phone without network
+      // (asked to the API itself: the history provider retries offline and
+      // would never answer)
+      Future<void> planComeback() async {
+        DateTime? last;
+        try {
+          final now = today();
+          final days = await ref
+              .read(reportsApiProvider)
+              .history(
+                from: DateTime(now.year, now.month, now.day - 34),
+                to: now,
+              );
+          // only the days with a report, newest first (no `submitted` in
+          // the history of the server)
+          last = days.firstOrNull?.date;
+        } on Object {
+          // no network: the day kept decides
+        }
+        await ref
+            .read(comebackNudgesProvider.notifier)
+            .reschedule(lastReport: last);
+      }
+
       void plan() {
         plannedOn.value = today();
         unawaited(reminder.reschedule());
+        unawaited(planComeback());
         unawaited(ref.read(retreatRemindersProvider.notifier).reschedule());
         unawaited(ref.read(reportSendingProvider.notifier).reschedule());
         unawaited(ref.read(biblePlanProvider.notifier).reschedule());

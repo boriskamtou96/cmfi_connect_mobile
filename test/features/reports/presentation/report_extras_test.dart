@@ -278,8 +278,7 @@ void main() {
       expect(find.text('21:30'), findsOneWidget);
       await tester.tap(find.text('Rappel du soir'));
       await tester.pumpAndSettle();
-      // the switch of the sheet, above the ones of Réglages
-      await tester.tap(find.byType(Switch).last);
+      await tester.tap(find.text('Me rappeler de remplir ma journée'));
       await tester.pumpAndSettle();
 
       expect(app.notifications.planned, isEmpty);

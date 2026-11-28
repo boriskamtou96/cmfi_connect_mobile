@@ -471,6 +471,17 @@
     }
   },
   "reminder": {
+    "comeback": {
+      "channel": "Sanfte Erinnerungen",
+      "day3Title": "Der Herr wartet auf dich",
+      "day3Body": "Ein Wort zu deinem Tag? Schon ein einziger Eintrag genügt.",
+      "day7Title": "Es ist eine Woche her",
+      "day7Body": "Mach weiter, wann du willst, dort, wo du gerade stehst.",
+      "day21Title": "Dein Platz ist immer noch da",
+      "day21Body": "Dein Bericht wartet auf dich, du musst nichts nachholen.",
+      "setting": "Erinnere mich, wenn ich ein paar Tage aufhöre",
+      "settingText": "Höchstens 3 kurze Nachrichten, dann nichts mehr"
+    },
     "title": "Dein Tagesbericht",
     "body": "Nimm dir eine Minute, um deine Bibellese, dein Gebet … festzuhalten, bevor der Tag endet.",
     "channel": "Erinnerung an den Tagesbericht",

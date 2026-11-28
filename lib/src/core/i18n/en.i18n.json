@@ -471,6 +471,17 @@
     }
   },
   "reminder": {
+    "comeback": {
+      "channel": "Gentle reminders",
+      "day3Title": "The Lord is waiting for you",
+      "day3Body": "A word about your day? Even one item is enough.",
+      "day7Title": "It's been a week",
+      "day7Body": "Pick up whenever you want, wherever you are.",
+      "day21Title": "Your place is still here",
+      "day21Body": "Your report is waiting, with nothing to catch up on.",
+      "setting": "Remind me if I stop for a few days",
+      "settingText": "3 short messages at most, then nothing more"
+    },
     "title": "Your daily report",
     "body": "Take a minute to note your reading, your prayer… before the day ends.",
     "channel": "Report reminder",

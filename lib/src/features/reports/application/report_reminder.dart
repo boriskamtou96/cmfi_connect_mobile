@@ -8,6 +8,7 @@ import '../../../core/storage/preferences.dart';
 import '../../../core/utils/date_extensions.dart';
 import '../infrastructure/reports_api.dart';
 import '../infrastructure/reports_local_store.dart';
+import 'comeback_nudges.dart';
 
 part 'report_reminder.freezed.dart';
 part 'report_reminder.g.dart';
@@ -83,6 +84,7 @@ class ReportReminder extends _$ReportReminder {
     }
     state = state.copyWith(enabled: true, time: time ?? state.time);
     await reschedule();
+    await _comebackAgain();
     return true;
   }
 
@@ -92,6 +94,7 @@ class ReportReminder extends _$ReportReminder {
     await ref
         .read(localNotificationsProvider)
         .cancel(NotificationGroup.reportReminder);
+    await _comebackAgain();
   }
 
   Future<void> setTime(TimeOfDay time) async {
@@ -100,7 +103,13 @@ class ReportReminder extends _$ReportReminder {
         .setInt(_timeKey, time.hour * 60 + time.minute);
     state = state.copyWith(time: time);
     await reschedule();
+    await _comebackAgain();
   }
+
+  /// The gentle words follow the evening reminder: its time, and the
+  /// evenings it rings already.
+  Future<void> _comebackAgain() =>
+      ref.read(comebackNudgesProvider.notifier).reschedule();
 
   Future<void> markOffered() async {
     if (state.offered) {

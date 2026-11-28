@@ -374,6 +374,7 @@ class _Translations$reminder$ar extends Translations$reminder$fr {
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
+	@override late final _Translations$reminder$comeback$ar comeback = _Translations$reminder$comeback$ar._(_root);
 	@override String get title => 'تقريرك لهذا اليوم';
 	@override String get body => 'خصّص دقيقة لتسجّل قراءتك وصلاتك… قبل نهاية اليوم.';
 	@override String get channel => 'تذكير التقرير';
@@ -3118,6 +3119,24 @@ class _Translations$reports$timer$ar extends Translations$reports$timer$fr {
 	@override String get notYet => 'ليس بعد اليوم';
 }
 
+// Path: reminder.comeback
+class _Translations$reminder$comeback$ar extends Translations$reminder$comeback$fr {
+	_Translations$reminder$comeback$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get channel => 'تذكيرات لطيفة';
+	@override String get day3Title => 'الرب ينتظرك';
+	@override String get day3Body => 'كلمة عن يومك؟ يكفي عنصر واحد.';
+	@override String get day7Title => 'مرّ أسبوع';
+	@override String get day7Body => 'استأنف متى شئت، من حيث أنت.';
+	@override String get day21Title => 'مكانك لا يزال هنا';
+	@override String get day21Body => 'تقريرك ينتظرك، دون أي شيء لتعويضه.';
+	@override String get setting => 'ذكّرني إذا توقفت بضعة أيام';
+	@override String get settingText => '3 رسائل قصيرة على الأكثر، ثم لا شيء';
+}
+
 // Path: export.doc
 class _Translations$export$doc$ar extends Translations$export$doc$fr {
 	_Translations$export$doc$ar._(TranslationsAr root) : this._root = root, super.internal(root);
@@ -5821,6 +5840,15 @@ extension on TranslationsAr {
 			'reports.timer.pickEmpty' => 'لا يُحسب أي عنصر من تقريرك بالوقت.',
 			'reports.timer.todayMinutes' => ({required Object time}) => '${time} اليوم',
 			'reports.timer.notYet' => 'ليس بعد اليوم',
+			'reminder.comeback.channel' => 'تذكيرات لطيفة',
+			'reminder.comeback.day3Title' => 'الرب ينتظرك',
+			'reminder.comeback.day3Body' => 'كلمة عن يومك؟ يكفي عنصر واحد.',
+			'reminder.comeback.day7Title' => 'مرّ أسبوع',
+			'reminder.comeback.day7Body' => 'استأنف متى شئت، من حيث أنت.',
+			'reminder.comeback.day21Title' => 'مكانك لا يزال هنا',
+			'reminder.comeback.day21Body' => 'تقريرك ينتظرك، دون أي شيء لتعويضه.',
+			'reminder.comeback.setting' => 'ذكّرني إذا توقفت بضعة أيام',
+			'reminder.comeback.settingText' => '3 رسائل قصيرة على الأكثر، ثم لا شيء',
 			'reminder.title' => 'تقريرك لهذا اليوم',
 			'reminder.body' => 'خصّص دقيقة لتسجّل قراءتك وصلاتك… قبل نهاية اليوم.',
 			'reminder.channel' => 'تذكير التقرير',
@@ -5954,6 +5982,8 @@ extension on TranslationsAr {
 			'more.logoutPendingTitle' => 'أيام لم تُرسَل بعد',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} يوم محفوظ دون شبكة لم يُرسَل بعد. إذا سجّلت الخروج الآن، فسيضيع.', one: 'يوم واحد محفوظ دون شبكة لم يُرسَل بعد. إذا سجّلت الخروج الآن، فسيضيع.', two: 'يومان محفوظان دون شبكة لم يُرسَلا بعد. إذا سجّلت الخروج الآن، فسيضيعان.', few: '${n} أيام محفوظة دون شبكة لم تُرسَل بعد. إذا سجّلت الخروج الآن، فستضيع.', many: '${n} يومًا محفوظًا دون شبكة لم تُرسَل بعد. إذا سجّلت الخروج الآن، فستضيع.', other: '${n} يوم محفوظ دون شبكة لم تُرسَل بعد. إذا سجّلت الخروج الآن، فستضيع.', ), 
 			'more.logoutAnyway' => 'تسجيل الخروج',
+			_ => null,
+		} ?? switch (path) {
 			'more.admin' => 'الإدارة',
 			'more.staff' => 'الفريق والأدوار',
 			'more.manageEvents' => 'إدارة الفعاليات',
@@ -5963,8 +5993,6 @@ extension on TranslationsAr {
 			'more.copyright' => ({required Object year}) => '© ${year} Christian Missionary Fellowship International. جميع الحقوق محفوظة.',
 			'authorities.title' => 'مرشديّ الروحيون',
 			'authorities.intro' => 'الأشخاص الذين يرافقونك في مسيرتك مع الله: صانع التلاميذ الخاص بك وسائر مرشديك.',
-			_ => null,
-		} ?? switch (path) {
 			'authorities.discipleMaker' => 'صانع التلاميذ',
 			'authorities.discipleMakerOf' => ({required Object name}) => 'صانع التلاميذ: ${name}',
 			'authorities.noDiscipleMaker' => 'لا يوجد صانع تلاميذ بعد',
@@ -6468,6 +6496,8 @@ extension on TranslationsAr {
 			'ministry.previous' => 'الأمة السابقة',
 			'ministry.next' => 'الأمة التالية',
 			'ministry.number' => ({required Object n}) => 'الأمة رقم ${n}',
+			_ => null,
+		} ?? switch (path) {
 			'ministry.since' => ({required Object year}) => 'منذ ${year}',
 			'ministry.pray' => 'صلِّ',
 			'ministry.prayTitle' => ({required Object country}) => 'صلِّ من أجل ${country}',
@@ -6477,8 +6507,6 @@ extension on TranslationsAr {
 			'ministry.purpose' => 'هدفنا',
 			'ministry.nations' => 'الأمم',
 			'ministry.search' => 'ابحث عن أمة',
-			_ => null,
-		} ?? switch (path) {
 			'ministry.none' => 'لا توجد أمة مطابقة',
 			'ministry.homeText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا توجد أمم بعد', one: 'حاضرة في أمة واحدة', two: 'حاضرة في أمّتين', few: 'حاضرة في ${n} أمم', many: 'حاضرة في ${n} أمة', other: 'حاضرة في ${n} أمة', ), 
 			'ministry.nationsSubtitle' => 'الكرة الأرضية والرحلة من أمة إلى أمة',
@@ -6982,6 +7010,8 @@ extension on TranslationsAr {
 			'disciples.upToDate' => 'ملأ كل تلاميذك تقاريرهم مؤخرًا.',
 			'disciples.daysShort' => ({required Object n}) => '${n} ي',
 			'disciples.never' => 'لا يوجد تقرير بعد',
+			_ => null,
+		} ?? switch (path) {
 			'disciples.since' => ({required Object days}) => 'لا شيء منذ ${days}',
 			'disciples.remind' => 'ذكّر',
 			'disciples.reminded' => 'تم التذكير',
@@ -6991,8 +7021,6 @@ extension on TranslationsAr {
 			'disciples.showAll' => ({required Object n}) => 'عرض الـ ${n} الآخرين',
 			'disciples.showLess' => 'عرض أقل',
 			'disciples.overdueHidden' => ({required Object n}) => '${n} لا يشاركون تقاريرهم: لا يُعرف عنهم شيء.',
-			_ => null,
-		} ?? switch (path) {
 			'weekStory.title' => 'أسبوعك مع الله',
 			'weekStory.range' => ({required Object from, required Object to}) => 'من ${from} إلى ${to}',
 			'weekStory.intro' => 'استعد ما عشته مع الرب هذا الأسبوع.',
@@ -7496,6 +7524,8 @@ extension on TranslationsAr {
 			'journey.go' => 'متابعة',
 			'journey.groups.faithfulness' => 'الأمانة',
 			'journey.groups.prayer' => 'الصلاة',
+			_ => null,
+		} ?? switch (path) {
 			'journey.groups.word' => 'الكلمة',
 			'journey.groups.souls' => 'النفوس',
 			'journey.groups.together' => 'معًا',
@@ -7505,8 +7535,6 @@ extension on TranslationsAr {
 			'journey.steps.streak7.text' => '7 أيام متتالية مع تقرير.',
 			'journey.steps.streak30.title' => 'شهر مع الله',
 			'journey.steps.streak30.text' => '30 يومًا متتاليًا مع تقرير.',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.streak100.title' => 'مئة يوم',
 			'journey.steps.streak100.text' => '100 يوم متتالٍ مع تقرير.',
 			'journey.steps.streak365.title' => 'سنة كاملة',

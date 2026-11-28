@@ -263,6 +263,8 @@ Future<TestApp> pumpApp(
   // the items of the report and days already saved (store screenshots)
   List<ActivityType> activities = sampleActivities,
   Map<DateTime, DailyReport> reportDays = const {},
+  // no network for the reports from the start (the history, the days)
+  bool reportsOffline = false,
   // a boundary around the whole app, to take a picture of the screen
   GlobalKey? screenKey,
   // the tours of the spaces (off: they would cover what the tests tap)
@@ -305,6 +307,7 @@ Future<TestApp> pumpApp(
   // the day form lists the active items, like the API
   final reportsApi = FakeReportsApi(activities: activitiesApi.activities);
   reportsApi.days.addAll(reportDays);
+  reportsApi.offline = reportsOffline;
   final events = eventsApi ?? FakeEventsApi();
   final calendar = FakeCalendarService();
   final links = FakeLinkLauncher();

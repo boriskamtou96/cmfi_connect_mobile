@@ -634,6 +634,7 @@ class Translations$reminder$fr {
 	final Translations _root; // ignore: unused_field
 
 	// Translations
+	late final Translations$reminder$comeback$fr comeback = Translations$reminder$comeback$fr.internal(_root);
 
 	/// fr: 'Ton compte rendu du jour'
 	String get title => 'Ton compte rendu du jour';
@@ -5899,6 +5900,42 @@ class Translations$reports$timer$fr {
 	String get notYet => 'Pas encore aujourd\'hui';
 }
 
+// Path: reminder.comeback
+class Translations$reminder$comeback$fr {
+	Translations$reminder$comeback$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Relances'
+	String get channel => 'Relances';
+
+	/// fr: 'Le Seigneur t'attend'
+	String get day3Title => 'Le Seigneur t\'attend';
+
+	/// fr: 'Un mot de ta journée ? Même un seul élément suffit.'
+	String get day3Body => 'Un mot de ta journée ? Même un seul élément suffit.';
+
+	/// fr: 'Ça fait une semaine'
+	String get day7Title => 'Ça fait une semaine';
+
+	/// fr: 'Reprends quand tu veux, là où tu en es.'
+	String get day7Body => 'Reprends quand tu veux, là où tu en es.';
+
+	/// fr: 'Ta place est toujours là'
+	String get day21Title => 'Ta place est toujours là';
+
+	/// fr: 'Ton compte rendu t'attend, sans rien à rattraper.'
+	String get day21Body => 'Ton compte rendu t\'attend, sans rien à rattraper.';
+
+	/// fr: 'Me relancer si je m'arrête quelques jours'
+	String get setting => 'Me relancer si je m\'arrête quelques jours';
+
+	/// fr: '3 petits mots au plus, puis plus rien'
+	String get settingText => '3 petits mots au plus, puis plus rien';
+}
+
 // Path: export.doc
 class Translations$export$doc$fr {
 	Translations$export$doc$fr.internal(this._root);
@@ -10078,6 +10115,15 @@ extension on Translations {
 			'reports.timer.pickEmpty' => 'Aucun élément de ton compte rendu ne se compte en temps.',
 			'reports.timer.todayMinutes' => ({required Object time}) => '${time} aujourd\'hui',
 			'reports.timer.notYet' => 'Pas encore aujourd\'hui',
+			'reminder.comeback.channel' => 'Relances',
+			'reminder.comeback.day3Title' => 'Le Seigneur t\'attend',
+			'reminder.comeback.day3Body' => 'Un mot de ta journée ? Même un seul élément suffit.',
+			'reminder.comeback.day7Title' => 'Ça fait une semaine',
+			'reminder.comeback.day7Body' => 'Reprends quand tu veux, là où tu en es.',
+			'reminder.comeback.day21Title' => 'Ta place est toujours là',
+			'reminder.comeback.day21Body' => 'Ton compte rendu t\'attend, sans rien à rattraper.',
+			'reminder.comeback.setting' => 'Me relancer si je m\'arrête quelques jours',
+			'reminder.comeback.settingText' => '3 petits mots au plus, puis plus rien',
 			'reminder.title' => 'Ton compte rendu du jour',
 			'reminder.body' => 'Prends une minute pour noter ta lecture, ta prière… avant la fin de la journée.',
 			'reminder.channel' => 'Rappel du compte rendu',
@@ -10211,6 +10257,8 @@ extension on Translations {
 			'more.logoutPendingTitle' => 'Journées pas encore envoyées',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} journée enregistrée sans réseau n\'a pas encore été envoyée. Si tu te déconnectes maintenant, elle sera perdue.', other: '${n} journées enregistrées sans réseau n\'ont pas encore été envoyées. Si tu te déconnectes maintenant, elles seront perdues.', ), 
 			'more.logoutAnyway' => 'Me déconnecter',
+			_ => null,
+		} ?? switch (path) {
 			'more.admin' => 'Administration',
 			'more.staff' => 'Équipe et rôles',
 			'more.manageEvents' => 'Gérer les évènements',
@@ -10220,8 +10268,6 @@ extension on Translations {
 			'more.copyright' => ({required Object year}) => '© ${year} Communauté Missionnaire Chrétienne Internationale. Tous droits réservés.',
 			'authorities.title' => 'Mes autorités spirituelles',
 			'authorities.intro' => 'Les personnes qui t\'accompagnent dans ta marche avec Dieu : ton faiseur de disciples et tes autres responsables.',
-			_ => null,
-		} ?? switch (path) {
 			'authorities.discipleMaker' => 'Faiseur de disciples',
 			'authorities.discipleMakerOf' => ({required Object name}) => 'Faiseur de disciples : ${name}',
 			'authorities.noDiscipleMaker' => 'Pas encore de faiseur de disciples',
@@ -10725,6 +10771,8 @@ extension on Translations {
 			'ministry.previous' => 'Nation précédente',
 			'ministry.next' => 'Nation suivante',
 			'ministry.number' => ({required Object n}) => 'Nation n° ${n}',
+			_ => null,
+		} ?? switch (path) {
 			'ministry.since' => ({required Object year}) => 'Depuis ${year}',
 			'ministry.pray' => 'Prier',
 			'ministry.prayTitle' => ({required Object country}) => 'Prier pour ${country}',
@@ -10734,8 +10782,6 @@ extension on Translations {
 			'ministry.purpose' => 'Notre but',
 			'ministry.nations' => 'Les nations',
 			'ministry.search' => 'Rechercher une nation',
-			_ => null,
-		} ?? switch (path) {
 			'ministry.none' => 'Aucune nation ne correspond',
 			'ministry.homeText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Présente dans ${n} nation', other: 'Présente dans ${n} nations', ), 
 			'ministry.nationsSubtitle' => 'Le globe et le voyage de nation en nation',
@@ -11239,6 +11285,8 @@ extension on Translations {
 			'disciples.upToDate' => 'Tous tes disciples ont rempli leur compte rendu récemment.',
 			'disciples.daysShort' => ({required Object n}) => '${n} j',
 			'disciples.never' => 'Aucun compte rendu',
+			_ => null,
+		} ?? switch (path) {
 			'disciples.since' => ({required Object days}) => 'Rien depuis ${days}',
 			'disciples.remind' => 'Rappeler',
 			'disciples.reminded' => 'Rappelé',
@@ -11248,8 +11296,6 @@ extension on Translations {
 			'disciples.showAll' => ({required Object n}) => 'Voir les ${n} autres',
 			'disciples.showLess' => 'Voir moins',
 			'disciples.overdueHidden' => ({required Object n}) => '${n} ne partage pas ses comptes rendus : on ne peut pas savoir.',
-			_ => null,
-		} ?? switch (path) {
 			'weekStory.title' => 'Ta semaine avec Dieu',
 			'weekStory.range' => ({required Object from, required Object to}) => 'Du ${from} au ${to}',
 			'weekStory.intro' => 'Revois ce que tu as vécu avec le Seigneur cette semaine.',
@@ -11753,6 +11799,8 @@ extension on Translations {
 			'journey.go' => 'Continuer',
 			'journey.groups.faithfulness' => 'Fidélité',
 			'journey.groups.prayer' => 'Prière',
+			_ => null,
+		} ?? switch (path) {
 			'journey.groups.word' => 'Parole',
 			'journey.groups.souls' => 'Âmes',
 			'journey.groups.together' => 'Ensemble',
@@ -11762,8 +11810,6 @@ extension on Translations {
 			'journey.steps.streak7.text' => '7 jours de suite avec un compte rendu.',
 			'journey.steps.streak30.title' => 'Un mois avec Dieu',
 			'journey.steps.streak30.text' => '30 jours de suite avec un compte rendu.',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.streak100.title' => 'Cent jours',
 			'journey.steps.streak100.text' => '100 jours de suite avec un compte rendu.',
 			'journey.steps.streak365.title' => 'Une année entière',

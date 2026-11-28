@@ -7,6 +7,7 @@ import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/adaptive_pickers.dart';
 import '../../../../core/widgets/app_toast.dart';
+import '../../application/comeback_nudges.dart';
 import '../../application/report_reminder.dart';
 
 /// After the first saved day: offers the evening reminder, once (closing the
@@ -193,6 +194,20 @@ class _ReminderSettingsSheet extends ConsumerWidget {
                       }
                     : null,
               ),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            // independent of the evening reminder: 3, 7 and 21 days after
+            // the last report, then nothing
+            SwitchListTile.adaptive(
+              contentPadding: EdgeInsets.zero,
+              value: ref.watch(comebackNudgesProvider),
+              onChanged: (on) =>
+                  ref.read(comebackNudgesProvider.notifier).setEnabled(on),
+              title: Text(
+                t.reminder.comeback.setting,
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+              subtitle: Text(t.reminder.comeback.settingText),
             ),
           ],
         ),

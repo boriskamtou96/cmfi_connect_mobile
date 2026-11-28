@@ -276,7 +276,10 @@ enum NotificationGroup {
   yearStory(firstId: 10000, channelId: 'year_story'),
 
   /// Premium ends in 7 days, then tomorrow (bought on the site, offered).
-  premiumEnd(firstId: 11000, channelId: 'premium_end');
+  premiumEnd(firstId: 11000, channelId: 'premium_end'),
+
+  /// A few gentle words after 3, 7 and 21 days without a report.
+  comeback(firstId: 12000, channelId: 'comeback');
 
   const NotificationGroup({required this.firstId, required this.channelId});
 

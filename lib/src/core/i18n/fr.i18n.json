@@ -471,6 +471,17 @@
     }
   },
   "reminder": {
+    "comeback": {
+      "channel": "Relances",
+      "day3Title": "Le Seigneur t'attend",
+      "day3Body": "Un mot de ta journée ? Même un seul élément suffit.",
+      "day7Title": "Ça fait une semaine",
+      "day7Body": "Reprends quand tu veux, là où tu en es.",
+      "day21Title": "Ta place est toujours là",
+      "day21Body": "Ton compte rendu t'attend, sans rien à rattraper.",
+      "setting": "Me relancer si je m'arrête quelques jours",
+      "settingText": "3 petits mots au plus, puis plus rien"
+    },
     "title": "Ton compte rendu du jour",
     "body": "Prends une minute pour noter ta lecture, ta prière… avant la fin de la journée.",
     "channel": "Rappel du compte rendu",

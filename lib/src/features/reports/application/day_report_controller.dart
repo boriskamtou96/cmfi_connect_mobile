@@ -10,6 +10,7 @@ import '../domain/daily_report.dart';
 import '../domain/report_goal.dart';
 import '../infrastructure/reports_api.dart';
 import '../infrastructure/reports_local_store.dart';
+import 'comeback_nudges.dart';
 import 'pending_reports.dart';
 import 'reading_books.dart';
 import 'report_goals.dart';
@@ -217,6 +218,10 @@ class DayReportController extends _$DayReportController {
   void _saved() {
     _releaseDraft?.call();
     _releaseDraft = null;
+    // a day with a report: the gentle words count again from it
+    unawaited(
+      ref.read(comebackNudgesProvider.notifier).reschedule(lastReport: date),
+    );
     // a filled day doesn't need its evening reminder any more
     if (date.isSameDay(today())) {
       unawaited(

@@ -27,6 +27,7 @@ import 'src/features/prayer/application/importunities.dart';
 import 'src/features/prayer/application/prayer_people.dart';
 import 'src/features/prayer/application/retreats.dart';
 import 'src/features/prayer/infrastructure/prayer_local_store.dart';
+import 'src/features/reports/application/comeback_nudges.dart';
 import 'src/features/reports/application/pending_reports.dart';
 import 'src/features/reports/application/report_goals.dart';
 import 'src/features/reports/application/report_reminder.dart';
@@ -73,6 +74,7 @@ class App extends ConsumerWidget {
         // the paths kept show this account's progress: not another's
         unawaited(ref.read(gameStorageProvider).clear());
         unawaited(ref.read(reportReminderProvider.notifier).cancelAll());
+        unawaited(ref.read(comebackNudgesProvider.notifier).forget());
         unawaited(ref.read(reportSendingProvider.notifier).forget());
         unawaited(ref.read(reportGoalsProvider.notifier).clear());
         unawaited(ref.read(crashReportingProvider).identify(null));

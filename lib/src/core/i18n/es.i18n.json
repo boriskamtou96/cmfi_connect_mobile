@@ -471,6 +471,17 @@
     }
   },
   "reminder": {
+    "comeback": {
+      "channel": "Recordatorios suaves",
+      "day3Title": "El Señor te espera",
+      "day3Body": "¿Una palabra sobre tu día? Basta con un solo elemento.",
+      "day7Title": "Ya pasó una semana",
+      "day7Body": "Retoma cuando quieras, donde estés.",
+      "day21Title": "Tu lugar sigue ahí",
+      "day21Body": "Tu informe te espera, sin nada que recuperar.",
+      "setting": "Recordarme si paro unos días",
+      "settingText": "3 mensajes breves como máximo, y luego nada más"
+    },
     "title": "Tu informe del día",
     "body": "Tómate un minuto para anotar tu lectura, tu oración… antes de que termine el día.",
     "channel": "Recordatorio del informe",

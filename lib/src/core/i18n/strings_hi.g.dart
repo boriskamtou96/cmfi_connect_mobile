@@ -358,6 +358,7 @@ class _Translations$reminder$hi extends Translations$reminder$fr {
 	final TranslationsHi _root; // ignore: unused_field
 
 	// Translations
+	@override late final _Translations$reminder$comeback$hi comeback = _Translations$reminder$comeback$hi._(_root);
 	@override String get title => 'तुम्हारी आज की रिपोर्ट';
 	@override String get body => 'दिन ख़त्म होने से पहले एक मिनट निकालकर अपना बाइबल पठन, अपनी प्रार्थना… दर्ज करो।';
 	@override String get channel => 'रिपोर्ट रिमाइंडर';
@@ -2775,6 +2776,24 @@ class _Translations$reports$timer$hi extends Translations$reports$timer$fr {
 	@override String get pickEmpty => 'आपकी रिपोर्ट का कोई भी तत्व समय में नहीं गिना जाता।';
 	@override String todayMinutes({required Object time}) => 'आज ${time}';
 	@override String get notYet => 'आज अभी नहीं';
+}
+
+// Path: reminder.comeback
+class _Translations$reminder$comeback$hi extends Translations$reminder$comeback$fr {
+	_Translations$reminder$comeback$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get channel => 'हल्के अनुस्मारक';
+	@override String get day3Title => 'प्रभु तुम्हारा इंतज़ार कर रहे हैं';
+	@override String get day3Body => 'अपने दिन के बारे में एक शब्द? एक ही चीज़ भी काफ़ी है।';
+	@override String get day7Title => 'एक हफ़्ता हो गया';
+	@override String get day7Body => 'जब चाहो, जहाँ हो वहीं से फिर शुरू करो।';
+	@override String get day21Title => 'तुम्हारी जगह अब भी यहीं है';
+	@override String get day21Body => 'तुम्हारी रिपोर्ट इंतज़ार कर रही है, कुछ भी पूरा करने की ज़रूरत नहीं।';
+	@override String get setting => 'कुछ दिन रुकूँ तो मुझे याद दिलाना';
+	@override String get settingText => 'ज़्यादा से ज़्यादा 3 छोटे संदेश, फिर कुछ नहीं';
 }
 
 // Path: export.doc
@@ -5351,6 +5370,15 @@ extension on TranslationsHi {
 			'reports.timer.pickEmpty' => 'आपकी रिपोर्ट का कोई भी तत्व समय में नहीं गिना जाता।',
 			'reports.timer.todayMinutes' => ({required Object time}) => 'आज ${time}',
 			'reports.timer.notYet' => 'आज अभी नहीं',
+			'reminder.comeback.channel' => 'हल्के अनुस्मारक',
+			'reminder.comeback.day3Title' => 'प्रभु तुम्हारा इंतज़ार कर रहे हैं',
+			'reminder.comeback.day3Body' => 'अपने दिन के बारे में एक शब्द? एक ही चीज़ भी काफ़ी है।',
+			'reminder.comeback.day7Title' => 'एक हफ़्ता हो गया',
+			'reminder.comeback.day7Body' => 'जब चाहो, जहाँ हो वहीं से फिर शुरू करो।',
+			'reminder.comeback.day21Title' => 'तुम्हारी जगह अब भी यहीं है',
+			'reminder.comeback.day21Body' => 'तुम्हारी रिपोर्ट इंतज़ार कर रही है, कुछ भी पूरा करने की ज़रूरत नहीं।',
+			'reminder.comeback.setting' => 'कुछ दिन रुकूँ तो मुझे याद दिलाना',
+			'reminder.comeback.settingText' => 'ज़्यादा से ज़्यादा 3 छोटे संदेश, फिर कुछ नहीं',
 			'reminder.title' => 'तुम्हारी आज की रिपोर्ट',
 			'reminder.body' => 'दिन ख़त्म होने से पहले एक मिनट निकालकर अपना बाइबल पठन, अपनी प्रार्थना… दर्ज करो।',
 			'reminder.channel' => 'रिपोर्ट रिमाइंडर',
@@ -5484,6 +5512,8 @@ extension on TranslationsHi {
 			'more.logoutPendingTitle' => 'कुछ दिन अभी भेजे नहीं गए',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'बिना नेटवर्क के सेव किया गया ${n} दिन अभी तक भेजा नहीं गया है। अगर अभी लॉग आउट किया, तो वह खो जाएगा।', other: 'बिना नेटवर्क के सेव किए गए ${n} दिन अभी तक भेजे नहीं गए हैं। अगर अभी लॉग आउट किया, तो वे खो जाएँगे।', ), 
 			'more.logoutAnyway' => 'फिर भी लॉग आउट करो',
+			_ => null,
+		} ?? switch (path) {
 			'more.admin' => 'प्रबंधन',
 			'more.staff' => 'टीम और भूमिकाएँ',
 			'more.manageEvents' => 'कार्यक्रम प्रबंधित करें',
@@ -5493,8 +5523,6 @@ extension on TranslationsHi {
 			'more.copyright' => ({required Object year}) => '© ${year} Christian Missionary Fellowship International. सर्वाधिकार सुरक्षित।',
 			'authorities.title' => 'मेरे आत्मिक अगुवे',
 			'authorities.intro' => 'वे लोग जो परमेश्वर के साथ तुम्हारे सफ़र में तुम्हारा साथ देते हैं: तुम्हारा चेला बनाने वाला और तुम्हारे दूसरे अगुवे।',
-			_ => null,
-		} ?? switch (path) {
 			'authorities.discipleMaker' => 'चेला बनाने वाला',
 			'authorities.discipleMakerOf' => ({required Object name}) => 'चेला बनाने वाला: ${name}',
 			'authorities.noDiscipleMaker' => 'अभी तक कोई चेला बनाने वाला नहीं',
@@ -5998,6 +6026,8 @@ extension on TranslationsHi {
 			'ministry.previous' => 'पिछला राष्ट्र',
 			'ministry.next' => 'अगला राष्ट्र',
 			'ministry.number' => ({required Object n}) => 'राष्ट्र क्रमांक ${n}',
+			_ => null,
+		} ?? switch (path) {
 			'ministry.since' => ({required Object year}) => '${year} से',
 			'ministry.pray' => 'प्रार्थना',
 			'ministry.prayTitle' => ({required Object country}) => '${country} के लिए प्रार्थना',
@@ -6007,8 +6037,6 @@ extension on TranslationsHi {
 			'ministry.purpose' => 'हमारा उद्देश्य',
 			'ministry.nations' => 'राष्ट्र',
 			'ministry.search' => 'राष्ट्र खोजो',
-			_ => null,
-		} ?? switch (path) {
 			'ministry.none' => 'कोई राष्ट्र नहीं मिला',
 			'ministry.homeText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} राष्ट्र में मौजूद', other: '${n} राष्ट्रों में मौजूद', ), 
 			'ministry.nationsSubtitle' => 'ग्लोब और एक राष्ट्र से दूसरे राष्ट्र की यात्रा',
@@ -6512,6 +6540,8 @@ extension on TranslationsHi {
 			'disciples.upToDate' => 'तुम्हारे सभी शिष्यों ने हाल ही में रिपोर्ट भरी है।',
 			'disciples.daysShort' => ({required Object n}) => '${n} दिन',
 			'disciples.never' => 'अभी तक कोई रिपोर्ट नहीं',
+			_ => null,
+		} ?? switch (path) {
 			'disciples.since' => ({required Object days}) => '${days} से कुछ नहीं',
 			'disciples.remind' => 'याद दिलाओ',
 			'disciples.reminded' => 'याद दिलाया',
@@ -6521,8 +6551,6 @@ extension on TranslationsHi {
 			'disciples.showAll' => ({required Object n}) => 'बाकी ${n} देखो',
 			'disciples.showLess' => 'कम दिखाओ',
 			'disciples.overdueHidden' => ({required Object n}) => '${n} अपनी रिपोर्ट साझा नहीं करते: कुछ पता नहीं।',
-			_ => null,
-		} ?? switch (path) {
 			'weekStory.title' => 'परमेश्वर के साथ तुम्हारा हफ़्ता',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} से ${to} तक',
 			'weekStory.intro' => 'इस हफ़्ते प्रभु के साथ जो जिया, उसे फिर से देखो।',
@@ -7026,6 +7054,8 @@ extension on TranslationsHi {
 			'journey.go' => 'आगे बढ़ो',
 			'journey.groups.faithfulness' => 'विश्वासयोग्यता',
 			'journey.groups.prayer' => 'प्रार्थना',
+			_ => null,
+		} ?? switch (path) {
 			'journey.groups.word' => 'वचन',
 			'journey.groups.souls' => 'आत्माएँ',
 			'journey.groups.together' => 'साथ मिलकर',
@@ -7035,8 +7065,6 @@ extension on TranslationsHi {
 			'journey.steps.streak7.text' => 'लगातार 7 दिन रिपोर्ट।',
 			'journey.steps.streak30.title' => 'परमेश्वर के साथ एक महीना',
 			'journey.steps.streak30.text' => 'लगातार 30 दिन रिपोर्ट।',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.streak100.title' => 'सौ दिन',
 			'journey.steps.streak100.text' => 'लगातार 100 दिन रिपोर्ट।',
 			'journey.steps.streak365.title' => 'पूरा एक साल',

@@ -50,7 +50,7 @@ final class ReportReminderProvider
   }
 }
 
-String _$reportReminderHash() => r'ad8000c740f72d189e7ffd97a126935a4065e722';
+String _$reportReminderHash() => r'fada736e385b014d40fa4206f4914bd894242df9';
 
 /// The reminder's settings (kept on the phone) and its planning: the next
 /// [plannedDays] evenings are planned at once and planned again each time

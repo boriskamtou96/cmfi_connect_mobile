@@ -121,7 +121,9 @@ Future<List<WeeklyCapSuggestion>> weeklyCapOptions(Ref ref) async {
 
   var reports = 3;
   try {
-    final days = (await history).where((report) => report.submitted).length;
+    // the history only has days with a report (and no `submitted` from the
+    // server)
+    final days = (await history).length;
     reports = (days + 1).clamp(3, 5).toInt();
   } on Object {
     // no history yet: the gentle start

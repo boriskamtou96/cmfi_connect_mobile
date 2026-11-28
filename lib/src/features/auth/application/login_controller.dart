@@ -1,5 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../core/services/analytics.dart';
 import '../../../core/session/account.dart';
 import '../../../core/session/session.dart';
 import '../infrastructure/auth_api.dart';
@@ -20,6 +21,7 @@ class LoginController extends _$LoginController {
     required String password,
   }) async {
     state = const AsyncLoading();
+    final analytics = ref.read(analyticsProvider);
 
     Account? account;
     final result = await AsyncValue.guard(() async {
@@ -30,6 +32,7 @@ class LoginController extends _$LoginController {
           .read(sessionProvider.notifier)
           .signIn(response.accessToken, account: response.account);
       account = response.account;
+      analytics.log('login', {'method': 'phone'});
     });
 
     if (ref.mounted) {

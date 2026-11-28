@@ -6,6 +6,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../../../../core/i18n/strings.g.dart';
 import '../../../../core/network/app_exception.dart';
 import '../../../../core/network/app_exception_message.dart';
+import '../../../../core/services/analytics.dart';
 import '../../../../core/services/social_sign_in.dart';
 import '../../../../core/session/account.dart';
 import '../../../../core/session/session.dart';
@@ -49,6 +50,7 @@ class SocialButtons extends HookConsumerWidget {
     Future<void> start(SocialProvider provider) async {
       final toast = ref.read(toasterProvider).of(context);
       busy.value = provider;
+      final analytics = ref.read(analyticsProvider);
       try {
         final account = await social.signIn(provider);
         if (account == null) {
@@ -61,6 +63,7 @@ class SocialButtons extends HookConsumerWidget {
           await ref
               .read(sessionProvider.notifier)
               .signIn(response.accessToken, account: response.account);
+          analytics.log('login', {'method': provider.name});
           await onSignedIn(response.account);
         } on ApiException catch (error) {
           if (error.code != 'NO_ACCOUNT') {

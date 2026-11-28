@@ -2079,6 +2079,8 @@ class _Translations$settings$en extends Translations$settings$fr {
 	final TranslationsEn _root; // ignore: unused_field
 
 	// Translations
+	@override String get analytics => 'Help improve the app';
+	@override String get analyticsText => 'Usage statistics, without your name, your number or what you write';
 	@override String get title => 'Settings';
 	@override String get practice => 'My practice';
 	@override String get help => 'Help';
@@ -7134,6 +7136,8 @@ extension on TranslationsEn {
 			'me.nextStep' => ({required Object name}) => 'next: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} to contact again',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} person', other: '${n} people', ), 
+			'settings.analytics' => 'Help improve the app',
+			'settings.analyticsText' => 'Usage statistics, without your name, your number or what you write',
 			'settings.title' => 'Settings',
 			'settings.practice' => 'My practice',
 			'settings.help' => 'Help',

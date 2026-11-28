@@ -2869,6 +2869,8 @@
     }
   },
   "settings": {
+    "analytics": "Aider à améliorer l'app",
+    "analyticsText": "Des statistiques d'usage, sans ton nom, ton numéro ni ce que tu écris",
     "title": "Réglages",
     "practice": "Ma pratique",
     "help": "Aide",

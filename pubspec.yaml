@@ -91,6 +91,7 @@ dependencies:
   home_widget: ^0.10.0
   firebase_auth: ^6.7.0
   firebase_crashlytics: ^5.4.0
+  firebase_analytics: ^12.6.1
 
   # The store rating, asked once at the right moment (7 days in a row)
   in_app_review: ^2.0.12

@@ -6,6 +6,7 @@ import '../../../core/config/app_config.dart';
 import '../../../core/i18n/strings.g.dart';
 import '../../../core/network/app_exception.dart';
 import '../../../core/network/app_exception_message.dart';
+import '../../../core/services/analytics.dart';
 import '../../../core/services/app_update.dart';
 import '../../../core/services/app_version.dart';
 import '../../../core/services/biometrics.dart';
@@ -60,6 +61,7 @@ class SettingsScreen extends ConsumerWidget {
     final seekFirst = ref.watch(seekFirstProvider).value;
     final biometricKind = ref.watch(biometricKindProvider).value;
     final savedLogin = ref.watch(savedLoginProvider).value;
+    final measured = ref.watch(analyticsEnabledProvider);
     final links = ref.read(linkLauncherProvider);
 
     // a page of the site, in the app's language (French at the root)
@@ -157,6 +159,20 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ),
               ),
+            SwitchListTile.adaptive(
+              secondary: const MenuIcon(AppIcons.analytics),
+              value: measured,
+              onChanged: (on) =>
+                  ref.read(analyticsEnabledProvider.notifier).set(on),
+              title: Text(
+                s.analytics,
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+              subtitle: Text(
+                s.analyticsText,
+                style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
+              ),
+            ),
             MenuTile(
               icon: AppIcons.appearanceTile,
               title: t.more.appearance,

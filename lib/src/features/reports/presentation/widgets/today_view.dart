@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -5,7 +7,9 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../../../../core/i18n/strings.g.dart';
 import '../../../../core/network/app_exception.dart';
 import '../../../../core/network/app_exception_message.dart';
+import '../../../../core/services/analytics.dart';
 import '../../../../core/services/store_review.dart';
+import '../../../../core/storage/preferences.dart';
 import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -467,6 +471,43 @@ class _NoteCard extends HookWidget {
   }
 }
 
+/// The day saved by the member (« Enregistrer la journée », not the minutes
+/// a retreat or a chronometer add by themselves), for the measurement.
+/// [first]: the first report of the member on this phone, 1 or 0; a member
+/// who had reports before this version is not first. Noted when saved, not
+/// again when a day kept offline leaves.
+Future<void> _measureSaved(
+  WidgetRef ref,
+  DateTime day, {
+  required bool offline,
+}) async {
+  final analytics = ref.read(analyticsProvider);
+  final preferences = ref.read(sharedPreferencesProvider);
+  var first = !(preferences.getBool(_firstReportKey) ?? false);
+  if (first) {
+    // the reports of the last year, unknown without network
+    final now = today();
+    final days = await ref
+        .read(
+          reportHistoryProvider(
+            from: DateTime(now.year - 1, now.month, now.day + 1),
+            to: now,
+          ).future,
+        )
+        .then<List<DailyReport>?>((days) => days, onError: (Object _) => null);
+    first =
+        days == null ||
+        days.every((other) => other.date.dateOnly == day.dateOnly);
+    await preferences.setBool(_firstReportKey, true);
+  }
+  analytics.log('report_saved', {
+    'first': first ? 1 : 0,
+    'offline': offline ? 1 : 0,
+  });
+}
+
+const _firstReportKey = 'analytics_first_report';
+
 /// Bottom bar of the "Today" view: saves the whole day.
 class SaveDayBar extends HookConsumerWidget {
   const SaveDayBar({required this.day, super.key});
@@ -500,6 +541,9 @@ class SaveDayBar extends HookConsumerWidget {
         if (context.mounted) {
           savedFlash.forward(from: 0);
         }
+        unawaited(
+          _measureSaved(ref, day, offline: outcome == SaveOutcome.keptOffline),
+        );
         // no network: kept on the phone, a notice rather than a success
         if (outcome == SaveOutcome.sent) {
           toast.success(t.reports.saved);
@@ -516,6 +560,9 @@ class SaveDayBar extends HookConsumerWidget {
               onError: (Object _) => null,
             );
         if (milestone != null && context.mounted) {
+          ref.read(analyticsProvider).log('streak_milestone', {
+            'days': milestone,
+          });
           final rating = ref.read(ratingPromptProvider);
           await showStreakCelebration(context, days: milestone);
           if (milestone == streakMilestones.first) {

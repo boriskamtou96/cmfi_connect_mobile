@@ -7,6 +7,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../core/i18n/strings.g.dart';
+import '../../../core/services/analytics.dart';
 import '../../../core/services/app_log.dart';
 import '../../../core/services/app_shortcuts.dart';
 import '../../../core/services/app_update.dart';
@@ -220,6 +221,13 @@ class SignedInTasks extends HookConsumerWidget {
         }
       }
 
+      // a notification touched, for the measurement: its type only, never
+      // its id
+      void noteOpened(String? type) => ref.read(analyticsProvider).log(
+        'notification_opened',
+        {'type': type != null && isAnalyticsKeyword(type) ? type : 'other'},
+      );
+
       void open(String? payload) {
         final eventId = eventIdOf(payload);
         final retreat = retreatOf(payload);
@@ -257,6 +265,9 @@ class SignedInTasks extends HookConsumerWidget {
       // community (a teaching, a document, an event, a prayer topic: their
       // page, the new one first)
       void openAnnouncement(Map<String, String>? data) {
+        if (data != null) {
+          noteOpened(data['type']);
+        }
         // Premium renewed (asked, paid, given up): no id, its page
         if (data?['type'] == 'premium_renewal') {
           unawaited(ref.read(premiumStoreProvider).refresh());
@@ -330,6 +341,10 @@ class SignedInTasks extends HookConsumerWidget {
         if (LocalNotifications.pushDataOf(payload) case final data?) {
           openAnnouncement(data);
         } else {
+          if (payload != null) {
+            // « retreat:morning » → retreat
+            noteOpened(payload.split(':').first);
+          }
           open(payload);
         }
       }
@@ -447,6 +462,7 @@ class SignedInTasks extends HookConsumerWidget {
           return;
         }
         unawaited(ref.read(crashReportingProvider).identify('${account.id}'));
+        unawaited(ref.read(analyticsProvider).identify('${account.id}'));
         try {
           await ref
               .read(premiumStoreProvider)

@@ -50,7 +50,7 @@ final class PushRegistrationProvider
   }
 }
 
-String _$pushRegistrationHash() => r'0aaa363568dc4b84d6d4fe017aeace9681b46c00';
+String _$pushRegistrationHash() => r'23fdafd0fe1bcbb112c03317185daf0e27093628';
 
 /// Gives the server the address of this phone, so the notifications of the
 /// admins reach it as a push: at sign-in, and when Firebase changes it.

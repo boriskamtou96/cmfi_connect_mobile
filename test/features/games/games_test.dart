@@ -239,6 +239,7 @@ void main() {
     expect(find.byType(GamesScreen), findsOneWidget);
     // the path was read again: the lesson done, the next one open
     expect(api.pathCalls, 2);
+    expect(app.analytics.of('lesson_finished'), hasLength(1));
   });
 
   testWidgets('without network at the end, the lesson waits: « Réessayer » '

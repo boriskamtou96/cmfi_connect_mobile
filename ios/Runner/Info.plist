@@ -6,6 +6,12 @@
 		<string>$(APP_GROUP_ID)</string>
 		<key>CADisableMinimumFrameDurationOnPhone</key>
 		<true/>
+		<!-- the measurement: no ad personalization, and only the screens the
+		     app notes itself -->
+		<key>FirebaseAutomaticScreenReportingEnabled</key>
+		<false/>
+		<key>GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_PERSONALIZATION_SIGNALS</key>
+		<false/>
 		<key>CFBundleDevelopmentRegion</key>
 		<string>$(DEVELOPMENT_LANGUAGE)</string>
 		<key>CFBundleDisplayName</key>

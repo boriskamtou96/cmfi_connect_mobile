@@ -264,6 +264,9 @@ void main() {
       await tester.pump();
 
       expect(app.share.files.single.mimeType, 'image/png');
+      expect(app.analytics.of('share'), [
+        {'kind': 'image'},
+      ]);
       expect(
         app.share.files.single.name,
         'ma-semaine-avec-dieu-${monday.toApiDate()}.png',

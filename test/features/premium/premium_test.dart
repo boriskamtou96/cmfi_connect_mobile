@@ -85,6 +85,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(app.premium.bought, [PremiumPeriod.annual]);
+    expect(app.analytics.of('premium_viewed'), hasLength(1));
+    expect(app.analytics.of('premium_purchase'), [
+      {'plan': 'annual'},
+    ]);
     expect(app.toasts.messages, ['Merci ! Premium est activé.']);
     expect(find.text('Tu as Premium'), findsOneWidget);
 

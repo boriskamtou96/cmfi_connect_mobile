@@ -7,6 +7,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:toastification/toastification.dart';
 
 import 'src/core/i18n/strings.g.dart';
+import 'src/core/services/analytics.dart';
 import 'src/core/services/app_shortcuts.dart';
 import 'src/core/services/crash_reporting.dart';
 import 'src/core/services/deep_links.dart';
@@ -35,6 +36,7 @@ import 'src/features/reports/application/streak_milestones.dart';
 import 'src/features/reports/application/today_widget.dart';
 import 'src/features/reports/infrastructure/reports_local_store.dart';
 import 'src/features/verses/application/verse_widget.dart';
+import 'src/routing/analytics_observer.dart';
 import 'src/routing/app_router.dart';
 
 class App extends ConsumerWidget {
@@ -43,6 +45,8 @@ class App extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(appRouterProvider);
+    final analytics = ref.read(analyticsProvider);
+    final trail = ScreenTrail();
 
     ref.listen(pendingDeepLinkProvider, (_, _) {});
 
@@ -72,6 +76,7 @@ class App extends ConsumerWidget {
         unawaited(ref.read(reportSendingProvider.notifier).forget());
         unawaited(ref.read(reportGoalsProvider.notifier).clear());
         unawaited(ref.read(crashReportingProvider).identify(null));
+        unawaited(ref.read(analyticsProvider).identify(null));
         // Premium of the store too, whatever ended the session (sign-out, a
         // 401, a deleted account): the next account must not inherit it
         unawaited(ref.read(premiumStoreProvider).logOut());
@@ -118,7 +123,11 @@ class App extends ConsumerWidget {
         locale: TranslationProvider.of(context).flutterLocale,
         supportedLocales: AppLocaleUtils.supportedLocales,
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        routerConfig: router.config(),
+        routerConfig: router.config(
+          // the tabs ask for it later, when App may be gone (the update
+          // screen in its place): read now
+          navigatorObservers: () => [AnalyticsObserver(analytics, trail)],
+        ),
         builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
           value: Theme.of(context).brightness == Brightness.dark
               ? SystemUiOverlayStyle.light

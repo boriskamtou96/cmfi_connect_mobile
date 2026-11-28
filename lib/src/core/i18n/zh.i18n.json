@@ -2763,6 +2763,8 @@
     }
   },
   "settings": {
+    "analytics": "帮助改进应用",
+    "analyticsText": "使用统计，不含你的姓名、号码或你写的内容",
     "title": "设置",
     "practice": "我的操练",
     "help": "帮助",

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:cmfi_connect/src/core/network/app_exception.dart';
+import 'package:cmfi_connect/src/core/services/analytics.dart';
 import 'package:cmfi_connect/src/core/services/app_shield.dart';
 import 'package:cmfi_connect/src/core/services/app_shortcuts.dart';
 import 'package:cmfi_connect/src/core/services/app_update.dart';
@@ -2896,6 +2897,50 @@ class FakePhoneVerification implements PhoneVerification {
 }
 
 /// The log of the app, kept to be read by the tests.
+/// The measurement of the app: what would have been sent. Every parameter
+/// must be a keyword, a number or a boolean (never a name or a text typed):
+/// a test fails when one is not ([violations]).
+class FakeAnalytics implements Analytics {
+  final events = <({String name, Map<String, Object> parameters})>[];
+  final screens = <String>[];
+  String? identified;
+  bool enabled = true;
+
+  /// The steps named [name], in order.
+  List<Map<String, Object>> of(String name) => [
+    for (final event in events)
+      if (event.name == name) event.parameters,
+  ];
+
+  /// The steps whose parameters held something else than keywords; pumpApp
+  /// checks it is empty at the end of each test (an expect here would run
+  /// in the middle of a pump).
+  final violations = <String>[];
+
+  @override
+  void log(String event, [Map<String, Object> parameters = const {}]) {
+    if (!parameters.values.every(isAnalyticsKeyword)) {
+      violations.add('$event: $parameters');
+    }
+    if (enabled) {
+      events.add((name: event, parameters: parameters));
+    }
+  }
+
+  @override
+  void screen(String name) {
+    if (enabled) {
+      screens.add(name);
+    }
+  }
+
+  @override
+  Future<void> identify(String? userId) async => identified = userId;
+
+  @override
+  Future<void> setEnabled(bool enabled) async => this.enabled = enabled;
+}
+
 class FakeCrashReporting implements CrashReporting {
   final errors = <({Object error, String reason})>[];
   final steps = <String>[];

@@ -223,6 +223,7 @@ void main() {
       app.toasts.messages,
       contains("Compte rendu : 1 chapitre lu aujourd'hui"),
     );
+    expect(app.analytics.of('bible_chapter_read'), hasLength(1));
     expect(find.text("Lu aujourd'hui"), findsOneWidget);
 
     // touched again: taken back

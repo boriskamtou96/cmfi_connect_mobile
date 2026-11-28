@@ -157,6 +157,8 @@ abstract final class AppIcons {
   static const visible = PhosphorIconsRegular.eye;
   static const faceId = PhosphorIconsRegular.scanSmiley;
   static const fingerprint = PhosphorIconsRegular.fingerprint;
+  // « Aider à améliorer l'app » (the measurement, in the settings)
+  static const analytics = PhosphorIconsRegular.chartLine;
   static const hidden = PhosphorIconsRegular.eyeSlash;
 
   // Dates and files

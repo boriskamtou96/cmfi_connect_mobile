@@ -1,5 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../core/services/analytics.dart';
 import '../../../core/storage/preferences.dart';
 import '../domain/hymn.dart';
 
@@ -44,6 +45,7 @@ class RecentHymns extends _$RecentHymns {
           .toList();
 
   Future<void> opened(HymnRef hymn) async {
+    ref.read(analyticsProvider).log('hymn_opened');
     if (state.firstOrNull == hymn) {
       return;
     }

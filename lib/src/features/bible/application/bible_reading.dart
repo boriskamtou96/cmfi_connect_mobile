@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../core/services/analytics.dart';
 import '../../../core/services/current_day.dart';
 import '../../../core/storage/preferences.dart';
 import '../../../core/utils/date_extensions.dart';
@@ -44,6 +45,7 @@ class BibleReading extends _$BibleReading {
   /// Counts [chapter] in today's report. Returns the chapters of the day,
   /// or null when the report has no Bible reading item.
   Future<int?> markRead(BibleRef chapter) async {
+    ref.read(analyticsProvider).log('bible_chapter_read');
     final total = await _addToReport(1);
     if (total != null) {
       await _keep({...state, chapter.chapterRef.key});

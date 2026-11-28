@@ -1,5 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../core/services/analytics.dart';
 import '../../../core/session/session.dart';
 import '../../members/domain/member.dart';
 import '../infrastructure/auth_api.dart';
@@ -29,6 +30,7 @@ class RegisterController extends _$RegisterController {
     state = const AsyncLoading();
 
     final phone = phoneNumber;
+    final analytics = ref.read(analyticsProvider);
     final result = await AsyncValue.guard(() async {
       final api = ref.read(authApiProvider);
       if (!_registered) {
@@ -41,6 +43,7 @@ class RegisterController extends _$RegisterController {
           email: email?.trim(),
         );
         _registered = true;
+        analytics.log('sign_up', {'method': 'phone'});
       }
       final response = await api.login(phoneNumber: phone, password: password);
       await ref

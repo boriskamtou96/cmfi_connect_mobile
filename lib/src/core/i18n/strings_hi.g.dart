@@ -2077,6 +2077,8 @@ class _Translations$settings$hi extends Translations$settings$fr {
 	final TranslationsHi _root; // ignore: unused_field
 
 	// Translations
+	@override String get analytics => 'ऐप को बेहतर बनाने में मदद करो';
+	@override String get analyticsText => 'उपयोग के आँकड़े, तुम्हारे नाम, नंबर या तुम्हारे लिखे बिना';
 	@override String get title => 'सेटिंग्स';
 	@override String get practice => 'मेरा अभ्यास';
 	@override String get help => 'मदद';
@@ -7132,6 +7134,8 @@ extension on TranslationsHi {
 			'me.nextStep' => ({required Object name}) => 'अगला: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} से फिर संपर्क करना है',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} व्यक्ति', other: '${n} व्यक्ति', ), 
+			'settings.analytics' => 'ऐप को बेहतर बनाने में मदद करो',
+			'settings.analyticsText' => 'उपयोग के आँकड़े, तुम्हारे नाम, नंबर या तुम्हारे लिखे बिना',
 			'settings.title' => 'सेटिंग्स',
 			'settings.practice' => 'मेरा अभ्यास',
 			'settings.help' => 'मदद',

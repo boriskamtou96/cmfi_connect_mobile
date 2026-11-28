@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/network/app_exception.dart';
+import '../../../core/services/analytics.dart';
 import '../../../core/session/session.dart';
 import '../domain/game.dart';
 import '../infrastructure/game_storage.dart';
@@ -121,8 +122,11 @@ class LessonController extends _$LessonController {
       return;
     }
     state = AsyncData(session._with(sending: true));
+    // read now: after the awaits this controller may be gone
+    final analytics = ref.read(analyticsProvider);
     try {
       final result = await _submit(session);
+      analytics.log('lesson_finished');
       if (!ref.mounted) {
         return;
       }
@@ -153,6 +157,7 @@ class LessonController extends _$LessonController {
                 ),
               );
           kept = true;
+          analytics.log('lesson_finished');
           // the path without network: this lesson done, the next one open
           ref.invalidate(gamePathProvider);
         }

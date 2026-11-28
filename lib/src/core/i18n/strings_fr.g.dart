@@ -4383,6 +4383,12 @@ class Translations$settings$fr {
 
 	// Translations
 
+	/// fr: 'Aider à améliorer l'app'
+	String get analytics => 'Aider à améliorer l\'app';
+
+	/// fr: 'Des statistiques d'usage, sans ton nom, ton numéro ni ce que tu écris'
+	String get analyticsText => 'Des statistiques d\'usage, sans ton nom, ton numéro ni ce que tu écris';
+
 	/// fr: 'Réglages'
 	String get title => 'Réglages';
 
@@ -11855,6 +11861,8 @@ extension on Translations {
 			'me.nextStep' => ({required Object name}) => 'prochaine : ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} à recontacter',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} personne', other: '${n} personnes', ), 
+			'settings.analytics' => 'Aider à améliorer l\'app',
+			'settings.analyticsText' => 'Des statistiques d\'usage, sans ton nom, ton numéro ni ce que tu écris',
 			'settings.title' => 'Réglages',
 			'settings.practice' => 'Ma pratique',
 			'settings.help' => 'Aide',

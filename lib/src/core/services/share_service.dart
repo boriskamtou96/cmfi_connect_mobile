@@ -4,6 +4,8 @@ import 'dart:ui';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:share_plus/share_plus.dart';
 
+import 'analytics.dart';
+
 part 'share_service.g.dart';
 
 /// The system share sheet (WhatsApp, mail, Files…). Behind a provider so tests
@@ -54,5 +56,71 @@ class ShareService {
   );
 }
 
+/// The share sheet that notes each share for the measurement: only what
+/// kind of thing leaves (text, image, pdf, file), never what it says.
+class AnalyticsShareService implements ShareService {
+  const AnalyticsShareService(this._sheet, this._analytics);
+
+  final ShareService _sheet;
+  final Analytics _analytics;
+
+  static String kindOf(String mimeType) => mimeType.startsWith('image/')
+      ? 'image'
+      : mimeType == 'application/pdf'
+      ? 'pdf'
+      : 'file';
+
+  @override
+  Future<void> shareText(String text, {String? subject, Rect? origin}) {
+    _analytics.log('share', {'kind': 'text'});
+    return _sheet.shareText(text, subject: subject, origin: origin);
+  }
+
+  @override
+  Future<void> shareFile(
+    Uint8List bytes, {
+    required String name,
+    required String mimeType,
+    String? subject,
+    String? text,
+    Rect? origin,
+  }) {
+    _analytics.log('share', {'kind': kindOf(mimeType)});
+    return _sheet.shareFile(
+      bytes,
+      name: name,
+      mimeType: mimeType,
+      subject: subject,
+      text: text,
+      origin: origin,
+    );
+  }
+
+  @override
+  Future<void> sharePath(
+    String path, {
+    required String name,
+    required String mimeType,
+    String? subject,
+    Rect? origin,
+  }) {
+    _analytics.log('share', {'kind': kindOf(mimeType)});
+    return _sheet.sharePath(
+      path,
+      name: name,
+      mimeType: mimeType,
+      subject: subject,
+      origin: origin,
+    );
+  }
+}
+
+/// The system share sheet itself (tests replace this one).
 @Riverpod(keepAlive: true)
-ShareService shareService(Ref ref) => const ShareService();
+ShareService systemShare(Ref ref) => const ShareService();
+
+@Riverpod(keepAlive: true)
+ShareService shareService(Ref ref) => AnalyticsShareService(
+  ref.watch(systemShareProvider),
+  ref.watch(analyticsProvider),
+);

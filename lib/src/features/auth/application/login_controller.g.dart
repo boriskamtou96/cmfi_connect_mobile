@@ -36,7 +36,7 @@ final class LoginControllerProvider
   LoginController create() => LoginController();
 }
 
-String _$loginControllerHash() => r'1135e2608cab8d8c8b09f880d02d0d397d6686ee';
+String _$loginControllerHash() => r'04ff37e5457cadfbf9813b28a08e1d1f6df1285d';
 
 /// State of the login form: AsyncData (idle or done), AsyncLoading, AsyncError(AppException).
 

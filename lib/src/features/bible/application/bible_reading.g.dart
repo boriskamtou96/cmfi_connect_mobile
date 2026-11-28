@@ -47,7 +47,7 @@ final class BibleReadingProvider
   }
 }
 
-String _$bibleReadingHash() => r'1067eeea2f6b03692492eff040346be040dcab9e';
+String _$bibleReadingHash() => r'bf741e31e9151c0cd2730b09b14962aadb062591';
 
 /// The chapters marked "J'ai lu ce chapitre" today ("JHN.3"), each one added
 /// to "Lecture biblique" in today's report.

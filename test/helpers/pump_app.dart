@@ -1,6 +1,7 @@
 import 'package:cmfi_connect/app.dart';
 import 'package:cmfi_connect/src/core/config/flavor.dart';
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
+import 'package:cmfi_connect/src/core/services/analytics.dart';
 import 'package:cmfi_connect/src/core/services/app_shield.dart';
 import 'package:cmfi_connect/src/core/services/app_shortcuts.dart';
 import 'package:cmfi_connect/src/core/services/app_update.dart';
@@ -95,6 +96,7 @@ class TestApp {
     required this.toasts,
     required this.adminApi,
     required this.share,
+    required this.analytics,
     required this.photos,
     required this.network,
     required this.profileApi,
@@ -154,6 +156,9 @@ class TestApp {
   final FakeToaster toasts;
   final FakeAdminApi adminApi;
   final FakeShareService share;
+
+  /// The screens and steps measured (Firebase Analytics).
+  final FakeAnalytics analytics;
   final FakePhotoSaver photos;
   final FakeNetworkStatus network;
   final FakeProfileApi profileApi;
@@ -289,6 +294,11 @@ Future<TestApp> pumpApp(
   final toasts = FakeToaster();
   final admin = adminApi ?? FakeAdminApi();
   final share = FakeShareService();
+  // as analyticsProvider does at its creation: the choice kept by the phone
+  final measured = FakeAnalytics()
+    ..enabled = preferences.getBool(AnalyticsEnabled.key) ?? true;
+  // never a name or a text typed in what is measured
+  addTearDown(() => expect(measured.violations, isEmpty));
   final photos = FakePhotoSaver();
   final network = FakeNetworkStatus();
   final activitiesApi = FakeActivitiesApi(activities);
@@ -349,7 +359,7 @@ Future<TestApp> pumpApp(
       membersApiProvider.overrideWithValue(members),
       toasterProvider.overrideWithValue(toasts),
       adminApiProvider.overrideWithValue(admin),
-      shareServiceProvider.overrideWithValue(share),
+      systemShareProvider.overrideWithValue(share),
       photoSaverProvider.overrideWithValue(photos),
       networkStatusProvider.overrideWithValue(network),
       authApiProvider.overrideWithValue(auth),
@@ -399,6 +409,7 @@ Future<TestApp> pumpApp(
       lockScreenTimerProvider.overrideWithValue(lockScreen),
       reportSendingsApiProvider.overrideWithValue(sendings),
       crashReportingProvider.overrideWithValue(const NoCrashReporting()),
+      analyticsProvider.overrideWithValue(measured),
       updateRulesSourceProvider.overrideWithValue(rules),
       appInstallerProvider.overrideWithValue(appInstaller),
       paymentsApiProvider.overrideWithValue(payments),
@@ -446,6 +457,7 @@ Future<TestApp> pumpApp(
     toasts: toasts,
     adminApi: admin,
     share: share,
+    analytics: measured,
     photos: photos,
     network: network,
     profileApi: profileApi,

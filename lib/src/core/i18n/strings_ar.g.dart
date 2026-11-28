@@ -2331,6 +2331,8 @@ class _Translations$settings$ar extends Translations$settings$fr {
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
+	@override String get analytics => 'ساعد في تحسين التطبيق';
+	@override String get analyticsText => 'إحصاءات استخدام، بدون اسمك أو رقمك أو ما تكتبه';
 	@override String get title => 'الإعدادات';
 	@override String get practice => 'ممارستي';
 	@override String get help => 'المساعدة';
@@ -7602,6 +7604,8 @@ extension on TranslationsAr {
 			'me.nextStep' => ({required Object name}) => 'التالية: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} لإعادة التواصل',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'شخص واحد', other: '${n} أشخاص', ), 
+			'settings.analytics' => 'ساعد في تحسين التطبيق',
+			'settings.analyticsText' => 'إحصاءات استخدام، بدون اسمك أو رقمك أو ما تكتبه',
 			'settings.title' => 'الإعدادات',
 			'settings.practice' => 'ممارستي',
 			'settings.help' => 'المساعدة',

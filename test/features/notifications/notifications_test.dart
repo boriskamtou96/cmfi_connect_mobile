@@ -147,6 +147,27 @@ void main() {
     );
   });
 
+  testWidgets('a touched push or reminder notes its type, never its id', (
+    tester,
+  ) async {
+    final app = await pumpApp(tester, token: 't');
+
+    app.push.tapsController.add({'type': 'event', 'id': '3'});
+    await tester.pumpAndSettle();
+    app.push.tapsController.add({'id': '3'});
+    await tester.pumpAndSettle();
+    app.notifications.tapsController.add('retreat:morning');
+    await tester.pumpAndSettle();
+    // the retreat opened waits 2 s at most for the network
+    await tester.pump(const Duration(seconds: 3));
+
+    expect(app.analytics.of('notification_opened'), [
+      {'type': 'event'},
+      {'type': 'other'},
+      {'type': 'retreat'},
+    ]);
+  });
+
   testWidgets('a touched invitation opens the importunity topic', (
     tester,
   ) async {

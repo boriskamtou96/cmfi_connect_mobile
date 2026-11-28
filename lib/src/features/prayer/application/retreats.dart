@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/network/app_exception.dart';
+import '../../../core/services/analytics.dart';
 import '../../../core/services/app_log.dart';
 import '../../../core/services/current_day.dart';
 import '../../../core/utils/countries.dart';
@@ -220,6 +221,7 @@ class RetreatLog extends _$RetreatLog {
       minutes: minutes,
     );
     final store = ref.read(prayerLocalStoreProvider);
+    ref.read(analyticsProvider).log('retreat_done', {'moment': moment.name});
     state = AsyncData(_merge(state.value ?? const [], [record]));
     try {
       await ref.read(prayerApiProvider).saveRetreat(record);

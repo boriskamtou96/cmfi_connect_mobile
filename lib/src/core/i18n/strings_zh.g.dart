@@ -2009,6 +2009,8 @@ class _Translations$settings$zh extends Translations$settings$fr {
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
+	@override String get analytics => '帮助改进应用';
+	@override String get analyticsText => '使用统计，不含你的姓名、号码或你写的内容';
 	@override String get title => '设置';
 	@override String get practice => '我的操练';
 	@override String get help => '帮助';
@@ -7008,6 +7010,8 @@ extension on TranslationsZh {
 			'me.nextStep' => ({required Object name}) => '下一个：${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} 人待再次联系',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '${n} 人', other: '${n} 人', ), 
+			'settings.analytics' => '帮助改进应用',
+			'settings.analyticsText' => '使用统计，不含你的姓名、号码或你写的内容',
 			'settings.title' => '设置',
 			'settings.practice' => '我的操练',
 			'settings.help' => '帮助',

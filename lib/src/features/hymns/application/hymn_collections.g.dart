@@ -102,7 +102,7 @@ final class RecentHymnsProvider
   }
 }
 
-String _$recentHymnsHash() => r'18997eec5af094254454f2d629210f462fd98671';
+String _$recentHymnsHash() => r'4f3941c85efd229736b4f845d7b9dc900c24a907';
 
 /// The last hymns opened, most recent first.
 

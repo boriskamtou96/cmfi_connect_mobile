@@ -10,6 +10,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../../../core/config/app_config.dart';
 import '../../../core/i18n/strings.g.dart';
 import '../../../core/network/app_exception_message.dart';
+import '../../../core/services/analytics.dart';
 import '../../../core/services/app_log.dart';
 import '../../../core/services/link_launcher.dart';
 import '../../../core/services/premium_store.dart';
@@ -49,6 +50,11 @@ class PremiumScreen extends HookConsumerWidget {
     final plans = ref.watch(premiumPlansProvider);
     final chosen = useState(PremiumPeriod.annual);
     final busy = useState(false);
+    final analytics = ref.read(analyticsProvider);
+    useEffect(() {
+      analytics.log('premium_viewed');
+      return null;
+    }, const []);
 
     final available = plans.value ?? const <PremiumPlan>[];
     final selected =
@@ -239,10 +245,15 @@ class PremiumScreen extends HookConsumerWidget {
                       busy: busy.value,
                       onBuy: selected == null
                           ? null
-                          : () => run(
-                              (store) => store.buy(selected),
-                              done: t.thanks,
-                            ),
+                          : () => run((store) async {
+                              final bought = await store.buy(selected);
+                              if (bought) {
+                                analytics.log('premium_purchase', {
+                                  'plan': selected.period.name,
+                                });
+                              }
+                              return bought;
+                            }, done: t.thanks),
                       onRestore: () => run(
                         (store) => store.restore(),
                         done: t.restored,

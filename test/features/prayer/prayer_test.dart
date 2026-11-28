@@ -243,6 +243,12 @@ void main() {
       expect(find.text('Retraite de midi terminée'), findsOneWidget);
       expect(find.text('1 retraite sur 4'), findsOneWidget);
       expect(api.retreatList.single.moment, RetreatMoment.noon);
+      expect(app.analytics.of('retreat_done'), [
+        {'moment': 'noon'},
+      ]);
+      // its 15 minutes saved the report by themselves: not a report saved
+      // by the member
+      expect(app.analytics.of('report_saved'), isEmpty);
       // the people prayed for go to the end of their lists
       expect(api.markedPrayed.single, containsAll([1, 2, 3, 4, 5, 6, 7, 20]));
       // 15 minutes of "Prière seule" in today's report

@@ -128,6 +128,7 @@ void main() {
     expect(find.text('Ô Ressuscité'), findsOneWidget);
     expect(find.text('REFRAIN ×2'), findsOneWidget);
     expect(app.screenAwake.on, isTrue);
+    expect(app.analytics.of('hymn_opened'), hasLength(1));
 
     // the size in « Affichage », from the bar under the words
     await tester.tap(find.byTooltip('Affichage'));

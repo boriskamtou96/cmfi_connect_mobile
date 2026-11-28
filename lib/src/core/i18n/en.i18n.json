@@ -2870,6 +2870,8 @@
     }
   },
   "settings": {
+    "analytics": "Help improve the app",
+    "analyticsText": "Usage statistics, without your name, your number or what you write",
     "title": "Settings",
     "practice": "My practice",
     "help": "Help",

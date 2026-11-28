@@ -238,7 +238,7 @@ final class RetreatLogProvider
   RetreatLog create() => RetreatLog();
 }
 
-String _$retreatLogHash() => r'8e0564de74d3f2b8d1d0ebd82122bb0a575eb999';
+String _$retreatLogHash() => r'5282411d3a9c81390d5df467e2c9b8b63a6e4845';
 
 /// The retreats of the last week: from the server, with those made without
 /// network (sent as soon as it comes back).

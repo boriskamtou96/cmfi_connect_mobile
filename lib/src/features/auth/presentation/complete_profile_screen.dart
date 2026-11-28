@@ -6,6 +6,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../../../core/i18n/strings.g.dart';
 import '../../../core/network/app_exception.dart';
 import '../../../core/network/app_exception_message.dart';
+import '../../../core/services/analytics.dart';
 import '../../../core/services/social_photo.dart';
 import '../../../core/services/social_sign_in.dart';
 import '../../../core/session/session.dart';
@@ -64,6 +65,10 @@ class CompleteProfileScreen extends HookConsumerWidget {
       if (typed == null && account.photoUrl.isNotEmpty) {
         ref.read(pendingSocialPhotoProvider.notifier).set(account.photoUrl);
       }
+      // a new account, or one linked with its password
+      ref.read(analyticsProvider).log(typed == null ? 'sign_up' : 'login', {
+        'method': account.provider.name,
+      });
       await ref
           .read(sessionProvider.notifier)
           .signIn(response.accessToken, account: response.account);

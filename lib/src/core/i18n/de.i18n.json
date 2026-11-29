@@ -1383,6 +1383,22 @@
     }
   },
   "prayer": {
+    "presence": {
+      "today(plural, param=n)": {
+        "one": "{n} Bruder oder Schwester hat heute schon in dieser Gebetszeit gebetet",
+        "other": "{n} Brüder und Schwestern haben heute schon in dieser Gebetszeit gebetet"
+      },
+      "reminder(plural, param=n)": {
+        "one": "Jeden Tag betet etwa {n} Bruder oder Schwester {when}.",
+        "other": "Jeden Tag beten etwa {n} Brüder und Schwestern {when}."
+      },
+      "when(map)": {
+        "morning": "am Morgen",
+        "noon": "am Mittag",
+        "evening": "am Abend",
+        "night": "in der Nacht"
+      }
+    },
     "moments(map)": {
       "morning": "Morgen",
       "noon": "Mittag",

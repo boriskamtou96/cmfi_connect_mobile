@@ -8,6 +8,7 @@ import '../../../core/network/dio_provider.dart';
 import '../../../core/utils/date_extensions.dart';
 import '../../members/domain/member.dart';
 import '../domain/prayer.dart';
+import '../domain/retreat_presence.dart';
 
 part 'prayer_api.g.dart';
 
@@ -116,6 +117,16 @@ class PrayerApi {
       for (final json in response.contentList)
         RetreatRecord.fromJson(json as Map<String, dynamic>),
     ];
+  });
+
+  /// How many members prayed each retreat of [day] (the phone's day), and
+  /// on average the 7 days before.
+  Future<RetreatPresence> presence(DateTime day) => apiCall(() async {
+    final response = await _dio.get<Map<String, dynamic>>(
+      '/prayer/retreats/presence',
+      queryParameters: {'day': day.toApiDate()},
+    );
+    return RetreatPresence.fromJson(response.content);
   });
 
   Future<void> saveRetreat(RetreatRecord record) => apiCall(() async {

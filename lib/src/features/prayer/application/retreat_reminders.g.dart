@@ -53,7 +53,7 @@ final class RetreatRemindersProvider
   }
 }
 
-String _$retreatRemindersHash() => r'b21d617f7f9e4c3a5c6f4bcc2e02102ea2141f3d';
+String _$retreatRemindersHash() => r'4cd51b6df3d142e89efe0b6882fbee16b819196c';
 
 /// The reminders of the retreats: a time per retreat, or none (off). Kept on
 /// the phone; the next [plannedDays] days are planned at once, without the

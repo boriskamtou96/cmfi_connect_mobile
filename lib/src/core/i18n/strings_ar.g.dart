@@ -1026,6 +1026,7 @@ class _Translations$prayer$ar extends Translations$prayer$fr {
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
+	@override late final _Translations$prayer$presence$ar presence = _Translations$prayer$presence$ar._(_root);
 	@override Map<String, String> get moments => {
 		'morning': 'الصباح',
 		'noon': 'الظهر',
@@ -3671,6 +3672,37 @@ class _Translations$ministry$lives$ar extends Translations$ministry$lives$fr {
 	// Translations
 	@override late final _Translations$ministry$lives$founder$ar founder = _Translations$ministry$lives$founder$ar._(_root);
 	@override late final _Translations$ministry$lives$leader$ar leader = _Translations$ministry$lives$leader$ar._(_root);
+}
+
+// Path: prayer.presence
+class _Translations$prayer$presence$ar extends Translations$prayer$presence$fr {
+	_Translations$prayer$presence$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String today({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: '${n} من الإخوة والأخوات صلّوها اليوم',
+		one: '${n} من الإخوة والأخوات صلّوها اليوم',
+		two: '${n} من الإخوة والأخوات صلّوها اليوم',
+		few: '${n} من الإخوة والأخوات صلّوها اليوم',
+		many: '${n} من الإخوة والأخوات صلّوها اليوم',
+		other: '${n} من الإخوة والأخوات صلّوها اليوم',
+	);
+	@override String reminder({required num n, required Object when}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'كل يوم، يصلّي نحو ${n} من الإخوة والأخوات ${when}.',
+		one: 'كل يوم، يصلّي نحو ${n} من الإخوة والأخوات ${when}.',
+		two: 'كل يوم، يصلّي نحو ${n} من الإخوة والأخوات ${when}.',
+		few: 'كل يوم، يصلّي نحو ${n} من الإخوة والأخوات ${when}.',
+		many: 'كل يوم، يصلّي نحو ${n} من الإخوة والأخوات ${when}.',
+		other: 'كل يوم، يصلّي نحو ${n} من الإخوة والأخوات ${when}.',
+	);
+	@override Map<String, String> get when => {
+		'morning': 'في الصباح',
+		'noon': 'عند الظهر',
+		'evening': 'في المساء',
+		'night': 'في الليل',
+	};
 }
 
 // Path: prayer.hero
@@ -6585,6 +6617,12 @@ extension on TranslationsAr {
 			'ministry.lives.leader.story.2' => 'وبصفته مرسلًا وطنيًا، غرس أكثر من خمسين كنيسة في الكاميرون. ورُسم أسقفًا في ياوندي عام 1989.',
 			'ministry.lives.leader.story.3' => 'في عام 1994 ذهب مرسلًا إلى نيجيريا مع زوجته أديلا، وخدما هناك أربعة عشر عامًا.',
 			'ministry.lives.leader.story.4' => 'ومنذ عام 2009، حين انتقل البروفيسور فومم إلى الرب، يقود CMFI بين الأمم. وفي ديسمبر 2019، في كومي قرب برتوا، قدّم رسائل المؤتمر العالمي الثالث لأعضاء جاؤوا من 93 أمة. وهو أيضًا مؤلف عدة كتب عن خدمة الله وبنيان الكنيسة.',
+			'prayer.presence.today' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} من الإخوة والأخوات صلّوها اليوم', one: '${n} من الإخوة والأخوات صلّوها اليوم', two: '${n} من الإخوة والأخوات صلّوها اليوم', few: '${n} من الإخوة والأخوات صلّوها اليوم', many: '${n} من الإخوة والأخوات صلّوها اليوم', other: '${n} من الإخوة والأخوات صلّوها اليوم', ), 
+			'prayer.presence.reminder' => ({required num n, required Object when}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'كل يوم، يصلّي نحو ${n} من الإخوة والأخوات ${when}.', one: 'كل يوم، يصلّي نحو ${n} من الإخوة والأخوات ${when}.', two: 'كل يوم، يصلّي نحو ${n} من الإخوة والأخوات ${when}.', few: 'كل يوم، يصلّي نحو ${n} من الإخوة والأخوات ${when}.', many: 'كل يوم، يصلّي نحو ${n} من الإخوة والأخوات ${when}.', other: 'كل يوم، يصلّي نحو ${n} من الإخوة والأخوات ${when}.', ), 
+			'prayer.presence.when.morning' => 'في الصباح',
+			'prayer.presence.when.noon' => 'عند الظهر',
+			'prayer.presence.when.evening' => 'في المساء',
+			'prayer.presence.when.night' => 'في الليل',
 			'prayer.moments.morning' => 'الصباح',
 			'prayer.moments.noon' => 'الظهر',
 			'prayer.moments.evening' => 'المساء',
@@ -7004,14 +7042,14 @@ extension on TranslationsAr {
 			'disciples.filter' => 'تصفية حسب التاريخ',
 			'disciples.filterPick' => 'اختر فترة',
 			'disciples.filterTooLong' => 'اختر 92 يومًا على الأكثر.',
+			_ => null,
+		} ?? switch (path) {
 			'disciples.filterClear' => 'إزالة التصفية',
 			'disciples.overdueTitle' => ({required Object n}) => 'للتذكير · ${n}',
 			'disciples.upToDateTitle' => 'الجميع على اطلاع',
 			'disciples.upToDate' => 'ملأ كل تلاميذك تقاريرهم مؤخرًا.',
 			'disciples.daysShort' => ({required Object n}) => '${n} ي',
 			'disciples.never' => 'لا يوجد تقرير بعد',
-			_ => null,
-		} ?? switch (path) {
 			'disciples.since' => ({required Object days}) => 'لا شيء منذ ${days}',
 			'disciples.remind' => 'ذكّر',
 			'disciples.reminded' => 'تم التذكير',
@@ -7518,14 +7556,14 @@ extension on TranslationsAr {
 			'journey.subtitle' => 'مراحل الطريق، لك وحدك',
 			'journey.count' => ({required Object n, required Object total}) => '${n} من ${total}',
 			'journey.reachedOn' => ({required Object date}) => 'بلغتها في ${date}',
+			_ => null,
+		} ?? switch (path) {
 			'journey.toReach' => 'لم تُبلغ بعد',
 			'journey.newStep' => 'مرحلة جديدة',
 			'journey.see' => 'عرض مراحلي',
 			'journey.go' => 'متابعة',
 			'journey.groups.faithfulness' => 'الأمانة',
 			'journey.groups.prayer' => 'الصلاة',
-			_ => null,
-		} ?? switch (path) {
 			'journey.groups.word' => 'الكلمة',
 			'journey.groups.souls' => 'النفوس',
 			'journey.groups.together' => 'معًا',

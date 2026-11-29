@@ -937,6 +937,7 @@ class _Translations$prayer$en extends Translations$prayer$fr {
 	final TranslationsEn _root; // ignore: unused_field
 
 	// Translations
+	@override late final _Translations$prayer$presence$en presence = _Translations$prayer$presence$en._(_root);
 	@override Map<String, String> get moments => {
 		'morning': 'Morning',
 		'noon': 'Noon',
@@ -3320,6 +3321,29 @@ class _Translations$ministry$lives$en extends Translations$ministry$lives$fr {
 	// Translations
 	@override late final _Translations$ministry$lives$founder$en founder = _Translations$ministry$lives$founder$en._(_root);
 	@override late final _Translations$ministry$lives$leader$en leader = _Translations$ministry$lives$leader$en._(_root);
+}
+
+// Path: prayer.presence
+class _Translations$prayer$presence$en extends Translations$prayer$presence$fr {
+	_Translations$prayer$presence$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String today({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} brother or sister has already prayed this retreat today',
+		other: '${n} brothers and sisters have already prayed this retreat today',
+	);
+	@override String reminder({required num n, required Object when}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'Every day, about ${n} brother or sister prays ${when}.',
+		other: 'Every day, about ${n} brothers and sisters pray ${when}.',
+	);
+	@override Map<String, String> get when => {
+		'morning': 'in the morning',
+		'noon': 'at noon',
+		'evening': 'in the evening',
+		'night': 'at night',
+	};
 }
 
 // Path: prayer.hero
@@ -6117,6 +6141,12 @@ extension on TranslationsEn {
 			'ministry.lives.leader.story.2' => 'As a national missionary, he planted more than fifty churches in Cameroon. He was consecrated a bishop in Yaoundé in 1989.',
 			'ministry.lives.leader.story.3' => 'In 1994 he left as a missionary to Nigeria with his wife, Adela. They served there for fourteen years.',
 			'ministry.lives.leader.story.4' => 'Since 2009, when Prof. Fomum went to be with the Lord, he has led CMFI among the nations. In December 2019, at Koume near Bertoua, he brought the messages of the third World Convention to members from 93 nations. He is also the author of several books on serving God and building up the Church.',
+			'prayer.presence.today' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} brother or sister has already prayed this retreat today', other: '${n} brothers and sisters have already prayed this retreat today', ), 
+			'prayer.presence.reminder' => ({required num n, required Object when}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Every day, about ${n} brother or sister prays ${when}.', other: 'Every day, about ${n} brothers and sisters pray ${when}.', ), 
+			'prayer.presence.when.morning' => 'in the morning',
+			'prayer.presence.when.noon' => 'at noon',
+			'prayer.presence.when.evening' => 'in the evening',
+			'prayer.presence.when.night' => 'at night',
 			'prayer.moments.morning' => 'Morning',
 			'prayer.moments.noon' => 'Noon',
 			'prayer.moments.evening' => 'Evening',
@@ -6536,14 +6566,14 @@ extension on TranslationsEn {
 			'disciples.filter' => 'Filter by date',
 			'disciples.filterPick' => 'Pick a period',
 			'disciples.filterTooLong' => 'Pick 92 days at most.',
+			_ => null,
+		} ?? switch (path) {
 			'disciples.filterClear' => 'Clear the filter',
 			'disciples.overdueTitle' => ({required Object n}) => 'To remind · ${n}',
 			'disciples.upToDateTitle' => 'Everyone is up to date',
 			'disciples.upToDate' => 'All your disciples filled their report recently.',
 			'disciples.daysShort' => ({required Object n}) => '${n} d',
 			'disciples.never' => 'No report yet',
-			_ => null,
-		} ?? switch (path) {
 			'disciples.since' => ({required Object days}) => 'Nothing for ${days}',
 			'disciples.remind' => 'Remind',
 			'disciples.reminded' => 'Reminded',
@@ -7050,14 +7080,14 @@ extension on TranslationsEn {
 			'journey.subtitle' => 'The steps of the way, for you only',
 			'journey.count' => ({required Object n, required Object total}) => '${n} of ${total}',
 			'journey.reachedOn' => ({required Object date}) => 'Reached on ${date}',
+			_ => null,
+		} ?? switch (path) {
 			'journey.toReach' => 'To reach',
 			'journey.newStep' => 'New step',
 			'journey.see' => 'See my steps',
 			'journey.go' => 'Continue',
 			'journey.groups.faithfulness' => 'Faithfulness',
 			'journey.groups.prayer' => 'Prayer',
-			_ => null,
-		} ?? switch (path) {
 			'journey.groups.word' => 'Word',
 			'journey.groups.souls' => 'Souls',
 			'journey.groups.together' => 'Together',

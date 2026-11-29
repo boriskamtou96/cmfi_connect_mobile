@@ -25,6 +25,7 @@ import 'src/features/notifications/application/inbox.dart';
 import 'src/features/notifications/infrastructure/inbox_local_store.dart';
 import 'src/features/prayer/application/importunities.dart';
 import 'src/features/prayer/application/prayer_people.dart';
+import 'src/features/prayer/application/retreat_presence.dart';
 import 'src/features/prayer/application/retreats.dart';
 import 'src/features/prayer/infrastructure/prayer_local_store.dart';
 import 'src/features/reports/application/comeback_nudges.dart';
@@ -92,6 +93,7 @@ class App extends ConsumerWidget {
           ..invalidate(pendingReportsProvider)
           ..invalidate(lastHistoryProvider)
           ..invalidate(retreatLogProvider)
+          ..invalidate(retreatPresenceTodayProvider)
           ..invalidate(prayerPeopleProvider)
           ..invalidate(importunitiesProvider)
           ..invalidate(inboxProvider)

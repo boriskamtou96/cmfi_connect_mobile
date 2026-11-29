@@ -936,6 +936,7 @@ class _Translations$prayer$hi extends Translations$prayer$fr {
 	final TranslationsHi _root; // ignore: unused_field
 
 	// Translations
+	@override late final _Translations$prayer$presence$hi presence = _Translations$prayer$presence$hi._(_root);
 	@override Map<String, String> get moments => {
 		'morning': 'सुबह',
 		'noon': 'दोपहर',
@@ -3318,6 +3319,29 @@ class _Translations$ministry$lives$hi extends Translations$ministry$lives$fr {
 	// Translations
 	@override late final _Translations$ministry$lives$founder$hi founder = _Translations$ministry$lives$founder$hi._(_root);
 	@override late final _Translations$ministry$lives$leader$hi leader = _Translations$ministry$lives$leader$hi._(_root);
+}
+
+// Path: prayer.presence
+class _Translations$prayer$presence$hi extends Translations$prayer$presence$fr {
+	_Translations$prayer$presence$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String today({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} भाई या बहन आज यह प्रार्थना कर चुके हैं',
+		other: '${n} भाई-बहन आज यह प्रार्थना कर चुके हैं',
+	);
+	@override String reminder({required num n, required Object when}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: 'हर दिन लगभग ${n} भाई या बहन ${when} प्रार्थना करते हैं।',
+		other: 'हर दिन लगभग ${n} भाई-बहन ${when} प्रार्थना करते हैं।',
+	);
+	@override Map<String, String> get when => {
+		'morning': 'सुबह',
+		'noon': 'दोपहर में',
+		'evening': 'शाम को',
+		'night': 'रात को',
+	};
 }
 
 // Path: prayer.hero
@@ -6115,6 +6139,12 @@ extension on TranslationsHi {
 			'ministry.lives.leader.story.2' => 'एक राष्ट्रीय मिशनरी के रूप में उन्होंने कैमरून में पचास से अधिक कलीसियाएँ स्थापित कीं। 1989 में याउंडे में वे बिशप के रूप में अभिषिक्त हुए।',
 			'ministry.lives.leader.story.3' => '1994 में वे अपनी पत्नी अडेला के साथ मिशनरी बनकर नाइजीरिया गए। वहाँ उन्होंने चौदह वर्ष सेवा की।',
 			'ministry.lives.leader.story.4' => '2009 से, जब प्रो. फ़ोमुम प्रभु के पास चले गए, वे राष्ट्रों में CMFI की अगुवाई कर रहे हैं। दिसंबर 2019 में, बर्टुआ के पास कूमे में, उन्होंने तीसरे विश्व सम्मेलन में 93 राष्ट्रों से आए सदस्यों को संदेश दिए। वे परमेश्वर की सेवा और कलीसिया के निर्माण पर कई पुस्तकों के लेखक भी हैं।',
+			'prayer.presence.today' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} भाई या बहन आज यह प्रार्थना कर चुके हैं', other: '${n} भाई-बहन आज यह प्रार्थना कर चुके हैं', ), 
+			'prayer.presence.reminder' => ({required num n, required Object when}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'हर दिन लगभग ${n} भाई या बहन ${when} प्रार्थना करते हैं।', other: 'हर दिन लगभग ${n} भाई-बहन ${when} प्रार्थना करते हैं।', ), 
+			'prayer.presence.when.morning' => 'सुबह',
+			'prayer.presence.when.noon' => 'दोपहर में',
+			'prayer.presence.when.evening' => 'शाम को',
+			'prayer.presence.when.night' => 'रात को',
 			'prayer.moments.morning' => 'सुबह',
 			'prayer.moments.noon' => 'दोपहर',
 			'prayer.moments.evening' => 'शाम',
@@ -6534,14 +6564,14 @@ extension on TranslationsHi {
 			'disciples.filter' => 'तारीख से छाँटें',
 			'disciples.filterPick' => 'समय-सीमा चुनो',
 			'disciples.filterTooLong' => 'ज़्यादा से ज़्यादा 92 दिन चुनो।',
+			_ => null,
+		} ?? switch (path) {
 			'disciples.filterClear' => 'फ़िल्टर हटाओ',
 			'disciples.overdueTitle' => ({required Object n}) => 'याद दिलाओ · ${n}',
 			'disciples.upToDateTitle' => 'सब अद्यतन हैं',
 			'disciples.upToDate' => 'तुम्हारे सभी शिष्यों ने हाल ही में रिपोर्ट भरी है।',
 			'disciples.daysShort' => ({required Object n}) => '${n} दिन',
 			'disciples.never' => 'अभी तक कोई रिपोर्ट नहीं',
-			_ => null,
-		} ?? switch (path) {
 			'disciples.since' => ({required Object days}) => '${days} से कुछ नहीं',
 			'disciples.remind' => 'याद दिलाओ',
 			'disciples.reminded' => 'याद दिलाया',
@@ -7048,14 +7078,14 @@ extension on TranslationsHi {
 			'journey.subtitle' => 'राह के पड़ाव, सिर्फ़ तुम्हारे लिए',
 			'journey.count' => ({required Object total, required Object n}) => '${total} में से ${n}',
 			'journey.reachedOn' => ({required Object date}) => '${date} को पूरा हुआ',
+			_ => null,
+		} ?? switch (path) {
 			'journey.toReach' => 'अभी बाक़ी',
 			'journey.newStep' => 'नया पड़ाव',
 			'journey.see' => 'मेरे पड़ाव देखो',
 			'journey.go' => 'आगे बढ़ो',
 			'journey.groups.faithfulness' => 'विश्वासयोग्यता',
 			'journey.groups.prayer' => 'प्रार्थना',
-			_ => null,
-		} ?? switch (path) {
 			'journey.groups.word' => 'वचन',
 			'journey.groups.souls' => 'आत्माएँ',
 			'journey.groups.together' => 'साथ मिलकर',

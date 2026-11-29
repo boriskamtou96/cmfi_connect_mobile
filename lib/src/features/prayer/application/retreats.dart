@@ -20,6 +20,7 @@ import '../domain/retreat.dart';
 import '../infrastructure/prayer_api.dart';
 import '../infrastructure/prayer_local_store.dart';
 import 'prayer_people.dart';
+import 'retreat_presence.dart';
 import 'retreat_reminders.dart';
 
 part 'retreats.g.dart';
@@ -225,6 +226,8 @@ class RetreatLog extends _$RetreatLog {
     state = AsyncData(_merge(state.value ?? const [], [record]));
     try {
       await ref.read(prayerApiProvider).saveRetreat(record);
+      // the member counts among those who prayed it now
+      ref.invalidate(retreatPresenceTodayProvider);
     } on NetworkException {
       await store.savePendingRetreats(
         _merge(store.pendingRetreats(), [record]),
@@ -256,6 +259,7 @@ class RetreatLog extends _$RetreatLog {
     await store.saveRetreats(state.value ?? const []);
     try {
       await ref.read(prayerApiProvider).deleteRetreat(day, moment);
+      ref.invalidate(retreatPresenceTodayProvider);
     } on NetworkException {
       // it will come back from the server; nothing more to do offline
     }

@@ -273,7 +273,7 @@ final class WeeklyCapOptionsProvider
   }
 }
 
-String _$weeklyCapOptionsHash() => r'87d510f88fa36cf52f7c6dd6cfebdd558890d4e8';
+String _$weeklyCapOptionsHash() => r'774ff05e38c7cf4a6b6d8787cc5a8487a11d7477';
 
 /// How far the cap of [week] went. null when no cap was chosen that week.
 

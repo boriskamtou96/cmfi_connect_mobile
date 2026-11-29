@@ -1384,6 +1384,22 @@
     }
   },
   "prayer": {
+    "presence": {
+      "today(plural, param=n)": {
+        "one": "{n} brother or sister has already prayed this retreat today",
+        "other": "{n} brothers and sisters have already prayed this retreat today"
+      },
+      "reminder(plural, param=n)": {
+        "one": "Every day, about {n} brother or sister prays {when}.",
+        "other": "Every day, about {n} brothers and sisters pray {when}."
+      },
+      "when(map)": {
+        "morning": "in the morning",
+        "noon": "at noon",
+        "evening": "in the evening",
+        "night": "at night"
+      }
+    },
     "moments(map)": {
       "morning": "Morning",
       "noon": "Noon",

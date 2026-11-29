@@ -6,6 +6,8 @@ import '../../../core/services/local_notifications.dart';
 import '../../../core/storage/preferences.dart';
 import '../../../core/utils/date_extensions.dart';
 import '../domain/prayer.dart';
+import '../domain/retreat_presence.dart';
+import 'retreat_presence.dart';
 import 'retreats.dart';
 
 part 'retreat_reminders.g.dart';
@@ -75,6 +77,18 @@ class RetreatReminders extends _$RetreatReminders {
     await reschedule();
   }
 
+  /// The members a day on average for each retreat; empty when unknown.
+  Future<Map<RetreatMoment, int>> _averages() async {
+    try {
+      return (await ref.read(
+            retreatPresenceTodayProvider.future,
+          ))?.presence.average ??
+          const {};
+    } on Object {
+      return const {};
+    }
+  }
+
   /// Plans the next days again (a retreat made today stays silent).
   Future<void> reschedule() async {
     final notifications = ref.read(localNotificationsProvider);
@@ -83,6 +97,9 @@ class RetreatReminders extends _$RetreatReminders {
       return;
     }
     final done = ref.read(retreatsTodayProvider);
+    // how many pray each retreat on average: true even for a reminder
+    // planned days ahead
+    final averages = await _averages();
     final t = LocaleSettings.instance.currentTranslations;
     final now = DateTime.now();
     final planned = <PlannedNotification>[];
@@ -107,7 +124,13 @@ class RetreatReminders extends _$RetreatReminders {
           id: planned.length,
           at: at,
           title: t.prayer.retreatOf[moment.name]!,
-          body: t.prayer.reminders.body,
+          body: switch (presenceShown(averages[moment])) {
+            final count? => t.prayer.presence.reminder(
+              n: roundedPresence(count),
+              when: t.prayer.presence.when[moment.name]!,
+            ),
+            null => t.prayer.reminders.body,
+          },
           payload: retreatPayload(moment),
         ));
       }

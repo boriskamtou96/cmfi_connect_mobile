@@ -13,6 +13,7 @@ import '../../../core/widgets/section_card.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/sub_page.dart';
 import '../../../routing/app_router.dart';
+import '../application/retreat_presence.dart';
 import '../application/retreat_reminders.dart';
 import '../application/retreats.dart';
 import '../domain/prayer.dart';
@@ -40,6 +41,7 @@ class RetreatScreen extends HookConsumerWidget {
     final plan = ref.watch(retreatPlanProvider(current, language));
     final reminder = ref.watch(retreatRemindersProvider)[current];
     final done = ref.watch(retreatsTodayProvider).contains(current);
+    final others = ref.watch(retreatPresenceOfProvider(current));
 
     void start({required bool timed}) =>
         context.router.push(RetreatSessionRoute(moment: current, timed: timed));
@@ -65,6 +67,19 @@ class RetreatScreen extends HookConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              // not alone: those who prayed it already today
+              if (others != null) ...[
+                Text(
+                  t.prayer.presence.today(n: others),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: tone.onSoft,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+              ],
               FilledButton.icon(
                 onPressed: () => start(timed: true),
                 icon: const Icon(AppIcons.play, size: 18),

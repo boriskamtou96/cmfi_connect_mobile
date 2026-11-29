@@ -68,6 +68,7 @@ import 'package:cmfi_connect/src/features/notifications/infrastructure/notificat
 import 'package:cmfi_connect/src/features/payments/domain/payment.dart';
 import 'package:cmfi_connect/src/features/payments/infrastructure/payments_api.dart';
 import 'package:cmfi_connect/src/features/prayer/domain/prayer.dart';
+import 'package:cmfi_connect/src/features/prayer/domain/retreat_presence.dart';
 import 'package:cmfi_connect/src/features/prayer/infrastructure/prayer_api.dart';
 import 'package:cmfi_connect/src/features/profile/domain/profile.dart';
 import 'package:cmfi_connect/src/features/profile/infrastructure/profile_api.dart';
@@ -2010,6 +2011,21 @@ class FakePrayerApi implements PrayerApi {
   }) async {
     _online();
     return [...retreatList];
+  }
+
+  /// How many prayed each retreat (the answer), and the days asked.
+  RetreatPresence presenceAnswer = RetreatPresence.empty;
+  final presenceAsked = <DateTime>[];
+
+  /// When set, the answer waits for it (a slow network).
+  Completer<void>? presenceWait;
+
+  @override
+  Future<RetreatPresence> presence(DateTime day) async {
+    presenceAsked.add(day);
+    await presenceWait?.future;
+    _online();
+    return presenceAnswer;
   }
 
   @override

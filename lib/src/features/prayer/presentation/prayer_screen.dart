@@ -26,6 +26,7 @@ import '../../members/presentation/widgets/member_avatar.dart';
 import '../application/importunities.dart';
 import '../application/prayer_people.dart';
 import '../application/prayer_topics.dart';
+import '../application/retreat_presence.dart';
 import '../application/retreat_reminders.dart';
 import '../application/retreats.dart';
 import '../domain/prayer.dart';
@@ -57,8 +58,19 @@ class PrayerScreen extends HookConsumerWidget {
     final invitations = importunities.where((topic) => topic.isInvitation);
     final joined = importunities.where((topic) => !topic.isInvitation);
 
+    // those who prayed today: read again when the tab opens (not too often)
+    useEffect(() {
+      unawaited(
+        Future.microtask(
+          ref.read(retreatPresenceTodayProvider.notifier).refreshIfOld,
+        ),
+      );
+      return null;
+    }, const []);
+
     Future<void> refresh() async {
       ref
+        ..invalidate(retreatPresenceTodayProvider)
         ..invalidate(retreatLogProvider)
         ..invalidate(importunitiesProvider)
         ..invalidate(prayerTopicsProvider)
@@ -481,6 +493,10 @@ class _Hero extends ConsumerWidget {
         .fold(0, (sum, record) => sum + record.minutes);
     final now = DateTime.now();
     final next = nextRetreat(ref.watch(retreatsTodayProvider), now);
+    // the members who prayed it already today, when there are enough
+    final others = next == null
+        ? null
+        : ref.watch(retreatPresenceOfProvider(next));
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       // white status bar on the photo, in both modes
@@ -665,6 +681,10 @@ class _Hero extends ConsumerWidget {
                         ),
                       ],
                     ),
+                    if (others != null) ...[
+                      const SizedBox(height: AppSpacing.md),
+                      _Presence(count: others),
+                    ],
                   ],
                 ],
               ),
@@ -674,6 +694,32 @@ class _Hero extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// « 248 frères et sœurs l'ont déjà priée aujourd'hui », on the photo.
+class _Presence extends StatelessWidget {
+  const _Presence({required this.count});
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      const Icon(AppIcons.people, size: 18, color: AppColors.goldLight),
+      const SizedBox(width: AppSpacing.sm),
+      Expanded(
+        child: Text(
+          context.t.prayer.presence.today(n: count),
+          style: TextStyle(
+            fontSize: 13.5,
+            height: 1.3,
+            fontWeight: FontWeight.w600,
+            color: Colors.white.withValues(alpha: 0.9),
+          ),
+        ),
+      ),
+    ],
+  );
 }
 
 class _GlassChip extends StatelessWidget {

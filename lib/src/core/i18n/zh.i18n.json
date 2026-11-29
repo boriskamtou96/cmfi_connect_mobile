@@ -1351,6 +1351,20 @@
     }
   },
   "prayer": {
+    "presence": {
+      "today(plural, param=n)": {
+        "other": "今天已有 {n} 位弟兄姊妹做了这次祷告"
+      },
+      "reminder(plural, param=n)": {
+        "other": "每天大约有 {n} 位弟兄姊妹{when}祷告。"
+      },
+      "when(map)": {
+        "morning": "在早晨",
+        "noon": "在中午",
+        "evening": "在晚上",
+        "night": "在夜里"
+      }
+    },
     "moments(map)": {
       "morning": "早晨",
       "noon": "中午",

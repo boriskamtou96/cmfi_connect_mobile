@@ -1383,6 +1383,22 @@
     }
   },
   "prayer": {
+    "presence": {
+      "today(plural, param=n)": {
+        "one": "{n} frère ou sœur l'a déjà priée aujourd'hui",
+        "other": "{n} frères et sœurs l'ont déjà priée aujourd'hui"
+      },
+      "reminder(plural, param=n)": {
+        "one": "Chaque jour, environ {n} frère ou sœur prie {when}.",
+        "other": "Chaque jour, environ {n} frères et sœurs prient {when}."
+      },
+      "when(map)": {
+        "morning": "le matin",
+        "noon": "à midi",
+        "evening": "le soir",
+        "night": "la nuit"
+      }
+    },
     "moments(map)": {
       "morning": "Matin",
       "noon": "Midi",

@@ -936,6 +936,7 @@ class _Translations$prayer$es extends Translations$prayer$fr {
 	final TranslationsEs _root; // ignore: unused_field
 
 	// Translations
+	@override late final _Translations$prayer$presence$es presence = _Translations$prayer$presence$es._(_root);
 	@override Map<String, String> get moments => {
 		'morning': 'Mañana',
 		'noon': 'Mediodía',
@@ -3319,6 +3320,29 @@ class _Translations$ministry$lives$es extends Translations$ministry$lives$fr {
 	// Translations
 	@override late final _Translations$ministry$lives$founder$es founder = _Translations$ministry$lives$founder$es._(_root);
 	@override late final _Translations$ministry$lives$leader$es leader = _Translations$ministry$lives$leader$es._(_root);
+}
+
+// Path: prayer.presence
+class _Translations$prayer$presence$es extends Translations$prayer$presence$fr {
+	_Translations$prayer$presence$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String today({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: '${n} hermano o hermana ya hizo este retiro hoy',
+		other: '${n} hermanos y hermanas ya hicieron este retiro hoy',
+	);
+	@override String reminder({required num n, required Object when}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: 'Cada día, unos ${n} hermano o hermana ora ${when}.',
+		other: 'Cada día, unos ${n} hermanos y hermanas oran ${when}.',
+	);
+	@override Map<String, String> get when => {
+		'morning': 'por la mañana',
+		'noon': 'al mediodía',
+		'evening': 'por la tarde',
+		'night': 'por la noche',
+	};
 }
 
 // Path: prayer.hero
@@ -6116,6 +6140,12 @@ extension on TranslationsEs {
 			'ministry.lives.leader.story.2' => 'Como misionero nacional, plantó más de cincuenta iglesias en Camerún. Fue consagrado obispo en Yaundé en 1989.',
 			'ministry.lives.leader.story.3' => 'En 1994 partió como misionero a Nigeria con su esposa, Adela. Allí sirvieron durante catorce años.',
 			'ministry.lives.leader.story.4' => 'Desde 2009, cuando el Prof. Fomum partió con el Señor, dirige la CMCI entre las naciones. En diciembre de 2019, en Koume, cerca de Bertoua, trajo los mensajes de la tercera Convención Mundial a miembros llegados de 93 naciones. También es autor de varios libros sobre el servicio a Dios y la edificación de la Iglesia.',
+			'prayer.presence.today' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} hermano o hermana ya hizo este retiro hoy', other: '${n} hermanos y hermanas ya hicieron este retiro hoy', ), 
+			'prayer.presence.reminder' => ({required num n, required Object when}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'Cada día, unos ${n} hermano o hermana ora ${when}.', other: 'Cada día, unos ${n} hermanos y hermanas oran ${when}.', ), 
+			'prayer.presence.when.morning' => 'por la mañana',
+			'prayer.presence.when.noon' => 'al mediodía',
+			'prayer.presence.when.evening' => 'por la tarde',
+			'prayer.presence.when.night' => 'por la noche',
 			'prayer.moments.morning' => 'Mañana',
 			'prayer.moments.noon' => 'Mediodía',
 			'prayer.moments.evening' => 'Tarde',
@@ -6535,14 +6565,14 @@ extension on TranslationsEs {
 			'disciples.filter' => 'Filtrar por fecha',
 			'disciples.filterPick' => 'Elige un periodo',
 			'disciples.filterTooLong' => 'Elige 92 días como máximo.',
+			_ => null,
+		} ?? switch (path) {
 			'disciples.filterClear' => 'Quitar el filtro',
 			'disciples.overdueTitle' => ({required Object n}) => 'Por recordar · ${n}',
 			'disciples.upToDateTitle' => 'Todos están al día',
 			'disciples.upToDate' => 'Todos tus discípulos llenaron su informe recientemente.',
 			'disciples.daysShort' => ({required Object n}) => '${n} d',
 			'disciples.never' => 'Ningún informe todavía',
-			_ => null,
-		} ?? switch (path) {
 			'disciples.since' => ({required Object days}) => 'Nada desde hace ${days}',
 			'disciples.remind' => 'Recordar',
 			'disciples.reminded' => 'Recordado',
@@ -7049,14 +7079,14 @@ extension on TranslationsEs {
 			'journey.subtitle' => 'Las etapas del camino, solo para ti',
 			'journey.count' => ({required Object n, required Object total}) => '${n} de ${total}',
 			'journey.reachedOn' => ({required Object date}) => 'Alcanzada el ${date}',
+			_ => null,
+		} ?? switch (path) {
 			'journey.toReach' => 'Por alcanzar',
 			'journey.newStep' => 'Nueva etapa',
 			'journey.see' => 'Ver mis etapas',
 			'journey.go' => 'Continuar',
 			'journey.groups.faithfulness' => 'Fidelidad',
 			'journey.groups.prayer' => 'Oración',
-			_ => null,
-		} ?? switch (path) {
 			'journey.groups.word' => 'Palabra',
 			'journey.groups.souls' => 'Almas',
 			'journey.groups.together' => 'Juntos',

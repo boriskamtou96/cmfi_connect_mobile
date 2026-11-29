@@ -914,6 +914,7 @@ class _Translations$prayer$zh extends Translations$prayer$fr {
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
+	@override late final _Translations$prayer$presence$zh presence = _Translations$prayer$presence$zh._(_root);
 	@override Map<String, String> get moments => {
 		'morning': '早晨',
 		'noon': '中午',
@@ -3224,6 +3225,27 @@ class _Translations$ministry$lives$zh extends Translations$ministry$lives$fr {
 	// Translations
 	@override late final _Translations$ministry$lives$founder$zh founder = _Translations$ministry$lives$founder$zh._(_root);
 	@override late final _Translations$ministry$lives$leader$zh leader = _Translations$ministry$lives$leader$zh._(_root);
+}
+
+// Path: prayer.presence
+class _Translations$prayer$presence$zh extends Translations$prayer$presence$fr {
+	_Translations$prayer$presence$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String today({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '今天已有 ${n} 位弟兄姊妹做了这次祷告',
+	);
+	@override String reminder({required num n, required Object when}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '每天大约有 ${n} 位弟兄姊妹${when}祷告。',
+	);
+	@override Map<String, String> get when => {
+		'morning': '在早晨',
+		'noon': '在中午',
+		'evening': '在晚上',
+		'night': '在夜里',
+	};
 }
 
 // Path: prayer.hero
@@ -5991,6 +6013,12 @@ extension on TranslationsZh {
 			'ministry.lives.leader.story.2' => '作为本国宣教士，他在喀麦隆建立了五十多间教会。1989年，他在雅温得被按立为主教。',
 			'ministry.lives.leader.story.3' => '1994年，他与妻子 Adela 一同作为宣教士前往尼日利亚，在那里服事了十四年。',
 			'ministry.lives.leader.story.4' => '自2009年 Fomum 教授被主接去之后，他在万国中带领 CMFI。2019年12月，他在贝尔图阿附近的库梅，向来自93个国家的成员传讲第三届世界大会的信息。他也写了多本关于事奉神和建造教会的书。',
+			'prayer.presence.today' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '今天已有 ${n} 位弟兄姊妹做了这次祷告', ), 
+			'prayer.presence.reminder' => ({required num n, required Object when}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '每天大约有 ${n} 位弟兄姊妹${when}祷告。', ), 
+			'prayer.presence.when.morning' => '在早晨',
+			'prayer.presence.when.noon' => '在中午',
+			'prayer.presence.when.evening' => '在晚上',
+			'prayer.presence.when.night' => '在夜里',
 			'prayer.moments.morning' => '早晨',
 			'prayer.moments.noon' => '中午',
 			'prayer.moments.evening' => '傍晚',
@@ -6410,14 +6438,14 @@ extension on TranslationsZh {
 			'disciples.filter' => '按日期筛选',
 			'disciples.filterPick' => '选择时间段',
 			'disciples.filterTooLong' => '最多选择 92 天。',
+			_ => null,
+		} ?? switch (path) {
 			'disciples.filterClear' => '清除筛选',
 			'disciples.overdueTitle' => ({required Object n}) => '待提醒 · ${n}',
 			'disciples.upToDateTitle' => '大家都已跟上',
 			'disciples.upToDate' => '你的门徒最近都填写了报告。',
 			'disciples.daysShort' => ({required Object n}) => '${n}天',
 			'disciples.never' => '还没有报告',
-			_ => null,
-		} ?? switch (path) {
 			'disciples.since' => ({required Object days}) => '已有 ${days} 没有报告',
 			'disciples.remind' => '提醒',
 			'disciples.reminded' => '已提醒',
@@ -6924,14 +6952,14 @@ extension on TranslationsZh {
 			'journey.subtitle' => '道路上的每一步，只属于你',
 			'journey.count' => ({required Object n, required Object total}) => '${n} / ${total}',
 			'journey.reachedOn' => ({required Object date}) => '于 ${date} 达成',
+			_ => null,
+		} ?? switch (path) {
 			'journey.toReach' => '尚未达成',
 			'journey.newStep' => '新的里程',
 			'journey.see' => '查看我的里程',
 			'journey.go' => '继续',
 			'journey.groups.faithfulness' => '忠心',
 			'journey.groups.prayer' => '祷告',
-			_ => null,
-		} ?? switch (path) {
 			'journey.groups.word' => '话语',
 			'journey.groups.souls' => '灵魂',
 			'journey.groups.together' => '同行',

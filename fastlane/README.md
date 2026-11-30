@@ -74,6 +74,14 @@ App Store Connect : la fiche dans les 7 langues (fastlane/metadata), les notes, 
 
 App Store Connect : le build et les notes de la version (sans l'envoyer à Apple)
 
+### ios submit
+
+```sh
+[bundle exec] fastlane ios submit
+```
+
+App Store : envoie à Apple le build déjà sur TestFlight (build:36), avec les notes, publié dès l'accord d'Apple
+
 ----
 
 

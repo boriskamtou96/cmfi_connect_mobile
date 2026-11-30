@@ -24,7 +24,7 @@ export LC_ALL := en_US.UTF-8
 .PHONY: help setup gen gen-clean watch run run-dev run-staging run-prod run-device catalog \
 	analyze test check format brand mascots screenshots landing-screens \
 	build-apk build-aab build-ipa build-dev-apk pods clean \
-	lanes bump bump-dry ios-beta ios-beta-staging ios-metadata ios-release android-beta match-setup match-refresh asc-env play-env ci-secrets publish
+	lanes bump bump-dry ios-beta ios-beta-staging ios-metadata ios-release ios-submit android-beta match-setup match-refresh asc-env play-env ci-secrets publish
 
 help: ## Affiche cette aide
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
@@ -150,6 +150,9 @@ ios-beta-staging: ## Envoie l'app dev « CMFI Connect Test » sur TestFlight, br
 
 ios-metadata: ## Envoie la fiche App Store dans les 7 langues (fastlane/metadata), sans build
 	$(FASTLANE) ios metadata
+
+ios-submit: ## Soumet à Apple un build déjà sur TestFlight (BUILD=36), publié dès l'accord ; après un refus, renvoyer depuis App Store Connect
+	$(FASTLANE) ios submit build:$(BUILD)
 
 ios-release: ## Envoie le build et les notes sur App Store Connect (sans soumettre à Apple) ; SCREEN_TIME=true quand Apple accorde Family Controls
 	$(FASTLANE) ios release $(if $(SCREEN_TIME),screen_time:$(SCREEN_TIME),)

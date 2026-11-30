@@ -170,3 +170,53 @@ final class RetreatPresenceOfFamily extends $Family
   @override
   String toString() => r'retreatPresenceOfProvider';
 }
+
+/// Those who prayed today, any retreat ([RetreatPresence.mostToday]), when
+/// there are enough to say it; never the numbers of another day.
+
+@ProviderFor(retreatPresenceAnyToday)
+final retreatPresenceAnyTodayProvider = RetreatPresenceAnyTodayProvider._();
+
+/// Those who prayed today, any retreat ([RetreatPresence.mostToday]), when
+/// there are enough to say it; never the numbers of another day.
+
+final class RetreatPresenceAnyTodayProvider
+    extends $FunctionalProvider<int?, int?, int?>
+    with $Provider<int?> {
+  /// Those who prayed today, any retreat ([RetreatPresence.mostToday]), when
+  /// there are enough to say it; never the numbers of another day.
+  RetreatPresenceAnyTodayProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'retreatPresenceAnyTodayProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$retreatPresenceAnyTodayHash();
+
+  @$internal
+  @override
+  $ProviderElement<int?> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  int? create(Ref ref) {
+    return retreatPresenceAnyToday(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(int? value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<int?>(value),
+    );
+  }
+}
+
+String _$retreatPresenceAnyTodayHash() =>
+    r'850f890367dbc72b00c5585e18b435b06b0175a2';

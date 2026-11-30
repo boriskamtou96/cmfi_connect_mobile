@@ -34,9 +34,9 @@ void main() {
       expect(roundedPresence(1234), 1230);
     });
 
-    test('nothing under 20', () {
-      expect(presenceShown(19), isNull);
-      expect(presenceShown(20), 20);
+    test('nothing under 5', () {
+      expect(presenceShown(4), isNull);
+      expect(presenceShown(5), 5);
       expect(presenceShown(248), 248);
     });
 
@@ -67,12 +67,48 @@ void main() {
       expect(api.presenceAsked.last, today());
     });
 
-    testWidgets('under 20: nothing is said', (tester) async {
-      final api = FakePrayerApi()..presenceAnswer = everywhere(12);
+    testWidgets('under 5: nothing is said', (tester) async {
+      final api = FakePrayerApi()..presenceAnswer = everywhere(4);
       await pumpApp(tester, token: 't', prayerApi: api);
       await openFromHome(tester, 'Prière');
 
       expect(find.textContaining('déjà priée'), findsNothing);
+    });
+
+    testWidgets('few for the retreat to pray: the most of the day instead', (
+      tester,
+    ) async {
+      // every retreat at 2, but one at 14: whichever is to pray, the day
+      // says 14 (a retreat at 14 says it itself)
+      final api = FakePrayerApi()
+        ..presenceAnswer = RetreatPresence(
+          today: {
+            for (final moment in RetreatMoment.values) moment: 2,
+            RetreatMoment.night: 14,
+          },
+          average: const {},
+        );
+      await pumpApp(tester, token: 't', prayerApi: api);
+      await openFromHome(tester, 'Prière');
+
+      expect(
+        find.textContaining(
+          RegExp(
+            "14 frères et sœurs (ont déjà prié aujourd'hui|l'ont déjà priée aujourd'hui)",
+          ),
+        ),
+        findsOneWidget,
+      );
+      expect(find.textContaining('2 frères et sœurs'), findsNothing);
+    });
+
+    test('the most of the day: never more people than prayed', () {
+      const presence = RetreatPresence(
+        today: {RetreatMoment.morning: 14, RetreatMoment.noon: 3},
+        average: {},
+      );
+      expect(presence.mostToday, 14);
+      expect(RetreatPresence.empty.mostToday, 0);
     });
 
     testWidgets('offline: the copy of today, never the one of yesterday', (
@@ -269,12 +305,12 @@ void main() {
       });
     });
 
-    testWidgets('an average under 20: the usual words', (tester) async {
+    testWidgets('an average under 5: the usual words', (tester) async {
       final bodies = await noonBodies(
         tester,
         RetreatPresence(
           today: const {},
-          average: const {RetreatMoment.noon: 15},
+          average: const {RetreatMoment.noon: 4},
         ),
       );
 

@@ -3681,6 +3681,14 @@ class _Translations$prayer$presence$ar extends Translations$prayer$presence$fr {
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
+	@override String anyToday({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: '${n} من الإخوة والأخوات صلّوا اليوم',
+		one: '${n} من الإخوة والأخوات صلّوا اليوم',
+		two: '${n} من الإخوة والأخوات صلّوا اليوم',
+		few: '${n} من الإخوة والأخوات صلّوا اليوم',
+		many: '${n} من الإخوة والأخوات صلّوا اليوم',
+		other: '${n} من الإخوة والأخوات صلّوا اليوم',
+	);
 	@override String today({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
 		zero: '${n} من الإخوة والأخوات صلّوها اليوم',
 		one: '${n} من الإخوة والأخوات صلّوها اليوم',
@@ -6617,6 +6625,7 @@ extension on TranslationsAr {
 			'ministry.lives.leader.story.2' => 'وبصفته مرسلًا وطنيًا، غرس أكثر من خمسين كنيسة في الكاميرون. ورُسم أسقفًا في ياوندي عام 1989.',
 			'ministry.lives.leader.story.3' => 'في عام 1994 ذهب مرسلًا إلى نيجيريا مع زوجته أديلا، وخدما هناك أربعة عشر عامًا.',
 			'ministry.lives.leader.story.4' => 'ومنذ عام 2009، حين انتقل البروفيسور فومم إلى الرب، يقود CMFI بين الأمم. وفي ديسمبر 2019، في كومي قرب برتوا، قدّم رسائل المؤتمر العالمي الثالث لأعضاء جاؤوا من 93 أمة. وهو أيضًا مؤلف عدة كتب عن خدمة الله وبنيان الكنيسة.',
+			'prayer.presence.anyToday' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} من الإخوة والأخوات صلّوا اليوم', one: '${n} من الإخوة والأخوات صلّوا اليوم', two: '${n} من الإخوة والأخوات صلّوا اليوم', few: '${n} من الإخوة والأخوات صلّوا اليوم', many: '${n} من الإخوة والأخوات صلّوا اليوم', other: '${n} من الإخوة والأخوات صلّوا اليوم', ), 
 			'prayer.presence.today' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} من الإخوة والأخوات صلّوها اليوم', one: '${n} من الإخوة والأخوات صلّوها اليوم', two: '${n} من الإخوة والأخوات صلّوها اليوم', few: '${n} من الإخوة والأخوات صلّوها اليوم', many: '${n} من الإخوة والأخوات صلّوها اليوم', other: '${n} من الإخوة والأخوات صلّوها اليوم', ), 
 			'prayer.presence.reminder' => ({required num n, required Object when}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'كل يوم، يصلّي نحو ${n} من الإخوة والأخوات ${when}.', one: 'كل يوم، يصلّي نحو ${n} من الإخوة والأخوات ${when}.', two: 'كل يوم، يصلّي نحو ${n} من الإخوة والأخوات ${when}.', few: 'كل يوم، يصلّي نحو ${n} من الإخوة والأخوات ${when}.', many: 'كل يوم، يصلّي نحو ${n} من الإخوة والأخوات ${when}.', other: 'كل يوم، يصلّي نحو ${n} من الإخوة والأخوات ${when}.', ), 
 			'prayer.presence.when.morning' => 'في الصباح',
@@ -7041,9 +7050,9 @@ extension on TranslationsAr {
 			'disciples.noMatch' => ({required Object search}) => 'لا يوجد تلميذ يطابق «${search}».',
 			'disciples.filter' => 'تصفية حسب التاريخ',
 			'disciples.filterPick' => 'اختر فترة',
-			'disciples.filterTooLong' => 'اختر 92 يومًا على الأكثر.',
 			_ => null,
 		} ?? switch (path) {
+			'disciples.filterTooLong' => 'اختر 92 يومًا على الأكثر.',
 			'disciples.filterClear' => 'إزالة التصفية',
 			'disciples.overdueTitle' => ({required Object n}) => 'للتذكير · ${n}',
 			'disciples.upToDateTitle' => 'الجميع على اطلاع',
@@ -7555,9 +7564,9 @@ extension on TranslationsAr {
 			'journey.title' => 'مراحلي',
 			'journey.subtitle' => 'مراحل الطريق، لك وحدك',
 			'journey.count' => ({required Object n, required Object total}) => '${n} من ${total}',
-			'journey.reachedOn' => ({required Object date}) => 'بلغتها في ${date}',
 			_ => null,
 		} ?? switch (path) {
+			'journey.reachedOn' => ({required Object date}) => 'بلغتها في ${date}',
 			'journey.toReach' => 'لم تُبلغ بعد',
 			'journey.newStep' => 'مرحلة جديدة',
 			'journey.see' => 'عرض مراحلي',

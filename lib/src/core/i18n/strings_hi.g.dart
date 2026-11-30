@@ -3328,6 +3328,10 @@ class _Translations$prayer$presence$hi extends Translations$prayer$presence$fr {
 	final TranslationsHi _root; // ignore: unused_field
 
 	// Translations
+	@override String anyToday({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} भाई या बहन आज प्रार्थना कर चुके हैं',
+		other: '${n} भाई-बहन आज प्रार्थना कर चुके हैं',
+	);
 	@override String today({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
 		one: '${n} भाई या बहन आज यह प्रार्थना कर चुके हैं',
 		other: '${n} भाई-बहन आज यह प्रार्थना कर चुके हैं',
@@ -6139,6 +6143,7 @@ extension on TranslationsHi {
 			'ministry.lives.leader.story.2' => 'एक राष्ट्रीय मिशनरी के रूप में उन्होंने कैमरून में पचास से अधिक कलीसियाएँ स्थापित कीं। 1989 में याउंडे में वे बिशप के रूप में अभिषिक्त हुए।',
 			'ministry.lives.leader.story.3' => '1994 में वे अपनी पत्नी अडेला के साथ मिशनरी बनकर नाइजीरिया गए। वहाँ उन्होंने चौदह वर्ष सेवा की।',
 			'ministry.lives.leader.story.4' => '2009 से, जब प्रो. फ़ोमुम प्रभु के पास चले गए, वे राष्ट्रों में CMFI की अगुवाई कर रहे हैं। दिसंबर 2019 में, बर्टुआ के पास कूमे में, उन्होंने तीसरे विश्व सम्मेलन में 93 राष्ट्रों से आए सदस्यों को संदेश दिए। वे परमेश्वर की सेवा और कलीसिया के निर्माण पर कई पुस्तकों के लेखक भी हैं।',
+			'prayer.presence.anyToday' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} भाई या बहन आज प्रार्थना कर चुके हैं', other: '${n} भाई-बहन आज प्रार्थना कर चुके हैं', ), 
 			'prayer.presence.today' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} भाई या बहन आज यह प्रार्थना कर चुके हैं', other: '${n} भाई-बहन आज यह प्रार्थना कर चुके हैं', ), 
 			'prayer.presence.reminder' => ({required num n, required Object when}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'हर दिन लगभग ${n} भाई या बहन ${when} प्रार्थना करते हैं।', other: 'हर दिन लगभग ${n} भाई-बहन ${when} प्रार्थना करते हैं।', ), 
 			'prayer.presence.when.morning' => 'सुबह',
@@ -6563,9 +6568,9 @@ extension on TranslationsHi {
 			'disciples.noMatch' => ({required Object search}) => '“${search}” से कोई शिष्य मेल नहीं खाता।',
 			'disciples.filter' => 'तारीख से छाँटें',
 			'disciples.filterPick' => 'समय-सीमा चुनो',
-			'disciples.filterTooLong' => 'ज़्यादा से ज़्यादा 92 दिन चुनो।',
 			_ => null,
 		} ?? switch (path) {
+			'disciples.filterTooLong' => 'ज़्यादा से ज़्यादा 92 दिन चुनो।',
 			'disciples.filterClear' => 'फ़िल्टर हटाओ',
 			'disciples.overdueTitle' => ({required Object n}) => 'याद दिलाओ · ${n}',
 			'disciples.upToDateTitle' => 'सब अद्यतन हैं',
@@ -7077,9 +7082,9 @@ extension on TranslationsHi {
 			'journey.title' => 'मेरे पड़ाव',
 			'journey.subtitle' => 'राह के पड़ाव, सिर्फ़ तुम्हारे लिए',
 			'journey.count' => ({required Object total, required Object n}) => '${total} में से ${n}',
-			'journey.reachedOn' => ({required Object date}) => '${date} को पूरा हुआ',
 			_ => null,
 		} ?? switch (path) {
+			'journey.reachedOn' => ({required Object date}) => '${date} को पूरा हुआ',
 			'journey.toReach' => 'अभी बाक़ी',
 			'journey.newStep' => 'नया पड़ाव',
 			'journey.see' => 'मेरे पड़ाव देखो',

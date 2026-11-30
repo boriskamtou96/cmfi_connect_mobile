@@ -3330,6 +3330,10 @@ class _Translations$prayer$presence$en extends Translations$prayer$presence$fr {
 	final TranslationsEn _root; // ignore: unused_field
 
 	// Translations
+	@override String anyToday({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} brother or sister has already prayed today',
+		other: '${n} brothers and sisters have already prayed today',
+	);
 	@override String today({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
 		one: '${n} brother or sister has already prayed this retreat today',
 		other: '${n} brothers and sisters have already prayed this retreat today',
@@ -6141,6 +6145,7 @@ extension on TranslationsEn {
 			'ministry.lives.leader.story.2' => 'As a national missionary, he planted more than fifty churches in Cameroon. He was consecrated a bishop in Yaoundé in 1989.',
 			'ministry.lives.leader.story.3' => 'In 1994 he left as a missionary to Nigeria with his wife, Adela. They served there for fourteen years.',
 			'ministry.lives.leader.story.4' => 'Since 2009, when Prof. Fomum went to be with the Lord, he has led CMFI among the nations. In December 2019, at Koume near Bertoua, he brought the messages of the third World Convention to members from 93 nations. He is also the author of several books on serving God and building up the Church.',
+			'prayer.presence.anyToday' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} brother or sister has already prayed today', other: '${n} brothers and sisters have already prayed today', ), 
 			'prayer.presence.today' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} brother or sister has already prayed this retreat today', other: '${n} brothers and sisters have already prayed this retreat today', ), 
 			'prayer.presence.reminder' => ({required num n, required Object when}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Every day, about ${n} brother or sister prays ${when}.', other: 'Every day, about ${n} brothers and sisters pray ${when}.', ), 
 			'prayer.presence.when.morning' => 'in the morning',
@@ -6565,9 +6570,9 @@ extension on TranslationsEn {
 			'disciples.noMatch' => ({required Object search}) => 'No disciple matches “${search}”.',
 			'disciples.filter' => 'Filter by date',
 			'disciples.filterPick' => 'Pick a period',
-			'disciples.filterTooLong' => 'Pick 92 days at most.',
 			_ => null,
 		} ?? switch (path) {
+			'disciples.filterTooLong' => 'Pick 92 days at most.',
 			'disciples.filterClear' => 'Clear the filter',
 			'disciples.overdueTitle' => ({required Object n}) => 'To remind · ${n}',
 			'disciples.upToDateTitle' => 'Everyone is up to date',
@@ -7079,9 +7084,9 @@ extension on TranslationsEn {
 			'journey.title' => 'My steps',
 			'journey.subtitle' => 'The steps of the way, for you only',
 			'journey.count' => ({required Object n, required Object total}) => '${n} of ${total}',
-			'journey.reachedOn' => ({required Object date}) => 'Reached on ${date}',
 			_ => null,
 		} ?? switch (path) {
+			'journey.reachedOn' => ({required Object date}) => 'Reached on ${date}',
 			'journey.toReach' => 'To reach',
 			'journey.newStep' => 'New step',
 			'journey.see' => 'See my steps',

@@ -83,6 +83,17 @@ int? retreatPresenceOf(Ref ref, RetreatMoment moment) {
   return presenceShown(dated.presence.today[moment]);
 }
 
+/// Those who prayed today, any retreat ([RetreatPresence.mostToday]), when
+/// there are enough to say it; never the numbers of another day.
+@riverpod
+int? retreatPresenceAnyToday(Ref ref) {
+  final dated = ref.watch(retreatPresenceTodayProvider).value;
+  if (dated == null || !dated.day.isSameDay(ref.watch(currentDayProvider))) {
+    return null;
+  }
+  return presenceShown(dated.presence.mostToday);
+}
+
 /// The answer kept on the phone, with its day; null when unreadable.
 ({DateTime day, RetreatPresence presence})? keptPresence(String? saved) {
   if (saved == null) {

@@ -3329,6 +3329,10 @@ class _Translations$prayer$presence$de extends Translations$prayer$presence$fr {
 	final TranslationsDe _root; // ignore: unused_field
 
 	// Translations
+	@override String anyToday({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
+		one: '${n} Bruder oder Schwester hat heute schon gebetet',
+		other: '${n} Brüder und Schwestern haben heute schon gebetet',
+	);
 	@override String today({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
 		one: '${n} Bruder oder Schwester hat heute schon in dieser Gebetszeit gebetet',
 		other: '${n} Brüder und Schwestern haben heute schon in dieser Gebetszeit gebetet',
@@ -6140,6 +6144,7 @@ extension on TranslationsDe {
 			'ministry.lives.leader.story.2' => 'Als nationaler Missionar gründete er über fünfzig Gemeinden in Kamerun. 1989 wurde er in Yaoundé zum Bischof geweiht.',
 			'ministry.lives.leader.story.3' => '1994 ging er mit seiner Frau Adela als Missionar nach Nigeria. Dort dienten sie vierzehn Jahre lang.',
 			'ministry.lives.leader.story.4' => 'Seit 2009, als Prof. Fomum heim zum Herrn ging, leitet er die CMFI unter den Nationen. Im Dezember 2019 brachte er in Koume bei Bertoua die Botschaften der dritten Weltkonvention vor Mitgliedern aus 93 Nationen. Er ist außerdem Autor mehrerer Bücher über den Dienst für Gott und den Aufbau der Gemeinde.',
+			'prayer.presence.anyToday' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Bruder oder Schwester hat heute schon gebetet', other: '${n} Brüder und Schwestern haben heute schon gebetet', ), 
 			'prayer.presence.today' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Bruder oder Schwester hat heute schon in dieser Gebetszeit gebetet', other: '${n} Brüder und Schwestern haben heute schon in dieser Gebetszeit gebetet', ), 
 			'prayer.presence.reminder' => ({required num n, required Object when}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: 'Jeden Tag betet etwa ${n} Bruder oder Schwester ${when}.', other: 'Jeden Tag beten etwa ${n} Brüder und Schwestern ${when}.', ), 
 			'prayer.presence.when.morning' => 'am Morgen',
@@ -6564,9 +6569,9 @@ extension on TranslationsDe {
 			'disciples.noMatch' => ({required Object search}) => 'Kein Jünger passt zu „${search}“.',
 			'disciples.filter' => 'Nach Datum filtern',
 			'disciples.filterPick' => 'Wähle einen Zeitraum',
-			'disciples.filterTooLong' => 'Wähle höchstens 92 Tage.',
 			_ => null,
 		} ?? switch (path) {
+			'disciples.filterTooLong' => 'Wähle höchstens 92 Tage.',
 			'disciples.filterClear' => 'Filter entfernen',
 			'disciples.overdueTitle' => ({required Object n}) => 'Erinnern · ${n}',
 			'disciples.upToDateTitle' => 'Alle sind auf dem Laufenden',
@@ -7078,9 +7083,9 @@ extension on TranslationsDe {
 			'journey.title' => 'Meine Etappen',
 			'journey.subtitle' => 'Die Etappen des Weges, nur für dich',
 			'journey.count' => ({required Object n, required Object total}) => '${n} von ${total}',
-			'journey.reachedOn' => ({required Object date}) => 'Erreicht am ${date}',
 			_ => null,
 		} ?? switch (path) {
+			'journey.reachedOn' => ({required Object date}) => 'Erreicht am ${date}',
 			'journey.toReach' => 'Noch zu erreichen',
 			'journey.newStep' => 'Neue Etappe',
 			'journey.see' => 'Meine Etappen ansehen',

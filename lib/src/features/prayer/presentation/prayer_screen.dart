@@ -494,9 +494,11 @@ class _Hero extends ConsumerWidget {
     final now = DateTime.now();
     final next = nextRetreat(ref.watch(retreatsTodayProvider), now);
     // the members who prayed it already today, when there are enough
-    final others = next == null
+    // the retreat to pray when enough prayed it, else the day (all four)
+    final ofRetreat = next == null
         ? null
         : ref.watch(retreatPresenceOfProvider(next));
+    final ofDay = ref.watch(retreatPresenceAnyTodayProvider);
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       // white status bar on the photo, in both modes
@@ -681,9 +683,13 @@ class _Hero extends ConsumerWidget {
                         ),
                       ],
                     ),
-                    if (others != null) ...[
+                    if (ofRetreat != null || ofDay != null) ...[
                       const SizedBox(height: AppSpacing.md),
-                      _Presence(count: others),
+                      _Presence(
+                        text: ofRetreat != null
+                            ? t.prayer.presence.today(n: ofRetreat)
+                            : t.prayer.presence.anyToday(n: ofDay!),
+                      ),
                     ],
                   ],
                 ],
@@ -696,11 +702,12 @@ class _Hero extends ConsumerWidget {
   }
 }
 
-/// « 248 frères et sœurs l'ont déjà priée aujourd'hui », on the photo.
+/// « 248 frères et sœurs l'ont déjà priée aujourd'hui » (or « ont déjà prié
+/// aujourd'hui »), on the photo.
 class _Presence extends StatelessWidget {
-  const _Presence({required this.count});
+  const _Presence({required this.text});
 
-  final int count;
+  final String text;
 
   @override
   Widget build(BuildContext context) => Row(
@@ -709,7 +716,7 @@ class _Presence extends StatelessWidget {
       const SizedBox(width: AppSpacing.sm),
       Expanded(
         child: Text(
-          context.t.prayer.presence.today(n: count),
+          text,
           style: TextStyle(
             fontSize: 13.5,
             height: 1.3,

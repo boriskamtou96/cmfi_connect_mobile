@@ -1352,6 +1352,9 @@
   },
   "prayer": {
     "presence": {
+      "anyToday(plural, param=n)": {
+        "other": "今天已有 {n} 位弟兄姊妹祷告了"
+      },
       "today(plural, param=n)": {
         "other": "今天已有 {n} 位弟兄姊妹做了这次祷告"
       },

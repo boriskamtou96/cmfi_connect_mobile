@@ -41,7 +41,13 @@ class RetreatScreen extends HookConsumerWidget {
     final plan = ref.watch(retreatPlanProvider(current, language));
     final reminder = ref.watch(retreatRemindersProvider)[current];
     final done = ref.watch(retreatsTodayProvider).contains(current);
-    final others = ref.watch(retreatPresenceOfProvider(current));
+    final ofRetreat = ref.watch(retreatPresenceOfProvider(current));
+    final ofDay = ref.watch(retreatPresenceAnyTodayProvider);
+    final others = ofRetreat != null
+        ? t.prayer.presence.today(n: ofRetreat)
+        : ofDay != null
+        ? t.prayer.presence.anyToday(n: ofDay)
+        : null;
 
     void start({required bool timed}) =>
         context.router.push(RetreatSessionRoute(moment: current, timed: timed));
@@ -70,7 +76,7 @@ class RetreatScreen extends HookConsumerWidget {
               // not alone: those who prayed it already today
               if (others != null) ...[
                 Text(
-                  t.prayer.presence.today(n: others),
+                  others,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 13,

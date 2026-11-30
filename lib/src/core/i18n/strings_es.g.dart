@@ -3329,6 +3329,10 @@ class _Translations$prayer$presence$es extends Translations$prayer$presence$fr {
 	final TranslationsEs _root; // ignore: unused_field
 
 	// Translations
+	@override String anyToday({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: '${n} hermano o hermana ya oró hoy',
+		other: '${n} hermanos y hermanas ya oraron hoy',
+	);
 	@override String today({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
 		one: '${n} hermano o hermana ya hizo este retiro hoy',
 		other: '${n} hermanos y hermanas ya hicieron este retiro hoy',
@@ -6140,6 +6144,7 @@ extension on TranslationsEs {
 			'ministry.lives.leader.story.2' => 'Como misionero nacional, plantó más de cincuenta iglesias en Camerún. Fue consagrado obispo en Yaundé en 1989.',
 			'ministry.lives.leader.story.3' => 'En 1994 partió como misionero a Nigeria con su esposa, Adela. Allí sirvieron durante catorce años.',
 			'ministry.lives.leader.story.4' => 'Desde 2009, cuando el Prof. Fomum partió con el Señor, dirige la CMCI entre las naciones. En diciembre de 2019, en Koume, cerca de Bertoua, trajo los mensajes de la tercera Convención Mundial a miembros llegados de 93 naciones. También es autor de varios libros sobre el servicio a Dios y la edificación de la Iglesia.',
+			'prayer.presence.anyToday' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} hermano o hermana ya oró hoy', other: '${n} hermanos y hermanas ya oraron hoy', ), 
 			'prayer.presence.today' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} hermano o hermana ya hizo este retiro hoy', other: '${n} hermanos y hermanas ya hicieron este retiro hoy', ), 
 			'prayer.presence.reminder' => ({required num n, required Object when}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'Cada día, unos ${n} hermano o hermana ora ${when}.', other: 'Cada día, unos ${n} hermanos y hermanas oran ${when}.', ), 
 			'prayer.presence.when.morning' => 'por la mañana',
@@ -6564,9 +6569,9 @@ extension on TranslationsEs {
 			'disciples.noMatch' => ({required Object search}) => 'Ningún discípulo coincide con «${search}».',
 			'disciples.filter' => 'Filtrar por fecha',
 			'disciples.filterPick' => 'Elige un periodo',
-			'disciples.filterTooLong' => 'Elige 92 días como máximo.',
 			_ => null,
 		} ?? switch (path) {
+			'disciples.filterTooLong' => 'Elige 92 días como máximo.',
 			'disciples.filterClear' => 'Quitar el filtro',
 			'disciples.overdueTitle' => ({required Object n}) => 'Por recordar · ${n}',
 			'disciples.upToDateTitle' => 'Todos están al día',
@@ -7078,9 +7083,9 @@ extension on TranslationsEs {
 			'journey.title' => 'Mis etapas',
 			'journey.subtitle' => 'Las etapas del camino, solo para ti',
 			'journey.count' => ({required Object n, required Object total}) => '${n} de ${total}',
-			'journey.reachedOn' => ({required Object date}) => 'Alcanzada el ${date}',
 			_ => null,
 		} ?? switch (path) {
+			'journey.reachedOn' => ({required Object date}) => 'Alcanzada el ${date}',
 			'journey.toReach' => 'Por alcanzar',
 			'journey.newStep' => 'Nueva etapa',
 			'journey.see' => 'Ver mis etapas',

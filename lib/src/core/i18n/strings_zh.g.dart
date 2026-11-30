@@ -3234,6 +3234,9 @@ class _Translations$prayer$presence$zh extends Translations$prayer$presence$fr {
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
+	@override String anyToday({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '今天已有 ${n} 位弟兄姊妹祷告了',
+	);
 	@override String today({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '今天已有 ${n} 位弟兄姊妹做了这次祷告',
 	);
@@ -6013,6 +6016,7 @@ extension on TranslationsZh {
 			'ministry.lives.leader.story.2' => '作为本国宣教士，他在喀麦隆建立了五十多间教会。1989年，他在雅温得被按立为主教。',
 			'ministry.lives.leader.story.3' => '1994年，他与妻子 Adela 一同作为宣教士前往尼日利亚，在那里服事了十四年。',
 			'ministry.lives.leader.story.4' => '自2009年 Fomum 教授被主接去之后，他在万国中带领 CMFI。2019年12月，他在贝尔图阿附近的库梅，向来自93个国家的成员传讲第三届世界大会的信息。他也写了多本关于事奉神和建造教会的书。',
+			'prayer.presence.anyToday' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '今天已有 ${n} 位弟兄姊妹祷告了', ), 
 			'prayer.presence.today' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '今天已有 ${n} 位弟兄姊妹做了这次祷告', ), 
 			'prayer.presence.reminder' => ({required num n, required Object when}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '每天大约有 ${n} 位弟兄姊妹${when}祷告。', ), 
 			'prayer.presence.when.morning' => '在早晨',
@@ -6437,9 +6441,9 @@ extension on TranslationsZh {
 			'disciples.noMatch' => ({required Object search}) => '没有与“${search}”匹配的门徒。',
 			'disciples.filter' => '按日期筛选',
 			'disciples.filterPick' => '选择时间段',
-			'disciples.filterTooLong' => '最多选择 92 天。',
 			_ => null,
 		} ?? switch (path) {
+			'disciples.filterTooLong' => '最多选择 92 天。',
 			'disciples.filterClear' => '清除筛选',
 			'disciples.overdueTitle' => ({required Object n}) => '待提醒 · ${n}',
 			'disciples.upToDateTitle' => '大家都已跟上',
@@ -6951,9 +6955,9 @@ extension on TranslationsZh {
 			'journey.title' => '我的里程',
 			'journey.subtitle' => '道路上的每一步，只属于你',
 			'journey.count' => ({required Object n, required Object total}) => '${n} / ${total}',
-			'journey.reachedOn' => ({required Object date}) => '于 ${date} 达成',
 			_ => null,
 		} ?? switch (path) {
+			'journey.reachedOn' => ({required Object date}) => '于 ${date} 达成',
 			'journey.toReach' => '尚未达成',
 			'journey.newStep' => '新的里程',
 			'journey.see' => '查看我的里程',

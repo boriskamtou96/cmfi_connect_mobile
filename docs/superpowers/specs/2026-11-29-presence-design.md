@@ -19,7 +19,7 @@ Faire sentir à chaque membre qu'il ne prie pas seul : « 248 frères et sœurs 
 ## Anti-objectifs
 
 - Un nom, un visage ou un identifiant de qui a prié : jamais, seulement des totaux.
-- Un petit nombre qui décourage : rien sous 20.
+- Un petit nombre qui décourage : rien sous 5 (20 au départ ; abaissé le 30/11/2026, la communauté étant encore petite dans l'app).
 - Un chiffre faux dans un rappel prévu 7 jours plus tôt.
 
 ## Approches
@@ -47,9 +47,9 @@ Faire sentir à chaque membre qu'il ne prie pas seul : « 248 frères et sœurs 
 
 - `PrayerApi.presence(DateTime day)` → `RetreatPresence` (domaine : `today` et `average`, `Map<RetreatMoment, int>`).
 - `RetreatPresenceToday` (gardé en vie) : lu à l'ouverture de l'onglet Prière ; la dernière réponse gardée (clé `prayer_presence`, avec son jour) s'affiche sans réseau, et seulement pour le même jour (`today`) ; `average` gardé quel que soit le jour.
-- Seuil : rien sous 20. Arrondi « environ » : sous 100 à 5 près, au-dessus à 10 près ; le nombre du jour est exact.
+- Seuil : rien sous 5 (abaissé de 20 le 30/11/2026). Quand la retraite à prier a moins de 5 personnes, la ligne dit le plus grand nombre du jour toutes retraites confondues : « 14 frères et sœurs ont déjà prié aujourd'hui » (le plus grand, pas la somme : la somme compterait deux fois qui a fait deux retraites). Arrondi « environ » : sous 100 à 5 près, au-dessus à 10 près ; le nombre du jour est exact.
 - Onglet Prière, sous la retraite à prier : « 248 frères et sœurs l'ont déjà priée aujourd'hui ». Écran d'une retraite, avant de commencer : la même ligne.
-- Rappels de retraite activés : le texte devient « Chaque jour, environ 300 frères et sœurs prient à midi. » quand la moyenne du moment atteint 20 ; sinon le texte actuel. Replanifiés comme aujourd'hui (au lancement, à chaque retraite faite), avec la moyenne connue.
+- Rappels de retraite activés : le texte devient « Chaque jour, environ 300 frères et sœurs prient à midi. » quand la moyenne du moment atteint 5 ; sinon le texte actuel. Replanifiés comme aujourd'hui (au lancement, à chaque retraite faite), avec la moyenne connue.
 - Textes au pluriel dans les 7 langues, tutoiement.
 
 ## Ce qui reste au constructeur

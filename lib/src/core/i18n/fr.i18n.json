@@ -1384,6 +1384,10 @@
   },
   "prayer": {
     "presence": {
+      "anyToday(plural, param=n)": {
+        "one": "{n} frère ou sœur a déjà prié aujourd'hui",
+        "other": "{n} frères et sœurs ont déjà prié aujourd'hui"
+      },
       "today(plural, param=n)": {
         "one": "{n} frère ou sœur l'a déjà priée aujourd'hui",
         "other": "{n} frères et sœurs l'ont déjà priée aujourd'hui"

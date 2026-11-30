@@ -16,6 +16,10 @@ class RetreatPresence {
   final Map<RetreatMoment, int> today;
   final Map<RetreatMoment, int> average;
 
+  /// The most members of one retreat today: those who prayed today, at
+  /// least (adding the four would count twice who made two of them).
+  int get mostToday => today.values.fold(0, (most, n) => n > most ? n : most);
+
   /// The same averages, without the numbers of a day gone.
   RetreatPresence withoutToday() =>
       RetreatPresence(today: const {}, average: average);
@@ -34,8 +38,9 @@ class RetreatPresence {
   };
 }
 
-/// Below it, a number would discourage more than it carries: nothing is said.
-const presenceThreshold = 20;
+/// Below it, a number would discourage more than it carries: nothing is said
+/// (20 at first; 5 since 30/11/2026, the community being small in the app).
+const presenceThreshold = 5;
 
 /// [count] when it is worth saying, null under [presenceThreshold].
 int? presenceShown(int? count) =>

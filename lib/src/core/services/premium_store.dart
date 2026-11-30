@@ -571,19 +571,27 @@ class AppPremiumStore implements PremiumStore {
 @Riverpod(keepAlive: true)
 PremiumStore premiumStore(Ref ref) {
   final key = ref.watch(appConfigProvider).revenueCatKey;
+  // free for everyone (the iPhone for now): the store is not even started
+  final sells = key.isNotEmpty && !ref.watch(premiumForEveryoneProvider);
   return AppPremiumStore(
     ServerPremiumStore(ref.watch(dioProvider)),
-    key.isEmpty ? const NoPremiumShop() : RevenueCatShop(key),
+    sells ? RevenueCatShop(key) : const NoPremiumShop(),
   );
 }
 
-/// Premium offered to everyone: the widget, the year of the summary and the
-/// progress of the goals open, and nothing leading to the paywall. It was so
-/// in the published app of v1; Premium is sold in the stores and on the
-/// website now. Kept to
-/// offer it again if ever needed: return true.
+/// Premium offered to everyone: the widget, the year of the summary, the
+/// progress of the goals, the export and the import open, and nothing
+/// leads to a purchase (no « Devenir Premium », no Premium page, no gold
+/// seal, no RevenueCat).
+///
+/// On iPhone since 30/11/2026: the App Store sells nothing yet (the Paid
+/// Apps agreement is not signed, RevenueCat not set up), and Apple refuses a
+/// Premium that can't be bought in the app (3.1.1) or a purchase that does
+/// nothing (2.1). Selling again on iPhone is a new version reviewed by Apple
+/// (never switched on remotely: 2.3.1). Android sells as before.
 @Riverpod(keepAlive: true)
-bool premiumForEveryone(Ref ref) => false;
+bool premiumForEveryone(Ref ref) =>
+    !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
 
 /// Whether the signed-in member has Premium (the home-screen widget, the
 /// year and the progress of the goals in the summary). false while unknown.

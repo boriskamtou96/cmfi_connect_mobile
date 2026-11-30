@@ -1,8 +1,8 @@
 Neu in CMFI Connect
 • Bibelspiele: Lernpfad, Tagesaufgabe, Rangliste, « Verset en vol » und die Reise nach Kanaan
-• Spenden, und Premium in der App, per Mobile Money (6 afrikanische Länder) oder Karte
-• Lehren: Wiedergabe am Stück, der Kreuzzug zuerst, ganze Ausgabe oder Tag herunterladen
+• Gebet: sieh, wie viele Brüder und Schwestern heute gebetet haben
+• Ein kleines Wort, wenn du ein paar Tage aufhörst (abschaltbar)
+• An CMFI Connect spenden, ein Betrag deiner Wahl
+• Profil: Stadt, Gemeinde und Versammlung
 • Bibel: Lesezeichen, Leseplan von 1 bis 730 Tagen, Verse als Bild teilen
-• Bericht: Excel-Import, 4 Schritte des Tages
-• Tab « Du », Liederbuch « Ministering to the Lord »
 • Fehlerbehebungen

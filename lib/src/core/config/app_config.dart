@@ -27,6 +27,11 @@ class AppConfig {
 
   static const siteUrl = 'https://cmfi-connect.com';
 
+  /// « Faire un don » (since 30/11/2026): the Buy Me a Coffee page, opened in
+  /// the browser on Android and iPhone. Apple wants donations collected
+  /// outside the app for an organisation it has not approved (3.2.2).
+  static const donationUrl = 'https://buymeacoffee.com/cmficonnect';
+
   // La Bible du Semeur in the app, through the YouVersion Platform (Biblica's
   // channel), once Biblica's licence covers the app: the app key of the
   // platform in .env (YOUVERSION_APP_KEY), then the switch `bible_semeur` of

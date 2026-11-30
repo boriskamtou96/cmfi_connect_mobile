@@ -48,31 +48,46 @@ final class PremiumStoreProvider
   }
 }
 
-String _$premiumStoreHash() => r'4344947680dffcc6e220a2733ebf5bd4af98c498';
+String _$premiumStoreHash() => r'119861799ae6029710005f17da8b80c1449039a9';
 
-/// Premium offered to everyone: the widget, the year of the summary and the
-/// progress of the goals open, and nothing leading to the paywall. It was so
-/// in the published app of v1; Premium is sold in the stores and on the
-/// website now. Kept to
-/// offer it again if ever needed: return true.
+/// Premium offered to everyone: the widget, the year of the summary, the
+/// progress of the goals, the export and the import open, and nothing
+/// leads to a purchase (no « Devenir Premium », no Premium page, no gold
+/// seal, no RevenueCat).
+///
+/// On iPhone since 30/11/2026: the App Store sells nothing yet (the Paid
+/// Apps agreement is not signed, RevenueCat not set up), and Apple refuses a
+/// Premium that can't be bought in the app (3.1.1) or a purchase that does
+/// nothing (2.1). Selling again on iPhone is a new version reviewed by Apple
+/// (never switched on remotely: 2.3.1). Android sells as before.
 
 @ProviderFor(premiumForEveryone)
 final premiumForEveryoneProvider = PremiumForEveryoneProvider._();
 
-/// Premium offered to everyone: the widget, the year of the summary and the
-/// progress of the goals open, and nothing leading to the paywall. It was so
-/// in the published app of v1; Premium is sold in the stores and on the
-/// website now. Kept to
-/// offer it again if ever needed: return true.
+/// Premium offered to everyone: the widget, the year of the summary, the
+/// progress of the goals, the export and the import open, and nothing
+/// leads to a purchase (no « Devenir Premium », no Premium page, no gold
+/// seal, no RevenueCat).
+///
+/// On iPhone since 30/11/2026: the App Store sells nothing yet (the Paid
+/// Apps agreement is not signed, RevenueCat not set up), and Apple refuses a
+/// Premium that can't be bought in the app (3.1.1) or a purchase that does
+/// nothing (2.1). Selling again on iPhone is a new version reviewed by Apple
+/// (never switched on remotely: 2.3.1). Android sells as before.
 
 final class PremiumForEveryoneProvider
     extends $FunctionalProvider<bool, bool, bool>
     with $Provider<bool> {
-  /// Premium offered to everyone: the widget, the year of the summary and the
-  /// progress of the goals open, and nothing leading to the paywall. It was so
-  /// in the published app of v1; Premium is sold in the stores and on the
-  /// website now. Kept to
-  /// offer it again if ever needed: return true.
+  /// Premium offered to everyone: the widget, the year of the summary, the
+  /// progress of the goals, the export and the import open, and nothing
+  /// leads to a purchase (no « Devenir Premium », no Premium page, no gold
+  /// seal, no RevenueCat).
+  ///
+  /// On iPhone since 30/11/2026: the App Store sells nothing yet (the Paid
+  /// Apps agreement is not signed, RevenueCat not set up), and Apple refuses a
+  /// Premium that can't be bought in the app (3.1.1) or a purchase that does
+  /// nothing (2.1). Selling again on iPhone is a new version reviewed by Apple
+  /// (never switched on remotely: 2.3.1). Android sells as before.
   PremiumForEveryoneProvider._()
     : super(
         from: null,
@@ -107,7 +122,7 @@ final class PremiumForEveryoneProvider
 }
 
 String _$premiumForEveryoneHash() =>
-    r'57abe0cb68d701cefe358ab8c851c214631569fc';
+    r'101cd1c5fb414c936913408c8f10eda9acfe9119';
 
 /// Whether the signed-in member has Premium (the home-screen widget, the
 /// year and the progress of the goals in the summary). false while unknown.

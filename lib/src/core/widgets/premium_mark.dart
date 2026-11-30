@@ -28,7 +28,10 @@ class PremiumMark extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final premium = ref.watch(premiumProvider).value ?? false;
+    // free for everyone: nobody stands out
+    final premium =
+        (ref.watch(premiumProvider).value ?? false) &&
+        !ref.watch(premiumForEveryoneProvider);
     if (!premium) {
       return child;
     }

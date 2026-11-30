@@ -27,14 +27,23 @@ void main() {
   setUpAll(initializeDateFormatting);
   setUp(() => LocaleSettings.setLocale(AppLocale.fr));
 
-  testWidgets('« Faire un don » is in the menu « Vous »', (tester) async {
-    await pumpApp(tester, token: 't');
+  testWidgets('« Faire un don » opens the Buy Me a Coffee page in the browser '
+      '(Android and iPhone: Apple wants the money given outside the app)', (
+    tester,
+  ) async {
+    final app = await pumpApp(tester, token: 't');
     await openMenu(tester);
     await tester.ensureVisible(find.text('Faire un don'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Faire un don'));
     await tester.pumpAndSettle();
-    expect(find.byType(DonationScreen), findsOneWidget);
+
+    expect(find.byType(DonationScreen), findsNothing);
+    expect(
+      app.links.opened.last,
+      Uri.parse('https://buymeacoffee.com/cmficonnect'),
+    );
+    expect(app.analytics.of('donate_opened'), hasLength(1));
   });
 
   testWidgets('an amount typed is given by mobile money; once received, a '

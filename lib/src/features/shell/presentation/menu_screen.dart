@@ -1,11 +1,16 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../core/config/app_config.dart';
 import '../../../core/i18n/strings.g.dart';
 import '../../../core/network/app_exception_message.dart';
+import '../../../core/services/analytics.dart';
 import '../../../core/services/app_version.dart';
+import '../../../core/services/link_launcher.dart';
 import '../../../core/services/premium_store.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_icons.dart';
@@ -442,7 +447,18 @@ class MenuScreen extends ConsumerWidget {
                               icon: AppIcons.donateTile,
                               title: t.donation.title,
                               subtitle: t.donation.menuHint,
-                              onTap: () => go(const DonationRoute()),
+                              // Buy Me a Coffee, in the browser (the money is
+                              // given outside the app, as Apple wants)
+                              onTap: () {
+                                ref
+                                    .read(analyticsProvider)
+                                    .log('donate_opened');
+                                unawaited(
+                                  ref
+                                      .read(linkLauncherProvider)
+                                      .open(Uri.parse(AppConfig.donationUrl)),
+                                );
+                              },
                             ),
                           ],
                         ),

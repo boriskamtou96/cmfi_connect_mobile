@@ -97,12 +97,19 @@ part 'app_router.gr.dart';
 
 @AutoRouterConfig(replaceInRouteName: 'Screen,Route')
 class AppRouter extends RootStackRouter {
-  AppRouter({required this.authGuard, required this.premiumGuard});
+  AppRouter({
+    required this.authGuard,
+    required this.premiumGuard,
+    required this.premiumPageGuard,
+  });
 
   final AuthGuard authGuard;
 
   /// The pages Premium opens.
   final PremiumGuard premiumGuard;
+
+  /// The Premium page itself (closed while Premium is free for everyone).
+  final PremiumPageGuard premiumPageGuard;
 
   // Pushed pages (items, authorities, sign-in forms…) slide like the platform,
   // with the iOS back swipe. The root flows reached with replaceAll (launch,
@@ -367,7 +374,11 @@ class AppRouter extends RootStackRouter {
       page: BlockedMembersRoute.page,
       guards: [authGuard],
     ),
-    AutoRoute(path: '/premium', page: PremiumRoute.page, guards: [authGuard]),
+    AutoRoute(
+      path: '/premium',
+      page: PremiumRoute.page,
+      guards: [authGuard, premiumPageGuard],
+    ),
     AutoRoute(path: '/ministry', page: MinistryRoute.page, guards: [authGuard]),
     AutoRoute(
       path: '/ministry/nations',
@@ -468,6 +479,7 @@ Raw<AppRouter> appRouter(Ref ref) {
   final router = AppRouter(
     authGuard: AuthGuard(ref),
     premiumGuard: PremiumGuard(ref),
+    premiumPageGuard: PremiumPageGuard(ref),
   );
   ref.onDispose(router.dispose);
   return router;

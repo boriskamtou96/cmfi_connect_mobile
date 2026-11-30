@@ -163,7 +163,10 @@ void main() {
 
     // the photo is taken once the app opens, after the church step
     expect(downloader.asked, isEmpty);
-    await tester.tap(find.text('Passer cette étape'));
+    await tester.enterText(find.byType(TextField).at(0), 'Yaoundé');
+    await tester.enterText(find.byType(TextField).at(1), 'CMFI Yaoundé');
+    await tester.enterText(find.byType(TextField).at(2), 'Biyem-Assi');
+    await tester.tap(find.widgetWithText(FilledButton, 'Terminer'));
     await tester.pumpAndSettle();
 
     expect(downloader.asked, [photo]);

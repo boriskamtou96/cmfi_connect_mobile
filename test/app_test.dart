@@ -230,7 +230,9 @@ void main() {
 
       // the country of the phone number is chosen already
       expect(find.text('Cameroun'), findsOneWidget);
+      await tester.enterText(find.byType(TextField).at(0), 'Yaoundé');
       await tester.enterText(find.byType(TextField).at(1), 'CMFI Yaoundé');
+      await tester.enterText(find.byType(TextField).at(2), 'Biyem-Assi');
       await tester.tap(find.widgetWithText(FilledButton, 'Terminer'));
       await tester.pumpAndSettle();
 
@@ -243,14 +245,19 @@ void main() {
       expect(saved.phoneNumber, '+237690000001');
     });
 
-    testWidgets('the church step can be skipped', (tester) async {
+    testWidgets('the church step asks city, church and assembly: no skip', (
+      tester,
+    ) async {
       final app = await pumpApp(tester);
 
       await fillAccount(tester);
-      await tapText(tester, 'Passer cette étape');
+      expect(find.text('Passer cette étape'), findsNothing);
+      await tester.tap(find.widgetWithText(FilledButton, 'Terminer'));
+      await tester.pumpAndSettle();
 
-      expect(find.text('Bonjour Boris'), findsOneWidget);
+      expect(find.text('Ce champ est obligatoire'), findsNWidgets(3));
       expect(app.profileApi.updates, isEmpty);
+      expect(find.text('Bonjour Boris'), findsNothing);
     });
 
     testWidgets('a number that already has an account says to sign in', (

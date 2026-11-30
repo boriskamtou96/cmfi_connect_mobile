@@ -9,6 +9,7 @@ import '../../../core/storage/preferences.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/countries.dart';
+import '../../../core/utils/phone.dart';
 import '../../../core/widgets/app_back_button.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_toast.dart';
@@ -73,10 +74,14 @@ class ChurchFormScreen extends HookConsumerWidget {
       }
       if (country.value == null) {
         final saved = profile.country?.trim() ?? '';
-        // at sign-up, the country of the phone number is a good first guess
-        country.value = saved.isNotEmpty || isEditing
+        // none yet (the sign-up, an older account): the country of the
+        // member's phone number
+        country.value = saved.isNotEmpty
             ? saved
-            : ref.read(phoneCountryProvider).code;
+            : splitPhone(
+                profile.phoneNumber,
+                ref.read(phoneCountryProvider),
+              ).$1.code;
       }
       for (final (controller, value) in [
         (firstNameController, profile.firstName),
@@ -141,6 +146,7 @@ class ChurchFormScreen extends HookConsumerWidget {
       }
     }
 
+    // city, church and assembly: required (asked on 30/11/2026)
     Widget field(
       String label,
       TextEditingController controller,
@@ -148,12 +154,14 @@ class ChurchFormScreen extends HookConsumerWidget {
       List<String>? autofill,
     }) => LabeledField(
       label: label,
-      child: TextField(
+      child: TextFormField(
         controller: controller,
         textCapitalization: TextCapitalization.words,
         textInputAction: TextInputAction.next,
         autofillHints: autofill,
         decoration: InputDecoration(hintText: hint),
+        validator: (value) =>
+            (value ?? '').trim().isEmpty ? t.validation.required : null,
       ),
     );
 
@@ -339,21 +347,13 @@ class ChurchFormScreen extends HookConsumerWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  // no « Passer cette étape » any more: city, church and
+                  // assembly are required (30/11/2026)
                   AppButton(
                     label: isEditing ? t.common.save : t.auth.church.submit,
                     isLoading: state.isLoading,
                     onPressed: submit,
                   ),
-                  if (!isEditing) ...[
-                    const SizedBox(height: AppSpacing.xs),
-                    TextButton(
-                      onPressed: state.isLoading ? null : openApp,
-                      style: TextButton.styleFrom(
-                        foregroundColor: scheme.onSurfaceVariant,
-                      ),
-                      child: Text(t.auth.church.skip),
-                    ),
-                  ],
                 ],
               ),
             ),

@@ -23,6 +23,7 @@ void main() {
     phoneNumber: '',
     city: 'Yaoundé',
     church: 'PSU-Yaoundé',
+    assembly: 'Biyem-Assi',
   );
 
   testWidgets('login keeps the account, logout forgets it', (tester) async {
@@ -117,9 +118,11 @@ void main() {
     await scrollTo(tester, find.text('Boris Kamtou'));
     await tester.tap(find.text('Boris Kamtou'));
     await tester.pumpAndSettle();
-    // first name, last name, pseudo, city, then the church (the country
-    // is picked in a list)
+    // first name, last name, pseudo, city, church, assembly (the country
+    // is picked in a list); the three last are required
+    await tester.enterText(find.byType(TextField).at(3), 'Yaoundé');
     await tester.enterText(find.byType(TextField).at(4), 'PSU-Yaoundé');
+    await tester.enterText(find.byType(TextField).at(5), 'Biyem-Assi');
     await tester.tap(find.widgetWithText(FilledButton, 'Enregistrer'));
     await tester.pumpAndSettle();
 

@@ -1,5 +1,6 @@
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/features/admin/infrastructure/admin_api.dart';
+import 'package:cmfi_connect/src/features/profile/domain/profile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -37,7 +38,19 @@ void main() {
   });
 
   testWidgets('the pseudo is changed from the profile', (tester) async {
-    final app = await pumpApp(tester, token: 't');
+    // city, church and assembly are required to save the profile
+    final app = await pumpApp(
+      tester,
+      token: 't',
+      profile: const Profile(
+        firstName: 'Boris',
+        lastName: 'Kamtou',
+        phoneNumber: '+237690000001',
+        city: 'Yaoundé',
+        church: 'CMFI Yaoundé',
+        assembly: 'Biyem-Assi',
+      ),
+    );
     await openProfileForm(tester);
     expect(find.text("C'est ton pseudo actuel"), findsOneWidget);
 
@@ -49,7 +62,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(app.membersApi.account.username, 'boris.k');
-    expect(find.text('@boris.k'), findsOneWidget);
+    // shown with the church under the name (« @boris.k · CMFI Yaoundé »)
+    expect(find.textContaining('@boris.k'), findsOneWidget);
   });
 
   testWidgets('a pseudo already taken is said, and not saved', (tester) async {

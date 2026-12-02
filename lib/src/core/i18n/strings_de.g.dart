@@ -2576,7 +2576,7 @@ class _Translations$auth$social$de extends Translations$auth$social$fr {
 	@override String get failed => 'Die Anmeldung hat nicht geklappt. Versuche es erneut.';
 	@override String get expired => 'Die Anmeldung ist abgelaufen. Beginne erneut mit Google oder Apple.';
 	@override String get completeTitle => 'Nur noch ein Schritt';
-	@override String completeText({required Object provider}) => 'Dein ${provider}-Konto ist bestätigt. Gib deinen Namen und deine Nummer an: So findet dich deine Gemeinschaft.';
+	@override String completeText({required Object provider}) => 'Dein ${provider}-Konto ist bestätigt. Gib deinen Namen an; deine Nummer ist freiwillig.';
 	@override String get create => 'Mein Konto erstellen';
 	@override String get phoneTakenTitle => 'Diese Nummer hat schon ein Konto';
 	@override String phoneTakenText({required Object provider}) => 'Gib sein Passwort ein, um es zu verknüpfen: Danach meldest du dich mit ${provider} oder mit deinem Passwort an.';
@@ -5206,7 +5206,7 @@ extension on TranslationsDe {
 			'auth.social.failed' => 'Die Anmeldung hat nicht geklappt. Versuche es erneut.',
 			'auth.social.expired' => 'Die Anmeldung ist abgelaufen. Beginne erneut mit Google oder Apple.',
 			'auth.social.completeTitle' => 'Nur noch ein Schritt',
-			'auth.social.completeText' => ({required Object provider}) => 'Dein ${provider}-Konto ist bestätigt. Gib deinen Namen und deine Nummer an: So findet dich deine Gemeinschaft.',
+			'auth.social.completeText' => ({required Object provider}) => 'Dein ${provider}-Konto ist bestätigt. Gib deinen Namen an; deine Nummer ist freiwillig.',
 			'auth.social.create' => 'Mein Konto erstellen',
 			'auth.social.phoneTakenTitle' => 'Diese Nummer hat schon ein Konto',
 			'auth.social.phoneTakenText' => ({required Object provider}) => 'Gib sein Passwort ein, um es zu verknüpfen: Danach meldest du dich mit ${provider} oder mit deinem Passwort an.',

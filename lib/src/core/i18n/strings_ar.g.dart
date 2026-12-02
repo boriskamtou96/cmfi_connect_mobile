@@ -2900,7 +2900,7 @@ class _Translations$auth$social$ar extends Translations$auth$social$fr {
 	@override String get failed => 'لم يكتمل تسجيل الدخول. حاول مرة أخرى.';
 	@override String get expired => 'انتهت صلاحية تسجيل الدخول. ابدأ من جديد باستخدام Google أو Apple.';
 	@override String get completeTitle => 'خطوة أخيرة';
-	@override String completeText({required Object provider}) => 'تم التحقق من حسابك في ${provider}. أدخل اسمك ورقمك: هكذا يجدك مجتمعك.';
+	@override String completeText({required Object provider}) => 'تم التحقق من حسابك في ${provider}. أدخل اسمك؛ رقمك اختياري.';
 	@override String get create => 'إنشاء حسابي';
 	@override String get phoneTakenTitle => 'لهذا الرقم حساب بالفعل';
 	@override String phoneTakenText({required Object provider}) => 'أدخل كلمة مروره لربطه: ستتمكن بعدها من الدخول باستخدام ${provider} أو بكلمة مرورك.';
@@ -5687,7 +5687,7 @@ extension on TranslationsAr {
 			'auth.social.failed' => 'لم يكتمل تسجيل الدخول. حاول مرة أخرى.',
 			'auth.social.expired' => 'انتهت صلاحية تسجيل الدخول. ابدأ من جديد باستخدام Google أو Apple.',
 			'auth.social.completeTitle' => 'خطوة أخيرة',
-			'auth.social.completeText' => ({required Object provider}) => 'تم التحقق من حسابك في ${provider}. أدخل اسمك ورقمك: هكذا يجدك مجتمعك.',
+			'auth.social.completeText' => ({required Object provider}) => 'تم التحقق من حسابك في ${provider}. أدخل اسمك؛ رقمك اختياري.',
 			'auth.social.create' => 'إنشاء حسابي',
 			'auth.social.phoneTakenTitle' => 'لهذا الرقم حساب بالفعل',
 			'auth.social.phoneTakenText' => ({required Object provider}) => 'أدخل كلمة مروره لربطه: ستتمكن بعدها من الدخول باستخدام ${provider} أو بكلمة مرورك.',

@@ -2576,7 +2576,7 @@ class _Translations$auth$social$es extends Translations$auth$social$fr {
 	@override String get failed => 'No se pudo iniciar sesión. Inténtalo de nuevo.';
 	@override String get expired => 'El inicio de sesión caducó. Vuelve a empezar con Google o Apple.';
 	@override String get completeTitle => 'Solo un paso más';
-	@override String completeText({required Object provider}) => 'Tu cuenta de ${provider} está verificada. Indica tu nombre y tu número: así te encuentra tu comunidad.';
+	@override String completeText({required Object provider}) => 'Tu cuenta de ${provider} está verificada. Indica tu nombre; tu número es opcional.';
 	@override String get create => 'Crear mi cuenta';
 	@override String get phoneTakenTitle => 'Este número ya tiene una cuenta';
 	@override String phoneTakenText({required Object provider}) => 'Escribe su contraseña para vincularla: después podrás entrar con ${provider} o con tu contraseña.';
@@ -5206,7 +5206,7 @@ extension on TranslationsEs {
 			'auth.social.failed' => 'No se pudo iniciar sesión. Inténtalo de nuevo.',
 			'auth.social.expired' => 'El inicio de sesión caducó. Vuelve a empezar con Google o Apple.',
 			'auth.social.completeTitle' => 'Solo un paso más',
-			'auth.social.completeText' => ({required Object provider}) => 'Tu cuenta de ${provider} está verificada. Indica tu nombre y tu número: así te encuentra tu comunidad.',
+			'auth.social.completeText' => ({required Object provider}) => 'Tu cuenta de ${provider} está verificada. Indica tu nombre; tu número es opcional.',
 			'auth.social.create' => 'Crear mi cuenta',
 			'auth.social.phoneTakenTitle' => 'Este número ya tiene una cuenta',
 			'auth.social.phoneTakenText' => ({required Object provider}) => 'Escribe su contraseña para vincularla: después podrás entrar con ${provider} o con tu contraseña.',

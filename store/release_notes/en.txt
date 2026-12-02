@@ -2,7 +2,6 @@ What's new in CMFI Connect
 • Bible games: learning path, daily challenge, leaderboard, « Verset en vol » and the journey to Canaan
 • Prayer: see how many brothers and sisters have prayed today
 • A gentle word if you stop for a few days (can be turned off)
-• Give to CMFI Connect, the amount of your choice
 • Profile: city, church and assembly
 • Bible: bookmark, reading plan from 1 to 730 days, verses shared as images
 • Fixes

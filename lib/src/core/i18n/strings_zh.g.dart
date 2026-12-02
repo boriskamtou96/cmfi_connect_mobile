@@ -2488,7 +2488,7 @@ class _Translations$auth$social$zh extends Translations$auth$social$fr {
 	@override String get failed => '登录未成功，请重试。';
 	@override String get expired => '登录已过期，请重新使用 Google 或 Apple 登录。';
 	@override String get completeTitle => '只差一步';
-	@override String completeText({required Object provider}) => '你的 ${provider} 账号已验证。请填写姓名和号码：你的社区就是这样找到你的。';
+	@override String completeText({required Object provider}) => '你的 ${provider} 账号已验证。请填写姓名；号码可不填。';
 	@override String get create => '创建我的账号';
 	@override String get phoneTakenTitle => '这个号码已有账号';
 	@override String phoneTakenText({required Object provider}) => '输入该账号的密码进行关联：之后你可以用 ${provider} 或密码登录。';
@@ -5078,7 +5078,7 @@ extension on TranslationsZh {
 			'auth.social.failed' => '登录未成功，请重试。',
 			'auth.social.expired' => '登录已过期，请重新使用 Google 或 Apple 登录。',
 			'auth.social.completeTitle' => '只差一步',
-			'auth.social.completeText' => ({required Object provider}) => '你的 ${provider} 账号已验证。请填写姓名和号码：你的社区就是这样找到你的。',
+			'auth.social.completeText' => ({required Object provider}) => '你的 ${provider} 账号已验证。请填写姓名；号码可不填。',
 			'auth.social.create' => '创建我的账号',
 			'auth.social.phoneTakenTitle' => '这个号码已有账号',
 			'auth.social.phoneTakenText' => ({required Object provider}) => '输入该账号的密码进行关联：之后你可以用 ${provider} 或密码登录。',

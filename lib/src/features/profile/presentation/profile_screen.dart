@@ -64,14 +64,16 @@ class ProfileScreen extends ConsumerWidget {
                 child: FadeSlideIn(
                   child: _Details(
                     rows: [
-                      (
-                        icon: AppIcons.phone,
-                        label: t.auth.phone,
-                        // isolated left to right: in Arabic the digits of
-                        // the number would show reversed
-                        value:
-                            '\u2066${formatPhone(profile.phoneNumber)}\u2069',
-                      ),
+                      // none for an account made with Google or Apple
+                      if (profile.phoneNumber.isNotEmpty)
+                        (
+                          icon: AppIcons.phone,
+                          label: t.auth.phone,
+                          // isolated left to right: in Arabic the digits of
+                          // the number would show reversed
+                          value:
+                              '\u2066${formatPhone(profile.phoneNumber)}\u2069',
+                        ),
                       (
                         icon: AppIcons.churchTile,
                         label: t.auth.church.church,

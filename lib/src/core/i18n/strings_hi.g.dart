@@ -2575,7 +2575,7 @@ class _Translations$auth$social$hi extends Translations$auth$social$fr {
 	@override String get failed => 'साइन इन नहीं हो पाया। फिर से कोशिश करें।';
 	@override String get expired => 'साइन इन की समय-सीमा खत्म हो गई। Google या Apple से फिर शुरू करें।';
 	@override String get completeTitle => 'बस एक कदम और';
-	@override String completeText({required Object provider}) => 'आपका ${provider} खाता सत्यापित है। अपना नाम और नंबर दें: इसी से आपका समुदाय आपको ढूँढता है।';
+	@override String completeText({required Object provider}) => 'आपका ${provider} खाता सत्यापित है। अपना नाम दें; नंबर देना वैकल्पिक है।';
 	@override String get create => 'मेरा खाता बनाएँ';
 	@override String get phoneTakenTitle => 'इस नंबर का पहले से एक खाता है';
 	@override String phoneTakenText({required Object provider}) => 'उसे जोड़ने के लिए उसका पासवर्ड डालें: फिर आप ${provider} या अपने पासवर्ड से साइन इन कर सकेंगे।';
@@ -5205,7 +5205,7 @@ extension on TranslationsHi {
 			'auth.social.failed' => 'साइन इन नहीं हो पाया। फिर से कोशिश करें।',
 			'auth.social.expired' => 'साइन इन की समय-सीमा खत्म हो गई। Google या Apple से फिर शुरू करें।',
 			'auth.social.completeTitle' => 'बस एक कदम और',
-			'auth.social.completeText' => ({required Object provider}) => 'आपका ${provider} खाता सत्यापित है। अपना नाम और नंबर दें: इसी से आपका समुदाय आपको ढूँढता है।',
+			'auth.social.completeText' => ({required Object provider}) => 'आपका ${provider} खाता सत्यापित है। अपना नाम दें; नंबर देना वैकल्पिक है।',
 			'auth.social.create' => 'मेरा खाता बनाएँ',
 			'auth.social.phoneTakenTitle' => 'इस नंबर का पहले से एक खाता है',
 			'auth.social.phoneTakenText' => ({required Object provider}) => 'उसे जोड़ने के लिए उसका पासवर्ड डालें: फिर आप ${provider} या अपने पासवर्ड से साइन इन कर सकेंगे।',

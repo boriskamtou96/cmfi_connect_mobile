@@ -92,7 +92,10 @@ class CompleteProfileScreen extends HookConsumerWidget {
       }
       FocusScope.of(context).unfocus();
       final toast = ref.read(toasterProvider).of(context);
-      final number = toInternationalPhone(phone.text, country: country);
+      // optional: an account without a number signs in with Google or Apple
+      final number = phone.text.trim().isEmpty
+          ? ''
+          : toInternationalPhone(phone.text, country: country);
       final api = ref.read(authApiProvider);
       saving.value = true;
       try {
@@ -214,6 +217,7 @@ class CompleteProfileScreen extends HookConsumerWidget {
               country: country,
               onCountryChanged: ref.read(phoneCountryProvider.notifier).save,
               textInputAction: TextInputAction.done,
+              optional: true,
             ),
             if (taken) ...[
               const SizedBox(height: AppSpacing.lg),

@@ -2577,7 +2577,7 @@ class _Translations$auth$social$en extends Translations$auth$social$fr {
 	@override String get failed => 'The sign-in didn\'t go through. Try again.';
 	@override String get expired => 'The sign-in expired. Start again with Google or Apple.';
 	@override String get completeTitle => 'One last step';
-	@override String completeText({required Object provider}) => 'Your ${provider} account is verified. Give your name and your number: that\'s how your community finds you.';
+	@override String completeText({required Object provider}) => 'Your ${provider} account is verified. Give your name; your number is optional.';
 	@override String get create => 'Create my account';
 	@override String get phoneTakenTitle => 'This number already has an account';
 	@override String phoneTakenText({required Object provider}) => 'Enter its password to link it: you can then sign in with ${provider} or with your password.';
@@ -5207,7 +5207,7 @@ extension on TranslationsEn {
 			'auth.social.failed' => 'The sign-in didn\'t go through. Try again.',
 			'auth.social.expired' => 'The sign-in expired. Start again with Google or Apple.',
 			'auth.social.completeTitle' => 'One last step',
-			'auth.social.completeText' => ({required Object provider}) => 'Your ${provider} account is verified. Give your name and your number: that\'s how your community finds you.',
+			'auth.social.completeText' => ({required Object provider}) => 'Your ${provider} account is verified. Give your name; your number is optional.',
 			'auth.social.create' => 'Create my account',
 			'auth.social.phoneTakenTitle' => 'This number already has an account',
 			'auth.social.phoneTakenText' => ({required Object provider}) => 'Enter its password to link it: you can then sign in with ${provider} or with your password.',

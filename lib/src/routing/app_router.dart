@@ -315,8 +315,13 @@ class AppRouter extends RootStackRouter {
       page: ExportReportRoute.page,
       guards: [authGuard, premiumGuard],
     ),
-    // « Faire un don »: an amount chosen, paid by mobile money or card
-    AutoRoute(path: '/donate', page: DonationRoute.page, guards: [authGuard]),
+    // « Faire un don »: an amount chosen, paid by mobile money or card; never
+    // on iPhone (Apple 3.1.1), like the Premium page
+    AutoRoute(
+      path: '/donate',
+      page: DonationRoute.page,
+      guards: [authGuard, premiumPageGuard],
+    ),
     // past days filled from an Excel file
     AutoRoute(
       path: '/reports/import',

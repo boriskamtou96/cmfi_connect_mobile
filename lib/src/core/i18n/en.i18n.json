@@ -206,7 +206,7 @@
       "failed": "The sign-in didn't go through. Try again.",
       "expired": "The sign-in expired. Start again with Google or Apple.",
       "completeTitle": "One last step",
-      "completeText": "Your {provider} account is verified. Give your name and your number: that's how your community finds you.",
+      "completeText": "Your {provider} account is verified. Give your name; your number is optional.",
       "create": "Create my account",
       "phoneTakenTitle": "This number already has an account",
       "phoneTakenText": "Enter its password to link it: you can then sign in with {provider} or with your password.",

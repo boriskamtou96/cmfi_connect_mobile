@@ -65,10 +65,13 @@ class ChangePasswordScreen extends HookConsumerWidget {
                   : null,
               password: password.text,
             );
-        // the number and the password kept for Face ID follow
-        await ref
-            .read(savedLoginProvider.notifier)
-            .remember(changed.phoneNumber, password.text);
+        // the number and the password kept for Face ID follow (an account
+        // made with Google or Apple can have no number: nothing to keep)
+        if (changed.phoneNumber.isNotEmpty) {
+          await ref
+              .read(savedLoginProvider.notifier)
+              .remember(changed.phoneNumber, password.text);
+        }
         ref.invalidate(signedInAccountProvider);
         toast.success(t.done);
         if (!context.mounted) {

@@ -46,6 +46,18 @@ void main() {
     expect(app.analytics.of('donate_opened'), hasLength(1));
   });
 
+  testWidgets('no gift on iPhone (Apple 3.1.1): no line in « Vous », and '
+      'the donation page opens nothing', (tester) async {
+    final app = await pumpApp(tester, token: 't', premiumForEveryone: true);
+    await openMenu(tester);
+    expect(find.text('Faire un don'), findsNothing);
+
+    // ignore: unawaited_futures
+    app.container.read(appRouterProvider).push(const DonationRoute());
+    await tester.pumpAndSettle();
+    expect(find.byType(DonationScreen), findsNothing);
+  });
+
   testWidgets('an amount typed is given by mobile money; once received, a '
       'thank you', (tester) async {
     final app = await _open(tester);

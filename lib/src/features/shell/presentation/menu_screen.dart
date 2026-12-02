@@ -440,28 +440,33 @@ class MenuScreen extends ConsumerWidget {
                             ],
                           ),
                         ],
-                        const SizedBox(height: AppSpacing.lg),
-                        SectionCard(
-                          children: [
-                            MenuTile(
-                              icon: AppIcons.donateTile,
-                              title: t.donation.title,
-                              subtitle: t.donation.menuHint,
-                              // Buy Me a Coffee, in the browser (the money is
-                              // given outside the app, as Apple wants)
-                              onTap: () {
-                                ref
-                                    .read(analyticsProvider)
-                                    .log('donate_opened');
-                                unawaited(
+                        // not on iPhone (Apple 3.1.1, 02/12/2026): a gift
+                        // outside the App Store is refused, and the App
+                        // Store sells nothing yet
+                        if (!premiumForEveryone) ...[
+                          const SizedBox(height: AppSpacing.lg),
+                          SectionCard(
+                            children: [
+                              MenuTile(
+                                icon: AppIcons.donateTile,
+                                title: t.donation.title,
+                                subtitle: t.donation.menuHint,
+                                // Buy Me a Coffee, in the browser (the money is
+                                // given outside the app, as Apple wants)
+                                onTap: () {
                                   ref
-                                      .read(linkLauncherProvider)
-                                      .open(Uri.parse(AppConfig.donationUrl)),
-                                );
-                              },
-                            ),
-                          ],
-                        ),
+                                      .read(analyticsProvider)
+                                      .log('donate_opened');
+                                  unawaited(
+                                    ref
+                                        .read(linkLauncherProvider)
+                                        .open(Uri.parse(AppConfig.donationUrl)),
+                                  );
+                                },
+                              ),
+                            ],
+                          ),
+                        ],
                         // the dev app only: Premium bought in the Test Store
                         // forgotten, to buy it again (18/11/2026)
                         if (devSubscription.dev &&

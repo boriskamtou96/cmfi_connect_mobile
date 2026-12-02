@@ -105,6 +105,25 @@ void main() {
     expect(find.text('Ton église'), findsOneWidget);
   });
 
+  testWidgets('Google the first time: the number is optional (Apple 5.1.1)', (
+    tester,
+  ) async {
+    final app = await pumpApp(
+      tester,
+      socialSignIn: FakeSocialSignIn(next: paul),
+    );
+    await openLogin(tester);
+    await tester.ensureVisible(find.text('Continuer avec Google'));
+    await tester.tap(find.text('Continuer avec Google'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('(facultatif)'), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilledButton, 'Créer mon compte'));
+    await tester.pumpAndSettle();
+    expect(app.authApi.socialRegistered, [('firebase:google', '')]);
+    expect(find.text('Ton église'), findsOneWidget);
+  });
+
   testWidgets('the welcome screen: round Google and Apple buttons', (
     tester,
   ) async {

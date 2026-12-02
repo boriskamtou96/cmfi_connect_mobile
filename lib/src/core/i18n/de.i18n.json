@@ -206,7 +206,7 @@
       "failed": "Die Anmeldung hat nicht geklappt. Versuche es erneut.",
       "expired": "Die Anmeldung ist abgelaufen. Beginne erneut mit Google oder Apple.",
       "completeTitle": "Nur noch ein Schritt",
-      "completeText": "Dein {provider}-Konto ist bestätigt. Gib deinen Namen und deine Nummer an: So findet dich deine Gemeinschaft.",
+      "completeText": "Dein {provider}-Konto ist bestätigt. Gib deinen Namen an; deine Nummer ist freiwillig.",
       "create": "Mein Konto erstellen",
       "phoneTakenTitle": "Diese Nummer hat schon ein Konto",
       "phoneTakenText": "Gib sein Passwort ein, um es zu verknüpfen: Danach meldest du dich mit {provider} oder mit deinem Passwort an.",

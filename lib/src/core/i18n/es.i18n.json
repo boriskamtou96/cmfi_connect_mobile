@@ -206,7 +206,7 @@
       "failed": "No se pudo iniciar sesión. Inténtalo de nuevo.",
       "expired": "El inicio de sesión caducó. Vuelve a empezar con Google o Apple.",
       "completeTitle": "Solo un paso más",
-      "completeText": "Tu cuenta de {provider} está verificada. Indica tu nombre y tu número: así te encuentra tu comunidad.",
+      "completeText": "Tu cuenta de {provider} está verificada. Indica tu nombre; tu número es opcional.",
       "create": "Crear mi cuenta",
       "phoneTakenTitle": "Este número ya tiene una cuenta",
       "phoneTakenText": "Escribe su contraseña para vincularla: después podrás entrar con {provider} o con tu contraseña.",

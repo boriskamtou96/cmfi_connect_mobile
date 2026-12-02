@@ -61,8 +61,9 @@ class AuthApi {
     return LoginResponse.fromJson(response.content);
   });
 
-  /// The account of a Google or Apple account, signed in. 409 PHONE_TAKEN
-  /// when the number has an account: [socialLink] with its password.
+  /// The account of a Google or Apple account, signed in. [phoneNumber] is
+  /// optional (empty: not sent). 409 PHONE_TAKEN when the number has an
+  /// account: [socialLink] with its password.
   Future<LoginResponse> socialRegister({
     required String firebaseToken,
     required String firstName,
@@ -75,7 +76,7 @@ class AuthApi {
         'firebase_token': firebaseToken,
         'first_name': firstName,
         'last_name': lastName,
-        'phone_number': phoneNumber,
+        if (phoneNumber.isNotEmpty) 'phone_number': phoneNumber,
       },
     );
     return LoginResponse.fromJson(response.content);

@@ -11,7 +11,8 @@ import 'app_router.dart';
 /// notification of the end of the year).
 /// On the Premium page: nothing to buy while Premium is free for everyone
 /// (the iPhone for now): a notification, the widget or a link leading there
-/// opens nothing.
+/// opens nothing. The donation page too: Apple refuses a gift on iPhone
+/// that is not an App Store purchase (3.1.1).
 class PremiumPageGuard extends AutoRouteGuard {
   PremiumPageGuard(this._ref);
 

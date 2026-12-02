@@ -5489,8 +5489,8 @@ class Translations$auth$social$fr {
 	/// fr: 'Plus qu'une étape'
 	String get completeTitle => 'Plus qu\'une étape';
 
-	/// fr: 'Ton compte {provider} est vérifié. Indique ton nom et ton numéro : c'est ainsi que ta communauté te retrouve.'
-	String completeText({required Object provider}) => 'Ton compte ${provider} est vérifié. Indique ton nom et ton numéro : c\'est ainsi que ta communauté te retrouve.';
+	/// fr: 'Ton compte {provider} est vérifié. Indique ton nom ; ton numéro est facultatif.'
+	String completeText({required Object provider}) => 'Ton compte ${provider} est vérifié. Indique ton nom ; ton numéro est facultatif.';
 
 	/// fr: 'Créer mon compte'
 	String get create => 'Créer mon compte';
@@ -9957,7 +9957,7 @@ extension on Translations {
 			'auth.social.failed' => 'La connexion n\'a pas abouti. Réessaie.',
 			'auth.social.expired' => 'La connexion a expiré. Recommence avec Google ou Apple.',
 			'auth.social.completeTitle' => 'Plus qu\'une étape',
-			'auth.social.completeText' => ({required Object provider}) => 'Ton compte ${provider} est vérifié. Indique ton nom et ton numéro : c\'est ainsi que ta communauté te retrouve.',
+			'auth.social.completeText' => ({required Object provider}) => 'Ton compte ${provider} est vérifié. Indique ton nom ; ton numéro est facultatif.',
 			'auth.social.create' => 'Créer mon compte',
 			'auth.social.phoneTakenTitle' => 'Ce numéro a déjà un compte',
 			'auth.social.phoneTakenText' => ({required Object provider}) => 'Entre son mot de passe pour le relier : tu pourras ensuite te connecter avec ${provider} ou avec ton mot de passe.',

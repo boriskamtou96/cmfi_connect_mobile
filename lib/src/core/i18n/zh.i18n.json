@@ -206,7 +206,7 @@
       "failed": "登录未成功，请重试。",
       "expired": "登录已过期，请重新使用 Google 或 Apple 登录。",
       "completeTitle": "只差一步",
-      "completeText": "你的 {provider} 账号已验证。请填写姓名和号码：你的社区就是这样找到你的。",
+      "completeText": "你的 {provider} 账号已验证。请填写姓名；号码可不填。",
       "create": "创建我的账号",
       "phoneTakenTitle": "这个号码已有账号",
       "phoneTakenText": "输入该账号的密码进行关联：之后你可以用 {provider} 或密码登录。",

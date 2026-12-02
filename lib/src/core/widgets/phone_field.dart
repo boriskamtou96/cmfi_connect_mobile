@@ -17,6 +17,7 @@ class PhoneField extends StatelessWidget {
     required this.country,
     required this.onCountryChanged,
     this.lenient = false,
+    this.optional = false,
     this.textInputAction = TextInputAction.next,
     this.label,
     this.helperText,
@@ -29,6 +30,10 @@ class PhoneField extends StatelessWidget {
 
   /// Only checks the length (sign-in: an existing account is never refused).
   final bool lenient;
+
+  /// Left empty, the field is valid (an account made with Google or Apple:
+  /// Apple refuses a number required for nothing, 5.1.1 v).
+  final bool optional;
   final TextInputAction textInputAction;
 
   /// « Téléphone » by default; a payment says « Numéro mobile money ».
@@ -75,7 +80,9 @@ class PhoneField extends StatelessWidget {
     }
 
     return LabeledField(
-      label: label ?? t.auth.phone,
+      label:
+          label ??
+          (optional ? '${t.auth.phone} ${t.common.optional}' : t.auth.phone),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -147,7 +154,7 @@ class PhoneField extends StatelessWidget {
               validator: (value) {
                 final digits = (value ?? '').replaceAll(RegExp('[^0-9]'), '');
                 if (digits.isEmpty) {
-                  return t.validation.phoneRequired;
+                  return optional ? null : t.validation.phoneRequired;
                 }
                 return isValidPhone(value!, country, lenient: lenient)
                     ? null

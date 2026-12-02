@@ -206,7 +206,7 @@
       "failed": "La connexion n'a pas abouti. Réessaie.",
       "expired": "La connexion a expiré. Recommence avec Google ou Apple.",
       "completeTitle": "Plus qu'une étape",
-      "completeText": "Ton compte {provider} est vérifié. Indique ton nom et ton numéro : c'est ainsi que ta communauté te retrouve.",
+      "completeText": "Ton compte {provider} est vérifié. Indique ton nom ; ton numéro est facultatif.",
       "create": "Créer mon compte",
       "phoneTakenTitle": "Ce numéro a déjà un compte",
       "phoneTakenText": "Entre son mot de passe pour le relier : tu pourras ensuite te connecter avec {provider} ou avec ton mot de passe.",

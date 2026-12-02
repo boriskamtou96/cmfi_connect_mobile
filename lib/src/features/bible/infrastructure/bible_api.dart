@@ -40,6 +40,28 @@ class BibleApi {
     return response.data!['chapter'] as Map<String, dynamic>;
   });
 
+  /// A chapter in its original language, word by word (the Berean
+  /// Interlinear, public domain: Hebrew for the Old Testament, Greek for the
+  /// New), as the API writes it ({number, content: [{verse, words}]}), to
+  /// keep and read.
+  Future<Map<String, dynamic>> originalChapter(String book, int number) =>
+      apiCall(() async {
+        final response = await _dio.get<Map<String, dynamic>>(
+          '$base/d/bsb-interlinear/$book/$number.json',
+        );
+        return response.data!['chapter'] as Map<String, dynamic>;
+      });
+
+  /// A Strong number ("G0026", "H0430") in the STEPBible Brief Lexicons
+  /// (CC BY 4.0), as the API writes it ({entry: {id, senses}}), to keep and
+  /// read. A number the lexicon doesn't have: ApiException (404).
+  Future<Map<String, dynamic>> lexiconEntry(String strong) => apiCall(() async {
+    final response = await _dio.get<Map<String, dynamic>>(
+      '$base/d/stepbible-lexicon/lexicon/$strong.json',
+    );
+    return {'entry': response.data!['entry']};
+  });
+
   /// The whole of [version] (about 7 MB): the raw bytes, kept as they are.
   Future<List<int>> complete(
     String version, {

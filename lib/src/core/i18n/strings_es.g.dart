@@ -70,6 +70,7 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shortcuts$es shortcuts = _Translations$shortcuts$es._(_root);
 	@override late final _Translations$blocking$es blocking = _Translations$blocking$es._(_root);
 	@override late final _Translations$verses$es verses = _Translations$verses$es._(_root);
+	@override late final _Translations$bibleStudy$es bibleStudy = _Translations$bibleStudy$es._(_root);
 	@override late final _Translations$bible$es bible = _Translations$bible$es._(_root);
 	@override late final _Translations$profilePhoto$es profilePhoto = _Translations$profilePhoto$es._(_root);
 	@override late final _Translations$disciples$es disciples = _Translations$disciples$es._(_root);
@@ -1102,6 +1103,37 @@ class _Translations$verses$es extends Translations$verses$fr {
 	@override String get style => 'Estilo';
 	@override String get styleQuote => 'Cita';
 	@override String get styleCard => 'Tarjeta';
+}
+
+// Path: bibleStudy
+class _Translations$bibleStudy$es extends Translations$bibleStudy$fr {
+	_Translations$bibleStudy$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get study => 'Estudiar';
+	@override String studyOf({required Object passage}) => 'Estudio · ${passage}';
+	@override String get dictionary => 'Diccionario';
+	@override String get original => 'Griego y hebreo';
+	@override String get dictionaryTitle => 'Diccionario bíblico';
+	@override String get dictionaryHint => 'Una persona, un lugar, una noción…';
+	@override String get dictionaryTip => 'Busca una persona, un lugar o una noción de la Biblia: Abraham, Jerusalén, gracia…';
+	@override String dictionaryNone({required Object query}) => 'Nada en el diccionario para «${query}».';
+	@override String dictionaryOf({required Object word}) => 'Diccionario bíblico: «${word}»';
+	@override String get noEntries => 'El diccionario no tiene artículos sobre estos versículos.';
+	@override String get inEnglish => 'Por ahora, los artículos están en inglés.';
+	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, dominio público), vía Theographic Bible Metadata (CC BY-SA 4.0)';
+	@override String get hebrew => 'Hebreo';
+	@override String get greek => 'Griego';
+	@override String verseIn({required Object n, required Object language}) => 'Versículo ${n} · ${language}';
+	@override String get noOriginal => 'No hay texto original para este versículo.';
+	@override String get tapWord => 'Toca una palabra para ver su definición.';
+	@override String get glossesInEnglish => 'La traducción palabra por palabra y las definiciones están en inglés.';
+	@override String get originalSource => 'Texto original y análisis: Berean Interlinear Bible (dominio público)';
+	@override String strong({required Object number}) => 'Strong ${number}';
+	@override String get lexiconMissing => 'El léxico no tiene artículo para esta palabra.';
+	@override String get lexiconSource => 'Léxico: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)';
 }
 
 // Path: bible
@@ -7498,6 +7530,28 @@ extension on TranslationsEs {
 			'verses.style' => 'Estilo',
 			'verses.styleQuote' => 'Cita',
 			'verses.styleCard' => 'Tarjeta',
+			'bibleStudy.study' => 'Estudiar',
+			'bibleStudy.studyOf' => ({required Object passage}) => 'Estudio · ${passage}',
+			'bibleStudy.dictionary' => 'Diccionario',
+			'bibleStudy.original' => 'Griego y hebreo',
+			'bibleStudy.dictionaryTitle' => 'Diccionario bíblico',
+			'bibleStudy.dictionaryHint' => 'Una persona, un lugar, una noción…',
+			'bibleStudy.dictionaryTip' => 'Busca una persona, un lugar o una noción de la Biblia: Abraham, Jerusalén, gracia…',
+			'bibleStudy.dictionaryNone' => ({required Object query}) => 'Nada en el diccionario para «${query}».',
+			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Diccionario bíblico: «${word}»',
+			'bibleStudy.noEntries' => 'El diccionario no tiene artículos sobre estos versículos.',
+			'bibleStudy.inEnglish' => 'Por ahora, los artículos están en inglés.',
+			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, dominio público), vía Theographic Bible Metadata (CC BY-SA 4.0)',
+			'bibleStudy.hebrew' => 'Hebreo',
+			'bibleStudy.greek' => 'Griego',
+			'bibleStudy.verseIn' => ({required Object n, required Object language}) => 'Versículo ${n} · ${language}',
+			'bibleStudy.noOriginal' => 'No hay texto original para este versículo.',
+			'bibleStudy.tapWord' => 'Toca una palabra para ver su definición.',
+			'bibleStudy.glossesInEnglish' => 'La traducción palabra por palabra y las definiciones están en inglés.',
+			'bibleStudy.originalSource' => 'Texto original y análisis: Berean Interlinear Bible (dominio público)',
+			'bibleStudy.strong' => ({required Object number}) => 'Strong ${number}',
+			'bibleStudy.lexiconMissing' => 'El léxico no tiene artículo para esta palabra.',
+			'bibleStudy.lexiconSource' => 'Léxico: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)',
 			'bible.title' => 'Biblia',
 			'bible.books' => 'Libros',
 			'bible.oldTestament' => 'Antiguo Testamento',
@@ -7572,6 +7626,8 @@ extension on TranslationsEs {
 			'bible.exactWord' => 'Esta palabra',
 			'bible.startsWith' => 'Empieza por…',
 			'bible.occurrences' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'vez', other: 'veces', ), 
+			_ => null,
+		} ?? switch (path) {
 			'bible.inVerses' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'en ${n} versículo', other: 'en ${n} versículos', ), 
 			'bible.spread' => 'Dónde aparece esta palabra',
 			'bible.forms' => 'Formas encontradas',
@@ -7594,8 +7650,6 @@ extension on TranslationsEs {
 			'bible.listen.families.apostolic' => 'Hechos y Epístolas',
 			'bible.listen.families.revelation' => 'Apocalipsis',
 			'bible.listen.back15' => 'Retroceder 15 segundos',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.forward15' => 'Avanzar 15 segundos',
 			'bible.listen.previousChapter' => 'Capítulo anterior',
 			'bible.listen.nextChapter' => 'Capítulo siguiente',
@@ -8086,6 +8140,8 @@ extension on TranslationsEs {
 			'teachings.cancelDownload' => 'Detener la descarga',
 			'teachings.removeDownload' => 'Quitar del teléfono',
 			'teachings.share' => 'Compartir',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.back15' => 'Retroceder 15 segundos',
 			'teachings.forward15' => 'Avanzar 15 segundos',
 			'teachings.speed' => ({required Object speed}) => 'Velocidad ${speed}',
@@ -8108,8 +8164,6 @@ extension on TranslationsEs {
 			'teachings.showResults' => 'Mostrar',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'Día ${day}, mensaje ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} min',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} h ${m}',
 			'teachings.left' => ({required Object time}) => 'Quedan ${time}',
 			'teachings.nowPlaying' => 'En curso',
@@ -8600,6 +8654,8 @@ extension on TranslationsEs {
 			'finances.advice.benchmarkWants' => ({required Object percent}) => 'Referencia: ${percent} como máximo para todos tus gustos (salidas, ropa).',
 			'finances.advice.benchmarkFood' => 'A menudo del 10 al 15 % del ingreso; más cuando el ingreso es pequeño.',
 			'finances.advice.sourceRamsey' => 'Fuente: Ramsey Solutions.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.sourceHousing' => 'Fuente: Ramsey Solutions. Por encima del 30 %, se dice que un hogar está «sobrecargado» (norma HUD, Estados Unidos).',
 			'finances.advice.sourceWants' => 'Fuente: la regla 50/30/20 de E. Warren y A. Warren Tyagi, «All Your Worth» (2005).',
 			'finances.advice.sourceFood' => 'Referencia habitual, sin una fuente única.',
@@ -8622,8 +8678,6 @@ extension on TranslationsEs {
 			'finances.advice.over100' => ({required Object percent}) => 'El total supera el 100 %: quita ${percent}.',
 			'finances.advice.apply' => 'Aplicar',
 			'finances.advice.applied' => 'Plan aplicado',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.needIncome' => 'El plan aconsejado reparte el ingreso del mes: anota primero el tuyo.',
 			'finances.advice.noteIncome' => 'Anotar mi ingreso',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'Monto fijo conservado: ${amount}',
@@ -9114,6 +9168,8 @@ extension on TranslationsEs {
 			'donation.waitingCard' => 'Introduce tu tarjeta en la página de pago segura. Tu ofrenda se confirma aquí en cuanto se recibe el pago.',
 			'donation.thanksTitle' => '¡Gracias por tu ofrenda!',
 			'donation.thanksText' => ({required Object amount}) => 'Tu ofrenda de ${amount} se ha recibido. Que el Señor te lo devuelva al ciento por uno.',
+			_ => null,
+		} ?? switch (path) {
 			'donation.verse' => '«Dios ama el dador alegre.» (2 Corintios 9:7)',
 			'donation.done' => 'Terminar',
 			'tour.skip' => 'Omitir',
@@ -9136,8 +9192,6 @@ extension on TranslationsEs {
 			'tour.spaces.donate' => 'Donar',
 			'tour.spaces.premium' => 'Premium',
 			'tour.spaces.documents' => 'Nuestros documentos',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.notifications' => 'Notificaciones',
 			'tour.steps.homeDay.title' => 'Tu día de un vistazo',
 			'tour.steps.homeDay.text' => 'El anillo dorado se llena con tu informe diario. Al lado: tus metas, tus retiros, tu racha y los días de tu semana.',

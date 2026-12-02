@@ -177,6 +177,36 @@ class FakeBibleApi implements BibleApi {
     return sampleBibleChapter(book, number);
   }
 
+  /// "JHN.3", "G0026": the original chapters and lexicon articles fetched.
+  final originalsAsked = <String>[];
+  final lexiconAsked = <String>[];
+
+  @override
+  Future<Map<String, dynamic>> originalChapter(String book, int number) async {
+    if (offline) {
+      throw const NetworkException();
+    }
+    originalsAsked.add('$book.$number');
+    return sampleOriginalChapter(book, number);
+  }
+
+  @override
+  Future<Map<String, dynamic>> lexiconEntry(String strong) async {
+    if (offline) {
+      throw const NetworkException();
+    }
+    lexiconAsked.add(strong);
+    final entry = sampleLexicon[strong];
+    if (entry == null) {
+      throw const ApiException(
+        status: 404,
+        code: 'NOT_FOUND',
+        message: 'not found',
+      );
+    }
+    return {'entry': entry};
+  }
+
   @override
   Future<List<int>> complete(
     String version, {
@@ -276,3 +306,68 @@ class FakeBibleAudioFiles implements BibleAudioFiles {
     sizes.removeWhere((key, _) => key.startsWith(prefix));
   }
 }
+
+/// John 3:16 in Greek (the first words), as the Berean Interlinear gives it;
+/// any other chapter has no verse.
+Map<String, dynamic> sampleOriginalChapter(String book, int number) => {
+  'number': number,
+  'content': [
+    if (book == 'JHN' && number == 3)
+      {
+        'verse': 16,
+        'words': [
+          {
+            'pos': 1,
+            'language': 'greek',
+            'text': 'Οὕτως',
+            'transliteration': 'Houtōs',
+            'parsing': 'Adv',
+            'parsingFull': 'Adverb',
+            'strongs': 'G3779',
+            'gloss': 'so',
+          },
+          {
+            'pos': 2,
+            'language': 'greek',
+            'text': 'γὰρ',
+            'transliteration': 'gar',
+            'parsing': 'Conj',
+            'parsingFull': 'Conjunction',
+            'strongs': 'G1063',
+            'gloss': 'For',
+          },
+          {
+            'pos': 3,
+            'language': 'greek',
+            'text': 'ἠγάπησεν',
+            'transliteration': 'ēgapēsen',
+            'parsing': 'V-AIA-3S',
+            'parsingFull':
+                'Verb - Aorist Indicative Active - 3rd Person Singular',
+            'strongs': 'G0025',
+            'gloss': 'loved',
+          },
+        ],
+      },
+  ],
+};
+
+/// The lexicon articles of the sample: "to love" only.
+const sampleLexicon = <String, Map<String, dynamic>>{
+  'G0025': {
+    'id': 'G0025',
+    'language': 'greek',
+    'senses': [
+      {
+        'id': 'G0025',
+        'language': 'greek',
+        'lemma': 'ἀγαπάω',
+        'transliteration': 'agapaō',
+        'partOfSpeech': 'V',
+        'gloss': 'to love',
+        'definition':
+            'ἀγαπάω, -ῶ\n\nto love, __1. of human love;\n\n__2. of the love of God.',
+      },
+    ],
+  },
+};

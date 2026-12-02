@@ -70,6 +70,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shortcuts$zh shortcuts = _Translations$shortcuts$zh._(_root);
 	@override late final _Translations$blocking$zh blocking = _Translations$blocking$zh._(_root);
 	@override late final _Translations$verses$zh verses = _Translations$verses$zh._(_root);
+	@override late final _Translations$bibleStudy$zh bibleStudy = _Translations$bibleStudy$zh._(_root);
 	@override late final _Translations$bible$zh bible = _Translations$bible$zh._(_root);
 	@override late final _Translations$profilePhoto$zh profilePhoto = _Translations$profilePhoto$zh._(_root);
 	@override late final _Translations$disciples$zh disciples = _Translations$disciples$zh._(_root);
@@ -1078,6 +1079,37 @@ class _Translations$verses$zh extends Translations$verses$fr {
 	@override String get style => '样式';
 	@override String get styleQuote => '引文';
 	@override String get styleCard => '卡片';
+}
+
+// Path: bibleStudy
+class _Translations$bibleStudy$zh extends Translations$bibleStudy$fr {
+	_Translations$bibleStudy$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get study => '研读';
+	@override String studyOf({required Object passage}) => '研读 · ${passage}';
+	@override String get dictionary => '词典';
+	@override String get original => '希腊文与希伯来文';
+	@override String get dictionaryTitle => '圣经词典';
+	@override String get dictionaryHint => '人物、地点、概念…';
+	@override String get dictionaryTip => '查找圣经中的人物、地点或概念：亚伯拉罕、耶路撒冷、恩典…';
+	@override String dictionaryNone({required Object query}) => '词典中没有“${query}”。';
+	@override String dictionaryOf({required Object word}) => '圣经词典：“${word}”';
+	@override String get noEntries => '词典中没有关于这些经文的条目。';
+	@override String get inEnglish => '条目目前为英文。';
+	@override String get dictionarySource => 'Easton\'s Bible Dictionary（1897，公有领域），来自 Theographic Bible Metadata（CC BY-SA 4.0）';
+	@override String get hebrew => '希伯来文';
+	@override String get greek => '希腊文';
+	@override String verseIn({required Object n, required Object language}) => '第 ${n} 节 · ${language}';
+	@override String get noOriginal => '这节经文没有原文。';
+	@override String get tapWord => '点按一个词查看释义。';
+	@override String get glossesInEnglish => '逐词翻译和释义为英文。';
+	@override String get originalSource => '原文与语法分析：Berean Interlinear Bible（公有领域）';
+	@override String strong({required Object number}) => '斯特朗 ${number}';
+	@override String get lexiconMissing => '词库中没有这个词的条目。';
+	@override String get lexiconSource => '词库：STEPBible.org / Tyndale House, Cambridge（CC BY 4.0）';
 }
 
 // Path: bible
@@ -7351,6 +7383,28 @@ extension on TranslationsZh {
 			'verses.style' => '样式',
 			'verses.styleQuote' => '引文',
 			'verses.styleCard' => '卡片',
+			'bibleStudy.study' => '研读',
+			'bibleStudy.studyOf' => ({required Object passage}) => '研读 · ${passage}',
+			'bibleStudy.dictionary' => '词典',
+			'bibleStudy.original' => '希腊文与希伯来文',
+			'bibleStudy.dictionaryTitle' => '圣经词典',
+			'bibleStudy.dictionaryHint' => '人物、地点、概念…',
+			'bibleStudy.dictionaryTip' => '查找圣经中的人物、地点或概念：亚伯拉罕、耶路撒冷、恩典…',
+			'bibleStudy.dictionaryNone' => ({required Object query}) => '词典中没有“${query}”。',
+			'bibleStudy.dictionaryOf' => ({required Object word}) => '圣经词典：“${word}”',
+			'bibleStudy.noEntries' => '词典中没有关于这些经文的条目。',
+			'bibleStudy.inEnglish' => '条目目前为英文。',
+			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary（1897，公有领域），来自 Theographic Bible Metadata（CC BY-SA 4.0）',
+			'bibleStudy.hebrew' => '希伯来文',
+			'bibleStudy.greek' => '希腊文',
+			'bibleStudy.verseIn' => ({required Object n, required Object language}) => '第 ${n} 节 · ${language}',
+			'bibleStudy.noOriginal' => '这节经文没有原文。',
+			'bibleStudy.tapWord' => '点按一个词查看释义。',
+			'bibleStudy.glossesInEnglish' => '逐词翻译和释义为英文。',
+			'bibleStudy.originalSource' => '原文与语法分析：Berean Interlinear Bible（公有领域）',
+			'bibleStudy.strong' => ({required Object number}) => '斯特朗 ${number}',
+			'bibleStudy.lexiconMissing' => '词库中没有这个词的条目。',
+			'bibleStudy.lexiconSource' => '词库：STEPBible.org / Tyndale House, Cambridge（CC BY 4.0）',
 			'bible.title' => '圣经',
 			'bible.books' => '书卷',
 			'bible.oldTestament' => '旧约',
@@ -7425,6 +7479,8 @@ extension on TranslationsZh {
 			'bible.exactWord' => '这个词',
 			'bible.startsWith' => '开头为…',
 			'bible.occurrences' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '次', ), 
+			_ => null,
+		} ?? switch (path) {
 			'bible.inVerses' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '出现在 ${n} 节经文中', ), 
 			'bible.spread' => '这个词出现的位置',
 			'bible.forms' => '找到的形式',
@@ -7447,8 +7503,6 @@ extension on TranslationsZh {
 			'bible.listen.families.apostolic' => '使徒行传与书信',
 			'bible.listen.families.revelation' => '启示录',
 			'bible.listen.back15' => '后退 15 秒',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.forward15' => '前进 15 秒',
 			'bible.listen.previousChapter' => '上一章',
 			'bible.listen.nextChapter' => '下一章',
@@ -7939,6 +7993,8 @@ extension on TranslationsZh {
 			'teachings.cancelDownload' => '停止下载',
 			'teachings.removeDownload' => '从手机移除',
 			'teachings.share' => '分享',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.back15' => '后退 15 秒',
 			'teachings.forward15' => '前进 15 秒',
 			'teachings.speed' => ({required Object speed}) => '速度 ${speed}',
@@ -7961,8 +8017,6 @@ extension on TranslationsZh {
 			'teachings.showResults' => '显示',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => '第 ${day} 天，第 ${n} 篇',
 			'teachings.minutes' => ({required Object n}) => '${n} 分钟',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} 小时 ${m} 分',
 			'teachings.left' => ({required Object time}) => '剩余 ${time}',
 			'teachings.nowPlaying' => '正在播放',
@@ -8453,6 +8507,8 @@ extension on TranslationsZh {
 			'finances.advice.benchmarkWants' => ({required Object percent}) => '参考值：所有想要的开销（外出、衣着）最多 ${percent}。',
 			'finances.advice.benchmarkFood' => '通常占收入的 10% 到 15%；收入少时会更多。',
 			'finances.advice.sourceRamsey' => '来源：Ramsey Solutions。',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.sourceHousing' => '来源：Ramsey Solutions。超过 30% 的家庭被称为“负担过重”（美国 HUD 标准）。',
 			'finances.advice.sourceWants' => '来源：E. Warren 与 A. Warren Tyagi 的 50/30/20 法则，《All Your Worth》（2005）。',
 			'finances.advice.sourceFood' => '常见的参考值，没有单一来源。',
@@ -8475,8 +8531,6 @@ extension on TranslationsZh {
 			'finances.advice.over100' => ({required Object percent}) => '合计超过 100%：请减去 ${percent}。',
 			'finances.advice.apply' => '应用',
 			'finances.advice.applied' => '计划已应用',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.needIncome' => '建议计划分配的是本月收入：请先记下你的收入。',
 			'finances.advice.noteIncome' => '记下我的收入',
 			'finances.advice.fixedKept' => ({required Object amount}) => '保留固定金额：${amount}',
@@ -8967,6 +9021,8 @@ extension on TranslationsZh {
 			'donation.waitingSlow' => '仍在等待。付款一到，你的奉献就会被记录，即使你关闭此页面。',
 			'donation.waitingCard' => '请在安全的付款页面输入你的银行卡。收到付款后，你的奉献会在这里确认。',
 			'donation.thanksTitle' => '感谢你的奉献！',
+			_ => null,
+		} ?? switch (path) {
 			'donation.thanksText' => ({required Object amount}) => '已收到你 ${amount} 的奉献。愿主百倍地报答你。',
 			'donation.verse' => '“捐得乐意的人是神所喜爱的。”（哥林多后书 9:7）',
 			'donation.done' => '完成',
@@ -8989,8 +9045,6 @@ extension on TranslationsZh {
 			'tour.spaces.events' => '活动',
 			'tour.spaces.donate' => '奉献',
 			'tour.spaces.premium' => 'Premium',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.documents' => '我们的文档',
 			'tour.spaces.notifications' => '通知',
 			'tour.steps.homeDay.title' => '一眼看清你的一天',

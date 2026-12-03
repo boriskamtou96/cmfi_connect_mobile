@@ -4318,6 +4318,8 @@ class _Translations$bible$v2$editor$zh extends Translations$bible$v2$editor$fr {
 	@override String get keepWriting => '继续书写';
 	@override String get more => '更多选项';
 	@override String get quoteOffline => '离线时无法显示这段经文的文字。';
+	@override String get invalidLink => '此链接没有指向任何经文段落。';
+	@override String get deleteFailed => '无法删除笔记，请再试一次。';
 }
 
 // Path: journey.steps.firstReport
@@ -6503,6 +6505,8 @@ extension on TranslationsZh {
 			'bible.v2.editor.keepWriting' => '继续书写',
 			'bible.v2.editor.more' => '更多选项',
 			'bible.v2.editor.quoteOffline' => '离线时无法显示这段经文的文字。',
+			'bible.v2.editor.invalidLink' => '此链接没有指向任何经文段落。',
+			'bible.v2.editor.deleteFailed' => '无法删除笔记，请再试一次。',
 			'profilePhoto.title' => '头像',
 			'profilePhoto.add' => '添加头像',
 			'profilePhoto.change' => '更换头像',
@@ -7007,10 +7011,10 @@ extension on TranslationsZh {
 			'fasts.endBody' => '愿主垂听你的祷告。',
 			'fasts.channel' => '我的禁食',
 			'fasts.homeTitle' => ({required Object day, required Object total}) => '禁食 · 第 ${day}/${total} 天',
-			'fasts.homeText' => ({required Object time}) => '今天在 ${time} 结束',
-			'received.title' => '收到的报告',
 			_ => null,
 		} ?? switch (path) {
+			'fasts.homeText' => ({required Object time}) => '今天在 ${time} 结束',
+			'received.title' => '收到的报告',
 			'received.subtitle' => '你的门徒在应用中发送',
 			'received.unreadCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 份新报告', ), 
 			'received.empty' => '还没有收到报告。门徒在应用中发送报告后，会出现在这里。',

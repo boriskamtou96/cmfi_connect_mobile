@@ -4445,6 +4445,8 @@ class _Translations$bible$v2$editor$hi extends Translations$bible$v2$editor$fr {
 	@override String get keepWriting => 'लिखते रहो';
 	@override String get more => 'और विकल्प';
 	@override String get quoteOffline => 'ऑफ़लाइन होने पर अंश का पाठ उपलब्ध नहीं है।';
+	@override String get invalidLink => 'यह लिंक किसी अंश तक नहीं ले जाता।';
+	@override String get deleteFailed => 'नोट हटाया नहीं जा सका। फिर से कोशिश करो।';
 }
 
 // Path: journey.steps.firstReport
@@ -6630,6 +6632,8 @@ extension on TranslationsHi {
 			'bible.v2.editor.keepWriting' => 'लिखते रहो',
 			'bible.v2.editor.more' => 'और विकल्प',
 			'bible.v2.editor.quoteOffline' => 'ऑफ़लाइन होने पर अंश का पाठ उपलब्ध नहीं है।',
+			'bible.v2.editor.invalidLink' => 'यह लिंक किसी अंश तक नहीं ले जाता।',
+			'bible.v2.editor.deleteFailed' => 'नोट हटाया नहीं जा सका। फिर से कोशिश करो।',
 			'profilePhoto.title' => 'प्रोफ़ाइल फ़ोटो',
 			'profilePhoto.add' => 'प्रोफ़ाइल फ़ोटो जोड़ें',
 			'profilePhoto.change' => 'प्रोफ़ाइल फ़ोटो बदलें',
@@ -7134,10 +7138,10 @@ extension on TranslationsHi {
 			'fasts.endBody' => 'प्रभु तुम्हारी प्रार्थनाओं का उत्तर दे।',
 			'fasts.channel' => 'मेरे उपवास',
 			'fasts.homeTitle' => ({required Object day, required Object total}) => 'उपवास · दिन ${day}/${total}',
-			'fasts.homeText' => ({required Object time}) => 'यह दिन ${time} पर पूरा होगा',
-			'received.title' => 'मिली रिपोर्टें',
 			_ => null,
 		} ?? switch (path) {
+			'fasts.homeText' => ({required Object time}) => 'यह दिन ${time} पर पूरा होगा',
+			'received.title' => 'मिली रिपोर्टें',
 			'received.subtitle' => 'आपके शिष्यों ने ऐप में भेजीं',
 			'received.unreadCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} नई', other: '${n} नई', ), 
 			'received.empty' => 'अभी तक कोई रिपोर्ट नहीं मिली। जब कोई शिष्य ऐप में अपनी रिपोर्ट भेजेगा, वह यहाँ आएगी।',

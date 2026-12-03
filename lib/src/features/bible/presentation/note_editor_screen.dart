@@ -8,6 +8,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_tones.dart';
+import '../../../core/utils/text_direction.dart';
 import '../../../core/widgets/adaptive.dart';
 import '../../../core/widgets/adaptive_dialogs.dart';
 import '../../../core/widgets/adaptive_menus.dart';
@@ -21,6 +22,7 @@ import '../application/compare_versions.dart';
 import '../domain/bible.dart';
 import '../domain/bible_note.dart';
 import '../domain/bible_version.dart';
+import '../domain/reading_plan.dart';
 
 /// What the member does when leaving with words not kept.
 enum _Leave { save, discard, keepWriting }
@@ -68,6 +70,27 @@ class NoteEditorScreen extends HookConsumerWidget {
       created: DateTime(0),
       updated: DateTime(0),
     ).id;
+    // a link with missing or wrong parts opens nothing to write on
+    final valid =
+        planBooks.any((known) => known.$1 == book) &&
+        chapter >= 1 &&
+        first >= 1 &&
+        first <= last;
+    useEffect(() {
+      if (valid) {
+        return null;
+      }
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (context.mounted) {
+          ref
+              .read(toasterProvider)
+              .of(context)
+              .error(t.bible.v2.editor.invalidLink);
+          Navigator.of(context).maybePop();
+        }
+      });
+      return null;
+    }, [valid]);
     final notes = ref.read(bibleNotesProvider.notifier);
     // the note as it was when the editor opened
     final existing = useMemoized(() => ref.read(bibleNotesProvider)[id], [id]);
@@ -85,7 +108,8 @@ class NoteEditorScreen extends HookConsumerWidget {
         ref.read(bibleVersionProvider).id;
     var words = quote.isNotEmpty ? quote : (existing?.quote ?? '');
     var offline = false;
-    if (words.isEmpty) {
+    var loading = false;
+    if (words.isEmpty && valid) {
       switch (ref.watch(
         comparedPassageProvider(versionId, book, chapter, first, last),
       )) {
@@ -94,7 +118,7 @@ class NoteEditorScreen extends HookConsumerWidget {
         case AsyncData(value: ComparedOffline()) || AsyncError():
           offline = true;
         case _:
-          break;
+          loading = true;
       }
     }
     final books = ref.watch(bibleBooksProvider(versionId)).value ?? const [];
@@ -196,7 +220,12 @@ class NoteEditorScreen extends HookConsumerWidget {
         return;
       }
       final toast = ref.read(toasterProvider).of(context);
-      await notes.remove(id);
+      try {
+        await notes.remove(id);
+      } on Object {
+        toast.error(t.bible.v2.editor.deleteFailed);
+        return;
+      }
       toast.success(t.bible.v2.editor.deleted);
       if (context.mounted) {
         Navigator.of(context).pop();
@@ -260,7 +289,7 @@ class NoteEditorScreen extends HookConsumerWidget {
                           child: DecoratedBox(
                             decoration: BoxDecoration(
                               color: tone.soft,
-                              borderRadius: BorderRadius.circular(16),
+                              borderRadius: BorderRadius.circular(AppRadius.lg),
                               border: Border.all(
                                 color: tone.onSoft.withValues(alpha: 0.08),
                               ),
@@ -300,6 +329,9 @@ class NoteEditorScreen extends HookConsumerWidget {
                                       words.isNotEmpty
                                           ? words
                                           : t.bible.v2.editor.quoteOffline,
+                                      textDirection: words.isNotEmpty
+                                          ? contentDirection(words)
+                                          : null,
                                       style: TextStyle(
                                         fontFamily: 'Lora',
                                         fontSize: 16.5,
@@ -320,6 +352,10 @@ class NoteEditorScreen extends HookConsumerWidget {
                         autofocus: existing == null,
                         minLines: 6,
                         maxLines: null,
+                        textDirection: controller.text.isEmpty
+                            ? null
+                            : contentDirection(controller.text),
+                        textAlign: TextAlign.start,
                         keyboardType: TextInputType.multiline,
                         textCapitalization: TextCapitalization.sentences,
                         decoration: InputDecoration(
@@ -342,7 +378,7 @@ class NoteEditorScreen extends HookConsumerWidget {
                   child: AppButton(
                     label: t.bible.v2.editor.saveDraft,
                     isLoading: saving.value,
-                    onPressed: changed && typed.isNotEmpty
+                    onPressed: valid && !loading && changed && typed.isNotEmpty
                         ? saveAndClose
                         : null,
                   ),

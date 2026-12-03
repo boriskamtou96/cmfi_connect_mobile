@@ -4927,6 +4927,8 @@ class _Translations$bible$v2$editor$ar extends Translations$bible$v2$editor$fr {
 	@override String get keepWriting => 'متابعة الكتابة';
 	@override String get more => 'خيارات أخرى';
 	@override String get quoteOffline => 'نص المقطع غير متاح بدون اتصال.';
+	@override String get invalidLink => 'هذا الرابط لا يؤدي إلى أي مقطع.';
+	@override String get deleteFailed => 'تعذّر حذف الملاحظة. حاول مرة أخرى.';
 }
 
 // Path: journey.steps.firstReport
@@ -7112,6 +7114,8 @@ extension on TranslationsAr {
 			'bible.v2.editor.keepWriting' => 'متابعة الكتابة',
 			'bible.v2.editor.more' => 'خيارات أخرى',
 			'bible.v2.editor.quoteOffline' => 'نص المقطع غير متاح بدون اتصال.',
+			'bible.v2.editor.invalidLink' => 'هذا الرابط لا يؤدي إلى أي مقطع.',
+			'bible.v2.editor.deleteFailed' => 'تعذّر حذف الملاحظة. حاول مرة أخرى.',
 			'profilePhoto.title' => 'صورة الملف الشخصي',
 			'profilePhoto.add' => 'إضافة صورة للملف الشخصي',
 			'profilePhoto.change' => 'تغيير صورة الملف الشخصي',
@@ -7616,10 +7620,10 @@ extension on TranslationsAr {
 			'fasts.endBody' => 'ليستجب الرب صلواتك.',
 			'fasts.channel' => 'أصوامي',
 			'fasts.homeTitle' => ({required Object day, required Object total}) => 'صوم · اليوم ${day} من ${total}',
-			'fasts.homeText' => ({required Object time}) => 'ينتهي هذا اليوم عند ${time}',
-			'received.title' => 'التقارير المستلمة',
 			_ => null,
 		} ?? switch (path) {
+			'fasts.homeText' => ({required Object time}) => 'ينتهي هذا اليوم عند ${time}',
+			'received.title' => 'التقارير المستلمة',
 			'received.subtitle' => 'أرسلها تلاميذك في التطبيق',
 			'received.unreadCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا جديد', one: 'تقرير جديد', two: 'تقريران جديدان', few: '${n} تقارير جديدة', many: '${n} تقريرًا جديدًا', other: '${n} تقرير جديد', ), 
 			'received.empty' => 'لم تستلم أي تقرير بعد. عندما يرسل لك تلميذ تقريره في التطبيق، يصل إلى هنا.',

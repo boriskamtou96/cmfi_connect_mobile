@@ -1,12 +1,30 @@
+import 'dart:async';
+
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_notes.dart';
 import 'package:cmfi_connect/src/features/bible/application/reader_v2.dart';
 import 'package:cmfi_connect/src/features/bible/presentation/note_editor_screen.dart';
+import 'package:cmfi_connect/src/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hooks_riverpod/misc.dart' show Override;
 import 'package:intl/date_symbol_data_local.dart';
 
 import '../../helpers/pump_app.dart';
+
+/// Storage that refuses to write.
+class _Failing extends BibleNotes {
+  @override
+  Future<void> save({
+    required String book,
+    required int chapter,
+    required int first,
+    required int last,
+    required String text,
+    required String quote,
+    required String version,
+  }) => throw StateError('disk full');
+}
 
 void main() {
   setUpAll(initializeDateFormatting);
@@ -16,6 +34,7 @@ void main() {
   Future<TestApp> openBible(
     WidgetTester tester, {
     Map<String, Object> preferences = const {},
+    List<Override> overrides = const [],
   }) async {
     final app = await pumpApp(
       tester,
@@ -25,7 +44,10 @@ void main() {
         'bible_position': 'JHN.3',
         ...preferences,
       },
-      overrides: [bibleReaderV2Provider.overrideWithBuild((ref, _) => true)],
+      overrides: [
+        bibleReaderV2Provider.overrideWithBuild((ref, _) => true),
+        ...overrides,
+      ],
     );
     await tester.tap(
       find.descendant(
@@ -166,5 +188,70 @@ void main() {
     expect(find.byType(NoteEditorScreen), findsNothing);
     expect(app.toasts.messages, contains('Note supprimée'));
     expect(find.byTooltip('Voir la note'), findsNothing);
+  });
+
+  testWidgets('a link without a passage opens nothing to write on', (
+    tester,
+  ) async {
+    final app = await openBible(tester);
+    unawaited(
+      app.container.read(appRouterProvider).navigatePath('/bible/note'),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(NoteEditorScreen), findsNothing);
+    expect(app.toasts.errors, contains('Ce lien ne mène à aucun passage.'));
+    expect(app.container.read(bibleNotesProvider), isEmpty);
+  });
+
+  testWidgets('an Arabic passage reads right to left in a French app', (
+    tester,
+  ) async {
+    final app = await openBible(tester);
+    const quote = 'لأنه هكذا أحب الله العالم';
+    unawaited(
+      app.container
+          .read(appRouterProvider)
+          .push(
+            NoteEditorRoute(
+              book: 'JHN',
+              chapter: 3,
+              first: 16,
+              last: 16,
+              version: 'LSG',
+              quote: quote,
+            ),
+          ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.widget<Text>(find.text(quote)).textDirection,
+      TextDirection.rtl,
+    );
+    await tester.enterText(find.byType(TextField), 'مرحبا');
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).textDirection,
+      TextDirection.rtl,
+    );
+  });
+
+  testWidgets('a save that fails keeps the editor open with an error', (
+    tester,
+  ) async {
+    final app = await openBible(
+      tester,
+      overrides: [bibleNotesProvider.overrideWith(_Failing.new)],
+    );
+    await openNoteOn16(tester);
+    await tester.enterText(find.byType(TextField), 'Brouillon');
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Enregistrer');
+
+    expect(find.byType(NoteEditorScreen), findsOneWidget);
+    expect(find.text('Brouillon'), findsOneWidget);
+    expect(app.toasts.errors, hasLength(1));
+    expect(app.container.read(bibleNotesProvider), isEmpty);
   });
 }

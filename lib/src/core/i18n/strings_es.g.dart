@@ -4446,6 +4446,8 @@ class _Translations$bible$v2$editor$es extends Translations$bible$v2$editor$fr {
 	@override String get keepWriting => 'Seguir escribiendo';
 	@override String get more => 'Más opciones';
 	@override String get quoteOffline => 'El texto del pasaje no está disponible sin conexión.';
+	@override String get invalidLink => 'Este enlace no lleva a ningún pasaje.';
+	@override String get deleteFailed => 'No se pudo eliminar la nota. Inténtalo de nuevo.';
 }
 
 // Path: journey.steps.firstReport
@@ -6631,6 +6633,8 @@ extension on TranslationsEs {
 			'bible.v2.editor.keepWriting' => 'Seguir escribiendo',
 			'bible.v2.editor.more' => 'Más opciones',
 			'bible.v2.editor.quoteOffline' => 'El texto del pasaje no está disponible sin conexión.',
+			'bible.v2.editor.invalidLink' => 'Este enlace no lleva a ningún pasaje.',
+			'bible.v2.editor.deleteFailed' => 'No se pudo eliminar la nota. Inténtalo de nuevo.',
 			'profilePhoto.title' => 'Foto de perfil',
 			'profilePhoto.add' => 'Añadir una foto de perfil',
 			'profilePhoto.change' => 'Cambiar la foto de perfil',
@@ -7135,10 +7139,10 @@ extension on TranslationsEs {
 			'fasts.endBody' => 'Que el Señor responda a tus oraciones.',
 			'fasts.channel' => 'Mis ayunos',
 			'fasts.homeTitle' => ({required Object day, required Object total}) => 'Ayuno · día ${day} de ${total}',
-			'fasts.homeText' => ({required Object time}) => 'Este día termina a las ${time}',
-			'received.title' => 'Informes recibidos',
 			_ => null,
 		} ?? switch (path) {
+			'fasts.homeText' => ({required Object time}) => 'Este día termina a las ${time}',
+			'received.title' => 'Informes recibidos',
 			'received.subtitle' => 'Enviados por tus discípulos en la app',
 			'received.unreadCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} nuevo', other: '${n} nuevos', ), 
 			'received.empty' => 'Aún no has recibido ningún informe. Cuando un discípulo te envíe el suyo en la app, llegará aquí.',

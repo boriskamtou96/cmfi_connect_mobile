@@ -1955,7 +1955,9 @@
         "discard": "Ohne Speichern verlassen",
         "keepWriting": "Weiterschreiben",
         "more": "Weitere Optionen",
-        "quoteOffline": "Der Text der Stelle ist offline nicht verfügbar."
+        "quoteOffline": "Der Text der Stelle ist offline nicht verfügbar.",
+        "invalidLink": "Dieser Link führt zu keiner Stelle.",
+        "deleteFailed": "Die Notiz konnte nicht gelöscht werden. Versuch es noch einmal."
       }
     }
   },

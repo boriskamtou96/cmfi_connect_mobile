@@ -4446,6 +4446,8 @@ class _Translations$bible$v2$editor$de extends Translations$bible$v2$editor$fr {
 	@override String get keepWriting => 'Weiterschreiben';
 	@override String get more => 'Weitere Optionen';
 	@override String get quoteOffline => 'Der Text der Stelle ist offline nicht verfügbar.';
+	@override String get invalidLink => 'Dieser Link führt zu keiner Stelle.';
+	@override String get deleteFailed => 'Die Notiz konnte nicht gelöscht werden. Versuch es noch einmal.';
 }
 
 // Path: journey.steps.firstReport
@@ -6631,6 +6633,8 @@ extension on TranslationsDe {
 			'bible.v2.editor.keepWriting' => 'Weiterschreiben',
 			'bible.v2.editor.more' => 'Weitere Optionen',
 			'bible.v2.editor.quoteOffline' => 'Der Text der Stelle ist offline nicht verfügbar.',
+			'bible.v2.editor.invalidLink' => 'Dieser Link führt zu keiner Stelle.',
+			'bible.v2.editor.deleteFailed' => 'Die Notiz konnte nicht gelöscht werden. Versuch es noch einmal.',
 			'profilePhoto.title' => 'Profilbild',
 			'profilePhoto.add' => 'Profilbild hinzufügen',
 			'profilePhoto.change' => 'Profilbild ändern',
@@ -7135,10 +7139,10 @@ extension on TranslationsDe {
 			'fasts.endBody' => 'Der Herr erhöre deine Gebete.',
 			'fasts.channel' => 'Mein Fasten',
 			'fasts.homeTitle' => ({required Object day, required Object total}) => 'Fasten · Tag ${day} von ${total}',
-			'fasts.homeText' => ({required Object time}) => 'Dieser Tag endet um ${time}',
-			'received.title' => 'Erhaltene Berichte',
 			_ => null,
 		} ?? switch (path) {
+			'fasts.homeText' => ({required Object time}) => 'Dieser Tag endet um ${time}',
+			'received.title' => 'Erhaltene Berichte',
 			'received.subtitle' => 'Von deinen Jüngern in der App gesendet',
 			'received.unreadCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} neuer', other: '${n} neue', ), 
 			'received.empty' => 'Noch kein Bericht erhalten. Wenn dir ein Jünger seinen in der App sendet, kommt er hier an.',

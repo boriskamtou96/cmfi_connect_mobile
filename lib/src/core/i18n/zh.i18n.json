@@ -1902,7 +1902,9 @@
         "discard": "不保存并离开",
         "keepWriting": "继续书写",
         "more": "更多选项",
-        "quoteOffline": "离线时无法显示这段经文的文字。"
+        "quoteOffline": "离线时无法显示这段经文的文字。",
+        "invalidLink": "此链接没有指向任何经文段落。",
+        "deleteFailed": "无法删除笔记，请再试一次。"
       }
     }
   },

@@ -1955,7 +1955,9 @@
         "discard": "Salir sin guardar",
         "keepWriting": "Seguir escribiendo",
         "more": "Más opciones",
-        "quoteOffline": "El texto del pasaje no está disponible sin conexión."
+        "quoteOffline": "El texto del pasaje no está disponible sin conexión.",
+        "invalidLink": "Este enlace no lleva a ningún pasaje.",
+        "deleteFailed": "No se pudo eliminar la nota. Inténtalo de nuevo."
       }
     }
   },

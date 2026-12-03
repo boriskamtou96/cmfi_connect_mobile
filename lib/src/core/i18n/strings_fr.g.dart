@@ -9039,6 +9039,12 @@ class Translations$bible$v2$editor$fr {
 
 	/// fr: 'Le texte du passage n'est pas disponible sans connexion.'
 	String get quoteOffline => 'Le texte du passage n\'est pas disponible sans connexion.';
+
+	/// fr: 'Ce lien ne mène à aucun passage.'
+	String get invalidLink => 'Ce lien ne mène à aucun passage.';
+
+	/// fr: 'La note n'a pas pu être supprimée. Réessaie.'
+	String get deleteFailed => 'La note n\'a pas pu être supprimée. Réessaie.';
 }
 
 // Path: journey.steps.firstReport
@@ -11452,6 +11458,8 @@ extension on Translations {
 			'bible.v2.editor.keepWriting' => 'Continuer d\'écrire',
 			'bible.v2.editor.more' => 'Plus d\'options',
 			'bible.v2.editor.quoteOffline' => 'Le texte du passage n\'est pas disponible sans connexion.',
+			'bible.v2.editor.invalidLink' => 'Ce lien ne mène à aucun passage.',
+			'bible.v2.editor.deleteFailed' => 'La note n\'a pas pu être supprimée. Réessaie.',
 			'profilePhoto.title' => 'Photo de profil',
 			'profilePhoto.add' => 'Ajouter une photo de profil',
 			'profilePhoto.change' => 'Changer la photo de profil',
@@ -11956,10 +11964,10 @@ extension on Translations {
 			'fasts.endBody' => 'Que le Seigneur exauce tes prières.',
 			'fasts.channel' => 'Mes jeûnes',
 			'fasts.homeTitle' => ({required Object day, required Object total}) => 'Jeûne · jour ${day} sur ${total}',
-			'fasts.homeText' => ({required Object time}) => 'Ce jour s\'achève à ${time}',
-			'received.title' => 'Comptes rendus reçus',
 			_ => null,
 		} ?? switch (path) {
+			'fasts.homeText' => ({required Object time}) => 'Ce jour s\'achève à ${time}',
+			'received.title' => 'Comptes rendus reçus',
 			'received.subtitle' => 'Envoyés par tes disciples dans l\'app',
 			'received.unreadCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} nouveau', other: '${n} nouveaux', ), 
 			'received.empty' => 'Aucun compte rendu reçu pour l\'instant. Quand un disciple t\'envoie le sien dans l\'app, il arrive ici.',

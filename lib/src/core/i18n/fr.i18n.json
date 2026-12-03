@@ -1955,7 +1955,9 @@
         "discard": "Quitter sans enregistrer",
         "keepWriting": "Continuer d'écrire",
         "more": "Plus d'options",
-        "quoteOffline": "Le texte du passage n'est pas disponible sans connexion."
+        "quoteOffline": "Le texte du passage n'est pas disponible sans connexion.",
+        "invalidLink": "Ce lien ne mène à aucun passage.",
+        "deleteFailed": "La note n'a pas pu être supprimée. Réessaie."
       }
     }
   },

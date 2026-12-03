@@ -1324,6 +1324,7 @@ class _Translations$bible$ar extends Translations$bible$fr {
 	@override String get stopListening => 'إيقاف القراءة';
 	@override String get note => 'ملاحظة';
 	@override String get noteOpen => 'عرض الملاحظة';
+	@override late final _Translations$bible$v2$ar v2 = _Translations$bible$v2$ar._(_root);
 }
 
 // Path: profilePhoto
@@ -4091,6 +4092,35 @@ class _Translations$bible$colors$ar extends Translations$bible$colors$fr {
 	@override String get green => 'الأخضر';
 	@override String get blue => 'الأزرق';
 	@override String get pink => 'الوردي';
+}
+
+// Path: bible.v2
+class _Translations$bible$v2$ar extends Translations$bible$v2$fr {
+	_Translations$bible$v2$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get annotate => 'دوِّن';
+	@override String get study => 'ادرس';
+	@override String get share => 'شارك';
+	@override String get note => 'ملاحظة';
+	@override String get tag => 'وسم';
+	@override String get favorite => 'المفضلة';
+	@override String get unfavorite => 'أزل من المفضلة';
+	@override String get memorize => 'احفظ';
+	@override String get copy => 'انسخ';
+	@override String get around => 'حول الآية';
+	@override String get compare => 'قارن';
+	@override String get references => 'الشواهد';
+	@override String get concordance => 'فهرس الكلمات';
+	@override String get image => 'صورة';
+	@override String get text => 'نص';
+	@override String get link => 'رابط';
+	@override String get listenFrom => 'استمع من هنا';
+	@override String get seeNote => 'اعرض الملاحظة';
+	@override String get seeTags => 'اعرض الوسوم';
+	@override String get tabs => 'ما تفعله بهذه الآيات';
 }
 
 // Path: seekFirst.shield
@@ -7022,6 +7052,26 @@ extension on TranslationsAr {
 			'bible.stopListening' => 'إيقاف القراءة',
 			'bible.note' => 'ملاحظة',
 			'bible.noteOpen' => 'عرض الملاحظة',
+			'bible.v2.annotate' => 'دوِّن',
+			'bible.v2.study' => 'ادرس',
+			'bible.v2.share' => 'شارك',
+			'bible.v2.note' => 'ملاحظة',
+			'bible.v2.tag' => 'وسم',
+			'bible.v2.favorite' => 'المفضلة',
+			'bible.v2.unfavorite' => 'أزل من المفضلة',
+			'bible.v2.memorize' => 'احفظ',
+			'bible.v2.copy' => 'انسخ',
+			'bible.v2.around' => 'حول الآية',
+			'bible.v2.compare' => 'قارن',
+			'bible.v2.references' => 'الشواهد',
+			'bible.v2.concordance' => 'فهرس الكلمات',
+			'bible.v2.image' => 'صورة',
+			'bible.v2.text' => 'نص',
+			'bible.v2.link' => 'رابط',
+			'bible.v2.listenFrom' => 'استمع من هنا',
+			'bible.v2.seeNote' => 'اعرض الملاحظة',
+			'bible.v2.seeTags' => 'اعرض الوسوم',
+			'bible.v2.tabs' => 'ما تفعله بهذه الآيات',
 			'profilePhoto.title' => 'صورة الملف الشخصي',
 			'profilePhoto.add' => 'إضافة صورة للملف الشخصي',
 			'profilePhoto.change' => 'تغيير صورة الملف الشخصي',
@@ -7030,6 +7080,8 @@ extension on TranslationsAr {
 			'profilePhoto.gallery' => 'الاختيار من المعرض',
 			'profilePhoto.remove' => 'إزالة الصورة',
 			'profilePhoto.cropTitle' => 'اقتصاص صورتك',
+			_ => null,
+		} ?? switch (path) {
 			'profilePhoto.cropHint' => 'حرّك الصورة وكبّرها بأصابعك.',
 			'profilePhoto.use' => 'استخدام هذه الصورة',
 			'profilePhoto.unreadable' => 'تعذّر فتح هذه الصورة. اختر صورة أخرى.',
@@ -7050,8 +7102,6 @@ extension on TranslationsAr {
 			'disciples.noMatch' => ({required Object search}) => 'لا يوجد تلميذ يطابق «${search}».',
 			'disciples.filter' => 'تصفية حسب التاريخ',
 			'disciples.filterPick' => 'اختر فترة',
-			_ => null,
-		} ?? switch (path) {
 			'disciples.filterTooLong' => 'اختر 92 يومًا على الأكثر.',
 			'disciples.filterClear' => 'إزالة التصفية',
 			'disciples.overdueTitle' => ({required Object n}) => 'للتذكير · ${n}',
@@ -7544,6 +7594,8 @@ extension on TranslationsAr {
 			'received.suggestions.0' => 'أمانة جميلة، واصل!',
 			'received.suggestions.1' => 'أنا أصلّي من أجلك.',
 			'received.suggestions.2' => 'ليقوّك الله!',
+			_ => null,
+		} ?? switch (path) {
 			'received.suggestions.3' => 'أحسنت على مثابرتك.',
 			'received.hint' => 'اكتب كلمة تشجيع…',
 			'received.send' => 'إرسال',
@@ -7564,8 +7616,6 @@ extension on TranslationsAr {
 			'journey.title' => 'مراحلي',
 			'journey.subtitle' => 'مراحل الطريق، لك وحدك',
 			'journey.count' => ({required Object n, required Object total}) => '${n} من ${total}',
-			_ => null,
-		} ?? switch (path) {
 			'journey.reachedOn' => ({required Object date}) => 'بلغتها في ${date}',
 			'journey.toReach' => 'لم تُبلغ بعد',
 			'journey.newStep' => 'مرحلة جديدة',

@@ -2130,7 +2130,29 @@
     "listeningAt": "{place} · الآية {verse}",
     "stopListening": "إيقاف القراءة",
     "note": "ملاحظة",
-    "noteOpen": "عرض الملاحظة"
+    "noteOpen": "عرض الملاحظة",
+    "v2": {
+      "annotate": "دوِّن",
+      "study": "ادرس",
+      "share": "شارك",
+      "note": "ملاحظة",
+      "tag": "وسم",
+      "favorite": "المفضلة",
+      "unfavorite": "أزل من المفضلة",
+      "memorize": "احفظ",
+      "copy": "انسخ",
+      "around": "حول الآية",
+      "compare": "قارن",
+      "references": "الشواهد",
+      "concordance": "فهرس الكلمات",
+      "image": "صورة",
+      "text": "نص",
+      "link": "رابط",
+      "listenFrom": "استمع من هنا",
+      "seeNote": "اعرض الملاحظة",
+      "seeTags": "اعرض الوسوم",
+      "tabs": "ما تفعله بهذه الآيات"
+    }
   },
   "profilePhoto": {
     "title": "صورة الملف الشخصي",

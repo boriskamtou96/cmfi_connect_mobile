@@ -1919,7 +1919,29 @@
     "listeningAt": "{place} · पद {verse}",
     "stopListening": "पढ़ना बंद करें",
     "note": "टिप्पणी",
-    "noteOpen": "टिप्पणी देखें"
+    "noteOpen": "टिप्पणी देखें",
+    "v2": {
+      "annotate": "नोट करो",
+      "study": "अध्ययन करो",
+      "share": "साझा करो",
+      "note": "नोट",
+      "tag": "टैग",
+      "favorite": "पसंदीदा",
+      "unfavorite": "पसंदीदा से हटाओ",
+      "memorize": "कंठस्थ करो",
+      "copy": "कॉपी करो",
+      "around": "आयत के आसपास",
+      "compare": "तुलना करो",
+      "references": "संदर्भ",
+      "concordance": "शब्द-अनुक्रमणिका",
+      "image": "चित्र",
+      "text": "पाठ",
+      "link": "लिंक",
+      "listenFrom": "यहाँ से सुनो",
+      "seeNote": "नोट देखो",
+      "seeTags": "टैग देखो",
+      "tabs": "इन आयतों के साथ तुम क्या करोगे"
+    }
   },
   "profilePhoto": {
     "title": "प्रोफ़ाइल फ़ोटो",

@@ -1919,7 +1919,29 @@
     "listeningAt": "{place} · versículo {verse}",
     "stopListening": "Detener la lectura",
     "note": "Nota",
-    "noteOpen": "Ver la nota"
+    "noteOpen": "Ver la nota",
+    "v2": {
+      "annotate": "Anotar",
+      "study": "Estudiar",
+      "share": "Compartir",
+      "note": "Nota",
+      "tag": "Etiqueta",
+      "favorite": "Favorito",
+      "unfavorite": "Quitar de favoritos",
+      "memorize": "Memorizar",
+      "copy": "Copiar",
+      "around": "Alrededor del versículo",
+      "compare": "Comparar",
+      "references": "Referencias",
+      "concordance": "Concordancia",
+      "image": "Imagen",
+      "text": "Texto",
+      "link": "Enlace",
+      "listenFrom": "Escuchar desde aquí",
+      "seeNote": "Ver la nota",
+      "seeTags": "Ver las etiquetas",
+      "tabs": "Lo que haces con estos versículos"
+    }
   },
   "profilePhoto": {
     "title": "Foto de perfil",

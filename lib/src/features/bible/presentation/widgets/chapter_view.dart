@@ -44,6 +44,8 @@ Color jesusColor(ReaderPalette palette) => palette.brightness == Brightness.dark
 /// titles, the verses (numbered, highlighted, kept), then [footer]; the
 /// reading bookmark's ribbon hangs at the top when [bookmarked]. A tap on
 /// a verse selects it; [focus] is brought into view and lit a moment.
+/// The verses [noted] show a feather after their text and those [tagged] a
+/// dot ([onTapSign] when one is touched); none by default.
 class ChapterView extends HookConsumerWidget {
   const ChapterView({
     required this.version,
@@ -57,6 +59,9 @@ class ChapterView extends HookConsumerWidget {
     this.onFocused,
     this.footer,
     this.bookmarked = false,
+    this.noted = const {},
+    this.tagged = const {},
+    this.onTapSign,
     super.key,
   });
 
@@ -76,6 +81,11 @@ class ChapterView extends HookConsumerWidget {
   final Widget? footer;
   final bool bookmarked;
 
+  /// The numbers of the verses with a note, and with a tag.
+  final Set<int> noted;
+  final Set<int> tagged;
+  final ValueChanged<BibleVerse>? onTapSign;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final size = bibleBaseFontSize * settings.textScale;
@@ -89,6 +99,13 @@ class ChapterView extends HookConsumerWidget {
     // the verse lit last, and how many times a verse was lit (to light the
     // same one again)
     final lit = useState<({int verse, int times})?>(null);
+    // the signs of the chapter last shown: one that wasn't there pops in
+    final shown =
+        useRef<({BibleChapter chapter, Set<int> noted, Set<int> tagged})?>(
+          null,
+        );
+    final before = shown.value?.chapter == chapter ? shown.value : null;
+    shown.value = (chapter: chapter, noted: noted, tagged: tagged);
 
     // the verse asked for: brought into view, then lit a moment
     useEffect(() {
@@ -222,6 +239,13 @@ class ChapterView extends HookConsumerWidget {
                       : null,
                   jesus: settings.jesusInRed ? jesusColor(palette) : null,
                   onTap: () => onTapVerse(verse),
+                  noted: noted.contains(verse.number),
+                  tagged: tagged.contains(verse.number),
+                  notedNow:
+                      before != null && !before.noted.contains(verse.number),
+                  taggedNow:
+                      before != null && !before.tagged.contains(verse.number),
+                  onTapSign: () => onTapSign?.call(verse),
                 ),
               },
             ?footer,
@@ -232,7 +256,7 @@ class ChapterView extends HookConsumerWidget {
   }
 }
 
-class _VerseLine extends StatelessWidget {
+class _VerseLine extends HookWidget {
   const _VerseLine({
     required this.verse,
     required this.size,
@@ -244,6 +268,11 @@ class _VerseLine extends StatelessWidget {
     required this.lit,
     required this.jesus,
     required this.onTap,
+    required this.noted,
+    required this.tagged,
+    required this.notedNow,
+    required this.taggedNow,
+    required this.onTapSign,
     super.key,
   });
 
@@ -262,8 +291,18 @@ class _VerseLine extends StatelessWidget {
   final Color? jesus;
   final VoidCallback onTap;
 
+  /// A note, a tag on the verse; just added ([notedNow], [taggedNow]).
+  final bool noted;
+  final bool tagged;
+  final bool notedNow;
+  final bool taggedNow;
+  final VoidCallback onTapSign;
+
   @override
   Widget build(BuildContext context) {
+    final t = context.t;
+    // the signs: a tap near one (48 dp around it) opens it
+    final signs = useMemoized(() => [GlobalKey(), GlobalKey()]);
     final style = TextStyle(
       fontFamily: family,
       fontSize: size,
@@ -281,7 +320,23 @@ class _VerseLine extends StatelessWidget {
       selected: selected,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: onTap,
+        onTapUp: (details) {
+          for (final sign in signs) {
+            if (sign.currentContext?.findRenderObject() case final RenderBox box
+                when box.attached) {
+              final area = Rect.fromCenter(
+                center: box.localToGlobal(box.size.center(Offset.zero)),
+                width: _signTarget,
+                height: _signTarget,
+              );
+              if (area.contains(details.globalPosition)) {
+                onTapSign();
+                return;
+              }
+            }
+          }
+          onTap();
+        },
         // the light of a verse just opened goes a little beyond its words
         child: Stack(
           clipBehavior: Clip.none,
@@ -337,6 +392,43 @@ class _VerseLine extends StatelessWidget {
                               ? TextStyle(color: jesus)
                               : null,
                         ),
+                    if (noted)
+                      WidgetSpan(
+                        alignment: PlaceholderAlignment.middle,
+                        child: _Sign(
+                          key: signs[0],
+                          tooltip: t.bible.v2.seeNote,
+                          pop: notedNow,
+                          onTap: onTapSign,
+                          child: Icon(
+                            AppIcons.note,
+                            size: size * 0.8,
+                            color: palette.accent,
+                          ),
+                        ),
+                      ),
+                    if (tagged)
+                      WidgetSpan(
+                        alignment: PlaceholderAlignment.middle,
+                        child: _Sign(
+                          key: signs[1],
+                          tooltip: t.bible.v2.seeTags,
+                          pop: taggedNow,
+                          onTap: onTapSign,
+                          child: SizedBox.square(
+                            dimension: size * 0.8,
+                            child: Center(
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  color: palette.accent,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: SizedBox.square(dimension: size * 0.32),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
                     if (bookmarked)
                       WidgetSpan(
                         alignment: PlaceholderAlignment.middle,
@@ -355,6 +447,53 @@ class _VerseLine extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// How far around a sign a tap opens it.
+const _signTarget = 48.0;
+
+/// A sign after a verse (a feather for a note, a dot for a tag): small in
+/// the line, but the line takes a tap within 48 dp of it for it; [pop]:
+/// just added, it pops in once.
+class _Sign extends StatelessWidget {
+  const _Sign({
+    required this.tooltip,
+    required this.pop,
+    required this.onTap,
+    required this.child,
+    super.key,
+  });
+
+  final String tooltip;
+  final bool pop;
+  final VoidCallback onTap;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(start: 4),
+      child: Tooltip(
+        message: tooltip,
+        excludeFromSemantics: true,
+        child: Semantics(
+          button: true,
+          label: tooltip,
+          onTap: onTap,
+          excludeSemantics: true,
+          child: TweenAnimationBuilder<double>(
+            // from its place when it was already there
+            tween: Tween(begin: pop ? 0.6 : 1, end: 1),
+            duration: AppMotion.of(context, AppMotion.fast),
+            curve: AppMotion.pop,
+            builder: (context, scale, child) =>
+                Transform.scale(scale: scale, child: child),
+            child: child,
+          ),
         ),
       ),
     );

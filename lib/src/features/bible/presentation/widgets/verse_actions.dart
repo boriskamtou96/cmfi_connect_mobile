@@ -49,6 +49,41 @@ class MemorizeVerses extends VerseAction {
   const MemorizeVerses();
 }
 
+/// A note on the verses (Task 6).
+class NoteVerses extends VerseAction {
+  const NoteVerses();
+}
+
+/// Tags on the verses (Task 7).
+class TagVerses extends VerseAction {
+  const TagVerses();
+}
+
+/// The verses with the chapter around them (Task 9).
+class AroundVerses extends VerseAction {
+  const AroundVerses();
+}
+
+/// The verses in other versions (Task 8).
+class CompareVerses extends VerseAction {
+  const CompareVerses();
+}
+
+/// The chapter read aloud from the first verse selected.
+class ListenFromVerse extends VerseAction {
+  const ListenFromVerse();
+}
+
+/// The link of the passage, alone.
+class ShareLinkVerses extends VerseAction {
+  const ShareLinkVerses();
+}
+
+/// The text of the passage and its link, to the system share.
+class ShareTextVerses extends VerseAction {
+  const ShareTextVerses();
+}
+
 /// Under the selected verses: their reference, the concordance, the
 /// highlight colors, keep, copy and share; memorize them. [anchor] (share) is where the iPad sheet points from.
 class VerseActions extends StatelessWidget {
@@ -165,7 +200,7 @@ class VerseActions extends StatelessWidget {
                 Row(
                   children: [
                     for (var index = 0; index < swatches.length; index++)
-                      _Swatch(
+                      HighlightSwatch(
                         color: swatches[index],
                         ring: palette.text,
                         selected: shared == index,
@@ -173,7 +208,7 @@ class VerseActions extends StatelessWidget {
                         onTap: () => onAction(HighlightVerses(index)),
                       ),
                     if (colors.any((color) => color != null))
-                      _Swatch(
+                      HighlightSwatch(
                         ring: palette.text,
                         tooltip: t.bible.removeHighlight,
                         onTap: () => onAction(const HighlightVerses(null)),
@@ -222,13 +257,14 @@ class VerseActions extends StatelessWidget {
 }
 
 /// A round highlight color; without [color], "no color" (a crossed circle).
-class _Swatch extends StatelessWidget {
-  const _Swatch({
+class HighlightSwatch extends StatelessWidget {
+  const HighlightSwatch({
     required this.ring,
     required this.tooltip,
     required this.onTap,
     this.color,
     this.selected = false,
+    super.key,
   });
 
   final Color? color;

@@ -1866,7 +1866,29 @@
     "listeningAt": "{place} · 第 {verse} 节",
     "stopListening": "停止朗读",
     "note": "注释",
-    "noteOpen": "查看注释"
+    "noteOpen": "查看注释",
+    "v2": {
+      "annotate": "标注",
+      "study": "研读",
+      "share": "分享",
+      "note": "笔记",
+      "tag": "标签",
+      "favorite": "收藏",
+      "unfavorite": "取消收藏",
+      "memorize": "背诵",
+      "copy": "复制",
+      "around": "经文上下文",
+      "compare": "比较",
+      "references": "串珠经文",
+      "concordance": "经文汇编",
+      "image": "图片",
+      "text": "文字",
+      "link": "链接",
+      "listenFrom": "从这里听",
+      "seeNote": "查看笔记",
+      "seeTags": "查看标签",
+      "tabs": "你对这些经文要做的事"
+    }
   },
   "profilePhoto": {
     "title": "头像",

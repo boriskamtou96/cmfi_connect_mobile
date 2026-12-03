@@ -279,6 +279,16 @@ abstract final class AppIcons {
   static const memorizeTile = PhosphorIconsDuotone.brain;
   static const crossReferences = PhosphorIconsRegular.arrowsSplit;
 
+  // Le panneau du verset (lecteur v2)
+  /// A note on verses (the feather after a verse, « Note »).
+  static const note = PhosphorIconsRegular.feather;
+  static const tag = PhosphorIconsRegular.tag;
+  static const aroundVerse = PhosphorIconsRegular.bookOpen;
+  static const compareVersions = PhosphorIconsRegular.columns;
+  static const shareText = PhosphorIconsRegular.textAlignLeft;
+  static const shareLink = PhosphorIconsRegular.link;
+  static const listenFromHere = PhosphorIconsRegular.playCircle;
+
   // Suivi des âmes
   static const soulsTile = PhosphorIconsDuotone.footprints;
   static const addNote = PhosphorIconsRegular.notePencil;

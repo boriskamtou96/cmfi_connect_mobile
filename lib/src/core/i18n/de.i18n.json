@@ -1919,7 +1919,29 @@
     "listeningAt": "{place} · Vers {verse}",
     "stopListening": "Vorlesen beenden",
     "note": "Anmerkung",
-    "noteOpen": "Anmerkung anzeigen"
+    "noteOpen": "Anmerkung anzeigen",
+    "v2": {
+      "annotate": "Notieren",
+      "study": "Studieren",
+      "share": "Teilen",
+      "note": "Notiz",
+      "tag": "Schlagwort",
+      "favorite": "Favorit",
+      "unfavorite": "Aus Favoriten entfernen",
+      "memorize": "Auswendig lernen",
+      "copy": "Kopieren",
+      "around": "Rund um den Vers",
+      "compare": "Vergleichen",
+      "references": "Verweise",
+      "concordance": "Konkordanz",
+      "image": "Bild",
+      "text": "Text",
+      "link": "Link",
+      "listenFrom": "Ab hier anhören",
+      "seeNote": "Notiz ansehen",
+      "seeTags": "Schlagwörter ansehen",
+      "tabs": "Was du mit diesen Versen machst"
+    }
   },
   "profilePhoto": {
     "title": "Profilbild",

@@ -1207,6 +1207,7 @@ class _Translations$bible$en extends Translations$bible$fr {
 	@override String get stopListening => 'Stop reading';
 	@override String get note => 'Note';
 	@override String get noteOpen => 'Show the note';
+	@override late final _Translations$bible$v2$en v2 = _Translations$bible$v2$en._(_root);
 }
 
 // Path: profilePhoto
@@ -3694,6 +3695,35 @@ class _Translations$bible$colors$en extends Translations$bible$colors$fr {
 	@override String get green => 'green';
 	@override String get blue => 'blue';
 	@override String get pink => 'pink';
+}
+
+// Path: bible.v2
+class _Translations$bible$v2$en extends Translations$bible$v2$fr {
+	_Translations$bible$v2$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get annotate => 'Annotate';
+	@override String get study => 'Study';
+	@override String get share => 'Share';
+	@override String get note => 'Note';
+	@override String get tag => 'Tag';
+	@override String get favorite => 'Favorite';
+	@override String get unfavorite => 'Remove from favorites';
+	@override String get memorize => 'Memorize';
+	@override String get copy => 'Copy';
+	@override String get around => 'Around the verse';
+	@override String get compare => 'Compare';
+	@override String get references => 'References';
+	@override String get concordance => 'Concordance';
+	@override String get image => 'Image';
+	@override String get text => 'Text';
+	@override String get link => 'Link';
+	@override String get listenFrom => 'Listen from here';
+	@override String get seeNote => 'See the note';
+	@override String get seeTags => 'See the tags';
+	@override String get tabs => 'What you do with these verses';
 }
 
 // Path: seekFirst.shield
@@ -6542,6 +6572,26 @@ extension on TranslationsEn {
 			'bible.stopListening' => 'Stop reading',
 			'bible.note' => 'Note',
 			'bible.noteOpen' => 'Show the note',
+			'bible.v2.annotate' => 'Annotate',
+			'bible.v2.study' => 'Study',
+			'bible.v2.share' => 'Share',
+			'bible.v2.note' => 'Note',
+			'bible.v2.tag' => 'Tag',
+			'bible.v2.favorite' => 'Favorite',
+			'bible.v2.unfavorite' => 'Remove from favorites',
+			'bible.v2.memorize' => 'Memorize',
+			'bible.v2.copy' => 'Copy',
+			'bible.v2.around' => 'Around the verse',
+			'bible.v2.compare' => 'Compare',
+			'bible.v2.references' => 'References',
+			'bible.v2.concordance' => 'Concordance',
+			'bible.v2.image' => 'Image',
+			'bible.v2.text' => 'Text',
+			'bible.v2.link' => 'Link',
+			'bible.v2.listenFrom' => 'Listen from here',
+			'bible.v2.seeNote' => 'See the note',
+			'bible.v2.seeTags' => 'See the tags',
+			'bible.v2.tabs' => 'What you do with these verses',
 			'profilePhoto.title' => 'Profile photo',
 			'profilePhoto.add' => 'Add a profile photo',
 			'profilePhoto.change' => 'Change the profile photo',
@@ -6550,6 +6600,8 @@ extension on TranslationsEn {
 			'profilePhoto.gallery' => 'Choose from the gallery',
 			'profilePhoto.remove' => 'Remove the photo',
 			'profilePhoto.cropTitle' => 'Crop your photo',
+			_ => null,
+		} ?? switch (path) {
 			'profilePhoto.cropHint' => 'Move and enlarge the photo with your fingers.',
 			'profilePhoto.use' => 'Use this photo',
 			'profilePhoto.unreadable' => 'This image can\'t be opened. Choose another one.',
@@ -6570,8 +6622,6 @@ extension on TranslationsEn {
 			'disciples.noMatch' => ({required Object search}) => 'No disciple matches “${search}”.',
 			'disciples.filter' => 'Filter by date',
 			'disciples.filterPick' => 'Pick a period',
-			_ => null,
-		} ?? switch (path) {
 			'disciples.filterTooLong' => 'Pick 92 days at most.',
 			'disciples.filterClear' => 'Clear the filter',
 			'disciples.overdueTitle' => ({required Object n}) => 'To remind · ${n}',
@@ -7064,6 +7114,8 @@ extension on TranslationsEn {
 			'received.suggestions.0' => 'Faithful indeed, keep going!',
 			'received.suggestions.1' => 'I\'m praying for you.',
 			'received.suggestions.2' => 'May God strengthen you!',
+			_ => null,
+		} ?? switch (path) {
 			'received.suggestions.3' => 'Well done for persevering.',
 			'received.hint' => 'Write your encouragement…',
 			'received.send' => 'Send',
@@ -7084,8 +7136,6 @@ extension on TranslationsEn {
 			'journey.title' => 'My steps',
 			'journey.subtitle' => 'The steps of the way, for you only',
 			'journey.count' => ({required Object n, required Object total}) => '${n} of ${total}',
-			_ => null,
-		} ?? switch (path) {
 			'journey.reachedOn' => ({required Object date}) => 'Reached on ${date}',
 			'journey.toReach' => 'To reach',
 			'journey.newStep' => 'New step',

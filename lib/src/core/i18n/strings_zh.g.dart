@@ -1177,6 +1177,7 @@ class _Translations$bible$zh extends Translations$bible$fr {
 	@override String get stopListening => '停止朗读';
 	@override String get note => '注释';
 	@override String get noteOpen => '查看注释';
+	@override late final _Translations$bible$v2$zh v2 = _Translations$bible$v2$zh._(_root);
 }
 
 // Path: profilePhoto
@@ -3586,6 +3587,35 @@ class _Translations$bible$colors$zh extends Translations$bible$colors$fr {
 	@override String get green => '绿色';
 	@override String get blue => '蓝色';
 	@override String get pink => '粉色';
+}
+
+// Path: bible.v2
+class _Translations$bible$v2$zh extends Translations$bible$v2$fr {
+	_Translations$bible$v2$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get annotate => '标注';
+	@override String get study => '研读';
+	@override String get share => '分享';
+	@override String get note => '笔记';
+	@override String get tag => '标签';
+	@override String get favorite => '收藏';
+	@override String get unfavorite => '取消收藏';
+	@override String get memorize => '背诵';
+	@override String get copy => '复制';
+	@override String get around => '经文上下文';
+	@override String get compare => '比较';
+	@override String get references => '串珠经文';
+	@override String get concordance => '经文汇编';
+	@override String get image => '图片';
+	@override String get text => '文字';
+	@override String get link => '链接';
+	@override String get listenFrom => '从这里听';
+	@override String get seeNote => '查看笔记';
+	@override String get seeTags => '查看标签';
+	@override String get tabs => '你对这些经文要做的事';
 }
 
 // Path: seekFirst.shield
@@ -6413,6 +6443,26 @@ extension on TranslationsZh {
 			'bible.stopListening' => '停止朗读',
 			'bible.note' => '注释',
 			'bible.noteOpen' => '查看注释',
+			'bible.v2.annotate' => '标注',
+			'bible.v2.study' => '研读',
+			'bible.v2.share' => '分享',
+			'bible.v2.note' => '笔记',
+			'bible.v2.tag' => '标签',
+			'bible.v2.favorite' => '收藏',
+			'bible.v2.unfavorite' => '取消收藏',
+			'bible.v2.memorize' => '背诵',
+			'bible.v2.copy' => '复制',
+			'bible.v2.around' => '经文上下文',
+			'bible.v2.compare' => '比较',
+			'bible.v2.references' => '串珠经文',
+			'bible.v2.concordance' => '经文汇编',
+			'bible.v2.image' => '图片',
+			'bible.v2.text' => '文字',
+			'bible.v2.link' => '链接',
+			'bible.v2.listenFrom' => '从这里听',
+			'bible.v2.seeNote' => '查看笔记',
+			'bible.v2.seeTags' => '查看标签',
+			'bible.v2.tabs' => '你对这些经文要做的事',
 			'profilePhoto.title' => '头像',
 			'profilePhoto.add' => '添加头像',
 			'profilePhoto.change' => '更换头像',
@@ -6421,6 +6471,8 @@ extension on TranslationsZh {
 			'profilePhoto.gallery' => '从相册选择',
 			'profilePhoto.remove' => '移除照片',
 			'profilePhoto.cropTitle' => '裁剪你的照片',
+			_ => null,
+		} ?? switch (path) {
 			'profilePhoto.cropHint' => '用手指移动和放大照片。',
 			'profilePhoto.use' => '使用这张照片',
 			'profilePhoto.unreadable' => '无法打开此图片，请选择另一张。',
@@ -6441,8 +6493,6 @@ extension on TranslationsZh {
 			'disciples.noMatch' => ({required Object search}) => '没有与“${search}”匹配的门徒。',
 			'disciples.filter' => '按日期筛选',
 			'disciples.filterPick' => '选择时间段',
-			_ => null,
-		} ?? switch (path) {
 			'disciples.filterTooLong' => '最多选择 92 天。',
 			'disciples.filterClear' => '清除筛选',
 			'disciples.overdueTitle' => ({required Object n}) => '待提醒 · ${n}',
@@ -6935,6 +6985,8 @@ extension on TranslationsZh {
 			'received.suggestions.0' => '忠心可嘉，继续加油！',
 			'received.suggestions.1' => '我为你祷告。',
 			'received.suggestions.2' => '愿神坚固你！',
+			_ => null,
+		} ?? switch (path) {
 			'received.suggestions.3' => '为你的坚持喝彩。',
 			'received.hint' => '写下你的鼓励…',
 			'received.send' => '发送',
@@ -6955,8 +7007,6 @@ extension on TranslationsZh {
 			'journey.title' => '我的里程',
 			'journey.subtitle' => '道路上的每一步，只属于你',
 			'journey.count' => ({required Object n, required Object total}) => '${n} / ${total}',
-			_ => null,
-		} ?? switch (path) {
 			'journey.reachedOn' => ({required Object date}) => '于 ${date} 达成',
 			'journey.toReach' => '尚未达成',
 			'journey.newStep' => '新的里程',

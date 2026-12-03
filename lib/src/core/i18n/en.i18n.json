@@ -1920,7 +1920,29 @@
     "listeningAt": "{place} · verse {verse}",
     "stopListening": "Stop reading",
     "note": "Note",
-    "noteOpen": "Show the note"
+    "noteOpen": "Show the note",
+    "v2": {
+      "annotate": "Annotate",
+      "study": "Study",
+      "share": "Share",
+      "note": "Note",
+      "tag": "Tag",
+      "favorite": "Favorite",
+      "unfavorite": "Remove from favorites",
+      "memorize": "Memorize",
+      "copy": "Copy",
+      "around": "Around the verse",
+      "compare": "Compare",
+      "references": "References",
+      "concordance": "Concordance",
+      "image": "Image",
+      "text": "Text",
+      "link": "Link",
+      "listenFrom": "Listen from here",
+      "seeNote": "See the note",
+      "seeTags": "See the tags",
+      "tabs": "What you do with these verses"
+    }
   },
   "profilePhoto": {
     "title": "Profile photo",

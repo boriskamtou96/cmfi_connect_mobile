@@ -2541,6 +2541,8 @@ class Translations$bible$fr {
 
 	/// fr: 'Voir la note'
 	String get noteOpen => 'Voir la note';
+
+	late final Translations$bible$v2$fr v2 = Translations$bible$v2$fr.internal(_root);
 }
 
 // Path: profilePhoto
@@ -7757,6 +7759,75 @@ class Translations$bible$colors$fr {
 	String get pink => 'rose';
 }
 
+// Path: bible.v2
+class Translations$bible$v2$fr {
+	Translations$bible$v2$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Annoter'
+	String get annotate => 'Annoter';
+
+	/// fr: 'Étudier'
+	String get study => 'Étudier';
+
+	/// fr: 'Partager'
+	String get share => 'Partager';
+
+	/// fr: 'Note'
+	String get note => 'Note';
+
+	/// fr: 'Étiquette'
+	String get tag => 'Étiquette';
+
+	/// fr: 'Favori'
+	String get favorite => 'Favori';
+
+	/// fr: 'Retirer des favoris'
+	String get unfavorite => 'Retirer des favoris';
+
+	/// fr: 'Mémoriser'
+	String get memorize => 'Mémoriser';
+
+	/// fr: 'Copier'
+	String get copy => 'Copier';
+
+	/// fr: 'Autour du verset'
+	String get around => 'Autour du verset';
+
+	/// fr: 'Comparer'
+	String get compare => 'Comparer';
+
+	/// fr: 'Références'
+	String get references => 'Références';
+
+	/// fr: 'Concordance'
+	String get concordance => 'Concordance';
+
+	/// fr: 'Image'
+	String get image => 'Image';
+
+	/// fr: 'Texte'
+	String get text => 'Texte';
+
+	/// fr: 'Lien'
+	String get link => 'Lien';
+
+	/// fr: 'Écouter d'ici'
+	String get listenFrom => 'Écouter d\'ici';
+
+	/// fr: 'Voir la note'
+	String get seeNote => 'Voir la note';
+
+	/// fr: 'Voir les étiquettes'
+	String get seeTags => 'Voir les étiquettes';
+
+	/// fr: 'Ce que tu fais de ces versets'
+	String get tabs => 'Ce que tu fais de ces versets';
+}
+
 // Path: seekFirst.shield
 class Translations$seekFirst$shield$fr {
 	Translations$seekFirst$shield$fr.internal(this._root);
@@ -11292,6 +11363,26 @@ extension on Translations {
 			'bible.stopListening' => 'Arrêter la lecture',
 			'bible.note' => 'Note',
 			'bible.noteOpen' => 'Voir la note',
+			'bible.v2.annotate' => 'Annoter',
+			'bible.v2.study' => 'Étudier',
+			'bible.v2.share' => 'Partager',
+			'bible.v2.note' => 'Note',
+			'bible.v2.tag' => 'Étiquette',
+			'bible.v2.favorite' => 'Favori',
+			'bible.v2.unfavorite' => 'Retirer des favoris',
+			'bible.v2.memorize' => 'Mémoriser',
+			'bible.v2.copy' => 'Copier',
+			'bible.v2.around' => 'Autour du verset',
+			'bible.v2.compare' => 'Comparer',
+			'bible.v2.references' => 'Références',
+			'bible.v2.concordance' => 'Concordance',
+			'bible.v2.image' => 'Image',
+			'bible.v2.text' => 'Texte',
+			'bible.v2.link' => 'Lien',
+			'bible.v2.listenFrom' => 'Écouter d\'ici',
+			'bible.v2.seeNote' => 'Voir la note',
+			'bible.v2.seeTags' => 'Voir les étiquettes',
+			'bible.v2.tabs' => 'Ce que tu fais de ces versets',
 			'profilePhoto.title' => 'Photo de profil',
 			'profilePhoto.add' => 'Ajouter une photo de profil',
 			'profilePhoto.change' => 'Changer la photo de profil',
@@ -11300,6 +11391,8 @@ extension on Translations {
 			'profilePhoto.gallery' => 'Choisir dans la galerie',
 			'profilePhoto.remove' => 'Retirer la photo',
 			'profilePhoto.cropTitle' => 'Recadre ta photo',
+			_ => null,
+		} ?? switch (path) {
 			'profilePhoto.cropHint' => 'Déplace et agrandis la photo avec tes doigts.',
 			'profilePhoto.use' => 'Utiliser cette photo',
 			'profilePhoto.unreadable' => 'Impossible d\'ouvrir cette image. Choisis-en une autre.',
@@ -11320,8 +11413,6 @@ extension on Translations {
 			'disciples.noMatch' => ({required Object search}) => 'Aucun disciple ne correspond à « ${search} ».',
 			'disciples.filter' => 'Filtrer par date',
 			'disciples.filterPick' => 'Choisis une période',
-			_ => null,
-		} ?? switch (path) {
 			'disciples.filterTooLong' => 'Choisis 92 jours au plus.',
 			'disciples.filterClear' => 'Retirer le filtre',
 			'disciples.overdueTitle' => ({required Object n}) => 'À relancer · ${n}',
@@ -11814,6 +11905,8 @@ extension on Translations {
 			'received.suggestions.0' => 'Belle fidélité, continue !',
 			'received.suggestions.1' => 'Je prie pour toi.',
 			'received.suggestions.2' => 'Que Dieu te fortifie !',
+			_ => null,
+		} ?? switch (path) {
 			'received.suggestions.3' => 'Bravo pour ta persévérance.',
 			'received.hint' => 'Écris ton encouragement…',
 			'received.send' => 'Envoyer',
@@ -11834,8 +11927,6 @@ extension on Translations {
 			'journey.title' => 'Mes étapes',
 			'journey.subtitle' => 'Les étapes du chemin, pour toi seul',
 			'journey.count' => ({required Object n, required Object total}) => '${n} sur ${total}',
-			_ => null,
-		} ?? switch (path) {
 			'journey.reachedOn' => ({required Object date}) => 'Atteinte le ${date}',
 			'journey.toReach' => 'À atteindre',
 			'journey.newStep' => 'Nouvelle étape',

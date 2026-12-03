@@ -1206,6 +1206,7 @@ class _Translations$bible$hi extends Translations$bible$fr {
 	@override String get stopListening => 'पढ़ना बंद करें';
 	@override String get note => 'टिप्पणी';
 	@override String get noteOpen => 'टिप्पणी देखें';
+	@override late final _Translations$bible$v2$hi v2 = _Translations$bible$v2$hi._(_root);
 }
 
 // Path: profilePhoto
@@ -3692,6 +3693,35 @@ class _Translations$bible$colors$hi extends Translations$bible$colors$fr {
 	@override String get green => 'हरे';
 	@override String get blue => 'नीले';
 	@override String get pink => 'गुलाबी';
+}
+
+// Path: bible.v2
+class _Translations$bible$v2$hi extends Translations$bible$v2$fr {
+	_Translations$bible$v2$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get annotate => 'नोट करो';
+	@override String get study => 'अध्ययन करो';
+	@override String get share => 'साझा करो';
+	@override String get note => 'नोट';
+	@override String get tag => 'टैग';
+	@override String get favorite => 'पसंदीदा';
+	@override String get unfavorite => 'पसंदीदा से हटाओ';
+	@override String get memorize => 'कंठस्थ करो';
+	@override String get copy => 'कॉपी करो';
+	@override String get around => 'आयत के आसपास';
+	@override String get compare => 'तुलना करो';
+	@override String get references => 'संदर्भ';
+	@override String get concordance => 'शब्द-अनुक्रमणिका';
+	@override String get image => 'चित्र';
+	@override String get text => 'पाठ';
+	@override String get link => 'लिंक';
+	@override String get listenFrom => 'यहाँ से सुनो';
+	@override String get seeNote => 'नोट देखो';
+	@override String get seeTags => 'टैग देखो';
+	@override String get tabs => 'इन आयतों के साथ तुम क्या करोगे';
 }
 
 // Path: seekFirst.shield
@@ -6540,6 +6570,26 @@ extension on TranslationsHi {
 			'bible.stopListening' => 'पढ़ना बंद करें',
 			'bible.note' => 'टिप्पणी',
 			'bible.noteOpen' => 'टिप्पणी देखें',
+			'bible.v2.annotate' => 'नोट करो',
+			'bible.v2.study' => 'अध्ययन करो',
+			'bible.v2.share' => 'साझा करो',
+			'bible.v2.note' => 'नोट',
+			'bible.v2.tag' => 'टैग',
+			'bible.v2.favorite' => 'पसंदीदा',
+			'bible.v2.unfavorite' => 'पसंदीदा से हटाओ',
+			'bible.v2.memorize' => 'कंठस्थ करो',
+			'bible.v2.copy' => 'कॉपी करो',
+			'bible.v2.around' => 'आयत के आसपास',
+			'bible.v2.compare' => 'तुलना करो',
+			'bible.v2.references' => 'संदर्भ',
+			'bible.v2.concordance' => 'शब्द-अनुक्रमणिका',
+			'bible.v2.image' => 'चित्र',
+			'bible.v2.text' => 'पाठ',
+			'bible.v2.link' => 'लिंक',
+			'bible.v2.listenFrom' => 'यहाँ से सुनो',
+			'bible.v2.seeNote' => 'नोट देखो',
+			'bible.v2.seeTags' => 'टैग देखो',
+			'bible.v2.tabs' => 'इन आयतों के साथ तुम क्या करोगे',
 			'profilePhoto.title' => 'प्रोफ़ाइल फ़ोटो',
 			'profilePhoto.add' => 'प्रोफ़ाइल फ़ोटो जोड़ें',
 			'profilePhoto.change' => 'प्रोफ़ाइल फ़ोटो बदलें',
@@ -6548,6 +6598,8 @@ extension on TranslationsHi {
 			'profilePhoto.gallery' => 'गैलरी से चुनें',
 			'profilePhoto.remove' => 'फ़ोटो हटाएँ',
 			'profilePhoto.cropTitle' => 'अपनी फ़ोटो काटें',
+			_ => null,
+		} ?? switch (path) {
 			'profilePhoto.cropHint' => 'उंगलियों से फ़ोटो को खिसकाएँ और बड़ा करें।',
 			'profilePhoto.use' => 'यह फ़ोटो इस्तेमाल करें',
 			'profilePhoto.unreadable' => 'यह तस्वीर नहीं खुल सकती। कोई दूसरी चुनें।',
@@ -6568,8 +6620,6 @@ extension on TranslationsHi {
 			'disciples.noMatch' => ({required Object search}) => '“${search}” से कोई शिष्य मेल नहीं खाता।',
 			'disciples.filter' => 'तारीख से छाँटें',
 			'disciples.filterPick' => 'समय-सीमा चुनो',
-			_ => null,
-		} ?? switch (path) {
 			'disciples.filterTooLong' => 'ज़्यादा से ज़्यादा 92 दिन चुनो।',
 			'disciples.filterClear' => 'फ़िल्टर हटाओ',
 			'disciples.overdueTitle' => ({required Object n}) => 'याद दिलाओ · ${n}',
@@ -7062,6 +7112,8 @@ extension on TranslationsHi {
 			'received.suggestions.0' => 'सुंदर विश्वासयोग्यता, जारी रखें!',
 			'received.suggestions.1' => 'मैं आपके लिए प्रार्थना में हूँ।',
 			'received.suggestions.2' => 'परमेश्वर आपको सामर्थ दे!',
+			_ => null,
+		} ?? switch (path) {
 			'received.suggestions.3' => 'आपकी लगन के लिए शाबाश।',
 			'received.hint' => 'अपना प्रोत्साहन लिखें…',
 			'received.send' => 'भेजें',
@@ -7082,8 +7134,6 @@ extension on TranslationsHi {
 			'journey.title' => 'मेरे पड़ाव',
 			'journey.subtitle' => 'राह के पड़ाव, सिर्फ़ तुम्हारे लिए',
 			'journey.count' => ({required Object total, required Object n}) => '${total} में से ${n}',
-			_ => null,
-		} ?? switch (path) {
 			'journey.reachedOn' => ({required Object date}) => '${date} को पूरा हुआ',
 			'journey.toReach' => 'अभी बाक़ी',
 			'journey.newStep' => 'नया पड़ाव',

@@ -5,6 +5,7 @@ import 'package:cmfi_connect/src/core/services/analytics.dart';
 import 'package:cmfi_connect/src/core/services/app_shield.dart';
 import 'package:cmfi_connect/src/core/services/app_shortcuts.dart';
 import 'package:cmfi_connect/src/core/services/app_update.dart';
+import 'package:cmfi_connect/src/core/services/audio_playback.dart';
 import 'package:cmfi_connect/src/core/services/background_music.dart';
 import 'package:cmfi_connect/src/core/services/biometrics.dart';
 import 'package:cmfi_connect/src/core/services/calendar_service.dart';
@@ -67,7 +68,6 @@ import 'package:cmfi_connect/src/features/reports/infrastructure/reports_api.dar
 import 'package:cmfi_connect/src/features/shell/presentation/menu_screen.dart';
 import 'package:cmfi_connect/src/features/souls/infrastructure/souls_api.dart';
 import 'package:cmfi_connect/src/features/souls/infrastructure/souls_storage.dart';
-import 'package:cmfi_connect/src/features/teachings/application/teaching_player.dart';
 import 'package:cmfi_connect/src/features/teachings/infrastructure/teaching_files.dart';
 import 'package:cmfi_connect/src/features/teachings/infrastructure/teachings_api.dart';
 import 'package:cmfi_connect/src/features/update/presentation/app_update_gate.dart';
@@ -79,6 +79,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'bible_fakes.dart';
 import 'fakes.dart';
+
+// the teaching side of a snapshot (`app.player.snapshot.teaching`)
+export 'package:cmfi_connect/src/features/teachings/application/teaching_audio.dart'
+    show TeachingSnapshot;
 
 /// The whole app, with every API and storage faked.
 class TestApp {
@@ -195,7 +199,7 @@ class TestApp {
   final FakeBiometrics biometrics;
   final FakeSavedLoginStorage savedLogin;
   final FakeTeachingsApi teachingsApi;
-  final FakeTeachingPlayer player;
+  final FakeAudioPlayback player;
   final FakeTeachingFiles teachingFiles;
   final FakeSoulsStorage soulsStorage;
   final FakeSoulsApi soulsApi;
@@ -338,7 +342,7 @@ Future<TestApp> pumpApp(
   final bible = bibleApi ?? FakeBibleApi();
   final bibleStorage = FakeBibleStorage();
   final teachings = teachingsApi ?? FakeTeachingsApi();
-  final player = FakeTeachingPlayer();
+  final player = FakeAudioPlayback();
   final files = teachingFiles ?? FakeTeachingFiles();
   final souls = soulsStorage ?? FakeSoulsStorage();
   final soulsServer = soulsApi ?? FakeSoulsApi();
@@ -407,7 +411,7 @@ Future<TestApp> pumpApp(
       biometricsProvider.overrideWithValue(faceId),
       savedLoginStorageProvider.overrideWithValue(keychain),
       teachingsApiProvider.overrideWithValue(teachings),
-      teachingPlayerProvider.overrideWithValue(player),
+      audioPlaybackProvider.overrideWithValue(player),
       teachingFilesProvider.overrideWithValue(files),
       soulsStorageProvider.overrideWithValue(souls),
       soulsApiProvider.overrideWithValue(soulsServer),

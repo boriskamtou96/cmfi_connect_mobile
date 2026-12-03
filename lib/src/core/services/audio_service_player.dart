@@ -4,14 +4,14 @@ import 'package:audio_service/audio_service.dart';
 import 'package:audio_session/audio_session.dart';
 import 'package:just_audio/just_audio.dart';
 
-import '../../../core/theme/app_colors.dart';
-import '../application/teaching_player.dart';
-import '../domain/teaching.dart';
+import '../theme/app_colors.dart';
+import 'audio_playback.dart';
 
 /// The real player: just_audio for the sound, audio_service for the lock
 /// screen, the notification and the headphones' buttons. Started the first
-/// time a teaching is played, not at launch.
-class AudioServicePlayer implements TeachingPlayer {
+/// time something is played, not at launch; the only `AudioService.init`
+/// of the app.
+class AudioServicePlayer implements AudioPlayback {
   final _player = AudioPlayer();
   final _snapshots = StreamController<PlayerSnapshot>.broadcast();
   final _subscriptions = <StreamSubscription<Object?>>[];
@@ -37,12 +37,15 @@ class AudioServicePlayer implements TeachingPlayer {
     final handler = await AudioService.init(
       builder: () => _Handler(_player, _skips),
       config: const AudioServiceConfig(
+        // the id of the first version: renamed, Android would keep an
+        // orphan channel in the settings
         androidNotificationChannelId: 'teachings_player',
-        androidNotificationChannelName: 'Enseignements',
+        androidNotificationChannelName: 'Lecture audio',
         androidNotificationIcon: 'drawable/ic_notification',
         notificationColor: AppColors.primary,
         androidNotificationOngoing: true,
         androidStopForegroundOnPause: true,
+        // the default; each item says its own (`skipBy`)
         fastForwardInterval: Duration(seconds: 15),
         rewindInterval: Duration(seconds: 15),
       ),
@@ -84,29 +87,31 @@ class AudioServicePlayer implements TeachingPlayer {
 
   @override
   Future<void> open(
-    Teaching teaching, {
+    AudioItem item, {
     required Uri source,
     Uri? artwork,
     Duration start = Duration.zero,
     double speed = 1,
+    Duration skipBy = const Duration(seconds: 15),
   }) async {
     final handler = await _init();
+    _skips.by = skipBy;
     _emit(
       PlayerSnapshot(
-        teaching: teaching,
+        item: item,
         loading: true,
         position: start,
-        duration: teaching.duration,
+        duration: item.duration,
         speed: speed,
       ),
     );
     handler.mediaItem.add(
       MediaItem(
-        id: '${teaching.id}',
-        title: teaching.title,
-        artist: teaching.speaker.isEmpty ? null : teaching.speaker,
-        album: teaching.category.isEmpty ? null : teaching.category,
-        duration: teaching.duration,
+        id: item.id,
+        title: item.title,
+        artist: item.artist,
+        album: item.album,
+        duration: item.duration,
         artUri: artwork,
       ),
     );
@@ -175,15 +180,18 @@ class AudioServicePlayer implements TeachingPlayer {
   }
 }
 
-/// What « next » and « previous » do now; null: the button is not shown.
+/// What « next » and « previous » do now (null: the button is not shown),
+/// and how far « forward » and « back » go for the item opened.
 class _Skips {
   Future<void> Function()? next;
   Future<void> Function()? previous;
+  Duration by = const Duration(seconds: 15);
 }
 
 /// What the system sees: the state of the player for the lock screen and
-/// the notification, and its buttons (play, pause, ±15 s, the bar, the
-/// message before and the next one when there is one).
+/// the notification, and its buttons (play, pause, back and forward by the
+/// item's `skipBy`, the bar, the one before and the next one when there is
+/// one).
 class _Handler extends BaseAudioHandler with SeekHandler {
   _Handler(this._player, this._skips) {
     // listened, not piped: a pipe holds playbackState for itself
@@ -215,7 +223,7 @@ class _Handler extends BaseAudioHandler with SeekHandler {
       if (_skips.next != null) MediaAction.skipToNext,
       if (_skips.previous != null) MediaAction.skipToPrevious,
     },
-    // folded, the notification keeps −15, play and +15
+    // folded, the notification keeps back, play and forward
     androidCompactActionIndices: _skips.previous != null
         ? const [1, 2, 3]
         : const [0, 1, 2],
@@ -243,6 +251,25 @@ class _Handler extends BaseAudioHandler with SeekHandler {
 
   @override
   Future<void> setSpeed(double speed) => _player.setSpeed(speed);
+
+  @override
+  Future<void> fastForward() => _seekBy(_skips.by);
+
+  @override
+  Future<void> rewind() => _seekBy(-_skips.by);
+
+  /// [by] from here, never past the ends.
+  Future<void> _seekBy(Duration by) {
+    var target = _player.position + by;
+    if (target < Duration.zero) {
+      target = Duration.zero;
+    }
+    final duration = _player.duration;
+    if (duration != null && target > duration) {
+      target = duration;
+    }
+    return _player.seek(target);
+  }
 
   @override
   Future<void> skipToNext() async => _skips.next?.call();

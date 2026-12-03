@@ -1,15 +1,38 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../domain/teaching.dart';
-import '../infrastructure/audio_service_player.dart';
+import 'audio_service_player.dart';
 
-part 'teaching_player.g.dart';
+part 'audio_playback.g.dart';
 
-/// What the player is doing: the teaching opened (null before the first),
+/// What the player plays: a teaching, a chapter of the Bible… [payload] is
+/// what the feature that opened it put there (a `Teaching`, a
+/// `ChapterAudio`), for it to know its own items again.
+class AudioItem {
+  const AudioItem({
+    required this.id,
+    required this.title,
+    this.artist,
+    this.album,
+    this.duration,
+    this.payload,
+  });
+
+  /// Unique across the app: `teaching:12`, `bible:main:GEN.1`.
+  final String id;
+  final String title;
+  final String? artist;
+  final String? album;
+
+  /// The one known before the file is read, if any.
+  final Duration? duration;
+  final Object? payload;
+}
+
+/// What the player is doing: the item opened (null before the first),
 /// where it is, and how fast.
 class PlayerSnapshot {
   const PlayerSnapshot({
-    this.teaching,
+    this.item,
     this.playing = false,
     this.loading = false,
     this.completed = false,
@@ -18,7 +41,7 @@ class PlayerSnapshot {
     this.speed = 1,
   });
 
-  final Teaching? teaching;
+  final AudioItem? item;
   final bool playing;
 
   /// Opening the sound, or waiting for the network.
@@ -28,12 +51,12 @@ class PlayerSnapshot {
   final bool completed;
   final Duration position;
 
-  /// From the file once read, else the one the admins gave.
+  /// From the file once read, else the one the item gave.
   final Duration? duration;
   final double speed;
 
   PlayerSnapshot copyWith({
-    Teaching? teaching,
+    AudioItem? item,
     bool? playing,
     bool? loading,
     bool? completed,
@@ -41,7 +64,7 @@ class PlayerSnapshot {
     Duration? duration,
     double? speed,
   }) => PlayerSnapshot(
-    teaching: teaching ?? this.teaching,
+    item: item ?? this.item,
     playing: playing ?? this.playing,
     loading: loading ?? this.loading,
     completed: completed ?? this.completed,
@@ -51,23 +74,24 @@ class PlayerSnapshot {
   );
 }
 
-/// Plays one teaching at a time, on with the screen locked, with its
-/// controls on the lock screen and in the notification (what follows is
-/// decided by `Listening`, which opens the next one). Behind a provider so
-/// tests play nothing.
-abstract class TeachingPlayer {
+/// The one player of the app: plays one item at a time, on with the screen
+/// locked, with its controls on the lock screen and in the notification
+/// (what follows is decided by the feature that opened it). Behind a
+/// provider so tests play nothing.
+abstract class AudioPlayback {
   Stream<PlayerSnapshot> get snapshots;
   PlayerSnapshot get snapshot;
 
-  /// Opens [teaching] from [source] (its address, or the file kept on the
+  /// Opens [item] from [source] (its address, or the file kept on the
   /// phone) at [start], and plays it; [artwork]: the cover for the lock
-  /// screen.
+  /// screen; [skipBy]: how far the system's « forward » and « back » go.
   Future<void> open(
-    Teaching teaching, {
+    AudioItem item, {
     required Uri source,
     Uri? artwork,
     Duration start = Duration.zero,
     double speed = 1,
+    Duration skipBy = const Duration(seconds: 15),
   });
   Future<void> play();
   Future<void> pause();
@@ -81,12 +105,12 @@ abstract class TeachingPlayer {
     Future<void> Function()? previous,
   });
 
-  /// Stops and forgets the teaching (signing out).
+  /// Stops and forgets the item (signing out).
   Future<void> stop();
 }
 
 @Riverpod(keepAlive: true)
-TeachingPlayer teachingPlayer(Ref ref) {
+AudioPlayback audioPlayback(Ref ref) {
   final player = AudioServicePlayer();
   ref.onDispose(player.dispose);
   return player;

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart' show WidgetRef;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/services/app_log.dart';
@@ -11,9 +12,19 @@ import '../domain/bible_audio.dart';
 import '../domain/reading_plan.dart';
 import '../infrastructure/bible_audio_files.dart';
 import 'bible_library.dart';
+import 'bible_settings.dart';
+import 'reader_v2.dart';
 import 'tresorsonore.dart';
 
 part 'bible_audio.g.dart';
+
+/// Whether « Écouter » uses the Trésorsonore voices (spec §5.2): the new
+/// reader on, and a French version read (the voice reads the Louis Segond
+/// 1910 whatever French Bible is shown). Otherwise the phone's voice, as
+/// before. Watched: call it in a build.
+bool tresorsonoreFor(WidgetRef ref) =>
+    ref.watch(bibleReaderV2Provider) &&
+    ref.watch(bibleVersionProvider).language == 'fr';
 
 /// How far ↺10 and ↻10 go, here and on the lock screen.
 const bibleAudioSkip = Duration(seconds: 10);

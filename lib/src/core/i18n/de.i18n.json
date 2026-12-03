@@ -1967,7 +1967,13 @@
       "sleepAfterThis": "Stoppt am Ende des Kapitels",
       "offline": "Kein Netz",
       "offlineText": "Dieses Kapitel ist noch nicht auf deinem Handy.",
-      "phoneVoice": "Mit der Stimme des Handys anhören"
+      "phoneVoice": "Mit der Stimme des Handys anhören",
+      "fromStart": "Trésorsonore liest das Kapitel von Anfang an.",
+      "fromChapter": "Kapitel anhören",
+      "stopMusic": "Musik beenden",
+      "open": "Player öffnen",
+      "pill": "Hören und Kapitel",
+      "titleShort": "{place} · {version}"
     },
     "listeningAt": "{place} · Vers {verse}",
     "stopListening": "Vorlesen beenden",

@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -11,6 +12,7 @@ import '../../../core/i18n/strings.g.dart';
 import '../../../core/network/app_exception.dart';
 import '../../../core/network/app_exception_message.dart';
 import '../../../core/services/app_invite.dart';
+import '../../../core/services/app_log.dart';
 import '../../../core/services/deep_links.dart';
 import '../../../core/services/link_launcher.dart';
 import '../../../core/services/screen_awake.dart';
@@ -34,6 +36,8 @@ import '../../../core/widgets/tour/seen_tours.dart';
 import '../../../core/widgets/tour/space_tour.dart';
 import '../../../core/widgets/verse_share/verse_share_sheet.dart';
 import '../../../routing/app_router.dart';
+import '../application/ambient_music.dart';
+import '../application/bible_audio.dart';
 import '../application/bible_bookmark.dart';
 import '../application/bible_library.dart';
 import '../application/bible_listening.dart';
@@ -48,6 +52,8 @@ import '../application/reader_v2.dart';
 import '../domain/bible.dart';
 import '../domain/bible_version.dart';
 import 'concordance_screen.dart';
+import 'listening/floating_reader_pill.dart';
+import 'listening/now_playing_bar.dart';
 import 'widgets/around_verse.dart';
 import 'widgets/bible_books_sheet.dart';
 import 'widgets/bible_settings_sheet.dart';
@@ -148,6 +154,43 @@ class _Reader extends HookConsumerWidget {
     final panelHeight = useState(0.0);
     // « Autour du verset »: the passage the chapter folds around
     final around = useState<AroundPassage?>(null);
+    // Trésorsonore instead of the phone's voice (v2, a French version)
+    final tresor = tresorsonoreFor(ref);
+    final audio = tresor ? ref.watch(bibleAudioProvider) : null;
+    // read with the new reader: the music lowers under the voice
+    final music = v2 ? ref.watch(ambientMusicProvider) : null;
+    final ambiences = tresor
+        ? ref.watch(ambiencesProvider).value ?? const []
+        : const [];
+    final onMusic = ambiences.isEmpty ? null : _musicSheet(context);
+    final phoneVoice =
+        tresor &&
+        ref.watch(bibleListeningProvider.select((heard) => heard != null));
+    // the pill hides while the text goes down, and comes back up with it;
+    // the title folds once the text is past its top
+    final pillShown = useState(true);
+    final folded = useState(false);
+    // the text moved by the member's finger since the chapter opened
+    final userScrolled = useRef(false);
+
+    // Trésorsonore no longer fits (another language, the switch off): it
+    // stops
+    void stopTresorsonore() {
+      if (ref.read(bibleAudioProvider) != null) {
+        unawaited(ref.read(bibleAudioProvider.notifier).stop());
+      }
+    }
+
+    ref.listen(bibleVersionProvider, (_, version) {
+      if (version.language != 'fr') {
+        stopTresorsonore();
+      }
+    });
+    ref.listen(bibleReaderV2Provider, (_, on) {
+      if (!on) {
+        stopTresorsonore();
+      }
+    });
 
     // the switch flipped: the verses chosen with the other reader let go
     // (and « Autour du verset » closes)
@@ -173,6 +216,9 @@ class _Reader extends HookConsumerWidget {
         if (context.mounted) {
           selected.value = {};
           around.value = null;
+          pillShown.value = true;
+          folded.value = false;
+          userScrolled.value = false;
         }
       });
       return null;
@@ -244,6 +290,55 @@ class _Reader extends HookConsumerWidget {
           curve: AppMotion.standard,
         ),
       );
+    }
+
+    // Trésorsonore plays [chapter] from its start (the phone's voice stops)
+    void playTresorsonore(BibleRef chapter) {
+      if (ref.read(bibleListeningProvider) != null) {
+        unawaited(ref.read(bibleListeningProvider.notifier).stop());
+      }
+      unawaited(
+        ref
+            .read(bibleAudioProvider.notifier)
+            .play(chapter.chapterRef)
+            .catchError((Object error, StackTrace stack) {
+              AppLog.error(error, stack, reason: 'bible audio: not played');
+            }),
+      );
+    }
+
+    void openListening() =>
+        unawaited(context.router.root.push(BibleListenRoute(onMusic: onMusic)));
+
+    // the pill's ▶ and the casque: the chapter heard, its screen open
+    void listenHere() {
+      playTresorsonore(current);
+      openListening();
+    }
+
+    // the member's own scrolling (not a verse brought into view): going
+    // down hides the pill and folds the title, going up brings the pill back
+    bool onScroll(ScrollNotification notification) {
+      final metrics = notification.metrics;
+      if (!tresor || metrics.axis != Axis.vertical) {
+        return false;
+      }
+      if (notification is UserScrollNotification) {
+        switch (notification.direction) {
+          case ScrollDirection.reverse:
+            pillShown.value = false;
+            userScrolled.value = true;
+          case ScrollDirection.forward:
+            pillShown.value = true;
+            userScrolled.value = true;
+          case ScrollDirection.idle:
+            break;
+        }
+      } else if (notification is ScrollUpdateNotification &&
+          userScrolled.value) {
+        folded.value = metrics.pixels > _foldAfter;
+      }
+      return false;
     }
 
     // where the iPad's share sheet points from
@@ -422,6 +517,10 @@ class _Reader extends HookConsumerWidget {
                 subject: label(verses),
                 origin: originOf(anchor),
               );
+        case ListenFromVerse() when tresor:
+          // no timing per verse: the chapter, from its start, and it says so
+          playTresorsonore(current);
+          toast.info(t.bible.listen.fromStart);
         case ListenFromVerse():
           await ref.read(bibleListeningProvider.notifier).start([
             current.chapterRef,
@@ -514,6 +613,9 @@ class _Reader extends HookConsumerWidget {
                       ? label(selectedNow)
                       : aroundLabel,
                   sliding: v2,
+                  folded: tresor && folded.value,
+                  onListen: tresor ? listenHere : null,
+                  heard: tresor ? audio != null : null,
                   palette: palette,
                   downloaded: download?.downloaded ?? false,
                   onBook: () async {
@@ -578,74 +680,81 @@ class _Reader extends HookConsumerWidget {
                 Expanded(
                   child: Stack(
                     children: [
-                      PinchToScale(
-                        scale: settings.textScale,
-                        onScale: settingsController.preview,
-                        onEnd: settingsController.save,
-                        onPinching: (value) => pinching.value = value,
-                        child: PageView.builder(
-                          controller: controller,
-                          physics: pinching.value
-                              ? const NeverScrollableScrollPhysics()
-                              : null,
-                          itemCount: pages.length,
-                          onPageChanged: (page) => unawaited(
-                            ref
-                                .read(biblePositionProvider.notifier)
-                                .set(pages[page]),
-                          ),
-                          itemBuilder: (context, page) => _ChapterPage(
-                            key: ValueKey(pages[page]),
-                            version: version,
-                            place: pages[page],
-                            books: books,
-                            settings: settings,
-                            palette: palette,
-                            v2: v2,
-                            selected: page == index ? selected.value : const {},
-                            focus:
-                                focus != null &&
-                                    focus.chapterRef == pages[page] &&
-                                    page == index
-                                ? focus.verse
+                      NotificationListener<ScrollNotification>(
+                        onNotification: onScroll,
+                        child: PinchToScale(
+                          scale: settings.textScale,
+                          onScale: settingsController.preview,
+                          onEnd: settingsController.save,
+                          onPinching: (value) => pinching.value = value,
+                          child: PageView.builder(
+                            controller: controller,
+                            physics: pinching.value
+                                ? const NeverScrollableScrollPhysics()
                                 : null,
-                            onFocused: ref
-                                .read(bibleFocusProvider.notifier)
-                                .clear,
-                            onTapVerse: toggle,
-                            // the feather opens the note, the dot the tags
-                            onTapSign: v2
-                                ? (verse, sign) => switch (sign) {
-                                    VerseSign.note => openNoteOf(verse),
-                                    VerseSign.tag => openTagsOf(verse),
-                                  }
-                                : null,
-                            // the panel closes on a tap beside the verses
-                            onTapOutside: v2 && selected.value.isNotEmpty
-                                ? () => selected.value = {}
-                                : null,
-                            bottomSpace: v2 && selected.value.isNotEmpty
-                                ? max(150, panelHeight.value + AppSpacing.xl)
-                                : 150,
-                            around: passage != null && pages[page] == current
-                                ? (
-                                    first: passage.first.verse!,
-                                    last: passage.last,
-                                  )
-                                : null,
-                            aroundChild:
-                                passage != null && pages[page] == current
-                                ? AroundVerse(
-                                    first: passage.first,
-                                    last: passage.last,
-                                    label: aroundLabel!,
-                                    palette: palette,
-                                  )
-                                : null,
-                            onPrevious: page == 0 ? null : () => goTo(page - 1),
-                            onNext: page == pages.length - 1
-                                ? null
-                                : () => goTo(page + 1),
+                            itemCount: pages.length,
+                            onPageChanged: (page) => unawaited(
+                              ref
+                                  .read(biblePositionProvider.notifier)
+                                  .set(pages[page]),
+                            ),
+                            itemBuilder: (context, page) => _ChapterPage(
+                              key: ValueKey(pages[page]),
+                              version: version,
+                              place: pages[page],
+                              books: books,
+                              settings: settings,
+                              palette: palette,
+                              v2: v2,
+                              selected: page == index
+                                  ? selected.value
+                                  : const {},
+                              focus:
+                                  focus != null &&
+                                      focus.chapterRef == pages[page] &&
+                                      page == index
+                                  ? focus.verse
+                                  : null,
+                              onFocused: ref
+                                  .read(bibleFocusProvider.notifier)
+                                  .clear,
+                              onTapVerse: toggle,
+                              // the feather opens the note, the dot the tags
+                              onTapSign: v2
+                                  ? (verse, sign) => switch (sign) {
+                                      VerseSign.note => openNoteOf(verse),
+                                      VerseSign.tag => openTagsOf(verse),
+                                    }
+                                  : null,
+                              // the panel closes on a tap beside the verses
+                              onTapOutside: v2 && selected.value.isNotEmpty
+                                  ? () => selected.value = {}
+                                  : null,
+                              bottomSpace: v2 && selected.value.isNotEmpty
+                                  ? max(150, panelHeight.value + AppSpacing.xl)
+                                  : 150,
+                              around: passage != null && pages[page] == current
+                                  ? (
+                                      first: passage.first.verse!,
+                                      last: passage.last,
+                                    )
+                                  : null,
+                              aroundChild:
+                                  passage != null && pages[page] == current
+                                  ? AroundVerse(
+                                      first: passage.first,
+                                      last: passage.last,
+                                      label: aroundLabel!,
+                                      palette: palette,
+                                    )
+                                  : null,
+                              onPrevious: page == 0
+                                  ? null
+                                  : () => goTo(page - 1),
+                              onNext: page == pages.length - 1
+                                  ? null
+                                  : () => goTo(page + 1),
+                            ),
                           ),
                         ),
                       ),
@@ -687,6 +796,31 @@ class _Reader extends HookConsumerWidget {
                                       books: books,
                                       palette: palette,
                                     ),
+                                    if (tresor) ...[
+                                      NowPlayingBar(
+                                        onOpen: openListening,
+                                        onMusic: onMusic,
+                                      ),
+                                      FloatingReaderPill(
+                                        onPrevious: index == 0
+                                            ? null
+                                            : () => goTo(index - 1),
+                                        onPlay: listenHere,
+                                        onMusic: onMusic,
+                                        onNext: index == pages.length - 1
+                                            ? null
+                                            : () => goTo(index + 1),
+                                        visible:
+                                            pillShown.value &&
+                                            !phoneVoice &&
+                                            !NowPlayingBar.showsFor(
+                                              audio,
+                                              music,
+                                            ),
+                                        background: palette.background,
+                                        foreground: palette.text,
+                                      ),
+                                    ],
                                   ],
                                 )
                               : v2
@@ -699,6 +833,7 @@ class _Reader extends HookConsumerWidget {
                                   onTab: (tab) => panelTab.value = tab,
                                   onHeight: (height) =>
                                       panelHeight.value = height,
+                                  listenFromStart: tresor,
                                   onAction: act,
                                   onClose: () => selected.value = {},
                                 )
@@ -723,6 +858,13 @@ class _Reader extends HookConsumerWidget {
     );
   }
 }
+
+/// How far the text goes down before the title folds (« Genèse 15 · LSG »).
+const _foldAfter = 56.0;
+
+/// What ♫ opens: the « Musique de fond » sheet (lot 2, task 9); nothing yet,
+/// and without it ♫ is not shown.
+VoidCallback? _musicSheet(BuildContext context) => null;
 
 enum _MenuAction {
   bookmark,
@@ -896,6 +1038,9 @@ class _TopBar extends ConsumerWidget {
     required this.onBook,
     this.title,
     this.sliding = false,
+    this.folded = false,
+    this.onListen,
+    this.heard,
   });
 
   final BibleVersion version;
@@ -907,6 +1052,15 @@ class _TopBar extends ConsumerWidget {
 
   /// The title slides from one text to the next (the new reader).
   final bool sliding;
+
+  /// The text went down: the title folds to « Genèse 15 · LSG », small, and
+  /// the version leaves its own button.
+  final bool folded;
+
+  /// The casque, when Trésorsonore reads (else the phone's voice), and
+  /// whether it is heard now.
+  final VoidCallback? onListen;
+  final bool? heard;
   final ReaderPalette palette;
   final bool downloaded;
   final VoidCallback onBook;
@@ -922,6 +1076,14 @@ class _TopBar extends ConsumerWidget {
       letterSpacing: -0.2,
       color: palette.text,
     );
+    // folded: « Genèse 15 · LSG », small
+    final small =
+        Theme.of(context).textTheme.labelLarge?.copyWith(
+          fontFamily: AppTheme.fontFamily,
+          fontWeight: FontWeight.w700,
+          color: palette.text,
+        ) ??
+        label;
 
     Future<void> download() async {
       final toast = ref.read(toasterProvider).of(context);
@@ -965,92 +1127,113 @@ class _TopBar extends ConsumerWidget {
                   color: pill,
                   shape: const StadiumBorder(),
                   clipBehavior: Clip.antiAlias,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Flexible(
-                        child: TourTarget(
-                          step: TourStep.biblePassage,
-                          round: false,
-                          radius: 999,
-                          padding: const EdgeInsets.all(2),
-                          child: Semantics(
-                            button: true,
-                            label:
-                                '${t.bible.books}: ${bibleLabel(current, books)}',
-                            excludeSemantics: true,
-                            child: InkWell(
-                              onTap: onBook,
-                              child: Padding(
-                                padding: const EdgeInsetsDirectional.fromSTEB(
-                                  16,
-                                  10,
-                                  10,
-                                  10,
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Flexible(
-                                      child: sliding
-                                          ? SlidingTitle(
-                                              title ??
-                                                  bibleLabel(current, books),
-                                              style: label,
-                                            )
-                                          : Text(
-                                              bibleLabel(current, books),
-                                              overflow: TextOverflow.ellipsis,
-                                              style: label,
-                                            ),
-                                    ),
-                                    const SizedBox(width: 2),
-                                    Icon(
-                                      AppIcons.expand,
-                                      size: 16,
-                                      color: palette.muted,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      Container(
-                        width: 1,
-                        height: 22,
-                        color: palette.text.withValues(alpha: 0.12),
-                      ),
-                      TourTarget(
-                        step: TourStep.bibleVersion,
-                        radius: 999,
-                        padding: const EdgeInsets.all(2),
-                        child: Semantics(
-                          button: true,
-                          label: '${t.bible.version}: ${version.name}',
-                          excludeSemantics: true,
-                          child: InkWell(
-                            onTap: () => showBibleVersions(context),
-                            child: Padding(
-                              padding: const EdgeInsetsDirectional.fromSTEB(
-                                10,
-                                10,
-                                14,
-                                10,
-                              ),
-                              child: Text(
-                                version.abbreviation,
-                                style: label.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                  color: palette.accent,
+                  // folded, the version leaves softly
+                  child: _SoftSize(
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(
+                          child: TourTarget(
+                            step: TourStep.biblePassage,
+                            round: false,
+                            radius: 999,
+                            padding: const EdgeInsets.all(2),
+                            child: Semantics(
+                              button: true,
+                              label:
+                                  '${t.bible.books}: ${bibleLabel(current, books)}',
+                              excludeSemantics: true,
+                              child: InkWell(
+                                onTap: onBook,
+                                child: Padding(
+                                  padding: const EdgeInsetsDirectional.fromSTEB(
+                                    16,
+                                    10,
+                                    10,
+                                    10,
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Flexible(
+                                        child: sliding
+                                            ? SlidingTitle(
+                                                title ??
+                                                    (folded
+                                                        ? t.bible.listen
+                                                              .titleShort(
+                                                                place:
+                                                                    bibleLabel(
+                                                                      current,
+                                                                      books,
+                                                                    ),
+                                                                version: version
+                                                                    .abbreviation,
+                                                              )
+                                                        : bibleLabel(
+                                                            current,
+                                                            books,
+                                                          )),
+                                                style: folded && title == null
+                                                    ? small
+                                                    : label,
+                                              )
+                                            : Text(
+                                                bibleLabel(current, books),
+                                                overflow: TextOverflow.ellipsis,
+                                                style: label,
+                                              ),
+                                      ),
+                                      const SizedBox(width: 2),
+                                      Icon(
+                                        AppIcons.expand,
+                                        size: 16,
+                                        color: palette.muted,
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
+                        if (!folded) ...[
+                          Container(
+                            width: 1,
+                            height: 22,
+                            color: palette.text.withValues(alpha: 0.12),
+                          ),
+                          TourTarget(
+                            step: TourStep.bibleVersion,
+                            radius: 999,
+                            padding: const EdgeInsets.all(2),
+                            child: Semantics(
+                              button: true,
+                              label: '${t.bible.version}: ${version.name}',
+                              excludeSemantics: true,
+                              child: InkWell(
+                                onTap: () => showBibleVersions(context),
+                                child: Padding(
+                                  padding: const EdgeInsetsDirectional.fromSTEB(
+                                    10,
+                                    10,
+                                    14,
+                                    10,
+                                  ),
+                                  child: Text(
+                                    version.abbreviation,
+                                    style: label.copyWith(
+                                      fontWeight: FontWeight.w700,
+                                      color: palette.accent,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -1063,13 +1246,15 @@ class _TopBar extends ConsumerWidget {
               child: IconButton(
                 tooltip: t.bible.listen.chapter,
                 icon: Icon(
-                  ref.watch(bibleListeningProvider) == null
-                      ? AppIcons.listen
-                      : AppIcons.listening,
+                  (heard ?? ref.watch(bibleListeningProvider) != null)
+                      ? AppIcons.listening
+                      : AppIcons.listen,
                 ),
-                onPressed: () => ref
-                    .read(bibleListeningProvider.notifier)
-                    .start([current.chapterRef]),
+                onPressed:
+                    onListen ??
+                    () => ref.read(bibleListeningProvider.notifier).start([
+                      current.chapterRef,
+                    ]),
               ),
             ),
             IconButton(
@@ -1153,6 +1338,24 @@ class _TopBar extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Its [child] changing size softly; at once under reduced motion (an
+/// AnimatedSize of no duration asserts).
+class _SoftSize extends StatelessWidget {
+  const _SoftSize({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => AppMotion.reduced(context)
+      ? child
+      : AnimatedSize(
+          duration: AppMotion.medium,
+          curve: AppMotion.standard,
+          alignment: AlignmentDirectional.centerStart,
+          child: child,
+        );
 }
 
 /// One chapter: loaded (from the phone, else the network), then read.

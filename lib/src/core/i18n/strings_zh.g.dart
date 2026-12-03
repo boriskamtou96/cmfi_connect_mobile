@@ -3639,6 +3639,12 @@ class _Translations$bible$listen$zh extends Translations$bible$listen$fr {
 	@override String get offline => '没有网络';
 	@override String get offlineText => '本章还没有保存在你的手机上。';
 	@override String get phoneVoice => '用手机的声音收听';
+	@override String get fromStart => 'Trésorsonore 从头朗读本章。';
+	@override String get fromChapter => '收听本章';
+	@override String get stopMusic => '停止音乐';
+	@override String get open => '打开播放器';
+	@override String get pill => '收听与章节';
+	@override String titleShort({required Object place, required Object version}) => '${place} · ${version}';
 }
 
 // Path: bible.v2
@@ -6649,6 +6655,12 @@ extension on TranslationsZh {
 			'bible.listen.offline' => '没有网络',
 			'bible.listen.offlineText' => '本章还没有保存在你的手机上。',
 			'bible.listen.phoneVoice' => '用手机的声音收听',
+			'bible.listen.fromStart' => 'Trésorsonore 从头朗读本章。',
+			'bible.listen.fromChapter' => '收听本章',
+			'bible.listen.stopMusic' => '停止音乐',
+			'bible.listen.open' => '打开播放器',
+			'bible.listen.pill' => '收听与章节',
+			'bible.listen.titleShort' => ({required Object place, required Object version}) => '${place} · ${version}',
 			'bible.listeningAt' => ({required Object place, required Object verse}) => '${place} · 第 ${verse} 节',
 			'bible.stopListening' => '停止朗读',
 			'bible.note' => '注释',
@@ -7141,14 +7153,14 @@ extension on TranslationsZh {
 			'souls.none' => '没有符合的人。',
 			'souls.add' => '添加',
 			'souls.addTitle' => '新增人员',
+			_ => null,
+		} ?? switch (path) {
 			'souls.editTitle' => '编辑',
 			'souls.name' => '姓名',
 			'souls.nameRequired' => '请填写姓名。',
 			'souls.phone' => '电话',
 			'souls.place' => '在哪里认识',
 			'souls.metOn' => '认识日期',
-			_ => null,
-		} ?? switch (path) {
 			'souls.stage' => '此人目前的状况？',
 			'souls.firstNote' => '备注（可选）',
 			'souls.noteHint' => '谈话内容、代祷事项…',
@@ -7655,14 +7667,14 @@ extension on TranslationsZh {
 			'tour.steps.bibleMore.text' => '你的读经计划、背诵、我的经文、经文汇编和书签都在这里。',
 			'tour.steps.youCard.title' => '你的名片',
 			'tour.steps.youCard.text' => '你的照片、姓名和用户名：弟兄姊妹通过用户名找到你。',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.youNumbers.title' => '你的属灵道路',
 			'tour.steps.youNumbers.text' => '你的连续天数、阶段和本月与神同在的时间。它们属于你：由你决定分享什么。',
 			'tour.steps.youDiscover.title' => '发现',
 			'tour.steps.youDiscover.text' => '活动、我们的事工、音频教导和团契的文档。',
 			'tour.steps.youSettings.title' => '设置',
 			'tour.steps.youSettings.text' => '提醒、外观、语言……还可以随时重新查看这些介绍。',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.prayerToday.title' => '今天的祷告',
 			'tour.steps.prayerToday.text' => '本周你祷告的日子、你的祷告时间，以及现在可以开始的退修祷告。',
 			'tour.steps.prayerReminders.title' => '你的提醒',

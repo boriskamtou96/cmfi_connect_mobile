@@ -4149,6 +4149,12 @@ class _Translations$bible$listen$ar extends Translations$bible$listen$fr {
 	@override String get offline => 'لا توجد شبكة';
 	@override String get offlineText => 'هذا الأصحاح ليس على هاتفك بعد.';
 	@override String get phoneVoice => 'استمع بصوت الهاتف';
+	@override String get fromStart => 'يقرأ Trésorsonore الأصحاح من بدايته.';
+	@override String get fromChapter => 'استمع إلى الأصحاح';
+	@override String get stopMusic => 'أوقف الموسيقى';
+	@override String get open => 'افتح المشغّل';
+	@override String get pill => 'الاستماع والأصحاحات';
+	@override String titleShort({required Object place, required Object version}) => '${place} · ${version}';
 }
 
 // Path: bible.v2
@@ -7264,6 +7270,12 @@ extension on TranslationsAr {
 			'bible.listen.offline' => 'لا توجد شبكة',
 			'bible.listen.offlineText' => 'هذا الأصحاح ليس على هاتفك بعد.',
 			'bible.listen.phoneVoice' => 'استمع بصوت الهاتف',
+			'bible.listen.fromStart' => 'يقرأ Trésorsonore الأصحاح من بدايته.',
+			'bible.listen.fromChapter' => 'استمع إلى الأصحاح',
+			'bible.listen.stopMusic' => 'أوقف الموسيقى',
+			'bible.listen.open' => 'افتح المشغّل',
+			'bible.listen.pill' => 'الاستماع والأصحاحات',
+			'bible.listen.titleShort' => ({required Object place, required Object version}) => '${place} · ${version}',
 			'bible.listeningAt' => ({required Object place, required Object verse}) => '${place} · الآية ${verse}',
 			'bible.stopListening' => 'إيقاف القراءة',
 			'bible.note' => 'ملاحظة',
@@ -7756,14 +7768,14 @@ extension on TranslationsAr {
 			'souls.none' => 'لا يوجد أحد مطابق.',
 			'souls.add' => 'أضف',
 			'souls.addTitle' => 'شخص جديد',
+			_ => null,
+		} ?? switch (path) {
 			'souls.editTitle' => 'تعديل',
 			'souls.name' => 'الاسم',
 			'souls.nameRequired' => 'اكتب الاسم.',
 			'souls.phone' => 'الهاتف',
 			'souls.place' => 'أين التقيتما',
 			'souls.metOn' => 'تاريخ اللقاء',
-			_ => null,
-		} ?? switch (path) {
 			'souls.stage' => 'أين وصل هذا الشخص؟',
 			'souls.firstNote' => 'ملاحظة (اختياري)',
 			'souls.noteHint' => 'ما قيل، طلبات الصلاة…',
@@ -8270,14 +8282,14 @@ extension on TranslationsAr {
 			'tour.steps.bibleMore.text' => 'خطة قراءتك والحفظ وآياتي والفهرس والعلامة كلها هنا.',
 			'tour.steps.youCard.title' => 'بطاقتك',
 			'tour.steps.youCard.text' => 'صورتك واسمك واسم المستخدم: باسم المستخدم يجدك إخوتك وأخواتك.',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.youNumbers.title' => 'مسيرتك',
 			'tour.steps.youNumbers.text' => 'سلسلتك ومراحلك ووقتك مع الله هذا الشهر. إنها لك: أنت تختار ما تشاركه.',
 			'tour.steps.youDiscover.title' => 'اكتشف',
 			'tour.steps.youDiscover.text' => 'الفعاليات وخدمتنا والتعاليم الصوتية ومستندات الجماعة.',
 			'tour.steps.youSettings.title' => 'الإعدادات',
 			'tour.steps.youSettings.text' => 'التذكيرات والمظهر واللغة… وطريقة لإعادة عرض هذه التقديمات متى شئت.',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.prayerToday.title' => 'صلاتك اليوم',
 			'tour.steps.prayerToday.text' => 'الأيام التي صلّيت فيها هذا الأسبوع، ووقت صلاتك، والخلوة التي حان وقت بدئها.',
 			'tour.steps.prayerReminders.title' => 'تذكيراتك',

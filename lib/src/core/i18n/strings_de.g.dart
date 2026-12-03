@@ -3747,6 +3747,12 @@ class _Translations$bible$listen$de extends Translations$bible$listen$fr {
 	@override String get offline => 'Kein Netz';
 	@override String get offlineText => 'Dieses Kapitel ist noch nicht auf deinem Handy.';
 	@override String get phoneVoice => 'Mit der Stimme des Handys anhören';
+	@override String get fromStart => 'Trésorsonore liest das Kapitel von Anfang an.';
+	@override String get fromChapter => 'Kapitel anhören';
+	@override String get stopMusic => 'Musik beenden';
+	@override String get open => 'Player öffnen';
+	@override String get pill => 'Hören und Kapitel';
+	@override String titleShort({required Object place, required Object version}) => '${place} · ${version}';
 }
 
 // Path: bible.v2
@@ -6779,6 +6785,12 @@ extension on TranslationsDe {
 			'bible.listen.offline' => 'Kein Netz',
 			'bible.listen.offlineText' => 'Dieses Kapitel ist noch nicht auf deinem Handy.',
 			'bible.listen.phoneVoice' => 'Mit der Stimme des Handys anhören',
+			'bible.listen.fromStart' => 'Trésorsonore liest das Kapitel von Anfang an.',
+			'bible.listen.fromChapter' => 'Kapitel anhören',
+			'bible.listen.stopMusic' => 'Musik beenden',
+			'bible.listen.open' => 'Player öffnen',
+			'bible.listen.pill' => 'Hören und Kapitel',
+			'bible.listen.titleShort' => ({required Object place, required Object version}) => '${place} · ${version}',
 			'bible.listeningAt' => ({required Object place, required Object verse}) => '${place} · Vers ${verse}',
 			'bible.stopListening' => 'Vorlesen beenden',
 			'bible.note' => 'Anmerkung',
@@ -7271,14 +7283,14 @@ extension on TranslationsDe {
 			'souls.none' => 'Niemand passt.',
 			'souls.add' => 'Hinzufügen',
 			'souls.addTitle' => 'Neue Person',
+			_ => null,
+		} ?? switch (path) {
 			'souls.editTitle' => 'Bearbeiten',
 			'souls.name' => 'Name',
 			'souls.nameRequired' => 'Schreibe den Namen.',
 			'souls.phone' => 'Telefon',
 			'souls.place' => 'Wo ihr euch getroffen habt',
 			'souls.metOn' => 'Getroffen am',
-			_ => null,
-		} ?? switch (path) {
 			'souls.stage' => 'Wo steht diese Person?',
 			'souls.firstNote' => 'Eine Notiz (optional)',
 			'souls.noteHint' => 'Was gesagt wurde, Gebetsanliegen…',
@@ -7785,14 +7797,14 @@ extension on TranslationsDe {
 			'tour.steps.bibleMore.text' => 'Dein Leseplan, das Auswendiglernen, Meine Verse, die Konkordanz und das Lesezeichen sind hier.',
 			'tour.steps.youCard.title' => 'Dein Profil',
 			'tour.steps.youCard.text' => 'Dein Foto, dein Name und dein Benutzername: Über ihn finden dich deine Brüder und Schwestern.',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.youNumbers.title' => 'Dein Weg',
 			'tour.steps.youNumbers.text' => 'Deine Serie, deine Etappen und deine Zeit mit Gott in diesem Monat. Sie gehören dir: Du entscheidest, was du teilst.',
 			'tour.steps.youDiscover.title' => 'Entdecken',
 			'tour.steps.youDiscover.text' => 'Veranstaltungen, unser Dienst, Audio-Lehren und die Dokumente der Gemeinschaft.',
 			'tour.steps.youSettings.title' => 'Einstellungen',
 			'tour.steps.youSettings.text' => 'Erinnerungen, Aussehen, Sprache … und die Möglichkeit, diese Vorstellungen jederzeit wieder zu sehen.',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.prayerToday.title' => 'Dein Gebet heute',
 			'tour.steps.prayerToday.text' => 'Die Tage, an denen du diese Woche gebetet hast, deine Gebetszeit und die Gebetszeit, die jetzt dran ist.',
 			'tour.steps.prayerReminders.title' => 'Deine Erinnerungen',

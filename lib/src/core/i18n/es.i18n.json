@@ -1967,7 +1967,13 @@
       "sleepAfterThis": "Se detiene al final del capítulo",
       "offline": "Sin red",
       "offlineText": "Este capítulo aún no está en tu teléfono.",
-      "phoneVoice": "Escuchar con la voz del teléfono"
+      "phoneVoice": "Escuchar con la voz del teléfono",
+      "fromStart": "Trésorsonore lee el capítulo desde el principio.",
+      "fromChapter": "Escuchar el capítulo",
+      "stopMusic": "Detener la música",
+      "open": "Abrir el reproductor",
+      "pill": "Escucha y capítulos",
+      "titleShort": "{place} · {version}"
     },
     "listeningAt": "{place} · versículo {verse}",
     "stopListening": "Detener la lectura",

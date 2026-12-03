@@ -201,6 +201,12 @@ void main() {
 
   testWidgets("v2: Écouter d'ici reads from that verse", (tester) async {
     final app = await openBible(tester);
+    // in French, Trésorsonore reads the chapter instead (from its start):
+    // the phone's voice reads from a verse in the other languages
+    await app.container
+        .read(bibleSettingsControllerProvider.notifier)
+        .update((settings) => settings.copyWith(version: 'ENGWEBP'));
+    await tester.pumpAndSettle();
     await tapVerse(tester, 'Car Dieu a tant aimé');
 
     await tapText(tester, 'Partager');

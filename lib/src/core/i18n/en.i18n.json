@@ -1968,7 +1968,13 @@
       "sleepAfterThis": "Stops at the end of the chapter",
       "offline": "No network",
       "offlineText": "This chapter is not on your phone yet.",
-      "phoneVoice": "Listen with the phone's voice"
+      "phoneVoice": "Listen with the phone's voice",
+      "fromStart": "Trésorsonore reads the chapter from the start.",
+      "fromChapter": "Listen to the chapter",
+      "stopMusic": "Stop the music",
+      "open": "Open the player",
+      "pill": "Listening and chapters",
+      "titleShort": "{place} · {version}"
     },
     "listeningAt": "{place} · verse {verse}",
     "stopListening": "Stop reading",

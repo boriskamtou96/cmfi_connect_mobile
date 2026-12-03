@@ -29,6 +29,7 @@ class VersePanel extends HookWidget {
     this.tab = 0,
     this.onTab,
     this.onHeight,
+    this.listenFromStart = false,
     super.key,
   });
 
@@ -50,6 +51,10 @@ class VersePanel extends HookWidget {
   /// The height the panel takes at the bottom of the screen, when it
   /// changes (for the room left under the chapter).
   final ValueChanged<double>? onHeight;
+
+  /// Trésorsonore reads the chapter, from its start only (no timing per
+  /// verse): « Écouter le chapitre » instead of « Écouter d'ici ».
+  final bool listenFromStart;
 
   static const _tabs = 3;
 
@@ -173,7 +178,7 @@ class VersePanel extends HookWidget {
         _Item(AppIcons.shareLink, t.bible.v2.link, const ShareLinkVerses()),
         _Item(
           AppIcons.listenFromHere,
-          t.bible.v2.listenFrom,
+          listenFromStart ? t.bible.listen.fromChapter : t.bible.v2.listenFrom,
           const ListenFromVerse(),
         ),
       ],

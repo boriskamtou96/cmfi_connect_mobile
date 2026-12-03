@@ -1967,7 +1967,13 @@
       "sleepAfterThis": "अध्याय के अंत में रुकेगा",
       "offline": "नेटवर्क नहीं है",
       "offlineText": "यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है।",
-      "phoneVoice": "फ़ोन की आवाज़ में सुनो"
+      "phoneVoice": "फ़ोन की आवाज़ में सुनो",
+      "fromStart": "Trésorsonore अध्याय को शुरू से पढ़ता है।",
+      "fromChapter": "अध्याय सुनो",
+      "stopMusic": "संगीत बंद करो",
+      "open": "प्लेयर खोलो",
+      "pill": "सुनना और अध्याय",
+      "titleShort": "{place} · {version}"
     },
     "listeningAt": "{place} · पद {verse}",
     "stopListening": "पढ़ना बंद करें",

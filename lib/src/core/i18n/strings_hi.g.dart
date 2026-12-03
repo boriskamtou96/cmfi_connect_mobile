@@ -3746,6 +3746,12 @@ class _Translations$bible$listen$hi extends Translations$bible$listen$fr {
 	@override String get offline => 'नेटवर्क नहीं है';
 	@override String get offlineText => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है।';
 	@override String get phoneVoice => 'फ़ोन की आवाज़ में सुनो';
+	@override String get fromStart => 'Trésorsonore अध्याय को शुरू से पढ़ता है।';
+	@override String get fromChapter => 'अध्याय सुनो';
+	@override String get stopMusic => 'संगीत बंद करो';
+	@override String get open => 'प्लेयर खोलो';
+	@override String get pill => 'सुनना और अध्याय';
+	@override String titleShort({required Object place, required Object version}) => '${place} · ${version}';
 }
 
 // Path: bible.v2
@@ -6778,6 +6784,12 @@ extension on TranslationsHi {
 			'bible.listen.offline' => 'नेटवर्क नहीं है',
 			'bible.listen.offlineText' => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है।',
 			'bible.listen.phoneVoice' => 'फ़ोन की आवाज़ में सुनो',
+			'bible.listen.fromStart' => 'Trésorsonore अध्याय को शुरू से पढ़ता है।',
+			'bible.listen.fromChapter' => 'अध्याय सुनो',
+			'bible.listen.stopMusic' => 'संगीत बंद करो',
+			'bible.listen.open' => 'प्लेयर खोलो',
+			'bible.listen.pill' => 'सुनना और अध्याय',
+			'bible.listen.titleShort' => ({required Object place, required Object version}) => '${place} · ${version}',
 			'bible.listeningAt' => ({required Object place, required Object verse}) => '${place} · पद ${verse}',
 			'bible.stopListening' => 'पढ़ना बंद करें',
 			'bible.note' => 'टिप्पणी',
@@ -7270,14 +7282,14 @@ extension on TranslationsHi {
 			'souls.none' => 'कोई मेल नहीं।',
 			'souls.add' => 'जोड़ो',
 			'souls.addTitle' => 'नया व्यक्ति',
+			_ => null,
+		} ?? switch (path) {
 			'souls.editTitle' => 'बदलो',
 			'souls.name' => 'नाम',
 			'souls.nameRequired' => 'नाम लिखो।',
 			'souls.phone' => 'फ़ोन',
 			'souls.place' => 'कहाँ मिले',
 			'souls.metOn' => 'मिलने की तारीख़',
-			_ => null,
-		} ?? switch (path) {
 			'souls.stage' => 'यह व्यक्ति कहाँ तक पहुँचा?',
 			'souls.firstNote' => 'एक नोट (वैकल्पिक)',
 			'souls.noteHint' => 'क्या कहा गया, प्रार्थना विषय…',
@@ -7784,14 +7796,14 @@ extension on TranslationsHi {
 			'tour.steps.bibleMore.text' => 'तुम्हारी पढ़ने की योजना, कंठस्थ करना, मेरे वचन, शब्दानुक्रमणिका और बुकमार्क यहाँ हैं।',
 			'tour.steps.youCard.title' => 'तुम्हारा कार्ड',
 			'tour.steps.youCard.text' => 'तुम्हारी फ़ोटो, नाम और यूज़रनेम: यूज़रनेम से ही तुम्हारे भाई-बहन तुम्हें ढूँढते हैं।',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.youNumbers.title' => 'तुम्हारी आत्मिक यात्रा',
 			'tour.steps.youNumbers.text' => 'इस महीने तुम्हारे लगातार दिन, तुम्हारे पड़ाव और परमेश्वर के साथ तुम्हारा समय। ये तुम्हारे हैं: क्या साझा करना है, तुम चुनते हो।',
 			'tour.steps.youDiscover.title' => 'खोजो',
 			'tour.steps.youDiscover.text' => 'कार्यक्रम, हमारी सेवकाई, ऑडियो शिक्षाएँ और समुदाय के दस्तावेज़।',
 			'tour.steps.youSettings.title' => 'सेटिंग्स',
 			'tour.steps.youSettings.text' => 'रिमाइंडर, रूप, भाषा… और जब चाहो ये परिचय फिर से देखने का तरीका।',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.prayerToday.title' => 'आज की प्रार्थना',
 			'tour.steps.prayerToday.text' => 'इस सप्ताह तुमने किन दिनों प्रार्थना की, तुम्हारा प्रार्थना का समय, और अभी शुरू करने वाला एकांत।',
 			'tour.steps.prayerReminders.title' => 'तुम्हारे रिमाइंडर',

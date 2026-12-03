@@ -7890,6 +7890,24 @@ class Translations$bible$listen$fr {
 
 	/// fr: 'Écouter avec la voix du téléphone'
 	String get phoneVoice => 'Écouter avec la voix du téléphone';
+
+	/// fr: 'Trésorsonore lit le chapitre depuis le début.'
+	String get fromStart => 'Trésorsonore lit le chapitre depuis le début.';
+
+	/// fr: 'Écouter le chapitre'
+	String get fromChapter => 'Écouter le chapitre';
+
+	/// fr: 'Arrêter la musique'
+	String get stopMusic => 'Arrêter la musique';
+
+	/// fr: 'Ouvrir l'écoute'
+	String get open => 'Ouvrir l\'écoute';
+
+	/// fr: 'Écoute et chapitres'
+	String get pill => 'Écoute et chapitres';
+
+	/// fr: '{place} · {version}'
+	String titleShort({required Object place, required Object version}) => '${place} · ${version}';
 }
 
 // Path: bible.v2
@@ -11770,6 +11788,12 @@ extension on Translations {
 			'bible.listen.offline' => 'Pas de réseau',
 			'bible.listen.offlineText' => 'Ce chapitre n\'est pas encore sur ton téléphone.',
 			'bible.listen.phoneVoice' => 'Écouter avec la voix du téléphone',
+			'bible.listen.fromStart' => 'Trésorsonore lit le chapitre depuis le début.',
+			'bible.listen.fromChapter' => 'Écouter le chapitre',
+			'bible.listen.stopMusic' => 'Arrêter la musique',
+			'bible.listen.open' => 'Ouvrir l\'écoute',
+			'bible.listen.pill' => 'Écoute et chapitres',
+			'bible.listen.titleShort' => ({required Object place, required Object version}) => '${place} · ${version}',
 			'bible.listeningAt' => ({required Object place, required Object verse}) => '${place} · verset ${verse}',
 			'bible.stopListening' => 'Arrêter la lecture',
 			'bible.note' => 'Note',
@@ -12262,14 +12286,14 @@ extension on Translations {
 			'souls.none' => 'Personne ne correspond.',
 			'souls.add' => 'Ajouter',
 			'souls.addTitle' => 'Nouvelle personne',
+			_ => null,
+		} ?? switch (path) {
 			'souls.editTitle' => 'Modifier',
 			'souls.name' => 'Nom',
 			'souls.nameRequired' => 'Écris son nom.',
 			'souls.phone' => 'Téléphone',
 			'souls.place' => 'Où vous vous êtes rencontrés',
 			'souls.metOn' => 'Rencontré(e) le',
-			_ => null,
-		} ?? switch (path) {
 			'souls.stage' => 'Où en est cette personne ?',
 			'souls.firstNote' => 'Une note (facultatif)',
 			'souls.noteHint' => 'Ce qui a été dit, ses sujets de prière…',
@@ -12776,14 +12800,14 @@ extension on Translations {
 			'tour.steps.bibleMore.text' => 'Ton plan de lecture, la mémorisation, Mes versets, la concordance et le marque-page sont ici.',
 			'tour.steps.youCard.title' => 'Ta fiche',
 			'tour.steps.youCard.text' => 'Ta photo, ton nom et ton pseudo : c\'est par ton pseudo que tes frères et sœurs te trouvent.',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.youNumbers.title' => 'Ton cheminement',
 			'tour.steps.youNumbers.text' => 'Ta série, tes étapes et ton temps avec Dieu ce mois-ci. Ils sont à toi : tu choisis ce que tu partages.',
 			'tour.steps.youDiscover.title' => 'Découvrir',
 			'tour.steps.youDiscover.text' => 'Les évènements, notre ministère, les enseignements audio et les documents de la communauté.',
 			'tour.steps.youSettings.title' => 'Réglages',
 			'tour.steps.youSettings.text' => 'Rappels, apparence, langue… et de quoi revoir ces présentations quand tu veux.',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.prayerToday.title' => 'Ta prière du jour',
 			'tour.steps.prayerToday.text' => 'Les jours où tu as prié cette semaine, ton temps de prière, et la retraite du moment à commencer.',
 			'tour.steps.prayerReminders.title' => 'Tes rappels',

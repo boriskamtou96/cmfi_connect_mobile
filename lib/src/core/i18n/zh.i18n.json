@@ -1913,7 +1913,13 @@
       "sleepAfterThis": "本章结束时停止",
       "offline": "没有网络",
       "offlineText": "本章还没有保存在你的手机上。",
-      "phoneVoice": "用手机的声音收听"
+      "phoneVoice": "用手机的声音收听",
+      "fromStart": "Trésorsonore 从头朗读本章。",
+      "fromChapter": "收听本章",
+      "stopMusic": "停止音乐",
+      "open": "打开播放器",
+      "pill": "收听与章节",
+      "titleShort": "{place} · {version}"
     },
     "listeningAt": "{place} · 第 {verse} 节",
     "stopListening": "停止朗读",

@@ -2182,7 +2182,13 @@
       "sleepAfterThis": "يتوقف عند نهاية الأصحاح",
       "offline": "لا توجد شبكة",
       "offlineText": "هذا الأصحاح ليس على هاتفك بعد.",
-      "phoneVoice": "استمع بصوت الهاتف"
+      "phoneVoice": "استمع بصوت الهاتف",
+      "fromStart": "يقرأ Trésorsonore الأصحاح من بدايته.",
+      "fromChapter": "استمع إلى الأصحاح",
+      "stopMusic": "أوقف الموسيقى",
+      "open": "افتح المشغّل",
+      "pill": "الاستماع والأصحاحات",
+      "titleShort": "{place} · {version}"
     },
     "listeningAt": "{place} · الآية {verse}",
     "stopListening": "إيقاف القراءة",

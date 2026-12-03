@@ -113,7 +113,7 @@ Le chapitre suivant s'enchaîne seul jusqu'à la fin du livre. Le plan de lectur
 ## 7. À faire avant de commencer
 
 - **Fichiers** : mis en ligne sur R2 (accord de l'utilisateur du 03/12).
-- **Logo** : le logo Trésorsonore, joint à leur e-mail, est à déposer dans Téléchargements.
+- **Logo** : reçu le 03/12, en deux versions (`~/Downloads/tresorsonore-logo/`) : PNG transparent 2000 px, texte blanc et bleu (pour les fonds sombres, comme l'écran d'écoute), et WebP sur fond bleu (pour les fonds clairs). À intégrer dans `assets/bible/` en versions réduites (pas de réencodage des audios ; le logo, lui, peut être redimensionné).
 - **Musique** : confirmer à l'écoute si la version principale contient de la musique.
   - Si oui, la musique de fond propre à l'app ne joue pas pendant Trésorsonore « principale ».
   - Elle reste pour la lecture silencieuse et la voix seule (lot 2b).

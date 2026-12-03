@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/services/app_log.dart';
@@ -11,22 +12,45 @@ part 'bible_audio_downloads.g.dart';
 /// always free. State: each book downloading → its progress, 0 to 1.
 @Riverpod(keepAlive: true)
 class BibleAudioDownloads extends _$BibleAudioDownloads {
-  /// The books asked to stop: they stop after the chapter under way.
-  final _cancelled = <String>{};
+  /// The download of each book under way: its token, cancelled to stop it.
+  final _tokens = <String, CancelToken>{};
+
+  /// The download of each book under way, awaited before a deletion.
+  final _running = <String, Future<bool>>{};
 
   @override
   Map<String, double> build() => const {};
 
   /// Downloads the chapters of [book] not on the phone yet, one by one.
   /// Stops at the first error (thrown), keeping the chapters finished;
-  /// [cancel] stops it after the current chapter. True when the whole
-  /// book is on the phone at the end.
+  /// [cancel] stops it at once, silently. True when the whole book is on
+  /// the phone at the end.
   Future<bool> downloadBook(String book, AudioVariant variant) async {
     if (state.containsKey(book)) {
       return false;
     }
-    _cancelled.remove(book);
+    final token = CancelToken();
+    _tokens[book] = token;
     state = {...state, book: 0};
+    final running = _download(book, variant, token);
+    _running[book] = running;
+    try {
+      return await running;
+    } finally {
+      _tokens.remove(book);
+      _running.remove(book);
+      if (ref.mounted) {
+        state = {...state}..remove(book);
+        _changed();
+      }
+    }
+  }
+
+  Future<bool> _download(
+    String book,
+    AudioVariant variant,
+    CancelToken token,
+  ) async {
     final files = ref.read(bibleAudioFilesProvider);
     try {
       final manifest = await ref.read(tresorsonoreProvider.future);
@@ -43,7 +67,7 @@ class BibleAudioDownloads extends _$BibleAudioDownloads {
       }
       AppLog.info('bible audio: download $book (${missing.length} chapters)');
       for (final audio in missing) {
-        if (!ref.mounted || _cancelled.contains(book)) {
+        if (!ref.mounted || token.isCancelled) {
           AppLog.info('bible audio: download $book cancelled');
           return false;
         }
@@ -52,6 +76,7 @@ class BibleAudioDownloads extends _$BibleAudioDownloads {
         await files.download(
           audio,
           manifest.urlOf(audio),
+          cancel: token,
           onProgress: (part) {
             if (total > 0) {
               _progress(book, (before + part * audio.bytes) / total);
@@ -60,31 +85,42 @@ class BibleAudioDownloads extends _$BibleAudioDownloads {
         );
         done += audio.bytes;
         // the storage screen lists it as it comes
-        ref.invalidate(keptAudioBooksProvider);
+        if (ref.mounted) {
+          ref.invalidate(keptAudioBooksProvider);
+        }
       }
       return true;
-    } on Object {
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel || token.isCancelled) {
+        AppLog.info('bible audio: download $book cancelled');
+        return false;
+      }
       AppLog.info('bible audio: download $book stopped');
       rethrow;
-    } finally {
-      _cancelled.remove(book);
-      if (ref.mounted) {
-        state = {...state}..remove(book);
-        _changed();
+    } on Object {
+      if (token.isCancelled) {
+        // the folder went under it (a deletion): nothing to say
+        AppLog.info('bible audio: download $book cancelled');
+        return false;
       }
+      AppLog.info('bible audio: download $book stopped');
+      rethrow;
     }
   }
 
-  /// Stops the download of [book] after the chapter under way.
-  void cancel(String book) {
-    if (state.containsKey(book)) {
-      _cancelled.add(book);
-    }
-  }
+  /// Stops the download of [book] at once; the chapters finished stay.
+  void cancel(String book) => _tokens[book]?.cancel();
 
-  /// Removes [book] from the phone (its download stops first).
+  /// Removes [book] from the phone, once its download has stopped.
   Future<void> deleteBook(String book, AudioVariant variant) async {
     cancel(book);
+    if (_running[book] case final running?) {
+      try {
+        await running;
+      } on Object {
+        // it stopped: the files go anyway
+      }
+    }
     await ref.read(bibleAudioFilesProvider).deleteBook(book, variant);
     if (ref.mounted) {
       _changed();

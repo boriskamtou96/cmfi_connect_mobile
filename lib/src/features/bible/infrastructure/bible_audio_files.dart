@@ -54,7 +54,13 @@ class DeviceBibleAudioFiles implements BibleAudioFiles {
     return await file.exists() ? file : null;
   }
 
-  /// Written beside, then renamed: never half a file under its name.
+  /// The downloads under way, by file: one writer per chapter (the
+  /// listening's cache and a book's download meet on the same chapter).
+  final _running = <String, Future<void>>{};
+
+  /// Written beside, then renamed: never half a file under its name. A
+  /// chapter already downloading is waited for, not fetched twice; one
+  /// already kept is done.
   @override
   Future<void> download(
     ChapterAudio audio,
@@ -63,6 +69,43 @@ class DeviceBibleAudioFiles implements BibleAudioFiles {
     CancelToken? cancel,
   }) async {
     final file = await _file(audio);
+    final running = _running[file.path];
+    if (running != null) {
+      return _wait(running, cancel);
+    }
+    final fetch = _fetch(file, audio, url, onProgress, cancel);
+    _running[file.path] = fetch;
+    try {
+      await fetch;
+    } finally {
+      if (identical(_running[file.path], fetch)) {
+        _running.remove(file.path);
+      }
+    }
+  }
+
+  /// [running], or the cancellation of [cancel] if it comes first.
+  Future<void> _wait(Future<void> running, CancelToken? cancel) {
+    if (cancel == null) {
+      return running;
+    }
+    return Future.any([
+      running,
+      cancel.whenCancel.then<void>((error) => throw error),
+    ]);
+  }
+
+  Future<void> _fetch(
+    File file,
+    ChapterAudio audio,
+    Uri url,
+    void Function(double progress)? onProgress,
+    CancelToken? cancel,
+  ) async {
+    if (await file.exists()) {
+      onProgress?.call(1);
+      return;
+    }
     await file.parent.create(recursive: true);
     final part = File('${file.path}.part');
     try {

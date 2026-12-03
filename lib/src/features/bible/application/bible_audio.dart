@@ -11,6 +11,7 @@ import '../domain/bible.dart';
 import '../domain/bible_audio.dart';
 import '../domain/reading_plan.dart';
 import '../infrastructure/bible_audio_files.dart';
+import 'bible_audio_downloads.dart';
 import 'bible_library.dart';
 import 'bible_listening.dart';
 import 'bible_settings.dart';
@@ -325,6 +326,13 @@ class BibleAudio extends _$BibleAudio {
     }
     try {
       await ref.read(bibleAudioFilesProvider).download(audio, url);
+      // the menu of the listening screen and the storage follow
+      if (ref.mounted) {
+        ref
+          ..invalidate(keptAudioBooksProvider)
+          ..invalidate(audioBookCompleteProvider)
+          ..invalidate(unfinishedAudioBooksProvider);
+      }
     } on Object {
       AppLog.info('bible audio: $key not kept');
     } finally {

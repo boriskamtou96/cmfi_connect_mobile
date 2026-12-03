@@ -48,6 +48,21 @@ Map<String, dynamic> _$TeachingEditionBriefToJson(
   'year': instance.year,
 };
 
+_TeachingSeriesBrief _$TeachingSeriesBriefFromJson(Map<String, dynamic> json) =>
+    _TeachingSeriesBrief(
+      id: (json['id'] as num).toInt(),
+      title: json['title'] as String? ?? '',
+      slug: json['slug'] as String? ?? '',
+    );
+
+Map<String, dynamic> _$TeachingSeriesBriefToJson(
+  _TeachingSeriesBrief instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'title': instance.title,
+  'slug': instance.slug,
+};
+
 _Teaching _$TeachingFromJson(Map<String, dynamic> json) => _Teaching(
   id: (json['id'] as num).toInt(),
   title: json['title'] as String,
@@ -62,6 +77,10 @@ _Teaching _$TeachingFromJson(Map<String, dynamic> json) => _Teaching(
   edition: json['edition'] == null
       ? null
       : TeachingEditionBrief.fromJson(json['edition'] as Map<String, dynamic>),
+  series: json['series'] == null
+      ? null
+      : TeachingSeriesBrief.fromJson(json['series'] as Map<String, dynamic>),
+  partNumber: (json['part_number'] as num?)?.toInt(),
   recordedOn: json['recorded_on'] as String?,
   audio: TeachingAudio.fromJson(json['audio'] as Map<String, dynamic>),
   durationSeconds: (json['duration_seconds'] as num?)?.toInt() ?? 0,
@@ -82,6 +101,8 @@ Map<String, dynamic> _$TeachingToJson(_Teaching instance) => <String, dynamic>{
   'day_number': ?instance.dayNumber,
   'position': instance.position,
   'edition': ?instance.edition?.toJson(),
+  'series': ?instance.series?.toJson(),
+  'part_number': ?instance.partNumber,
   'recorded_on': ?instance.recordedOn,
   'audio': instance.audio.toJson(),
   'duration_seconds': instance.durationSeconds,
@@ -94,6 +115,12 @@ _TeachingCategory _$TeachingCategoryFromJson(Map<String, dynamic> json) =>
       name: json['name'] as String,
       slug: json['slug'] as String? ?? '',
       count: (json['count'] as num?)?.toInt() ?? 0,
+      parentId: (json['parent_id'] as num?)?.toInt(),
+      children:
+          (json['children'] as List<dynamic>?)
+              ?.map((e) => TeachingCategory.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
     );
 
 Map<String, dynamic> _$TeachingCategoryToJson(_TeachingCategory instance) =>
@@ -102,6 +129,8 @@ Map<String, dynamic> _$TeachingCategoryToJson(_TeachingCategory instance) =>
       'name': instance.name,
       'slug': instance.slug,
       'count': instance.count,
+      'parent_id': ?instance.parentId,
+      'children': instance.children.map((e) => e.toJson()).toList(),
     };
 
 _TeachingSpeakerFacet _$TeachingSpeakerFacetFromJson(
@@ -157,6 +186,37 @@ Map<String, dynamic> _$TeachingEditionFacetToJson(
   'count': instance.count,
 };
 
+_TeachingSeriesFacet _$TeachingSeriesFacetFromJson(Map<String, dynamic> json) =>
+    _TeachingSeriesFacet(
+      id: (json['id'] as num).toInt(),
+      title: json['title'] as String,
+      slug: json['slug'] as String? ?? '',
+      description: json['description'] as String? ?? '',
+      categoryId: (json['category_id'] as num?)?.toInt(),
+      categoryName: json['category_name'] as String? ?? '',
+      categorySlug: json['category_slug'] as String? ?? '',
+      speakerName: json['speaker_name'] as String? ?? '',
+      cover: json['cover'] == null
+          ? null
+          : EventImage.fromJson(json['cover'] as Map<String, dynamic>),
+      teachingCount: (json['teaching_count'] as num?)?.toInt() ?? 0,
+    );
+
+Map<String, dynamic> _$TeachingSeriesFacetToJson(
+  _TeachingSeriesFacet instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'title': instance.title,
+  'slug': instance.slug,
+  'description': instance.description,
+  'category_id': ?instance.categoryId,
+  'category_name': instance.categoryName,
+  'category_slug': instance.categorySlug,
+  'speaker_name': instance.speakerName,
+  'cover': ?instance.cover?.toJson(),
+  'teaching_count': instance.teachingCount,
+};
+
 _TeachingFacets _$TeachingFacetsFromJson(
   Map<String, dynamic> json,
 ) => _TeachingFacets(
@@ -185,6 +245,11 @@ _TeachingFacets _$TeachingFacetsFromJson(
           ?.map((e) => TeachingDayFacet.fromJson(e as Map<String, dynamic>))
           .toList() ??
       const [],
+  series:
+      (json['series'] as List<dynamic>?)
+          ?.map((e) => TeachingSeriesFacet.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
 );
 
 Map<String, dynamic> _$TeachingFacetsToJson(_TeachingFacets instance) =>
@@ -194,4 +259,5 @@ Map<String, dynamic> _$TeachingFacetsToJson(_TeachingFacets instance) =>
       'years': instance.years.map((e) => e.toJson()).toList(),
       'editions': instance.editions.map((e) => e.toJson()).toList(),
       'days': instance.days.map((e) => e.toJson()).toList(),
+      'series': instance.series.map((e) => e.toJson()).toList(),
     };

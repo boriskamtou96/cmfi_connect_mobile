@@ -1657,6 +1657,15 @@ class _Translations$teachings$es extends Translations$teachings$fr {
 	@override String get resume => 'Reanudar';
 	@override String get editions => 'Ediciones';
 	@override String get allOfCategory => 'Todos los mensajes';
+	@override String backToShelves({required Object name}) => 'Volver a las secciones de ${name}';
+	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: '${n} edición',
+		other: '${n} ediciones',
+	);
+	@override String allOfShelves({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: 'Ver el mensaje de ${name}',
+		other: 'Ver los ${n} mensajes de ${name}',
+	);
 	@override String outsideEdition({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
 		one: '1 mensaje más, fuera de esta edición',
 		other: '${n} mensajes más, fuera de esta edición',
@@ -6853,6 +6862,9 @@ extension on TranslationsEs {
 			'teachings.resume' => 'Reanudar',
 			'teachings.editions' => 'Ediciones',
 			'teachings.allOfCategory' => 'Todos los mensajes',
+			'teachings.backToShelves' => ({required Object name}) => 'Volver a las secciones de ${name}',
+			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} edición', other: '${n} ediciones', ), 
+			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'Ver el mensaje de ${name}', other: 'Ver los ${n} mensajes de ${name}', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '1 mensaje más, fuera de esta edición', other: '${n} mensajes más, fuera de esta edición', ), 
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'Descargar este mensaje', other: 'Descargar los ${n} mensajes', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'Descargar el mensaje que falta', other: 'Descargar los ${n} mensajes que faltan', ), 
@@ -7080,11 +7092,11 @@ extension on TranslationsEs {
 			'update.restart' => 'Reiniciar',
 			'update.failed' => 'No se pudo abrir la tienda. Inténtalo más tarde.',
 			'update.moreButton' => ({required Object version}) => 'Actualizar a la versión ${version}',
+			_ => null,
+		} ?? switch (path) {
 			'journey.title' => 'Mis etapas',
 			'journey.subtitle' => 'Las etapas del camino, solo para ti',
 			'journey.count' => ({required Object n, required Object total}) => '${n} de ${total}',
-			_ => null,
-		} ?? switch (path) {
 			'journey.reachedOn' => ({required Object date}) => 'Alcanzada el ${date}',
 			'journey.toReach' => 'Por alcanzar',
 			'journey.newStep' => 'Nueva etapa',

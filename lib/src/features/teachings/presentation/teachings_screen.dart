@@ -18,6 +18,7 @@ import '../../../core/widgets/adaptive_dialogs.dart';
 import '../../../core/widgets/app_back_button.dart';
 import '../../../core/widgets/app_toast.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/fade_slide_in.dart';
 import '../../../core/widgets/section_card.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/tour/space_tour.dart';
@@ -54,6 +55,9 @@ class TeachingsScreen extends HookConsumerWidget {
     // the category and the advanced filters, kept apart from the typing
     final chosen = useState(const TeachingQuery());
     final onlyKept = chosen.value.category == _downloaded;
+    // all the messages of a category with sub-categories, not the list of
+    // its sub-categories
+    final wholeParent = useState(false);
     final query = chosen.value.copyWith(
       search: search,
       category: onlyKept ? '' : chosen.value.category,
@@ -70,6 +74,12 @@ class TeachingsScreen extends HookConsumerWidget {
         ? null
         : base?.editions
               .where((one) => one.id == chosen.value.edition)
+              .firstOrNull;
+    // the series opened, its parts in order like a podcast's season
+    final series = chosen.value.series == null || onlyKept
+        ? null
+        : base?.series
+              .where((one) => one.id == chosen.value.series)
               .firstOrNull;
 
     // the messages kept, newest first, that answer the search
@@ -95,14 +105,37 @@ class TeachingsScreen extends HookConsumerWidget {
           one,
     ]..sort((a, b) => b.year != a.year ? b.year - a.year : b.id - a.id);
 
+    /// The series of a category, as the server lists them.
+    List<TeachingSeriesFacet> seriesOf(String category) => [
+      for (final one in base?.series ?? const <TeachingSeriesFacet>[])
+        if (category.isNotEmpty &&
+            (one.categorySlug == category || one.categoryName == category))
+          one,
+    ];
+
+    /// A category by its slug or its name, a sub-category (« UMPJ ›
+    /// Louange », with its own editions) too.
+    TeachingCategory? categoryOf(String key) => [
+      for (final one in categories) ...[one, ...one.children],
+    ].where((one) => one.slug == key || one.name == key).firstOrNull;
+
+    /// The main category of [key] when it has sub-categories with messages:
+    /// [key] itself, or its parent.
+    TeachingCategory? parentOf(String key) => categories
+        .where(
+          (one) =>
+              _shelvesOf(one).isNotEmpty &&
+              (_valueOf(one) == key ||
+                  one.children.any((child) => _valueOf(child) == key)),
+        )
+        .firstOrNull;
+
     /// The messages of the category of [edition] in none of its editions.
     int outsideOf(TeachingEditionFacet edition) {
       final key = edition.categorySlug.isNotEmpty
           ? edition.categorySlug
           : edition.categoryName;
-      final category = categories
-          .where((one) => one.slug == key || one.name == key)
-          .firstOrNull;
+      final category = categoryOf(key);
       if (category == null) {
         return 0;
       }
@@ -110,16 +143,26 @@ class TeachingsScreen extends HookConsumerWidget {
       return (category.count - inEditions).clamp(0, category.count);
     }
 
-    // a category whose messages mostly belong to editions opens the latest
-    // one, like a season (the others a touch away under its card);
-    // otherwise all its messages
+    // a category with sub-categories lists them first; a category whose
+    // messages mostly belong to editions opens the latest one, like a
+    // season (the others a touch away under its card); otherwise all its
+    // messages
     void selectCategory(String value) {
+      wholeParent.value = false;
+      final parent = parentOf(value);
+      if (parent != null && _valueOf(parent) == value) {
+        chosen.value = chosen.value.copyWith(
+          category: value,
+          edition: null,
+          day: null,
+          series: null,
+        );
+        return;
+      }
       final editions = value == _downloaded
           ? const <TeachingEditionFacet>[]
           : editionsOf(value);
-      final category = categories
-          .where((one) => one.slug == value || one.name == value)
-          .firstOrNull;
+      final category = categoryOf(value);
       final covered =
           category != null &&
           editions.fold(0, (sum, one) => sum + one.count) * 2 > category.count;
@@ -128,10 +171,34 @@ class TeachingsScreen extends HookConsumerWidget {
         category: value,
         edition: latest?.id,
         day: null,
+        series: null,
       );
     }
 
+    // the category chosen has sub-categories: they come first, as a list,
+    // until one of them (or all the messages) is open, a search typed or a
+    // filter chosen
+    final parent = onlyKept ? null : parentOf(chosen.value.category);
+    final shelves =
+        parent != null &&
+        _valueOf(parent) == chosen.value.category &&
+        !wholeParent.value &&
+        search.isEmpty &&
+        chosen.value.speaker.isEmpty &&
+        chosen.value.year == null &&
+        chosen.value.edition == null &&
+        chosen.value.series == null;
+    // inside one of them: « back » returns to the list of sub-categories
+    final insideParent = parent != null && !shelves;
+    void backToShelves() => selectCategory(_valueOf(parent!));
+
     final body = switch (teachings) {
+      _ when shelves => _Shelves(
+        category: parent,
+        editionsOf: (shelf) => editionsOf(_valueOf(shelf)).length,
+        onOpen: (shelf) => selectCategory(_valueOf(shelf)),
+        onAll: () => wholeParent.value = true,
+      ),
       _ when onlyKept => _List(items: keptMatching(), empty: t.noneDownloaded),
       // without network: what is kept on the phone, before the list kept
       // (its messages wouldn't play offline)
@@ -156,7 +223,7 @@ class TeachingsScreen extends HookConsumerWidget {
           page: state.page,
           total: state.total,
         ),
-        inEdition: edition != null,
+        inEdition: edition != null || series != null,
         hasMore: state.hasMore,
         loadingMore: state.loadingMore,
         onEnd: () => ref.read(provider.notifier).loadMore(),
@@ -223,6 +290,17 @@ class TeachingsScreen extends HookConsumerWidget {
       edition: one.id,
     );
     final outside = edition == null ? 0 : outsideOf(edition);
+    // a category open on all its messages: its series first, each a card
+    final categorySeries =
+        onlyKept ||
+            edition != null ||
+            series != null ||
+            search.isNotEmpty ||
+            chosen.value.speaker.isNotEmpty ||
+            chosen.value.year != null
+        ? const <TeachingSeriesFacet>[]
+        : seriesOf(chosen.value.category);
+    void closeSeries() => chosen.value = chosen.value.copyWith(series: null);
     // the edition and its day are in sight on the card and its tabs
     final advanced = [
       chosen.value.speaker.isNotEmpty,
@@ -233,167 +311,208 @@ class TeachingsScreen extends HookConsumerWidget {
 
     return SpaceTour(
       space: TourSpace.teachings,
-      child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: Theme.of(context).brightness == Brightness.dark
-            ? SystemUiOverlayStyle.light
-            : SystemUiOverlayStyle.dark,
-        child: Scaffold(
-          bottomNavigationBar: const MiniPlayer(),
-          body: NotificationListener<ScrollNotification>(
-            // near the end: the next page
-            onNotification: (notification) {
-              final metrics = notification.metrics;
-              if (!onlyKept &&
-                  metrics.axis == Axis.vertical &&
-                  metrics.pixels > metrics.maxScrollExtent - 400) {
-                ref.read(provider.notifier).loadMore();
-              }
-              return false;
-            },
-            child: RefreshIndicator.adaptive(
-              onRefresh: () async {
-                ref.invalidate(teachingCategoriesProvider);
-                ref.invalidate(teachingFacetsProvider);
-                await ref.read(provider.notifier).refresh();
+      // back from a sub-category: the list of the sub-categories, then the
+      // screen closes
+      child: PopScope(
+        canPop: !insideParent,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop && insideParent) {
+            backToShelves();
+          }
+        },
+        child: AnnotatedRegion<SystemUiOverlayStyle>(
+          value: Theme.of(context).brightness == Brightness.dark
+              ? SystemUiOverlayStyle.light
+              : SystemUiOverlayStyle.dark,
+          child: Scaffold(
+            bottomNavigationBar: const MiniPlayer(),
+            body: NotificationListener<ScrollNotification>(
+              // near the end: the next page
+              onNotification: (notification) {
+                final metrics = notification.metrics;
+                if (!onlyKept &&
+                    metrics.axis == Axis.vertical &&
+                    metrics.pixels > metrics.maxScrollExtent - 400) {
+                  ref.read(provider.notifier).loadMore();
+                }
+                return false;
               },
-              child: CustomScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                slivers: [
-                  SliverToBoxAdapter(
-                    child: _Header(
-                      controller: controller,
-                      searching: searching.value || typed.isNotEmpty,
-                      onSearch: () {
-                        if (searching.value || typed.isNotEmpty) {
-                          controller.clear();
-                          searching.value = false;
-                        } else {
-                          searching.value = true;
-                        }
-                      },
-                      activeFilters: advanced,
-                      onFilters: openFilters,
-                    ),
-                  ),
-                  if (categories.isNotEmpty || kept.isNotEmpty)
+              child: RefreshIndicator.adaptive(
+                onRefresh: () async {
+                  ref.invalidate(teachingCategoriesProvider);
+                  ref.invalidate(teachingFacetsProvider);
+                  await ref.read(provider.notifier).refresh();
+                },
+                child: CustomScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  slivers: [
                     SliverToBoxAdapter(
-                      child: TourTarget(
-                        step: TourStep.teachingsCategories,
-                        child: _Chips(
-                          categories: categories,
-                          withDownloaded: kept.isNotEmpty,
-                          selected: chosen.value.category,
-                          onSelect: selectCategory,
-                        ),
-                      ),
-                    ),
-                  if (latest != null)
-                    SliverToBoxAdapter(
-                      child: _LatestEdition(
-                        edition: latest,
-                        onOpen: () => openEdition(latest),
-                      ),
-                    ),
-                  if (edition != null)
-                    SliverToBoxAdapter(
-                      child: TeachingSequence(
-                        list: TeachingList(
-                          shown?.items ?? const [],
-                          query: query,
-                          page: shown?.page ?? 1,
-                          total: shown?.total,
-                        ),
-                        child: _EditionCard(
-                          edition: edition,
-                          items: shown?.items ?? const [],
-                          complete: shown != null && !shown.hasMore,
-                          days: facets?.days.length ?? 0,
-                          onEditions: () => switchEdition(edition),
-                        ),
-                      ),
-                    ),
-                  if (edition != null && outside > 0)
-                    SliverToBoxAdapter(
-                      child: _OutsideEdition(
-                        count: outside,
-                        // all the messages of its category
-                        onTap: () => chosen.value = chosen.value.copyWith(
-                          category: edition.categorySlug.isNotEmpty
-                              ? edition.categorySlug
-                              : edition.categoryName,
-                          edition: null,
-                          day: null,
-                        ),
-                      ),
-                    ),
-                  if (edition != null && (facets?.days.length ?? 0) > 1)
-                    SliverToBoxAdapter(
-                      child: _Days(
-                        days: facets!.days,
-                        selected: chosen.value.day,
-                        onSelect: (day) =>
-                            chosen.value = chosen.value.copyWith(day: day),
-                      ),
-                    ),
-                  // the whole edition, or the day chosen, kept on the phone
-                  if (edition != null)
-                    SliverToBoxAdapter(
-                      child: _BatchDownload(
-                        edition: edition,
-                        day: chosen.value.day,
-                        count: switch (chosen.value.day) {
-                          null => edition.count,
-                          final day =>
-                            facets?.days
-                                    .where((one) => one.day == day)
-                                    .firstOrNull
-                                    ?.count ??
-                                0,
+                      child: _Header(
+                        controller: controller,
+                        searching: searching.value || typed.isNotEmpty,
+                        onSearch: () {
+                          if (searching.value || typed.isNotEmpty) {
+                            controller.clear();
+                            searching.value = false;
+                          } else {
+                            searching.value = true;
+                          }
                         },
+                        activeFilters: advanced,
+                        onFilters: openFilters,
                       ),
                     ),
-                  if (chosen.value.speaker.isNotEmpty ||
-                      chosen.value.year != null)
-                    SliverToBoxAdapter(
-                      child: _ActiveFilters(
-                        query: chosen.value,
-                        onChanged: (next) => chosen.value = next,
-                      ),
-                    ),
-                  if (shown != null &&
-                      shown.total > 0 &&
-                      !onlyKept &&
-                      edition == null)
-                    SliverToBoxAdapter(
-                      child: Padding(
-                        padding: const EdgeInsetsDirectional.fromSTEB(
-                          AppSpacing.xl,
-                          AppSpacing.md,
-                          AppSpacing.xl,
-                          AppSpacing.xs,
-                        ),
-                        child: Text(
-                          t.count(n: shown.total),
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: Theme.of(
-                              context,
-                            ).colorScheme.onSurfaceVariant,
+                    if (categories.isNotEmpty || kept.isNotEmpty)
+                      SliverToBoxAdapter(
+                        child: TourTarget(
+                          step: TourStep.teachingsCategories,
+                          child: _Chips(
+                            categories: categories,
+                            withDownloaded: kept.isNotEmpty,
+                            selected: chosen.value.category,
+                            shelves: shelves,
+                            onSelect: selectCategory,
                           ),
                         ),
                       ),
+                    if (latest != null)
+                      SliverToBoxAdapter(
+                        child: _LatestEdition(
+                          edition: latest,
+                          onOpen: () => openEdition(latest),
+                        ),
+                      ),
+                    if (edition != null)
+                      SliverToBoxAdapter(
+                        child: TeachingSequence(
+                          list: TeachingList(
+                            shown?.items ?? const [],
+                            query: query,
+                            page: shown?.page ?? 1,
+                            total: shown?.total,
+                          ),
+                          child: _EditionCard(
+                            edition: edition,
+                            items: shown?.items ?? const [],
+                            complete: shown != null && !shown.hasMore,
+                            days: facets?.days.length ?? 0,
+                            onEditions: () => switchEdition(edition),
+                          ),
+                        ),
+                      ),
+                    if (series != null && edition == null)
+                      SliverToBoxAdapter(
+                        child: TeachingSequence(
+                          list: TeachingList(
+                            shown?.items ?? const [],
+                            query: query,
+                            page: shown?.page ?? 1,
+                            total: shown?.total,
+                          ),
+                          child: _SeriesCard(
+                            series: series,
+                            items: shown?.items ?? const [],
+                            complete: shown != null && !shown.hasMore,
+                            onBack: closeSeries,
+                          ),
+                        ),
+                      ),
+                    for (final one in categorySeries)
+                      SliverToBoxAdapter(
+                        child: _SeriesPreview(
+                          series: one,
+                          onOpen: () => chosen.value = chosen.value.copyWith(
+                            series: one.id,
+                            edition: null,
+                            day: null,
+                          ),
+                        ),
+                      ),
+                    if (edition != null && outside > 0)
+                      SliverToBoxAdapter(
+                        child: _OutsideEdition(
+                          count: outside,
+                          // all the messages of its category
+                          onTap: () => chosen.value = chosen.value.copyWith(
+                            category: edition.categorySlug.isNotEmpty
+                                ? edition.categorySlug
+                                : edition.categoryName,
+                            edition: null,
+                            day: null,
+                          ),
+                        ),
+                      ),
+                    if (edition != null && (facets?.days.length ?? 0) > 1)
+                      SliverToBoxAdapter(
+                        child: _Days(
+                          days: facets!.days,
+                          selected: chosen.value.day,
+                          onSelect: (day) =>
+                              chosen.value = chosen.value.copyWith(day: day),
+                        ),
+                      ),
+                    // the whole edition, or the day chosen, kept on the phone
+                    if (edition != null)
+                      SliverToBoxAdapter(
+                        child: _BatchDownload(
+                          edition: edition,
+                          day: chosen.value.day,
+                          count: switch (chosen.value.day) {
+                            null => edition.count,
+                            final day =>
+                              facets?.days
+                                      .where((one) => one.day == day)
+                                      .firstOrNull
+                                      ?.count ??
+                                  0,
+                          },
+                        ),
+                      ),
+                    if (chosen.value.speaker.isNotEmpty ||
+                        chosen.value.year != null)
+                      SliverToBoxAdapter(
+                        child: _ActiveFilters(
+                          query: chosen.value,
+                          onChanged: (next) => chosen.value = next,
+                        ),
+                      ),
+                    if (shown != null &&
+                        shown.total > 0 &&
+                        !onlyKept &&
+                        !shelves &&
+                        edition == null &&
+                        series == null)
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsetsDirectional.fromSTEB(
+                            AppSpacing.xl,
+                            AppSpacing.md,
+                            AppSpacing.xl,
+                            AppSpacing.xs,
+                          ),
+                          child: Text(
+                            t.count(n: shown.total),
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                        ),
+                      ),
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.lg,
+                        AppSpacing.sm,
+                        AppSpacing.lg,
+                        AppSpacing.xxl,
+                      ),
+                      sliver: SliverToBoxAdapter(child: body),
                     ),
-                  SliverPadding(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppSpacing.lg,
-                      AppSpacing.sm,
-                      AppSpacing.lg,
-                      AppSpacing.xxl,
-                    ),
-                    sliver: SliverToBoxAdapter(child: body),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -521,18 +640,38 @@ class _Header extends StatelessWidget {
   }
 }
 
+/// « camp-des-jeunes »: how the list and the chips name a category (its
+/// name for an older server without slugs).
+String _valueOf(TeachingCategory category) =>
+    category.slug.isEmpty ? category.name : category.slug;
+
+/// The sub-categories of [category] that hold messages: « Étudiants », still
+/// empty, waits until the admins publish in it.
+List<TeachingCategory> _shelvesOf(TeachingCategory category) => [
+  for (final child in category.children)
+    if (child.count > 0) child,
+];
+
 /// « Tous », « Téléchargés » (when some are kept), then a chip per category.
+/// A category with sub-categories (UMPJ › Louange, Prière, Jeûne) first
+/// shows them as a list ([shelves]); once one of them, or all the messages
+/// of the category, is open, a second row goes back to that list (« ‹ UMPJ
+/// ») or to another sub-category.
 class _Chips extends StatelessWidget {
   const _Chips({
     required this.categories,
     required this.withDownloaded,
     required this.selected,
+    required this.shelves,
     required this.onSelect,
   });
 
   final List<TeachingCategory> categories;
   final bool withDownloaded;
   final String selected;
+
+  /// Whether the sub-categories of the category chosen are listed below.
+  final bool shelves;
   final ValueChanged<String> onSelect;
 
   @override
@@ -540,29 +679,51 @@ class _Chips extends StatelessWidget {
     final t = context.t.teachings;
     final tone = AppModule.reports.tone(context);
 
-    Widget chip(String label, String value, {IconData? icon}) => Padding(
-      padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
-      child: ChoiceChip(
-        avatar: icon == null
-            ? null
-            : Icon(
-                icon,
-                size: 18,
-                color: selected == value ? tone.onSoft : null,
-              ),
-        label: Text(label),
-        selected: selected == value,
-        onSelected: (_) => onSelect(value),
-        selectedColor: tone.soft,
-        labelStyle: TextStyle(
-          fontWeight: FontWeight.w700,
-          color: selected == value ? tone.onSoft : null,
-        ),
-        showCheckmark: false,
-      ),
-    );
+    // the main category open: the one chosen, or the parent of the one chosen
+    final open = categories
+        .where(
+          (one) =>
+              _shelvesOf(one).isNotEmpty &&
+              (_valueOf(one) == selected ||
+                  one.children.any((child) => _valueOf(child) == selected)),
+        )
+        .firstOrNull;
 
-    return SingleChildScrollView(
+    Widget chip(
+      String label,
+      String value, {
+      IconData? icon,
+      bool? on,
+      bool small = false,
+      String? semanticsLabel,
+    }) {
+      final active = on ?? selected == value;
+      return Padding(
+        padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
+        child: Semantics(
+          label: semanticsLabel,
+          excludeSemantics: semanticsLabel != null,
+          button: semanticsLabel != null ? true : null,
+          child: ChoiceChip(
+            avatar: icon == null
+                ? null
+                : Icon(icon, size: 18, color: active ? tone.onSoft : null),
+            label: Text(label),
+            selected: active,
+            onSelected: (_) => onSelect(value),
+            selectedColor: tone.soft,
+            visualDensity: small ? VisualDensity.compact : null,
+            labelStyle: TextStyle(
+              fontWeight: small ? FontWeight.w600 : FontWeight.w700,
+              color: active ? tone.onSoft : null,
+            ),
+            showCheckmark: false,
+          ),
+        ),
+      );
+    }
+
+    Widget row(List<Widget> chips) => SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       padding: const EdgeInsetsDirectional.fromSTEB(
         AppSpacing.lg,
@@ -570,13 +731,19 @@ class _Chips extends StatelessWidget {
         AppSpacing.lg,
         0,
       ),
-      child: Row(
-        children: [
+      child: Row(children: chips),
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        row([
           chip(t.all, ''),
           for (final category in categories)
             chip(
               category.name,
-              category.slug.isEmpty ? category.name : category.slug,
+              _valueOf(category),
+              on: identical(category, open) ? true : null,
             ),
           if (withDownloaded)
             chip(
@@ -584,8 +751,161 @@ class _Chips extends StatelessWidget {
               TeachingsScreen._downloaded,
               icon: AppIcons.downloaded,
             ),
-        ],
-      ),
+        ]),
+        if (open != null && !shelves)
+          row([
+            // back to the list of its sub-categories
+            chip(
+              open.name,
+              _valueOf(open),
+              icon: AppIcons.chevronLeft,
+              on: false,
+              small: true,
+              semanticsLabel: t.backToShelves(name: open.name),
+            ),
+            for (final child in _shelvesOf(open))
+              chip(child.name, _valueOf(child), small: true),
+          ]),
+      ],
+    );
+  }
+}
+
+/// « Louange · 78 messages · 6 éditions ›»: the sub-categories of a category
+/// (UMPJ), each a row that opens its messages, then all the messages of the
+/// category a touch away.
+class _Shelves extends StatelessWidget {
+  const _Shelves({
+    required this.category,
+    required this.editionsOf,
+    required this.onOpen,
+    required this.onAll,
+  });
+
+  final TeachingCategory category;
+
+  /// How many editions a sub-category has (« UMPJ de la louange 2026 »…).
+  final int Function(TeachingCategory) editionsOf;
+  final ValueChanged<TeachingCategory> onOpen;
+  final VoidCallback onAll;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t.teachings;
+    final scheme = Theme.of(context).colorScheme;
+    final tone = AppModule.reports.tone(context);
+    final shelves = _shelvesOf(category);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionCard(
+          children: [
+            for (final (index, shelf) in shelves.indexed)
+              FadeSlideIn(
+                index: index,
+                child: InkWell(
+                  onTap: () => onOpen(shelf),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 72),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.lg,
+                        vertical: AppSpacing.md,
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 48,
+                            height: 48,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: tone.soft,
+                              borderRadius: BorderRadius.circular(AppRadius.md),
+                            ),
+                            child: PhosphorIcon(
+                              AppIcons.teachingsTile,
+                              color: tone.onSoft,
+                              size: 26,
+                            ),
+                          ),
+                          const SizedBox(width: AppSpacing.md),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  shelf.name,
+                                  style: TextStyle(
+                                    fontSize: 16.5,
+                                    height: 1.25,
+                                    fontWeight: FontWeight.w800,
+                                    color: scheme.onSurface,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  [
+                                    t.count(n: shelf.count),
+                                    if (editionsOf(shelf) case final n
+                                        when n > 1)
+                                      t.editionsCount(n: n),
+                                  ].join(' · '),
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600,
+                                    color: scheme.onSurfaceVariant,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: AppSpacing.sm),
+                          Icon(
+                            AppIcons.chevronRight,
+                            size: 18,
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+        Padding(
+          padding: const EdgeInsets.only(top: AppSpacing.xs),
+          child: InkWell(
+            onTap: onAll,
+            borderRadius: BorderRadius.circular(AppRadius.md),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        t.allOfShelves(n: category.count, name: category.name),
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                    Icon(
+                      AppIcons.chevronRight,
+                      size: 16,
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -796,6 +1116,193 @@ class _LatestEdition extends ConsumerWidget {
         items: items,
         complete: state != null && !state.hasMore,
         days: days?.days.length ?? 0,
+        onOpen: onOpen,
+      ),
+    );
+  }
+}
+
+/// « Les rencontres dynamiques quotidiennes avec Dieu »: a series as a
+/// podcast's season, in night blue like an edition: its cover, the speaker,
+/// how many parts and how long, « Reprendre » (the first part not heard
+/// yet), and the way back to its category ([onBack]) or into it ([onOpen]).
+class _SeriesCard extends ConsumerWidget {
+  const _SeriesCard({
+    required this.series,
+    required this.items,
+    required this.complete,
+    this.onBack,
+    this.onOpen,
+  });
+
+  final TeachingSeriesFacet series;
+
+  /// Its parts, in order.
+  final List<Teaching> items;
+
+  /// Whether [items] hold the whole series (its total length is known).
+  final bool complete;
+
+  /// Back to all the messages of its category, once opened.
+  final VoidCallback? onBack;
+
+  /// Opens it (« Afficher 10 messages › »), under its category.
+  final VoidCallback? onOpen;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.t.teachings;
+    ref.watch(teachingProgressProvider);
+    final progress = ref.read(teachingProgressProvider.notifier);
+    final length = items.fold(
+      Duration.zero,
+      (sum, teaching) => sum + (teaching.duration ?? Duration.zero),
+    );
+    final facts = [
+      t.count(n: series.teachingCount),
+      if (complete && length > Duration.zero) durationLabel(context, length),
+    ].join(' · ');
+    final begun = items.any((one) => progress.fraction(one.id) > 0);
+    final next =
+        items.where((one) => !progress.finished(one.id)).firstOrNull ??
+        items.firstOrNull;
+    final cover = items.where((one) => one.cover != null).firstOrNull;
+
+    final content = Padding(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (cover != null)
+            TeachingCover(teaching: cover, size: 92)
+          else
+            _SeasonArt(kind: series.categoryName, year: 0, size: 92),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  series.title,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 17,
+                    height: 1.2,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                if (series.speakerName.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 3),
+                    child: Text(
+                      series.speakerName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontFamily: 'Lora',
+                        fontStyle: FontStyle.italic,
+                        fontSize: 14,
+                        color: AppColors.onPrimaryMuted,
+                      ),
+                    ),
+                  ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(
+                    facts,
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      color: AppColors.onPrimaryMuted,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.md),
+                Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.sm,
+                  children: [
+                    if (next != null)
+                      _CardPill(
+                        icon: AppIcons.play,
+                        label: begun ? t.resume : t.play,
+                        primary: true,
+                        onTap: () => openTeaching(context, ref, next),
+                      ),
+                    if (onOpen case final open?)
+                      _CardPill(
+                        icon: AppIcons.chevronRight,
+                        label: t.showCount(n: series.teachingCount),
+                        trailing: true,
+                        onTap: open,
+                      )
+                    else if (onBack case final back?)
+                      _CardPill(
+                        icon: AppIcons.chevronLeft,
+                        // back to all the messages of its category
+                        label: series.categoryName.isNotEmpty
+                            ? series.categoryName
+                            : t.all,
+                        onTap: back,
+                      ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        AppSpacing.lg,
+        AppSpacing.md,
+        AppSpacing.lg,
+        0,
+      ),
+      child: Material(
+        color: AppColors.night,
+        borderRadius: BorderRadius.circular(AppRadius.xl),
+        clipBehavior: Clip.antiAlias,
+        child: onOpen == null
+            ? content
+            : InkWell(onTap: onOpen, child: content),
+      ),
+    );
+  }
+}
+
+/// A series of the category chosen, above its messages: its card, its parts
+/// read from the server in order (for « Reprendre »), and a touch opens it.
+class _SeriesPreview extends ConsumerWidget {
+  const _SeriesPreview({required this.series, required this.onOpen});
+
+  final TeachingSeriesFacet series;
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    // the very list the series shows once opened
+    final query = TeachingQuery(
+      category: series.categorySlug.isNotEmpty
+          ? series.categorySlug
+          : series.categoryName,
+      series: series.id,
+    );
+    final state = ref.watch(teachingsProvider(query)).value;
+    final items = state?.items ?? const <Teaching>[];
+    return TeachingSequence(
+      list: TeachingList(
+        items,
+        query: query,
+        page: state?.page ?? 1,
+        total: state?.total,
+      ),
+      child: _SeriesCard(
+        series: series,
+        items: items,
+        complete: state != null && !state.hasMore,
         onOpen: onOpen,
       ),
     );

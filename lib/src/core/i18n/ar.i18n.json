@@ -2699,6 +2699,23 @@
     "resume": "متابعة",
     "editions": "الدورات",
     "allOfCategory": "كل الرسائل",
+    "backToShelves": "العودة إلى أقسام {name}",
+    "editionsCount(plural, param=n)": {
+      "zero": "لا دورات",
+      "one": "دورة واحدة",
+      "two": "دورتان",
+      "few": "{n} دورات",
+      "many": "{n} دورة",
+      "other": "{n} دورة"
+    },
+    "allOfShelves(plural, param=n)": {
+      "zero": "لا رسائل في {name}",
+      "one": "اعرض رسالة {name}",
+      "two": "اعرض رسالتَي {name}",
+      "few": "اعرض رسائل {name} الـ{n}",
+      "many": "اعرض رسائل {name} الـ{n}",
+      "other": "اعرض رسائل {name} الـ{n}"
+    },
     "outsideEdition(plural, param=n)": {
       "one": "رسالة أخرى خارج هذه الدورة",
       "other": "{n} رسائل أخرى خارج هذه الدورة"

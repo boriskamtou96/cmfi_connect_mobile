@@ -240,6 +240,9 @@ class TeachingRow extends ConsumerWidget {
       if (!inEdition)
         if (edition != null && edition.title.isNotEmpty)
           edition.title
+        else if (teaching.series case final series?
+            when series.title.isNotEmpty)
+          series.title
         else if (teaching.category.isNotEmpty)
           teaching.category,
       if (day != null) context.formatDate(day, 'EEE d MMM'),

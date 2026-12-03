@@ -1656,6 +1656,15 @@ class _Translations$teachings$hi extends Translations$teachings$fr {
 	@override String get resume => 'फिर से शुरू करें';
 	@override String get editions => 'संस्करण';
 	@override String get allOfCategory => 'सभी संदेश';
+	@override String backToShelves({required Object name}) => '${name} के खंडों पर लौटें';
+	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} संस्करण',
+		other: '${n} संस्करण',
+	);
+	@override String allOfShelves({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${name} का संदेश देखें',
+		other: '${name} के सभी ${n} संदेश देखें',
+	);
 	@override String outsideEdition({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
 		one: 'इस संस्करण के बाहर ${n} और संदेश',
 		other: 'इस संस्करण के बाहर ${n} और संदेश',
@@ -6852,6 +6861,9 @@ extension on TranslationsHi {
 			'teachings.resume' => 'फिर से शुरू करें',
 			'teachings.editions' => 'संस्करण',
 			'teachings.allOfCategory' => 'सभी संदेश',
+			'teachings.backToShelves' => ({required Object name}) => '${name} के खंडों पर लौटें',
+			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} संस्करण', other: '${n} संस्करण', ), 
+			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${name} का संदेश देखें', other: '${name} के सभी ${n} संदेश देखें', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'इस संस्करण के बाहर ${n} और संदेश', other: 'इस संस्करण के बाहर ${n} और संदेश', ), 
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'यह संदेश डाउनलोड करें', other: 'सभी ${n} संदेश डाउनलोड करें', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'बचा हुआ संदेश डाउनलोड करें', other: 'बचे हुए ${n} संदेश डाउनलोड करें', ), 
@@ -7079,11 +7091,11 @@ extension on TranslationsHi {
 			'update.restart' => 'फिर से शुरू करें',
 			'update.failed' => 'स्टोर नहीं खुल सका। बाद में फिर कोशिश करें।',
 			'update.moreButton' => ({required Object version}) => 'संस्करण ${version} पर अपडेट करें',
+			_ => null,
+		} ?? switch (path) {
 			'journey.title' => 'मेरे पड़ाव',
 			'journey.subtitle' => 'राह के पड़ाव, सिर्फ़ तुम्हारे लिए',
 			'journey.count' => ({required Object total, required Object n}) => '${total} में से ${n}',
-			_ => null,
-		} ?? switch (path) {
 			'journey.reachedOn' => ({required Object date}) => '${date} को पूरा हुआ',
 			'journey.toReach' => 'अभी बाक़ी',
 			'journey.newStep' => 'नया पड़ाव',

@@ -1595,6 +1595,13 @@ class _Translations$teachings$zh extends Translations$teachings$fr {
 	@override String get resume => '继续收听';
 	@override String get editions => '届次';
 	@override String get allOfCategory => '全部信息';
+	@override String backToShelves({required Object name}) => '返回${name}的分类';
+	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '${n} 届',
+	);
+	@override String allOfShelves({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '查看${name}的全部 ${n} 篇信息',
+	);
 	@override String outsideEdition({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		one: '另有 ${n} 篇信息不在本届',
 		other: '另有 ${n} 篇信息不在本届',
@@ -6725,6 +6732,9 @@ extension on TranslationsZh {
 			'teachings.resume' => '继续收听',
 			'teachings.editions' => '届次',
 			'teachings.allOfCategory' => '全部信息',
+			'teachings.backToShelves' => ({required Object name}) => '返回${name}的分类',
+			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 届', ), 
+			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '查看${name}的全部 ${n} 篇信息', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '另有 ${n} 篇信息不在本届', other: '另有 ${n} 篇信息不在本届', ), 
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '下载这 ${n} 篇信息', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '下载缺少的 ${n} 篇信息', ), 
@@ -6952,11 +6962,11 @@ extension on TranslationsZh {
 			'update.restart' => '重启',
 			'update.failed' => '无法打开应用商店，请稍后再试。',
 			'update.moreButton' => ({required Object version}) => '更新到版本 ${version}',
+			_ => null,
+		} ?? switch (path) {
 			'journey.title' => '我的里程',
 			'journey.subtitle' => '道路上的每一步，只属于你',
 			'journey.count' => ({required Object n, required Object total}) => '${n} / ${total}',
-			_ => null,
-		} ?? switch (path) {
 			'journey.reachedOn' => ({required Object date}) => '于 ${date} 达成',
 			'journey.toReach' => '尚未达成',
 			'journey.newStep' => '新的里程',

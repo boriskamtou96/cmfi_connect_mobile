@@ -15,13 +15,16 @@ import '../../../core/services/deep_links.dart';
 import '../../../core/services/share_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_icons.dart';
+import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/date_format.dart';
 import '../../../core/widgets/adaptive_menus.dart';
+import '../../../core/widgets/animated_progress_bar.dart';
 import '../../../core/widgets/app_toast.dart';
 import '../../../routing/app_router.dart';
 import '../application/ambient_music.dart';
 import '../application/bible_audio.dart';
+import '../application/bible_audio_downloads.dart';
 import '../application/bible_library.dart';
 import '../application/bible_listening.dart';
 import '../application/bible_position.dart';
@@ -29,6 +32,7 @@ import '../application/tresorsonore.dart';
 import '../domain/bible.dart';
 import '../domain/bible_audio.dart';
 import 'listening/ambient_sheet.dart';
+import 'listening/audio_book_download.dart';
 import 'listening/chapter_cover.dart';
 import 'listening/credit_badge.dart';
 import 'listening/listen_sheets.dart';
@@ -137,6 +141,16 @@ class BibleListenScreen extends HookConsumerWidget {
       book: books.nameOf(chapter.book),
       chapter: chapter.chapter,
     );
+    final bookName = books.nameOf(chapter.book);
+    // the book kept whole: nothing more to download
+    final kept =
+        ref
+            .watch(audioBookCompleteProvider(chapter.book, audio.variant))
+            .value ??
+        false;
+    final downloading = ref.watch(bibleAudioDownloadsProvider)[chapter.book];
+    void cancelDownload() =>
+        ref.read(bibleAudioDownloadsProvider.notifier).cancel(chapter.book);
     final size = MediaQuery.sizeOf(context);
     final cover = math.min(
       math.min(size.width - 2 * AppSpacing.xl, 300.0),
@@ -198,6 +212,18 @@ class BibleListenScreen extends HookConsumerWidget {
                       _Header(
                         collapse: collapse,
                         family: bookFamilyLabel(t, family),
+                        onDownload: kept || downloading != null
+                            ? null
+                            : () => downloadAudioBook(
+                                context,
+                                ref,
+                                book: chapter.book,
+                                name: bookName,
+                                variant: audio.variant,
+                              ),
+                        onCancelDownload: downloading == null
+                            ? null
+                            : cancelDownload,
                         onShare: () => ref
                             .read(shareServiceProvider)
                             .shareText(
@@ -237,6 +263,16 @@ class BibleListenScreen extends HookConsumerWidget {
                             unawaited(context.navigateTo(const BibleRoute()));
                           }
                         },
+                      ),
+                      AnimatedSize(
+                        duration: AppMotion.of(context, AppMotion.medium),
+                        curve: AppMotion.standard,
+                        child: downloading == null
+                            ? const SizedBox(width: double.infinity)
+                            : _BookDownload(
+                                progress: downloading,
+                                onCancel: cancelDownload,
+                              ),
                       ),
                       const SizedBox(height: AppSpacing.lg),
                       if (audio.offline)
@@ -309,11 +345,19 @@ class _Header extends StatelessWidget {
     required this.collapse,
     required this.family,
     required this.onShare,
+    required this.onDownload,
+    required this.onCancelDownload,
   });
 
   final Widget collapse;
   final String family;
   final VoidCallback onShare;
+
+  /// « Télécharger le livre »; null when it is kept whole or downloading.
+  final VoidCallback? onDownload;
+
+  /// While the book downloads.
+  final VoidCallback? onCancelDownload;
 
   @override
   Widget build(BuildContext context) {
@@ -343,8 +387,24 @@ class _Header extends StatelessWidget {
             icon: const Icon(AppIcons.moreOptionsRow, color: Colors.white),
             actions: [
               AdaptiveAction(value: 0, label: t.share, icon: AppIcons.share),
+              if (onDownload != null)
+                AdaptiveAction(
+                  value: 1,
+                  label: t.downloadBook,
+                  icon: AppIcons.downloadOffline,
+                ),
+              if (onCancelDownload != null)
+                AdaptiveAction(
+                  value: 2,
+                  label: t.cancelDownload,
+                  icon: AppIcons.close,
+                ),
             ],
-            onSelected: (_) => onShare(),
+            onSelected: (value) => switch (value) {
+              1 => onDownload?.call(),
+              2 => onCancelDownload?.call(),
+              _ => onShare(),
+            },
           ),
         ],
       ),
@@ -603,6 +663,62 @@ class _Controls extends ConsumerWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+/// The book downloading: « Téléchargement du livre · 42 % », its bar and
+/// « Annuler ».
+class _BookDownload extends StatelessWidget {
+  const _BookDownload({required this.progress, required this.onCancel});
+
+  final double progress;
+  final VoidCallback onCancel;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t;
+    final muted = Colors.white.withValues(alpha: 0.78);
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.sm),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  t.bible.listen.downloading(
+                    percent: audioPercent(context, progress),
+                  ),
+                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                    color: muted,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                ExcludeSemantics(
+                  child: AnimatedProgressBar(
+                    value: progress,
+                    minHeight: 4,
+                    color: Colors.white,
+                    backgroundColor: Colors.white.withValues(alpha: 0.2),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: AppSpacing.sm),
+          TextButton(
+            onPressed: onCancel,
+            style: TextButton.styleFrom(
+              foregroundColor: Colors.white,
+              minimumSize: const Size(48, 48),
+            ),
+            child: Text(t.common.cancel),
+          ),
+        ],
+      ),
     );
   }
 }

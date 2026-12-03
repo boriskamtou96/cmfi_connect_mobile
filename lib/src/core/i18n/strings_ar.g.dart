@@ -2342,6 +2342,8 @@ class _Translations$settings$ar extends Translations$settings$fr {
 	@override String get contact => 'تواصل معنا';
 	@override String get privacy => 'الخصوصية';
 	@override String get terms => 'شروط الاستخدام';
+	@override String get storage => 'التخزين';
+	@override String get bibleAudio => 'الكتاب المقدس الصوتي المنزَّل';
 }
 
 // Path: reading
@@ -4161,6 +4163,16 @@ class _Translations$bible$listen$ar extends Translations$bible$listen$fr {
 	@override String get open => 'افتح المشغّل';
 	@override String get pill => 'الاستماع والأصحاحات';
 	@override String titleShort({required Object place, required Object version}) => '${place} · ${version}';
+	@override String get downloadBook => 'تنزيل السفر';
+	@override String downloadAsk({required Object book, required Object size}) => 'تنزيل ${book} (${size})؟';
+	@override String get downloadText => 'لتستمع إليه بدون شبكة. يمكنك حذفه من الإعدادات › التخزين.';
+	@override String get download => 'تنزيل';
+	@override String downloading({required Object percent}) => 'جارٍ تنزيل السفر · ${percent}';
+	@override String get cancelDownload => 'إلغاء التنزيل';
+	@override String downloaded({required Object book}) => '${book} موجود على هاتفك.';
+	@override String get downloadStopped => 'توقف التنزيل. تبقى الأصحاحات المكتملة على هاتفك؛ يمكنك المتابعة.';
+	@override String sizeMb({required Object n}) => '${n} م.ب';
+	@override late final _Translations$bible$listen$storage$ar storage = _Translations$bible$listen$storage$ar._(_root);
 }
 
 // Path: bible.v2
@@ -4992,6 +5004,26 @@ class _Translations$bible$listen$families$ar extends Translations$bible$listen$f
 	@override String get gospels => 'الأناجيل';
 	@override String get apostolic => 'أعمال الرسل والرسائل';
 	@override String get revelation => 'سفر الرؤيا';
+}
+
+// Path: bible.listen.storage
+class _Translations$bible$listen$storage$ar extends Translations$bible$listen$storage$fr {
+	_Translations$bible$listen$storage$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'الكتاب المقدس الصوتي المنزَّل';
+	@override String get empty => 'لا يوجد سفر منزَّل';
+	@override String get emptyText => 'نزِّل سفرًا من شاشة الاستماع (⋯) لتسمعه بدون شبكة.';
+	@override String total({required Object size}) => 'المجموع: ${size}';
+	@override String row({required Object book, required Object size}) => '${book} · ${size}';
+	@override String options({required Object book}) => 'خيارات ${book}';
+	@override String get delete => 'حذف';
+	@override String deleteAsk({required Object book}) => 'حذف ${book}؟';
+	@override String get deleteText => 'يمكنك تنزيله مرة أخرى.';
+	@override String get resume => 'متابعة';
+	@override String get partial => 'لم يُنزَّل بالكامل';
 }
 
 // Path: bible.v2.editor
@@ -7288,6 +7320,26 @@ extension on TranslationsAr {
 			'bible.listen.open' => 'افتح المشغّل',
 			'bible.listen.pill' => 'الاستماع والأصحاحات',
 			'bible.listen.titleShort' => ({required Object place, required Object version}) => '${place} · ${version}',
+			'bible.listen.downloadBook' => 'تنزيل السفر',
+			'bible.listen.downloadAsk' => ({required Object book, required Object size}) => 'تنزيل ${book} (${size})؟',
+			'bible.listen.downloadText' => 'لتستمع إليه بدون شبكة. يمكنك حذفه من الإعدادات › التخزين.',
+			'bible.listen.download' => 'تنزيل',
+			'bible.listen.downloading' => ({required Object percent}) => 'جارٍ تنزيل السفر · ${percent}',
+			'bible.listen.cancelDownload' => 'إلغاء التنزيل',
+			'bible.listen.downloaded' => ({required Object book}) => '${book} موجود على هاتفك.',
+			'bible.listen.downloadStopped' => 'توقف التنزيل. تبقى الأصحاحات المكتملة على هاتفك؛ يمكنك المتابعة.',
+			'bible.listen.sizeMb' => ({required Object n}) => '${n} م.ب',
+			'bible.listen.storage.title' => 'الكتاب المقدس الصوتي المنزَّل',
+			'bible.listen.storage.empty' => 'لا يوجد سفر منزَّل',
+			'bible.listen.storage.emptyText' => 'نزِّل سفرًا من شاشة الاستماع (⋯) لتسمعه بدون شبكة.',
+			'bible.listen.storage.total' => ({required Object size}) => 'المجموع: ${size}',
+			'bible.listen.storage.row' => ({required Object book, required Object size}) => '${book} · ${size}',
+			'bible.listen.storage.options' => ({required Object book}) => 'خيارات ${book}',
+			'bible.listen.storage.delete' => 'حذف',
+			'bible.listen.storage.deleteAsk' => ({required Object book}) => 'حذف ${book}؟',
+			'bible.listen.storage.deleteText' => 'يمكنك تنزيله مرة أخرى.',
+			'bible.listen.storage.resume' => 'متابعة',
+			'bible.listen.storage.partial' => 'لم يُنزَّل بالكامل',
 			'bible.listeningAt' => ({required Object place, required Object verse}) => '${place} · الآية ${verse}',
 			'bible.stopListening' => 'إيقاف القراءة',
 			'bible.note' => 'ملاحظة',
@@ -7754,6 +7806,8 @@ extension on TranslationsAr {
 			'memorize.reminderChannel' => 'الحفظ',
 			'memorize.homeTitle' => 'آيات للمراجعة',
 			'memorize.homeText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'آية واحدة تنتظرك', other: '${n} آيات تنتظرك', ), 
+			_ => null,
+		} ?? switch (path) {
 			'memorize.menu' => 'احفظ آيات',
 			'memorize.memorize' => 'احفظ',
 			'memorize.added' => 'أُضيفت إلى آياتك للحفظ',
@@ -7774,8 +7828,6 @@ extension on TranslationsAr {
 			'souls.contactSection' => 'للتواصل مجددًا',
 			'souls.everyone' => 'جميع الأشخاص',
 			'souls.contactToday' => 'تواصل اليوم',
-			_ => null,
-		} ?? switch (path) {
 			'souls.contactLate' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'متأخر يومًا', other: 'متأخر ${n} أيام', ), 
 			'souls.contactOn' => ({required Object date}) => 'التواصل القادم في ${date}',
 			'souls.empty' => 'سجّل هنا الأشخاص الذين تبشّرهم: صلِّ لأجلهم ورافقهم حتى الكنيسة.',
@@ -8027,6 +8079,8 @@ extension on TranslationsAr {
 			'settings.contact' => 'تواصل معنا',
 			'settings.privacy' => 'الخصوصية',
 			'settings.terms' => 'شروط الاستخدام',
+			'settings.storage' => 'التخزين',
+			'settings.bibleAudio' => 'الكتاب المقدس الصوتي المنزَّل',
 			'reading.title' => 'قراءاتي',
 			'reading.moreSubtitle' => 'الكتب التي تقرأها، صفحة بعد صفحة',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} كتاب قيد القراءة', one: 'كتاب واحد قيد القراءة', two: 'كتابان قيد القراءة', few: '${n} كتب قيد القراءة', many: '${n} كتابًا قيد القراءة', other: '${n} كتاب قيد القراءة', ), 
@@ -8266,6 +8320,8 @@ extension on TranslationsAr {
 			'tour.steps.homeDay.text' => 'تمتلئ الحلقة الذهبية مع تقريرك اليومي. وبجانبها: أهدافك وخلواتك وسلسلتك وأيام أسبوعك.',
 			'tour.steps.homeReport.title' => 'تقريرك اليوم',
 			'tour.steps.homeReport.text' => 'ابدأه من هنا أو أكمله من حيث توقفت. يُحفظ حتى بدون اتصال.',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.homeShortcuts.title' => 'الترانيم والصلاة',
 			'tour.steps.homeShortcuts.text' => 'كتب ترانيم الجماعة وخلواتك ذات الخمس عشرة دقيقة على بُعد لمسة من هنا.',
 			'tour.steps.homeBell.title' => 'الإعلانات',
@@ -8288,8 +8344,6 @@ extension on TranslationsAr {
 			'tour.steps.biblePassage.text' => 'المس هنا لتختار مقطعًا، أو اسحب لتغيّر الأصحاح. المس آية لتظللها أو تحفظها أو تشاركها.',
 			'tour.steps.bibleVersion.title' => 'الترجمة',
 			'tour.steps.bibleVersion.text' => 'غيّر الترجمة، ونزّلها لتقرأ وتبحث بدون اتصال.',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.bibleListen.title' => 'استمع إلى الكلمة',
 			'tour.steps.bibleListen.text' => 'يقرأ لك صوت الهاتف الأصحاح آيةً بعد آية.',
 			'tour.steps.bibleMore.title' => 'المزيد',

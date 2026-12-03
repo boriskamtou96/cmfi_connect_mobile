@@ -4409,6 +4409,12 @@ class Translations$settings$fr {
 
 	/// fr: 'Conditions d'utilisation'
 	String get terms => 'Conditions d\'utilisation';
+
+	/// fr: 'Stockage'
+	String get storage => 'Stockage';
+
+	/// fr: 'Bible audio téléchargée'
+	String get bibleAudio => 'Bible audio téléchargée';
 }
 
 // Path: reading
@@ -7926,6 +7932,35 @@ class Translations$bible$listen$fr {
 
 	/// fr: '{place} · {version}'
 	String titleShort({required Object place, required Object version}) => '${place} · ${version}';
+
+	/// fr: 'Télécharger le livre'
+	String get downloadBook => 'Télécharger le livre';
+
+	/// fr: 'Télécharger {book} ({size}) ?'
+	String downloadAsk({required Object book, required Object size}) => 'Télécharger ${book} (${size}) ?';
+
+	/// fr: 'Pour l'écouter sans réseau. Tu pourras le supprimer dans Réglages › Stockage.'
+	String get downloadText => 'Pour l\'écouter sans réseau. Tu pourras le supprimer dans Réglages › Stockage.';
+
+	/// fr: 'Télécharger'
+	String get download => 'Télécharger';
+
+	/// fr: 'Téléchargement du livre · {percent}'
+	String downloading({required Object percent}) => 'Téléchargement du livre · ${percent}';
+
+	/// fr: 'Annuler le téléchargement'
+	String get cancelDownload => 'Annuler le téléchargement';
+
+	/// fr: '{book} est sur ton téléphone.'
+	String downloaded({required Object book}) => '${book} est sur ton téléphone.';
+
+	/// fr: 'Téléchargement interrompu. Les chapitres finis restent sur ton téléphone ; tu peux reprendre.'
+	String get downloadStopped => 'Téléchargement interrompu. Les chapitres finis restent sur ton téléphone ; tu peux reprendre.';
+
+	/// fr: '{n} Mo'
+	String sizeMb({required Object n}) => '${n} Mo';
+
+	late final Translations$bible$listen$storage$fr storage = Translations$bible$listen$storage$fr.internal(_root);
 }
 
 // Path: bible.v2
@@ -9190,6 +9225,48 @@ class Translations$bible$listen$families$fr {
 
 	/// fr: 'Apocalypse'
 	String get revelation => 'Apocalypse';
+}
+
+// Path: bible.listen.storage
+class Translations$bible$listen$storage$fr {
+	Translations$bible$listen$storage$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Bible audio téléchargée'
+	String get title => 'Bible audio téléchargée';
+
+	/// fr: 'Aucun livre téléchargé'
+	String get empty => 'Aucun livre téléchargé';
+
+	/// fr: 'Télécharge un livre depuis l'écoute (⋯) pour l'écouter sans réseau.'
+	String get emptyText => 'Télécharge un livre depuis l\'écoute (⋯) pour l\'écouter sans réseau.';
+
+	/// fr: 'Total : {size}'
+	String total({required Object size}) => 'Total : ${size}';
+
+	/// fr: '{book} · {size}'
+	String row({required Object book, required Object size}) => '${book} · ${size}';
+
+	/// fr: 'Options de {book}'
+	String options({required Object book}) => 'Options de ${book}';
+
+	/// fr: 'Supprimer'
+	String get delete => 'Supprimer';
+
+	/// fr: 'Supprimer {book} ?'
+	String deleteAsk({required Object book}) => 'Supprimer ${book} ?';
+
+	/// fr: 'Tu pourras le télécharger de nouveau.'
+	String get deleteText => 'Tu pourras le télécharger de nouveau.';
+
+	/// fr: 'Reprendre'
+	String get resume => 'Reprendre';
+
+	/// fr: 'Pas entièrement téléchargé'
+	String get partial => 'Pas entièrement téléchargé';
 }
 
 // Path: bible.v2.editor
@@ -11818,6 +11895,26 @@ extension on Translations {
 			'bible.listen.open' => 'Ouvrir l\'écoute',
 			'bible.listen.pill' => 'Écoute et chapitres',
 			'bible.listen.titleShort' => ({required Object place, required Object version}) => '${place} · ${version}',
+			'bible.listen.downloadBook' => 'Télécharger le livre',
+			'bible.listen.downloadAsk' => ({required Object book, required Object size}) => 'Télécharger ${book} (${size}) ?',
+			'bible.listen.downloadText' => 'Pour l\'écouter sans réseau. Tu pourras le supprimer dans Réglages › Stockage.',
+			'bible.listen.download' => 'Télécharger',
+			'bible.listen.downloading' => ({required Object percent}) => 'Téléchargement du livre · ${percent}',
+			'bible.listen.cancelDownload' => 'Annuler le téléchargement',
+			'bible.listen.downloaded' => ({required Object book}) => '${book} est sur ton téléphone.',
+			'bible.listen.downloadStopped' => 'Téléchargement interrompu. Les chapitres finis restent sur ton téléphone ; tu peux reprendre.',
+			'bible.listen.sizeMb' => ({required Object n}) => '${n} Mo',
+			'bible.listen.storage.title' => 'Bible audio téléchargée',
+			'bible.listen.storage.empty' => 'Aucun livre téléchargé',
+			'bible.listen.storage.emptyText' => 'Télécharge un livre depuis l\'écoute (⋯) pour l\'écouter sans réseau.',
+			'bible.listen.storage.total' => ({required Object size}) => 'Total : ${size}',
+			'bible.listen.storage.row' => ({required Object book, required Object size}) => '${book} · ${size}',
+			'bible.listen.storage.options' => ({required Object book}) => 'Options de ${book}',
+			'bible.listen.storage.delete' => 'Supprimer',
+			'bible.listen.storage.deleteAsk' => ({required Object book}) => 'Supprimer ${book} ?',
+			'bible.listen.storage.deleteText' => 'Tu pourras le télécharger de nouveau.',
+			'bible.listen.storage.resume' => 'Reprendre',
+			'bible.listen.storage.partial' => 'Pas entièrement téléchargé',
 			'bible.listeningAt' => ({required Object place, required Object verse}) => '${place} · verset ${verse}',
 			'bible.stopListening' => 'Arrêter la lecture',
 			'bible.note' => 'Note',
@@ -12284,6 +12381,8 @@ extension on Translations {
 			'memorize.reminderChannel' => 'Mémorisation',
 			'memorize.homeTitle' => 'Versets à réviser',
 			'memorize.homeText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} verset t\'attend', other: '${n} versets t\'attendent', ), 
+			_ => null,
+		} ?? switch (path) {
 			'memorize.menu' => 'Mémoriser des versets',
 			'memorize.memorize' => 'Mémoriser',
 			'memorize.added' => 'Ajouté à tes versets à mémoriser',
@@ -12304,8 +12403,6 @@ extension on Translations {
 			'souls.contactSection' => 'À recontacter',
 			'souls.everyone' => 'Toutes les personnes',
 			'souls.contactToday' => 'À recontacter aujourd\'hui',
-			_ => null,
-		} ?? switch (path) {
 			'souls.contactLate' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'En retard de ${n} jour', other: 'En retard de ${n} jours', ), 
 			'souls.contactOn' => ({required Object date}) => 'Prochain contact le ${date}',
 			'souls.empty' => 'Note ici les personnes que tu évangélises : prie pour elles et suis-les jusqu\'à l\'église.',
@@ -12557,6 +12654,8 @@ extension on Translations {
 			'settings.contact' => 'Nous contacter',
 			'settings.privacy' => 'Confidentialité',
 			'settings.terms' => 'Conditions d\'utilisation',
+			'settings.storage' => 'Stockage',
+			'settings.bibleAudio' => 'Bible audio téléchargée',
 			'reading.title' => 'Mes lectures',
 			'reading.moreSubtitle' => 'Les livres que tu lis, page après page',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} livre en cours', other: '${n} livres en cours', ), 
@@ -12796,6 +12895,8 @@ extension on Translations {
 			'tour.steps.homeDay.text' => 'L\'anneau doré se remplit avec ton compte rendu. À côté : tes objectifs, tes retraites, ta série et les jours de ta semaine.',
 			'tour.steps.homeReport.title' => 'Ton compte rendu du jour',
 			'tour.steps.homeReport.text' => 'Commence-le ici, ou reprends-le où tu l\'as laissé. Il s\'enregistre même sans réseau.',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.homeShortcuts.title' => 'Cantiques et prière',
 			'tour.steps.homeShortcuts.text' => 'Les recueils de la communauté et tes retraites de 15 minutes sont à un toucher d\'ici.',
 			'tour.steps.homeBell.title' => 'Les annonces',
@@ -12818,8 +12919,6 @@ extension on Translations {
 			'tour.steps.biblePassage.text' => 'Touche ici pour choisir un passage, ou glisse pour changer de chapitre. Touche un verset pour le surligner, le garder ou le partager.',
 			'tour.steps.bibleVersion.title' => 'La version',
 			'tour.steps.bibleVersion.text' => 'Change de traduction, et télécharge-la pour lire et chercher sans réseau.',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.bibleListen.title' => 'Écouter la Parole',
 			'tour.steps.bibleListen.text' => 'La voix du téléphone te lit le chapitre, verset après verset.',
 			'tour.steps.bibleMore.title' => 'Encore plus',

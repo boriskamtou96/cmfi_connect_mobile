@@ -2089,6 +2089,8 @@ class _Translations$settings$de extends Translations$settings$fr {
 	@override String get contact => 'Kontakt';
 	@override String get privacy => 'Datenschutz';
 	@override String get terms => 'Nutzungsbedingungen';
+	@override String get storage => 'Speicher';
+	@override String get bibleAudio => 'Heruntergeladene Hörbibel';
 }
 
 // Path: reading
@@ -3759,6 +3761,16 @@ class _Translations$bible$listen$de extends Translations$bible$listen$fr {
 	@override String get open => 'Player öffnen';
 	@override String get pill => 'Hören und Kapitel';
 	@override String titleShort({required Object place, required Object version}) => '${place} · ${version}';
+	@override String get downloadBook => 'Buch herunterladen';
+	@override String downloadAsk({required Object book, required Object size}) => '${book} herunterladen (${size})?';
+	@override String get downloadText => 'Um es ohne Netz zu hören. Du kannst es unter Einstellungen › Speicher löschen.';
+	@override String get download => 'Herunterladen';
+	@override String downloading({required Object percent}) => 'Buch wird heruntergeladen · ${percent}';
+	@override String get cancelDownload => 'Download abbrechen';
+	@override String downloaded({required Object book}) => '${book} ist auf deinem Handy.';
+	@override String get downloadStopped => 'Download unterbrochen. Die fertigen Kapitel bleiben auf deinem Handy; du kannst fortsetzen.';
+	@override String sizeMb({required Object n}) => '${n} MB';
+	@override late final _Translations$bible$listen$storage$de storage = _Translations$bible$listen$storage$de._(_root);
 }
 
 // Path: bible.v2
@@ -4507,6 +4519,26 @@ class _Translations$bible$listen$families$de extends Translations$bible$listen$f
 	@override String get gospels => 'Evangelien';
 	@override String get apostolic => 'Apostelgeschichte und Briefe';
 	@override String get revelation => 'Offenbarung';
+}
+
+// Path: bible.listen.storage
+class _Translations$bible$listen$storage$de extends Translations$bible$listen$storage$fr {
+	_Translations$bible$listen$storage$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Heruntergeladene Hörbibel';
+	@override String get empty => 'Kein Buch heruntergeladen';
+	@override String get emptyText => 'Lade ein Buch beim Hören (⋯) herunter, um es ohne Netz zu hören.';
+	@override String total({required Object size}) => 'Gesamt: ${size}';
+	@override String row({required Object book, required Object size}) => '${book} · ${size}';
+	@override String options({required Object book}) => 'Optionen für ${book}';
+	@override String get delete => 'Löschen';
+	@override String deleteAsk({required Object book}) => '${book} löschen?';
+	@override String get deleteText => 'Du kannst es erneut herunterladen.';
+	@override String get resume => 'Fortsetzen';
+	@override String get partial => 'Nicht vollständig heruntergeladen';
 }
 
 // Path: bible.v2.editor
@@ -6803,6 +6835,26 @@ extension on TranslationsDe {
 			'bible.listen.open' => 'Player öffnen',
 			'bible.listen.pill' => 'Hören und Kapitel',
 			'bible.listen.titleShort' => ({required Object place, required Object version}) => '${place} · ${version}',
+			'bible.listen.downloadBook' => 'Buch herunterladen',
+			'bible.listen.downloadAsk' => ({required Object book, required Object size}) => '${book} herunterladen (${size})?',
+			'bible.listen.downloadText' => 'Um es ohne Netz zu hören. Du kannst es unter Einstellungen › Speicher löschen.',
+			'bible.listen.download' => 'Herunterladen',
+			'bible.listen.downloading' => ({required Object percent}) => 'Buch wird heruntergeladen · ${percent}',
+			'bible.listen.cancelDownload' => 'Download abbrechen',
+			'bible.listen.downloaded' => ({required Object book}) => '${book} ist auf deinem Handy.',
+			'bible.listen.downloadStopped' => 'Download unterbrochen. Die fertigen Kapitel bleiben auf deinem Handy; du kannst fortsetzen.',
+			'bible.listen.sizeMb' => ({required Object n}) => '${n} MB',
+			'bible.listen.storage.title' => 'Heruntergeladene Hörbibel',
+			'bible.listen.storage.empty' => 'Kein Buch heruntergeladen',
+			'bible.listen.storage.emptyText' => 'Lade ein Buch beim Hören (⋯) herunter, um es ohne Netz zu hören.',
+			'bible.listen.storage.total' => ({required Object size}) => 'Gesamt: ${size}',
+			'bible.listen.storage.row' => ({required Object book, required Object size}) => '${book} · ${size}',
+			'bible.listen.storage.options' => ({required Object book}) => 'Optionen für ${book}',
+			'bible.listen.storage.delete' => 'Löschen',
+			'bible.listen.storage.deleteAsk' => ({required Object book}) => '${book} löschen?',
+			'bible.listen.storage.deleteText' => 'Du kannst es erneut herunterladen.',
+			'bible.listen.storage.resume' => 'Fortsetzen',
+			'bible.listen.storage.partial' => 'Nicht vollständig heruntergeladen',
 			'bible.listeningAt' => ({required Object place, required Object verse}) => '${place} · Vers ${verse}',
 			'bible.stopListening' => 'Vorlesen beenden',
 			'bible.note' => 'Anmerkung',
@@ -7269,6 +7321,8 @@ extension on TranslationsDe {
 			'memorize.reminderChannel' => 'Auswendiglernen',
 			'memorize.homeTitle' => 'Verse zum Wiederholen',
 			'memorize.homeText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Vers wartet', other: '${n} Verse warten', ), 
+			_ => null,
+		} ?? switch (path) {
 			'memorize.menu' => 'Verse auswendig lernen',
 			'memorize.memorize' => 'Auswendig lernen',
 			'memorize.added' => 'Zu deinen Lernversen hinzugefügt',
@@ -7289,8 +7343,6 @@ extension on TranslationsDe {
 			'souls.contactSection' => 'Erneut kontaktieren',
 			'souls.everyone' => 'Alle Personen',
 			'souls.contactToday' => 'Heute kontaktieren',
-			_ => null,
-		} ?? switch (path) {
 			'souls.contactLate' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Tag überfällig', other: '${n} Tage überfällig', ), 
 			'souls.contactOn' => ({required Object date}) => 'Nächster Kontakt am ${date}',
 			'souls.empty' => 'Notiere hier die Menschen, denen du das Evangelium bringst: Bete für sie und begleite sie bis in die Gemeinde.',
@@ -7542,6 +7594,8 @@ extension on TranslationsDe {
 			'settings.contact' => 'Kontakt',
 			'settings.privacy' => 'Datenschutz',
 			'settings.terms' => 'Nutzungsbedingungen',
+			'settings.storage' => 'Speicher',
+			'settings.bibleAudio' => 'Heruntergeladene Hörbibel',
 			'reading.title' => 'Meine Lektüre',
 			'reading.moreSubtitle' => 'Die Bücher, die du liest, Seite für Seite',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Buch in Arbeit', other: '${n} Bücher in Arbeit', ), 
@@ -7781,6 +7835,8 @@ extension on TranslationsDe {
 			'tour.steps.homeDay.text' => 'Der goldene Ring füllt sich mit deinem Tagesbericht. Daneben: deine Ziele, deine Gebetszeiten, deine Serie und die Tage deiner Woche.',
 			'tour.steps.homeReport.title' => 'Dein Bericht für heute',
 			'tour.steps.homeReport.text' => 'Beginne ihn hier oder mach dort weiter, wo du aufgehört hast. Er wird auch ohne Netz gespeichert.',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.homeShortcuts.title' => 'Lieder und Gebet',
 			'tour.steps.homeShortcuts.text' => 'Die Liederbücher der Gemeinschaft und deine 15-Minuten-Gebetszeiten sind nur einen Tipp entfernt.',
 			'tour.steps.homeBell.title' => 'Die Ankündigungen',
@@ -7803,8 +7859,6 @@ extension on TranslationsDe {
 			'tour.steps.biblePassage.text' => 'Tippe hier, um eine Stelle zu wählen, oder wische, um das Kapitel zu wechseln. Tippe auf einen Vers, um ihn zu markieren, zu speichern oder zu teilen.',
 			'tour.steps.bibleVersion.title' => 'Die Übersetzung',
 			'tour.steps.bibleVersion.text' => 'Wechsle die Übersetzung und lade sie herunter, um ohne Netz zu lesen und zu suchen.',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.bibleListen.title' => 'Das Wort hören',
 			'tour.steps.bibleListen.text' => 'Die Stimme deines Telefons liest dir das Kapitel vor, Vers für Vers.',
 			'tour.steps.bibleMore.title' => 'Noch mehr',

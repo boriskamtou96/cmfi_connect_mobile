@@ -1979,7 +1979,29 @@
       "stopMusic": "Arrêter la musique",
       "open": "Ouvrir l'écoute",
       "pill": "Écoute et chapitres",
-      "titleShort": "{place} · {version}"
+      "titleShort": "{place} · {version}",
+      "downloadBook": "Télécharger le livre",
+      "downloadAsk": "Télécharger {book} ({size}) ?",
+      "downloadText": "Pour l'écouter sans réseau. Tu pourras le supprimer dans Réglages › Stockage.",
+      "download": "Télécharger",
+      "downloading": "Téléchargement du livre · {percent}",
+      "cancelDownload": "Annuler le téléchargement",
+      "downloaded": "{book} est sur ton téléphone.",
+      "downloadStopped": "Téléchargement interrompu. Les chapitres finis restent sur ton téléphone ; tu peux reprendre.",
+      "sizeMb": "{n} Mo",
+      "storage": {
+        "title": "Bible audio téléchargée",
+        "empty": "Aucun livre téléchargé",
+        "emptyText": "Télécharge un livre depuis l'écoute (⋯) pour l'écouter sans réseau.",
+        "total": "Total : {size}",
+        "row": "{book} · {size}",
+        "options": "Options de {book}",
+        "delete": "Supprimer",
+        "deleteAsk": "Supprimer {book} ?",
+        "deleteText": "Tu pourras le télécharger de nouveau.",
+        "resume": "Reprendre",
+        "partial": "Pas entièrement téléchargé"
+      }
     },
     "listeningAt": "{place} · verset {verse}",
     "stopListening": "Arrêter la lecture",
@@ -3057,7 +3079,9 @@
     "help": "Aide",
     "contact": "Nous contacter",
     "privacy": "Confidentialité",
-    "terms": "Conditions d'utilisation"
+    "terms": "Conditions d'utilisation",
+    "storage": "Stockage",
+    "bibleAudio": "Bible audio téléchargée"
   },
   "reading": {
     "title": "Mes lectures",

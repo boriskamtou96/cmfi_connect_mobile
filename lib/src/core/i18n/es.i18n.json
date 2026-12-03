@@ -1979,7 +1979,29 @@
       "stopMusic": "Detener la música",
       "open": "Abrir el reproductor",
       "pill": "Escucha y capítulos",
-      "titleShort": "{place} · {version}"
+      "titleShort": "{place} · {version}",
+      "downloadBook": "Descargar el libro",
+      "downloadAsk": "¿Descargar {book} ({size})?",
+      "downloadText": "Para escucharlo sin red. Puedes borrarlo en Ajustes › Almacenamiento.",
+      "download": "Descargar",
+      "downloading": "Descargando el libro · {percent}",
+      "cancelDownload": "Cancelar la descarga",
+      "downloaded": "{book} está en tu teléfono.",
+      "downloadStopped": "Descarga interrumpida. Los capítulos terminados quedan en tu teléfono; puedes reanudar.",
+      "sizeMb": "{n} MB",
+      "storage": {
+        "title": "Biblia en audio descargada",
+        "empty": "Ningún libro descargado",
+        "emptyText": "Descarga un libro desde la escucha (⋯) para oírlo sin red.",
+        "total": "Total: {size}",
+        "row": "{book} · {size}",
+        "options": "Opciones de {book}",
+        "delete": "Borrar",
+        "deleteAsk": "¿Borrar {book}?",
+        "deleteText": "Podrás descargarlo de nuevo.",
+        "resume": "Reanudar",
+        "partial": "No descargado del todo"
+      }
     },
     "listeningAt": "{place} · versículo {verse}",
     "stopListening": "Detener la lectura",
@@ -3057,7 +3079,9 @@
     "help": "Ayuda",
     "contact": "Contáctanos",
     "privacy": "Privacidad",
-    "terms": "Condiciones de uso"
+    "terms": "Condiciones de uso",
+    "storage": "Almacenamiento",
+    "bibleAudio": "Biblia en audio descargada"
   },
   "reading": {
     "title": "Mis lecturas",

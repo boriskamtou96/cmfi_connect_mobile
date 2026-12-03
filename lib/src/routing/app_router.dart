@@ -14,6 +14,7 @@ import '../features/auth/presentation/login_screen.dart';
 import '../features/auth/presentation/register_screen.dart';
 import '../features/authorities/presentation/authorities_screen.dart';
 import '../features/authorities/presentation/authority_form_screen.dart';
+import '../features/bible/presentation/bible_audio_storage_screen.dart';
 import '../features/bible/presentation/bible_listen_screen.dart';
 import '../features/bible/presentation/bible_marks_screen.dart';
 import '../features/bible/presentation/bible_plan_screen.dart';
@@ -211,6 +212,12 @@ class AppRouter extends RootStackRouter {
       duration: AppMotion.slow,
       reverseDuration: AppMotion.slow,
       transitionsBuilder: _slideUp,
+    ),
+    // Réglages › Stockage: the Trésorsonore books on the phone
+    AutoRoute(
+      path: '/bible/audio/storage',
+      page: BibleAudioStorageRoute.page,
+      guards: [authGuard],
     ),
     AutoRoute(
       path: '/bible/marks',

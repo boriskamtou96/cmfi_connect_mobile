@@ -1980,7 +1980,29 @@
       "stopMusic": "Stop the music",
       "open": "Open the player",
       "pill": "Listening and chapters",
-      "titleShort": "{place} · {version}"
+      "titleShort": "{place} · {version}",
+      "downloadBook": "Download the book",
+      "downloadAsk": "Download {book} ({size})?",
+      "downloadText": "To listen without network. You can remove it in Settings › Storage.",
+      "download": "Download",
+      "downloading": "Downloading the book · {percent}",
+      "cancelDownload": "Cancel the download",
+      "downloaded": "{book} is on your phone.",
+      "downloadStopped": "Download stopped. The finished chapters stay on your phone; you can resume.",
+      "sizeMb": "{n} MB",
+      "storage": {
+        "title": "Downloaded audio Bible",
+        "empty": "No book downloaded",
+        "emptyText": "Download a book from the listening screen (⋯) to hear it without network.",
+        "total": "Total: {size}",
+        "row": "{book} · {size}",
+        "options": "Options for {book}",
+        "delete": "Delete",
+        "deleteAsk": "Delete {book}?",
+        "deleteText": "You can download it again.",
+        "resume": "Resume",
+        "partial": "Not fully downloaded"
+      }
     },
     "listeningAt": "{place} · verse {verse}",
     "stopListening": "Stop reading",
@@ -3058,7 +3080,9 @@
     "help": "Help",
     "contact": "Contact us",
     "privacy": "Privacy",
-    "terms": "Terms of use"
+    "terms": "Terms of use",
+    "storage": "Storage",
+    "bibleAudio": "Downloaded audio Bible"
   },
   "reading": {
     "title": "My reading",

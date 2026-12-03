@@ -2088,6 +2088,8 @@ class _Translations$settings$hi extends Translations$settings$fr {
 	@override String get contact => 'हमसे संपर्क करो';
 	@override String get privacy => 'गोपनीयता';
 	@override String get terms => 'उपयोग की शर्तें';
+	@override String get storage => 'स्टोरेज';
+	@override String get bibleAudio => 'डाउनलोड की गई ऑडियो बाइबल';
 }
 
 // Path: reading
@@ -3758,6 +3760,16 @@ class _Translations$bible$listen$hi extends Translations$bible$listen$fr {
 	@override String get open => 'प्लेयर खोलो';
 	@override String get pill => 'सुनना और अध्याय';
 	@override String titleShort({required Object place, required Object version}) => '${place} · ${version}';
+	@override String get downloadBook => 'पुस्तक डाउनलोड करें';
+	@override String downloadAsk({required Object book, required Object size}) => '${book} डाउनलोड करें (${size})?';
+	@override String get downloadText => 'बिना नेटवर्क के सुनने के लिए। तुम इसे सेटिंग्स › स्टोरेज में हटा सकते हो।';
+	@override String get download => 'डाउनलोड करें';
+	@override String downloading({required Object percent}) => 'पुस्तक डाउनलोड हो रही है · ${percent}';
+	@override String get cancelDownload => 'डाउनलोड रद्द करें';
+	@override String downloaded({required Object book}) => '${book} तुम्हारे फ़ोन पर है।';
+	@override String get downloadStopped => 'डाउनलोड रुक गया। पूरे हुए अध्याय तुम्हारे फ़ोन पर रहते हैं; तुम फिर से शुरू कर सकते हो।';
+	@override String sizeMb({required Object n}) => '${n} MB';
+	@override late final _Translations$bible$listen$storage$hi storage = _Translations$bible$listen$storage$hi._(_root);
 }
 
 // Path: bible.v2
@@ -4506,6 +4518,26 @@ class _Translations$bible$listen$families$hi extends Translations$bible$listen$f
 	@override String get gospels => 'सुसमाचार';
 	@override String get apostolic => 'प्रेरितों के काम और पत्रियाँ';
 	@override String get revelation => 'प्रकाशितवाक्य';
+}
+
+// Path: bible.listen.storage
+class _Translations$bible$listen$storage$hi extends Translations$bible$listen$storage$fr {
+	_Translations$bible$listen$storage$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'डाउनलोड की गई ऑडियो बाइबल';
+	@override String get empty => 'कोई पुस्तक डाउनलोड नहीं की गई';
+	@override String get emptyText => 'बिना नेटवर्क के सुनने के लिए सुनने की स्क्रीन (⋯) से कोई पुस्तक डाउनलोड करो।';
+	@override String total({required Object size}) => 'कुल: ${size}';
+	@override String row({required Object book, required Object size}) => '${book} · ${size}';
+	@override String options({required Object book}) => '${book} के विकल्प';
+	@override String get delete => 'हटाएँ';
+	@override String deleteAsk({required Object book}) => '${book} हटाएँ?';
+	@override String get deleteText => 'तुम इसे फिर से डाउनलोड कर सकते हो।';
+	@override String get resume => 'फिर से शुरू करें';
+	@override String get partial => 'पूरी तरह डाउनलोड नहीं हुई';
 }
 
 // Path: bible.v2.editor
@@ -6802,6 +6834,26 @@ extension on TranslationsHi {
 			'bible.listen.open' => 'प्लेयर खोलो',
 			'bible.listen.pill' => 'सुनना और अध्याय',
 			'bible.listen.titleShort' => ({required Object place, required Object version}) => '${place} · ${version}',
+			'bible.listen.downloadBook' => 'पुस्तक डाउनलोड करें',
+			'bible.listen.downloadAsk' => ({required Object book, required Object size}) => '${book} डाउनलोड करें (${size})?',
+			'bible.listen.downloadText' => 'बिना नेटवर्क के सुनने के लिए। तुम इसे सेटिंग्स › स्टोरेज में हटा सकते हो।',
+			'bible.listen.download' => 'डाउनलोड करें',
+			'bible.listen.downloading' => ({required Object percent}) => 'पुस्तक डाउनलोड हो रही है · ${percent}',
+			'bible.listen.cancelDownload' => 'डाउनलोड रद्द करें',
+			'bible.listen.downloaded' => ({required Object book}) => '${book} तुम्हारे फ़ोन पर है।',
+			'bible.listen.downloadStopped' => 'डाउनलोड रुक गया। पूरे हुए अध्याय तुम्हारे फ़ोन पर रहते हैं; तुम फिर से शुरू कर सकते हो।',
+			'bible.listen.sizeMb' => ({required Object n}) => '${n} MB',
+			'bible.listen.storage.title' => 'डाउनलोड की गई ऑडियो बाइबल',
+			'bible.listen.storage.empty' => 'कोई पुस्तक डाउनलोड नहीं की गई',
+			'bible.listen.storage.emptyText' => 'बिना नेटवर्क के सुनने के लिए सुनने की स्क्रीन (⋯) से कोई पुस्तक डाउनलोड करो।',
+			'bible.listen.storage.total' => ({required Object size}) => 'कुल: ${size}',
+			'bible.listen.storage.row' => ({required Object book, required Object size}) => '${book} · ${size}',
+			'bible.listen.storage.options' => ({required Object book}) => '${book} के विकल्प',
+			'bible.listen.storage.delete' => 'हटाएँ',
+			'bible.listen.storage.deleteAsk' => ({required Object book}) => '${book} हटाएँ?',
+			'bible.listen.storage.deleteText' => 'तुम इसे फिर से डाउनलोड कर सकते हो।',
+			'bible.listen.storage.resume' => 'फिर से शुरू करें',
+			'bible.listen.storage.partial' => 'पूरी तरह डाउनलोड नहीं हुई',
 			'bible.listeningAt' => ({required Object place, required Object verse}) => '${place} · पद ${verse}',
 			'bible.stopListening' => 'पढ़ना बंद करें',
 			'bible.note' => 'टिप्पणी',
@@ -7268,6 +7320,8 @@ extension on TranslationsHi {
 			'memorize.reminderChannel' => 'कंठस्थ करना',
 			'memorize.homeTitle' => 'दोहराने वाले पद',
 			'memorize.homeText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} पद इंतज़ार में', other: '${n} पद इंतज़ार में', ), 
+			_ => null,
+		} ?? switch (path) {
 			'memorize.menu' => 'पद कंठस्थ करो',
 			'memorize.memorize' => 'कंठस्थ करो',
 			'memorize.added' => 'कंठस्थ करने वाले पदों में जोड़ा गया',
@@ -7288,8 +7342,6 @@ extension on TranslationsHi {
 			'souls.contactSection' => 'फिर संपर्क करना है',
 			'souls.everyone' => 'सभी लोग',
 			'souls.contactToday' => 'आज संपर्क करो',
-			_ => null,
-		} ?? switch (path) {
 			'souls.contactLate' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दिन देर', other: '${n} दिन देर', ), 
 			'souls.contactOn' => ({required Object date}) => 'अगला संपर्क ${date} को',
 			'souls.empty' => 'यहाँ उन लोगों को लिखो जिन्हें तुम सुसमाचार सुनाते हो: उनके लिए प्रार्थना करो और कलीसिया तक साथ दो।',
@@ -7541,6 +7593,8 @@ extension on TranslationsHi {
 			'settings.contact' => 'हमसे संपर्क करो',
 			'settings.privacy' => 'गोपनीयता',
 			'settings.terms' => 'उपयोग की शर्तें',
+			'settings.storage' => 'स्टोरेज',
+			'settings.bibleAudio' => 'डाउनलोड की गई ऑडियो बाइबल',
 			'reading.title' => 'मेरा पठन',
 			'reading.moreSubtitle' => 'जो किताबें तुम पढ़ते हो, पन्ना दर पन्ना',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} किताब पढ़ी जा रही है', other: '${n} किताबें पढ़ी जा रही हैं', ), 
@@ -7780,6 +7834,8 @@ extension on TranslationsHi {
 			'tour.steps.homeDay.text' => 'सुनहरा छल्ला तुम्हारी दैनिक रिपोर्ट के साथ भरता है। बगल में: तुम्हारे लक्ष्य, तुम्हारे एकांत, तुम्हारी लगातार दिनों की गिनती और तुम्हारे सप्ताह के दिन।',
 			'tour.steps.homeReport.title' => 'आज की रिपोर्ट',
 			'tour.steps.homeReport.text' => 'इसे यहाँ शुरू करो, या जहाँ छोड़ा था वहीं से जारी रखो। यह बिना नेटवर्क के भी सहेजी जाती है।',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.homeShortcuts.title' => 'भजन और प्रार्थना',
 			'tour.steps.homeShortcuts.text' => 'समुदाय की भजन-पुस्तकें और तुम्हारे 15 मिनट के एकांत बस एक स्पर्श दूर हैं।',
 			'tour.steps.homeBell.title' => 'घोषणाएँ',
@@ -7802,8 +7858,6 @@ extension on TranslationsHi {
 			'tour.steps.biblePassage.text' => 'कोई अंश चुनने के लिए यहाँ छुओ, या अध्याय बदलने के लिए सरकाओ। किसी वचन को हाइलाइट करने, सहेजने या साझा करने के लिए उसे छुओ।',
 			'tour.steps.bibleVersion.title' => 'संस्करण',
 			'tour.steps.bibleVersion.text' => 'अनुवाद बदलो, और बिना नेटवर्क के पढ़ने और खोजने के लिए उसे डाउनलोड करो।',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.bibleListen.title' => 'वचन सुनो',
 			'tour.steps.bibleListen.text' => 'फ़ोन की आवाज़ तुम्हें अध्याय पढ़कर सुनाती है, वचन दर वचन।',
 			'tour.steps.bibleMore.title' => 'और भी',

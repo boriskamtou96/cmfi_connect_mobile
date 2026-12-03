@@ -1925,7 +1925,29 @@
       "stopMusic": "停止音乐",
       "open": "打开播放器",
       "pill": "收听与章节",
-      "titleShort": "{place} · {version}"
+      "titleShort": "{place} · {version}",
+      "downloadBook": "下载本卷",
+      "downloadAsk": "下载{book}（{size}）？",
+      "downloadText": "无网络时也能收听。你可以在 设置 › 存储 中删除。",
+      "download": "下载",
+      "downloading": "正在下载本卷 · {percent}",
+      "cancelDownload": "取消下载",
+      "downloaded": "{book}已在你的手机上。",
+      "downloadStopped": "下载已中断。已完成的章节保留在手机上，你可以继续。",
+      "sizeMb": "{n} MB",
+      "storage": {
+        "title": "已下载的有声圣经",
+        "empty": "没有已下载的书卷",
+        "emptyText": "在收听界面（⋯）下载一卷书，无网络时也能收听。",
+        "total": "总计：{size}",
+        "row": "{book} · {size}",
+        "options": "{book}的选项",
+        "delete": "删除",
+        "deleteAsk": "删除{book}？",
+        "deleteText": "你可以再次下载。",
+        "resume": "继续",
+        "partial": "未完全下载"
+      }
     },
     "listeningAt": "{place} · 第 {verse} 节",
     "stopListening": "停止朗读",
@@ -2946,7 +2968,9 @@
     "help": "帮助",
     "contact": "联系我们",
     "privacy": "隐私",
-    "terms": "使用条款"
+    "terms": "使用条款",
+    "storage": "存储",
+    "bibleAudio": "已下载的有声圣经"
   },
   "reading": {
     "title": "我的阅读",

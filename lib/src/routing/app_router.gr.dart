@@ -123,6 +123,22 @@ class AuthorityFormRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [BibleAudioStorageScreen]
+class BibleAudioStorageRoute extends PageRouteInfo<void> {
+  const BibleAudioStorageRoute({List<PageRouteInfo>? children})
+    : super(BibleAudioStorageRoute.name, initialChildren: children);
+
+  static const String name = 'BibleAudioStorageRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const BibleAudioStorageScreen();
+    },
+  );
+}
+
+/// generated route for
 /// [BibleListenScreen]
 class BibleListenRoute extends PageRouteInfo<void> {
   const BibleListenRoute({List<PageRouteInfo>? children})

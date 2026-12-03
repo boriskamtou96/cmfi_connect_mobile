@@ -2020,6 +2020,8 @@ class _Translations$settings$zh extends Translations$settings$fr {
 	@override String get contact => '联系我们';
 	@override String get privacy => '隐私';
 	@override String get terms => '使用条款';
+	@override String get storage => '存储';
+	@override String get bibleAudio => '已下载的有声圣经';
 }
 
 // Path: reading
@@ -3651,6 +3653,16 @@ class _Translations$bible$listen$zh extends Translations$bible$listen$fr {
 	@override String get open => '打开播放器';
 	@override String get pill => '收听与章节';
 	@override String titleShort({required Object place, required Object version}) => '${place} · ${version}';
+	@override String get downloadBook => '下载本卷';
+	@override String downloadAsk({required Object book, required Object size}) => '下载${book}（${size}）？';
+	@override String get downloadText => '无网络时也能收听。你可以在 设置 › 存储 中删除。';
+	@override String get download => '下载';
+	@override String downloading({required Object percent}) => '正在下载本卷 · ${percent}';
+	@override String get cancelDownload => '取消下载';
+	@override String downloaded({required Object book}) => '${book}已在你的手机上。';
+	@override String get downloadStopped => '下载已中断。已完成的章节保留在手机上，你可以继续。';
+	@override String sizeMb({required Object n}) => '${n} MB';
+	@override late final _Translations$bible$listen$storage$zh storage = _Translations$bible$listen$storage$zh._(_root);
 }
 
 // Path: bible.v2
@@ -4378,6 +4390,26 @@ class _Translations$bible$listen$families$zh extends Translations$bible$listen$f
 	@override String get gospels => '福音书';
 	@override String get apostolic => '使徒行传与书信';
 	@override String get revelation => '启示录';
+}
+
+// Path: bible.listen.storage
+class _Translations$bible$listen$storage$zh extends Translations$bible$listen$storage$fr {
+	_Translations$bible$listen$storage$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '已下载的有声圣经';
+	@override String get empty => '没有已下载的书卷';
+	@override String get emptyText => '在收听界面（⋯）下载一卷书，无网络时也能收听。';
+	@override String total({required Object size}) => '总计：${size}';
+	@override String row({required Object book, required Object size}) => '${book} · ${size}';
+	@override String options({required Object book}) => '${book}的选项';
+	@override String get delete => '删除';
+	@override String deleteAsk({required Object book}) => '删除${book}？';
+	@override String get deleteText => '你可以再次下载。';
+	@override String get resume => '继续';
+	@override String get partial => '未完全下载';
 }
 
 // Path: bible.v2.editor
@@ -6673,6 +6705,26 @@ extension on TranslationsZh {
 			'bible.listen.open' => '打开播放器',
 			'bible.listen.pill' => '收听与章节',
 			'bible.listen.titleShort' => ({required Object place, required Object version}) => '${place} · ${version}',
+			'bible.listen.downloadBook' => '下载本卷',
+			'bible.listen.downloadAsk' => ({required Object book, required Object size}) => '下载${book}（${size}）？',
+			'bible.listen.downloadText' => '无网络时也能收听。你可以在 设置 › 存储 中删除。',
+			'bible.listen.download' => '下载',
+			'bible.listen.downloading' => ({required Object percent}) => '正在下载本卷 · ${percent}',
+			'bible.listen.cancelDownload' => '取消下载',
+			'bible.listen.downloaded' => ({required Object book}) => '${book}已在你的手机上。',
+			'bible.listen.downloadStopped' => '下载已中断。已完成的章节保留在手机上，你可以继续。',
+			'bible.listen.sizeMb' => ({required Object n}) => '${n} MB',
+			'bible.listen.storage.title' => '已下载的有声圣经',
+			'bible.listen.storage.empty' => '没有已下载的书卷',
+			'bible.listen.storage.emptyText' => '在收听界面（⋯）下载一卷书，无网络时也能收听。',
+			'bible.listen.storage.total' => ({required Object size}) => '总计：${size}',
+			'bible.listen.storage.row' => ({required Object book, required Object size}) => '${book} · ${size}',
+			'bible.listen.storage.options' => ({required Object book}) => '${book}的选项',
+			'bible.listen.storage.delete' => '删除',
+			'bible.listen.storage.deleteAsk' => ({required Object book}) => '删除${book}？',
+			'bible.listen.storage.deleteText' => '你可以再次下载。',
+			'bible.listen.storage.resume' => '继续',
+			'bible.listen.storage.partial' => '未完全下载',
 			'bible.listeningAt' => ({required Object place, required Object verse}) => '${place} · 第 ${verse} 节',
 			'bible.stopListening' => '停止朗读',
 			'bible.note' => '注释',
@@ -7139,6 +7191,8 @@ extension on TranslationsZh {
 			'memorize.reminderChannel' => '背经',
 			'memorize.homeTitle' => '待复习经文',
 			'memorize.homeText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '${n} 节经文等你', other: '${n} 节经文等你', ), 
+			_ => null,
+		} ?? switch (path) {
 			'memorize.menu' => '背诵经文',
 			'memorize.memorize' => '背诵',
 			'memorize.added' => '已加入背经列表',
@@ -7159,8 +7213,6 @@ extension on TranslationsZh {
 			'souls.contactSection' => '待再次联系',
 			'souls.everyone' => '所有人',
 			'souls.contactToday' => '今天联系',
-			_ => null,
-		} ?? switch (path) {
 			'souls.contactLate' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '逾期 ${n} 天', other: '逾期 ${n} 天', ), 
 			'souls.contactOn' => ({required Object date}) => '下次联系：${date}',
 			'souls.empty' => '在这里记下你传福音的对象：为他们祷告，陪伴他们走进教会。',
@@ -7412,6 +7464,8 @@ extension on TranslationsZh {
 			'settings.contact' => '联系我们',
 			'settings.privacy' => '隐私',
 			'settings.terms' => '使用条款',
+			'settings.storage' => '存储',
+			'settings.bibleAudio' => '已下载的有声圣经',
 			'reading.title' => '我的阅读',
 			'reading.moreSubtitle' => '你在读的书，一页又一页',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 本书在读', ), 
@@ -7651,6 +7705,8 @@ extension on TranslationsZh {
 			'tour.steps.homeDay.text' => '金色圆环随着你的每日汇报逐渐填满。旁边是你的目标、退修祷告、连续天数和本周的每一天。',
 			'tour.steps.homeReport.title' => '今天的汇报',
 			'tour.steps.homeReport.text' => '在这里开始，或从上次停下的地方继续。没有网络也能保存。',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.homeShortcuts.title' => '诗歌与祷告',
 			'tour.steps.homeShortcuts.text' => '团契的诗歌本和你的 15 分钟退修祷告，轻点一下就到。',
 			'tour.steps.homeBell.title' => '公告',
@@ -7673,8 +7729,6 @@ extension on TranslationsZh {
 			'tour.steps.biblePassage.text' => '点这里选择经文，或左右滑动切换章。点一节经文可以标亮、收藏或分享。',
 			'tour.steps.bibleVersion.title' => '译本',
 			'tour.steps.bibleVersion.text' => '切换译本，并下载它以便离线阅读和搜索。',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.bibleListen.title' => '聆听圣言',
 			'tour.steps.bibleListen.text' => '手机的语音为你逐节朗读本章。',
 			'tour.steps.bibleMore.title' => '更多功能',

@@ -1979,7 +1979,29 @@
       "stopMusic": "Musik beenden",
       "open": "Player öffnen",
       "pill": "Hören und Kapitel",
-      "titleShort": "{place} · {version}"
+      "titleShort": "{place} · {version}",
+      "downloadBook": "Buch herunterladen",
+      "downloadAsk": "{book} herunterladen ({size})?",
+      "downloadText": "Um es ohne Netz zu hören. Du kannst es unter Einstellungen › Speicher löschen.",
+      "download": "Herunterladen",
+      "downloading": "Buch wird heruntergeladen · {percent}",
+      "cancelDownload": "Download abbrechen",
+      "downloaded": "{book} ist auf deinem Handy.",
+      "downloadStopped": "Download unterbrochen. Die fertigen Kapitel bleiben auf deinem Handy; du kannst fortsetzen.",
+      "sizeMb": "{n} MB",
+      "storage": {
+        "title": "Heruntergeladene Hörbibel",
+        "empty": "Kein Buch heruntergeladen",
+        "emptyText": "Lade ein Buch beim Hören (⋯) herunter, um es ohne Netz zu hören.",
+        "total": "Gesamt: {size}",
+        "row": "{book} · {size}",
+        "options": "Optionen für {book}",
+        "delete": "Löschen",
+        "deleteAsk": "{book} löschen?",
+        "deleteText": "Du kannst es erneut herunterladen.",
+        "resume": "Fortsetzen",
+        "partial": "Nicht vollständig heruntergeladen"
+      }
     },
     "listeningAt": "{place} · Vers {verse}",
     "stopListening": "Vorlesen beenden",
@@ -3057,7 +3079,9 @@
     "help": "Hilfe",
     "contact": "Kontakt",
     "privacy": "Datenschutz",
-    "terms": "Nutzungsbedingungen"
+    "terms": "Nutzungsbedingungen",
+    "storage": "Speicher",
+    "bibleAudio": "Heruntergeladene Hörbibel"
   },
   "reading": {
     "title": "Meine Lektüre",

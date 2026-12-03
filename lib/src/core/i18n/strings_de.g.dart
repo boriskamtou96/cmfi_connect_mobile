@@ -3732,6 +3732,12 @@ class _Translations$bible$listen$de extends Translations$bible$listen$fr {
 	@override String get voiceInfo => 'Die Stimme von Trésorsonore liest die Louis Segond 1910.';
 	@override String get music => 'Hintergrundmusik';
 	@override String get noMusic => 'Ohne Musik';
+	@override String get musicLow => 'Leise';
+	@override String get musicMedium => 'Mittel';
+	@override String get musicHigh => 'Laut';
+	@override String get previousMusic => 'Vorherige Musik';
+	@override String get nextMusic => 'Nächste Musik';
+	@override String get musicLevel => 'Lautstärke der Musik';
 	@override String speedShort({required Object speed}) => '×${speed}';
 	@override String speed({required Object speed}) => 'Geschwindigkeit ×${speed}';
 	@override String get repeat => 'Kapitel wiederholen';
@@ -6773,6 +6779,12 @@ extension on TranslationsDe {
 		} ?? switch (path) {
 			'bible.listen.music' => 'Hintergrundmusik',
 			'bible.listen.noMusic' => 'Ohne Musik',
+			'bible.listen.musicLow' => 'Leise',
+			'bible.listen.musicMedium' => 'Mittel',
+			'bible.listen.musicHigh' => 'Laut',
+			'bible.listen.previousMusic' => 'Vorherige Musik',
+			'bible.listen.nextMusic' => 'Nächste Musik',
+			'bible.listen.musicLevel' => 'Lautstärke der Musik',
 			'bible.listen.speedShort' => ({required Object speed}) => '×${speed}',
 			'bible.listen.speed' => ({required Object speed}) => 'Geschwindigkeit ×${speed}',
 			'bible.listen.repeat' => 'Kapitel wiederholen',
@@ -7277,14 +7289,14 @@ extension on TranslationsDe {
 			'souls.contactSection' => 'Erneut kontaktieren',
 			'souls.everyone' => 'Alle Personen',
 			'souls.contactToday' => 'Heute kontaktieren',
+			_ => null,
+		} ?? switch (path) {
 			'souls.contactLate' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Tag überfällig', other: '${n} Tage überfällig', ), 
 			'souls.contactOn' => ({required Object date}) => 'Nächster Kontakt am ${date}',
 			'souls.empty' => 'Notiere hier die Menschen, denen du das Evangelium bringst: Bete für sie und begleite sie bis in die Gemeinde.',
 			'souls.none' => 'Niemand passt.',
 			'souls.add' => 'Hinzufügen',
 			'souls.addTitle' => 'Neue Person',
-			_ => null,
-		} ?? switch (path) {
 			'souls.editTitle' => 'Bearbeiten',
 			'souls.name' => 'Name',
 			'souls.nameRequired' => 'Schreibe den Namen.',
@@ -7791,14 +7803,14 @@ extension on TranslationsDe {
 			'tour.steps.biblePassage.text' => 'Tippe hier, um eine Stelle zu wählen, oder wische, um das Kapitel zu wechseln. Tippe auf einen Vers, um ihn zu markieren, zu speichern oder zu teilen.',
 			'tour.steps.bibleVersion.title' => 'Die Übersetzung',
 			'tour.steps.bibleVersion.text' => 'Wechsle die Übersetzung und lade sie herunter, um ohne Netz zu lesen und zu suchen.',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.bibleListen.title' => 'Das Wort hören',
 			'tour.steps.bibleListen.text' => 'Die Stimme deines Telefons liest dir das Kapitel vor, Vers für Vers.',
 			'tour.steps.bibleMore.title' => 'Noch mehr',
 			'tour.steps.bibleMore.text' => 'Dein Leseplan, das Auswendiglernen, Meine Verse, die Konkordanz und das Lesezeichen sind hier.',
 			'tour.steps.youCard.title' => 'Dein Profil',
 			'tour.steps.youCard.text' => 'Dein Foto, dein Name und dein Benutzername: Über ihn finden dich deine Brüder und Schwestern.',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.youNumbers.title' => 'Dein Weg',
 			'tour.steps.youNumbers.text' => 'Deine Serie, deine Etappen und deine Zeit mit Gott in diesem Monat. Sie gehören dir: Du entscheidest, was du teilst.',
 			'tour.steps.youDiscover.title' => 'Entdecken',

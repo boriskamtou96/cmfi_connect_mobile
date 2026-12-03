@@ -3733,6 +3733,12 @@ class _Translations$bible$listen$en extends Translations$bible$listen$fr {
 	@override String get voiceInfo => 'The Trésorsonore voice reads the Louis Segond 1910.';
 	@override String get music => 'Background music';
 	@override String get noMusic => 'No music';
+	@override String get musicLow => 'Low';
+	@override String get musicMedium => 'Medium';
+	@override String get musicHigh => 'High';
+	@override String get previousMusic => 'Previous music';
+	@override String get nextMusic => 'Next music';
+	@override String get musicLevel => 'Music volume';
 	@override String speedShort({required Object speed}) => '×${speed}';
 	@override String speed({required Object speed}) => 'Speed ×${speed}';
 	@override String get repeat => 'Repeat the chapter';
@@ -6774,6 +6780,12 @@ extension on TranslationsEn {
 		} ?? switch (path) {
 			'bible.listen.music' => 'Background music',
 			'bible.listen.noMusic' => 'No music',
+			'bible.listen.musicLow' => 'Low',
+			'bible.listen.musicMedium' => 'Medium',
+			'bible.listen.musicHigh' => 'High',
+			'bible.listen.previousMusic' => 'Previous music',
+			'bible.listen.nextMusic' => 'Next music',
+			'bible.listen.musicLevel' => 'Music volume',
 			'bible.listen.speedShort' => ({required Object speed}) => '×${speed}',
 			'bible.listen.speed' => ({required Object speed}) => 'Speed ×${speed}',
 			'bible.listen.repeat' => 'Repeat the chapter',
@@ -7278,14 +7290,14 @@ extension on TranslationsEn {
 			'souls.contactSection' => 'To contact again',
 			'souls.everyone' => 'Everyone',
 			'souls.contactToday' => 'Contact today',
+			_ => null,
+		} ?? switch (path) {
 			'souls.contactLate' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} day late', other: '${n} days late', ), 
 			'souls.contactOn' => ({required Object date}) => 'Next contact on ${date}',
 			'souls.empty' => 'Note here the people you share the Gospel with: pray for them and follow them to church.',
 			'souls.none' => 'Nobody matches.',
 			'souls.add' => 'Add',
 			'souls.addTitle' => 'New person',
-			_ => null,
-		} ?? switch (path) {
 			'souls.editTitle' => 'Edit',
 			'souls.name' => 'Name',
 			'souls.nameRequired' => 'Write their name.',
@@ -7792,14 +7804,14 @@ extension on TranslationsEn {
 			'tour.steps.biblePassage.text' => 'Tap here to choose a passage, or swipe to change chapter. Tap a verse to highlight, save or share it.',
 			'tour.steps.bibleVersion.title' => 'The version',
 			'tour.steps.bibleVersion.text' => 'Switch translations, and download one to read and search without a connection.',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.bibleListen.title' => 'Listen to the Word',
 			'tour.steps.bibleListen.text' => 'Your phone\'s voice reads you the chapter, verse by verse.',
 			'tour.steps.bibleMore.title' => 'Even more',
 			'tour.steps.bibleMore.text' => 'Your reading plan, memorization, My verses, the concordance and the bookmark are here.',
 			'tour.steps.youCard.title' => 'Your card',
 			'tour.steps.youCard.text' => 'Your photo, your name and your username: your brothers and sisters find you by your username.',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.youNumbers.title' => 'Your walk',
 			'tour.steps.youNumbers.text' => 'Your streak, your steps and your time with God this month. They\'re yours: you choose what you share.',
 			'tour.steps.youDiscover.title' => 'Discover',

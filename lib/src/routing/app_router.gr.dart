@@ -124,51 +124,18 @@ class AuthorityFormRoute extends PageRouteInfo<void> {
 
 /// generated route for
 /// [BibleListenScreen]
-class BibleListenRoute extends PageRouteInfo<BibleListenRouteArgs> {
-  BibleListenRoute({
-    VoidCallback? onMusic,
-    Key? key,
-    List<PageRouteInfo>? children,
-  }) : super(
-         BibleListenRoute.name,
-         args: BibleListenRouteArgs(onMusic: onMusic, key: key),
-         initialChildren: children,
-       );
+class BibleListenRoute extends PageRouteInfo<void> {
+  const BibleListenRoute({List<PageRouteInfo>? children})
+    : super(BibleListenRoute.name, initialChildren: children);
 
   static const String name = 'BibleListenRoute';
 
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<BibleListenRouteArgs>(
-        orElse: () => const BibleListenRouteArgs(),
-      );
-      return BibleListenScreen(onMusic: args.onMusic, key: args.key);
+      return const BibleListenScreen();
     },
   );
-}
-
-class BibleListenRouteArgs {
-  const BibleListenRouteArgs({this.onMusic, this.key});
-
-  final VoidCallback? onMusic;
-
-  final Key? key;
-
-  @override
-  String toString() {
-    return 'BibleListenRouteArgs{onMusic: $onMusic, key: $key}';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    if (other is! BibleListenRouteArgs) return false;
-    return onMusic == other.onMusic && key == other.key;
-  }
-
-  @override
-  int get hashCode => onMusic.hashCode ^ key.hashCode;
 }
 
 /// generated route for

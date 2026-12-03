@@ -28,6 +28,7 @@ import '../application/bible_position.dart';
 import '../application/tresorsonore.dart';
 import '../domain/bible.dart';
 import '../domain/bible_audio.dart';
+import 'listening/ambient_sheet.dart';
 import 'listening/chapter_cover.dart';
 import 'listening/credit_badge.dart';
 import 'listening/listen_sheets.dart';
@@ -53,10 +54,7 @@ const _closeFling = 700.0;
 /// closes it; the listening goes on.
 @RoutePage()
 class BibleListenScreen extends HookConsumerWidget {
-  const BibleListenScreen({this.onMusic, super.key});
-
-  /// What the music chip opens (the « Musique de fond » sheet).
-  final VoidCallback? onMusic;
+  const BibleListenScreen({super.key});
 
   /// The top of the gradient: the cover’s colour, part of the way to
   /// the night (30 %), so that the small words of the header read (AA).
@@ -280,11 +278,7 @@ class BibleListenScreen extends HookConsumerWidget {
                               .play(chapter, queue: audio.queue),
                         )
                       else
-                        _Controls(
-                          audio: audio,
-                          snapshot: snapshot,
-                          onMusic: onMusic,
-                        ),
+                        _Controls(audio: audio, snapshot: snapshot),
                       const SizedBox(height: AppSpacing.sm),
                       const CreditBadge(color: Colors.white),
                       const SizedBox(height: AppSpacing.lg),
@@ -488,15 +482,10 @@ class _Title extends ConsumerWidget {
 
 /// The bar, the chips, the commands, and the speed, repeat and sleep row.
 class _Controls extends ConsumerWidget {
-  const _Controls({
-    required this.audio,
-    required this.snapshot,
-    required this.onMusic,
-  });
+  const _Controls({required this.audio, required this.snapshot});
 
   final BibleAudioState audio;
   final PlayerSnapshot snapshot;
-  final VoidCallback? onMusic;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -552,7 +541,7 @@ class _Controls extends ConsumerWidget {
                 icon: AppIcons.ambience,
                 label: ambient?.ambience.nameIn(language) ?? t.noMusic,
                 color: white,
-                onTap: onMusic ?? () {},
+                onTap: () => unawaited(showAmbientSheet(context)),
               ),
           ],
         ),

@@ -3625,6 +3625,12 @@ class _Translations$bible$listen$zh extends Translations$bible$listen$fr {
 	@override String get voiceInfo => 'Trésorsonore 的声音朗读路易·瑟贡 1910 译本。';
 	@override String get music => '背景音乐';
 	@override String get noMusic => '无音乐';
+	@override String get musicLow => '低';
+	@override String get musicMedium => '中';
+	@override String get musicHigh => '高';
+	@override String get previousMusic => '上一首音乐';
+	@override String get nextMusic => '下一首音乐';
+	@override String get musicLevel => '音乐音量';
 	@override String speedShort({required Object speed}) => '×${speed}';
 	@override String speed({required Object speed}) => '速度 ×${speed}';
 	@override String get repeat => '重复本章';
@@ -6643,6 +6649,12 @@ extension on TranslationsZh {
 		} ?? switch (path) {
 			'bible.listen.music' => '背景音乐',
 			'bible.listen.noMusic' => '无音乐',
+			'bible.listen.musicLow' => '低',
+			'bible.listen.musicMedium' => '中',
+			'bible.listen.musicHigh' => '高',
+			'bible.listen.previousMusic' => '上一首音乐',
+			'bible.listen.nextMusic' => '下一首音乐',
+			'bible.listen.musicLevel' => '音乐音量',
 			'bible.listen.speedShort' => ({required Object speed}) => '×${speed}',
 			'bible.listen.speed' => ({required Object speed}) => '速度 ×${speed}',
 			'bible.listen.repeat' => '重复本章',
@@ -7147,14 +7159,14 @@ extension on TranslationsZh {
 			'souls.contactSection' => '待再次联系',
 			'souls.everyone' => '所有人',
 			'souls.contactToday' => '今天联系',
+			_ => null,
+		} ?? switch (path) {
 			'souls.contactLate' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '逾期 ${n} 天', other: '逾期 ${n} 天', ), 
 			'souls.contactOn' => ({required Object date}) => '下次联系：${date}',
 			'souls.empty' => '在这里记下你传福音的对象：为他们祷告，陪伴他们走进教会。',
 			'souls.none' => '没有符合的人。',
 			'souls.add' => '添加',
 			'souls.addTitle' => '新增人员',
-			_ => null,
-		} ?? switch (path) {
 			'souls.editTitle' => '编辑',
 			'souls.name' => '姓名',
 			'souls.nameRequired' => '请填写姓名。',
@@ -7661,14 +7673,14 @@ extension on TranslationsZh {
 			'tour.steps.biblePassage.text' => '点这里选择经文，或左右滑动切换章。点一节经文可以标亮、收藏或分享。',
 			'tour.steps.bibleVersion.title' => '译本',
 			'tour.steps.bibleVersion.text' => '切换译本，并下载它以便离线阅读和搜索。',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.bibleListen.title' => '聆听圣言',
 			'tour.steps.bibleListen.text' => '手机的语音为你逐节朗读本章。',
 			'tour.steps.bibleMore.title' => '更多功能',
 			'tour.steps.bibleMore.text' => '你的读经计划、背诵、我的经文、经文汇编和书签都在这里。',
 			'tour.steps.youCard.title' => '你的名片',
 			'tour.steps.youCard.text' => '你的照片、姓名和用户名：弟兄姊妹通过用户名找到你。',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.youNumbers.title' => '你的属灵道路',
 			'tour.steps.youNumbers.text' => '你的连续天数、阶段和本月与神同在的时间。它们属于你：由你决定分享什么。',
 			'tour.steps.youDiscover.title' => '发现',

@@ -4130,6 +4130,12 @@ class _Translations$bible$listen$ar extends Translations$bible$listen$fr {
 	@override String get voiceInfo => 'صوت Trésorsonore يقرأ ترجمة لوي سيغون 1910.';
 	@override String get music => 'موسيقى خلفية';
 	@override String get noMusic => 'بدون موسيقى';
+	@override String get musicLow => 'منخفض';
+	@override String get musicMedium => 'متوسط';
+	@override String get musicHigh => 'عالٍ';
+	@override String get previousMusic => 'الموسيقى السابقة';
+	@override String get nextMusic => 'الموسيقى التالية';
+	@override String get musicLevel => 'مستوى صوت الموسيقى';
 	@override String speedShort({required Object speed}) => '×${speed}';
 	@override String speed({required Object speed}) => 'السرعة ×${speed}';
 	@override String get repeat => 'كرّر الأصحاح';
@@ -7258,6 +7264,12 @@ extension on TranslationsAr {
 		} ?? switch (path) {
 			'bible.listen.music' => 'موسيقى خلفية',
 			'bible.listen.noMusic' => 'بدون موسيقى',
+			'bible.listen.musicLow' => 'منخفض',
+			'bible.listen.musicMedium' => 'متوسط',
+			'bible.listen.musicHigh' => 'عالٍ',
+			'bible.listen.previousMusic' => 'الموسيقى السابقة',
+			'bible.listen.nextMusic' => 'الموسيقى التالية',
+			'bible.listen.musicLevel' => 'مستوى صوت الموسيقى',
 			'bible.listen.speedShort' => ({required Object speed}) => '×${speed}',
 			'bible.listen.speed' => ({required Object speed}) => 'السرعة ×${speed}',
 			'bible.listen.repeat' => 'كرّر الأصحاح',
@@ -7762,14 +7774,14 @@ extension on TranslationsAr {
 			'souls.contactSection' => 'للتواصل مجددًا',
 			'souls.everyone' => 'جميع الأشخاص',
 			'souls.contactToday' => 'تواصل اليوم',
+			_ => null,
+		} ?? switch (path) {
 			'souls.contactLate' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'متأخر يومًا', other: 'متأخر ${n} أيام', ), 
 			'souls.contactOn' => ({required Object date}) => 'التواصل القادم في ${date}',
 			'souls.empty' => 'سجّل هنا الأشخاص الذين تبشّرهم: صلِّ لأجلهم ورافقهم حتى الكنيسة.',
 			'souls.none' => 'لا يوجد أحد مطابق.',
 			'souls.add' => 'أضف',
 			'souls.addTitle' => 'شخص جديد',
-			_ => null,
-		} ?? switch (path) {
 			'souls.editTitle' => 'تعديل',
 			'souls.name' => 'الاسم',
 			'souls.nameRequired' => 'اكتب الاسم.',
@@ -8276,14 +8288,14 @@ extension on TranslationsAr {
 			'tour.steps.biblePassage.text' => 'المس هنا لتختار مقطعًا، أو اسحب لتغيّر الأصحاح. المس آية لتظللها أو تحفظها أو تشاركها.',
 			'tour.steps.bibleVersion.title' => 'الترجمة',
 			'tour.steps.bibleVersion.text' => 'غيّر الترجمة، ونزّلها لتقرأ وتبحث بدون اتصال.',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.bibleListen.title' => 'استمع إلى الكلمة',
 			'tour.steps.bibleListen.text' => 'يقرأ لك صوت الهاتف الأصحاح آيةً بعد آية.',
 			'tour.steps.bibleMore.title' => 'المزيد',
 			'tour.steps.bibleMore.text' => 'خطة قراءتك والحفظ وآياتي والفهرس والعلامة كلها هنا.',
 			'tour.steps.youCard.title' => 'بطاقتك',
 			'tour.steps.youCard.text' => 'صورتك واسمك واسم المستخدم: باسم المستخدم يجدك إخوتك وأخواتك.',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.youNumbers.title' => 'مسيرتك',
 			'tour.steps.youNumbers.text' => 'سلسلتك ومراحلك ووقتك مع الله هذا الشهر. إنها لك: أنت تختار ما تشاركه.',
 			'tour.steps.youDiscover.title' => 'اكتشف',

@@ -51,6 +51,7 @@ import '../application/reader_v2.dart';
 import '../domain/bible.dart';
 import '../domain/bible_version.dart';
 import 'concordance_screen.dart';
+import 'listening/ambient_sheet.dart';
 import 'listening/floating_reader_pill.dart';
 import 'listening/now_playing_bar.dart';
 import 'widgets/around_verse.dart';
@@ -161,7 +162,9 @@ class _Reader extends HookConsumerWidget {
     final ambiences = tresor
         ? ref.watch(ambiencesProvider).value ?? const []
         : const [];
-    final onMusic = ambiences.isEmpty ? null : _musicSheet(context);
+    final onMusic = ambiences.isEmpty
+        ? null
+        : () => unawaited(showAmbientSheet(context));
     final phoneVoice =
         tresor &&
         ref.watch(bibleListeningProvider.select((heard) => heard != null));
@@ -292,7 +295,7 @@ class _Reader extends HookConsumerWidget {
     }
 
     void openListening() =>
-        unawaited(context.router.root.push(BibleListenRoute(onMusic: onMusic)));
+        unawaited(context.router.root.push(const BibleListenRoute()));
 
     // the pill's ▶ and the casque: the chapter heard, its screen open; a
     // chapter already loaded (the plan's queue, a position) is only shown
@@ -850,10 +853,6 @@ class _Reader extends HookConsumerWidget {
 
 /// How far the text goes down before the title folds (« Genèse 15 · LSG »).
 const _foldAfter = 56.0;
-
-/// What ♫ opens: the « Musique de fond » sheet (lot 2, task 9); nothing yet,
-/// and without it ♫ is not shown.
-VoidCallback? _musicSheet(BuildContext context) => null;
 
 enum _MenuAction {
   bookmark,

@@ -3731,6 +3731,12 @@ class _Translations$bible$listen$hi extends Translations$bible$listen$fr {
 	@override String get voiceInfo => 'Trésorsonore की आवाज़ लुई सेगोंड 1910 पढ़ती है।';
 	@override String get music => 'पृष्ठभूमि संगीत';
 	@override String get noMusic => 'बिना संगीत';
+	@override String get musicLow => 'धीमा';
+	@override String get musicMedium => 'मध्यम';
+	@override String get musicHigh => 'तेज़';
+	@override String get previousMusic => 'पिछला संगीत';
+	@override String get nextMusic => 'अगला संगीत';
+	@override String get musicLevel => 'संगीत की आवाज़';
 	@override String speedShort({required Object speed}) => '×${speed}';
 	@override String speed({required Object speed}) => 'गति ×${speed}';
 	@override String get repeat => 'अध्याय दोहराओ';
@@ -6772,6 +6778,12 @@ extension on TranslationsHi {
 		} ?? switch (path) {
 			'bible.listen.music' => 'पृष्ठभूमि संगीत',
 			'bible.listen.noMusic' => 'बिना संगीत',
+			'bible.listen.musicLow' => 'धीमा',
+			'bible.listen.musicMedium' => 'मध्यम',
+			'bible.listen.musicHigh' => 'तेज़',
+			'bible.listen.previousMusic' => 'पिछला संगीत',
+			'bible.listen.nextMusic' => 'अगला संगीत',
+			'bible.listen.musicLevel' => 'संगीत की आवाज़',
 			'bible.listen.speedShort' => ({required Object speed}) => '×${speed}',
 			'bible.listen.speed' => ({required Object speed}) => 'गति ×${speed}',
 			'bible.listen.repeat' => 'अध्याय दोहराओ',
@@ -7276,14 +7288,14 @@ extension on TranslationsHi {
 			'souls.contactSection' => 'फिर संपर्क करना है',
 			'souls.everyone' => 'सभी लोग',
 			'souls.contactToday' => 'आज संपर्क करो',
+			_ => null,
+		} ?? switch (path) {
 			'souls.contactLate' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दिन देर', other: '${n} दिन देर', ), 
 			'souls.contactOn' => ({required Object date}) => 'अगला संपर्क ${date} को',
 			'souls.empty' => 'यहाँ उन लोगों को लिखो जिन्हें तुम सुसमाचार सुनाते हो: उनके लिए प्रार्थना करो और कलीसिया तक साथ दो।',
 			'souls.none' => 'कोई मेल नहीं।',
 			'souls.add' => 'जोड़ो',
 			'souls.addTitle' => 'नया व्यक्ति',
-			_ => null,
-		} ?? switch (path) {
 			'souls.editTitle' => 'बदलो',
 			'souls.name' => 'नाम',
 			'souls.nameRequired' => 'नाम लिखो।',
@@ -7790,14 +7802,14 @@ extension on TranslationsHi {
 			'tour.steps.biblePassage.text' => 'कोई अंश चुनने के लिए यहाँ छुओ, या अध्याय बदलने के लिए सरकाओ। किसी वचन को हाइलाइट करने, सहेजने या साझा करने के लिए उसे छुओ।',
 			'tour.steps.bibleVersion.title' => 'संस्करण',
 			'tour.steps.bibleVersion.text' => 'अनुवाद बदलो, और बिना नेटवर्क के पढ़ने और खोजने के लिए उसे डाउनलोड करो।',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.bibleListen.title' => 'वचन सुनो',
 			'tour.steps.bibleListen.text' => 'फ़ोन की आवाज़ तुम्हें अध्याय पढ़कर सुनाती है, वचन दर वचन।',
 			'tour.steps.bibleMore.title' => 'और भी',
 			'tour.steps.bibleMore.text' => 'तुम्हारी पढ़ने की योजना, कंठस्थ करना, मेरे वचन, शब्दानुक्रमणिका और बुकमार्क यहाँ हैं।',
 			'tour.steps.youCard.title' => 'तुम्हारा कार्ड',
 			'tour.steps.youCard.text' => 'तुम्हारी फ़ोटो, नाम और यूज़रनेम: यूज़रनेम से ही तुम्हारे भाई-बहन तुम्हें ढूँढते हैं।',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.youNumbers.title' => 'तुम्हारी आत्मिक यात्रा',
 			'tour.steps.youNumbers.text' => 'इस महीने तुम्हारे लगातार दिन, तुम्हारे पड़ाव और परमेश्वर के साथ तुम्हारा समय। ये तुम्हारे हैं: क्या साझा करना है, तुम चुनते हो।',
 			'tour.steps.youDiscover.title' => 'खोजो',

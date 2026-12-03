@@ -7852,6 +7852,24 @@ class Translations$bible$listen$fr {
 	/// fr: 'Sans musique'
 	String get noMusic => 'Sans musique';
 
+	/// fr: 'Faible'
+	String get musicLow => 'Faible';
+
+	/// fr: 'Moyen'
+	String get musicMedium => 'Moyen';
+
+	/// fr: 'Fort'
+	String get musicHigh => 'Fort';
+
+	/// fr: 'Musique précédente'
+	String get previousMusic => 'Musique précédente';
+
+	/// fr: 'Musique suivante'
+	String get nextMusic => 'Musique suivante';
+
+	/// fr: 'Volume de la musique'
+	String get musicLevel => 'Volume de la musique';
+
 	/// fr: '×{speed}'
 	String speedShort({required Object speed}) => '×${speed}';
 
@@ -11776,6 +11794,12 @@ extension on Translations {
 		} ?? switch (path) {
 			'bible.listen.music' => 'Musique de fond',
 			'bible.listen.noMusic' => 'Sans musique',
+			'bible.listen.musicLow' => 'Faible',
+			'bible.listen.musicMedium' => 'Moyen',
+			'bible.listen.musicHigh' => 'Fort',
+			'bible.listen.previousMusic' => 'Musique précédente',
+			'bible.listen.nextMusic' => 'Musique suivante',
+			'bible.listen.musicLevel' => 'Volume de la musique',
 			'bible.listen.speedShort' => ({required Object speed}) => '×${speed}',
 			'bible.listen.speed' => ({required Object speed}) => 'Vitesse ×${speed}',
 			'bible.listen.repeat' => 'Répéter le chapitre',
@@ -12280,14 +12304,14 @@ extension on Translations {
 			'souls.contactSection' => 'À recontacter',
 			'souls.everyone' => 'Toutes les personnes',
 			'souls.contactToday' => 'À recontacter aujourd\'hui',
+			_ => null,
+		} ?? switch (path) {
 			'souls.contactLate' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'En retard de ${n} jour', other: 'En retard de ${n} jours', ), 
 			'souls.contactOn' => ({required Object date}) => 'Prochain contact le ${date}',
 			'souls.empty' => 'Note ici les personnes que tu évangélises : prie pour elles et suis-les jusqu\'à l\'église.',
 			'souls.none' => 'Personne ne correspond.',
 			'souls.add' => 'Ajouter',
 			'souls.addTitle' => 'Nouvelle personne',
-			_ => null,
-		} ?? switch (path) {
 			'souls.editTitle' => 'Modifier',
 			'souls.name' => 'Nom',
 			'souls.nameRequired' => 'Écris son nom.',
@@ -12794,14 +12818,14 @@ extension on Translations {
 			'tour.steps.biblePassage.text' => 'Touche ici pour choisir un passage, ou glisse pour changer de chapitre. Touche un verset pour le surligner, le garder ou le partager.',
 			'tour.steps.bibleVersion.title' => 'La version',
 			'tour.steps.bibleVersion.text' => 'Change de traduction, et télécharge-la pour lire et chercher sans réseau.',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.bibleListen.title' => 'Écouter la Parole',
 			'tour.steps.bibleListen.text' => 'La voix du téléphone te lit le chapitre, verset après verset.',
 			'tour.steps.bibleMore.title' => 'Encore plus',
 			'tour.steps.bibleMore.text' => 'Ton plan de lecture, la mémorisation, Mes versets, la concordance et le marque-page sont ici.',
 			'tour.steps.youCard.title' => 'Ta fiche',
 			'tour.steps.youCard.text' => 'Ta photo, ton nom et ton pseudo : c\'est par ton pseudo que tes frères et sœurs te trouvent.',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.youNumbers.title' => 'Ton cheminement',
 			'tour.steps.youNumbers.text' => 'Ta série, tes étapes et ton temps avec Dieu ce mois-ci. Ils sont à toi : tu choisis ce que tu partages.',
 			'tour.steps.youDiscover.title' => 'Découvrir',

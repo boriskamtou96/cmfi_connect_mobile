@@ -76,7 +76,7 @@ final class MainHasMusicProvider extends $FunctionalProvider<bool, bool, bool>
         argument: null,
         retry: null,
         name: r'mainHasMusicProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -103,4 +103,4 @@ final class MainHasMusicProvider extends $FunctionalProvider<bool, bool, bool>
   }
 }
 
-String _$mainHasMusicHash() => r'7b775f8d6c17e79bef804cc32318653321209481';
+String _$mainHasMusicHash() => r'7f2838a8359bfc15853c7e5f25644c8465753430';

@@ -1,6 +1,7 @@
 import 'package:cmfi_connect/app.dart';
 import 'package:cmfi_connect/src/core/config/flavor.dart';
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
+import 'package:cmfi_connect/src/core/services/ambient_player.dart';
 import 'package:cmfi_connect/src/core/services/analytics.dart';
 import 'package:cmfi_connect/src/core/services/app_shield.dart';
 import 'package:cmfi_connect/src/core/services/app_shortcuts.dart';
@@ -41,6 +42,8 @@ import 'package:cmfi_connect/src/core/widgets/tour/space_tour.dart';
 import 'package:cmfi_connect/src/features/admin/infrastructure/admin_api.dart';
 import 'package:cmfi_connect/src/features/auth/infrastructure/auth_api.dart';
 import 'package:cmfi_connect/src/features/authorities/infrastructure/authorities_api.dart';
+import 'package:cmfi_connect/src/features/bible/application/ambient_music.dart';
+import 'package:cmfi_connect/src/features/bible/domain/ambience.dart';
 import 'package:cmfi_connect/src/features/bible/infrastructure/bible_api.dart';
 import 'package:cmfi_connect/src/features/bible/infrastructure/bible_storage.dart';
 import 'package:cmfi_connect/src/features/disciples/infrastructure/disciples_api.dart';
@@ -277,6 +280,8 @@ Future<TestApp> pumpApp(
   Map<String, Object> initialPreferences = const {},
   // the app built with --flavor prod (what only the dev app shows)
   Flavor flavor = Flavor.dev,
+  // the background musics of the Bible (none shipped yet)
+  List<Ambience> ambiences = const [],
   // overrides of a test, after the built-in ones
   List<Override> overrides = const [],
 }) async {
@@ -412,6 +417,8 @@ Future<TestApp> pumpApp(
       savedLoginStorageProvider.overrideWithValue(keychain),
       teachingsApiProvider.overrideWithValue(teachings),
       audioPlaybackProvider.overrideWithValue(player),
+      ambientPlayerProvider.overrideWithValue(FakeAmbientPlayer()),
+      ambiencesProvider.overrideWith((ref) async => ambiences),
       teachingFilesProvider.overrideWithValue(files),
       soulsStorageProvider.overrideWithValue(souls),
       soulsApiProvider.overrideWithValue(soulsServer),

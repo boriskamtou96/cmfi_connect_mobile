@@ -22,5 +22,5 @@ Future<TresorsonoreManifest> tresorsonore(Ref ref) async {
 }
 
 /// Whether the main recording carries music already (tests override it).
-@riverpod
+@Riverpod(keepAlive: true)
 bool mainHasMusic(Ref ref) => tresorsonoreMainHasMusic;

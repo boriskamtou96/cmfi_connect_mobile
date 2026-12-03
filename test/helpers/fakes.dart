@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:cmfi_connect/src/core/network/app_exception.dart';
+import 'package:cmfi_connect/src/core/services/ambient_player.dart';
 import 'package:cmfi_connect/src/core/services/analytics.dart';
 import 'package:cmfi_connect/src/core/services/app_shield.dart';
 import 'package:cmfi_connect/src/core/services/app_shortcuts.dart';
@@ -4189,4 +4190,38 @@ class FakeGameSounds implements GameSounds {
   @override
   Future<void> lessonDone({bool level = false}) async =>
       played.add(level ? 'level' : 'lesson');
+}
+
+/// The background music of the Bible: what it was asked.
+class FakeAmbientPlayer implements AmbientPlayer {
+  /// The assets played, in order.
+  final played = <String>[];
+  double volume = 1;
+  bool paused = true;
+  bool stopped = false;
+
+  @override
+  Future<void> play(String asset) async {
+    played.add(asset);
+    paused = false;
+    stopped = false;
+  }
+
+  @override
+  Future<void> pause() async => paused = true;
+
+  @override
+  Future<void> resume() async => paused = false;
+
+  @override
+  Future<void> setVolume(double volume) async => this.volume = volume;
+
+  @override
+  Future<void> stop() async {
+    stopped = true;
+    paused = true;
+  }
+
+  @override
+  Future<void> dispose() async {}
 }

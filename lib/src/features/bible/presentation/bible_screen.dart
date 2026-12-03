@@ -141,6 +141,8 @@ class _Reader extends HookConsumerWidget {
     // the new reader (Remote Config), and the tab of its panel chosen last
     final v2 = ref.watch(bibleReaderV2Provider);
     final panelTab = useState(0);
+    // the height of the panel, for the room under the chapter while it's open
+    final panelHeight = useState(0.0);
 
     // the switch flipped: the verses chosen with the other reader let go
     useEffect(() {
@@ -470,8 +472,16 @@ class _Reader extends HookConsumerWidget {
                               selected.value = next;
                             },
                             // Task 9: « Autour » on that verse (until then,
-                            // Tasks 6 and 7: the note, the tags)
-                            onTapSign: (verse) {},
+                            // Tasks 6 and 7: the note, the tags); without a
+                            // callback, a tap on a sign selects the verse
+                            onTapSign: null,
+                            // the panel closes on a tap beside the verses
+                            onTapOutside: v2 && selected.value.isNotEmpty
+                                ? () => selected.value = {}
+                                : null,
+                            bottomSpace: v2 && selected.value.isNotEmpty
+                                ? max(150, panelHeight.value + AppSpacing.xl)
+                                : 150,
                             onPrevious: page == 0 ? null : () => goTo(page - 1),
                             onNext: page == pages.length - 1
                                 ? null
@@ -527,6 +537,8 @@ class _Reader extends HookConsumerWidget {
                                   bookmarked: bookmarkedAll(selectedNow),
                                   tab: panelTab.value,
                                   onTab: (tab) => panelTab.value = tab,
+                                  onHeight: (height) =>
+                                      panelHeight.value = height,
                                   onAction: act,
                                   onClose: () => selected.value = {},
                                 )
@@ -999,6 +1011,8 @@ class _ChapterPage extends ConsumerWidget {
     required this.onNext,
     this.v2 = false,
     this.onTapSign,
+    this.onTapOutside,
+    this.bottomSpace = 150,
     super.key,
   });
 
@@ -1016,7 +1030,9 @@ class _ChapterPage extends ConsumerWidget {
 
   /// The new reader: the signs of the notes and tags after the verses.
   final bool v2;
-  final ValueChanged<BibleVerse>? onTapSign;
+  final void Function(BibleVerse verse, VerseSign sign)? onTapSign;
+  final VoidCallback? onTapOutside;
+  final double bottomSpace;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -1058,6 +1074,9 @@ class _ChapterPage extends ConsumerWidget {
         noted: noted,
         tagged: tagged,
         onTapSign: onTapSign,
+        tintSelection: v2,
+        onTapOutside: onTapOutside,
+        bottomSpace: bottomSpace,
         footer: _ChapterFooter(
           version: version,
           copyright: chapter.copyright,

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 import '../../../../core/i18n/strings.g.dart';
@@ -27,6 +28,7 @@ class VersePanel extends HookWidget {
     required this.onClose,
     this.tab = 0,
     this.onTab,
+    this.onHeight,
     super.key,
   });
 
@@ -44,6 +46,10 @@ class VersePanel extends HookWidget {
   final VoidCallback onClose;
   final int tab;
   final ValueChanged<int>? onTab;
+
+  /// The height the panel takes at the bottom of the screen, when it
+  /// changes (for the room left under the chapter).
+  final ValueChanged<double>? onHeight;
 
   static const _tabs = 3;
 
@@ -226,131 +232,179 @@ class VersePanel extends HookWidget {
       },
     );
 
-    return SafeArea(
-      top: false,
-      child: Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(
-          AppSpacing.md,
-          0,
-          AppSpacing.md,
-          AppSpacing.md,
-        ),
-        // pushed down: closed
-        child: GestureDetector(
-          onVerticalDragEnd: (details) {
-            if ((details.primaryVelocity ?? 0) > 300) {
-              onClose();
-            }
-          },
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: surface,
-              borderRadius: BorderRadius.circular(AppRadius.xl),
-              border: Border.all(color: palette.text.withValues(alpha: 0.08)),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.14),
-                  blurRadius: 24,
-                  offset: const Offset(0, 8),
-                ),
-              ],
-            ),
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: AppSpacing.md),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  stagger(
-                    0,
-                    Padding(
-                      padding: const EdgeInsetsDirectional.fromSTEB(
-                        AppSpacing.lg + AppSpacing.xs,
-                        AppSpacing.xs,
-                        AppSpacing.xs,
-                        0,
-                      ),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              label,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontFamily: 'Lora',
-                                fontSize: 17,
-                                fontWeight: FontWeight.w600,
-                                color: palette.accent,
-                              ),
-                            ),
-                          ),
-                          IconButton(
-                            tooltip: t.bible.closeSelection,
-                            onPressed: onClose,
-                            color: palette.muted,
-                            icon: const Icon(AppIcons.close, size: 20),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  stagger(
-                    1,
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      padding: const EdgeInsetsDirectional.fromSTEB(
-                        AppSpacing.md,
-                        0,
-                        AppSpacing.md,
-                        AppSpacing.sm,
-                      ),
-                      child: Row(
-                        children: [
-                          for (var index = 0; index < swatches.length; index++)
-                            HighlightSwatch(
-                              color: swatches[index],
-                              ring: palette.text,
-                              selected: shared == index,
-                              tooltip: t.bible.highlight(color: names[index]),
-                              onTap: () => onAction(HighlightVerses(index)),
-                            ),
-                          if (colors.any((color) => color != null))
-                            HighlightSwatch(
-                              ring: palette.text,
-                              tooltip: t.bible.removeHighlight,
-                              onTap: () =>
-                                  onAction(const HighlightVerses(null)),
-                            ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  stagger(2, row),
-                  const SizedBox(height: AppSpacing.md),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.md,
-                    ),
-                    child: _Tabs(
-                      labels: [
-                        t.bible.v2.annotate,
-                        t.bible.v2.study,
-                        t.bible.v2.share,
-                      ],
-                      selected: current.value,
-                      palette: palette,
-                      soft: soft,
-                      onSelect: show,
-                    ),
+    return _HeightReport(
+      onHeight: onHeight,
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            AppSpacing.md,
+            0,
+            AppSpacing.md,
+            AppSpacing.md,
+          ),
+          // pushed down: closed
+          child: GestureDetector(
+            onVerticalDragEnd: (details) {
+              if ((details.primaryVelocity ?? 0) > 300) {
+                onClose();
+              }
+            },
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: surface,
+                borderRadius: BorderRadius.circular(AppRadius.xl),
+                border: Border.all(color: palette.text.withValues(alpha: 0.08)),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.14),
+                    blurRadius: 24,
+                    offset: const Offset(0, 8),
                   ),
                 ],
+              ),
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.md),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    stagger(
+                      0,
+                      Padding(
+                        padding: const EdgeInsetsDirectional.fromSTEB(
+                          AppSpacing.lg + AppSpacing.xs,
+                          AppSpacing.xs,
+                          AppSpacing.xs,
+                          0,
+                        ),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                label,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontFamily: 'Lora',
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w600,
+                                  color: palette.accent,
+                                ),
+                              ),
+                            ),
+                            IconButton(
+                              tooltip: t.bible.closeSelection,
+                              onPressed: onClose,
+                              color: palette.muted,
+                              icon: const Icon(AppIcons.close, size: 20),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    stagger(
+                      1,
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        padding: const EdgeInsetsDirectional.fromSTEB(
+                          AppSpacing.md,
+                          0,
+                          AppSpacing.md,
+                          AppSpacing.sm,
+                        ),
+                        child: Row(
+                          children: [
+                            for (
+                              var index = 0;
+                              index < swatches.length;
+                              index++
+                            )
+                              HighlightSwatch(
+                                color: swatches[index],
+                                ring: palette.text,
+                                selected: shared == index,
+                                tooltip: t.bible.highlight(color: names[index]),
+                                onTap: () => onAction(HighlightVerses(index)),
+                              ),
+                            if (colors.any((color) => color != null))
+                              HighlightSwatch(
+                                ring: palette.text,
+                                tooltip: t.bible.removeHighlight,
+                                onTap: () =>
+                                    onAction(const HighlightVerses(null)),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    stagger(2, row),
+                    const SizedBox(height: AppSpacing.md),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.md,
+                      ),
+                      child: _Tabs(
+                        labels: [
+                          t.bible.v2.annotate,
+                          t.bible.v2.study,
+                          t.bible.v2.share,
+                        ],
+                        selected: current.value,
+                        palette: palette,
+                        soft: soft,
+                        onSelect: show,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
         ),
       ),
     );
+  }
+}
+
+/// Tells [onHeight] the height of [child] after a layout that changed it.
+class _HeightReport extends SingleChildRenderObjectWidget {
+  const _HeightReport({required this.onHeight, required super.child});
+
+  final ValueChanged<double>? onHeight;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderHeightReport(onHeight);
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    _RenderHeightReport renderObject,
+  ) {
+    renderObject.onHeight = onHeight;
+  }
+}
+
+class _RenderHeightReport extends RenderProxyBox {
+  _RenderHeightReport(this.onHeight);
+
+  ValueChanged<double>? onHeight;
+  double? _told;
+
+  @override
+  void performLayout() {
+    super.performLayout();
+    final height = size.height;
+    if (height != _told) {
+      _told = height;
+      // not during the layout: after this frame
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (attached) {
+          onHeight?.call(height);
+        }
+      });
+    }
   }
 }
 
@@ -388,6 +442,8 @@ class _ActionRow extends StatelessWidget {
     final each = (width - AppSpacing.sm * 2) / 5 * grow;
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
+      // all in view: a horizontal drag is the tabs' swipe
+      physics: grow > 1 ? null : const NeverScrollableScrollPhysics(),
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -401,6 +457,7 @@ class _ActionRow extends StatelessWidget {
                 builder: (anchor) => Semantics(
                   button: true,
                   label: item.label,
+                  onTap: () => onAction(item.action, anchor),
                   excludeSemantics: true,
                   child: InkWell(
                     borderRadius: BorderRadius.circular(AppRadius.md),

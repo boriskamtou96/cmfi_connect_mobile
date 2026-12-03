@@ -3,19 +3,25 @@ import 'dart:ui' show AccessibilityFeatures;
 
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/core/services/remote_flags.dart';
+import 'package:cmfi_connect/src/core/storage/preferences.dart';
 import 'package:cmfi_connect/src/core/widgets/reader/reader_palette.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_listening.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_marks.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_notes.dart';
+import 'package:cmfi_connect/src/features/bible/application/bible_settings.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_tags.dart';
 import 'package:cmfi_connect/src/features/bible/application/reader_v2.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible.dart';
+import 'package:cmfi_connect/src/features/bible/domain/bible_version.dart';
+import 'package:cmfi_connect/src/features/bible/presentation/widgets/chapter_view.dart';
 import 'package:cmfi_connect/src/features/bible/presentation/widgets/verse_actions.dart';
 import 'package:cmfi_connect/src/features/bible/presentation/widgets/verse_panel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/pump_app.dart';
 
@@ -300,8 +306,9 @@ void main() {
     final sign = tester.getCenter(find.byTooltip('Voir la note'));
     await tester.tapAt(sign + const Offset(-20, 0));
     await tester.pumpAndSettle();
-    // the sign took the tap: the verse isn't selected
-    expect(find.byType(VersePanel), findsNothing);
+    // no callback for the signs yet (Tasks 6, 7, 9): the verse is selected
+    expect(find.byType(VersePanel), findsOneWidget);
+    expect(find.text('Jean 3:16'), findsWidgets);
   });
 
   testWidgets('v2 off: no sign, even with notes', (tester) async {
@@ -404,5 +411,132 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Comparer'));
     expect(actions.single, isA<CompareVerses>());
+  });
+
+  testWidgets('v2: the selected verse is tinted and ruled', (tester) async {
+    await openBible(tester);
+    await tapVerse(tester, 'Car Dieu a tant aimé');
+
+    final tint = tester.widget<AnimatedContainer>(
+      find.byKey(const ValueKey('verse-tint-16')),
+    );
+    final decoration = tint.decoration! as BoxDecoration;
+    expect(decoration.color!.a, greaterThan(0));
+    expect((decoration.border! as Border).bottom.color.a, 1);
+    // the verse beside it isn't
+    final other = tester.widget<AnimatedContainer>(
+      find.byKey(const ValueKey('verse-tint-17')),
+    );
+    expect((other.decoration! as BoxDecoration).color!.a, 0);
+  });
+
+  testWidgets('v2 off: no tint, the dotted line of today', (tester) async {
+    await openBible(tester, v2: false);
+    await tapVerse(tester, 'Car Dieu a tant aimé');
+
+    expect(find.byKey(const ValueKey('verse-tint-16')), findsNothing);
+    final text = tester.widget<RichText>(verse('Car Dieu a tant aimé'));
+    expect(text.text.style?.decoration, TextDecoration.underline);
+  });
+
+  testWidgets('v2: a tap beside the verses closes the panel', (tester) async {
+    await openBible(tester);
+    await tapVerse(tester, 'Car Dieu a tant aimé');
+    expect(find.byType(VersePanel), findsOneWidget);
+
+    // another verse joins the selection
+    await tapVerse(tester, 'Dieu, en effet');
+    expect(find.text('Jean 3:16-17'), findsWidgets);
+
+    // the margin of the page, beside the verse
+    final line = tester.getCenter(verse('Dieu, en effet'));
+    await tester.tapAt(Offset(8, line.dy));
+    await tester.pumpAndSettle();
+    expect(find.byType(VersePanel), findsNothing);
+    expect(find.text('Jean 3'), findsOneWidget);
+  });
+
+  testWidgets('v2: room under the chapter for the panel while it is open', (
+    tester,
+  ) async {
+    await openBible(tester);
+    double space() => tester
+        .widgetList<ChapterView>(find.byType(ChapterView))
+        .firstWhere((view) => view.chapter.number == 3)
+        .bottomSpace;
+    expect(space(), 150);
+
+    await tapVerse(tester, 'Car Dieu a tant aimé');
+    await tester.pumpAndSettle();
+    expect(
+      space(),
+      greaterThanOrEqualTo(tester.getSize(find.byType(VersePanel)).height),
+    );
+  });
+
+  testWidgets('v2: a screen reader can tap the actions', (tester) async {
+    final handle = tester.ensureSemantics();
+    final actions = await pumpPanel(tester);
+
+    tester.semantics.tap(find.semantics.byLabel('Copier'));
+    await tester.pumpAndSettle();
+    expect(actions.single, isA<CopyVerses>());
+    handle.dispose();
+  });
+
+  testWidgets('a tap near a sign says which one', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+    final taps = <(int, VerseSign)>[];
+    final selected = <int>[];
+    var withCallback = true;
+    Future<void> pumpChapter() => tester.pumpWidget(
+      ProviderScope(
+        overrides: [sharedPreferencesProvider.overrideWithValue(preferences)],
+        child: TranslationProvider(
+          child: MaterialApp(
+            home: Scaffold(
+              body: ChapterView(
+                version: bibleVersions.first,
+                chapter: const BibleChapter(
+                  bookId: 'JHN',
+                  number: 3,
+                  items: [
+                    BibleVerse(
+                      number: 16,
+                      segments: [BibleSegment('Car Dieu a tant aimé.')],
+                    ),
+                  ],
+                ),
+                bookName: 'Jean',
+                settings: const BibleSettings(),
+                palette: ReaderPalette.light,
+                selected: const {},
+                onTapVerse: (verse) => selected.add(verse.number),
+                noted: const {16},
+                tagged: const {16},
+                tintSelection: true,
+                onTapSign: withCallback
+                    ? (verse, sign) => taps.add((verse.number, sign))
+                    : null,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await pumpChapter();
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Voir la note'));
+    await tester.tap(find.byTooltip('Voir les étiquettes'));
+    expect(taps, [(16, VerseSign.note), (16, VerseSign.tag)]);
+    expect(selected, isEmpty);
+
+    // no callback yet: the verse is selected, not a dead zone
+    withCallback = false;
+    await pumpChapter();
+    await tester.tap(find.byTooltip('Voir la note'));
+    expect(selected, [16]);
   });
 }

@@ -18,6 +18,9 @@ import '../../domain/bible_version.dart';
 /// Size of the text at scale 1.
 const bibleBaseFontSize = 18.0;
 
+/// The sign tapped after a verse: its note (a feather) or its tags (a dot).
+enum VerseSign { note, tag }
+
 /// The highlight colors (yellow, green, blue, pink), soft on a light page,
 /// deep on a dark one so the words stay readable.
 List<Color> highlightColors(Brightness brightness) =>
@@ -35,6 +38,11 @@ List<Color> highlightColors(Brightness brightness) =>
         Color(0xFFFFCADB),
       ];
 
+/// How strong the tint of a selected verse is: light on a light page
+/// (white, sepia), a little more on a dark one.
+double selectedTintAlpha(ReaderPalette palette) =>
+    palette.brightness == Brightness.dark ? 0.18 : 0.09;
+
 /// The red of the words of Jesus on [palette].
 Color jesusColor(ReaderPalette palette) => palette.brightness == Brightness.dark
     ? const Color(0xFFF28B82)
@@ -45,7 +53,11 @@ Color jesusColor(ReaderPalette palette) => palette.brightness == Brightness.dark
 /// reading bookmark's ribbon hangs at the top when [bookmarked]. A tap on
 /// a verse selects it; [focus] is brought into view and lit a moment.
 /// The verses [noted] show a feather after their text and those [tagged] a
-/// dot ([onTapSign] when one is touched); none by default.
+/// dot ([onTapSign] when one is touched; without it, a tap there selects the
+/// verse); none by default. [tintSelection] (the new reader): the verses
+/// selected are tinted and ruled instead of underlined; [onTapOutside]: a
+/// tap that hits no verse nor button; [bottomSpace]: the room under the
+/// chapter (for what covers the bottom of the screen).
 class ChapterView extends HookConsumerWidget {
   const ChapterView({
     required this.version,
@@ -62,6 +74,9 @@ class ChapterView extends HookConsumerWidget {
     this.noted = const {},
     this.tagged = const {},
     this.onTapSign,
+    this.tintSelection = false,
+    this.onTapOutside,
+    this.bottomSpace = 150,
     super.key,
   });
 
@@ -84,7 +99,10 @@ class ChapterView extends HookConsumerWidget {
   /// The numbers of the verses with a note, and with a tag.
   final Set<int> noted;
   final Set<int> tagged;
-  final ValueChanged<BibleVerse>? onTapSign;
+  final void Function(BibleVerse verse, VerseSign sign)? onTapSign;
+  final bool tintSelection;
+  final VoidCallback? onTapOutside;
+  final double bottomSpace;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -135,121 +153,133 @@ class ChapterView extends HookConsumerWidget {
 
     return Directionality(
       textDirection: version.rtl ? TextDirection.rtl : TextDirection.ltr,
-      child: SingleChildScrollView(
-        // room at the bottom for the bookmark's pill and the listening bar
-        padding: const EdgeInsets.fromLTRB(24, 8, 24, 150),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Stack(
-              clipBehavior: Clip.none,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      bookName.toUpperCase(),
-                      style: TextStyle(
-                        fontFamily: AppTheme.fontFamily,
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 1.4,
-                        color: palette.muted,
-                      ),
-                    ),
-                    Semantics(
-                      header: true,
-                      label: '$bookName ${chapter.number}',
-                      excludeSemantics: true,
-                      child: Text(
-                        '${chapter.number}',
+      // the verses and the buttons take their taps first
+      child: GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        onTap: onTapOutside,
+        child: SingleChildScrollView(
+          // room at the bottom for the bookmark's pill and the listening bar
+          padding: EdgeInsets.fromLTRB(24, 8, 24, bottomSpace),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        bookName.toUpperCase(),
                         style: TextStyle(
-                          fontFamily: 'Lora',
-                          fontSize: (size * 2.6).clamp(40, 72),
-                          fontWeight: FontWeight.w600,
-                          height: 1.15,
-                          color: palette.accent,
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 1.4,
+                          color: palette.muted,
+                        ),
+                      ),
+                      Semantics(
+                        header: true,
+                        label: '$bookName ${chapter.number}',
+                        excludeSemantics: true,
+                        child: Text(
+                          '${chapter.number}',
+                          style: TextStyle(
+                            fontFamily: 'Lora',
+                            fontSize: (size * 2.6).clamp(40, 72),
+                            fontWeight: FontWeight.w600,
+                            height: 1.15,
+                            color: palette.accent,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (bookmarked)
+                    PositionedDirectional(
+                      top: -10,
+                      end: -6,
+                      child: Semantics(
+                        label: context.t.bible.bookmark,
+                        child: const Icon(
+                          AppIcons.readingMarkFilled,
+                          color: AppColors.gold,
+                          size: 36,
                         ),
                       ),
                     ),
-                  ],
-                ),
-                if (bookmarked)
-                  PositionedDirectional(
-                    top: -10,
-                    end: -6,
+                ],
+              ),
+              SizedBox(height: size * 0.4),
+              for (final item in chapter.items)
+                switch (item) {
+                  BibleHeading(:final text) => Padding(
+                    padding: EdgeInsets.only(
+                      top: size * 0.8,
+                      bottom: size * 0.3,
+                    ),
                     child: Semantics(
-                      label: context.t.bible.bookmark,
-                      child: const Icon(
-                        AppIcons.readingMarkFilled,
-                        color: AppColors.gold,
-                        size: 36,
+                      header: true,
+                      child: Text(
+                        text,
+                        style: TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: size * 0.86,
+                          fontWeight: FontWeight.w800,
+                          height: 1.3,
+                          color: palette.text,
+                        ),
                       ),
                     ),
                   ),
-              ],
-            ),
-            SizedBox(height: size * 0.4),
-            for (final item in chapter.items)
-              switch (item) {
-                BibleHeading(:final text) => Padding(
-                  padding: EdgeInsets.only(top: size * 0.8, bottom: size * 0.3),
-                  child: Semantics(
-                    header: true,
-                    child: Text(
-                      text,
-                      style: TextStyle(
-                        fontFamily: AppTheme.fontFamily,
-                        fontSize: size * 0.86,
-                        fontWeight: FontWeight.w800,
-                        height: 1.3,
-                        color: palette.text,
-                      ),
-                    ),
+                  BibleBreak() => SizedBox(height: size * 0.6),
+                  final BibleVerse verse => _VerseLine(
+                    key: keys[verse.number],
+                    verse: verse,
+                    size: size,
+                    family: family,
+                    palette: palette,
+                    highlight: switch (marks[BibleRef(
+                          chapter.bookId,
+                          chapter.number,
+                          verse.number,
+                        ).key]
+                        ?.color) {
+                      final index? when index >= 0 && index < colors.length =>
+                        colors[index],
+                      _ => null,
+                    },
+                    bookmarked:
+                        marks[BibleRef(
+                              chapter.bookId,
+                              chapter.number,
+                              verse.number,
+                            ).key]
+                            ?.bookmarked ??
+                        false,
+                    selected: selected.contains(verse.number),
+                    lit: lit.value?.verse == verse.number
+                        ? lit.value?.times
+                        : null,
+                    jesus: settings.jesusInRed ? jesusColor(palette) : null,
+                    onTap: () => onTapVerse(verse),
+                    noted: noted.contains(verse.number),
+                    tagged: tagged.contains(verse.number),
+                    notedNow:
+                        before != null && !before.noted.contains(verse.number),
+                    taggedNow:
+                        before != null && !before.tagged.contains(verse.number),
+                    tint: tintSelection,
+                    onTapSign: switch (onTapSign) {
+                      final open? => (sign) => open(verse, sign),
+                      null => null,
+                    },
                   ),
-                ),
-                BibleBreak() => SizedBox(height: size * 0.6),
-                final BibleVerse verse => _VerseLine(
-                  key: keys[verse.number],
-                  verse: verse,
-                  size: size,
-                  family: family,
-                  palette: palette,
-                  highlight: switch (marks[BibleRef(
-                        chapter.bookId,
-                        chapter.number,
-                        verse.number,
-                      ).key]
-                      ?.color) {
-                    final index? when index >= 0 && index < colors.length =>
-                      colors[index],
-                    _ => null,
-                  },
-                  bookmarked:
-                      marks[BibleRef(
-                            chapter.bookId,
-                            chapter.number,
-                            verse.number,
-                          ).key]
-                          ?.bookmarked ??
-                      false,
-                  selected: selected.contains(verse.number),
-                  lit: lit.value?.verse == verse.number
-                      ? lit.value?.times
-                      : null,
-                  jesus: settings.jesusInRed ? jesusColor(palette) : null,
-                  onTap: () => onTapVerse(verse),
-                  noted: noted.contains(verse.number),
-                  tagged: tagged.contains(verse.number),
-                  notedNow:
-                      before != null && !before.noted.contains(verse.number),
-                  taggedNow:
-                      before != null && !before.tagged.contains(verse.number),
-                  onTapSign: () => onTapSign?.call(verse),
-                ),
-              },
-            ?footer,
-          ],
+                },
+              ?footer,
+            ],
+          ),
         ),
       ),
     );
@@ -273,6 +303,7 @@ class _VerseLine extends HookWidget {
     required this.notedNow,
     required this.taggedNow,
     required this.onTapSign,
+    required this.tint,
     super.key,
   });
 
@@ -296,7 +327,10 @@ class _VerseLine extends HookWidget {
   final bool tagged;
   final bool notedNow;
   final bool taggedNow;
-  final VoidCallback onTapSign;
+  final ValueChanged<VerseSign>? onTapSign;
+
+  /// Selected: tinted and ruled (the new reader), not underlined.
+  final bool tint;
 
   @override
   Widget build(BuildContext context) {
@@ -309,7 +343,7 @@ class _VerseLine extends HookWidget {
       height: 1.65,
       color: palette.text,
       backgroundColor: highlight,
-      decoration: selected ? TextDecoration.underline : null,
+      decoration: selected && !tint ? TextDecoration.underline : null,
       decorationStyle: TextDecorationStyle.dotted,
       decorationColor: palette.accent,
       decorationThickness: 2.2,
@@ -321,21 +355,31 @@ class _VerseLine extends HookWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTapUp: (details) {
-          for (final sign in signs) {
+          // the nearest sign within its 48 dp, else the verse
+          final open = onTapSign;
+          VerseSign? nearest;
+          var distance = double.infinity;
+          for (final (index, sign) in signs.indexed) {
             if (sign.currentContext?.findRenderObject() case final RenderBox box
-                when box.attached) {
+                when open != null && box.attached) {
+              final center = box.localToGlobal(box.size.center(Offset.zero));
               final area = Rect.fromCenter(
-                center: box.localToGlobal(box.size.center(Offset.zero)),
+                center: center,
                 width: _signTarget,
                 height: _signTarget,
               );
-              if (area.contains(details.globalPosition)) {
-                onTapSign();
-                return;
+              final away = (details.globalPosition - center).distance;
+              if (area.contains(details.globalPosition) && away < distance) {
+                nearest = VerseSign.values[index];
+                distance = away;
               }
             }
           }
-          onTap();
+          if (open != null && nearest != null) {
+            open(nearest);
+          } else {
+            onTap();
+          }
         },
         // the light of a verse just opened goes a little beyond its words
         child: Stack(
@@ -361,8 +405,26 @@ class _VerseLine extends HookWidget {
                   ),
                 ),
               ),
-            Padding(
+            AnimatedContainer(
+              key: tint ? ValueKey('verse-tint-${verse.number}') : null,
+              duration: AppMotion.of(context, AppMotion.fast),
+              curve: AppMotion.standard,
               padding: const EdgeInsets.symmetric(vertical: 1),
+              decoration: tint
+                  ? BoxDecoration(
+                      color: palette.accent.withValues(
+                        alpha: selected ? selectedTintAlpha(palette) : 0,
+                      ),
+                      border: Border(
+                        bottom: BorderSide(
+                          color: palette.accent.withValues(
+                            alpha: selected ? 1 : 0,
+                          ),
+                          width: 1.5,
+                        ),
+                      ),
+                    )
+                  : null,
               child: Text.rich(
                 TextSpan(
                   children: [
@@ -399,7 +461,10 @@ class _VerseLine extends HookWidget {
                           key: signs[0],
                           tooltip: t.bible.v2.seeNote,
                           pop: notedNow,
-                          onTap: onTapSign,
+                          onTap: switch (onTapSign) {
+                            final open? => () => open(VerseSign.note),
+                            null => null,
+                          },
                           child: Icon(
                             AppIcons.note,
                             size: size * 0.8,
@@ -414,7 +479,10 @@ class _VerseLine extends HookWidget {
                           key: signs[1],
                           tooltip: t.bible.v2.seeTags,
                           pop: taggedNow,
-                          onTap: onTapSign,
+                          onTap: switch (onTapSign) {
+                            final open? => () => open(VerseSign.tag),
+                            null => null,
+                          },
                           child: SizedBox.square(
                             dimension: size * 0.8,
                             child: Center(
@@ -470,7 +538,7 @@ class _Sign extends StatelessWidget {
 
   final String tooltip;
   final bool pop;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final Widget child;
 
   @override
@@ -481,7 +549,7 @@ class _Sign extends StatelessWidget {
         message: tooltip,
         excludeFromSemantics: true,
         child: Semantics(
-          button: true,
+          button: onTap != null,
           label: tooltip,
           onTap: onTap,
           excludeSemantics: true,

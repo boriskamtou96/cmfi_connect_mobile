@@ -12,7 +12,6 @@ import '../../../core/i18n/strings.g.dart';
 import '../../../core/network/app_exception.dart';
 import '../../../core/network/app_exception_message.dart';
 import '../../../core/services/app_invite.dart';
-import '../../../core/services/app_log.dart';
 import '../../../core/services/deep_links.dart';
 import '../../../core/services/link_launcher.dart';
 import '../../../core/services/screen_awake.dart';
@@ -292,27 +291,16 @@ class _Reader extends HookConsumerWidget {
       );
     }
 
-    // Trésorsonore plays [chapter] from its start (the phone's voice stops)
-    void playTresorsonore(BibleRef chapter) {
-      if (ref.read(bibleListeningProvider) != null) {
-        unawaited(ref.read(bibleListeningProvider.notifier).stop());
-      }
-      unawaited(
-        ref
-            .read(bibleAudioProvider.notifier)
-            .play(chapter.chapterRef)
-            .catchError((Object error, StackTrace stack) {
-              AppLog.error(error, stack, reason: 'bible audio: not played');
-            }),
-      );
-    }
-
     void openListening() =>
         unawaited(context.router.root.push(BibleListenRoute(onMusic: onMusic)));
 
-    // the pill's ▶ and the casque: the chapter heard, its screen open
+    // the pill's ▶ and the casque: the chapter heard, its screen open; a
+    // chapter already loaded (the plan's queue, a position) is only shown
+    // again, never restarted
     void listenHere() {
-      playTresorsonore(current);
+      if (ref.read(bibleAudioProvider) == null) {
+        playTresorsonore(ref, current);
+      }
       openListening();
     }
 
@@ -519,7 +507,7 @@ class _Reader extends HookConsumerWidget {
               );
         case ListenFromVerse() when tresor:
           // no timing per verse: the chapter, from its start, and it says so
-          playTresorsonore(current);
+          playTresorsonore(ref, current);
           toast.info(t.bible.listen.fromStart);
         case ListenFromVerse():
           await ref.read(bibleListeningProvider.notifier).start([
@@ -615,7 +603,8 @@ class _Reader extends HookConsumerWidget {
                   sliding: v2,
                   folded: tresor && folded.value,
                   onListen: tresor ? listenHere : null,
-                  heard: tresor ? audio != null : null,
+                  // Trésorsonore, or the phone's voice after a fallback
+                  heard: tresor ? audio != null || phoneVoice : null,
                   palette: palette,
                   downloaded: download?.downloaded ?? false,
                   onBook: () async {

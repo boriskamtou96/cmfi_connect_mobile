@@ -12,6 +12,7 @@ import '../domain/bible_audio.dart';
 import '../domain/reading_plan.dart';
 import '../infrastructure/bible_audio_files.dart';
 import 'bible_library.dart';
+import 'bible_listening.dart';
 import 'bible_settings.dart';
 import 'reader_v2.dart';
 import 'tresorsonore.dart';
@@ -25,6 +26,27 @@ part 'bible_audio.g.dart';
 bool tresorsonoreFor(WidgetRef ref) =>
     ref.watch(bibleReaderV2Provider) &&
     ref.watch(bibleVersionProvider).language == 'fr';
+
+/// Trésorsonore plays [chapter] from its start, then [queue] (else the
+/// Bible in order); the phone's voice stops if it was reading. Not awaited:
+/// an error is logged.
+void playTresorsonore(
+  WidgetRef ref,
+  BibleRef chapter, {
+  List<BibleRef>? queue,
+}) {
+  if (ref.read(bibleListeningProvider) != null) {
+    unawaited(ref.read(bibleListeningProvider.notifier).stop());
+  }
+  unawaited(
+    ref
+        .read(bibleAudioProvider.notifier)
+        .play(chapter.chapterRef, queue: queue)
+        .catchError((Object error, StackTrace stack) {
+          AppLog.error(error, stack, reason: 'bible audio: not played');
+        }),
+  );
+}
 
 /// How far ↺10 and ↻10 go, here and on the lock screen.
 const bibleAudioSkip = Duration(seconds: 10);

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
+import 'package:cmfi_connect/src/core/theme/app_icons.dart';
 import 'package:cmfi_connect/src/core/utils/date_extensions.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_audio.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_listening.dart';
@@ -282,6 +283,45 @@ void main() {
       BibleRef('GEN', 4),
     ]);
     expect(app.voice.spoken, isEmpty);
+
+    // the Bible open on the chapter heard, a minute in: the casque only
+    // shows the listening again, the chapter and the queue go on
+    expect(find.text('Genèse 2'), findsOneWidget);
+    app.player.emit(
+      app.player.snapshot.copyWith(position: const Duration(minutes: 1)),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Écouter ce chapitre'));
+    await tester.pumpAndSettle();
+    expect(find.byType(BibleListenScreen), findsOneWidget);
+    expect(app.player.opened, hasLength(1));
+    expect(app.player.calls, isNot(contains('seek:0')));
+    final after = app.container.read(bibleAudioProvider)!;
+    expect(after.chapter, const BibleRef('GEN', 2));
+    expect(after.queue, state.queue);
+  });
+
+  testWidgets('the casque shows the phone voice heard after a fallback', (
+    tester,
+  ) async {
+    final app = await openBible(tester);
+    Finder casque(IconData icon) => find.descendant(
+      of: find.byTooltip('Écouter ce chapitre'),
+      matching: find.byIcon(icon),
+    );
+    expect(casque(AppIcons.listen), findsOneWidget);
+
+    unawaited(
+      app.container.read(bibleListeningProvider.notifier).start([
+        const BibleRef('JHN', 3),
+      ]),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(casque(AppIcons.listening), findsOneWidget);
+
+    await app.container.read(bibleListeningProvider.notifier).stop();
+    await tester.pumpAndSettle();
   });
 
   testWidgets('in Arabic at 200 %, the pill and the mini player fit', (

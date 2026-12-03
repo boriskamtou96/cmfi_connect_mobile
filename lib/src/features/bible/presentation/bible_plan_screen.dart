@@ -849,11 +849,7 @@ class _Progress extends HookConsumerWidget {
                     final queue = unread.isEmpty ? [next] : unread;
                     if (tresor) {
                       // Trésorsonore, one chapter after the other
-                      unawaited(
-                        ref
-                            .read(bibleAudioProvider.notifier)
-                            .play(queue.first, queue: queue),
-                      );
+                      playTresorsonore(ref, queue.first, queue: queue);
                     } else {
                       ref.read(bibleListeningProvider.notifier).start(queue);
                     }

@@ -129,3 +129,11 @@ Le chapitre suivant s'enchaîne seul. Le plan de lecture enchaîne les chapitres
 - **Logo** : reçu le 03/12, en deux versions (`~/Downloads/tresorsonore-logo/`) : PNG transparent 2000 px, texte blanc et bleu (pour les fonds sombres, comme l'écran d'écoute), et WebP sur fond bleu (pour les fonds clairs). À intégrer dans `assets/bible/` en versions réduites (pas de réencodage des audios ; le logo, lui, peut être redimensionné).
 - **Musique dans les fichiers** : confirmer à l'écoute si la version principale contient déjà une musique. Si oui, sous cette version, la puce « ♫ » propose « Sans musique » par défaut, pour ne pas superposer deux musiques.
 - **Musiques de fond de l'app** : il faut 3 à 5 ambiances douces (piano, cordes, nappe) avec une licence écrite qui permet l'usage dans une app gratuite et payante (compositions propres, achat sous licence, ou CC0 vérifié). C'est à l'utilisateur de les fournir ou de choisir la source ; aucun fichier n'est téléchargé sans son accord.
+
+### Ce qui reste après le lot 2 (03/12)
+
+- Fichiers sur R2 et logo intégrés (`assets/bible/tresorsonore_logo.png`) : fait.
+- **Musique dans les fichiers** : à confirmer à l'écoute par l'utilisateur. Si la version principale contient déjà une musique, passer `tresorsonoreMainHasMusic` à `true` (`lib/src/features/bible/domain/bible_audio.dart`, lu par `mainHasMusicProvider`) : la musique de fond se met alors en pause sous `main`.
+- **Musiques de fond** : `assets/bible/ambiences.json` est vide (`[]`), toute l'interface de la musique est cachée. Il faut 3 à 5 ambiances fournies par l'utilisateur, chacune avec sa licence écrite dans le champ `licence` (obligatoire : sans lui, le fichier est refusé).
+- Décisions prises en route : pas de « Signaler » dans le menu ⋯ (aucune adresse de support dans `AppConfig`, à ajouter quand il y en aura une) ; le chapitre entendu est gardé par un second téléchargement du même fichier en arrière-plan (plutôt que `LockCachingAudioSource`) ; pas de pochette sur l'écran verrouillé ; la musique de fond n'a pas de commandes sur l'écran verrouillé et s'arrête par le ✕ de sa barre.
+- À vérifier sur un vrai iPhone : l'écran verrouillé (titre, crédit, ±10 s, chapitre suivant), le casque et ses boutons, l'écoute en arrière-plan.

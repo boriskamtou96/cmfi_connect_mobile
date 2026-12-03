@@ -48,7 +48,7 @@ final class BibleAudioDownloadsProvider
 }
 
 String _$bibleAudioDownloadsHash() =>
-    r'4f5a56dea8226eb25878cb5f50590ebe2b214dca';
+    r'4f588c0c86e6acdf8b0a9d86fbb747b3b3ee0bb4';
 
 /// The Trésorsonore books downloaded to listen without network (spec §5.6),
 /// always free. State: each book downloading → its progress, 0 to 1.

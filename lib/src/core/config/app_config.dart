@@ -41,6 +41,11 @@ class AppConfig {
   static const youversionAppKey = String.fromEnvironment('YOUVERSION_APP_KEY');
   static const semeurByDefault = String.fromEnvironment('BIBLE_SEMEUR') == 'on';
 
+  // The new Bible reader (bible_reader_v2): BIBLE_READER_V2=on in .env only
+  // says what the app does while Remote Config has no value.
+  static const readerV2ByDefault =
+      String.fromEnvironment('BIBLE_READER_V2') == 'on';
+
   factory AppConfig.forFlavor(Flavor flavor) {
     final revenueCatKey = _revenueCatKeyFor(flavor);
     if (_apiBaseUrlOverride.isNotEmpty) {

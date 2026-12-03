@@ -74,6 +74,7 @@ import 'package:cmfi_connect/src/features/update/presentation/app_update_gate.da
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:hooks_riverpod/misc.dart' show Override;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'bible_fakes.dart';
@@ -272,6 +273,8 @@ Future<TestApp> pumpApp(
   Map<String, Object> initialPreferences = const {},
   // the app built with --flavor prod (what only the dev app shows)
   Flavor flavor = Flavor.dev,
+  // overrides of a test, after the built-in ones
+  List<Override> overrides = const [],
 }) async {
   // Zoé breathes forever: still in the tests, so that they settle
   DoveMascot.lively = false;
@@ -423,6 +426,7 @@ Future<TestApp> pumpApp(
       socialSignInProvider.overrideWithValue(
         socialSignIn ?? const NoSocialSignIn(),
       ),
+      ...overrides,
     ],
   );
   addTearDown(container.dispose);

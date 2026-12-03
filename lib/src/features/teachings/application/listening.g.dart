@@ -65,7 +65,7 @@ final class ListeningProvider
   }
 }
 
-String _$listeningHash() => r'ba4920974eb385c2cf0e0fe792bd907812bd581d';
+String _$listeningHash() => r'e360cadb5f0c90b3cb19683e62fe34e1b3a07230';
 
 /// Plays the teachings one after the other, like a playlist: a message is
 /// started with the list around it ([start]); when it ends the next one

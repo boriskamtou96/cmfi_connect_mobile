@@ -1,0 +1,208 @@
+import 'dart:convert';
+
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+import '../../../core/storage/preferences.dart';
+import '../domain/bible.dart';
+import '../domain/reading_plan.dart';
+
+part 'bible_tags.g.dart';
+
+/// The tags of the member: [names] in creation order, and the tags [byVerse]
+/// (verse key "JHN.3.16" → tag names).
+class BibleTagsState {
+  const BibleTagsState({this.byVerse = const {}, this.names = const []});
+
+  final Map<String, List<String>> byVerse;
+  final List<String> names;
+}
+
+/// The member's tags on verses, kept on the phone.
+@Riverpod(keepAlive: true)
+class BibleTags extends _$BibleTags {
+  static const _key = 'bible_tags';
+
+  /// Trimmed, inner spaces collapsed; null when blank.
+  static String? normalize(String raw) {
+    final name = raw.trim().replaceAll(RegExp(r'\s+'), ' ');
+    return name.isEmpty ? null : name;
+  }
+
+  @override
+  BibleTagsState build() {
+    final json = ref.watch(sharedPreferencesProvider).getString(_key);
+    if (json == null) {
+      return const BibleTagsState();
+    }
+    try {
+      final data = jsonDecode(json) as Map<String, dynamic>;
+      final names = <String>[
+        for (final raw in data['names'] as List<dynamic>) raw as String,
+      ];
+      final byVerse = <String, List<String>>{
+        for (final entry in (data['byVerse'] as Map<String, dynamic>).entries)
+          if ([for (final raw in entry.value as List<dynamic>) raw as String]
+              case final tags when tags.isNotEmpty)
+            entry.key: tags,
+      };
+      return BibleTagsState(byVerse: byVerse, names: names);
+    } on Object {
+      return const BibleTagsState();
+    }
+  }
+
+  String? _existing(String name) {
+    final lower = name.toLowerCase();
+    for (final known in state.names) {
+      if (known.toLowerCase() == lower) {
+        return known;
+      }
+    }
+    return null;
+  }
+
+  /// Creates the tag; returns the stored name (the existing spelling when it
+  /// exists, ignoring case), or null when [raw] is blank.
+  Future<String?> create(String raw) async {
+    final name = normalize(raw);
+    if (name == null) {
+      return null;
+    }
+    final known = _existing(name);
+    if (known != null) {
+      return known;
+    }
+    state = BibleTagsState(
+      byVerse: state.byVerse,
+      names: [...state.names, name],
+    );
+    await _save();
+    return name;
+  }
+
+  /// Adds the tag to every verse; when all already have it, removes it.
+  Future<void> toggle(List<BibleRef> verses, String name) async {
+    final stored = await create(name);
+    if (stored == null || verses.isEmpty) {
+      return;
+    }
+    final keys = verses.map((verse) => verse.key).toSet();
+    final all = keys.every(
+      (key) => state.byVerse[key]?.contains(stored) ?? false,
+    );
+    final byVerse = {...state.byVerse};
+    for (final key in keys) {
+      final tags = [...?byVerse[key]];
+      if (all) {
+        tags.remove(stored);
+      } else if (!tags.contains(stored)) {
+        tags.add(stored);
+      }
+      if (tags.isEmpty) {
+        byVerse.remove(key);
+      } else {
+        byVerse[key] = tags;
+      }
+    }
+    state = BibleTagsState(byVerse: byVerse, names: state.names);
+    await _save();
+  }
+
+  /// Renames a tag; merges into the existing one when [to] already exists.
+  Future<void> rename(String from, String to) async {
+    final target = normalize(to);
+    final source = _existing(from);
+    if (target == null || source == null) {
+      return;
+    }
+    final target2 = _existing(target) ?? target;
+    final names = <String>[];
+    for (final name in state.names) {
+      final next = name == source ? target2 : name;
+      if (!names.contains(next)) {
+        names.add(next);
+      }
+    }
+    final byVerse = <String, List<String>>{};
+    for (final entry in state.byVerse.entries) {
+      final tags = <String>[];
+      for (final tag in entry.value) {
+        final next = tag == source ? target2 : tag;
+        if (!tags.contains(next)) {
+          tags.add(next);
+        }
+      }
+      byVerse[entry.key] = tags;
+    }
+    state = BibleTagsState(byVerse: byVerse, names: names);
+    await _save();
+  }
+
+  Future<void> delete(String name) async {
+    final source = _existing(name);
+    if (source == null) {
+      return;
+    }
+    final byVerse = <String, List<String>>{};
+    for (final entry in state.byVerse.entries) {
+      final tags = [
+        for (final tag in entry.value)
+          if (tag != source) tag,
+      ];
+      if (tags.isNotEmpty) {
+        byVerse[entry.key] = tags;
+      }
+    }
+    state = BibleTagsState(
+      byVerse: byVerse,
+      names: [
+        for (final known in state.names)
+          if (known != source) known,
+      ],
+    );
+    await _save();
+  }
+
+  /// The keys of the verses carrying [name], in Bible order.
+  List<String> versesOf(String name) {
+    final source = _existing(name);
+    if (source == null) {
+      return const [];
+    }
+    final order = {
+      for (final (index, book) in planBooks.indexed) book.$1: index,
+    };
+    int rank(String key) =>
+        order[BibleRef.parse(key)?.book] ?? planBooks.length;
+    final keys = [
+      for (final entry in state.byVerse.entries)
+        if (entry.value.contains(source)) entry.key,
+    ];
+    keys.sort((a, b) {
+      final x = BibleRef.parse(a);
+      final y = BibleRef.parse(b);
+      final byBook = rank(a).compareTo(rank(b));
+      if (byBook != 0 || x == null || y == null) {
+        return byBook != 0 ? byBook : a.compareTo(b);
+      }
+      final byChapter = x.chapter.compareTo(y.chapter);
+      return byChapter != 0
+          ? byChapter
+          : (x.verse ?? 0).compareTo(y.verse ?? 0);
+    });
+    return keys;
+  }
+
+  /// Name → number of verses carrying it (0 included).
+  Map<String, int> counts() => {
+    for (final name in state.names)
+      name: state.byVerse.values.where((tags) => tags.contains(name)).length,
+  };
+
+  Future<void> _save() => ref
+      .read(sharedPreferencesProvider)
+      .setString(
+        _key,
+        jsonEncode({'names': state.names, 'byVerse': state.byVerse}),
+      );
+}

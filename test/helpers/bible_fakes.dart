@@ -1,9 +1,13 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:cmfi_connect/src/core/network/app_exception.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible.dart';
+import 'package:cmfi_connect/src/features/bible/domain/bible_audio.dart';
 import 'package:cmfi_connect/src/features/bible/infrastructure/bible_api.dart';
+import 'package:cmfi_connect/src/features/bible/infrastructure/bible_audio_files.dart';
 import 'package:cmfi_connect/src/features/bible/infrastructure/bible_storage.dart';
+import 'package:dio/dio.dart';
 
 /// A few books, as the API lists them (French names, as Louis Segond).
 const sampleBibleBooks = [
@@ -210,4 +214,65 @@ class FakeBibleStorage implements BibleStorage {
   @override
   Future<void> removeAll(String version) async =>
       files.removeWhere((path, _) => path.startsWith('$version/'));
+}
+
+/// In-memory [BibleAudioFiles]: nothing touches the disk.
+///
+/// - [kept]: the chapters "on the phone", keyed by `'<variant>:<book>.<chapter>'`
+///   (see [keyOf]) to their file; seed it to simulate kept chapters.
+/// - [fail]: when true, [download] throws a [DioException] and keeps nothing.
+/// - [downloads]: the chapters asked to download, in order (failed ones too).
+///
+/// A successful [download] reports 0.5 then 1 and adds the chapter to [kept]
+/// with a file path that is never created. [keptBooks] sums the manifest
+/// `bytes` of the kept chapters per book.
+class FakeBibleAudioFiles implements BibleAudioFiles {
+  final kept = <String, File>{};
+  final sizes = <String, int>{};
+  bool fail = false;
+  final downloads = <ChapterAudio>[];
+
+  static String keyOf(ChapterAudio audio) =>
+      '${audio.variant.name}:${audio.key}';
+
+  @override
+  Future<File?> fileOf(ChapterAudio audio) async => kept[keyOf(audio)];
+
+  @override
+  Future<void> download(
+    ChapterAudio audio,
+    Uri url, {
+    void Function(double progress)? onProgress,
+    CancelToken? cancel,
+  }) async {
+    downloads.add(audio);
+    if (fail) {
+      throw DioException(
+        requestOptions: RequestOptions(path: url.toString()),
+        type: DioExceptionType.connectionError,
+      );
+    }
+    onProgress?.call(0.5);
+    onProgress?.call(1);
+    kept[keyOf(audio)] = File('/fake/${keyOf(audio)}.mp3');
+    sizes[keyOf(audio)] = audio.bytes;
+  }
+
+  @override
+  Future<Map<String, int>> keptBooks(AudioVariant variant) async {
+    final books = <String, int>{};
+    for (final key in kept.keys) {
+      if (!key.startsWith('${variant.name}:')) continue;
+      final book = key.substring(variant.name.length + 1).split('.').first;
+      books[book] = (books[book] ?? 0) + (sizes[key] ?? 1);
+    }
+    return books;
+  }
+
+  @override
+  Future<void> deleteBook(String book, AudioVariant variant) async {
+    final prefix = '${variant.name}:$book.';
+    kept.removeWhere((key, _) => key.startsWith(prefix));
+    sizes.removeWhere((key, _) => key.startsWith(prefix));
+  }
 }

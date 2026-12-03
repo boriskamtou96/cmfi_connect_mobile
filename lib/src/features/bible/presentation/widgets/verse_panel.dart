@@ -481,16 +481,7 @@ class _ActionRow extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: AppSpacing.xs),
-                          Text(
-                            item.label,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontFamily: AppTheme.fontFamily,
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w600,
-                              color: palette.text,
-                            ),
-                          ),
+                          _label(item.label, palette),
                         ],
                       ),
                     ),
@@ -501,6 +492,23 @@ class _ActionRow extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  /// A one-word label shrinks to fit rather than splitting mid-word
+  /// (« Concordan / ce »); several words still wrap between words.
+  static Widget _label(String text, ReaderPalette palette) {
+    final label = Text(
+      text,
+      textAlign: TextAlign.center,
+      style: TextStyle(
+        fontFamily: AppTheme.fontFamily,
+        fontSize: 11.5,
+        fontWeight: FontWeight.w600,
+        color: palette.text,
+      ),
+    );
+    if (text.trim().contains(RegExp(r'\s'))) return label;
+    return FittedBox(fit: BoxFit.scaleDown, child: label);
   }
 }
 

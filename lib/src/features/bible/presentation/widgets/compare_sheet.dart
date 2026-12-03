@@ -350,26 +350,29 @@ class _CompareRow extends ConsumerWidget {
               excludeSemantics: true,
               child: ConstrainedBox(
                 constraints: const BoxConstraints(minHeight: 48),
-                child: Wrap(
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  spacing: AppSpacing.sm,
-                  children: [
-                    Text(
-                      version.abbreviation,
-                      style: TextStyle(
-                        fontSize: 13.5,
-                        fontWeight: FontWeight.w800,
-                        color: accent ?? tone.onSoft,
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: AppSpacing.sm,
+                    children: [
+                      Text(
+                        version.abbreviation,
+                        style: TextStyle(
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w800,
+                          color: accent ?? tone.onSoft,
+                        ),
                       ),
-                    ),
-                    Text(
-                      version.name,
-                      style: TextStyle(
-                        fontSize: 13.5,
-                        color: muted ?? scheme.onSurfaceVariant,
+                      Text(
+                        version.name,
+                        style: TextStyle(
+                          fontSize: 13.5,
+                          color: muted ?? scheme.onSurfaceVariant,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),

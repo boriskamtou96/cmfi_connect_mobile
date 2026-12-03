@@ -3616,6 +3616,7 @@ class _Translations$bible$v2$zh extends Translations$bible$v2$fr {
 	@override String get seeNote => '查看笔记';
 	@override String get seeTags => '查看标签';
 	@override String get tabs => '你对这些经文要做的事';
+	@override late final _Translations$bible$v2$editor$zh editor = _Translations$bible$v2$editor$zh._(_root);
 }
 
 // Path: seekFirst.shield
@@ -4294,6 +4295,29 @@ class _Translations$prayer$importunity$inviteSheet$zh extends Translations$praye
 		zero: '他们之前已被邀请过了。',
 		other: '已发送 ${n} 个邀请',
 	);
+}
+
+// Path: bible.v2.editor
+class _Translations$bible$v2$editor$zh extends Translations$bible$v2$editor$fr {
+	_Translations$bible$v2$editor$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '我的笔记';
+	@override String get hint => '写下这段经文对你说的话……';
+	@override String get saved => '笔记已保存';
+	@override String get deleted => '笔记已删除';
+	@override String get saveFailed => '无法保存笔记，请再试一次。';
+	@override String get delete => '删除笔记';
+	@override String get deleteTitle => '删除这条笔记？';
+	@override String get deleteText => '它将从你的手机中删除。';
+	@override String get draftTitle => '保留草稿吗？';
+	@override String get saveDraft => '保存';
+	@override String get discard => '不保存并离开';
+	@override String get keepWriting => '继续书写';
+	@override String get more => '更多选项';
+	@override String get quoteOffline => '离线时无法显示这段经文的文字。';
 }
 
 // Path: journey.steps.firstReport
@@ -6463,6 +6487,22 @@ extension on TranslationsZh {
 			'bible.v2.seeNote' => '查看笔记',
 			'bible.v2.seeTags' => '查看标签',
 			'bible.v2.tabs' => '你对这些经文要做的事',
+			'bible.v2.editor.title' => '我的笔记',
+			'bible.v2.editor.hint' => '写下这段经文对你说的话……',
+			'bible.v2.editor.saved' => '笔记已保存',
+			'bible.v2.editor.deleted' => '笔记已删除',
+			'bible.v2.editor.saveFailed' => '无法保存笔记，请再试一次。',
+			'bible.v2.editor.delete' => '删除笔记',
+			'bible.v2.editor.deleteTitle' => '删除这条笔记？',
+			'bible.v2.editor.deleteText' => '它将从你的手机中删除。',
+			_ => null,
+		} ?? switch (path) {
+			'bible.v2.editor.draftTitle' => '保留草稿吗？',
+			'bible.v2.editor.saveDraft' => '保存',
+			'bible.v2.editor.discard' => '不保存并离开',
+			'bible.v2.editor.keepWriting' => '继续书写',
+			'bible.v2.editor.more' => '更多选项',
+			'bible.v2.editor.quoteOffline' => '离线时无法显示这段经文的文字。',
 			'profilePhoto.title' => '头像',
 			'profilePhoto.add' => '添加头像',
 			'profilePhoto.change' => '更换头像',
@@ -6471,8 +6511,6 @@ extension on TranslationsZh {
 			'profilePhoto.gallery' => '从相册选择',
 			'profilePhoto.remove' => '移除照片',
 			'profilePhoto.cropTitle' => '裁剪你的照片',
-			_ => null,
-		} ?? switch (path) {
 			'profilePhoto.cropHint' => '用手指移动和放大照片。',
 			'profilePhoto.use' => '使用这张照片',
 			'profilePhoto.unreadable' => '无法打开此图片，请选择另一张。',
@@ -6971,6 +7009,8 @@ extension on TranslationsZh {
 			'fasts.homeTitle' => ({required Object day, required Object total}) => '禁食 · 第 ${day}/${total} 天',
 			'fasts.homeText' => ({required Object time}) => '今天在 ${time} 结束',
 			'received.title' => '收到的报告',
+			_ => null,
+		} ?? switch (path) {
 			'received.subtitle' => '你的门徒在应用中发送',
 			'received.unreadCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 份新报告', ), 
 			'received.empty' => '还没有收到报告。门徒在应用中发送报告后，会出现在这里。',
@@ -6985,8 +7025,6 @@ extension on TranslationsZh {
 			'received.suggestions.0' => '忠心可嘉，继续加油！',
 			'received.suggestions.1' => '我为你祷告。',
 			'received.suggestions.2' => '愿神坚固你！',
-			_ => null,
-		} ?? switch (path) {
 			'received.suggestions.3' => '为你的坚持喝彩。',
 			'received.hint' => '写下你的鼓励…',
 			'received.send' => '发送',

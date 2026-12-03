@@ -3724,6 +3724,7 @@ class _Translations$bible$v2$en extends Translations$bible$v2$fr {
 	@override String get seeNote => 'See the note';
 	@override String get seeTags => 'See the tags';
 	@override String get tabs => 'What you do with these verses';
+	@override late final _Translations$bible$v2$editor$en editor = _Translations$bible$v2$editor$en._(_root);
 }
 
 // Path: seekFirst.shield
@@ -4423,6 +4424,29 @@ class _Translations$prayer$importunity$inviteSheet$en extends Translations$praye
 		one: '${n} invitation sent',
 		other: '${n} invitations sent',
 	);
+}
+
+// Path: bible.v2.editor
+class _Translations$bible$v2$editor$en extends Translations$bible$v2$editor$fr {
+	_Translations$bible$v2$editor$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'My note';
+	@override String get hint => 'Write what this passage says to you…';
+	@override String get saved => 'Note saved';
+	@override String get deleted => 'Note deleted';
+	@override String get saveFailed => 'The note could not be saved. Try again.';
+	@override String get delete => 'Delete note';
+	@override String get deleteTitle => 'Delete this note?';
+	@override String get deleteText => 'It will be erased from your phone.';
+	@override String get draftTitle => 'Keep the draft?';
+	@override String get saveDraft => 'Save';
+	@override String get discard => 'Leave without saving';
+	@override String get keepWriting => 'Keep writing';
+	@override String get more => 'More options';
+	@override String get quoteOffline => 'The text of the passage is not available offline.';
 }
 
 // Path: journey.steps.firstReport
@@ -6592,6 +6616,22 @@ extension on TranslationsEn {
 			'bible.v2.seeNote' => 'See the note',
 			'bible.v2.seeTags' => 'See the tags',
 			'bible.v2.tabs' => 'What you do with these verses',
+			'bible.v2.editor.title' => 'My note',
+			'bible.v2.editor.hint' => 'Write what this passage says to you…',
+			'bible.v2.editor.saved' => 'Note saved',
+			'bible.v2.editor.deleted' => 'Note deleted',
+			'bible.v2.editor.saveFailed' => 'The note could not be saved. Try again.',
+			'bible.v2.editor.delete' => 'Delete note',
+			'bible.v2.editor.deleteTitle' => 'Delete this note?',
+			'bible.v2.editor.deleteText' => 'It will be erased from your phone.',
+			_ => null,
+		} ?? switch (path) {
+			'bible.v2.editor.draftTitle' => 'Keep the draft?',
+			'bible.v2.editor.saveDraft' => 'Save',
+			'bible.v2.editor.discard' => 'Leave without saving',
+			'bible.v2.editor.keepWriting' => 'Keep writing',
+			'bible.v2.editor.more' => 'More options',
+			'bible.v2.editor.quoteOffline' => 'The text of the passage is not available offline.',
 			'profilePhoto.title' => 'Profile photo',
 			'profilePhoto.add' => 'Add a profile photo',
 			'profilePhoto.change' => 'Change the profile photo',
@@ -6600,8 +6640,6 @@ extension on TranslationsEn {
 			'profilePhoto.gallery' => 'Choose from the gallery',
 			'profilePhoto.remove' => 'Remove the photo',
 			'profilePhoto.cropTitle' => 'Crop your photo',
-			_ => null,
-		} ?? switch (path) {
 			'profilePhoto.cropHint' => 'Move and enlarge the photo with your fingers.',
 			'profilePhoto.use' => 'Use this photo',
 			'profilePhoto.unreadable' => 'This image can\'t be opened. Choose another one.',
@@ -7100,6 +7138,8 @@ extension on TranslationsEn {
 			'fasts.homeTitle' => ({required Object day, required Object total}) => 'Fast · day ${day} of ${total}',
 			'fasts.homeText' => ({required Object time}) => 'This day ends at ${time}',
 			'received.title' => 'Reports received',
+			_ => null,
+		} ?? switch (path) {
 			'received.subtitle' => 'Sent by your disciples in the app',
 			'received.unreadCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} new', other: '${n} new', ), 
 			'received.empty' => 'No report received yet. When a disciple sends you theirs in the app, it arrives here.',
@@ -7114,8 +7154,6 @@ extension on TranslationsEn {
 			'received.suggestions.0' => 'Faithful indeed, keep going!',
 			'received.suggestions.1' => 'I\'m praying for you.',
 			'received.suggestions.2' => 'May God strengthen you!',
-			_ => null,
-		} ?? switch (path) {
 			'received.suggestions.3' => 'Well done for persevering.',
 			'received.hint' => 'Write your encouragement…',
 			'received.send' => 'Send',

@@ -1940,7 +1940,23 @@
       "listenFrom": "Escuchar desde aquí",
       "seeNote": "Ver la nota",
       "seeTags": "Ver las etiquetas",
-      "tabs": "Lo que haces con estos versículos"
+      "tabs": "Lo que haces con estos versículos",
+      "editor": {
+        "title": "Mi nota",
+        "hint": "Escribe lo que este pasaje te dice…",
+        "saved": "Nota guardada",
+        "deleted": "Nota eliminada",
+        "saveFailed": "No se pudo guardar la nota. Inténtalo de nuevo.",
+        "delete": "Eliminar la nota",
+        "deleteTitle": "¿Eliminar esta nota?",
+        "deleteText": "Se borrará de tu teléfono.",
+        "draftTitle": "¿Guardar el borrador?",
+        "saveDraft": "Guardar",
+        "discard": "Salir sin guardar",
+        "keepWriting": "Seguir escribiendo",
+        "more": "Más opciones",
+        "quoteOffline": "El texto del pasaje no está disponible sin conexión."
+      }
     }
   },
   "profilePhoto": {

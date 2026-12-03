@@ -1941,7 +1941,23 @@
       "listenFrom": "Listen from here",
       "seeNote": "See the note",
       "seeTags": "See the tags",
-      "tabs": "What you do with these verses"
+      "tabs": "What you do with these verses",
+      "editor": {
+        "title": "My note",
+        "hint": "Write what this passage says to you…",
+        "saved": "Note saved",
+        "deleted": "Note deleted",
+        "saveFailed": "The note could not be saved. Try again.",
+        "delete": "Delete note",
+        "deleteTitle": "Delete this note?",
+        "deleteText": "It will be erased from your phone.",
+        "draftTitle": "Keep the draft?",
+        "saveDraft": "Save",
+        "discard": "Leave without saving",
+        "keepWriting": "Keep writing",
+        "more": "More options",
+        "quoteOffline": "The text of the passage is not available offline."
+      }
     }
   },
   "profilePhoto": {

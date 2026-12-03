@@ -3723,6 +3723,7 @@ class _Translations$bible$v2$es extends Translations$bible$v2$fr {
 	@override String get seeNote => 'Ver la nota';
 	@override String get seeTags => 'Ver las etiquetas';
 	@override String get tabs => 'Lo que haces con estos versículos';
+	@override late final _Translations$bible$v2$editor$es editor = _Translations$bible$v2$editor$es._(_root);
 }
 
 // Path: seekFirst.shield
@@ -4422,6 +4423,29 @@ class _Translations$prayer$importunity$inviteSheet$es extends Translations$praye
 		one: '${n} invitación enviada',
 		other: '${n} invitaciones enviadas',
 	);
+}
+
+// Path: bible.v2.editor
+class _Translations$bible$v2$editor$es extends Translations$bible$v2$editor$fr {
+	_Translations$bible$v2$editor$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Mi nota';
+	@override String get hint => 'Escribe lo que este pasaje te dice…';
+	@override String get saved => 'Nota guardada';
+	@override String get deleted => 'Nota eliminada';
+	@override String get saveFailed => 'No se pudo guardar la nota. Inténtalo de nuevo.';
+	@override String get delete => 'Eliminar la nota';
+	@override String get deleteTitle => '¿Eliminar esta nota?';
+	@override String get deleteText => 'Se borrará de tu teléfono.';
+	@override String get draftTitle => '¿Guardar el borrador?';
+	@override String get saveDraft => 'Guardar';
+	@override String get discard => 'Salir sin guardar';
+	@override String get keepWriting => 'Seguir escribiendo';
+	@override String get more => 'Más opciones';
+	@override String get quoteOffline => 'El texto del pasaje no está disponible sin conexión.';
 }
 
 // Path: journey.steps.firstReport
@@ -6591,6 +6615,22 @@ extension on TranslationsEs {
 			'bible.v2.seeNote' => 'Ver la nota',
 			'bible.v2.seeTags' => 'Ver las etiquetas',
 			'bible.v2.tabs' => 'Lo que haces con estos versículos',
+			'bible.v2.editor.title' => 'Mi nota',
+			'bible.v2.editor.hint' => 'Escribe lo que este pasaje te dice…',
+			'bible.v2.editor.saved' => 'Nota guardada',
+			'bible.v2.editor.deleted' => 'Nota eliminada',
+			'bible.v2.editor.saveFailed' => 'No se pudo guardar la nota. Inténtalo de nuevo.',
+			'bible.v2.editor.delete' => 'Eliminar la nota',
+			'bible.v2.editor.deleteTitle' => '¿Eliminar esta nota?',
+			'bible.v2.editor.deleteText' => 'Se borrará de tu teléfono.',
+			_ => null,
+		} ?? switch (path) {
+			'bible.v2.editor.draftTitle' => '¿Guardar el borrador?',
+			'bible.v2.editor.saveDraft' => 'Guardar',
+			'bible.v2.editor.discard' => 'Salir sin guardar',
+			'bible.v2.editor.keepWriting' => 'Seguir escribiendo',
+			'bible.v2.editor.more' => 'Más opciones',
+			'bible.v2.editor.quoteOffline' => 'El texto del pasaje no está disponible sin conexión.',
 			'profilePhoto.title' => 'Foto de perfil',
 			'profilePhoto.add' => 'Añadir una foto de perfil',
 			'profilePhoto.change' => 'Cambiar la foto de perfil',
@@ -6599,8 +6639,6 @@ extension on TranslationsEs {
 			'profilePhoto.gallery' => 'Elegir de la galería',
 			'profilePhoto.remove' => 'Quitar la foto',
 			'profilePhoto.cropTitle' => 'Recorta tu foto',
-			_ => null,
-		} ?? switch (path) {
 			'profilePhoto.cropHint' => 'Mueve y amplía la foto con los dedos.',
 			'profilePhoto.use' => 'Usar esta foto',
 			'profilePhoto.unreadable' => 'No se puede abrir esta imagen. Elige otra.',
@@ -7099,6 +7137,8 @@ extension on TranslationsEs {
 			'fasts.homeTitle' => ({required Object day, required Object total}) => 'Ayuno · día ${day} de ${total}',
 			'fasts.homeText' => ({required Object time}) => 'Este día termina a las ${time}',
 			'received.title' => 'Informes recibidos',
+			_ => null,
+		} ?? switch (path) {
 			'received.subtitle' => 'Enviados por tus discípulos en la app',
 			'received.unreadCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} nuevo', other: '${n} nuevos', ), 
 			'received.empty' => 'Aún no has recibido ningún informe. Cuando un discípulo te envíe el suyo en la app, llegará aquí.',
@@ -7113,8 +7153,6 @@ extension on TranslationsEs {
 			'received.suggestions.0' => '¡Qué fidelidad, sigue así!',
 			'received.suggestions.1' => 'Oro por ti.',
 			'received.suggestions.2' => '¡Que Dios te fortalezca!',
-			_ => null,
-		} ?? switch (path) {
 			'received.suggestions.3' => 'Bravo por tu perseverancia.',
 			'received.hint' => 'Escribe tu ánimo…',
 			'received.send' => 'Enviar',

@@ -1887,7 +1887,23 @@
       "listenFrom": "从这里听",
       "seeNote": "查看笔记",
       "seeTags": "查看标签",
-      "tabs": "你对这些经文要做的事"
+      "tabs": "你对这些经文要做的事",
+      "editor": {
+        "title": "我的笔记",
+        "hint": "写下这段经文对你说的话……",
+        "saved": "笔记已保存",
+        "deleted": "笔记已删除",
+        "saveFailed": "无法保存笔记，请再试一次。",
+        "delete": "删除笔记",
+        "deleteTitle": "删除这条笔记？",
+        "deleteText": "它将从你的手机中删除。",
+        "draftTitle": "保留草稿吗？",
+        "saveDraft": "保存",
+        "discard": "不保存并离开",
+        "keepWriting": "继续书写",
+        "more": "更多选项",
+        "quoteOffline": "离线时无法显示这段经文的文字。"
+      }
     }
   },
   "profilePhoto": {

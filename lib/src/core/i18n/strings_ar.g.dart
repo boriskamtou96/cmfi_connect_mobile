@@ -4121,6 +4121,7 @@ class _Translations$bible$v2$ar extends Translations$bible$v2$fr {
 	@override String get seeNote => 'اعرض الملاحظة';
 	@override String get seeTags => 'اعرض الوسوم';
 	@override String get tabs => 'ما تفعله بهذه الآيات';
+	@override late final _Translations$bible$v2$editor$ar editor = _Translations$bible$v2$editor$ar._(_root);
 }
 
 // Path: seekFirst.shield
@@ -4903,6 +4904,29 @@ class _Translations$prayer$importunity$inviteSheet$ar extends Translations$praye
 		many: 'تم إرسال ${n} دعوة',
 		other: 'تم إرسال ${n} دعوة',
 	);
+}
+
+// Path: bible.v2.editor
+class _Translations$bible$v2$editor$ar extends Translations$bible$v2$editor$fr {
+	_Translations$bible$v2$editor$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ملاحظتي';
+	@override String get hint => 'اكتب ما يقوله لك هذا المقطع…';
+	@override String get saved => 'تم حفظ الملاحظة';
+	@override String get deleted => 'تم حذف الملاحظة';
+	@override String get saveFailed => 'تعذّر حفظ الملاحظة. حاول مرة أخرى.';
+	@override String get delete => 'حذف الملاحظة';
+	@override String get deleteTitle => 'حذف هذه الملاحظة؟';
+	@override String get deleteText => 'ستُمحى من هاتفك.';
+	@override String get draftTitle => 'هل تحتفظ بالمسوّدة؟';
+	@override String get saveDraft => 'حفظ';
+	@override String get discard => 'الخروج دون حفظ';
+	@override String get keepWriting => 'متابعة الكتابة';
+	@override String get more => 'خيارات أخرى';
+	@override String get quoteOffline => 'نص المقطع غير متاح بدون اتصال.';
 }
 
 // Path: journey.steps.firstReport
@@ -7072,6 +7096,22 @@ extension on TranslationsAr {
 			'bible.v2.seeNote' => 'اعرض الملاحظة',
 			'bible.v2.seeTags' => 'اعرض الوسوم',
 			'bible.v2.tabs' => 'ما تفعله بهذه الآيات',
+			'bible.v2.editor.title' => 'ملاحظتي',
+			'bible.v2.editor.hint' => 'اكتب ما يقوله لك هذا المقطع…',
+			'bible.v2.editor.saved' => 'تم حفظ الملاحظة',
+			'bible.v2.editor.deleted' => 'تم حذف الملاحظة',
+			'bible.v2.editor.saveFailed' => 'تعذّر حفظ الملاحظة. حاول مرة أخرى.',
+			'bible.v2.editor.delete' => 'حذف الملاحظة',
+			'bible.v2.editor.deleteTitle' => 'حذف هذه الملاحظة؟',
+			'bible.v2.editor.deleteText' => 'ستُمحى من هاتفك.',
+			_ => null,
+		} ?? switch (path) {
+			'bible.v2.editor.draftTitle' => 'هل تحتفظ بالمسوّدة؟',
+			'bible.v2.editor.saveDraft' => 'حفظ',
+			'bible.v2.editor.discard' => 'الخروج دون حفظ',
+			'bible.v2.editor.keepWriting' => 'متابعة الكتابة',
+			'bible.v2.editor.more' => 'خيارات أخرى',
+			'bible.v2.editor.quoteOffline' => 'نص المقطع غير متاح بدون اتصال.',
 			'profilePhoto.title' => 'صورة الملف الشخصي',
 			'profilePhoto.add' => 'إضافة صورة للملف الشخصي',
 			'profilePhoto.change' => 'تغيير صورة الملف الشخصي',
@@ -7080,8 +7120,6 @@ extension on TranslationsAr {
 			'profilePhoto.gallery' => 'الاختيار من المعرض',
 			'profilePhoto.remove' => 'إزالة الصورة',
 			'profilePhoto.cropTitle' => 'اقتصاص صورتك',
-			_ => null,
-		} ?? switch (path) {
 			'profilePhoto.cropHint' => 'حرّك الصورة وكبّرها بأصابعك.',
 			'profilePhoto.use' => 'استخدام هذه الصورة',
 			'profilePhoto.unreadable' => 'تعذّر فتح هذه الصورة. اختر صورة أخرى.',
@@ -7580,6 +7618,8 @@ extension on TranslationsAr {
 			'fasts.homeTitle' => ({required Object day, required Object total}) => 'صوم · اليوم ${day} من ${total}',
 			'fasts.homeText' => ({required Object time}) => 'ينتهي هذا اليوم عند ${time}',
 			'received.title' => 'التقارير المستلمة',
+			_ => null,
+		} ?? switch (path) {
 			'received.subtitle' => 'أرسلها تلاميذك في التطبيق',
 			'received.unreadCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا جديد', one: 'تقرير جديد', two: 'تقريران جديدان', few: '${n} تقارير جديدة', many: '${n} تقريرًا جديدًا', other: '${n} تقرير جديد', ), 
 			'received.empty' => 'لم تستلم أي تقرير بعد. عندما يرسل لك تلميذ تقريره في التطبيق، يصل إلى هنا.',
@@ -7594,8 +7634,6 @@ extension on TranslationsAr {
 			'received.suggestions.0' => 'أمانة جميلة، واصل!',
 			'received.suggestions.1' => 'أنا أصلّي من أجلك.',
 			'received.suggestions.2' => 'ليقوّك الله!',
-			_ => null,
-		} ?? switch (path) {
 			'received.suggestions.3' => 'أحسنت على مثابرتك.',
 			'received.hint' => 'اكتب كلمة تشجيع…',
 			'received.send' => 'إرسال',

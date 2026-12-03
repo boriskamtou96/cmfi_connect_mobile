@@ -7826,6 +7826,8 @@ class Translations$bible$v2$fr {
 
 	/// fr: 'Ce que tu fais de ces versets'
 	String get tabs => 'Ce que tu fais de ces versets';
+
+	late final Translations$bible$v2$editor$fr editor = Translations$bible$v2$editor$fr.internal(_root);
 }
 
 // Path: seekFirst.shield
@@ -8986,6 +8988,57 @@ class Translations$prayer$importunity$inviteSheet$fr {
 		one: '${n} invitation envoyée',
 		other: '${n} invitations envoyées',
 	);
+}
+
+// Path: bible.v2.editor
+class Translations$bible$v2$editor$fr {
+	Translations$bible$v2$editor$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Ma note'
+	String get title => 'Ma note';
+
+	/// fr: 'Écris ce que ce passage te dit…'
+	String get hint => 'Écris ce que ce passage te dit…';
+
+	/// fr: 'Note enregistrée'
+	String get saved => 'Note enregistrée';
+
+	/// fr: 'Note supprimée'
+	String get deleted => 'Note supprimée';
+
+	/// fr: 'La note n'a pas pu être enregistrée. Réessaie.'
+	String get saveFailed => 'La note n\'a pas pu être enregistrée. Réessaie.';
+
+	/// fr: 'Supprimer la note'
+	String get delete => 'Supprimer la note';
+
+	/// fr: 'Supprimer cette note ?'
+	String get deleteTitle => 'Supprimer cette note ?';
+
+	/// fr: 'Elle sera effacée de ton téléphone.'
+	String get deleteText => 'Elle sera effacée de ton téléphone.';
+
+	/// fr: 'Garder le brouillon ?'
+	String get draftTitle => 'Garder le brouillon ?';
+
+	/// fr: 'Enregistrer'
+	String get saveDraft => 'Enregistrer';
+
+	/// fr: 'Quitter sans enregistrer'
+	String get discard => 'Quitter sans enregistrer';
+
+	/// fr: 'Continuer d'écrire'
+	String get keepWriting => 'Continuer d\'écrire';
+
+	/// fr: 'Plus d'options'
+	String get more => 'Plus d\'options';
+
+	/// fr: 'Le texte du passage n'est pas disponible sans connexion.'
+	String get quoteOffline => 'Le texte du passage n\'est pas disponible sans connexion.';
 }
 
 // Path: journey.steps.firstReport
@@ -11383,6 +11436,22 @@ extension on Translations {
 			'bible.v2.seeNote' => 'Voir la note',
 			'bible.v2.seeTags' => 'Voir les étiquettes',
 			'bible.v2.tabs' => 'Ce que tu fais de ces versets',
+			'bible.v2.editor.title' => 'Ma note',
+			'bible.v2.editor.hint' => 'Écris ce que ce passage te dit…',
+			'bible.v2.editor.saved' => 'Note enregistrée',
+			'bible.v2.editor.deleted' => 'Note supprimée',
+			'bible.v2.editor.saveFailed' => 'La note n\'a pas pu être enregistrée. Réessaie.',
+			'bible.v2.editor.delete' => 'Supprimer la note',
+			'bible.v2.editor.deleteTitle' => 'Supprimer cette note ?',
+			'bible.v2.editor.deleteText' => 'Elle sera effacée de ton téléphone.',
+			_ => null,
+		} ?? switch (path) {
+			'bible.v2.editor.draftTitle' => 'Garder le brouillon ?',
+			'bible.v2.editor.saveDraft' => 'Enregistrer',
+			'bible.v2.editor.discard' => 'Quitter sans enregistrer',
+			'bible.v2.editor.keepWriting' => 'Continuer d\'écrire',
+			'bible.v2.editor.more' => 'Plus d\'options',
+			'bible.v2.editor.quoteOffline' => 'Le texte du passage n\'est pas disponible sans connexion.',
 			'profilePhoto.title' => 'Photo de profil',
 			'profilePhoto.add' => 'Ajouter une photo de profil',
 			'profilePhoto.change' => 'Changer la photo de profil',
@@ -11391,8 +11460,6 @@ extension on Translations {
 			'profilePhoto.gallery' => 'Choisir dans la galerie',
 			'profilePhoto.remove' => 'Retirer la photo',
 			'profilePhoto.cropTitle' => 'Recadre ta photo',
-			_ => null,
-		} ?? switch (path) {
 			'profilePhoto.cropHint' => 'Déplace et agrandis la photo avec tes doigts.',
 			'profilePhoto.use' => 'Utiliser cette photo',
 			'profilePhoto.unreadable' => 'Impossible d\'ouvrir cette image. Choisis-en une autre.',
@@ -11891,6 +11958,8 @@ extension on Translations {
 			'fasts.homeTitle' => ({required Object day, required Object total}) => 'Jeûne · jour ${day} sur ${total}',
 			'fasts.homeText' => ({required Object time}) => 'Ce jour s\'achève à ${time}',
 			'received.title' => 'Comptes rendus reçus',
+			_ => null,
+		} ?? switch (path) {
 			'received.subtitle' => 'Envoyés par tes disciples dans l\'app',
 			'received.unreadCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} nouveau', other: '${n} nouveaux', ), 
 			'received.empty' => 'Aucun compte rendu reçu pour l\'instant. Quand un disciple t\'envoie le sien dans l\'app, il arrive ici.',
@@ -11905,8 +11974,6 @@ extension on Translations {
 			'received.suggestions.0' => 'Belle fidélité, continue !',
 			'received.suggestions.1' => 'Je prie pour toi.',
 			'received.suggestions.2' => 'Que Dieu te fortifie !',
-			_ => null,
-		} ?? switch (path) {
 			'received.suggestions.3' => 'Bravo pour ta persévérance.',
 			'received.hint' => 'Écris ton encouragement…',
 			'received.send' => 'Envoyer',

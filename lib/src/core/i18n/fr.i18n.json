@@ -1940,7 +1940,23 @@
       "listenFrom": "Écouter d'ici",
       "seeNote": "Voir la note",
       "seeTags": "Voir les étiquettes",
-      "tabs": "Ce que tu fais de ces versets"
+      "tabs": "Ce que tu fais de ces versets",
+      "editor": {
+        "title": "Ma note",
+        "hint": "Écris ce que ce passage te dit…",
+        "saved": "Note enregistrée",
+        "deleted": "Note supprimée",
+        "saveFailed": "La note n'a pas pu être enregistrée. Réessaie.",
+        "delete": "Supprimer la note",
+        "deleteTitle": "Supprimer cette note ?",
+        "deleteText": "Elle sera effacée de ton téléphone.",
+        "draftTitle": "Garder le brouillon ?",
+        "saveDraft": "Enregistrer",
+        "discard": "Quitter sans enregistrer",
+        "keepWriting": "Continuer d'écrire",
+        "more": "Plus d'options",
+        "quoteOffline": "Le texte du passage n'est pas disponible sans connexion."
+      }
     }
   },
   "profilePhoto": {

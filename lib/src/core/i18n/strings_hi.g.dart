@@ -3722,6 +3722,7 @@ class _Translations$bible$v2$hi extends Translations$bible$v2$fr {
 	@override String get seeNote => 'नोट देखो';
 	@override String get seeTags => 'टैग देखो';
 	@override String get tabs => 'इन आयतों के साथ तुम क्या करोगे';
+	@override late final _Translations$bible$v2$editor$hi editor = _Translations$bible$v2$editor$hi._(_root);
 }
 
 // Path: seekFirst.shield
@@ -4421,6 +4422,29 @@ class _Translations$prayer$importunity$inviteSheet$hi extends Translations$praye
 		one: '${n} न्योता भेजा गया',
 		other: '${n} न्योते भेजे गए',
 	);
+}
+
+// Path: bible.v2.editor
+class _Translations$bible$v2$editor$hi extends Translations$bible$v2$editor$fr {
+	_Translations$bible$v2$editor$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'मेरा नोट';
+	@override String get hint => 'लिखो कि यह अंश तुमसे क्या कहता है…';
+	@override String get saved => 'नोट सहेजा गया';
+	@override String get deleted => 'नोट हटाया गया';
+	@override String get saveFailed => 'नोट सहेजा नहीं जा सका। फिर से कोशिश करो।';
+	@override String get delete => 'नोट हटाएँ';
+	@override String get deleteTitle => 'यह नोट हटाएँ?';
+	@override String get deleteText => 'यह तुम्हारे फ़ोन से मिट जाएगा।';
+	@override String get draftTitle => 'ड्राफ़्ट रखें?';
+	@override String get saveDraft => 'सहेजें';
+	@override String get discard => 'बिना सहेजे बाहर निकलें';
+	@override String get keepWriting => 'लिखते रहो';
+	@override String get more => 'और विकल्प';
+	@override String get quoteOffline => 'ऑफ़लाइन होने पर अंश का पाठ उपलब्ध नहीं है।';
 }
 
 // Path: journey.steps.firstReport
@@ -6590,6 +6614,22 @@ extension on TranslationsHi {
 			'bible.v2.seeNote' => 'नोट देखो',
 			'bible.v2.seeTags' => 'टैग देखो',
 			'bible.v2.tabs' => 'इन आयतों के साथ तुम क्या करोगे',
+			'bible.v2.editor.title' => 'मेरा नोट',
+			'bible.v2.editor.hint' => 'लिखो कि यह अंश तुमसे क्या कहता है…',
+			'bible.v2.editor.saved' => 'नोट सहेजा गया',
+			'bible.v2.editor.deleted' => 'नोट हटाया गया',
+			'bible.v2.editor.saveFailed' => 'नोट सहेजा नहीं जा सका। फिर से कोशिश करो।',
+			'bible.v2.editor.delete' => 'नोट हटाएँ',
+			'bible.v2.editor.deleteTitle' => 'यह नोट हटाएँ?',
+			'bible.v2.editor.deleteText' => 'यह तुम्हारे फ़ोन से मिट जाएगा।',
+			_ => null,
+		} ?? switch (path) {
+			'bible.v2.editor.draftTitle' => 'ड्राफ़्ट रखें?',
+			'bible.v2.editor.saveDraft' => 'सहेजें',
+			'bible.v2.editor.discard' => 'बिना सहेजे बाहर निकलें',
+			'bible.v2.editor.keepWriting' => 'लिखते रहो',
+			'bible.v2.editor.more' => 'और विकल्प',
+			'bible.v2.editor.quoteOffline' => 'ऑफ़लाइन होने पर अंश का पाठ उपलब्ध नहीं है।',
 			'profilePhoto.title' => 'प्रोफ़ाइल फ़ोटो',
 			'profilePhoto.add' => 'प्रोफ़ाइल फ़ोटो जोड़ें',
 			'profilePhoto.change' => 'प्रोफ़ाइल फ़ोटो बदलें',
@@ -6598,8 +6638,6 @@ extension on TranslationsHi {
 			'profilePhoto.gallery' => 'गैलरी से चुनें',
 			'profilePhoto.remove' => 'फ़ोटो हटाएँ',
 			'profilePhoto.cropTitle' => 'अपनी फ़ोटो काटें',
-			_ => null,
-		} ?? switch (path) {
 			'profilePhoto.cropHint' => 'उंगलियों से फ़ोटो को खिसकाएँ और बड़ा करें।',
 			'profilePhoto.use' => 'यह फ़ोटो इस्तेमाल करें',
 			'profilePhoto.unreadable' => 'यह तस्वीर नहीं खुल सकती। कोई दूसरी चुनें।',
@@ -7098,6 +7136,8 @@ extension on TranslationsHi {
 			'fasts.homeTitle' => ({required Object day, required Object total}) => 'उपवास · दिन ${day}/${total}',
 			'fasts.homeText' => ({required Object time}) => 'यह दिन ${time} पर पूरा होगा',
 			'received.title' => 'मिली रिपोर्टें',
+			_ => null,
+		} ?? switch (path) {
 			'received.subtitle' => 'आपके शिष्यों ने ऐप में भेजीं',
 			'received.unreadCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} नई', other: '${n} नई', ), 
 			'received.empty' => 'अभी तक कोई रिपोर्ट नहीं मिली। जब कोई शिष्य ऐप में अपनी रिपोर्ट भेजेगा, वह यहाँ आएगी।',
@@ -7112,8 +7152,6 @@ extension on TranslationsHi {
 			'received.suggestions.0' => 'सुंदर विश्वासयोग्यता, जारी रखें!',
 			'received.suggestions.1' => 'मैं आपके लिए प्रार्थना में हूँ।',
 			'received.suggestions.2' => 'परमेश्वर आपको सामर्थ दे!',
-			_ => null,
-		} ?? switch (path) {
 			'received.suggestions.3' => 'आपकी लगन के लिए शाबाश।',
 			'received.hint' => 'अपना प्रोत्साहन लिखें…',
 			'received.send' => 'भेजें',

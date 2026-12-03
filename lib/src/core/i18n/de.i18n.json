@@ -1940,7 +1940,23 @@
       "listenFrom": "Ab hier anhören",
       "seeNote": "Notiz ansehen",
       "seeTags": "Schlagwörter ansehen",
-      "tabs": "Was du mit diesen Versen machst"
+      "tabs": "Was du mit diesen Versen machst",
+      "editor": {
+        "title": "Meine Notiz",
+        "hint": "Schreib auf, was dir diese Stelle sagt …",
+        "saved": "Notiz gespeichert",
+        "deleted": "Notiz gelöscht",
+        "saveFailed": "Die Notiz konnte nicht gespeichert werden. Versuch es noch einmal.",
+        "delete": "Notiz löschen",
+        "deleteTitle": "Diese Notiz löschen?",
+        "deleteText": "Sie wird von deinem Telefon gelöscht.",
+        "draftTitle": "Entwurf behalten?",
+        "saveDraft": "Speichern",
+        "discard": "Ohne Speichern verlassen",
+        "keepWriting": "Weiterschreiben",
+        "more": "Weitere Optionen",
+        "quoteOffline": "Der Text der Stelle ist offline nicht verfügbar."
+      }
     }
   },
   "profilePhoto": {

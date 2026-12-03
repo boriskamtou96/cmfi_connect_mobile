@@ -3723,6 +3723,7 @@ class _Translations$bible$v2$de extends Translations$bible$v2$fr {
 	@override String get seeNote => 'Notiz ansehen';
 	@override String get seeTags => 'Schlagwörter ansehen';
 	@override String get tabs => 'Was du mit diesen Versen machst';
+	@override late final _Translations$bible$v2$editor$de editor = _Translations$bible$v2$editor$de._(_root);
 }
 
 // Path: seekFirst.shield
@@ -4422,6 +4423,29 @@ class _Translations$prayer$importunity$inviteSheet$de extends Translations$praye
 		one: '${n} Einladung gesendet',
 		other: '${n} Einladungen gesendet',
 	);
+}
+
+// Path: bible.v2.editor
+class _Translations$bible$v2$editor$de extends Translations$bible$v2$editor$fr {
+	_Translations$bible$v2$editor$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Meine Notiz';
+	@override String get hint => 'Schreib auf, was dir diese Stelle sagt …';
+	@override String get saved => 'Notiz gespeichert';
+	@override String get deleted => 'Notiz gelöscht';
+	@override String get saveFailed => 'Die Notiz konnte nicht gespeichert werden. Versuch es noch einmal.';
+	@override String get delete => 'Notiz löschen';
+	@override String get deleteTitle => 'Diese Notiz löschen?';
+	@override String get deleteText => 'Sie wird von deinem Telefon gelöscht.';
+	@override String get draftTitle => 'Entwurf behalten?';
+	@override String get saveDraft => 'Speichern';
+	@override String get discard => 'Ohne Speichern verlassen';
+	@override String get keepWriting => 'Weiterschreiben';
+	@override String get more => 'Weitere Optionen';
+	@override String get quoteOffline => 'Der Text der Stelle ist offline nicht verfügbar.';
 }
 
 // Path: journey.steps.firstReport
@@ -6591,6 +6615,22 @@ extension on TranslationsDe {
 			'bible.v2.seeNote' => 'Notiz ansehen',
 			'bible.v2.seeTags' => 'Schlagwörter ansehen',
 			'bible.v2.tabs' => 'Was du mit diesen Versen machst',
+			'bible.v2.editor.title' => 'Meine Notiz',
+			'bible.v2.editor.hint' => 'Schreib auf, was dir diese Stelle sagt …',
+			'bible.v2.editor.saved' => 'Notiz gespeichert',
+			'bible.v2.editor.deleted' => 'Notiz gelöscht',
+			'bible.v2.editor.saveFailed' => 'Die Notiz konnte nicht gespeichert werden. Versuch es noch einmal.',
+			'bible.v2.editor.delete' => 'Notiz löschen',
+			'bible.v2.editor.deleteTitle' => 'Diese Notiz löschen?',
+			'bible.v2.editor.deleteText' => 'Sie wird von deinem Telefon gelöscht.',
+			_ => null,
+		} ?? switch (path) {
+			'bible.v2.editor.draftTitle' => 'Entwurf behalten?',
+			'bible.v2.editor.saveDraft' => 'Speichern',
+			'bible.v2.editor.discard' => 'Ohne Speichern verlassen',
+			'bible.v2.editor.keepWriting' => 'Weiterschreiben',
+			'bible.v2.editor.more' => 'Weitere Optionen',
+			'bible.v2.editor.quoteOffline' => 'Der Text der Stelle ist offline nicht verfügbar.',
 			'profilePhoto.title' => 'Profilbild',
 			'profilePhoto.add' => 'Profilbild hinzufügen',
 			'profilePhoto.change' => 'Profilbild ändern',
@@ -6599,8 +6639,6 @@ extension on TranslationsDe {
 			'profilePhoto.gallery' => 'Aus der Galerie wählen',
 			'profilePhoto.remove' => 'Foto entfernen',
 			'profilePhoto.cropTitle' => 'Foto zuschneiden',
-			_ => null,
-		} ?? switch (path) {
 			'profilePhoto.cropHint' => 'Verschiebe und vergrößere das Foto mit deinen Fingern.',
 			'profilePhoto.use' => 'Dieses Foto verwenden',
 			'profilePhoto.unreadable' => 'Dieses Bild lässt sich nicht öffnen. Wähle ein anderes.',
@@ -7099,6 +7137,8 @@ extension on TranslationsDe {
 			'fasts.homeTitle' => ({required Object day, required Object total}) => 'Fasten · Tag ${day} von ${total}',
 			'fasts.homeText' => ({required Object time}) => 'Dieser Tag endet um ${time}',
 			'received.title' => 'Erhaltene Berichte',
+			_ => null,
+		} ?? switch (path) {
 			'received.subtitle' => 'Von deinen Jüngern in der App gesendet',
 			'received.unreadCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} neuer', other: '${n} neue', ), 
 			'received.empty' => 'Noch kein Bericht erhalten. Wenn dir ein Jünger seinen in der App sendet, kommt er hier an.',
@@ -7113,8 +7153,6 @@ extension on TranslationsDe {
 			'received.suggestions.0' => 'Schöne Treue, mach weiter!',
 			'received.suggestions.1' => 'Ich bete für dich.',
 			'received.suggestions.2' => 'Gott stärke dich!',
-			_ => null,
-		} ?? switch (path) {
 			'received.suggestions.3' => 'Bravo für deine Ausdauer.',
 			'received.hint' => 'Schreib deine Ermutigung…',
 			'received.send' => 'Senden',

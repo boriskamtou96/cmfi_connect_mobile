@@ -13,6 +13,7 @@ import 'package:cmfi_connect/src/features/bible/application/bible_tags.dart';
 import 'package:cmfi_connect/src/features/bible/application/reader_v2.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible_version.dart';
+import 'package:cmfi_connect/src/features/bible/presentation/note_editor_screen.dart';
 import 'package:cmfi_connect/src/features/bible/presentation/widgets/chapter_view.dart';
 import 'package:cmfi_connect/src/features/bible/presentation/widgets/verse_actions.dart';
 import 'package:cmfi_connect/src/features/bible/presentation/widgets/verse_panel.dart';
@@ -306,9 +307,9 @@ void main() {
     final sign = tester.getCenter(find.byTooltip('Voir la note'));
     await tester.tapAt(sign + const Offset(-20, 0));
     await tester.pumpAndSettle();
-    // no callback for the signs yet (Tasks 6, 7, 9): the verse is selected
-    expect(find.byType(VersePanel), findsOneWidget);
-    expect(find.text('Jean 3:16'), findsWidgets);
+    // the feather opens the note (Task 6)
+    expect(find.byType(NoteEditorScreen), findsOneWidget);
+    expect(find.text('Pour moi aussi'), findsOneWidget);
   });
 
   testWidgets('v2 off: no sign, even with notes', (tester) async {

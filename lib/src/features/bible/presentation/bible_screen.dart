@@ -249,6 +249,36 @@ class _Reader extends HookConsumerWidget {
       return '$words\n${label(verses)} (${version.abbreviation})';
     }
 
+    void toggle(BibleVerse verse) {
+      HapticFeedback.selectionClick();
+      final next = {...selected.value};
+      if (!next.remove(verse.number)) {
+        next.add(verse.number);
+      }
+      selected.value = next;
+    }
+
+    // the feather of a verse: the note that covers it
+    Future<void> openNoteOf(BibleVerse verse) async {
+      final kept = ref
+          .read(bibleNotesProvider.notifier)
+          .covering(BibleRef(current.book, current.chapter, verse.number));
+      if (kept == null) {
+        toggle(verse);
+        return;
+      }
+      await context.router.push(
+        NoteEditorRoute(
+          book: kept.book,
+          chapter: kept.chapter,
+          first: kept.first,
+          last: kept.last,
+          version: kept.version,
+          quote: kept.quote,
+        ),
+      );
+    }
+
     Future<void> act(VerseAction action, [BuildContext? anchor]) async {
       final verses = selectedVerses();
       if (verses.isEmpty) {
@@ -356,8 +386,27 @@ class _Reader extends HookConsumerWidget {
             current.chapterRef,
           ], verse: verses.map((verse) => verse.number).reduce(min));
         case NoteVerses():
-          // Task 6: the note editor
-          return;
+          final numbers = [for (final verse in verses) verse.number];
+          // a verse inside a noted passage opens that note
+          final kept = ref
+              .read(bibleNotesProvider.notifier)
+              .covering(BibleRef(current.book, current.chapter, numbers.first));
+          await context.router.push(
+            NoteEditorRoute(
+              book: current.book,
+              chapter: current.chapter,
+              first: kept?.first ?? numbers.reduce(min),
+              last: kept?.last ?? numbers.reduce(max),
+              version: kept?.version ?? version.abbreviation,
+              quote:
+                  kept?.quote ??
+                  (verses.length == 1
+                      ? verses.single.text
+                      : verses
+                            .map((verse) => '${verse.number} ${verse.text}')
+                            .join(' ')),
+            ),
+          );
         case TagVerses():
           // Task 7: the tag sheet
           return;
@@ -463,18 +512,19 @@ class _Reader extends HookConsumerWidget {
                             onFocused: ref
                                 .read(bibleFocusProvider.notifier)
                                 .clear,
-                            onTapVerse: (verse) {
-                              HapticFeedback.selectionClick();
-                              final next = {...selected.value};
-                              if (!next.remove(verse.number)) {
-                                next.add(verse.number);
-                              }
-                              selected.value = next;
-                            },
-                            // Task 9: « Autour » on that verse (until then,
-                            // Tasks 6 and 7: the note, the tags); without a
-                            // callback, a tap on a sign selects the verse
-                            onTapSign: null,
+                            onTapVerse: toggle,
+                            // the feather opens the note; the tags (Task 7)
+                            // and « Autour » (Task 9) come later: until then
+                            // a tap on their sign selects the verse
+                            onTapSign: v2
+                                ? (verse, sign) {
+                                    if (sign == VerseSign.note) {
+                                      openNoteOf(verse);
+                                    } else {
+                                      toggle(verse);
+                                    }
+                                  }
+                                : null,
                             // the panel closes on a tap beside the verses
                             onTapOutside: v2 && selected.value.isNotEmpty
                                 ? () => selected.value = {}

@@ -1593,6 +1593,121 @@ class NewItemRouteArgs {
 }
 
 /// generated route for
+/// [NoteEditorScreen]
+class NoteEditorRoute extends PageRouteInfo<NoteEditorRouteArgs> {
+  NoteEditorRoute({
+    String book = '',
+    int chapter = 1,
+    int first = 1,
+    int last = 1,
+    String version = '',
+    String quote = '',
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         NoteEditorRoute.name,
+         args: NoteEditorRouteArgs(
+           book: book,
+           chapter: chapter,
+           first: first,
+           last: last,
+           version: version,
+           quote: quote,
+           key: key,
+         ),
+         rawQueryParams: {
+           'book': book,
+           'chapter': chapter,
+           'first': first,
+           'last': last,
+           'version': version,
+         },
+         initialChildren: children,
+       );
+
+  static const String name = 'NoteEditorRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final queryParams = data.queryParams;
+      final args = data.argsAs<NoteEditorRouteArgs>(
+        orElse: () => NoteEditorRouteArgs(
+          book: queryParams.getString('book', ''),
+          chapter: queryParams.getInt('chapter', 1),
+          first: queryParams.getInt('first', 1),
+          last: queryParams.getInt('last', 1),
+          version: queryParams.getString('version', ''),
+        ),
+      );
+      return NoteEditorScreen(
+        book: args.book,
+        chapter: args.chapter,
+        first: args.first,
+        last: args.last,
+        version: args.version,
+        quote: args.quote,
+        key: args.key,
+      );
+    },
+  );
+}
+
+class NoteEditorRouteArgs {
+  const NoteEditorRouteArgs({
+    this.book = '',
+    this.chapter = 1,
+    this.first = 1,
+    this.last = 1,
+    this.version = '',
+    this.quote = '',
+    this.key,
+  });
+
+  final String book;
+
+  final int chapter;
+
+  final int first;
+
+  final int last;
+
+  final String version;
+
+  final String quote;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'NoteEditorRouteArgs{book: $book, chapter: $chapter, first: $first, last: $last, version: $version, quote: $quote, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! NoteEditorRouteArgs) return false;
+    return book == other.book &&
+        chapter == other.chapter &&
+        first == other.first &&
+        last == other.last &&
+        version == other.version &&
+        quote == other.quote &&
+        key == other.key;
+  }
+
+  @override
+  int get hashCode =>
+      book.hashCode ^
+      chapter.hashCode ^
+      first.hashCode ^
+      last.hashCode ^
+      version.hashCode ^
+      quote.hashCode ^
+      key.hashCode;
+}
+
+/// generated route for
 /// [NotificationScreen]
 class NotificationRoute extends PageRouteInfo<NotificationRouteArgs> {
   NotificationRoute({

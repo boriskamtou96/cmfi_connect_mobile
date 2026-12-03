@@ -70,8 +70,14 @@ abstract class _$CompareVersions extends $Notifier<List<String>> {
   }
 }
 
+/// Verses [first]..[last] of [book] [chapter] in [versionId], joined by a
+/// space (numbered when there are several, like the text copied).
+
 @ProviderFor(comparedPassage)
 final comparedPassageProvider = ComparedPassageFamily._();
+
+/// Verses [first]..[last] of [book] [chapter] in [versionId], joined by a
+/// space (numbered when there are several, like the text copied).
 
 final class ComparedPassageProvider
     extends
@@ -81,6 +87,8 @@ final class ComparedPassageProvider
           FutureOr<ComparedPassage>
         >
     with $FutureModifier<ComparedPassage>, $FutureProvider<ComparedPassage> {
+  /// Verses [first]..[last] of [book] [chapter] in [versionId], joined by a
+  /// space (numbered when there are several, like the text copied).
   ComparedPassageProvider._({
     required ComparedPassageFamily super.from,
     required (String, String, int, int, int) super.argument,
@@ -134,6 +142,9 @@ final class ComparedPassageProvider
 
 String _$comparedPassageHash() => r'52578dc3b1c104e14b7b06198b4c7faae7d81679';
 
+/// Verses [first]..[last] of [book] [chapter] in [versionId], joined by a
+/// space (numbered when there are several, like the text copied).
+
 final class ComparedPassageFamily extends $Family
     with
         $FunctionalFamilyOverride<
@@ -148,6 +159,9 @@ final class ComparedPassageFamily extends $Family
         $allTransitiveDependencies: null,
         isAutoDispose: true,
       );
+
+  /// Verses [first]..[last] of [book] [chapter] in [versionId], joined by a
+  /// space (numbered when there are several, like the text copied).
 
   ComparedPassageProvider call(
     String versionId,

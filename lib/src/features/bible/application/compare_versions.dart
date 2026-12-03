@@ -72,11 +72,11 @@ final class ComparedOffline extends ComparedPassage {
   const ComparedOffline();
 }
 
-/// Verses [first]..[last] of [book] [chapter] in [versionId], joined by a
-/// space (numbered when there are several, like the text copied).
 // a failure is shown at once (the sheet offers to try again), not retried
 Duration? _noRetry(int retryCount, Object error) => null;
 
+/// Verses [first]..[last] of [book] [chapter] in [versionId], joined by a
+/// space (numbered when there are several, like the text copied).
 @Riverpod(retry: _noRetry)
 Future<ComparedPassage> comparedPassage(
   Ref ref,
@@ -102,24 +102,53 @@ Future<ComparedPassage> comparedPassage(
   }
 }
 
-/// The chapter, answering at its first failure: the providers retry a
-/// failed read a few times, and offline the sheet must not wait for them.
+/// The chapter, answering at its first outcome. The chapter provider retries
+/// a failed read in the background: a failure is answered at once and the
+/// subscription closed, so nothing goes on asking behind a sheet that shows
+/// "offline" (a later attempt is the member's « Réessayer », which rebuilds
+/// this provider). A chapter still holding an earlier failure is invalidated
+/// first, so rebuilding really asks again.
 Future<BibleChapter> _chapter(
   Ref ref,
   String versionId,
   String book,
   int chapter,
 ) {
+  final provider = bibleChapterProvider(versionId, book, chapter);
+  // while retrying, the provider is loading and still holds its failure
+  StackTrace? stale;
+  if (ref.exists(provider) && ref.read(provider).hasError) {
+    stale = ref.read(provider).stackTrace;
+    ref.invalidate(provider);
+  }
   final done = Completer<BibleChapter>();
-  ref.listen(bibleChapterProvider(versionId, book, chapter), (_, next) {
+  void Function()? close;
+  var closeNow = false;
+  void finish() {
+    if (close != null) {
+      close();
+    } else {
+      closeNow = true; // answered while subscribing
+    }
+  }
+
+  final subscription = ref.listen(provider, (_, next) {
     if (done.isCompleted) {
       return;
     }
-    if (next.hasError) {
+    // a failure (even while the provider retries it), but not the one held
+    // before this attempt
+    if (next.hasError && !identical(next.stackTrace, stale)) {
       done.completeError(next.error!, next.stackTrace);
-    } else if (next.hasValue) {
+      finish();
+    } else if (!next.isLoading && next.hasValue) {
       done.complete(next.requireValue);
+      finish();
     }
   }, fireImmediately: true);
+  close = subscription.close;
+  if (closeNow) {
+    close();
+  }
   return done.future;
 }

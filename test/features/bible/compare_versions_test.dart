@@ -1,5 +1,6 @@
 import 'package:cmfi_connect/src/core/network/app_exception.dart';
 import 'package:cmfi_connect/src/core/storage/preferences.dart';
+import 'package:cmfi_connect/src/features/bible/application/bible_library.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_settings.dart';
 import 'package:cmfi_connect/src/features/bible/application/compare_versions.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible_version.dart';
@@ -110,6 +111,28 @@ void main() {
     final p = await ask(container, 'fra_ost', 16, 17);
     expect(p, isA<ComparedOffline>());
   });
+
+  test(
+    'retry after going offline asks again, even with the chapter alive',
+    () async {
+      api.offline = true;
+      // someone else keeps the chapter (and its failure) alive
+      final chapter = bibleChapterProvider('fra_ost', 'JHN', 3);
+      final keep = container.listen(chapter, (_, _) {});
+      addTearDown(keep.close);
+      expect(await ask(container, 'fra_ost', 16, 17), isA<ComparedOffline>());
+
+      api.offline = false;
+      container.invalidate(
+        comparedPassageProvider('fra_ost', 'JHN', 3, 16, 17),
+      );
+      final again = await container.read(
+        comparedPassageProvider('fra_ost', 'JHN', 3, 16, 17).future,
+      );
+      expect(again, isA<ComparedText>());
+      expect(api.chaptersAsked, ['fra_ost/JHN.3']);
+    },
+  );
 
   test('another error stays an error', () async {
     final failing = ProviderContainer(

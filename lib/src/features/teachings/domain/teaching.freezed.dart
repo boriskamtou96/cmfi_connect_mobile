@@ -952,7 +952,9 @@ $EventImageCopyWith<$Res>? get cover {
 /// @nodoc
 mixin _$TeachingCategory {
 
- int get id; String get name; String get slug; int get count;
+ int get id; String get name; String get slug; int get count;/// The category it sits under; null for a main one.
+ int? get parentId;/// Its sub-categories, each with its own messages (one level only).
+ List<TeachingCategory> get children;
 /// Create a copy of TeachingCategory
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -965,16 +967,16 @@ $TeachingCategoryCopyWith<TeachingCategory> get copyWith => _$TeachingCategoryCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TeachingCategory&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.count, count) || other.count == count));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TeachingCategory&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.count, count) || other.count == count)&&(identical(other.parentId, parentId) || other.parentId == parentId)&&const DeepCollectionEquality().equals(other.children, children));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,slug,count);
+int get hashCode => Object.hash(runtimeType,id,name,slug,count,parentId,const DeepCollectionEquality().hash(children));
 
 @override
 String toString() {
-  return 'TeachingCategory(id: $id, name: $name, slug: $slug, count: $count)';
+  return 'TeachingCategory(id: $id, name: $name, slug: $slug, count: $count, parentId: $parentId, children: $children)';
 }
 
 
@@ -985,7 +987,7 @@ abstract mixin class $TeachingCategoryCopyWith<$Res>  {
   factory $TeachingCategoryCopyWith(TeachingCategory value, $Res Function(TeachingCategory) _then) = _$TeachingCategoryCopyWithImpl;
 @useResult
 $Res call({
- int id, String name, String slug, int count
+ int id, String name, String slug, int count, int? parentId, List<TeachingCategory> children
 });
 
 
@@ -1002,13 +1004,15 @@ class _$TeachingCategoryCopyWithImpl<$Res>
 
 /// Create a copy of TeachingCategory
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? slug = null,Object? count = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? slug = null,Object? count = null,Object? parentId = freezed,Object? children = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
 as String,count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
-as int,
+as int,parentId: freezed == parentId ? _self.parentId : parentId // ignore: cast_nullable_to_non_nullable
+as int?,children: null == children ? _self.children : children // ignore: cast_nullable_to_non_nullable
+as List<TeachingCategory>,
   ));
 }
 
@@ -1093,10 +1097,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  String slug,  int count)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  String slug,  int count,  int? parentId,  List<TeachingCategory> children)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TeachingCategory() when $default != null:
-return $default(_that.id,_that.name,_that.slug,_that.count);case _:
+return $default(_that.id,_that.name,_that.slug,_that.count,_that.parentId,_that.children);case _:
   return orElse();
 
 }
@@ -1114,10 +1118,10 @@ return $default(_that.id,_that.name,_that.slug,_that.count);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  String slug,  int count)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  String slug,  int count,  int? parentId,  List<TeachingCategory> children)  $default,) {final _that = this;
 switch (_that) {
 case _TeachingCategory():
-return $default(_that.id,_that.name,_that.slug,_that.count);case _:
+return $default(_that.id,_that.name,_that.slug,_that.count,_that.parentId,_that.children);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1134,10 +1138,10 @@ return $default(_that.id,_that.name,_that.slug,_that.count);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  String slug,  int count)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  String slug,  int count,  int? parentId,  List<TeachingCategory> children)?  $default,) {final _that = this;
 switch (_that) {
 case _TeachingCategory() when $default != null:
-return $default(_that.id,_that.name,_that.slug,_that.count);case _:
+return $default(_that.id,_that.name,_that.slug,_that.count,_that.parentId,_that.children);case _:
   return null;
 
 }
@@ -1149,13 +1153,24 @@ return $default(_that.id,_that.name,_that.slug,_that.count);case _:
 @JsonSerializable()
 
 class _TeachingCategory implements TeachingCategory {
-  const _TeachingCategory({this.id = 0, required this.name, this.slug = '', this.count = 0});
+  const _TeachingCategory({this.id = 0, required this.name, this.slug = '', this.count = 0, this.parentId, final  List<TeachingCategory> children = const []}): _children = children;
   factory _TeachingCategory.fromJson(Map<String, dynamic> json) => _$TeachingCategoryFromJson(json);
 
 @override@JsonKey() final  int id;
 @override final  String name;
 @override@JsonKey() final  String slug;
 @override@JsonKey() final  int count;
+/// The category it sits under; null for a main one.
+@override final  int? parentId;
+/// Its sub-categories, each with its own messages (one level only).
+ final  List<TeachingCategory> _children;
+/// Its sub-categories, each with its own messages (one level only).
+@override@JsonKey() List<TeachingCategory> get children {
+  if (_children is EqualUnmodifiableListView) return _children;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_children);
+}
+
 
 /// Create a copy of TeachingCategory
 /// with the given fields replaced by the non-null parameter values.
@@ -1170,16 +1185,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TeachingCategory&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.count, count) || other.count == count));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TeachingCategory&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.count, count) || other.count == count)&&(identical(other.parentId, parentId) || other.parentId == parentId)&&const DeepCollectionEquality().equals(other._children, _children));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,slug,count);
+int get hashCode => Object.hash(runtimeType,id,name,slug,count,parentId,const DeepCollectionEquality().hash(_children));
 
 @override
 String toString() {
-  return 'TeachingCategory(id: $id, name: $name, slug: $slug, count: $count)';
+  return 'TeachingCategory(id: $id, name: $name, slug: $slug, count: $count, parentId: $parentId, children: $children)';
 }
 
 
@@ -1190,7 +1205,7 @@ abstract mixin class _$TeachingCategoryCopyWith<$Res> implements $TeachingCatego
   factory _$TeachingCategoryCopyWith(_TeachingCategory value, $Res Function(_TeachingCategory) _then) = __$TeachingCategoryCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String name, String slug, int count
+ int id, String name, String slug, int count, int? parentId, List<TeachingCategory> children
 });
 
 
@@ -1207,13 +1222,15 @@ class __$TeachingCategoryCopyWithImpl<$Res>
 
 /// Create a copy of TeachingCategory
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? slug = null,Object? count = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? slug = null,Object? count = null,Object? parentId = freezed,Object? children = null,}) {
   return _then(_TeachingCategory(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
 as String,count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
-as int,
+as int,parentId: freezed == parentId ? _self.parentId : parentId // ignore: cast_nullable_to_non_nullable
+as int?,children: null == children ? _self._children : children // ignore: cast_nullable_to_non_nullable
+as List<TeachingCategory>,
   ));
 }
 

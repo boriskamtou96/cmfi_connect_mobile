@@ -94,6 +94,12 @@ _TeachingCategory _$TeachingCategoryFromJson(Map<String, dynamic> json) =>
       name: json['name'] as String,
       slug: json['slug'] as String? ?? '',
       count: (json['count'] as num?)?.toInt() ?? 0,
+      parentId: (json['parent_id'] as num?)?.toInt(),
+      children:
+          (json['children'] as List<dynamic>?)
+              ?.map((e) => TeachingCategory.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
     );
 
 Map<String, dynamic> _$TeachingCategoryToJson(_TeachingCategory instance) =>
@@ -102,6 +108,8 @@ Map<String, dynamic> _$TeachingCategoryToJson(_TeachingCategory instance) =>
       'name': instance.name,
       'slug': instance.slug,
       'count': instance.count,
+      'parent_id': ?instance.parentId,
+      'children': instance.children.map((e) => e.toJson()).toList(),
     };
 
 _TeachingSpeakerFacet _$TeachingSpeakerFacetFromJson(

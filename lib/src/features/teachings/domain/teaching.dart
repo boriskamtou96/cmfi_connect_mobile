@@ -95,7 +95,8 @@ abstract class Teaching with _$Teaching {
       recordedOn == null ? null : DateTime.tryParse(recordedOn!);
 }
 
-/// A category of the published teachings, and how many it holds.
+/// A category of the published teachings, and how many it holds, those of
+/// its sub-categories included: "UMPJ" holds "Louange", "Prière"…
 @freezed
 abstract class TeachingCategory with _$TeachingCategory {
   const factory TeachingCategory({
@@ -103,6 +104,12 @@ abstract class TeachingCategory with _$TeachingCategory {
     required String name,
     @Default('') String slug,
     @Default(0) int count,
+
+    /// The category it sits under; null for a main one.
+    int? parentId,
+
+    /// Its sub-categories, each with its own messages (one level only).
+    @Default([]) List<TeachingCategory> children,
   }) = _TeachingCategory;
 
   factory TeachingCategory.fromJson(Map<String, dynamic> json) =>

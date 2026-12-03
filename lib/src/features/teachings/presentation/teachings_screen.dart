@@ -522,6 +522,8 @@ class _Header extends StatelessWidget {
 }
 
 /// « Tous », « Téléchargés » (when some are kept), then a chip per category.
+/// A category with sub-categories (UMPJ › Louange, Prière, Jeûne) opens a
+/// second row under the first when it, or one of them, is chosen.
 class _Chips extends StatelessWidget {
   const _Chips({
     required this.categories,
@@ -540,29 +542,47 @@ class _Chips extends StatelessWidget {
     final t = context.t.teachings;
     final tone = AppModule.reports.tone(context);
 
-    Widget chip(String label, String value, {IconData? icon}) => Padding(
-      padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
-      child: ChoiceChip(
-        avatar: icon == null
-            ? null
-            : Icon(
-                icon,
-                size: 18,
-                color: selected == value ? tone.onSoft : null,
-              ),
-        label: Text(label),
-        selected: selected == value,
-        onSelected: (_) => onSelect(value),
-        selectedColor: tone.soft,
-        labelStyle: TextStyle(
-          fontWeight: FontWeight.w700,
-          color: selected == value ? tone.onSoft : null,
-        ),
-        showCheckmark: false,
-      ),
-    );
+    String valueOf(TeachingCategory category) =>
+        category.slug.isEmpty ? category.name : category.slug;
+    // the main category open: the one chosen, or the parent of the one chosen
+    final open = categories
+        .where(
+          (one) =>
+              one.children.isNotEmpty &&
+              (valueOf(one) == selected ||
+                  one.children.any((child) => valueOf(child) == selected)),
+        )
+        .firstOrNull;
 
-    return SingleChildScrollView(
+    Widget chip(
+      String label,
+      String value, {
+      IconData? icon,
+      bool? on,
+      bool small = false,
+    }) {
+      final active = on ?? selected == value;
+      return Padding(
+        padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
+        child: ChoiceChip(
+          avatar: icon == null
+              ? null
+              : Icon(icon, size: 18, color: active ? tone.onSoft : null),
+          label: Text(label),
+          selected: active,
+          onSelected: (_) => onSelect(value),
+          selectedColor: tone.soft,
+          visualDensity: small ? VisualDensity.compact : null,
+          labelStyle: TextStyle(
+            fontWeight: small ? FontWeight.w600 : FontWeight.w700,
+            color: active ? tone.onSoft : null,
+          ),
+          showCheckmark: false,
+        ),
+      );
+    }
+
+    Widget row(List<Widget> chips) => SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       padding: const EdgeInsetsDirectional.fromSTEB(
         AppSpacing.lg,
@@ -570,13 +590,19 @@ class _Chips extends StatelessWidget {
         AppSpacing.lg,
         0,
       ),
-      child: Row(
-        children: [
+      child: Row(children: chips),
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        row([
           chip(t.all, ''),
           for (final category in categories)
             chip(
               category.name,
-              category.slug.isEmpty ? category.name : category.slug,
+              valueOf(category),
+              on: identical(category, open) ? true : null,
             ),
           if (withDownloaded)
             chip(
@@ -584,8 +610,14 @@ class _Chips extends StatelessWidget {
               TeachingsScreen._downloaded,
               icon: AppIcons.downloaded,
             ),
-        ],
-      ),
+        ]),
+        if (open != null)
+          row([
+            chip(t.all, valueOf(open), small: true),
+            for (final child in open.children)
+              chip(child.name, valueOf(child), small: true),
+          ]),
+      ],
     );
   }
 }

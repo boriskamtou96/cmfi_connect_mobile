@@ -22,6 +22,81 @@ const _books = [
   BibleBook(id: 'EXO', name: 'Exode', order: 2, chapters: 40),
 ];
 
+const _teaching = Teaching(
+  id: 1,
+  title: 'Premier message',
+  speaker: 'Théodore Andoseh',
+  category: 'Prédications',
+  audio: TeachingAudio(id: 101, url: '/v1/media/1.mp3'),
+);
+
+const _teachingItem = AudioItem(
+  id: 'teaching:1',
+  title: 'Premier message',
+  payload: _teaching,
+);
+
+/// The fake player, with a word before each opening and files it refuses.
+class _Player extends FakeAudioPlayback {
+  void Function()? onOpen;
+  bool refuseFiles = false;
+
+  @override
+  Future<void> open(
+    AudioItem item, {
+    required Uri source,
+    Uri? artwork,
+    Duration start = Duration.zero,
+    double speed = 1,
+    Duration skipBy = const Duration(seconds: 15),
+  }) async {
+    onOpen?.call();
+    if (refuseFiles && source.scheme == 'file') {
+      throw const FileSystemException('unreadable');
+    }
+    return super.open(
+      item,
+      source: source,
+      artwork: artwork,
+      start: start,
+      speed: speed,
+      skipBy: skipBy,
+    );
+  }
+}
+
+/// The fake files, with a word while one is looked for.
+class _Files extends FakeBibleAudioFiles {
+  void Function()? onFileOf;
+
+  @override
+  Future<File?> fileOf(ChapterAudio audio) async {
+    onFileOf?.call();
+    return super.fileOf(audio);
+  }
+}
+
+/// A kept file that knows it was deleted.
+class _KeptFile implements File {
+  _KeptFile(this.path);
+
+  @override
+  final String path;
+  bool deleted = false;
+
+  @override
+  Uri get uri => Uri.file(path);
+
+  @override
+  Future<FileSystemEntity> delete({bool recursive = false}) async {
+    deleted = true;
+    return this;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 void main() {
   late TresorsonoreManifest manifest;
 
@@ -32,16 +107,16 @@ void main() {
     manifest = TresorsonoreManifest.parse(json as Map<String, dynamic>);
   });
 
-  late FakeAudioPlayback player;
-  late FakeBibleAudioFiles files;
+  late _Player player;
+  late _Files files;
   late SharedPreferences preferences;
   late ProviderContainer container;
 
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
     preferences = await SharedPreferences.getInstance();
-    player = FakeAudioPlayback();
-    files = FakeBibleAudioFiles();
+    player = _Player();
+    files = _Files();
     container = ProviderContainer(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(preferences),
@@ -289,19 +364,7 @@ void main() {
     await audio().play(const BibleRef('GEN', 1));
     await settle(tester);
     audio().sleepIn(const Duration(minutes: 15));
-    const teaching = Teaching(
-      id: 1,
-      title: 'Premier message',
-      speaker: 'Théodore Andoseh',
-      category: 'Prédications',
-      audio: TeachingAudio(id: 101, url: '/v1/media/1.mp3'),
-    );
-    player.emit(
-      const PlayerSnapshot(
-        item: AudioItem(id: 'teaching:1', title: 'x', payload: teaching),
-        playing: true,
-      ),
-    );
+    player.emit(const PlayerSnapshot(item: _teachingItem, playing: true));
     await settle(tester);
     expect(state(), isNull);
 
@@ -364,5 +427,116 @@ void main() {
 
     expect(state(), isNull);
     expect(player.calls.last, 'stop');
+  });
+
+  testWidgets('a chapter started while a teaching plays opens', (tester) async {
+    player.emit(const PlayerSnapshot(item: _teachingItem, playing: true));
+    // the teaching goes on playing while the chapter is looked for, then
+    // opened
+    files.onFileOf = () => player.emit(
+      const PlayerSnapshot(
+        item: _teachingItem,
+        playing: true,
+        position: Duration(seconds: 40),
+      ),
+    );
+    player.onOpen = () => player.emit(
+      const PlayerSnapshot(
+        item: _teachingItem,
+        playing: true,
+        position: Duration(seconds: 41),
+      ),
+    );
+    await audio().play(const BibleRef('GEN', 1));
+    await settle(tester);
+
+    expect(player.opened.single.item.id, 'bible:main:GEN.1');
+    expect(state()!.chapter, const BibleRef('GEN', 1));
+
+    // and it is followed: the next chapter comes at its end
+    files.onFileOf = null;
+    player.onOpen = null;
+    await complete(tester);
+    expect(player.opened.last.item.id, 'bible:main:GEN.2');
+  });
+
+  testWidgets('a teaching opened during the opening of a chapter still '
+      'ends the Bible', (tester) async {
+    player.emit(const PlayerSnapshot(item: _teachingItem, playing: true));
+    files.onFileOf = () => player.emit(
+      const PlayerSnapshot(
+        item: AudioItem(id: 'teaching:2', title: 'Deuxième', payload: 'x'),
+        playing: true,
+      ),
+    );
+    await audio().play(const BibleRef('GEN', 1));
+    await settle(tester);
+
+    expect(player.opened, isEmpty);
+    expect(state(), isNull);
+  });
+
+  testWidgets('a kept file that will not open is removed and the chapter '
+      'streams', (tester) async {
+    player.refuseFiles = true;
+    final kept = manifest.of('GEN', 15, AudioVariant.main)!;
+    final bad = _KeptFile('/fake/GEN/015.mp3');
+    files.kept[FakeBibleAudioFiles.keyOf(kept)] = bad;
+
+    await audio().play(const BibleRef('GEN', 15));
+    await settle(tester);
+
+    expect(bad.deleted, isTrue);
+    expect(
+      player.opened.single.source.toString(),
+      endsWith('/main/GEN/015.mp3'),
+    );
+    expect(player.opened.single.source.scheme, 'https');
+    expect(state()!.offline, isFalse);
+    expect(files.downloads.single.key, 'GEN.15');
+  });
+
+  testWidgets('a bad kept file without network sets offline, once', (
+    tester,
+  ) async {
+    player
+      ..refuseFiles = true
+      ..offline = true;
+    final kept = manifest.of('GEN', 1, AudioVariant.main)!;
+    files.kept[FakeBibleAudioFiles.keyOf(kept)] = _KeptFile('/fake/1.mp3');
+
+    await audio().play(const BibleRef('GEN', 1));
+    await settle(tester);
+
+    expect(player.opened, isEmpty);
+    expect(state()!.offline, isTrue);
+  });
+
+  testWidgets('a bad kept file met while chaining throws nothing', (
+    tester,
+  ) async {
+    await audio().play(const BibleRef('GEN', 1));
+    await settle(tester);
+    player.refuseFiles = true;
+    final next = manifest.of('GEN', 2, AudioVariant.main)!;
+    files.kept[FakeBibleAudioFiles.keyOf(next)] = _KeptFile('/fake/2.mp3');
+    await complete(tester);
+
+    expect(tester.takeException(), isNull);
+    expect(player.opened.last.item.id, 'bible:main:GEN.2');
+    expect(player.opened.last.source.scheme, 'https');
+  });
+
+  testWidgets('without a chapter, the controls leave the player alone', (
+    tester,
+  ) async {
+    player.emit(const PlayerSnapshot(item: _teachingItem, playing: true));
+    await audio().toggle();
+    await audio().skip(bibleAudioSkip);
+    await audio().nextSpeed();
+    await settle(tester);
+
+    expect(player.calls, isEmpty);
+    expect(preferences.getDouble(BibleAudio.speedKey), isNull);
   });
 }

@@ -91,8 +91,17 @@ class BibleAudio extends _$BibleAudio {
 
   Timer? _sleep;
   PlayerSnapshot? _last;
-  bool _moving = false;
   int _turn = 0;
+
+  /// The turn whose chapter is being opened, from its state set to the
+  /// player's answer; null when none is.
+  int? _opening;
+
+  /// The id of the item the player held when that opening began (a
+  /// teaching still playing): its snapshots, meanwhile, end nothing.
+  String? _heldBefore;
+
+  bool get _moving => _opening != null;
 
   /// The chapters being kept now (`main:GEN.15`), never twice at once.
   final _caching = <String>{};
@@ -114,18 +123,27 @@ class BibleAudio extends _$BibleAudio {
     final before = _last;
     _last = now;
     if (now.item?.payload is! ChapterAudio) {
-      // another item (a teaching), or the player closed: our listening
-      // ends, and the system's buttons are the new owner's
-      if (state != null && (now.item != null || !_moving)) {
-        _end();
+      if (state == null) {
+        return;
       }
+      if (_moving && (now.item == null || now.item!.id == _heldBefore)) {
+        // the item still playing while our chapter opens: not a new one
+        return;
+      }
+      // another item opened (a teaching), or the player closed: our
+      // listening ends, and the system's buttons are the new owner's
+      _end();
       return;
     }
     if (state == null) {
       return;
     }
     if (now.completed && !(before?.completed ?? false) && !_moving) {
-      unawaited(_ended());
+      unawaited(
+        _ended().catchError((Object error, StackTrace stack) {
+          AppLog.error(error, stack, reason: 'bible audio: next chapter');
+        }),
+      );
     }
   }
 
@@ -200,49 +218,69 @@ class BibleAudio extends _$BibleAudio {
       sleepAt: before?.sleepAt,
       sleepAtEnd: before?.sleepAtEnd ?? false,
     );
-    final player = _player
-      ..setSkips(
+    final player = _player;
+    _opening = turn;
+    _heldBefore = player.snapshot.item?.id;
+    try {
+      player.setSkips(
         next: _after(chapter, queue) == null ? null : nextChapter,
         previous: previousChapter,
       );
-    final files = ref.read(bibleAudioFilesProvider);
-    final file = await files.fileOf(audio);
-    final url = manifest.urlOf(audio);
-    final name = await _bookName(chapter.book);
-    if (!ref.mounted || turn != _turn) {
-      return;
-    }
-    _moving = true;
-    try {
-      await player.open(
-        AudioItem(
-          id: 'bible:${used.name}:${audio.key}',
-          title: '$name ${chapter.chapter}',
-          artist: manifest.creditText,
-          album: 'Louis Segond 1910',
-          duration: audio.duration,
-          payload: audio,
-        ),
-        source: file?.uri ?? url,
+      final files = ref.read(bibleAudioFilesProvider);
+      final file = await files.fileOf(audio);
+      final url = manifest.urlOf(audio);
+      final name = await _bookName(chapter.book);
+      if (!ref.mounted || turn != _turn) {
+        return;
+      }
+      final item = AudioItem(
+        id: 'bible:${used.name}:${audio.key}',
+        title: '$name ${chapter.chapter}',
+        artist: manifest.creditText,
+        album: 'Louis Segond 1910',
+        duration: audio.duration,
+        payload: audio,
+      );
+      Future<void> openFrom(Uri source) => player.open(
+        item,
+        source: source,
         speed: _speed,
         skipBy: bibleAudioSkip,
       );
-    } on Object {
       if (file != null) {
-        rethrow;
+        try {
+          await openFrom(file.uri);
+          return;
+        } on Object {
+          // a kept file that won't open: gone, and the network instead
+          AppLog.info('bible audio: kept ${audio.key} unreadable, removed');
+          try {
+            await file.delete();
+          } on Object {
+            // already gone
+          }
+          if (!ref.mounted || turn != _turn) {
+            return;
+          }
+        }
       }
-      // no network for a chapter not kept: the screen offers the phone's
-      // voice; nothing is tried again by itself
-      AppLog.info('bible audio: ${audio.key} not opened offline');
-      if (ref.mounted && turn == _turn && state != null) {
-        state = state!.copyWith(offline: true);
+      try {
+        await openFrom(url);
+      } on Object {
+        // no network for a chapter not kept: the screen offers the phone's
+        // voice; nothing is tried again by itself
+        AppLog.info('bible audio: ${audio.key} not opened offline');
+        if (ref.mounted && turn == _turn && state != null) {
+          state = state!.copyWith(offline: true);
+        }
+        return;
       }
-      return;
-    } finally {
-      _moving = false;
-    }
-    if (file == null) {
       unawaited(_cache(audio, url));
+    } finally {
+      if (_opening == turn) {
+        _opening = null;
+        _heldBefore = null;
+      }
     }
   }
 
@@ -282,11 +320,18 @@ class BibleAudio extends _$BibleAudio {
   double get _speed =>
       ref.read(sharedPreferencesProvider).getDouble(speedKey) ?? 1;
 
-  Future<void> toggle() =>
-      _player.snapshot.playing ? _player.pause() : _player.play();
+  Future<void> toggle() async {
+    if (state == null) {
+      return;
+    }
+    await (_player.snapshot.playing ? _player.pause() : _player.play());
+  }
 
   /// [by]: forward, or back when negative; never past the ends.
-  Future<void> skip(Duration by) {
+  Future<void> skip(Duration by) async {
+    if (state == null) {
+      return;
+    }
     final snapshot = _player.snapshot;
     final audio = snapshot.item?.payload;
     final duration =
@@ -298,7 +343,7 @@ class BibleAudio extends _$BibleAudio {
     if (duration != null && target > duration) {
       target = duration;
     }
-    return _player.seek(target);
+    await _player.seek(target);
   }
 
   Future<void> nextChapter() async {
@@ -344,6 +389,9 @@ class BibleAudio extends _$BibleAudio {
 
   /// The next speed of [speeds], back to the first after the last.
   Future<void> nextSpeed() async {
+    if (state == null) {
+      return;
+    }
     final index = speeds.indexWhere((speed) => speed >= _speed - 0.01);
     final speed = speeds[(index + 1) % speeds.length];
     await ref.read(sharedPreferencesProvider).setDouble(speedKey, speed);

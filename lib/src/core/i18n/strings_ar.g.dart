@@ -1319,11 +1319,12 @@ class _Translations$bible$ar extends Translations$bible$fr {
 	@override String get noCrossReferences => 'لا توجد شواهد مرتبطة لهذا المقطع.';
 	@override String get crossReferencesSource => 'المصدر: OpenBible.info (CC-BY)';
 	@override String readOn({required Object site}) => 'تُقرأ على ${site} (نص محمي)';
-	@override String get listen => 'استمع إلى هذا الأصحاح';
+	@override late final _Translations$bible$listen$ar listen = _Translations$bible$listen$ar._(_root);
 	@override String listeningAt({required Object place, required Object verse}) => '${place} · الآية ${verse}';
 	@override String get stopListening => 'إيقاف القراءة';
 	@override String get note => 'ملاحظة';
 	@override String get noteOpen => 'عرض الملاحظة';
+	@override late final _Translations$bible$v2$ar v2 = _Translations$bible$v2$ar._(_root);
 }
 
 // Path: profilePhoto
@@ -2358,6 +2359,8 @@ class _Translations$settings$ar extends Translations$settings$fr {
 	@override String get contact => 'تواصل معنا';
 	@override String get privacy => 'الخصوصية';
 	@override String get terms => 'شروط الاستخدام';
+	@override String get storage => 'التخزين';
+	@override String get bibleAudio => 'الكتاب المقدس الصوتي المنزَّل';
 }
 
 // Path: reading
@@ -4110,6 +4113,118 @@ class _Translations$bible$colors$ar extends Translations$bible$colors$fr {
 	@override String get pink => 'الوردي';
 }
 
+// Path: bible.listen
+class _Translations$bible$listen$ar extends Translations$bible$listen$fr {
+	_Translations$bible$listen$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get chapter => 'استمع إلى هذا الأصحاح';
+	@override late final _Translations$bible$listen$families$ar families = _Translations$bible$listen$families$ar._(_root);
+	@override String get back10 => 'الرجوع 10 ثوانٍ';
+	@override String get forward10 => 'التقدّم 10 ثوانٍ';
+	@override String get previousChapter => 'الأصحاح السابق';
+	@override String get nextChapter => 'الأصحاح التالي';
+	@override String get play => 'استمع';
+	@override String get pause => 'إيقاف مؤقت';
+	@override String get creditHint => 'فتح موقع Trésorsonore';
+	@override String get progress => 'التقدّم في الأصحاح';
+	@override String progressValue({required Object position, required Object duration}) => '${position} من ${duration}';
+	@override String minutes({required Object m, required Object s}) => '${m} د ${s} ث';
+	@override String hours({required Object h, required Object m, required Object s}) => '${h} س ${m} د ${s} ث';
+	@override String cover({required Object book, required Object chapter}) => '${book} ${chapter}';
+	@override String get collapse => 'تصغير';
+	@override String get more => 'خيارات أخرى';
+	@override String get share => 'مشاركة';
+	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String get choose => 'اختر السفر والأصحاح';
+	@override String get source => 'LSG · Trésorsonore';
+	@override String get sourceVoice => 'LSG · الصوت فقط';
+	@override String get variants => 'التسجيل';
+	@override String get variantMain => 'النسخة الرئيسية';
+	@override String get variantVoice => 'الصوت فقط';
+	@override String get read => 'اقرأ';
+	@override String get voiceChip => 'Trésorsonore';
+	@override String get voiceInfo => 'صوت Trésorsonore يقرأ ترجمة لوي سيغون 1910.';
+	@override String get music => 'موسيقى خلفية';
+	@override String get noMusic => 'بدون موسيقى';
+	@override String get musicLow => 'منخفض';
+	@override String get musicMedium => 'متوسط';
+	@override String get musicHigh => 'عالٍ';
+	@override String get previousMusic => 'الموسيقى السابقة';
+	@override String get nextMusic => 'الموسيقى التالية';
+	@override String get musicLevel => 'مستوى صوت الموسيقى';
+	@override String speedShort({required Object speed}) => '×${speed}';
+	@override String speed({required Object speed}) => 'السرعة ×${speed}';
+	@override String get repeat => 'كرّر الأصحاح';
+	@override String get sleepTimer => 'المؤقّت';
+	@override String sleepIn({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'بعد ${n} دقيقة',
+		one: 'بعد دقيقة واحدة',
+		two: 'بعد دقيقتين',
+		few: 'بعد ${n} دقائق',
+		many: 'بعد ${n} دقيقة',
+		other: 'بعد ${n} دقيقة',
+	);
+	@override String get sleepAtEnd => 'نهاية الأصحاح';
+	@override String get sleepOff => 'إلغاء';
+	@override String sleepUntil({required Object time}) => 'يتوقف عند ${time}';
+	@override String get sleepAfterThis => 'يتوقف عند نهاية الأصحاح';
+	@override String get offline => 'لا توجد شبكة';
+	@override String get offlineText => 'هذا الأصحاح ليس على هاتفك بعد.';
+	@override String get phoneVoice => 'استمع بصوت الهاتف';
+	@override String get fromStart => 'يقرأ Trésorsonore الأصحاح من بدايته.';
+	@override String get fromChapter => 'استمع إلى الأصحاح';
+	@override String get stopMusic => 'أوقف الموسيقى';
+	@override String get open => 'افتح المشغّل';
+	@override String get pill => 'الاستماع والأصحاحات';
+	@override String titleShort({required Object place, required Object version}) => '${place} · ${version}';
+	@override String get downloadBook => 'تنزيل السفر';
+	@override String downloadAsk({required Object book, required Object size}) => 'تنزيل ${book} (${size})؟';
+	@override String get downloadText => 'لتستمع إليه بدون شبكة. يمكنك حذفه من الإعدادات › التخزين.';
+	@override String get download => 'تنزيل';
+	@override String downloading({required Object percent}) => 'جارٍ تنزيل السفر · ${percent}';
+	@override String get cancelDownload => 'إلغاء التنزيل';
+	@override String downloaded({required Object book}) => '${book} موجود على هاتفك.';
+	@override String get downloadStopped => 'توقف التنزيل. تبقى الأصحاحات المكتملة على هاتفك؛ يمكنك المتابعة.';
+	@override String sizeMb({required Object n}) => '${n} م.ب';
+	@override late final _Translations$bible$listen$storage$ar storage = _Translations$bible$listen$storage$ar._(_root);
+}
+
+// Path: bible.v2
+class _Translations$bible$v2$ar extends Translations$bible$v2$fr {
+	_Translations$bible$v2$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get annotate => 'دوِّن';
+	@override String get study => 'ادرس';
+	@override String get share => 'شارك';
+	@override String get note => 'ملاحظة';
+	@override String get tag => 'وسم';
+	@override String get favorite => 'المفضلة';
+	@override String get unfavorite => 'أزل من المفضلة';
+	@override String get memorize => 'احفظ';
+	@override String get copy => 'انسخ';
+	@override String get around => 'حول الآية';
+	@override String get compare => 'قارن';
+	@override String get references => 'الشواهد';
+	@override String get concordance => 'فهرس الكلمات';
+	@override String get image => 'صورة';
+	@override String get text => 'نص';
+	@override String get link => 'رابط';
+	@override String get listenFrom => 'استمع من هنا';
+	@override String get seeNote => 'اعرض الملاحظة';
+	@override String get seeTags => 'اعرض الوسوم';
+	@override String get tabs => 'ما تفعله بهذه الآيات';
+	@override late final _Translations$bible$v2$editor$ar editor = _Translations$bible$v2$editor$ar._(_root);
+	@override late final _Translations$bible$v2$compareSheet$ar compareSheet = _Translations$bible$v2$compareSheet$ar._(_root);
+	@override late final _Translations$bible$v2$tags$ar tags = _Translations$bible$v2$tags$ar._(_root);
+	@override late final _Translations$bible$v2$aroundPage$ar aroundPage = _Translations$bible$v2$aroundPage$ar._(_root);
+}
+
 // Path: seekFirst.shield
 class _Translations$seekFirst$shield$ar extends Translations$seekFirst$shield$fr {
 	_Translations$seekFirst$shield$ar._(TranslationsAr root) : this._root = root, super.internal(root);
@@ -4890,6 +5005,133 @@ class _Translations$prayer$importunity$inviteSheet$ar extends Translations$praye
 		many: 'تم إرسال ${n} دعوة',
 		other: 'تم إرسال ${n} دعوة',
 	);
+}
+
+// Path: bible.listen.families
+class _Translations$bible$listen$families$ar extends Translations$bible$listen$families$fr {
+	_Translations$bible$listen$families$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get pentateuch => 'أسفار موسى الخمسة';
+	@override String get historical => 'الأسفار التاريخية';
+	@override String get poetic => 'الأسفار الشعرية';
+	@override String get prophets => 'الأنبياء';
+	@override String get gospels => 'الأناجيل';
+	@override String get apostolic => 'أعمال الرسل والرسائل';
+	@override String get revelation => 'سفر الرؤيا';
+}
+
+// Path: bible.listen.storage
+class _Translations$bible$listen$storage$ar extends Translations$bible$listen$storage$fr {
+	_Translations$bible$listen$storage$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'الكتاب المقدس الصوتي المنزَّل';
+	@override String get empty => 'لا يوجد سفر منزَّل';
+	@override String get emptyText => 'نزِّل سفرًا من شاشة الاستماع (⋯) لتسمعه بدون شبكة.';
+	@override String total({required Object size}) => 'المجموع: ${size}';
+	@override String row({required Object book, required Object size}) => '${book} · ${size}';
+	@override String options({required Object book}) => 'خيارات ${book}';
+	@override String get delete => 'حذف';
+	@override String deleteAsk({required Object book}) => 'حذف ${book}؟';
+	@override String get deleteText => 'يمكنك تنزيله مرة أخرى.';
+	@override String get resume => 'متابعة';
+	@override String get partial => 'لم يُنزَّل بالكامل';
+}
+
+// Path: bible.v2.editor
+class _Translations$bible$v2$editor$ar extends Translations$bible$v2$editor$fr {
+	_Translations$bible$v2$editor$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ملاحظتي';
+	@override String get hint => 'اكتب ما يقوله لك هذا المقطع…';
+	@override String get saved => 'تم حفظ الملاحظة';
+	@override String get deleted => 'تم حذف الملاحظة';
+	@override String get saveFailed => 'تعذّر حفظ الملاحظة. حاول مرة أخرى.';
+	@override String get delete => 'حذف الملاحظة';
+	@override String get deleteTitle => 'حذف هذه الملاحظة؟';
+	@override String get deleteText => 'ستُمحى من هاتفك.';
+	@override String get draftTitle => 'هل تحتفظ بالمسوّدة؟';
+	@override String get saveDraft => 'حفظ';
+	@override String get discard => 'الخروج دون حفظ';
+	@override String get keepWriting => 'متابعة الكتابة';
+	@override String get more => 'خيارات أخرى';
+	@override String get quoteOffline => 'نص المقطع غير متاح بدون اتصال.';
+	@override String get invalidLink => 'هذا الرابط لا يؤدي إلى أي مقطع.';
+	@override String get deleteFailed => 'تعذّر حذف الملاحظة. حاول مرة أخرى.';
+}
+
+// Path: bible.v2.compareSheet
+class _Translations$bible$v2$compareSheet$ar extends Translations$bible$v2$compareSheet$fr {
+	_Translations$bible$v2$compareSheet$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object passage}) => 'مقارنة · ${passage}';
+	@override String get choose => 'اختيار الترجمات';
+	@override String get chooseTitle => 'الترجمات المراد مقارنتها';
+	@override String textOf({required Object version}) => 'نص ${version}';
+	@override String get download => 'تنزيل';
+	@override String downloadTip({required Object version}) => 'تنزيل ${version}';
+	@override String get offline => 'ليس على هاتفك بعد.';
+	@override String get error => 'تعذّر تحميل هذا النص.';
+	@override String get retry => 'أعد المحاولة';
+	@override String get none => 'اختر ترجمات للمقارنة.';
+	@override String get empty => 'هذا المقطع غير موجود في هذه الترجمة.';
+	@override String open({required Object version}) => 'القراءة في ${version}';
+}
+
+// Path: bible.v2.tags
+class _Translations$bible$v2$tags$ar extends Translations$bible$v2$tags$fr {
+	_Translations$bible$v2$tags$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'الوسوم';
+	@override String get newTag => 'وسم جديد';
+	@override String get add => 'إضافة';
+	@override String get empty => 'لا توجد وسوم بعد. المس آية ثم وسم.';
+	@override String get noVerses => 'لا توجد آيات بهذا الوسم.';
+	@override String get rename => 'إعادة التسمية';
+	@override String get renameTitle => 'إعادة تسمية الوسم';
+	@override String get delete => 'حذف';
+	@override String get deleteTitle => 'حذف هذا الوسم؟';
+	@override String get deleteText => 'الآيات تفقد الوسم فقط.';
+	@override String more({required Object name}) => 'خيارات الوسم ${name}';
+	@override String get mergeTitle => 'دمج وسمين؟';
+	@override String mergeText({required Object name}) => '«${name}» موجود مسبقًا. سيتم دمج آيات الوسمين.';
+	@override String get merge => 'دمج';
+	@override String get offline => 'النص غير متاح دون اتصال';
+}
+
+// Path: bible.v2.aroundPage
+class _Translations$bible$v2$aroundPage$ar extends Translations$bible$v2$aroundPage$fr {
+	_Translations$bible$v2$aroundPage$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object passage}) => 'حول ${passage}';
+	@override String get readWhole => 'اقرأ الأصحاح كاملًا';
+	@override String get versions => 'في ترجمات أخرى';
+	@override String get noteHintVerse => 'اكتب ما تقوله لك هذه الآية…';
+	@override String get noteHintPassage => 'اكتب ما يقوله لك هذا المقطع…';
+	@override String get tags => 'وسومي';
+	@override String seeAll({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		one: 'اعرض الشاهد',
+		other: 'اعرض الشواهد (${n})',
+	);
+	@override String get review => 'راجِع';
+	@override String get learn => 'احفظها عن ظهر قلب';
 }
 
 // Path: journey.steps.firstReport
@@ -7034,11 +7276,163 @@ extension on TranslationsAr {
 			'bible.noCrossReferences' => 'لا توجد شواهد مرتبطة لهذا المقطع.',
 			'bible.crossReferencesSource' => 'المصدر: OpenBible.info (CC-BY)',
 			'bible.readOn' => ({required Object site}) => 'تُقرأ على ${site} (نص محمي)',
-			'bible.listen' => 'استمع إلى هذا الأصحاح',
+			'bible.listen.chapter' => 'استمع إلى هذا الأصحاح',
+			'bible.listen.families.pentateuch' => 'أسفار موسى الخمسة',
+			'bible.listen.families.historical' => 'الأسفار التاريخية',
+			'bible.listen.families.poetic' => 'الأسفار الشعرية',
+			'bible.listen.families.prophets' => 'الأنبياء',
+			'bible.listen.families.gospels' => 'الأناجيل',
+			'bible.listen.families.apostolic' => 'أعمال الرسل والرسائل',
+			'bible.listen.families.revelation' => 'سفر الرؤيا',
+			'bible.listen.back10' => 'الرجوع 10 ثوانٍ',
+			'bible.listen.forward10' => 'التقدّم 10 ثوانٍ',
+			'bible.listen.previousChapter' => 'الأصحاح السابق',
+			'bible.listen.nextChapter' => 'الأصحاح التالي',
+			'bible.listen.play' => 'استمع',
+			'bible.listen.pause' => 'إيقاف مؤقت',
+			'bible.listen.creditHint' => 'فتح موقع Trésorsonore',
+			'bible.listen.progress' => 'التقدّم في الأصحاح',
+			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} من ${duration}',
+			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} د ${s} ث',
+			'bible.listen.hours' => ({required Object h, required Object m, required Object s}) => '${h} س ${m} د ${s} ث',
+			'bible.listen.cover' => ({required Object book, required Object chapter}) => '${book} ${chapter}',
+			'bible.listen.collapse' => 'تصغير',
+			'bible.listen.more' => 'خيارات أخرى',
+			'bible.listen.share' => 'مشاركة',
+			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.choose' => 'اختر السفر والأصحاح',
+			'bible.listen.source' => 'LSG · Trésorsonore',
+			'bible.listen.sourceVoice' => 'LSG · الصوت فقط',
+			'bible.listen.variants' => 'التسجيل',
+			'bible.listen.variantMain' => 'النسخة الرئيسية',
+			'bible.listen.variantVoice' => 'الصوت فقط',
+			'bible.listen.read' => 'اقرأ',
+			'bible.listen.voiceChip' => 'Trésorsonore',
+			'bible.listen.voiceInfo' => 'صوت Trésorsonore يقرأ ترجمة لوي سيغون 1910.',
+			_ => null,
+		} ?? switch (path) {
+			'bible.listen.music' => 'موسيقى خلفية',
+			'bible.listen.noMusic' => 'بدون موسيقى',
+			'bible.listen.musicLow' => 'منخفض',
+			'bible.listen.musicMedium' => 'متوسط',
+			'bible.listen.musicHigh' => 'عالٍ',
+			'bible.listen.previousMusic' => 'الموسيقى السابقة',
+			'bible.listen.nextMusic' => 'الموسيقى التالية',
+			'bible.listen.musicLevel' => 'مستوى صوت الموسيقى',
+			'bible.listen.speedShort' => ({required Object speed}) => '×${speed}',
+			'bible.listen.speed' => ({required Object speed}) => 'السرعة ×${speed}',
+			'bible.listen.repeat' => 'كرّر الأصحاح',
+			'bible.listen.sleepTimer' => 'المؤقّت',
+			'bible.listen.sleepIn' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'بعد ${n} دقيقة', one: 'بعد دقيقة واحدة', two: 'بعد دقيقتين', few: 'بعد ${n} دقائق', many: 'بعد ${n} دقيقة', other: 'بعد ${n} دقيقة', ), 
+			'bible.listen.sleepAtEnd' => 'نهاية الأصحاح',
+			'bible.listen.sleepOff' => 'إلغاء',
+			'bible.listen.sleepUntil' => ({required Object time}) => 'يتوقف عند ${time}',
+			'bible.listen.sleepAfterThis' => 'يتوقف عند نهاية الأصحاح',
+			'bible.listen.offline' => 'لا توجد شبكة',
+			'bible.listen.offlineText' => 'هذا الأصحاح ليس على هاتفك بعد.',
+			'bible.listen.phoneVoice' => 'استمع بصوت الهاتف',
+			'bible.listen.fromStart' => 'يقرأ Trésorsonore الأصحاح من بدايته.',
+			'bible.listen.fromChapter' => 'استمع إلى الأصحاح',
+			'bible.listen.stopMusic' => 'أوقف الموسيقى',
+			'bible.listen.open' => 'افتح المشغّل',
+			'bible.listen.pill' => 'الاستماع والأصحاحات',
+			'bible.listen.titleShort' => ({required Object place, required Object version}) => '${place} · ${version}',
+			'bible.listen.downloadBook' => 'تنزيل السفر',
+			'bible.listen.downloadAsk' => ({required Object book, required Object size}) => 'تنزيل ${book} (${size})؟',
+			'bible.listen.downloadText' => 'لتستمع إليه بدون شبكة. يمكنك حذفه من الإعدادات › التخزين.',
+			'bible.listen.download' => 'تنزيل',
+			'bible.listen.downloading' => ({required Object percent}) => 'جارٍ تنزيل السفر · ${percent}',
+			'bible.listen.cancelDownload' => 'إلغاء التنزيل',
+			'bible.listen.downloaded' => ({required Object book}) => '${book} موجود على هاتفك.',
+			'bible.listen.downloadStopped' => 'توقف التنزيل. تبقى الأصحاحات المكتملة على هاتفك؛ يمكنك المتابعة.',
+			'bible.listen.sizeMb' => ({required Object n}) => '${n} م.ب',
+			'bible.listen.storage.title' => 'الكتاب المقدس الصوتي المنزَّل',
+			'bible.listen.storage.empty' => 'لا يوجد سفر منزَّل',
+			'bible.listen.storage.emptyText' => 'نزِّل سفرًا من شاشة الاستماع (⋯) لتسمعه بدون شبكة.',
+			'bible.listen.storage.total' => ({required Object size}) => 'المجموع: ${size}',
+			'bible.listen.storage.row' => ({required Object book, required Object size}) => '${book} · ${size}',
+			'bible.listen.storage.options' => ({required Object book}) => 'خيارات ${book}',
+			'bible.listen.storage.delete' => 'حذف',
+			'bible.listen.storage.deleteAsk' => ({required Object book}) => 'حذف ${book}؟',
+			'bible.listen.storage.deleteText' => 'يمكنك تنزيله مرة أخرى.',
+			'bible.listen.storage.resume' => 'متابعة',
+			'bible.listen.storage.partial' => 'لم يُنزَّل بالكامل',
 			'bible.listeningAt' => ({required Object place, required Object verse}) => '${place} · الآية ${verse}',
 			'bible.stopListening' => 'إيقاف القراءة',
 			'bible.note' => 'ملاحظة',
 			'bible.noteOpen' => 'عرض الملاحظة',
+			'bible.v2.annotate' => 'دوِّن',
+			'bible.v2.study' => 'ادرس',
+			'bible.v2.share' => 'شارك',
+			'bible.v2.note' => 'ملاحظة',
+			'bible.v2.tag' => 'وسم',
+			'bible.v2.favorite' => 'المفضلة',
+			'bible.v2.unfavorite' => 'أزل من المفضلة',
+			'bible.v2.memorize' => 'احفظ',
+			'bible.v2.copy' => 'انسخ',
+			'bible.v2.around' => 'حول الآية',
+			'bible.v2.compare' => 'قارن',
+			'bible.v2.references' => 'الشواهد',
+			'bible.v2.concordance' => 'فهرس الكلمات',
+			'bible.v2.image' => 'صورة',
+			'bible.v2.text' => 'نص',
+			'bible.v2.link' => 'رابط',
+			'bible.v2.listenFrom' => 'استمع من هنا',
+			'bible.v2.seeNote' => 'اعرض الملاحظة',
+			'bible.v2.seeTags' => 'اعرض الوسوم',
+			'bible.v2.tabs' => 'ما تفعله بهذه الآيات',
+			'bible.v2.editor.title' => 'ملاحظتي',
+			'bible.v2.editor.hint' => 'اكتب ما يقوله لك هذا المقطع…',
+			'bible.v2.editor.saved' => 'تم حفظ الملاحظة',
+			'bible.v2.editor.deleted' => 'تم حذف الملاحظة',
+			'bible.v2.editor.saveFailed' => 'تعذّر حفظ الملاحظة. حاول مرة أخرى.',
+			'bible.v2.editor.delete' => 'حذف الملاحظة',
+			'bible.v2.editor.deleteTitle' => 'حذف هذه الملاحظة؟',
+			'bible.v2.editor.deleteText' => 'ستُمحى من هاتفك.',
+			'bible.v2.editor.draftTitle' => 'هل تحتفظ بالمسوّدة؟',
+			'bible.v2.editor.saveDraft' => 'حفظ',
+			'bible.v2.editor.discard' => 'الخروج دون حفظ',
+			'bible.v2.editor.keepWriting' => 'متابعة الكتابة',
+			'bible.v2.editor.more' => 'خيارات أخرى',
+			'bible.v2.editor.quoteOffline' => 'نص المقطع غير متاح بدون اتصال.',
+			'bible.v2.editor.invalidLink' => 'هذا الرابط لا يؤدي إلى أي مقطع.',
+			'bible.v2.editor.deleteFailed' => 'تعذّر حذف الملاحظة. حاول مرة أخرى.',
+			'bible.v2.compareSheet.title' => ({required Object passage}) => 'مقارنة · ${passage}',
+			'bible.v2.compareSheet.choose' => 'اختيار الترجمات',
+			'bible.v2.compareSheet.chooseTitle' => 'الترجمات المراد مقارنتها',
+			'bible.v2.compareSheet.textOf' => ({required Object version}) => 'نص ${version}',
+			'bible.v2.compareSheet.download' => 'تنزيل',
+			'bible.v2.compareSheet.downloadTip' => ({required Object version}) => 'تنزيل ${version}',
+			'bible.v2.compareSheet.offline' => 'ليس على هاتفك بعد.',
+			'bible.v2.compareSheet.error' => 'تعذّر تحميل هذا النص.',
+			'bible.v2.compareSheet.retry' => 'أعد المحاولة',
+			'bible.v2.compareSheet.none' => 'اختر ترجمات للمقارنة.',
+			'bible.v2.compareSheet.empty' => 'هذا المقطع غير موجود في هذه الترجمة.',
+			'bible.v2.compareSheet.open' => ({required Object version}) => 'القراءة في ${version}',
+			'bible.v2.tags.title' => 'الوسوم',
+			'bible.v2.tags.newTag' => 'وسم جديد',
+			'bible.v2.tags.add' => 'إضافة',
+			'bible.v2.tags.empty' => 'لا توجد وسوم بعد. المس آية ثم وسم.',
+			'bible.v2.tags.noVerses' => 'لا توجد آيات بهذا الوسم.',
+			'bible.v2.tags.rename' => 'إعادة التسمية',
+			'bible.v2.tags.renameTitle' => 'إعادة تسمية الوسم',
+			'bible.v2.tags.delete' => 'حذف',
+			'bible.v2.tags.deleteTitle' => 'حذف هذا الوسم؟',
+			'bible.v2.tags.deleteText' => 'الآيات تفقد الوسم فقط.',
+			'bible.v2.tags.more' => ({required Object name}) => 'خيارات الوسم ${name}',
+			'bible.v2.tags.mergeTitle' => 'دمج وسمين؟',
+			'bible.v2.tags.mergeText' => ({required Object name}) => '«${name}» موجود مسبقًا. سيتم دمج آيات الوسمين.',
+			'bible.v2.tags.merge' => 'دمج',
+			'bible.v2.tags.offline' => 'النص غير متاح دون اتصال',
+			'bible.v2.aroundPage.title' => ({required Object passage}) => 'حول ${passage}',
+			'bible.v2.aroundPage.readWhole' => 'اقرأ الأصحاح كاملًا',
+			'bible.v2.aroundPage.versions' => 'في ترجمات أخرى',
+			'bible.v2.aroundPage.noteHintVerse' => 'اكتب ما تقوله لك هذه الآية…',
+			'bible.v2.aroundPage.noteHintPassage' => 'اكتب ما يقوله لك هذا المقطع…',
+			'bible.v2.aroundPage.tags' => 'وسومي',
+			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'اعرض الشاهد', other: 'اعرض الشواهد (${n})', ), 
+			'bible.v2.aroundPage.review' => 'راجِع',
+			'bible.v2.aroundPage.learn' => 'احفظها عن ظهر قلب',
 			'profilePhoto.title' => 'صورة الملف الشخصي',
 			'profilePhoto.add' => 'إضافة صورة للملف الشخصي',
 			'profilePhoto.change' => 'تغيير صورة الملف الشخصي',
@@ -7067,8 +7461,6 @@ extension on TranslationsAr {
 			'disciples.noMatch' => ({required Object search}) => 'لا يوجد تلميذ يطابق «${search}».',
 			'disciples.filter' => 'تصفية حسب التاريخ',
 			'disciples.filterPick' => 'اختر فترة',
-			_ => null,
-		} ?? switch (path) {
 			'disciples.filterTooLong' => 'اختر 92 يومًا على الأكثر.',
 			'disciples.filterClear' => 'إزالة التصفية',
 			'disciples.overdueTitle' => ({required Object n}) => 'للتذكير · ${n}',
@@ -7431,6 +7823,8 @@ extension on TranslationsAr {
 			'memorize.back' => 'رجوع',
 			'memorize.reminderTitle' => 'آياتك للمراجعة',
 			'memorize.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'آية واحدة تنتظرك اليوم.', other: '${n} آيات تنتظرك اليوم.', ), 
+			_ => null,
+		} ?? switch (path) {
 			'memorize.reminderChannel' => 'الحفظ',
 			'memorize.homeTitle' => 'آيات للمراجعة',
 			'memorize.homeText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'آية واحدة تنتظرك', other: '${n} آيات تنتظرك', ), 
@@ -7581,8 +7975,6 @@ extension on TranslationsAr {
 			'update.restart' => 'إعادة التشغيل',
 			'update.failed' => 'تعذّر فتح المتجر. حاول لاحقًا.',
 			'update.moreButton' => ({required Object version}) => 'التحديث إلى الإصدار ${version}',
-			_ => null,
-		} ?? switch (path) {
 			'journey.title' => 'مراحلي',
 			'journey.subtitle' => 'مراحل الطريق، لك وحدك',
 			'journey.count' => ({required Object n, required Object total}) => '${n} من ${total}',
@@ -7707,6 +8099,8 @@ extension on TranslationsAr {
 			'settings.contact' => 'تواصل معنا',
 			'settings.privacy' => 'الخصوصية',
 			'settings.terms' => 'شروط الاستخدام',
+			'settings.storage' => 'التخزين',
+			'settings.bibleAudio' => 'الكتاب المقدس الصوتي المنزَّل',
 			'reading.title' => 'قراءاتي',
 			'reading.moreSubtitle' => 'الكتب التي تقرأها، صفحة بعد صفحة',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} كتاب قيد القراءة', one: 'كتاب واحد قيد القراءة', two: 'كتابان قيد القراءة', few: '${n} كتب قيد القراءة', many: '${n} كتابًا قيد القراءة', other: '${n} كتاب قيد القراءة', ), 
@@ -7943,6 +8337,8 @@ extension on TranslationsAr {
 			'tour.spaces.documents' => 'مستنداتنا',
 			'tour.spaces.notifications' => 'الإشعارات',
 			'tour.steps.homeDay.title' => 'يومك في لمحة',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.homeDay.text' => 'تمتلئ الحلقة الذهبية مع تقريرك اليومي. وبجانبها: أهدافك وخلواتك وسلسلتك وأيام أسبوعك.',
 			'tour.steps.homeReport.title' => 'تقريرك اليوم',
 			'tour.steps.homeReport.text' => 'ابدأه من هنا أو أكمله من حيث توقفت. يُحفظ حتى بدون اتصال.',

@@ -82,6 +82,7 @@ Future<String?> showInputDialog(
   required String title,
   required String label,
   required String confirmLabel,
+  String initialText = '',
   TextInputType? keyboardType,
   List<TextInputFormatter>? inputFormatters,
   bool obscureText = false,
@@ -90,6 +91,7 @@ Future<String?> showInputDialog(
     title: title,
     label: label,
     confirmLabel: confirmLabel,
+    initialText: initialText,
     keyboardType: keyboardType,
     inputFormatters: inputFormatters,
     obscureText: obscureText,
@@ -105,6 +107,7 @@ class _InputDialog extends HookWidget {
     required this.title,
     required this.label,
     required this.confirmLabel,
+    this.initialText = '',
     this.keyboardType,
     this.inputFormatters,
     this.obscureText = false,
@@ -113,6 +116,7 @@ class _InputDialog extends HookWidget {
   final String title;
   final String label;
   final String confirmLabel;
+  final String initialText;
   final TextInputType? keyboardType;
   final List<TextInputFormatter>? inputFormatters;
 
@@ -122,7 +126,7 @@ class _InputDialog extends HookWidget {
   @override
   Widget build(BuildContext context) {
     // lives as long as the dialog, its closing animation included
-    final controller = useTextEditingController();
+    final controller = useTextEditingController(text: initialText);
     final cancelLabel = context.t.common.cancel;
     void cancel() => Navigator.of(context).pop();
     void submit() => Navigator.of(context).pop(controller.text);

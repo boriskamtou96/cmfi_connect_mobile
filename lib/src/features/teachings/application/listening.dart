@@ -3,13 +3,13 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../core/services/audio_playback.dart';
 import '../../../core/storage/preferences.dart';
 import '../domain/play_queue.dart';
 import '../domain/teaching.dart';
 import '../infrastructure/teaching_files.dart';
 import '../infrastructure/teachings_api.dart';
 import 'now_playing.dart';
-import 'teaching_player.dart';
 import 'teachings.dart';
 
 part 'listening.g.dart';
@@ -72,6 +72,20 @@ class Listening extends _$Listening {
   NowPlaying get _player => ref.read(nowPlayingProvider.notifier);
 
   void _follow(PlayerSnapshot? before, PlayerSnapshot now) {
+    if (now.item != null && now.teaching == null) {
+      if (before?.item?.id == now.item!.id) {
+        // the same item ticking (a chapter still heard while our teaching
+        // opens): nothing new opened, the queue stays
+        return;
+      }
+      // the shared player opened something else (a chapter of the Bible):
+      // our queue and timer end, and its buttons are its owner's
+      _sleep?.cancel();
+      if (state.queue.items.isNotEmpty || state.sleeping) {
+        state = ListeningState(continuous: state.continuous);
+      }
+      return;
+    }
     if (now.teaching == null) {
       // closed (the cross, signing out): nothing follows, nothing to stop
       if (state.queue.items.isNotEmpty || state.sleeping) {
@@ -104,7 +118,7 @@ class Listening extends _$Listening {
       sleepAtEnd: sleepAtEnd ?? false,
     );
     ref
-        .read(teachingPlayerProvider)
+        .read(audioPlaybackProvider)
         .setSkips(
           next: queue.hasNext || queue.hasMorePages ? next : null,
           previous: queue.current == null ? null : previous,
@@ -241,7 +255,7 @@ class Listening extends _$Listening {
     _sleep?.cancel();
     _sleep = Timer(after, () {
       _set(state.queue, sleepUntil: null, sleepAtEnd: false);
-      unawaited(ref.read(teachingPlayerProvider).pause());
+      unawaited(ref.read(audioPlaybackProvider).pause());
     });
     _set(state.queue, sleepUntil: DateTime.now().add(after));
   }

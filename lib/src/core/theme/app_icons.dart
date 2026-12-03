@@ -274,10 +274,36 @@ abstract final class AppIcons {
   static const sleepTimer = PhosphorIconsRegular.moon;
   static const sleepTimerOn = PhosphorIconsFill.moon;
 
+  // Bible audio (Trésorsonore): the listening screen and its controls.
+  // ±10 s carry a « 10 » drawn over them (TransportControls).
+  static const rewind10 = PhosphorIconsRegular.arrowCounterClockwise;
+  static const forward10 = PhosphorIconsRegular.arrowClockwise;
+  static const previousChapter = PhosphorIconsFill.skipBack;
+  static const nextChapter = PhosphorIconsFill.skipForward;
+  static const ambience = PhosphorIconsRegular.musicNotesSimple;
+  static const repeat = PhosphorIconsRegular.repeat;
+  static const readChapter = PhosphorIconsRegular.bookOpen;
+  static const collapse = PhosphorIconsRegular.caretDown;
+  static const repeatOn = PhosphorIconsFill.repeat;
+  // the « ⋯ » of the listening screen's header (horizontal, like a player)
+  static const moreOptionsRow = PhosphorIconsRegular.dotsThree;
+  // the voice that reads (the « Trésorsonore » chip)
+  static const narrator = PhosphorIconsRegular.microphone;
+
   // Mémorisation des versets
   static const memorize = PhosphorIconsRegular.brain;
   static const memorizeTile = PhosphorIconsDuotone.brain;
   static const crossReferences = PhosphorIconsRegular.arrowsSplit;
+
+  // Le panneau du verset (lecteur v2)
+  /// A note on verses (the feather after a verse, « Note »).
+  static const note = PhosphorIconsRegular.feather;
+  static const tag = PhosphorIconsRegular.tag;
+  static const aroundVerse = PhosphorIconsRegular.bookOpen;
+  static const compareVersions = PhosphorIconsRegular.columns;
+  static const shareText = PhosphorIconsRegular.textAlignLeft;
+  static const shareLink = PhosphorIconsRegular.link;
+  static const listenFromHere = PhosphorIconsRegular.playCircle;
 
   // Suivi des âmes
   static const soulsTile = PhosphorIconsDuotone.footprints;

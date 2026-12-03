@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../src/core/i18n/strings.g.dart';
 import '../src/core/theme/app_colors.dart';
+import '../src/core/theme/app_icons.dart';
+import '../src/core/theme/app_spacing.dart';
 import '../src/core/widgets/cmfi_logo.dart';
 import '../src/core/widgets/code_chip.dart';
 import '../src/core/widgets/dove_mascot.dart';
@@ -8,6 +12,13 @@ import '../src/core/widgets/goal_ring.dart';
 import '../src/core/widgets/reader/reader_choices.dart';
 import '../src/core/widgets/reader/reader_palette.dart';
 import '../src/core/widgets/section_card.dart';
+import '../src/features/bible/domain/bible_audio.dart';
+import '../src/features/bible/presentation/listening/ambient_orb.dart';
+import '../src/features/bible/presentation/listening/chapter_cover.dart';
+import '../src/features/bible/presentation/listening/credit_badge.dart';
+import '../src/features/bible/presentation/listening/progress_scrubber.dart';
+import '../src/features/bible/presentation/listening/source_chip.dart';
+import '../src/features/bible/presentation/listening/transport_controls.dart';
 import '../src/features/hymns/domain/hymn.dart';
 import '../src/features/hymns/presentation/widgets/book_cover.dart';
 import '../src/features/hymns/presentation/widgets/hymn_tile.dart';
@@ -281,4 +292,131 @@ final stories = <Story>[
       ),
     ),
   ),
+
+  // ----- the Bible: listening (Trésorsonore) -----
+  Story(
+    group: 'Bible',
+    name: 'Écoute : couverture et commandes',
+    build: (context, knobs) => _ListeningStory(knobs: knobs),
+  ),
 ];
+
+/// One book per family, for the covers.
+const _familyBooks = {
+  BookFamily.pentateuch: ('GEN', 'Genèse'),
+  BookFamily.historical: ('1SA', '1 Samuel'),
+  BookFamily.poetic: ('PSA', 'Psaumes'),
+  BookFamily.prophets: ('ISA', 'Ésaïe'),
+  BookFamily.gospels: ('JHN', 'Jean'),
+  BookFamily.apostolic: ('ROM', 'Romains'),
+  BookFamily.revelation: ('REV', 'Apocalypse'),
+};
+
+/// The pieces of the listening screen together, on the gradient drawn from
+/// the cover (as the screen will show them).
+class _ListeningStory extends StatelessWidget {
+  const _ListeningStory({required this.knobs});
+
+  final Knobs knobs;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t;
+    final family = knobs.options(
+      'Famille',
+      values: BookFamily.values,
+      name: (family) => bookFamilyLabel(t, family),
+    );
+    final (book, name) = _familyBooks[family]!;
+    final chapter = knobs
+        .slider('Chapitre', initial: 15, min: 1, max: 150, divisions: 149)
+        .round();
+    final playing = knobs.boolean('En lecture');
+    final loading = knobs.boolean('Chargement');
+    final position = knobs.slider(
+      'Position (s)',
+      initial: 192,
+      min: 0,
+      max: 400,
+    );
+    const onNight = Colors.white;
+    return ProviderScope(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(AppRadius.xl),
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [ChapterCover.tintOf(family), AppColors.night],
+          ),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.xl),
+          child: SizedBox(
+            width: 340,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ChapterCover(
+                  book: book,
+                  bookName: name,
+                  chapter: chapter,
+                  familyLabel: bookFamilyLabel(t, family),
+                  size: 260,
+                ),
+                const SizedBox(height: AppSpacing.xxl + AppSpacing.lg),
+                ProgressScrubber(
+                  position: Duration(seconds: position.round()),
+                  duration: const Duration(minutes: 6, seconds: 40),
+                  color: onNight,
+                  onSeek: (_) {},
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                Wrap(
+                  spacing: AppSpacing.sm,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    SourceChip(
+                      icon: AppIcons.listen,
+                      label: 'Trésorsonore',
+                      color: onNight,
+                      onTap: () {},
+                    ),
+                    SourceChip(
+                      icon: AppIcons.ambience,
+                      label: 'Piano doux',
+                      color: onNight,
+                      onTap: () {},
+                    ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.lg),
+                TransportControls(
+                  playing: playing,
+                  loading: loading,
+                  color: onNight,
+                  onToggle: () {},
+                  onPrevious: () {},
+                  onNext: () {},
+                  onBack10: () {},
+                  onForward10: () {},
+                ),
+                const SizedBox(height: AppSpacing.lg),
+                const CreditBadge(color: onNight),
+                const SizedBox(height: AppSpacing.xl),
+                AmbientOrb(
+                  color: const Color(0xFFB9A7EE),
+                  playing: playing,
+                  size: 160,
+                  onToggle: () {},
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                const CreditBadge(compact: true, color: onNight),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

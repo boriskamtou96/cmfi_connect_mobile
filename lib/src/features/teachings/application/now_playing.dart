@@ -2,19 +2,26 @@ import 'dart:async';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../core/services/audio_playback.dart';
 import '../../../core/services/media_images.dart';
 import '../../../core/storage/preferences.dart';
 import '../domain/teaching.dart';
 import '../infrastructure/teaching_files.dart';
+import 'teaching_audio.dart';
 import 'teaching_library.dart';
-import 'teaching_player.dart';
+
+export '../../../core/services/audio_playback.dart' show PlayerSnapshot;
+export 'teaching_audio.dart' show TeachingSnapshot;
 
 part 'now_playing.g.dart';
 
 /// The teaching heard now, for the screens (the mini player, the player),
 /// and what they ask: play one (from the file kept, else from the network,
 /// where it stopped), pause, ±15 s, the speed. The place reached is kept
-/// every 5 seconds, at each pause and at the end.
+/// every 5 seconds, at each pause and at the end. The player is shared:
+/// when it plays something else (a chapter of the Bible), `state.teaching`
+/// is null, nothing of ours plays (the mini player hides) and no progress
+/// is kept.
 @Riverpod(keepAlive: true)
 class NowPlaying extends _$NowPlaying {
   /// key `teaching_speed`: the speed chosen, for the next ones too.
@@ -26,7 +33,7 @@ class NowPlaying extends _$NowPlaying {
 
   @override
   PlayerSnapshot build() {
-    final player = ref.watch(teachingPlayerProvider);
+    final player = ref.watch(audioPlaybackProvider);
     final subscription = player.snapshots.listen((snapshot) {
       final before = state;
       state = snapshot;
@@ -59,7 +66,7 @@ class NowPlaying extends _$NowPlaying {
   /// Plays [teaching]: goes on if it is the one opened, else opens it where
   /// it stopped.
   Future<void> listen(Teaching teaching) async {
-    final player = ref.read(teachingPlayerProvider);
+    final player = ref.read(audioPlaybackProvider);
     if (state.teaching?.id == teaching.id) {
       if (!state.playing) {
         await player.play();
@@ -73,18 +80,19 @@ class NowPlaying extends _$NowPlaying {
         .resumeAt(teaching.id);
     _saved = start;
     await player.open(
-      teaching,
+      teachingItem(teaching),
       source: file?.uri ?? Uri.parse(images.resolve(teaching.audio.url)),
       artwork: teaching.cover == null
           ? null
           : Uri.parse(images.resolve(teaching.cover!.url)),
       start: start,
       speed: _speed,
+      skipBy: step,
     );
   }
 
   Future<void> toggle() {
-    final player = ref.read(teachingPlayerProvider);
+    final player = ref.read(audioPlaybackProvider);
     return state.playing ? player.pause() : player.play();
   }
 
@@ -102,17 +110,17 @@ class NowPlaying extends _$NowPlaying {
   }
 
   Future<void> seek(Duration position) =>
-      ref.read(teachingPlayerProvider).seek(position);
+      ref.read(audioPlaybackProvider).seek(position);
 
   /// The next speed of [speeds], back to the first after the last.
   Future<void> nextSpeed() async {
     final index = speeds.indexWhere((speed) => speed >= state.speed - 0.01);
     final speed = speeds[(index + 1) % speeds.length];
     await ref.read(sharedPreferencesProvider).setDouble(speedKey, speed);
-    await ref.read(teachingPlayerProvider).setSpeed(speed);
+    await ref.read(audioPlaybackProvider).setSpeed(speed);
   }
 
-  Future<void> stop() => ref.read(teachingPlayerProvider).stop();
+  Future<void> stop() => ref.read(audioPlaybackProvider).stop();
 
   /// The cross of the mini player: where it is kept, then the player
   /// stops and goes away (the teaching resumes there next time).

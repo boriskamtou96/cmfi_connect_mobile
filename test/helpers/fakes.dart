@@ -3,10 +3,12 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:cmfi_connect/src/core/network/app_exception.dart';
+import 'package:cmfi_connect/src/core/services/ambient_player.dart';
 import 'package:cmfi_connect/src/core/services/analytics.dart';
 import 'package:cmfi_connect/src/core/services/app_shield.dart';
 import 'package:cmfi_connect/src/core/services/app_shortcuts.dart';
 import 'package:cmfi_connect/src/core/services/app_update.dart';
+import 'package:cmfi_connect/src/core/services/audio_playback.dart';
 import 'package:cmfi_connect/src/core/services/background_music.dart';
 import 'package:cmfi_connect/src/core/services/biometrics.dart';
 import 'package:cmfi_connect/src/core/services/calendar_service.dart';
@@ -85,13 +87,16 @@ import 'package:cmfi_connect/src/features/reports/infrastructure/reports_api.dar
 import 'package:cmfi_connect/src/features/souls/domain/soul.dart';
 import 'package:cmfi_connect/src/features/souls/infrastructure/souls_api.dart';
 import 'package:cmfi_connect/src/features/souls/infrastructure/souls_storage.dart';
-import 'package:cmfi_connect/src/features/teachings/application/teaching_player.dart';
 import 'package:cmfi_connect/src/features/teachings/domain/teaching.dart';
 import 'package:cmfi_connect/src/features/teachings/domain/teaching_query.dart';
 import 'package:cmfi_connect/src/features/teachings/infrastructure/teaching_files.dart';
 import 'package:cmfi_connect/src/features/teachings/infrastructure/teachings_api.dart';
 import 'package:dio/dio.dart' show CancelToken;
 import 'package:flutter/widgets.dart';
+
+// the teaching side of a snapshot (`snapshot.teaching`), for the tests
+export 'package:cmfi_connect/src/features/teachings/application/teaching_audio.dart'
+    show TeachingSnapshot;
 
 /// In-memory token storage: the real one needs the Keychain / Keystore.
 class FakeTokenStorage implements TokenStorage {
@@ -3458,15 +3463,24 @@ class FakeTeachingsApi implements TeachingsApi {
 }
 
 /// A player that plays nothing: it says what it was asked.
-class FakeTeachingPlayer implements TeachingPlayer {
+class FakeAudioPlayback implements AudioPlayback {
   final _controller = StreamController<PlayerSnapshot>.broadcast();
   PlayerSnapshot _snapshot = const PlayerSnapshot();
 
-  /// What [open] was given: the source and where it started.
-  final opened = <({Teaching teaching, Uri source, Duration start})>[];
+  /// What [open] was given: the item, the source, where it started and how
+  /// far the system's « forward » and « back » go.
+  final opened = <OpenedItem>[];
+
+  /// What else it was asked, in order: `play`, `pause`, `seek:<ms>`,
+  /// `speed:<x>`, `stop`.
+  final calls = <String>[];
 
   /// No network: only a file kept on the phone opens.
   bool offline = false;
+
+  /// Called as [open] begins, before the item is opened: what the real
+  /// player says meanwhile (the item before still playing) can be emitted.
+  void Function(AudioItem item)? beforeOpen;
 
   /// The buttons of the system (lock screen, headphones), when shown.
   Future<void> Function()? skipNext;
@@ -3495,43 +3509,74 @@ class FakeTeachingPlayer implements TeachingPlayer {
 
   @override
   Future<void> open(
-    Teaching teaching, {
+    AudioItem item, {
     required Uri source,
     Uri? artwork,
     Duration start = Duration.zero,
     double speed = 1,
+    Duration skipBy = const Duration(seconds: 15),
   }) async {
+    beforeOpen?.call(item);
     if (offline && source.scheme != 'file') {
       throw const NetworkException();
     }
-    opened.add((teaching: teaching, source: source, start: start));
+    opened.add((item: item, source: source, start: start, skipBy: skipBy));
     emit(
       PlayerSnapshot(
-        teaching: teaching,
+        item: item,
         playing: true,
         position: start,
-        duration: teaching.duration,
+        duration: item.duration,
         speed: speed,
       ),
     );
   }
 
   @override
-  Future<void> play() async => emit(_snapshot.copyWith(playing: true));
+  Future<void> play() async {
+    calls.add('play');
+    emit(_snapshot.copyWith(playing: true));
+  }
 
   @override
-  Future<void> pause() async => emit(_snapshot.copyWith(playing: false));
+  Future<void> pause() async {
+    calls.add('pause');
+    emit(_snapshot.copyWith(playing: false));
+  }
 
   @override
-  Future<void> seek(Duration position) async =>
-      emit(_snapshot.copyWith(position: position));
+  Future<void> seek(Duration position) async {
+    calls.add('seek:${position.inMilliseconds}');
+    emit(_snapshot.copyWith(position: position));
+  }
 
   @override
-  Future<void> setSpeed(double speed) async =>
-      emit(_snapshot.copyWith(speed: speed));
+  Future<void> setSpeed(double speed) async {
+    calls.add('speed:$speed');
+    emit(_snapshot.copyWith(speed: speed));
+  }
 
   @override
-  Future<void> stop() async => emit(const PlayerSnapshot());
+  Future<void> stop() async {
+    calls.add('stop');
+    emit(const PlayerSnapshot());
+  }
+}
+
+/// The name the teachings' tests know it by.
+typedef FakeTeachingPlayer = FakeAudioPlayback;
+
+/// What [FakeAudioPlayback.open] was given.
+typedef OpenedItem = ({
+  AudioItem item,
+  Uri source,
+  Duration start,
+  Duration skipBy,
+});
+
+/// The teaching opened, for the teachings' tests (`one.teaching.id`).
+extension OpenedTeaching on OpenedItem {
+  Teaching get teaching => item.payload! as Teaching;
 }
 
 /// The teachings kept "on the phone": their ids.
@@ -4150,4 +4195,53 @@ class FakeGameSounds implements GameSounds {
   @override
   Future<void> lessonDone({bool level = false}) async =>
       played.add(level ? 'level' : 'lesson');
+}
+
+/// The background music of the Bible: what it was asked.
+class FakeAmbientPlayer implements AmbientPlayer {
+  /// The assets played, in order.
+  final played = <String>[];
+  double volume = 1;
+  bool paused = true;
+  bool stopped = false;
+  int resumed = 0;
+
+  /// The next `play` throws (a missing sound).
+  bool failNextPlay = false;
+
+  /// While set, `play` waits for it (a sound loading).
+  Completer<void>? playGate;
+
+  @override
+  Future<void> play(String asset) async {
+    played.add(asset);
+    await playGate?.future;
+    if (failNextPlay) {
+      failNextPlay = false;
+      throw StateError('no such sound');
+    }
+    paused = false;
+    stopped = false;
+  }
+
+  @override
+  Future<void> pause() async => paused = true;
+
+  @override
+  Future<void> resume() async {
+    resumed++;
+    paused = false;
+  }
+
+  @override
+  Future<void> setVolume(double volume) async => this.volume = volume;
+
+  @override
+  Future<void> stop() async {
+    stopped = true;
+    paused = true;
+  }
+
+  @override
+  Future<void> dispose() async {}
 }

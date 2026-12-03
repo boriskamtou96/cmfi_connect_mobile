@@ -1143,7 +1143,7 @@ class _Translations$bible$hi extends Translations$bible$fr {
 	@override String get removeDownload => 'फ़ोन से हटाएँ';
 	@override String removeDownloadTitle({required Object version}) => '${version} को फ़ोन से हटाएँ?';
 	@override String get removeDownloadText => 'जो अध्याय आप पढ़ चुके हैं, वे बिना नेटवर्क के उपलब्ध रहेंगे।';
-	@override String get offline => 'यह अध्याय अभी आपके फ़ोन पर नहीं है। फिर से ऑनलाइन आएँ, या बिना नेटवर्क के पढ़ने के लिए यह बाइबल डाउनलोड करें।';
+	@override String get offline => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है। फिर से ऑनलाइन आओ, या बिना नेटवर्क के पढ़ने के लिए यह बाइबल डाउनलोड करो।';
 	@override String get notInVersion => 'यह अंश इस अनुवाद में नहीं है।';
 	@override String get marks => 'मेरे पद';
 	@override String get favorites => 'सहेजे गए';
@@ -1201,11 +1201,12 @@ class _Translations$bible$hi extends Translations$bible$fr {
 	@override String get noCrossReferences => 'इस अंश के लिए कोई संबंधित संदर्भ नहीं।';
 	@override String get crossReferencesSource => 'स्रोत: OpenBible.info (CC-BY)';
 	@override String readOn({required Object site}) => '${site} पर पढ़ें (सुरक्षित पाठ)';
-	@override String get listen => 'यह अध्याय सुनें';
+	@override late final _Translations$bible$listen$hi listen = _Translations$bible$listen$hi._(_root);
 	@override String listeningAt({required Object place, required Object verse}) => '${place} · पद ${verse}';
 	@override String get stopListening => 'पढ़ना बंद करें';
 	@override String get note => 'टिप्पणी';
 	@override String get noteOpen => 'टिप्पणी देखें';
+	@override late final _Translations$bible$v2$hi v2 = _Translations$bible$v2$hi._(_root);
 }
 
 // Path: profilePhoto
@@ -2096,6 +2097,8 @@ class _Translations$settings$hi extends Translations$settings$fr {
 	@override String get contact => 'हमसे संपर्क करो';
 	@override String get privacy => 'गोपनीयता';
 	@override String get terms => 'उपयोग की शर्तें';
+	@override String get storage => 'स्टोरेज';
+	@override String get bibleAudio => 'डाउनलोड की गई ऑडियो बाइबल';
 }
 
 // Path: reading
@@ -3703,6 +3706,114 @@ class _Translations$bible$colors$hi extends Translations$bible$colors$fr {
 	@override String get pink => 'गुलाबी';
 }
 
+// Path: bible.listen
+class _Translations$bible$listen$hi extends Translations$bible$listen$fr {
+	_Translations$bible$listen$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get chapter => 'यह अध्याय सुनें';
+	@override late final _Translations$bible$listen$families$hi families = _Translations$bible$listen$families$hi._(_root);
+	@override String get back10 => '10 सेकंड पीछे';
+	@override String get forward10 => '10 सेकंड आगे';
+	@override String get previousChapter => 'पिछला अध्याय';
+	@override String get nextChapter => 'अगला अध्याय';
+	@override String get play => 'सुनें';
+	@override String get pause => 'रोकें';
+	@override String get creditHint => 'Trésorsonore की वेबसाइट खोलें';
+	@override String get progress => 'अध्याय की प्रगति';
+	@override String progressValue({required Object duration, required Object position}) => '${duration} में से ${position}';
+	@override String minutes({required Object m, required Object s}) => '${m} मि. ${s} से.';
+	@override String hours({required Object h, required Object m, required Object s}) => '${h} घं. ${m} मि. ${s} से.';
+	@override String cover({required Object book, required Object chapter}) => '${book} ${chapter}';
+	@override String get collapse => 'छोटा करो';
+	@override String get more => 'और विकल्प';
+	@override String get share => 'साझा करो';
+	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String get choose => 'पुस्तक और अध्याय चुनो';
+	@override String get source => 'LSG · Trésorsonore';
+	@override String get sourceVoice => 'LSG · केवल आवाज़';
+	@override String get variants => 'रिकॉर्डिंग';
+	@override String get variantMain => 'मुख्य संस्करण';
+	@override String get variantVoice => 'केवल आवाज़';
+	@override String get read => 'पढ़ो';
+	@override String get voiceChip => 'Trésorsonore';
+	@override String get voiceInfo => 'Trésorsonore की आवाज़ लुई सेगोंड 1910 पढ़ती है।';
+	@override String get music => 'पृष्ठभूमि संगीत';
+	@override String get noMusic => 'बिना संगीत';
+	@override String get musicLow => 'धीमा';
+	@override String get musicMedium => 'मध्यम';
+	@override String get musicHigh => 'तेज़';
+	@override String get previousMusic => 'पिछला संगीत';
+	@override String get nextMusic => 'अगला संगीत';
+	@override String get musicLevel => 'संगीत की आवाज़';
+	@override String speedShort({required Object speed}) => '×${speed}';
+	@override String speed({required Object speed}) => 'गति ×${speed}';
+	@override String get repeat => 'अध्याय दोहराओ';
+	@override String get sleepTimer => 'टाइमर';
+	@override String sleepIn({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} मिनट में',
+		other: '${n} मिनट में',
+	);
+	@override String get sleepAtEnd => 'अध्याय के अंत में';
+	@override String get sleepOff => 'रद्द करो';
+	@override String sleepUntil({required Object time}) => '${time} पर रुकेगा';
+	@override String get sleepAfterThis => 'अध्याय के अंत में रुकेगा';
+	@override String get offline => 'नेटवर्क नहीं है';
+	@override String get offlineText => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है।';
+	@override String get phoneVoice => 'फ़ोन की आवाज़ में सुनो';
+	@override String get fromStart => 'Trésorsonore अध्याय को शुरू से पढ़ता है।';
+	@override String get fromChapter => 'अध्याय सुनो';
+	@override String get stopMusic => 'संगीत बंद करो';
+	@override String get open => 'प्लेयर खोलो';
+	@override String get pill => 'सुनना और अध्याय';
+	@override String titleShort({required Object place, required Object version}) => '${place} · ${version}';
+	@override String get downloadBook => 'पुस्तक डाउनलोड करें';
+	@override String downloadAsk({required Object book, required Object size}) => '${book} डाउनलोड करें (${size})?';
+	@override String get downloadText => 'बिना नेटवर्क के सुनने के लिए। तुम इसे सेटिंग्स › स्टोरेज में हटा सकते हो।';
+	@override String get download => 'डाउनलोड करें';
+	@override String downloading({required Object percent}) => 'पुस्तक डाउनलोड हो रही है · ${percent}';
+	@override String get cancelDownload => 'डाउनलोड रद्द करें';
+	@override String downloaded({required Object book}) => '${book} तुम्हारे फ़ोन पर है।';
+	@override String get downloadStopped => 'डाउनलोड रुक गया। पूरे हुए अध्याय तुम्हारे फ़ोन पर रहते हैं; तुम फिर से शुरू कर सकते हो।';
+	@override String sizeMb({required Object n}) => '${n} MB';
+	@override late final _Translations$bible$listen$storage$hi storage = _Translations$bible$listen$storage$hi._(_root);
+}
+
+// Path: bible.v2
+class _Translations$bible$v2$hi extends Translations$bible$v2$fr {
+	_Translations$bible$v2$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get annotate => 'नोट करो';
+	@override String get study => 'अध्ययन करो';
+	@override String get share => 'साझा करो';
+	@override String get note => 'नोट';
+	@override String get tag => 'टैग';
+	@override String get favorite => 'पसंदीदा';
+	@override String get unfavorite => 'पसंदीदा से हटाओ';
+	@override String get memorize => 'कंठस्थ करो';
+	@override String get copy => 'कॉपी करो';
+	@override String get around => 'आयत के आसपास';
+	@override String get compare => 'तुलना करो';
+	@override String get references => 'संदर्भ';
+	@override String get concordance => 'शब्द-अनुक्रमणिका';
+	@override String get image => 'चित्र';
+	@override String get text => 'पाठ';
+	@override String get link => 'लिंक';
+	@override String get listenFrom => 'यहाँ से सुनो';
+	@override String get seeNote => 'नोट देखो';
+	@override String get seeTags => 'टैग देखो';
+	@override String get tabs => 'इन आयतों के साथ तुम क्या करोगे';
+	@override late final _Translations$bible$v2$editor$hi editor = _Translations$bible$v2$editor$hi._(_root);
+	@override late final _Translations$bible$v2$compareSheet$hi compareSheet = _Translations$bible$v2$compareSheet$hi._(_root);
+	@override late final _Translations$bible$v2$tags$hi tags = _Translations$bible$v2$tags$hi._(_root);
+	@override late final _Translations$bible$v2$aroundPage$hi aroundPage = _Translations$bible$v2$aroundPage$hi._(_root);
+}
+
 // Path: seekFirst.shield
 class _Translations$seekFirst$shield$hi extends Translations$seekFirst$shield$fr {
 	_Translations$seekFirst$shield$hi._(TranslationsHi root) : this._root = root, super.internal(root);
@@ -4400,6 +4511,133 @@ class _Translations$prayer$importunity$inviteSheet$hi extends Translations$praye
 		one: '${n} न्योता भेजा गया',
 		other: '${n} न्योते भेजे गए',
 	);
+}
+
+// Path: bible.listen.families
+class _Translations$bible$listen$families$hi extends Translations$bible$listen$families$fr {
+	_Translations$bible$listen$families$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get pentateuch => 'पंचग्रंथ';
+	@override String get historical => 'ऐतिहासिक पुस्तकें';
+	@override String get poetic => 'काव्य पुस्तकें';
+	@override String get prophets => 'भविष्यद्वक्ता';
+	@override String get gospels => 'सुसमाचार';
+	@override String get apostolic => 'प्रेरितों के काम और पत्रियाँ';
+	@override String get revelation => 'प्रकाशितवाक्य';
+}
+
+// Path: bible.listen.storage
+class _Translations$bible$listen$storage$hi extends Translations$bible$listen$storage$fr {
+	_Translations$bible$listen$storage$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'डाउनलोड की गई ऑडियो बाइबल';
+	@override String get empty => 'कोई पुस्तक डाउनलोड नहीं की गई';
+	@override String get emptyText => 'बिना नेटवर्क के सुनने के लिए सुनने की स्क्रीन (⋯) से कोई पुस्तक डाउनलोड करो।';
+	@override String total({required Object size}) => 'कुल: ${size}';
+	@override String row({required Object book, required Object size}) => '${book} · ${size}';
+	@override String options({required Object book}) => '${book} के विकल्प';
+	@override String get delete => 'हटाएँ';
+	@override String deleteAsk({required Object book}) => '${book} हटाएँ?';
+	@override String get deleteText => 'तुम इसे फिर से डाउनलोड कर सकते हो।';
+	@override String get resume => 'फिर से शुरू करें';
+	@override String get partial => 'पूरी तरह डाउनलोड नहीं हुई';
+}
+
+// Path: bible.v2.editor
+class _Translations$bible$v2$editor$hi extends Translations$bible$v2$editor$fr {
+	_Translations$bible$v2$editor$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'मेरा नोट';
+	@override String get hint => 'लिखो कि यह अंश तुमसे क्या कहता है…';
+	@override String get saved => 'नोट सहेजा गया';
+	@override String get deleted => 'नोट हटाया गया';
+	@override String get saveFailed => 'नोट सहेजा नहीं जा सका। फिर से कोशिश करो।';
+	@override String get delete => 'नोट हटाएँ';
+	@override String get deleteTitle => 'यह नोट हटाएँ?';
+	@override String get deleteText => 'यह तुम्हारे फ़ोन से मिट जाएगा।';
+	@override String get draftTitle => 'ड्राफ़्ट रखें?';
+	@override String get saveDraft => 'सहेजें';
+	@override String get discard => 'बिना सहेजे बाहर निकलें';
+	@override String get keepWriting => 'लिखते रहो';
+	@override String get more => 'और विकल्प';
+	@override String get quoteOffline => 'ऑफ़लाइन होने पर अंश का पाठ उपलब्ध नहीं है।';
+	@override String get invalidLink => 'यह लिंक किसी अंश तक नहीं ले जाता।';
+	@override String get deleteFailed => 'नोट हटाया नहीं जा सका। फिर से कोशिश करो।';
+}
+
+// Path: bible.v2.compareSheet
+class _Translations$bible$v2$compareSheet$hi extends Translations$bible$v2$compareSheet$fr {
+	_Translations$bible$v2$compareSheet$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object passage}) => 'तुलना · ${passage}';
+	@override String get choose => 'संस्करण चुनें';
+	@override String get chooseTitle => 'तुलना के संस्करण';
+	@override String textOf({required Object version}) => '${version} का पाठ';
+	@override String get download => 'डाउनलोड करें';
+	@override String downloadTip({required Object version}) => '${version} डाउनलोड करें';
+	@override String get offline => 'अभी तुम्हारे फ़ोन पर नहीं है।';
+	@override String get error => 'यह पाठ लोड नहीं हो सका।';
+	@override String get retry => 'फिर कोशिश करो';
+	@override String get none => 'तुलना के लिए संस्करण चुनें।';
+	@override String get empty => 'यह अंश इस संस्करण में नहीं है।';
+	@override String open({required Object version}) => '${version} में पढ़ें';
+}
+
+// Path: bible.v2.tags
+class _Translations$bible$v2$tags$hi extends Translations$bible$v2$tags$fr {
+	_Translations$bible$v2$tags$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'टैग';
+	@override String get newTag => 'नया टैग';
+	@override String get add => 'जोड़ें';
+	@override String get empty => 'अभी कोई टैग नहीं। किसी पद को छुएँ, फिर टैग।';
+	@override String get noVerses => 'इस टैग वाला कोई पद नहीं।';
+	@override String get rename => 'नाम बदलें';
+	@override String get renameTitle => 'टैग का नाम बदलें';
+	@override String get delete => 'हटाएँ';
+	@override String get deleteTitle => 'यह टैग हटाएँ?';
+	@override String get deleteText => 'पद केवल टैग खोते हैं।';
+	@override String more({required Object name}) => 'टैग ${name} के विकल्प';
+	@override String get mergeTitle => 'दो टैग मिलाएँ?';
+	@override String mergeText({required Object name}) => '“${name}” पहले से है। दोनों टैग के पद मिला दिए जाएँगे।';
+	@override String get merge => 'मिलाएँ';
+	@override String get offline => 'ऑफ़लाइन पाठ उपलब्ध नहीं';
+}
+
+// Path: bible.v2.aroundPage
+class _Translations$bible$v2$aroundPage$hi extends Translations$bible$v2$aroundPage$fr {
+	_Translations$bible$v2$aroundPage$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object passage}) => '${passage} के आसपास';
+	@override String get readWhole => 'पूरा अध्याय पढ़ो';
+	@override String get versions => 'दूसरे अनुवादों में';
+	@override String get noteHintVerse => 'लिखो कि यह आयत तुमसे क्या कहती है…';
+	@override String get noteHintPassage => 'लिखो कि यह अंश तुमसे क्या कहता है…';
+	@override String get tags => 'मेरे टैग';
+	@override String seeAll({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} संदर्भ देखो',
+		other: 'सभी ${n} संदर्भ देखो',
+	);
+	@override String get review => 'दोहराओ';
+	@override String get learn => 'कंठस्थ करो';
 }
 
 // Path: journey.steps.firstReport
@@ -6489,7 +6727,7 @@ extension on TranslationsHi {
 			'bible.removeDownload' => 'फ़ोन से हटाएँ',
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version} को फ़ोन से हटाएँ?',
 			'bible.removeDownloadText' => 'जो अध्याय आप पढ़ चुके हैं, वे बिना नेटवर्क के उपलब्ध रहेंगे।',
-			'bible.offline' => 'यह अध्याय अभी आपके फ़ोन पर नहीं है। फिर से ऑनलाइन आएँ, या बिना नेटवर्क के पढ़ने के लिए यह बाइबल डाउनलोड करें।',
+			'bible.offline' => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है। फिर से ऑनलाइन आओ, या बिना नेटवर्क के पढ़ने के लिए यह बाइबल डाउनलोड करो।',
 			'bible.notInVersion' => 'यह अंश इस अनुवाद में नहीं है।',
 			'bible.marks' => 'मेरे पद',
 			'bible.favorites' => 'सहेजे गए',
@@ -6544,11 +6782,163 @@ extension on TranslationsHi {
 			'bible.noCrossReferences' => 'इस अंश के लिए कोई संबंधित संदर्भ नहीं।',
 			'bible.crossReferencesSource' => 'स्रोत: OpenBible.info (CC-BY)',
 			'bible.readOn' => ({required Object site}) => '${site} पर पढ़ें (सुरक्षित पाठ)',
-			'bible.listen' => 'यह अध्याय सुनें',
+			'bible.listen.chapter' => 'यह अध्याय सुनें',
+			'bible.listen.families.pentateuch' => 'पंचग्रंथ',
+			'bible.listen.families.historical' => 'ऐतिहासिक पुस्तकें',
+			'bible.listen.families.poetic' => 'काव्य पुस्तकें',
+			'bible.listen.families.prophets' => 'भविष्यद्वक्ता',
+			'bible.listen.families.gospels' => 'सुसमाचार',
+			'bible.listen.families.apostolic' => 'प्रेरितों के काम और पत्रियाँ',
+			'bible.listen.families.revelation' => 'प्रकाशितवाक्य',
+			'bible.listen.back10' => '10 सेकंड पीछे',
+			'bible.listen.forward10' => '10 सेकंड आगे',
+			'bible.listen.previousChapter' => 'पिछला अध्याय',
+			'bible.listen.nextChapter' => 'अगला अध्याय',
+			'bible.listen.play' => 'सुनें',
+			'bible.listen.pause' => 'रोकें',
+			'bible.listen.creditHint' => 'Trésorsonore की वेबसाइट खोलें',
+			'bible.listen.progress' => 'अध्याय की प्रगति',
+			'bible.listen.progressValue' => ({required Object duration, required Object position}) => '${duration} में से ${position}',
+			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} मि. ${s} से.',
+			'bible.listen.hours' => ({required Object h, required Object m, required Object s}) => '${h} घं. ${m} मि. ${s} से.',
+			'bible.listen.cover' => ({required Object book, required Object chapter}) => '${book} ${chapter}',
+			'bible.listen.collapse' => 'छोटा करो',
+			'bible.listen.more' => 'और विकल्प',
+			'bible.listen.share' => 'साझा करो',
+			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.choose' => 'पुस्तक और अध्याय चुनो',
+			'bible.listen.source' => 'LSG · Trésorsonore',
+			'bible.listen.sourceVoice' => 'LSG · केवल आवाज़',
+			'bible.listen.variants' => 'रिकॉर्डिंग',
+			'bible.listen.variantMain' => 'मुख्य संस्करण',
+			'bible.listen.variantVoice' => 'केवल आवाज़',
+			'bible.listen.read' => 'पढ़ो',
+			'bible.listen.voiceChip' => 'Trésorsonore',
+			'bible.listen.voiceInfo' => 'Trésorsonore की आवाज़ लुई सेगोंड 1910 पढ़ती है।',
+			_ => null,
+		} ?? switch (path) {
+			'bible.listen.music' => 'पृष्ठभूमि संगीत',
+			'bible.listen.noMusic' => 'बिना संगीत',
+			'bible.listen.musicLow' => 'धीमा',
+			'bible.listen.musicMedium' => 'मध्यम',
+			'bible.listen.musicHigh' => 'तेज़',
+			'bible.listen.previousMusic' => 'पिछला संगीत',
+			'bible.listen.nextMusic' => 'अगला संगीत',
+			'bible.listen.musicLevel' => 'संगीत की आवाज़',
+			'bible.listen.speedShort' => ({required Object speed}) => '×${speed}',
+			'bible.listen.speed' => ({required Object speed}) => 'गति ×${speed}',
+			'bible.listen.repeat' => 'अध्याय दोहराओ',
+			'bible.listen.sleepTimer' => 'टाइमर',
+			'bible.listen.sleepIn' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} मिनट में', other: '${n} मिनट में', ), 
+			'bible.listen.sleepAtEnd' => 'अध्याय के अंत में',
+			'bible.listen.sleepOff' => 'रद्द करो',
+			'bible.listen.sleepUntil' => ({required Object time}) => '${time} पर रुकेगा',
+			'bible.listen.sleepAfterThis' => 'अध्याय के अंत में रुकेगा',
+			'bible.listen.offline' => 'नेटवर्क नहीं है',
+			'bible.listen.offlineText' => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है।',
+			'bible.listen.phoneVoice' => 'फ़ोन की आवाज़ में सुनो',
+			'bible.listen.fromStart' => 'Trésorsonore अध्याय को शुरू से पढ़ता है।',
+			'bible.listen.fromChapter' => 'अध्याय सुनो',
+			'bible.listen.stopMusic' => 'संगीत बंद करो',
+			'bible.listen.open' => 'प्लेयर खोलो',
+			'bible.listen.pill' => 'सुनना और अध्याय',
+			'bible.listen.titleShort' => ({required Object place, required Object version}) => '${place} · ${version}',
+			'bible.listen.downloadBook' => 'पुस्तक डाउनलोड करें',
+			'bible.listen.downloadAsk' => ({required Object book, required Object size}) => '${book} डाउनलोड करें (${size})?',
+			'bible.listen.downloadText' => 'बिना नेटवर्क के सुनने के लिए। तुम इसे सेटिंग्स › स्टोरेज में हटा सकते हो।',
+			'bible.listen.download' => 'डाउनलोड करें',
+			'bible.listen.downloading' => ({required Object percent}) => 'पुस्तक डाउनलोड हो रही है · ${percent}',
+			'bible.listen.cancelDownload' => 'डाउनलोड रद्द करें',
+			'bible.listen.downloaded' => ({required Object book}) => '${book} तुम्हारे फ़ोन पर है।',
+			'bible.listen.downloadStopped' => 'डाउनलोड रुक गया। पूरे हुए अध्याय तुम्हारे फ़ोन पर रहते हैं; तुम फिर से शुरू कर सकते हो।',
+			'bible.listen.sizeMb' => ({required Object n}) => '${n} MB',
+			'bible.listen.storage.title' => 'डाउनलोड की गई ऑडियो बाइबल',
+			'bible.listen.storage.empty' => 'कोई पुस्तक डाउनलोड नहीं की गई',
+			'bible.listen.storage.emptyText' => 'बिना नेटवर्क के सुनने के लिए सुनने की स्क्रीन (⋯) से कोई पुस्तक डाउनलोड करो।',
+			'bible.listen.storage.total' => ({required Object size}) => 'कुल: ${size}',
+			'bible.listen.storage.row' => ({required Object book, required Object size}) => '${book} · ${size}',
+			'bible.listen.storage.options' => ({required Object book}) => '${book} के विकल्प',
+			'bible.listen.storage.delete' => 'हटाएँ',
+			'bible.listen.storage.deleteAsk' => ({required Object book}) => '${book} हटाएँ?',
+			'bible.listen.storage.deleteText' => 'तुम इसे फिर से डाउनलोड कर सकते हो।',
+			'bible.listen.storage.resume' => 'फिर से शुरू करें',
+			'bible.listen.storage.partial' => 'पूरी तरह डाउनलोड नहीं हुई',
 			'bible.listeningAt' => ({required Object place, required Object verse}) => '${place} · पद ${verse}',
 			'bible.stopListening' => 'पढ़ना बंद करें',
 			'bible.note' => 'टिप्पणी',
 			'bible.noteOpen' => 'टिप्पणी देखें',
+			'bible.v2.annotate' => 'नोट करो',
+			'bible.v2.study' => 'अध्ययन करो',
+			'bible.v2.share' => 'साझा करो',
+			'bible.v2.note' => 'नोट',
+			'bible.v2.tag' => 'टैग',
+			'bible.v2.favorite' => 'पसंदीदा',
+			'bible.v2.unfavorite' => 'पसंदीदा से हटाओ',
+			'bible.v2.memorize' => 'कंठस्थ करो',
+			'bible.v2.copy' => 'कॉपी करो',
+			'bible.v2.around' => 'आयत के आसपास',
+			'bible.v2.compare' => 'तुलना करो',
+			'bible.v2.references' => 'संदर्भ',
+			'bible.v2.concordance' => 'शब्द-अनुक्रमणिका',
+			'bible.v2.image' => 'चित्र',
+			'bible.v2.text' => 'पाठ',
+			'bible.v2.link' => 'लिंक',
+			'bible.v2.listenFrom' => 'यहाँ से सुनो',
+			'bible.v2.seeNote' => 'नोट देखो',
+			'bible.v2.seeTags' => 'टैग देखो',
+			'bible.v2.tabs' => 'इन आयतों के साथ तुम क्या करोगे',
+			'bible.v2.editor.title' => 'मेरा नोट',
+			'bible.v2.editor.hint' => 'लिखो कि यह अंश तुमसे क्या कहता है…',
+			'bible.v2.editor.saved' => 'नोट सहेजा गया',
+			'bible.v2.editor.deleted' => 'नोट हटाया गया',
+			'bible.v2.editor.saveFailed' => 'नोट सहेजा नहीं जा सका। फिर से कोशिश करो।',
+			'bible.v2.editor.delete' => 'नोट हटाएँ',
+			'bible.v2.editor.deleteTitle' => 'यह नोट हटाएँ?',
+			'bible.v2.editor.deleteText' => 'यह तुम्हारे फ़ोन से मिट जाएगा।',
+			'bible.v2.editor.draftTitle' => 'ड्राफ़्ट रखें?',
+			'bible.v2.editor.saveDraft' => 'सहेजें',
+			'bible.v2.editor.discard' => 'बिना सहेजे बाहर निकलें',
+			'bible.v2.editor.keepWriting' => 'लिखते रहो',
+			'bible.v2.editor.more' => 'और विकल्प',
+			'bible.v2.editor.quoteOffline' => 'ऑफ़लाइन होने पर अंश का पाठ उपलब्ध नहीं है।',
+			'bible.v2.editor.invalidLink' => 'यह लिंक किसी अंश तक नहीं ले जाता।',
+			'bible.v2.editor.deleteFailed' => 'नोट हटाया नहीं जा सका। फिर से कोशिश करो।',
+			'bible.v2.compareSheet.title' => ({required Object passage}) => 'तुलना · ${passage}',
+			'bible.v2.compareSheet.choose' => 'संस्करण चुनें',
+			'bible.v2.compareSheet.chooseTitle' => 'तुलना के संस्करण',
+			'bible.v2.compareSheet.textOf' => ({required Object version}) => '${version} का पाठ',
+			'bible.v2.compareSheet.download' => 'डाउनलोड करें',
+			'bible.v2.compareSheet.downloadTip' => ({required Object version}) => '${version} डाउनलोड करें',
+			'bible.v2.compareSheet.offline' => 'अभी तुम्हारे फ़ोन पर नहीं है।',
+			'bible.v2.compareSheet.error' => 'यह पाठ लोड नहीं हो सका।',
+			'bible.v2.compareSheet.retry' => 'फिर कोशिश करो',
+			'bible.v2.compareSheet.none' => 'तुलना के लिए संस्करण चुनें।',
+			'bible.v2.compareSheet.empty' => 'यह अंश इस संस्करण में नहीं है।',
+			'bible.v2.compareSheet.open' => ({required Object version}) => '${version} में पढ़ें',
+			'bible.v2.tags.title' => 'टैग',
+			'bible.v2.tags.newTag' => 'नया टैग',
+			'bible.v2.tags.add' => 'जोड़ें',
+			'bible.v2.tags.empty' => 'अभी कोई टैग नहीं। किसी पद को छुएँ, फिर टैग।',
+			'bible.v2.tags.noVerses' => 'इस टैग वाला कोई पद नहीं।',
+			'bible.v2.tags.rename' => 'नाम बदलें',
+			'bible.v2.tags.renameTitle' => 'टैग का नाम बदलें',
+			'bible.v2.tags.delete' => 'हटाएँ',
+			'bible.v2.tags.deleteTitle' => 'यह टैग हटाएँ?',
+			'bible.v2.tags.deleteText' => 'पद केवल टैग खोते हैं।',
+			'bible.v2.tags.more' => ({required Object name}) => 'टैग ${name} के विकल्प',
+			'bible.v2.tags.mergeTitle' => 'दो टैग मिलाएँ?',
+			'bible.v2.tags.mergeText' => ({required Object name}) => '“${name}” पहले से है। दोनों टैग के पद मिला दिए जाएँगे।',
+			'bible.v2.tags.merge' => 'मिलाएँ',
+			'bible.v2.tags.offline' => 'ऑफ़लाइन पाठ उपलब्ध नहीं',
+			'bible.v2.aroundPage.title' => ({required Object passage}) => '${passage} के आसपास',
+			'bible.v2.aroundPage.readWhole' => 'पूरा अध्याय पढ़ो',
+			'bible.v2.aroundPage.versions' => 'दूसरे अनुवादों में',
+			'bible.v2.aroundPage.noteHintVerse' => 'लिखो कि यह आयत तुमसे क्या कहती है…',
+			'bible.v2.aroundPage.noteHintPassage' => 'लिखो कि यह अंश तुमसे क्या कहता है…',
+			'bible.v2.aroundPage.tags' => 'मेरे टैग',
+			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} संदर्भ देखो', other: 'सभी ${n} संदर्भ देखो', ), 
+			'bible.v2.aroundPage.review' => 'दोहराओ',
+			'bible.v2.aroundPage.learn' => 'कंठस्थ करो',
 			'profilePhoto.title' => 'प्रोफ़ाइल फ़ोटो',
 			'profilePhoto.add' => 'प्रोफ़ाइल फ़ोटो जोड़ें',
 			'profilePhoto.change' => 'प्रोफ़ाइल फ़ोटो बदलें',
@@ -6577,8 +6967,6 @@ extension on TranslationsHi {
 			'disciples.noMatch' => ({required Object search}) => '“${search}” से कोई शिष्य मेल नहीं खाता।',
 			'disciples.filter' => 'तारीख से छाँटें',
 			'disciples.filterPick' => 'समय-सीमा चुनो',
-			_ => null,
-		} ?? switch (path) {
 			'disciples.filterTooLong' => 'ज़्यादा से ज़्यादा 92 दिन चुनो।',
 			'disciples.filterClear' => 'फ़िल्टर हटाओ',
 			'disciples.overdueTitle' => ({required Object n}) => 'याद दिलाओ · ${n}',
@@ -6941,6 +7329,8 @@ extension on TranslationsHi {
 			'memorize.back' => 'वापस',
 			'memorize.reminderTitle' => 'तुम्हारे दोहराने वाले पद',
 			'memorize.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'आज ${n} पद तुम्हारा इंतज़ार कर रहा है।', other: 'आज ${n} पद तुम्हारा इंतज़ार कर रहे हैं।', ), 
+			_ => null,
+		} ?? switch (path) {
 			'memorize.reminderChannel' => 'कंठस्थ करना',
 			'memorize.homeTitle' => 'दोहराने वाले पद',
 			'memorize.homeText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} पद इंतज़ार में', other: '${n} पद इंतज़ार में', ), 
@@ -7091,8 +7481,6 @@ extension on TranslationsHi {
 			'update.restart' => 'फिर से शुरू करें',
 			'update.failed' => 'स्टोर नहीं खुल सका। बाद में फिर कोशिश करें।',
 			'update.moreButton' => ({required Object version}) => 'संस्करण ${version} पर अपडेट करें',
-			_ => null,
-		} ?? switch (path) {
 			'journey.title' => 'मेरे पड़ाव',
 			'journey.subtitle' => 'राह के पड़ाव, सिर्फ़ तुम्हारे लिए',
 			'journey.count' => ({required Object total, required Object n}) => '${total} में से ${n}',
@@ -7217,6 +7605,8 @@ extension on TranslationsHi {
 			'settings.contact' => 'हमसे संपर्क करो',
 			'settings.privacy' => 'गोपनीयता',
 			'settings.terms' => 'उपयोग की शर्तें',
+			'settings.storage' => 'स्टोरेज',
+			'settings.bibleAudio' => 'डाउनलोड की गई ऑडियो बाइबल',
 			'reading.title' => 'मेरा पठन',
 			'reading.moreSubtitle' => 'जो किताबें तुम पढ़ते हो, पन्ना दर पन्ना',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} किताब पढ़ी जा रही है', other: '${n} किताबें पढ़ी जा रही हैं', ), 
@@ -7453,6 +7843,8 @@ extension on TranslationsHi {
 			'tour.spaces.documents' => 'हमारे दस्तावेज़',
 			'tour.spaces.notifications' => 'सूचनाएँ',
 			'tour.steps.homeDay.title' => 'तुम्हारा दिन एक नज़र में',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.homeDay.text' => 'सुनहरा छल्ला तुम्हारी दैनिक रिपोर्ट के साथ भरता है। बगल में: तुम्हारे लक्ष्य, तुम्हारे एकांत, तुम्हारी लगातार दिनों की गिनती और तुम्हारे सप्ताह के दिन।',
 			'tour.steps.homeReport.title' => 'आज की रिपोर्ट',
 			'tour.steps.homeReport.text' => 'इसे यहाँ शुरू करो, या जहाँ छोड़ा था वहीं से जारी रखो। यह बिना नेटवर्क के भी सहेजी जाती है।',

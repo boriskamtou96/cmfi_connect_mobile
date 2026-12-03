@@ -123,6 +123,38 @@ class AuthorityFormRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [BibleAudioStorageScreen]
+class BibleAudioStorageRoute extends PageRouteInfo<void> {
+  const BibleAudioStorageRoute({List<PageRouteInfo>? children})
+    : super(BibleAudioStorageRoute.name, initialChildren: children);
+
+  static const String name = 'BibleAudioStorageRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const BibleAudioStorageScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [BibleListenScreen]
+class BibleListenRoute extends PageRouteInfo<void> {
+  const BibleListenRoute({List<PageRouteInfo>? children})
+    : super(BibleListenRoute.name, initialChildren: children);
+
+  static const String name = 'BibleListenRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const BibleListenScreen();
+    },
+  );
+}
+
+/// generated route for
 /// [BibleMarksScreen]
 class BibleMarksRoute extends PageRouteInfo<void> {
   const BibleMarksRoute({List<PageRouteInfo>? children})
@@ -182,6 +214,74 @@ class BibleSearchRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return const BibleSearchScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [BibleTagVersesScreen]
+class BibleTagVersesRoute extends PageRouteInfo<BibleTagVersesRouteArgs> {
+  BibleTagVersesRoute({
+    String name = '',
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         BibleTagVersesRoute.name,
+         args: BibleTagVersesRouteArgs(name: name, key: key),
+         rawQueryParams: {'name': name},
+         initialChildren: children,
+       );
+
+  static const String name = 'BibleTagVersesRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final queryParams = data.queryParams;
+      final args = data.argsAs<BibleTagVersesRouteArgs>(
+        orElse: () =>
+            BibleTagVersesRouteArgs(name: queryParams.getString('name', '')),
+      );
+      return BibleTagVersesScreen(name: args.name, key: args.key);
+    },
+  );
+}
+
+class BibleTagVersesRouteArgs {
+  const BibleTagVersesRouteArgs({this.name = '', this.key});
+
+  final String name;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'BibleTagVersesRouteArgs{name: $name, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! BibleTagVersesRouteArgs) return false;
+    return name == other.name && key == other.key;
+  }
+
+  @override
+  int get hashCode => name.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [BibleTagsScreen]
+class BibleTagsRoute extends PageRouteInfo<void> {
+  const BibleTagsRoute({List<PageRouteInfo>? children})
+    : super(BibleTagsRoute.name, initialChildren: children);
+
+  static const String name = 'BibleTagsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const BibleTagsScreen();
     },
   );
 }
@@ -1590,6 +1690,121 @@ class NewItemRouteArgs {
 
   @override
   int get hashCode => item.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [NoteEditorScreen]
+class NoteEditorRoute extends PageRouteInfo<NoteEditorRouteArgs> {
+  NoteEditorRoute({
+    String book = '',
+    int chapter = 1,
+    int first = 1,
+    int last = 1,
+    String version = '',
+    String quote = '',
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         NoteEditorRoute.name,
+         args: NoteEditorRouteArgs(
+           book: book,
+           chapter: chapter,
+           first: first,
+           last: last,
+           version: version,
+           quote: quote,
+           key: key,
+         ),
+         rawQueryParams: {
+           'book': book,
+           'chapter': chapter,
+           'first': first,
+           'last': last,
+           'version': version,
+         },
+         initialChildren: children,
+       );
+
+  static const String name = 'NoteEditorRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final queryParams = data.queryParams;
+      final args = data.argsAs<NoteEditorRouteArgs>(
+        orElse: () => NoteEditorRouteArgs(
+          book: queryParams.getString('book', ''),
+          chapter: queryParams.getInt('chapter', 1),
+          first: queryParams.getInt('first', 1),
+          last: queryParams.getInt('last', 1),
+          version: queryParams.getString('version', ''),
+        ),
+      );
+      return NoteEditorScreen(
+        book: args.book,
+        chapter: args.chapter,
+        first: args.first,
+        last: args.last,
+        version: args.version,
+        quote: args.quote,
+        key: args.key,
+      );
+    },
+  );
+}
+
+class NoteEditorRouteArgs {
+  const NoteEditorRouteArgs({
+    this.book = '',
+    this.chapter = 1,
+    this.first = 1,
+    this.last = 1,
+    this.version = '',
+    this.quote = '',
+    this.key,
+  });
+
+  final String book;
+
+  final int chapter;
+
+  final int first;
+
+  final int last;
+
+  final String version;
+
+  final String quote;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'NoteEditorRouteArgs{book: $book, chapter: $chapter, first: $first, last: $last, version: $version, quote: $quote, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! NoteEditorRouteArgs) return false;
+    return book == other.book &&
+        chapter == other.chapter &&
+        first == other.first &&
+        last == other.last &&
+        version == other.version &&
+        quote == other.quote &&
+        key == other.key;
+  }
+
+  @override
+  int get hashCode =>
+      book.hashCode ^
+      chapter.hashCode ^
+      first.hashCode ^
+      last.hashCode ^
+      version.hashCode ^
+      quote.hashCode ^
+      key.hashCode;
 }
 
 /// generated route for

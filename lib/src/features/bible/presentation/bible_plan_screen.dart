@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -21,6 +23,7 @@ import '../../../core/widgets/reminder_row.dart';
 import '../../../core/widgets/section_card.dart';
 import '../../../core/widgets/segmented_tabs.dart';
 import '../../../routing/app_router.dart';
+import '../application/bible_audio.dart';
 import '../application/bible_library.dart';
 import '../application/bible_listening.dart';
 import '../application/bible_plan.dart';
@@ -612,6 +615,8 @@ class _Progress extends HookConsumerWidget {
     final next = progress.nextOn(now);
     // the bookmark: the book of today's reading (else of the next chapter)
     final marked = todayChapters.firstOrNull ?? next;
+    // the casque: Trésorsonore (v2, a French version), else the phone's voice
+    final tresor = tresorsonoreFor(ref);
 
     Future<void> stop() async {
       final yes = await showConfirmDialog(
@@ -841,9 +846,13 @@ class _Progress extends HookConsumerWidget {
                       for (final chapter in todayChapters)
                         if (!progress.read.contains(chapter.key)) chapter,
                     ];
-                    ref
-                        .read(bibleListeningProvider.notifier)
-                        .start(unread.isEmpty ? [next] : unread);
+                    final queue = unread.isEmpty ? [next] : unread;
+                    if (tresor) {
+                      // Trésorsonore, one chapter after the other
+                      playTresorsonore(ref, queue.first, queue: queue);
+                    } else {
+                      ref.read(bibleListeningProvider.notifier).start(queue);
+                    }
                     openPlanChapter(
                       context,
                       ref,

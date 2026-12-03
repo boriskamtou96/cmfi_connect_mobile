@@ -82,7 +82,10 @@ class _CrossReferences extends ConsumerWidget {
               itemCount: list.length,
               separatorBuilder: (_, _) =>
                   Divider(height: 1, color: scheme.outlineVariant),
-              itemBuilder: (_, index) => _Row(reference: list[index]),
+              itemBuilder: (_, index) => CrossReferenceRow(
+                reference: list[index],
+                onOpened: () => Navigator.of(context).pop(),
+              ),
             ),
           },
         ),
@@ -103,10 +106,23 @@ class _CrossReferences extends ConsumerWidget {
   }
 }
 
-class _Row extends ConsumerWidget {
-  const _Row({required this.reference});
+/// A passage linked to a verse: its reference and its words in the Bible
+/// read; a tap opens it in the reader ([onOpened] first). [accent] and
+/// [muted] colour the reference and the chevron on a page of the reader's
+/// own colours (« Autour du verset »); by default, the app's.
+class CrossReferenceRow extends ConsumerWidget {
+  const CrossReferenceRow({
+    required this.reference,
+    this.onOpened,
+    this.accent,
+    this.muted,
+    super.key,
+  });
 
   final CrossReference reference;
+  final VoidCallback? onOpened;
+  final Color? accent;
+  final Color? muted;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -127,7 +143,7 @@ class _Row extends ConsumerWidget {
 
     return InkWell(
       onTap: () async {
-        Navigator.of(context).pop();
+        onOpened?.call();
         await ref.read(bibleFocusProvider.notifier).show(start);
       },
       child: Padding(
@@ -146,7 +162,7 @@ class _Row extends ConsumerWidget {
                     bibleLabel(start.chapterRef, books, reference.verses),
                     style: TextStyle(
                       fontWeight: FontWeight.w800,
-                      color: tone.onSoft,
+                      color: accent ?? tone.onSoft,
                     ),
                   ),
                   if (words != null && words.isNotEmpty) ...[
@@ -161,7 +177,11 @@ class _Row extends ConsumerWidget {
                 ],
               ),
             ),
-            Icon(AppIcons.chevronRight, color: scheme.onSurfaceVariant),
+            // a Phosphor icon: it turns round in Arabic
+            Icon(
+              AppIcons.chevronRight,
+              color: muted ?? scheme.onSurfaceVariant,
+            ),
           ],
         ),
       ),

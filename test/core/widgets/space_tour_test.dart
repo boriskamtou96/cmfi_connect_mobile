@@ -149,7 +149,7 @@ void main() {
 
     await openSettings(tester);
     final replay = find.text('Revoir la présentation des espaces');
-    await tester.scrollUntilVisible(replay, 200);
+    await scrollTo(tester, replay);
     await tester.tap(replay);
     await tester.pumpAndSettle();
 

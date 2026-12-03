@@ -11,7 +11,10 @@ part of 'now_playing.dart';
 /// The teaching heard now, for the screens (the mini player, the player),
 /// and what they ask: play one (from the file kept, else from the network,
 /// where it stopped), pause, ±15 s, the speed. The place reached is kept
-/// every 5 seconds, at each pause and at the end.
+/// every 5 seconds, at each pause and at the end. The player is shared:
+/// when it plays something else (a chapter of the Bible), `state.teaching`
+/// is null, nothing of ours plays (the mini player hides) and no progress
+/// is kept.
 
 @ProviderFor(NowPlaying)
 final nowPlayingProvider = NowPlayingProvider._();
@@ -19,13 +22,19 @@ final nowPlayingProvider = NowPlayingProvider._();
 /// The teaching heard now, for the screens (the mini player, the player),
 /// and what they ask: play one (from the file kept, else from the network,
 /// where it stopped), pause, ±15 s, the speed. The place reached is kept
-/// every 5 seconds, at each pause and at the end.
+/// every 5 seconds, at each pause and at the end. The player is shared:
+/// when it plays something else (a chapter of the Bible), `state.teaching`
+/// is null, nothing of ours plays (the mini player hides) and no progress
+/// is kept.
 final class NowPlayingProvider
     extends $NotifierProvider<NowPlaying, PlayerSnapshot> {
   /// The teaching heard now, for the screens (the mini player, the player),
   /// and what they ask: play one (from the file kept, else from the network,
   /// where it stopped), pause, ±15 s, the speed. The place reached is kept
-  /// every 5 seconds, at each pause and at the end.
+  /// every 5 seconds, at each pause and at the end. The player is shared:
+  /// when it plays something else (a chapter of the Bible), `state.teaching`
+  /// is null, nothing of ours plays (the mini player hides) and no progress
+  /// is kept.
   NowPlayingProvider._()
     : super(
         from: null,
@@ -53,12 +62,15 @@ final class NowPlayingProvider
   }
 }
 
-String _$nowPlayingHash() => r'3c04fca5d7cb35eb891c5e5bc6f86f7cdc25f5a7';
+String _$nowPlayingHash() => r'3a4a24bb62b5d3d1a41f873be0dae815a5132ecc';
 
 /// The teaching heard now, for the screens (the mini player, the player),
 /// and what they ask: play one (from the file kept, else from the network,
 /// where it stopped), pause, ±15 s, the speed. The place reached is kept
-/// every 5 seconds, at each pause and at the end.
+/// every 5 seconds, at each pause and at the end. The player is shared:
+/// when it plays something else (a chapter of the Bible), `state.teaching`
+/// is null, nothing of ours plays (the mini player hides) and no progress
+/// is kept.
 
 abstract class _$NowPlaying extends $Notifier<PlayerSnapshot> {
   PlayerSnapshot build();

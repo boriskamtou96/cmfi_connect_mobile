@@ -1172,11 +1172,12 @@ class _Translations$bible$zh extends Translations$bible$fr {
 	@override String get noCrossReferences => '此段经文没有串珠。';
 	@override String get crossReferencesSource => '来源：OpenBible.info（CC-BY）';
 	@override String readOn({required Object site}) => '在 ${site} 上阅读（受版权保护）';
-	@override String get listen => '收听本章';
+	@override late final _Translations$bible$listen$zh listen = _Translations$bible$listen$zh._(_root);
 	@override String listeningAt({required Object place, required Object verse}) => '${place} · 第 ${verse} 节';
 	@override String get stopListening => '停止朗读';
 	@override String get note => '注释';
 	@override String get noteOpen => '查看注释';
+	@override late final _Translations$bible$v2$zh v2 = _Translations$bible$v2$zh._(_root);
 }
 
 // Path: profilePhoto
@@ -2026,6 +2027,8 @@ class _Translations$settings$zh extends Translations$settings$fr {
 	@override String get contact => '联系我们';
 	@override String get privacy => '隐私';
 	@override String get terms => '使用条款';
+	@override String get storage => '存储';
+	@override String get bibleAudio => '已下载的有声圣经';
 }
 
 // Path: reading
@@ -3595,6 +3598,113 @@ class _Translations$bible$colors$zh extends Translations$bible$colors$fr {
 	@override String get pink => '粉色';
 }
 
+// Path: bible.listen
+class _Translations$bible$listen$zh extends Translations$bible$listen$fr {
+	_Translations$bible$listen$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get chapter => '收听本章';
+	@override late final _Translations$bible$listen$families$zh families = _Translations$bible$listen$families$zh._(_root);
+	@override String get back10 => '后退 10 秒';
+	@override String get forward10 => '前进 10 秒';
+	@override String get previousChapter => '上一章';
+	@override String get nextChapter => '下一章';
+	@override String get play => '收听';
+	@override String get pause => '暂停';
+	@override String get creditHint => '打开 Trésorsonore 网站';
+	@override String get progress => '本章进度';
+	@override String progressValue({required Object position, required Object duration}) => '${position}，共 ${duration}';
+	@override String minutes({required Object m, required Object s}) => '${m} 分 ${s} 秒';
+	@override String hours({required Object h, required Object m, required Object s}) => '${h} 小时 ${m} 分 ${s} 秒';
+	@override String cover({required Object book, required Object chapter}) => '${book} ${chapter}';
+	@override String get collapse => '收起';
+	@override String get more => '更多选项';
+	@override String get share => '分享';
+	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String get choose => '选择书卷和章';
+	@override String get source => 'LSG · Trésorsonore';
+	@override String get sourceVoice => 'LSG · 纯人声';
+	@override String get variants => '录音';
+	@override String get variantMain => '主版本';
+	@override String get variantVoice => '纯人声';
+	@override String get read => '阅读';
+	@override String get voiceChip => 'Trésorsonore';
+	@override String get voiceInfo => 'Trésorsonore 的声音朗读路易·瑟贡 1910 译本。';
+	@override String get music => '背景音乐';
+	@override String get noMusic => '无音乐';
+	@override String get musicLow => '低';
+	@override String get musicMedium => '中';
+	@override String get musicHigh => '高';
+	@override String get previousMusic => '上一首音乐';
+	@override String get nextMusic => '下一首音乐';
+	@override String get musicLevel => '音乐音量';
+	@override String speedShort({required Object speed}) => '×${speed}';
+	@override String speed({required Object speed}) => '速度 ×${speed}';
+	@override String get repeat => '重复本章';
+	@override String get sleepTimer => '定时';
+	@override String sleepIn({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '${n} 分钟后',
+	);
+	@override String get sleepAtEnd => '本章结束时';
+	@override String get sleepOff => '取消';
+	@override String sleepUntil({required Object time}) => '${time} 停止';
+	@override String get sleepAfterThis => '本章结束时停止';
+	@override String get offline => '没有网络';
+	@override String get offlineText => '本章还没有保存在你的手机上。';
+	@override String get phoneVoice => '用手机的声音收听';
+	@override String get fromStart => 'Trésorsonore 从头朗读本章。';
+	@override String get fromChapter => '收听本章';
+	@override String get stopMusic => '停止音乐';
+	@override String get open => '打开播放器';
+	@override String get pill => '收听与章节';
+	@override String titleShort({required Object place, required Object version}) => '${place} · ${version}';
+	@override String get downloadBook => '下载本卷';
+	@override String downloadAsk({required Object book, required Object size}) => '下载${book}（${size}）？';
+	@override String get downloadText => '无网络时也能收听。你可以在 设置 › 存储 中删除。';
+	@override String get download => '下载';
+	@override String downloading({required Object percent}) => '正在下载本卷 · ${percent}';
+	@override String get cancelDownload => '取消下载';
+	@override String downloaded({required Object book}) => '${book}已在你的手机上。';
+	@override String get downloadStopped => '下载已中断。已完成的章节保留在手机上，你可以继续。';
+	@override String sizeMb({required Object n}) => '${n} MB';
+	@override late final _Translations$bible$listen$storage$zh storage = _Translations$bible$listen$storage$zh._(_root);
+}
+
+// Path: bible.v2
+class _Translations$bible$v2$zh extends Translations$bible$v2$fr {
+	_Translations$bible$v2$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get annotate => '标注';
+	@override String get study => '研读';
+	@override String get share => '分享';
+	@override String get note => '笔记';
+	@override String get tag => '标签';
+	@override String get favorite => '收藏';
+	@override String get unfavorite => '取消收藏';
+	@override String get memorize => '背诵';
+	@override String get copy => '复制';
+	@override String get around => '经文上下文';
+	@override String get compare => '比较';
+	@override String get references => '串珠经文';
+	@override String get concordance => '经文汇编';
+	@override String get image => '图片';
+	@override String get text => '文字';
+	@override String get link => '链接';
+	@override String get listenFrom => '从这里听';
+	@override String get seeNote => '查看笔记';
+	@override String get seeTags => '查看标签';
+	@override String get tabs => '你对这些经文要做的事';
+	@override late final _Translations$bible$v2$editor$zh editor = _Translations$bible$v2$editor$zh._(_root);
+	@override late final _Translations$bible$v2$compareSheet$zh compareSheet = _Translations$bible$v2$compareSheet$zh._(_root);
+	@override late final _Translations$bible$v2$tags$zh tags = _Translations$bible$v2$tags$zh._(_root);
+	@override late final _Translations$bible$v2$aroundPage$zh aroundPage = _Translations$bible$v2$aroundPage$zh._(_root);
+}
+
 // Path: seekFirst.shield
 class _Translations$seekFirst$shield$zh extends Translations$seekFirst$shield$fr {
 	_Translations$seekFirst$shield$zh._(TranslationsZh root) : this._root = root, super.internal(root);
@@ -4271,6 +4381,132 @@ class _Translations$prayer$importunity$inviteSheet$zh extends Translations$praye
 		zero: '他们之前已被邀请过了。',
 		other: '已发送 ${n} 个邀请',
 	);
+}
+
+// Path: bible.listen.families
+class _Translations$bible$listen$families$zh extends Translations$bible$listen$families$fr {
+	_Translations$bible$listen$families$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get pentateuch => '摩西五经';
+	@override String get historical => '历史书';
+	@override String get poetic => '诗歌智慧书';
+	@override String get prophets => '先知书';
+	@override String get gospels => '福音书';
+	@override String get apostolic => '使徒行传与书信';
+	@override String get revelation => '启示录';
+}
+
+// Path: bible.listen.storage
+class _Translations$bible$listen$storage$zh extends Translations$bible$listen$storage$fr {
+	_Translations$bible$listen$storage$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '已下载的有声圣经';
+	@override String get empty => '没有已下载的书卷';
+	@override String get emptyText => '在收听界面（⋯）下载一卷书，无网络时也能收听。';
+	@override String total({required Object size}) => '总计：${size}';
+	@override String row({required Object book, required Object size}) => '${book} · ${size}';
+	@override String options({required Object book}) => '${book}的选项';
+	@override String get delete => '删除';
+	@override String deleteAsk({required Object book}) => '删除${book}？';
+	@override String get deleteText => '你可以再次下载。';
+	@override String get resume => '继续';
+	@override String get partial => '未完全下载';
+}
+
+// Path: bible.v2.editor
+class _Translations$bible$v2$editor$zh extends Translations$bible$v2$editor$fr {
+	_Translations$bible$v2$editor$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '我的笔记';
+	@override String get hint => '写下这段经文对你说的话……';
+	@override String get saved => '笔记已保存';
+	@override String get deleted => '笔记已删除';
+	@override String get saveFailed => '无法保存笔记，请再试一次。';
+	@override String get delete => '删除笔记';
+	@override String get deleteTitle => '删除这条笔记？';
+	@override String get deleteText => '它将从你的手机中删除。';
+	@override String get draftTitle => '保留草稿吗？';
+	@override String get saveDraft => '保存';
+	@override String get discard => '不保存并离开';
+	@override String get keepWriting => '继续书写';
+	@override String get more => '更多选项';
+	@override String get quoteOffline => '离线时无法显示这段经文的文字。';
+	@override String get invalidLink => '此链接没有指向任何经文段落。';
+	@override String get deleteFailed => '无法删除笔记，请再试一次。';
+}
+
+// Path: bible.v2.compareSheet
+class _Translations$bible$v2$compareSheet$zh extends Translations$bible$v2$compareSheet$fr {
+	_Translations$bible$v2$compareSheet$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object passage}) => '对照 · ${passage}';
+	@override String get choose => '选择译本';
+	@override String get chooseTitle => '要对照的译本';
+	@override String textOf({required Object version}) => '${version}的经文';
+	@override String get download => '下载';
+	@override String downloadTip({required Object version}) => '下载${version}';
+	@override String get offline => '还不在你的手机上。';
+	@override String get error => '无法加载这段经文。';
+	@override String get retry => '重试';
+	@override String get none => '请选择要对照的译本。';
+	@override String get empty => '此译本中没有这段经文。';
+	@override String open({required Object version}) => '用${version}阅读';
+}
+
+// Path: bible.v2.tags
+class _Translations$bible$v2$tags$zh extends Translations$bible$v2$tags$fr {
+	_Translations$bible$v2$tags$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '标签';
+	@override String get newTag => '新标签';
+	@override String get add => '添加';
+	@override String get empty => '还没有标签。点按经文，再选择标签。';
+	@override String get noVerses => '没有带此标签的经文。';
+	@override String get rename => '重命名';
+	@override String get renameTitle => '重命名标签';
+	@override String get delete => '删除';
+	@override String get deleteTitle => '删除此标签？';
+	@override String get deleteText => '经文只会失去这个标签。';
+	@override String more({required Object name}) => '标签“${name}”的选项';
+	@override String get mergeTitle => '合并两个标签？';
+	@override String mergeText({required Object name}) => '“${name}”已存在。两个标签的经文将合并。';
+	@override String get merge => '合并';
+	@override String get offline => '离线时无法显示经文';
+}
+
+// Path: bible.v2.aroundPage
+class _Translations$bible$v2$aroundPage$zh extends Translations$bible$v2$aroundPage$fr {
+	_Translations$bible$v2$aroundPage$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object passage}) => '围绕 ${passage}';
+	@override String get readWhole => '阅读整章';
+	@override String get versions => '其他译本';
+	@override String get noteHintVerse => '写下这节经文对你说的话……';
+	@override String get noteHintPassage => '写下这段经文对你说的话……';
+	@override String get tags => '我的标签';
+	@override String seeAll({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '查看全部 ${n} 处串珠经文',
+	);
+	@override String get review => '复习';
+	@override String get learn => '背下来';
 }
 
 // Path: journey.steps.firstReport
@@ -6415,11 +6651,163 @@ extension on TranslationsZh {
 			'bible.noCrossReferences' => '此段经文没有串珠。',
 			'bible.crossReferencesSource' => '来源：OpenBible.info（CC-BY）',
 			'bible.readOn' => ({required Object site}) => '在 ${site} 上阅读（受版权保护）',
-			'bible.listen' => '收听本章',
+			'bible.listen.chapter' => '收听本章',
+			'bible.listen.families.pentateuch' => '摩西五经',
+			'bible.listen.families.historical' => '历史书',
+			'bible.listen.families.poetic' => '诗歌智慧书',
+			'bible.listen.families.prophets' => '先知书',
+			'bible.listen.families.gospels' => '福音书',
+			'bible.listen.families.apostolic' => '使徒行传与书信',
+			'bible.listen.families.revelation' => '启示录',
+			'bible.listen.back10' => '后退 10 秒',
+			'bible.listen.forward10' => '前进 10 秒',
+			'bible.listen.previousChapter' => '上一章',
+			'bible.listen.nextChapter' => '下一章',
+			'bible.listen.play' => '收听',
+			'bible.listen.pause' => '暂停',
+			'bible.listen.creditHint' => '打开 Trésorsonore 网站',
+			'bible.listen.progress' => '本章进度',
+			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position}，共 ${duration}',
+			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} 分 ${s} 秒',
+			'bible.listen.hours' => ({required Object h, required Object m, required Object s}) => '${h} 小时 ${m} 分 ${s} 秒',
+			'bible.listen.cover' => ({required Object book, required Object chapter}) => '${book} ${chapter}',
+			'bible.listen.collapse' => '收起',
+			'bible.listen.more' => '更多选项',
+			'bible.listen.share' => '分享',
+			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.choose' => '选择书卷和章',
+			'bible.listen.source' => 'LSG · Trésorsonore',
+			'bible.listen.sourceVoice' => 'LSG · 纯人声',
+			'bible.listen.variants' => '录音',
+			'bible.listen.variantMain' => '主版本',
+			'bible.listen.variantVoice' => '纯人声',
+			'bible.listen.read' => '阅读',
+			'bible.listen.voiceChip' => 'Trésorsonore',
+			'bible.listen.voiceInfo' => 'Trésorsonore 的声音朗读路易·瑟贡 1910 译本。',
+			_ => null,
+		} ?? switch (path) {
+			'bible.listen.music' => '背景音乐',
+			'bible.listen.noMusic' => '无音乐',
+			'bible.listen.musicLow' => '低',
+			'bible.listen.musicMedium' => '中',
+			'bible.listen.musicHigh' => '高',
+			'bible.listen.previousMusic' => '上一首音乐',
+			'bible.listen.nextMusic' => '下一首音乐',
+			'bible.listen.musicLevel' => '音乐音量',
+			'bible.listen.speedShort' => ({required Object speed}) => '×${speed}',
+			'bible.listen.speed' => ({required Object speed}) => '速度 ×${speed}',
+			'bible.listen.repeat' => '重复本章',
+			'bible.listen.sleepTimer' => '定时',
+			'bible.listen.sleepIn' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 分钟后', ), 
+			'bible.listen.sleepAtEnd' => '本章结束时',
+			'bible.listen.sleepOff' => '取消',
+			'bible.listen.sleepUntil' => ({required Object time}) => '${time} 停止',
+			'bible.listen.sleepAfterThis' => '本章结束时停止',
+			'bible.listen.offline' => '没有网络',
+			'bible.listen.offlineText' => '本章还没有保存在你的手机上。',
+			'bible.listen.phoneVoice' => '用手机的声音收听',
+			'bible.listen.fromStart' => 'Trésorsonore 从头朗读本章。',
+			'bible.listen.fromChapter' => '收听本章',
+			'bible.listen.stopMusic' => '停止音乐',
+			'bible.listen.open' => '打开播放器',
+			'bible.listen.pill' => '收听与章节',
+			'bible.listen.titleShort' => ({required Object place, required Object version}) => '${place} · ${version}',
+			'bible.listen.downloadBook' => '下载本卷',
+			'bible.listen.downloadAsk' => ({required Object book, required Object size}) => '下载${book}（${size}）？',
+			'bible.listen.downloadText' => '无网络时也能收听。你可以在 设置 › 存储 中删除。',
+			'bible.listen.download' => '下载',
+			'bible.listen.downloading' => ({required Object percent}) => '正在下载本卷 · ${percent}',
+			'bible.listen.cancelDownload' => '取消下载',
+			'bible.listen.downloaded' => ({required Object book}) => '${book}已在你的手机上。',
+			'bible.listen.downloadStopped' => '下载已中断。已完成的章节保留在手机上，你可以继续。',
+			'bible.listen.sizeMb' => ({required Object n}) => '${n} MB',
+			'bible.listen.storage.title' => '已下载的有声圣经',
+			'bible.listen.storage.empty' => '没有已下载的书卷',
+			'bible.listen.storage.emptyText' => '在收听界面（⋯）下载一卷书，无网络时也能收听。',
+			'bible.listen.storage.total' => ({required Object size}) => '总计：${size}',
+			'bible.listen.storage.row' => ({required Object book, required Object size}) => '${book} · ${size}',
+			'bible.listen.storage.options' => ({required Object book}) => '${book}的选项',
+			'bible.listen.storage.delete' => '删除',
+			'bible.listen.storage.deleteAsk' => ({required Object book}) => '删除${book}？',
+			'bible.listen.storage.deleteText' => '你可以再次下载。',
+			'bible.listen.storage.resume' => '继续',
+			'bible.listen.storage.partial' => '未完全下载',
 			'bible.listeningAt' => ({required Object place, required Object verse}) => '${place} · 第 ${verse} 节',
 			'bible.stopListening' => '停止朗读',
 			'bible.note' => '注释',
 			'bible.noteOpen' => '查看注释',
+			'bible.v2.annotate' => '标注',
+			'bible.v2.study' => '研读',
+			'bible.v2.share' => '分享',
+			'bible.v2.note' => '笔记',
+			'bible.v2.tag' => '标签',
+			'bible.v2.favorite' => '收藏',
+			'bible.v2.unfavorite' => '取消收藏',
+			'bible.v2.memorize' => '背诵',
+			'bible.v2.copy' => '复制',
+			'bible.v2.around' => '经文上下文',
+			'bible.v2.compare' => '比较',
+			'bible.v2.references' => '串珠经文',
+			'bible.v2.concordance' => '经文汇编',
+			'bible.v2.image' => '图片',
+			'bible.v2.text' => '文字',
+			'bible.v2.link' => '链接',
+			'bible.v2.listenFrom' => '从这里听',
+			'bible.v2.seeNote' => '查看笔记',
+			'bible.v2.seeTags' => '查看标签',
+			'bible.v2.tabs' => '你对这些经文要做的事',
+			'bible.v2.editor.title' => '我的笔记',
+			'bible.v2.editor.hint' => '写下这段经文对你说的话……',
+			'bible.v2.editor.saved' => '笔记已保存',
+			'bible.v2.editor.deleted' => '笔记已删除',
+			'bible.v2.editor.saveFailed' => '无法保存笔记，请再试一次。',
+			'bible.v2.editor.delete' => '删除笔记',
+			'bible.v2.editor.deleteTitle' => '删除这条笔记？',
+			'bible.v2.editor.deleteText' => '它将从你的手机中删除。',
+			'bible.v2.editor.draftTitle' => '保留草稿吗？',
+			'bible.v2.editor.saveDraft' => '保存',
+			'bible.v2.editor.discard' => '不保存并离开',
+			'bible.v2.editor.keepWriting' => '继续书写',
+			'bible.v2.editor.more' => '更多选项',
+			'bible.v2.editor.quoteOffline' => '离线时无法显示这段经文的文字。',
+			'bible.v2.editor.invalidLink' => '此链接没有指向任何经文段落。',
+			'bible.v2.editor.deleteFailed' => '无法删除笔记，请再试一次。',
+			'bible.v2.compareSheet.title' => ({required Object passage}) => '对照 · ${passage}',
+			'bible.v2.compareSheet.choose' => '选择译本',
+			'bible.v2.compareSheet.chooseTitle' => '要对照的译本',
+			'bible.v2.compareSheet.textOf' => ({required Object version}) => '${version}的经文',
+			'bible.v2.compareSheet.download' => '下载',
+			'bible.v2.compareSheet.downloadTip' => ({required Object version}) => '下载${version}',
+			'bible.v2.compareSheet.offline' => '还不在你的手机上。',
+			'bible.v2.compareSheet.error' => '无法加载这段经文。',
+			'bible.v2.compareSheet.retry' => '重试',
+			'bible.v2.compareSheet.none' => '请选择要对照的译本。',
+			'bible.v2.compareSheet.empty' => '此译本中没有这段经文。',
+			'bible.v2.compareSheet.open' => ({required Object version}) => '用${version}阅读',
+			'bible.v2.tags.title' => '标签',
+			'bible.v2.tags.newTag' => '新标签',
+			'bible.v2.tags.add' => '添加',
+			'bible.v2.tags.empty' => '还没有标签。点按经文，再选择标签。',
+			'bible.v2.tags.noVerses' => '没有带此标签的经文。',
+			'bible.v2.tags.rename' => '重命名',
+			'bible.v2.tags.renameTitle' => '重命名标签',
+			'bible.v2.tags.delete' => '删除',
+			'bible.v2.tags.deleteTitle' => '删除此标签？',
+			'bible.v2.tags.deleteText' => '经文只会失去这个标签。',
+			'bible.v2.tags.more' => ({required Object name}) => '标签“${name}”的选项',
+			'bible.v2.tags.mergeTitle' => '合并两个标签？',
+			'bible.v2.tags.mergeText' => ({required Object name}) => '“${name}”已存在。两个标签的经文将合并。',
+			'bible.v2.tags.merge' => '合并',
+			'bible.v2.tags.offline' => '离线时无法显示经文',
+			'bible.v2.aroundPage.title' => ({required Object passage}) => '围绕 ${passage}',
+			'bible.v2.aroundPage.readWhole' => '阅读整章',
+			'bible.v2.aroundPage.versions' => '其他译本',
+			'bible.v2.aroundPage.noteHintVerse' => '写下这节经文对你说的话……',
+			'bible.v2.aroundPage.noteHintPassage' => '写下这段经文对你说的话……',
+			'bible.v2.aroundPage.tags' => '我的标签',
+			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '查看全部 ${n} 处串珠经文', ), 
+			'bible.v2.aroundPage.review' => '复习',
+			'bible.v2.aroundPage.learn' => '背下来',
 			'profilePhoto.title' => '头像',
 			'profilePhoto.add' => '添加头像',
 			'profilePhoto.change' => '更换头像',
@@ -6448,8 +6836,6 @@ extension on TranslationsZh {
 			'disciples.noMatch' => ({required Object search}) => '没有与“${search}”匹配的门徒。',
 			'disciples.filter' => '按日期筛选',
 			'disciples.filterPick' => '选择时间段',
-			_ => null,
-		} ?? switch (path) {
 			'disciples.filterTooLong' => '最多选择 92 天。',
 			'disciples.filterClear' => '清除筛选',
 			'disciples.overdueTitle' => ({required Object n}) => '待提醒 · ${n}',
@@ -6812,6 +7198,8 @@ extension on TranslationsZh {
 			'memorize.back' => '返回',
 			'memorize.reminderTitle' => '你要复习的经文',
 			'memorize.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '今天有 ${n} 节经文等你复习。', other: '今天有 ${n} 节经文等你复习。', ), 
+			_ => null,
+		} ?? switch (path) {
 			'memorize.reminderChannel' => '背经',
 			'memorize.homeTitle' => '待复习经文',
 			'memorize.homeText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '${n} 节经文等你', other: '${n} 节经文等你', ), 
@@ -6962,8 +7350,6 @@ extension on TranslationsZh {
 			'update.restart' => '重启',
 			'update.failed' => '无法打开应用商店，请稍后再试。',
 			'update.moreButton' => ({required Object version}) => '更新到版本 ${version}',
-			_ => null,
-		} ?? switch (path) {
 			'journey.title' => '我的里程',
 			'journey.subtitle' => '道路上的每一步，只属于你',
 			'journey.count' => ({required Object n, required Object total}) => '${n} / ${total}',
@@ -7088,6 +7474,8 @@ extension on TranslationsZh {
 			'settings.contact' => '联系我们',
 			'settings.privacy' => '隐私',
 			'settings.terms' => '使用条款',
+			'settings.storage' => '存储',
+			'settings.bibleAudio' => '已下载的有声圣经',
 			'reading.title' => '我的阅读',
 			'reading.moreSubtitle' => '你在读的书，一页又一页',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 本书在读', ), 
@@ -7324,6 +7712,8 @@ extension on TranslationsZh {
 			'tour.spaces.documents' => '我们的文档',
 			'tour.spaces.notifications' => '通知',
 			'tour.steps.homeDay.title' => '一眼看清你的一天',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.homeDay.text' => '金色圆环随着你的每日汇报逐渐填满。旁边是你的目标、退修祷告、连续天数和本周的每一天。',
 			'tour.steps.homeReport.title' => '今天的汇报',
 			'tour.steps.homeReport.text' => '在这里开始，或从上次停下的地方继续。没有网络也能保存。',

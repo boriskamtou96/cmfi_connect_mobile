@@ -1201,11 +1201,12 @@ class _Translations$bible$de extends Translations$bible$fr {
 	@override String get noCrossReferences => 'Keine Querverweise zu dieser Stelle.';
 	@override String get crossReferencesSource => 'Quelle: OpenBible.info (CC-BY)';
 	@override String readOn({required Object site}) => 'Auf ${site} lesen (geschützter Text)';
-	@override String get listen => 'Dieses Kapitel anhören';
+	@override late final _Translations$bible$listen$de listen = _Translations$bible$listen$de._(_root);
 	@override String listeningAt({required Object place, required Object verse}) => '${place} · Vers ${verse}';
 	@override String get stopListening => 'Vorlesen beenden';
 	@override String get note => 'Anmerkung';
 	@override String get noteOpen => 'Anmerkung anzeigen';
+	@override late final _Translations$bible$v2$de v2 = _Translations$bible$v2$de._(_root);
 }
 
 // Path: profilePhoto
@@ -2097,6 +2098,8 @@ class _Translations$settings$de extends Translations$settings$fr {
 	@override String get contact => 'Kontakt';
 	@override String get privacy => 'Datenschutz';
 	@override String get terms => 'Nutzungsbedingungen';
+	@override String get storage => 'Speicher';
+	@override String get bibleAudio => 'Heruntergeladene Hörbibel';
 }
 
 // Path: reading
@@ -3704,6 +3707,114 @@ class _Translations$bible$colors$de extends Translations$bible$colors$fr {
 	@override String get pink => 'Rosa';
 }
 
+// Path: bible.listen
+class _Translations$bible$listen$de extends Translations$bible$listen$fr {
+	_Translations$bible$listen$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get chapter => 'Dieses Kapitel anhören';
+	@override late final _Translations$bible$listen$families$de families = _Translations$bible$listen$families$de._(_root);
+	@override String get back10 => '10 Sekunden zurück';
+	@override String get forward10 => '10 Sekunden vor';
+	@override String get previousChapter => 'Vorheriges Kapitel';
+	@override String get nextChapter => 'Nächstes Kapitel';
+	@override String get play => 'Abspielen';
+	@override String get pause => 'Pause';
+	@override String get creditHint => 'Website von Trésorsonore öffnen';
+	@override String get progress => 'Fortschritt im Kapitel';
+	@override String progressValue({required Object position, required Object duration}) => '${position} von ${duration}';
+	@override String minutes({required Object m, required Object s}) => '${m} Min. ${s} Sek.';
+	@override String hours({required Object h, required Object m, required Object s}) => '${h} Std. ${m} Min. ${s} Sek.';
+	@override String cover({required Object book, required Object chapter}) => '${book} ${chapter}';
+	@override String get collapse => 'Einklappen';
+	@override String get more => 'Weitere Optionen';
+	@override String get share => 'Teilen';
+	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String get choose => 'Buch und Kapitel wählen';
+	@override String get source => 'LSG · Trésorsonore';
+	@override String get sourceVoice => 'LSG · Nur Stimme';
+	@override String get variants => 'Aufnahme';
+	@override String get variantMain => 'Hauptversion';
+	@override String get variantVoice => 'Nur Stimme';
+	@override String get read => 'Lesen';
+	@override String get voiceChip => 'Trésorsonore';
+	@override String get voiceInfo => 'Die Stimme von Trésorsonore liest die Louis Segond 1910.';
+	@override String get music => 'Hintergrundmusik';
+	@override String get noMusic => 'Ohne Musik';
+	@override String get musicLow => 'Leise';
+	@override String get musicMedium => 'Mittel';
+	@override String get musicHigh => 'Laut';
+	@override String get previousMusic => 'Vorherige Musik';
+	@override String get nextMusic => 'Nächste Musik';
+	@override String get musicLevel => 'Lautstärke der Musik';
+	@override String speedShort({required Object speed}) => '×${speed}';
+	@override String speed({required Object speed}) => 'Geschwindigkeit ×${speed}';
+	@override String get repeat => 'Kapitel wiederholen';
+	@override String get sleepTimer => 'Schlaf-Timer';
+	@override String sleepIn({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
+		one: 'In ${n} Min.',
+		other: 'In ${n} Min.',
+	);
+	@override String get sleepAtEnd => 'Ende des Kapitels';
+	@override String get sleepOff => 'Abbrechen';
+	@override String sleepUntil({required Object time}) => 'Stoppt um ${time}';
+	@override String get sleepAfterThis => 'Stoppt am Ende des Kapitels';
+	@override String get offline => 'Kein Netz';
+	@override String get offlineText => 'Dieses Kapitel ist noch nicht auf deinem Handy.';
+	@override String get phoneVoice => 'Mit der Stimme des Handys anhören';
+	@override String get fromStart => 'Trésorsonore liest das Kapitel von Anfang an.';
+	@override String get fromChapter => 'Kapitel anhören';
+	@override String get stopMusic => 'Musik beenden';
+	@override String get open => 'Player öffnen';
+	@override String get pill => 'Hören und Kapitel';
+	@override String titleShort({required Object place, required Object version}) => '${place} · ${version}';
+	@override String get downloadBook => 'Buch herunterladen';
+	@override String downloadAsk({required Object book, required Object size}) => '${book} herunterladen (${size})?';
+	@override String get downloadText => 'Um es ohne Netz zu hören. Du kannst es unter Einstellungen › Speicher löschen.';
+	@override String get download => 'Herunterladen';
+	@override String downloading({required Object percent}) => 'Buch wird heruntergeladen · ${percent}';
+	@override String get cancelDownload => 'Download abbrechen';
+	@override String downloaded({required Object book}) => '${book} ist auf deinem Handy.';
+	@override String get downloadStopped => 'Download unterbrochen. Die fertigen Kapitel bleiben auf deinem Handy; du kannst fortsetzen.';
+	@override String sizeMb({required Object n}) => '${n} MB';
+	@override late final _Translations$bible$listen$storage$de storage = _Translations$bible$listen$storage$de._(_root);
+}
+
+// Path: bible.v2
+class _Translations$bible$v2$de extends Translations$bible$v2$fr {
+	_Translations$bible$v2$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get annotate => 'Notieren';
+	@override String get study => 'Studieren';
+	@override String get share => 'Teilen';
+	@override String get note => 'Notiz';
+	@override String get tag => 'Schlagwort';
+	@override String get favorite => 'Favorit';
+	@override String get unfavorite => 'Aus Favoriten entfernen';
+	@override String get memorize => 'Auswendig lernen';
+	@override String get copy => 'Kopieren';
+	@override String get around => 'Rund um den Vers';
+	@override String get compare => 'Vergleichen';
+	@override String get references => 'Verweise';
+	@override String get concordance => 'Konkordanz';
+	@override String get image => 'Bild';
+	@override String get text => 'Text';
+	@override String get link => 'Link';
+	@override String get listenFrom => 'Ab hier anhören';
+	@override String get seeNote => 'Notiz ansehen';
+	@override String get seeTags => 'Schlagwörter ansehen';
+	@override String get tabs => 'Was du mit diesen Versen machst';
+	@override late final _Translations$bible$v2$editor$de editor = _Translations$bible$v2$editor$de._(_root);
+	@override late final _Translations$bible$v2$compareSheet$de compareSheet = _Translations$bible$v2$compareSheet$de._(_root);
+	@override late final _Translations$bible$v2$tags$de tags = _Translations$bible$v2$tags$de._(_root);
+	@override late final _Translations$bible$v2$aroundPage$de aroundPage = _Translations$bible$v2$aroundPage$de._(_root);
+}
+
 // Path: seekFirst.shield
 class _Translations$seekFirst$shield$de extends Translations$seekFirst$shield$fr {
 	_Translations$seekFirst$shield$de._(TranslationsDe root) : this._root = root, super.internal(root);
@@ -4401,6 +4512,133 @@ class _Translations$prayer$importunity$inviteSheet$de extends Translations$praye
 		one: '${n} Einladung gesendet',
 		other: '${n} Einladungen gesendet',
 	);
+}
+
+// Path: bible.listen.families
+class _Translations$bible$listen$families$de extends Translations$bible$listen$families$fr {
+	_Translations$bible$listen$families$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get pentateuch => 'Pentateuch';
+	@override String get historical => 'Geschichtsbücher';
+	@override String get poetic => 'Poetische Bücher';
+	@override String get prophets => 'Propheten';
+	@override String get gospels => 'Evangelien';
+	@override String get apostolic => 'Apostelgeschichte und Briefe';
+	@override String get revelation => 'Offenbarung';
+}
+
+// Path: bible.listen.storage
+class _Translations$bible$listen$storage$de extends Translations$bible$listen$storage$fr {
+	_Translations$bible$listen$storage$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Heruntergeladene Hörbibel';
+	@override String get empty => 'Kein Buch heruntergeladen';
+	@override String get emptyText => 'Lade ein Buch beim Hören (⋯) herunter, um es ohne Netz zu hören.';
+	@override String total({required Object size}) => 'Gesamt: ${size}';
+	@override String row({required Object book, required Object size}) => '${book} · ${size}';
+	@override String options({required Object book}) => 'Optionen für ${book}';
+	@override String get delete => 'Löschen';
+	@override String deleteAsk({required Object book}) => '${book} löschen?';
+	@override String get deleteText => 'Du kannst es erneut herunterladen.';
+	@override String get resume => 'Fortsetzen';
+	@override String get partial => 'Nicht vollständig heruntergeladen';
+}
+
+// Path: bible.v2.editor
+class _Translations$bible$v2$editor$de extends Translations$bible$v2$editor$fr {
+	_Translations$bible$v2$editor$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Meine Notiz';
+	@override String get hint => 'Schreib auf, was dir diese Stelle sagt …';
+	@override String get saved => 'Notiz gespeichert';
+	@override String get deleted => 'Notiz gelöscht';
+	@override String get saveFailed => 'Die Notiz konnte nicht gespeichert werden. Versuch es noch einmal.';
+	@override String get delete => 'Notiz löschen';
+	@override String get deleteTitle => 'Diese Notiz löschen?';
+	@override String get deleteText => 'Sie wird von deinem Telefon gelöscht.';
+	@override String get draftTitle => 'Entwurf behalten?';
+	@override String get saveDraft => 'Speichern';
+	@override String get discard => 'Ohne Speichern verlassen';
+	@override String get keepWriting => 'Weiterschreiben';
+	@override String get more => 'Weitere Optionen';
+	@override String get quoteOffline => 'Der Text der Stelle ist offline nicht verfügbar.';
+	@override String get invalidLink => 'Dieser Link führt zu keiner Stelle.';
+	@override String get deleteFailed => 'Die Notiz konnte nicht gelöscht werden. Versuch es noch einmal.';
+}
+
+// Path: bible.v2.compareSheet
+class _Translations$bible$v2$compareSheet$de extends Translations$bible$v2$compareSheet$fr {
+	_Translations$bible$v2$compareSheet$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object passage}) => 'Vergleichen · ${passage}';
+	@override String get choose => 'Versionen wählen';
+	@override String get chooseTitle => 'Versionen zum Vergleichen';
+	@override String textOf({required Object version}) => 'Text von ${version}';
+	@override String get download => 'Herunterladen';
+	@override String downloadTip({required Object version}) => '${version} herunterladen';
+	@override String get offline => 'Noch nicht auf deinem Handy.';
+	@override String get error => 'Dieser Text konnte nicht geladen werden.';
+	@override String get retry => 'Erneut versuchen';
+	@override String get none => 'Wähle Versionen zum Vergleichen.';
+	@override String get empty => 'Diese Stelle gibt es in dieser Version nicht.';
+	@override String open({required Object version}) => 'In ${version} lesen';
+}
+
+// Path: bible.v2.tags
+class _Translations$bible$v2$tags$de extends Translations$bible$v2$tags$fr {
+	_Translations$bible$v2$tags$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Schlagwörter';
+	@override String get newTag => 'Neues Schlagwort';
+	@override String get add => 'Hinzufügen';
+	@override String get empty => 'Noch keine Schlagwörter. Tippe auf einen Vers, dann auf Schlagwort.';
+	@override String get noVerses => 'Keine Verse mit diesem Schlagwort.';
+	@override String get rename => 'Umbenennen';
+	@override String get renameTitle => 'Schlagwort umbenennen';
+	@override String get delete => 'Löschen';
+	@override String get deleteTitle => 'Dieses Schlagwort löschen?';
+	@override String get deleteText => 'Die Verse verlieren nur das Schlagwort.';
+	@override String more({required Object name}) => 'Optionen für Schlagwort ${name}';
+	@override String get mergeTitle => 'Zwei Schlagwörter zusammenführen?';
+	@override String mergeText({required Object name}) => '„${name}“ gibt es schon. Die Verse beider Schlagwörter werden zusammengeführt.';
+	@override String get merge => 'Zusammenführen';
+	@override String get offline => 'Text offline nicht verfügbar';
+}
+
+// Path: bible.v2.aroundPage
+class _Translations$bible$v2$aroundPage$de extends Translations$bible$v2$aroundPage$fr {
+	_Translations$bible$v2$aroundPage$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object passage}) => 'Rund um ${passage}';
+	@override String get readWhole => 'Ganzes Kapitel lesen';
+	@override String get versions => 'In anderen Übersetzungen';
+	@override String get noteHintVerse => 'Schreib auf, was dir dieser Vers sagt …';
+	@override String get noteHintPassage => 'Schreib auf, was dir diese Stelle sagt …';
+	@override String get tags => 'Meine Schlagwörter';
+	@override String seeAll({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
+		one: '${n} Verweis ansehen',
+		other: 'Alle ${n} Verweise ansehen',
+	);
+	@override String get review => 'Wiederholen';
+	@override String get learn => 'Auswendig lernen';
 }
 
 // Path: journey.steps.firstReport
@@ -6545,11 +6783,163 @@ extension on TranslationsDe {
 			'bible.noCrossReferences' => 'Keine Querverweise zu dieser Stelle.',
 			'bible.crossReferencesSource' => 'Quelle: OpenBible.info (CC-BY)',
 			'bible.readOn' => ({required Object site}) => 'Auf ${site} lesen (geschützter Text)',
-			'bible.listen' => 'Dieses Kapitel anhören',
+			'bible.listen.chapter' => 'Dieses Kapitel anhören',
+			'bible.listen.families.pentateuch' => 'Pentateuch',
+			'bible.listen.families.historical' => 'Geschichtsbücher',
+			'bible.listen.families.poetic' => 'Poetische Bücher',
+			'bible.listen.families.prophets' => 'Propheten',
+			'bible.listen.families.gospels' => 'Evangelien',
+			'bible.listen.families.apostolic' => 'Apostelgeschichte und Briefe',
+			'bible.listen.families.revelation' => 'Offenbarung',
+			'bible.listen.back10' => '10 Sekunden zurück',
+			'bible.listen.forward10' => '10 Sekunden vor',
+			'bible.listen.previousChapter' => 'Vorheriges Kapitel',
+			'bible.listen.nextChapter' => 'Nächstes Kapitel',
+			'bible.listen.play' => 'Abspielen',
+			'bible.listen.pause' => 'Pause',
+			'bible.listen.creditHint' => 'Website von Trésorsonore öffnen',
+			'bible.listen.progress' => 'Fortschritt im Kapitel',
+			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} von ${duration}',
+			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} Min. ${s} Sek.',
+			'bible.listen.hours' => ({required Object h, required Object m, required Object s}) => '${h} Std. ${m} Min. ${s} Sek.',
+			'bible.listen.cover' => ({required Object book, required Object chapter}) => '${book} ${chapter}',
+			'bible.listen.collapse' => 'Einklappen',
+			'bible.listen.more' => 'Weitere Optionen',
+			'bible.listen.share' => 'Teilen',
+			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.choose' => 'Buch und Kapitel wählen',
+			'bible.listen.source' => 'LSG · Trésorsonore',
+			'bible.listen.sourceVoice' => 'LSG · Nur Stimme',
+			'bible.listen.variants' => 'Aufnahme',
+			'bible.listen.variantMain' => 'Hauptversion',
+			'bible.listen.variantVoice' => 'Nur Stimme',
+			'bible.listen.read' => 'Lesen',
+			'bible.listen.voiceChip' => 'Trésorsonore',
+			'bible.listen.voiceInfo' => 'Die Stimme von Trésorsonore liest die Louis Segond 1910.',
+			_ => null,
+		} ?? switch (path) {
+			'bible.listen.music' => 'Hintergrundmusik',
+			'bible.listen.noMusic' => 'Ohne Musik',
+			'bible.listen.musicLow' => 'Leise',
+			'bible.listen.musicMedium' => 'Mittel',
+			'bible.listen.musicHigh' => 'Laut',
+			'bible.listen.previousMusic' => 'Vorherige Musik',
+			'bible.listen.nextMusic' => 'Nächste Musik',
+			'bible.listen.musicLevel' => 'Lautstärke der Musik',
+			'bible.listen.speedShort' => ({required Object speed}) => '×${speed}',
+			'bible.listen.speed' => ({required Object speed}) => 'Geschwindigkeit ×${speed}',
+			'bible.listen.repeat' => 'Kapitel wiederholen',
+			'bible.listen.sleepTimer' => 'Schlaf-Timer',
+			'bible.listen.sleepIn' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: 'In ${n} Min.', other: 'In ${n} Min.', ), 
+			'bible.listen.sleepAtEnd' => 'Ende des Kapitels',
+			'bible.listen.sleepOff' => 'Abbrechen',
+			'bible.listen.sleepUntil' => ({required Object time}) => 'Stoppt um ${time}',
+			'bible.listen.sleepAfterThis' => 'Stoppt am Ende des Kapitels',
+			'bible.listen.offline' => 'Kein Netz',
+			'bible.listen.offlineText' => 'Dieses Kapitel ist noch nicht auf deinem Handy.',
+			'bible.listen.phoneVoice' => 'Mit der Stimme des Handys anhören',
+			'bible.listen.fromStart' => 'Trésorsonore liest das Kapitel von Anfang an.',
+			'bible.listen.fromChapter' => 'Kapitel anhören',
+			'bible.listen.stopMusic' => 'Musik beenden',
+			'bible.listen.open' => 'Player öffnen',
+			'bible.listen.pill' => 'Hören und Kapitel',
+			'bible.listen.titleShort' => ({required Object place, required Object version}) => '${place} · ${version}',
+			'bible.listen.downloadBook' => 'Buch herunterladen',
+			'bible.listen.downloadAsk' => ({required Object book, required Object size}) => '${book} herunterladen (${size})?',
+			'bible.listen.downloadText' => 'Um es ohne Netz zu hören. Du kannst es unter Einstellungen › Speicher löschen.',
+			'bible.listen.download' => 'Herunterladen',
+			'bible.listen.downloading' => ({required Object percent}) => 'Buch wird heruntergeladen · ${percent}',
+			'bible.listen.cancelDownload' => 'Download abbrechen',
+			'bible.listen.downloaded' => ({required Object book}) => '${book} ist auf deinem Handy.',
+			'bible.listen.downloadStopped' => 'Download unterbrochen. Die fertigen Kapitel bleiben auf deinem Handy; du kannst fortsetzen.',
+			'bible.listen.sizeMb' => ({required Object n}) => '${n} MB',
+			'bible.listen.storage.title' => 'Heruntergeladene Hörbibel',
+			'bible.listen.storage.empty' => 'Kein Buch heruntergeladen',
+			'bible.listen.storage.emptyText' => 'Lade ein Buch beim Hören (⋯) herunter, um es ohne Netz zu hören.',
+			'bible.listen.storage.total' => ({required Object size}) => 'Gesamt: ${size}',
+			'bible.listen.storage.row' => ({required Object book, required Object size}) => '${book} · ${size}',
+			'bible.listen.storage.options' => ({required Object book}) => 'Optionen für ${book}',
+			'bible.listen.storage.delete' => 'Löschen',
+			'bible.listen.storage.deleteAsk' => ({required Object book}) => '${book} löschen?',
+			'bible.listen.storage.deleteText' => 'Du kannst es erneut herunterladen.',
+			'bible.listen.storage.resume' => 'Fortsetzen',
+			'bible.listen.storage.partial' => 'Nicht vollständig heruntergeladen',
 			'bible.listeningAt' => ({required Object place, required Object verse}) => '${place} · Vers ${verse}',
 			'bible.stopListening' => 'Vorlesen beenden',
 			'bible.note' => 'Anmerkung',
 			'bible.noteOpen' => 'Anmerkung anzeigen',
+			'bible.v2.annotate' => 'Notieren',
+			'bible.v2.study' => 'Studieren',
+			'bible.v2.share' => 'Teilen',
+			'bible.v2.note' => 'Notiz',
+			'bible.v2.tag' => 'Schlagwort',
+			'bible.v2.favorite' => 'Favorit',
+			'bible.v2.unfavorite' => 'Aus Favoriten entfernen',
+			'bible.v2.memorize' => 'Auswendig lernen',
+			'bible.v2.copy' => 'Kopieren',
+			'bible.v2.around' => 'Rund um den Vers',
+			'bible.v2.compare' => 'Vergleichen',
+			'bible.v2.references' => 'Verweise',
+			'bible.v2.concordance' => 'Konkordanz',
+			'bible.v2.image' => 'Bild',
+			'bible.v2.text' => 'Text',
+			'bible.v2.link' => 'Link',
+			'bible.v2.listenFrom' => 'Ab hier anhören',
+			'bible.v2.seeNote' => 'Notiz ansehen',
+			'bible.v2.seeTags' => 'Schlagwörter ansehen',
+			'bible.v2.tabs' => 'Was du mit diesen Versen machst',
+			'bible.v2.editor.title' => 'Meine Notiz',
+			'bible.v2.editor.hint' => 'Schreib auf, was dir diese Stelle sagt …',
+			'bible.v2.editor.saved' => 'Notiz gespeichert',
+			'bible.v2.editor.deleted' => 'Notiz gelöscht',
+			'bible.v2.editor.saveFailed' => 'Die Notiz konnte nicht gespeichert werden. Versuch es noch einmal.',
+			'bible.v2.editor.delete' => 'Notiz löschen',
+			'bible.v2.editor.deleteTitle' => 'Diese Notiz löschen?',
+			'bible.v2.editor.deleteText' => 'Sie wird von deinem Telefon gelöscht.',
+			'bible.v2.editor.draftTitle' => 'Entwurf behalten?',
+			'bible.v2.editor.saveDraft' => 'Speichern',
+			'bible.v2.editor.discard' => 'Ohne Speichern verlassen',
+			'bible.v2.editor.keepWriting' => 'Weiterschreiben',
+			'bible.v2.editor.more' => 'Weitere Optionen',
+			'bible.v2.editor.quoteOffline' => 'Der Text der Stelle ist offline nicht verfügbar.',
+			'bible.v2.editor.invalidLink' => 'Dieser Link führt zu keiner Stelle.',
+			'bible.v2.editor.deleteFailed' => 'Die Notiz konnte nicht gelöscht werden. Versuch es noch einmal.',
+			'bible.v2.compareSheet.title' => ({required Object passage}) => 'Vergleichen · ${passage}',
+			'bible.v2.compareSheet.choose' => 'Versionen wählen',
+			'bible.v2.compareSheet.chooseTitle' => 'Versionen zum Vergleichen',
+			'bible.v2.compareSheet.textOf' => ({required Object version}) => 'Text von ${version}',
+			'bible.v2.compareSheet.download' => 'Herunterladen',
+			'bible.v2.compareSheet.downloadTip' => ({required Object version}) => '${version} herunterladen',
+			'bible.v2.compareSheet.offline' => 'Noch nicht auf deinem Handy.',
+			'bible.v2.compareSheet.error' => 'Dieser Text konnte nicht geladen werden.',
+			'bible.v2.compareSheet.retry' => 'Erneut versuchen',
+			'bible.v2.compareSheet.none' => 'Wähle Versionen zum Vergleichen.',
+			'bible.v2.compareSheet.empty' => 'Diese Stelle gibt es in dieser Version nicht.',
+			'bible.v2.compareSheet.open' => ({required Object version}) => 'In ${version} lesen',
+			'bible.v2.tags.title' => 'Schlagwörter',
+			'bible.v2.tags.newTag' => 'Neues Schlagwort',
+			'bible.v2.tags.add' => 'Hinzufügen',
+			'bible.v2.tags.empty' => 'Noch keine Schlagwörter. Tippe auf einen Vers, dann auf Schlagwort.',
+			'bible.v2.tags.noVerses' => 'Keine Verse mit diesem Schlagwort.',
+			'bible.v2.tags.rename' => 'Umbenennen',
+			'bible.v2.tags.renameTitle' => 'Schlagwort umbenennen',
+			'bible.v2.tags.delete' => 'Löschen',
+			'bible.v2.tags.deleteTitle' => 'Dieses Schlagwort löschen?',
+			'bible.v2.tags.deleteText' => 'Die Verse verlieren nur das Schlagwort.',
+			'bible.v2.tags.more' => ({required Object name}) => 'Optionen für Schlagwort ${name}',
+			'bible.v2.tags.mergeTitle' => 'Zwei Schlagwörter zusammenführen?',
+			'bible.v2.tags.mergeText' => ({required Object name}) => '„${name}“ gibt es schon. Die Verse beider Schlagwörter werden zusammengeführt.',
+			'bible.v2.tags.merge' => 'Zusammenführen',
+			'bible.v2.tags.offline' => 'Text offline nicht verfügbar',
+			'bible.v2.aroundPage.title' => ({required Object passage}) => 'Rund um ${passage}',
+			'bible.v2.aroundPage.readWhole' => 'Ganzes Kapitel lesen',
+			'bible.v2.aroundPage.versions' => 'In anderen Übersetzungen',
+			'bible.v2.aroundPage.noteHintVerse' => 'Schreib auf, was dir dieser Vers sagt …',
+			'bible.v2.aroundPage.noteHintPassage' => 'Schreib auf, was dir diese Stelle sagt …',
+			'bible.v2.aroundPage.tags' => 'Meine Schlagwörter',
+			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Verweis ansehen', other: 'Alle ${n} Verweise ansehen', ), 
+			'bible.v2.aroundPage.review' => 'Wiederholen',
+			'bible.v2.aroundPage.learn' => 'Auswendig lernen',
 			'profilePhoto.title' => 'Profilbild',
 			'profilePhoto.add' => 'Profilbild hinzufügen',
 			'profilePhoto.change' => 'Profilbild ändern',
@@ -6578,8 +6968,6 @@ extension on TranslationsDe {
 			'disciples.noMatch' => ({required Object search}) => 'Kein Jünger passt zu „${search}“.',
 			'disciples.filter' => 'Nach Datum filtern',
 			'disciples.filterPick' => 'Wähle einen Zeitraum',
-			_ => null,
-		} ?? switch (path) {
 			'disciples.filterTooLong' => 'Wähle höchstens 92 Tage.',
 			'disciples.filterClear' => 'Filter entfernen',
 			'disciples.overdueTitle' => ({required Object n}) => 'Erinnern · ${n}',
@@ -6942,6 +7330,8 @@ extension on TranslationsDe {
 			'memorize.back' => 'Zurück',
 			'memorize.reminderTitle' => 'Deine Verse zum Wiederholen',
 			'memorize.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Vers wartet heute auf dich.', other: '${n} Verse warten heute auf dich.', ), 
+			_ => null,
+		} ?? switch (path) {
 			'memorize.reminderChannel' => 'Auswendiglernen',
 			'memorize.homeTitle' => 'Verse zum Wiederholen',
 			'memorize.homeText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Vers wartet', other: '${n} Verse warten', ), 
@@ -7092,8 +7482,6 @@ extension on TranslationsDe {
 			'update.restart' => 'Neu starten',
 			'update.failed' => 'Der Store konnte nicht geöffnet werden. Versuche es später erneut.',
 			'update.moreButton' => ({required Object version}) => 'Auf Version ${version} aktualisieren',
-			_ => null,
-		} ?? switch (path) {
 			'journey.title' => 'Meine Etappen',
 			'journey.subtitle' => 'Die Etappen des Weges, nur für dich',
 			'journey.count' => ({required Object n, required Object total}) => '${n} von ${total}',
@@ -7218,6 +7606,8 @@ extension on TranslationsDe {
 			'settings.contact' => 'Kontakt',
 			'settings.privacy' => 'Datenschutz',
 			'settings.terms' => 'Nutzungsbedingungen',
+			'settings.storage' => 'Speicher',
+			'settings.bibleAudio' => 'Heruntergeladene Hörbibel',
 			'reading.title' => 'Meine Lektüre',
 			'reading.moreSubtitle' => 'Die Bücher, die du liest, Seite für Seite',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Buch in Arbeit', other: '${n} Bücher in Arbeit', ), 
@@ -7454,6 +7844,8 @@ extension on TranslationsDe {
 			'tour.spaces.documents' => 'Unsere Dokumente',
 			'tour.spaces.notifications' => 'Benachrichtigungen',
 			'tour.steps.homeDay.title' => 'Dein Tag auf einen Blick',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.homeDay.text' => 'Der goldene Ring füllt sich mit deinem Tagesbericht. Daneben: deine Ziele, deine Gebetszeiten, deine Serie und die Tage deiner Woche.',
 			'tour.steps.homeReport.title' => 'Dein Bericht für heute',
 			'tour.steps.homeReport.text' => 'Beginne ihn hier oder mach dort weiter, wo du aufgehört hast. Er wird auch ohne Netz gespeichert.',

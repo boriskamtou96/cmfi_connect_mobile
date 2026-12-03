@@ -186,6 +186,15 @@ class SettingsScreen extends ConsumerWidget {
               onTap: () => _pickLanguage(context, ref),
             ),
           ]),
+          // the Bible's audio downloads (always shown: the Bible's flag is
+          // not read here)
+          group(s.storage, [
+            MenuTile(
+              icon: AppIcons.offlineTile,
+              title: s.bibleAudio,
+              onTap: () => context.router.push(const BibleAudioStorageRoute()),
+            ),
+          ]),
           group(t.more.account, [
             MenuTile(
               icon: AppIcons.passwordTile,

@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
+import 'package:cmfi_connect/src/features/bible/application/ambient_music.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_audio.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_position.dart';
 import 'package:cmfi_connect/src/features/bible/application/reader_v2.dart';
@@ -14,6 +15,7 @@ import 'package:cmfi_connect/src/features/bible/domain/bible_audio.dart';
 import 'package:cmfi_connect/src/features/bible/infrastructure/bible_audio_files.dart';
 import 'package:cmfi_connect/src/features/bible/presentation/bible_listen_screen.dart';
 import 'package:cmfi_connect/src/features/bible/presentation/bible_screen.dart';
+import 'package:cmfi_connect/src/features/bible/presentation/listening/ambient_orb.dart';
 import 'package:cmfi_connect/src/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -195,6 +197,26 @@ void main() {
   testWidgets('with ambiences, the music chip is there', (tester) async {
     await openListen(tester, ambiences: _ambiences);
     expect(find.text('Sans musique'), findsOneWidget);
+  });
+
+  testWidgets('the music chip follows the music and opens the sheet', (
+    tester,
+  ) async {
+    final app = await openListen(tester, ambiences: _ambiences);
+    expect(find.text('Sans musique'), findsOneWidget);
+    await tester.tap(find.text('Sans musique'));
+    await tester.pumpAndSettle();
+    // the sheet: its orb and its levels
+    expect(find.text('Faible'), findsOneWidget);
+    expect(find.text('Fort'), findsOneWidget);
+    await tester.tap(find.byType(AmbientOrb));
+    await tester.pumpAndSettle();
+    expect(app.container.read(ambientMusicProvider)?.ambience.id, 'piano');
+    await tester.tapAt(const Offset(195, 40));
+    await tester.pumpAndSettle();
+    expect(find.text('Faible'), findsNothing);
+    expect(find.text('Piano doux'), findsOneWidget);
+    expect(find.text('Sans musique'), findsNothing);
   });
 
   testWidgets('the menu shares the chapter', (tester) async {

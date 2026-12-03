@@ -43,6 +43,7 @@ void main() {
     WidgetTester tester, {
     bool started = true,
     bool reducedMotion = false,
+    TextDirection direction = TextDirection.ltr,
   }) async {
     tester.view.physicalSize = const Size(390 * 3, 844 * 3);
     tester.view.devicePixelRatio = 3;
@@ -73,7 +74,7 @@ void main() {
               data: MediaQuery.of(
                 context,
               ).copyWith(disableAnimations: reducedMotion),
-              child: app!,
+              child: Directionality(textDirection: direction, child: app!),
             ),
             home: Builder(
               builder: (context) => Scaffold(
@@ -167,5 +168,32 @@ void main() {
       ),
     );
     expect(scale.transform.getMaxScaleOnAxis(), 1);
+  });
+
+  testWidgets('in a right-to-left language the arrows are mirrored once', (
+    tester,
+  ) async {
+    await open(tester, direction: TextDirection.rtl);
+    final previous = find.byTooltip('Musique précédente');
+    final next = find.byTooltip('Musique suivante');
+    // « previous » stands on the right, « next » on the left
+    expect(
+      tester.getCenter(previous).dx,
+      greaterThan(tester.getCenter(next).dx),
+    );
+    for (final button in [previous, next]) {
+      final icon = find.descendant(of: button, matching: find.byType(Icon));
+      // the glyph mirrors by itself, and nothing flips it back
+      expect(tester.widget<Icon>(icon).icon!.matchTextDirection, isTrue);
+      // the one flip is the Icon's own: none of ours around it
+      expect(
+        find.descendant(of: button, matching: find.byType(Transform)),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: icon, matching: find.byType(Transform)),
+        findsOneWidget,
+      );
+    }
   });
 }

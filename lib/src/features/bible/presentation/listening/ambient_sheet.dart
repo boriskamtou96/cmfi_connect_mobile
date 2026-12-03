@@ -129,7 +129,7 @@ class _AmbientSheet extends ConsumerWidget {
   }
 }
 
-/// ⏮ / ⏭, mirrored in a right-to-left language.
+/// ⏮ / ⏭: the icons mirror by themselves in a right-to-left language.
 class _Step extends StatelessWidget {
   const _Step({
     required this.icon,
@@ -143,14 +143,13 @@ class _Step extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final rtl = Directionality.of(context) == TextDirection.rtl;
     return IconButton(
       constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
       tooltip: tooltip,
       iconSize: 28,
       color: Theme.of(context).colorScheme.onSurface,
       onPressed: onPressed,
-      icon: Transform.flip(flipX: rtl, child: Icon(icon)),
+      icon: Icon(icon),
     );
   }
 }

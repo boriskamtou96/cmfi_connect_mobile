@@ -10,6 +10,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/text_direction.dart';
 import '../../../../core/widgets/app_toast.dart';
 import '../../../../core/widgets/reader/reader_palette.dart';
+import '../../../../core/widgets/skeleton.dart';
 import '../../../../routing/app_router.dart';
 import '../../application/bible_library.dart';
 import '../../application/bible_notes.dart';
@@ -170,7 +171,7 @@ class AroundVerse extends ConsumerWidget {
     final note = ref.read(bibleNotesProvider.notifier).covering(first);
     final tagsByVerse = ref.watch(bibleTagsProvider).byVerse;
     final tags = <String>{for (final verse in refs) ...?tagsByVerse[verse.key]};
-    final references = ref.watch(crossReferencesProvider).value?.ofAll(refs);
+    final references = ref.watch(crossReferencesProvider);
     // learnt: this passage, or one that holds it
     MemoryVerse? learnt;
     for (final kept in ref.watch(memoryVersesProvider)) {
@@ -253,7 +254,12 @@ class AroundVerse extends ConsumerWidget {
                   label: page.versions,
                   palette: palette,
                   children: [
-                    ComparedVersions(first: first, last: last, limit: 3),
+                    ComparedVersions(
+                      first: first,
+                      last: last,
+                      limit: 3,
+                      includeRead: false,
+                    ),
                     Align(
                       alignment: AlignmentDirectional.centerStart,
                       child: TextButton(
@@ -351,25 +357,38 @@ class AroundVerse extends ConsumerWidget {
                   palette: palette,
                   children: [
                     switch (references) {
-                      null => const SizedBox(height: 48),
-                      [] => Text(t.bible.noCrossReferences, style: muted),
-                      final list => Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          for (final reference in list.take(_referencesShown))
-                            CrossReferenceRow(reference: reference),
-                          Align(
-                            alignment: AlignmentDirectional.centerStart,
-                            child: TextButton(
-                              style: button,
-                              onPressed: () => showCrossReferences(
-                                context,
-                                verses: refs,
-                                label: label,
+                      AsyncData(:final value) => switch (value.ofAll(refs)) {
+                        [] => Text(t.bible.noCrossReferences, style: muted),
+                        final list => Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            for (final reference in list.take(_referencesShown))
+                              CrossReferenceRow(reference: reference),
+                            Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              child: TextButton(
+                                style: button,
+                                onPressed: () => showCrossReferences(
+                                  context,
+                                  verses: refs,
+                                  label: label,
+                                ),
+                                child: Text(page.seeAll(n: list.length)),
                               ),
-                              child: Text(page.seeAll(n: list.length)),
                             ),
-                          ),
+                          ],
+                        ),
+                      },
+                      AsyncError() => Text(
+                        t.bible.v2.compareSheet.error,
+                        style: muted,
+                      ),
+                      _ => const Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SkeletonLine(),
+                          SizedBox(height: AppSpacing.xs),
+                          SkeletonLine(widthFactor: 0.6),
                         ],
                       ),
                     },

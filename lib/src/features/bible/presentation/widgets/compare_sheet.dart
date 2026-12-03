@@ -156,7 +156,8 @@ class _VersionPicker extends ConsumerWidget {
 }
 
 /// The rows of a passage in several versions: the version read first, then
-/// those chosen (never La Bible du Semeur), at most [limit] when given.
+/// those chosen (never La Bible du Semeur), at most [limit] when given;
+/// without [includeRead], only those chosen.
 /// [onOpened] is called when a row opens its version, before the reader
 /// changes.
 class ComparedVersions extends ConsumerWidget {
@@ -164,6 +165,7 @@ class ComparedVersions extends ConsumerWidget {
     required this.first,
     required this.last,
     this.limit,
+    this.includeRead = true,
     this.onOpened,
     super.key,
   });
@@ -171,6 +173,7 @@ class ComparedVersions extends ConsumerWidget {
   final BibleRef first;
   final int last;
   final int? limit;
+  final bool includeRead;
   final VoidCallback? onOpened;
 
   @override
@@ -179,7 +182,7 @@ class ComparedVersions extends ConsumerWidget {
     final read = ref.watch(bibleVersionProvider);
     final chosen = ref.watch(compareVersionsProvider);
     final versions = <BibleVersion>[
-      if (read.id != semeurVersion.id) read,
+      if (includeRead && read.id != semeurVersion.id) read,
       for (final id in chosen)
         if (id != read.id && id != semeurVersion.id) ?bibleVersionOf(id),
     ];

@@ -14,6 +14,7 @@ import '../../application/bible_marks.dart';
 import '../../application/bible_settings.dart';
 import '../../domain/bible.dart';
 import '../../domain/bible_version.dart';
+import 'around_fold.dart';
 
 /// Size of the text at scale 1.
 const bibleBaseFontSize = 18.0;
@@ -136,9 +137,8 @@ class ChapterView extends HookConsumerWidget {
     if ((around, aroundChild) case (final range?, final child?)) {
       page.value = (range: range, child: child);
     }
-    final folded = around != null;
-    bool kept(int verse) =>
-        !folded || (verse >= around!.first && verse <= around!.last);
+    // the page gone after the way back: the chapter as always again
+    final settled = useState(0);
 
     // in: the passage goes to the top; out: it stays in view
     useEffect(() {
@@ -200,6 +200,149 @@ class ChapterView extends HookConsumerWidget {
       return null;
     }, [focus, chapter]);
 
+    // « Autour du verset », or on its way back: the range folded around
+    final range = around ?? page.value?.range;
+    AroundRole roleOf(int verse) =>
+        range != null && verse >= range.first && verse <= range.last
+        ? AroundRole.kept
+        : AroundRole.other;
+
+    final items = <AroundItem>[
+      (
+        key: const ValueKey('header'),
+        role: AroundRole.other,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  bookName.toUpperCase(),
+                  style: TextStyle(
+                    fontFamily: AppTheme.fontFamily,
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 1.4,
+                    color: palette.muted,
+                  ),
+                ),
+                Semantics(
+                  header: true,
+                  label: '$bookName ${chapter.number}',
+                  excludeSemantics: true,
+                  child: Text(
+                    '${chapter.number}',
+                    style: TextStyle(
+                      fontFamily: 'Lora',
+                      fontSize: (size * 2.6).clamp(40, 72),
+                      fontWeight: FontWeight.w600,
+                      height: 1.15,
+                      color: palette.accent,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            if (bookmarked)
+              PositionedDirectional(
+                top: -10,
+                end: -6,
+                child: Semantics(
+                  label: context.t.bible.bookmark,
+                  child: const Icon(
+                    AppIcons.readingMarkFilled,
+                    color: AppColors.gold,
+                    size: 36,
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+      (
+        key: const ValueKey('header-space'),
+        role: AroundRole.other,
+        child: SizedBox(height: size * 0.4),
+      ),
+      for (final (index, item) in chapter.items.indexed) ...[
+        (
+          key: ValueKey(index),
+          role: item is BibleVerse ? roleOf(item.number) : AroundRole.other,
+          child: switch (item) {
+            BibleHeading(:final text) => Padding(
+              padding: EdgeInsets.only(top: size * 0.8, bottom: size * 0.3),
+              child: Semantics(
+                header: true,
+                child: Text(
+                  text,
+                  style: TextStyle(
+                    fontFamily: AppTheme.fontFamily,
+                    fontSize: size * 0.86,
+                    fontWeight: FontWeight.w800,
+                    height: 1.3,
+                    color: palette.text,
+                  ),
+                ),
+              ),
+            ),
+            BibleBreak() => SizedBox(height: size * 0.6),
+            final BibleVerse verse => _VerseLine(
+              key: keys[verse.number],
+              verse: verse,
+              size: size,
+              family: family,
+              palette: palette,
+              highlight: switch (marks[BibleRef(
+                    chapter.bookId,
+                    chapter.number,
+                    verse.number,
+                  ).key]
+                  ?.color) {
+                final index? when index >= 0 && index < colors.length =>
+                  colors[index],
+                _ => null,
+              },
+              bookmarked:
+                  marks[BibleRef(
+                        chapter.bookId,
+                        chapter.number,
+                        verse.number,
+                      ).key]
+                      ?.bookmarked ??
+                  false,
+              selected: selected.contains(verse.number),
+              lit: lit.value?.verse == verse.number ? lit.value?.times : null,
+              jesus: settings.jesusInRed ? jesusColor(palette) : null,
+              onTap: () => onTapVerse(verse),
+              noted: noted.contains(verse.number),
+              tagged: tagged.contains(verse.number),
+              notedNow: before != null && !before.noted.contains(verse.number),
+              taggedNow:
+                  before != null && !before.tagged.contains(verse.number),
+              tint: tintSelection,
+              onTapSign: switch (onTapSign) {
+                final open? => (sign) => open(verse, sign),
+                null => null,
+              },
+            ),
+          },
+        ),
+        if (page.value case final page?
+            when item is BibleVerse && item.number == page.range.last)
+          (
+            key: const ValueKey('around'),
+            role: AroundRole.page,
+            child: Padding(
+              padding: EdgeInsets.only(top: size * 0.8),
+              child: page.child,
+            ),
+          ),
+      ],
+      if (footer case final footer?)
+        (key: const ValueKey('footer'), role: AroundRole.other, child: footer),
+    ];
+
     return Directionality(
       textDirection: version.rtl ? TextDirection.rtl : TextDirection.ltr,
       // the verses and the buttons take their taps first
@@ -209,262 +352,24 @@ class ChapterView extends HookConsumerWidget {
         child: SingleChildScrollView(
           // room at the bottom for the bookmark's pill and the listening bar
           padding: EdgeInsets.fromLTRB(24, 8, 24, bottomSpace),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              _Fold(
-                key: const ValueKey('header'),
-                shown: !folded,
-                child: Stack(
-                  clipBehavior: Clip.none,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Text(
-                          bookName.toUpperCase(),
-                          style: TextStyle(
-                            fontFamily: AppTheme.fontFamily,
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 1.4,
-                            color: palette.muted,
-                          ),
-                        ),
-                        Semantics(
-                          header: true,
-                          label: '$bookName ${chapter.number}',
-                          excludeSemantics: true,
-                          child: Text(
-                            '${chapter.number}',
-                            style: TextStyle(
-                              fontFamily: 'Lora',
-                              fontSize: (size * 2.6).clamp(40, 72),
-                              fontWeight: FontWeight.w600,
-                              height: 1.15,
-                              color: palette.accent,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    if (bookmarked)
-                      PositionedDirectional(
-                        top: -10,
-                        end: -6,
-                        child: Semantics(
-                          label: context.t.bible.bookmark,
-                          child: const Icon(
-                            AppIcons.readingMarkFilled,
-                            color: AppColors.gold,
-                            size: 36,
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-              _Fold(
-                key: const ValueKey('header-space'),
-                shown: !folded,
-                child: SizedBox(height: size * 0.4),
-              ),
-              for (final (index, item) in chapter.items.indexed) ...[
-                _Fold(
-                  key: ValueKey(index),
-                  shown: item is BibleVerse ? kept(item.number) : !folded,
-                  child: switch (item) {
-                    BibleHeading(:final text) => Padding(
-                      padding: EdgeInsets.only(
-                        top: size * 0.8,
-                        bottom: size * 0.3,
-                      ),
-                      child: Semantics(
-                        header: true,
-                        child: Text(
-                          text,
-                          style: TextStyle(
-                            fontFamily: AppTheme.fontFamily,
-                            fontSize: size * 0.86,
-                            fontWeight: FontWeight.w800,
-                            height: 1.3,
-                            color: palette.text,
-                          ),
-                        ),
-                      ),
-                    ),
-                    BibleBreak() => SizedBox(height: size * 0.6),
-                    final BibleVerse verse => _VerseLine(
-                      key: keys[verse.number],
-                      verse: verse,
-                      size: size,
-                      family: family,
-                      palette: palette,
-                      highlight: switch (marks[BibleRef(
-                            chapter.bookId,
-                            chapter.number,
-                            verse.number,
-                          ).key]
-                          ?.color) {
-                        final index? when index >= 0 && index < colors.length =>
-                          colors[index],
-                        _ => null,
-                      },
-                      bookmarked:
-                          marks[BibleRef(
-                                chapter.bookId,
-                                chapter.number,
-                                verse.number,
-                              ).key]
-                              ?.bookmarked ??
-                          false,
-                      selected: selected.contains(verse.number),
-                      lit: lit.value?.verse == verse.number
-                          ? lit.value?.times
-                          : null,
-                      jesus: settings.jesusInRed ? jesusColor(palette) : null,
-                      onTap: () => onTapVerse(verse),
-                      noted: noted.contains(verse.number),
-                      tagged: tagged.contains(verse.number),
-                      notedNow:
-                          before != null &&
-                          !before.noted.contains(verse.number),
-                      taggedNow:
-                          before != null &&
-                          !before.tagged.contains(verse.number),
-                      tint: tintSelection,
-                      onTapSign: switch (onTapSign) {
-                        final open? => (sign) => open(verse, sign),
-                        null => null,
-                      },
-                    ),
+          // the motion of « Autour » only while it is open or closing: the
+          // chapter as always otherwise
+          child: range == null
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [for (final item in items) item.child],
+                )
+              : AroundFolding(
+                  folded: around != null,
+                  items: items,
+                  onSettled: () {
+                    page.value = null;
+                    settled.value++;
                   },
                 ),
-                if (page.value case final page?
-                    when item is BibleVerse && item.number == page.range.last)
-                  _Fold(
-                    key: const ValueKey('around'),
-                    shown: folded,
-                    page: true,
-                    child: Padding(
-                      padding: EdgeInsets.only(top: size * 0.8),
-                      child: page.child,
-                    ),
-                  ),
-              ],
-              if (footer case final footer?)
-                _Fold(
-                  key: const ValueKey('footer'),
-                  shown: !folded,
-                  child: footer,
-                ),
-            ],
-          ),
         ),
       ),
     );
-  }
-}
-
-/// An item of the chapter while « Autour du verset » opens or closes:
-/// [shown] or not. A verse that goes fades (medium, standard), then folds
-/// (slow, emphasized); it comes back at its place, fading in (medium). The
-/// [page] unfolds after the verses faded (slow, emphasized) and fades out.
-/// At rest: [child] as is, or nothing; at once when motion is reduced.
-class _Fold extends HookWidget {
-  const _Fold({
-    required this.shown,
-    required this.child,
-    this.page = false,
-    super.key,
-  });
-
-  final bool shown;
-  final bool page;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final reduced = AppMotion.reduced(context);
-    final start = !page && shown ? 1.0 : 0.0;
-    final fade = useAnimationController(initialValue: start);
-    final size = useAnimationController(initialValue: start);
-    useEffect(() {
-      final target = shown ? 1.0 : 0.0;
-      if (reduced) {
-        fade.value = target;
-        size.value = target;
-      } else if (page && shown) {
-        final total = AppMotion.medium + AppMotion.slow;
-        final curve = Interval(
-          AppMotion.medium.inMilliseconds / total.inMilliseconds,
-          1,
-          curve: AppMotion.emphasized,
-        );
-        unawaited(fade.animateTo(1, duration: total, curve: curve));
-        unawaited(size.animateTo(1, duration: total, curve: curve));
-      } else if (shown) {
-        size.value = 1;
-        unawaited(
-          fade.animateTo(
-            1,
-            duration: AppMotion.medium,
-            curve: AppMotion.standard,
-          ),
-        );
-      } else {
-        unawaited(
-          fade
-              .animateTo(
-                0,
-                duration: AppMotion.medium,
-                curve: AppMotion.standard,
-              )
-              .then((_) {
-                if (page) {
-                  size.value = 0;
-                } else {
-                  unawaited(
-                    size.animateTo(
-                      0,
-                      duration: AppMotion.slow,
-                      curve: AppMotion.emphasized,
-                    ),
-                  );
-                }
-              }),
-        );
-      }
-      return null;
-    }, [shown, reduced]);
-    // 1: at rest, shown; 0: at rest, gone; else on the way
-    final rest = useListenableSelector(
-      Listenable.merge([fade, size]),
-      () => fade.value == 1 && size.value == 1
-          ? 1
-          : fade.value == 0 && size.value == 0
-          ? 0
-          : null,
-    );
-
-    if (reduced) {
-      return shown ? child : const SizedBox.shrink();
-    }
-    return switch (rest) {
-      1 => child,
-      0 => const SizedBox.shrink(),
-      _ => IgnorePointer(
-        ignoring: !shown,
-        child: ExcludeSemantics(
-          excluding: !shown,
-          child: SizeTransition(
-            sizeFactor: size,
-            axisAlignment: -1,
-            child: FadeTransition(opacity: fade, child: child),
-          ),
-        ),
-      ),
-    };
   }
 }
 

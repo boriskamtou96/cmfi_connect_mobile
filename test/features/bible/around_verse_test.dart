@@ -10,7 +10,9 @@ import 'package:cmfi_connect/src/features/bible/application/memory_verses.dart';
 import 'package:cmfi_connect/src/features/bible/application/reader_v2.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible.dart';
 import 'package:cmfi_connect/src/features/bible/presentation/note_editor_screen.dart';
+import 'package:cmfi_connect/src/features/bible/presentation/widgets/around_fold.dart';
 import 'package:cmfi_connect/src/features/bible/presentation/widgets/around_verse.dart';
+import 'package:cmfi_connect/src/features/bible/presentation/widgets/chapter_view.dart';
 import 'package:cmfi_connect/src/features/bible/presentation/widgets/cross_references_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -262,6 +264,65 @@ void main() {
     await tester.pumpAndSettle();
     expect(verse(first), findsOneWidget);
     expect(find.byType(AroundVerse), findsNothing);
+  });
+
+  testWidgets('Autour stays on its chapter: Jean 4 opens at its top', (
+    tester,
+  ) async {
+    await openBible(tester);
+    await openAround(tester, ['Rabbi, nous']);
+
+    Finder chapter(int number) => find.byWidgetPredicate(
+      (widget) => widget is ChapterView && widget.chapter.number == number,
+    );
+    await tester.fling(find.byType(PageView), const Offset(-300, 0), 1000);
+    // never, not even one frame, on the next chapter
+    for (var frame = 0; frame < 40; frame++) {
+      await tester.pump(const Duration(milliseconds: 16));
+      if (chapter(4).evaluate().isNotEmpty) {
+        expect(
+          find.descendant(of: chapter(4), matching: find.byType(AroundFolding)),
+          findsNothing,
+        );
+      }
+    }
+    await tester.pumpAndSettle();
+    expect(find.text('Jean 4'), findsOneWidget);
+    final scroll = tester.state<ScrollableState>(
+      find.descendant(of: chapter(4), matching: find.byType(Scrollable)).first,
+    );
+    expect(scroll.position.pixels, 0);
+    expect(find.byType(AroundFolding), findsNothing);
+  });
+
+  testWidgets('Dans d’autres versions: the versions chosen, not the one read', (
+    tester,
+  ) async {
+    await openBible(tester);
+    await openAround(tester);
+
+    final page = find.byType(AroundVerse);
+    expect(find.descendant(of: page, matching: find.text('LSG')), findsNothing);
+    expect(
+      find.descendant(of: page, matching: find.text('JND')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: page, matching: find.text('OST')),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('no fold motion at rest, nor with the switch off', (
+    tester,
+  ) async {
+    await openBible(tester);
+    expect(find.byType(AroundFolding), findsNothing);
+    await openAround(tester);
+    expect(find.byType(AroundFolding), findsOneWidget);
+    await tapText(tester, 'Lire le chapitre entier');
+    // back at rest: the chapter as always
+    expect(find.byType(AroundFolding), findsNothing);
   });
 
   testWidgets('the back button leaves Autour', (tester) async {

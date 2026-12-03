@@ -460,7 +460,12 @@ class _Reader extends HookConsumerWidget {
     };
     bool bookmarkedAll(List<BibleVerse> verses) =>
         verses.every((verse) => markOf(verse)?.bookmarked ?? false);
-    final passage = around.value;
+    // only on its own chapter: the frame after a swipe, the passage is still
+    // set while the new chapter is current
+    final passage = switch (around.value) {
+      final around? when around.first.chapterRef == current => around,
+      _ => null,
+    };
     final aroundLabel = passage == null
         ? null
         : bibleLabel(current, books, [
@@ -608,13 +613,14 @@ class _Reader extends HookConsumerWidget {
                             bottomSpace: v2 && selected.value.isNotEmpty
                                 ? max(150, panelHeight.value + AppSpacing.xl)
                                 : 150,
-                            around: page == index && passage != null
+                            around: passage != null && pages[page] == current
                                 ? (
                                     first: passage.first.verse!,
                                     last: passage.last,
                                   )
                                 : null,
-                            aroundChild: page == index && passage != null
+                            aroundChild:
+                                passage != null && pages[page] == current
                                 ? AroundVerse(
                                     first: passage.first,
                                     last: passage.last,

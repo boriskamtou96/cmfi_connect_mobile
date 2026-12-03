@@ -74,6 +74,15 @@ class PlayerSnapshot {
   );
 }
 
+/// An opening cut short by another one (or a stop) before it was done:
+/// nothing is wrong with the source.
+class AudioInterrupted implements Exception {
+  const AudioInterrupted();
+
+  @override
+  String toString() => 'AudioInterrupted';
+}
+
 /// The one player of the app: plays one item at a time, on with the screen
 /// locked, with its controls on the lock screen and in the notification
 /// (what follows is decided by the feature that opened it). Behind a

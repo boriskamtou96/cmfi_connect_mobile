@@ -100,6 +100,26 @@ void main() {
     expect(ambient.volume, 0.30);
   });
 
+  test('the position ticking leaves the music alone', () async {
+    final container = await build();
+    await container.read(ambientMusicProvider.notifier).start(_a);
+    voice.emit(PlayerSnapshot(item: _item(_chapter), playing: true));
+    await pumpEventQueue();
+    final resumed = ambient.resumed;
+    for (var second = 1; second <= 10; second++) {
+      voice.emit(
+        PlayerSnapshot(
+          item: _item(_chapter),
+          playing: true,
+          position: Duration(seconds: second),
+        ),
+      );
+    }
+    await pumpEventQueue();
+    expect(ambient.resumed, resumed);
+    expect(ambient.volume, closeTo(0.12, 1e-9));
+  });
+
   test('next wraps around', () async {
     final container = await build();
     final music = container.read(ambientMusicProvider.notifier);

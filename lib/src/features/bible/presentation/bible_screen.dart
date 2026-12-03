@@ -1115,8 +1115,10 @@ class _TopBar extends ConsumerWidget {
                   color: pill,
                   shape: const StadiumBorder(),
                   clipBehavior: Clip.antiAlias,
-                  // folded, the version leaves softly
+                  // folded, the version leaves softly (Trésorsonore only:
+                  // without it, the pill is as before)
                   child: _SoftSize(
+                    soft: onListen != null,
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -1328,15 +1330,16 @@ class _TopBar extends ConsumerWidget {
   }
 }
 
-/// Its [child] changing size softly; at once under reduced motion (an
-/// AnimatedSize of no duration asserts).
+/// Its [child] changing size softly when [soft]; at once under reduced
+/// motion (an AnimatedSize of no duration asserts).
 class _SoftSize extends StatelessWidget {
-  const _SoftSize({required this.child});
+  const _SoftSize({required this.soft, required this.child});
 
+  final bool soft;
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => AppMotion.reduced(context)
+  Widget build(BuildContext context) => !soft || AppMotion.reduced(context)
       ? child
       : AnimatedSize(
           duration: AppMotion.medium,

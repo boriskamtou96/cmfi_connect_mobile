@@ -3478,6 +3478,10 @@ class FakeAudioPlayback implements AudioPlayback {
   /// No network: only a file kept on the phone opens.
   bool offline = false;
 
+  /// Called as [open] begins, before the item is opened: what the real
+  /// player says meanwhile (the item before still playing) can be emitted.
+  void Function(AudioItem item)? beforeOpen;
+
   /// The buttons of the system (lock screen, headphones), when shown.
   Future<void> Function()? skipNext;
   Future<void> Function()? skipPrevious;
@@ -3512,6 +3516,7 @@ class FakeAudioPlayback implements AudioPlayback {
     double speed = 1,
     Duration skipBy = const Duration(seconds: 15),
   }) async {
+    beforeOpen?.call(item);
     if (offline && source.scheme != 'file') {
       throw const NetworkException();
     }

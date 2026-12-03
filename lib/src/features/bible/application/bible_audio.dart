@@ -172,6 +172,14 @@ class BibleAudio extends _$BibleAudio {
     if (state == null) {
       return;
     }
+    if (state!.offline &&
+        now.playing &&
+        !(before?.playing ?? false) &&
+        !_moving) {
+      // ▶ of the lock screen on a chapter that could not open: tried again
+      unawaited(_retry());
+      return;
+    }
     if (now.completed && !(before?.completed ?? false) && !_moving) {
       unawaited(
         _ended().catchError((Object error, StackTrace stack) {
@@ -285,7 +293,16 @@ class BibleAudio extends _$BibleAudio {
         try {
           await openFrom(file.uri);
           return;
+        } on AudioInterrupted {
+          // another opening (⏭, ✕, a teaching) cut this one short: the
+          // file is good
+          return;
         } on Object {
+          if (!ref.mounted || turn != _turn) {
+            // another chapter was asked for meanwhile: nothing proves the
+            // file bad
+            return;
+          }
           // a kept file that won't open: gone, and the network instead
           AppLog.info('bible audio: kept ${audio.key} unreadable, removed');
           try {
@@ -300,6 +317,8 @@ class BibleAudio extends _$BibleAudio {
       }
       try {
         await openFrom(url);
+      } on AudioInterrupted {
+        return;
       } on Object {
         // no network for a chapter not kept: the screen offers the phone's
         // voice; nothing is tried again by itself
@@ -361,8 +380,27 @@ class BibleAudio extends _$BibleAudio {
   double get _speed =>
       ref.read(sharedPreferencesProvider).getDouble(speedKey) ?? 1;
 
+  /// The chapter that could not open (no network), opened again.
+  Future<void> _retry() async {
+    final now = state;
+    if (now == null) {
+      return;
+    }
+    try {
+      await _open(now.chapter, queue: now.queue, variant: now.variant);
+    } on Object catch (error, stack) {
+      AppLog.error(error, stack, reason: 'bible audio: not opened again');
+    }
+  }
+
   Future<void> toggle() async {
-    if (state == null) {
+    final now = state;
+    if (now == null) {
+      return;
+    }
+    if (now.offline) {
+      // the player holds no sound: ▶ tries the chapter again
+      await _retry();
       return;
     }
     await (_player.snapshot.playing ? _player.pause() : _player.play());

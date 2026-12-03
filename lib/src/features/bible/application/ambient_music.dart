@@ -117,13 +117,16 @@ class AmbientMusic extends _$AmbientMusic {
     final item = snapshot.item;
     final playing = item != null && snapshot.playing;
     final payload = item?.payload;
-    _voice = playing;
-    _underMain =
+    final underMain =
         playing &&
         payload is ChapterAudio &&
         payload.variant == AudioVariant.main &&
         ref.read(mainHasMusicProvider);
-    if (apply) {
+    // the position ticks often: only a change of voice touches the music
+    final changed = playing != _voice || underMain != _underMain;
+    _voice = playing;
+    _underMain = underMain;
+    if (apply && changed) {
       unawaited(_apply());
     }
   }

@@ -73,7 +73,12 @@ class Listening extends _$Listening {
 
   void _follow(PlayerSnapshot? before, PlayerSnapshot now) {
     if (now.item != null && now.teaching == null) {
-      // the shared player plays something else (a chapter of the Bible):
+      if (before?.item?.id == now.item!.id) {
+        // the same item ticking (a chapter still heard while our teaching
+        // opens): nothing new opened, the queue stays
+        return;
+      }
+      // the shared player opened something else (a chapter of the Bible):
       // our queue and timer end, and its buttons are its owner's
       _sleep?.cancel();
       if (state.queue.items.isNotEmpty || state.sleeping) {

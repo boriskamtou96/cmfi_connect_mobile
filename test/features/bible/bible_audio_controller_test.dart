@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -41,6 +42,9 @@ class _Player extends FakeAudioPlayback {
   void Function()? onOpen;
   bool refuseFiles = false;
 
+  /// Each file opened is cut short (a new opening, a stop, meanwhile).
+  bool interruptFiles = false;
+
   @override
   Future<void> open(
     AudioItem item, {
@@ -53,6 +57,9 @@ class _Player extends FakeAudioPlayback {
     onOpen?.call();
     if (refuseFiles && source.scheme == 'file') {
       throw const FileSystemException('unreadable');
+    }
+    if (interruptFiles && source.scheme == 'file') {
+      throw const AudioInterrupted();
     }
     return super.open(
       item,
@@ -538,5 +545,84 @@ void main() {
 
     expect(player.calls, isEmpty);
     expect(preferences.getDouble(BibleAudio.speedKey), isNull);
+  });
+
+  testWidgets('a kept file whose opening is interrupted stays kept', (
+    tester,
+  ) async {
+    player.interruptFiles = true;
+    final kept = manifest.of('GEN', 15, AudioVariant.main)!;
+    final good = _KeptFile('/fake/GEN/015.mp3');
+    files.kept[FakeBibleAudioFiles.keyOf(kept)] = good;
+
+    await audio().play(const BibleRef('GEN', 15));
+    await settle(tester);
+
+    expect(good.deleted, isFalse);
+    expect(player.opened, isEmpty);
+    expect(files.downloads, isEmpty);
+    expect(state()!.offline, isFalse);
+  });
+
+  testWidgets('a kept file failing after another chapter was asked for '
+      'stays kept', (tester) async {
+    player.refuseFiles = true;
+    final kept = manifest.of('GEN', 15, AudioVariant.main)!;
+    final good = _KeptFile('/fake/GEN/015.mp3');
+    files.kept[FakeBibleAudioFiles.keyOf(kept)] = good;
+    var first = true;
+    player.onOpen = () {
+      if (first) {
+        first = false;
+        // ⏭ touched while the kept file loads
+        unawaited(audio().play(const BibleRef('GEN', 16)));
+      }
+    };
+
+    await audio().play(const BibleRef('GEN', 15));
+    await settle(tester);
+
+    expect(good.deleted, isFalse);
+    expect(player.opened.single.item.id, 'bible:main:GEN.16');
+    expect(state()!.chapter, const BibleRef('GEN', 16));
+  });
+
+  testWidgets('offline, ▶ tries the chapter again', (tester) async {
+    player.offline = true;
+    await audio().play(const BibleRef('GEN', 1));
+    await settle(tester);
+    expect(state()!.offline, isTrue);
+
+    player.offline = false;
+    await audio().toggle();
+    await settle(tester);
+
+    expect(player.opened.single.item.id, 'bible:main:GEN.1');
+    expect(state()!.offline, isFalse);
+    expect(player.calls, isNot(contains('play')));
+  });
+
+  testWidgets('offline, ▶ of the lock screen tries the chapter again', (
+    tester,
+  ) async {
+    player.offline = true;
+    await audio().play(const BibleRef('GEN', 1));
+    await settle(tester);
+    expect(state()!.offline, isTrue);
+    // the real player holds the chapter it could not open
+    final item = AudioItem(
+      id: 'bible:main:GEN.1',
+      title: 'Genèse 1',
+      payload: manifest.of('GEN', 1, AudioVariant.main),
+    );
+    player.emit(PlayerSnapshot(item: item));
+    await settle(tester);
+
+    player.offline = false;
+    player.emit(PlayerSnapshot(item: item, playing: true));
+    await settle(tester);
+
+    expect(player.opened.single.item.id, 'bible:main:GEN.1');
+    expect(state()!.offline, isFalse);
   });
 }

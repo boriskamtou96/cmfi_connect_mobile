@@ -115,10 +115,16 @@ class AudioServicePlayer implements AudioPlayback {
         artUri: artwork,
       ),
     );
-    final duration = await _player.setAudioSource(
-      AudioSource.uri(source),
-      initialPosition: start,
-    );
+    final Duration? duration;
+    try {
+      duration = await _player.setAudioSource(
+        AudioSource.uri(source),
+        initialPosition: start,
+      );
+    } on PlayerInterruptedException {
+      // another opening, or a stop, came first: the source is not at fault
+      throw const AudioInterrupted();
+    }
     if (duration != null) {
       handler.mediaItem.add(
         handler.mediaItem.value?.copyWith(duration: duration),

@@ -103,4 +103,41 @@ void main() {
     expect(app.preferences.getString(TeachingProgress.key), isNull);
     expect(app.container.read(teachingProgressProvider), isEmpty);
   });
+
+  testWidgets('a chapter still playing while a teaching opens keeps its '
+      'queue', (tester) async {
+    final app = await pumpApp(
+      tester,
+      token: 't',
+      teachingsApi: FakeTeachingsApi(teachings: _two),
+    );
+    app.container.read(listeningProvider);
+    app.player.emit(
+      const PlayerSnapshot(
+        item: _chapter,
+        playing: true,
+        position: Duration(seconds: 10),
+      ),
+    );
+    await tester.pump();
+    // the real player goes on ticking the chapter until the teaching opens
+    app.player.beforeOpen = (_) => app.player.emit(
+      const PlayerSnapshot(
+        item: _chapter,
+        playing: true,
+        position: Duration(seconds: 11),
+      ),
+    );
+
+    await app.container
+        .read(listeningProvider.notifier)
+        .start(_two.first, among: TeachingList(_two));
+    await tester.pumpAndSettle();
+
+    expect(app.player.opened.single.item.id, 'teaching:1');
+    final queue = app.container.read(listeningProvider).queue;
+    expect(queue.items.map((one) => one.id), [1, 2]);
+    expect(queue.current?.id, 1);
+    expect(app.player.skipNext, isNotNull);
+  });
 }

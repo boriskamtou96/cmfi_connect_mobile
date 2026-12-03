@@ -89,7 +89,7 @@ class TresorsonoreManifest {
     return Uri.parse('$_base/$path');
   }
 
-  /// Only the voice-only version exists for this chapter.
+  /// The voice-only version exists for this chapter too (besides `main`).
   bool hasVoiceOnly(String book, int chapter) =>
       of(book, chapter, AudioVariant.voice) != null;
 

@@ -1906,6 +1906,23 @@ class _Translations$teachings$ar extends Translations$teachings$fr {
 	@override String get resume => 'متابعة';
 	@override String get editions => 'الدورات';
 	@override String get allOfCategory => 'كل الرسائل';
+	@override String backToShelves({required Object name}) => 'العودة إلى أقسام ${name}';
+	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'لا دورات',
+		one: 'دورة واحدة',
+		two: 'دورتان',
+		few: '${n} دورات',
+		many: '${n} دورة',
+		other: '${n} دورة',
+	);
+	@override String allOfShelves({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'لا رسائل في ${name}',
+		one: 'اعرض رسالة ${name}',
+		two: 'اعرض رسالتَي ${name}',
+		few: 'اعرض رسائل ${name} الـ${n}',
+		many: 'اعرض رسائل ${name} الـ${n}',
+		other: 'اعرض رسائل ${name} الـ${n}',
+	);
 	@override String outsideEdition({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
 		one: 'رسالة أخرى خارج هذه الدورة',
 		other: '${n} رسائل أخرى خارج هذه الدورة',
@@ -7334,6 +7351,9 @@ extension on TranslationsAr {
 			'teachings.resume' => 'متابعة',
 			'teachings.editions' => 'الدورات',
 			'teachings.allOfCategory' => 'كل الرسائل',
+			'teachings.backToShelves' => ({required Object name}) => 'العودة إلى أقسام ${name}',
+			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا دورات', one: 'دورة واحدة', two: 'دورتان', few: '${n} دورات', many: '${n} دورة', other: '${n} دورة', ), 
+			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا رسائل في ${name}', one: 'اعرض رسالة ${name}', two: 'اعرض رسالتَي ${name}', few: 'اعرض رسائل ${name} الـ${n}', many: 'اعرض رسائل ${name} الـ${n}', other: 'اعرض رسائل ${name} الـ${n}', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'رسالة أخرى خارج هذه الدورة', other: '${n} رسائل أخرى خارج هذه الدورة', ), 
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'تنزيل هذه الرسالة', other: 'تنزيل الرسائل الـ ${n}', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'تنزيل الرسالة الناقصة', other: 'تنزيل الرسائل الناقصة (${n})', ), 
@@ -7561,11 +7581,11 @@ extension on TranslationsAr {
 			'update.restart' => 'إعادة التشغيل',
 			'update.failed' => 'تعذّر فتح المتجر. حاول لاحقًا.',
 			'update.moreButton' => ({required Object version}) => 'التحديث إلى الإصدار ${version}',
+			_ => null,
+		} ?? switch (path) {
 			'journey.title' => 'مراحلي',
 			'journey.subtitle' => 'مراحل الطريق، لك وحدك',
 			'journey.count' => ({required Object n, required Object total}) => '${n} من ${total}',
-			_ => null,
-		} ?? switch (path) {
 			'journey.reachedOn' => ({required Object date}) => 'بلغتها في ${date}',
 			'journey.toReach' => 'لم تُبلغ بعد',
 			'journey.newStep' => 'مرحلة جديدة',

@@ -3525,6 +3525,21 @@ class Translations$teachings$fr {
 	/// fr: 'Tous les messages'
 	String get allOfCategory => 'Tous les messages';
 
+	/// fr: 'Revenir aux rubriques de {name}'
+	String backToShelves({required Object name}) => 'Revenir aux rubriques de ${name}';
+
+	/// fr: '(one) {{n} édition} (other) {{n} éditions}'
+	String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: '${n} édition',
+		other: '${n} éditions',
+	);
+
+	/// fr: '(one) {Voir le message de {name}} (other) {Voir les {n} messages de {name}}'
+	String allOfShelves({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: 'Voir le message de ${name}',
+		other: 'Voir les ${n} messages de ${name}',
+	);
+
 	/// fr: '(one) {1 autre message, hors de cette édition} (other) {{n} autres messages, hors de cette édition}'
 	String outsideEdition({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
 		one: '1 autre message, hors de cette édition',
@@ -11604,6 +11619,9 @@ extension on Translations {
 			'teachings.resume' => 'Reprendre',
 			'teachings.editions' => 'Éditions',
 			'teachings.allOfCategory' => 'Tous les messages',
+			'teachings.backToShelves' => ({required Object name}) => 'Revenir aux rubriques de ${name}',
+			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} édition', other: '${n} éditions', ), 
+			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Voir le message de ${name}', other: 'Voir les ${n} messages de ${name}', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '1 autre message, hors de cette édition', other: '${n} autres messages, hors de cette édition', ), 
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Télécharger ce message', other: 'Télécharger les ${n} messages', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Télécharger le message qui manque', other: 'Télécharger les ${n} messages qui manquent', ), 
@@ -11831,11 +11849,11 @@ extension on Translations {
 			'update.restart' => 'Redémarrer',
 			'update.failed' => 'Impossible d\'ouvrir le store. Réessaie plus tard.',
 			'update.moreButton' => ({required Object version}) => 'Mettre à jour vers la version ${version}',
+			_ => null,
+		} ?? switch (path) {
 			'journey.title' => 'Mes étapes',
 			'journey.subtitle' => 'Les étapes du chemin, pour toi seul',
 			'journey.count' => ({required Object n, required Object total}) => '${n} sur ${total}',
-			_ => null,
-		} ?? switch (path) {
 			'journey.reachedOn' => ({required Object date}) => 'Atteinte le ${date}',
 			'journey.toReach' => 'À atteindre',
 			'journey.newStep' => 'Nouvelle étape',

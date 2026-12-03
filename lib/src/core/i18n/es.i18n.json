@@ -2529,6 +2529,15 @@
     "resume": "Reanudar",
     "editions": "Ediciones",
     "allOfCategory": "Todos los mensajes",
+    "backToShelves": "Volver a las secciones de {name}",
+    "editionsCount(plural, param=n)": {
+      "one": "{n} edición",
+      "other": "{n} ediciones"
+    },
+    "allOfShelves(plural, param=n)": {
+      "one": "Ver el mensaje de {name}",
+      "other": "Ver los {n} mensajes de {name}"
+    },
     "outsideEdition(plural, param=n)": {
       "one": "1 mensaje más, fuera de esta edición",
       "other": "{n} mensajes más, fuera de esta edición"

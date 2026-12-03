@@ -2529,6 +2529,15 @@
     "resume": "Reprendre",
     "editions": "Éditions",
     "allOfCategory": "Tous les messages",
+    "backToShelves": "Revenir aux rubriques de {name}",
+    "editionsCount(plural, param=n)": {
+      "one": "{n} édition",
+      "other": "{n} éditions"
+    },
+    "allOfShelves(plural, param=n)": {
+      "one": "Voir le message de {name}",
+      "other": "Voir les {n} messages de {name}"
+    },
     "outsideEdition(plural, param=n)": {
       "one": "1 autre message, hors de cette édition",
       "other": "{n} autres messages, hors de cette édition"

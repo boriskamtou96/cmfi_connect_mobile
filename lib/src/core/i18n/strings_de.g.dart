@@ -1658,6 +1658,15 @@ class _Translations$teachings$de extends Translations$teachings$fr {
 	@override String get resume => 'Fortsetzen';
 	@override String get editions => 'Ausgaben';
 	@override String get allOfCategory => 'Alle Botschaften';
+	@override String backToShelves({required Object name}) => 'Zurück zu den Bereichen von ${name}';
+	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
+		one: '${n} Ausgabe',
+		other: '${n} Ausgaben',
+	);
+	@override String allOfShelves({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
+		one: 'Die Botschaft von ${name} ansehen',
+		other: 'Alle ${n} Botschaften von ${name} ansehen',
+	);
 	@override String outsideEdition({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
 		one: '1 weitere Botschaft außerhalb dieser Ausgabe',
 		other: '${n} weitere Botschaften außerhalb dieser Ausgabe',
@@ -7241,6 +7250,9 @@ extension on TranslationsDe {
 			'teachings.resume' => 'Fortsetzen',
 			'teachings.editions' => 'Ausgaben',
 			'teachings.allOfCategory' => 'Alle Botschaften',
+			'teachings.backToShelves' => ({required Object name}) => 'Zurück zu den Bereichen von ${name}',
+			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Ausgabe', other: '${n} Ausgaben', ), 
+			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: 'Die Botschaft von ${name} ansehen', other: 'Alle ${n} Botschaften von ${name} ansehen', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '1 weitere Botschaft außerhalb dieser Ausgabe', other: '${n} weitere Botschaften außerhalb dieser Ausgabe', ), 
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: 'Diese Botschaft herunterladen', other: 'Die ${n} Botschaften herunterladen', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: 'Die fehlende Botschaft herunterladen', other: 'Die ${n} fehlenden Botschaften herunterladen', ), 
@@ -7318,11 +7330,11 @@ extension on TranslationsDe {
 			'memorize.back' => 'Zurück',
 			'memorize.reminderTitle' => 'Deine Verse zum Wiederholen',
 			'memorize.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Vers wartet heute auf dich.', other: '${n} Verse warten heute auf dich.', ), 
+			_ => null,
+		} ?? switch (path) {
 			'memorize.reminderChannel' => 'Auswendiglernen',
 			'memorize.homeTitle' => 'Verse zum Wiederholen',
 			'memorize.homeText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Vers wartet', other: '${n} Verse warten', ), 
-			_ => null,
-		} ?? switch (path) {
 			'memorize.menu' => 'Verse auswendig lernen',
 			'memorize.memorize' => 'Auswendig lernen',
 			'memorize.added' => 'Zu deinen Lernversen hinzugefügt',
@@ -7832,11 +7844,11 @@ extension on TranslationsDe {
 			'tour.spaces.documents' => 'Unsere Dokumente',
 			'tour.spaces.notifications' => 'Benachrichtigungen',
 			'tour.steps.homeDay.title' => 'Dein Tag auf einen Blick',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.homeDay.text' => 'Der goldene Ring füllt sich mit deinem Tagesbericht. Daneben: deine Ziele, deine Gebetszeiten, deine Serie und die Tage deiner Woche.',
 			'tour.steps.homeReport.title' => 'Dein Bericht für heute',
 			'tour.steps.homeReport.text' => 'Beginne ihn hier oder mach dort weiter, wo du aufgehört hast. Er wird auch ohne Netz gespeichert.',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.homeShortcuts.title' => 'Lieder und Gebet',
 			'tour.steps.homeShortcuts.text' => 'Die Liederbücher der Gemeinschaft und deine 15-Minuten-Gebetszeiten sind nur einen Tipp entfernt.',
 			'tour.steps.homeBell.title' => 'Die Ankündigungen',

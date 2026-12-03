@@ -1659,6 +1659,15 @@ class _Translations$teachings$en extends Translations$teachings$fr {
 	@override String get resume => 'Resume';
 	@override String get editions => 'Editions';
 	@override String get allOfCategory => 'All messages';
+	@override String backToShelves({required Object name}) => 'Back to the sections of ${name}';
+	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} edition',
+		other: '${n} editions',
+	);
+	@override String allOfShelves({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'See the message of ${name}',
+		other: 'See all ${n} messages of ${name}',
+	);
 	@override String outsideEdition({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
 		one: '1 more message, outside this edition',
 		other: '${n} more messages, outside this edition',
@@ -7242,6 +7251,9 @@ extension on TranslationsEn {
 			'teachings.resume' => 'Resume',
 			'teachings.editions' => 'Editions',
 			'teachings.allOfCategory' => 'All messages',
+			'teachings.backToShelves' => ({required Object name}) => 'Back to the sections of ${name}',
+			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} edition', other: '${n} editions', ), 
+			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'See the message of ${name}', other: 'See all ${n} messages of ${name}', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 more message, outside this edition', other: '${n} more messages, outside this edition', ), 
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Download this message', other: 'Download the ${n} messages', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Download the missing message', other: 'Download the ${n} missing messages', ), 
@@ -7319,11 +7331,11 @@ extension on TranslationsEn {
 			'memorize.back' => 'Back',
 			'memorize.reminderTitle' => 'Your verses to review',
 			'memorize.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} verse is waiting for you today.', other: '${n} verses are waiting for you today.', ), 
+			_ => null,
+		} ?? switch (path) {
 			'memorize.reminderChannel' => 'Memorization',
 			'memorize.homeTitle' => 'Verses to review',
 			'memorize.homeText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} verse waiting', other: '${n} verses waiting', ), 
-			_ => null,
-		} ?? switch (path) {
 			'memorize.menu' => 'Memorize verses',
 			'memorize.memorize' => 'Memorize',
 			'memorize.added' => 'Added to your verses to memorize',
@@ -7833,11 +7845,11 @@ extension on TranslationsEn {
 			'tour.spaces.documents' => 'Our documents',
 			'tour.spaces.notifications' => 'Notifications',
 			'tour.steps.homeDay.title' => 'Your day at a glance',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.homeDay.text' => 'The golden ring fills up with your daily report. Beside it: your goals, your retreats, your streak and the days of your week.',
 			'tour.steps.homeReport.title' => 'Today\'s report',
 			'tour.steps.homeReport.text' => 'Start it here, or pick it up where you left off. It saves even without a connection.',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.homeShortcuts.title' => 'Hymns and prayer',
 			'tour.steps.homeShortcuts.text' => 'The community\'s hymnbooks and your 15-minute retreats are one tap away.',
 			'tour.steps.homeBell.title' => 'Announcements',

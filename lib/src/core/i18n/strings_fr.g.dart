@@ -3526,6 +3526,21 @@ class Translations$teachings$fr {
 	/// fr: 'Tous les messages'
 	String get allOfCategory => 'Tous les messages';
 
+	/// fr: 'Revenir aux rubriques de {name}'
+	String backToShelves({required Object name}) => 'Revenir aux rubriques de ${name}';
+
+	/// fr: '(one) {{n} édition} (other) {{n} éditions}'
+	String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: '${n} édition',
+		other: '${n} éditions',
+	);
+
+	/// fr: '(one) {Voir le message de {name}} (other) {Voir les {n} messages de {name}}'
+	String allOfShelves({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: 'Voir le message de ${name}',
+		other: 'Voir les ${n} messages de ${name}',
+	);
+
 	/// fr: '(one) {1 autre message, hors de cette édition} (other) {{n} autres messages, hors de cette édition}'
 	String outsideEdition({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
 		one: '1 autre message, hors de cette édition',
@@ -12301,6 +12316,9 @@ extension on Translations {
 			'teachings.resume' => 'Reprendre',
 			'teachings.editions' => 'Éditions',
 			'teachings.allOfCategory' => 'Tous les messages',
+			'teachings.backToShelves' => ({required Object name}) => 'Revenir aux rubriques de ${name}',
+			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} édition', other: '${n} éditions', ), 
+			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Voir le message de ${name}', other: 'Voir les ${n} messages de ${name}', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '1 autre message, hors de cette édition', other: '${n} autres messages, hors de cette édition', ), 
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Télécharger ce message', other: 'Télécharger les ${n} messages', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Télécharger le message qui manque', other: 'Télécharger les ${n} messages qui manquent', ), 
@@ -12378,11 +12396,11 @@ extension on Translations {
 			'memorize.back' => 'Retour',
 			'memorize.reminderTitle' => 'Tes versets à réviser',
 			'memorize.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} verset t\'attend aujourd\'hui.', other: '${n} versets t\'attendent aujourd\'hui.', ), 
+			_ => null,
+		} ?? switch (path) {
 			'memorize.reminderChannel' => 'Mémorisation',
 			'memorize.homeTitle' => 'Versets à réviser',
 			'memorize.homeText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} verset t\'attend', other: '${n} versets t\'attendent', ), 
-			_ => null,
-		} ?? switch (path) {
 			'memorize.menu' => 'Mémoriser des versets',
 			'memorize.memorize' => 'Mémoriser',
 			'memorize.added' => 'Ajouté à tes versets à mémoriser',
@@ -12892,11 +12910,11 @@ extension on Translations {
 			'tour.spaces.documents' => 'Nos documents',
 			'tour.spaces.notifications' => 'Notifications',
 			'tour.steps.homeDay.title' => 'Ta journée d\'un coup d\'œil',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.homeDay.text' => 'L\'anneau doré se remplit avec ton compte rendu. À côté : tes objectifs, tes retraites, ta série et les jours de ta semaine.',
 			'tour.steps.homeReport.title' => 'Ton compte rendu du jour',
 			'tour.steps.homeReport.text' => 'Commence-le ici, ou reprends-le où tu l\'as laissé. Il s\'enregistre même sans réseau.',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.homeShortcuts.title' => 'Cantiques et prière',
 			'tour.steps.homeShortcuts.text' => 'Les recueils de la communauté et tes retraites de 15 minutes sont à un toucher d\'ici.',
 			'tour.steps.homeBell.title' => 'Les annonces',

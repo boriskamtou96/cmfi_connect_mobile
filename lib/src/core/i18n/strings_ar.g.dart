@@ -1907,6 +1907,23 @@ class _Translations$teachings$ar extends Translations$teachings$fr {
 	@override String get resume => 'متابعة';
 	@override String get editions => 'الدورات';
 	@override String get allOfCategory => 'كل الرسائل';
+	@override String backToShelves({required Object name}) => 'العودة إلى أقسام ${name}';
+	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'لا دورات',
+		one: 'دورة واحدة',
+		two: 'دورتان',
+		few: '${n} دورات',
+		many: '${n} دورة',
+		other: '${n} دورة',
+	);
+	@override String allOfShelves({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'لا رسائل في ${name}',
+		one: 'اعرض رسالة ${name}',
+		two: 'اعرض رسالتَي ${name}',
+		few: 'اعرض رسائل ${name} الـ${n}',
+		many: 'اعرض رسائل ${name} الـ${n}',
+		other: 'اعرض رسائل ${name} الـ${n}',
+	);
 	@override String outsideEdition({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
 		one: 'رسالة أخرى خارج هذه الدورة',
 		other: '${n} رسائل أخرى خارج هذه الدورة',
@@ -7726,6 +7743,9 @@ extension on TranslationsAr {
 			'teachings.resume' => 'متابعة',
 			'teachings.editions' => 'الدورات',
 			'teachings.allOfCategory' => 'كل الرسائل',
+			'teachings.backToShelves' => ({required Object name}) => 'العودة إلى أقسام ${name}',
+			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا دورات', one: 'دورة واحدة', two: 'دورتان', few: '${n} دورات', many: '${n} دورة', other: '${n} دورة', ), 
+			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا رسائل في ${name}', one: 'اعرض رسالة ${name}', two: 'اعرض رسالتَي ${name}', few: 'اعرض رسائل ${name} الـ${n}', many: 'اعرض رسائل ${name} الـ${n}', other: 'اعرض رسائل ${name} الـ${n}', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'رسالة أخرى خارج هذه الدورة', other: '${n} رسائل أخرى خارج هذه الدورة', ), 
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'تنزيل هذه الرسالة', other: 'تنزيل الرسائل الـ ${n}', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'تنزيل الرسالة الناقصة', other: 'تنزيل الرسائل الناقصة (${n})', ), 
@@ -7803,11 +7823,11 @@ extension on TranslationsAr {
 			'memorize.back' => 'رجوع',
 			'memorize.reminderTitle' => 'آياتك للمراجعة',
 			'memorize.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'آية واحدة تنتظرك اليوم.', other: '${n} آيات تنتظرك اليوم.', ), 
+			_ => null,
+		} ?? switch (path) {
 			'memorize.reminderChannel' => 'الحفظ',
 			'memorize.homeTitle' => 'آيات للمراجعة',
 			'memorize.homeText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'آية واحدة تنتظرك', other: '${n} آيات تنتظرك', ), 
-			_ => null,
-		} ?? switch (path) {
 			'memorize.menu' => 'احفظ آيات',
 			'memorize.memorize' => 'احفظ',
 			'memorize.added' => 'أُضيفت إلى آياتك للحفظ',
@@ -8317,11 +8337,11 @@ extension on TranslationsAr {
 			'tour.spaces.documents' => 'مستنداتنا',
 			'tour.spaces.notifications' => 'الإشعارات',
 			'tour.steps.homeDay.title' => 'يومك في لمحة',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.homeDay.text' => 'تمتلئ الحلقة الذهبية مع تقريرك اليومي. وبجانبها: أهدافك وخلواتك وسلسلتك وأيام أسبوعك.',
 			'tour.steps.homeReport.title' => 'تقريرك اليوم',
 			'tour.steps.homeReport.text' => 'ابدأه من هنا أو أكمله من حيث توقفت. يُحفظ حتى بدون اتصال.',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.homeShortcuts.title' => 'الترانيم والصلاة',
 			'tour.steps.homeShortcuts.text' => 'كتب ترانيم الجماعة وخلواتك ذات الخمس عشرة دقيقة على بُعد لمسة من هنا.',
 			'tour.steps.homeBell.title' => 'الإعلانات',

@@ -97,7 +97,7 @@ final class AmbientMusicProvider
   }
 }
 
-String _$ambientMusicHash() => r'11be534d31e58e0d39480aeaed734e8aa7ebe375';
+String _$ambientMusicHash() => r'e58092812320aea1b6753b7f481cae469ebf42ea';
 
 /// The background music: null while none is chosen. Lower under the voice
 /// (a chapter or a teaching), and paused under the main recording if that

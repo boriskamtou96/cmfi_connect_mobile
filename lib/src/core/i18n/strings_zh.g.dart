@@ -1596,6 +1596,13 @@ class _Translations$teachings$zh extends Translations$teachings$fr {
 	@override String get resume => '继续收听';
 	@override String get editions => '届次';
 	@override String get allOfCategory => '全部信息';
+	@override String backToShelves({required Object name}) => '返回${name}的分类';
+	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '${n} 届',
+	);
+	@override String allOfShelves({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '查看${name}的全部 ${n} 篇信息',
+	);
 	@override String outsideEdition({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		one: '另有 ${n} 篇信息不在本届',
 		other: '另有 ${n} 篇信息不在本届',
@@ -7111,6 +7118,9 @@ extension on TranslationsZh {
 			'teachings.resume' => '继续收听',
 			'teachings.editions' => '届次',
 			'teachings.allOfCategory' => '全部信息',
+			'teachings.backToShelves' => ({required Object name}) => '返回${name}的分类',
+			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 届', ), 
+			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '查看${name}的全部 ${n} 篇信息', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '另有 ${n} 篇信息不在本届', other: '另有 ${n} 篇信息不在本届', ), 
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '下载这 ${n} 篇信息', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '下载缺少的 ${n} 篇信息', ), 
@@ -7188,11 +7198,11 @@ extension on TranslationsZh {
 			'memorize.back' => '返回',
 			'memorize.reminderTitle' => '你要复习的经文',
 			'memorize.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '今天有 ${n} 节经文等你复习。', other: '今天有 ${n} 节经文等你复习。', ), 
+			_ => null,
+		} ?? switch (path) {
 			'memorize.reminderChannel' => '背经',
 			'memorize.homeTitle' => '待复习经文',
 			'memorize.homeText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '${n} 节经文等你', other: '${n} 节经文等你', ), 
-			_ => null,
-		} ?? switch (path) {
 			'memorize.menu' => '背诵经文',
 			'memorize.memorize' => '背诵',
 			'memorize.added' => '已加入背经列表',
@@ -7702,11 +7712,11 @@ extension on TranslationsZh {
 			'tour.spaces.documents' => '我们的文档',
 			'tour.spaces.notifications' => '通知',
 			'tour.steps.homeDay.title' => '一眼看清你的一天',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.homeDay.text' => '金色圆环随着你的每日汇报逐渐填满。旁边是你的目标、退修祷告、连续天数和本周的每一天。',
 			'tour.steps.homeReport.title' => '今天的汇报',
 			'tour.steps.homeReport.text' => '在这里开始，或从上次停下的地方继续。没有网络也能保存。',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.homeShortcuts.title' => '诗歌与祷告',
 			'tour.steps.homeShortcuts.text' => '团契的诗歌本和你的 15 分钟退修祷告，轻点一下就到。',
 			'tour.steps.homeBell.title' => '公告',

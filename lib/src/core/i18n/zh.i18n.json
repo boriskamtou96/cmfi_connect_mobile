@@ -2441,6 +2441,13 @@
     "resume": "继续收听",
     "editions": "届次",
     "allOfCategory": "全部信息",
+    "backToShelves": "返回{name}的分类",
+    "editionsCount(plural, param=n)": {
+      "other": "{n} 届"
+    },
+    "allOfShelves(plural, param=n)": {
+      "other": "查看{name}的全部 {n} 篇信息"
+    },
     "outsideEdition(plural, param=n)": {
       "one": "另有 {n} 篇信息不在本届",
       "other": "另有 {n} 篇信息不在本届"

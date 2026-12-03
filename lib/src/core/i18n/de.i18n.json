@@ -2529,6 +2529,15 @@
     "resume": "Fortsetzen",
     "editions": "Ausgaben",
     "allOfCategory": "Alle Botschaften",
+    "backToShelves": "Zurück zu den Bereichen von {name}",
+    "editionsCount(plural, param=n)": {
+      "one": "{n} Ausgabe",
+      "other": "{n} Ausgaben"
+    },
+    "allOfShelves(plural, param=n)": {
+      "one": "Die Botschaft von {name} ansehen",
+      "other": "Alle {n} Botschaften von {name} ansehen"
+    },
     "outsideEdition(plural, param=n)": {
       "one": "1 weitere Botschaft außerhalb dieser Ausgabe",
       "other": "{n} weitere Botschaften außerhalb dieser Ausgabe"

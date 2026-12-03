@@ -2,6 +2,7 @@ import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/features/teachings/domain/teaching.dart';
 import 'package:cmfi_connect/src/features/teachings/domain/teaching_query.dart';
 import 'package:cmfi_connect/src/features/teachings/infrastructure/teachings_api.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
@@ -19,7 +20,26 @@ class _UmpjApi extends FakeTeachingsApi {
             title: 'Le sacrifice de louange',
             category: 'UMPJ · Louange',
             categorySlug: 'umpj-louange',
+            year: 2026,
+            edition: TeachingEditionBrief(
+              id: 2026,
+              title: 'UMPJ de la louange 2026',
+              year: 2026,
+            ),
             audio: TeachingAudio(id: 11, url: '/v1/media/1.mp3'),
+          ),
+          Teaching(
+            id: 4,
+            title: 'La puissance de la louange',
+            category: 'UMPJ · Louange',
+            categorySlug: 'umpj-louange',
+            year: 2025,
+            edition: TeachingEditionBrief(
+              id: 2025,
+              title: 'UMPJ de la louange 2025',
+              year: 2025,
+            ),
+            audio: TeachingAudio(id: 14, url: '/v1/media/4.mp3'),
           ),
           Teaching(
             id: 2,
@@ -69,13 +89,13 @@ class _UmpjApi extends FakeTeachingsApi {
       id: 1,
       name: 'UMPJ',
       slug: 'umpj',
-      count: 2,
+      count: 3,
       children: [
         TeachingCategory(
           id: 12,
           name: 'Louange',
           slug: 'umpj-louange',
-          count: 1,
+          count: 2,
           parentId: 1,
         ),
         TeachingCategory(
@@ -83,6 +103,13 @@ class _UmpjApi extends FakeTeachingsApi {
           name: 'Prière',
           slug: 'umpj-priere',
           count: 1,
+          parentId: 1,
+        ),
+        // no message yet: not shown
+        TeachingCategory(
+          id: 20,
+          name: 'Étudiants',
+          slug: 'umpj-etudiants',
           parentId: 1,
         ),
       ],
@@ -118,32 +145,91 @@ void main() {
     expect(TeachingCategory.fromJson({'name': 'UMPJ'}).children, isEmpty);
   });
 
-  testWidgets('the UMPJ opens its courses in a second row', (tester) async {
+  Future<void> openTeachings(WidgetTester tester) async {
     await pumpApp(tester, token: 't', teachingsApi: _UmpjApi());
     await openMenu(tester);
     await scrollTo(tester, inMenu('Enseignements'));
     await tester.tap(inMenu('Enseignements'));
     await tester.pumpAndSettle();
+  }
+
+  testWidgets('the UMPJ lists its courses before their messages', (
+    tester,
+  ) async {
+    await openTeachings(tester);
 
     // the courses stay hidden under their parent
     expect(find.text('Louange'), findsNothing);
     await tester.tap(find.text('UMPJ'));
     await tester.pumpAndSettle();
-    expect(find.text('2 messages'), findsOneWidget);
+
+    // its courses with what they hold, no message yet
     expect(find.text('Louange'), findsOneWidget);
+    expect(find.text('2 messages · 2 éditions'), findsOneWidget);
     expect(find.text('Prière'), findsOneWidget);
+    expect(find.text('1 message'), findsOneWidget);
+    expect(find.text('Étudiants'), findsNothing);
+    expect(find.text('Le sacrifice de louange'), findsNothing);
+    expect(find.text('UMPJ Ministres de Priere1'), findsNothing);
     expect(find.text('Jour 1, message 1'), findsNothing);
 
+    // a course: its messages, and a row to the other courses
     await tester.tap(find.text('Prière'));
     await tester.pumpAndSettle();
-    expect(find.text('1 message'), findsOneWidget);
     expect(find.text('UMPJ Ministres de Priere1'), findsOneWidget);
-    // the row stays open on a course
+    expect(find.text('2 messages · 2 éditions'), findsNothing);
     expect(find.text('Louange'), findsOneWidget);
 
-    // « Tous » of the second row: the whole UMPJ again
-    await tester.tap(find.text('Tous').last);
+    // another course, held every year: its latest edition, like a season
+    await tester.tap(find.text('Louange'));
     await tester.pumpAndSettle();
-    expect(find.text('2 messages'), findsOneWidget);
+    expect(find.text('UMPJ de la louange 2026'), findsOneWidget);
+    expect(find.text('Le sacrifice de louange'), findsOneWidget);
+    expect(find.text('La puissance de la louange'), findsNothing);
+    expect(find.text('UMPJ Ministres de Priere1'), findsNothing);
+
+    // back: the list of the courses, then the screen closes
+    await tester.tap(find.byTooltip('Retour').last);
+    await tester.pumpAndSettle();
+    expect(find.text('2 messages · 2 éditions'), findsOneWidget);
+    expect(find.text('Le sacrifice de louange'), findsNothing);
+    await tester.tap(find.byTooltip('Retour').last);
+    await tester.pumpAndSettle();
+    expect(find.text('2 messages · 2 éditions'), findsNothing);
+  });
+
+  testWidgets('the courses lead to all the messages of the UMPJ', (
+    tester,
+  ) async {
+    await openTeachings(tester);
+    await tester.tap(find.text('UMPJ'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Voir les 3 messages de UMPJ'));
+    await tester.pumpAndSettle();
+    expect(find.text('3 messages'), findsOneWidget);
+    expect(find.text('Le sacrifice de louange'), findsOneWidget);
+    expect(find.text('UMPJ Ministres de Priere1'), findsOneWidget);
+    expect(find.text('Jour 1, message 1'), findsNothing);
+
+    // « ‹ UMPJ » goes back to the courses
+    await tester.tap(find.bySemanticsLabel('Revenir aux rubriques de UMPJ'));
+    await tester.pumpAndSettle();
+    expect(find.text('2 messages · 2 éditions'), findsOneWidget);
+  });
+
+  testWidgets('a search inside the UMPJ shows its messages', (tester) async {
+    await openTeachings(tester);
+    await tester.tap(find.text('UMPJ'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Rechercher'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'sacrifice');
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pumpAndSettle();
+    expect(find.text('Le sacrifice de louange'), findsOneWidget);
+    expect(find.text('2 messages · 2 éditions'), findsNothing);
   });
 }

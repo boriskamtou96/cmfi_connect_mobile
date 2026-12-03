@@ -2528,6 +2528,15 @@
     "resume": "फिर से शुरू करें",
     "editions": "संस्करण",
     "allOfCategory": "सभी संदेश",
+    "backToShelves": "{name} के खंडों पर लौटें",
+    "editionsCount(plural, param=n)": {
+      "one": "{n} संस्करण",
+      "other": "{n} संस्करण"
+    },
+    "allOfShelves(plural, param=n)": {
+      "one": "{name} का संदेश देखें",
+      "other": "{name} के सभी {n} संदेश देखें"
+    },
     "outsideEdition(plural, param=n)": {
       "one": "इस संस्करण के बाहर {n} और संदेश",
       "other": "इस संस्करण के बाहर {n} और संदेश"

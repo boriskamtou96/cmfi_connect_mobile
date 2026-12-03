@@ -97,12 +97,12 @@ Il remplace `VerseActions`. C'est un panneau **non modal** en bas de l'écran : 
 |---|---|
 | **Annoter** | Note · Étiquette · Favori · Mémoriser · Copier |
 | **Étudier** | Autour du verset · Comparer · Références · Concordance |
-| **Partager** | Image · Texte · Lien · Écouter d'ici · Envoyer |
+| **Partager** | Image · Texte · Lien · Écouter d'ici *(ajusté à la revue finale, 03/12)* |
 
 - « Favori », « Mémoriser », « Copier », « Références », « Concordance », « Image » et « Texte » reprennent les comportements actuels (`BookmarkVerses`, `MemorizeVerses`, `CopyVerses`, `showCrossReferences`, `ConcordanceVerses`, la feuille de partage du verset du jour).
 - « Lien » partage le lien profond du passage (format actuel des liens de l'app).
 - « Écouter d'ici » lance l'écoute actuelle depuis ce verset. Au lot 2, Trésorsonore prendra le relais.
-- « Envoyer » ouvre le partage du système avec le texte et la référence.
+- Quatre actions dans Partager, pas de « Envoyer » à part : « Texte » ouvre le partage du système avec le texte du passage, sa référence, son lien et l'invitation à télécharger l'app, ce qui couvre l'envoi. *(ajusté à la revue finale, 03/12)*.
 
 ### 5.4 « Autour du verset »
 
@@ -118,7 +118,7 @@ Ouvert par « Autour du verset » dans Étudier, ou en touchant les signes d'un 
 **Sortie** : la pastille, ou le retour, fait le chemin inverse, en fondu.
 
 Sections, dans cet ordre, chacune dans une carte blanche sur fond bordeaux très pâle :
-1. **Dans d'autres versions** : le verset dans les versions choisies, chacune avec son nom et sa mention (CC BY‑SA pour l'IRV). Par défaut, les autres versions de la langue de l'app. « Choisir les versions » ouvre la liste, et le choix est retenu (clé locale). Sans réseau, seules les versions téléchargées s'affichent, avec une ligne « Télécharger pour comparer hors ligne ».
+1. **Dans d'autres versions** : le verset dans les versions choisies, chacune avec son nom et sa mention (CC BY‑SA pour l'IRV). Par défaut, les autres versions de la langue de la version lue (pas celle de l'app) *(ajusté à la revue finale, 03/12)*. « Choisir les versions » ouvre la liste, et le choix est retenu (clé locale). Sans réseau, seules les versions téléchargées s'affichent, avec une ligne « Télécharger pour comparer hors ligne ».
 2. **Ma note** : la note du passage, ou « Écrire ce que ce verset te dit… », qui ouvre l'éditeur.
 3. **Mes étiquettes** : les étiquettes du verset, plus « Ajouter ».
 4. **Références croisées** : les 5 premières, avec leur texte (données OpenBible actuelles), puis « Voir les N références », qui ouvre la feuille actuelle.
@@ -168,7 +168,7 @@ Avec moins d'animations demandées par le téléphone, chaque état final s'affi
   - *Autour* : porte sur **le passage entier**. Le titre est « Autour de Jean 3:16-18 », les autres versions montrent le passage, la note est celle du passage, les références croisées réunissent celles des versets (sans doublon, les 5 premières), et la mémorisation indique si ce passage exact est appris.
   - *Signes* : la plume apparaît sur chaque verset couvert par une note, le point sur chaque verset étiqueté.
   - *Mémorisation* : un verset compris dans un passage appris compte comme appris dans la section « Mémorisation ».
-- **Barre d'écoute.** Le v2 ne modifie pas `bible_screen.dart`. Jusqu'au lot 2, il a sa propre barre d'écoute, construite sur `BibleListening`, sans rien changer à celle de l'ancien lecteur. Au lot 2, elle est remplacée par le mini-lecteur Trésorsonore.
+- **Barre d'écoute.** Le v2 vit dans `bible_screen.dart` (le panneau, Autour et le titre y sont branchés derrière l'interrupteur) et garde la barre d'écoute existante (`_ListeningBar`, sur `BibleListening`), inchangée, jusqu'au lot 2 qui la remplace par le mini-lecteur Trésorsonore *(ajusté à la revue finale, 03/12)*.
 - **Lien d'un passage.** Il pointe vers le premier verset (`open?to=bible/JHN.3.16`), le seul format existant.
 
 ## 6. Ce qui est laissé au constructeur

@@ -9,6 +9,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../core/i18n/strings.g.dart';
 import '../../../core/services/app_invite.dart';
+import '../../../core/services/app_log.dart';
 import '../../../core/services/audio_playback.dart';
 import '../../../core/services/deep_links.dart';
 import '../../../core/services/share_service.dart';
@@ -57,6 +58,14 @@ class BibleListenScreen extends HookConsumerWidget {
   /// What the music chip opens (the « Musique de fond » sheet).
   final VoidCallback? onMusic;
 
+  /// The top of the gradient: the cover’s colour, part of the way to
+  /// the night (30 %), so that the small words of the header read (AA).
+  static Color topOf(BookFamily family) =>
+      Color.lerp(ChapterCover.tintOf(family), AppColors.primaryDeep, 0.3)!;
+
+  /// The family in the header: white at this opacity.
+  static const headerAlpha = 0.85;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.t;
@@ -70,12 +79,20 @@ class BibleListenScreen extends HookConsumerWidget {
     // how far the screen is pulled down
     final pull = useState(0.0);
 
-    void close() {
-      if (closing.value) {
+    // this route goes, with any sheet open above it (the timer, the
+    // books…); [force]: even when closing began already
+    void close({bool force = false}) {
+      if (closing.value && !force) {
         return;
       }
       closing.value = true;
-      unawaited(context.router.maybePop());
+      final route = ModalRoute.of(context);
+      if (route == null || !route.isActive) {
+        return;
+      }
+      Navigator.of(context)
+        ..popUntil((one) => one == route)
+        ..pop();
     }
 
     // the listening ended under the screen (a teaching, the end of the
@@ -95,13 +112,19 @@ class BibleListenScreen extends HookConsumerWidget {
 
     if (audio == null) {
       return AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle.light,
+        value: _overlay,
         child: Scaffold(
           backgroundColor: AppColors.primaryDeep,
           body: SafeArea(
             child: Align(
               alignment: AlignmentDirectional.topStart,
-              child: collapse,
+              // always answers, even if a closing went wrong
+              child: IconButton(
+                tooltip: t.bible.listen.collapse,
+                onPressed: () => close(force: true),
+                color: Colors.white,
+                icon: const Icon(AppIcons.collapse),
+              ),
             ),
           ),
         ),
@@ -123,7 +146,7 @@ class BibleListenScreen extends HookConsumerWidget {
     );
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
+      value: _overlay,
       child: Scaffold(
         backgroundColor: AppColors.primaryDeep,
         body: DecoratedBox(
@@ -131,7 +154,7 @@ class BibleListenScreen extends HookConsumerWidget {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [ChapterCover.tintOf(family), AppColors.primaryDeep],
+              colors: [BibleListenScreen.topOf(family), AppColors.primaryDeep],
               stops: const [0, 0.75],
             ),
           ),
@@ -221,14 +244,36 @@ class BibleListenScreen extends HookConsumerWidget {
                       if (audio.offline)
                         _Offline(
                           onPhoneVoice: () async {
-                            closing.value = true;
-                            final router = context.router;
                             final listening = ref.read(
                               bibleListeningProvider.notifier,
                             );
-                            await ref.read(bibleAudioProvider.notifier).stop();
-                            unawaited(listening.start([chapter]));
-                            unawaited(router.maybePop());
+                            try {
+                              // the screen closes as the listening ends
+                              await ref
+                                  .read(bibleAudioProvider.notifier)
+                                  .stop();
+                            } on Object catch (error, stack) {
+                              AppLog.error(
+                                error,
+                                stack,
+                                reason: 'bible audio: stop for the phone voice',
+                              );
+                            }
+                            unawaited(
+                              listening.start([chapter]).catchError((
+                                Object error,
+                                StackTrace stack,
+                              ) {
+                                AppLog.error(
+                                  error,
+                                  stack,
+                                  reason: 'bible listening: phone voice',
+                                );
+                              }),
+                            );
+                            if (context.mounted && !closing.value) {
+                              close();
+                            }
                           },
                           onRetry: () => ref
                               .read(bibleAudioProvider.notifier)
@@ -254,6 +299,15 @@ class BibleListenScreen extends HookConsumerWidget {
     );
   }
 }
+
+/// Light status bar icons, and the night under the Android buttons.
+const _overlay = SystemUiOverlayStyle(
+  statusBarColor: Colors.transparent,
+  statusBarIconBrightness: Brightness.light,
+  statusBarBrightness: Brightness.dark,
+  systemNavigationBarColor: AppColors.primaryDeep,
+  systemNavigationBarIconBrightness: Brightness.light,
+);
 
 /// ⌄, the family in small capitals, ⋯.
 class _Header extends StatelessWidget {
@@ -282,7 +336,9 @@ class _Header extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                color: Colors.white.withValues(alpha: 0.78),
+                color: Colors.white.withValues(
+                  alpha: BibleListenScreen.headerAlpha,
+                ),
                 letterSpacing: 1.6,
                 fontWeight: FontWeight.w700,
               ),
@@ -366,7 +422,7 @@ class _Title extends ConsumerWidget {
                 child: InkWell(
                   onTap: chooseChapter,
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(minHeight: 40),
+                    constraints: const BoxConstraints(minHeight: 48),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -396,7 +452,7 @@ class _Title extends ConsumerWidget {
                   child: InkWell(
                     onTap: chooseVariant,
                     child: ConstrainedBox(
-                      constraints: const BoxConstraints(minHeight: 32),
+                      constraints: const BoxConstraints(minHeight: 48),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [

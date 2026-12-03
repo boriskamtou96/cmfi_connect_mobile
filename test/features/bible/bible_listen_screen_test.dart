@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:ui';
+import 'dart:math' as math;
 
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_audio.dart';
@@ -254,5 +254,42 @@ void main() {
     await openListen(tester, ambiences: _ambiences, textScale: 2);
     expect(tester.takeException(), isNull);
     expect(find.byType(BibleListenScreen), findsOneWidget);
+  });
+
+  testWidgets('listening stops while a sheet is open → the screen closes', (
+    tester,
+  ) async {
+    final app = await openListen(tester);
+    await tester.tap(find.byTooltip('Minuterie'));
+    await tester.pumpAndSettle();
+    expect(find.text('Dans 15 min'), findsOneWidget);
+
+    await app.container.read(bibleAudioProvider.notifier).stop();
+    await tester.pumpAndSettle();
+    expect(find.text('Dans 15 min'), findsNothing);
+    expect(find.byType(BibleListenScreen), findsNothing);
+    // the tabs are there again, the app usable
+    expect(find.byType(NavigationBar), findsOneWidget);
+  });
+
+  test('the family in the header reads (AA) on every family', () {
+    double contrast(Color a, Color b) {
+      final la = a.computeLuminance();
+      final lb = b.computeLuminance();
+      return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05);
+    }
+
+    for (final family in BookFamily.values) {
+      final top = BibleListenScreen.topOf(family);
+      final label = Color.alphaBlend(
+        Colors.white.withValues(alpha: BibleListenScreen.headerAlpha),
+        top,
+      );
+      expect(
+        contrast(label, top),
+        greaterThanOrEqualTo(4.5),
+        reason: family.name,
+      );
+    }
   });
 }

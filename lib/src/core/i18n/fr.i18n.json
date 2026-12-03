@@ -1989,6 +1989,20 @@
         "mergeText": "« {name} » existe déjà. Les versets des deux étiquettes seront réunis.",
         "merge": "Réunir",
         "offline": "Texte indisponible sans connexion"
+      },
+      "aroundPage": {
+        "title": "Autour de {passage}",
+        "readWhole": "Lire le chapitre entier",
+        "versions": "Dans d’autres versions",
+        "noteHintVerse": "Écrire ce que ce verset te dit…",
+        "noteHintPassage": "Écrire ce que ce passage te dit…",
+        "tags": "Mes étiquettes",
+        "seeAll(plural, param=n)": {
+          "one": "Voir {n} référence",
+          "other": "Voir les {n} références"
+        },
+        "review": "Réviser",
+        "learn": "Apprendre par cœur"
       }
     }
   },

@@ -1989,6 +1989,20 @@
         "mergeText": "«{name}» ya existe. Los versículos de ambas etiquetas se unirán.",
         "merge": "Unir",
         "offline": "Texto no disponible sin conexión"
+      },
+      "aroundPage": {
+        "title": "En torno a {passage}",
+        "readWhole": "Leer el capítulo completo",
+        "versions": "En otras versiones",
+        "noteHintVerse": "Escribe lo que este versículo te dice…",
+        "noteHintPassage": "Escribe lo que este pasaje te dice…",
+        "tags": "Mis etiquetas",
+        "seeAll(plural, param=n)": {
+          "one": "Ver {n} referencia",
+          "other": "Ver las {n} referencias"
+        },
+        "review": "Repasar",
+        "learn": "Aprender de memoria"
       }
     }
   },

@@ -3725,6 +3725,7 @@ class _Translations$bible$v2$hi extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$editor$hi editor = _Translations$bible$v2$editor$hi._(_root);
 	@override late final _Translations$bible$v2$compareSheet$hi compareSheet = _Translations$bible$v2$compareSheet$hi._(_root);
 	@override late final _Translations$bible$v2$tags$hi tags = _Translations$bible$v2$tags$hi._(_root);
+	@override late final _Translations$bible$v2$aroundPage$hi aroundPage = _Translations$bible$v2$aroundPage$hi._(_root);
 }
 
 // Path: seekFirst.shield
@@ -4494,6 +4495,27 @@ class _Translations$bible$v2$tags$hi extends Translations$bible$v2$tags$fr {
 	@override String mergeText({required Object name}) => '“${name}” पहले से है। दोनों टैग के पद मिला दिए जाएँगे।';
 	@override String get merge => 'मिलाएँ';
 	@override String get offline => 'ऑफ़लाइन पाठ उपलब्ध नहीं';
+}
+
+// Path: bible.v2.aroundPage
+class _Translations$bible$v2$aroundPage$hi extends Translations$bible$v2$aroundPage$fr {
+	_Translations$bible$v2$aroundPage$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object passage}) => '${passage} के आसपास';
+	@override String get readWhole => 'पूरा अध्याय पढ़ो';
+	@override String get versions => 'दूसरे अनुवादों में';
+	@override String get noteHintVerse => 'लिखो कि यह आयत तुमसे क्या कहती है…';
+	@override String get noteHintPassage => 'लिखो कि यह अंश तुमसे क्या कहता है…';
+	@override String get tags => 'मेरे टैग';
+	@override String seeAll({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} संदर्भ देखो',
+		other: 'सभी ${n} संदर्भ देखो',
+	);
+	@override String get review => 'दोहराओ';
+	@override String get learn => 'कंठस्थ करो';
 }
 
 // Path: journey.steps.firstReport
@@ -6708,6 +6730,15 @@ extension on TranslationsHi {
 			'bible.v2.tags.mergeText' => ({required Object name}) => '“${name}” पहले से है। दोनों टैग के पद मिला दिए जाएँगे।',
 			'bible.v2.tags.merge' => 'मिलाएँ',
 			'bible.v2.tags.offline' => 'ऑफ़लाइन पाठ उपलब्ध नहीं',
+			'bible.v2.aroundPage.title' => ({required Object passage}) => '${passage} के आसपास',
+			'bible.v2.aroundPage.readWhole' => 'पूरा अध्याय पढ़ो',
+			'bible.v2.aroundPage.versions' => 'दूसरे अनुवादों में',
+			'bible.v2.aroundPage.noteHintVerse' => 'लिखो कि यह आयत तुमसे क्या कहती है…',
+			'bible.v2.aroundPage.noteHintPassage' => 'लिखो कि यह अंश तुमसे क्या कहता है…',
+			'bible.v2.aroundPage.tags' => 'मेरे टैग',
+			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} संदर्भ देखो', other: 'सभी ${n} संदर्भ देखो', ), 
+			'bible.v2.aroundPage.review' => 'दोहराओ',
+			'bible.v2.aroundPage.learn' => 'कंठस्थ करो',
 			'profilePhoto.title' => 'प्रोफ़ाइल फ़ोटो',
 			'profilePhoto.add' => 'प्रोफ़ाइल फ़ोटो जोड़ें',
 			'profilePhoto.change' => 'प्रोफ़ाइल फ़ोटो बदलें',
@@ -7176,6 +7207,8 @@ extension on TranslationsHi {
 			'souls.prayerTitle' => 'एक आत्मा के लिए प्रार्थना करो',
 			'souls.prayerBody' => 'आज के व्यक्ति के लिए प्रार्थना करने को कुछ समय निकालो।',
 			'souls.prayerChannel' => 'आत्माओं के लिए प्रार्थना',
+			_ => null,
+		} ?? switch (path) {
 			'fasts.title' => 'मेरे उपवास',
 			'fasts.intro' => 'परमेश्वर के लिए अलग हो जाओ: अपना उपवास और उसका कारण चुनो। हर पूरा दिन तुम्हारी रिपोर्ट में गिना जाता है।',
 			'fasts.moreSubtitle' => 'पूर्ण या आंशिक उपवास, हर दिन गिना जाता',
@@ -7185,8 +7218,6 @@ extension on TranslationsHi {
 			'fasts.kindTexts.full' => 'दिन और रात, हर दिन 24 घंटे, अभी से।',
 			'fasts.kindTexts.partial' => 'हर दिन चुने हुए समय तक, फिर उपवास तोड़ो।',
 			'fasts.length' => 'अवधि',
-			_ => null,
-		} ?? switch (path) {
 			'fasts.days' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दिन', other: '${n} दिन', ), 
 			'fasts.endEachDay' => 'हर दिन उपवास का अंत',
 			'fasts.topics' => 'मैं इसके लिए उपवास करता हूँ',

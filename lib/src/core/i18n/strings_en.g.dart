@@ -3727,6 +3727,7 @@ class _Translations$bible$v2$en extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$editor$en editor = _Translations$bible$v2$editor$en._(_root);
 	@override late final _Translations$bible$v2$compareSheet$en compareSheet = _Translations$bible$v2$compareSheet$en._(_root);
 	@override late final _Translations$bible$v2$tags$en tags = _Translations$bible$v2$tags$en._(_root);
+	@override late final _Translations$bible$v2$aroundPage$en aroundPage = _Translations$bible$v2$aroundPage$en._(_root);
 }
 
 // Path: seekFirst.shield
@@ -4496,6 +4497,27 @@ class _Translations$bible$v2$tags$en extends Translations$bible$v2$tags$fr {
 	@override String mergeText({required Object name}) => '"${name}" already exists. The verses of both tags will be merged.';
 	@override String get merge => 'Merge';
 	@override String get offline => 'Text unavailable offline';
+}
+
+// Path: bible.v2.aroundPage
+class _Translations$bible$v2$aroundPage$en extends Translations$bible$v2$aroundPage$fr {
+	_Translations$bible$v2$aroundPage$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object passage}) => 'Around ${passage}';
+	@override String get readWhole => 'Read the whole chapter';
+	@override String get versions => 'In other versions';
+	@override String get noteHintVerse => 'Write what this verse says to you…';
+	@override String get noteHintPassage => 'Write what this passage says to you…';
+	@override String get tags => 'My tags';
+	@override String seeAll({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'See ${n} reference',
+		other: 'See all ${n} references',
+	);
+	@override String get review => 'Review';
+	@override String get learn => 'Learn by heart';
 }
 
 // Path: journey.steps.firstReport
@@ -6710,6 +6732,15 @@ extension on TranslationsEn {
 			'bible.v2.tags.mergeText' => ({required Object name}) => '"${name}" already exists. The verses of both tags will be merged.',
 			'bible.v2.tags.merge' => 'Merge',
 			'bible.v2.tags.offline' => 'Text unavailable offline',
+			'bible.v2.aroundPage.title' => ({required Object passage}) => 'Around ${passage}',
+			'bible.v2.aroundPage.readWhole' => 'Read the whole chapter',
+			'bible.v2.aroundPage.versions' => 'In other versions',
+			'bible.v2.aroundPage.noteHintVerse' => 'Write what this verse says to you…',
+			'bible.v2.aroundPage.noteHintPassage' => 'Write what this passage says to you…',
+			'bible.v2.aroundPage.tags' => 'My tags',
+			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'See ${n} reference', other: 'See all ${n} references', ), 
+			'bible.v2.aroundPage.review' => 'Review',
+			'bible.v2.aroundPage.learn' => 'Learn by heart',
 			'profilePhoto.title' => 'Profile photo',
 			'profilePhoto.add' => 'Add a profile photo',
 			'profilePhoto.change' => 'Change the profile photo',
@@ -7178,6 +7209,8 @@ extension on TranslationsEn {
 			'souls.prayerTitle' => 'Pray for a soul',
 			'souls.prayerBody' => 'Take a moment to pray for today\'s person.',
 			'souls.prayerChannel' => 'Prayer for souls',
+			_ => null,
+		} ?? switch (path) {
 			'fasts.title' => 'My fasts',
 			'fasts.intro' => 'Set yourself apart for God: choose your fast and what you fast for. Each day kept counts in your report.',
 			'fasts.moreSubtitle' => 'Full or partial fast, counted each day',
@@ -7187,8 +7220,6 @@ extension on TranslationsEn {
 			'fasts.kindTexts.full' => 'Day and night, 24 hours a day, from now.',
 			'fasts.kindTexts.partial' => 'Each day until the time you choose, then you break the fast.',
 			'fasts.length' => 'Length',
-			_ => null,
-		} ?? switch (path) {
 			'fasts.days' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} day', other: '${n} days', ), 
 			'fasts.endEachDay' => 'End of the fast each day',
 			'fasts.topics' => 'I fast for',

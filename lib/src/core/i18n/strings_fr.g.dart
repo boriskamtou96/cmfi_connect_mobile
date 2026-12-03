@@ -7830,6 +7830,7 @@ class Translations$bible$v2$fr {
 	late final Translations$bible$v2$editor$fr editor = Translations$bible$v2$editor$fr.internal(_root);
 	late final Translations$bible$v2$compareSheet$fr compareSheet = Translations$bible$v2$compareSheet$fr.internal(_root);
 	late final Translations$bible$v2$tags$fr tags = Translations$bible$v2$tags$fr.internal(_root);
+	late final Translations$bible$v2$aroundPage$fr aroundPage = Translations$bible$v2$aroundPage$fr.internal(_root);
 }
 
 // Path: seekFirst.shield
@@ -9146,6 +9147,45 @@ class Translations$bible$v2$tags$fr {
 
 	/// fr: 'Texte indisponible sans connexion'
 	String get offline => 'Texte indisponible sans connexion';
+}
+
+// Path: bible.v2.aroundPage
+class Translations$bible$v2$aroundPage$fr {
+	Translations$bible$v2$aroundPage$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Autour de {passage}'
+	String title({required Object passage}) => 'Autour de ${passage}';
+
+	/// fr: 'Lire le chapitre entier'
+	String get readWhole => 'Lire le chapitre entier';
+
+	/// fr: 'Dans d’autres versions'
+	String get versions => 'Dans d’autres versions';
+
+	/// fr: 'Écrire ce que ce verset te dit…'
+	String get noteHintVerse => 'Écrire ce que ce verset te dit…';
+
+	/// fr: 'Écrire ce que ce passage te dit…'
+	String get noteHintPassage => 'Écrire ce que ce passage te dit…';
+
+	/// fr: 'Mes étiquettes'
+	String get tags => 'Mes étiquettes';
+
+	/// fr: '(one) {Voir {n} référence} (other) {Voir les {n} références}'
+	String seeAll({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: 'Voir ${n} référence',
+		other: 'Voir les ${n} références',
+	);
+
+	/// fr: 'Réviser'
+	String get review => 'Réviser';
+
+	/// fr: 'Apprendre par cœur'
+	String get learn => 'Apprendre par cœur';
 }
 
 // Path: journey.steps.firstReport
@@ -11588,6 +11628,15 @@ extension on Translations {
 			'bible.v2.tags.mergeText' => ({required Object name}) => '« ${name} » existe déjà. Les versets des deux étiquettes seront réunis.',
 			'bible.v2.tags.merge' => 'Réunir',
 			'bible.v2.tags.offline' => 'Texte indisponible sans connexion',
+			'bible.v2.aroundPage.title' => ({required Object passage}) => 'Autour de ${passage}',
+			'bible.v2.aroundPage.readWhole' => 'Lire le chapitre entier',
+			'bible.v2.aroundPage.versions' => 'Dans d’autres versions',
+			'bible.v2.aroundPage.noteHintVerse' => 'Écrire ce que ce verset te dit…',
+			'bible.v2.aroundPage.noteHintPassage' => 'Écrire ce que ce passage te dit…',
+			'bible.v2.aroundPage.tags' => 'Mes étiquettes',
+			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Voir ${n} référence', other: 'Voir les ${n} références', ), 
+			'bible.v2.aroundPage.review' => 'Réviser',
+			'bible.v2.aroundPage.learn' => 'Apprendre par cœur',
 			'profilePhoto.title' => 'Photo de profil',
 			'profilePhoto.add' => 'Ajouter une photo de profil',
 			'profilePhoto.change' => 'Changer la photo de profil',
@@ -12056,6 +12105,8 @@ extension on Translations {
 			'souls.prayerTitle' => 'Prie pour une âme',
 			'souls.prayerBody' => 'Prends un moment pour prier pour la personne du jour.',
 			'souls.prayerChannel' => 'Prière pour les âmes',
+			_ => null,
+		} ?? switch (path) {
 			'fasts.title' => 'Mes jeûnes',
 			'fasts.intro' => 'Mets-toi à part pour Dieu : choisis ton jeûne et ce pour quoi tu jeûnes. Chaque jour tenu compte dans ton compte rendu.',
 			'fasts.moreSubtitle' => 'Jeûne complet ou partiel, compté chaque jour',
@@ -12065,8 +12116,6 @@ extension on Translations {
 			'fasts.kindTexts.full' => 'Jour et nuit, 24 heures par jour, à partir de maintenant.',
 			'fasts.kindTexts.partial' => 'Chaque jour jusqu\'à l\'heure choisie, puis tu romps le jeûne.',
 			'fasts.length' => 'Durée',
-			_ => null,
-		} ?? switch (path) {
 			'fasts.days' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} jour', other: '${n} jours', ), 
 			'fasts.endEachDay' => 'Fin du jeûne chaque jour',
 			'fasts.topics' => 'Je jeûne pour',

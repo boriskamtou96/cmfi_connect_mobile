@@ -1936,6 +1936,19 @@
         "mergeText": "“{name}”已存在。两个标签的经文将合并。",
         "merge": "合并",
         "offline": "离线时无法显示经文"
+      },
+      "aroundPage": {
+        "title": "围绕 {passage}",
+        "readWhole": "阅读整章",
+        "versions": "其他译本",
+        "noteHintVerse": "写下这节经文对你说的话……",
+        "noteHintPassage": "写下这段经文对你说的话……",
+        "tags": "我的标签",
+        "seeAll(plural, param=n)": {
+          "other": "查看全部 {n} 处串珠经文"
+        },
+        "review": "复习",
+        "learn": "背下来"
       }
     }
   },

@@ -57,7 +57,10 @@ Color jesusColor(ReaderPalette palette) => palette.brightness == Brightness.dark
 /// verse); none by default. [tintSelection] (the new reader): the verses
 /// selected are tinted and ruled instead of underlined; [onTapOutside]: a
 /// tap that hits no verse nor button; [bottomSpace]: the room under the
-/// chapter (for what covers the bottom of the screen).
+/// chapter (for what covers the bottom of the screen). [around] (« Autour
+/// du verset »): the verses outside that passage fade then fold away, the
+/// headings too, and [aroundChild] unfolds under it, the passage scrolled to
+/// the top; null, the chapter as always.
 class ChapterView extends HookConsumerWidget {
   const ChapterView({
     required this.version,
@@ -77,6 +80,8 @@ class ChapterView extends HookConsumerWidget {
     this.tintSelection = false,
     this.onTapOutside,
     this.bottomSpace = 150,
+    this.around,
+    this.aroundChild,
     super.key,
   });
 
@@ -103,6 +108,8 @@ class ChapterView extends HookConsumerWidget {
   final bool tintSelection;
   final VoidCallback? onTapOutside;
   final double bottomSpace;
+  final ({int first, int last})? around;
+  final Widget? aroundChild;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -124,6 +131,48 @@ class ChapterView extends HookConsumerWidget {
         );
     final before = shown.value?.chapter == chapter ? shown.value : null;
     shown.value = (chapter: chapter, noted: noted, tagged: tagged);
+    // the page around the passage, kept while it fades out
+    final page = useRef<({({int first, int last}) range, Widget child})?>(null);
+    if ((around, aroundChild) case (final range?, final child?)) {
+      page.value = (range: range, child: child);
+    }
+    final folded = around != null;
+    bool kept(int verse) =>
+        !folded || (verse >= around!.first && verse <= around!.last);
+
+    // in: the passage goes to the top; out: it stays in view
+    useEffect(() {
+      final range = around ?? page.value?.range;
+      if (range == null) {
+        return null;
+      }
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final anchor = keys[range.first]?.currentContext;
+        if (!context.mounted || anchor == null || !anchor.mounted) {
+          return;
+        }
+        final position = Scrollable.maybeOf(anchor)?.position;
+        final target = anchor.findRenderObject();
+        if (position == null || target == null) {
+          return;
+        }
+        if (around == null) {
+          // this chapter's scroll only: not the pages around it
+          unawaited(position.ensureVisible(target, alignment: 0.2));
+        } else if (AppMotion.reduced(context)) {
+          position.jumpTo(0);
+        } else {
+          unawaited(
+            position.animateTo(
+              0,
+              duration: AppMotion.medium + AppMotion.slow,
+              curve: AppMotion.emphasized,
+            ),
+          );
+        }
+      });
+      return null;
+    }, [around]);
 
     // the verse asked for: brought into view, then lit a moment
     useEffect(() {
@@ -163,126 +212,259 @@ class ChapterView extends HookConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(
-                        bookName.toUpperCase(),
-                        style: TextStyle(
-                          fontFamily: AppTheme.fontFamily,
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 1.4,
-                          color: palette.muted,
-                        ),
-                      ),
-                      Semantics(
-                        header: true,
-                        label: '$bookName ${chapter.number}',
-                        excludeSemantics: true,
-                        child: Text(
-                          '${chapter.number}',
+              _Fold(
+                key: const ValueKey('header'),
+                shown: !folded,
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          bookName.toUpperCase(),
                           style: TextStyle(
-                            fontFamily: 'Lora',
-                            fontSize: (size * 2.6).clamp(40, 72),
-                            fontWeight: FontWeight.w600,
-                            height: 1.15,
-                            color: palette.accent,
+                            fontFamily: AppTheme.fontFamily,
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 1.4,
+                            color: palette.muted,
+                          ),
+                        ),
+                        Semantics(
+                          header: true,
+                          label: '$bookName ${chapter.number}',
+                          excludeSemantics: true,
+                          child: Text(
+                            '${chapter.number}',
+                            style: TextStyle(
+                              fontFamily: 'Lora',
+                              fontSize: (size * 2.6).clamp(40, 72),
+                              fontWeight: FontWeight.w600,
+                              height: 1.15,
+                              color: palette.accent,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    if (bookmarked)
+                      PositionedDirectional(
+                        top: -10,
+                        end: -6,
+                        child: Semantics(
+                          label: context.t.bible.bookmark,
+                          child: const Icon(
+                            AppIcons.readingMarkFilled,
+                            color: AppColors.gold,
+                            size: 36,
                           ),
                         ),
                       ),
-                    ],
-                  ),
-                  if (bookmarked)
-                    PositionedDirectional(
-                      top: -10,
-                      end: -6,
-                      child: Semantics(
-                        label: context.t.bible.bookmark,
-                        child: const Icon(
-                          AppIcons.readingMarkFilled,
-                          color: AppColors.gold,
-                          size: 36,
-                        ),
-                      ),
-                    ),
-                ],
+                  ],
+                ),
               ),
-              SizedBox(height: size * 0.4),
-              for (final item in chapter.items)
-                switch (item) {
-                  BibleHeading(:final text) => Padding(
-                    padding: EdgeInsets.only(
-                      top: size * 0.8,
-                      bottom: size * 0.3,
-                    ),
-                    child: Semantics(
-                      header: true,
-                      child: Text(
-                        text,
-                        style: TextStyle(
-                          fontFamily: AppTheme.fontFamily,
-                          fontSize: size * 0.86,
-                          fontWeight: FontWeight.w800,
-                          height: 1.3,
-                          color: palette.text,
+              _Fold(
+                key: const ValueKey('header-space'),
+                shown: !folded,
+                child: SizedBox(height: size * 0.4),
+              ),
+              for (final (index, item) in chapter.items.indexed) ...[
+                _Fold(
+                  key: ValueKey(index),
+                  shown: item is BibleVerse ? kept(item.number) : !folded,
+                  child: switch (item) {
+                    BibleHeading(:final text) => Padding(
+                      padding: EdgeInsets.only(
+                        top: size * 0.8,
+                        bottom: size * 0.3,
+                      ),
+                      child: Semantics(
+                        header: true,
+                        child: Text(
+                          text,
+                          style: TextStyle(
+                            fontFamily: AppTheme.fontFamily,
+                            fontSize: size * 0.86,
+                            fontWeight: FontWeight.w800,
+                            height: 1.3,
+                            color: palette.text,
+                          ),
                         ),
                       ),
                     ),
+                    BibleBreak() => SizedBox(height: size * 0.6),
+                    final BibleVerse verse => _VerseLine(
+                      key: keys[verse.number],
+                      verse: verse,
+                      size: size,
+                      family: family,
+                      palette: palette,
+                      highlight: switch (marks[BibleRef(
+                            chapter.bookId,
+                            chapter.number,
+                            verse.number,
+                          ).key]
+                          ?.color) {
+                        final index? when index >= 0 && index < colors.length =>
+                          colors[index],
+                        _ => null,
+                      },
+                      bookmarked:
+                          marks[BibleRef(
+                                chapter.bookId,
+                                chapter.number,
+                                verse.number,
+                              ).key]
+                              ?.bookmarked ??
+                          false,
+                      selected: selected.contains(verse.number),
+                      lit: lit.value?.verse == verse.number
+                          ? lit.value?.times
+                          : null,
+                      jesus: settings.jesusInRed ? jesusColor(palette) : null,
+                      onTap: () => onTapVerse(verse),
+                      noted: noted.contains(verse.number),
+                      tagged: tagged.contains(verse.number),
+                      notedNow:
+                          before != null &&
+                          !before.noted.contains(verse.number),
+                      taggedNow:
+                          before != null &&
+                          !before.tagged.contains(verse.number),
+                      tint: tintSelection,
+                      onTapSign: switch (onTapSign) {
+                        final open? => (sign) => open(verse, sign),
+                        null => null,
+                      },
+                    ),
+                  },
+                ),
+                if (page.value case final page?
+                    when item is BibleVerse && item.number == page.range.last)
+                  _Fold(
+                    key: const ValueKey('around'),
+                    shown: folded,
+                    page: true,
+                    child: Padding(
+                      padding: EdgeInsets.only(top: size * 0.8),
+                      child: page.child,
+                    ),
                   ),
-                  BibleBreak() => SizedBox(height: size * 0.6),
-                  final BibleVerse verse => _VerseLine(
-                    key: keys[verse.number],
-                    verse: verse,
-                    size: size,
-                    family: family,
-                    palette: palette,
-                    highlight: switch (marks[BibleRef(
-                          chapter.bookId,
-                          chapter.number,
-                          verse.number,
-                        ).key]
-                        ?.color) {
-                      final index? when index >= 0 && index < colors.length =>
-                        colors[index],
-                      _ => null,
-                    },
-                    bookmarked:
-                        marks[BibleRef(
-                              chapter.bookId,
-                              chapter.number,
-                              verse.number,
-                            ).key]
-                            ?.bookmarked ??
-                        false,
-                    selected: selected.contains(verse.number),
-                    lit: lit.value?.verse == verse.number
-                        ? lit.value?.times
-                        : null,
-                    jesus: settings.jesusInRed ? jesusColor(palette) : null,
-                    onTap: () => onTapVerse(verse),
-                    noted: noted.contains(verse.number),
-                    tagged: tagged.contains(verse.number),
-                    notedNow:
-                        before != null && !before.noted.contains(verse.number),
-                    taggedNow:
-                        before != null && !before.tagged.contains(verse.number),
-                    tint: tintSelection,
-                    onTapSign: switch (onTapSign) {
-                      final open? => (sign) => open(verse, sign),
-                      null => null,
-                    },
-                  ),
-                },
-              ?footer,
+              ],
+              if (footer case final footer?)
+                _Fold(
+                  key: const ValueKey('footer'),
+                  shown: !folded,
+                  child: footer,
+                ),
             ],
           ),
         ),
       ),
     );
+  }
+}
+
+/// An item of the chapter while « Autour du verset » opens or closes:
+/// [shown] or not. A verse that goes fades (medium, standard), then folds
+/// (slow, emphasized); it comes back at its place, fading in (medium). The
+/// [page] unfolds after the verses faded (slow, emphasized) and fades out.
+/// At rest: [child] as is, or nothing; at once when motion is reduced.
+class _Fold extends HookWidget {
+  const _Fold({
+    required this.shown,
+    required this.child,
+    this.page = false,
+    super.key,
+  });
+
+  final bool shown;
+  final bool page;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final reduced = AppMotion.reduced(context);
+    final start = !page && shown ? 1.0 : 0.0;
+    final fade = useAnimationController(initialValue: start);
+    final size = useAnimationController(initialValue: start);
+    useEffect(() {
+      final target = shown ? 1.0 : 0.0;
+      if (reduced) {
+        fade.value = target;
+        size.value = target;
+      } else if (page && shown) {
+        final total = AppMotion.medium + AppMotion.slow;
+        final curve = Interval(
+          AppMotion.medium.inMilliseconds / total.inMilliseconds,
+          1,
+          curve: AppMotion.emphasized,
+        );
+        unawaited(fade.animateTo(1, duration: total, curve: curve));
+        unawaited(size.animateTo(1, duration: total, curve: curve));
+      } else if (shown) {
+        size.value = 1;
+        unawaited(
+          fade.animateTo(
+            1,
+            duration: AppMotion.medium,
+            curve: AppMotion.standard,
+          ),
+        );
+      } else {
+        unawaited(
+          fade
+              .animateTo(
+                0,
+                duration: AppMotion.medium,
+                curve: AppMotion.standard,
+              )
+              .then((_) {
+                if (page) {
+                  size.value = 0;
+                } else {
+                  unawaited(
+                    size.animateTo(
+                      0,
+                      duration: AppMotion.slow,
+                      curve: AppMotion.emphasized,
+                    ),
+                  );
+                }
+              }),
+        );
+      }
+      return null;
+    }, [shown, reduced]);
+    // 1: at rest, shown; 0: at rest, gone; else on the way
+    final rest = useListenableSelector(
+      Listenable.merge([fade, size]),
+      () => fade.value == 1 && size.value == 1
+          ? 1
+          : fade.value == 0 && size.value == 0
+          ? 0
+          : null,
+    );
+
+    if (reduced) {
+      return shown ? child : const SizedBox.shrink();
+    }
+    return switch (rest) {
+      1 => child,
+      0 => const SizedBox.shrink(),
+      _ => IgnorePointer(
+        ignoring: !shown,
+        child: ExcludeSemantics(
+          excluding: !shown,
+          child: SizeTransition(
+            sizeFactor: size,
+            axisAlignment: -1,
+            child: FadeTransition(opacity: fade, child: child),
+          ),
+        ),
+      ),
+    };
   }
 }
 

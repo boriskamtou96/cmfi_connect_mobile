@@ -3619,6 +3619,7 @@ class _Translations$bible$v2$zh extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$editor$zh editor = _Translations$bible$v2$editor$zh._(_root);
 	@override late final _Translations$bible$v2$compareSheet$zh compareSheet = _Translations$bible$v2$compareSheet$zh._(_root);
 	@override late final _Translations$bible$v2$tags$zh tags = _Translations$bible$v2$tags$zh._(_root);
+	@override late final _Translations$bible$v2$aroundPage$zh aroundPage = _Translations$bible$v2$aroundPage$zh._(_root);
 }
 
 // Path: seekFirst.shield
@@ -4367,6 +4368,26 @@ class _Translations$bible$v2$tags$zh extends Translations$bible$v2$tags$fr {
 	@override String mergeText({required Object name}) => '“${name}”已存在。两个标签的经文将合并。';
 	@override String get merge => '合并';
 	@override String get offline => '离线时无法显示经文';
+}
+
+// Path: bible.v2.aroundPage
+class _Translations$bible$v2$aroundPage$zh extends Translations$bible$v2$aroundPage$fr {
+	_Translations$bible$v2$aroundPage$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object passage}) => '围绕 ${passage}';
+	@override String get readWhole => '阅读整章';
+	@override String get versions => '其他译本';
+	@override String get noteHintVerse => '写下这节经文对你说的话……';
+	@override String get noteHintPassage => '写下这段经文对你说的话……';
+	@override String get tags => '我的标签';
+	@override String seeAll({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '查看全部 ${n} 处串珠经文',
+	);
+	@override String get review => '复习';
+	@override String get learn => '背下来';
 }
 
 // Path: journey.steps.firstReport
@@ -6581,6 +6602,15 @@ extension on TranslationsZh {
 			'bible.v2.tags.mergeText' => ({required Object name}) => '“${name}”已存在。两个标签的经文将合并。',
 			'bible.v2.tags.merge' => '合并',
 			'bible.v2.tags.offline' => '离线时无法显示经文',
+			'bible.v2.aroundPage.title' => ({required Object passage}) => '围绕 ${passage}',
+			'bible.v2.aroundPage.readWhole' => '阅读整章',
+			'bible.v2.aroundPage.versions' => '其他译本',
+			'bible.v2.aroundPage.noteHintVerse' => '写下这节经文对你说的话……',
+			'bible.v2.aroundPage.noteHintPassage' => '写下这段经文对你说的话……',
+			'bible.v2.aroundPage.tags' => '我的标签',
+			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '查看全部 ${n} 处串珠经文', ), 
+			'bible.v2.aroundPage.review' => '复习',
+			'bible.v2.aroundPage.learn' => '背下来',
 			'profilePhoto.title' => '头像',
 			'profilePhoto.add' => '添加头像',
 			'profilePhoto.change' => '更换头像',
@@ -7049,6 +7079,8 @@ extension on TranslationsZh {
 			'souls.prayerTitle' => '为一个灵魂代祷',
 			'souls.prayerBody' => '花点时间为今天的这个人祷告。',
 			'souls.prayerChannel' => '为灵魂代祷',
+			_ => null,
+		} ?? switch (path) {
 			'fasts.title' => '我的禁食',
 			'fasts.intro' => '为神分别出来：选择你的禁食和代祷事项。每坚持一天都会计入你的报告。',
 			'fasts.moreSubtitle' => '完全或部分禁食，每天计入',
@@ -7058,8 +7090,6 @@ extension on TranslationsZh {
 			'fasts.kindTexts.full' => '昼夜不食，每天 24 小时，从现在开始。',
 			'fasts.kindTexts.partial' => '每天禁食到所选时间，然后开斋。',
 			'fasts.length' => '时长',
-			_ => null,
-		} ?? switch (path) {
 			'fasts.days' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '${n} 天', other: '${n} 天', ), 
 			'fasts.endEachDay' => '每天结束禁食的时间',
 			'fasts.topics' => '我为此禁食',

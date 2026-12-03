@@ -82,7 +82,10 @@ class _CrossReferences extends ConsumerWidget {
               itemCount: list.length,
               separatorBuilder: (_, _) =>
                   Divider(height: 1, color: scheme.outlineVariant),
-              itemBuilder: (_, index) => _Row(reference: list[index]),
+              itemBuilder: (_, index) => CrossReferenceRow(
+                reference: list[index],
+                onOpened: () => Navigator.of(context).pop(),
+              ),
             ),
           },
         ),
@@ -103,10 +106,13 @@ class _CrossReferences extends ConsumerWidget {
   }
 }
 
-class _Row extends ConsumerWidget {
-  const _Row({required this.reference});
+/// A passage linked to a verse: its reference and its words in the Bible
+/// read; a tap opens it in the reader ([onOpened] first).
+class CrossReferenceRow extends ConsumerWidget {
+  const CrossReferenceRow({required this.reference, this.onOpened, super.key});
 
   final CrossReference reference;
+  final VoidCallback? onOpened;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -127,7 +133,7 @@ class _Row extends ConsumerWidget {
 
     return InkWell(
       onTap: () async {
-        Navigator.of(context).pop();
+        onOpened?.call();
         await ref.read(bibleFocusProvider.notifier).show(start);
       },
       child: Padding(

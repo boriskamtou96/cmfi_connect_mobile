@@ -3726,6 +3726,7 @@ class _Translations$bible$v2$de extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$editor$de editor = _Translations$bible$v2$editor$de._(_root);
 	@override late final _Translations$bible$v2$compareSheet$de compareSheet = _Translations$bible$v2$compareSheet$de._(_root);
 	@override late final _Translations$bible$v2$tags$de tags = _Translations$bible$v2$tags$de._(_root);
+	@override late final _Translations$bible$v2$aroundPage$de aroundPage = _Translations$bible$v2$aroundPage$de._(_root);
 }
 
 // Path: seekFirst.shield
@@ -4495,6 +4496,27 @@ class _Translations$bible$v2$tags$de extends Translations$bible$v2$tags$fr {
 	@override String mergeText({required Object name}) => '„${name}“ gibt es schon. Die Verse beider Schlagwörter werden zusammengeführt.';
 	@override String get merge => 'Zusammenführen';
 	@override String get offline => 'Text offline nicht verfügbar';
+}
+
+// Path: bible.v2.aroundPage
+class _Translations$bible$v2$aroundPage$de extends Translations$bible$v2$aroundPage$fr {
+	_Translations$bible$v2$aroundPage$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object passage}) => 'Rund um ${passage}';
+	@override String get readWhole => 'Ganzes Kapitel lesen';
+	@override String get versions => 'In anderen Übersetzungen';
+	@override String get noteHintVerse => 'Schreib auf, was dir dieser Vers sagt …';
+	@override String get noteHintPassage => 'Schreib auf, was dir diese Stelle sagt …';
+	@override String get tags => 'Meine Schlagwörter';
+	@override String seeAll({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
+		one: '${n} Verweis ansehen',
+		other: 'Alle ${n} Verweise ansehen',
+	);
+	@override String get review => 'Wiederholen';
+	@override String get learn => 'Auswendig lernen';
 }
 
 // Path: journey.steps.firstReport
@@ -6709,6 +6731,15 @@ extension on TranslationsDe {
 			'bible.v2.tags.mergeText' => ({required Object name}) => '„${name}“ gibt es schon. Die Verse beider Schlagwörter werden zusammengeführt.',
 			'bible.v2.tags.merge' => 'Zusammenführen',
 			'bible.v2.tags.offline' => 'Text offline nicht verfügbar',
+			'bible.v2.aroundPage.title' => ({required Object passage}) => 'Rund um ${passage}',
+			'bible.v2.aroundPage.readWhole' => 'Ganzes Kapitel lesen',
+			'bible.v2.aroundPage.versions' => 'In anderen Übersetzungen',
+			'bible.v2.aroundPage.noteHintVerse' => 'Schreib auf, was dir dieser Vers sagt …',
+			'bible.v2.aroundPage.noteHintPassage' => 'Schreib auf, was dir diese Stelle sagt …',
+			'bible.v2.aroundPage.tags' => 'Meine Schlagwörter',
+			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Verweis ansehen', other: 'Alle ${n} Verweise ansehen', ), 
+			'bible.v2.aroundPage.review' => 'Wiederholen',
+			'bible.v2.aroundPage.learn' => 'Auswendig lernen',
 			'profilePhoto.title' => 'Profilbild',
 			'profilePhoto.add' => 'Profilbild hinzufügen',
 			'profilePhoto.change' => 'Profilbild ändern',
@@ -7177,6 +7208,8 @@ extension on TranslationsDe {
 			'souls.prayerTitle' => 'Bete für eine Seele',
 			'souls.prayerBody' => 'Nimm dir einen Moment, um für die Person des Tages zu beten.',
 			'souls.prayerChannel' => 'Gebet für Seelen',
+			_ => null,
+		} ?? switch (path) {
 			'fasts.title' => 'Mein Fasten',
 			'fasts.intro' => 'Sondere dich für Gott ab: Wähle dein Fasten und wofür du fastest. Jeder durchgehaltene Tag zählt in deinem Bericht.',
 			'fasts.moreSubtitle' => 'Volles oder teilweises Fasten, täglich gezählt',
@@ -7186,8 +7219,6 @@ extension on TranslationsDe {
 			'fasts.kindTexts.full' => 'Tag und Nacht, 24 Stunden am Tag, ab jetzt.',
 			'fasts.kindTexts.partial' => 'Jeden Tag bis zur gewählten Uhrzeit, dann brichst du das Fasten.',
 			'fasts.length' => 'Dauer',
-			_ => null,
-		} ?? switch (path) {
 			'fasts.days' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Tag', other: '${n} Tage', ), 
 			'fasts.endEachDay' => 'Ende des Fastens jeden Tag',
 			'fasts.topics' => 'Ich faste für',

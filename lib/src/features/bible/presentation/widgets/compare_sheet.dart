@@ -79,13 +79,7 @@ class _CompareSheet extends StatelessWidget {
             alignment: AlignmentDirectional.centerStart,
             child: TextButton(
               style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
-              onPressed: () => showModalBottomSheet<void>(
-                context: context,
-                isScrollControlled: true,
-                useSafeArea: true,
-                showDragHandle: true,
-                builder: (_) => const _VersionPicker(),
-              ),
+              onPressed: () => showCompareVersionsPicker(context),
               child: Text(t.choose),
             ),
           ),
@@ -95,6 +89,17 @@ class _CompareSheet extends StatelessWidget {
     );
   }
 }
+
+/// « Choisir les versions »: the checklist of the versions to compare, the
+/// choice kept on the phone.
+Future<void> showCompareVersionsPicker(BuildContext context) =>
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (_) => const _VersionPicker(),
+    );
 
 /// The versions that can be compared with the one read: every Bible of the
 /// app but the one read, and never La Bible du Semeur.

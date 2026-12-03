@@ -48,6 +48,7 @@ import '../application/reader_v2.dart';
 import '../domain/bible.dart';
 import '../domain/bible_version.dart';
 import 'concordance_screen.dart';
+import 'widgets/around_verse.dart';
 import 'widgets/bible_books_sheet.dart';
 import 'widgets/bible_settings_sheet.dart';
 import 'widgets/bible_versions_sheet.dart';
@@ -145,12 +146,16 @@ class _Reader extends HookConsumerWidget {
     final panelTab = useState(0);
     // the height of the panel, for the room under the chapter while it's open
     final panelHeight = useState(0.0);
+    // « Autour du verset »: the passage the chapter folds around
+    final around = useState<AroundPassage?>(null);
 
     // the switch flipped: the verses chosen with the other reader let go
+    // (and « Autour du verset » closes)
     useEffect(() {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (context.mounted) {
           selected.value = {};
+          around.value = null;
         }
       });
       return null;
@@ -167,10 +172,23 @@ class _Reader extends HookConsumerWidget {
         }
         if (context.mounted) {
           selected.value = {};
+          around.value = null;
         }
       });
       return null;
     }, [index]);
+
+    // a verse opened from elsewhere: the whole chapter to show it in
+    useEffect(() {
+      if (focus != null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (context.mounted) {
+            around.value = null;
+          }
+        });
+      }
+      return null;
+    }, [focus]);
 
     // the screen stays on while reading, the Bible tab in view
     final tabs = AutoTabsRouter.of(context, watch: true);
@@ -397,24 +415,13 @@ class _Reader extends HookConsumerWidget {
         case NoteVerses():
           final numbers = [for (final verse in verses) verse.number];
           // a verse inside a noted passage opens that note
-          final kept = ref
-              .read(bibleNotesProvider.notifier)
-              .covering(BibleRef(current.book, current.chapter, numbers.first));
-          await context.router.push(
-            NoteEditorRoute(
-              book: current.book,
-              chapter: current.chapter,
-              first: kept?.first ?? numbers.reduce(min),
-              last: kept?.last ?? numbers.reduce(max),
-              version: kept?.version ?? version.abbreviation,
-              quote:
-                  kept?.quote ??
-                  (verses.length == 1
-                      ? verses.single.text
-                      : verses
-                            .map((verse) => '${verse.number} ${verse.text}')
-                            .join(' ')),
-            ),
+          await openPassageNote(
+            context,
+            ref,
+            first: BibleRef(current.book, current.chapter, numbers.reduce(min)),
+            last: numbers.reduce(max),
+            version: version.abbreviation,
+            quote: passageQuote(verses),
           );
         case TagVerses():
           await showTagSheet(
@@ -434,8 +441,11 @@ class _Reader extends HookConsumerWidget {
             label: label(verses),
           );
         case AroundVerses():
-          // Task 9: the verses with the chapter around them
-          return;
+          final numbers = [for (final verse in verses) verse.number];
+          around.value = (
+            first: BibleRef(current.book, current.chapter, numbers.reduce(min)),
+            last: numbers.reduce(max),
+          );
       }
     }
 
@@ -450,6 +460,18 @@ class _Reader extends HookConsumerWidget {
     };
     bool bookmarkedAll(List<BibleVerse> verses) =>
         verses.every((verse) => markOf(verse)?.bookmarked ?? false);
+    final passage = around.value;
+    final aroundLabel = passage == null
+        ? null
+        : bibleLabel(current, books, [
+            for (
+              var verse = passage.first.verse!;
+              verse <= passage.last;
+              verse++
+            )
+              verse,
+          ]);
+    void leaveAround() => around.value = null;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: palette.brightness == Brightness.dark
@@ -471,7 +493,7 @@ class _Reader extends HookConsumerWidget {
                   // the new reader: the title follows the verses chosen
                   title: v2 && selectedNow.isNotEmpty
                       ? label(selectedNow)
-                      : null,
+                      : aroundLabel,
                   sliding: v2,
                   palette: palette,
                   downloaded: download?.downloaded ?? false,
@@ -488,6 +510,45 @@ class _Reader extends HookConsumerWidget {
                     }
                   },
                 ),
+                // « Lire le chapitre entier ✕ » slides down under the bar
+                // the system back closes it too
+                if (v2)
+                  PopScope(
+                    canPop: passage == null || !inView,
+                    onPopInvokedWithResult: (didPop, _) {
+                      if (!didPop) {
+                        leaveAround();
+                      }
+                    },
+                    child: AnimatedSwitcher(
+                      duration: AppMotion.of(context, AppMotion.medium),
+                      switchInCurve: AppMotion.emphasized,
+                      switchOutCurve: AppMotion.standard,
+                      transitionBuilder: (child, animation) => SizeTransition(
+                        sizeFactor: animation,
+                        axisAlignment: -1,
+                        child: SlideTransition(
+                          position: animation.drive(
+                            Tween(
+                              begin: const Offset(0, -0.5),
+                              end: Offset.zero,
+                            ),
+                          ),
+                          child: FadeTransition(
+                            opacity: animation,
+                            child: child,
+                          ),
+                        ),
+                      ),
+                      child: passage == null
+                          ? const SizedBox(width: double.infinity)
+                          : AroundPill(
+                              key: const ValueKey('around'),
+                              palette: palette,
+                              onTap: leaveAround,
+                            ),
+                    ),
+                  ),
                 if (download?.progress case final progress?)
                   LinearProgressIndicator(
                     value: progress,
@@ -547,6 +608,20 @@ class _Reader extends HookConsumerWidget {
                             bottomSpace: v2 && selected.value.isNotEmpty
                                 ? max(150, panelHeight.value + AppSpacing.xl)
                                 : 150,
+                            around: page == index && passage != null
+                                ? (
+                                    first: passage.first.verse!,
+                                    last: passage.last,
+                                  )
+                                : null,
+                            aroundChild: page == index && passage != null
+                                ? AroundVerse(
+                                    first: passage.first,
+                                    last: passage.last,
+                                    label: aroundLabel!,
+                                    palette: palette,
+                                  )
+                                : null,
                             onPrevious: page == 0 ? null : () => goTo(page - 1),
                             onNext: page == pages.length - 1
                                 ? null
@@ -1078,6 +1153,8 @@ class _ChapterPage extends ConsumerWidget {
     this.onTapSign,
     this.onTapOutside,
     this.bottomSpace = 150,
+    this.around,
+    this.aroundChild,
     super.key,
   });
 
@@ -1098,6 +1175,10 @@ class _ChapterPage extends ConsumerWidget {
   final void Function(BibleVerse verse, VerseSign sign)? onTapSign;
   final VoidCallback? onTapOutside;
   final double bottomSpace;
+
+  /// « Autour du verset »: the passage, and the page under it.
+  final ({int first, int last})? around;
+  final Widget? aroundChild;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -1142,6 +1223,8 @@ class _ChapterPage extends ConsumerWidget {
         tintSelection: v2,
         onTapOutside: onTapOutside,
         bottomSpace: bottomSpace,
+        around: around,
+        aroundChild: aroundChild,
         footer: _ChapterFooter(
           version: version,
           copyright: chapter.copyright,

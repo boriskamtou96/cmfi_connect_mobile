@@ -1989,6 +1989,20 @@
         "mergeText": "„{name}“ gibt es schon. Die Verse beider Schlagwörter werden zusammengeführt.",
         "merge": "Zusammenführen",
         "offline": "Text offline nicht verfügbar"
+      },
+      "aroundPage": {
+        "title": "Rund um {passage}",
+        "readWhole": "Ganzes Kapitel lesen",
+        "versions": "In anderen Übersetzungen",
+        "noteHintVerse": "Schreib auf, was dir dieser Vers sagt …",
+        "noteHintPassage": "Schreib auf, was dir diese Stelle sagt …",
+        "tags": "Meine Schlagwörter",
+        "seeAll(plural, param=n)": {
+          "one": "{n} Verweis ansehen",
+          "other": "Alle {n} Verweise ansehen"
+        },
+        "review": "Wiederholen",
+        "learn": "Auswendig lernen"
       }
     }
   },

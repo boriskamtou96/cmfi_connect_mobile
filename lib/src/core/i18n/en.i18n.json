@@ -1990,6 +1990,20 @@
         "mergeText": "\"{name}\" already exists. The verses of both tags will be merged.",
         "merge": "Merge",
         "offline": "Text unavailable offline"
+      },
+      "aroundPage": {
+        "title": "Around {passage}",
+        "readWhole": "Read the whole chapter",
+        "versions": "In other versions",
+        "noteHintVerse": "Write what this verse says to you…",
+        "noteHintPassage": "Write what this passage says to you…",
+        "tags": "My tags",
+        "seeAll(plural, param=n)": {
+          "one": "See {n} reference",
+          "other": "See all {n} references"
+        },
+        "review": "Review",
+        "learn": "Learn by heart"
       }
     }
   },

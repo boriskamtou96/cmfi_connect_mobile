@@ -4124,6 +4124,7 @@ class _Translations$bible$v2$ar extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$editor$ar editor = _Translations$bible$v2$editor$ar._(_root);
 	@override late final _Translations$bible$v2$compareSheet$ar compareSheet = _Translations$bible$v2$compareSheet$ar._(_root);
 	@override late final _Translations$bible$v2$tags$ar tags = _Translations$bible$v2$tags$ar._(_root);
+	@override late final _Translations$bible$v2$aroundPage$ar aroundPage = _Translations$bible$v2$aroundPage$ar._(_root);
 }
 
 // Path: seekFirst.shield
@@ -4976,6 +4977,27 @@ class _Translations$bible$v2$tags$ar extends Translations$bible$v2$tags$fr {
 	@override String mergeText({required Object name}) => '«${name}» موجود مسبقًا. سيتم دمج آيات الوسمين.';
 	@override String get merge => 'دمج';
 	@override String get offline => 'النص غير متاح دون اتصال';
+}
+
+// Path: bible.v2.aroundPage
+class _Translations$bible$v2$aroundPage$ar extends Translations$bible$v2$aroundPage$fr {
+	_Translations$bible$v2$aroundPage$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object passage}) => 'حول ${passage}';
+	@override String get readWhole => 'اقرأ الأصحاح كاملًا';
+	@override String get versions => 'في ترجمات أخرى';
+	@override String get noteHintVerse => 'اكتب ما تقوله لك هذه الآية…';
+	@override String get noteHintPassage => 'اكتب ما يقوله لك هذا المقطع…';
+	@override String get tags => 'وسومي';
+	@override String seeAll({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		one: 'اعرض الشاهد',
+		other: 'اعرض الشواهد (${n})',
+	);
+	@override String get review => 'راجِع';
+	@override String get learn => 'احفظها عن ظهر قلب';
 }
 
 // Path: journey.steps.firstReport
@@ -7190,6 +7212,15 @@ extension on TranslationsAr {
 			'bible.v2.tags.mergeText' => ({required Object name}) => '«${name}» موجود مسبقًا. سيتم دمج آيات الوسمين.',
 			'bible.v2.tags.merge' => 'دمج',
 			'bible.v2.tags.offline' => 'النص غير متاح دون اتصال',
+			'bible.v2.aroundPage.title' => ({required Object passage}) => 'حول ${passage}',
+			'bible.v2.aroundPage.readWhole' => 'اقرأ الأصحاح كاملًا',
+			'bible.v2.aroundPage.versions' => 'في ترجمات أخرى',
+			'bible.v2.aroundPage.noteHintVerse' => 'اكتب ما تقوله لك هذه الآية…',
+			'bible.v2.aroundPage.noteHintPassage' => 'اكتب ما يقوله لك هذا المقطع…',
+			'bible.v2.aroundPage.tags' => 'وسومي',
+			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'اعرض الشاهد', other: 'اعرض الشواهد (${n})', ), 
+			'bible.v2.aroundPage.review' => 'راجِع',
+			'bible.v2.aroundPage.learn' => 'احفظها عن ظهر قلب',
 			'profilePhoto.title' => 'صورة الملف الشخصي',
 			'profilePhoto.add' => 'إضافة صورة للملف الشخصي',
 			'profilePhoto.change' => 'تغيير صورة الملف الشخصي',
@@ -7658,6 +7689,8 @@ extension on TranslationsAr {
 			'souls.prayerTitle' => 'صلِّ لأجل نفس',
 			'souls.prayerBody' => 'خذ لحظة لتصلي لأجل شخص اليوم.',
 			'souls.prayerChannel' => 'الصلاة لأجل النفوس',
+			_ => null,
+		} ?? switch (path) {
 			'fasts.title' => 'أصوامي',
 			'fasts.intro' => 'تفرّغ لله: اختر صومك ولأجل ماذا تصوم. كل يوم تتمّه يُحتسب في تقريرك.',
 			'fasts.moreSubtitle' => 'صوم كامل أو جزئي، يُحتسب كل يوم',
@@ -7667,8 +7700,6 @@ extension on TranslationsAr {
 			'fasts.kindTexts.full' => 'ليلًا ونهارًا، 24 ساعة في اليوم، بدءًا من الآن.',
 			'fasts.kindTexts.partial' => 'كل يوم حتى الساعة التي تختارها، ثم تفطر.',
 			'fasts.length' => 'المدة',
-			_ => null,
-		} ?? switch (path) {
 			'fasts.days' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'يوم', other: '${n} أيام', ), 
 			'fasts.endEachDay' => 'نهاية الصوم كل يوم',
 			'fasts.topics' => 'أصوم من أجل',

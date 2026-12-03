@@ -3726,6 +3726,7 @@ class _Translations$bible$v2$es extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$editor$es editor = _Translations$bible$v2$editor$es._(_root);
 	@override late final _Translations$bible$v2$compareSheet$es compareSheet = _Translations$bible$v2$compareSheet$es._(_root);
 	@override late final _Translations$bible$v2$tags$es tags = _Translations$bible$v2$tags$es._(_root);
+	@override late final _Translations$bible$v2$aroundPage$es aroundPage = _Translations$bible$v2$aroundPage$es._(_root);
 }
 
 // Path: seekFirst.shield
@@ -4495,6 +4496,27 @@ class _Translations$bible$v2$tags$es extends Translations$bible$v2$tags$fr {
 	@override String mergeText({required Object name}) => '«${name}» ya existe. Los versículos de ambas etiquetas se unirán.';
 	@override String get merge => 'Unir';
 	@override String get offline => 'Texto no disponible sin conexión';
+}
+
+// Path: bible.v2.aroundPage
+class _Translations$bible$v2$aroundPage$es extends Translations$bible$v2$aroundPage$fr {
+	_Translations$bible$v2$aroundPage$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object passage}) => 'En torno a ${passage}';
+	@override String get readWhole => 'Leer el capítulo completo';
+	@override String get versions => 'En otras versiones';
+	@override String get noteHintVerse => 'Escribe lo que este versículo te dice…';
+	@override String get noteHintPassage => 'Escribe lo que este pasaje te dice…';
+	@override String get tags => 'Mis etiquetas';
+	@override String seeAll({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: 'Ver ${n} referencia',
+		other: 'Ver las ${n} referencias',
+	);
+	@override String get review => 'Repasar';
+	@override String get learn => 'Aprender de memoria';
 }
 
 // Path: journey.steps.firstReport
@@ -6709,6 +6731,15 @@ extension on TranslationsEs {
 			'bible.v2.tags.mergeText' => ({required Object name}) => '«${name}» ya existe. Los versículos de ambas etiquetas se unirán.',
 			'bible.v2.tags.merge' => 'Unir',
 			'bible.v2.tags.offline' => 'Texto no disponible sin conexión',
+			'bible.v2.aroundPage.title' => ({required Object passage}) => 'En torno a ${passage}',
+			'bible.v2.aroundPage.readWhole' => 'Leer el capítulo completo',
+			'bible.v2.aroundPage.versions' => 'En otras versiones',
+			'bible.v2.aroundPage.noteHintVerse' => 'Escribe lo que este versículo te dice…',
+			'bible.v2.aroundPage.noteHintPassage' => 'Escribe lo que este pasaje te dice…',
+			'bible.v2.aroundPage.tags' => 'Mis etiquetas',
+			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'Ver ${n} referencia', other: 'Ver las ${n} referencias', ), 
+			'bible.v2.aroundPage.review' => 'Repasar',
+			'bible.v2.aroundPage.learn' => 'Aprender de memoria',
 			'profilePhoto.title' => 'Foto de perfil',
 			'profilePhoto.add' => 'Añadir una foto de perfil',
 			'profilePhoto.change' => 'Cambiar la foto de perfil',
@@ -7177,6 +7208,8 @@ extension on TranslationsEs {
 			'souls.prayerTitle' => 'Ora por un alma',
 			'souls.prayerBody' => 'Tómate un momento para orar por la persona del día.',
 			'souls.prayerChannel' => 'Oración por las almas',
+			_ => null,
+		} ?? switch (path) {
 			'fasts.title' => 'Mis ayunos',
 			'fasts.intro' => 'Apártate para Dios: elige tu ayuno y por qué ayunas. Cada día cumplido cuenta en tu informe.',
 			'fasts.moreSubtitle' => 'Ayuno completo o parcial, contado cada día',
@@ -7186,8 +7219,6 @@ extension on TranslationsEs {
 			'fasts.kindTexts.full' => 'Día y noche, 24 horas al día, desde ahora.',
 			'fasts.kindTexts.partial' => 'Cada día hasta la hora elegida; luego rompes el ayuno.',
 			'fasts.length' => 'Duración',
-			_ => null,
-		} ?? switch (path) {
 			'fasts.days' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} día', other: '${n} días', ), 
 			'fasts.endEachDay' => 'Fin del ayuno cada día',
 			'fasts.topics' => 'Ayuno por',

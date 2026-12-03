@@ -206,6 +206,42 @@ void main() {
     });
   });
 
+  testWidgets('limit caps the rows', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'bible_compare_versions': '["fra_jnd","fra_ost","eng_kjv","BSB"]',
+    });
+    final prefs = await SharedPreferences.getInstance();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          bibleApiProvider.overrideWithValue(FakeBibleApi()),
+          bibleStorageProvider.overrideWithValue(FakeBibleStorage()),
+          bibleVersionProvider.overrideWithValue(bibleVersions.first),
+        ],
+        child: TranslationProvider(
+          child: MaterialApp(
+            theme: AppTheme.light(),
+            home: const Scaffold(
+              body: SingleChildScrollView(
+                child: ComparedVersions(
+                  first: BibleRef('JHN', 3, 16),
+                  last: 16,
+                  limit: 3,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('LSG'), findsOneWidget);
+    expect(find.text('JND'), findsOneWidget);
+    expect(find.text('OST'), findsOneWidget);
+    expect(find.text('KJV'), findsNothing);
+  });
+
   testWidgets('offline, not kept: the download line', (tester) async {
     final handle = tester.ensureSemantics();
     final app = await openBible(tester, offline: true);
@@ -213,6 +249,12 @@ void main() {
 
     expect(find.text('Pas encore sur ton téléphone.'), findsWidgets);
     expect(find.text('Télécharger'), findsWidgets);
+
+    // a failed download says so, and keeps the line
+    await tester.tap(find.byTooltip('Télécharger Darby'));
+    await tester.pumpAndSettle();
+    expect(app.toasts.errors, isNotEmpty);
+    expect(find.byTooltip('Télécharger Darby'), findsOneWidget);
 
     // back online: the first Bible is downloaded and its text shows
     app.bibleApi.offline = false;
@@ -226,9 +268,12 @@ void main() {
 
   testWidgets('a row opens that version on the passage', (tester) async {
     final app = await openBible(tester);
+    final focused = <BibleRef?>[];
+    app.container.listen(bibleFocusProvider, (_, next) => focused.add(next));
     await openCompare(tester);
 
     await tapText(tester, 'Darby');
+    expect(focused, contains(const BibleRef('JHN', 3, 16)));
 
     expect(app.container.read(bibleVersionProvider).id, 'fra_jnd');
     expect(app.container.read(biblePositionProvider), const BibleRef('JHN', 3));

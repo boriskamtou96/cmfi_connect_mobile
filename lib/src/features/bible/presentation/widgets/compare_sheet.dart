@@ -242,10 +242,15 @@ class _CompareRow extends ConsumerWidget {
       final texts = context.t;
       try {
         await ref.read(bibleDownloadProvider(version.id).notifier).download();
-        ref.invalidate(provider);
       } on Object catch (error) {
         toast.error(userMessageFor(error, texts));
+        return;
       }
+      // the sheet closed meanwhile: the download goes on in its notifier
+      if (!context.mounted) {
+        return;
+      }
+      ref.invalidate(provider);
     }
 
     Widget body() => switch (passage) {
@@ -256,6 +261,7 @@ class _CompareRow extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Semantics(
+                    container: true,
                     label: t.textOf(version: version.name),
                     child: Text(
                       text,
@@ -307,15 +313,17 @@ class _CompareRow extends ConsumerWidget {
 
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.lg),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Semantics(
-            button: true,
-            label: t.open(version: version.name),
-            excludeSemantics: true,
-            child: InkWell(
+      child: InkWell(
+        onTap: open,
+        excludeFromSemantics: true,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Semantics(
+              button: true,
+              label: t.open(version: version.name),
               onTap: open,
+              excludeSemantics: true,
               child: ConstrainedBox(
                 constraints: const BoxConstraints(minHeight: 48),
                 child: Wrap(
@@ -341,9 +349,9 @@ class _CompareRow extends ConsumerWidget {
                 ),
               ),
             ),
-          ),
-          body(),
-        ],
+            body(),
+          ],
+        ),
       ),
     );
   }

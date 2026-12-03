@@ -1143,7 +1143,7 @@ class _Translations$bible$hi extends Translations$bible$fr {
 	@override String get removeDownload => 'फ़ोन से हटाएँ';
 	@override String removeDownloadTitle({required Object version}) => '${version} को फ़ोन से हटाएँ?';
 	@override String get removeDownloadText => 'जो अध्याय आप पढ़ चुके हैं, वे बिना नेटवर्क के उपलब्ध रहेंगे।';
-	@override String get offline => 'यह अध्याय अभी आपके फ़ोन पर नहीं है। फिर से ऑनलाइन आएँ, या बिना नेटवर्क के पढ़ने के लिए यह बाइबल डाउनलोड करें।';
+	@override String get offline => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है। फिर से ऑनलाइन आएँ, या बिना नेटवर्क के पढ़ने के लिए यह बाइबल डाउनलोड करें।';
 	@override String get notInVersion => 'यह अंश इस अनुवाद में नहीं है।';
 	@override String get marks => 'मेरे पद';
 	@override String get favorites => 'सहेजे गए';
@@ -4464,9 +4464,9 @@ class _Translations$bible$v2$compareSheet$hi extends Translations$bible$v2$compa
 	@override String textOf({required Object version}) => '${version} का पाठ';
 	@override String get download => 'डाउनलोड करें';
 	@override String downloadTip({required Object version}) => '${version} डाउनलोड करें';
-	@override String get offline => 'अभी आपके फ़ोन पर नहीं है।';
+	@override String get offline => 'अभी तुम्हारे फ़ोन पर नहीं है।';
 	@override String get error => 'यह पाठ लोड नहीं हो सका।';
-	@override String get retry => 'फिर कोशिश करें';
+	@override String get retry => 'फिर कोशिश करो';
 	@override String get none => 'तुलना के लिए संस्करण चुनें।';
 	@override String get empty => 'यह अंश इस संस्करण में नहीं है।';
 	@override String open({required Object version}) => '${version} में पढ़ें';
@@ -6583,7 +6583,7 @@ extension on TranslationsHi {
 			'bible.removeDownload' => 'फ़ोन से हटाएँ',
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version} को फ़ोन से हटाएँ?',
 			'bible.removeDownloadText' => 'जो अध्याय आप पढ़ चुके हैं, वे बिना नेटवर्क के उपलब्ध रहेंगे।',
-			'bible.offline' => 'यह अध्याय अभी आपके फ़ोन पर नहीं है। फिर से ऑनलाइन आएँ, या बिना नेटवर्क के पढ़ने के लिए यह बाइबल डाउनलोड करें।',
+			'bible.offline' => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है। फिर से ऑनलाइन आएँ, या बिना नेटवर्क के पढ़ने के लिए यह बाइबल डाउनलोड करें।',
 			'bible.notInVersion' => 'यह अंश इस अनुवाद में नहीं है।',
 			'bible.marks' => 'मेरे पद',
 			'bible.favorites' => 'सहेजे गए',
@@ -6687,9 +6687,9 @@ extension on TranslationsHi {
 			'bible.v2.compareSheet.textOf' => ({required Object version}) => '${version} का पाठ',
 			'bible.v2.compareSheet.download' => 'डाउनलोड करें',
 			'bible.v2.compareSheet.downloadTip' => ({required Object version}) => '${version} डाउनलोड करें',
-			'bible.v2.compareSheet.offline' => 'अभी आपके फ़ोन पर नहीं है।',
+			'bible.v2.compareSheet.offline' => 'अभी तुम्हारे फ़ोन पर नहीं है।',
 			'bible.v2.compareSheet.error' => 'यह पाठ लोड नहीं हो सका।',
-			'bible.v2.compareSheet.retry' => 'फिर कोशिश करें',
+			'bible.v2.compareSheet.retry' => 'फिर कोशिश करो',
 			'bible.v2.compareSheet.none' => 'तुलना के लिए संस्करण चुनें।',
 			'bible.v2.compareSheet.empty' => 'यह अंश इस संस्करण में नहीं है।',
 			'bible.v2.compareSheet.open' => ({required Object version}) => '${version} में पढ़ें',

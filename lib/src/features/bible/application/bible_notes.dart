@@ -42,6 +42,19 @@ class BibleNotes extends _$BibleNotes {
     return found;
   }
 
+  /// The note of the passage [first] to verse [last]: the one that holds
+  /// [first], else the first one that holds any of its verses.
+  BibleNote? overlapping(BibleRef first, int last) {
+    final start = first.verse ?? 1;
+    for (var verse = start; verse <= last; verse++) {
+      if (covering(BibleRef(first.book, first.chapter, verse))
+          case final note?) {
+        return note;
+      }
+    }
+    return null;
+  }
+
   /// Creates or updates the note on the passage; a blank [text] removes it.
   Future<void> save({
     required String book,

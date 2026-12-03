@@ -3,7 +3,12 @@ import 'dart:ui' show AccessibilityFeatures;
 
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/core/services/remote_flags.dart';
+import 'package:cmfi_connect/src/core/theme/app_tones.dart';
+import 'package:cmfi_connect/src/core/widgets/reader/reader_palette.dart';
+import 'package:cmfi_connect/src/features/bible/application/bible_listening.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_notes.dart';
+import 'package:cmfi_connect/src/features/bible/application/bible_position.dart';
+import 'package:cmfi_connect/src/features/bible/application/bible_settings.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_tags.dart';
 import 'package:cmfi_connect/src/features/bible/application/cross_references.dart';
 import 'package:cmfi_connect/src/features/bible/application/memory_verses.dart';
@@ -427,5 +432,90 @@ void main() {
     await tester.pump();
     expect(verse(first), findsOneWidget);
     expect(find.byType(AroundVerse), findsNothing);
+  });
+
+  testWidgets('listening keeps Autour open while the verse heard moves', (
+    tester,
+  ) async {
+    final app = await openBible(tester);
+    await openAround(tester);
+
+    unawaited(
+      app.container.read(bibleListeningProvider.notifier).start([
+        const BibleRef('JHN', 3),
+      ]),
+    );
+    for (var verse = 0; verse < 4; verse++) {
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.byType(AroundVerse), findsOneWidget);
+    }
+    expect(app.voice.spoken.length, greaterThanOrEqualTo(3));
+    expect(find.text('Autour de Jean 3:16'), findsOneWidget);
+
+    await app.container.read(bibleListeningProvider.notifier).stop();
+    await tester.pumpAndSettle();
+    expect(find.byType(AroundVerse), findsOneWidget);
+  });
+
+  testWidgets('a verse opened in the passage keeps Autour, outside leaves', (
+    tester,
+  ) async {
+    final app = await openBible(tester);
+    await openAround(tester);
+    final focus = app.container.read(bibleFocusProvider.notifier);
+
+    await focus.show(const BibleRef('JHN', 3, 16));
+    await tester.pumpAndSettle();
+    expect(find.byType(AroundVerse), findsOneWidget);
+
+    await focus.show(const BibleRef('JHN', 3, 1));
+    await tester.pumpAndSettle();
+    expect(find.byType(AroundVerse), findsNothing);
+    expect(verse(first), findsOneWidget);
+  });
+
+  testWidgets('a dark reader in a light app: Autour takes the reader colours', (
+    tester,
+  ) async {
+    final app = await openBible(tester);
+    expect(
+      Theme.of(tester.element(find.byType(PageView))).brightness,
+      Brightness.light,
+    );
+    app.container
+        .read(bibleSettingsControllerProvider.notifier)
+        .update((state) => state.copyWith(theme: ReaderTheme.dark));
+    await tester.runAsync(
+      () => app.container.read(crossReferencesProvider.future),
+    );
+    await tester.pumpAndSettle();
+    await openAround(tester);
+
+    final accent = AppTones.dark.bible.onSoft;
+    const muted = Color(0xFFA39C8C);
+    expect(ReaderPalette.dark.muted, muted);
+    Color? colorOf(Finder text) => tester.widget<Text>(text).style?.color;
+    final page = find.byType(AroundVerse);
+    // Dans d’autres versions: the abbreviation, then the name
+    expect(
+      colorOf(find.descendant(of: page, matching: find.text('JND'))),
+      accent,
+    );
+    expect(
+      colorOf(find.descendant(of: page, matching: find.text('Darby'))),
+      muted,
+    );
+    // the cross references: the reference, and the chevron
+    final row = find.byType(CrossReferenceRow).first;
+    final reference = find
+        .descendant(of: row, matching: find.byType(Text))
+        .first;
+    expect(colorOf(reference), accent);
+    final chevron = tester.widget<Icon>(
+      find.descendant(of: row, matching: find.byType(Icon)),
+    );
+    expect(chevron.color, muted);
+    // it turns round in Arabic
+    expect(chevron.icon!.matchTextDirection, isTrue);
   });
 }

@@ -178,11 +178,25 @@ class _Reader extends HookConsumerWidget {
       return null;
     }, [index]);
 
-    // a verse opened from elsewhere: the whole chapter to show it in
+    // a verse opened from elsewhere: the whole chapter to show it in,
+    // unless it is in the passage of « Autour du verset », or it is the
+    // verse heard while the chapter is read aloud (it moves every verse)
     useEffect(() {
-      if (focus != null) {
+      final place = focus;
+      if (place != null) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (context.mounted) {
+          final passage = around.value;
+          if (!context.mounted || passage == null) {
+            return;
+          }
+          final verse = place.verse;
+          final sameChapter = place.chapterRef == passage.first.chapterRef;
+          final inPassage =
+              verse != null &&
+              verse >= (passage.first.verse ?? 1) &&
+              verse <= passage.last;
+          final heard = ref.read(bibleListeningProvider) != null;
+          if (!sameChapter || !(inPassage || heard)) {
             around.value = null;
           }
         });

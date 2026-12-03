@@ -58,6 +58,24 @@ void main() {
     expect(notes.covering(const BibleRef('JHN', 3, 20))?.first, 18);
   });
 
+  test('the note of a passage: on its first verse, else on another', () async {
+    final notes = container.read(bibleNotesProvider.notifier);
+    Future<void> add(int first, int last) => notes.save(
+      book: 'JHN',
+      chapter: 3,
+      first: first,
+      last: last,
+      text: 'n$first',
+      quote: 'q',
+      version: 'LSG',
+    );
+    await add(17, 18);
+    expect(notes.overlapping(const BibleRef('JHN', 3, 16), 18)?.first, 17);
+    expect(notes.overlapping(const BibleRef('JHN', 3, 14), 15), isNull);
+    await add(15, 16);
+    expect(notes.overlapping(const BibleRef('JHN', 3, 16), 18)?.first, 15);
+  });
+
   test('saved again: same id, created kept, updated moves', () async {
     final notes = container.read(bibleNotesProvider.notifier);
     Future<void> write(String text) => notes.save(

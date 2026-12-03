@@ -31,8 +31,8 @@ typedef AroundPassage = ({BibleRef first, int last});
 const _referencesShown = 5;
 
 /// Opens the note editor on the passage [first] to [last]: the note that
-/// covers [first] if there is one, else a new one ([quote], read in
-/// [version]).
+/// covers [first], else the first note on any of its verses, else a new one
+/// ([quote], read in [version]).
 Future<void> openPassageNote(
   BuildContext context,
   WidgetRef ref, {
@@ -41,7 +41,7 @@ Future<void> openPassageNote(
   required String version,
   required String quote,
 }) {
-  final kept = ref.read(bibleNotesProvider.notifier).covering(first);
+  final kept = ref.read(bibleNotesProvider.notifier).overlapping(first, last);
   return context.router.push(
     NoteEditorRoute(
       book: first.book,
@@ -166,9 +166,9 @@ class AroundVerse extends ConsumerWidget {
         if (verse.number >= start && verse.number <= last) verse,
     ];
 
-    // the note on the passage (or one that holds its first verse)
+    // the note on the passage (or one on its first verse, else on another)
     ref.watch(bibleNotesProvider);
-    final note = ref.read(bibleNotesProvider.notifier).covering(first);
+    final note = ref.read(bibleNotesProvider.notifier).overlapping(first, last);
     final tagsByVerse = ref.watch(bibleTagsProvider).byVerse;
     final tags = <String>{for (final verse in refs) ...?tagsByVerse[verse.key]};
     final references = ref.watch(crossReferencesProvider);
@@ -259,6 +259,8 @@ class AroundVerse extends ConsumerWidget {
                       last: last,
                       limit: 3,
                       includeRead: false,
+                      accent: palette.accent,
+                      muted: palette.muted,
                     ),
                     Align(
                       alignment: AlignmentDirectional.centerStart,
@@ -363,7 +365,11 @@ class AroundVerse extends ConsumerWidget {
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             for (final reference in list.take(_referencesShown))
-                              CrossReferenceRow(reference: reference),
+                              CrossReferenceRow(
+                                reference: reference,
+                                accent: palette.accent,
+                                muted: palette.muted,
+                              ),
                             Align(
                               alignment: AlignmentDirectional.centerStart,
                               child: TextButton(

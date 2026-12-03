@@ -159,7 +159,9 @@ class _VersionPicker extends ConsumerWidget {
 /// those chosen (never La Bible du Semeur), at most [limit] when given;
 /// without [includeRead], only those chosen.
 /// [onOpened] is called when a row opens its version, before the reader
-/// changes.
+/// changes. [accent] and [muted] colour the abbreviations, names and
+/// buttons on a page of the reader's own colours (« Autour du verset »); by
+/// default, the app's.
 class ComparedVersions extends ConsumerWidget {
   const ComparedVersions({
     required this.first,
@@ -167,6 +169,8 @@ class ComparedVersions extends ConsumerWidget {
     this.limit,
     this.includeRead = true,
     this.onOpened,
+    this.accent,
+    this.muted,
     super.key,
   });
 
@@ -175,6 +179,8 @@ class ComparedVersions extends ConsumerWidget {
   final int? limit;
   final bool includeRead;
   final VoidCallback? onOpened;
+  final Color? accent;
+  final Color? muted;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -203,6 +209,8 @@ class ComparedVersions extends ConsumerWidget {
             first: first,
             last: last,
             onOpened: onOpened,
+            accent: accent,
+            muted: muted,
           ),
       ],
     );
@@ -215,6 +223,8 @@ class _CompareRow extends ConsumerWidget {
     required this.first,
     required this.last,
     required this.onOpened,
+    required this.accent,
+    required this.muted,
     super.key,
   });
 
@@ -222,6 +232,8 @@ class _CompareRow extends ConsumerWidget {
   final BibleRef first;
   final int last;
   final VoidCallback? onOpened;
+  final Color? accent;
+  final Color? muted;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -287,7 +299,7 @@ class _CompareRow extends ConsumerWidget {
                       attribution,
                       style: TextStyle(
                         fontSize: 12,
-                        color: scheme.onSurfaceVariant,
+                        color: muted ?? scheme.onSurfaceVariant,
                       ),
                     ),
                   ],
@@ -296,6 +308,7 @@ class _CompareRow extends ConsumerWidget {
       AsyncData(value: ComparedOffline()) => _OfflineLine(
         version: version,
         onDownload: download,
+        accent: accent,
       ),
       AsyncError() => Wrap(
         crossAxisAlignment: WrapCrossAlignment.center,
@@ -303,7 +316,10 @@ class _CompareRow extends ConsumerWidget {
         children: [
           Text(t.error),
           TextButton(
-            style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+            style: TextButton.styleFrom(
+              foregroundColor: accent,
+              minimumSize: const Size(48, 48),
+            ),
             onPressed: () => ref.invalidate(provider),
             child: Text(t.retry),
           ),
@@ -343,14 +359,14 @@ class _CompareRow extends ConsumerWidget {
                       style: TextStyle(
                         fontSize: 13.5,
                         fontWeight: FontWeight.w800,
-                        color: tone.onSoft,
+                        color: accent ?? tone.onSoft,
                       ),
                     ),
                     Text(
                       version.name,
                       style: TextStyle(
                         fontSize: 13.5,
-                        color: scheme.onSurfaceVariant,
+                        color: muted ?? scheme.onSurfaceVariant,
                       ),
                     ),
                   ],
@@ -366,10 +382,15 @@ class _CompareRow extends ConsumerWidget {
 }
 
 class _OfflineLine extends ConsumerWidget {
-  const _OfflineLine({required this.version, required this.onDownload});
+  const _OfflineLine({
+    required this.version,
+    required this.onDownload,
+    required this.accent,
+  });
 
   final BibleVersion version;
   final Future<void> Function() onDownload;
+  final Color? accent;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -387,7 +408,10 @@ class _OfflineLine extends ConsumerWidget {
           Tooltip(
             message: t.downloadTip(version: version.name),
             child: TextButton(
-              style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+              style: TextButton.styleFrom(
+                foregroundColor: accent,
+                minimumSize: const Size(48, 48),
+              ),
               onPressed: onDownload,
               child: Text(t.download),
             ),

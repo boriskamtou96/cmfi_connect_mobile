@@ -63,46 +63,59 @@ Suite de `2026-12-03-lecteur-bible-v2-design.md` (lot 1). Capture de référence
 - **Autres langues** : on garde la voix du téléphone actuelle.
 - **« Écouter d'ici » sur un verset** : lance le chapitre depuis le début, faute de minutage par verset. Le panneau l'indique.
 
-### 5.3 Mini-lecteur (dans le lecteur Bible)
+### 5.3 Dans le lecteur : la pilule flottante et la barre de musique
 
-Il prend la place réservée au lot 1, au-dessus de la barre d'onglets. Il montre :
-- la couverture miniature ;
-- « Genèse 15 » ;
-- lecture/pause ;
-- un fin trait de progression.
+Référence : vidéo de l'utilisateur du 03/12 (captures dans `docs/specs/img/bible-strong/`). On reprend l'organisation et les gestes ; l'identité reste CMFI (couleurs, typographie, couvertures, logo).
 
-Toucher le mini-lecteur ouvre l'écran plein écran, avec une transition partagée de la couverture (`AppMotion.slow`, `emphasized`). Un glissement vers le bas ferme l'écran et revient au mini-lecteur.
+- **Pilule flottante** : au-dessus du texte, centrée en bas, une pilule « ‹ · ▶ · ♫ · › ».
+  - ‹ et › changent de chapitre.
+  - ▶ lance l'écoute Trésorsonore du chapitre et ouvre l'écran d'écoute.
+  - ♫ ouvre la feuille « Musique de fond ».
+  - Fond translucide flouté (`BackdropFilter`), ombre douce. Elle se cache quand on fait défiler vers le bas et revient vers le haut (`AppMotion.medium`).
+- **Barre de musique de fond** : quand une musique joue, une fine barre au-dessus de la barre d'onglets montre l'orbe miniature, le titre (« Piano doux ») et « Musique de fond », ⏸/▶ et ✕. La toucher ouvre la feuille.
+- **Mini-lecteur Trésorsonore** : quand la voix joue et que l'écran d'écoute est fermé, il prend la même place, avec la couverture miniature, « Genèse 15 · Trésorsonore », ⏸/▶, ✕ et un fin trait de progression. Le toucher rouvre l'écran plein écran.
+- **Barre du haut** : en défilant, elle se réduit à « Genèse 15 · LSG » en petit (déjà amorcé par le titre glissant du lot 1).
 
-### 5.4 Écran d'écoute plein écran
+### 5.4 Feuille « Musique de fond »
 
-De haut en bas :
-- **Poignée et en-tête** : poignée de fermeture, « Genèse 15 ▾ » (choix du livre et du chapitre), « LSG 1910 · Moreau ▾ » (principale ou voix seule, quand elle existe).
-- **Couverture** : une couverture par famille de livres, dessinée dans la palette CMFI. Formes abstraites, lumière douce, pas d'illustration figurative copiée. Elle s'anime doucement à la lecture : léger souffle d'échelle, sans boucle sous mouvement réduit.
-- **Titre et verset** : « Genèse 15 », puis le premier verset du chapitre en Lora (citation).
-- **Progression** : barre de progression avec position et durée restante.
-- **Commandes principales** : −10 s, précédent, lecture/pause (grand bouton), suivant, +10 s.
-- **Rangée secondaire** :
-  - vitesse (0,75 / 1 / 1,25 / 1,5) ;
-  - répéter le chapitre ;
-  - minuterie (fin du chapitre, 15, 30, 60 min) ;
-  - télécharger le livre.
-- **Crédit** : logo Trésorsonore et « Voix : tresorsonore.com » ; un toucher ouvre le site.
+Feuille du bas, sur un fond assombri. De haut en bas :
+- la poignée et le titre « Musique de fond » ;
+- **l'orbe** : grand disque en dégradé doux, avec ⏸/▶ au centre. Chaque ambiance a sa couleur. **Touche CMFI** : l'orbe « respire » lentement pendant la lecture (léger changement d'échelle et de lumière) ; avec moins d'animations, il reste fixe ;
+- de part et d'autre, ⏮ / ⏭ pour changer d'ambiance, avec le nom (« Piano doux ») et « Musique de fond » sous l'orbe ;
+- un sélecteur de volume en trois positions : « Faible · Moyen · Fort ».
 
-Le chapitre suivant s'enchaîne seul jusqu'à la fin du livre. Le plan de lecture enchaîne les chapitres du jour.
+La musique de fond continue pendant la lecture silencieuse et pendant l'écoute. Elle baisse automatiquement sous la voix, et le volume choisi s'applique par-dessus.
 
-### 5.5 Hors ligne
+### 5.5 Écran d'écoute plein écran
+
+Il s'ouvre en glissant depuis le bas, avec une transition partagée de la couverture (`AppMotion.slow`, `emphasized`). Un glissement vers le bas ou ⌄ le referme vers le mini-lecteur. De haut en bas :
+- **En-tête** : ⌄, le nom de la famille de livres en petites capitales (« PENTATEUQUE »), et ⋯ (télécharger le livre, partager, signaler).
+- **Couverture** (carte arrondie, environ 1:1,05) : la famille en petites capitales, le nom du livre en grand (Onest, gras), le numéro du chapitre géant en bas à droite qui déborde de la carte, et « LSG » en bas à gauche.
+  - **Touche CMFI** : pas de peinture. Chaque famille a un fond génératif dessiné en code (`CustomPainter`) dans sa couleur : grain, rayons de lumière, courbes douces. Le chiffre est en ivoire, et le petit sceau CMFI apparaît discrètement dans un coin.
+  - Familles et couleurs : Pentateuque (ocre-sable), Historiques (terre cuite), Poétiques (violet), Prophètes (bordeaux), Évangiles (bleu roi), Actes et Épîtres (sarcelle), Apocalypse (nuit et or).
+  - Le fond de l'écran est un dégradé tiré de la couleur de la couverture vers la nuit de l'app.
+- **Titre** : « Genèse 15 ▾ » choisit le livre et le chapitre ; dessous, « LSG · Trésorsonore ▾ » choisit la version principale ou la voix seule. À droite, le bouton « 📖 Lire » ouvre le lecteur sur ce chapitre.
+- **Progression** : la barre, avec la position et la durée.
+- **Deux puces** : « 🎙 Trésorsonore ▾ » (la voix : la voix du téléphone en dehors du français) et « ♫ Piano doux ▾ » (la musique de fond : ouvre la feuille §5.4, ou « Sans musique »).
+- **Commandes** : ↺10, ⏮ (chapitre précédent), le grand ⏯ (indicateur de chargement pendant la mise en mémoire), ⏭, ↻10.
+- **Rangée secondaire** : vitesse (×0,75 / ×1 / ×1,25 / ×1,5), répéter, minuterie.
+- **Crédit** : le logo Trésorsonore en petit, puis « Voix : tresorsonore.com » souligné ; un toucher ouvre le site (licence).
+
+Le chapitre suivant s'enchaîne seul. Le plan de lecture enchaîne les chapitres du jour.
+
+### 5.6 Hors ligne
 
 - **Cache** : chaque chapitre écouté est mis en cache.
 - **« Télécharger le livre »** : télécharge les chapitres avec leur progression, et indique le poids du livre avant de commencer, d'après le manifeste.
 - **Gestion** : les livres téléchargés se retrouvent dans Réglages › Stockage, où on peut les supprimer.
 - **Sans réseau** : un chapitre non téléchargé propose de passer à la voix du téléphone.
 
-### 5.6 Design system de l'écoute
+### 5.7 Design system de l'écoute
 
 - **Couleurs** : jetons existants (`AppColors`), avec un fond en dégradé tiré de la couverture. Le contraste du texte doit être AA.
 - **Mouvement** : seulement `AppMotion`. Le mouvement réduit montre les états finaux.
 - **Accessibilité** : cibles de 48 dp et `Semantics` sur chaque bouton. Les commandes du casque et de l'écran verrouillé passent par `audio_service`. En arabe (RTL), −10 s et +10 s ne s'inversent pas : c'est le temps, pas la direction.
-- **Composants nouveaux, réutilisables** : `CoverArt`, `ProgressScrubber`, `TransportControls`, `CreditBadge`.
+- **Composants nouveaux, réutilisables** : `BookCover` (couverture générative), `AmbientOrb`, `FloatingReaderPill`, `ProgressScrubber`, `TransportControls`, `SourceChip`, `CreditBadge`, `NowPlayingBar`.
 
 ## 6. Laissé au constructeur
 
@@ -114,6 +127,5 @@ Le chapitre suivant s'enchaîne seul jusqu'à la fin du livre. Le plan de lectur
 
 - **Fichiers** : mis en ligne sur R2 (accord de l'utilisateur du 03/12).
 - **Logo** : reçu le 03/12, en deux versions (`~/Downloads/tresorsonore-logo/`) : PNG transparent 2000 px, texte blanc et bleu (pour les fonds sombres, comme l'écran d'écoute), et WebP sur fond bleu (pour les fonds clairs). À intégrer dans `assets/bible/` en versions réduites (pas de réencodage des audios ; le logo, lui, peut être redimensionné).
-- **Musique** : confirmer à l'écoute si la version principale contient de la musique.
-  - Si oui, la musique de fond propre à l'app ne joue pas pendant Trésorsonore « principale ».
-  - Elle reste pour la lecture silencieuse et la voix seule (lot 2b).
+- **Musique dans les fichiers** : confirmer à l'écoute si la version principale contient déjà une musique. Si oui, sous cette version, la puce « ♫ » propose « Sans musique » par défaut, pour ne pas superposer deux musiques.
+- **Musiques de fond de l'app** : il faut 3 à 5 ambiances douces (piano, cordes, nappe) avec une licence écrite qui permet l'usage dans une app gratuite et payante (compositions propres, achat sous licence, ou CC0 vérifié). C'est à l'utilisateur de les fournir ou de choisir la source ; aucun fichier n'est téléchargé sans son accord.

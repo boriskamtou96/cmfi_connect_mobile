@@ -1143,7 +1143,7 @@ class _Translations$bible$hi extends Translations$bible$fr {
 	@override String get removeDownload => 'फ़ोन से हटाएँ';
 	@override String removeDownloadTitle({required Object version}) => '${version} को फ़ोन से हटाएँ?';
 	@override String get removeDownloadText => 'जो अध्याय आप पढ़ चुके हैं, वे बिना नेटवर्क के उपलब्ध रहेंगे।';
-	@override String get offline => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है। फिर से ऑनलाइन आएँ, या बिना नेटवर्क के पढ़ने के लिए यह बाइबल डाउनलोड करें।';
+	@override String get offline => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है। फिर से ऑनलाइन आओ, या बिना नेटवर्क के पढ़ने के लिए यह बाइबल डाउनलोड करो।';
 	@override String get notInVersion => 'यह अंश इस अनुवाद में नहीं है।';
 	@override String get marks => 'मेरे पद';
 	@override String get favorites => 'सहेजे गए';
@@ -6605,7 +6605,7 @@ extension on TranslationsHi {
 			'bible.removeDownload' => 'फ़ोन से हटाएँ',
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version} को फ़ोन से हटाएँ?',
 			'bible.removeDownloadText' => 'जो अध्याय आप पढ़ चुके हैं, वे बिना नेटवर्क के उपलब्ध रहेंगे।',
-			'bible.offline' => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है। फिर से ऑनलाइन आएँ, या बिना नेटवर्क के पढ़ने के लिए यह बाइबल डाउनलोड करें।',
+			'bible.offline' => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है। फिर से ऑनलाइन आओ, या बिना नेटवर्क के पढ़ने के लिए यह बाइबल डाउनलोड करो।',
 			'bible.notInVersion' => 'यह अंश इस अनुवाद में नहीं है।',
 			'bible.marks' => 'मेरे पद',
 			'bible.favorites' => 'सहेजे गए',

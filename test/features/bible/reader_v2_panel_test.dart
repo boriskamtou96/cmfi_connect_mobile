@@ -307,9 +307,38 @@ void main() {
     final sign = tester.getCenter(find.byTooltip('Voir la note'));
     await tester.tapAt(sign + const Offset(-20, 0));
     await tester.pumpAndSettle();
-    // the feather opens the note (Task 6)
+    // the feather opens the note
     expect(find.byType(NoteEditorScreen), findsOneWidget);
     expect(find.text('Pour moi aussi'), findsOneWidget);
+  });
+
+  testWidgets('v2: Note on verses partly in a passage opens its note', (
+    tester,
+  ) async {
+    final app = await openBible(tester);
+    await app.container
+        .read(bibleNotesProvider.notifier)
+        .save(
+          book: 'JHN',
+          chapter: 3,
+          first: 17,
+          last: 18,
+          text: 'Sauvé par lui',
+          quote: 'Dieu, en effet…',
+          version: 'LSG',
+        );
+    await tester.pumpAndSettle();
+
+    // 16 has no note, 17 is in the note on 17-18
+    await tapVerse(tester, 'Car Dieu a tant aimé');
+    await tapVerse(tester, 'Dieu, en effet, n’a pas envoyé');
+    await tapText(tester, 'Note');
+
+    final editor = tester.widget<NoteEditorScreen>(
+      find.byType(NoteEditorScreen),
+    );
+    expect((editor.first, editor.last), (17, 18));
+    expect(find.text('Sauvé par lui'), findsOneWidget);
   });
 
   testWidgets('v2 off: no sign, even with notes', (tester) async {
@@ -484,6 +513,18 @@ void main() {
     tester.semantics.tap(find.semantics.byLabel('Copier'));
     await tester.pumpAndSettle();
     expect(actions.single, isA<CopyVerses>());
+    handle.dispose();
+  });
+
+  testWidgets('v2: a screen reader hears what the tab row is for', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    await pumpPanel(tester);
+
+    expect(find.semantics.byLabel('Ce que tu fais de ces versets'), findsOne);
+    // the tabs stay their own buttons
+    expect(find.semantics.byLabel('Étudier'), findsOne);
     handle.dispose();
   });
 

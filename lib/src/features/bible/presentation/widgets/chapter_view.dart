@@ -436,6 +436,91 @@ class _VerseLine extends HookWidget {
       decorationThickness: 2.2,
     );
 
+    final words = Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(
+            text: '${verse.number} ',
+            style: TextStyle(
+              fontFamily: AppTheme.fontFamily,
+              fontSize: size * 0.62,
+              fontWeight: FontWeight.w800,
+              color: palette.accent,
+            ),
+          ),
+          for (final segment in verse.segments)
+            if (segment.note case final note?)
+              WidgetSpan(
+                alignment: PlaceholderAlignment.top,
+                child: _NoteMark(note: note, size: size, palette: palette),
+              )
+            else
+              TextSpan(
+                text: segment.text,
+                style: segment.jesus && jesus != null
+                    ? TextStyle(color: jesus)
+                    : null,
+              ),
+          if (noted)
+            WidgetSpan(
+              alignment: PlaceholderAlignment.middle,
+              child: _Sign(
+                key: signs[0],
+                tooltip: t.bible.v2.seeNote,
+                pop: notedNow,
+                onTap: switch (onTapSign) {
+                  final open? => () => open(VerseSign.note),
+                  null => null,
+                },
+                child: Icon(
+                  AppIcons.note,
+                  size: size * 0.8,
+                  color: palette.accent,
+                ),
+              ),
+            ),
+          if (tagged)
+            WidgetSpan(
+              alignment: PlaceholderAlignment.middle,
+              child: _Sign(
+                key: signs[1],
+                tooltip: t.bible.v2.seeTags,
+                pop: taggedNow,
+                onTap: switch (onTapSign) {
+                  final open? => () => open(VerseSign.tag),
+                  null => null,
+                },
+                child: SizedBox.square(
+                  dimension: size * 0.8,
+                  child: Center(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: palette.accent,
+                        shape: BoxShape.circle,
+                      ),
+                      child: SizedBox.square(dimension: size * 0.32),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          if (bookmarked)
+            WidgetSpan(
+              alignment: PlaceholderAlignment.middle,
+              child: Padding(
+                padding: const EdgeInsetsDirectional.only(start: 4),
+                child: Icon(
+                  AppIcons.bookmarkFilled,
+                  size: size * 0.8,
+                  color: palette.accent,
+                ),
+              ),
+            ),
+        ],
+      ),
+      style: style,
+    );
+
     return Semantics(
       button: true,
       selected: selected,
@@ -492,115 +577,32 @@ class _VerseLine extends HookWidget {
                   ),
                 ),
               ),
-            AnimatedContainer(
-              key: tint ? ValueKey('verse-tint-${verse.number}') : null,
-              duration: AppMotion.of(context, AppMotion.fast),
-              curve: AppMotion.standard,
-              padding: const EdgeInsets.symmetric(vertical: 1),
-              decoration: tint
-                  ? BoxDecoration(
-                      color: palette.accent.withValues(
-                        alpha: selected ? selectedTintAlpha(palette) : 0,
-                      ),
-                      border: Border(
-                        bottom: BorderSide(
-                          color: palette.accent.withValues(
-                            alpha: selected ? 1 : 0,
-                          ),
-                          width: 1.5,
-                        ),
-                      ),
-                    )
-                  : null,
-              child: Text.rich(
-                TextSpan(
-                  children: [
-                    TextSpan(
-                      text: '${verse.number} ',
-                      style: TextStyle(
-                        fontFamily: AppTheme.fontFamily,
-                        fontSize: size * 0.62,
-                        fontWeight: FontWeight.w800,
-                        color: palette.accent,
-                      ),
+            // the new reader tints the selection; the old one keeps its plain
+            // padding (nothing animated per verse)
+            if (tint)
+              AnimatedContainer(
+                key: ValueKey('verse-tint-${verse.number}'),
+                duration: AppMotion.of(context, AppMotion.fast),
+                curve: AppMotion.standard,
+                padding: const EdgeInsets.symmetric(vertical: 1),
+                decoration: BoxDecoration(
+                  color: palette.accent.withValues(
+                    alpha: selected ? selectedTintAlpha(palette) : 0,
+                  ),
+                  border: Border(
+                    bottom: BorderSide(
+                      color: palette.accent.withValues(alpha: selected ? 1 : 0),
+                      width: 1.5,
                     ),
-                    for (final segment in verse.segments)
-                      if (segment.note case final note?)
-                        WidgetSpan(
-                          alignment: PlaceholderAlignment.top,
-                          child: _NoteMark(
-                            note: note,
-                            size: size,
-                            palette: palette,
-                          ),
-                        )
-                      else
-                        TextSpan(
-                          text: segment.text,
-                          style: segment.jesus && jesus != null
-                              ? TextStyle(color: jesus)
-                              : null,
-                        ),
-                    if (noted)
-                      WidgetSpan(
-                        alignment: PlaceholderAlignment.middle,
-                        child: _Sign(
-                          key: signs[0],
-                          tooltip: t.bible.v2.seeNote,
-                          pop: notedNow,
-                          onTap: switch (onTapSign) {
-                            final open? => () => open(VerseSign.note),
-                            null => null,
-                          },
-                          child: Icon(
-                            AppIcons.note,
-                            size: size * 0.8,
-                            color: palette.accent,
-                          ),
-                        ),
-                      ),
-                    if (tagged)
-                      WidgetSpan(
-                        alignment: PlaceholderAlignment.middle,
-                        child: _Sign(
-                          key: signs[1],
-                          tooltip: t.bible.v2.seeTags,
-                          pop: taggedNow,
-                          onTap: switch (onTapSign) {
-                            final open? => () => open(VerseSign.tag),
-                            null => null,
-                          },
-                          child: SizedBox.square(
-                            dimension: size * 0.8,
-                            child: Center(
-                              child: DecoratedBox(
-                                decoration: BoxDecoration(
-                                  color: palette.accent,
-                                  shape: BoxShape.circle,
-                                ),
-                                child: SizedBox.square(dimension: size * 0.32),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    if (bookmarked)
-                      WidgetSpan(
-                        alignment: PlaceholderAlignment.middle,
-                        child: Padding(
-                          padding: const EdgeInsetsDirectional.only(start: 4),
-                          child: Icon(
-                            AppIcons.bookmarkFilled,
-                            size: size * 0.8,
-                            color: palette.accent,
-                          ),
-                        ),
-                      ),
-                  ],
+                  ),
                 ),
-                style: style,
+                child: words,
+              )
+            else
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 1),
+                child: words,
               ),
-            ),
           ],
         ),
       ),

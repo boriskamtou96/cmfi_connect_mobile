@@ -49,22 +49,22 @@ class MemorizeVerses extends VerseAction {
   const MemorizeVerses();
 }
 
-/// A note on the verses (Task 6).
+/// A note on the verses.
 class NoteVerses extends VerseAction {
   const NoteVerses();
 }
 
-/// Tags on the verses (Task 7).
+/// Tags on the verses.
 class TagVerses extends VerseAction {
   const TagVerses();
 }
 
-/// The verses with the chapter around them (Task 9).
+/// The verses with the chapter around them (« Autour du verset »).
 class AroundVerses extends VerseAction {
   const AroundVerses();
 }
 
-/// The verses in other versions (Task 8).
+/// The verses in other versions.
 class CompareVerses extends VerseAction {
   const CompareVerses();
 }

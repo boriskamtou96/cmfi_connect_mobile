@@ -523,74 +523,80 @@ class _Tabs extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final count = labels.length;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: soft,
-        borderRadius: BorderRadius.circular(AppRadius.lg),
-      ),
-      child: Stack(
-        children: [
-          Positioned.fill(
-            child: AnimatedAlign(
-              duration: AppMotion.of(context, AppMotion.medium),
-              curve: AppMotion.emphasized,
-              alignment: AlignmentDirectional(
-                -1 + 2 * selected / (count - 1),
-                0,
-              ),
-              child: FractionallySizedBox(
-                widthFactor: 1 / count,
-                heightFactor: 1,
-                child: Padding(
-                  padding: const EdgeInsets.all(AppSpacing.xs),
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: palette.background,
-                      borderRadius: BorderRadius.circular(AppRadius.md),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.08),
-                          blurRadius: 4,
-                          offset: const Offset(0, 1),
-                        ),
-                      ],
+    // the row is named for a screen reader; each tab stays its own button
+    return Semantics(
+      container: true,
+      explicitChildNodes: true,
+      label: context.t.bible.v2.tabs,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: soft,
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+        ),
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: AnimatedAlign(
+                duration: AppMotion.of(context, AppMotion.medium),
+                curve: AppMotion.emphasized,
+                alignment: AlignmentDirectional(
+                  -1 + 2 * selected / (count - 1),
+                  0,
+                ),
+                child: FractionallySizedBox(
+                  widthFactor: 1 / count,
+                  heightFactor: 1,
+                  child: Padding(
+                    padding: const EdgeInsets.all(AppSpacing.xs),
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: palette.background,
+                        borderRadius: BorderRadius.circular(AppRadius.md),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.08),
+                            blurRadius: 4,
+                            offset: const Offset(0, 1),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
-          ),
-          Row(
-            children: [
-              for (var index = 0; index < count; index++)
-                Expanded(
-                  child: Semantics(
-                    button: true,
-                    selected: index == selected,
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(AppRadius.lg),
-                      onTap: () => onSelect(index),
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(minHeight: 48),
-                        child: Center(
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: AppSpacing.xs,
-                              vertical: AppSpacing.sm,
-                            ),
-                            child: AnimatedDefaultTextStyle(
-                              duration: AppMotion.of(context, AppMotion.fast),
-                              style: TextStyle(
-                                fontFamily: AppTheme.fontFamily,
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
-                                color: index == selected
-                                    ? palette.accent
-                                    : palette.muted,
+            Row(
+              children: [
+                for (var index = 0; index < count; index++)
+                  Expanded(
+                    child: Semantics(
+                      button: true,
+                      selected: index == selected,
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(AppRadius.lg),
+                        onTap: () => onSelect(index),
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(minHeight: 48),
+                          child: Center(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: AppSpacing.xs,
+                                vertical: AppSpacing.sm,
                               ),
-                              child: Text(
-                                labels[index],
-                                textAlign: TextAlign.center,
+                              child: AnimatedDefaultTextStyle(
+                                duration: AppMotion.of(context, AppMotion.fast),
+                                style: TextStyle(
+                                  fontFamily: AppTheme.fontFamily,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                  color: index == selected
+                                      ? palette.accent
+                                      : palette.muted,
+                                ),
+                                child: Text(
+                                  labels[index],
+                                  textAlign: TextAlign.center,
+                                ),
                               ),
                             ),
                           ),
@@ -598,10 +604,10 @@ class _Tabs extends StatelessWidget {
                       ),
                     ),
                   ),
-                ),
-            ],
-          ),
-        ],
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

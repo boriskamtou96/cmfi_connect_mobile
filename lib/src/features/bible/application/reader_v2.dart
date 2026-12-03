@@ -36,7 +36,9 @@ class BibleReaderV2 extends _$BibleReaderV2 {
       // no Flutter binding (a unit test)
     }
     unawaited(_read(flags, fetch: true));
-    // until Remote Config answers: what the app knew last time it ran
+    // until Remote Config answers (a moment later, through _read: the value
+    // kept on the phone, then the console's): the default of the build,
+    // BIBLE_READER_V2 of .env or --dart-define
     return remoteSwitch('', fallback: AppConfig.readerV2ByDefault);
   }
 

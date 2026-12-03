@@ -109,14 +109,18 @@ class TeachingsScreen extends HookConsumerWidget {
           one,
     ];
 
+    /// A category by its slug or its name, a sub-category ("UMPJ ›
+    /// Louange", with its own editions) too.
+    TeachingCategory? categoryOf(String key) => [
+      for (final one in categories) ...[one, ...one.children],
+    ].where((one) => one.slug == key || one.name == key).firstOrNull;
+
     /// The messages of the category of [edition] in none of its editions.
     int outsideOf(TeachingEditionFacet edition) {
       final key = edition.categorySlug.isNotEmpty
           ? edition.categorySlug
           : edition.categoryName;
-      final category = categories
-          .where((one) => one.slug == key || one.name == key)
-          .firstOrNull;
+      final category = categoryOf(key);
       if (category == null) {
         return 0;
       }
@@ -131,9 +135,7 @@ class TeachingsScreen extends HookConsumerWidget {
       final editions = value == _downloaded
           ? const <TeachingEditionFacet>[]
           : editionsOf(value);
-      final category = categories
-          .where((one) => one.slug == value || one.name == value)
-          .firstOrNull;
+      final category = categoryOf(value);
       final covered =
           category != null &&
           editions.fold(0, (sum, one) => sum + one.count) * 2 > category.count;

@@ -4115,6 +4115,40 @@ class _Translations$bible$listen$ar extends Translations$bible$listen$fr {
 	@override String minutes({required Object m, required Object s}) => '${m} د ${s} ث';
 	@override String hours({required Object h, required Object m, required Object s}) => '${h} س ${m} د ${s} ث';
 	@override String cover({required Object book, required Object chapter}) => '${book} ${chapter}';
+	@override String get collapse => 'تصغير';
+	@override String get more => 'خيارات أخرى';
+	@override String get share => 'مشاركة';
+	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String get choose => 'اختر السفر والأصحاح';
+	@override String get source => 'LSG · Trésorsonore';
+	@override String get sourceVoice => 'LSG · الصوت فقط';
+	@override String get variants => 'التسجيل';
+	@override String get variantMain => 'النسخة الرئيسية';
+	@override String get variantVoice => 'الصوت فقط';
+	@override String get read => 'اقرأ';
+	@override String get voiceChip => 'Trésorsonore';
+	@override String get voiceInfo => 'صوت Trésorsonore يقرأ ترجمة لوي سيغون 1910.';
+	@override String get music => 'موسيقى خلفية';
+	@override String get noMusic => 'بدون موسيقى';
+	@override String speedShort({required Object speed}) => '×${speed}';
+	@override String speed({required Object speed}) => 'السرعة ×${speed}';
+	@override String get repeat => 'كرّر الأصحاح';
+	@override String get sleepTimer => 'المؤقّت';
+	@override String sleepIn({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'بعد ${n} دقيقة',
+		one: 'بعد دقيقة واحدة',
+		two: 'بعد دقيقتين',
+		few: 'بعد ${n} دقائق',
+		many: 'بعد ${n} دقيقة',
+		other: 'بعد ${n} دقيقة',
+	);
+	@override String get sleepAtEnd => 'نهاية الأصحاح';
+	@override String get sleepOff => 'إلغاء';
+	@override String sleepUntil({required Object time}) => 'يتوقف عند ${time}';
+	@override String get sleepAfterThis => 'يتوقف عند نهاية الأصحاح';
+	@override String get offline => 'لا توجد شبكة';
+	@override String get offlineText => 'هذا الأصحاح ليس على هاتفك بعد.';
+	@override String get phoneVoice => 'استمع بصوت الهاتف';
 }
 
 // Path: bible.v2
@@ -7201,6 +7235,35 @@ extension on TranslationsAr {
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} د ${s} ث',
 			'bible.listen.hours' => ({required Object h, required Object m, required Object s}) => '${h} س ${m} د ${s} ث',
 			'bible.listen.cover' => ({required Object book, required Object chapter}) => '${book} ${chapter}',
+			'bible.listen.collapse' => 'تصغير',
+			'bible.listen.more' => 'خيارات أخرى',
+			'bible.listen.share' => 'مشاركة',
+			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.choose' => 'اختر السفر والأصحاح',
+			'bible.listen.source' => 'LSG · Trésorsonore',
+			'bible.listen.sourceVoice' => 'LSG · الصوت فقط',
+			'bible.listen.variants' => 'التسجيل',
+			'bible.listen.variantMain' => 'النسخة الرئيسية',
+			'bible.listen.variantVoice' => 'الصوت فقط',
+			'bible.listen.read' => 'اقرأ',
+			'bible.listen.voiceChip' => 'Trésorsonore',
+			'bible.listen.voiceInfo' => 'صوت Trésorsonore يقرأ ترجمة لوي سيغون 1910.',
+			_ => null,
+		} ?? switch (path) {
+			'bible.listen.music' => 'موسيقى خلفية',
+			'bible.listen.noMusic' => 'بدون موسيقى',
+			'bible.listen.speedShort' => ({required Object speed}) => '×${speed}',
+			'bible.listen.speed' => ({required Object speed}) => 'السرعة ×${speed}',
+			'bible.listen.repeat' => 'كرّر الأصحاح',
+			'bible.listen.sleepTimer' => 'المؤقّت',
+			'bible.listen.sleepIn' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'بعد ${n} دقيقة', one: 'بعد دقيقة واحدة', two: 'بعد دقيقتين', few: 'بعد ${n} دقائق', many: 'بعد ${n} دقيقة', other: 'بعد ${n} دقيقة', ), 
+			'bible.listen.sleepAtEnd' => 'نهاية الأصحاح',
+			'bible.listen.sleepOff' => 'إلغاء',
+			'bible.listen.sleepUntil' => ({required Object time}) => 'يتوقف عند ${time}',
+			'bible.listen.sleepAfterThis' => 'يتوقف عند نهاية الأصحاح',
+			'bible.listen.offline' => 'لا توجد شبكة',
+			'bible.listen.offlineText' => 'هذا الأصحاح ليس على هاتفك بعد.',
+			'bible.listen.phoneVoice' => 'استمع بصوت الهاتف',
 			'bible.listeningAt' => ({required Object place, required Object verse}) => '${place} · الآية ${verse}',
 			'bible.stopListening' => 'إيقاف القراءة',
 			'bible.note' => 'ملاحظة',
@@ -7214,8 +7277,6 @@ extension on TranslationsAr {
 			'bible.v2.unfavorite' => 'أزل من المفضلة',
 			'bible.v2.memorize' => 'احفظ',
 			'bible.v2.copy' => 'انسخ',
-			_ => null,
-		} ?? switch (path) {
 			'bible.v2.around' => 'حول الآية',
 			'bible.v2.compare' => 'قارن',
 			'bible.v2.references' => 'الشواهد',
@@ -7701,6 +7762,8 @@ extension on TranslationsAr {
 			'souls.phone' => 'الهاتف',
 			'souls.place' => 'أين التقيتما',
 			'souls.metOn' => 'تاريخ اللقاء',
+			_ => null,
+		} ?? switch (path) {
 			'souls.stage' => 'أين وصل هذا الشخص؟',
 			'souls.firstNote' => 'ملاحظة (اختياري)',
 			'souls.noteHint' => 'ما قيل، طلبات الصلاة…',
@@ -7728,8 +7791,6 @@ extension on TranslationsAr {
 			'souls.csv.name' => 'الاسم',
 			'souls.csv.phone' => 'الهاتف',
 			'souls.csv.place' => 'المكان',
-			_ => null,
-		} ?? switch (path) {
 			'souls.csv.metOn' => 'تاريخ اللقاء',
 			'souls.csv.stage' => 'المرحلة',
 			'souls.csv.next' => 'التواصل القادم',
@@ -8215,6 +8276,8 @@ extension on TranslationsAr {
 			'tour.steps.youDiscover.text' => 'الفعاليات وخدمتنا والتعاليم الصوتية ومستندات الجماعة.',
 			'tour.steps.youSettings.title' => 'الإعدادات',
 			'tour.steps.youSettings.text' => 'التذكيرات والمظهر واللغة… وطريقة لإعادة عرض هذه التقديمات متى شئت.',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.prayerToday.title' => 'صلاتك اليوم',
 			'tour.steps.prayerToday.text' => 'الأيام التي صلّيت فيها هذا الأسبوع، ووقت صلاتك، والخلوة التي حان وقت بدئها.',
 			'tour.steps.prayerReminders.title' => 'تذكيراتك',
@@ -8242,8 +8305,6 @@ extension on TranslationsAr {
 			'tour.steps.ministryLives.title' => 'مؤسسنا وقائدنا',
 			'tour.steps.ministryLives.text' => 'حياتهما وأهم تواريخهما وما صنعه الله من خلالهما.',
 			'tour.steps.ministryMenu.title' => 'هدفنا ومرسلونا وأبطالنا',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.ministryMenu.text' => 'أهداف الخدمة الثلاثة، وحياة الذين خدموها.',
 			'tour.steps.eventsNext.title' => 'فعاليات الجماعة',
 			'tour.steps.eventsNext.text' => 'تظهر الفعالية القادمة هنا: المسها لترى برنامجها وتسجّل وتتلقى تذكيرًا أو تضيفها إلى تقويمك.',

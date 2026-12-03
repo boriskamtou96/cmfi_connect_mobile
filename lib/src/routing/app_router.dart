@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../core/services/social_sign_in.dart';
+import '../core/theme/app_motion.dart';
 import '../features/admin/presentation/admin_screen.dart';
 import '../features/auth/presentation/change_password_screen.dart';
 import '../features/auth/presentation/complete_profile_screen.dart';
@@ -13,6 +14,7 @@ import '../features/auth/presentation/login_screen.dart';
 import '../features/auth/presentation/register_screen.dart';
 import '../features/authorities/presentation/authorities_screen.dart';
 import '../features/authorities/presentation/authority_form_screen.dart';
+import '../features/bible/presentation/bible_listen_screen.dart';
 import '../features/bible/presentation/bible_marks_screen.dart';
 import '../features/bible/presentation/bible_plan_screen.dart';
 import '../features/bible/presentation/bible_screen.dart';
@@ -199,6 +201,16 @@ class AppRouter extends RootStackRouter {
       path: '/bible/search',
       page: BibleSearchRoute.page,
       guards: [authGuard],
+    ),
+    // the chapter heard with Trésorsonore, full screen: it slides up
+    CustomRoute(
+      path: '/bible/listen',
+      page: BibleListenRoute.page,
+      guards: [authGuard],
+      fullscreenDialog: true,
+      duration: AppMotion.slow,
+      reverseDuration: AppMotion.slow,
+      transitionsBuilder: _slideUp,
     ),
     AutoRoute(
       path: '/bible/marks',
@@ -506,4 +518,27 @@ Raw<AppRouter> appRouter(Ref ref) {
   );
   ref.onDispose(router.dispose);
   return router;
+}
+
+/// The listening screen slides up from the bottom (and back down); with
+/// reduced motion it is simply there.
+Widget _slideUp(
+  BuildContext context,
+  Animation<double> animation,
+  Animation<double> secondaryAnimation,
+  Widget child,
+) {
+  if (AppMotion.reduced(context)) {
+    return child;
+  }
+  return SlideTransition(
+    position: Tween(begin: const Offset(0, 1), end: Offset.zero).animate(
+      CurvedAnimation(
+        parent: animation,
+        curve: AppMotion.emphasized,
+        reverseCurve: AppMotion.emphasized.flipped,
+      ),
+    ),
+    child: child,
+  );
 }

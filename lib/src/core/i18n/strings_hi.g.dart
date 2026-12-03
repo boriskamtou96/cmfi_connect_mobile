@@ -3716,6 +3716,36 @@ class _Translations$bible$listen$hi extends Translations$bible$listen$fr {
 	@override String minutes({required Object m, required Object s}) => '${m} मि. ${s} से.';
 	@override String hours({required Object h, required Object m, required Object s}) => '${h} घं. ${m} मि. ${s} से.';
 	@override String cover({required Object book, required Object chapter}) => '${book} ${chapter}';
+	@override String get collapse => 'छोटा करो';
+	@override String get more => 'और विकल्प';
+	@override String get share => 'साझा करो';
+	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String get choose => 'पुस्तक और अध्याय चुनो';
+	@override String get source => 'LSG · Trésorsonore';
+	@override String get sourceVoice => 'LSG · केवल आवाज़';
+	@override String get variants => 'रिकॉर्डिंग';
+	@override String get variantMain => 'मुख्य संस्करण';
+	@override String get variantVoice => 'केवल आवाज़';
+	@override String get read => 'पढ़ो';
+	@override String get voiceChip => 'Trésorsonore';
+	@override String get voiceInfo => 'Trésorsonore की आवाज़ लुई सेगोंड 1910 पढ़ती है।';
+	@override String get music => 'पृष्ठभूमि संगीत';
+	@override String get noMusic => 'बिना संगीत';
+	@override String speedShort({required Object speed}) => '×${speed}';
+	@override String speed({required Object speed}) => 'गति ×${speed}';
+	@override String get repeat => 'अध्याय दोहराओ';
+	@override String get sleepTimer => 'टाइमर';
+	@override String sleepIn({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} मिनट में',
+		other: '${n} मिनट में',
+	);
+	@override String get sleepAtEnd => 'अध्याय के अंत में';
+	@override String get sleepOff => 'रद्द करो';
+	@override String sleepUntil({required Object time}) => '${time} पर रुकेगा';
+	@override String get sleepAfterThis => 'अध्याय के अंत में रुकेगा';
+	@override String get offline => 'नेटवर्क नहीं है';
+	@override String get offlineText => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है।';
+	@override String get phoneVoice => 'फ़ोन की आवाज़ में सुनो';
 }
 
 // Path: bible.v2
@@ -6719,6 +6749,35 @@ extension on TranslationsHi {
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} मि. ${s} से.',
 			'bible.listen.hours' => ({required Object h, required Object m, required Object s}) => '${h} घं. ${m} मि. ${s} से.',
 			'bible.listen.cover' => ({required Object book, required Object chapter}) => '${book} ${chapter}',
+			'bible.listen.collapse' => 'छोटा करो',
+			'bible.listen.more' => 'और विकल्प',
+			'bible.listen.share' => 'साझा करो',
+			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.choose' => 'पुस्तक और अध्याय चुनो',
+			'bible.listen.source' => 'LSG · Trésorsonore',
+			'bible.listen.sourceVoice' => 'LSG · केवल आवाज़',
+			'bible.listen.variants' => 'रिकॉर्डिंग',
+			'bible.listen.variantMain' => 'मुख्य संस्करण',
+			'bible.listen.variantVoice' => 'केवल आवाज़',
+			'bible.listen.read' => 'पढ़ो',
+			'bible.listen.voiceChip' => 'Trésorsonore',
+			'bible.listen.voiceInfo' => 'Trésorsonore की आवाज़ लुई सेगोंड 1910 पढ़ती है।',
+			_ => null,
+		} ?? switch (path) {
+			'bible.listen.music' => 'पृष्ठभूमि संगीत',
+			'bible.listen.noMusic' => 'बिना संगीत',
+			'bible.listen.speedShort' => ({required Object speed}) => '×${speed}',
+			'bible.listen.speed' => ({required Object speed}) => 'गति ×${speed}',
+			'bible.listen.repeat' => 'अध्याय दोहराओ',
+			'bible.listen.sleepTimer' => 'टाइमर',
+			'bible.listen.sleepIn' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} मिनट में', other: '${n} मिनट में', ), 
+			'bible.listen.sleepAtEnd' => 'अध्याय के अंत में',
+			'bible.listen.sleepOff' => 'रद्द करो',
+			'bible.listen.sleepUntil' => ({required Object time}) => '${time} पर रुकेगा',
+			'bible.listen.sleepAfterThis' => 'अध्याय के अंत में रुकेगा',
+			'bible.listen.offline' => 'नेटवर्क नहीं है',
+			'bible.listen.offlineText' => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है।',
+			'bible.listen.phoneVoice' => 'फ़ोन की आवाज़ में सुनो',
 			'bible.listeningAt' => ({required Object place, required Object verse}) => '${place} · पद ${verse}',
 			'bible.stopListening' => 'पढ़ना बंद करें',
 			'bible.note' => 'टिप्पणी',
@@ -6732,8 +6791,6 @@ extension on TranslationsHi {
 			'bible.v2.unfavorite' => 'पसंदीदा से हटाओ',
 			'bible.v2.memorize' => 'कंठस्थ करो',
 			'bible.v2.copy' => 'कॉपी करो',
-			_ => null,
-		} ?? switch (path) {
 			'bible.v2.around' => 'आयत के आसपास',
 			'bible.v2.compare' => 'तुलना करो',
 			'bible.v2.references' => 'संदर्भ',
@@ -7219,6 +7276,8 @@ extension on TranslationsHi {
 			'souls.phone' => 'फ़ोन',
 			'souls.place' => 'कहाँ मिले',
 			'souls.metOn' => 'मिलने की तारीख़',
+			_ => null,
+		} ?? switch (path) {
 			'souls.stage' => 'यह व्यक्ति कहाँ तक पहुँचा?',
 			'souls.firstNote' => 'एक नोट (वैकल्पिक)',
 			'souls.noteHint' => 'क्या कहा गया, प्रार्थना विषय…',
@@ -7246,8 +7305,6 @@ extension on TranslationsHi {
 			'souls.csv.name' => 'नाम',
 			'souls.csv.phone' => 'फ़ोन',
 			'souls.csv.place' => 'जगह',
-			_ => null,
-		} ?? switch (path) {
 			'souls.csv.metOn' => 'मिलने की तारीख़',
 			'souls.csv.stage' => 'चरण',
 			'souls.csv.next' => 'अगला संपर्क',
@@ -7733,6 +7790,8 @@ extension on TranslationsHi {
 			'tour.steps.youDiscover.text' => 'कार्यक्रम, हमारी सेवकाई, ऑडियो शिक्षाएँ और समुदाय के दस्तावेज़।',
 			'tour.steps.youSettings.title' => 'सेटिंग्स',
 			'tour.steps.youSettings.text' => 'रिमाइंडर, रूप, भाषा… और जब चाहो ये परिचय फिर से देखने का तरीका।',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.prayerToday.title' => 'आज की प्रार्थना',
 			'tour.steps.prayerToday.text' => 'इस सप्ताह तुमने किन दिनों प्रार्थना की, तुम्हारा प्रार्थना का समय, और अभी शुरू करने वाला एकांत।',
 			'tour.steps.prayerReminders.title' => 'तुम्हारे रिमाइंडर',
@@ -7760,8 +7819,6 @@ extension on TranslationsHi {
 			'tour.steps.ministryLives.title' => 'हमारे संस्थापक और अगुवा',
 			'tour.steps.ministryLives.text' => 'उनका जीवन, उनकी मुख्य तिथियाँ और परमेश्वर ने उनके द्वारा क्या किया।',
 			'tour.steps.ministryMenu.title' => 'हमारा उद्देश्य, मिशनरी, नायक',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.ministryMenu.text' => 'सेवकाई के तीन उद्देश्य, और उन लोगों का जीवन जिन्होंने इसकी सेवा की।',
 			'tour.steps.eventsNext.title' => 'समुदाय के कार्यक्रम',
 			'tour.steps.eventsNext.text' => 'अगला कार्यक्रम यहाँ दिखता है: उसका कार्यक्रम देखने, पंजीकरण करने, रिमाइंडर पाने या कैलेंडर में जोड़ने के लिए उसे छुओ।',

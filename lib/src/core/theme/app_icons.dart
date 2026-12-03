@@ -284,6 +284,11 @@ abstract final class AppIcons {
   static const repeat = PhosphorIconsRegular.repeat;
   static const readChapter = PhosphorIconsRegular.bookOpen;
   static const collapse = PhosphorIconsRegular.caretDown;
+  static const repeatOn = PhosphorIconsFill.repeat;
+  // the « ⋯ » of the listening screen's header (horizontal, like a player)
+  static const moreOptionsRow = PhosphorIconsRegular.dotsThree;
+  // the voice that reads (the « Trésorsonore » chip)
+  static const narrator = PhosphorIconsRegular.microphone;
 
   // Mémorisation des versets
   static const memorize = PhosphorIconsRegular.brain;

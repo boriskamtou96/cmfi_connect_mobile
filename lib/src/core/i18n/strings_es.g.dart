@@ -3717,6 +3717,36 @@ class _Translations$bible$listen$es extends Translations$bible$listen$fr {
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
 	@override String hours({required Object h, required Object m, required Object s}) => '${h} h ${m} min ${s} s';
 	@override String cover({required Object book, required Object chapter}) => '${book} ${chapter}';
+	@override String get collapse => 'Contraer';
+	@override String get more => 'Más opciones';
+	@override String get share => 'Compartir';
+	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String get choose => 'Elegir el libro y el capítulo';
+	@override String get source => 'LSG · Trésorsonore';
+	@override String get sourceVoice => 'LSG · Solo voz';
+	@override String get variants => 'Grabación';
+	@override String get variantMain => 'Versión principal';
+	@override String get variantVoice => 'Solo voz';
+	@override String get read => 'Leer';
+	@override String get voiceChip => 'Trésorsonore';
+	@override String get voiceInfo => 'La voz de Trésorsonore lee la Louis Segond 1910.';
+	@override String get music => 'Música de fondo';
+	@override String get noMusic => 'Sin música';
+	@override String speedShort({required Object speed}) => '×${speed}';
+	@override String speed({required Object speed}) => 'Velocidad ×${speed}';
+	@override String get repeat => 'Repetir el capítulo';
+	@override String get sleepTimer => 'Temporizador';
+	@override String sleepIn({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: 'En ${n} min',
+		other: 'En ${n} min',
+	);
+	@override String get sleepAtEnd => 'Fin del capítulo';
+	@override String get sleepOff => 'Cancelar';
+	@override String sleepUntil({required Object time}) => 'Se detiene a las ${time}';
+	@override String get sleepAfterThis => 'Se detiene al final del capítulo';
+	@override String get offline => 'Sin red';
+	@override String get offlineText => 'Este capítulo aún no está en tu teléfono.';
+	@override String get phoneVoice => 'Escuchar con la voz del teléfono';
 }
 
 // Path: bible.v2
@@ -6720,6 +6750,35 @@ extension on TranslationsEs {
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
 			'bible.listen.hours' => ({required Object h, required Object m, required Object s}) => '${h} h ${m} min ${s} s',
 			'bible.listen.cover' => ({required Object book, required Object chapter}) => '${book} ${chapter}',
+			'bible.listen.collapse' => 'Contraer',
+			'bible.listen.more' => 'Más opciones',
+			'bible.listen.share' => 'Compartir',
+			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.choose' => 'Elegir el libro y el capítulo',
+			'bible.listen.source' => 'LSG · Trésorsonore',
+			'bible.listen.sourceVoice' => 'LSG · Solo voz',
+			'bible.listen.variants' => 'Grabación',
+			'bible.listen.variantMain' => 'Versión principal',
+			'bible.listen.variantVoice' => 'Solo voz',
+			'bible.listen.read' => 'Leer',
+			'bible.listen.voiceChip' => 'Trésorsonore',
+			'bible.listen.voiceInfo' => 'La voz de Trésorsonore lee la Louis Segond 1910.',
+			_ => null,
+		} ?? switch (path) {
+			'bible.listen.music' => 'Música de fondo',
+			'bible.listen.noMusic' => 'Sin música',
+			'bible.listen.speedShort' => ({required Object speed}) => '×${speed}',
+			'bible.listen.speed' => ({required Object speed}) => 'Velocidad ×${speed}',
+			'bible.listen.repeat' => 'Repetir el capítulo',
+			'bible.listen.sleepTimer' => 'Temporizador',
+			'bible.listen.sleepIn' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'En ${n} min', other: 'En ${n} min', ), 
+			'bible.listen.sleepAtEnd' => 'Fin del capítulo',
+			'bible.listen.sleepOff' => 'Cancelar',
+			'bible.listen.sleepUntil' => ({required Object time}) => 'Se detiene a las ${time}',
+			'bible.listen.sleepAfterThis' => 'Se detiene al final del capítulo',
+			'bible.listen.offline' => 'Sin red',
+			'bible.listen.offlineText' => 'Este capítulo aún no está en tu teléfono.',
+			'bible.listen.phoneVoice' => 'Escuchar con la voz del teléfono',
 			'bible.listeningAt' => ({required Object place, required Object verse}) => '${place} · versículo ${verse}',
 			'bible.stopListening' => 'Detener la lectura',
 			'bible.note' => 'Nota',
@@ -6733,8 +6792,6 @@ extension on TranslationsEs {
 			'bible.v2.unfavorite' => 'Quitar de favoritos',
 			'bible.v2.memorize' => 'Memorizar',
 			'bible.v2.copy' => 'Copiar',
-			_ => null,
-		} ?? switch (path) {
 			'bible.v2.around' => 'Alrededor del versículo',
 			'bible.v2.compare' => 'Comparar',
 			'bible.v2.references' => 'Referencias',
@@ -7220,6 +7277,8 @@ extension on TranslationsEs {
 			'souls.phone' => 'Teléfono',
 			'souls.place' => 'Dónde se conocieron',
 			'souls.metOn' => 'Conocido(a) el',
+			_ => null,
+		} ?? switch (path) {
 			'souls.stage' => '¿En qué punto está?',
 			'souls.firstNote' => 'Una nota (opcional)',
 			'souls.noteHint' => 'Lo que se dijo, motivos de oración…',
@@ -7247,8 +7306,6 @@ extension on TranslationsEs {
 			'souls.csv.name' => 'Nombre',
 			'souls.csv.phone' => 'Teléfono',
 			'souls.csv.place' => 'Lugar',
-			_ => null,
-		} ?? switch (path) {
 			'souls.csv.metOn' => 'Conocido el',
 			'souls.csv.stage' => 'Etapa',
 			'souls.csv.next' => 'Próximo contacto',
@@ -7734,6 +7791,8 @@ extension on TranslationsEs {
 			'tour.steps.youDiscover.text' => 'Los eventos, nuestro ministerio, las enseñanzas en audio y los documentos de la comunidad.',
 			'tour.steps.youSettings.title' => 'Ajustes',
 			'tour.steps.youSettings.text' => 'Recordatorios, apariencia, idioma… y una forma de volver a ver estas presentaciones cuando quieras.',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.prayerToday.title' => 'Tu oración de hoy',
 			'tour.steps.prayerToday.text' => 'Los días que oraste esta semana, tu tiempo de oración y el retiro que toca empezar.',
 			'tour.steps.prayerReminders.title' => 'Tus recordatorios',
@@ -7761,8 +7820,6 @@ extension on TranslationsEs {
 			'tour.steps.ministryLives.title' => 'Nuestro fundador y nuestro líder',
 			'tour.steps.ministryLives.text' => 'Su vida, sus fechas clave y lo que Dios hizo a través de ellos.',
 			'tour.steps.ministryMenu.title' => 'Nuestro propósito, misioneros y héroes',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.ministryMenu.text' => 'Los tres propósitos del ministerio y la vida de quienes lo sirvieron.',
 			'tour.steps.eventsNext.title' => 'Los eventos de la comunidad',
 			'tour.steps.eventsNext.text' => 'El próximo aparece aquí: tócalo para ver su programa, inscribirte, recibir un recordatorio o añadirlo a tu calendario.',

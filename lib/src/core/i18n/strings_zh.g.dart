@@ -3610,6 +3610,35 @@ class _Translations$bible$listen$zh extends Translations$bible$listen$fr {
 	@override String minutes({required Object m, required Object s}) => '${m} 分 ${s} 秒';
 	@override String hours({required Object h, required Object m, required Object s}) => '${h} 小时 ${m} 分 ${s} 秒';
 	@override String cover({required Object book, required Object chapter}) => '${book} ${chapter}';
+	@override String get collapse => '收起';
+	@override String get more => '更多选项';
+	@override String get share => '分享';
+	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String get choose => '选择书卷和章';
+	@override String get source => 'LSG · Trésorsonore';
+	@override String get sourceVoice => 'LSG · 纯人声';
+	@override String get variants => '录音';
+	@override String get variantMain => '主版本';
+	@override String get variantVoice => '纯人声';
+	@override String get read => '阅读';
+	@override String get voiceChip => 'Trésorsonore';
+	@override String get voiceInfo => 'Trésorsonore 的声音朗读路易·瑟贡 1910 译本。';
+	@override String get music => '背景音乐';
+	@override String get noMusic => '无音乐';
+	@override String speedShort({required Object speed}) => '×${speed}';
+	@override String speed({required Object speed}) => '速度 ×${speed}';
+	@override String get repeat => '重复本章';
+	@override String get sleepTimer => '定时';
+	@override String sleepIn({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '${n} 分钟后',
+	);
+	@override String get sleepAtEnd => '本章结束时';
+	@override String get sleepOff => '取消';
+	@override String sleepUntil({required Object time}) => '${time} 停止';
+	@override String get sleepAfterThis => '本章结束时停止';
+	@override String get offline => '没有网络';
+	@override String get offlineText => '本章还没有保存在你的手机上。';
+	@override String get phoneVoice => '用手机的声音收听';
 }
 
 // Path: bible.v2
@@ -6591,6 +6620,35 @@ extension on TranslationsZh {
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} 分 ${s} 秒',
 			'bible.listen.hours' => ({required Object h, required Object m, required Object s}) => '${h} 小时 ${m} 分 ${s} 秒',
 			'bible.listen.cover' => ({required Object book, required Object chapter}) => '${book} ${chapter}',
+			'bible.listen.collapse' => '收起',
+			'bible.listen.more' => '更多选项',
+			'bible.listen.share' => '分享',
+			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.choose' => '选择书卷和章',
+			'bible.listen.source' => 'LSG · Trésorsonore',
+			'bible.listen.sourceVoice' => 'LSG · 纯人声',
+			'bible.listen.variants' => '录音',
+			'bible.listen.variantMain' => '主版本',
+			'bible.listen.variantVoice' => '纯人声',
+			'bible.listen.read' => '阅读',
+			'bible.listen.voiceChip' => 'Trésorsonore',
+			'bible.listen.voiceInfo' => 'Trésorsonore 的声音朗读路易·瑟贡 1910 译本。',
+			_ => null,
+		} ?? switch (path) {
+			'bible.listen.music' => '背景音乐',
+			'bible.listen.noMusic' => '无音乐',
+			'bible.listen.speedShort' => ({required Object speed}) => '×${speed}',
+			'bible.listen.speed' => ({required Object speed}) => '速度 ×${speed}',
+			'bible.listen.repeat' => '重复本章',
+			'bible.listen.sleepTimer' => '定时',
+			'bible.listen.sleepIn' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 分钟后', ), 
+			'bible.listen.sleepAtEnd' => '本章结束时',
+			'bible.listen.sleepOff' => '取消',
+			'bible.listen.sleepUntil' => ({required Object time}) => '${time} 停止',
+			'bible.listen.sleepAfterThis' => '本章结束时停止',
+			'bible.listen.offline' => '没有网络',
+			'bible.listen.offlineText' => '本章还没有保存在你的手机上。',
+			'bible.listen.phoneVoice' => '用手机的声音收听',
 			'bible.listeningAt' => ({required Object place, required Object verse}) => '${place} · 第 ${verse} 节',
 			'bible.stopListening' => '停止朗读',
 			'bible.note' => '注释',
@@ -6604,8 +6662,6 @@ extension on TranslationsZh {
 			'bible.v2.unfavorite' => '取消收藏',
 			'bible.v2.memorize' => '背诵',
 			'bible.v2.copy' => '复制',
-			_ => null,
-		} ?? switch (path) {
 			'bible.v2.around' => '经文上下文',
 			'bible.v2.compare' => '比较',
 			'bible.v2.references' => '串珠经文',
@@ -7091,6 +7147,8 @@ extension on TranslationsZh {
 			'souls.phone' => '电话',
 			'souls.place' => '在哪里认识',
 			'souls.metOn' => '认识日期',
+			_ => null,
+		} ?? switch (path) {
 			'souls.stage' => '此人目前的状况？',
 			'souls.firstNote' => '备注（可选）',
 			'souls.noteHint' => '谈话内容、代祷事项…',
@@ -7118,8 +7176,6 @@ extension on TranslationsZh {
 			'souls.csv.name' => '姓名',
 			'souls.csv.phone' => '电话',
 			'souls.csv.place' => '地点',
-			_ => null,
-		} ?? switch (path) {
 			'souls.csv.metOn' => '认识日期',
 			'souls.csv.stage' => '阶段',
 			'souls.csv.next' => '下次联系',
@@ -7605,6 +7661,8 @@ extension on TranslationsZh {
 			'tour.steps.youDiscover.text' => '活动、我们的事工、音频教导和团契的文档。',
 			'tour.steps.youSettings.title' => '设置',
 			'tour.steps.youSettings.text' => '提醒、外观、语言……还可以随时重新查看这些介绍。',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.prayerToday.title' => '今天的祷告',
 			'tour.steps.prayerToday.text' => '本周你祷告的日子、你的祷告时间，以及现在可以开始的退修祷告。',
 			'tour.steps.prayerReminders.title' => '你的提醒',
@@ -7632,8 +7690,6 @@ extension on TranslationsZh {
 			'tour.steps.ministryLives.title' => '我们的创始人和领袖',
 			'tour.steps.ministryLives.text' => '他们的生平、重要日期，以及神借着他们所成就的事。',
 			'tour.steps.ministryMenu.title' => '我们的目标、宣教士和英雄',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.ministryMenu.text' => '事工的三大目标，以及服事它的人的生平。',
 			'tour.steps.eventsNext.title' => '团契活动',
 			'tour.steps.eventsNext.text' => '下一个活动显示在这里：点它查看日程、报名、接收提醒或加入你的日历。',

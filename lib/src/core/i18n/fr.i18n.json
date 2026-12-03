@@ -1958,6 +1958,23 @@
         "quoteOffline": "Le texte du passage n'est pas disponible sans connexion.",
         "invalidLink": "Ce lien ne mène à aucun passage.",
         "deleteFailed": "La note n'a pas pu être supprimée. Réessaie."
+      },
+      "tags": {
+        "title": "Étiquettes",
+        "newTag": "Nouvelle étiquette",
+        "add": "Ajouter",
+        "empty": "Aucune étiquette pour l'instant. Touche un verset, puis Étiquette.",
+        "noVerses": "Aucun verset avec cette étiquette.",
+        "rename": "Renommer",
+        "renameTitle": "Renommer l'étiquette",
+        "delete": "Supprimer",
+        "deleteTitle": "Supprimer cette étiquette ?",
+        "deleteText": "Les versets ne perdent que l'étiquette.",
+        "more": "Options de l'étiquette {name}",
+        "mergeTitle": "Réunir deux étiquettes ?",
+        "mergeText": "« {name} » existe déjà. Les versets des deux étiquettes seront réunis.",
+        "merge": "Réunir",
+        "offline": "Texte indisponible sans connexion"
       }
     }
   },

@@ -17,6 +17,7 @@ import '../features/bible/presentation/bible_marks_screen.dart';
 import '../features/bible/presentation/bible_plan_screen.dart';
 import '../features/bible/presentation/bible_screen.dart';
 import '../features/bible/presentation/bible_search_screen.dart';
+import '../features/bible/presentation/bible_tags_screen.dart';
 import '../features/bible/presentation/concordance_screen.dart';
 import '../features/bible/presentation/memory_review_screen.dart';
 import '../features/bible/presentation/memory_screen.dart';
@@ -207,6 +208,17 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       path: '/bible/note',
       page: NoteEditorRoute.page,
+      guards: [authGuard],
+    ),
+    // the tags of « Mes versets », and the verses of one (?name=Prière)
+    AutoRoute(
+      path: '/bible/tags',
+      page: BibleTagsRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/bible/tags/verses',
+      page: BibleTagVersesRoute.page,
       guards: [authGuard],
     ),
     AutoRoute(path: '/journey', page: JourneyRoute.page, guards: [authGuard]),

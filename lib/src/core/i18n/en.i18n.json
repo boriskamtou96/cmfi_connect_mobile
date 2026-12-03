@@ -1959,6 +1959,23 @@
         "quoteOffline": "The text of the passage is not available offline.",
         "invalidLink": "This link does not lead to any passage.",
         "deleteFailed": "The note could not be deleted. Try again."
+      },
+      "tags": {
+        "title": "Tags",
+        "newTag": "New tag",
+        "add": "Add",
+        "empty": "No tags yet. Tap a verse, then Tag.",
+        "noVerses": "No verses with this tag.",
+        "rename": "Rename",
+        "renameTitle": "Rename the tag",
+        "delete": "Delete",
+        "deleteTitle": "Delete this tag?",
+        "deleteText": "The verses only lose the tag.",
+        "more": "Options for tag {name}",
+        "mergeTitle": "Merge two tags?",
+        "mergeText": "\"{name}\" already exists. The verses of both tags will be merged.",
+        "merge": "Merge",
+        "offline": "Text unavailable offline"
       }
     }
   },

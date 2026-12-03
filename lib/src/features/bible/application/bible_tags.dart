@@ -108,17 +108,20 @@ class BibleTags extends _$BibleTags {
     await _save();
   }
 
-  /// Renames a tag; merges into the existing one when [to] already exists.
+  /// Renames a tag; merges into the existing one when [to] already exists
+  /// (another tag, ignoring case). Only the case may change: « foi » → « Foi ».
   Future<void> rename(String from, String to) async {
     final target = normalize(to);
     final source = _existing(from);
     if (target == null || source == null) {
       return;
     }
-    final target2 = _existing(target) ?? target;
+    final other = _existing(target);
+    // the same tag spelled otherwise is a new spelling, not a merge
+    final spelling = other == null || other == source ? target : other;
     final names = <String>[];
     for (final name in state.names) {
-      final next = name == source ? target2 : name;
+      final next = name == source ? spelling : name;
       if (!names.contains(next)) {
         names.add(next);
       }
@@ -127,7 +130,7 @@ class BibleTags extends _$BibleTags {
     for (final entry in state.byVerse.entries) {
       final tags = <String>[];
       for (final tag in entry.value) {
-        final next = tag == source ? target2 : tag;
+        final next = tag == source ? spelling : tag;
         if (!tags.contains(next)) {
           tags.add(next);
         }

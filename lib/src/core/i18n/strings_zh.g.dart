@@ -3617,6 +3617,7 @@ class _Translations$bible$v2$zh extends Translations$bible$v2$fr {
 	@override String get seeTags => '查看标签';
 	@override String get tabs => '你对这些经文要做的事';
 	@override late final _Translations$bible$v2$editor$zh editor = _Translations$bible$v2$editor$zh._(_root);
+	@override late final _Translations$bible$v2$tags$zh tags = _Translations$bible$v2$tags$zh._(_root);
 }
 
 // Path: seekFirst.shield
@@ -4320,6 +4321,30 @@ class _Translations$bible$v2$editor$zh extends Translations$bible$v2$editor$fr {
 	@override String get quoteOffline => '离线时无法显示这段经文的文字。';
 	@override String get invalidLink => '此链接没有指向任何经文段落。';
 	@override String get deleteFailed => '无法删除笔记，请再试一次。';
+}
+
+// Path: bible.v2.tags
+class _Translations$bible$v2$tags$zh extends Translations$bible$v2$tags$fr {
+	_Translations$bible$v2$tags$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '标签';
+	@override String get newTag => '新标签';
+	@override String get add => '添加';
+	@override String get empty => '还没有标签。点按经文，再选择标签。';
+	@override String get noVerses => '没有带此标签的经文。';
+	@override String get rename => '重命名';
+	@override String get renameTitle => '重命名标签';
+	@override String get delete => '删除';
+	@override String get deleteTitle => '删除此标签？';
+	@override String get deleteText => '经文只会失去这个标签。';
+	@override String more({required Object name}) => '标签“${name}”的选项';
+	@override String get mergeTitle => '合并两个标签？';
+	@override String mergeText({required Object name}) => '“${name}”已存在。两个标签的经文将合并。';
+	@override String get merge => '合并';
+	@override String get offline => '离线时无法显示经文';
 }
 
 // Path: journey.steps.firstReport
@@ -6507,6 +6532,21 @@ extension on TranslationsZh {
 			'bible.v2.editor.quoteOffline' => '离线时无法显示这段经文的文字。',
 			'bible.v2.editor.invalidLink' => '此链接没有指向任何经文段落。',
 			'bible.v2.editor.deleteFailed' => '无法删除笔记，请再试一次。',
+			'bible.v2.tags.title' => '标签',
+			'bible.v2.tags.newTag' => '新标签',
+			'bible.v2.tags.add' => '添加',
+			'bible.v2.tags.empty' => '还没有标签。点按经文，再选择标签。',
+			'bible.v2.tags.noVerses' => '没有带此标签的经文。',
+			'bible.v2.tags.rename' => '重命名',
+			'bible.v2.tags.renameTitle' => '重命名标签',
+			'bible.v2.tags.delete' => '删除',
+			'bible.v2.tags.deleteTitle' => '删除此标签？',
+			'bible.v2.tags.deleteText' => '经文只会失去这个标签。',
+			'bible.v2.tags.more' => ({required Object name}) => '标签“${name}”的选项',
+			'bible.v2.tags.mergeTitle' => '合并两个标签？',
+			'bible.v2.tags.mergeText' => ({required Object name}) => '“${name}”已存在。两个标签的经文将合并。',
+			'bible.v2.tags.merge' => '合并',
+			'bible.v2.tags.offline' => '离线时无法显示经文',
 			'profilePhoto.title' => '头像',
 			'profilePhoto.add' => '添加头像',
 			'profilePhoto.change' => '更换头像',
@@ -6996,6 +7036,8 @@ extension on TranslationsZh {
 			'fasts.until' => ({required Object date}) => '直到 ${date}',
 			'fasts.hoursLeft' => ({required Object h, required Object m}) => '${h} 小时 ${m}',
 			'fasts.minutesLeft' => ({required Object m}) => '${m} 分钟',
+			_ => null,
+		} ?? switch (path) {
 			'fasts.dayOf' => ({required Object day, required Object total}) => '第 ${day} 天，共 ${total} 天',
 			'fasts.dayEnds' => ({required Object time}) => '今天的禁食在 ${time} 结束',
 			'fasts.stop' => '结束禁食',
@@ -7011,8 +7053,6 @@ extension on TranslationsZh {
 			'fasts.endBody' => '愿主垂听你的祷告。',
 			'fasts.channel' => '我的禁食',
 			'fasts.homeTitle' => ({required Object day, required Object total}) => '禁食 · 第 ${day}/${total} 天',
-			_ => null,
-		} ?? switch (path) {
 			'fasts.homeText' => ({required Object time}) => '今天在 ${time} 结束',
 			'received.title' => '收到的报告',
 			'received.subtitle' => '你的门徒在应用中发送',

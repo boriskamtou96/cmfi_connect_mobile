@@ -65,6 +65,33 @@ void main() {
     expect(state().byVerse, isEmpty);
   });
 
+  test('rename can change only the case of a tag', () async {
+    final tags = container.read(bibleTagsProvider.notifier);
+    await tags.toggle([const BibleRef('JHN', 3, 16)], 'foi');
+    await tags.create('Prière');
+    await tags.rename('foi', 'Foi');
+    expect(state().names, ['Foi', 'Prière']);
+    expect(state().byVerse['JHN.3.16'], ['Foi']);
+    expect(tags.versesOf('foi'), ['JHN.3.16']);
+  });
+
+  test('a valid stored state is read back', () async {
+    await start({
+      'bible_tags':
+          '{"names":["Foi","Prière","Vide"],'
+          '"byVerse":{"JHN.3.16":["Foi","Prière"],"GEN.1.1":["Foi"],'
+          '"PSA.23.1":[]}}',
+    });
+    expect(state().names, ['Foi', 'Prière', 'Vide']);
+    expect(state().byVerse, {
+      'JHN.3.16': ['Foi', 'Prière'],
+      'GEN.1.1': ['Foi'],
+    });
+    final tags = container.read(bibleTagsProvider.notifier);
+    expect(tags.counts(), {'Foi': 2, 'Prière': 1, 'Vide': 0});
+    expect(tags.versesOf('Foi'), ['GEN.1.1', 'JHN.3.16']);
+  });
+
   test('a broken stored value gives an empty state', () async {
     await start({'bible_tags': '{nope'});
     expect(state().names, isEmpty);

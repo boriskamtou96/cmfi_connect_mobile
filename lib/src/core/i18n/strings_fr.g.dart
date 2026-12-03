@@ -7828,6 +7828,7 @@ class Translations$bible$v2$fr {
 	String get tabs => 'Ce que tu fais de ces versets';
 
 	late final Translations$bible$v2$editor$fr editor = Translations$bible$v2$editor$fr.internal(_root);
+	late final Translations$bible$v2$tags$fr tags = Translations$bible$v2$tags$fr.internal(_root);
 }
 
 // Path: seekFirst.shield
@@ -9045,6 +9046,60 @@ class Translations$bible$v2$editor$fr {
 
 	/// fr: 'La note n'a pas pu être supprimée. Réessaie.'
 	String get deleteFailed => 'La note n\'a pas pu être supprimée. Réessaie.';
+}
+
+// Path: bible.v2.tags
+class Translations$bible$v2$tags$fr {
+	Translations$bible$v2$tags$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Étiquettes'
+	String get title => 'Étiquettes';
+
+	/// fr: 'Nouvelle étiquette'
+	String get newTag => 'Nouvelle étiquette';
+
+	/// fr: 'Ajouter'
+	String get add => 'Ajouter';
+
+	/// fr: 'Aucune étiquette pour l'instant. Touche un verset, puis Étiquette.'
+	String get empty => 'Aucune étiquette pour l\'instant. Touche un verset, puis Étiquette.';
+
+	/// fr: 'Aucun verset avec cette étiquette.'
+	String get noVerses => 'Aucun verset avec cette étiquette.';
+
+	/// fr: 'Renommer'
+	String get rename => 'Renommer';
+
+	/// fr: 'Renommer l'étiquette'
+	String get renameTitle => 'Renommer l\'étiquette';
+
+	/// fr: 'Supprimer'
+	String get delete => 'Supprimer';
+
+	/// fr: 'Supprimer cette étiquette ?'
+	String get deleteTitle => 'Supprimer cette étiquette ?';
+
+	/// fr: 'Les versets ne perdent que l'étiquette.'
+	String get deleteText => 'Les versets ne perdent que l\'étiquette.';
+
+	/// fr: 'Options de l'étiquette {name}'
+	String more({required Object name}) => 'Options de l\'étiquette ${name}';
+
+	/// fr: 'Réunir deux étiquettes ?'
+	String get mergeTitle => 'Réunir deux étiquettes ?';
+
+	/// fr: '« {name} » existe déjà. Les versets des deux étiquettes seront réunis.'
+	String mergeText({required Object name}) => '« ${name} » existe déjà. Les versets des deux étiquettes seront réunis.';
+
+	/// fr: 'Réunir'
+	String get merge => 'Réunir';
+
+	/// fr: 'Texte indisponible sans connexion'
+	String get offline => 'Texte indisponible sans connexion';
 }
 
 // Path: journey.steps.firstReport
@@ -11460,6 +11515,21 @@ extension on Translations {
 			'bible.v2.editor.quoteOffline' => 'Le texte du passage n\'est pas disponible sans connexion.',
 			'bible.v2.editor.invalidLink' => 'Ce lien ne mène à aucun passage.',
 			'bible.v2.editor.deleteFailed' => 'La note n\'a pas pu être supprimée. Réessaie.',
+			'bible.v2.tags.title' => 'Étiquettes',
+			'bible.v2.tags.newTag' => 'Nouvelle étiquette',
+			'bible.v2.tags.add' => 'Ajouter',
+			'bible.v2.tags.empty' => 'Aucune étiquette pour l\'instant. Touche un verset, puis Étiquette.',
+			'bible.v2.tags.noVerses' => 'Aucun verset avec cette étiquette.',
+			'bible.v2.tags.rename' => 'Renommer',
+			'bible.v2.tags.renameTitle' => 'Renommer l\'étiquette',
+			'bible.v2.tags.delete' => 'Supprimer',
+			'bible.v2.tags.deleteTitle' => 'Supprimer cette étiquette ?',
+			'bible.v2.tags.deleteText' => 'Les versets ne perdent que l\'étiquette.',
+			'bible.v2.tags.more' => ({required Object name}) => 'Options de l\'étiquette ${name}',
+			'bible.v2.tags.mergeTitle' => 'Réunir deux étiquettes ?',
+			'bible.v2.tags.mergeText' => ({required Object name}) => '« ${name} » existe déjà. Les versets des deux étiquettes seront réunis.',
+			'bible.v2.tags.merge' => 'Réunir',
+			'bible.v2.tags.offline' => 'Texte indisponible sans connexion',
 			'profilePhoto.title' => 'Photo de profil',
 			'profilePhoto.add' => 'Ajouter une photo de profil',
 			'profilePhoto.change' => 'Changer la photo de profil',
@@ -11949,6 +12019,8 @@ extension on Translations {
 			'fasts.until' => ({required Object date}) => 'Jusqu\'au ${date}',
 			'fasts.hoursLeft' => ({required Object h, required Object m}) => '${h} h ${m}',
 			'fasts.minutesLeft' => ({required Object m}) => '${m} min',
+			_ => null,
+		} ?? switch (path) {
 			'fasts.dayOf' => ({required Object day, required Object total}) => 'Jour ${day} sur ${total}',
 			'fasts.dayEnds' => ({required Object time}) => 'Ce jour s\'achève à ${time}',
 			'fasts.stop' => 'Rompre le jeûne',
@@ -11964,8 +12036,6 @@ extension on Translations {
 			'fasts.endBody' => 'Que le Seigneur exauce tes prières.',
 			'fasts.channel' => 'Mes jeûnes',
 			'fasts.homeTitle' => ({required Object day, required Object total}) => 'Jeûne · jour ${day} sur ${total}',
-			_ => null,
-		} ?? switch (path) {
 			'fasts.homeText' => ({required Object time}) => 'Ce jour s\'achève à ${time}',
 			'received.title' => 'Comptes rendus reçus',
 			'received.subtitle' => 'Envoyés par tes disciples dans l\'app',

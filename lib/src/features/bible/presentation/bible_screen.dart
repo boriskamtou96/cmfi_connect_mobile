@@ -54,6 +54,7 @@ import 'widgets/bible_versions_sheet.dart';
 import 'widgets/chapter_view.dart';
 import 'widgets/cross_references_sheet.dart';
 import 'widgets/sliding_title.dart';
+import 'widgets/tag_sheet.dart';
 import 'widgets/verse_actions.dart';
 import 'widgets/verse_panel.dart';
 
@@ -279,6 +280,13 @@ class _Reader extends HookConsumerWidget {
       );
     }
 
+    // the dot of a verse: its tags
+    Future<void> openTagsOf(BibleVerse verse) => showTagSheet(
+      context,
+      verses: [BibleRef(current.book, current.chapter, verse.number)],
+      label: label([verse]),
+    );
+
     Future<void> act(VerseAction action, [BuildContext? anchor]) async {
       final verses = selectedVerses();
       if (verses.isEmpty) {
@@ -408,8 +416,14 @@ class _Reader extends HookConsumerWidget {
             ),
           );
         case TagVerses():
-          // Task 7: the tag sheet
-          return;
+          await showTagSheet(
+            context,
+            verses: [
+              for (final verse in verses)
+                BibleRef(current.book, current.chapter, verse.number),
+            ],
+            label: label(verses),
+          );
         case CompareVerses():
           // Task 8: the passage in other versions
           return;
@@ -513,16 +527,11 @@ class _Reader extends HookConsumerWidget {
                                 .read(bibleFocusProvider.notifier)
                                 .clear,
                             onTapVerse: toggle,
-                            // the feather opens the note; the tags (Task 7)
-                            // and « Autour » (Task 9) come later: until then
-                            // a tap on their sign selects the verse
+                            // the feather opens the note, the dot the tags
                             onTapSign: v2
-                                ? (verse, sign) {
-                                    if (sign == VerseSign.note) {
-                                      openNoteOf(verse);
-                                    } else {
-                                      toggle(verse);
-                                    }
+                                ? (verse, sign) => switch (sign) {
+                                    VerseSign.note => openNoteOf(verse),
+                                    VerseSign.tag => openTagsOf(verse),
                                   }
                                 : null,
                             // the panel closes on a tap beside the verses

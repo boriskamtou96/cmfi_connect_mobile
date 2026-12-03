@@ -4122,6 +4122,7 @@ class _Translations$bible$v2$ar extends Translations$bible$v2$fr {
 	@override String get seeTags => 'اعرض الوسوم';
 	@override String get tabs => 'ما تفعله بهذه الآيات';
 	@override late final _Translations$bible$v2$editor$ar editor = _Translations$bible$v2$editor$ar._(_root);
+	@override late final _Translations$bible$v2$tags$ar tags = _Translations$bible$v2$tags$ar._(_root);
 }
 
 // Path: seekFirst.shield
@@ -4929,6 +4930,30 @@ class _Translations$bible$v2$editor$ar extends Translations$bible$v2$editor$fr {
 	@override String get quoteOffline => 'نص المقطع غير متاح بدون اتصال.';
 	@override String get invalidLink => 'هذا الرابط لا يؤدي إلى أي مقطع.';
 	@override String get deleteFailed => 'تعذّر حذف الملاحظة. حاول مرة أخرى.';
+}
+
+// Path: bible.v2.tags
+class _Translations$bible$v2$tags$ar extends Translations$bible$v2$tags$fr {
+	_Translations$bible$v2$tags$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'الوسوم';
+	@override String get newTag => 'وسم جديد';
+	@override String get add => 'إضافة';
+	@override String get empty => 'لا توجد وسوم بعد. المس آية ثم وسم.';
+	@override String get noVerses => 'لا توجد آيات بهذا الوسم.';
+	@override String get rename => 'إعادة التسمية';
+	@override String get renameTitle => 'إعادة تسمية الوسم';
+	@override String get delete => 'حذف';
+	@override String get deleteTitle => 'حذف هذا الوسم؟';
+	@override String get deleteText => 'الآيات تفقد الوسم فقط.';
+	@override String more({required Object name}) => 'خيارات الوسم ${name}';
+	@override String get mergeTitle => 'دمج وسمين؟';
+	@override String mergeText({required Object name}) => '«${name}» موجود مسبقًا. سيتم دمج آيات الوسمين.';
+	@override String get merge => 'دمج';
+	@override String get offline => 'النص غير متاح دون اتصال';
 }
 
 // Path: journey.steps.firstReport
@@ -7116,6 +7141,21 @@ extension on TranslationsAr {
 			'bible.v2.editor.quoteOffline' => 'نص المقطع غير متاح بدون اتصال.',
 			'bible.v2.editor.invalidLink' => 'هذا الرابط لا يؤدي إلى أي مقطع.',
 			'bible.v2.editor.deleteFailed' => 'تعذّر حذف الملاحظة. حاول مرة أخرى.',
+			'bible.v2.tags.title' => 'الوسوم',
+			'bible.v2.tags.newTag' => 'وسم جديد',
+			'bible.v2.tags.add' => 'إضافة',
+			'bible.v2.tags.empty' => 'لا توجد وسوم بعد. المس آية ثم وسم.',
+			'bible.v2.tags.noVerses' => 'لا توجد آيات بهذا الوسم.',
+			'bible.v2.tags.rename' => 'إعادة التسمية',
+			'bible.v2.tags.renameTitle' => 'إعادة تسمية الوسم',
+			'bible.v2.tags.delete' => 'حذف',
+			'bible.v2.tags.deleteTitle' => 'حذف هذا الوسم؟',
+			'bible.v2.tags.deleteText' => 'الآيات تفقد الوسم فقط.',
+			'bible.v2.tags.more' => ({required Object name}) => 'خيارات الوسم ${name}',
+			'bible.v2.tags.mergeTitle' => 'دمج وسمين؟',
+			'bible.v2.tags.mergeText' => ({required Object name}) => '«${name}» موجود مسبقًا. سيتم دمج آيات الوسمين.',
+			'bible.v2.tags.merge' => 'دمج',
+			'bible.v2.tags.offline' => 'النص غير متاح دون اتصال',
 			'profilePhoto.title' => 'صورة الملف الشخصي',
 			'profilePhoto.add' => 'إضافة صورة للملف الشخصي',
 			'profilePhoto.change' => 'تغيير صورة الملف الشخصي',
@@ -7605,6 +7645,8 @@ extension on TranslationsAr {
 			'fasts.until' => ({required Object date}) => 'حتى ${date}',
 			'fasts.hoursLeft' => ({required Object h, required Object m}) => '${h} س ${m}',
 			'fasts.minutesLeft' => ({required Object m}) => '${m} د',
+			_ => null,
+		} ?? switch (path) {
 			'fasts.dayOf' => ({required Object day, required Object total}) => 'اليوم ${day} من ${total}',
 			'fasts.dayEnds' => ({required Object time}) => 'ينتهي هذا اليوم عند ${time}',
 			'fasts.stop' => 'أنهِ الصوم',
@@ -7620,8 +7662,6 @@ extension on TranslationsAr {
 			'fasts.endBody' => 'ليستجب الرب صلواتك.',
 			'fasts.channel' => 'أصوامي',
 			'fasts.homeTitle' => ({required Object day, required Object total}) => 'صوم · اليوم ${day} من ${total}',
-			_ => null,
-		} ?? switch (path) {
 			'fasts.homeText' => ({required Object time}) => 'ينتهي هذا اليوم عند ${time}',
 			'received.title' => 'التقارير المستلمة',
 			'received.subtitle' => 'أرسلها تلاميذك في التطبيق',

@@ -3725,6 +3725,7 @@ class _Translations$bible$v2$en extends Translations$bible$v2$fr {
 	@override String get seeTags => 'See the tags';
 	@override String get tabs => 'What you do with these verses';
 	@override late final _Translations$bible$v2$editor$en editor = _Translations$bible$v2$editor$en._(_root);
+	@override late final _Translations$bible$v2$tags$en tags = _Translations$bible$v2$tags$en._(_root);
 }
 
 // Path: seekFirst.shield
@@ -4449,6 +4450,30 @@ class _Translations$bible$v2$editor$en extends Translations$bible$v2$editor$fr {
 	@override String get quoteOffline => 'The text of the passage is not available offline.';
 	@override String get invalidLink => 'This link does not lead to any passage.';
 	@override String get deleteFailed => 'The note could not be deleted. Try again.';
+}
+
+// Path: bible.v2.tags
+class _Translations$bible$v2$tags$en extends Translations$bible$v2$tags$fr {
+	_Translations$bible$v2$tags$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Tags';
+	@override String get newTag => 'New tag';
+	@override String get add => 'Add';
+	@override String get empty => 'No tags yet. Tap a verse, then Tag.';
+	@override String get noVerses => 'No verses with this tag.';
+	@override String get rename => 'Rename';
+	@override String get renameTitle => 'Rename the tag';
+	@override String get delete => 'Delete';
+	@override String get deleteTitle => 'Delete this tag?';
+	@override String get deleteText => 'The verses only lose the tag.';
+	@override String more({required Object name}) => 'Options for tag ${name}';
+	@override String get mergeTitle => 'Merge two tags?';
+	@override String mergeText({required Object name}) => '"${name}" already exists. The verses of both tags will be merged.';
+	@override String get merge => 'Merge';
+	@override String get offline => 'Text unavailable offline';
 }
 
 // Path: journey.steps.firstReport
@@ -6636,6 +6661,21 @@ extension on TranslationsEn {
 			'bible.v2.editor.quoteOffline' => 'The text of the passage is not available offline.',
 			'bible.v2.editor.invalidLink' => 'This link does not lead to any passage.',
 			'bible.v2.editor.deleteFailed' => 'The note could not be deleted. Try again.',
+			'bible.v2.tags.title' => 'Tags',
+			'bible.v2.tags.newTag' => 'New tag',
+			'bible.v2.tags.add' => 'Add',
+			'bible.v2.tags.empty' => 'No tags yet. Tap a verse, then Tag.',
+			'bible.v2.tags.noVerses' => 'No verses with this tag.',
+			'bible.v2.tags.rename' => 'Rename',
+			'bible.v2.tags.renameTitle' => 'Rename the tag',
+			'bible.v2.tags.delete' => 'Delete',
+			'bible.v2.tags.deleteTitle' => 'Delete this tag?',
+			'bible.v2.tags.deleteText' => 'The verses only lose the tag.',
+			'bible.v2.tags.more' => ({required Object name}) => 'Options for tag ${name}',
+			'bible.v2.tags.mergeTitle' => 'Merge two tags?',
+			'bible.v2.tags.mergeText' => ({required Object name}) => '"${name}" already exists. The verses of both tags will be merged.',
+			'bible.v2.tags.merge' => 'Merge',
+			'bible.v2.tags.offline' => 'Text unavailable offline',
 			'profilePhoto.title' => 'Profile photo',
 			'profilePhoto.add' => 'Add a profile photo',
 			'profilePhoto.change' => 'Change the profile photo',
@@ -7125,6 +7165,8 @@ extension on TranslationsEn {
 			'fasts.until' => ({required Object date}) => 'Until ${date}',
 			'fasts.hoursLeft' => ({required Object h, required Object m}) => '${h} h ${m}',
 			'fasts.minutesLeft' => ({required Object m}) => '${m} min',
+			_ => null,
+		} ?? switch (path) {
 			'fasts.dayOf' => ({required Object day, required Object total}) => 'Day ${day} of ${total}',
 			'fasts.dayEnds' => ({required Object time}) => 'This day ends at ${time}',
 			'fasts.stop' => 'Break the fast',
@@ -7140,8 +7182,6 @@ extension on TranslationsEn {
 			'fasts.endBody' => 'May the Lord answer your prayers.',
 			'fasts.channel' => 'My fasts',
 			'fasts.homeTitle' => ({required Object day, required Object total}) => 'Fast · day ${day} of ${total}',
-			_ => null,
-		} ?? switch (path) {
 			'fasts.homeText' => ({required Object time}) => 'This day ends at ${time}',
 			'received.title' => 'Reports received',
 			'received.subtitle' => 'Sent by your disciples in the app',

@@ -3723,6 +3723,7 @@ class _Translations$bible$v2$hi extends Translations$bible$v2$fr {
 	@override String get seeTags => 'टैग देखो';
 	@override String get tabs => 'इन आयतों के साथ तुम क्या करोगे';
 	@override late final _Translations$bible$v2$editor$hi editor = _Translations$bible$v2$editor$hi._(_root);
+	@override late final _Translations$bible$v2$tags$hi tags = _Translations$bible$v2$tags$hi._(_root);
 }
 
 // Path: seekFirst.shield
@@ -4447,6 +4448,30 @@ class _Translations$bible$v2$editor$hi extends Translations$bible$v2$editor$fr {
 	@override String get quoteOffline => 'ऑफ़लाइन होने पर अंश का पाठ उपलब्ध नहीं है।';
 	@override String get invalidLink => 'यह लिंक किसी अंश तक नहीं ले जाता।';
 	@override String get deleteFailed => 'नोट हटाया नहीं जा सका। फिर से कोशिश करो।';
+}
+
+// Path: bible.v2.tags
+class _Translations$bible$v2$tags$hi extends Translations$bible$v2$tags$fr {
+	_Translations$bible$v2$tags$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'टैग';
+	@override String get newTag => 'नया टैग';
+	@override String get add => 'जोड़ें';
+	@override String get empty => 'अभी कोई टैग नहीं। किसी पद को छुएँ, फिर टैग।';
+	@override String get noVerses => 'इस टैग वाला कोई पद नहीं।';
+	@override String get rename => 'नाम बदलें';
+	@override String get renameTitle => 'टैग का नाम बदलें';
+	@override String get delete => 'हटाएँ';
+	@override String get deleteTitle => 'यह टैग हटाएँ?';
+	@override String get deleteText => 'पद केवल टैग खोते हैं।';
+	@override String more({required Object name}) => 'टैग ${name} के विकल्प';
+	@override String get mergeTitle => 'दो टैग मिलाएँ?';
+	@override String mergeText({required Object name}) => '“${name}” पहले से है। दोनों टैग के पद मिला दिए जाएँगे।';
+	@override String get merge => 'मिलाएँ';
+	@override String get offline => 'ऑफ़लाइन पाठ उपलब्ध नहीं';
 }
 
 // Path: journey.steps.firstReport
@@ -6634,6 +6659,21 @@ extension on TranslationsHi {
 			'bible.v2.editor.quoteOffline' => 'ऑफ़लाइन होने पर अंश का पाठ उपलब्ध नहीं है।',
 			'bible.v2.editor.invalidLink' => 'यह लिंक किसी अंश तक नहीं ले जाता।',
 			'bible.v2.editor.deleteFailed' => 'नोट हटाया नहीं जा सका। फिर से कोशिश करो।',
+			'bible.v2.tags.title' => 'टैग',
+			'bible.v2.tags.newTag' => 'नया टैग',
+			'bible.v2.tags.add' => 'जोड़ें',
+			'bible.v2.tags.empty' => 'अभी कोई टैग नहीं। किसी पद को छुएँ, फिर टैग।',
+			'bible.v2.tags.noVerses' => 'इस टैग वाला कोई पद नहीं।',
+			'bible.v2.tags.rename' => 'नाम बदलें',
+			'bible.v2.tags.renameTitle' => 'टैग का नाम बदलें',
+			'bible.v2.tags.delete' => 'हटाएँ',
+			'bible.v2.tags.deleteTitle' => 'यह टैग हटाएँ?',
+			'bible.v2.tags.deleteText' => 'पद केवल टैग खोते हैं।',
+			'bible.v2.tags.more' => ({required Object name}) => 'टैग ${name} के विकल्प',
+			'bible.v2.tags.mergeTitle' => 'दो टैग मिलाएँ?',
+			'bible.v2.tags.mergeText' => ({required Object name}) => '“${name}” पहले से है। दोनों टैग के पद मिला दिए जाएँगे।',
+			'bible.v2.tags.merge' => 'मिलाएँ',
+			'bible.v2.tags.offline' => 'ऑफ़लाइन पाठ उपलब्ध नहीं',
 			'profilePhoto.title' => 'प्रोफ़ाइल फ़ोटो',
 			'profilePhoto.add' => 'प्रोफ़ाइल फ़ोटो जोड़ें',
 			'profilePhoto.change' => 'प्रोफ़ाइल फ़ोटो बदलें',
@@ -7123,6 +7163,8 @@ extension on TranslationsHi {
 			'fasts.until' => ({required Object date}) => '${date} तक',
 			'fasts.hoursLeft' => ({required Object h, required Object m}) => '${h} घं ${m}',
 			'fasts.minutesLeft' => ({required Object m}) => '${m} मि',
+			_ => null,
+		} ?? switch (path) {
 			'fasts.dayOf' => ({required Object total, required Object day}) => '${total} में से दिन ${day}',
 			'fasts.dayEnds' => ({required Object time}) => 'यह दिन ${time} पर पूरा होगा',
 			'fasts.stop' => 'उपवास तोड़ो',
@@ -7138,8 +7180,6 @@ extension on TranslationsHi {
 			'fasts.endBody' => 'प्रभु तुम्हारी प्रार्थनाओं का उत्तर दे।',
 			'fasts.channel' => 'मेरे उपवास',
 			'fasts.homeTitle' => ({required Object day, required Object total}) => 'उपवास · दिन ${day}/${total}',
-			_ => null,
-		} ?? switch (path) {
 			'fasts.homeText' => ({required Object time}) => 'यह दिन ${time} पर पूरा होगा',
 			'received.title' => 'मिली रिपोर्टें',
 			'received.subtitle' => 'आपके शिष्यों ने ऐप में भेजीं',

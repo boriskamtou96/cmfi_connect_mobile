@@ -1905,6 +1905,23 @@
         "quoteOffline": "离线时无法显示这段经文的文字。",
         "invalidLink": "此链接没有指向任何经文段落。",
         "deleteFailed": "无法删除笔记，请再试一次。"
+      },
+      "tags": {
+        "title": "标签",
+        "newTag": "新标签",
+        "add": "添加",
+        "empty": "还没有标签。点按经文，再选择标签。",
+        "noVerses": "没有带此标签的经文。",
+        "rename": "重命名",
+        "renameTitle": "重命名标签",
+        "delete": "删除",
+        "deleteTitle": "删除此标签？",
+        "deleteText": "经文只会失去这个标签。",
+        "more": "标签“{name}”的选项",
+        "mergeTitle": "合并两个标签？",
+        "mergeText": "“{name}”已存在。两个标签的经文将合并。",
+        "merge": "合并",
+        "offline": "离线时无法显示经文"
       }
     }
   },

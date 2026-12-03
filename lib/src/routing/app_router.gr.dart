@@ -187,6 +187,74 @@ class BibleSearchRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [BibleTagVersesScreen]
+class BibleTagVersesRoute extends PageRouteInfo<BibleTagVersesRouteArgs> {
+  BibleTagVersesRoute({
+    String name = '',
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         BibleTagVersesRoute.name,
+         args: BibleTagVersesRouteArgs(name: name, key: key),
+         rawQueryParams: {'name': name},
+         initialChildren: children,
+       );
+
+  static const String name = 'BibleTagVersesRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final queryParams = data.queryParams;
+      final args = data.argsAs<BibleTagVersesRouteArgs>(
+        orElse: () =>
+            BibleTagVersesRouteArgs(name: queryParams.getString('name', '')),
+      );
+      return BibleTagVersesScreen(name: args.name, key: args.key);
+    },
+  );
+}
+
+class BibleTagVersesRouteArgs {
+  const BibleTagVersesRouteArgs({this.name = '', this.key});
+
+  final String name;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'BibleTagVersesRouteArgs{name: $name, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! BibleTagVersesRouteArgs) return false;
+    return name == other.name && key == other.key;
+  }
+
+  @override
+  int get hashCode => name.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [BibleTagsScreen]
+class BibleTagsRoute extends PageRouteInfo<void> {
+  const BibleTagsRoute({List<PageRouteInfo>? children})
+    : super(BibleTagsRoute.name, initialChildren: children);
+
+  static const String name = 'BibleTagsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const BibleTagsScreen();
+    },
+  );
+}
+
+/// generated route for
 /// [BlockedMembersScreen]
 class BlockedMembersRoute extends PageRouteInfo<void> {
   const BlockedMembersRoute({List<PageRouteInfo>? children})

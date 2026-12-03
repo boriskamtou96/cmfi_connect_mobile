@@ -10,10 +10,12 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_tones.dart';
 import '../../../core/widgets/segmented_tabs.dart';
 import '../../../core/widgets/sub_page.dart';
+import '../../../routing/app_router.dart';
 import '../application/bible_library.dart';
 import '../application/bible_marks.dart';
 import '../application/bible_position.dart';
 import '../application/bible_settings.dart';
+import '../application/reader_v2.dart';
 import '../domain/bible.dart';
 import 'widgets/chapter_view.dart';
 
@@ -31,6 +33,7 @@ class BibleMarksScreen extends HookConsumerWidget {
       ..sort((a, b) => b.at.compareTo(a.at));
     final version = ref.watch(bibleVersionProvider);
     final books = ref.watch(bibleBooksProvider(version.id)).value ?? const [];
+    final v2 = ref.watch(bibleReaderV2Provider);
     final shown = [
       for (final mark in marks)
         if (tab.value == 0 ? mark.bookmarked : mark.color != null) mark,
@@ -56,6 +59,7 @@ class BibleMarksScreen extends HookConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (v2) const _TagsRow(),
           Padding(
             padding: const EdgeInsets.fromLTRB(
               AppSpacing.lg,
@@ -101,6 +105,63 @@ class BibleMarksScreen extends HookConsumerWidget {
                   ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// « Étiquettes »: the way into the tags, above the tabs.
+class _TagsRow extends StatelessWidget {
+  const _TagsRow();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final tone = AppModule.bible.tone(context);
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.lg,
+        AppSpacing.sm,
+        AppSpacing.lg,
+        0,
+      ),
+      child: Material(
+        color: scheme.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          side: BorderSide(color: scheme.outlineVariant),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => context.router.push(const BibleTagsRoute()),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 56),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+              child: Row(
+                children: [
+                  Icon(AppIcons.tag, size: 20, color: tone.onSoft),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Text(
+                      context.t.bible.v2.tags.title,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  Icon(
+                    rtl ? AppIcons.chevronLeft : AppIcons.chevronRight,
+                    size: 18,
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

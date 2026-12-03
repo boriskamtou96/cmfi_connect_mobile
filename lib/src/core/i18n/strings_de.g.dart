@@ -3724,6 +3724,7 @@ class _Translations$bible$v2$de extends Translations$bible$v2$fr {
 	@override String get seeTags => 'Schlagwörter ansehen';
 	@override String get tabs => 'Was du mit diesen Versen machst';
 	@override late final _Translations$bible$v2$editor$de editor = _Translations$bible$v2$editor$de._(_root);
+	@override late final _Translations$bible$v2$tags$de tags = _Translations$bible$v2$tags$de._(_root);
 }
 
 // Path: seekFirst.shield
@@ -4448,6 +4449,30 @@ class _Translations$bible$v2$editor$de extends Translations$bible$v2$editor$fr {
 	@override String get quoteOffline => 'Der Text der Stelle ist offline nicht verfügbar.';
 	@override String get invalidLink => 'Dieser Link führt zu keiner Stelle.';
 	@override String get deleteFailed => 'Die Notiz konnte nicht gelöscht werden. Versuch es noch einmal.';
+}
+
+// Path: bible.v2.tags
+class _Translations$bible$v2$tags$de extends Translations$bible$v2$tags$fr {
+	_Translations$bible$v2$tags$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Schlagwörter';
+	@override String get newTag => 'Neues Schlagwort';
+	@override String get add => 'Hinzufügen';
+	@override String get empty => 'Noch keine Schlagwörter. Tippe auf einen Vers, dann auf Schlagwort.';
+	@override String get noVerses => 'Keine Verse mit diesem Schlagwort.';
+	@override String get rename => 'Umbenennen';
+	@override String get renameTitle => 'Schlagwort umbenennen';
+	@override String get delete => 'Löschen';
+	@override String get deleteTitle => 'Dieses Schlagwort löschen?';
+	@override String get deleteText => 'Die Verse verlieren nur das Schlagwort.';
+	@override String more({required Object name}) => 'Optionen für Schlagwort ${name}';
+	@override String get mergeTitle => 'Zwei Schlagwörter zusammenführen?';
+	@override String mergeText({required Object name}) => '„${name}“ gibt es schon. Die Verse beider Schlagwörter werden zusammengeführt.';
+	@override String get merge => 'Zusammenführen';
+	@override String get offline => 'Text offline nicht verfügbar';
 }
 
 // Path: journey.steps.firstReport
@@ -6635,6 +6660,21 @@ extension on TranslationsDe {
 			'bible.v2.editor.quoteOffline' => 'Der Text der Stelle ist offline nicht verfügbar.',
 			'bible.v2.editor.invalidLink' => 'Dieser Link führt zu keiner Stelle.',
 			'bible.v2.editor.deleteFailed' => 'Die Notiz konnte nicht gelöscht werden. Versuch es noch einmal.',
+			'bible.v2.tags.title' => 'Schlagwörter',
+			'bible.v2.tags.newTag' => 'Neues Schlagwort',
+			'bible.v2.tags.add' => 'Hinzufügen',
+			'bible.v2.tags.empty' => 'Noch keine Schlagwörter. Tippe auf einen Vers, dann auf Schlagwort.',
+			'bible.v2.tags.noVerses' => 'Keine Verse mit diesem Schlagwort.',
+			'bible.v2.tags.rename' => 'Umbenennen',
+			'bible.v2.tags.renameTitle' => 'Schlagwort umbenennen',
+			'bible.v2.tags.delete' => 'Löschen',
+			'bible.v2.tags.deleteTitle' => 'Dieses Schlagwort löschen?',
+			'bible.v2.tags.deleteText' => 'Die Verse verlieren nur das Schlagwort.',
+			'bible.v2.tags.more' => ({required Object name}) => 'Optionen für Schlagwort ${name}',
+			'bible.v2.tags.mergeTitle' => 'Zwei Schlagwörter zusammenführen?',
+			'bible.v2.tags.mergeText' => ({required Object name}) => '„${name}“ gibt es schon. Die Verse beider Schlagwörter werden zusammengeführt.',
+			'bible.v2.tags.merge' => 'Zusammenführen',
+			'bible.v2.tags.offline' => 'Text offline nicht verfügbar',
 			'profilePhoto.title' => 'Profilbild',
 			'profilePhoto.add' => 'Profilbild hinzufügen',
 			'profilePhoto.change' => 'Profilbild ändern',
@@ -7124,6 +7164,8 @@ extension on TranslationsDe {
 			'fasts.until' => ({required Object date}) => 'Bis ${date}',
 			'fasts.hoursLeft' => ({required Object h, required Object m}) => '${h} Std. ${m}',
 			'fasts.minutesLeft' => ({required Object m}) => '${m} Min.',
+			_ => null,
+		} ?? switch (path) {
 			'fasts.dayOf' => ({required Object day, required Object total}) => 'Tag ${day} von ${total}',
 			'fasts.dayEnds' => ({required Object time}) => 'Dieser Tag endet um ${time}',
 			'fasts.stop' => 'Fasten abbrechen',
@@ -7139,8 +7181,6 @@ extension on TranslationsDe {
 			'fasts.endBody' => 'Der Herr erhöre deine Gebete.',
 			'fasts.channel' => 'Mein Fasten',
 			'fasts.homeTitle' => ({required Object day, required Object total}) => 'Fasten · Tag ${day} von ${total}',
-			_ => null,
-		} ?? switch (path) {
 			'fasts.homeText' => ({required Object time}) => 'Dieser Tag endet um ${time}',
 			'received.title' => 'Erhaltene Berichte',
 			'received.subtitle' => 'Von deinen Jüngern in der App gesendet',

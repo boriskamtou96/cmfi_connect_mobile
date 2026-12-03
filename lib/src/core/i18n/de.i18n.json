@@ -1958,6 +1958,23 @@
         "quoteOffline": "Der Text der Stelle ist offline nicht verfügbar.",
         "invalidLink": "Dieser Link führt zu keiner Stelle.",
         "deleteFailed": "Die Notiz konnte nicht gelöscht werden. Versuch es noch einmal."
+      },
+      "tags": {
+        "title": "Schlagwörter",
+        "newTag": "Neues Schlagwort",
+        "add": "Hinzufügen",
+        "empty": "Noch keine Schlagwörter. Tippe auf einen Vers, dann auf Schlagwort.",
+        "noVerses": "Keine Verse mit diesem Schlagwort.",
+        "rename": "Umbenennen",
+        "renameTitle": "Schlagwort umbenennen",
+        "delete": "Löschen",
+        "deleteTitle": "Dieses Schlagwort löschen?",
+        "deleteText": "Die Verse verlieren nur das Schlagwort.",
+        "more": "Optionen für Schlagwort {name}",
+        "mergeTitle": "Zwei Schlagwörter zusammenführen?",
+        "mergeText": "„{name}“ gibt es schon. Die Verse beider Schlagwörter werden zusammengeführt.",
+        "merge": "Zusammenführen",
+        "offline": "Text offline nicht verfügbar"
       }
     }
   },

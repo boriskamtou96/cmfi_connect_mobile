@@ -3724,6 +3724,7 @@ class _Translations$bible$v2$es extends Translations$bible$v2$fr {
 	@override String get seeTags => 'Ver las etiquetas';
 	@override String get tabs => 'Lo que haces con estos versículos';
 	@override late final _Translations$bible$v2$editor$es editor = _Translations$bible$v2$editor$es._(_root);
+	@override late final _Translations$bible$v2$tags$es tags = _Translations$bible$v2$tags$es._(_root);
 }
 
 // Path: seekFirst.shield
@@ -4448,6 +4449,30 @@ class _Translations$bible$v2$editor$es extends Translations$bible$v2$editor$fr {
 	@override String get quoteOffline => 'El texto del pasaje no está disponible sin conexión.';
 	@override String get invalidLink => 'Este enlace no lleva a ningún pasaje.';
 	@override String get deleteFailed => 'No se pudo eliminar la nota. Inténtalo de nuevo.';
+}
+
+// Path: bible.v2.tags
+class _Translations$bible$v2$tags$es extends Translations$bible$v2$tags$fr {
+	_Translations$bible$v2$tags$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Etiquetas';
+	@override String get newTag => 'Nueva etiqueta';
+	@override String get add => 'Añadir';
+	@override String get empty => 'Aún no hay etiquetas. Toca un versículo y luego Etiqueta.';
+	@override String get noVerses => 'Ningún versículo con esta etiqueta.';
+	@override String get rename => 'Renombrar';
+	@override String get renameTitle => 'Renombrar la etiqueta';
+	@override String get delete => 'Eliminar';
+	@override String get deleteTitle => '¿Eliminar esta etiqueta?';
+	@override String get deleteText => 'Los versículos solo pierden la etiqueta.';
+	@override String more({required Object name}) => 'Opciones de la etiqueta ${name}';
+	@override String get mergeTitle => '¿Unir dos etiquetas?';
+	@override String mergeText({required Object name}) => '«${name}» ya existe. Los versículos de ambas etiquetas se unirán.';
+	@override String get merge => 'Unir';
+	@override String get offline => 'Texto no disponible sin conexión';
 }
 
 // Path: journey.steps.firstReport
@@ -6635,6 +6660,21 @@ extension on TranslationsEs {
 			'bible.v2.editor.quoteOffline' => 'El texto del pasaje no está disponible sin conexión.',
 			'bible.v2.editor.invalidLink' => 'Este enlace no lleva a ningún pasaje.',
 			'bible.v2.editor.deleteFailed' => 'No se pudo eliminar la nota. Inténtalo de nuevo.',
+			'bible.v2.tags.title' => 'Etiquetas',
+			'bible.v2.tags.newTag' => 'Nueva etiqueta',
+			'bible.v2.tags.add' => 'Añadir',
+			'bible.v2.tags.empty' => 'Aún no hay etiquetas. Toca un versículo y luego Etiqueta.',
+			'bible.v2.tags.noVerses' => 'Ningún versículo con esta etiqueta.',
+			'bible.v2.tags.rename' => 'Renombrar',
+			'bible.v2.tags.renameTitle' => 'Renombrar la etiqueta',
+			'bible.v2.tags.delete' => 'Eliminar',
+			'bible.v2.tags.deleteTitle' => '¿Eliminar esta etiqueta?',
+			'bible.v2.tags.deleteText' => 'Los versículos solo pierden la etiqueta.',
+			'bible.v2.tags.more' => ({required Object name}) => 'Opciones de la etiqueta ${name}',
+			'bible.v2.tags.mergeTitle' => '¿Unir dos etiquetas?',
+			'bible.v2.tags.mergeText' => ({required Object name}) => '«${name}» ya existe. Los versículos de ambas etiquetas se unirán.',
+			'bible.v2.tags.merge' => 'Unir',
+			'bible.v2.tags.offline' => 'Texto no disponible sin conexión',
 			'profilePhoto.title' => 'Foto de perfil',
 			'profilePhoto.add' => 'Añadir una foto de perfil',
 			'profilePhoto.change' => 'Cambiar la foto de perfil',
@@ -7124,6 +7164,8 @@ extension on TranslationsEs {
 			'fasts.until' => ({required Object date}) => 'Hasta el ${date}',
 			'fasts.hoursLeft' => ({required Object h, required Object m}) => '${h} h ${m}',
 			'fasts.minutesLeft' => ({required Object m}) => '${m} min',
+			_ => null,
+		} ?? switch (path) {
 			'fasts.dayOf' => ({required Object day, required Object total}) => 'Día ${day} de ${total}',
 			'fasts.dayEnds' => ({required Object time}) => 'Este día termina a las ${time}',
 			'fasts.stop' => 'Romper el ayuno',
@@ -7139,8 +7181,6 @@ extension on TranslationsEs {
 			'fasts.endBody' => 'Que el Señor responda a tus oraciones.',
 			'fasts.channel' => 'Mis ayunos',
 			'fasts.homeTitle' => ({required Object day, required Object total}) => 'Ayuno · día ${day} de ${total}',
-			_ => null,
-		} ?? switch (path) {
 			'fasts.homeText' => ({required Object time}) => 'Este día termina a las ${time}',
 			'received.title' => 'Informes recibidos',
 			'received.subtitle' => 'Enviados por tus discípulos en la app',

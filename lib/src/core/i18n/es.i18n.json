@@ -1958,6 +1958,23 @@
         "quoteOffline": "El texto del pasaje no está disponible sin conexión.",
         "invalidLink": "Este enlace no lleva a ningún pasaje.",
         "deleteFailed": "No se pudo eliminar la nota. Inténtalo de nuevo."
+      },
+      "tags": {
+        "title": "Etiquetas",
+        "newTag": "Nueva etiqueta",
+        "add": "Añadir",
+        "empty": "Aún no hay etiquetas. Toca un versículo y luego Etiqueta.",
+        "noVerses": "Ningún versículo con esta etiqueta.",
+        "rename": "Renombrar",
+        "renameTitle": "Renombrar la etiqueta",
+        "delete": "Eliminar",
+        "deleteTitle": "¿Eliminar esta etiqueta?",
+        "deleteText": "Los versículos solo pierden la etiqueta.",
+        "more": "Opciones de la etiqueta {name}",
+        "mergeTitle": "¿Unir dos etiquetas?",
+        "mergeText": "«{name}» ya existe. Los versículos de ambas etiquetas se unirán.",
+        "merge": "Unir",
+        "offline": "Texto no disponible sin conexión"
       }
     }
   },

@@ -106,8 +106,8 @@ void main() {
       'Réduire',
       'Plus d\'options',
       'Pause',
-      'Reculer de 10 secondes',
-      'Avancer de 10 secondes',
+      'Reculer de 15 secondes',
+      'Avancer de 15 secondes',
       'Chapitre précédent',
       'Chapitre suivant',
       'Répéter le chapitre',
@@ -117,7 +117,7 @@ void main() {
     }
   });
 
-  testWidgets('play, pause and ±10 s drive the player', (tester) async {
+  testWidgets('play, pause and ±15 s drive the player', (tester) async {
     final app = await openListen(tester);
     await tester.tap(find.byTooltip('Pause'));
     await tester.pumpAndSettle();
@@ -126,11 +126,11 @@ void main() {
 
     await tester.tap(find.byTooltip('Écouter'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Avancer de 10 secondes'));
+    await tester.tap(find.byTooltip('Avancer de 15 secondes'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Reculer de 10 secondes'));
+    await tester.tap(find.byTooltip('Reculer de 15 secondes'));
     await tester.pumpAndSettle();
-    expect(app.player.calls, ['pause', 'play', 'seek:10000', 'seek:0']);
+    expect(app.player.calls, ['pause', 'play', 'seek:15000', 'seek:0']);
   });
 
   testWidgets('the speed, repeat and the sleep timer', (tester) async {

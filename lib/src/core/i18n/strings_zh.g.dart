@@ -3607,8 +3607,8 @@ class _Translations$bible$listen$zh extends Translations$bible$listen$fr {
 	// Translations
 	@override String get chapter => '收听本章';
 	@override late final _Translations$bible$listen$families$zh families = _Translations$bible$listen$families$zh._(_root);
-	@override String get back10 => '后退 10 秒';
-	@override String get forward10 => '前进 10 秒';
+	@override String get back15 => '后退 15 秒';
+	@override String get forward15 => '前进 15 秒';
 	@override String get previousChapter => '上一章';
 	@override String get nextChapter => '下一章';
 	@override String get play => '收听';
@@ -6659,8 +6659,8 @@ extension on TranslationsZh {
 			'bible.listen.families.gospels' => '福音书',
 			'bible.listen.families.apostolic' => '使徒行传与书信',
 			'bible.listen.families.revelation' => '启示录',
-			'bible.listen.back10' => '后退 10 秒',
-			'bible.listen.forward10' => '前进 10 秒',
+			'bible.listen.back15' => '后退 15 秒',
+			'bible.listen.forward15' => '前进 15 秒',
 			'bible.listen.previousChapter' => '上一章',
 			'bible.listen.nextChapter' => '下一章',
 			'bible.listen.play' => '收听',

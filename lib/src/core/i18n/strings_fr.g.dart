@@ -7792,11 +7792,11 @@ class Translations$bible$listen$fr {
 
 	late final Translations$bible$listen$families$fr families = Translations$bible$listen$families$fr.internal(_root);
 
-	/// fr: 'Reculer de 10 secondes'
-	String get back10 => 'Reculer de 10 secondes';
+	/// fr: 'Reculer de 15 secondes'
+	String get back15 => 'Reculer de 15 secondes';
 
-	/// fr: 'Avancer de 10 secondes'
-	String get forward10 => 'Avancer de 10 secondes';
+	/// fr: 'Avancer de 15 secondes'
+	String get forward15 => 'Avancer de 15 secondes';
 
 	/// fr: 'Chapitre précédent'
 	String get previousChapter => 'Chapitre précédent';
@@ -11857,8 +11857,8 @@ extension on Translations {
 			'bible.listen.families.gospels' => 'Évangiles',
 			'bible.listen.families.apostolic' => 'Actes et Épîtres',
 			'bible.listen.families.revelation' => 'Apocalypse',
-			'bible.listen.back10' => 'Reculer de 10 secondes',
-			'bible.listen.forward10' => 'Avancer de 10 secondes',
+			'bible.listen.back15' => 'Reculer de 15 secondes',
+			'bible.listen.forward15' => 'Avancer de 15 secondes',
 			'bible.listen.previousChapter' => 'Chapitre précédent',
 			'bible.listen.nextChapter' => 'Chapitre suivant',
 			'bible.listen.play' => 'Écouter',

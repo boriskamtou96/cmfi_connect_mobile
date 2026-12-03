@@ -5,19 +5,19 @@ import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_motion.dart';
 import '../../../../core/widgets/adaptive.dart';
 
-/// The commands of the listening screen: ↺10, ⏮ (previous chapter), the big
-/// ⏯ (72 dp, a spinner while the chapter loads), ⏭, ↻10.
+/// The commands of the listening screen: ↺15, ⏮ (previous chapter), the big
+/// ⏯ (72 dp, a spinner while the chapter loads), ⏭, ↻15.
 ///
-/// In Arabic the chapter arrows follow the reading direction, but −10 s stays
-/// on the left and +10 s on the right, their arrows unmirrored: it is time,
+/// In Arabic the chapter arrows follow the reading direction, but −15 s stays
+/// on the left and +15 s on the right, their arrows unmirrored: it is time,
 /// not direction (spec §5.7).
 class TransportControls extends StatelessWidget {
   const TransportControls({
     required this.playing,
     required this.loading,
     required this.onToggle,
-    required this.onBack10,
-    required this.onForward10,
+    required this.onBack15,
+    required this.onForward15,
     this.onPrevious,
     this.onNext,
     this.color,
@@ -31,8 +31,8 @@ class TransportControls extends StatelessWidget {
   /// Null at the first chapter of the Bible (or the last): greyed out.
   final VoidCallback? onPrevious;
   final VoidCallback? onNext;
-  final VoidCallback onBack10;
-  final VoidCallback onForward10;
+  final VoidCallback onBack15;
+  final VoidCallback onForward15;
 
   /// The icons and the big button; `onSurface` by default.
   final Color? color;
@@ -61,16 +61,16 @@ class TransportControls extends StatelessWidget {
             ),
           );
     return Directionality(
-      // ±10 s keep their places in every language
+      // ±15 s keep their places in every language
       textDirection: TextDirection.ltr,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           _Skip(
-            icon: AppIcons.rewind10,
-            tooltip: t.bible.listen.back10,
+            icon: AppIcons.back15,
+            tooltip: t.bible.listen.back15,
             color: color,
-            onPressed: onBack10,
+            onPressed: onBack15,
           ),
           Expanded(
             child: Directionality(
@@ -123,10 +123,10 @@ class TransportControls extends StatelessWidget {
             ),
           ),
           _Skip(
-            icon: AppIcons.forward10,
-            tooltip: t.bible.listen.forward10,
+            icon: AppIcons.forward15,
+            tooltip: t.bible.listen.forward15,
             color: color,
-            onPressed: onForward10,
+            onPressed: onForward15,
           ),
         ],
       ),
@@ -134,7 +134,7 @@ class TransportControls extends StatelessWidget {
   }
 }
 
-/// ↺10 or ↻10: the arrow with « 10 » inside, never mirrored.
+/// ↺15 or ↻15: the arrow with « 15 » inside, never mirrored.
 class _Skip extends StatelessWidget {
   const _Skip({
     required this.icon,
@@ -161,7 +161,7 @@ class _Skip extends StatelessWidget {
           children: [
             Icon(icon, size: 30),
             Text(
-              '10',
+              '15',
               style: TextStyle(
                 fontSize: 9,
                 height: 1,

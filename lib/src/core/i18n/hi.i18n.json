@@ -1932,7 +1932,7 @@
       "nextChapter": "अगला अध्याय",
       "play": "सुनें",
       "pause": "रोकें",
-      "credit": "आवाज़: {site}",
+      "creditHint": "Trésorsonore की वेबसाइट खोलें",
       "progress": "अध्याय की प्रगति",
       "progressValue": "{duration} में से {position}",
       "minutes": "{m} मि. {s} से.",

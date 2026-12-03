@@ -1879,7 +1879,7 @@
       "nextChapter": "下一章",
       "play": "收听",
       "pause": "暂停",
-      "credit": "朗读：{site}",
+      "creditHint": "打开 Trésorsonore 网站",
       "progress": "本章进度",
       "progressValue": "{position}，共 {duration}",
       "minutes": "{m} 分 {s} 秒",

@@ -1933,7 +1933,7 @@
       "nextChapter": "Next chapter",
       "play": "Play",
       "pause": "Pause",
-      "credit": "Voice: {site}",
+      "creditHint": "Open the Trésorsonore website",
       "progress": "Chapter progress",
       "progressValue": "{position} of {duration}",
       "minutes": "{m} min {s} s",

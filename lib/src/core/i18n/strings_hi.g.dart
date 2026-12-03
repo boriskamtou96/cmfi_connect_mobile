@@ -3710,7 +3710,7 @@ class _Translations$bible$listen$hi extends Translations$bible$listen$fr {
 	@override String get nextChapter => 'अगला अध्याय';
 	@override String get play => 'सुनें';
 	@override String get pause => 'रोकें';
-	@override String credit({required Object site}) => 'आवाज़: ${site}';
+	@override String get creditHint => 'Trésorsonore की वेबसाइट खोलें';
 	@override String get progress => 'अध्याय की प्रगति';
 	@override String progressValue({required Object duration, required Object position}) => '${duration} में से ${position}';
 	@override String minutes({required Object m, required Object s}) => '${m} मि. ${s} से.';
@@ -6713,7 +6713,7 @@ extension on TranslationsHi {
 			'bible.listen.nextChapter' => 'अगला अध्याय',
 			'bible.listen.play' => 'सुनें',
 			'bible.listen.pause' => 'रोकें',
-			'bible.listen.credit' => ({required Object site}) => 'आवाज़: ${site}',
+			'bible.listen.creditHint' => 'Trésorsonore की वेबसाइट खोलें',
 			'bible.listen.progress' => 'अध्याय की प्रगति',
 			'bible.listen.progressValue' => ({required Object duration, required Object position}) => '${duration} में से ${position}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} मि. ${s} से.',

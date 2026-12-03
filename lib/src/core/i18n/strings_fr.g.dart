@@ -7789,8 +7789,8 @@ class Translations$bible$listen$fr {
 	/// fr: 'Pause'
 	String get pause => 'Pause';
 
-	/// fr: 'Voix : {site}'
-	String credit({required Object site}) => 'Voix : ${site}';
+	/// fr: 'Ouvrir le site de Trésorsonore'
+	String get creditHint => 'Ouvrir le site de Trésorsonore';
 
 	/// fr: 'Progression du chapitre'
 	String get progress => 'Progression du chapitre';
@@ -11651,7 +11651,7 @@ extension on Translations {
 			'bible.listen.nextChapter' => 'Chapitre suivant',
 			'bible.listen.play' => 'Écouter',
 			'bible.listen.pause' => 'Pause',
-			'bible.listen.credit' => ({required Object site}) => 'Voix : ${site}',
+			'bible.listen.creditHint' => 'Ouvrir le site de Trésorsonore',
 			'bible.listen.progress' => 'Progression du chapitre',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} sur ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',

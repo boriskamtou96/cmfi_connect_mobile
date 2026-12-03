@@ -550,7 +550,7 @@ class _CoverPainter extends CustomPainter {
           ),
           Paint()
             ..color = look.light.withValues(alpha: 0.35)
-            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
+            ..maskFilter = MaskFilter.blur(BlurStyle.normal, w * 0.014),
         );
         for (var i = 0; i < 5; i++) {
           final path = _band(

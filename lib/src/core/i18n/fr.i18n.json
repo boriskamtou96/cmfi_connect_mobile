@@ -1932,7 +1932,7 @@
       "nextChapter": "Chapitre suivant",
       "play": "Écouter",
       "pause": "Pause",
-      "credit": "Voix : {site}",
+      "creditHint": "Ouvrir le site de Trésorsonore",
       "progress": "Progression du chapitre",
       "progressValue": "{position} sur {duration}",
       "minutes": "{m} min {s} s",

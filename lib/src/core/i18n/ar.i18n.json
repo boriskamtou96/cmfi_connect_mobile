@@ -2143,7 +2143,7 @@
       "nextChapter": "الأصحاح التالي",
       "play": "استمع",
       "pause": "إيقاف مؤقت",
-      "credit": "الصوت: {site}",
+      "creditHint": "فتح موقع Trésorsonore",
       "progress": "التقدّم في الأصحاح",
       "progressValue": "{position} من {duration}",
       "minutes": "{m} د {s} ث",

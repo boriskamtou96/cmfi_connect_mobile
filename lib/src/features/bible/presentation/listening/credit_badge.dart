@@ -8,7 +8,8 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../application/tresorsonore.dart';
 
 /// The credit owed to Trésorsonore (licence of 03/12/2026): its logo, then
-/// « Voix : tresorsonore.com » underlined; a tap opens the site. On the
+/// « Voix : tresorsonore.com » underlined, in every language (the licence's
+/// words, from the manifest); a tap opens the site. On the
 /// listening screen and in the mini player ([compact]).
 class CreditBadge extends ConsumerWidget {
   const CreditBadge({this.compact = false, this.color, super.key});
@@ -19,15 +20,18 @@ class CreditBadge extends ConsumerWidget {
   final Color? color;
 
   /// The credit while the manifest loads (the same as in the manifest).
+  /// The words are the licence's, the same in every language.
+  static const fallbackText = 'Voix : tresorsonore.com';
   static final fallbackUrl = Uri.parse('https://www.tresorsonore.com');
 
   static const _logo = 'assets/bible/tresorsonore_logo.png';
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final url = ref.watch(tresorsonoreProvider).value?.creditUrl ?? fallbackUrl;
-    final site = url.host.startsWith('www.') ? url.host.substring(4) : url.host;
-    final label = context.t.bible.listen.credit(site: site);
+    final manifest = ref.watch(tresorsonoreProvider).value;
+    final url = manifest?.creditUrl ?? fallbackUrl;
+    // the licence's wording, like a copyright line: never translated
+    final label = manifest?.creditText ?? fallbackText;
     final color = this.color ?? Theme.of(context).colorScheme.onSurface;
     final logoSize = compact ? 14.0 : 20.0;
     // the logo is white and blue, drawn for a dark background: on a light
@@ -62,6 +66,7 @@ class CreditBadge extends ConsumerWidget {
     return Semantics(
       link: true,
       label: label,
+      hint: context.t.bible.listen.creditHint,
       excludeSemantics: true,
       onTap: open,
       child: InkWell(

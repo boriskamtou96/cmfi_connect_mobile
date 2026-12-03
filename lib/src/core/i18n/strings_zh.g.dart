@@ -3604,7 +3604,7 @@ class _Translations$bible$listen$zh extends Translations$bible$listen$fr {
 	@override String get nextChapter => '下一章';
 	@override String get play => '收听';
 	@override String get pause => '暂停';
-	@override String credit({required Object site}) => '朗读：${site}';
+	@override String get creditHint => '打开 Trésorsonore 网站';
 	@override String get progress => '本章进度';
 	@override String progressValue({required Object position, required Object duration}) => '${position}，共 ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} 分 ${s} 秒';
@@ -6585,7 +6585,7 @@ extension on TranslationsZh {
 			'bible.listen.nextChapter' => '下一章',
 			'bible.listen.play' => '收听',
 			'bible.listen.pause' => '暂停',
-			'bible.listen.credit' => ({required Object site}) => '朗读：${site}',
+			'bible.listen.creditHint' => '打开 Trésorsonore 网站',
 			'bible.listen.progress' => '本章进度',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position}，共 ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} 分 ${s} 秒',

@@ -3711,7 +3711,7 @@ class _Translations$bible$listen$es extends Translations$bible$listen$fr {
 	@override String get nextChapter => 'Capítulo siguiente';
 	@override String get play => 'Escuchar';
 	@override String get pause => 'Pausa';
-	@override String credit({required Object site}) => 'Voz: ${site}';
+	@override String get creditHint => 'Abrir el sitio de Trésorsonore';
 	@override String get progress => 'Progreso del capítulo';
 	@override String progressValue({required Object position, required Object duration}) => '${position} de ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -6714,7 +6714,7 @@ extension on TranslationsEs {
 			'bible.listen.nextChapter' => 'Capítulo siguiente',
 			'bible.listen.play' => 'Escuchar',
 			'bible.listen.pause' => 'Pausa',
-			'bible.listen.credit' => ({required Object site}) => 'Voz: ${site}',
+			'bible.listen.creditHint' => 'Abrir el sitio de Trésorsonore',
 			'bible.listen.progress' => 'Progreso del capítulo',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} de ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',

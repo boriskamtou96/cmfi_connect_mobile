@@ -1,6 +1,7 @@
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/core/services/link_launcher.dart';
 import 'package:cmfi_connect/src/core/theme/app_icons.dart';
+import 'package:cmfi_connect/src/core/theme/app_motion.dart';
 import 'package:cmfi_connect/src/core/theme/app_theme.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible_audio.dart';
 import 'package:cmfi_connect/src/features/bible/presentation/listening/ambient_orb.dart';
@@ -121,6 +122,7 @@ void main() {
       tester.getSemantics(find.byType(CreditBadge)),
       matchesSemantics(
         label: 'Voix : tresorsonore.com',
+        hint: 'Ouvrir le site de Trésorsonore',
         isLink: true,
         hasTapAction: true,
       ),
@@ -129,6 +131,26 @@ void main() {
     await tester.pump();
     expect(links.opened, [Uri.parse('https://www.tresorsonore.com')]);
     handle.dispose();
+  });
+
+  testWidgets('the credit keeps its licensed words in English', (tester) async {
+    LocaleSettings.setLocale(AppLocale.en);
+    final links = FakeLinkLauncher();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [linkLauncherProvider.overrideWithValue(links)],
+        child: TranslationProvider(
+          child: MaterialApp(
+            theme: AppTheme.light(),
+            home: const Scaffold(body: Center(child: CreditBadge())),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(find.text('Voix : tresorsonore.com'), findsOneWidget);
+    await tester.tap(find.byType(CreditBadge));
+    expect(links.opened, [Uri.parse('https://www.tresorsonore.com')]);
   });
 
   Widget transport({
@@ -216,6 +238,35 @@ void main() {
     );
     await tester.pump(const Duration(seconds: 1));
     expect(tester.hasRunningAnimations, isFalse);
+  });
+
+  testWidgets('the orb breathes again after a quick pause', (tester) async {
+    AmbientOrb.lively = true;
+    final playing = ValueNotifier(true);
+    addTearDown(playing.dispose);
+    await pump(
+      tester,
+      ValueListenableBuilder(
+        valueListenable: playing,
+        builder: (context, on, _) =>
+            AmbientOrb(color: Colors.purple, playing: on, onToggle: () {}),
+      ),
+    );
+    playing.value = false;
+    await tester.pump();
+    // resumed while it was still settling back to rest
+    await tester.pump(AppMotion.medium ~/ 4);
+    playing.value = true;
+    await tester.pump();
+    await tester.pump(AppMotion.medium * 2);
+    expect(tester.hasRunningAnimations, isTrue);
+    final scale = tester.widget<Transform>(
+      find.descendant(
+        of: find.byType(AmbientOrb),
+        matching: find.byType(Transform),
+      ),
+    );
+    expect(scale.transform.getMaxScaleOnAxis(), greaterThan(1));
   });
 
   testWidgets('the orb does not animate under reduced motion', (tester) async {

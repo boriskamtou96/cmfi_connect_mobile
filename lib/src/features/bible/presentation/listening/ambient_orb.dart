@@ -51,12 +51,22 @@ class _AmbientOrbState extends State<AmbientOrb>
     _follow();
   }
 
+  /// Whether the loop runs (not the short return to rest after a pause).
+  bool _breathing = false;
+
   void _follow() {
     final alive =
         AmbientOrb.lively && widget.playing && !AppMotion.reduced(context);
     if (alive) {
-      if (!_breath.isAnimating) _breath.repeat(reverse: true);
-    } else if (_breath.isAnimating || _breath.value != 0) {
+      if (!_breathing) {
+        // also when it was still settling after a quick pause
+        _breathing = true;
+        _breath
+          ..stop()
+          ..repeat(reverse: true);
+      }
+    } else if (_breathing || _breath.value != 0) {
+      _breathing = false;
       _breath.stop();
       // back to rest, softly (at once under reduced motion)
       final settle = AppMotion.of(context, AppMotion.medium);

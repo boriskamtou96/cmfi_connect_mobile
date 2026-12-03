@@ -14,7 +14,7 @@ L'utilisateur veut une Bible d'étude **presque aussi complète que Bible Strong
 Le chantier complet compte cinq lots, traités dans cet ordre (accord du 03/12) :
 
 1. **Lecteur et panneau du verset** (ce document)
-2. Audio Trésorsonore et musique de fond
+2. Audio Trésorsonore et musique de fond. Demande du 03/12 : l'écoute s'ouvre dans **un écran à part, plein écran** (référence : `docs/specs/img/bible-strong/ecoute-plein-ecran.jpg`). On y trouve une grande pochette du chapitre, « Genèse 15 ▾ » et « LSG · voix ▾ », un bouton « Lire » qui ramène au texte, la barre de progression, le choix de la voix et de la musique de fond, −10 s, précédent, lecture, suivant et +10 s, puis la vitesse, la répétition et la minuterie. En bas, « Voix : tresorsonore.com » cliquable, avec leur logo. Le mini-lecteur du lecteur ouvre cet écran. Ce sont des idées seulement : la pochette se dessine à notre façon (« Nuit et or », bordeaux, Lora), sans reprendre les illustrations de Bible Strong.
 3. Mots originaux (Strong, interlinéaire, concordance Strong)
 4. Ressources : dictionnaire, thèmes, commentaires libres, chronologie
 5. Accueil d'étude : verset du jour avec « Méditer », un mot au hasard, « Ma bibliothèque »
@@ -53,6 +53,7 @@ Le lot 1 pose le **cadre** des quatre autres. Toucher un verset ouvre un panneau
 - Accessibilité : texte à 200 %, cibles de 48 dp, lecteur d'écran (libellés, ordre), contrastes AA, RTL pour l'arabe.
 - Hors ligne : tout ce qui marche sans réseau aujourd'hui continue de marcher.
 - Une autre session branche Trésorsonore dans le module Bible (lecteur, écoute). Le lot 1 **ne modifie pas** `bible_listening.dart`, ni la barre d'écoute, ni l'emplacement audio de l'ancien lecteur. Les conflits se règlent par une coordination explicite, jamais en écrasant.
+- **Licence Trésorsonore** (accord écrit reçu le 03/12/2026, sans limite de durée) : les audios peuvent être repris dans l'app et hébergés sur notre serveur. Pour le lot 2 : chaque fichier diffusé affiche « Voix : tresorsonore.com » avec un lien cliquable et leur logo ; l'écoute reste toujours gratuite, jamais réservée à Premium ; les fichiers ne sont pas modifiés.
 - Les clés de verset restent les clés USFM (« JHN.3.16 ») : notes et étiquettes suivent d'une version à l'autre, comme les marques.
 
 ## 4. Approches envisagées

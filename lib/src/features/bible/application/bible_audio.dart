@@ -49,8 +49,8 @@ void playTresorsonore(
   );
 }
 
-/// How far ↺10 and ↻10 go, here and on the lock screen.
-const bibleAudioSkip = Duration(seconds: 10);
+/// How far ↺15 and ↻15 go (the same as the teachings: iOS draws one interval for the whole app), here and on the lock screen.
+const bibleAudioSkip = Duration(seconds: 15);
 
 const _keep = Object();
 

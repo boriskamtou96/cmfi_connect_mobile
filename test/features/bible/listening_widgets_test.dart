@@ -92,8 +92,8 @@ void main() {
       onToggle: () {},
       onPrevious: () {},
       onNext: () {},
-      onBack10: () {},
-      onForward10: () {},
+      onBack15: () {},
+      onForward15: () {},
     ),
     'SourceChip': () => SourceChip(
       icon: AppIcons.ambience,
@@ -163,19 +163,19 @@ void main() {
     onToggle: () => taps?.add('toggle'),
     onPrevious: () => taps?.add('previous'),
     onNext: () => taps?.add('next'),
-    onBack10: () => taps?.add('back10'),
-    onForward10: () => taps?.add('forward10'),
+    onBack15: () => taps?.add('back15'),
+    onForward15: () => taps?.add('forward15'),
   );
 
   testWidgets('transport buttons are 48 dp and labelled', (tester) async {
     final taps = <String>[];
     await pump(tester, transport(taps: taps));
     const labels = {
-      'Reculer de 10 secondes': 'back10',
+      'Reculer de 15 secondes': 'back15',
       'Chapitre précédent': 'previous',
       'Écouter': 'toggle',
       'Chapitre suivant': 'next',
-      'Avancer de 10 secondes': 'forward10',
+      'Avancer de 15 secondes': 'forward15',
     };
     for (final MapEntry(key: label, value: action) in labels.entries) {
       final button = find.byTooltip(label);
@@ -203,10 +203,10 @@ void main() {
     expect(find.byIcon(AppIcons.play), findsNothing);
   });
 
-  testWidgets('the ±10 buttons keep their order in Arabic', (tester) async {
+  testWidgets('the ±15 buttons keep their order in Arabic', (tester) async {
     await pump(tester, transport(), look: _Look.arabicLarge);
-    final back = tester.getCenter(find.byTooltip('الرجوع 10 ثوانٍ'));
-    final forward = tester.getCenter(find.byTooltip('التقدّم 10 ثوانٍ'));
+    final back = tester.getCenter(find.byTooltip('الرجوع 15 ثانية'));
+    final forward = tester.getCenter(find.byTooltip('التقدّم 15 ثانية'));
     expect(back.dx, lessThan(forward.dx));
     // the chapter arrows follow the reading direction
     final previous = tester.getCenter(find.byTooltip('الأصحاح السابق'));
@@ -216,7 +216,7 @@ void main() {
     final icon = tester.widget<Directionality>(
       find
           .ancestor(
-            of: find.byIcon(AppIcons.rewind10),
+            of: find.byIcon(AppIcons.back15),
             matching: find.byType(Directionality),
           )
           .first,

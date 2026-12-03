@@ -1926,8 +1926,8 @@
         "apostolic": "Actes et Épîtres",
         "revelation": "Apocalypse"
       },
-      "back10": "Reculer de 10 secondes",
-      "forward10": "Avancer de 10 secondes",
+      "back15": "Reculer de 15 secondes",
+      "forward15": "Avancer de 15 secondes",
       "previousChapter": "Chapitre précédent",
       "nextChapter": "Chapitre suivant",
       "play": "Écouter",

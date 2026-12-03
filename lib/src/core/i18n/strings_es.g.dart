@@ -3716,8 +3716,8 @@ class _Translations$bible$listen$es extends Translations$bible$listen$fr {
 	// Translations
 	@override String get chapter => 'Escuchar este capítulo';
 	@override late final _Translations$bible$listen$families$es families = _Translations$bible$listen$families$es._(_root);
-	@override String get back10 => 'Retroceder 10 segundos';
-	@override String get forward10 => 'Avanzar 10 segundos';
+	@override String get back15 => 'Retroceder 15 segundos';
+	@override String get forward15 => 'Avanzar 15 segundos';
 	@override String get previousChapter => 'Capítulo anterior';
 	@override String get nextChapter => 'Capítulo siguiente';
 	@override String get play => 'Escuchar';
@@ -6791,8 +6791,8 @@ extension on TranslationsEs {
 			'bible.listen.families.gospels' => 'Evangelios',
 			'bible.listen.families.apostolic' => 'Hechos y Epístolas',
 			'bible.listen.families.revelation' => 'Apocalipsis',
-			'bible.listen.back10' => 'Retroceder 10 segundos',
-			'bible.listen.forward10' => 'Avanzar 10 segundos',
+			'bible.listen.back15' => 'Retroceder 15 segundos',
+			'bible.listen.forward15' => 'Avanzar 15 segundos',
 			'bible.listen.previousChapter' => 'Capítulo anterior',
 			'bible.listen.nextChapter' => 'Capítulo siguiente',
 			'bible.listen.play' => 'Escuchar',

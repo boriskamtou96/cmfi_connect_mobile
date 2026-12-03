@@ -284,13 +284,13 @@ void main() {
     expect(player.calls.last, 'seek:0');
   });
 
-  testWidgets('skip moves 10 s, never past the ends', (tester) async {
+  testWidgets('skip moves 15 s, never past the ends', (tester) async {
     await audio().play(const BibleRef('GEN', 1));
     await settle(tester);
     await audio().skip(-bibleAudioSkip);
     expect(player.calls.last, 'seek:0');
     await audio().skip(bibleAudioSkip);
-    expect(player.calls.last, 'seek:10000');
+    expect(player.calls.last, 'seek:15000');
     final duration = manifest.of('GEN', 1, AudioVariant.main)!.duration;
     player.emit(player.snapshot.copyWith(position: duration));
     await audio().skip(bibleAudioSkip);

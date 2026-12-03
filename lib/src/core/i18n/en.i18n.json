@@ -1960,6 +1960,20 @@
         "invalidLink": "This link does not lead to any passage.",
         "deleteFailed": "The note could not be deleted. Try again."
       },
+      "compareSheet": {
+        "title": "Compare · {passage}",
+        "choose": "Choose versions",
+        "chooseTitle": "Versions to compare",
+        "textOf": "Text of {version}",
+        "download": "Download",
+        "downloadTip": "Download {version}",
+        "offline": "Not on your phone yet.",
+        "error": "This text could not be loaded.",
+        "retry": "Try again",
+        "none": "Choose versions to compare.",
+        "empty": "This passage is not in this version.",
+        "open": "Read in {version}"
+      },
       "tags": {
         "title": "Tags",
         "newTag": "New tag",

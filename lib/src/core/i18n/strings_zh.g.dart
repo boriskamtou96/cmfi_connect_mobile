@@ -3617,6 +3617,7 @@ class _Translations$bible$v2$zh extends Translations$bible$v2$fr {
 	@override String get seeTags => '查看标签';
 	@override String get tabs => '你对这些经文要做的事';
 	@override late final _Translations$bible$v2$editor$zh editor = _Translations$bible$v2$editor$zh._(_root);
+	@override late final _Translations$bible$v2$compareSheet$zh compareSheet = _Translations$bible$v2$compareSheet$zh._(_root);
 	@override late final _Translations$bible$v2$tags$zh tags = _Translations$bible$v2$tags$zh._(_root);
 }
 
@@ -4321,6 +4322,27 @@ class _Translations$bible$v2$editor$zh extends Translations$bible$v2$editor$fr {
 	@override String get quoteOffline => '离线时无法显示这段经文的文字。';
 	@override String get invalidLink => '此链接没有指向任何经文段落。';
 	@override String get deleteFailed => '无法删除笔记，请再试一次。';
+}
+
+// Path: bible.v2.compareSheet
+class _Translations$bible$v2$compareSheet$zh extends Translations$bible$v2$compareSheet$fr {
+	_Translations$bible$v2$compareSheet$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object passage}) => '对照 · ${passage}';
+	@override String get choose => '选择译本';
+	@override String get chooseTitle => '要对照的译本';
+	@override String textOf({required Object version}) => '${version}的经文';
+	@override String get download => '下载';
+	@override String downloadTip({required Object version}) => '下载${version}';
+	@override String get offline => '还不在你的手机上。';
+	@override String get error => '无法加载这段经文。';
+	@override String get retry => '重试';
+	@override String get none => '请选择要对照的译本。';
+	@override String get empty => '此译本中没有这段经文。';
+	@override String open({required Object version}) => '用${version}阅读';
 }
 
 // Path: bible.v2.tags
@@ -6532,6 +6554,18 @@ extension on TranslationsZh {
 			'bible.v2.editor.quoteOffline' => '离线时无法显示这段经文的文字。',
 			'bible.v2.editor.invalidLink' => '此链接没有指向任何经文段落。',
 			'bible.v2.editor.deleteFailed' => '无法删除笔记，请再试一次。',
+			'bible.v2.compareSheet.title' => ({required Object passage}) => '对照 · ${passage}',
+			'bible.v2.compareSheet.choose' => '选择译本',
+			'bible.v2.compareSheet.chooseTitle' => '要对照的译本',
+			'bible.v2.compareSheet.textOf' => ({required Object version}) => '${version}的经文',
+			'bible.v2.compareSheet.download' => '下载',
+			'bible.v2.compareSheet.downloadTip' => ({required Object version}) => '下载${version}',
+			'bible.v2.compareSheet.offline' => '还不在你的手机上。',
+			'bible.v2.compareSheet.error' => '无法加载这段经文。',
+			'bible.v2.compareSheet.retry' => '重试',
+			'bible.v2.compareSheet.none' => '请选择要对照的译本。',
+			'bible.v2.compareSheet.empty' => '此译本中没有这段经文。',
+			'bible.v2.compareSheet.open' => ({required Object version}) => '用${version}阅读',
 			'bible.v2.tags.title' => '标签',
 			'bible.v2.tags.newTag' => '新标签',
 			'bible.v2.tags.add' => '添加',
@@ -7024,6 +7058,8 @@ extension on TranslationsZh {
 			'fasts.kindTexts.full' => '昼夜不食，每天 24 小时，从现在开始。',
 			'fasts.kindTexts.partial' => '每天禁食到所选时间，然后开斋。',
 			'fasts.length' => '时长',
+			_ => null,
+		} ?? switch (path) {
 			'fasts.days' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '${n} 天', other: '${n} 天', ), 
 			'fasts.endEachDay' => '每天结束禁食的时间',
 			'fasts.topics' => '我为此禁食',
@@ -7036,8 +7072,6 @@ extension on TranslationsZh {
 			'fasts.until' => ({required Object date}) => '直到 ${date}',
 			'fasts.hoursLeft' => ({required Object h, required Object m}) => '${h} 小时 ${m}',
 			'fasts.minutesLeft' => ({required Object m}) => '${m} 分钟',
-			_ => null,
-		} ?? switch (path) {
 			'fasts.dayOf' => ({required Object day, required Object total}) => '第 ${day} 天，共 ${total} 天',
 			'fasts.dayEnds' => ({required Object time}) => '今天的禁食在 ${time} 结束',
 			'fasts.stop' => '结束禁食',

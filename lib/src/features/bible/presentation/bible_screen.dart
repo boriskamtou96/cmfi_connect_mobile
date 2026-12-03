@@ -52,6 +52,7 @@ import 'widgets/bible_books_sheet.dart';
 import 'widgets/bible_settings_sheet.dart';
 import 'widgets/bible_versions_sheet.dart';
 import 'widgets/chapter_view.dart';
+import 'widgets/compare_sheet.dart';
 import 'widgets/cross_references_sheet.dart';
 import 'widgets/sliding_title.dart';
 import 'widgets/tag_sheet.dart';
@@ -425,8 +426,13 @@ class _Reader extends HookConsumerWidget {
             label: label(verses),
           );
         case CompareVerses():
-          // Task 8: the passage in other versions
-          return;
+          final numbers = [for (final verse in verses) verse.number];
+          await showCompareSheet(
+            context,
+            first: BibleRef(current.book, current.chapter, numbers.reduce(min)),
+            last: numbers.reduce(max),
+            label: label(verses),
+          );
         case AroundVerses():
           // Task 9: the verses with the chapter around them
           return;

@@ -31,11 +31,11 @@ class CompareVersions extends _$CompareVersions {
         // unreadable: back to the default
       }
     }
-    return [
+    return _known([
       for (final version in bibleVersions)
         if (version.language == read.language && version.id != read.id)
           version.id,
-    ];
+    ]);
   }
 
   /// Keeps [ids] (unknown ones and the Semeur dropped) in this order.

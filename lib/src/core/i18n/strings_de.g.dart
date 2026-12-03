@@ -3724,6 +3724,7 @@ class _Translations$bible$v2$de extends Translations$bible$v2$fr {
 	@override String get seeTags => 'Schlagwörter ansehen';
 	@override String get tabs => 'Was du mit diesen Versen machst';
 	@override late final _Translations$bible$v2$editor$de editor = _Translations$bible$v2$editor$de._(_root);
+	@override late final _Translations$bible$v2$compareSheet$de compareSheet = _Translations$bible$v2$compareSheet$de._(_root);
 	@override late final _Translations$bible$v2$tags$de tags = _Translations$bible$v2$tags$de._(_root);
 }
 
@@ -4449,6 +4450,27 @@ class _Translations$bible$v2$editor$de extends Translations$bible$v2$editor$fr {
 	@override String get quoteOffline => 'Der Text der Stelle ist offline nicht verfügbar.';
 	@override String get invalidLink => 'Dieser Link führt zu keiner Stelle.';
 	@override String get deleteFailed => 'Die Notiz konnte nicht gelöscht werden. Versuch es noch einmal.';
+}
+
+// Path: bible.v2.compareSheet
+class _Translations$bible$v2$compareSheet$de extends Translations$bible$v2$compareSheet$fr {
+	_Translations$bible$v2$compareSheet$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object passage}) => 'Vergleichen · ${passage}';
+	@override String get choose => 'Versionen wählen';
+	@override String get chooseTitle => 'Versionen zum Vergleichen';
+	@override String textOf({required Object version}) => 'Text von ${version}';
+	@override String get download => 'Herunterladen';
+	@override String downloadTip({required Object version}) => '${version} herunterladen';
+	@override String get offline => 'Noch nicht auf deinem Handy.';
+	@override String get error => 'Dieser Text konnte nicht geladen werden.';
+	@override String get retry => 'Erneut versuchen';
+	@override String get none => 'Wähle Versionen zum Vergleichen.';
+	@override String get empty => 'Diese Stelle gibt es in dieser Version nicht.';
+	@override String open({required Object version}) => 'In ${version} lesen';
 }
 
 // Path: bible.v2.tags
@@ -6660,6 +6682,18 @@ extension on TranslationsDe {
 			'bible.v2.editor.quoteOffline' => 'Der Text der Stelle ist offline nicht verfügbar.',
 			'bible.v2.editor.invalidLink' => 'Dieser Link führt zu keiner Stelle.',
 			'bible.v2.editor.deleteFailed' => 'Die Notiz konnte nicht gelöscht werden. Versuch es noch einmal.',
+			'bible.v2.compareSheet.title' => ({required Object passage}) => 'Vergleichen · ${passage}',
+			'bible.v2.compareSheet.choose' => 'Versionen wählen',
+			'bible.v2.compareSheet.chooseTitle' => 'Versionen zum Vergleichen',
+			'bible.v2.compareSheet.textOf' => ({required Object version}) => 'Text von ${version}',
+			'bible.v2.compareSheet.download' => 'Herunterladen',
+			'bible.v2.compareSheet.downloadTip' => ({required Object version}) => '${version} herunterladen',
+			'bible.v2.compareSheet.offline' => 'Noch nicht auf deinem Handy.',
+			'bible.v2.compareSheet.error' => 'Dieser Text konnte nicht geladen werden.',
+			'bible.v2.compareSheet.retry' => 'Erneut versuchen',
+			'bible.v2.compareSheet.none' => 'Wähle Versionen zum Vergleichen.',
+			'bible.v2.compareSheet.empty' => 'Diese Stelle gibt es in dieser Version nicht.',
+			'bible.v2.compareSheet.open' => ({required Object version}) => 'In ${version} lesen',
 			'bible.v2.tags.title' => 'Schlagwörter',
 			'bible.v2.tags.newTag' => 'Neues Schlagwort',
 			'bible.v2.tags.add' => 'Hinzufügen',
@@ -7152,6 +7186,8 @@ extension on TranslationsDe {
 			'fasts.kindTexts.full' => 'Tag und Nacht, 24 Stunden am Tag, ab jetzt.',
 			'fasts.kindTexts.partial' => 'Jeden Tag bis zur gewählten Uhrzeit, dann brichst du das Fasten.',
 			'fasts.length' => 'Dauer',
+			_ => null,
+		} ?? switch (path) {
 			'fasts.days' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Tag', other: '${n} Tage', ), 
 			'fasts.endEachDay' => 'Ende des Fastens jeden Tag',
 			'fasts.topics' => 'Ich faste für',
@@ -7164,8 +7200,6 @@ extension on TranslationsDe {
 			'fasts.until' => ({required Object date}) => 'Bis ${date}',
 			'fasts.hoursLeft' => ({required Object h, required Object m}) => '${h} Std. ${m}',
 			'fasts.minutesLeft' => ({required Object m}) => '${m} Min.',
-			_ => null,
-		} ?? switch (path) {
 			'fasts.dayOf' => ({required Object day, required Object total}) => 'Tag ${day} von ${total}',
 			'fasts.dayEnds' => ({required Object time}) => 'Dieser Tag endet um ${time}',
 			'fasts.stop' => 'Fasten abbrechen',

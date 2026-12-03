@@ -1959,6 +1959,20 @@
         "invalidLink": "Ce lien ne mène à aucun passage.",
         "deleteFailed": "La note n'a pas pu être supprimée. Réessaie."
       },
+      "compareSheet": {
+        "title": "Comparer · {passage}",
+        "choose": "Choisir les versions",
+        "chooseTitle": "Versions à comparer",
+        "textOf": "Texte de {version}",
+        "download": "Télécharger",
+        "downloadTip": "Télécharger {version}",
+        "offline": "Pas encore sur ton téléphone.",
+        "error": "Ce texte n'a pas pu être chargé.",
+        "retry": "Réessayer",
+        "none": "Choisis des versions à comparer.",
+        "empty": "Ce passage n'existe pas dans cette version.",
+        "open": "Lire en {version}"
+      },
       "tags": {
         "title": "Étiquettes",
         "newTag": "Nouvelle étiquette",

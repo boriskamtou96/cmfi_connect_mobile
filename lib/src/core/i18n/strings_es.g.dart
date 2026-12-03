@@ -3724,6 +3724,7 @@ class _Translations$bible$v2$es extends Translations$bible$v2$fr {
 	@override String get seeTags => 'Ver las etiquetas';
 	@override String get tabs => 'Lo que haces con estos versículos';
 	@override late final _Translations$bible$v2$editor$es editor = _Translations$bible$v2$editor$es._(_root);
+	@override late final _Translations$bible$v2$compareSheet$es compareSheet = _Translations$bible$v2$compareSheet$es._(_root);
 	@override late final _Translations$bible$v2$tags$es tags = _Translations$bible$v2$tags$es._(_root);
 }
 
@@ -4449,6 +4450,27 @@ class _Translations$bible$v2$editor$es extends Translations$bible$v2$editor$fr {
 	@override String get quoteOffline => 'El texto del pasaje no está disponible sin conexión.';
 	@override String get invalidLink => 'Este enlace no lleva a ningún pasaje.';
 	@override String get deleteFailed => 'No se pudo eliminar la nota. Inténtalo de nuevo.';
+}
+
+// Path: bible.v2.compareSheet
+class _Translations$bible$v2$compareSheet$es extends Translations$bible$v2$compareSheet$fr {
+	_Translations$bible$v2$compareSheet$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object passage}) => 'Comparar · ${passage}';
+	@override String get choose => 'Elegir versiones';
+	@override String get chooseTitle => 'Versiones para comparar';
+	@override String textOf({required Object version}) => 'Texto de ${version}';
+	@override String get download => 'Descargar';
+	@override String downloadTip({required Object version}) => 'Descargar ${version}';
+	@override String get offline => 'Aún no está en tu teléfono.';
+	@override String get error => 'No se pudo cargar este texto.';
+	@override String get retry => 'Reintentar';
+	@override String get none => 'Elige versiones para comparar.';
+	@override String get empty => 'Este pasaje no existe en esta versión.';
+	@override String open({required Object version}) => 'Leer en ${version}';
 }
 
 // Path: bible.v2.tags
@@ -6660,6 +6682,18 @@ extension on TranslationsEs {
 			'bible.v2.editor.quoteOffline' => 'El texto del pasaje no está disponible sin conexión.',
 			'bible.v2.editor.invalidLink' => 'Este enlace no lleva a ningún pasaje.',
 			'bible.v2.editor.deleteFailed' => 'No se pudo eliminar la nota. Inténtalo de nuevo.',
+			'bible.v2.compareSheet.title' => ({required Object passage}) => 'Comparar · ${passage}',
+			'bible.v2.compareSheet.choose' => 'Elegir versiones',
+			'bible.v2.compareSheet.chooseTitle' => 'Versiones para comparar',
+			'bible.v2.compareSheet.textOf' => ({required Object version}) => 'Texto de ${version}',
+			'bible.v2.compareSheet.download' => 'Descargar',
+			'bible.v2.compareSheet.downloadTip' => ({required Object version}) => 'Descargar ${version}',
+			'bible.v2.compareSheet.offline' => 'Aún no está en tu teléfono.',
+			'bible.v2.compareSheet.error' => 'No se pudo cargar este texto.',
+			'bible.v2.compareSheet.retry' => 'Reintentar',
+			'bible.v2.compareSheet.none' => 'Elige versiones para comparar.',
+			'bible.v2.compareSheet.empty' => 'Este pasaje no existe en esta versión.',
+			'bible.v2.compareSheet.open' => ({required Object version}) => 'Leer en ${version}',
 			'bible.v2.tags.title' => 'Etiquetas',
 			'bible.v2.tags.newTag' => 'Nueva etiqueta',
 			'bible.v2.tags.add' => 'Añadir',
@@ -7152,6 +7186,8 @@ extension on TranslationsEs {
 			'fasts.kindTexts.full' => 'Día y noche, 24 horas al día, desde ahora.',
 			'fasts.kindTexts.partial' => 'Cada día hasta la hora elegida; luego rompes el ayuno.',
 			'fasts.length' => 'Duración',
+			_ => null,
+		} ?? switch (path) {
 			'fasts.days' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} día', other: '${n} días', ), 
 			'fasts.endEachDay' => 'Fin del ayuno cada día',
 			'fasts.topics' => 'Ayuno por',
@@ -7164,8 +7200,6 @@ extension on TranslationsEs {
 			'fasts.until' => ({required Object date}) => 'Hasta el ${date}',
 			'fasts.hoursLeft' => ({required Object h, required Object m}) => '${h} h ${m}',
 			'fasts.minutesLeft' => ({required Object m}) => '${m} min',
-			_ => null,
-		} ?? switch (path) {
 			'fasts.dayOf' => ({required Object day, required Object total}) => 'Día ${day} de ${total}',
 			'fasts.dayEnds' => ({required Object time}) => 'Este día termina a las ${time}',
 			'fasts.stop' => 'Romper el ayuno',

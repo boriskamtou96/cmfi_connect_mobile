@@ -4122,6 +4122,7 @@ class _Translations$bible$v2$ar extends Translations$bible$v2$fr {
 	@override String get seeTags => 'اعرض الوسوم';
 	@override String get tabs => 'ما تفعله بهذه الآيات';
 	@override late final _Translations$bible$v2$editor$ar editor = _Translations$bible$v2$editor$ar._(_root);
+	@override late final _Translations$bible$v2$compareSheet$ar compareSheet = _Translations$bible$v2$compareSheet$ar._(_root);
 	@override late final _Translations$bible$v2$tags$ar tags = _Translations$bible$v2$tags$ar._(_root);
 }
 
@@ -4930,6 +4931,27 @@ class _Translations$bible$v2$editor$ar extends Translations$bible$v2$editor$fr {
 	@override String get quoteOffline => 'نص المقطع غير متاح بدون اتصال.';
 	@override String get invalidLink => 'هذا الرابط لا يؤدي إلى أي مقطع.';
 	@override String get deleteFailed => 'تعذّر حذف الملاحظة. حاول مرة أخرى.';
+}
+
+// Path: bible.v2.compareSheet
+class _Translations$bible$v2$compareSheet$ar extends Translations$bible$v2$compareSheet$fr {
+	_Translations$bible$v2$compareSheet$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object passage}) => 'مقارنة · ${passage}';
+	@override String get choose => 'اختيار الترجمات';
+	@override String get chooseTitle => 'الترجمات المراد مقارنتها';
+	@override String textOf({required Object version}) => 'نص ${version}';
+	@override String get download => 'تنزيل';
+	@override String downloadTip({required Object version}) => 'تنزيل ${version}';
+	@override String get offline => 'ليس على هاتفك بعد.';
+	@override String get error => 'تعذّر تحميل هذا النص.';
+	@override String get retry => 'أعد المحاولة';
+	@override String get none => 'اختر ترجمات للمقارنة.';
+	@override String get empty => 'هذا المقطع غير موجود في هذه الترجمة.';
+	@override String open({required Object version}) => 'القراءة في ${version}';
 }
 
 // Path: bible.v2.tags
@@ -7141,6 +7163,18 @@ extension on TranslationsAr {
 			'bible.v2.editor.quoteOffline' => 'نص المقطع غير متاح بدون اتصال.',
 			'bible.v2.editor.invalidLink' => 'هذا الرابط لا يؤدي إلى أي مقطع.',
 			'bible.v2.editor.deleteFailed' => 'تعذّر حذف الملاحظة. حاول مرة أخرى.',
+			'bible.v2.compareSheet.title' => ({required Object passage}) => 'مقارنة · ${passage}',
+			'bible.v2.compareSheet.choose' => 'اختيار الترجمات',
+			'bible.v2.compareSheet.chooseTitle' => 'الترجمات المراد مقارنتها',
+			'bible.v2.compareSheet.textOf' => ({required Object version}) => 'نص ${version}',
+			'bible.v2.compareSheet.download' => 'تنزيل',
+			'bible.v2.compareSheet.downloadTip' => ({required Object version}) => 'تنزيل ${version}',
+			'bible.v2.compareSheet.offline' => 'ليس على هاتفك بعد.',
+			'bible.v2.compareSheet.error' => 'تعذّر تحميل هذا النص.',
+			'bible.v2.compareSheet.retry' => 'أعد المحاولة',
+			'bible.v2.compareSheet.none' => 'اختر ترجمات للمقارنة.',
+			'bible.v2.compareSheet.empty' => 'هذا المقطع غير موجود في هذه الترجمة.',
+			'bible.v2.compareSheet.open' => ({required Object version}) => 'القراءة في ${version}',
 			'bible.v2.tags.title' => 'الوسوم',
 			'bible.v2.tags.newTag' => 'وسم جديد',
 			'bible.v2.tags.add' => 'إضافة',
@@ -7633,6 +7667,8 @@ extension on TranslationsAr {
 			'fasts.kindTexts.full' => 'ليلًا ونهارًا، 24 ساعة في اليوم، بدءًا من الآن.',
 			'fasts.kindTexts.partial' => 'كل يوم حتى الساعة التي تختارها، ثم تفطر.',
 			'fasts.length' => 'المدة',
+			_ => null,
+		} ?? switch (path) {
 			'fasts.days' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'يوم', other: '${n} أيام', ), 
 			'fasts.endEachDay' => 'نهاية الصوم كل يوم',
 			'fasts.topics' => 'أصوم من أجل',
@@ -7645,8 +7681,6 @@ extension on TranslationsAr {
 			'fasts.until' => ({required Object date}) => 'حتى ${date}',
 			'fasts.hoursLeft' => ({required Object h, required Object m}) => '${h} س ${m}',
 			'fasts.minutesLeft' => ({required Object m}) => '${m} د',
-			_ => null,
-		} ?? switch (path) {
 			'fasts.dayOf' => ({required Object day, required Object total}) => 'اليوم ${day} من ${total}',
 			'fasts.dayEnds' => ({required Object time}) => 'ينتهي هذا اليوم عند ${time}',
 			'fasts.stop' => 'أنهِ الصوم',

@@ -336,8 +336,10 @@ void main() {
     await tester.fling(find.text('Mémoriser'), const Offset(-200, 0), 1000);
     await tester.pumpAndSettle();
     await tapText(tester, 'Comparer');
-    // Comparer (Task 8) lets the verses go for now
+    // Comparer lets the verses go and opens its sheet: close it
     expect(find.byType(VersePanel), findsNothing);
+    Navigator.of(tester.element(find.text('Comparer · Jean 3:16'))).pop();
+    await tester.pumpAndSettle();
 
     // the tab stays for the session, a swipe back to Annoter
     await tapVerse(tester, 'Car Dieu a tant aimé');

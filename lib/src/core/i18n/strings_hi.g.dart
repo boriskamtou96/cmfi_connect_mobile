@@ -3723,6 +3723,7 @@ class _Translations$bible$v2$hi extends Translations$bible$v2$fr {
 	@override String get seeTags => 'टैग देखो';
 	@override String get tabs => 'इन आयतों के साथ तुम क्या करोगे';
 	@override late final _Translations$bible$v2$editor$hi editor = _Translations$bible$v2$editor$hi._(_root);
+	@override late final _Translations$bible$v2$compareSheet$hi compareSheet = _Translations$bible$v2$compareSheet$hi._(_root);
 	@override late final _Translations$bible$v2$tags$hi tags = _Translations$bible$v2$tags$hi._(_root);
 }
 
@@ -4448,6 +4449,27 @@ class _Translations$bible$v2$editor$hi extends Translations$bible$v2$editor$fr {
 	@override String get quoteOffline => 'ऑफ़लाइन होने पर अंश का पाठ उपलब्ध नहीं है।';
 	@override String get invalidLink => 'यह लिंक किसी अंश तक नहीं ले जाता।';
 	@override String get deleteFailed => 'नोट हटाया नहीं जा सका। फिर से कोशिश करो।';
+}
+
+// Path: bible.v2.compareSheet
+class _Translations$bible$v2$compareSheet$hi extends Translations$bible$v2$compareSheet$fr {
+	_Translations$bible$v2$compareSheet$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object passage}) => 'तुलना · ${passage}';
+	@override String get choose => 'संस्करण चुनें';
+	@override String get chooseTitle => 'तुलना के संस्करण';
+	@override String textOf({required Object version}) => '${version} का पाठ';
+	@override String get download => 'डाउनलोड करें';
+	@override String downloadTip({required Object version}) => '${version} डाउनलोड करें';
+	@override String get offline => 'अभी आपके फ़ोन पर नहीं है।';
+	@override String get error => 'यह पाठ लोड नहीं हो सका।';
+	@override String get retry => 'फिर कोशिश करें';
+	@override String get none => 'तुलना के लिए संस्करण चुनें।';
+	@override String get empty => 'यह अंश इस संस्करण में नहीं है।';
+	@override String open({required Object version}) => '${version} में पढ़ें';
 }
 
 // Path: bible.v2.tags
@@ -6659,6 +6681,18 @@ extension on TranslationsHi {
 			'bible.v2.editor.quoteOffline' => 'ऑफ़लाइन होने पर अंश का पाठ उपलब्ध नहीं है।',
 			'bible.v2.editor.invalidLink' => 'यह लिंक किसी अंश तक नहीं ले जाता।',
 			'bible.v2.editor.deleteFailed' => 'नोट हटाया नहीं जा सका। फिर से कोशिश करो।',
+			'bible.v2.compareSheet.title' => ({required Object passage}) => 'तुलना · ${passage}',
+			'bible.v2.compareSheet.choose' => 'संस्करण चुनें',
+			'bible.v2.compareSheet.chooseTitle' => 'तुलना के संस्करण',
+			'bible.v2.compareSheet.textOf' => ({required Object version}) => '${version} का पाठ',
+			'bible.v2.compareSheet.download' => 'डाउनलोड करें',
+			'bible.v2.compareSheet.downloadTip' => ({required Object version}) => '${version} डाउनलोड करें',
+			'bible.v2.compareSheet.offline' => 'अभी आपके फ़ोन पर नहीं है।',
+			'bible.v2.compareSheet.error' => 'यह पाठ लोड नहीं हो सका।',
+			'bible.v2.compareSheet.retry' => 'फिर कोशिश करें',
+			'bible.v2.compareSheet.none' => 'तुलना के लिए संस्करण चुनें।',
+			'bible.v2.compareSheet.empty' => 'यह अंश इस संस्करण में नहीं है।',
+			'bible.v2.compareSheet.open' => ({required Object version}) => '${version} में पढ़ें',
 			'bible.v2.tags.title' => 'टैग',
 			'bible.v2.tags.newTag' => 'नया टैग',
 			'bible.v2.tags.add' => 'जोड़ें',
@@ -7151,6 +7185,8 @@ extension on TranslationsHi {
 			'fasts.kindTexts.full' => 'दिन और रात, हर दिन 24 घंटे, अभी से।',
 			'fasts.kindTexts.partial' => 'हर दिन चुने हुए समय तक, फिर उपवास तोड़ो।',
 			'fasts.length' => 'अवधि',
+			_ => null,
+		} ?? switch (path) {
 			'fasts.days' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दिन', other: '${n} दिन', ), 
 			'fasts.endEachDay' => 'हर दिन उपवास का अंत',
 			'fasts.topics' => 'मैं इसके लिए उपवास करता हूँ',
@@ -7163,8 +7199,6 @@ extension on TranslationsHi {
 			'fasts.until' => ({required Object date}) => '${date} तक',
 			'fasts.hoursLeft' => ({required Object h, required Object m}) => '${h} घं ${m}',
 			'fasts.minutesLeft' => ({required Object m}) => '${m} मि',
-			_ => null,
-		} ?? switch (path) {
 			'fasts.dayOf' => ({required Object total, required Object day}) => '${total} में से दिन ${day}',
 			'fasts.dayEnds' => ({required Object time}) => 'यह दिन ${time} पर पूरा होगा',
 			'fasts.stop' => 'उपवास तोड़ो',

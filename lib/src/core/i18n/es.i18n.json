@@ -1959,6 +1959,20 @@
         "invalidLink": "Este enlace no lleva a ningún pasaje.",
         "deleteFailed": "No se pudo eliminar la nota. Inténtalo de nuevo."
       },
+      "compareSheet": {
+        "title": "Comparar · {passage}",
+        "choose": "Elegir versiones",
+        "chooseTitle": "Versiones para comparar",
+        "textOf": "Texto de {version}",
+        "download": "Descargar",
+        "downloadTip": "Descargar {version}",
+        "offline": "Aún no está en tu teléfono.",
+        "error": "No se pudo cargar este texto.",
+        "retry": "Reintentar",
+        "none": "Elige versiones para comparar.",
+        "empty": "Este pasaje no existe en esta versión.",
+        "open": "Leer en {version}"
+      },
       "tags": {
         "title": "Etiquetas",
         "newTag": "Nueva etiqueta",

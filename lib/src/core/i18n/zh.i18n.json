@@ -1906,6 +1906,20 @@
         "invalidLink": "此链接没有指向任何经文段落。",
         "deleteFailed": "无法删除笔记，请再试一次。"
       },
+      "compareSheet": {
+        "title": "对照 · {passage}",
+        "choose": "选择译本",
+        "chooseTitle": "要对照的译本",
+        "textOf": "{version}的经文",
+        "download": "下载",
+        "downloadTip": "下载{version}",
+        "offline": "还不在你的手机上。",
+        "error": "无法加载这段经文。",
+        "retry": "重试",
+        "none": "请选择要对照的译本。",
+        "empty": "此译本中没有这段经文。",
+        "open": "用{version}阅读"
+      },
       "tags": {
         "title": "标签",
         "newTag": "新标签",

@@ -1,0 +1,382 @@
+import 'package:flutter/material.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+
+import '../../../../core/i18n/strings.g.dart';
+import '../../../../core/network/app_exception_message.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/app_tones.dart';
+import '../../../../core/utils/text_direction.dart';
+import '../../../../core/widgets/adaptive.dart';
+import '../../../../core/widgets/app_toast.dart';
+import '../../../../core/widgets/skeleton.dart';
+import '../../application/bible_library.dart';
+import '../../application/bible_position.dart';
+import '../../application/bible_settings.dart';
+import '../../application/compare_versions.dart';
+import '../../domain/bible.dart';
+import '../../domain/bible_version.dart';
+
+/// The passage ([first] to verse [last], [label] as the title) in the other
+/// versions, on a full-height sheet: the version read first, then those
+/// chosen (« Choisir les versions »). A row opens that version on the passage.
+Future<void> showCompareSheet(
+  BuildContext context, {
+  required BibleRef first,
+  required int last,
+  required String label,
+}) => showModalBottomSheet<void>(
+  context: context,
+  isScrollControlled: true,
+  useSafeArea: true,
+  showDragHandle: true,
+  builder: (sheet) => SizedBox(
+    height: double.infinity,
+    child: _CompareSheet(
+      first: first,
+      last: last,
+      label: label,
+      close: () => Navigator.of(sheet).pop(),
+    ),
+  ),
+);
+
+class _CompareSheet extends StatelessWidget {
+  const _CompareSheet({
+    required this.first,
+    required this.last,
+    required this.label,
+    required this.close,
+  });
+
+  final BibleRef first;
+  final int last;
+  final String label;
+  final VoidCallback close;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t.bible.v2.compareSheet;
+    return SingleChildScrollView(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        AppSpacing.xl,
+        0,
+        AppSpacing.xl,
+        AppSpacing.xl,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            header: true,
+            child: Text(
+              t.title(passage: label),
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton(
+              style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+              onPressed: () => showModalBottomSheet<void>(
+                context: context,
+                isScrollControlled: true,
+                useSafeArea: true,
+                showDragHandle: true,
+                builder: (_) => const _VersionPicker(),
+              ),
+              child: Text(t.choose),
+            ),
+          ),
+          ComparedVersions(first: first, last: last, onOpened: close),
+        ],
+      ),
+    );
+  }
+}
+
+/// The versions that can be compared with the one read: every Bible of the
+/// app but the one read, and never La Bible du Semeur.
+List<BibleVersion> _comparable(BibleVersion read) => [
+  for (final version in bibleVersions)
+    if (version.id != read.id && version.id != semeurVersion.id) version,
+];
+
+class _VersionPicker extends ConsumerWidget {
+  const _VersionPicker();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.t.bible.v2.compareSheet;
+    final chosen = ref.watch(compareVersionsProvider);
+    final notifier = ref.read(compareVersionsProvider.notifier);
+    return SingleChildScrollView(
+      padding: const EdgeInsets.only(bottom: AppSpacing.xl),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              AppSpacing.xl,
+              0,
+              AppSpacing.xl,
+              AppSpacing.md,
+            ),
+            child: Semantics(
+              header: true,
+              child: Text(
+                t.chooseTitle,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+            ),
+          ),
+          for (final version in _comparable(ref.watch(bibleVersionProvider)))
+            CheckboxListTile.adaptive(
+              key: ValueKey(version.id),
+              value: chosen.contains(version.id),
+              title: Text(version.name),
+              subtitle: Text(version.abbreviation),
+              onChanged: (on) => notifier.set([
+                for (final id in chosen)
+                  if (id != version.id) id,
+                if (on ?? false) version.id,
+              ]),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The rows of a passage in several versions: the version read first, then
+/// those chosen (never La Bible du Semeur), at most [limit] when given.
+/// [onOpened] is called when a row opens its version, before the reader
+/// changes.
+class ComparedVersions extends ConsumerWidget {
+  const ComparedVersions({
+    required this.first,
+    required this.last,
+    this.limit,
+    this.onOpened,
+    super.key,
+  });
+
+  final BibleRef first;
+  final int last;
+  final int? limit;
+  final VoidCallback? onOpened;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.t.bible.v2.compareSheet;
+    final read = ref.watch(bibleVersionProvider);
+    final chosen = ref.watch(compareVersionsProvider);
+    final versions = <BibleVersion>[
+      if (read.id != semeurVersion.id) read,
+      for (final id in chosen)
+        if (id != read.id && id != semeurVersion.id) ?bibleVersionOf(id),
+    ];
+    final shown = limit == null ? versions : versions.take(limit!).toList();
+    if (shown.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),
+        child: Text(t.none),
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final version in shown)
+          _CompareRow(
+            key: ValueKey(version.id),
+            version: version,
+            first: first,
+            last: last,
+            onOpened: onOpened,
+          ),
+      ],
+    );
+  }
+}
+
+class _CompareRow extends ConsumerWidget {
+  const _CompareRow({
+    required this.version,
+    required this.first,
+    required this.last,
+    required this.onOpened,
+    super.key,
+  });
+
+  final BibleVersion version;
+  final BibleRef first;
+  final int last;
+  final VoidCallback? onOpened;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.t.bible.v2.compareSheet;
+    final tone = AppModule.bible.tone(context);
+    final scheme = Theme.of(context).colorScheme;
+    final provider = comparedPassageProvider(
+      version.id,
+      first.book,
+      first.chapter,
+      first.verse ?? 1,
+      last,
+    );
+    final passage = ref.watch(provider);
+    final settings = ref.read(bibleSettingsControllerProvider.notifier);
+    final focus = ref.read(bibleFocusProvider.notifier);
+
+    void open() {
+      onOpened?.call();
+      settings.update((state) => state.copyWith(version: version.id));
+      focus.show(first);
+    }
+
+    Future<void> download() async {
+      final toast = ref.read(toasterProvider).of(context);
+      final texts = context.t;
+      try {
+        await ref.read(bibleDownloadProvider(version.id).notifier).download();
+        ref.invalidate(provider);
+      } on Object catch (error) {
+        toast.error(userMessageFor(error, texts));
+      }
+    }
+
+    Widget body() => switch (passage) {
+      AsyncData(value: ComparedText(:final text, :final attribution)) =>
+        text.isEmpty
+            ? Text(t.empty)
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Semantics(
+                    label: t.textOf(version: version.name),
+                    child: Text(
+                      text,
+                      textDirection: contentDirection(text),
+                      style: const TextStyle(
+                        fontFamily: 'Lora',
+                        fontSize: 16,
+                        height: 1.5,
+                      ),
+                    ),
+                  ),
+                  if (attribution != null) ...[
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(
+                      attribution,
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+      AsyncData(value: ComparedOffline()) => _OfflineLine(
+        version: version,
+        onDownload: download,
+      ),
+      AsyncError() => Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: AppSpacing.sm,
+        children: [
+          Text(t.error),
+          TextButton(
+            style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+            onPressed: () => ref.invalidate(provider),
+            child: Text(t.retry),
+          ),
+        ],
+      ),
+      _ => const Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SkeletonLine(),
+          SizedBox(height: AppSpacing.xs),
+          SkeletonLine(widthFactor: 0.6),
+        ],
+      ),
+    };
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            button: true,
+            label: t.open(version: version.name),
+            excludeSemantics: true,
+            child: InkWell(
+              onTap: open,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 48),
+                child: Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: AppSpacing.sm,
+                  children: [
+                    Text(
+                      version.abbreviation,
+                      style: TextStyle(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w800,
+                        color: tone.onSoft,
+                      ),
+                    ),
+                    Text(
+                      version.name,
+                      style: TextStyle(
+                        fontSize: 13.5,
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          body(),
+        ],
+      ),
+    );
+  }
+}
+
+class _OfflineLine extends ConsumerWidget {
+  const _OfflineLine({required this.version, required this.onDownload});
+
+  final BibleVersion version;
+  final Future<void> Function() onDownload;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.t.bible.v2.compareSheet;
+    final downloading =
+        ref.watch(bibleDownloadProvider(version.id)).value?.progress != null;
+    return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: AppSpacing.sm,
+      children: [
+        Text(t.offline),
+        if (downloading)
+          const SizedBox(width: 48, height: 48, child: AppSpinner(size: 20))
+        else
+          Tooltip(
+            message: t.downloadTip(version: version.name),
+            child: TextButton(
+              style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+              onPressed: onDownload,
+              child: Text(t.download),
+            ),
+          ),
+      ],
+    );
+  }
+}

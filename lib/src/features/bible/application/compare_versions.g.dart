@@ -47,7 +47,7 @@ final class CompareVersionsProvider
   }
 }
 
-String _$compareVersionsHash() => r'3238ecc99eae341baa1275173d4dc11d57d17588';
+String _$compareVersionsHash() => r'8d7f90964ae9ba222ac58bba433b6de3118f79b2';
 
 /// The versions shown beside the one read, in the order chosen, kept on the
 /// phone. La Bible du Semeur never is among them.

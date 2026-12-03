@@ -1959,6 +1959,20 @@
         "invalidLink": "Dieser Link führt zu keiner Stelle.",
         "deleteFailed": "Die Notiz konnte nicht gelöscht werden. Versuch es noch einmal."
       },
+      "compareSheet": {
+        "title": "Vergleichen · {passage}",
+        "choose": "Versionen wählen",
+        "chooseTitle": "Versionen zum Vergleichen",
+        "textOf": "Text von {version}",
+        "download": "Herunterladen",
+        "downloadTip": "{version} herunterladen",
+        "offline": "Noch nicht auf deinem Handy.",
+        "error": "Dieser Text konnte nicht geladen werden.",
+        "retry": "Erneut versuchen",
+        "none": "Wähle Versionen zum Vergleichen.",
+        "empty": "Diese Stelle gibt es in dieser Version nicht.",
+        "open": "In {version} lesen"
+      },
       "tags": {
         "title": "Schlagwörter",
         "newTag": "Neues Schlagwort",

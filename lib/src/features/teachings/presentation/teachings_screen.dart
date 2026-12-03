@@ -71,6 +71,12 @@ class TeachingsScreen extends HookConsumerWidget {
         : base?.editions
               .where((one) => one.id == chosen.value.edition)
               .firstOrNull;
+    // the series opened, its parts in order like a podcast's season
+    final series = chosen.value.series == null || onlyKept
+        ? null
+        : base?.series
+              .where((one) => one.id == chosen.value.series)
+              .firstOrNull;
 
     // the messages kept, newest first, that answer the search
     List<Teaching> keptMatching() {
@@ -94,6 +100,14 @@ class TeachingsScreen extends HookConsumerWidget {
             (one.categorySlug == category || one.categoryName == category))
           one,
     ]..sort((a, b) => b.year != a.year ? b.year - a.year : b.id - a.id);
+
+    /// The series of a category, as the server lists them.
+    List<TeachingSeriesFacet> seriesOf(String category) => [
+      for (final one in base?.series ?? const <TeachingSeriesFacet>[])
+        if (category.isNotEmpty &&
+            (one.categorySlug == category || one.categoryName == category))
+          one,
+    ];
 
     /// The messages of the category of [edition] in none of its editions.
     int outsideOf(TeachingEditionFacet edition) {
@@ -128,6 +142,7 @@ class TeachingsScreen extends HookConsumerWidget {
         category: value,
         edition: latest?.id,
         day: null,
+        series: null,
       );
     }
 
@@ -156,7 +171,7 @@ class TeachingsScreen extends HookConsumerWidget {
           page: state.page,
           total: state.total,
         ),
-        inEdition: edition != null,
+        inEdition: edition != null || series != null,
         hasMore: state.hasMore,
         loadingMore: state.loadingMore,
         onEnd: () => ref.read(provider.notifier).loadMore(),
@@ -223,6 +238,17 @@ class TeachingsScreen extends HookConsumerWidget {
       edition: one.id,
     );
     final outside = edition == null ? 0 : outsideOf(edition);
+    // a category open on all its messages: its series first, each a card
+    final categorySeries =
+        onlyKept ||
+            edition != null ||
+            series != null ||
+            search.isNotEmpty ||
+            chosen.value.speaker.isNotEmpty ||
+            chosen.value.year != null
+        ? const <TeachingSeriesFacet>[]
+        : seriesOf(chosen.value.category);
+    void closeSeries() => chosen.value = chosen.value.copyWith(series: null);
     // the edition and its day are in sight on the card and its tabs
     final advanced = [
       chosen.value.speaker.isNotEmpty,
@@ -312,6 +338,34 @@ class TeachingsScreen extends HookConsumerWidget {
                         ),
                       ),
                     ),
+                  if (series != null && edition == null)
+                    SliverToBoxAdapter(
+                      child: TeachingSequence(
+                        list: TeachingList(
+                          shown?.items ?? const [],
+                          query: query,
+                          page: shown?.page ?? 1,
+                          total: shown?.total,
+                        ),
+                        child: _SeriesCard(
+                          series: series,
+                          items: shown?.items ?? const [],
+                          complete: shown != null && !shown.hasMore,
+                          onBack: closeSeries,
+                        ),
+                      ),
+                    ),
+                  for (final one in categorySeries)
+                    SliverToBoxAdapter(
+                      child: _SeriesPreview(
+                        series: one,
+                        onOpen: () => chosen.value = chosen.value.copyWith(
+                          series: one.id,
+                          edition: null,
+                          day: null,
+                        ),
+                      ),
+                    ),
                   if (edition != null && outside > 0)
                     SliverToBoxAdapter(
                       child: _OutsideEdition(
@@ -363,7 +417,8 @@ class TeachingsScreen extends HookConsumerWidget {
                   if (shown != null &&
                       shown.total > 0 &&
                       !onlyKept &&
-                      edition == null)
+                      edition == null &&
+                      series == null)
                     SliverToBoxAdapter(
                       child: Padding(
                         padding: const EdgeInsetsDirectional.fromSTEB(
@@ -828,6 +883,193 @@ class _LatestEdition extends ConsumerWidget {
         items: items,
         complete: state != null && !state.hasMore,
         days: days?.days.length ?? 0,
+        onOpen: onOpen,
+      ),
+    );
+  }
+}
+
+/// « Les rencontres dynamiques quotidiennes avec Dieu »: a series as a
+/// podcast's season, in night blue like an edition: its cover, the speaker,
+/// how many parts and how long, « Reprendre » (the first part not heard
+/// yet), and the way back to its category ([onBack]) or into it ([onOpen]).
+class _SeriesCard extends ConsumerWidget {
+  const _SeriesCard({
+    required this.series,
+    required this.items,
+    required this.complete,
+    this.onBack,
+    this.onOpen,
+  });
+
+  final TeachingSeriesFacet series;
+
+  /// Its parts, in order.
+  final List<Teaching> items;
+
+  /// Whether [items] hold the whole series (its total length is known).
+  final bool complete;
+
+  /// Back to all the messages of its category, once opened.
+  final VoidCallback? onBack;
+
+  /// Opens it (« Afficher 10 messages › »), under its category.
+  final VoidCallback? onOpen;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.t.teachings;
+    ref.watch(teachingProgressProvider);
+    final progress = ref.read(teachingProgressProvider.notifier);
+    final length = items.fold(
+      Duration.zero,
+      (sum, teaching) => sum + (teaching.duration ?? Duration.zero),
+    );
+    final facts = [
+      t.count(n: series.teachingCount),
+      if (complete && length > Duration.zero) durationLabel(context, length),
+    ].join(' · ');
+    final begun = items.any((one) => progress.fraction(one.id) > 0);
+    final next =
+        items.where((one) => !progress.finished(one.id)).firstOrNull ??
+        items.firstOrNull;
+    final cover = items.where((one) => one.cover != null).firstOrNull;
+
+    final content = Padding(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (cover != null)
+            TeachingCover(teaching: cover, size: 92)
+          else
+            _SeasonArt(kind: series.categoryName, year: 0, size: 92),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  series.title,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 17,
+                    height: 1.2,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                if (series.speakerName.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 3),
+                    child: Text(
+                      series.speakerName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontFamily: 'Lora',
+                        fontStyle: FontStyle.italic,
+                        fontSize: 14,
+                        color: AppColors.onPrimaryMuted,
+                      ),
+                    ),
+                  ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(
+                    facts,
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      color: AppColors.onPrimaryMuted,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.md),
+                Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.sm,
+                  children: [
+                    if (next != null)
+                      _CardPill(
+                        icon: AppIcons.play,
+                        label: begun ? t.resume : t.play,
+                        primary: true,
+                        onTap: () => openTeaching(context, ref, next),
+                      ),
+                    if (onOpen case final open?)
+                      _CardPill(
+                        icon: AppIcons.chevronRight,
+                        label: t.showCount(n: series.teachingCount),
+                        trailing: true,
+                        onTap: open,
+                      )
+                    else if (onBack case final back?)
+                      _CardPill(
+                        icon: AppIcons.chevronLeft,
+                        // back to all the messages of its category
+                        label: series.categoryName.isNotEmpty
+                            ? series.categoryName
+                            : t.all,
+                        onTap: back,
+                      ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        AppSpacing.lg,
+        AppSpacing.md,
+        AppSpacing.lg,
+        0,
+      ),
+      child: Material(
+        color: AppColors.night,
+        borderRadius: BorderRadius.circular(AppRadius.xl),
+        clipBehavior: Clip.antiAlias,
+        child: onOpen == null
+            ? content
+            : InkWell(onTap: onOpen, child: content),
+      ),
+    );
+  }
+}
+
+/// A series of the category chosen, above its messages: its card, its parts
+/// read from the server in order (for « Reprendre »), and a touch opens it.
+class _SeriesPreview extends ConsumerWidget {
+  const _SeriesPreview({required this.series, required this.onOpen});
+
+  final TeachingSeriesFacet series;
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    // the very list the series shows once opened
+    final query = TeachingQuery(
+      category: series.categorySlug.isNotEmpty
+          ? series.categorySlug
+          : series.categoryName,
+      series: series.id,
+    );
+    final state = ref.watch(teachingsProvider(query)).value;
+    final items = state?.items ?? const <Teaching>[];
+    return TeachingSequence(
+      list: TeachingList(
+        items,
+        query: query,
+        page: state?.page ?? 1,
+        total: state?.total,
+      ),
+      child: _SeriesCard(
+        series: series,
+        items: items,
+        complete: state != null && !state.hasMore,
         onOpen: onOpen,
       ),
     );

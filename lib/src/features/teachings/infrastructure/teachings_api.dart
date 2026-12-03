@@ -34,6 +34,7 @@ class TeachingsApi {
         if (query.year != null) 'year': query.year,
         if (query.edition != null) 'edition_id': query.edition,
         if (query.day != null) 'day': query.day,
+        if (query.series != null) 'series_id': query.series,
         'page': page,
         'size': size,
       },

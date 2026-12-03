@@ -557,6 +557,275 @@ as int,
 
 
 /// @nodoc
+mixin _$TeachingSeriesBrief {
+
+ int get id; String get title; String get slug;
+/// Create a copy of TeachingSeriesBrief
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$TeachingSeriesBriefCopyWith<TeachingSeriesBrief> get copyWith => _$TeachingSeriesBriefCopyWithImpl<TeachingSeriesBrief>(this as TeachingSeriesBrief, _$identity);
+
+  /// Serializes this TeachingSeriesBrief to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TeachingSeriesBrief&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.slug, slug) || other.slug == slug));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,title,slug);
+
+@override
+String toString() {
+  return 'TeachingSeriesBrief(id: $id, title: $title, slug: $slug)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $TeachingSeriesBriefCopyWith<$Res>  {
+  factory $TeachingSeriesBriefCopyWith(TeachingSeriesBrief value, $Res Function(TeachingSeriesBrief) _then) = _$TeachingSeriesBriefCopyWithImpl;
+@useResult
+$Res call({
+ int id, String title, String slug
+});
+
+
+
+
+}
+/// @nodoc
+class _$TeachingSeriesBriefCopyWithImpl<$Res>
+    implements $TeachingSeriesBriefCopyWith<$Res> {
+  _$TeachingSeriesBriefCopyWithImpl(this._self, this._then);
+
+  final TeachingSeriesBrief _self;
+  final $Res Function(TeachingSeriesBrief) _then;
+
+/// Create a copy of TeachingSeriesBrief
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? slug = null,}) {
+  return _then(_self.copyWith(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [TeachingSeriesBrief].
+extension TeachingSeriesBriefPatterns on TeachingSeriesBrief {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _TeachingSeriesBrief value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _TeachingSeriesBrief() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _TeachingSeriesBrief value)  $default,){
+final _that = this;
+switch (_that) {
+case _TeachingSeriesBrief():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _TeachingSeriesBrief value)?  $default,){
+final _that = this;
+switch (_that) {
+case _TeachingSeriesBrief() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String title,  String slug)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _TeachingSeriesBrief() when $default != null:
+return $default(_that.id,_that.title,_that.slug);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String title,  String slug)  $default,) {final _that = this;
+switch (_that) {
+case _TeachingSeriesBrief():
+return $default(_that.id,_that.title,_that.slug);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String title,  String slug)?  $default,) {final _that = this;
+switch (_that) {
+case _TeachingSeriesBrief() when $default != null:
+return $default(_that.id,_that.title,_that.slug);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _TeachingSeriesBrief implements TeachingSeriesBrief {
+  const _TeachingSeriesBrief({required this.id, this.title = '', this.slug = ''});
+  factory _TeachingSeriesBrief.fromJson(Map<String, dynamic> json) => _$TeachingSeriesBriefFromJson(json);
+
+@override final  int id;
+@override@JsonKey() final  String title;
+@override@JsonKey() final  String slug;
+
+/// Create a copy of TeachingSeriesBrief
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$TeachingSeriesBriefCopyWith<_TeachingSeriesBrief> get copyWith => __$TeachingSeriesBriefCopyWithImpl<_TeachingSeriesBrief>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$TeachingSeriesBriefToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TeachingSeriesBrief&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.slug, slug) || other.slug == slug));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,title,slug);
+
+@override
+String toString() {
+  return 'TeachingSeriesBrief(id: $id, title: $title, slug: $slug)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$TeachingSeriesBriefCopyWith<$Res> implements $TeachingSeriesBriefCopyWith<$Res> {
+  factory _$TeachingSeriesBriefCopyWith(_TeachingSeriesBrief value, $Res Function(_TeachingSeriesBrief) _then) = __$TeachingSeriesBriefCopyWithImpl;
+@override @useResult
+$Res call({
+ int id, String title, String slug
+});
+
+
+
+
+}
+/// @nodoc
+class __$TeachingSeriesBriefCopyWithImpl<$Res>
+    implements _$TeachingSeriesBriefCopyWith<$Res> {
+  __$TeachingSeriesBriefCopyWithImpl(this._self, this._then);
+
+  final _TeachingSeriesBrief _self;
+  final $Res Function(_TeachingSeriesBrief) _then;
+
+/// Create a copy of TeachingSeriesBrief
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? slug = null,}) {
+  return _then(_TeachingSeriesBrief(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
 mixin _$Teaching {
 
  int get id; String get title;/// "Pr Zacharias Tanee Fomum"; '' when not said.
@@ -568,7 +837,10 @@ mixin _$Teaching {
  int? get year;/// Day 1, 2… of a camp or a crusade; several may share it.
  int? get dayNumber;/// Their order inside the day.
  int get position;/// The annual edition ("Camp des jeunes 2026"); null when none.
- TeachingEditionBrief? get edition;/// The day the message was given ("1994-08-15"), null when unknown.
+ TeachingEditionBrief? get edition;/// The series it is a part of, heard in order like the season of a
+/// podcast; null when none.
+ TeachingSeriesBrief? get series;/// Part 1, 2… of [series]; null when none.
+ int? get partNumber;/// The day the message was given ("1994-08-15"), null when unknown.
  String? get recordedOn; TeachingAudio get audio;/// Read by the admin site; 0 when unknown (the player knows it then).
  int get durationSeconds; EventImage? get cover;
 /// Create a copy of Teaching
@@ -583,16 +855,16 @@ $TeachingCopyWith<Teaching> get copyWith => _$TeachingCopyWithImpl<Teaching>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Teaching&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.speaker, speaker) || other.speaker == speaker)&&(identical(other.description, description) || other.description == description)&&(identical(other.category, category) || other.category == category)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.categorySlug, categorySlug) || other.categorySlug == categorySlug)&&(identical(other.year, year) || other.year == year)&&(identical(other.dayNumber, dayNumber) || other.dayNumber == dayNumber)&&(identical(other.position, position) || other.position == position)&&(identical(other.edition, edition) || other.edition == edition)&&(identical(other.recordedOn, recordedOn) || other.recordedOn == recordedOn)&&(identical(other.audio, audio) || other.audio == audio)&&(identical(other.durationSeconds, durationSeconds) || other.durationSeconds == durationSeconds)&&(identical(other.cover, cover) || other.cover == cover));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Teaching&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.speaker, speaker) || other.speaker == speaker)&&(identical(other.description, description) || other.description == description)&&(identical(other.category, category) || other.category == category)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.categorySlug, categorySlug) || other.categorySlug == categorySlug)&&(identical(other.year, year) || other.year == year)&&(identical(other.dayNumber, dayNumber) || other.dayNumber == dayNumber)&&(identical(other.position, position) || other.position == position)&&(identical(other.edition, edition) || other.edition == edition)&&(identical(other.series, series) || other.series == series)&&(identical(other.partNumber, partNumber) || other.partNumber == partNumber)&&(identical(other.recordedOn, recordedOn) || other.recordedOn == recordedOn)&&(identical(other.audio, audio) || other.audio == audio)&&(identical(other.durationSeconds, durationSeconds) || other.durationSeconds == durationSeconds)&&(identical(other.cover, cover) || other.cover == cover));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,speaker,description,category,categoryId,categorySlug,year,dayNumber,position,edition,recordedOn,audio,durationSeconds,cover);
+int get hashCode => Object.hash(runtimeType,id,title,speaker,description,category,categoryId,categorySlug,year,dayNumber,position,edition,series,partNumber,recordedOn,audio,durationSeconds,cover);
 
 @override
 String toString() {
-  return 'Teaching(id: $id, title: $title, speaker: $speaker, description: $description, category: $category, categoryId: $categoryId, categorySlug: $categorySlug, year: $year, dayNumber: $dayNumber, position: $position, edition: $edition, recordedOn: $recordedOn, audio: $audio, durationSeconds: $durationSeconds, cover: $cover)';
+  return 'Teaching(id: $id, title: $title, speaker: $speaker, description: $description, category: $category, categoryId: $categoryId, categorySlug: $categorySlug, year: $year, dayNumber: $dayNumber, position: $position, edition: $edition, series: $series, partNumber: $partNumber, recordedOn: $recordedOn, audio: $audio, durationSeconds: $durationSeconds, cover: $cover)';
 }
 
 
@@ -603,11 +875,11 @@ abstract mixin class $TeachingCopyWith<$Res>  {
   factory $TeachingCopyWith(Teaching value, $Res Function(Teaching) _then) = _$TeachingCopyWithImpl;
 @useResult
 $Res call({
- int id, String title, String speaker, String description, String category, int? categoryId, String categorySlug, int? year, int? dayNumber, int position, TeachingEditionBrief? edition, String? recordedOn, TeachingAudio audio, int durationSeconds, EventImage? cover
+ int id, String title, String speaker, String description, String category, int? categoryId, String categorySlug, int? year, int? dayNumber, int position, TeachingEditionBrief? edition, TeachingSeriesBrief? series, int? partNumber, String? recordedOn, TeachingAudio audio, int durationSeconds, EventImage? cover
 });
 
 
-$TeachingEditionBriefCopyWith<$Res>? get edition;$TeachingAudioCopyWith<$Res> get audio;$EventImageCopyWith<$Res>? get cover;
+$TeachingEditionBriefCopyWith<$Res>? get edition;$TeachingSeriesBriefCopyWith<$Res>? get series;$TeachingAudioCopyWith<$Res> get audio;$EventImageCopyWith<$Res>? get cover;
 
 }
 /// @nodoc
@@ -620,7 +892,7 @@ class _$TeachingCopyWithImpl<$Res>
 
 /// Create a copy of Teaching
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? speaker = null,Object? description = null,Object? category = null,Object? categoryId = freezed,Object? categorySlug = null,Object? year = freezed,Object? dayNumber = freezed,Object? position = null,Object? edition = freezed,Object? recordedOn = freezed,Object? audio = null,Object? durationSeconds = null,Object? cover = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? speaker = null,Object? description = null,Object? category = null,Object? categoryId = freezed,Object? categorySlug = null,Object? year = freezed,Object? dayNumber = freezed,Object? position = null,Object? edition = freezed,Object? series = freezed,Object? partNumber = freezed,Object? recordedOn = freezed,Object? audio = null,Object? durationSeconds = null,Object? cover = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -633,7 +905,9 @@ as String,year: freezed == year ? _self.year : year // ignore: cast_nullable_to_
 as int?,dayNumber: freezed == dayNumber ? _self.dayNumber : dayNumber // ignore: cast_nullable_to_non_nullable
 as int?,position: null == position ? _self.position : position // ignore: cast_nullable_to_non_nullable
 as int,edition: freezed == edition ? _self.edition : edition // ignore: cast_nullable_to_non_nullable
-as TeachingEditionBrief?,recordedOn: freezed == recordedOn ? _self.recordedOn : recordedOn // ignore: cast_nullable_to_non_nullable
+as TeachingEditionBrief?,series: freezed == series ? _self.series : series // ignore: cast_nullable_to_non_nullable
+as TeachingSeriesBrief?,partNumber: freezed == partNumber ? _self.partNumber : partNumber // ignore: cast_nullable_to_non_nullable
+as int?,recordedOn: freezed == recordedOn ? _self.recordedOn : recordedOn // ignore: cast_nullable_to_non_nullable
 as String?,audio: null == audio ? _self.audio : audio // ignore: cast_nullable_to_non_nullable
 as TeachingAudio,durationSeconds: null == durationSeconds ? _self.durationSeconds : durationSeconds // ignore: cast_nullable_to_non_nullable
 as int,cover: freezed == cover ? _self.cover : cover // ignore: cast_nullable_to_non_nullable
@@ -651,6 +925,18 @@ $TeachingEditionBriefCopyWith<$Res>? get edition {
 
   return $TeachingEditionBriefCopyWith<$Res>(_self.edition!, (value) {
     return _then(_self.copyWith(edition: value));
+  });
+}/// Create a copy of Teaching
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$TeachingSeriesBriefCopyWith<$Res>? get series {
+    if (_self.series == null) {
+    return null;
+  }
+
+  return $TeachingSeriesBriefCopyWith<$Res>(_self.series!, (value) {
+    return _then(_self.copyWith(series: value));
   });
 }/// Create a copy of Teaching
 /// with the given fields replaced by the non-null parameter values.
@@ -755,10 +1041,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String title,  String speaker,  String description,  String category,  int? categoryId,  String categorySlug,  int? year,  int? dayNumber,  int position,  TeachingEditionBrief? edition,  String? recordedOn,  TeachingAudio audio,  int durationSeconds,  EventImage? cover)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String title,  String speaker,  String description,  String category,  int? categoryId,  String categorySlug,  int? year,  int? dayNumber,  int position,  TeachingEditionBrief? edition,  TeachingSeriesBrief? series,  int? partNumber,  String? recordedOn,  TeachingAudio audio,  int durationSeconds,  EventImage? cover)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Teaching() when $default != null:
-return $default(_that.id,_that.title,_that.speaker,_that.description,_that.category,_that.categoryId,_that.categorySlug,_that.year,_that.dayNumber,_that.position,_that.edition,_that.recordedOn,_that.audio,_that.durationSeconds,_that.cover);case _:
+return $default(_that.id,_that.title,_that.speaker,_that.description,_that.category,_that.categoryId,_that.categorySlug,_that.year,_that.dayNumber,_that.position,_that.edition,_that.series,_that.partNumber,_that.recordedOn,_that.audio,_that.durationSeconds,_that.cover);case _:
   return orElse();
 
 }
@@ -776,10 +1062,10 @@ return $default(_that.id,_that.title,_that.speaker,_that.description,_that.categ
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String title,  String speaker,  String description,  String category,  int? categoryId,  String categorySlug,  int? year,  int? dayNumber,  int position,  TeachingEditionBrief? edition,  String? recordedOn,  TeachingAudio audio,  int durationSeconds,  EventImage? cover)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String title,  String speaker,  String description,  String category,  int? categoryId,  String categorySlug,  int? year,  int? dayNumber,  int position,  TeachingEditionBrief? edition,  TeachingSeriesBrief? series,  int? partNumber,  String? recordedOn,  TeachingAudio audio,  int durationSeconds,  EventImage? cover)  $default,) {final _that = this;
 switch (_that) {
 case _Teaching():
-return $default(_that.id,_that.title,_that.speaker,_that.description,_that.category,_that.categoryId,_that.categorySlug,_that.year,_that.dayNumber,_that.position,_that.edition,_that.recordedOn,_that.audio,_that.durationSeconds,_that.cover);case _:
+return $default(_that.id,_that.title,_that.speaker,_that.description,_that.category,_that.categoryId,_that.categorySlug,_that.year,_that.dayNumber,_that.position,_that.edition,_that.series,_that.partNumber,_that.recordedOn,_that.audio,_that.durationSeconds,_that.cover);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -796,10 +1082,10 @@ return $default(_that.id,_that.title,_that.speaker,_that.description,_that.categ
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String title,  String speaker,  String description,  String category,  int? categoryId,  String categorySlug,  int? year,  int? dayNumber,  int position,  TeachingEditionBrief? edition,  String? recordedOn,  TeachingAudio audio,  int durationSeconds,  EventImage? cover)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String title,  String speaker,  String description,  String category,  int? categoryId,  String categorySlug,  int? year,  int? dayNumber,  int position,  TeachingEditionBrief? edition,  TeachingSeriesBrief? series,  int? partNumber,  String? recordedOn,  TeachingAudio audio,  int durationSeconds,  EventImage? cover)?  $default,) {final _that = this;
 switch (_that) {
 case _Teaching() when $default != null:
-return $default(_that.id,_that.title,_that.speaker,_that.description,_that.category,_that.categoryId,_that.categorySlug,_that.year,_that.dayNumber,_that.position,_that.edition,_that.recordedOn,_that.audio,_that.durationSeconds,_that.cover);case _:
+return $default(_that.id,_that.title,_that.speaker,_that.description,_that.category,_that.categoryId,_that.categorySlug,_that.year,_that.dayNumber,_that.position,_that.edition,_that.series,_that.partNumber,_that.recordedOn,_that.audio,_that.durationSeconds,_that.cover);case _:
   return null;
 
 }
@@ -811,7 +1097,7 @@ return $default(_that.id,_that.title,_that.speaker,_that.description,_that.categ
 @JsonSerializable()
 
 class _Teaching extends Teaching {
-  const _Teaching({required this.id, required this.title, this.speaker = '', this.description = '', this.category = '', this.categoryId, this.categorySlug = '', this.year, this.dayNumber, this.position = 0, this.edition, this.recordedOn, required this.audio, this.durationSeconds = 0, this.cover}): super._();
+  const _Teaching({required this.id, required this.title, this.speaker = '', this.description = '', this.category = '', this.categoryId, this.categorySlug = '', this.year, this.dayNumber, this.position = 0, this.edition, this.series, this.partNumber, this.recordedOn, required this.audio, this.durationSeconds = 0, this.cover}): super._();
   factory _Teaching.fromJson(Map<String, dynamic> json) => _$TeachingFromJson(json);
 
 @override final  int id;
@@ -834,6 +1120,11 @@ class _Teaching extends Teaching {
 @override@JsonKey() final  int position;
 /// The annual edition ("Camp des jeunes 2026"); null when none.
 @override final  TeachingEditionBrief? edition;
+/// The series it is a part of, heard in order like the season of a
+/// podcast; null when none.
+@override final  TeachingSeriesBrief? series;
+/// Part 1, 2… of [series]; null when none.
+@override final  int? partNumber;
 /// The day the message was given ("1994-08-15"), null when unknown.
 @override final  String? recordedOn;
 @override final  TeachingAudio audio;
@@ -854,16 +1145,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Teaching&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.speaker, speaker) || other.speaker == speaker)&&(identical(other.description, description) || other.description == description)&&(identical(other.category, category) || other.category == category)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.categorySlug, categorySlug) || other.categorySlug == categorySlug)&&(identical(other.year, year) || other.year == year)&&(identical(other.dayNumber, dayNumber) || other.dayNumber == dayNumber)&&(identical(other.position, position) || other.position == position)&&(identical(other.edition, edition) || other.edition == edition)&&(identical(other.recordedOn, recordedOn) || other.recordedOn == recordedOn)&&(identical(other.audio, audio) || other.audio == audio)&&(identical(other.durationSeconds, durationSeconds) || other.durationSeconds == durationSeconds)&&(identical(other.cover, cover) || other.cover == cover));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Teaching&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.speaker, speaker) || other.speaker == speaker)&&(identical(other.description, description) || other.description == description)&&(identical(other.category, category) || other.category == category)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.categorySlug, categorySlug) || other.categorySlug == categorySlug)&&(identical(other.year, year) || other.year == year)&&(identical(other.dayNumber, dayNumber) || other.dayNumber == dayNumber)&&(identical(other.position, position) || other.position == position)&&(identical(other.edition, edition) || other.edition == edition)&&(identical(other.series, series) || other.series == series)&&(identical(other.partNumber, partNumber) || other.partNumber == partNumber)&&(identical(other.recordedOn, recordedOn) || other.recordedOn == recordedOn)&&(identical(other.audio, audio) || other.audio == audio)&&(identical(other.durationSeconds, durationSeconds) || other.durationSeconds == durationSeconds)&&(identical(other.cover, cover) || other.cover == cover));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,speaker,description,category,categoryId,categorySlug,year,dayNumber,position,edition,recordedOn,audio,durationSeconds,cover);
+int get hashCode => Object.hash(runtimeType,id,title,speaker,description,category,categoryId,categorySlug,year,dayNumber,position,edition,series,partNumber,recordedOn,audio,durationSeconds,cover);
 
 @override
 String toString() {
-  return 'Teaching(id: $id, title: $title, speaker: $speaker, description: $description, category: $category, categoryId: $categoryId, categorySlug: $categorySlug, year: $year, dayNumber: $dayNumber, position: $position, edition: $edition, recordedOn: $recordedOn, audio: $audio, durationSeconds: $durationSeconds, cover: $cover)';
+  return 'Teaching(id: $id, title: $title, speaker: $speaker, description: $description, category: $category, categoryId: $categoryId, categorySlug: $categorySlug, year: $year, dayNumber: $dayNumber, position: $position, edition: $edition, series: $series, partNumber: $partNumber, recordedOn: $recordedOn, audio: $audio, durationSeconds: $durationSeconds, cover: $cover)';
 }
 
 
@@ -874,11 +1165,11 @@ abstract mixin class _$TeachingCopyWith<$Res> implements $TeachingCopyWith<$Res>
   factory _$TeachingCopyWith(_Teaching value, $Res Function(_Teaching) _then) = __$TeachingCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String title, String speaker, String description, String category, int? categoryId, String categorySlug, int? year, int? dayNumber, int position, TeachingEditionBrief? edition, String? recordedOn, TeachingAudio audio, int durationSeconds, EventImage? cover
+ int id, String title, String speaker, String description, String category, int? categoryId, String categorySlug, int? year, int? dayNumber, int position, TeachingEditionBrief? edition, TeachingSeriesBrief? series, int? partNumber, String? recordedOn, TeachingAudio audio, int durationSeconds, EventImage? cover
 });
 
 
-@override $TeachingEditionBriefCopyWith<$Res>? get edition;@override $TeachingAudioCopyWith<$Res> get audio;@override $EventImageCopyWith<$Res>? get cover;
+@override $TeachingEditionBriefCopyWith<$Res>? get edition;@override $TeachingSeriesBriefCopyWith<$Res>? get series;@override $TeachingAudioCopyWith<$Res> get audio;@override $EventImageCopyWith<$Res>? get cover;
 
 }
 /// @nodoc
@@ -891,7 +1182,7 @@ class __$TeachingCopyWithImpl<$Res>
 
 /// Create a copy of Teaching
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? speaker = null,Object? description = null,Object? category = null,Object? categoryId = freezed,Object? categorySlug = null,Object? year = freezed,Object? dayNumber = freezed,Object? position = null,Object? edition = freezed,Object? recordedOn = freezed,Object? audio = null,Object? durationSeconds = null,Object? cover = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? speaker = null,Object? description = null,Object? category = null,Object? categoryId = freezed,Object? categorySlug = null,Object? year = freezed,Object? dayNumber = freezed,Object? position = null,Object? edition = freezed,Object? series = freezed,Object? partNumber = freezed,Object? recordedOn = freezed,Object? audio = null,Object? durationSeconds = null,Object? cover = freezed,}) {
   return _then(_Teaching(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -904,7 +1195,9 @@ as String,year: freezed == year ? _self.year : year // ignore: cast_nullable_to_
 as int?,dayNumber: freezed == dayNumber ? _self.dayNumber : dayNumber // ignore: cast_nullable_to_non_nullable
 as int?,position: null == position ? _self.position : position // ignore: cast_nullable_to_non_nullable
 as int,edition: freezed == edition ? _self.edition : edition // ignore: cast_nullable_to_non_nullable
-as TeachingEditionBrief?,recordedOn: freezed == recordedOn ? _self.recordedOn : recordedOn // ignore: cast_nullable_to_non_nullable
+as TeachingEditionBrief?,series: freezed == series ? _self.series : series // ignore: cast_nullable_to_non_nullable
+as TeachingSeriesBrief?,partNumber: freezed == partNumber ? _self.partNumber : partNumber // ignore: cast_nullable_to_non_nullable
+as int?,recordedOn: freezed == recordedOn ? _self.recordedOn : recordedOn // ignore: cast_nullable_to_non_nullable
 as String?,audio: null == audio ? _self.audio : audio // ignore: cast_nullable_to_non_nullable
 as TeachingAudio,durationSeconds: null == durationSeconds ? _self.durationSeconds : durationSeconds // ignore: cast_nullable_to_non_nullable
 as int,cover: freezed == cover ? _self.cover : cover // ignore: cast_nullable_to_non_nullable
@@ -923,6 +1216,18 @@ $TeachingEditionBriefCopyWith<$Res>? get edition {
 
   return $TeachingEditionBriefCopyWith<$Res>(_self.edition!, (value) {
     return _then(_self.copyWith(edition: value));
+  });
+}/// Create a copy of Teaching
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$TeachingSeriesBriefCopyWith<$Res>? get series {
+    if (_self.series == null) {
+    return null;
+  }
+
+  return $TeachingSeriesBriefCopyWith<$Res>(_self.series!, (value) {
+    return _then(_self.copyWith(series: value));
   });
 }/// Create a copy of Teaching
 /// with the given fields replaced by the non-null parameter values.
@@ -2318,9 +2623,324 @@ as int,
 
 
 /// @nodoc
+mixin _$TeachingSeriesFacet {
+
+ int get id; String get title; String get slug; String get description; int? get categoryId; String get categoryName; String get categorySlug; String get speakerName; EventImage? get cover; int get teachingCount;
+/// Create a copy of TeachingSeriesFacet
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$TeachingSeriesFacetCopyWith<TeachingSeriesFacet> get copyWith => _$TeachingSeriesFacetCopyWithImpl<TeachingSeriesFacet>(this as TeachingSeriesFacet, _$identity);
+
+  /// Serializes this TeachingSeriesFacet to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TeachingSeriesFacet&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.description, description) || other.description == description)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.categoryName, categoryName) || other.categoryName == categoryName)&&(identical(other.categorySlug, categorySlug) || other.categorySlug == categorySlug)&&(identical(other.speakerName, speakerName) || other.speakerName == speakerName)&&(identical(other.cover, cover) || other.cover == cover)&&(identical(other.teachingCount, teachingCount) || other.teachingCount == teachingCount));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,title,slug,description,categoryId,categoryName,categorySlug,speakerName,cover,teachingCount);
+
+@override
+String toString() {
+  return 'TeachingSeriesFacet(id: $id, title: $title, slug: $slug, description: $description, categoryId: $categoryId, categoryName: $categoryName, categorySlug: $categorySlug, speakerName: $speakerName, cover: $cover, teachingCount: $teachingCount)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $TeachingSeriesFacetCopyWith<$Res>  {
+  factory $TeachingSeriesFacetCopyWith(TeachingSeriesFacet value, $Res Function(TeachingSeriesFacet) _then) = _$TeachingSeriesFacetCopyWithImpl;
+@useResult
+$Res call({
+ int id, String title, String slug, String description, int? categoryId, String categoryName, String categorySlug, String speakerName, EventImage? cover, int teachingCount
+});
+
+
+$EventImageCopyWith<$Res>? get cover;
+
+}
+/// @nodoc
+class _$TeachingSeriesFacetCopyWithImpl<$Res>
+    implements $TeachingSeriesFacetCopyWith<$Res> {
+  _$TeachingSeriesFacetCopyWithImpl(this._self, this._then);
+
+  final TeachingSeriesFacet _self;
+  final $Res Function(TeachingSeriesFacet) _then;
+
+/// Create a copy of TeachingSeriesFacet
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? slug = null,Object? description = null,Object? categoryId = freezed,Object? categoryName = null,Object? categorySlug = null,Object? speakerName = null,Object? cover = freezed,Object? teachingCount = null,}) {
+  return _then(_self.copyWith(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
+as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,categoryId: freezed == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
+as int?,categoryName: null == categoryName ? _self.categoryName : categoryName // ignore: cast_nullable_to_non_nullable
+as String,categorySlug: null == categorySlug ? _self.categorySlug : categorySlug // ignore: cast_nullable_to_non_nullable
+as String,speakerName: null == speakerName ? _self.speakerName : speakerName // ignore: cast_nullable_to_non_nullable
+as String,cover: freezed == cover ? _self.cover : cover // ignore: cast_nullable_to_non_nullable
+as EventImage?,teachingCount: null == teachingCount ? _self.teachingCount : teachingCount // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+/// Create a copy of TeachingSeriesFacet
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$EventImageCopyWith<$Res>? get cover {
+    if (_self.cover == null) {
+    return null;
+  }
+
+  return $EventImageCopyWith<$Res>(_self.cover!, (value) {
+    return _then(_self.copyWith(cover: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [TeachingSeriesFacet].
+extension TeachingSeriesFacetPatterns on TeachingSeriesFacet {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _TeachingSeriesFacet value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _TeachingSeriesFacet() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _TeachingSeriesFacet value)  $default,){
+final _that = this;
+switch (_that) {
+case _TeachingSeriesFacet():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _TeachingSeriesFacet value)?  $default,){
+final _that = this;
+switch (_that) {
+case _TeachingSeriesFacet() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String title,  String slug,  String description,  int? categoryId,  String categoryName,  String categorySlug,  String speakerName,  EventImage? cover,  int teachingCount)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _TeachingSeriesFacet() when $default != null:
+return $default(_that.id,_that.title,_that.slug,_that.description,_that.categoryId,_that.categoryName,_that.categorySlug,_that.speakerName,_that.cover,_that.teachingCount);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String title,  String slug,  String description,  int? categoryId,  String categoryName,  String categorySlug,  String speakerName,  EventImage? cover,  int teachingCount)  $default,) {final _that = this;
+switch (_that) {
+case _TeachingSeriesFacet():
+return $default(_that.id,_that.title,_that.slug,_that.description,_that.categoryId,_that.categoryName,_that.categorySlug,_that.speakerName,_that.cover,_that.teachingCount);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String title,  String slug,  String description,  int? categoryId,  String categoryName,  String categorySlug,  String speakerName,  EventImage? cover,  int teachingCount)?  $default,) {final _that = this;
+switch (_that) {
+case _TeachingSeriesFacet() when $default != null:
+return $default(_that.id,_that.title,_that.slug,_that.description,_that.categoryId,_that.categoryName,_that.categorySlug,_that.speakerName,_that.cover,_that.teachingCount);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _TeachingSeriesFacet implements TeachingSeriesFacet {
+  const _TeachingSeriesFacet({required this.id, required this.title, this.slug = '', this.description = '', this.categoryId, this.categoryName = '', this.categorySlug = '', this.speakerName = '', this.cover, this.teachingCount = 0});
+  factory _TeachingSeriesFacet.fromJson(Map<String, dynamic> json) => _$TeachingSeriesFacetFromJson(json);
+
+@override final  int id;
+@override final  String title;
+@override@JsonKey() final  String slug;
+@override@JsonKey() final  String description;
+@override final  int? categoryId;
+@override@JsonKey() final  String categoryName;
+@override@JsonKey() final  String categorySlug;
+@override@JsonKey() final  String speakerName;
+@override final  EventImage? cover;
+@override@JsonKey() final  int teachingCount;
+
+/// Create a copy of TeachingSeriesFacet
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$TeachingSeriesFacetCopyWith<_TeachingSeriesFacet> get copyWith => __$TeachingSeriesFacetCopyWithImpl<_TeachingSeriesFacet>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$TeachingSeriesFacetToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TeachingSeriesFacet&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.description, description) || other.description == description)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.categoryName, categoryName) || other.categoryName == categoryName)&&(identical(other.categorySlug, categorySlug) || other.categorySlug == categorySlug)&&(identical(other.speakerName, speakerName) || other.speakerName == speakerName)&&(identical(other.cover, cover) || other.cover == cover)&&(identical(other.teachingCount, teachingCount) || other.teachingCount == teachingCount));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,title,slug,description,categoryId,categoryName,categorySlug,speakerName,cover,teachingCount);
+
+@override
+String toString() {
+  return 'TeachingSeriesFacet(id: $id, title: $title, slug: $slug, description: $description, categoryId: $categoryId, categoryName: $categoryName, categorySlug: $categorySlug, speakerName: $speakerName, cover: $cover, teachingCount: $teachingCount)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$TeachingSeriesFacetCopyWith<$Res> implements $TeachingSeriesFacetCopyWith<$Res> {
+  factory _$TeachingSeriesFacetCopyWith(_TeachingSeriesFacet value, $Res Function(_TeachingSeriesFacet) _then) = __$TeachingSeriesFacetCopyWithImpl;
+@override @useResult
+$Res call({
+ int id, String title, String slug, String description, int? categoryId, String categoryName, String categorySlug, String speakerName, EventImage? cover, int teachingCount
+});
+
+
+@override $EventImageCopyWith<$Res>? get cover;
+
+}
+/// @nodoc
+class __$TeachingSeriesFacetCopyWithImpl<$Res>
+    implements _$TeachingSeriesFacetCopyWith<$Res> {
+  __$TeachingSeriesFacetCopyWithImpl(this._self, this._then);
+
+  final _TeachingSeriesFacet _self;
+  final $Res Function(_TeachingSeriesFacet) _then;
+
+/// Create a copy of TeachingSeriesFacet
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? slug = null,Object? description = null,Object? categoryId = freezed,Object? categoryName = null,Object? categorySlug = null,Object? speakerName = null,Object? cover = freezed,Object? teachingCount = null,}) {
+  return _then(_TeachingSeriesFacet(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
+as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,categoryId: freezed == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
+as int?,categoryName: null == categoryName ? _self.categoryName : categoryName // ignore: cast_nullable_to_non_nullable
+as String,categorySlug: null == categorySlug ? _self.categorySlug : categorySlug // ignore: cast_nullable_to_non_nullable
+as String,speakerName: null == speakerName ? _self.speakerName : speakerName // ignore: cast_nullable_to_non_nullable
+as String,cover: freezed == cover ? _self.cover : cover // ignore: cast_nullable_to_non_nullable
+as EventImage?,teachingCount: null == teachingCount ? _self.teachingCount : teachingCount // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+/// Create a copy of TeachingSeriesFacet
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$EventImageCopyWith<$Res>? get cover {
+    if (_self.cover == null) {
+    return null;
+  }
+
+  return $EventImageCopyWith<$Res>(_self.cover!, (value) {
+    return _then(_self.copyWith(cover: value));
+  });
+}
+}
+
+
+/// @nodoc
 mixin _$TeachingFacets {
 
- List<TeachingCategory> get categories; List<TeachingSpeakerFacet> get speakers; List<TeachingYearFacet> get years; List<TeachingEditionFacet> get editions; List<TeachingDayFacet> get days;
+ List<TeachingCategory> get categories; List<TeachingSpeakerFacet> get speakers; List<TeachingYearFacet> get years; List<TeachingEditionFacet> get editions; List<TeachingDayFacet> get days;/// The series that have published parts (an older server: none).
+ List<TeachingSeriesFacet> get series;
 /// Create a copy of TeachingFacets
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2333,16 +2953,16 @@ $TeachingFacetsCopyWith<TeachingFacets> get copyWith => _$TeachingFacetsCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TeachingFacets&&const DeepCollectionEquality().equals(other.categories, categories)&&const DeepCollectionEquality().equals(other.speakers, speakers)&&const DeepCollectionEquality().equals(other.years, years)&&const DeepCollectionEquality().equals(other.editions, editions)&&const DeepCollectionEquality().equals(other.days, days));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TeachingFacets&&const DeepCollectionEquality().equals(other.categories, categories)&&const DeepCollectionEquality().equals(other.speakers, speakers)&&const DeepCollectionEquality().equals(other.years, years)&&const DeepCollectionEquality().equals(other.editions, editions)&&const DeepCollectionEquality().equals(other.days, days)&&const DeepCollectionEquality().equals(other.series, series));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(categories),const DeepCollectionEquality().hash(speakers),const DeepCollectionEquality().hash(years),const DeepCollectionEquality().hash(editions),const DeepCollectionEquality().hash(days));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(categories),const DeepCollectionEquality().hash(speakers),const DeepCollectionEquality().hash(years),const DeepCollectionEquality().hash(editions),const DeepCollectionEquality().hash(days),const DeepCollectionEquality().hash(series));
 
 @override
 String toString() {
-  return 'TeachingFacets(categories: $categories, speakers: $speakers, years: $years, editions: $editions, days: $days)';
+  return 'TeachingFacets(categories: $categories, speakers: $speakers, years: $years, editions: $editions, days: $days, series: $series)';
 }
 
 
@@ -2353,7 +2973,7 @@ abstract mixin class $TeachingFacetsCopyWith<$Res>  {
   factory $TeachingFacetsCopyWith(TeachingFacets value, $Res Function(TeachingFacets) _then) = _$TeachingFacetsCopyWithImpl;
 @useResult
 $Res call({
- List<TeachingCategory> categories, List<TeachingSpeakerFacet> speakers, List<TeachingYearFacet> years, List<TeachingEditionFacet> editions, List<TeachingDayFacet> days
+ List<TeachingCategory> categories, List<TeachingSpeakerFacet> speakers, List<TeachingYearFacet> years, List<TeachingEditionFacet> editions, List<TeachingDayFacet> days, List<TeachingSeriesFacet> series
 });
 
 
@@ -2370,14 +2990,15 @@ class _$TeachingFacetsCopyWithImpl<$Res>
 
 /// Create a copy of TeachingFacets
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? categories = null,Object? speakers = null,Object? years = null,Object? editions = null,Object? days = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? categories = null,Object? speakers = null,Object? years = null,Object? editions = null,Object? days = null,Object? series = null,}) {
   return _then(_self.copyWith(
 categories: null == categories ? _self.categories : categories // ignore: cast_nullable_to_non_nullable
 as List<TeachingCategory>,speakers: null == speakers ? _self.speakers : speakers // ignore: cast_nullable_to_non_nullable
 as List<TeachingSpeakerFacet>,years: null == years ? _self.years : years // ignore: cast_nullable_to_non_nullable
 as List<TeachingYearFacet>,editions: null == editions ? _self.editions : editions // ignore: cast_nullable_to_non_nullable
 as List<TeachingEditionFacet>,days: null == days ? _self.days : days // ignore: cast_nullable_to_non_nullable
-as List<TeachingDayFacet>,
+as List<TeachingDayFacet>,series: null == series ? _self.series : series // ignore: cast_nullable_to_non_nullable
+as List<TeachingSeriesFacet>,
   ));
 }
 
@@ -2462,10 +3083,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<TeachingCategory> categories,  List<TeachingSpeakerFacet> speakers,  List<TeachingYearFacet> years,  List<TeachingEditionFacet> editions,  List<TeachingDayFacet> days)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<TeachingCategory> categories,  List<TeachingSpeakerFacet> speakers,  List<TeachingYearFacet> years,  List<TeachingEditionFacet> editions,  List<TeachingDayFacet> days,  List<TeachingSeriesFacet> series)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TeachingFacets() when $default != null:
-return $default(_that.categories,_that.speakers,_that.years,_that.editions,_that.days);case _:
+return $default(_that.categories,_that.speakers,_that.years,_that.editions,_that.days,_that.series);case _:
   return orElse();
 
 }
@@ -2483,10 +3104,10 @@ return $default(_that.categories,_that.speakers,_that.years,_that.editions,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<TeachingCategory> categories,  List<TeachingSpeakerFacet> speakers,  List<TeachingYearFacet> years,  List<TeachingEditionFacet> editions,  List<TeachingDayFacet> days)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<TeachingCategory> categories,  List<TeachingSpeakerFacet> speakers,  List<TeachingYearFacet> years,  List<TeachingEditionFacet> editions,  List<TeachingDayFacet> days,  List<TeachingSeriesFacet> series)  $default,) {final _that = this;
 switch (_that) {
 case _TeachingFacets():
-return $default(_that.categories,_that.speakers,_that.years,_that.editions,_that.days);case _:
+return $default(_that.categories,_that.speakers,_that.years,_that.editions,_that.days,_that.series);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -2503,10 +3124,10 @@ return $default(_that.categories,_that.speakers,_that.years,_that.editions,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<TeachingCategory> categories,  List<TeachingSpeakerFacet> speakers,  List<TeachingYearFacet> years,  List<TeachingEditionFacet> editions,  List<TeachingDayFacet> days)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<TeachingCategory> categories,  List<TeachingSpeakerFacet> speakers,  List<TeachingYearFacet> years,  List<TeachingEditionFacet> editions,  List<TeachingDayFacet> days,  List<TeachingSeriesFacet> series)?  $default,) {final _that = this;
 switch (_that) {
 case _TeachingFacets() when $default != null:
-return $default(_that.categories,_that.speakers,_that.years,_that.editions,_that.days);case _:
+return $default(_that.categories,_that.speakers,_that.years,_that.editions,_that.days,_that.series);case _:
   return null;
 
 }
@@ -2518,7 +3139,7 @@ return $default(_that.categories,_that.speakers,_that.years,_that.editions,_that
 @JsonSerializable()
 
 class _TeachingFacets implements TeachingFacets {
-  const _TeachingFacets({final  List<TeachingCategory> categories = const [], final  List<TeachingSpeakerFacet> speakers = const [], final  List<TeachingYearFacet> years = const [], final  List<TeachingEditionFacet> editions = const [], final  List<TeachingDayFacet> days = const []}): _categories = categories,_speakers = speakers,_years = years,_editions = editions,_days = days;
+  const _TeachingFacets({final  List<TeachingCategory> categories = const [], final  List<TeachingSpeakerFacet> speakers = const [], final  List<TeachingYearFacet> years = const [], final  List<TeachingEditionFacet> editions = const [], final  List<TeachingDayFacet> days = const [], final  List<TeachingSeriesFacet> series = const []}): _categories = categories,_speakers = speakers,_years = years,_editions = editions,_days = days,_series = series;
   factory _TeachingFacets.fromJson(Map<String, dynamic> json) => _$TeachingFacetsFromJson(json);
 
  final  List<TeachingCategory> _categories;
@@ -2556,6 +3177,15 @@ class _TeachingFacets implements TeachingFacets {
   return EqualUnmodifiableListView(_days);
 }
 
+/// The series that have published parts (an older server: none).
+ final  List<TeachingSeriesFacet> _series;
+/// The series that have published parts (an older server: none).
+@override@JsonKey() List<TeachingSeriesFacet> get series {
+  if (_series is EqualUnmodifiableListView) return _series;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_series);
+}
+
 
 /// Create a copy of TeachingFacets
 /// with the given fields replaced by the non-null parameter values.
@@ -2570,16 +3200,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TeachingFacets&&const DeepCollectionEquality().equals(other._categories, _categories)&&const DeepCollectionEquality().equals(other._speakers, _speakers)&&const DeepCollectionEquality().equals(other._years, _years)&&const DeepCollectionEquality().equals(other._editions, _editions)&&const DeepCollectionEquality().equals(other._days, _days));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TeachingFacets&&const DeepCollectionEquality().equals(other._categories, _categories)&&const DeepCollectionEquality().equals(other._speakers, _speakers)&&const DeepCollectionEquality().equals(other._years, _years)&&const DeepCollectionEquality().equals(other._editions, _editions)&&const DeepCollectionEquality().equals(other._days, _days)&&const DeepCollectionEquality().equals(other._series, _series));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_categories),const DeepCollectionEquality().hash(_speakers),const DeepCollectionEquality().hash(_years),const DeepCollectionEquality().hash(_editions),const DeepCollectionEquality().hash(_days));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_categories),const DeepCollectionEquality().hash(_speakers),const DeepCollectionEquality().hash(_years),const DeepCollectionEquality().hash(_editions),const DeepCollectionEquality().hash(_days),const DeepCollectionEquality().hash(_series));
 
 @override
 String toString() {
-  return 'TeachingFacets(categories: $categories, speakers: $speakers, years: $years, editions: $editions, days: $days)';
+  return 'TeachingFacets(categories: $categories, speakers: $speakers, years: $years, editions: $editions, days: $days, series: $series)';
 }
 
 
@@ -2590,7 +3220,7 @@ abstract mixin class _$TeachingFacetsCopyWith<$Res> implements $TeachingFacetsCo
   factory _$TeachingFacetsCopyWith(_TeachingFacets value, $Res Function(_TeachingFacets) _then) = __$TeachingFacetsCopyWithImpl;
 @override @useResult
 $Res call({
- List<TeachingCategory> categories, List<TeachingSpeakerFacet> speakers, List<TeachingYearFacet> years, List<TeachingEditionFacet> editions, List<TeachingDayFacet> days
+ List<TeachingCategory> categories, List<TeachingSpeakerFacet> speakers, List<TeachingYearFacet> years, List<TeachingEditionFacet> editions, List<TeachingDayFacet> days, List<TeachingSeriesFacet> series
 });
 
 
@@ -2607,14 +3237,15 @@ class __$TeachingFacetsCopyWithImpl<$Res>
 
 /// Create a copy of TeachingFacets
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? categories = null,Object? speakers = null,Object? years = null,Object? editions = null,Object? days = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? categories = null,Object? speakers = null,Object? years = null,Object? editions = null,Object? days = null,Object? series = null,}) {
   return _then(_TeachingFacets(
 categories: null == categories ? _self._categories : categories // ignore: cast_nullable_to_non_nullable
 as List<TeachingCategory>,speakers: null == speakers ? _self._speakers : speakers // ignore: cast_nullable_to_non_nullable
 as List<TeachingSpeakerFacet>,years: null == years ? _self._years : years // ignore: cast_nullable_to_non_nullable
 as List<TeachingYearFacet>,editions: null == editions ? _self._editions : editions // ignore: cast_nullable_to_non_nullable
 as List<TeachingEditionFacet>,days: null == days ? _self._days : days // ignore: cast_nullable_to_non_nullable
-as List<TeachingDayFacet>,
+as List<TeachingDayFacet>,series: null == series ? _self._series : series // ignore: cast_nullable_to_non_nullable
+as List<TeachingSeriesFacet>,
   ));
 }
 

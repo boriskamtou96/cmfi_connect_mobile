@@ -40,6 +40,20 @@ abstract class TeachingEditionBrief with _$TeachingEditionBrief {
       _$TeachingEditionBriefFromJson(json);
 }
 
+/// The series of a teaching (« Les rencontres dynamiques quotidiennes avec
+/// Dieu »), as the teaching carries it.
+@freezed
+abstract class TeachingSeriesBrief with _$TeachingSeriesBrief {
+  const factory TeachingSeriesBrief({
+    required int id,
+    @Default('') String title,
+    @Default('') String slug,
+  }) = _TeachingSeriesBrief;
+
+  factory TeachingSeriesBrief.fromJson(Map<String, dynamic> json) =>
+      _$TeachingSeriesBriefFromJson(json);
+}
+
 /// An audio message of the Enseignements (GET /v1/teachings): a preaching or
 /// a teaching sent by the admins.
 @freezed
@@ -73,6 +87,13 @@ abstract class Teaching with _$Teaching {
 
     /// The annual edition ("Camp des jeunes 2026"); null when none.
     TeachingEditionBrief? edition,
+
+    /// The series it is a part of, heard in order like the season of a
+    /// podcast; null when none.
+    TeachingSeriesBrief? series,
+
+    /// Part 1, 2… of [series]; null when none.
+    int? partNumber,
 
     /// The day the message was given ("1994-08-15"), null when unknown.
     String? recordedOn,
@@ -163,6 +184,27 @@ abstract class TeachingEditionFacet with _$TeachingEditionFacet {
       _$TeachingEditionFacetFromJson(json);
 }
 
+/// A series of the published teachings (GET /v1/teachings/facets): messages
+/// heard in order, like the season of a podcast, and how many parts it has.
+@freezed
+abstract class TeachingSeriesFacet with _$TeachingSeriesFacet {
+  const factory TeachingSeriesFacet({
+    required int id,
+    required String title,
+    @Default('') String slug,
+    @Default('') String description,
+    int? categoryId,
+    @Default('') String categoryName,
+    @Default('') String categorySlug,
+    @Default('') String speakerName,
+    EventImage? cover,
+    @Default(0) int teachingCount,
+  }) = _TeachingSeriesFacet;
+
+  factory TeachingSeriesFacet.fromJson(Map<String, dynamic> json) =>
+      _$TeachingSeriesFacetFromJson(json);
+}
+
 /// The values and counts of the filters; [days] only for an edition.
 @freezed
 abstract class TeachingFacets with _$TeachingFacets {
@@ -172,6 +214,9 @@ abstract class TeachingFacets with _$TeachingFacets {
     @Default([]) List<TeachingYearFacet> years,
     @Default([]) List<TeachingEditionFacet> editions,
     @Default([]) List<TeachingDayFacet> days,
+
+    /// The series that have published parts (an older server: none).
+    @Default([]) List<TeachingSeriesFacet> series,
   }) = _TeachingFacets;
 
   factory TeachingFacets.fromJson(Map<String, dynamic> json) =>

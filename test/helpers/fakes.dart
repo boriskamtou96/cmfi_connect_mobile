@@ -4199,10 +4199,22 @@ class FakeAmbientPlayer implements AmbientPlayer {
   double volume = 1;
   bool paused = true;
   bool stopped = false;
+  int resumed = 0;
+
+  /// The next `play` throws (a missing sound).
+  bool failNextPlay = false;
+
+  /// While set, `play` waits for it (a sound loading).
+  Completer<void>? playGate;
 
   @override
   Future<void> play(String asset) async {
     played.add(asset);
+    await playGate?.future;
+    if (failNextPlay) {
+      failNextPlay = false;
+      throw StateError('no such sound');
+    }
     paused = false;
     stopped = false;
   }
@@ -4211,7 +4223,10 @@ class FakeAmbientPlayer implements AmbientPlayer {
   Future<void> pause() async => paused = true;
 
   @override
-  Future<void> resume() async => paused = false;
+  Future<void> resume() async {
+    resumed++;
+    paused = false;
+  }
 
   @override
   Future<void> setVolume(double volume) async => this.volume = volume;

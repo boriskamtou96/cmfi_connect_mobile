@@ -11,17 +11,27 @@ class Ambience {
     required this.licence,
   });
 
-  factory Ambience.fromJson(Map<String, dynamic> json) => Ambience(
-    id: json['id'] as String,
-    names: (json['names'] as Map<String, dynamic>).map(
-      (key, value) => MapEntry(key, value as String),
-    ),
-    asset: json['asset'] as String,
-    color: Color(
-      0xFF000000 | int.parse((json['color'] as String).substring(1), radix: 16),
-    ),
-    licence: json['licence'] as String,
-  );
+  factory Ambience.fromJson(Map<String, dynamic> json) {
+    final licence = json['licence'];
+    if (licence is! String || licence.trim().isEmpty) {
+      throw FormatException('Ambience ${json['id']}: licence required', json);
+    }
+    return Ambience._(json, licence);
+  }
+
+  Ambience._(Map<String, dynamic> json, String licence)
+    : this(
+        id: json['id'] as String,
+        names: (json['names'] as Map<String, dynamic>).map(
+          (key, value) => MapEntry(key, value as String),
+        ),
+        asset: json['asset'] as String,
+        color: Color(
+          0xFF000000 |
+              int.parse((json['color'] as String).substring(1), radix: 16),
+        ),
+        licence: licence,
+      );
 
   final String id;
   final Map<String, String> names;

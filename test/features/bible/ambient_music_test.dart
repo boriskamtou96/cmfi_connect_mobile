@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cmfi_connect/src/core/services/ambient_player.dart';
 import 'package:cmfi_connect/src/core/services/audio_playback.dart';
 import 'package:cmfi_connect/src/core/storage/preferences.dart';
@@ -141,4 +143,70 @@ void main() {
       expect(ambient.paused, isFalse);
     },
   );
+
+  test('the user pausing stays paused through a duck', () async {
+    final container = await build();
+    final music = container.read(ambientMusicProvider.notifier);
+    await music.start(_a);
+    await music.toggle();
+    expect(ambient.paused, isTrue);
+    voice.emit(PlayerSnapshot(item: _item(_chapter), playing: true));
+    await pumpEventQueue();
+    voice.emit(const PlayerSnapshot());
+    await pumpEventQueue();
+    expect(ambient.paused, isTrue);
+    expect(container.read(ambientMusicProvider)?.playing, isFalse);
+  });
+
+  test('under main with music, a paused music does not resume', () async {
+    final container = await build(mainHasMusic: true);
+    final music = container.read(ambientMusicProvider.notifier);
+    await music.start(_a);
+    await music.toggle();
+    voice.emit(PlayerSnapshot(item: _item(_chapter), playing: true));
+    await pumpEventQueue();
+    voice.emit(const PlayerSnapshot());
+    await pumpEventQueue();
+    expect(ambient.paused, isTrue);
+  });
+
+  test('a sound that fails to load is retried, not resumed blind', () async {
+    final container = await build();
+    ambient.failNextPlay = true;
+    final music = container.read(ambientMusicProvider.notifier);
+    await music.start(_a);
+    expect(ambient.paused, isTrue);
+    await music.toggle();
+    await music.toggle();
+    expect(ambient.played, [_a.asset, _a.asset]);
+  });
+
+  test('updates run one at a time', () async {
+    final container = await build();
+    ambient.playGate = Completer<void>();
+    final music = container.read(ambientMusicProvider.notifier);
+    final starting = music.start(_a);
+    await pumpEventQueue();
+    voice.emit(PlayerSnapshot(item: _item(_chapter), playing: true));
+    await pumpEventQueue();
+    expect(ambient.resumed, 0);
+    ambient.playGate!.complete();
+    await starting;
+    await pumpEventQueue();
+    // the duck came after the load, never before
+    expect(ambient.volume, closeTo(0.12, 1e-9));
+  });
+
+  test('an ambience without a licence is refused', () {
+    Map<String, dynamic> entry([Object? licence]) => {
+      'id': 'x',
+      'names': {'fr': 'X'},
+      'asset': 'a',
+      'color': '#C9A46A',
+      'licence': ?licence,
+    };
+    expect(() => Ambience.fromJson(entry()), throwsFormatException);
+    expect(() => Ambience.fromJson(entry('  ')), throwsFormatException);
+    expect(Ambience.fromJson(entry('CC0')).licence, 'CC0');
+  });
 }

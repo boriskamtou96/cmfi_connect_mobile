@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/services/ambient_player.dart';
+import '../../../core/services/app_log.dart';
 import '../../../core/services/audio_playback.dart';
 import '../../../core/storage/preferences.dart';
 import '../domain/ambience.dart';
@@ -74,6 +75,7 @@ class AmbientMusic extends _$AmbientMusic {
   bool _voice = false;
   bool _underMain = false;
   String? _loaded;
+  Future<void> _queue = Future.value();
 
   @override
   AmbientState? build() {
@@ -131,22 +133,29 @@ class AmbientMusic extends _$AmbientMusic {
     return _voice ? level * duckFactor : level;
   }
 
-  Future<void> _apply() async {
-    final current = state;
-    if (current == null) {
-      return;
-    }
-    final player = ref.read(ambientPlayerProvider);
-    if (!current.playing || _underMain) {
-      await player.pause();
-      return;
-    }
-    await player.setVolume(_volume);
-    if (_loaded == current.ambience.asset) {
-      await player.resume();
-    } else {
-      _loaded = current.ambience.asset;
-      await player.play(current.ambience.asset);
+  /// One update at a time: a duck arriving while a sound loads waits for it.
+  Future<void> _apply() => _queue = _queue.then((_) => _applyNow());
+
+  Future<void> _applyNow() async {
+    try {
+      final current = state;
+      if (current == null) {
+        return;
+      }
+      final player = ref.read(ambientPlayerProvider);
+      if (!current.playing || _underMain) {
+        await player.pause();
+        return;
+      }
+      await player.setVolume(_volume);
+      if (_loaded == current.ambience.asset) {
+        await player.resume();
+      } else {
+        await player.play(current.ambience.asset);
+        _loaded = current.ambience.asset;
+      }
+    } on Object catch (error, stack) {
+      AppLog.error(error, stack, reason: 'background music not played');
     }
   }
 

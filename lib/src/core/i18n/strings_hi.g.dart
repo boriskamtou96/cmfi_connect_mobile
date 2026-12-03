@@ -1201,7 +1201,7 @@ class _Translations$bible$hi extends Translations$bible$fr {
 	@override String get noCrossReferences => 'इस अंश के लिए कोई संबंधित संदर्भ नहीं।';
 	@override String get crossReferencesSource => 'स्रोत: OpenBible.info (CC-BY)';
 	@override String readOn({required Object site}) => '${site} पर पढ़ें (सुरक्षित पाठ)';
-	@override String get listen => 'यह अध्याय सुनें';
+	@override late final _Translations$bible$listen$hi listen = _Translations$bible$listen$hi._(_root);
 	@override String listeningAt({required Object place, required Object verse}) => '${place} · पद ${verse}';
 	@override String get stopListening => 'पढ़ना बंद करें';
 	@override String get note => 'टिप्पणी';
@@ -3695,6 +3695,29 @@ class _Translations$bible$colors$hi extends Translations$bible$colors$fr {
 	@override String get pink => 'गुलाबी';
 }
 
+// Path: bible.listen
+class _Translations$bible$listen$hi extends Translations$bible$listen$fr {
+	_Translations$bible$listen$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get chapter => 'यह अध्याय सुनें';
+	@override late final _Translations$bible$listen$families$hi families = _Translations$bible$listen$families$hi._(_root);
+	@override String get back10 => '10 सेकंड पीछे';
+	@override String get forward10 => '10 सेकंड आगे';
+	@override String get previousChapter => 'पिछला अध्याय';
+	@override String get nextChapter => 'अगला अध्याय';
+	@override String get play => 'सुनें';
+	@override String get pause => 'रोकें';
+	@override String credit({required Object site}) => 'आवाज़: ${site}';
+	@override String get progress => 'अध्याय की प्रगति';
+	@override String progressValue({required Object duration, required Object position}) => '${duration} में से ${position}';
+	@override String minutes({required Object m, required Object s}) => '${m} मि. ${s} से.';
+	@override String hours({required Object h, required Object m, required Object s}) => '${h} घं. ${m} मि. ${s} से.';
+	@override String cover({required Object book, required Object chapter}) => '${book} ${chapter}';
+}
+
 // Path: bible.v2
 class _Translations$bible$v2$hi extends Translations$bible$v2$fr {
 	_Translations$bible$v2$hi._(TranslationsHi root) : this._root = root, super.internal(root);
@@ -4425,6 +4448,22 @@ class _Translations$prayer$importunity$inviteSheet$hi extends Translations$praye
 		one: '${n} न्योता भेजा गया',
 		other: '${n} न्योते भेजे गए',
 	);
+}
+
+// Path: bible.listen.families
+class _Translations$bible$listen$families$hi extends Translations$bible$listen$families$fr {
+	_Translations$bible$listen$families$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get pentateuch => 'पंचग्रंथ';
+	@override String get historical => 'ऐतिहासिक पुस्तकें';
+	@override String get poetic => 'काव्य पुस्तकें';
+	@override String get prophets => 'भविष्यद्वक्ता';
+	@override String get gospels => 'सुसमाचार';
+	@override String get apostolic => 'प्रेरितों के काम और पत्रियाँ';
+	@override String get revelation => 'प्रकाशितवाक्य';
 }
 
 // Path: bible.v2.editor
@@ -6660,7 +6699,26 @@ extension on TranslationsHi {
 			'bible.noCrossReferences' => 'इस अंश के लिए कोई संबंधित संदर्भ नहीं।',
 			'bible.crossReferencesSource' => 'स्रोत: OpenBible.info (CC-BY)',
 			'bible.readOn' => ({required Object site}) => '${site} पर पढ़ें (सुरक्षित पाठ)',
-			'bible.listen' => 'यह अध्याय सुनें',
+			'bible.listen.chapter' => 'यह अध्याय सुनें',
+			'bible.listen.families.pentateuch' => 'पंचग्रंथ',
+			'bible.listen.families.historical' => 'ऐतिहासिक पुस्तकें',
+			'bible.listen.families.poetic' => 'काव्य पुस्तकें',
+			'bible.listen.families.prophets' => 'भविष्यद्वक्ता',
+			'bible.listen.families.gospels' => 'सुसमाचार',
+			'bible.listen.families.apostolic' => 'प्रेरितों के काम और पत्रियाँ',
+			'bible.listen.families.revelation' => 'प्रकाशितवाक्य',
+			'bible.listen.back10' => '10 सेकंड पीछे',
+			'bible.listen.forward10' => '10 सेकंड आगे',
+			'bible.listen.previousChapter' => 'पिछला अध्याय',
+			'bible.listen.nextChapter' => 'अगला अध्याय',
+			'bible.listen.play' => 'सुनें',
+			'bible.listen.pause' => 'रोकें',
+			'bible.listen.credit' => ({required Object site}) => 'आवाज़: ${site}',
+			'bible.listen.progress' => 'अध्याय की प्रगति',
+			'bible.listen.progressValue' => ({required Object duration, required Object position}) => '${duration} में से ${position}',
+			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} मि. ${s} से.',
+			'bible.listen.hours' => ({required Object h, required Object m, required Object s}) => '${h} घं. ${m} मि. ${s} से.',
+			'bible.listen.cover' => ({required Object book, required Object chapter}) => '${book} ${chapter}',
 			'bible.listeningAt' => ({required Object place, required Object verse}) => '${place} · पद ${verse}',
 			'bible.stopListening' => 'पढ़ना बंद करें',
 			'bible.note' => 'टिप्पणी',
@@ -6674,6 +6732,8 @@ extension on TranslationsHi {
 			'bible.v2.unfavorite' => 'पसंदीदा से हटाओ',
 			'bible.v2.memorize' => 'कंठस्थ करो',
 			'bible.v2.copy' => 'कॉपी करो',
+			_ => null,
+		} ?? switch (path) {
 			'bible.v2.around' => 'आयत के आसपास',
 			'bible.v2.compare' => 'तुलना करो',
 			'bible.v2.references' => 'संदर्भ',
@@ -6693,8 +6753,6 @@ extension on TranslationsHi {
 			'bible.v2.editor.delete' => 'नोट हटाएँ',
 			'bible.v2.editor.deleteTitle' => 'यह नोट हटाएँ?',
 			'bible.v2.editor.deleteText' => 'यह तुम्हारे फ़ोन से मिट जाएगा।',
-			_ => null,
-		} ?? switch (path) {
 			'bible.v2.editor.draftTitle' => 'ड्राफ़्ट रखें?',
 			'bible.v2.editor.saveDraft' => 'सहेजें',
 			'bible.v2.editor.discard' => 'बिना सहेजे बाहर निकलें',
@@ -7188,6 +7246,8 @@ extension on TranslationsHi {
 			'souls.csv.name' => 'नाम',
 			'souls.csv.phone' => 'फ़ोन',
 			'souls.csv.place' => 'जगह',
+			_ => null,
+		} ?? switch (path) {
 			'souls.csv.metOn' => 'मिलने की तारीख़',
 			'souls.csv.stage' => 'चरण',
 			'souls.csv.next' => 'अगला संपर्क',
@@ -7207,8 +7267,6 @@ extension on TranslationsHi {
 			'souls.prayerTitle' => 'एक आत्मा के लिए प्रार्थना करो',
 			'souls.prayerBody' => 'आज के व्यक्ति के लिए प्रार्थना करने को कुछ समय निकालो।',
 			'souls.prayerChannel' => 'आत्माओं के लिए प्रार्थना',
-			_ => null,
-		} ?? switch (path) {
 			'fasts.title' => 'मेरे उपवास',
 			'fasts.intro' => 'परमेश्वर के लिए अलग हो जाओ: अपना उपवास और उसका कारण चुनो। हर पूरा दिन तुम्हारी रिपोर्ट में गिना जाता है।',
 			'fasts.moreSubtitle' => 'पूर्ण या आंशिक उपवास, हर दिन गिना जाता',
@@ -7702,6 +7760,8 @@ extension on TranslationsHi {
 			'tour.steps.ministryLives.title' => 'हमारे संस्थापक और अगुवा',
 			'tour.steps.ministryLives.text' => 'उनका जीवन, उनकी मुख्य तिथियाँ और परमेश्वर ने उनके द्वारा क्या किया।',
 			'tour.steps.ministryMenu.title' => 'हमारा उद्देश्य, मिशनरी, नायक',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.ministryMenu.text' => 'सेवकाई के तीन उद्देश्य, और उन लोगों का जीवन जिन्होंने इसकी सेवा की।',
 			'tour.steps.eventsNext.title' => 'समुदाय के कार्यक्रम',
 			'tour.steps.eventsNext.text' => 'अगला कार्यक्रम यहाँ दिखता है: उसका कार्यक्रम देखने, पंजीकरण करने, रिमाइंडर पाने या कैलेंडर में जोड़ने के लिए उसे छुओ।',

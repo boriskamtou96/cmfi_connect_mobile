@@ -1061,7 +1061,7 @@ class _TopBar extends ConsumerWidget {
               round: true,
               padding: EdgeInsets.zero,
               child: IconButton(
-                tooltip: t.bible.listen,
+                tooltip: t.bible.listen.chapter,
                 icon: Icon(
                   ref.watch(bibleListeningProvider) == null
                       ? AppIcons.listen

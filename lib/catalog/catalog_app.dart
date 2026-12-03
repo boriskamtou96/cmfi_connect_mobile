@@ -4,6 +4,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import '../src/core/i18n/strings.g.dart';
 import '../src/core/theme/app_theme.dart';
 import '../src/core/widgets/dove_mascot.dart';
+import '../src/features/bible/presentation/listening/ambient_orb.dart';
 import 'knobs.dart';
 import 'stories.dart';
 
@@ -237,5 +238,6 @@ class _SettingsButton extends StatelessWidget {
 void startCatalog() {
   WidgetsFlutterBinding.ensureInitialized();
   DoveMascot.lively = true;
+  AmbientOrb.lively = true;
   LocaleSettings.setLocale(AppLocale.fr);
 }

@@ -1202,7 +1202,7 @@ class _Translations$bible$en extends Translations$bible$fr {
 	@override String get noCrossReferences => 'No cross reference for this passage.';
 	@override String get crossReferencesSource => 'Source: OpenBible.info (CC-BY)';
 	@override String readOn({required Object site}) => 'Read on ${site} (copyrighted text)';
-	@override String get listen => 'Listen to this chapter';
+	@override late final _Translations$bible$listen$en listen = _Translations$bible$listen$en._(_root);
 	@override String listeningAt({required Object place, required Object verse}) => '${place} · verse ${verse}';
 	@override String get stopListening => 'Stop reading';
 	@override String get note => 'Note';
@@ -3697,6 +3697,29 @@ class _Translations$bible$colors$en extends Translations$bible$colors$fr {
 	@override String get pink => 'pink';
 }
 
+// Path: bible.listen
+class _Translations$bible$listen$en extends Translations$bible$listen$fr {
+	_Translations$bible$listen$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get chapter => 'Listen to this chapter';
+	@override late final _Translations$bible$listen$families$en families = _Translations$bible$listen$families$en._(_root);
+	@override String get back10 => 'Back 10 seconds';
+	@override String get forward10 => 'Forward 10 seconds';
+	@override String get previousChapter => 'Previous chapter';
+	@override String get nextChapter => 'Next chapter';
+	@override String get play => 'Play';
+	@override String get pause => 'Pause';
+	@override String credit({required Object site}) => 'Voice: ${site}';
+	@override String get progress => 'Chapter progress';
+	@override String progressValue({required Object position, required Object duration}) => '${position} of ${duration}';
+	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
+	@override String hours({required Object h, required Object m, required Object s}) => '${h} h ${m} min ${s} s';
+	@override String cover({required Object book, required Object chapter}) => '${book} ${chapter}';
+}
+
 // Path: bible.v2
 class _Translations$bible$v2$en extends Translations$bible$v2$fr {
 	_Translations$bible$v2$en._(TranslationsEn root) : this._root = root, super.internal(root);
@@ -4427,6 +4450,22 @@ class _Translations$prayer$importunity$inviteSheet$en extends Translations$praye
 		one: '${n} invitation sent',
 		other: '${n} invitations sent',
 	);
+}
+
+// Path: bible.listen.families
+class _Translations$bible$listen$families$en extends Translations$bible$listen$families$fr {
+	_Translations$bible$listen$families$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get pentateuch => 'Pentateuch';
+	@override String get historical => 'Historical books';
+	@override String get poetic => 'Poetic books';
+	@override String get prophets => 'Prophets';
+	@override String get gospels => 'Gospels';
+	@override String get apostolic => 'Acts and Epistles';
+	@override String get revelation => 'Revelation';
 }
 
 // Path: bible.v2.editor
@@ -6662,7 +6701,26 @@ extension on TranslationsEn {
 			'bible.noCrossReferences' => 'No cross reference for this passage.',
 			'bible.crossReferencesSource' => 'Source: OpenBible.info (CC-BY)',
 			'bible.readOn' => ({required Object site}) => 'Read on ${site} (copyrighted text)',
-			'bible.listen' => 'Listen to this chapter',
+			'bible.listen.chapter' => 'Listen to this chapter',
+			'bible.listen.families.pentateuch' => 'Pentateuch',
+			'bible.listen.families.historical' => 'Historical books',
+			'bible.listen.families.poetic' => 'Poetic books',
+			'bible.listen.families.prophets' => 'Prophets',
+			'bible.listen.families.gospels' => 'Gospels',
+			'bible.listen.families.apostolic' => 'Acts and Epistles',
+			'bible.listen.families.revelation' => 'Revelation',
+			'bible.listen.back10' => 'Back 10 seconds',
+			'bible.listen.forward10' => 'Forward 10 seconds',
+			'bible.listen.previousChapter' => 'Previous chapter',
+			'bible.listen.nextChapter' => 'Next chapter',
+			'bible.listen.play' => 'Play',
+			'bible.listen.pause' => 'Pause',
+			'bible.listen.credit' => ({required Object site}) => 'Voice: ${site}',
+			'bible.listen.progress' => 'Chapter progress',
+			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} of ${duration}',
+			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
+			'bible.listen.hours' => ({required Object h, required Object m, required Object s}) => '${h} h ${m} min ${s} s',
+			'bible.listen.cover' => ({required Object book, required Object chapter}) => '${book} ${chapter}',
 			'bible.listeningAt' => ({required Object place, required Object verse}) => '${place} · verse ${verse}',
 			'bible.stopListening' => 'Stop reading',
 			'bible.note' => 'Note',
@@ -6676,6 +6734,8 @@ extension on TranslationsEn {
 			'bible.v2.unfavorite' => 'Remove from favorites',
 			'bible.v2.memorize' => 'Memorize',
 			'bible.v2.copy' => 'Copy',
+			_ => null,
+		} ?? switch (path) {
 			'bible.v2.around' => 'Around the verse',
 			'bible.v2.compare' => 'Compare',
 			'bible.v2.references' => 'References',
@@ -6695,8 +6755,6 @@ extension on TranslationsEn {
 			'bible.v2.editor.delete' => 'Delete note',
 			'bible.v2.editor.deleteTitle' => 'Delete this note?',
 			'bible.v2.editor.deleteText' => 'It will be erased from your phone.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.v2.editor.draftTitle' => 'Keep the draft?',
 			'bible.v2.editor.saveDraft' => 'Save',
 			'bible.v2.editor.discard' => 'Leave without saving',
@@ -7190,6 +7248,8 @@ extension on TranslationsEn {
 			'souls.csv.name' => 'Name',
 			'souls.csv.phone' => 'Phone',
 			'souls.csv.place' => 'Place',
+			_ => null,
+		} ?? switch (path) {
 			'souls.csv.metOn' => 'Met on',
 			'souls.csv.stage' => 'Stage',
 			'souls.csv.next' => 'Next contact',
@@ -7209,8 +7269,6 @@ extension on TranslationsEn {
 			'souls.prayerTitle' => 'Pray for a soul',
 			'souls.prayerBody' => 'Take a moment to pray for today\'s person.',
 			'souls.prayerChannel' => 'Prayer for souls',
-			_ => null,
-		} ?? switch (path) {
 			'fasts.title' => 'My fasts',
 			'fasts.intro' => 'Set yourself apart for God: choose your fast and what you fast for. Each day kept counts in your report.',
 			'fasts.moreSubtitle' => 'Full or partial fast, counted each day',
@@ -7704,6 +7762,8 @@ extension on TranslationsEn {
 			'tour.steps.ministryLives.title' => 'Our founder and our leader',
 			'tour.steps.ministryLives.text' => 'Their lives, their key dates and what God has done through them.',
 			'tour.steps.ministryMenu.title' => 'Our purpose, missionaries and heroes',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.ministryMenu.text' => 'The three goals of the ministry, and the lives of those who served it.',
 			'tour.steps.eventsNext.title' => 'Community events',
 			'tour.steps.eventsNext.text' => 'The next one shows here: tap it to see its program, register, get a reminder or add it to your calendar.',

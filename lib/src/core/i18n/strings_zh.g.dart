@@ -1172,7 +1172,7 @@ class _Translations$bible$zh extends Translations$bible$fr {
 	@override String get noCrossReferences => '此段经文没有串珠。';
 	@override String get crossReferencesSource => '来源：OpenBible.info（CC-BY）';
 	@override String readOn({required Object site}) => '在 ${site} 上阅读（受版权保护）';
-	@override String get listen => '收听本章';
+	@override late final _Translations$bible$listen$zh listen = _Translations$bible$listen$zh._(_root);
 	@override String listeningAt({required Object place, required Object verse}) => '${place} · 第 ${verse} 节';
 	@override String get stopListening => '停止朗读';
 	@override String get note => '注释';
@@ -3589,6 +3589,29 @@ class _Translations$bible$colors$zh extends Translations$bible$colors$fr {
 	@override String get pink => '粉色';
 }
 
+// Path: bible.listen
+class _Translations$bible$listen$zh extends Translations$bible$listen$fr {
+	_Translations$bible$listen$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get chapter => '收听本章';
+	@override late final _Translations$bible$listen$families$zh families = _Translations$bible$listen$families$zh._(_root);
+	@override String get back10 => '后退 10 秒';
+	@override String get forward10 => '前进 10 秒';
+	@override String get previousChapter => '上一章';
+	@override String get nextChapter => '下一章';
+	@override String get play => '收听';
+	@override String get pause => '暂停';
+	@override String credit({required Object site}) => '朗读：${site}';
+	@override String get progress => '本章进度';
+	@override String progressValue({required Object position, required Object duration}) => '${position}，共 ${duration}';
+	@override String minutes({required Object m, required Object s}) => '${m} 分 ${s} 秒';
+	@override String hours({required Object h, required Object m, required Object s}) => '${h} 小时 ${m} 分 ${s} 秒';
+	@override String cover({required Object book, required Object chapter}) => '${book} ${chapter}';
+}
+
 // Path: bible.v2
 class _Translations$bible$v2$zh extends Translations$bible$v2$fr {
 	_Translations$bible$v2$zh._(TranslationsZh root) : this._root = root, super.internal(root);
@@ -4298,6 +4321,22 @@ class _Translations$prayer$importunity$inviteSheet$zh extends Translations$praye
 		zero: '他们之前已被邀请过了。',
 		other: '已发送 ${n} 个邀请',
 	);
+}
+
+// Path: bible.listen.families
+class _Translations$bible$listen$families$zh extends Translations$bible$listen$families$fr {
+	_Translations$bible$listen$families$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get pentateuch => '摩西五经';
+	@override String get historical => '历史书';
+	@override String get poetic => '诗歌智慧书';
+	@override String get prophets => '先知书';
+	@override String get gospels => '福音书';
+	@override String get apostolic => '使徒行传与书信';
+	@override String get revelation => '启示录';
 }
 
 // Path: bible.v2.editor
@@ -6532,7 +6571,26 @@ extension on TranslationsZh {
 			'bible.noCrossReferences' => '此段经文没有串珠。',
 			'bible.crossReferencesSource' => '来源：OpenBible.info（CC-BY）',
 			'bible.readOn' => ({required Object site}) => '在 ${site} 上阅读（受版权保护）',
-			'bible.listen' => '收听本章',
+			'bible.listen.chapter' => '收听本章',
+			'bible.listen.families.pentateuch' => '摩西五经',
+			'bible.listen.families.historical' => '历史书',
+			'bible.listen.families.poetic' => '诗歌智慧书',
+			'bible.listen.families.prophets' => '先知书',
+			'bible.listen.families.gospels' => '福音书',
+			'bible.listen.families.apostolic' => '使徒行传与书信',
+			'bible.listen.families.revelation' => '启示录',
+			'bible.listen.back10' => '后退 10 秒',
+			'bible.listen.forward10' => '前进 10 秒',
+			'bible.listen.previousChapter' => '上一章',
+			'bible.listen.nextChapter' => '下一章',
+			'bible.listen.play' => '收听',
+			'bible.listen.pause' => '暂停',
+			'bible.listen.credit' => ({required Object site}) => '朗读：${site}',
+			'bible.listen.progress' => '本章进度',
+			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position}，共 ${duration}',
+			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} 分 ${s} 秒',
+			'bible.listen.hours' => ({required Object h, required Object m, required Object s}) => '${h} 小时 ${m} 分 ${s} 秒',
+			'bible.listen.cover' => ({required Object book, required Object chapter}) => '${book} ${chapter}',
 			'bible.listeningAt' => ({required Object place, required Object verse}) => '${place} · 第 ${verse} 节',
 			'bible.stopListening' => '停止朗读',
 			'bible.note' => '注释',
@@ -6546,6 +6604,8 @@ extension on TranslationsZh {
 			'bible.v2.unfavorite' => '取消收藏',
 			'bible.v2.memorize' => '背诵',
 			'bible.v2.copy' => '复制',
+			_ => null,
+		} ?? switch (path) {
 			'bible.v2.around' => '经文上下文',
 			'bible.v2.compare' => '比较',
 			'bible.v2.references' => '串珠经文',
@@ -6565,8 +6625,6 @@ extension on TranslationsZh {
 			'bible.v2.editor.delete' => '删除笔记',
 			'bible.v2.editor.deleteTitle' => '删除这条笔记？',
 			'bible.v2.editor.deleteText' => '它将从你的手机中删除。',
-			_ => null,
-		} ?? switch (path) {
 			'bible.v2.editor.draftTitle' => '保留草稿吗？',
 			'bible.v2.editor.saveDraft' => '保存',
 			'bible.v2.editor.discard' => '不保存并离开',
@@ -7060,6 +7118,8 @@ extension on TranslationsZh {
 			'souls.csv.name' => '姓名',
 			'souls.csv.phone' => '电话',
 			'souls.csv.place' => '地点',
+			_ => null,
+		} ?? switch (path) {
 			'souls.csv.metOn' => '认识日期',
 			'souls.csv.stage' => '阶段',
 			'souls.csv.next' => '下次联系',
@@ -7079,8 +7139,6 @@ extension on TranslationsZh {
 			'souls.prayerTitle' => '为一个灵魂代祷',
 			'souls.prayerBody' => '花点时间为今天的这个人祷告。',
 			'souls.prayerChannel' => '为灵魂代祷',
-			_ => null,
-		} ?? switch (path) {
 			'fasts.title' => '我的禁食',
 			'fasts.intro' => '为神分别出来：选择你的禁食和代祷事项。每坚持一天都会计入你的报告。',
 			'fasts.moreSubtitle' => '完全或部分禁食，每天计入',
@@ -7574,6 +7632,8 @@ extension on TranslationsZh {
 			'tour.steps.ministryLives.title' => '我们的创始人和领袖',
 			'tour.steps.ministryLives.text' => '他们的生平、重要日期，以及神借着他们所成就的事。',
 			'tour.steps.ministryMenu.title' => '我们的目标、宣教士和英雄',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.ministryMenu.text' => '事工的三大目标，以及服事它的人的生平。',
 			'tour.steps.eventsNext.title' => '团契活动',
 			'tour.steps.eventsNext.text' => '下一个活动显示在这里：点它查看日程、报名、接收提醒或加入你的日历。',

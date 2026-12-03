@@ -46,6 +46,7 @@ import 'package:cmfi_connect/src/features/bible/application/ambient_music.dart';
 import 'package:cmfi_connect/src/features/bible/domain/ambience.dart';
 import 'package:cmfi_connect/src/features/bible/infrastructure/bible_api.dart';
 import 'package:cmfi_connect/src/features/bible/infrastructure/bible_storage.dart';
+import 'package:cmfi_connect/src/features/bible/presentation/listening/ambient_orb.dart';
 import 'package:cmfi_connect/src/features/disciples/infrastructure/disciples_api.dart';
 import 'package:cmfi_connect/src/features/documents/infrastructure/documents_api.dart';
 import 'package:cmfi_connect/src/features/events/infrastructure/events_api.dart';
@@ -287,6 +288,8 @@ Future<TestApp> pumpApp(
 }) async {
   // Zoé breathes forever: still in the tests, so that they settle
   DoveMascot.lively = false;
+  // the orb of the background music breathes while it plays: still too
+  AmbientOrb.lively = false;
   // the tours of the spaces would cover the screens the tests tap
   SpaceTour.enabled = tours;
   SharedPreferences.setMockInitialValues({

@@ -2,6 +2,7 @@ import 'package:cmfi_connect/catalog/catalog_app.dart';
 import 'package:cmfi_connect/catalog/stories.dart';
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/core/widgets/dove_mascot.dart';
+import 'package:cmfi_connect/src/features/bible/presentation/listening/ambient_orb.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -11,6 +12,7 @@ void main() {
     await initializeDateFormatting();
     // a never-ending animation never settles (as in the app's tests)
     DoveMascot.lively = false;
+    AmbientOrb.lively = false;
   });
 
   // every story opens without an error (an overflow, a missing text…), in

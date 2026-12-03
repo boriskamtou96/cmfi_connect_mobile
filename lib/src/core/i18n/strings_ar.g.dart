@@ -1319,7 +1319,7 @@ class _Translations$bible$ar extends Translations$bible$fr {
 	@override String get noCrossReferences => 'لا توجد شواهد مرتبطة لهذا المقطع.';
 	@override String get crossReferencesSource => 'المصدر: OpenBible.info (CC-BY)';
 	@override String readOn({required Object site}) => 'تُقرأ على ${site} (نص محمي)';
-	@override String get listen => 'استمع إلى هذا الأصحاح';
+	@override late final _Translations$bible$listen$ar listen = _Translations$bible$listen$ar._(_root);
 	@override String listeningAt({required Object place, required Object verse}) => '${place} · الآية ${verse}';
 	@override String get stopListening => 'إيقاف القراءة';
 	@override String get note => 'ملاحظة';
@@ -4094,6 +4094,29 @@ class _Translations$bible$colors$ar extends Translations$bible$colors$fr {
 	@override String get pink => 'الوردي';
 }
 
+// Path: bible.listen
+class _Translations$bible$listen$ar extends Translations$bible$listen$fr {
+	_Translations$bible$listen$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get chapter => 'استمع إلى هذا الأصحاح';
+	@override late final _Translations$bible$listen$families$ar families = _Translations$bible$listen$families$ar._(_root);
+	@override String get back10 => 'الرجوع 10 ثوانٍ';
+	@override String get forward10 => 'التقدّم 10 ثوانٍ';
+	@override String get previousChapter => 'الأصحاح السابق';
+	@override String get nextChapter => 'الأصحاح التالي';
+	@override String get play => 'استمع';
+	@override String get pause => 'إيقاف مؤقت';
+	@override String credit({required Object site}) => 'الصوت: ${site}';
+	@override String get progress => 'التقدّم في الأصحاح';
+	@override String progressValue({required Object position, required Object duration}) => '${position} من ${duration}';
+	@override String minutes({required Object m, required Object s}) => '${m} د ${s} ث';
+	@override String hours({required Object h, required Object m, required Object s}) => '${h} س ${m} د ${s} ث';
+	@override String cover({required Object book, required Object chapter}) => '${book} ${chapter}';
+}
+
 // Path: bible.v2
 class _Translations$bible$v2$ar extends Translations$bible$v2$fr {
 	_Translations$bible$v2$ar._(TranslationsAr root) : this._root = root, super.internal(root);
@@ -4907,6 +4930,22 @@ class _Translations$prayer$importunity$inviteSheet$ar extends Translations$praye
 		many: 'تم إرسال ${n} دعوة',
 		other: 'تم إرسال ${n} دعوة',
 	);
+}
+
+// Path: bible.listen.families
+class _Translations$bible$listen$families$ar extends Translations$bible$listen$families$fr {
+	_Translations$bible$listen$families$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get pentateuch => 'أسفار موسى الخمسة';
+	@override String get historical => 'الأسفار التاريخية';
+	@override String get poetic => 'الأسفار الشعرية';
+	@override String get prophets => 'الأنبياء';
+	@override String get gospels => 'الأناجيل';
+	@override String get apostolic => 'أعمال الرسل والرسائل';
+	@override String get revelation => 'سفر الرؤيا';
 }
 
 // Path: bible.v2.editor
@@ -7142,7 +7181,26 @@ extension on TranslationsAr {
 			'bible.noCrossReferences' => 'لا توجد شواهد مرتبطة لهذا المقطع.',
 			'bible.crossReferencesSource' => 'المصدر: OpenBible.info (CC-BY)',
 			'bible.readOn' => ({required Object site}) => 'تُقرأ على ${site} (نص محمي)',
-			'bible.listen' => 'استمع إلى هذا الأصحاح',
+			'bible.listen.chapter' => 'استمع إلى هذا الأصحاح',
+			'bible.listen.families.pentateuch' => 'أسفار موسى الخمسة',
+			'bible.listen.families.historical' => 'الأسفار التاريخية',
+			'bible.listen.families.poetic' => 'الأسفار الشعرية',
+			'bible.listen.families.prophets' => 'الأنبياء',
+			'bible.listen.families.gospels' => 'الأناجيل',
+			'bible.listen.families.apostolic' => 'أعمال الرسل والرسائل',
+			'bible.listen.families.revelation' => 'سفر الرؤيا',
+			'bible.listen.back10' => 'الرجوع 10 ثوانٍ',
+			'bible.listen.forward10' => 'التقدّم 10 ثوانٍ',
+			'bible.listen.previousChapter' => 'الأصحاح السابق',
+			'bible.listen.nextChapter' => 'الأصحاح التالي',
+			'bible.listen.play' => 'استمع',
+			'bible.listen.pause' => 'إيقاف مؤقت',
+			'bible.listen.credit' => ({required Object site}) => 'الصوت: ${site}',
+			'bible.listen.progress' => 'التقدّم في الأصحاح',
+			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} من ${duration}',
+			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} د ${s} ث',
+			'bible.listen.hours' => ({required Object h, required Object m, required Object s}) => '${h} س ${m} د ${s} ث',
+			'bible.listen.cover' => ({required Object book, required Object chapter}) => '${book} ${chapter}',
 			'bible.listeningAt' => ({required Object place, required Object verse}) => '${place} · الآية ${verse}',
 			'bible.stopListening' => 'إيقاف القراءة',
 			'bible.note' => 'ملاحظة',
@@ -7156,6 +7214,8 @@ extension on TranslationsAr {
 			'bible.v2.unfavorite' => 'أزل من المفضلة',
 			'bible.v2.memorize' => 'احفظ',
 			'bible.v2.copy' => 'انسخ',
+			_ => null,
+		} ?? switch (path) {
 			'bible.v2.around' => 'حول الآية',
 			'bible.v2.compare' => 'قارن',
 			'bible.v2.references' => 'الشواهد',
@@ -7175,8 +7235,6 @@ extension on TranslationsAr {
 			'bible.v2.editor.delete' => 'حذف الملاحظة',
 			'bible.v2.editor.deleteTitle' => 'حذف هذه الملاحظة؟',
 			'bible.v2.editor.deleteText' => 'ستُمحى من هاتفك.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.v2.editor.draftTitle' => 'هل تحتفظ بالمسوّدة؟',
 			'bible.v2.editor.saveDraft' => 'حفظ',
 			'bible.v2.editor.discard' => 'الخروج دون حفظ',
@@ -7670,6 +7728,8 @@ extension on TranslationsAr {
 			'souls.csv.name' => 'الاسم',
 			'souls.csv.phone' => 'الهاتف',
 			'souls.csv.place' => 'المكان',
+			_ => null,
+		} ?? switch (path) {
 			'souls.csv.metOn' => 'تاريخ اللقاء',
 			'souls.csv.stage' => 'المرحلة',
 			'souls.csv.next' => 'التواصل القادم',
@@ -7689,8 +7749,6 @@ extension on TranslationsAr {
 			'souls.prayerTitle' => 'صلِّ لأجل نفس',
 			'souls.prayerBody' => 'خذ لحظة لتصلي لأجل شخص اليوم.',
 			'souls.prayerChannel' => 'الصلاة لأجل النفوس',
-			_ => null,
-		} ?? switch (path) {
 			'fasts.title' => 'أصوامي',
 			'fasts.intro' => 'تفرّغ لله: اختر صومك ولأجل ماذا تصوم. كل يوم تتمّه يُحتسب في تقريرك.',
 			'fasts.moreSubtitle' => 'صوم كامل أو جزئي، يُحتسب كل يوم',
@@ -8184,6 +8242,8 @@ extension on TranslationsAr {
 			'tour.steps.ministryLives.title' => 'مؤسسنا وقائدنا',
 			'tour.steps.ministryLives.text' => 'حياتهما وأهم تواريخهما وما صنعه الله من خلالهما.',
 			'tour.steps.ministryMenu.title' => 'هدفنا ومرسلونا وأبطالنا',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.ministryMenu.text' => 'أهداف الخدمة الثلاثة، وحياة الذين خدموها.',
 			'tour.steps.eventsNext.title' => 'فعاليات الجماعة',
 			'tour.steps.eventsNext.text' => 'تظهر الفعالية القادمة هنا: المسها لترى برنامجها وتسجّل وتتلقى تذكيرًا أو تضيفها إلى تقويمك.',

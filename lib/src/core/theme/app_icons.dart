@@ -274,6 +274,17 @@ abstract final class AppIcons {
   static const sleepTimer = PhosphorIconsRegular.moon;
   static const sleepTimerOn = PhosphorIconsFill.moon;
 
+  // Bible audio (Trésorsonore): the listening screen and its controls.
+  // ±10 s carry a « 10 » drawn over them (TransportControls).
+  static const rewind10 = PhosphorIconsRegular.arrowCounterClockwise;
+  static const forward10 = PhosphorIconsRegular.arrowClockwise;
+  static const previousChapter = PhosphorIconsFill.skipBack;
+  static const nextChapter = PhosphorIconsFill.skipForward;
+  static const ambience = PhosphorIconsRegular.musicNotesSimple;
+  static const repeat = PhosphorIconsRegular.repeat;
+  static const readChapter = PhosphorIconsRegular.bookOpen;
+  static const collapse = PhosphorIconsRegular.caretDown;
+
   // Mémorisation des versets
   static const memorize = PhosphorIconsRegular.brain;
   static const memorizeTile = PhosphorIconsDuotone.brain;

@@ -1236,7 +1236,38 @@
     "devCancel": "Cancel the subscription (dev)",
     "devCancelTitle": "Cancel the subscription",
     "devCancelText": "Premium bought in the store (Test Store) is forgotten on this phone, to test a new purchase. Premium from the website or offered to the team does not change.",
-    "devCancelDone": "Subscription cancelled (dev)"
+    "devCancelDone": "Subscription cancelled (dev)",
+    "exportTitle": "Export and import your report",
+    "exportText": "By week or by month, as PDF or Excel.",
+    "welcome": {
+      "titleBefore": "Go further in your ",
+      "titleMarked": "walk",
+      "titleAfter": " with God",
+      "freeMonths(plural, param=n)": {
+        "one": "Your first month is free",
+        "other": "Your first {n} months are free"
+      },
+      "freeDays(plural, param=n)": {
+        "one": "Your first day is free",
+        "other": "Your first {n} days are free"
+      },
+      "monthsTag(plural, param=n)": {
+        "one": "{n} month free",
+        "other": "{n} months free"
+      },
+      "daysTag(plural, param=n)": {
+        "one": "{n} day free",
+        "other": "{n} days free"
+      },
+      "monthlyLine": "{price} a month, no commitment",
+      "annualLine": "{price} a year, just {perMonth} a month",
+      "subscribeAt": "Subscribe · {price}",
+      "later": "Maybe later",
+      "yearText": "Your faithfulness and highlights, to keep.",
+      "statsText": "How they grow, week after week.",
+      "offlineText": "Listen to the messages anywhere.",
+      "supportText": "The app lives and grows for the whole fellowship."
+    }
   },
   "homeWidget": {
     "title": "Today",

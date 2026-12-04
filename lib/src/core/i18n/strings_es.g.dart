@@ -841,6 +841,9 @@ class _Translations$premium$es extends Translations$premium$fr {
 	@override String get devCancelTitle => 'Cancelar la suscripción';
 	@override String get devCancelText => 'El Premium comprado en la tienda (Test Store) se olvida en este teléfono, para probar una nueva compra. El Premium del sitio o regalado al equipo no cambia.';
 	@override String get devCancelDone => 'Suscripción cancelada (dev)';
+	@override String get exportTitle => 'Exportar e importar tu informe';
+	@override String get exportText => 'Por semana o por mes, en PDF o Excel.';
+	@override late final _Translations$premium$welcome$es welcome = _Translations$premium$welcome$es._(_root);
 }
 
 // Path: homeWidget
@@ -3339,6 +3342,42 @@ class _Translations$premium$renewal$es extends Translations$premium$renewal$fr {
 	@override String get stopText => 'Ya no se enviará ninguna solicitud de pago. Premium sigue hasta el final del periodo.';
 	@override String get stopConfirm => 'Detener';
 	@override String get stopped => 'Renovación automática detenida.';
+}
+
+// Path: premium.welcome
+class _Translations$premium$welcome$es extends Translations$premium$welcome$fr {
+	_Translations$premium$welcome$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get titleBefore => 'Avanza más en tu ';
+	@override String get titleMarked => 'camino';
+	@override String get titleAfter => ' con Dios';
+	@override String freeMonths({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: 'Tu primer mes es gratis',
+		other: 'Tus primeros ${n} meses son gratis',
+	);
+	@override String freeDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: 'Tu primer día es gratis',
+		other: 'Tus primeros ${n} días son gratis',
+	);
+	@override String monthsTag({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: '${n} mes gratis',
+		other: '${n} meses gratis',
+	);
+	@override String daysTag({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: '${n} día gratis',
+		other: '${n} días gratis',
+	);
+	@override String monthlyLine({required Object price}) => '${price} al mes, sin compromiso';
+	@override String annualLine({required Object price, required Object perMonth}) => '${price} al año, solo ${perMonth} al mes';
+	@override String subscribeAt({required Object price}) => 'Suscribirme · ${price}';
+	@override String get later => 'Más tarde';
+	@override String get yearText => 'Tu fidelidad y tus momentos fuertes, para guardar.';
+	@override String get statsText => 'Su evolución, semana tras semana.';
+	@override String get offlineText => 'Escucha los mensajes en cualquier lugar.';
+	@override String get supportText => 'La app vive y crece para toda la comunidad.';
 }
 
 // Path: ministry.goals
@@ -6366,6 +6405,25 @@ extension on TranslationsEs {
 			'premium.devCancelTitle' => 'Cancelar la suscripción',
 			'premium.devCancelText' => 'El Premium comprado en la tienda (Test Store) se olvida en este teléfono, para probar una nueva compra. El Premium del sitio o regalado al equipo no cambia.',
 			'premium.devCancelDone' => 'Suscripción cancelada (dev)',
+			'premium.exportTitle' => 'Exportar e importar tu informe',
+			'premium.exportText' => 'Por semana o por mes, en PDF o Excel.',
+			'premium.welcome.titleBefore' => 'Avanza más en tu ',
+			'premium.welcome.titleMarked' => 'camino',
+			'premium.welcome.titleAfter' => ' con Dios',
+			'premium.welcome.freeMonths' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'Tu primer mes es gratis', other: 'Tus primeros ${n} meses son gratis', ), 
+			'premium.welcome.freeDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'Tu primer día es gratis', other: 'Tus primeros ${n} días son gratis', ), 
+			'premium.welcome.monthsTag' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} mes gratis', other: '${n} meses gratis', ), 
+			'premium.welcome.daysTag' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} día gratis', other: '${n} días gratis', ), 
+			'premium.welcome.monthlyLine' => ({required Object price}) => '${price} al mes, sin compromiso',
+			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '${price} al año, solo ${perMonth} al mes',
+			'premium.welcome.subscribeAt' => ({required Object price}) => 'Suscribirme · ${price}',
+			'premium.welcome.later' => 'Más tarde',
+			'premium.welcome.yearText' => 'Tu fidelidad y tus momentos fuertes, para guardar.',
+			'premium.welcome.statsText' => 'Su evolución, semana tras semana.',
+			'premium.welcome.offlineText' => 'Escucha los mensajes en cualquier lugar.',
+			'premium.welcome.supportText' => 'La app vive y crece para toda la comunidad.',
+			_ => null,
+		} ?? switch (path) {
 			'homeWidget.title' => 'Hoy',
 			'homeWidget.done' => 'Hecho',
 			'homeWidget.todo' => 'Por rellenar',
@@ -6383,8 +6441,6 @@ extension on TranslationsEs {
 			'ministry.previous' => 'Nación anterior',
 			'ministry.next' => 'Nación siguiente',
 			'ministry.number' => ({required Object n}) => 'Nación n.º ${n}',
-			_ => null,
-		} ?? switch (path) {
 			'ministry.since' => ({required Object year}) => 'Desde ${year}',
 			'ministry.pray' => 'Orar',
 			'ministry.prayTitle' => ({required Object country}) => 'Orar por ${country}',
@@ -6880,6 +6936,8 @@ extension on TranslationsEs {
 			'bible.listen.previousChapter' => 'Capítulo anterior',
 			'bible.listen.nextChapter' => 'Capítulo siguiente',
 			'bible.listen.play' => 'Escuchar',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.pause' => 'Pausa',
 			'bible.listen.creditHint' => 'Abrir el sitio de Trésorsonore',
 			'bible.listen.progress' => 'Progreso del capítulo',
@@ -6897,8 +6955,6 @@ extension on TranslationsEs {
 			'bible.listen.variants' => 'Grabación',
 			'bible.listen.variantMain' => 'Versión principal',
 			'bible.listen.variantVoice' => 'Solo voz',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.read' => 'Leer',
 			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'La voz de Trésorsonore lee la Louis Segond 1910.',
@@ -7394,6 +7450,8 @@ extension on TranslationsEs {
 			'teachings.sizeMb' => ({required Object n}) => '${n} MB',
 			'teachings.sizeGb' => ({required Object n}) => '${n} GB',
 			'teachings.daysCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} día', other: '${n} días', ), 
+			_ => null,
+		} ?? switch (path) {
 			'teachings.andOthers' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${name} y 1 más', other: '${name} y ${n} más', ), 
 			'teachings.showCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'Mostrar ${n} mensaje', other: 'Mostrar ${n} mensajes', ), 
 			'teachings.searchOpen' => 'Buscar',
@@ -7411,8 +7469,6 @@ extension on TranslationsEs {
 			'teachings.sleepUntil' => ({required Object time}) => 'Se detiene a las ${time}',
 			'teachings.sleepAfterThis' => 'Se detiene al final del mensaje',
 			'teachings.nextUnavailable' => 'Sin red, lo que sigue no está disponible.',
-			_ => null,
-		} ?? switch (path) {
 			'meditation.title' => 'Meditación del día',
 			'meditation.history' => 'Mis meditaciones',
 			'meditation.questions.0' => '¿Qué me dice este texto sobre Dios?',
@@ -7908,6 +7964,8 @@ extension on TranslationsEs {
 			'games.journey.stories.8' => 'Antes de entrar, Moisés recuerda a Israel que ame a Dios.',
 			'games.journey.stories.9' => 'El río se detiene ante el arca del pacto.',
 			'games.journey.stories.10' => 'Siete días de marcha, y los muros caen.',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.stories.11' => 'La tierra prometida: Dios cumplió todas sus palabras.',
 			'games.journey.won' => '¡Etapa superada!',
 			'games.journey.finished' => '¡Has entrado en Canaán!',
@@ -7925,8 +7983,6 @@ extension on TranslationsEs {
 			'sheetImport.title' => 'Importar desde Excel',
 			'sheetImport.intro' => 'Rellena de una vez tus días pasados: un archivo Excel, una fila por día. Un día que ya tiene informe nunca se reemplaza.',
 			'sheetImport.dateColumn' => 'Fecha',
-			_ => null,
-		} ?? switch (path) {
 			'sheetImport.modelName' => 'plantilla_informe',
 			'sheetImport.modelTitle' => 'Consigue la plantilla',
 			'sheetImport.modelText' => 'Un archivo Excel con tus elementos en columnas. Escribe una fila por día: la fecha (2026-11-03 o 03/11/2026) y luego tus cifras. Las duraciones van en minutos.',

@@ -235,6 +235,11 @@ void main() {
       await tester.enterText(find.byType(TextField).at(2), 'Biyem-Assi');
       await tester.tap(find.widgetWithText(FilledButton, 'Terminer'));
       await tester.pumpAndSettle();
+      // Premium is offered once, then the app
+      await tester.ensureVisible(find.text('Plus tard'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Plus tard'));
+      await tester.pumpAndSettle();
 
       expect(find.text('Bonjour Boris'), findsOneWidget);
       final saved = app.profileApi.updates.single;

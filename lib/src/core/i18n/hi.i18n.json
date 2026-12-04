@@ -1235,7 +1235,38 @@
     "devCancel": "सदस्यता रद्द करें (dev)",
     "devCancelTitle": "सदस्यता रद्द करें",
     "devCancelText": "स्टोर (Test Store) से खरीदा गया Premium इस फ़ोन पर भुला दिया जाता है, ताकि नई खरीद आज़माई जा सके। साइट का या टीम को दिया गया Premium नहीं बदलता।",
-    "devCancelDone": "सदस्यता रद्द हुई (dev)"
+    "devCancelDone": "सदस्यता रद्द हुई (dev)",
+    "exportTitle": "अपनी रिपोर्ट निर्यात और आयात करो",
+    "exportText": "हफ़्ते या महीने की, PDF या Excel में।",
+    "welcome": {
+      "titleBefore": "परमेश्वर के साथ अपनी ",
+      "titleMarked": "चाल",
+      "titleAfter": " में आगे बढ़ो",
+      "freeMonths(plural, param=n)": {
+        "one": "तुम्हारा पहला महीना मुफ़्त है",
+        "other": "तुम्हारे पहले {n} महीने मुफ़्त हैं"
+      },
+      "freeDays(plural, param=n)": {
+        "one": "तुम्हारा पहला दिन मुफ़्त है",
+        "other": "तुम्हारे पहले {n} दिन मुफ़्त हैं"
+      },
+      "monthsTag(plural, param=n)": {
+        "one": "{n} महीना मुफ़्त",
+        "other": "{n} महीने मुफ़्त"
+      },
+      "daysTag(plural, param=n)": {
+        "one": "{n} दिन मुफ़्त",
+        "other": "{n} दिन मुफ़्त"
+      },
+      "monthlyLine": "{price} प्रति माह, कोई बंधन नहीं",
+      "annualLine": "{price} प्रति वर्ष, यानी {perMonth} प्रति माह",
+      "subscribeAt": "सदस्यता लो · {price}",
+      "later": "बाद में",
+      "yearText": "तुम्हारी वफ़ादारी और ख़ास पल, सँजोने के लिए।",
+      "statsText": "हफ़्ते दर हफ़्ते उनकी प्रगति।",
+      "offlineText": "संदेश कहीं भी सुनो।",
+      "supportText": "ऐप पूरी संगति के लिए चलता और बढ़ता है।"
+    }
   },
   "homeWidget": {
     "title": "आज",

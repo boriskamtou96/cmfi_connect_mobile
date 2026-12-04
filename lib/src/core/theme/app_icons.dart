@@ -74,6 +74,8 @@ abstract final class AppIcons {
   static const progressTile = PhosphorIconsDuotone.chartLineUp;
   static const supportTile = PhosphorIconsDuotone.heart;
   static const offlineTile = PhosphorIconsDuotone.cloudArrowDown;
+  // the report exported and imported (Premium, the page after the sign-up)
+  static const reportFilesTile = PhosphorIconsDuotone.fileArrowDown;
   static const authoritiesTile = PhosphorIconsDuotone.usersThree;
   static const disciplesTile = PhosphorIconsDuotone.plant;
   static const journeyTile = PhosphorIconsDuotone.footprints;

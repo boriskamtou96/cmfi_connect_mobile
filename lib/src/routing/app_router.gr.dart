@@ -2087,6 +2087,22 @@ class PremiumRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [PremiumWelcomeScreen]
+class PremiumWelcomeRoute extends PageRouteInfo<void> {
+  const PremiumWelcomeRoute({List<PageRouteInfo>? children})
+    : super(PremiumWelcomeRoute.name, initialChildren: children);
+
+  static const String name = 'PremiumWelcomeRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const PremiumWelcomeScreen();
+    },
+  );
+}
+
+/// generated route for
 /// [ProfileScreen]
 class ProfileRoute extends PageRouteInfo<void> {
   const ProfileRoute({List<PageRouteInfo>? children})

@@ -71,6 +71,7 @@ import '../features/prayer/presentation/prayer_topics_screen.dart';
 import '../features/prayer/presentation/retreat_screen.dart';
 import '../features/prayer/presentation/retreat_session_screen.dart';
 import '../features/premium/presentation/premium_screen.dart';
+import '../features/premium/presentation/premium_welcome_screen.dart';
 import '../features/profile/presentation/church_form_screen.dart';
 import '../features/profile/presentation/photo_crop_screen.dart';
 import '../features/profile/presentation/profile_screen.dart';
@@ -432,6 +433,14 @@ class AppRouter extends RootStackRouter {
       path: '/premium',
       page: PremiumRoute.page,
       guards: [authGuard, premiumPageGuard],
+    ),
+    // Premium right after the sign-up, before the tabs (04/12/2026); never
+    // while Premium is free for everyone
+    CustomRoute(
+      path: '/premium/welcome',
+      page: PremiumWelcomeRoute.page,
+      guards: [authGuard, premiumPageGuard],
+      customRouteBuilder: FadeThroughRoute.builder,
     ),
     AutoRoute(path: '/ministry', page: MinistryRoute.page, guards: [authGuard]),
     AutoRoute(

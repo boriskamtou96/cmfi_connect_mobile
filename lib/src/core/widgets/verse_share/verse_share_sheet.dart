@@ -474,9 +474,8 @@ class _OwnPhotoChoice extends StatelessWidget {
 /// « Citation » (04/12/2026, from a quote card the member liked): the words
 /// alone, large, white and centred in Lora between quotation marks, on the
 /// photo blurred soft under a light veil (or the two colors), the reference
-/// in Lora italic under them and the Bible it comes from, very small.
-/// Nothing else on it: the link of the app goes with the image, as its
-/// caption.
+/// in Lora italic under them, then the app (its mark and its name, small;
+/// not the Bible). The link of the app goes with the image, as its caption.
 class _QuoteImage extends StatelessWidget {
   const _QuoteImage({required this.share, required this.background});
 
@@ -589,17 +588,38 @@ class _QuoteImage extends StatelessWidget {
                     shadows: photo == null ? null : glow,
                   ),
                 ),
-                const SizedBox(height: 3),
-                // the Bible it comes from, whole (some licences ask for it)
-                Text(
-                  share.source,
-                  maxLines: 2,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 8.5,
-                    color: Colors.white.withValues(alpha: 0.75),
-                    shadows: photo == null ? null : glow,
+                const SizedBox(height: 12),
+                // the app, never the Bible it comes from (04/12/2026), except
+                // a licence that asks to be named (the Hindi IRV, CC BY-SA)
+                if (share.source.contains('CC BY')) ...[
+                  Text(
+                    share.source,
+                    maxLines: 2,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 8,
+                      color: Colors.white.withValues(alpha: 0.7),
+                      shadows: photo == null ? null : glow,
+                    ),
                   ),
+                  const SizedBox(height: 6),
+                ],
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const CmfiLogo.onDark(size: 16),
+                    const SizedBox(width: 6),
+                    Text(
+                      context.t.app.name,
+                      style: TextStyle(
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 0.2,
+                        color: Colors.white.withValues(alpha: 0.9),
+                        shadows: photo == null ? null : glow,
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),

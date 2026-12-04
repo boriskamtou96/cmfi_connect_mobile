@@ -68,8 +68,8 @@ void main() {
 
     await tester.tap(find.byTooltip('Partager le verset'));
     await tester.pumpAndSettle();
-    // « Citation » by default: the verse alone between quotation marks,
-    // its reference, nothing else
+    // « Citation » by default: the verse between quotation marks, its
+    // reference and the app; not the Bible it comes from
     final quote = '«\u00a0${today['text']}\u00a0»';
     expect(
       app.container.read(verseShareStyleChoiceProvider),
@@ -78,7 +78,9 @@ void main() {
     expect(find.text(quote), findsOneWidget);
     expect(find.text(today['ref'] as String), findsNWidgets(2));
     expect(find.text('VERSET DU JOUR'), findsNothing);
-    expect(find.text('CMFI Connect'), findsNothing);
+    expect(find.text('CMFI Connect'), findsOneWidget);
+    // the Bible stays on the card of the home, not on the image
+    expect(find.text('Louis Segond 1910'), findsOneWidget);
 
     // « Carte »: its name, the verse, where it comes from, the app; kept
     // for the next time

@@ -5,15 +5,19 @@ import '../../../../core/theme/app_spacing.dart';
 
 /// A pill that opens a choice: « 🎙 Trésorsonore ▾ », « ♫ Piano doux ▾ ».
 /// The pill itself is 40 dp tall inside a 48 dp target; it follows the
-/// reading direction. A long [label] is cut with « … ».
+/// reading direction. A long [label] is cut with « … ». [compact]: a pill of
+/// 30 dp with smaller words (the listening screen), still a 48 dp target.
 class SourceChip extends StatelessWidget {
   const SourceChip({
     required this.icon,
     required this.label,
     required this.onTap,
     this.color,
+    this.compact = false,
     super.key,
   });
+
+  final bool compact;
 
   final IconData icon;
   final String label;
@@ -47,33 +51,41 @@ class SourceChip extends StatelessWidget {
               child: InkWell(
                 onTap: onTap,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: 40),
+                  constraints: BoxConstraints(minHeight: compact ? 30 : 40),
                   child: Padding(
-                    padding: const EdgeInsetsDirectional.fromSTEB(
-                      AppSpacing.md,
-                      AppSpacing.xs,
+                    padding: EdgeInsetsDirectional.fromSTEB(
+                      compact ? AppSpacing.sm + 2 : AppSpacing.md,
+                      compact ? 2 : AppSpacing.xs,
                       AppSpacing.sm,
-                      AppSpacing.xs,
+                      compact ? 2 : AppSpacing.xs,
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(icon, size: 18, color: color),
-                        const SizedBox(width: AppSpacing.sm),
+                        Icon(icon, size: compact ? 14 : 18, color: color),
+                        SizedBox(
+                          width: compact ? AppSpacing.xs + 2 : AppSpacing.sm,
+                        ),
                         Flexible(
                           child: Text(
                             label,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: Theme.of(
-                              context,
-                            ).textTheme.labelLarge?.copyWith(color: color),
+                            style:
+                                (compact
+                                        ? Theme.of(
+                                            context,
+                                          ).textTheme.labelMedium
+                                        : Theme.of(
+                                            context,
+                                          ).textTheme.labelLarge)
+                                    ?.copyWith(color: color),
                           ),
                         ),
                         const SizedBox(width: AppSpacing.xs),
                         Icon(
                           AppIcons.chevronDown,
-                          size: 14,
+                          size: compact ? 12 : 14,
                           color: color.withValues(alpha: 0.7),
                         ),
                       ],

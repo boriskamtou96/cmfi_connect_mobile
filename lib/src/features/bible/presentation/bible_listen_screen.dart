@@ -17,6 +17,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/date_format.dart';
 import '../../../core/widgets/adaptive_menus.dart';
 import '../../../core/widgets/animated_progress_bar.dart';
@@ -152,9 +153,12 @@ class BibleListenScreen extends HookConsumerWidget {
     void cancelDownload() =>
         ref.read(bibleAudioDownloadsProvider.notifier).cancel(chapter.book);
     final size = MediaQuery.sizeOf(context);
+    // the height left by the notch and the home bar: the screen fits
+    // without scrolling on an iPhone (04/12/2026)
+    final padding = MediaQuery.paddingOf(context);
     final cover = math.min(
       math.min(size.width - 2 * AppSpacing.xl, 300.0),
-      math.max(160.0, size.height - 560),
+      math.max(160.0, size.height - padding.vertical - 500),
     );
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -247,7 +251,7 @@ class BibleListenScreen extends HookConsumerWidget {
                           size: cover,
                         ),
                       ),
-                      const SizedBox(height: AppSpacing.xl),
+                      const SizedBox(height: AppSpacing.md),
                       _Title(
                         title: title,
                         audio: audio,
@@ -274,7 +278,7 @@ class BibleListenScreen extends HookConsumerWidget {
                                 onCancel: cancelDownload,
                               ),
                       ),
-                      const SizedBox(height: AppSpacing.lg),
+                      const SizedBox(height: AppSpacing.sm),
                       if (audio.offline)
                         _Offline(
                           onPhoneVoice: () async {
@@ -317,7 +321,7 @@ class BibleListenScreen extends HookConsumerWidget {
                         _Controls(audio: audio, snapshot: snapshot),
                       const SizedBox(height: AppSpacing.sm),
                       const CreditBadge(color: Colors.white),
-                      const SizedBox(height: AppSpacing.lg),
+                      const SizedBox(height: AppSpacing.sm),
                     ],
                   ),
                 ),
@@ -524,15 +528,23 @@ class _Title extends ConsumerWidget {
           ),
         ),
         const SizedBox(width: AppSpacing.md),
+        // small, but answers on 48 dp
         OutlinedButton.icon(
           onPressed: onRead,
           style: OutlinedButton.styleFrom(
             foregroundColor: Colors.white,
             side: BorderSide(color: Colors.white.withValues(alpha: 0.3)),
             backgroundColor: Colors.white.withValues(alpha: 0.08),
-            minimumSize: const Size(48, 48),
+            minimumSize: const Size(0, 34),
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+            tapTargetSize: MaterialTapTargetSize.padded,
+            visualDensity: VisualDensity.compact,
+            textStyle: text.labelMedium?.copyWith(
+              fontFamily: AppTheme.fontFamily,
+              fontWeight: FontWeight.w700,
+            ),
           ),
-          icon: const Icon(AppIcons.readChapter, size: 18),
+          icon: const Icon(AppIcons.readChapter, size: 15),
           label: Text(t.read),
         ),
       ],
@@ -590,6 +602,7 @@ class _Controls extends ConsumerWidget {
           spacing: AppSpacing.sm,
           children: [
             SourceChip(
+              compact: true,
               icon: AppIcons.narrator,
               label: t.voiceChip,
               color: white,
@@ -598,6 +611,7 @@ class _Controls extends ConsumerWidget {
             ),
             if (ambiences.isNotEmpty)
               SourceChip(
+                compact: true,
                 icon: AppIcons.ambience,
                 label: ambient?.ambience.nameIn(language) ?? t.noMusic,
                 color: white,
@@ -605,7 +619,7 @@ class _Controls extends ConsumerWidget {
               ),
           ],
         ),
-        const SizedBox(height: AppSpacing.md),
+        const SizedBox(height: AppSpacing.xs),
         TransportControls(
           playing: snapshot.playing,
           loading: snapshot.loading && !snapshot.playing,
@@ -616,7 +630,7 @@ class _Controls extends ConsumerWidget {
           onNext: notifier.nextChapter,
           color: white,
         ),
-        const SizedBox(height: AppSpacing.md),
+        const SizedBox(height: AppSpacing.xs),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [

@@ -14,6 +14,7 @@ import '../infrastructure/bible_audio_files.dart';
 import 'bible_audio_downloads.dart';
 import 'bible_library.dart';
 import 'bible_listening.dart';
+import 'bible_reading.dart';
 import 'bible_settings.dart';
 import 'reader_v2.dart';
 import 'tresorsonore.dart';
@@ -181,6 +182,18 @@ class BibleAudio extends _$BibleAudio {
       return;
     }
     if (now.completed && !(before?.completed ?? false) && !_moving) {
+      // heard to its end: a chapter read in today's report, with its time
+      final payload = now.item?.payload;
+      if (payload is ChapterAudio) {
+        unawaited(
+          _counted(payload, now.duration ?? payload.duration).catchError((
+            Object error,
+            StackTrace stack,
+          ) {
+            AppLog.error(error, stack, reason: 'bible audio: chapter heard');
+          }),
+        );
+      }
       unawaited(
         _ended().catchError((Object error, StackTrace stack) {
           AppLog.error(error, stack, reason: 'bible audio: next chapter');
@@ -188,6 +201,10 @@ class BibleAudio extends _$BibleAudio {
       );
     }
   }
+
+  Future<void> _counted(ChapterAudio heard, Duration? duration) => ref
+      .read(bibleReadingProvider.notifier)
+      .markHeard(BibleRef(heard.book, heard.chapter), duration);
 
   void _end() {
     _sleep?.cancel();

@@ -1,0 +1,144 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
+import { DURATION, HEIGHT, WIDTH, scenes } from '../timeline.js';
+import { readBrand } from '../scripts/brand.mjs';
+
+const film = join(dirname(fileURLToPath(import.meta.url)), '..');
+const read = (path) => readFileSync(join(film, path), 'utf8');
+
+/** Les attributs d'une balise ouvrante, en objet. */
+function attrs(tag) {
+  const out = {};
+  for (const m of tag.matchAll(/([\w-]+)(?:="([^"]*)")?/g)) out[m[1]] = m[2] ?? '';
+  return out;
+}
+
+/** Les balises ouvrantes de `html` qui portent `attribute`. */
+function tagsWith(html, attribute) {
+  return [...html.matchAll(/<[a-z][^>]*>/gis)].map((m) => m[0]).filter((t) => t.includes(`${attribute}=`));
+}
+
+/** Le texte d'un élément (balises retirées, blancs resserrés). */
+function text(html) {
+  return html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+}
+
+const index = read('index.html');
+const hosts = tagsWith(index, 'data-composition-src').map(attrs);
+
+test('index.html : la racine dure le film, au format de timeline.js', () => {
+  const root = attrs(tagsWith(index, 'data-composition-id').find((t) => t.includes('id="root"')));
+  assert.equal(root['data-composition-id'], 'main');
+  assert.equal(Number(root['data-duration']), DURATION);
+  assert.equal(Number(root['data-width']), WIDTH);
+  assert.equal(Number(root['data-height']), HEIGHT);
+});
+
+test('index.html : chaque scène montée est à sa place de timeline.js', () => {
+  assert.ok(hosts.some((h) => h.id === 'opening'), "l'ouverture est montée");
+  const ids = new Set();
+  for (const host of hosts) {
+    const scene = scenes.find((s) => s.id === host.id);
+    assert.ok(scene, `scène inconnue de timeline.js : ${host.id}`);
+    assert.ok(!ids.has(host.id), `scène montée deux fois : ${host.id}`);
+    ids.add(host.id);
+    assert.equal(host['data-composition-id'], scene.id, `${scene.id} : data-composition-id`);
+    assert.equal(host['data-composition-src'], `compositions/${scene.id}.html`, `${scene.id} : data-composition-src`);
+    assert.equal(Number(host['data-start']), scene.start, `${scene.id} : data-start`);
+    assert.equal(Number(host['data-duration']), scene.end - scene.start, `${scene.id} : data-duration`);
+    assert.equal(Number(host['data-width']), WIDTH, `${scene.id} : data-width`);
+    assert.equal(Number(host['data-height']), HEIGHT, `${scene.id} : data-height`);
+  }
+});
+
+for (const host of hosts) {
+  test(`compositions/${host.id}.html : même id, titre de timeline.js`, () => {
+    const scene = scenes.find((s) => s.id === host.id);
+    const path = `compositions/${scene.id}.html`;
+    assert.ok(existsSync(join(film, path)), `${path} manque`);
+    const html = read(path);
+    const root = attrs(tagsWith(html, 'data-composition-id')[0]);
+    assert.equal(root.id, 'root');
+    assert.equal(root['data-composition-id'], scene.id);
+    assert.match(html, new RegExp(`window\\.__timelines\\["${scene.id}"\\]\\s*=\\s*tl`));
+    assert.match(html, new RegExp(`Film\\.scene\\("${scene.id}"`));
+
+    const card = html.match(new RegExp(`<div class="title-card" id="${scene.id}-title">([\\s\\S]*?)</div>`));
+    assert.ok(card, `carte de titre #${scene.id}-title`);
+    const title = card[1].match(/<h1 class="title-text">([\s\S]*?)<\/h1>/);
+    assert.equal(title && text(title[1]), scene.title);
+    const sub = card[1].match(/<p class="title-sub">([\s\S]*?)<\/p>/);
+    assert.equal(sub ? text(sub[1]) : undefined, scene.subtitle);
+  });
+}
+
+test('assets/brand.js est à jour avec zoe.svg et mark.svg (npm run brand)', () => {
+  assert.equal(read('assets/brand.js'), readBrand());
+});
+
+test('zoe.svg : un calque par partie animée, l’aile tourne à l’épaule', () => {
+  const svg = read('assets/zoe.svg');
+  for (const id of ['zoe-body', 'zoe-wing', 'zoe-eye', 'zoe-cheek', 'zoe-beak']) {
+    assert.match(svg, new RegExp(`<g id="${id}"`), id);
+  }
+  assert.match(svg, /<g id="zoe-wing" data-origin="38 56">/);
+});
+
+test('mark.svg : l’anneau en trait de longueur 1 et la croix d’or', () => {
+  const svg = read('assets/mark.svg');
+  const ring = attrs(svg.match(/<path id="mark-ring"[^>]*>/)[0]);
+  assert.equal(ring.pathLength, '1');
+  assert.equal(ring.fill, 'none');
+  assert.equal(ring['stroke-linecap'], 'round');
+  assert.equal(ring['stroke-width'], '8.2');
+  assert.match(svg, /<g id="mark-cross"/);
+});
+
+test('les couleurs sont celles de la palette (et leurs transparences)', () => {
+  const palette = new Set(['061f40', '0a5ea8', 'e2a93b', 'f6d27a', 'fff4e0']);
+  const rgb = new Set(['6,31,64', '10,94,168', '226,169,59', '246,210,122', '255,244,224']);
+  const files = ['assets/zoe.svg', 'assets/mark.svg', 'assets/film.css', 'index.html',
+    ...readdirSync(join(film, 'compositions')).map((f) => `compositions/${f}`)];
+  for (const file of files) {
+    const src = read(file);
+    for (const [, hex] of src.matchAll(/#([0-9a-f]{6})\b/gi)) {
+      assert.ok(palette.has(hex.toLowerCase()), `${file} : #${hex} hors palette`);
+    }
+    for (const [, r, g, b] of src.matchAll(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/gi)) {
+      assert.ok(rgb.has(`${r},${g},${b}`), `${file} : rgb(${r}, ${g}, ${b}) hors palette`);
+    }
+  }
+});
+
+test('Film.at ramène une zone de regions.json à la largeur de l’écran affiché', () => {
+  const window = { FilmRegions: { report: { goalRing: [64.5, 1290, 129, 258] } } };
+  vm.runInNewContext(read('assets/film.js'), { window });
+  const s = window.Film.scene('report', { fromTo() {} });
+  const box = s.at('report', 'goalRing'); // sans téléphone : 600 px de large
+  const k = 600 / 1290;
+  assert.deepEqual(
+    [box.left, box.top, box.width, box.height, box.cx, box.cy].map((v) => +v.toFixed(6)),
+    [64.5 * k, 1290 * k, 129 * k, 258 * k, 129 * k, 1419 * k].map((v) => +v.toFixed(6)),
+  );
+  assert.throws(() => s.at('report', 'nope'), /zone inconnue : report\.nope/);
+});
+
+test('Film.ease.emphasized suit la courbe d’AppMotion (0,05 ; 0,7 ; 0,1 ; 1)', () => {
+  const window = {};
+  vm.runInNewContext(read('assets/film.js'), { window });
+  const e = window.Film.ease.emphasized;
+  assert.equal(e(0), 0);
+  assert.equal(e(1), 1);
+  let last = 0;
+  for (let x = 0.05; x < 1; x += 0.05) {
+    const y = e(x);
+    assert.ok(y >= last, 'croissante');
+    last = y;
+  }
+  // une décélération forte : déjà plus de 80 % du chemin à mi-temps
+  assert.ok(e(0.5) > 0.8 && e(0.5) < 1, `e(0.5) = ${e(0.5)}`);
+});

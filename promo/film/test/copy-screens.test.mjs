@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, readdirSync, existsSync, rmSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, readdirSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,7 +14,7 @@ function fill(dir, skip) {
   writeFileSync(join(dir, 'regions.json'), '{"a":1}');
 }
 
-test('copie les 9 écrans et regions.json', (t) => {
+test('copie les 9 écrans, regions.json et regions.js', (t) => {
   const src = mkdtempSync(join(tmpdir(), 'src-'));
   const dstRoot = mkdtempSync(join(tmpdir(), 'dst-'));
   const dst = join(dstRoot, 'screens');
@@ -22,7 +22,8 @@ test('copie les 9 écrans et regions.json', (t) => {
   fill(src);
   const r = spawnSync('node', [script, src, dst], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
-  assert.deepEqual(readdirSync(dst).sort(), [...names.map((n) => `${n}.png`), 'regions.json'].sort());
+  assert.deepEqual(readdirSync(dst).sort(), [...names.map((n) => `${n}.png`), 'regions.json', 'regions.js'].sort());
+  assert.equal(readFileSync(join(dst, 'regions.js'), 'utf8'), 'window.FilmRegions = {"a":1};\n');
 });
 
 test('échoue en nommant l’écran manquant', (t) => {

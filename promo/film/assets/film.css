@@ -1,0 +1,126 @@
+/* Le cadre commun du film, chargé une fois par index.html pour toutes les scènes :
+   polices de l'app (fichiers locaux), palette, fond nuit, carte de titre, téléphone, Zoé, marque.
+   Couleurs : seulement la palette d'AppColors et ses transparences. */
+
+@font-face { font-family: 'Onest'; src: url('fonts/Onest-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'Onest'; src: url('fonts/Onest-Medium.ttf') format('truetype'); font-weight: 500; font-style: normal; }
+@font-face { font-family: 'Onest'; src: url('fonts/Onest-SemiBold.ttf') format('truetype'); font-weight: 600; font-style: normal; }
+@font-face { font-family: 'Onest'; src: url('fonts/Onest-Bold.ttf') format('truetype'); font-weight: 700; font-style: normal; }
+@font-face { font-family: 'Onest'; src: url('fonts/Onest-ExtraBold.ttf') format('truetype'); font-weight: 800; font-style: normal; }
+@font-face { font-family: 'Lora'; src: url('fonts/Lora-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'Lora'; src: url('fonts/Lora-SemiBold.ttf') format('truetype'); font-weight: 600; font-style: normal; }
+@font-face { font-family: 'Lora'; src: url('fonts/Lora-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; }
+
+:root {
+  --night: #061f40;
+  --blue: #0a5ea8;
+  --gold: #e2a93b;
+  --gold-light: #f6d27a;
+  --cream: #fff4e0;
+  --font-text: 'Onest', sans-serif;
+  --font-serif: 'Lora', serif;
+}
+
+/* Le fond nuit : le bleu nuit, plus clair en haut au milieu (comme la nuit de l'icône). */
+.film-night {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 85% 55% at 50% 40%, rgba(10, 94, 168, 0.5) 0%, rgba(10, 94, 168, 0.16) 55%, rgba(10, 94, 168, 0) 100%),
+    var(--night);
+}
+
+/* Texte du film */
+.film-text { font-family: var(--font-text); color: var(--cream); }
+.film-serif { font-family: var(--font-serif); color: var(--cream); }
+
+/* La carte de titre : verre dépoli, filet or, en haut dans la zone sûre des statuts (y ≥ 300). */
+.title-card {
+  position: absolute;
+  left: 140px;
+  top: 300px;
+  width: 800px;
+  padding: 34px 48px 40px;
+  border-radius: 40px;
+  background: rgba(255, 244, 224, 0.1);
+  border: 2px solid rgba(246, 210, 122, 0.55);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 24px 60px rgba(6, 31, 64, 0.55), inset 0 1px 0 rgba(255, 244, 224, 0.18);
+  text-align: center;
+}
+.title-rule {
+  display: block;
+  width: 96px;
+  height: 6px;
+  margin: 0 auto 22px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--gold-light), var(--gold));
+}
+.title-text {
+  margin: 0;
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: 66px;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+}
+.title-sub {
+  margin: 18px 0 0;
+  font-family: var(--font-text);
+  font-weight: 600;
+  font-size: 48px;
+  line-height: 1.1;
+  color: var(--gold-light);
+}
+
+/* Le téléphone simple : coins arrondis, sans marque de fabricant. Film.phone() le remplit. */
+.phone {
+  position: absolute;
+  padding: 16px;
+  border-radius: 78px;
+  background: var(--night);
+  border: 3px solid rgba(255, 244, 224, 0.32);
+  box-shadow: 0 0 90px rgba(10, 94, 168, 0.55), 0 40px 80px rgba(6, 31, 64, 0.7);
+}
+.phone-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 62px;
+  background: var(--cream);
+}
+.phone-screen > img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* Un calque posé sur une zone de regions.json (Film.overlay) */
+.zone {
+  position: absolute;
+}
+
+/* Zoé : la boîte est placée par GSAP (x, y = ses pattes), la pose porte l'écrasement. */
+.zoe {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.zoe-pose,
+.zoe-pose > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* La marque : un carré, l'anneau et la croix sur la grille 100 × 100. */
+.film-mark > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}

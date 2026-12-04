@@ -5,6 +5,7 @@
   "scripts": {
     "test": "node --test \"test/*.test.mjs\"",
     "screens": "node scripts/copy-screens.mjs ../../build/promo_screens/fr assets/screens",
+    "brand": "node scripts/brand.mjs",
     "dev": "HYPERFRAMES_NO_TELEMETRY=1 hyperframes preview",
     "check": "HYPERFRAMES_NO_TELEMETRY=1 hyperframes check",
     "prerender": "npm run screens",

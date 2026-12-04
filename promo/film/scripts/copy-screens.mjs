@@ -1,6 +1,6 @@
 // Copie les écrans bruts de l'app (Task 2) dans le projet du film.
 // Usage : node scripts/copy-screens.mjs <source> <dest>
-import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -29,7 +29,10 @@ function main(source, dest) {
   mkdirSync(dest, { recursive: true });
   for (const name of SCREENS) copyFileSync(join(source, `${name}.png`), join(dest, `${name}.png`));
   copyFileSync(join(source, 'regions.json'), join(dest, 'regions.json'));
-  console.log(`${SCREENS.length} écrans et regions.json copiés dans ${dest}`);
+  // la même chose en script, pour les scènes (aucun fetch au rendu) : Film.at() la lit
+  const regions = JSON.parse(readFileSync(join(source, 'regions.json'), 'utf8'));
+  writeFileSync(join(dest, 'regions.js'), `window.FilmRegions = ${JSON.stringify(regions)};\n`);
+  console.log(`${SCREENS.length} écrans, regions.json et regions.js copiés dans ${dest}`);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {

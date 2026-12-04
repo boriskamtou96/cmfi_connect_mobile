@@ -1911,6 +1911,14 @@ class _Translations$teachings$ar extends Translations$teachings$fr {
 	@override String get editions => 'الدورات';
 	@override String get allOfCategory => 'كل الرسائل';
 	@override String backToShelves({required Object name}) => 'العودة إلى أقسام ${name}';
+	@override String shelvesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'لا أقسام',
+		one: 'قسم واحد',
+		two: 'قسمان',
+		few: '${n} أقسام',
+		many: '${n} قسمًا',
+		other: '${n} قسم',
+	);
 	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
 		zero: 'لا دورات',
 		one: 'دورة واحدة',
@@ -7750,6 +7758,7 @@ extension on TranslationsAr {
 			'teachings.editions' => 'الدورات',
 			'teachings.allOfCategory' => 'كل الرسائل',
 			'teachings.backToShelves' => ({required Object name}) => 'العودة إلى أقسام ${name}',
+			'teachings.shelvesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا أقسام', one: 'قسم واحد', two: 'قسمان', few: '${n} أقسام', many: '${n} قسمًا', other: '${n} قسم', ), 
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا دورات', one: 'دورة واحدة', two: 'دورتان', few: '${n} دورات', many: '${n} دورة', other: '${n} دورة', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا رسائل في ${name}', one: 'اعرض رسالة ${name}', two: 'اعرض رسالتَي ${name}', few: 'اعرض رسائل ${name} الـ${n}', many: 'اعرض رسائل ${name} الـ${n}', other: 'اعرض رسائل ${name} الـ${n}', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'رسالة أخرى خارج هذه الدورة', other: '${n} رسائل أخرى خارج هذه الدورة', ), 
@@ -7825,9 +7834,9 @@ extension on TranslationsAr {
 			'memorize.now' => 'فورًا',
 			'memorize.later' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'يوم', other: '${n} أيام', ), 
 			'memorize.doneTitle' => 'انتهت المراجعة!',
-			'memorize.doneText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'راجعت آية واحدة. لتسكن فيك الكلمة!', other: 'راجعت ${n} آيات. لتسكن فيك الكلمة!', ), 
 			_ => null,
 		} ?? switch (path) {
+			'memorize.doneText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'راجعت آية واحدة. لتسكن فيك الكلمة!', other: 'راجعت ${n} آيات. لتسكن فيك الكلمة!', ), 
 			'memorize.back' => 'رجوع',
 			'memorize.reminderTitle' => 'آياتك للمراجعة',
 			'memorize.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'آية واحدة تنتظرك اليوم.', other: '${n} آيات تنتظرك اليوم.', ), 
@@ -8339,9 +8348,9 @@ extension on TranslationsAr {
 			'tour.spaces.ministry' => 'خدمتنا',
 			'tour.spaces.events' => 'الفعاليات',
 			'tour.spaces.donate' => 'تقديم عطاء',
-			'tour.spaces.premium' => 'بريميوم',
 			_ => null,
 		} ?? switch (path) {
+			'tour.spaces.premium' => 'بريميوم',
 			'tour.spaces.documents' => 'مستنداتنا',
 			'tour.spaces.notifications' => 'الإشعارات',
 			'tour.steps.homeDay.title' => 'يومك في لمحة',

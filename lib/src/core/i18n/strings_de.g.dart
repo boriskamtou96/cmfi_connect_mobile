@@ -1662,6 +1662,10 @@ class _Translations$teachings$de extends Translations$teachings$fr {
 	@override String get editions => 'Ausgaben';
 	@override String get allOfCategory => 'Alle Botschaften';
 	@override String backToShelves({required Object name}) => 'Zurück zu den Bereichen von ${name}';
+	@override String shelvesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
+		one: '${n} Bereich',
+		other: '${n} Bereiche',
+	);
 	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
 		one: '${n} Ausgabe',
 		other: '${n} Ausgaben',
@@ -7257,6 +7261,7 @@ extension on TranslationsDe {
 			'teachings.editions' => 'Ausgaben',
 			'teachings.allOfCategory' => 'Alle Botschaften',
 			'teachings.backToShelves' => ({required Object name}) => 'Zurück zu den Bereichen von ${name}',
+			'teachings.shelvesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Bereich', other: '${n} Bereiche', ), 
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Ausgabe', other: '${n} Ausgaben', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: 'Die Botschaft von ${name} ansehen', other: 'Alle ${n} Botschaften von ${name} ansehen', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '1 weitere Botschaft außerhalb dieser Ausgabe', other: '${n} weitere Botschaften außerhalb dieser Ausgabe', ), 
@@ -7332,9 +7337,9 @@ extension on TranslationsDe {
 			'memorize.now' => 'Sofort',
 			'memorize.later' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Tag', other: '${n} Tage', ), 
 			'memorize.doneTitle' => 'Wiederholung geschafft!',
-			'memorize.doneText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: 'Du hast ${n} Vers wiederholt. Das Wort bleibe in dir!', other: 'Du hast ${n} Verse wiederholt. Das Wort bleibe in dir!', ), 
 			_ => null,
 		} ?? switch (path) {
+			'memorize.doneText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: 'Du hast ${n} Vers wiederholt. Das Wort bleibe in dir!', other: 'Du hast ${n} Verse wiederholt. Das Wort bleibe in dir!', ), 
 			'memorize.back' => 'Zurück',
 			'memorize.reminderTitle' => 'Deine Verse zum Wiederholen',
 			'memorize.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Vers wartet heute auf dich.', other: '${n} Verse warten heute auf dich.', ), 
@@ -7846,9 +7851,9 @@ extension on TranslationsDe {
 			'tour.spaces.ministry' => 'Unser Dienst',
 			'tour.spaces.events' => 'Veranstaltungen',
 			'tour.spaces.donate' => 'Spenden',
-			'tour.spaces.premium' => 'Premium',
 			_ => null,
 		} ?? switch (path) {
+			'tour.spaces.premium' => 'Premium',
 			'tour.spaces.documents' => 'Unsere Dokumente',
 			'tour.spaces.notifications' => 'Benachrichtigungen',
 			'tour.steps.homeDay.title' => 'Dein Tag auf einen Blick',

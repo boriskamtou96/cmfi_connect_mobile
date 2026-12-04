@@ -1661,6 +1661,10 @@ class _Translations$teachings$hi extends Translations$teachings$fr {
 	@override String get editions => 'संस्करण';
 	@override String get allOfCategory => 'सभी संदेश';
 	@override String backToShelves({required Object name}) => '${name} के खंडों पर लौटें';
+	@override String shelvesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} खंड',
+		other: '${n} खंड',
+	);
 	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
 		one: '${n} संस्करण',
 		other: '${n} संस्करण',
@@ -7256,6 +7260,7 @@ extension on TranslationsHi {
 			'teachings.editions' => 'संस्करण',
 			'teachings.allOfCategory' => 'सभी संदेश',
 			'teachings.backToShelves' => ({required Object name}) => '${name} के खंडों पर लौटें',
+			'teachings.shelvesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} खंड', other: '${n} खंड', ), 
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} संस्करण', other: '${n} संस्करण', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${name} का संदेश देखें', other: '${name} के सभी ${n} संदेश देखें', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'इस संस्करण के बाहर ${n} और संदेश', other: 'इस संस्करण के बाहर ${n} और संदेश', ), 
@@ -7331,9 +7336,9 @@ extension on TranslationsHi {
 			'memorize.now' => 'अभी',
 			'memorize.later' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दिन', other: '${n} दिन', ), 
 			'memorize.doneTitle' => 'दोहराई पूरी!',
-			'memorize.doneText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'तुमने ${n} पद दोहराया। वचन तुममें बसा रहे!', other: 'तुमने ${n} पद दोहराए। वचन तुममें बसा रहे!', ), 
 			_ => null,
 		} ?? switch (path) {
+			'memorize.doneText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'तुमने ${n} पद दोहराया। वचन तुममें बसा रहे!', other: 'तुमने ${n} पद दोहराए। वचन तुममें बसा रहे!', ), 
 			'memorize.back' => 'वापस',
 			'memorize.reminderTitle' => 'तुम्हारे दोहराने वाले पद',
 			'memorize.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'आज ${n} पद तुम्हारा इंतज़ार कर रहा है।', other: 'आज ${n} पद तुम्हारा इंतज़ार कर रहे हैं।', ), 
@@ -7845,9 +7850,9 @@ extension on TranslationsHi {
 			'tour.spaces.ministry' => 'हमारी सेवकाई',
 			'tour.spaces.events' => 'कार्यक्रम',
 			'tour.spaces.donate' => 'दान दें',
-			'tour.spaces.premium' => 'Premium',
 			_ => null,
 		} ?? switch (path) {
+			'tour.spaces.premium' => 'Premium',
 			'tour.spaces.documents' => 'हमारे दस्तावेज़',
 			'tour.spaces.notifications' => 'सूचनाएँ',
 			'tour.steps.homeDay.title' => 'तुम्हारा दिन एक नज़र में',

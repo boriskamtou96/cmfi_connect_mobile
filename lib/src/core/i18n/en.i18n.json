@@ -2534,6 +2534,10 @@
     "editions": "Editions",
     "allOfCategory": "All messages",
     "backToShelves": "Back to the sections of {name}",
+    "shelvesCount(plural, param=n)": {
+      "one": "{n} section",
+      "other": "{n} sections"
+    },
     "editionsCount(plural, param=n)": {
       "one": "{n} edition",
       "other": "{n} editions"

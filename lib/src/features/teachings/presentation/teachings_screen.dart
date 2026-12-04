@@ -32,8 +32,9 @@ import '../domain/teaching_query.dart';
 import 'widgets/teaching_widgets.dart';
 
 /// Plus › Communauté › Enseignements: the audio messages of the community,
-/// like the episodes of a podcast. A chip per category (its latest edition
-/// opens, as a season: its card, « Reprendre », its days as tabs), «
+/// like the episodes of a podcast. A night-blue card per category, then per
+/// sub-category, then per edition (« Écouter », « Afficher 21 messages »);
+/// an edition opens as a season (« Reprendre », its days as tabs), «
 /// Téléchargés », the search behind the magnifier, the advanced filters
 /// (speaker, year, edition, day) in a sheet, the next page at the end of
 /// the list. Without network, the messages kept on the phone. The one heard
@@ -55,9 +56,9 @@ class TeachingsScreen extends HookConsumerWidget {
     // the category and the advanced filters, kept apart from the typing
     final chosen = useState(const TeachingQuery());
     final onlyKept = chosen.value.category == _downloaded;
-    // all the messages of a category with sub-categories, not the list of
-    // its sub-categories
-    final wholeParent = useState(false);
+    // all the messages of the category chosen, not the cards of its
+    // sub-categories or of its editions
+    final wholeList = useState(false);
     final query = chosen.value.copyWith(
       search: search,
       category: onlyKept ? '' : chosen.value.category,
@@ -143,12 +144,12 @@ class TeachingsScreen extends HookConsumerWidget {
       return (category.count - inEditions).clamp(0, category.count);
     }
 
-    // a category with sub-categories lists them first; a category whose
-    // messages mostly belong to editions opens the latest one, like a
-    // season (the others a touch away under its card); otherwise all its
-    // messages
+    // a category with sub-categories shows them first, a card each; a
+    // category held in several editions too (« 2026 », « 2025 »…); a
+    // category whose messages mostly belong to its only edition opens it,
+    // like a season; otherwise all its messages
     void selectCategory(String value) {
-      wholeParent.value = false;
+      wholeList.value = false;
       final parent = parentOf(value);
       if (parent != null && _valueOf(parent) == value) {
         chosen.value = chosen.value.copyWith(
@@ -166,7 +167,7 @@ class TeachingsScreen extends HookConsumerWidget {
       final covered =
           category != null &&
           editions.fold(0, (sum, one) => sum + one.count) * 2 > category.count;
-      final latest = covered ? editions.firstOrNull : null;
+      final latest = covered && editions.length == 1 ? editions.single : null;
       chosen.value = chosen.value.copyWith(
         category: value,
         edition: latest?.id,
@@ -179,25 +180,56 @@ class TeachingsScreen extends HookConsumerWidget {
     // until one of them (or all the messages) is open, a search typed or a
     // filter chosen
     final parent = onlyKept ? null : parentOf(chosen.value.category);
-    final shelves =
-        parent != null &&
-        _valueOf(parent) == chosen.value.category &&
-        !wholeParent.value &&
+    final untouched =
+        !wholeList.value &&
         search.isEmpty &&
         chosen.value.speaker.isEmpty &&
         chosen.value.year == null &&
         chosen.value.edition == null &&
         chosen.value.series == null;
-    // inside one of them: « back » returns to the list of sub-categories
-    final insideParent = parent != null && !shelves;
-    void backToShelves() => selectCategory(_valueOf(parent!));
+    final shelves =
+        parent != null &&
+        _valueOf(parent) == chosen.value.category &&
+        untouched;
+    // a category (or a sub-category) held in several editions: a card each,
+    // the latest first, until one is open
+    final chosenEditions = onlyKept || parent?.slug == chosen.value.category
+        ? const <TeachingEditionFacet>[]
+        : editionsOf(chosen.value.category);
+    final editionShelves = untouched && chosenEditions.length > 1;
+    final cards = shelves || editionShelves;
+    // the category whose cards these are, for « Voir les 21 messages »
+    final carded = shelves ? parent : categoryOf(chosen.value.category);
+
+    /// One step back: from an edition to the cards of the editions, from all
+    /// the messages to the cards, from a sub-category to the list of the
+    /// sub-categories; null when « back » closes the screen.
+    VoidCallback? backStep() {
+      final key = chosen.value.category;
+      if (!onlyKept &&
+          chosen.value.edition != null &&
+          search.isEmpty &&
+          editionsOf(key).length > 1) {
+        return () =>
+            chosen.value = chosen.value.copyWith(edition: null, day: null);
+      }
+      if (wholeList.value &&
+          (parent != null && _valueOf(parent) == key ||
+              editionsOf(key).length > 1)) {
+        return () => wholeList.value = false;
+      }
+      if (parent != null && !shelves) {
+        return () => selectCategory(_valueOf(parent));
+      }
+      return null;
+    }
+
+    final back = backStep();
 
     final body = switch (teachings) {
-      _ when shelves => _Shelves(
-        category: parent,
-        editionsOf: (shelf) => editionsOf(_valueOf(shelf)).length,
-        onOpen: (shelf) => selectCategory(_valueOf(shelf)),
-        onAll: () => wholeParent.value = true,
+      _ when cards && carded != null => _AllOf(
+        category: carded,
+        onTap: () => wholeList.value = true,
       ),
       _ when onlyKept => _List(items: keptMatching(), empty: t.noneDownloaded),
       // without network: what is kept on the phone, before the list kept
@@ -278,21 +310,27 @@ class TeachingsScreen extends HookConsumerWidget {
     }
 
     final shown = teachings.value;
-    // the untouched list opens on the latest edition (a crusade, a camp)
-    final latest =
-        !onlyKept && chosen.value == const TeachingQuery() && search.isEmpty
-        ? _latestEdition(base?.editions)
-        : null;
-    void openEdition(TeachingEditionFacet one) => chosen.value = TeachingQuery(
-      category: one.categorySlug.isNotEmpty
-          ? one.categorySlug
-          : one.categoryName,
-      edition: one.id,
-    );
+    // the untouched list opens on a card per category (UMPJ, CFDS…)
+    final home =
+        !onlyKept && chosen.value == const TeachingQuery() && search.isEmpty;
+    final homeCategories = home
+        ? [
+            for (final one in categories)
+              if (one.count > 0) one,
+          ]
+        : const <TeachingCategory>[];
+
+    /// The editions of [category], or of its sub-categories, the latest
+    /// first.
+    List<TeachingEditionFacet> editionsUnder(TeachingCategory category) => [
+      ...editionsOf(_valueOf(category)),
+      for (final child in category.children) ...editionsOf(_valueOf(child)),
+    ]..sort((a, b) => b.year != a.year ? b.year - a.year : b.id - a.id);
     final outside = edition == null ? 0 : outsideOf(edition);
     // a category open on all its messages: its series first, each a card
     final categorySeries =
         onlyKept ||
+            cards ||
             edition != null ||
             series != null ||
             search.isNotEmpty ||
@@ -314,10 +352,10 @@ class TeachingsScreen extends HookConsumerWidget {
       // back from a sub-category: the list of the sub-categories, then the
       // screen closes
       child: PopScope(
-        canPop: !insideParent,
+        canPop: back == null,
         onPopInvokedWithResult: (didPop, _) {
-          if (!didPop && insideParent) {
-            backToShelves();
+          if (!didPop) {
+            back?.call();
           }
         },
         child: AnnotatedRegion<SystemUiOverlayStyle>(
@@ -375,13 +413,43 @@ class TeachingsScreen extends HookConsumerWidget {
                           ),
                         ),
                       ),
-                    if (latest != null)
+                    for (final (index, one) in homeCategories.indexed)
                       SliverToBoxAdapter(
-                        child: _LatestEdition(
-                          edition: latest,
-                          onOpen: () => openEdition(latest),
+                        child: FadeSlideIn(
+                          index: index,
+                          child: _CategoryPreview(
+                            category: one,
+                            shelves: _shelvesOf(one).length,
+                            editions: editionsUnder(one),
+                            onOpen: () => selectCategory(_valueOf(one)),
+                          ),
                         ),
                       ),
+                    if (shelves)
+                      for (final (index, one) in _shelvesOf(parent).indexed)
+                        SliverToBoxAdapter(
+                          child: FadeSlideIn(
+                            index: index,
+                            child: _CategoryPreview(
+                              category: one,
+                              shelves: 0,
+                              editions: editionsOf(_valueOf(one)),
+                              onOpen: () => selectCategory(_valueOf(one)),
+                            ),
+                          ),
+                        ),
+                    if (editionShelves)
+                      for (final (index, one) in chosenEditions.indexed)
+                        SliverToBoxAdapter(
+                          child: FadeSlideIn(
+                            index: index,
+                            child: _EditionPreview(
+                              edition: one,
+                              onOpen: () => chosen.value = chosen.value
+                                  .copyWith(edition: one.id, day: null),
+                            ),
+                          ),
+                        ),
                     if (edition != null)
                       SliverToBoxAdapter(
                         child: TeachingSequence(
@@ -433,13 +501,16 @@ class TeachingsScreen extends HookConsumerWidget {
                         child: _OutsideEdition(
                           count: outside,
                           // all the messages of its category
-                          onTap: () => chosen.value = chosen.value.copyWith(
-                            category: edition.categorySlug.isNotEmpty
-                                ? edition.categorySlug
-                                : edition.categoryName,
-                            edition: null,
-                            day: null,
-                          ),
+                          onTap: () {
+                            wholeList.value = true;
+                            chosen.value = chosen.value.copyWith(
+                              category: edition.categorySlug.isNotEmpty
+                                  ? edition.categorySlug
+                                  : edition.categoryName,
+                              edition: null,
+                              day: null,
+                            );
+                          },
                         ),
                       ),
                     if (edition != null && (facets?.days.length ?? 0) > 1)
@@ -479,7 +550,7 @@ class TeachingsScreen extends HookConsumerWidget {
                     if (shown != null &&
                         shown.total > 0 &&
                         !onlyKept &&
-                        !shelves &&
+                        !cards &&
                         edition == null &&
                         series == null)
                       SliverToBoxAdapter(
@@ -771,172 +842,96 @@ class _Chips extends StatelessWidget {
   }
 }
 
-/// « Louange · 78 messages · 6 éditions ›»: the sub-categories of a category
-/// (UMPJ), each a row that opens its messages, then all the messages of the
-/// category a touch away.
-class _Shelves extends StatelessWidget {
-  const _Shelves({
-    required this.category,
-    required this.editionsOf,
-    required this.onOpen,
-    required this.onAll,
-  });
+/// « Voir les 111 messages de UMPJ › » under the cards of a category (its
+/// sub-categories or its editions): all its messages, a touch away.
+class _AllOf extends StatelessWidget {
+  const _AllOf({required this.category, required this.onTap});
 
   final TeachingCategory category;
-
-  /// How many editions a sub-category has (« UMPJ de la louange 2026 »…).
-  final int Function(TeachingCategory) editionsOf;
-  final ValueChanged<TeachingCategory> onOpen;
-  final VoidCallback onAll;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final t = context.t.teachings;
     final scheme = Theme.of(context).colorScheme;
-    final tone = AppModule.reports.tone(context);
-    final shelves = _shelvesOf(category);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SectionCard(
-          children: [
-            for (final (index, shelf) in shelves.indexed)
-              FadeSlideIn(
-                index: index,
-                child: InkWell(
-                  onTap: () => onOpen(shelf),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(minHeight: 72),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.lg,
-                        vertical: AppSpacing.md,
-                      ),
-                      child: Row(
-                        children: [
-                          Container(
-                            width: 48,
-                            height: 48,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              color: tone.soft,
-                              borderRadius: BorderRadius.circular(AppRadius.md),
-                            ),
-                            child: PhosphorIcon(
-                              AppIcons.teachingsTile,
-                              color: tone.onSoft,
-                              size: 26,
-                            ),
-                          ),
-                          const SizedBox(width: AppSpacing.md),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  shelf.name,
-                                  style: TextStyle(
-                                    fontSize: 16.5,
-                                    height: 1.25,
-                                    fontWeight: FontWeight.w800,
-                                    color: scheme.onSurface,
-                                  ),
-                                ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  [
-                                    t.count(n: shelf.count),
-                                    if (editionsOf(shelf) case final n
-                                        when n > 1)
-                                      t.editionsCount(n: n),
-                                  ].join(' · '),
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w600,
-                                    color: scheme.onSurfaceVariant,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: AppSpacing.sm),
-                          Icon(
-                            AppIcons.chevronRight,
-                            size: 18,
-                            color: scheme.onSurfaceVariant,
-                          ),
-                        ],
-                      ),
-                    ),
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(AppRadius.md),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  context.t.teachings.allOfShelves(
+                    n: category.count,
+                    name: category.name,
+                  ),
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: scheme.onSurfaceVariant,
                   ),
                 ),
               ),
-          ],
-        ),
-        Padding(
-          padding: const EdgeInsets.only(top: AppSpacing.xs),
-          child: InkWell(
-            onTap: onAll,
-            borderRadius: BorderRadius.circular(AppRadius.md),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 48),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        t.allOfShelves(n: category.count, name: category.name),
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: scheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ),
-                    Icon(
-                      AppIcons.chevronRight,
-                      size: 16,
-                      color: scheme.onSurfaceVariant,
-                    ),
-                  ],
-                ),
+              Icon(
+                AppIcons.chevronRight,
+                size: 16,
+                color: scheme.onSurfaceVariant,
               ),
-            ),
+            ],
           ),
         ),
-      ],
+      ),
     );
   }
 }
 
-/// "Croisade de prière et de jeûne 2026": the edition as a podcast's
-/// season, in night blue: its cover, the speaker, how many messages, days
-/// and hours, « Reprendre » (the first message not heard yet) and the other
-/// editions.
-class _EditionCard extends ConsumerWidget {
-  const _EditionCard({
-    required this.edition,
+/// The speaker heard most in [items], and how many others (« Théodore
+/// Andoseh et 2 autres »).
+String _speakerOf(BuildContext context, List<Teaching> items) {
+  final speakers = <String, int>{};
+  for (final teaching in items) {
+    if (teaching.speaker.isNotEmpty) {
+      speakers.update(teaching.speaker, (n) => n + 1, ifAbsent: () => 1);
+    }
+  }
+  final ranked = speakers.keys.toList()
+    ..sort((a, b) => speakers[b]! - speakers[a]!);
+  return switch (ranked.length) {
+    0 => '',
+    1 => ranked.first,
+    _ => context.t.teachings.andOthers(
+      n: ranked.length - 1,
+      name: ranked.first,
+    ),
+  };
+}
+
+/// The night-blue card of a season (an edition, a series, a category): its
+/// cover, its title, the speaker, its facts, « Écouter » or « Reprendre »
+/// (the first message of [items] not heard yet) and its other actions; a
+/// touch on it runs [onOpen].
+class _NightCard extends ConsumerWidget {
+  const _NightCard({
+    required this.art,
+    required this.title,
+    required this.facts,
     required this.items,
-    required this.complete,
-    required this.days,
-    this.onEditions,
+    this.speaker = '',
+    this.actions = const [],
     this.onOpen,
   });
 
-  final TeachingEditionFacet edition;
+  final Widget art;
+  final String title;
+  final String speaker;
+  final String facts;
 
-  /// The messages of the list, in the order of the days.
+  /// Its messages, in the order they are heard.
   final List<Teaching> items;
-
-  /// Whether [items] hold the whole edition (its total length is known).
-  final bool complete;
-  final int days;
-
-  /// The other editions of its category (« Éditions ▾ »), once opened.
-  final VoidCallback? onEditions;
-
-  /// Opens it (« Afficher 124 messages ›»), on the untouched list.
+  final List<Widget> actions;
   final VoidCallback? onOpen;
 
   @override
@@ -944,51 +939,17 @@ class _EditionCard extends ConsumerWidget {
     final t = context.t.teachings;
     ref.watch(teachingProgressProvider);
     final progress = ref.read(teachingProgressProvider.notifier);
-    final title = edition.title.isNotEmpty
-        ? edition.title
-        : '${edition.categoryName} ${edition.year}'.trim();
-
-    // the speaker heard most, and how many others
-    final speakers = <String, int>{};
-    for (final teaching in items) {
-      if (teaching.speaker.isNotEmpty) {
-        speakers.update(teaching.speaker, (n) => n + 1, ifAbsent: () => 1);
-      }
-    }
-    final ranked = speakers.keys.toList()
-      ..sort((a, b) => speakers[b]! - speakers[a]!);
-    final speaker = switch (ranked.length) {
-      0 => '',
-      1 => ranked.first,
-      _ => t.andOthers(n: ranked.length - 1, name: ranked.first),
-    };
-
-    final length = items.fold(
-      Duration.zero,
-      (sum, teaching) => sum + (teaching.duration ?? Duration.zero),
-    );
-    final facts = [
-      t.count(n: edition.count),
-      if (days > 1) t.daysCount(n: days),
-      if (complete && length > Duration.zero) durationLabel(context, length),
-    ].join(' · ');
-
     final begun = items.any((one) => progress.fraction(one.id) > 0);
     final next =
         items.where((one) => !progress.finished(one.id)).firstOrNull ??
         items.firstOrNull;
-    final cover = items.where((one) => one.cover != null).firstOrNull;
 
     final content = Padding(
       padding: const EdgeInsets.all(AppSpacing.lg),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (cover != null)
-            TeachingCover(teaching: cover, size: 92)
-          else
-            // its title beside it already says what it is: the year alone
-            _SeasonArt(kind: '', year: edition.year, size: 92),
+          art,
           const SizedBox(width: 14),
           Expanded(
             child: Column(
@@ -1042,20 +1003,7 @@ class _EditionCard extends ConsumerWidget {
                         primary: true,
                         onTap: () => openTeaching(context, ref, next),
                       ),
-                    if (onOpen case final open?)
-                      _CardPill(
-                        icon: AppIcons.chevronRight,
-                        label: t.showCount(n: edition.count),
-                        trailing: true,
-                        onTap: open,
-                      )
-                    else if (onEditions case final editions?)
-                      _CardPill(
-                        icon: AppIcons.chevronDown,
-                        label: t.editions,
-                        trailing: true,
-                        onTap: editions,
-                      ),
+                    ...actions,
                   ],
                 ),
               ],
@@ -1083,11 +1031,154 @@ class _EditionCard extends ConsumerWidget {
   }
 }
 
-/// The latest edition (a crusade, a camp) at the top of the untouched list:
-/// its card, « Reprendre » or « Écouter », and a touch opens it with its
-/// days.
-class _LatestEdition extends ConsumerWidget {
-  const _LatestEdition({required this.edition, required this.onOpen});
+/// A category (UMPJ, CFDS) or a sub-category (Louange) as a season: its
+/// messages read from the server in their order (for « Écouter »), how many,
+/// its sub-categories or editions, and a touch opens it.
+class _CategoryPreview extends ConsumerWidget {
+  const _CategoryPreview({
+    required this.category,
+    required this.shelves,
+    required this.editions,
+    required this.onOpen,
+  });
+
+  final TeachingCategory category;
+
+  /// How many of its sub-categories hold messages.
+  final int shelves;
+
+  /// Its editions (or those of its sub-categories), the latest first.
+  final List<TeachingEditionFacet> editions;
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.t.teachings;
+    // the very list the category shows once opened
+    final query = TeachingQuery(category: _valueOf(category));
+    final state = ref.watch(teachingsProvider(query)).value;
+    final items = state?.items ?? const <Teaching>[];
+    final cover = items.where((one) => one.cover != null).firstOrNull;
+    final facts = [
+      t.count(n: category.count),
+      if (shelves > 1)
+        t.shelvesCount(n: shelves)
+      else if (editions.length > 1)
+        t.editionsCount(n: editions.length),
+    ].join(' · ');
+    return TeachingSequence(
+      list: TeachingList(
+        items,
+        query: query,
+        page: state?.page ?? 1,
+        total: state?.total,
+      ),
+      child: _NightCard(
+        art: cover != null
+            ? TeachingCover(teaching: cover, size: 92)
+            : _SeasonArt(
+                kind: category.name,
+                year: editions.firstOrNull?.year ?? 0,
+                size: 92,
+              ),
+        title: category.name,
+        speaker: _speakerOf(context, items),
+        facts: facts,
+        items: items,
+        onOpen: onOpen,
+        actions: [
+          _CardPill(
+            icon: AppIcons.chevronRight,
+            label: t.showCount(n: category.count),
+            trailing: true,
+            onTap: onOpen,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// "Croisade de prière et de jeûne 2026": the edition as a podcast's
+/// season, in night blue: its cover, the speaker, how many messages, days
+/// and hours, « Reprendre » (the first message not heard yet) and the other
+/// editions.
+class _EditionCard extends StatelessWidget {
+  const _EditionCard({
+    required this.edition,
+    required this.items,
+    required this.complete,
+    required this.days,
+    this.onEditions,
+    this.onOpen,
+  });
+
+  final TeachingEditionFacet edition;
+
+  /// The messages of the list, in the order of the days.
+  final List<Teaching> items;
+
+  /// Whether [items] hold the whole edition (its total length is known).
+  final bool complete;
+  final int days;
+
+  /// The other editions of its category (« Éditions ▾ »), once opened.
+  final VoidCallback? onEditions;
+
+  /// Opens it (« Afficher 124 messages ›»), among the editions.
+  final VoidCallback? onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t.teachings;
+    final title = edition.title.isNotEmpty
+        ? edition.title
+        : '${edition.categoryName} ${edition.year}'.trim();
+    final length = items.fold(
+      Duration.zero,
+      (sum, teaching) => sum + (teaching.duration ?? Duration.zero),
+    );
+    final facts = [
+      t.count(n: edition.count),
+      if (days > 1) t.daysCount(n: days),
+      if (complete && length > Duration.zero) durationLabel(context, length),
+    ].join(' · ');
+    final cover = items.where((one) => one.cover != null).firstOrNull;
+    return _NightCard(
+      art: cover != null
+          ? TeachingCover(teaching: cover, size: 92)
+          // its title beside it already says what it is: the year alone
+          : _SeasonArt(kind: '', year: edition.year, size: 92),
+      title: title,
+      speaker: _speakerOf(context, items),
+      facts: facts,
+      items: items,
+      onOpen: onOpen,
+      actions: [
+        if (onOpen case final open?)
+          _CardPill(
+            icon: AppIcons.chevronRight,
+            label: t.showCount(n: edition.count),
+            trailing: true,
+            onTap: open,
+          )
+        else if (onEditions case final editions?)
+          _CardPill(
+            icon: AppIcons.chevronDown,
+            label: t.editions,
+            trailing: true,
+            onTap: editions,
+          ),
+      ],
+    );
+  }
+}
+
+/// An edition (« UMPJ de la prière 2025 ») among the editions of its
+/// category: its card, « Reprendre » or « Écouter », and a touch opens it
+/// with its days.
+class _EditionPreview extends ConsumerWidget {
+  const _EditionPreview({required this.edition, required this.onOpen});
 
   final TeachingEditionFacet edition;
   final VoidCallback onOpen;
@@ -1126,7 +1217,7 @@ class _LatestEdition extends ConsumerWidget {
 /// podcast's season, in night blue like an edition: its cover, the speaker,
 /// how many parts and how long, « Reprendre » (the first part not heard
 /// yet), and the way back to its category ([onBack]) or into it ([onOpen]).
-class _SeriesCard extends ConsumerWidget {
+class _SeriesCard extends StatelessWidget {
   const _SeriesCard({
     required this.series,
     required this.items,
@@ -1150,10 +1241,8 @@ class _SeriesCard extends ConsumerWidget {
   final VoidCallback? onOpen;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final t = context.t.teachings;
-    ref.watch(teachingProgressProvider);
-    final progress = ref.read(teachingProgressProvider.notifier);
     final length = items.fold(
       Duration.zero,
       (sum, teaching) => sum + (teaching.duration ?? Duration.zero),
@@ -1162,113 +1251,32 @@ class _SeriesCard extends ConsumerWidget {
       t.count(n: series.teachingCount),
       if (complete && length > Duration.zero) durationLabel(context, length),
     ].join(' · ');
-    final begun = items.any((one) => progress.fraction(one.id) > 0);
-    final next =
-        items.where((one) => !progress.finished(one.id)).firstOrNull ??
-        items.firstOrNull;
     final cover = items.where((one) => one.cover != null).firstOrNull;
-
-    final content = Padding(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (cover != null)
-            TeachingCover(teaching: cover, size: 92)
-          else
-            _SeasonArt(kind: series.categoryName, year: 0, size: 92),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  series.title,
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 17,
-                    height: 1.2,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                if (series.speakerName.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 3),
-                    child: Text(
-                      series.speakerName,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontFamily: 'Lora',
-                        fontStyle: FontStyle.italic,
-                        fontSize: 14,
-                        color: AppColors.onPrimaryMuted,
-                      ),
-                    ),
-                  ),
-                Padding(
-                  padding: const EdgeInsets.only(top: 6),
-                  child: Text(
-                    facts,
-                    style: const TextStyle(
-                      fontSize: 12.5,
-                      color: AppColors.onPrimaryMuted,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                Wrap(
-                  spacing: AppSpacing.sm,
-                  runSpacing: AppSpacing.sm,
-                  children: [
-                    if (next != null)
-                      _CardPill(
-                        icon: AppIcons.play,
-                        label: begun ? t.resume : t.play,
-                        primary: true,
-                        onTap: () => openTeaching(context, ref, next),
-                      ),
-                    if (onOpen case final open?)
-                      _CardPill(
-                        icon: AppIcons.chevronRight,
-                        label: t.showCount(n: series.teachingCount),
-                        trailing: true,
-                        onTap: open,
-                      )
-                    else if (onBack case final back?)
-                      _CardPill(
-                        icon: AppIcons.chevronLeft,
-                        // back to all the messages of its category
-                        label: series.categoryName.isNotEmpty
-                            ? series.categoryName
-                            : t.all,
-                        onTap: back,
-                      ),
-                  ],
-                ),
-              ],
-            ),
+    return _NightCard(
+      art: cover != null
+          ? TeachingCover(teaching: cover, size: 92)
+          : _SeasonArt(kind: series.categoryName, year: 0, size: 92),
+      title: series.title,
+      speaker: series.speakerName,
+      facts: facts,
+      items: items,
+      onOpen: onOpen,
+      actions: [
+        if (onOpen case final open?)
+          _CardPill(
+            icon: AppIcons.chevronRight,
+            label: t.showCount(n: series.teachingCount),
+            trailing: true,
+            onTap: open,
+          )
+        else if (onBack case final back?)
+          _CardPill(
+            icon: AppIcons.chevronLeft,
+            // back to all the messages of its category
+            label: series.categoryName.isNotEmpty ? series.categoryName : t.all,
+            onTap: back,
           ),
-        ],
-      ),
-    );
-    return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(
-        AppSpacing.lg,
-        AppSpacing.md,
-        AppSpacing.lg,
-        0,
-      ),
-      child: Material(
-        color: AppColors.night,
-        borderRadius: BorderRadius.circular(AppRadius.xl),
-        clipBehavior: Clip.antiAlias,
-        child: onOpen == null
-            ? content
-            : InkWell(onTap: onOpen, child: content),
-      ),
+      ],
     );
   }
 }
@@ -1307,16 +1315,6 @@ class _SeriesPreview extends ConsumerWidget {
       ),
     );
   }
-}
-
-/// The edition shown first: the latest year, then the latest made.
-TeachingEditionFacet? _latestEdition(List<TeachingEditionFacet>? editions) {
-  if (editions == null || editions.isEmpty) {
-    return null;
-  }
-  return ([
-    ...editions,
-  ]..sort((a, b) => b.year != a.year ? b.year - a.year : b.id - a.id)).first;
 }
 
 /// « 15 autres messages, hors de cette édition › » under an edition's

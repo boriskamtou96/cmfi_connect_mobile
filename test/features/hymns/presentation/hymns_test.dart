@@ -432,6 +432,12 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Texte'));
       await tester.pumpAndSettle();
+      // copied: the sheet stays open
+      await tester.tap(find.text('Copier'));
+      await tester.pumpAndSettle();
+      expect(app.toasts.messages, contains('Paroles copiées'));
+      expect(find.text('Partager le texte'), findsOneWidget);
+
       await tester.tap(find.text('Partager le texte'));
       await tester.pumpAndSettle();
 
@@ -441,11 +447,9 @@ void main() {
       expect(shared, contains('— Cantique 1, A Toi la gloire'));
       expect(shared, contains('Rendons ministère au Seigneur'));
       expect(shared, contains('hymns/'));
-
-      await tester.tap(find.text('Copier'));
-      await tester.pumpAndSettle();
       expect(copied, shared);
-      expect(app.toasts.messages, contains('Paroles copiées'));
+      // shared: the sheet closes by itself
+      expect(find.text('Partager le texte'), findsNothing);
     });
 
     testWidgets('as an image: saved in the photos, or shared', (tester) async {
@@ -457,6 +461,22 @@ void main() {
       // another color, then the image made (outside the fake clock)
       await tester.tap(find.bySemanticsLabel('Couleur de la carte 2'));
       await tester.pump();
+
+      // the photos refused: said, and the sheet stays open
+      app.photos.allowed = false;
+      await tester.runAsync(() async {
+        await tester.tap(find.text('Enregistrer'));
+        await Future<void>.delayed(const Duration(seconds: 1));
+      });
+      await tester.pumpAndSettle();
+      expect(
+        app.toasts.messages,
+        contains("Autorise l'accès aux photos pour enregistrer l'image."),
+      );
+      expect(find.byType(LyricsCard), findsOneWidget);
+
+      // saved: the sheet closes by itself
+      app.photos.allowed = true;
       await tester.runAsync(() async {
         await tester.tap(find.text('Enregistrer'));
         await Future<void>.delayed(const Duration(seconds: 1));
@@ -467,7 +487,11 @@ void main() {
         app.toasts.messages,
         contains('Image enregistrée dans tes photos'),
       );
+      expect(find.byType(LyricsCard), findsNothing);
 
+      // shared: the sheet closes too
+      await tester.tap(find.text('Partager'));
+      await tester.pumpAndSettle();
       await tester.runAsync(() async {
         await tester.tap(find.text("Partager l'image"));
         await Future<void>.delayed(const Duration(seconds: 1));
@@ -483,18 +507,7 @@ void main() {
           endsWith('https://cmfi-connect.com'),
         ),
       );
-
-      // the photos refused: said
-      app.photos.allowed = false;
-      await tester.runAsync(() async {
-        await tester.tap(find.text('Enregistrer'));
-        await Future<void>.delayed(const Duration(seconds: 1));
-      });
-      await tester.pumpAndSettle();
-      expect(
-        app.toasts.messages,
-        contains("Autorise l'accès aux photos pour enregistrer l'image."),
-      );
+      expect(find.byType(LyricsCard), findsNothing);
     });
 
     testWidgets('the cross stops choosing, another hymn starts afresh', (

@@ -121,6 +121,10 @@ class _VerseShareSheet extends HookConsumerWidget {
           );
         }
         onShared?.call();
+        // shared: back to what the member was reading
+        if (context.mounted) {
+          Navigator.of(context).pop();
+        }
       } on Object catch (error) {
         toast.error(userMessageFor(error, t));
       } finally {

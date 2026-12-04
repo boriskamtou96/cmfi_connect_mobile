@@ -1,0 +1,12 @@
+{
+  "name": "cmfi-connect-film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "screens": "node scripts/copy-screens.mjs ../../build/promo_screens/fr assets/screens",
+    "dev": "HYPERFRAMES_NO_TELEMETRY=1 npx --yes hyperframes@0.10.15 preview",
+    "check": "HYPERFRAMES_NO_TELEMETRY=1 npx --yes hyperframes@0.10.15 check",
+    "render": "HYPERFRAMES_NO_TELEMETRY=1 npx --yes hyperframes@0.10.15 render --output out/cmfi-connect-fr.mp4 --resolution portrait --fps 30 --quality looks"
+  }
+}

@@ -126,6 +126,8 @@ void main() {
       app.share.texts.single,
       endsWith("Télécharge l'app CMFI Connect : https://cmfi-connect.com"),
     );
+    // shared: the sheet closes by itself
+    expect(find.text('Partager le texte'), findsNothing);
   });
 
   testWidgets('the image goes with its link, as a caption', (tester) async {

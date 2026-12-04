@@ -93,10 +93,15 @@ class _LyricsShareSheet extends HookConsumerWidget {
     );
     final fileName = 'cantique-${hymn.number}.png';
 
-    // « Un chant partagé »
-    void shared() => unawaited(
-      ref.read(journeyStepsProvider.notifier).reach(JourneyStep.lyricsShared),
-    );
+    // shared or saved: « Un chant partagé », then back to the hymn
+    void shared() {
+      unawaited(
+        ref.read(journeyStepsProvider.notifier).reach(JourneyStep.lyricsShared),
+      );
+      if (context.mounted) {
+        Navigator.of(context).pop();
+      }
+    }
 
     // the card as a story (9:16): on its color, darker
     Future<Uint8List?> image() async {

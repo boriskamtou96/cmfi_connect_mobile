@@ -13,6 +13,7 @@ import 'dart:ui' as ui;
 
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/core/utils/date_extensions.dart';
+import 'package:cmfi_connect/src/core/widgets/animated_progress_bar.dart';
 import 'package:cmfi_connect/src/core/widgets/goal_ring.dart';
 import 'package:cmfi_connect/src/features/authorities/domain/authority.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible.dart';
@@ -173,7 +174,18 @@ class _DemoBibleApi extends FakeBibleApi {
 
 /// Every zone the film expects, by screen.
 const _zones = <String, List<String>>{
-  'report': ['goalRing', 'week'],
+  'report': [
+    'goalRing',
+    'week',
+    'progress',
+    'day0',
+    'day1',
+    'day2',
+    'day3',
+    'day4',
+    'day5',
+    'day6',
+  ],
   'report_send': ['inAppButton'],
   'report_replied': ['reply'],
   'hymns': ['cover', 'keypad'],
@@ -293,6 +305,20 @@ void main() {
     await settleDemo(tester, posters);
     zone('report', 'goalRing', find.byType(GoalRing));
     zone('report', 'week', find.byType(WeekStrip));
+    // the « 4 sur 5 renseignés » bar (the first bar of the screen, above the
+    // ring), then the dot under each day of the week, Monday first
+    zone('report', 'progress', find.byType(AnimatedProgressBar));
+    final dots = find.descendant(
+      of: find.byType(WeekStrip),
+      // the dot is private to week_strip.dart: found by its type's name
+      matching: find.byWidgetPredicate(
+        (widget) => widget.runtimeType.toString() == '_Dot',
+      ),
+    );
+    expect(dots, findsNWidgets(7));
+    for (var i = 0; i < 7; i++) {
+      zone('report', 'day$i', dots.at(i));
+    }
     await shoot('report');
 
     // report_send

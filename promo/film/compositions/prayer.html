@@ -10,10 +10,11 @@
       inset: 0;
       overflow: hidden;
     }
+    /* placées et dimensionnées par le script (la grille 2 × 2, voir CARD) */
     .prayer-card {
       position: absolute;
-      width: 400px;
-      height: 500px;
+      left: 0;
+      top: 0;
       border-radius: 48px;
       overflow: hidden;
       box-shadow: 0 30px 60px rgba(6, 31, 64, 0.55);
@@ -99,7 +100,7 @@
   <div id="root" data-composition-id="prayer" data-width="1080" data-height="1920">
     <div class="film-night" id="prayer-night"></div>
 
-    <div class="prayer-card" id="prayer-card-morning" style="left: 130px; top: 660px">
+    <div class="prayer-card" id="prayer-card-morning">
       <div class="prayer-fill"></div>
       <div class="prayer-sheen"></div>
       <div class="prayer-icon">
@@ -117,7 +118,7 @@
       <div class="prayer-veil" id="prayer-veil-morning"></div>
     </div>
 
-    <div class="prayer-card" id="prayer-card-noon" style="left: 550px; top: 660px">
+    <div class="prayer-card" id="prayer-card-noon">
       <div class="prayer-fill"></div>
       <div class="prayer-sheen"></div>
       <div class="prayer-icon">
@@ -135,7 +136,7 @@
       <div class="prayer-veil" id="prayer-veil-noon"></div>
     </div>
 
-    <div class="prayer-card" id="prayer-card-evening" style="left: 130px; top: 1190px">
+    <div class="prayer-card" id="prayer-card-evening">
       <div class="prayer-fill"></div>
       <div class="prayer-sheen"></div>
       <div class="prayer-icon">
@@ -154,7 +155,7 @@
       <div class="prayer-veil" id="prayer-veil-evening"></div>
     </div>
 
-    <div class="prayer-card" id="prayer-card-night" style="left: 550px; top: 1190px">
+    <div class="prayer-card" id="prayer-card-night">
       <div class="prayer-fill"></div>
       <div class="prayer-sheen"></div>
       <div class="prayer-icon">
@@ -183,6 +184,26 @@
       const E = Film.ease;
       const moments = ["morning", "noon", "evening", "night"];
 
+      // La grille 2 × 2 de _RetreatGrid : centrée en largeur, son bas à 88 % de la hauteur de
+      // l'image (dans la zone title-safe), sous la carte de titre.
+      const CARD = { w: 400, h: 500, gapX: 20, gapY: 30 };
+      const gridW = 2 * CARD.w + CARD.gapX;
+      const gridH = 2 * CARD.h + CARD.gapY;
+      const left0 = Math.round((Film.WIDTH - gridW) / 2);
+      const top0 = Math.round(0.88 * Film.HEIGHT - gridH);
+      const cards = moments.map(function (m, i) {
+        const box = {
+          left: left0 + (i % 2) * (CARD.w + CARD.gapX),
+          top: top0 + Math.floor(i / 2) * (CARD.h + CARD.gapY),
+        };
+        const el = document.getElementById("prayer-card-" + m);
+        el.style.left = box.left + "px";
+        el.style.top = box.top + "px";
+        el.style.width = CARD.w + "px";
+        el.style.height = CARD.h + "px";
+        return box;
+      });
+
       // Les cartes montent, voilées de nuit (déjà visibles à la coupe)
       moments.forEach(function (m, i) {
         s.fromTo("#prayer-card-" + m, { y: 90, opacity: 0.5 }, { y: 0, opacity: 1, duration: M.slow, ease: E.emphasized }, i * M.stagger);
@@ -190,18 +211,14 @@
       s.titleCard(0.15);
 
       // Zoé : là où « authorities » l'a laissée (à droite de la réponse de Paul), puis de carte
-      // en carte. Elle se tient sur la carte, à droite de son icône.
-      s.zoe({ size: 170 });
-      const perches = moments.map(function (m) {
-        const c = document.getElementById("prayer-card-" + m);
-        return [parseFloat(c.style.left) + 250, parseFloat(c.style.top) + 220];
+      // en carte. Elle se tient sur la carte, à droite de son icône et au-dessus du nom
+      // (à 62,5 % de la largeur, 44 % de la hauteur).
+      const start = Film.handoff.authorities();
+      s.zoe({ size: start.size });
+      s.zoeAt(start.x, start.y, 0);
+      const perches = cards.map(function (c) {
+        return [c.left + 0.625 * CARD.w, c.top + 0.44 * CARD.h];
       });
-      // Sa place à la fin d'« authorities » : à droite de la zone `reply` de report_replied, dans
-      // le téléphone de cette scène (580 px de large, en haut à 700, centré ; bord de 19 px).
-      const reply = window.FilmRegions.report_replied.reply;
-      const k = 580 / Film.SCREEN_W;
-      const screenLeft = (1080 - 580) / 2;
-      s.zoeAt(screenLeft + (reply[0] + reply[2]) * k + 66, 700 + 19 + (reply[1] + reply[3]) * k, 0);
 
       const landings = [1.05, 2.05, 3.05, 4.05];
       moments.forEach(function (m, i) {

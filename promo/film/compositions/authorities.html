@@ -35,8 +35,6 @@
       position: absolute;
       left: 0;
       top: 0;
-      width: 132px;
-      height: 132px;
     }
     #authorities-plane > svg {
       display: block;
@@ -54,11 +52,11 @@
       background: var(--gold-light);
     }
     /* La notification, dessinée : l'icône de l'app (la marque sur la nuit), le titre, la réponse */
+    /* placée par le script : la largeur title-safe (80 % de l'image), sur le haut du téléphone */
     #authorities-notif {
       position: absolute;
-      left: 110px;
-      top: 600px;
-      width: 860px;
+      left: 0;
+      top: 0;
       display: flex;
       align-items: center;
       gap: 30px;
@@ -159,10 +157,11 @@
       const M = Film.motion;
       const E = Film.ease;
 
-      // Le même téléphone que « report » : la coupe à 11 s change l'écran, pas sa place.
-      const PHONE = { width: 580, top: 700 };
-      const send = s.phone("report_send", PHONE);
-      const replied = s.phone("report_replied", PHONE);
+      // Le téléphone commun (Film.PHONE), comme « report » : la coupe à 11 s change l'écran,
+      // pas sa place.
+      const send = s.phone("report_send");
+      const replied = s.phone("report_replied");
+      const f = Film.phoneFrame();
       s.mark();
 
       // ── Le bouton « Envoyer dans l'app » (avion en papier) qui s'enfonce
@@ -174,7 +173,7 @@
         '<div class="authorities-press" id="authorities-press"></div>' +
         '<div class="authorities-ripple" id="authorities-ripple"></div>';
       const press = document.getElementById("authorities-press");
-      press.style.backgroundImage = "url('assets/screens/report_send.png')";
+      press.style.backgroundImage = "url('" + shot.getAttribute("src") + "')";
       press.style.backgroundSize = shot.width + "px " + shot.height + "px";
       press.style.backgroundPosition = -b.left + "px " + -b.top + "px";
 
@@ -184,13 +183,13 @@
         '<div class="authorities-glow" id="authorities-glow"></div>' +
         '<div class="authorities-glow-ring" id="authorities-glow-ring"></div>';
 
-      // ── Zoé : là où « report » l'a laissée (sur le bord haut du téléphone)
-      s.zoe({ size: 170 });
-      const left = parseFloat(send.style.left);
-      s.zoeAt(left + PHONE.width + 38 - 130, PHONE.top + 2, 0);
+      // ── Zoé : là où « report » l'a laissée (sur le bord haut du téléphone), puis sur le bouton
+      const start = Film.handoff.report();
+      s.zoe({ size: start.size });
+      s.zoeAt(start.x, start.y, 0);
       const bf = s.atFrame("report_send", "inAppButton");
       const pressAt = 1.25;
-      s.zoeTo(bf.cx, bf.top + 4, pressAt, { flight: 0.8, lift: 70 });
+      s.zoeTo(bf.cx, bf.top, pressAt, { flight: 0.8, lift: 70 });
 
       s.titleCard(0.15);
 
@@ -202,11 +201,15 @@
 
       // ── L'avion part du bouton vers le haut, à droite, et sort de l'image
       const plane = document.getElementById("authorities-plane");
+      const PLANE = 132; // le côté de l'avion
+      plane.style.width = plane.style.height = PLANE + "px";
       gsap.set(plane, { xPercent: -50, yPercent: -50 });
-      const out = [1200, -160];
+      // il sort de l'image en haut à droite, tout entier
+      const out = [Film.WIDTH + PLANE, -PLANE];
       const go = pressAt + 0.25;
-      // il sort du bouton sur le côté droit (pas à travers Zoé), puis file vers le haut
-      const pop = [bf.cx + 130, bf.cy - 60];
+      // il sort du bouton sur le côté droit (pas à travers Zoé, posée dessus) : 2,2 largeurs
+      // de bouton à droite, une hauteur au-dessus ; puis il file vers le haut
+      const pop = [bf.cx + 2.2 * bf.width, bf.cy - bf.height];
       s.fromTo(plane, { x: bf.cx, y: bf.cy, scale: 0.3, opacity: 0, rotation: -10 },
         { x: pop[0], y: pop[1], scale: 1, opacity: 1, rotation: 0, duration: M.medium, ease: E.pop }, go);
       s.fromTo(plane, { x: pop[0] }, { x: out[0], duration: 0.85, ease: "power2.in" }, go + M.medium);
@@ -219,8 +222,8 @@
         gsap.set(sp, { xPercent: -50, yPercent: -50 });
         s.fromTo(sp, { x: pop[0], y: pop[1], opacity: 0, scale: 1 - i * 0.2 },
           { opacity: 0.9, duration: 0.05 }, go + M.medium + lag);
-        s.fromTo(sp, { x: pop[0] }, { x: out[0] - 60, duration: 0.85, ease: "power2.in", immediateRender: false }, go + M.medium + lag);
-        s.fromTo(sp, { y: pop[1] }, { y: out[1] + 60, duration: 0.85, ease: "power1.in", immediateRender: false }, go + M.medium + lag);
+        s.fromTo(sp, { x: pop[0] }, { x: out[0] - 0.45 * PLANE, duration: 0.85, ease: "power2.in", immediateRender: false }, go + M.medium + lag);
+        s.fromTo(sp, { y: pop[1] }, { y: out[1] + 0.45 * PLANE, duration: 0.85, ease: "power1.in", immediateRender: false }, go + M.medium + lag);
         s.fromTo(sp, { opacity: 0.9 }, { opacity: 0, duration: 0.5, ease: E.standard, immediateRender: false }, go + M.medium + lag + 0.3);
       }
 
@@ -229,15 +232,20 @@
       s.fromTo(replied, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: E.inOut }, cut);
       s.fromTo(send, { opacity: 1 }, { opacity: 0, duration: 0.05 }, cut + 0.3);
 
-      // Zoé quitte le bouton et se pose à droite de la réponse (elle la regarde)
-      const r = s.atFrame("report_replied", "reply");
-      const zoeDown = s.zoeTo(r.left + r.width + 66, r.top + r.height, 3.15, { flight: 0.75, lift: 40 });
+      // Zoé quitte le bouton et se pose à droite de la réponse (elle la regarde) : là où
+      // « prayer » la reprendra
+      const end = Film.handoff.authorities();
+      const zoeDown = s.zoeTo(end.x, end.y, 3.15, { flight: 0.75, lift: 40 });
 
-      // la notification descend du haut
+      // la notification : la largeur title-safe (80 % de l'image, centrée), son haut à 100 px
+      // au-dessus du téléphone (elle en recouvre le haut, sous la carte de titre)
       const notif = document.getElementById("authorities-notif");
-      // cachée tant qu'elle attend hors de l'image, puis elle tombe
+      notif.style.left = 0.1 * Film.WIDTH + "px";
+      notif.style.width = 0.8 * Film.WIDTH + "px";
+      notif.style.top = f.top - 100 + "px";
+      // cachée tant qu'elle attend au-dessus de l'image (une demi-hauteur plus haut), puis elle tombe
       s.fromTo(notif, { opacity: 0 }, { opacity: 1, duration: 0.01 }, 3.4);
-      s.fromTo(notif, { y: -900 }, { y: 0, duration: M.slow * 1.2, ease: E.emphasized }, 3.4);
+      s.fromTo(notif, { y: -0.5 * Film.HEIGHT }, { y: 0, duration: M.slow * 1.2, ease: E.emphasized }, 3.4);
       s.fromTo("#authorities-icon", { scale: 1 }, { scale: 1.08, duration: 0.14, ease: E.standard }, 3.85);
       s.fromTo("#authorities-icon", { scale: 1.08 }, { scale: 1, duration: M.medium, ease: E.pop }, 3.99);
 

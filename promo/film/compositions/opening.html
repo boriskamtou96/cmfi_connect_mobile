@@ -53,8 +53,10 @@
       const s = Film.scene("opening", tl);
       const M = Film.motion;
 
+      // où Zoé se pose à la fin : la scène suivante (report) part de là
+      const end = Film.handoff.opening;
       s.mark();
-      s.zoe({ size: 380 });
+      s.zoe({ size: end.size });
 
       // le grand anneau tourne lentement tout du long (3° par seconde)
       s.fromTo("#opening-halo", { rotation: -6 }, { rotation: 6, duration: 4, ease: "none" }, 0);
@@ -65,7 +67,7 @@
       // Zoé naît au centre de l'anneau, sort par son ouverture (en haut à droite)
       // et se pose sur l'anneau, en haut à gauche
       s.fromTo("#opening-zoe", { opacity: 0 }, { opacity: 1, duration: M.fast, ease: Film.ease.standard }, 0.95);
-      const landed = s.zoeTo(456, 922, 1.65, {
+      const landed = s.zoeTo(end.x, end.y, 1.65, {
         from: [560, 1110, 0.3],
         via: [700, 800],
         flight: 0.7,

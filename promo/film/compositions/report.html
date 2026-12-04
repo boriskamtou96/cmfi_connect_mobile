@@ -112,27 +112,24 @@
       const s = Film.scene("report", tl);
       const M = Film.motion;
       const E = Film.ease;
-      const NS = "http://www.w3.org/2000/svg";
 
-      // Le téléphone : la même place dans « report » et « authorities » (la coupe à 11 s est
-      // un changement d'écran dans le même téléphone).
-      const PHONE = { width: 580, top: 700 };
-      const phone = s.phone("report", PHONE);
+      // Le téléphone commun (Film.PHONE) : la coupe à 11 s change l'écran, pas le téléphone.
+      const phone = s.phone("report");
       const screen = phone.querySelector(".phone-screen");
-      const k = PHONE.width / Film.SCREEN_W; // px de l'image → px de l'écran affiché
+      const f = Film.phoneFrame();
 
-      // ── Les jours de la semaine : 7 colonnes égales dans la zone `week` ; le point du jour
-      // rempli est à 86,3 % de sa hauteur (mesuré sur l'image : colonnes de 1/7, points de
-      // 17 px de l'image). Lun.–ven. sont remplis (sam. et dim. sont à venir).
-      const week = s.at("report", "week");
-      const checkR = 30 * k; // un rond doré de 60 px de l'image, sur le point de 17 px
+      // ── Les jours de la semaine : un rond doré coché sur le point de chaque jour rempli
+      // (zones report.day0…day6, les points de WeekStrip) ; lun.–ven. sont remplis, sam. et
+      // dim. sont à venir. Le rond fait 3,6 fois le point.
       const checks = [];
       for (let i = 0; i < 5; i++) {
+        const dot = s.at("report", "day" + i);
+        const checkR = 1.8 * dot.width;
         const c = document.createElement("div");
         c.className = "report-check";
         c.id = "report-check-" + i;
-        c.style.left = week.left + ((i + 0.5) / 7) * week.width - checkR + "px";
-        c.style.top = week.top + 0.863 * week.height - checkR + "px";
+        c.style.left = dot.cx - checkR + "px";
+        c.style.top = dot.cy - checkR + "px";
         c.style.width = c.style.height = 2 * checkR + "px";
         c.innerHTML =
           '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 12.4l3.6 3.5l7.2-7.6" fill="none" stroke="#FFF4E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -140,23 +137,15 @@
         checks.push(c);
       }
 
-      // ── La barre « 4 sur 5 renseignés » : de la marge de gauche (celle de l'anneau) à la
-      // marge de droite, au-dessus de l'anneau. Mesuré sur l'image, en fractions de la zone
-      // `goalRing` : haut à 0,377 hauteur d'anneau au-dessus de lui, épaisseur 0,129.
-      const ring = s.at("report", "goalRing");
-      const bar = document.createElement("div");
-      bar.className = "report-bar";
-      bar.id = "report-bar";
-      bar.style.left = ring.left + "px";
-      bar.style.width = PHONE.width - 2 * ring.left + "px";
-      bar.style.top = ring.top - 0.377 * ring.height + "px";
-      bar.style.height = 0.129 * ring.height + "px";
+      // ── La barre « 4 sur 5 renseignés » (zone report.progress, sa piste entière)
+      const bar = s.overlay("report", "progress", { id: "report-bar", className: "report-bar" });
       bar.innerHTML = '<div class="report-bar-fill" id="report-bar-fill"></div>';
-      screen.appendChild(bar);
 
       // ── L'anneau des objectifs : GoalRing (trait = 11 % de la taille, départ en haut, sens des
       // aiguilles), dessiné sur la grille de la zone en px de l'image ; un disque du fond de
-      // l'écran cache l'anneau et le « 100 % » de la capture.
+      // l'écran cache l'anneau et le « 100 % » de la capture. Le texte suit la taille de l'anneau :
+      // GoalRing écrit à 0,26 × la taille puis FittedBox le réduit à la place libre ; on en
+      // retrouve 0,233 × la taille, la ligne de base à 0,082 × la taille sous le centre.
       const ringLayer = s.overlay("report", "goalRing");
       const size = window.FilmRegions.report.goalRing[2];
       const stroke = size * 0.11;
@@ -168,26 +157,33 @@
         '<circle cx="' + c0 + '" cy="' + c0 + '" r="' + r + '" fill="none" stroke="#DFE6EF" stroke-width="' + stroke + '"/>' +
         '<circle id="report-ring-arc" cx="' + c0 + '" cy="' + c0 + '" r="' + r + '" fill="none" stroke="#0A5EA8" stroke-width="' + stroke +
         '" stroke-linecap="round" stroke-opacity="0" pathLength="1" stroke-dasharray="0 1" transform="rotate(-90 ' + c0 + " " + c0 + ')"/>' +
-        '<text id="report-ring-value" data-layout-ignore x="' + c0 + '" y="' + (c0 + 13) + '" text-anchor="middle" font-size="37" fill="#0F1A2A">0 %</text>' +
+        '<text id="report-ring-value" data-layout-ignore x="' + c0 + '" y="' + (c0 + 0.082 * size) + '" text-anchor="middle" font-size="' + 0.233 * size + '" fill="#0F1A2A">0 %</text>' +
         "</svg>";
       const arc = document.getElementById("report-ring-arc");
       const ringValue = document.getElementById("report-ring-value");
 
       // ── La série : une bulle qui déborde du téléphone à droite, à la hauteur de l'anneau.
+      // Elle couvre les 17 % de droite de l'écran (sa marge, où rien n'est écrit à cette hauteur :
+      // seul le bout de la piste de la barre passe dessous) ; son haut, une hauteur d'anneau
+      // au-dessus du centre de l'anneau.
       const g = s.atFrame("report", "goalRing");
       const streak = document.getElementById("report-streak");
-      // sur le bord droit de l'écran, à la hauteur de l'anneau (elle ne cache que le bout de la
-      // piste de la barre, jamais un chiffre)
-      streak.style.left = 972 - 240 + "px"; // le bord droit sur la marge title-safe (972)
-      streak.style.top = Math.round(g.cy - 70) + "px";
+      streak.style.left = Math.round(f.screenLeft + 0.83 * f.width) + "px";
+      streak.style.top = Math.round(g.cy - g.height) + "px";
       const days = document.getElementById("report-streak-days");
 
-      // ── Zoé : elle arrive de l'ouverture (posée sur l'anneau, en grand) et se pose sur le
-      // bord haut du téléphone, à droite, sous la carte de titre.
-      s.zoe({ size: 170 });
-      const perch = [PHONE.width + 19 * 2 + parseFloat(phone.style.left) - 130, PHONE.top + 2];
-      s.zoeAt(456, 922, 0);
-      const landed = s.zoeTo(perch[0], perch[1], 1.05, { from: [456, 922, 380 / 170], flight: 1.0, lift: 10, flaps: 4 });
+      // ── Zoé : elle part de là où l'ouverture l'a posée (sur l'anneau, en grand) et se pose
+      // là où « authorities » la reprendra : sur le bord haut du téléphone, à droite.
+      const from = Film.handoff.opening;
+      const to = Film.handoff.report();
+      s.zoe({ size: to.size });
+      s.zoeAt(from.x, from.y, 0);
+      const landed = s.zoeTo(to.x, to.y, 1.05, {
+        from: [from.x, from.y, from.size / to.size],
+        flight: 1.0,
+        lift: 10,
+        flaps: 4,
+      });
 
       // le téléphone monte du bas de l'image (déjà visible à la coupe)
       s.fromTo(phone, { y: 520 }, { y: 0, duration: 0.9, ease: E.emphasized }, 0);
@@ -225,7 +221,8 @@
       s.fromTo(ringLayer, { scale: 1 }, { scale: 1.18, duration: 0.16, ease: E.standard }, 3.25);
       s.fromTo(ringLayer, { scale: 1.18 }, { scale: 1, duration: M.medium, ease: E.pop }, 3.41);
 
-      // 4. la série entre et roule jusqu'à 24 jours (Lora)
+      // 4. la série roule jusqu'à 24 jours (Lora) ; le compte part juste avant que la bulle se
+      // montre : jamais « 0 j » à côté du « 100 % »
       s.fromTo(streak, { opacity: 0, x: 60, scale: 0.85 }, { opacity: 1, x: 0, scale: 1, duration: M.slow, ease: E.pop }, 3.7);
       const streakN = { v: 0 };
       s.fromTo(
@@ -239,7 +236,7 @@
             days.textContent = String(Math.round(streakN.v));
           },
         },
-        3.9,
+        3.6,
       );
 
       // Zoé cligne des yeux pendant qu'on lit

@@ -153,13 +153,33 @@ test('Film.at ramène une zone de regions.json à la largeur de l’écran affic
   const window = { FilmRegions: { report: { goalRing: [64.5, 1290, 129, 258] } } };
   vm.runInNewContext(read('assets/film.js'), { window });
   const s = window.Film.scene('report', { fromTo() {} });
-  const box = s.at('report', 'goalRing'); // sans téléphone : 600 px de large
-  const k = 600 / 1290;
+  const box = s.at('report', 'goalRing'); // sans téléphone : la largeur de Film.PHONE
+  const k = window.Film.PHONE.width / 1290;
   assert.deepEqual(
     [box.left, box.top, box.width, box.height, box.cx, box.cy].map((v) => +v.toFixed(6)),
     [64.5 * k, 1290 * k, 129 * k, 258 * k, 129 * k, 1419 * k].map((v) => +v.toFixed(6)),
   );
   assert.throws(() => s.at('report', 'nope'), /zone inconnue : report\.nope/);
+});
+
+test('Film.phoneFrame et Film.frameZone : le téléphone centré, une zone en px de l’image', () => {
+  const window = { FilmRegions: { report_replied: { reply: [129, 2580, 645, 129] } } };
+  vm.runInNewContext(read('assets/film.js'), { window });
+  const { Film } = window;
+  const f = Film.phoneFrame({ width: 645, top: 100 });
+  assert.equal(f.left, Math.round((1080 - 645) / 2 - Film.BEZEL));
+  assert.equal(f.screenLeft, f.left + Film.BEZEL);
+  assert.equal(f.screenTop, 100 + Film.BEZEL);
+  assert.equal(f.height, 1398); // 645 × 2796 / 1290
+  assert.equal(f.right - f.left, 645 + 2 * Film.BEZEL);
+  const z = Film.frameZone('report_replied', 'reply', { width: 645, top: 100 });
+  assert.deepEqual([z.left, z.top, z.width, z.height], [f.screenLeft + 64.5, f.screenTop + 1290, 322.5, 64.5]);
+  // la place de Zoé à 18 s se lit sur la même zone, dans le téléphone par défaut
+  const r = Film.frameZone('report_replied', 'reply');
+  const h = Film.handoff.authorities();
+  assert.equal(h.y, r.top + r.height);
+  assert.ok(h.x > r.left + r.width);
+  assert.equal(Film.handoff.report().y, Film.phoneFrame().top);
 });
 
 test('Film.ease.emphasized suit la courbe d’AppMotion (0,05 ; 0,7 ; 0,1 ; 1)', () => {

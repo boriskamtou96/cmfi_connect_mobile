@@ -65,6 +65,8 @@
     medium: 0.45, // 260 ms
     slow: 0.65, // 380 ms
     celebration: 1.1, // 1 100 ms
+    // 50 ms × 1,7 comme le reste : 50 ms bruts feraient 1,5 image à 30 i/s, une cascade
+    // lue comme simultanée (choix validé à la revue de Task 5)
     stagger: 0.085, // 50 ms
   };
   var ease = {
@@ -99,6 +101,90 @@
     if (!r) throw new Error('assets/screens/regions.js manque : npm run screens');
     return r;
   }
+
+  /** Le bord du téléphone autour de l'écran : padding 16 + bord 3 (film.css, .phone). */
+  var BEZEL = 19;
+
+  /**
+   * Le téléphone des scènes à écran, à la même place d'une scène à l'autre : une coupe change
+   * l'écran, pas le téléphone (Zoé ne saute pas). 580 px de large, en haut à 700 : Zoé tient
+   * sur son bord haut sous la carte de titre, et tout l'écran (jusqu'à la réponse de
+   * report_replied, en bas) reste dans l'image.
+   */
+  var PHONE = { width: 580, top: 700 };
+
+  /** La taille de Zoé (côté de sa grille) dans les scènes à téléphone. */
+  var ZOE_SIZE = 170;
+
+  /**
+   * La place d'un téléphone dans l'image, sans DOM : `o.width` (largeur de l'écran affiché),
+   * `o.left`, `o.top` (le téléphone, bord compris ; centré et PHONE.top par défaut).
+   */
+  function phoneFrame(o) {
+    o = o || {};
+    var width = o.width || PHONE.width;
+    var height = Math.round((width * SCREEN_H) / SCREEN_W);
+    var left = o.left != null ? o.left : Math.round((1080 - width) / 2 - BEZEL);
+    var top = o.top != null ? o.top : PHONE.top;
+    return {
+      width: width, // l'écran affiché
+      height: height,
+      k: width / SCREEN_W, // px de l'image → px de l'écran affiché
+      left: left, // le téléphone, bord compris
+      top: top,
+      outerWidth: width + 2 * BEZEL,
+      outerHeight: height + 2 * BEZEL,
+      right: left + width + 2 * BEZEL,
+      bottom: top + height + 2 * BEZEL,
+      screenLeft: left + BEZEL, // l'écran dans l'image
+      screenTop: top + BEZEL,
+    };
+  }
+
+  /** Une zone de regions.json en px d'un écran affiché à `width` : { left, top, width, height, cx, cy }. */
+  function zoneBox(screenId, zone, width) {
+    var r = regions()[screenId] && regions()[screenId][zone];
+    if (!r) throw new Error('zone inconnue : ' + screenId + '.' + zone);
+    var k = width / SCREEN_W;
+    var box = { left: r[0] * k, top: r[1] * k, width: r[2] * k, height: r[3] * k };
+    box.cx = box.left + box.width / 2;
+    box.cy = box.top + box.height / 2;
+    return box;
+  }
+
+  /** La même zone en px de l'image du film, pour un téléphone placé par `o` (phoneFrame). */
+  function frameZone(screenId, zone, o) {
+    var f = phoneFrame(o);
+    var b = zoneBox(screenId, zone, f.width);
+    return {
+      left: b.left + f.screenLeft,
+      top: b.top + f.screenTop,
+      width: b.width,
+      height: b.height,
+      cx: b.cx + f.screenLeft,
+      cy: b.cy + f.screenTop,
+    };
+  }
+
+  /**
+   * Où Zoé passe d'une scène à la suivante : la scène qui finit la pose là, la suivante part
+   * de là (x, y = ses pattes ; size = sa taille). Une seule source pour les deux côtés d'une coupe.
+   */
+  var handoff = {
+    // 4 s : la fin de l'ouverture, Zoé posée sur l'anneau de la marque, en haut à gauche
+    opening: { x: 456, y: 922, size: 380 },
+    // 11 s : sur le bord haut du téléphone, à droite (un cinquième de sa largeur avant le bord)
+    report: function () {
+      var f = phoneFrame();
+      return { x: f.right - 0.21 * f.outerWidth, y: f.top, size: ZOE_SIZE };
+    },
+    // 18 s : à droite de la réponse de Paul (report_replied.reply), ses pattes sur le bas de la
+    // zone, à 0,39 de sa taille du bord (elle la regarde : elle regarde à gauche)
+    authorities: function () {
+      var r = frameZone('report_replied', 'reply');
+      return { x: r.left + r.width + 0.39 * ZOE_SIZE, y: r.top + r.height, size: ZOE_SIZE };
+    },
+  };
 
   /**
    * Lie le cadre à une scène : `id` est l'id de la scène (timeline.js), `tl` sa timeline en pause.
@@ -171,14 +257,16 @@
     /**
      * L'écran `screenId` dans un téléphone simple. Remplit #<id>-phone-<screenId> s'il est dans le
      * HTML, sinon le crée dans #<id>-stage (ou `o.parent`). `o.width` : largeur de l'écran affiché
-     * (600 par défaut) ; `o.left`, `o.top` : place du téléphone dans l'image (centré, 560 en haut).
-     * Rend l'élément .phone ; ses calques vont dans `.phone-screen` (voir `at`, `overlay`).
+     * (PHONE.width par défaut) ; `o.left`, `o.top` : place du téléphone dans l'image (centré,
+     * PHONE.top par défaut ; voir phoneFrame). Rend l'élément .phone ; ses calques vont dans
+     * `.phone-screen` (voir `at`, `overlay`).
      */
     function phone(screenId, o) {
       o = o || {};
-      var width = o.width || 600;
-      var bezel = 19; // padding 16 + bord 3 (film.css)
-      var height = Math.round((width * SCREEN_H) / SCREEN_W);
+      var f = phoneFrame(o);
+      var width = f.width;
+      var bezel = BEZEL;
+      var height = f.height;
       var elId = o.id || id + '-phone-' + screenId;
       var el = document.getElementById(elId);
       if (!el) {
@@ -187,8 +275,8 @@
         (o.parent || byId(id + '-stage')).appendChild(el);
       }
       el.classList.add('phone');
-      var left = o.left != null ? o.left : Math.round((1080 - width) / 2 - bezel);
-      var top = o.top != null ? o.top : 560;
+      var left = f.left;
+      var top = f.top;
       el.style.left = left + 'px';
       el.style.top = top + 'px';
       el.innerHTML =
@@ -204,14 +292,8 @@
      * l'écran affiché, à poser dans `.phone-screen` : { left, top, width, height, cx, cy }.
      */
     function at(screenId, zone) {
-      var r = regions()[screenId] && regions()[screenId][zone];
-      if (!r) throw new Error('zone inconnue : ' + screenId + '.' + zone);
       var p = phones[screenId];
-      var k = (p ? p.width : 600) / SCREEN_W;
-      var box = { left: r[0] * k, top: r[1] * k, width: r[2] * k, height: r[3] * k };
-      box.cx = box.left + box.width / 2;
-      box.cy = box.top + box.height / 2;
-      return box;
+      return zoneBox(screenId, zone, p ? p.width : PHONE.width);
     }
 
     /** Comme `at`, mais en px de l'image du film (le téléphone à sa place de départ). */
@@ -413,6 +495,12 @@
     FPS: 30,
     SCREEN_W: SCREEN_W,
     SCREEN_H: SCREEN_H,
+    BEZEL: BEZEL,
+    PHONE: PHONE,
+    ZOE_SIZE: ZOE_SIZE,
+    phoneFrame: phoneFrame,
+    frameZone: frameZone,
+    handoff: handoff,
     colors: colors,
     motion: motion,
     ease: ease,

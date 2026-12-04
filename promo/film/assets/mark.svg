@@ -1,15 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
   <!-- La marque de CMFI Connect sur fond sombre, comme CmfiLogoPainter.paintMark(onDark: true)
        (lib/src/core/widgets/cmfi_logo.dart), grille 100 × 100 : l'anneau ouvert en haut à droite
-       (rayon 26,2, trait 8,2, de -38° sur 316°), crème au lieu du blanc, et la croix d'or.
+       (rayon 26,2, trait 8,2, de -38° sur 316°), blanc sur fond sombre, et la croix d'or
+       (_goldLight : #FBE2A0 → #E2A93B).
        L'anneau est un trait de longueur 1 (pathLength) pour être dessiné par stroke-dashoffset. -->
   <defs>
     <linearGradient id="mark-gold" gradientUnits="userSpaceOnUse" x1="40" y1="35" x2="60" y2="65">
-      <stop offset="0" stop-color="#F6D27A"/>
+      <stop offset="0" stop-color="#FBE2A0"/>
       <stop offset="1" stop-color="#E2A93B"/>
     </linearGradient>
   </defs>
-  <path id="mark-ring" d="M70.646 33.870A26.2 26.2 0 1 1 53.646 24.055" pathLength="1" fill="none" stroke="#FFF4E0" stroke-width="8.2" stroke-linecap="round"/>
+  <path id="mark-ring" d="M70.646 33.870A26.2 26.2 0 1 1 53.646 24.055" pathLength="1" fill="none" stroke="#FFFFFF" stroke-width="8.2" stroke-linecap="round"/>
   <g id="mark-cross" data-origin="50 50">
     <rect x="46.5" y="35.35" width="7" height="29.3" rx="3.5" fill="url(#mark-gold)"/>
     <rect x="40.45" y="43.55" width="19.1" height="7" rx="3.5" fill="url(#mark-gold)"/>

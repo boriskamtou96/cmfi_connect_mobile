@@ -98,10 +98,35 @@ test('mark.svg : l’anneau en trait de longueur 1 et la croix d’or', () => {
   assert.match(svg, /<g id="mark-cross"/);
 });
 
-test('les couleurs sont celles de la palette (et leurs transparences)', () => {
+/** Les couleurs (#rrggbb, en minuscules) d'un SVG, commentaires retirés. */
+function svgColors(path) {
+  const src = read(path).replace(/<!--[\s\S]*?-->/g, '');
+  return new Set([...src.matchAll(/#([0-9a-f]{6})\b/gi)].map((m) => m[1].toLowerCase()));
+}
+
+/** Les couleurs Color(0xFFrrggbb) d'un fichier Dart de l'app. */
+function dartColors(path) {
+  const src = readFileSync(join(film, '..', '..', path), 'utf8');
+  return new Set([...src.matchAll(/Color\(0xFF([0-9A-F]{6})\)/gi)].map((m) => m[1].toLowerCase()));
+}
+
+test('Zoé a les couleurs de DoveMascot, la marque celles de CmfiLogoPainter', () => {
+  const dove = dartColors('lib/src/core/widgets/dove_mascot.dart');
+  for (const c of svgColors('assets/zoe.svg')) assert.ok(dove.has(c), `zoe.svg : #${c} absent de DovePainter`);
+  // la pose joy : plume, ventre, aile, contour, bec, joue
+  assert.deepEqual([...svgColors('assets/zoe.svg')].sort(), ['12355e', 'dceefb', 'dde8f4', 'e2a93b', 'f5b5a5', 'ffffff']);
+  const logo = dartColors('lib/src/core/widgets/cmfi_logo.dart');
+  logo.add('ffffff'); // Colors.white, l'anneau sur fond sombre
+  for (const c of svgColors('assets/mark.svg')) assert.ok(logo.has(c), `mark.svg : #${c} absent de CmfiLogoPainter`);
+  // onDark : l'anneau blanc, la croix en _goldLight
+  assert.deepEqual([...svgColors('assets/mark.svg')].sort(), ['e2a93b', 'fbe2a0', 'ffffff']);
+});
+
+test('le cadre et les scènes n’utilisent que la palette (et ses transparences)', () => {
   const palette = new Set(['061f40', '0a5ea8', 'e2a93b', 'f6d27a', 'fff4e0']);
   const rgb = new Set(['6,31,64', '10,94,168', '226,169,59', '246,210,122', '255,244,224']);
-  const files = ['assets/zoe.svg', 'assets/mark.svg', 'assets/film.css', 'index.html',
+  // Zoé et la marque gardent les couleurs de l'app (test précédent)
+  const files = ['assets/film.css', 'index.html',
     ...readdirSync(join(film, 'compositions')).map((f) => `compositions/${f}`)];
   for (const file of files) {
     const src = read(file);

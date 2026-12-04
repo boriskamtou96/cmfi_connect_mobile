@@ -3040,6 +3040,14 @@
     "editions": "الدورات",
     "allOfCategory": "كل الرسائل",
     "backToShelves": "العودة إلى أقسام {name}",
+    "shelvesCount(plural, param=n)": {
+      "zero": "لا أقسام",
+      "one": "قسم واحد",
+      "two": "قسمان",
+      "few": "{n} أقسام",
+      "many": "{n} قسمًا",
+      "other": "{n} قسم"
+    },
     "editionsCount(plural, param=n)": {
       "zero": "لا دورات",
       "one": "دورة واحدة",

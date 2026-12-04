@@ -145,64 +145,93 @@ void main() {
     expect(TeachingCategory.fromJson({'name': 'UMPJ'}).children, isEmpty);
   });
 
-  Future<void> openTeachings(WidgetTester tester) async {
-    await pumpApp(tester, token: 't', teachingsApi: _UmpjApi());
+  Future<TestApp> openTeachings(WidgetTester tester) async {
+    final app = await pumpApp(tester, token: 't', teachingsApi: _UmpjApi());
     await openMenu(tester);
     await scrollTo(tester, inMenu('Enseignements'));
     await tester.tap(inMenu('Enseignements'));
     await tester.pumpAndSettle();
+    return app;
   }
 
-  testWidgets('the UMPJ lists its courses before their messages', (
+  Finder chip(String name) => find.widgetWithText(ChoiceChip, name);
+
+  testWidgets('every level is a row of cards: categories, courses, editions', (
     tester,
   ) async {
     await openTeachings(tester);
 
-    // the courses stay hidden under their parent
+    // « Tous »: a card per category, its courses hidden
+    expect(find.text('3 messages · 2 rubriques'), findsOneWidget);
+    expect(find.text('Afficher 3 messages'), findsOneWidget);
+    expect(find.text('Afficher 1 message'), findsOneWidget);
     expect(find.text('Louange'), findsNothing);
-    await tester.tap(find.text('UMPJ'));
-    await tester.pumpAndSettle();
 
-    // its courses with what they hold, no message yet
+    // the UMPJ: a card per course with messages
+    await tester.tap(chip('UMPJ'));
+    await tester.pumpAndSettle();
     expect(find.text('Louange'), findsOneWidget);
     expect(find.text('2 messages · 2 éditions'), findsOneWidget);
     expect(find.text('Prière'), findsOneWidget);
-    expect(find.text('1 message'), findsOneWidget);
     expect(find.text('Étudiants'), findsNothing);
     expect(find.text('Le sacrifice de louange'), findsNothing);
-    expect(find.text('UMPJ Ministres de Priere1'), findsNothing);
-    expect(find.text('Jour 1, message 1'), findsNothing);
+    expect(find.text('Voir les 3 messages de UMPJ'), findsOneWidget);
 
-    // a course: its messages, and a row to the other courses
-    await tester.tap(find.text('Prière'));
-    await tester.pumpAndSettle();
-    expect(find.text('UMPJ Ministres de Priere1'), findsOneWidget);
-    expect(find.text('2 messages · 2 éditions'), findsNothing);
-    expect(find.text('Louange'), findsOneWidget);
-
-    // another course, held every year: its latest edition, like a season
+    // a course held every year: a card per edition, the latest first
     await tester.tap(find.text('Louange'));
     await tester.pumpAndSettle();
     expect(find.text('UMPJ de la louange 2026'), findsOneWidget);
-    expect(find.text('Le sacrifice de louange'), findsOneWidget);
+    expect(find.text('UMPJ de la louange 2025'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text('UMPJ de la louange 2026')).dy,
+      lessThan(tester.getTopLeft(find.text('UMPJ de la louange 2025')).dy),
+    );
     expect(find.text('La puissance de la louange'), findsNothing);
-    expect(find.text('UMPJ Ministres de Priere1'), findsNothing);
+    expect(find.text('Voir les 2 messages de Louange'), findsOneWidget);
 
-    // back: the list of the courses, then the screen closes
+    // an edition: its messages
+    await tester.tap(find.text('UMPJ de la louange 2025'));
+    await tester.pumpAndSettle();
+    expect(find.text('La puissance de la louange'), findsOneWidget);
+    expect(find.text('Le sacrifice de louange'), findsNothing);
+
+    // back: the editions, the courses, then the screen closes
+    await tester.tap(find.byTooltip('Retour').last);
+    await tester.pumpAndSettle();
+    expect(find.text('UMPJ de la louange 2026'), findsOneWidget);
+    expect(find.text('La puissance de la louange'), findsNothing);
     await tester.tap(find.byTooltip('Retour').last);
     await tester.pumpAndSettle();
     expect(find.text('2 messages · 2 éditions'), findsOneWidget);
-    expect(find.text('Le sacrifice de louange'), findsNothing);
     await tester.tap(find.byTooltip('Retour').last);
     await tester.pumpAndSettle();
     expect(find.text('2 messages · 2 éditions'), findsNothing);
+  });
+
+  testWidgets('a category card plays its messages', (tester) async {
+    final app = await openTeachings(tester);
+    await tester.tap(find.text('Écouter').first);
+    await tester.pumpAndSettle();
+    expect(app.player.opened.single.teaching.categorySlug, startsWith('umpj'));
+  });
+
+  testWidgets('a course with one message opens it; chips go to the others', (
+    tester,
+  ) async {
+    await openTeachings(tester);
+    await tester.tap(chip('UMPJ'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Prière'));
+    await tester.pumpAndSettle();
+    expect(find.text('UMPJ Ministres de Priere1'), findsOneWidget);
+    expect(chip('Louange'), findsOneWidget);
   });
 
   testWidgets('the courses lead to all the messages of the UMPJ', (
     tester,
   ) async {
     await openTeachings(tester);
-    await tester.tap(find.text('UMPJ'));
+    await tester.tap(chip('UMPJ'));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Voir les 3 messages de UMPJ'));
@@ -220,7 +249,7 @@ void main() {
 
   testWidgets('a search inside the UMPJ shows its messages', (tester) async {
     await openTeachings(tester);
-    await tester.tap(find.text('UMPJ'));
+    await tester.tap(chip('UMPJ'));
     await tester.pumpAndSettle();
 
     await tester.tap(find.byTooltip('Rechercher'));

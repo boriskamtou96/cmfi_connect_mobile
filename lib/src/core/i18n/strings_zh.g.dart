@@ -1634,6 +1634,9 @@ class _Translations$teachings$zh extends Translations$teachings$fr {
 	@override String get editions => '届次';
 	@override String get allOfCategory => '全部信息';
 	@override String backToShelves({required Object name}) => '返回${name}的分类';
+	@override String shelvesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '${n} 个分类',
+	);
 	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '${n} 届',
 	);
@@ -7967,6 +7970,7 @@ extension on TranslationsZh {
 			'teachings.editions' => '届次',
 			'teachings.allOfCategory' => '全部信息',
 			'teachings.backToShelves' => ({required Object name}) => '返回${name}的分类',
+			'teachings.shelvesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 个分类', ), 
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 届', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '查看${name}的全部 ${n} 篇信息', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '另有 ${n} 篇信息不在本届', other: '另有 ${n} 篇信息不在本届', ), 
@@ -8471,9 +8475,9 @@ extension on TranslationsZh {
 			'finances.advice.over100' => ({required Object percent}) => '合计超过 100%：请减去 ${percent}。',
 			'finances.advice.apply' => '应用',
 			'finances.advice.applied' => '计划已应用',
-			'finances.advice.needIncome' => '建议计划分配的是本月收入：请先记下你的收入。',
 			_ => null,
 		} ?? switch (path) {
+			'finances.advice.needIncome' => '建议计划分配的是本月收入：请先记下你的收入。',
 			'finances.advice.noteIncome' => '记下我的收入',
 			'finances.advice.fixedKept' => ({required Object amount}) => '保留固定金额：${amount}',
 			'finances.advice.percentFor' => ({required Object name}) => '百分比：${name}',
@@ -8985,9 +8989,9 @@ extension on TranslationsZh {
 			'tour.spaces.events' => '活动',
 			'tour.spaces.donate' => '奉献',
 			'tour.spaces.premium' => 'Premium',
-			'tour.spaces.documents' => '我们的文档',
 			_ => null,
 		} ?? switch (path) {
+			'tour.spaces.documents' => '我们的文档',
 			'tour.spaces.notifications' => '通知',
 			'tour.steps.homeDay.title' => '一眼看清你的一天',
 			'tour.steps.homeDay.text' => '金色圆环随着你的每日汇报逐渐填满。旁边是你的目标、退修祷告、连续天数和本周的每一天。',

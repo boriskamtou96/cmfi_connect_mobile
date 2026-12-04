@@ -1,5 +1,6 @@
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/features/teachings/domain/teaching.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
@@ -56,7 +57,9 @@ void main() {
     await tester.tap(inMenu('Enseignements'));
     await tester.pumpAndSettle();
     // the category opens its edition
-    await tester.tap(find.text('Croisades de prière et de jeûne'));
+    await tester.tap(
+      find.widgetWithText(ChoiceChip, 'Croisades de prière et de jeûne'),
+    );
     await tester.pumpAndSettle();
     return app;
   }

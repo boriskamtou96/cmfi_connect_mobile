@@ -2656,6 +2656,10 @@
     "editions": "Ediciones",
     "allOfCategory": "Todos los mensajes",
     "backToShelves": "Volver a las secciones de {name}",
+    "shelvesCount(plural, param=n)": {
+      "one": "{n} sección",
+      "other": "{n} secciones"
+    },
     "editionsCount(plural, param=n)": {
       "one": "{n} edición",
       "other": "{n} ediciones"

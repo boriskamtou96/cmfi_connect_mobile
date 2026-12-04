@@ -1808,7 +1808,10 @@
     "colors": "Colores",
     "photoN": "Imagen {n}",
     "colorN": "Color {n}",
-    "ownPhoto": "Tu foto"
+    "ownPhoto": "Tu foto",
+    "style": "Estilo",
+    "styleQuote": "Cita",
+    "styleCard": "Tarjeta"
   },
   "bible": {
     "title": "Biblia",

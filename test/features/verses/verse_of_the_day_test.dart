@@ -5,6 +5,7 @@ import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/core/services/current_day.dart';
 import 'package:cmfi_connect/src/core/theme/app_icons.dart';
 import 'package:cmfi_connect/src/core/widgets/verse_share/verse_share_background.dart';
+import 'package:cmfi_connect/src/core/widgets/verse_share/verse_share_style.dart';
 import 'package:cmfi_connect/src/features/home/presentation/home_screen.dart';
 import 'package:cmfi_connect/src/features/verses/application/verse_of_the_day.dart';
 import 'package:cmfi_connect/src/features/verses/domain/verse.dart';
@@ -67,7 +68,29 @@ void main() {
 
     await tester.tap(find.byTooltip('Partager le verset'));
     await tester.pumpAndSettle();
-    // the card to share: its name, the verse, where it comes from, the app
+    // « Citation » by default: the verse between quotation marks, its
+    // reference and the app; not the Bible it comes from
+    final quote = '«\u00a0${today['text']}\u00a0»';
+    expect(
+      app.container.read(verseShareStyleChoiceProvider),
+      VerseShareStyle.quote,
+    );
+    expect(find.text(quote), findsOneWidget);
+    expect(find.text(today['ref'] as String), findsNWidgets(2));
+    expect(find.text('VERSET DU JOUR'), findsNothing);
+    expect(find.text('CMFI Connect'), findsOneWidget);
+    // the Bible stays on the card of the home, not on the image
+    expect(find.text('Louis Segond 1910'), findsOneWidget);
+
+    // « Carte »: its name, the verse, where it comes from, the app; kept
+    // for the next time
+    await tester.tap(find.text('Carte'));
+    await tester.pumpAndSettle();
+    expect(
+      app.container.read(verseShareStyleChoiceProvider),
+      VerseShareStyle.card,
+    );
+    expect(find.text(quote), findsNothing);
     expect(find.text('VERSET DU JOUR'), findsOneWidget);
     expect(find.text(today['text'] as String), findsNWidgets(2));
     expect(find.text(today['ref'] as String), findsNWidgets(2));

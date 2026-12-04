@@ -1094,6 +1094,9 @@ class _Translations$verses$en extends Translations$verses$fr {
 	@override String photoN({required Object n}) => 'Image ${n}';
 	@override String colorN({required Object n}) => 'Color ${n}';
 	@override String get ownPhoto => 'Your photo';
+	@override String get style => 'Style';
+	@override String get styleQuote => 'Quote';
+	@override String get styleCard => 'Card';
 }
 
 // Path: bible
@@ -6697,6 +6700,9 @@ extension on TranslationsEn {
 			'verses.photoN' => ({required Object n}) => 'Image ${n}',
 			'verses.colorN' => ({required Object n}) => 'Color ${n}',
 			'verses.ownPhoto' => 'Your photo',
+			'verses.style' => 'Style',
+			'verses.styleQuote' => 'Quote',
+			'verses.styleCard' => 'Card',
 			'bible.title' => 'Bible',
 			'bible.books' => 'Books',
 			'bible.oldTestament' => 'Old Testament',
@@ -6814,11 +6820,11 @@ extension on TranslationsEn {
 			'bible.listen.variants' => 'Recording',
 			'bible.listen.variantMain' => 'Main version',
 			'bible.listen.variantVoice' => 'Voice only',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.read' => 'Read',
 			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'The Trésorsonore voice reads the Louis Segond 1910.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.music' => 'Background music',
 			'bible.listen.noMusic' => 'No music',
 			'bible.listen.musicLow' => 'Low',
@@ -7328,11 +7334,11 @@ extension on TranslationsEn {
 			'memorize.later' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} day', other: '${n} days', ), 
 			'memorize.doneTitle' => 'Reviews done!',
 			'memorize.doneText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'You reviewed ${n} verse. May the Word dwell in you!', other: 'You reviewed ${n} verses. May the Word dwell in you!', ), 
+			_ => null,
+		} ?? switch (path) {
 			'memorize.back' => 'Back',
 			'memorize.reminderTitle' => 'Your verses to review',
 			'memorize.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} verse is waiting for you today.', other: '${n} verses are waiting for you today.', ), 
-			_ => null,
-		} ?? switch (path) {
 			'memorize.reminderChannel' => 'Memorization',
 			'memorize.homeTitle' => 'Verses to review',
 			'memorize.homeText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} verse waiting', other: '${n} verses waiting', ), 
@@ -7842,11 +7848,11 @@ extension on TranslationsEn {
 			'tour.spaces.events' => 'Events',
 			'tour.spaces.donate' => 'Give',
 			'tour.spaces.premium' => 'Premium',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.documents' => 'Our documents',
 			'tour.spaces.notifications' => 'Notifications',
 			'tour.steps.homeDay.title' => 'Your day at a glance',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.homeDay.text' => 'The golden ring fills up with your daily report. Beside it: your goals, your retreats, your streak and the days of your week.',
 			'tour.steps.homeReport.title' => 'Today\'s report',
 			'tour.steps.homeReport.text' => 'Start it here, or pick it up where you left off. It saves even without a connection.',

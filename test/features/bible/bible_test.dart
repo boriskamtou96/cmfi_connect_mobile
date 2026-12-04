@@ -158,8 +158,12 @@ void main() {
     await tapVerse(tester, 'Car Dieu a tant aimé');
     await tester.tap(find.byTooltip('Partager'));
     await tester.pumpAndSettle();
-    // like the verse of the day: an image to make, or the text
-    expect(find.text('BIBLE'), findsOneWidget);
+    // like the verse of the day: an image to make (« Citation »), or the
+    // text
+    expect(
+      find.textContaining('«\u00a0Car Dieu a tant aimé le monde'),
+      findsOneWidget,
+    );
     expect(find.text("Partager l'image"), findsOneWidget);
     await tester.tap(find.text('Partager le texte'));
     await tester.pumpAndSettle();

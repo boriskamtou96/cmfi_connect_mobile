@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:typed_data';
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -20,6 +21,7 @@ import '../cmfi_logo.dart';
 import '../photo_kit.dart';
 import 'verse_backgrounds.dart';
 import 'verse_share_background.dart';
+import 'verse_share_style.dart';
 
 /// A verse to share (the verse of the day, or verses of the Bible): what
 /// the image shows, the words sent with the image (its link, the invitation
@@ -87,6 +89,7 @@ class _VerseShareSheet extends HookConsumerWidget {
     // the member's own photo, for this share only
     final own = useState<Uint8List?>(null);
     final ownChosen = useState(false);
+    final style = ref.watch(verseShareStyleChoiceProvider);
     final background = switch (own.value) {
       final bytes? when ownChosen.value => VerseBackground.own(bytes),
       _ => verseBackgroundOf(ref.watch(verseShareBackgroundProvider)),
@@ -205,10 +208,41 @@ class _VerseShareSheet extends HookConsumerWidget {
             Center(
               child: RepaintBoundary(
                 key: key,
-                child: _VerseImage(share: share, background: background),
+                child: switch (style) {
+                  VerseShareStyle.quote => _QuoteImage(
+                    share: share,
+                    background: background,
+                  ),
+                  VerseShareStyle.card => _VerseImage(
+                    share: share,
+                    background: background,
+                  ),
+                },
               ),
             ),
             const SizedBox(height: AppSpacing.lg),
+            _BackgroundLabel(t.verses.style),
+            const SizedBox(height: AppSpacing.sm),
+            SegmentedButton<VerseShareStyle>(
+              showSelectedIcon: false,
+              segments: [
+                ButtonSegment(
+                  value: VerseShareStyle.quote,
+                  label: Text(t.verses.styleQuote),
+                ),
+                ButtonSegment(
+                  value: VerseShareStyle.card,
+                  label: Text(t.verses.styleCard),
+                ),
+              ],
+              selected: {style},
+              onSelectionChanged: (chosen) => unawaited(
+                ref
+                    .read(verseShareStyleChoiceProvider.notifier)
+                    .choose(chosen.single),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.md),
             _BackgroundLabel(t.verses.photos),
             const SizedBox(height: AppSpacing.sm),
             SizedBox(
@@ -437,7 +471,166 @@ class _OwnPhotoChoice extends StatelessWidget {
   }
 }
 
-/// The square card shared (redrawn on 12/11/2026, a background to choose
+/// « Citation » (04/12/2026, from a quote card the member liked): the words
+/// alone, large, white and centred in Lora between quotation marks, on the
+/// photo blurred soft under a light veil (or the two colors), the reference
+/// in Lora italic under them, then the app (its mark and its name, small;
+/// not the Bible). The link of the app goes with the image, as its caption.
+class _QuoteImage extends StatelessWidget {
+  const _QuoteImage({required this.share, required this.background});
+
+  final VerseShare share;
+  final VerseBackground background;
+
+  @override
+  Widget build(BuildContext context) {
+    final photo = background.image();
+    final long = share.text.length;
+    final size = long > 260
+        ? 15.0
+        : long > 180
+        ? 17.0
+        : long > 110
+        ? 20.0
+        : 24.0;
+    // the marks of the app's language
+    final quoted = switch (Localizations.localeOf(context).languageCode) {
+      'fr' => '«\u00a0${share.text}\u00a0»',
+      'de' => '„${share.text}“',
+      _ => '“${share.text}”',
+    };
+    const glow = [Shadow(color: Color(0x73000000), blurRadius: 10)];
+
+    return Container(
+      width: 320,
+      height: 320,
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: AppColors.night,
+        gradient: photo != null
+            ? null
+            : LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: background.colors,
+              ),
+      ),
+      child: Stack(
+        children: [
+          if (photo != null) ...[
+            // the photo out of focus, like a quote over autumn leaves; a
+            // little larger so the blur keeps the edges full
+            Positioned.fill(
+              child: ImageFiltered(
+                imageFilter: ImageFilter.blur(sigmaX: 7, sigmaY: 7),
+                child: Transform.scale(
+                  scale: 1.12,
+                  child: Image(
+                    image: photo,
+                    fit: BoxFit.cover,
+                    alignment: background.alignment,
+                    excludeFromSemantics: true,
+                    gaplessPlayback: true,
+                  ),
+                ),
+              ),
+            ),
+            // a light veil, darker at the edges: the white words stay easy
+            // to read on any photo
+            const Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    radius: 0.95,
+                    colors: [Color(0x66000000), Color(0x99000000)],
+                  ),
+                ),
+              ),
+            ),
+          ],
+          Padding(
+            padding: const EdgeInsets.fromLTRB(28, 26, 28, 22),
+            child: Column(
+              children: [
+                // a long passage gets smaller rather than overflowing
+                Expanded(
+                  child: LayoutBuilder(
+                    builder: (context, box) => Center(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: SizedBox(
+                          width: box.maxWidth,
+                          child: Text(
+                            quoted,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontFamily: 'Lora',
+                              fontSize: size,
+                              height: 1.3,
+                              color: Colors.white,
+                              shadows: photo == null ? null : glow,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Text(
+                  share.reference,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: 'Lora',
+                    fontStyle: FontStyle.italic,
+                    fontSize: 17,
+                    color: Colors.white,
+                    shadows: photo == null ? null : glow,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                // the app, never the Bible it comes from (04/12/2026), except
+                // a licence that asks to be named (the Hindi IRV, CC BY-SA)
+                if (share.source.contains('CC BY')) ...[
+                  Text(
+                    share.source,
+                    maxLines: 2,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 8,
+                      color: Colors.white.withValues(alpha: 0.7),
+                      shadows: photo == null ? null : glow,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                ],
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const CmfiLogo.onDark(size: 16),
+                    const SizedBox(width: 6),
+                    Text(
+                      context.t.app.name,
+                      style: TextStyle(
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 0.2,
+                        color: Colors.white.withValues(alpha: 0.9),
+                        shadows: photo == null ? null : glow,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// « Carte »: the square card shared (redrawn on 12/11/2026, a background to choose
 /// since 14/11/2026): a photo graded toward the night blue under a veil, or
 /// two colors with a glow of gold in a corner and the ring of the brand
 /// behind; « Verset du jour » after a gold rule, the verse in Lora on a

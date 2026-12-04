@@ -7,6 +7,7 @@
 //                           vérifié égal à timeline.js par test/scenes.test.mjs)
 //   s.phone(screenId, o)    l'écran dans un téléphone simple (#<scène>-phone-<écran>)
 //   s.at(screenId, zone)    une zone de regions.json en px de l'écran affiché (dans .phone-screen)
+//   Film.meta(screenId, k)  l'état de la capture (jours remplis, chapitres lus : regions.json « meta »)
 //   s.zoe(o) / s.zoeAt / s.zoeTo(x, y, t)   Zoé posée, puis en vol et rebond jusqu'à (x, y) à t
 //   s.mark() / s.markIn(t)  la marque : l'anneau se dessine, la croix d'or s'allume
 // Tout est construit au chargement, sans hasard ni horloge : chaque image ne dépend que du temps.
@@ -169,9 +170,21 @@
 
   /** Le rectangle brut [gauche, haut, largeur, hauteur] (px de l'écran) d'une zone de regions.json. */
   function region(screenId, zone) {
-    var r = regions()[screenId] && regions()[screenId][zone];
+    var r = screenId !== 'meta' && regions()[screenId] && regions()[screenId][zone];
     if (!r) throw new Error('zone inconnue : ' + screenId + '.' + zone);
     return r;
+  }
+
+  /**
+   * Ce que la capture montre et que le film redessine, qui change avec le jour de la capture
+   * (le « meta » de regions.json, écrit par tool/promo_screens_test.dart) : `report.done`, les
+   * jours de la semaine remplis (0 = lundi) ; `bible_plan.read`, les chapitres du plan lus.
+   */
+  function meta(screenId, key) {
+    var m = regions().meta;
+    var v = m && m[screenId] && m[screenId][key];
+    if (v == null) throw new Error('donnée inconnue : meta.' + screenId + '.' + key + ' (npm run screens)');
+    return v;
   }
 
   /**
@@ -759,6 +772,7 @@
     phoneFrame: phoneFrame,
     frameZone: frameZone,
     region: region,
+    meta: meta,
     prayerGrid: prayerGrid,
     GLOBE: GLOBE,
     globePainter: globePainter,

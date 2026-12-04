@@ -119,10 +119,11 @@
       const f = Film.phoneFrame();
 
       // ── Les jours de la semaine : un rond doré coché sur le point de chaque jour rempli
-      // (zones report.day0…day6, les points de WeekStrip) ; lun.–ven. sont remplis, sam. et
-      // dim. sont à venir. Le rond fait 3,6 fois le point.
+      // (zones report.day0…day6, les points de WeekStrip) : ceux de la capture (meta.report.done,
+      // du lundi au jour de la capture ; les jours à venir restent gris). Le rond fait 3,6 fois
+      // le point.
       const checks = [];
-      for (let i = 0; i < 5; i++) {
+      for (const i of Film.meta("report", "done")) {
         const dot = s.at("report", "day" + i);
         const checkR = 1.8 * dot.width;
         const c = document.createElement("div");

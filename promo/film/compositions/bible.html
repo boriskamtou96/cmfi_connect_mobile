@@ -258,8 +258,9 @@
         );
         counter.textContent = Math.round(read) + " chapitres sur " + total;
       }
-      // la capture : Genèse, Exode, Lévitique lus, Nombres jusqu'au 7 (« 124 chapitres sur 1189 »)
-      const READ = 124;
+      // la capture : les chapitres du plan lus (meta.bible_plan.read ; 124 : Genèse, Exode,
+      // Lévitique, Nombres jusqu'au 7, « 124 chapitres sur 1189 »)
+      const READ = Film.meta("bible_plan", "read");
       paint(READ);
 
       // ── Le temps

@@ -5,7 +5,9 @@
 //   flutter test tool/promo_screens_test.dart
 //
 // Writes build/promo_screens/fr/<screen>.png and regions.json:
-// { "<screen>": { "<zone>": [left, top, width, height] } } in image pixels.
+// { "<screen>": { "<zone>": [left, top, width, height] } } in image pixels,
+// and under "meta" what the film redraws of the captured state, which changes
+// with the day of the capture: { "meta": { "<screen>": { "<key>": value } } }.
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -207,6 +209,14 @@ const _zones = <String, List<String>>{
   'nations': ['globe'],
 };
 
+/// Every key of regions.json's "meta", by screen: `report.done`, the indexes
+/// (0 = Monday) of the days of the week with a report (a dot filled under the
+/// day); `bible_plan.read`, the chapters of the plan read.
+const _meta = <String, List<String>>{
+  'report': ['done'],
+  'bible_plan': ['read'],
+};
+
 const _reply = 'Que Dieu te fortifie, continue ainsi !';
 
 void main() {
@@ -278,6 +288,7 @@ void main() {
 
     // the rectangles, in pixels of the image (the boundary's own origin)
     final regions = <String, Map<String, List<double>>>{};
+    final meta = <String, Map<String, Object>>{};
     List<double> pixels(Rect rect) {
       final origin = (key.currentContext!.findRenderObject()! as RenderBox)
           .localToGlobal(Offset.zero);
@@ -332,6 +343,15 @@ void main() {
     for (var i = 0; i < 7; i++) {
       zone('report', 'day$i', dots.at(i));
     }
+    // the days the film checks: those drawn with a report (the dot's `done`),
+    // Monday up to today in the demo (no gap in its last 23 days); the days to
+    // come are greyed out
+    final done = [
+      for (var i = 0; i < 7; i++)
+        if ((tester.widget(dots.at(i)) as dynamic).done == true) i,
+    ];
+    expect(done, [for (var i = 0; i < today().weekday; i++) i]);
+    meta['report'] = {'done': done};
     await shoot('report');
 
     // report_send
@@ -493,6 +513,8 @@ void main() {
         matching: find.byType(CustomPaint),
       ),
     );
+    // the shelf the film fills: as many chapters read as in the capture
+    meta['bible_plan'] = {'read': read.length};
     await shoot('bible_plan');
 
     // events: the top of the list, then the list scrolled down to the events
@@ -552,9 +574,9 @@ void main() {
     await tester.tap(find.text('Pause'));
     await tester.pump();
 
-    File(
-      '$_folder/regions.json',
-    ).writeAsStringSync(const JsonEncoder.withIndent('  ').convert(regions));
+    File('$_folder/regions.json').writeAsStringSync(
+      const JsonEncoder.withIndent('  ').convert({...regions, 'meta': meta}),
+    );
 
     // what was written: exactly these screens, every zone inside the image
     final written = [
@@ -565,6 +587,18 @@ void main() {
     final saved =
         jsonDecode(File('$_folder/regions.json').readAsStringSync())
             as Map<String, dynamic>;
+    final savedMeta = saved.remove('meta') as Map<String, dynamic>;
+    expect(
+      {
+        for (final MapEntry(:key, :value) in savedMeta.entries)
+          key: ((value as Map<String, dynamic>).keys.toList()..sort()),
+      },
+      {
+        for (final MapEntry(:key, :value) in _meta.entries)
+          key: ([...value]..sort()),
+      },
+      reason: 'the meta of regions.json is the expected one',
+    );
     expect(
       {
         for (final MapEntry(:key, :value) in saved.entries)

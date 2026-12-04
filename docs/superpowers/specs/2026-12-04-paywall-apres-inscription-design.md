@@ -8,7 +8,7 @@ Comme la plupart des applis, proposer Premium au moment où le membre vient de c
 
 ## Où et quand
 
-- Juste après l'étape « Ton église » de l'inscription (`ChurchFormScreen` sans `isEditing`), aussi bien après l'inscription par numéro qu'après une première connexion Google / Apple (qui passe par le même écran). Une seule fois par construction : cet écran n'arrive qu'à la création du compte. Pas de clé à garder.
+- Juste après l'étape « Ton église » de l'inscription (`ChurchFormScreen` sans `isEditing`), aussi bien après l'inscription par numéro qu'après une première connexion Google / Apple (qui passe par le même écran). Une seule fois par construction à l'inscription : cet écran n'arrive qu'à la création du compte. Il revient ensuite en rappel, selon les règles de « Rappel périodique » ci-dessous.
 - Rien n'est montré (on va droit aux onglets) quand :
   - Premium est gratuit pour tous (`premiumForEveryoneProvider`, l'iPhone en ce moment) ;
   - le membre a déjà Premium (`premiumProvider` : offert à l'équipe, acheté sur le site, acheté dans le store) ;
@@ -54,3 +54,17 @@ Les onglets (`SignedInTasks`) relient RevenueCat au compte (`logIn(<id>)`). Le p
 ## Tests
 
 Affiché après l'inscription ; la croix et « Plus tard » mènent aux onglets ; l'essai n'apparaît que si le plan en a un ; le mensuel montre son prix ; jamais montré à un membre Premium, ni sans offres, ni quand Premium est gratuit pour tous ; l'achat ouvre les onglets avec le merci ; le compte du store est relié avant l'achat.
+
+## Rappel périodique (ajouté le 04/12/2026)
+
+La même page revient, au-dessus des onglets (`PremiumWelcomeRoute(reminder: true)`) ; la fermer ramène où l'on était.
+
+- Pas avant 3 jours après le départ : le jour où la page d'inscription s'est affichée (clé `premium_offer_start`, posée par la page), ou, pour un compte plus ancien ou inscrit sur un autre téléphone, le premier enregistrement de compte rendu sur ce téléphone.
+- Jamais au lancement, ni au milieu d'une saisie ou d'une retraite : seulement juste après un compte rendu enregistré (« Enregistrer la journée », `SaveDayBar`), en dernier, après la fête des paliers (une série qui franchit 7 jours). Jamais par-dessus autre chose : pas ce jour-là si la note du store vient d'être demandée, si le rappel du soir vient d'être proposé ou si « Premier pas » vient d'être franchi.
+- Au plus une fois tous les 7 jours (`premium_offer_last`) et 4 fois en tout (`premium_offer_count`, la page d'inscription n'est pas comptée). Ensuite, seulement quand le membre touche une fonction Premium (`premiumGuard`, inchangé).
+- Jamais pour un membre Premium (acheté, offert à l'équipe, acheté sur le site), ni quand Premium est gratuit pour tous (l'iPhone en ce moment), ni quand le store n'a ni l'annuel ni le mensuel ou répond en erreur : vérifié avant d'ouvrir la page, pour ne rien faire clignoter.
+- Toujours facile à fermer : croix, « Plus tard », retour Android.
+- Les trois clés restent sur le téléphone pour le compte et sont oubliées à la déconnexion (`App`, comme les autres clés de compte).
+- Logique dans `core/services/premium_reminder.dart` (`PremiumReminder` : `started`, `allowed`, `due`, `shown`, `clear`), car `reports` ne peut pas importer `premium`. Analytics : `premium_welcome_viewed` avec `source: signup | reminder`, `premium_purchase` avec `source: welcome | reminder`.
+- Mes choix : le rappel est compté dès qu'il s'ouvre (`shown` avant d'ouvrir) ; la page d'inscription ne compte pas parmi les 4 ; un compte sans date de départ attend 3 jours à partir de son premier enregistrement.
+- Tests : `test/features/premium/premium_reminder_test.dart` (rien avant J+3 ; affiché après un compte rendu à J+3 ; pas deux fois dans la semaine ; de nouveau après 7 jours ; plus rien après 4 fois ; jamais pour Premium, Premium pour tous, store en erreur ou sans offre ; jamais au lancement ; après la fête des 7 jours, pas sous la note du store ; oubli à la déconnexion).

@@ -53,3 +53,12 @@
 
 - [ ] `CLAUDE.md` § Premium : une puce sur la page d'après l'inscription ; § Session et navigation : inscription → `ChurchFormRoute` → `PremiumWelcomeRoute` → `AppShellRoute`.
 - [ ] Commit, push, PR vers `dev`.
+
+### Task 4: le rappel périodique (ajouté le 04/12/2026)
+
+**Files:** Create `lib/src/core/services/premium_reminder.dart` ; Modify `premium_welcome_screen.dart` (`reminder`), `reports/presentation/widgets/today_view.dart` (`SaveDayBar.save`), `lib/app.dart` (oubli à la déconnexion) ; Test `test/features/premium/premium_reminder_test.dart`.
+
+- [x] `PremiumReminder` (clés `premium_offer_start|last|count`, 3 jours, 7 jours, 4 fois), `due()` vérifie Premium pour tous, Premium et les offres du store.
+- [x] Après « Enregistrer la journée », en dernier, sauf si la note du store, le rappel du soir ou « Premier pas » viennent d'arriver.
+- [x] Tests, `flutter analyze`, `flutter test`, push sur la PR.
+

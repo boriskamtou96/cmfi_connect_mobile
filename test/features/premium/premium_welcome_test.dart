@@ -1,4 +1,5 @@
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
+import 'package:cmfi_connect/src/core/services/premium_reminder.dart';
 import 'package:cmfi_connect/src/core/services/premium_store.dart';
 import 'package:cmfi_connect/src/core/session/session.dart';
 import 'package:cmfi_connect/src/features/premium/application/premium_welcome.dart';
@@ -65,7 +66,7 @@ void main() {
   testWidgets('after the church step, the welcome offer with its free month', (
     tester,
   ) async {
-    await pumpApp(
+    final app = await pumpApp(
       tester,
       premium: FakePremiumStore(
         storePlans: const [FakePremiumStore.monthly, annualWithMonth],
@@ -91,6 +92,11 @@ void main() {
     expect(find.text('Restaurer'), findsOneWidget);
     expect(find.text('Conditions'), findsOneWidget);
     expect(find.text('Confidentialité'), findsOneWidget);
+    // the days before the offer comes back count from the sign-up
+    expect(app.preferences.getString(PremiumReminder.startKey), isNotNull);
+    expect(app.analytics.of('premium_welcome_viewed'), [
+      {'source': 'signup'},
+    ]);
   });
 
   testWidgets('later opens the tabs', (tester) async {

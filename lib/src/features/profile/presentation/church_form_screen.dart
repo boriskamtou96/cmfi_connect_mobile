@@ -104,7 +104,7 @@ class ChurchFormScreen extends HookConsumerWidget {
       if (ref.read(premiumForEveryoneProvider))
         const AppShellRoute()
       else
-        const PremiumWelcomeRoute(),
+        PremiumWelcomeRoute(),
     ]);
 
     Future<void> submit() async {

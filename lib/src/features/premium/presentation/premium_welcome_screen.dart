@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -9,6 +11,7 @@ import '../../../core/config/app_config.dart';
 import '../../../core/i18n/strings.g.dart';
 import '../../../core/services/analytics.dart';
 import '../../../core/services/link_launcher.dart';
+import '../../../core/services/premium_reminder.dart';
 import '../../../core/services/premium_store.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_icons.dart';
@@ -30,9 +33,15 @@ import '../application/premium_welcome.dart';
 /// benefits and one button. The cross, « Plus tard » and the back button
 /// open the tabs; so does a purchase. Nothing to offer (Premium already,
 /// no plan in the store): straight to the tabs.
+///
+/// [reminder]: the same page coming back after a saved report
+/// (`PremiumReminder`, at most 4 times): above the tabs, closing it goes
+/// back where the member was.
 @RoutePage()
 class PremiumWelcomeScreen extends HookConsumerWidget {
-  const PremiumWelcomeScreen({super.key});
+  const PremiumWelcomeScreen({this.reminder = false, super.key});
+
+  final bool reminder;
 
   static const photo = 'assets/photos/dawn_rays.jpg';
 
@@ -45,16 +54,27 @@ class PremiumWelcomeScreen extends HookConsumerWidget {
     final leaving = useRef(false);
 
     useEffect(() {
-      ref.read(analyticsProvider).log('premium_welcome_viewed');
+      ref.read(analyticsProvider).log('premium_welcome_viewed', {
+        'source': reminder ? 'reminder' : 'signup',
+      });
+      if (!reminder) {
+        // the days before the offer comes back count from now
+        unawaited(ref.read(premiumReminderProvider).started());
+      }
       return null;
     }, const []);
 
+    // after the sign-up: the tabs; a reminder: back where the member was
     Future<void> openApp() async {
       if (leaving.value) {
         return;
       }
       leaving.value = true;
-      await context.router.replaceAll([const AppShellRoute()]);
+      if (reminder) {
+        await context.router.maybePop();
+      } else {
+        await context.router.replaceAll([const AppShellRoute()]);
+      }
     }
 
     // nothing to offer: the tabs, once this frame is drawn
@@ -118,7 +138,7 @@ class PremiumWelcomeScreen extends HookConsumerWidget {
     final sheet = dark ? AppColors.night : AppColors.cream;
 
     return PopScope(
-      canPop: false,
+      canPop: reminder,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) {
           openApp();
@@ -166,7 +186,7 @@ class PremiumWelcomeScreen extends HookConsumerWidget {
                                   done: t.thanks,
                                   logged: {
                                     'plan': plan.period.name,
-                                    'source': 'welcome',
+                                    'source': reminder ? 'reminder' : 'welcome',
                                   },
                                 ),
                           onLater: openApp,

@@ -79,6 +79,7 @@ class TranslationsHi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$documents$hi documents = _Translations$documents$hi._(_root);
 	@override late final _Translations$biblePlan$hi biblePlan = _Translations$biblePlan$hi._(_root);
 	@override late final _Translations$teachings$hi teachings = _Translations$teachings$hi._(_root);
+	@override late final _Translations$meditation$hi meditation = _Translations$meditation$hi._(_root);
 	@override late final _Translations$memorize$hi memorize = _Translations$memorize$hi._(_root);
 	@override late final _Translations$souls$hi souls = _Translations$souls$hi._(_root);
 	@override late final _Translations$fasts$hi fasts = _Translations$fasts$hi._(_root);
@@ -1732,6 +1733,31 @@ class _Translations$teachings$hi extends Translations$teachings$fr {
 	@override String sleepUntil({required Object time}) => '${time} पर रुकेगा';
 	@override String get sleepAfterThis => 'संदेश के अंत में रुकेगा';
 	@override String get nextUnavailable => 'नेटवर्क के बिना आगे का संदेश उपलब्ध नहीं है।';
+}
+
+// Path: meditation
+class _Translations$meditation$hi extends Translations$meditation$fr {
+	_Translations$meditation$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'आज का मनन';
+	@override String get history => 'मेरे मनन';
+	@override List<String> get questions => [
+		'यह वचन मुझे परमेश्वर के बारे में क्या बताता है?',
+		'कोई प्रतिज्ञा, कोई आज्ञा, या कोई पाप जिसे छोड़ना है?',
+		'आज के लिए मैं क्या याद रखूँगा',
+	];
+	@override String get answerHint => 'तुम्हारा उत्तर (वैकल्पिक)';
+	@override String get finish => 'मेरा मनन पूरा करो';
+	@override String done({required Object time}) => 'मनन हो गया · ${time}';
+	@override String get doneShort => 'हो गया';
+	@override String get undo => 'वापस लो';
+	@override String get counted => 'तुम्हारी रिपोर्ट में जोड़ा गया';
+	@override String get kept => 'मनन सहेजा गया';
+	@override String get undone => 'तुम्हारी रिपोर्ट से हटाया गया';
+	@override String get empty => 'तुम्हारे मनन यहाँ दिखेंगे।';
 }
 
 // Path: memorize
@@ -3819,6 +3845,8 @@ class _Translations$bible$studyHome$hi extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'कोई अंश या शब्द';
 	@override String get concordance => 'शब्द-अनुक्रमणिका';
 	@override String get concordanceText => 'पूरी बाइबल में एक शब्द';
+	@override String get meditation => 'मनन';
+	@override String get meditationText => 'आज का वचन, मनन के लिए';
 	@override String get versions => 'संस्करण';
 	@override String get versionsText => 'अपनी बाइबल चुनो';
 	@override String get offline => 'ऑफ़लाइन';
@@ -6950,6 +6978,8 @@ extension on TranslationsHi {
 			'bible.studyHome.searchText' => 'कोई अंश या शब्द',
 			'bible.studyHome.concordance' => 'शब्द-अनुक्रमणिका',
 			'bible.studyHome.concordanceText' => 'पूरी बाइबल में एक शब्द',
+			'bible.studyHome.meditation' => 'मनन',
+			'bible.studyHome.meditationText' => 'आज का वचन, मनन के लिए',
 			'bible.studyHome.versions' => 'संस्करण',
 			'bible.studyHome.versionsText' => 'अपनी बाइबल चुनो',
 			'bible.studyHome.offline' => 'ऑफ़लाइन',
@@ -7380,10 +7410,24 @@ extension on TranslationsHi {
 			'teachings.sleepUntil' => ({required Object time}) => '${time} पर रुकेगा',
 			'teachings.sleepAfterThis' => 'संदेश के अंत में रुकेगा',
 			'teachings.nextUnavailable' => 'नेटवर्क के बिना आगे का संदेश उपलब्ध नहीं है।',
-			'memorize.title' => 'कंठस्थ करना',
-			'memorize.subtitle' => 'वचन को अपने हृदय में रखो',
 			_ => null,
 		} ?? switch (path) {
+			'meditation.title' => 'आज का मनन',
+			'meditation.history' => 'मेरे मनन',
+			'meditation.questions.0' => 'यह वचन मुझे परमेश्वर के बारे में क्या बताता है?',
+			'meditation.questions.1' => 'कोई प्रतिज्ञा, कोई आज्ञा, या कोई पाप जिसे छोड़ना है?',
+			'meditation.questions.2' => 'आज के लिए मैं क्या याद रखूँगा',
+			'meditation.answerHint' => 'तुम्हारा उत्तर (वैकल्पिक)',
+			'meditation.finish' => 'मेरा मनन पूरा करो',
+			'meditation.done' => ({required Object time}) => 'मनन हो गया · ${time}',
+			'meditation.doneShort' => 'हो गया',
+			'meditation.undo' => 'वापस लो',
+			'meditation.counted' => 'तुम्हारी रिपोर्ट में जोड़ा गया',
+			'meditation.kept' => 'मनन सहेजा गया',
+			'meditation.undone' => 'तुम्हारी रिपोर्ट से हटाया गया',
+			'meditation.empty' => 'तुम्हारे मनन यहाँ दिखेंगे।',
+			'memorize.title' => 'कंठस्थ करना',
+			'memorize.subtitle' => 'वचन को अपने हृदय में रखो',
 			'memorize.toReview' => 'दोहराने को',
 			'memorize.learning' => 'सीख रहे',
 			'memorize.known' => 'याद',
@@ -7880,6 +7924,8 @@ extension on TranslationsHi {
 			'sheetImport.title' => 'Excel से आयात करो',
 			'sheetImport.intro' => 'पिछले दिन एक साथ भरो: एक Excel फ़ाइल, हर दिन की एक पंक्ति। जिस दिन की रिपोर्ट पहले से है, वह कभी नहीं बदली जाती।',
 			'sheetImport.dateColumn' => 'तारीख',
+			_ => null,
+		} ?? switch (path) {
 			'sheetImport.modelName' => 'report_template',
 			'sheetImport.modelTitle' => 'नमूना लो',
 			'sheetImport.modelText' => 'एक Excel फ़ाइल जिसमें तुम्हारे तत्व कॉलम में हैं। हर दिन की एक पंक्ति लिखो: तारीख (2026-11-03 या 03/11/2026), फिर अपने आँकड़े। अवधि मिनटों में।',
@@ -7896,8 +7942,6 @@ extension on TranslationsHi {
 			'sheetImport.unknownColumns' => ({required Object columns}) => 'न पहचाने गए कॉलम: ${columns}',
 			'sheetImport.run' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दिन आयात करो', other: '${n} दिन आयात करो', ), 
 			'sheetImport.progress' => ({required Object total, required Object done}) => '${total} में से ${done}…',
-			_ => null,
-		} ?? switch (path) {
 			'sheetImport.saved' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दिन आयात हुआ।', other: '${n} दिन आयात हुए।', ), 
 			'sheetImport.failed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दिन सहेजा नहीं जा सका।', other: '${n} दिन सहेजे नहीं जा सके।', ), 
 			'sheetImport.exportTile' => 'निर्यात',

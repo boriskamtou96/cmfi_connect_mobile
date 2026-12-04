@@ -79,6 +79,7 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$documents$es documents = _Translations$documents$es._(_root);
 	@override late final _Translations$biblePlan$es biblePlan = _Translations$biblePlan$es._(_root);
 	@override late final _Translations$teachings$es teachings = _Translations$teachings$es._(_root);
+	@override late final _Translations$meditation$es meditation = _Translations$meditation$es._(_root);
 	@override late final _Translations$memorize$es memorize = _Translations$memorize$es._(_root);
 	@override late final _Translations$souls$es souls = _Translations$souls$es._(_root);
 	@override late final _Translations$fasts$es fasts = _Translations$fasts$es._(_root);
@@ -1733,6 +1734,31 @@ class _Translations$teachings$es extends Translations$teachings$fr {
 	@override String sleepUntil({required Object time}) => 'Se detiene a las ${time}';
 	@override String get sleepAfterThis => 'Se detiene al final del mensaje';
 	@override String get nextUnavailable => 'Sin red, lo que sigue no está disponible.';
+}
+
+// Path: meditation
+class _Translations$meditation$es extends Translations$meditation$fr {
+	_Translations$meditation$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Meditación del día';
+	@override String get history => 'Mis meditaciones';
+	@override List<String> get questions => [
+		'¿Qué me dice este texto sobre Dios?',
+		'¿Una promesa, un mandato, un pecado que dejar?',
+		'Lo que guardo para hoy',
+	];
+	@override String get answerHint => 'Tu respuesta (opcional)';
+	@override String get finish => 'Terminar mi meditación';
+	@override String done({required Object time}) => 'Meditación hecha · ${time}';
+	@override String get doneShort => 'Hecha';
+	@override String get undo => 'Deshacer';
+	@override String get counted => 'Añadida a tu informe';
+	@override String get kept => 'Meditación guardada';
+	@override String get undone => 'Quitada de tu informe';
+	@override String get empty => 'Tus meditaciones aparecerán aquí.';
 }
 
 // Path: memorize
@@ -3820,6 +3846,8 @@ class _Translations$bible$studyHome$es extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Un pasaje o palabras';
 	@override String get concordance => 'Concordancia';
 	@override String get concordanceText => 'Una palabra en toda la Biblia';
+	@override String get meditation => 'Meditación';
+	@override String get meditationText => 'El versículo del día, meditado';
 	@override String get versions => 'Versiones';
 	@override String get versionsText => 'Elige tu Biblia';
 	@override String get offline => 'Sin conexión';
@@ -6951,6 +6979,8 @@ extension on TranslationsEs {
 			'bible.studyHome.searchText' => 'Un pasaje o palabras',
 			'bible.studyHome.concordance' => 'Concordancia',
 			'bible.studyHome.concordanceText' => 'Una palabra en toda la Biblia',
+			'bible.studyHome.meditation' => 'Meditación',
+			'bible.studyHome.meditationText' => 'El versículo del día, meditado',
 			'bible.studyHome.versions' => 'Versiones',
 			'bible.studyHome.versionsText' => 'Elige tu Biblia',
 			'bible.studyHome.offline' => 'Sin conexión',
@@ -7381,10 +7411,24 @@ extension on TranslationsEs {
 			'teachings.sleepUntil' => ({required Object time}) => 'Se detiene a las ${time}',
 			'teachings.sleepAfterThis' => 'Se detiene al final del mensaje',
 			'teachings.nextUnavailable' => 'Sin red, lo que sigue no está disponible.',
-			'memorize.title' => 'Memorización',
-			'memorize.subtitle' => 'Guarda la Palabra en tu corazón',
 			_ => null,
 		} ?? switch (path) {
+			'meditation.title' => 'Meditación del día',
+			'meditation.history' => 'Mis meditaciones',
+			'meditation.questions.0' => '¿Qué me dice este texto sobre Dios?',
+			'meditation.questions.1' => '¿Una promesa, un mandato, un pecado que dejar?',
+			'meditation.questions.2' => 'Lo que guardo para hoy',
+			'meditation.answerHint' => 'Tu respuesta (opcional)',
+			'meditation.finish' => 'Terminar mi meditación',
+			'meditation.done' => ({required Object time}) => 'Meditación hecha · ${time}',
+			'meditation.doneShort' => 'Hecha',
+			'meditation.undo' => 'Deshacer',
+			'meditation.counted' => 'Añadida a tu informe',
+			'meditation.kept' => 'Meditación guardada',
+			'meditation.undone' => 'Quitada de tu informe',
+			'meditation.empty' => 'Tus meditaciones aparecerán aquí.',
+			'memorize.title' => 'Memorización',
+			'memorize.subtitle' => 'Guarda la Palabra en tu corazón',
 			'memorize.toReview' => 'Por repasar',
 			'memorize.learning' => 'Aprendiendo',
 			'memorize.known' => 'Sabidos',
@@ -7881,6 +7925,8 @@ extension on TranslationsEs {
 			'sheetImport.title' => 'Importar desde Excel',
 			'sheetImport.intro' => 'Rellena de una vez tus días pasados: un archivo Excel, una fila por día. Un día que ya tiene informe nunca se reemplaza.',
 			'sheetImport.dateColumn' => 'Fecha',
+			_ => null,
+		} ?? switch (path) {
 			'sheetImport.modelName' => 'plantilla_informe',
 			'sheetImport.modelTitle' => 'Consigue la plantilla',
 			'sheetImport.modelText' => 'Un archivo Excel con tus elementos en columnas. Escribe una fila por día: la fecha (2026-11-03 o 03/11/2026) y luego tus cifras. Las duraciones van en minutos.',
@@ -7897,8 +7943,6 @@ extension on TranslationsEs {
 			'sheetImport.unknownColumns' => ({required Object columns}) => 'Columnas no reconocidas: ${columns}',
 			'sheetImport.run' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'Importar ${n} día', other: 'Importar ${n} días', ), 
 			'sheetImport.progress' => ({required Object done, required Object total}) => '${done} de ${total}…',
-			_ => null,
-		} ?? switch (path) {
 			'sheetImport.saved' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} día importado.', other: '${n} días importados.', ), 
 			'sheetImport.failed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} día no se pudo guardar.', other: '${n} días no se pudieron guardar.', ), 
 			'sheetImport.exportTile' => 'Exportar',

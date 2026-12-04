@@ -93,6 +93,8 @@ import '../features/souls/presentation/soul_screen.dart';
 import '../features/souls/presentation/souls_screen.dart';
 import '../features/teachings/presentation/teaching_player_screen.dart';
 import '../features/teachings/presentation/teachings_screen.dart';
+import '../features/verses/presentation/meditation_screen.dart';
+import '../features/verses/presentation/meditations_screen.dart';
 import 'auth_guard.dart';
 import 'fade_through_route.dart';
 import 'premium_guard.dart';
@@ -254,6 +256,16 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       path: '/bible/memory',
       page: MemoryRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/verses/meditation',
+      page: MeditationRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/verses/meditations',
+      page: MeditationsRoute.page,
       guards: [authGuard],
     ),
     AutoRoute(

@@ -79,6 +79,7 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$documents$en documents = _Translations$documents$en._(_root);
 	@override late final _Translations$biblePlan$en biblePlan = _Translations$biblePlan$en._(_root);
 	@override late final _Translations$teachings$en teachings = _Translations$teachings$en._(_root);
+	@override late final _Translations$meditation$en meditation = _Translations$meditation$en._(_root);
 	@override late final _Translations$memorize$en memorize = _Translations$memorize$en._(_root);
 	@override late final _Translations$souls$en souls = _Translations$souls$en._(_root);
 	@override late final _Translations$fasts$en fasts = _Translations$fasts$en._(_root);
@@ -1734,6 +1735,31 @@ class _Translations$teachings$en extends Translations$teachings$fr {
 	@override String sleepUntil({required Object time}) => 'Stops at ${time}';
 	@override String get sleepAfterThis => 'Stops at the end of the message';
 	@override String get nextUnavailable => 'Without network, what follows is not available.';
+}
+
+// Path: meditation
+class _Translations$meditation$en extends Translations$meditation$fr {
+	_Translations$meditation$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Today\'s meditation';
+	@override String get history => 'My meditations';
+	@override List<String> get questions => [
+		'What does this text tell me about God?',
+		'A promise, a command, a sin to leave?',
+		'What I keep for today',
+	];
+	@override String get answerHint => 'Your answer (optional)';
+	@override String get finish => 'Finish my meditation';
+	@override String done({required Object time}) => 'Meditation done · ${time}';
+	@override String get doneShort => 'Done';
+	@override String get undo => 'Undo';
+	@override String get counted => 'Added to your report';
+	@override String get kept => 'Meditation kept';
+	@override String get undone => 'Removed from your report';
+	@override String get empty => 'Your meditations will appear here.';
 }
 
 // Path: memorize
@@ -3821,6 +3847,8 @@ class _Translations$bible$studyHome$en extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'A passage or words';
 	@override String get concordance => 'Concordance';
 	@override String get concordanceText => 'A word across the whole Bible';
+	@override String get meditation => 'Meditation';
+	@override String get meditationText => 'Today\'s verse, meditated';
 	@override String get versions => 'Versions';
 	@override String get versionsText => 'Choose your Bible';
 	@override String get offline => 'Offline';
@@ -6952,6 +6980,8 @@ extension on TranslationsEn {
 			'bible.studyHome.searchText' => 'A passage or words',
 			'bible.studyHome.concordance' => 'Concordance',
 			'bible.studyHome.concordanceText' => 'A word across the whole Bible',
+			'bible.studyHome.meditation' => 'Meditation',
+			'bible.studyHome.meditationText' => 'Today\'s verse, meditated',
 			'bible.studyHome.versions' => 'Versions',
 			'bible.studyHome.versionsText' => 'Choose your Bible',
 			'bible.studyHome.offline' => 'Offline',
@@ -7382,10 +7412,24 @@ extension on TranslationsEn {
 			'teachings.sleepUntil' => ({required Object time}) => 'Stops at ${time}',
 			'teachings.sleepAfterThis' => 'Stops at the end of the message',
 			'teachings.nextUnavailable' => 'Without network, what follows is not available.',
-			'memorize.title' => 'Memorization',
-			'memorize.subtitle' => 'Hide the Word in your heart',
 			_ => null,
 		} ?? switch (path) {
+			'meditation.title' => 'Today\'s meditation',
+			'meditation.history' => 'My meditations',
+			'meditation.questions.0' => 'What does this text tell me about God?',
+			'meditation.questions.1' => 'A promise, a command, a sin to leave?',
+			'meditation.questions.2' => 'What I keep for today',
+			'meditation.answerHint' => 'Your answer (optional)',
+			'meditation.finish' => 'Finish my meditation',
+			'meditation.done' => ({required Object time}) => 'Meditation done · ${time}',
+			'meditation.doneShort' => 'Done',
+			'meditation.undo' => 'Undo',
+			'meditation.counted' => 'Added to your report',
+			'meditation.kept' => 'Meditation kept',
+			'meditation.undone' => 'Removed from your report',
+			'meditation.empty' => 'Your meditations will appear here.',
+			'memorize.title' => 'Memorization',
+			'memorize.subtitle' => 'Hide the Word in your heart',
 			'memorize.toReview' => 'To review',
 			'memorize.learning' => 'Learning',
 			'memorize.known' => 'Known',
@@ -7882,6 +7926,8 @@ extension on TranslationsEn {
 			'sheetImport.title' => 'Import from Excel',
 			'sheetImport.intro' => 'Fill your past days at once: an Excel file, one row per day. A day that already has a report is never replaced.',
 			'sheetImport.dateColumn' => 'Date',
+			_ => null,
+		} ?? switch (path) {
 			'sheetImport.modelName' => 'report_template',
 			'sheetImport.modelTitle' => 'Get the template',
 			'sheetImport.modelText' => 'An Excel file with your items as columns. Write one row per day: the date (2026-11-03 or 03/11/2026), then your numbers. Durations are in minutes.',
@@ -7898,8 +7944,6 @@ extension on TranslationsEn {
 			'sheetImport.unknownColumns' => ({required Object columns}) => 'Columns not recognised: ${columns}',
 			'sheetImport.run' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Import ${n} day', other: 'Import ${n} days', ), 
 			'sheetImport.progress' => ({required Object done, required Object total}) => '${done} of ${total}…',
-			_ => null,
-		} ?? switch (path) {
 			'sheetImport.saved' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} day imported.', other: '${n} days imported.', ), 
 			'sheetImport.failed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} day could not be saved.', other: '${n} days could not be saved.', ), 
 			'sheetImport.exportTile' => 'Export',

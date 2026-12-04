@@ -2039,6 +2039,8 @@
       "searchText": "A passage or words",
       "concordance": "Concordance",
       "concordanceText": "A word across the whole Bible",
+      "meditation": "Meditation",
+      "meditationText": "Today's verse, meditated",
       "versions": "Versions",
       "versionsText": "Choose your Bible",
       "offline": "Offline",
@@ -2646,6 +2648,24 @@
     "sleepUntil": "Stops at {time}",
     "sleepAfterThis": "Stops at the end of the message",
     "nextUnavailable": "Without network, what follows is not available."
+  },
+  "meditation": {
+    "title": "Today's meditation",
+    "history": "My meditations",
+    "questions": [
+      "What does this text tell me about God?",
+      "A promise, a command, a sin to leave?",
+      "What I keep for today"
+    ],
+    "answerHint": "Your answer (optional)",
+    "finish": "Finish my meditation",
+    "done": "Meditation done · {time}",
+    "doneShort": "Done",
+    "undo": "Undo",
+    "counted": "Added to your report",
+    "kept": "Meditation kept",
+    "undone": "Removed from your report",
+    "empty": "Your meditations will appear here."
   },
   "memorize": {
     "title": "Memorization",

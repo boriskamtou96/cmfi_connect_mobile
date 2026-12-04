@@ -79,6 +79,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$documents$zh documents = _Translations$documents$zh._(_root);
 	@override late final _Translations$biblePlan$zh biblePlan = _Translations$biblePlan$zh._(_root);
 	@override late final _Translations$teachings$zh teachings = _Translations$teachings$zh._(_root);
+	@override late final _Translations$meditation$zh meditation = _Translations$meditation$zh._(_root);
 	@override late final _Translations$memorize$zh memorize = _Translations$memorize$zh._(_root);
 	@override late final _Translations$souls$zh souls = _Translations$souls$zh._(_root);
 	@override late final _Translations$fasts$zh fasts = _Translations$fasts$zh._(_root);
@@ -1663,6 +1664,31 @@ class _Translations$teachings$zh extends Translations$teachings$fr {
 	@override String sleepUntil({required Object time}) => '${time} 停止';
 	@override String get sleepAfterThis => '本篇信息结束时停止';
 	@override String get nextUnavailable => '没有网络，后面的信息无法播放。';
+}
+
+// Path: meditation
+class _Translations$meditation$zh extends Translations$meditation$fr {
+	_Translations$meditation$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '今日默想';
+	@override String get history => '我的默想';
+	@override List<String> get questions => [
+		'这段经文告诉我关于神的什么？',
+		'一个应许、一个命令，还是一个要离开的罪？',
+		'我今天要记住的',
+	];
+	@override String get answerHint => '你的回答（可选）';
+	@override String get finish => '完成我的默想';
+	@override String done({required Object time}) => '已默想 · ${time}';
+	@override String get doneShort => '已完成';
+	@override String get undo => '撤销';
+	@override String get counted => '已加入你的报告';
+	@override String get kept => '默想已保存';
+	@override String get undone => '已从你的报告中移除';
+	@override String get empty => '你的默想会显示在这里。';
 }
 
 // Path: memorize
@@ -3710,6 +3736,8 @@ class _Translations$bible$studyHome$zh extends Translations$bible$studyHome$fr {
 	@override String get searchText => '经文或词语';
 	@override String get concordance => '经文汇编';
 	@override String get concordanceText => '一个词在整本圣经中';
+	@override String get meditation => '默想';
+	@override String get meditationText => '默想今日经文';
 	@override String get versions => '译本';
 	@override String get versionsText => '选择你的圣经';
 	@override String get offline => '离线';
@@ -6819,6 +6847,8 @@ extension on TranslationsZh {
 			'bible.studyHome.searchText' => '经文或词语',
 			'bible.studyHome.concordance' => '经文汇编',
 			'bible.studyHome.concordanceText' => '一个词在整本圣经中',
+			'bible.studyHome.meditation' => '默想',
+			'bible.studyHome.meditationText' => '默想今日经文',
 			'bible.studyHome.versions' => '译本',
 			'bible.studyHome.versionsText' => '选择你的圣经',
 			'bible.studyHome.offline' => '离线',
@@ -7249,10 +7279,24 @@ extension on TranslationsZh {
 			'teachings.sleepUntil' => ({required Object time}) => '${time} 停止',
 			'teachings.sleepAfterThis' => '本篇信息结束时停止',
 			'teachings.nextUnavailable' => '没有网络，后面的信息无法播放。',
-			'memorize.title' => '背经',
-			'memorize.subtitle' => '将神的话藏在心里',
 			_ => null,
 		} ?? switch (path) {
+			'meditation.title' => '今日默想',
+			'meditation.history' => '我的默想',
+			'meditation.questions.0' => '这段经文告诉我关于神的什么？',
+			'meditation.questions.1' => '一个应许、一个命令，还是一个要离开的罪？',
+			'meditation.questions.2' => '我今天要记住的',
+			'meditation.answerHint' => '你的回答（可选）',
+			'meditation.finish' => '完成我的默想',
+			'meditation.done' => ({required Object time}) => '已默想 · ${time}',
+			'meditation.doneShort' => '已完成',
+			'meditation.undo' => '撤销',
+			'meditation.counted' => '已加入你的报告',
+			'meditation.kept' => '默想已保存',
+			'meditation.undone' => '已从你的报告中移除',
+			'meditation.empty' => '你的默想会显示在这里。',
+			'memorize.title' => '背经',
+			'memorize.subtitle' => '将神的话藏在心里',
 			'memorize.toReview' => '待复习',
 			'memorize.learning' => '学习中',
 			'memorize.known' => '已熟记',
@@ -7749,6 +7793,8 @@ extension on TranslationsZh {
 			'sheetImport.title' => '从 Excel 导入',
 			'sheetImport.intro' => '一次填好过去的日子：一个 Excel 文件，每天一行。已有记录的日子绝不会被替换。',
 			'sheetImport.dateColumn' => '日期',
+			_ => null,
+		} ?? switch (path) {
 			'sheetImport.modelName' => 'report_template',
 			'sheetImport.modelTitle' => '获取模板',
 			'sheetImport.modelText' => '一个以你的项目为列的 Excel 文件。每天写一行：日期（2026-11-03 或 03/11/2026），然后是你的数字。时长以分钟计。',
@@ -7765,8 +7811,6 @@ extension on TranslationsZh {
 			'sheetImport.unknownColumns' => ({required Object columns}) => '无法识别的列：${columns}',
 			'sheetImport.run' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '导入 ${n} 天', ), 
 			'sheetImport.progress' => ({required Object done, required Object total}) => '${done} / ${total}…',
-			_ => null,
-		} ?? switch (path) {
 			'sheetImport.saved' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '已导入 ${n} 天。', ), 
 			'sheetImport.failed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 天未能保存。', ), 
 			'sheetImport.exportTile' => '导出',

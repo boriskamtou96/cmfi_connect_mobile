@@ -1209,6 +1209,7 @@ class _Translations$bible$es extends Translations$bible$fr {
 	@override String get stopListening => 'Detener la lectura';
 	@override String get note => 'Nota';
 	@override String get noteOpen => 'Ver la nota';
+	@override late final _Translations$bible$studyHome$es studyHome = _Translations$bible$studyHome$es._(_root);
 	@override late final _Translations$bible$v2$es v2 = _Translations$bible$v2$es._(_root);
 }
 
@@ -3783,6 +3784,55 @@ class _Translations$bible$listen$es extends Translations$bible$listen$fr {
 	@override String get downloadStopped => 'Descarga interrumpida. Los capítulos terminados quedan en tu teléfono; puedes reanudar.';
 	@override String sizeMb({required Object n}) => '${n} MB';
 	@override late final _Translations$bible$listen$storage$es storage = _Translations$bible$listen$storage$es._(_root);
+}
+
+// Path: bible.studyHome
+class _Translations$bible$studyHome$es extends Translations$bible$studyHome$fr {
+	_Translations$bible$studyHome$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Estudiar';
+	@override String eyebrow({required Object version}) => 'Biblia · ${version}';
+	@override String get edit => 'Editar';
+	@override String get done => 'Listo';
+	@override String get editHint => 'Toca el ojo para ocultar o volver a mostrar una sección.';
+	@override String hidden({required Object n}) => 'Secciones ocultas: ${n}';
+	@override String hide({required Object section}) => 'Ocultar «${section}»';
+	@override String show({required Object section}) => 'Mostrar «${section}»';
+	@override String get back => 'Volver a Estudiar';
+	@override String get resume => 'Retoma tu lectura';
+	@override String get read => 'Leer';
+	@override String get listen => 'Escuchar';
+	@override String get library => 'Mi biblioteca';
+	@override String get highlights => 'Resaltados';
+	@override String get favorites => 'Favoritos';
+	@override String get tags => 'Etiquetas';
+	@override String get toReview => 'Por repasar';
+	@override String get plan => 'Mi plan';
+	@override String get planStart => 'Empezar un plan de lectura';
+	@override String get planStartText => 'La Biblia a tu ritmo, cada día.';
+	@override String planToday({required Object reading}) => 'Hoy: ${reading}';
+	@override String get planDone => 'Lectura del día hecha';
+	@override String get explore => 'Profundizar';
+	@override String get search => 'Búsqueda';
+	@override String get searchText => 'Un pasaje o palabras';
+	@override String get concordance => 'Concordancia';
+	@override String get concordanceText => 'Una palabra en toda la Biblia';
+	@override String get versions => 'Versiones';
+	@override String get versionsText => 'Elige tu Biblia';
+	@override String get offline => 'Sin conexión';
+	@override String get offlineText => 'Guardar esta Biblia';
+	@override String get offlineDone => 'Esta Biblia está guardada';
+	@override String get listenTitle => 'Escuchar la Biblia';
+	@override String listenChapter({required Object place}) => 'Escuchar ${place}';
+	@override String get listenText => 'El capítulo leído en voz alta, y luego el siguiente';
+	@override String get memory => 'Memorizar';
+	@override String memoryDue({required Object n}) => 'Por repasar hoy: ${n}';
+	@override String get memoryUpToDate => 'Todos tus versículos están repasados.';
+	@override String get review => 'Repasar';
+	@override String get memoryOpen => 'Ver mis versículos';
 }
 
 // Path: bible.v2
@@ -6874,6 +6924,46 @@ extension on TranslationsEs {
 			'bible.stopListening' => 'Detener la lectura',
 			'bible.note' => 'Nota',
 			'bible.noteOpen' => 'Ver la nota',
+			'bible.studyHome.title' => 'Estudiar',
+			'bible.studyHome.eyebrow' => ({required Object version}) => 'Biblia · ${version}',
+			'bible.studyHome.edit' => 'Editar',
+			'bible.studyHome.done' => 'Listo',
+			'bible.studyHome.editHint' => 'Toca el ojo para ocultar o volver a mostrar una sección.',
+			'bible.studyHome.hidden' => ({required Object n}) => 'Secciones ocultas: ${n}',
+			'bible.studyHome.hide' => ({required Object section}) => 'Ocultar «${section}»',
+			'bible.studyHome.show' => ({required Object section}) => 'Mostrar «${section}»',
+			'bible.studyHome.back' => 'Volver a Estudiar',
+			'bible.studyHome.resume' => 'Retoma tu lectura',
+			'bible.studyHome.read' => 'Leer',
+			'bible.studyHome.listen' => 'Escuchar',
+			'bible.studyHome.library' => 'Mi biblioteca',
+			'bible.studyHome.highlights' => 'Resaltados',
+			'bible.studyHome.favorites' => 'Favoritos',
+			'bible.studyHome.tags' => 'Etiquetas',
+			'bible.studyHome.toReview' => 'Por repasar',
+			'bible.studyHome.plan' => 'Mi plan',
+			'bible.studyHome.planStart' => 'Empezar un plan de lectura',
+			'bible.studyHome.planStartText' => 'La Biblia a tu ritmo, cada día.',
+			'bible.studyHome.planToday' => ({required Object reading}) => 'Hoy: ${reading}',
+			'bible.studyHome.planDone' => 'Lectura del día hecha',
+			'bible.studyHome.explore' => 'Profundizar',
+			'bible.studyHome.search' => 'Búsqueda',
+			'bible.studyHome.searchText' => 'Un pasaje o palabras',
+			'bible.studyHome.concordance' => 'Concordancia',
+			'bible.studyHome.concordanceText' => 'Una palabra en toda la Biblia',
+			'bible.studyHome.versions' => 'Versiones',
+			'bible.studyHome.versionsText' => 'Elige tu Biblia',
+			'bible.studyHome.offline' => 'Sin conexión',
+			'bible.studyHome.offlineText' => 'Guardar esta Biblia',
+			'bible.studyHome.offlineDone' => 'Esta Biblia está guardada',
+			'bible.studyHome.listenTitle' => 'Escuchar la Biblia',
+			'bible.studyHome.listenChapter' => ({required Object place}) => 'Escuchar ${place}',
+			'bible.studyHome.listenText' => 'El capítulo leído en voz alta, y luego el siguiente',
+			'bible.studyHome.memory' => 'Memorizar',
+			'bible.studyHome.memoryDue' => ({required Object n}) => 'Por repasar hoy: ${n}',
+			'bible.studyHome.memoryUpToDate' => 'Todos tus versículos están repasados.',
+			'bible.studyHome.review' => 'Repasar',
+			'bible.studyHome.memoryOpen' => 'Ver mis versículos',
 			'bible.v2.annotate' => 'Anotar',
 			'bible.v2.study' => 'Estudiar',
 			'bible.v2.share' => 'Compartir',
@@ -7293,6 +7383,8 @@ extension on TranslationsEs {
 			'teachings.nextUnavailable' => 'Sin red, lo que sigue no está disponible.',
 			'memorize.title' => 'Memorización',
 			'memorize.subtitle' => 'Guarda la Palabra en tu corazón',
+			_ => null,
+		} ?? switch (path) {
 			'memorize.toReview' => 'Por repasar',
 			'memorize.learning' => 'Aprendiendo',
 			'memorize.known' => 'Sabidos',
@@ -7333,8 +7425,6 @@ extension on TranslationsEs {
 			'memorize.later' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} día', other: '${n} días', ), 
 			'memorize.doneTitle' => '¡Repaso terminado!',
 			'memorize.doneText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'Repasaste ${n} versículo. ¡Que la Palabra more en ti!', other: 'Repasaste ${n} versículos. ¡Que la Palabra more en ti!', ), 
-			_ => null,
-		} ?? switch (path) {
 			'memorize.back' => 'Volver',
 			'memorize.reminderTitle' => 'Tus versículos por repasar',
 			'memorize.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} versículo te espera hoy.', other: '${n} versículos te esperan hoy.', ), 
@@ -7807,6 +7897,8 @@ extension on TranslationsEs {
 			'sheetImport.unknownColumns' => ({required Object columns}) => 'Columnas no reconocidas: ${columns}',
 			'sheetImport.run' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'Importar ${n} día', other: 'Importar ${n} días', ), 
 			'sheetImport.progress' => ({required Object done, required Object total}) => '${done} de ${total}…',
+			_ => null,
+		} ?? switch (path) {
 			'sheetImport.saved' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} día importado.', other: '${n} días importados.', ), 
 			'sheetImport.failed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} día no se pudo guardar.', other: '${n} días no se pudieron guardar.', ), 
 			'sheetImport.exportTile' => 'Exportar',
@@ -7847,8 +7939,6 @@ extension on TranslationsEs {
 			'tour.spaces.events' => 'Eventos',
 			'tour.spaces.donate' => 'Donar',
 			'tour.spaces.premium' => 'Premium',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.documents' => 'Nuestros documentos',
 			'tour.spaces.notifications' => 'Notificaciones',
 			'tour.steps.homeDay.title' => 'Tu día de un vistazo',

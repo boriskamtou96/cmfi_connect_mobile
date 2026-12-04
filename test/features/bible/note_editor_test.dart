@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
+import 'package:cmfi_connect/src/features/bible/application/bible_home.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_notes.dart';
 import 'package:cmfi_connect/src/features/bible/application/reader_v2.dart';
 import 'package:cmfi_connect/src/features/bible/presentation/note_editor_screen.dart';
@@ -45,6 +46,8 @@ void main() {
         ...preferences,
       },
       overrides: [
+        // the reader's own tests: the tab opens on the text, not « Étudier »
+        bibleTabProvider.overrideWithBuild((ref, _) => BibleTabPage.reader),
         bibleReaderV2Provider.overrideWithBuild((ref, _) => true),
         ...overrides,
       ],

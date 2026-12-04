@@ -2,6 +2,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/storage/preferences.dart';
 import '../domain/bible.dart';
+import 'bible_home.dart';
 
 part 'bible_position.g.dart';
 
@@ -37,6 +38,8 @@ class BibleFocus extends _$BibleFocus {
 
   Future<void> show(BibleRef place) async {
     await ref.read(biblePositionProvider.notifier).set(place);
+    // straight to the text, not « Étudier »
+    ref.read(bibleTabProvider.notifier).read();
     state = place;
   }
 

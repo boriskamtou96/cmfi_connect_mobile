@@ -1327,6 +1327,7 @@ class _Translations$bible$ar extends Translations$bible$fr {
 	@override String get stopListening => 'إيقاف القراءة';
 	@override String get note => 'ملاحظة';
 	@override String get noteOpen => 'عرض الملاحظة';
+	@override late final _Translations$bible$studyHome$ar studyHome = _Translations$bible$studyHome$ar._(_root);
 	@override late final _Translations$bible$v2$ar v2 = _Translations$bible$v2$ar._(_root);
 }
 
@@ -4193,6 +4194,55 @@ class _Translations$bible$listen$ar extends Translations$bible$listen$fr {
 	@override String get downloadStopped => 'توقف التنزيل. تبقى الأصحاحات المكتملة على هاتفك؛ يمكنك المتابعة.';
 	@override String sizeMb({required Object n}) => '${n} م.ب';
 	@override late final _Translations$bible$listen$storage$ar storage = _Translations$bible$listen$storage$ar._(_root);
+}
+
+// Path: bible.studyHome
+class _Translations$bible$studyHome$ar extends Translations$bible$studyHome$fr {
+	_Translations$bible$studyHome$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ادرس';
+	@override String eyebrow({required Object version}) => 'الكتاب المقدس · ${version}';
+	@override String get edit => 'تعديل';
+	@override String get done => 'تم';
+	@override String get editHint => 'المس العين لإخفاء قسم أو إعادته.';
+	@override String hidden({required Object n}) => 'أقسام مخفية: ${n}';
+	@override String hide({required Object section}) => 'إخفاء «${section}»';
+	@override String show({required Object section}) => 'إظهار «${section}»';
+	@override String get back => 'العودة إلى ادرس';
+	@override String get resume => 'تابع قراءتك';
+	@override String get read => 'اقرأ';
+	@override String get listen => 'استمع';
+	@override String get library => 'مكتبتي';
+	@override String get highlights => 'المظلّلة';
+	@override String get favorites => 'المفضّلة';
+	@override String get tags => 'الوسوم';
+	@override String get toReview => 'للمراجعة';
+	@override String get plan => 'خطّتي';
+	@override String get planStart => 'ابدأ خطّة قراءة';
+	@override String get planStartText => 'الكتاب المقدس على وتيرتك، كل يوم.';
+	@override String planToday({required Object reading}) => 'اليوم: ${reading}';
+	@override String get planDone => 'قراءة اليوم تمّت';
+	@override String get explore => 'تعمّق';
+	@override String get search => 'بحث';
+	@override String get searchText => 'مقطع أو كلمات';
+	@override String get concordance => 'فهرس الكلمات';
+	@override String get concordanceText => 'كلمة في الكتاب المقدس كله';
+	@override String get versions => 'الترجمات';
+	@override String get versionsText => 'اختر كتابك المقدس';
+	@override String get offline => 'دون اتصال';
+	@override String get offlineText => 'احتفظ بهذه الترجمة';
+	@override String get offlineDone => 'هذه الترجمة محفوظة';
+	@override String get listenTitle => 'استمع إلى الكتاب المقدس';
+	@override String listenChapter({required Object place}) => 'استمع إلى ${place}';
+	@override String get listenText => 'الأصحاح مقروءًا بصوت عالٍ، ثم ما يليه';
+	@override String get memory => 'احفظ';
+	@override String memoryDue({required Object n}) => 'للمراجعة اليوم: ${n}';
+	@override String get memoryUpToDate => 'راجعت كل آياتك.';
+	@override String get review => 'راجع';
+	@override String get memoryOpen => 'اعرض آياتي';
 }
 
 // Path: bible.v2
@@ -7367,6 +7417,46 @@ extension on TranslationsAr {
 			'bible.stopListening' => 'إيقاف القراءة',
 			'bible.note' => 'ملاحظة',
 			'bible.noteOpen' => 'عرض الملاحظة',
+			'bible.studyHome.title' => 'ادرس',
+			'bible.studyHome.eyebrow' => ({required Object version}) => 'الكتاب المقدس · ${version}',
+			'bible.studyHome.edit' => 'تعديل',
+			'bible.studyHome.done' => 'تم',
+			'bible.studyHome.editHint' => 'المس العين لإخفاء قسم أو إعادته.',
+			'bible.studyHome.hidden' => ({required Object n}) => 'أقسام مخفية: ${n}',
+			'bible.studyHome.hide' => ({required Object section}) => 'إخفاء «${section}»',
+			'bible.studyHome.show' => ({required Object section}) => 'إظهار «${section}»',
+			'bible.studyHome.back' => 'العودة إلى ادرس',
+			'bible.studyHome.resume' => 'تابع قراءتك',
+			'bible.studyHome.read' => 'اقرأ',
+			'bible.studyHome.listen' => 'استمع',
+			'bible.studyHome.library' => 'مكتبتي',
+			'bible.studyHome.highlights' => 'المظلّلة',
+			'bible.studyHome.favorites' => 'المفضّلة',
+			'bible.studyHome.tags' => 'الوسوم',
+			'bible.studyHome.toReview' => 'للمراجعة',
+			'bible.studyHome.plan' => 'خطّتي',
+			'bible.studyHome.planStart' => 'ابدأ خطّة قراءة',
+			'bible.studyHome.planStartText' => 'الكتاب المقدس على وتيرتك، كل يوم.',
+			'bible.studyHome.planToday' => ({required Object reading}) => 'اليوم: ${reading}',
+			'bible.studyHome.planDone' => 'قراءة اليوم تمّت',
+			'bible.studyHome.explore' => 'تعمّق',
+			'bible.studyHome.search' => 'بحث',
+			'bible.studyHome.searchText' => 'مقطع أو كلمات',
+			'bible.studyHome.concordance' => 'فهرس الكلمات',
+			'bible.studyHome.concordanceText' => 'كلمة في الكتاب المقدس كله',
+			'bible.studyHome.versions' => 'الترجمات',
+			'bible.studyHome.versionsText' => 'اختر كتابك المقدس',
+			'bible.studyHome.offline' => 'دون اتصال',
+			'bible.studyHome.offlineText' => 'احتفظ بهذه الترجمة',
+			'bible.studyHome.offlineDone' => 'هذه الترجمة محفوظة',
+			'bible.studyHome.listenTitle' => 'استمع إلى الكتاب المقدس',
+			'bible.studyHome.listenChapter' => ({required Object place}) => 'استمع إلى ${place}',
+			'bible.studyHome.listenText' => 'الأصحاح مقروءًا بصوت عالٍ، ثم ما يليه',
+			'bible.studyHome.memory' => 'احفظ',
+			'bible.studyHome.memoryDue' => ({required Object n}) => 'للمراجعة اليوم: ${n}',
+			'bible.studyHome.memoryUpToDate' => 'راجعت كل آياتك.',
+			'bible.studyHome.review' => 'راجع',
+			'bible.studyHome.memoryOpen' => 'اعرض آياتي',
 			'bible.v2.annotate' => 'دوِّن',
 			'bible.v2.study' => 'ادرس',
 			'bible.v2.share' => 'شارك',
@@ -7786,6 +7876,8 @@ extension on TranslationsAr {
 			'teachings.nextUnavailable' => 'بدون شبكة، ما يلي غير متاح.',
 			'memorize.title' => 'الحفظ',
 			'memorize.subtitle' => 'اخبأ الكلمة في قلبك',
+			_ => null,
+		} ?? switch (path) {
 			'memorize.toReview' => 'للمراجعة',
 			'memorize.learning' => 'قيد الحفظ',
 			'memorize.known' => 'محفوظة',
@@ -7826,8 +7918,6 @@ extension on TranslationsAr {
 			'memorize.later' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'يوم', other: '${n} أيام', ), 
 			'memorize.doneTitle' => 'انتهت المراجعة!',
 			'memorize.doneText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'راجعت آية واحدة. لتسكن فيك الكلمة!', other: 'راجعت ${n} آيات. لتسكن فيك الكلمة!', ), 
-			_ => null,
-		} ?? switch (path) {
 			'memorize.back' => 'رجوع',
 			'memorize.reminderTitle' => 'آياتك للمراجعة',
 			'memorize.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'آية واحدة تنتظرك اليوم.', other: '${n} آيات تنتظرك اليوم.', ), 
@@ -8300,6 +8390,8 @@ extension on TranslationsAr {
 			'sheetImport.unknownColumns' => ({required Object columns}) => 'أعمدة غير معروفة: ${columns}',
 			'sheetImport.run' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'استيراد', one: 'استيراد يوم واحد', two: 'استيراد يومين', few: 'استيراد ${n} أيام', many: 'استيراد ${n} يومًا', other: 'استيراد ${n} يوم', ), 
 			'sheetImport.progress' => ({required Object done, required Object total}) => '${done} من ${total}…',
+			_ => null,
+		} ?? switch (path) {
 			'sheetImport.saved' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لم يُستورد أي يوم.', one: 'تم استيراد يوم واحد.', two: 'تم استيراد يومين.', few: 'تم استيراد ${n} أيام.', many: 'تم استيراد ${n} يومًا.', other: 'تم استيراد ${n} يوم.', ), 
 			'sheetImport.failed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '', one: 'تعذّر حفظ يوم واحد.', two: 'تعذّر حفظ يومين.', few: 'تعذّر حفظ ${n} أيام.', many: 'تعذّر حفظ ${n} يومًا.', other: 'تعذّر حفظ ${n} يوم.', ), 
 			'sheetImport.exportTile' => 'تصدير',
@@ -8340,8 +8432,6 @@ extension on TranslationsAr {
 			'tour.spaces.events' => 'الفعاليات',
 			'tour.spaces.donate' => 'تقديم عطاء',
 			'tour.spaces.premium' => 'بريميوم',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.documents' => 'مستنداتنا',
 			'tour.spaces.notifications' => 'الإشعارات',
 			'tour.steps.homeDay.title' => 'يومك في لمحة',

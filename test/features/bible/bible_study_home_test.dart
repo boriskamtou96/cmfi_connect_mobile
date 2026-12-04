@@ -1,0 +1,203 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
+import 'package:cmfi_connect/src/features/bible/application/bible_home.dart';
+import 'package:cmfi_connect/src/features/bible/application/bible_position.dart';
+import 'package:cmfi_connect/src/features/bible/application/bible_settings.dart';
+import 'package:cmfi_connect/src/features/bible/application/reader_v2.dart';
+import 'package:cmfi_connect/src/features/bible/application/tresorsonore.dart';
+import 'package:cmfi_connect/src/features/bible/domain/bible.dart';
+import 'package:cmfi_connect/src/features/bible/domain/bible_audio.dart';
+import 'package:cmfi_connect/src/features/bible/infrastructure/bible_audio_files.dart';
+import 'package:cmfi_connect/src/features/bible/presentation/bible_study_home.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+
+import '../../helpers/bible_fakes.dart';
+import '../../helpers/pump_app.dart';
+
+void main() {
+  late TresorsonoreManifest manifest;
+
+  setUpAll(() async {
+    await initializeDateFormatting();
+    manifest = TresorsonoreManifest.parse(
+      jsonDecode(File('assets/bible/tresorsonore.json').readAsStringSync())
+          as Map<String, dynamic>,
+    );
+  });
+  setUp(() => LocaleSettings.setLocale(AppLocale.fr));
+
+  /// The app at John 3, the Bible tab open, the new reader [v2] on.
+  Future<TestApp> openBible(
+    WidgetTester tester, {
+    bool v2 = true,
+    Map<String, Object> preferences = const {},
+  }) async {
+    final app = await pumpApp(
+      tester,
+      token: 't',
+      initialPreferences: {
+        'bible_tap_hint_seen': true,
+        'bible_position': 'JHN.3',
+        ...preferences,
+      },
+      overrides: [
+        bibleReaderV2Provider.overrideWithBuild((ref, _) => v2),
+        bibleAudioFilesProvider.overrideWithValue(FakeBibleAudioFiles()),
+        tresorsonoreProvider.overrideWith((ref) async => manifest),
+      ],
+    );
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('Bible'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    return app;
+  }
+
+  final study = find.byType(BibleStudyHome);
+  final back = find.byTooltip('Retour à Étudier');
+
+  /// Down (or up) the page to [target]; the tools slide sideways too.
+  Future<void> scrollTo(WidgetTester tester, Finder target, double by) =>
+      tester.scrollUntilVisible(
+        target.hitTestable(),
+        by,
+        scrollable: find
+            .descendant(of: study, matching: find.byType(Scrollable))
+            .first,
+      );
+
+  testWidgets('the new reader opens the tab on Étudier, the old on the text', (
+    tester,
+  ) async {
+    await openBible(tester);
+    expect(study, findsOneWidget);
+    expect(find.text('Étudier'), findsOneWidget);
+    expect(find.text('REPRENDRE TA LECTURE'), findsOneWidget);
+    expect(find.text('Jean 3'), findsOneWidget);
+    expect(find.text('Ma bibliothèque'), findsOneWidget);
+    expect(find.text('Mon plan'), findsOneWidget);
+    // no verse to memorise yet: no « Mémoriser »
+    expect(find.text('Mémoriser'), findsNothing);
+  });
+
+  testWidgets('without the new reader, the tab is the text as before', (
+    tester,
+  ) async {
+    await openBible(tester, v2: false);
+    expect(study, findsNothing);
+    expect(back, findsNothing);
+  });
+
+  testWidgets('Lire opens the text; the chevron comes back to Étudier', (
+    tester,
+  ) async {
+    await openBible(tester);
+    await tester.tap(find.text('Lire'));
+    await tester.pumpAndSettle();
+    expect(study, findsNothing);
+    expect(back, findsOneWidget);
+
+    await tester.tap(back);
+    await tester.pumpAndSettle();
+    expect(study, findsOneWidget);
+  });
+
+  testWidgets('the system back comes back from the text to Étudier', (
+    tester,
+  ) async {
+    await openBible(tester);
+    await tester.tap(find.text('Lire'));
+    await tester.pumpAndSettle();
+    expect(study, findsNothing);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(study, findsOneWidget);
+  });
+
+  testWidgets('a verse opened from elsewhere goes straight to the text', (
+    tester,
+  ) async {
+    final app = await openBible(tester);
+    expect(study, findsOneWidget);
+    await app.container
+        .read(bibleFocusProvider.notifier)
+        .show(const BibleRef('PSA', 23, 1));
+    await tester.pumpAndSettle();
+    expect(study, findsNothing);
+    expect(back, findsOneWidget);
+  });
+
+  testWidgets('Modifier hides a section and keeps it on the phone', (
+    tester,
+  ) async {
+    final app = await openBible(tester);
+    await tester.tap(find.text('Modifier'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Masquer « Mon plan »'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    expect(find.text('Mon plan'), findsNothing);
+    await scrollTo(tester, find.text('Rubriques masquées : 1'), 200);
+    expect(find.text('Rubriques masquées : 1'), findsOneWidget);
+    expect(app.preferences.getStringList(BibleHomeHidden.key), ['plan']);
+  });
+
+  testWidgets('at the next launch, the hidden section is still hidden', (
+    tester,
+  ) async {
+    await openBible(
+      tester,
+      preferences: {
+        BibleHomeHidden.key: ['plan'],
+      },
+    );
+    expect(find.text('Mon plan'), findsNothing);
+    await scrollTo(tester, find.text('Rubriques masquées : 1'), 200);
+    await tester.tap(find.text('Rubriques masquées : 1'));
+    await tester.pumpAndSettle();
+    await scrollTo(tester, find.byTooltip('Afficher « Mon plan »'), -200);
+    await tester.tap(find.byTooltip('Afficher « Mon plan »'));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Masquer « Mon plan »'), findsOneWidget);
+    expect(find.text('Rubriques masquées : 1'), findsNothing);
+  });
+
+  testWidgets('Écouter only for a French Bible (Trésorsonore)', (tester) async {
+    final app = await openBible(tester);
+    expect(find.text('Écouter'), findsOneWidget);
+    await scrollTo(tester, find.text('Écouter la Bible'), 200);
+    expect(find.text('Écouter la Bible'), findsOneWidget);
+
+    await app.container
+        .read(bibleSettingsControllerProvider.notifier)
+        .update((settings) => settings.copyWith(version: 'ENGWEBP'));
+    await tester.pumpAndSettle();
+    expect(find.text('Écouter'), findsNothing);
+    expect(find.text('Écouter la Bible'), findsNothing);
+  });
+
+  testWidgets('at 200 % and in Arabic, nothing is cut', (tester) async {
+    await openBible(tester);
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await scrollTo(tester, find.text('Approfondir'), 200);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+
+    LocaleSettings.setLocale(AppLocale.ar);
+    await tester.pumpAndSettle();
+    expect(Directionality.of(tester.element(study)), TextDirection.rtl);
+    expect(tester.takeException(), isNull);
+  });
+}

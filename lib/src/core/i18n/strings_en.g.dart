@@ -1210,6 +1210,7 @@ class _Translations$bible$en extends Translations$bible$fr {
 	@override String get stopListening => 'Stop reading';
 	@override String get note => 'Note';
 	@override String get noteOpen => 'Show the note';
+	@override late final _Translations$bible$studyHome$en studyHome = _Translations$bible$studyHome$en._(_root);
 	@override late final _Translations$bible$v2$en v2 = _Translations$bible$v2$en._(_root);
 }
 
@@ -3784,6 +3785,55 @@ class _Translations$bible$listen$en extends Translations$bible$listen$fr {
 	@override String get downloadStopped => 'Download stopped. The finished chapters stay on your phone; you can resume.';
 	@override String sizeMb({required Object n}) => '${n} MB';
 	@override late final _Translations$bible$listen$storage$en storage = _Translations$bible$listen$storage$en._(_root);
+}
+
+// Path: bible.studyHome
+class _Translations$bible$studyHome$en extends Translations$bible$studyHome$fr {
+	_Translations$bible$studyHome$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Study';
+	@override String eyebrow({required Object version}) => 'Bible · ${version}';
+	@override String get edit => 'Edit';
+	@override String get done => 'Done';
+	@override String get editHint => 'Tap the eye to hide or bring back a section.';
+	@override String hidden({required Object n}) => 'Hidden sections: ${n}';
+	@override String hide({required Object section}) => 'Hide “${section}”';
+	@override String show({required Object section}) => 'Show “${section}”';
+	@override String get back => 'Back to Study';
+	@override String get resume => 'Pick up your reading';
+	@override String get read => 'Read';
+	@override String get listen => 'Listen';
+	@override String get library => 'My library';
+	@override String get highlights => 'Highlights';
+	@override String get favorites => 'Favorites';
+	@override String get tags => 'Tags';
+	@override String get toReview => 'To review';
+	@override String get plan => 'My plan';
+	@override String get planStart => 'Start a reading plan';
+	@override String get planStartText => 'The Bible at your pace, every day.';
+	@override String planToday({required Object reading}) => 'Today: ${reading}';
+	@override String get planDone => 'Today\'s reading done';
+	@override String get explore => 'Go deeper';
+	@override String get search => 'Search';
+	@override String get searchText => 'A passage or words';
+	@override String get concordance => 'Concordance';
+	@override String get concordanceText => 'A word across the whole Bible';
+	@override String get versions => 'Versions';
+	@override String get versionsText => 'Choose your Bible';
+	@override String get offline => 'Offline';
+	@override String get offlineText => 'Keep this Bible';
+	@override String get offlineDone => 'This Bible is kept';
+	@override String get listenTitle => 'Listen to the Bible';
+	@override String listenChapter({required Object place}) => 'Listen to ${place}';
+	@override String get listenText => 'The chapter read aloud, then what follows';
+	@override String get memory => 'Memorize';
+	@override String memoryDue({required Object n}) => 'To review today: ${n}';
+	@override String get memoryUpToDate => 'All your verses are reviewed.';
+	@override String get review => 'Review';
+	@override String get memoryOpen => 'See my verses';
 }
 
 // Path: bible.v2
@@ -6875,6 +6925,46 @@ extension on TranslationsEn {
 			'bible.stopListening' => 'Stop reading',
 			'bible.note' => 'Note',
 			'bible.noteOpen' => 'Show the note',
+			'bible.studyHome.title' => 'Study',
+			'bible.studyHome.eyebrow' => ({required Object version}) => 'Bible · ${version}',
+			'bible.studyHome.edit' => 'Edit',
+			'bible.studyHome.done' => 'Done',
+			'bible.studyHome.editHint' => 'Tap the eye to hide or bring back a section.',
+			'bible.studyHome.hidden' => ({required Object n}) => 'Hidden sections: ${n}',
+			'bible.studyHome.hide' => ({required Object section}) => 'Hide “${section}”',
+			'bible.studyHome.show' => ({required Object section}) => 'Show “${section}”',
+			'bible.studyHome.back' => 'Back to Study',
+			'bible.studyHome.resume' => 'Pick up your reading',
+			'bible.studyHome.read' => 'Read',
+			'bible.studyHome.listen' => 'Listen',
+			'bible.studyHome.library' => 'My library',
+			'bible.studyHome.highlights' => 'Highlights',
+			'bible.studyHome.favorites' => 'Favorites',
+			'bible.studyHome.tags' => 'Tags',
+			'bible.studyHome.toReview' => 'To review',
+			'bible.studyHome.plan' => 'My plan',
+			'bible.studyHome.planStart' => 'Start a reading plan',
+			'bible.studyHome.planStartText' => 'The Bible at your pace, every day.',
+			'bible.studyHome.planToday' => ({required Object reading}) => 'Today: ${reading}',
+			'bible.studyHome.planDone' => 'Today\'s reading done',
+			'bible.studyHome.explore' => 'Go deeper',
+			'bible.studyHome.search' => 'Search',
+			'bible.studyHome.searchText' => 'A passage or words',
+			'bible.studyHome.concordance' => 'Concordance',
+			'bible.studyHome.concordanceText' => 'A word across the whole Bible',
+			'bible.studyHome.versions' => 'Versions',
+			'bible.studyHome.versionsText' => 'Choose your Bible',
+			'bible.studyHome.offline' => 'Offline',
+			'bible.studyHome.offlineText' => 'Keep this Bible',
+			'bible.studyHome.offlineDone' => 'This Bible is kept',
+			'bible.studyHome.listenTitle' => 'Listen to the Bible',
+			'bible.studyHome.listenChapter' => ({required Object place}) => 'Listen to ${place}',
+			'bible.studyHome.listenText' => 'The chapter read aloud, then what follows',
+			'bible.studyHome.memory' => 'Memorize',
+			'bible.studyHome.memoryDue' => ({required Object n}) => 'To review today: ${n}',
+			'bible.studyHome.memoryUpToDate' => 'All your verses are reviewed.',
+			'bible.studyHome.review' => 'Review',
+			'bible.studyHome.memoryOpen' => 'See my verses',
 			'bible.v2.annotate' => 'Annotate',
 			'bible.v2.study' => 'Study',
 			'bible.v2.share' => 'Share',
@@ -7294,6 +7384,8 @@ extension on TranslationsEn {
 			'teachings.nextUnavailable' => 'Without network, what follows is not available.',
 			'memorize.title' => 'Memorization',
 			'memorize.subtitle' => 'Hide the Word in your heart',
+			_ => null,
+		} ?? switch (path) {
 			'memorize.toReview' => 'To review',
 			'memorize.learning' => 'Learning',
 			'memorize.known' => 'Known',
@@ -7334,8 +7426,6 @@ extension on TranslationsEn {
 			'memorize.later' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} day', other: '${n} days', ), 
 			'memorize.doneTitle' => 'Reviews done!',
 			'memorize.doneText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'You reviewed ${n} verse. May the Word dwell in you!', other: 'You reviewed ${n} verses. May the Word dwell in you!', ), 
-			_ => null,
-		} ?? switch (path) {
 			'memorize.back' => 'Back',
 			'memorize.reminderTitle' => 'Your verses to review',
 			'memorize.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} verse is waiting for you today.', other: '${n} verses are waiting for you today.', ), 
@@ -7808,6 +7898,8 @@ extension on TranslationsEn {
 			'sheetImport.unknownColumns' => ({required Object columns}) => 'Columns not recognised: ${columns}',
 			'sheetImport.run' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Import ${n} day', other: 'Import ${n} days', ), 
 			'sheetImport.progress' => ({required Object done, required Object total}) => '${done} of ${total}…',
+			_ => null,
+		} ?? switch (path) {
 			'sheetImport.saved' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} day imported.', other: '${n} days imported.', ), 
 			'sheetImport.failed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} day could not be saved.', other: '${n} days could not be saved.', ), 
 			'sheetImport.exportTile' => 'Export',
@@ -7848,8 +7940,6 @@ extension on TranslationsEn {
 			'tour.spaces.events' => 'Events',
 			'tour.spaces.donate' => 'Give',
 			'tour.spaces.premium' => 'Premium',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.documents' => 'Our documents',
 			'tour.spaces.notifications' => 'Notifications',
 			'tour.steps.homeDay.title' => 'Your day at a glance',

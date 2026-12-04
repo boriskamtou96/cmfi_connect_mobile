@@ -1209,6 +1209,7 @@ class _Translations$bible$hi extends Translations$bible$fr {
 	@override String get stopListening => 'पढ़ना बंद करें';
 	@override String get note => 'टिप्पणी';
 	@override String get noteOpen => 'टिप्पणी देखें';
+	@override late final _Translations$bible$studyHome$hi studyHome = _Translations$bible$studyHome$hi._(_root);
 	@override late final _Translations$bible$v2$hi v2 = _Translations$bible$v2$hi._(_root);
 }
 
@@ -3782,6 +3783,55 @@ class _Translations$bible$listen$hi extends Translations$bible$listen$fr {
 	@override String get downloadStopped => 'डाउनलोड रुक गया। पूरे हुए अध्याय तुम्हारे फ़ोन पर रहते हैं; तुम फिर से शुरू कर सकते हो।';
 	@override String sizeMb({required Object n}) => '${n} MB';
 	@override late final _Translations$bible$listen$storage$hi storage = _Translations$bible$listen$storage$hi._(_root);
+}
+
+// Path: bible.studyHome
+class _Translations$bible$studyHome$hi extends Translations$bible$studyHome$fr {
+	_Translations$bible$studyHome$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'अध्ययन';
+	@override String eyebrow({required Object version}) => 'बाइबल · ${version}';
+	@override String get edit => 'बदलें';
+	@override String get done => 'हो गया';
+	@override String get editHint => 'किसी भाग को छिपाने या वापस लाने के लिए आँख को छुओ।';
+	@override String hidden({required Object n}) => 'छिपे हुए भाग: ${n}';
+	@override String hide({required Object section}) => '“${section}” छिपाओ';
+	@override String show({required Object section}) => '“${section}” दिखाओ';
+	@override String get back => 'अध्ययन पर लौटो';
+	@override String get resume => 'अपना पढ़ना जारी रखो';
+	@override String get read => 'पढ़ो';
+	@override String get listen => 'सुनो';
+	@override String get library => 'मेरी लाइब्रेरी';
+	@override String get highlights => 'हाइलाइट किए';
+	@override String get favorites => 'पसंदीदा';
+	@override String get tags => 'टैग';
+	@override String get toReview => 'दोहराने को';
+	@override String get plan => 'मेरी योजना';
+	@override String get planStart => 'पढ़ने की योजना शुरू करो';
+	@override String get planStartText => 'अपनी गति से बाइबल, हर दिन।';
+	@override String planToday({required Object reading}) => 'आज: ${reading}';
+	@override String get planDone => 'आज का पाठ हो गया';
+	@override String get explore => 'गहराई में जाओ';
+	@override String get search => 'खोज';
+	@override String get searchText => 'कोई अंश या शब्द';
+	@override String get concordance => 'शब्द-अनुक्रमणिका';
+	@override String get concordanceText => 'पूरी बाइबल में एक शब्द';
+	@override String get versions => 'संस्करण';
+	@override String get versionsText => 'अपनी बाइबल चुनो';
+	@override String get offline => 'ऑफ़लाइन';
+	@override String get offlineText => 'यह बाइबल रखो';
+	@override String get offlineDone => 'यह बाइबल रखी गई है';
+	@override String get listenTitle => 'बाइबल सुनो';
+	@override String listenChapter({required Object place}) => '${place} सुनो';
+	@override String get listenText => 'अध्याय ज़ोर से पढ़ा गया, फिर अगला';
+	@override String get memory => 'याद करो';
+	@override String memoryDue({required Object n}) => 'आज दोहराने को: ${n}';
+	@override String get memoryUpToDate => 'तुम्हारी सभी आयतें दोहराई जा चुकी हैं।';
+	@override String get review => 'दोहराओ';
+	@override String get memoryOpen => 'मेरी आयतें देखो';
 }
 
 // Path: bible.v2
@@ -6873,6 +6923,46 @@ extension on TranslationsHi {
 			'bible.stopListening' => 'पढ़ना बंद करें',
 			'bible.note' => 'टिप्पणी',
 			'bible.noteOpen' => 'टिप्पणी देखें',
+			'bible.studyHome.title' => 'अध्ययन',
+			'bible.studyHome.eyebrow' => ({required Object version}) => 'बाइबल · ${version}',
+			'bible.studyHome.edit' => 'बदलें',
+			'bible.studyHome.done' => 'हो गया',
+			'bible.studyHome.editHint' => 'किसी भाग को छिपाने या वापस लाने के लिए आँख को छुओ।',
+			'bible.studyHome.hidden' => ({required Object n}) => 'छिपे हुए भाग: ${n}',
+			'bible.studyHome.hide' => ({required Object section}) => '“${section}” छिपाओ',
+			'bible.studyHome.show' => ({required Object section}) => '“${section}” दिखाओ',
+			'bible.studyHome.back' => 'अध्ययन पर लौटो',
+			'bible.studyHome.resume' => 'अपना पढ़ना जारी रखो',
+			'bible.studyHome.read' => 'पढ़ो',
+			'bible.studyHome.listen' => 'सुनो',
+			'bible.studyHome.library' => 'मेरी लाइब्रेरी',
+			'bible.studyHome.highlights' => 'हाइलाइट किए',
+			'bible.studyHome.favorites' => 'पसंदीदा',
+			'bible.studyHome.tags' => 'टैग',
+			'bible.studyHome.toReview' => 'दोहराने को',
+			'bible.studyHome.plan' => 'मेरी योजना',
+			'bible.studyHome.planStart' => 'पढ़ने की योजना शुरू करो',
+			'bible.studyHome.planStartText' => 'अपनी गति से बाइबल, हर दिन।',
+			'bible.studyHome.planToday' => ({required Object reading}) => 'आज: ${reading}',
+			'bible.studyHome.planDone' => 'आज का पाठ हो गया',
+			'bible.studyHome.explore' => 'गहराई में जाओ',
+			'bible.studyHome.search' => 'खोज',
+			'bible.studyHome.searchText' => 'कोई अंश या शब्द',
+			'bible.studyHome.concordance' => 'शब्द-अनुक्रमणिका',
+			'bible.studyHome.concordanceText' => 'पूरी बाइबल में एक शब्द',
+			'bible.studyHome.versions' => 'संस्करण',
+			'bible.studyHome.versionsText' => 'अपनी बाइबल चुनो',
+			'bible.studyHome.offline' => 'ऑफ़लाइन',
+			'bible.studyHome.offlineText' => 'यह बाइबल रखो',
+			'bible.studyHome.offlineDone' => 'यह बाइबल रखी गई है',
+			'bible.studyHome.listenTitle' => 'बाइबल सुनो',
+			'bible.studyHome.listenChapter' => ({required Object place}) => '${place} सुनो',
+			'bible.studyHome.listenText' => 'अध्याय ज़ोर से पढ़ा गया, फिर अगला',
+			'bible.studyHome.memory' => 'याद करो',
+			'bible.studyHome.memoryDue' => ({required Object n}) => 'आज दोहराने को: ${n}',
+			'bible.studyHome.memoryUpToDate' => 'तुम्हारी सभी आयतें दोहराई जा चुकी हैं।',
+			'bible.studyHome.review' => 'दोहराओ',
+			'bible.studyHome.memoryOpen' => 'मेरी आयतें देखो',
 			'bible.v2.annotate' => 'नोट करो',
 			'bible.v2.study' => 'अध्ययन करो',
 			'bible.v2.share' => 'साझा करो',
@@ -7292,6 +7382,8 @@ extension on TranslationsHi {
 			'teachings.nextUnavailable' => 'नेटवर्क के बिना आगे का संदेश उपलब्ध नहीं है।',
 			'memorize.title' => 'कंठस्थ करना',
 			'memorize.subtitle' => 'वचन को अपने हृदय में रखो',
+			_ => null,
+		} ?? switch (path) {
 			'memorize.toReview' => 'दोहराने को',
 			'memorize.learning' => 'सीख रहे',
 			'memorize.known' => 'याद',
@@ -7332,8 +7424,6 @@ extension on TranslationsHi {
 			'memorize.later' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दिन', other: '${n} दिन', ), 
 			'memorize.doneTitle' => 'दोहराई पूरी!',
 			'memorize.doneText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'तुमने ${n} पद दोहराया। वचन तुममें बसा रहे!', other: 'तुमने ${n} पद दोहराए। वचन तुममें बसा रहे!', ), 
-			_ => null,
-		} ?? switch (path) {
 			'memorize.back' => 'वापस',
 			'memorize.reminderTitle' => 'तुम्हारे दोहराने वाले पद',
 			'memorize.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'आज ${n} पद तुम्हारा इंतज़ार कर रहा है।', other: 'आज ${n} पद तुम्हारा इंतज़ार कर रहे हैं।', ), 
@@ -7806,6 +7896,8 @@ extension on TranslationsHi {
 			'sheetImport.unknownColumns' => ({required Object columns}) => 'न पहचाने गए कॉलम: ${columns}',
 			'sheetImport.run' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दिन आयात करो', other: '${n} दिन आयात करो', ), 
 			'sheetImport.progress' => ({required Object total, required Object done}) => '${total} में से ${done}…',
+			_ => null,
+		} ?? switch (path) {
 			'sheetImport.saved' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दिन आयात हुआ।', other: '${n} दिन आयात हुए।', ), 
 			'sheetImport.failed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दिन सहेजा नहीं जा सका।', other: '${n} दिन सहेजे नहीं जा सके।', ), 
 			'sheetImport.exportTile' => 'निर्यात',
@@ -7846,8 +7938,6 @@ extension on TranslationsHi {
 			'tour.spaces.events' => 'कार्यक्रम',
 			'tour.spaces.donate' => 'दान दें',
 			'tour.spaces.premium' => 'Premium',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.documents' => 'हमारे दस्तावेज़',
 			'tour.spaces.notifications' => 'सूचनाएँ',
 			'tour.steps.homeDay.title' => 'तुम्हारा दिन एक नज़र में',

@@ -1180,6 +1180,7 @@ class _Translations$bible$zh extends Translations$bible$fr {
 	@override String get stopListening => '停止朗读';
 	@override String get note => '注释';
 	@override String get noteOpen => '查看注释';
+	@override late final _Translations$bible$studyHome$zh studyHome = _Translations$bible$studyHome$zh._(_root);
 	@override late final _Translations$bible$v2$zh v2 = _Translations$bible$v2$zh._(_root);
 }
 
@@ -3673,6 +3674,55 @@ class _Translations$bible$listen$zh extends Translations$bible$listen$fr {
 	@override String get downloadStopped => '下载已中断。已完成的章节保留在手机上，你可以继续。';
 	@override String sizeMb({required Object n}) => '${n} MB';
 	@override late final _Translations$bible$listen$storage$zh storage = _Translations$bible$listen$storage$zh._(_root);
+}
+
+// Path: bible.studyHome
+class _Translations$bible$studyHome$zh extends Translations$bible$studyHome$fr {
+	_Translations$bible$studyHome$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '研读';
+	@override String eyebrow({required Object version}) => '圣经 · ${version}';
+	@override String get edit => '编辑';
+	@override String get done => '完成';
+	@override String get editHint => '点眼睛图标可隐藏或恢复一个栏目。';
+	@override String hidden({required Object n}) => '已隐藏的栏目：${n}';
+	@override String hide({required Object section}) => '隐藏“${section}”';
+	@override String show({required Object section}) => '显示“${section}”';
+	@override String get back => '返回研读';
+	@override String get resume => '继续你的阅读';
+	@override String get read => '阅读';
+	@override String get listen => '收听';
+	@override String get library => '我的书库';
+	@override String get highlights => '高亮';
+	@override String get favorites => '收藏';
+	@override String get tags => '标签';
+	@override String get toReview => '待复习';
+	@override String get plan => '我的计划';
+	@override String get planStart => '开始一个读经计划';
+	@override String get planStartText => '按你的节奏，每天读圣经。';
+	@override String planToday({required Object reading}) => '今天：${reading}';
+	@override String get planDone => '今天的经文已读完';
+	@override String get explore => '深入';
+	@override String get search => '搜索';
+	@override String get searchText => '经文或词语';
+	@override String get concordance => '经文汇编';
+	@override String get concordanceText => '一个词在整本圣经中';
+	@override String get versions => '译本';
+	@override String get versionsText => '选择你的圣经';
+	@override String get offline => '离线';
+	@override String get offlineText => '保存这本圣经';
+	@override String get offlineDone => '这本圣经已保存';
+	@override String get listenTitle => '收听圣经';
+	@override String listenChapter({required Object place}) => '收听${place}';
+	@override String get listenText => '朗读这一章，然后继续下一章';
+	@override String get memory => '背诵';
+	@override String memoryDue({required Object n}) => '今天待复习：${n}';
+	@override String get memoryUpToDate => '你的经文都已复习。';
+	@override String get review => '复习';
+	@override String get memoryOpen => '查看我的经文';
 }
 
 // Path: bible.v2
@@ -6742,6 +6792,46 @@ extension on TranslationsZh {
 			'bible.stopListening' => '停止朗读',
 			'bible.note' => '注释',
 			'bible.noteOpen' => '查看注释',
+			'bible.studyHome.title' => '研读',
+			'bible.studyHome.eyebrow' => ({required Object version}) => '圣经 · ${version}',
+			'bible.studyHome.edit' => '编辑',
+			'bible.studyHome.done' => '完成',
+			'bible.studyHome.editHint' => '点眼睛图标可隐藏或恢复一个栏目。',
+			'bible.studyHome.hidden' => ({required Object n}) => '已隐藏的栏目：${n}',
+			'bible.studyHome.hide' => ({required Object section}) => '隐藏“${section}”',
+			'bible.studyHome.show' => ({required Object section}) => '显示“${section}”',
+			'bible.studyHome.back' => '返回研读',
+			'bible.studyHome.resume' => '继续你的阅读',
+			'bible.studyHome.read' => '阅读',
+			'bible.studyHome.listen' => '收听',
+			'bible.studyHome.library' => '我的书库',
+			'bible.studyHome.highlights' => '高亮',
+			'bible.studyHome.favorites' => '收藏',
+			'bible.studyHome.tags' => '标签',
+			'bible.studyHome.toReview' => '待复习',
+			'bible.studyHome.plan' => '我的计划',
+			'bible.studyHome.planStart' => '开始一个读经计划',
+			'bible.studyHome.planStartText' => '按你的节奏，每天读圣经。',
+			'bible.studyHome.planToday' => ({required Object reading}) => '今天：${reading}',
+			'bible.studyHome.planDone' => '今天的经文已读完',
+			'bible.studyHome.explore' => '深入',
+			'bible.studyHome.search' => '搜索',
+			'bible.studyHome.searchText' => '经文或词语',
+			'bible.studyHome.concordance' => '经文汇编',
+			'bible.studyHome.concordanceText' => '一个词在整本圣经中',
+			'bible.studyHome.versions' => '译本',
+			'bible.studyHome.versionsText' => '选择你的圣经',
+			'bible.studyHome.offline' => '离线',
+			'bible.studyHome.offlineText' => '保存这本圣经',
+			'bible.studyHome.offlineDone' => '这本圣经已保存',
+			'bible.studyHome.listenTitle' => '收听圣经',
+			'bible.studyHome.listenChapter' => ({required Object place}) => '收听${place}',
+			'bible.studyHome.listenText' => '朗读这一章，然后继续下一章',
+			'bible.studyHome.memory' => '背诵',
+			'bible.studyHome.memoryDue' => ({required Object n}) => '今天待复习：${n}',
+			'bible.studyHome.memoryUpToDate' => '你的经文都已复习。',
+			'bible.studyHome.review' => '复习',
+			'bible.studyHome.memoryOpen' => '查看我的经文',
 			'bible.v2.annotate' => '标注',
 			'bible.v2.study' => '研读',
 			'bible.v2.share' => '分享',
@@ -7161,6 +7251,8 @@ extension on TranslationsZh {
 			'teachings.nextUnavailable' => '没有网络，后面的信息无法播放。',
 			'memorize.title' => '背经',
 			'memorize.subtitle' => '将神的话藏在心里',
+			_ => null,
+		} ?? switch (path) {
 			'memorize.toReview' => '待复习',
 			'memorize.learning' => '学习中',
 			'memorize.known' => '已熟记',
@@ -7201,8 +7293,6 @@ extension on TranslationsZh {
 			'memorize.later' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '${n} 天', other: '${n} 天', ), 
 			'memorize.doneTitle' => '复习完成！',
 			'memorize.doneText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '你复习了 ${n} 节经文。愿主的道住在你心里！', other: '你复习了 ${n} 节经文。愿主的道住在你心里！', ), 
-			_ => null,
-		} ?? switch (path) {
 			'memorize.back' => '返回',
 			'memorize.reminderTitle' => '你要复习的经文',
 			'memorize.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '今天有 ${n} 节经文等你复习。', other: '今天有 ${n} 节经文等你复习。', ), 
@@ -7675,6 +7765,8 @@ extension on TranslationsZh {
 			'sheetImport.unknownColumns' => ({required Object columns}) => '无法识别的列：${columns}',
 			'sheetImport.run' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '导入 ${n} 天', ), 
 			'sheetImport.progress' => ({required Object done, required Object total}) => '${done} / ${total}…',
+			_ => null,
+		} ?? switch (path) {
 			'sheetImport.saved' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '已导入 ${n} 天。', ), 
 			'sheetImport.failed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 天未能保存。', ), 
 			'sheetImport.exportTile' => '导出',
@@ -7715,8 +7807,6 @@ extension on TranslationsZh {
 			'tour.spaces.events' => '活动',
 			'tour.spaces.donate' => '奉献',
 			'tour.spaces.premium' => 'Premium',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.documents' => '我们的文档',
 			'tour.spaces.notifications' => '通知',
 			'tour.steps.homeDay.title' => '一眼看清你的一天',

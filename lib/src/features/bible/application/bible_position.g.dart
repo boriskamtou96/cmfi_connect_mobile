@@ -109,7 +109,7 @@ final class BibleFocusProvider
   }
 }
 
-String _$bibleFocusHash() => r'e7dd850500c41f583f69c835dc9d981d3ab22dd8';
+String _$bibleFocusHash() => r'fb1d432b871d803c80337e7c4df41228d828c803';
 
 /// A verse to show (the verse of the day, a search result, a shared link):
 /// the Bible goes to its chapter, brings it into view and lights it a moment.

@@ -17,6 +17,7 @@ import '../../../core/widgets/fade_slide_in.dart';
 import '../../../core/widgets/reminder_row.dart';
 import '../../../core/widgets/section_card.dart';
 import '../../../routing/app_router.dart';
+import '../application/bible_home.dart';
 import '../application/memory_verses.dart';
 import '../domain/memory_verse.dart';
 
@@ -69,6 +70,8 @@ class MemoryScreen extends ConsumerWidget {
                     if (verses.isEmpty)
                       _Empty(
                         onBible: () {
+                          // to the text, to choose verses
+                          ref.read(bibleTabProvider.notifier).read();
                           context.router.root.popUntilRouteWithName(
                             AppShellRoute.name,
                           );

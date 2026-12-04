@@ -1,6 +1,7 @@
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/core/storage/preferences.dart';
 import 'package:cmfi_connect/src/core/theme/app_theme.dart';
+import 'package:cmfi_connect/src/features/bible/application/bible_home.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_position.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_settings.dart';
 import 'package:cmfi_connect/src/features/bible/application/compare_versions.dart';
@@ -36,6 +37,8 @@ void main() {
         'bible_position': 'JHN.3',
       },
       overrides: [
+        // the reader's own tests: the tab opens on the text, not « Étudier »
+        bibleTabProvider.overrideWithBuild((ref, _) => BibleTabPage.reader),
         bibleReaderV2Provider.overrideWithBuild((ref, _) => true),
         semeurInAppProvider.overrideWithBuild((ref, _) => semeur),
       ],

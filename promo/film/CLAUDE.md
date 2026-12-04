@@ -1,3 +1,6 @@
+> Projet de film CMFI Connect : rendu en local seulement (`npm run render`), jamais `share` ni rendu dans le cloud.
+> Télémétrie coupée (`HYPERFRAMES_NO_TELEMETRY=1` est dans les scripts npm) : ne pas envoyer de notes d'usage.
+
 # HyperFrames Composition Project
 
 This folder is a [HyperFrames](https://hyperframes.heygen.com) video: HTML, CSS and seekable

@@ -14,19 +14,22 @@ function fill(dir, skip) {
   writeFileSync(join(dir, 'regions.json'), '{"a":1}');
 }
 
-test('copie les 9 écrans et regions.json', () => {
+test('copie les 9 écrans et regions.json', (t) => {
   const src = mkdtempSync(join(tmpdir(), 'src-'));
-  const dst = join(mkdtempSync(join(tmpdir(), 'dst-')), 'screens');
+  const dstRoot = mkdtempSync(join(tmpdir(), 'dst-'));
+  const dst = join(dstRoot, 'screens');
+  t.after(() => { rmSync(src, { recursive: true, force: true }); rmSync(dstRoot, { recursive: true, force: true }); });
   fill(src);
   const r = spawnSync('node', [script, src, dst], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
   assert.deepEqual(readdirSync(dst).sort(), [...names.map((n) => `${n}.png`), 'regions.json'].sort());
-  rmSync(src, { recursive: true });
 });
 
-test('échoue en nommant l’écran manquant', () => {
+test('échoue en nommant l’écran manquant', (t) => {
   const src = mkdtempSync(join(tmpdir(), 'src-'));
-  const dst = join(mkdtempSync(join(tmpdir(), 'dst-')), 'screens');
+  const dstRoot = mkdtempSync(join(tmpdir(), 'dst-'));
+  const dst = join(dstRoot, 'screens');
+  t.after(() => { rmSync(src, { recursive: true, force: true }); rmSync(dstRoot, { recursive: true, force: true }); });
   fill(src, 'bible');
   const r = spawnSync('node', [script, src, dst], { encoding: 'utf8' });
   assert.equal(r.status, 1);
@@ -34,9 +37,11 @@ test('échoue en nommant l’écran manquant', () => {
   assert.equal(existsSync(join(dst, 'report.png')), false);
 });
 
-test('échoue si regions.json manque', () => {
+test('échoue si regions.json manque', (t) => {
   const src = mkdtempSync(join(tmpdir(), 'src-'));
-  const dst = join(mkdtempSync(join(tmpdir(), 'dst-')), 'screens');
+  const dstRoot = mkdtempSync(join(tmpdir(), 'dst-'));
+  const dst = join(dstRoot, 'screens');
+  t.after(() => { rmSync(src, { recursive: true, force: true }); rmSync(dstRoot, { recursive: true, force: true }); });
   fill(src);
   rmSync(join(src, 'regions.json'));
   const r = spawnSync('node', [script, src, dst], { encoding: 'utf8' });

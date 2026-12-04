@@ -61,3 +61,4 @@ app.*.map.json
 /promo/film/out/
 /promo/film/renders/
 /promo/film/.hyperframes/
+/promo/film/.claude/skills/

@@ -10,7 +10,7 @@
     "dev": "HYPERFRAMES_NO_TELEMETRY=1 hyperframes preview",
     "check": "HYPERFRAMES_NO_TELEMETRY=1 hyperframes check --safe-zone standard",
     "prerender": "npm run screens",
-    "render": "HYPERFRAMES_NO_TELEMETRY=1 hyperframes render --output out/cmfi-connect-fr.mp4 --resolution portrait --fps 30 --quality looks"
+    "render": "HYPERFRAMES_NO_TELEMETRY=1 hyperframes render --output out/cmfi-connect-fr.mp4 --resolution portrait --fps 30 --crf 18"
   },
   "devDependencies": {
     "hyperframes": "0.10.15"

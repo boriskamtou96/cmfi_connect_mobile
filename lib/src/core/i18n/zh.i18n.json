@@ -1984,6 +1984,8 @@
       "searchText": "经文或词语",
       "concordance": "经文汇编",
       "concordanceText": "一个词在整本圣经中",
+      "meditation": "默想",
+      "meditationText": "默想今日经文",
       "versions": "译本",
       "versionsText": "选择你的圣经",
       "offline": "离线",
@@ -2549,6 +2551,24 @@
     "sleepUntil": "{time} 停止",
     "sleepAfterThis": "本篇信息结束时停止",
     "nextUnavailable": "没有网络，后面的信息无法播放。"
+  },
+  "meditation": {
+    "title": "今日默想",
+    "history": "我的默想",
+    "questions": [
+      "这段经文告诉我关于神的什么？",
+      "一个应许、一个命令，还是一个要离开的罪？",
+      "我今天要记住的"
+    ],
+    "answerHint": "你的回答（可选）",
+    "finish": "完成我的默想",
+    "done": "已默想 · {time}",
+    "doneShort": "已完成",
+    "undo": "撤销",
+    "counted": "已加入你的报告",
+    "kept": "默想已保存",
+    "undone": "已从你的报告中移除",
+    "empty": "你的默想会显示在这里。"
   },
   "memorize": {
     "title": "背经",

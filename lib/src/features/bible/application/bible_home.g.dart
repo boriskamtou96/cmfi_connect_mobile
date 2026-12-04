@@ -109,7 +109,7 @@ final class BibleHomeHiddenProvider
   }
 }
 
-String _$bibleHomeHiddenHash() => r'daf0a40eeec6bb2845fcf588f725be5e5a18b427';
+String _$bibleHomeHiddenHash() => r'f284f9c1ab3d647154fe5429d8e50c9f3f368134';
 
 /// The sections the member hid, kept on the phone (`bible_home_hidden`).
 

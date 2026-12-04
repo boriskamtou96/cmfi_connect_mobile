@@ -17,6 +17,9 @@ abstract final class AppIcons {
   static const hymnsActive = PhosphorIconsFill.musicNotes;
   static const prayer = PhosphorIconsRegular.handsPraying;
   static const meditation = PhosphorIconsRegular.lightbulbFilament;
+
+  /// The meditations of the past days (the notebook of the member).
+  static const meditations = PhosphorIconsRegular.notebook;
   static const prayerActive = PhosphorIconsFill.handsPraying;
   static const bible = PhosphorIconsRegular.bookBookmark;
   static const bibleActive = PhosphorIconsFill.bookBookmark;

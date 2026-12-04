@@ -126,3 +126,48 @@ Future<int?> addMinutesToDayReportItem(
     subscription.close();
   }
 }
+
+/// Adds [times] and [minutes] (or takes them back, when negative) to the
+/// item [code] of [day]'s report, each where the item counts it, and saves
+/// it. false when the report has no such item. Used by the meditation
+/// (RDQAD: a meditation done, and its minutes).
+Future<bool> addTimesToDayReport(
+  Ref ref, {
+  required DateTime day,
+  required String code,
+  int times = 0,
+  int minutes = 0,
+}) async {
+  final provider = dayReportControllerProvider(day);
+  final subscription = ref.listen(provider, (_, _) {});
+  try {
+    final draft = await readyDayDraft(ref, day);
+    final entry = draft.entries
+        .where(
+          (entry) =>
+              entry.code == code &&
+              (entry.tracksQuantity || entry.tracksDuration),
+        )
+        .firstOrNull;
+    if (entry == null) {
+      return false;
+    }
+    final quantity = entry.tracksQuantity
+        ? ((entry.quantity ?? 0) + times).clamp(0, 9999)
+        : entry.quantity;
+    final duration = entry.tracksDuration
+        ? ((entry.durationMinutes ?? 0) + minutes).clamp(0, 1440)
+        : entry.durationMinutes;
+    ref
+        .read(provider.notifier)
+        .updateEntry(
+          entry.activityTypeId,
+          quantity: quantity == 0 ? null : quantity,
+          durationMinutes: duration == 0 ? null : duration,
+        );
+    await ref.read(provider.notifier).save();
+    return true;
+  } finally {
+    subscription.close();
+  }
+}

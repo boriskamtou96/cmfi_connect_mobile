@@ -81,6 +81,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$documents$fr documents = Translations$documents$fr.internal(_root);
 	late final Translations$biblePlan$fr biblePlan = Translations$biblePlan$fr.internal(_root);
 	late final Translations$teachings$fr teachings = Translations$teachings$fr.internal(_root);
+	late final Translations$meditation$fr meditation = Translations$meditation$fr.internal(_root);
 	late final Translations$memorize$fr memorize = Translations$memorize$fr.internal(_root);
 	late final Translations$souls$fr souls = Translations$souls$fr.internal(_root);
 	late final Translations$fasts$fr fasts = Translations$fasts$fr.internal(_root);
@@ -3676,6 +3677,54 @@ class Translations$teachings$fr {
 
 	/// fr: 'Sans réseau, la suite n’est pas disponible.'
 	String get nextUnavailable => 'Sans réseau, la suite n’est pas disponible.';
+}
+
+// Path: meditation
+class Translations$meditation$fr {
+	Translations$meditation$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Méditation du jour'
+	String get title => 'Méditation du jour';
+
+	/// fr: 'Mes méditations'
+	String get history => 'Mes méditations';
+
+	List<String> get questions => [
+		'Que me dit ce texte sur Dieu ?',
+		'Une promesse, un ordre, un péché à quitter ?',
+		'Ce que je retiens pour aujourd\'hui',
+	];
+
+	/// fr: 'Ta réponse (facultatif)'
+	String get answerHint => 'Ta réponse (facultatif)';
+
+	/// fr: 'Terminer ma méditation'
+	String get finish => 'Terminer ma méditation';
+
+	/// fr: 'Méditation faite · {time}'
+	String done({required Object time}) => 'Méditation faite · ${time}';
+
+	/// fr: 'Faite'
+	String get doneShort => 'Faite';
+
+	/// fr: 'Annuler'
+	String get undo => 'Annuler';
+
+	/// fr: 'Ajoutée à ton compte rendu'
+	String get counted => 'Ajoutée à ton compte rendu';
+
+	/// fr: 'Méditation gardée'
+	String get kept => 'Méditation gardée';
+
+	/// fr: 'Retirée de ton compte rendu'
+	String get undone => 'Retirée de ton compte rendu';
+
+	/// fr: 'Tes méditations apparaîtront ici.'
+	String get empty => 'Tes méditations apparaîtront ici.';
 }
 
 // Path: memorize
@@ -8077,6 +8126,12 @@ class Translations$bible$studyHome$fr {
 	/// fr: 'Un mot dans toute la Bible'
 	String get concordanceText => 'Un mot dans toute la Bible';
 
+	/// fr: 'Méditation'
+	String get meditation => 'Méditation';
+
+	/// fr: 'Le verset du jour, médité'
+	String get meditationText => 'Le verset du jour, médité';
+
 	/// fr: 'Versions'
 	String get versions => 'Versions';
 
@@ -12103,6 +12158,8 @@ extension on Translations {
 			'bible.studyHome.searchText' => 'Un passage ou des mots',
 			'bible.studyHome.concordance' => 'Concordance',
 			'bible.studyHome.concordanceText' => 'Un mot dans toute la Bible',
+			'bible.studyHome.meditation' => 'Méditation',
+			'bible.studyHome.meditationText' => 'Le verset du jour, médité',
 			'bible.studyHome.versions' => 'Versions',
 			'bible.studyHome.versionsText' => 'Choisir ta Bible',
 			'bible.studyHome.offline' => 'Hors ligne',
@@ -12533,10 +12590,24 @@ extension on Translations {
 			'teachings.sleepUntil' => ({required Object time}) => 'Arrêt à ${time}',
 			'teachings.sleepAfterThis' => 'Arrêt à la fin du message',
 			'teachings.nextUnavailable' => 'Sans réseau, la suite n’est pas disponible.',
-			'memorize.title' => 'Mémorisation',
-			'memorize.subtitle' => 'Cache la Parole dans ton cœur',
 			_ => null,
 		} ?? switch (path) {
+			'meditation.title' => 'Méditation du jour',
+			'meditation.history' => 'Mes méditations',
+			'meditation.questions.0' => 'Que me dit ce texte sur Dieu ?',
+			'meditation.questions.1' => 'Une promesse, un ordre, un péché à quitter ?',
+			'meditation.questions.2' => 'Ce que je retiens pour aujourd\'hui',
+			'meditation.answerHint' => 'Ta réponse (facultatif)',
+			'meditation.finish' => 'Terminer ma méditation',
+			'meditation.done' => ({required Object time}) => 'Méditation faite · ${time}',
+			'meditation.doneShort' => 'Faite',
+			'meditation.undo' => 'Annuler',
+			'meditation.counted' => 'Ajoutée à ton compte rendu',
+			'meditation.kept' => 'Méditation gardée',
+			'meditation.undone' => 'Retirée de ton compte rendu',
+			'meditation.empty' => 'Tes méditations apparaîtront ici.',
+			'memorize.title' => 'Mémorisation',
+			'memorize.subtitle' => 'Cache la Parole dans ton cœur',
 			'memorize.toReview' => 'À réviser',
 			'memorize.learning' => 'En cours',
 			'memorize.known' => 'Sus',
@@ -13033,6 +13104,8 @@ extension on Translations {
 			'sheetImport.title' => 'Importer depuis Excel',
 			'sheetImport.intro' => 'Remplis d’un coup tes jours passés : un fichier Excel, une ligne par jour. Un jour qui a déjà un compte rendu n’est jamais remplacé.',
 			'sheetImport.dateColumn' => 'Date',
+			_ => null,
+		} ?? switch (path) {
 			'sheetImport.modelName' => 'modele_compte_rendu',
 			'sheetImport.modelTitle' => 'Récupère le modèle',
 			'sheetImport.modelText' => 'Un fichier Excel avec tes éléments en colonnes. Écris une ligne par jour : la date (2026-11-03 ou 03/11/2026), puis tes chiffres. Les durées sont en minutes.',
@@ -13049,8 +13122,6 @@ extension on Translations {
 			'sheetImport.unknownColumns' => ({required Object columns}) => 'Colonnes non reconnues : ${columns}',
 			'sheetImport.run' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Importer ${n} jour', other: 'Importer ${n} jours', ), 
 			'sheetImport.progress' => ({required Object done, required Object total}) => '${done} sur ${total}…',
-			_ => null,
-		} ?? switch (path) {
 			'sheetImport.saved' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} jour importé.', other: '${n} jours importés.', ), 
 			'sheetImport.failed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} jour n’a pas pu être enregistré.', other: '${n} jours n’ont pas pu être enregistrés.', ), 
 			'sheetImport.exportTile' => 'Exporter',

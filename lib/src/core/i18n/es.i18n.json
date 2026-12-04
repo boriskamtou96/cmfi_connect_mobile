@@ -2038,6 +2038,8 @@
       "searchText": "Un pasaje o palabras",
       "concordance": "Concordancia",
       "concordanceText": "Una palabra en toda la Biblia",
+      "meditation": "Meditación",
+      "meditationText": "El versículo del día, meditado",
       "versions": "Versiones",
       "versionsText": "Elige tu Biblia",
       "offline": "Sin conexión",
@@ -2645,6 +2647,24 @@
     "sleepUntil": "Se detiene a las {time}",
     "sleepAfterThis": "Se detiene al final del mensaje",
     "nextUnavailable": "Sin red, lo que sigue no está disponible."
+  },
+  "meditation": {
+    "title": "Meditación del día",
+    "history": "Mis meditaciones",
+    "questions": [
+      "¿Qué me dice este texto sobre Dios?",
+      "¿Una promesa, un mandato, un pecado que dejar?",
+      "Lo que guardo para hoy"
+    ],
+    "answerHint": "Tu respuesta (opcional)",
+    "finish": "Terminar mi meditación",
+    "done": "Meditación hecha · {time}",
+    "doneShort": "Hecha",
+    "undo": "Deshacer",
+    "counted": "Añadida a tu informe",
+    "kept": "Meditación guardada",
+    "undone": "Quitada de tu informe",
+    "empty": "Tus meditaciones aparecerán aquí."
   },
   "memorize": {
     "title": "Memorización",

@@ -79,6 +79,7 @@ class TranslationsAr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$documents$ar documents = _Translations$documents$ar._(_root);
 	@override late final _Translations$biblePlan$ar biblePlan = _Translations$biblePlan$ar._(_root);
 	@override late final _Translations$teachings$ar teachings = _Translations$teachings$ar._(_root);
+	@override late final _Translations$meditation$ar meditation = _Translations$meditation$ar._(_root);
 	@override late final _Translations$memorize$ar memorize = _Translations$memorize$ar._(_root);
 	@override late final _Translations$souls$ar souls = _Translations$souls$ar._(_root);
 	@override late final _Translations$fasts$ar fasts = _Translations$fasts$ar._(_root);
@@ -1990,6 +1991,31 @@ class _Translations$teachings$ar extends Translations$teachings$fr {
 	@override String sleepUntil({required Object time}) => 'يتوقف عند ${time}';
 	@override String get sleepAfterThis => 'يتوقف عند نهاية الرسالة';
 	@override String get nextUnavailable => 'بدون شبكة، ما يلي غير متاح.';
+}
+
+// Path: meditation
+class _Translations$meditation$ar extends Translations$meditation$fr {
+	_Translations$meditation$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'تأمل اليوم';
+	@override String get history => 'تأملاتي';
+	@override List<String> get questions => [
+		'ماذا يقول لي هذا النص عن الله؟',
+		'وعد، أم وصية، أم خطية عليك تركها؟',
+		'ما أحتفظ به لهذا اليوم',
+	];
+	@override String get answerHint => 'جوابك (اختياري)';
+	@override String get finish => 'أنهِ تأملي';
+	@override String done({required Object time}) => 'تم التأمل · ${time}';
+	@override String get doneShort => 'تم';
+	@override String get undo => 'تراجع';
+	@override String get counted => 'أُضيف إلى تقريرك';
+	@override String get kept => 'حُفظ التأمل';
+	@override String get undone => 'أُزيل من تقريرك';
+	@override String get empty => 'ستظهر تأملاتك هنا.';
 }
 
 // Path: memorize
@@ -4230,6 +4256,8 @@ class _Translations$bible$studyHome$ar extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'مقطع أو كلمات';
 	@override String get concordance => 'فهرس الكلمات';
 	@override String get concordanceText => 'كلمة في الكتاب المقدس كله';
+	@override String get meditation => 'تأمل';
+	@override String get meditationText => 'آية اليوم، للتأمل';
 	@override String get versions => 'الترجمات';
 	@override String get versionsText => 'اختر كتابك المقدس';
 	@override String get offline => 'دون اتصال';
@@ -7444,6 +7472,8 @@ extension on TranslationsAr {
 			'bible.studyHome.searchText' => 'مقطع أو كلمات',
 			'bible.studyHome.concordance' => 'فهرس الكلمات',
 			'bible.studyHome.concordanceText' => 'كلمة في الكتاب المقدس كله',
+			'bible.studyHome.meditation' => 'تأمل',
+			'bible.studyHome.meditationText' => 'آية اليوم، للتأمل',
 			'bible.studyHome.versions' => 'الترجمات',
 			'bible.studyHome.versionsText' => 'اختر كتابك المقدس',
 			'bible.studyHome.offline' => 'دون اتصال',
@@ -7874,10 +7904,24 @@ extension on TranslationsAr {
 			'teachings.sleepUntil' => ({required Object time}) => 'يتوقف عند ${time}',
 			'teachings.sleepAfterThis' => 'يتوقف عند نهاية الرسالة',
 			'teachings.nextUnavailable' => 'بدون شبكة، ما يلي غير متاح.',
-			'memorize.title' => 'الحفظ',
-			'memorize.subtitle' => 'اخبأ الكلمة في قلبك',
 			_ => null,
 		} ?? switch (path) {
+			'meditation.title' => 'تأمل اليوم',
+			'meditation.history' => 'تأملاتي',
+			'meditation.questions.0' => 'ماذا يقول لي هذا النص عن الله؟',
+			'meditation.questions.1' => 'وعد، أم وصية، أم خطية عليك تركها؟',
+			'meditation.questions.2' => 'ما أحتفظ به لهذا اليوم',
+			'meditation.answerHint' => 'جوابك (اختياري)',
+			'meditation.finish' => 'أنهِ تأملي',
+			'meditation.done' => ({required Object time}) => 'تم التأمل · ${time}',
+			'meditation.doneShort' => 'تم',
+			'meditation.undo' => 'تراجع',
+			'meditation.counted' => 'أُضيف إلى تقريرك',
+			'meditation.kept' => 'حُفظ التأمل',
+			'meditation.undone' => 'أُزيل من تقريرك',
+			'meditation.empty' => 'ستظهر تأملاتك هنا.',
+			'memorize.title' => 'الحفظ',
+			'memorize.subtitle' => 'اخبأ الكلمة في قلبك',
 			'memorize.toReview' => 'للمراجعة',
 			'memorize.learning' => 'قيد الحفظ',
 			'memorize.known' => 'محفوظة',
@@ -8374,6 +8418,8 @@ extension on TranslationsAr {
 			'sheetImport.title' => 'استيراد من Excel',
 			'sheetImport.intro' => 'املأ أيامك الماضية دفعة واحدة: ملف Excel، سطر لكل يوم. اليوم الذي له تقرير لا يُستبدل أبدًا.',
 			'sheetImport.dateColumn' => 'التاريخ',
+			_ => null,
+		} ?? switch (path) {
 			'sheetImport.modelName' => 'report_template',
 			'sheetImport.modelTitle' => 'احصل على النموذج',
 			'sheetImport.modelText' => 'ملف Excel فيه عناصرك كأعمدة. اكتب سطرًا لكل يوم: التاريخ (2026-11-03 أو 03/11/2026) ثم أرقامك. المدد بالدقائق.',
@@ -8390,8 +8436,6 @@ extension on TranslationsAr {
 			'sheetImport.unknownColumns' => ({required Object columns}) => 'أعمدة غير معروفة: ${columns}',
 			'sheetImport.run' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'استيراد', one: 'استيراد يوم واحد', two: 'استيراد يومين', few: 'استيراد ${n} أيام', many: 'استيراد ${n} يومًا', other: 'استيراد ${n} يوم', ), 
 			'sheetImport.progress' => ({required Object done, required Object total}) => '${done} من ${total}…',
-			_ => null,
-		} ?? switch (path) {
 			'sheetImport.saved' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لم يُستورد أي يوم.', one: 'تم استيراد يوم واحد.', two: 'تم استيراد يومين.', few: 'تم استيراد ${n} أيام.', many: 'تم استيراد ${n} يومًا.', other: 'تم استيراد ${n} يوم.', ), 
 			'sheetImport.failed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '', one: 'تعذّر حفظ يوم واحد.', two: 'تعذّر حفظ يومين.', few: 'تعذّر حفظ ${n} أيام.', many: 'تعذّر حفظ ${n} يومًا.', other: 'تعذّر حفظ ${n} يوم.', ), 
 			'sheetImport.exportTile' => 'تصدير',

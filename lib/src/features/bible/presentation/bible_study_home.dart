@@ -681,6 +681,12 @@ class _Explore extends ConsumerWidget {
         onTap: () => unawaited(context.router.push(ConcordanceRoute())),
       ),
       (
+        icon: AppIcons.meditation,
+        title: t.meditation,
+        text: t.meditationText,
+        onTap: () => unawaited(context.router.push(MeditationRoute())),
+      ),
+      (
         icon: AppIcons.bibleVersion,
         title: t.versions,
         text: t.versionsText,

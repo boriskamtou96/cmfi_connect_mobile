@@ -2038,6 +2038,8 @@
       "searchText": "Eine Stelle oder Wörter",
       "concordance": "Konkordanz",
       "concordanceText": "Ein Wort in der ganzen Bibel",
+      "meditation": "Meditation",
+      "meditationText": "Der Vers des Tages, meditiert",
       "versions": "Übersetzungen",
       "versionsText": "Wähle deine Bibel",
       "offline": "Offline",
@@ -2645,6 +2647,24 @@
     "sleepUntil": "Stoppt um {time}",
     "sleepAfterThis": "Stoppt am Ende der Botschaft",
     "nextUnavailable": "Ohne Netz ist das Folgende nicht verfügbar."
+  },
+  "meditation": {
+    "title": "Meditation des Tages",
+    "history": "Meine Meditationen",
+    "questions": [
+      "Was sagt mir dieser Text über Gott?",
+      "Eine Verheißung, ein Gebot, eine Sünde, die du lassen sollst?",
+      "Was ich für heute behalte"
+    ],
+    "answerHint": "Deine Antwort (freiwillig)",
+    "finish": "Meine Meditation beenden",
+    "done": "Meditation gemacht · {time}",
+    "doneShort": "Gemacht",
+    "undo": "Rückgängig",
+    "counted": "Zu deinem Bericht hinzugefügt",
+    "kept": "Meditation gespeichert",
+    "undone": "Aus deinem Bericht entfernt",
+    "empty": "Deine Meditationen erscheinen hier."
   },
   "memorize": {
     "title": "Auswendiglernen",

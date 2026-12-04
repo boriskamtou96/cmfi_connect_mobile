@@ -1809,7 +1809,10 @@
     "colors": "Colors",
     "photoN": "Image {n}",
     "colorN": "Color {n}",
-    "ownPhoto": "Your photo"
+    "ownPhoto": "Your photo",
+    "style": "Style",
+    "styleQuote": "Quote",
+    "styleCard": "Card"
   },
   "bible": {
     "title": "Bible",

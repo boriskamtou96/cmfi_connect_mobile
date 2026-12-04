@@ -1093,6 +1093,9 @@ class _Translations$verses$es extends Translations$verses$fr {
 	@override String photoN({required Object n}) => 'Imagen ${n}';
 	@override String colorN({required Object n}) => 'Color ${n}';
 	@override String get ownPhoto => 'Tu foto';
+	@override String get style => 'Estilo';
+	@override String get styleQuote => 'Cita';
+	@override String get styleCard => 'Tarjeta';
 }
 
 // Path: bible
@@ -6696,6 +6699,9 @@ extension on TranslationsEs {
 			'verses.photoN' => ({required Object n}) => 'Imagen ${n}',
 			'verses.colorN' => ({required Object n}) => 'Color ${n}',
 			'verses.ownPhoto' => 'Tu foto',
+			'verses.style' => 'Estilo',
+			'verses.styleQuote' => 'Cita',
+			'verses.styleCard' => 'Tarjeta',
 			'bible.title' => 'Biblia',
 			'bible.books' => 'Libros',
 			'bible.oldTestament' => 'Antiguo Testamento',
@@ -6813,11 +6819,11 @@ extension on TranslationsEs {
 			'bible.listen.variants' => 'Grabación',
 			'bible.listen.variantMain' => 'Versión principal',
 			'bible.listen.variantVoice' => 'Solo voz',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.read' => 'Leer',
 			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'La voz de Trésorsonore lee la Louis Segond 1910.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.music' => 'Música de fondo',
 			'bible.listen.noMusic' => 'Sin música',
 			'bible.listen.musicLow' => 'Bajo',
@@ -7327,11 +7333,11 @@ extension on TranslationsEs {
 			'memorize.later' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} día', other: '${n} días', ), 
 			'memorize.doneTitle' => '¡Repaso terminado!',
 			'memorize.doneText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'Repasaste ${n} versículo. ¡Que la Palabra more en ti!', other: 'Repasaste ${n} versículos. ¡Que la Palabra more en ti!', ), 
+			_ => null,
+		} ?? switch (path) {
 			'memorize.back' => 'Volver',
 			'memorize.reminderTitle' => 'Tus versículos por repasar',
 			'memorize.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} versículo te espera hoy.', other: '${n} versículos te esperan hoy.', ), 
-			_ => null,
-		} ?? switch (path) {
 			'memorize.reminderChannel' => 'Memorización',
 			'memorize.homeTitle' => 'Versículos por repasar',
 			'memorize.homeText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} versículo te espera', other: '${n} versículos te esperan', ), 
@@ -7841,11 +7847,11 @@ extension on TranslationsEs {
 			'tour.spaces.events' => 'Eventos',
 			'tour.spaces.donate' => 'Donar',
 			'tour.spaces.premium' => 'Premium',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.documents' => 'Nuestros documentos',
 			'tour.spaces.notifications' => 'Notificaciones',
 			'tour.steps.homeDay.title' => 'Tu día de un vistazo',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.homeDay.text' => 'El anillo dorado se llena con tu informe diario. Al lado: tus metas, tus retiros, tu racha y los días de tu semana.',
 			'tour.steps.homeReport.title' => 'Tu informe de hoy',
 			'tour.steps.homeReport.text' => 'Empiézalo aquí o retómalo donde lo dejaste. Se guarda incluso sin conexión.',

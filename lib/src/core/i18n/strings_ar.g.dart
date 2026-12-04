@@ -1191,6 +1191,9 @@ class _Translations$verses$ar extends Translations$verses$fr {
 	@override String photoN({required Object n}) => 'صورة ${n}';
 	@override String colorN({required Object n}) => 'لون ${n}';
 	@override String get ownPhoto => 'صورتك';
+	@override String get style => 'النمط';
+	@override String get styleQuote => 'اقتباس';
+	@override String get styleCard => 'بطاقة';
 }
 
 // Path: bible
@@ -7189,6 +7192,9 @@ extension on TranslationsAr {
 			'verses.photoN' => ({required Object n}) => 'صورة ${n}',
 			'verses.colorN' => ({required Object n}) => 'لون ${n}',
 			'verses.ownPhoto' => 'صورتك',
+			'verses.style' => 'النمط',
+			'verses.styleQuote' => 'اقتباس',
+			'verses.styleCard' => 'بطاقة',
 			'bible.title' => 'الكتاب المقدس',
 			'bible.books' => 'الأسفار',
 			'bible.oldTestament' => 'العهد القديم',
@@ -7306,11 +7312,11 @@ extension on TranslationsAr {
 			'bible.listen.variants' => 'التسجيل',
 			'bible.listen.variantMain' => 'النسخة الرئيسية',
 			'bible.listen.variantVoice' => 'الصوت فقط',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.read' => 'اقرأ',
 			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'صوت Trésorsonore يقرأ ترجمة لوي سيغون 1910.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.music' => 'موسيقى خلفية',
 			'bible.listen.noMusic' => 'بدون موسيقى',
 			'bible.listen.musicLow' => 'منخفض',
@@ -7820,11 +7826,11 @@ extension on TranslationsAr {
 			'memorize.later' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'يوم', other: '${n} أيام', ), 
 			'memorize.doneTitle' => 'انتهت المراجعة!',
 			'memorize.doneText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'راجعت آية واحدة. لتسكن فيك الكلمة!', other: 'راجعت ${n} آيات. لتسكن فيك الكلمة!', ), 
+			_ => null,
+		} ?? switch (path) {
 			'memorize.back' => 'رجوع',
 			'memorize.reminderTitle' => 'آياتك للمراجعة',
 			'memorize.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'آية واحدة تنتظرك اليوم.', other: '${n} آيات تنتظرك اليوم.', ), 
-			_ => null,
-		} ?? switch (path) {
 			'memorize.reminderChannel' => 'الحفظ',
 			'memorize.homeTitle' => 'آيات للمراجعة',
 			'memorize.homeText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'آية واحدة تنتظرك', other: '${n} آيات تنتظرك', ), 
@@ -8334,11 +8340,11 @@ extension on TranslationsAr {
 			'tour.spaces.events' => 'الفعاليات',
 			'tour.spaces.donate' => 'تقديم عطاء',
 			'tour.spaces.premium' => 'بريميوم',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.documents' => 'مستنداتنا',
 			'tour.spaces.notifications' => 'الإشعارات',
 			'tour.steps.homeDay.title' => 'يومك في لمحة',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.homeDay.text' => 'تمتلئ الحلقة الذهبية مع تقريرك اليومي. وبجانبها: أهدافك وخلواتك وسلسلتك وأيام أسبوعك.',
 			'tour.steps.homeReport.title' => 'تقريرك اليوم',
 			'tour.steps.homeReport.text' => 'ابدأه من هنا أو أكمله من حيث توقفت. يُحفظ حتى بدون اتصال.',

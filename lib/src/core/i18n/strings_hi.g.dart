@@ -1093,6 +1093,9 @@ class _Translations$verses$hi extends Translations$verses$fr {
 	@override String photoN({required Object n}) => 'चित्र ${n}';
 	@override String colorN({required Object n}) => 'रंग ${n}';
 	@override String get ownPhoto => 'तुम्हारी फ़ोटो';
+	@override String get style => 'शैली';
+	@override String get styleQuote => 'उद्धरण';
+	@override String get styleCard => 'कार्ड';
 }
 
 // Path: bible
@@ -6695,6 +6698,9 @@ extension on TranslationsHi {
 			'verses.photoN' => ({required Object n}) => 'चित्र ${n}',
 			'verses.colorN' => ({required Object n}) => 'रंग ${n}',
 			'verses.ownPhoto' => 'तुम्हारी फ़ोटो',
+			'verses.style' => 'शैली',
+			'verses.styleQuote' => 'उद्धरण',
+			'verses.styleCard' => 'कार्ड',
 			'bible.title' => 'बाइबल',
 			'bible.books' => 'पुस्तकें',
 			'bible.oldTestament' => 'पुराना नियम',
@@ -6812,11 +6818,11 @@ extension on TranslationsHi {
 			'bible.listen.variants' => 'रिकॉर्डिंग',
 			'bible.listen.variantMain' => 'मुख्य संस्करण',
 			'bible.listen.variantVoice' => 'केवल आवाज़',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.read' => 'पढ़ो',
 			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Trésorsonore की आवाज़ लुई सेगोंड 1910 पढ़ती है।',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.music' => 'पृष्ठभूमि संगीत',
 			'bible.listen.noMusic' => 'बिना संगीत',
 			'bible.listen.musicLow' => 'धीमा',
@@ -7326,11 +7332,11 @@ extension on TranslationsHi {
 			'memorize.later' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दिन', other: '${n} दिन', ), 
 			'memorize.doneTitle' => 'दोहराई पूरी!',
 			'memorize.doneText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'तुमने ${n} पद दोहराया। वचन तुममें बसा रहे!', other: 'तुमने ${n} पद दोहराए। वचन तुममें बसा रहे!', ), 
+			_ => null,
+		} ?? switch (path) {
 			'memorize.back' => 'वापस',
 			'memorize.reminderTitle' => 'तुम्हारे दोहराने वाले पद',
 			'memorize.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'आज ${n} पद तुम्हारा इंतज़ार कर रहा है।', other: 'आज ${n} पद तुम्हारा इंतज़ार कर रहे हैं।', ), 
-			_ => null,
-		} ?? switch (path) {
 			'memorize.reminderChannel' => 'कंठस्थ करना',
 			'memorize.homeTitle' => 'दोहराने वाले पद',
 			'memorize.homeText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} पद इंतज़ार में', other: '${n} पद इंतज़ार में', ), 
@@ -7840,11 +7846,11 @@ extension on TranslationsHi {
 			'tour.spaces.events' => 'कार्यक्रम',
 			'tour.spaces.donate' => 'दान दें',
 			'tour.spaces.premium' => 'Premium',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.documents' => 'हमारे दस्तावेज़',
 			'tour.spaces.notifications' => 'सूचनाएँ',
 			'tour.steps.homeDay.title' => 'तुम्हारा दिन एक नज़र में',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.homeDay.text' => 'सुनहरा छल्ला तुम्हारी दैनिक रिपोर्ट के साथ भरता है। बगल में: तुम्हारे लक्ष्य, तुम्हारे एकांत, तुम्हारी लगातार दिनों की गिनती और तुम्हारे सप्ताह के दिन।',
 			'tour.steps.homeReport.title' => 'आज की रिपोर्ट',
 			'tour.steps.homeReport.text' => 'इसे यहाँ शुरू करो, या जहाँ छोड़ा था वहीं से जारी रखो। यह बिना नेटवर्क के भी सहेजी जाती है।',

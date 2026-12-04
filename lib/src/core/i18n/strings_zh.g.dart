@@ -1069,6 +1069,9 @@ class _Translations$verses$zh extends Translations$verses$fr {
 	@override String photoN({required Object n}) => '图片 ${n}';
 	@override String colorN({required Object n}) => '颜色 ${n}';
 	@override String get ownPhoto => '你的照片';
+	@override String get style => '样式';
+	@override String get styleQuote => '引文';
+	@override String get styleCard => '卡片';
 }
 
 // Path: bible
@@ -6564,6 +6567,9 @@ extension on TranslationsZh {
 			'verses.photoN' => ({required Object n}) => '图片 ${n}',
 			'verses.colorN' => ({required Object n}) => '颜色 ${n}',
 			'verses.ownPhoto' => '你的照片',
+			'verses.style' => '样式',
+			'verses.styleQuote' => '引文',
+			'verses.styleCard' => '卡片',
 			'bible.title' => '圣经',
 			'bible.books' => '书卷',
 			'bible.oldTestament' => '旧约',
@@ -6681,11 +6687,11 @@ extension on TranslationsZh {
 			'bible.listen.variants' => '录音',
 			'bible.listen.variantMain' => '主版本',
 			'bible.listen.variantVoice' => '纯人声',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.read' => '阅读',
 			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Trésorsonore 的声音朗读路易·瑟贡 1910 译本。',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.music' => '背景音乐',
 			'bible.listen.noMusic' => '无音乐',
 			'bible.listen.musicLow' => '低',
@@ -7195,11 +7201,11 @@ extension on TranslationsZh {
 			'memorize.later' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '${n} 天', other: '${n} 天', ), 
 			'memorize.doneTitle' => '复习完成！',
 			'memorize.doneText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '你复习了 ${n} 节经文。愿主的道住在你心里！', other: '你复习了 ${n} 节经文。愿主的道住在你心里！', ), 
+			_ => null,
+		} ?? switch (path) {
 			'memorize.back' => '返回',
 			'memorize.reminderTitle' => '你要复习的经文',
 			'memorize.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '今天有 ${n} 节经文等你复习。', other: '今天有 ${n} 节经文等你复习。', ), 
-			_ => null,
-		} ?? switch (path) {
 			'memorize.reminderChannel' => '背经',
 			'memorize.homeTitle' => '待复习经文',
 			'memorize.homeText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '${n} 节经文等你', other: '${n} 节经文等你', ), 
@@ -7709,11 +7715,11 @@ extension on TranslationsZh {
 			'tour.spaces.events' => '活动',
 			'tour.spaces.donate' => '奉献',
 			'tour.spaces.premium' => 'Premium',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.documents' => '我们的文档',
 			'tour.spaces.notifications' => '通知',
 			'tour.steps.homeDay.title' => '一眼看清你的一天',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.homeDay.text' => '金色圆环随着你的每日汇报逐渐填满。旁边是你的目标、退修祷告、连续天数和本周的每一天。',
 			'tour.steps.homeReport.title' => '今天的汇报',
 			'tour.steps.homeReport.text' => '在这里开始，或从上次停下的地方继续。没有网络也能保存。',

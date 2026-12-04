@@ -1760,7 +1760,10 @@
     "colors": "颜色",
     "photoN": "图片 {n}",
     "colorN": "颜色 {n}",
-    "ownPhoto": "你的照片"
+    "ownPhoto": "你的照片",
+    "style": "样式",
+    "styleQuote": "引文",
+    "styleCard": "卡片"
   },
   "bible": {
     "title": "圣经",

@@ -2251,6 +2251,15 @@ class Translations$verses$fr {
 
 	/// fr: 'Ta photo'
 	String get ownPhoto => 'Ta photo';
+
+	/// fr: 'Style'
+	String get style => 'Style';
+
+	/// fr: 'Citation'
+	String get styleQuote => 'Citation';
+
+	/// fr: 'Carte'
+	String get styleCard => 'Carte';
 }
 
 // Path: bible
@@ -11762,6 +11771,9 @@ extension on Translations {
 			'verses.photoN' => ({required Object n}) => 'Image ${n}',
 			'verses.colorN' => ({required Object n}) => 'Couleur ${n}',
 			'verses.ownPhoto' => 'Ta photo',
+			'verses.style' => 'Style',
+			'verses.styleQuote' => 'Citation',
+			'verses.styleCard' => 'Carte',
 			'bible.title' => 'Bible',
 			'bible.books' => 'Livres',
 			'bible.oldTestament' => 'Ancien Testament',
@@ -11879,11 +11891,11 @@ extension on Translations {
 			'bible.listen.variants' => 'Enregistrement',
 			'bible.listen.variantMain' => 'Version principale',
 			'bible.listen.variantVoice' => 'Voix seule',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.read' => 'Lire',
 			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'La voix de Trésorsonore lit la Louis Segond 1910.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.music' => 'Musique de fond',
 			'bible.listen.noMusic' => 'Sans musique',
 			'bible.listen.musicLow' => 'Faible',
@@ -12393,11 +12405,11 @@ extension on Translations {
 			'memorize.later' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} jour', other: '${n} jours', ), 
 			'memorize.doneTitle' => 'Révisions terminées !',
 			'memorize.doneText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Tu as révisé ${n} verset. Que la Parole demeure en toi !', other: 'Tu as révisé ${n} versets. Que la Parole demeure en toi !', ), 
+			_ => null,
+		} ?? switch (path) {
 			'memorize.back' => 'Retour',
 			'memorize.reminderTitle' => 'Tes versets à réviser',
 			'memorize.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} verset t\'attend aujourd\'hui.', other: '${n} versets t\'attendent aujourd\'hui.', ), 
-			_ => null,
-		} ?? switch (path) {
 			'memorize.reminderChannel' => 'Mémorisation',
 			'memorize.homeTitle' => 'Versets à réviser',
 			'memorize.homeText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} verset t\'attend', other: '${n} versets t\'attendent', ), 
@@ -12907,11 +12919,11 @@ extension on Translations {
 			'tour.spaces.events' => 'Évènements',
 			'tour.spaces.donate' => 'Faire un don',
 			'tour.spaces.premium' => 'Premium',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.documents' => 'Nos documents',
 			'tour.spaces.notifications' => 'Notifications',
 			'tour.steps.homeDay.title' => 'Ta journée d\'un coup d\'œil',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.homeDay.text' => 'L\'anneau doré se remplit avec ton compte rendu. À côté : tes objectifs, tes retraites, ta série et les jours de ta semaine.',
 			'tour.steps.homeReport.title' => 'Ton compte rendu du jour',
 			'tour.steps.homeReport.text' => 'Commence-le ici, ou reprends-le où tu l\'as laissé. Il s\'enregistre même sans réseau.',

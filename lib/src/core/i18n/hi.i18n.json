@@ -1808,7 +1808,10 @@
     "colors": "रंग",
     "photoN": "चित्र {n}",
     "colorN": "रंग {n}",
-    "ownPhoto": "तुम्हारी फ़ोटो"
+    "ownPhoto": "तुम्हारी फ़ोटो",
+    "style": "शैली",
+    "styleQuote": "उद्धरण",
+    "styleCard": "कार्ड"
   },
   "bible": {
     "title": "बाइबल",

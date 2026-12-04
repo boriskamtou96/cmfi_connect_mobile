@@ -1,5 +1,5 @@
 > Projet de film CMFI Connect : rendu en local seulement (`npm run render`), jamais `share` ni rendu dans le cloud.
-> Télémétrie coupée (`HYPERFRAMES_NO_TELEMETRY=1` est dans les scripts npm) : ne pas envoyer de notes d'usage.
+> Télémétrie coupée (`HYPERFRAMES_NO_TELEMETRY=1` est dans les scripts npm) : ne pas envoyer de notes d'usage. Toute commande `npx hyperframes …` lancée à la main commence par `HYPERFRAMES_NO_TELEMETRY=1` (ou passe par un script npm : `npm run check`, `npm run lint`, `npm run snapshot -- --at 1,3,5`, `npm run dev`, `npm run render`).
 
 # HyperFrames Composition Project
 
@@ -43,28 +43,28 @@ MP4.
 
 ```bash
 npm run dev          # human-operated foreground preview (blocks until stopped)
-npx hyperframes preview --background  # agent-safe persistent Studio preview
-npx hyperframes preview --status      # verify the persistent preview is listening
-npx hyperframes preview --stop        # stop it when review is finished
-npx hyperframes memory --json         # what the person asked agents to remember, on every project
+HYPERFRAMES_NO_TELEMETRY=1 npx hyperframes preview --background  # agent-safe persistent Studio preview
+HYPERFRAMES_NO_TELEMETRY=1 npx hyperframes preview --status      # verify the persistent preview is listening
+HYPERFRAMES_NO_TELEMETRY=1 npx hyperframes preview --stop        # stop it when review is finished
+HYPERFRAMES_NO_TELEMETRY=1 npx hyperframes memory --json         # what the person asked agents to remember, on every project
 npm run check        # lint + runtime + layout + motion + contrast (one command)
-npx hyperframes snapshot --at 1,3,5  # PNG frames at those seconds, to look at before rendering
-npm run render       # render to MP4
-npx hyperframes lint --verbose  # include info-level findings
-npx hyperframes lint --json     # machine-readable output for CI
-npx hyperframes docs <topic> # reference docs in terminal
+npm run snapshot -- --at 1,3,5  # PNG frames at those seconds, to look at before rendering
+npm run render       # render to MP4 (strict: a crashing scene script fails the render)
+npm run lint -- --verbose  # include info-level findings
+npm run lint -- --json     # machine-readable output for CI
+HYPERFRAMES_NO_TELEMETRY=1 npx hyperframes docs <topic> # reference docs in terminal
 ```
 
-> **Agents must use `npx hyperframes preview --background` for Studio handoff.** It opens
+> **Agents must use `HYPERFRAMES_NO_TELEMETRY=1 npx hyperframes preview --background` for Studio handoff.** It opens
 > Studio the first time for this folder; after that, give the person the link. Do not rely
 > on a shell/tool `run_in_background` wrapper around `npm run dev`: that foreground process
 > remains owned by the invoking session and can disappear while the browser stays open,
 > leaving refreshes at `ERR_CONNECTION_TIMED_OUT`. Verify with `preview --status`. The desktop
-> app can't edit the project while this preview runs, so `npx hyperframes open` stops it first.
+> app can't edit the project while this preview runs, so `HYPERFRAMES_NO_TELEMETRY=1 npx hyperframes open` stops it first.
 > If you hand the project to the app another way, run `preview --stop` before you do. Otherwise keep it
 > alive through review, and stop it explicitly with `preview --stop` afterward.
 
-> **Back from the desktop app.** Once this project was opened in the HyperFrames desktop app, run `npx hyperframes catch-up` before your next change here: it lists what the person asked Framey in the app and which files changed since.
+> **Back from the desktop app.** Once this project was opened in the HyperFrames desktop app, run `HYPERFRAMES_NO_TELEMETRY=1 npx hyperframes catch-up` before your next change here: it lists what the person asked Framey in the app and which files changed since.
 
 > **Pinned CLI version.** These scripts pin an exact `hyperframes@X.Y.Z` so this project re-renders identically over time. Weeks later that pin lags fixes shipped since. With standalone skills, run the installed launcher with `--cli-version latest upgrade --project . --check` to see the delta. Repeat without `--check` to rewrite the pins. Plugin workflows keep their bundled CLI.
 
@@ -73,7 +73,7 @@ npx hyperframes docs <topic> # reference docs in terminal
 **For quick reference**, use the local CLI docs command (no network required):
 
 ```bash
-npx hyperframes docs <topic>
+HYPERFRAMES_NO_TELEMETRY=1 npx hyperframes docs <topic>
 ```
 
 Topics: `data-attributes`, `gsap`, `compositions`, `rendering`, `examples`, `troubleshooting`
@@ -101,7 +101,7 @@ npm run check
 
 Fix all errors before presenting the result. Warnings should be reviewed before rendering.
 
-Then look at what you changed: `npx hyperframes snapshot --at <seconds>` (or `--range START,END`, `--composition <id>`) at the moments you edited, and read the frames before you reply. A passing check does not show how it looks.
+Then look at what you changed: `npm run snapshot -- --at <seconds>` (or `--range START,END`, `--composition <id>`) at the moments you edited, and read the frames before you reply. A passing check does not show how it looks.
 
 ## Key Rules
 

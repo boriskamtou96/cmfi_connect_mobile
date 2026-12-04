@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
+import 'package:cmfi_connect/src/core/utils/date_extensions.dart';
 import 'package:cmfi_connect/src/features/bible/application/ambient_music.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_audio.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_position.dart';
@@ -16,12 +17,14 @@ import 'package:cmfi_connect/src/features/bible/infrastructure/bible_audio_files
 import 'package:cmfi_connect/src/features/bible/presentation/bible_listen_screen.dart';
 import 'package:cmfi_connect/src/features/bible/presentation/bible_screen.dart';
 import 'package:cmfi_connect/src/features/bible/presentation/listening/ambient_orb.dart';
+import 'package:cmfi_connect/src/features/reports/domain/activity_type.dart';
 import 'package:cmfi_connect/src/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 import '../../helpers/bible_fakes.dart';
+import '../../helpers/fakes.dart';
 import '../../helpers/pump_app.dart';
 
 const _ambiences = [
@@ -63,11 +66,13 @@ void main() {
     // the text size of the listening screen (the home screen under it is
     // not this test's)
     double textScale = 1,
+    List<ActivityType> activities = sampleActivities,
   }) async {
     final app = await pumpApp(
       tester,
       token: 't',
       ambiences: ambiences,
+      activities: activities,
       initialPreferences: {
         'bible_tap_hint_seen': true,
         'bible_position': 'JHN.3',
@@ -116,6 +121,74 @@ void main() {
       expect(find.byTooltip(tooltip), findsOneWidget, reason: tooltip);
     }
   });
+
+  testWidgets('on an iPhone of 390 × 844, the screen fits without scrolling', (
+    tester,
+  ) async {
+    // the notch and the home bar of the phone take their part
+    tester.view.padding = const FakeViewPadding(top: 47 * 3, bottom: 34 * 3);
+    tester.view.viewPadding = const FakeViewPadding(
+      top: 47 * 3,
+      bottom: 34 * 3,
+    );
+    addTearDown(tester.view.resetPadding);
+    addTearDown(tester.view.resetViewPadding);
+    await openListen(tester, chapter: const BibleRef('2KI', 3));
+    final scroll = tester.state<ScrollableState>(
+      find
+          .descendant(
+            of: find.byType(BibleListenScreen),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    expect(scroll.position.maxScrollExtent, 0);
+  });
+
+  testWidgets(
+    'a chapter heard to its end is a chapter read, with its minutes',
+    (tester) async {
+      final app = await openListen(
+        tester,
+        activities: [
+          sampleActivities.first.copyWith(tracksDuration: true),
+          ...sampleActivities.skip(1),
+        ],
+      );
+      ({int? chapters, int? minutes}) reading() {
+        final entry = app.reportsApi.days[today()]?.entries
+            .where((entry) => entry.code == 'LB')
+            .firstOrNull;
+        return (chapters: entry?.quantity, minutes: entry?.durationMinutes);
+      }
+
+      // Genèse 15 heard to its end
+      final heard = app.player.snapshot;
+      app.player.emit(
+        heard.copyWith(
+          playing: false,
+          completed: true,
+          duration: const Duration(minutes: 4, seconds: 43),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(reading(), (chapters: 1, minutes: 5));
+      expect(app.analytics.of('bible_chapter_heard'), hasLength(1));
+
+      // heard again today (repeat): counted once
+      app.player.emit(heard.copyWith(playing: true, completed: false));
+      await tester.pumpAndSettle();
+      app.player.emit(
+        heard.copyWith(
+          playing: false,
+          completed: true,
+          duration: const Duration(minutes: 4, seconds: 43),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(reading(), (chapters: 1, minutes: 5));
+    },
+  );
 
   testWidgets('play, pause and ±15 s drive the player', (tester) async {
     final app = await openListen(tester);

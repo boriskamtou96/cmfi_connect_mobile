@@ -6,6 +6,7 @@ import 'package:cmfi_connect/src/core/services/audio_playback.dart';
 import 'package:cmfi_connect/src/core/storage/preferences.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_audio.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_library.dart';
+import 'package:cmfi_connect/src/features/bible/application/bible_reading.dart';
 import 'package:cmfi_connect/src/features/bible/application/tresorsonore.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible_audio.dart';
@@ -83,6 +84,20 @@ class _Files extends FakeBibleAudioFiles {
   }
 }
 
+/// Today's reading, without a report: the chapters heard to their end.
+class _Reading extends BibleReading {
+  final heard = <(BibleRef, Duration?)>[];
+
+  @override
+  Set<String> build() => const {};
+
+  @override
+  Future<int?> markHeard(BibleRef chapter, Duration? duration) async {
+    heard.add((chapter, duration));
+    return 1;
+  }
+}
+
 /// A kept file that knows it was deleted.
 class _KeptFile implements File {
   _KeptFile(this.path);
@@ -131,6 +146,7 @@ void main() {
         bibleAudioFilesProvider.overrideWithValue(files),
         tresorsonoreProvider.overrideWith((ref) async => manifest),
         bibleBooksProvider('fra_lsg').overrideWith((ref) async => _books),
+        bibleReadingProvider.overrideWith(_Reading.new),
       ],
     );
     addTearDown(container.dispose);
@@ -223,6 +239,9 @@ void main() {
     expect(player.opened, hasLength(2));
     expect(player.opened.last.item.id, 'bible:main:EXO.1');
     expect(state()!.chapter, const BibleRef('EXO', 1));
+    // Genèse 50 heard to its end: a chapter read in today's report
+    final reading = container.read(bibleReadingProvider.notifier) as _Reading;
+    expect(reading.heard.single.$1, const BibleRef('GEN', 50));
   });
 
   testWidgets('the queue stops at its end', (tester) async {

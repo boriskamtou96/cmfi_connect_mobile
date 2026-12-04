@@ -15,7 +15,9 @@ import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/core/utils/date_extensions.dart';
 import 'package:cmfi_connect/src/core/widgets/goal_ring.dart';
 import 'package:cmfi_connect/src/features/authorities/domain/authority.dart';
+import 'package:cmfi_connect/src/features/bible/domain/bible.dart';
 import 'package:cmfi_connect/src/features/bible/domain/reading_plan.dart';
+import 'package:cmfi_connect/src/features/bible/presentation/widgets/chapter_view.dart';
 import 'package:cmfi_connect/src/features/bible/presentation/widgets/plan_shelf.dart';
 import 'package:cmfi_connect/src/features/hymns/presentation/widgets/book_cover.dart';
 import 'package:cmfi_connect/src/features/ministry/presentation/widgets/nation_globe.dart';
@@ -48,6 +50,127 @@ const _names = [
   'events',
   'nations',
 ];
+
+/// The 66 books with the names of the Louis Segond Bible, as the API gives
+/// them; the sample chapters of the test fake do the rest.
+const _lsgNames = {
+  'GEN': 'Genèse',
+  'EXO': 'Exode',
+  'LEV': 'Lévitique',
+  'NUM': 'Nombres',
+  'DEU': 'Deutéronome',
+  'JOS': 'Josué',
+  'JDG': 'Juges',
+  'RUT': 'Ruth',
+  '1SA': '1 Samuel',
+  '2SA': '2 Samuel',
+  '1KI': '1 Rois',
+  '2KI': '2 Rois',
+  '1CH': '1 Chroniques',
+  '2CH': '2 Chroniques',
+  'EZR': 'Esdras',
+  'NEH': 'Néhémie',
+  'EST': 'Esther',
+  'JOB': 'Job',
+  'PSA': 'Psaumes',
+  'PRO': 'Proverbes',
+  'ECC': 'Ecclésiaste',
+  'SNG': 'Cantique des cantiques',
+  'ISA': 'Ésaïe',
+  'JER': 'Jérémie',
+  'LAM': 'Lamentations',
+  'EZK': 'Ézéchiel',
+  'DAN': 'Daniel',
+  'HOS': 'Osée',
+  'JOL': 'Joël',
+  'AMO': 'Amos',
+  'OBA': 'Abdias',
+  'JON': 'Jonas',
+  'MIC': 'Michée',
+  'NAM': 'Nahum',
+  'HAB': 'Habakuk',
+  'ZEP': 'Sophonie',
+  'HAG': 'Aggée',
+  'ZEC': 'Zacharie',
+  'MAL': 'Malachie',
+  'MAT': 'Matthieu',
+  'MRK': 'Marc',
+  'LUK': 'Luc',
+  'JHN': 'Jean',
+  'ACT': 'Actes',
+  'ROM': 'Romains',
+  '1CO': '1 Corinthiens',
+  '2CO': '2 Corinthiens',
+  'GAL': 'Galates',
+  'EPH': 'Éphésiens',
+  'PHP': 'Philippiens',
+  'COL': 'Colossiens',
+  '1TH': '1 Thessaloniciens',
+  '2TH': '2 Thessaloniciens',
+  '1TI': '1 Timothée',
+  '2TI': '2 Timothée',
+  'TIT': 'Tite',
+  'PHM': 'Philémon',
+  'HEB': 'Hébreux',
+  'JAS': 'Jacques',
+  '1PE': '1 Pierre',
+  '2PE': '2 Pierre',
+  '1JN': '1 Jean',
+  '2JN': '2 Jean',
+  '3JN': '3 Jean',
+  'JUD': 'Jude',
+  'REV': 'Apocalypse',
+};
+
+/// The Bible API of the demo: the whole canon in the books list (the plan
+/// names its books), the sample chapters of the fake.
+class _DemoBibleApi extends FakeBibleApi {
+  @override
+  Future<List<BibleBook>> books(String version) async => [
+    for (final (index, (id, chapters)) in planBooks.indexed)
+      BibleBook(
+        id: id,
+        name: _lsgNames[id]!,
+        order: index + 1,
+        chapters: chapters,
+      ),
+  ];
+
+  /// John 3 of the fake has verses 1-3 then 16-17: verses 14-15 of the LSG
+  /// are added so that the screen has a whole passage around verse 16.
+  @override
+  Future<Map<String, dynamic>> chapter(
+    String version,
+    String book,
+    int number,
+  ) async {
+    final chapter = await super.chapter(version, book, number);
+    if (book != 'JHN' || number != 3) {
+      return chapter;
+    }
+    Map<String, dynamic> verse(int n, String text) => {
+      'type': 'verse',
+      'number': n,
+      'content': [
+        {'text': text, 'wordsOfJesus': true},
+      ],
+    };
+    final content = [...(chapter['content'] as List)];
+    final at = content.indexWhere(
+      (part) => part is Map && part['type'] == 'verse' && part['number'] == 16,
+    );
+    content.insertAll(at, [
+      verse(
+        14,
+        'Et comme Moïse éleva le serpent dans le désert, il faut de même que '
+        'le Fils de l’homme soit élevé,',
+      ),
+      verse(15, 'afin que quiconque croit en lui ait la vie éternelle.'),
+    ]);
+    return {...chapter, 'content': content};
+  }
+}
+
 const _reply = 'Que Dieu te fortifie, continue ainsi !';
 
 void main() {
@@ -83,7 +206,7 @@ void main() {
       order: PlanOrder.canonical,
       days: 365,
       start: DateTime(start.year, start.month, start.day),
-      reminderMinutes: 23 * 60 + 59,
+      reminderMinutes: 6 * 60,
     );
     final read = [
       for (final day in plan.schedule.take(38))
@@ -95,7 +218,7 @@ void main() {
       extras: DemoExtras(
         authorities: authorities,
         reportSendingsApi: sendings,
-        bibleApi: FakeBibleApi(),
+        bibleApi: _DemoBibleApi(),
         preferences: {
           'bible_position': 'JHN.3',
           'bible_plan': jsonEncode(plan.toJson()),
@@ -218,6 +341,21 @@ void main() {
     final verse16 = find.textContaining('Car Dieu a tant aimé');
     expect(verse16, findsOneWidget);
     await tester.ensureVisible(verse16);
+    await settleDemo(tester, posters);
+    // verse 14 starts cleanly under the header, verse 16 below it
+    final verse14 = find.textContaining('Et comme Moïse');
+    expect(verse14, findsOneWidget);
+    const headerBottom = 136.0; // logical pixels, under "Jean 3 | LSG"
+    final lift = tester.getTopLeft(verse14).dy - headerBottom;
+    await tester.drag(
+      find
+          .descendant(
+            of: find.byType(ChapterView),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+      Offset(0, -lift),
+    );
     await settleDemo(tester, posters);
     zone(
       'bible',

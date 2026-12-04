@@ -171,6 +171,17 @@ class _DemoBibleApi extends FakeBibleApi {
   }
 }
 
+/// Every zone the film expects, by screen.
+const _zones = <String, List<String>>{
+  'report': ['goalRing', 'week'],
+  'report_send': ['inAppButton'],
+  'report_replied': ['reply'],
+  'hymns': ['cover', 'keypad'],
+  'bible': ['verse16', 'loved'],
+  'bible_plan': ['shelf'],
+  'nations': ['globe'],
+};
+
 const _reply = 'Que Dieu te fortifie, continue ainsi !';
 
 void main() {
@@ -230,6 +241,15 @@ void main() {
     tester.view.physicalSize = const Size(390 * 3, _height * 3 / _pixelRatio);
     await settleDemo(tester, posters);
     final router = demoRouter(app);
+    // no leftover of an older run in the list check
+    final folder = Directory(_folder);
+    if (folder.existsSync()) {
+      for (final file in folder.listSync()) {
+        if (file.path.endsWith('.png')) {
+          file.deleteSync();
+        }
+      }
+    }
 
     // the rectangles, in pixels of the image (the boundary's own origin)
     final regions = <String, Map<String, List<double>>>{};
@@ -340,22 +360,27 @@ void main() {
     await settleDemo(tester, posters);
     final verse16 = find.textContaining('Car Dieu a tant aimé');
     expect(verse16, findsOneWidget);
+    // the chapter's viewport starts where the header bar ends; at rest its
+    // first line sits the scroll view's own top padding below that edge:
+    // verse 14 is put at the same distance, so it starts cleanly under the bar
+    final scroll = find.descendant(
+      of: find.byType(ChapterView),
+      matching: find.byType(SingleChildScrollView),
+    );
+    final chapter = find
+        .descendant(of: scroll, matching: find.byType(Scrollable))
+        .first;
+    final viewportTop = tester.getRect(chapter).top;
+    final gap =
+        (tester.widget<SingleChildScrollView>(scroll).padding! as EdgeInsets)
+            .top;
     await tester.ensureVisible(verse16);
     await settleDemo(tester, posters);
-    // verse 14 starts cleanly under the header, verse 16 below it
     final verse14 = find.textContaining('Et comme Moïse');
     expect(verse14, findsOneWidget);
-    const headerBottom = 136.0; // logical pixels, under "Jean 3 | LSG"
-    final lift = tester.getTopLeft(verse14).dy - headerBottom;
-    await tester.drag(
-      find
-          .descendant(
-            of: find.byType(ChapterView),
-            matching: find.byType(Scrollable),
-          )
-          .first,
-      Offset(0, -lift),
-    );
+    final lift = tester.getTopLeft(verse14).dy - (viewportTop + gap);
+    final position = tester.state<ScrollableState>(chapter).position;
+    position.jumpTo(position.pixels + lift);
     await settleDemo(tester, posters);
     zone(
       'bible',
@@ -417,6 +442,17 @@ void main() {
     final saved =
         jsonDecode(File('$_folder/regions.json').readAsStringSync())
             as Map<String, dynamic>;
+    expect(
+      {
+        for (final MapEntry(:key, :value) in saved.entries)
+          key: ((value as Map<String, dynamic>).keys.toList()..sort()),
+      },
+      {
+        for (final MapEntry(:key, :value) in _zones.entries)
+          key: ([...value]..sort()),
+      },
+      reason: 'the zones of regions.json are the expected ones',
+    );
     for (final MapEntry(key: screen, value: zones) in saved.entries) {
       for (final MapEntry(key: name, value: rect)
           in (zones as Map<String, dynamic>).entries) {

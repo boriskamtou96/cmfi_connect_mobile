@@ -5,6 +5,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../core/i18n/strings.g.dart';
 import '../../../core/network/app_exception_message.dart';
+import '../../../core/services/premium_store.dart';
 import '../../../core/storage/preferences.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -97,8 +98,14 @@ class ChurchFormScreen extends HookConsumerWidget {
       return null;
     }, [profile]);
 
-    Future<void> openApp() =>
-        context.router.replaceAll([const AppShellRoute()]);
+    // the sign-up done: Premium is offered once (an optional page that opens
+    // the tabs), unless it is free for everyone
+    Future<void> openApp() => context.router.replaceAll([
+      if (ref.read(premiumForEveryoneProvider))
+        const AppShellRoute()
+      else
+        PremiumWelcomeRoute(),
+    ]);
 
     Future<void> submit() async {
       if (!(formKey.currentState?.validate() ?? false)) {

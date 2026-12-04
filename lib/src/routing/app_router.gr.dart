@@ -2087,6 +2087,55 @@ class PremiumRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [PremiumWelcomeScreen]
+class PremiumWelcomeRoute extends PageRouteInfo<PremiumWelcomeRouteArgs> {
+  PremiumWelcomeRoute({
+    bool reminder = false,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         PremiumWelcomeRoute.name,
+         args: PremiumWelcomeRouteArgs(reminder: reminder, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'PremiumWelcomeRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<PremiumWelcomeRouteArgs>(
+        orElse: () => const PremiumWelcomeRouteArgs(),
+      );
+      return PremiumWelcomeScreen(reminder: args.reminder, key: args.key);
+    },
+  );
+}
+
+class PremiumWelcomeRouteArgs {
+  const PremiumWelcomeRouteArgs({this.reminder = false, this.key});
+
+  final bool reminder;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'PremiumWelcomeRouteArgs{reminder: $reminder, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! PremiumWelcomeRouteArgs) return false;
+    return reminder == other.reminder && key == other.key;
+  }
+
+  @override
+  int get hashCode => reminder.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [ProfileScreen]
 class ProfileRoute extends PageRouteInfo<void> {
   const ProfileRoute({List<PageRouteInfo>? children})

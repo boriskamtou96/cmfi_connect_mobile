@@ -841,6 +841,9 @@ class _Translations$premium$hi extends Translations$premium$fr {
 	@override String get devCancelTitle => 'सदस्यता रद्द करें';
 	@override String get devCancelText => 'स्टोर (Test Store) से खरीदा गया Premium इस फ़ोन पर भुला दिया जाता है, ताकि नई खरीद आज़माई जा सके। साइट का या टीम को दिया गया Premium नहीं बदलता।';
 	@override String get devCancelDone => 'सदस्यता रद्द हुई (dev)';
+	@override String get exportTitle => 'अपनी रिपोर्ट निर्यात और आयात करो';
+	@override String get exportText => 'हफ़्ते या महीने की, PDF या Excel में।';
+	@override late final _Translations$premium$welcome$hi welcome = _Translations$premium$welcome$hi._(_root);
 }
 
 // Path: homeWidget
@@ -3338,6 +3341,42 @@ class _Translations$premium$renewal$hi extends Translations$premium$renewal$fr {
 	@override String get stopText => 'अब कोई भुगतान अनुरोध नहीं भेजा जाएगा। Premium अवधि के अंत तक जारी रहेगा।';
 	@override String get stopConfirm => 'रोकें';
 	@override String get stopped => 'अपने-आप नवीनीकरण रोक दिया गया।';
+}
+
+// Path: premium.welcome
+class _Translations$premium$welcome$hi extends Translations$premium$welcome$fr {
+	_Translations$premium$welcome$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get titleBefore => 'परमेश्वर के साथ अपनी ';
+	@override String get titleMarked => 'चाल';
+	@override String get titleAfter => ' में आगे बढ़ो';
+	@override String freeMonths({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: 'तुम्हारा पहला महीना मुफ़्त है',
+		other: 'तुम्हारे पहले ${n} महीने मुफ़्त हैं',
+	);
+	@override String freeDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: 'तुम्हारा पहला दिन मुफ़्त है',
+		other: 'तुम्हारे पहले ${n} दिन मुफ़्त हैं',
+	);
+	@override String monthsTag({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} महीना मुफ़्त',
+		other: '${n} महीने मुफ़्त',
+	);
+	@override String daysTag({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} दिन मुफ़्त',
+		other: '${n} दिन मुफ़्त',
+	);
+	@override String monthlyLine({required Object price}) => '${price} प्रति माह, कोई बंधन नहीं';
+	@override String annualLine({required Object price, required Object perMonth}) => '${price} प्रति वर्ष, यानी ${perMonth} प्रति माह';
+	@override String subscribeAt({required Object price}) => 'सदस्यता लो · ${price}';
+	@override String get later => 'बाद में';
+	@override String get yearText => 'तुम्हारी वफ़ादारी और ख़ास पल, सँजोने के लिए।';
+	@override String get statsText => 'हफ़्ते दर हफ़्ते उनकी प्रगति।';
+	@override String get offlineText => 'संदेश कहीं भी सुनो।';
+	@override String get supportText => 'ऐप पूरी संगति के लिए चलता और बढ़ता है।';
 }
 
 // Path: ministry.goals
@@ -6365,6 +6404,25 @@ extension on TranslationsHi {
 			'premium.devCancelTitle' => 'सदस्यता रद्द करें',
 			'premium.devCancelText' => 'स्टोर (Test Store) से खरीदा गया Premium इस फ़ोन पर भुला दिया जाता है, ताकि नई खरीद आज़माई जा सके। साइट का या टीम को दिया गया Premium नहीं बदलता।',
 			'premium.devCancelDone' => 'सदस्यता रद्द हुई (dev)',
+			'premium.exportTitle' => 'अपनी रिपोर्ट निर्यात और आयात करो',
+			'premium.exportText' => 'हफ़्ते या महीने की, PDF या Excel में।',
+			'premium.welcome.titleBefore' => 'परमेश्वर के साथ अपनी ',
+			'premium.welcome.titleMarked' => 'चाल',
+			'premium.welcome.titleAfter' => ' में आगे बढ़ो',
+			'premium.welcome.freeMonths' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'तुम्हारा पहला महीना मुफ़्त है', other: 'तुम्हारे पहले ${n} महीने मुफ़्त हैं', ), 
+			'premium.welcome.freeDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'तुम्हारा पहला दिन मुफ़्त है', other: 'तुम्हारे पहले ${n} दिन मुफ़्त हैं', ), 
+			'premium.welcome.monthsTag' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} महीना मुफ़्त', other: '${n} महीने मुफ़्त', ), 
+			'premium.welcome.daysTag' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दिन मुफ़्त', other: '${n} दिन मुफ़्त', ), 
+			'premium.welcome.monthlyLine' => ({required Object price}) => '${price} प्रति माह, कोई बंधन नहीं',
+			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '${price} प्रति वर्ष, यानी ${perMonth} प्रति माह',
+			'premium.welcome.subscribeAt' => ({required Object price}) => 'सदस्यता लो · ${price}',
+			'premium.welcome.later' => 'बाद में',
+			'premium.welcome.yearText' => 'तुम्हारी वफ़ादारी और ख़ास पल, सँजोने के लिए।',
+			'premium.welcome.statsText' => 'हफ़्ते दर हफ़्ते उनकी प्रगति।',
+			'premium.welcome.offlineText' => 'संदेश कहीं भी सुनो।',
+			'premium.welcome.supportText' => 'ऐप पूरी संगति के लिए चलता और बढ़ता है।',
+			_ => null,
+		} ?? switch (path) {
 			'homeWidget.title' => 'आज',
 			'homeWidget.done' => 'हो गया',
 			'homeWidget.todo' => 'भरना बाकी',
@@ -6382,8 +6440,6 @@ extension on TranslationsHi {
 			'ministry.previous' => 'पिछला राष्ट्र',
 			'ministry.next' => 'अगला राष्ट्र',
 			'ministry.number' => ({required Object n}) => 'राष्ट्र क्रमांक ${n}',
-			_ => null,
-		} ?? switch (path) {
 			'ministry.since' => ({required Object year}) => '${year} से',
 			'ministry.pray' => 'प्रार्थना',
 			'ministry.prayTitle' => ({required Object country}) => '${country} के लिए प्रार्थना',
@@ -6879,6 +6935,8 @@ extension on TranslationsHi {
 			'bible.listen.previousChapter' => 'पिछला अध्याय',
 			'bible.listen.nextChapter' => 'अगला अध्याय',
 			'bible.listen.play' => 'सुनें',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.pause' => 'रोकें',
 			'bible.listen.creditHint' => 'Trésorsonore की वेबसाइट खोलें',
 			'bible.listen.progress' => 'अध्याय की प्रगति',
@@ -6896,8 +6954,6 @@ extension on TranslationsHi {
 			'bible.listen.variants' => 'रिकॉर्डिंग',
 			'bible.listen.variantMain' => 'मुख्य संस्करण',
 			'bible.listen.variantVoice' => 'केवल आवाज़',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.read' => 'पढ़ो',
 			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Trésorsonore की आवाज़ लुई सेगोंड 1910 पढ़ती है।',
@@ -7393,6 +7449,8 @@ extension on TranslationsHi {
 			'teachings.sizeMb' => ({required Object n}) => '${n} MB',
 			'teachings.sizeGb' => ({required Object n}) => '${n} GB',
 			'teachings.daysCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दिन', other: '${n} दिन', ), 
+			_ => null,
+		} ?? switch (path) {
 			'teachings.andOthers' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${name} और 1 अन्य', other: '${name} और ${n} अन्य', ), 
 			'teachings.showCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} संदेश दिखाएँ', other: '${n} संदेश दिखाएँ', ), 
 			'teachings.searchOpen' => 'खोजें',
@@ -7410,8 +7468,6 @@ extension on TranslationsHi {
 			'teachings.sleepUntil' => ({required Object time}) => '${time} पर रुकेगा',
 			'teachings.sleepAfterThis' => 'संदेश के अंत में रुकेगा',
 			'teachings.nextUnavailable' => 'नेटवर्क के बिना आगे का संदेश उपलब्ध नहीं है।',
-			_ => null,
-		} ?? switch (path) {
 			'meditation.title' => 'आज का मनन',
 			'meditation.history' => 'मेरे मनन',
 			'meditation.questions.0' => 'यह वचन मुझे परमेश्वर के बारे में क्या बताता है?',
@@ -7907,6 +7963,8 @@ extension on TranslationsHi {
 			'games.journey.stories.8' => 'प्रवेश से पहले मूसा इस्राएल को परमेश्वर से प्रेम रखना याद दिलाता है।',
 			'games.journey.stories.9' => 'वाचा के सन्दूक के सामने नदी रुक जाती है।',
 			'games.journey.stories.10' => 'सात दिन की परिक्रमा, और शहरपनाह गिर जाती है।',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.stories.11' => 'प्रतिज्ञा का देश: परमेश्वर ने अपनी हर बात पूरी की।',
 			'games.journey.won' => 'पड़ाव पार हुआ!',
 			'games.journey.finished' => 'तुम कनान में पहुँच गए!',
@@ -7924,8 +7982,6 @@ extension on TranslationsHi {
 			'sheetImport.title' => 'Excel से आयात करो',
 			'sheetImport.intro' => 'पिछले दिन एक साथ भरो: एक Excel फ़ाइल, हर दिन की एक पंक्ति। जिस दिन की रिपोर्ट पहले से है, वह कभी नहीं बदली जाती।',
 			'sheetImport.dateColumn' => 'तारीख',
-			_ => null,
-		} ?? switch (path) {
 			'sheetImport.modelName' => 'report_template',
 			'sheetImport.modelTitle' => 'नमूना लो',
 			'sheetImport.modelText' => 'एक Excel फ़ाइल जिसमें तुम्हारे तत्व कॉलम में हैं। हर दिन की एक पंक्ति लिखो: तारीख (2026-11-03 या 03/11/2026), फिर अपने आँकड़े। अवधि मिनटों में।',

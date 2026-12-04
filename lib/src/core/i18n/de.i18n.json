@@ -1235,7 +1235,38 @@
     "devCancel": "Abo kündigen (dev)",
     "devCancelTitle": "Abo kündigen",
     "devCancelText": "Das im Store (Test Store) gekaufte Premium wird auf diesem Telefon vergessen, um einen neuen Kauf zu testen. Premium von der Website oder für das Team bleibt.",
-    "devCancelDone": "Abo gekündigt (dev)"
+    "devCancelDone": "Abo gekündigt (dev)",
+    "exportTitle": "Deinen Bericht exportieren und importieren",
+    "exportText": "Pro Woche oder Monat, als PDF oder Excel.",
+    "welcome": {
+      "titleBefore": "Geh weiter auf deinem ",
+      "titleMarked": "Weg",
+      "titleAfter": " mit Gott",
+      "freeMonths(plural, param=n)": {
+        "one": "Dein erster Monat ist gratis",
+        "other": "Deine ersten {n} Monate sind gratis"
+      },
+      "freeDays(plural, param=n)": {
+        "one": "Dein erster Tag ist gratis",
+        "other": "Deine ersten {n} Tage sind gratis"
+      },
+      "monthsTag(plural, param=n)": {
+        "one": "{n} Monat gratis",
+        "other": "{n} Monate gratis"
+      },
+      "daysTag(plural, param=n)": {
+        "one": "{n} Tag gratis",
+        "other": "{n} Tage gratis"
+      },
+      "monthlyLine": "{price} im Monat, ohne Bindung",
+      "annualLine": "{price} im Jahr, nur {perMonth} im Monat",
+      "subscribeAt": "Abonnieren · {price}",
+      "later": "Später",
+      "yearText": "Deine Treue und deine Höhepunkte, zum Aufbewahren.",
+      "statsText": "Wie sie wachsen, Woche für Woche.",
+      "offlineText": "Hör die Botschaften überall.",
+      "supportText": "Die App lebt und wächst für die ganze Gemeinschaft."
+    }
   },
   "homeWidget": {
     "title": "Heute",

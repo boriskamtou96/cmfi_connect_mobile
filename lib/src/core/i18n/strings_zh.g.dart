@@ -822,6 +822,9 @@ class _Translations$premium$zh extends Translations$premium$fr {
 	@override String get devCancelTitle => '取消订阅';
 	@override String get devCancelText => '在此手机上忘记商店（Test Store）中购买的 Premium，以便测试新的购买。网站上的 Premium 或赠送给团队的 Premium 不变。';
 	@override String get devCancelDone => '订阅已取消 (dev)';
+	@override String get exportTitle => '导出和导入你的报告';
+	@override String get exportText => '按周或按月，PDF 或 Excel 格式。';
+	@override late final _Translations$premium$welcome$zh welcome = _Translations$premium$welcome$zh._(_root);
 }
 
 // Path: homeWidget
@@ -3242,6 +3245,38 @@ class _Translations$premium$renewal$zh extends Translations$premium$renewal$fr {
 	@override String get stopText => '将不再发送任何付款请求。Premium 将持续到本期结束。';
 	@override String get stopConfirm => '停止';
 	@override String get stopped => '自动续订已停止。';
+}
+
+// Path: premium.welcome
+class _Translations$premium$welcome$zh extends Translations$premium$welcome$fr {
+	_Translations$premium$welcome$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get titleBefore => '在与神同行的';
+	@override String get titleMarked => '路上';
+	@override String get titleAfter => '走得更远';
+	@override String freeMonths({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '前 ${n} 个月免费',
+	);
+	@override String freeDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '前 ${n} 天免费',
+	);
+	@override String monthsTag({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '免费 ${n} 个月',
+	);
+	@override String daysTag({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '免费 ${n} 天',
+	);
+	@override String monthlyLine({required Object price}) => '每月 ${price}，随时可取消';
+	@override String annualLine({required Object price, required Object perMonth}) => '每年 ${price}，相当于每月 ${perMonth}';
+	@override String subscribeAt({required Object price}) => '订阅 · ${price}';
+	@override String get later => '以后再说';
+	@override String get yearText => '你的忠心与美好时刻，值得珍藏。';
+	@override String get statsText => '一周又一周的进步。';
+	@override String get offlineText => '随时随地收听信息。';
+	@override String get supportText => '让应用为整个团契持续成长。';
 }
 
 // Path: ministry.goals
@@ -6234,6 +6269,25 @@ extension on TranslationsZh {
 			'premium.devCancelTitle' => '取消订阅',
 			'premium.devCancelText' => '在此手机上忘记商店（Test Store）中购买的 Premium，以便测试新的购买。网站上的 Premium 或赠送给团队的 Premium 不变。',
 			'premium.devCancelDone' => '订阅已取消 (dev)',
+			'premium.exportTitle' => '导出和导入你的报告',
+			'premium.exportText' => '按周或按月，PDF 或 Excel 格式。',
+			'premium.welcome.titleBefore' => '在与神同行的',
+			'premium.welcome.titleMarked' => '路上',
+			'premium.welcome.titleAfter' => '走得更远',
+			'premium.welcome.freeMonths' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '前 ${n} 个月免费', ), 
+			'premium.welcome.freeDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '前 ${n} 天免费', ), 
+			'premium.welcome.monthsTag' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '免费 ${n} 个月', ), 
+			'premium.welcome.daysTag' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '免费 ${n} 天', ), 
+			'premium.welcome.monthlyLine' => ({required Object price}) => '每月 ${price}，随时可取消',
+			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '每年 ${price}，相当于每月 ${perMonth}',
+			'premium.welcome.subscribeAt' => ({required Object price}) => '订阅 · ${price}',
+			'premium.welcome.later' => '以后再说',
+			'premium.welcome.yearText' => '你的忠心与美好时刻，值得珍藏。',
+			'premium.welcome.statsText' => '一周又一周的进步。',
+			'premium.welcome.offlineText' => '随时随地收听信息。',
+			'premium.welcome.supportText' => '让应用为整个团契持续成长。',
+			_ => null,
+		} ?? switch (path) {
 			'homeWidget.title' => '今天',
 			'homeWidget.done' => '已完成',
 			'homeWidget.todo' => '待填写',
@@ -6251,8 +6305,6 @@ extension on TranslationsZh {
 			'ministry.previous' => '上一个国家',
 			'ministry.next' => '下一个国家',
 			'ministry.number' => ({required Object n}) => '第 ${n} 个国家',
-			_ => null,
-		} ?? switch (path) {
 			'ministry.since' => ({required Object year}) => '自 ${year} 年起',
 			'ministry.pray' => '祷告',
 			'ministry.prayTitle' => ({required Object country}) => '为${country}祷告',
@@ -6748,6 +6800,8 @@ extension on TranslationsZh {
 			'bible.listen.previousChapter' => '上一章',
 			'bible.listen.nextChapter' => '下一章',
 			'bible.listen.play' => '收听',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.pause' => '暂停',
 			'bible.listen.creditHint' => '打开 Trésorsonore 网站',
 			'bible.listen.progress' => '本章进度',
@@ -6765,8 +6819,6 @@ extension on TranslationsZh {
 			'bible.listen.variants' => '录音',
 			'bible.listen.variantMain' => '主版本',
 			'bible.listen.variantVoice' => '纯人声',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.read' => '阅读',
 			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Trésorsonore 的声音朗读路易·瑟贡 1910 译本。',
@@ -7262,6 +7314,8 @@ extension on TranslationsZh {
 			'teachings.sizeMb' => ({required Object n}) => '${n} MB',
 			'teachings.sizeGb' => ({required Object n}) => '${n} GB',
 			'teachings.daysCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '${n} 天', other: '${n} 天', ), 
+			_ => null,
+		} ?? switch (path) {
 			'teachings.andOthers' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '${name} 等 2 人', other: '${name} 等 ${n} 人', ), 
 			'teachings.showCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '显示 ${n} 篇信息', other: '显示 ${n} 篇信息', ), 
 			'teachings.searchOpen' => '搜索',
@@ -7279,8 +7333,6 @@ extension on TranslationsZh {
 			'teachings.sleepUntil' => ({required Object time}) => '${time} 停止',
 			'teachings.sleepAfterThis' => '本篇信息结束时停止',
 			'teachings.nextUnavailable' => '没有网络，后面的信息无法播放。',
-			_ => null,
-		} ?? switch (path) {
 			'meditation.title' => '今日默想',
 			'meditation.history' => '我的默想',
 			'meditation.questions.0' => '这段经文告诉我关于神的什么？',
@@ -7776,6 +7828,8 @@ extension on TranslationsZh {
 			'games.journey.stories.8' => '进入之前，摩西提醒以色列要爱神。',
 			'games.journey.stories.9' => '河水在约柜前停住。',
 			'games.journey.stories.10' => '绕城七日，城墙就倒塌了。',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.stories.11' => '应许之地：神的话一句也没有落空。',
 			'games.journey.won' => '过关了！',
 			'games.journey.finished' => '你进入迦南了！',
@@ -7793,8 +7847,6 @@ extension on TranslationsZh {
 			'sheetImport.title' => '从 Excel 导入',
 			'sheetImport.intro' => '一次填好过去的日子：一个 Excel 文件，每天一行。已有记录的日子绝不会被替换。',
 			'sheetImport.dateColumn' => '日期',
-			_ => null,
-		} ?? switch (path) {
 			'sheetImport.modelName' => 'report_template',
 			'sheetImport.modelTitle' => '获取模板',
 			'sheetImport.modelText' => '一个以你的项目为列的 Excel 文件。每天写一行：日期（2026-11-03 或 03/11/2026），然后是你的数字。时长以分钟计。',

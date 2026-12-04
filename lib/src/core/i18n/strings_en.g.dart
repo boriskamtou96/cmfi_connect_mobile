@@ -842,6 +842,9 @@ class _Translations$premium$en extends Translations$premium$fr {
 	@override String get devCancelTitle => 'Cancel the subscription';
 	@override String get devCancelText => 'Premium bought in the store (Test Store) is forgotten on this phone, to test a new purchase. Premium from the website or offered to the team does not change.';
 	@override String get devCancelDone => 'Subscription cancelled (dev)';
+	@override String get exportTitle => 'Export and import your report';
+	@override String get exportText => 'By week or by month, as PDF or Excel.';
+	@override late final _Translations$premium$welcome$en welcome = _Translations$premium$welcome$en._(_root);
 }
 
 // Path: homeWidget
@@ -3340,6 +3343,42 @@ class _Translations$premium$renewal$en extends Translations$premium$renewal$fr {
 	@override String get stopText => 'No more payment requests will be sent. Premium goes on until the end of the period.';
 	@override String get stopConfirm => 'Stop';
 	@override String get stopped => 'Automatic renewal stopped.';
+}
+
+// Path: premium.welcome
+class _Translations$premium$welcome$en extends Translations$premium$welcome$fr {
+	_Translations$premium$welcome$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get titleBefore => 'Go further in your ';
+	@override String get titleMarked => 'walk';
+	@override String get titleAfter => ' with God';
+	@override String freeMonths({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'Your first month is free',
+		other: 'Your first ${n} months are free',
+	);
+	@override String freeDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'Your first day is free',
+		other: 'Your first ${n} days are free',
+	);
+	@override String monthsTag({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} month free',
+		other: '${n} months free',
+	);
+	@override String daysTag({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} day free',
+		other: '${n} days free',
+	);
+	@override String monthlyLine({required Object price}) => '${price} a month, no commitment';
+	@override String annualLine({required Object price, required Object perMonth}) => '${price} a year, just ${perMonth} a month';
+	@override String subscribeAt({required Object price}) => 'Subscribe · ${price}';
+	@override String get later => 'Maybe later';
+	@override String get yearText => 'Your faithfulness and highlights, to keep.';
+	@override String get statsText => 'How they grow, week after week.';
+	@override String get offlineText => 'Listen to the messages anywhere.';
+	@override String get supportText => 'The app lives and grows for the whole fellowship.';
 }
 
 // Path: ministry.goals
@@ -6367,6 +6406,25 @@ extension on TranslationsEn {
 			'premium.devCancelTitle' => 'Cancel the subscription',
 			'premium.devCancelText' => 'Premium bought in the store (Test Store) is forgotten on this phone, to test a new purchase. Premium from the website or offered to the team does not change.',
 			'premium.devCancelDone' => 'Subscription cancelled (dev)',
+			'premium.exportTitle' => 'Export and import your report',
+			'premium.exportText' => 'By week or by month, as PDF or Excel.',
+			'premium.welcome.titleBefore' => 'Go further in your ',
+			'premium.welcome.titleMarked' => 'walk',
+			'premium.welcome.titleAfter' => ' with God',
+			'premium.welcome.freeMonths' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Your first month is free', other: 'Your first ${n} months are free', ), 
+			'premium.welcome.freeDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Your first day is free', other: 'Your first ${n} days are free', ), 
+			'premium.welcome.monthsTag' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} month free', other: '${n} months free', ), 
+			'premium.welcome.daysTag' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} day free', other: '${n} days free', ), 
+			'premium.welcome.monthlyLine' => ({required Object price}) => '${price} a month, no commitment',
+			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '${price} a year, just ${perMonth} a month',
+			'premium.welcome.subscribeAt' => ({required Object price}) => 'Subscribe · ${price}',
+			'premium.welcome.later' => 'Maybe later',
+			'premium.welcome.yearText' => 'Your faithfulness and highlights, to keep.',
+			'premium.welcome.statsText' => 'How they grow, week after week.',
+			'premium.welcome.offlineText' => 'Listen to the messages anywhere.',
+			'premium.welcome.supportText' => 'The app lives and grows for the whole fellowship.',
+			_ => null,
+		} ?? switch (path) {
 			'homeWidget.title' => 'Today',
 			'homeWidget.done' => 'Done',
 			'homeWidget.todo' => 'To fill in',
@@ -6384,8 +6442,6 @@ extension on TranslationsEn {
 			'ministry.previous' => 'Previous nation',
 			'ministry.next' => 'Next nation',
 			'ministry.number' => ({required Object n}) => 'Nation no. ${n}',
-			_ => null,
-		} ?? switch (path) {
 			'ministry.since' => ({required Object year}) => 'Since ${year}',
 			'ministry.pray' => 'Pray',
 			'ministry.prayTitle' => ({required Object country}) => 'Pray for ${country}',
@@ -6881,6 +6937,8 @@ extension on TranslationsEn {
 			'bible.listen.previousChapter' => 'Previous chapter',
 			'bible.listen.nextChapter' => 'Next chapter',
 			'bible.listen.play' => 'Play',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.pause' => 'Pause',
 			'bible.listen.creditHint' => 'Open the Trésorsonore website',
 			'bible.listen.progress' => 'Chapter progress',
@@ -6898,8 +6956,6 @@ extension on TranslationsEn {
 			'bible.listen.variants' => 'Recording',
 			'bible.listen.variantMain' => 'Main version',
 			'bible.listen.variantVoice' => 'Voice only',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.read' => 'Read',
 			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'The Trésorsonore voice reads the Louis Segond 1910.',
@@ -7395,6 +7451,8 @@ extension on TranslationsEn {
 			'teachings.sizeMb' => ({required Object n}) => '${n} MB',
 			'teachings.sizeGb' => ({required Object n}) => '${n} GB',
 			'teachings.daysCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} day', other: '${n} days', ), 
+			_ => null,
+		} ?? switch (path) {
 			'teachings.andOthers' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${name} and 1 other', other: '${name} and ${n} others', ), 
 			'teachings.showCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Show ${n} message', other: 'Show ${n} messages', ), 
 			'teachings.searchOpen' => 'Search',
@@ -7412,8 +7470,6 @@ extension on TranslationsEn {
 			'teachings.sleepUntil' => ({required Object time}) => 'Stops at ${time}',
 			'teachings.sleepAfterThis' => 'Stops at the end of the message',
 			'teachings.nextUnavailable' => 'Without network, what follows is not available.',
-			_ => null,
-		} ?? switch (path) {
 			'meditation.title' => 'Today\'s meditation',
 			'meditation.history' => 'My meditations',
 			'meditation.questions.0' => 'What does this text tell me about God?',
@@ -7909,6 +7965,8 @@ extension on TranslationsEn {
 			'games.journey.stories.8' => 'Before they go in, Moses reminds Israel to love God.',
 			'games.journey.stories.9' => 'The river stops before the ark of the covenant.',
 			'games.journey.stories.10' => 'Seven days of marching, and the walls fall.',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.stories.11' => 'The promised land: God has kept all his words.',
 			'games.journey.won' => 'Stage cleared!',
 			'games.journey.finished' => 'You have entered Canaan!',
@@ -7926,8 +7984,6 @@ extension on TranslationsEn {
 			'sheetImport.title' => 'Import from Excel',
 			'sheetImport.intro' => 'Fill your past days at once: an Excel file, one row per day. A day that already has a report is never replaced.',
 			'sheetImport.dateColumn' => 'Date',
-			_ => null,
-		} ?? switch (path) {
 			'sheetImport.modelName' => 'report_template',
 			'sheetImport.modelTitle' => 'Get the template',
 			'sheetImport.modelText' => 'An Excel file with your items as columns. Write one row per day: the date (2026-11-03 or 03/11/2026), then your numbers. Durations are in minutes.',

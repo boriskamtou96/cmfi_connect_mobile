@@ -1206,7 +1206,34 @@
     "devCancel": "取消订阅 (dev)",
     "devCancelTitle": "取消订阅",
     "devCancelText": "在此手机上忘记商店（Test Store）中购买的 Premium，以便测试新的购买。网站上的 Premium 或赠送给团队的 Premium 不变。",
-    "devCancelDone": "订阅已取消 (dev)"
+    "devCancelDone": "订阅已取消 (dev)",
+    "exportTitle": "导出和导入你的报告",
+    "exportText": "按周或按月，PDF 或 Excel 格式。",
+    "welcome": {
+      "titleBefore": "在与神同行的",
+      "titleMarked": "路上",
+      "titleAfter": "走得更远",
+      "freeMonths(plural, param=n)": {
+        "other": "前 {n} 个月免费"
+      },
+      "freeDays(plural, param=n)": {
+        "other": "前 {n} 天免费"
+      },
+      "monthsTag(plural, param=n)": {
+        "other": "免费 {n} 个月"
+      },
+      "daysTag(plural, param=n)": {
+        "other": "免费 {n} 天"
+      },
+      "monthlyLine": "每月 {price}，随时可取消",
+      "annualLine": "每年 {price}，相当于每月 {perMonth}",
+      "subscribeAt": "订阅 · {price}",
+      "later": "以后再说",
+      "yearText": "你的忠心与美好时刻，值得珍藏。",
+      "statsText": "一周又一周的进步。",
+      "offlineText": "随时随地收听信息。",
+      "supportText": "让应用为整个团契持续成长。"
+    }
   },
   "homeWidget": {
     "title": "今天",

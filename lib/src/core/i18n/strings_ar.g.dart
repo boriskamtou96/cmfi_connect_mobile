@@ -919,6 +919,9 @@ class _Translations$premium$ar extends Translations$premium$fr {
 	@override String get devCancelTitle => 'إلغاء الاشتراك';
 	@override String get devCancelText => 'يُنسى Premium المشترى من المتجر (Test Store) على هذا الهاتف لتجربة شراء جديد. لا يتغيّر Premium الموقع أو الممنوح للفريق.';
 	@override String get devCancelDone => 'أُلغي الاشتراك (dev)';
+	@override String get exportTitle => 'تصدير تقريرك واستيراده';
+	@override String get exportText => 'أسبوعيًا أو شهريًا، بصيغة PDF أو Excel.';
+	@override late final _Translations$premium$welcome$ar welcome = _Translations$premium$welcome$ar._(_root);
 }
 
 // Path: homeWidget
@@ -3699,6 +3702,58 @@ class _Translations$premium$renewal$ar extends Translations$premium$renewal$fr {
 	@override String get stopText => 'لن يُرسل أي طلب دفع بعد الآن. يستمر Premium حتى نهاية الفترة.';
 	@override String get stopConfirm => 'إيقاف';
 	@override String get stopped => 'تم إيقاف التجديد التلقائي.';
+}
+
+// Path: premium.welcome
+class _Translations$premium$welcome$ar extends Translations$premium$welcome$fr {
+	_Translations$premium$welcome$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get titleBefore => 'تقدَّم أكثر في ';
+	@override String get titleMarked => 'مسيرتك';
+	@override String get titleAfter => ' مع الله';
+	@override String freeMonths({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'مجانًا',
+		one: 'شهرك الأول مجاني',
+		two: 'شهراك الأولان مجانيان',
+		few: 'أشهرك الـ${n} الأولى مجانية',
+		many: 'أشهرك الـ${n} الأولى مجانية',
+		other: 'أشهرك الـ${n} الأولى مجانية',
+	);
+	@override String freeDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'مجانًا',
+		one: 'يومك الأول مجاني',
+		two: 'يوماك الأولان مجانيان',
+		few: 'أيامك الـ${n} الأولى مجانية',
+		many: 'أيامك الـ${n} الأولى مجانية',
+		other: 'أيامك الـ${n} الأولى مجانية',
+	);
+	@override String monthsTag({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'مجانًا',
+		one: 'شهر مجاني',
+		two: 'شهران مجانًا',
+		few: '${n} أشهر مجانًا',
+		many: '${n} شهرًا مجانًا',
+		other: '${n} شهر مجانًا',
+	);
+	@override String daysTag({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'مجانًا',
+		one: 'يوم مجاني',
+		two: 'يومان مجانًا',
+		few: '${n} أيام مجانًا',
+		many: '${n} يومًا مجانًا',
+		other: '${n} يوم مجانًا',
+	);
+	@override String monthlyLine({required Object price}) => '${price} شهريًا، دون التزام';
+	@override String annualLine({required Object price, required Object perMonth}) => '${price} سنويًا، أي ${perMonth} شهريًا';
+	@override String subscribeAt({required Object price}) => 'اشترك · ${price}';
+	@override String get later => 'لاحقًا';
+	@override String get yearText => 'أمانتك ولحظاتك المميزة، لتحتفظ بها.';
+	@override String get statsText => 'تطوّرها أسبوعًا بعد أسبوع.';
+	@override String get offlineText => 'استمع إلى الرسائل في كل مكان.';
+	@override String get supportText => 'التطبيق يحيا وينمو من أجل الجماعة كلها.';
 }
 
 // Path: ministry.goals
@@ -6859,6 +6914,25 @@ extension on TranslationsAr {
 			'premium.devCancelTitle' => 'إلغاء الاشتراك',
 			'premium.devCancelText' => 'يُنسى Premium المشترى من المتجر (Test Store) على هذا الهاتف لتجربة شراء جديد. لا يتغيّر Premium الموقع أو الممنوح للفريق.',
 			'premium.devCancelDone' => 'أُلغي الاشتراك (dev)',
+			'premium.exportTitle' => 'تصدير تقريرك واستيراده',
+			'premium.exportText' => 'أسبوعيًا أو شهريًا، بصيغة PDF أو Excel.',
+			'premium.welcome.titleBefore' => 'تقدَّم أكثر في ',
+			'premium.welcome.titleMarked' => 'مسيرتك',
+			'premium.welcome.titleAfter' => ' مع الله',
+			'premium.welcome.freeMonths' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'مجانًا', one: 'شهرك الأول مجاني', two: 'شهراك الأولان مجانيان', few: 'أشهرك الـ${n} الأولى مجانية', many: 'أشهرك الـ${n} الأولى مجانية', other: 'أشهرك الـ${n} الأولى مجانية', ), 
+			'premium.welcome.freeDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'مجانًا', one: 'يومك الأول مجاني', two: 'يوماك الأولان مجانيان', few: 'أيامك الـ${n} الأولى مجانية', many: 'أيامك الـ${n} الأولى مجانية', other: 'أيامك الـ${n} الأولى مجانية', ), 
+			'premium.welcome.monthsTag' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'مجانًا', one: 'شهر مجاني', two: 'شهران مجانًا', few: '${n} أشهر مجانًا', many: '${n} شهرًا مجانًا', other: '${n} شهر مجانًا', ), 
+			'premium.welcome.daysTag' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'مجانًا', one: 'يوم مجاني', two: 'يومان مجانًا', few: '${n} أيام مجانًا', many: '${n} يومًا مجانًا', other: '${n} يوم مجانًا', ), 
+			'premium.welcome.monthlyLine' => ({required Object price}) => '${price} شهريًا، دون التزام',
+			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '${price} سنويًا، أي ${perMonth} شهريًا',
+			'premium.welcome.subscribeAt' => ({required Object price}) => 'اشترك · ${price}',
+			'premium.welcome.later' => 'لاحقًا',
+			'premium.welcome.yearText' => 'أمانتك ولحظاتك المميزة، لتحتفظ بها.',
+			'premium.welcome.statsText' => 'تطوّرها أسبوعًا بعد أسبوع.',
+			'premium.welcome.offlineText' => 'استمع إلى الرسائل في كل مكان.',
+			'premium.welcome.supportText' => 'التطبيق يحيا وينمو من أجل الجماعة كلها.',
+			_ => null,
+		} ?? switch (path) {
 			'homeWidget.title' => 'اليوم',
 			'homeWidget.done' => 'تم',
 			'homeWidget.todo' => 'للتعبئة',
@@ -6876,8 +6950,6 @@ extension on TranslationsAr {
 			'ministry.previous' => 'الأمة السابقة',
 			'ministry.next' => 'الأمة التالية',
 			'ministry.number' => ({required Object n}) => 'الأمة رقم ${n}',
-			_ => null,
-		} ?? switch (path) {
 			'ministry.since' => ({required Object year}) => 'منذ ${year}',
 			'ministry.pray' => 'صلِّ',
 			'ministry.prayTitle' => ({required Object country}) => 'صلِّ من أجل ${country}',
@@ -7373,6 +7445,8 @@ extension on TranslationsAr {
 			'bible.listen.previousChapter' => 'الأصحاح السابق',
 			'bible.listen.nextChapter' => 'الأصحاح التالي',
 			'bible.listen.play' => 'استمع',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.pause' => 'إيقاف مؤقت',
 			'bible.listen.creditHint' => 'فتح موقع Trésorsonore',
 			'bible.listen.progress' => 'التقدّم في الأصحاح',
@@ -7390,8 +7464,6 @@ extension on TranslationsAr {
 			'bible.listen.variants' => 'التسجيل',
 			'bible.listen.variantMain' => 'النسخة الرئيسية',
 			'bible.listen.variantVoice' => 'الصوت فقط',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.read' => 'اقرأ',
 			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'صوت Trésorsonore يقرأ ترجمة لوي سيغون 1910.',
@@ -7887,6 +7959,8 @@ extension on TranslationsAr {
 			'teachings.sizeMb' => ({required Object n}) => '${n} م.ب',
 			'teachings.sizeGb' => ({required Object n}) => '${n} ج.ب',
 			'teachings.daysCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'يوم واحد', other: '${n} أيام', ), 
+			_ => null,
+		} ?? switch (path) {
 			'teachings.andOthers' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: '${name} وآخر', other: '${name} و${n} آخرون', ), 
 			'teachings.showCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'عرض رسالة واحدة', other: 'عرض ${n} رسائل', ), 
 			'teachings.searchOpen' => 'بحث',
@@ -7904,8 +7978,6 @@ extension on TranslationsAr {
 			'teachings.sleepUntil' => ({required Object time}) => 'يتوقف عند ${time}',
 			'teachings.sleepAfterThis' => 'يتوقف عند نهاية الرسالة',
 			'teachings.nextUnavailable' => 'بدون شبكة، ما يلي غير متاح.',
-			_ => null,
-		} ?? switch (path) {
 			'meditation.title' => 'تأمل اليوم',
 			'meditation.history' => 'تأملاتي',
 			'meditation.questions.0' => 'ماذا يقول لي هذا النص عن الله؟',
@@ -8401,6 +8473,8 @@ extension on TranslationsAr {
 			'games.journey.stories.8' => 'قبل الدخول يذكّر موسى إسرائيل بأن يحبّ الله.',
 			'games.journey.stories.9' => 'يتوقف النهر أمام تابوت العهد.',
 			'games.journey.stories.10' => 'سبعة أيام من السير، فتسقط الأسوار.',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.stories.11' => 'أرض الموعد: حفظ الله كل كلامه.',
 			'games.journey.won' => 'اجتزتَ المرحلة!',
 			'games.journey.finished' => 'لقد دخلتَ كنعان!',
@@ -8418,8 +8492,6 @@ extension on TranslationsAr {
 			'sheetImport.title' => 'استيراد من Excel',
 			'sheetImport.intro' => 'املأ أيامك الماضية دفعة واحدة: ملف Excel، سطر لكل يوم. اليوم الذي له تقرير لا يُستبدل أبدًا.',
 			'sheetImport.dateColumn' => 'التاريخ',
-			_ => null,
-		} ?? switch (path) {
 			'sheetImport.modelName' => 'report_template',
 			'sheetImport.modelTitle' => 'احصل على النموذج',
 			'sheetImport.modelText' => 'ملف Excel فيه عناصرك كأعمدة. اكتب سطرًا لكل يوم: التاريخ (2026-11-03 أو 03/11/2026) ثم أرقامك. المدد بالدقائق.',

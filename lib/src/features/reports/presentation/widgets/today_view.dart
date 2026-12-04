@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -8,6 +9,7 @@ import '../../../../core/i18n/strings.g.dart';
 import '../../../../core/network/app_exception.dart';
 import '../../../../core/network/app_exception_message.dart';
 import '../../../../core/services/analytics.dart';
+import '../../../../core/services/premium_reminder.dart';
 import '../../../../core/services/store_review.dart';
 import '../../../../core/storage/preferences.dart';
 import '../../../../core/theme/app_icons.dart';
@@ -27,6 +29,7 @@ import '../../../../core/widgets/motion.dart';
 import '../../../../core/widgets/rolling_text.dart';
 import '../../../../core/widgets/section_card.dart';
 import '../../../../core/widgets/skeleton.dart';
+import '../../../../routing/app_router.dart';
 import '../../../journey/application/journey_steps.dart';
 import '../../../journey/domain/journey_step.dart';
 import '../../application/day_report_controller.dart';
@@ -559,6 +562,8 @@ class SaveDayBar extends HookConsumerWidget {
               // no network: the streak is unknown, nothing to celebrate
               onError: (Object _) => null,
             );
+        // something else asked already: no Premium offer over it
+        var asked = false;
         if (milestone != null && context.mounted) {
           ref.read(analyticsProvider).log('streak_milestone', {
             'days': milestone,
@@ -566,17 +571,31 @@ class SaveDayBar extends HookConsumerWidget {
           final rating = ref.read(ratingPromptProvider);
           await showStreakCelebration(context, days: milestone);
           if (milestone == streakMilestones.first) {
-            await rating.maybeAsk();
+            asked = await rating.maybeAsk();
           }
         }
         // the first saved day is the moment to offer the evening reminder
         if (context.mounted && !ref.read(reportReminderProvider).offered) {
+          asked = true;
           await showReminderOffer(context, ref);
         }
         // « Premier pas », after the other dialogs of a first save
-        await ref
+        if (await ref
             .read(journeyStepsProvider.notifier)
-            .reach(JourneyStep.firstReport);
+            .reach(JourneyStep.firstReport)) {
+          asked = true;
+        }
+        // last, after the celebration: the Premium offer comes back
+        // (3 days after the sign-up, once a week, 4 times at most)
+        if (!asked && context.mounted) {
+          final reminder = ref.read(premiumReminderProvider);
+          if (await reminder.due() && context.mounted) {
+            await reminder.shown();
+            if (context.mounted) {
+              await context.router.push(PremiumWelcomeRoute(reminder: true));
+            }
+          }
+        }
       } on Object catch (error) {
         toast.error(userMessageFor(error, t));
       }

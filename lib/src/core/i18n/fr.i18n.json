@@ -1235,7 +1235,38 @@
     "devCancel": "Annuler la souscription (dev)",
     "devCancelTitle": "Annuler la souscription",
     "devCancelText": "Le Premium acheté dans le store (Test Store) est oublié sur ce téléphone, pour tester un nouvel achat. Le Premium du site ou offert à l'équipe ne change pas.",
-    "devCancelDone": "Souscription annulée (dev)"
+    "devCancelDone": "Souscription annulée (dev)",
+    "exportTitle": "Exporter, importer ton compte rendu",
+    "exportText": "Par semaine ou par mois, en PDF ou Excel.",
+    "welcome": {
+      "titleBefore": "Va plus loin dans ta ",
+      "titleMarked": "marche",
+      "titleAfter": " avec Dieu",
+      "freeMonths(plural, param=n)": {
+        "one": "Ton premier mois est offert",
+        "other": "Tes {n} premiers mois sont offerts"
+      },
+      "freeDays(plural, param=n)": {
+        "one": "Ton premier jour est offert",
+        "other": "Tes {n} premiers jours sont offerts"
+      },
+      "monthsTag(plural, param=n)": {
+        "one": "{n} mois offert",
+        "other": "{n} mois offerts"
+      },
+      "daysTag(plural, param=n)": {
+        "one": "{n} jour offert",
+        "other": "{n} jours offerts"
+      },
+      "monthlyLine": "{price} par mois, sans engagement",
+      "annualLine": "{price} par an, soit {perMonth} par mois",
+      "subscribeAt": "S'abonner · {price}",
+      "later": "Plus tard",
+      "yearText": "Ta fidélité et tes moments forts, à garder.",
+      "statsText": "Leur évolution, semaine après semaine.",
+      "offlineText": "Écoute les messages partout.",
+      "supportText": "L'app vit et grandit pour toute la communauté."
+    }
   },
   "homeWidget": {
     "title": "Aujourd'hui",

@@ -12,6 +12,7 @@ import 'src/core/services/app_shortcuts.dart';
 import 'src/core/services/crash_reporting.dart';
 import 'src/core/services/deep_links.dart';
 import 'src/core/services/home_widgets.dart';
+import 'src/core/services/premium_reminder.dart';
 import 'src/core/services/premium_store.dart';
 import 'src/core/session/session.dart';
 import 'src/core/storage/preferences.dart';
@@ -87,6 +88,7 @@ class App extends ConsumerWidget {
         unawaited(ref.read(streakMilestonesProvider.notifier).clear());
         unawaited(ref.read(weeklyCapsProvider.notifier).clear());
         unawaited(ref.read(weeklyCapSkipsProvider.notifier).clear());
+        unawaited(ref.read(premiumReminderProvider).clear());
 
         unawaited(ref.read(appShortcutsProvider).clear());
         ref

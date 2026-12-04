@@ -7,7 +7,7 @@
     "screens": "node scripts/copy-screens.mjs ../../build/promo_screens/fr assets/screens",
     "brand": "node scripts/brand.mjs",
     "dev": "HYPERFRAMES_NO_TELEMETRY=1 hyperframes preview",
-    "check": "HYPERFRAMES_NO_TELEMETRY=1 hyperframes check",
+    "check": "HYPERFRAMES_NO_TELEMETRY=1 hyperframes check --safe-zone standard",
     "prerender": "npm run screens",
     "render": "HYPERFRAMES_NO_TELEMETRY=1 hyperframes render --output out/cmfi-connect-fr.mp4 --resolution portrait --fps 30 --quality looks"
   },

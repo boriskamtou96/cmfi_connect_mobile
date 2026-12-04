@@ -125,13 +125,23 @@ test('Zoé a les couleurs de DoveMascot, la marque celles de CmfiLogoPainter', (
 test('le cadre et les scènes n’utilisent que la palette (et ses transparences)', () => {
   const palette = new Set(['061f40', '0a5ea8', 'e2a93b', 'f6d27a', 'fff4e0']);
   const rgb = new Set(['6,31,64', '10,94,168', '226,169,59', '246,210,122', '255,244,224']);
-  // Zoé et la marque gardent les couleurs de l'app (test précédent)
+  // Zoé et la marque gardent les couleurs de l'app (test précédent). Un calque posé sur un
+  // écran de l'app reprend les couleurs de l'écran (AppColors : le fond, la piste, l'encre) ;
+  // les cartes des retraites, celles de RetreatMomentLook. Lues dans l'app, jamais inventées.
+  const appColors = dartColors('lib/src/core/theme/app_colors.dart');
+  const retreats = dartColors('lib/src/features/prayer/presentation/widgets/prayer_look.dart');
+  const allowed = {
+    'compositions/report.html': appColors,
+    'compositions/authorities.html': appColors,
+    'compositions/prayer.html': retreats,
+  };
   const files = ['assets/film.css', 'index.html',
     ...readdirSync(join(film, 'compositions')).map((f) => `compositions/${f}`)];
   for (const file of files) {
     const src = read(file);
     for (const [, hex] of src.matchAll(/#([0-9a-f]{6})\b/gi)) {
-      assert.ok(palette.has(hex.toLowerCase()), `${file} : #${hex} hors palette`);
+      const ok = palette.has(hex.toLowerCase()) || Boolean(allowed[file]?.has(hex.toLowerCase()));
+      assert.ok(ok, `${file} : #${hex} hors palette`);
     }
     for (const [, r, g, b] of src.matchAll(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/gi)) {
       assert.ok(rgb.has(`${r},${g},${b}`), `${file} : rgb(${r}, ${g}, ${b}) hors palette`);

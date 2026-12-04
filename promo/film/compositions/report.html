@@ -1,0 +1,251 @@
+<template>
+  <!-- Compte rendu (4–11 s) : Zoé quitte l'anneau de l'ouverture et se pose sur le téléphone ;
+       l'écran Compte rendu s'anime : les jours de la semaine se cochent un par un, la barre
+       « 4 sur 5 renseignés » se remplit (4/5), l'anneau des objectifs se remplit jusqu'à
+       100 % et passe à l'or (comme GoalRing, et comme l'écran), la série « 24 j » roule. -->
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    /* L'anneau des objectifs, redessiné par-dessus celui de l'écran (grille = px de l'image) */
+    #report-goalRing > svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    #report-ring-value {
+      font-family: var(--font-text);
+      font-weight: 800;
+      font-feature-settings: 'tnum' 1;
+    }
+    /* La barre « 4 sur 5 renseignés » : la piste (AppColors.line) et le bleu CMFI */
+    .report-bar {
+      position: absolute;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #dfe6ef;
+      box-shadow: 0 0 0 3px #f3f6fa;
+    }
+    .report-bar-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--blue);
+      transform-origin: 0 50%;
+    }
+    /* Un rond doré coché, posé sur le point du jour rempli */
+    .report-check {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 3px rgba(255, 244, 224, 0.9), 0 3px 8px rgba(6, 31, 64, 0.25);
+    }
+    .report-check > svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    /* La série, en bulle qui sort du téléphone (comme les captures des stores) */
+    #report-streak {
+      position: absolute;
+      width: 240px;
+      padding: 22px 24px 22px;
+      border-radius: 36px;
+      background: rgba(6, 31, 64, 0.92);
+      border: 2px solid rgba(246, 210, 122, 0.7);
+      box-shadow: 0 24px 60px rgba(6, 31, 64, 0.6);
+      text-align: left;
+    }
+    #report-streak-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0;
+      font-family: var(--font-text);
+      font-weight: 600;
+      font-size: 48px;
+      line-height: 1;
+      color: var(--gold-light);
+    }
+    #report-streak-label svg {
+      width: 44px;
+      height: 44px;
+      flex: none;
+    }
+    #report-streak-value {
+      margin: 10px 0 0;
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 96px;
+      line-height: 1;
+      color: var(--cream);
+      font-feature-settings: 'lnum' 1, 'tnum' 1;
+    }
+  </style>
+  <div id="root" data-composition-id="report" data-width="1080" data-height="1920">
+    <div class="film-night" id="report-night"></div>
+    <div id="report-stage" data-layout-allow-overflow></div>
+    <div id="report-streak">
+      <p id="report-streak-label">
+        <svg viewBox="0 0 256 256" aria-hidden="true">
+          <!-- une flamme (Phosphor « fire », plein) : la série de l'accueil -->
+          <path fill="#F6D27A" d="M183.89 153.34a57.6 57.6 0 0 1-46.56 46.55a8.75 8.75 0 0 1-1.33.11a8 8 0 0 1-1.32-15.89c16.57-2.79 30.63-16.85 33.44-33.45a8 8 0 0 1 15.78 2.68ZM216 144a88 88 0 0 1-176 0c0-27.92 11-56.47 32.66-84.85a8 8 0 0 1 11.93-.89l24.12 23.41l22-60.41a8 8 0 0 1 12.63-3.41C165.21 36 216 84.55 216 144Z" />
+        </svg>
+        Série
+      </p>
+      <p id="report-streak-value"><span id="report-streak-days">0</span> j</p>
+    </div>
+    <div class="zoe" id="report-zoe"></div>
+    <div class="title-card" id="report-title">
+      <span class="title-rule"></span>
+      <h1 class="title-text">Ton compte rendu en une minute</h1>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const s = Film.scene("report", tl);
+      const M = Film.motion;
+      const E = Film.ease;
+      const NS = "http://www.w3.org/2000/svg";
+
+      // Le téléphone : la même place dans « report » et « authorities » (la coupe à 11 s est
+      // un changement d'écran dans le même téléphone).
+      const PHONE = { width: 580, top: 700 };
+      const phone = s.phone("report", PHONE);
+      const screen = phone.querySelector(".phone-screen");
+      const k = PHONE.width / Film.SCREEN_W; // px de l'image → px de l'écran affiché
+
+      // ── Les jours de la semaine : 7 colonnes égales dans la zone `week` ; le point du jour
+      // rempli est à 86,3 % de sa hauteur (mesuré sur l'image : colonnes de 1/7, points de
+      // 17 px de l'image). Lun.–ven. sont remplis (sam. et dim. sont à venir).
+      const week = s.at("report", "week");
+      const checkR = 30 * k; // un rond doré de 60 px de l'image, sur le point de 17 px
+      const checks = [];
+      for (let i = 0; i < 5; i++) {
+        const c = document.createElement("div");
+        c.className = "report-check";
+        c.id = "report-check-" + i;
+        c.style.left = week.left + ((i + 0.5) / 7) * week.width - checkR + "px";
+        c.style.top = week.top + 0.863 * week.height - checkR + "px";
+        c.style.width = c.style.height = 2 * checkR + "px";
+        c.innerHTML =
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 12.4l3.6 3.5l7.2-7.6" fill="none" stroke="#FFF4E0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        screen.appendChild(c);
+        checks.push(c);
+      }
+
+      // ── La barre « 4 sur 5 renseignés » : de la marge de gauche (celle de l'anneau) à la
+      // marge de droite, au-dessus de l'anneau. Mesuré sur l'image, en fractions de la zone
+      // `goalRing` : haut à 0,377 hauteur d'anneau au-dessus de lui, épaisseur 0,129.
+      const ring = s.at("report", "goalRing");
+      const bar = document.createElement("div");
+      bar.className = "report-bar";
+      bar.id = "report-bar";
+      bar.style.left = ring.left + "px";
+      bar.style.width = PHONE.width - 2 * ring.left + "px";
+      bar.style.top = ring.top - 0.377 * ring.height + "px";
+      bar.style.height = 0.129 * ring.height + "px";
+      bar.innerHTML = '<div class="report-bar-fill" id="report-bar-fill"></div>';
+      screen.appendChild(bar);
+
+      // ── L'anneau des objectifs : GoalRing (trait = 11 % de la taille, départ en haut, sens des
+      // aiguilles), dessiné sur la grille de la zone en px de l'image ; un disque du fond de
+      // l'écran cache l'anneau et le « 100 % » de la capture.
+      const ringLayer = s.overlay("report", "goalRing");
+      const size = window.FilmRegions.report.goalRing[2];
+      const stroke = size * 0.11;
+      const r = (size - stroke) / 2;
+      const c0 = size / 2;
+      ringLayer.innerHTML =
+        '<svg viewBox="0 0 ' + size + " " + size + '" aria-hidden="true">' +
+        '<circle cx="' + c0 + '" cy="' + c0 + '" r="' + (c0 + 2) + '" fill="#F3F6FA"/>' +
+        '<circle cx="' + c0 + '" cy="' + c0 + '" r="' + r + '" fill="none" stroke="#DFE6EF" stroke-width="' + stroke + '"/>' +
+        '<circle id="report-ring-arc" cx="' + c0 + '" cy="' + c0 + '" r="' + r + '" fill="none" stroke="#0A5EA8" stroke-width="' + stroke +
+        '" stroke-linecap="round" stroke-opacity="0" pathLength="1" stroke-dasharray="0 1" transform="rotate(-90 ' + c0 + " " + c0 + ')"/>' +
+        '<text id="report-ring-value" data-layout-ignore x="' + c0 + '" y="' + (c0 + 13) + '" text-anchor="middle" font-size="37" fill="#0F1A2A">0 %</text>' +
+        "</svg>";
+      const arc = document.getElementById("report-ring-arc");
+      const ringValue = document.getElementById("report-ring-value");
+
+      // ── La série : une bulle qui déborde du téléphone à droite, à la hauteur de l'anneau.
+      const g = s.atFrame("report", "goalRing");
+      const streak = document.getElementById("report-streak");
+      // sur le bord droit de l'écran, à la hauteur de l'anneau (elle ne cache que le bout de la
+      // piste de la barre, jamais un chiffre)
+      streak.style.left = 972 - 240 + "px"; // le bord droit sur la marge title-safe (972)
+      streak.style.top = Math.round(g.cy - 70) + "px";
+      const days = document.getElementById("report-streak-days");
+
+      // ── Zoé : elle arrive de l'ouverture (posée sur l'anneau, en grand) et se pose sur le
+      // bord haut du téléphone, à droite, sous la carte de titre.
+      s.zoe({ size: 170 });
+      const perch = [PHONE.width + 19 * 2 + parseFloat(phone.style.left) - 130, PHONE.top + 2];
+      s.zoeAt(456, 922, 0);
+      const landed = s.zoeTo(perch[0], perch[1], 1.05, { from: [456, 922, 380 / 170], flight: 1.0, lift: 10, flaps: 4 });
+
+      // le téléphone monte du bas de l'image (déjà visible à la coupe)
+      s.fromTo(phone, { y: 520 }, { y: 0, duration: 0.9, ease: E.emphasized }, 0);
+
+      // le titre (posé à ≈ 0,85 s, il reste jusqu'à 7 s)
+      s.titleCard(0.2);
+
+      // 1. les jours se cochent un par un (AppMotion.stagger à l'échelle du film)
+      checks.forEach(function (c, i) {
+        s.fromTo(c, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: M.medium, ease: E.pop }, 1.35 + i * M.stagger);
+      });
+
+      // 2. la barre se remplit jusqu'à 4/5
+      s.fromTo("#report-bar-fill", { scaleX: 0 }, { scaleX: 0.8, duration: M.slow * 1.4, ease: E.emphasized }, 2.0);
+
+      // 3. l'anneau se remplit, le pourcentage roule, il passe à l'or à 100 %
+      const pct = { v: 0 };
+      s.fromTo(
+        pct,
+        { v: 0 },
+        {
+          v: 100,
+          duration: M.celebration,
+          ease: E.emphasized,
+          onUpdate: function () {
+            const v = Math.round(pct.v);
+            arc.setAttribute("stroke-dasharray", pct.v / 100 + " 1");
+            arc.setAttribute("stroke-opacity", pct.v > 0 ? "1" : "0"); // à 0, rien (pas de point)
+            ringValue.textContent = v + " %";
+          },
+        },
+        2.6,
+      );
+      s.fromTo(arc, { attr: { stroke: "#0A5EA8" } }, { attr: { stroke: "#E2A93B" }, duration: M.fast, ease: E.standard }, 2.6 + M.celebration * 0.55);
+      s.fromTo(ringLayer, { scale: 1 }, { scale: 1.18, duration: 0.16, ease: E.standard }, 3.25);
+      s.fromTo(ringLayer, { scale: 1.18 }, { scale: 1, duration: M.medium, ease: E.pop }, 3.41);
+
+      // 4. la série entre et roule jusqu'à 24 jours (Lora)
+      s.fromTo(streak, { opacity: 0, x: 60, scale: 0.85 }, { opacity: 1, x: 0, scale: 1, duration: M.slow, ease: E.pop }, 3.7);
+      const streakN = { v: 0 };
+      s.fromTo(
+        streakN,
+        { v: 0 },
+        {
+          v: 24,
+          duration: M.celebration,
+          ease: "power2.out",
+          onUpdate: function () {
+            days.textContent = String(Math.round(streakN.v));
+          },
+        },
+        3.9,
+      );
+
+      // Zoé cligne des yeux pendant qu'on lit
+      s.zoeBlink(Math.max(landed + 0.6, 5.4));
+
+      window.__timelines["report"] = tl;
+    })();
+  </script>
+</template>

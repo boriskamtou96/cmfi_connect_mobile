@@ -73,8 +73,9 @@
         flight: 0.7,
       });
 
-      // le titre arrive en dernier et reste jusqu'à la fin (plus de 2 s)
-      s.titleCard(landed - 0.5);
+      // le titre arrive en dernier, pendant que Zoé descend se poser, et reste jusqu'à la fin :
+      // lisible plus de 2,3 s (test/scenes.test.mjs)
+      s.titleCard(landed - 0.8);
 
       // un clin d'œil pendant qu'on lit
       s.zoeBlink(2.85);

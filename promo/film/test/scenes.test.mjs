@@ -263,3 +263,54 @@ test('Film.GLOBE : la vue de la capture (Yaoundé au milieu), tournée de 20° v
   assert.equal(GLOBE.turn, -20);
   assert.ok(Math.abs(GLOBE.view(GLOBE.turn).longitude - (11.52 - 20)) < 1e-9);
 });
+
+/**
+ * Joue le script d'une scène sur un DOM de papier et rend les fromTo de sa timeline :
+ * { target, from, to, t } (target : l'élément, ou le sélecteur passé tel quel).
+ */
+function runScene(id) {
+  const elements = new Map();
+  const el = (name) => {
+    if (!elements.has(name)) {
+      elements.set(name, {
+        name,
+        style: {},
+        classList: { add() {} },
+        setAttribute() {},
+        appendChild() {},
+        querySelector: (sel) => el(`${name} ${sel}`),
+        querySelectorAll: (sel) => sel.split(',').map((s) => el(`${name} ${s.trim()}`)),
+        get firstChild() {
+          return el(`${name} :first-child`);
+        },
+      });
+    }
+    return elements.get(name);
+  };
+  const tweens = [];
+  const timeline = { fromTo: (target, from, to, t) => (tweens.push({ target, from, to, t }), timeline) };
+  const context = {
+    document: { getElementById: (name) => el(`#${name}`), createElement: () => el(`new ${elements.size}`) },
+    gsap: { timeline: () => timeline, set() {} },
+  };
+  context.window = context;
+  context.__timelines = {};
+  vm.createContext(context);
+  for (const file of ['assets/brand.js', 'assets/film.js']) vm.runInContext(read(file), context);
+  vm.runInContext(read(`compositions/${id}.html`).match(/<script>([\s\S]*?)<\/script>/)[1], context);
+  return { tweens, el };
+}
+
+test('opening : le titre arrive après l’anneau, la croix et Zoé, lisible au moins 2,3 s', () => {
+  const { tweens, el } = runScene('opening');
+  const scene = scenes.find((s) => s.id === 'opening');
+  const start = (target) => Math.min(...tweens.filter((w) => w.target === target).map((w) => w.t));
+  const title = start(el('#opening-title'));
+  assert.ok(title > start(el('#opening-mark-ring')), 'après l’anneau');
+  assert.ok(title > start(el('#opening-mark-cross')), 'après la croix');
+  assert.ok(title > start('#opening-zoe'), 'après Zoé');
+  // le texte est lisible quand son flou est fini (titleCard), jusqu'à la fin de la scène
+  const text = tweens.find((w) => w.target === el('#opening-title .title-text') && 'filter' in w.from);
+  const legible = scene.end - (text.t + text.to.duration);
+  assert.ok(legible >= 2.3, `titre lisible ${legible.toFixed(3)} s`);
+});

@@ -184,18 +184,11 @@
       const E = Film.ease;
       const moments = ["morning", "noon", "evening", "night"];
 
-      // La grille 2 × 2 de _RetreatGrid : centrée en largeur, son bas à 88 % de la hauteur de
-      // l'image (dans la zone title-safe), sous la carte de titre.
-      const CARD = { w: 400, h: 500, gapX: 20, gapY: 30 };
-      const gridW = 2 * CARD.w + CARD.gapX;
-      const gridH = 2 * CARD.h + CARD.gapY;
-      const left0 = Math.round((Film.WIDTH - gridW) / 2);
-      const top0 = Math.round(0.88 * Film.HEIGHT - gridH);
+      // La grille 2 × 2 de _RetreatGrid (Film.prayerGrid : la scène suivante y reprend Zoé)
+      const grid = Film.prayerGrid();
+      const CARD = grid.card;
       const cards = moments.map(function (m, i) {
-        const box = {
-          left: left0 + (i % 2) * (CARD.w + CARD.gapX),
-          top: top0 + Math.floor(i / 2) * (CARD.h + CARD.gapY),
-        };
+        const box = grid.cards[i];
         const el = document.getElementById("prayer-card-" + m);
         el.style.left = box.left + "px";
         el.style.top = box.top + "px";
@@ -211,14 +204,11 @@
       s.titleCard(0.15);
 
       // Zoé : là où « authorities » l'a laissée (à droite de la réponse de Paul), puis de carte
-      // en carte. Elle se tient sur la carte, à droite de son icône et au-dessus du nom
-      // (à 62,5 % de la largeur, 44 % de la hauteur).
+      // en carte, à la place que donne Film.prayerGrid (à droite de l'icône, au-dessus du nom).
       const start = Film.handoff.authorities();
       s.zoe({ size: start.size });
       s.zoeAt(start.x, start.y, 0);
-      const perches = cards.map(function (c) {
-        return [c.left + 0.625 * CARD.w, c.top + 0.44 * CARD.h];
-      });
+      const perches = grid.perches;
 
       const landings = [1.05, 2.05, 3.05, 4.05];
       moments.forEach(function (m, i) {

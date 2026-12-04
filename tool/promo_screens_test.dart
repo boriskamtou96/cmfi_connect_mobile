@@ -15,11 +15,15 @@ import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/core/utils/date_extensions.dart';
 import 'package:cmfi_connect/src/core/widgets/animated_progress_bar.dart';
 import 'package:cmfi_connect/src/core/widgets/goal_ring.dart';
+import 'package:cmfi_connect/src/core/widgets/section_card.dart';
 import 'package:cmfi_connect/src/features/authorities/domain/authority.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible.dart';
 import 'package:cmfi_connect/src/features/bible/domain/reading_plan.dart';
 import 'package:cmfi_connect/src/features/bible/presentation/widgets/chapter_view.dart';
 import 'package:cmfi_connect/src/features/bible/presentation/widgets/plan_shelf.dart';
+import 'package:cmfi_connect/src/features/events/presentation/widgets/event_cards.dart';
+import 'package:cmfi_connect/src/features/events/presentation/widgets/event_picture.dart';
+import 'package:cmfi_connect/src/features/hymns/application/hymn_library.dart';
 import 'package:cmfi_connect/src/features/hymns/presentation/widgets/book_cover.dart';
 import 'package:cmfi_connect/src/features/ministry/presentation/widgets/nation_globe.dart';
 import 'package:cmfi_connect/src/features/reports/application/in_app_sendings.dart';
@@ -44,11 +48,15 @@ const _names = [
   'report',
   'report_send',
   'report_replied',
+  'hymns_before',
   'hymns',
+  'hymns_pad',
+  'hymns_pad_1',
   'hymn',
   'bible',
   'bible_plan',
   'events',
+  'events_more',
   'nations',
 ];
 
@@ -188,9 +196,14 @@ const _zones = <String, List<String>>{
   ],
   'report_send': ['inAppButton'],
   'report_replied': ['reply'],
-  'hymns': ['cover', 'keypad'],
+  'hymns_before': ['album'],
+  'hymns': ['cover', 'keypad', 'album'],
+  'hymns_pad': ['sheet', 'key1', 'open'],
+  'hymn': ['page'],
   'bible': ['verse16', 'loved'],
-  'bible_plan': ['shelf'],
+  'bible_plan': ['shelf', 'spines'],
+  'events': ['viewport', 'title', 'poster'],
+  'events_more': ['title', 'poster1', 'poster2'],
   'nations': ['globe'],
 };
 
@@ -360,9 +373,25 @@ void main() {
     );
     await shoot('report_replied');
 
-    // hymns, then the first hymn of the first book
+    // hymns: first the other book of the library (the album the film slides
+    // away), then the first book, its number pad, « 1 » typed, and its first
+    // hymn
     await home();
     unawaited(router.push(const HymnsRoute()));
+    await settleDemo(tester, posters);
+    // the coloured top of the page: the title, the album and its buttons
+    Finder album() => find
+        .ancestor(
+          of: find.byType(BookCover),
+          matching: find.byType(AnimatedContainer),
+        )
+        .first;
+    final books = app.container.read(selectedHymnBookCodeProvider.notifier);
+    await books.select('christ-est-vainqueur');
+    await settleDemo(tester, posters);
+    zone('hymns_before', 'album', album());
+    await shoot('hymns_before');
+    await books.select('chants-edification-1');
     await settleDemo(tester, posters);
     zone('hymns', 'cover', find.byType(BookCover));
     zone(
@@ -373,11 +402,30 @@ void main() {
         matching: find.byWidgetPredicate((widget) => widget is FilledButton),
       ),
     );
+    zone('hymns', 'album', album());
     await shoot('hymns');
-    unawaited(
-      router.push(HymnReaderRoute(bookCode: 'chants-edification-1', number: 1)),
-    );
+    await tester.tap(find.text('Aller à un numéro'));
     await settleDemo(tester, posters);
+    final sheet = find.byType(BottomSheet);
+    Finder padKey(String label) => find
+        .ancestor(
+          of: find.descendant(of: sheet, matching: find.text(label)),
+          matching: find.byType(InkWell),
+        )
+        .first;
+    zone('hymns_pad', 'sheet', sheet);
+    zone('hymns_pad', 'key1', padKey('1'));
+    zone('hymns_pad', 'open', padKey('Ouvrir'));
+    await shoot('hymns_pad');
+    await tester.tap(padKey('1'));
+    await settleDemo(tester, posters);
+    await shoot('hymns_pad_1');
+    // « Ouvrir » opens the first hymn of the book, as in the app
+    await tester.tap(padKey('Ouvrir'));
+    await settleDemo(tester, posters);
+    expect(find.text('N° 1'), findsOneWidget);
+    // the words under the reader's top bar (the bar of actions floats on them)
+    zone('hymn', 'page', find.byType(PageView));
     await shoot('hymn');
 
     // bible, John 3 in LSG
@@ -436,13 +484,62 @@ void main() {
     unawaited(router.push(const BiblePlanRoute()));
     await settleDemo(tester, posters);
     zone('bible_plan', 'shelf', find.byType(PlanShelf));
+    // the spines alone (the painter), without the names of the Testaments
+    zone(
+      'bible_plan',
+      'spines',
+      find.descendant(
+        of: find.byType(PlanShelf),
+        matching: find.byType(CustomPaint),
+      ),
+    );
     await shoot('bible_plan');
 
-    // events
+    // events: the top of the list, then the list scrolled down to the events
+    // to come, with their posters; the title of the first card is in both,
+    // to align them
     await home();
     unawaited(router.push(const EventsRoute()));
     await settleDemo(tester, posters);
+    final list = find.byType(ListView).first;
+    final title = find.text('Conférence annuelle 2026');
+    zone('events', 'viewport', list);
+    zone('events', 'title', title);
+    zone(
+      'events',
+      'poster',
+      find.descendant(
+        of: find.byType(FeaturedEventCard),
+        matching: find.byType(PosterBackdrop),
+      ),
+    );
     await shoot('events');
+    // scrolled until the card of the events to come ends at the bottom of the
+    // list (the past editions, below, have no poster in the demo)
+    final scrollable = find
+        .descendant(of: list, matching: find.byType(Scrollable))
+        .first;
+    // the rows are built once near the screen
+    await tester.scrollUntilVisible(
+      find.text("Campagne d'évangélisation"),
+      300,
+      scrollable: scrollable,
+    );
+    final upcoming = find.ancestor(
+      of: find.byType(EventRow).first,
+      matching: find.byType(SectionCard),
+    );
+    await Scrollable.ensureVisible(tester.element(upcoming), alignment: 1);
+    await settleDemo(tester, posters);
+    zone('events_more', 'title', title);
+    final rowPosters = find.descendant(
+      of: find.byType(EventRow),
+      matching: find.byType(EventPicture),
+    );
+    expect(rowPosters, findsNWidgets(2));
+    zone('events_more', 'poster1', rowPosters.at(0));
+    zone('events_more', 'poster2', rowPosters.at(1));
+    await shoot('events_more');
 
     // nations, the journey paused
     await home();

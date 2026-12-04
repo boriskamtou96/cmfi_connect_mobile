@@ -1,0 +1,324 @@
+<template>
+  <!-- Bible (30–36 s) : Jean 3 dans la Louis Segond 1910 (la capture bible, la seule version
+       montrée). Le cantique de la scène d'avant s'efface ; un trait d'or se dessine autour
+       d'« aimé » (bible.loved), sur un surligneur or clair. Puis le plan de lecture
+       (bible_plan) : le rayonnage sort de l'écran, grandit, et se remplit d'or de gauche à
+       droite, des 124 chapitres lus de la capture jusqu'aux 1 189 de la Bible. -->
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    /* le surligneur sous « aimé » : il se pose de gauche à droite */
+    .bible-mark {
+      background: var(--gold-light);
+      opacity: 0.55;
+      mix-blend-mode: multiply;
+      border-radius: 4px;
+      transform-origin: 0% 50%;
+    }
+    /* Jean 3.16 sorti de l'écran : le fond du lecteur, une ombre de nuit */
+    .bible-verse {
+      position: absolute;
+      border-radius: 22px;
+      background: #ffffff;
+      box-shadow: 0 26px 60px rgba(6, 31, 64, 0.6), 0 0 0 2px rgba(246, 210, 122, 0.5);
+      transform-origin: 50% 50%;
+    }
+    .bible-ring {
+      position: absolute;
+      overflow: visible;
+    }
+    .bible-ring-glow {
+      filter: blur(3px);
+    }
+    /* le rayonnage sorti de l'écran : l'en-tête du plan (dégradé primaryDeep → night de
+       BiblePlanScreen), un filet or, posé sur la nuit */
+    #bible-loupe {
+      position: absolute;
+      border-radius: 26px;
+      background: linear-gradient(to bottom, #072d5a, var(--night));
+      border: 2px solid rgba(246, 210, 122, 0.55);
+      box-shadow: 0 30px 70px rgba(6, 31, 64, 0.75), 0 0 60px rgba(10, 94, 168, 0.45);
+      transform-origin: 50% 50%;
+    }
+    #bible-loupe > svg {
+      position: absolute;
+      overflow: visible;
+    }
+  </style>
+  <div id="root" data-composition-id="bible" data-width="1080" data-height="1920">
+    <div class="film-night" id="bible-night"></div>
+    <div id="bible-stage" data-layout-allow-overflow></div>
+    <div class="zoe" id="bible-zoe"></div>
+    <div class="title-card" id="bible-title">
+      <span class="title-rule"></span>
+      <h1 class="title-text">La Parole, ton plan, tes versets</h1>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const s = Film.scene("bible", tl);
+      const M = Film.motion;
+      const E = Film.ease;
+      const R = Film.region;
+      const FULL = [0, 0, Film.SCREEN_W, Film.SCREEN_H];
+      const NS = "http://www.w3.org/2000/svg";
+      const svgEl = (name, attrs) => {
+        const el = document.createElementNS(NS, name);
+        Object.keys(attrs).forEach((a) => el.setAttribute(a, attrs[a]));
+        return el;
+      };
+
+      // Un seul téléphone : Jean 3 ; le plan de lecture arrive dessus en calque
+      s.phone("bible");
+      const into = { into: "bible" };
+
+      // ── Jean 3.16 sort de l'écran : le verset (zone bible.verse16) découpé dans la capture,
+      // sur une carte blanche (AppColors.surface, le fond du lecteur) qui grandit pour qu'on le
+      // lise. Sur la carte, « aimé » : un surligneur or clair, puis un trait d'or qui en fait le
+      // tour (une ellipse de longueur 1, dessinée comme l'anneau de la marque) et sa lueur.
+      const k = Film.PHONE.width / Film.SCREEN_W;
+      const verse = R("bible", "verse16");
+      const verseAt = Film.frameZone("bible", "verse16");
+      const PAD = 16; // px du film autour du verset
+      const card = document.createElement("div");
+      card.id = "bible-verse";
+      card.className = "bible-verse";
+      card.style.left = verseAt.left - PAD + "px";
+      card.style.top = verseAt.top - PAD + "px";
+      card.style.width = verseAt.width + 2 * PAD + "px";
+      card.style.height = verseAt.height + 2 * PAD + "px";
+      document.getElementById("bible-stage").appendChild(card);
+      s.crop("bible", "verse16", { id: "bible-verse-text", parent: card, at: [PAD, PAD] });
+      const lovedRaw = R("bible", "loved");
+      const loved = {
+        left: PAD + (lovedRaw[0] - verse[0]) * k,
+        top: PAD + (lovedRaw[1] - verse[1]) * k,
+        width: lovedRaw[2] * k,
+        height: lovedRaw[3] * k,
+      };
+      loved.cx = loved.left + loved.width / 2;
+      loved.cy = loved.top + loved.height / 2;
+      const highlight = document.createElement("div");
+      highlight.id = "bible-highlight";
+      highlight.className = "zone bible-mark";
+      highlight.style.left = loved.left + "px";
+      highlight.style.top = loved.top + "px";
+      highlight.style.width = loved.width + "px";
+      highlight.style.height = loved.height + "px";
+      card.appendChild(highlight);
+      // serrée en largeur : les mots voisins restent hors du trait
+      const padX = 5;
+      const padY = 9;
+      const rx = loved.width / 2 + padX;
+      const ry = loved.height / 2 + padY;
+      const ring = svgEl("svg", {
+        class: "bible-ring",
+        id: "bible-ring",
+        width: 2 * rx + 20,
+        height: 2 * ry + 20,
+        viewBox: [-rx - 10, -ry - 10, 2 * rx + 20, 2 * ry + 20].join(" "),
+      });
+      ring.style.left = loved.cx - rx - 10 + "px";
+      ring.style.top = loved.cy - ry - 10 + "px";
+      // l'ellipse commence en haut à gauche, comme une main qui entoure un mot, et se
+      // referme un peu au-delà de son départ
+      const loop =
+        "M " + -0.7 * rx + " " + -0.72 * ry +
+        " A " + rx + " " + ry + " 0 1 1 " + -0.98 * rx + " " + 0.2 * ry +
+        " A " + rx + " " + ry + " 0 0 1 " + -0.5 * rx + " " + -0.9 * ry;
+      const glow = svgEl("path", {
+        d: loop, pathLength: 1, fill: "none", stroke: "#F6D27A", "stroke-width": 7,
+        "stroke-opacity": 0.6, "stroke-linecap": "round", class: "bible-ring-glow",
+        "stroke-dasharray": "1 1.2", "stroke-dashoffset": 1.02, transform: "rotate(-4)",
+      });
+      const stroke = svgEl("path", {
+        d: loop, pathLength: 1, fill: "none", stroke: "#E2A93B", "stroke-width": 2.6,
+        "stroke-linecap": "round", "stroke-dasharray": "1 1.2", "stroke-dashoffset": 1.02,
+        transform: "rotate(-4)",
+      });
+      ring.appendChild(glow);
+      ring.appendChild(stroke);
+      card.appendChild(ring);
+
+      // ── Le plan de lecture, en calque plein sur Jean 3 ; le cantique de la scène d'avant
+      // par-dessus, qui s'efface au début
+      const plan = s.crop("bible_plan", FULL, Object.assign({ id: "bible-plan" }, into));
+      const fromHymn = s.crop("hymn", FULL, Object.assign({ id: "bible-from-hymn" }, into));
+
+      // ── Le rayonnage (PlanShelf, _ShelfPainter) redessiné en SVG, en dp de l'app, posé sur
+      // celui de la capture (zone bible_plan.spines), dans une carte qui en sort
+      const books = window.FilmAppData.planBooks;
+      const OLD = window.FilmAppData.oldTestamentBooks;
+      const spines = R("bible_plan", "spines");
+      const shelfZone = R("bible_plan", "shelf");
+      const W = spines[2] / Film.DPR; // largeur du rayon en dp
+      const H = spines[3] / Film.DPR; // hauteur des dos en dp
+      const u = Film.DPR * (Film.PHONE.width / Film.SCREEN_W); // px du film par dp
+      const pad = 12; // marge de la carte autour du rayon, en dp
+      const below = shelfZone[3] / Film.DPR - H; // les noms des Testaments, sous les dos
+      const counterH = 30; // la ligne « 124 chapitres sur 1189 »
+      const cardW = W + 2 * pad;
+      const cardH = H + below + counterH + 2 * pad;
+      const at = Film.frameZone("bible_plan", "spines");
+      const loupe = document.createElement("div");
+      loupe.id = "bible-loupe";
+      loupe.style.left = at.left - pad * u + "px";
+      loupe.style.top = at.top - pad * u + "px";
+      loupe.style.width = cardW * u + "px";
+      loupe.style.height = cardH * u + "px";
+      byStage().appendChild(loupe);
+      function byStage() {
+        return document.getElementById("bible-stage");
+      }
+      const shelf = svgEl("svg", {
+        width: W * u,
+        height: (H + below + counterH) * u,
+        viewBox: [0, 0, W, H + below + counterH].join(" "),
+      });
+      shelf.style.left = pad * u - 2 + "px"; // la bordure de 2 px de la carte
+      shelf.style.top = pad * u - 2 + "px";
+      loupe.appendChild(shelf);
+
+      // les couleurs de _spineColors : l'AT dans le bordeaux de la Bible éclairci (lerp vers
+      // le blanc, 0,25), le NT en or ; pendant la lecture, les dos à 35 % ; l'or clair qui
+      // les remplit ; le marque-page blanc
+      const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+      const lerp = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+      const hex = (c) => "#" + c.map((v) => v.toString(16).padStart(2, "0")).join("");
+      const OLD_COLOR = hex(lerp(rgb("#9A2E3D"), rgb("#FFFFFF"), 0.25));
+      const gap = 1.3;
+      const testamentGap = 6;
+      const top = 14;
+      const count = books.length;
+      const width = (W - gap * (count - 2) - testamentGap) / count;
+      const floor = H - 3;
+      const fills = [];
+      const starts = [];
+      let x = 0;
+      let before = 0;
+      books.forEach(function (book, i) {
+        const chapters = book[1];
+        const height = (floor - top) * (0.28 + 0.72 * Math.sqrt(chapters / 150));
+        shelf.appendChild(svgEl("rect", {
+          x: x, y: floor - height, width: width, height: height, rx: 1.2,
+          fill: i < OLD ? OLD_COLOR : "#E2A93B", "fill-opacity": 0.35,
+        }));
+        const fill = svgEl("rect", { x: x, y: floor, width: width, height: 0, rx: 1.2, fill: "#F6D27A" });
+        shelf.appendChild(fill);
+        fills.push({ el: fill, x: x, height: height, chapters: chapters });
+        starts.push(before);
+        before += chapters;
+        x += width + (i === OLD - 1 ? testamentGap : gap);
+      });
+      const total = before; // 1189
+      shelf.appendChild(svgEl("rect", { x: -4, y: floor, width: W + 8, height: 3, rx: 2, fill: "#FFFFFF", "fill-opacity": 0.28 }));
+      const ribbon = svgEl("path", { fill: "#FFFFFF" });
+      shelf.appendChild(ribbon);
+      // les noms des Testaments, comme le Row sous le rayon (flex 39 et 27) : un décor, à leur
+      // taille de l'app (le compteur dessous est le texte à lire)
+      const label = (text, lx) => {
+        const t = svgEl("text", {
+          "data-layout-ignore": "",
+          x: lx, y: H + 5 + 9.5, fill: "#FFFFFF", "fill-opacity": 0.6,
+          "font-family": "Onest", "font-weight": 800, "font-size": 9.5, "letter-spacing": 1.2,
+        });
+        t.textContent = text;
+        shelf.appendChild(t);
+      };
+      label("ANCIEN TESTAMENT", 0);
+      label("NOUVEAU TESTAMENT", (W * OLD) / count);
+      const counter = svgEl("text", {
+        x: W / 2, y: H + below + counterH - 6, fill: "#F6D27A", "text-anchor": "middle",
+        "font-family": "Lora", "font-weight": 600, "font-size": 20,
+      });
+      shelf.appendChild(counter);
+
+      // l'état du rayon pour `read` chapitres lus dans l'ordre (le plan « Toute la Bible »,
+      // ordre des livres) : chaque dos rempli de bas en haut, le marque-page sur le livre du
+      // prochain chapitre
+      function paint(read) {
+        let mark = count - 1;
+        fills.forEach(function (f, i) {
+          const share = Math.max(0, Math.min(1, (read - starts[i]) / f.chapters));
+          f.el.setAttribute("y", floor - f.height * share);
+          f.el.setAttribute("height", f.height * share);
+          if (read < starts[i] + f.chapters && mark === count - 1 && read >= starts[i]) mark = i;
+        });
+        const m = fills[mark];
+        const yTop = floor - m.height;
+        ribbon.setAttribute(
+          "d",
+          "M" + (m.x - 1.5) + " " + (yTop - 12) + " L" + (m.x + width + 1.5) + " " + (yTop - 12) +
+            " L" + (m.x + width + 1.5) + " " + (yTop + 10) + " L" + (m.x + width / 2) + " " + (yTop + 6) +
+            " L" + (m.x - 1.5) + " " + (yTop + 10) + " Z",
+        );
+        counter.textContent = Math.round(read) + " chapitres sur " + total;
+      }
+      // la capture : Genèse, Exode, Lévitique lus, Nombres jusqu'au 7 (« 124 chapitres sur 1189 »)
+      const READ = 124;
+      paint(READ);
+
+      // ── Le temps
+      // le cantique s'efface sur Jean 3 ; le titre arrive
+      s.fromTo(fromHymn, { opacity: 1 }, { opacity: 0, duration: M.medium, ease: E.standard }, 0);
+      s.titleCard(0.15);
+
+      // Zoé : du haut du téléphone (à droite) au-dessus d'« aimé »
+      const start = Film.handoff.hymns();
+      s.zoe({ size: start.size });
+      s.zoeAt(start.x, start.y, 0);
+      const word = Film.frameZone("bible", "loved");
+      s.zoeTo(word.cx, start.y, 0.85, { flight: 0.6, lift: 50 });
+
+      // le verset sort de l'écran et grandit
+      const VERSE_SCALE = 1.75;
+      s.fromTo(card, { opacity: 0 }, { opacity: 1, duration: 0.15, ease: E.standard }, 0.5);
+      s.fromTo(card, { scale: 1 }, { scale: VERSE_SCALE, duration: M.slow, ease: E.emphasized }, 0.55);
+      // le surligneur, puis le trait d'or qui fait le tour du mot
+      s.fromTo(highlight, { scaleX: 0 }, { scaleX: 1, duration: M.medium, ease: E.standard }, 1.15);
+      [glow, stroke].forEach(function (p) {
+        s.fromTo(p, { attr: { "stroke-dashoffset": 1.02 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.9, ease: E.inOut }, 1.4);
+      });
+      s.zoeBlink(2.3);
+
+      // coupe : le plan de lecture
+      const cut = 2.75;
+      s.fromTo(plan, { opacity: 0 }, { opacity: 1, duration: M.fast, ease: E.standard }, cut);
+      s.fromTo(card, { opacity: 1, scale: VERSE_SCALE }, { opacity: 0, scale: 1.6, duration: M.fast, ease: E.exit }, cut - 0.1);
+      // Zoé revient à droite : là où « community » la reprendra
+      const end = Film.handoff.bible();
+      s.zoeTo(end.x, end.y, cut + 0.55, { flight: 0.6, lift: 50 });
+
+      // le rayonnage sort de l'écran : posé sur celui de la capture, il grandit et descend
+      // sur les chiffres du jour (qui resteraient à 10 % pendant qu'il se remplit)
+      const lift = cut + 0.45;
+      const SCALE = 1.65; // la carte grandie : 937 px, dans les marges sûres
+      s.fromTo(loupe, { opacity: 0 }, { opacity: 1, duration: 0.15, ease: E.standard }, lift);
+      s.fromTo(loupe, { scale: 1, y: 0 }, { scale: SCALE, y: 0.35 * cardH * u, duration: M.slow, ease: E.emphasized }, lift + 0.1);
+      s.fromTo(counter, { opacity: 0 }, { opacity: 1, duration: M.fast, ease: E.standard }, lift + 0.35);
+
+      // il se remplit d'or de gauche à droite, jusqu'à toute la Bible
+      const read = { v: READ };
+      s.fromTo(
+        read,
+        { v: READ },
+        {
+          v: total,
+          duration: 1.5,
+          ease: "power1.inOut",
+          onUpdate: function () {
+            paint(read.v);
+          },
+        },
+        lift + 0.75,
+      );
+      s.zoeBlink(5.4);
+
+      window.__timelines["bible"] = tl;
+    })();
+  </script>
+</template>

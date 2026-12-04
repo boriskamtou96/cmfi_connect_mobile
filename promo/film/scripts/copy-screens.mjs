@@ -5,8 +5,8 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const SCREENS = [
-  'report', 'report_send', 'report_replied', 'hymns', 'hymn',
-  'bible', 'bible_plan', 'events', 'nations',
+  'report', 'report_send', 'report_replied', 'hymns_before', 'hymns', 'hymns_pad',
+  'hymns_pad_1', 'hymn', 'bible', 'bible_plan', 'events', 'events_more', 'nations',
 ];
 
 function main(source, dest) {

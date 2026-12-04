@@ -1,0 +1,152 @@
+<template>
+  <!-- Fin (41–48 s) : le téléphone des nations rapetisse et rejoint une orbite ; cinq autres
+       écrans du film y entrent (compte rendu, réponse de Paul, cantiques, Bible, évènements).
+       Zoé vole au centre. L'orbite ralentit et s'arrête ; la marque se dessine autour de Zoé
+       (comme à l'ouverture), elle se pose sur l'anneau ; « Télécharge CMFI Connect » et
+       cmfi-connect.com. Plus rien ne bouge après 46 s : la dernière image est une carte de fin. -->
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #ending-stage .phone {
+      transform-origin: 50% 50%;
+    }
+    #ending-globe {
+      position: absolute;
+    }
+    /* la lumière d'or derrière la croix, centrée sur la marque (540, 1180) */
+    #ending-glow {
+      position: absolute;
+      left: 290px;
+      top: 930px;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(246, 210, 122, 0.42) 0%, rgba(226, 169, 59, 0.16) 38%, rgba(226, 169, 59, 0) 70%);
+    }
+    /* la marque : 480 px pour la grille 100 × 100, l'anneau centré en (540, 1180) */
+    #ending-mark {
+      position: absolute;
+      left: 300px;
+      top: 940px;
+      width: 480px;
+      height: 480px;
+    }
+  </style>
+  <div id="root" data-composition-id="ending" data-width="1080" data-height="1920">
+    <div class="film-night" id="ending-night"></div>
+    <div id="ending-stage" data-layout-allow-overflow></div>
+    <div id="ending-glow"></div>
+    <div class="film-mark" id="ending-mark"></div>
+    <div class="zoe" id="ending-zoe"></div>
+    <div class="title-card" id="ending-title">
+      <span class="title-rule"></span>
+      <h1 class="title-text">Télécharge CMFI Connect</h1>
+      <p class="title-sub">cmfi-connect.com</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const s = Film.scene("ending", tl);
+      const M = Film.motion;
+      const E = Film.ease;
+
+      // ── L'orbite : six écrans du film en vignettes (le téléphone du film réduit), sur une
+      // ellipse autour de la marque ; à l'arrêt, un à droite, un à gauche, quatre en diagonale
+      const CENTER = { x: 540, y: 1180 }; // le centre de la marque
+      const RX = 410;
+      const RY = 380;
+      const SMALL = 0.24; // la taille d'une vignette (le téléphone entier : 148 × 311 px)
+      const f = Film.phoneFrame();
+      const home = { x: f.left + f.outerWidth / 2, y: f.top + f.outerHeight / 2 };
+      // l'angle de chaque écran à l'arrêt (0° à droite, sens des aiguilles d'une montre) ;
+      // les nations, en haut à gauche, partent d'en bas (240° − 150° = 90°), sous le téléphone
+      const thumbs = [
+        ["report", 0],
+        ["report_replied", 60],
+        ["hymns", 120],
+        ["bible", 180],
+        ["nations", 240],
+        ["events", 300],
+      ].map(function (t) {
+        const el = s.phone(t[0], { id: "ending-thumb-" + t[0] });
+        return { screen: t[0], angle: t[1], el: el, pop: { p: 0 } };
+      });
+      const nations = thumbs.find((t) => t.screen === "nations");
+
+      // le globe des nations tel que « community » l'a laissé : tourné de 20°, tout allumé
+      const globeBox = s.at("nations", "globe");
+      const canvas = document.createElement("canvas");
+      canvas.id = "ending-globe";
+      canvas.style.left = globeBox.left + "px";
+      canvas.style.top = globeBox.top + "px";
+      nations.el.querySelector(".phone-screen").appendChild(canvas);
+      Film.globePainter(canvas, Film.PHONE.width)(Film.GLOBE.view(Film.GLOBE.turn), window.FilmAppData.nations.length);
+
+      // l'état de l'orbite : son tour (degrés), le téléphone des nations qui devient vignette
+      // (0 → 1), l'arrivée de chaque autre vignette (p, 0 → 1)
+      const START = -150;
+      const orbit = { turn: START, shrink: 0 };
+      function layout() {
+        thumbs.forEach(function (t) {
+          const a = ((t.angle + orbit.turn) * Math.PI) / 180;
+          let x = CENTER.x + RX * Math.cos(a);
+          let y = CENTER.y + RY * Math.sin(a);
+          let scale = SMALL * (0.6 + 0.4 * t.pop.p);
+          let opacity = Math.min(1, t.pop.p);
+          if (t === nations) {
+            x = home.x + (x - home.x) * orbit.shrink;
+            y = home.y + (y - home.y) * orbit.shrink;
+            scale = 1 + (SMALL - 1) * orbit.shrink;
+            opacity = 1;
+          }
+          gsap.set(t.el, { x: x - home.x, y: y - home.y, scale: scale, opacity: opacity });
+        });
+      }
+      nations.pop.p = 1;
+      layout();
+
+      // ── Le temps (tout est posé à 5 s, 46 s du film ; puis rien ne bouge jusqu'à 48 s)
+      const STOP = 4.8;
+      s.fromTo(orbit, { turn: START }, { turn: 0, duration: STOP, ease: "power3.out", onUpdate: layout }, 0);
+      // le téléphone part doucement (pas de saut à la coupe de 41 s), puis rejoint sa place
+      s.fromTo(orbit, { shrink: 0 }, { shrink: 1, duration: 1.2, ease: E.inOut, onUpdate: layout }, 0);
+      thumbs
+        .filter((t) => t !== nations)
+        .forEach(function (t, i) {
+          s.fromTo(t.pop, { p: 0 }, { p: 1, duration: M.medium, ease: E.pop, onUpdate: layout }, 0.35 + i * 0.12);
+        });
+
+      // Zoé : du haut du téléphone (à gauche, là où « community » l'a laissée) au centre de
+      // l'orbite, en grandissant (de 170 à 240 px : sa taille sur la marque)
+      const start = Film.handoff.community();
+      const SIZE = 240;
+      s.zoe({ size: SIZE });
+      s.zoeAt(start.x, start.y, 0);
+      // au centre : sa grille centrée sur la marque (ses pattes à 44 %, 85 % de la grille)
+      const middle = { x: CENTER.x + (0.44 - 0.5) * SIZE, y: CENTER.y + (0.85 - 0.5) * SIZE };
+      s.zoeTo(middle.x, middle.y, 1.2, { flight: 0.9, lift: 80, from: [start.x, start.y, start.size / SIZE] });
+
+      // la marque se dessine autour d'elle, la croix s'allume ; Zoé se pose sur l'anneau, en
+      // haut à gauche, à la même place que dans l'ouverture (rapportée à la marque)
+      s.mark();
+      const lit = s.markIn(2.1, { draw: 1.2, glow: "#ending-glow" });
+      const mark = { left: 300, top: 940, size: 480 };
+      const perch = Film.handoff.opening;
+      const ring = {
+        x: mark.left + ((perch.x - 160) / 760) * mark.size,
+        y: mark.top + ((perch.y - 750) / 760) * mark.size,
+      };
+      s.zoeTo(ring.x, ring.y, lit - 0.2, { flight: 0.6, lift: 70 });
+
+      // le titre et le site arrivent en dernier ; un clin d'œil, puis tout s'arrête
+      s.titleCard(3.4);
+      s.zoeBlink(4.55);
+
+      window.__timelines["ending"] = tl;
+    })();
+  </script>
+</template>

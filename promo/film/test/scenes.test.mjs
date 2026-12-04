@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { DURATION, HEIGHT, WIDTH, scenes } from '../timeline.js';
 import { readBrand } from '../scripts/brand.mjs';
+import { appDataSource } from '../scripts/app-data.mjs';
 
 const film = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (path) => readFileSync(join(film, path), 'utf8');
@@ -104,10 +105,10 @@ function svgColors(path) {
   return new Set([...src.matchAll(/#([0-9a-f]{6})\b/gi)].map((m) => m[1].toLowerCase()));
 }
 
-/** Les couleurs Color(0xFFrrggbb) d'un fichier Dart de l'app. */
+/** Les couleurs Color(0xFFrrggbb) d'un fichier Dart de l'app (dart format peut les couper en lignes). */
 function dartColors(path) {
   const src = readFileSync(join(film, '..', '..', path), 'utf8');
-  return new Set([...src.matchAll(/Color\(0xFF([0-9A-F]{6})\)/gi)].map((m) => m[1].toLowerCase()));
+  return new Set([...src.matchAll(/Color\(\s*0xFF([0-9A-F]{6}),?\s*\)/gi)].map((m) => m[1].toLowerCase()));
 }
 
 test('Zoé a les couleurs de DoveMascot, la marque celles de CmfiLogoPainter', () => {
@@ -127,13 +128,20 @@ test('le cadre et les scènes n’utilisent que la palette (et ses transparences
   const rgb = new Set(['6,31,64', '10,94,168', '226,169,59', '246,210,122', '255,244,224']);
   // Zoé et la marque gardent les couleurs de l'app (test précédent). Un calque posé sur un
   // écran de l'app reprend les couleurs de l'écran (AppColors : le fond, la piste, l'encre) ;
-  // les cartes des retraites, celles de RetreatMomentLook. Lues dans l'app, jamais inventées.
+  // les cartes des retraites, celles de RetreatMomentLook ; le fond du lecteur de cantiques, la
+  // couleur de la pochette (bookCoverColors) ; le rayonnage du plan, le bordeaux de la Bible
+  // (AppTones). Lues dans l'app, jamais inventées.
   const appColors = dartColors('lib/src/core/theme/app_colors.dart');
   const retreats = dartColors('lib/src/features/prayer/presentation/widgets/prayer_look.dart');
+  const covers = dartColors('lib/src/features/hymns/presentation/widgets/book_cover.dart');
+  const tones = dartColors('lib/src/core/theme/app_tones.dart');
   const allowed = {
     'compositions/report.html': appColors,
     'compositions/authorities.html': appColors,
     'compositions/prayer.html': retreats,
+    'compositions/hymns.html': covers,
+    'compositions/bible.html': new Set([...appColors, ...tones]),
+    'compositions/community.html': appColors,
   };
   const files = ['assets/film.css', 'index.html',
     ...readdirSync(join(film, 'compositions')).map((f) => `compositions/${f}`)];
@@ -196,4 +204,62 @@ test('Film.ease.emphasized suit la courbe d’AppMotion (0,05 ; 0,7 ; 0,1 ; 1)',
   }
   // une décélération forte : déjà plus de 80 % du chemin à mi-temps
   assert.ok(e(0.5) > 0.8 && e(0.5) < 1, `e(0.5) = ${e(0.5)}`);
+});
+
+test('assets/app-data.js est à jour avec les fichiers de l’app (npm run app-data)', () => {
+  assert.equal(read('assets/app-data.js'), appDataSource());
+  const window = {};
+  vm.runInNewContext(read('assets/app-data.js'), { window });
+  const data = window.FilmAppData;
+  assert.equal(data.planBooks.length, 66);
+  assert.equal(data.planBooks.reduce((n, b) => n + b[1], 0), 1189);
+  assert.equal(data.oldTestamentBooks, 39);
+  assert.equal(data.nations.length, 154);
+  assert.equal(data.land.length % 2, 0);
+  // la capture du plan : Genèse, Exode, Lévitique et 7 chapitres des Nombres = 124
+  assert.equal(data.planBooks.slice(0, 4).map((b) => b[0]).join(), 'GEN,EXO,LEV,NUM');
+  assert.equal(data.planBooks.slice(0, 3).reduce((n, b) => n + b[1], 0) + 7, 124);
+});
+
+test('Film.region rend le rectangle brut, ou dit quelle zone manque', () => {
+  const window = { FilmRegions: { bible: { loved: [576.6, 941.5, 136.3, 76.2] } } };
+  vm.runInNewContext(read('assets/film.js'), { window });
+  assert.deepEqual(window.Film.region('bible', 'loved'), [576.6, 941.5, 136.3, 76.2]);
+  assert.throws(() => window.Film.region('bible', 'nope'), /zone inconnue : bible\.nope/);
+  assert.throws(() => window.Film.region('nope', 'loved'), /zone inconnue : nope\.loved/);
+});
+
+test('Film.prayerGrid : 4 cartes en 2 × 2 centrées ; Zoé quitte « prayer » sur la carte « Nuit »', () => {
+  const window = {};
+  vm.runInNewContext(read('assets/film.js'), { window });
+  const { Film } = window;
+  const g = Film.prayerGrid();
+  const right = g.cards[1].left + g.card.w;
+  assert.equal(g.cards[0].left, 1080 - right, 'centrée en largeur');
+  assert.equal(g.cards[3].top + g.card.h, Math.round(0.88 * 1920), 'le bas à 88 % de la hauteur');
+  assert.deepEqual([g.cards[3].left, g.cards[3].top], [g.cards[1].left, g.cards[2].top]);
+  const h = Film.handoff.prayer();
+  assert.deepEqual([h.x, h.y, h.size], [...g.perches[3], Film.ZOE_SIZE]);
+});
+
+test('Film.handoff : Zoé sur le bord haut du téléphone à 30, 36 et 41 s', () => {
+  const window = {};
+  vm.runInNewContext(read('assets/film.js'), { window });
+  const { Film } = window;
+  const f = Film.phoneFrame();
+  const r = Film.handoff.report();
+  assert.deepEqual(Film.handoff.hymns(), r);
+  assert.deepEqual(Film.handoff.bible(), r);
+  const c = Film.handoff.community();
+  assert.equal(c.y, f.top);
+  assert.ok(Math.abs(c.x - f.left - (f.right - r.x)) < 1e-9, 'le pendant de « report », à gauche');
+});
+
+test('Film.GLOBE : la vue de la capture (Yaoundé au milieu), tournée de 20° vers l’est', () => {
+  const window = { FilmAppData: { nations: [[3.87, 11.52]] } };
+  vm.runInNewContext(read('assets/film.js'), { window });
+  const { GLOBE } = window.Film;
+  assert.deepEqual({ ...GLOBE.view(0) }, { latitude: 3.87, longitude: 11.52 });
+  assert.equal(GLOBE.turn, -20);
+  assert.ok(Math.abs(GLOBE.view(GLOBE.turn).longitude - (11.52 - 20)) < 1e-9);
 });

@@ -7,14 +7,17 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const script = join(dirname(fileURLToPath(import.meta.url)), '..', 'scripts', 'copy-screens.mjs');
-const names = ['report', 'report_send', 'report_replied', 'hymns', 'hymn', 'bible', 'bible_plan', 'events', 'nations'];
+const names = [
+  'report', 'report_send', 'report_replied', 'hymns_before', 'hymns', 'hymns_pad', 'hymns_pad_1',
+  'hymn', 'bible', 'bible_plan', 'events', 'events_more', 'nations',
+];
 
 function fill(dir, skip) {
   for (const n of names) if (n !== skip) writeFileSync(join(dir, `${n}.png`), 'png');
   writeFileSync(join(dir, 'regions.json'), '{"a":1}');
 }
 
-test('copie les 9 écrans, regions.json et regions.js', (t) => {
+test('copie les 13 écrans, regions.json et regions.js', (t) => {
   const src = mkdtempSync(join(tmpdir(), 'src-'));
   const dstRoot = mkdtempSync(join(tmpdir(), 'dst-'));
   const dst = join(dstRoot, 'screens');

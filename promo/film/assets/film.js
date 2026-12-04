@@ -16,6 +16,8 @@
   /** Les écrans bruts (tool/promo_screens_test.dart) : 1290 × 2796. */
   var SCREEN_W = 1290;
   var SCREEN_H = 2796;
+  /** Un point logique de l'app (dp) en px des écrans bruts : pris sur un écran de 390 dp de large. */
+  var DPR = SCREEN_W / 390;
 
   var colors = {
     night: '#061F40',
@@ -143,8 +145,7 @@
 
   /** Une zone de regions.json en px d'un écran affiché à `width` : { left, top, width, height, cx, cy }. */
   function zoneBox(screenId, zone, width) {
-    var r = regions()[screenId] && regions()[screenId][zone];
-    if (!r) throw new Error('zone inconnue : ' + screenId + '.' + zone);
+    var r = region(screenId, zone);
     var k = width / SCREEN_W;
     var box = { left: r[0] * k, top: r[1] * k, width: r[2] * k, height: r[3] * k };
     box.cx = box.left + box.width / 2;
@@ -166,6 +167,215 @@
     };
   }
 
+  /** Le rectangle brut [gauche, haut, largeur, hauteur] (px de l'écran) d'une zone de regions.json. */
+  function region(screenId, zone) {
+    var r = regions()[screenId] && regions()[screenId][zone];
+    if (!r) throw new Error('zone inconnue : ' + screenId + '.' + zone);
+    return r;
+  }
+
+  /**
+   * Les 4 cartes des retraites de la scène « prayer » (la grille 2 × 2 de _RetreatGrid) :
+   * centrée en largeur, son bas à 88 % de la hauteur de l'image, sous la carte de titre.
+   * Rend la taille d'une carte, la place de chacune et l'endroit où Zoé s'y tient (à droite de
+   * son icône, au-dessus du nom : 62,5 % de la largeur, 44 % de la hauteur).
+   */
+  function prayerGrid() {
+    var card = { w: 400, h: 500, gapX: 20, gapY: 30 };
+    var gridW = 2 * card.w + card.gapX;
+    var gridH = 2 * card.h + card.gapY;
+    var left0 = Math.round((1080 - gridW) / 2);
+    var top0 = Math.round(0.88 * 1920 - gridH);
+    var cards = [0, 1, 2, 3].map(function (i) {
+      return {
+        left: left0 + (i % 2) * (card.w + card.gapX),
+        top: top0 + Math.floor(i / 2) * (card.h + card.gapY),
+      };
+    });
+    var perches = cards.map(function (c) {
+      return [c.left + 0.625 * card.w, c.top + 0.44 * card.h];
+    });
+    return { card: card, cards: cards, perches: perches };
+  }
+
+  // ── Le globe des nations (NationGlobe, lib/src/features/ministry) redessiné pour tourner :
+  // mêmes calculs (globe_math.dart) et même peinture (_GlobePainter), sur un <canvas>.
+
+  /** Latitude, longitude (degrés) sur la sphère unité, avant tout tour (spherePoint). */
+  function spherePoint(latitude, longitude) {
+    var lat = (latitude * Math.PI) / 180;
+    var lon = (longitude * Math.PI) / 180;
+    return { x: Math.cos(lat) * Math.sin(lon), y: Math.sin(lat), z: Math.cos(lat) * Math.cos(lon) };
+  }
+
+  /** Le point vu avec `view` ({ latitude, longitude } du milieu du disque) : z > 0 devant (turned). */
+  function turned(p, view) {
+    var lon = (-view.longitude * Math.PI) / 180;
+    var lat = (view.latitude * Math.PI) / 180;
+    var x1 = p.x * Math.cos(lon) + p.z * Math.sin(lon);
+    var z1 = -p.x * Math.sin(lon) + p.z * Math.cos(lon);
+    return { x: x1, y: p.y * Math.cos(lat) - z1 * Math.sin(lat), z: p.y * Math.sin(lat) + z1 * Math.cos(lat) };
+  }
+
+  /** Le point de l'arc de a à b à t, levé de `height` au milieu (arcPoint). */
+  function arcPoint(a, b, t, height) {
+    var dot = Math.max(-1, Math.min(1, a.x * b.x + a.y * b.y + a.z * b.z));
+    var angle = Math.acos(dot);
+    var wa = 1 - t;
+    var wb = t;
+    if (angle >= 1e-6) {
+      wa = Math.sin((1 - t) * angle) / Math.sin(angle);
+      wb = Math.sin(t * angle) / Math.sin(angle);
+    }
+    var lift = 1 + (height * Math.sin(Math.PI * t) * angle) / Math.PI;
+    return { x: (a.x * wa + b.x * wb) * lift, y: (a.y * wa + b.y * wb) * lift, z: (a.z * wa + b.z * wb) * lift };
+  }
+
+  /**
+   * Le globe posé à l'écran (zone nations.globe) : la vue de la capture, celle de
+   * NationGlobe quand la nation n° 1 (Yaoundé) est choisie (viewOn), et le tour que lui
+   * donne la scène « community » (vers l'est, comme la Terre : les terres vont à droite).
+   */
+  var GLOBE = {
+    turn: -20, // degrés de longitude
+    view: function (turn) {
+      var home = window.FilmAppData.nations[0];
+      return { latitude: Math.max(-60, Math.min(60, home[0])), longitude: home[1] + (turn || 0) };
+    },
+  };
+
+  /**
+   * Prépare `canvas` pour dessiner le globe d'un écran affiché à `width` px (la zone
+   * nations.globe, carrée). Rend draw(view, lit) : `view` comme `turned`, `lit` le nombre de
+   * nations allumées dans l'ordre de la liste (une nation s'allume sur une unité : 2,5 = deux
+   * allumées, la troisième à moitié). Le halo autour du disque n'est pas redessiné (il ne
+   * tourne pas : celui de l'écran reste dessous).
+   */
+  function globePainter(canvas, width) {
+    var data = window.FilmAppData;
+    if (!data) throw new Error('assets/app-data.js manque : npm run app-data');
+    var zone = region('nations', 'globe');
+    var side = (zone[2] * width) / SCREEN_W; // px de l'image du film
+    var size = zone[2] / DPR; // en dp, comme le peintre de l'app
+    var radius = (size / 2) * 0.86;
+    var scale = radius / 150;
+    var land = [];
+    for (var i = 0; i + 1 < data.land.length; i += 2) land.push(spherePoint(data.land[i] / 100, data.land[i + 1] / 100));
+    var nations = data.nations.map(function (n) {
+      return spherePoint(n[0], n[1]);
+    });
+    // le canvas en px du film, doublés pour la netteté ; on dessine en dp
+    var density = 2;
+    canvas.width = Math.round(side * density);
+    canvas.height = Math.round(side * density);
+    canvas.style.width = side + 'px';
+    canvas.style.height = side + 'px';
+    var ctx = canvas.getContext('2d');
+    var f = canvas.width / size;
+    var c = size / 2;
+    var COLORS = { ocean: '#0B3B70', oceanEdge: '#041C3A', land: '#B8D6F2', gold: '#E2A93B', white: '#FFFFFF' };
+
+    function at(p) {
+      return [c + p.x * radius, c - p.y * radius];
+    }
+
+    return function draw(view, lit) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.setTransform(f, 0, 0, f, 0, 0);
+      ctx.globalAlpha = 1;
+      // la mer, éclairée d'en haut à gauche (RadialGradient(-0.35, -0.4), rayon 1,1 × le côté)
+      var sea = ctx.createRadialGradient(c - 0.35 * radius, c - 0.4 * radius, 0, c - 0.35 * radius, c - 0.4 * radius, 2.2 * radius);
+      sea.addColorStop(0, COLORS.ocean);
+      sea.addColorStop(1, COLORS.oceanEdge);
+      ctx.fillStyle = sea;
+      ctx.beginPath();
+      ctx.arc(c, c, radius, 0, 2 * Math.PI);
+      ctx.fill();
+
+      // les terres, plus claires vers le milieu de la face
+      var buckets = [[], [], [], []];
+      for (var j = 0; j < land.length; j++) {
+        var p = turned(land[j], view);
+        if (p.z <= 0.02) continue;
+        buckets[Math.min(3, Math.floor(p.z * 4))].push(at(p));
+      }
+      ctx.fillStyle = COLORS.land;
+      var dot = 1.05 * scale;
+      for (var b = 0; b < 4; b++) {
+        ctx.globalAlpha = 0.22 + 0.16 * b;
+        ctx.beginPath();
+        for (var q = 0; q < buckets[b].length; q++) {
+          var pt = buckets[b][q];
+          ctx.moveTo(pt[0] + dot, pt[1]);
+          ctx.arc(pt[0], pt[1], dot, 0, 2 * Math.PI);
+        }
+        ctx.fill();
+      }
+
+      function light(n) {
+        return Math.max(0, Math.min(1, lit - n));
+      }
+
+      // les arcs depuis Yaoundé, sur la face visible seulement
+      ctx.strokeStyle = COLORS.gold;
+      ctx.lineWidth = 0.8 * scale;
+      var home = nations[0];
+      for (var n = 1; n < nations.length; n++) {
+        if (light(n) <= 0) continue;
+        ctx.globalAlpha = 0.16 * light(n);
+        ctx.beginPath();
+        var drawing = false;
+        for (var s = 0; s <= 18; s++) {
+          var a = turned(arcPoint(home, nations[n], s / 18, 0.25), view);
+          var visible = a.z > 0;
+          var xy = at(a);
+          if (visible && drawing) ctx.lineTo(xy[0], xy[1]);
+          else if (visible) ctx.moveTo(xy[0], xy[1]);
+          drawing = visible;
+        }
+        ctx.stroke();
+      }
+
+      // les nations : une lumière d'or, Yaoundé en blanc, cerclée (la nation choisie)
+      for (var m = 0; m < nations.length; m++) {
+        var on = light(m);
+        var np = turned(nations[m], view);
+        if (on <= 0 || np.z <= 0) continue;
+        var pos = at(np);
+        var fade = (0.35 + 0.65 * np.z) * on;
+        ctx.fillStyle = m === 0 ? COLORS.white : COLORS.gold;
+        ctx.globalAlpha = 0.18 * fade;
+        ctx.beginPath();
+        ctx.arc(pos[0], pos[1], 6 * scale, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.globalAlpha = fade;
+        ctx.beginPath();
+        ctx.arc(pos[0], pos[1], 2.6 * scale, 0, 2 * Math.PI);
+        ctx.fill();
+        if (m === 0) {
+          ctx.globalAlpha = on;
+          ctx.strokeStyle = COLORS.white;
+          ctx.lineWidth = 2 * scale;
+          ctx.beginPath();
+          ctx.arc(pos[0], pos[1], 10 * scale, 0, 2 * Math.PI);
+          ctx.stroke();
+          ctx.strokeStyle = COLORS.gold;
+          ctx.lineWidth = 0.8 * scale;
+        }
+      }
+
+      // le bord de la sphère
+      ctx.globalAlpha = 0.18;
+      ctx.strokeStyle = COLORS.white;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(c, c, radius, 0, 2 * Math.PI);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    };
+  }
+
   /**
    * Où Zoé passe d'une scène à la suivante : la scène qui finit la pose là, la suivante part
    * de là (x, y = ses pattes ; size = sa taille). Une seule source pour les deux côtés d'une coupe.
@@ -183,6 +393,23 @@
     authorities: function () {
       var r = frameZone('report_replied', 'reply');
       return { x: r.left + r.width + 0.39 * ZOE_SIZE, y: r.top + r.height, size: ZOE_SIZE };
+    },
+    // 24 s : sur la carte « Nuit », la dernière retraite (prayerGrid)
+    prayer: function () {
+      var p = prayerGrid().perches[3];
+      return { x: p[0], y: p[1], size: ZOE_SIZE };
+    },
+    // 30 s et 36 s : sur le bord haut du téléphone, à droite, comme à 11 s
+    hymns: function () {
+      return handoff.report();
+    },
+    bible: function () {
+      return handoff.report();
+    },
+    // 41 s : sur le bord haut du téléphone, à gauche (le pendant de « report »)
+    community: function () {
+      var f = phoneFrame();
+      return { x: f.left + 0.21 * f.outerWidth, y: f.top, size: ZOE_SIZE };
     },
   };
 
@@ -320,6 +547,35 @@
       el.style.width = b.width + 'px';
       el.style.height = b.height + 'px';
       p.screen.appendChild(el);
+      return el;
+    }
+
+    /**
+     * Un morceau de l'écran `screenId` découpé dans sa capture : la zone `zone` (un nom de
+     * regions.json, ou un rectangle brut [gauche, haut, largeur, hauteur] en px de l'écran),
+     * posée à la même place dans l'écran du téléphone `o.into` (`screenId` par défaut ; un
+     * autre écran du même format), ou dans `o.parent` (alors en px de l'écran affiché, à la place
+     * `o.at` [gauche, haut], 0, 0 par défaut). Un calque opaque : il cache ce qui est dessous.
+     */
+    function crop(screenId, zone, o) {
+      o = o || {};
+      var into = phones[o.into || screenId];
+      if (!into) throw new Error('pas de téléphone pour ' + (o.into || screenId) + ' : appeler s.phone() d’abord');
+      var r = typeof zone === 'string' ? region(screenId, zone) : zone;
+      var k = into.width / SCREEN_W;
+      var el = document.createElement('div');
+      el.id = o.id || id + '-' + screenId + '-' + (typeof zone === 'string' ? zone : 'crop');
+      el.className = 'zone' + (o.className ? ' ' + o.className : '');
+      var place = o.at || [r[0] * k, r[1] * k];
+      el.style.left = (o.parent ? place[0] : r[0] * k) + 'px';
+      el.style.top = (o.parent ? place[1] : r[1] * k) + 'px';
+      el.style.width = r[2] * k + 'px';
+      el.style.height = r[3] * k + 'px';
+      el.style.backgroundImage = "url('assets/screens/" + screenId + ".png')";
+      el.style.backgroundSize = into.width + 'px ' + (SCREEN_H * k) + 'px';
+      el.style.backgroundPosition = -r[0] * k + 'px ' + -r[1] * k + 'px';
+      el.style.backgroundRepeat = 'no-repeat';
+      (o.parent || into.screen).appendChild(el);
       return el;
     }
 
@@ -480,6 +736,7 @@
       at: at,
       atFrame: atFrame,
       overlay: overlay,
+      crop: crop,
       zoe: zoe,
       zoeAt: zoeAt,
       zoeTo: zoeTo,
@@ -495,11 +752,16 @@
     FPS: 30,
     SCREEN_W: SCREEN_W,
     SCREEN_H: SCREEN_H,
+    DPR: DPR,
     BEZEL: BEZEL,
     PHONE: PHONE,
     ZOE_SIZE: ZOE_SIZE,
     phoneFrame: phoneFrame,
     frameZone: frameZone,
+    region: region,
+    prayerGrid: prayerGrid,
+    GLOBE: GLOBE,
+    globePainter: globePainter,
     handoff: handoff,
     colors: colors,
     motion: motion,

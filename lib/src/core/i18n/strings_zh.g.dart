@@ -1250,6 +1250,32 @@ class _Translations$disciples$zh extends Translations$disciples$fr {
 	@override String showAll({required Object n}) => '查看其余 ${n} 位';
 	@override String get showLess => '收起';
 	@override String overdueHidden({required Object n}) => '${n} 人未分享报告：无从得知。';
+	@override String get toSee => '待查看';
+	@override String get lastToday => '今天已填写报告';
+	@override String get lastYesterday => '昨天已填写报告';
+	@override String lastAgo({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '最近一次报告在 ${n} 天前',
+	);
+	@override String presence({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '最近 14 天中填写了 ${n} 天',
+	);
+	@override String get threshold => '多久没有报告';
+	@override String thresholdLabel({required Object days}) => '${days}没有报告';
+	@override String thresholdDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '${n} 天',
+	);
+	@override String get monthTitle => '最近 30 天';
+	@override String filledOf30({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '30 天中填写了 ${n} 天',
+	);
+	@override String streakDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '连续 ${n} 天',
+	);
+	@override String withGoals({required Object items, required Object percent}) => '${items} · 目标 ${percent} %';
+	@override String noReportDay({required Object date}) => '${date} · 没有报告';
+	@override String noReportDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '${n} 天没有报告',
+	);
 }
 
 // Path: weekStory
@@ -7030,6 +7056,20 @@ extension on TranslationsZh {
 			'disciples.showAll' => ({required Object n}) => '查看其余 ${n} 位',
 			'disciples.showLess' => '收起',
 			'disciples.overdueHidden' => ({required Object n}) => '${n} 人未分享报告：无从得知。',
+			'disciples.toSee' => '待查看',
+			'disciples.lastToday' => '今天已填写报告',
+			'disciples.lastYesterday' => '昨天已填写报告',
+			'disciples.lastAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '最近一次报告在 ${n} 天前', ), 
+			'disciples.presence' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '最近 14 天中填写了 ${n} 天', ), 
+			'disciples.threshold' => '多久没有报告',
+			'disciples.thresholdLabel' => ({required Object days}) => '${days}没有报告',
+			'disciples.thresholdDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 天', ), 
+			'disciples.monthTitle' => '最近 30 天',
+			'disciples.filledOf30' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '30 天中填写了 ${n} 天', ), 
+			'disciples.streakDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '连续 ${n} 天', ), 
+			'disciples.withGoals' => ({required Object items, required Object percent}) => '${items} · 目标 ${percent} %',
+			'disciples.noReportDay' => ({required Object date}) => '${date} · 没有报告',
+			'disciples.noReportDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 天没有报告', ), 
 			'weekStory.title' => '你与神同在的一周',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from}至${to}',
 			'weekStory.intro' => '回顾这一周你与主同在的点滴。',
@@ -7300,6 +7340,8 @@ extension on TranslationsZh {
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 届', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '查看${name}的全部 ${n} 篇信息', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '另有 ${n} 篇信息不在本届', other: '另有 ${n} 篇信息不在本届', ), 
+			_ => null,
+		} ?? switch (path) {
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '下载这 ${n} 篇信息', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '下载缺少的 ${n} 篇信息', ), 
 			'teachings.batchTitle' => '保存到手机？',
@@ -7314,8 +7356,6 @@ extension on TranslationsZh {
 			'teachings.sizeMb' => ({required Object n}) => '${n} MB',
 			'teachings.sizeGb' => ({required Object n}) => '${n} GB',
 			'teachings.daysCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '${n} 天', other: '${n} 天', ), 
-			_ => null,
-		} ?? switch (path) {
 			'teachings.andOthers' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '${name} 等 2 人', other: '${name} 等 ${n} 人', ), 
 			'teachings.showCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '显示 ${n} 篇信息', other: '显示 ${n} 篇信息', ), 
 			'teachings.searchOpen' => '搜索',
@@ -7814,6 +7854,8 @@ extension on TranslationsZh {
 			'games.journey.places.6' => '会幕',
 			'games.journey.places.7' => '加低斯',
 			'games.journey.places.8' => '摩押平原',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.places.9' => '约旦河',
 			'games.journey.places.10' => '耶利哥',
 			'games.journey.places.11' => '迦南',
@@ -7828,8 +7870,6 @@ extension on TranslationsZh {
 			'games.journey.stories.8' => '进入之前，摩西提醒以色列要爱神。',
 			'games.journey.stories.9' => '河水在约柜前停住。',
 			'games.journey.stories.10' => '绕城七日，城墙就倒塌了。',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.stories.11' => '应许之地：神的话一句也没有落空。',
 			'games.journey.won' => '过关了！',
 			'games.journey.finished' => '你进入迦南了！',

@@ -1402,6 +1402,62 @@ class _Translations$disciples$ar extends Translations$disciples$fr {
 	@override String showAll({required Object n}) => 'عرض الـ ${n} الآخرين';
 	@override String get showLess => 'عرض أقل';
 	@override String overdueHidden({required Object n}) => '${n} لا يشاركون تقاريرهم: لا يُعرف عنهم شيء.';
+	@override String get toSee => 'للمراجعة';
+	@override String get lastToday => 'ملأ تقريره اليوم';
+	@override String get lastYesterday => 'ملأ تقريره أمس';
+	@override String lastAgo({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'آخر تقرير اليوم',
+		one: 'آخر تقرير منذ يوم واحد',
+		two: 'آخر تقرير منذ يومين',
+		few: 'آخر تقرير منذ ${n} أيام',
+		many: 'آخر تقرير منذ ${n} يومًا',
+		other: 'آخر تقرير منذ ${n} يوم',
+	);
+	@override String presence({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'لم يملأ أي يوم من آخر 14 يومًا',
+		one: 'يوم واحد ممتلئ من آخر 14 يومًا',
+		two: 'يومان ممتلئان من آخر 14 يومًا',
+		few: '${n} أيام ممتلئة من آخر 14 يومًا',
+		many: '${n} يومًا ممتلئًا من آخر 14 يومًا',
+		other: '${n} يوم ممتلئ من آخر 14 يومًا',
+	);
+	@override String get threshold => 'بلا تقرير منذ';
+	@override String thresholdLabel({required Object days}) => 'بلا تقرير منذ ${days}';
+	@override String thresholdDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: '${n} يوم',
+		one: 'يوم واحد',
+		two: 'يومين',
+		few: '${n} أيام',
+		many: '${n} يومًا',
+		other: '${n} يوم',
+	);
+	@override String get monthTitle => 'آخر 30 يومًا';
+	@override String filledOf30({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'لم يملأ أي يوم من 30',
+		one: 'يوم واحد ممتلئ من 30',
+		two: 'يومان ممتلئان من 30',
+		few: '${n} أيام ممتلئة من 30',
+		many: '${n} يومًا ممتلئًا من 30',
+		other: '${n} يوم ممتلئ من 30',
+	);
+	@override String streakDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'سلسلة من ${n} يوم',
+		one: 'سلسلة من يوم واحد',
+		two: 'سلسلة من يومين',
+		few: 'سلسلة من ${n} أيام',
+		many: 'سلسلة من ${n} يومًا',
+		other: 'سلسلة من ${n} يوم',
+	);
+	@override String withGoals({required Object items, required Object percent}) => '${items} · الأهداف ${percent} %';
+	@override String noReportDay({required Object date}) => '${date} · لا تقرير';
+	@override String noReportDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'لا أيام بلا تقرير',
+		one: 'يوم واحد بلا تقرير',
+		two: 'يومان بلا تقرير',
+		few: '${n} أيام بلا تقرير',
+		many: '${n} يومًا بلا تقرير',
+		other: '${n} يوم بلا تقرير',
+	);
 }
 
 // Path: weekStory
@@ -7675,6 +7731,20 @@ extension on TranslationsAr {
 			'disciples.showAll' => ({required Object n}) => 'عرض الـ ${n} الآخرين',
 			'disciples.showLess' => 'عرض أقل',
 			'disciples.overdueHidden' => ({required Object n}) => '${n} لا يشاركون تقاريرهم: لا يُعرف عنهم شيء.',
+			'disciples.toSee' => 'للمراجعة',
+			'disciples.lastToday' => 'ملأ تقريره اليوم',
+			'disciples.lastYesterday' => 'ملأ تقريره أمس',
+			'disciples.lastAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'آخر تقرير اليوم', one: 'آخر تقرير منذ يوم واحد', two: 'آخر تقرير منذ يومين', few: 'آخر تقرير منذ ${n} أيام', many: 'آخر تقرير منذ ${n} يومًا', other: 'آخر تقرير منذ ${n} يوم', ), 
+			'disciples.presence' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لم يملأ أي يوم من آخر 14 يومًا', one: 'يوم واحد ممتلئ من آخر 14 يومًا', two: 'يومان ممتلئان من آخر 14 يومًا', few: '${n} أيام ممتلئة من آخر 14 يومًا', many: '${n} يومًا ممتلئًا من آخر 14 يومًا', other: '${n} يوم ممتلئ من آخر 14 يومًا', ), 
+			'disciples.threshold' => 'بلا تقرير منذ',
+			'disciples.thresholdLabel' => ({required Object days}) => 'بلا تقرير منذ ${days}',
+			'disciples.thresholdDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} يوم', one: 'يوم واحد', two: 'يومين', few: '${n} أيام', many: '${n} يومًا', other: '${n} يوم', ), 
+			'disciples.monthTitle' => 'آخر 30 يومًا',
+			'disciples.filledOf30' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لم يملأ أي يوم من 30', one: 'يوم واحد ممتلئ من 30', two: 'يومان ممتلئان من 30', few: '${n} أيام ممتلئة من 30', many: '${n} يومًا ممتلئًا من 30', other: '${n} يوم ممتلئ من 30', ), 
+			'disciples.streakDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'سلسلة من ${n} يوم', one: 'سلسلة من يوم واحد', two: 'سلسلة من يومين', few: 'سلسلة من ${n} أيام', many: 'سلسلة من ${n} يومًا', other: 'سلسلة من ${n} يوم', ), 
+			'disciples.withGoals' => ({required Object items, required Object percent}) => '${items} · الأهداف ${percent} %',
+			'disciples.noReportDay' => ({required Object date}) => '${date} · لا تقرير',
+			'disciples.noReportDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا أيام بلا تقرير', one: 'يوم واحد بلا تقرير', two: 'يومان بلا تقرير', few: '${n} أيام بلا تقرير', many: '${n} يومًا بلا تقرير', other: '${n} يوم بلا تقرير', ), 
 			'weekStory.title' => 'أسبوعك مع الله',
 			'weekStory.range' => ({required Object from, required Object to}) => 'من ${from} إلى ${to}',
 			'weekStory.intro' => 'استعد ما عشته مع الرب هذا الأسبوع.',
@@ -7945,6 +8015,8 @@ extension on TranslationsAr {
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا دورات', one: 'دورة واحدة', two: 'دورتان', few: '${n} دورات', many: '${n} دورة', other: '${n} دورة', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا رسائل في ${name}', one: 'اعرض رسالة ${name}', two: 'اعرض رسالتَي ${name}', few: 'اعرض رسائل ${name} الـ${n}', many: 'اعرض رسائل ${name} الـ${n}', other: 'اعرض رسائل ${name} الـ${n}', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'رسالة أخرى خارج هذه الدورة', other: '${n} رسائل أخرى خارج هذه الدورة', ), 
+			_ => null,
+		} ?? switch (path) {
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'تنزيل هذه الرسالة', other: 'تنزيل الرسائل الـ ${n}', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'تنزيل الرسالة الناقصة', other: 'تنزيل الرسائل الناقصة (${n})', ), 
 			'teachings.batchTitle' => 'الاحتفاظ بها على هاتفك؟',
@@ -7959,8 +8031,6 @@ extension on TranslationsAr {
 			'teachings.sizeMb' => ({required Object n}) => '${n} م.ب',
 			'teachings.sizeGb' => ({required Object n}) => '${n} ج.ب',
 			'teachings.daysCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'يوم واحد', other: '${n} أيام', ), 
-			_ => null,
-		} ?? switch (path) {
 			'teachings.andOthers' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: '${name} وآخر', other: '${name} و${n} آخرون', ), 
 			'teachings.showCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'عرض رسالة واحدة', other: 'عرض ${n} رسائل', ), 
 			'teachings.searchOpen' => 'بحث',
@@ -8459,6 +8529,8 @@ extension on TranslationsAr {
 			'games.journey.places.6' => 'خيمة الاجتماع',
 			'games.journey.places.7' => 'قادش',
 			'games.journey.places.8' => 'عربات موآب',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.places.9' => 'الأردن',
 			'games.journey.places.10' => 'أريحا',
 			'games.journey.places.11' => 'كنعان',
@@ -8473,8 +8545,6 @@ extension on TranslationsAr {
 			'games.journey.stories.8' => 'قبل الدخول يذكّر موسى إسرائيل بأن يحبّ الله.',
 			'games.journey.stories.9' => 'يتوقف النهر أمام تابوت العهد.',
 			'games.journey.stories.10' => 'سبعة أيام من السير، فتسقط الأسوار.',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.stories.11' => 'أرض الموعد: حفظ الله كل كلامه.',
 			'games.journey.won' => 'اجتزتَ المرحلة!',
 			'games.journey.finished' => 'لقد دخلتَ كنعان!',

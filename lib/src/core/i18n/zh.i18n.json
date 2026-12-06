@@ -2160,7 +2160,33 @@
     "remindNone": "今天已提醒过。",
     "showAll": "查看其余 {n} 位",
     "showLess": "收起",
-    "overdueHidden": "{n} 人未分享报告：无从得知。"
+    "overdueHidden": "{n} 人未分享报告：无从得知。",
+    "toSee": "待查看",
+    "lastToday": "今天已填写报告",
+    "lastYesterday": "昨天已填写报告",
+    "lastAgo(plural, param=n)": {
+      "other": "最近一次报告在 {n} 天前"
+    },
+    "presence(plural, param=n)": {
+      "other": "最近 14 天中填写了 {n} 天"
+    },
+    "threshold": "多久没有报告",
+    "thresholdLabel": "{days}没有报告",
+    "thresholdDays(plural, param=n)": {
+      "other": "{n} 天"
+    },
+    "monthTitle": "最近 30 天",
+    "filledOf30(plural, param=n)": {
+      "other": "30 天中填写了 {n} 天"
+    },
+    "streakDays(plural, param=n)": {
+      "other": "连续 {n} 天"
+    },
+    "withGoals": "{items} · 目标 {percent} %",
+    "noReportDay": "{date} · 没有报告",
+    "noReportDays(plural, param=n)": {
+      "other": "{n} 天没有报告"
+    }
   },
   "weekStory": {
     "title": "你与神同在的一周",

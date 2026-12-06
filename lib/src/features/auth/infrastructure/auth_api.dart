@@ -27,6 +27,22 @@ class AuthApi {
   /// Creates the account (201, no token: log in right after).
   /// A phone number or email that already has an account answers 403 FORBIDDEN,
   /// a pseudo already used 409 USERNAME_TAKEN.
+  /// The first name of the member whose pseudo is [username] (« Invité par
+  /// Paul »), null when nobody has it. No account needed.
+  Future<String?> invitation(String username) => apiCall(() async {
+    try {
+      final response = await _dio.get<Map<String, dynamic>>(
+        '/invitations/${Uri.encodeComponent(username)}',
+      );
+      return response.content['first_name'] as String?;
+    } on DioException catch (error) {
+      if (error.response?.statusCode == 404) {
+        return null;
+      }
+      rethrow;
+    }
+  });
+
   Future<void> register({
     required String firstName,
     required String lastName,
@@ -34,10 +50,15 @@ class AuthApi {
     required String password,
     required String username,
     String? email,
+    String? invitedBy,
+    bool asDisciple = false,
   }) => apiCall(() async {
     await _dio.post<Map<String, dynamic>>(
       '/users/register',
       data: {
+        // « Qui t'a invité ? » (a pseudo the server ignores when unknown)
+        'invited_by': ?invitedBy,
+        if (invitedBy != null && asDisciple) 'as_disciple': true,
         'first_name': firstName,
         'last_name': lastName,
         'phone_number': phoneNumber,
@@ -69,10 +90,14 @@ class AuthApi {
     required String firstName,
     required String lastName,
     required String phoneNumber,
+    String? invitedBy,
+    bool asDisciple = false,
   }) => apiCall(() async {
     final response = await _dio.post<Map<String, dynamic>>(
       '/users/social/register',
       data: {
+        'invited_by': ?invitedBy,
+        if (invitedBy != null && asDisciple) 'as_disciple': true,
         'firebase_token': firebaseToken,
         'first_name': firstName,
         'last_name': lastName,

@@ -4,6 +4,7 @@ import '../../../core/services/analytics.dart';
 import '../../../core/session/session.dart';
 import '../../members/domain/member.dart';
 import '../infrastructure/auth_api.dart';
+import 'pending_invite.dart';
 
 part 'register_controller.g.dart';
 
@@ -26,6 +27,8 @@ class RegisterController extends _$RegisterController {
     required String password,
     required String username,
     String? email,
+    String? invitedBy,
+    bool asDisciple = false,
   }) async {
     state = const AsyncLoading();
 
@@ -41,9 +44,16 @@ class RegisterController extends _$RegisterController {
           password: password,
           username: UsernameRules.normalize(username),
           email: email?.trim(),
+          invitedBy: invitedBy,
+          asDisciple: asDisciple,
         );
         _registered = true;
-        analytics.log('sign_up', {'method': 'phone'});
+        analytics.log('sign_up', {
+          'method': 'phone',
+          'invited': invitedBy == null ? 0 : 1,
+        });
+        // the invitation served
+        await ref.read(pendingInviteProvider.notifier).clear();
       }
       final response = await api.login(phoneNumber: phone, password: password);
       await ref

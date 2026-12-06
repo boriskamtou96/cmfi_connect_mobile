@@ -90,6 +90,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$gamification$fr gamification = Translations$gamification$fr.internal(_root);
 	late final Translations$menu$fr menu = Translations$menu$fr.internal(_root);
 	late final Translations$me$fr me = Translations$me$fr.internal(_root);
+	late final Translations$invite$fr invite = Translations$invite$fr.internal(_root);
 	late final Translations$settings$fr settings = Translations$settings$fr.internal(_root);
 	late final Translations$reading$fr reading = Translations$reading$fr.internal(_root);
 	late final Translations$games$fr games = Translations$games$fr.internal(_root);
@@ -4377,6 +4378,30 @@ class Translations$me$fr {
 	);
 }
 
+// Path: invite
+class Translations$invite$fr {
+	Translations$invite$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Inviter des amis'
+	String get menuTitle => 'Inviter des amis';
+
+	/// fr: '1 mois de Premium chacun après sa première semaine'
+	String get menuSubtitle => '1 mois de Premium chacun après sa première semaine';
+
+	/// fr: 'Si tu le changes, tes liens d'invitation déjà envoyés ne marcheront plus.'
+	String get renameWarning => 'Si tu le changes, tes liens d\'invitation déjà envoyés ne marcheront plus.';
+
+	late final Translations$invite$screen$fr screen = Translations$invite$screen$fr.internal(_root);
+	late final Translations$invite$field$fr field = Translations$invite$field$fr.internal(_root);
+
+	/// fr: 'Tu as déjà un compte : cette invitation sert aux nouveaux membres.'
+	String get alreadyMember => 'Tu as déjà un compte : cette invitation sert aux nouveaux membres.';
+}
+
 // Path: settings
 class Translations$settings$fr {
 	Translations$settings$fr.internal(this._root);
@@ -8264,6 +8289,90 @@ class Translations$gamification$collective$fr {
 	String get anonymous => 'Un total du groupe, sans nom et sans classement.';
 }
 
+// Path: invite.screen
+class Translations$invite$screen$fr {
+	Translations$invite$screen$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Inviter des amis'
+	String get title => 'Inviter des amis';
+
+	/// fr: 'Inviter un disciple'
+	String get discipleTitle => 'Inviter un disciple';
+
+	/// fr: 'Fais venir tes frères et sœurs'
+	String get headline => 'Fais venir tes frères et sœurs';
+
+	/// fr: '1 mois de Premium pour toi et pour lui, dès qu'il a rempli 7 comptes rendus dans son premier mois. Jusqu'à 12 mois offerts par an.'
+	String get reward => '1 mois de Premium pour toi et pour lui, dès qu\'il a rempli 7 comptes rendus dans son premier mois. Jusqu\'à 12 mois offerts par an.';
+
+	/// fr: 'Accompagne un nouveau disciple'
+	String get discipleHeadline => 'Accompagne un nouveau disciple';
+
+	/// fr: 'Ton futur disciple s'inscrit avec ce lien : il t'envoie une demande de faiseur de disciples, que tu acceptes d'un toucher. Après sa première semaine, un mois de Premium pour chacun.'
+	String get discipleText => 'Ton futur disciple s\'inscrit avec ce lien : il t\'envoie une demande de faiseur de disciples, que tu acceptes d\'un toucher. Après sa première semaine, un mois de Premium pour chacun.';
+
+	/// fr: 'Tu accompagnes quelqu'un ? Envoie ton lien de faiseur de disciples'
+	String get toDisciple => 'Tu accompagnes quelqu\'un ? Envoie ton lien de faiseur de disciples';
+
+	/// fr: 'Partager mon lien'
+	String get shareButton => 'Partager mon lien';
+
+	/// fr: 'Je t'invite sur CMFI Connect, l'app de la communauté pour noter chaque jour ta marche avec Dieu. Inscris-toi avec mon lien : {link}'
+	String share({required Object link}) => 'Je t\'invite sur CMFI Connect, l\'app de la communauté pour noter chaque jour ta marche avec Dieu. Inscris-toi avec mon lien : ${link}';
+
+	/// fr: 'Je t'invite sur CMFI Connect pour t'accompagner dans ta marche avec Dieu. Inscris-toi avec ce lien et choisis-moi comme faiseur de disciples : {link}'
+	String discipleShare({required Object link}) => 'Je t\'invite sur CMFI Connect pour t\'accompagner dans ta marche avec Dieu. Inscris-toi avec ce lien et choisis-moi comme faiseur de disciples : ${link}';
+
+	/// fr: '(one) {{n} personne invitée} (other) {{n} personnes invitées}'
+	String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: '${n} personne invitée',
+		other: '${n} personnes invitées',
+	);
+
+	/// fr: '(one) {{n} a fait sa première semaine} (other) {{n} ont fait leur première semaine}'
+	String active({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: '${n} a fait sa première semaine',
+		other: '${n} ont fait leur première semaine',
+	);
+
+	/// fr: '(one) {{n} mois reçu cette année sur {max}} (other) {{n} mois reçus cette année sur {max}}'
+	String months({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: '${n} mois reçu cette année sur ${max}',
+		other: '${n} mois reçus cette année sur ${max}',
+	);
+}
+
+// Path: invite.field
+class Translations$invite$field$fr {
+	Translations$invite$field$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Qui t'a invité ?'
+	String get label => 'Qui t\'a invité ?';
+
+	/// fr: 'son pseudo, par exemple paul.ngono'
+	String get hint => 'son pseudo, par exemple paul.ngono';
+
+	/// fr: 'Invité par {name}'
+	String found({required Object name}) => 'Invité par ${name}';
+
+	/// fr: 'Pseudo introuvable'
+	String get unknown => 'Pseudo introuvable';
+
+	/// fr: '{name} devient mon faiseur de disciples · il verra mes comptes rendus'
+	String disciple({required Object name}) => '${name} devient mon faiseur de disciples · il verra mes comptes rendus';
+
+	/// fr: '{name} recevra ta demande.'
+	String request({required Object name}) => '${name} recevra ta demande.';
+}
+
 // Path: games.journey
 class Translations$games$journey$fr {
 	Translations$games$journey$fr.internal(this._root);
@@ -11949,6 +12058,29 @@ extension on Translations {
 			'me.nextStep' => ({required Object name}) => 'prochaine : ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} à recontacter',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} personne', other: '${n} personnes', ), 
+			'invite.menuTitle' => 'Inviter des amis',
+			'invite.menuSubtitle' => '1 mois de Premium chacun après sa première semaine',
+			'invite.renameWarning' => 'Si tu le changes, tes liens d\'invitation déjà envoyés ne marcheront plus.',
+			'invite.screen.title' => 'Inviter des amis',
+			'invite.screen.discipleTitle' => 'Inviter un disciple',
+			'invite.screen.headline' => 'Fais venir tes frères et sœurs',
+			'invite.screen.reward' => '1 mois de Premium pour toi et pour lui, dès qu\'il a rempli 7 comptes rendus dans son premier mois. Jusqu\'à 12 mois offerts par an.',
+			'invite.screen.discipleHeadline' => 'Accompagne un nouveau disciple',
+			'invite.screen.discipleText' => 'Ton futur disciple s\'inscrit avec ce lien : il t\'envoie une demande de faiseur de disciples, que tu acceptes d\'un toucher. Après sa première semaine, un mois de Premium pour chacun.',
+			'invite.screen.toDisciple' => 'Tu accompagnes quelqu\'un ? Envoie ton lien de faiseur de disciples',
+			'invite.screen.shareButton' => 'Partager mon lien',
+			'invite.screen.share' => ({required Object link}) => 'Je t\'invite sur CMFI Connect, l\'app de la communauté pour noter chaque jour ta marche avec Dieu. Inscris-toi avec mon lien : ${link}',
+			'invite.screen.discipleShare' => ({required Object link}) => 'Je t\'invite sur CMFI Connect pour t\'accompagner dans ta marche avec Dieu. Inscris-toi avec ce lien et choisis-moi comme faiseur de disciples : ${link}',
+			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} personne invitée', other: '${n} personnes invitées', ), 
+			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} a fait sa première semaine', other: '${n} ont fait leur première semaine', ), 
+			'invite.screen.months' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} mois reçu cette année sur ${max}', other: '${n} mois reçus cette année sur ${max}', ), 
+			'invite.field.label' => 'Qui t\'a invité ?',
+			'invite.field.hint' => 'son pseudo, par exemple paul.ngono',
+			'invite.field.found' => ({required Object name}) => 'Invité par ${name}',
+			'invite.field.unknown' => 'Pseudo introuvable',
+			'invite.field.disciple' => ({required Object name}) => '${name} devient mon faiseur de disciples · il verra mes comptes rendus',
+			'invite.field.request' => ({required Object name}) => '${name} recevra ta demande.',
+			'invite.alreadyMember' => 'Tu as déjà un compte : cette invitation sert aux nouveaux membres.',
 			'settings.analytics' => 'Aider à améliorer l\'app',
 			'settings.analyticsText' => 'Des statistiques d\'usage, sans ton nom, ton numéro ni ce que tu écris',
 			'settings.title' => 'Réglages',

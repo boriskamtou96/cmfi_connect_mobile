@@ -15,7 +15,7 @@ abstract final class AppLog {
   /// A step worth knowing when something goes wrong later.
   static void info(String message) {
     if (kDebugMode) {
-      debugPrint('[cmfi] $message');
+      debugPrint('[cmfi connect] $message');
     }
     reporter.log(message);
   }
@@ -24,7 +24,7 @@ abstract final class AppLog {
   /// ("report of 2026-10-15 refused: dropped").
   static void error(Object error, StackTrace? stack, {required String reason}) {
     if (kDebugMode) {
-      debugPrint('[cmfi] $reason: $error');
+      debugPrint('[cmfi connect] $reason: $error');
     }
     reporter.record(error, stack, reason: reason);
   }

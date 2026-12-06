@@ -2899,6 +2899,44 @@
       "other": "{n} personas"
     }
   },
+  "invite": {
+    "menuTitle": "Invitar a amigos",
+    "menuSubtitle": "1 mes de Premium para cada uno tras su primera semana",
+    "renameWarning": "Si lo cambias, los enlaces de invitación que ya enviaste dejarán de funcionar.",
+    "screen": {
+      "title": "Invitar a amigos",
+      "discipleTitle": "Invitar a un discípulo",
+      "headline": "Trae a tus hermanos y hermanas",
+      "reward": "1 mes de Premium para ti y para él, en cuanto haya llenado 7 informes en su primer mes. Hasta 12 meses regalados al año.",
+      "discipleHeadline": "Acompaña a un nuevo discípulo",
+      "discipleText": "Tu futuro discípulo se registra con este enlace: te envía una solicitud de hacedor de discípulos, que aceptas con un toque. Tras su primera semana, un mes de Premium para cada uno.",
+      "toDisciple": "¿Acompañas a alguien? Envía tu enlace de hacedor de discípulos",
+      "shareButton": "Compartir mi enlace",
+      "share": "Te invito a CMFI Connect, la app de la comunidad para anotar cada día tu camino con Dios. Regístrate con mi enlace: {link}",
+      "discipleShare": "Te invito a CMFI Connect para acompañarte en tu camino con Dios. Regístrate con este enlace y elígeme como hacedor de discípulos: {link}",
+      "invited(plural, param=n)": {
+        "one": "{n} persona invitada",
+        "other": "{n} personas invitadas"
+      },
+      "active(plural, param=n)": {
+        "one": "{n} hizo su primera semana",
+        "other": "{n} hicieron su primera semana"
+      },
+      "months(plural, param=n)": {
+        "one": "{n} mes recibido este año de {max}",
+        "other": "{n} meses recibidos este año de {max}"
+      }
+    },
+    "field": {
+      "label": "¿Quién te invitó?",
+      "hint": "su seudónimo, por ejemplo paul.ngono",
+      "found": "Invitado por {name}",
+      "unknown": "Seudónimo no encontrado",
+      "disciple": "{name} será mi hacedor de discípulos · verá mis informes",
+      "request": "{name} recibirá tu solicitud."
+    },
+    "alreadyMember": "Ya tienes una cuenta: esta invitación es para los nuevos miembros."
+  },
   "settings": {
     "analytics": "Ayudar a mejorar la app",
     "analyticsText": "Estadísticas de uso, sin tu nombre, tu número ni lo que escribes",

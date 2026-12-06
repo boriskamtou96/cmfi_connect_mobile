@@ -2790,6 +2790,41 @@
       "other": "{n} 人"
     }
   },
+  "invite": {
+    "menuTitle": "邀请朋友",
+    "menuSubtitle": "对方完成第一周后，各得 1 个月 Premium",
+    "renameWarning": "如果你更改昵称，已经发出的邀请链接将失效。",
+    "screen": {
+      "title": "邀请朋友",
+      "discipleTitle": "邀请门徒",
+      "headline": "带你的弟兄姊妹来",
+      "reward": "对方在第一个月内填写 7 份报告后，你和他各得 1 个月 Premium。每年最多赠送 12 个月。",
+      "discipleHeadline": "陪伴一位新门徒",
+      "discipleText": "你未来的门徒用这个链接注册：他会向你发送门徒培育者请求，你轻点一下即可接受。他完成第一周后，你们各得一个月 Premium。",
+      "toDisciple": "你在陪伴某人吗？发送你的门徒培育者链接",
+      "shareButton": "分享我的链接",
+      "share": "我邀请你加入 CMFI Connect，这是团契的应用，每天记录你与神同行的脚步。用我的链接注册：{link}",
+      "discipleShare": "我邀请你加入 CMFI Connect，好在你与神同行的路上陪伴你。用这个链接注册，并选择我作为你的门徒培育者：{link}",
+      "invited(plural, param=n)": {
+        "other": "已邀请 {n} 人"
+      },
+      "active(plural, param=n)": {
+        "other": "{n} 人完成了第一周"
+      },
+      "months(plural, param=n)": {
+        "other": "今年已获得 {n} 个月，共 {max} 个月"
+      }
+    },
+    "field": {
+      "label": "谁邀请了你？",
+      "hint": "对方的昵称，例如 paul.ngono",
+      "found": "邀请人：{name}",
+      "unknown": "找不到这个昵称",
+      "disciple": "{name} 成为我的门徒培育者 · 会看到我的报告",
+      "request": "{name} 会收到你的请求。"
+    },
+    "alreadyMember": "你已经有账户了：这个邀请是给新成员的。"
+  },
   "settings": {
     "analytics": "帮助改进应用",
     "analyticsText": "使用统计，不含你的姓名、号码或你写的内容",

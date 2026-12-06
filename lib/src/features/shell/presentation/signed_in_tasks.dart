@@ -20,6 +20,7 @@ import '../../../core/services/push_messaging.dart';
 import '../../../core/services/social_photo.dart';
 import '../../../core/session/session.dart';
 import '../../../core/utils/date_extensions.dart';
+import '../../../core/widgets/app_toast.dart';
 import '../../../routing/app_router.dart';
 import '../../authorities/application/authorities_controller.dart';
 import '../../bible/application/bible_plan.dart';
@@ -454,6 +455,12 @@ class SignedInTasks extends HookConsumerWidget {
             unawaited(openShortcut(AppShortcut.today));
           case BibleLink(:final reference):
             unawaited(openBible(BibleRef.parse(reference)));
+          case InviteLink():
+            // already a member: the invitation is for those who sign up
+            ref
+                .read(toasterProvider)
+                .of(context)
+                .info(context.t.invite.alreadyMember);
         }
       }
 

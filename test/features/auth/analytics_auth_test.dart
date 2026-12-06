@@ -26,7 +26,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(app.analytics.of('sign_up'), [
-      {'method': 'phone'},
+      {'method': 'phone', 'invited': 0},
     ]);
   });
 

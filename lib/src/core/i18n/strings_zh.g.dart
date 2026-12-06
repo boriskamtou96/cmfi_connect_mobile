@@ -88,6 +88,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$gamification$zh gamification = _Translations$gamification$zh._(_root);
 	@override late final _Translations$menu$zh menu = _Translations$menu$zh._(_root);
 	@override late final _Translations$me$zh me = _Translations$me$zh._(_root);
+	@override late final _Translations$invite$zh invite = _Translations$invite$zh._(_root);
 	@override late final _Translations$settings$zh settings = _Translations$settings$zh._(_root);
 	@override late final _Translations$reading$zh reading = _Translations$reading$zh._(_root);
 	@override late final _Translations$games$zh games = _Translations$games$zh._(_root);
@@ -2004,6 +2005,21 @@ class _Translations$me$zh extends Translations$me$fr {
 	);
 }
 
+// Path: invite
+class _Translations$invite$zh extends Translations$invite$fr {
+	_Translations$invite$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get menuTitle => '邀请朋友';
+	@override String get menuSubtitle => '对方完成第一周后，各得 1 个月 Premium';
+	@override String get renameWarning => '如果你更改昵称，已经发出的邀请链接将失效。';
+	@override late final _Translations$invite$screen$zh screen = _Translations$invite$screen$zh._(_root);
+	@override late final _Translations$invite$field$zh field = _Translations$invite$field$zh._(_root);
+	@override String get alreadyMember => '你已经有账户了：这个邀请是给新成员的。';
+}
+
 // Path: settings
 class _Translations$settings$zh extends Translations$settings$fr {
 	_Translations$settings$zh._(TranslationsZh root) : this._root = root, super.internal(root);
@@ -3853,6 +3869,49 @@ class _Translations$gamification$collective$zh extends Translations$gamification
 	);
 	@override String get noDisciples => '路也可以一起走：当你陪伴门徒时，他们这一周的行程会显示在这里，不显示姓名。';
 	@override String get anonymous => '全组总数，不显示姓名，也不排名。';
+}
+
+// Path: invite.screen
+class _Translations$invite$screen$zh extends Translations$invite$screen$fr {
+	_Translations$invite$screen$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '邀请朋友';
+	@override String get discipleTitle => '邀请门徒';
+	@override String get headline => '带你的弟兄姊妹来';
+	@override String get reward => '对方在第一个月内填写 7 份报告后，你和他各得 1 个月 Premium。每年最多赠送 12 个月。';
+	@override String get discipleHeadline => '陪伴一位新门徒';
+	@override String get discipleText => '你未来的门徒用这个链接注册：他会向你发送门徒培育者请求，你轻点一下即可接受。他完成第一周后，你们各得一个月 Premium。';
+	@override String get toDisciple => '你在陪伴某人吗？发送你的门徒培育者链接';
+	@override String get shareButton => '分享我的链接';
+	@override String share({required Object link}) => '我邀请你加入 CMFI Connect，这是团契的应用，每天记录你与神同行的脚步。用我的链接注册：${link}';
+	@override String discipleShare({required Object link}) => '我邀请你加入 CMFI Connect，好在你与神同行的路上陪伴你。用这个链接注册，并选择我作为你的门徒培育者：${link}';
+	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '已邀请 ${n} 人',
+	);
+	@override String active({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '${n} 人完成了第一周',
+	);
+	@override String months({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '今年已获得 ${n} 个月，共 ${max} 个月',
+	);
+}
+
+// Path: invite.field
+class _Translations$invite$field$zh extends Translations$invite$field$fr {
+	_Translations$invite$field$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => '谁邀请了你？';
+	@override String get hint => '对方的昵称，例如 paul.ngono';
+	@override String found({required Object name}) => '邀请人：${name}';
+	@override String get unknown => '找不到这个昵称';
+	@override String disciple({required Object name}) => '${name} 成为我的门徒培育者 · 会看到我的报告';
+	@override String request({required Object name}) => '${name} 会收到你的请求。';
 }
 
 // Path: games.journey
@@ -7070,6 +7129,29 @@ extension on TranslationsZh {
 			'me.nextStep' => ({required Object name}) => '下一个：${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} 人待再次联系',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '${n} 人', other: '${n} 人', ), 
+			'invite.menuTitle' => '邀请朋友',
+			'invite.menuSubtitle' => '对方完成第一周后，各得 1 个月 Premium',
+			'invite.renameWarning' => '如果你更改昵称，已经发出的邀请链接将失效。',
+			'invite.screen.title' => '邀请朋友',
+			'invite.screen.discipleTitle' => '邀请门徒',
+			'invite.screen.headline' => '带你的弟兄姊妹来',
+			'invite.screen.reward' => '对方在第一个月内填写 7 份报告后，你和他各得 1 个月 Premium。每年最多赠送 12 个月。',
+			'invite.screen.discipleHeadline' => '陪伴一位新门徒',
+			'invite.screen.discipleText' => '你未来的门徒用这个链接注册：他会向你发送门徒培育者请求，你轻点一下即可接受。他完成第一周后，你们各得一个月 Premium。',
+			'invite.screen.toDisciple' => '你在陪伴某人吗？发送你的门徒培育者链接',
+			'invite.screen.shareButton' => '分享我的链接',
+			'invite.screen.share' => ({required Object link}) => '我邀请你加入 CMFI Connect，这是团契的应用，每天记录你与神同行的脚步。用我的链接注册：${link}',
+			'invite.screen.discipleShare' => ({required Object link}) => '我邀请你加入 CMFI Connect，好在你与神同行的路上陪伴你。用这个链接注册，并选择我作为你的门徒培育者：${link}',
+			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '已邀请 ${n} 人', ), 
+			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 人完成了第一周', ), 
+			'invite.screen.months' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '今年已获得 ${n} 个月，共 ${max} 个月', ), 
+			'invite.field.label' => '谁邀请了你？',
+			'invite.field.hint' => '对方的昵称，例如 paul.ngono',
+			'invite.field.found' => ({required Object name}) => '邀请人：${name}',
+			'invite.field.unknown' => '找不到这个昵称',
+			'invite.field.disciple' => ({required Object name}) => '${name} 成为我的门徒培育者 · 会看到我的报告',
+			'invite.field.request' => ({required Object name}) => '${name} 会收到你的请求。',
+			'invite.alreadyMember' => '你已经有账户了：这个邀请是给新成员的。',
 			'settings.analytics' => '帮助改进应用',
 			'settings.analyticsText' => '使用统计，不含你的姓名、号码或你写的内容',
 			'settings.title' => '设置',

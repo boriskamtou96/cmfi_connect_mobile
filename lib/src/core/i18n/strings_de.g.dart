@@ -88,6 +88,7 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$gamification$de gamification = _Translations$gamification$de._(_root);
 	@override late final _Translations$menu$de menu = _Translations$menu$de._(_root);
 	@override late final _Translations$me$de me = _Translations$me$de._(_root);
+	@override late final _Translations$invite$de invite = _Translations$invite$de._(_root);
 	@override late final _Translations$settings$de settings = _Translations$settings$de._(_root);
 	@override late final _Translations$reading$de reading = _Translations$reading$de._(_root);
 	@override late final _Translations$games$de games = _Translations$games$de._(_root);
@@ -2073,6 +2074,21 @@ class _Translations$me$de extends Translations$me$fr {
 	);
 }
 
+// Path: invite
+class _Translations$invite$de extends Translations$invite$fr {
+	_Translations$invite$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get menuTitle => 'Freunde einladen';
+	@override String get menuSubtitle => '1 Monat Premium für jeden nach der ersten Woche';
+	@override String get renameWarning => 'Wenn du es änderst, funktionieren deine schon verschickten Einladungslinks nicht mehr.';
+	@override late final _Translations$invite$screen$de screen = _Translations$invite$screen$de._(_root);
+	@override late final _Translations$invite$field$de field = _Translations$invite$field$de._(_root);
+	@override String get alreadyMember => 'Du hast schon ein Konto: Diese Einladung ist für neue Mitglieder.';
+}
+
 // Path: settings
 class _Translations$settings$de extends Translations$settings$fr {
 	_Translations$settings$de._(TranslationsDe root) : this._root = root, super.internal(root);
@@ -3976,6 +3992,52 @@ class _Translations$gamification$collective$de extends Translations$gamification
 	);
 	@override String get noDisciples => 'Der Weg wird auch gemeinsam gegangen: Wenn du Jünger begleitest, erscheint hier ihr Weg der Woche, ohne Namen.';
 	@override String get anonymous => 'Eine Summe der Gruppe, ohne Namen und ohne Rangliste.';
+}
+
+// Path: invite.screen
+class _Translations$invite$screen$de extends Translations$invite$screen$fr {
+	_Translations$invite$screen$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Freunde einladen';
+	@override String get discipleTitle => 'Einen Jünger einladen';
+	@override String get headline => 'Bring deine Brüder und Schwestern mit';
+	@override String get reward => '1 Monat Premium für dich und für ihn, sobald er in seinem ersten Monat 7 Berichte ausgefüllt hat. Bis zu 12 geschenkte Monate pro Jahr.';
+	@override String get discipleHeadline => 'Begleite einen neuen Jünger';
+	@override String get discipleText => 'Dein künftiger Jünger meldet sich mit diesem Link an: Er schickt dir eine Anfrage als Jüngermacher, die du mit einem Tippen annimmst. Nach seiner ersten Woche bekommt jeder einen Monat Premium.';
+	@override String get toDisciple => 'Begleitest du jemanden? Schick deinen Jüngermacher-Link';
+	@override String get shareButton => 'Meinen Link teilen';
+	@override String share({required Object link}) => 'Ich lade dich zu CMFI Connect ein, der App der Gemeinschaft, um jeden Tag deinen Weg mit Gott festzuhalten. Melde dich mit meinem Link an: ${link}';
+	@override String discipleShare({required Object link}) => 'Ich lade dich zu CMFI Connect ein, um dich auf deinem Weg mit Gott zu begleiten. Melde dich mit diesem Link an und wähle mich als Jüngermacher: ${link}';
+	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
+		one: '${n} Person eingeladen',
+		other: '${n} Personen eingeladen',
+	);
+	@override String active({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
+		one: '${n} hat die erste Woche geschafft',
+		other: '${n} haben die erste Woche geschafft',
+	);
+	@override String months({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
+		one: '${n} Monat dieses Jahr erhalten von ${max}',
+		other: '${n} Monate dieses Jahr erhalten von ${max}',
+	);
+}
+
+// Path: invite.field
+class _Translations$invite$field$de extends Translations$invite$field$fr {
+	_Translations$invite$field$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Wer hat dich eingeladen?';
+	@override String get hint => 'sein Pseudonym, z. B. paul.ngono';
+	@override String found({required Object name}) => 'Eingeladen von ${name}';
+	@override String get unknown => 'Pseudonym nicht gefunden';
+	@override String disciple({required Object name}) => '${name} wird mein Jüngermacher · sieht meine Berichte';
+	@override String request({required Object name}) => '${name} erhält deine Anfrage.';
 }
 
 // Path: games.journey
@@ -7198,6 +7260,29 @@ extension on TranslationsDe {
 			'me.nextStep' => ({required Object name}) => 'nächste: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} erneut kontaktieren',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Person', other: '${n} Personen', ), 
+			'invite.menuTitle' => 'Freunde einladen',
+			'invite.menuSubtitle' => '1 Monat Premium für jeden nach der ersten Woche',
+			'invite.renameWarning' => 'Wenn du es änderst, funktionieren deine schon verschickten Einladungslinks nicht mehr.',
+			'invite.screen.title' => 'Freunde einladen',
+			'invite.screen.discipleTitle' => 'Einen Jünger einladen',
+			'invite.screen.headline' => 'Bring deine Brüder und Schwestern mit',
+			'invite.screen.reward' => '1 Monat Premium für dich und für ihn, sobald er in seinem ersten Monat 7 Berichte ausgefüllt hat. Bis zu 12 geschenkte Monate pro Jahr.',
+			'invite.screen.discipleHeadline' => 'Begleite einen neuen Jünger',
+			'invite.screen.discipleText' => 'Dein künftiger Jünger meldet sich mit diesem Link an: Er schickt dir eine Anfrage als Jüngermacher, die du mit einem Tippen annimmst. Nach seiner ersten Woche bekommt jeder einen Monat Premium.',
+			'invite.screen.toDisciple' => 'Begleitest du jemanden? Schick deinen Jüngermacher-Link',
+			'invite.screen.shareButton' => 'Meinen Link teilen',
+			'invite.screen.share' => ({required Object link}) => 'Ich lade dich zu CMFI Connect ein, der App der Gemeinschaft, um jeden Tag deinen Weg mit Gott festzuhalten. Melde dich mit meinem Link an: ${link}',
+			'invite.screen.discipleShare' => ({required Object link}) => 'Ich lade dich zu CMFI Connect ein, um dich auf deinem Weg mit Gott zu begleiten. Melde dich mit diesem Link an und wähle mich als Jüngermacher: ${link}',
+			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Person eingeladen', other: '${n} Personen eingeladen', ), 
+			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} hat die erste Woche geschafft', other: '${n} haben die erste Woche geschafft', ), 
+			'invite.screen.months' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Monat dieses Jahr erhalten von ${max}', other: '${n} Monate dieses Jahr erhalten von ${max}', ), 
+			'invite.field.label' => 'Wer hat dich eingeladen?',
+			'invite.field.hint' => 'sein Pseudonym, z. B. paul.ngono',
+			'invite.field.found' => ({required Object name}) => 'Eingeladen von ${name}',
+			'invite.field.unknown' => 'Pseudonym nicht gefunden',
+			'invite.field.disciple' => ({required Object name}) => '${name} wird mein Jüngermacher · sieht meine Berichte',
+			'invite.field.request' => ({required Object name}) => '${name} erhält deine Anfrage.',
+			'invite.alreadyMember' => 'Du hast schon ein Konto: Diese Einladung ist für neue Mitglieder.',
 			'settings.analytics' => 'Hilf, die App zu verbessern',
 			'settings.analyticsText' => 'Nutzungsstatistiken, ohne deinen Namen, deine Nummer oder das, was du schreibst',
 			'settings.title' => 'Einstellungen',

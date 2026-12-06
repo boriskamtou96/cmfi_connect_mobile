@@ -88,6 +88,7 @@ class TranslationsAr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$gamification$ar gamification = _Translations$gamification$ar._(_root);
 	@override late final _Translations$menu$ar menu = _Translations$menu$ar._(_root);
 	@override late final _Translations$me$ar me = _Translations$me$ar._(_root);
+	@override late final _Translations$invite$ar invite = _Translations$invite$ar._(_root);
 	@override late final _Translations$settings$ar settings = _Translations$settings$ar._(_root);
 	@override late final _Translations$reading$ar reading = _Translations$reading$ar._(_root);
 	@override late final _Translations$games$ar games = _Translations$games$ar._(_root);
@@ -2326,6 +2327,21 @@ class _Translations$me$ar extends Translations$me$fr {
 	);
 }
 
+// Path: invite
+class _Translations$invite$ar extends Translations$invite$fr {
+	_Translations$invite$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get menuTitle => 'ادعُ أصدقاءك';
+	@override String get menuSubtitle => 'شهر من Premium لكلٍّ منكما بعد أسبوعه الأول';
+	@override String get renameWarning => 'إذا غيّرته، فلن تعمل روابط الدعوة التي أرسلتها من قبل.';
+	@override late final _Translations$invite$screen$ar screen = _Translations$invite$screen$ar._(_root);
+	@override late final _Translations$invite$field$ar field = _Translations$invite$field$ar._(_root);
+	@override String get alreadyMember => 'لديك حساب بالفعل: هذه الدعوة مخصّصة للأعضاء الجدد.';
+}
+
 // Path: settings
 class _Translations$settings$ar extends Translations$settings$fr {
 	_Translations$settings$ar._(TranslationsAr root) : this._root = root, super.internal(root);
@@ -4438,6 +4454,64 @@ class _Translations$gamification$collective$ar extends Translations$gamification
 	);
 	@override String get noDisciples => 'الطريق يُسار معًا أيضًا: عندما ترافق تلاميذ، ستظهر هنا مسيرتهم في الأسبوع، دون أسماء.';
 	@override String get anonymous => 'مجموع المجموعة، دون أسماء ودون ترتيب.';
+}
+
+// Path: invite.screen
+class _Translations$invite$screen$ar extends Translations$invite$screen$fr {
+	_Translations$invite$screen$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ادعُ أصدقاءك';
+	@override String get discipleTitle => 'ادعُ تلميذًا';
+	@override String get headline => 'ادعُ إخوتك وأخواتك';
+	@override String get reward => 'شهر من Premium لك وله، حالما يملأ 7 تقارير في شهره الأول. حتى 12 شهرًا هدية في السنة.';
+	@override String get discipleHeadline => 'رافِق تلميذًا جديدًا';
+	@override String get discipleText => 'يسجّل تلميذك المقبل بهذا الرابط: يرسل إليك طلبًا لتكون صانع التلاميذ له، فتقبله بلمسة. بعد أسبوعه الأول، شهر من Premium لكلٍّ منكما.';
+	@override String get toDisciple => 'ترافق أحدًا؟ أرسل رابطك كصانع للتلاميذ';
+	@override String get shareButton => 'شارك رابطي';
+	@override String share({required Object link}) => 'أدعوك إلى CMFI Connect، تطبيق الجماعة لتدوّن كل يوم مسيرتك مع الله. سجّل برابطي: ${link}';
+	@override String discipleShare({required Object link}) => 'أدعوك إلى CMFI Connect لأرافقك في مسيرتك مع الله. سجّل بهذا الرابط واخترني صانع التلاميذ لك: ${link}';
+	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: '${n} من المدعوين',
+		one: '${n} من المدعوين',
+		two: '${n} من المدعوين',
+		few: '${n} من المدعوين',
+		many: '${n} من المدعوين',
+		other: '${n} من المدعوين',
+	);
+	@override String active({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: '${n} أتمّوا أسبوعهم الأول',
+		one: '${n} أتمّوا أسبوعهم الأول',
+		two: '${n} أتمّوا أسبوعهم الأول',
+		few: '${n} أتمّوا أسبوعهم الأول',
+		many: '${n} أتمّوا أسبوعهم الأول',
+		other: '${n} أتمّوا أسبوعهم الأول',
+	);
+	@override String months({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: '${n} من الأشهر هذا العام من أصل ${max}',
+		one: '${n} من الأشهر هذا العام من أصل ${max}',
+		two: '${n} من الأشهر هذا العام من أصل ${max}',
+		few: '${n} من الأشهر هذا العام من أصل ${max}',
+		many: '${n} من الأشهر هذا العام من أصل ${max}',
+		other: '${n} من الأشهر هذا العام من أصل ${max}',
+	);
+}
+
+// Path: invite.field
+class _Translations$invite$field$ar extends Translations$invite$field$fr {
+	_Translations$invite$field$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'من دعاك؟';
+	@override String get hint => 'اسمه المستعار، مثل paul.ngono';
+	@override String found({required Object name}) => 'بدعوة من ${name}';
+	@override String get unknown => 'الاسم المستعار غير موجود';
+	@override String disciple({required Object name}) => '${name} يصبح صانع التلاميذ لي · سيرى تقاريري';
+	@override String request({required Object name}) => 'سيستلم ${name} طلبك.';
 }
 
 // Path: games.journey
@@ -7679,6 +7753,29 @@ extension on TranslationsAr {
 			'me.nextStep' => ({required Object name}) => 'التالية: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} لإعادة التواصل',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'شخص واحد', other: '${n} أشخاص', ), 
+			'invite.menuTitle' => 'ادعُ أصدقاءك',
+			'invite.menuSubtitle' => 'شهر من Premium لكلٍّ منكما بعد أسبوعه الأول',
+			'invite.renameWarning' => 'إذا غيّرته، فلن تعمل روابط الدعوة التي أرسلتها من قبل.',
+			'invite.screen.title' => 'ادعُ أصدقاءك',
+			'invite.screen.discipleTitle' => 'ادعُ تلميذًا',
+			'invite.screen.headline' => 'ادعُ إخوتك وأخواتك',
+			'invite.screen.reward' => 'شهر من Premium لك وله، حالما يملأ 7 تقارير في شهره الأول. حتى 12 شهرًا هدية في السنة.',
+			'invite.screen.discipleHeadline' => 'رافِق تلميذًا جديدًا',
+			'invite.screen.discipleText' => 'يسجّل تلميذك المقبل بهذا الرابط: يرسل إليك طلبًا لتكون صانع التلاميذ له، فتقبله بلمسة. بعد أسبوعه الأول، شهر من Premium لكلٍّ منكما.',
+			'invite.screen.toDisciple' => 'ترافق أحدًا؟ أرسل رابطك كصانع للتلاميذ',
+			'invite.screen.shareButton' => 'شارك رابطي',
+			'invite.screen.share' => ({required Object link}) => 'أدعوك إلى CMFI Connect، تطبيق الجماعة لتدوّن كل يوم مسيرتك مع الله. سجّل برابطي: ${link}',
+			'invite.screen.discipleShare' => ({required Object link}) => 'أدعوك إلى CMFI Connect لأرافقك في مسيرتك مع الله. سجّل بهذا الرابط واخترني صانع التلاميذ لك: ${link}',
+			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} من المدعوين', one: '${n} من المدعوين', two: '${n} من المدعوين', few: '${n} من المدعوين', many: '${n} من المدعوين', other: '${n} من المدعوين', ), 
+			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} أتمّوا أسبوعهم الأول', one: '${n} أتمّوا أسبوعهم الأول', two: '${n} أتمّوا أسبوعهم الأول', few: '${n} أتمّوا أسبوعهم الأول', many: '${n} أتمّوا أسبوعهم الأول', other: '${n} أتمّوا أسبوعهم الأول', ), 
+			'invite.screen.months' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} من الأشهر هذا العام من أصل ${max}', one: '${n} من الأشهر هذا العام من أصل ${max}', two: '${n} من الأشهر هذا العام من أصل ${max}', few: '${n} من الأشهر هذا العام من أصل ${max}', many: '${n} من الأشهر هذا العام من أصل ${max}', other: '${n} من الأشهر هذا العام من أصل ${max}', ), 
+			'invite.field.label' => 'من دعاك؟',
+			'invite.field.hint' => 'اسمه المستعار، مثل paul.ngono',
+			'invite.field.found' => ({required Object name}) => 'بدعوة من ${name}',
+			'invite.field.unknown' => 'الاسم المستعار غير موجود',
+			'invite.field.disciple' => ({required Object name}) => '${name} يصبح صانع التلاميذ لي · سيرى تقاريري',
+			'invite.field.request' => ({required Object name}) => 'سيستلم ${name} طلبك.',
+			'invite.alreadyMember' => 'لديك حساب بالفعل: هذه الدعوة مخصّصة للأعضاء الجدد.',
 			'settings.analytics' => 'ساعد في تحسين التطبيق',
 			'settings.analyticsText' => 'إحصاءات استخدام، بدون اسمك أو رقمك أو ما تكتبه',
 			'settings.title' => 'الإعدادات',

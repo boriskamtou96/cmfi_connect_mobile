@@ -17,6 +17,7 @@ import 'src/core/session/session.dart';
 import 'src/core/storage/preferences.dart';
 import 'src/core/theme/app_motion.dart';
 import 'src/core/theme/app_theme.dart';
+import 'src/features/auth/application/pending_invite.dart';
 import 'src/features/events/infrastructure/events_local_store.dart';
 import 'src/features/games/application/game_downloads.dart';
 import 'src/features/games/infrastructure/game_storage.dart';
@@ -50,7 +51,26 @@ class App extends ConsumerWidget {
     final analytics = ref.read(analyticsProvider);
     final trail = ScreenTrail();
 
-    ref.listen(pendingDeepLinkProvider, (_, _) {});
+    // read from the first start: what Google Play gives back (the
+    // invitation the member came from)
+    ref.listen(pendingInviteProvider, (_, _) {});
+
+    // an invitation opened without an account: it waits for the sign-up,
+    // which opens (signed in, SignedInTasks says it is for new members)
+    ref.listen(pendingDeepLinkProvider, (_, link) {
+      if (link is! InviteLink ||
+          ref.read(sessionProvider).value == SessionStatus.authenticated) {
+        return;
+      }
+      ref.read(pendingDeepLinkProvider.notifier).clear();
+      unawaited(
+        ref.read(pendingInviteProvider.notifier).set((
+          username: link.username,
+          disciple: link.disciple,
+        )),
+      );
+      unawaited(router.push(const RegisterRoute()));
+    });
 
     ref.listen(verseWidgetProvider, (_, next) {
       if (next.value case final verses?) {

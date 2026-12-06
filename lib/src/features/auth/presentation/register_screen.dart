@@ -20,6 +20,7 @@ import '../../../routing/app_router.dart';
 import '../../members/presentation/widgets/username_field.dart';
 import '../application/register_controller.dart';
 import 'widgets/auth_footer.dart';
+import 'widgets/invited_by_field.dart';
 
 /// Sign-up, step 1 of 2: who you are. Step 2 (your church) is ChurchFormScreen.
 @RoutePage()
@@ -38,6 +39,10 @@ class RegisterScreen extends HookConsumerWidget {
     final passwordController = useTextEditingController();
     final emailController = useTextEditingController();
     final usernameController = useTextEditingController();
+    // « Qui t'a invité ? »
+    final invitedBy = useMemoized(
+      () => ValueNotifier<InvitedBy>((username: null, asDisciple: false)),
+    );
     // the pseudos offered follow the name being typed
     final firstName = useValueListenable(firstNameController).text;
     final lastName = useValueListenable(lastNameController).text;
@@ -72,6 +77,8 @@ class RegisterScreen extends HookConsumerWidget {
             password: passwordController.text,
             username: usernameController.text,
             email: emailController.text,
+            invitedBy: invitedBy.value.username,
+            asDisciple: invitedBy.value.asDisciple,
           );
       if (done && context.mounted) {
         await context.router.replaceAll([ChurchFormRoute()]);
@@ -208,6 +215,8 @@ class RegisterScreen extends HookConsumerWidget {
                             },
                           ),
                         ),
+                        const SizedBox(height: AppSpacing.lg),
+                        InvitedByField(value: invitedBy),
                       ],
                     ),
                   ),

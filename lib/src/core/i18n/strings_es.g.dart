@@ -88,6 +88,7 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$gamification$es gamification = _Translations$gamification$es._(_root);
 	@override late final _Translations$menu$es menu = _Translations$menu$es._(_root);
 	@override late final _Translations$me$es me = _Translations$me$es._(_root);
+	@override late final _Translations$invite$es invite = _Translations$invite$es._(_root);
 	@override late final _Translations$settings$es settings = _Translations$settings$es._(_root);
 	@override late final _Translations$reading$es reading = _Translations$reading$es._(_root);
 	@override late final _Translations$games$es games = _Translations$games$es._(_root);
@@ -2073,6 +2074,21 @@ class _Translations$me$es extends Translations$me$fr {
 	);
 }
 
+// Path: invite
+class _Translations$invite$es extends Translations$invite$fr {
+	_Translations$invite$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get menuTitle => 'Invitar a amigos';
+	@override String get menuSubtitle => '1 mes de Premium para cada uno tras su primera semana';
+	@override String get renameWarning => 'Si lo cambias, los enlaces de invitación que ya enviaste dejarán de funcionar.';
+	@override late final _Translations$invite$screen$es screen = _Translations$invite$screen$es._(_root);
+	@override late final _Translations$invite$field$es field = _Translations$invite$field$es._(_root);
+	@override String get alreadyMember => 'Ya tienes una cuenta: esta invitación es para los nuevos miembros.';
+}
+
 // Path: settings
 class _Translations$settings$es extends Translations$settings$fr {
 	_Translations$settings$es._(TranslationsEs root) : this._root = root, super.internal(root);
@@ -3976,6 +3992,52 @@ class _Translations$gamification$collective$es extends Translations$gamification
 	);
 	@override String get noDisciples => 'El camino también se anda juntos: cuando acompañas a discípulos, su caminar de la semana aparecerá aquí, sin nombres.';
 	@override String get anonymous => 'Un total del grupo, sin nombres ni clasificación.';
+}
+
+// Path: invite.screen
+class _Translations$invite$screen$es extends Translations$invite$screen$fr {
+	_Translations$invite$screen$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Invitar a amigos';
+	@override String get discipleTitle => 'Invitar a un discípulo';
+	@override String get headline => 'Trae a tus hermanos y hermanas';
+	@override String get reward => '1 mes de Premium para ti y para él, en cuanto haya llenado 7 informes en su primer mes. Hasta 12 meses regalados al año.';
+	@override String get discipleHeadline => 'Acompaña a un nuevo discípulo';
+	@override String get discipleText => 'Tu futuro discípulo se registra con este enlace: te envía una solicitud de hacedor de discípulos, que aceptas con un toque. Tras su primera semana, un mes de Premium para cada uno.';
+	@override String get toDisciple => '¿Acompañas a alguien? Envía tu enlace de hacedor de discípulos';
+	@override String get shareButton => 'Compartir mi enlace';
+	@override String share({required Object link}) => 'Te invito a CMFI Connect, la app de la comunidad para anotar cada día tu camino con Dios. Regístrate con mi enlace: ${link}';
+	@override String discipleShare({required Object link}) => 'Te invito a CMFI Connect para acompañarte en tu camino con Dios. Regístrate con este enlace y elígeme como hacedor de discípulos: ${link}';
+	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: '${n} persona invitada',
+		other: '${n} personas invitadas',
+	);
+	@override String active({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: '${n} hizo su primera semana',
+		other: '${n} hicieron su primera semana',
+	);
+	@override String months({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: '${n} mes recibido este año de ${max}',
+		other: '${n} meses recibidos este año de ${max}',
+	);
+}
+
+// Path: invite.field
+class _Translations$invite$field$es extends Translations$invite$field$fr {
+	_Translations$invite$field$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => '¿Quién te invitó?';
+	@override String get hint => 'su seudónimo, por ejemplo paul.ngono';
+	@override String found({required Object name}) => 'Invitado por ${name}';
+	@override String get unknown => 'Seudónimo no encontrado';
+	@override String disciple({required Object name}) => '${name} será mi hacedor de discípulos · verá mis informes';
+	@override String request({required Object name}) => '${name} recibirá tu solicitud.';
 }
 
 // Path: games.journey
@@ -7198,6 +7260,29 @@ extension on TranslationsEs {
 			'me.nextStep' => ({required Object name}) => 'siguiente: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} por volver a contactar',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} persona', other: '${n} personas', ), 
+			'invite.menuTitle' => 'Invitar a amigos',
+			'invite.menuSubtitle' => '1 mes de Premium para cada uno tras su primera semana',
+			'invite.renameWarning' => 'Si lo cambias, los enlaces de invitación que ya enviaste dejarán de funcionar.',
+			'invite.screen.title' => 'Invitar a amigos',
+			'invite.screen.discipleTitle' => 'Invitar a un discípulo',
+			'invite.screen.headline' => 'Trae a tus hermanos y hermanas',
+			'invite.screen.reward' => '1 mes de Premium para ti y para él, en cuanto haya llenado 7 informes en su primer mes. Hasta 12 meses regalados al año.',
+			'invite.screen.discipleHeadline' => 'Acompaña a un nuevo discípulo',
+			'invite.screen.discipleText' => 'Tu futuro discípulo se registra con este enlace: te envía una solicitud de hacedor de discípulos, que aceptas con un toque. Tras su primera semana, un mes de Premium para cada uno.',
+			'invite.screen.toDisciple' => '¿Acompañas a alguien? Envía tu enlace de hacedor de discípulos',
+			'invite.screen.shareButton' => 'Compartir mi enlace',
+			'invite.screen.share' => ({required Object link}) => 'Te invito a CMFI Connect, la app de la comunidad para anotar cada día tu camino con Dios. Regístrate con mi enlace: ${link}',
+			'invite.screen.discipleShare' => ({required Object link}) => 'Te invito a CMFI Connect para acompañarte en tu camino con Dios. Regístrate con este enlace y elígeme como hacedor de discípulos: ${link}',
+			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} persona invitada', other: '${n} personas invitadas', ), 
+			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} hizo su primera semana', other: '${n} hicieron su primera semana', ), 
+			'invite.screen.months' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} mes recibido este año de ${max}', other: '${n} meses recibidos este año de ${max}', ), 
+			'invite.field.label' => '¿Quién te invitó?',
+			'invite.field.hint' => 'su seudónimo, por ejemplo paul.ngono',
+			'invite.field.found' => ({required Object name}) => 'Invitado por ${name}',
+			'invite.field.unknown' => 'Seudónimo no encontrado',
+			'invite.field.disciple' => ({required Object name}) => '${name} será mi hacedor de discípulos · verá mis informes',
+			'invite.field.request' => ({required Object name}) => '${name} recibirá tu solicitud.',
+			'invite.alreadyMember' => 'Ya tienes una cuenta: esta invitación es para los nuevos miembros.',
 			'settings.analytics' => 'Ayudar a mejorar la app',
 			'settings.analyticsText' => 'Estadísticas de uso, sin tu nombre, tu número ni lo que escribes',
 			'settings.title' => 'Ajustes',

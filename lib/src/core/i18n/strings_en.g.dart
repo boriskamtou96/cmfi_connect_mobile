@@ -1281,6 +1281,40 @@ class _Translations$disciples$en extends Translations$disciples$fr {
 	@override String showAll({required Object n}) => 'See the other ${n}';
 	@override String get showLess => 'See less';
 	@override String overdueHidden({required Object n}) => '${n} don\'t share their reports: nothing is known about them.';
+	@override String get toSee => 'To look at';
+	@override String get lastToday => 'Report filled in today';
+	@override String get lastYesterday => 'Report filled in yesterday';
+	@override String lastAgo({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'Last report ${n} day ago',
+		other: 'Last report ${n} days ago',
+	);
+	@override String presence({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		zero: 'No day filled in over the last 14',
+		one: '${n} day filled in over the last 14',
+		other: '${n} days filled in over the last 14',
+	);
+	@override String get threshold => 'No report for';
+	@override String thresholdLabel({required Object days}) => 'No report for ${days}';
+	@override String thresholdDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} day',
+		other: '${n} days',
+	);
+	@override String get monthTitle => 'Last 30 days';
+	@override String filledOf30({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		zero: 'No day filled in out of 30',
+		one: '${n} day filled in out of 30',
+		other: '${n} days filled in out of 30',
+	);
+	@override String streakDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n}-day streak',
+		other: '${n}-day streak',
+	);
+	@override String withGoals({required Object items, required Object percent}) => '${items} · goals ${percent} %';
+	@override String noReportDay({required Object date}) => '${date} · no report';
+	@override String noReportDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} day without a report',
+		other: '${n} days without a report',
+	);
 }
 
 // Path: weekStory
@@ -7167,6 +7201,20 @@ extension on TranslationsEn {
 			'disciples.showAll' => ({required Object n}) => 'See the other ${n}',
 			'disciples.showLess' => 'See less',
 			'disciples.overdueHidden' => ({required Object n}) => '${n} don\'t share their reports: nothing is known about them.',
+			'disciples.toSee' => 'To look at',
+			'disciples.lastToday' => 'Report filled in today',
+			'disciples.lastYesterday' => 'Report filled in yesterday',
+			'disciples.lastAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Last report ${n} day ago', other: 'Last report ${n} days ago', ), 
+			'disciples.presence' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, zero: 'No day filled in over the last 14', one: '${n} day filled in over the last 14', other: '${n} days filled in over the last 14', ), 
+			'disciples.threshold' => 'No report for',
+			'disciples.thresholdLabel' => ({required Object days}) => 'No report for ${days}',
+			'disciples.thresholdDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} day', other: '${n} days', ), 
+			'disciples.monthTitle' => 'Last 30 days',
+			'disciples.filledOf30' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, zero: 'No day filled in out of 30', one: '${n} day filled in out of 30', other: '${n} days filled in out of 30', ), 
+			'disciples.streakDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n}-day streak', other: '${n}-day streak', ), 
+			'disciples.withGoals' => ({required Object items, required Object percent}) => '${items} · goals ${percent} %',
+			'disciples.noReportDay' => ({required Object date}) => '${date} · no report',
+			'disciples.noReportDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} day without a report', other: '${n} days without a report', ), 
 			'weekStory.title' => 'Your week with God',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} to ${to}',
 			'weekStory.intro' => 'Look back on what you lived with the Lord this week.',
@@ -7437,6 +7485,8 @@ extension on TranslationsEn {
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} edition', other: '${n} editions', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'See the message of ${name}', other: 'See all ${n} messages of ${name}', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 more message, outside this edition', other: '${n} more messages, outside this edition', ), 
+			_ => null,
+		} ?? switch (path) {
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Download this message', other: 'Download the ${n} messages', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Download the missing message', other: 'Download the ${n} missing messages', ), 
 			'teachings.batchTitle' => 'Keep on your phone?',
@@ -7451,8 +7501,6 @@ extension on TranslationsEn {
 			'teachings.sizeMb' => ({required Object n}) => '${n} MB',
 			'teachings.sizeGb' => ({required Object n}) => '${n} GB',
 			'teachings.daysCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} day', other: '${n} days', ), 
-			_ => null,
-		} ?? switch (path) {
 			'teachings.andOthers' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${name} and 1 other', other: '${name} and ${n} others', ), 
 			'teachings.showCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Show ${n} message', other: 'Show ${n} messages', ), 
 			'teachings.searchOpen' => 'Search',
@@ -7951,6 +7999,8 @@ extension on TranslationsEn {
 			'games.journey.places.6' => 'The tabernacle',
 			'games.journey.places.7' => 'Kadesh',
 			'games.journey.places.8' => 'The plains of Moab',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.places.9' => 'The Jordan',
 			'games.journey.places.10' => 'Jericho',
 			'games.journey.places.11' => 'Canaan',
@@ -7965,8 +8015,6 @@ extension on TranslationsEn {
 			'games.journey.stories.8' => 'Before they go in, Moses reminds Israel to love God.',
 			'games.journey.stories.9' => 'The river stops before the ark of the covenant.',
 			'games.journey.stories.10' => 'Seven days of marching, and the walls fall.',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.stories.11' => 'The promised land: God has kept all his words.',
 			'games.journey.won' => 'Stage cleared!',
 			'games.journey.finished' => 'You have entered Canaan!',

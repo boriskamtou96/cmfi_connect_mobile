@@ -1,19 +1,54 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../core/i18n/strings.g.dart';
 import '../../../../core/network/app_exception_message.dart';
+import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/utils/date_extensions.dart';
+import '../../../../core/widgets/adaptive_menus.dart';
 import '../../../../core/widgets/app_toast.dart';
+import '../../../../core/widgets/menu_tile.dart';
+import '../../../../core/widgets/section_card.dart';
+import '../../../../routing/app_router.dart';
 import '../../../members/presentation/widgets/member_avatar.dart';
 import '../../application/overdue.dart';
+import '../../application/received_reports.dart';
 import '../../domain/overdue.dart';
 import '../../infrastructure/disciples_api.dart';
 
-/// On top of Mes disciples: who hasn't filled their report for [overdueThresholds]
-/// days, with a reminder (a push) in one touch, to one or to all.
+/// On top of Mes disciples, « À voir »: the reports the disciples sent in the
+/// app, then who hasn't filled their report for a few days ([overdueThresholds],
+/// picked in a sheet), with a reminder (a push) in one touch, to one or to
+/// all. One card, read before the list.
+class ToSeeSection extends ConsumerWidget {
+  const ToSeeSection({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.t.received;
+    final unread = ref.watch(receivedReportsUnreadProvider);
+
+    return SectionCard(
+      children: [
+        MenuTile(
+          icon: AppIcons.receivedReportsTile,
+          title: t.title,
+          subtitle: unread > 0 ? t.unreadCount(n: unread) : t.subtitle,
+          subtitleStrong: unread > 0,
+          trailing: unread > 0 ? MenuBadge(unread) : null,
+          onTap: () => context.router.push(const ReceivedReportsRoute()),
+        ),
+        const OverdueSection(),
+      ],
+    );
+  }
+}
+
+/// Who hasn't filled their report for the threshold picked, with a reminder
+/// to one or to all. Nothing while it loads, or when nobody shares.
 class OverdueSection extends HookConsumerWidget {
   const OverdueSection({super.key});
 
@@ -50,107 +85,135 @@ class OverdueSection extends HookConsumerWidget {
       } on Object catch (error) {
         toast.error(userMessageFor(error, strings));
       } finally {
-        busy.value = false;
+        if (context.mounted) {
+          busy.value = false;
+        }
+      }
+    }
+
+    Future<void> pickThreshold() async {
+      final picked = await showActionSheet<int>(
+        context,
+        title: t.threshold,
+        actions: [
+          for (final value in overdueThresholds)
+            AdaptiveAction(
+              value: value,
+              label: t.thresholdDays(n: value),
+              selected: value == days.value,
+            ),
+        ],
+      );
+      if (picked != null && picked != days.value) {
+        days.value = picked;
+        expanded.value = false;
       }
     }
 
     final late = overdue.overdue;
     final visible = expanded.value ? late : late.take(_shown).toList();
     final canNudge = late.where((d) => d.canNudge).length;
+    final muted = TextStyle(fontSize: 13, color: scheme.onSurfaceVariant);
 
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(
         AppSpacing.lg,
+        AppSpacing.md,
         AppSpacing.sm,
-        AppSpacing.lg,
-        0,
+        AppSpacing.md,
       ),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: scheme.surface,
-          border: Border.all(color: scheme.outlineVariant),
-          borderRadius: BorderRadius.circular(AppRadius.xl),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      late.isEmpty
-                          ? t.upToDateTitle
-                          : t.overdueTitle(n: late.length),
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
+              Expanded(
+                child: Text(
+                  late.isEmpty
+                      ? t.upToDateTitle
+                      : t.overdueTitle(n: late.length),
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              // the threshold, one quiet button (three chips broke the title
+              // at large text sizes)
+              Tooltip(
+                message: t.thresholdLabel(days: t.thresholdDays(n: days.value)),
+                excludeFromSemantics: true,
+                child: Semantics(
+                  button: true,
+                  label: t.thresholdLabel(days: t.thresholdDays(n: days.value)),
+                  excludeSemantics: true,
+                  child: TextButton(
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size(0, 48),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.sm,
                       ),
                     ),
-                  ),
-                  for (final value in overdueThresholds) ...[
-                    const SizedBox(width: 6),
-                    ChoiceChip(
-                      label: Text(t.daysShort(n: value)),
-                      selected: days.value == value,
-                      visualDensity: VisualDensity.compact,
-                      onSelected: (_) {
-                        days.value = value;
-                        expanded.value = false;
-                      },
+                    onPressed: pickThreshold,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(t.daysShort(n: days.value)),
+                        const SizedBox(width: AppSpacing.xs),
+                        const Icon(AppIcons.chevronDown, size: 16),
+                      ],
                     ),
-                  ],
-                ],
+                  ),
+                ),
               ),
-              if (late.isEmpty) ...[
-                const SizedBox(height: AppSpacing.sm),
-                Text(
-                  t.upToDate,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: scheme.onSurfaceVariant,
-                  ),
-                ),
-              ],
-              for (final disciple in visible)
-                _LateRow(
-                  disciple: disciple,
-                  busy: busy.value,
-                  onRemind: () => remind([disciple.authorityId]),
-                ),
-              if (late.length > _shown)
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: TextButton(
-                    onPressed: () => expanded.value = !expanded.value,
-                    child: Text(
-                      expanded.value
-                          ? t.showLess
-                          : t.showAll(n: late.length - _shown),
-                    ),
-                  ),
-                ),
-              if (canNudge > 1) ...[
-                const SizedBox(height: AppSpacing.sm),
-                FilledButton.tonal(
-                  onPressed: busy.value ? null : () => remind(const []),
-                  child: Text(t.remindAll),
-                ),
-              ],
-              if (overdue.notSharing > 0) ...[
-                const SizedBox(height: AppSpacing.sm),
-                Text(
-                  t.overdueHidden(n: overdue.notSharing),
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: scheme.onSurfaceVariant,
-                  ),
-                ),
-              ],
             ],
           ),
-        ),
+          if (late.isEmpty)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
+              child: Text(t.upToDate, style: muted),
+            ),
+          for (final disciple in visible)
+            _LateRow(
+              disciple: disciple,
+              busy: busy.value,
+              onRemind: () => remind([disciple.authorityId]),
+            ),
+          if (late.length > _shown || canNudge > 1)
+            Padding(
+              padding: const EdgeInsets.only(top: AppSpacing.xs),
+              child: Wrap(
+                spacing: AppSpacing.sm,
+                children: [
+                  if (canNudge > 1)
+                    TextButton.icon(
+                      onPressed: busy.value ? null : () => remind(const []),
+                      icon: const Icon(AppIcons.reminder, size: 18),
+                      label: Text(t.remindAll),
+                    ),
+                  if (late.length > _shown)
+                    TextButton(
+                      onPressed: () => expanded.value = !expanded.value,
+                      child: Text(
+                        expanded.value
+                            ? t.showLess
+                            : t.showAll(n: late.length - _shown),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          if (overdue.notSharing > 0)
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                0,
+                AppSpacing.sm,
+                AppSpacing.sm,
+                0,
+              ),
+              child: Text(t.overdueHidden(n: overdue.notSharing), style: muted),
+            ),
+        ],
       ),
     );
   }
@@ -176,13 +239,18 @@ class _LateRow extends StatelessWidget {
     final since = disciple.daysSince;
 
     return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.md),
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        0,
+        AppSpacing.sm,
+        AppSpacing.sm,
+        0,
+      ),
       child: Row(
         children: [
           MemberAvatar(
             initials: member.initials,
             photo: member.avatar,
-            size: 36,
+            size: 40,
           ),
           const SizedBox(width: AppSpacing.md),
           Expanded(
@@ -191,8 +259,6 @@ class _LateRow extends StatelessWidget {
               children: [
                 Text(
                   member.fullName,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
@@ -210,12 +276,13 @@ class _LateRow extends StatelessWidget {
               ],
             ),
           ),
+          const SizedBox(width: AppSpacing.sm),
           if (disciple.canNudge)
             OutlinedButton(
               // the theme's buttons fill the width: this one fits its text
               style: OutlinedButton.styleFrom(
                 minimumSize: const Size(0, 40),
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
               ),
               onPressed: busy ? null : onRemind,
               child: Text(t.remind),

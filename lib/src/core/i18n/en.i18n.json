@@ -2221,7 +2221,41 @@
     "remindNone": "Already reminded today.",
     "showAll": "See the other {n}",
     "showLess": "See less",
-    "overdueHidden": "{n} don't share their reports: nothing is known about them."
+    "overdueHidden": "{n} don't share their reports: nothing is known about them.",
+    "toSee": "To look at",
+    "lastToday": "Report filled in today",
+    "lastYesterday": "Report filled in yesterday",
+    "lastAgo(plural, param=n)": {
+      "one": "Last report {n} day ago",
+      "other": "Last report {n} days ago"
+    },
+    "presence(plural, param=n)": {
+      "zero": "No day filled in over the last 14",
+      "one": "{n} day filled in over the last 14",
+      "other": "{n} days filled in over the last 14"
+    },
+    "threshold": "No report for",
+    "thresholdLabel": "No report for {days}",
+    "thresholdDays(plural, param=n)": {
+      "one": "{n} day",
+      "other": "{n} days"
+    },
+    "monthTitle": "Last 30 days",
+    "filledOf30(plural, param=n)": {
+      "zero": "No day filled in out of 30",
+      "one": "{n} day filled in out of 30",
+      "other": "{n} days filled in out of 30"
+    },
+    "streakDays(plural, param=n)": {
+      "one": "{n}-day streak",
+      "other": "{n}-day streak"
+    },
+    "withGoals": "{items} · goals {percent} %",
+    "noReportDay": "{date} · no report",
+    "noReportDays(plural, param=n)": {
+      "one": "{n} day without a report",
+      "other": "{n} days without a report"
+    }
   },
   "weekStory": {
     "title": "Your week with God",

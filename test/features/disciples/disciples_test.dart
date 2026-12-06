@@ -19,6 +19,7 @@ import 'package:cmfi_connect/src/features/reports/presentation/widgets/entry_she
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/intl.dart';
 
 import '../../helpers/fakes.dart';
 import '../../helpers/pump_app.dart';
@@ -93,10 +94,15 @@ void main() {
       );
       expect(api.overdueAsked.last, 3);
 
-      // a longer wait
-      await tester.tap(find.text('7 j'));
+      // a longer wait, picked in a sheet
+      await tester.tap(
+        find.bySemanticsLabel('Sans compte rendu depuis 3 jours'),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('7 jours'));
       await tester.pumpAndSettle();
       expect(api.overdueAsked.last, 7);
+      expect(find.text('7 j'), findsOneWidget);
 
       // one touch for one disciple, one for all
       await tester.tap(find.text('Rappeler').first);
@@ -133,9 +139,13 @@ void main() {
       expect(find.byType(DisciplesScreen), findsOneWidget);
       expect(app.disciplesApi.asked.last, today());
       expect(find.text('Paul Ndi'), findsOneWidget);
-      // only who they are: their days are on their page
-      expect(find.textContaining('jours remplis'), findsNothing);
-      expect(find.textContaining("d'affilée"), findsNothing);
+      // their last report and their last 14 days, as dots: never a score
+      expect(find.text('Compte rendu rempli hier'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(RegExp('13 jours remplis sur les 14 derniers')),
+        findsOneWidget,
+      );
+      expect(find.textContaining('%'), findsNothing);
 
       expect(find.text('Marie'), findsOneWidget);
       expect(find.text('Ne partage pas ses comptes rendus'), findsOneWidget);
@@ -215,6 +225,14 @@ void main() {
         ),
     ];
 
+    // the page's own scrollable, not the search field's
+    Finder list() => find
+        .descendant(
+          of: find.byType(CustomScrollView),
+          matching: find.byType(Scrollable),
+        )
+        .first;
+
     Future<TestApp> openMany(WidgetTester tester, int n) async {
       final app = await pumpApp(
         tester,
@@ -239,18 +257,18 @@ void main() {
       await tester.scrollUntilVisible(
         find.text('Membre N25'),
         400,
-        scrollable: find.byType(Scrollable).last,
+        scrollable: list(),
       );
       expect(app.disciplesApi.pages.last, (search: '', page: 2));
 
       await tester.scrollUntilVisible(
         find.text('Membre N45'),
         200,
-        scrollable: find.byType(Scrollable).last,
+        scrollable: list(),
       );
       expect(app.disciplesApi.pages.last, (search: '', page: 3));
       // all there: nothing more asked
-      await tester.drag(find.byType(Scrollable).last, const Offset(0, -2000));
+      await tester.drag(list(), const Offset(0, -2000));
       await tester.pumpAndSettle();
       expect(app.disciplesApi.pages.where((asked) => asked.page == 4), isEmpty);
     });
@@ -274,7 +292,7 @@ void main() {
       await tester.scrollUntilVisible(
         find.text('Membre N45'),
         200,
-        scrollable: find.byType(Scrollable).last,
+        scrollable: list(),
       );
       expect(find.text('Membre N45'), findsOneWidget);
 
@@ -349,11 +367,16 @@ void main() {
       return app;
     }
 
-    testWidgets('disciple maker or authority', (tester) async {
+    testWidgets('disciple maker or authority: only the authority is said on '
+        'the list, both on their page', (tester) async {
       await openDisciples(tester);
 
-      expect(find.text('Tu es son faiseur de disciples'), findsOneWidget);
+      expect(find.text('Tu es son faiseur de disciples'), findsNothing);
       expect(find.text("Tu es l'une de ses autorités"), findsOneWidget);
+
+      await tester.tap(find.text('Paul'));
+      await tester.pumpAndSettle();
+      expect(find.text('Tu es son faiseur de disciples'), findsOneWidget);
     });
 
     testWidgets('a touch opens their days: the items with their values and '
@@ -365,8 +388,13 @@ void main() {
 
       expect(app.disciplesApi.ranges.single.id, 11);
       expect(app.disciplesApi.ranges.single.from, daysAgo(29));
-      expect(find.text('Objectifs 75 %'), findsOneWidget);
-      expect(find.text('8 sur 12 éléments · 67 %'), findsOneWidget);
+      // their last 30 days at a glance
+      expect(find.text('30 derniers jours'), findsOneWidget);
+      expect(find.text('1 jour rempli sur 30'), findsOneWidget);
+      expect(
+        find.text('8 sur 12 éléments · 67 % · objectifs 75 %'),
+        findsOneWidget,
+      );
       expect(find.text('Lecture biblique'), findsOneWidget);
       expect(find.text('3 chapitres'), findsOneWidget);
       expect(find.text('Évangélisation au marché'), findsOneWidget);
@@ -392,6 +420,8 @@ void main() {
         scrollable: find.byType(Scrollable).first,
       );
       expect(find.text('1 sur 12 éléments · 8 %'), findsOneWidget);
+      // the days between, without a report
+      expect(find.text('39 jours sans compte rendu'), findsOneWidget);
     });
 
     testWidgets('filtered by date: the days of the period only, then all '
@@ -403,7 +433,7 @@ void main() {
       String typed(DateTime day) =>
           '${day.day.toString().padLeft(2, '0')}/'
           '${day.month.toString().padLeft(2, '0')}/${day.year}';
-      await tester.tap(find.text('Filtrer par date'));
+      await tester.tap(find.byTooltip('Filtrer par date'));
       await tester.pumpAndSettle();
       // the square glyphs of the test font overflow Material's own header of
       // the picker (the export screen's picker does the same)
@@ -418,15 +448,17 @@ void main() {
       expect(app.disciplesApi.ranges.last.from, daysAgo(45));
       expect(app.disciplesApi.ranges.last.to, daysAgo(35));
       expect(find.text('1 sur 12 éléments · 8 %'), findsOneWidget);
-      expect(find.text('8 sur 12 éléments · 67 %'), findsNothing);
+      expect(find.textContaining('8 sur 12 éléments'), findsNothing);
       expect(find.text('Voir les 30 jours précédents'), findsNothing);
+      // a period of its own: no day without a report invented around it
+      expect(find.textContaining('sans compte rendu'), findsNothing);
       // nothing filled that day: each item at 0 with its unit
       expect(find.text('0 chapitre'), findsOneWidget);
 
       await tester.tap(find.byTooltip('Retirer le filtre'));
       await tester.pumpAndSettle();
-      expect(find.text('8 sur 12 éléments · 67 %'), findsOneWidget);
-      expect(find.text('Filtrer par date'), findsOneWidget);
+      expect(find.textContaining('8 sur 12 éléments'), findsOneWidget);
+      expect(find.byType(InputChip), findsNothing);
     });
 
     testWidgets('a week sent in the app: new in Plus, opened, encouraged', (
@@ -457,8 +489,8 @@ void main() {
       expect(find.text('Paul'), findsOneWidget);
       expect(find.bySemanticsLabel(RegExp('Nouveau')), findsOneWidget);
 
-      // « Voir »: their days, and it is no longer new
-      await tester.tap(find.text('Voir'));
+      // a touch on the card: their days, and it is no longer new
+      await tester.tap(find.text('Paul'));
       await tester.pumpAndSettle();
       expect(app.disciplesApi.opened, [5]);
       expect(find.text('Lecture biblique'), findsOneWidget);
@@ -496,6 +528,36 @@ void main() {
         find.textContaining('Aucun compte rendu reçu pour l'),
         findsOneWidget,
       );
+    });
+
+    testWidgets('a day without a report is named, today not counted', (
+      tester,
+    ) async {
+      final api = FakeDisciplesApi([paul])
+        ..reportsOf[11] = reports.copyWith(
+          days: [
+            DiscipleDay(date: daysAgo(2), filled: 2, total: 12),
+            DiscipleDay(date: daysAgo(5), filled: 3, total: 12),
+          ],
+        );
+      await pumpApp(tester, token: 't', disciplesApi: api);
+      await openMenu(tester);
+      await scrollTo(tester, find.text('Mes disciples'));
+      await tester.tap(find.text('Mes disciples'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Paul'));
+      await tester.pumpAndSettle();
+
+      final yesterday = DateFormat('EEEE d MMMM', 'fr').format(daysAgo(1));
+      expect(
+        find.text(
+          '${yesterday[0].toUpperCase()}${yesterday.substring(1)} · '
+          'pas de compte rendu',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('2 jours sans compte rendu'), findsOneWidget);
+      expect(find.text('2 jours remplis sur 30'), findsOneWidget);
     });
 
     testWidgets('they stopped sharing meanwhile: said', (tester) async {

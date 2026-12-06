@@ -1279,6 +1279,38 @@ class _Translations$disciples$hi extends Translations$disciples$fr {
 	@override String showAll({required Object n}) => 'बाकी ${n} देखो';
 	@override String get showLess => 'कम दिखाओ';
 	@override String overdueHidden({required Object n}) => '${n} अपनी रिपोर्ट साझा नहीं करते: कुछ पता नहीं।';
+	@override String get toSee => 'देखने के लिए';
+	@override String get lastToday => 'आज रिपोर्ट भरी';
+	@override String get lastYesterday => 'कल रिपोर्ट भरी';
+	@override String lastAgo({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: 'आख़िरी रिपोर्ट ${n} दिन पहले',
+		other: 'आख़िरी रिपोर्ट ${n} दिन पहले',
+	);
+	@override String presence({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: 'पिछले 14 में से ${n} दिन भरा',
+		other: 'पिछले 14 में से ${n} दिन भरे',
+	);
+	@override String get threshold => 'कब से रिपोर्ट नहीं';
+	@override String thresholdLabel({required Object days}) => '${days} से रिपोर्ट नहीं';
+	@override String thresholdDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} दिन',
+		other: '${n} दिन',
+	);
+	@override String get monthTitle => 'पिछले 30 दिन';
+	@override String filledOf30({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '30 में से ${n} दिन भरा',
+		other: '30 में से ${n} दिन भरे',
+	);
+	@override String streakDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: 'लगातार ${n} दिन',
+		other: 'लगातार ${n} दिन',
+	);
+	@override String withGoals({required Object items, required Object percent}) => '${items} · लक्ष्य ${percent} %';
+	@override String noReportDay({required Object date}) => '${date} · कोई रिपोर्ट नहीं';
+	@override String noReportDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} दिन बिना रिपोर्ट',
+		other: '${n} दिन बिना रिपोर्ट',
+	);
 }
 
 // Path: weekStory
@@ -7165,6 +7197,20 @@ extension on TranslationsHi {
 			'disciples.showAll' => ({required Object n}) => 'बाकी ${n} देखो',
 			'disciples.showLess' => 'कम दिखाओ',
 			'disciples.overdueHidden' => ({required Object n}) => '${n} अपनी रिपोर्ट साझा नहीं करते: कुछ पता नहीं।',
+			'disciples.toSee' => 'देखने के लिए',
+			'disciples.lastToday' => 'आज रिपोर्ट भरी',
+			'disciples.lastYesterday' => 'कल रिपोर्ट भरी',
+			'disciples.lastAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'आख़िरी रिपोर्ट ${n} दिन पहले', other: 'आख़िरी रिपोर्ट ${n} दिन पहले', ), 
+			'disciples.presence' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'पिछले 14 में से ${n} दिन भरा', other: 'पिछले 14 में से ${n} दिन भरे', ), 
+			'disciples.threshold' => 'कब से रिपोर्ट नहीं',
+			'disciples.thresholdLabel' => ({required Object days}) => '${days} से रिपोर्ट नहीं',
+			'disciples.thresholdDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दिन', other: '${n} दिन', ), 
+			'disciples.monthTitle' => 'पिछले 30 दिन',
+			'disciples.filledOf30' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '30 में से ${n} दिन भरा', other: '30 में से ${n} दिन भरे', ), 
+			'disciples.streakDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'लगातार ${n} दिन', other: 'लगातार ${n} दिन', ), 
+			'disciples.withGoals' => ({required Object items, required Object percent}) => '${items} · लक्ष्य ${percent} %',
+			'disciples.noReportDay' => ({required Object date}) => '${date} · कोई रिपोर्ट नहीं',
+			'disciples.noReportDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दिन बिना रिपोर्ट', other: '${n} दिन बिना रिपोर्ट', ), 
 			'weekStory.title' => 'परमेश्वर के साथ तुम्हारा हफ़्ता',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} से ${to} तक',
 			'weekStory.intro' => 'इस हफ़्ते प्रभु के साथ जो जिया, उसे फिर से देखो।',
@@ -7435,6 +7481,8 @@ extension on TranslationsHi {
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} संस्करण', other: '${n} संस्करण', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${name} का संदेश देखें', other: '${name} के सभी ${n} संदेश देखें', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'इस संस्करण के बाहर ${n} और संदेश', other: 'इस संस्करण के बाहर ${n} और संदेश', ), 
+			_ => null,
+		} ?? switch (path) {
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'यह संदेश डाउनलोड करें', other: 'सभी ${n} संदेश डाउनलोड करें', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'बचा हुआ संदेश डाउनलोड करें', other: 'बचे हुए ${n} संदेश डाउनलोड करें', ), 
 			'teachings.batchTitle' => 'अपने फ़ोन पर रखें?',
@@ -7449,8 +7497,6 @@ extension on TranslationsHi {
 			'teachings.sizeMb' => ({required Object n}) => '${n} MB',
 			'teachings.sizeGb' => ({required Object n}) => '${n} GB',
 			'teachings.daysCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दिन', other: '${n} दिन', ), 
-			_ => null,
-		} ?? switch (path) {
 			'teachings.andOthers' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${name} और 1 अन्य', other: '${name} और ${n} अन्य', ), 
 			'teachings.showCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} संदेश दिखाएँ', other: '${n} संदेश दिखाएँ', ), 
 			'teachings.searchOpen' => 'खोजें',
@@ -7949,6 +7995,8 @@ extension on TranslationsHi {
 			'games.journey.places.6' => 'मिलापवाला तम्बू',
 			'games.journey.places.7' => 'कादेश',
 			'games.journey.places.8' => 'मोआब के अराबा',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.places.9' => 'यरदन',
 			'games.journey.places.10' => 'यरीहो',
 			'games.journey.places.11' => 'कनान',
@@ -7963,8 +8011,6 @@ extension on TranslationsHi {
 			'games.journey.stories.8' => 'प्रवेश से पहले मूसा इस्राएल को परमेश्वर से प्रेम रखना याद दिलाता है।',
 			'games.journey.stories.9' => 'वाचा के सन्दूक के सामने नदी रुक जाती है।',
 			'games.journey.stories.10' => 'सात दिन की परिक्रमा, और शहरपनाह गिर जाती है।',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.stories.11' => 'प्रतिज्ञा का देश: परमेश्वर ने अपनी हर बात पूरी की।',
 			'games.journey.won' => 'पड़ाव पार हुआ!',
 			'games.journey.finished' => 'तुम कनान में पहुँच गए!',

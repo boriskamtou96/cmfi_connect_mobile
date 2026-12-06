@@ -2220,7 +2220,41 @@
     "remindNone": "Déjà rappelés aujourd'hui.",
     "showAll": "Voir les {n} autres",
     "showLess": "Voir moins",
-    "overdueHidden": "{n} ne partage pas ses comptes rendus : on ne peut pas savoir."
+    "overdueHidden": "{n} ne partage pas ses comptes rendus : on ne peut pas savoir.",
+    "toSee": "À voir",
+    "lastToday": "Compte rendu rempli aujourd'hui",
+    "lastYesterday": "Compte rendu rempli hier",
+    "lastAgo(plural, param=n)": {
+      "one": "Dernier compte rendu il y a {n} jour",
+      "other": "Dernier compte rendu il y a {n} jours"
+    },
+    "presence(plural, param=n)": {
+      "zero": "Aucun jour rempli sur les 14 derniers",
+      "one": "{n} jour rempli sur les 14 derniers",
+      "other": "{n} jours remplis sur les 14 derniers"
+    },
+    "threshold": "Sans compte rendu depuis",
+    "thresholdLabel": "Sans compte rendu depuis {days}",
+    "thresholdDays(plural, param=n)": {
+      "one": "{n} jour",
+      "other": "{n} jours"
+    },
+    "monthTitle": "30 derniers jours",
+    "filledOf30(plural, param=n)": {
+      "zero": "Aucun jour rempli sur 30",
+      "one": "{n} jour rempli sur 30",
+      "other": "{n} jours remplis sur 30"
+    },
+    "streakDays(plural, param=n)": {
+      "one": "série de {n} jour",
+      "other": "série de {n} jours"
+    },
+    "withGoals": "{items} · objectifs {percent} %",
+    "noReportDay": "{date} · pas de compte rendu",
+    "noReportDays(plural, param=n)": {
+      "one": "{n} jour sans compte rendu",
+      "other": "{n} jours sans compte rendu"
+    }
   },
   "weekStory": {
     "title": "Ta semaine avec Dieu",

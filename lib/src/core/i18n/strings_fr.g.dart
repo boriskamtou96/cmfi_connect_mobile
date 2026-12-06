@@ -2714,6 +2714,68 @@ class Translations$disciples$fr {
 
 	/// fr: '{n} ne partage pas ses comptes rendus : on ne peut pas savoir.'
 	String overdueHidden({required Object n}) => '${n} ne partage pas ses comptes rendus : on ne peut pas savoir.';
+
+	/// fr: 'À voir'
+	String get toSee => 'À voir';
+
+	/// fr: 'Compte rendu rempli aujourd'hui'
+	String get lastToday => 'Compte rendu rempli aujourd\'hui';
+
+	/// fr: 'Compte rendu rempli hier'
+	String get lastYesterday => 'Compte rendu rempli hier';
+
+	/// fr: '(one) {Dernier compte rendu il y a {n} jour} (other) {Dernier compte rendu il y a {n} jours}'
+	String lastAgo({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: 'Dernier compte rendu il y a ${n} jour',
+		other: 'Dernier compte rendu il y a ${n} jours',
+	);
+
+	/// fr: '(zero) {Aucun jour rempli sur les 14 derniers} (one) {{n} jour rempli sur les 14 derniers} (other) {{n} jours remplis sur les 14 derniers}'
+	String presence({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		zero: 'Aucun jour rempli sur les 14 derniers',
+		one: '${n} jour rempli sur les 14 derniers',
+		other: '${n} jours remplis sur les 14 derniers',
+	);
+
+	/// fr: 'Sans compte rendu depuis'
+	String get threshold => 'Sans compte rendu depuis';
+
+	/// fr: 'Sans compte rendu depuis {days}'
+	String thresholdLabel({required Object days}) => 'Sans compte rendu depuis ${days}';
+
+	/// fr: '(one) {{n} jour} (other) {{n} jours}'
+	String thresholdDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: '${n} jour',
+		other: '${n} jours',
+	);
+
+	/// fr: '30 derniers jours'
+	String get monthTitle => '30 derniers jours';
+
+	/// fr: '(zero) {Aucun jour rempli sur 30} (one) {{n} jour rempli sur 30} (other) {{n} jours remplis sur 30}'
+	String filledOf30({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		zero: 'Aucun jour rempli sur 30',
+		one: '${n} jour rempli sur 30',
+		other: '${n} jours remplis sur 30',
+	);
+
+	/// fr: '(one) {série de {n} jour} (other) {série de {n} jours}'
+	String streakDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: 'série de ${n} jour',
+		other: 'série de ${n} jours',
+	);
+
+	/// fr: '{items} · objectifs {percent} %'
+	String withGoals({required Object items, required Object percent}) => '${items} · objectifs ${percent} %';
+
+	/// fr: '{date} · pas de compte rendu'
+	String noReportDay({required Object date}) => '${date} · pas de compte rendu';
+
+	/// fr: '(one) {{n} jour sans compte rendu} (other) {{n} jours sans compte rendu}'
+	String noReportDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: '${n} jour sans compte rendu',
+		other: '${n} jours sans compte rendu',
+	);
 }
 
 // Path: weekStory
@@ -12380,6 +12442,20 @@ extension on Translations {
 			'disciples.showAll' => ({required Object n}) => 'Voir les ${n} autres',
 			'disciples.showLess' => 'Voir moins',
 			'disciples.overdueHidden' => ({required Object n}) => '${n} ne partage pas ses comptes rendus : on ne peut pas savoir.',
+			'disciples.toSee' => 'À voir',
+			'disciples.lastToday' => 'Compte rendu rempli aujourd\'hui',
+			'disciples.lastYesterday' => 'Compte rendu rempli hier',
+			'disciples.lastAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Dernier compte rendu il y a ${n} jour', other: 'Dernier compte rendu il y a ${n} jours', ), 
+			'disciples.presence' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, zero: 'Aucun jour rempli sur les 14 derniers', one: '${n} jour rempli sur les 14 derniers', other: '${n} jours remplis sur les 14 derniers', ), 
+			'disciples.threshold' => 'Sans compte rendu depuis',
+			'disciples.thresholdLabel' => ({required Object days}) => 'Sans compte rendu depuis ${days}',
+			'disciples.thresholdDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} jour', other: '${n} jours', ), 
+			'disciples.monthTitle' => '30 derniers jours',
+			'disciples.filledOf30' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, zero: 'Aucun jour rempli sur 30', one: '${n} jour rempli sur 30', other: '${n} jours remplis sur 30', ), 
+			'disciples.streakDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'série de ${n} jour', other: 'série de ${n} jours', ), 
+			'disciples.withGoals' => ({required Object items, required Object percent}) => '${items} · objectifs ${percent} %',
+			'disciples.noReportDay' => ({required Object date}) => '${date} · pas de compte rendu',
+			'disciples.noReportDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} jour sans compte rendu', other: '${n} jours sans compte rendu', ), 
 			'weekStory.title' => 'Ta semaine avec Dieu',
 			'weekStory.range' => ({required Object from, required Object to}) => 'Du ${from} au ${to}',
 			'weekStory.intro' => 'Revois ce que tu as vécu avec le Seigneur cette semaine.',
@@ -12650,6 +12726,8 @@ extension on Translations {
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} édition', other: '${n} éditions', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Voir le message de ${name}', other: 'Voir les ${n} messages de ${name}', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '1 autre message, hors de cette édition', other: '${n} autres messages, hors de cette édition', ), 
+			_ => null,
+		} ?? switch (path) {
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Télécharger ce message', other: 'Télécharger les ${n} messages', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Télécharger le message qui manque', other: 'Télécharger les ${n} messages qui manquent', ), 
 			'teachings.batchTitle' => 'Garder sur ton téléphone ?',
@@ -12664,8 +12742,6 @@ extension on Translations {
 			'teachings.sizeMb' => ({required Object n}) => '${n} Mo',
 			'teachings.sizeGb' => ({required Object n}) => '${n} Go',
 			'teachings.daysCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} jour', other: '${n} jours', ), 
-			_ => null,
-		} ?? switch (path) {
 			'teachings.andOthers' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${name} et 1 autre', other: '${name} et ${n} autres', ), 
 			'teachings.showCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Afficher ${n} message', other: 'Afficher ${n} messages', ), 
 			'teachings.searchOpen' => 'Rechercher',
@@ -13164,6 +13240,8 @@ extension on Translations {
 			'games.journey.places.6' => 'Le tabernacle',
 			'games.journey.places.7' => 'Kadès',
 			'games.journey.places.8' => 'Les plaines de Moab',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.places.9' => 'Le Jourdain',
 			'games.journey.places.10' => 'Jéricho',
 			'games.journey.places.11' => 'Canaan',
@@ -13178,8 +13256,6 @@ extension on Translations {
 			'games.journey.stories.8' => 'Avant d’entrer, Moïse rappelle à Israël d’aimer Dieu.',
 			'games.journey.stories.9' => 'Le fleuve s’arrête devant l’arche de l’alliance.',
 			'games.journey.stories.10' => 'Sept jours de marche, et les murs tombent.',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.stories.11' => 'Le pays promis : Dieu a tenu toutes ses paroles.',
 			'games.journey.won' => 'Étape franchie !',
 			'games.journey.finished' => 'Tu es entré en Canaan !',

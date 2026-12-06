@@ -8,24 +8,27 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../../../core/i18n/strings.g.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/theme/app_tones.dart';
+import '../../../core/utils/date_extensions.dart';
 import '../../../core/widgets/dove_mascot.dart';
 import '../../../core/widgets/error_view.dart';
-import '../../../core/widgets/menu_tile.dart';
 import '../../../core/widgets/section_card.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/sub_page.dart';
 import '../../../routing/app_router.dart';
 import '../../members/presentation/widgets/member_avatar.dart';
 import '../application/disciples.dart';
+import '../application/overdue.dart';
 import '../application/received_reports.dart';
 import '../domain/disciple.dart';
 import 'widgets/overdue_section.dart';
+import 'widgets/presence_strip.dart';
 
-/// Plus › Mes disciples: the members who chose the user as disciple maker or
-/// as another authority, each with how regular they are; a touch opens their
-/// reports (never their note), when they share them. A search on top, then
-/// the list, 20 at a time as it scrolls.
+/// « Vous » › Accompagnement › Mes disciples (the « Carnet », 06/12/2026):
+/// one page that scrolls as a whole. A search on top; « À voir », the reports
+/// received and who to remind; then the disciples in one grouped card, 20 at
+/// a time as it scrolls, each with their last report and their last 14 days
+/// (filled or not: never a score). A touch opens their reports (never their
+/// note), when they share them. Searching hides « À voir ».
 @RoutePage()
 class DisciplesScreen extends HookConsumerWidget {
   const DisciplesScreen({super.key});
@@ -44,148 +47,160 @@ class DisciplesScreen extends HookConsumerWidget {
       final timer = Timer(_searchDelay, () => search.value = typed.trim());
       return timer.cancel;
     }, [typed]);
+    final searching = typed.trim().isNotEmpty || search.value.isNotEmpty;
 
     final list = disciplesListProvider(search: search.value);
     final first = ref.watch(list);
 
     Future<void> refresh() async {
-      ref.invalidate(list);
+      ref
+        ..invalidate(list)
+        ..invalidate(overdueDisciplesProvider)
+        ..invalidate(receivedReportsProvider);
       await ref.read(list.future).then((_) {}, onError: (Object _) {});
     }
 
-    final searchField = Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(
-        AppSpacing.lg,
-        AppSpacing.sm,
-        AppSpacing.lg,
-        AppSpacing.md,
-      ),
-      child: TextField(
-        controller: searchController,
-        textInputAction: TextInputAction.search,
-        decoration: InputDecoration(
-          hintText: t.searchHint,
-          prefixIcon: const Icon(AppIcons.search),
-          suffixIcon: typed.isEmpty
-              ? null
-              : IconButton(
-                  tooltip: MaterialLocalizations.of(
-                    context,
-                  ).deleteButtonTooltip,
-                  icon: const Icon(AppIcons.close),
-                  onPressed: searchController.clear,
-                ),
-        ),
-      ),
-    );
-
     // nobody at all: no search to offer
-    if (first case AsyncData(
-      value: (items: [], total: 0),
-    ) when search.value.isEmpty && typed.isEmpty) {
+    if (first case AsyncData(value: (items: [], total: 0)) when !searching) {
       return SubPage(title: t.title, child: const _Empty());
     }
 
-    // the reports the disciples sent in the app (merged here from Plus)
-    final unread = ref.watch(receivedReportsUnreadProvider);
-    final receivedTile = Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(
-        AppSpacing.lg,
-        AppSpacing.sm,
-        AppSpacing.lg,
-        0,
-      ),
-      child: SectionCard(
-        children: [
-          MenuTile(
-            icon: AppIcons.receivedReportsTile,
-            title: context.t.received.title,
-            subtitle: unread > 0
-                ? context.t.received.unreadCount(n: unread)
-                : context.t.received.subtitle,
-            subtitleStrong: unread > 0,
-            trailing: unread > 0 ? MenuBadge(unread) : null,
-            onTap: () => context.router.push(const ReceivedReportsRoute()),
-          ),
-        ],
+    final searchField = TextField(
+      controller: searchController,
+      textInputAction: TextInputAction.search,
+      decoration: InputDecoration(
+        hintText: t.searchHint,
+        prefixIcon: const Icon(AppIcons.search),
+        suffixIcon: typed.isEmpty
+            ? null
+            : IconButton(
+                tooltip: MaterialLocalizations.of(context).deleteButtonTooltip,
+                icon: const Icon(AppIcons.close),
+                onPressed: searchController.clear,
+              ),
       ),
     );
 
     return SubPage(
       title: t.title,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // who is late and the reports received: they scroll on their own
-          // when tall, so the list below keeps room
-          ConstrainedBox(
-            constraints: BoxConstraints(
-              maxHeight: MediaQuery.sizeOf(context).height * 0.4,
-            ),
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [const OverdueSection(), receivedTile],
+      child: RefreshIndicator.adaptive(
+        onRefresh: refresh,
+        child: CustomScrollView(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          slivers: [
+            SliverPadding(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                AppSpacing.lg,
+                AppSpacing.sm,
+                AppSpacing.lg,
+                0,
               ),
-            ),
-          ),
-          searchField,
-          Expanded(
-            child: switch (first) {
-              AsyncData(value: (items: [], total: 0)) => Padding(
-                padding: const EdgeInsets.all(AppSpacing.xl),
-                child: Text(
-                  t.noMatch(search: search.value),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 15,
-                    color: scheme.onSurfaceVariant,
-                  ),
-                ),
-              ),
-              AsyncData(value: (:final items, :final total)) =>
-                RefreshIndicator.adaptive(
-                  onRefresh: refresh,
-                  child: ListView.separated(
-                    padding: const EdgeInsetsDirectional.fromSTEB(
-                      AppSpacing.lg,
-                      0,
-                      AppSpacing.lg,
-                      AppSpacing.xl,
-                    ),
-                    // one more at the end while there are more to load
-                    itemCount: items.length + (items.length < total ? 1 : 0),
-                    separatorBuilder: (_, _) =>
-                        const SizedBox(height: AppSpacing.md),
-                    itemBuilder: (context, index) {
-                      if (index < items.length) {
-                        return _DiscipleCard(disciple: items[index]);
-                      }
-                      // the end reached: the next page
-                      WidgetsBinding.instance.addPostFrameCallback(
-                        (_) => ref.read(list.notifier).loadMore(),
-                      );
-                      return const _CardSkeleton();
-                    },
-                  ),
-                ),
-              AsyncError(:final error) => ErrorView(
-                error: error,
-                onRetry: () => ref.invalidate(list),
-              ),
-              _ => ListView(
-                physics: const NeverScrollableScrollPhysics(),
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+              sliver: SliverList.list(
                 children: [
-                  for (var i = 0; i < 4; i++) ...[
-                    const _CardSkeleton(),
-                    const SizedBox(height: AppSpacing.md),
+                  searchField,
+                  if (!searching) ...[
+                    const SizedBox(height: AppSpacing.xl),
+                    SectionLabel(t.toSee),
+                    const SizedBox(height: AppSpacing.sm),
+                    const ToSeeSection(),
+                  ],
+                  const SizedBox(height: AppSpacing.xl),
+                  if (first case AsyncData(
+                    value: (:final total, items: [_, ...]),
+                  )) ...[
+                    SectionLabel(t.count(n: total)),
+                    const SizedBox(height: AppSpacing.sm),
                   ],
                 ],
               ),
+            ),
+            switch (first) {
+              AsyncData(value: (items: [], total: 0)) => SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSpacing.xl),
+                  child: Text(
+                    t.noMatch(search: search.value),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 15,
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+              ),
+              AsyncData(value: (:final items, :final total)) => _Group(
+                // one more at the end while there are more to load
+                count: items.length + (items.length < total ? 1 : 0),
+                builder: (context, index) {
+                  if (index < items.length) {
+                    return _DiscipleRow(disciple: items[index]);
+                  }
+                  // the end reached: the next page
+                  WidgetsBinding.instance.addPostFrameCallback(
+                    (_) => ref.read(list.notifier).loadMore(),
+                  );
+                  return const _RowSkeleton();
+                },
+              ),
+              AsyncError(:final error) => SliverToBoxAdapter(
+                child: ErrorView(
+                  error: error,
+                  onRetry: () => ref.invalidate(list),
+                ),
+              ),
+              _ => _Group(count: 4, builder: (_, _) => const _RowSkeleton()),
             },
+            const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.xxl)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The disciples in one white card, built as they scroll into view, with a
+/// thin line between two.
+class _Group extends StatelessWidget {
+  const _Group({required this.count, required this.builder});
+
+  final int count;
+  final IndexedWidgetBuilder builder;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return SliverPadding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+      sliver: DecoratedSliver(
+        decoration: BoxDecoration(
+          color: scheme.surface,
+          borderRadius: BorderRadius.circular(AppRadius.xl),
+          border: Border.all(color: scheme.outlineVariant),
+        ),
+        sliver: SliverList.separated(
+          itemCount: count,
+          separatorBuilder: (_, _) => Divider(
+            height: 1,
+            indent: AppSpacing.lg + _DiscipleRow.avatar + AppSpacing.md,
+            color: scheme.outlineVariant.withValues(alpha: 0.6),
           ),
-        ],
+          itemBuilder: (context, index) {
+            final row = builder(context, index);
+            // the touch ripple keeps to the card's round corners
+            final top = index == 0 ? AppRadius.xl : 0.0;
+            final bottom = index == count - 1 ? AppRadius.xl : 0.0;
+            if (top == 0 && bottom == 0) {
+              return row;
+            }
+            return ClipRRect(
+              borderRadius: BorderRadius.vertical(
+                top: Radius.circular(top),
+                bottom: Radius.circular(bottom),
+              ),
+              child: row,
+            );
+          },
+        ),
       ),
     );
   }
@@ -230,150 +245,150 @@ class _Empty extends StatelessWidget {
   }
 }
 
-/// A disciple's card while it loads: the picture, the name, the role.
-class _CardSkeleton extends StatelessWidget {
-  const _CardSkeleton();
+/// A disciple's row while it loads: the picture, the name, the days.
+class _RowSkeleton extends StatelessWidget {
+  const _RowSkeleton();
+
+  @override
+  Widget build(BuildContext context) => const Padding(
+    padding: EdgeInsets.all(AppSpacing.lg),
+    child: Shimmer(
+      child: Row(
+        children: [
+          SkeletonBox(height: _DiscipleRow.avatar, circle: true),
+          SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SkeletonLine(widthFactor: 0.5, height: 14),
+                SizedBox(height: AppSpacing.sm),
+                SkeletonLine(widthFactor: 0.7, height: 11),
+                SizedBox(height: AppSpacing.sm),
+                SkeletonLine(widthFactor: 0.45, height: 7),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// A disciple: picture and name; when they share, their last report and
+/// their last 14 days, and a touch opens their reports; when they don't, a
+/// lock says so. Their role is only said when the user is one of their
+/// authorities (being their disciple maker is the usual case).
+class _DiscipleRow extends StatelessWidget {
+  const _DiscipleRow({required this.disciple});
+
+  final Disciple disciple;
+
+  static const avatar = 44.0;
+
+  /// The days shown on the row.
+  static const _days = 14;
 
   @override
   Widget build(BuildContext context) {
+    final t = context.t.disciples;
     final scheme = Theme.of(context).colorScheme;
+    final member = disciple.member;
+    final regularity = disciple.regularity;
+    final muted = TextStyle(fontSize: 13, color: scheme.onSurfaceVariant);
+    final now = today();
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        border: Border.all(color: scheme.outlineVariant),
-        borderRadius: BorderRadius.circular(AppRadius.xl),
-      ),
-      child: const Padding(
-        padding: EdgeInsets.all(AppSpacing.lg),
-        child: Shimmer(
-          child: Row(
-            children: [
-              SkeletonBox(height: 44, circle: true),
-              SizedBox(width: AppSpacing.md),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SkeletonLine(widthFactor: 0.55, height: 14),
-                    SizedBox(height: 8),
-                    SkeletonLine(widthFactor: 0.75, height: 11),
-                    SizedBox(height: 10),
-                    SkeletonBox(width: 150, height: 22, radius: 999),
-                  ],
-                ),
+    return InkWell(
+      onTap: regularity == null
+          ? null
+          : () => context.router.push(
+              DiscipleReportsRoute(
+                authorityId: disciple.authorityId,
+                name: member.fullName,
               ),
-            ],
-          ),
+            ),
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          AppSpacing.lg,
+          AppSpacing.md,
+          AppSpacing.sm,
+          AppSpacing.md,
+        ),
+        child: Row(
+          children: [
+            MemberAvatar(
+              initials: member.initials,
+              photo: member.avatar,
+              size: avatar,
+            ),
+            const SizedBox(width: AppSpacing.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    member.fullName,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  if (!disciple.isDiscipleMaker)
+                    Text(t.roleAuthority, style: muted),
+                  const SizedBox(height: 2),
+                  if (regularity == null)
+                    Row(
+                      children: [
+                        Icon(
+                          AppIcons.private,
+                          size: 14,
+                          color: scheme.onSurfaceVariant,
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(child: Text(t.notShared, style: muted)),
+                      ],
+                    )
+                  else ...[
+                    Text(
+                      lastReportOf(context, regularity.lastDay),
+                      style: muted,
+                    ),
+                    const SizedBox(height: 6),
+                    PresenceStrip(
+                      filled: regularity.days,
+                      end: now,
+                      days: _days,
+                      maxDot: 7,
+                      label: t.presence(
+                        n: PresenceStrip.countIn(regularity.days, now, _days),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            if (regularity != null)
+              Icon(AppIcons.chevronRight, color: scheme.onSurfaceVariant)
+            else
+              const SizedBox(width: AppSpacing.sm),
+          ],
         ),
       ),
     );
   }
 }
 
-/// A disciple: picture, name, pseudo and church, and what the user is to
-/// them; a touch opens their reports (or says they don't share them).
-class _DiscipleCard extends StatelessWidget {
-  const _DiscipleCard({required this.disciple});
-
-  final Disciple disciple;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.t.disciples;
-    final scheme = Theme.of(context).colorScheme;
-    final tones = AppTones.of(context);
-    final member = disciple.member;
-    final shares = disciple.regularity != null;
-
-    return SectionCard(
-      children: [
-        InkWell(
-          onTap: !shares
-              ? null
-              : () => context.router.push(
-                  DiscipleReportsRoute(
-                    authorityId: disciple.authorityId,
-                    name: member.fullName,
-                  ),
-                ),
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.lg),
-            child: Row(
-              children: [
-                MemberAvatar(
-                  initials: member.initials,
-                  photo: member.avatar,
-                  size: 44,
-                ),
-                const SizedBox(width: AppSpacing.md),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        member.fullName,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      Text(
-                        [
-                          '@${member.username}',
-                          if (member.place.isNotEmpty) member.place,
-                        ].join(' · '),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: scheme.onSurfaceVariant,
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      // what the user is to them
-                      StatusPill(
-                        disciple.isDiscipleMaker
-                            ? t.roleMaker
-                            : t.roleAuthority,
-                        background: disciple.isDiscipleMaker
-                            ? tones.personalSoft
-                            : null,
-                        foreground: disciple.isDiscipleMaker
-                            ? tones.personal
-                            : null,
-                      ),
-                      if (!shares) ...[
-                        const SizedBox(height: 6),
-                        Row(
-                          children: [
-                            Icon(
-                              AppIcons.private,
-                              size: 14,
-                              color: scheme.onSurfaceVariant,
-                            ),
-                            const SizedBox(width: 6),
-                            Expanded(
-                              child: Text(
-                                t.notShared,
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  color: scheme.onSurfaceVariant,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-                if (shares)
-                  Icon(AppIcons.chevronRight, color: scheme.onSurfaceVariant),
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
+/// « Compte rendu rempli hier », « Dernier compte rendu il y a 5 jours »…
+String lastReportOf(BuildContext context, DateTime? lastDay) {
+  final t = context.t.disciples;
+  if (lastDay == null) {
+    return t.never;
   }
+  // rounded: a day can last 23 or 25 hours when the clocks change
+  final ago = (today().difference(lastDay.dateOnly).inHours / 24).round();
+  return switch (ago) {
+    <= 0 => t.lastToday,
+    1 => t.lastYesterday,
+    _ => t.lastAgo(n: ago),
+  };
 }

@@ -133,20 +133,23 @@ class MenuBadge extends StatelessWidget {
     mainAxisSize: MainAxisSize.min,
     children: [
       Container(
-        constraints: const BoxConstraints(minWidth: 22),
-        height: 22,
+        // grows with large text instead of cutting the number
+        constraints: const BoxConstraints(minWidth: 22, minHeight: 22),
         padding: const EdgeInsets.symmetric(horizontal: 6),
         decoration: BoxDecoration(
           color: AppColors.error,
-          borderRadius: BorderRadius.circular(11),
+          borderRadius: BorderRadius.circular(999),
         ),
-        alignment: Alignment.center,
-        child: Text(
-          '$count',
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 12,
-            fontWeight: FontWeight.w800,
+        child: Center(
+          widthFactor: 1,
+          heightFactor: 1,
+          child: Text(
+            '$count',
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 12,
+              fontWeight: FontWeight.w800,
+            ),
           ),
         ),
       ),

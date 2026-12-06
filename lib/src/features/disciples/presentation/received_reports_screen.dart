@@ -131,101 +131,123 @@ class _ReceivedCard extends ConsumerWidget {
 
     return SectionCard(
       children: [
-        InkWell(
-          onTap: open,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.lg,
-              AppSpacing.lg,
-              AppSpacing.lg,
-              AppSpacing.sm,
-            ),
-            child: Row(
-              children: [
-                MemberAvatar(
-                  initials: member.initials,
-                  photo: member.avatar,
-                  background: tone.soft,
-                  foreground: tone.onSoft,
-                ),
-                const SizedBox(width: AppSpacing.md),
-                Expanded(
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // the whole top opens their days (and marks it read)
+            Semantics(
+              onTapHint: t.open,
+              child: InkWell(
+                onTap: open,
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(
+                    AppSpacing.lg,
+                    AppSpacing.lg,
+                    AppSpacing.sm,
+                    AppSpacing.sm,
+                  ),
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Text(
-                        member.fullName,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
+                      Row(
+                        children: [
+                          MemberAvatar(
+                            initials: member.initials,
+                            photo: member.avatar,
+                            background: tone.soft,
+                            foreground: tone.onSoft,
+                          ),
+                          const SizedBox(width: AppSpacing.md),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  member.fullName,
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                Text(
+                                  _periodOf(context, report),
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    color: scheme.onSurfaceVariant,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          if (report.unread)
+                            Semantics(
+                              label: t.unread,
+                              child: Container(
+                                width: 10,
+                                height: 10,
+                                margin: const EdgeInsetsDirectional.only(
+                                  start: AppSpacing.sm,
+                                ),
+                                decoration: const BoxDecoration(
+                                  color: AppColors.gold,
+                                  shape: BoxShape.circle,
+                                ),
+                              ),
+                            ),
+                          Icon(
+                            AppIcons.chevronRight,
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ],
+                      ),
+                      if (report.reply.isNotEmpty)
+                        Container(
+                          margin: const EdgeInsetsDirectional.fromSTEB(
+                            0,
+                            AppSpacing.md,
+                            AppSpacing.sm,
+                            0,
+                          ),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpacing.md,
+                            vertical: AppSpacing.sm,
+                          ),
+                          decoration: BoxDecoration(
+                            color: scheme.surfaceContainerLow,
+                            borderRadius: BorderRadius.circular(AppRadius.md),
+                          ),
+                          child: Text(
+                            t.yourReply(text: report.reply),
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontStyle: FontStyle.italic,
+                              color: scheme.onSurfaceVariant,
+                            ),
+                          ),
                         ),
-                      ),
-                      Text(
-                        _periodOf(context, report),
-                        style: TextStyle(color: scheme.onSurfaceVariant),
-                      ),
                     ],
                   ),
                 ),
-                if (report.unread)
-                  Semantics(
-                    label: t.unread,
-                    child: Container(
-                      width: 10,
-                      height: 10,
-                      decoration: const BoxDecoration(
-                        color: AppColors.gold,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ),
-        if (report.reply.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-            child: Text(
-              t.yourReply(text: report.reply),
-              style: TextStyle(
-                fontStyle: FontStyle.italic,
-                color: scheme.onSurfaceVariant,
               ),
             ),
-          ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.sm,
-            AppSpacing.xs,
-            AppSpacing.sm,
-            AppSpacing.sm,
-          ),
-          child: Row(
-            children: [
-              TextButton.icon(
-                onPressed: open,
-                style: compact,
-                icon: const Icon(AppIcons.reports, size: 18),
-                label: Text(t.open),
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                AppSpacing.lg,
+                0,
+                AppSpacing.lg,
+                AppSpacing.md,
               ),
-              const SizedBox(width: AppSpacing.sm),
-              const Spacer(),
-              Flexible(
-                flex: 6,
+              child: Align(
+                alignment: AlignmentDirectional.centerEnd,
                 child: FilledButton.tonalIcon(
                   onPressed: () => _encourage(context, ref, report),
                   style: compact,
                   icon: const Icon(AppIcons.message, size: 18),
-                  label: Text(
-                    report.reply.isEmpty ? t.encourage : t.editReply,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
+                  label: Text(report.reply.isEmpty ? t.encourage : t.editReply),
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ],
     );

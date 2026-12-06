@@ -2220,7 +2220,41 @@
     "remindNone": "Ya recordados hoy.",
     "showAll": "Ver los otros {n}",
     "showLess": "Ver menos",
-    "overdueHidden": "{n} no comparten sus informes: no se sabe nada."
+    "overdueHidden": "{n} no comparten sus informes: no se sabe nada.",
+    "toSee": "Para revisar",
+    "lastToday": "Informe rellenado hoy",
+    "lastYesterday": "Informe rellenado ayer",
+    "lastAgo(plural, param=n)": {
+      "one": "Último informe hace {n} día",
+      "other": "Último informe hace {n} días"
+    },
+    "presence(plural, param=n)": {
+      "zero": "Ningún día rellenado en los últimos 14",
+      "one": "{n} día rellenado en los últimos 14",
+      "other": "{n} días rellenados en los últimos 14"
+    },
+    "threshold": "Sin informe desde hace",
+    "thresholdLabel": "Sin informe desde hace {days}",
+    "thresholdDays(plural, param=n)": {
+      "one": "{n} día",
+      "other": "{n} días"
+    },
+    "monthTitle": "Últimos 30 días",
+    "filledOf30(plural, param=n)": {
+      "zero": "Ningún día rellenado de 30",
+      "one": "{n} día rellenado de 30",
+      "other": "{n} días rellenados de 30"
+    },
+    "streakDays(plural, param=n)": {
+      "one": "racha de {n} día",
+      "other": "racha de {n} días"
+    },
+    "withGoals": "{items} · objetivos {percent} %",
+    "noReportDay": "{date} · sin informe",
+    "noReportDays(plural, param=n)": {
+      "one": "{n} día sin informe",
+      "other": "{n} días sin informe"
+    }
   },
   "weekStory": {
     "title": "Tu semana con Dios",

@@ -1945,7 +1945,6 @@ class _Translations$finances$zh extends Translations$finances$fr {
 	@override String get titheGiven => '已献十一';
 	@override String get offeringGiven => '奉献';
 	@override String get faithful => '在十一上忠心';
-	@override String get envelopesTitle => '信封';
 	@override String plannedOf({required Object spent, required Object planned}) => '${spent} / ${planned}';
 	@override String left({required Object amount}) => '剩余 ${amount}';
 	@override String over({required Object amount}) => '超出 ${amount}';
@@ -2026,7 +2025,8 @@ class _Translations$finances$zh extends Translations$finances$fr {
 	@override late final _Translations$finances$report$zh report = _Translations$finances$report$zh._(_root);
 	@override String get seeReport => '查看本月总结';
 	@override late final _Translations$finances$wisdom$zh wisdom = _Translations$finances$wisdom$zh._(_root);
-	@override late final _Translations$finances$split$zh split = _Translations$finances$split$zh._(_root);
+	@override late final _Translations$finances$categories$zh categories = _Translations$finances$categories$zh._(_root);
+	@override late final _Translations$finances$plan$zh plan = _Translations$finances$plan$zh._(_root);
 }
 
 // Path: fasts
@@ -4102,6 +4102,8 @@ class _Translations$finances$envelopes$zh extends Translations$finances$envelope
 	@override String get family => '家庭';
 	@override String get education => '教育';
 	@override String get other => '其他';
+	@override String get utilities => '账单';
+	@override String get leisure => '外出';
 }
 
 // Path: finances.kinds
@@ -4259,28 +4261,71 @@ class _Translations$finances$wisdom$zh extends Translations$finances$wisdom$fr {
 	];
 }
 
-// Path: finances.split
-class _Translations$finances$split$zh extends Translations$finances$split$fr {
-	_Translations$finances$split$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+// Path: finances.categories
+class _Translations$finances$categories$zh extends Translations$finances$categories$fr {
+	_Translations$finances$categories$zh._(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => '分配这笔收入';
-	@override String intro({required Object day, required Object amount}) => '${day}收到 ${amount}。勾选你现在要记录的项目；之后都可以修改。';
-	@override String percentOf({required Object percent}) => '这笔收入的 ${percent}%';
-	@override String get plannedLeft => '本月计划剩余';
-	@override String get noOfferingGoal => '你的报告里没有奉献目标';
+	@override String get housing => '住房';
+	@override String get food => '饮食';
+	@override String get transport => '交通';
+	@override String get utilities => '账单';
+	@override String get health => '健康';
+	@override String get education => '教育与孩子';
+	@override String get family => '家庭与互助';
+	@override String get clothing => '衣着';
+	@override String get leisure => '外出与休闲';
+	@override String get other => '其他';
+}
+
+// Path: finances.plan
+class _Translations$finances$plan$zh extends Translations$finances$plan$fr {
+	_Translations$finances$plan$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '我的本月计划';
+	@override String get noIncome => '记下你的收入：计划会自动填好。';
+	@override String get fixed => '固定';
+	@override String toGive({required Object amount}) => '待奉献：${amount}';
+	@override String get given => '已奉献';
+	@override String carried({required Object amount}) => '其中 ${amount} 为结转';
+	@override String toSave({required Object amount}) => '待存入：${amount}';
+	@override String get saved => '已存入';
+	@override String get choosePercent => '选择百分比';
+	@override String get nothingPlanned => '本月没有计划';
+	@override String get paid => '已付清';
+	@override String get unassigned => '未分配';
+	@override String overIncome({required Object amount}) => '你的计划比收入多 ${amount}。';
+	@override String get advised => '建议计划';
+	@override String get aboveBenchmark => '高于参考值';
+	@override String get titheToGive => '本月待奉献';
+	@override String get planned => '计划';
+	@override String get spent => '已花';
 	@override String get left => '剩余';
-	@override String get over => '你分配的金额超过了这笔收入。';
-	@override String note({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
-		other: '记录 ${n} 笔',
-	);
-	@override String get noteNone => '请至少勾选一项';
-	@override String get later => '稍后';
-	@override String done({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
-		other: '已记录 ${n} 笔。',
-	);
+	@override String note({required Object amount}) => '记录 ${amount}';
+	@override String get noteLeft => '记录剩余部分';
+	@override String get noteAmount => '记录一笔金额';
+	@override String get editEnvelope => '修改信封';
+	@override String get changePercent => '更改百分比';
+	@override String get changeMonth => '更改本月金额';
+	@override String get backToAuto => '恢复自动金额';
+	@override String get adjustedHint => '仅本月的金额已更改';
+	@override String autoHint({required Object percent}) => '你本月收入的 ${percent}';
+	@override String get fixedHint => '每月固定金额';
+	@override String get manualHint => '手动计划，逐月设定';
+	@override String get titheHint => '始终是你收入的十分之一';
+	@override String get offeringTitle => '你的奉献';
+	@override String get savingTitle => '你的储蓄';
+	@override String get percentLabel => '占收入的百分比';
+	@override String percentWorth({required Object amount}) => '即本月 ${amount}';
+	@override String get percentFromGoal => '根据你报告中的“奉献”目标建议';
+	@override String get percentInvalid => '0 到 100 之间。';
+	@override String get percentSaved => '百分比已保存';
+	@override String get monthSaved => '本月金额已保存';
 }
 
 // Path: journey.groups
@@ -7944,6 +7989,8 @@ extension on TranslationsZh {
 			'finances.envelopes.family' => '家庭',
 			'finances.envelopes.education' => '教育',
 			'finances.envelopes.other' => '其他',
+			'finances.envelopes.utilities' => '账单',
+			'finances.envelopes.leisure' => '外出',
 			'finances.percent' => ({required Object n}) => '${n}%',
 			'finances.income' => '收入',
 			'finances.titheDue' => '本月应缴十一',
@@ -7951,7 +7998,6 @@ extension on TranslationsZh {
 			'finances.titheGiven' => '已献十一',
 			'finances.offeringGiven' => '奉献',
 			'finances.faithful' => '在十一上忠心',
-			'finances.envelopesTitle' => '信封',
 			'finances.plannedOf' => ({required Object spent, required Object planned}) => '${spent} / ${planned}',
 			'finances.left' => ({required Object amount}) => '剩余 ${amount}',
 			'finances.over' => ({required Object amount}) => '超出 ${amount}',
@@ -8138,17 +8184,55 @@ extension on TranslationsZh {
 			'finances.wisdom.refs.9' => '诗篇 37:21',
 			'finances.wisdom.refs.10' => '提摩太前书 6:6',
 			'finances.wisdom.refs.11' => '箴言 10:4',
-			'finances.split.title' => '分配这笔收入',
-			'finances.split.intro' => ({required Object day, required Object amount}) => '${day}收到 ${amount}。勾选你现在要记录的项目；之后都可以修改。',
-			'finances.split.percentOf' => ({required Object percent}) => '这笔收入的 ${percent}%',
-			'finances.split.plannedLeft' => '本月计划剩余',
-			'finances.split.noOfferingGoal' => '你的报告里没有奉献目标',
-			'finances.split.left' => '剩余',
-			'finances.split.over' => '你分配的金额超过了这笔收入。',
-			'finances.split.note' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '记录 ${n} 笔', ), 
-			'finances.split.noteNone' => '请至少勾选一项',
-			'finances.split.later' => '稍后',
-			'finances.split.done' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '已记录 ${n} 笔。', ), 
+			'finances.categories.housing' => '住房',
+			'finances.categories.food' => '饮食',
+			'finances.categories.transport' => '交通',
+			'finances.categories.utilities' => '账单',
+			'finances.categories.health' => '健康',
+			'finances.categories.education' => '教育与孩子',
+			'finances.categories.family' => '家庭与互助',
+			'finances.categories.clothing' => '衣着',
+			'finances.categories.leisure' => '外出与休闲',
+			'finances.categories.other' => '其他',
+			'finances.plan.title' => '我的本月计划',
+			'finances.plan.noIncome' => '记下你的收入：计划会自动填好。',
+			'finances.plan.fixed' => '固定',
+			'finances.plan.toGive' => ({required Object amount}) => '待奉献：${amount}',
+			'finances.plan.given' => '已奉献',
+			'finances.plan.carried' => ({required Object amount}) => '其中 ${amount} 为结转',
+			'finances.plan.toSave' => ({required Object amount}) => '待存入：${amount}',
+			'finances.plan.saved' => '已存入',
+			'finances.plan.choosePercent' => '选择百分比',
+			'finances.plan.nothingPlanned' => '本月没有计划',
+			'finances.plan.paid' => '已付清',
+			'finances.plan.unassigned' => '未分配',
+			'finances.plan.overIncome' => ({required Object amount}) => '你的计划比收入多 ${amount}。',
+			'finances.plan.advised' => '建议计划',
+			'finances.plan.aboveBenchmark' => '高于参考值',
+			'finances.plan.titheToGive' => '本月待奉献',
+			'finances.plan.planned' => '计划',
+			'finances.plan.spent' => '已花',
+			'finances.plan.left' => '剩余',
+			'finances.plan.note' => ({required Object amount}) => '记录 ${amount}',
+			'finances.plan.noteLeft' => '记录剩余部分',
+			'finances.plan.noteAmount' => '记录一笔金额',
+			'finances.plan.editEnvelope' => '修改信封',
+			'finances.plan.changePercent' => '更改百分比',
+			'finances.plan.changeMonth' => '更改本月金额',
+			'finances.plan.backToAuto' => '恢复自动金额',
+			'finances.plan.adjustedHint' => '仅本月的金额已更改',
+			'finances.plan.autoHint' => ({required Object percent}) => '你本月收入的 ${percent}',
+			'finances.plan.fixedHint' => '每月固定金额',
+			'finances.plan.manualHint' => '手动计划，逐月设定',
+			'finances.plan.titheHint' => '始终是你收入的十分之一',
+			'finances.plan.offeringTitle' => '你的奉献',
+			'finances.plan.savingTitle' => '你的储蓄',
+			'finances.plan.percentLabel' => '占收入的百分比',
+			'finances.plan.percentWorth' => ({required Object amount}) => '即本月 ${amount}',
+			'finances.plan.percentFromGoal' => '根据你报告中的“奉献”目标建议',
+			'finances.plan.percentInvalid' => '0 到 100 之间。',
+			'finances.plan.percentSaved' => '百分比已保存',
+			'finances.plan.monthSaved' => '本月金额已保存',
 			'fasts.title' => '我的禁食',
 			'fasts.intro' => '为神分别出来：选择你的禁食和代祷事项。每坚持一天都会计入你的报告。',
 			'fasts.moreSubtitle' => '完全或部分禁食，每天计入',
@@ -8192,6 +8276,8 @@ extension on TranslationsZh {
 			'received.empty' => '还没有收到报告。门徒在应用中发送报告后，会出现在这里。',
 			'received.day' => ({required Object date}) => '${date}',
 			'received.period' => ({required Object from, required Object to}) => '${from} 至 ${to}',
+			_ => null,
+		} ?? switch (path) {
 			'received.unread' => '新',
 			'received.yourReply' => ({required Object text}) => '你的回复：“${text}”',
 			'received.open' => '查看',
@@ -8231,8 +8317,6 @@ extension on TranslationsZh {
 			'journey.groups.word' => '话语',
 			'journey.groups.souls' => '灵魂',
 			'journey.groups.together' => '同行',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.firstReport.title' => '第一步',
 			'journey.steps.firstReport.text' => '保存你的第一份报告。',
 			'journey.steps.streak7.title' => '忠心的一周',

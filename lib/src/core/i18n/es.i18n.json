@@ -2954,7 +2954,9 @@
       "health": "Salud",
       "family": "Familia",
       "education": "Educación",
-      "other": "Otros"
+      "other": "Otros",
+      "utilities": "Facturas",
+      "leisure": "Salidas"
     },
     "percent": "{n} %",
     "income": "Ingresos",
@@ -2963,7 +2965,6 @@
     "titheGiven": "Diezmo dado",
     "offeringGiven": "Ofrenda",
     "faithful": "Fiel en el diezmo",
-    "envelopesTitle": "Sobres",
     "plannedOf": "{spent} de {planned}",
     "left": "Quedan {amount}",
     "over": "Excedido en {amount}",
@@ -3176,24 +3177,58 @@
         "Proverbios 10:4"
       ]
     },
-    "split": {
-      "title": "Repartir este ingreso",
-      "intro": "{amount} recibidos el {day}. Marca lo que anotas ahora; todo se puede cambiar.",
-      "percentOf": "{percent} % de este ingreso",
-      "plannedLeft": "Lo que queda previsto este mes",
-      "noOfferingGoal": "No hay objetivo de ofrenda en tu informe",
+    "categories": {
+      "housing": "Vivienda",
+      "food": "Comida",
+      "transport": "Transporte",
+      "utilities": "Facturas",
+      "health": "Salud",
+      "education": "Educación e hijos",
+      "family": "Familia y ayuda",
+      "clothing": "Ropa",
+      "leisure": "Salidas y ocio",
+      "other": "Otro"
+    },
+    "plan": {
+      "title": "Mi plan del mes",
+      "noIncome": "Anota tu ingreso: tu plan se rellena solo.",
+      "fixed": "fijo",
+      "toGive": "Por dar: {amount}",
+      "given": "Dado",
+      "carried": "de ello {amount} pendientes",
+      "toSave": "Por apartar: {amount}",
+      "saved": "Apartado",
+      "choosePercent": "Elegir un porcentaje",
+      "nothingPlanned": "Nada previsto este mes",
+      "paid": "Pagado",
+      "unassigned": "Sin repartir",
+      "overIncome": "Prevés {amount} más que tu ingreso.",
+      "advised": "Plan aconsejado",
+      "aboveBenchmark": "Por encima de la referencia",
+      "titheToGive": "Por dar este mes",
+      "planned": "Previsto",
+      "spent": "Gastado",
       "left": "Queda",
-      "over": "Repartes más que este ingreso.",
-      "note(plural, param=n)": {
-        "one": "Anotar {n} movimiento",
-        "other": "Anotar {n} movimientos"
-      },
-      "noteNone": "Marca al menos una línea",
-      "later": "Más tarde",
-      "done(plural, param=n)": {
-        "one": "{n} movimiento anotado.",
-        "other": "{n} movimientos anotados."
-      }
+      "note": "Anotar {amount}",
+      "noteLeft": "Anotar lo que queda",
+      "noteAmount": "Anotar un importe",
+      "editEnvelope": "Editar el sobre",
+      "changePercent": "Cambiar el porcentaje",
+      "changeMonth": "Cambiar el importe de este mes",
+      "backToAuto": "Volver al importe automático",
+      "adjustedHint": "Importe cambiado solo para este mes",
+      "autoHint": "{percent} de tu ingreso del mes",
+      "fixedHint": "Importe fijo cada mes",
+      "manualHint": "Previsto a mano, mes a mes",
+      "titheHint": "Siempre una décima parte de tu ingreso",
+      "offeringTitle": "Tu ofrenda",
+      "savingTitle": "Tu ahorro",
+      "percentLabel": "Porcentaje de tu ingreso",
+      "percentWorth": "es decir, {amount} este mes",
+      "percentFromGoal": "Propuesto según tu objetivo «Ofrendas» del informe",
+      "percentInvalid": "Entre 0 y 100.",
+      "percentSaved": "Porcentaje guardado",
+      "monthSaved": "Importe del mes guardado"
     }
   },
   "fasts": {

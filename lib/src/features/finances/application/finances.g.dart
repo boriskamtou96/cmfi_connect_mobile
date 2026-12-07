@@ -159,7 +159,7 @@ final class FinanceMonthControllerProvider
 }
 
 String _$financeMonthControllerHash() =>
-    r'bbce21d335fba52c7f01c29dc3c2913471a3c120';
+    r'cd6b83360f41f2587e435f7fde8a9a09274ee36f';
 
 /// One month of accounts (pass its first day). Read again after each change,
 /// and every month too, since an entry or a debt changes the months after
@@ -269,57 +269,53 @@ abstract class _$FinanceDebts extends $AsyncNotifier<List<Debt>> {
   }
 }
 
-/// The percents the member aims to give, read in the goals of the report
-/// items « Dîmes » and « OFF » (counted in percents of the income); null
-/// for a missing item or goal, or when the items cannot be read.
+/// The percent of the income the member aims to offer, read in the goal of
+/// the report item « OFF »; null for a missing item or goal, or when the
+/// items cannot be read. Only proposed when the member chooses the percent
+/// of the offering: the goals of the report are never changed from here.
 
-@ProviderFor(givingPercents)
-final givingPercentsProvider = GivingPercentsProvider._();
+@ProviderFor(offeringGoalPercent)
+final offeringGoalPercentProvider = OfferingGoalPercentProvider._();
 
-/// The percents the member aims to give, read in the goals of the report
-/// items « Dîmes » and « OFF » (counted in percents of the income); null
-/// for a missing item or goal, or when the items cannot be read.
+/// The percent of the income the member aims to offer, read in the goal of
+/// the report item « OFF »; null for a missing item or goal, or when the
+/// items cannot be read. Only proposed when the member chooses the percent
+/// of the offering: the goals of the report are never changed from here.
 
-final class GivingPercentsProvider
-    extends
-        $FunctionalProvider<
-          AsyncValue<({int? offering, int? tithe})>,
-          ({int? offering, int? tithe}),
-          FutureOr<({int? offering, int? tithe})>
-        >
-    with
-        $FutureModifier<({int? offering, int? tithe})>,
-        $FutureProvider<({int? offering, int? tithe})> {
-  /// The percents the member aims to give, read in the goals of the report
-  /// items « Dîmes » and « OFF » (counted in percents of the income); null
-  /// for a missing item or goal, or when the items cannot be read.
-  GivingPercentsProvider._()
+final class OfferingGoalPercentProvider
+    extends $FunctionalProvider<AsyncValue<int?>, int?, FutureOr<int?>>
+    with $FutureModifier<int?>, $FutureProvider<int?> {
+  /// The percent of the income the member aims to offer, read in the goal of
+  /// the report item « OFF »; null for a missing item or goal, or when the
+  /// items cannot be read. Only proposed when the member chooses the percent
+  /// of the offering: the goals of the report are never changed from here.
+  OfferingGoalPercentProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'givingPercentsProvider',
+        name: r'offeringGoalPercentProvider',
         isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$givingPercentsHash();
+  String debugGetCreateSourceHash() => _$offeringGoalPercentHash();
 
   @$internal
   @override
-  $FutureProviderElement<({int? offering, int? tithe})> $createElement(
-    $ProviderPointer pointer,
-  ) => $FutureProviderElement(pointer);
+  $FutureProviderElement<int?> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
 
   @override
-  FutureOr<({int? offering, int? tithe})> create(Ref ref) {
-    return givingPercents(ref);
+  FutureOr<int?> create(Ref ref) {
+    return offeringGoalPercent(ref);
   }
 }
 
-String _$givingPercentsHash() => r'aec1d1d70c92610e0ce83f96ced917f28ad4d7fc';
+String _$offeringGoalPercentHash() =>
+    r'c082d76bf1dcbc0c2134b374b68dc61a0fef57f8';
 
 /// What came in and went out of each month of the trend ending with
 /// [month] (since the commitment, 6 at most); a month that cannot be read

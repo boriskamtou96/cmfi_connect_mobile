@@ -2951,7 +2951,9 @@
       "health": "स्वास्थ्य",
       "family": "परिवार",
       "education": "शिक्षा",
-      "other": "अन्य"
+      "other": "अन्य",
+      "utilities": "बिल",
+      "leisure": "घूमना-फिरना"
     },
     "percent": "{n}%",
     "income": "आय",
@@ -2960,7 +2962,6 @@
     "titheGiven": "दिया गया दशमांश",
     "offeringGiven": "भेंट",
     "faithful": "दशमांश में विश्वासयोग्य",
-    "envelopesTitle": "लिफ़ाफ़े",
     "plannedOf": "{planned} में से {spent}",
     "left": "{amount} बाकी",
     "over": "{amount} से ज़्यादा",
@@ -3173,24 +3174,58 @@
         "नीतिवचन 10:4"
       ]
     },
-    "split": {
-      "title": "इस आय को बाँटो",
-      "intro": "{day} को {amount} मिले। जो अभी दर्ज करना है उस पर निशान लगाओ; सब कुछ बाद में बदला जा सकता है।",
-      "percentOf": "इस आय का {percent}%",
-      "plannedLeft": "इस महीने बची योजना",
-      "noOfferingGoal": "तुम्हारी रिपोर्ट में भेंट का कोई लक्ष्य नहीं",
-      "left": "बाकी",
-      "over": "तुम इस आय से ज़्यादा बाँट रहे हो।",
-      "note(plural, param=n)": {
-        "one": "{n} प्रविष्टि दर्ज करो",
-        "other": "{n} प्रविष्टियाँ दर्ज करो"
-      },
-      "noteNone": "कम से कम एक पंक्ति चुनो",
-      "later": "बाद में",
-      "done(plural, param=n)": {
-        "one": "{n} प्रविष्टि दर्ज हुई।",
-        "other": "{n} प्रविष्टियाँ दर्ज हुईं।"
-      }
+    "categories": {
+      "housing": "आवास",
+      "food": "भोजन",
+      "transport": "यातायात",
+      "utilities": "बिल",
+      "health": "स्वास्थ्य",
+      "education": "शिक्षा और बच्चे",
+      "family": "परिवार और सहायता",
+      "clothing": "कपड़े",
+      "leisure": "घूमना और मनोरंजन",
+      "other": "अन्य"
+    },
+    "plan": {
+      "title": "इस महीने की मेरी योजना",
+      "noIncome": "अपनी आय लिखो: तुम्हारी योजना अपने आप भर जाती है।",
+      "fixed": "तय",
+      "toGive": "देना है: {amount}",
+      "given": "दे दिया",
+      "carried": "जिसमें {amount} पिछला बकाया",
+      "toSave": "बचाना है: {amount}",
+      "saved": "बचा लिया",
+      "choosePercent": "प्रतिशत चुनो",
+      "nothingPlanned": "इस महीने कुछ तय नहीं",
+      "paid": "चुका दिया",
+      "unassigned": "बिना बाँटा",
+      "overIncome": "तुम अपनी आय से {amount} ज़्यादा की योजना बना रहे हो।",
+      "advised": "सुझाई गई योजना",
+      "aboveBenchmark": "मानक से ऊपर",
+      "titheToGive": "इस महीने देना है",
+      "planned": "तय",
+      "spent": "ख़र्च",
+      "left": "बाक़ी",
+      "note": "{amount} लिखो",
+      "noteLeft": "जो बाक़ी है वह लिखो",
+      "noteAmount": "एक राशि लिखो",
+      "editEnvelope": "लिफ़ाफ़ा बदलो",
+      "changePercent": "प्रतिशत बदलो",
+      "changeMonth": "इस महीने की राशि बदलो",
+      "backToAuto": "अपने आप वाली राशि पर लौटो",
+      "adjustedHint": "राशि सिर्फ़ इस महीने के लिए बदली गई",
+      "autoHint": "तुम्हारी महीने की आय का {percent}",
+      "fixedHint": "हर महीने तय राशि",
+      "manualHint": "हाथ से तय, महीने दर महीने",
+      "titheHint": "हमेशा तुम्हारी आय का दसवाँ भाग",
+      "offeringTitle": "तुम्हारी भेंट",
+      "savingTitle": "तुम्हारी बचत",
+      "percentLabel": "तुम्हारी आय का प्रतिशत",
+      "percentWorth": "यानी इस महीने {amount}",
+      "percentFromGoal": "रिपोर्ट के «भेंट» लक्ष्य के अनुसार सुझाया गया",
+      "percentInvalid": "0 से 100 के बीच।",
+      "percentSaved": "प्रतिशत सहेजा गया",
+      "monthSaved": "महीने की राशि सहेजी गई"
     }
   },
   "fasts": {

@@ -2024,7 +2024,6 @@ class _Translations$finances$en extends Translations$finances$fr {
 	@override String get titheGiven => 'Tithe given';
 	@override String get offeringGiven => 'Offering';
 	@override String get faithful => 'Faithful in the tithe';
-	@override String get envelopesTitle => 'Envelopes';
 	@override String plannedOf({required Object spent, required Object planned}) => '${spent} of ${planned}';
 	@override String left({required Object amount}) => '${amount} left';
 	@override String over({required Object amount}) => 'Over by ${amount}';
@@ -2106,7 +2105,8 @@ class _Translations$finances$en extends Translations$finances$fr {
 	@override late final _Translations$finances$report$en report = _Translations$finances$report$en._(_root);
 	@override String get seeReport => 'See the month summary';
 	@override late final _Translations$finances$wisdom$en wisdom = _Translations$finances$wisdom$en._(_root);
-	@override late final _Translations$finances$split$en split = _Translations$finances$split$en._(_root);
+	@override late final _Translations$finances$categories$en categories = _Translations$finances$categories$en._(_root);
+	@override late final _Translations$finances$plan$en plan = _Translations$finances$plan$en._(_root);
 }
 
 // Path: fasts
@@ -4226,6 +4226,8 @@ class _Translations$finances$envelopes$en extends Translations$finances$envelope
 	@override String get family => 'Family';
 	@override String get education => 'Education';
 	@override String get other => 'Other';
+	@override String get utilities => 'Bills';
+	@override String get leisure => 'Outings';
 }
 
 // Path: finances.kinds
@@ -4384,30 +4386,71 @@ class _Translations$finances$wisdom$en extends Translations$finances$wisdom$fr {
 	];
 }
 
-// Path: finances.split
-class _Translations$finances$split$en extends Translations$finances$split$fr {
-	_Translations$finances$split$en._(TranslationsEn root) : this._root = root, super.internal(root);
+// Path: finances.categories
+class _Translations$finances$categories$en extends Translations$finances$categories$fr {
+	_Translations$finances$categories$en._(TranslationsEn root) : this._root = root, super.internal(root);
 
 	final TranslationsEn _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Split this income';
-	@override String intro({required Object amount, required Object day}) => '${amount} received on ${day}. Tick what you record now; everything can still be changed.';
-	@override String percentOf({required Object percent}) => '${percent}% of this income';
-	@override String get plannedLeft => 'Still planned this month';
-	@override String get noOfferingGoal => 'No offering goal in your report';
+	@override String get housing => 'Housing';
+	@override String get food => 'Food';
+	@override String get transport => 'Transport';
+	@override String get utilities => 'Bills';
+	@override String get health => 'Health';
+	@override String get education => 'Education and children';
+	@override String get family => 'Family and support';
+	@override String get clothing => 'Clothing';
+	@override String get leisure => 'Outings and leisure';
+	@override String get other => 'Other';
+}
+
+// Path: finances.plan
+class _Translations$finances$plan$en extends Translations$finances$plan$fr {
+	_Translations$finances$plan$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'My plan for the month';
+	@override String get noIncome => 'Note your income: your plan fills in by itself.';
+	@override String get fixed => 'fixed';
+	@override String toGive({required Object amount}) => 'To give: ${amount}';
+	@override String get given => 'Given';
+	@override String carried({required Object amount}) => '${amount} of it carried over';
+	@override String toSave({required Object amount}) => 'To set aside: ${amount}';
+	@override String get saved => 'Set aside';
+	@override String get choosePercent => 'Choose a percentage';
+	@override String get nothingPlanned => 'Nothing planned this month';
+	@override String get paid => 'Paid';
+	@override String get unassigned => 'Unassigned';
+	@override String overIncome({required Object amount}) => 'You plan ${amount} more than your income.';
+	@override String get advised => 'Advised plan';
+	@override String get aboveBenchmark => 'Above the benchmark';
+	@override String get titheToGive => 'To give this month';
+	@override String get planned => 'Planned';
+	@override String get spent => 'Spent';
 	@override String get left => 'Left';
-	@override String get over => 'You are splitting more than this income.';
-	@override String note({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
-		one: 'Record ${n} entry',
-		other: 'Record ${n} entries',
-	);
-	@override String get noteNone => 'Tick at least one line';
-	@override String get later => 'Later';
-	@override String done({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
-		one: '${n} entry recorded.',
-		other: '${n} entries recorded.',
-	);
+	@override String note({required Object amount}) => 'Note ${amount}';
+	@override String get noteLeft => 'Note what is left';
+	@override String get noteAmount => 'Note an amount';
+	@override String get editEnvelope => 'Edit the envelope';
+	@override String get changePercent => 'Change the percentage';
+	@override String get changeMonth => 'Change this month\'s amount';
+	@override String get backToAuto => 'Back to the automatic amount';
+	@override String get adjustedHint => 'Amount changed for this month only';
+	@override String autoHint({required Object percent}) => '${percent} of your month\'s income';
+	@override String get fixedHint => 'Fixed amount each month';
+	@override String get manualHint => 'Planned by hand, month by month';
+	@override String get titheHint => 'Always a tenth of your income';
+	@override String get offeringTitle => 'Your offering';
+	@override String get savingTitle => 'Your savings';
+	@override String get percentLabel => 'Percentage of your income';
+	@override String percentWorth({required Object amount}) => 'that is ${amount} this month';
+	@override String get percentFromGoal => 'Suggested from your “Offerings” goal in the report';
+	@override String get percentInvalid => 'Between 0 and 100.';
+	@override String get percentSaved => 'Percentage saved';
+	@override String get monthSaved => 'Month\'s amount saved';
 }
 
 // Path: journey.groups
@@ -8093,6 +8136,8 @@ extension on TranslationsEn {
 			'finances.envelopes.family' => 'Family',
 			'finances.envelopes.education' => 'Education',
 			'finances.envelopes.other' => 'Other',
+			'finances.envelopes.utilities' => 'Bills',
+			'finances.envelopes.leisure' => 'Outings',
 			'finances.percent' => ({required Object n}) => '${n}%',
 			'finances.income' => 'Income',
 			'finances.titheDue' => 'Tithe due this month',
@@ -8100,7 +8145,6 @@ extension on TranslationsEn {
 			'finances.titheGiven' => 'Tithe given',
 			'finances.offeringGiven' => 'Offering',
 			'finances.faithful' => 'Faithful in the tithe',
-			'finances.envelopesTitle' => 'Envelopes',
 			'finances.plannedOf' => ({required Object spent, required Object planned}) => '${spent} of ${planned}',
 			'finances.left' => ({required Object amount}) => '${amount} left',
 			'finances.over' => ({required Object amount}) => 'Over by ${amount}',
@@ -8287,17 +8331,55 @@ extension on TranslationsEn {
 			'finances.wisdom.refs.9' => 'Psalm 37:21',
 			'finances.wisdom.refs.10' => '1 Timothy 6:6',
 			'finances.wisdom.refs.11' => 'Proverbs 10:4',
-			'finances.split.title' => 'Split this income',
-			'finances.split.intro' => ({required Object amount, required Object day}) => '${amount} received on ${day}. Tick what you record now; everything can still be changed.',
-			'finances.split.percentOf' => ({required Object percent}) => '${percent}% of this income',
-			'finances.split.plannedLeft' => 'Still planned this month',
-			'finances.split.noOfferingGoal' => 'No offering goal in your report',
-			'finances.split.left' => 'Left',
-			'finances.split.over' => 'You are splitting more than this income.',
-			'finances.split.note' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Record ${n} entry', other: 'Record ${n} entries', ), 
-			'finances.split.noteNone' => 'Tick at least one line',
-			'finances.split.later' => 'Later',
-			'finances.split.done' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} entry recorded.', other: '${n} entries recorded.', ), 
+			'finances.categories.housing' => 'Housing',
+			'finances.categories.food' => 'Food',
+			'finances.categories.transport' => 'Transport',
+			'finances.categories.utilities' => 'Bills',
+			'finances.categories.health' => 'Health',
+			'finances.categories.education' => 'Education and children',
+			'finances.categories.family' => 'Family and support',
+			'finances.categories.clothing' => 'Clothing',
+			'finances.categories.leisure' => 'Outings and leisure',
+			'finances.categories.other' => 'Other',
+			'finances.plan.title' => 'My plan for the month',
+			'finances.plan.noIncome' => 'Note your income: your plan fills in by itself.',
+			'finances.plan.fixed' => 'fixed',
+			'finances.plan.toGive' => ({required Object amount}) => 'To give: ${amount}',
+			'finances.plan.given' => 'Given',
+			'finances.plan.carried' => ({required Object amount}) => '${amount} of it carried over',
+			'finances.plan.toSave' => ({required Object amount}) => 'To set aside: ${amount}',
+			'finances.plan.saved' => 'Set aside',
+			'finances.plan.choosePercent' => 'Choose a percentage',
+			'finances.plan.nothingPlanned' => 'Nothing planned this month',
+			'finances.plan.paid' => 'Paid',
+			'finances.plan.unassigned' => 'Unassigned',
+			'finances.plan.overIncome' => ({required Object amount}) => 'You plan ${amount} more than your income.',
+			'finances.plan.advised' => 'Advised plan',
+			'finances.plan.aboveBenchmark' => 'Above the benchmark',
+			'finances.plan.titheToGive' => 'To give this month',
+			'finances.plan.planned' => 'Planned',
+			'finances.plan.spent' => 'Spent',
+			'finances.plan.left' => 'Left',
+			'finances.plan.note' => ({required Object amount}) => 'Note ${amount}',
+			'finances.plan.noteLeft' => 'Note what is left',
+			'finances.plan.noteAmount' => 'Note an amount',
+			'finances.plan.editEnvelope' => 'Edit the envelope',
+			'finances.plan.changePercent' => 'Change the percentage',
+			'finances.plan.changeMonth' => 'Change this month\'s amount',
+			'finances.plan.backToAuto' => 'Back to the automatic amount',
+			'finances.plan.adjustedHint' => 'Amount changed for this month only',
+			'finances.plan.autoHint' => ({required Object percent}) => '${percent} of your month\'s income',
+			'finances.plan.fixedHint' => 'Fixed amount each month',
+			'finances.plan.manualHint' => 'Planned by hand, month by month',
+			'finances.plan.titheHint' => 'Always a tenth of your income',
+			'finances.plan.offeringTitle' => 'Your offering',
+			'finances.plan.savingTitle' => 'Your savings',
+			'finances.plan.percentLabel' => 'Percentage of your income',
+			'finances.plan.percentWorth' => ({required Object amount}) => 'that is ${amount} this month',
+			'finances.plan.percentFromGoal' => 'Suggested from your “Offerings” goal in the report',
+			'finances.plan.percentInvalid' => 'Between 0 and 100.',
+			'finances.plan.percentSaved' => 'Percentage saved',
+			'finances.plan.monthSaved' => 'Month\'s amount saved',
 			'fasts.title' => 'My fasts',
 			'fasts.intro' => 'Set yourself apart for God: choose your fast and what you fast for. Each day kept counts in your report.',
 			'fasts.moreSubtitle' => 'Full or partial fast, counted each day',
@@ -8341,6 +8423,8 @@ extension on TranslationsEn {
 			'received.empty' => 'No report received yet. When a disciple sends you theirs in the app, it arrives here.',
 			'received.day' => ({required Object date}) => 'On ${date}',
 			'received.period' => ({required Object from, required Object to}) => '${from} to ${to}',
+			_ => null,
+		} ?? switch (path) {
 			'received.unread' => 'New',
 			'received.yourReply' => ({required Object text}) => 'Your answer: “${text}”',
 			'received.open' => 'View',
@@ -8380,8 +8464,6 @@ extension on TranslationsEn {
 			'journey.groups.word' => 'Word',
 			'journey.groups.souls' => 'Souls',
 			'journey.groups.together' => 'Together',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.firstReport.title' => 'First step',
 			'journey.steps.firstReport.text' => 'Save your first report.',
 			'journey.steps.streak7.title' => 'A faithful week',

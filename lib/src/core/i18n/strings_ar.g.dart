@@ -2302,7 +2302,6 @@ class _Translations$finances$ar extends Translations$finances$fr {
 	@override String get titheGiven => 'العشور المُعطاة';
 	@override String get offeringGiven => 'التقدمة';
 	@override String get faithful => 'أمين في العشور';
-	@override String get envelopesTitle => 'الظروف';
 	@override String plannedOf({required Object spent, required Object planned}) => '${spent} من ${planned}';
 	@override String left({required Object amount}) => 'المتبقي ${amount}';
 	@override String over({required Object amount}) => 'تجاوز بـ ${amount}';
@@ -2388,7 +2387,8 @@ class _Translations$finances$ar extends Translations$finances$fr {
 	@override late final _Translations$finances$report$ar report = _Translations$finances$report$ar._(_root);
 	@override String get seeReport => 'عرض حصيلة الشهر';
 	@override late final _Translations$finances$wisdom$ar wisdom = _Translations$finances$wisdom$ar._(_root);
-	@override late final _Translations$finances$split$ar split = _Translations$finances$split$ar._(_root);
+	@override late final _Translations$finances$categories$ar categories = _Translations$finances$categories$ar._(_root);
+	@override late final _Translations$finances$plan$ar plan = _Translations$finances$plan$ar._(_root);
 }
 
 // Path: fasts
@@ -4677,6 +4677,8 @@ class _Translations$finances$envelopes$ar extends Translations$finances$envelope
 	@override String get family => 'العائلة';
 	@override String get education => 'التعليم';
 	@override String get other => 'أخرى';
+	@override String get utilities => 'الفواتير';
+	@override String get leisure => 'النزهات';
 }
 
 // Path: finances.kinds
@@ -4839,38 +4841,71 @@ class _Translations$finances$wisdom$ar extends Translations$finances$wisdom$fr {
 	];
 }
 
-// Path: finances.split
-class _Translations$finances$split$ar extends Translations$finances$split$fr {
-	_Translations$finances$split$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+// Path: finances.categories
+class _Translations$finances$categories$ar extends Translations$finances$categories$fr {
+	_Translations$finances$categories$ar._(TranslationsAr root) : this._root = root, super.internal(root);
 
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'وزِّع هذا الدخل';
-	@override String intro({required Object amount, required Object day}) => 'استلمتَ ${amount} في ${day}. ضع علامة على ما تسجّله الآن؛ يبقى كل شيء قابلًا للتعديل.';
-	@override String percentOf({required Object percent}) => '${percent} % من هذا الدخل';
-	@override String get plannedLeft => 'المتبقي المخطط هذا الشهر';
-	@override String get noOfferingGoal => 'لا يوجد هدف للتقدمة في تقريرك';
-	@override String get left => 'المتبقي';
-	@override String get over => 'أنت توزّع أكثر من هذا الدخل.';
-	@override String note({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
-		zero: 'سجّل ${n} حركة',
-		one: 'سجّل حركة واحدة',
-		two: 'سجّل حركتين',
-		few: 'سجّل ${n} حركات',
-		many: 'سجّل ${n} حركة',
-		other: 'سجّل ${n} حركة',
-	);
-	@override String get noteNone => 'ضع علامة على سطر واحد على الأقل';
-	@override String get later => 'لاحقًا';
-	@override String done({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
-		zero: 'سُجّلت ${n} حركة.',
-		one: 'سُجّلت حركة واحدة.',
-		two: 'سُجّلت حركتان.',
-		few: 'سُجّلت ${n} حركات.',
-		many: 'سُجّلت ${n} حركة.',
-		other: 'سُجّلت ${n} حركة.',
-	);
+	@override String get housing => 'السكن';
+	@override String get food => 'الطعام';
+	@override String get transport => 'المواصلات';
+	@override String get utilities => 'الفواتير';
+	@override String get health => 'الصحة';
+	@override String get education => 'التعليم والأولاد';
+	@override String get family => 'العائلة والمساعدة';
+	@override String get clothing => 'الملابس';
+	@override String get leisure => 'النزهات والترفيه';
+	@override String get other => 'أخرى';
+}
+
+// Path: finances.plan
+class _Translations$finances$plan$ar extends Translations$finances$plan$fr {
+	_Translations$finances$plan$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'خطتي لهذا الشهر';
+	@override String get noIncome => 'سجِّل دخلك: خطتك تمتلئ وحدها.';
+	@override String get fixed => 'ثابت';
+	@override String toGive({required Object amount}) => 'للعطاء: ${amount}';
+	@override String get given => 'أُعطي';
+	@override String carried({required Object amount}) => 'منها ${amount} مُرحَّلة';
+	@override String toSave({required Object amount}) => 'للادخار: ${amount}';
+	@override String get saved => 'ادُّخر';
+	@override String get choosePercent => 'اختر نسبة مئوية';
+	@override String get nothingPlanned => 'لا شيء مخطط هذا الشهر';
+	@override String get paid => 'مدفوع';
+	@override String get unassigned => 'غير موزَّع';
+	@override String overIncome({required Object amount}) => 'تخطط لأكثر من دخلك بمقدار ${amount}.';
+	@override String get advised => 'الخطة المقترحة';
+	@override String get aboveBenchmark => 'فوق المعيار';
+	@override String get titheToGive => 'للعطاء هذا الشهر';
+	@override String get planned => 'المخطط';
+	@override String get spent => 'المصروف';
+	@override String get left => 'الباقي';
+	@override String note({required Object amount}) => 'سجِّل ${amount}';
+	@override String get noteLeft => 'سجِّل ما تبقى';
+	@override String get noteAmount => 'سجِّل مبلغًا';
+	@override String get editEnvelope => 'تعديل الظرف';
+	@override String get changePercent => 'تغيير النسبة';
+	@override String get changeMonth => 'تغيير مبلغ هذا الشهر';
+	@override String get backToAuto => 'العودة إلى المبلغ التلقائي';
+	@override String get adjustedHint => 'تم تغيير المبلغ لهذا الشهر فقط';
+	@override String autoHint({required Object percent}) => '${percent} من دخلك هذا الشهر';
+	@override String get fixedHint => 'مبلغ ثابت كل شهر';
+	@override String get manualHint => 'مخطط يدويًا، شهرًا بشهر';
+	@override String get titheHint => 'دائمًا عُشر دخلك';
+	@override String get offeringTitle => 'تقدمتك';
+	@override String get savingTitle => 'مدخراتك';
+	@override String get percentLabel => 'نسبة من دخلك';
+	@override String percentWorth({required Object amount}) => 'أي ${amount} هذا الشهر';
+	@override String get percentFromGoal => 'مقترحة بحسب هدف «التقدمات» في تقريرك';
+	@override String get percentInvalid => 'بين 0 و100.';
+	@override String get percentSaved => 'تم حفظ النسبة';
+	@override String get monthSaved => 'تم حفظ مبلغ الشهر';
 }
 
 // Path: journey.groups
@@ -8639,6 +8674,8 @@ extension on TranslationsAr {
 			'finances.envelopes.family' => 'العائلة',
 			'finances.envelopes.education' => 'التعليم',
 			'finances.envelopes.other' => 'أخرى',
+			'finances.envelopes.utilities' => 'الفواتير',
+			'finances.envelopes.leisure' => 'النزهات',
 			'finances.percent' => ({required Object n}) => '${n}٪',
 			'finances.income' => 'المداخيل',
 			'finances.titheDue' => 'العشور المستحقة هذا الشهر',
@@ -8646,7 +8683,6 @@ extension on TranslationsAr {
 			'finances.titheGiven' => 'العشور المُعطاة',
 			'finances.offeringGiven' => 'التقدمة',
 			'finances.faithful' => 'أمين في العشور',
-			'finances.envelopesTitle' => 'الظروف',
 			'finances.plannedOf' => ({required Object spent, required Object planned}) => '${spent} من ${planned}',
 			'finances.left' => ({required Object amount}) => 'المتبقي ${amount}',
 			'finances.over' => ({required Object amount}) => 'تجاوز بـ ${amount}',
@@ -8833,17 +8869,55 @@ extension on TranslationsAr {
 			'finances.wisdom.refs.9' => 'مزمور 37: 21',
 			'finances.wisdom.refs.10' => '1 تيموثاوس 6: 6',
 			'finances.wisdom.refs.11' => 'أمثال 10: 4',
-			'finances.split.title' => 'وزِّع هذا الدخل',
-			'finances.split.intro' => ({required Object amount, required Object day}) => 'استلمتَ ${amount} في ${day}. ضع علامة على ما تسجّله الآن؛ يبقى كل شيء قابلًا للتعديل.',
-			'finances.split.percentOf' => ({required Object percent}) => '${percent} % من هذا الدخل',
-			'finances.split.plannedLeft' => 'المتبقي المخطط هذا الشهر',
-			'finances.split.noOfferingGoal' => 'لا يوجد هدف للتقدمة في تقريرك',
-			'finances.split.left' => 'المتبقي',
-			'finances.split.over' => 'أنت توزّع أكثر من هذا الدخل.',
-			'finances.split.note' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'سجّل ${n} حركة', one: 'سجّل حركة واحدة', two: 'سجّل حركتين', few: 'سجّل ${n} حركات', many: 'سجّل ${n} حركة', other: 'سجّل ${n} حركة', ), 
-			'finances.split.noteNone' => 'ضع علامة على سطر واحد على الأقل',
-			'finances.split.later' => 'لاحقًا',
-			'finances.split.done' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'سُجّلت ${n} حركة.', one: 'سُجّلت حركة واحدة.', two: 'سُجّلت حركتان.', few: 'سُجّلت ${n} حركات.', many: 'سُجّلت ${n} حركة.', other: 'سُجّلت ${n} حركة.', ), 
+			'finances.categories.housing' => 'السكن',
+			'finances.categories.food' => 'الطعام',
+			'finances.categories.transport' => 'المواصلات',
+			'finances.categories.utilities' => 'الفواتير',
+			'finances.categories.health' => 'الصحة',
+			'finances.categories.education' => 'التعليم والأولاد',
+			'finances.categories.family' => 'العائلة والمساعدة',
+			'finances.categories.clothing' => 'الملابس',
+			'finances.categories.leisure' => 'النزهات والترفيه',
+			'finances.categories.other' => 'أخرى',
+			'finances.plan.title' => 'خطتي لهذا الشهر',
+			'finances.plan.noIncome' => 'سجِّل دخلك: خطتك تمتلئ وحدها.',
+			'finances.plan.fixed' => 'ثابت',
+			'finances.plan.toGive' => ({required Object amount}) => 'للعطاء: ${amount}',
+			'finances.plan.given' => 'أُعطي',
+			'finances.plan.carried' => ({required Object amount}) => 'منها ${amount} مُرحَّلة',
+			'finances.plan.toSave' => ({required Object amount}) => 'للادخار: ${amount}',
+			'finances.plan.saved' => 'ادُّخر',
+			'finances.plan.choosePercent' => 'اختر نسبة مئوية',
+			'finances.plan.nothingPlanned' => 'لا شيء مخطط هذا الشهر',
+			'finances.plan.paid' => 'مدفوع',
+			'finances.plan.unassigned' => 'غير موزَّع',
+			'finances.plan.overIncome' => ({required Object amount}) => 'تخطط لأكثر من دخلك بمقدار ${amount}.',
+			'finances.plan.advised' => 'الخطة المقترحة',
+			'finances.plan.aboveBenchmark' => 'فوق المعيار',
+			'finances.plan.titheToGive' => 'للعطاء هذا الشهر',
+			'finances.plan.planned' => 'المخطط',
+			'finances.plan.spent' => 'المصروف',
+			'finances.plan.left' => 'الباقي',
+			'finances.plan.note' => ({required Object amount}) => 'سجِّل ${amount}',
+			'finances.plan.noteLeft' => 'سجِّل ما تبقى',
+			'finances.plan.noteAmount' => 'سجِّل مبلغًا',
+			'finances.plan.editEnvelope' => 'تعديل الظرف',
+			'finances.plan.changePercent' => 'تغيير النسبة',
+			'finances.plan.changeMonth' => 'تغيير مبلغ هذا الشهر',
+			'finances.plan.backToAuto' => 'العودة إلى المبلغ التلقائي',
+			'finances.plan.adjustedHint' => 'تم تغيير المبلغ لهذا الشهر فقط',
+			'finances.plan.autoHint' => ({required Object percent}) => '${percent} من دخلك هذا الشهر',
+			'finances.plan.fixedHint' => 'مبلغ ثابت كل شهر',
+			'finances.plan.manualHint' => 'مخطط يدويًا، شهرًا بشهر',
+			'finances.plan.titheHint' => 'دائمًا عُشر دخلك',
+			'finances.plan.offeringTitle' => 'تقدمتك',
+			'finances.plan.savingTitle' => 'مدخراتك',
+			'finances.plan.percentLabel' => 'نسبة من دخلك',
+			'finances.plan.percentWorth' => ({required Object amount}) => 'أي ${amount} هذا الشهر',
+			'finances.plan.percentFromGoal' => 'مقترحة بحسب هدف «التقدمات» في تقريرك',
+			'finances.plan.percentInvalid' => 'بين 0 و100.',
+			'finances.plan.percentSaved' => 'تم حفظ النسبة',
+			'finances.plan.monthSaved' => 'تم حفظ مبلغ الشهر',
 			'fasts.title' => 'أصوامي',
 			'fasts.intro' => 'تفرّغ لله: اختر صومك ولأجل ماذا تصوم. كل يوم تتمّه يُحتسب في تقريرك.',
 			'fasts.moreSubtitle' => 'صوم كامل أو جزئي، يُحتسب كل يوم',
@@ -8887,6 +8961,8 @@ extension on TranslationsAr {
 			'received.empty' => 'لم تستلم أي تقرير بعد. عندما يرسل لك تلميذ تقريره في التطبيق، يصل إلى هنا.',
 			'received.day' => ({required Object date}) => 'يوم ${date}',
 			'received.period' => ({required Object from, required Object to}) => 'من ${from} إلى ${to}',
+			_ => null,
+		} ?? switch (path) {
 			'received.unread' => 'جديد',
 			'received.yourReply' => ({required Object text}) => 'ردّك: «${text}»',
 			'received.open' => 'عرض',
@@ -8926,8 +9002,6 @@ extension on TranslationsAr {
 			'journey.groups.word' => 'الكلمة',
 			'journey.groups.souls' => 'النفوس',
 			'journey.groups.together' => 'معًا',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.firstReport.title' => 'الخطوة الأولى',
 			'journey.steps.firstReport.text' => 'احفظ تقريرك الأول.',
 			'journey.steps.streak7.title' => 'أسبوع أمين',

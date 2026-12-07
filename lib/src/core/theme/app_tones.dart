@@ -44,6 +44,8 @@ class AppTones extends ThemeExtension<AppTones> {
     required this.missing,
     required this.missingDash,
     required this.disabled,
+    required this.caution,
+    required this.cautionSoft,
   });
 
   static const light = AppTones(
@@ -85,6 +87,8 @@ class AppTones extends ThemeExtension<AppTones> {
     missing: Color(0xFFA0562A),
     missingDash: Color(0xFFC69A7C),
     disabled: Color(0xFFA3AEBB),
+    caution: Color(0xFF9A6700),
+    cautionSoft: Color(0xFFFFF3D6),
   );
 
   // Same hues, dimmed backgrounds and lighter inks: nothing glows on a dark screen
@@ -124,6 +128,8 @@ class AppTones extends ThemeExtension<AppTones> {
     missing: Color(0xFFE3A27C),
     missingDash: Color(0xFF8A6450),
     disabled: Color(0xFF5E6A78),
+    caution: Color(0xFFF2C14E),
+    cautionSoft: Color(0xFF3B2F12),
   );
 
   final ModuleTone reports;
@@ -143,6 +149,11 @@ class AppTones extends ThemeExtension<AppTones> {
 
   /// Days still to come.
   final Color disabled;
+
+  /// Worth a look, without being an error (a budget benchmark passed): an
+  /// amber for the sign and its text, and their background.
+  final Color caution;
+  final Color cautionSoft;
 
   static AppTones of(BuildContext context) =>
       Theme.of(context).extension<AppTones>()!;
@@ -177,6 +188,8 @@ class AppTones extends ThemeExtension<AppTones> {
       missing: mix(missing, other.missing),
       missingDash: mix(missingDash, other.missingDash),
       disabled: mix(disabled, other.disabled),
+      caution: mix(caution, other.caution),
+      cautionSoft: mix(cautionSoft, other.cautionSoft),
     );
   }
 }

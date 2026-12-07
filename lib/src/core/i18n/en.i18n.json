@@ -2955,7 +2955,9 @@
       "health": "Health",
       "family": "Family",
       "education": "Education",
-      "other": "Other"
+      "other": "Other",
+      "utilities": "Bills",
+      "leisure": "Outings"
     },
     "percent": "{n}%",
     "income": "Income",
@@ -2964,7 +2966,6 @@
     "titheGiven": "Tithe given",
     "offeringGiven": "Offering",
     "faithful": "Faithful in the tithe",
-    "envelopesTitle": "Envelopes",
     "plannedOf": "{spent} of {planned}",
     "left": "{amount} left",
     "over": "Over by {amount}",
@@ -3177,24 +3178,58 @@
         "Proverbs 10:4"
       ]
     },
-    "split": {
-      "title": "Split this income",
-      "intro": "{amount} received on {day}. Tick what you record now; everything can still be changed.",
-      "percentOf": "{percent}% of this income",
-      "plannedLeft": "Still planned this month",
-      "noOfferingGoal": "No offering goal in your report",
+    "categories": {
+      "housing": "Housing",
+      "food": "Food",
+      "transport": "Transport",
+      "utilities": "Bills",
+      "health": "Health",
+      "education": "Education and children",
+      "family": "Family and support",
+      "clothing": "Clothing",
+      "leisure": "Outings and leisure",
+      "other": "Other"
+    },
+    "plan": {
+      "title": "My plan for the month",
+      "noIncome": "Note your income: your plan fills in by itself.",
+      "fixed": "fixed",
+      "toGive": "To give: {amount}",
+      "given": "Given",
+      "carried": "{amount} of it carried over",
+      "toSave": "To set aside: {amount}",
+      "saved": "Set aside",
+      "choosePercent": "Choose a percentage",
+      "nothingPlanned": "Nothing planned this month",
+      "paid": "Paid",
+      "unassigned": "Unassigned",
+      "overIncome": "You plan {amount} more than your income.",
+      "advised": "Advised plan",
+      "aboveBenchmark": "Above the benchmark",
+      "titheToGive": "To give this month",
+      "planned": "Planned",
+      "spent": "Spent",
       "left": "Left",
-      "over": "You are splitting more than this income.",
-      "note(plural, param=n)": {
-        "one": "Record {n} entry",
-        "other": "Record {n} entries"
-      },
-      "noteNone": "Tick at least one line",
-      "later": "Later",
-      "done(plural, param=n)": {
-        "one": "{n} entry recorded.",
-        "other": "{n} entries recorded."
-      }
+      "note": "Note {amount}",
+      "noteLeft": "Note what is left",
+      "noteAmount": "Note an amount",
+      "editEnvelope": "Edit the envelope",
+      "changePercent": "Change the percentage",
+      "changeMonth": "Change this month's amount",
+      "backToAuto": "Back to the automatic amount",
+      "adjustedHint": "Amount changed for this month only",
+      "autoHint": "{percent} of your month's income",
+      "fixedHint": "Fixed amount each month",
+      "manualHint": "Planned by hand, month by month",
+      "titheHint": "Always a tenth of your income",
+      "offeringTitle": "Your offering",
+      "savingTitle": "Your savings",
+      "percentLabel": "Percentage of your income",
+      "percentWorth": "that is {amount} this month",
+      "percentFromGoal": "Suggested from your “Offerings” goal in the report",
+      "percentInvalid": "Between 0 and 100.",
+      "percentSaved": "Percentage saved",
+      "monthSaved": "Month's amount saved"
     }
   },
   "fasts": {

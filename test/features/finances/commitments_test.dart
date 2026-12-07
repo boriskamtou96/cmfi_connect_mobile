@@ -67,9 +67,11 @@ void main() {
       (name: 'Logement', category: EnvelopeCategory.housing),
       (name: 'Nourriture', category: EnvelopeCategory.food),
       (name: 'Transport', category: EnvelopeCategory.transport),
+      (name: 'Factures', category: EnvelopeCategory.utilities),
       (name: 'Santé', category: EnvelopeCategory.health),
       (name: 'Famille', category: EnvelopeCategory.family),
       (name: 'Éducation', category: EnvelopeCategory.education),
+      (name: 'Sorties', category: EnvelopeCategory.leisure),
       (name: 'Autres', category: EnvelopeCategory.other),
     ]);
     expect(server.envelopeList.first.category, EnvelopeCategory.housing);

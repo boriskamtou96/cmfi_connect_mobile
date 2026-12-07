@@ -2020,7 +2020,6 @@ class _Translations$finances$hi extends Translations$finances$fr {
 	@override String get titheGiven => 'दिया गया दशमांश';
 	@override String get offeringGiven => 'भेंट';
 	@override String get faithful => 'दशमांश में विश्वासयोग्य';
-	@override String get envelopesTitle => 'लिफ़ाफ़े';
 	@override String plannedOf({required Object planned, required Object spent}) => '${planned} में से ${spent}';
 	@override String left({required Object amount}) => '${amount} बाकी';
 	@override String over({required Object amount}) => '${amount} से ज़्यादा';
@@ -2102,7 +2101,8 @@ class _Translations$finances$hi extends Translations$finances$fr {
 	@override late final _Translations$finances$report$hi report = _Translations$finances$report$hi._(_root);
 	@override String get seeReport => 'महीने का लेखा देखो';
 	@override late final _Translations$finances$wisdom$hi wisdom = _Translations$finances$wisdom$hi._(_root);
-	@override late final _Translations$finances$split$hi split = _Translations$finances$split$hi._(_root);
+	@override late final _Translations$finances$categories$hi categories = _Translations$finances$categories$hi._(_root);
+	@override late final _Translations$finances$plan$hi plan = _Translations$finances$plan$hi._(_root);
 }
 
 // Path: fasts
@@ -4222,6 +4222,8 @@ class _Translations$finances$envelopes$hi extends Translations$finances$envelope
 	@override String get family => 'परिवार';
 	@override String get education => 'शिक्षा';
 	@override String get other => 'अन्य';
+	@override String get utilities => 'बिल';
+	@override String get leisure => 'घूमना-फिरना';
 }
 
 // Path: finances.kinds
@@ -4380,30 +4382,71 @@ class _Translations$finances$wisdom$hi extends Translations$finances$wisdom$fr {
 	];
 }
 
-// Path: finances.split
-class _Translations$finances$split$hi extends Translations$finances$split$fr {
-	_Translations$finances$split$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+// Path: finances.categories
+class _Translations$finances$categories$hi extends Translations$finances$categories$fr {
+	_Translations$finances$categories$hi._(TranslationsHi root) : this._root = root, super.internal(root);
 
 	final TranslationsHi _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'इस आय को बाँटो';
-	@override String intro({required Object day, required Object amount}) => '${day} को ${amount} मिले। जो अभी दर्ज करना है उस पर निशान लगाओ; सब कुछ बाद में बदला जा सकता है।';
-	@override String percentOf({required Object percent}) => 'इस आय का ${percent}%';
-	@override String get plannedLeft => 'इस महीने बची योजना';
-	@override String get noOfferingGoal => 'तुम्हारी रिपोर्ट में भेंट का कोई लक्ष्य नहीं';
-	@override String get left => 'बाकी';
-	@override String get over => 'तुम इस आय से ज़्यादा बाँट रहे हो।';
-	@override String note({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
-		one: '${n} प्रविष्टि दर्ज करो',
-		other: '${n} प्रविष्टियाँ दर्ज करो',
-	);
-	@override String get noteNone => 'कम से कम एक पंक्ति चुनो';
-	@override String get later => 'बाद में';
-	@override String done({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
-		one: '${n} प्रविष्टि दर्ज हुई।',
-		other: '${n} प्रविष्टियाँ दर्ज हुईं।',
-	);
+	@override String get housing => 'आवास';
+	@override String get food => 'भोजन';
+	@override String get transport => 'यातायात';
+	@override String get utilities => 'बिल';
+	@override String get health => 'स्वास्थ्य';
+	@override String get education => 'शिक्षा और बच्चे';
+	@override String get family => 'परिवार और सहायता';
+	@override String get clothing => 'कपड़े';
+	@override String get leisure => 'घूमना और मनोरंजन';
+	@override String get other => 'अन्य';
+}
+
+// Path: finances.plan
+class _Translations$finances$plan$hi extends Translations$finances$plan$fr {
+	_Translations$finances$plan$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'इस महीने की मेरी योजना';
+	@override String get noIncome => 'अपनी आय लिखो: तुम्हारी योजना अपने आप भर जाती है।';
+	@override String get fixed => 'तय';
+	@override String toGive({required Object amount}) => 'देना है: ${amount}';
+	@override String get given => 'दे दिया';
+	@override String carried({required Object amount}) => 'जिसमें ${amount} पिछला बकाया';
+	@override String toSave({required Object amount}) => 'बचाना है: ${amount}';
+	@override String get saved => 'बचा लिया';
+	@override String get choosePercent => 'प्रतिशत चुनो';
+	@override String get nothingPlanned => 'इस महीने कुछ तय नहीं';
+	@override String get paid => 'चुका दिया';
+	@override String get unassigned => 'बिना बाँटा';
+	@override String overIncome({required Object amount}) => 'तुम अपनी आय से ${amount} ज़्यादा की योजना बना रहे हो।';
+	@override String get advised => 'सुझाई गई योजना';
+	@override String get aboveBenchmark => 'मानक से ऊपर';
+	@override String get titheToGive => 'इस महीने देना है';
+	@override String get planned => 'तय';
+	@override String get spent => 'ख़र्च';
+	@override String get left => 'बाक़ी';
+	@override String note({required Object amount}) => '${amount} लिखो';
+	@override String get noteLeft => 'जो बाक़ी है वह लिखो';
+	@override String get noteAmount => 'एक राशि लिखो';
+	@override String get editEnvelope => 'लिफ़ाफ़ा बदलो';
+	@override String get changePercent => 'प्रतिशत बदलो';
+	@override String get changeMonth => 'इस महीने की राशि बदलो';
+	@override String get backToAuto => 'अपने आप वाली राशि पर लौटो';
+	@override String get adjustedHint => 'राशि सिर्फ़ इस महीने के लिए बदली गई';
+	@override String autoHint({required Object percent}) => 'तुम्हारी महीने की आय का ${percent}';
+	@override String get fixedHint => 'हर महीने तय राशि';
+	@override String get manualHint => 'हाथ से तय, महीने दर महीने';
+	@override String get titheHint => 'हमेशा तुम्हारी आय का दसवाँ भाग';
+	@override String get offeringTitle => 'तुम्हारी भेंट';
+	@override String get savingTitle => 'तुम्हारी बचत';
+	@override String get percentLabel => 'तुम्हारी आय का प्रतिशत';
+	@override String percentWorth({required Object amount}) => 'यानी इस महीने ${amount}';
+	@override String get percentFromGoal => 'रिपोर्ट के «भेंट» लक्ष्य के अनुसार सुझाया गया';
+	@override String get percentInvalid => '0 से 100 के बीच।';
+	@override String get percentSaved => 'प्रतिशत सहेजा गया';
+	@override String get monthSaved => 'महीने की राशि सहेजी गई';
 }
 
 // Path: journey.groups
@@ -8089,6 +8132,8 @@ extension on TranslationsHi {
 			'finances.envelopes.family' => 'परिवार',
 			'finances.envelopes.education' => 'शिक्षा',
 			'finances.envelopes.other' => 'अन्य',
+			'finances.envelopes.utilities' => 'बिल',
+			'finances.envelopes.leisure' => 'घूमना-फिरना',
 			'finances.percent' => ({required Object n}) => '${n}%',
 			'finances.income' => 'आय',
 			'finances.titheDue' => 'इस महीने बकाया दशमांश',
@@ -8096,7 +8141,6 @@ extension on TranslationsHi {
 			'finances.titheGiven' => 'दिया गया दशमांश',
 			'finances.offeringGiven' => 'भेंट',
 			'finances.faithful' => 'दशमांश में विश्वासयोग्य',
-			'finances.envelopesTitle' => 'लिफ़ाफ़े',
 			'finances.plannedOf' => ({required Object planned, required Object spent}) => '${planned} में से ${spent}',
 			'finances.left' => ({required Object amount}) => '${amount} बाकी',
 			'finances.over' => ({required Object amount}) => '${amount} से ज़्यादा',
@@ -8283,17 +8327,55 @@ extension on TranslationsHi {
 			'finances.wisdom.refs.9' => 'भजन संहिता 37:21',
 			'finances.wisdom.refs.10' => '1 तीमुथियुस 6:6',
 			'finances.wisdom.refs.11' => 'नीतिवचन 10:4',
-			'finances.split.title' => 'इस आय को बाँटो',
-			'finances.split.intro' => ({required Object day, required Object amount}) => '${day} को ${amount} मिले। जो अभी दर्ज करना है उस पर निशान लगाओ; सब कुछ बाद में बदला जा सकता है।',
-			'finances.split.percentOf' => ({required Object percent}) => 'इस आय का ${percent}%',
-			'finances.split.plannedLeft' => 'इस महीने बची योजना',
-			'finances.split.noOfferingGoal' => 'तुम्हारी रिपोर्ट में भेंट का कोई लक्ष्य नहीं',
-			'finances.split.left' => 'बाकी',
-			'finances.split.over' => 'तुम इस आय से ज़्यादा बाँट रहे हो।',
-			'finances.split.note' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} प्रविष्टि दर्ज करो', other: '${n} प्रविष्टियाँ दर्ज करो', ), 
-			'finances.split.noteNone' => 'कम से कम एक पंक्ति चुनो',
-			'finances.split.later' => 'बाद में',
-			'finances.split.done' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} प्रविष्टि दर्ज हुई।', other: '${n} प्रविष्टियाँ दर्ज हुईं।', ), 
+			'finances.categories.housing' => 'आवास',
+			'finances.categories.food' => 'भोजन',
+			'finances.categories.transport' => 'यातायात',
+			'finances.categories.utilities' => 'बिल',
+			'finances.categories.health' => 'स्वास्थ्य',
+			'finances.categories.education' => 'शिक्षा और बच्चे',
+			'finances.categories.family' => 'परिवार और सहायता',
+			'finances.categories.clothing' => 'कपड़े',
+			'finances.categories.leisure' => 'घूमना और मनोरंजन',
+			'finances.categories.other' => 'अन्य',
+			'finances.plan.title' => 'इस महीने की मेरी योजना',
+			'finances.plan.noIncome' => 'अपनी आय लिखो: तुम्हारी योजना अपने आप भर जाती है।',
+			'finances.plan.fixed' => 'तय',
+			'finances.plan.toGive' => ({required Object amount}) => 'देना है: ${amount}',
+			'finances.plan.given' => 'दे दिया',
+			'finances.plan.carried' => ({required Object amount}) => 'जिसमें ${amount} पिछला बकाया',
+			'finances.plan.toSave' => ({required Object amount}) => 'बचाना है: ${amount}',
+			'finances.plan.saved' => 'बचा लिया',
+			'finances.plan.choosePercent' => 'प्रतिशत चुनो',
+			'finances.plan.nothingPlanned' => 'इस महीने कुछ तय नहीं',
+			'finances.plan.paid' => 'चुका दिया',
+			'finances.plan.unassigned' => 'बिना बाँटा',
+			'finances.plan.overIncome' => ({required Object amount}) => 'तुम अपनी आय से ${amount} ज़्यादा की योजना बना रहे हो।',
+			'finances.plan.advised' => 'सुझाई गई योजना',
+			'finances.plan.aboveBenchmark' => 'मानक से ऊपर',
+			'finances.plan.titheToGive' => 'इस महीने देना है',
+			'finances.plan.planned' => 'तय',
+			'finances.plan.spent' => 'ख़र्च',
+			'finances.plan.left' => 'बाक़ी',
+			'finances.plan.note' => ({required Object amount}) => '${amount} लिखो',
+			'finances.plan.noteLeft' => 'जो बाक़ी है वह लिखो',
+			'finances.plan.noteAmount' => 'एक राशि लिखो',
+			'finances.plan.editEnvelope' => 'लिफ़ाफ़ा बदलो',
+			'finances.plan.changePercent' => 'प्रतिशत बदलो',
+			'finances.plan.changeMonth' => 'इस महीने की राशि बदलो',
+			'finances.plan.backToAuto' => 'अपने आप वाली राशि पर लौटो',
+			'finances.plan.adjustedHint' => 'राशि सिर्फ़ इस महीने के लिए बदली गई',
+			'finances.plan.autoHint' => ({required Object percent}) => 'तुम्हारी महीने की आय का ${percent}',
+			'finances.plan.fixedHint' => 'हर महीने तय राशि',
+			'finances.plan.manualHint' => 'हाथ से तय, महीने दर महीने',
+			'finances.plan.titheHint' => 'हमेशा तुम्हारी आय का दसवाँ भाग',
+			'finances.plan.offeringTitle' => 'तुम्हारी भेंट',
+			'finances.plan.savingTitle' => 'तुम्हारी बचत',
+			'finances.plan.percentLabel' => 'तुम्हारी आय का प्रतिशत',
+			'finances.plan.percentWorth' => ({required Object amount}) => 'यानी इस महीने ${amount}',
+			'finances.plan.percentFromGoal' => 'रिपोर्ट के «भेंट» लक्ष्य के अनुसार सुझाया गया',
+			'finances.plan.percentInvalid' => '0 से 100 के बीच।',
+			'finances.plan.percentSaved' => 'प्रतिशत सहेजा गया',
+			'finances.plan.monthSaved' => 'महीने की राशि सहेजी गई',
 			'fasts.title' => 'मेरे उपवास',
 			'fasts.intro' => 'परमेश्वर के लिए अलग हो जाओ: अपना उपवास और उसका कारण चुनो। हर पूरा दिन तुम्हारी रिपोर्ट में गिना जाता है।',
 			'fasts.moreSubtitle' => 'पूर्ण या आंशिक उपवास, हर दिन गिना जाता',
@@ -8337,6 +8419,8 @@ extension on TranslationsHi {
 			'received.empty' => 'अभी तक कोई रिपोर्ट नहीं मिली। जब कोई शिष्य ऐप में अपनी रिपोर्ट भेजेगा, वह यहाँ आएगी।',
 			'received.day' => ({required Object date}) => '${date} को',
 			'received.period' => ({required Object from, required Object to}) => '${from} से ${to} तक',
+			_ => null,
+		} ?? switch (path) {
 			'received.unread' => 'नई',
 			'received.yourReply' => ({required Object text}) => 'आपका जवाब: “${text}”',
 			'received.open' => 'देखें',
@@ -8376,8 +8460,6 @@ extension on TranslationsHi {
 			'journey.groups.word' => 'वचन',
 			'journey.groups.souls' => 'आत्माएँ',
 			'journey.groups.together' => 'साथ मिलकर',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.firstReport.title' => 'पहला क़दम',
 			'journey.steps.firstReport.text' => 'अपनी पहली रिपोर्ट सहेजो।',
 			'journey.steps.streak7.title' => 'एक विश्वासयोग्य सप्ताह',

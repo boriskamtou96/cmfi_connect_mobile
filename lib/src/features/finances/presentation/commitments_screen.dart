@@ -27,9 +27,11 @@ List<StarterEnvelope> starterEnvelopes(Translations t) {
     (name: e.housing, category: EnvelopeCategory.housing),
     (name: e.food, category: EnvelopeCategory.food),
     (name: e.transport, category: EnvelopeCategory.transport),
+    (name: e.utilities, category: EnvelopeCategory.utilities),
     (name: e.health, category: EnvelopeCategory.health),
     (name: e.family, category: EnvelopeCategory.family),
     (name: e.education, category: EnvelopeCategory.education),
+    (name: e.leisure, category: EnvelopeCategory.leisure),
     (name: e.other, category: EnvelopeCategory.other),
   ];
 }

@@ -2954,7 +2954,9 @@
       "health": "Gesundheit",
       "family": "Familie",
       "education": "Bildung",
-      "other": "Sonstiges"
+      "other": "Sonstiges",
+      "utilities": "Rechnungen",
+      "leisure": "Ausgehen"
     },
     "percent": "{n} %",
     "income": "Einnahmen",
@@ -2963,7 +2965,6 @@
     "titheGiven": "Gegebener Zehnter",
     "offeringGiven": "Opfer",
     "faithful": "Treu im Zehnten",
-    "envelopesTitle": "Umschläge",
     "plannedOf": "{spent} von {planned}",
     "left": "Noch {amount}",
     "over": "Überschritten um {amount}",
@@ -3176,24 +3177,58 @@
         "Sprüche 10,4"
       ]
     },
-    "split": {
-      "title": "Dieses Einkommen aufteilen",
-      "intro": "{amount} erhalten am {day}. Hake an, was du jetzt einträgst; alles bleibt änderbar.",
-      "percentOf": "{percent} % dieses Einkommens",
-      "plannedLeft": "Diesen Monat noch geplant",
-      "noOfferingGoal": "Kein Opferziel in deinem Bericht",
+    "categories": {
+      "housing": "Wohnen",
+      "food": "Essen",
+      "transport": "Verkehr",
+      "utilities": "Rechnungen",
+      "health": "Gesundheit",
+      "education": "Bildung und Kinder",
+      "family": "Familie und Hilfe",
+      "clothing": "Kleidung",
+      "leisure": "Ausgehen und Freizeit",
+      "other": "Sonstiges"
+    },
+    "plan": {
+      "title": "Mein Plan für den Monat",
+      "noIncome": "Trag dein Einkommen ein: Dein Plan füllt sich von selbst.",
+      "fixed": "fest",
+      "toGive": "Zu geben: {amount}",
+      "given": "Gegeben",
+      "carried": "davon {amount} übertragen",
+      "toSave": "Zurückzulegen: {amount}",
+      "saved": "Zurückgelegt",
+      "choosePercent": "Prozentsatz wählen",
+      "nothingPlanned": "Diesen Monat nichts geplant",
+      "paid": "Bezahlt",
+      "unassigned": "Nicht verteilt",
+      "overIncome": "Du planst {amount} mehr als dein Einkommen.",
+      "advised": "Empfohlener Plan",
+      "aboveBenchmark": "Über dem Richtwert",
+      "titheToGive": "Diesen Monat zu geben",
+      "planned": "Geplant",
+      "spent": "Ausgegeben",
       "left": "Rest",
-      "over": "Du verteilst mehr als dieses Einkommen.",
-      "note(plural, param=n)": {
-        "one": "{n} Buchung eintragen",
-        "other": "{n} Buchungen eintragen"
-      },
-      "noteNone": "Hake mindestens eine Zeile an",
-      "later": "Später",
-      "done(plural, param=n)": {
-        "one": "{n} Buchung eingetragen.",
-        "other": "{n} Buchungen eingetragen."
-      }
+      "note": "{amount} eintragen",
+      "noteLeft": "Den Rest eintragen",
+      "noteAmount": "Einen Betrag eintragen",
+      "editEnvelope": "Umschlag bearbeiten",
+      "changePercent": "Prozentsatz ändern",
+      "changeMonth": "Betrag dieses Monats ändern",
+      "backToAuto": "Zurück zum automatischen Betrag",
+      "adjustedHint": "Betrag nur für diesen Monat geändert",
+      "autoHint": "{percent} deines Monatseinkommens",
+      "fixedHint": "Fester Betrag jeden Monat",
+      "manualHint": "Von Hand geplant, Monat für Monat",
+      "titheHint": "Immer ein Zehntel deines Einkommens",
+      "offeringTitle": "Dein Opfer",
+      "savingTitle": "Dein Erspartes",
+      "percentLabel": "Prozentsatz deines Einkommens",
+      "percentWorth": "das sind {amount} diesen Monat",
+      "percentFromGoal": "Vorgeschlagen nach deinem Ziel „Opfergaben“ im Bericht",
+      "percentInvalid": "Zwischen 0 und 100.",
+      "percentSaved": "Prozentsatz gespeichert",
+      "monthSaved": "Betrag des Monats gespeichert"
     }
   },
   "fasts": {

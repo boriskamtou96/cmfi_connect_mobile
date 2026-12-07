@@ -2023,7 +2023,6 @@ class _Translations$finances$es extends Translations$finances$fr {
 	@override String get titheGiven => 'Diezmo dado';
 	@override String get offeringGiven => 'Ofrenda';
 	@override String get faithful => 'Fiel en el diezmo';
-	@override String get envelopesTitle => 'Sobres';
 	@override String plannedOf({required Object spent, required Object planned}) => '${spent} de ${planned}';
 	@override String left({required Object amount}) => 'Quedan ${amount}';
 	@override String over({required Object amount}) => 'Excedido en ${amount}';
@@ -2105,7 +2104,8 @@ class _Translations$finances$es extends Translations$finances$fr {
 	@override late final _Translations$finances$report$es report = _Translations$finances$report$es._(_root);
 	@override String get seeReport => 'Ver el balance del mes';
 	@override late final _Translations$finances$wisdom$es wisdom = _Translations$finances$wisdom$es._(_root);
-	@override late final _Translations$finances$split$es split = _Translations$finances$split$es._(_root);
+	@override late final _Translations$finances$categories$es categories = _Translations$finances$categories$es._(_root);
+	@override late final _Translations$finances$plan$es plan = _Translations$finances$plan$es._(_root);
 }
 
 // Path: fasts
@@ -4225,6 +4225,8 @@ class _Translations$finances$envelopes$es extends Translations$finances$envelope
 	@override String get family => 'Familia';
 	@override String get education => 'Educación';
 	@override String get other => 'Otros';
+	@override String get utilities => 'Facturas';
+	@override String get leisure => 'Salidas';
 }
 
 // Path: finances.kinds
@@ -4383,30 +4385,71 @@ class _Translations$finances$wisdom$es extends Translations$finances$wisdom$fr {
 	];
 }
 
-// Path: finances.split
-class _Translations$finances$split$es extends Translations$finances$split$fr {
-	_Translations$finances$split$es._(TranslationsEs root) : this._root = root, super.internal(root);
+// Path: finances.categories
+class _Translations$finances$categories$es extends Translations$finances$categories$fr {
+	_Translations$finances$categories$es._(TranslationsEs root) : this._root = root, super.internal(root);
 
 	final TranslationsEs _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Repartir este ingreso';
-	@override String intro({required Object amount, required Object day}) => '${amount} recibidos el ${day}. Marca lo que anotas ahora; todo se puede cambiar.';
-	@override String percentOf({required Object percent}) => '${percent} % de este ingreso';
-	@override String get plannedLeft => 'Lo que queda previsto este mes';
-	@override String get noOfferingGoal => 'No hay objetivo de ofrenda en tu informe';
+	@override String get housing => 'Vivienda';
+	@override String get food => 'Comida';
+	@override String get transport => 'Transporte';
+	@override String get utilities => 'Facturas';
+	@override String get health => 'Salud';
+	@override String get education => 'Educación e hijos';
+	@override String get family => 'Familia y ayuda';
+	@override String get clothing => 'Ropa';
+	@override String get leisure => 'Salidas y ocio';
+	@override String get other => 'Otro';
+}
+
+// Path: finances.plan
+class _Translations$finances$plan$es extends Translations$finances$plan$fr {
+	_Translations$finances$plan$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Mi plan del mes';
+	@override String get noIncome => 'Anota tu ingreso: tu plan se rellena solo.';
+	@override String get fixed => 'fijo';
+	@override String toGive({required Object amount}) => 'Por dar: ${amount}';
+	@override String get given => 'Dado';
+	@override String carried({required Object amount}) => 'de ello ${amount} pendientes';
+	@override String toSave({required Object amount}) => 'Por apartar: ${amount}';
+	@override String get saved => 'Apartado';
+	@override String get choosePercent => 'Elegir un porcentaje';
+	@override String get nothingPlanned => 'Nada previsto este mes';
+	@override String get paid => 'Pagado';
+	@override String get unassigned => 'Sin repartir';
+	@override String overIncome({required Object amount}) => 'Prevés ${amount} más que tu ingreso.';
+	@override String get advised => 'Plan aconsejado';
+	@override String get aboveBenchmark => 'Por encima de la referencia';
+	@override String get titheToGive => 'Por dar este mes';
+	@override String get planned => 'Previsto';
+	@override String get spent => 'Gastado';
 	@override String get left => 'Queda';
-	@override String get over => 'Repartes más que este ingreso.';
-	@override String note({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
-		one: 'Anotar ${n} movimiento',
-		other: 'Anotar ${n} movimientos',
-	);
-	@override String get noteNone => 'Marca al menos una línea';
-	@override String get later => 'Más tarde';
-	@override String done({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
-		one: '${n} movimiento anotado.',
-		other: '${n} movimientos anotados.',
-	);
+	@override String note({required Object amount}) => 'Anotar ${amount}';
+	@override String get noteLeft => 'Anotar lo que queda';
+	@override String get noteAmount => 'Anotar un importe';
+	@override String get editEnvelope => 'Editar el sobre';
+	@override String get changePercent => 'Cambiar el porcentaje';
+	@override String get changeMonth => 'Cambiar el importe de este mes';
+	@override String get backToAuto => 'Volver al importe automático';
+	@override String get adjustedHint => 'Importe cambiado solo para este mes';
+	@override String autoHint({required Object percent}) => '${percent} de tu ingreso del mes';
+	@override String get fixedHint => 'Importe fijo cada mes';
+	@override String get manualHint => 'Previsto a mano, mes a mes';
+	@override String get titheHint => 'Siempre una décima parte de tu ingreso';
+	@override String get offeringTitle => 'Tu ofrenda';
+	@override String get savingTitle => 'Tu ahorro';
+	@override String get percentLabel => 'Porcentaje de tu ingreso';
+	@override String percentWorth({required Object amount}) => 'es decir, ${amount} este mes';
+	@override String get percentFromGoal => 'Propuesto según tu objetivo «Ofrendas» del informe';
+	@override String get percentInvalid => 'Entre 0 y 100.';
+	@override String get percentSaved => 'Porcentaje guardado';
+	@override String get monthSaved => 'Importe del mes guardado';
 }
 
 // Path: journey.groups
@@ -8092,6 +8135,8 @@ extension on TranslationsEs {
 			'finances.envelopes.family' => 'Familia',
 			'finances.envelopes.education' => 'Educación',
 			'finances.envelopes.other' => 'Otros',
+			'finances.envelopes.utilities' => 'Facturas',
+			'finances.envelopes.leisure' => 'Salidas',
 			'finances.percent' => ({required Object n}) => '${n} %',
 			'finances.income' => 'Ingresos',
 			'finances.titheDue' => 'Diezmo pendiente este mes',
@@ -8099,7 +8144,6 @@ extension on TranslationsEs {
 			'finances.titheGiven' => 'Diezmo dado',
 			'finances.offeringGiven' => 'Ofrenda',
 			'finances.faithful' => 'Fiel en el diezmo',
-			'finances.envelopesTitle' => 'Sobres',
 			'finances.plannedOf' => ({required Object spent, required Object planned}) => '${spent} de ${planned}',
 			'finances.left' => ({required Object amount}) => 'Quedan ${amount}',
 			'finances.over' => ({required Object amount}) => 'Excedido en ${amount}',
@@ -8286,17 +8330,55 @@ extension on TranslationsEs {
 			'finances.wisdom.refs.9' => 'Salmos 37:21',
 			'finances.wisdom.refs.10' => '1 Timoteo 6:6',
 			'finances.wisdom.refs.11' => 'Proverbios 10:4',
-			'finances.split.title' => 'Repartir este ingreso',
-			'finances.split.intro' => ({required Object amount, required Object day}) => '${amount} recibidos el ${day}. Marca lo que anotas ahora; todo se puede cambiar.',
-			'finances.split.percentOf' => ({required Object percent}) => '${percent} % de este ingreso',
-			'finances.split.plannedLeft' => 'Lo que queda previsto este mes',
-			'finances.split.noOfferingGoal' => 'No hay objetivo de ofrenda en tu informe',
-			'finances.split.left' => 'Queda',
-			'finances.split.over' => 'Repartes más que este ingreso.',
-			'finances.split.note' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'Anotar ${n} movimiento', other: 'Anotar ${n} movimientos', ), 
-			'finances.split.noteNone' => 'Marca al menos una línea',
-			'finances.split.later' => 'Más tarde',
-			'finances.split.done' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} movimiento anotado.', other: '${n} movimientos anotados.', ), 
+			'finances.categories.housing' => 'Vivienda',
+			'finances.categories.food' => 'Comida',
+			'finances.categories.transport' => 'Transporte',
+			'finances.categories.utilities' => 'Facturas',
+			'finances.categories.health' => 'Salud',
+			'finances.categories.education' => 'Educación e hijos',
+			'finances.categories.family' => 'Familia y ayuda',
+			'finances.categories.clothing' => 'Ropa',
+			'finances.categories.leisure' => 'Salidas y ocio',
+			'finances.categories.other' => 'Otro',
+			'finances.plan.title' => 'Mi plan del mes',
+			'finances.plan.noIncome' => 'Anota tu ingreso: tu plan se rellena solo.',
+			'finances.plan.fixed' => 'fijo',
+			'finances.plan.toGive' => ({required Object amount}) => 'Por dar: ${amount}',
+			'finances.plan.given' => 'Dado',
+			'finances.plan.carried' => ({required Object amount}) => 'de ello ${amount} pendientes',
+			'finances.plan.toSave' => ({required Object amount}) => 'Por apartar: ${amount}',
+			'finances.plan.saved' => 'Apartado',
+			'finances.plan.choosePercent' => 'Elegir un porcentaje',
+			'finances.plan.nothingPlanned' => 'Nada previsto este mes',
+			'finances.plan.paid' => 'Pagado',
+			'finances.plan.unassigned' => 'Sin repartir',
+			'finances.plan.overIncome' => ({required Object amount}) => 'Prevés ${amount} más que tu ingreso.',
+			'finances.plan.advised' => 'Plan aconsejado',
+			'finances.plan.aboveBenchmark' => 'Por encima de la referencia',
+			'finances.plan.titheToGive' => 'Por dar este mes',
+			'finances.plan.planned' => 'Previsto',
+			'finances.plan.spent' => 'Gastado',
+			'finances.plan.left' => 'Queda',
+			'finances.plan.note' => ({required Object amount}) => 'Anotar ${amount}',
+			'finances.plan.noteLeft' => 'Anotar lo que queda',
+			'finances.plan.noteAmount' => 'Anotar un importe',
+			'finances.plan.editEnvelope' => 'Editar el sobre',
+			'finances.plan.changePercent' => 'Cambiar el porcentaje',
+			'finances.plan.changeMonth' => 'Cambiar el importe de este mes',
+			'finances.plan.backToAuto' => 'Volver al importe automático',
+			'finances.plan.adjustedHint' => 'Importe cambiado solo para este mes',
+			'finances.plan.autoHint' => ({required Object percent}) => '${percent} de tu ingreso del mes',
+			'finances.plan.fixedHint' => 'Importe fijo cada mes',
+			'finances.plan.manualHint' => 'Previsto a mano, mes a mes',
+			'finances.plan.titheHint' => 'Siempre una décima parte de tu ingreso',
+			'finances.plan.offeringTitle' => 'Tu ofrenda',
+			'finances.plan.savingTitle' => 'Tu ahorro',
+			'finances.plan.percentLabel' => 'Porcentaje de tu ingreso',
+			'finances.plan.percentWorth' => ({required Object amount}) => 'es decir, ${amount} este mes',
+			'finances.plan.percentFromGoal' => 'Propuesto según tu objetivo «Ofrendas» del informe',
+			'finances.plan.percentInvalid' => 'Entre 0 y 100.',
+			'finances.plan.percentSaved' => 'Porcentaje guardado',
+			'finances.plan.monthSaved' => 'Importe del mes guardado',
 			'fasts.title' => 'Mis ayunos',
 			'fasts.intro' => 'Apártate para Dios: elige tu ayuno y por qué ayunas. Cada día cumplido cuenta en tu informe.',
 			'fasts.moreSubtitle' => 'Ayuno completo o parcial, contado cada día',
@@ -8340,6 +8422,8 @@ extension on TranslationsEs {
 			'received.empty' => 'Aún no has recibido ningún informe. Cuando un discípulo te envíe el suyo en la app, llegará aquí.',
 			'received.day' => ({required Object date}) => 'El ${date}',
 			'received.period' => ({required Object from, required Object to}) => 'Del ${from} al ${to}',
+			_ => null,
+		} ?? switch (path) {
 			'received.unread' => 'Nuevo',
 			'received.yourReply' => ({required Object text}) => 'Tu respuesta: «${text}»',
 			'received.open' => 'Ver',
@@ -8379,8 +8463,6 @@ extension on TranslationsEs {
 			'journey.groups.word' => 'Palabra',
 			'journey.groups.souls' => 'Almas',
 			'journey.groups.together' => 'Juntos',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.firstReport.title' => 'Primer paso',
 			'journey.steps.firstReport.text' => 'Guardar tu primer informe.',
 			'journey.steps.streak7.title' => 'Una semana fiel',

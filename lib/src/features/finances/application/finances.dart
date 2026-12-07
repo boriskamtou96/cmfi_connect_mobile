@@ -195,18 +195,6 @@ class FinanceMonthController extends _$FinanceMonthController {
     await _changed();
   }
 
-  /// Notes [entries] one after the other (« Répartir ce revenu »). If one
-  /// fails, those before it stay noted and the month is read again.
-  Future<void> addAll(List<FinanceEntry> entries) async {
-    try {
-      for (final entry in entries) {
-        await _api.addEntry(entry);
-      }
-    } finally {
-      await _changed();
-    }
-  }
-
   Future<void> edit(FinanceEntry entry) async {
     await _api.updateEntry(entry);
     await _changed();
@@ -292,30 +280,26 @@ class FinanceDebts extends _$FinanceDebts {
   }
 }
 
-/// The percents the member aims to give, read in the goals of the report
-/// items « Dîmes » and « OFF » (counted in percents of the income); null
-/// for a missing item or goal, or when the items cannot be read.
+/// The percent of the income the member aims to offer, read in the goal of
+/// the report item « OFF »; null for a missing item or goal, or when the
+/// items cannot be read. Only proposed when the member chooses the percent
+/// of the offering: the goals of the report are never changed from here.
 @riverpod
-Future<({int? tithe, int? offering})> givingPercents(Ref ref) async {
+Future<int?> offeringGoalPercent(Ref ref) async {
   try {
     final items = await ref.watch(activitiesProvider.future);
     final goals = ref.watch(reportGoalsProvider);
-    int? goalOf(StandardItem standard) {
-      for (final item in items) {
-        if (item.code == standard.code) {
-          final percent = goals[item.id]?.quantity;
-          return percent != null && percent > 0 ? percent : null;
-        }
+    for (final item in items) {
+      if (item.code == StandardItem.offerings.code) {
+        final percent = goals[item.id]?.quantity;
+        return percent != null && percent > 0 && percent <= 100
+            ? percent
+            : null;
       }
-      return null;
     }
-
-    return (
-      tithe: goalOf(StandardItem.tithes),
-      offering: goalOf(StandardItem.offerings),
-    );
+    return null;
   } on Object {
-    return (tithe: null, offering: null);
+    return null;
   }
 }
 

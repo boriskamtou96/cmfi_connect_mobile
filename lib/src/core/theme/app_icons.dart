@@ -332,6 +332,24 @@ abstract final class AppIcons {
   /// « Dans l'app »: how a principle is lived in Mes finances.
   static const financeInApp = PhosphorIconsRegular.sparkle;
 
+  /// « Plan conseillé »: a way to place the income of the month.
+  static const financeAdvice = PhosphorIconsDuotone.compass;
+
+  /// A budget benchmark passed: worth a look, not an error.
+  static const financeBenchmark = PhosphorIconsFill.warning;
+
+  // What an envelope pays for
+  static const categoryHousing = PhosphorIconsDuotone.house;
+  static const categoryFood = PhosphorIconsDuotone.bowlFood;
+  static const categoryTransport = PhosphorIconsDuotone.bus;
+  static const categoryUtilities = PhosphorIconsDuotone.lightning;
+  static const categoryHealth = PhosphorIconsDuotone.firstAidKit;
+  static const categoryEducation = PhosphorIconsDuotone.graduationCap;
+  static const categoryFamily = PhosphorIconsDuotone.usersThree;
+  static const categoryClothing = PhosphorIconsDuotone.tShirt;
+  static const categoryLeisure = PhosphorIconsDuotone.confetti;
+  static const categoryOther = PhosphorIconsDuotone.envelopeSimple;
+
   /// Mes lectures: the books of the LLC item.
   static const readingTile = PhosphorIconsDuotone.bookOpen;
   static const book = PhosphorIconsRegular.book;

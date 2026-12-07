@@ -34,10 +34,7 @@ Set<int> overBenchmark(MonthPlan plan) {
   if (plan.income <= 0) {
     return const {};
   }
-  final envelopes = [
-    for (final line in plan.lines)
-      if (line.envelope case final envelope?) envelope,
-  ];
+  final envelopes = [for (final line in plan.lines) ?line.envelope];
   bool above(Iterable<EnvelopeMonth> group, int percent) =>
       group.fold<int>(0, (sum, e) => sum + e.planned) * 100 >
       percent * plan.income;

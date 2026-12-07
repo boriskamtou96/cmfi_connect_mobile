@@ -30,17 +30,17 @@ import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/sub_page.dart';
 import '../../../routing/app_router.dart';
 import '../application/finances.dart';
+import '../domain/budget_benchmarks.dart';
 import '../domain/finance.dart';
 import '../domain/finance_wisdom.dart';
-import '../domain/income_split.dart';
+import '../domain/month_plan.dart';
 import 'commitments_screen.dart';
 import 'widgets/count_up.dart';
 import 'widgets/entry_sheet.dart';
-import 'widgets/envelope_bars.dart';
 import 'widgets/finance_card.dart';
 import 'widgets/finance_celebration.dart';
 import 'widgets/flow_card.dart';
-import 'widgets/income_split_sheet.dart';
+import 'widgets/plan_card.dart';
 import 'widgets/tithe_gauge.dart';
 
 /// Vous › Mon cheminement › Mes finances: the commitments until the member
@@ -53,8 +53,8 @@ class FinancesScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.t.finances;
     final profile = ref.watch(financeProfileControllerProvider);
-    // ready for « Répartir ce revenu » (the goals of « Dîmes » and « OFF »)
-    ref.watch(givingPercentsProvider);
+    // ready for the percent of the offering (the goal of « OFF »)
+    ref.watch(offeringGoalPercentProvider);
 
     return switch (profile) {
       AsyncData(value: null) => const CommitmentsScreen(),
@@ -140,6 +140,9 @@ class _MonthPage extends HookConsumerWidget {
     void move(int months) =>
         shown.value = DateTime(shown.value.year, shown.value.month + months);
 
+    // one per month: two months are on screen while one slides away
+    final planKey = useMemoized(GlobalKey.new, [shown.value]);
+
     Future<void> plan(EnvelopeMonth envelope) async {
       final toast = ref.read(toasterProvider).of(context);
       final all = context.t;
@@ -224,36 +227,17 @@ class _MonthPage extends HookConsumerWidget {
         await celebrateTithe();
         return;
       }
-      final income = saved.newIncome;
-      if (income == null) {
-        return;
-      }
-      // a new income: what it could pay at once, to confirm
-      final percents = await ref.read(givingPercentsProvider.future);
-      final profile = ref.read(financeProfileControllerProvider).value;
-      if (!context.mounted) {
-        return;
-      }
-      final tithed = await showIncomeSplitSheet(
-        context,
-        income: income,
-        month: shown.value,
-        currency: currency,
-        lines: splitIncome(
-          income.amount,
-          tithePercent: percents.tithe,
-          offeringPercent: percents.offering,
-          savingsPercent: profile?.savingsPercent,
-          envelopes:
-              ref
-                  .read(financeMonthControllerProvider(shown.value))
-                  .value
-                  ?.envelopes ??
-              const [],
-        ),
-      );
-      if (tithed && context.mounted) {
-        await celebrateTithe();
+      if (saved.newIncome != null) {
+        // a new income: back to the plan it just filled
+        final plan = planKey.currentContext;
+        if (plan != null) {
+          await Scrollable.ensureVisible(
+            plan,
+            alignment: .1,
+            duration: AppMotion.of(context, AppMotion.medium),
+            curve: AppMotion.standard,
+          );
+        }
       }
     }
 
@@ -364,6 +348,21 @@ class _MonthPage extends HookConsumerWidget {
                           children: [
                             for (final (index, card) in [
                               _GiveCard(report: value.report, money: money),
+                              () {
+                                final monthPlan = MonthPlan.of(value, profile);
+                                return PlanCard(
+                                  key: planKey,
+                                  plan: monthPlan,
+                                  money: money,
+                                  warned: overBenchmark(monthPlan),
+                                  onLine: (line) => switch (line.envelope) {
+                                    final envelope? => plan(envelope),
+                                    null => openEntry(),
+                                  },
+                                  onAddEnvelope: addEnvelope,
+                                  onAdvised: () {},
+                                );
+                              }(),
                               FlowCard(
                                 month: shown.value,
                                 flow: MonthFlow.of(value.entries),
@@ -405,35 +404,6 @@ class _MonthPage extends HookConsumerWidget {
                                 onTap: () => context.router.push(
                                   const FinanceWisdomRoute(),
                                 ),
-                              ),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  SectionLabel(t.envelopesTitle),
-                                  const SizedBox(height: AppSpacing.xs),
-                                  FinanceCard(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.stretch,
-                                      children: [
-                                        EnvelopeBars(
-                                          envelopes: value.envelopes,
-                                          money: money,
-                                          onTap: plan,
-                                        ),
-                                        Align(
-                                          alignment:
-                                              AlignmentDirectional.centerStart,
-                                          child: TextButton.icon(
-                                            onPressed: addEnvelope,
-                                            icon: const Icon(AppIcons.add),
-                                            label: Text(t.addEnvelope),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
                               ),
                               _SavingsCard(report: value.report, money: money),
                               if (profile.inDebt ||
@@ -663,8 +633,11 @@ class _GiveCard extends StatelessWidget {
                   ),
                 ],
               ),
-              if (report.titheFaithful ?? false)
-                FaithfulSeal(label: t.faithful),
+              // faithful once the tithe owed is all given, not before
+              if (done)
+                FaithfulSeal(label: t.faithful)
+              else if (report.titheDue > 0)
+                _ToGive(label: t.plan.titheToGive),
             ],
           ),
           const SizedBox(height: AppSpacing.md),
@@ -704,6 +677,35 @@ class _GiveCard extends StatelessWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// « À donner ce mois »: the tithe is still owed, said quietly.
+class _ToGive extends StatelessWidget {
+  const _ToGive({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final tone = AppModule.finances.tone(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.xs,
+      ),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        border: Border.all(color: tone.onSoft.withValues(alpha: .4)),
+      ),
+      child: Text(
+        label,
+        style: Theme.of(context).textTheme.labelMedium?.copyWith(
+          color: tone.onSoft,
+          fontWeight: FontWeight.w700,
+        ),
       ),
     );
   }
@@ -926,11 +928,20 @@ class _Entries extends HookWidget {
                     context.formatDate(entry.day, 'd MMM'),
                   ].join(' · '),
                 ),
-                trailing: Text(
-                  '${_incoming(entry.kind) ? '+' : '−'} ${money(entry.amount)}',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w700,
-                    color: _incoming(entry.kind) ? tone.color : null,
+                // a large amount in large text wraps instead of taking the
+                // whole line
+                trailing: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: MediaQuery.sizeOf(context).width * .38,
+                  ),
+                  child: Text(
+                    '${_incoming(entry.kind) ? '+' : '−'} '
+                    '${money(entry.amount)}',
+                    textAlign: TextAlign.end,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: _incoming(entry.kind) ? tone.color : null,
+                    ),
                   ),
                 ),
               ),

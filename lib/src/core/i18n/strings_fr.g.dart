@@ -4323,9 +4323,6 @@ class Translations$finances$fr {
 	/// fr: 'Fidèle dans la dîme'
 	String get faithful => 'Fidèle dans la dîme';
 
-	/// fr: 'Enveloppes'
-	String get envelopesTitle => 'Enveloppes';
-
 	/// fr: '{spent} sur {planned}'
 	String plannedOf({required Object spent, required Object planned}) => '${spent} sur ${planned}';
 
@@ -4558,7 +4555,8 @@ class Translations$finances$fr {
 	String get seeReport => 'Voir le bilan du mois';
 
 	late final Translations$finances$wisdom$fr wisdom = Translations$finances$wisdom$fr.internal(_root);
-	late final Translations$finances$split$fr split = Translations$finances$split$fr.internal(_root);
+	late final Translations$finances$categories$fr categories = Translations$finances$categories$fr.internal(_root);
+	late final Translations$finances$plan$fr plan = Translations$finances$plan$fr.internal(_root);
 }
 
 // Path: fasts
@@ -9011,6 +9009,12 @@ class Translations$finances$envelopes$fr {
 
 	/// fr: 'Autres'
 	String get other => 'Autres';
+
+	/// fr: 'Factures'
+	String get utilities => 'Factures';
+
+	/// fr: 'Sorties'
+	String get leisure => 'Sorties';
 }
 
 // Path: finances.kinds
@@ -9263,52 +9267,169 @@ class Translations$finances$wisdom$fr {
 	];
 }
 
-// Path: finances.split
-class Translations$finances$split$fr {
-	Translations$finances$split$fr.internal(this._root);
+// Path: finances.categories
+class Translations$finances$categories$fr {
+	Translations$finances$categories$fr.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
 
-	/// fr: 'Répartir ce revenu'
-	String get title => 'Répartir ce revenu';
+	/// fr: 'Logement'
+	String get housing => 'Logement';
 
-	/// fr: '{amount} reçus le {day}. Coche ce que tu notes maintenant ; tout reste modifiable.'
-	String intro({required Object amount, required Object day}) => '${amount} reçus le ${day}. Coche ce que tu notes maintenant ; tout reste modifiable.';
+	/// fr: 'Nourriture'
+	String get food => 'Nourriture';
 
-	/// fr: '{percent} % de ce revenu'
-	String percentOf({required Object percent}) => '${percent} % de ce revenu';
+	/// fr: 'Transport'
+	String get transport => 'Transport';
 
-	/// fr: 'Reste prévu ce mois'
-	String get plannedLeft => 'Reste prévu ce mois';
+	/// fr: 'Factures'
+	String get utilities => 'Factures';
 
-	/// fr: 'Pas d'objectif d'offrande dans ton compte rendu'
-	String get noOfferingGoal => 'Pas d\'objectif d\'offrande dans ton compte rendu';
+	/// fr: 'Santé'
+	String get health => 'Santé';
+
+	/// fr: 'Éducation et enfants'
+	String get education => 'Éducation et enfants';
+
+	/// fr: 'Famille et entraide'
+	String get family => 'Famille et entraide';
+
+	/// fr: 'Habillement'
+	String get clothing => 'Habillement';
+
+	/// fr: 'Sorties et loisirs'
+	String get leisure => 'Sorties et loisirs';
+
+	/// fr: 'Autre'
+	String get other => 'Autre';
+}
+
+// Path: finances.plan
+class Translations$finances$plan$fr {
+	Translations$finances$plan$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Mon plan du mois'
+	String get title => 'Mon plan du mois';
+
+	/// fr: 'Note ton revenu : ton plan se remplit tout seul.'
+	String get noIncome => 'Note ton revenu : ton plan se remplit tout seul.';
+
+	/// fr: 'fixe'
+	String get fixed => 'fixe';
+
+	/// fr: 'À donner : {amount}'
+	String toGive({required Object amount}) => 'À donner : ${amount}';
+
+	/// fr: 'Donné'
+	String get given => 'Donné';
+
+	/// fr: 'dont {amount} reportés'
+	String carried({required Object amount}) => 'dont ${amount} reportés';
+
+	/// fr: 'À mettre de côté : {amount}'
+	String toSave({required Object amount}) => 'À mettre de côté : ${amount}';
+
+	/// fr: 'Mis de côté'
+	String get saved => 'Mis de côté';
+
+	/// fr: 'Choisir un pourcentage'
+	String get choosePercent => 'Choisir un pourcentage';
+
+	/// fr: 'Rien de prévu ce mois'
+	String get nothingPlanned => 'Rien de prévu ce mois';
+
+	/// fr: 'Payé'
+	String get paid => 'Payé';
+
+	/// fr: 'Non réparti'
+	String get unassigned => 'Non réparti';
+
+	/// fr: 'Tu prévois {amount} de plus que ton revenu.'
+	String overIncome({required Object amount}) => 'Tu prévois ${amount} de plus que ton revenu.';
+
+	/// fr: 'Plan conseillé'
+	String get advised => 'Plan conseillé';
+
+	/// fr: 'Au-dessus du repère'
+	String get aboveBenchmark => 'Au-dessus du repère';
+
+	/// fr: 'À donner ce mois'
+	String get titheToGive => 'À donner ce mois';
+
+	/// fr: 'Prévu'
+	String get planned => 'Prévu';
+
+	/// fr: 'Dépensé'
+	String get spent => 'Dépensé';
 
 	/// fr: 'Reste'
 	String get left => 'Reste';
 
-	/// fr: 'Tu répartis plus que ce revenu.'
-	String get over => 'Tu répartis plus que ce revenu.';
+	/// fr: 'Noter {amount}'
+	String note({required Object amount}) => 'Noter ${amount}';
 
-	/// fr: '(one) {Noter {n} mouvement} (other) {Noter {n} mouvements}'
-	String note({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
-		one: 'Noter ${n} mouvement',
-		other: 'Noter ${n} mouvements',
-	);
+	/// fr: 'Noter ce qui reste'
+	String get noteLeft => 'Noter ce qui reste';
 
-	/// fr: 'Coche au moins une ligne'
-	String get noteNone => 'Coche au moins une ligne';
+	/// fr: 'Noter un montant'
+	String get noteAmount => 'Noter un montant';
 
-	/// fr: 'Plus tard'
-	String get later => 'Plus tard';
+	/// fr: 'Modifier l'enveloppe'
+	String get editEnvelope => 'Modifier l\'enveloppe';
 
-	/// fr: '(one) {{n} mouvement noté.} (other) {{n} mouvements notés.}'
-	String done({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
-		one: '${n} mouvement noté.',
-		other: '${n} mouvements notés.',
-	);
+	/// fr: 'Changer le pourcentage'
+	String get changePercent => 'Changer le pourcentage';
+
+	/// fr: 'Changer le montant de ce mois'
+	String get changeMonth => 'Changer le montant de ce mois';
+
+	/// fr: 'Revenir au montant automatique'
+	String get backToAuto => 'Revenir au montant automatique';
+
+	/// fr: 'Montant changé pour ce mois seulement'
+	String get adjustedHint => 'Montant changé pour ce mois seulement';
+
+	/// fr: '{percent} de ton revenu du mois'
+	String autoHint({required Object percent}) => '${percent} de ton revenu du mois';
+
+	/// fr: 'Montant fixe chaque mois'
+	String get fixedHint => 'Montant fixe chaque mois';
+
+	/// fr: 'Prévu à la main, mois par mois'
+	String get manualHint => 'Prévu à la main, mois par mois';
+
+	/// fr: 'Toujours un dixième de ton revenu'
+	String get titheHint => 'Toujours un dixième de ton revenu';
+
+	/// fr: 'Ton offrande'
+	String get offeringTitle => 'Ton offrande';
+
+	/// fr: 'Ton épargne'
+	String get savingTitle => 'Ton épargne';
+
+	/// fr: 'Pourcentage de ton revenu'
+	String get percentLabel => 'Pourcentage de ton revenu';
+
+	/// fr: 'soit {amount} ce mois'
+	String percentWorth({required Object amount}) => 'soit ${amount} ce mois';
+
+	/// fr: 'Proposé d'après ton objectif « Offrandes » du compte rendu'
+	String get percentFromGoal => 'Proposé d\'après ton objectif « Offrandes » du compte rendu';
+
+	/// fr: 'Entre 0 et 100.'
+	String get percentInvalid => 'Entre 0 et 100.';
+
+	/// fr: 'Pourcentage enregistré'
+	String get percentSaved => 'Pourcentage enregistré';
+
+	/// fr: 'Montant du mois enregistré'
+	String get monthSaved => 'Montant du mois enregistré';
 }
 
 // Path: journey.groups
@@ -13741,6 +13862,8 @@ extension on Translations {
 			'finances.envelopes.family' => 'Famille',
 			'finances.envelopes.education' => 'Éducation',
 			'finances.envelopes.other' => 'Autres',
+			'finances.envelopes.utilities' => 'Factures',
+			'finances.envelopes.leisure' => 'Sorties',
 			'finances.percent' => ({required Object n}) => '${n} %',
 			'finances.income' => 'Revenus',
 			'finances.titheDue' => 'Dîme due ce mois',
@@ -13748,7 +13871,6 @@ extension on Translations {
 			'finances.titheGiven' => 'Dîme donnée',
 			'finances.offeringGiven' => 'Offrande',
 			'finances.faithful' => 'Fidèle dans la dîme',
-			'finances.envelopesTitle' => 'Enveloppes',
 			'finances.plannedOf' => ({required Object spent, required Object planned}) => '${spent} sur ${planned}',
 			'finances.left' => ({required Object amount}) => 'Reste ${amount}',
 			'finances.over' => ({required Object amount}) => 'Dépassé de ${amount}',
@@ -13935,17 +14057,55 @@ extension on Translations {
 			'finances.wisdom.refs.9' => 'Psaume 37.21',
 			'finances.wisdom.refs.10' => '1 Timothée 6.6',
 			'finances.wisdom.refs.11' => 'Proverbes 10.4',
-			'finances.split.title' => 'Répartir ce revenu',
-			'finances.split.intro' => ({required Object amount, required Object day}) => '${amount} reçus le ${day}. Coche ce que tu notes maintenant ; tout reste modifiable.',
-			'finances.split.percentOf' => ({required Object percent}) => '${percent} % de ce revenu',
-			'finances.split.plannedLeft' => 'Reste prévu ce mois',
-			'finances.split.noOfferingGoal' => 'Pas d\'objectif d\'offrande dans ton compte rendu',
-			'finances.split.left' => 'Reste',
-			'finances.split.over' => 'Tu répartis plus que ce revenu.',
-			'finances.split.note' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Noter ${n} mouvement', other: 'Noter ${n} mouvements', ), 
-			'finances.split.noteNone' => 'Coche au moins une ligne',
-			'finances.split.later' => 'Plus tard',
-			'finances.split.done' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} mouvement noté.', other: '${n} mouvements notés.', ), 
+			'finances.categories.housing' => 'Logement',
+			'finances.categories.food' => 'Nourriture',
+			'finances.categories.transport' => 'Transport',
+			'finances.categories.utilities' => 'Factures',
+			'finances.categories.health' => 'Santé',
+			'finances.categories.education' => 'Éducation et enfants',
+			'finances.categories.family' => 'Famille et entraide',
+			'finances.categories.clothing' => 'Habillement',
+			'finances.categories.leisure' => 'Sorties et loisirs',
+			'finances.categories.other' => 'Autre',
+			'finances.plan.title' => 'Mon plan du mois',
+			'finances.plan.noIncome' => 'Note ton revenu : ton plan se remplit tout seul.',
+			'finances.plan.fixed' => 'fixe',
+			'finances.plan.toGive' => ({required Object amount}) => 'À donner : ${amount}',
+			'finances.plan.given' => 'Donné',
+			'finances.plan.carried' => ({required Object amount}) => 'dont ${amount} reportés',
+			'finances.plan.toSave' => ({required Object amount}) => 'À mettre de côté : ${amount}',
+			'finances.plan.saved' => 'Mis de côté',
+			'finances.plan.choosePercent' => 'Choisir un pourcentage',
+			'finances.plan.nothingPlanned' => 'Rien de prévu ce mois',
+			'finances.plan.paid' => 'Payé',
+			'finances.plan.unassigned' => 'Non réparti',
+			'finances.plan.overIncome' => ({required Object amount}) => 'Tu prévois ${amount} de plus que ton revenu.',
+			'finances.plan.advised' => 'Plan conseillé',
+			'finances.plan.aboveBenchmark' => 'Au-dessus du repère',
+			'finances.plan.titheToGive' => 'À donner ce mois',
+			'finances.plan.planned' => 'Prévu',
+			'finances.plan.spent' => 'Dépensé',
+			'finances.plan.left' => 'Reste',
+			'finances.plan.note' => ({required Object amount}) => 'Noter ${amount}',
+			'finances.plan.noteLeft' => 'Noter ce qui reste',
+			'finances.plan.noteAmount' => 'Noter un montant',
+			'finances.plan.editEnvelope' => 'Modifier l\'enveloppe',
+			'finances.plan.changePercent' => 'Changer le pourcentage',
+			'finances.plan.changeMonth' => 'Changer le montant de ce mois',
+			'finances.plan.backToAuto' => 'Revenir au montant automatique',
+			'finances.plan.adjustedHint' => 'Montant changé pour ce mois seulement',
+			'finances.plan.autoHint' => ({required Object percent}) => '${percent} de ton revenu du mois',
+			'finances.plan.fixedHint' => 'Montant fixe chaque mois',
+			'finances.plan.manualHint' => 'Prévu à la main, mois par mois',
+			'finances.plan.titheHint' => 'Toujours un dixième de ton revenu',
+			'finances.plan.offeringTitle' => 'Ton offrande',
+			'finances.plan.savingTitle' => 'Ton épargne',
+			'finances.plan.percentLabel' => 'Pourcentage de ton revenu',
+			'finances.plan.percentWorth' => ({required Object amount}) => 'soit ${amount} ce mois',
+			'finances.plan.percentFromGoal' => 'Proposé d\'après ton objectif « Offrandes » du compte rendu',
+			'finances.plan.percentInvalid' => 'Entre 0 et 100.',
+			'finances.plan.percentSaved' => 'Pourcentage enregistré',
+			'finances.plan.monthSaved' => 'Montant du mois enregistré',
 			'fasts.title' => 'Mes jeûnes',
 			'fasts.intro' => 'Mets-toi à part pour Dieu : choisis ton jeûne et ce pour quoi tu jeûnes. Chaque jour tenu compte dans ton compte rendu.',
 			'fasts.moreSubtitle' => 'Jeûne complet ou partiel, compté chaque jour',
@@ -13989,6 +14149,8 @@ extension on Translations {
 			'received.empty' => 'Aucun compte rendu reçu pour l\'instant. Quand un disciple t\'envoie le sien dans l\'app, il arrive ici.',
 			'received.day' => ({required Object date}) => 'Le ${date}',
 			'received.period' => ({required Object from, required Object to}) => 'Du ${from} au ${to}',
+			_ => null,
+		} ?? switch (path) {
 			'received.unread' => 'Nouveau',
 			'received.yourReply' => ({required Object text}) => 'Ta réponse : « ${text} »',
 			'received.open' => 'Voir',
@@ -14028,8 +14190,6 @@ extension on Translations {
 			'journey.groups.word' => 'Parole',
 			'journey.groups.souls' => 'Âmes',
 			'journey.groups.together' => 'Ensemble',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.firstReport.title' => 'Premier pas',
 			'journey.steps.firstReport.text' => 'Enregistrer ton premier compte rendu.',
 			'journey.steps.streak7.title' => 'Une semaine fidèle',

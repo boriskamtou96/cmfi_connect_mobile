@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -9,6 +10,7 @@ import '../../../core/services/app_invite.dart';
 import '../../../core/services/share_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_icons.dart';
+import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_tones.dart';
 import '../../../core/utils/date_format.dart';
@@ -217,93 +219,137 @@ class ReportCard extends StatelessWidget {
         color: tone.color,
         borderRadius: BorderRadius.circular(AppRadius.xl),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            t.brand,
-            style: text.labelLarge?.copyWith(
-              color: AppColors.goldLight,
-              fontWeight: FontWeight.w700,
+      // the amounts switched on or off: the card grows or shrinks to them
+      child: AnimatedSize(
+        duration: AppMotion.of(context, AppMotion.medium),
+        curve: AppMotion.standard,
+        alignment: Alignment.topCenter,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              t.brand,
+              style: text.labelLarge?.copyWith(
+                color: AppColors.goldLight,
+                fontWeight: FontWeight.w700,
+              ),
             ),
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            monthName.capitalized,
-            style: text.headlineSmall?.copyWith(
-              color: white,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          if (withAmounts) ...[
             const SizedBox(height: AppSpacing.xs),
             Text(
-              t.line(
-                label: t.income,
-                value: formatMinor(report.income, currency, locale),
+              monthName.capitalized,
+              style: text.headlineSmall?.copyWith(
+                color: white,
+                fontWeight: FontWeight.w800,
               ),
-              style: text.bodyMedium?.copyWith(color: white),
             ),
-          ],
-          const SizedBox(height: AppSpacing.lg),
-          for (final (index, line) in lines.indexed)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-              child: Row(
-                children: [
-                  Icon(icons[index], color: white, size: 20),
-                  const SizedBox(width: AppSpacing.sm),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          line.label,
-                          style: text.bodyMedium?.copyWith(
-                            color: white,
-                            fontWeight: FontWeight.w600,
-                          ),
+            if (withAmounts) ...[
+              const SizedBox(height: AppSpacing.xs),
+              Text(
+                t.line(
+                  label: t.income,
+                  value: formatMinor(report.income, currency, locale),
+                ),
+                style: text.bodyMedium?.copyWith(color: white),
+              ),
+            ],
+            const SizedBox(height: AppSpacing.lg),
+            // the lines of the sheet come one after the other
+            for (final (index, line) in lines.indexed)
+              FadeSlideIn(
+                index: index + 1,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+                  child: Row(
+                    children: [
+                      Icon(icons[index], color: white, size: 20),
+                      const SizedBox(width: AppSpacing.sm),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              line.label,
+                              style: text.bodyMedium?.copyWith(
+                                color: white,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            if (line.amount != null)
+                              Text(
+                                line.amount!,
+                                style: text.bodySmall?.copyWith(
+                                  color: white.withValues(alpha: .8),
+                                ),
+                              ),
+                          ],
                         ),
-                        if (line.amount != null)
-                          Text(
-                            line.amount!,
-                            style: text.bodySmall?.copyWith(
-                              color: white.withValues(alpha: .8),
+                      ),
+                      const SizedBox(width: AppSpacing.sm),
+                      Flexible(
+                        child: _Pill(
+                          victory: victories[index],
+                          order: index,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: AppSpacing.sm,
+                              vertical: AppSpacing.xs,
+                            ),
+                            decoration: BoxDecoration(
+                              color: victories[index]
+                                  ? AppColors.gold
+                                  : white.withValues(alpha: .16),
+                              borderRadius: BorderRadius.circular(AppRadius.lg),
+                            ),
+                            child: Text(
+                              line.value.capitalized,
+                              textAlign: TextAlign.center,
+                              style: text.labelLarge?.copyWith(
+                                color: victories[index]
+                                    ? AppColors.primaryDeep
+                                    : white,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.sm),
-                  Flexible(
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.sm,
-                        vertical: AppSpacing.xs,
-                      ),
-                      decoration: BoxDecoration(
-                        color: victories[index]
-                            ? AppColors.gold
-                            : white.withValues(alpha: .16),
-                        borderRadius: BorderRadius.circular(AppRadius.lg),
-                      ),
-                      child: Text(
-                        line.value.capitalized,
-                        textAlign: TextAlign.center,
-                        style: text.labelLarge?.copyWith(
-                          color: victories[index]
-                              ? AppColors.primaryDeep
-                              : white,
-                          fontWeight: FontWeight.w700,
                         ),
                       ),
-                    ),
+                    ],
                   ),
-                ],
+                ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
+  }
+}
+
+/// A victory's gold pill pops in just after its line arrives; the others
+/// stay as they are.
+class _Pill extends StatelessWidget {
+  const _Pill({
+    required this.victory,
+    required this.order,
+    required this.child,
+  });
+
+  final bool victory;
+  final int order;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!victory || AppMotion.reduced(context)) {
+      return child;
+    }
+    return child
+        .animate()
+        .scaleXY(
+          begin: .6,
+          delay: AppMotion.slow * .5 + AppMotion.stagger * (order + 1),
+          duration: AppMotion.slow,
+          curve: AppMotion.pop,
+        )
+        .fadeIn(duration: AppMotion.fast);
   }
 }

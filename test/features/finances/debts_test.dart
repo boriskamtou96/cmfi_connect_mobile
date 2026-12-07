@@ -1,4 +1,5 @@
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
+import 'package:cmfi_connect/src/core/theme/app_colors.dart';
 import 'package:cmfi_connect/src/features/finances/domain/finance.dart';
 import 'package:cmfi_connect/src/features/finances/presentation/debts_screen.dart';
 import 'package:flutter/material.dart';
@@ -76,6 +77,28 @@ void main() {
       false,
       false,
     ]);
+  });
+
+  testWidgets('the last step ticked turns the bar gold, the steps stay', (
+    tester,
+  ) async {
+    final api = server()
+      ..savedProfile = const FinanceProfile(
+        inDebt: true,
+        debtSteps: [true, true, true, true, true, false],
+      );
+    await openDebts(tester, api);
+    expect(find.text('5 étapes sur 6'), findsOneWidget);
+
+    await tester.tap(find.text("Rembourser une dette après l'autre"));
+    await tester.pumpAndSettle();
+
+    expect(find.text('6 étapes sur 6'), findsOneWidget);
+    final bar = tester.widget<LinearProgressIndicator>(
+      find.byType(LinearProgressIndicator).first,
+    );
+    expect(bar.value, 1);
+    expect(bar.color, AppColors.gold);
   });
 
   testWidgets('a repayment above what is left is refused in words', (

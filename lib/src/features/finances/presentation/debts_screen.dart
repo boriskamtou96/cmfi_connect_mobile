@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../core/i18n/strings.g.dart';
@@ -128,7 +129,7 @@ class DebtsScreen extends ConsumerWidget {
   }
 }
 
-class _DebtList extends StatelessWidget {
+class _DebtList extends HookWidget {
   const _DebtList({
     required this.debts,
     required this.profile,
@@ -155,7 +156,13 @@ class _DebtList extends StatelessWidget {
         if (debt.closed) debt,
     ];
     final steps = profile?.debtSteps ?? const <bool>[];
-    final stepsLeft = profile != null && steps.any((done) => !done);
+    // once on screen, the steps stay until the page is left: ticking the
+    // last one shows the bar turn gold instead of the card vanishing
+    final stepsShown = useRef(false);
+    if (profile != null && steps.any((done) => !done)) {
+      stepsShown.value = true;
+    }
+    final stepsLeft = profile != null && stepsShown.value;
     var index = 0;
 
     return ListView(
@@ -251,6 +258,7 @@ class _Steps extends ConsumerWidget {
       for (var i = 0; i < names.length; i++)
         i < profile.debtSteps.length && profile.debtSteps[i],
     ];
+    final done = steps.where((step) => step).length;
 
     Future<void> tick(int index, bool done) async {
       final toast = ref.read(toasterProvider).of(context);
@@ -284,8 +292,18 @@ class _Steps extends ConsumerWidget {
             ),
           ),
           Text(
-            t.stepsDone(n: steps.where((done) => done).length),
+            t.stepsDone(n: done),
             style: text.bodySmall?.copyWith(color: tone.onSoft),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          // each step ticked moves the bar on; gold once all are done
+          ExcludeSemantics(
+            child: AnimatedProgressBar(
+              value: done / steps.length,
+              minHeight: 8,
+              color: done == steps.length ? AppColors.gold : tone.color,
+              backgroundColor: Theme.of(context).colorScheme.surface,
+            ),
           ),
           const SizedBox(height: AppSpacing.xs),
           for (var i = 0; i < names.length; i++)

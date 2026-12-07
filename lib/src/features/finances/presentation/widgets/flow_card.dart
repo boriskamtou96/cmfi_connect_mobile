@@ -7,8 +7,8 @@ import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_tones.dart';
 import '../../../../core/utils/date_format.dart';
-import '../../../../core/widgets/rolling_text.dart';
 import '../../domain/finance.dart';
+import 'count_up.dart';
 import 'finance_card.dart';
 
 /// « Entrées et sorties »: what came in and went out this month, a bar
@@ -66,7 +66,7 @@ class FlowCard extends StatelessWidget {
                   icon: AppIcons.financeIncome,
                   color: tone.color,
                   label: t.flowIn,
-                  value: money(flow.incoming),
+                  money: money,
                   amount: flow.incoming,
                 ),
               ),
@@ -76,7 +76,7 @@ class FlowCard extends StatelessWidget {
                   icon: AppIcons.financeExpense,
                   color: outColor,
                   label: t.flowOut,
-                  value: money(flow.outgoing),
+                  money: money,
                   amount: flow.outgoing,
                 ),
               ),
@@ -84,6 +84,7 @@ class FlowCard extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.md),
           _SplitBar(
+            key: const Key('flow-split'),
             incoming: flow.incoming,
             outgoing: flow.outgoing,
             inColor: tone.color,
@@ -108,10 +109,10 @@ class FlowCard extends StatelessWidget {
             spacing: AppSpacing.md,
             children: [
               Text(t.flowBalance, style: text.titleSmall),
-              RollingText(
-                money(flow.balance),
+              CountUpText(
                 value: flow.balance,
-                alignment: AlignmentDirectional.centerEnd,
+                format: money,
+                animate: amountsShown(money),
                 style: text.titleLarge?.copyWith(
                   fontWeight: FontWeight.w800,
                   color: over ? scheme.error : null,
@@ -153,14 +154,14 @@ class _Figure extends StatelessWidget {
     required this.icon,
     required this.color,
     required this.label,
-    required this.value,
+    required this.money,
     required this.amount,
   });
 
   final IconData icon;
   final Color color;
   final String label;
-  final String value;
+  final String Function(int minor) money;
   final int amount;
 
   @override
@@ -185,9 +186,10 @@ class _Figure extends StatelessWidget {
           ],
         ),
         const SizedBox(height: AppSpacing.xs),
-        RollingText(
-          value,
+        CountUpText(
           value: amount,
+          format: money,
+          animate: amountsShown(money),
           style: text.titleMedium?.copyWith(fontWeight: FontWeight.w800),
         ),
       ],
@@ -199,6 +201,7 @@ class _Figure extends StatelessWidget {
 /// slides to its new split.
 class _SplitBar extends StatelessWidget {
   const _SplitBar({
+    super.key,
     required this.incoming,
     required this.outgoing,
     required this.inColor,
@@ -224,6 +227,7 @@ class _SplitBar extends StatelessWidget {
             duration: AppMotion.of(context, AppMotion.slow),
             curve: AppMotion.emphasized,
             builder: (context, value, _) => Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Expanded(
                   flex: (value * 1000).round().clamp(1, 999),
@@ -322,26 +326,35 @@ class _Trend extends StatelessWidget {
       ].reduce((a, b) => a > b ? a : b),
     );
 
-    Widget bar(int amount, Color color) => TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: amount / highest),
-      duration: AppMotion.of(context, AppMotion.slow),
-      curve: AppMotion.emphasized,
-      builder: (context, value, _) => Container(
-        width: 10,
-        height: amount == 0 ? 2 : (_height * value).clamp(2, _height),
-        decoration: BoxDecoration(
-          color: amount == 0 ? scheme.outlineVariant : color,
-          borderRadius: const BorderRadius.vertical(
-            top: Radius.circular(AppRadius.sm),
+    // the bars grow one after the other, from the oldest month
+    Widget bar(int amount, Color color, int order) {
+      final wait = AppMotion.stagger * order;
+      final total = AppMotion.slow + wait;
+      return TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: amount / highest),
+        duration: AppMotion.of(context, total),
+        curve: Interval(
+          wait.inMicroseconds / total.inMicroseconds,
+          1,
+          curve: AppMotion.emphasized,
+        ),
+        builder: (context, value, _) => Container(
+          width: 10,
+          height: amount == 0 ? 2 : (_height * value).clamp(2, _height),
+          decoration: BoxDecoration(
+            color: amount == 0 ? scheme.outlineVariant : color,
+            borderRadius: const BorderRadius.vertical(
+              top: Radius.circular(AppRadius.sm),
+            ),
           ),
         ),
-      ),
-    );
+      );
+    }
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        for (final (month, flow) in trend)
+        for (final (column, (month, flow)) in trend.indexed)
           Expanded(
             child: Semantics(
               button: true,
@@ -355,37 +368,51 @@ class _Trend extends StatelessWidget {
               child: InkWell(
                 borderRadius: BorderRadius.circular(AppRadius.md),
                 onTap: () => onMonth(month),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-                  child: Column(
-                    children: [
-                      SizedBox(
-                        height: _height,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            bar(flow.incoming, inColor),
-                            const SizedBox(width: 3),
-                            bar(flow.outgoing, outColor),
-                          ],
+                // the month shown sits on a soft pill that moves to the
+                // month touched
+                child: AnimatedContainer(
+                  duration: AppMotion.of(context, AppMotion.medium),
+                  curve: AppMotion.standard,
+                  decoration: BoxDecoration(
+                    color: month == selected
+                        ? inColor.withValues(alpha: .1)
+                        : inColor.withValues(alpha: 0),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: AppSpacing.xs,
+                    ),
+                    child: Column(
+                      children: [
+                        SizedBox(
+                          height: _height,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              bar(flow.incoming, inColor, 2 * column),
+                              const SizedBox(width: 3),
+                              bar(flow.outgoing, outColor, 2 * column + 1),
+                            ],
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: AppSpacing.xs),
-                      Text(
-                        context.formatDate(month, 'MMM'),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: text.labelSmall?.copyWith(
-                          fontWeight: month == selected
-                              ? FontWeight.w800
-                              : FontWeight.w400,
-                          color: month == selected
-                              ? null
-                              : scheme.onSurfaceVariant,
+                        const SizedBox(height: AppSpacing.xs),
+                        Text(
+                          context.formatDate(month, 'MMM'),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: text.labelSmall?.copyWith(
+                            fontWeight: month == selected
+                                ? FontWeight.w800
+                                : FontWeight.w400,
+                            color: month == selected
+                                ? null
+                                : scheme.onSurfaceVariant,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),

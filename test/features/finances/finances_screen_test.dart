@@ -177,6 +177,28 @@ void main() {
     );
   });
 
+  testWidgets('the bar splitting what came in and went out is drawn', (
+    tester,
+  ) async {
+    final now = DateTime.now();
+    final api = server()
+      ..entries.addAll([
+        FinanceEntry(id: 1, kind: EntryKind.income, amount: 75000, day: now),
+        FinanceEntry(id: 2, kind: EntryKind.tithe, amount: 25000, day: now),
+      ]);
+    await openMonth(tester, api: api);
+    await scrollTo(tester, find.text('Reste ce mois'));
+
+    final parts = find.descendant(
+      of: find.byKey(const Key('flow-split')),
+      matching: find.byType(ColoredBox),
+    );
+    final incoming = tester.getSize(parts.first);
+    final outgoing = tester.getSize(parts.last);
+    expect(incoming.height, 10, reason: 'as tall as the bar');
+    expect(incoming.width, greaterThan(outgoing.width * 2.5));
+  });
+
   testWidgets('more going out than coming in is said', (tester) async {
     final api = server()
       ..entries.add(

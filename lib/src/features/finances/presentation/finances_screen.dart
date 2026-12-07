@@ -11,6 +11,7 @@ import '../../../core/network/app_exception_message.dart';
 import '../../../core/services/biometrics.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_icons.dart';
+import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_tones.dart';
 import '../../../core/utils/date_format.dart';
@@ -23,7 +24,7 @@ import '../../../core/widgets/app_toast.dart';
 import '../../../core/widgets/biometric_method.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/fade_slide_in.dart';
-import '../../../core/widgets/rolling_text.dart';
+import '../../../core/widgets/motion.dart';
 import '../../../core/widgets/section_card.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/sub_page.dart';
@@ -31,11 +32,13 @@ import '../../../routing/app_router.dart';
 import '../application/finances.dart';
 import '../domain/finance.dart';
 import 'commitments_screen.dart';
+import 'widgets/count_up.dart';
 import 'widgets/entry_sheet.dart';
 import 'widgets/envelope_bars.dart';
 import 'widgets/finance_card.dart';
 import 'widgets/finance_celebration.dart';
 import 'widgets/flow_card.dart';
+import 'widgets/tithe_gauge.dart';
 
 /// Vous › Mon cheminement › Mes finances: the commitments until the member
 /// made them, then the month.
@@ -193,7 +196,14 @@ class _MonthPage extends HookConsumerWidget {
         envelopes: month.value?.envelopes ?? const [],
         entry: entry,
       );
-      if (tithed && context.mounted) {
+      if (!tithed || !context.mounted) {
+        return;
+      }
+      // the jauge turns gold and its light runs first, then Zoé celebrates
+      await Future<void>.delayed(
+        AppMotion.of(context, AppMotion.celebration - AppMotion.fast),
+      );
+      if (context.mounted) {
         await showFinanceCelebration(
           context,
           title: t.titheDoneTitle,
@@ -222,7 +232,7 @@ class _MonthPage extends HookConsumerWidget {
               SliverToBoxAdapter(
                 child: _Header(
                   month: shown.value,
-                  income: data == null ? null : money(data.report.income),
+                  money: data == null ? null : money,
                   incomeValue: data?.report.income,
                   canGoForward: shown.value.isBefore(
                     DateTime(now.year, now.month + 1),
@@ -283,99 +293,6 @@ class _MonthPage extends HookConsumerWidget {
                 ),
               ),
               switch (month) {
-                AsyncData(:final value) => SliverPadding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(
-                    AppSpacing.lg,
-                    AppSpacing.lg,
-                    AppSpacing.lg,
-                    96,
-                  ),
-                  sliver: SliverList.list(
-                    children: [
-                      for (final (index, card) in [
-                        _GiveCard(report: value.report, money: money),
-                        FlowCard(
-                          month: shown.value,
-                          flow: MonthFlow.of(value.entries),
-                          trend: trend ?? const [],
-                          money: money,
-                          onMonth: (m) => shown.value = m,
-                        ),
-                        FinanceCard(
-                          onTap: () => context.router.push(
-                            FinanceReportRoute(
-                              month: financeMonthKey(shown.value),
-                            ),
-                          ),
-                          child: Row(
-                            children: [
-                              Icon(
-                                AppIcons.financeGive,
-                                color: AppModule.finances.tone(context).color,
-                              ),
-                              const SizedBox(width: AppSpacing.md),
-                              Expanded(
-                                child: Text(
-                                  t.seeReport,
-                                  style: Theme.of(context).textTheme.titleSmall
-                                      ?.copyWith(fontWeight: FontWeight.w700),
-                                ),
-                              ),
-                              const Icon(AppIcons.chevronRight),
-                            ],
-                          ),
-                        ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            SectionLabel(t.envelopesTitle),
-                            const SizedBox(height: AppSpacing.xs),
-                            FinanceCard(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  EnvelopeBars(
-                                    envelopes: value.envelopes,
-                                    money: money,
-                                    onTap: plan,
-                                  ),
-                                  Align(
-                                    alignment: AlignmentDirectional.centerStart,
-                                    child: TextButton.icon(
-                                      onPressed: addEnvelope,
-                                      icon: const Icon(AppIcons.add),
-                                      label: Text(t.addEnvelope),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                        _SavingsCard(report: value.report, money: money),
-                        if (profile.inDebt ||
-                            value.report.inDebt ||
-                            value.report.debtsLeft > 0)
-                          _DebtsCard(report: value.report, money: money),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            SectionLabel(t.entriesTitle),
-                            const SizedBox(height: AppSpacing.xs),
-                            _Entries(
-                              month: value,
-                              money: money,
-                              onTap: openEntry,
-                            ),
-                          ],
-                        ),
-                      ].indexed) ...[
-                        if (index > 0) const SizedBox(height: AppSpacing.lg),
-                        FadeSlideIn(index: index, child: card),
-                      ],
-                    ],
-                  ),
-                ),
                 AsyncError(:final error) => SliverFillRemaining(
                   hasScrollBody: false,
                   child: ErrorView(
@@ -385,7 +302,119 @@ class _MonthPage extends HookConsumerWidget {
                     ),
                   ),
                 ),
-                _ => const SliverToBoxAdapter(child: _Loading()),
+                // changing month slides the page along time, like its name
+                _ => SliverToBoxAdapter(
+                  child: SharedAxisSwitcher(
+                    index: shown.value.year * 12 + shown.value.month,
+                    expand: false,
+                    child: switch (month) {
+                      AsyncData(:final value) => Padding(
+                        padding: const EdgeInsetsDirectional.fromSTEB(
+                          AppSpacing.lg,
+                          AppSpacing.lg,
+                          AppSpacing.lg,
+                          96,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            for (final (index, card) in [
+                              _GiveCard(report: value.report, money: money),
+                              FlowCard(
+                                month: shown.value,
+                                flow: MonthFlow.of(value.entries),
+                                trend: trend ?? const [],
+                                money: money,
+                                onMonth: (m) => shown.value = m,
+                              ),
+                              FinanceCard(
+                                onTap: () => context.router.push(
+                                  FinanceReportRoute(
+                                    month: financeMonthKey(shown.value),
+                                  ),
+                                ),
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                      AppIcons.financeGive,
+                                      color: AppModule.finances
+                                          .tone(context)
+                                          .color,
+                                    ),
+                                    const SizedBox(width: AppSpacing.md),
+                                    Expanded(
+                                      child: Text(
+                                        t.seeReport,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .titleSmall
+                                            ?.copyWith(
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                      ),
+                                    ),
+                                    const Icon(AppIcons.chevronRight),
+                                  ],
+                                ),
+                              ),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  SectionLabel(t.envelopesTitle),
+                                  const SizedBox(height: AppSpacing.xs),
+                                  FinanceCard(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.stretch,
+                                      children: [
+                                        EnvelopeBars(
+                                          envelopes: value.envelopes,
+                                          money: money,
+                                          onTap: plan,
+                                        ),
+                                        Align(
+                                          alignment:
+                                              AlignmentDirectional.centerStart,
+                                          child: TextButton.icon(
+                                            onPressed: addEnvelope,
+                                            icon: const Icon(AppIcons.add),
+                                            label: Text(t.addEnvelope),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              _SavingsCard(report: value.report, money: money),
+                              if (profile.inDebt ||
+                                  value.report.inDebt ||
+                                  value.report.debtsLeft > 0)
+                                _DebtsCard(report: value.report, money: money),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  SectionLabel(t.entriesTitle),
+                                  const SizedBox(height: AppSpacing.xs),
+                                  _Entries(
+                                    month: value,
+                                    money: money,
+                                    onTap: openEntry,
+                                  ),
+                                ],
+                              ),
+                            ].indexed) ...[
+                              if (index > 0)
+                                const SizedBox(height: AppSpacing.lg),
+                              FadeSlideIn(index: index, child: card),
+                            ],
+                          ],
+                        ),
+                      ),
+                      _ => const _Loading(),
+                    },
+                  ),
+                ),
               },
             ],
           ),
@@ -400,7 +429,7 @@ class _MonthPage extends HookConsumerWidget {
 class _Header extends StatelessWidget {
   const _Header({
     required this.month,
-    required this.income,
+    required this.money,
     required this.incomeValue,
     required this.canGoForward,
     required this.onMove,
@@ -408,7 +437,9 @@ class _Header extends StatelessWidget {
   });
 
   final DateTime month;
-  final String? income;
+
+  /// Writes an amount; null while the month loads.
+  final String Function(int minor)? money;
   final int? incomeValue;
   final bool canGoForward;
   final ValueChanged<int> onMove;
@@ -472,12 +503,17 @@ class _Header extends StatelessWidget {
                     icon: const Icon(AppIcons.chevronLeft, color: white),
                   ),
                   Flexible(
-                    child: Text(
-                      context.formatDate(month, 'MMMM yyyy'),
-                      textAlign: TextAlign.center,
-                      style: text.titleMedium?.copyWith(
-                        color: white,
-                        fontWeight: FontWeight.w700,
+                    // the month slides along time: a later one from the end
+                    child: SharedAxisSwitcher(
+                      index: month.year * 12 + month.month,
+                      expand: false,
+                      child: Text(
+                        context.formatDate(month, 'MMMM yyyy'),
+                        textAlign: TextAlign.center,
+                        style: text.titleMedium?.copyWith(
+                          color: white,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ),
@@ -504,15 +540,24 @@ class _Header extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
-                  child: RollingText(
-                    income ?? hiddenAmount,
-                    value: incomeValue,
-                    alignment: Alignment.center,
-                    style: text.displaySmall?.copyWith(
-                      color: white,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
+                  child: incomeValue == null || money == null
+                      ? Text(
+                          hiddenAmount,
+                          style: text.displaySmall?.copyWith(
+                            color: white,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        )
+                      : CountUpText(
+                          value: incomeValue!,
+                          format: money!,
+                          animate: amountsShown(money!),
+                          textAlign: TextAlign.center,
+                          style: text.displaySmall?.copyWith(
+                            color: white,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
                 ),
               ),
             ],
@@ -547,30 +592,30 @@ class _GiveCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
+          // « Fidèle » goes under the title when they don't fit side by side
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.xs,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Icon(AppIcons.financeGive, color: tone.color),
-              const SizedBox(width: AppSpacing.sm),
-              Expanded(
-                child: Text(
-                  t.stepGive,
-                  style: text.titleMedium?.copyWith(
-                    color: tone.onSoft,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ),
-              if (report.titheFaithful ?? false)
-                Flexible(
-                  child: Text(
-                    t.faithful,
-                    textAlign: TextAlign.end,
-                    style: text.labelMedium?.copyWith(
-                      color: tone.onSoft,
-                      fontWeight: FontWeight.w700,
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(AppIcons.financeGive, color: tone.color),
+                  const SizedBox(width: AppSpacing.sm),
+                  Flexible(
+                    child: Text(
+                      t.stepGive,
+                      style: text.titleMedium?.copyWith(
+                        color: tone.onSoft,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
                   ),
-                ),
+                ],
+              ),
+              if (report.titheFaithful ?? false)
+                FaithfulSeal(label: t.faithful),
             ],
           ),
           const SizedBox(height: AppSpacing.md),
@@ -578,19 +623,20 @@ class _GiveCard extends StatelessWidget {
             report.titheDue < 0 ? t.titheAhead : t.titheDue,
             style: text.bodyMedium?.copyWith(color: tone.onSoft),
           ),
-          RollingText(
-            money(report.titheDue.abs()),
-            value: report.titheDue,
+          CountUpText(
+            value: report.titheDue.abs(),
+            format: money,
+            animate: amountsShown(money),
             style: text.headlineSmall?.copyWith(
               color: tone.onSoft,
               fontWeight: FontWeight.w800,
             ),
           ),
           const SizedBox(height: AppSpacing.sm),
-          AnimatedProgressBar(
-            value: done ? 1 : progress,
-            minHeight: 10,
-            color: done ? AppColors.gold : tone.color,
+          TitheGauge(
+            progress: progress,
+            done: done,
+            color: tone.color,
             backgroundColor: scheme.surface,
           ),
           const SizedBox(height: AppSpacing.md),
@@ -771,7 +817,7 @@ class _SavingsCard extends StatelessWidget {
 }
 
 /// The month's entries, the newest first: a tap changes or deletes one.
-class _Entries extends StatelessWidget {
+class _Entries extends HookWidget {
   const _Entries({
     required this.month,
     required this.money,
@@ -790,6 +836,9 @@ class _Entries extends StatelessWidget {
     final names = {
       for (final envelope in month.envelopes) envelope.id: envelope.name,
     };
+    // the entries already there: one that arrives is lit up a moment
+    final ids = {for (final entry in month.entries) entry.id};
+    final before = usePrevious(ids);
 
     if (month.entries.isEmpty) {
       return FinanceCard(
@@ -803,33 +852,37 @@ class _Entries extends StatelessWidget {
       child: Column(
         children: [
           for (final entry in month.entries)
-            ListTile(
-              contentPadding: EdgeInsetsDirectional.zero,
-              minTileHeight: 56,
-              onTap: () => onTap(entry),
-              leading: CircleAvatar(
-                backgroundColor: tone.soft,
-                foregroundColor: tone.color,
-                child: Icon(entryKindIcon(entry.kind), size: 22),
-              ),
-              title: Text(
-                entry.note.isNotEmpty
-                    ? entry.note
-                    : names[entry.envelopeId] ?? entryKindName(t, entry.kind),
-              ),
-              subtitle: Text(
-                [
-                  entryKindName(t, entry.kind),
-                  if (entry.note.isNotEmpty && entry.envelopeId != null)
-                    ?names[entry.envelopeId],
-                  context.formatDate(entry.day, 'd MMM'),
-                ].join(' · '),
-              ),
-              trailing: Text(
-                '${_incoming(entry.kind) ? '+' : '−'} ${money(entry.amount)}',
-                style: TextStyle(
-                  fontWeight: FontWeight.w700,
-                  color: _incoming(entry.kind) ? tone.color : null,
+            _Fresh(
+              key: ValueKey(entry.id),
+              fresh: before != null && !before.contains(entry.id),
+              child: ListTile(
+                contentPadding: EdgeInsetsDirectional.zero,
+                minTileHeight: 56,
+                onTap: () => onTap(entry),
+                leading: CircleAvatar(
+                  backgroundColor: tone.soft,
+                  foregroundColor: tone.color,
+                  child: Icon(entryKindIcon(entry.kind), size: 22),
+                ),
+                title: Text(
+                  entry.note.isNotEmpty
+                      ? entry.note
+                      : names[entry.envelopeId] ?? entryKindName(t, entry.kind),
+                ),
+                subtitle: Text(
+                  [
+                    entryKindName(t, entry.kind),
+                    if (entry.note.isNotEmpty && entry.envelopeId != null)
+                      ?names[entry.envelopeId],
+                    context.formatDate(entry.day, 'd MMM'),
+                  ].join(' · '),
+                ),
+                trailing: Text(
+                  '${_incoming(entry.kind) ? '+' : '−'} ${money(entry.amount)}',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: _incoming(entry.kind) ? tone.color : null,
+                  ),
                 ),
               ),
             ),
@@ -840,6 +893,60 @@ class _Entries extends StatelessWidget {
 
   static bool _incoming(EntryKind kind) =>
       kind == EntryKind.income || kind == EntryKind.withdrawal;
+}
+
+/// An entry just noted: it opens into the list, lit in the module's soft
+/// green, then the light fades. Nothing moves with reduced motion.
+class _Fresh extends HookWidget {
+  const _Fresh({required this.fresh, required this.child, super.key});
+
+  /// Arrived since the list was last drawn (only read the first time).
+  final bool fresh;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final reduced = AppMotion.reduced(context);
+    final lit = useMemoized(() => fresh && !reduced);
+    final glow = useAnimationController(duration: AppMotion.celebration);
+    useEffect(() {
+      if (lit) {
+        glow.forward();
+      }
+      return null;
+    }, const []);
+    if (!lit) {
+      return child;
+    }
+    final tone = AppModule.finances.tone(context);
+    final open = CurvedAnimation(
+      parent: glow,
+      curve: const Interval(0, .35, curve: AppMotion.emphasized),
+    );
+    final fade = CurvedAnimation(
+      parent: glow,
+      curve: const Interval(.45, 1, curve: Curves.easeOut),
+    );
+
+    return SizeTransition(
+      sizeFactor: open,
+      axisAlignment: -1,
+      child: FadeTransition(
+        opacity: open,
+        child: AnimatedBuilder(
+          animation: fade,
+          builder: (context, child) => DecoratedBox(
+            decoration: BoxDecoration(
+              color: tone.soft.withValues(alpha: 1 - fade.value),
+              borderRadius: BorderRadius.circular(AppRadius.md),
+            ),
+            child: child,
+          ),
+          child: child,
+        ),
+      ),
+    );
+  }
 }
 
 class _Locked extends StatelessWidget {

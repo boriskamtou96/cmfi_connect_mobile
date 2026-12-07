@@ -6,6 +6,9 @@ import '../../../../core/utils/money.dart';
 /// What an amount looks like with the eye closed.
 const hiddenAmount = '••';
 
+/// Whether [money] writes the amounts (not « •• »): they may count then.
+bool amountsShown(String Function(int minor) money) => money(0) != hiddenAmount;
+
 /// [minor] as the member would type it again: "30000", "10.50"; empty for 0
 /// when [emptyForZero].
 String minorAsTyped(int minor, String currency, {bool emptyForZero = false}) {

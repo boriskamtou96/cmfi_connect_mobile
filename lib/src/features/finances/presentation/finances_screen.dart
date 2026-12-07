@@ -188,7 +188,7 @@ class _MonthPage extends HookConsumerWidget {
       try {
         await ref
             .read(financeMonthControllerProvider(shown.value).notifier)
-            .addEnvelope(name.trim());
+            .addEnvelope(FinanceEnvelope(name: name.trim()));
       } on Object catch (e) {
         toast.error(userMessageFor(e, all));
       }

@@ -142,7 +142,7 @@ class FinanceProfileController extends _$FinanceProfileController {
   /// language) when the member has none yet.
   Future<void> commit(
     FinanceProfile profile,
-    List<String> starterEnvelopes,
+    List<StarterEnvelope> starterEnvelopes,
   ) async {
     final saved = await ref
         .read(financesApiProvider)
@@ -217,18 +217,20 @@ class FinanceMonthController extends _$FinanceMonthController {
     await _changed();
   }
 
-  /// What is planned in [envelopeId] this month (0: nothing).
-  Future<void> setPlanned(int envelopeId, int planned) async {
+  /// What is planned in [envelopeId] this month (0: nothing); null gives
+  /// the month back to the share of the envelope.
+  Future<void> setPlanned(int envelopeId, int? planned) async {
     await _api.setPlanned(month, envelopeId, planned);
     await _changed();
   }
 
-  Future<void> addEnvelope(String name) async {
-    await _api.addEnvelope(name);
+  Future<void> addEnvelope(FinanceEnvelope envelope) async {
+    await _api.addEnvelope(envelope);
     await _changed();
   }
 
-  Future<void> renameEnvelope(FinanceEnvelope envelope) async {
+  /// Its name, category or share changed.
+  Future<void> saveEnvelope(FinanceEnvelope envelope) async {
     await _api.updateEnvelope(envelope);
     await _changed();
   }

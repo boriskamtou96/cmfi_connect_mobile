@@ -16,7 +16,9 @@ T _$identity<T>(T value) => value;
 mixin _$FinanceProfile {
 
 /// Locked once an entry or a debt exists (409 CURRENCY_LOCKED).
- String get currency; bool get budgetCommitment; bool get titheCommitment; bool get offeringCommitment;/// Of the income, 0 to 100; null when no target was chosen.
+ String get currency; bool get budgetCommitment; bool get titheCommitment; bool get offeringCommitment;/// Of the income, 0 to 100; null until the member chose one. The tithe
+/// has none: it is always a tenth.
+ int? get offeringPercent;/// Of the income, 0 to 100; null when no target was chosen.
  int? get savingsPercent; bool get hasSavings;/// What was already saved when the member committed, in minor units.
  int get savingsStart; bool get inDebt;/// The six steps out of debt of the sheet, in order.
  List<bool> get debtSteps; DateTime? get committedAt; DateTime? get updatedAt;
@@ -32,16 +34,16 @@ $FinanceProfileCopyWith<FinanceProfile> get copyWith => _$FinanceProfileCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FinanceProfile&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.budgetCommitment, budgetCommitment) || other.budgetCommitment == budgetCommitment)&&(identical(other.titheCommitment, titheCommitment) || other.titheCommitment == titheCommitment)&&(identical(other.offeringCommitment, offeringCommitment) || other.offeringCommitment == offeringCommitment)&&(identical(other.savingsPercent, savingsPercent) || other.savingsPercent == savingsPercent)&&(identical(other.hasSavings, hasSavings) || other.hasSavings == hasSavings)&&(identical(other.savingsStart, savingsStart) || other.savingsStart == savingsStart)&&(identical(other.inDebt, inDebt) || other.inDebt == inDebt)&&const DeepCollectionEquality().equals(other.debtSteps, debtSteps)&&(identical(other.committedAt, committedAt) || other.committedAt == committedAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FinanceProfile&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.budgetCommitment, budgetCommitment) || other.budgetCommitment == budgetCommitment)&&(identical(other.titheCommitment, titheCommitment) || other.titheCommitment == titheCommitment)&&(identical(other.offeringCommitment, offeringCommitment) || other.offeringCommitment == offeringCommitment)&&(identical(other.offeringPercent, offeringPercent) || other.offeringPercent == offeringPercent)&&(identical(other.savingsPercent, savingsPercent) || other.savingsPercent == savingsPercent)&&(identical(other.hasSavings, hasSavings) || other.hasSavings == hasSavings)&&(identical(other.savingsStart, savingsStart) || other.savingsStart == savingsStart)&&(identical(other.inDebt, inDebt) || other.inDebt == inDebt)&&const DeepCollectionEquality().equals(other.debtSteps, debtSteps)&&(identical(other.committedAt, committedAt) || other.committedAt == committedAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,currency,budgetCommitment,titheCommitment,offeringCommitment,savingsPercent,hasSavings,savingsStart,inDebt,const DeepCollectionEquality().hash(debtSteps),committedAt,updatedAt);
+int get hashCode => Object.hash(runtimeType,currency,budgetCommitment,titheCommitment,offeringCommitment,offeringPercent,savingsPercent,hasSavings,savingsStart,inDebt,const DeepCollectionEquality().hash(debtSteps),committedAt,updatedAt);
 
 @override
 String toString() {
-  return 'FinanceProfile(currency: $currency, budgetCommitment: $budgetCommitment, titheCommitment: $titheCommitment, offeringCommitment: $offeringCommitment, savingsPercent: $savingsPercent, hasSavings: $hasSavings, savingsStart: $savingsStart, inDebt: $inDebt, debtSteps: $debtSteps, committedAt: $committedAt, updatedAt: $updatedAt)';
+  return 'FinanceProfile(currency: $currency, budgetCommitment: $budgetCommitment, titheCommitment: $titheCommitment, offeringCommitment: $offeringCommitment, offeringPercent: $offeringPercent, savingsPercent: $savingsPercent, hasSavings: $hasSavings, savingsStart: $savingsStart, inDebt: $inDebt, debtSteps: $debtSteps, committedAt: $committedAt, updatedAt: $updatedAt)';
 }
 
 
@@ -52,7 +54,7 @@ abstract mixin class $FinanceProfileCopyWith<$Res>  {
   factory $FinanceProfileCopyWith(FinanceProfile value, $Res Function(FinanceProfile) _then) = _$FinanceProfileCopyWithImpl;
 @useResult
 $Res call({
- String currency, bool budgetCommitment, bool titheCommitment, bool offeringCommitment, int? savingsPercent, bool hasSavings, int savingsStart, bool inDebt, List<bool> debtSteps, DateTime? committedAt, DateTime? updatedAt
+ String currency, bool budgetCommitment, bool titheCommitment, bool offeringCommitment, int? offeringPercent, int? savingsPercent, bool hasSavings, int savingsStart, bool inDebt, List<bool> debtSteps, DateTime? committedAt, DateTime? updatedAt
 });
 
 
@@ -69,13 +71,14 @@ class _$FinanceProfileCopyWithImpl<$Res>
 
 /// Create a copy of FinanceProfile
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? currency = null,Object? budgetCommitment = null,Object? titheCommitment = null,Object? offeringCommitment = null,Object? savingsPercent = freezed,Object? hasSavings = null,Object? savingsStart = null,Object? inDebt = null,Object? debtSteps = null,Object? committedAt = freezed,Object? updatedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? currency = null,Object? budgetCommitment = null,Object? titheCommitment = null,Object? offeringCommitment = null,Object? offeringPercent = freezed,Object? savingsPercent = freezed,Object? hasSavings = null,Object? savingsStart = null,Object? inDebt = null,Object? debtSteps = null,Object? committedAt = freezed,Object? updatedAt = freezed,}) {
   return _then(_self.copyWith(
 currency: null == currency ? _self.currency : currency // ignore: cast_nullable_to_non_nullable
 as String,budgetCommitment: null == budgetCommitment ? _self.budgetCommitment : budgetCommitment // ignore: cast_nullable_to_non_nullable
 as bool,titheCommitment: null == titheCommitment ? _self.titheCommitment : titheCommitment // ignore: cast_nullable_to_non_nullable
 as bool,offeringCommitment: null == offeringCommitment ? _self.offeringCommitment : offeringCommitment // ignore: cast_nullable_to_non_nullable
-as bool,savingsPercent: freezed == savingsPercent ? _self.savingsPercent : savingsPercent // ignore: cast_nullable_to_non_nullable
+as bool,offeringPercent: freezed == offeringPercent ? _self.offeringPercent : offeringPercent // ignore: cast_nullable_to_non_nullable
+as int?,savingsPercent: freezed == savingsPercent ? _self.savingsPercent : savingsPercent // ignore: cast_nullable_to_non_nullable
 as int?,hasSavings: null == hasSavings ? _self.hasSavings : hasSavings // ignore: cast_nullable_to_non_nullable
 as bool,savingsStart: null == savingsStart ? _self.savingsStart : savingsStart // ignore: cast_nullable_to_non_nullable
 as int,inDebt: null == inDebt ? _self.inDebt : inDebt // ignore: cast_nullable_to_non_nullable
@@ -167,10 +170,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String currency,  bool budgetCommitment,  bool titheCommitment,  bool offeringCommitment,  int? savingsPercent,  bool hasSavings,  int savingsStart,  bool inDebt,  List<bool> debtSteps,  DateTime? committedAt,  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String currency,  bool budgetCommitment,  bool titheCommitment,  bool offeringCommitment,  int? offeringPercent,  int? savingsPercent,  bool hasSavings,  int savingsStart,  bool inDebt,  List<bool> debtSteps,  DateTime? committedAt,  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _FinanceProfile() when $default != null:
-return $default(_that.currency,_that.budgetCommitment,_that.titheCommitment,_that.offeringCommitment,_that.savingsPercent,_that.hasSavings,_that.savingsStart,_that.inDebt,_that.debtSteps,_that.committedAt,_that.updatedAt);case _:
+return $default(_that.currency,_that.budgetCommitment,_that.titheCommitment,_that.offeringCommitment,_that.offeringPercent,_that.savingsPercent,_that.hasSavings,_that.savingsStart,_that.inDebt,_that.debtSteps,_that.committedAt,_that.updatedAt);case _:
   return orElse();
 
 }
@@ -188,10 +191,10 @@ return $default(_that.currency,_that.budgetCommitment,_that.titheCommitment,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String currency,  bool budgetCommitment,  bool titheCommitment,  bool offeringCommitment,  int? savingsPercent,  bool hasSavings,  int savingsStart,  bool inDebt,  List<bool> debtSteps,  DateTime? committedAt,  DateTime? updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String currency,  bool budgetCommitment,  bool titheCommitment,  bool offeringCommitment,  int? offeringPercent,  int? savingsPercent,  bool hasSavings,  int savingsStart,  bool inDebt,  List<bool> debtSteps,  DateTime? committedAt,  DateTime? updatedAt)  $default,) {final _that = this;
 switch (_that) {
 case _FinanceProfile():
-return $default(_that.currency,_that.budgetCommitment,_that.titheCommitment,_that.offeringCommitment,_that.savingsPercent,_that.hasSavings,_that.savingsStart,_that.inDebt,_that.debtSteps,_that.committedAt,_that.updatedAt);case _:
+return $default(_that.currency,_that.budgetCommitment,_that.titheCommitment,_that.offeringCommitment,_that.offeringPercent,_that.savingsPercent,_that.hasSavings,_that.savingsStart,_that.inDebt,_that.debtSteps,_that.committedAt,_that.updatedAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -208,10 +211,10 @@ return $default(_that.currency,_that.budgetCommitment,_that.titheCommitment,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String currency,  bool budgetCommitment,  bool titheCommitment,  bool offeringCommitment,  int? savingsPercent,  bool hasSavings,  int savingsStart,  bool inDebt,  List<bool> debtSteps,  DateTime? committedAt,  DateTime? updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String currency,  bool budgetCommitment,  bool titheCommitment,  bool offeringCommitment,  int? offeringPercent,  int? savingsPercent,  bool hasSavings,  int savingsStart,  bool inDebt,  List<bool> debtSteps,  DateTime? committedAt,  DateTime? updatedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _FinanceProfile() when $default != null:
-return $default(_that.currency,_that.budgetCommitment,_that.titheCommitment,_that.offeringCommitment,_that.savingsPercent,_that.hasSavings,_that.savingsStart,_that.inDebt,_that.debtSteps,_that.committedAt,_that.updatedAt);case _:
+return $default(_that.currency,_that.budgetCommitment,_that.titheCommitment,_that.offeringCommitment,_that.offeringPercent,_that.savingsPercent,_that.hasSavings,_that.savingsStart,_that.inDebt,_that.debtSteps,_that.committedAt,_that.updatedAt);case _:
   return null;
 
 }
@@ -223,7 +226,7 @@ return $default(_that.currency,_that.budgetCommitment,_that.titheCommitment,_tha
 @JsonSerializable()
 
 class _FinanceProfile implements FinanceProfile {
-  const _FinanceProfile({this.currency = 'XAF', this.budgetCommitment = true, this.titheCommitment = true, this.offeringCommitment = true, this.savingsPercent, this.hasSavings = false, this.savingsStart = 0, this.inDebt = false, final  List<bool> debtSteps = const [false, false, false, false, false, false], this.committedAt, this.updatedAt}): _debtSteps = debtSteps;
+  const _FinanceProfile({this.currency = 'XAF', this.budgetCommitment = true, this.titheCommitment = true, this.offeringCommitment = true, this.offeringPercent, this.savingsPercent, this.hasSavings = false, this.savingsStart = 0, this.inDebt = false, final  List<bool> debtSteps = const [false, false, false, false, false, false], this.committedAt, this.updatedAt}): _debtSteps = debtSteps;
   factory _FinanceProfile.fromJson(Map<String, dynamic> json) => _$FinanceProfileFromJson(json);
 
 /// Locked once an entry or a debt exists (409 CURRENCY_LOCKED).
@@ -231,6 +234,9 @@ class _FinanceProfile implements FinanceProfile {
 @override@JsonKey() final  bool budgetCommitment;
 @override@JsonKey() final  bool titheCommitment;
 @override@JsonKey() final  bool offeringCommitment;
+/// Of the income, 0 to 100; null until the member chose one. The tithe
+/// has none: it is always a tenth.
+@override final  int? offeringPercent;
 /// Of the income, 0 to 100; null when no target was chosen.
 @override final  int? savingsPercent;
 @override@JsonKey() final  bool hasSavings;
@@ -262,16 +268,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FinanceProfile&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.budgetCommitment, budgetCommitment) || other.budgetCommitment == budgetCommitment)&&(identical(other.titheCommitment, titheCommitment) || other.titheCommitment == titheCommitment)&&(identical(other.offeringCommitment, offeringCommitment) || other.offeringCommitment == offeringCommitment)&&(identical(other.savingsPercent, savingsPercent) || other.savingsPercent == savingsPercent)&&(identical(other.hasSavings, hasSavings) || other.hasSavings == hasSavings)&&(identical(other.savingsStart, savingsStart) || other.savingsStart == savingsStart)&&(identical(other.inDebt, inDebt) || other.inDebt == inDebt)&&const DeepCollectionEquality().equals(other._debtSteps, _debtSteps)&&(identical(other.committedAt, committedAt) || other.committedAt == committedAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FinanceProfile&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.budgetCommitment, budgetCommitment) || other.budgetCommitment == budgetCommitment)&&(identical(other.titheCommitment, titheCommitment) || other.titheCommitment == titheCommitment)&&(identical(other.offeringCommitment, offeringCommitment) || other.offeringCommitment == offeringCommitment)&&(identical(other.offeringPercent, offeringPercent) || other.offeringPercent == offeringPercent)&&(identical(other.savingsPercent, savingsPercent) || other.savingsPercent == savingsPercent)&&(identical(other.hasSavings, hasSavings) || other.hasSavings == hasSavings)&&(identical(other.savingsStart, savingsStart) || other.savingsStart == savingsStart)&&(identical(other.inDebt, inDebt) || other.inDebt == inDebt)&&const DeepCollectionEquality().equals(other._debtSteps, _debtSteps)&&(identical(other.committedAt, committedAt) || other.committedAt == committedAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,currency,budgetCommitment,titheCommitment,offeringCommitment,savingsPercent,hasSavings,savingsStart,inDebt,const DeepCollectionEquality().hash(_debtSteps),committedAt,updatedAt);
+int get hashCode => Object.hash(runtimeType,currency,budgetCommitment,titheCommitment,offeringCommitment,offeringPercent,savingsPercent,hasSavings,savingsStart,inDebt,const DeepCollectionEquality().hash(_debtSteps),committedAt,updatedAt);
 
 @override
 String toString() {
-  return 'FinanceProfile(currency: $currency, budgetCommitment: $budgetCommitment, titheCommitment: $titheCommitment, offeringCommitment: $offeringCommitment, savingsPercent: $savingsPercent, hasSavings: $hasSavings, savingsStart: $savingsStart, inDebt: $inDebt, debtSteps: $debtSteps, committedAt: $committedAt, updatedAt: $updatedAt)';
+  return 'FinanceProfile(currency: $currency, budgetCommitment: $budgetCommitment, titheCommitment: $titheCommitment, offeringCommitment: $offeringCommitment, offeringPercent: $offeringPercent, savingsPercent: $savingsPercent, hasSavings: $hasSavings, savingsStart: $savingsStart, inDebt: $inDebt, debtSteps: $debtSteps, committedAt: $committedAt, updatedAt: $updatedAt)';
 }
 
 
@@ -282,7 +288,7 @@ abstract mixin class _$FinanceProfileCopyWith<$Res> implements $FinanceProfileCo
   factory _$FinanceProfileCopyWith(_FinanceProfile value, $Res Function(_FinanceProfile) _then) = __$FinanceProfileCopyWithImpl;
 @override @useResult
 $Res call({
- String currency, bool budgetCommitment, bool titheCommitment, bool offeringCommitment, int? savingsPercent, bool hasSavings, int savingsStart, bool inDebt, List<bool> debtSteps, DateTime? committedAt, DateTime? updatedAt
+ String currency, bool budgetCommitment, bool titheCommitment, bool offeringCommitment, int? offeringPercent, int? savingsPercent, bool hasSavings, int savingsStart, bool inDebt, List<bool> debtSteps, DateTime? committedAt, DateTime? updatedAt
 });
 
 
@@ -299,13 +305,14 @@ class __$FinanceProfileCopyWithImpl<$Res>
 
 /// Create a copy of FinanceProfile
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? currency = null,Object? budgetCommitment = null,Object? titheCommitment = null,Object? offeringCommitment = null,Object? savingsPercent = freezed,Object? hasSavings = null,Object? savingsStart = null,Object? inDebt = null,Object? debtSteps = null,Object? committedAt = freezed,Object? updatedAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? currency = null,Object? budgetCommitment = null,Object? titheCommitment = null,Object? offeringCommitment = null,Object? offeringPercent = freezed,Object? savingsPercent = freezed,Object? hasSavings = null,Object? savingsStart = null,Object? inDebt = null,Object? debtSteps = null,Object? committedAt = freezed,Object? updatedAt = freezed,}) {
   return _then(_FinanceProfile(
 currency: null == currency ? _self.currency : currency // ignore: cast_nullable_to_non_nullable
 as String,budgetCommitment: null == budgetCommitment ? _self.budgetCommitment : budgetCommitment // ignore: cast_nullable_to_non_nullable
 as bool,titheCommitment: null == titheCommitment ? _self.titheCommitment : titheCommitment // ignore: cast_nullable_to_non_nullable
 as bool,offeringCommitment: null == offeringCommitment ? _self.offeringCommitment : offeringCommitment // ignore: cast_nullable_to_non_nullable
-as bool,savingsPercent: freezed == savingsPercent ? _self.savingsPercent : savingsPercent // ignore: cast_nullable_to_non_nullable
+as bool,offeringPercent: freezed == offeringPercent ? _self.offeringPercent : offeringPercent // ignore: cast_nullable_to_non_nullable
+as int?,savingsPercent: freezed == savingsPercent ? _self.savingsPercent : savingsPercent // ignore: cast_nullable_to_non_nullable
 as int?,hasSavings: null == hasSavings ? _self.hasSavings : hasSavings // ignore: cast_nullable_to_non_nullable
 as bool,savingsStart: null == savingsStart ? _self.savingsStart : savingsStart // ignore: cast_nullable_to_non_nullable
 as int,inDebt: null == inDebt ? _self.inDebt : inDebt // ignore: cast_nullable_to_non_nullable
@@ -608,7 +615,11 @@ as DateTime?,
 /// @nodoc
 mixin _$FinanceEnvelope {
 
- int get id; String get name; int get position;
+/// 0 for one not created yet.
+ int get id; String get name; int get position;/// Null until one was chosen.
+@EnvelopeCategoryConverter() EnvelopeCategory? get category;/// 1 to 100, of the income of the month.
+ int? get sharePercent;/// In minor units, above 0.
+ int? get shareAmount;
 /// Create a copy of FinanceEnvelope
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -621,16 +632,16 @@ $FinanceEnvelopeCopyWith<FinanceEnvelope> get copyWith => _$FinanceEnvelopeCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FinanceEnvelope&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.position, position) || other.position == position));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FinanceEnvelope&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.position, position) || other.position == position)&&(identical(other.category, category) || other.category == category)&&(identical(other.sharePercent, sharePercent) || other.sharePercent == sharePercent)&&(identical(other.shareAmount, shareAmount) || other.shareAmount == shareAmount));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,position);
+int get hashCode => Object.hash(runtimeType,id,name,position,category,sharePercent,shareAmount);
 
 @override
 String toString() {
-  return 'FinanceEnvelope(id: $id, name: $name, position: $position)';
+  return 'FinanceEnvelope(id: $id, name: $name, position: $position, category: $category, sharePercent: $sharePercent, shareAmount: $shareAmount)';
 }
 
 
@@ -641,7 +652,7 @@ abstract mixin class $FinanceEnvelopeCopyWith<$Res>  {
   factory $FinanceEnvelopeCopyWith(FinanceEnvelope value, $Res Function(FinanceEnvelope) _then) = _$FinanceEnvelopeCopyWithImpl;
 @useResult
 $Res call({
- int id, String name, int position
+ int id, String name, int position,@EnvelopeCategoryConverter() EnvelopeCategory? category, int? sharePercent, int? shareAmount
 });
 
 
@@ -658,12 +669,15 @@ class _$FinanceEnvelopeCopyWithImpl<$Res>
 
 /// Create a copy of FinanceEnvelope
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? position = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? position = null,Object? category = freezed,Object? sharePercent = freezed,Object? shareAmount = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,position: null == position ? _self.position : position // ignore: cast_nullable_to_non_nullable
-as int,
+as int,category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as EnvelopeCategory?,sharePercent: freezed == sharePercent ? _self.sharePercent : sharePercent // ignore: cast_nullable_to_non_nullable
+as int?,shareAmount: freezed == shareAmount ? _self.shareAmount : shareAmount // ignore: cast_nullable_to_non_nullable
+as int?,
   ));
 }
 
@@ -748,10 +762,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  int position)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  int position, @EnvelopeCategoryConverter()  EnvelopeCategory? category,  int? sharePercent,  int? shareAmount)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _FinanceEnvelope() when $default != null:
-return $default(_that.id,_that.name,_that.position);case _:
+return $default(_that.id,_that.name,_that.position,_that.category,_that.sharePercent,_that.shareAmount);case _:
   return orElse();
 
 }
@@ -769,10 +783,10 @@ return $default(_that.id,_that.name,_that.position);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  int position)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  int position, @EnvelopeCategoryConverter()  EnvelopeCategory? category,  int? sharePercent,  int? shareAmount)  $default,) {final _that = this;
 switch (_that) {
 case _FinanceEnvelope():
-return $default(_that.id,_that.name,_that.position);case _:
+return $default(_that.id,_that.name,_that.position,_that.category,_that.sharePercent,_that.shareAmount);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -789,10 +803,10 @@ return $default(_that.id,_that.name,_that.position);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  int position)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  int position, @EnvelopeCategoryConverter()  EnvelopeCategory? category,  int? sharePercent,  int? shareAmount)?  $default,) {final _that = this;
 switch (_that) {
 case _FinanceEnvelope() when $default != null:
-return $default(_that.id,_that.name,_that.position);case _:
+return $default(_that.id,_that.name,_that.position,_that.category,_that.sharePercent,_that.shareAmount);case _:
   return null;
 
 }
@@ -803,13 +817,20 @@ return $default(_that.id,_that.name,_that.position);case _:
 /// @nodoc
 @JsonSerializable()
 
-class _FinanceEnvelope implements FinanceEnvelope {
-  const _FinanceEnvelope({required this.id, required this.name, this.position = 0});
+class _FinanceEnvelope extends FinanceEnvelope {
+  const _FinanceEnvelope({this.id = 0, required this.name, this.position = 0, @EnvelopeCategoryConverter() this.category, this.sharePercent, this.shareAmount}): super._();
   factory _FinanceEnvelope.fromJson(Map<String, dynamic> json) => _$FinanceEnvelopeFromJson(json);
 
-@override final  int id;
+/// 0 for one not created yet.
+@override@JsonKey() final  int id;
 @override final  String name;
 @override@JsonKey() final  int position;
+/// Null until one was chosen.
+@override@EnvelopeCategoryConverter() final  EnvelopeCategory? category;
+/// 1 to 100, of the income of the month.
+@override final  int? sharePercent;
+/// In minor units, above 0.
+@override final  int? shareAmount;
 
 /// Create a copy of FinanceEnvelope
 /// with the given fields replaced by the non-null parameter values.
@@ -824,16 +845,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FinanceEnvelope&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.position, position) || other.position == position));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FinanceEnvelope&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.position, position) || other.position == position)&&(identical(other.category, category) || other.category == category)&&(identical(other.sharePercent, sharePercent) || other.sharePercent == sharePercent)&&(identical(other.shareAmount, shareAmount) || other.shareAmount == shareAmount));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,position);
+int get hashCode => Object.hash(runtimeType,id,name,position,category,sharePercent,shareAmount);
 
 @override
 String toString() {
-  return 'FinanceEnvelope(id: $id, name: $name, position: $position)';
+  return 'FinanceEnvelope(id: $id, name: $name, position: $position, category: $category, sharePercent: $sharePercent, shareAmount: $shareAmount)';
 }
 
 
@@ -844,7 +865,7 @@ abstract mixin class _$FinanceEnvelopeCopyWith<$Res> implements $FinanceEnvelope
   factory _$FinanceEnvelopeCopyWith(_FinanceEnvelope value, $Res Function(_FinanceEnvelope) _then) = __$FinanceEnvelopeCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String name, int position
+ int id, String name, int position,@EnvelopeCategoryConverter() EnvelopeCategory? category, int? sharePercent, int? shareAmount
 });
 
 
@@ -861,12 +882,15 @@ class __$FinanceEnvelopeCopyWithImpl<$Res>
 
 /// Create a copy of FinanceEnvelope
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? position = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? position = null,Object? category = freezed,Object? sharePercent = freezed,Object? shareAmount = freezed,}) {
   return _then(_FinanceEnvelope(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,position: null == position ? _self.position : position // ignore: cast_nullable_to_non_nullable
-as int,
+as int,category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as EnvelopeCategory?,sharePercent: freezed == sharePercent ? _self.sharePercent : sharePercent // ignore: cast_nullable_to_non_nullable
+as int?,shareAmount: freezed == shareAmount ? _self.shareAmount : shareAmount // ignore: cast_nullable_to_non_nullable
+as int?,
   ));
 }
 
@@ -877,7 +901,9 @@ as int,
 /// @nodoc
 mixin _$EnvelopeMonth {
 
- int get id; String get name; int get position; bool get archived; int get planned; int get spent;
+ int get id; String get name; int get position; bool get archived;@EnvelopeCategoryConverter() EnvelopeCategory? get category; int? get sharePercent; int? get shareAmount;/// The envelope has a share, and this month its own amount instead.
+ bool get adjusted;/// Worked out by the server: the amount of the month, else the share.
+ int get planned; int get spent;
 /// Create a copy of EnvelopeMonth
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -890,16 +916,16 @@ $EnvelopeMonthCopyWith<EnvelopeMonth> get copyWith => _$EnvelopeMonthCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnvelopeMonth&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.position, position) || other.position == position)&&(identical(other.archived, archived) || other.archived == archived)&&(identical(other.planned, planned) || other.planned == planned)&&(identical(other.spent, spent) || other.spent == spent));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnvelopeMonth&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.position, position) || other.position == position)&&(identical(other.archived, archived) || other.archived == archived)&&(identical(other.category, category) || other.category == category)&&(identical(other.sharePercent, sharePercent) || other.sharePercent == sharePercent)&&(identical(other.shareAmount, shareAmount) || other.shareAmount == shareAmount)&&(identical(other.adjusted, adjusted) || other.adjusted == adjusted)&&(identical(other.planned, planned) || other.planned == planned)&&(identical(other.spent, spent) || other.spent == spent));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,position,archived,planned,spent);
+int get hashCode => Object.hash(runtimeType,id,name,position,archived,category,sharePercent,shareAmount,adjusted,planned,spent);
 
 @override
 String toString() {
-  return 'EnvelopeMonth(id: $id, name: $name, position: $position, archived: $archived, planned: $planned, spent: $spent)';
+  return 'EnvelopeMonth(id: $id, name: $name, position: $position, archived: $archived, category: $category, sharePercent: $sharePercent, shareAmount: $shareAmount, adjusted: $adjusted, planned: $planned, spent: $spent)';
 }
 
 
@@ -910,7 +936,7 @@ abstract mixin class $EnvelopeMonthCopyWith<$Res>  {
   factory $EnvelopeMonthCopyWith(EnvelopeMonth value, $Res Function(EnvelopeMonth) _then) = _$EnvelopeMonthCopyWithImpl;
 @useResult
 $Res call({
- int id, String name, int position, bool archived, int planned, int spent
+ int id, String name, int position, bool archived,@EnvelopeCategoryConverter() EnvelopeCategory? category, int? sharePercent, int? shareAmount, bool adjusted, int planned, int spent
 });
 
 
@@ -927,12 +953,16 @@ class _$EnvelopeMonthCopyWithImpl<$Res>
 
 /// Create a copy of EnvelopeMonth
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? position = null,Object? archived = null,Object? planned = null,Object? spent = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? position = null,Object? archived = null,Object? category = freezed,Object? sharePercent = freezed,Object? shareAmount = freezed,Object? adjusted = null,Object? planned = null,Object? spent = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,position: null == position ? _self.position : position // ignore: cast_nullable_to_non_nullable
 as int,archived: null == archived ? _self.archived : archived // ignore: cast_nullable_to_non_nullable
+as bool,category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as EnvelopeCategory?,sharePercent: freezed == sharePercent ? _self.sharePercent : sharePercent // ignore: cast_nullable_to_non_nullable
+as int?,shareAmount: freezed == shareAmount ? _self.shareAmount : shareAmount // ignore: cast_nullable_to_non_nullable
+as int?,adjusted: null == adjusted ? _self.adjusted : adjusted // ignore: cast_nullable_to_non_nullable
 as bool,planned: null == planned ? _self.planned : planned // ignore: cast_nullable_to_non_nullable
 as int,spent: null == spent ? _self.spent : spent // ignore: cast_nullable_to_non_nullable
 as int,
@@ -1020,10 +1050,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  int position,  bool archived,  int planned,  int spent)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  int position,  bool archived, @EnvelopeCategoryConverter()  EnvelopeCategory? category,  int? sharePercent,  int? shareAmount,  bool adjusted,  int planned,  int spent)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _EnvelopeMonth() when $default != null:
-return $default(_that.id,_that.name,_that.position,_that.archived,_that.planned,_that.spent);case _:
+return $default(_that.id,_that.name,_that.position,_that.archived,_that.category,_that.sharePercent,_that.shareAmount,_that.adjusted,_that.planned,_that.spent);case _:
   return orElse();
 
 }
@@ -1041,10 +1071,10 @@ return $default(_that.id,_that.name,_that.position,_that.archived,_that.planned,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  int position,  bool archived,  int planned,  int spent)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  int position,  bool archived, @EnvelopeCategoryConverter()  EnvelopeCategory? category,  int? sharePercent,  int? shareAmount,  bool adjusted,  int planned,  int spent)  $default,) {final _that = this;
 switch (_that) {
 case _EnvelopeMonth():
-return $default(_that.id,_that.name,_that.position,_that.archived,_that.planned,_that.spent);case _:
+return $default(_that.id,_that.name,_that.position,_that.archived,_that.category,_that.sharePercent,_that.shareAmount,_that.adjusted,_that.planned,_that.spent);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1061,10 +1091,10 @@ return $default(_that.id,_that.name,_that.position,_that.archived,_that.planned,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  int position,  bool archived,  int planned,  int spent)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  int position,  bool archived, @EnvelopeCategoryConverter()  EnvelopeCategory? category,  int? sharePercent,  int? shareAmount,  bool adjusted,  int planned,  int spent)?  $default,) {final _that = this;
 switch (_that) {
 case _EnvelopeMonth() when $default != null:
-return $default(_that.id,_that.name,_that.position,_that.archived,_that.planned,_that.spent);case _:
+return $default(_that.id,_that.name,_that.position,_that.archived,_that.category,_that.sharePercent,_that.shareAmount,_that.adjusted,_that.planned,_that.spent);case _:
   return null;
 
 }
@@ -1076,13 +1106,19 @@ return $default(_that.id,_that.name,_that.position,_that.archived,_that.planned,
 @JsonSerializable()
 
 class _EnvelopeMonth extends EnvelopeMonth {
-  const _EnvelopeMonth({required this.id, required this.name, this.position = 0, this.archived = false, this.planned = 0, this.spent = 0}): super._();
+  const _EnvelopeMonth({required this.id, required this.name, this.position = 0, this.archived = false, @EnvelopeCategoryConverter() this.category, this.sharePercent, this.shareAmount, this.adjusted = false, this.planned = 0, this.spent = 0}): super._();
   factory _EnvelopeMonth.fromJson(Map<String, dynamic> json) => _$EnvelopeMonthFromJson(json);
 
 @override final  int id;
 @override final  String name;
 @override@JsonKey() final  int position;
 @override@JsonKey() final  bool archived;
+@override@EnvelopeCategoryConverter() final  EnvelopeCategory? category;
+@override final  int? sharePercent;
+@override final  int? shareAmount;
+/// The envelope has a share, and this month its own amount instead.
+@override@JsonKey() final  bool adjusted;
+/// Worked out by the server: the amount of the month, else the share.
 @override@JsonKey() final  int planned;
 @override@JsonKey() final  int spent;
 
@@ -1099,16 +1135,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EnvelopeMonth&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.position, position) || other.position == position)&&(identical(other.archived, archived) || other.archived == archived)&&(identical(other.planned, planned) || other.planned == planned)&&(identical(other.spent, spent) || other.spent == spent));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EnvelopeMonth&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.position, position) || other.position == position)&&(identical(other.archived, archived) || other.archived == archived)&&(identical(other.category, category) || other.category == category)&&(identical(other.sharePercent, sharePercent) || other.sharePercent == sharePercent)&&(identical(other.shareAmount, shareAmount) || other.shareAmount == shareAmount)&&(identical(other.adjusted, adjusted) || other.adjusted == adjusted)&&(identical(other.planned, planned) || other.planned == planned)&&(identical(other.spent, spent) || other.spent == spent));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,position,archived,planned,spent);
+int get hashCode => Object.hash(runtimeType,id,name,position,archived,category,sharePercent,shareAmount,adjusted,planned,spent);
 
 @override
 String toString() {
-  return 'EnvelopeMonth(id: $id, name: $name, position: $position, archived: $archived, planned: $planned, spent: $spent)';
+  return 'EnvelopeMonth(id: $id, name: $name, position: $position, archived: $archived, category: $category, sharePercent: $sharePercent, shareAmount: $shareAmount, adjusted: $adjusted, planned: $planned, spent: $spent)';
 }
 
 
@@ -1119,7 +1155,7 @@ abstract mixin class _$EnvelopeMonthCopyWith<$Res> implements $EnvelopeMonthCopy
   factory _$EnvelopeMonthCopyWith(_EnvelopeMonth value, $Res Function(_EnvelopeMonth) _then) = __$EnvelopeMonthCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String name, int position, bool archived, int planned, int spent
+ int id, String name, int position, bool archived,@EnvelopeCategoryConverter() EnvelopeCategory? category, int? sharePercent, int? shareAmount, bool adjusted, int planned, int spent
 });
 
 
@@ -1136,12 +1172,16 @@ class __$EnvelopeMonthCopyWithImpl<$Res>
 
 /// Create a copy of EnvelopeMonth
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? position = null,Object? archived = null,Object? planned = null,Object? spent = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? position = null,Object? archived = null,Object? category = freezed,Object? sharePercent = freezed,Object? shareAmount = freezed,Object? adjusted = null,Object? planned = null,Object? spent = null,}) {
   return _then(_EnvelopeMonth(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,position: null == position ? _self.position : position // ignore: cast_nullable_to_non_nullable
 as int,archived: null == archived ? _self.archived : archived // ignore: cast_nullable_to_non_nullable
+as bool,category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as EnvelopeCategory?,sharePercent: freezed == sharePercent ? _self.sharePercent : sharePercent // ignore: cast_nullable_to_non_nullable
+as int?,shareAmount: freezed == shareAmount ? _self.shareAmount : shareAmount // ignore: cast_nullable_to_non_nullable
+as int?,adjusted: null == adjusted ? _self.adjusted : adjusted // ignore: cast_nullable_to_non_nullable
 as bool,planned: null == planned ? _self.planned : planned // ignore: cast_nullable_to_non_nullable
 as int,spent: null == spent ? _self.spent : spent // ignore: cast_nullable_to_non_nullable
 as int,

@@ -21,16 +21,16 @@ import '../domain/finance.dart';
 import 'widgets/finance_card.dart';
 
 /// The starter envelopes, in the app's language, in their order.
-List<String> starterEnvelopes(Translations t) {
+List<StarterEnvelope> starterEnvelopes(Translations t) {
   final e = t.finances.envelopes;
   return [
-    e.housing,
-    e.food,
-    e.transport,
-    e.health,
-    e.family,
-    e.education,
-    e.other,
+    (name: e.housing, category: EnvelopeCategory.housing),
+    (name: e.food, category: EnvelopeCategory.food),
+    (name: e.transport, category: EnvelopeCategory.transport),
+    (name: e.health, category: EnvelopeCategory.health),
+    (name: e.family, category: EnvelopeCategory.family),
+    (name: e.education, category: EnvelopeCategory.education),
+    (name: e.other, category: EnvelopeCategory.other),
   ];
 }
 

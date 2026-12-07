@@ -12,6 +12,7 @@ _FinanceProfile _$FinanceProfileFromJson(Map<String, dynamic> json) =>
       budgetCommitment: json['budget_commitment'] as bool? ?? true,
       titheCommitment: json['tithe_commitment'] as bool? ?? true,
       offeringCommitment: json['offering_commitment'] as bool? ?? true,
+      offeringPercent: (json['offering_percent'] as num?)?.toInt(),
       savingsPercent: (json['savings_percent'] as num?)?.toInt(),
       hasSavings: json['has_savings'] as bool? ?? false,
       savingsStart: (json['savings_start'] as num?)?.toInt() ?? 0,
@@ -35,6 +36,7 @@ Map<String, dynamic> _$FinanceProfileToJson(_FinanceProfile instance) =>
       'budget_commitment': instance.budgetCommitment,
       'tithe_commitment': instance.titheCommitment,
       'offering_commitment': instance.offeringCommitment,
+      'offering_percent': ?instance.offeringPercent,
       'savings_percent': ?instance.savingsPercent,
       'has_savings': instance.hasSavings,
       'savings_start': instance.savingsStart,
@@ -79,9 +81,14 @@ const _$EntryKindEnumMap = {
 
 _FinanceEnvelope _$FinanceEnvelopeFromJson(Map<String, dynamic> json) =>
     _FinanceEnvelope(
-      id: (json['id'] as num).toInt(),
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name'] as String,
       position: (json['position'] as num?)?.toInt() ?? 0,
+      category: const EnvelopeCategoryConverter().fromJson(
+        json['category'] as String?,
+      ),
+      sharePercent: (json['share_percent'] as num?)?.toInt(),
+      shareAmount: (json['share_amount'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$FinanceEnvelopeToJson(_FinanceEnvelope instance) =>
@@ -89,6 +96,9 @@ Map<String, dynamic> _$FinanceEnvelopeToJson(_FinanceEnvelope instance) =>
       'id': instance.id,
       'name': instance.name,
       'position': instance.position,
+      'category': ?const EnvelopeCategoryConverter().toJson(instance.category),
+      'share_percent': ?instance.sharePercent,
+      'share_amount': ?instance.shareAmount,
     };
 
 _EnvelopeMonth _$EnvelopeMonthFromJson(Map<String, dynamic> json) =>
@@ -97,6 +107,12 @@ _EnvelopeMonth _$EnvelopeMonthFromJson(Map<String, dynamic> json) =>
       name: json['name'] as String,
       position: (json['position'] as num?)?.toInt() ?? 0,
       archived: json['archived'] as bool? ?? false,
+      category: const EnvelopeCategoryConverter().fromJson(
+        json['category'] as String?,
+      ),
+      sharePercent: (json['share_percent'] as num?)?.toInt(),
+      shareAmount: (json['share_amount'] as num?)?.toInt(),
+      adjusted: json['adjusted'] as bool? ?? false,
       planned: (json['planned'] as num?)?.toInt() ?? 0,
       spent: (json['spent'] as num?)?.toInt() ?? 0,
     );
@@ -107,6 +123,10 @@ Map<String, dynamic> _$EnvelopeMonthToJson(_EnvelopeMonth instance) =>
       'name': instance.name,
       'position': instance.position,
       'archived': instance.archived,
+      'category': ?const EnvelopeCategoryConverter().toJson(instance.category),
+      'share_percent': ?instance.sharePercent,
+      'share_amount': ?instance.shareAmount,
+      'adjusted': instance.adjusted,
       'planned': instance.planned,
       'spent': instance.spent,
     };

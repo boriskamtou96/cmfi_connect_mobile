@@ -4294,15 +4294,19 @@ class FakeFinancesApi implements FinancesApi {
   final envelopeList = <FinanceEnvelope>[];
   final archived = <int>{};
 
-  /// What is planned, by "2026-12" and envelope id.
+  /// What is planned, by "2026-12" and envelope id. An envelope planned by
+  /// hand keeps it the months after; one with a share only that month.
   final planned = <(String, int), int>{};
   final debtList = <Debt>[];
   var offline = false;
 
   /// "saveProfile", "addEntry"…: each call that reached the server.
   final calls = <String>[];
-  var starterEnvelopes = <String>[];
+  var starterEnvelopes = <StarterEnvelope>[];
   var _nextId = 1;
+
+  /// The server's day: a share that changes leaves the months before it.
+  DateTime today = DateTime.now();
 
   void _check(String call) {
     if (offline) {
@@ -4325,7 +4329,7 @@ class FakeFinancesApi implements FinancesApi {
   @override
   Future<FinanceProfile> saveProfile(
     FinanceProfile profile, {
-    List<String> starterEnvelopes = const [],
+    List<StarterEnvelope> starterEnvelopes = const [],
   }) async {
     _check('saveProfile');
     final before = savedProfile;
@@ -4340,11 +4344,12 @@ class FakeFinancesApi implements FinancesApi {
     }
     this.starterEnvelopes = [...starterEnvelopes];
     if (envelopeList.isEmpty) {
-      for (final name in starterEnvelopes) {
+      for (final starter in starterEnvelopes) {
         envelopeList.add(
           FinanceEnvelope(
             id: _nextId++,
-            name: name,
+            name: starter.name,
+            category: starter.category,
             position: envelopeList.length + 1,
           ),
         );
@@ -4357,14 +4362,53 @@ class FakeFinancesApi implements FinancesApi {
     );
   }
 
-  int _plannedIn(String month, int envelopeId) {
+  int _incomeOf(String month) => entries
+      .where(
+        (e) => e.kind == EntryKind.income && financeMonthKey(e.day) == month,
+      )
+      .fold(0, (total, e) => total + e.amount);
+
+  /// What [envelope] plans in [month]: the amount of the month, else its
+  /// share; by hand, the last amount given up to that month.
+  int _plannedIn(String month, FinanceEnvelope envelope) {
+    final own = planned[(month, envelope.id)];
+    if (envelope.hasShare) {
+      return own ??
+          envelope.shareAmount ??
+          (_incomeOf(month) * envelope.sharePercent! + 50) ~/ 100;
+    }
     final earlier =
         planned.keys
-            .where((k) => k.$2 == envelopeId && k.$1.compareTo(month) <= 0)
+            .where((k) => k.$2 == envelope.id && k.$1.compareTo(month) <= 0)
             .map((k) => k.$1)
             .toList()
           ..sort();
-    return earlier.isEmpty ? 0 : planned[(earlier.last, envelopeId)]!;
+    return earlier.isEmpty ? 0 : planned[(earlier.last, envelope.id)]!;
+  }
+
+  /// The months with something in them, up to [last] included.
+  List<String> _monthsUpTo(DateTime last) {
+    final end = financeMonthKey(last);
+    final known = {
+      for (final entry in entries) financeMonthKey(entry.day),
+      for (final key in planned.keys) key.$1,
+    }.where((key) => key.compareTo(end) <= 0);
+    if (known.isEmpty) {
+      return const [];
+    }
+    final first = (known.toList()..sort()).first;
+    final months = <String>[];
+    for (
+      var month = DateTime(
+        int.parse(first.substring(0, 4)),
+        int.parse(first.substring(5)),
+      );
+      financeMonthKey(month).compareTo(end) <= 0;
+      month = DateTime(month.year, month.month + 1)
+    ) {
+      months.add(financeMonthKey(month));
+    }
+    return months;
   }
 
   @override
@@ -4410,7 +4454,12 @@ class FakeFinancesApi implements FinancesApi {
             name: envelope.name,
             position: envelope.position,
             archived: archived.contains(envelope.id),
-            planned: _plannedIn(key, envelope.id),
+            category: envelope.category,
+            sharePercent: envelope.sharePercent,
+            shareAmount: envelope.shareAmount,
+            adjusted:
+                envelope.hasShare && planned.containsKey((key, envelope.id)),
+            planned: _plannedIn(key, envelope),
             spent: entries
                 .where((e) => e.envelopeId == envelope.id && inMonth(e))
                 .fold(0, (total, e) => total + e.amount),
@@ -4489,22 +4538,61 @@ class FakeFinancesApi implements FinancesApi {
     ];
   }
 
+  void _checkShare(FinanceEnvelope envelope) {
+    final percent = envelope.sharePercent;
+    final amount = envelope.shareAmount;
+    if ((percent != null && amount != null) ||
+        (percent != null && (percent < 1 || percent > 100)) ||
+        (amount != null && amount <= 0)) {
+      throw const ApiException(
+        status: 400,
+        code: 'BAD_REQUEST',
+        message: 'share_percent or share_amount, not both',
+      );
+    }
+  }
+
   @override
-  Future<FinanceEnvelope> addEnvelope(String name) async {
+  Future<FinanceEnvelope> addEnvelope(FinanceEnvelope envelope) async {
     _check('addEnvelope');
-    final envelope = FinanceEnvelope(
+    _checkShare(envelope);
+    final saved = envelope.copyWith(
       id: _nextId++,
-      name: name,
       position: envelopeList.length + 1,
     );
-    envelopeList.add(envelope);
-    return envelope;
+    envelopeList.add(saved);
+    if (saved.hasShare) {
+      // nothing planned in the months before it existed
+      for (final month in _monthsUpTo(DateTime(today.year, today.month - 1))) {
+        planned[(month, saved.id)] = 0;
+      }
+    }
+    return saved;
   }
 
   @override
   Future<FinanceEnvelope> updateEnvelope(FinanceEnvelope envelope) async {
     _check('updateEnvelope');
+    _checkShare(envelope);
     final index = envelopeList.indexWhere((e) => e.id == envelope.id);
+    final before = envelopeList[index];
+    if (before.sharePercent != envelope.sharePercent ||
+        before.shareAmount != envelope.shareAmount) {
+      // the months before keep what they showed; without a share any more,
+      // this month too
+      final last = envelope.hasShare
+          ? DateTime(today.year, today.month - 1)
+          : DateTime(today.year, today.month);
+      for (final month in _monthsUpTo(last)) {
+        planned[(month, before.id)] = _plannedIn(month, before);
+      }
+      if (envelope.hasShare) {
+        final current = financeMonthKey(today);
+        planned.removeWhere(
+          (key, _) => key.$2 == before.id && key.$1.compareTo(current) >= 0,
+        );
+      }
+    }
     envelopeList[index] = envelope;
     return envelope;
   }
@@ -4520,9 +4608,21 @@ class FakeFinancesApi implements FinancesApi {
   }
 
   @override
-  Future<void> setPlanned(DateTime month, int envelopeId, int planned) async {
+  Future<void> setPlanned(DateTime month, int envelopeId, int? planned) async {
     _check('setPlanned');
-    this.planned[(financeMonthKey(month), envelopeId)] = planned;
+    final key = (financeMonthKey(month), envelopeId);
+    if (planned != null) {
+      this.planned[key] = planned;
+      return;
+    }
+    if (!envelopeList.firstWhere((e) => e.id == envelopeId).hasShare) {
+      throw const ApiException(
+        status: 400,
+        code: 'BAD_REQUEST',
+        message: 'planned is required for an envelope without a share',
+      );
+    }
+    this.planned.remove(key);
   }
 
   @override

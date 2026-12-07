@@ -37,13 +37,16 @@ class FinancesApi {
   /// when the member has no envelope yet.
   Future<FinanceProfile> saveProfile(
     FinanceProfile profile, {
-    List<String> starterEnvelopes = const [],
+    List<StarterEnvelope> starterEnvelopes = const [],
   }) => apiCall(() async {
     final body = profile.toJson()
       ..remove('committed_at')
       ..remove('updated_at');
     if (starterEnvelopes.isNotEmpty) {
-      body['starter_envelopes'] = starterEnvelopes;
+      body['starter_envelopes'] = [
+        for (final envelope in starterEnvelopes)
+          {'name': envelope.name, 'category': envelope.category.name},
+      ];
     }
     final response = await _dio.put<Map<String, dynamic>>(
       '/finances/profile',
@@ -92,21 +95,24 @@ class FinancesApi {
     ];
   });
 
-  /// Added last.
-  Future<FinanceEnvelope> addEnvelope(String name) => apiCall(() async {
-    final response = await _dio.post<Map<String, dynamic>>(
-      '/finances/envelopes',
-      data: {'name': name},
-    );
-    return FinanceEnvelope.fromJson(response.content);
-  });
+  /// Added last, whatever its position.
+  Future<FinanceEnvelope> addEnvelope(FinanceEnvelope envelope) =>
+      apiCall(() async {
+        final response = await _dio.post<Map<String, dynamic>>(
+          '/finances/envelopes',
+          data: envelopeBody(envelope),
+        );
+        return FinanceEnvelope.fromJson(response.content);
+      });
 
-  /// Renamed or moved.
+  /// The whole envelope: its name, place, category and share. A share
+  /// given or changed plans this month and the next ones again; the months
+  /// before keep what they showed.
   Future<FinanceEnvelope> updateEnvelope(FinanceEnvelope envelope) =>
       apiCall(() async {
         final response = await _dio.put<Map<String, dynamic>>(
           '/finances/envelopes/${envelope.id}',
-          data: {'name': envelope.name, 'position': envelope.position},
+          data: envelopeBody(envelope),
         );
         return FinanceEnvelope.fromJson(response.content);
       });
@@ -116,8 +122,9 @@ class FinancesApi {
     await _dio.delete<void>('/finances/envelopes/$id');
   });
 
-  /// What is planned in [envelopeId] for [month].
-  Future<void> setPlanned(DateTime month, int envelopeId, int planned) =>
+  /// What is planned in [envelopeId] for [month] only. Null gives the
+  /// month back to the share of the envelope (400 when it has none).
+  Future<void> setPlanned(DateTime month, int envelopeId, int? planned) =>
       apiCall(() async {
         await _dio.put<void>(
           '/finances/months/${financeMonthKey(month)}/envelopes/$envelopeId',

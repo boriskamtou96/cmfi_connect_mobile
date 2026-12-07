@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
+import 'package:cmfi_connect/src/core/network/app_exception.dart';
 import 'package:cmfi_connect/src/core/services/local_notifications.dart';
 import 'package:cmfi_connect/src/core/session/session.dart';
 import 'package:cmfi_connect/src/features/finances/application/finances.dart';
@@ -181,5 +182,165 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(storage.saved, isEmpty);
+  });
+
+  group('the plan of the shares', () {
+    final january = DateTime(2027);
+
+    FinanceEntry income(int amount, DateTime day) =>
+        FinanceEntry(kind: EntryKind.income, amount: amount, day: day);
+
+    Future<(TestApp, FakeFinancesApi)> open(WidgetTester tester) async {
+      final server = committed()..today = DateTime(2026, 12, 7);
+      final app = await pumpApp(
+        tester,
+        token: 't',
+        account: sampleAccount,
+        financesApi: server,
+      );
+      await app.container.read(financeMonthControllerProvider(december).future);
+      return (app, server);
+    }
+
+    testWidgets('a percent fills the plan from the income of the month', (
+      tester,
+    ) async {
+      final (app, _) = await open(tester);
+      final provider = financeMonthControllerProvider(december);
+      final notifier = app.container.read(provider.notifier);
+
+      await notifier.addEnvelope(
+        const FinanceEnvelope(
+          name: 'Maison',
+          category: EnvelopeCategory.housing,
+          sharePercent: 20,
+        ),
+      );
+      expect(
+        (await app.container.read(provider.future)).envelopes.single.planned,
+        0,
+      );
+
+      await notifier.add(income(152500, DateTime(2026, 12, 3)));
+
+      final home = (await app.container.read(provider.future)).envelopes.single;
+      expect(home.planned, 30500);
+      expect(home.category, EnvelopeCategory.housing);
+      expect(home.sharePercent, 20);
+      expect(home.adjusted, isFalse);
+    });
+
+    testWidgets('a fixed amount is planned each month, income or not', (
+      tester,
+    ) async {
+      final (app, _) = await open(tester);
+      await app.container
+          .read(financeMonthControllerProvider(december).notifier)
+          .addEnvelope(
+            const FinanceEnvelope(name: 'Nourriture', shareAmount: 40000),
+          );
+
+      for (final month in [december, january]) {
+        final read = await app.container.read(
+          financeMonthControllerProvider(month).future,
+        );
+        expect(read.envelopes.single.planned, 40000);
+      }
+    });
+
+    testWidgets('an amount typed wins for its month only', (tester) async {
+      final (app, server) = await open(tester);
+      final provider = financeMonthControllerProvider(december);
+      final notifier = app.container.read(provider.notifier);
+      await notifier.addEnvelope(
+        const FinanceEnvelope(name: 'Maison', sharePercent: 20),
+      );
+      await notifier.add(income(152500, DateTime(2026, 12, 3)));
+      await notifier.add(income(100000, DateTime(2027, 1, 3)));
+      final id = server.envelopeList.single.id;
+
+      await notifier.setPlanned(id, 35000);
+
+      final adjusted = (await app.container.read(provider.future)).envelopes;
+      expect(adjusted.single.planned, 35000);
+      expect(adjusted.single.adjusted, isTrue);
+      // not copied to the month after: its own income decides
+      final next = await app.container.read(
+        financeMonthControllerProvider(january).future,
+      );
+      expect(next.envelopes.single.planned, 20000);
+      expect(next.envelopes.single.adjusted, isFalse);
+
+      await notifier.setPlanned(id, null);
+
+      final back = (await app.container.read(provider.future)).envelopes;
+      expect(back.single.planned, 30500);
+      expect(back.single.adjusted, isFalse);
+    });
+
+    testWidgets('an envelope planned by hand cannot go back to a share', (
+      tester,
+    ) async {
+      final (app, server) = await open(tester);
+      final notifier = app.container.read(
+        financeMonthControllerProvider(december).notifier,
+      );
+      await notifier.addEnvelope(const FinanceEnvelope(name: 'Divers'));
+
+      await expectLater(
+        notifier.setPlanned(server.envelopeList.single.id, null),
+        throwsA(isA<ApiException>()),
+      );
+    });
+
+    testWidgets('changing a share leaves the months before as they were', (
+      tester,
+    ) async {
+      final (app, server) = await open(tester);
+      final november = DateTime(2026, 11);
+      server
+        ..envelopeList.add(
+          const FinanceEnvelope(id: 50, name: 'Maison', sharePercent: 20),
+        )
+        ..entries.addAll([
+          income(100000, DateTime(2026, 11, 3)).copyWith(id: 51),
+          income(152500, DateTime(2026, 12, 3)).copyWith(id: 52),
+        ]);
+      final notifier = app.container.read(
+        financeMonthControllerProvider(december).notifier,
+      );
+
+      await notifier.saveEnvelope(
+        const FinanceEnvelope(id: 50, name: 'Maison', sharePercent: 30),
+      );
+
+      final now = await app.container.read(
+        financeMonthControllerProvider(december).future,
+      );
+      expect(now.envelopes.single.planned, 45750);
+      final past = await app.container.read(
+        financeMonthControllerProvider(november).future,
+      );
+      expect(past.envelopes.single.planned, 20000);
+    });
+
+    testWidgets('the percent of the offering is kept in the profile', (
+      tester,
+    ) async {
+      final (app, server) = await open(tester);
+
+      await app.container
+          .read(financeProfileControllerProvider.notifier)
+          .save(const FinanceProfile(offeringPercent: 5));
+
+      expect(server.savedProfile!.offeringPercent, 5);
+      expect(
+        app.container
+            .read(financeProfileControllerProvider)
+            .value!
+            .offeringPercent,
+        5,
+      );
+    });
   });
 }

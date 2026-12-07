@@ -64,14 +64,15 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(server.starterEnvelopes, [
-      'Logement',
-      'Nourriture',
-      'Transport',
-      'Santé',
-      'Famille',
-      'Éducation',
-      'Autres',
+      (name: 'Logement', category: EnvelopeCategory.housing),
+      (name: 'Nourriture', category: EnvelopeCategory.food),
+      (name: 'Transport', category: EnvelopeCategory.transport),
+      (name: 'Santé', category: EnvelopeCategory.health),
+      (name: 'Famille', category: EnvelopeCategory.family),
+      (name: 'Éducation', category: EnvelopeCategory.education),
+      (name: 'Autres', category: EnvelopeCategory.other),
     ]);
+    expect(server.envelopeList.first.category, EnvelopeCategory.housing);
     final saved = server.savedProfile!;
     expect(saved.currency, 'XAF');
     expect(saved.savingsPercent, 10);

@@ -82,7 +82,7 @@ final class FinanceProfileControllerProvider
 }
 
 String _$financeProfileControllerHash() =>
-    r'8e5e8e1eb3bdd5688c2dca69753284613e7917b1';
+    r'ad45928fc0be46e7e847a3fd00778586c4169a6e';
 
 /// The member's commitments: null until they committed ("Je m'engage"),
 /// which is what "Mes finances" opens on.
@@ -159,7 +159,7 @@ final class FinanceMonthControllerProvider
 }
 
 String _$financeMonthControllerHash() =>
-    r'bef110b9ed61c16fbc9e06dad8a43b6825d8ce1f';
+    r'bbce21d335fba52c7f01c29dc3c2913471a3c120';
 
 /// One month of accounts (pass its first day). Read again after each change,
 /// and every month too, since an entry or a debt changes the months after

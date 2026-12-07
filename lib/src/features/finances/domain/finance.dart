@@ -51,6 +51,10 @@ abstract class FinanceProfile with _$FinanceProfile {
     @Default(true) bool titheCommitment,
     @Default(true) bool offeringCommitment,
 
+    /// Of the income, 0 to 100; null until the member chose one. The tithe
+    /// has none: it is always a tenth.
+    int? offeringPercent,
+
     /// Of the income, 0 to 100; null when no target was chosen.
     int? savingsPercent,
     @Default(false) bool hasSavings,
@@ -93,14 +97,67 @@ abstract class FinanceEntry with _$FinanceEntry {
       _$FinanceEntryFromJson(json);
 }
 
-/// A budget envelope (Nourriture, Transport…), as listed for editing.
+/// What an envelope pays for: the budget benchmarks and the advised plan
+/// go by it.
+enum EnvelopeCategory {
+  housing,
+  food,
+  transport,
+  utilities,
+  health,
+  education,
+  family,
+  clothing,
+  leisure,
+  other,
+}
+
+/// A category the app doesn't know (a later version) reads as none.
+class EnvelopeCategoryConverter
+    implements JsonConverter<EnvelopeCategory?, String?> {
+  const EnvelopeCategoryConverter();
+
+  @override
+  EnvelopeCategory? fromJson(String? json) {
+    for (final category in EnvelopeCategory.values) {
+      if (category.name == json) {
+        return category;
+      }
+    }
+    return null;
+  }
+
+  @override
+  String? toJson(EnvelopeCategory? category) => category?.name;
+}
+
+/// An envelope proposed at the commitment, named in the app's language.
+typedef StarterEnvelope = ({String name, EnvelopeCategory category});
+
+/// A budget envelope (Nourriture, Transport…), as listed for editing. Its
+/// share fills what is planned each month: a percent of the month's income
+/// or a fixed amount, never both; without one it is planned by hand.
 @freezed
 abstract class FinanceEnvelope with _$FinanceEnvelope {
   const factory FinanceEnvelope({
-    required int id,
+    /// 0 for one not created yet.
+    @Default(0) int id,
     required String name,
     @Default(0) int position,
+
+    /// Null until one was chosen.
+    @EnvelopeCategoryConverter() EnvelopeCategory? category,
+
+    /// 1 to 100, of the income of the month.
+    int? sharePercent,
+
+    /// In minor units, above 0.
+    int? shareAmount,
   }) = _FinanceEnvelope;
+
+  const FinanceEnvelope._();
+
+  bool get hasShare => sharePercent != null || shareAmount != null;
 
   factory FinanceEnvelope.fromJson(Map<String, dynamic> json) =>
       _$FinanceEnvelopeFromJson(json);
@@ -115,14 +172,34 @@ abstract class EnvelopeMonth with _$EnvelopeMonth {
     required String name,
     @Default(0) int position,
     @Default(false) bool archived,
+    @EnvelopeCategoryConverter() EnvelopeCategory? category,
+    int? sharePercent,
+    int? shareAmount,
+
+    /// The envelope has a share, and this month its own amount instead.
+    @Default(false) bool adjusted,
+
+    /// Worked out by the server: the amount of the month, else the share.
     @Default(0) int planned,
     @Default(0) int spent,
   }) = _EnvelopeMonth;
 
   const EnvelopeMonth._();
 
+  bool get hasShare => sharePercent != null || shareAmount != null;
+
   /// Below 0 when the envelope was overspent.
   int get left => planned - spent;
+
+  /// The envelope as it is edited.
+  FinanceEnvelope get envelope => FinanceEnvelope(
+    id: id,
+    name: name,
+    position: position,
+    category: category,
+    sharePercent: sharePercent,
+    shareAmount: shareAmount,
+  );
 
   factory EnvelopeMonth.fromJson(Map<String, dynamic> json) =>
       _$EnvelopeMonthFromJson(json);
@@ -223,6 +300,16 @@ Map<String, dynamic> financeEntryBody(FinanceEntry entry) => {
   'day': entry.day.toApiDate(),
   'envelope_id': ?entry.envelopeId,
   'note': entry.note,
+};
+
+/// The body of a new or changed envelope: the whole of it, a share that is
+/// not sent being a share removed.
+Map<String, dynamic> envelopeBody(FinanceEnvelope envelope) => {
+  'name': envelope.name,
+  'position': envelope.position,
+  'category': envelope.category?.name,
+  'share_percent': envelope.sharePercent,
+  'share_amount': envelope.shareAmount,
 };
 
 /// The body of a new or changed debt (no id, no payments).

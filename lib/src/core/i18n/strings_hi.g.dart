@@ -82,6 +82,7 @@ class TranslationsHi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$hi meditation = _Translations$meditation$hi._(_root);
 	@override late final _Translations$memorize$hi memorize = _Translations$memorize$hi._(_root);
 	@override late final _Translations$souls$hi souls = _Translations$souls$hi._(_root);
+	@override late final _Translations$finances$hi finances = _Translations$finances$hi._(_root);
 	@override late final _Translations$fasts$hi fasts = _Translations$fasts$hi._(_root);
 	@override late final _Translations$received$hi received = _Translations$received$hi._(_root);
 	@override late final _Translations$update$hi update = _Translations$update$hi._(_root);
@@ -1963,6 +1964,18 @@ class _Translations$souls$hi extends Translations$souls$fr {
 	@override String get prayerTitle => 'एक आत्मा के लिए प्रार्थना करो';
 	@override String get prayerBody => 'आज के व्यक्ति के लिए प्रार्थना करने को कुछ समय निकालो।';
 	@override String get prayerChannel => 'आत्माओं के लिए प्रार्थना';
+}
+
+// Path: finances
+class _Translations$finances$hi extends Translations$finances$fr {
+	_Translations$finances$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get reminderTitle => 'तुम्हारा वित्तीय हिसाब';
+	@override String get reminderBody => 'महीना ख़त्म हो रहा है: परमेश्वर के सामने अपना हिसाब देखने के लिए दो मिनट निकालो।';
+	@override String get reminderChannel => 'महीने का वित्तीय हिसाब';
 }
 
 // Path: fasts
@@ -7654,6 +7667,9 @@ extension on TranslationsHi {
 			'souls.prayerTitle' => 'एक आत्मा के लिए प्रार्थना करो',
 			'souls.prayerBody' => 'आज के व्यक्ति के लिए प्रार्थना करने को कुछ समय निकालो।',
 			'souls.prayerChannel' => 'आत्माओं के लिए प्रार्थना',
+			'finances.reminderTitle' => 'तुम्हारा वित्तीय हिसाब',
+			'finances.reminderBody' => 'महीना ख़त्म हो रहा है: परमेश्वर के सामने अपना हिसाब देखने के लिए दो मिनट निकालो।',
+			'finances.reminderChannel' => 'महीने का वित्तीय हिसाब',
 			'fasts.title' => 'मेरे उपवास',
 			'fasts.intro' => 'परमेश्वर के लिए अलग हो जाओ: अपना उपवास और उसका कारण चुनो। हर पूरा दिन तुम्हारी रिपोर्ट में गिना जाता है।',
 			'fasts.moreSubtitle' => 'पूर्ण या आंशिक उपवास, हर दिन गिना जाता',
@@ -7992,11 +8008,11 @@ extension on TranslationsHi {
 			'games.journey.places.3' => 'एलीम',
 			'games.journey.places.4' => 'रपीदीम',
 			'games.journey.places.5' => 'सीनै पर्वत',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.places.6' => 'मिलापवाला तम्बू',
 			'games.journey.places.7' => 'कादेश',
 			'games.journey.places.8' => 'मोआब के अराबा',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.9' => 'यरदन',
 			'games.journey.places.10' => 'यरीहो',
 			'games.journey.places.11' => 'कनान',

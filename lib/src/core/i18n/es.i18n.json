@@ -2895,6 +2895,11 @@
     "prayerBody": "Tómate un momento para orar por la persona del día.",
     "prayerChannel": "Oración por las almas"
   },
+  "finances": {
+    "reminderTitle": "Tu balance financiero",
+    "reminderBody": "El mes termina: tómate dos minutos para hacer tu balance delante de Dios.",
+    "reminderChannel": "Balance financiero del mes"
+  },
   "fasts": {
     "title": "Mis ayunos",
     "intro": "Apártate para Dios: elige tu ayuno y por qué ayunas. Cada día cumplido cuenta en tu informe.",

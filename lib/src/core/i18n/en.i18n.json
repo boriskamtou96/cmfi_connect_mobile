@@ -2896,6 +2896,11 @@
     "prayerBody": "Take a moment to pray for today's person.",
     "prayerChannel": "Prayer for souls"
   },
+  "finances": {
+    "reminderTitle": "Your financial review",
+    "reminderBody": "The month is ending: take two minutes to review it before God.",
+    "reminderChannel": "Monthly financial review"
+  },
   "fasts": {
     "title": "My fasts",
     "intro": "Set yourself apart for God: choose your fast and what you fast for. Each day kept counts in your report.",

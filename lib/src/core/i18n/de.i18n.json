@@ -2895,6 +2895,11 @@
     "prayerBody": "Nimm dir einen Moment, um für die Person des Tages zu beten.",
     "prayerChannel": "Gebet für Seelen"
   },
+  "finances": {
+    "reminderTitle": "Deine Finanzbilanz",
+    "reminderBody": "Der Monat geht zu Ende: Nimm dir zwei Minuten für deine Bilanz vor Gott.",
+    "reminderChannel": "Monatliche Finanzbilanz"
+  },
   "fasts": {
     "title": "Mein Fasten",
     "intro": "Sondere dich für Gott ab: Wähle dein Fasten und wofür du fastest. Jeder durchgehaltene Tag zählt in deinem Bericht.",

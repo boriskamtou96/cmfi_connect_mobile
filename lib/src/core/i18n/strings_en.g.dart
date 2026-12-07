@@ -82,6 +82,7 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$en meditation = _Translations$meditation$en._(_root);
 	@override late final _Translations$memorize$en memorize = _Translations$memorize$en._(_root);
 	@override late final _Translations$souls$en souls = _Translations$souls$en._(_root);
+	@override late final _Translations$finances$en finances = _Translations$finances$en._(_root);
 	@override late final _Translations$fasts$en fasts = _Translations$fasts$en._(_root);
 	@override late final _Translations$received$en received = _Translations$received$en._(_root);
 	@override late final _Translations$update$en update = _Translations$update$en._(_root);
@@ -1967,6 +1968,18 @@ class _Translations$souls$en extends Translations$souls$fr {
 	@override String get prayerTitle => 'Pray for a soul';
 	@override String get prayerBody => 'Take a moment to pray for today\'s person.';
 	@override String get prayerChannel => 'Prayer for souls';
+}
+
+// Path: finances
+class _Translations$finances$en extends Translations$finances$fr {
+	_Translations$finances$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get reminderTitle => 'Your financial review';
+	@override String get reminderBody => 'The month is ending: take two minutes to review it before God.';
+	@override String get reminderChannel => 'Monthly financial review';
 }
 
 // Path: fasts
@@ -7658,6 +7671,9 @@ extension on TranslationsEn {
 			'souls.prayerTitle' => 'Pray for a soul',
 			'souls.prayerBody' => 'Take a moment to pray for today\'s person.',
 			'souls.prayerChannel' => 'Prayer for souls',
+			'finances.reminderTitle' => 'Your financial review',
+			'finances.reminderBody' => 'The month is ending: take two minutes to review it before God.',
+			'finances.reminderChannel' => 'Monthly financial review',
 			'fasts.title' => 'My fasts',
 			'fasts.intro' => 'Set yourself apart for God: choose your fast and what you fast for. Each day kept counts in your report.',
 			'fasts.moreSubtitle' => 'Full or partial fast, counted each day',
@@ -7996,11 +8012,11 @@ extension on TranslationsEn {
 			'games.journey.places.3' => 'Elim',
 			'games.journey.places.4' => 'Rephidim',
 			'games.journey.places.5' => 'Sinai',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.places.6' => 'The tabernacle',
 			'games.journey.places.7' => 'Kadesh',
 			'games.journey.places.8' => 'The plains of Moab',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.9' => 'The Jordan',
 			'games.journey.places.10' => 'Jericho',
 			'games.journey.places.11' => 'Canaan',

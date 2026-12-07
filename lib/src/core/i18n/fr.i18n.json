@@ -2895,6 +2895,11 @@
     "prayerBody": "Prends un moment pour prier pour la personne du jour.",
     "prayerChannel": "Prière pour les âmes"
   },
+  "finances": {
+    "reminderTitle": "Ton bilan financier",
+    "reminderBody": "Le mois s'achève : prends deux minutes pour faire ton bilan devant Dieu.",
+    "reminderChannel": "Bilan financier du mois"
+  },
   "fasts": {
     "title": "Mes jeûnes",
     "intro": "Mets-toi à part pour Dieu : choisis ton jeûne et ce pour quoi tu jeûnes. Chaque jour tenu compte dans ton compte rendu.",

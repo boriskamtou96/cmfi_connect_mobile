@@ -82,6 +82,7 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$es meditation = _Translations$meditation$es._(_root);
 	@override late final _Translations$memorize$es memorize = _Translations$memorize$es._(_root);
 	@override late final _Translations$souls$es souls = _Translations$souls$es._(_root);
+	@override late final _Translations$finances$es finances = _Translations$finances$es._(_root);
 	@override late final _Translations$fasts$es fasts = _Translations$fasts$es._(_root);
 	@override late final _Translations$received$es received = _Translations$received$es._(_root);
 	@override late final _Translations$update$es update = _Translations$update$es._(_root);
@@ -1966,6 +1967,18 @@ class _Translations$souls$es extends Translations$souls$fr {
 	@override String get prayerTitle => 'Ora por un alma';
 	@override String get prayerBody => 'Tómate un momento para orar por la persona del día.';
 	@override String get prayerChannel => 'Oración por las almas';
+}
+
+// Path: finances
+class _Translations$finances$es extends Translations$finances$fr {
+	_Translations$finances$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get reminderTitle => 'Tu balance financiero';
+	@override String get reminderBody => 'El mes termina: tómate dos minutos para hacer tu balance delante de Dios.';
+	@override String get reminderChannel => 'Balance financiero del mes';
 }
 
 // Path: fasts
@@ -7657,6 +7670,9 @@ extension on TranslationsEs {
 			'souls.prayerTitle' => 'Ora por un alma',
 			'souls.prayerBody' => 'Tómate un momento para orar por la persona del día.',
 			'souls.prayerChannel' => 'Oración por las almas',
+			'finances.reminderTitle' => 'Tu balance financiero',
+			'finances.reminderBody' => 'El mes termina: tómate dos minutos para hacer tu balance delante de Dios.',
+			'finances.reminderChannel' => 'Balance financiero del mes',
 			'fasts.title' => 'Mis ayunos',
 			'fasts.intro' => 'Apártate para Dios: elige tu ayuno y por qué ayunas. Cada día cumplido cuenta en tu informe.',
 			'fasts.moreSubtitle' => 'Ayuno completo o parcial, contado cada día',
@@ -7995,11 +8011,11 @@ extension on TranslationsEs {
 			'games.journey.places.3' => 'Elim',
 			'games.journey.places.4' => 'Rephidim',
 			'games.journey.places.5' => 'El Sinaí',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.places.6' => 'El tabernáculo',
 			'games.journey.places.7' => 'Cades',
 			'games.journey.places.8' => 'Los campos de Moab',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.9' => 'El Jordán',
 			'games.journey.places.10' => 'Jericó',
 			'games.journey.places.11' => 'Canaán',

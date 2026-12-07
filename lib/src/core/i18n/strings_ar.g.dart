@@ -82,6 +82,7 @@ class TranslationsAr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$ar meditation = _Translations$meditation$ar._(_root);
 	@override late final _Translations$memorize$ar memorize = _Translations$memorize$ar._(_root);
 	@override late final _Translations$souls$ar souls = _Translations$souls$ar._(_root);
+	@override late final _Translations$finances$ar finances = _Translations$finances$ar._(_root);
 	@override late final _Translations$fasts$ar fasts = _Translations$fasts$ar._(_root);
 	@override late final _Translations$received$ar received = _Translations$received$ar._(_root);
 	@override late final _Translations$update$ar update = _Translations$update$ar._(_root);
@@ -2245,6 +2246,18 @@ class _Translations$souls$ar extends Translations$souls$fr {
 	@override String get prayerTitle => 'صلِّ لأجل نفس';
 	@override String get prayerBody => 'خذ لحظة لتصلي لأجل شخص اليوم.';
 	@override String get prayerChannel => 'الصلاة لأجل النفوس';
+}
+
+// Path: finances
+class _Translations$finances$ar extends Translations$finances$fr {
+	_Translations$finances$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get reminderTitle => 'حصيلتك المالية';
+	@override String get reminderBody => 'الشهر يوشك على الانتهاء: خذ دقيقتين لمراجعة حصيلتك أمام الله.';
+	@override String get reminderChannel => 'الحصيلة المالية الشهرية';
 }
 
 // Path: fasts
@@ -8188,6 +8201,9 @@ extension on TranslationsAr {
 			'souls.prayerTitle' => 'صلِّ لأجل نفس',
 			'souls.prayerBody' => 'خذ لحظة لتصلي لأجل شخص اليوم.',
 			'souls.prayerChannel' => 'الصلاة لأجل النفوس',
+			'finances.reminderTitle' => 'حصيلتك المالية',
+			'finances.reminderBody' => 'الشهر يوشك على الانتهاء: خذ دقيقتين لمراجعة حصيلتك أمام الله.',
+			'finances.reminderChannel' => 'الحصيلة المالية الشهرية',
 			'fasts.title' => 'أصوامي',
 			'fasts.intro' => 'تفرّغ لله: اختر صومك ولأجل ماذا تصوم. كل يوم تتمّه يُحتسب في تقريرك.',
 			'fasts.moreSubtitle' => 'صوم كامل أو جزئي، يُحتسب كل يوم',
@@ -8526,11 +8542,11 @@ extension on TranslationsAr {
 			'games.journey.places.3' => 'إيليم',
 			'games.journey.places.4' => 'رفيديم',
 			'games.journey.places.5' => 'سيناء',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.places.6' => 'خيمة الاجتماع',
 			'games.journey.places.7' => 'قادش',
 			'games.journey.places.8' => 'عربات موآب',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.9' => 'الأردن',
 			'games.journey.places.10' => 'أريحا',
 			'games.journey.places.11' => 'كنعان',

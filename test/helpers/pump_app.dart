@@ -51,6 +51,7 @@ import 'package:cmfi_connect/src/features/disciples/infrastructure/disciples_api
 import 'package:cmfi_connect/src/features/documents/infrastructure/documents_api.dart';
 import 'package:cmfi_connect/src/features/events/infrastructure/events_api.dart';
 import 'package:cmfi_connect/src/features/finances/infrastructure/finances_api.dart';
+import 'package:cmfi_connect/src/features/finances/infrastructure/finances_storage.dart';
 import 'package:cmfi_connect/src/features/games/infrastructure/game_storage.dart';
 import 'package:cmfi_connect/src/features/games/infrastructure/games_api.dart';
 import 'package:cmfi_connect/src/features/home/presentation/home_screen.dart';
@@ -143,6 +144,7 @@ class TestApp {
     required this.soulsStorage,
     required this.soulsApi,
     required this.financesApi,
+    required this.financesStorage,
     required this.voice,
     required this.reportSendingsApi,
     required this.lockScreen,
@@ -210,6 +212,7 @@ class TestApp {
   final FakeSoulsStorage soulsStorage;
   final FakeSoulsApi soulsApi;
   final FakeFinancesApi financesApi;
+  final FakeFinancesStorage financesStorage;
   final FakeVoiceReader voice;
   final FakeReportSendingsApi reportSendingsApi;
   final FakeLockScreenTimer lockScreen;
@@ -256,6 +259,7 @@ Future<TestApp> pumpApp(
   FakeSoulsStorage? soulsStorage,
   FakeSoulsApi? soulsApi,
   FakeFinancesApi? financesApi,
+  FakeFinancesStorage? financesStorage,
   FakePhoneVerification? phoneVerification,
   FakeSocialSignIn? socialSignIn,
   FakePhotoDownloader? photoDownloader,
@@ -359,6 +363,7 @@ Future<TestApp> pumpApp(
   final souls = soulsStorage ?? FakeSoulsStorage();
   final soulsServer = soulsApi ?? FakeSoulsApi();
   final financesServer = financesApi ?? FakeFinancesApi();
+  final financesKept = financesStorage ?? FakeFinancesStorage();
   final voice = FakeVoiceReader();
   final lockScreen = FakeLockScreenTimer();
   final sendings = reportSendingsApi ?? FakeReportSendingsApi();
@@ -431,6 +436,7 @@ Future<TestApp> pumpApp(
       soulsStorageProvider.overrideWithValue(souls),
       soulsApiProvider.overrideWithValue(soulsServer),
       financesApiProvider.overrideWithValue(financesServer),
+      financesStorageProvider.overrideWithValue(financesKept),
       voiceReaderProvider.overrideWithValue(voice),
       lockScreenTimerProvider.overrideWithValue(lockScreen),
       reportSendingsApiProvider.overrideWithValue(sendings),
@@ -521,6 +527,7 @@ Future<TestApp> pumpApp(
     soulsStorage: souls,
     soulsApi: soulsServer,
     financesApi: financesServer,
+    financesStorage: financesKept,
     voice: voice,
     reportSendingsApi: sendings,
     lockScreen: lockScreen,

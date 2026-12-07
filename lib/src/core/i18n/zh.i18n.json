@@ -2787,6 +2787,11 @@
     "prayerBody": "花点时间为今天的这个人祷告。",
     "prayerChannel": "为灵魂代祷"
   },
+  "finances": {
+    "reminderTitle": "你的财务总结",
+    "reminderBody": "本月即将结束：花两分钟在神面前回顾你的财务。",
+    "reminderChannel": "每月财务总结"
+  },
   "fasts": {
     "title": "我的禁食",
     "intro": "为神分别出来：选择你的禁食和代祷事项。每坚持一天都会计入你的报告。",

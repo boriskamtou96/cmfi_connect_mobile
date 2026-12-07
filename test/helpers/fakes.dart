@@ -56,6 +56,7 @@ import 'package:cmfi_connect/src/features/events/domain/event_draft.dart';
 import 'package:cmfi_connect/src/features/events/infrastructure/events_api.dart';
 import 'package:cmfi_connect/src/features/finances/domain/finance.dart';
 import 'package:cmfi_connect/src/features/finances/infrastructure/finances_api.dart';
+import 'package:cmfi_connect/src/features/finances/infrastructure/finances_storage.dart';
 import 'package:cmfi_connect/src/features/games/domain/game.dart';
 import 'package:cmfi_connect/src/features/games/infrastructure/game_storage.dart';
 import 'package:cmfi_connect/src/features/games/infrastructure/games_api.dart';
@@ -4246,6 +4247,21 @@ class FakeAmbientPlayer implements AmbientPlayer {
 
   @override
   Future<void> dispose() async {}
+}
+
+/// The copy of Mes finances kept on the phone, by account.
+class FakeFinancesStorage implements FinancesStorage {
+  final saved = <int, String>{};
+
+  @override
+  Future<String?> read(int accountId) async => saved[accountId];
+
+  @override
+  Future<void> write(int accountId, String json) async =>
+      saved[accountId] = json;
+
+  @override
+  Future<void> clear() async => saved.clear();
 }
 
 /// Mes finances in memory, with a report computed the way the server does

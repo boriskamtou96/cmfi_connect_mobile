@@ -82,6 +82,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$zh meditation = _Translations$meditation$zh._(_root);
 	@override late final _Translations$memorize$zh memorize = _Translations$memorize$zh._(_root);
 	@override late final _Translations$souls$zh souls = _Translations$souls$zh._(_root);
+	@override late final _Translations$finances$zh finances = _Translations$finances$zh._(_root);
 	@override late final _Translations$fasts$zh fasts = _Translations$fasts$zh._(_root);
 	@override late final _Translations$received$zh received = _Translations$received$zh._(_root);
 	@override late final _Translations$update$zh update = _Translations$update$zh._(_root);
@@ -1888,6 +1889,18 @@ class _Translations$souls$zh extends Translations$souls$fr {
 	@override String get prayerTitle => '为一个灵魂代祷';
 	@override String get prayerBody => '花点时间为今天的这个人祷告。';
 	@override String get prayerChannel => '为灵魂代祷';
+}
+
+// Path: finances
+class _Translations$finances$zh extends Translations$finances$fr {
+	_Translations$finances$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get reminderTitle => '你的财务总结';
+	@override String get reminderBody => '本月即将结束：花两分钟在神面前回顾你的财务。';
+	@override String get reminderChannel => '每月财务总结';
 }
 
 // Path: fasts
@@ -7513,6 +7526,9 @@ extension on TranslationsZh {
 			'souls.prayerTitle' => '为一个灵魂代祷',
 			'souls.prayerBody' => '花点时间为今天的这个人祷告。',
 			'souls.prayerChannel' => '为灵魂代祷',
+			'finances.reminderTitle' => '你的财务总结',
+			'finances.reminderBody' => '本月即将结束：花两分钟在神面前回顾你的财务。',
+			'finances.reminderChannel' => '每月财务总结',
 			'fasts.title' => '我的禁食',
 			'fasts.intro' => '为神分别出来：选择你的禁食和代祷事项。每坚持一天都会计入你的报告。',
 			'fasts.moreSubtitle' => '完全或部分禁食，每天计入',
@@ -7851,11 +7867,11 @@ extension on TranslationsZh {
 			'games.journey.places.3' => '以琳',
 			'games.journey.places.4' => '利非订',
 			'games.journey.places.5' => '西奈山',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.places.6' => '会幕',
 			'games.journey.places.7' => '加低斯',
 			'games.journey.places.8' => '摩押平原',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.9' => '约旦河',
 			'games.journey.places.10' => '耶利哥',
 			'games.journey.places.11' => '迦南',

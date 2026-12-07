@@ -84,6 +84,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$meditation$fr meditation = Translations$meditation$fr.internal(_root);
 	late final Translations$memorize$fr memorize = Translations$memorize$fr.internal(_root);
 	late final Translations$souls$fr souls = Translations$souls$fr.internal(_root);
+	late final Translations$finances$fr finances = Translations$finances$fr.internal(_root);
 	late final Translations$fasts$fr fasts = Translations$fasts$fr.internal(_root);
 	late final Translations$received$fr received = Translations$received$fr.internal(_root);
 	late final Translations$update$fr update = Translations$update$fr.internal(_root);
@@ -4174,6 +4175,24 @@ class Translations$souls$fr {
 
 	/// fr: 'Prière pour les âmes'
 	String get prayerChannel => 'Prière pour les âmes';
+}
+
+// Path: finances
+class Translations$finances$fr {
+	Translations$finances$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Ton bilan financier'
+	String get reminderTitle => 'Ton bilan financier';
+
+	/// fr: 'Le mois s'achève : prends deux minutes pour faire ton bilan devant Dieu.'
+	String get reminderBody => 'Le mois s\'achève : prends deux minutes pour faire ton bilan devant Dieu.';
+
+	/// fr: 'Bilan financier du mois'
+	String get reminderChannel => 'Bilan financier du mois';
 }
 
 // Path: fasts
@@ -12899,6 +12918,9 @@ extension on Translations {
 			'souls.prayerTitle' => 'Prie pour une âme',
 			'souls.prayerBody' => 'Prends un moment pour prier pour la personne du jour.',
 			'souls.prayerChannel' => 'Prière pour les âmes',
+			'finances.reminderTitle' => 'Ton bilan financier',
+			'finances.reminderBody' => 'Le mois s\'achève : prends deux minutes pour faire ton bilan devant Dieu.',
+			'finances.reminderChannel' => 'Bilan financier du mois',
 			'fasts.title' => 'Mes jeûnes',
 			'fasts.intro' => 'Mets-toi à part pour Dieu : choisis ton jeûne et ce pour quoi tu jeûnes. Chaque jour tenu compte dans ton compte rendu.',
 			'fasts.moreSubtitle' => 'Jeûne complet ou partiel, compté chaque jour',
@@ -13237,11 +13259,11 @@ extension on Translations {
 			'games.journey.places.3' => 'Élim',
 			'games.journey.places.4' => 'Rephidim',
 			'games.journey.places.5' => 'Le Sinaï',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.places.6' => 'Le tabernacle',
 			'games.journey.places.7' => 'Kadès',
 			'games.journey.places.8' => 'Les plaines de Moab',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.9' => 'Le Jourdain',
 			'games.journey.places.10' => 'Jéricho',
 			'games.journey.places.11' => 'Canaan',

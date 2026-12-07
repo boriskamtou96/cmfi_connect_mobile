@@ -338,6 +338,13 @@ abstract final class AppIcons {
   /// A budget benchmark passed: worth a look, not an error.
   static const financeBenchmark = PhosphorIconsFill.warning;
 
+  /// The percent of the income a line of the plan takes.
+  static const financePercent = PhosphorIconsRegular.percent;
+
+  /// The amount of one month only, and back to the share of the envelope.
+  static const financeMonthAmount = PhosphorIconsRegular.calendarDot;
+  static const financeAutoAmount = PhosphorIconsRegular.arrowCounterClockwise;
+
   // What an envelope pays for
   static const categoryHousing = PhosphorIconsDuotone.house;
   static const categoryFood = PhosphorIconsDuotone.bowlFood;

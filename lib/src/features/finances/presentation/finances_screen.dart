@@ -41,6 +41,7 @@ import 'widgets/finance_card.dart';
 import 'widgets/finance_celebration.dart';
 import 'widgets/flow_card.dart';
 import 'widgets/plan_card.dart';
+import 'widgets/plan_line_sheet.dart';
 import 'widgets/tithe_gauge.dart';
 
 /// Vous › Mon cheminement › Mes finances: the commitments until the member
@@ -143,39 +144,6 @@ class _MonthPage extends HookConsumerWidget {
     // one per month: two months are on screen while one slides away
     final planKey = useMemoized(GlobalKey.new, [shown.value]);
 
-    Future<void> plan(EnvelopeMonth envelope) async {
-      final toast = ref.read(toasterProvider).of(context);
-      final all = context.t;
-      final typed = await showInputDialog(
-        context,
-        title: t.plannedTitle(name: envelope.name),
-        label: t.plannedLabel,
-        confirmLabel: all.common.save,
-        initialText: minorAsTyped(
-          envelope.planned,
-          currency,
-          emptyForZero: true,
-        ),
-        keyboardType: const TextInputType.numberWithOptions(decimal: true),
-        inputFormatters: amountFormatters(currency),
-      );
-      if (typed == null) {
-        return;
-      }
-      final planned = typed.trim().isEmpty ? 0 : parseMinor(typed, currency);
-      if (planned == null) {
-        toast.error(t.invalidAmount);
-        return;
-      }
-      try {
-        await ref
-            .read(financeMonthControllerProvider(shown.value).notifier)
-            .setPlanned(envelope.id, planned);
-      } on Object catch (e) {
-        toast.error(userMessageFor(e, all));
-      }
-    }
-
     Future<void> addEnvelope() async {
       final toast = ref.read(toasterProvider).of(context);
       final all = context.t;
@@ -212,14 +180,9 @@ class _MonthPage extends HookConsumerWidget {
       }
     }
 
-    Future<void> openEntry([FinanceEntry? entry]) async {
-      final saved = await showEntrySheet(
-        context,
-        month: shown.value,
-        currency: currency,
-        envelopes: month.value?.envelopes ?? const [],
-        entry: entry,
-      );
+    /// What follows an entry noted: the tithe given in full is celebrated,
+    /// a new income brings the page back to the plan it just filled.
+    Future<void> afterEntry(EntrySaved? saved) async {
       if (saved == null || !context.mounted) {
         return;
       }
@@ -240,6 +203,26 @@ class _MonthPage extends HookConsumerWidget {
         }
       }
     }
+
+    Future<void> openEntry([FinanceEntry? entry]) async => afterEntry(
+      await showEntrySheet(
+        context,
+        month: shown.value,
+        currency: currency,
+        envelopes: month.value?.envelopes ?? const [],
+        entry: entry,
+      ),
+    );
+
+    Future<void> openLine(PlanLine line) async => afterEntry(
+      await showPlanLineSheet(
+        context,
+        line: line,
+        month: shown.value,
+        currency: currency,
+        hidden: hidden,
+      ),
+    );
 
     final trend = ref.watch(financeTrendProvider(shown.value)).value;
 
@@ -355,10 +338,7 @@ class _MonthPage extends HookConsumerWidget {
                                   plan: monthPlan,
                                   money: money,
                                   warned: overBenchmark(monthPlan),
-                                  onLine: (line) => switch (line.envelope) {
-                                    final envelope? => plan(envelope),
-                                    null => openEntry(),
-                                  },
+                                  onLine: openLine,
                                   onAddEnvelope: addEnvelope,
                                   onAdvised: () {},
                                 );

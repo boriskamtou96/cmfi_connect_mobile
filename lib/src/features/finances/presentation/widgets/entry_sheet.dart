@@ -46,13 +46,21 @@ String entryKindName(Translations t, EntryKind kind) {
 /// amount, the day, the envelope of an expense, a note; [entry] can also be
 /// deleted from here. Errors show as a toast, the sheet stays open.
 /// [EntrySaved.tithed] when the entry gave the last of the tithe owed this
-/// month; [EntrySaved.newIncome], a new income (to split).
+/// month; [EntrySaved.newIncome], a new income (the plan it fills).
+///
+/// A new entry opened from a line of the plan starts with [kind], [amount]
+/// (what is left of the line), [envelopeId] and [day]: with an amount, only
+/// « Enregistrer » is left to touch, and the keyboard stays down.
 Future<EntrySaved?> showEntrySheet(
   BuildContext context, {
   required DateTime month,
   required String currency,
   required List<EnvelopeMonth> envelopes,
   FinanceEntry? entry,
+  EntryKind? kind,
+  int? amount,
+  int? envelopeId,
+  DateTime? day,
 }) async => showModalBottomSheet<EntrySaved>(
   context: context,
   isScrollControlled: true,
@@ -63,6 +71,10 @@ Future<EntrySaved?> showEntrySheet(
     currency: currency,
     envelopes: envelopes,
     entry: entry,
+    startKind: kind,
+    startAmount: amount,
+    startEnvelopeId: envelopeId,
+    startDay: day,
   ),
 );
 
@@ -75,25 +87,35 @@ class _EntrySheet extends HookConsumerWidget {
     required this.currency,
     required this.envelopes,
     this.entry,
+    this.startKind,
+    this.startAmount,
+    this.startEnvelopeId,
+    this.startDay,
   });
 
   final DateTime month;
   final String currency;
   final List<EnvelopeMonth> envelopes;
   final FinanceEntry? entry;
+  final EntryKind? startKind;
+  final int? startAmount;
+  final int? startEnvelopeId;
+  final DateTime? startDay;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.t.finances;
     final tone = AppModule.finances.tone(context);
     final now = DateTime.now();
-    final kind = useState(entry?.kind ?? EntryKind.expense);
+    final kind = useState(entry?.kind ?? startKind ?? EntryKind.expense);
+    final filled = entry?.amount ?? startAmount;
     final amount = useTextEditingController(
-      text: entry == null ? '' : minorAsTyped(entry!.amount, currency),
+      text: filled == null ? '' : minorAsTyped(filled, currency),
     );
     final noteText = useTextEditingController(text: entry?.note ?? '');
     final day = useState(
       entry?.day ??
+          startDay ??
           (now.year == month.year && now.month == month.month
               ? DateTime(now.year, now.month, now.day)
               : month),
@@ -104,7 +126,10 @@ class _EntrySheet extends HookConsumerWidget {
         if (!envelope.archived || envelope.id == entry?.envelopeId) envelope,
     ];
     final envelopeId = useState<int?>(
-      entry?.envelopeId ?? (choices.isEmpty ? null : choices.first.id),
+      entry?.envelopeId ??
+          (choices.any((envelope) => envelope.id == startEnvelopeId)
+              ? startEnvelopeId
+              : (choices.isEmpty ? null : choices.first.id)),
     );
     final error = useState<String?>(null);
     final busy = useState(false);
@@ -248,7 +273,7 @@ class _EntrySheet extends HookConsumerWidget {
             const SizedBox(height: AppSpacing.lg),
             TextField(
               controller: amount,
-              autofocus: entry == null,
+              autofocus: filled == null,
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,
               ),

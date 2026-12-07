@@ -104,15 +104,6 @@ void main() {
     expect(find.text('1\u202f250\u202f000'), findsOneWidget);
   });
 
-  testWidgets('a planned amount opens grouped', (tester) async {
-    await openMonth(tester);
-    await scrollTo(tester, find.text('Nourriture'));
-    await tester.tap(find.text('Nourriture'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('25\u202f000'), findsOneWidget);
-  });
-
   testWidgets('the eye hides every amount', (tester) async {
     final api = server()
       ..entries.add(
@@ -161,20 +152,6 @@ void main() {
     expect(app.toasts.errors.single, contains('Pas de connexion'));
     expect(find.text('Noter un mouvement'), findsOneWidget, reason: 'kept');
     expect(api.entries, isEmpty);
-  });
-
-  testWidgets('a planned amount is changed with a tap', (tester) async {
-    final api = server();
-    await openMonth(tester, api: api);
-
-    await scrollTo(tester, find.text('Nourriture'));
-    await tester.tap(find.text('Nourriture'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).last, '40 000');
-    await tester.tap(find.text('Enregistrer'));
-    await tester.pumpAndSettle();
-
-    expect(api.planned[(financeMonthKey(DateTime.now()), 1)], 40000);
   });
 
   testWidgets('the month shows what came in, what went out, what is left', (

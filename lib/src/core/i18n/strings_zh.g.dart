@@ -1928,7 +1928,6 @@ class _Translations$finances$zh extends Translations$finances$fr {
 	@override String get stepDebts => '债务';
 	@override String get debtsIntro => '我要一笔一笔还清债务，先还最小的。';
 	@override String get inDebt => '我目前有债务';
-	@override String get noDebt => '我没有债务';
 	@override String get verseDebts => '“凡事都不可亏欠人，惟有彼此相爱要常以为亏欠。”';
 	@override String get verseDebtsRef => '罗马书 13:8';
 	@override String get stepBudget => '预算和货币';
@@ -1945,10 +1944,8 @@ class _Translations$finances$zh extends Translations$finances$fr {
 	@override String get titheGiven => '已献十一';
 	@override String get offeringGiven => '奉献';
 	@override String get faithful => '在十一上忠心';
-	@override String plannedOf({required Object spent, required Object planned}) => '${spent} / ${planned}';
 	@override String left({required Object amount}) => '剩余 ${amount}';
 	@override String over({required Object amount}) => '超出 ${amount}';
-	@override String get noBudget => '轻触以计划金额';
 	@override String plannedTitle({required Object name}) => '“${name}”的计划';
 	@override String get plannedLabel => '本月计划金额';
 	@override String get addEnvelope => '添加信封';
@@ -4311,7 +4308,6 @@ class _Translations$finances$plan$zh extends Translations$finances$plan$fr {
 	@override String get spent => '已花';
 	@override String get left => '剩余';
 	@override String note({required Object amount}) => '记录 ${amount}';
-	@override String get noteLeft => '记录剩余部分';
 	@override String get noteAmount => '记录一笔金额';
 	@override String get editEnvelope => '修改信封';
 	@override String get changePercent => '更改百分比';
@@ -8173,7 +8169,6 @@ extension on TranslationsZh {
 			'finances.stepDebts' => '债务',
 			'finances.debtsIntro' => '我要一笔一笔还清债务，先还最小的。',
 			'finances.inDebt' => '我目前有债务',
-			'finances.noDebt' => '我没有债务',
 			'finances.verseDebts' => '“凡事都不可亏欠人，惟有彼此相爱要常以为亏欠。”',
 			'finances.verseDebtsRef' => '罗马书 13:8',
 			'finances.stepBudget' => '预算和货币',
@@ -8198,10 +8193,8 @@ extension on TranslationsZh {
 			'finances.titheGiven' => '已献十一',
 			'finances.offeringGiven' => '奉献',
 			'finances.faithful' => '在十一上忠心',
-			'finances.plannedOf' => ({required Object spent, required Object planned}) => '${spent} / ${planned}',
 			'finances.left' => ({required Object amount}) => '剩余 ${amount}',
 			'finances.over' => ({required Object amount}) => '超出 ${amount}',
-			'finances.noBudget' => '轻触以计划金额',
 			'finances.plannedTitle' => ({required Object name}) => '“${name}”的计划',
 			'finances.plannedLabel' => '本月计划金额',
 			'finances.addEnvelope' => '添加信封',
@@ -8414,7 +8407,6 @@ extension on TranslationsZh {
 			'finances.plan.spent' => '已花',
 			'finances.plan.left' => '剩余',
 			'finances.plan.note' => ({required Object amount}) => '记录 ${amount}',
-			'finances.plan.noteLeft' => '记录剩余部分',
 			'finances.plan.noteAmount' => '记录一笔金额',
 			'finances.plan.editEnvelope' => '修改信封',
 			'finances.plan.changePercent' => '更改百分比',
@@ -8476,12 +8468,12 @@ extension on TranslationsZh {
 			'finances.advice.offerLater' => '以后再说',
 			'finances.advice.advisedIntro' => '这是分配本月全部收入的一种方式。先改成你想要的，再应用。',
 			'finances.advice.total' => '合计',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.over100' => ({required Object percent}) => '合计超过 100%：请减去 ${percent}。',
 			'finances.advice.apply' => '应用',
 			'finances.advice.applied' => '计划已应用',
 			'finances.advice.needIncome' => '建议计划分配的是本月收入：请先记下你的收入。',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.noteIncome' => '记下我的收入',
 			'finances.advice.fixedKept' => ({required Object amount}) => '保留固定金额：${amount}',
 			'finances.advice.percentFor' => ({required Object name}) => '百分比：${name}',
@@ -8990,12 +8982,12 @@ extension on TranslationsZh {
 			'tour.spaces.hymns' => '诗歌',
 			'tour.spaces.teachings' => '教导',
 			'tour.spaces.ministry' => '我们的事工',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.events' => '活动',
 			'tour.spaces.donate' => '奉献',
 			'tour.spaces.premium' => 'Premium',
 			'tour.spaces.documents' => '我们的文档',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.notifications' => '通知',
 			'tour.steps.homeDay.title' => '一眼看清你的一天',
 			'tour.steps.homeDay.text' => '金色圆环随着你的每日汇报逐渐填满。旁边是你的目标、退修祷告、连续天数和本周的每一天。',

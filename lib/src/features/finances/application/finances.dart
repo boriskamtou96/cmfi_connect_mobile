@@ -5,6 +5,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/i18n/strings.g.dart';
 import '../../../core/network/app_exception.dart';
+import '../../../core/services/biometrics.dart';
 import '../../../core/services/local_notifications.dart';
 import '../../../core/session/session.dart';
 import '../../../core/storage/account_storage.dart';
@@ -27,8 +28,13 @@ class FinancesCache {
 
   final Ref _ref;
 
-  /// The months kept, the most recently read last.
+  /// The months kept: the latest of the calendar, whatever the order they
+  /// were read in (a year exported reads twelve at once).
   static const maxMonths = 6;
+
+  /// One write at a time: each reads the copy, changes it and writes it
+  /// back, and two together would lose what the other kept.
+  Future<void> _writing = Future.value();
 
   Future<int> _account() async =>
       (await _ref.read(accountStorageProvider).read())?.id ?? 0;
@@ -45,13 +51,21 @@ class FinancesCache {
     }
   }
 
-  Future<void> _put(void Function(Map<String, dynamic> all) change) async {
-    final all = await _all();
-    change(all);
-    await _ref
-        .read(financesStorageProvider)
-        .write(await _account(), jsonEncode(all));
+  Future<void> _queued(Future<void> Function() write) {
+    final done = _writing.then((_) => write());
+    // a write that failed does not stop the ones after it
+    _writing = done.then<void>((_) {}, onError: (Object _) {});
+    return done;
   }
+
+  Future<void> _put(void Function(Map<String, dynamic> all) change) =>
+      _queued(() async {
+        final all = await _all();
+        change(all);
+        await _ref
+            .read(financesStorageProvider)
+            .write(await _account(), jsonEncode(all));
+      });
 
   Future<FinanceMonth?> month(String key) async {
     final json = (await _all())['months']?[key];
@@ -61,13 +75,16 @@ class FinancesCache {
   }
 
   Future<void> keepMonth(FinanceMonth month) => _put((all) {
-    final months = {...?(all['months'] as Map<String, dynamic>?)}
-      ..remove(month.month);
+    final months = {...?(all['months'] as Map<String, dynamic>?)};
     months[month.month] = month.toJson();
-    while (months.length > maxMonths) {
-      months.remove(months.keys.first);
-    }
-    all['months'] = months;
+    // "2026-12" sorts as the calendar does
+    final keys = months.keys.toList()..sort();
+    all['months'] = {
+      for (final key in keys.skip(
+        keys.length > maxMonths ? keys.length - maxMonths : 0,
+      ))
+        key: months[key],
+    };
   });
 
   Future<List<Debt>?> debts() async {
@@ -94,7 +111,8 @@ class FinancesCache {
       _put((all) => all['profile'] = profile?.toJson());
 
   /// Signing out: no account's amounts stay on the phone.
-  Future<void> clear() => _ref.read(financesStorageProvider).clear();
+  Future<void> clear() =>
+      _queued(() => _ref.read(financesStorageProvider).clear());
 }
 
 @Riverpod(keepAlive: true)
@@ -233,9 +251,11 @@ class FinanceMonthController extends _$FinanceMonthController {
   /// and of the savings on the profile, then the share of each envelope of
   /// [envelopePercents], in their order. An envelope whose percent did not
   /// change is left alone; at 0, one that had a percent loses it and plans
-  /// nothing this month, one planned by hand or with a fixed amount keeps
-  /// what it had. Stops at the first failure, which is thrown: the month
-  /// is read again even then, since what came before it was written.
+  /// nothing from this month on (a month gone by keeps what it showed,
+  /// even when the plan is applied from it), one planned by hand or with a
+  /// fixed amount keeps what it had. Stops at the first failure, which is
+  /// thrown: the month is read again even then, since what came before it
+  /// was written.
   Future<void> applyPlan({
     required int offeringPercent,
     required int savingsPercent,
@@ -245,6 +265,9 @@ class FinanceMonthController extends _$FinanceMonthController {
     final profiles = ref.read(financeProfileControllerProvider.notifier);
     final profile = await ref.read(financeProfileControllerProvider.future);
     final envelopes = (await future).envelopes;
+    final now = DateTime.now();
+    final thisMonth = DateTime(now.year, now.month);
+    final emptied = month.isBefore(thisMonth) ? thisMonth : month;
     try {
       if (profile != null &&
           (profile.offeringPercent != offeringPercent ||
@@ -270,7 +293,7 @@ class FinanceMonthController extends _$FinanceMonthController {
           ),
         );
         if (percent <= 0) {
-          await api.setPlanned(month, envelope.id, 0);
+          await api.setPlanned(emptied, envelope.id, 0);
         }
       }
     } finally {
@@ -425,6 +448,25 @@ class FinancesLock extends _$FinancesLock {
   Future<void> set(bool on) async {
     await ref.read(sharedPreferencesProvider).setBool(key, on);
     state = on;
+  }
+}
+
+/// Whether Mes finances is open: at once without the lock, after Face ID
+/// or the fingerprint with it. Shared by its screens (the month, the
+/// balance a reminder opens by itself, the export) and forgotten when the
+/// last one closes: the next opening asks again. Turning the lock on from
+/// inside closes nothing.
+@riverpod
+class FinancesUnlocked extends _$FinancesUnlocked {
+  @override
+  bool build() => !ref.read(financesLockProvider);
+
+  /// Asks for Face ID or the fingerprint, with [reason] in its dialog.
+  Future<void> ask(String reason) async {
+    final accepted = await ref.read(biometricsProvider).authenticate(reason);
+    if (accepted && ref.mounted) {
+      state = true;
+    }
   }
 }
 

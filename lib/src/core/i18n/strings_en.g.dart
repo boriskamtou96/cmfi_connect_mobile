@@ -2007,7 +2007,6 @@ class _Translations$finances$en extends Translations$finances$fr {
 	@override String get stepDebts => 'Debts';
 	@override String get debtsIntro => 'I get out of debt, one after the other, the smallest first.';
 	@override String get inDebt => 'I have debts right now';
-	@override String get noDebt => 'I have no debts';
 	@override String get verseDebts => '“Owe no man any thing, but to love one another.”';
 	@override String get verseDebtsRef => 'Romans 13:8';
 	@override String get stepBudget => 'Budget and currency';
@@ -2024,10 +2023,8 @@ class _Translations$finances$en extends Translations$finances$fr {
 	@override String get titheGiven => 'Tithe given';
 	@override String get offeringGiven => 'Offering';
 	@override String get faithful => 'Faithful in the tithe';
-	@override String plannedOf({required Object spent, required Object planned}) => '${spent} of ${planned}';
 	@override String left({required Object amount}) => '${amount} left';
 	@override String over({required Object amount}) => 'Over by ${amount}';
-	@override String get noBudget => 'Tap to plan an amount';
 	@override String plannedTitle({required Object name}) => 'Planned for “${name}”';
 	@override String get plannedLabel => 'Amount planned this month';
 	@override String get addEnvelope => 'Add an envelope';
@@ -4436,7 +4433,6 @@ class _Translations$finances$plan$en extends Translations$finances$plan$fr {
 	@override String get spent => 'Spent';
 	@override String get left => 'Left';
 	@override String note({required Object amount}) => 'Note ${amount}';
-	@override String get noteLeft => 'Note what is left';
 	@override String get noteAmount => 'Note an amount';
 	@override String get editEnvelope => 'Edit the envelope';
 	@override String get changePercent => 'Change the percentage';
@@ -8324,7 +8320,6 @@ extension on TranslationsEn {
 			'finances.stepDebts' => 'Debts',
 			'finances.debtsIntro' => 'I get out of debt, one after the other, the smallest first.',
 			'finances.inDebt' => 'I have debts right now',
-			'finances.noDebt' => 'I have no debts',
 			'finances.verseDebts' => '“Owe no man any thing, but to love one another.”',
 			'finances.verseDebtsRef' => 'Romans 13:8',
 			'finances.stepBudget' => 'Budget and currency',
@@ -8349,10 +8344,8 @@ extension on TranslationsEn {
 			'finances.titheGiven' => 'Tithe given',
 			'finances.offeringGiven' => 'Offering',
 			'finances.faithful' => 'Faithful in the tithe',
-			'finances.plannedOf' => ({required Object spent, required Object planned}) => '${spent} of ${planned}',
 			'finances.left' => ({required Object amount}) => '${amount} left',
 			'finances.over' => ({required Object amount}) => 'Over by ${amount}',
-			'finances.noBudget' => 'Tap to plan an amount',
 			'finances.plannedTitle' => ({required Object name}) => 'Planned for “${name}”',
 			'finances.plannedLabel' => 'Amount planned this month',
 			'finances.addEnvelope' => 'Add an envelope',
@@ -8565,7 +8558,6 @@ extension on TranslationsEn {
 			'finances.plan.spent' => 'Spent',
 			'finances.plan.left' => 'Left',
 			'finances.plan.note' => ({required Object amount}) => 'Note ${amount}',
-			'finances.plan.noteLeft' => 'Note what is left',
 			'finances.plan.noteAmount' => 'Note an amount',
 			'finances.plan.editEnvelope' => 'Edit the envelope',
 			'finances.plan.changePercent' => 'Change the percentage',
@@ -8627,12 +8619,12 @@ extension on TranslationsEn {
 			'finances.advice.offerLater' => 'Later',
 			'finances.advice.advisedIntro' => 'One way to share the whole income of the month. Change what you want, then apply.',
 			'finances.advice.total' => 'Total',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.over100' => ({required Object percent}) => 'The total is above 100%: take off ${percent}.',
 			'finances.advice.apply' => 'Apply',
 			'finances.advice.applied' => 'Plan applied',
 			'finances.advice.needIncome' => 'The advised plan shares the income of the month: note yours first.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.noteIncome' => 'Note my income',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'Fixed amount kept: ${amount}',
 			'finances.advice.percentFor' => ({required Object name}) => 'Percentage: ${name}',
@@ -9141,12 +9133,12 @@ extension on TranslationsEn {
 			'tour.spaces.bible' => 'Bible',
 			'tour.spaces.you' => 'You',
 			'tour.spaces.prayer' => 'Prayer',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.hymns' => 'Hymns',
 			'tour.spaces.teachings' => 'Teachings',
 			'tour.spaces.ministry' => 'Our ministry',
 			'tour.spaces.events' => 'Events',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.donate' => 'Give',
 			'tour.spaces.premium' => 'Premium',
 			'tour.spaces.documents' => 'Our documents',

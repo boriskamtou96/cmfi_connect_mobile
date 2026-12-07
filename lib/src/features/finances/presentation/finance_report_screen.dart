@@ -28,12 +28,15 @@ import '../../../routing/app_router.dart';
 import '../application/finance_report_text.dart';
 import '../application/finances.dart';
 import '../domain/finance.dart';
+import 'widgets/finances_lock_gate.dart';
 
 /// The summary of a month (`/finances/report/2026-12`): the « Finances »
 /// section of the monthly ZTF sheet, filled in; shared as an image or as
 /// text, without the amounts unless « Inclure les montants ».
+///
+/// Behind Face ID when locked: a reminder opens it by itself.
 @RoutePage()
-class FinanceReportScreen extends HookConsumerWidget {
+class FinanceReportScreen extends StatelessWidget {
   const FinanceReportScreen({
     @PathParam('month') required this.month,
     super.key,
@@ -44,6 +47,18 @@ class FinanceReportScreen extends HookConsumerWidget {
 
   /// Width of the shared image, in pixels.
   static const imageWidth = 1080.0;
+
+  @override
+  Widget build(BuildContext context) =>
+      FinancesLockGate(child: _ReportPage(month: month));
+}
+
+class _ReportPage extends HookConsumerWidget {
+  const _ReportPage({required this.month});
+
+  final String month;
+
+  static const imageWidth = FinanceReportScreen.imageWidth;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

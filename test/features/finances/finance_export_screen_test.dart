@@ -136,6 +136,21 @@ void main() {
     );
   });
 
+  testWidgets('the months noted before the commitment can be exported', (
+    tester,
+  ) async {
+    // committed today, the month before filled in afterwards
+    final api = committedServer(profile: FinanceProfile(committedAt: now));
+    await openExport(tester, api: api);
+
+    expect(arrow(tester, 'Période précédente').onPressed, isNotNull);
+    await tester.tap(find.byTooltip('Période précédente'));
+    await tester.pumpAndSettle();
+
+    final before = DateTime(now.year, now.month - 1);
+    expect(find.text(label(ExportPeriod.month, before)), findsOneWidget);
+  });
+
   testWidgets('a month that cannot be read is said, and nothing is exported', (
     tester,
   ) async {

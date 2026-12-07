@@ -2006,7 +2006,6 @@ class _Translations$finances$es extends Translations$finances$fr {
 	@override String get stepDebts => 'Deudas';
 	@override String get debtsIntro => 'Salgo de mis deudas, una tras otra, la más pequeña primero.';
 	@override String get inDebt => 'Tengo deudas en este momento';
-	@override String get noDebt => 'No tengo deudas';
 	@override String get verseDebts => '«No debáis a nadie nada, sino amaros unos a otros.»';
 	@override String get verseDebtsRef => 'Romanos 13:8';
 	@override String get stepBudget => 'Presupuesto y moneda';
@@ -2023,10 +2022,8 @@ class _Translations$finances$es extends Translations$finances$fr {
 	@override String get titheGiven => 'Diezmo dado';
 	@override String get offeringGiven => 'Ofrenda';
 	@override String get faithful => 'Fiel en el diezmo';
-	@override String plannedOf({required Object spent, required Object planned}) => '${spent} de ${planned}';
 	@override String left({required Object amount}) => 'Quedan ${amount}';
 	@override String over({required Object amount}) => 'Excedido en ${amount}';
-	@override String get noBudget => 'Toca para prever un monto';
 	@override String plannedTitle({required Object name}) => 'Previsto para «${name}»';
 	@override String get plannedLabel => 'Monto previsto este mes';
 	@override String get addEnvelope => 'Añadir un sobre';
@@ -4435,7 +4432,6 @@ class _Translations$finances$plan$es extends Translations$finances$plan$fr {
 	@override String get spent => 'Gastado';
 	@override String get left => 'Queda';
 	@override String note({required Object amount}) => 'Anotar ${amount}';
-	@override String get noteLeft => 'Anotar lo que queda';
 	@override String get noteAmount => 'Anotar un importe';
 	@override String get editEnvelope => 'Editar el sobre';
 	@override String get changePercent => 'Cambiar el porcentaje';
@@ -8319,7 +8315,6 @@ extension on TranslationsEs {
 			'finances.stepDebts' => 'Deudas',
 			'finances.debtsIntro' => 'Salgo de mis deudas, una tras otra, la más pequeña primero.',
 			'finances.inDebt' => 'Tengo deudas en este momento',
-			'finances.noDebt' => 'No tengo deudas',
 			'finances.verseDebts' => '«No debáis a nadie nada, sino amaros unos a otros.»',
 			'finances.verseDebtsRef' => 'Romanos 13:8',
 			'finances.stepBudget' => 'Presupuesto y moneda',
@@ -8344,10 +8339,8 @@ extension on TranslationsEs {
 			'finances.titheGiven' => 'Diezmo dado',
 			'finances.offeringGiven' => 'Ofrenda',
 			'finances.faithful' => 'Fiel en el diezmo',
-			'finances.plannedOf' => ({required Object spent, required Object planned}) => '${spent} de ${planned}',
 			'finances.left' => ({required Object amount}) => 'Quedan ${amount}',
 			'finances.over' => ({required Object amount}) => 'Excedido en ${amount}',
-			'finances.noBudget' => 'Toca para prever un monto',
 			'finances.plannedTitle' => ({required Object name}) => 'Previsto para «${name}»',
 			'finances.plannedLabel' => 'Monto previsto este mes',
 			'finances.addEnvelope' => 'Añadir un sobre',
@@ -8560,7 +8553,6 @@ extension on TranslationsEs {
 			'finances.plan.spent' => 'Gastado',
 			'finances.plan.left' => 'Queda',
 			'finances.plan.note' => ({required Object amount}) => 'Anotar ${amount}',
-			'finances.plan.noteLeft' => 'Anotar lo que queda',
 			'finances.plan.noteAmount' => 'Anotar un importe',
 			'finances.plan.editEnvelope' => 'Editar el sobre',
 			'finances.plan.changePercent' => 'Cambiar el porcentaje',
@@ -8622,12 +8614,12 @@ extension on TranslationsEs {
 			'finances.advice.offerLater' => 'Más tarde',
 			'finances.advice.advisedIntro' => 'Una forma de repartir todo tu ingreso del mes. Cambia lo que quieras y luego aplícalo.',
 			'finances.advice.total' => 'Total',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.over100' => ({required Object percent}) => 'El total supera el 100 %: quita ${percent}.',
 			'finances.advice.apply' => 'Aplicar',
 			'finances.advice.applied' => 'Plan aplicado',
 			'finances.advice.needIncome' => 'El plan aconsejado reparte el ingreso del mes: anota primero el tuyo.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.noteIncome' => 'Anotar mi ingreso',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'Monto fijo conservado: ${amount}',
 			'finances.advice.percentFor' => ({required Object name}) => 'Porcentaje: ${name}',
@@ -9136,12 +9128,12 @@ extension on TranslationsEs {
 			'tour.spaces.teachings' => 'Enseñanzas',
 			'tour.spaces.ministry' => 'Nuestro ministerio',
 			'tour.spaces.events' => 'Eventos',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.donate' => 'Donar',
 			'tour.spaces.premium' => 'Premium',
 			'tour.spaces.documents' => 'Nuestros documentos',
 			'tour.spaces.notifications' => 'Notificaciones',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.homeDay.title' => 'Tu día de un vistazo',
 			'tour.steps.homeDay.text' => 'El anillo dorado se llena con tu informe diario. Al lado: tus metas, tus retiros, tu racha y los días de tu semana.',
 			'tour.steps.homeReport.title' => 'Tu informe de hoy',

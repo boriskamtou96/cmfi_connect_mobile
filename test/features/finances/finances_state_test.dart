@@ -59,6 +59,61 @@ void main() {
     expect((kept['months'] as Map).keys, contains('2026-12'));
   });
 
+  testWidgets('a year read at once keeps its last six months', (tester) async {
+    final storage = FakeFinancesStorage();
+    final app = await pumpApp(
+      tester,
+      token: 't',
+      account: sampleAccount,
+      financesApi: committed(),
+      financesStorage: storage,
+    );
+
+    // the export of a year reads its twelve months together
+    await Future.wait([
+      for (var month = 1; month <= 12; month++)
+        app.container.read(
+          financeMonthControllerProvider(DateTime(2026, month)).future,
+        ),
+    ]);
+
+    final kept = jsonDecode(storage.saved[sampleAccount.id]!) as Map;
+    expect((kept['months'] as Map).keys, [
+      '2026-07',
+      '2026-08',
+      '2026-09',
+      '2026-10',
+      '2026-11',
+      '2026-12',
+    ]);
+  });
+
+  testWidgets('older months read later do not push out the recent ones', (
+    tester,
+  ) async {
+    final storage = FakeFinancesStorage();
+    final app = await pumpApp(
+      tester,
+      token: 't',
+      account: sampleAccount,
+      financesApi: committed(),
+      financesStorage: storage,
+    );
+    await app.container.read(financeMonthControllerProvider(december).future);
+
+    // the export of the year before
+    await Future.wait([
+      for (var month = 1; month <= 12; month++)
+        app.container.read(
+          financeMonthControllerProvider(DateTime(2025, month)).future,
+        ),
+    ]);
+
+    final kept = jsonDecode(storage.saved[sampleAccount.id]!) as Map;
+    expect((kept['months'] as Map).keys, contains('2026-12'));
+    expect((kept['months'] as Map).keys, hasLength(FinancesCache.maxMonths));
+  });
+
   testWidgets('an income added reads the month again', (tester) async {
     final server = committed();
     final app = await pumpApp(
@@ -322,6 +377,49 @@ void main() {
         financeMonthControllerProvider(november).future,
       );
       expect(past.envelopes.single.planned, 20000);
+    });
+
+    testWidgets('the advised plan applied from a past month leaves it alone', (
+      tester,
+    ) async {
+      final (app, server) = await open(tester);
+      final november = DateTime(2026, 11);
+      // what the phone calls this month, whatever the day of the run
+      final now = DateTime.now();
+      final thisMonth = DateTime(now.year, now.month);
+      server
+        ..today = now
+        ..envelopeList.add(
+          const FinanceEnvelope(id: 50, name: 'Maison', sharePercent: 20),
+        )
+        ..entries.addAll([
+          income(100000, DateTime(2026, 11, 3)).copyWith(id: 51),
+          income(152500, thisMonth).copyWith(id: 52),
+        ]);
+      final past = financeMonthControllerProvider(november);
+      await app.container.read(past.future);
+
+      await app.container
+          .read(past.notifier)
+          .applyPlan(
+            offeringPercent: 0,
+            savingsPercent: 0,
+            envelopePercents: {50: 0},
+          );
+
+      expect(server.envelopeList.single.hasShare, isFalse);
+      expect(
+        (await app.container.read(past.future)).envelopes.single.planned,
+        20000,
+        reason: 'the past is not rewritten',
+      );
+      expect(
+        (await app.container.read(
+          financeMonthControllerProvider(thisMonth).future,
+        )).envelopes.single.planned,
+        0,
+        reason: 'nothing planned from this month on',
+      );
     });
 
     testWidgets('the percent of the offering is kept in the profile', (

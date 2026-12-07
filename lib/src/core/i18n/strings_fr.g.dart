@@ -4273,9 +4273,6 @@ class Translations$finances$fr {
 	/// fr: 'J'ai des dettes en ce moment'
 	String get inDebt => 'J\'ai des dettes en ce moment';
 
-	/// fr: 'Je n'ai pas de dettes'
-	String get noDebt => 'Je n\'ai pas de dettes';
-
 	/// fr: '« Ne devez rien à personne, si ce n'est de vous aimer les uns les autres. »'
 	String get verseDebts => '« Ne devez rien à personne, si ce n\'est de vous aimer les uns les autres. »';
 
@@ -4323,17 +4320,11 @@ class Translations$finances$fr {
 	/// fr: 'Fidèle dans la dîme'
 	String get faithful => 'Fidèle dans la dîme';
 
-	/// fr: '{spent} sur {planned}'
-	String plannedOf({required Object spent, required Object planned}) => '${spent} sur ${planned}';
-
 	/// fr: 'Reste {amount}'
 	String left({required Object amount}) => 'Reste ${amount}';
 
 	/// fr: 'Dépassé de {amount}'
 	String over({required Object amount}) => 'Dépassé de ${amount}';
-
-	/// fr: 'Touche pour prévoir un montant'
-	String get noBudget => 'Touche pour prévoir un montant';
 
 	/// fr: 'Prévu pour « {name} »'
 	String plannedTitle({required Object name}) => 'Prévu pour « ${name} »';
@@ -9378,9 +9369,6 @@ class Translations$finances$plan$fr {
 	/// fr: 'Noter {amount}'
 	String note({required Object amount}) => 'Noter ${amount}';
 
-	/// fr: 'Noter ce qui reste'
-	String get noteLeft => 'Noter ce qui reste';
-
 	/// fr: 'Noter un montant'
 	String get noteAmount => 'Noter un montant';
 
@@ -14199,7 +14187,6 @@ extension on Translations {
 			'finances.stepDebts' => 'Dettes',
 			'finances.debtsIntro' => 'Je sors de mes dettes, une après l\'autre, la plus petite d\'abord.',
 			'finances.inDebt' => 'J\'ai des dettes en ce moment',
-			'finances.noDebt' => 'Je n\'ai pas de dettes',
 			'finances.verseDebts' => '« Ne devez rien à personne, si ce n\'est de vous aimer les uns les autres. »',
 			'finances.verseDebtsRef' => 'Romains 13.8',
 			'finances.stepBudget' => 'Budget et devise',
@@ -14224,10 +14211,8 @@ extension on Translations {
 			'finances.titheGiven' => 'Dîme donnée',
 			'finances.offeringGiven' => 'Offrande',
 			'finances.faithful' => 'Fidèle dans la dîme',
-			'finances.plannedOf' => ({required Object spent, required Object planned}) => '${spent} sur ${planned}',
 			'finances.left' => ({required Object amount}) => 'Reste ${amount}',
 			'finances.over' => ({required Object amount}) => 'Dépassé de ${amount}',
-			'finances.noBudget' => 'Touche pour prévoir un montant',
 			'finances.plannedTitle' => ({required Object name}) => 'Prévu pour « ${name} »',
 			'finances.plannedLabel' => 'Montant prévu ce mois',
 			'finances.addEnvelope' => 'Ajouter une enveloppe',
@@ -14440,7 +14425,6 @@ extension on Translations {
 			'finances.plan.spent' => 'Dépensé',
 			'finances.plan.left' => 'Reste',
 			'finances.plan.note' => ({required Object amount}) => 'Noter ${amount}',
-			'finances.plan.noteLeft' => 'Noter ce qui reste',
 			'finances.plan.noteAmount' => 'Noter un montant',
 			'finances.plan.editEnvelope' => 'Modifier l\'enveloppe',
 			'finances.plan.changePercent' => 'Changer le pourcentage',
@@ -14502,12 +14486,12 @@ extension on Translations {
 			'finances.advice.offerLater' => 'Plus tard',
 			'finances.advice.advisedIntro' => 'Une façon de répartir tout ton revenu du mois. Change ce que tu veux, puis applique.',
 			'finances.advice.total' => 'Total',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.over100' => ({required Object percent}) => 'Le total dépasse 100 % : retire ${percent}.',
 			'finances.advice.apply' => 'Appliquer',
 			'finances.advice.applied' => 'Plan appliqué',
 			'finances.advice.needIncome' => 'Le plan conseillé répartit le revenu du mois : note d\'abord le tien.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.noteIncome' => 'Noter mon revenu',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'Montant fixe gardé : ${amount}',
 			'finances.advice.percentFor' => ({required Object name}) => 'Pourcentage : ${name}',
@@ -15016,12 +15000,12 @@ extension on Translations {
 			'tour.spaces.bible' => 'Bible',
 			'tour.spaces.you' => 'Vous',
 			'tour.spaces.prayer' => 'Prière',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.hymns' => 'Cantiques',
 			'tour.spaces.teachings' => 'Enseignements',
 			'tour.spaces.ministry' => 'Notre ministère',
 			'tour.spaces.events' => 'Évènements',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.donate' => 'Faire un don',
 			'tour.spaces.premium' => 'Premium',
 			'tour.spaces.documents' => 'Nos documents',

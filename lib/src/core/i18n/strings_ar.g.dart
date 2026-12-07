@@ -2285,7 +2285,6 @@ class _Translations$finances$ar extends Translations$finances$fr {
 	@override String get stepDebts => 'الديون';
 	@override String get debtsIntro => 'أخرج من ديوني، واحدًا تلو الآخر، الأصغر أولًا.';
 	@override String get inDebt => 'لدي ديون حاليًا';
-	@override String get noDebt => 'ليس لدي ديون';
 	@override String get verseDebts => '«لا تكونوا مديونين لأحد بشيء إلا بأن يحب بعضكم بعضًا.»';
 	@override String get verseDebtsRef => 'رومية 13: 8';
 	@override String get stepBudget => 'الميزانية والعملة';
@@ -2302,10 +2301,8 @@ class _Translations$finances$ar extends Translations$finances$fr {
 	@override String get titheGiven => 'العشور المُعطاة';
 	@override String get offeringGiven => 'التقدمة';
 	@override String get faithful => 'أمين في العشور';
-	@override String plannedOf({required Object spent, required Object planned}) => '${spent} من ${planned}';
 	@override String left({required Object amount}) => 'المتبقي ${amount}';
 	@override String over({required Object amount}) => 'تجاوز بـ ${amount}';
-	@override String get noBudget => 'المس لتخطيط مبلغ';
 	@override String plannedTitle({required Object name}) => 'المخطط لـ «${name}»';
 	@override String get plannedLabel => 'المبلغ المخطط هذا الشهر';
 	@override String get addEnvelope => 'إضافة ظرف';
@@ -4891,7 +4888,6 @@ class _Translations$finances$plan$ar extends Translations$finances$plan$fr {
 	@override String get spent => 'المصروف';
 	@override String get left => 'الباقي';
 	@override String note({required Object amount}) => 'سجِّل ${amount}';
-	@override String get noteLeft => 'سجِّل ما تبقى';
 	@override String get noteAmount => 'سجِّل مبلغًا';
 	@override String get editEnvelope => 'تعديل الظرف';
 	@override String get changePercent => 'تغيير النسبة';
@@ -8862,7 +8858,6 @@ extension on TranslationsAr {
 			'finances.stepDebts' => 'الديون',
 			'finances.debtsIntro' => 'أخرج من ديوني، واحدًا تلو الآخر، الأصغر أولًا.',
 			'finances.inDebt' => 'لدي ديون حاليًا',
-			'finances.noDebt' => 'ليس لدي ديون',
 			'finances.verseDebts' => '«لا تكونوا مديونين لأحد بشيء إلا بأن يحب بعضكم بعضًا.»',
 			'finances.verseDebtsRef' => 'رومية 13: 8',
 			'finances.stepBudget' => 'الميزانية والعملة',
@@ -8887,10 +8882,8 @@ extension on TranslationsAr {
 			'finances.titheGiven' => 'العشور المُعطاة',
 			'finances.offeringGiven' => 'التقدمة',
 			'finances.faithful' => 'أمين في العشور',
-			'finances.plannedOf' => ({required Object spent, required Object planned}) => '${spent} من ${planned}',
 			'finances.left' => ({required Object amount}) => 'المتبقي ${amount}',
 			'finances.over' => ({required Object amount}) => 'تجاوز بـ ${amount}',
-			'finances.noBudget' => 'المس لتخطيط مبلغ',
 			'finances.plannedTitle' => ({required Object name}) => 'المخطط لـ «${name}»',
 			'finances.plannedLabel' => 'المبلغ المخطط هذا الشهر',
 			'finances.addEnvelope' => 'إضافة ظرف',
@@ -9103,7 +9096,6 @@ extension on TranslationsAr {
 			'finances.plan.spent' => 'المصروف',
 			'finances.plan.left' => 'الباقي',
 			'finances.plan.note' => ({required Object amount}) => 'سجِّل ${amount}',
-			'finances.plan.noteLeft' => 'سجِّل ما تبقى',
 			'finances.plan.noteAmount' => 'سجِّل مبلغًا',
 			'finances.plan.editEnvelope' => 'تعديل الظرف',
 			'finances.plan.changePercent' => 'تغيير النسبة',
@@ -9165,12 +9157,12 @@ extension on TranslationsAr {
 			'finances.advice.offerLater' => 'لاحقًا',
 			'finances.advice.advisedIntro' => 'طريقة لتوزيع كل دخلك هذا الشهر. غيِّر ما تشاء ثم طبِّق.',
 			'finances.advice.total' => 'المجموع',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.over100' => ({required Object percent}) => 'المجموع يتجاوز 100٪: أنقِص ${percent}.',
 			'finances.advice.apply' => 'تطبيق',
 			'finances.advice.applied' => 'تم تطبيق الخطة',
 			'finances.advice.needIncome' => 'الخطة المقترحة توزِّع دخل الشهر: سجِّل دخلك أولًا.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.noteIncome' => 'تسجيل دخلي',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'المبلغ الثابت محفوظ: ${amount}',
 			'finances.advice.percentFor' => ({required Object name}) => 'النسبة: ${name}',
@@ -9679,12 +9671,12 @@ extension on TranslationsAr {
 			'tour.spaces.teachings' => 'التعاليم',
 			'tour.spaces.ministry' => 'خدمتنا',
 			'tour.spaces.events' => 'الفعاليات',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.donate' => 'تقديم عطاء',
 			'tour.spaces.premium' => 'بريميوم',
 			'tour.spaces.documents' => 'مستنداتنا',
 			'tour.spaces.notifications' => 'الإشعارات',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.homeDay.title' => 'يومك في لمحة',
 			'tour.steps.homeDay.text' => 'تمتلئ الحلقة الذهبية مع تقريرك اليومي. وبجانبها: أهدافك وخلواتك وسلسلتك وأيام أسبوعك.',
 			'tour.steps.homeReport.title' => 'تقريرك اليوم',

@@ -160,6 +160,35 @@ void main() {
     expect(inLine('envelope-${saved.id}', 'fixe'), findsOneWidget);
   });
 
+  testWidgets('a fixed amount in euros keeps its cents', (tester) async {
+    final api = committedServer(profile: const FinanceProfile(currency: 'EUR'))
+      ..envelopeList.add(
+        const FinanceEnvelope(id: 1, name: 'Nourriture', position: 1),
+      )
+      ..entries.add(entryToday(EntryKind.income, 250000).copyWith(id: 90));
+    await openFinances(tester, api: api);
+    await openNew(tester);
+
+    await tester.enterText(field('Nom de l\'enveloppe'), 'Internet');
+    await touch(tester, inForm('Montant fixe'));
+    await tester.enterText(field('Montant de chaque mois'), '29,99');
+    await save(tester);
+
+    final saved = api.envelopeList.last;
+    expect(saved.shareAmount, 2999);
+    expect(saved.sharePercent, isNull);
+
+    // opened again, the amount reads as it was typed
+    await openEdit(tester, saved.id);
+    expect(
+      tester
+          .widget<TextField>(field('Montant de chaque mois'))
+          .controller!
+          .text,
+      '29,99',
+    );
+  });
+
   testWidgets('an envelope opens as it is, and « À la main » removes its '
       'share', (tester) async {
     final api = server()

@@ -2006,7 +2006,6 @@ class _Translations$finances$de extends Translations$finances$fr {
 	@override String get stepDebts => 'Schulden';
 	@override String get debtsIntro => 'Ich komme aus meinen Schulden heraus, eine nach der anderen, die kleinste zuerst.';
 	@override String get inDebt => 'Ich habe gerade Schulden';
-	@override String get noDebt => 'Ich habe keine Schulden';
 	@override String get verseDebts => '„Seid niemand etwas schuldig, als dass ihr euch untereinander liebt.“';
 	@override String get verseDebtsRef => 'Römer 13,8';
 	@override String get stepBudget => 'Budget und Währung';
@@ -2023,10 +2022,8 @@ class _Translations$finances$de extends Translations$finances$fr {
 	@override String get titheGiven => 'Gegebener Zehnter';
 	@override String get offeringGiven => 'Opfer';
 	@override String get faithful => 'Treu im Zehnten';
-	@override String plannedOf({required Object spent, required Object planned}) => '${spent} von ${planned}';
 	@override String left({required Object amount}) => 'Noch ${amount}';
 	@override String over({required Object amount}) => 'Überschritten um ${amount}';
-	@override String get noBudget => 'Tippe, um einen Betrag zu planen';
 	@override String plannedTitle({required Object name}) => 'Geplant für „${name}“';
 	@override String get plannedLabel => 'Geplanter Betrag diesen Monat';
 	@override String get addEnvelope => 'Umschlag hinzufügen';
@@ -4435,7 +4432,6 @@ class _Translations$finances$plan$de extends Translations$finances$plan$fr {
 	@override String get spent => 'Ausgegeben';
 	@override String get left => 'Rest';
 	@override String note({required Object amount}) => '${amount} eintragen';
-	@override String get noteLeft => 'Den Rest eintragen';
 	@override String get noteAmount => 'Einen Betrag eintragen';
 	@override String get editEnvelope => 'Umschlag bearbeiten';
 	@override String get changePercent => 'Prozentsatz ändern';
@@ -8315,7 +8311,6 @@ extension on TranslationsDe {
 			'finances.stepDebts' => 'Schulden',
 			'finances.debtsIntro' => 'Ich komme aus meinen Schulden heraus, eine nach der anderen, die kleinste zuerst.',
 			'finances.inDebt' => 'Ich habe gerade Schulden',
-			'finances.noDebt' => 'Ich habe keine Schulden',
 			'finances.verseDebts' => '„Seid niemand etwas schuldig, als dass ihr euch untereinander liebt.“',
 			'finances.verseDebtsRef' => 'Römer 13,8',
 			'finances.stepBudget' => 'Budget und Währung',
@@ -8340,10 +8335,8 @@ extension on TranslationsDe {
 			'finances.titheGiven' => 'Gegebener Zehnter',
 			'finances.offeringGiven' => 'Opfer',
 			'finances.faithful' => 'Treu im Zehnten',
-			'finances.plannedOf' => ({required Object spent, required Object planned}) => '${spent} von ${planned}',
 			'finances.left' => ({required Object amount}) => 'Noch ${amount}',
 			'finances.over' => ({required Object amount}) => 'Überschritten um ${amount}',
-			'finances.noBudget' => 'Tippe, um einen Betrag zu planen',
 			'finances.plannedTitle' => ({required Object name}) => 'Geplant für „${name}“',
 			'finances.plannedLabel' => 'Geplanter Betrag diesen Monat',
 			'finances.addEnvelope' => 'Umschlag hinzufügen',
@@ -8556,7 +8549,6 @@ extension on TranslationsDe {
 			'finances.plan.spent' => 'Ausgegeben',
 			'finances.plan.left' => 'Rest',
 			'finances.plan.note' => ({required Object amount}) => '${amount} eintragen',
-			'finances.plan.noteLeft' => 'Den Rest eintragen',
 			'finances.plan.noteAmount' => 'Einen Betrag eintragen',
 			'finances.plan.editEnvelope' => 'Umschlag bearbeiten',
 			'finances.plan.changePercent' => 'Prozentsatz ändern',
@@ -8618,12 +8610,12 @@ extension on TranslationsDe {
 			'finances.advice.offerLater' => 'Später',
 			'finances.advice.advisedIntro' => 'Eine Möglichkeit, dein ganzes Monatseinkommen zu verteilen. Ändere, was du willst, und übernimm ihn dann.',
 			'finances.advice.total' => 'Summe',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.over100' => ({required Object percent}) => 'Die Summe liegt über 100 %: Nimm ${percent} weg.',
 			'finances.advice.apply' => 'Übernehmen',
 			'finances.advice.applied' => 'Plan übernommen',
 			'finances.advice.needIncome' => 'Der empfohlene Plan verteilt das Einkommen des Monats: Trag zuerst deins ein.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.noteIncome' => 'Mein Einkommen eintragen',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'Fester Betrag bleibt: ${amount}',
 			'finances.advice.percentFor' => ({required Object name}) => 'Prozentsatz: ${name}',
@@ -9132,12 +9124,12 @@ extension on TranslationsDe {
 			'tour.spaces.premium' => 'Premium',
 			'tour.spaces.documents' => 'Unsere Dokumente',
 			'tour.spaces.notifications' => 'Benachrichtigungen',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.homeDay.title' => 'Dein Tag auf einen Blick',
 			'tour.steps.homeDay.text' => 'Der goldene Ring füllt sich mit deinem Tagesbericht. Daneben: deine Ziele, deine Gebetszeiten, deine Serie und die Tage deiner Woche.',
 			'tour.steps.homeReport.title' => 'Dein Bericht für heute',
 			'tour.steps.homeReport.text' => 'Beginne ihn hier oder mach dort weiter, wo du aufgehört hast. Er wird auch ohne Netz gespeichert.',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.homeShortcuts.title' => 'Lieder und Gebet',
 			'tour.steps.homeShortcuts.text' => 'Die Liederbücher der Gemeinschaft und deine 15-Minuten-Gebetszeiten sind nur einen Tipp entfernt.',
 			'tour.steps.homeBell.title' => 'Die Ankündigungen',

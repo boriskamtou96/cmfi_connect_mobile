@@ -108,7 +108,8 @@ Future<EntrySaved?> showPlanLineSheet(
           PlanPart.saving => EntryKind.saving,
           PlanPart.envelope => EntryKind.expense,
         },
-        amount: line.left > 0 ? line.left : null,
+        // with the eye closed, nothing is typed for the member
+        amount: line.left > 0 && !hidden ? line.left : null,
         envelopeId: envelope?.id,
         day: past ? DateTime(first.year, first.month + 1, 0) : null,
       );
@@ -123,6 +124,7 @@ Future<EntrySaved?> showPlanLineSheet(
         envelope: envelope!,
         month: first,
         currency: currency,
+        hidden: hidden,
       );
     case _LineAction.auto:
       final toast = container.read(toasterProvider).of(context);
@@ -203,6 +205,7 @@ Future<void> _changeMonthAmount(
   required EnvelopeMonth envelope,
   required DateTime month,
   required String currency,
+  required bool hidden,
 }) async {
   final all = context.t;
   final t = all.finances;
@@ -212,7 +215,10 @@ Future<void> _changeMonthAmount(
     title: t.plannedTitle(name: envelope.name),
     label: t.plannedLabel,
     confirmLabel: all.common.save,
-    initialText: minorAsTyped(envelope.planned, currency, emptyForZero: true),
+    // with the eye closed, what is planned is not shown in the field
+    initialText: hidden
+        ? ''
+        : minorAsTyped(envelope.planned, currency, emptyForZero: true),
     keyboardType: const TextInputType.numberWithOptions(decimal: true),
     inputFormatters: amountFormatters(currency),
   );
@@ -432,8 +438,9 @@ class _LineSheet extends StatelessWidget {
             ],
             const SizedBox(height: AppSpacing.xl),
             AppButton(
-              label: left > 0
-                  ? (shown ? p.note(amount: money(left)) : p.noteLeft)
+              // with the eye closed, what is left is neither said nor typed
+              label: left > 0 && shown
+                  ? p.note(amount: money(left))
                   : p.noteAmount,
               onPressed: () => close(_LineAction.note),
             ),

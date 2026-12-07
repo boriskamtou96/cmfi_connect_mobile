@@ -2003,7 +2003,6 @@ class _Translations$finances$hi extends Translations$finances$fr {
 	@override String get stepDebts => 'कर्ज़';
 	@override String get debtsIntro => 'मैं अपने कर्ज़ों से निकलता हूँ, एक के बाद एक, सबसे छोटा पहले।';
 	@override String get inDebt => 'अभी मुझ पर कर्ज़ है';
-	@override String get noDebt => 'मुझ पर कोई कर्ज़ नहीं';
 	@override String get verseDebts => '“आपस के प्रेम को छोड़ और किसी बात में किसी के कर्ज़दार न हो।”';
 	@override String get verseDebtsRef => 'रोमियों 13:8';
 	@override String get stepBudget => 'बजट और मुद्रा';
@@ -2020,10 +2019,8 @@ class _Translations$finances$hi extends Translations$finances$fr {
 	@override String get titheGiven => 'दिया गया दशमांश';
 	@override String get offeringGiven => 'भेंट';
 	@override String get faithful => 'दशमांश में विश्वासयोग्य';
-	@override String plannedOf({required Object planned, required Object spent}) => '${planned} में से ${spent}';
 	@override String left({required Object amount}) => '${amount} बाकी';
 	@override String over({required Object amount}) => '${amount} से ज़्यादा';
-	@override String get noBudget => 'राशि तय करने के लिए छुओ';
 	@override String plannedTitle({required Object name}) => '“${name}” के लिए तय';
 	@override String get plannedLabel => 'इस महीने तय राशि';
 	@override String get addEnvelope => 'लिफ़ाफ़ा जोड़ो';
@@ -4432,7 +4429,6 @@ class _Translations$finances$plan$hi extends Translations$finances$plan$fr {
 	@override String get spent => 'ख़र्च';
 	@override String get left => 'बाक़ी';
 	@override String note({required Object amount}) => '${amount} लिखो';
-	@override String get noteLeft => 'जो बाक़ी है वह लिखो';
 	@override String get noteAmount => 'एक राशि लिखो';
 	@override String get editEnvelope => 'लिफ़ाफ़ा बदलो';
 	@override String get changePercent => 'प्रतिशत बदलो';
@@ -8310,7 +8306,6 @@ extension on TranslationsHi {
 			'finances.stepDebts' => 'कर्ज़',
 			'finances.debtsIntro' => 'मैं अपने कर्ज़ों से निकलता हूँ, एक के बाद एक, सबसे छोटा पहले।',
 			'finances.inDebt' => 'अभी मुझ पर कर्ज़ है',
-			'finances.noDebt' => 'मुझ पर कोई कर्ज़ नहीं',
 			'finances.verseDebts' => '“आपस के प्रेम को छोड़ और किसी बात में किसी के कर्ज़दार न हो।”',
 			'finances.verseDebtsRef' => 'रोमियों 13:8',
 			'finances.stepBudget' => 'बजट और मुद्रा',
@@ -8335,10 +8330,8 @@ extension on TranslationsHi {
 			'finances.titheGiven' => 'दिया गया दशमांश',
 			'finances.offeringGiven' => 'भेंट',
 			'finances.faithful' => 'दशमांश में विश्वासयोग्य',
-			'finances.plannedOf' => ({required Object planned, required Object spent}) => '${planned} में से ${spent}',
 			'finances.left' => ({required Object amount}) => '${amount} बाकी',
 			'finances.over' => ({required Object amount}) => '${amount} से ज़्यादा',
-			'finances.noBudget' => 'राशि तय करने के लिए छुओ',
 			'finances.plannedTitle' => ({required Object name}) => '“${name}” के लिए तय',
 			'finances.plannedLabel' => 'इस महीने तय राशि',
 			'finances.addEnvelope' => 'लिफ़ाफ़ा जोड़ो',
@@ -8551,7 +8544,6 @@ extension on TranslationsHi {
 			'finances.plan.spent' => 'ख़र्च',
 			'finances.plan.left' => 'बाक़ी',
 			'finances.plan.note' => ({required Object amount}) => '${amount} लिखो',
-			'finances.plan.noteLeft' => 'जो बाक़ी है वह लिखो',
 			'finances.plan.noteAmount' => 'एक राशि लिखो',
 			'finances.plan.editEnvelope' => 'लिफ़ाफ़ा बदलो',
 			'finances.plan.changePercent' => 'प्रतिशत बदलो',
@@ -8613,12 +8605,12 @@ extension on TranslationsHi {
 			'finances.advice.offerLater' => 'बाद में',
 			'finances.advice.advisedIntro' => 'इस महीने की पूरी आय बाँटने का एक तरीका। जो चाहो बदलो, फिर लागू करो।',
 			'finances.advice.total' => 'कुल',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.over100' => ({required Object percent}) => 'कुल 100% से ज़्यादा है: ${percent} घटाओ।',
 			'finances.advice.apply' => 'लागू करो',
 			'finances.advice.applied' => 'योजना लागू हो गई',
 			'finances.advice.needIncome' => 'सुझाई गई योजना महीने की आय बाँटती है: पहले अपनी आय दर्ज करो।',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.noteIncome' => 'मेरी आय दर्ज करो',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'तय राशि बनी रहेगी: ${amount}',
 			'finances.advice.percentFor' => ({required Object name}) => 'प्रतिशत: ${name}',
@@ -9127,12 +9119,12 @@ extension on TranslationsHi {
 			'tour.spaces.notifications' => 'सूचनाएँ',
 			'tour.steps.homeDay.title' => 'तुम्हारा दिन एक नज़र में',
 			'tour.steps.homeDay.text' => 'सुनहरा छल्ला तुम्हारी दैनिक रिपोर्ट के साथ भरता है। बगल में: तुम्हारे लक्ष्य, तुम्हारे एकांत, तुम्हारी लगातार दिनों की गिनती और तुम्हारे सप्ताह के दिन।',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.homeReport.title' => 'आज की रिपोर्ट',
 			'tour.steps.homeReport.text' => 'इसे यहाँ शुरू करो, या जहाँ छोड़ा था वहीं से जारी रखो। यह बिना नेटवर्क के भी सहेजी जाती है।',
 			'tour.steps.homeShortcuts.title' => 'भजन और प्रार्थना',
 			'tour.steps.homeShortcuts.text' => 'समुदाय की भजन-पुस्तकें और तुम्हारे 15 मिनट के एकांत बस एक स्पर्श दूर हैं।',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.homeBell.title' => 'घोषणाएँ',
 			'tour.steps.homeBell.text' => 'घंटी तुम्हें तुम्हारे अगुवों की खबरें लाती है; कुछ नया होने पर एक छोटा बिंदु दिखता है।',
 			'tour.steps.reportsViews.title' => 'आज, इतिहास, सारांश',

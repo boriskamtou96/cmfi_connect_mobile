@@ -261,8 +261,62 @@ void main() {
 
     await openLine(tester, 'envelope-1');
 
-    expect(find.text('Noter ce qui reste'), findsOneWidget);
     expect(find.textContaining('FCFA'), findsNothing);
+    // nor does the entry it opens: what is left is not typed for the member
+    await tester.tap(find.text('Noter un montant'));
+    await tester.pumpAndSettle();
+    expect(find.text('Noter un mouvement'), findsOneWidget);
+    for (final field in tester.widgetList<EditableText>(
+      find.byType(EditableText),
+    )) {
+      expect(field.controller.text, isEmpty);
+    }
+    expect(find.textContaining('30 500'), findsNothing);
+  });
+
+  testWidgets('with the eye closed, the amount of the month is not typed', (
+    tester,
+  ) async {
+    final api = server();
+    await openFinances(
+      tester,
+      api: api,
+      preferences: {FinanceAmountsHidden.key: true},
+    );
+
+    await openLine(tester, 'envelope-1');
+    await tester.tap(find.text('Changer le montant de ce mois'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('30 500'), findsNothing);
+    expect(
+      tester.widget<TextField>(find.byType(TextField).last).controller!.text,
+      isEmpty,
+    );
+  });
+
+  testWidgets('the income deleted, the shares plan nothing any more', (
+    tester,
+  ) async {
+    final api = server();
+    await openFinances(tester, api: api);
+    await scrollTo(tester, planLine('envelope-1'));
+    expect(inLine('envelope-1', fcfa(30500)), findsOneWidget);
+
+    // the entries, at the foot of the month (keyed by their nullable id)
+    final income = find.byKey(const ValueKey<int?>(90));
+    await scrollTo(tester, income);
+    await tester.tap(income);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Supprimer'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Supprimer').last);
+    await tester.pumpAndSettle();
+
+    expect(api.entries.where((e) => e.id == 90), isEmpty);
+    await scrollTo(tester, planLine('envelope-1'));
+    expect(inLine('envelope-1', fcfa(30500)), findsNothing);
+    expect(inLine('saving', fcfa(15250)), findsNothing);
   });
 
   testWidgets('in a past month, what is noted is dated its last day', (

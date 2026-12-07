@@ -29,12 +29,14 @@ Future<TestApp> openFinances(
   Map<String, Object> preferences = const {},
   List<ActivityType> activities = sampleActivities,
   FakePremiumStore? premium,
+  FakeBiometrics? biometrics,
 }) async {
   final app = await pumpApp(
     tester,
     token: 't',
     account: sampleAccount,
     financesApi: api,
+    biometrics: biometrics,
     initialPreferences: preferences,
     activities: activities,
     premium: premium,

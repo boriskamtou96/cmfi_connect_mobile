@@ -159,7 +159,7 @@ final class FinanceMonthControllerProvider
 }
 
 String _$financeMonthControllerHash() =>
-    r'a19d58c7a0d1c955580d11854f2847711c4d8d2f';
+    r'a53e4338734bf11cee3a217ae501488d5018d6e8';
 
 /// One month of accounts (pass its first day). Read again after each change,
 /// and every month too, since an entry or a debt changes the months after
@@ -591,6 +591,80 @@ String _$financesLockHash() => r'4d76ef204ec15ca31c7e47e12bc3ae97287133aa';
 /// fingerprint each time it is opened.
 
 abstract class _$FinancesLock extends $Notifier<bool> {
+  bool build();
+  @$mustCallSuper
+  @override
+  void runBuild() {
+    final ref = this.ref as $Ref<bool, bool>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<bool, bool>,
+              bool,
+              Object?,
+              Object?
+            >;
+    element.handleCreate(ref, build);
+  }
+}
+
+/// Whether Mes finances is open: at once without the lock, after Face ID
+/// or the fingerprint with it. Shared by its screens (the month, the
+/// balance a reminder opens by itself, the export) and forgotten when the
+/// last one closes: the next opening asks again. Turning the lock on from
+/// inside closes nothing.
+
+@ProviderFor(FinancesUnlocked)
+final financesUnlockedProvider = FinancesUnlockedProvider._();
+
+/// Whether Mes finances is open: at once without the lock, after Face ID
+/// or the fingerprint with it. Shared by its screens (the month, the
+/// balance a reminder opens by itself, the export) and forgotten when the
+/// last one closes: the next opening asks again. Turning the lock on from
+/// inside closes nothing.
+final class FinancesUnlockedProvider
+    extends $NotifierProvider<FinancesUnlocked, bool> {
+  /// Whether Mes finances is open: at once without the lock, after Face ID
+  /// or the fingerprint with it. Shared by its screens (the month, the
+  /// balance a reminder opens by itself, the export) and forgotten when the
+  /// last one closes: the next opening asks again. Turning the lock on from
+  /// inside closes nothing.
+  FinancesUnlockedProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'financesUnlockedProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$financesUnlockedHash();
+
+  @$internal
+  @override
+  FinancesUnlocked create() => FinancesUnlocked();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(bool value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<bool>(value),
+    );
+  }
+}
+
+String _$financesUnlockedHash() => r'10cd99e6af2ef5569540bce63f5aa8954af82f4f';
+
+/// Whether Mes finances is open: at once without the lock, after Face ID
+/// or the fingerprint with it. Shared by its screens (the month, the
+/// balance a reminder opens by itself, the export) and forgotten when the
+/// last one closes: the next opening asks again. Turning the lock on from
+/// inside closes nothing.
+
+abstract class _$FinancesUnlocked extends $Notifier<bool> {
   bool build();
   @$mustCallSuper
   @override

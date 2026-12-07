@@ -24,14 +24,24 @@ import '../application/finance_pdf.dart';
 import '../application/finances.dart';
 import '../domain/finance_export.dart';
 import 'widgets/finance_card.dart';
+import 'widgets/finances_lock_gate.dart';
 
 /// The financial balance of a week, a month or a year as a PDF
 /// (`/finances/export`, Premium): the period chosen with the arrows (never
-/// one to come, nor one before the member committed), what the document
-/// will say, then « Exporter en PDF ».
+/// one to come; the months before the commitment can be filled in, so
+/// they can be exported too), what the document will say, then « Exporter
+/// en PDF ».
 @RoutePage()
-class FinanceExportScreen extends HookConsumerWidget {
+class FinanceExportScreen extends StatelessWidget {
   const FinanceExportScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) =>
+      const FinancesLockGate(child: _ExportPage());
+}
+
+class _ExportPage extends HookConsumerWidget {
+  const _ExportPage();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -49,10 +59,6 @@ class FinanceExportScreen extends HookConsumerWidget {
 
     final data = ref.watch(financeExportProvider(period.value, start.value));
     final hidden = ref.watch(financeAmountsHiddenProvider);
-    final committed = ref
-        .watch(financeProfileControllerProvider)
-        .value
-        ?.committedAt;
     final label = financeExportLabel(
       period.value,
       start.value,
@@ -60,13 +66,6 @@ class FinanceExportScreen extends HookConsumerWidget {
       locale: locale,
     );
 
-    final before = exportStep(period.value, start.value, -1);
-    final canGoBack =
-        committed == null ||
-        !exportEnd(
-          period.value,
-          before,
-        ).isBefore(DateTime(committed.year, committed.month, committed.day));
     final canGoForward = exportHasBegun(
       period.value,
       exportStep(period.value, start.value, 1),
@@ -155,7 +154,8 @@ class FinanceExportScreen extends HookConsumerWidget {
             children: [
               IconButton(
                 tooltip: e.previous,
-                onPressed: canGoBack ? () => start.value = before : null,
+                onPressed: () =>
+                    start.value = exportStep(period.value, start.value, -1),
                 icon: const Icon(AppIcons.chevronLeft),
               ),
               Expanded(

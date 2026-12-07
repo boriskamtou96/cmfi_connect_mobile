@@ -38,6 +38,7 @@ import 'widgets/count_up.dart';
 import 'widgets/entry_sheet.dart';
 import 'widgets/finance_card.dart';
 import 'widgets/finance_celebration.dart';
+import 'widgets/finances_lock_gate.dart';
 import 'widgets/flow_card.dart';
 import 'widgets/plan_card.dart';
 import 'widgets/plan_line_sheet.dart';
@@ -59,7 +60,9 @@ class FinancesScreen extends ConsumerWidget {
 
     return switch (profile) {
       AsyncData(value: null) => const CommitmentsScreen(),
-      AsyncData(:final value?) => _MonthPage(profile: value),
+      AsyncData(:final value?) => FinancesLockGate(
+        child: _MonthPage(profile: value),
+      ),
       AsyncError(:final error) => SubPage(
         title: t.title,
         child: ErrorView(
@@ -95,7 +98,8 @@ class _Loading extends StatelessWidget {
 }
 
 /// The month: what came in and what was given to God, the envelopes, the
-/// savings, the entries; « + » notes one. Behind Face ID when locked.
+/// savings, the entries; « + » notes one. Behind Face ID when locked
+/// (FinancesLockGate).
 class _MonthPage extends HookConsumerWidget {
   const _MonthPage({required this.profile});
 
@@ -107,7 +111,6 @@ class _MonthPage extends HookConsumerWidget {
     final now = DateTime.now();
     final shown = useState(DateTime(now.year, now.month));
     final locked = ref.watch(financesLockProvider);
-    final unlocked = useState(!locked);
     final hidden = ref.watch(financeAmountsHiddenProvider);
     final adviceOffered = ref.watch(financeAdviceOfferedProvider);
     final reminder = ref.watch(financeReminderProvider);
@@ -119,25 +122,11 @@ class _MonthPage extends HookConsumerWidget {
     String money(int minor) =>
         hidden ? hiddenAmount : formatMinor(minor, currency, locale);
 
-    Future<void> unlock() async {
-      final reason = context.t.finances.unlockReason;
-      if (await ref.read(biometricsProvider).authenticate(reason)) {
-        unlocked.value = true;
-      }
-    }
-
     useEffect(() {
-      if (locked && !unlocked.value) {
-        WidgetsBinding.instance.addPostFrameCallback((_) => unlock());
-      }
       // the next month ends, from today
       unawaited(ref.read(financeReminderProvider.notifier).reschedule());
       return null;
     }, const []);
-
-    if (locked && !unlocked.value) {
-      return _Locked(onUnlock: unlock);
-    }
 
     void move(int months) =>
         shown.value = DateTime(shown.value.year, shown.value.month + months);
@@ -1083,64 +1072,6 @@ class _Fresh extends HookWidget {
             child: child,
           ),
           child: child,
-        ),
-      ),
-    );
-  }
-}
-
-class _Locked extends StatelessWidget {
-  const _Locked({required this.onUnlock});
-
-  final VoidCallback onUnlock;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.t.finances;
-    final tone = AppModule.finances.tone(context);
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
-      child: Scaffold(
-        backgroundColor: tone.color,
-        body: SafeArea(
-          child: Column(
-            children: [
-              const Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: IconTheme(
-                  data: IconThemeData(color: Colors.white),
-                  child: AppBackButton(),
-                ),
-              ),
-              const Spacer(),
-              const Icon(
-                AppIcons.premiumLock,
-                size: 56,
-                color: AppColors.goldLight,
-              ),
-              const SizedBox(height: AppSpacing.lg),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
-                child: Text(
-                  t.lockedTitle,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.titleLarge?.copyWith(color: Colors.white),
-                ),
-              ),
-              const SizedBox(height: AppSpacing.xl),
-              FilledButton(
-                onPressed: onUnlock,
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.gold,
-                  foregroundColor: Colors.white,
-                ),
-                child: Text(t.unlock),
-              ),
-              const Spacer(flex: 2),
-            ],
-          ),
         ),
       ),
     );

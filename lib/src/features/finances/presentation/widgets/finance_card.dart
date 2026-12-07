@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
+import '../../../../core/i18n/strings.g.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/utils/amount_input.dart';
 import '../../../../core/utils/money.dart';
 
 /// What an amount looks like with the eye closed.
@@ -9,16 +12,28 @@ const hiddenAmount = '••';
 /// Whether [money] writes the amounts (not « •• »): they may count then.
 bool amountsShown(String Function(int minor) money) => money(0) != hiddenAmount;
 
-/// [minor] as the member would type it again: "30000", "10.50"; empty for 0
-/// when [emptyForZero].
+/// [minor] as the member would type it again, grouped like the field
+/// groups it: "30 000", "10,50"; empty for 0 when [emptyForZero].
 String minorAsTyped(int minor, String currency, {bool emptyForZero = false}) {
   if (minor == 0 && emptyForZero) {
     return '';
   }
-  return (financeCurrencyDigits[currency] ?? 2) == 0
+  final raw = (financeCurrencyDigits[currency] ?? 2) == 0
       ? '$minor'
       : (minor / 100).toStringAsFixed(2);
+  return _amountFormatter(currency).format(raw);
 }
+
+/// For an amount field: its thousands grouped while typed, the way of the
+/// app language.
+List<TextInputFormatter> amountFormatters(String currency) => [
+  _amountFormatter(currency),
+];
+
+AmountInputFormatter _amountFormatter(String currency) => AmountInputFormatter(
+  currency: currency,
+  locale: LocaleSettings.currentLocale.languageCode,
+);
 
 /// A rounded card of Mes finances, on the surface or on [color]; the whole
 /// card is a target when [onTap] is given.

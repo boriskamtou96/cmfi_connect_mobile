@@ -150,6 +150,7 @@ class _MonthPage extends HookConsumerWidget {
           emptyForZero: true,
         ),
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        inputFormatters: amountFormatters(currency),
       );
       if (typed == null) {
         return;

@@ -45,4 +45,10 @@ void main() {
       expect(financeCurrencyDigits.length, 12);
     });
   });
+
+  test('an amount grouped the Indian way reads as one', () {
+    expect(parseMinor('12,40,000', 'XAF'), 1240000);
+    expect(parseMinor('1,00,000.50', 'USD'), 10000050);
+    expect(parseMinor('12,4,000', 'XAF'), isNull);
+  });
 }

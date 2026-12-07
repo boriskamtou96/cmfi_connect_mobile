@@ -18,6 +18,7 @@ import '../../../core/widgets/step_progress.dart';
 import '../../profile/application/current_profile.dart';
 import '../application/finances.dart';
 import '../domain/finance.dart';
+import 'widgets/finance_card.dart';
 
 /// The starter envelopes, in the app's language, in their order.
 List<String> starterEnvelopes(Translations t) {
@@ -63,11 +64,11 @@ class CommitmentsScreen extends HookConsumerWidget {
     final country = ref.watch(currentProfileProvider).value?.country;
     final currency = chosen.value ?? currencyForCountry(country);
     final savedText = useTextEditingController(
-      text: start.savingsStart == 0
-          ? ''
-          : (financeCurrencyDigits[start.currency] ?? 2) == 0
-          ? '${start.savingsStart}'
-          : (start.savingsStart / 100).toStringAsFixed(2),
+      text: minorAsTyped(
+        start.savingsStart,
+        start.currency,
+        emptyForZero: true,
+      ),
     );
     final busy = useState(false);
     final steps = 4;
@@ -187,6 +188,7 @@ class CommitmentsScreen extends HookConsumerWidget {
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,
               ),
+              inputFormatters: amountFormatters(currency),
               decoration: InputDecoration(
                 labelText: t.savingsStart,
                 suffixText: currencyUnit(currency),

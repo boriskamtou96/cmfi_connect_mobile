@@ -53,7 +53,8 @@ int _power(int digits) {
 }
 
 final _spaces = RegExp('[\\s  \']');
-final _grouped = RegExp(r'^\d{1,3}([.,]\d{3})*$');
+// 1,240,000 or 1.240.000, and the Indian way of Hindi: 12,40,000
+final _grouped = RegExp(r'^\d{1,3}(([.,]\d{3})*|(,\d{2})*,\d{3})$');
 final _digitsOnly = RegExp(r'^\d*$');
 
 /// What the member typed, in the minor unit of [currency]: "10,5" in USD is

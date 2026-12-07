@@ -85,6 +85,31 @@ void main() {
     expect(find.text(fcfa(100000)), findsWidgets);
   });
 
+  testWidgets('an amount is grouped by thousands while typed', (tester) async {
+    await openMonth(tester);
+    await tester.tap(find.byTooltip('Noter un mouvement'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Revenu').last);
+    await tester.pumpAndSettle();
+
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Montant'),
+      '1250000',
+    );
+    await tester.pump();
+
+    expect(find.text('1\u202f250\u202f000'), findsOneWidget);
+  });
+
+  testWidgets('a planned amount opens grouped', (tester) async {
+    await openMonth(tester);
+    await scrollTo(tester, find.text('Nourriture'));
+    await tester.tap(find.text('Nourriture'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('25\u202f000'), findsOneWidget);
+  });
+
   testWidgets('the eye hides every amount', (tester) async {
     final api = server()
       ..entries.add(

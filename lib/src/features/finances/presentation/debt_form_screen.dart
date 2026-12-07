@@ -149,6 +149,7 @@ class DebtFormScreen extends HookConsumerWidget {
           TextField(
             controller: amount,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: amountFormatters(currency),
             onChanged: (_) => amountError.value = null,
             decoration: InputDecoration(
               labelText: t.debtAmount,

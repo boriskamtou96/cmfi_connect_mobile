@@ -59,6 +59,7 @@ class DebtsScreen extends ConsumerWidget {
         label: t.payLabel,
         confirmLabel: all.common.save,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        inputFormatters: amountFormatters(currency),
       );
       if (typed == null || typed.trim().isEmpty) {
         return;

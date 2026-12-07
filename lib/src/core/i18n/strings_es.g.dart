@@ -2109,6 +2109,7 @@ class _Translations$finances$es extends Translations$finances$fr {
 	@override late final _Translations$finances$envelopeForm$es envelopeForm = _Translations$finances$envelopeForm$es._(_root);
 	@override late final _Translations$finances$advice$es advice = _Translations$finances$advice$es._(_root);
 	@override late final _Translations$finances$categoryWords$es categoryWords = _Translations$finances$categoryWords$es._(_root);
+	@override late final _Translations$finances$export$es export = _Translations$finances$export$es._(_root);
 }
 
 // Path: fasts
@@ -4605,6 +4606,31 @@ class _Translations$finances$categoryWords$es extends Translations$finances$cate
 	];
 }
 
+// Path: finances.export
+class _Translations$finances$export$es extends Translations$finances$export$fr {
+	_Translations$finances$export$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Exportar en PDF';
+	@override String get tileText => 'Semana, mes o año';
+	@override String get screenTitle => 'Exportar mi balance';
+	@override String get week => 'Semana';
+	@override String get month => 'Mes';
+	@override String get year => 'Año';
+	@override String get previous => 'Periodo anterior';
+	@override String get next => 'Periodo siguiente';
+	@override String get amountsHint => 'El PDF siempre lleva tus montos: es tu documento.';
+	@override String get missing => 'No se pudo leer un mes de este periodo. Inténtalo de nuevo cuando tengas conexión.';
+	@override String get empty => 'Ningún movimiento en este periodo.';
+	@override String entriesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: '${n} movimiento',
+		other: '${n} movimientos',
+	);
+	@override late final _Translations$finances$export$doc$es doc = _Translations$finances$export$doc$es._(_root);
+}
+
 // Path: journey.groups
 class _Translations$journey$groups$es extends Translations$journey$groups$fr {
 	_Translations$journey$groups$es._(TranslationsEs root) : this._root = root, super.internal(root);
@@ -5370,6 +5396,27 @@ class _Translations$finances$wisdom$themes$es extends Translations$finances$wisd
 	@override String get save => 'Ahorrar';
 	@override String get spend => 'Gastar';
 	@override String get debt => 'Deudas';
+}
+
+// Path: finances.export.doc
+class _Translations$finances$export$doc$es extends Translations$finances$export$doc$fr {
+	_Translations$finances$export$doc$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Balance financiero';
+	@override String get summary => 'Resumen';
+	@override String get ztf => 'Hoja ZTF · Finanzas';
+	@override String get plan => 'El plan frente a lo real';
+	@override String get byEnvelope => 'Gastado por sobre';
+	@override String get savingsDebts => 'Ahorro y deudas';
+	@override String get debtsRepaid => 'Reembolsado en el periodo';
+	@override String get byMonth => 'Mes a mes';
+	@override String get monthColumn => 'Mes';
+	@override String get total => 'Total';
+	@override String get kind => 'Tipo';
+	@override String get detail => 'Detalle';
 }
 
 // Path: journey.steps.firstReport
@@ -8639,6 +8686,30 @@ extension on TranslationsEs {
 			'finances.categoryWords.leisure.4' => 'vacaciones',
 			'finances.categoryWords.leisure.5' => 'viaje',
 			'finances.categoryWords.leisure.6' => 'diversión',
+			'finances.export.title' => 'Exportar en PDF',
+			'finances.export.tileText' => 'Semana, mes o año',
+			'finances.export.screenTitle' => 'Exportar mi balance',
+			'finances.export.week' => 'Semana',
+			'finances.export.month' => 'Mes',
+			'finances.export.year' => 'Año',
+			'finances.export.previous' => 'Periodo anterior',
+			'finances.export.next' => 'Periodo siguiente',
+			'finances.export.amountsHint' => 'El PDF siempre lleva tus montos: es tu documento.',
+			'finances.export.missing' => 'No se pudo leer un mes de este periodo. Inténtalo de nuevo cuando tengas conexión.',
+			'finances.export.empty' => 'Ningún movimiento en este periodo.',
+			'finances.export.entriesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} movimiento', other: '${n} movimientos', ), 
+			'finances.export.doc.title' => 'Balance financiero',
+			'finances.export.doc.summary' => 'Resumen',
+			'finances.export.doc.ztf' => 'Hoja ZTF · Finanzas',
+			'finances.export.doc.plan' => 'El plan frente a lo real',
+			'finances.export.doc.byEnvelope' => 'Gastado por sobre',
+			'finances.export.doc.savingsDebts' => 'Ahorro y deudas',
+			'finances.export.doc.debtsRepaid' => 'Reembolsado en el periodo',
+			'finances.export.doc.byMonth' => 'Mes a mes',
+			'finances.export.doc.monthColumn' => 'Mes',
+			'finances.export.doc.total' => 'Total',
+			'finances.export.doc.kind' => 'Tipo',
+			'finances.export.doc.detail' => 'Detalle',
 			'fasts.title' => 'Mis ayunos',
 			'fasts.intro' => 'Apártate para Dios: elige tu ayuno y por qué ayunas. Cada día cumplido cuenta en tu informe.',
 			'fasts.moreSubtitle' => 'Ayuno completo o parcial, contado cada día',
@@ -9065,6 +9136,8 @@ extension on TranslationsEs {
 			'tour.spaces.teachings' => 'Enseñanzas',
 			'tour.spaces.ministry' => 'Nuestro ministerio',
 			'tour.spaces.events' => 'Eventos',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.donate' => 'Donar',
 			'tour.spaces.premium' => 'Premium',
 			'tour.spaces.documents' => 'Nuestros documentos',
@@ -9089,8 +9162,6 @@ extension on TranslationsEs {
 			'tour.steps.reportsExport.text' => 'En PDF para imprimir o enviar, en hoja de cálculo para Excel o en mensaje para WhatsApp, del periodo que elijas. Es una ventaja Premium.',
 			'tour.steps.gamesStats.title' => 'Tu progreso',
 			'tour.steps.gamesStats.text' => 'Tu racha, tus puntos y tu meta del día; más abajo, tu camino de lecciones. Los puntos son para el juego, nunca miden tu fe.',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.gamesExtras.title' => 'Clasificación, vuelo y sin conexión',
 			'tour.steps.gamesExtras.text' => 'Únete a la clasificación si quieres, vuela hacia Canaán con «Versículo en vuelo» y guarda un curso para jugar sin conexión.',
 			'tour.steps.biblePassage.title' => 'Libro y capítulo',

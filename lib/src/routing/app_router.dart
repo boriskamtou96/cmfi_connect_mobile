@@ -44,6 +44,7 @@ import '../features/finances/presentation/commitments_screen.dart';
 import '../features/finances/presentation/debt_form_screen.dart';
 import '../features/finances/presentation/debts_screen.dart';
 import '../features/finances/presentation/envelope_form_screen.dart';
+import '../features/finances/presentation/finance_export_screen.dart';
 import '../features/finances/presentation/finance_report_screen.dart';
 import '../features/finances/presentation/finance_wisdom_screen.dart';
 import '../features/finances/presentation/finances_screen.dart';
@@ -330,6 +331,12 @@ class AppRouter extends RootStackRouter {
       path: '/finances/wisdom',
       page: FinanceWisdomRoute.page,
       guards: [authGuard],
+    ),
+    // the balance of a week, a month or a year as a PDF (Premium)
+    AutoRoute(
+      path: '/finances/export',
+      page: FinanceExportRoute.page,
+      guards: [authGuard, premiumGuard],
     ),
     AutoRoute(path: '/reading', page: ReadingRoute.page, guards: [authGuard]),
     AutoRoute(

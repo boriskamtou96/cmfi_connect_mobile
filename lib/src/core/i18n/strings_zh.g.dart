@@ -2030,6 +2030,7 @@ class _Translations$finances$zh extends Translations$finances$fr {
 	@override late final _Translations$finances$envelopeForm$zh envelopeForm = _Translations$finances$envelopeForm$zh._(_root);
 	@override late final _Translations$finances$advice$zh advice = _Translations$finances$advice$zh._(_root);
 	@override late final _Translations$finances$categoryWords$zh categoryWords = _Translations$finances$categoryWords$zh._(_root);
+	@override late final _Translations$finances$export$zh export = _Translations$finances$export$zh._(_root);
 }
 
 // Path: fasts
@@ -4482,6 +4483,30 @@ class _Translations$finances$categoryWords$zh extends Translations$finances$cate
 	];
 }
 
+// Path: finances.export
+class _Translations$finances$export$zh extends Translations$finances$export$fr {
+	_Translations$finances$export$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '导出为 PDF';
+	@override String get tileText => '周、月或年';
+	@override String get screenTitle => '导出我的总结';
+	@override String get week => '周';
+	@override String get month => '月';
+	@override String get year => '年';
+	@override String get previous => '上一个时段';
+	@override String get next => '下一个时段';
+	@override String get amountsHint => 'PDF 始终包含你的金额：这是你自己的文件。';
+	@override String get missing => '这个时段有一个月无法读取。请在有网络时重试。';
+	@override String get empty => '这个时段没有记录。';
+	@override String entriesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '${n} 条记录',
+	);
+	@override late final _Translations$finances$export$doc$zh doc = _Translations$finances$export$doc$zh._(_root);
+}
+
 // Path: journey.groups
 class _Translations$journey$groups$zh extends Translations$journey$groups$fr {
 	_Translations$journey$groups$zh._(TranslationsZh root) : this._root = root, super.internal(root);
@@ -5225,6 +5250,27 @@ class _Translations$finances$wisdom$themes$zh extends Translations$finances$wisd
 	@override String get save => '储蓄';
 	@override String get spend => '花费';
 	@override String get debt => '债务';
+}
+
+// Path: finances.export.doc
+class _Translations$finances$export$doc$zh extends Translations$finances$export$doc$fr {
+	_Translations$finances$export$doc$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '财务总结';
+	@override String get summary => '摘要';
+	@override String get ztf => 'ZTF 表 · 财务';
+	@override String get plan => '计划与实际';
+	@override String get byEnvelope => '各信封的支出';
+	@override String get savingsDebts => '储蓄与债务';
+	@override String get debtsRepaid => '本时段已偿还';
+	@override String get byMonth => '逐月';
+	@override String get monthColumn => '月份';
+	@override String get total => '合计';
+	@override String get kind => '类别';
+	@override String get detail => '明细';
 }
 
 // Path: journey.steps.firstReport
@@ -8495,6 +8541,30 @@ extension on TranslationsZh {
 			'finances.categoryWords.leisure.5' => '旅游',
 			'finances.categoryWords.leisure.6' => '度假',
 			'finances.categoryWords.leisure.7' => '聚会',
+			'finances.export.title' => '导出为 PDF',
+			'finances.export.tileText' => '周、月或年',
+			'finances.export.screenTitle' => '导出我的总结',
+			'finances.export.week' => '周',
+			'finances.export.month' => '月',
+			'finances.export.year' => '年',
+			'finances.export.previous' => '上一个时段',
+			'finances.export.next' => '下一个时段',
+			'finances.export.amountsHint' => 'PDF 始终包含你的金额：这是你自己的文件。',
+			'finances.export.missing' => '这个时段有一个月无法读取。请在有网络时重试。',
+			'finances.export.empty' => '这个时段没有记录。',
+			'finances.export.entriesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 条记录', ), 
+			'finances.export.doc.title' => '财务总结',
+			'finances.export.doc.summary' => '摘要',
+			'finances.export.doc.ztf' => 'ZTF 表 · 财务',
+			'finances.export.doc.plan' => '计划与实际',
+			'finances.export.doc.byEnvelope' => '各信封的支出',
+			'finances.export.doc.savingsDebts' => '储蓄与债务',
+			'finances.export.doc.debtsRepaid' => '本时段已偿还',
+			'finances.export.doc.byMonth' => '逐月',
+			'finances.export.doc.monthColumn' => '月份',
+			'finances.export.doc.total' => '合计',
+			'finances.export.doc.kind' => '类别',
+			'finances.export.doc.detail' => '明细',
 			'fasts.title' => '我的禁食',
 			'fasts.intro' => '为神分别出来：选择你的禁食和代祷事项。每坚持一天都会计入你的报告。',
 			'fasts.moreSubtitle' => '完全或部分禁食，每天计入',
@@ -8920,6 +8990,8 @@ extension on TranslationsZh {
 			'tour.spaces.hymns' => '诗歌',
 			'tour.spaces.teachings' => '教导',
 			'tour.spaces.ministry' => '我们的事工',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.events' => '活动',
 			'tour.spaces.donate' => '奉献',
 			'tour.spaces.premium' => 'Premium',
@@ -8944,8 +9016,6 @@ extension on TranslationsZh {
 			'tour.steps.reportsExport.title' => '导出你的汇报',
 			'tour.steps.reportsExport.text' => '按你选择的时间段，导出为可打印或发送的 PDF、适用于 Excel 的表格，或发到 WhatsApp 的消息。这是 Premium 功能。',
 			'tour.steps.gamesStats.title' => '你的进度',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.gamesStats.text' => '你的连续天数、积分和今日目标；往下是你的课程之路。积分只属于游戏，绝不衡量你的信心。',
 			'tour.steps.gamesExtras.title' => '排行榜、飞行与离线',
 			'tour.steps.gamesExtras.text' => '愿意的话加入排行榜，用“飞翔的经文”飞往迦南，并保存一个课程以便离线游玩。',

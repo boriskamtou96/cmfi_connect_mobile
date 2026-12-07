@@ -2392,6 +2392,7 @@ class _Translations$finances$ar extends Translations$finances$fr {
 	@override late final _Translations$finances$envelopeForm$ar envelopeForm = _Translations$finances$envelopeForm$ar._(_root);
 	@override late final _Translations$finances$advice$ar advice = _Translations$finances$advice$ar._(_root);
 	@override late final _Translations$finances$categoryWords$ar categoryWords = _Translations$finances$categoryWords$ar._(_root);
+	@override late final _Translations$finances$export$ar export = _Translations$finances$export$ar._(_root);
 }
 
 // Path: fasts
@@ -5061,6 +5062,35 @@ class _Translations$finances$categoryWords$ar extends Translations$finances$cate
 	];
 }
 
+// Path: finances.export
+class _Translations$finances$export$ar extends Translations$finances$export$fr {
+	_Translations$finances$export$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'تصدير بصيغة PDF';
+	@override String get tileText => 'أسبوع، شهر أو سنة';
+	@override String get screenTitle => 'تصدير حصيلتي';
+	@override String get week => 'أسبوع';
+	@override String get month => 'شهر';
+	@override String get year => 'سنة';
+	@override String get previous => 'الفترة السابقة';
+	@override String get next => 'الفترة التالية';
+	@override String get amountsHint => 'ملف PDF يحمل مبالغك دائمًا: إنه مستندك.';
+	@override String get missing => 'تعذَّرت قراءة شهر من هذه الفترة. حاول مجددًا عند توفر الاتصال.';
+	@override String get empty => 'لا توجد حركات في هذه الفترة.';
+	@override String entriesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'لا حركات',
+		one: 'حركة واحدة',
+		two: 'حركتان',
+		few: '${n} حركات',
+		many: '${n} حركة',
+		other: '${n} حركة',
+	);
+	@override late final _Translations$finances$export$doc$ar doc = _Translations$finances$export$doc$ar._(_root);
+}
+
 // Path: journey.groups
 class _Translations$journey$groups$ar extends Translations$journey$groups$fr {
 	_Translations$journey$groups$ar._(TranslationsAr root) : this._root = root, super.internal(root);
@@ -5909,6 +5939,27 @@ class _Translations$finances$wisdom$themes$ar extends Translations$finances$wisd
 	@override String get save => 'الادخار';
 	@override String get spend => 'الإنفاق';
 	@override String get debt => 'الديون';
+}
+
+// Path: finances.export.doc
+class _Translations$finances$export$doc$ar extends Translations$finances$export$doc$fr {
+	_Translations$finances$export$doc$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'الحصيلة المالية';
+	@override String get summary => 'ملخص';
+	@override String get ztf => 'ورقة ZTF · المالية';
+	@override String get plan => 'الخطة مقابل الواقع';
+	@override String get byEnvelope => 'المصروف حسب المظروف';
+	@override String get savingsDebts => 'الادخار والديون';
+	@override String get debtsRepaid => 'المسدَّد خلال الفترة';
+	@override String get byMonth => 'شهرًا بشهر';
+	@override String get monthColumn => 'الشهر';
+	@override String get total => 'المجموع';
+	@override String get kind => 'النوع';
+	@override String get detail => 'التفصيل';
 }
 
 // Path: journey.steps.firstReport
@@ -9178,6 +9229,30 @@ extension on TranslationsAr {
 			'finances.categoryWords.leisure.3' => 'سينما',
 			'finances.categoryWords.leisure.4' => 'عطلة',
 			'finances.categoryWords.leisure.5' => 'سفر',
+			'finances.export.title' => 'تصدير بصيغة PDF',
+			'finances.export.tileText' => 'أسبوع، شهر أو سنة',
+			'finances.export.screenTitle' => 'تصدير حصيلتي',
+			'finances.export.week' => 'أسبوع',
+			'finances.export.month' => 'شهر',
+			'finances.export.year' => 'سنة',
+			'finances.export.previous' => 'الفترة السابقة',
+			'finances.export.next' => 'الفترة التالية',
+			'finances.export.amountsHint' => 'ملف PDF يحمل مبالغك دائمًا: إنه مستندك.',
+			'finances.export.missing' => 'تعذَّرت قراءة شهر من هذه الفترة. حاول مجددًا عند توفر الاتصال.',
+			'finances.export.empty' => 'لا توجد حركات في هذه الفترة.',
+			'finances.export.entriesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا حركات', one: 'حركة واحدة', two: 'حركتان', few: '${n} حركات', many: '${n} حركة', other: '${n} حركة', ), 
+			'finances.export.doc.title' => 'الحصيلة المالية',
+			'finances.export.doc.summary' => 'ملخص',
+			'finances.export.doc.ztf' => 'ورقة ZTF · المالية',
+			'finances.export.doc.plan' => 'الخطة مقابل الواقع',
+			'finances.export.doc.byEnvelope' => 'المصروف حسب المظروف',
+			'finances.export.doc.savingsDebts' => 'الادخار والديون',
+			'finances.export.doc.debtsRepaid' => 'المسدَّد خلال الفترة',
+			'finances.export.doc.byMonth' => 'شهرًا بشهر',
+			'finances.export.doc.monthColumn' => 'الشهر',
+			'finances.export.doc.total' => 'المجموع',
+			'finances.export.doc.kind' => 'النوع',
+			'finances.export.doc.detail' => 'التفصيل',
 			'fasts.title' => 'أصوامي',
 			'fasts.intro' => 'تفرّغ لله: اختر صومك ولأجل ماذا تصوم. كل يوم تتمّه يُحتسب في تقريرك.',
 			'fasts.moreSubtitle' => 'صوم كامل أو جزئي، يُحتسب كل يوم',
@@ -9604,6 +9679,8 @@ extension on TranslationsAr {
 			'tour.spaces.teachings' => 'التعاليم',
 			'tour.spaces.ministry' => 'خدمتنا',
 			'tour.spaces.events' => 'الفعاليات',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.donate' => 'تقديم عطاء',
 			'tour.spaces.premium' => 'بريميوم',
 			'tour.spaces.documents' => 'مستنداتنا',
@@ -9628,8 +9705,6 @@ extension on TranslationsAr {
 			'tour.steps.reportsExport.text' => 'بصيغة PDF للطباعة أو الإرسال، أو جدول بيانات لـ Excel، أو رسالة لـ WhatsApp، للفترة التي تختارها. هذه ميزة من بريميوم.',
 			'tour.steps.gamesStats.title' => 'تقدّمك',
 			'tour.steps.gamesStats.text' => 'سلسلتك ونقاطك وهدف اليوم، وفي الأسفل طريق دروسك. النقاط للعبة فقط، ولا تقيس إيمانك أبدًا.',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.gamesExtras.title' => 'الترتيب والطيران وبدون اتصال',
 			'tour.steps.gamesExtras.text' => 'انضم إلى الترتيب إن شئت، وطِر نحو كنعان مع «آية في الطيران»، واحفظ مسارًا لتلعب بدون اتصال.',
 			'tour.steps.biblePassage.title' => 'السفر والأصحاح',

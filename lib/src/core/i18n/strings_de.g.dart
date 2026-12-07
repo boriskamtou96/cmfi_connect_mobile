@@ -2109,6 +2109,7 @@ class _Translations$finances$de extends Translations$finances$fr {
 	@override late final _Translations$finances$envelopeForm$de envelopeForm = _Translations$finances$envelopeForm$de._(_root);
 	@override late final _Translations$finances$advice$de advice = _Translations$finances$advice$de._(_root);
 	@override late final _Translations$finances$categoryWords$de categoryWords = _Translations$finances$categoryWords$de._(_root);
+	@override late final _Translations$finances$export$de export = _Translations$finances$export$de._(_root);
 }
 
 // Path: fasts
@@ -4601,6 +4602,31 @@ class _Translations$finances$categoryWords$de extends Translations$finances$cate
 	];
 }
 
+// Path: finances.export
+class _Translations$finances$export$de extends Translations$finances$export$fr {
+	_Translations$finances$export$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Als PDF exportieren';
+	@override String get tileText => 'Woche, Monat oder Jahr';
+	@override String get screenTitle => 'Meine Bilanz exportieren';
+	@override String get week => 'Woche';
+	@override String get month => 'Monat';
+	@override String get year => 'Jahr';
+	@override String get previous => 'Vorheriger Zeitraum';
+	@override String get next => 'Nächster Zeitraum';
+	@override String get amountsHint => 'Das PDF enthält immer deine Beträge: Es ist dein Dokument.';
+	@override String get missing => 'Ein Monat dieses Zeitraums konnte nicht gelesen werden. Versuch es noch einmal, wenn du Netz hast.';
+	@override String get empty => 'Keine Bewegung in diesem Zeitraum.';
+	@override String entriesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
+		one: '${n} Bewegung',
+		other: '${n} Bewegungen',
+	);
+	@override late final _Translations$finances$export$doc$de doc = _Translations$finances$export$doc$de._(_root);
+}
+
 // Path: journey.groups
 class _Translations$journey$groups$de extends Translations$journey$groups$fr {
 	_Translations$journey$groups$de._(TranslationsDe root) : this._root = root, super.internal(root);
@@ -5366,6 +5392,27 @@ class _Translations$finances$wisdom$themes$de extends Translations$finances$wisd
 	@override String get save => 'Sparen';
 	@override String get spend => 'Ausgeben';
 	@override String get debt => 'Schulden';
+}
+
+// Path: finances.export.doc
+class _Translations$finances$export$doc$de extends Translations$finances$export$doc$fr {
+	_Translations$finances$export$doc$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Finanzbilanz';
+	@override String get summary => 'Übersicht';
+	@override String get ztf => 'ZTF-Blatt · Finanzen';
+	@override String get plan => 'Der Plan und die Wirklichkeit';
+	@override String get byEnvelope => 'Ausgaben nach Umschlag';
+	@override String get savingsDebts => 'Erspartes und Schulden';
+	@override String get debtsRepaid => 'Im Zeitraum zurückgezahlt';
+	@override String get byMonth => 'Monat für Monat';
+	@override String get monthColumn => 'Monat';
+	@override String get total => 'Summe';
+	@override String get kind => 'Art';
+	@override String get detail => 'Einzelheit';
 }
 
 // Path: journey.steps.firstReport
@@ -8631,6 +8678,30 @@ extension on TranslationsDe {
 			'finances.categoryWords.leisure.3' => 'kino',
 			'finances.categoryWords.leisure.4' => 'urlaub',
 			'finances.categoryWords.leisure.5' => 'reise',
+			'finances.export.title' => 'Als PDF exportieren',
+			'finances.export.tileText' => 'Woche, Monat oder Jahr',
+			'finances.export.screenTitle' => 'Meine Bilanz exportieren',
+			'finances.export.week' => 'Woche',
+			'finances.export.month' => 'Monat',
+			'finances.export.year' => 'Jahr',
+			'finances.export.previous' => 'Vorheriger Zeitraum',
+			'finances.export.next' => 'Nächster Zeitraum',
+			'finances.export.amountsHint' => 'Das PDF enthält immer deine Beträge: Es ist dein Dokument.',
+			'finances.export.missing' => 'Ein Monat dieses Zeitraums konnte nicht gelesen werden. Versuch es noch einmal, wenn du Netz hast.',
+			'finances.export.empty' => 'Keine Bewegung in diesem Zeitraum.',
+			'finances.export.entriesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Bewegung', other: '${n} Bewegungen', ), 
+			'finances.export.doc.title' => 'Finanzbilanz',
+			'finances.export.doc.summary' => 'Übersicht',
+			'finances.export.doc.ztf' => 'ZTF-Blatt · Finanzen',
+			'finances.export.doc.plan' => 'Der Plan und die Wirklichkeit',
+			'finances.export.doc.byEnvelope' => 'Ausgaben nach Umschlag',
+			'finances.export.doc.savingsDebts' => 'Erspartes und Schulden',
+			'finances.export.doc.debtsRepaid' => 'Im Zeitraum zurückgezahlt',
+			'finances.export.doc.byMonth' => 'Monat für Monat',
+			'finances.export.doc.monthColumn' => 'Monat',
+			'finances.export.doc.total' => 'Summe',
+			'finances.export.doc.kind' => 'Art',
+			'finances.export.doc.detail' => 'Einzelheit',
 			'fasts.title' => 'Mein Fasten',
 			'fasts.intro' => 'Sondere dich für Gott ab: Wähle dein Fasten und wofür du fastest. Jeder durchgehaltene Tag zählt in deinem Bericht.',
 			'fasts.moreSubtitle' => 'Volles oder teilweises Fasten, täglich gezählt',
@@ -9061,6 +9132,8 @@ extension on TranslationsDe {
 			'tour.spaces.premium' => 'Premium',
 			'tour.spaces.documents' => 'Unsere Dokumente',
 			'tour.spaces.notifications' => 'Benachrichtigungen',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.homeDay.title' => 'Dein Tag auf einen Blick',
 			'tour.steps.homeDay.text' => 'Der goldene Ring füllt sich mit deinem Tagesbericht. Daneben: deine Ziele, deine Gebetszeiten, deine Serie und die Tage deiner Woche.',
 			'tour.steps.homeReport.title' => 'Dein Bericht für heute',
@@ -9085,8 +9158,6 @@ extension on TranslationsDe {
 			'tour.steps.gamesExtras.text' => 'Tritt der Rangliste bei, wenn du möchtest, flieg mit „Vers im Flug“ nach Kanaan und speichere einen Kurs, um ohne Netz zu spielen.',
 			'tour.steps.biblePassage.title' => 'Buch und Kapitel',
 			'tour.steps.biblePassage.text' => 'Tippe hier, um eine Stelle zu wählen, oder wische, um das Kapitel zu wechseln. Tippe auf einen Vers, um ihn zu markieren, zu speichern oder zu teilen.',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.bibleVersion.title' => 'Die Übersetzung',
 			'tour.steps.bibleVersion.text' => 'Wechsle die Übersetzung und lade sie herunter, um ohne Netz zu lesen und zu suchen.',
 			'tour.steps.bibleListen.title' => 'Das Wort hören',

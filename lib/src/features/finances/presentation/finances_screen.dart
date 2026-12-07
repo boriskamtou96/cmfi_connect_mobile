@@ -265,6 +265,7 @@ class _MonthPage extends HookConsumerWidget {
                           ref
                               .read(financeReminderProvider.notifier)
                               .set(!reminder),
+                        3 => context.router.push(const FinanceExportRoute()),
                         _ =>
                           ref.read(financesLockProvider.notifier).set(!locked),
                       },
@@ -279,6 +280,12 @@ class _MonthPage extends HookConsumerWidget {
                           label: t.reminder,
                           icon: AppIcons.reminder,
                           selected: reminder,
+                        ),
+                        // Premium: without it, the Premium page opens
+                        AdaptiveAction(
+                          value: 3,
+                          label: t.export.title,
+                          icon: AppIcons.pdf,
                         ),
                         if (kind != null)
                           AdaptiveAction(

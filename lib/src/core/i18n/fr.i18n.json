@@ -3362,6 +3362,37 @@
         "voyage",
         "détente"
       ]
+    },
+    "export": {
+      "title": "Exporter en PDF",
+      "tileText": "Semaine, mois ou année",
+      "screenTitle": "Exporter mon bilan",
+      "week": "Semaine",
+      "month": "Mois",
+      "year": "Année",
+      "previous": "Période précédente",
+      "next": "Période suivante",
+      "amountsHint": "Le PDF porte toujours tes montants : c'est ton document.",
+      "missing": "Un mois de cette période n'a pas pu être lu. Réessaie quand tu as du réseau.",
+      "empty": "Aucun mouvement sur cette période.",
+      "entriesCount(plural, param=n)": {
+        "one": "{n} mouvement",
+        "other": "{n} mouvements"
+      },
+      "doc": {
+        "title": "Bilan financier",
+        "summary": "Résumé",
+        "ztf": "Fiche ZTF · Finances",
+        "plan": "Le plan face au réel",
+        "byEnvelope": "Dépensé par enveloppe",
+        "savingsDebts": "Épargne et dettes",
+        "debtsRepaid": "Remboursé sur la période",
+        "byMonth": "Mois par mois",
+        "monthColumn": "Mois",
+        "total": "Total",
+        "kind": "Nature",
+        "detail": "Détail"
+      }
     }
   },
   "fasts": {

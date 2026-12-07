@@ -2110,6 +2110,7 @@ class _Translations$finances$en extends Translations$finances$fr {
 	@override late final _Translations$finances$envelopeForm$en envelopeForm = _Translations$finances$envelopeForm$en._(_root);
 	@override late final _Translations$finances$advice$en advice = _Translations$finances$advice$en._(_root);
 	@override late final _Translations$finances$categoryWords$en categoryWords = _Translations$finances$categoryWords$en._(_root);
+	@override late final _Translations$finances$export$en export = _Translations$finances$export$en._(_root);
 }
 
 // Path: fasts
@@ -4610,6 +4611,31 @@ class _Translations$finances$categoryWords$en extends Translations$finances$cate
 	];
 }
 
+// Path: finances.export
+class _Translations$finances$export$en extends Translations$finances$export$fr {
+	_Translations$finances$export$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Export as PDF';
+	@override String get tileText => 'Week, month or year';
+	@override String get screenTitle => 'Export my balance';
+	@override String get week => 'Week';
+	@override String get month => 'Month';
+	@override String get year => 'Year';
+	@override String get previous => 'Previous period';
+	@override String get next => 'Next period';
+	@override String get amountsHint => 'The PDF always carries your amounts: it is your document.';
+	@override String get missing => 'A month of this period could not be read. Try again when you have a connection.';
+	@override String get empty => 'No entry over this period.';
+	@override String entriesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} entry',
+		other: '${n} entries',
+	);
+	@override late final _Translations$finances$export$doc$en doc = _Translations$finances$export$doc$en._(_root);
+}
+
 // Path: journey.groups
 class _Translations$journey$groups$en extends Translations$journey$groups$fr {
 	_Translations$journey$groups$en._(TranslationsEn root) : this._root = root, super.internal(root);
@@ -5375,6 +5401,27 @@ class _Translations$finances$wisdom$themes$en extends Translations$finances$wisd
 	@override String get save => 'Save';
 	@override String get spend => 'Spend';
 	@override String get debt => 'Debts';
+}
+
+// Path: finances.export.doc
+class _Translations$finances$export$doc$en extends Translations$finances$export$doc$fr {
+	_Translations$finances$export$doc$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Financial balance';
+	@override String get summary => 'Summary';
+	@override String get ztf => 'ZTF sheet · Finances';
+	@override String get plan => 'The plan against what happened';
+	@override String get byEnvelope => 'Spent by envelope';
+	@override String get savingsDebts => 'Savings and debts';
+	@override String get debtsRepaid => 'Repaid over the period';
+	@override String get byMonth => 'Month by month';
+	@override String get monthColumn => 'Month';
+	@override String get total => 'Total';
+	@override String get kind => 'Kind';
+	@override String get detail => 'Detail';
 }
 
 // Path: journey.steps.firstReport
@@ -8648,6 +8695,30 @@ extension on TranslationsEn {
 			'finances.categoryWords.leisure.5' => 'holiday',
 			'finances.categoryWords.leisure.6' => 'vacation',
 			'finances.categoryWords.leisure.7' => 'entertainment',
+			'finances.export.title' => 'Export as PDF',
+			'finances.export.tileText' => 'Week, month or year',
+			'finances.export.screenTitle' => 'Export my balance',
+			'finances.export.week' => 'Week',
+			'finances.export.month' => 'Month',
+			'finances.export.year' => 'Year',
+			'finances.export.previous' => 'Previous period',
+			'finances.export.next' => 'Next period',
+			'finances.export.amountsHint' => 'The PDF always carries your amounts: it is your document.',
+			'finances.export.missing' => 'A month of this period could not be read. Try again when you have a connection.',
+			'finances.export.empty' => 'No entry over this period.',
+			'finances.export.entriesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} entry', other: '${n} entries', ), 
+			'finances.export.doc.title' => 'Financial balance',
+			'finances.export.doc.summary' => 'Summary',
+			'finances.export.doc.ztf' => 'ZTF sheet · Finances',
+			'finances.export.doc.plan' => 'The plan against what happened',
+			'finances.export.doc.byEnvelope' => 'Spent by envelope',
+			'finances.export.doc.savingsDebts' => 'Savings and debts',
+			'finances.export.doc.debtsRepaid' => 'Repaid over the period',
+			'finances.export.doc.byMonth' => 'Month by month',
+			'finances.export.doc.monthColumn' => 'Month',
+			'finances.export.doc.total' => 'Total',
+			'finances.export.doc.kind' => 'Kind',
+			'finances.export.doc.detail' => 'Detail',
 			'fasts.title' => 'My fasts',
 			'fasts.intro' => 'Set yourself apart for God: choose your fast and what you fast for. Each day kept counts in your report.',
 			'fasts.moreSubtitle' => 'Full or partial fast, counted each day',
@@ -9070,6 +9141,8 @@ extension on TranslationsEn {
 			'tour.spaces.bible' => 'Bible',
 			'tour.spaces.you' => 'You',
 			'tour.spaces.prayer' => 'Prayer',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.hymns' => 'Hymns',
 			'tour.spaces.teachings' => 'Teachings',
 			'tour.spaces.ministry' => 'Our ministry',
@@ -9094,8 +9167,6 @@ extension on TranslationsEn {
 			'tour.steps.reportsStopwatch.text' => 'Time your prayer or your reading: the minutes are added to your report by themselves.',
 			'tour.steps.reportsItems.title' => 'Your items and goals',
 			'tour.steps.reportsItems.text' => 'Add your own items and set a goal for each one, at your own pace.',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.reportsExport.title' => 'Export your reports',
 			'tour.steps.reportsExport.text' => 'As a PDF to print or send, a spreadsheet for Excel, or a message for WhatsApp, over the period you choose. It\'s a Premium feature.',
 			'tour.steps.gamesStats.title' => 'Your progress',

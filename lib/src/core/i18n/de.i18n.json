@@ -3354,6 +3354,37 @@
         "urlaub",
         "reise"
       ]
+    },
+    "export": {
+      "title": "Als PDF exportieren",
+      "tileText": "Woche, Monat oder Jahr",
+      "screenTitle": "Meine Bilanz exportieren",
+      "week": "Woche",
+      "month": "Monat",
+      "year": "Jahr",
+      "previous": "Vorheriger Zeitraum",
+      "next": "Nächster Zeitraum",
+      "amountsHint": "Das PDF enthält immer deine Beträge: Es ist dein Dokument.",
+      "missing": "Ein Monat dieses Zeitraums konnte nicht gelesen werden. Versuch es noch einmal, wenn du Netz hast.",
+      "empty": "Keine Bewegung in diesem Zeitraum.",
+      "entriesCount(plural, param=n)": {
+        "one": "{n} Bewegung",
+        "other": "{n} Bewegungen"
+      },
+      "doc": {
+        "title": "Finanzbilanz",
+        "summary": "Übersicht",
+        "ztf": "ZTF-Blatt · Finanzen",
+        "plan": "Der Plan und die Wirklichkeit",
+        "byEnvelope": "Ausgaben nach Umschlag",
+        "savingsDebts": "Erspartes und Schulden",
+        "debtsRepaid": "Im Zeitraum zurückgezahlt",
+        "byMonth": "Monat für Monat",
+        "monthColumn": "Monat",
+        "total": "Summe",
+        "kind": "Art",
+        "detail": "Einzelheit"
+      }
     }
   },
   "fasts": {

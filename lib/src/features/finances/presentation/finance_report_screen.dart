@@ -7,6 +7,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../../../core/i18n/strings.g.dart';
 import '../../../core/network/app_exception_message.dart';
 import '../../../core/services/app_invite.dart';
+import '../../../core/services/premium_store.dart';
 import '../../../core/services/share_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_icons.dart';
@@ -23,6 +24,7 @@ import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/fade_slide_in.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/sub_page.dart';
+import '../../../routing/app_router.dart';
 import '../application/finance_report_text.dart';
 import '../application/finances.dart';
 import '../domain/finance.dart';
@@ -153,6 +155,14 @@ class FinanceReportScreen extends HookConsumerWidget {
                 onChanged: (on) => withAmounts.value = on,
               ),
             ),
+            const SizedBox(height: AppSpacing.md),
+            FadeSlideIn(
+              index: 2,
+              child: _ExportTile(
+                locked: !(ref.watch(premiumProvider).value ?? false),
+                onTap: () => context.router.push(const FinanceExportRoute()),
+              ),
+            ),
           ],
         ),
         AsyncError(:final error) => ErrorView(
@@ -161,6 +171,94 @@ class FinanceReportScreen extends HookConsumerWidget {
         ),
         _ => const LoadingDetail(),
       },
+    );
+  }
+}
+
+/// « Exporter en PDF · Semaine, mois ou année »: opens the export of the
+/// balance (Premium: a small lock without it, the tap opens Premium).
+class _ExportTile extends StatelessWidget {
+  const _ExportTile({required this.locked, required this.onTap});
+
+  final bool locked;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final e = context.t.finances.export;
+    final tone = AppModule.finances.tone(context);
+    final scheme = Theme.of(context).colorScheme;
+    final text = Theme.of(context).textTheme;
+    return Material(
+      key: const ValueKey('export-pdf'),
+      color: scheme.surfaceContainerLow,
+      borderRadius: BorderRadius.circular(AppRadius.lg),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 56),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.md,
+              vertical: AppSpacing.sm,
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: tone.soft,
+                    borderRadius: BorderRadius.circular(AppRadius.md),
+                  ),
+                  child: Icon(AppIcons.pdf, color: tone.onSoft),
+                ),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text.rich(
+                        TextSpan(
+                          text: e.title,
+                          children: [
+                            if (locked)
+                              WidgetSpan(
+                                alignment: PlaceholderAlignment.middle,
+                                child: Padding(
+                                  padding: const EdgeInsetsDirectional.only(
+                                    start: AppSpacing.xs,
+                                  ),
+                                  child: Icon(
+                                    AppIcons.premiumLock,
+                                    size: 14,
+                                    color: scheme.onSurfaceVariant,
+                                    semanticLabel: context.t.premium.pill,
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                        style: text.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      Text(
+                        e.tileText,
+                        style: text.bodySmall?.copyWith(
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(AppIcons.chevronRight),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

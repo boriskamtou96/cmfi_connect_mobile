@@ -3249,6 +3249,36 @@
         "度假",
         "聚会"
       ]
+    },
+    "export": {
+      "title": "导出为 PDF",
+      "tileText": "周、月或年",
+      "screenTitle": "导出我的总结",
+      "week": "周",
+      "month": "月",
+      "year": "年",
+      "previous": "上一个时段",
+      "next": "下一个时段",
+      "amountsHint": "PDF 始终包含你的金额：这是你自己的文件。",
+      "missing": "这个时段有一个月无法读取。请在有网络时重试。",
+      "empty": "这个时段没有记录。",
+      "entriesCount(plural, param=n)": {
+        "other": "{n} 条记录"
+      },
+      "doc": {
+        "title": "财务总结",
+        "summary": "摘要",
+        "ztf": "ZTF 表 · 财务",
+        "plan": "计划与实际",
+        "byEnvelope": "各信封的支出",
+        "savingsDebts": "储蓄与债务",
+        "debtsRepaid": "本时段已偿还",
+        "byMonth": "逐月",
+        "monthColumn": "月份",
+        "total": "合计",
+        "kind": "类别",
+        "detail": "明细"
+      }
     }
   },
   "fasts": {

@@ -4560,6 +4560,7 @@ class Translations$finances$fr {
 	late final Translations$finances$envelopeForm$fr envelopeForm = Translations$finances$envelopeForm$fr.internal(_root);
 	late final Translations$finances$advice$fr advice = Translations$finances$advice$fr.internal(_root);
 	late final Translations$finances$categoryWords$fr categoryWords = Translations$finances$categoryWords$fr.internal(_root);
+	late final Translations$finances$export$fr export = Translations$finances$export$fr.internal(_root);
 }
 
 // Path: fasts
@@ -9689,6 +9690,56 @@ class Translations$finances$categoryWords$fr {
 	];
 }
 
+// Path: finances.export
+class Translations$finances$export$fr {
+	Translations$finances$export$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Exporter en PDF'
+	String get title => 'Exporter en PDF';
+
+	/// fr: 'Semaine, mois ou année'
+	String get tileText => 'Semaine, mois ou année';
+
+	/// fr: 'Exporter mon bilan'
+	String get screenTitle => 'Exporter mon bilan';
+
+	/// fr: 'Semaine'
+	String get week => 'Semaine';
+
+	/// fr: 'Mois'
+	String get month => 'Mois';
+
+	/// fr: 'Année'
+	String get year => 'Année';
+
+	/// fr: 'Période précédente'
+	String get previous => 'Période précédente';
+
+	/// fr: 'Période suivante'
+	String get next => 'Période suivante';
+
+	/// fr: 'Le PDF porte toujours tes montants : c'est ton document.'
+	String get amountsHint => 'Le PDF porte toujours tes montants : c\'est ton document.';
+
+	/// fr: 'Un mois de cette période n'a pas pu être lu. Réessaie quand tu as du réseau.'
+	String get missing => 'Un mois de cette période n\'a pas pu être lu. Réessaie quand tu as du réseau.';
+
+	/// fr: 'Aucun mouvement sur cette période.'
+	String get empty => 'Aucun mouvement sur cette période.';
+
+	/// fr: '(one) {{n} mouvement} (other) {{n} mouvements}'
+	String entriesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: '${n} mouvement',
+		other: '${n} mouvements',
+	);
+
+	late final Translations$finances$export$doc$fr doc = Translations$finances$export$doc$fr.internal(_root);
+}
+
 // Path: journey.groups
 class Translations$journey$groups$fr {
 	Translations$journey$groups$fr.internal(this._root);
@@ -10973,6 +11024,51 @@ class Translations$finances$wisdom$themes$fr {
 
 	/// fr: 'Dettes'
 	String get debt => 'Dettes';
+}
+
+// Path: finances.export.doc
+class Translations$finances$export$doc$fr {
+	Translations$finances$export$doc$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Bilan financier'
+	String get title => 'Bilan financier';
+
+	/// fr: 'Résumé'
+	String get summary => 'Résumé';
+
+	/// fr: 'Fiche ZTF · Finances'
+	String get ztf => 'Fiche ZTF · Finances';
+
+	/// fr: 'Le plan face au réel'
+	String get plan => 'Le plan face au réel';
+
+	/// fr: 'Dépensé par enveloppe'
+	String get byEnvelope => 'Dépensé par enveloppe';
+
+	/// fr: 'Épargne et dettes'
+	String get savingsDebts => 'Épargne et dettes';
+
+	/// fr: 'Remboursé sur la période'
+	String get debtsRepaid => 'Remboursé sur la période';
+
+	/// fr: 'Mois par mois'
+	String get byMonth => 'Mois par mois';
+
+	/// fr: 'Mois'
+	String get monthColumn => 'Mois';
+
+	/// fr: 'Total'
+	String get total => 'Total';
+
+	/// fr: 'Nature'
+	String get kind => 'Nature';
+
+	/// fr: 'Détail'
+	String get detail => 'Détail';
 }
 
 // Path: journey.steps.firstReport
@@ -14474,6 +14570,30 @@ extension on Translations {
 			'finances.categoryWords.leisure.4' => 'vacances',
 			'finances.categoryWords.leisure.5' => 'voyage',
 			'finances.categoryWords.leisure.6' => 'détente',
+			'finances.export.title' => 'Exporter en PDF',
+			'finances.export.tileText' => 'Semaine, mois ou année',
+			'finances.export.screenTitle' => 'Exporter mon bilan',
+			'finances.export.week' => 'Semaine',
+			'finances.export.month' => 'Mois',
+			'finances.export.year' => 'Année',
+			'finances.export.previous' => 'Période précédente',
+			'finances.export.next' => 'Période suivante',
+			'finances.export.amountsHint' => 'Le PDF porte toujours tes montants : c\'est ton document.',
+			'finances.export.missing' => 'Un mois de cette période n\'a pas pu être lu. Réessaie quand tu as du réseau.',
+			'finances.export.empty' => 'Aucun mouvement sur cette période.',
+			'finances.export.entriesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} mouvement', other: '${n} mouvements', ), 
+			'finances.export.doc.title' => 'Bilan financier',
+			'finances.export.doc.summary' => 'Résumé',
+			'finances.export.doc.ztf' => 'Fiche ZTF · Finances',
+			'finances.export.doc.plan' => 'Le plan face au réel',
+			'finances.export.doc.byEnvelope' => 'Dépensé par enveloppe',
+			'finances.export.doc.savingsDebts' => 'Épargne et dettes',
+			'finances.export.doc.debtsRepaid' => 'Remboursé sur la période',
+			'finances.export.doc.byMonth' => 'Mois par mois',
+			'finances.export.doc.monthColumn' => 'Mois',
+			'finances.export.doc.total' => 'Total',
+			'finances.export.doc.kind' => 'Nature',
+			'finances.export.doc.detail' => 'Détail',
 			'fasts.title' => 'Mes jeûnes',
 			'fasts.intro' => 'Mets-toi à part pour Dieu : choisis ton jeûne et ce pour quoi tu jeûnes. Chaque jour tenu compte dans ton compte rendu.',
 			'fasts.moreSubtitle' => 'Jeûne complet ou partiel, compté chaque jour',
@@ -14896,6 +15016,8 @@ extension on Translations {
 			'tour.spaces.bible' => 'Bible',
 			'tour.spaces.you' => 'Vous',
 			'tour.spaces.prayer' => 'Prière',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.hymns' => 'Cantiques',
 			'tour.spaces.teachings' => 'Enseignements',
 			'tour.spaces.ministry' => 'Notre ministère',
@@ -14920,8 +15042,6 @@ extension on Translations {
 			'tour.steps.reportsStopwatch.text' => 'Chronomètre ta prière ou ta lecture : les minutes s\'ajoutent toutes seules à ton compte rendu.',
 			'tour.steps.reportsItems.title' => 'Tes éléments et tes objectifs',
 			'tour.steps.reportsItems.text' => 'Ajoute tes propres éléments et fixe-toi un objectif pour chacun, à ton rythme.',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.reportsExport.title' => 'Exporter tes comptes rendus',
 			'tour.steps.reportsExport.text' => 'En PDF à imprimer ou à envoyer, en tableur pour Excel, ou en message pour WhatsApp, sur la période de ton choix. C\'est un avantage Premium.',
 			'tour.steps.gamesStats.title' => 'Ta progression',

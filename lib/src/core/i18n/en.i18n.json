@@ -3363,6 +3363,37 @@
         "vacation",
         "entertainment"
       ]
+    },
+    "export": {
+      "title": "Export as PDF",
+      "tileText": "Week, month or year",
+      "screenTitle": "Export my balance",
+      "week": "Week",
+      "month": "Month",
+      "year": "Year",
+      "previous": "Previous period",
+      "next": "Next period",
+      "amountsHint": "The PDF always carries your amounts: it is your document.",
+      "missing": "A month of this period could not be read. Try again when you have a connection.",
+      "empty": "No entry over this period.",
+      "entriesCount(plural, param=n)": {
+        "one": "{n} entry",
+        "other": "{n} entries"
+      },
+      "doc": {
+        "title": "Financial balance",
+        "summary": "Summary",
+        "ztf": "ZTF sheet · Finances",
+        "plan": "The plan against what happened",
+        "byEnvelope": "Spent by envelope",
+        "savingsDebts": "Savings and debts",
+        "debtsRepaid": "Repaid over the period",
+        "byMonth": "Month by month",
+        "monthColumn": "Month",
+        "total": "Total",
+        "kind": "Kind",
+        "detail": "Detail"
+      }
     }
   },
   "fasts": {

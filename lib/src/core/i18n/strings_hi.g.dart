@@ -2106,6 +2106,7 @@ class _Translations$finances$hi extends Translations$finances$fr {
 	@override late final _Translations$finances$envelopeForm$hi envelopeForm = _Translations$finances$envelopeForm$hi._(_root);
 	@override late final _Translations$finances$advice$hi advice = _Translations$finances$advice$hi._(_root);
 	@override late final _Translations$finances$categoryWords$hi categoryWords = _Translations$finances$categoryWords$hi._(_root);
+	@override late final _Translations$finances$export$hi export = _Translations$finances$export$hi._(_root);
 }
 
 // Path: fasts
@@ -4596,6 +4597,31 @@ class _Translations$finances$categoryWords$hi extends Translations$finances$cate
 	];
 }
 
+// Path: finances.export
+class _Translations$finances$export$hi extends Translations$finances$export$fr {
+	_Translations$finances$export$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'PDF में निर्यात करो';
+	@override String get tileText => 'सप्ताह, महीना या साल';
+	@override String get screenTitle => 'मेरा लेखा-जोखा निर्यात करो';
+	@override String get week => 'सप्ताह';
+	@override String get month => 'महीना';
+	@override String get year => 'साल';
+	@override String get previous => 'पिछली अवधि';
+	@override String get next => 'अगली अवधि';
+	@override String get amountsHint => 'PDF में हमेशा तुम्हारी राशियाँ होती हैं: यह तुम्हारा दस्तावेज़ है।';
+	@override String get missing => 'इस अवधि का एक महीना पढ़ा नहीं जा सका। नेटवर्क मिलने पर फिर कोशिश करो।';
+	@override String get empty => 'इस अवधि में कोई लेन-देन नहीं।';
+	@override String entriesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} लेन-देन',
+		other: '${n} लेन-देन',
+	);
+	@override late final _Translations$finances$export$doc$hi doc = _Translations$finances$export$doc$hi._(_root);
+}
+
 // Path: journey.groups
 class _Translations$journey$groups$hi extends Translations$journey$groups$fr {
 	_Translations$journey$groups$hi._(TranslationsHi root) : this._root = root, super.internal(root);
@@ -5361,6 +5387,27 @@ class _Translations$finances$wisdom$themes$hi extends Translations$finances$wisd
 	@override String get save => 'बचत';
 	@override String get spend => 'खर्च';
 	@override String get debt => 'कर्ज़';
+}
+
+// Path: finances.export.doc
+class _Translations$finances$export$doc$hi extends Translations$finances$export$doc$fr {
+	_Translations$finances$export$doc$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'वित्तीय लेखा-जोखा';
+	@override String get summary => 'सारांश';
+	@override String get ztf => 'ZTF पत्रक · वित्त';
+	@override String get plan => 'योजना बनाम असल';
+	@override String get byEnvelope => 'लिफ़ाफ़े के अनुसार खर्च';
+	@override String get savingsDebts => 'बचत और कर्ज़';
+	@override String get debtsRepaid => 'इस अवधि में चुकाया';
+	@override String get byMonth => 'महीना दर महीना';
+	@override String get monthColumn => 'महीना';
+	@override String get total => 'कुल';
+	@override String get kind => 'प्रकार';
+	@override String get detail => 'विवरण';
 }
 
 // Path: journey.steps.firstReport
@@ -8624,6 +8671,30 @@ extension on TranslationsHi {
 			'finances.categoryWords.leisure.3' => 'सिनेमा',
 			'finances.categoryWords.leisure.4' => 'छुट्टी',
 			'finances.categoryWords.leisure.5' => 'यात्रा',
+			'finances.export.title' => 'PDF में निर्यात करो',
+			'finances.export.tileText' => 'सप्ताह, महीना या साल',
+			'finances.export.screenTitle' => 'मेरा लेखा-जोखा निर्यात करो',
+			'finances.export.week' => 'सप्ताह',
+			'finances.export.month' => 'महीना',
+			'finances.export.year' => 'साल',
+			'finances.export.previous' => 'पिछली अवधि',
+			'finances.export.next' => 'अगली अवधि',
+			'finances.export.amountsHint' => 'PDF में हमेशा तुम्हारी राशियाँ होती हैं: यह तुम्हारा दस्तावेज़ है।',
+			'finances.export.missing' => 'इस अवधि का एक महीना पढ़ा नहीं जा सका। नेटवर्क मिलने पर फिर कोशिश करो।',
+			'finances.export.empty' => 'इस अवधि में कोई लेन-देन नहीं।',
+			'finances.export.entriesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} लेन-देन', other: '${n} लेन-देन', ), 
+			'finances.export.doc.title' => 'वित्तीय लेखा-जोखा',
+			'finances.export.doc.summary' => 'सारांश',
+			'finances.export.doc.ztf' => 'ZTF पत्रक · वित्त',
+			'finances.export.doc.plan' => 'योजना बनाम असल',
+			'finances.export.doc.byEnvelope' => 'लिफ़ाफ़े के अनुसार खर्च',
+			'finances.export.doc.savingsDebts' => 'बचत और कर्ज़',
+			'finances.export.doc.debtsRepaid' => 'इस अवधि में चुकाया',
+			'finances.export.doc.byMonth' => 'महीना दर महीना',
+			'finances.export.doc.monthColumn' => 'महीना',
+			'finances.export.doc.total' => 'कुल',
+			'finances.export.doc.kind' => 'प्रकार',
+			'finances.export.doc.detail' => 'विवरण',
 			'fasts.title' => 'मेरे उपवास',
 			'fasts.intro' => 'परमेश्वर के लिए अलग हो जाओ: अपना उपवास और उसका कारण चुनो। हर पूरा दिन तुम्हारी रिपोर्ट में गिना जाता है।',
 			'fasts.moreSubtitle' => 'पूर्ण या आंशिक उपवास, हर दिन गिना जाता',
@@ -9056,6 +9127,8 @@ extension on TranslationsHi {
 			'tour.spaces.notifications' => 'सूचनाएँ',
 			'tour.steps.homeDay.title' => 'तुम्हारा दिन एक नज़र में',
 			'tour.steps.homeDay.text' => 'सुनहरा छल्ला तुम्हारी दैनिक रिपोर्ट के साथ भरता है। बगल में: तुम्हारे लक्ष्य, तुम्हारे एकांत, तुम्हारी लगातार दिनों की गिनती और तुम्हारे सप्ताह के दिन।',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.homeReport.title' => 'आज की रिपोर्ट',
 			'tour.steps.homeReport.text' => 'इसे यहाँ शुरू करो, या जहाँ छोड़ा था वहीं से जारी रखो। यह बिना नेटवर्क के भी सहेजी जाती है।',
 			'tour.steps.homeShortcuts.title' => 'भजन और प्रार्थना',
@@ -9080,8 +9153,6 @@ extension on TranslationsHi {
 			'tour.steps.biblePassage.text' => 'कोई अंश चुनने के लिए यहाँ छुओ, या अध्याय बदलने के लिए सरकाओ। किसी वचन को हाइलाइट करने, सहेजने या साझा करने के लिए उसे छुओ।',
 			'tour.steps.bibleVersion.title' => 'संस्करण',
 			'tour.steps.bibleVersion.text' => 'अनुवाद बदलो, और बिना नेटवर्क के पढ़ने और खोजने के लिए उसे डाउनलोड करो।',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.bibleListen.title' => 'वचन सुनो',
 			'tour.steps.bibleListen.text' => 'फ़ोन की आवाज़ तुम्हें अध्याय पढ़कर सुनाती है, वचन दर वचन।',
 			'tour.steps.bibleMore.title' => 'और भी',

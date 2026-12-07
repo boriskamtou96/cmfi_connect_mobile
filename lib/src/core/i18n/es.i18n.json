@@ -3358,6 +3358,37 @@
         "viaje",
         "diversión"
       ]
+    },
+    "export": {
+      "title": "Exportar en PDF",
+      "tileText": "Semana, mes o año",
+      "screenTitle": "Exportar mi balance",
+      "week": "Semana",
+      "month": "Mes",
+      "year": "Año",
+      "previous": "Periodo anterior",
+      "next": "Periodo siguiente",
+      "amountsHint": "El PDF siempre lleva tus montos: es tu documento.",
+      "missing": "No se pudo leer un mes de este periodo. Inténtalo de nuevo cuando tengas conexión.",
+      "empty": "Ningún movimiento en este periodo.",
+      "entriesCount(plural, param=n)": {
+        "one": "{n} movimiento",
+        "other": "{n} movimientos"
+      },
+      "doc": {
+        "title": "Balance financiero",
+        "summary": "Resumen",
+        "ztf": "Hoja ZTF · Finanzas",
+        "plan": "El plan frente a lo real",
+        "byEnvelope": "Gastado por sobre",
+        "savingsDebts": "Ahorro y deudas",
+        "debtsRepaid": "Reembolsado en el periodo",
+        "byMonth": "Mes a mes",
+        "monthColumn": "Mes",
+        "total": "Total",
+        "kind": "Tipo",
+        "detail": "Detalle"
+      }
     }
   },
   "fasts": {

@@ -1125,6 +1125,22 @@ class FastsRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [FinanceExportScreen]
+class FinanceExportRoute extends PageRouteInfo<void> {
+  const FinanceExportRoute({List<PageRouteInfo>? children})
+    : super(FinanceExportRoute.name, initialChildren: children);
+
+  static const String name = 'FinanceExportRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const FinanceExportScreen();
+    },
+  );
+}
+
+/// generated route for
 /// [FinanceReportScreen]
 class FinanceReportRoute extends PageRouteInfo<FinanceReportRouteArgs> {
   FinanceReportRoute({

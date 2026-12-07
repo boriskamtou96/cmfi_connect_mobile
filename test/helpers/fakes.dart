@@ -4441,9 +4441,23 @@ class FakeFinancesApi implements FinancesApi {
     return months;
   }
 
+  /// The months asked, as "2026-12".
+  final monthsAsked = <String>[];
+
+  /// The months ("2026-11") the server fails to give.
+  final unreadable = <String>{};
+
   @override
   Future<FinanceMonth> month(DateTime month) async {
     _check('month');
+    monthsAsked.add(financeMonthKey(month));
+    if (unreadable.contains(financeMonthKey(month))) {
+      throw const ApiException(
+        status: 500,
+        code: 'INTERNAL',
+        message: 'internal error',
+      );
+    }
     final profile = savedProfile;
     if (profile == null) {
       throw const ApiException(

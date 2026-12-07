@@ -7,6 +7,7 @@ import 'package:cmfi_connect/src/features/finances/presentation/finances_screen.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/intl.dart' show DateFormat;
 
 import '../../helpers/fakes.dart';
 import '../../helpers/pump_app.dart';
@@ -137,6 +138,7 @@ void main() {
     final api = server();
     await openMonth(tester, api: api);
 
+    await scrollTo(tester, find.text('Nourriture'));
     await tester.tap(find.text('Nourriture'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).last, '40 000');
@@ -144,6 +146,103 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(api.planned[(financeMonthKey(DateTime.now()), 1)], 40000);
+  });
+
+  testWidgets('the month shows what came in, what went out, what is left', (
+    tester,
+  ) async {
+    final now = DateTime.now();
+    final api = server()
+      ..entries.addAll([
+        FinanceEntry(id: 1, kind: EntryKind.income, amount: 100000, day: now),
+        FinanceEntry(id: 2, kind: EntryKind.tithe, amount: 10000, day: now),
+        FinanceEntry(
+          id: 3,
+          kind: EntryKind.expense,
+          amount: 30000,
+          envelopeId: 1,
+          day: now,
+        ),
+      ]);
+    await openMonth(tester, api: api);
+
+    await scrollTo(tester, find.text('Reste ce mois'));
+    expect(find.text('Entrées et sorties'), findsOneWidget);
+    expect(find.text(fcfa(40000)), findsOneWidget, reason: 'out');
+    expect(find.text(fcfa(60000)), findsOneWidget, reason: 'left');
+    expect(
+      find.text('Tes sorties dépassent tes entrées ce mois.'),
+      findsNothing,
+    );
+  });
+
+  testWidgets('more going out than coming in is said', (tester) async {
+    final api = server()
+      ..entries.add(
+        FinanceEntry(
+          id: 3,
+          kind: EntryKind.expense,
+          amount: 30000,
+          envelopeId: 1,
+          day: DateTime.now(),
+        ),
+      );
+    await openMonth(tester, api: api);
+
+    await scrollTo(
+      tester,
+      find.text('Tes sorties dépassent tes entrées ce mois.'),
+    );
+    expect(
+      find.text('Tes sorties dépassent tes entrées ce mois.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a month of the trend opens with a tap', (tester) async {
+    final now = DateTime.now();
+    final last = DateTime(now.year, now.month - 1);
+    final api = server()
+      ..savedProfile = FinanceProfile(
+        committedAt: DateTime(last.year, last.month, 3),
+      );
+    await openMonth(tester, api: api);
+    final name = DateFormat('MMMM yyyy', 'fr').format(last);
+    expect(find.text(name), findsNothing);
+
+    final column = find.bySemanticsLabel(
+      RegExp('^${DateFormat('MMMM', 'fr').format(last)}'),
+    );
+    await scrollTo(tester, column);
+    await tester.tap(column);
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, 3000));
+    await tester.pumpAndSettle();
+
+    expect(find.text(name), findsOneWidget);
+  });
+
+  testWidgets('giving the whole tithe is celebrated', (tester) async {
+    final api = server()
+      ..entries.add(
+        FinanceEntry(
+          id: 9,
+          kind: EntryKind.income,
+          amount: 100000,
+          day: DateTime.now(),
+        ),
+      );
+    await openMonth(tester, api: api);
+
+    await note(tester, kind: 'Dîme', amount: '10 000');
+
+    expect(find.text('Dîme rendue en entier !'), findsOneWidget);
+    await tester.tap(find.text('Amen'));
+    await tester.pumpAndSettle();
+    expect(find.text('Dîme rendue en entier !'), findsNothing);
+
+    await note(tester, kind: 'Offrande', amount: '2 000');
+    expect(find.text('Dîme rendue en entier !'), findsNothing, reason: 'once');
   });
 
   testWidgets('at 200 % and in Arabic, nothing is cut', (tester) async {

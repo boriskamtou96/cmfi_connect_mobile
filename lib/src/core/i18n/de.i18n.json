@@ -3018,7 +3018,10 @@
     "debtClosed": "Schuld beglichen! Ehre sei Gott 🎉",
     "tooLarge": "Das ist mehr, als noch zurückzuzahlen ist.",
     "stepsTitle": "Die 6 Schritte aus den Schulden",
-    "stepsDone": "{n} von 6 Schritten",
+    "stepsDone(plural, param=n)": {
+      "one": "{n} von 6 Schritten",
+      "other": "{n} von 6 Schritten"
+    },
     "debtSteps": {
       "list": "Alle meine Schulden aufschreiben",
       "pray": "Für jede beten",
@@ -3026,7 +3029,19 @@
       "means": "Um die Mittel zur Rückzahlung beten",
       "plan": "Die Rückzahlungen planen",
       "repay": "Eine Schuld nach der anderen zurückzahlen"
-    }
+    },
+    "flowTitle": "Einnahmen und Ausgaben",
+    "flowIn": "Einnahmen",
+    "flowOut": "Ausgaben",
+    "flowGiven": "Gott gegeben",
+    "flowSpent": "Ausgegeben",
+    "flowSaved": "Zurückgelegt",
+    "flowBalance": "Übrig in diesem Monat",
+    "flowOver": "Diesen Monat ging mehr hinaus als herein.",
+    "flowTrend": "Die letzten Monate",
+    "flowColumn": "{month}: Einnahmen {incoming}, Ausgaben {outgoing}",
+    "titheDoneTitle": "Den ganzen Zehnten gegeben!",
+    "amen": "Amen"
   },
   "fasts": {
     "title": "Mein Fasten",

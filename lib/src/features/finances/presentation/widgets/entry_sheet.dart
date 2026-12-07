@@ -44,25 +44,28 @@ String entryKindName(Translations t, EntryKind kind) {
 /// Notes a new entry in [month] (the day defaults to today when it is the
 /// month shown, else its first day), or changes [entry]: the kind, the
 /// amount, the day, the envelope of an expense, a note; [entry] can also be
-/// deleted from here. Errors show as a toast, the sheet stays open.
-Future<void> showEntrySheet(
+/// deleted from here. Errors show as a toast, the sheet stays open. True
+/// when the entry gave the last of the tithe owed this month.
+Future<bool> showEntrySheet(
   BuildContext context, {
   required DateTime month,
   required String currency,
   required List<EnvelopeMonth> envelopes,
   FinanceEntry? entry,
-}) => showModalBottomSheet<void>(
-  context: context,
-  isScrollControlled: true,
-  useSafeArea: true,
-  showDragHandle: true,
-  builder: (context) => _EntrySheet(
-    month: month,
-    currency: currency,
-    envelopes: envelopes,
-    entry: entry,
-  ),
-);
+}) async =>
+    await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (context) => _EntrySheet(
+        month: month,
+        currency: currency,
+        envelopes: envelopes,
+        entry: entry,
+      ),
+    ) ??
+    false;
 
 class _EntrySheet extends HookConsumerWidget {
   const _EntrySheet({
@@ -103,11 +106,10 @@ class _EntrySheet extends HookConsumerWidget {
     );
     final error = useState<String?>(null);
     final busy = useState(false);
-    final controller = ref.read(
-      financeMonthControllerProvider(
-        DateTime(month.year, month.month),
-      ).notifier,
+    final monthProvider = financeMonthControllerProvider(
+      DateTime(month.year, month.month),
     );
+    final controller = ref.read(monthProvider.notifier);
 
     Future<void> save() async {
       final all = context.t;
@@ -133,13 +135,20 @@ class _EntrySheet extends HookConsumerWidget {
       );
       busy.value = true;
       try {
+        final before = ref.read(monthProvider).value?.report;
         if (entry == null) {
           await controller.add(saved);
         } else {
           await controller.edit(saved);
         }
-        navigator.pop();
-        toast.success(t.added);
+        final done = titheJustCompleted(
+          before,
+          ref.read(monthProvider).value?.report,
+        );
+        navigator.pop(done);
+        if (!done) {
+          toast.success(t.added);
+        }
       } on Object catch (e) {
         toast.error(userMessageFor(e, all));
       } finally {

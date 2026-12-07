@@ -2005,8 +2005,22 @@ class _Translations$finances$zh extends Translations$finances$fr {
 	@override String get debtClosed => '债务已还清！荣耀归神 🎉';
 	@override String get tooLarge => '这超过了剩余的欠款。';
 	@override String get stepsTitle => '走出债务的 6 个步骤';
-	@override String stepsDone({required Object n}) => '第 ${n} / 6 步';
+	@override String stepsDone({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '第 ${n} / 6 步',
+	);
 	@override late final _Translations$finances$debtSteps$zh debtSteps = _Translations$finances$debtSteps$zh._(_root);
+	@override String get flowTitle => '收入与支出';
+	@override String get flowIn => '收入';
+	@override String get flowOut => '支出';
+	@override String get flowGiven => '献给神';
+	@override String get flowSpent => '花费';
+	@override String get flowSaved => '存下';
+	@override String get flowBalance => '本月剩余';
+	@override String get flowOver => '本月支出多于收入。';
+	@override String get flowTrend => '最近几个月';
+	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}：收入 ${incoming}，支出 ${outgoing}';
+	@override String get titheDoneTitle => '什一奉献已全部献上！';
+	@override String get amen => '阿们';
 }
 
 // Path: fasts
@@ -7796,13 +7810,25 @@ extension on TranslationsZh {
 			'finances.debtClosed' => '债务已还清！荣耀归神 🎉',
 			'finances.tooLarge' => '这超过了剩余的欠款。',
 			'finances.stepsTitle' => '走出债务的 6 个步骤',
-			'finances.stepsDone' => ({required Object n}) => '第 ${n} / 6 步',
+			'finances.stepsDone' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '第 ${n} / 6 步', ), 
 			'finances.debtSteps.list' => '列出我所有的债务',
 			'finances.debtSteps.pray' => '为每一笔祷告',
 			'finances.debtSteps.repent' => '为导致负债的原因悔改',
 			'finances.debtSteps.means' => '为还款的途径祷告',
 			'finances.debtSteps.plan' => '计划还款',
 			'finances.debtSteps.repay' => '一笔接一笔地还清',
+			'finances.flowTitle' => '收入与支出',
+			'finances.flowIn' => '收入',
+			'finances.flowOut' => '支出',
+			'finances.flowGiven' => '献给神',
+			'finances.flowSpent' => '花费',
+			'finances.flowSaved' => '存下',
+			'finances.flowBalance' => '本月剩余',
+			'finances.flowOver' => '本月支出多于收入。',
+			'finances.flowTrend' => '最近几个月',
+			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}：收入 ${incoming}，支出 ${outgoing}',
+			'finances.titheDoneTitle' => '什一奉献已全部献上！',
+			'finances.amen' => '阿们',
 			'fasts.title' => '我的禁食',
 			'fasts.intro' => '为神分别出来：选择你的禁食和代祷事项。每坚持一天都会计入你的报告。',
 			'fasts.moreSubtitle' => '完全或部分禁食，每天计入',
@@ -8007,6 +8033,8 @@ extension on TranslationsZh {
 			'reading.setAside' => '已搁置',
 			'reading.empty' => '暂时没有书',
 			'reading.emptyText' => '添加你正在读的书：汇报中的页数会推动它的进度。',
+			_ => null,
+		} ?? switch (path) {
 			'reading.page' => ({required Object page, required Object total}) => '第 ${page} 页，共 ${total} 页',
 			'reading.finishedOn' => ({required Object date}) => '${date} 读完',
 			'reading.monthBooks' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '本书（${month}）', ), 
@@ -8019,8 +8047,6 @@ extension on TranslationsZh {
 			'reading.choose' => '选择所读的书',
 			'reading.change' => '更换',
 			'reading.current' => '在读的书',
-			_ => null,
-		} ?? switch (path) {
 			'reading.readUpTo' => ({required Object page}) => '已读到第 ${page} 页',
 			'reading.willReach' => ({required Object page, required Object total}) => '你将读到第 ${page} 页，共 ${total} 页',
 			'reading.searchHint' => '书名或作者',

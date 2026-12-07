@@ -2362,8 +2362,27 @@ class _Translations$finances$ar extends Translations$finances$fr {
 	@override String get debtClosed => 'تم سداد الدين! المجد لله 🎉';
 	@override String get tooLarge => 'هذا أكثر مما تبقى للسداد.';
 	@override String get stepsTitle => 'الخطوات الست للخروج من الديون';
-	@override String stepsDone({required Object n}) => '${n} من 6 خطوات';
+	@override String stepsDone({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: '${n} من 6 خطوات',
+		one: 'خطوة واحدة من 6',
+		two: 'خطوتان من 6',
+		few: '${n} خطوات من 6',
+		many: '${n} خطوة من 6',
+		other: '${n} خطوة من 6',
+	);
 	@override late final _Translations$finances$debtSteps$ar debtSteps = _Translations$finances$debtSteps$ar._(_root);
+	@override String get flowTitle => 'الداخل والخارج';
+	@override String get flowIn => 'الداخل';
+	@override String get flowOut => 'الخارج';
+	@override String get flowGiven => 'ما قدّمتَه لله';
+	@override String get flowSpent => 'ما أنفقتَه';
+	@override String get flowSaved => 'ما ادّخرتَه';
+	@override String get flowBalance => 'الباقي هذا الشهر';
+	@override String get flowOver => 'خرج هذا الشهر أكثر مما دخل.';
+	@override String get flowTrend => 'الأشهر الأخيرة';
+	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: الداخل ${incoming}، الخارج ${outgoing}';
+	@override String get titheDoneTitle => 'قدّمتَ العُشر كاملًا!';
+	@override String get amen => 'آمين';
 }
 
 // Path: fasts
@@ -8471,13 +8490,25 @@ extension on TranslationsAr {
 			'finances.debtClosed' => 'تم سداد الدين! المجد لله 🎉',
 			'finances.tooLarge' => 'هذا أكثر مما تبقى للسداد.',
 			'finances.stepsTitle' => 'الخطوات الست للخروج من الديون',
-			'finances.stepsDone' => ({required Object n}) => '${n} من 6 خطوات',
+			'finances.stepsDone' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} من 6 خطوات', one: 'خطوة واحدة من 6', two: 'خطوتان من 6', few: '${n} خطوات من 6', many: '${n} خطوة من 6', other: '${n} خطوة من 6', ), 
 			'finances.debtSteps.list' => 'أكتب كل ديوني',
 			'finances.debtSteps.pray' => 'أصلّي من أجل كل دين',
 			'finances.debtSteps.repent' => 'أتوب عمّا قادني إليها',
 			'finances.debtSteps.means' => 'أصلّي لأجل وسائل السداد',
 			'finances.debtSteps.plan' => 'أخطط للتسديدات',
 			'finances.debtSteps.repay' => 'أسدد دينًا تلو الآخر',
+			'finances.flowTitle' => 'الداخل والخارج',
+			'finances.flowIn' => 'الداخل',
+			'finances.flowOut' => 'الخارج',
+			'finances.flowGiven' => 'ما قدّمتَه لله',
+			'finances.flowSpent' => 'ما أنفقتَه',
+			'finances.flowSaved' => 'ما ادّخرتَه',
+			'finances.flowBalance' => 'الباقي هذا الشهر',
+			'finances.flowOver' => 'خرج هذا الشهر أكثر مما دخل.',
+			'finances.flowTrend' => 'الأشهر الأخيرة',
+			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: الداخل ${incoming}، الخارج ${outgoing}',
+			'finances.titheDoneTitle' => 'قدّمتَ العُشر كاملًا!',
+			'finances.amen' => 'آمين',
 			'fasts.title' => 'أصوامي',
 			'fasts.intro' => 'تفرّغ لله: اختر صومك ولأجل ماذا تصوم. كل يوم تتمّه يُحتسب في تقريرك.',
 			'fasts.moreSubtitle' => 'صوم كامل أو جزئي، يُحتسب كل يوم',
@@ -8682,6 +8713,8 @@ extension on TranslationsAr {
 			'reading.setAside' => 'موضوعة جانبًا',
 			'reading.empty' => 'لا توجد كتب حاليًا',
 			'reading.emptyText' => 'أضف الكتاب الذي تقرأه: صفحات تقريرك ستجعله يتقدّم.',
+			_ => null,
+		} ?? switch (path) {
 			'reading.page' => ({required Object page, required Object total}) => 'الصفحة ${page} من ${total}',
 			'reading.finishedOn' => ({required Object date}) => 'انتهى في ${date}',
 			'reading.monthBooks' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'كتاب في ${month}', one: 'كتاب في ${month}', two: 'كتابان في ${month}', few: 'كتب في ${month}', many: 'كتابًا في ${month}', other: 'كتاب في ${month}', ), 
@@ -8694,8 +8727,6 @@ extension on TranslationsAr {
 			'reading.choose' => 'اختر الكتاب المقروء',
 			'reading.change' => 'تغيير',
 			'reading.current' => 'الكتاب الحالي',
-			_ => null,
-		} ?? switch (path) {
 			'reading.readUpTo' => ({required Object page}) => 'قرأت حتى الصفحة ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'ستصل إلى الصفحة ${page} من ${total}',
 			'reading.searchHint' => 'العنوان أو المؤلف',

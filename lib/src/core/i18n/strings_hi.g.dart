@@ -2080,8 +2080,23 @@ class _Translations$finances$hi extends Translations$finances$fr {
 	@override String get debtClosed => 'कर्ज़ चुकता! परमेश्वर की महिमा 🎉';
 	@override String get tooLarge => 'यह बाकी राशि से ज़्यादा है।';
 	@override String get stepsTitle => 'कर्ज़ से निकलने के 6 कदम';
-	@override String stepsDone({required Object n}) => '6 में से ${n} कदम';
+	@override String stepsDone({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '6 में से ${n} कदम',
+		other: '6 में से ${n} कदम',
+	);
 	@override late final _Translations$finances$debtSteps$hi debtSteps = _Translations$finances$debtSteps$hi._(_root);
+	@override String get flowTitle => 'आमद और खर्च';
+	@override String get flowIn => 'आमद';
+	@override String get flowOut => 'खर्च';
+	@override String get flowGiven => 'परमेश्वर को दिया';
+	@override String get flowSpent => 'खर्च किया';
+	@override String get flowSaved => 'बचाकर रखा';
+	@override String get flowBalance => 'इस महीने बाकी';
+	@override String get flowOver => 'इस महीने आमद से ज़्यादा खर्च हुआ।';
+	@override String get flowTrend => 'पिछले कुछ महीने';
+	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: आमद ${incoming}, खर्च ${outgoing}';
+	@override String get titheDoneTitle => 'पूरा दशमांश दे दिया!';
+	@override String get amen => 'आमीन';
 }
 
 // Path: fasts
@@ -7937,13 +7952,25 @@ extension on TranslationsHi {
 			'finances.debtClosed' => 'कर्ज़ चुकता! परमेश्वर की महिमा 🎉',
 			'finances.tooLarge' => 'यह बाकी राशि से ज़्यादा है।',
 			'finances.stepsTitle' => 'कर्ज़ से निकलने के 6 कदम',
-			'finances.stepsDone' => ({required Object n}) => '6 में से ${n} कदम',
+			'finances.stepsDone' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '6 में से ${n} कदम', other: '6 में से ${n} कदम', ), 
 			'finances.debtSteps.list' => 'अपने सारे कर्ज़ों की सूची बनाऊँ',
 			'finances.debtSteps.pray' => 'हर एक के लिए प्रार्थना करूँ',
 			'finances.debtSteps.repent' => 'जिसने मुझे वहाँ पहुँचाया उससे मन फिराऊँ',
 			'finances.debtSteps.means' => 'चुकाने के साधनों के लिए प्रार्थना करूँ',
 			'finances.debtSteps.plan' => 'किश्तों की योजना बनाऊँ',
 			'finances.debtSteps.repay' => 'एक के बाद एक कर्ज़ चुकाऊँ',
+			'finances.flowTitle' => 'आमद और खर्च',
+			'finances.flowIn' => 'आमद',
+			'finances.flowOut' => 'खर्च',
+			'finances.flowGiven' => 'परमेश्वर को दिया',
+			'finances.flowSpent' => 'खर्च किया',
+			'finances.flowSaved' => 'बचाकर रखा',
+			'finances.flowBalance' => 'इस महीने बाकी',
+			'finances.flowOver' => 'इस महीने आमद से ज़्यादा खर्च हुआ।',
+			'finances.flowTrend' => 'पिछले कुछ महीने',
+			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: आमद ${incoming}, खर्च ${outgoing}',
+			'finances.titheDoneTitle' => 'पूरा दशमांश दे दिया!',
+			'finances.amen' => 'आमीन',
 			'fasts.title' => 'मेरे उपवास',
 			'fasts.intro' => 'परमेश्वर के लिए अलग हो जाओ: अपना उपवास और उसका कारण चुनो। हर पूरा दिन तुम्हारी रिपोर्ट में गिना जाता है।',
 			'fasts.moreSubtitle' => 'पूर्ण या आंशिक उपवास, हर दिन गिना जाता',
@@ -8148,6 +8175,8 @@ extension on TranslationsHi {
 			'reading.setAside' => 'अलग रखी गईं',
 			'reading.empty' => 'अभी कोई किताब नहीं',
 			'reading.emptyText' => 'जो किताब तुम पढ़ रहे हो उसे जोड़ो: तुम्हारी रिपोर्ट के पन्ने उसे आगे बढ़ाएँगे।',
+			_ => null,
+		} ?? switch (path) {
 			'reading.page' => ({required Object page, required Object total}) => 'पन्ना ${page} / ${total}',
 			'reading.finishedOn' => ({required Object date}) => '${date} को पूरी हुई',
 			'reading.monthBooks' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${month} में किताब', other: '${month} में किताबें', ), 
@@ -8160,8 +8189,6 @@ extension on TranslationsHi {
 			'reading.choose' => 'पढ़ी गई किताब चुनें',
 			'reading.change' => 'बदलें',
 			'reading.current' => 'चालू किताब',
-			_ => null,
-		} ?? switch (path) {
 			'reading.readUpTo' => ({required Object page}) => 'पन्ना ${page} तक पढ़ चुके',
 			'reading.willReach' => ({required Object page, required Object total}) => 'तुम पन्ना ${page} / ${total} पर पहुँचोगे',
 			'reading.searchHint' => 'शीर्षक या लेखक',

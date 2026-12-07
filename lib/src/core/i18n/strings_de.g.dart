@@ -2083,8 +2083,23 @@ class _Translations$finances$de extends Translations$finances$fr {
 	@override String get debtClosed => 'Schuld beglichen! Ehre sei Gott 🎉';
 	@override String get tooLarge => 'Das ist mehr, als noch zurückzuzahlen ist.';
 	@override String get stepsTitle => 'Die 6 Schritte aus den Schulden';
-	@override String stepsDone({required Object n}) => '${n} von 6 Schritten';
+	@override String stepsDone({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
+		one: '${n} von 6 Schritten',
+		other: '${n} von 6 Schritten',
+	);
 	@override late final _Translations$finances$debtSteps$de debtSteps = _Translations$finances$debtSteps$de._(_root);
+	@override String get flowTitle => 'Einnahmen und Ausgaben';
+	@override String get flowIn => 'Einnahmen';
+	@override String get flowOut => 'Ausgaben';
+	@override String get flowGiven => 'Gott gegeben';
+	@override String get flowSpent => 'Ausgegeben';
+	@override String get flowSaved => 'Zurückgelegt';
+	@override String get flowBalance => 'Übrig in diesem Monat';
+	@override String get flowOver => 'Diesen Monat ging mehr hinaus als herein.';
+	@override String get flowTrend => 'Die letzten Monate';
+	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: Einnahmen ${incoming}, Ausgaben ${outgoing}';
+	@override String get titheDoneTitle => 'Den ganzen Zehnten gegeben!';
+	@override String get amen => 'Amen';
 }
 
 // Path: fasts
@@ -7940,13 +7955,25 @@ extension on TranslationsDe {
 			'finances.debtClosed' => 'Schuld beglichen! Ehre sei Gott 🎉',
 			'finances.tooLarge' => 'Das ist mehr, als noch zurückzuzahlen ist.',
 			'finances.stepsTitle' => 'Die 6 Schritte aus den Schulden',
-			'finances.stepsDone' => ({required Object n}) => '${n} von 6 Schritten',
+			'finances.stepsDone' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} von 6 Schritten', other: '${n} von 6 Schritten', ), 
 			'finances.debtSteps.list' => 'Alle meine Schulden aufschreiben',
 			'finances.debtSteps.pray' => 'Für jede beten',
 			'finances.debtSteps.repent' => 'Buße tun für das, was mich dorthin geführt hat',
 			'finances.debtSteps.means' => 'Um die Mittel zur Rückzahlung beten',
 			'finances.debtSteps.plan' => 'Die Rückzahlungen planen',
 			'finances.debtSteps.repay' => 'Eine Schuld nach der anderen zurückzahlen',
+			'finances.flowTitle' => 'Einnahmen und Ausgaben',
+			'finances.flowIn' => 'Einnahmen',
+			'finances.flowOut' => 'Ausgaben',
+			'finances.flowGiven' => 'Gott gegeben',
+			'finances.flowSpent' => 'Ausgegeben',
+			'finances.flowSaved' => 'Zurückgelegt',
+			'finances.flowBalance' => 'Übrig in diesem Monat',
+			'finances.flowOver' => 'Diesen Monat ging mehr hinaus als herein.',
+			'finances.flowTrend' => 'Die letzten Monate',
+			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: Einnahmen ${incoming}, Ausgaben ${outgoing}',
+			'finances.titheDoneTitle' => 'Den ganzen Zehnten gegeben!',
+			'finances.amen' => 'Amen',
 			'fasts.title' => 'Mein Fasten',
 			'fasts.intro' => 'Sondere dich für Gott ab: Wähle dein Fasten und wofür du fastest. Jeder durchgehaltene Tag zählt in deinem Bericht.',
 			'fasts.moreSubtitle' => 'Volles oder teilweises Fasten, täglich gezählt',
@@ -8151,6 +8178,8 @@ extension on TranslationsDe {
 			'reading.setAside' => 'Beiseitegelegt',
 			'reading.empty' => 'Noch keine Bücher',
 			'reading.emptyText' => 'Füge das Buch hinzu, das du liest: Die Seiten deines Berichts lassen es vorankommen.',
+			_ => null,
+		} ?? switch (path) {
 			'reading.page' => ({required Object page, required Object total}) => 'Seite ${page} von ${total}',
 			'reading.finishedOn' => ({required Object date}) => 'Beendet am ${date}',
 			'reading.monthBooks' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: 'Buch im ${month}', other: 'Bücher im ${month}', ), 
@@ -8163,8 +8192,6 @@ extension on TranslationsDe {
 			'reading.choose' => 'Gelesenes Buch wählen',
 			'reading.change' => 'Ändern',
 			'reading.current' => 'Aktuelles Buch',
-			_ => null,
-		} ?? switch (path) {
 			'reading.readUpTo' => ({required Object page}) => 'Bereits bis Seite ${page} gelesen',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Du kommst auf Seite ${page} von ${total}',
 			'reading.searchHint' => 'Titel oder Autor',

@@ -3018,7 +3018,10 @@
     "debtClosed": "¡Deuda saldada! Gloria a Dios 🎉",
     "tooLarge": "Es más de lo que queda por pagar.",
     "stepsTitle": "Los 6 pasos para salir de las deudas",
-    "stepsDone": "{n} de 6 pasos",
+    "stepsDone(plural, param=n)": {
+      "one": "{n} de 6 pasos",
+      "other": "{n} de 6 pasos"
+    },
     "debtSteps": {
       "list": "Anotar todas mis deudas",
       "pray": "Orar por cada una",
@@ -3026,7 +3029,19 @@
       "means": "Orar por los medios para pagar",
       "plan": "Planificar los pagos",
       "repay": "Pagar una deuda tras otra"
-    }
+    },
+    "flowTitle": "Entradas y salidas",
+    "flowIn": "Entradas",
+    "flowOut": "Salidas",
+    "flowGiven": "Dado a Dios",
+    "flowSpent": "Gastado",
+    "flowSaved": "Apartado",
+    "flowBalance": "Queda este mes",
+    "flowOver": "Este mes salió más de lo que entró.",
+    "flowTrend": "Los últimos meses",
+    "flowColumn": "{month}: entradas {incoming}, salidas {outgoing}",
+    "titheDoneTitle": "¡Diezmo entregado por completo!",
+    "amen": "Amén"
   },
   "fasts": {
     "title": "Mis ayunos",

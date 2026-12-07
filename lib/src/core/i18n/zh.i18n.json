@@ -2910,7 +2910,9 @@
     "debtClosed": "债务已还清！荣耀归神 🎉",
     "tooLarge": "这超过了剩余的欠款。",
     "stepsTitle": "走出债务的 6 个步骤",
-    "stepsDone": "第 {n} / 6 步",
+    "stepsDone(plural, param=n)": {
+      "other": "第 {n} / 6 步"
+    },
     "debtSteps": {
       "list": "列出我所有的债务",
       "pray": "为每一笔祷告",
@@ -2918,7 +2920,19 @@
       "means": "为还款的途径祷告",
       "plan": "计划还款",
       "repay": "一笔接一笔地还清"
-    }
+    },
+    "flowTitle": "收入与支出",
+    "flowIn": "收入",
+    "flowOut": "支出",
+    "flowGiven": "献给神",
+    "flowSpent": "花费",
+    "flowSaved": "存下",
+    "flowBalance": "本月剩余",
+    "flowOver": "本月支出多于收入。",
+    "flowTrend": "最近几个月",
+    "flowColumn": "{month}：收入 {incoming}，支出 {outgoing}",
+    "titheDoneTitle": "什一奉献已全部献上！",
+    "amen": "阿们"
   },
   "fasts": {
     "title": "我的禁食",

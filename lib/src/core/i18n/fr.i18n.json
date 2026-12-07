@@ -3018,7 +3018,10 @@
     "debtClosed": "Dette soldée ! Gloire à Dieu 🎉",
     "tooLarge": "C'est plus que ce qui reste à rembourser.",
     "stepsTitle": "Les 6 étapes pour sortir des dettes",
-    "stepsDone": "{n} étapes sur 6",
+    "stepsDone(plural, param=n)": {
+      "one": "{n} étape sur 6",
+      "other": "{n} étapes sur 6"
+    },
     "debtSteps": {
       "list": "Lister toutes mes dettes",
       "pray": "Prier pour chacune",
@@ -3026,7 +3029,19 @@
       "means": "Prier pour les moyens de rembourser",
       "plan": "Planifier les remboursements",
       "repay": "Rembourser une dette après l'autre"
-    }
+    },
+    "flowTitle": "Entrées et sorties",
+    "flowIn": "Entrées",
+    "flowOut": "Sorties",
+    "flowGiven": "Donné à Dieu",
+    "flowSpent": "Dépensé",
+    "flowSaved": "Mis de côté",
+    "flowBalance": "Reste ce mois",
+    "flowOver": "Tes sorties dépassent tes entrées ce mois.",
+    "flowTrend": "Ces derniers mois",
+    "flowColumn": "{month} : entrées {incoming}, sorties {outgoing}",
+    "titheDoneTitle": "Dîme rendue en entier !",
+    "amen": "Amen"
   },
   "fasts": {
     "title": "Mes jeûnes",

@@ -22,6 +22,8 @@ import '../../../core/widgets/app_back_button.dart';
 import '../../../core/widgets/app_toast.dart';
 import '../../../core/widgets/biometric_method.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/fade_slide_in.dart';
+import '../../../core/widgets/rolling_text.dart';
 import '../../../core/widgets/section_card.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/sub_page.dart';
@@ -32,6 +34,8 @@ import 'commitments_screen.dart';
 import 'widgets/entry_sheet.dart';
 import 'widgets/envelope_bars.dart';
 import 'widgets/finance_card.dart';
+import 'widgets/finance_celebration.dart';
+import 'widgets/flow_card.dart';
 
 /// Vous › Mon cheminement › Mes finances: the commitments until the member
 /// made them, then the month.
@@ -181,15 +185,25 @@ class _MonthPage extends HookConsumerWidget {
       }
     }
 
-    void openEntry([FinanceEntry? entry]) => unawaited(
-      showEntrySheet(
+    Future<void> openEntry([FinanceEntry? entry]) async {
+      final tithed = await showEntrySheet(
         context,
         month: shown.value,
         currency: currency,
         envelopes: month.value?.envelopes ?? const [],
         entry: entry,
-      ),
-    );
+      );
+      if (tithed && context.mounted) {
+        await showFinanceCelebration(
+          context,
+          title: t.titheDoneTitle,
+          verse: t.verseGive,
+          reference: t.verseGiveRef,
+        );
+      }
+    }
+
+    final trend = ref.watch(financeTrendProvider(shown.value)).value;
 
     final data = month.value;
     return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -209,6 +223,7 @@ class _MonthPage extends HookConsumerWidget {
                 child: _Header(
                   month: shown.value,
                   income: data == null ? null : money(data.report.income),
+                  incomeValue: data?.report.income,
                   canGoForward: shown.value.isBefore(
                     DateTime(now.year, now.month + 1),
                   ),
@@ -277,42 +292,63 @@ class _MonthPage extends HookConsumerWidget {
                   ),
                   sliver: SliverList.list(
                     children: [
-                      _GiveCard(report: value.report, money: money),
-                      const SizedBox(height: AppSpacing.lg),
-                      SectionLabel(t.envelopesTitle),
-                      const SizedBox(height: AppSpacing.xs),
-                      FinanceCard(
-                        child: Column(
+                      for (final (index, card) in [
+                        _GiveCard(report: value.report, money: money),
+                        FlowCard(
+                          month: shown.value,
+                          flow: MonthFlow.of(value.entries),
+                          trend: trend ?? const [],
+                          money: money,
+                          onMonth: (m) => shown.value = m,
+                        ),
+                        Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            EnvelopeBars(
-                              envelopes: value.envelopes,
-                              money: money,
-                              onTap: plan,
-                            ),
-                            Align(
-                              alignment: AlignmentDirectional.centerStart,
-                              child: TextButton.icon(
-                                onPressed: addEnvelope,
-                                icon: const Icon(AppIcons.add),
-                                label: Text(t.addEnvelope),
+                            SectionLabel(t.envelopesTitle),
+                            const SizedBox(height: AppSpacing.xs),
+                            FinanceCard(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  EnvelopeBars(
+                                    envelopes: value.envelopes,
+                                    money: money,
+                                    onTap: plan,
+                                  ),
+                                  Align(
+                                    alignment: AlignmentDirectional.centerStart,
+                                    child: TextButton.icon(
+                                      onPressed: addEnvelope,
+                                      icon: const Icon(AppIcons.add),
+                                      label: Text(t.addEnvelope),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           ],
                         ),
-                      ),
-                      const SizedBox(height: AppSpacing.lg),
-                      _SavingsCard(report: value.report, money: money),
-                      const SizedBox(height: AppSpacing.lg),
-                      if (profile.inDebt ||
-                          value.report.inDebt ||
-                          value.report.debtsLeft > 0) ...[
-                        _DebtsCard(report: value.report, money: money),
-                        const SizedBox(height: AppSpacing.lg),
+                        _SavingsCard(report: value.report, money: money),
+                        if (profile.inDebt ||
+                            value.report.inDebt ||
+                            value.report.debtsLeft > 0)
+                          _DebtsCard(report: value.report, money: money),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            SectionLabel(t.entriesTitle),
+                            const SizedBox(height: AppSpacing.xs),
+                            _Entries(
+                              month: value,
+                              money: money,
+                              onTap: openEntry,
+                            ),
+                          ],
+                        ),
+                      ].indexed) ...[
+                        if (index > 0) const SizedBox(height: AppSpacing.lg),
+                        FadeSlideIn(index: index, child: card),
                       ],
-                      SectionLabel(t.entriesTitle),
-                      const SizedBox(height: AppSpacing.xs),
-                      _Entries(month: value, money: money, onTap: openEntry),
                     ],
                   ),
                 ),
@@ -341,6 +377,7 @@ class _Header extends StatelessWidget {
   const _Header({
     required this.month,
     required this.income,
+    required this.incomeValue,
     required this.canGoForward,
     required this.onMove,
     required this.actions,
@@ -348,6 +385,7 @@ class _Header extends StatelessWidget {
 
   final DateTime month;
   final String? income;
+  final int? incomeValue;
   final bool canGoForward;
   final ValueChanged<int> onMove;
   final List<Widget> actions;
@@ -442,8 +480,10 @@ class _Header extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
-                  child: Text(
+                  child: RollingText(
                     income ?? hiddenAmount,
+                    value: incomeValue,
+                    alignment: Alignment.center,
                     style: text.displaySmall?.copyWith(
                       color: white,
                       fontWeight: FontWeight.w800,
@@ -514,8 +554,9 @@ class _GiveCard extends StatelessWidget {
             report.titheDue < 0 ? t.titheAhead : t.titheDue,
             style: text.bodyMedium?.copyWith(color: tone.onSoft),
           ),
-          Text(
+          RollingText(
             money(report.titheDue.abs()),
+            value: report.titheDue,
             style: text.headlineSmall?.copyWith(
               color: tone.onSoft,
               fontWeight: FontWeight.w800,

@@ -2084,8 +2084,23 @@ class _Translations$finances$en extends Translations$finances$fr {
 	@override String get debtClosed => 'Debt settled! Glory to God 🎉';
 	@override String get tooLarge => 'That\'s more than what is left to repay.';
 	@override String get stepsTitle => 'The 6 steps out of debt';
-	@override String stepsDone({required Object n}) => '${n} of 6 steps';
+	@override String stepsDone({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} of 6 steps',
+		other: '${n} of 6 steps',
+	);
 	@override late final _Translations$finances$debtSteps$en debtSteps = _Translations$finances$debtSteps$en._(_root);
+	@override String get flowTitle => 'Money in and out';
+	@override String get flowIn => 'In';
+	@override String get flowOut => 'Out';
+	@override String get flowGiven => 'Given to God';
+	@override String get flowSpent => 'Spent';
+	@override String get flowSaved => 'Set aside';
+	@override String get flowBalance => 'Left this month';
+	@override String get flowOver => 'More went out than came in this month.';
+	@override String get flowTrend => 'Recent months';
+	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: in ${incoming}, out ${outgoing}';
+	@override String get titheDoneTitle => 'Whole tithe given!';
+	@override String get amen => 'Amen';
 }
 
 // Path: fasts
@@ -7941,13 +7956,25 @@ extension on TranslationsEn {
 			'finances.debtClosed' => 'Debt settled! Glory to God 🎉',
 			'finances.tooLarge' => 'That\'s more than what is left to repay.',
 			'finances.stepsTitle' => 'The 6 steps out of debt',
-			'finances.stepsDone' => ({required Object n}) => '${n} of 6 steps',
+			'finances.stepsDone' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} of 6 steps', other: '${n} of 6 steps', ), 
 			'finances.debtSteps.list' => 'List all my debts',
 			'finances.debtSteps.pray' => 'Pray over each one',
 			'finances.debtSteps.repent' => 'Repent of what led me there',
 			'finances.debtSteps.means' => 'Pray for the means to repay',
 			'finances.debtSteps.plan' => 'Plan the repayments',
 			'finances.debtSteps.repay' => 'Repay one debt after the other',
+			'finances.flowTitle' => 'Money in and out',
+			'finances.flowIn' => 'In',
+			'finances.flowOut' => 'Out',
+			'finances.flowGiven' => 'Given to God',
+			'finances.flowSpent' => 'Spent',
+			'finances.flowSaved' => 'Set aside',
+			'finances.flowBalance' => 'Left this month',
+			'finances.flowOver' => 'More went out than came in this month.',
+			'finances.flowTrend' => 'Recent months',
+			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: in ${incoming}, out ${outgoing}',
+			'finances.titheDoneTitle' => 'Whole tithe given!',
+			'finances.amen' => 'Amen',
 			'fasts.title' => 'My fasts',
 			'fasts.intro' => 'Set yourself apart for God: choose your fast and what you fast for. Each day kept counts in your report.',
 			'fasts.moreSubtitle' => 'Full or partial fast, counted each day',
@@ -8152,6 +8179,8 @@ extension on TranslationsEn {
 			'reading.setAside' => 'Set aside',
 			'reading.empty' => 'No book yet',
 			'reading.emptyText' => 'Add the book you\'re reading: the pages of your report will move it forward.',
+			_ => null,
+		} ?? switch (path) {
 			'reading.page' => ({required Object page, required Object total}) => 'Page ${page} of ${total}',
 			'reading.finishedOn' => ({required Object date}) => 'Finished on ${date}',
 			'reading.monthBooks' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'book in ${month}', other: 'books in ${month}', ), 
@@ -8164,8 +8193,6 @@ extension on TranslationsEn {
 			'reading.choose' => 'Choose the book read',
 			'reading.change' => 'Change',
 			'reading.current' => 'Current book',
-			_ => null,
-		} ?? switch (path) {
 			'reading.readUpTo' => ({required Object page}) => 'Already read up to page ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'You reach page ${page} of ${total}',
 			'reading.searchHint' => 'Title or author',

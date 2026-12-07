@@ -269,6 +269,106 @@ abstract class _$FinanceDebts extends $AsyncNotifier<List<Debt>> {
   }
 }
 
+/// What came in and went out of each month of the trend ending with
+/// [month] (since the commitment, 6 at most); a month that cannot be read
+/// (no network, never kept) is left out.
+
+@ProviderFor(financeTrend)
+final financeTrendProvider = FinanceTrendFamily._();
+
+/// What came in and went out of each month of the trend ending with
+/// [month] (since the commitment, 6 at most); a month that cannot be read
+/// (no network, never kept) is left out.
+
+final class FinanceTrendProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<(DateTime, MonthFlow)>>,
+          List<(DateTime, MonthFlow)>,
+          FutureOr<List<(DateTime, MonthFlow)>>
+        >
+    with
+        $FutureModifier<List<(DateTime, MonthFlow)>>,
+        $FutureProvider<List<(DateTime, MonthFlow)>> {
+  /// What came in and went out of each month of the trend ending with
+  /// [month] (since the commitment, 6 at most); a month that cannot be read
+  /// (no network, never kept) is left out.
+  FinanceTrendProvider._({
+    required FinanceTrendFamily super.from,
+    required DateTime super.argument,
+  }) : super(
+         retry: null,
+         name: r'financeTrendProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$financeTrendHash();
+
+  @override
+  String toString() {
+    return r'financeTrendProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<List<(DateTime, MonthFlow)>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<(DateTime, MonthFlow)>> create(Ref ref) {
+    final argument = this.argument as DateTime;
+    return financeTrend(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is FinanceTrendProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$financeTrendHash() => r'8bdd6f2d5966df514fd53ef599b9c7db0123c227';
+
+/// What came in and went out of each month of the trend ending with
+/// [month] (since the commitment, 6 at most); a month that cannot be read
+/// (no network, never kept) is left out.
+
+final class FinanceTrendFamily extends $Family
+    with
+        $FunctionalFamilyOverride<
+          FutureOr<List<(DateTime, MonthFlow)>>,
+          DateTime
+        > {
+  FinanceTrendFamily._()
+    : super(
+        retry: null,
+        name: r'financeTrendProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// What came in and went out of each month of the trend ending with
+  /// [month] (since the commitment, 6 at most); a month that cannot be read
+  /// (no network, never kept) is left out.
+
+  FinanceTrendProvider call(DateTime month) =>
+      FinanceTrendProvider._(argument: month, from: this);
+
+  @override
+  String toString() => r'financeTrendProvider';
+}
+
 /// The eye of Mes finances (key `finance_amounts_hidden`): every amount
 /// shown as "••", for a screen seen by others.
 

@@ -275,6 +275,31 @@ class FinanceDebts extends _$FinanceDebts {
   }
 }
 
+/// What came in and went out of each month of the trend ending with
+/// [month] (since the commitment, 6 at most); a month that cannot be read
+/// (no network, never kept) is left out.
+@riverpod
+Future<List<(DateTime, MonthFlow)>> financeTrend(
+  Ref ref,
+  DateTime month,
+) async {
+  final profile = await ref.watch(financeProfileControllerProvider.future);
+  final months = trendMonths(month, committedAt: profile?.committedAt);
+  final reads = [
+    for (final m in months)
+      (m, ref.watch(financeMonthControllerProvider(m).future)),
+  ];
+  final trend = <(DateTime, MonthFlow)>[];
+  for (final (m, read) in reads) {
+    try {
+      trend.add((m, MonthFlow.of((await read).entries)));
+    } on Object {
+      // left out of the chart
+    }
+  }
+  return trend;
+}
+
 /// The eye of Mes finances (key `finance_amounts_hidden`): every amount
 /// shown as "••", for a screen seen by others.
 @Riverpod(keepAlive: true)

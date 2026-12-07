@@ -22,6 +22,7 @@ import '../../../routing/app_router.dart';
 import '../application/finances.dart';
 import '../domain/finance.dart';
 import 'widgets/finance_card.dart';
+import 'widgets/finance_celebration.dart';
 
 /// The name of each of the 6 steps out of debt, in their order.
 List<String> debtStepNames(Translations t) {
@@ -76,7 +77,16 @@ class DebtsScreen extends ConsumerWidget {
         );
         final after = await ref.read(financeDebtsProvider.future);
         final closed = after.any((d) => d.id == debt.id && d.closed);
-        toast.success(closed ? t.debtClosed : t.added);
+        if (!closed) {
+          toast.success(t.added);
+        } else if (context.mounted) {
+          await showFinanceCelebration(
+            context,
+            title: t.debtClosed,
+            verse: t.verseDebts,
+            reference: t.verseDebtsRef,
+          );
+        }
       } on ApiException catch (e) {
         toast.error(
           e.code == 'PAYMENT_TOO_LARGE' ? t.tooLarge : userMessageFor(e, all),

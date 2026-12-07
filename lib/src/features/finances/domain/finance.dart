@@ -233,3 +233,73 @@ Map<String, dynamic> debtBody(Debt debt) => {
   'due_on': ?debt.dueOn?.toApiDate(),
   'note': debt.note,
 };
+
+/// What came in a month (income, money taken back from the savings) and
+/// what went out (given to God, spent, set aside), from its entries.
+class MonthFlow {
+  const MonthFlow({
+    this.incoming = 0,
+    this.given = 0,
+    this.spent = 0,
+    this.saved = 0,
+  });
+
+  factory MonthFlow.of(Iterable<FinanceEntry> entries) {
+    var incoming = 0;
+    var given = 0;
+    var spent = 0;
+    var saved = 0;
+    for (final entry in entries) {
+      switch (entry.kind) {
+        case EntryKind.income || EntryKind.withdrawal:
+          incoming += entry.amount;
+        case EntryKind.tithe || EntryKind.offering:
+          given += entry.amount;
+        case EntryKind.expense:
+          spent += entry.amount;
+        case EntryKind.saving:
+          saved += entry.amount;
+      }
+    }
+    return MonthFlow(
+      incoming: incoming,
+      given: given,
+      spent: spent,
+      saved: saved,
+    );
+  }
+
+  final int incoming;
+
+  /// Tithes and offerings.
+  final int given;
+  final int spent;
+  final int saved;
+
+  int get outgoing => given + spent + saved;
+
+  /// What is left of the month; below 0 when more went out than came in.
+  int get balance => incoming - outgoing;
+}
+
+/// The months of the trend ending with [month]: 6 at most, none before the
+/// month the member committed (only [month] without a commitment date).
+List<DateTime> trendMonths(DateTime month, {required DateTime? committedAt}) {
+  final first = committedAt == null
+      ? DateTime(month.year, month.month)
+      : DateTime(committedAt.year, committedAt.month);
+  return [
+    for (var back = 5; back >= 0; back--)
+      if (!DateTime(month.year, month.month - back).isBefore(first))
+        DateTime(month.year, month.month - back),
+  ];
+}
+
+/// True when the entry that turned [before] into [after] gave the last of
+/// the tithe owed this month.
+bool titheJustCompleted(FinanceReport? before, FinanceReport? after) =>
+    before != null &&
+    after != null &&
+    before.titheDue > 0 &&
+    after.titheDue <= 0 &&
+    after.tithe > before.tithe;

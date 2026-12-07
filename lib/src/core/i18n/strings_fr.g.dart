@@ -4504,10 +4504,49 @@ class Translations$finances$fr {
 	/// fr: 'Les 6 étapes pour sortir des dettes'
 	String get stepsTitle => 'Les 6 étapes pour sortir des dettes';
 
-	/// fr: '{n} étapes sur 6'
-	String stepsDone({required Object n}) => '${n} étapes sur 6';
+	/// fr: '(one) {{n} étape sur 6} (other) {{n} étapes sur 6}'
+	String stepsDone({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: '${n} étape sur 6',
+		other: '${n} étapes sur 6',
+	);
 
 	late final Translations$finances$debtSteps$fr debtSteps = Translations$finances$debtSteps$fr.internal(_root);
+
+	/// fr: 'Entrées et sorties'
+	String get flowTitle => 'Entrées et sorties';
+
+	/// fr: 'Entrées'
+	String get flowIn => 'Entrées';
+
+	/// fr: 'Sorties'
+	String get flowOut => 'Sorties';
+
+	/// fr: 'Donné à Dieu'
+	String get flowGiven => 'Donné à Dieu';
+
+	/// fr: 'Dépensé'
+	String get flowSpent => 'Dépensé';
+
+	/// fr: 'Mis de côté'
+	String get flowSaved => 'Mis de côté';
+
+	/// fr: 'Reste ce mois'
+	String get flowBalance => 'Reste ce mois';
+
+	/// fr: 'Tes sorties dépassent tes entrées ce mois.'
+	String get flowOver => 'Tes sorties dépassent tes entrées ce mois.';
+
+	/// fr: 'Ces derniers mois'
+	String get flowTrend => 'Ces derniers mois';
+
+	/// fr: '{month} : entrées {incoming}, sorties {outgoing}'
+	String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month} : entrées ${incoming}, sorties ${outgoing}';
+
+	/// fr: 'Dîme rendue en entier !'
+	String get titheDoneTitle => 'Dîme rendue en entier !';
+
+	/// fr: 'Amen'
+	String get amen => 'Amen';
 }
 
 // Path: fasts
@@ -13435,13 +13474,25 @@ extension on Translations {
 			'finances.debtClosed' => 'Dette soldée ! Gloire à Dieu 🎉',
 			'finances.tooLarge' => 'C\'est plus que ce qui reste à rembourser.',
 			'finances.stepsTitle' => 'Les 6 étapes pour sortir des dettes',
-			'finances.stepsDone' => ({required Object n}) => '${n} étapes sur 6',
+			'finances.stepsDone' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} étape sur 6', other: '${n} étapes sur 6', ), 
 			'finances.debtSteps.list' => 'Lister toutes mes dettes',
 			'finances.debtSteps.pray' => 'Prier pour chacune',
 			'finances.debtSteps.repent' => 'Me repentir de ce qui m\'y a conduit',
 			'finances.debtSteps.means' => 'Prier pour les moyens de rembourser',
 			'finances.debtSteps.plan' => 'Planifier les remboursements',
 			'finances.debtSteps.repay' => 'Rembourser une dette après l\'autre',
+			'finances.flowTitle' => 'Entrées et sorties',
+			'finances.flowIn' => 'Entrées',
+			'finances.flowOut' => 'Sorties',
+			'finances.flowGiven' => 'Donné à Dieu',
+			'finances.flowSpent' => 'Dépensé',
+			'finances.flowSaved' => 'Mis de côté',
+			'finances.flowBalance' => 'Reste ce mois',
+			'finances.flowOver' => 'Tes sorties dépassent tes entrées ce mois.',
+			'finances.flowTrend' => 'Ces derniers mois',
+			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month} : entrées ${incoming}, sorties ${outgoing}',
+			'finances.titheDoneTitle' => 'Dîme rendue en entier !',
+			'finances.amen' => 'Amen',
 			'fasts.title' => 'Mes jeûnes',
 			'fasts.intro' => 'Mets-toi à part pour Dieu : choisis ton jeûne et ce pour quoi tu jeûnes. Chaque jour tenu compte dans ton compte rendu.',
 			'fasts.moreSubtitle' => 'Jeûne complet ou partiel, compté chaque jour',
@@ -13646,6 +13697,8 @@ extension on Translations {
 			'reading.setAside' => 'Mis de côté',
 			'reading.empty' => 'Aucun livre pour l\'instant',
 			'reading.emptyText' => 'Ajoute le livre que tu lis : les pages de ton compte rendu le feront avancer.',
+			_ => null,
+		} ?? switch (path) {
 			'reading.page' => ({required Object page, required Object total}) => 'Page ${page} sur ${total}',
 			'reading.finishedOn' => ({required Object date}) => 'Fini le ${date}',
 			'reading.monthBooks' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'livre en ${month}', other: 'livres en ${month}', ), 
@@ -13658,8 +13711,6 @@ extension on Translations {
 			'reading.choose' => 'Choisir le livre lu',
 			'reading.change' => 'Changer',
 			'reading.current' => 'Livre en cours',
-			_ => null,
-		} ?? switch (path) {
 			'reading.readUpTo' => ({required Object page}) => 'Déjà lu jusqu\'à la page ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Tu passes à la page ${page} sur ${total}',
 			'reading.searchHint' => 'Titre ou auteur',

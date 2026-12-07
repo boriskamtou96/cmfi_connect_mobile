@@ -93,11 +93,13 @@ void main() {
     tester,
   ) async {
     final api = server();
-    final app = await openDebts(tester, api);
+    await openDebts(tester, api);
 
     await repay(tester, '80 000');
 
-    expect(app.toasts.messages, contains('Dette soldée ! Gloire à Dieu 🎉'));
+    expect(find.text('Dette soldée ! Gloire à Dieu 🎉'), findsOneWidget);
+    await tester.tap(find.text('Amen'));
+    await tester.pumpAndSettle();
     await scrollTo(tester, find.text('Soldées (1)'));
     expect(find.text('Soldées (1)'), findsOneWidget);
     expect(find.text('Noter un remboursement'), findsNothing);

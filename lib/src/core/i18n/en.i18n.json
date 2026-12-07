@@ -3019,7 +3019,10 @@
     "debtClosed": "Debt settled! Glory to God 🎉",
     "tooLarge": "That's more than what is left to repay.",
     "stepsTitle": "The 6 steps out of debt",
-    "stepsDone": "{n} of 6 steps",
+    "stepsDone(plural, param=n)": {
+      "one": "{n} of 6 steps",
+      "other": "{n} of 6 steps"
+    },
     "debtSteps": {
       "list": "List all my debts",
       "pray": "Pray over each one",
@@ -3027,7 +3030,19 @@
       "means": "Pray for the means to repay",
       "plan": "Plan the repayments",
       "repay": "Repay one debt after the other"
-    }
+    },
+    "flowTitle": "Money in and out",
+    "flowIn": "In",
+    "flowOut": "Out",
+    "flowGiven": "Given to God",
+    "flowSpent": "Spent",
+    "flowSaved": "Set aside",
+    "flowBalance": "Left this month",
+    "flowOver": "More went out than came in this month.",
+    "flowTrend": "Recent months",
+    "flowColumn": "{month}: in {incoming}, out {outgoing}",
+    "titheDoneTitle": "Whole tithe given!",
+    "amen": "Amen"
   },
   "fasts": {
     "title": "My fasts",

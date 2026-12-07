@@ -38,6 +38,7 @@ class AppTones extends ThemeExtension<AppTones> {
     required this.prayer,
     required this.events,
     required this.bible,
+    required this.finances,
     required this.personal,
     required this.personalSoft,
     required this.missing,
@@ -73,6 +74,12 @@ class AppTones extends ThemeExtension<AppTones> {
       soft: Color(0xFFF8E6E8),
       onSoft: Color(0xFF8A2534),
     ),
+    // a field green (Mes finances), warmer than the teal of the hymns
+    finances: ModuleTone(
+      color: Color(0xFF4E7A1E),
+      soft: Color(0xFFEAF2DC),
+      onSoft: Color(0xFF43691A),
+    ),
     personal: Color(0xFF8A5A0F),
     personalSoft: Color(0xFFFBF1DC),
     missing: Color(0xFFA0562A),
@@ -107,6 +114,11 @@ class AppTones extends ThemeExtension<AppTones> {
       soft: Color(0xFF3B1D22),
       onSoft: Color(0xFFF2AEB7),
     ),
+    finances: ModuleTone(
+      color: Color(0xFF4E7A1E),
+      soft: Color(0xFF26321A),
+      onSoft: Color(0xFFC4DE9A),
+    ),
     personal: Color(0xFFE8C27E),
     personalSoft: Color(0xFF3A2C12),
     missing: Color(0xFFE3A27C),
@@ -119,6 +131,7 @@ class AppTones extends ThemeExtension<AppTones> {
   final ModuleTone prayer;
   final ModuleTone events;
   final ModuleTone bible;
+  final ModuleTone finances;
 
   /// Personal items (vs standard ones): text / icons, and their background.
   final Color personal;
@@ -140,6 +153,7 @@ class AppTones extends ThemeExtension<AppTones> {
     AppModule.prayer => prayer,
     AppModule.events => events,
     AppModule.bible => bible,
+    AppModule.finances => finances,
   };
 
   @override
@@ -157,6 +171,7 @@ class AppTones extends ThemeExtension<AppTones> {
       prayer: ModuleTone.lerp(prayer, other.prayer, t),
       events: ModuleTone.lerp(events, other.events, t),
       bible: ModuleTone.lerp(bible, other.bible, t),
+      finances: ModuleTone.lerp(finances, other.finances, t),
       personal: mix(personal, other.personal),
       personalSoft: mix(personalSoft, other.personalSoft),
       missing: mix(missing, other.missing),

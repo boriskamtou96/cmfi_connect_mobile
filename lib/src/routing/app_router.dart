@@ -44,6 +44,7 @@ import '../features/finances/presentation/commitments_screen.dart';
 import '../features/finances/presentation/debt_form_screen.dart';
 import '../features/finances/presentation/debts_screen.dart';
 import '../features/finances/presentation/finance_report_screen.dart';
+import '../features/finances/presentation/finance_wisdom_screen.dart';
 import '../features/finances/presentation/finances_screen.dart';
 import '../features/games/presentation/flight_journey_screen.dart';
 import '../features/games/presentation/games_screen.dart';
@@ -317,6 +318,11 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       path: '/finances/report/:month',
       page: FinanceReportRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/finances/wisdom',
+      page: FinanceWisdomRoute.page,
       guards: [authGuard],
     ),
     AutoRoute(path: '/reading', page: ReadingRoute.page, guards: [authGuard]),

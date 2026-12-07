@@ -3074,7 +3074,94 @@
         "other": "{n} soldées"
       }
     },
-    "seeReport": "Voir le bilan du mois"
+    "seeReport": "Voir le bilan du mois",
+    "wisdom": {
+      "title": "Sagesse financière",
+      "intro": "Des principes éprouvés, tirés de la Bible et de grands auteurs, dits avec nos mots : pour donner fidèlement, épargner, sortir des dettes et bien gérer.",
+      "today": "Principe du jour",
+      "todayLine": "Aujourd'hui : {title}",
+      "themes": {
+        "all": "Tout",
+        "heart": "Le cœur",
+        "give": "Donner",
+        "save": "Épargner",
+        "spend": "Dépenser",
+        "debt": "Dettes"
+      },
+      "inspiredBy": "Inspiré de {author}",
+      "inApp": "Dans l'app",
+      "source": "Versets : Louis Segond 1910",
+      "titles": [
+        "Tout appartient à Dieu",
+        "Dieu d'abord",
+        "Donner avec joie",
+        "Mets de côté juste après Dieu",
+        "Un coussin pour les imprévus",
+        "Les petites sommes comptent",
+        "Chaque franc a sa mission",
+        "Vivre en dessous de ses moyens",
+        "Plus de nouvelle dette",
+        "La boule de neige",
+        "Le contentement",
+        "Gagne, épargne, donne"
+      ],
+      "texts": [
+        "Tu n'es pas propriétaire de ton argent, tu en es l'intendant. Ce que tu gagnes t'est confié par Dieu, et chaque dépense est une décision prise en son nom. Gérer avec soin, c'est déjà l'adorer.",
+        "Le jour où un revenu arrive, mets d'abord la dîme à part, avant le loyer, avant les courses. Ce qu'on donne en premier dit à qui l'on fait confiance ; ce qu'on donne avec les restes finit souvent par manquer.",
+        "Dieu regarde le cœur plus que le montant. R. G. LeTourneau, industriel américain, a fini par donner 90 % de ses revenus ; il aimait dire que la pelle de Dieu est plus grande que la sienne. Donne librement, comme on sème.",
+        "Premier secret de L'homme le plus riche de Babylone : une part de tout ce que tu gagnes doit te rester. Après Dieu, mets de côté une part fixe de chaque revenu, avant de dépenser. Ce qui reste se dépense ; ce qui est mis de côté grandit.",
+        "Une panne, une maladie, un deuil : l'imprévu finit toujours par arriver. Mets de côté, petit à petit, un mois de dépenses, puis trois. Avec ce coussin, l'imprévu ne devient plus une dette.",
+        "« Prends garde aux petites dépenses : une petite fuite coule un grand navire », écrivait Benjamin Franklin. Un café chaque jour, un abonnement inutile… et, à l'inverse, une petite somme mise de côté chaque semaine. Les deux s'additionnent.",
+        "Avant que le mois commence, donne une mission à chaque franc : la dîme, l'épargne, le logement, la nourriture… jusqu'à ce que rien ne reste sans destination. Un budget n'est pas une prison : c'est une décision prise à l'avance, à tête reposée.",
+        "La plupart des gens aisés vivent plus simplement qu'on ne l'imagine : ils dépensent moins qu'ils ne gagnent, longtemps, sans chercher à paraître. Règle ton train de vie non sur celui des autres, mais sur ce que tu as reçu.",
+        "Celui qui emprunte travaille pour celui qui prête. Commence par ne plus ajouter de dette : pas de nouveau crédit, pas d'achat à payer plus tard. On ne sort pas d'un trou en continuant de creuser.",
+        "Range tes dettes de la plus petite à la plus grande. Paie le minimum partout, et tout le reste sur la plus petite. Une fois soldée, ajoute ce que tu lui donnais à la suivante : la boule de neige grossit, et chaque victoire encourage la suivante.",
+        "Le contentement, ce n'est pas tout avoir, mais être en paix avec ce que Dieu donne aujourd'hui. Jeremiah Burroughs l'appelait un « joyau rare » : il libère des achats qui promettent le bonheur et protège des dettes qui le volent.",
+        "John Wesley résumait l'usage de l'argent en trois mots d'ordre : gagne tout ce que tu peux, honnêtement ; épargne tout ce que tu peux, sans gaspiller ; donne tout ce que tu peux. Le travail diligent nourrit les deux autres."
+      ],
+      "practices": [
+        "Note chaque mouvement : c'est ton compte rendu d'intendant.",
+        "Dès qu'un revenu est noté, la dîme due s'affiche : rends-la avant tout le reste.",
+        "Note aussi tes offrandes : elles comptent dans ton bilan du mois.",
+        "Fixe ton objectif d'épargne dans « Mes engagements », et note chaque mise de côté comme « Épargne ».",
+        "Fais de ce coussin ta première épargne, et n'y touche que pour un vrai imprévu (« Retrait »).",
+        "Regarde « Dépensé » dans « Entrées et sorties » : ce sont les petites lignes qui font les grosses sommes.",
+        "Au début du mois, donne un montant à chaque enveloppe ; le mois suivant les reprend.",
+        "Garde « Reste ce mois » au-dessus de zéro.",
+        "Dans « Dettes », coche la première des 6 étapes : « Lister toutes mes dettes ».",
+        "Dans « Dettes », la plus petite vient en premier : note chacun de tes remboursements.",
+        "Avant un achat qui n'est dans aucune enveloppe, attends un jour et prie.",
+        "Chaque mois, ouvre ton bilan : donner, épargner et dépenser y sont sur la même page."
+      ],
+      "verses": [
+        "« A l’Éternel la terre et ce qu’elle renferme, Le monde et ceux qui l’habitent! »",
+        "« Honore l’Éternel avec tes biens, Et avec les prémices de tout ton revenu… »",
+        "« Que chacun donne comme il l’a résolu en son cœur, sans tristesse ni contrainte; car Dieu aime celui qui donne avec joie. »",
+        "« De précieux trésors et de l’huile sont dans la demeure du sage; Mais l’homme insensé les engloutit. »",
+        "« Les fourmis, peuple sans force, Préparent en été leur nourriture… »",
+        "« La richesse mal acquise diminue, Mais celui qui amasse peu à peu l’augmente. »",
+        "« Car, lequel de vous, s’il veut bâtir une tour, ne s’assied d’abord pour calculer la dépense et voir s’il a de quoi la terminer… »",
+        "« Puis il leur dit: Gardez-vous avec soin de toute avarice; car la vie d’un homme ne dépend pas de ses biens, fût-il dans l’abondance. »",
+        "« Le riche domine sur les pauvres, Et celui qui emprunte est l’esclave de celui qui prête. »",
+        "« Le méchant emprunte, et il ne rend pas; Le juste est compatissant, et il donne. »",
+        "« C’est, en effet, une grande source de gain que la piété avec le contentement… »",
+        "« Celui qui agit d’une main lâche s’appauvrit, Mais la main des diligents enrichit. »"
+      ],
+      "refs": [
+        "Psaume 24.1",
+        "Proverbes 3.9",
+        "2 Corinthiens 9.7",
+        "Proverbes 21.20",
+        "Proverbes 30.25",
+        "Proverbes 13.11",
+        "Luc 14.28",
+        "Luc 12.15",
+        "Proverbes 22.7",
+        "Psaume 37.21",
+        "1 Timothée 6.6",
+        "Proverbes 10.4"
+      ]
+    }
   },
   "fasts": {
     "title": "Mes jeûnes",

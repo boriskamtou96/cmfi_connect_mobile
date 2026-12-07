@@ -4552,6 +4552,8 @@ class Translations$finances$fr {
 
 	/// fr: 'Voir le bilan du mois'
 	String get seeReport => 'Voir le bilan du mois';
+
+	late final Translations$finances$wisdom$fr wisdom = Translations$finances$wisdom$fr.internal(_root);
 }
 
 // Path: fasts
@@ -9105,6 +9107,109 @@ class Translations$finances$report$fr {
 	);
 }
 
+// Path: finances.wisdom
+class Translations$finances$wisdom$fr {
+	Translations$finances$wisdom$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Sagesse financière'
+	String get title => 'Sagesse financière';
+
+	/// fr: 'Des principes éprouvés, tirés de la Bible et de grands auteurs, dits avec nos mots : pour donner fidèlement, épargner, sortir des dettes et bien gérer.'
+	String get intro => 'Des principes éprouvés, tirés de la Bible et de grands auteurs, dits avec nos mots : pour donner fidèlement, épargner, sortir des dettes et bien gérer.';
+
+	/// fr: 'Principe du jour'
+	String get today => 'Principe du jour';
+
+	/// fr: 'Aujourd'hui : {title}'
+	String todayLine({required Object title}) => 'Aujourd\'hui : ${title}';
+
+	late final Translations$finances$wisdom$themes$fr themes = Translations$finances$wisdom$themes$fr.internal(_root);
+
+	/// fr: 'Inspiré de {author}'
+	String inspiredBy({required Object author}) => 'Inspiré de ${author}';
+
+	/// fr: 'Dans l'app'
+	String get inApp => 'Dans l\'app';
+
+	/// fr: 'Versets : Louis Segond 1910'
+	String get source => 'Versets : Louis Segond 1910';
+
+	List<String> get titles => [
+		'Tout appartient à Dieu',
+		'Dieu d\'abord',
+		'Donner avec joie',
+		'Mets de côté juste après Dieu',
+		'Un coussin pour les imprévus',
+		'Les petites sommes comptent',
+		'Chaque franc a sa mission',
+		'Vivre en dessous de ses moyens',
+		'Plus de nouvelle dette',
+		'La boule de neige',
+		'Le contentement',
+		'Gagne, épargne, donne',
+	];
+	List<String> get texts => [
+		'Tu n\'es pas propriétaire de ton argent, tu en es l\'intendant. Ce que tu gagnes t\'est confié par Dieu, et chaque dépense est une décision prise en son nom. Gérer avec soin, c\'est déjà l\'adorer.',
+		'Le jour où un revenu arrive, mets d\'abord la dîme à part, avant le loyer, avant les courses. Ce qu\'on donne en premier dit à qui l\'on fait confiance ; ce qu\'on donne avec les restes finit souvent par manquer.',
+		'Dieu regarde le cœur plus que le montant. R. G. LeTourneau, industriel américain, a fini par donner 90 % de ses revenus ; il aimait dire que la pelle de Dieu est plus grande que la sienne. Donne librement, comme on sème.',
+		'Premier secret de L\'homme le plus riche de Babylone : une part de tout ce que tu gagnes doit te rester. Après Dieu, mets de côté une part fixe de chaque revenu, avant de dépenser. Ce qui reste se dépense ; ce qui est mis de côté grandit.',
+		'Une panne, une maladie, un deuil : l\'imprévu finit toujours par arriver. Mets de côté, petit à petit, un mois de dépenses, puis trois. Avec ce coussin, l\'imprévu ne devient plus une dette.',
+		'« Prends garde aux petites dépenses : une petite fuite coule un grand navire », écrivait Benjamin Franklin. Un café chaque jour, un abonnement inutile… et, à l\'inverse, une petite somme mise de côté chaque semaine. Les deux s\'additionnent.',
+		'Avant que le mois commence, donne une mission à chaque franc : la dîme, l\'épargne, le logement, la nourriture… jusqu\'à ce que rien ne reste sans destination. Un budget n\'est pas une prison : c\'est une décision prise à l\'avance, à tête reposée.',
+		'La plupart des gens aisés vivent plus simplement qu\'on ne l\'imagine : ils dépensent moins qu\'ils ne gagnent, longtemps, sans chercher à paraître. Règle ton train de vie non sur celui des autres, mais sur ce que tu as reçu.',
+		'Celui qui emprunte travaille pour celui qui prête. Commence par ne plus ajouter de dette : pas de nouveau crédit, pas d\'achat à payer plus tard. On ne sort pas d\'un trou en continuant de creuser.',
+		'Range tes dettes de la plus petite à la plus grande. Paie le minimum partout, et tout le reste sur la plus petite. Une fois soldée, ajoute ce que tu lui donnais à la suivante : la boule de neige grossit, et chaque victoire encourage la suivante.',
+		'Le contentement, ce n\'est pas tout avoir, mais être en paix avec ce que Dieu donne aujourd\'hui. Jeremiah Burroughs l\'appelait un « joyau rare » : il libère des achats qui promettent le bonheur et protège des dettes qui le volent.',
+		'John Wesley résumait l\'usage de l\'argent en trois mots d\'ordre : gagne tout ce que tu peux, honnêtement ; épargne tout ce que tu peux, sans gaspiller ; donne tout ce que tu peux. Le travail diligent nourrit les deux autres.',
+	];
+	List<String> get practices => [
+		'Note chaque mouvement : c\'est ton compte rendu d\'intendant.',
+		'Dès qu\'un revenu est noté, la dîme due s\'affiche : rends-la avant tout le reste.',
+		'Note aussi tes offrandes : elles comptent dans ton bilan du mois.',
+		'Fixe ton objectif d\'épargne dans « Mes engagements », et note chaque mise de côté comme « Épargne ».',
+		'Fais de ce coussin ta première épargne, et n\'y touche que pour un vrai imprévu (« Retrait »).',
+		'Regarde « Dépensé » dans « Entrées et sorties » : ce sont les petites lignes qui font les grosses sommes.',
+		'Au début du mois, donne un montant à chaque enveloppe ; le mois suivant les reprend.',
+		'Garde « Reste ce mois » au-dessus de zéro.',
+		'Dans « Dettes », coche la première des 6 étapes : « Lister toutes mes dettes ».',
+		'Dans « Dettes », la plus petite vient en premier : note chacun de tes remboursements.',
+		'Avant un achat qui n\'est dans aucune enveloppe, attends un jour et prie.',
+		'Chaque mois, ouvre ton bilan : donner, épargner et dépenser y sont sur la même page.',
+	];
+	List<String> get verses => [
+		'« A l’Éternel la terre et ce qu’elle renferme, Le monde et ceux qui l’habitent! »',
+		'« Honore l’Éternel avec tes biens, Et avec les prémices de tout ton revenu… »',
+		'« Que chacun donne comme il l’a résolu en son cœur, sans tristesse ni contrainte; car Dieu aime celui qui donne avec joie. »',
+		'« De précieux trésors et de l’huile sont dans la demeure du sage; Mais l’homme insensé les engloutit. »',
+		'« Les fourmis, peuple sans force, Préparent en été leur nourriture… »',
+		'« La richesse mal acquise diminue, Mais celui qui amasse peu à peu l’augmente. »',
+		'« Car, lequel de vous, s’il veut bâtir une tour, ne s’assied d’abord pour calculer la dépense et voir s’il a de quoi la terminer… »',
+		'« Puis il leur dit: Gardez-vous avec soin de toute avarice; car la vie d’un homme ne dépend pas de ses biens, fût-il dans l’abondance. »',
+		'« Le riche domine sur les pauvres, Et celui qui emprunte est l’esclave de celui qui prête. »',
+		'« Le méchant emprunte, et il ne rend pas; Le juste est compatissant, et il donne. »',
+		'« C’est, en effet, une grande source de gain que la piété avec le contentement… »',
+		'« Celui qui agit d’une main lâche s’appauvrit, Mais la main des diligents enrichit. »',
+	];
+	List<String> get refs => [
+		'Psaume 24.1',
+		'Proverbes 3.9',
+		'2 Corinthiens 9.7',
+		'Proverbes 21.20',
+		'Proverbes 30.25',
+		'Proverbes 13.11',
+		'Luc 14.28',
+		'Luc 12.15',
+		'Proverbes 22.7',
+		'Psaume 37.21',
+		'1 Timothée 6.6',
+		'Proverbes 10.4',
+	];
+}
+
 // Path: journey.groups
 class Translations$journey$groups$fr {
 	Translations$journey$groups$fr.internal(this._root);
@@ -10362,6 +10467,33 @@ class Translations$bible$v2$aroundPage$fr {
 
 	/// fr: 'Apprendre par cœur'
 	String get learn => 'Apprendre par cœur';
+}
+
+// Path: finances.wisdom.themes
+class Translations$finances$wisdom$themes$fr {
+	Translations$finances$wisdom$themes$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Tout'
+	String get all => 'Tout';
+
+	/// fr: 'Le cœur'
+	String get heart => 'Le cœur';
+
+	/// fr: 'Donner'
+	String get give => 'Donner';
+
+	/// fr: 'Épargner'
+	String get save => 'Épargner';
+
+	/// fr: 'Dépenser'
+	String get spend => 'Dépenser';
+
+	/// fr: 'Dettes'
+	String get debt => 'Dettes';
 }
 
 // Path: journey.steps.firstReport
@@ -13619,6 +13751,79 @@ extension on Translations {
 			'finances.report.brand' => 'CMFI Connect · Mes finances',
 			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} soldée', other: '${n} soldées', ), 
 			'finances.seeReport' => 'Voir le bilan du mois',
+			'finances.wisdom.title' => 'Sagesse financière',
+			'finances.wisdom.intro' => 'Des principes éprouvés, tirés de la Bible et de grands auteurs, dits avec nos mots : pour donner fidèlement, épargner, sortir des dettes et bien gérer.',
+			'finances.wisdom.today' => 'Principe du jour',
+			'finances.wisdom.todayLine' => ({required Object title}) => 'Aujourd\'hui : ${title}',
+			'finances.wisdom.themes.all' => 'Tout',
+			'finances.wisdom.themes.heart' => 'Le cœur',
+			'finances.wisdom.themes.give' => 'Donner',
+			'finances.wisdom.themes.save' => 'Épargner',
+			'finances.wisdom.themes.spend' => 'Dépenser',
+			'finances.wisdom.themes.debt' => 'Dettes',
+			'finances.wisdom.inspiredBy' => ({required Object author}) => 'Inspiré de ${author}',
+			'finances.wisdom.inApp' => 'Dans l\'app',
+			'finances.wisdom.source' => 'Versets : Louis Segond 1910',
+			'finances.wisdom.titles.0' => 'Tout appartient à Dieu',
+			'finances.wisdom.titles.1' => 'Dieu d\'abord',
+			'finances.wisdom.titles.2' => 'Donner avec joie',
+			'finances.wisdom.titles.3' => 'Mets de côté juste après Dieu',
+			'finances.wisdom.titles.4' => 'Un coussin pour les imprévus',
+			'finances.wisdom.titles.5' => 'Les petites sommes comptent',
+			'finances.wisdom.titles.6' => 'Chaque franc a sa mission',
+			'finances.wisdom.titles.7' => 'Vivre en dessous de ses moyens',
+			'finances.wisdom.titles.8' => 'Plus de nouvelle dette',
+			'finances.wisdom.titles.9' => 'La boule de neige',
+			'finances.wisdom.titles.10' => 'Le contentement',
+			'finances.wisdom.titles.11' => 'Gagne, épargne, donne',
+			'finances.wisdom.texts.0' => 'Tu n\'es pas propriétaire de ton argent, tu en es l\'intendant. Ce que tu gagnes t\'est confié par Dieu, et chaque dépense est une décision prise en son nom. Gérer avec soin, c\'est déjà l\'adorer.',
+			'finances.wisdom.texts.1' => 'Le jour où un revenu arrive, mets d\'abord la dîme à part, avant le loyer, avant les courses. Ce qu\'on donne en premier dit à qui l\'on fait confiance ; ce qu\'on donne avec les restes finit souvent par manquer.',
+			'finances.wisdom.texts.2' => 'Dieu regarde le cœur plus que le montant. R. G. LeTourneau, industriel américain, a fini par donner 90 % de ses revenus ; il aimait dire que la pelle de Dieu est plus grande que la sienne. Donne librement, comme on sème.',
+			'finances.wisdom.texts.3' => 'Premier secret de L\'homme le plus riche de Babylone : une part de tout ce que tu gagnes doit te rester. Après Dieu, mets de côté une part fixe de chaque revenu, avant de dépenser. Ce qui reste se dépense ; ce qui est mis de côté grandit.',
+			'finances.wisdom.texts.4' => 'Une panne, une maladie, un deuil : l\'imprévu finit toujours par arriver. Mets de côté, petit à petit, un mois de dépenses, puis trois. Avec ce coussin, l\'imprévu ne devient plus une dette.',
+			'finances.wisdom.texts.5' => '« Prends garde aux petites dépenses : une petite fuite coule un grand navire », écrivait Benjamin Franklin. Un café chaque jour, un abonnement inutile… et, à l\'inverse, une petite somme mise de côté chaque semaine. Les deux s\'additionnent.',
+			'finances.wisdom.texts.6' => 'Avant que le mois commence, donne une mission à chaque franc : la dîme, l\'épargne, le logement, la nourriture… jusqu\'à ce que rien ne reste sans destination. Un budget n\'est pas une prison : c\'est une décision prise à l\'avance, à tête reposée.',
+			'finances.wisdom.texts.7' => 'La plupart des gens aisés vivent plus simplement qu\'on ne l\'imagine : ils dépensent moins qu\'ils ne gagnent, longtemps, sans chercher à paraître. Règle ton train de vie non sur celui des autres, mais sur ce que tu as reçu.',
+			'finances.wisdom.texts.8' => 'Celui qui emprunte travaille pour celui qui prête. Commence par ne plus ajouter de dette : pas de nouveau crédit, pas d\'achat à payer plus tard. On ne sort pas d\'un trou en continuant de creuser.',
+			'finances.wisdom.texts.9' => 'Range tes dettes de la plus petite à la plus grande. Paie le minimum partout, et tout le reste sur la plus petite. Une fois soldée, ajoute ce que tu lui donnais à la suivante : la boule de neige grossit, et chaque victoire encourage la suivante.',
+			'finances.wisdom.texts.10' => 'Le contentement, ce n\'est pas tout avoir, mais être en paix avec ce que Dieu donne aujourd\'hui. Jeremiah Burroughs l\'appelait un « joyau rare » : il libère des achats qui promettent le bonheur et protège des dettes qui le volent.',
+			'finances.wisdom.texts.11' => 'John Wesley résumait l\'usage de l\'argent en trois mots d\'ordre : gagne tout ce que tu peux, honnêtement ; épargne tout ce que tu peux, sans gaspiller ; donne tout ce que tu peux. Le travail diligent nourrit les deux autres.',
+			'finances.wisdom.practices.0' => 'Note chaque mouvement : c\'est ton compte rendu d\'intendant.',
+			'finances.wisdom.practices.1' => 'Dès qu\'un revenu est noté, la dîme due s\'affiche : rends-la avant tout le reste.',
+			'finances.wisdom.practices.2' => 'Note aussi tes offrandes : elles comptent dans ton bilan du mois.',
+			'finances.wisdom.practices.3' => 'Fixe ton objectif d\'épargne dans « Mes engagements », et note chaque mise de côté comme « Épargne ».',
+			'finances.wisdom.practices.4' => 'Fais de ce coussin ta première épargne, et n\'y touche que pour un vrai imprévu (« Retrait »).',
+			'finances.wisdom.practices.5' => 'Regarde « Dépensé » dans « Entrées et sorties » : ce sont les petites lignes qui font les grosses sommes.',
+			'finances.wisdom.practices.6' => 'Au début du mois, donne un montant à chaque enveloppe ; le mois suivant les reprend.',
+			'finances.wisdom.practices.7' => 'Garde « Reste ce mois » au-dessus de zéro.',
+			'finances.wisdom.practices.8' => 'Dans « Dettes », coche la première des 6 étapes : « Lister toutes mes dettes ».',
+			'finances.wisdom.practices.9' => 'Dans « Dettes », la plus petite vient en premier : note chacun de tes remboursements.',
+			'finances.wisdom.practices.10' => 'Avant un achat qui n\'est dans aucune enveloppe, attends un jour et prie.',
+			'finances.wisdom.practices.11' => 'Chaque mois, ouvre ton bilan : donner, épargner et dépenser y sont sur la même page.',
+			'finances.wisdom.verses.0' => '« A l’Éternel la terre et ce qu’elle renferme, Le monde et ceux qui l’habitent! »',
+			'finances.wisdom.verses.1' => '« Honore l’Éternel avec tes biens, Et avec les prémices de tout ton revenu… »',
+			'finances.wisdom.verses.2' => '« Que chacun donne comme il l’a résolu en son cœur, sans tristesse ni contrainte; car Dieu aime celui qui donne avec joie. »',
+			'finances.wisdom.verses.3' => '« De précieux trésors et de l’huile sont dans la demeure du sage; Mais l’homme insensé les engloutit. »',
+			'finances.wisdom.verses.4' => '« Les fourmis, peuple sans force, Préparent en été leur nourriture… »',
+			'finances.wisdom.verses.5' => '« La richesse mal acquise diminue, Mais celui qui amasse peu à peu l’augmente. »',
+			'finances.wisdom.verses.6' => '« Car, lequel de vous, s’il veut bâtir une tour, ne s’assied d’abord pour calculer la dépense et voir s’il a de quoi la terminer… »',
+			'finances.wisdom.verses.7' => '« Puis il leur dit: Gardez-vous avec soin de toute avarice; car la vie d’un homme ne dépend pas de ses biens, fût-il dans l’abondance. »',
+			'finances.wisdom.verses.8' => '« Le riche domine sur les pauvres, Et celui qui emprunte est l’esclave de celui qui prête. »',
+			'finances.wisdom.verses.9' => '« Le méchant emprunte, et il ne rend pas; Le juste est compatissant, et il donne. »',
+			'finances.wisdom.verses.10' => '« C’est, en effet, une grande source de gain que la piété avec le contentement… »',
+			'finances.wisdom.verses.11' => '« Celui qui agit d’une main lâche s’appauvrit, Mais la main des diligents enrichit. »',
+			'finances.wisdom.refs.0' => 'Psaume 24.1',
+			'finances.wisdom.refs.1' => 'Proverbes 3.9',
+			'finances.wisdom.refs.2' => '2 Corinthiens 9.7',
+			'finances.wisdom.refs.3' => 'Proverbes 21.20',
+			'finances.wisdom.refs.4' => 'Proverbes 30.25',
+			'finances.wisdom.refs.5' => 'Proverbes 13.11',
+			'finances.wisdom.refs.6' => 'Luc 14.28',
+			'finances.wisdom.refs.7' => 'Luc 12.15',
+			'finances.wisdom.refs.8' => 'Proverbes 22.7',
+			'finances.wisdom.refs.9' => 'Psaume 37.21',
+			'finances.wisdom.refs.10' => '1 Timothée 6.6',
+			'finances.wisdom.refs.11' => 'Proverbes 10.4',
 			'fasts.title' => 'Mes jeûnes',
 			'fasts.intro' => 'Mets-toi à part pour Dieu : choisis ton jeûne et ce pour quoi tu jeûnes. Chaque jour tenu compte dans ton compte rendu.',
 			'fasts.moreSubtitle' => 'Jeûne complet ou partiel, compté chaque jour',
@@ -13722,6 +13927,8 @@ extension on Translations {
 			'journey.steps.lyricsShared.title' => 'Un chant partagé',
 			'journey.steps.lyricsShared.text' => 'Partager les paroles d\'un cantique.',
 			'journey.steps.firstSoul.title' => 'Semeur',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.firstSoul.text' => 'Suivre ta première âme.',
 			'journey.steps.tenSouls.title' => 'Dix âmes suivies',
 			'journey.steps.tenSouls.text' => 'Suivre 10 personnes dans le suivi des âmes.',
@@ -13795,8 +14002,6 @@ extension on Translations {
 			'menu.discover' => 'Découvrir',
 			'menu.seeProfile' => 'Voir mon profil',
 			'me.title' => 'Mon profil',
-			_ => null,
-		} ?? switch (path) {
 			'me.firstDay' => 'Remplis ton premier compte rendu : ta série commence aujourd\'hui.',
 			'me.edit' => 'Modifier mon profil',
 			'me.journey' => 'Mon cheminement',

@@ -2103,6 +2103,7 @@ class _Translations$finances$en extends Translations$finances$fr {
 	@override String get amen => 'Amen';
 	@override late final _Translations$finances$report$en report = _Translations$finances$report$en._(_root);
 	@override String get seeReport => 'See the month summary';
+	@override late final _Translations$finances$wisdom$en wisdom = _Translations$finances$wisdom$en._(_root);
 }
 
 // Path: fasts
@@ -4265,6 +4266,93 @@ class _Translations$finances$report$en extends Translations$finances$report$fr {
 	);
 }
 
+// Path: finances.wisdom
+class _Translations$finances$wisdom$en extends Translations$finances$wisdom$fr {
+	_Translations$finances$wisdom$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Financial wisdom';
+	@override String get intro => 'Proven principles drawn from the Bible and great authors, in our own words: to give faithfully, save, get out of debt and manage well.';
+	@override String get today => 'Principle of the day';
+	@override String todayLine({required Object title}) => 'Today: ${title}';
+	@override late final _Translations$finances$wisdom$themes$en themes = _Translations$finances$wisdom$themes$en._(_root);
+	@override String inspiredBy({required Object author}) => 'Inspired by ${author}';
+	@override String get inApp => 'In the app';
+	@override String get source => 'Verses: King James Version';
+	@override List<String> get titles => [
+		'Everything belongs to God',
+		'God first',
+		'Give cheerfully',
+		'Set aside right after God',
+		'A cushion for the unexpected',
+		'Small amounts add up',
+		'Give every coin a job',
+		'Live below your means',
+		'No new debt',
+		'The snowball',
+		'Contentment',
+		'Earn, save, give',
+	];
+	@override List<String> get texts => [
+		'You don\'t own your money; you manage it. What you earn is entrusted to you by God, and every expense is a decision made in his name. Managing it with care is already worship.',
+		'The day income arrives, set the tithe aside first, before the rent, before the shopping. What we give first shows whom we trust; what we give from the leftovers often ends up missing.',
+		'God looks at the heart more than the amount. R. G. LeTourneau, an American industrialist, ended up giving 90% of his income; he liked to say that God\'s shovel is bigger than his. Give freely, the way you sow.',
+		'The first secret of The Richest Man in Babylon: a part of everything you earn must stay with you. After God, set aside a fixed share of every income before spending. What is left gets spent; what is set aside grows.',
+		'A breakdown, an illness, a funeral: the unexpected always comes. Little by little, set aside one month of expenses, then three. With this cushion, the unexpected no longer turns into debt.',
+		'“Beware of little expenses; a small leak will sink a great ship,” wrote Benjamin Franklin. A coffee every day, a useless subscription… and, the other way round, a small sum set aside every week. Both add up.',
+		'Before the month begins, give every coin a job: the tithe, savings, housing, food… until nothing is left without a purpose. A budget is not a prison: it is a decision made in advance, with a clear head.',
+		'Most well-off people live more simply than you would think: they spend less than they earn, for a long time, without trying to impress. Set your lifestyle not by other people\'s, but by what you have received.',
+		'The borrower works for the lender. Start by adding no more debt: no new loan, no purchase to pay for later. You don\'t get out of a hole by digging deeper.',
+		'List your debts from the smallest to the largest. Pay the minimum on all of them, and everything else on the smallest. Once it is paid off, add what you were giving it to the next one: the snowball grows, and each victory encourages the next.',
+		'Contentment is not having everything, but being at peace with what God gives today. Jeremiah Burroughs called it a “rare jewel”: it frees you from purchases that promise happiness and protects you from debts that steal it.',
+		'John Wesley summed up the use of money in three rules: gain all you can, honestly; save all you can, without waste; give all you can. Diligent work feeds the other two.',
+	];
+	@override List<String> get practices => [
+		'Note every entry: it is your steward\'s report.',
+		'As soon as an income is noted, the tithe due shows: give it before anything else.',
+		'Note your offerings too: they count in your month summary.',
+		'Set your savings goal in “My commitments”, and note each sum set aside as “Savings”.',
+		'Make this cushion your first savings, and only touch it for a real emergency (“Withdrawal”).',
+		'Look at “Spent” in “Money in and out”: the small lines make the big sums.',
+		'At the start of the month, give each envelope an amount; the next month takes them over.',
+		'Keep “Left this month” above zero.',
+		'In “Debts”, tick the first of the 6 steps: “List all my debts”.',
+		'In “Debts”, the smallest comes first: note each of your repayments.',
+		'Before a purchase that is in no envelope, wait a day and pray.',
+		'Each month, open your summary: giving, saving and spending are on the same page.',
+	];
+	@override List<String> get verses => [
+		'“The earth is the LORD’s, and the fulness thereof; the world, and they that dwell therein.”',
+		'“Honour the LORD with thy substance, and with the firstfruits of all thine increase…”',
+		'“Every man according as he purposeth in his heart, so let him give; not grudgingly, or of necessity: for God loveth a cheerful giver.”',
+		'“There is treasure to be desired and oil in the dwelling of the wise; but a foolish man spendeth it up.”',
+		'“The ants are a people not strong, yet they prepare their meat in the summer…”',
+		'“Wealth gotten by vanity shall be diminished: but he that gathereth by labour shall increase.”',
+		'“For which of you, intending to build a tower, sitteth not down first, and counteth the cost, whether he have sufficient to finish it?”',
+		'“And he said unto them, Take heed, and beware of covetousness: for a man’s life consisteth not in the abundance of the things which he possesseth.”',
+		'“The rich ruleth over the poor, and the borrower is servant to the lender.”',
+		'“The wicked borroweth, and payeth not again: but the righteous sheweth mercy, and giveth.”',
+		'“But godliness with contentment is great gain.”',
+		'“He becometh poor that dealeth with a slack hand: but the hand of the diligent maketh rich.”',
+	];
+	@override List<String> get refs => [
+		'Psalm 24:1',
+		'Proverbs 3:9',
+		'2 Corinthians 9:7',
+		'Proverbs 21:20',
+		'Proverbs 30:25',
+		'Proverbs 13:11',
+		'Luke 14:28',
+		'Luke 12:15',
+		'Proverbs 22:7',
+		'Psalm 37:21',
+		'1 Timothy 6:6',
+		'Proverbs 10:4',
+	];
+}
+
 // Path: journey.groups
 class _Translations$journey$groups$en extends Translations$journey$groups$fr {
 	_Translations$journey$groups$en._(TranslationsEn root) : this._root = root, super.internal(root);
@@ -5015,6 +5103,21 @@ class _Translations$bible$v2$aroundPage$en extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'Review';
 	@override String get learn => 'Learn by heart';
+}
+
+// Path: finances.wisdom.themes
+class _Translations$finances$wisdom$themes$en extends Translations$finances$wisdom$themes$fr {
+	_Translations$finances$wisdom$themes$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get all => 'All';
+	@override String get heart => 'The heart';
+	@override String get give => 'Give';
+	@override String get save => 'Save';
+	@override String get spend => 'Spend';
+	@override String get debt => 'Debts';
 }
 
 // Path: journey.steps.firstReport
@@ -8044,6 +8147,79 @@ extension on TranslationsEn {
 			'finances.report.brand' => 'CMFI Connect · My finances',
 			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} settled', other: '${n} settled', ), 
 			'finances.seeReport' => 'See the month summary',
+			'finances.wisdom.title' => 'Financial wisdom',
+			'finances.wisdom.intro' => 'Proven principles drawn from the Bible and great authors, in our own words: to give faithfully, save, get out of debt and manage well.',
+			'finances.wisdom.today' => 'Principle of the day',
+			'finances.wisdom.todayLine' => ({required Object title}) => 'Today: ${title}',
+			'finances.wisdom.themes.all' => 'All',
+			'finances.wisdom.themes.heart' => 'The heart',
+			'finances.wisdom.themes.give' => 'Give',
+			'finances.wisdom.themes.save' => 'Save',
+			'finances.wisdom.themes.spend' => 'Spend',
+			'finances.wisdom.themes.debt' => 'Debts',
+			'finances.wisdom.inspiredBy' => ({required Object author}) => 'Inspired by ${author}',
+			'finances.wisdom.inApp' => 'In the app',
+			'finances.wisdom.source' => 'Verses: King James Version',
+			'finances.wisdom.titles.0' => 'Everything belongs to God',
+			'finances.wisdom.titles.1' => 'God first',
+			'finances.wisdom.titles.2' => 'Give cheerfully',
+			'finances.wisdom.titles.3' => 'Set aside right after God',
+			'finances.wisdom.titles.4' => 'A cushion for the unexpected',
+			'finances.wisdom.titles.5' => 'Small amounts add up',
+			'finances.wisdom.titles.6' => 'Give every coin a job',
+			'finances.wisdom.titles.7' => 'Live below your means',
+			'finances.wisdom.titles.8' => 'No new debt',
+			'finances.wisdom.titles.9' => 'The snowball',
+			'finances.wisdom.titles.10' => 'Contentment',
+			'finances.wisdom.titles.11' => 'Earn, save, give',
+			'finances.wisdom.texts.0' => 'You don\'t own your money; you manage it. What you earn is entrusted to you by God, and every expense is a decision made in his name. Managing it with care is already worship.',
+			'finances.wisdom.texts.1' => 'The day income arrives, set the tithe aside first, before the rent, before the shopping. What we give first shows whom we trust; what we give from the leftovers often ends up missing.',
+			'finances.wisdom.texts.2' => 'God looks at the heart more than the amount. R. G. LeTourneau, an American industrialist, ended up giving 90% of his income; he liked to say that God\'s shovel is bigger than his. Give freely, the way you sow.',
+			'finances.wisdom.texts.3' => 'The first secret of The Richest Man in Babylon: a part of everything you earn must stay with you. After God, set aside a fixed share of every income before spending. What is left gets spent; what is set aside grows.',
+			'finances.wisdom.texts.4' => 'A breakdown, an illness, a funeral: the unexpected always comes. Little by little, set aside one month of expenses, then three. With this cushion, the unexpected no longer turns into debt.',
+			'finances.wisdom.texts.5' => '“Beware of little expenses; a small leak will sink a great ship,” wrote Benjamin Franklin. A coffee every day, a useless subscription… and, the other way round, a small sum set aside every week. Both add up.',
+			'finances.wisdom.texts.6' => 'Before the month begins, give every coin a job: the tithe, savings, housing, food… until nothing is left without a purpose. A budget is not a prison: it is a decision made in advance, with a clear head.',
+			'finances.wisdom.texts.7' => 'Most well-off people live more simply than you would think: they spend less than they earn, for a long time, without trying to impress. Set your lifestyle not by other people\'s, but by what you have received.',
+			'finances.wisdom.texts.8' => 'The borrower works for the lender. Start by adding no more debt: no new loan, no purchase to pay for later. You don\'t get out of a hole by digging deeper.',
+			'finances.wisdom.texts.9' => 'List your debts from the smallest to the largest. Pay the minimum on all of them, and everything else on the smallest. Once it is paid off, add what you were giving it to the next one: the snowball grows, and each victory encourages the next.',
+			'finances.wisdom.texts.10' => 'Contentment is not having everything, but being at peace with what God gives today. Jeremiah Burroughs called it a “rare jewel”: it frees you from purchases that promise happiness and protects you from debts that steal it.',
+			'finances.wisdom.texts.11' => 'John Wesley summed up the use of money in three rules: gain all you can, honestly; save all you can, without waste; give all you can. Diligent work feeds the other two.',
+			'finances.wisdom.practices.0' => 'Note every entry: it is your steward\'s report.',
+			'finances.wisdom.practices.1' => 'As soon as an income is noted, the tithe due shows: give it before anything else.',
+			'finances.wisdom.practices.2' => 'Note your offerings too: they count in your month summary.',
+			'finances.wisdom.practices.3' => 'Set your savings goal in “My commitments”, and note each sum set aside as “Savings”.',
+			'finances.wisdom.practices.4' => 'Make this cushion your first savings, and only touch it for a real emergency (“Withdrawal”).',
+			'finances.wisdom.practices.5' => 'Look at “Spent” in “Money in and out”: the small lines make the big sums.',
+			'finances.wisdom.practices.6' => 'At the start of the month, give each envelope an amount; the next month takes them over.',
+			'finances.wisdom.practices.7' => 'Keep “Left this month” above zero.',
+			'finances.wisdom.practices.8' => 'In “Debts”, tick the first of the 6 steps: “List all my debts”.',
+			'finances.wisdom.practices.9' => 'In “Debts”, the smallest comes first: note each of your repayments.',
+			'finances.wisdom.practices.10' => 'Before a purchase that is in no envelope, wait a day and pray.',
+			'finances.wisdom.practices.11' => 'Each month, open your summary: giving, saving and spending are on the same page.',
+			'finances.wisdom.verses.0' => '“The earth is the LORD’s, and the fulness thereof; the world, and they that dwell therein.”',
+			'finances.wisdom.verses.1' => '“Honour the LORD with thy substance, and with the firstfruits of all thine increase…”',
+			'finances.wisdom.verses.2' => '“Every man according as he purposeth in his heart, so let him give; not grudgingly, or of necessity: for God loveth a cheerful giver.”',
+			'finances.wisdom.verses.3' => '“There is treasure to be desired and oil in the dwelling of the wise; but a foolish man spendeth it up.”',
+			'finances.wisdom.verses.4' => '“The ants are a people not strong, yet they prepare their meat in the summer…”',
+			'finances.wisdom.verses.5' => '“Wealth gotten by vanity shall be diminished: but he that gathereth by labour shall increase.”',
+			'finances.wisdom.verses.6' => '“For which of you, intending to build a tower, sitteth not down first, and counteth the cost, whether he have sufficient to finish it?”',
+			'finances.wisdom.verses.7' => '“And he said unto them, Take heed, and beware of covetousness: for a man’s life consisteth not in the abundance of the things which he possesseth.”',
+			'finances.wisdom.verses.8' => '“The rich ruleth over the poor, and the borrower is servant to the lender.”',
+			'finances.wisdom.verses.9' => '“The wicked borroweth, and payeth not again: but the righteous sheweth mercy, and giveth.”',
+			'finances.wisdom.verses.10' => '“But godliness with contentment is great gain.”',
+			'finances.wisdom.verses.11' => '“He becometh poor that dealeth with a slack hand: but the hand of the diligent maketh rich.”',
+			'finances.wisdom.refs.0' => 'Psalm 24:1',
+			'finances.wisdom.refs.1' => 'Proverbs 3:9',
+			'finances.wisdom.refs.2' => '2 Corinthians 9:7',
+			'finances.wisdom.refs.3' => 'Proverbs 21:20',
+			'finances.wisdom.refs.4' => 'Proverbs 30:25',
+			'finances.wisdom.refs.5' => 'Proverbs 13:11',
+			'finances.wisdom.refs.6' => 'Luke 14:28',
+			'finances.wisdom.refs.7' => 'Luke 12:15',
+			'finances.wisdom.refs.8' => 'Proverbs 22:7',
+			'finances.wisdom.refs.9' => 'Psalm 37:21',
+			'finances.wisdom.refs.10' => '1 Timothy 6:6',
+			'finances.wisdom.refs.11' => 'Proverbs 10:4',
 			'fasts.title' => 'My fasts',
 			'fasts.intro' => 'Set yourself apart for God: choose your fast and what you fast for. Each day kept counts in your report.',
 			'fasts.moreSubtitle' => 'Full or partial fast, counted each day',
@@ -8147,6 +8323,8 @@ extension on TranslationsEn {
 			'journey.steps.lyricsShared.title' => 'A song shared',
 			'journey.steps.lyricsShared.text' => 'Share the words of a hymn.',
 			'journey.steps.firstSoul.title' => 'Sower',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.firstSoul.text' => 'Follow your first soul.',
 			'journey.steps.tenSouls.title' => 'Ten souls followed',
 			'journey.steps.tenSouls.text' => 'Follow 10 people in soul follow-up.',
@@ -8220,8 +8398,6 @@ extension on TranslationsEn {
 			'menu.discover' => 'Discover',
 			'menu.seeProfile' => 'See my profile',
 			'me.title' => 'My profile',
-			_ => null,
-		} ?? switch (path) {
 			'me.firstDay' => 'Fill in your first report: your streak starts today.',
 			'me.edit' => 'Edit my profile',
 			'me.journey' => 'My journey',

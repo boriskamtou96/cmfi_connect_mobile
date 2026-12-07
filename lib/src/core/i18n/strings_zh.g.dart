@@ -2023,6 +2023,7 @@ class _Translations$finances$zh extends Translations$finances$fr {
 	@override String get amen => '阿们';
 	@override late final _Translations$finances$report$zh report = _Translations$finances$report$zh._(_root);
 	@override String get seeReport => '查看本月总结';
+	@override late final _Translations$finances$wisdom$zh wisdom = _Translations$finances$wisdom$zh._(_root);
 }
 
 // Path: fasts
@@ -4140,6 +4141,93 @@ class _Translations$finances$report$zh extends Translations$finances$report$fr {
 	);
 }
 
+// Path: finances.wisdom
+class _Translations$finances$wisdom$zh extends Translations$finances$wisdom$fr {
+	_Translations$finances$wisdom$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '理财智慧';
+	@override String get intro => '来自圣经和伟大作者、经过验证的原则，用我们自己的话说出：忠心奉献、储蓄、走出债务、好好管理。';
+	@override String get today => '今日原则';
+	@override String todayLine({required Object title}) => '今天：${title}';
+	@override late final _Translations$finances$wisdom$themes$zh themes = _Translations$finances$wisdom$themes$zh._(_root);
+	@override String inspiredBy({required Object author}) => '启发自 ${author}';
+	@override String get inApp => '在应用中';
+	@override String get source => '经文：新标点和合本';
+	@override List<String> get titles => [
+		'一切都属于神',
+		'神为先',
+		'乐意奉献',
+		'紧随神之后储蓄',
+		'为意外准备一个缓冲',
+		'小钱也重要',
+		'每一块钱都有任务',
+		'量入为出，低于所能',
+		'不再借新债',
+		'滚雪球',
+		'知足',
+		'赚取、储蓄、奉献',
+	];
+	@override List<String> get texts => [
+		'你不是钱的主人，而是它的管家。你所赚的是神托付给你的，每一笔花费都是奉祂名作出的决定。用心管理，本身就是敬拜。',
+		'收入到账的那一天，先把十一分出来，在房租之前，在购物之前。我们先给什么，显明我们信靠谁；用剩下的来给，往往最后就不够了。',
+		'神看重的是心，多于数目。美国实业家 R. G. LeTourneau 最后把收入的 90% 奉献出去；他常说神的铲子比他的大。要甘心地给，像撒种一样。',
+		'《The Richest Man in Babylon》的第一个秘诀：你所赚的每一笔，都要留一部分给自己。在神之后，花钱之前，从每笔收入中固定存下一部分。剩下的拿去花，存下的会增长。',
+		'车坏了、生病了、办丧事：意外总会来。一点一点地存下一个月的开销，再存到三个月。有了这个缓冲，意外就不再变成债务。',
+		'富兰克林写道：“当心小开销；小小的漏洞能使大船沉没。”每天一杯咖啡、一个没用的订阅……反过来，每周存下一小笔钱。两者都会累积起来。',
+		'每个月开始之前，给每一块钱一个任务：十一、储蓄、住房、食物……直到没有一块钱没有去处。预算不是牢笼，而是事先冷静作出的决定。',
+		'大多数富足的人，生活比人想象的更简朴：他们长期花得比赚得少，不追求排场。不要按别人的生活来定你的生活水平，而要按你所得着的。',
+		'欠债的为债主工作。先从不再增加债务开始：不借新贷款，不买以后才付钱的东西。在坑里继续挖，是出不来的。',
+		'把你的债务从最小排到最大。每笔都付最低额，其余全部用来还最小的一笔。还清之后，把原来还它的钱加到下一笔：雪球越滚越大，每一次得胜都激励下一次。',
+		'知足不是拥有一切，而是对神今天所赐的感到平安。Jeremiah Burroughs 称之为“稀有的珍宝”：它使人脱离那些许诺幸福的购物，也保护人不被偷走幸福的债务所困。',
+		'约翰·卫斯理把用钱之道总结为三条：尽你所能地诚实赚取；尽你所能地储蓄，不浪费；尽你所能地奉献。殷勤的工作滋养另外两条。',
+	];
+	@override List<String> get practices => [
+		'记下每一笔收支：这是你作管家的汇报。',
+		'一记下收入，应付的十一就会显示：先交上它，再做别的。',
+		'也记下你的奉献：它们计入你的本月总结。',
+		'在“我的承诺”中设定储蓄目标，把每一笔存款记为“储蓄”。',
+		'把这个缓冲作为你的第一笔储蓄，只在真正意外时动用（“取出”）。',
+		'看看“收入与支出”中的“花费”：小小的几行汇成大数目。',
+		'月初给每个信封定一个金额；下个月会沿用。',
+		'让“本月剩余”保持在零以上。',
+		'在“债务”中勾选 6 个步骤中的第一个：“列出我所有的债务”。',
+		'在“债务”中，最小的排在最前：记下你的每一次还款。',
+		'买任何信封里都没有的东西之前，等一天，并且祷告。',
+		'每个月打开你的总结：奉献、储蓄和花费都在同一页上。',
+	];
+	@override List<String> get verses => [
+		'“地和其中所充满的，世界和住在其间的，都属耶和华。”',
+		'“你要以财物和一切初熟的土产尊荣耶和华。”',
+		'“各人要随本心所酌定的，不要作难，不要勉强，因为捐得乐意的人是神所喜爱的。”',
+		'“智慧人家中积蓄宝物膏油；愚昧人随得来随吞下。”',
+		'“蚂蚁是无力之类，却在夏天预备粮食。”',
+		'“不劳而得之财必然消耗；勤劳积蓄的，必见加增。”',
+		'“你们哪一个要盖一座楼，不先坐下算计花费，能盖成不能呢？”',
+		'“于是对众人说：「你们要谨慎自守，免去一切的贪心，因为人的生命不在乎家道丰富。」”',
+		'“富户管辖穷人；欠债的是债主的仆人。”',
+		'“恶人借贷而不偿还；义人却恩待人，并且施舍。”',
+		'“然而，敬虔加上知足的心便是大利了…”',
+		'“手懒的，要受贫穷；手勤的，却要富足。”',
+	];
+	@override List<String> get refs => [
+		'诗篇 24:1',
+		'箴言 3:9',
+		'哥林多后书 9:7',
+		'箴言 21:20',
+		'箴言 30:25',
+		'箴言 13:11',
+		'路加福音 14:28',
+		'路加福音 12:15',
+		'箴言 22:7',
+		'诗篇 37:21',
+		'提摩太前书 6:6',
+		'箴言 10:4',
+	];
+}
+
 // Path: journey.groups
 class _Translations$journey$groups$zh extends Translations$journey$groups$fr {
 	_Translations$journey$groups$zh._(TranslationsZh root) : this._root = root, super.internal(root);
@@ -4868,6 +4956,21 @@ class _Translations$bible$v2$aroundPage$zh extends Translations$bible$v2$aroundP
 	);
 	@override String get review => '复习';
 	@override String get learn => '背下来';
+}
+
+// Path: finances.wisdom.themes
+class _Translations$finances$wisdom$themes$zh extends Translations$finances$wisdom$themes$fr {
+	_Translations$finances$wisdom$themes$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get all => '全部';
+	@override String get heart => '心';
+	@override String get give => '奉献';
+	@override String get save => '储蓄';
+	@override String get spend => '花费';
+	@override String get debt => '债务';
 }
 
 // Path: journey.steps.firstReport
@@ -7897,6 +8000,79 @@ extension on TranslationsZh {
 			'finances.report.brand' => 'CMFI Connect · 我的财务',
 			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '已还清 ${n} 笔', ), 
 			'finances.seeReport' => '查看本月总结',
+			'finances.wisdom.title' => '理财智慧',
+			'finances.wisdom.intro' => '来自圣经和伟大作者、经过验证的原则，用我们自己的话说出：忠心奉献、储蓄、走出债务、好好管理。',
+			'finances.wisdom.today' => '今日原则',
+			'finances.wisdom.todayLine' => ({required Object title}) => '今天：${title}',
+			'finances.wisdom.themes.all' => '全部',
+			'finances.wisdom.themes.heart' => '心',
+			'finances.wisdom.themes.give' => '奉献',
+			'finances.wisdom.themes.save' => '储蓄',
+			'finances.wisdom.themes.spend' => '花费',
+			'finances.wisdom.themes.debt' => '债务',
+			'finances.wisdom.inspiredBy' => ({required Object author}) => '启发自 ${author}',
+			'finances.wisdom.inApp' => '在应用中',
+			'finances.wisdom.source' => '经文：新标点和合本',
+			'finances.wisdom.titles.0' => '一切都属于神',
+			'finances.wisdom.titles.1' => '神为先',
+			'finances.wisdom.titles.2' => '乐意奉献',
+			'finances.wisdom.titles.3' => '紧随神之后储蓄',
+			'finances.wisdom.titles.4' => '为意外准备一个缓冲',
+			'finances.wisdom.titles.5' => '小钱也重要',
+			'finances.wisdom.titles.6' => '每一块钱都有任务',
+			'finances.wisdom.titles.7' => '量入为出，低于所能',
+			'finances.wisdom.titles.8' => '不再借新债',
+			'finances.wisdom.titles.9' => '滚雪球',
+			'finances.wisdom.titles.10' => '知足',
+			'finances.wisdom.titles.11' => '赚取、储蓄、奉献',
+			'finances.wisdom.texts.0' => '你不是钱的主人，而是它的管家。你所赚的是神托付给你的，每一笔花费都是奉祂名作出的决定。用心管理，本身就是敬拜。',
+			'finances.wisdom.texts.1' => '收入到账的那一天，先把十一分出来，在房租之前，在购物之前。我们先给什么，显明我们信靠谁；用剩下的来给，往往最后就不够了。',
+			'finances.wisdom.texts.2' => '神看重的是心，多于数目。美国实业家 R. G. LeTourneau 最后把收入的 90% 奉献出去；他常说神的铲子比他的大。要甘心地给，像撒种一样。',
+			'finances.wisdom.texts.3' => '《The Richest Man in Babylon》的第一个秘诀：你所赚的每一笔，都要留一部分给自己。在神之后，花钱之前，从每笔收入中固定存下一部分。剩下的拿去花，存下的会增长。',
+			'finances.wisdom.texts.4' => '车坏了、生病了、办丧事：意外总会来。一点一点地存下一个月的开销，再存到三个月。有了这个缓冲，意外就不再变成债务。',
+			'finances.wisdom.texts.5' => '富兰克林写道：“当心小开销；小小的漏洞能使大船沉没。”每天一杯咖啡、一个没用的订阅……反过来，每周存下一小笔钱。两者都会累积起来。',
+			'finances.wisdom.texts.6' => '每个月开始之前，给每一块钱一个任务：十一、储蓄、住房、食物……直到没有一块钱没有去处。预算不是牢笼，而是事先冷静作出的决定。',
+			'finances.wisdom.texts.7' => '大多数富足的人，生活比人想象的更简朴：他们长期花得比赚得少，不追求排场。不要按别人的生活来定你的生活水平，而要按你所得着的。',
+			'finances.wisdom.texts.8' => '欠债的为债主工作。先从不再增加债务开始：不借新贷款，不买以后才付钱的东西。在坑里继续挖，是出不来的。',
+			'finances.wisdom.texts.9' => '把你的债务从最小排到最大。每笔都付最低额，其余全部用来还最小的一笔。还清之后，把原来还它的钱加到下一笔：雪球越滚越大，每一次得胜都激励下一次。',
+			'finances.wisdom.texts.10' => '知足不是拥有一切，而是对神今天所赐的感到平安。Jeremiah Burroughs 称之为“稀有的珍宝”：它使人脱离那些许诺幸福的购物，也保护人不被偷走幸福的债务所困。',
+			'finances.wisdom.texts.11' => '约翰·卫斯理把用钱之道总结为三条：尽你所能地诚实赚取；尽你所能地储蓄，不浪费；尽你所能地奉献。殷勤的工作滋养另外两条。',
+			'finances.wisdom.practices.0' => '记下每一笔收支：这是你作管家的汇报。',
+			'finances.wisdom.practices.1' => '一记下收入，应付的十一就会显示：先交上它，再做别的。',
+			'finances.wisdom.practices.2' => '也记下你的奉献：它们计入你的本月总结。',
+			'finances.wisdom.practices.3' => '在“我的承诺”中设定储蓄目标，把每一笔存款记为“储蓄”。',
+			'finances.wisdom.practices.4' => '把这个缓冲作为你的第一笔储蓄，只在真正意外时动用（“取出”）。',
+			'finances.wisdom.practices.5' => '看看“收入与支出”中的“花费”：小小的几行汇成大数目。',
+			'finances.wisdom.practices.6' => '月初给每个信封定一个金额；下个月会沿用。',
+			'finances.wisdom.practices.7' => '让“本月剩余”保持在零以上。',
+			'finances.wisdom.practices.8' => '在“债务”中勾选 6 个步骤中的第一个：“列出我所有的债务”。',
+			'finances.wisdom.practices.9' => '在“债务”中，最小的排在最前：记下你的每一次还款。',
+			'finances.wisdom.practices.10' => '买任何信封里都没有的东西之前，等一天，并且祷告。',
+			'finances.wisdom.practices.11' => '每个月打开你的总结：奉献、储蓄和花费都在同一页上。',
+			'finances.wisdom.verses.0' => '“地和其中所充满的，世界和住在其间的，都属耶和华。”',
+			'finances.wisdom.verses.1' => '“你要以财物和一切初熟的土产尊荣耶和华。”',
+			'finances.wisdom.verses.2' => '“各人要随本心所酌定的，不要作难，不要勉强，因为捐得乐意的人是神所喜爱的。”',
+			'finances.wisdom.verses.3' => '“智慧人家中积蓄宝物膏油；愚昧人随得来随吞下。”',
+			'finances.wisdom.verses.4' => '“蚂蚁是无力之类，却在夏天预备粮食。”',
+			'finances.wisdom.verses.5' => '“不劳而得之财必然消耗；勤劳积蓄的，必见加增。”',
+			'finances.wisdom.verses.6' => '“你们哪一个要盖一座楼，不先坐下算计花费，能盖成不能呢？”',
+			'finances.wisdom.verses.7' => '“于是对众人说：「你们要谨慎自守，免去一切的贪心，因为人的生命不在乎家道丰富。」”',
+			'finances.wisdom.verses.8' => '“富户管辖穷人；欠债的是债主的仆人。”',
+			'finances.wisdom.verses.9' => '“恶人借贷而不偿还；义人却恩待人，并且施舍。”',
+			'finances.wisdom.verses.10' => '“然而，敬虔加上知足的心便是大利了…”',
+			'finances.wisdom.verses.11' => '“手懒的，要受贫穷；手勤的，却要富足。”',
+			'finances.wisdom.refs.0' => '诗篇 24:1',
+			'finances.wisdom.refs.1' => '箴言 3:9',
+			'finances.wisdom.refs.2' => '哥林多后书 9:7',
+			'finances.wisdom.refs.3' => '箴言 21:20',
+			'finances.wisdom.refs.4' => '箴言 30:25',
+			'finances.wisdom.refs.5' => '箴言 13:11',
+			'finances.wisdom.refs.6' => '路加福音 14:28',
+			'finances.wisdom.refs.7' => '路加福音 12:15',
+			'finances.wisdom.refs.8' => '箴言 22:7',
+			'finances.wisdom.refs.9' => '诗篇 37:21',
+			'finances.wisdom.refs.10' => '提摩太前书 6:6',
+			'finances.wisdom.refs.11' => '箴言 10:4',
 			'fasts.title' => '我的禁食',
 			'fasts.intro' => '为神分别出来：选择你的禁食和代祷事项。每坚持一天都会计入你的报告。',
 			'fasts.moreSubtitle' => '完全或部分禁食，每天计入',
@@ -8000,6 +8176,8 @@ extension on TranslationsZh {
 			'journey.steps.lyricsShared.title' => '分享一首诗歌',
 			'journey.steps.lyricsShared.text' => '分享一首诗歌的歌词。',
 			'journey.steps.firstSoul.title' => '撒种的人',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.firstSoul.text' => '跟进你的第一个灵魂。',
 			'journey.steps.tenSouls.title' => '跟进十个灵魂',
 			'journey.steps.tenSouls.text' => '在灵魂跟进中跟进 10 个人。',
@@ -8073,8 +8251,6 @@ extension on TranslationsZh {
 			'menu.discover' => '探索',
 			'menu.seeProfile' => '查看我的资料',
 			'me.title' => '我的资料',
-			_ => null,
-		} ?? switch (path) {
 			'me.firstDay' => '填写你的第一份报告：你的连续记录从今天开始。',
 			'me.edit' => '编辑我的资料',
 			'me.journey' => '我的旅程',

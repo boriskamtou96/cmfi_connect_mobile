@@ -2102,6 +2102,7 @@ class _Translations$finances$de extends Translations$finances$fr {
 	@override String get amen => 'Amen';
 	@override late final _Translations$finances$report$de report = _Translations$finances$report$de._(_root);
 	@override String get seeReport => 'Monatsbilanz ansehen';
+	@override late final _Translations$finances$wisdom$de wisdom = _Translations$finances$wisdom$de._(_root);
 }
 
 // Path: fasts
@@ -4264,6 +4265,93 @@ class _Translations$finances$report$de extends Translations$finances$report$fr {
 	);
 }
 
+// Path: finances.wisdom
+class _Translations$finances$wisdom$de extends Translations$finances$wisdom$fr {
+	_Translations$finances$wisdom$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Weisheit im Umgang mit Geld';
+	@override String get intro => 'Bewährte Grundsätze aus der Bibel und von großen Autoren, mit unseren Worten gesagt: treu geben, sparen, aus den Schulden kommen und gut haushalten.';
+	@override String get today => 'Grundsatz des Tages';
+	@override String todayLine({required Object title}) => 'Heute: ${title}';
+	@override late final _Translations$finances$wisdom$themes$de themes = _Translations$finances$wisdom$themes$de._(_root);
+	@override String inspiredBy({required Object author}) => 'Angeregt von ${author}';
+	@override String get inApp => 'In der App';
+	@override String get source => 'Verse: Luther 1912';
+	@override List<String> get titles => [
+		'Alles gehört Gott',
+		'Gott zuerst',
+		'Fröhlich geben',
+		'Gleich nach Gott zurücklegen',
+		'Ein Polster für das Unerwartete',
+		'Kleine Beträge zählen',
+		'Jede Münze hat eine Aufgabe',
+		'Unter den eigenen Verhältnissen leben',
+		'Keine neuen Schulden',
+		'Der Schneeball',
+		'Genügsamkeit',
+		'Verdiene, spare, gib',
+	];
+	@override List<String> get texts => [
+		'Du bist nicht Eigentümer deines Geldes, sondern sein Verwalter. Was du verdienst, hat Gott dir anvertraut, und jede Ausgabe ist eine Entscheidung in seinem Namen. Sorgfältig damit umzugehen ist schon Anbetung.',
+		'Am Tag, an dem Geld hereinkommt, lege zuerst den Zehnten beiseite, vor der Miete, vor dem Einkauf. Was wir zuerst geben, zeigt, wem wir vertrauen; was wir vom Rest geben, fehlt am Ende oft.',
+		'Gott sieht mehr auf das Herz als auf den Betrag. R. G. LeTourneau, ein amerikanischer Unternehmer, gab schließlich 90 % seines Einkommens; er sagte gern, Gottes Schaufel sei größer als seine. Gib frei, so wie man sät.',
+		'Das erste Geheimnis aus The Richest Man in Babylon: Ein Teil von allem, was du verdienst, muss dir bleiben. Lege nach Gott einen festen Anteil jedes Einkommens zurück, bevor du ausgibst. Was übrig ist, wird ausgegeben; was zurückgelegt ist, wächst.',
+		'Eine Panne, eine Krankheit, ein Trauerfall: Das Unerwartete kommt immer. Lege nach und nach die Ausgaben eines Monats zurück, dann von drei. Mit diesem Polster wird das Unerwartete nicht mehr zur Schuld.',
+		'„Hüte dich vor kleinen Ausgaben; ein kleines Leck versenkt ein großes Schiff“, schrieb Benjamin Franklin. Ein Kaffee jeden Tag, ein unnötiges Abo… und umgekehrt eine kleine Summe, jede Woche zurückgelegt. Beides summiert sich.',
+		'Bevor der Monat beginnt, gib jeder Münze eine Aufgabe: der Zehnte, das Sparen, die Wohnung, das Essen… bis nichts mehr ohne Ziel bleibt. Ein Budget ist kein Gefängnis: Es ist eine Entscheidung, im Voraus und mit klarem Kopf getroffen.',
+		'Die meisten wohlhabenden Menschen leben einfacher, als man denkt: Sie geben lange weniger aus, als sie verdienen, ohne Eindruck machen zu wollen. Richte deinen Lebensstil nicht nach dem der anderen, sondern nach dem, was du empfangen hast.',
+		'Wer borgt, arbeitet für den, der leiht. Fang damit an, keine Schulden mehr hinzuzufügen: kein neuer Kredit, kein Kauf, der später zu bezahlen ist. Aus einem Loch kommt man nicht heraus, indem man weitergräbt.',
+		'Ordne deine Schulden von der kleinsten bis zur größten. Zahle überall das Minimum und alles Übrige auf die kleinste. Ist sie getilgt, gib das, was du für sie gezahlt hast, zusätzlich auf die nächste: Der Schneeball wächst, und jeder Sieg ermutigt zum nächsten.',
+		'Genügsamkeit heißt nicht, alles zu haben, sondern mit dem in Frieden zu sein, was Gott heute gibt. Jeremiah Burroughs nannte sie ein „seltenes Juwel“: Sie befreit von Käufen, die Glück versprechen, und schützt vor Schulden, die es rauben.',
+		'John Wesley fasste den Umgang mit Geld in drei Regeln: Verdiene, so viel du kannst, ehrlich; spare, so viel du kannst, ohne Verschwendung; gib, so viel du kannst. Fleißige Arbeit nährt die beiden anderen.',
+	];
+	@override List<String> get practices => [
+		'Notiere jede Bewegung: Das ist dein Bericht als Verwalter.',
+		'Sobald eine Einnahme notiert ist, erscheint der fällige Zehnte: Gib ihn vor allem anderen.',
+		'Notiere auch deine Opfer: Sie zählen in deiner Monatsbilanz.',
+		'Lege dein Sparziel in „Meine Verpflichtungen“ fest und notiere jede Rücklage als „Sparen“.',
+		'Mach dieses Polster zu deiner ersten Rücklage und rühre es nur für echte Notfälle an („Entnahme“).',
+		'Schau auf „Ausgegeben“ in „Einnahmen und Ausgaben“: Die kleinen Zeilen ergeben die großen Summen.',
+		'Gib zu Monatsbeginn jedem Umschlag einen Betrag; der nächste Monat übernimmt sie.',
+		'Halte „Übrig in diesem Monat“ über null.',
+		'Hake unter „Schulden“ den ersten der 6 Schritte ab: „Alle meine Schulden aufschreiben“.',
+		'Unter „Schulden“ kommt die kleinste zuerst: Notiere jede deiner Rückzahlungen.',
+		'Warte vor einem Kauf, der in keinem Umschlag steht, einen Tag und bete.',
+		'Öffne jeden Monat deine Bilanz: Geben, Sparen und Ausgeben stehen auf derselben Seite.',
+	];
+	@override List<String> get verses => [
+		'„Die Erde ist des HERRN und was darinnen ist, der Erdboden und was darauf wohnt.“',
+		'„Ehre den HERRN von deinem Gut und von den Erstlingen all deines Einkommens…“',
+		'„Ein jeglicher nach seiner Willkür, nicht mit Unwillen oder aus Zwang; denn einen fröhlichen Geber hat Gott lieb.“',
+		'„Im Hause des Weisen ist ein lieblicher Schatz und Öl; aber ein Narr verschlemmt es.“',
+		'„die Ameisen, ein schwaches Volk; dennoch schaffen sie im Sommer ihre Speise…“',
+		'„Reichtum wird wenig, wo man\'s vergeudet; was man aber zusammenhält, das wird groß.“',
+		'„Wer ist aber unter euch, der einen Turm bauen will, und sitzt nicht zuvor und überschlägt die Kosten, ob er\'s habe, hinauszuführen?“',
+		'„Und er sprach zu ihnen: Sehet zu und hütet euch vor dem Geiz; denn niemand lebt davon, daß er viele Güter hat.“',
+		'„Der Reiche herrscht über die Armen; und wer borgt, ist des Leihers Knecht.“',
+		'„Der Gottlose borgt und bezahlt nicht; der Gerechte aber ist barmherzig und gibt.“',
+		'„Es ist aber ein großer Gewinn, wer gottselig ist und lässet sich genügen.“',
+		'„Lässige Hand macht arm; aber der Fleißigen Hand macht reich.“',
+	];
+	@override List<String> get refs => [
+		'Psalm 24,1',
+		'Sprüche 3,9',
+		'2. Korinther 9,7',
+		'Sprüche 21,20',
+		'Sprüche 30,25',
+		'Sprüche 13,11',
+		'Lukas 14,28',
+		'Lukas 12,15',
+		'Sprüche 22,7',
+		'Psalm 37,21',
+		'1. Timotheus 6,6',
+		'Sprüche 10,4',
+	];
+}
+
 // Path: journey.groups
 class _Translations$journey$groups$de extends Translations$journey$groups$fr {
 	_Translations$journey$groups$de._(TranslationsDe root) : this._root = root, super.internal(root);
@@ -5014,6 +5102,21 @@ class _Translations$bible$v2$aroundPage$de extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'Wiederholen';
 	@override String get learn => 'Auswendig lernen';
+}
+
+// Path: finances.wisdom.themes
+class _Translations$finances$wisdom$themes$de extends Translations$finances$wisdom$themes$fr {
+	_Translations$finances$wisdom$themes$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get all => 'Alle';
+	@override String get heart => 'Das Herz';
+	@override String get give => 'Geben';
+	@override String get save => 'Sparen';
+	@override String get spend => 'Ausgeben';
+	@override String get debt => 'Schulden';
 }
 
 // Path: journey.steps.firstReport
@@ -8043,6 +8146,79 @@ extension on TranslationsDe {
 			'finances.report.brand' => 'CMFI Connect · Meine Finanzen',
 			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} beglichen', other: '${n} beglichen', ), 
 			'finances.seeReport' => 'Monatsbilanz ansehen',
+			'finances.wisdom.title' => 'Weisheit im Umgang mit Geld',
+			'finances.wisdom.intro' => 'Bewährte Grundsätze aus der Bibel und von großen Autoren, mit unseren Worten gesagt: treu geben, sparen, aus den Schulden kommen und gut haushalten.',
+			'finances.wisdom.today' => 'Grundsatz des Tages',
+			'finances.wisdom.todayLine' => ({required Object title}) => 'Heute: ${title}',
+			'finances.wisdom.themes.all' => 'Alle',
+			'finances.wisdom.themes.heart' => 'Das Herz',
+			'finances.wisdom.themes.give' => 'Geben',
+			'finances.wisdom.themes.save' => 'Sparen',
+			'finances.wisdom.themes.spend' => 'Ausgeben',
+			'finances.wisdom.themes.debt' => 'Schulden',
+			'finances.wisdom.inspiredBy' => ({required Object author}) => 'Angeregt von ${author}',
+			'finances.wisdom.inApp' => 'In der App',
+			'finances.wisdom.source' => 'Verse: Luther 1912',
+			'finances.wisdom.titles.0' => 'Alles gehört Gott',
+			'finances.wisdom.titles.1' => 'Gott zuerst',
+			'finances.wisdom.titles.2' => 'Fröhlich geben',
+			'finances.wisdom.titles.3' => 'Gleich nach Gott zurücklegen',
+			'finances.wisdom.titles.4' => 'Ein Polster für das Unerwartete',
+			'finances.wisdom.titles.5' => 'Kleine Beträge zählen',
+			'finances.wisdom.titles.6' => 'Jede Münze hat eine Aufgabe',
+			'finances.wisdom.titles.7' => 'Unter den eigenen Verhältnissen leben',
+			'finances.wisdom.titles.8' => 'Keine neuen Schulden',
+			'finances.wisdom.titles.9' => 'Der Schneeball',
+			'finances.wisdom.titles.10' => 'Genügsamkeit',
+			'finances.wisdom.titles.11' => 'Verdiene, spare, gib',
+			'finances.wisdom.texts.0' => 'Du bist nicht Eigentümer deines Geldes, sondern sein Verwalter. Was du verdienst, hat Gott dir anvertraut, und jede Ausgabe ist eine Entscheidung in seinem Namen. Sorgfältig damit umzugehen ist schon Anbetung.',
+			'finances.wisdom.texts.1' => 'Am Tag, an dem Geld hereinkommt, lege zuerst den Zehnten beiseite, vor der Miete, vor dem Einkauf. Was wir zuerst geben, zeigt, wem wir vertrauen; was wir vom Rest geben, fehlt am Ende oft.',
+			'finances.wisdom.texts.2' => 'Gott sieht mehr auf das Herz als auf den Betrag. R. G. LeTourneau, ein amerikanischer Unternehmer, gab schließlich 90 % seines Einkommens; er sagte gern, Gottes Schaufel sei größer als seine. Gib frei, so wie man sät.',
+			'finances.wisdom.texts.3' => 'Das erste Geheimnis aus The Richest Man in Babylon: Ein Teil von allem, was du verdienst, muss dir bleiben. Lege nach Gott einen festen Anteil jedes Einkommens zurück, bevor du ausgibst. Was übrig ist, wird ausgegeben; was zurückgelegt ist, wächst.',
+			'finances.wisdom.texts.4' => 'Eine Panne, eine Krankheit, ein Trauerfall: Das Unerwartete kommt immer. Lege nach und nach die Ausgaben eines Monats zurück, dann von drei. Mit diesem Polster wird das Unerwartete nicht mehr zur Schuld.',
+			'finances.wisdom.texts.5' => '„Hüte dich vor kleinen Ausgaben; ein kleines Leck versenkt ein großes Schiff“, schrieb Benjamin Franklin. Ein Kaffee jeden Tag, ein unnötiges Abo… und umgekehrt eine kleine Summe, jede Woche zurückgelegt. Beides summiert sich.',
+			'finances.wisdom.texts.6' => 'Bevor der Monat beginnt, gib jeder Münze eine Aufgabe: der Zehnte, das Sparen, die Wohnung, das Essen… bis nichts mehr ohne Ziel bleibt. Ein Budget ist kein Gefängnis: Es ist eine Entscheidung, im Voraus und mit klarem Kopf getroffen.',
+			'finances.wisdom.texts.7' => 'Die meisten wohlhabenden Menschen leben einfacher, als man denkt: Sie geben lange weniger aus, als sie verdienen, ohne Eindruck machen zu wollen. Richte deinen Lebensstil nicht nach dem der anderen, sondern nach dem, was du empfangen hast.',
+			'finances.wisdom.texts.8' => 'Wer borgt, arbeitet für den, der leiht. Fang damit an, keine Schulden mehr hinzuzufügen: kein neuer Kredit, kein Kauf, der später zu bezahlen ist. Aus einem Loch kommt man nicht heraus, indem man weitergräbt.',
+			'finances.wisdom.texts.9' => 'Ordne deine Schulden von der kleinsten bis zur größten. Zahle überall das Minimum und alles Übrige auf die kleinste. Ist sie getilgt, gib das, was du für sie gezahlt hast, zusätzlich auf die nächste: Der Schneeball wächst, und jeder Sieg ermutigt zum nächsten.',
+			'finances.wisdom.texts.10' => 'Genügsamkeit heißt nicht, alles zu haben, sondern mit dem in Frieden zu sein, was Gott heute gibt. Jeremiah Burroughs nannte sie ein „seltenes Juwel“: Sie befreit von Käufen, die Glück versprechen, und schützt vor Schulden, die es rauben.',
+			'finances.wisdom.texts.11' => 'John Wesley fasste den Umgang mit Geld in drei Regeln: Verdiene, so viel du kannst, ehrlich; spare, so viel du kannst, ohne Verschwendung; gib, so viel du kannst. Fleißige Arbeit nährt die beiden anderen.',
+			'finances.wisdom.practices.0' => 'Notiere jede Bewegung: Das ist dein Bericht als Verwalter.',
+			'finances.wisdom.practices.1' => 'Sobald eine Einnahme notiert ist, erscheint der fällige Zehnte: Gib ihn vor allem anderen.',
+			'finances.wisdom.practices.2' => 'Notiere auch deine Opfer: Sie zählen in deiner Monatsbilanz.',
+			'finances.wisdom.practices.3' => 'Lege dein Sparziel in „Meine Verpflichtungen“ fest und notiere jede Rücklage als „Sparen“.',
+			'finances.wisdom.practices.4' => 'Mach dieses Polster zu deiner ersten Rücklage und rühre es nur für echte Notfälle an („Entnahme“).',
+			'finances.wisdom.practices.5' => 'Schau auf „Ausgegeben“ in „Einnahmen und Ausgaben“: Die kleinen Zeilen ergeben die großen Summen.',
+			'finances.wisdom.practices.6' => 'Gib zu Monatsbeginn jedem Umschlag einen Betrag; der nächste Monat übernimmt sie.',
+			'finances.wisdom.practices.7' => 'Halte „Übrig in diesem Monat“ über null.',
+			'finances.wisdom.practices.8' => 'Hake unter „Schulden“ den ersten der 6 Schritte ab: „Alle meine Schulden aufschreiben“.',
+			'finances.wisdom.practices.9' => 'Unter „Schulden“ kommt die kleinste zuerst: Notiere jede deiner Rückzahlungen.',
+			'finances.wisdom.practices.10' => 'Warte vor einem Kauf, der in keinem Umschlag steht, einen Tag und bete.',
+			'finances.wisdom.practices.11' => 'Öffne jeden Monat deine Bilanz: Geben, Sparen und Ausgeben stehen auf derselben Seite.',
+			'finances.wisdom.verses.0' => '„Die Erde ist des HERRN und was darinnen ist, der Erdboden und was darauf wohnt.“',
+			'finances.wisdom.verses.1' => '„Ehre den HERRN von deinem Gut und von den Erstlingen all deines Einkommens…“',
+			'finances.wisdom.verses.2' => '„Ein jeglicher nach seiner Willkür, nicht mit Unwillen oder aus Zwang; denn einen fröhlichen Geber hat Gott lieb.“',
+			'finances.wisdom.verses.3' => '„Im Hause des Weisen ist ein lieblicher Schatz und Öl; aber ein Narr verschlemmt es.“',
+			'finances.wisdom.verses.4' => '„die Ameisen, ein schwaches Volk; dennoch schaffen sie im Sommer ihre Speise…“',
+			'finances.wisdom.verses.5' => '„Reichtum wird wenig, wo man\'s vergeudet; was man aber zusammenhält, das wird groß.“',
+			'finances.wisdom.verses.6' => '„Wer ist aber unter euch, der einen Turm bauen will, und sitzt nicht zuvor und überschlägt die Kosten, ob er\'s habe, hinauszuführen?“',
+			'finances.wisdom.verses.7' => '„Und er sprach zu ihnen: Sehet zu und hütet euch vor dem Geiz; denn niemand lebt davon, daß er viele Güter hat.“',
+			'finances.wisdom.verses.8' => '„Der Reiche herrscht über die Armen; und wer borgt, ist des Leihers Knecht.“',
+			'finances.wisdom.verses.9' => '„Der Gottlose borgt und bezahlt nicht; der Gerechte aber ist barmherzig und gibt.“',
+			'finances.wisdom.verses.10' => '„Es ist aber ein großer Gewinn, wer gottselig ist und lässet sich genügen.“',
+			'finances.wisdom.verses.11' => '„Lässige Hand macht arm; aber der Fleißigen Hand macht reich.“',
+			'finances.wisdom.refs.0' => 'Psalm 24,1',
+			'finances.wisdom.refs.1' => 'Sprüche 3,9',
+			'finances.wisdom.refs.2' => '2. Korinther 9,7',
+			'finances.wisdom.refs.3' => 'Sprüche 21,20',
+			'finances.wisdom.refs.4' => 'Sprüche 30,25',
+			'finances.wisdom.refs.5' => 'Sprüche 13,11',
+			'finances.wisdom.refs.6' => 'Lukas 14,28',
+			'finances.wisdom.refs.7' => 'Lukas 12,15',
+			'finances.wisdom.refs.8' => 'Sprüche 22,7',
+			'finances.wisdom.refs.9' => 'Psalm 37,21',
+			'finances.wisdom.refs.10' => '1. Timotheus 6,6',
+			'finances.wisdom.refs.11' => 'Sprüche 10,4',
 			'fasts.title' => 'Mein Fasten',
 			'fasts.intro' => 'Sondere dich für Gott ab: Wähle dein Fasten und wofür du fastest. Jeder durchgehaltene Tag zählt in deinem Bericht.',
 			'fasts.moreSubtitle' => 'Volles oder teilweises Fasten, täglich gezählt',
@@ -8146,6 +8322,8 @@ extension on TranslationsDe {
 			'journey.steps.lyricsShared.title' => 'Ein geteiltes Lied',
 			'journey.steps.lyricsShared.text' => 'Den Text eines Liedes teilen.',
 			'journey.steps.firstSoul.title' => 'Sämann',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.firstSoul.text' => 'Deine erste Seele begleiten.',
 			'journey.steps.tenSouls.title' => 'Zehn begleitete Seelen',
 			'journey.steps.tenSouls.text' => '10 Menschen in der Seelenbegleitung begleiten.',
@@ -8219,8 +8397,6 @@ extension on TranslationsDe {
 			'menu.discover' => 'Entdecken',
 			'menu.seeProfile' => 'Mein Profil ansehen',
 			'me.title' => 'Mein Profil',
-			_ => null,
-		} ?? switch (path) {
 			'me.firstDay' => 'Fülle deinen ersten Bericht aus: Deine Serie beginnt heute.',
 			'me.edit' => 'Mein Profil bearbeiten',
 			'me.journey' => 'Mein Weg',

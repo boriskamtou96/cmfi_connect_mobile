@@ -3075,7 +3075,94 @@
         "other": "{n} settled"
       }
     },
-    "seeReport": "See the month summary"
+    "seeReport": "See the month summary",
+    "wisdom": {
+      "title": "Financial wisdom",
+      "intro": "Proven principles drawn from the Bible and great authors, in our own words: to give faithfully, save, get out of debt and manage well.",
+      "today": "Principle of the day",
+      "todayLine": "Today: {title}",
+      "themes": {
+        "all": "All",
+        "heart": "The heart",
+        "give": "Give",
+        "save": "Save",
+        "spend": "Spend",
+        "debt": "Debts"
+      },
+      "inspiredBy": "Inspired by {author}",
+      "inApp": "In the app",
+      "source": "Verses: King James Version",
+      "titles": [
+        "Everything belongs to God",
+        "God first",
+        "Give cheerfully",
+        "Set aside right after God",
+        "A cushion for the unexpected",
+        "Small amounts add up",
+        "Give every coin a job",
+        "Live below your means",
+        "No new debt",
+        "The snowball",
+        "Contentment",
+        "Earn, save, give"
+      ],
+      "texts": [
+        "You don't own your money; you manage it. What you earn is entrusted to you by God, and every expense is a decision made in his name. Managing it with care is already worship.",
+        "The day income arrives, set the tithe aside first, before the rent, before the shopping. What we give first shows whom we trust; what we give from the leftovers often ends up missing.",
+        "God looks at the heart more than the amount. R. G. LeTourneau, an American industrialist, ended up giving 90% of his income; he liked to say that God's shovel is bigger than his. Give freely, the way you sow.",
+        "The first secret of The Richest Man in Babylon: a part of everything you earn must stay with you. After God, set aside a fixed share of every income before spending. What is left gets spent; what is set aside grows.",
+        "A breakdown, an illness, a funeral: the unexpected always comes. Little by little, set aside one month of expenses, then three. With this cushion, the unexpected no longer turns into debt.",
+        "“Beware of little expenses; a small leak will sink a great ship,” wrote Benjamin Franklin. A coffee every day, a useless subscription… and, the other way round, a small sum set aside every week. Both add up.",
+        "Before the month begins, give every coin a job: the tithe, savings, housing, food… until nothing is left without a purpose. A budget is not a prison: it is a decision made in advance, with a clear head.",
+        "Most well-off people live more simply than you would think: they spend less than they earn, for a long time, without trying to impress. Set your lifestyle not by other people's, but by what you have received.",
+        "The borrower works for the lender. Start by adding no more debt: no new loan, no purchase to pay for later. You don't get out of a hole by digging deeper.",
+        "List your debts from the smallest to the largest. Pay the minimum on all of them, and everything else on the smallest. Once it is paid off, add what you were giving it to the next one: the snowball grows, and each victory encourages the next.",
+        "Contentment is not having everything, but being at peace with what God gives today. Jeremiah Burroughs called it a “rare jewel”: it frees you from purchases that promise happiness and protects you from debts that steal it.",
+        "John Wesley summed up the use of money in three rules: gain all you can, honestly; save all you can, without waste; give all you can. Diligent work feeds the other two."
+      ],
+      "practices": [
+        "Note every entry: it is your steward's report.",
+        "As soon as an income is noted, the tithe due shows: give it before anything else.",
+        "Note your offerings too: they count in your month summary.",
+        "Set your savings goal in “My commitments”, and note each sum set aside as “Savings”.",
+        "Make this cushion your first savings, and only touch it for a real emergency (“Withdrawal”).",
+        "Look at “Spent” in “Money in and out”: the small lines make the big sums.",
+        "At the start of the month, give each envelope an amount; the next month takes them over.",
+        "Keep “Left this month” above zero.",
+        "In “Debts”, tick the first of the 6 steps: “List all my debts”.",
+        "In “Debts”, the smallest comes first: note each of your repayments.",
+        "Before a purchase that is in no envelope, wait a day and pray.",
+        "Each month, open your summary: giving, saving and spending are on the same page."
+      ],
+      "verses": [
+        "“The earth is the LORD’s, and the fulness thereof; the world, and they that dwell therein.”",
+        "“Honour the LORD with thy substance, and with the firstfruits of all thine increase…”",
+        "“Every man according as he purposeth in his heart, so let him give; not grudgingly, or of necessity: for God loveth a cheerful giver.”",
+        "“There is treasure to be desired and oil in the dwelling of the wise; but a foolish man spendeth it up.”",
+        "“The ants are a people not strong, yet they prepare their meat in the summer…”",
+        "“Wealth gotten by vanity shall be diminished: but he that gathereth by labour shall increase.”",
+        "“For which of you, intending to build a tower, sitteth not down first, and counteth the cost, whether he have sufficient to finish it?”",
+        "“And he said unto them, Take heed, and beware of covetousness: for a man’s life consisteth not in the abundance of the things which he possesseth.”",
+        "“The rich ruleth over the poor, and the borrower is servant to the lender.”",
+        "“The wicked borroweth, and payeth not again: but the righteous sheweth mercy, and giveth.”",
+        "“But godliness with contentment is great gain.”",
+        "“He becometh poor that dealeth with a slack hand: but the hand of the diligent maketh rich.”"
+      ],
+      "refs": [
+        "Psalm 24:1",
+        "Proverbs 3:9",
+        "2 Corinthians 9:7",
+        "Proverbs 21:20",
+        "Proverbs 30:25",
+        "Proverbs 13:11",
+        "Luke 14:28",
+        "Luke 12:15",
+        "Proverbs 22:7",
+        "Psalm 37:21",
+        "1 Timothy 6:6",
+        "Proverbs 10:4"
+      ]
+    }
   },
   "fasts": {
     "title": "My fasts",

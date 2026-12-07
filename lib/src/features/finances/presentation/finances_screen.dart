@@ -31,6 +31,7 @@ import '../../../core/widgets/sub_page.dart';
 import '../../../routing/app_router.dart';
 import '../application/finances.dart';
 import '../domain/finance.dart';
+import '../domain/finance_wisdom.dart';
 import 'commitments_screen.dart';
 import 'widgets/count_up.dart';
 import 'widgets/entry_sheet.dart';
@@ -355,6 +356,11 @@ class _MonthPage extends HookConsumerWidget {
                                     ),
                                     const Icon(AppIcons.chevronRight),
                                   ],
+                                ),
+                              ),
+                              _WisdomRow(
+                                onTap: () => context.router.push(
+                                  const FinanceWisdomRoute(),
                                 ),
                               ),
                               Column(
@@ -893,6 +899,58 @@ class _Entries extends HookWidget {
 
   static bool _incoming(EntryKind kind) =>
       kind == EntryKind.income || kind == EntryKind.withdrawal;
+}
+
+/// « Sagesse financière », with the title of the principle of the day.
+class _WisdomRow extends StatelessWidget {
+  const _WisdomRow({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t.finances.wisdom;
+    final text = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
+    final tone = AppModule.finances.tone(context);
+
+    return FinanceCard(
+      onTap: onTap,
+      child: Row(
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: AppColors.gold.withValues(alpha: .18),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(AppIcons.financeWisdom, color: tone.onSoft),
+          ),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  t.title,
+                  style: text.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                ),
+                Text(
+                  t.todayLine(title: t.titles[wisdomOfDay(DateTime.now())]),
+                  style: text.bodySmall?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const Icon(AppIcons.chevronRight),
+        ],
+      ),
+    );
+  }
 }
 
 /// An entry just noted: it opens into the list, lit in the module's soft

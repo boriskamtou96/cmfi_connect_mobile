@@ -2102,6 +2102,7 @@ class _Translations$finances$es extends Translations$finances$fr {
 	@override String get amen => 'Amén';
 	@override late final _Translations$finances$report$es report = _Translations$finances$report$es._(_root);
 	@override String get seeReport => 'Ver el balance del mes';
+	@override late final _Translations$finances$wisdom$es wisdom = _Translations$finances$wisdom$es._(_root);
 }
 
 // Path: fasts
@@ -4264,6 +4265,93 @@ class _Translations$finances$report$es extends Translations$finances$report$fr {
 	);
 }
 
+// Path: finances.wisdom
+class _Translations$finances$wisdom$es extends Translations$finances$wisdom$fr {
+	_Translations$finances$wisdom$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Sabiduría financiera';
+	@override String get intro => 'Principios probados, sacados de la Biblia y de grandes autores, dichos con nuestras palabras: para dar con fidelidad, ahorrar, salir de las deudas y administrar bien.';
+	@override String get today => 'Principio del día';
+	@override String todayLine({required Object title}) => 'Hoy: ${title}';
+	@override late final _Translations$finances$wisdom$themes$es themes = _Translations$finances$wisdom$themes$es._(_root);
+	@override String inspiredBy({required Object author}) => 'Inspirado en ${author}';
+	@override String get inApp => 'En la app';
+	@override String get source => 'Versículos: Reina-Valera 1909';
+	@override List<String> get titles => [
+		'Todo pertenece a Dios',
+		'Dios primero',
+		'Dar con alegría',
+		'Aparta justo después de Dios',
+		'Un colchón para lo imprevisto',
+		'Las pequeñas sumas cuentan',
+		'Cada moneda tiene su misión',
+		'Vivir por debajo de tus posibilidades',
+		'Ninguna deuda nueva',
+		'La bola de nieve',
+		'El contentamiento',
+		'Gana, ahorra, da',
+	];
+	@override List<String> get texts => [
+		'No eres dueño de tu dinero, eres su administrador. Lo que ganas te lo confía Dios, y cada gasto es una decisión tomada en su nombre. Administrarlo con cuidado ya es adorarle.',
+		'El día que llega un ingreso, aparta primero el diezmo, antes del alquiler, antes de la compra. Lo que damos primero muestra en quién confiamos; lo que damos de las sobras a menudo acaba faltando.',
+		'Dios mira el corazón más que la cantidad. R. G. LeTourneau, industrial estadounidense, llegó a dar el 90 % de sus ingresos; le gustaba decir que la pala de Dios es más grande que la suya. Da con libertad, como quien siembra.',
+		'El primer secreto de The Richest Man in Babylon: una parte de todo lo que ganas debe quedarse contigo. Después de Dios, aparta una parte fija de cada ingreso antes de gastar. Lo que queda se gasta; lo apartado crece.',
+		'Una avería, una enfermedad, un duelo: lo imprevisto siempre llega. Aparta, poco a poco, un mes de gastos, luego tres. Con este colchón, lo imprevisto ya no se convierte en deuda.',
+		'«Cuidado con los pequeños gastos; una pequeña vía de agua hunde un gran barco», escribió Benjamin Franklin. Un café cada día, una suscripción inútil… y, al revés, una pequeña suma apartada cada semana. Las dos cosas se suman.',
+		'Antes de que empiece el mes, da una misión a cada moneda: el diezmo, el ahorro, la vivienda, la comida… hasta que nada quede sin destino. Un presupuesto no es una cárcel: es una decisión tomada de antemano, con la cabeza fría.',
+		'La mayoría de las personas acomodadas viven con más sencillez de lo que se cree: gastan menos de lo que ganan, durante mucho tiempo, sin querer aparentar. Ajusta tu nivel de vida no al de los demás, sino a lo que has recibido.',
+		'El que toma prestado trabaja para el que presta. Empieza por no añadir ninguna deuda: ni crédito nuevo, ni compras para pagar después. No se sale de un hoyo cavando más.',
+		'Ordena tus deudas de la más pequeña a la más grande. Paga el mínimo en todas y todo lo demás en la más pequeña. Una vez saldada, suma lo que le dabas a la siguiente: la bola de nieve crece, y cada victoria anima a la siguiente.',
+		'El contentamiento no es tenerlo todo, sino estar en paz con lo que Dios da hoy. Jeremiah Burroughs lo llamaba una «joya rara»: libera de las compras que prometen felicidad y protege de las deudas que la roban.',
+		'John Wesley resumía el uso del dinero en tres reglas: gana todo lo que puedas, honradamente; ahorra todo lo que puedas, sin derrochar; da todo lo que puedas. El trabajo diligente alimenta las otras dos.',
+	];
+	@override List<String> get practices => [
+		'Anota cada movimiento: es tu informe de administrador.',
+		'En cuanto anotas un ingreso, aparece el diezmo debido: dalo antes que todo lo demás.',
+		'Anota también tus ofrendas: cuentan en tu balance del mes.',
+		'Fija tu meta de ahorro en «Mis compromisos» y anota cada suma apartada como «Ahorro».',
+		'Haz de este colchón tu primer ahorro y tócalo solo para un verdadero imprevisto («Retiro»).',
+		'Mira «Gastado» en «Entradas y salidas»: las pequeñas líneas hacen las grandes sumas.',
+		'Al principio del mes, da un monto a cada sobre; el mes siguiente los retoma.',
+		'Mantén «Queda este mes» por encima de cero.',
+		'En «Deudas», marca el primero de los 6 pasos: «Anotar todas mis deudas».',
+		'En «Deudas», la más pequeña va primero: anota cada uno de tus pagos.',
+		'Antes de una compra que no está en ningún sobre, espera un día y ora.',
+		'Cada mes, abre tu balance: dar, ahorrar y gastar están en la misma página.',
+	];
+	@override List<String> get verses => [
+		'«De Jehová es la tierra y su plenitud; el mundo, y los que en él habitan.»',
+		'«Honra á Jehová de tu sustancia, y de las primicias de todos tus frutos…»',
+		'«Cada uno dé como propuso en su corazón: no con tristeza, ó por necesidad; porque Dios ama el dador alegre.»',
+		'«Tesoro codiciable y pingüe hay en la casa del sabio; mas el hombre insensato lo disipará.»',
+		'«Las hormigas, pueblo no fuerte, y en el verano preparan su comida…»',
+		'«Disminuiránse las riquezas de vanidad: empero multiplicará el que allega con su mano.»',
+		'«Porque ¿cuál de vosotros, queriendo edificar una torre, no cuenta primero sentado los gastos, si tiene lo que necesita para acabarla?»',
+		'«Y díjoles: Mirad, y guardaos de toda avaricia; porque la vida del hombre no consiste en la abundancia de los bienes que posee.»',
+		'«El rico se enseñoreará de los pobres; y el que toma prestado, siervo es del que empresta.»',
+		'«El impío toma prestado, y no paga; mas el justo tiene misericordia, y da.»',
+		'«Empero grande granjería es la piedad con contentamiento.»',
+		'«La mano negligente hace pobre: mas la mano de los diligentes enriquece.»',
+	];
+	@override List<String> get refs => [
+		'Salmos 24:1',
+		'Proverbios 3:9',
+		'2 Corintios 9:7',
+		'Proverbios 21:20',
+		'Proverbios 30:25',
+		'Proverbios 13:11',
+		'Lucas 14:28',
+		'Lucas 12:15',
+		'Proverbios 22:7',
+		'Salmos 37:21',
+		'1 Timoteo 6:6',
+		'Proverbios 10:4',
+	];
+}
+
 // Path: journey.groups
 class _Translations$journey$groups$es extends Translations$journey$groups$fr {
 	_Translations$journey$groups$es._(TranslationsEs root) : this._root = root, super.internal(root);
@@ -5014,6 +5102,21 @@ class _Translations$bible$v2$aroundPage$es extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'Repasar';
 	@override String get learn => 'Aprender de memoria';
+}
+
+// Path: finances.wisdom.themes
+class _Translations$finances$wisdom$themes$es extends Translations$finances$wisdom$themes$fr {
+	_Translations$finances$wisdom$themes$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get all => 'Todo';
+	@override String get heart => 'El corazón';
+	@override String get give => 'Dar';
+	@override String get save => 'Ahorrar';
+	@override String get spend => 'Gastar';
+	@override String get debt => 'Deudas';
 }
 
 // Path: journey.steps.firstReport
@@ -8043,6 +8146,79 @@ extension on TranslationsEs {
 			'finances.report.brand' => 'CMFI Connect · Mis finanzas',
 			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} saldada', other: '${n} saldadas', ), 
 			'finances.seeReport' => 'Ver el balance del mes',
+			'finances.wisdom.title' => 'Sabiduría financiera',
+			'finances.wisdom.intro' => 'Principios probados, sacados de la Biblia y de grandes autores, dichos con nuestras palabras: para dar con fidelidad, ahorrar, salir de las deudas y administrar bien.',
+			'finances.wisdom.today' => 'Principio del día',
+			'finances.wisdom.todayLine' => ({required Object title}) => 'Hoy: ${title}',
+			'finances.wisdom.themes.all' => 'Todo',
+			'finances.wisdom.themes.heart' => 'El corazón',
+			'finances.wisdom.themes.give' => 'Dar',
+			'finances.wisdom.themes.save' => 'Ahorrar',
+			'finances.wisdom.themes.spend' => 'Gastar',
+			'finances.wisdom.themes.debt' => 'Deudas',
+			'finances.wisdom.inspiredBy' => ({required Object author}) => 'Inspirado en ${author}',
+			'finances.wisdom.inApp' => 'En la app',
+			'finances.wisdom.source' => 'Versículos: Reina-Valera 1909',
+			'finances.wisdom.titles.0' => 'Todo pertenece a Dios',
+			'finances.wisdom.titles.1' => 'Dios primero',
+			'finances.wisdom.titles.2' => 'Dar con alegría',
+			'finances.wisdom.titles.3' => 'Aparta justo después de Dios',
+			'finances.wisdom.titles.4' => 'Un colchón para lo imprevisto',
+			'finances.wisdom.titles.5' => 'Las pequeñas sumas cuentan',
+			'finances.wisdom.titles.6' => 'Cada moneda tiene su misión',
+			'finances.wisdom.titles.7' => 'Vivir por debajo de tus posibilidades',
+			'finances.wisdom.titles.8' => 'Ninguna deuda nueva',
+			'finances.wisdom.titles.9' => 'La bola de nieve',
+			'finances.wisdom.titles.10' => 'El contentamiento',
+			'finances.wisdom.titles.11' => 'Gana, ahorra, da',
+			'finances.wisdom.texts.0' => 'No eres dueño de tu dinero, eres su administrador. Lo que ganas te lo confía Dios, y cada gasto es una decisión tomada en su nombre. Administrarlo con cuidado ya es adorarle.',
+			'finances.wisdom.texts.1' => 'El día que llega un ingreso, aparta primero el diezmo, antes del alquiler, antes de la compra. Lo que damos primero muestra en quién confiamos; lo que damos de las sobras a menudo acaba faltando.',
+			'finances.wisdom.texts.2' => 'Dios mira el corazón más que la cantidad. R. G. LeTourneau, industrial estadounidense, llegó a dar el 90 % de sus ingresos; le gustaba decir que la pala de Dios es más grande que la suya. Da con libertad, como quien siembra.',
+			'finances.wisdom.texts.3' => 'El primer secreto de The Richest Man in Babylon: una parte de todo lo que ganas debe quedarse contigo. Después de Dios, aparta una parte fija de cada ingreso antes de gastar. Lo que queda se gasta; lo apartado crece.',
+			'finances.wisdom.texts.4' => 'Una avería, una enfermedad, un duelo: lo imprevisto siempre llega. Aparta, poco a poco, un mes de gastos, luego tres. Con este colchón, lo imprevisto ya no se convierte en deuda.',
+			'finances.wisdom.texts.5' => '«Cuidado con los pequeños gastos; una pequeña vía de agua hunde un gran barco», escribió Benjamin Franklin. Un café cada día, una suscripción inútil… y, al revés, una pequeña suma apartada cada semana. Las dos cosas se suman.',
+			'finances.wisdom.texts.6' => 'Antes de que empiece el mes, da una misión a cada moneda: el diezmo, el ahorro, la vivienda, la comida… hasta que nada quede sin destino. Un presupuesto no es una cárcel: es una decisión tomada de antemano, con la cabeza fría.',
+			'finances.wisdom.texts.7' => 'La mayoría de las personas acomodadas viven con más sencillez de lo que se cree: gastan menos de lo que ganan, durante mucho tiempo, sin querer aparentar. Ajusta tu nivel de vida no al de los demás, sino a lo que has recibido.',
+			'finances.wisdom.texts.8' => 'El que toma prestado trabaja para el que presta. Empieza por no añadir ninguna deuda: ni crédito nuevo, ni compras para pagar después. No se sale de un hoyo cavando más.',
+			'finances.wisdom.texts.9' => 'Ordena tus deudas de la más pequeña a la más grande. Paga el mínimo en todas y todo lo demás en la más pequeña. Una vez saldada, suma lo que le dabas a la siguiente: la bola de nieve crece, y cada victoria anima a la siguiente.',
+			'finances.wisdom.texts.10' => 'El contentamiento no es tenerlo todo, sino estar en paz con lo que Dios da hoy. Jeremiah Burroughs lo llamaba una «joya rara»: libera de las compras que prometen felicidad y protege de las deudas que la roban.',
+			'finances.wisdom.texts.11' => 'John Wesley resumía el uso del dinero en tres reglas: gana todo lo que puedas, honradamente; ahorra todo lo que puedas, sin derrochar; da todo lo que puedas. El trabajo diligente alimenta las otras dos.',
+			'finances.wisdom.practices.0' => 'Anota cada movimiento: es tu informe de administrador.',
+			'finances.wisdom.practices.1' => 'En cuanto anotas un ingreso, aparece el diezmo debido: dalo antes que todo lo demás.',
+			'finances.wisdom.practices.2' => 'Anota también tus ofrendas: cuentan en tu balance del mes.',
+			'finances.wisdom.practices.3' => 'Fija tu meta de ahorro en «Mis compromisos» y anota cada suma apartada como «Ahorro».',
+			'finances.wisdom.practices.4' => 'Haz de este colchón tu primer ahorro y tócalo solo para un verdadero imprevisto («Retiro»).',
+			'finances.wisdom.practices.5' => 'Mira «Gastado» en «Entradas y salidas»: las pequeñas líneas hacen las grandes sumas.',
+			'finances.wisdom.practices.6' => 'Al principio del mes, da un monto a cada sobre; el mes siguiente los retoma.',
+			'finances.wisdom.practices.7' => 'Mantén «Queda este mes» por encima de cero.',
+			'finances.wisdom.practices.8' => 'En «Deudas», marca el primero de los 6 pasos: «Anotar todas mis deudas».',
+			'finances.wisdom.practices.9' => 'En «Deudas», la más pequeña va primero: anota cada uno de tus pagos.',
+			'finances.wisdom.practices.10' => 'Antes de una compra que no está en ningún sobre, espera un día y ora.',
+			'finances.wisdom.practices.11' => 'Cada mes, abre tu balance: dar, ahorrar y gastar están en la misma página.',
+			'finances.wisdom.verses.0' => '«De Jehová es la tierra y su plenitud; el mundo, y los que en él habitan.»',
+			'finances.wisdom.verses.1' => '«Honra á Jehová de tu sustancia, y de las primicias de todos tus frutos…»',
+			'finances.wisdom.verses.2' => '«Cada uno dé como propuso en su corazón: no con tristeza, ó por necesidad; porque Dios ama el dador alegre.»',
+			'finances.wisdom.verses.3' => '«Tesoro codiciable y pingüe hay en la casa del sabio; mas el hombre insensato lo disipará.»',
+			'finances.wisdom.verses.4' => '«Las hormigas, pueblo no fuerte, y en el verano preparan su comida…»',
+			'finances.wisdom.verses.5' => '«Disminuiránse las riquezas de vanidad: empero multiplicará el que allega con su mano.»',
+			'finances.wisdom.verses.6' => '«Porque ¿cuál de vosotros, queriendo edificar una torre, no cuenta primero sentado los gastos, si tiene lo que necesita para acabarla?»',
+			'finances.wisdom.verses.7' => '«Y díjoles: Mirad, y guardaos de toda avaricia; porque la vida del hombre no consiste en la abundancia de los bienes que posee.»',
+			'finances.wisdom.verses.8' => '«El rico se enseñoreará de los pobres; y el que toma prestado, siervo es del que empresta.»',
+			'finances.wisdom.verses.9' => '«El impío toma prestado, y no paga; mas el justo tiene misericordia, y da.»',
+			'finances.wisdom.verses.10' => '«Empero grande granjería es la piedad con contentamiento.»',
+			'finances.wisdom.verses.11' => '«La mano negligente hace pobre: mas la mano de los diligentes enriquece.»',
+			'finances.wisdom.refs.0' => 'Salmos 24:1',
+			'finances.wisdom.refs.1' => 'Proverbios 3:9',
+			'finances.wisdom.refs.2' => '2 Corintios 9:7',
+			'finances.wisdom.refs.3' => 'Proverbios 21:20',
+			'finances.wisdom.refs.4' => 'Proverbios 30:25',
+			'finances.wisdom.refs.5' => 'Proverbios 13:11',
+			'finances.wisdom.refs.6' => 'Lucas 14:28',
+			'finances.wisdom.refs.7' => 'Lucas 12:15',
+			'finances.wisdom.refs.8' => 'Proverbios 22:7',
+			'finances.wisdom.refs.9' => 'Salmos 37:21',
+			'finances.wisdom.refs.10' => '1 Timoteo 6:6',
+			'finances.wisdom.refs.11' => 'Proverbios 10:4',
 			'fasts.title' => 'Mis ayunos',
 			'fasts.intro' => 'Apártate para Dios: elige tu ayuno y por qué ayunas. Cada día cumplido cuenta en tu informe.',
 			'fasts.moreSubtitle' => 'Ayuno completo o parcial, contado cada día',
@@ -8146,6 +8322,8 @@ extension on TranslationsEs {
 			'journey.steps.lyricsShared.title' => 'Un canto compartido',
 			'journey.steps.lyricsShared.text' => 'Compartir la letra de un himno.',
 			'journey.steps.firstSoul.title' => 'Sembrador',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.firstSoul.text' => 'Seguir a tu primera alma.',
 			'journey.steps.tenSouls.title' => 'Diez almas seguidas',
 			'journey.steps.tenSouls.text' => 'Seguir a 10 personas en el seguimiento de almas.',
@@ -8219,8 +8397,6 @@ extension on TranslationsEs {
 			'menu.discover' => 'Descubrir',
 			'menu.seeProfile' => 'Ver mi perfil',
 			'me.title' => 'Mi perfil',
-			_ => null,
-		} ?? switch (path) {
 			'me.firstDay' => 'Llena tu primer informe: tu racha empieza hoy.',
 			'me.edit' => 'Editar mi perfil',
 			'me.journey' => 'Mi camino',

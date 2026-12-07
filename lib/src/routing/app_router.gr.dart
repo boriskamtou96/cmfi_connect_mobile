@@ -1108,6 +1108,22 @@ class FinanceReportRouteArgs {
 }
 
 /// generated route for
+/// [FinanceWisdomScreen]
+class FinanceWisdomRoute extends PageRouteInfo<void> {
+  const FinanceWisdomRoute({List<PageRouteInfo>? children})
+    : super(FinanceWisdomRoute.name, initialChildren: children);
+
+  static const String name = 'FinanceWisdomRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const FinanceWisdomScreen();
+    },
+  );
+}
+
+/// generated route for
 /// [FinancesScreen]
 class FinancesRoute extends PageRouteInfo<void> {
   const FinancesRoute({List<PageRouteInfo>? children})

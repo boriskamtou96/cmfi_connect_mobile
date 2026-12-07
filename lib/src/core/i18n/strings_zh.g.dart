@@ -4375,6 +4375,28 @@ class _Translations$finances$advice$zh extends Translations$finances$advice$fr {
 	@override String get sourceWants => '来源：E. Warren 与 A. Warren Tyagi 的 50/30/20 法则，《All Your Worth》（2005）。';
 	@override String get sourceFood => '常见的参考值，没有单一来源。';
 	@override String get disclaimer => '这些是作者们的参考值，多来自北美：请按你的实际情况调整。';
+	@override String get give => '奉献';
+	@override String get save => '储蓄';
+	@override String get live => '生活';
+	@override String benchmark({required Object percent}) => '参考值 ${percent}';
+	@override String needsWants({required Object needs, required Object wants}) => '生活开销：需要 ${needs}，想要（外出、衣着）${wants}。';
+	@override String get rule503020 => '50/30/20 参考值：50% 用于需要，30% 用于想要，20% 用于储蓄。';
+	@override String get rule101080 => '10 · 10 · 80 参考值：奉献 10%，储蓄 10%，用 80% 生活。';
+	@override String saveMore({required Object percent}) => '你计划的储蓄不到 ${percent}：多迈一小步也有意义。';
+	@override String get understand => '了解这些参考值';
+	@override String get offerTitle => '为你的收入做一份建议计划？';
+	@override String get offerText => '按公认的参考值，把你的收入分到各个信封。应用之前，你可以随意修改。';
+	@override String get offerSee => '查看建议计划';
+	@override String get offerLater => '以后再说';
+	@override String get advisedIntro => '这是分配本月全部收入的一种方式。先改成你想要的，再应用。';
+	@override String get total => '合计';
+	@override String over100({required Object percent}) => '合计超过 100%：请减去 ${percent}。';
+	@override String get apply => '应用';
+	@override String get applied => '计划已应用';
+	@override String get needIncome => '建议计划分配的是本月收入：请先记下你的收入。';
+	@override String get noteIncome => '记下我的收入';
+	@override String fixedKept({required Object amount}) => '保留固定金额：${amount}';
+	@override String percentFor({required Object name}) => '百分比：${name}';
 }
 
 // Path: finances.categoryWords
@@ -8393,6 +8415,30 @@ extension on TranslationsZh {
 			'finances.advice.sourceWants' => '来源：E. Warren 与 A. Warren Tyagi 的 50/30/20 法则，《All Your Worth》（2005）。',
 			'finances.advice.sourceFood' => '常见的参考值，没有单一来源。',
 			'finances.advice.disclaimer' => '这些是作者们的参考值，多来自北美：请按你的实际情况调整。',
+			'finances.advice.give' => '奉献',
+			'finances.advice.save' => '储蓄',
+			'finances.advice.live' => '生活',
+			'finances.advice.benchmark' => ({required Object percent}) => '参考值 ${percent}',
+			'finances.advice.needsWants' => ({required Object needs, required Object wants}) => '生活开销：需要 ${needs}，想要（外出、衣着）${wants}。',
+			'finances.advice.rule503020' => '50/30/20 参考值：50% 用于需要，30% 用于想要，20% 用于储蓄。',
+			'finances.advice.rule101080' => '10 · 10 · 80 参考值：奉献 10%，储蓄 10%，用 80% 生活。',
+			'finances.advice.saveMore' => ({required Object percent}) => '你计划的储蓄不到 ${percent}：多迈一小步也有意义。',
+			'finances.advice.understand' => '了解这些参考值',
+			'finances.advice.offerTitle' => '为你的收入做一份建议计划？',
+			'finances.advice.offerText' => '按公认的参考值，把你的收入分到各个信封。应用之前，你可以随意修改。',
+			'finances.advice.offerSee' => '查看建议计划',
+			'finances.advice.offerLater' => '以后再说',
+			'finances.advice.advisedIntro' => '这是分配本月全部收入的一种方式。先改成你想要的，再应用。',
+			'finances.advice.total' => '合计',
+			_ => null,
+		} ?? switch (path) {
+			'finances.advice.over100' => ({required Object percent}) => '合计超过 100%：请减去 ${percent}。',
+			'finances.advice.apply' => '应用',
+			'finances.advice.applied' => '计划已应用',
+			'finances.advice.needIncome' => '建议计划分配的是本月收入：请先记下你的收入。',
+			'finances.advice.noteIncome' => '记下我的收入',
+			'finances.advice.fixedKept' => ({required Object amount}) => '保留固定金额：${amount}',
+			'finances.advice.percentFor' => ({required Object name}) => '百分比：${name}',
 			'finances.categoryWords.housing.0' => '房租',
 			'finances.categoryWords.housing.1' => '租金',
 			'finances.categoryWords.housing.2' => '住房',
@@ -8408,8 +8454,6 @@ extension on TranslationsZh {
 			'finances.categoryWords.transport.1' => '出租车',
 			'finances.categoryWords.transport.2' => '打车',
 			'finances.categoryWords.transport.3' => '油费',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categoryWords.transport.4' => '汽油',
 			'finances.categoryWords.transport.5' => '公交',
 			'finances.categoryWords.transport.6' => '地铁',
@@ -8900,6 +8944,8 @@ extension on TranslationsZh {
 			'tour.steps.reportsExport.title' => '导出你的汇报',
 			'tour.steps.reportsExport.text' => '按你选择的时间段，导出为可打印或发送的 PDF、适用于 Excel 的表格，或发到 WhatsApp 的消息。这是 Premium 功能。',
 			'tour.steps.gamesStats.title' => '你的进度',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.gamesStats.text' => '你的连续天数、积分和今日目标；往下是你的课程之路。积分只属于游戏，绝不衡量你的信心。',
 			'tour.steps.gamesExtras.title' => '排行榜、飞行与离线',
 			'tour.steps.gamesExtras.text' => '愿意的话加入排行榜，用“飞翔的经文”飞往迦南，并保存一个课程以便离线游玩。',
@@ -8922,8 +8968,6 @@ extension on TranslationsZh {
 			'tour.steps.prayerToday.title' => '今天的祷告',
 			'tour.steps.prayerToday.text' => '本周你祷告的日子、你的祷告时间，以及现在可以开始的退修祷告。',
 			'tour.steps.prayerReminders.title' => '你的提醒',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.prayerReminders.text' => '为每次退修祷告选择时间：早晨、中午、傍晚和夜间。',
 			'tour.steps.prayerRoutine.title' => '你今天的祷告安排',
 			'tour.steps.prayerRoutine.text' => '四次 15 分钟的退修祷告，逐点带领。每一次都会把时间加入你的汇报。',

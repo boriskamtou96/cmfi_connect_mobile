@@ -4496,6 +4496,28 @@ class _Translations$finances$advice$hi extends Translations$finances$advice$fr {
 	@override String get sourceWants => 'स्रोत: E. Warren और A. Warren Tyagi का 50/30/20 नियम, “All Your Worth” (2005)।';
 	@override String get sourceFood => 'आम मानक, कोई एक स्रोत नहीं।';
 	@override String get disclaimer => 'ये लेखकों के मानक हैं, ज़्यादातर उत्तरी अमेरिका के: इन्हें अपनी स्थिति के अनुसार ढालो।';
+	@override String get give => 'देना';
+	@override String get save => 'बचाना';
+	@override String get live => 'जीना';
+	@override String benchmark({required Object percent}) => 'मानक ${percent}';
+	@override String needsWants({required Object needs, required Object wants}) => 'जीने के लिए: ज़रूरतों के लिए ${needs}, चाहतों (घूमना, कपड़े) के लिए ${wants}।';
+	@override String get rule503020 => '50/30/20 मानक: ज़रूरतों के लिए 50%, चाहतों के लिए 30%, बचत के लिए 20%।';
+	@override String get rule101080 => '10 · 10 · 80 मानक: 10% दो, 10% बचाओ, 80% से जियो।';
+	@override String saveMore({required Object percent}) => 'तुम ${percent} से कम बचाने की योजना बना रहे हो: एक छोटा कदम और भी मायने रखता है।';
+	@override String get understand => 'इन मानकों को समझो';
+	@override String get offerTitle => 'तुम्हारी आय के लिए सुझाई गई योजना?';
+	@override String get offerText => 'जाने-माने मानकों के अनुसार तुम्हारी आय तुम्हारे लिफ़ाफ़ों में बाँटी जाती है। लागू करने से पहले जो चाहो बदल लो।';
+	@override String get offerSee => 'सुझाई गई योजना देखो';
+	@override String get offerLater => 'बाद में';
+	@override String get advisedIntro => 'इस महीने की पूरी आय बाँटने का एक तरीका। जो चाहो बदलो, फिर लागू करो।';
+	@override String get total => 'कुल';
+	@override String over100({required Object percent}) => 'कुल 100% से ज़्यादा है: ${percent} घटाओ।';
+	@override String get apply => 'लागू करो';
+	@override String get applied => 'योजना लागू हो गई';
+	@override String get needIncome => 'सुझाई गई योजना महीने की आय बाँटती है: पहले अपनी आय दर्ज करो।';
+	@override String get noteIncome => 'मेरी आय दर्ज करो';
+	@override String fixedKept({required Object amount}) => 'तय राशि बनी रहेगी: ${amount}';
+	@override String percentFor({required Object name}) => 'प्रतिशत: ${name}';
 }
 
 // Path: finances.categoryWords
@@ -8529,6 +8551,30 @@ extension on TranslationsHi {
 			'finances.advice.sourceWants' => 'स्रोत: E. Warren और A. Warren Tyagi का 50/30/20 नियम, “All Your Worth” (2005)।',
 			'finances.advice.sourceFood' => 'आम मानक, कोई एक स्रोत नहीं।',
 			'finances.advice.disclaimer' => 'ये लेखकों के मानक हैं, ज़्यादातर उत्तरी अमेरिका के: इन्हें अपनी स्थिति के अनुसार ढालो।',
+			'finances.advice.give' => 'देना',
+			'finances.advice.save' => 'बचाना',
+			'finances.advice.live' => 'जीना',
+			'finances.advice.benchmark' => ({required Object percent}) => 'मानक ${percent}',
+			'finances.advice.needsWants' => ({required Object needs, required Object wants}) => 'जीने के लिए: ज़रूरतों के लिए ${needs}, चाहतों (घूमना, कपड़े) के लिए ${wants}।',
+			'finances.advice.rule503020' => '50/30/20 मानक: ज़रूरतों के लिए 50%, चाहतों के लिए 30%, बचत के लिए 20%।',
+			'finances.advice.rule101080' => '10 · 10 · 80 मानक: 10% दो, 10% बचाओ, 80% से जियो।',
+			'finances.advice.saveMore' => ({required Object percent}) => 'तुम ${percent} से कम बचाने की योजना बना रहे हो: एक छोटा कदम और भी मायने रखता है।',
+			'finances.advice.understand' => 'इन मानकों को समझो',
+			'finances.advice.offerTitle' => 'तुम्हारी आय के लिए सुझाई गई योजना?',
+			'finances.advice.offerText' => 'जाने-माने मानकों के अनुसार तुम्हारी आय तुम्हारे लिफ़ाफ़ों में बाँटी जाती है। लागू करने से पहले जो चाहो बदल लो।',
+			'finances.advice.offerSee' => 'सुझाई गई योजना देखो',
+			'finances.advice.offerLater' => 'बाद में',
+			'finances.advice.advisedIntro' => 'इस महीने की पूरी आय बाँटने का एक तरीका। जो चाहो बदलो, फिर लागू करो।',
+			'finances.advice.total' => 'कुल',
+			_ => null,
+		} ?? switch (path) {
+			'finances.advice.over100' => ({required Object percent}) => 'कुल 100% से ज़्यादा है: ${percent} घटाओ।',
+			'finances.advice.apply' => 'लागू करो',
+			'finances.advice.applied' => 'योजना लागू हो गई',
+			'finances.advice.needIncome' => 'सुझाई गई योजना महीने की आय बाँटती है: पहले अपनी आय दर्ज करो।',
+			'finances.advice.noteIncome' => 'मेरी आय दर्ज करो',
+			'finances.advice.fixedKept' => ({required Object amount}) => 'तय राशि बनी रहेगी: ${amount}',
+			'finances.advice.percentFor' => ({required Object name}) => 'प्रतिशत: ${name}',
 			'finances.categoryWords.housing.0' => 'किराया',
 			'finances.categoryWords.housing.1' => 'मकान',
 			'finances.categoryWords.housing.2' => 'आवास',
@@ -8544,8 +8590,6 @@ extension on TranslationsHi {
 			'finances.categoryWords.transport.2' => 'टैक्सी',
 			'finances.categoryWords.transport.3' => 'पेट्रोल',
 			'finances.categoryWords.transport.4' => 'ईंधन',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categoryWords.transport.5' => 'गाड़ी',
 			'finances.categoryWords.utilities.0' => 'बिल',
 			'finances.categoryWords.utilities.1' => 'बिजली',
@@ -9036,6 +9080,8 @@ extension on TranslationsHi {
 			'tour.steps.biblePassage.text' => 'कोई अंश चुनने के लिए यहाँ छुओ, या अध्याय बदलने के लिए सरकाओ। किसी वचन को हाइलाइट करने, सहेजने या साझा करने के लिए उसे छुओ।',
 			'tour.steps.bibleVersion.title' => 'संस्करण',
 			'tour.steps.bibleVersion.text' => 'अनुवाद बदलो, और बिना नेटवर्क के पढ़ने और खोजने के लिए उसे डाउनलोड करो।',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.bibleListen.title' => 'वचन सुनो',
 			'tour.steps.bibleListen.text' => 'फ़ोन की आवाज़ तुम्हें अध्याय पढ़कर सुनाती है, वचन दर वचन।',
 			'tour.steps.bibleMore.title' => 'और भी',
@@ -9058,8 +9104,6 @@ extension on TranslationsHi {
 			'tour.steps.prayerTogether.text' => 'लगातार प्रार्थना का एक विषय बनाओ और भाई-बहनों को उसे अपने साथ उठाने के लिए आमंत्रित करो।',
 			'tour.steps.hymnsBook.title' => 'भजन-पुस्तक',
 			'tour.steps.hymnsBook.text' => 'भजन-पुस्तक बदलने के लिए कवर सरकाओ या उसका नाम छुओ। सब कुछ बिना नेटवर्क के चलता है।',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.hymnsNumber.title' => 'नंबर पर जाओ',
 			'tour.steps.hymnsNumber.text' => 'आराधना में बताया गया नंबर लिखो, और भजन खुल जाएगा।',
 			'tour.steps.hymnsSearch.title' => 'खोजो',

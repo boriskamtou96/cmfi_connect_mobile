@@ -4499,6 +4499,28 @@ class _Translations$finances$advice$es extends Translations$finances$advice$fr {
 	@override String get sourceWants => 'Fuente: la regla 50/30/20 de E. Warren y A. Warren Tyagi, «All Your Worth» (2005).';
 	@override String get sourceFood => 'Referencia habitual, sin una fuente única.';
 	@override String get disclaimer => 'Son referencias de autores, sobre todo norteamericanos: adáptalas a tu realidad.';
+	@override String get give => 'Dar';
+	@override String get save => 'Ahorrar';
+	@override String get live => 'Vivir';
+	@override String benchmark({required Object percent}) => 'referencia ${percent}';
+	@override String needsWants({required Object needs, required Object wants}) => 'Para vivir: ${needs} para las necesidades, ${wants} para los gustos (salidas, ropa).';
+	@override String get rule503020 => 'Referencia 50/30/20: 50 % para las necesidades, 30 % para los gustos, 20 % para el ahorro.';
+	@override String get rule101080 => 'Referencia 10 · 10 · 80: dar el 10 %, ahorrar el 10 %, vivir con el 80 %.';
+	@override String saveMore({required Object percent}) => 'Prevés ahorrar menos del ${percent}: hasta un pequeño paso más cuenta.';
+	@override String get understand => 'Entender estas referencias';
+	@override String get offerTitle => '¿Un plan aconsejado para tu ingreso?';
+	@override String get offerText => 'Tu ingreso repartido entre tus sobres según referencias reconocidas. Cambias lo que quieras antes de aplicarlo.';
+	@override String get offerSee => 'Ver el plan aconsejado';
+	@override String get offerLater => 'Más tarde';
+	@override String get advisedIntro => 'Una forma de repartir todo tu ingreso del mes. Cambia lo que quieras y luego aplícalo.';
+	@override String get total => 'Total';
+	@override String over100({required Object percent}) => 'El total supera el 100 %: quita ${percent}.';
+	@override String get apply => 'Aplicar';
+	@override String get applied => 'Plan aplicado';
+	@override String get needIncome => 'El plan aconsejado reparte el ingreso del mes: anota primero el tuyo.';
+	@override String get noteIncome => 'Anotar mi ingreso';
+	@override String fixedKept({required Object amount}) => 'Monto fijo conservado: ${amount}';
+	@override String percentFor({required Object name}) => 'Porcentaje: ${name}';
 }
 
 // Path: finances.categoryWords
@@ -8538,6 +8560,30 @@ extension on TranslationsEs {
 			'finances.advice.sourceWants' => 'Fuente: la regla 50/30/20 de E. Warren y A. Warren Tyagi, «All Your Worth» (2005).',
 			'finances.advice.sourceFood' => 'Referencia habitual, sin una fuente única.',
 			'finances.advice.disclaimer' => 'Son referencias de autores, sobre todo norteamericanos: adáptalas a tu realidad.',
+			'finances.advice.give' => 'Dar',
+			'finances.advice.save' => 'Ahorrar',
+			'finances.advice.live' => 'Vivir',
+			'finances.advice.benchmark' => ({required Object percent}) => 'referencia ${percent}',
+			'finances.advice.needsWants' => ({required Object needs, required Object wants}) => 'Para vivir: ${needs} para las necesidades, ${wants} para los gustos (salidas, ropa).',
+			'finances.advice.rule503020' => 'Referencia 50/30/20: 50 % para las necesidades, 30 % para los gustos, 20 % para el ahorro.',
+			'finances.advice.rule101080' => 'Referencia 10 · 10 · 80: dar el 10 %, ahorrar el 10 %, vivir con el 80 %.',
+			'finances.advice.saveMore' => ({required Object percent}) => 'Prevés ahorrar menos del ${percent}: hasta un pequeño paso más cuenta.',
+			'finances.advice.understand' => 'Entender estas referencias',
+			'finances.advice.offerTitle' => '¿Un plan aconsejado para tu ingreso?',
+			'finances.advice.offerText' => 'Tu ingreso repartido entre tus sobres según referencias reconocidas. Cambias lo que quieras antes de aplicarlo.',
+			'finances.advice.offerSee' => 'Ver el plan aconsejado',
+			'finances.advice.offerLater' => 'Más tarde',
+			'finances.advice.advisedIntro' => 'Una forma de repartir todo tu ingreso del mes. Cambia lo que quieras y luego aplícalo.',
+			'finances.advice.total' => 'Total',
+			_ => null,
+		} ?? switch (path) {
+			'finances.advice.over100' => ({required Object percent}) => 'El total supera el 100 %: quita ${percent}.',
+			'finances.advice.apply' => 'Aplicar',
+			'finances.advice.applied' => 'Plan aplicado',
+			'finances.advice.needIncome' => 'El plan aconsejado reparte el ingreso del mes: anota primero el tuyo.',
+			'finances.advice.noteIncome' => 'Anotar mi ingreso',
+			'finances.advice.fixedKept' => ({required Object amount}) => 'Monto fijo conservado: ${amount}',
+			'finances.advice.percentFor' => ({required Object name}) => 'Porcentaje: ${name}',
 			'finances.categoryWords.housing.0' => 'alquiler',
 			'finances.categoryWords.housing.1' => 'casa',
 			'finances.categoryWords.housing.2' => 'vivienda',
@@ -8553,8 +8599,6 @@ extension on TranslationsEs {
 			'finances.categoryWords.transport.0' => 'transporte',
 			'finances.categoryWords.transport.1' => 'taxi',
 			'finances.categoryWords.transport.2' => 'gasolina',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categoryWords.transport.3' => 'combustible',
 			'finances.categoryWords.transport.4' => 'autobús',
 			'finances.categoryWords.transport.5' => 'coche',
@@ -9045,6 +9089,8 @@ extension on TranslationsEs {
 			'tour.steps.reportsExport.text' => 'En PDF para imprimir o enviar, en hoja de cálculo para Excel o en mensaje para WhatsApp, del periodo que elijas. Es una ventaja Premium.',
 			'tour.steps.gamesStats.title' => 'Tu progreso',
 			'tour.steps.gamesStats.text' => 'Tu racha, tus puntos y tu meta del día; más abajo, tu camino de lecciones. Los puntos son para el juego, nunca miden tu fe.',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.gamesExtras.title' => 'Clasificación, vuelo y sin conexión',
 			'tour.steps.gamesExtras.text' => 'Únete a la clasificación si quieres, vuela hacia Canaán con «Versículo en vuelo» y guarda un curso para jugar sin conexión.',
 			'tour.steps.biblePassage.title' => 'Libro y capítulo',
@@ -9067,8 +9113,6 @@ extension on TranslationsEs {
 			'tour.steps.prayerToday.text' => 'Los días que oraste esta semana, tu tiempo de oración y el retiro que toca empezar.',
 			'tour.steps.prayerReminders.title' => 'Tus recordatorios',
 			'tour.steps.prayerReminders.text' => 'Elige la hora de cada retiro: mañana, mediodía, tarde y noche.',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.prayerRoutine.title' => 'Tu rutina del día',
 			'tour.steps.prayerRoutine.text' => 'Cuatro retiros de 15 minutos, guiados punto por punto. Cada uno suma su tiempo a tu informe.',
 			'tour.steps.prayerTogether.title' => 'Orar juntos',

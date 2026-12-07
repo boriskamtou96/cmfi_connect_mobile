@@ -4327,11 +4327,22 @@ class FakeFinancesApi implements FinancesApi {
   /// The server's day: a share that changes leaves the months before it.
   DateTime today = DateTime.now();
 
+  /// 'updateEnvelope': 2 makes the second call of that name fail, as a
+  /// server that breaks down midway.
+  final failAt = <String, int>{};
+
   void _check(String call) {
     if (offline) {
       throw const NetworkException();
     }
     calls.add(call);
+    if (failAt[call] == calls.where((c) => c == call).length) {
+      throw const ApiException(
+        status: 500,
+        code: 'INTERNAL',
+        message: 'internal error',
+      );
+    }
   }
 
   static int _tenth(int amount) => (amount + 5) ~/ 10;

@@ -4499,6 +4499,28 @@ class _Translations$finances$advice$de extends Translations$finances$advice$fr {
 	@override String get sourceWants => 'Quelle: die 50/30/20-Regel von E. Warren und A. Warren Tyagi, „All Your Worth“ (2005).';
 	@override String get sourceFood => 'Ein gängiger Richtwert ohne einzelne Quelle.';
 	@override String get disclaimer => 'Das sind Richtwerte von Autoren, vor allem aus Nordamerika: Passe sie an deine Wirklichkeit an.';
+	@override String get give => 'Geben';
+	@override String get save => 'Sparen';
+	@override String get live => 'Leben';
+	@override String benchmark({required Object percent}) => 'Richtwert ${percent}';
+	@override String needsWants({required Object needs, required Object wants}) => 'Zum Leben: ${needs} für das Nötige, ${wants} für Wünsche (Ausgehen, Kleidung).';
+	@override String get rule503020 => 'Richtwert 50/30/20: 50 % für das Nötige, 30 % für Wünsche, 20 % zum Sparen.';
+	@override String get rule101080 => 'Richtwert 10 · 10 · 80: 10 % geben, 10 % sparen, von 80 % leben.';
+	@override String saveMore({required Object percent}) => 'Du planst, weniger als ${percent} zu sparen: Schon ein kleiner Schritt mehr zählt.';
+	@override String get understand => 'Diese Richtwerte verstehen';
+	@override String get offerTitle => 'Ein empfohlener Plan für dein Einkommen?';
+	@override String get offerText => 'Dein Einkommen auf deine Umschläge verteilt, nach anerkannten Richtwerten. Du änderst, was du willst, bevor du ihn übernimmst.';
+	@override String get offerSee => 'Empfohlenen Plan ansehen';
+	@override String get offerLater => 'Später';
+	@override String get advisedIntro => 'Eine Möglichkeit, dein ganzes Monatseinkommen zu verteilen. Ändere, was du willst, und übernimm ihn dann.';
+	@override String get total => 'Summe';
+	@override String over100({required Object percent}) => 'Die Summe liegt über 100 %: Nimm ${percent} weg.';
+	@override String get apply => 'Übernehmen';
+	@override String get applied => 'Plan übernommen';
+	@override String get needIncome => 'Der empfohlene Plan verteilt das Einkommen des Monats: Trag zuerst deins ein.';
+	@override String get noteIncome => 'Mein Einkommen eintragen';
+	@override String fixedKept({required Object amount}) => 'Fester Betrag bleibt: ${amount}';
+	@override String percentFor({required Object name}) => 'Prozentsatz: ${name}';
 }
 
 // Path: finances.categoryWords
@@ -8534,6 +8556,30 @@ extension on TranslationsDe {
 			'finances.advice.sourceWants' => 'Quelle: die 50/30/20-Regel von E. Warren und A. Warren Tyagi, „All Your Worth“ (2005).',
 			'finances.advice.sourceFood' => 'Ein gängiger Richtwert ohne einzelne Quelle.',
 			'finances.advice.disclaimer' => 'Das sind Richtwerte von Autoren, vor allem aus Nordamerika: Passe sie an deine Wirklichkeit an.',
+			'finances.advice.give' => 'Geben',
+			'finances.advice.save' => 'Sparen',
+			'finances.advice.live' => 'Leben',
+			'finances.advice.benchmark' => ({required Object percent}) => 'Richtwert ${percent}',
+			'finances.advice.needsWants' => ({required Object needs, required Object wants}) => 'Zum Leben: ${needs} für das Nötige, ${wants} für Wünsche (Ausgehen, Kleidung).',
+			'finances.advice.rule503020' => 'Richtwert 50/30/20: 50 % für das Nötige, 30 % für Wünsche, 20 % zum Sparen.',
+			'finances.advice.rule101080' => 'Richtwert 10 · 10 · 80: 10 % geben, 10 % sparen, von 80 % leben.',
+			'finances.advice.saveMore' => ({required Object percent}) => 'Du planst, weniger als ${percent} zu sparen: Schon ein kleiner Schritt mehr zählt.',
+			'finances.advice.understand' => 'Diese Richtwerte verstehen',
+			'finances.advice.offerTitle' => 'Ein empfohlener Plan für dein Einkommen?',
+			'finances.advice.offerText' => 'Dein Einkommen auf deine Umschläge verteilt, nach anerkannten Richtwerten. Du änderst, was du willst, bevor du ihn übernimmst.',
+			'finances.advice.offerSee' => 'Empfohlenen Plan ansehen',
+			'finances.advice.offerLater' => 'Später',
+			'finances.advice.advisedIntro' => 'Eine Möglichkeit, dein ganzes Monatseinkommen zu verteilen. Ändere, was du willst, und übernimm ihn dann.',
+			'finances.advice.total' => 'Summe',
+			_ => null,
+		} ?? switch (path) {
+			'finances.advice.over100' => ({required Object percent}) => 'Die Summe liegt über 100 %: Nimm ${percent} weg.',
+			'finances.advice.apply' => 'Übernehmen',
+			'finances.advice.applied' => 'Plan übernommen',
+			'finances.advice.needIncome' => 'Der empfohlene Plan verteilt das Einkommen des Monats: Trag zuerst deins ein.',
+			'finances.advice.noteIncome' => 'Mein Einkommen eintragen',
+			'finances.advice.fixedKept' => ({required Object amount}) => 'Fester Betrag bleibt: ${amount}',
+			'finances.advice.percentFor' => ({required Object name}) => 'Prozentsatz: ${name}',
 			'finances.categoryWords.housing.0' => 'miete',
 			'finances.categoryWords.housing.1' => 'wohnung',
 			'finances.categoryWords.housing.2' => 'hypothek',
@@ -8549,8 +8595,6 @@ extension on TranslationsDe {
 			'finances.categoryWords.transport.2' => 'benzin',
 			'finances.categoryWords.transport.3' => 'sprit',
 			'finances.categoryWords.transport.4' => 'tanken',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categoryWords.transport.5' => 'bahn',
 			'finances.categoryWords.transport.6' => 'fahrkarte',
 			'finances.categoryWords.transport.7' => 'verkehr',
@@ -9041,6 +9085,8 @@ extension on TranslationsDe {
 			'tour.steps.gamesExtras.text' => 'Tritt der Rangliste bei, wenn du möchtest, flieg mit „Vers im Flug“ nach Kanaan und speichere einen Kurs, um ohne Netz zu spielen.',
 			'tour.steps.biblePassage.title' => 'Buch und Kapitel',
 			'tour.steps.biblePassage.text' => 'Tippe hier, um eine Stelle zu wählen, oder wische, um das Kapitel zu wechseln. Tippe auf einen Vers, um ihn zu markieren, zu speichern oder zu teilen.',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.bibleVersion.title' => 'Die Übersetzung',
 			'tour.steps.bibleVersion.text' => 'Wechsle die Übersetzung und lade sie herunter, um ohne Netz zu lesen und zu suchen.',
 			'tour.steps.bibleListen.title' => 'Das Wort hören',
@@ -9063,8 +9109,6 @@ extension on TranslationsDe {
 			'tour.steps.prayerRoutine.text' => 'Vier Gebetszeiten von 15 Minuten, Punkt für Punkt angeleitet. Jede fügt ihre Zeit deinem Bericht hinzu.',
 			'tour.steps.prayerTogether.title' => 'Gemeinsam beten',
 			'tour.steps.prayerTogether.text' => 'Lege ein Anliegen der Beharrlichkeit an und lade Brüder und Schwestern ein, es mit dir zu tragen.',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.hymnsBook.title' => 'Das Liederbuch',
 			'tour.steps.hymnsBook.text' => 'Wische über das Cover oder tippe auf seinen Namen, um das Liederbuch zu wechseln. Alles funktioniert offline.',
 			'tour.steps.hymnsNumber.title' => 'Zur Nummer',

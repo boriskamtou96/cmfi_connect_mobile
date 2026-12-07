@@ -4955,6 +4955,28 @@ class _Translations$finances$advice$ar extends Translations$finances$advice$fr {
 	@override String get sourceWants => 'المصدر: قاعدة 50/30/20 لـ E. Warren و A. Warren Tyagi، «All Your Worth» (2005).';
 	@override String get sourceFood => 'معيار شائع، بلا مصدر واحد.';
 	@override String get disclaimer => 'هذه معايير من مؤلفين، أغلبهم من أمريكا الشمالية: كيِّفها مع واقعك.';
+	@override String get give => 'العطاء';
+	@override String get save => 'الادخار';
+	@override String get live => 'المعيشة';
+	@override String benchmark({required Object percent}) => 'المعيار ${percent}';
+	@override String needsWants({required Object needs, required Object wants}) => 'للمعيشة: ${needs} للحاجات، و${wants} للرغبات (النزهات، الملابس).';
+	@override String get rule503020 => 'معيار 50/30/20: 50٪ للحاجات، 30٪ للرغبات، 20٪ للادخار.';
+	@override String get rule101080 => 'معيار 10 · 10 · 80: أعطِ 10٪، ادَّخر 10٪، وعِش بـ 80٪.';
+	@override String saveMore({required Object percent}) => 'تخطط لادخار أقل من ${percent}: حتى خطوة صغيرة إضافية لها قيمة.';
+	@override String get understand => 'افهم هذه المعايير';
+	@override String get offerTitle => 'خطة مقترحة لدخلك؟';
+	@override String get offerText => 'دخلك موزَّع على مظاريفك بحسب معايير معروفة. غيِّر ما تشاء قبل التطبيق.';
+	@override String get offerSee => 'عرض الخطة المقترحة';
+	@override String get offerLater => 'لاحقًا';
+	@override String get advisedIntro => 'طريقة لتوزيع كل دخلك هذا الشهر. غيِّر ما تشاء ثم طبِّق.';
+	@override String get total => 'المجموع';
+	@override String over100({required Object percent}) => 'المجموع يتجاوز 100٪: أنقِص ${percent}.';
+	@override String get apply => 'تطبيق';
+	@override String get applied => 'تم تطبيق الخطة';
+	@override String get needIncome => 'الخطة المقترحة توزِّع دخل الشهر: سجِّل دخلك أولًا.';
+	@override String get noteIncome => 'تسجيل دخلي';
+	@override String fixedKept({required Object amount}) => 'المبلغ الثابت محفوظ: ${amount}';
+	@override String percentFor({required Object name}) => 'النسبة: ${name}';
 }
 
 // Path: finances.categoryWords
@@ -9077,6 +9099,30 @@ extension on TranslationsAr {
 			'finances.advice.sourceWants' => 'المصدر: قاعدة 50/30/20 لـ E. Warren و A. Warren Tyagi، «All Your Worth» (2005).',
 			'finances.advice.sourceFood' => 'معيار شائع، بلا مصدر واحد.',
 			'finances.advice.disclaimer' => 'هذه معايير من مؤلفين، أغلبهم من أمريكا الشمالية: كيِّفها مع واقعك.',
+			'finances.advice.give' => 'العطاء',
+			'finances.advice.save' => 'الادخار',
+			'finances.advice.live' => 'المعيشة',
+			'finances.advice.benchmark' => ({required Object percent}) => 'المعيار ${percent}',
+			'finances.advice.needsWants' => ({required Object needs, required Object wants}) => 'للمعيشة: ${needs} للحاجات، و${wants} للرغبات (النزهات، الملابس).',
+			'finances.advice.rule503020' => 'معيار 50/30/20: 50٪ للحاجات، 30٪ للرغبات، 20٪ للادخار.',
+			'finances.advice.rule101080' => 'معيار 10 · 10 · 80: أعطِ 10٪، ادَّخر 10٪، وعِش بـ 80٪.',
+			'finances.advice.saveMore' => ({required Object percent}) => 'تخطط لادخار أقل من ${percent}: حتى خطوة صغيرة إضافية لها قيمة.',
+			'finances.advice.understand' => 'افهم هذه المعايير',
+			'finances.advice.offerTitle' => 'خطة مقترحة لدخلك؟',
+			'finances.advice.offerText' => 'دخلك موزَّع على مظاريفك بحسب معايير معروفة. غيِّر ما تشاء قبل التطبيق.',
+			'finances.advice.offerSee' => 'عرض الخطة المقترحة',
+			'finances.advice.offerLater' => 'لاحقًا',
+			'finances.advice.advisedIntro' => 'طريقة لتوزيع كل دخلك هذا الشهر. غيِّر ما تشاء ثم طبِّق.',
+			'finances.advice.total' => 'المجموع',
+			_ => null,
+		} ?? switch (path) {
+			'finances.advice.over100' => ({required Object percent}) => 'المجموع يتجاوز 100٪: أنقِص ${percent}.',
+			'finances.advice.apply' => 'تطبيق',
+			'finances.advice.applied' => 'تم تطبيق الخطة',
+			'finances.advice.needIncome' => 'الخطة المقترحة توزِّع دخل الشهر: سجِّل دخلك أولًا.',
+			'finances.advice.noteIncome' => 'تسجيل دخلي',
+			'finances.advice.fixedKept' => ({required Object amount}) => 'المبلغ الثابت محفوظ: ${amount}',
+			'finances.advice.percentFor' => ({required Object name}) => 'النسبة: ${name}',
 			'finances.categoryWords.housing.0' => 'إيجار',
 			'finances.categoryWords.housing.1' => 'ايجار',
 			'finances.categoryWords.housing.2' => 'سكن',
@@ -9092,8 +9138,6 @@ extension on TranslationsAr {
 			'finances.categoryWords.transport.0' => 'مواصلات',
 			'finances.categoryWords.transport.1' => 'نقل',
 			'finances.categoryWords.transport.2' => 'تاكسي',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categoryWords.transport.3' => 'وقود',
 			'finances.categoryWords.transport.4' => 'بنزين',
 			'finances.categoryWords.transport.5' => 'سيارة',
@@ -9584,6 +9628,8 @@ extension on TranslationsAr {
 			'tour.steps.reportsExport.text' => 'بصيغة PDF للطباعة أو الإرسال، أو جدول بيانات لـ Excel، أو رسالة لـ WhatsApp، للفترة التي تختارها. هذه ميزة من بريميوم.',
 			'tour.steps.gamesStats.title' => 'تقدّمك',
 			'tour.steps.gamesStats.text' => 'سلسلتك ونقاطك وهدف اليوم، وفي الأسفل طريق دروسك. النقاط للعبة فقط، ولا تقيس إيمانك أبدًا.',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.gamesExtras.title' => 'الترتيب والطيران وبدون اتصال',
 			'tour.steps.gamesExtras.text' => 'انضم إلى الترتيب إن شئت، وطِر نحو كنعان مع «آية في الطيران»، واحفظ مسارًا لتلعب بدون اتصال.',
 			'tour.steps.biblePassage.title' => 'السفر والأصحاح',
@@ -9606,8 +9652,6 @@ extension on TranslationsAr {
 			'tour.steps.prayerToday.text' => 'الأيام التي صلّيت فيها هذا الأسبوع، ووقت صلاتك، والخلوة التي حان وقت بدئها.',
 			'tour.steps.prayerReminders.title' => 'تذكيراتك',
 			'tour.steps.prayerReminders.text' => 'اختر ساعة كل خلوة: الصباح والظهر والمساء والليل.',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.prayerRoutine.title' => 'روتينك اليومي',
 			'tour.steps.prayerRoutine.text' => 'أربع خلوات مدة كل منها 15 دقيقة، موجَّهة نقطةً بنقطة. تضيف كل واحدة وقتها إلى تقريرك.',
 			'tour.steps.prayerTogether.title' => 'لنصلِّ معًا',

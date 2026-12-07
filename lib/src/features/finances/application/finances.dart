@@ -228,6 +228,60 @@ class FinanceMonthController extends _$FinanceMonthController {
     await _api.deleteEnvelope(id);
     await _changed();
   }
+
+  /// The advised plan as the member left it: the percents of the offering
+  /// and of the savings on the profile, then the share of each envelope of
+  /// [envelopePercents], in their order. An envelope whose percent did not
+  /// change is left alone; at 0, one that had a percent loses it and plans
+  /// nothing this month, one planned by hand or with a fixed amount keeps
+  /// what it had. Stops at the first failure, which is thrown: the month
+  /// is read again even then, since what came before it was written.
+  Future<void> applyPlan({
+    required int offeringPercent,
+    required int savingsPercent,
+    required Map<int, int> envelopePercents,
+  }) async {
+    final api = _api;
+    final profiles = ref.read(financeProfileControllerProvider.notifier);
+    final profile = await ref.read(financeProfileControllerProvider.future);
+    final envelopes = (await future).envelopes;
+    try {
+      if (profile != null &&
+          (profile.offeringPercent != offeringPercent ||
+              profile.savingsPercent != savingsPercent)) {
+        await profiles.save(
+          profile.copyWith(
+            offeringPercent: offeringPercent,
+            savingsPercent: savingsPercent,
+          ),
+        );
+      }
+      for (final envelope in envelopes) {
+        final percent = envelopePercents[envelope.id];
+        if (percent == null ||
+            envelope.archived ||
+            envelope.shareAmount != null ||
+            percent == (envelope.sharePercent ?? 0)) {
+          continue;
+        }
+        await api.updateEnvelope(
+          envelope.envelope.copyWith(
+            sharePercent: percent > 0 ? percent : null,
+          ),
+        );
+        if (percent <= 0) {
+          await api.setPlanned(month, envelope.id, 0);
+        }
+      }
+    } finally {
+      ref.invalidate(financeMonthControllerProvider);
+      try {
+        await future;
+      } on Object {
+        // the failure of the plan, if any, is the one to tell
+      }
+    }
+  }
 }
 
 /// The member's debts: the open ones first, the smallest left first.
@@ -340,6 +394,22 @@ class FinanceAmountsHidden extends _$FinanceAmountsHidden {
   Future<void> toggle() async {
     await ref.read(sharedPreferencesProvider).setBool(key, !state);
     state = !state;
+  }
+}
+
+/// The advised plan is offered once in the plan of the month (key
+/// `finance_advice_offered`): seen or put off, it is not offered again;
+/// its button stays.
+@Riverpod(keepAlive: true)
+class FinanceAdviceOffered extends _$FinanceAdviceOffered {
+  static const key = 'finance_advice_offered';
+
+  @override
+  bool build() => ref.watch(sharedPreferencesProvider).getBool(key) ?? false;
+
+  Future<void> done() async {
+    await ref.read(sharedPreferencesProvider).setBool(key, true);
+    state = true;
   }
 }
 

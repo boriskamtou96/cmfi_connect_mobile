@@ -159,7 +159,7 @@ final class FinanceMonthControllerProvider
 }
 
 String _$financeMonthControllerHash() =>
-    r'cd6b83360f41f2587e435f7fde8a9a09274ee36f';
+    r'a19d58c7a0d1c955580d11854f2847711c4d8d2f';
 
 /// One month of accounts (pass its first day). Read again after each change,
 /// and every month too, since an entry or a debt changes the months after
@@ -463,6 +463,73 @@ String _$financeAmountsHiddenHash() =>
 /// shown as "••", for a screen seen by others.
 
 abstract class _$FinanceAmountsHidden extends $Notifier<bool> {
+  bool build();
+  @$mustCallSuper
+  @override
+  void runBuild() {
+    final ref = this.ref as $Ref<bool, bool>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<bool, bool>,
+              bool,
+              Object?,
+              Object?
+            >;
+    element.handleCreate(ref, build);
+  }
+}
+
+/// The advised plan is offered once in the plan of the month (key
+/// `finance_advice_offered`): seen or put off, it is not offered again;
+/// its button stays.
+
+@ProviderFor(FinanceAdviceOffered)
+final financeAdviceOfferedProvider = FinanceAdviceOfferedProvider._();
+
+/// The advised plan is offered once in the plan of the month (key
+/// `finance_advice_offered`): seen or put off, it is not offered again;
+/// its button stays.
+final class FinanceAdviceOfferedProvider
+    extends $NotifierProvider<FinanceAdviceOffered, bool> {
+  /// The advised plan is offered once in the plan of the month (key
+  /// `finance_advice_offered`): seen or put off, it is not offered again;
+  /// its button stays.
+  FinanceAdviceOfferedProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'financeAdviceOfferedProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$financeAdviceOfferedHash();
+
+  @$internal
+  @override
+  FinanceAdviceOffered create() => FinanceAdviceOffered();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(bool value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<bool>(value),
+    );
+  }
+}
+
+String _$financeAdviceOfferedHash() =>
+    r'5f8168b485d1b1b7c4b3cc8a40339742dba402ae';
+
+/// The advised plan is offered once in the plan of the month (key
+/// `finance_advice_offered`): seen or put off, it is not offered again;
+/// its button stays.
+
+abstract class _$FinanceAdviceOffered extends $Notifier<bool> {
   bool build();
   @$mustCallSuper
   @override

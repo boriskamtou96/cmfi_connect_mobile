@@ -9535,6 +9535,72 @@ class Translations$finances$advice$fr {
 
 	/// fr: 'Ce sont des repères d'auteurs, surtout nord-américains : adapte-les à ta réalité.'
 	String get disclaimer => 'Ce sont des repères d\'auteurs, surtout nord-américains : adapte-les à ta réalité.';
+
+	/// fr: 'Donner'
+	String get give => 'Donner';
+
+	/// fr: 'Épargner'
+	String get save => 'Épargner';
+
+	/// fr: 'Vivre'
+	String get live => 'Vivre';
+
+	/// fr: 'repère {percent}'
+	String benchmark({required Object percent}) => 'repère ${percent}';
+
+	/// fr: 'Pour vivre : {needs} pour les besoins, {wants} pour les envies (sorties, habillement).'
+	String needsWants({required Object needs, required Object wants}) => 'Pour vivre : ${needs} pour les besoins, ${wants} pour les envies (sorties, habillement).';
+
+	/// fr: 'Repère 50/30/20 : 50 % pour les besoins, 30 % pour les envies, 20 % pour l'épargne.'
+	String get rule503020 => 'Repère 50/30/20 : 50 % pour les besoins, 30 % pour les envies, 20 % pour l\'épargne.';
+
+	/// fr: 'Repère 10 · 10 · 80 : donner 10 %, épargner 10 %, vivre avec 80 %.'
+	String get rule101080 => 'Repère 10 · 10 · 80 : donner 10 %, épargner 10 %, vivre avec 80 %.';
+
+	/// fr: 'Tu prévois d'épargner moins de {percent} : même un petit pas de plus compte.'
+	String saveMore({required Object percent}) => 'Tu prévois d\'épargner moins de ${percent} : même un petit pas de plus compte.';
+
+	/// fr: 'Comprendre ces repères'
+	String get understand => 'Comprendre ces repères';
+
+	/// fr: 'Un plan conseillé pour ton revenu ?'
+	String get offerTitle => 'Un plan conseillé pour ton revenu ?';
+
+	/// fr: 'Ton revenu réparti entre tes enveloppes d'après des repères reconnus. Tu changes ce que tu veux avant d'appliquer.'
+	String get offerText => 'Ton revenu réparti entre tes enveloppes d\'après des repères reconnus. Tu changes ce que tu veux avant d\'appliquer.';
+
+	/// fr: 'Voir le plan conseillé'
+	String get offerSee => 'Voir le plan conseillé';
+
+	/// fr: 'Plus tard'
+	String get offerLater => 'Plus tard';
+
+	/// fr: 'Une façon de répartir tout ton revenu du mois. Change ce que tu veux, puis applique.'
+	String get advisedIntro => 'Une façon de répartir tout ton revenu du mois. Change ce que tu veux, puis applique.';
+
+	/// fr: 'Total'
+	String get total => 'Total';
+
+	/// fr: 'Le total dépasse 100 % : retire {percent}.'
+	String over100({required Object percent}) => 'Le total dépasse 100 % : retire ${percent}.';
+
+	/// fr: 'Appliquer'
+	String get apply => 'Appliquer';
+
+	/// fr: 'Plan appliqué'
+	String get applied => 'Plan appliqué';
+
+	/// fr: 'Le plan conseillé répartit le revenu du mois : note d'abord le tien.'
+	String get needIncome => 'Le plan conseillé répartit le revenu du mois : note d\'abord le tien.';
+
+	/// fr: 'Noter mon revenu'
+	String get noteIncome => 'Noter mon revenu';
+
+	/// fr: 'Montant fixe gardé : {amount}'
+	String fixedKept({required Object amount}) => 'Montant fixe gardé : ${amount}';
+
+	/// fr: 'Pourcentage : {name}'
+	String percentFor({required Object name}) => 'Pourcentage : ${name}';
 }
 
 // Path: finances.categoryWords
@@ -14325,6 +14391,30 @@ extension on Translations {
 			'finances.advice.sourceWants' => 'Source : la règle 50/30/20 d\'E. Warren et A. Warren Tyagi, « All Your Worth » (2005).',
 			'finances.advice.sourceFood' => 'Repère courant, sans source unique.',
 			'finances.advice.disclaimer' => 'Ce sont des repères d\'auteurs, surtout nord-américains : adapte-les à ta réalité.',
+			'finances.advice.give' => 'Donner',
+			'finances.advice.save' => 'Épargner',
+			'finances.advice.live' => 'Vivre',
+			'finances.advice.benchmark' => ({required Object percent}) => 'repère ${percent}',
+			'finances.advice.needsWants' => ({required Object needs, required Object wants}) => 'Pour vivre : ${needs} pour les besoins, ${wants} pour les envies (sorties, habillement).',
+			'finances.advice.rule503020' => 'Repère 50/30/20 : 50 % pour les besoins, 30 % pour les envies, 20 % pour l\'épargne.',
+			'finances.advice.rule101080' => 'Repère 10 · 10 · 80 : donner 10 %, épargner 10 %, vivre avec 80 %.',
+			'finances.advice.saveMore' => ({required Object percent}) => 'Tu prévois d\'épargner moins de ${percent} : même un petit pas de plus compte.',
+			'finances.advice.understand' => 'Comprendre ces repères',
+			'finances.advice.offerTitle' => 'Un plan conseillé pour ton revenu ?',
+			'finances.advice.offerText' => 'Ton revenu réparti entre tes enveloppes d\'après des repères reconnus. Tu changes ce que tu veux avant d\'appliquer.',
+			'finances.advice.offerSee' => 'Voir le plan conseillé',
+			'finances.advice.offerLater' => 'Plus tard',
+			'finances.advice.advisedIntro' => 'Une façon de répartir tout ton revenu du mois. Change ce que tu veux, puis applique.',
+			'finances.advice.total' => 'Total',
+			_ => null,
+		} ?? switch (path) {
+			'finances.advice.over100' => ({required Object percent}) => 'Le total dépasse 100 % : retire ${percent}.',
+			'finances.advice.apply' => 'Appliquer',
+			'finances.advice.applied' => 'Plan appliqué',
+			'finances.advice.needIncome' => 'Le plan conseillé répartit le revenu du mois : note d\'abord le tien.',
+			'finances.advice.noteIncome' => 'Noter mon revenu',
+			'finances.advice.fixedKept' => ({required Object amount}) => 'Montant fixe gardé : ${amount}',
+			'finances.advice.percentFor' => ({required Object name}) => 'Pourcentage : ${name}',
 			'finances.categoryWords.housing.0' => 'loyer',
 			'finances.categoryWords.housing.1' => 'maison',
 			'finances.categoryWords.housing.2' => 'logement',
@@ -14340,8 +14430,6 @@ extension on Translations {
 			'finances.categoryWords.food.6' => 'manger',
 			'finances.categoryWords.transport.0' => 'transport',
 			'finances.categoryWords.transport.1' => 'taxi',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categoryWords.transport.2' => 'carburant',
 			'finances.categoryWords.transport.3' => 'essence',
 			'finances.categoryWords.transport.4' => 'moto',
@@ -14832,6 +14920,8 @@ extension on Translations {
 			'tour.steps.reportsStopwatch.text' => 'Chronomètre ta prière ou ta lecture : les minutes s\'ajoutent toutes seules à ton compte rendu.',
 			'tour.steps.reportsItems.title' => 'Tes éléments et tes objectifs',
 			'tour.steps.reportsItems.text' => 'Ajoute tes propres éléments et fixe-toi un objectif pour chacun, à ton rythme.',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.reportsExport.title' => 'Exporter tes comptes rendus',
 			'tour.steps.reportsExport.text' => 'En PDF à imprimer ou à envoyer, en tableur pour Excel, ou en message pour WhatsApp, sur la période de ton choix. C\'est un avantage Premium.',
 			'tour.steps.gamesStats.title' => 'Ta progression',
@@ -14854,8 +14944,6 @@ extension on Translations {
 			'tour.steps.youDiscover.text' => 'Les évènements, notre ministère, les enseignements audio et les documents de la communauté.',
 			'tour.steps.youSettings.title' => 'Réglages',
 			'tour.steps.youSettings.text' => 'Rappels, apparence, langue… et de quoi revoir ces présentations quand tu veux.',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.prayerToday.title' => 'Ta prière du jour',
 			'tour.steps.prayerToday.text' => 'Les jours où tu as prié cette semaine, ton temps de prière, et la retraite du moment à commencer.',
 			'tour.steps.prayerReminders.title' => 'Tes rappels',

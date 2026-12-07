@@ -4500,6 +4500,28 @@ class _Translations$finances$advice$en extends Translations$finances$advice$fr {
 	@override String get sourceWants => 'Source: the 50/30/20 rule by E. Warren and A. Warren Tyagi, “All Your Worth” (2005).';
 	@override String get sourceFood => 'A common benchmark, with no single source.';
 	@override String get disclaimer => 'These are benchmarks from authors, mostly North American: adapt them to your reality.';
+	@override String get give => 'Give';
+	@override String get save => 'Save';
+	@override String get live => 'Live';
+	@override String benchmark({required Object percent}) => 'benchmark ${percent}';
+	@override String needsWants({required Object needs, required Object wants}) => 'To live on: ${needs} for needs, ${wants} for wants (outings, clothing).';
+	@override String get rule503020 => '50/30/20 benchmark: 50% for needs, 30% for wants, 20% for savings.';
+	@override String get rule101080 => '10 · 10 · 80 benchmark: give 10%, save 10%, live on 80%.';
+	@override String saveMore({required Object percent}) => 'You plan to save less than ${percent}: even one small step more counts.';
+	@override String get understand => 'Understand these benchmarks';
+	@override String get offerTitle => 'An advised plan for your income?';
+	@override String get offerText => 'Your income shared between your envelopes, following recognised benchmarks. You change what you want before applying.';
+	@override String get offerSee => 'See the advised plan';
+	@override String get offerLater => 'Later';
+	@override String get advisedIntro => 'One way to share the whole income of the month. Change what you want, then apply.';
+	@override String get total => 'Total';
+	@override String over100({required Object percent}) => 'The total is above 100%: take off ${percent}.';
+	@override String get apply => 'Apply';
+	@override String get applied => 'Plan applied';
+	@override String get needIncome => 'The advised plan shares the income of the month: note yours first.';
+	@override String get noteIncome => 'Note my income';
+	@override String fixedKept({required Object amount}) => 'Fixed amount kept: ${amount}';
+	@override String percentFor({required Object name}) => 'Percentage: ${name}';
 }
 
 // Path: finances.categoryWords
@@ -8543,6 +8565,30 @@ extension on TranslationsEn {
 			'finances.advice.sourceWants' => 'Source: the 50/30/20 rule by E. Warren and A. Warren Tyagi, “All Your Worth” (2005).',
 			'finances.advice.sourceFood' => 'A common benchmark, with no single source.',
 			'finances.advice.disclaimer' => 'These are benchmarks from authors, mostly North American: adapt them to your reality.',
+			'finances.advice.give' => 'Give',
+			'finances.advice.save' => 'Save',
+			'finances.advice.live' => 'Live',
+			'finances.advice.benchmark' => ({required Object percent}) => 'benchmark ${percent}',
+			'finances.advice.needsWants' => ({required Object needs, required Object wants}) => 'To live on: ${needs} for needs, ${wants} for wants (outings, clothing).',
+			'finances.advice.rule503020' => '50/30/20 benchmark: 50% for needs, 30% for wants, 20% for savings.',
+			'finances.advice.rule101080' => '10 · 10 · 80 benchmark: give 10%, save 10%, live on 80%.',
+			'finances.advice.saveMore' => ({required Object percent}) => 'You plan to save less than ${percent}: even one small step more counts.',
+			'finances.advice.understand' => 'Understand these benchmarks',
+			'finances.advice.offerTitle' => 'An advised plan for your income?',
+			'finances.advice.offerText' => 'Your income shared between your envelopes, following recognised benchmarks. You change what you want before applying.',
+			'finances.advice.offerSee' => 'See the advised plan',
+			'finances.advice.offerLater' => 'Later',
+			'finances.advice.advisedIntro' => 'One way to share the whole income of the month. Change what you want, then apply.',
+			'finances.advice.total' => 'Total',
+			_ => null,
+		} ?? switch (path) {
+			'finances.advice.over100' => ({required Object percent}) => 'The total is above 100%: take off ${percent}.',
+			'finances.advice.apply' => 'Apply',
+			'finances.advice.applied' => 'Plan applied',
+			'finances.advice.needIncome' => 'The advised plan shares the income of the month: note yours first.',
+			'finances.advice.noteIncome' => 'Note my income',
+			'finances.advice.fixedKept' => ({required Object amount}) => 'Fixed amount kept: ${amount}',
+			'finances.advice.percentFor' => ({required Object name}) => 'Percentage: ${name}',
 			'finances.categoryWords.housing.0' => 'rent',
 			'finances.categoryWords.housing.1' => 'house',
 			'finances.categoryWords.housing.2' => 'housing',
@@ -8558,8 +8604,6 @@ extension on TranslationsEn {
 			'finances.categoryWords.food.5' => 'eating',
 			'finances.categoryWords.transport.0' => 'transport',
 			'finances.categoryWords.transport.1' => 'taxi',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categoryWords.transport.2' => 'fuel',
 			'finances.categoryWords.transport.3' => 'petrol',
 			'finances.categoryWords.transport.4' => 'gasoline',
@@ -9050,6 +9094,8 @@ extension on TranslationsEn {
 			'tour.steps.reportsStopwatch.text' => 'Time your prayer or your reading: the minutes are added to your report by themselves.',
 			'tour.steps.reportsItems.title' => 'Your items and goals',
 			'tour.steps.reportsItems.text' => 'Add your own items and set a goal for each one, at your own pace.',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.reportsExport.title' => 'Export your reports',
 			'tour.steps.reportsExport.text' => 'As a PDF to print or send, a spreadsheet for Excel, or a message for WhatsApp, over the period you choose. It\'s a Premium feature.',
 			'tour.steps.gamesStats.title' => 'Your progress',
@@ -9072,8 +9118,6 @@ extension on TranslationsEn {
 			'tour.steps.youDiscover.text' => 'Events, our ministry, audio teachings and the community\'s documents.',
 			'tour.steps.youSettings.title' => 'Settings',
 			'tour.steps.youSettings.text' => 'Reminders, appearance, language… and a way to see these tours again whenever you like.',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.prayerToday.title' => 'Today\'s prayer',
 			'tour.steps.prayerToday.text' => 'The days you prayed this week, your prayer time, and the retreat to start now.',
 			'tour.steps.prayerReminders.title' => 'Your reminders',

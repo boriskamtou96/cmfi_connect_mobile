@@ -15,11 +15,13 @@ import '../../../../core/widgets/app_toast.dart';
 import '../../application/finances.dart';
 import '../../domain/finance.dart';
 import '../../domain/month_plan.dart';
+import 'benchmark_note.dart';
 import 'count_up.dart';
 import 'entry_sheet.dart';
 import 'finance_card.dart';
 import 'percent_sheet.dart';
 import 'plan_card.dart';
+import 'plan_overview.dart';
 
 enum _LineAction { note, percent, envelope, monthAmount, auto }
 
@@ -36,7 +38,8 @@ enum _LineAction { note, percent, envelope, monthAmount, auto }
 /// - an envelope: « Changer le montant de ce mois », « Revenir au montant
 ///   automatique » when this month has its own amount (not in a past month,
 ///   which keeps what it showed), and « Modifier l'enveloppe »
-///   ([onEditEnvelope]).
+///   ([onEditEnvelope]). The benchmark of its category shows with its
+///   source, in amber when the plan passes it ([aboveBenchmark]).
 ///
 /// Every change needs the network: an error shows as a toast and nothing
 /// is changed.
@@ -46,6 +49,7 @@ Future<EntrySaved?> showPlanLineSheet(
   required DateTime month,
   required String currency,
   required bool hidden,
+  bool aboveBenchmark = false,
   ValueChanged<EnvelopeMonth>? onEditEnvelope,
 }) async {
   final container = ProviderScope.containerOf(context, listen: false);
@@ -85,6 +89,7 @@ Future<EntrySaved?> showPlanLineSheet(
       hasIncome: income > 0,
       canGoBackToAuto: envelope != null && envelope.adjusted && !past,
       canEditEnvelope: onEditEnvelope != null,
+      aboveBenchmark: aboveBenchmark,
     ),
   );
   if (action == null || !context.mounted) {
@@ -236,6 +241,7 @@ class _LineSheet extends StatelessWidget {
     required this.hasIncome,
     required this.canGoBackToAuto,
     required this.canEditEnvelope,
+    required this.aboveBenchmark,
   });
 
   final PlanLine line;
@@ -243,6 +249,9 @@ class _LineSheet extends StatelessWidget {
   final bool hasIncome;
   final bool canGoBackToAuto;
   final bool canEditEnvelope;
+
+  /// The envelope plans more than the benchmark of its category.
+  final bool aboveBenchmark;
 
   /// How the line is planned, in words.
   String _hint(Translations all) {
@@ -281,6 +290,19 @@ class _LineSheet extends StatelessWidget {
         : (line.done / owed).clamp(0.0, 1.0);
     final left = line.left;
     final status = planLineStatus(all, line, money);
+
+    // the benchmark of the category, its source, and what both are worth
+    final benchmark =
+        isEnvelope && benchmarkTexts(all, line.envelope!.category) != null
+        ? <Widget>[
+            BenchmarkNote(
+              category: line.envelope!.category,
+              over: aboveBenchmark,
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            const BenchmarkDisclaimer(),
+          ]
+        : const <Widget>[];
 
     void close(_LineAction action) => Navigator.of(context).pop(action);
 
@@ -403,6 +425,11 @@ class _LineSheet extends StatelessWidget {
                 ),
               ],
             ),
+            // above its benchmark: said before anything else is done
+            if (aboveBenchmark && benchmark.isNotEmpty) ...[
+              const SizedBox(height: AppSpacing.lg),
+              ...benchmark,
+            ],
             const SizedBox(height: AppSpacing.xl),
             AppButton(
               label: left > 0
@@ -435,6 +462,10 @@ class _LineSheet extends StatelessWidget {
                 label: p.editEnvelope,
                 onTap: () => close(_LineAction.envelope),
               ),
+            if (!aboveBenchmark && benchmark.isNotEmpty) ...[
+              const SizedBox(height: AppSpacing.md),
+              ...benchmark,
+            ],
           ],
         ),
       ),

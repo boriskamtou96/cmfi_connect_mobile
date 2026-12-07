@@ -33,6 +33,7 @@ import '../domain/finance_wisdom.dart';
 import '../domain/month_plan.dart';
 import 'commitments_screen.dart';
 import 'envelope_form_screen.dart';
+import 'widgets/advised_plan_sheet.dart';
 import 'widgets/count_up.dart';
 import 'widgets/entry_sheet.dart';
 import 'widgets/finance_card.dart';
@@ -40,6 +41,7 @@ import 'widgets/finance_celebration.dart';
 import 'widgets/flow_card.dart';
 import 'widgets/plan_card.dart';
 import 'widgets/plan_line_sheet.dart';
+import 'widgets/plan_overview.dart';
 import 'widgets/tithe_gauge.dart';
 
 /// Vous › Mon cheminement › Mes finances: the commitments until the member
@@ -107,6 +109,7 @@ class _MonthPage extends HookConsumerWidget {
     final locked = ref.watch(financesLockProvider);
     final unlocked = useState(!locked);
     final hidden = ref.watch(financeAmountsHiddenProvider);
+    final adviceOffered = ref.watch(financeAdviceOfferedProvider);
     final reminder = ref.watch(financeReminderProvider);
     final kind = ref.watch(biometricKindProvider).value;
     final month = ref.watch(financeMonthControllerProvider(shown.value));
@@ -191,21 +194,26 @@ class _MonthPage extends HookConsumerWidget {
       ),
     );
 
-    Future<void> openLine(PlanLine line) async => afterEntry(
-      await showPlanLineSheet(
-        context,
-        line: line,
-        month: shown.value,
-        currency: currency,
-        hidden: hidden,
-        onEditEnvelope: (envelope) => context.router.push(
-          EnvelopeFormRoute(
-            month: financeMonthKey(shown.value),
-            envelopeId: envelope.id,
+    Future<void> openLine(PlanLine line, {bool aboveBenchmark = false}) async =>
+        afterEntry(
+          await showPlanLineSheet(
+            context,
+            line: line,
+            month: shown.value,
+            currency: currency,
+            hidden: hidden,
+            aboveBenchmark: aboveBenchmark,
+            onEditEnvelope: (envelope) => context.router.push(
+              EnvelopeFormRoute(
+                month: financeMonthKey(shown.value),
+                envelopeId: envelope.id,
+              ),
+            ),
           ),
-        ),
-      ),
-    );
+        );
+
+    Future<void> openAdvised() async =>
+        afterEntry(await showAdvisedPlanSheet(context, month: shown.value));
 
     final trend = ref.watch(financeTrendProvider(shown.value)).value;
 
@@ -316,16 +324,64 @@ class _MonthPage extends HookConsumerWidget {
                               _GiveCard(report: value.report, money: money),
                               () {
                                 final monthPlan = MonthPlan.of(value, profile);
+                                final warned = overBenchmark(monthPlan);
+                                final overview = PlanOverview.of(monthPlan);
+                                // offered once, for an income not shared
+                                // yet; a past month keeps what it planned
+                                final offer =
+                                    !adviceOffered &&
+                                    monthPlan.income > 0 &&
+                                    !shown.value.isBefore(
+                                      DateTime(now.year, now.month),
+                                    ) &&
+                                    value.envelopes.every((e) => !e.hasShare);
+                                final offers = ref.read(
+                                  financeAdviceOfferedProvider.notifier,
+                                );
                                 return PlanCard(
                                   key: planKey,
                                   plan: monthPlan,
                                   money: money,
-                                  warned: overBenchmark(monthPlan),
-                                  onLine: openLine,
+                                  warned: warned,
+                                  onLine: (line) => openLine(
+                                    line,
+                                    aboveBenchmark: warned.contains(
+                                      line.envelope?.id,
+                                    ),
+                                  ),
                                   envelopeForm: EnvelopeFormScreen(
                                     month: financeMonthKey(shown.value),
                                   ),
-                                  onAdvised: () {},
+                                  onAdvised: openAdvised,
+                                  overview: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: [
+                                      AnimatedSize(
+                                        duration: AppMotion.of(
+                                          context,
+                                          AppMotion.medium,
+                                        ),
+                                        curve: AppMotion.standard,
+                                        alignment:
+                                            AlignmentDirectional.topStart,
+                                        child: offer
+                                            ? AdviceOffer(
+                                                onSee: () {
+                                                  unawaited(offers.done());
+                                                  unawaited(openAdvised());
+                                                },
+                                                onLater: offers.done,
+                                              )
+                                            : const SizedBox(
+                                                width: double.infinity,
+                                              ),
+                                      ),
+                                      // nothing to compare before a plan
+                                      if (overview != null && !offer)
+                                        PlanOverviewView(overview: overview),
+                                    ],
+                                  ),
                                 );
                               }(),
                               FlowCard(

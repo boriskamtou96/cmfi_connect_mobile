@@ -16,6 +16,7 @@ import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_toast.dart';
 import '../../application/finances.dart';
 import '../../domain/finance.dart';
+import 'finance_card.dart';
 
 /// The icon of each kind of entry.
 IconData entryKindIcon(EntryKind kind) => switch (kind) {
@@ -83,7 +84,7 @@ class _EntrySheet extends HookConsumerWidget {
     final now = DateTime.now();
     final kind = useState(entry?.kind ?? EntryKind.expense);
     final amount = useTextEditingController(
-      text: entry == null ? '' : _plain(entry!.amount, currency),
+      text: entry == null ? '' : minorAsTyped(entry!.amount, currency),
     );
     final noteText = useTextEditingController(text: entry?.note ?? '');
     final day = useState(
@@ -286,9 +287,3 @@ class _EntrySheet extends HookConsumerWidget {
     );
   }
 }
-
-/// [minor] as the member would type it again: "30000", "10.50".
-String _plain(int minor, String currency) =>
-    (financeCurrencyDigits[currency] ?? 2) == 0
-    ? '$minor'
-    : (minor / 100).toStringAsFixed(2);

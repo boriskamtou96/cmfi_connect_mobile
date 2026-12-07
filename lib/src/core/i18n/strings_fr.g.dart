@@ -4428,6 +4428,86 @@ class Translations$finances$fr {
 	String get noEnvelope => 'Ajoute d\'abord une enveloppe.';
 
 	late final Translations$finances$kinds$fr kinds = Translations$finances$kinds$fr.internal(_root);
+
+	/// fr: 'Dettes'
+	String get debtsTitle => 'Dettes';
+
+	/// fr: 'Reste à rembourser'
+	String get debtsLeft => 'Reste à rembourser';
+
+	/// fr: 'Prochaine à rembourser : {name}'
+	String nextDebt({required Object name}) => 'Prochaine à rembourser : ${name}';
+
+	/// fr: 'Aucune dette notée. Que Dieu te garde libre !'
+	String get noDebts => 'Aucune dette notée. Que Dieu te garde libre !';
+
+	/// fr: 'Ajouter une dette'
+	String get addDebt => 'Ajouter une dette';
+
+	/// fr: 'Modifier la dette'
+	String get editDebt => 'Modifier la dette';
+
+	/// fr: 'À qui'
+	String get creditor => 'À qui';
+
+	/// fr: 'Montant emprunté'
+	String get debtAmount => 'Montant emprunté';
+
+	/// fr: 'Depuis le'
+	String get startedOn => 'Depuis le';
+
+	/// fr: 'À rembourser avant le'
+	String get dueOn => 'À rembourser avant le';
+
+	/// fr: 'Pas de date'
+	String get noDueOn => 'Pas de date';
+
+	/// fr: 'Note (facultatif)'
+	String get debtNote => 'Note (facultatif)';
+
+	/// fr: 'Supprimer la dette'
+	String get deleteDebt => 'Supprimer la dette';
+
+	/// fr: 'Supprimer cette dette et ses remboursements ?'
+	String get deleteDebtConfirm => 'Supprimer cette dette et ses remboursements ?';
+
+	/// fr: 'Dette enregistrée'
+	String get debtSaved => 'Dette enregistrée';
+
+	/// fr: 'Noter un remboursement'
+	String get pay => 'Noter un remboursement';
+
+	/// fr: 'Remboursement à {name}'
+	String payTitle({required Object name}) => 'Remboursement à ${name}';
+
+	/// fr: 'Montant remboursé'
+	String get payLabel => 'Montant remboursé';
+
+	/// fr: '{paid} remboursés sur {amount}'
+	String paid({required Object paid, required Object amount}) => '${paid} remboursés sur ${amount}';
+
+	/// fr: 'Reste {amount}'
+	String debtLeft({required Object amount}) => 'Reste ${amount}';
+
+	/// fr: 'Avant le {date}'
+	String dueBy({required Object date}) => 'Avant le ${date}';
+
+	/// fr: 'Soldées ({n})'
+	String closedDebts({required Object n}) => 'Soldées (${n})';
+
+	/// fr: 'Dette soldée ! Gloire à Dieu 🎉'
+	String get debtClosed => 'Dette soldée ! Gloire à Dieu 🎉';
+
+	/// fr: 'C'est plus que ce qui reste à rembourser.'
+	String get tooLarge => 'C\'est plus que ce qui reste à rembourser.';
+
+	/// fr: 'Les 6 étapes pour sortir des dettes'
+	String get stepsTitle => 'Les 6 étapes pour sortir des dettes';
+
+	/// fr: '{n} étapes sur 6'
+	String stepsDone({required Object n}) => '${n} étapes sur 6';
+
+	late final Translations$finances$debtSteps$fr debtSteps = Translations$finances$debtSteps$fr.internal(_root);
 }
 
 // Path: fasts
@@ -8859,6 +8939,33 @@ class Translations$finances$kinds$fr {
 
 	/// fr: 'Retrait'
 	String get withdrawal => 'Retrait';
+}
+
+// Path: finances.debtSteps
+class Translations$finances$debtSteps$fr {
+	Translations$finances$debtSteps$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Lister toutes mes dettes'
+	String get list => 'Lister toutes mes dettes';
+
+	/// fr: 'Prier pour chacune'
+	String get pray => 'Prier pour chacune';
+
+	/// fr: 'Me repentir de ce qui m'y a conduit'
+	String get repent => 'Me repentir de ce qui m\'y a conduit';
+
+	/// fr: 'Prier pour les moyens de rembourser'
+	String get means => 'Prier pour les moyens de rembourser';
+
+	/// fr: 'Planifier les remboursements'
+	String get plan => 'Planifier les remboursements';
+
+	/// fr: 'Rembourser une dette après l'autre'
+	String get repay => 'Rembourser une dette après l\'autre';
 }
 
 // Path: journey.groups
@@ -13303,6 +13410,38 @@ extension on Translations {
 			'finances.kinds.expense' => 'Dépense',
 			'finances.kinds.saving' => 'Épargne',
 			'finances.kinds.withdrawal' => 'Retrait',
+			'finances.debtsTitle' => 'Dettes',
+			'finances.debtsLeft' => 'Reste à rembourser',
+			'finances.nextDebt' => ({required Object name}) => 'Prochaine à rembourser : ${name}',
+			'finances.noDebts' => 'Aucune dette notée. Que Dieu te garde libre !',
+			'finances.addDebt' => 'Ajouter une dette',
+			'finances.editDebt' => 'Modifier la dette',
+			'finances.creditor' => 'À qui',
+			'finances.debtAmount' => 'Montant emprunté',
+			'finances.startedOn' => 'Depuis le',
+			'finances.dueOn' => 'À rembourser avant le',
+			'finances.noDueOn' => 'Pas de date',
+			'finances.debtNote' => 'Note (facultatif)',
+			'finances.deleteDebt' => 'Supprimer la dette',
+			'finances.deleteDebtConfirm' => 'Supprimer cette dette et ses remboursements ?',
+			'finances.debtSaved' => 'Dette enregistrée',
+			'finances.pay' => 'Noter un remboursement',
+			'finances.payTitle' => ({required Object name}) => 'Remboursement à ${name}',
+			'finances.payLabel' => 'Montant remboursé',
+			'finances.paid' => ({required Object paid, required Object amount}) => '${paid} remboursés sur ${amount}',
+			'finances.debtLeft' => ({required Object amount}) => 'Reste ${amount}',
+			'finances.dueBy' => ({required Object date}) => 'Avant le ${date}',
+			'finances.closedDebts' => ({required Object n}) => 'Soldées (${n})',
+			'finances.debtClosed' => 'Dette soldée ! Gloire à Dieu 🎉',
+			'finances.tooLarge' => 'C\'est plus que ce qui reste à rembourser.',
+			'finances.stepsTitle' => 'Les 6 étapes pour sortir des dettes',
+			'finances.stepsDone' => ({required Object n}) => '${n} étapes sur 6',
+			'finances.debtSteps.list' => 'Lister toutes mes dettes',
+			'finances.debtSteps.pray' => 'Prier pour chacune',
+			'finances.debtSteps.repent' => 'Me repentir de ce qui m\'y a conduit',
+			'finances.debtSteps.means' => 'Prier pour les moyens de rembourser',
+			'finances.debtSteps.plan' => 'Planifier les remboursements',
+			'finances.debtSteps.repay' => 'Rembourser une dette après l\'autre',
 			'fasts.title' => 'Mes jeûnes',
 			'fasts.intro' => 'Mets-toi à part pour Dieu : choisis ton jeûne et ce pour quoi tu jeûnes. Chaque jour tenu compte dans ton compte rendu.',
 			'fasts.moreSubtitle' => 'Jeûne complet ou partiel, compté chaque jour',
@@ -13519,6 +13658,8 @@ extension on Translations {
 			'reading.choose' => 'Choisir le livre lu',
 			'reading.change' => 'Changer',
 			'reading.current' => 'Livre en cours',
+			_ => null,
+		} ?? switch (path) {
 			'reading.readUpTo' => ({required Object page}) => 'Déjà lu jusqu\'à la page ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Tu passes à la page ${page} sur ${total}',
 			'reading.searchHint' => 'Titre ou auteur',
@@ -13551,8 +13692,6 @@ extension on Translations {
 			'reading.editTitle' => 'Modifier le livre',
 			'reading.save' => 'Enregistrer',
 			'reading.saved' => 'Livre modifié.',
-			_ => null,
-		} ?? switch (path) {
 			'games.soonTitle' => 'Les jeux arrivent bientôt',
 			'games.soonText' => 'Apprends la Parole en jouant : des niveaux, des points et un classement entre membres. Encore un peu de patience !',
 			'games.start' => 'Commencer',

@@ -1980,6 +1980,33 @@ class _Translations$finances$zh extends Translations$finances$fr {
 	@override String get nextMonth => '下个月';
 	@override String get noEnvelope => '请先添加一个信封。';
 	@override late final _Translations$finances$kinds$zh kinds = _Translations$finances$kinds$zh._(_root);
+	@override String get debtsTitle => '债务';
+	@override String get debtsLeft => '待还金额';
+	@override String nextDebt({required Object name}) => '下一笔要还：${name}';
+	@override String get noDebts => '没有记录债务。愿神保守你自由！';
+	@override String get addDebt => '添加债务';
+	@override String get editDebt => '修改债务';
+	@override String get creditor => '欠谁';
+	@override String get debtAmount => '借款金额';
+	@override String get startedOn => '开始于';
+	@override String get dueOn => '还款期限';
+	@override String get noDueOn => '无日期';
+	@override String get debtNote => '备注（可选）';
+	@override String get deleteDebt => '删除债务';
+	@override String get deleteDebtConfirm => '删除这笔债务及其还款记录？';
+	@override String get debtSaved => '债务已保存';
+	@override String get pay => '记录一笔还款';
+	@override String payTitle({required Object name}) => '还给 ${name}';
+	@override String get payLabel => '还款金额';
+	@override String paid({required Object paid, required Object amount}) => '已还 ${paid} / 共 ${amount}';
+	@override String debtLeft({required Object amount}) => '剩余 ${amount}';
+	@override String dueBy({required Object date}) => '${date} 之前';
+	@override String closedDebts({required Object n}) => '已还清（${n}）';
+	@override String get debtClosed => '债务已还清！荣耀归神 🎉';
+	@override String get tooLarge => '这超过了剩余的欠款。';
+	@override String get stepsTitle => '走出债务的 6 个步骤';
+	@override String stepsDone({required Object n}) => '第 ${n} / 6 步';
+	@override late final _Translations$finances$debtSteps$zh debtSteps = _Translations$finances$debtSteps$zh._(_root);
 }
 
 // Path: fasts
@@ -4042,6 +4069,21 @@ class _Translations$finances$kinds$zh extends Translations$finances$kinds$fr {
 	@override String get expense => '支出';
 	@override String get saving => '储蓄';
 	@override String get withdrawal => '取出';
+}
+
+// Path: finances.debtSteps
+class _Translations$finances$debtSteps$zh extends Translations$finances$debtSteps$fr {
+	_Translations$finances$debtSteps$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get list => '列出我所有的债务';
+	@override String get pray => '为每一笔祷告';
+	@override String get repent => '为导致负债的原因悔改';
+	@override String get means => '为还款的途径祷告';
+	@override String get plan => '计划还款';
+	@override String get repay => '一笔接一笔地还清';
 }
 
 // Path: journey.groups
@@ -7729,6 +7771,38 @@ extension on TranslationsZh {
 			'finances.kinds.expense' => '支出',
 			'finances.kinds.saving' => '储蓄',
 			'finances.kinds.withdrawal' => '取出',
+			'finances.debtsTitle' => '债务',
+			'finances.debtsLeft' => '待还金额',
+			'finances.nextDebt' => ({required Object name}) => '下一笔要还：${name}',
+			'finances.noDebts' => '没有记录债务。愿神保守你自由！',
+			'finances.addDebt' => '添加债务',
+			'finances.editDebt' => '修改债务',
+			'finances.creditor' => '欠谁',
+			'finances.debtAmount' => '借款金额',
+			'finances.startedOn' => '开始于',
+			'finances.dueOn' => '还款期限',
+			'finances.noDueOn' => '无日期',
+			'finances.debtNote' => '备注（可选）',
+			'finances.deleteDebt' => '删除债务',
+			'finances.deleteDebtConfirm' => '删除这笔债务及其还款记录？',
+			'finances.debtSaved' => '债务已保存',
+			'finances.pay' => '记录一笔还款',
+			'finances.payTitle' => ({required Object name}) => '还给 ${name}',
+			'finances.payLabel' => '还款金额',
+			'finances.paid' => ({required Object paid, required Object amount}) => '已还 ${paid} / 共 ${amount}',
+			'finances.debtLeft' => ({required Object amount}) => '剩余 ${amount}',
+			'finances.dueBy' => ({required Object date}) => '${date} 之前',
+			'finances.closedDebts' => ({required Object n}) => '已还清（${n}）',
+			'finances.debtClosed' => '债务已还清！荣耀归神 🎉',
+			'finances.tooLarge' => '这超过了剩余的欠款。',
+			'finances.stepsTitle' => '走出债务的 6 个步骤',
+			'finances.stepsDone' => ({required Object n}) => '第 ${n} / 6 步',
+			'finances.debtSteps.list' => '列出我所有的债务',
+			'finances.debtSteps.pray' => '为每一笔祷告',
+			'finances.debtSteps.repent' => '为导致负债的原因悔改',
+			'finances.debtSteps.means' => '为还款的途径祷告',
+			'finances.debtSteps.plan' => '计划还款',
+			'finances.debtSteps.repay' => '一笔接一笔地还清',
 			'fasts.title' => '我的禁食',
 			'fasts.intro' => '为神分别出来：选择你的禁食和代祷事项。每坚持一天都会计入你的报告。',
 			'fasts.moreSubtitle' => '完全或部分禁食，每天计入',
@@ -7945,6 +8019,8 @@ extension on TranslationsZh {
 			'reading.choose' => '选择所读的书',
 			'reading.change' => '更换',
 			'reading.current' => '在读的书',
+			_ => null,
+		} ?? switch (path) {
 			'reading.readUpTo' => ({required Object page}) => '已读到第 ${page} 页',
 			'reading.willReach' => ({required Object page, required Object total}) => '你将读到第 ${page} 页，共 ${total} 页',
 			'reading.searchHint' => '书名或作者',
@@ -7977,8 +8053,6 @@ extension on TranslationsZh {
 			'reading.editTitle' => '编辑书籍',
 			'reading.save' => '保存',
 			'reading.saved' => '书籍已更新。',
-			_ => null,
-		} ?? switch (path) {
 			'games.soonTitle' => '游戏即将上线',
 			'games.soonText' => '在游戏中学习神的话语：关卡、积分和成员排行榜。请再耐心等一等！',
 			'games.start' => '开始',

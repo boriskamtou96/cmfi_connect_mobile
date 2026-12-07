@@ -563,6 +563,68 @@ class ConcordanceRouteArgs {
 }
 
 /// generated route for
+/// [DebtFormScreen]
+class DebtFormRoute extends PageRouteInfo<DebtFormRouteArgs> {
+  DebtFormRoute({Debt? debt, Key? key, List<PageRouteInfo>? children})
+    : super(
+        DebtFormRoute.name,
+        args: DebtFormRouteArgs(debt: debt, key: key),
+        initialChildren: children,
+      );
+
+  static const String name = 'DebtFormRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<DebtFormRouteArgs>(
+        orElse: () => const DebtFormRouteArgs(),
+      );
+      return DebtFormScreen(debt: args.debt, key: args.key);
+    },
+  );
+}
+
+class DebtFormRouteArgs {
+  const DebtFormRouteArgs({this.debt, this.key});
+
+  final Debt? debt;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'DebtFormRouteArgs{debt: $debt, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! DebtFormRouteArgs) return false;
+    return debt == other.debt && key == other.key;
+  }
+
+  @override
+  int get hashCode => debt.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [DebtsScreen]
+class DebtsRoute extends PageRouteInfo<void> {
+  const DebtsRoute({List<PageRouteInfo>? children})
+    : super(DebtsRoute.name, initialChildren: children);
+
+  static const String name = 'DebtsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const DebtsScreen();
+    },
+  );
+}
+
+/// generated route for
 /// [DeleteAccountScreen]
 class DeleteAccountRoute extends PageRouteInfo<void> {
   const DeleteAccountRoute({List<PageRouteInfo>? children})

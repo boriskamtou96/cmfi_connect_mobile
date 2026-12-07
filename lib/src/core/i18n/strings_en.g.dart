@@ -2059,6 +2059,33 @@ class _Translations$finances$en extends Translations$finances$fr {
 	@override String get nextMonth => 'Next month';
 	@override String get noEnvelope => 'Add an envelope first.';
 	@override late final _Translations$finances$kinds$en kinds = _Translations$finances$kinds$en._(_root);
+	@override String get debtsTitle => 'Debts';
+	@override String get debtsLeft => 'Left to repay';
+	@override String nextDebt({required Object name}) => 'Next to repay: ${name}';
+	@override String get noDebts => 'No debt noted. May God keep you free!';
+	@override String get addDebt => 'Add a debt';
+	@override String get editDebt => 'Edit the debt';
+	@override String get creditor => 'Owed to';
+	@override String get debtAmount => 'Amount borrowed';
+	@override String get startedOn => 'Since';
+	@override String get dueOn => 'Repay before';
+	@override String get noDueOn => 'No date';
+	@override String get debtNote => 'Note (optional)';
+	@override String get deleteDebt => 'Delete the debt';
+	@override String get deleteDebtConfirm => 'Delete this debt and its repayments?';
+	@override String get debtSaved => 'Debt saved';
+	@override String get pay => 'Note a repayment';
+	@override String payTitle({required Object name}) => 'Repayment to ${name}';
+	@override String get payLabel => 'Amount repaid';
+	@override String paid({required Object paid, required Object amount}) => '${paid} repaid of ${amount}';
+	@override String debtLeft({required Object amount}) => '${amount} left';
+	@override String dueBy({required Object date}) => 'Before ${date}';
+	@override String closedDebts({required Object n}) => 'Settled (${n})';
+	@override String get debtClosed => 'Debt settled! Glory to God 🎉';
+	@override String get tooLarge => 'That\'s more than what is left to repay.';
+	@override String get stepsTitle => 'The 6 steps out of debt';
+	@override String stepsDone({required Object n}) => '${n} of 6 steps';
+	@override late final _Translations$finances$debtSteps$en debtSteps = _Translations$finances$debtSteps$en._(_root);
 }
 
 // Path: fasts
@@ -4165,6 +4192,21 @@ class _Translations$finances$kinds$en extends Translations$finances$kinds$fr {
 	@override String get expense => 'Expense';
 	@override String get saving => 'Savings';
 	@override String get withdrawal => 'Withdrawal';
+}
+
+// Path: finances.debtSteps
+class _Translations$finances$debtSteps$en extends Translations$finances$debtSteps$fr {
+	_Translations$finances$debtSteps$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get list => 'List all my debts';
+	@override String get pray => 'Pray over each one';
+	@override String get repent => 'Repent of what led me there';
+	@override String get means => 'Pray for the means to repay';
+	@override String get plan => 'Plan the repayments';
+	@override String get repay => 'Repay one debt after the other';
 }
 
 // Path: journey.groups
@@ -7874,6 +7916,38 @@ extension on TranslationsEn {
 			'finances.kinds.expense' => 'Expense',
 			'finances.kinds.saving' => 'Savings',
 			'finances.kinds.withdrawal' => 'Withdrawal',
+			'finances.debtsTitle' => 'Debts',
+			'finances.debtsLeft' => 'Left to repay',
+			'finances.nextDebt' => ({required Object name}) => 'Next to repay: ${name}',
+			'finances.noDebts' => 'No debt noted. May God keep you free!',
+			'finances.addDebt' => 'Add a debt',
+			'finances.editDebt' => 'Edit the debt',
+			'finances.creditor' => 'Owed to',
+			'finances.debtAmount' => 'Amount borrowed',
+			'finances.startedOn' => 'Since',
+			'finances.dueOn' => 'Repay before',
+			'finances.noDueOn' => 'No date',
+			'finances.debtNote' => 'Note (optional)',
+			'finances.deleteDebt' => 'Delete the debt',
+			'finances.deleteDebtConfirm' => 'Delete this debt and its repayments?',
+			'finances.debtSaved' => 'Debt saved',
+			'finances.pay' => 'Note a repayment',
+			'finances.payTitle' => ({required Object name}) => 'Repayment to ${name}',
+			'finances.payLabel' => 'Amount repaid',
+			'finances.paid' => ({required Object paid, required Object amount}) => '${paid} repaid of ${amount}',
+			'finances.debtLeft' => ({required Object amount}) => '${amount} left',
+			'finances.dueBy' => ({required Object date}) => 'Before ${date}',
+			'finances.closedDebts' => ({required Object n}) => 'Settled (${n})',
+			'finances.debtClosed' => 'Debt settled! Glory to God 🎉',
+			'finances.tooLarge' => 'That\'s more than what is left to repay.',
+			'finances.stepsTitle' => 'The 6 steps out of debt',
+			'finances.stepsDone' => ({required Object n}) => '${n} of 6 steps',
+			'finances.debtSteps.list' => 'List all my debts',
+			'finances.debtSteps.pray' => 'Pray over each one',
+			'finances.debtSteps.repent' => 'Repent of what led me there',
+			'finances.debtSteps.means' => 'Pray for the means to repay',
+			'finances.debtSteps.plan' => 'Plan the repayments',
+			'finances.debtSteps.repay' => 'Repay one debt after the other',
 			'fasts.title' => 'My fasts',
 			'fasts.intro' => 'Set yourself apart for God: choose your fast and what you fast for. Each day kept counts in your report.',
 			'fasts.moreSubtitle' => 'Full or partial fast, counted each day',
@@ -8090,6 +8164,8 @@ extension on TranslationsEn {
 			'reading.choose' => 'Choose the book read',
 			'reading.change' => 'Change',
 			'reading.current' => 'Current book',
+			_ => null,
+		} ?? switch (path) {
 			'reading.readUpTo' => ({required Object page}) => 'Already read up to page ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'You reach page ${page} of ${total}',
 			'reading.searchHint' => 'Title or author',
@@ -8122,8 +8198,6 @@ extension on TranslationsEn {
 			'reading.editTitle' => 'Edit the book',
 			'reading.save' => 'Save',
 			'reading.saved' => 'Book updated.',
-			_ => null,
-		} ?? switch (path) {
 			'games.soonTitle' => 'Games are coming soon',
 			'games.soonText' => 'Learn the Word while playing: levels, points and a leaderboard among members. Just a little more patience!',
 			'games.start' => 'Start',

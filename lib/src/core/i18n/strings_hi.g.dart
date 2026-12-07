@@ -2055,6 +2055,33 @@ class _Translations$finances$hi extends Translations$finances$fr {
 	@override String get nextMonth => 'अगला महीना';
 	@override String get noEnvelope => 'पहले एक लिफ़ाफ़ा जोड़ो।';
 	@override late final _Translations$finances$kinds$hi kinds = _Translations$finances$kinds$hi._(_root);
+	@override String get debtsTitle => 'कर्ज़';
+	@override String get debtsLeft => 'चुकाना बाकी';
+	@override String nextDebt({required Object name}) => 'अगला चुकाना है: ${name}';
+	@override String get noDebts => 'कोई कर्ज़ दर्ज नहीं। परमेश्वर तुम्हें मुक्त रखे!';
+	@override String get addDebt => 'कर्ज़ जोड़ो';
+	@override String get editDebt => 'कर्ज़ बदलो';
+	@override String get creditor => 'किसका';
+	@override String get debtAmount => 'उधार ली गई राशि';
+	@override String get startedOn => 'कब से';
+	@override String get dueOn => 'कब तक चुकाना है';
+	@override String get noDueOn => 'कोई तारीख नहीं';
+	@override String get debtNote => 'नोट (वैकल्पिक)';
+	@override String get deleteDebt => 'कर्ज़ हटाओ';
+	@override String get deleteDebtConfirm => 'यह कर्ज़ और इसकी किश्तें हटाएँ?';
+	@override String get debtSaved => 'कर्ज़ सहेजा गया';
+	@override String get pay => 'किश्त दर्ज करो';
+	@override String payTitle({required Object name}) => '${name} को किश्त';
+	@override String get payLabel => 'चुकाई गई राशि';
+	@override String paid({required Object amount, required Object paid}) => '${amount} में से ${paid} चुकाए';
+	@override String debtLeft({required Object amount}) => '${amount} बाकी';
+	@override String dueBy({required Object date}) => '${date} से पहले';
+	@override String closedDebts({required Object n}) => 'चुकता (${n})';
+	@override String get debtClosed => 'कर्ज़ चुकता! परमेश्वर की महिमा 🎉';
+	@override String get tooLarge => 'यह बाकी राशि से ज़्यादा है।';
+	@override String get stepsTitle => 'कर्ज़ से निकलने के 6 कदम';
+	@override String stepsDone({required Object n}) => '6 में से ${n} कदम';
+	@override late final _Translations$finances$debtSteps$hi debtSteps = _Translations$finances$debtSteps$hi._(_root);
 }
 
 // Path: fasts
@@ -4161,6 +4188,21 @@ class _Translations$finances$kinds$hi extends Translations$finances$kinds$fr {
 	@override String get expense => 'खर्च';
 	@override String get saving => 'बचत';
 	@override String get withdrawal => 'निकासी';
+}
+
+// Path: finances.debtSteps
+class _Translations$finances$debtSteps$hi extends Translations$finances$debtSteps$fr {
+	_Translations$finances$debtSteps$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get list => 'अपने सारे कर्ज़ों की सूची बनाऊँ';
+	@override String get pray => 'हर एक के लिए प्रार्थना करूँ';
+	@override String get repent => 'जिसने मुझे वहाँ पहुँचाया उससे मन फिराऊँ';
+	@override String get means => 'चुकाने के साधनों के लिए प्रार्थना करूँ';
+	@override String get plan => 'किश्तों की योजना बनाऊँ';
+	@override String get repay => 'एक के बाद एक कर्ज़ चुकाऊँ';
 }
 
 // Path: journey.groups
@@ -7870,6 +7912,38 @@ extension on TranslationsHi {
 			'finances.kinds.expense' => 'खर्च',
 			'finances.kinds.saving' => 'बचत',
 			'finances.kinds.withdrawal' => 'निकासी',
+			'finances.debtsTitle' => 'कर्ज़',
+			'finances.debtsLeft' => 'चुकाना बाकी',
+			'finances.nextDebt' => ({required Object name}) => 'अगला चुकाना है: ${name}',
+			'finances.noDebts' => 'कोई कर्ज़ दर्ज नहीं। परमेश्वर तुम्हें मुक्त रखे!',
+			'finances.addDebt' => 'कर्ज़ जोड़ो',
+			'finances.editDebt' => 'कर्ज़ बदलो',
+			'finances.creditor' => 'किसका',
+			'finances.debtAmount' => 'उधार ली गई राशि',
+			'finances.startedOn' => 'कब से',
+			'finances.dueOn' => 'कब तक चुकाना है',
+			'finances.noDueOn' => 'कोई तारीख नहीं',
+			'finances.debtNote' => 'नोट (वैकल्पिक)',
+			'finances.deleteDebt' => 'कर्ज़ हटाओ',
+			'finances.deleteDebtConfirm' => 'यह कर्ज़ और इसकी किश्तें हटाएँ?',
+			'finances.debtSaved' => 'कर्ज़ सहेजा गया',
+			'finances.pay' => 'किश्त दर्ज करो',
+			'finances.payTitle' => ({required Object name}) => '${name} को किश्त',
+			'finances.payLabel' => 'चुकाई गई राशि',
+			'finances.paid' => ({required Object amount, required Object paid}) => '${amount} में से ${paid} चुकाए',
+			'finances.debtLeft' => ({required Object amount}) => '${amount} बाकी',
+			'finances.dueBy' => ({required Object date}) => '${date} से पहले',
+			'finances.closedDebts' => ({required Object n}) => 'चुकता (${n})',
+			'finances.debtClosed' => 'कर्ज़ चुकता! परमेश्वर की महिमा 🎉',
+			'finances.tooLarge' => 'यह बाकी राशि से ज़्यादा है।',
+			'finances.stepsTitle' => 'कर्ज़ से निकलने के 6 कदम',
+			'finances.stepsDone' => ({required Object n}) => '6 में से ${n} कदम',
+			'finances.debtSteps.list' => 'अपने सारे कर्ज़ों की सूची बनाऊँ',
+			'finances.debtSteps.pray' => 'हर एक के लिए प्रार्थना करूँ',
+			'finances.debtSteps.repent' => 'जिसने मुझे वहाँ पहुँचाया उससे मन फिराऊँ',
+			'finances.debtSteps.means' => 'चुकाने के साधनों के लिए प्रार्थना करूँ',
+			'finances.debtSteps.plan' => 'किश्तों की योजना बनाऊँ',
+			'finances.debtSteps.repay' => 'एक के बाद एक कर्ज़ चुकाऊँ',
 			'fasts.title' => 'मेरे उपवास',
 			'fasts.intro' => 'परमेश्वर के लिए अलग हो जाओ: अपना उपवास और उसका कारण चुनो। हर पूरा दिन तुम्हारी रिपोर्ट में गिना जाता है।',
 			'fasts.moreSubtitle' => 'पूर्ण या आंशिक उपवास, हर दिन गिना जाता',
@@ -8086,6 +8160,8 @@ extension on TranslationsHi {
 			'reading.choose' => 'पढ़ी गई किताब चुनें',
 			'reading.change' => 'बदलें',
 			'reading.current' => 'चालू किताब',
+			_ => null,
+		} ?? switch (path) {
 			'reading.readUpTo' => ({required Object page}) => 'पन्ना ${page} तक पढ़ चुके',
 			'reading.willReach' => ({required Object page, required Object total}) => 'तुम पन्ना ${page} / ${total} पर पहुँचोगे',
 			'reading.searchHint' => 'शीर्षक या लेखक',
@@ -8118,8 +8194,6 @@ extension on TranslationsHi {
 			'reading.editTitle' => 'किताब बदलें',
 			'reading.save' => 'सहेजें',
 			'reading.saved' => 'किताब बदली गई।',
-			_ => null,
-		} ?? switch (path) {
 			'games.soonTitle' => 'खेल जल्द आ रहे हैं',
 			'games.soonText' => 'खेलते हुए वचन सीखो: स्तर, अंक और सदस्यों के बीच लीडरबोर्ड। बस थोड़ा और धैर्य रखो!',
 			'games.start' => 'शुरू करो',

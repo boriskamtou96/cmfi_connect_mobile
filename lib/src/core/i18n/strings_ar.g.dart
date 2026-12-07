@@ -2337,6 +2337,33 @@ class _Translations$finances$ar extends Translations$finances$fr {
 	@override String get nextMonth => 'الشهر التالي';
 	@override String get noEnvelope => 'أضف ظرفًا أولًا.';
 	@override late final _Translations$finances$kinds$ar kinds = _Translations$finances$kinds$ar._(_root);
+	@override String get debtsTitle => 'الديون';
+	@override String get debtsLeft => 'المتبقي للسداد';
+	@override String nextDebt({required Object name}) => 'التالي للسداد: ${name}';
+	@override String get noDebts => 'لا ديون مسجلة. ليحفظك الله حرًّا!';
+	@override String get addDebt => 'إضافة دين';
+	@override String get editDebt => 'تعديل الدين';
+	@override String get creditor => 'لمن';
+	@override String get debtAmount => 'المبلغ المقترض';
+	@override String get startedOn => 'منذ';
+	@override String get dueOn => 'السداد قبل';
+	@override String get noDueOn => 'بلا تاريخ';
+	@override String get debtNote => 'ملاحظة (اختيارية)';
+	@override String get deleteDebt => 'حذف الدين';
+	@override String get deleteDebtConfirm => 'حذف هذا الدين وتسديداته؟';
+	@override String get debtSaved => 'تم حفظ الدين';
+	@override String get pay => 'تسجيل تسديد';
+	@override String payTitle({required Object name}) => 'تسديد لـ ${name}';
+	@override String get payLabel => 'المبلغ المسدَّد';
+	@override String paid({required Object paid, required Object amount}) => '${paid} مسدَّد من ${amount}';
+	@override String debtLeft({required Object amount}) => 'المتبقي ${amount}';
+	@override String dueBy({required Object date}) => 'قبل ${date}';
+	@override String closedDebts({required Object n}) => 'المسدَّدة (${n})';
+	@override String get debtClosed => 'تم سداد الدين! المجد لله 🎉';
+	@override String get tooLarge => 'هذا أكثر مما تبقى للسداد.';
+	@override String get stepsTitle => 'الخطوات الست للخروج من الديون';
+	@override String stepsDone({required Object n}) => '${n} من 6 خطوات';
+	@override late final _Translations$finances$debtSteps$ar debtSteps = _Translations$finances$debtSteps$ar._(_root);
 }
 
 // Path: fasts
@@ -4612,6 +4639,21 @@ class _Translations$finances$kinds$ar extends Translations$finances$kinds$fr {
 	@override String get expense => 'مصروف';
 	@override String get saving => 'ادخار';
 	@override String get withdrawal => 'سحب';
+}
+
+// Path: finances.debtSteps
+class _Translations$finances$debtSteps$ar extends Translations$finances$debtSteps$fr {
+	_Translations$finances$debtSteps$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get list => 'أكتب كل ديوني';
+	@override String get pray => 'أصلّي من أجل كل دين';
+	@override String get repent => 'أتوب عمّا قادني إليها';
+	@override String get means => 'أصلّي لأجل وسائل السداد';
+	@override String get plan => 'أخطط للتسديدات';
+	@override String get repay => 'أسدد دينًا تلو الآخر';
 }
 
 // Path: journey.groups
@@ -8404,6 +8446,38 @@ extension on TranslationsAr {
 			'finances.kinds.expense' => 'مصروف',
 			'finances.kinds.saving' => 'ادخار',
 			'finances.kinds.withdrawal' => 'سحب',
+			'finances.debtsTitle' => 'الديون',
+			'finances.debtsLeft' => 'المتبقي للسداد',
+			'finances.nextDebt' => ({required Object name}) => 'التالي للسداد: ${name}',
+			'finances.noDebts' => 'لا ديون مسجلة. ليحفظك الله حرًّا!',
+			'finances.addDebt' => 'إضافة دين',
+			'finances.editDebt' => 'تعديل الدين',
+			'finances.creditor' => 'لمن',
+			'finances.debtAmount' => 'المبلغ المقترض',
+			'finances.startedOn' => 'منذ',
+			'finances.dueOn' => 'السداد قبل',
+			'finances.noDueOn' => 'بلا تاريخ',
+			'finances.debtNote' => 'ملاحظة (اختيارية)',
+			'finances.deleteDebt' => 'حذف الدين',
+			'finances.deleteDebtConfirm' => 'حذف هذا الدين وتسديداته؟',
+			'finances.debtSaved' => 'تم حفظ الدين',
+			'finances.pay' => 'تسجيل تسديد',
+			'finances.payTitle' => ({required Object name}) => 'تسديد لـ ${name}',
+			'finances.payLabel' => 'المبلغ المسدَّد',
+			'finances.paid' => ({required Object paid, required Object amount}) => '${paid} مسدَّد من ${amount}',
+			'finances.debtLeft' => ({required Object amount}) => 'المتبقي ${amount}',
+			'finances.dueBy' => ({required Object date}) => 'قبل ${date}',
+			'finances.closedDebts' => ({required Object n}) => 'المسدَّدة (${n})',
+			'finances.debtClosed' => 'تم سداد الدين! المجد لله 🎉',
+			'finances.tooLarge' => 'هذا أكثر مما تبقى للسداد.',
+			'finances.stepsTitle' => 'الخطوات الست للخروج من الديون',
+			'finances.stepsDone' => ({required Object n}) => '${n} من 6 خطوات',
+			'finances.debtSteps.list' => 'أكتب كل ديوني',
+			'finances.debtSteps.pray' => 'أصلّي من أجل كل دين',
+			'finances.debtSteps.repent' => 'أتوب عمّا قادني إليها',
+			'finances.debtSteps.means' => 'أصلّي لأجل وسائل السداد',
+			'finances.debtSteps.plan' => 'أخطط للتسديدات',
+			'finances.debtSteps.repay' => 'أسدد دينًا تلو الآخر',
 			'fasts.title' => 'أصوامي',
 			'fasts.intro' => 'تفرّغ لله: اختر صومك ولأجل ماذا تصوم. كل يوم تتمّه يُحتسب في تقريرك.',
 			'fasts.moreSubtitle' => 'صوم كامل أو جزئي، يُحتسب كل يوم',
@@ -8620,6 +8694,8 @@ extension on TranslationsAr {
 			'reading.choose' => 'اختر الكتاب المقروء',
 			'reading.change' => 'تغيير',
 			'reading.current' => 'الكتاب الحالي',
+			_ => null,
+		} ?? switch (path) {
 			'reading.readUpTo' => ({required Object page}) => 'قرأت حتى الصفحة ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'ستصل إلى الصفحة ${page} من ${total}',
 			'reading.searchHint' => 'العنوان أو المؤلف',
@@ -8652,8 +8728,6 @@ extension on TranslationsAr {
 			'reading.editTitle' => 'تعديل الكتاب',
 			'reading.save' => 'حفظ',
 			'reading.saved' => 'تم تعديل الكتاب.',
-			_ => null,
-		} ?? switch (path) {
 			'games.soonTitle' => 'الألعاب قادمة قريبًا',
 			'games.soonText' => 'تعلَّم الكلمة وأنت تلعب: مستويات ونقاط وترتيب بين الأعضاء. قليلًا من الصبر!',
 			'games.start' => 'ابدأ',

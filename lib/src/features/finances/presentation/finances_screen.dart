@@ -31,9 +31,7 @@ import '../domain/finance.dart';
 import 'commitments_screen.dart';
 import 'widgets/entry_sheet.dart';
 import 'widgets/envelope_bars.dart';
-
-/// What an amount looks like with the eye closed.
-const hiddenAmount = '••';
+import 'widgets/finance_card.dart';
 
 /// Vous › Mon cheminement › Mes finances: the commitments until the member
 /// made them, then the month.
@@ -138,11 +136,11 @@ class _MonthPage extends HookConsumerWidget {
         title: t.plannedTitle(name: envelope.name),
         label: t.plannedLabel,
         confirmLabel: all.common.save,
-        initialText: envelope.planned == 0
-            ? ''
-            : (financeCurrencyDigits[currency] ?? 2) == 0
-            ? '${envelope.planned}'
-            : (envelope.planned / 100).toStringAsFixed(2),
+        initialText: minorAsTyped(
+          envelope.planned,
+          currency,
+          emptyForZero: true,
+        ),
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
       );
       if (typed == null) {
@@ -283,7 +281,7 @@ class _MonthPage extends HookConsumerWidget {
                       const SizedBox(height: AppSpacing.lg),
                       SectionLabel(t.envelopesTitle),
                       const SizedBox(height: AppSpacing.xs),
-                      _Card(
+                      FinanceCard(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
@@ -306,6 +304,12 @@ class _MonthPage extends HookConsumerWidget {
                       const SizedBox(height: AppSpacing.lg),
                       _SavingsCard(report: value.report, money: money),
                       const SizedBox(height: AppSpacing.lg),
+                      if (profile.inDebt ||
+                          value.report.inDebt ||
+                          value.report.debtsLeft > 0) ...[
+                        _DebtsCard(report: value.report, money: money),
+                        const SizedBox(height: AppSpacing.lg),
+                      ],
                       SectionLabel(t.entriesTitle),
                       const SizedBox(height: AppSpacing.xs),
                       _Entries(month: value, money: money, onTap: openEntry),
@@ -455,24 +459,6 @@ class _Header extends StatelessWidget {
   }
 }
 
-/// A rounded card on the surface.
-class _Card extends StatelessWidget {
-  const _Card({required this.child, this.color});
-
-  final Widget child;
-  final Color? color;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(AppSpacing.lg),
-    decoration: BoxDecoration(
-      color: color ?? Theme.of(context).colorScheme.surfaceContainerLow,
-      borderRadius: BorderRadius.circular(AppRadius.xl),
-    ),
-    child: child,
-  );
-}
-
 /// « Donner à Dieu »: the tithe due this month (what earlier months left
 /// included), a jauge that turns gold once it is all given, the tithe and
 /// the offering given.
@@ -492,7 +478,7 @@ class _GiveCard extends StatelessWidget {
     final done = report.titheDue <= 0 && owed > 0;
     final progress = owed <= 0 ? 0.0 : (report.tithe / owed).clamp(0.0, 1.0);
 
-    return _Card(
+    return FinanceCard(
       color: tone.soft,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -589,6 +575,62 @@ class _Figure extends StatelessWidget {
   }
 }
 
+/// What is left to repay, the next debt to repay (the smallest left
+/// first); opens the debts.
+class _DebtsCard extends ConsumerWidget {
+  const _DebtsCard({required this.report, required this.money});
+
+  final FinanceReport report;
+  final String Function(int minor) money;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.t.finances;
+    final tone = AppModule.finances.tone(context);
+    final text = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
+    final debts = ref.watch(financeDebtsProvider).value ?? const <Debt>[];
+    final next = debts.where((debt) => !debt.closed).firstOrNull;
+
+    return FinanceCard(
+      onTap: () => context.router.push(const DebtsRoute()),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(AppIcons.financeDebts, color: tone.color),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Text(
+                  t.debtsTitle,
+                  style: text.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+              const Icon(AppIcons.chevronRight),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            t.debtsLeft,
+            style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+          ),
+          Text(
+            money(report.debtsLeft),
+            style: text.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          if (next != null) ...[
+            const SizedBox(height: AppSpacing.xs),
+            Text(t.nextDebt(name: next.creditor)),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
 /// The savings: the share of the month's income set aside, the goal, the
 /// total saved.
 class _SavingsCard extends StatelessWidget {
@@ -612,7 +654,7 @@ class _SavingsCard extends StatelessWidget {
           : value.toStringAsFixed(1),
     );
 
-    return _Card(
+    return FinanceCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -685,14 +727,14 @@ class _Entries extends StatelessWidget {
     };
 
     if (month.entries.isEmpty) {
-      return _Card(
+      return FinanceCard(
         child: Text(
           t.finances.noEntries,
           style: TextStyle(color: scheme.onSurfaceVariant),
         ),
       );
     }
-    return _Card(
+    return FinanceCard(
       child: Column(
         children: [
           for (final entry in month.entries)

@@ -2058,6 +2058,33 @@ class _Translations$finances$de extends Translations$finances$fr {
 	@override String get nextMonth => 'Nächster Monat';
 	@override String get noEnvelope => 'Füge zuerst einen Umschlag hinzu.';
 	@override late final _Translations$finances$kinds$de kinds = _Translations$finances$kinds$de._(_root);
+	@override String get debtsTitle => 'Schulden';
+	@override String get debtsLeft => 'Noch zurückzuzahlen';
+	@override String nextDebt({required Object name}) => 'Als Nächstes zurückzahlen: ${name}';
+	@override String get noDebts => 'Keine Schuld notiert. Gott bewahre dich frei!';
+	@override String get addDebt => 'Schuld hinzufügen';
+	@override String get editDebt => 'Schuld bearbeiten';
+	@override String get creditor => 'Bei wem';
+	@override String get debtAmount => 'Geliehener Betrag';
+	@override String get startedOn => 'Seit';
+	@override String get dueOn => 'Zurückzahlen bis';
+	@override String get noDueOn => 'Kein Datum';
+	@override String get debtNote => 'Notiz (optional)';
+	@override String get deleteDebt => 'Schuld löschen';
+	@override String get deleteDebtConfirm => 'Diese Schuld und ihre Rückzahlungen löschen?';
+	@override String get debtSaved => 'Schuld gespeichert';
+	@override String get pay => 'Rückzahlung notieren';
+	@override String payTitle({required Object name}) => 'Rückzahlung an ${name}';
+	@override String get payLabel => 'Zurückgezahlter Betrag';
+	@override String paid({required Object paid, required Object amount}) => '${paid} von ${amount} zurückgezahlt';
+	@override String debtLeft({required Object amount}) => 'Noch ${amount}';
+	@override String dueBy({required Object date}) => 'Bis ${date}';
+	@override String closedDebts({required Object n}) => 'Beglichen (${n})';
+	@override String get debtClosed => 'Schuld beglichen! Ehre sei Gott 🎉';
+	@override String get tooLarge => 'Das ist mehr, als noch zurückzuzahlen ist.';
+	@override String get stepsTitle => 'Die 6 Schritte aus den Schulden';
+	@override String stepsDone({required Object n}) => '${n} von 6 Schritten';
+	@override late final _Translations$finances$debtSteps$de debtSteps = _Translations$finances$debtSteps$de._(_root);
 }
 
 // Path: fasts
@@ -4164,6 +4191,21 @@ class _Translations$finances$kinds$de extends Translations$finances$kinds$fr {
 	@override String get expense => 'Ausgabe';
 	@override String get saving => 'Sparen';
 	@override String get withdrawal => 'Entnahme';
+}
+
+// Path: finances.debtSteps
+class _Translations$finances$debtSteps$de extends Translations$finances$debtSteps$fr {
+	_Translations$finances$debtSteps$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get list => 'Alle meine Schulden aufschreiben';
+	@override String get pray => 'Für jede beten';
+	@override String get repent => 'Buße tun für das, was mich dorthin geführt hat';
+	@override String get means => 'Um die Mittel zur Rückzahlung beten';
+	@override String get plan => 'Die Rückzahlungen planen';
+	@override String get repay => 'Eine Schuld nach der anderen zurückzahlen';
 }
 
 // Path: journey.groups
@@ -7873,6 +7915,38 @@ extension on TranslationsDe {
 			'finances.kinds.expense' => 'Ausgabe',
 			'finances.kinds.saving' => 'Sparen',
 			'finances.kinds.withdrawal' => 'Entnahme',
+			'finances.debtsTitle' => 'Schulden',
+			'finances.debtsLeft' => 'Noch zurückzuzahlen',
+			'finances.nextDebt' => ({required Object name}) => 'Als Nächstes zurückzahlen: ${name}',
+			'finances.noDebts' => 'Keine Schuld notiert. Gott bewahre dich frei!',
+			'finances.addDebt' => 'Schuld hinzufügen',
+			'finances.editDebt' => 'Schuld bearbeiten',
+			'finances.creditor' => 'Bei wem',
+			'finances.debtAmount' => 'Geliehener Betrag',
+			'finances.startedOn' => 'Seit',
+			'finances.dueOn' => 'Zurückzahlen bis',
+			'finances.noDueOn' => 'Kein Datum',
+			'finances.debtNote' => 'Notiz (optional)',
+			'finances.deleteDebt' => 'Schuld löschen',
+			'finances.deleteDebtConfirm' => 'Diese Schuld und ihre Rückzahlungen löschen?',
+			'finances.debtSaved' => 'Schuld gespeichert',
+			'finances.pay' => 'Rückzahlung notieren',
+			'finances.payTitle' => ({required Object name}) => 'Rückzahlung an ${name}',
+			'finances.payLabel' => 'Zurückgezahlter Betrag',
+			'finances.paid' => ({required Object paid, required Object amount}) => '${paid} von ${amount} zurückgezahlt',
+			'finances.debtLeft' => ({required Object amount}) => 'Noch ${amount}',
+			'finances.dueBy' => ({required Object date}) => 'Bis ${date}',
+			'finances.closedDebts' => ({required Object n}) => 'Beglichen (${n})',
+			'finances.debtClosed' => 'Schuld beglichen! Ehre sei Gott 🎉',
+			'finances.tooLarge' => 'Das ist mehr, als noch zurückzuzahlen ist.',
+			'finances.stepsTitle' => 'Die 6 Schritte aus den Schulden',
+			'finances.stepsDone' => ({required Object n}) => '${n} von 6 Schritten',
+			'finances.debtSteps.list' => 'Alle meine Schulden aufschreiben',
+			'finances.debtSteps.pray' => 'Für jede beten',
+			'finances.debtSteps.repent' => 'Buße tun für das, was mich dorthin geführt hat',
+			'finances.debtSteps.means' => 'Um die Mittel zur Rückzahlung beten',
+			'finances.debtSteps.plan' => 'Die Rückzahlungen planen',
+			'finances.debtSteps.repay' => 'Eine Schuld nach der anderen zurückzahlen',
 			'fasts.title' => 'Mein Fasten',
 			'fasts.intro' => 'Sondere dich für Gott ab: Wähle dein Fasten und wofür du fastest. Jeder durchgehaltene Tag zählt in deinem Bericht.',
 			'fasts.moreSubtitle' => 'Volles oder teilweises Fasten, täglich gezählt',
@@ -8089,6 +8163,8 @@ extension on TranslationsDe {
 			'reading.choose' => 'Gelesenes Buch wählen',
 			'reading.change' => 'Ändern',
 			'reading.current' => 'Aktuelles Buch',
+			_ => null,
+		} ?? switch (path) {
 			'reading.readUpTo' => ({required Object page}) => 'Bereits bis Seite ${page} gelesen',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Du kommst auf Seite ${page} von ${total}',
 			'reading.searchHint' => 'Titel oder Autor',
@@ -8121,8 +8197,6 @@ extension on TranslationsDe {
 			'reading.editTitle' => 'Buch bearbeiten',
 			'reading.save' => 'Speichern',
 			'reading.saved' => 'Buch geändert.',
-			_ => null,
-		} ?? switch (path) {
 			'games.soonTitle' => 'Die Spiele kommen bald',
 			'games.soonText' => 'Lerne das Wort spielerisch: Level, Punkte und eine Rangliste unter den Mitgliedern. Noch ein wenig Geduld!',
 			'games.start' => 'Starten',

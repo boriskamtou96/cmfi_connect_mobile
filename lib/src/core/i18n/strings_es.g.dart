@@ -2058,6 +2058,33 @@ class _Translations$finances$es extends Translations$finances$fr {
 	@override String get nextMonth => 'Mes siguiente';
 	@override String get noEnvelope => 'Añade primero un sobre.';
 	@override late final _Translations$finances$kinds$es kinds = _Translations$finances$kinds$es._(_root);
+	@override String get debtsTitle => 'Deudas';
+	@override String get debtsLeft => 'Por pagar';
+	@override String nextDebt({required Object name}) => 'Próxima a pagar: ${name}';
+	@override String get noDebts => 'Ninguna deuda anotada. ¡Que Dios te guarde libre!';
+	@override String get addDebt => 'Añadir una deuda';
+	@override String get editDebt => 'Editar la deuda';
+	@override String get creditor => 'A quién';
+	@override String get debtAmount => 'Monto prestado';
+	@override String get startedOn => 'Desde el';
+	@override String get dueOn => 'Pagar antes del';
+	@override String get noDueOn => 'Sin fecha';
+	@override String get debtNote => 'Nota (opcional)';
+	@override String get deleteDebt => 'Eliminar la deuda';
+	@override String get deleteDebtConfirm => '¿Eliminar esta deuda y sus pagos?';
+	@override String get debtSaved => 'Deuda guardada';
+	@override String get pay => 'Anotar un pago';
+	@override String payTitle({required Object name}) => 'Pago a ${name}';
+	@override String get payLabel => 'Monto pagado';
+	@override String paid({required Object paid, required Object amount}) => '${paid} pagados de ${amount}';
+	@override String debtLeft({required Object amount}) => 'Quedan ${amount}';
+	@override String dueBy({required Object date}) => 'Antes del ${date}';
+	@override String closedDebts({required Object n}) => 'Saldadas (${n})';
+	@override String get debtClosed => '¡Deuda saldada! Gloria a Dios 🎉';
+	@override String get tooLarge => 'Es más de lo que queda por pagar.';
+	@override String get stepsTitle => 'Los 6 pasos para salir de las deudas';
+	@override String stepsDone({required Object n}) => '${n} de 6 pasos';
+	@override late final _Translations$finances$debtSteps$es debtSteps = _Translations$finances$debtSteps$es._(_root);
 }
 
 // Path: fasts
@@ -4164,6 +4191,21 @@ class _Translations$finances$kinds$es extends Translations$finances$kinds$fr {
 	@override String get expense => 'Gasto';
 	@override String get saving => 'Ahorro';
 	@override String get withdrawal => 'Retiro';
+}
+
+// Path: finances.debtSteps
+class _Translations$finances$debtSteps$es extends Translations$finances$debtSteps$fr {
+	_Translations$finances$debtSteps$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get list => 'Anotar todas mis deudas';
+	@override String get pray => 'Orar por cada una';
+	@override String get repent => 'Arrepentirme de lo que me llevó a ellas';
+	@override String get means => 'Orar por los medios para pagar';
+	@override String get plan => 'Planificar los pagos';
+	@override String get repay => 'Pagar una deuda tras otra';
 }
 
 // Path: journey.groups
@@ -7873,6 +7915,38 @@ extension on TranslationsEs {
 			'finances.kinds.expense' => 'Gasto',
 			'finances.kinds.saving' => 'Ahorro',
 			'finances.kinds.withdrawal' => 'Retiro',
+			'finances.debtsTitle' => 'Deudas',
+			'finances.debtsLeft' => 'Por pagar',
+			'finances.nextDebt' => ({required Object name}) => 'Próxima a pagar: ${name}',
+			'finances.noDebts' => 'Ninguna deuda anotada. ¡Que Dios te guarde libre!',
+			'finances.addDebt' => 'Añadir una deuda',
+			'finances.editDebt' => 'Editar la deuda',
+			'finances.creditor' => 'A quién',
+			'finances.debtAmount' => 'Monto prestado',
+			'finances.startedOn' => 'Desde el',
+			'finances.dueOn' => 'Pagar antes del',
+			'finances.noDueOn' => 'Sin fecha',
+			'finances.debtNote' => 'Nota (opcional)',
+			'finances.deleteDebt' => 'Eliminar la deuda',
+			'finances.deleteDebtConfirm' => '¿Eliminar esta deuda y sus pagos?',
+			'finances.debtSaved' => 'Deuda guardada',
+			'finances.pay' => 'Anotar un pago',
+			'finances.payTitle' => ({required Object name}) => 'Pago a ${name}',
+			'finances.payLabel' => 'Monto pagado',
+			'finances.paid' => ({required Object paid, required Object amount}) => '${paid} pagados de ${amount}',
+			'finances.debtLeft' => ({required Object amount}) => 'Quedan ${amount}',
+			'finances.dueBy' => ({required Object date}) => 'Antes del ${date}',
+			'finances.closedDebts' => ({required Object n}) => 'Saldadas (${n})',
+			'finances.debtClosed' => '¡Deuda saldada! Gloria a Dios 🎉',
+			'finances.tooLarge' => 'Es más de lo que queda por pagar.',
+			'finances.stepsTitle' => 'Los 6 pasos para salir de las deudas',
+			'finances.stepsDone' => ({required Object n}) => '${n} de 6 pasos',
+			'finances.debtSteps.list' => 'Anotar todas mis deudas',
+			'finances.debtSteps.pray' => 'Orar por cada una',
+			'finances.debtSteps.repent' => 'Arrepentirme de lo que me llevó a ellas',
+			'finances.debtSteps.means' => 'Orar por los medios para pagar',
+			'finances.debtSteps.plan' => 'Planificar los pagos',
+			'finances.debtSteps.repay' => 'Pagar una deuda tras otra',
 			'fasts.title' => 'Mis ayunos',
 			'fasts.intro' => 'Apártate para Dios: elige tu ayuno y por qué ayunas. Cada día cumplido cuenta en tu informe.',
 			'fasts.moreSubtitle' => 'Ayuno completo o parcial, contado cada día',
@@ -8089,6 +8163,8 @@ extension on TranslationsEs {
 			'reading.choose' => 'Elegir el libro leído',
 			'reading.change' => 'Cambiar',
 			'reading.current' => 'Libro en curso',
+			_ => null,
+		} ?? switch (path) {
 			'reading.readUpTo' => ({required Object page}) => 'Ya leído hasta la página ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Pasas a la página ${page} de ${total}',
 			'reading.searchHint' => 'Título o autor',
@@ -8121,8 +8197,6 @@ extension on TranslationsEs {
 			'reading.editTitle' => 'Modificar el libro',
 			'reading.save' => 'Guardar',
 			'reading.saved' => 'Libro modificado.',
-			_ => null,
-		} ?? switch (path) {
 			'games.soonTitle' => 'Los juegos llegan pronto',
 			'games.soonText' => 'Aprende la Palabra jugando: niveles, puntos y una clasificación entre miembros. ¡Un poco más de paciencia!',
 			'games.start' => 'Empezar',

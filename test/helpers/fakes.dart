@@ -44,6 +44,7 @@ import 'package:cmfi_connect/src/features/auth/infrastructure/login_response.dar
 import 'package:cmfi_connect/src/features/authorities/domain/authority.dart';
 import 'package:cmfi_connect/src/features/authorities/infrastructure/authorities_api.dart';
 import 'package:cmfi_connect/src/features/disciples/domain/disciple.dart';
+import 'package:cmfi_connect/src/features/disciples/domain/disciple_finances.dart';
 import 'package:cmfi_connect/src/features/disciples/domain/overdue.dart';
 import 'package:cmfi_connect/src/features/disciples/domain/received_report.dart';
 import 'package:cmfi_connect/src/features/disciples/infrastructure/disciples_api.dart';
@@ -400,6 +401,16 @@ class FakeAuthoritiesApi implements AuthoritiesApi {
 
   /// The sharing turned on or off, by authority.
   final sharing = <int, bool>{};
+
+  /// The finance balance shared or not, by authority.
+  final financeSharing = <int, bool>{};
+
+  @override
+  Future<Authority> setFinanceSharing(int id, {required bool shares}) async {
+    financeSharing[id] = shares;
+    final at = authorities.indexWhere((authority) => authority.id == id);
+    return authorities[at] = authorities[at].copyWith(sharesFinances: shares);
+  }
 
   @override
   Future<Authority> setSharing(int id, {required bool shares}) async {
@@ -2729,6 +2740,17 @@ class FakeDisciplesApi implements DisciplesApi {
       items: found.skip((page - 1) * size).take(size).toList(),
       total: found.length,
     );
+  }
+
+  /// The finance balance each disciple shares, by authority id (none: not
+  /// shared); the months asked.
+  final financesOf = <int, DiscipleFinances>{};
+  final financeMonths = <DateTime>[];
+
+  @override
+  Future<DiscipleFinances?> finances(int authorityId, DateTime month) async {
+    financeMonths.add(month);
+    return financesOf[authorityId];
   }
 
   /// The reports of each disciple, by authority id; the ranges asked.

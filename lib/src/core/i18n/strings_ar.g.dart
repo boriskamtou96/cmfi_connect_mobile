@@ -600,6 +600,7 @@ class _Translations$authorities$ar extends Translations$authorities$fr {
 	@override String makeMakerText({required Object name}) => 'سيتم إبلاغ ${name}.';
 	@override String makeMakerTextFormer({required Object name, required Object former}) => 'سيتم إبلاغ ${name}. يبقى ${former} ضمن مرشديك.';
 	@override String madeMaker({required Object name}) => '${name} هو الآن صانع التلاميذ الخاص بك.';
+	@override late final _Translations$authorities$financeSharing$ar financeSharing = _Translations$authorities$financeSharing$ar._(_root);
 }
 
 // Path: members
@@ -1459,6 +1460,7 @@ class _Translations$disciples$ar extends Translations$disciples$fr {
 		many: '${n} يومًا بلا تقرير',
 		other: '${n} يوم بلا تقرير',
 	);
+	@override late final _Translations$disciples$finances$ar finances = _Translations$disciples$finances$ar._(_root);
 }
 
 // Path: weekStory
@@ -3505,6 +3507,19 @@ class _Translations$authorities$sharing$ar extends Translations$authorities$shar
 	@override String off({required Object name}) => 'لم يعد ${name} يرى تقاريرك.';
 }
 
+// Path: authorities.financeSharing
+class _Translations$authorities$financeSharing$ar extends Translations$authorities$financeSharing$fr {
+	_Translations$authorities$financeSharing$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'مشاركة حصيلتي المالية';
+	@override String help({required Object name}) => 'يرى ${name} حصيلة شهرك بالنسب المئوية وبنعم أو لا: لا مبلغ ولا مصروف ولا دائن أبدًا.';
+	@override String on({required Object name}) => 'حصيلتك المالية مشتركة مع ${name}.';
+	@override String off({required Object name}) => 'لم يعد ${name} يرى حصيلتك المالية.';
+}
+
 // Path: members.deleteAccount
 class _Translations$members$deleteAccount$ar extends Translations$members$deleteAccount$fr {
 	_Translations$members$deleteAccount$ar._(TranslationsAr root) : this._root = root, super.internal(root);
@@ -4556,6 +4571,21 @@ class _Translations$bible$v2$ar extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$ar compareSheet = _Translations$bible$v2$compareSheet$ar._(_root);
 	@override late final _Translations$bible$v2$tags$ar tags = _Translations$bible$v2$tags$ar._(_root);
 	@override late final _Translations$bible$v2$aroundPage$ar aroundPage = _Translations$bible$v2$aroundPage$ar._(_root);
+}
+
+// Path: disciples.finances
+class _Translations$disciples$finances$ar extends Translations$disciples$finances$fr {
+	_Translations$disciples$finances$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'مالية الشهر';
+	@override String commitments({required Object list}) => 'الالتزامات: ${list}';
+	@override String get budget => 'الميزانية';
+	@override String get tithe => 'العشور';
+	@override String get offering => 'التقدمة';
+	@override String get separator => '، ';
 }
 
 // Path: seekFirst.shield
@@ -6870,6 +6900,10 @@ extension on TranslationsAr {
 			'authorities.makeMakerText' => ({required Object name}) => 'سيتم إبلاغ ${name}.',
 			'authorities.makeMakerTextFormer' => ({required Object name, required Object former}) => 'سيتم إبلاغ ${name}. يبقى ${former} ضمن مرشديك.',
 			'authorities.madeMaker' => ({required Object name}) => '${name} هو الآن صانع التلاميذ الخاص بك.',
+			'authorities.financeSharing.title' => 'مشاركة حصيلتي المالية',
+			'authorities.financeSharing.help' => ({required Object name}) => 'يرى ${name} حصيلة شهرك بالنسب المئوية وبنعم أو لا: لا مبلغ ولا مصروف ولا دائن أبدًا.',
+			'authorities.financeSharing.on' => ({required Object name}) => 'حصيلتك المالية مشتركة مع ${name}.',
+			'authorities.financeSharing.off' => ({required Object name}) => 'لم يعد ${name} يرى حصيلتك المالية.',
 			'members.username' => 'اسم المستخدم',
 			'members.usernameHint' => 'firstname.lastname',
 			'members.usernameHelp' => 'بهذا الاسم سيجدك الأعضاء الآخرون.',
@@ -7315,12 +7349,12 @@ extension on TranslationsAr {
 			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '${price} سنويًا، أي ${perMonth} شهريًا',
 			'premium.welcome.subscribeAt' => ({required Object price}) => 'اشترك · ${price}',
 			'premium.welcome.later' => 'لاحقًا',
+			_ => null,
+		} ?? switch (path) {
 			'premium.welcome.yearText' => 'أمانتك ولحظاتك المميزة، لتحتفظ بها.',
 			'premium.welcome.statsText' => 'تطوّرها أسبوعًا بعد أسبوع.',
 			'premium.welcome.offlineText' => 'استمع إلى الرسائل في كل مكان.',
 			'premium.welcome.supportText' => 'التطبيق يحيا وينمو من أجل الجماعة كلها.',
-			_ => null,
-		} ?? switch (path) {
 			'homeWidget.title' => 'اليوم',
 			'homeWidget.done' => 'تم',
 			'homeWidget.todo' => 'للتعبئة',
@@ -7829,12 +7863,12 @@ extension on TranslationsAr {
 			'bible.listen.families.apostolic' => 'أعمال الرسل والرسائل',
 			'bible.listen.families.revelation' => 'سفر الرؤيا',
 			'bible.listen.back15' => 'الرجوع 15 ثانية',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.forward15' => 'التقدّم 15 ثانية',
 			'bible.listen.previousChapter' => 'الأصحاح السابق',
 			'bible.listen.nextChapter' => 'الأصحاح التالي',
 			'bible.listen.play' => 'استمع',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.pause' => 'إيقاف مؤقت',
 			'bible.listen.creditHint' => 'فتح موقع Trésorsonore',
 			'bible.listen.progress' => 'التقدّم في الأصحاح',
@@ -8077,6 +8111,12 @@ extension on TranslationsAr {
 			'disciples.withGoals' => ({required Object items, required Object percent}) => '${items} · الأهداف ${percent} %',
 			'disciples.noReportDay' => ({required Object date}) => '${date} · لا تقرير',
 			'disciples.noReportDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا أيام بلا تقرير', one: 'يوم واحد بلا تقرير', two: 'يومان بلا تقرير', few: '${n} أيام بلا تقرير', many: '${n} يومًا بلا تقرير', other: '${n} يوم بلا تقرير', ), 
+			'disciples.finances.title' => 'مالية الشهر',
+			'disciples.finances.commitments' => ({required Object list}) => 'الالتزامات: ${list}',
+			'disciples.finances.budget' => 'الميزانية',
+			'disciples.finances.tithe' => 'العشور',
+			'disciples.finances.offering' => 'التقدمة',
+			'disciples.finances.separator' => '، ',
 			'weekStory.title' => 'أسبوعك مع الله',
 			'weekStory.range' => ({required Object from, required Object to}) => 'من ${from} إلى ${to}',
 			'weekStory.intro' => 'استعد ما عشته مع الرب هذا الأسبوع.',
@@ -8337,6 +8377,8 @@ extension on TranslationsAr {
 			'teachings.showResults' => 'عرض',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'اليوم ${day}، الرسالة ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} د',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} س ${m}',
 			'teachings.left' => ({required Object time}) => 'متبقٍ ${time}',
 			'teachings.nowPlaying' => 'قيد التشغيل',
@@ -8347,8 +8389,6 @@ extension on TranslationsAr {
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا دورات', one: 'دورة واحدة', two: 'دورتان', few: '${n} دورات', many: '${n} دورة', other: '${n} دورة', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا رسائل في ${name}', one: 'اعرض رسالة ${name}', two: 'اعرض رسالتَي ${name}', few: 'اعرض رسائل ${name} الـ${n}', many: 'اعرض رسائل ${name} الـ${n}', other: 'اعرض رسائل ${name} الـ${n}', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'رسالة أخرى خارج هذه الدورة', other: '${n} رسائل أخرى خارج هذه الدورة', ), 
-			_ => null,
-		} ?? switch (path) {
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'تنزيل هذه الرسالة', other: 'تنزيل الرسائل الـ ${n}', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'تنزيل الرسالة الناقصة', other: 'تنزيل الرسائل الناقصة (${n})', ), 
 			'teachings.batchTitle' => 'الاحتفاظ بها على هاتفك؟',
@@ -8851,6 +8891,8 @@ extension on TranslationsAr {
 			'journey.steps.streak365.title' => 'سنة كاملة',
 			'journey.steps.streak365.text' => '365 يومًا متتاليًا مع تقرير.',
 			'journey.steps.fullDay.title' => 'أربع خطوات',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.fullDay.text' => 'أنجز خطوات اليوم الأربع.',
 			'journey.steps.sevenFullDays.title' => 'سبعة أيام كاملة',
 			'journey.steps.sevenFullDays.text' => 'أنجز خطوات اليوم الأربع سبع مرات.',
@@ -8861,8 +8903,6 @@ extension on TranslationsAr {
 			'journey.steps.lyricsShared.title' => 'ترنيمة مُشارَكة',
 			'journey.steps.lyricsShared.text' => 'شارك كلمات ترنيمة.',
 			'journey.steps.firstSoul.title' => 'الزارع',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.firstSoul.text' => 'تابع أول نفس لك.',
 			'journey.steps.tenSouls.title' => 'عشر نفوس',
 			'journey.steps.tenSouls.text' => 'تابع 10 أشخاص في متابعة النفوس.',

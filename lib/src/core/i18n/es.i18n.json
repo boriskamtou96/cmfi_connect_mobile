@@ -719,7 +719,13 @@
     "makeMakerTitle": "¿Hacer de {name} tu discipulador?",
     "makeMakerText": "Se avisará a {name}.",
     "makeMakerTextFormer": "Se avisará a {name}. {former} sigue entre tus autoridades.",
-    "madeMaker": "{name} es ahora tu discipulador."
+    "madeMaker": "{name} es ahora tu discipulador.",
+    "financeSharing": {
+      "title": "Compartir mi balance financiero",
+      "help": "{name} ve el balance de tu mes en porcentajes y en sí o no: nunca un monto, un gasto ni un acreedor.",
+      "on": "Tu balance financiero se comparte con {name}.",
+      "off": "{name} ya no ve tu balance financiero."
+    }
   },
   "members": {
     "username": "Nombre de usuario",
@@ -2254,6 +2260,14 @@
     "noReportDays(plural, param=n)": {
       "one": "{n} día sin informe",
       "other": "{n} días sin informe"
+    },
+    "finances": {
+      "title": "Finanzas del mes",
+      "commitments": "Compromisos: {list}",
+      "budget": "presupuesto",
+      "tithe": "diezmo",
+      "offering": "ofrenda",
+      "separator": ", "
     }
   },
   "weekStory": {

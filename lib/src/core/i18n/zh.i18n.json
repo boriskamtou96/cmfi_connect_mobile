@@ -701,7 +701,13 @@
     "makeMakerTitle": "将 {name} 设为你的门训者？",
     "makeMakerText": "{name} 会收到通知。",
     "makeMakerTextFormer": "{name} 会收到通知。{former} 仍是你的属灵权柄之一。",
-    "madeMaker": "{name} 现在是你的门训者。"
+    "madeMaker": "{name} 现在是你的门训者。",
+    "financeSharing": {
+      "title": "分享我的财务总结",
+      "help": "{name} 会看到你这个月的总结，只有百分比和是或否：绝不会看到金额、支出或债权人。",
+      "on": "你的财务总结已与 {name} 分享。",
+      "off": "{name} 不再看到你的财务总结。"
+    }
   },
   "members": {
     "username": "用户名",
@@ -2186,6 +2192,14 @@
     "noReportDay": "{date} · 没有报告",
     "noReportDays(plural, param=n)": {
       "other": "{n} 天没有报告"
+    },
+    "finances": {
+      "title": "本月财务",
+      "commitments": "承诺：{list}",
+      "budget": "预算",
+      "tithe": "十一奉献",
+      "offering": "奉献",
+      "separator": "、"
     }
   },
   "weekStory": {

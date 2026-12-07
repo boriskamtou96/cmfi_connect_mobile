@@ -719,7 +719,13 @@
     "makeMakerTitle": "{name} zu deinem Jüngermacher machen?",
     "makeMakerText": "{name} wird benachrichtigt.",
     "makeMakerTextFormer": "{name} wird benachrichtigt. {former} bleibt unter deinen Autoritäten.",
-    "madeMaker": "{name} ist jetzt dein Jüngermacher."
+    "madeMaker": "{name} ist jetzt dein Jüngermacher.",
+    "financeSharing": {
+      "title": "Meine Finanzbilanz teilen",
+      "help": "{name} sieht die Bilanz deines Monats in Prozent und Ja oder Nein: nie einen Betrag, eine Ausgabe oder einen Gläubiger.",
+      "on": "Deine Finanzbilanz wird mit {name} geteilt.",
+      "off": "{name} sieht deine Finanzbilanz nicht mehr."
+    }
   },
   "members": {
     "username": "Benutzername",
@@ -2254,6 +2260,14 @@
     "noReportDays(plural, param=n)": {
       "one": "{n} Tag ohne Bericht",
       "other": "{n} Tage ohne Bericht"
+    },
+    "finances": {
+      "title": "Finanzen des Monats",
+      "commitments": "Verpflichtungen: {list}",
+      "budget": "Budget",
+      "tithe": "Zehnter",
+      "offering": "Opfergabe",
+      "separator": ", "
     }
   },
   "weekStory": {

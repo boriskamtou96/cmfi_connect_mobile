@@ -175,7 +175,14 @@ void main() {
 
     expect(find.text('Partager mes comptes rendus'), findsOneWidget);
     expect(
-      tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
+      tester
+          .widget<SwitchListTile>(
+            find.ancestor(
+              of: find.text('Partager mes comptes rendus'),
+              matching: find.byType(SwitchListTile),
+            ),
+          )
+          .value,
       isTrue,
     );
 
@@ -184,7 +191,14 @@ void main() {
 
     expect(app.authoritiesApi.sharing, {3: false});
     expect(
-      tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
+      tester
+          .widget<SwitchListTile>(
+            find.ancestor(
+              of: find.text('Partager mes comptes rendus'),
+              matching: find.byType(SwitchListTile),
+            ),
+          )
+          .value,
       isFalse,
     );
     expect(

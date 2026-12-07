@@ -565,6 +565,7 @@ class _Translations$authorities$hi extends Translations$authorities$fr {
 	@override String makeMakerText({required Object name}) => '${name} को सूचना दी जाएगी।';
 	@override String makeMakerTextFormer({required Object name, required Object former}) => '${name} को सूचना दी जाएगी। ${former} तुम्हारे अधिकारियों में बने रहेंगे।';
 	@override String madeMaker({required Object name}) => '${name} अब तुम्हारे चेला बनाने वाले हैं।';
+	@override late final _Translations$authorities$financeSharing$hi financeSharing = _Translations$authorities$financeSharing$hi._(_root);
 }
 
 // Path: members
@@ -1312,6 +1313,7 @@ class _Translations$disciples$hi extends Translations$disciples$fr {
 		one: '${n} दिन बिना रिपोर्ट',
 		other: '${n} दिन बिना रिपोर्ट',
 	);
+	@override late final _Translations$disciples$finances$hi finances = _Translations$disciples$finances$hi._(_root);
 }
 
 // Path: weekStory
@@ -3120,6 +3122,19 @@ class _Translations$authorities$sharing$hi extends Translations$authorities$shar
 	@override String off({required Object name}) => '${name} अब तुम्हारी रिपोर्ट नहीं देखता।';
 }
 
+// Path: authorities.financeSharing
+class _Translations$authorities$financeSharing$hi extends Translations$authorities$financeSharing$fr {
+	_Translations$authorities$financeSharing$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'मेरा वित्तीय सारांश साझा करें';
+	@override String help({required Object name}) => '${name} तुम्हारे महीने का सारांश प्रतिशत और हाँ या ना में देखते हैं: कभी कोई राशि, खर्च या लेनदार नहीं।';
+	@override String on({required Object name}) => 'तुम्हारा वित्तीय सारांश ${name} के साथ साझा है।';
+	@override String off({required Object name}) => '${name} अब तुम्हारा वित्तीय सारांश नहीं देखते।';
+}
+
 // Path: members.deleteAccount
 class _Translations$members$deleteAccount$hi extends Translations$members$deleteAccount$fr {
 	_Translations$members$deleteAccount$hi._(TranslationsHi root) : this._root = root, super.internal(root);
@@ -4101,6 +4116,21 @@ class _Translations$bible$v2$hi extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$hi compareSheet = _Translations$bible$v2$compareSheet$hi._(_root);
 	@override late final _Translations$bible$v2$tags$hi tags = _Translations$bible$v2$tags$hi._(_root);
 	@override late final _Translations$bible$v2$aroundPage$hi aroundPage = _Translations$bible$v2$aroundPage$hi._(_root);
+}
+
+// Path: disciples.finances
+class _Translations$disciples$finances$hi extends Translations$disciples$finances$fr {
+	_Translations$disciples$finances$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'महीने का वित्त';
+	@override String commitments({required Object list}) => 'प्रतिबद्धताएँ: ${list}';
+	@override String get budget => 'बजट';
+	@override String get tithe => 'दशमांश';
+	@override String get offering => 'भेंट';
+	@override String get separator => ', ';
 }
 
 // Path: seekFirst.shield
@@ -6328,6 +6358,10 @@ extension on TranslationsHi {
 			'authorities.makeMakerText' => ({required Object name}) => '${name} को सूचना दी जाएगी।',
 			'authorities.makeMakerTextFormer' => ({required Object name, required Object former}) => '${name} को सूचना दी जाएगी। ${former} तुम्हारे अधिकारियों में बने रहेंगे।',
 			'authorities.madeMaker' => ({required Object name}) => '${name} अब तुम्हारे चेला बनाने वाले हैं।',
+			'authorities.financeSharing.title' => 'मेरा वित्तीय सारांश साझा करें',
+			'authorities.financeSharing.help' => ({required Object name}) => '${name} तुम्हारे महीने का सारांश प्रतिशत और हाँ या ना में देखते हैं: कभी कोई राशि, खर्च या लेनदार नहीं।',
+			'authorities.financeSharing.on' => ({required Object name}) => 'तुम्हारा वित्तीय सारांश ${name} के साथ साझा है।',
+			'authorities.financeSharing.off' => ({required Object name}) => '${name} अब तुम्हारा वित्तीय सारांश नहीं देखते।',
 			'members.username' => 'यूज़रनेम',
 			'members.usernameHint' => 'naam.surname',
 			'members.usernameHelp' => 'दूसरे सदस्य तुम्हें इसी नाम से ढूँढेंगे।',
@@ -6773,12 +6807,12 @@ extension on TranslationsHi {
 			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '${price} प्रति वर्ष, यानी ${perMonth} प्रति माह',
 			'premium.welcome.subscribeAt' => ({required Object price}) => 'सदस्यता लो · ${price}',
 			'premium.welcome.later' => 'बाद में',
+			_ => null,
+		} ?? switch (path) {
 			'premium.welcome.yearText' => 'तुम्हारी वफ़ादारी और ख़ास पल, सँजोने के लिए।',
 			'premium.welcome.statsText' => 'हफ़्ते दर हफ़्ते उनकी प्रगति।',
 			'premium.welcome.offlineText' => 'संदेश कहीं भी सुनो।',
 			'premium.welcome.supportText' => 'ऐप पूरी संगति के लिए चलता और बढ़ता है।',
-			_ => null,
-		} ?? switch (path) {
 			'homeWidget.title' => 'आज',
 			'homeWidget.done' => 'हो गया',
 			'homeWidget.todo' => 'भरना बाकी',
@@ -7287,12 +7321,12 @@ extension on TranslationsHi {
 			'bible.listen.families.apostolic' => 'प्रेरितों के काम और पत्रियाँ',
 			'bible.listen.families.revelation' => 'प्रकाशितवाक्य',
 			'bible.listen.back15' => '15 सेकंड पीछे',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.forward15' => '15 सेकंड आगे',
 			'bible.listen.previousChapter' => 'पिछला अध्याय',
 			'bible.listen.nextChapter' => 'अगला अध्याय',
 			'bible.listen.play' => 'सुनें',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.pause' => 'रोकें',
 			'bible.listen.creditHint' => 'Trésorsonore की वेबसाइट खोलें',
 			'bible.listen.progress' => 'अध्याय की प्रगति',
@@ -7535,6 +7569,12 @@ extension on TranslationsHi {
 			'disciples.withGoals' => ({required Object items, required Object percent}) => '${items} · लक्ष्य ${percent} %',
 			'disciples.noReportDay' => ({required Object date}) => '${date} · कोई रिपोर्ट नहीं',
 			'disciples.noReportDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दिन बिना रिपोर्ट', other: '${n} दिन बिना रिपोर्ट', ), 
+			'disciples.finances.title' => 'महीने का वित्त',
+			'disciples.finances.commitments' => ({required Object list}) => 'प्रतिबद्धताएँ: ${list}',
+			'disciples.finances.budget' => 'बजट',
+			'disciples.finances.tithe' => 'दशमांश',
+			'disciples.finances.offering' => 'भेंट',
+			'disciples.finances.separator' => ', ',
 			'weekStory.title' => 'परमेश्वर के साथ तुम्हारा हफ़्ता',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} से ${to} तक',
 			'weekStory.intro' => 'इस हफ़्ते प्रभु के साथ जो जिया, उसे फिर से देखो।',
@@ -7795,6 +7835,8 @@ extension on TranslationsHi {
 			'teachings.showResults' => 'दिखाएँ',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'दिन ${day}, संदेश ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} मिनट',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} घंटे ${m}',
 			'teachings.left' => ({required Object time}) => '${time} बाकी',
 			'teachings.nowPlaying' => 'चल रहा है',
@@ -7805,8 +7847,6 @@ extension on TranslationsHi {
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} संस्करण', other: '${n} संस्करण', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${name} का संदेश देखें', other: '${name} के सभी ${n} संदेश देखें', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'इस संस्करण के बाहर ${n} और संदेश', other: 'इस संस्करण के बाहर ${n} और संदेश', ), 
-			_ => null,
-		} ?? switch (path) {
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'यह संदेश डाउनलोड करें', other: 'सभी ${n} संदेश डाउनलोड करें', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'बचा हुआ संदेश डाउनलोड करें', other: 'बचे हुए ${n} संदेश डाउनलोड करें', ), 
 			'teachings.batchTitle' => 'अपने फ़ोन पर रखें?',
@@ -8309,6 +8349,8 @@ extension on TranslationsHi {
 			'journey.steps.streak365.title' => 'पूरा एक साल',
 			'journey.steps.streak365.text' => 'लगातार 365 दिन रिपोर्ट।',
 			'journey.steps.fullDay.title' => 'चार क़दम',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.fullDay.text' => 'दिन के 4 क़दम पूरे करो।',
 			'journey.steps.sevenFullDays.title' => 'सात पूरे दिन',
 			'journey.steps.sevenFullDays.text' => 'दिन के 4 क़दम सात बार पूरे करो।',
@@ -8319,8 +8361,6 @@ extension on TranslationsHi {
 			'journey.steps.lyricsShared.title' => 'एक भजन साझा',
 			'journey.steps.lyricsShared.text' => 'किसी भजन के बोल साझा करो।',
 			'journey.steps.firstSoul.title' => 'बोने वाला',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.firstSoul.text' => 'अपनी पहली आत्मा का साथ दो।',
 			'journey.steps.tenSouls.title' => 'दस आत्माएँ',
 			'journey.steps.tenSouls.text' => 'आत्माओं की देखभाल में 10 लोगों का साथ दो।',

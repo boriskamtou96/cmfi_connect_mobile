@@ -565,6 +565,7 @@ class _Translations$authorities$en extends Translations$authorities$fr {
 	@override String makeMakerText({required Object name}) => '${name} will be told.';
 	@override String makeMakerTextFormer({required Object name, required Object former}) => '${name} will be told. ${former} stays among your authorities.';
 	@override String madeMaker({required Object name}) => '${name} is now your disciple maker.';
+	@override late final _Translations$authorities$financeSharing$en financeSharing = _Translations$authorities$financeSharing$en._(_root);
 }
 
 // Path: members
@@ -1316,6 +1317,7 @@ class _Translations$disciples$en extends Translations$disciples$fr {
 		one: '${n} day without a report',
 		other: '${n} days without a report',
 	);
+	@override late final _Translations$disciples$finances$en finances = _Translations$disciples$finances$en._(_root);
 }
 
 // Path: weekStory
@@ -3124,6 +3126,19 @@ class _Translations$authorities$sharing$en extends Translations$authorities$shar
 	@override String off({required Object name}) => '${name} no longer sees your reports.';
 }
 
+// Path: authorities.financeSharing
+class _Translations$authorities$financeSharing$en extends Translations$authorities$financeSharing$fr {
+	_Translations$authorities$financeSharing$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Share my finance summary';
+	@override String help({required Object name}) => '${name} sees your month\'s summary in percentages and yes or no: never an amount, an expense or a creditor.';
+	@override String on({required Object name}) => 'Your finance summary is shared with ${name}.';
+	@override String off({required Object name}) => '${name} no longer sees your finance summary.';
+}
+
 // Path: members.deleteAccount
 class _Translations$members$deleteAccount$en extends Translations$members$deleteAccount$fr {
 	_Translations$members$deleteAccount$en._(TranslationsEn root) : this._root = root, super.internal(root);
@@ -4105,6 +4120,21 @@ class _Translations$bible$v2$en extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$en compareSheet = _Translations$bible$v2$compareSheet$en._(_root);
 	@override late final _Translations$bible$v2$tags$en tags = _Translations$bible$v2$tags$en._(_root);
 	@override late final _Translations$bible$v2$aroundPage$en aroundPage = _Translations$bible$v2$aroundPage$en._(_root);
+}
+
+// Path: disciples.finances
+class _Translations$disciples$finances$en extends Translations$disciples$finances$fr {
+	_Translations$disciples$finances$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Finances of the month';
+	@override String commitments({required Object list}) => 'Commitments: ${list}';
+	@override String get budget => 'budget';
+	@override String get tithe => 'tithe';
+	@override String get offering => 'offering';
+	@override String get separator => ', ';
 }
 
 // Path: seekFirst.shield
@@ -6332,6 +6362,10 @@ extension on TranslationsEn {
 			'authorities.makeMakerText' => ({required Object name}) => '${name} will be told.',
 			'authorities.makeMakerTextFormer' => ({required Object name, required Object former}) => '${name} will be told. ${former} stays among your authorities.',
 			'authorities.madeMaker' => ({required Object name}) => '${name} is now your disciple maker.',
+			'authorities.financeSharing.title' => 'Share my finance summary',
+			'authorities.financeSharing.help' => ({required Object name}) => '${name} sees your month\'s summary in percentages and yes or no: never an amount, an expense or a creditor.',
+			'authorities.financeSharing.on' => ({required Object name}) => 'Your finance summary is shared with ${name}.',
+			'authorities.financeSharing.off' => ({required Object name}) => '${name} no longer sees your finance summary.',
 			'members.username' => 'Username',
 			'members.usernameHint' => 'firstname.lastname',
 			'members.usernameHelp' => 'This is how other members will find you.',
@@ -6777,12 +6811,12 @@ extension on TranslationsEn {
 			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '${price} a year, just ${perMonth} a month',
 			'premium.welcome.subscribeAt' => ({required Object price}) => 'Subscribe · ${price}',
 			'premium.welcome.later' => 'Maybe later',
+			_ => null,
+		} ?? switch (path) {
 			'premium.welcome.yearText' => 'Your faithfulness and highlights, to keep.',
 			'premium.welcome.statsText' => 'How they grow, week after week.',
 			'premium.welcome.offlineText' => 'Listen to the messages anywhere.',
 			'premium.welcome.supportText' => 'The app lives and grows for the whole fellowship.',
-			_ => null,
-		} ?? switch (path) {
 			'homeWidget.title' => 'Today',
 			'homeWidget.done' => 'Done',
 			'homeWidget.todo' => 'To fill in',
@@ -7291,12 +7325,12 @@ extension on TranslationsEn {
 			'bible.listen.families.apostolic' => 'Acts and Epistles',
 			'bible.listen.families.revelation' => 'Revelation',
 			'bible.listen.back15' => 'Back 15 seconds',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.forward15' => 'Forward 15 seconds',
 			'bible.listen.previousChapter' => 'Previous chapter',
 			'bible.listen.nextChapter' => 'Next chapter',
 			'bible.listen.play' => 'Play',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.pause' => 'Pause',
 			'bible.listen.creditHint' => 'Open the Trésorsonore website',
 			'bible.listen.progress' => 'Chapter progress',
@@ -7539,6 +7573,12 @@ extension on TranslationsEn {
 			'disciples.withGoals' => ({required Object items, required Object percent}) => '${items} · goals ${percent} %',
 			'disciples.noReportDay' => ({required Object date}) => '${date} · no report',
 			'disciples.noReportDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} day without a report', other: '${n} days without a report', ), 
+			'disciples.finances.title' => 'Finances of the month',
+			'disciples.finances.commitments' => ({required Object list}) => 'Commitments: ${list}',
+			'disciples.finances.budget' => 'budget',
+			'disciples.finances.tithe' => 'tithe',
+			'disciples.finances.offering' => 'offering',
+			'disciples.finances.separator' => ', ',
 			'weekStory.title' => 'Your week with God',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} to ${to}',
 			'weekStory.intro' => 'Look back on what you lived with the Lord this week.',
@@ -7799,6 +7839,8 @@ extension on TranslationsEn {
 			'teachings.showResults' => 'Show',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'Day ${day}, message ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} min',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} h ${m}',
 			'teachings.left' => ({required Object time}) => '${time} left',
 			'teachings.nowPlaying' => 'Playing',
@@ -7809,8 +7851,6 @@ extension on TranslationsEn {
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} edition', other: '${n} editions', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'See the message of ${name}', other: 'See all ${n} messages of ${name}', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 more message, outside this edition', other: '${n} more messages, outside this edition', ), 
-			_ => null,
-		} ?? switch (path) {
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Download this message', other: 'Download the ${n} messages', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Download the missing message', other: 'Download the ${n} missing messages', ), 
 			'teachings.batchTitle' => 'Keep on your phone?',
@@ -8313,6 +8353,8 @@ extension on TranslationsEn {
 			'journey.steps.streak365.title' => 'A whole year',
 			'journey.steps.streak365.text' => '365 days in a row with a report.',
 			'journey.steps.fullDay.title' => 'Four steps',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.fullDay.text' => 'Do the 4 steps of the day.',
 			'journey.steps.sevenFullDays.title' => 'Seven full days',
 			'journey.steps.sevenFullDays.text' => 'Do the 4 steps of the day seven times.',
@@ -8323,8 +8365,6 @@ extension on TranslationsEn {
 			'journey.steps.lyricsShared.title' => 'A song shared',
 			'journey.steps.lyricsShared.text' => 'Share the words of a hymn.',
 			'journey.steps.firstSoul.title' => 'Sower',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.firstSoul.text' => 'Follow your first soul.',
 			'journey.steps.tenSouls.title' => 'Ten souls followed',
 			'journey.steps.tenSouls.text' => 'Follow 10 people in soul follow-up.',

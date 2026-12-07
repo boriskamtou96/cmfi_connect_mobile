@@ -556,6 +556,7 @@ class _Translations$authorities$zh extends Translations$authorities$fr {
 	@override String makeMakerText({required Object name}) => '${name} 会收到通知。';
 	@override String makeMakerTextFormer({required Object name, required Object former}) => '${name} 会收到通知。${former} 仍是你的属灵权柄之一。';
 	@override String madeMaker({required Object name}) => '${name} 现在是你的门训者。';
+	@override late final _Translations$authorities$financeSharing$zh financeSharing = _Translations$authorities$financeSharing$zh._(_root);
 }
 
 // Path: members
@@ -1277,6 +1278,7 @@ class _Translations$disciples$zh extends Translations$disciples$fr {
 	@override String noReportDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '${n} 天没有报告',
 	);
+	@override late final _Translations$disciples$finances$zh finances = _Translations$disciples$finances$zh._(_root);
 }
 
 // Path: weekStory
@@ -3018,6 +3020,19 @@ class _Translations$authorities$sharing$zh extends Translations$authorities$shar
 	@override String off({required Object name}) => '${name} 不再能看到你的报告。';
 }
 
+// Path: authorities.financeSharing
+class _Translations$authorities$financeSharing$zh extends Translations$authorities$financeSharing$fr {
+	_Translations$authorities$financeSharing$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '分享我的财务总结';
+	@override String help({required Object name}) => '${name} 会看到你这个月的总结，只有百分比和是或否：绝不会看到金额、支出或债权人。';
+	@override String on({required Object name}) => '你的财务总结已与 ${name} 分享。';
+	@override String off({required Object name}) => '${name} 不再看到你的财务总结。';
+}
+
 // Path: members.deleteAccount
 class _Translations$members$deleteAccount$zh extends Translations$members$deleteAccount$fr {
 	_Translations$members$deleteAccount$zh._(TranslationsZh root) : this._root = root, super.internal(root);
@@ -3981,6 +3996,21 @@ class _Translations$bible$v2$zh extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$zh compareSheet = _Translations$bible$v2$compareSheet$zh._(_root);
 	@override late final _Translations$bible$v2$tags$zh tags = _Translations$bible$v2$tags$zh._(_root);
 	@override late final _Translations$bible$v2$aroundPage$zh aroundPage = _Translations$bible$v2$aroundPage$zh._(_root);
+}
+
+// Path: disciples.finances
+class _Translations$disciples$finances$zh extends Translations$disciples$finances$fr {
+	_Translations$disciples$finances$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '本月财务';
+	@override String commitments({required Object list}) => '承诺：${list}';
+	@override String get budget => '预算';
+	@override String get tithe => '十一奉献';
+	@override String get offering => '奉献';
+	@override String get separator => '、';
 }
 
 // Path: seekFirst.shield
@@ -6185,6 +6215,10 @@ extension on TranslationsZh {
 			'authorities.makeMakerText' => ({required Object name}) => '${name} 会收到通知。',
 			'authorities.makeMakerTextFormer' => ({required Object name, required Object former}) => '${name} 会收到通知。${former} 仍是你的属灵权柄之一。',
 			'authorities.madeMaker' => ({required Object name}) => '${name} 现在是你的门训者。',
+			'authorities.financeSharing.title' => '分享我的财务总结',
+			'authorities.financeSharing.help' => ({required Object name}) => '${name} 会看到你这个月的总结，只有百分比和是或否：绝不会看到金额、支出或债权人。',
+			'authorities.financeSharing.on' => ({required Object name}) => '你的财务总结已与 ${name} 分享。',
+			'authorities.financeSharing.off' => ({required Object name}) => '${name} 不再看到你的财务总结。',
 			'members.username' => '用户名',
 			'members.usernameHint' => 'zhang.san',
 			'members.usernameHelp' => '其他成员会通过它找到你。',
@@ -6630,12 +6664,12 @@ extension on TranslationsZh {
 			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '每年 ${price}，相当于每月 ${perMonth}',
 			'premium.welcome.subscribeAt' => ({required Object price}) => '订阅 · ${price}',
 			'premium.welcome.later' => '以后再说',
+			_ => null,
+		} ?? switch (path) {
 			'premium.welcome.yearText' => '你的忠心与美好时刻，值得珍藏。',
 			'premium.welcome.statsText' => '一周又一周的进步。',
 			'premium.welcome.offlineText' => '随时随地收听信息。',
 			'premium.welcome.supportText' => '让应用为整个团契持续成长。',
-			_ => null,
-		} ?? switch (path) {
 			'homeWidget.title' => '今天',
 			'homeWidget.done' => '已完成',
 			'homeWidget.todo' => '待填写',
@@ -7144,12 +7178,12 @@ extension on TranslationsZh {
 			'bible.listen.families.apostolic' => '使徒行传与书信',
 			'bible.listen.families.revelation' => '启示录',
 			'bible.listen.back15' => '后退 15 秒',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.forward15' => '前进 15 秒',
 			'bible.listen.previousChapter' => '上一章',
 			'bible.listen.nextChapter' => '下一章',
 			'bible.listen.play' => '收听',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.pause' => '暂停',
 			'bible.listen.creditHint' => '打开 Trésorsonore 网站',
 			'bible.listen.progress' => '本章进度',
@@ -7392,6 +7426,12 @@ extension on TranslationsZh {
 			'disciples.withGoals' => ({required Object items, required Object percent}) => '${items} · 目标 ${percent} %',
 			'disciples.noReportDay' => ({required Object date}) => '${date} · 没有报告',
 			'disciples.noReportDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 天没有报告', ), 
+			'disciples.finances.title' => '本月财务',
+			'disciples.finances.commitments' => ({required Object list}) => '承诺：${list}',
+			'disciples.finances.budget' => '预算',
+			'disciples.finances.tithe' => '十一奉献',
+			'disciples.finances.offering' => '奉献',
+			'disciples.finances.separator' => '、',
 			'weekStory.title' => '你与神同在的一周',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from}至${to}',
 			'weekStory.intro' => '回顾这一周你与主同在的点滴。',
@@ -7652,6 +7692,8 @@ extension on TranslationsZh {
 			'teachings.showResults' => '显示',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => '第 ${day} 天，第 ${n} 篇',
 			'teachings.minutes' => ({required Object n}) => '${n} 分钟',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} 小时 ${m} 分',
 			'teachings.left' => ({required Object time}) => '剩余 ${time}',
 			'teachings.nowPlaying' => '正在播放',
@@ -7662,8 +7704,6 @@ extension on TranslationsZh {
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 届', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '查看${name}的全部 ${n} 篇信息', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '另有 ${n} 篇信息不在本届', other: '另有 ${n} 篇信息不在本届', ), 
-			_ => null,
-		} ?? switch (path) {
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '下载这 ${n} 篇信息', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '下载缺少的 ${n} 篇信息', ), 
 			'teachings.batchTitle' => '保存到手机？',
@@ -8166,6 +8206,8 @@ extension on TranslationsZh {
 			'journey.steps.streak365.title' => '整整一年',
 			'journey.steps.streak365.text' => '连续 365 天提交报告。',
 			'journey.steps.fullDay.title' => '四步',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.fullDay.text' => '完成今日四步。',
 			'journey.steps.sevenFullDays.title' => '七个完整的日子',
 			'journey.steps.sevenFullDays.text' => '完成今日四步共七次。',
@@ -8176,8 +8218,6 @@ extension on TranslationsZh {
 			'journey.steps.lyricsShared.title' => '分享一首诗歌',
 			'journey.steps.lyricsShared.text' => '分享一首诗歌的歌词。',
 			'journey.steps.firstSoul.title' => '撒种的人',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.firstSoul.text' => '跟进你的第一个灵魂。',
 			'journey.steps.tenSouls.title' => '跟进十个灵魂',
 			'journey.steps.tenSouls.text' => '在灵魂跟进中跟进 10 个人。',

@@ -2,9 +2,11 @@ import 'package:dio/dio.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/network/api_call.dart';
+import '../../../core/network/app_exception.dart';
 import '../../../core/network/dio_provider.dart';
 import '../../../core/utils/date_extensions.dart';
 import '../domain/disciple.dart';
+import '../domain/disciple_finances.dart';
 import '../domain/overdue.dart';
 import '../domain/received_report.dart';
 
@@ -94,6 +96,28 @@ class DisciplesApi {
     );
     return DiscipleReports.fromJson(response.content);
   });
+
+  /// The finance balance of [month] that [authorityId] (an item of [list])
+  /// shares with the user; null when they don't share it
+  /// (FINANCES_NOT_SHARED) or never opened Mes finances (NOT_FOUND).
+  Future<DiscipleFinances?> finances(int authorityId, DateTime month) async {
+    try {
+      return await apiCall(() async {
+        final response = await _dio.get<Map<String, dynamic>>(
+          '/disciples/$authorityId/finances',
+          queryParameters: {
+            'month': '${month.year}-${month.month.toString().padLeft(2, '0')}',
+          },
+        );
+        return DiscipleFinances.fromJson(response.content);
+      });
+    } on ApiException catch (error) {
+      if (error.code == 'FINANCES_NOT_SHARED' || error.code == 'NOT_FOUND') {
+        return null;
+      }
+      rethrow;
+    }
+  }
 
   /// The periods the disciples sent the user in the app, the newest first.
   Future<ReceivedReportsPage> received({int page = 1, int size = 20}) =>

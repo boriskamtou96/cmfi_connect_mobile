@@ -719,7 +719,13 @@
     "makeMakerTitle": "Make {name} your disciple maker?",
     "makeMakerText": "{name} will be told.",
     "makeMakerTextFormer": "{name} will be told. {former} stays among your authorities.",
-    "madeMaker": "{name} is now your disciple maker."
+    "madeMaker": "{name} is now your disciple maker.",
+    "financeSharing": {
+      "title": "Share my finance summary",
+      "help": "{name} sees your month's summary in percentages and yes or no: never an amount, an expense or a creditor.",
+      "on": "Your finance summary is shared with {name}.",
+      "off": "{name} no longer sees your finance summary."
+    }
   },
   "members": {
     "username": "Username",
@@ -2255,6 +2261,14 @@
     "noReportDays(plural, param=n)": {
       "one": "{n} day without a report",
       "other": "{n} days without a report"
+    },
+    "finances": {
+      "title": "Finances of the month",
+      "commitments": "Commitments: {list}",
+      "budget": "budget",
+      "tithe": "tithe",
+      "offering": "offering",
+      "separator": ", "
     }
   },
   "weekStory": {

@@ -188,6 +188,9 @@ class AuthoritiesScreen extends ConsumerWidget {
                             if (maker.username != null &&
                                 maker.status != AuthorityStatus.declined)
                               _SharingSwitch(maker: maker),
+                            if (maker.username != null &&
+                                maker.status != AuthorityStatus.declined)
+                              _SharingSwitch(maker: maker, finances: true),
                           ],
                         )
                       else
@@ -229,6 +232,12 @@ class AuthoritiesScreen extends ConsumerWidget {
                               if (authority.username != null &&
                                   authority.status != AuthorityStatus.declined)
                                 _SharingSwitch(maker: authority),
+                              if (authority.username != null &&
+                                  authority.status != AuthorityStatus.declined)
+                                _SharingSwitch(
+                                  maker: authority,
+                                  finances: true,
+                                ),
                             ],
                           ],
                         ),
@@ -514,15 +523,18 @@ class _AddButton extends StatelessWidget {
 
 /// Whether an authority (the disciple maker or another one, a member of the
 /// app) receives the user's reports: the items filled in, the regularity and
-/// the percentages, never the note. On by default.
+/// the percentages, never the note (on by default); or, with [finances],
+/// the month's balance of Mes finances, in percents and yes or no, never an
+/// amount (off until turned on).
 class _SharingSwitch extends HookConsumerWidget {
-  const _SharingSwitch({required this.maker});
+  const _SharingSwitch({required this.maker, this.finances = false});
 
   final Authority maker;
+  final bool finances;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final t = context.t.authorities.sharing;
+    final texts = context.t.authorities;
     final scheme = Theme.of(context).colorScheme;
     final busy = useState(false);
     final name = maker.firstName.isEmpty ? maker.fullName : maker.firstName;
@@ -532,14 +544,16 @@ class _SharingSwitch extends HookConsumerWidget {
       final messages = context.t;
       busy.value = true;
       try {
-        await ref
-            .read(authoritiesControllerProvider.notifier)
-            .setSharing(maker, shares: shares);
-        toast.success(
-          shares
-              ? messages.authorities.sharing.on(name: name)
-              : messages.authorities.sharing.off(name: name),
-        );
+        final controller = ref.read(authoritiesControllerProvider.notifier);
+        if (finances) {
+          await controller.setFinanceSharing(maker, shares: shares);
+          final said = messages.authorities.financeSharing;
+          toast.success(shares ? said.on(name: name) : said.off(name: name));
+        } else {
+          await controller.setSharing(maker, shares: shares);
+          final said = messages.authorities.sharing;
+          toast.success(shares ? said.on(name: name) : said.off(name: name));
+        }
       } on Object catch (error) {
         toast.error(userMessageFor(error, messages));
       } finally {
@@ -558,18 +572,20 @@ class _SharingSwitch extends HookConsumerWidget {
           AppSpacing.xs,
         ),
         title: Text(
-          t.title,
+          finances ? texts.financeSharing.title : texts.sharing.title,
           style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
         ),
         subtitle: Text(
-          t.help(name: name),
+          finances
+              ? texts.financeSharing.help(name: name)
+              : texts.sharing.help(name: name),
           style: TextStyle(
             fontSize: 13,
             height: 1.4,
             color: scheme.onSurfaceVariant,
           ),
         ),
-        value: maker.sharesRegularity,
+        value: finances ? maker.sharesFinances : maker.sharesRegularity,
         onChanged: busy.value ? null : change,
       ),
     );

@@ -719,7 +719,13 @@
     "makeMakerTitle": "Faire de {name} ton faiseur de disciples ?",
     "makeMakerText": "{name} sera prévenu.",
     "makeMakerTextFormer": "{name} sera prévenu. {former} reste parmi tes autorités.",
-    "madeMaker": "{name} est maintenant ton faiseur de disciples."
+    "madeMaker": "{name} est maintenant ton faiseur de disciples.",
+    "financeSharing": {
+      "title": "Partager mon bilan financier",
+      "help": "{name} voit le bilan de ton mois en pourcentages et en oui ou non : jamais un montant, une dépense ni un créancier.",
+      "on": "Ton bilan financier est partagé avec {name}.",
+      "off": "{name} ne voit plus ton bilan financier."
+    }
   },
   "members": {
     "username": "Pseudo",
@@ -2254,6 +2260,14 @@
     "noReportDays(plural, param=n)": {
       "one": "{n} jour sans compte rendu",
       "other": "{n} jours sans compte rendu"
+    },
+    "finances": {
+      "title": "Finances du mois",
+      "commitments": "Engagements : {list}",
+      "budget": "budget",
+      "tithe": "dîme",
+      "offering": "offrande",
+      "separator": ", "
     }
   },
   "weekStory": {

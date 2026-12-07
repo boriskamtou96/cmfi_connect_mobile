@@ -175,7 +175,10 @@ Map<int, int> _share(int rest, List<EnvelopeMonth> envelopes) {
 
 /// The category the name of an envelope speaks of, from the [words] of
 /// each category in the app's language (accents and case aside); null when
-/// no word is found.
+/// no word is found. A word in Latin letters is sought at the start of a
+/// word of the name (« loyer » in « Loyers », « rent » not in « Parents »),
+/// several words together anywhere; in the other writings, anywhere (no
+/// spaces in Chinese, an article stuck to the word in Arabic).
 EnvelopeCategory? guessCategory(
   String name,
   Map<EnvelopeCategory, List<String>> words,
@@ -184,13 +187,23 @@ EnvelopeCategory? guessCategory(
   if (folded.isEmpty) {
     return null;
   }
+  final starts = folded.split(_notLatin).where((word) => word.isNotEmpty);
   for (final MapEntry(key: category, value: list) in words.entries) {
     for (final word in list) {
       final sought = foldForSearch(word);
-      if (sought.isNotEmpty && folded.contains(sought)) {
+      if (sought.isEmpty) {
+        continue;
+      }
+      final found = _oneLatinWord.hasMatch(sought)
+          ? starts.any((start) => start.startsWith(sought))
+          : folded.contains(sought);
+      if (found) {
         return category;
       }
     }
   }
   return null;
 }
+
+final _notLatin = RegExp('[^a-z0-9]+');
+final _oneLatinWord = RegExp(r'^[a-z0-9]+$');

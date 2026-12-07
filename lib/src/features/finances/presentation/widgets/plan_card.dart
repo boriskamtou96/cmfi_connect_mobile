@@ -6,6 +6,7 @@ import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_tones.dart';
 import '../../../../core/widgets/animated_progress_bar.dart';
+import '../../../../core/widgets/motion.dart';
 import '../../domain/finance.dart';
 import '../../domain/month_plan.dart';
 import 'count_up.dart';
@@ -114,7 +115,7 @@ class PlanCard extends StatelessWidget {
     required this.money,
     required this.warned,
     required this.onLine,
-    required this.onAddEnvelope,
+    required this.envelopeForm,
     required this.onAdvised,
     this.overview,
     super.key,
@@ -128,7 +129,9 @@ class PlanCard extends StatelessWidget {
   /// The envelopes above a budget benchmark: an amber sign, never a red.
   final Set<int> warned;
   final ValueChanged<PlanLine> onLine;
-  final VoidCallback onAddEnvelope;
+
+  /// The form « Ajouter une enveloppe » grows into.
+  final Widget envelopeForm;
   final VoidCallback onAdvised;
 
   /// Under the title: the plan in three parts, against the benchmarks.
@@ -218,10 +221,15 @@ class PlanCard extends StatelessWidget {
             alignment: WrapAlignment.spaceBetween,
             spacing: AppSpacing.sm,
             children: [
-              TextButton.icon(
-                onPressed: onAddEnvelope,
-                icon: const Icon(AppIcons.add),
-                label: Text(t.addEnvelope),
+              OpenPage(
+                page: envelopeForm,
+                color: scheme.surfaceContainerLow,
+                shape: const StadiumBorder(),
+                builder: (context, open) => TextButton.icon(
+                  onPressed: open,
+                  icon: const Icon(AppIcons.add),
+                  label: Text(t.addEnvelope),
+                ),
               ),
               TextButton.icon(
                 onPressed: onAdvised,

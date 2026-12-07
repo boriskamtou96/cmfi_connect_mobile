@@ -43,6 +43,7 @@ import '../features/finances/domain/finance.dart';
 import '../features/finances/presentation/commitments_screen.dart';
 import '../features/finances/presentation/debt_form_screen.dart';
 import '../features/finances/presentation/debts_screen.dart';
+import '../features/finances/presentation/envelope_form_screen.dart';
 import '../features/finances/presentation/finance_report_screen.dart';
 import '../features/finances/presentation/finance_wisdom_screen.dart';
 import '../features/finances/presentation/finances_screen.dart';
@@ -313,6 +314,11 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       path: '/finances/debts/edit',
       page: DebtFormRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/finances/envelope/:month',
+      page: EnvelopeFormRoute.page,
       guards: [authGuard],
     ),
     AutoRoute(

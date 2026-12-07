@@ -2027,6 +2027,9 @@ class _Translations$finances$zh extends Translations$finances$fr {
 	@override late final _Translations$finances$wisdom$zh wisdom = _Translations$finances$wisdom$zh._(_root);
 	@override late final _Translations$finances$categories$zh categories = _Translations$finances$categories$zh._(_root);
 	@override late final _Translations$finances$plan$zh plan = _Translations$finances$plan$zh._(_root);
+	@override late final _Translations$finances$envelopeForm$zh envelopeForm = _Translations$finances$envelopeForm$zh._(_root);
+	@override late final _Translations$finances$advice$zh advice = _Translations$finances$advice$zh._(_root);
+	@override late final _Translations$finances$categoryWords$zh categoryWords = _Translations$finances$categoryWords$zh._(_root);
 }
 
 // Path: fasts
@@ -4326,6 +4329,135 @@ class _Translations$finances$plan$zh extends Translations$finances$plan$fr {
 	@override String get percentInvalid => '0 到 100 之间。';
 	@override String get percentSaved => '百分比已保存';
 	@override String get monthSaved => '本月金额已保存';
+}
+
+// Path: finances.envelopeForm
+class _Translations$finances$envelopeForm$zh extends Translations$finances$envelopeForm$fr {
+	_Translations$finances$envelopeForm$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get addTitle => '新信封';
+	@override String get editTitle => '修改信封';
+	@override String get nameRequired => '请给信封起个名字。';
+	@override String get category => '类别';
+	@override String get suggested => '根据名称建议';
+	@override String get share => '每月计划';
+	@override String get sharePercent => '收入的百分比';
+	@override String get shareFixed => '固定金额';
+	@override String get shareManual => '手动';
+	@override String get percentInvalid => '请输入 1 到 100。';
+	@override String get amountLabel => '每月金额';
+	@override String get manualHint => '由你自己逐月填写计划金额。';
+	@override String get noIncomeWorth => '金额会随你每月的收入而定。';
+	@override String get archive => '归档信封';
+	@override String archiveConfirm({required Object name}) => '归档“${name}”？';
+	@override String get archiveText => '它的支出仍留在各自的月份，以后不再提供选择。';
+	@override String get archived => '信封已归档';
+	@override String get saved => '信封已保存';
+	@override String get pastHint => '过去的月份保留原来的计划。';
+}
+
+// Path: finances.advice
+class _Translations$finances$advice$zh extends Translations$finances$advice$fr {
+	_Translations$finances$advice$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String benchmarkMax({required Object percent}) => '参考值：最多占收入的 ${percent}。';
+	@override String benchmarkRange({required Object low, required Object high}) => '参考值：占收入的 ${low} 到 ${high}。';
+	@override String benchmarkWants({required Object percent}) => '参考值：所有想要的开销（外出、衣着）最多 ${percent}。';
+	@override String get benchmarkFood => '通常占收入的 10% 到 15%；收入少时会更多。';
+	@override String get sourceRamsey => '来源：Ramsey Solutions。';
+	@override String get sourceHousing => '来源：Ramsey Solutions。超过 30% 的家庭被称为“负担过重”（美国 HUD 标准）。';
+	@override String get sourceWants => '来源：E. Warren 与 A. Warren Tyagi 的 50/30/20 法则，《All Your Worth》（2005）。';
+	@override String get sourceFood => '常见的参考值，没有单一来源。';
+	@override String get disclaimer => '这些是作者们的参考值，多来自北美：请按你的实际情况调整。';
+}
+
+// Path: finances.categoryWords
+class _Translations$finances$categoryWords$zh extends Translations$finances$categoryWords$fr {
+	_Translations$finances$categoryWords$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override List<String> get housing => [
+		'房租',
+		'租金',
+		'住房',
+		'房贷',
+		'房子',
+	];
+	@override List<String> get food => [
+		'食物',
+		'伙食',
+		'买菜',
+		'食品',
+		'吃饭',
+		'饮食',
+	];
+	@override List<String> get transport => [
+		'交通',
+		'出租车',
+		'打车',
+		'油费',
+		'汽油',
+		'公交',
+		'地铁',
+		'车费',
+	];
+	@override List<String> get utilities => [
+		'水电',
+		'电费',
+		'水费',
+		'话费',
+		'网费',
+		'燃气',
+		'账单',
+		'电话',
+	];
+	@override List<String> get health => [
+		'健康',
+		'医疗',
+		'药',
+		'医院',
+		'看病',
+		'医生',
+	];
+	@override List<String> get education => [
+		'学校',
+		'学费',
+		'教育',
+		'孩子',
+		'学习',
+		'书本',
+		'培训',
+	];
+	@override List<String> get family => [
+		'家庭',
+		'父母',
+		'亲人',
+		'赡养',
+	];
+	@override List<String> get clothing => [
+		'衣服',
+		'服装',
+		'鞋',
+		'穿着',
+	];
+	@override List<String> get leisure => [
+		'外出',
+		'休闲',
+		'娱乐',
+		'餐厅',
+		'电影',
+		'旅游',
+		'度假',
+		'聚会',
+	];
 }
 
 // Path: journey.groups
@@ -8233,6 +8365,92 @@ extension on TranslationsZh {
 			'finances.plan.percentInvalid' => '0 到 100 之间。',
 			'finances.plan.percentSaved' => '百分比已保存',
 			'finances.plan.monthSaved' => '本月金额已保存',
+			'finances.envelopeForm.addTitle' => '新信封',
+			'finances.envelopeForm.editTitle' => '修改信封',
+			'finances.envelopeForm.nameRequired' => '请给信封起个名字。',
+			'finances.envelopeForm.category' => '类别',
+			'finances.envelopeForm.suggested' => '根据名称建议',
+			'finances.envelopeForm.share' => '每月计划',
+			'finances.envelopeForm.sharePercent' => '收入的百分比',
+			'finances.envelopeForm.shareFixed' => '固定金额',
+			'finances.envelopeForm.shareManual' => '手动',
+			'finances.envelopeForm.percentInvalid' => '请输入 1 到 100。',
+			'finances.envelopeForm.amountLabel' => '每月金额',
+			'finances.envelopeForm.manualHint' => '由你自己逐月填写计划金额。',
+			'finances.envelopeForm.noIncomeWorth' => '金额会随你每月的收入而定。',
+			'finances.envelopeForm.archive' => '归档信封',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => '归档“${name}”？',
+			'finances.envelopeForm.archiveText' => '它的支出仍留在各自的月份，以后不再提供选择。',
+			'finances.envelopeForm.archived' => '信封已归档',
+			'finances.envelopeForm.saved' => '信封已保存',
+			'finances.envelopeForm.pastHint' => '过去的月份保留原来的计划。',
+			'finances.advice.benchmarkMax' => ({required Object percent}) => '参考值：最多占收入的 ${percent}。',
+			'finances.advice.benchmarkRange' => ({required Object low, required Object high}) => '参考值：占收入的 ${low} 到 ${high}。',
+			'finances.advice.benchmarkWants' => ({required Object percent}) => '参考值：所有想要的开销（外出、衣着）最多 ${percent}。',
+			'finances.advice.benchmarkFood' => '通常占收入的 10% 到 15%；收入少时会更多。',
+			'finances.advice.sourceRamsey' => '来源：Ramsey Solutions。',
+			'finances.advice.sourceHousing' => '来源：Ramsey Solutions。超过 30% 的家庭被称为“负担过重”（美国 HUD 标准）。',
+			'finances.advice.sourceWants' => '来源：E. Warren 与 A. Warren Tyagi 的 50/30/20 法则，《All Your Worth》（2005）。',
+			'finances.advice.sourceFood' => '常见的参考值，没有单一来源。',
+			'finances.advice.disclaimer' => '这些是作者们的参考值，多来自北美：请按你的实际情况调整。',
+			'finances.categoryWords.housing.0' => '房租',
+			'finances.categoryWords.housing.1' => '租金',
+			'finances.categoryWords.housing.2' => '住房',
+			'finances.categoryWords.housing.3' => '房贷',
+			'finances.categoryWords.housing.4' => '房子',
+			'finances.categoryWords.food.0' => '食物',
+			'finances.categoryWords.food.1' => '伙食',
+			'finances.categoryWords.food.2' => '买菜',
+			'finances.categoryWords.food.3' => '食品',
+			'finances.categoryWords.food.4' => '吃饭',
+			'finances.categoryWords.food.5' => '饮食',
+			'finances.categoryWords.transport.0' => '交通',
+			'finances.categoryWords.transport.1' => '出租车',
+			'finances.categoryWords.transport.2' => '打车',
+			'finances.categoryWords.transport.3' => '油费',
+			_ => null,
+		} ?? switch (path) {
+			'finances.categoryWords.transport.4' => '汽油',
+			'finances.categoryWords.transport.5' => '公交',
+			'finances.categoryWords.transport.6' => '地铁',
+			'finances.categoryWords.transport.7' => '车费',
+			'finances.categoryWords.utilities.0' => '水电',
+			'finances.categoryWords.utilities.1' => '电费',
+			'finances.categoryWords.utilities.2' => '水费',
+			'finances.categoryWords.utilities.3' => '话费',
+			'finances.categoryWords.utilities.4' => '网费',
+			'finances.categoryWords.utilities.5' => '燃气',
+			'finances.categoryWords.utilities.6' => '账单',
+			'finances.categoryWords.utilities.7' => '电话',
+			'finances.categoryWords.health.0' => '健康',
+			'finances.categoryWords.health.1' => '医疗',
+			'finances.categoryWords.health.2' => '药',
+			'finances.categoryWords.health.3' => '医院',
+			'finances.categoryWords.health.4' => '看病',
+			'finances.categoryWords.health.5' => '医生',
+			'finances.categoryWords.education.0' => '学校',
+			'finances.categoryWords.education.1' => '学费',
+			'finances.categoryWords.education.2' => '教育',
+			'finances.categoryWords.education.3' => '孩子',
+			'finances.categoryWords.education.4' => '学习',
+			'finances.categoryWords.education.5' => '书本',
+			'finances.categoryWords.education.6' => '培训',
+			'finances.categoryWords.family.0' => '家庭',
+			'finances.categoryWords.family.1' => '父母',
+			'finances.categoryWords.family.2' => '亲人',
+			'finances.categoryWords.family.3' => '赡养',
+			'finances.categoryWords.clothing.0' => '衣服',
+			'finances.categoryWords.clothing.1' => '服装',
+			'finances.categoryWords.clothing.2' => '鞋',
+			'finances.categoryWords.clothing.3' => '穿着',
+			'finances.categoryWords.leisure.0' => '外出',
+			'finances.categoryWords.leisure.1' => '休闲',
+			'finances.categoryWords.leisure.2' => '娱乐',
+			'finances.categoryWords.leisure.3' => '餐厅',
+			'finances.categoryWords.leisure.4' => '电影',
+			'finances.categoryWords.leisure.5' => '旅游',
+			'finances.categoryWords.leisure.6' => '度假',
+			'finances.categoryWords.leisure.7' => '聚会',
 			'fasts.title' => '我的禁食',
 			'fasts.intro' => '为神分别出来：选择你的禁食和代祷事项。每坚持一天都会计入你的报告。',
 			'fasts.moreSubtitle' => '完全或部分禁食，每天计入',
@@ -8276,8 +8494,6 @@ extension on TranslationsZh {
 			'received.empty' => '还没有收到报告。门徒在应用中发送报告后，会出现在这里。',
 			'received.day' => ({required Object date}) => '${date}',
 			'received.period' => ({required Object from, required Object to}) => '${from} 至 ${to}',
-			_ => null,
-		} ?? switch (path) {
 			'received.unread' => '新',
 			'received.yourReply' => ({required Object text}) => '你的回复：“${text}”',
 			'received.open' => '查看',
@@ -8706,6 +8922,8 @@ extension on TranslationsZh {
 			'tour.steps.prayerToday.title' => '今天的祷告',
 			'tour.steps.prayerToday.text' => '本周你祷告的日子、你的祷告时间，以及现在可以开始的退修祷告。',
 			'tour.steps.prayerReminders.title' => '你的提醒',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.prayerReminders.text' => '为每次退修祷告选择时间：早晨、中午、傍晚和夜间。',
 			'tour.steps.prayerRoutine.title' => '你今天的祷告安排',
 			'tour.steps.prayerRoutine.text' => '四次 15 分钟的退修祷告，逐点带领。每一次都会把时间加入你的汇报。',

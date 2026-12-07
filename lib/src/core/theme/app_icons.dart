@@ -345,6 +345,9 @@ abstract final class AppIcons {
   static const financeMonthAmount = PhosphorIconsRegular.calendarDot;
   static const financeAutoAmount = PhosphorIconsRegular.arrowCounterClockwise;
 
+  /// An envelope put away: kept in the months where it has expenses.
+  static const financeArchive = PhosphorIconsRegular.archive;
+
   // What an envelope pays for
   static const categoryHousing = PhosphorIconsDuotone.house;
   static const categoryFood = PhosphorIconsDuotone.bowlFood;

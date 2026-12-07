@@ -4557,6 +4557,9 @@ class Translations$finances$fr {
 	late final Translations$finances$wisdom$fr wisdom = Translations$finances$wisdom$fr.internal(_root);
 	late final Translations$finances$categories$fr categories = Translations$finances$categories$fr.internal(_root);
 	late final Translations$finances$plan$fr plan = Translations$finances$plan$fr.internal(_root);
+	late final Translations$finances$envelopeForm$fr envelopeForm = Translations$finances$envelopeForm$fr.internal(_root);
+	late final Translations$finances$advice$fr advice = Translations$finances$advice$fr.internal(_root);
+	late final Translations$finances$categoryWords$fr categoryWords = Translations$finances$categoryWords$fr.internal(_root);
 }
 
 // Path: fasts
@@ -9432,6 +9435,194 @@ class Translations$finances$plan$fr {
 	String get monthSaved => 'Montant du mois enregistré';
 }
 
+// Path: finances.envelopeForm
+class Translations$finances$envelopeForm$fr {
+	Translations$finances$envelopeForm$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Nouvelle enveloppe'
+	String get addTitle => 'Nouvelle enveloppe';
+
+	/// fr: 'Modifier l'enveloppe'
+	String get editTitle => 'Modifier l\'enveloppe';
+
+	/// fr: 'Donne un nom à l'enveloppe.'
+	String get nameRequired => 'Donne un nom à l\'enveloppe.';
+
+	/// fr: 'Catégorie'
+	String get category => 'Catégorie';
+
+	/// fr: 'Proposée d'après le nom'
+	String get suggested => 'Proposée d\'après le nom';
+
+	/// fr: 'Prévu chaque mois'
+	String get share => 'Prévu chaque mois';
+
+	/// fr: '% du revenu'
+	String get sharePercent => '% du revenu';
+
+	/// fr: 'Montant fixe'
+	String get shareFixed => 'Montant fixe';
+
+	/// fr: 'À la main'
+	String get shareManual => 'À la main';
+
+	/// fr: 'Entre 1 et 100.'
+	String get percentInvalid => 'Entre 1 et 100.';
+
+	/// fr: 'Montant de chaque mois'
+	String get amountLabel => 'Montant de chaque mois';
+
+	/// fr: 'Tu écris toi-même le montant prévu, mois par mois.'
+	String get manualHint => 'Tu écris toi-même le montant prévu, mois par mois.';
+
+	/// fr: 'Le montant suivra ton revenu de chaque mois.'
+	String get noIncomeWorth => 'Le montant suivra ton revenu de chaque mois.';
+
+	/// fr: 'Archiver l'enveloppe'
+	String get archive => 'Archiver l\'enveloppe';
+
+	/// fr: 'Archiver « {name} » ?'
+	String archiveConfirm({required Object name}) => 'Archiver « ${name} » ?';
+
+	/// fr: 'Ses dépenses restent dans leurs mois. Elle ne sera plus proposée.'
+	String get archiveText => 'Ses dépenses restent dans leurs mois. Elle ne sera plus proposée.';
+
+	/// fr: 'Enveloppe archivée'
+	String get archived => 'Enveloppe archivée';
+
+	/// fr: 'Enveloppe enregistrée'
+	String get saved => 'Enveloppe enregistrée';
+
+	/// fr: 'Les mois passés gardent ce qu'ils prévoyaient.'
+	String get pastHint => 'Les mois passés gardent ce qu\'ils prévoyaient.';
+}
+
+// Path: finances.advice
+class Translations$finances$advice$fr {
+	Translations$finances$advice$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Repère : {percent} au plus de ton revenu.'
+	String benchmarkMax({required Object percent}) => 'Repère : ${percent} au plus de ton revenu.';
+
+	/// fr: 'Repère : {low} à {high} de ton revenu.'
+	String benchmarkRange({required Object low, required Object high}) => 'Repère : ${low} à ${high} de ton revenu.';
+
+	/// fr: 'Repère : {percent} au plus pour toutes tes envies (sorties, habillement).'
+	String benchmarkWants({required Object percent}) => 'Repère : ${percent} au plus pour toutes tes envies (sorties, habillement).';
+
+	/// fr: 'Souvent 10 à 15 % du revenu ; plus quand le revenu est petit.'
+	String get benchmarkFood => 'Souvent 10 à 15 % du revenu ; plus quand le revenu est petit.';
+
+	/// fr: 'Source : Ramsey Solutions.'
+	String get sourceRamsey => 'Source : Ramsey Solutions.';
+
+	/// fr: 'Source : Ramsey Solutions. Au-delà de 30 %, un foyer est dit « en surcharge » (norme HUD, États-Unis).'
+	String get sourceHousing => 'Source : Ramsey Solutions. Au-delà de 30 %, un foyer est dit « en surcharge » (norme HUD, États-Unis).';
+
+	/// fr: 'Source : la règle 50/30/20 d'E. Warren et A. Warren Tyagi, « All Your Worth » (2005).'
+	String get sourceWants => 'Source : la règle 50/30/20 d\'E. Warren et A. Warren Tyagi, « All Your Worth » (2005).';
+
+	/// fr: 'Repère courant, sans source unique.'
+	String get sourceFood => 'Repère courant, sans source unique.';
+
+	/// fr: 'Ce sont des repères d'auteurs, surtout nord-américains : adapte-les à ta réalité.'
+	String get disclaimer => 'Ce sont des repères d\'auteurs, surtout nord-américains : adapte-les à ta réalité.';
+}
+
+// Path: finances.categoryWords
+class Translations$finances$categoryWords$fr {
+	Translations$finances$categoryWords$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	List<String> get housing => [
+		'loyer',
+		'maison',
+		'logement',
+		'bail',
+		'appartement',
+		'habitation',
+	];
+	List<String> get food => [
+		'nourriture',
+		'repas',
+		'marché',
+		'courses',
+		'alimentation',
+		'ration',
+		'manger',
+	];
+	List<String> get transport => [
+		'transport',
+		'taxi',
+		'carburant',
+		'essence',
+		'moto',
+		'voiture',
+		'bus',
+	];
+	List<String> get utilities => [
+		'facture',
+		'eau',
+		'électricité',
+		'courant',
+		'téléphone',
+		'internet',
+		'forfait',
+		'gaz',
+	];
+	List<String> get health => [
+		'santé',
+		'médicament',
+		'hôpital',
+		'pharmacie',
+		'soins',
+		'médecin',
+	];
+	List<String> get education => [
+		'école',
+		'scolarité',
+		'éducation',
+		'enfant',
+		'études',
+		'formation',
+		'livres',
+		'fournitures',
+	];
+	List<String> get family => [
+		'famille',
+		'parents',
+		'entraide',
+		'soutien',
+	];
+	List<String> get clothing => [
+		'habit',
+		'vêtement',
+		'habillement',
+		'chaussure',
+		'couture',
+		'tenue',
+	];
+	List<String> get leisure => [
+		'sortie',
+		'loisir',
+		'restaurant',
+		'cinéma',
+		'vacances',
+		'voyage',
+		'détente',
+	];
+}
+
 // Path: journey.groups
 class Translations$journey$groups$fr {
 	Translations$journey$groups$fr.internal(this._root);
@@ -14106,6 +14297,95 @@ extension on Translations {
 			'finances.plan.percentInvalid' => 'Entre 0 et 100.',
 			'finances.plan.percentSaved' => 'Pourcentage enregistré',
 			'finances.plan.monthSaved' => 'Montant du mois enregistré',
+			'finances.envelopeForm.addTitle' => 'Nouvelle enveloppe',
+			'finances.envelopeForm.editTitle' => 'Modifier l\'enveloppe',
+			'finances.envelopeForm.nameRequired' => 'Donne un nom à l\'enveloppe.',
+			'finances.envelopeForm.category' => 'Catégorie',
+			'finances.envelopeForm.suggested' => 'Proposée d\'après le nom',
+			'finances.envelopeForm.share' => 'Prévu chaque mois',
+			'finances.envelopeForm.sharePercent' => '% du revenu',
+			'finances.envelopeForm.shareFixed' => 'Montant fixe',
+			'finances.envelopeForm.shareManual' => 'À la main',
+			'finances.envelopeForm.percentInvalid' => 'Entre 1 et 100.',
+			'finances.envelopeForm.amountLabel' => 'Montant de chaque mois',
+			'finances.envelopeForm.manualHint' => 'Tu écris toi-même le montant prévu, mois par mois.',
+			'finances.envelopeForm.noIncomeWorth' => 'Le montant suivra ton revenu de chaque mois.',
+			'finances.envelopeForm.archive' => 'Archiver l\'enveloppe',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => 'Archiver « ${name} » ?',
+			'finances.envelopeForm.archiveText' => 'Ses dépenses restent dans leurs mois. Elle ne sera plus proposée.',
+			'finances.envelopeForm.archived' => 'Enveloppe archivée',
+			'finances.envelopeForm.saved' => 'Enveloppe enregistrée',
+			'finances.envelopeForm.pastHint' => 'Les mois passés gardent ce qu\'ils prévoyaient.',
+			'finances.advice.benchmarkMax' => ({required Object percent}) => 'Repère : ${percent} au plus de ton revenu.',
+			'finances.advice.benchmarkRange' => ({required Object low, required Object high}) => 'Repère : ${low} à ${high} de ton revenu.',
+			'finances.advice.benchmarkWants' => ({required Object percent}) => 'Repère : ${percent} au plus pour toutes tes envies (sorties, habillement).',
+			'finances.advice.benchmarkFood' => 'Souvent 10 à 15 % du revenu ; plus quand le revenu est petit.',
+			'finances.advice.sourceRamsey' => 'Source : Ramsey Solutions.',
+			'finances.advice.sourceHousing' => 'Source : Ramsey Solutions. Au-delà de 30 %, un foyer est dit « en surcharge » (norme HUD, États-Unis).',
+			'finances.advice.sourceWants' => 'Source : la règle 50/30/20 d\'E. Warren et A. Warren Tyagi, « All Your Worth » (2005).',
+			'finances.advice.sourceFood' => 'Repère courant, sans source unique.',
+			'finances.advice.disclaimer' => 'Ce sont des repères d\'auteurs, surtout nord-américains : adapte-les à ta réalité.',
+			'finances.categoryWords.housing.0' => 'loyer',
+			'finances.categoryWords.housing.1' => 'maison',
+			'finances.categoryWords.housing.2' => 'logement',
+			'finances.categoryWords.housing.3' => 'bail',
+			'finances.categoryWords.housing.4' => 'appartement',
+			'finances.categoryWords.housing.5' => 'habitation',
+			'finances.categoryWords.food.0' => 'nourriture',
+			'finances.categoryWords.food.1' => 'repas',
+			'finances.categoryWords.food.2' => 'marché',
+			'finances.categoryWords.food.3' => 'courses',
+			'finances.categoryWords.food.4' => 'alimentation',
+			'finances.categoryWords.food.5' => 'ration',
+			'finances.categoryWords.food.6' => 'manger',
+			'finances.categoryWords.transport.0' => 'transport',
+			'finances.categoryWords.transport.1' => 'taxi',
+			_ => null,
+		} ?? switch (path) {
+			'finances.categoryWords.transport.2' => 'carburant',
+			'finances.categoryWords.transport.3' => 'essence',
+			'finances.categoryWords.transport.4' => 'moto',
+			'finances.categoryWords.transport.5' => 'voiture',
+			'finances.categoryWords.transport.6' => 'bus',
+			'finances.categoryWords.utilities.0' => 'facture',
+			'finances.categoryWords.utilities.1' => 'eau',
+			'finances.categoryWords.utilities.2' => 'électricité',
+			'finances.categoryWords.utilities.3' => 'courant',
+			'finances.categoryWords.utilities.4' => 'téléphone',
+			'finances.categoryWords.utilities.5' => 'internet',
+			'finances.categoryWords.utilities.6' => 'forfait',
+			'finances.categoryWords.utilities.7' => 'gaz',
+			'finances.categoryWords.health.0' => 'santé',
+			'finances.categoryWords.health.1' => 'médicament',
+			'finances.categoryWords.health.2' => 'hôpital',
+			'finances.categoryWords.health.3' => 'pharmacie',
+			'finances.categoryWords.health.4' => 'soins',
+			'finances.categoryWords.health.5' => 'médecin',
+			'finances.categoryWords.education.0' => 'école',
+			'finances.categoryWords.education.1' => 'scolarité',
+			'finances.categoryWords.education.2' => 'éducation',
+			'finances.categoryWords.education.3' => 'enfant',
+			'finances.categoryWords.education.4' => 'études',
+			'finances.categoryWords.education.5' => 'formation',
+			'finances.categoryWords.education.6' => 'livres',
+			'finances.categoryWords.education.7' => 'fournitures',
+			'finances.categoryWords.family.0' => 'famille',
+			'finances.categoryWords.family.1' => 'parents',
+			'finances.categoryWords.family.2' => 'entraide',
+			'finances.categoryWords.family.3' => 'soutien',
+			'finances.categoryWords.clothing.0' => 'habit',
+			'finances.categoryWords.clothing.1' => 'vêtement',
+			'finances.categoryWords.clothing.2' => 'habillement',
+			'finances.categoryWords.clothing.3' => 'chaussure',
+			'finances.categoryWords.clothing.4' => 'couture',
+			'finances.categoryWords.clothing.5' => 'tenue',
+			'finances.categoryWords.leisure.0' => 'sortie',
+			'finances.categoryWords.leisure.1' => 'loisir',
+			'finances.categoryWords.leisure.2' => 'restaurant',
+			'finances.categoryWords.leisure.3' => 'cinéma',
+			'finances.categoryWords.leisure.4' => 'vacances',
+			'finances.categoryWords.leisure.5' => 'voyage',
+			'finances.categoryWords.leisure.6' => 'détente',
 			'fasts.title' => 'Mes jeûnes',
 			'fasts.intro' => 'Mets-toi à part pour Dieu : choisis ton jeûne et ce pour quoi tu jeûnes. Chaque jour tenu compte dans ton compte rendu.',
 			'fasts.moreSubtitle' => 'Jeûne complet ou partiel, compté chaque jour',
@@ -14149,8 +14429,6 @@ extension on Translations {
 			'received.empty' => 'Aucun compte rendu reçu pour l\'instant. Quand un disciple t\'envoie le sien dans l\'app, il arrive ici.',
 			'received.day' => ({required Object date}) => 'Le ${date}',
 			'received.period' => ({required Object from, required Object to}) => 'Du ${from} au ${to}',
-			_ => null,
-		} ?? switch (path) {
 			'received.unread' => 'Nouveau',
 			'received.yourReply' => ({required Object text}) => 'Ta réponse : « ${text} »',
 			'received.open' => 'Voir',
@@ -14576,6 +14854,8 @@ extension on Translations {
 			'tour.steps.youDiscover.text' => 'Les évènements, notre ministère, les enseignements audio et les documents de la communauté.',
 			'tour.steps.youSettings.title' => 'Réglages',
 			'tour.steps.youSettings.text' => 'Rappels, apparence, langue… et de quoi revoir ces présentations quand tu veux.',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.prayerToday.title' => 'Ta prière du jour',
 			'tour.steps.prayerToday.text' => 'Les jours où tu as prié cette semaine, ton temps de prière, et la retraite du moment à commencer.',
 			'tour.steps.prayerReminders.title' => 'Tes rappels',

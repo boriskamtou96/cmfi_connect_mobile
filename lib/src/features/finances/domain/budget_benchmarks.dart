@@ -54,6 +54,37 @@ Set<int> overBenchmark(MonthPlan plan) {
   return marked;
 }
 
+/// Whether an envelope of [category] being written, which would plan
+/// [planned] this month, passes the benchmark of its category together
+/// with the [others] of the month (the wants count together). Without
+/// [income] yet, only percents can be compared: [percent] with the shares
+/// of the others; a fixed amount says nothing then.
+bool passesBenchmark({
+  required EnvelopeCategory? category,
+  required int income,
+  required int planned,
+  int? percent,
+  required Iterable<EnvelopeMonth> others,
+}) {
+  final want = wantCategories.contains(category);
+  final ceiling = want ? wantsCeiling : benchmarkOf(category)?.high;
+  if (ceiling == null) {
+    return false;
+  }
+  final group = others.where(
+    (e) => want ? wantCategories.contains(e.category) : e.category == category,
+  );
+  if (income > 0) {
+    final together = group.fold<int>(planned, (sum, e) => sum + e.planned);
+    return together * 100 > ceiling * income;
+  }
+  if (percent == null) {
+    return false;
+  }
+  return group.fold<int>(percent, (sum, e) => sum + (e.sharePercent ?? 0)) >
+      ceiling;
+}
+
 /// The plan in three parts of the income, to set against 10 · 10 · 80:
 /// giving, saving, living; living split into needs and wants.
 class PlanOverview {

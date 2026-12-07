@@ -3119,6 +3119,114 @@
       "percentInvalid": "0 到 100 之间。",
       "percentSaved": "百分比已保存",
       "monthSaved": "本月金额已保存"
+    },
+    "envelopeForm": {
+      "addTitle": "新信封",
+      "editTitle": "修改信封",
+      "nameRequired": "请给信封起个名字。",
+      "category": "类别",
+      "suggested": "根据名称建议",
+      "share": "每月计划",
+      "sharePercent": "收入的百分比",
+      "shareFixed": "固定金额",
+      "shareManual": "手动",
+      "percentInvalid": "请输入 1 到 100。",
+      "amountLabel": "每月金额",
+      "manualHint": "由你自己逐月填写计划金额。",
+      "noIncomeWorth": "金额会随你每月的收入而定。",
+      "archive": "归档信封",
+      "archiveConfirm": "归档“{name}”？",
+      "archiveText": "它的支出仍留在各自的月份，以后不再提供选择。",
+      "archived": "信封已归档",
+      "saved": "信封已保存",
+      "pastHint": "过去的月份保留原来的计划。"
+    },
+    "advice": {
+      "benchmarkMax": "参考值：最多占收入的 {percent}。",
+      "benchmarkRange": "参考值：占收入的 {low} 到 {high}。",
+      "benchmarkWants": "参考值：所有想要的开销（外出、衣着）最多 {percent}。",
+      "benchmarkFood": "通常占收入的 10% 到 15%；收入少时会更多。",
+      "sourceRamsey": "来源：Ramsey Solutions。",
+      "sourceHousing": "来源：Ramsey Solutions。超过 30% 的家庭被称为“负担过重”（美国 HUD 标准）。",
+      "sourceWants": "来源：E. Warren 与 A. Warren Tyagi 的 50/30/20 法则，《All Your Worth》（2005）。",
+      "sourceFood": "常见的参考值，没有单一来源。",
+      "disclaimer": "这些是作者们的参考值，多来自北美：请按你的实际情况调整。"
+    },
+    "categoryWords": {
+      "housing": [
+        "房租",
+        "租金",
+        "住房",
+        "房贷",
+        "房子"
+      ],
+      "food": [
+        "食物",
+        "伙食",
+        "买菜",
+        "食品",
+        "吃饭",
+        "饮食"
+      ],
+      "transport": [
+        "交通",
+        "出租车",
+        "打车",
+        "油费",
+        "汽油",
+        "公交",
+        "地铁",
+        "车费"
+      ],
+      "utilities": [
+        "水电",
+        "电费",
+        "水费",
+        "话费",
+        "网费",
+        "燃气",
+        "账单",
+        "电话"
+      ],
+      "health": [
+        "健康",
+        "医疗",
+        "药",
+        "医院",
+        "看病",
+        "医生"
+      ],
+      "education": [
+        "学校",
+        "学费",
+        "教育",
+        "孩子",
+        "学习",
+        "书本",
+        "培训"
+      ],
+      "family": [
+        "家庭",
+        "父母",
+        "亲人",
+        "赡养"
+      ],
+      "clothing": [
+        "衣服",
+        "服装",
+        "鞋",
+        "穿着"
+      ],
+      "leisure": [
+        "外出",
+        "休闲",
+        "娱乐",
+        "餐厅",
+        "电影",
+        "旅游",
+        "度假",
+        "聚会"
+      ]
     }
   },
   "fasts": {

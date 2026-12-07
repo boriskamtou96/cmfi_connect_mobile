@@ -2389,6 +2389,9 @@ class _Translations$finances$ar extends Translations$finances$fr {
 	@override late final _Translations$finances$wisdom$ar wisdom = _Translations$finances$wisdom$ar._(_root);
 	@override late final _Translations$finances$categories$ar categories = _Translations$finances$categories$ar._(_root);
 	@override late final _Translations$finances$plan$ar plan = _Translations$finances$plan$ar._(_root);
+	@override late final _Translations$finances$envelopeForm$ar envelopeForm = _Translations$finances$envelopeForm$ar._(_root);
+	@override late final _Translations$finances$advice$ar advice = _Translations$finances$advice$ar._(_root);
+	@override late final _Translations$finances$categoryWords$ar categoryWords = _Translations$finances$categoryWords$ar._(_root);
 }
 
 // Path: fasts
@@ -4906,6 +4909,134 @@ class _Translations$finances$plan$ar extends Translations$finances$plan$fr {
 	@override String get percentInvalid => 'بين 0 و100.';
 	@override String get percentSaved => 'تم حفظ النسبة';
 	@override String get monthSaved => 'تم حفظ مبلغ الشهر';
+}
+
+// Path: finances.envelopeForm
+class _Translations$finances$envelopeForm$ar extends Translations$finances$envelopeForm$fr {
+	_Translations$finances$envelopeForm$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get addTitle => 'ظرف جديد';
+	@override String get editTitle => 'تعديل الظرف';
+	@override String get nameRequired => 'أعطِ الظرف اسمًا.';
+	@override String get category => 'الفئة';
+	@override String get suggested => 'مقترحة حسب الاسم';
+	@override String get share => 'المخطط كل شهر';
+	@override String get sharePercent => '٪ من الدخل';
+	@override String get shareFixed => 'مبلغ ثابت';
+	@override String get shareManual => 'يدويًا';
+	@override String get percentInvalid => 'بين 1 و100.';
+	@override String get amountLabel => 'مبلغ كل شهر';
+	@override String get manualHint => 'تكتب أنت المبلغ المخطط، شهرًا بشهر.';
+	@override String get noIncomeWorth => 'سيتبع المبلغ دخلك في كل شهر.';
+	@override String get archive => 'أرشفة الظرف';
+	@override String archiveConfirm({required Object name}) => 'أرشفة «${name}»؟';
+	@override String get archiveText => 'تبقى مصروفاته في أشهرها. لن يُقترح بعد الآن.';
+	@override String get archived => 'تمت أرشفة الظرف';
+	@override String get saved => 'تم حفظ الظرف';
+	@override String get pastHint => 'تحتفظ الأشهر الماضية بما كانت تخططه.';
+}
+
+// Path: finances.advice
+class _Translations$finances$advice$ar extends Translations$finances$advice$fr {
+	_Translations$finances$advice$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String benchmarkMax({required Object percent}) => 'المعيار: ${percent} من دخلك على الأكثر.';
+	@override String benchmarkRange({required Object low, required Object high}) => 'المعيار: من ${low} إلى ${high} من دخلك.';
+	@override String benchmarkWants({required Object percent}) => 'المعيار: ${percent} على الأكثر لكل رغباتك (النزهات، الملابس).';
+	@override String get benchmarkFood => 'غالبًا من 10 إلى 15٪ من الدخل؛ وأكثر عندما يكون الدخل صغيرًا.';
+	@override String get sourceRamsey => 'المصدر: Ramsey Solutions.';
+	@override String get sourceHousing => 'المصدر: Ramsey Solutions. فوق 30٪ يُقال إن الأسرة «مثقلة بالتكاليف» (معيار HUD، الولايات المتحدة).';
+	@override String get sourceWants => 'المصدر: قاعدة 50/30/20 لـ E. Warren و A. Warren Tyagi، «All Your Worth» (2005).';
+	@override String get sourceFood => 'معيار شائع، بلا مصدر واحد.';
+	@override String get disclaimer => 'هذه معايير من مؤلفين، أغلبهم من أمريكا الشمالية: كيِّفها مع واقعك.';
+}
+
+// Path: finances.categoryWords
+class _Translations$finances$categoryWords$ar extends Translations$finances$categoryWords$fr {
+	_Translations$finances$categoryWords$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override List<String> get housing => [
+		'إيجار',
+		'ايجار',
+		'سكن',
+		'منزل',
+		'شقة',
+		'بيت',
+	];
+	@override List<String> get food => [
+		'طعام',
+		'أكل',
+		'غذاء',
+		'بقالة',
+		'مؤونة',
+		'سوق',
+	];
+	@override List<String> get transport => [
+		'مواصلات',
+		'نقل',
+		'تاكسي',
+		'وقود',
+		'بنزين',
+		'سيارة',
+		'حافلة',
+	];
+	@override List<String> get utilities => [
+		'فاتورة',
+		'فواتير',
+		'كهرباء',
+		'مياه',
+		'هاتف',
+		'إنترنت',
+		'انترنت',
+		'غاز',
+	];
+	@override List<String> get health => [
+		'صحة',
+		'دواء',
+		'أدوية',
+		'مستشفى',
+		'صيدلية',
+		'طبيب',
+		'علاج',
+	];
+	@override List<String> get education => [
+		'مدرسة',
+		'تعليم',
+		'أطفال',
+		'أولاد',
+		'دراسة',
+		'كتب',
+		'رسوم',
+	];
+	@override List<String> get family => [
+		'عائلة',
+		'أسرة',
+		'والدين',
+		'أقارب',
+	];
+	@override List<String> get clothing => [
+		'ملابس',
+		'لباس',
+		'أحذية',
+		'ثياب',
+	];
+	@override List<String> get leisure => [
+		'نزهة',
+		'ترفيه',
+		'مطعم',
+		'سينما',
+		'عطلة',
+		'سفر',
+	];
 }
 
 // Path: journey.groups
@@ -8918,6 +9049,91 @@ extension on TranslationsAr {
 			'finances.plan.percentInvalid' => 'بين 0 و100.',
 			'finances.plan.percentSaved' => 'تم حفظ النسبة',
 			'finances.plan.monthSaved' => 'تم حفظ مبلغ الشهر',
+			'finances.envelopeForm.addTitle' => 'ظرف جديد',
+			'finances.envelopeForm.editTitle' => 'تعديل الظرف',
+			'finances.envelopeForm.nameRequired' => 'أعطِ الظرف اسمًا.',
+			'finances.envelopeForm.category' => 'الفئة',
+			'finances.envelopeForm.suggested' => 'مقترحة حسب الاسم',
+			'finances.envelopeForm.share' => 'المخطط كل شهر',
+			'finances.envelopeForm.sharePercent' => '٪ من الدخل',
+			'finances.envelopeForm.shareFixed' => 'مبلغ ثابت',
+			'finances.envelopeForm.shareManual' => 'يدويًا',
+			'finances.envelopeForm.percentInvalid' => 'بين 1 و100.',
+			'finances.envelopeForm.amountLabel' => 'مبلغ كل شهر',
+			'finances.envelopeForm.manualHint' => 'تكتب أنت المبلغ المخطط، شهرًا بشهر.',
+			'finances.envelopeForm.noIncomeWorth' => 'سيتبع المبلغ دخلك في كل شهر.',
+			'finances.envelopeForm.archive' => 'أرشفة الظرف',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => 'أرشفة «${name}»؟',
+			'finances.envelopeForm.archiveText' => 'تبقى مصروفاته في أشهرها. لن يُقترح بعد الآن.',
+			'finances.envelopeForm.archived' => 'تمت أرشفة الظرف',
+			'finances.envelopeForm.saved' => 'تم حفظ الظرف',
+			'finances.envelopeForm.pastHint' => 'تحتفظ الأشهر الماضية بما كانت تخططه.',
+			'finances.advice.benchmarkMax' => ({required Object percent}) => 'المعيار: ${percent} من دخلك على الأكثر.',
+			'finances.advice.benchmarkRange' => ({required Object low, required Object high}) => 'المعيار: من ${low} إلى ${high} من دخلك.',
+			'finances.advice.benchmarkWants' => ({required Object percent}) => 'المعيار: ${percent} على الأكثر لكل رغباتك (النزهات، الملابس).',
+			'finances.advice.benchmarkFood' => 'غالبًا من 10 إلى 15٪ من الدخل؛ وأكثر عندما يكون الدخل صغيرًا.',
+			'finances.advice.sourceRamsey' => 'المصدر: Ramsey Solutions.',
+			'finances.advice.sourceHousing' => 'المصدر: Ramsey Solutions. فوق 30٪ يُقال إن الأسرة «مثقلة بالتكاليف» (معيار HUD، الولايات المتحدة).',
+			'finances.advice.sourceWants' => 'المصدر: قاعدة 50/30/20 لـ E. Warren و A. Warren Tyagi، «All Your Worth» (2005).',
+			'finances.advice.sourceFood' => 'معيار شائع، بلا مصدر واحد.',
+			'finances.advice.disclaimer' => 'هذه معايير من مؤلفين، أغلبهم من أمريكا الشمالية: كيِّفها مع واقعك.',
+			'finances.categoryWords.housing.0' => 'إيجار',
+			'finances.categoryWords.housing.1' => 'ايجار',
+			'finances.categoryWords.housing.2' => 'سكن',
+			'finances.categoryWords.housing.3' => 'منزل',
+			'finances.categoryWords.housing.4' => 'شقة',
+			'finances.categoryWords.housing.5' => 'بيت',
+			'finances.categoryWords.food.0' => 'طعام',
+			'finances.categoryWords.food.1' => 'أكل',
+			'finances.categoryWords.food.2' => 'غذاء',
+			'finances.categoryWords.food.3' => 'بقالة',
+			'finances.categoryWords.food.4' => 'مؤونة',
+			'finances.categoryWords.food.5' => 'سوق',
+			'finances.categoryWords.transport.0' => 'مواصلات',
+			'finances.categoryWords.transport.1' => 'نقل',
+			'finances.categoryWords.transport.2' => 'تاكسي',
+			_ => null,
+		} ?? switch (path) {
+			'finances.categoryWords.transport.3' => 'وقود',
+			'finances.categoryWords.transport.4' => 'بنزين',
+			'finances.categoryWords.transport.5' => 'سيارة',
+			'finances.categoryWords.transport.6' => 'حافلة',
+			'finances.categoryWords.utilities.0' => 'فاتورة',
+			'finances.categoryWords.utilities.1' => 'فواتير',
+			'finances.categoryWords.utilities.2' => 'كهرباء',
+			'finances.categoryWords.utilities.3' => 'مياه',
+			'finances.categoryWords.utilities.4' => 'هاتف',
+			'finances.categoryWords.utilities.5' => 'إنترنت',
+			'finances.categoryWords.utilities.6' => 'انترنت',
+			'finances.categoryWords.utilities.7' => 'غاز',
+			'finances.categoryWords.health.0' => 'صحة',
+			'finances.categoryWords.health.1' => 'دواء',
+			'finances.categoryWords.health.2' => 'أدوية',
+			'finances.categoryWords.health.3' => 'مستشفى',
+			'finances.categoryWords.health.4' => 'صيدلية',
+			'finances.categoryWords.health.5' => 'طبيب',
+			'finances.categoryWords.health.6' => 'علاج',
+			'finances.categoryWords.education.0' => 'مدرسة',
+			'finances.categoryWords.education.1' => 'تعليم',
+			'finances.categoryWords.education.2' => 'أطفال',
+			'finances.categoryWords.education.3' => 'أولاد',
+			'finances.categoryWords.education.4' => 'دراسة',
+			'finances.categoryWords.education.5' => 'كتب',
+			'finances.categoryWords.education.6' => 'رسوم',
+			'finances.categoryWords.family.0' => 'عائلة',
+			'finances.categoryWords.family.1' => 'أسرة',
+			'finances.categoryWords.family.2' => 'والدين',
+			'finances.categoryWords.family.3' => 'أقارب',
+			'finances.categoryWords.clothing.0' => 'ملابس',
+			'finances.categoryWords.clothing.1' => 'لباس',
+			'finances.categoryWords.clothing.2' => 'أحذية',
+			'finances.categoryWords.clothing.3' => 'ثياب',
+			'finances.categoryWords.leisure.0' => 'نزهة',
+			'finances.categoryWords.leisure.1' => 'ترفيه',
+			'finances.categoryWords.leisure.2' => 'مطعم',
+			'finances.categoryWords.leisure.3' => 'سينما',
+			'finances.categoryWords.leisure.4' => 'عطلة',
+			'finances.categoryWords.leisure.5' => 'سفر',
 			'fasts.title' => 'أصوامي',
 			'fasts.intro' => 'تفرّغ لله: اختر صومك ولأجل ماذا تصوم. كل يوم تتمّه يُحتسب في تقريرك.',
 			'fasts.moreSubtitle' => 'صوم كامل أو جزئي، يُحتسب كل يوم',
@@ -8961,8 +9177,6 @@ extension on TranslationsAr {
 			'received.empty' => 'لم تستلم أي تقرير بعد. عندما يرسل لك تلميذ تقريره في التطبيق، يصل إلى هنا.',
 			'received.day' => ({required Object date}) => 'يوم ${date}',
 			'received.period' => ({required Object from, required Object to}) => 'من ${from} إلى ${to}',
-			_ => null,
-		} ?? switch (path) {
 			'received.unread' => 'جديد',
 			'received.yourReply' => ({required Object text}) => 'ردّك: «${text}»',
 			'received.open' => 'عرض',
@@ -9392,6 +9606,8 @@ extension on TranslationsAr {
 			'tour.steps.prayerToday.text' => 'الأيام التي صلّيت فيها هذا الأسبوع، ووقت صلاتك، والخلوة التي حان وقت بدئها.',
 			'tour.steps.prayerReminders.title' => 'تذكيراتك',
 			'tour.steps.prayerReminders.text' => 'اختر ساعة كل خلوة: الصباح والظهر والمساء والليل.',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.prayerRoutine.title' => 'روتينك اليومي',
 			'tour.steps.prayerRoutine.text' => 'أربع خلوات مدة كل منها 15 دقيقة، موجَّهة نقطةً بنقطة. تضيف كل واحدة وقتها إلى تقريرك.',
 			'tour.steps.prayerTogether.title' => 'لنصلِّ معًا',

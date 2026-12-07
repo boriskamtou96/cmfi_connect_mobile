@@ -3230,6 +3230,117 @@
       "percentInvalid": "Between 0 and 100.",
       "percentSaved": "Percentage saved",
       "monthSaved": "Month's amount saved"
+    },
+    "envelopeForm": {
+      "addTitle": "New envelope",
+      "editTitle": "Edit the envelope",
+      "nameRequired": "Give the envelope a name.",
+      "category": "Category",
+      "suggested": "Suggested from the name",
+      "share": "Planned each month",
+      "sharePercent": "% of income",
+      "shareFixed": "Fixed amount",
+      "shareManual": "By hand",
+      "percentInvalid": "Between 1 and 100.",
+      "amountLabel": "Amount each month",
+      "manualHint": "You write the planned amount yourself, month by month.",
+      "noIncomeWorth": "The amount will follow your income each month.",
+      "archive": "Archive the envelope",
+      "archiveConfirm": "Archive “{name}”?",
+      "archiveText": "Its expenses stay in their months. It won't be offered any more.",
+      "archived": "Envelope archived",
+      "saved": "Envelope saved",
+      "pastHint": "Past months keep what they planned."
+    },
+    "advice": {
+      "benchmarkMax": "Benchmark: {percent} of your income at most.",
+      "benchmarkRange": "Benchmark: {low} to {high} of your income.",
+      "benchmarkWants": "Benchmark: {percent} at most for all your wants (outings, clothing).",
+      "benchmarkFood": "Often 10 to 15% of income; more when the income is small.",
+      "sourceRamsey": "Source: Ramsey Solutions.",
+      "sourceHousing": "Source: Ramsey Solutions. Above 30%, a household is called “cost-burdened” (HUD standard, United States).",
+      "sourceWants": "Source: the 50/30/20 rule by E. Warren and A. Warren Tyagi, “All Your Worth” (2005).",
+      "sourceFood": "A common benchmark, with no single source.",
+      "disclaimer": "These are benchmarks from authors, mostly North American: adapt them to your reality."
+    },
+    "categoryWords": {
+      "housing": [
+        "rent",
+        "house",
+        "housing",
+        "lease",
+        "apartment",
+        "mortgage",
+        "home"
+      ],
+      "food": [
+        "food",
+        "groceries",
+        "grocery",
+        "meal",
+        "market",
+        "eating"
+      ],
+      "transport": [
+        "transport",
+        "taxi",
+        "fuel",
+        "petrol",
+        "gasoline",
+        "fare",
+        "vehicle",
+        "commute"
+      ],
+      "utilities": [
+        "bill",
+        "electricity",
+        "water",
+        "phone",
+        "internet",
+        "utilities",
+        "power",
+        "airtime"
+      ],
+      "health": [
+        "health",
+        "medicine",
+        "hospital",
+        "pharmacy",
+        "doctor",
+        "medical"
+      ],
+      "education": [
+        "school",
+        "tuition",
+        "education",
+        "child",
+        "kids",
+        "books",
+        "training",
+        "studies"
+      ],
+      "family": [
+        "family",
+        "parents",
+        "relatives",
+        "support"
+      ],
+      "clothing": [
+        "clothes",
+        "clothing",
+        "shoes",
+        "outfit"
+      ],
+      "leisure": [
+        "outing",
+        "leisure",
+        "restaurant",
+        "cinema",
+        "movies",
+        "holiday",
+        "vacation",
+        "entertainment"
+      ]
     }
   },
   "fasts": {

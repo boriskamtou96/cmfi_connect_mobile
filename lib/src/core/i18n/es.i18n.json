@@ -3229,6 +3229,113 @@
       "percentInvalid": "Entre 0 y 100.",
       "percentSaved": "Porcentaje guardado",
       "monthSaved": "Importe del mes guardado"
+    },
+    "envelopeForm": {
+      "addTitle": "Nuevo sobre",
+      "editTitle": "Modificar el sobre",
+      "nameRequired": "Ponle un nombre al sobre.",
+      "category": "Categoría",
+      "suggested": "Propuesta según el nombre",
+      "share": "Previsto cada mes",
+      "sharePercent": "% del ingreso",
+      "shareFixed": "Importe fijo",
+      "shareManual": "A mano",
+      "percentInvalid": "Entre 1 y 100.",
+      "amountLabel": "Importe de cada mes",
+      "manualHint": "Tú escribes el importe previsto, mes a mes.",
+      "noIncomeWorth": "El importe seguirá tu ingreso de cada mes.",
+      "archive": "Archivar el sobre",
+      "archiveConfirm": "¿Archivar «{name}»?",
+      "archiveText": "Sus gastos se quedan en sus meses. Ya no se propondrá.",
+      "archived": "Sobre archivado",
+      "saved": "Sobre guardado",
+      "pastHint": "Los meses pasados conservan lo que preveían."
+    },
+    "advice": {
+      "benchmarkMax": "Referencia: {percent} de tu ingreso como máximo.",
+      "benchmarkRange": "Referencia: de {low} a {high} de tu ingreso.",
+      "benchmarkWants": "Referencia: {percent} como máximo para todos tus gustos (salidas, ropa).",
+      "benchmarkFood": "A menudo del 10 al 15 % del ingreso; más cuando el ingreso es pequeño.",
+      "sourceRamsey": "Fuente: Ramsey Solutions.",
+      "sourceHousing": "Fuente: Ramsey Solutions. Por encima del 30 %, se dice que un hogar está «sobrecargado» (norma HUD, Estados Unidos).",
+      "sourceWants": "Fuente: la regla 50/30/20 de E. Warren y A. Warren Tyagi, «All Your Worth» (2005).",
+      "sourceFood": "Referencia habitual, sin una fuente única.",
+      "disclaimer": "Son referencias de autores, sobre todo norteamericanos: adáptalas a tu realidad."
+    },
+    "categoryWords": {
+      "housing": [
+        "alquiler",
+        "casa",
+        "vivienda",
+        "renta",
+        "hipoteca",
+        "arriendo"
+      ],
+      "food": [
+        "comida",
+        "alimentación",
+        "alimentos",
+        "mercado",
+        "compras",
+        "supermercado"
+      ],
+      "transport": [
+        "transporte",
+        "taxi",
+        "gasolina",
+        "combustible",
+        "autobús",
+        "coche",
+        "pasaje"
+      ],
+      "utilities": [
+        "factura",
+        "luz",
+        "agua",
+        "teléfono",
+        "internet",
+        "electricidad",
+        "servicios"
+      ],
+      "health": [
+        "salud",
+        "medicamento",
+        "medicina",
+        "hospital",
+        "farmacia",
+        "médico"
+      ],
+      "education": [
+        "escuela",
+        "colegio",
+        "educación",
+        "niños",
+        "hijos",
+        "estudios",
+        "libros",
+        "matrícula"
+      ],
+      "family": [
+        "familia",
+        "padres",
+        "apoyo",
+        "parientes"
+      ],
+      "clothing": [
+        "ropa",
+        "vestido",
+        "zapatos",
+        "calzado"
+      ],
+      "leisure": [
+        "salida",
+        "ocio",
+        "restaurante",
+        "cine",
+        "vacaciones",
+        "viaje",
+        "diversión"
+      ]
     }
   },
   "fasts": {

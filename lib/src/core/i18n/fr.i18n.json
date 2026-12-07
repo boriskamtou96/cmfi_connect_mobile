@@ -3229,6 +3229,117 @@
       "percentInvalid": "Entre 0 et 100.",
       "percentSaved": "Pourcentage enregistré",
       "monthSaved": "Montant du mois enregistré"
+    },
+    "envelopeForm": {
+      "addTitle": "Nouvelle enveloppe",
+      "editTitle": "Modifier l'enveloppe",
+      "nameRequired": "Donne un nom à l'enveloppe.",
+      "category": "Catégorie",
+      "suggested": "Proposée d'après le nom",
+      "share": "Prévu chaque mois",
+      "sharePercent": "% du revenu",
+      "shareFixed": "Montant fixe",
+      "shareManual": "À la main",
+      "percentInvalid": "Entre 1 et 100.",
+      "amountLabel": "Montant de chaque mois",
+      "manualHint": "Tu écris toi-même le montant prévu, mois par mois.",
+      "noIncomeWorth": "Le montant suivra ton revenu de chaque mois.",
+      "archive": "Archiver l'enveloppe",
+      "archiveConfirm": "Archiver « {name} » ?",
+      "archiveText": "Ses dépenses restent dans leurs mois. Elle ne sera plus proposée.",
+      "archived": "Enveloppe archivée",
+      "saved": "Enveloppe enregistrée",
+      "pastHint": "Les mois passés gardent ce qu'ils prévoyaient."
+    },
+    "advice": {
+      "benchmarkMax": "Repère : {percent} au plus de ton revenu.",
+      "benchmarkRange": "Repère : {low} à {high} de ton revenu.",
+      "benchmarkWants": "Repère : {percent} au plus pour toutes tes envies (sorties, habillement).",
+      "benchmarkFood": "Souvent 10 à 15 % du revenu ; plus quand le revenu est petit.",
+      "sourceRamsey": "Source : Ramsey Solutions.",
+      "sourceHousing": "Source : Ramsey Solutions. Au-delà de 30 %, un foyer est dit « en surcharge » (norme HUD, États-Unis).",
+      "sourceWants": "Source : la règle 50/30/20 d'E. Warren et A. Warren Tyagi, « All Your Worth » (2005).",
+      "sourceFood": "Repère courant, sans source unique.",
+      "disclaimer": "Ce sont des repères d'auteurs, surtout nord-américains : adapte-les à ta réalité."
+    },
+    "categoryWords": {
+      "housing": [
+        "loyer",
+        "maison",
+        "logement",
+        "bail",
+        "appartement",
+        "habitation"
+      ],
+      "food": [
+        "nourriture",
+        "repas",
+        "marché",
+        "courses",
+        "alimentation",
+        "ration",
+        "manger"
+      ],
+      "transport": [
+        "transport",
+        "taxi",
+        "carburant",
+        "essence",
+        "moto",
+        "voiture",
+        "bus"
+      ],
+      "utilities": [
+        "facture",
+        "eau",
+        "électricité",
+        "courant",
+        "téléphone",
+        "internet",
+        "forfait",
+        "gaz"
+      ],
+      "health": [
+        "santé",
+        "médicament",
+        "hôpital",
+        "pharmacie",
+        "soins",
+        "médecin"
+      ],
+      "education": [
+        "école",
+        "scolarité",
+        "éducation",
+        "enfant",
+        "études",
+        "formation",
+        "livres",
+        "fournitures"
+      ],
+      "family": [
+        "famille",
+        "parents",
+        "entraide",
+        "soutien"
+      ],
+      "clothing": [
+        "habit",
+        "vêtement",
+        "habillement",
+        "chaussure",
+        "couture",
+        "tenue"
+      ],
+      "leisure": [
+        "sortie",
+        "loisir",
+        "restaurant",
+        "cinéma",
+        "vacances",
+        "voyage",
+        "détente"
+      ]
     }
   },
   "fasts": {

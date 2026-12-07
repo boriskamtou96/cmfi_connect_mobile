@@ -2106,6 +2106,9 @@ class _Translations$finances$de extends Translations$finances$fr {
 	@override late final _Translations$finances$wisdom$de wisdom = _Translations$finances$wisdom$de._(_root);
 	@override late final _Translations$finances$categories$de categories = _Translations$finances$categories$de._(_root);
 	@override late final _Translations$finances$plan$de plan = _Translations$finances$plan$de._(_root);
+	@override late final _Translations$finances$envelopeForm$de envelopeForm = _Translations$finances$envelopeForm$de._(_root);
+	@override late final _Translations$finances$advice$de advice = _Translations$finances$advice$de._(_root);
+	@override late final _Translations$finances$categoryWords$de categoryWords = _Translations$finances$categoryWords$de._(_root);
 }
 
 // Path: fasts
@@ -4450,6 +4453,130 @@ class _Translations$finances$plan$de extends Translations$finances$plan$fr {
 	@override String get percentInvalid => 'Zwischen 0 und 100.';
 	@override String get percentSaved => 'Prozentsatz gespeichert';
 	@override String get monthSaved => 'Betrag des Monats gespeichert';
+}
+
+// Path: finances.envelopeForm
+class _Translations$finances$envelopeForm$de extends Translations$finances$envelopeForm$fr {
+	_Translations$finances$envelopeForm$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get addTitle => 'Neuer Umschlag';
+	@override String get editTitle => 'Umschlag bearbeiten';
+	@override String get nameRequired => 'Gib dem Umschlag einen Namen.';
+	@override String get category => 'Kategorie';
+	@override String get suggested => 'Nach dem Namen vorgeschlagen';
+	@override String get share => 'Jeden Monat geplant';
+	@override String get sharePercent => '% des Einkommens';
+	@override String get shareFixed => 'Fester Betrag';
+	@override String get shareManual => 'Von Hand';
+	@override String get percentInvalid => 'Zwischen 1 und 100.';
+	@override String get amountLabel => 'Betrag jeden Monat';
+	@override String get manualHint => 'Du trägst den geplanten Betrag selbst ein, Monat für Monat.';
+	@override String get noIncomeWorth => 'Der Betrag folgt deinem Einkommen jedes Monats.';
+	@override String get archive => 'Umschlag archivieren';
+	@override String archiveConfirm({required Object name}) => '„${name}“ archivieren?';
+	@override String get archiveText => 'Seine Ausgaben bleiben in ihren Monaten. Er wird nicht mehr angeboten.';
+	@override String get archived => 'Umschlag archiviert';
+	@override String get saved => 'Umschlag gespeichert';
+	@override String get pastHint => 'Vergangene Monate behalten, was sie geplant hatten.';
+}
+
+// Path: finances.advice
+class _Translations$finances$advice$de extends Translations$finances$advice$fr {
+	_Translations$finances$advice$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String benchmarkMax({required Object percent}) => 'Richtwert: höchstens ${percent} deines Einkommens.';
+	@override String benchmarkRange({required Object low, required Object high}) => 'Richtwert: ${low} bis ${high} deines Einkommens.';
+	@override String benchmarkWants({required Object percent}) => 'Richtwert: höchstens ${percent} für alle deine Wünsche (Ausgehen, Kleidung).';
+	@override String get benchmarkFood => 'Oft 10 bis 15 % des Einkommens; mehr, wenn das Einkommen klein ist.';
+	@override String get sourceRamsey => 'Quelle: Ramsey Solutions.';
+	@override String get sourceHousing => 'Quelle: Ramsey Solutions. Über 30 % gilt ein Haushalt als „überlastet“ (HUD-Norm, USA).';
+	@override String get sourceWants => 'Quelle: die 50/30/20-Regel von E. Warren und A. Warren Tyagi, „All Your Worth“ (2005).';
+	@override String get sourceFood => 'Ein gängiger Richtwert ohne einzelne Quelle.';
+	@override String get disclaimer => 'Das sind Richtwerte von Autoren, vor allem aus Nordamerika: Passe sie an deine Wirklichkeit an.';
+}
+
+// Path: finances.categoryWords
+class _Translations$finances$categoryWords$de extends Translations$finances$categoryWords$fr {
+	_Translations$finances$categoryWords$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override List<String> get housing => [
+		'miete',
+		'wohnung',
+		'hypothek',
+		'unterkunft',
+		'wohnen',
+	];
+	@override List<String> get food => [
+		'essen',
+		'lebensmittel',
+		'einkauf',
+		'markt',
+		'nahrung',
+	];
+	@override List<String> get transport => [
+		'transport',
+		'taxi',
+		'benzin',
+		'sprit',
+		'tanken',
+		'bahn',
+		'fahrkarte',
+		'verkehr',
+	];
+	@override List<String> get utilities => [
+		'rechnung',
+		'strom',
+		'wasser',
+		'telefon',
+		'internet',
+		'handy',
+		'nebenkosten',
+	];
+	@override List<String> get health => [
+		'gesundheit',
+		'medikament',
+		'arzt',
+		'apotheke',
+		'krankenhaus',
+		'krankenkasse',
+	];
+	@override List<String> get education => [
+		'schule',
+		'bildung',
+		'kind',
+		'studium',
+		'ausbildung',
+		'bücher',
+		'schulgeld',
+	];
+	@override List<String> get family => [
+		'familie',
+		'eltern',
+		'unterstützung',
+		'verwandte',
+	];
+	@override List<String> get clothing => [
+		'kleidung',
+		'kleider',
+		'schuhe',
+	];
+	@override List<String> get leisure => [
+		'ausgehen',
+		'freizeit',
+		'restaurant',
+		'kino',
+		'urlaub',
+		'reise',
+	];
 }
 
 // Path: journey.groups
@@ -8379,6 +8506,87 @@ extension on TranslationsDe {
 			'finances.plan.percentInvalid' => 'Zwischen 0 und 100.',
 			'finances.plan.percentSaved' => 'Prozentsatz gespeichert',
 			'finances.plan.monthSaved' => 'Betrag des Monats gespeichert',
+			'finances.envelopeForm.addTitle' => 'Neuer Umschlag',
+			'finances.envelopeForm.editTitle' => 'Umschlag bearbeiten',
+			'finances.envelopeForm.nameRequired' => 'Gib dem Umschlag einen Namen.',
+			'finances.envelopeForm.category' => 'Kategorie',
+			'finances.envelopeForm.suggested' => 'Nach dem Namen vorgeschlagen',
+			'finances.envelopeForm.share' => 'Jeden Monat geplant',
+			'finances.envelopeForm.sharePercent' => '% des Einkommens',
+			'finances.envelopeForm.shareFixed' => 'Fester Betrag',
+			'finances.envelopeForm.shareManual' => 'Von Hand',
+			'finances.envelopeForm.percentInvalid' => 'Zwischen 1 und 100.',
+			'finances.envelopeForm.amountLabel' => 'Betrag jeden Monat',
+			'finances.envelopeForm.manualHint' => 'Du trägst den geplanten Betrag selbst ein, Monat für Monat.',
+			'finances.envelopeForm.noIncomeWorth' => 'Der Betrag folgt deinem Einkommen jedes Monats.',
+			'finances.envelopeForm.archive' => 'Umschlag archivieren',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => '„${name}“ archivieren?',
+			'finances.envelopeForm.archiveText' => 'Seine Ausgaben bleiben in ihren Monaten. Er wird nicht mehr angeboten.',
+			'finances.envelopeForm.archived' => 'Umschlag archiviert',
+			'finances.envelopeForm.saved' => 'Umschlag gespeichert',
+			'finances.envelopeForm.pastHint' => 'Vergangene Monate behalten, was sie geplant hatten.',
+			'finances.advice.benchmarkMax' => ({required Object percent}) => 'Richtwert: höchstens ${percent} deines Einkommens.',
+			'finances.advice.benchmarkRange' => ({required Object low, required Object high}) => 'Richtwert: ${low} bis ${high} deines Einkommens.',
+			'finances.advice.benchmarkWants' => ({required Object percent}) => 'Richtwert: höchstens ${percent} für alle deine Wünsche (Ausgehen, Kleidung).',
+			'finances.advice.benchmarkFood' => 'Oft 10 bis 15 % des Einkommens; mehr, wenn das Einkommen klein ist.',
+			'finances.advice.sourceRamsey' => 'Quelle: Ramsey Solutions.',
+			'finances.advice.sourceHousing' => 'Quelle: Ramsey Solutions. Über 30 % gilt ein Haushalt als „überlastet“ (HUD-Norm, USA).',
+			'finances.advice.sourceWants' => 'Quelle: die 50/30/20-Regel von E. Warren und A. Warren Tyagi, „All Your Worth“ (2005).',
+			'finances.advice.sourceFood' => 'Ein gängiger Richtwert ohne einzelne Quelle.',
+			'finances.advice.disclaimer' => 'Das sind Richtwerte von Autoren, vor allem aus Nordamerika: Passe sie an deine Wirklichkeit an.',
+			'finances.categoryWords.housing.0' => 'miete',
+			'finances.categoryWords.housing.1' => 'wohnung',
+			'finances.categoryWords.housing.2' => 'hypothek',
+			'finances.categoryWords.housing.3' => 'unterkunft',
+			'finances.categoryWords.housing.4' => 'wohnen',
+			'finances.categoryWords.food.0' => 'essen',
+			'finances.categoryWords.food.1' => 'lebensmittel',
+			'finances.categoryWords.food.2' => 'einkauf',
+			'finances.categoryWords.food.3' => 'markt',
+			'finances.categoryWords.food.4' => 'nahrung',
+			'finances.categoryWords.transport.0' => 'transport',
+			'finances.categoryWords.transport.1' => 'taxi',
+			'finances.categoryWords.transport.2' => 'benzin',
+			'finances.categoryWords.transport.3' => 'sprit',
+			'finances.categoryWords.transport.4' => 'tanken',
+			_ => null,
+		} ?? switch (path) {
+			'finances.categoryWords.transport.5' => 'bahn',
+			'finances.categoryWords.transport.6' => 'fahrkarte',
+			'finances.categoryWords.transport.7' => 'verkehr',
+			'finances.categoryWords.utilities.0' => 'rechnung',
+			'finances.categoryWords.utilities.1' => 'strom',
+			'finances.categoryWords.utilities.2' => 'wasser',
+			'finances.categoryWords.utilities.3' => 'telefon',
+			'finances.categoryWords.utilities.4' => 'internet',
+			'finances.categoryWords.utilities.5' => 'handy',
+			'finances.categoryWords.utilities.6' => 'nebenkosten',
+			'finances.categoryWords.health.0' => 'gesundheit',
+			'finances.categoryWords.health.1' => 'medikament',
+			'finances.categoryWords.health.2' => 'arzt',
+			'finances.categoryWords.health.3' => 'apotheke',
+			'finances.categoryWords.health.4' => 'krankenhaus',
+			'finances.categoryWords.health.5' => 'krankenkasse',
+			'finances.categoryWords.education.0' => 'schule',
+			'finances.categoryWords.education.1' => 'bildung',
+			'finances.categoryWords.education.2' => 'kind',
+			'finances.categoryWords.education.3' => 'studium',
+			'finances.categoryWords.education.4' => 'ausbildung',
+			'finances.categoryWords.education.5' => 'bücher',
+			'finances.categoryWords.education.6' => 'schulgeld',
+			'finances.categoryWords.family.0' => 'familie',
+			'finances.categoryWords.family.1' => 'eltern',
+			'finances.categoryWords.family.2' => 'unterstützung',
+			'finances.categoryWords.family.3' => 'verwandte',
+			'finances.categoryWords.clothing.0' => 'kleidung',
+			'finances.categoryWords.clothing.1' => 'kleider',
+			'finances.categoryWords.clothing.2' => 'schuhe',
+			'finances.categoryWords.leisure.0' => 'ausgehen',
+			'finances.categoryWords.leisure.1' => 'freizeit',
+			'finances.categoryWords.leisure.2' => 'restaurant',
+			'finances.categoryWords.leisure.3' => 'kino',
+			'finances.categoryWords.leisure.4' => 'urlaub',
+			'finances.categoryWords.leisure.5' => 'reise',
 			'fasts.title' => 'Mein Fasten',
 			'fasts.intro' => 'Sondere dich für Gott ab: Wähle dein Fasten und wofür du fastest. Jeder durchgehaltene Tag zählt in deinem Bericht.',
 			'fasts.moreSubtitle' => 'Volles oder teilweises Fasten, täglich gezählt',
@@ -8422,8 +8630,6 @@ extension on TranslationsDe {
 			'received.empty' => 'Noch kein Bericht erhalten. Wenn dir ein Jünger seinen in der App sendet, kommt er hier an.',
 			'received.day' => ({required Object date}) => 'Am ${date}',
 			'received.period' => ({required Object from, required Object to}) => '${from} bis ${to}',
-			_ => null,
-		} ?? switch (path) {
 			'received.unread' => 'Neu',
 			'received.yourReply' => ({required Object text}) => 'Deine Antwort: „${text}“',
 			'received.open' => 'Ansehen',
@@ -8857,6 +9063,8 @@ extension on TranslationsDe {
 			'tour.steps.prayerRoutine.text' => 'Vier Gebetszeiten von 15 Minuten, Punkt für Punkt angeleitet. Jede fügt ihre Zeit deinem Bericht hinzu.',
 			'tour.steps.prayerTogether.title' => 'Gemeinsam beten',
 			'tour.steps.prayerTogether.text' => 'Lege ein Anliegen der Beharrlichkeit an und lade Brüder und Schwestern ein, es mit dir zu tragen.',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.hymnsBook.title' => 'Das Liederbuch',
 			'tour.steps.hymnsBook.text' => 'Wische über das Cover oder tippe auf seinen Namen, um das Liederbuch zu wechseln. Alles funktioniert offline.',
 			'tour.steps.hymnsNumber.title' => 'Zur Nummer',

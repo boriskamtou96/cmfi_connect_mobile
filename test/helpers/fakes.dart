@@ -4303,7 +4303,26 @@ class FakeFinancesApi implements FinancesApi {
   /// "saveProfile", "addEntry"…: each call that reached the server.
   final calls = <String>[];
   var starterEnvelopes = <StarterEnvelope>[];
-  var _nextId = 1;
+  var _lastId = 0;
+
+  /// An id no envelope, entry, debt or payment has yet: a test gives its
+  /// own to what it puts here.
+  int _newId() {
+    var id = _lastId;
+    for (final used in [
+      for (final envelope in envelopeList) envelope.id,
+      for (final entry in entries) entry.id ?? 0,
+      for (final debt in debtList) ...[
+        debt.id ?? 0,
+        for (final payment in debt.payments) payment.id ?? 0,
+      ],
+    ]) {
+      if (used > id) {
+        id = used;
+      }
+    }
+    return _lastId = id + 1;
+  }
 
   /// The server's day: a share that changes leaves the months before it.
   DateTime today = DateTime.now();
@@ -4347,7 +4366,7 @@ class FakeFinancesApi implements FinancesApi {
       for (final starter in starterEnvelopes) {
         envelopeList.add(
           FinanceEnvelope(
-            id: _nextId++,
+            id: _newId(),
             name: starter.name,
             category: starter.category,
             position: envelopeList.length + 1,
@@ -4510,7 +4529,7 @@ class FakeFinancesApi implements FinancesApi {
   @override
   Future<FinanceEntry> addEntry(FinanceEntry entry) async {
     _check('addEntry');
-    final saved = entry.copyWith(id: _nextId++);
+    final saved = entry.copyWith(id: _newId());
     entries.add(saved);
     return saved;
   }
@@ -4557,7 +4576,7 @@ class FakeFinancesApi implements FinancesApi {
     _check('addEnvelope');
     _checkShare(envelope);
     final saved = envelope.copyWith(
-      id: _nextId++,
+      id: _newId(),
       position: envelopeList.length + 1,
     );
     envelopeList.add(saved);
@@ -4649,7 +4668,7 @@ class FakeFinancesApi implements FinancesApi {
   Future<Debt> saveDebt(Debt debt) async {
     _check('saveDebt');
     if (debt.id == null) {
-      final saved = _settled(debt.copyWith(id: _nextId++, payments: []));
+      final saved = _settled(debt.copyWith(id: _newId(), payments: []));
       debtList.add(saved);
       return saved;
     }
@@ -4681,7 +4700,7 @@ class FakeFinancesApi implements FinancesApi {
       debt.copyWith(
         payments: [
           ...debt.payments,
-          DebtPayment(id: _nextId++, amount: amount, paidOn: paidOn),
+          DebtPayment(id: _newId(), amount: amount, paidOn: paidOn),
         ],
       ),
     );

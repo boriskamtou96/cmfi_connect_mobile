@@ -115,4 +115,105 @@ void main() {
   test('without income there is no overview', () {
     expect(PlanOverview.of(plan(const [], income: 0)), isNull);
   });
+
+  group('an envelope being written', () {
+    test('passes its benchmark with the others of its category', () {
+      final others = [envelope(1, EnvelopeCategory.housing, 10000)];
+
+      expect(
+        passesBenchmark(
+          category: EnvelopeCategory.housing,
+          income: 100000,
+          planned: 15000,
+          others: others,
+        ),
+        isFalse,
+        reason: '25 % exactly',
+      );
+      expect(
+        passesBenchmark(
+          category: EnvelopeCategory.housing,
+          income: 100000,
+          planned: 15001,
+          others: others,
+        ),
+        isTrue,
+      );
+      expect(
+        passesBenchmark(
+          category: EnvelopeCategory.food,
+          income: 100000,
+          planned: 90000,
+          others: const [],
+        ),
+        isFalse,
+        reason: 'no benchmark',
+      );
+    });
+
+    test('the wants count together, 30 % at most', () {
+      final others = [envelope(1, EnvelopeCategory.clothing, 20000)];
+
+      expect(
+        passesBenchmark(
+          category: EnvelopeCategory.leisure,
+          income: 100000,
+          planned: 10000,
+          others: others,
+        ),
+        isFalse,
+      );
+      expect(
+        passesBenchmark(
+          category: EnvelopeCategory.leisure,
+          income: 100000,
+          planned: 11000,
+          others: others,
+        ),
+        isTrue,
+      );
+    });
+
+    test('without income, only its percent can be compared', () {
+      const others = [
+        EnvelopeMonth(
+          id: 1,
+          name: 'Studio',
+          category: EnvelopeCategory.housing,
+          sharePercent: 10,
+        ),
+      ];
+
+      expect(
+        passesBenchmark(
+          category: EnvelopeCategory.housing,
+          income: 0,
+          planned: 0,
+          percent: 16,
+          others: others,
+        ),
+        isTrue,
+      );
+      expect(
+        passesBenchmark(
+          category: EnvelopeCategory.housing,
+          income: 0,
+          planned: 0,
+          percent: 15,
+          others: others,
+        ),
+        isFalse,
+      );
+      expect(
+        passesBenchmark(
+          category: EnvelopeCategory.housing,
+          income: 0,
+          planned: 40000,
+          others: const [],
+        ),
+        isFalse,
+        reason: 'a fixed amount says nothing without income',
+      );
+    });
+  });
 }

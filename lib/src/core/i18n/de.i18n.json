@@ -3229,6 +3229,109 @@
       "percentInvalid": "Zwischen 0 und 100.",
       "percentSaved": "Prozentsatz gespeichert",
       "monthSaved": "Betrag des Monats gespeichert"
+    },
+    "envelopeForm": {
+      "addTitle": "Neuer Umschlag",
+      "editTitle": "Umschlag bearbeiten",
+      "nameRequired": "Gib dem Umschlag einen Namen.",
+      "category": "Kategorie",
+      "suggested": "Nach dem Namen vorgeschlagen",
+      "share": "Jeden Monat geplant",
+      "sharePercent": "% des Einkommens",
+      "shareFixed": "Fester Betrag",
+      "shareManual": "Von Hand",
+      "percentInvalid": "Zwischen 1 und 100.",
+      "amountLabel": "Betrag jeden Monat",
+      "manualHint": "Du trägst den geplanten Betrag selbst ein, Monat für Monat.",
+      "noIncomeWorth": "Der Betrag folgt deinem Einkommen jedes Monats.",
+      "archive": "Umschlag archivieren",
+      "archiveConfirm": "„{name}“ archivieren?",
+      "archiveText": "Seine Ausgaben bleiben in ihren Monaten. Er wird nicht mehr angeboten.",
+      "archived": "Umschlag archiviert",
+      "saved": "Umschlag gespeichert",
+      "pastHint": "Vergangene Monate behalten, was sie geplant hatten."
+    },
+    "advice": {
+      "benchmarkMax": "Richtwert: höchstens {percent} deines Einkommens.",
+      "benchmarkRange": "Richtwert: {low} bis {high} deines Einkommens.",
+      "benchmarkWants": "Richtwert: höchstens {percent} für alle deine Wünsche (Ausgehen, Kleidung).",
+      "benchmarkFood": "Oft 10 bis 15 % des Einkommens; mehr, wenn das Einkommen klein ist.",
+      "sourceRamsey": "Quelle: Ramsey Solutions.",
+      "sourceHousing": "Quelle: Ramsey Solutions. Über 30 % gilt ein Haushalt als „überlastet“ (HUD-Norm, USA).",
+      "sourceWants": "Quelle: die 50/30/20-Regel von E. Warren und A. Warren Tyagi, „All Your Worth“ (2005).",
+      "sourceFood": "Ein gängiger Richtwert ohne einzelne Quelle.",
+      "disclaimer": "Das sind Richtwerte von Autoren, vor allem aus Nordamerika: Passe sie an deine Wirklichkeit an."
+    },
+    "categoryWords": {
+      "housing": [
+        "miete",
+        "wohnung",
+        "hypothek",
+        "unterkunft",
+        "wohnen"
+      ],
+      "food": [
+        "essen",
+        "lebensmittel",
+        "einkauf",
+        "markt",
+        "nahrung"
+      ],
+      "transport": [
+        "transport",
+        "taxi",
+        "benzin",
+        "sprit",
+        "tanken",
+        "bahn",
+        "fahrkarte",
+        "verkehr"
+      ],
+      "utilities": [
+        "rechnung",
+        "strom",
+        "wasser",
+        "telefon",
+        "internet",
+        "handy",
+        "nebenkosten"
+      ],
+      "health": [
+        "gesundheit",
+        "medikament",
+        "arzt",
+        "apotheke",
+        "krankenhaus",
+        "krankenkasse"
+      ],
+      "education": [
+        "schule",
+        "bildung",
+        "kind",
+        "studium",
+        "ausbildung",
+        "bücher",
+        "schulgeld"
+      ],
+      "family": [
+        "familie",
+        "eltern",
+        "unterstützung",
+        "verwandte"
+      ],
+      "clothing": [
+        "kleidung",
+        "kleider",
+        "schuhe"
+      ],
+      "leisure": [
+        "ausgehen",
+        "freizeit",
+        "restaurant",
+        "kino",
+        "urlaub",
+        "reise"
+      ]
     }
   },
   "fasts": {

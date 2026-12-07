@@ -11,6 +11,18 @@ String financeMonthKey(DateTime month) =>
     '${month.year.toString().padLeft(4, '0')}-'
     '${month.month.toString().padLeft(2, '0')}';
 
+/// The first day of the month named [key] ("2026-12"); this month for a
+/// key that names none.
+DateTime financeMonthOf(String key, {DateTime? now}) {
+  final match = RegExp(r'^(\d{4})-(\d{1,2})$').firstMatch(key.trim());
+  final month = match == null ? 0 : int.parse(match[2]!);
+  if (match == null || month < 1 || month > 12) {
+    final today = now ?? DateTime.now();
+    return DateTime(today.year, today.month);
+  }
+  return DateTime(int.parse(match[1]!), month);
+}
+
 /// The currency proposed for a member of [country] (ISO "CM"): the one of
 /// their country when Mes finances keeps it, XAF otherwise.
 String currencyForCountry(String? country) => switch (country?.toUpperCase()) {

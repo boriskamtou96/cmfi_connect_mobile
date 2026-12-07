@@ -193,4 +193,31 @@ void main() {
     expect(guessCategory('Divers', words), isNull);
     expect(guessCategory('', words), isNull);
   });
+
+  test('a word is sought at the start of a word, not inside one', () {
+    const words = {
+      EnvelopeCategory.housing: ['rent', 'loyer'],
+      EnvelopeCategory.utilities: ['eau', 'assurance maison'],
+      EnvelopeCategory.family: ['parents'],
+    };
+
+    expect(guessCategory('Parents', words), EnvelopeCategory.family);
+    expect(guessCategory('Cadeaux', words), isNull);
+    expect(guessCategory('Loyers et charges', words), EnvelopeCategory.housing);
+    expect(guessCategory('L\'eau', words), EnvelopeCategory.utilities);
+    expect(
+      guessCategory('Mon assurance maison', words),
+      EnvelopeCategory.utilities,
+    );
+  });
+
+  test('in a writing without spaces, a word is sought anywhere', () {
+    const words = {
+      EnvelopeCategory.housing: ['房租'],
+      EnvelopeCategory.health: ['مستشفى'],
+    };
+
+    expect(guessCategory('每月房租', words), EnvelopeCategory.housing);
+    expect(guessCategory('المستشفى', words), EnvelopeCategory.health);
+  });
 }

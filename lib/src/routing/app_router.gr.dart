@@ -808,6 +808,75 @@ class DonationRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [EnvelopeFormScreen]
+class EnvelopeFormRoute extends PageRouteInfo<EnvelopeFormRouteArgs> {
+  EnvelopeFormRoute({
+    required String month,
+    int? envelopeId,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         EnvelopeFormRoute.name,
+         args: EnvelopeFormRouteArgs(
+           month: month,
+           envelopeId: envelopeId,
+           key: key,
+         ),
+         rawPathParams: {'month': month},
+         rawQueryParams: {'id': envelopeId},
+         initialChildren: children,
+       );
+
+  static const String name = 'EnvelopeFormRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final pathParams = data.inheritedPathParams;
+      final queryParams = data.queryParams;
+      final args = data.argsAs<EnvelopeFormRouteArgs>(
+        orElse: () => EnvelopeFormRouteArgs(
+          month: pathParams.getString('month'),
+          envelopeId: queryParams.optInt('id'),
+        ),
+      );
+      return EnvelopeFormScreen(
+        month: args.month,
+        envelopeId: args.envelopeId,
+        key: args.key,
+      );
+    },
+  );
+}
+
+class EnvelopeFormRouteArgs {
+  const EnvelopeFormRouteArgs({required this.month, this.envelopeId, this.key});
+
+  final String month;
+
+  final int? envelopeId;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'EnvelopeFormRouteArgs{month: $month, envelopeId: $envelopeId, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! EnvelopeFormRouteArgs) return false;
+    return month == other.month &&
+        envelopeId == other.envelopeId &&
+        key == other.key;
+  }
+
+  @override
+  int get hashCode => month.hashCode ^ envelopeId.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [EventFormScreen]
 class EventFormRoute extends PageRouteInfo<EventFormRouteArgs> {
   EventFormRoute({int? eventId, Key? key, List<PageRouteInfo>? children})

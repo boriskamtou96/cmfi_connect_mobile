@@ -2103,6 +2103,9 @@ class _Translations$finances$hi extends Translations$finances$fr {
 	@override late final _Translations$finances$wisdom$hi wisdom = _Translations$finances$wisdom$hi._(_root);
 	@override late final _Translations$finances$categories$hi categories = _Translations$finances$categories$hi._(_root);
 	@override late final _Translations$finances$plan$hi plan = _Translations$finances$plan$hi._(_root);
+	@override late final _Translations$finances$envelopeForm$hi envelopeForm = _Translations$finances$envelopeForm$hi._(_root);
+	@override late final _Translations$finances$advice$hi advice = _Translations$finances$advice$hi._(_root);
+	@override late final _Translations$finances$categoryWords$hi categoryWords = _Translations$finances$categoryWords$hi._(_root);
 }
 
 // Path: fasts
@@ -4447,6 +4450,128 @@ class _Translations$finances$plan$hi extends Translations$finances$plan$fr {
 	@override String get percentInvalid => '0 से 100 के बीच।';
 	@override String get percentSaved => 'प्रतिशत सहेजा गया';
 	@override String get monthSaved => 'महीने की राशि सहेजी गई';
+}
+
+// Path: finances.envelopeForm
+class _Translations$finances$envelopeForm$hi extends Translations$finances$envelopeForm$fr {
+	_Translations$finances$envelopeForm$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get addTitle => 'नया लिफ़ाफ़ा';
+	@override String get editTitle => 'लिफ़ाफ़ा बदलो';
+	@override String get nameRequired => 'लिफ़ाफ़े को एक नाम दो।';
+	@override String get category => 'श्रेणी';
+	@override String get suggested => 'नाम के अनुसार सुझाई गई';
+	@override String get share => 'हर महीने तय';
+	@override String get sharePercent => 'आय का %';
+	@override String get shareFixed => 'तय राशि';
+	@override String get shareManual => 'हाथ से';
+	@override String get percentInvalid => '1 से 100 के बीच।';
+	@override String get amountLabel => 'हर महीने की राशि';
+	@override String get manualHint => 'तय राशि तुम ख़ुद लिखते हो, महीने दर महीने।';
+	@override String get noIncomeWorth => 'राशि हर महीने तुम्हारी आय के अनुसार होगी।';
+	@override String get archive => 'लिफ़ाफ़ा संग्रहित करो';
+	@override String archiveConfirm({required Object name}) => '“${name}” को संग्रहित करें?';
+	@override String get archiveText => 'इसके ख़र्च अपने महीनों में बने रहेंगे। यह आगे नहीं दिखेगा।';
+	@override String get archived => 'लिफ़ाफ़ा संग्रहित हुआ';
+	@override String get saved => 'लिफ़ाफ़ा सहेजा गया';
+	@override String get pastHint => 'पिछले महीने वही रखते हैं जो उनमें तय था।';
+}
+
+// Path: finances.advice
+class _Translations$finances$advice$hi extends Translations$finances$advice$fr {
+	_Translations$finances$advice$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String benchmarkMax({required Object percent}) => 'मानक: तुम्हारी आय का अधिकतम ${percent}।';
+	@override String benchmarkRange({required Object low, required Object high}) => 'मानक: तुम्हारी आय का ${low} से ${high}।';
+	@override String benchmarkWants({required Object percent}) => 'मानक: तुम्हारी सभी चाहतों (घूमना, कपड़े) के लिए अधिकतम ${percent}।';
+	@override String get benchmarkFood => 'अक्सर आय का 10 से 15%; आय कम हो तो ज़्यादा।';
+	@override String get sourceRamsey => 'स्रोत: Ramsey Solutions।';
+	@override String get sourceHousing => 'स्रोत: Ramsey Solutions। 30% से ऊपर परिवार को “बोझ तले” कहा जाता है (HUD मानक, अमेरिका)।';
+	@override String get sourceWants => 'स्रोत: E. Warren और A. Warren Tyagi का 50/30/20 नियम, “All Your Worth” (2005)।';
+	@override String get sourceFood => 'आम मानक, कोई एक स्रोत नहीं।';
+	@override String get disclaimer => 'ये लेखकों के मानक हैं, ज़्यादातर उत्तरी अमेरिका के: इन्हें अपनी स्थिति के अनुसार ढालो।';
+}
+
+// Path: finances.categoryWords
+class _Translations$finances$categoryWords$hi extends Translations$finances$categoryWords$fr {
+	_Translations$finances$categoryWords$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override List<String> get housing => [
+		'किराया',
+		'मकान',
+		'आवास',
+		'घर',
+	];
+	@override List<String> get food => [
+		'भोजन',
+		'खाना',
+		'राशन',
+		'किराना',
+		'बाज़ार',
+		'बाजार',
+	];
+	@override List<String> get transport => [
+		'परिवहन',
+		'यातायात',
+		'टैक्सी',
+		'पेट्रोल',
+		'ईंधन',
+		'गाड़ी',
+	];
+	@override List<String> get utilities => [
+		'बिल',
+		'बिजली',
+		'पानी',
+		'फ़ोन',
+		'फोन',
+		'इंटरनेट',
+		'गैस',
+		'मोबाइल',
+	];
+	@override List<String> get health => [
+		'स्वास्थ्य',
+		'दवा',
+		'अस्पताल',
+		'डॉक्टर',
+		'इलाज',
+	];
+	@override List<String> get education => [
+		'स्कूल',
+		'शिक्षा',
+		'बच्चे',
+		'बच्चों',
+		'पढ़ाई',
+		'फीस',
+		'फ़ीस',
+		'किताब',
+	];
+	@override List<String> get family => [
+		'परिवार',
+		'माता-पिता',
+		'रिश्तेदार',
+	];
+	@override List<String> get clothing => [
+		'कपड़े',
+		'वस्त्र',
+		'जूते',
+	];
+	@override List<String> get leisure => [
+		'घूमना',
+		'मनोरंजन',
+		'रेस्टोरेंट',
+		'सिनेमा',
+		'छुट्टी',
+		'यात्रा',
+	];
 }
 
 // Path: journey.groups
@@ -8376,6 +8501,85 @@ extension on TranslationsHi {
 			'finances.plan.percentInvalid' => '0 से 100 के बीच।',
 			'finances.plan.percentSaved' => 'प्रतिशत सहेजा गया',
 			'finances.plan.monthSaved' => 'महीने की राशि सहेजी गई',
+			'finances.envelopeForm.addTitle' => 'नया लिफ़ाफ़ा',
+			'finances.envelopeForm.editTitle' => 'लिफ़ाफ़ा बदलो',
+			'finances.envelopeForm.nameRequired' => 'लिफ़ाफ़े को एक नाम दो।',
+			'finances.envelopeForm.category' => 'श्रेणी',
+			'finances.envelopeForm.suggested' => 'नाम के अनुसार सुझाई गई',
+			'finances.envelopeForm.share' => 'हर महीने तय',
+			'finances.envelopeForm.sharePercent' => 'आय का %',
+			'finances.envelopeForm.shareFixed' => 'तय राशि',
+			'finances.envelopeForm.shareManual' => 'हाथ से',
+			'finances.envelopeForm.percentInvalid' => '1 से 100 के बीच।',
+			'finances.envelopeForm.amountLabel' => 'हर महीने की राशि',
+			'finances.envelopeForm.manualHint' => 'तय राशि तुम ख़ुद लिखते हो, महीने दर महीने।',
+			'finances.envelopeForm.noIncomeWorth' => 'राशि हर महीने तुम्हारी आय के अनुसार होगी।',
+			'finances.envelopeForm.archive' => 'लिफ़ाफ़ा संग्रहित करो',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => '“${name}” को संग्रहित करें?',
+			'finances.envelopeForm.archiveText' => 'इसके ख़र्च अपने महीनों में बने रहेंगे। यह आगे नहीं दिखेगा।',
+			'finances.envelopeForm.archived' => 'लिफ़ाफ़ा संग्रहित हुआ',
+			'finances.envelopeForm.saved' => 'लिफ़ाफ़ा सहेजा गया',
+			'finances.envelopeForm.pastHint' => 'पिछले महीने वही रखते हैं जो उनमें तय था।',
+			'finances.advice.benchmarkMax' => ({required Object percent}) => 'मानक: तुम्हारी आय का अधिकतम ${percent}।',
+			'finances.advice.benchmarkRange' => ({required Object low, required Object high}) => 'मानक: तुम्हारी आय का ${low} से ${high}।',
+			'finances.advice.benchmarkWants' => ({required Object percent}) => 'मानक: तुम्हारी सभी चाहतों (घूमना, कपड़े) के लिए अधिकतम ${percent}।',
+			'finances.advice.benchmarkFood' => 'अक्सर आय का 10 से 15%; आय कम हो तो ज़्यादा।',
+			'finances.advice.sourceRamsey' => 'स्रोत: Ramsey Solutions।',
+			'finances.advice.sourceHousing' => 'स्रोत: Ramsey Solutions। 30% से ऊपर परिवार को “बोझ तले” कहा जाता है (HUD मानक, अमेरिका)।',
+			'finances.advice.sourceWants' => 'स्रोत: E. Warren और A. Warren Tyagi का 50/30/20 नियम, “All Your Worth” (2005)।',
+			'finances.advice.sourceFood' => 'आम मानक, कोई एक स्रोत नहीं।',
+			'finances.advice.disclaimer' => 'ये लेखकों के मानक हैं, ज़्यादातर उत्तरी अमेरिका के: इन्हें अपनी स्थिति के अनुसार ढालो।',
+			'finances.categoryWords.housing.0' => 'किराया',
+			'finances.categoryWords.housing.1' => 'मकान',
+			'finances.categoryWords.housing.2' => 'आवास',
+			'finances.categoryWords.housing.3' => 'घर',
+			'finances.categoryWords.food.0' => 'भोजन',
+			'finances.categoryWords.food.1' => 'खाना',
+			'finances.categoryWords.food.2' => 'राशन',
+			'finances.categoryWords.food.3' => 'किराना',
+			'finances.categoryWords.food.4' => 'बाज़ार',
+			'finances.categoryWords.food.5' => 'बाजार',
+			'finances.categoryWords.transport.0' => 'परिवहन',
+			'finances.categoryWords.transport.1' => 'यातायात',
+			'finances.categoryWords.transport.2' => 'टैक्सी',
+			'finances.categoryWords.transport.3' => 'पेट्रोल',
+			'finances.categoryWords.transport.4' => 'ईंधन',
+			_ => null,
+		} ?? switch (path) {
+			'finances.categoryWords.transport.5' => 'गाड़ी',
+			'finances.categoryWords.utilities.0' => 'बिल',
+			'finances.categoryWords.utilities.1' => 'बिजली',
+			'finances.categoryWords.utilities.2' => 'पानी',
+			'finances.categoryWords.utilities.3' => 'फ़ोन',
+			'finances.categoryWords.utilities.4' => 'फोन',
+			'finances.categoryWords.utilities.5' => 'इंटरनेट',
+			'finances.categoryWords.utilities.6' => 'गैस',
+			'finances.categoryWords.utilities.7' => 'मोबाइल',
+			'finances.categoryWords.health.0' => 'स्वास्थ्य',
+			'finances.categoryWords.health.1' => 'दवा',
+			'finances.categoryWords.health.2' => 'अस्पताल',
+			'finances.categoryWords.health.3' => 'डॉक्टर',
+			'finances.categoryWords.health.4' => 'इलाज',
+			'finances.categoryWords.education.0' => 'स्कूल',
+			'finances.categoryWords.education.1' => 'शिक्षा',
+			'finances.categoryWords.education.2' => 'बच्चे',
+			'finances.categoryWords.education.3' => 'बच्चों',
+			'finances.categoryWords.education.4' => 'पढ़ाई',
+			'finances.categoryWords.education.5' => 'फीस',
+			'finances.categoryWords.education.6' => 'फ़ीस',
+			'finances.categoryWords.education.7' => 'किताब',
+			'finances.categoryWords.family.0' => 'परिवार',
+			'finances.categoryWords.family.1' => 'माता-पिता',
+			'finances.categoryWords.family.2' => 'रिश्तेदार',
+			'finances.categoryWords.clothing.0' => 'कपड़े',
+			'finances.categoryWords.clothing.1' => 'वस्त्र',
+			'finances.categoryWords.clothing.2' => 'जूते',
+			'finances.categoryWords.leisure.0' => 'घूमना',
+			'finances.categoryWords.leisure.1' => 'मनोरंजन',
+			'finances.categoryWords.leisure.2' => 'रेस्टोरेंट',
+			'finances.categoryWords.leisure.3' => 'सिनेमा',
+			'finances.categoryWords.leisure.4' => 'छुट्टी',
+			'finances.categoryWords.leisure.5' => 'यात्रा',
 			'fasts.title' => 'मेरे उपवास',
 			'fasts.intro' => 'परमेश्वर के लिए अलग हो जाओ: अपना उपवास और उसका कारण चुनो। हर पूरा दिन तुम्हारी रिपोर्ट में गिना जाता है।',
 			'fasts.moreSubtitle' => 'पूर्ण या आंशिक उपवास, हर दिन गिना जाता',
@@ -8419,8 +8623,6 @@ extension on TranslationsHi {
 			'received.empty' => 'अभी तक कोई रिपोर्ट नहीं मिली। जब कोई शिष्य ऐप में अपनी रिपोर्ट भेजेगा, वह यहाँ आएगी।',
 			'received.day' => ({required Object date}) => '${date} को',
 			'received.period' => ({required Object from, required Object to}) => '${from} से ${to} तक',
-			_ => null,
-		} ?? switch (path) {
 			'received.unread' => 'नई',
 			'received.yourReply' => ({required Object text}) => 'आपका जवाब: “${text}”',
 			'received.open' => 'देखें',
@@ -8856,6 +9058,8 @@ extension on TranslationsHi {
 			'tour.steps.prayerTogether.text' => 'लगातार प्रार्थना का एक विषय बनाओ और भाई-बहनों को उसे अपने साथ उठाने के लिए आमंत्रित करो।',
 			'tour.steps.hymnsBook.title' => 'भजन-पुस्तक',
 			'tour.steps.hymnsBook.text' => 'भजन-पुस्तक बदलने के लिए कवर सरकाओ या उसका नाम छुओ। सब कुछ बिना नेटवर्क के चलता है।',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.hymnsNumber.title' => 'नंबर पर जाओ',
 			'tour.steps.hymnsNumber.text' => 'आराधना में बताया गया नंबर लिखो, और भजन खुल जाएगा।',
 			'tour.steps.hymnsSearch.title' => 'खोजो',

@@ -7,7 +7,6 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../core/i18n/strings.g.dart';
-import '../../../core/network/app_exception_message.dart';
 import '../../../core/services/biometrics.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_icons.dart';
@@ -16,11 +15,9 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_tones.dart';
 import '../../../core/utils/date_format.dart';
 import '../../../core/utils/money.dart';
-import '../../../core/widgets/adaptive_dialogs.dart';
 import '../../../core/widgets/adaptive_menus.dart';
 import '../../../core/widgets/animated_progress_bar.dart';
 import '../../../core/widgets/app_back_button.dart';
-import '../../../core/widgets/app_toast.dart';
 import '../../../core/widgets/biometric_method.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/fade_slide_in.dart';
@@ -35,6 +32,7 @@ import '../domain/finance.dart';
 import '../domain/finance_wisdom.dart';
 import '../domain/month_plan.dart';
 import 'commitments_screen.dart';
+import 'envelope_form_screen.dart';
 import 'widgets/count_up.dart';
 import 'widgets/entry_sheet.dart';
 import 'widgets/finance_card.dart';
@@ -144,27 +142,6 @@ class _MonthPage extends HookConsumerWidget {
     // one per month: two months are on screen while one slides away
     final planKey = useMemoized(GlobalKey.new, [shown.value]);
 
-    Future<void> addEnvelope() async {
-      final toast = ref.read(toasterProvider).of(context);
-      final all = context.t;
-      final name = await showInputDialog(
-        context,
-        title: t.addEnvelope,
-        label: t.envelopeName,
-        confirmLabel: all.common.save,
-      );
-      if (name == null || name.trim().isEmpty) {
-        return;
-      }
-      try {
-        await ref
-            .read(financeMonthControllerProvider(shown.value).notifier)
-            .addEnvelope(FinanceEnvelope(name: name.trim()));
-      } on Object catch (e) {
-        toast.error(userMessageFor(e, all));
-      }
-    }
-
     Future<void> celebrateTithe() async {
       // the jauge turns gold and its light runs first, then Zoé celebrates
       await Future<void>.delayed(
@@ -221,6 +198,12 @@ class _MonthPage extends HookConsumerWidget {
         month: shown.value,
         currency: currency,
         hidden: hidden,
+        onEditEnvelope: (envelope) => context.router.push(
+          EnvelopeFormRoute(
+            month: financeMonthKey(shown.value),
+            envelopeId: envelope.id,
+          ),
+        ),
       ),
     );
 
@@ -339,7 +322,9 @@ class _MonthPage extends HookConsumerWidget {
                                   money: money,
                                   warned: overBenchmark(monthPlan),
                                   onLine: openLine,
-                                  onAddEnvelope: addEnvelope,
+                                  envelopeForm: EnvelopeFormScreen(
+                                    month: financeMonthKey(shown.value),
+                                  ),
                                   onAdvised: () {},
                                 );
                               }(),

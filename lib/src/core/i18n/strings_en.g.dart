@@ -2107,6 +2107,9 @@ class _Translations$finances$en extends Translations$finances$fr {
 	@override late final _Translations$finances$wisdom$en wisdom = _Translations$finances$wisdom$en._(_root);
 	@override late final _Translations$finances$categories$en categories = _Translations$finances$categories$en._(_root);
 	@override late final _Translations$finances$plan$en plan = _Translations$finances$plan$en._(_root);
+	@override late final _Translations$finances$envelopeForm$en envelopeForm = _Translations$finances$envelopeForm$en._(_root);
+	@override late final _Translations$finances$advice$en advice = _Translations$finances$advice$en._(_root);
+	@override late final _Translations$finances$categoryWords$en categoryWords = _Translations$finances$categoryWords$en._(_root);
 }
 
 // Path: fasts
@@ -4451,6 +4454,138 @@ class _Translations$finances$plan$en extends Translations$finances$plan$fr {
 	@override String get percentInvalid => 'Between 0 and 100.';
 	@override String get percentSaved => 'Percentage saved';
 	@override String get monthSaved => 'Month\'s amount saved';
+}
+
+// Path: finances.envelopeForm
+class _Translations$finances$envelopeForm$en extends Translations$finances$envelopeForm$fr {
+	_Translations$finances$envelopeForm$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get addTitle => 'New envelope';
+	@override String get editTitle => 'Edit the envelope';
+	@override String get nameRequired => 'Give the envelope a name.';
+	@override String get category => 'Category';
+	@override String get suggested => 'Suggested from the name';
+	@override String get share => 'Planned each month';
+	@override String get sharePercent => '% of income';
+	@override String get shareFixed => 'Fixed amount';
+	@override String get shareManual => 'By hand';
+	@override String get percentInvalid => 'Between 1 and 100.';
+	@override String get amountLabel => 'Amount each month';
+	@override String get manualHint => 'You write the planned amount yourself, month by month.';
+	@override String get noIncomeWorth => 'The amount will follow your income each month.';
+	@override String get archive => 'Archive the envelope';
+	@override String archiveConfirm({required Object name}) => 'Archive “${name}”?';
+	@override String get archiveText => 'Its expenses stay in their months. It won\'t be offered any more.';
+	@override String get archived => 'Envelope archived';
+	@override String get saved => 'Envelope saved';
+	@override String get pastHint => 'Past months keep what they planned.';
+}
+
+// Path: finances.advice
+class _Translations$finances$advice$en extends Translations$finances$advice$fr {
+	_Translations$finances$advice$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String benchmarkMax({required Object percent}) => 'Benchmark: ${percent} of your income at most.';
+	@override String benchmarkRange({required Object low, required Object high}) => 'Benchmark: ${low} to ${high} of your income.';
+	@override String benchmarkWants({required Object percent}) => 'Benchmark: ${percent} at most for all your wants (outings, clothing).';
+	@override String get benchmarkFood => 'Often 10 to 15% of income; more when the income is small.';
+	@override String get sourceRamsey => 'Source: Ramsey Solutions.';
+	@override String get sourceHousing => 'Source: Ramsey Solutions. Above 30%, a household is called “cost-burdened” (HUD standard, United States).';
+	@override String get sourceWants => 'Source: the 50/30/20 rule by E. Warren and A. Warren Tyagi, “All Your Worth” (2005).';
+	@override String get sourceFood => 'A common benchmark, with no single source.';
+	@override String get disclaimer => 'These are benchmarks from authors, mostly North American: adapt them to your reality.';
+}
+
+// Path: finances.categoryWords
+class _Translations$finances$categoryWords$en extends Translations$finances$categoryWords$fr {
+	_Translations$finances$categoryWords$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override List<String> get housing => [
+		'rent',
+		'house',
+		'housing',
+		'lease',
+		'apartment',
+		'mortgage',
+		'home',
+	];
+	@override List<String> get food => [
+		'food',
+		'groceries',
+		'grocery',
+		'meal',
+		'market',
+		'eating',
+	];
+	@override List<String> get transport => [
+		'transport',
+		'taxi',
+		'fuel',
+		'petrol',
+		'gasoline',
+		'fare',
+		'vehicle',
+		'commute',
+	];
+	@override List<String> get utilities => [
+		'bill',
+		'electricity',
+		'water',
+		'phone',
+		'internet',
+		'utilities',
+		'power',
+		'airtime',
+	];
+	@override List<String> get health => [
+		'health',
+		'medicine',
+		'hospital',
+		'pharmacy',
+		'doctor',
+		'medical',
+	];
+	@override List<String> get education => [
+		'school',
+		'tuition',
+		'education',
+		'child',
+		'kids',
+		'books',
+		'training',
+		'studies',
+	];
+	@override List<String> get family => [
+		'family',
+		'parents',
+		'relatives',
+		'support',
+	];
+	@override List<String> get clothing => [
+		'clothes',
+		'clothing',
+		'shoes',
+		'outfit',
+	];
+	@override List<String> get leisure => [
+		'outing',
+		'leisure',
+		'restaurant',
+		'cinema',
+		'movies',
+		'holiday',
+		'vacation',
+		'entertainment',
+	];
 }
 
 // Path: journey.groups
@@ -8380,6 +8515,95 @@ extension on TranslationsEn {
 			'finances.plan.percentInvalid' => 'Between 0 and 100.',
 			'finances.plan.percentSaved' => 'Percentage saved',
 			'finances.plan.monthSaved' => 'Month\'s amount saved',
+			'finances.envelopeForm.addTitle' => 'New envelope',
+			'finances.envelopeForm.editTitle' => 'Edit the envelope',
+			'finances.envelopeForm.nameRequired' => 'Give the envelope a name.',
+			'finances.envelopeForm.category' => 'Category',
+			'finances.envelopeForm.suggested' => 'Suggested from the name',
+			'finances.envelopeForm.share' => 'Planned each month',
+			'finances.envelopeForm.sharePercent' => '% of income',
+			'finances.envelopeForm.shareFixed' => 'Fixed amount',
+			'finances.envelopeForm.shareManual' => 'By hand',
+			'finances.envelopeForm.percentInvalid' => 'Between 1 and 100.',
+			'finances.envelopeForm.amountLabel' => 'Amount each month',
+			'finances.envelopeForm.manualHint' => 'You write the planned amount yourself, month by month.',
+			'finances.envelopeForm.noIncomeWorth' => 'The amount will follow your income each month.',
+			'finances.envelopeForm.archive' => 'Archive the envelope',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => 'Archive “${name}”?',
+			'finances.envelopeForm.archiveText' => 'Its expenses stay in their months. It won\'t be offered any more.',
+			'finances.envelopeForm.archived' => 'Envelope archived',
+			'finances.envelopeForm.saved' => 'Envelope saved',
+			'finances.envelopeForm.pastHint' => 'Past months keep what they planned.',
+			'finances.advice.benchmarkMax' => ({required Object percent}) => 'Benchmark: ${percent} of your income at most.',
+			'finances.advice.benchmarkRange' => ({required Object low, required Object high}) => 'Benchmark: ${low} to ${high} of your income.',
+			'finances.advice.benchmarkWants' => ({required Object percent}) => 'Benchmark: ${percent} at most for all your wants (outings, clothing).',
+			'finances.advice.benchmarkFood' => 'Often 10 to 15% of income; more when the income is small.',
+			'finances.advice.sourceRamsey' => 'Source: Ramsey Solutions.',
+			'finances.advice.sourceHousing' => 'Source: Ramsey Solutions. Above 30%, a household is called “cost-burdened” (HUD standard, United States).',
+			'finances.advice.sourceWants' => 'Source: the 50/30/20 rule by E. Warren and A. Warren Tyagi, “All Your Worth” (2005).',
+			'finances.advice.sourceFood' => 'A common benchmark, with no single source.',
+			'finances.advice.disclaimer' => 'These are benchmarks from authors, mostly North American: adapt them to your reality.',
+			'finances.categoryWords.housing.0' => 'rent',
+			'finances.categoryWords.housing.1' => 'house',
+			'finances.categoryWords.housing.2' => 'housing',
+			'finances.categoryWords.housing.3' => 'lease',
+			'finances.categoryWords.housing.4' => 'apartment',
+			'finances.categoryWords.housing.5' => 'mortgage',
+			'finances.categoryWords.housing.6' => 'home',
+			'finances.categoryWords.food.0' => 'food',
+			'finances.categoryWords.food.1' => 'groceries',
+			'finances.categoryWords.food.2' => 'grocery',
+			'finances.categoryWords.food.3' => 'meal',
+			'finances.categoryWords.food.4' => 'market',
+			'finances.categoryWords.food.5' => 'eating',
+			'finances.categoryWords.transport.0' => 'transport',
+			'finances.categoryWords.transport.1' => 'taxi',
+			_ => null,
+		} ?? switch (path) {
+			'finances.categoryWords.transport.2' => 'fuel',
+			'finances.categoryWords.transport.3' => 'petrol',
+			'finances.categoryWords.transport.4' => 'gasoline',
+			'finances.categoryWords.transport.5' => 'fare',
+			'finances.categoryWords.transport.6' => 'vehicle',
+			'finances.categoryWords.transport.7' => 'commute',
+			'finances.categoryWords.utilities.0' => 'bill',
+			'finances.categoryWords.utilities.1' => 'electricity',
+			'finances.categoryWords.utilities.2' => 'water',
+			'finances.categoryWords.utilities.3' => 'phone',
+			'finances.categoryWords.utilities.4' => 'internet',
+			'finances.categoryWords.utilities.5' => 'utilities',
+			'finances.categoryWords.utilities.6' => 'power',
+			'finances.categoryWords.utilities.7' => 'airtime',
+			'finances.categoryWords.health.0' => 'health',
+			'finances.categoryWords.health.1' => 'medicine',
+			'finances.categoryWords.health.2' => 'hospital',
+			'finances.categoryWords.health.3' => 'pharmacy',
+			'finances.categoryWords.health.4' => 'doctor',
+			'finances.categoryWords.health.5' => 'medical',
+			'finances.categoryWords.education.0' => 'school',
+			'finances.categoryWords.education.1' => 'tuition',
+			'finances.categoryWords.education.2' => 'education',
+			'finances.categoryWords.education.3' => 'child',
+			'finances.categoryWords.education.4' => 'kids',
+			'finances.categoryWords.education.5' => 'books',
+			'finances.categoryWords.education.6' => 'training',
+			'finances.categoryWords.education.7' => 'studies',
+			'finances.categoryWords.family.0' => 'family',
+			'finances.categoryWords.family.1' => 'parents',
+			'finances.categoryWords.family.2' => 'relatives',
+			'finances.categoryWords.family.3' => 'support',
+			'finances.categoryWords.clothing.0' => 'clothes',
+			'finances.categoryWords.clothing.1' => 'clothing',
+			'finances.categoryWords.clothing.2' => 'shoes',
+			'finances.categoryWords.clothing.3' => 'outfit',
+			'finances.categoryWords.leisure.0' => 'outing',
+			'finances.categoryWords.leisure.1' => 'leisure',
+			'finances.categoryWords.leisure.2' => 'restaurant',
+			'finances.categoryWords.leisure.3' => 'cinema',
+			'finances.categoryWords.leisure.4' => 'movies',
+			'finances.categoryWords.leisure.5' => 'holiday',
+			'finances.categoryWords.leisure.6' => 'vacation',
+			'finances.categoryWords.leisure.7' => 'entertainment',
 			'fasts.title' => 'My fasts',
 			'fasts.intro' => 'Set yourself apart for God: choose your fast and what you fast for. Each day kept counts in your report.',
 			'fasts.moreSubtitle' => 'Full or partial fast, counted each day',
@@ -8423,8 +8647,6 @@ extension on TranslationsEn {
 			'received.empty' => 'No report received yet. When a disciple sends you theirs in the app, it arrives here.',
 			'received.day' => ({required Object date}) => 'On ${date}',
 			'received.period' => ({required Object from, required Object to}) => '${from} to ${to}',
-			_ => null,
-		} ?? switch (path) {
 			'received.unread' => 'New',
 			'received.yourReply' => ({required Object text}) => 'Your answer: “${text}”',
 			'received.open' => 'View',
@@ -8850,6 +9072,8 @@ extension on TranslationsEn {
 			'tour.steps.youDiscover.text' => 'Events, our ministry, audio teachings and the community\'s documents.',
 			'tour.steps.youSettings.title' => 'Settings',
 			'tour.steps.youSettings.text' => 'Reminders, appearance, language… and a way to see these tours again whenever you like.',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.prayerToday.title' => 'Today\'s prayer',
 			'tour.steps.prayerToday.text' => 'The days you prayed this week, your prayer time, and the retreat to start now.',
 			'tour.steps.prayerReminders.title' => 'Your reminders',

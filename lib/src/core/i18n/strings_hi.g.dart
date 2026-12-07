@@ -2097,6 +2097,8 @@ class _Translations$finances$hi extends Translations$finances$fr {
 	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: आमद ${incoming}, खर्च ${outgoing}';
 	@override String get titheDoneTitle => 'पूरा दशमांश दे दिया!';
 	@override String get amen => 'आमीन';
+	@override late final _Translations$finances$report$hi report = _Translations$finances$report$hi._(_root);
+	@override String get seeReport => 'महीने का लेखा देखो';
 }
 
 // Path: fasts
@@ -4218,6 +4220,45 @@ class _Translations$finances$debtSteps$hi extends Translations$finances$debtStep
 	@override String get means => 'चुकाने के साधनों के लिए प्रार्थना करूँ';
 	@override String get plan => 'किश्तों की योजना बनाऊँ';
 	@override String get repay => 'एक के बाद एक कर्ज़ चुकाऊँ';
+}
+
+// Path: finances.report
+class _Translations$finances$report$hi extends Translations$finances$report$fr {
+	_Translations$finances$report$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object month}) => '${month} का लेखा';
+	@override String textTitle({required Object month}) => 'मेरा वित्तीय लेखा · ${month}';
+	@override String line({required Object label, required Object value}) => '${label}: ${value}';
+	@override String get given => 'परमेश्वर को दिया';
+	@override String get faithful => 'दशमांश में विश्वासयोग्य';
+	@override String get offering => 'भेंट';
+	@override String get savings => 'बचत';
+	@override String get debts => 'कर्ज़';
+	@override String get budget => 'बजट निभाया';
+	@override String get yes => 'हाँ';
+	@override String get no => 'नहीं';
+	@override String get noIncome => 'कोई आमद नहीं';
+	@override String get noBudget => 'कोई बजट नहीं';
+	@override String savedYes({required Object percent}) => 'हाँ (${percent})';
+	@override String get debtsDown => 'घट रहा है';
+	@override String get debtsSame => 'इस महीने कोई भुगतान नहीं';
+	@override String get noDebt => 'कोई कर्ज़ नहीं';
+	@override String get income => 'आमद';
+	@override String get tithe => 'दशमांश';
+	@override String get saved => 'बचाया';
+	@override String get withAmounts => 'रकम शामिल करो';
+	@override String get withAmountsHint => 'बंद होने पर केवल प्रतिशत और हाँ या नहीं साझा होते हैं।';
+	@override String get share => 'साझा करो';
+	@override String get asImage => 'चित्र के रूप में';
+	@override String get asText => 'पाठ के रूप में';
+	@override String get brand => 'CMFI Connect · मेरा पैसा';
+	@override String closed({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} चुकाया',
+		other: '${n} चुकाए',
+	);
 }
 
 // Path: journey.groups
@@ -7971,6 +8012,34 @@ extension on TranslationsHi {
 			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: आमद ${incoming}, खर्च ${outgoing}',
 			'finances.titheDoneTitle' => 'पूरा दशमांश दे दिया!',
 			'finances.amen' => 'आमीन',
+			'finances.report.title' => ({required Object month}) => '${month} का लेखा',
+			'finances.report.textTitle' => ({required Object month}) => 'मेरा वित्तीय लेखा · ${month}',
+			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
+			'finances.report.given' => 'परमेश्वर को दिया',
+			'finances.report.faithful' => 'दशमांश में विश्वासयोग्य',
+			'finances.report.offering' => 'भेंट',
+			'finances.report.savings' => 'बचत',
+			'finances.report.debts' => 'कर्ज़',
+			'finances.report.budget' => 'बजट निभाया',
+			'finances.report.yes' => 'हाँ',
+			'finances.report.no' => 'नहीं',
+			'finances.report.noIncome' => 'कोई आमद नहीं',
+			'finances.report.noBudget' => 'कोई बजट नहीं',
+			'finances.report.savedYes' => ({required Object percent}) => 'हाँ (${percent})',
+			'finances.report.debtsDown' => 'घट रहा है',
+			'finances.report.debtsSame' => 'इस महीने कोई भुगतान नहीं',
+			'finances.report.noDebt' => 'कोई कर्ज़ नहीं',
+			'finances.report.income' => 'आमद',
+			'finances.report.tithe' => 'दशमांश',
+			'finances.report.saved' => 'बचाया',
+			'finances.report.withAmounts' => 'रकम शामिल करो',
+			'finances.report.withAmountsHint' => 'बंद होने पर केवल प्रतिशत और हाँ या नहीं साझा होते हैं।',
+			'finances.report.share' => 'साझा करो',
+			'finances.report.asImage' => 'चित्र के रूप में',
+			'finances.report.asText' => 'पाठ के रूप में',
+			'finances.report.brand' => 'CMFI Connect · मेरा पैसा',
+			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} चुकाया', other: '${n} चुकाए', ), 
+			'finances.seeReport' => 'महीने का लेखा देखो',
 			'fasts.title' => 'मेरे उपवास',
 			'fasts.intro' => 'परमेश्वर के लिए अलग हो जाओ: अपना उपवास और उसका कारण चुनो। हर पूरा दिन तुम्हारी रिपोर्ट में गिना जाता है।',
 			'fasts.moreSubtitle' => 'पूर्ण या आंशिक उपवास, हर दिन गिना जाता',
@@ -8147,6 +8216,8 @@ extension on TranslationsHi {
 			'menu.discover' => 'खोजो',
 			'menu.seeProfile' => 'मेरी प्रोफ़ाइल देखो',
 			'me.title' => 'मेरी प्रोफ़ाइल',
+			_ => null,
+		} ?? switch (path) {
 			'me.firstDay' => 'अपनी पहली रिपोर्ट भरो: तुम्हारा सिलसिला आज से शुरू होता है।',
 			'me.edit' => 'मेरी प्रोफ़ाइल बदलो',
 			'me.journey' => 'मेरी यात्रा',
@@ -8175,8 +8246,6 @@ extension on TranslationsHi {
 			'reading.setAside' => 'अलग रखी गईं',
 			'reading.empty' => 'अभी कोई किताब नहीं',
 			'reading.emptyText' => 'जो किताब तुम पढ़ रहे हो उसे जोड़ो: तुम्हारी रिपोर्ट के पन्ने उसे आगे बढ़ाएँगे।',
-			_ => null,
-		} ?? switch (path) {
 			'reading.page' => ({required Object page, required Object total}) => 'पन्ना ${page} / ${total}',
 			'reading.finishedOn' => ({required Object date}) => '${date} को पूरी हुई',
 			'reading.monthBooks' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${month} में किताब', other: '${month} में किताबें', ), 

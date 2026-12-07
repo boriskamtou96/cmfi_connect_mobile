@@ -3041,7 +3041,40 @@
     "flowTrend": "Los últimos meses",
     "flowColumn": "{month}: entradas {incoming}, salidas {outgoing}",
     "titheDoneTitle": "¡Diezmo entregado por completo!",
-    "amen": "Amén"
+    "amen": "Amén",
+    "report": {
+      "title": "Balance de {month}",
+      "textTitle": "Mi balance financiero · {month}",
+      "line": "{label}: {value}",
+      "given": "Dado a Dios",
+      "faithful": "Fiel en el diezmo",
+      "offering": "Ofrenda",
+      "savings": "Ahorro",
+      "debts": "Deudas",
+      "budget": "Presupuesto cumplido",
+      "yes": "sí",
+      "no": "no",
+      "noIncome": "sin ingresos",
+      "noBudget": "sin presupuesto",
+      "savedYes": "sí ({percent})",
+      "debtsDown": "bajando",
+      "debtsSame": "sin pagos este mes",
+      "noDebt": "sin deudas",
+      "income": "Ingresos",
+      "tithe": "Diezmo",
+      "saved": "Ahorrado",
+      "withAmounts": "Incluir los montos",
+      "withAmountsHint": "Apagado: solo se comparten los porcentajes y los sí o no.",
+      "share": "Compartir",
+      "asImage": "Como imagen",
+      "asText": "Como texto",
+      "brand": "CMFI Connect · Mis finanzas",
+      "closed(plural, param=n)": {
+        "one": "{n} saldada",
+        "other": "{n} saldadas"
+      }
+    },
+    "seeReport": "Ver el balance del mes"
   },
   "fasts": {
     "title": "Mis ayunos",

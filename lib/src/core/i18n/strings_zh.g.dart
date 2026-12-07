@@ -2021,6 +2021,8 @@ class _Translations$finances$zh extends Translations$finances$fr {
 	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}：收入 ${incoming}，支出 ${outgoing}';
 	@override String get titheDoneTitle => '什一奉献已全部献上！';
 	@override String get amen => '阿们';
+	@override late final _Translations$finances$report$zh report = _Translations$finances$report$zh._(_root);
+	@override String get seeReport => '查看本月总结';
 }
 
 // Path: fasts
@@ -4098,6 +4100,44 @@ class _Translations$finances$debtSteps$zh extends Translations$finances$debtStep
 	@override String get means => '为还款的途径祷告';
 	@override String get plan => '计划还款';
 	@override String get repay => '一笔接一笔地还清';
+}
+
+// Path: finances.report
+class _Translations$finances$report$zh extends Translations$finances$report$fr {
+	_Translations$finances$report$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object month}) => '${month} 总结';
+	@override String textTitle({required Object month}) => '我的财务总结 · ${month}';
+	@override String line({required Object label, required Object value}) => '${label}：${value}';
+	@override String get given => '献给神';
+	@override String get faithful => '忠心奉献什一';
+	@override String get offering => '奉献';
+	@override String get savings => '储蓄';
+	@override String get debts => '债务';
+	@override String get budget => '守住预算';
+	@override String get yes => '是';
+	@override String get no => '否';
+	@override String get noIncome => '无收入';
+	@override String get noBudget => '无预算';
+	@override String savedYes({required Object percent}) => '是（${percent}）';
+	@override String get debtsDown => '在减少';
+	@override String get debtsSame => '本月未还款';
+	@override String get noDebt => '无债务';
+	@override String get income => '收入';
+	@override String get tithe => '什一';
+	@override String get saved => '已存';
+	@override String get withAmounts => '包含金额';
+	@override String get withAmountsHint => '关闭时，只分享百分比和是或否。';
+	@override String get share => '分享';
+	@override String get asImage => '以图片';
+	@override String get asText => '以文字';
+	@override String get brand => 'CMFI Connect · 我的财务';
+	@override String closed({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '已还清 ${n} 笔',
+	);
 }
 
 // Path: journey.groups
@@ -7829,6 +7869,34 @@ extension on TranslationsZh {
 			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}：收入 ${incoming}，支出 ${outgoing}',
 			'finances.titheDoneTitle' => '什一奉献已全部献上！',
 			'finances.amen' => '阿们',
+			'finances.report.title' => ({required Object month}) => '${month} 总结',
+			'finances.report.textTitle' => ({required Object month}) => '我的财务总结 · ${month}',
+			'finances.report.line' => ({required Object label, required Object value}) => '${label}：${value}',
+			'finances.report.given' => '献给神',
+			'finances.report.faithful' => '忠心奉献什一',
+			'finances.report.offering' => '奉献',
+			'finances.report.savings' => '储蓄',
+			'finances.report.debts' => '债务',
+			'finances.report.budget' => '守住预算',
+			'finances.report.yes' => '是',
+			'finances.report.no' => '否',
+			'finances.report.noIncome' => '无收入',
+			'finances.report.noBudget' => '无预算',
+			'finances.report.savedYes' => ({required Object percent}) => '是（${percent}）',
+			'finances.report.debtsDown' => '在减少',
+			'finances.report.debtsSame' => '本月未还款',
+			'finances.report.noDebt' => '无债务',
+			'finances.report.income' => '收入',
+			'finances.report.tithe' => '什一',
+			'finances.report.saved' => '已存',
+			'finances.report.withAmounts' => '包含金额',
+			'finances.report.withAmountsHint' => '关闭时，只分享百分比和是或否。',
+			'finances.report.share' => '分享',
+			'finances.report.asImage' => '以图片',
+			'finances.report.asText' => '以文字',
+			'finances.report.brand' => 'CMFI Connect · 我的财务',
+			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '已还清 ${n} 笔', ), 
+			'finances.seeReport' => '查看本月总结',
 			'fasts.title' => '我的禁食',
 			'fasts.intro' => '为神分别出来：选择你的禁食和代祷事项。每坚持一天都会计入你的报告。',
 			'fasts.moreSubtitle' => '完全或部分禁食，每天计入',
@@ -8005,6 +8073,8 @@ extension on TranslationsZh {
 			'menu.discover' => '探索',
 			'menu.seeProfile' => '查看我的资料',
 			'me.title' => '我的资料',
+			_ => null,
+		} ?? switch (path) {
 			'me.firstDay' => '填写你的第一份报告：你的连续记录从今天开始。',
 			'me.edit' => '编辑我的资料',
 			'me.journey' => '我的旅程',
@@ -8033,8 +8103,6 @@ extension on TranslationsZh {
 			'reading.setAside' => '已搁置',
 			'reading.empty' => '暂时没有书',
 			'reading.emptyText' => '添加你正在读的书：汇报中的页数会推动它的进度。',
-			_ => null,
-		} ?? switch (path) {
 			'reading.page' => ({required Object page, required Object total}) => '第 ${page} 页，共 ${total} 页',
 			'reading.finishedOn' => ({required Object date}) => '${date} 读完',
 			'reading.monthBooks' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '本书（${month}）', ), 

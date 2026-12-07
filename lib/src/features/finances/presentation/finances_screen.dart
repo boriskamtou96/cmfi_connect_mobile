@@ -301,6 +301,30 @@ class _MonthPage extends HookConsumerWidget {
                           money: money,
                           onMonth: (m) => shown.value = m,
                         ),
+                        FinanceCard(
+                          onTap: () => context.router.push(
+                            FinanceReportRoute(
+                              month: financeMonthKey(shown.value),
+                            ),
+                          ),
+                          child: Row(
+                            children: [
+                              Icon(
+                                AppIcons.financeGive,
+                                color: AppModule.finances.tone(context).color,
+                              ),
+                              const SizedBox(width: AppSpacing.md),
+                              Expanded(
+                                child: Text(
+                                  t.seeReport,
+                                  style: Theme.of(context).textTheme.titleSmall
+                                      ?.copyWith(fontWeight: FontWeight.w700),
+                                ),
+                              ),
+                              const Icon(AppIcons.chevronRight),
+                            ],
+                          ),
+                        ),
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [

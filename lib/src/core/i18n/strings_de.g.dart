@@ -2100,6 +2100,8 @@ class _Translations$finances$de extends Translations$finances$fr {
 	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: Einnahmen ${incoming}, Ausgaben ${outgoing}';
 	@override String get titheDoneTitle => 'Den ganzen Zehnten gegeben!';
 	@override String get amen => 'Amen';
+	@override late final _Translations$finances$report$de report = _Translations$finances$report$de._(_root);
+	@override String get seeReport => 'Monatsbilanz ansehen';
 }
 
 // Path: fasts
@@ -4221,6 +4223,45 @@ class _Translations$finances$debtSteps$de extends Translations$finances$debtStep
 	@override String get means => 'Um die Mittel zur Rückzahlung beten';
 	@override String get plan => 'Die Rückzahlungen planen';
 	@override String get repay => 'Eine Schuld nach der anderen zurückzahlen';
+}
+
+// Path: finances.report
+class _Translations$finances$report$de extends Translations$finances$report$fr {
+	_Translations$finances$report$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object month}) => 'Bilanz ${month}';
+	@override String textTitle({required Object month}) => 'Meine Finanzbilanz · ${month}';
+	@override String line({required Object label, required Object value}) => '${label}: ${value}';
+	@override String get given => 'Gott gegeben';
+	@override String get faithful => 'Treu im Zehnten';
+	@override String get offering => 'Opfergabe';
+	@override String get savings => 'Sparen';
+	@override String get debts => 'Schulden';
+	@override String get budget => 'Budget eingehalten';
+	@override String get yes => 'ja';
+	@override String get no => 'nein';
+	@override String get noIncome => 'kein Einkommen';
+	@override String get noBudget => 'kein Budget';
+	@override String savedYes({required Object percent}) => 'ja (${percent})';
+	@override String get debtsDown => 'sinkend';
+	@override String get debtsSame => 'keine Rückzahlung diesen Monat';
+	@override String get noDebt => 'keine Schulden';
+	@override String get income => 'Einnahmen';
+	@override String get tithe => 'Zehnter';
+	@override String get saved => 'Gespart';
+	@override String get withAmounts => 'Beträge einbeziehen';
+	@override String get withAmountsHint => 'Aus: Nur Prozente und Ja oder Nein werden geteilt.';
+	@override String get share => 'Teilen';
+	@override String get asImage => 'Als Bild';
+	@override String get asText => 'Als Text';
+	@override String get brand => 'CMFI Connect · Meine Finanzen';
+	@override String closed({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
+		one: '${n} beglichen',
+		other: '${n} beglichen',
+	);
 }
 
 // Path: journey.groups
@@ -7974,6 +8015,34 @@ extension on TranslationsDe {
 			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: Einnahmen ${incoming}, Ausgaben ${outgoing}',
 			'finances.titheDoneTitle' => 'Den ganzen Zehnten gegeben!',
 			'finances.amen' => 'Amen',
+			'finances.report.title' => ({required Object month}) => 'Bilanz ${month}',
+			'finances.report.textTitle' => ({required Object month}) => 'Meine Finanzbilanz · ${month}',
+			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
+			'finances.report.given' => 'Gott gegeben',
+			'finances.report.faithful' => 'Treu im Zehnten',
+			'finances.report.offering' => 'Opfergabe',
+			'finances.report.savings' => 'Sparen',
+			'finances.report.debts' => 'Schulden',
+			'finances.report.budget' => 'Budget eingehalten',
+			'finances.report.yes' => 'ja',
+			'finances.report.no' => 'nein',
+			'finances.report.noIncome' => 'kein Einkommen',
+			'finances.report.noBudget' => 'kein Budget',
+			'finances.report.savedYes' => ({required Object percent}) => 'ja (${percent})',
+			'finances.report.debtsDown' => 'sinkend',
+			'finances.report.debtsSame' => 'keine Rückzahlung diesen Monat',
+			'finances.report.noDebt' => 'keine Schulden',
+			'finances.report.income' => 'Einnahmen',
+			'finances.report.tithe' => 'Zehnter',
+			'finances.report.saved' => 'Gespart',
+			'finances.report.withAmounts' => 'Beträge einbeziehen',
+			'finances.report.withAmountsHint' => 'Aus: Nur Prozente und Ja oder Nein werden geteilt.',
+			'finances.report.share' => 'Teilen',
+			'finances.report.asImage' => 'Als Bild',
+			'finances.report.asText' => 'Als Text',
+			'finances.report.brand' => 'CMFI Connect · Meine Finanzen',
+			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} beglichen', other: '${n} beglichen', ), 
+			'finances.seeReport' => 'Monatsbilanz ansehen',
 			'fasts.title' => 'Mein Fasten',
 			'fasts.intro' => 'Sondere dich für Gott ab: Wähle dein Fasten und wofür du fastest. Jeder durchgehaltene Tag zählt in deinem Bericht.',
 			'fasts.moreSubtitle' => 'Volles oder teilweises Fasten, täglich gezählt',
@@ -8150,6 +8219,8 @@ extension on TranslationsDe {
 			'menu.discover' => 'Entdecken',
 			'menu.seeProfile' => 'Mein Profil ansehen',
 			'me.title' => 'Mein Profil',
+			_ => null,
+		} ?? switch (path) {
 			'me.firstDay' => 'Fülle deinen ersten Bericht aus: Deine Serie beginnt heute.',
 			'me.edit' => 'Mein Profil bearbeiten',
 			'me.journey' => 'Mein Weg',
@@ -8178,8 +8249,6 @@ extension on TranslationsDe {
 			'reading.setAside' => 'Beiseitegelegt',
 			'reading.empty' => 'Noch keine Bücher',
 			'reading.emptyText' => 'Füge das Buch hinzu, das du liest: Die Seiten deines Berichts lassen es vorankommen.',
-			_ => null,
-		} ?? switch (path) {
 			'reading.page' => ({required Object page, required Object total}) => 'Seite ${page} von ${total}',
 			'reading.finishedOn' => ({required Object date}) => 'Beendet am ${date}',
 			'reading.monthBooks' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: 'Buch im ${month}', other: 'Bücher im ${month}', ), 

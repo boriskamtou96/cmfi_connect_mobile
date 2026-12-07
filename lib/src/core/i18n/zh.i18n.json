@@ -2932,7 +2932,39 @@
     "flowTrend": "最近几个月",
     "flowColumn": "{month}：收入 {incoming}，支出 {outgoing}",
     "titheDoneTitle": "什一奉献已全部献上！",
-    "amen": "阿们"
+    "amen": "阿们",
+    "report": {
+      "title": "{month} 总结",
+      "textTitle": "我的财务总结 · {month}",
+      "line": "{label}：{value}",
+      "given": "献给神",
+      "faithful": "忠心奉献什一",
+      "offering": "奉献",
+      "savings": "储蓄",
+      "debts": "债务",
+      "budget": "守住预算",
+      "yes": "是",
+      "no": "否",
+      "noIncome": "无收入",
+      "noBudget": "无预算",
+      "savedYes": "是（{percent}）",
+      "debtsDown": "在减少",
+      "debtsSame": "本月未还款",
+      "noDebt": "无债务",
+      "income": "收入",
+      "tithe": "什一",
+      "saved": "已存",
+      "withAmounts": "包含金额",
+      "withAmountsHint": "关闭时，只分享百分比和是或否。",
+      "share": "分享",
+      "asImage": "以图片",
+      "asText": "以文字",
+      "brand": "CMFI Connect · 我的财务",
+      "closed(plural, param=n)": {
+        "other": "已还清 {n} 笔"
+      }
+    },
+    "seeReport": "查看本月总结"
   },
   "fasts": {
     "title": "我的禁食",

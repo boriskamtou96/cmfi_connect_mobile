@@ -66,6 +66,7 @@ void main() {
     tester,
   ) async {
     await openMonth(tester);
+    await scrollTo(tester, find.text('Nourriture'));
     expect(find.text('Nourriture'), findsOneWidget);
 
     await note(tester, kind: 'Dépense', amount: '30 000');

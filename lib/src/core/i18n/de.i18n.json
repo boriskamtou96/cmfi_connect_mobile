@@ -3041,7 +3041,40 @@
     "flowTrend": "Die letzten Monate",
     "flowColumn": "{month}: Einnahmen {incoming}, Ausgaben {outgoing}",
     "titheDoneTitle": "Den ganzen Zehnten gegeben!",
-    "amen": "Amen"
+    "amen": "Amen",
+    "report": {
+      "title": "Bilanz {month}",
+      "textTitle": "Meine Finanzbilanz · {month}",
+      "line": "{label}: {value}",
+      "given": "Gott gegeben",
+      "faithful": "Treu im Zehnten",
+      "offering": "Opfergabe",
+      "savings": "Sparen",
+      "debts": "Schulden",
+      "budget": "Budget eingehalten",
+      "yes": "ja",
+      "no": "nein",
+      "noIncome": "kein Einkommen",
+      "noBudget": "kein Budget",
+      "savedYes": "ja ({percent})",
+      "debtsDown": "sinkend",
+      "debtsSame": "keine Rückzahlung diesen Monat",
+      "noDebt": "keine Schulden",
+      "income": "Einnahmen",
+      "tithe": "Zehnter",
+      "saved": "Gespart",
+      "withAmounts": "Beträge einbeziehen",
+      "withAmountsHint": "Aus: Nur Prozente und Ja oder Nein werden geteilt.",
+      "share": "Teilen",
+      "asImage": "Als Bild",
+      "asText": "Als Text",
+      "brand": "CMFI Connect · Meine Finanzen",
+      "closed(plural, param=n)": {
+        "one": "{n} beglichen",
+        "other": "{n} beglichen"
+      }
+    },
+    "seeReport": "Monatsbilanz ansehen"
   },
   "fasts": {
     "title": "Mein Fasten",

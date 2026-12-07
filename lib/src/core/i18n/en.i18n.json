@@ -3042,7 +3042,40 @@
     "flowTrend": "Recent months",
     "flowColumn": "{month}: in {incoming}, out {outgoing}",
     "titheDoneTitle": "Whole tithe given!",
-    "amen": "Amen"
+    "amen": "Amen",
+    "report": {
+      "title": "{month} summary",
+      "textTitle": "My financial summary · {month}",
+      "line": "{label}: {value}",
+      "given": "Given to God",
+      "faithful": "Faithful in the tithe",
+      "offering": "Offering",
+      "savings": "Savings",
+      "debts": "Debts",
+      "budget": "Budget kept",
+      "yes": "yes",
+      "no": "no",
+      "noIncome": "no income",
+      "noBudget": "no budget",
+      "savedYes": "yes ({percent})",
+      "debtsDown": "going down",
+      "debtsSame": "no repayment this month",
+      "noDebt": "no debt",
+      "income": "Income",
+      "tithe": "Tithe",
+      "saved": "Saved",
+      "withAmounts": "Include the amounts",
+      "withAmountsHint": "Off, only percentages and yes or no are shared.",
+      "share": "Share",
+      "asImage": "As an image",
+      "asText": "As text",
+      "brand": "CMFI Connect · My finances",
+      "closed(plural, param=n)": {
+        "one": "{n} settled",
+        "other": "{n} settled"
+      }
+    },
+    "seeReport": "See the month summary"
   },
   "fasts": {
     "title": "My fasts",

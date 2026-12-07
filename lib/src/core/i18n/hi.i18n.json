@@ -3038,7 +3038,40 @@
     "flowTrend": "पिछले कुछ महीने",
     "flowColumn": "{month}: आमद {incoming}, खर्च {outgoing}",
     "titheDoneTitle": "पूरा दशमांश दे दिया!",
-    "amen": "आमीन"
+    "amen": "आमीन",
+    "report": {
+      "title": "{month} का लेखा",
+      "textTitle": "मेरा वित्तीय लेखा · {month}",
+      "line": "{label}: {value}",
+      "given": "परमेश्वर को दिया",
+      "faithful": "दशमांश में विश्वासयोग्य",
+      "offering": "भेंट",
+      "savings": "बचत",
+      "debts": "कर्ज़",
+      "budget": "बजट निभाया",
+      "yes": "हाँ",
+      "no": "नहीं",
+      "noIncome": "कोई आमद नहीं",
+      "noBudget": "कोई बजट नहीं",
+      "savedYes": "हाँ ({percent})",
+      "debtsDown": "घट रहा है",
+      "debtsSame": "इस महीने कोई भुगतान नहीं",
+      "noDebt": "कोई कर्ज़ नहीं",
+      "income": "आमद",
+      "tithe": "दशमांश",
+      "saved": "बचाया",
+      "withAmounts": "रकम शामिल करो",
+      "withAmountsHint": "बंद होने पर केवल प्रतिशत और हाँ या नहीं साझा होते हैं।",
+      "share": "साझा करो",
+      "asImage": "चित्र के रूप में",
+      "asText": "पाठ के रूप में",
+      "brand": "CMFI Connect · मेरा पैसा",
+      "closed(plural, param=n)": {
+        "one": "{n} चुकाया",
+        "other": "{n} चुकाए"
+      }
+    },
+    "seeReport": "महीने का लेखा देखो"
   },
   "fasts": {
     "title": "मेरे उपवास",

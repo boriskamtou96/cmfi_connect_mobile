@@ -2383,6 +2383,8 @@ class _Translations$finances$ar extends Translations$finances$fr {
 	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: الداخل ${incoming}، الخارج ${outgoing}';
 	@override String get titheDoneTitle => 'قدّمتَ العُشر كاملًا!';
 	@override String get amen => 'آمين';
+	@override late final _Translations$finances$report$ar report = _Translations$finances$report$ar._(_root);
+	@override String get seeReport => 'عرض حصيلة الشهر';
 }
 
 // Path: fasts
@@ -4673,6 +4675,49 @@ class _Translations$finances$debtSteps$ar extends Translations$finances$debtStep
 	@override String get means => 'أصلّي لأجل وسائل السداد';
 	@override String get plan => 'أخطط للتسديدات';
 	@override String get repay => 'أسدد دينًا تلو الآخر';
+}
+
+// Path: finances.report
+class _Translations$finances$report$ar extends Translations$finances$report$fr {
+	_Translations$finances$report$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object month}) => 'حصيلة ${month}';
+	@override String textTitle({required Object month}) => 'حصيلتي المالية · ${month}';
+	@override String line({required Object label, required Object value}) => '${label}: ${value}';
+	@override String get given => 'ما قدّمتَه لله';
+	@override String get faithful => 'أمين في العُشر';
+	@override String get offering => 'التقدمة';
+	@override String get savings => 'الادّخار';
+	@override String get debts => 'الديون';
+	@override String get budget => 'التزمتَ بالميزانية';
+	@override String get yes => 'نعم';
+	@override String get no => 'لا';
+	@override String get noIncome => 'لا دخل';
+	@override String get noBudget => 'لا ميزانية';
+	@override String savedYes({required Object percent}) => 'نعم (${percent})';
+	@override String get debtsDown => 'في انخفاض';
+	@override String get debtsSame => 'لا تسديد هذا الشهر';
+	@override String get noDebt => 'لا ديون';
+	@override String get income => 'المداخيل';
+	@override String get tithe => 'العُشر';
+	@override String get saved => 'المدّخر';
+	@override String get withAmounts => 'إظهار المبالغ';
+	@override String get withAmountsHint => 'عند الإطفاء، تُشارَك النسب و«نعم» أو «لا» فقط.';
+	@override String get share => 'مشاركة';
+	@override String get asImage => 'كصورة';
+	@override String get asText => 'كنص';
+	@override String get brand => 'CMFI Connect · أموالي';
+	@override String closed({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: '${n} مسدَّدة',
+		one: 'دَين واحد مسدَّد',
+		two: 'دَينان مسدَّدان',
+		few: '${n} ديون مسدَّدة',
+		many: '${n} دَينًا مسدَّدًا',
+		other: '${n} دَين مسدَّد',
+	);
 }
 
 // Path: journey.groups
@@ -8509,6 +8554,34 @@ extension on TranslationsAr {
 			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: الداخل ${incoming}، الخارج ${outgoing}',
 			'finances.titheDoneTitle' => 'قدّمتَ العُشر كاملًا!',
 			'finances.amen' => 'آمين',
+			'finances.report.title' => ({required Object month}) => 'حصيلة ${month}',
+			'finances.report.textTitle' => ({required Object month}) => 'حصيلتي المالية · ${month}',
+			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
+			'finances.report.given' => 'ما قدّمتَه لله',
+			'finances.report.faithful' => 'أمين في العُشر',
+			'finances.report.offering' => 'التقدمة',
+			'finances.report.savings' => 'الادّخار',
+			'finances.report.debts' => 'الديون',
+			'finances.report.budget' => 'التزمتَ بالميزانية',
+			'finances.report.yes' => 'نعم',
+			'finances.report.no' => 'لا',
+			'finances.report.noIncome' => 'لا دخل',
+			'finances.report.noBudget' => 'لا ميزانية',
+			'finances.report.savedYes' => ({required Object percent}) => 'نعم (${percent})',
+			'finances.report.debtsDown' => 'في انخفاض',
+			'finances.report.debtsSame' => 'لا تسديد هذا الشهر',
+			'finances.report.noDebt' => 'لا ديون',
+			'finances.report.income' => 'المداخيل',
+			'finances.report.tithe' => 'العُشر',
+			'finances.report.saved' => 'المدّخر',
+			'finances.report.withAmounts' => 'إظهار المبالغ',
+			'finances.report.withAmountsHint' => 'عند الإطفاء، تُشارَك النسب و«نعم» أو «لا» فقط.',
+			'finances.report.share' => 'مشاركة',
+			'finances.report.asImage' => 'كصورة',
+			'finances.report.asText' => 'كنص',
+			'finances.report.brand' => 'CMFI Connect · أموالي',
+			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} مسدَّدة', one: 'دَين واحد مسدَّد', two: 'دَينان مسدَّدان', few: '${n} ديون مسدَّدة', many: '${n} دَينًا مسدَّدًا', other: '${n} دَين مسدَّد', ), 
+			'finances.seeReport' => 'عرض حصيلة الشهر',
 			'fasts.title' => 'أصوامي',
 			'fasts.intro' => 'تفرّغ لله: اختر صومك ولأجل ماذا تصوم. كل يوم تتمّه يُحتسب في تقريرك.',
 			'fasts.moreSubtitle' => 'صوم كامل أو جزئي، يُحتسب كل يوم',
@@ -8685,6 +8758,8 @@ extension on TranslationsAr {
 			'menu.discover' => 'اكتشف',
 			'menu.seeProfile' => 'عرض ملفي',
 			'me.title' => 'ملفي',
+			_ => null,
+		} ?? switch (path) {
 			'me.firstDay' => 'املأ تقريرك الأول: سلسلتك تبدأ اليوم.',
 			'me.edit' => 'تعديل ملفي',
 			'me.journey' => 'مسيرتي',
@@ -8713,8 +8788,6 @@ extension on TranslationsAr {
 			'reading.setAside' => 'موضوعة جانبًا',
 			'reading.empty' => 'لا توجد كتب حاليًا',
 			'reading.emptyText' => 'أضف الكتاب الذي تقرأه: صفحات تقريرك ستجعله يتقدّم.',
-			_ => null,
-		} ?? switch (path) {
 			'reading.page' => ({required Object page, required Object total}) => 'الصفحة ${page} من ${total}',
 			'reading.finishedOn' => ({required Object date}) => 'انتهى في ${date}',
 			'reading.monthBooks' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'كتاب في ${month}', one: 'كتاب في ${month}', two: 'كتابان في ${month}', few: 'كتب في ${month}', many: 'كتابًا في ${month}', other: 'كتاب في ${month}', ), 

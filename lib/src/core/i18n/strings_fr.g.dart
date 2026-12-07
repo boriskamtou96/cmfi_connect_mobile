@@ -4547,6 +4547,11 @@ class Translations$finances$fr {
 
 	/// fr: 'Amen'
 	String get amen => 'Amen';
+
+	late final Translations$finances$report$fr report = Translations$finances$report$fr.internal(_root);
+
+	/// fr: 'Voir le bilan du mois'
+	String get seeReport => 'Voir le bilan du mois';
 }
 
 // Path: fasts
@@ -9005,6 +9010,99 @@ class Translations$finances$debtSteps$fr {
 
 	/// fr: 'Rembourser une dette après l'autre'
 	String get repay => 'Rembourser une dette après l\'autre';
+}
+
+// Path: finances.report
+class Translations$finances$report$fr {
+	Translations$finances$report$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Bilan de {month}'
+	String title({required Object month}) => 'Bilan de ${month}';
+
+	/// fr: 'Mon bilan financier · {month}'
+	String textTitle({required Object month}) => 'Mon bilan financier · ${month}';
+
+	/// fr: '{label} : {value}'
+	String line({required Object label, required Object value}) => '${label} : ${value}';
+
+	/// fr: 'Donné à Dieu'
+	String get given => 'Donné à Dieu';
+
+	/// fr: 'Fidèle dans la dîme'
+	String get faithful => 'Fidèle dans la dîme';
+
+	/// fr: 'Offrande'
+	String get offering => 'Offrande';
+
+	/// fr: 'Épargne'
+	String get savings => 'Épargne';
+
+	/// fr: 'Dettes'
+	String get debts => 'Dettes';
+
+	/// fr: 'Budget tenu'
+	String get budget => 'Budget tenu';
+
+	/// fr: 'oui'
+	String get yes => 'oui';
+
+	/// fr: 'non'
+	String get no => 'non';
+
+	/// fr: 'pas de revenu'
+	String get noIncome => 'pas de revenu';
+
+	/// fr: 'pas de budget'
+	String get noBudget => 'pas de budget';
+
+	/// fr: 'oui ({percent})'
+	String savedYes({required Object percent}) => 'oui (${percent})';
+
+	/// fr: 'en baisse'
+	String get debtsDown => 'en baisse';
+
+	/// fr: 'pas de remboursement ce mois'
+	String get debtsSame => 'pas de remboursement ce mois';
+
+	/// fr: 'aucune dette'
+	String get noDebt => 'aucune dette';
+
+	/// fr: 'Revenus'
+	String get income => 'Revenus';
+
+	/// fr: 'Dîme'
+	String get tithe => 'Dîme';
+
+	/// fr: 'Épargné'
+	String get saved => 'Épargné';
+
+	/// fr: 'Inclure les montants'
+	String get withAmounts => 'Inclure les montants';
+
+	/// fr: 'Éteint, seuls les pourcentages et les oui ou non sont partagés.'
+	String get withAmountsHint => 'Éteint, seuls les pourcentages et les oui ou non sont partagés.';
+
+	/// fr: 'Partager'
+	String get share => 'Partager';
+
+	/// fr: 'En image'
+	String get asImage => 'En image';
+
+	/// fr: 'En texte'
+	String get asText => 'En texte';
+
+	/// fr: 'CMFI Connect · Mes finances'
+	String get brand => 'CMFI Connect · Mes finances';
+
+	/// fr: '(one) {{n} soldée} (other) {{n} soldées}'
+	String closed({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: '${n} soldée',
+		other: '${n} soldées',
+	);
 }
 
 // Path: journey.groups
@@ -13493,6 +13591,34 @@ extension on Translations {
 			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month} : entrées ${incoming}, sorties ${outgoing}',
 			'finances.titheDoneTitle' => 'Dîme rendue en entier !',
 			'finances.amen' => 'Amen',
+			'finances.report.title' => ({required Object month}) => 'Bilan de ${month}',
+			'finances.report.textTitle' => ({required Object month}) => 'Mon bilan financier · ${month}',
+			'finances.report.line' => ({required Object label, required Object value}) => '${label} : ${value}',
+			'finances.report.given' => 'Donné à Dieu',
+			'finances.report.faithful' => 'Fidèle dans la dîme',
+			'finances.report.offering' => 'Offrande',
+			'finances.report.savings' => 'Épargne',
+			'finances.report.debts' => 'Dettes',
+			'finances.report.budget' => 'Budget tenu',
+			'finances.report.yes' => 'oui',
+			'finances.report.no' => 'non',
+			'finances.report.noIncome' => 'pas de revenu',
+			'finances.report.noBudget' => 'pas de budget',
+			'finances.report.savedYes' => ({required Object percent}) => 'oui (${percent})',
+			'finances.report.debtsDown' => 'en baisse',
+			'finances.report.debtsSame' => 'pas de remboursement ce mois',
+			'finances.report.noDebt' => 'aucune dette',
+			'finances.report.income' => 'Revenus',
+			'finances.report.tithe' => 'Dîme',
+			'finances.report.saved' => 'Épargné',
+			'finances.report.withAmounts' => 'Inclure les montants',
+			'finances.report.withAmountsHint' => 'Éteint, seuls les pourcentages et les oui ou non sont partagés.',
+			'finances.report.share' => 'Partager',
+			'finances.report.asImage' => 'En image',
+			'finances.report.asText' => 'En texte',
+			'finances.report.brand' => 'CMFI Connect · Mes finances',
+			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} soldée', other: '${n} soldées', ), 
+			'finances.seeReport' => 'Voir le bilan du mois',
 			'fasts.title' => 'Mes jeûnes',
 			'fasts.intro' => 'Mets-toi à part pour Dieu : choisis ton jeûne et ce pour quoi tu jeûnes. Chaque jour tenu compte dans ton compte rendu.',
 			'fasts.moreSubtitle' => 'Jeûne complet ou partiel, compté chaque jour',
@@ -13669,6 +13795,8 @@ extension on Translations {
 			'menu.discover' => 'Découvrir',
 			'menu.seeProfile' => 'Voir mon profil',
 			'me.title' => 'Mon profil',
+			_ => null,
+		} ?? switch (path) {
 			'me.firstDay' => 'Remplis ton premier compte rendu : ta série commence aujourd\'hui.',
 			'me.edit' => 'Modifier mon profil',
 			'me.journey' => 'Mon cheminement',
@@ -13697,8 +13825,6 @@ extension on Translations {
 			'reading.setAside' => 'Mis de côté',
 			'reading.empty' => 'Aucun livre pour l\'instant',
 			'reading.emptyText' => 'Ajoute le livre que tu lis : les pages de ton compte rendu le feront avancer.',
-			_ => null,
-		} ?? switch (path) {
 			'reading.page' => ({required Object page, required Object total}) => 'Page ${page} sur ${total}',
 			'reading.finishedOn' => ({required Object date}) => 'Fini le ${date}',
 			'reading.monthBooks' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'livre en ${month}', other: 'livres en ${month}', ), 

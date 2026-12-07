@@ -3041,7 +3041,40 @@
     "flowTrend": "Ces derniers mois",
     "flowColumn": "{month} : entrées {incoming}, sorties {outgoing}",
     "titheDoneTitle": "Dîme rendue en entier !",
-    "amen": "Amen"
+    "amen": "Amen",
+    "report": {
+      "title": "Bilan de {month}",
+      "textTitle": "Mon bilan financier · {month}",
+      "line": "{label} : {value}",
+      "given": "Donné à Dieu",
+      "faithful": "Fidèle dans la dîme",
+      "offering": "Offrande",
+      "savings": "Épargne",
+      "debts": "Dettes",
+      "budget": "Budget tenu",
+      "yes": "oui",
+      "no": "non",
+      "noIncome": "pas de revenu",
+      "noBudget": "pas de budget",
+      "savedYes": "oui ({percent})",
+      "debtsDown": "en baisse",
+      "debtsSame": "pas de remboursement ce mois",
+      "noDebt": "aucune dette",
+      "income": "Revenus",
+      "tithe": "Dîme",
+      "saved": "Épargné",
+      "withAmounts": "Inclure les montants",
+      "withAmountsHint": "Éteint, seuls les pourcentages et les oui ou non sont partagés.",
+      "share": "Partager",
+      "asImage": "En image",
+      "asText": "En texte",
+      "brand": "CMFI Connect · Mes finances",
+      "closed(plural, param=n)": {
+        "one": "{n} soldée",
+        "other": "{n} soldées"
+      }
+    },
+    "seeReport": "Voir le bilan du mois"
   },
   "fasts": {
     "title": "Mes jeûnes",

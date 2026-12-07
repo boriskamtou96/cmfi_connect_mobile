@@ -1056,6 +1056,58 @@ class FastsRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [FinanceReportScreen]
+class FinanceReportRoute extends PageRouteInfo<FinanceReportRouteArgs> {
+  FinanceReportRoute({
+    required String month,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         FinanceReportRoute.name,
+         args: FinanceReportRouteArgs(month: month, key: key),
+         rawPathParams: {'month': month},
+         initialChildren: children,
+       );
+
+  static const String name = 'FinanceReportRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<FinanceReportRouteArgs>(
+        orElse: () =>
+            FinanceReportRouteArgs(month: pathParams.getString('month')),
+      );
+      return FinanceReportScreen(month: args.month, key: args.key);
+    },
+  );
+}
+
+class FinanceReportRouteArgs {
+  const FinanceReportRouteArgs({required this.month, this.key});
+
+  final String month;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'FinanceReportRouteArgs{month: $month, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! FinanceReportRouteArgs) return false;
+    return month == other.month && key == other.key;
+  }
+
+  @override
+  int get hashCode => month.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [FinancesScreen]
 class FinancesRoute extends PageRouteInfo<void> {
   const FinancesRoute({List<PageRouteInfo>? children})

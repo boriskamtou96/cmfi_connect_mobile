@@ -3065,6 +3065,23 @@
         "提摩太前书 6:6",
         "箴言 10:4"
       ]
+    },
+    "split": {
+      "title": "分配这笔收入",
+      "intro": "{day}收到 {amount}。勾选你现在要记录的项目；之后都可以修改。",
+      "percentOf": "这笔收入的 {percent}%",
+      "plannedLeft": "本月计划剩余",
+      "noOfferingGoal": "你的报告里没有奉献目标",
+      "left": "剩余",
+      "over": "你分配的金额超过了这笔收入。",
+      "note(plural, param=n)": {
+        "other": "记录 {n} 笔"
+      },
+      "noteNone": "请至少勾选一项",
+      "later": "稍后",
+      "done(plural, param=n)": {
+        "other": "已记录 {n} 笔。"
+      }
     }
   },
   "fasts": {

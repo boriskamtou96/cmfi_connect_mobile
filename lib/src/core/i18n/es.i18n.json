@@ -3175,6 +3175,25 @@
         "1 Timoteo 6:6",
         "Proverbios 10:4"
       ]
+    },
+    "split": {
+      "title": "Repartir este ingreso",
+      "intro": "{amount} recibidos el {day}. Marca lo que anotas ahora; todo se puede cambiar.",
+      "percentOf": "{percent} % de este ingreso",
+      "plannedLeft": "Lo que queda previsto este mes",
+      "noOfferingGoal": "No hay objetivo de ofrenda en tu informe",
+      "left": "Queda",
+      "over": "Repartes más que este ingreso.",
+      "note(plural, param=n)": {
+        "one": "Anotar {n} movimiento",
+        "other": "Anotar {n} movimientos"
+      },
+      "noteNone": "Marca al menos una línea",
+      "later": "Más tarde",
+      "done(plural, param=n)": {
+        "one": "{n} movimiento anotado.",
+        "other": "{n} movimientos anotados."
+      }
     }
   },
   "fasts": {

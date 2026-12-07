@@ -3175,6 +3175,25 @@
         "1. Timotheus 6,6",
         "Sprüche 10,4"
       ]
+    },
+    "split": {
+      "title": "Dieses Einkommen aufteilen",
+      "intro": "{amount} erhalten am {day}. Hake an, was du jetzt einträgst; alles bleibt änderbar.",
+      "percentOf": "{percent} % dieses Einkommens",
+      "plannedLeft": "Diesen Monat noch geplant",
+      "noOfferingGoal": "Kein Opferziel in deinem Bericht",
+      "left": "Rest",
+      "over": "Du verteilst mehr als dieses Einkommen.",
+      "note(plural, param=n)": {
+        "one": "{n} Buchung eintragen",
+        "other": "{n} Buchungen eintragen"
+      },
+      "noteNone": "Hake mindestens eine Zeile an",
+      "later": "Später",
+      "done(plural, param=n)": {
+        "one": "{n} Buchung eingetragen.",
+        "other": "{n} Buchungen eingetragen."
+      }
     }
   },
   "fasts": {

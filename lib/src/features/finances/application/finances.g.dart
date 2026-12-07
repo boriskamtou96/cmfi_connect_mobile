@@ -159,7 +159,7 @@ final class FinanceMonthControllerProvider
 }
 
 String _$financeMonthControllerHash() =>
-    r'512c3c790ce39b74687f27663aa752b5454b5199';
+    r'bef110b9ed61c16fbc9e06dad8a43b6825d8ce1f';
 
 /// One month of accounts (pass its first day). Read again after each change,
 /// and every month too, since an entry or a debt changes the months after
@@ -268,6 +268,58 @@ abstract class _$FinanceDebts extends $AsyncNotifier<List<Debt>> {
     element.handleCreate(ref, build);
   }
 }
+
+/// The percents the member aims to give, read in the goals of the report
+/// items « Dîmes » and « OFF » (counted in percents of the income); null
+/// for a missing item or goal, or when the items cannot be read.
+
+@ProviderFor(givingPercents)
+final givingPercentsProvider = GivingPercentsProvider._();
+
+/// The percents the member aims to give, read in the goals of the report
+/// items « Dîmes » and « OFF » (counted in percents of the income); null
+/// for a missing item or goal, or when the items cannot be read.
+
+final class GivingPercentsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<({int? offering, int? tithe})>,
+          ({int? offering, int? tithe}),
+          FutureOr<({int? offering, int? tithe})>
+        >
+    with
+        $FutureModifier<({int? offering, int? tithe})>,
+        $FutureProvider<({int? offering, int? tithe})> {
+  /// The percents the member aims to give, read in the goals of the report
+  /// items « Dîmes » and « OFF » (counted in percents of the income); null
+  /// for a missing item or goal, or when the items cannot be read.
+  GivingPercentsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'givingPercentsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$givingPercentsHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<({int? offering, int? tithe})> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<({int? offering, int? tithe})> create(Ref ref) {
+    return givingPercents(ref);
+  }
+}
+
+String _$givingPercentsHash() => r'aec1d1d70c92610e0ce83f96ced917f28ad4d7fc';
 
 /// What came in and went out of each month of the trend ending with
 /// [month] (since the commitment, 6 at most); a month that cannot be read

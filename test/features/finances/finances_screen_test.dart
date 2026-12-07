@@ -4,6 +4,8 @@ import 'package:cmfi_connect/src/core/utils/money.dart';
 import 'package:cmfi_connect/src/features/finances/application/finances.dart';
 import 'package:cmfi_connect/src/features/finances/domain/finance.dart';
 import 'package:cmfi_connect/src/features/finances/presentation/finances_screen.dart';
+import 'package:cmfi_connect/src/features/reports/domain/activity_type.dart';
+import 'package:cmfi_connect/src/features/reports/domain/report_goal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -32,6 +34,7 @@ void main() {
     FakeFinancesApi? api,
     FakeBiometrics? biometrics,
     Map<String, Object> preferences = const {},
+    List<ActivityType> activities = sampleActivities,
   }) async {
     final app = await pumpApp(
       tester,
@@ -40,6 +43,7 @@ void main() {
       financesApi: api ?? server(),
       biometrics: biometrics,
       initialPreferences: preferences,
+      activities: activities,
     );
     await openMenu(tester);
     await scrollTo(tester, inMenu('Mes finances'));
@@ -83,6 +87,153 @@ void main() {
     expect(find.text('Dîme due ce mois'), findsOneWidget);
     expect(find.text(fcfa(10000)), findsWidgets);
     expect(find.text(fcfa(100000)), findsWidgets);
+  });
+
+  group('a new income is split', () {
+    /// The tithe and the offering items of the report, with their goals.
+    List<ActivityType> withGoals({int? tithe, int? offering}) => [
+      ...sampleActivities,
+      ActivityType(
+        id: 40,
+        code: 'Dîmes',
+        label: 'Dîmes',
+        tracksQuantity: true,
+        quantityUnit: 'Pourcentage',
+        isStandard: true,
+        goal: tithe == null ? null : ReportGoal(quantity: tithe),
+      ),
+      ActivityType(
+        id: 41,
+        code: 'OFF',
+        label: 'Offrandes',
+        tracksQuantity: true,
+        quantityUnit: 'Pourcentage',
+        isStandard: true,
+        goal: offering == null ? null : ReportGoal(quantity: offering),
+      ),
+    ];
+
+    Finder line(String key) => find.byKey(ValueKey('split-$key'));
+    Finder fieldOf(String key) =>
+        find.descendant(of: line(key), matching: find.byType(TextField));
+    Finder checkOf(String key) =>
+        find.descendant(of: line(key), matching: find.byType(Checkbox));
+
+    testWidgets('with the percents of the report goals and the envelopes', (
+      tester,
+    ) async {
+      final api = server();
+      final app = await openMonth(
+        tester,
+        api: api,
+        activities: withGoals(tithe: 12, offering: 5),
+      );
+
+      await note(tester, kind: 'Revenu', amount: '100 000');
+
+      expect(find.text('Répartir ce revenu'), findsOneWidget);
+      expect(find.text('12 % de ce revenu'), findsOneWidget);
+      expect(find.text('5 % de ce revenu'), findsOneWidget);
+      expect(find.text('Nourriture'), findsWidgets);
+      String typed(String key) =>
+          tester.widget<TextField>(fieldOf(key)).controller!.text;
+      expect(typed('tithe'), '12\u202f000');
+      expect(typed('offering'), '5\u202f000');
+      expect(typed('envelope-1'), '25\u202f000');
+      expect(find.text(fcfa(58000)), findsOneWidget, reason: 'left');
+
+      // food is paid later, the offering grows
+      await tester.tap(checkOf('envelope-1'));
+      await tester.enterText(fieldOf('offering'), '6000');
+      await tester.pump();
+      expect(find.text(fcfa(82000)), findsOneWidget, reason: 'left');
+
+      await tester.tap(find.text('Noter 2 mouvements'));
+      await tester.pumpAndSettle();
+
+      final today = DateTime.now();
+      expect(
+        api.entries.map((entry) => (entry.kind, entry.amount, entry.day)),
+        [
+          (
+            EntryKind.income,
+            100000,
+            DateTime(today.year, today.month, today.day),
+          ),
+          (
+            EntryKind.tithe,
+            12000,
+            DateTime(today.year, today.month, today.day),
+          ),
+          (
+            EntryKind.offering,
+            6000,
+            DateTime(today.year, today.month, today.day),
+          ),
+        ],
+      );
+      // the tithe of this income is all given
+      expect(find.text('Dîme rendue en entier !'), findsOneWidget);
+      expect(app.toasts.messages, contains('2 mouvements notés.'));
+    });
+
+    testWidgets('without goals, a tenth and an empty offering; later keeps '
+        'only the income', (tester) async {
+      final api = server();
+      await openMonth(tester, api: api, activities: withGoals());
+
+      await note(tester, kind: 'Revenu', amount: '100 000');
+
+      expect(find.text('10 % de ce revenu'), findsOneWidget);
+      expect(
+        find.text('Pas d\'objectif d\'offrande dans ton compte rendu'),
+        findsOneWidget,
+      );
+      expect(tester.widget<Checkbox>(checkOf('offering')).value, isFalse);
+
+      await tester.tap(find.text('Plus tard'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Répartir ce revenu'), findsNothing);
+      expect(api.entries.map((entry) => entry.kind), [EntryKind.income]);
+    });
+
+    testWidgets('at 200 % and in Arabic, the split sheet cuts nothing', (
+      tester,
+    ) async {
+      await openMonth(tester, activities: withGoals(tithe: 10, offering: 5));
+      // the entry sheet too: its day row once pushed its title out
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await tester.tap(find.byTooltip('Noter un mouvement'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      tester.platformDispatcher.clearTextScaleFactorTestValue();
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Revenu').last);
+      await tester.pumpAndSettle();
+      await tester.enterText(find.widgetWithText(TextField, 'Montant'), '1000');
+      await tester.tap(find.text('Enregistrer'));
+      await tester.pumpAndSettle();
+      expect(find.text('Répartir ce revenu'), findsOneWidget);
+
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+
+      LocaleSettings.setLocale(AppLocale.ar);
+      await tester.pumpAndSettle();
+      expect(find.text('وزِّع هذا الدخل'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('an expense or a changed income is not split', (tester) async {
+      await openMonth(tester);
+
+      await note(tester, kind: 'Dépense', amount: '3 000');
+
+      expect(find.text('Répartir ce revenu'), findsNothing);
+    });
   });
 
   testWidgets('an amount is grouped by thousands while typed', (tester) async {

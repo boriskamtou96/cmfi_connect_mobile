@@ -2102,6 +2102,7 @@ class _Translations$finances$hi extends Translations$finances$fr {
 	@override late final _Translations$finances$report$hi report = _Translations$finances$report$hi._(_root);
 	@override String get seeReport => 'महीने का लेखा देखो';
 	@override late final _Translations$finances$wisdom$hi wisdom = _Translations$finances$wisdom$hi._(_root);
+	@override late final _Translations$finances$split$hi split = _Translations$finances$split$hi._(_root);
 }
 
 // Path: fasts
@@ -4377,6 +4378,32 @@ class _Translations$finances$wisdom$hi extends Translations$finances$wisdom$fr {
 		'1 तीमुथियुस 6:6',
 		'नीतिवचन 10:4',
 	];
+}
+
+// Path: finances.split
+class _Translations$finances$split$hi extends Translations$finances$split$fr {
+	_Translations$finances$split$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'इस आय को बाँटो';
+	@override String intro({required Object day, required Object amount}) => '${day} को ${amount} मिले। जो अभी दर्ज करना है उस पर निशान लगाओ; सब कुछ बाद में बदला जा सकता है।';
+	@override String percentOf({required Object percent}) => 'इस आय का ${percent}%';
+	@override String get plannedLeft => 'इस महीने बची योजना';
+	@override String get noOfferingGoal => 'तुम्हारी रिपोर्ट में भेंट का कोई लक्ष्य नहीं';
+	@override String get left => 'बाकी';
+	@override String get over => 'तुम इस आय से ज़्यादा बाँट रहे हो।';
+	@override String note({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} प्रविष्टि दर्ज करो',
+		other: '${n} प्रविष्टियाँ दर्ज करो',
+	);
+	@override String get noteNone => 'कम से कम एक पंक्ति चुनो';
+	@override String get later => 'बाद में';
+	@override String done({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} प्रविष्टि दर्ज हुई।',
+		other: '${n} प्रविष्टियाँ दर्ज हुईं।',
+	);
 }
 
 // Path: journey.groups
@@ -8256,6 +8283,17 @@ extension on TranslationsHi {
 			'finances.wisdom.refs.9' => 'भजन संहिता 37:21',
 			'finances.wisdom.refs.10' => '1 तीमुथियुस 6:6',
 			'finances.wisdom.refs.11' => 'नीतिवचन 10:4',
+			'finances.split.title' => 'इस आय को बाँटो',
+			'finances.split.intro' => ({required Object day, required Object amount}) => '${day} को ${amount} मिले। जो अभी दर्ज करना है उस पर निशान लगाओ; सब कुछ बाद में बदला जा सकता है।',
+			'finances.split.percentOf' => ({required Object percent}) => 'इस आय का ${percent}%',
+			'finances.split.plannedLeft' => 'इस महीने बची योजना',
+			'finances.split.noOfferingGoal' => 'तुम्हारी रिपोर्ट में भेंट का कोई लक्ष्य नहीं',
+			'finances.split.left' => 'बाकी',
+			'finances.split.over' => 'तुम इस आय से ज़्यादा बाँट रहे हो।',
+			'finances.split.note' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} प्रविष्टि दर्ज करो', other: '${n} प्रविष्टियाँ दर्ज करो', ), 
+			'finances.split.noteNone' => 'कम से कम एक पंक्ति चुनो',
+			'finances.split.later' => 'बाद में',
+			'finances.split.done' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} प्रविष्टि दर्ज हुई।', other: '${n} प्रविष्टियाँ दर्ज हुईं।', ), 
 			'fasts.title' => 'मेरे उपवास',
 			'fasts.intro' => 'परमेश्वर के लिए अलग हो जाओ: अपना उपवास और उसका कारण चुनो। हर पूरा दिन तुम्हारी रिपोर्ट में गिना जाता है।',
 			'fasts.moreSubtitle' => 'पूर्ण या आंशिक उपवास, हर दिन गिना जाता',
@@ -8338,6 +8376,8 @@ extension on TranslationsHi {
 			'journey.groups.word' => 'वचन',
 			'journey.groups.souls' => 'आत्माएँ',
 			'journey.groups.together' => 'साथ मिलकर',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.firstReport.title' => 'पहला क़दम',
 			'journey.steps.firstReport.text' => 'अपनी पहली रिपोर्ट सहेजो।',
 			'journey.steps.streak7.title' => 'एक विश्वासयोग्य सप्ताह',
@@ -8349,8 +8389,6 @@ extension on TranslationsHi {
 			'journey.steps.streak365.title' => 'पूरा एक साल',
 			'journey.steps.streak365.text' => 'लगातार 365 दिन रिपोर्ट।',
 			'journey.steps.fullDay.title' => 'चार क़दम',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.fullDay.text' => 'दिन के 4 क़दम पूरे करो।',
 			'journey.steps.sevenFullDays.title' => 'सात पूरे दिन',
 			'journey.steps.sevenFullDays.text' => 'दिन के 4 क़दम सात बार पूरे करो।',

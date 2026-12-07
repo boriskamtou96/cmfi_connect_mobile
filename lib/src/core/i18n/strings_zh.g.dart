@@ -2026,6 +2026,7 @@ class _Translations$finances$zh extends Translations$finances$fr {
 	@override late final _Translations$finances$report$zh report = _Translations$finances$report$zh._(_root);
 	@override String get seeReport => '查看本月总结';
 	@override late final _Translations$finances$wisdom$zh wisdom = _Translations$finances$wisdom$zh._(_root);
+	@override late final _Translations$finances$split$zh split = _Translations$finances$split$zh._(_root);
 }
 
 // Path: fasts
@@ -4256,6 +4257,30 @@ class _Translations$finances$wisdom$zh extends Translations$finances$wisdom$fr {
 		'提摩太前书 6:6',
 		'箴言 10:4',
 	];
+}
+
+// Path: finances.split
+class _Translations$finances$split$zh extends Translations$finances$split$fr {
+	_Translations$finances$split$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '分配这笔收入';
+	@override String intro({required Object day, required Object amount}) => '${day}收到 ${amount}。勾选你现在要记录的项目；之后都可以修改。';
+	@override String percentOf({required Object percent}) => '这笔收入的 ${percent}%';
+	@override String get plannedLeft => '本月计划剩余';
+	@override String get noOfferingGoal => '你的报告里没有奉献目标';
+	@override String get left => '剩余';
+	@override String get over => '你分配的金额超过了这笔收入。';
+	@override String note({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '记录 ${n} 笔',
+	);
+	@override String get noteNone => '请至少勾选一项';
+	@override String get later => '稍后';
+	@override String done({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '已记录 ${n} 笔。',
+	);
 }
 
 // Path: journey.groups
@@ -8113,6 +8138,17 @@ extension on TranslationsZh {
 			'finances.wisdom.refs.9' => '诗篇 37:21',
 			'finances.wisdom.refs.10' => '提摩太前书 6:6',
 			'finances.wisdom.refs.11' => '箴言 10:4',
+			'finances.split.title' => '分配这笔收入',
+			'finances.split.intro' => ({required Object day, required Object amount}) => '${day}收到 ${amount}。勾选你现在要记录的项目；之后都可以修改。',
+			'finances.split.percentOf' => ({required Object percent}) => '这笔收入的 ${percent}%',
+			'finances.split.plannedLeft' => '本月计划剩余',
+			'finances.split.noOfferingGoal' => '你的报告里没有奉献目标',
+			'finances.split.left' => '剩余',
+			'finances.split.over' => '你分配的金额超过了这笔收入。',
+			'finances.split.note' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '记录 ${n} 笔', ), 
+			'finances.split.noteNone' => '请至少勾选一项',
+			'finances.split.later' => '稍后',
+			'finances.split.done' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '已记录 ${n} 笔。', ), 
 			'fasts.title' => '我的禁食',
 			'fasts.intro' => '为神分别出来：选择你的禁食和代祷事项。每坚持一天都会计入你的报告。',
 			'fasts.moreSubtitle' => '完全或部分禁食，每天计入',
@@ -8195,6 +8231,8 @@ extension on TranslationsZh {
 			'journey.groups.word' => '话语',
 			'journey.groups.souls' => '灵魂',
 			'journey.groups.together' => '同行',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.firstReport.title' => '第一步',
 			'journey.steps.firstReport.text' => '保存你的第一份报告。',
 			'journey.steps.streak7.title' => '忠心的一周',
@@ -8206,8 +8244,6 @@ extension on TranslationsZh {
 			'journey.steps.streak365.title' => '整整一年',
 			'journey.steps.streak365.text' => '连续 365 天提交报告。',
 			'journey.steps.fullDay.title' => '四步',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.fullDay.text' => '完成今日四步。',
 			'journey.steps.sevenFullDays.title' => '七个完整的日子',
 			'journey.steps.sevenFullDays.text' => '完成今日四步共七次。',

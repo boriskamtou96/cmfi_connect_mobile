@@ -44,28 +44,30 @@ String entryKindName(Translations t, EntryKind kind) {
 /// Notes a new entry in [month] (the day defaults to today when it is the
 /// month shown, else its first day), or changes [entry]: the kind, the
 /// amount, the day, the envelope of an expense, a note; [entry] can also be
-/// deleted from here. Errors show as a toast, the sheet stays open. True
-/// when the entry gave the last of the tithe owed this month.
-Future<bool> showEntrySheet(
+/// deleted from here. Errors show as a toast, the sheet stays open.
+/// [EntrySaved.tithed] when the entry gave the last of the tithe owed this
+/// month; [EntrySaved.newIncome], a new income (to split).
+Future<EntrySaved?> showEntrySheet(
   BuildContext context, {
   required DateTime month,
   required String currency,
   required List<EnvelopeMonth> envelopes,
   FinanceEntry? entry,
-}) async =>
-    await showModalBottomSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      showDragHandle: true,
-      builder: (context) => _EntrySheet(
-        month: month,
-        currency: currency,
-        envelopes: envelopes,
-        entry: entry,
-      ),
-    ) ??
-    false;
+}) async => showModalBottomSheet<EntrySaved>(
+  context: context,
+  isScrollControlled: true,
+  useSafeArea: true,
+  showDragHandle: true,
+  builder: (context) => _EntrySheet(
+    month: month,
+    currency: currency,
+    envelopes: envelopes,
+    entry: entry,
+  ),
+);
+
+/// What [showEntrySheet] noted.
+typedef EntrySaved = ({bool tithed, FinanceEntry? newIncome});
 
 class _EntrySheet extends HookConsumerWidget {
   const _EntrySheet({
@@ -145,7 +147,12 @@ class _EntrySheet extends HookConsumerWidget {
           before,
           ref.read(monthProvider).value?.report,
         );
-        navigator.pop(done);
+        navigator.pop((
+          tithed: done,
+          newIncome: entry == null && saved.kind == EntryKind.income
+              ? saved
+              : null,
+        ));
         if (!done) {
           toast.success(t.added);
         }
@@ -261,7 +268,16 @@ class _EntrySheet extends HookConsumerWidget {
               contentPadding: EdgeInsetsDirectional.zero,
               leading: const Icon(AppIcons.calendar),
               title: Text(t.day),
-              trailing: Text(context.formatDate(day.value, 'd MMMM yyyy')),
+              // in large text the date wraps instead of pushing the title out
+              trailing: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: MediaQuery.sizeOf(context).width * .45,
+                ),
+                child: Text(
+                  context.formatDate(day.value, 'd MMMM yyyy'),
+                  textAlign: TextAlign.end,
+                ),
+              ),
               onTap: pickDay,
             ),
             if (kind.value == EntryKind.expense && choices.isNotEmpty)

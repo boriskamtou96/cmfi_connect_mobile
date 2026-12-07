@@ -9,6 +9,9 @@ import '../../../core/services/local_notifications.dart';
 import '../../../core/session/session.dart';
 import '../../../core/storage/account_storage.dart';
 import '../../../core/storage/preferences.dart';
+import '../../reports/application/report_goals.dart';
+import '../../reports/application/reports_providers.dart';
+import '../../reports/domain/standard_item.dart';
 import '../domain/finance.dart';
 import '../infrastructure/finances_api.dart';
 import '../infrastructure/finances_storage.dart';
@@ -192,6 +195,18 @@ class FinanceMonthController extends _$FinanceMonthController {
     await _changed();
   }
 
+  /// Notes [entries] one after the other (« Répartir ce revenu »). If one
+  /// fails, those before it stay noted and the month is read again.
+  Future<void> addAll(List<FinanceEntry> entries) async {
+    try {
+      for (final entry in entries) {
+        await _api.addEntry(entry);
+      }
+    } finally {
+      await _changed();
+    }
+  }
+
   Future<void> edit(FinanceEntry entry) async {
     await _api.updateEntry(entry);
     await _changed();
@@ -272,6 +287,33 @@ class FinanceDebts extends _$FinanceDebts {
   Future<void> removePayment(int debtId, int paymentId) async {
     await _api.deletePayment(debtId, paymentId);
     await _changed();
+  }
+}
+
+/// The percents the member aims to give, read in the goals of the report
+/// items « Dîmes » and « OFF » (counted in percents of the income); null
+/// for a missing item or goal, or when the items cannot be read.
+@riverpod
+Future<({int? tithe, int? offering})> givingPercents(Ref ref) async {
+  try {
+    final items = await ref.watch(activitiesProvider.future);
+    final goals = ref.watch(reportGoalsProvider);
+    int? goalOf(StandardItem standard) {
+      for (final item in items) {
+        if (item.code == standard.code) {
+          final percent = goals[item.id]?.quantity;
+          return percent != null && percent > 0 ? percent : null;
+        }
+      }
+      return null;
+    }
+
+    return (
+      tithe: goalOf(StandardItem.tithes),
+      offering: goalOf(StandardItem.offerings),
+    );
+  } on Object {
+    return (tithe: null, offering: null);
   }
 }
 

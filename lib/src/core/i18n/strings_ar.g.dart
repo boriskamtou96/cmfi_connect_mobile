@@ -2388,6 +2388,7 @@ class _Translations$finances$ar extends Translations$finances$fr {
 	@override late final _Translations$finances$report$ar report = _Translations$finances$report$ar._(_root);
 	@override String get seeReport => 'عرض حصيلة الشهر';
 	@override late final _Translations$finances$wisdom$ar wisdom = _Translations$finances$wisdom$ar._(_root);
+	@override late final _Translations$finances$split$ar split = _Translations$finances$split$ar._(_root);
 }
 
 // Path: fasts
@@ -4836,6 +4837,40 @@ class _Translations$finances$wisdom$ar extends Translations$finances$wisdom$fr {
 		'1 تيموثاوس 6: 6',
 		'أمثال 10: 4',
 	];
+}
+
+// Path: finances.split
+class _Translations$finances$split$ar extends Translations$finances$split$fr {
+	_Translations$finances$split$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'وزِّع هذا الدخل';
+	@override String intro({required Object amount, required Object day}) => 'استلمتَ ${amount} في ${day}. ضع علامة على ما تسجّله الآن؛ يبقى كل شيء قابلًا للتعديل.';
+	@override String percentOf({required Object percent}) => '${percent} % من هذا الدخل';
+	@override String get plannedLeft => 'المتبقي المخطط هذا الشهر';
+	@override String get noOfferingGoal => 'لا يوجد هدف للتقدمة في تقريرك';
+	@override String get left => 'المتبقي';
+	@override String get over => 'أنت توزّع أكثر من هذا الدخل.';
+	@override String note({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'سجّل ${n} حركة',
+		one: 'سجّل حركة واحدة',
+		two: 'سجّل حركتين',
+		few: 'سجّل ${n} حركات',
+		many: 'سجّل ${n} حركة',
+		other: 'سجّل ${n} حركة',
+	);
+	@override String get noteNone => 'ضع علامة على سطر واحد على الأقل';
+	@override String get later => 'لاحقًا';
+	@override String done({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'سُجّلت ${n} حركة.',
+		one: 'سُجّلت حركة واحدة.',
+		two: 'سُجّلت حركتان.',
+		few: 'سُجّلت ${n} حركات.',
+		many: 'سُجّلت ${n} حركة.',
+		other: 'سُجّلت ${n} حركة.',
+	);
 }
 
 // Path: journey.groups
@@ -8798,6 +8833,17 @@ extension on TranslationsAr {
 			'finances.wisdom.refs.9' => 'مزمور 37: 21',
 			'finances.wisdom.refs.10' => '1 تيموثاوس 6: 6',
 			'finances.wisdom.refs.11' => 'أمثال 10: 4',
+			'finances.split.title' => 'وزِّع هذا الدخل',
+			'finances.split.intro' => ({required Object amount, required Object day}) => 'استلمتَ ${amount} في ${day}. ضع علامة على ما تسجّله الآن؛ يبقى كل شيء قابلًا للتعديل.',
+			'finances.split.percentOf' => ({required Object percent}) => '${percent} % من هذا الدخل',
+			'finances.split.plannedLeft' => 'المتبقي المخطط هذا الشهر',
+			'finances.split.noOfferingGoal' => 'لا يوجد هدف للتقدمة في تقريرك',
+			'finances.split.left' => 'المتبقي',
+			'finances.split.over' => 'أنت توزّع أكثر من هذا الدخل.',
+			'finances.split.note' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'سجّل ${n} حركة', one: 'سجّل حركة واحدة', two: 'سجّل حركتين', few: 'سجّل ${n} حركات', many: 'سجّل ${n} حركة', other: 'سجّل ${n} حركة', ), 
+			'finances.split.noteNone' => 'ضع علامة على سطر واحد على الأقل',
+			'finances.split.later' => 'لاحقًا',
+			'finances.split.done' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'سُجّلت ${n} حركة.', one: 'سُجّلت حركة واحدة.', two: 'سُجّلت حركتان.', few: 'سُجّلت ${n} حركات.', many: 'سُجّلت ${n} حركة.', other: 'سُجّلت ${n} حركة.', ), 
 			'fasts.title' => 'أصوامي',
 			'fasts.intro' => 'تفرّغ لله: اختر صومك ولأجل ماذا تصوم. كل يوم تتمّه يُحتسب في تقريرك.',
 			'fasts.moreSubtitle' => 'صوم كامل أو جزئي، يُحتسب كل يوم',
@@ -8880,6 +8926,8 @@ extension on TranslationsAr {
 			'journey.groups.word' => 'الكلمة',
 			'journey.groups.souls' => 'النفوس',
 			'journey.groups.together' => 'معًا',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.firstReport.title' => 'الخطوة الأولى',
 			'journey.steps.firstReport.text' => 'احفظ تقريرك الأول.',
 			'journey.steps.streak7.title' => 'أسبوع أمين',
@@ -8891,8 +8939,6 @@ extension on TranslationsAr {
 			'journey.steps.streak365.title' => 'سنة كاملة',
 			'journey.steps.streak365.text' => '365 يومًا متتاليًا مع تقرير.',
 			'journey.steps.fullDay.title' => 'أربع خطوات',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.fullDay.text' => 'أنجز خطوات اليوم الأربع.',
 			'journey.steps.sevenFullDays.title' => 'سبعة أيام كاملة',
 			'journey.steps.sevenFullDays.text' => 'أنجز خطوات اليوم الأربع سبع مرات.',

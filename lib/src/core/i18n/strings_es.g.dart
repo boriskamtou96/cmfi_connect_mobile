@@ -2105,6 +2105,7 @@ class _Translations$finances$es extends Translations$finances$fr {
 	@override late final _Translations$finances$report$es report = _Translations$finances$report$es._(_root);
 	@override String get seeReport => 'Ver el balance del mes';
 	@override late final _Translations$finances$wisdom$es wisdom = _Translations$finances$wisdom$es._(_root);
+	@override late final _Translations$finances$split$es split = _Translations$finances$split$es._(_root);
 }
 
 // Path: fasts
@@ -4380,6 +4381,32 @@ class _Translations$finances$wisdom$es extends Translations$finances$wisdom$fr {
 		'1 Timoteo 6:6',
 		'Proverbios 10:4',
 	];
+}
+
+// Path: finances.split
+class _Translations$finances$split$es extends Translations$finances$split$fr {
+	_Translations$finances$split$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Repartir este ingreso';
+	@override String intro({required Object amount, required Object day}) => '${amount} recibidos el ${day}. Marca lo que anotas ahora; todo se puede cambiar.';
+	@override String percentOf({required Object percent}) => '${percent} % de este ingreso';
+	@override String get plannedLeft => 'Lo que queda previsto este mes';
+	@override String get noOfferingGoal => 'No hay objetivo de ofrenda en tu informe';
+	@override String get left => 'Queda';
+	@override String get over => 'Repartes más que este ingreso.';
+	@override String note({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: 'Anotar ${n} movimiento',
+		other: 'Anotar ${n} movimientos',
+	);
+	@override String get noteNone => 'Marca al menos una línea';
+	@override String get later => 'Más tarde';
+	@override String done({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: '${n} movimiento anotado.',
+		other: '${n} movimientos anotados.',
+	);
 }
 
 // Path: journey.groups
@@ -8259,6 +8286,17 @@ extension on TranslationsEs {
 			'finances.wisdom.refs.9' => 'Salmos 37:21',
 			'finances.wisdom.refs.10' => '1 Timoteo 6:6',
 			'finances.wisdom.refs.11' => 'Proverbios 10:4',
+			'finances.split.title' => 'Repartir este ingreso',
+			'finances.split.intro' => ({required Object amount, required Object day}) => '${amount} recibidos el ${day}. Marca lo que anotas ahora; todo se puede cambiar.',
+			'finances.split.percentOf' => ({required Object percent}) => '${percent} % de este ingreso',
+			'finances.split.plannedLeft' => 'Lo que queda previsto este mes',
+			'finances.split.noOfferingGoal' => 'No hay objetivo de ofrenda en tu informe',
+			'finances.split.left' => 'Queda',
+			'finances.split.over' => 'Repartes más que este ingreso.',
+			'finances.split.note' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'Anotar ${n} movimiento', other: 'Anotar ${n} movimientos', ), 
+			'finances.split.noteNone' => 'Marca al menos una línea',
+			'finances.split.later' => 'Más tarde',
+			'finances.split.done' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} movimiento anotado.', other: '${n} movimientos anotados.', ), 
 			'fasts.title' => 'Mis ayunos',
 			'fasts.intro' => 'Apártate para Dios: elige tu ayuno y por qué ayunas. Cada día cumplido cuenta en tu informe.',
 			'fasts.moreSubtitle' => 'Ayuno completo o parcial, contado cada día',
@@ -8341,6 +8379,8 @@ extension on TranslationsEs {
 			'journey.groups.word' => 'Palabra',
 			'journey.groups.souls' => 'Almas',
 			'journey.groups.together' => 'Juntos',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.firstReport.title' => 'Primer paso',
 			'journey.steps.firstReport.text' => 'Guardar tu primer informe.',
 			'journey.steps.streak7.title' => 'Una semana fiel',
@@ -8352,8 +8392,6 @@ extension on TranslationsEs {
 			'journey.steps.streak365.title' => 'Un año entero',
 			'journey.steps.streak365.text' => '365 días seguidos con un informe.',
 			'journey.steps.fullDay.title' => 'Cuatro pasos',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.fullDay.text' => 'Dar los 4 pasos del día.',
 			'journey.steps.sevenFullDays.title' => 'Siete días completos',
 			'journey.steps.sevenFullDays.text' => 'Dar los 4 pasos del día siete veces.',

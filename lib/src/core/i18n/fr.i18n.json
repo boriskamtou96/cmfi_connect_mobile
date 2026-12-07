@@ -3175,6 +3175,25 @@
         "1 Timothée 6.6",
         "Proverbes 10.4"
       ]
+    },
+    "split": {
+      "title": "Répartir ce revenu",
+      "intro": "{amount} reçus le {day}. Coche ce que tu notes maintenant ; tout reste modifiable.",
+      "percentOf": "{percent} % de ce revenu",
+      "plannedLeft": "Reste prévu ce mois",
+      "noOfferingGoal": "Pas d'objectif d'offrande dans ton compte rendu",
+      "left": "Reste",
+      "over": "Tu répartis plus que ce revenu.",
+      "note(plural, param=n)": {
+        "one": "Noter {n} mouvement",
+        "other": "Noter {n} mouvements"
+      },
+      "noteNone": "Coche au moins une ligne",
+      "later": "Plus tard",
+      "done(plural, param=n)": {
+        "one": "{n} mouvement noté.",
+        "other": "{n} mouvements notés."
+      }
     }
   },
   "fasts": {

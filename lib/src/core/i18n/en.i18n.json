@@ -3176,6 +3176,25 @@
         "1 Timothy 6:6",
         "Proverbs 10:4"
       ]
+    },
+    "split": {
+      "title": "Split this income",
+      "intro": "{amount} received on {day}. Tick what you record now; everything can still be changed.",
+      "percentOf": "{percent}% of this income",
+      "plannedLeft": "Still planned this month",
+      "noOfferingGoal": "No offering goal in your report",
+      "left": "Left",
+      "over": "You are splitting more than this income.",
+      "note(plural, param=n)": {
+        "one": "Record {n} entry",
+        "other": "Record {n} entries"
+      },
+      "noteNone": "Tick at least one line",
+      "later": "Later",
+      "done(plural, param=n)": {
+        "one": "{n} entry recorded.",
+        "other": "{n} entries recorded."
+      }
     }
   },
   "fasts": {

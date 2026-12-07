@@ -4558,6 +4558,7 @@ class Translations$finances$fr {
 	String get seeReport => 'Voir le bilan du mois';
 
 	late final Translations$finances$wisdom$fr wisdom = Translations$finances$wisdom$fr.internal(_root);
+	late final Translations$finances$split$fr split = Translations$finances$split$fr.internal(_root);
 }
 
 // Path: fasts
@@ -9262,6 +9263,54 @@ class Translations$finances$wisdom$fr {
 	];
 }
 
+// Path: finances.split
+class Translations$finances$split$fr {
+	Translations$finances$split$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Répartir ce revenu'
+	String get title => 'Répartir ce revenu';
+
+	/// fr: '{amount} reçus le {day}. Coche ce que tu notes maintenant ; tout reste modifiable.'
+	String intro({required Object amount, required Object day}) => '${amount} reçus le ${day}. Coche ce que tu notes maintenant ; tout reste modifiable.';
+
+	/// fr: '{percent} % de ce revenu'
+	String percentOf({required Object percent}) => '${percent} % de ce revenu';
+
+	/// fr: 'Reste prévu ce mois'
+	String get plannedLeft => 'Reste prévu ce mois';
+
+	/// fr: 'Pas d'objectif d'offrande dans ton compte rendu'
+	String get noOfferingGoal => 'Pas d\'objectif d\'offrande dans ton compte rendu';
+
+	/// fr: 'Reste'
+	String get left => 'Reste';
+
+	/// fr: 'Tu répartis plus que ce revenu.'
+	String get over => 'Tu répartis plus que ce revenu.';
+
+	/// fr: '(one) {Noter {n} mouvement} (other) {Noter {n} mouvements}'
+	String note({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: 'Noter ${n} mouvement',
+		other: 'Noter ${n} mouvements',
+	);
+
+	/// fr: 'Coche au moins une ligne'
+	String get noteNone => 'Coche au moins une ligne';
+
+	/// fr: 'Plus tard'
+	String get later => 'Plus tard';
+
+	/// fr: '(one) {{n} mouvement noté.} (other) {{n} mouvements notés.}'
+	String done({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: '${n} mouvement noté.',
+		other: '${n} mouvements notés.',
+	);
+}
+
 // Path: journey.groups
 class Translations$journey$groups$fr {
 	Translations$journey$groups$fr.internal(this._root);
@@ -13886,6 +13935,17 @@ extension on Translations {
 			'finances.wisdom.refs.9' => 'Psaume 37.21',
 			'finances.wisdom.refs.10' => '1 Timothée 6.6',
 			'finances.wisdom.refs.11' => 'Proverbes 10.4',
+			'finances.split.title' => 'Répartir ce revenu',
+			'finances.split.intro' => ({required Object amount, required Object day}) => '${amount} reçus le ${day}. Coche ce que tu notes maintenant ; tout reste modifiable.',
+			'finances.split.percentOf' => ({required Object percent}) => '${percent} % de ce revenu',
+			'finances.split.plannedLeft' => 'Reste prévu ce mois',
+			'finances.split.noOfferingGoal' => 'Pas d\'objectif d\'offrande dans ton compte rendu',
+			'finances.split.left' => 'Reste',
+			'finances.split.over' => 'Tu répartis plus que ce revenu.',
+			'finances.split.note' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Noter ${n} mouvement', other: 'Noter ${n} mouvements', ), 
+			'finances.split.noteNone' => 'Coche au moins une ligne',
+			'finances.split.later' => 'Plus tard',
+			'finances.split.done' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} mouvement noté.', other: '${n} mouvements notés.', ), 
 			'fasts.title' => 'Mes jeûnes',
 			'fasts.intro' => 'Mets-toi à part pour Dieu : choisis ton jeûne et ce pour quoi tu jeûnes. Chaque jour tenu compte dans ton compte rendu.',
 			'fasts.moreSubtitle' => 'Jeûne complet ou partiel, compté chaque jour',
@@ -13968,6 +14028,8 @@ extension on Translations {
 			'journey.groups.word' => 'Parole',
 			'journey.groups.souls' => 'Âmes',
 			'journey.groups.together' => 'Ensemble',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.firstReport.title' => 'Premier pas',
 			'journey.steps.firstReport.text' => 'Enregistrer ton premier compte rendu.',
 			'journey.steps.streak7.title' => 'Une semaine fidèle',
@@ -13979,8 +14041,6 @@ extension on Translations {
 			'journey.steps.streak365.title' => 'Une année entière',
 			'journey.steps.streak365.text' => '365 jours de suite avec un compte rendu.',
 			'journey.steps.fullDay.title' => 'Quatre pas',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.fullDay.text' => 'Faire les 4 pas du jour.',
 			'journey.steps.sevenFullDays.title' => 'Sept journées complètes',
 			'journey.steps.sevenFullDays.text' => 'Faire les 4 pas du jour sept fois.',

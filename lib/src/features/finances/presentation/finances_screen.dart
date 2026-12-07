@@ -32,6 +32,7 @@ import '../../../routing/app_router.dart';
 import '../application/finances.dart';
 import '../domain/finance.dart';
 import '../domain/finance_wisdom.dart';
+import '../domain/income_split.dart';
 import 'commitments_screen.dart';
 import 'widgets/count_up.dart';
 import 'widgets/entry_sheet.dart';
@@ -39,6 +40,7 @@ import 'widgets/envelope_bars.dart';
 import 'widgets/finance_card.dart';
 import 'widgets/finance_celebration.dart';
 import 'widgets/flow_card.dart';
+import 'widgets/income_split_sheet.dart';
 import 'widgets/tithe_gauge.dart';
 
 /// Vous › Mon cheminement › Mes finances: the commitments until the member
@@ -51,6 +53,8 @@ class FinancesScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.t.finances;
     final profile = ref.watch(financeProfileControllerProvider);
+    // ready for « Répartir ce revenu » (the goals of « Dîmes » and « OFF »)
+    ref.watch(givingPercentsProvider);
 
     return switch (profile) {
       AsyncData(value: null) => const CommitmentsScreen(),
@@ -190,17 +194,7 @@ class _MonthPage extends HookConsumerWidget {
       }
     }
 
-    Future<void> openEntry([FinanceEntry? entry]) async {
-      final tithed = await showEntrySheet(
-        context,
-        month: shown.value,
-        currency: currency,
-        envelopes: month.value?.envelopes ?? const [],
-        entry: entry,
-      );
-      if (!tithed || !context.mounted) {
-        return;
-      }
+    Future<void> celebrateTithe() async {
       // the jauge turns gold and its light runs first, then Zoé celebrates
       await Future<void>.delayed(
         AppMotion.of(context, AppMotion.celebration - AppMotion.fast),
@@ -212,6 +206,54 @@ class _MonthPage extends HookConsumerWidget {
           verse: t.verseGive,
           reference: t.verseGiveRef,
         );
+      }
+    }
+
+    Future<void> openEntry([FinanceEntry? entry]) async {
+      final saved = await showEntrySheet(
+        context,
+        month: shown.value,
+        currency: currency,
+        envelopes: month.value?.envelopes ?? const [],
+        entry: entry,
+      );
+      if (saved == null || !context.mounted) {
+        return;
+      }
+      if (saved.tithed) {
+        await celebrateTithe();
+        return;
+      }
+      final income = saved.newIncome;
+      if (income == null) {
+        return;
+      }
+      // a new income: what it could pay at once, to confirm
+      final percents = await ref.read(givingPercentsProvider.future);
+      final profile = ref.read(financeProfileControllerProvider).value;
+      if (!context.mounted) {
+        return;
+      }
+      final tithed = await showIncomeSplitSheet(
+        context,
+        income: income,
+        month: shown.value,
+        currency: currency,
+        lines: splitIncome(
+          income.amount,
+          tithePercent: percents.tithe,
+          offeringPercent: percents.offering,
+          savingsPercent: profile?.savingsPercent,
+          envelopes:
+              ref
+                  .read(financeMonthControllerProvider(shown.value))
+                  .value
+                  ?.envelopes ??
+              const [],
+        ),
+      );
+      if (tithed && context.mounted) {
+        await celebrateTithe();
       }
     }
 

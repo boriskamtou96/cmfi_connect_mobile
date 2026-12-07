@@ -418,6 +418,55 @@ class ChurchFormRouteArgs {
 }
 
 /// generated route for
+/// [CommitmentsScreen]
+class CommitmentsRoute extends PageRouteInfo<CommitmentsRouteArgs> {
+  CommitmentsRoute({
+    FinanceProfile? initial,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         CommitmentsRoute.name,
+         args: CommitmentsRouteArgs(initial: initial, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'CommitmentsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<CommitmentsRouteArgs>(
+        orElse: () => const CommitmentsRouteArgs(),
+      );
+      return CommitmentsScreen(initial: args.initial, key: args.key);
+    },
+  );
+}
+
+class CommitmentsRouteArgs {
+  const CommitmentsRouteArgs({this.initial, this.key});
+
+  final FinanceProfile? initial;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'CommitmentsRouteArgs{initial: $initial, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! CommitmentsRouteArgs) return false;
+    return initial == other.initial && key == other.key;
+  }
+
+  @override
+  int get hashCode => initial.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [CompleteProfileScreen]
 class CompleteProfileRoute extends PageRouteInfo<CompleteProfileRouteArgs> {
   CompleteProfileRoute({
@@ -511,6 +560,68 @@ class ConcordanceRouteArgs {
 
   @override
   int get hashCode => word.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [DebtFormScreen]
+class DebtFormRoute extends PageRouteInfo<DebtFormRouteArgs> {
+  DebtFormRoute({Debt? debt, Key? key, List<PageRouteInfo>? children})
+    : super(
+        DebtFormRoute.name,
+        args: DebtFormRouteArgs(debt: debt, key: key),
+        initialChildren: children,
+      );
+
+  static const String name = 'DebtFormRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<DebtFormRouteArgs>(
+        orElse: () => const DebtFormRouteArgs(),
+      );
+      return DebtFormScreen(debt: args.debt, key: args.key);
+    },
+  );
+}
+
+class DebtFormRouteArgs {
+  const DebtFormRouteArgs({this.debt, this.key});
+
+  final Debt? debt;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'DebtFormRouteArgs{debt: $debt, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! DebtFormRouteArgs) return false;
+    return debt == other.debt && key == other.key;
+  }
+
+  @override
+  int get hashCode => debt.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [DebtsScreen]
+class DebtsRoute extends PageRouteInfo<void> {
+  const DebtsRoute({List<PageRouteInfo>? children})
+    : super(DebtsRoute.name, initialChildren: children);
+
+  static const String name = 'DebtsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const DebtsScreen();
+    },
+  );
 }
 
 /// generated route for
@@ -694,6 +805,75 @@ class DonationRoute extends PageRouteInfo<void> {
       return const DonationScreen();
     },
   );
+}
+
+/// generated route for
+/// [EnvelopeFormScreen]
+class EnvelopeFormRoute extends PageRouteInfo<EnvelopeFormRouteArgs> {
+  EnvelopeFormRoute({
+    required String month,
+    int? envelopeId,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         EnvelopeFormRoute.name,
+         args: EnvelopeFormRouteArgs(
+           month: month,
+           envelopeId: envelopeId,
+           key: key,
+         ),
+         rawPathParams: {'month': month},
+         rawQueryParams: {'id': envelopeId},
+         initialChildren: children,
+       );
+
+  static const String name = 'EnvelopeFormRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final pathParams = data.inheritedPathParams;
+      final queryParams = data.queryParams;
+      final args = data.argsAs<EnvelopeFormRouteArgs>(
+        orElse: () => EnvelopeFormRouteArgs(
+          month: pathParams.getString('month'),
+          envelopeId: queryParams.optInt('id'),
+        ),
+      );
+      return EnvelopeFormScreen(
+        month: args.month,
+        envelopeId: args.envelopeId,
+        key: args.key,
+      );
+    },
+  );
+}
+
+class EnvelopeFormRouteArgs {
+  const EnvelopeFormRouteArgs({required this.month, this.envelopeId, this.key});
+
+  final String month;
+
+  final int? envelopeId;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'EnvelopeFormRouteArgs{month: $month, envelopeId: $envelopeId, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! EnvelopeFormRouteArgs) return false;
+    return month == other.month &&
+        envelopeId == other.envelopeId &&
+        key == other.key;
+  }
+
+  @override
+  int get hashCode => month.hashCode ^ envelopeId.hashCode ^ key.hashCode;
 }
 
 /// generated route for
@@ -940,6 +1120,106 @@ class FastsRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return const FastsScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [FinanceExportScreen]
+class FinanceExportRoute extends PageRouteInfo<void> {
+  const FinanceExportRoute({List<PageRouteInfo>? children})
+    : super(FinanceExportRoute.name, initialChildren: children);
+
+  static const String name = 'FinanceExportRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const FinanceExportScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [FinanceReportScreen]
+class FinanceReportRoute extends PageRouteInfo<FinanceReportRouteArgs> {
+  FinanceReportRoute({
+    required String month,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         FinanceReportRoute.name,
+         args: FinanceReportRouteArgs(month: month, key: key),
+         rawPathParams: {'month': month},
+         initialChildren: children,
+       );
+
+  static const String name = 'FinanceReportRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<FinanceReportRouteArgs>(
+        orElse: () =>
+            FinanceReportRouteArgs(month: pathParams.getString('month')),
+      );
+      return FinanceReportScreen(month: args.month, key: args.key);
+    },
+  );
+}
+
+class FinanceReportRouteArgs {
+  const FinanceReportRouteArgs({required this.month, this.key});
+
+  final String month;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'FinanceReportRouteArgs{month: $month, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! FinanceReportRouteArgs) return false;
+    return month == other.month && key == other.key;
+  }
+
+  @override
+  int get hashCode => month.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [FinanceWisdomScreen]
+class FinanceWisdomRoute extends PageRouteInfo<void> {
+  const FinanceWisdomRoute({List<PageRouteInfo>? children})
+    : super(FinanceWisdomRoute.name, initialChildren: children);
+
+  static const String name = 'FinanceWisdomRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const FinanceWisdomScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [FinancesScreen]
+class FinancesRoute extends PageRouteInfo<void> {
+  const FinancesRoute({List<PageRouteInfo>? children})
+    : super(FinancesRoute.name, initialChildren: children);
+
+  static const String name = 'FinancesRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const FinancesScreen();
     },
   );
 }

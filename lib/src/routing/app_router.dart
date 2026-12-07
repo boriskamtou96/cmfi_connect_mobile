@@ -39,6 +39,15 @@ import '../features/events/presentation/admin/event_registrants_screen.dart';
 import '../features/events/presentation/event_screen.dart';
 import '../features/events/presentation/events_screen.dart';
 import '../features/fasts/presentation/fasts_screen.dart';
+import '../features/finances/domain/finance.dart';
+import '../features/finances/presentation/commitments_screen.dart';
+import '../features/finances/presentation/debt_form_screen.dart';
+import '../features/finances/presentation/debts_screen.dart';
+import '../features/finances/presentation/envelope_form_screen.dart';
+import '../features/finances/presentation/finance_export_screen.dart';
+import '../features/finances/presentation/finance_report_screen.dart';
+import '../features/finances/presentation/finance_wisdom_screen.dart';
+import '../features/finances/presentation/finances_screen.dart';
 import '../features/games/presentation/flight_journey_screen.dart';
 import '../features/games/presentation/games_screen.dart';
 import '../features/games/presentation/leaderboard_screen.dart';
@@ -292,6 +301,43 @@ class AppRouter extends RootStackRouter {
     ),
     AutoRoute(path: '/souls', page: SoulsRoute.page, guards: [authGuard]),
     AutoRoute(path: '/fasts', page: FastsRoute.page, guards: [authGuard]),
+    AutoRoute(path: '/finances', page: FinancesRoute.page, guards: [authGuard]),
+    AutoRoute(
+      path: '/finances/commitments',
+      page: CommitmentsRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/finances/debts',
+      page: DebtsRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/finances/debts/edit',
+      page: DebtFormRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/finances/envelope/:month',
+      page: EnvelopeFormRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/finances/report/:month',
+      page: FinanceReportRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/finances/wisdom',
+      page: FinanceWisdomRoute.page,
+      guards: [authGuard],
+    ),
+    // the balance of a week, a month or a year as a PDF (Premium)
+    AutoRoute(
+      path: '/finances/export',
+      page: FinanceExportRoute.page,
+      guards: [authGuard, premiumGuard],
+    ),
     AutoRoute(path: '/reading', page: ReadingRoute.page, guards: [authGuard]),
     AutoRoute(
       path: '/reading/add',

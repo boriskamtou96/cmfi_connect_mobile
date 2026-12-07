@@ -84,6 +84,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$meditation$fr meditation = Translations$meditation$fr.internal(_root);
 	late final Translations$memorize$fr memorize = Translations$memorize$fr.internal(_root);
 	late final Translations$souls$fr souls = Translations$souls$fr.internal(_root);
+	late final Translations$finances$fr finances = Translations$finances$fr.internal(_root);
 	late final Translations$fasts$fr fasts = Translations$fasts$fr.internal(_root);
 	late final Translations$received$fr received = Translations$received$fr.internal(_root);
 	late final Translations$update$fr update = Translations$update$fr.internal(_root);
@@ -1121,6 +1122,8 @@ class Translations$authorities$fr {
 
 	/// fr: '{name} est maintenant ton faiseur de disciples.'
 	String madeMaker({required Object name}) => '${name} est maintenant ton faiseur de disciples.';
+
+	late final Translations$authorities$financeSharing$fr financeSharing = Translations$authorities$financeSharing$fr.internal(_root);
 }
 
 // Path: members
@@ -2776,6 +2779,8 @@ class Translations$disciples$fr {
 		one: '${n} jour sans compte rendu',
 		other: '${n} jours sans compte rendu',
 	);
+
+	late final Translations$disciples$finances$fr finances = Translations$disciples$finances$fr.internal(_root);
 }
 
 // Path: weekStory
@@ -4174,6 +4179,379 @@ class Translations$souls$fr {
 
 	/// fr: 'Prière pour les âmes'
 	String get prayerChannel => 'Prière pour les âmes';
+}
+
+// Path: finances
+class Translations$finances$fr {
+	Translations$finances$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Ton bilan financier'
+	String get reminderTitle => 'Ton bilan financier';
+
+	/// fr: 'Le mois s'achève : prends deux minutes pour faire ton bilan devant Dieu.'
+	String get reminderBody => 'Le mois s\'achève : prends deux minutes pour faire ton bilan devant Dieu.';
+
+	/// fr: 'Bilan financier du mois'
+	String get reminderChannel => 'Bilan financier du mois';
+
+	/// fr: 'Mes finances'
+	String get title => 'Mes finances';
+
+	/// fr: 'Dîme, budget, épargne et dettes'
+	String get moreSubtitle => 'Dîme, budget, épargne et dettes';
+
+	/// fr: 'Étape {n} sur {total}'
+	String stepOf({required Object n, required Object total}) => 'Étape ${n} sur ${total}';
+
+	/// fr: 'Suivant'
+	String get next => 'Suivant';
+
+	/// fr: 'Je m'engage'
+	String get commit => 'Je m\'engage';
+
+	/// fr: 'Tes engagements sont enregistrés. Que Dieu te fortifie !'
+	String get committed => 'Tes engagements sont enregistrés. Que Dieu te fortifie !';
+
+	/// fr: 'Donner à Dieu'
+	String get stepGive => 'Donner à Dieu';
+
+	/// fr: 'Je rends à Dieu ce qui lui revient, sur tous mes revenus.'
+	String get giveIntro => 'Je rends à Dieu ce qui lui revient, sur tous mes revenus.';
+
+	/// fr: 'Je donne la dîme'
+	String get tithe => 'Je donne la dîme';
+
+	/// fr: '10 % de tous mes revenus'
+	String get titheHint => '10 % de tous mes revenus';
+
+	/// fr: 'J'ajoute une offrande'
+	String get offering => 'J\'ajoute une offrande';
+
+	/// fr: 'Au-delà de la dîme, selon ce que Dieu met à cœur'
+	String get offeringHint => 'Au-delà de la dîme, selon ce que Dieu met à cœur';
+
+	/// fr: '« Apportez à la maison du trésor toutes les dîmes… Mettez-moi de la sorte à l'épreuve, dit l'Éternel des armées. »'
+	String get verseGive => '« Apportez à la maison du trésor toutes les dîmes… Mettez-moi de la sorte à l\'épreuve, dit l\'Éternel des armées. »';
+
+	/// fr: 'Malachie 3.10'
+	String get verseGiveRef => 'Malachie 3.10';
+
+	/// fr: 'Épargne'
+	String get stepSave => 'Épargne';
+
+	/// fr: 'Je mets de côté une part de chaque revenu.'
+	String get saveIntro => 'Je mets de côté une part de chaque revenu.';
+
+	/// fr: 'J'ai déjà une épargne'
+	String get hasSavings => 'J\'ai déjà une épargne';
+
+	/// fr: 'Montant épargné aujourd'hui'
+	String get savingsStart => 'Montant épargné aujourd\'hui';
+
+	/// fr: 'Part de mes revenus à épargner'
+	String get savingsTarget => 'Part de mes revenus à épargner';
+
+	/// fr: 'Pas encore'
+	String get noTarget => 'Pas encore';
+
+	/// fr: '« De précieux trésors et de l'huile sont dans la demeure du sage ; mais l'homme insensé les engloutit. »'
+	String get verseSave => '« De précieux trésors et de l\'huile sont dans la demeure du sage ; mais l\'homme insensé les engloutit. »';
+
+	/// fr: 'Proverbes 21.20'
+	String get verseSaveRef => 'Proverbes 21.20';
+
+	/// fr: 'Dettes'
+	String get stepDebts => 'Dettes';
+
+	/// fr: 'Je sors de mes dettes, une après l'autre, la plus petite d'abord.'
+	String get debtsIntro => 'Je sors de mes dettes, une après l\'autre, la plus petite d\'abord.';
+
+	/// fr: 'J'ai des dettes en ce moment'
+	String get inDebt => 'J\'ai des dettes en ce moment';
+
+	/// fr: '« Ne devez rien à personne, si ce n'est de vous aimer les uns les autres. »'
+	String get verseDebts => '« Ne devez rien à personne, si ce n\'est de vous aimer les uns les autres. »';
+
+	/// fr: 'Romains 13.8'
+	String get verseDebtsRef => 'Romains 13.8';
+
+	/// fr: 'Budget et devise'
+	String get stepBudget => 'Budget et devise';
+
+	/// fr: 'Chaque mois, je prévois ce que je vais dépenser, enveloppe par enveloppe.'
+	String get budgetIntro => 'Chaque mois, je prévois ce que je vais dépenser, enveloppe par enveloppe.';
+
+	/// fr: 'Je tiens un budget chaque mois'
+	String get budget => 'Je tiens un budget chaque mois';
+
+	/// fr: 'Devise'
+	String get currency => 'Devise';
+
+	/// fr: 'Elle ne changera plus une fois tes premiers montants notés.'
+	String get currencyHint => 'Elle ne changera plus une fois tes premiers montants notés.';
+
+	/// fr: 'Écris un montant valide.'
+	String get invalidAmount => 'Écris un montant valide.';
+
+	late final Translations$finances$envelopes$fr envelopes = Translations$finances$envelopes$fr.internal(_root);
+
+	/// fr: '{n} %'
+	String percent({required Object n}) => '${n} %';
+
+	/// fr: 'Revenus'
+	String get income => 'Revenus';
+
+	/// fr: 'Dîme due ce mois'
+	String get titheDue => 'Dîme due ce mois';
+
+	/// fr: 'Dîme : en avance'
+	String get titheAhead => 'Dîme : en avance';
+
+	/// fr: 'Dîme donnée'
+	String get titheGiven => 'Dîme donnée';
+
+	/// fr: 'Offrande'
+	String get offeringGiven => 'Offrande';
+
+	/// fr: 'Fidèle dans la dîme'
+	String get faithful => 'Fidèle dans la dîme';
+
+	/// fr: 'Reste {amount}'
+	String left({required Object amount}) => 'Reste ${amount}';
+
+	/// fr: 'Dépassé de {amount}'
+	String over({required Object amount}) => 'Dépassé de ${amount}';
+
+	/// fr: 'Prévu pour « {name} »'
+	String plannedTitle({required Object name}) => 'Prévu pour « ${name} »';
+
+	/// fr: 'Montant prévu ce mois'
+	String get plannedLabel => 'Montant prévu ce mois';
+
+	/// fr: 'Ajouter une enveloppe'
+	String get addEnvelope => 'Ajouter une enveloppe';
+
+	/// fr: 'Nom de l'enveloppe'
+	String get envelopeName => 'Nom de l\'enveloppe';
+
+	/// fr: 'Épargne'
+	String get savingsTitle => 'Épargne';
+
+	/// fr: '{percent} de tes revenus ce mois'
+	String savedThisMonth({required Object percent}) => '${percent} de tes revenus ce mois';
+
+	/// fr: 'Objectif : {percent}'
+	String savingsGoal({required Object percent}) => 'Objectif : ${percent}';
+
+	/// fr: 'Total épargné'
+	String get savingsBalance => 'Total épargné';
+
+	/// fr: 'Mouvements'
+	String get entriesTitle => 'Mouvements';
+
+	/// fr: 'Aucun mouvement ce mois. Touche + pour noter un revenu, une dîme ou une dépense.'
+	String get noEntries => 'Aucun mouvement ce mois. Touche + pour noter un revenu, une dîme ou une dépense.';
+
+	/// fr: 'Noter un mouvement'
+	String get addEntry => 'Noter un mouvement';
+
+	/// fr: 'Modifier le mouvement'
+	String get editEntry => 'Modifier le mouvement';
+
+	/// fr: 'Montant'
+	String get amount => 'Montant';
+
+	/// fr: 'Jour'
+	String get day => 'Jour';
+
+	/// fr: 'Enveloppe'
+	String get envelope => 'Enveloppe';
+
+	/// fr: 'Note (facultatif)'
+	String get note => 'Note (facultatif)';
+
+	/// fr: 'Supprimer'
+	String get deleteEntry => 'Supprimer';
+
+	/// fr: 'Supprimer ce mouvement ?'
+	String get deleteConfirm => 'Supprimer ce mouvement ?';
+
+	/// fr: 'Mouvement supprimé'
+	String get deleted => 'Mouvement supprimé';
+
+	/// fr: 'C'est noté !'
+	String get added => 'C\'est noté !';
+
+	/// fr: 'Masquer les montants'
+	String get hide => 'Masquer les montants';
+
+	/// fr: 'Afficher les montants'
+	String get show => 'Afficher les montants';
+
+	/// fr: 'Verrouiller avec {method}'
+	String lock({required Object method}) => 'Verrouiller avec ${method}';
+
+	/// fr: 'Tes finances sont verrouillées'
+	String get lockedTitle => 'Tes finances sont verrouillées';
+
+	/// fr: 'Déverrouiller'
+	String get unlock => 'Déverrouiller';
+
+	/// fr: 'Ouvre tes finances'
+	String get unlockReason => 'Ouvre tes finances';
+
+	/// fr: 'Rappel du bilan en fin de mois'
+	String get reminder => 'Rappel du bilan en fin de mois';
+
+	/// fr: 'Mes engagements'
+	String get commitments => 'Mes engagements';
+
+	/// fr: 'Mois précédent'
+	String get previousMonth => 'Mois précédent';
+
+	/// fr: 'Mois suivant'
+	String get nextMonth => 'Mois suivant';
+
+	/// fr: 'Ajoute d'abord une enveloppe.'
+	String get noEnvelope => 'Ajoute d\'abord une enveloppe.';
+
+	late final Translations$finances$kinds$fr kinds = Translations$finances$kinds$fr.internal(_root);
+
+	/// fr: 'Dettes'
+	String get debtsTitle => 'Dettes';
+
+	/// fr: 'Reste à rembourser'
+	String get debtsLeft => 'Reste à rembourser';
+
+	/// fr: 'Prochaine à rembourser : {name}'
+	String nextDebt({required Object name}) => 'Prochaine à rembourser : ${name}';
+
+	/// fr: 'Aucune dette notée. Que Dieu te garde libre !'
+	String get noDebts => 'Aucune dette notée. Que Dieu te garde libre !';
+
+	/// fr: 'Ajouter une dette'
+	String get addDebt => 'Ajouter une dette';
+
+	/// fr: 'Modifier la dette'
+	String get editDebt => 'Modifier la dette';
+
+	/// fr: 'À qui'
+	String get creditor => 'À qui';
+
+	/// fr: 'Montant emprunté'
+	String get debtAmount => 'Montant emprunté';
+
+	/// fr: 'Depuis le'
+	String get startedOn => 'Depuis le';
+
+	/// fr: 'À rembourser avant le'
+	String get dueOn => 'À rembourser avant le';
+
+	/// fr: 'Pas de date'
+	String get noDueOn => 'Pas de date';
+
+	/// fr: 'Note (facultatif)'
+	String get debtNote => 'Note (facultatif)';
+
+	/// fr: 'Supprimer la dette'
+	String get deleteDebt => 'Supprimer la dette';
+
+	/// fr: 'Supprimer cette dette et ses remboursements ?'
+	String get deleteDebtConfirm => 'Supprimer cette dette et ses remboursements ?';
+
+	/// fr: 'Dette enregistrée'
+	String get debtSaved => 'Dette enregistrée';
+
+	/// fr: 'Noter un remboursement'
+	String get pay => 'Noter un remboursement';
+
+	/// fr: 'Remboursement à {name}'
+	String payTitle({required Object name}) => 'Remboursement à ${name}';
+
+	/// fr: 'Montant remboursé'
+	String get payLabel => 'Montant remboursé';
+
+	/// fr: '{paid} remboursés sur {amount}'
+	String paid({required Object paid, required Object amount}) => '${paid} remboursés sur ${amount}';
+
+	/// fr: 'Reste {amount}'
+	String debtLeft({required Object amount}) => 'Reste ${amount}';
+
+	/// fr: 'Avant le {date}'
+	String dueBy({required Object date}) => 'Avant le ${date}';
+
+	/// fr: 'Soldées ({n})'
+	String closedDebts({required Object n}) => 'Soldées (${n})';
+
+	/// fr: 'Dette soldée ! Gloire à Dieu 🎉'
+	String get debtClosed => 'Dette soldée ! Gloire à Dieu 🎉';
+
+	/// fr: 'C'est plus que ce qui reste à rembourser.'
+	String get tooLarge => 'C\'est plus que ce qui reste à rembourser.';
+
+	/// fr: 'Les 6 étapes pour sortir des dettes'
+	String get stepsTitle => 'Les 6 étapes pour sortir des dettes';
+
+	/// fr: '(one) {{n} étape sur 6} (other) {{n} étapes sur 6}'
+	String stepsDone({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: '${n} étape sur 6',
+		other: '${n} étapes sur 6',
+	);
+
+	late final Translations$finances$debtSteps$fr debtSteps = Translations$finances$debtSteps$fr.internal(_root);
+
+	/// fr: 'Entrées et sorties'
+	String get flowTitle => 'Entrées et sorties';
+
+	/// fr: 'Entrées'
+	String get flowIn => 'Entrées';
+
+	/// fr: 'Sorties'
+	String get flowOut => 'Sorties';
+
+	/// fr: 'Donné à Dieu'
+	String get flowGiven => 'Donné à Dieu';
+
+	/// fr: 'Dépensé'
+	String get flowSpent => 'Dépensé';
+
+	/// fr: 'Mis de côté'
+	String get flowSaved => 'Mis de côté';
+
+	/// fr: 'Reste ce mois'
+	String get flowBalance => 'Reste ce mois';
+
+	/// fr: 'Tes sorties dépassent tes entrées ce mois.'
+	String get flowOver => 'Tes sorties dépassent tes entrées ce mois.';
+
+	/// fr: 'Ces derniers mois'
+	String get flowTrend => 'Ces derniers mois';
+
+	/// fr: '{month} : entrées {incoming}, sorties {outgoing}'
+	String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month} : entrées ${incoming}, sorties ${outgoing}';
+
+	/// fr: 'Dîme rendue en entier !'
+	String get titheDoneTitle => 'Dîme rendue en entier !';
+
+	/// fr: 'Amen'
+	String get amen => 'Amen';
+
+	late final Translations$finances$report$fr report = Translations$finances$report$fr.internal(_root);
+
+	/// fr: 'Voir le bilan du mois'
+	String get seeReport => 'Voir le bilan du mois';
+
+	late final Translations$finances$wisdom$fr wisdom = Translations$finances$wisdom$fr.internal(_root);
+	late final Translations$finances$categories$fr categories = Translations$finances$categories$fr.internal(_root);
+	late final Translations$finances$plan$fr plan = Translations$finances$plan$fr.internal(_root);
+	late final Translations$finances$envelopeForm$fr envelopeForm = Translations$finances$envelopeForm$fr.internal(_root);
+	late final Translations$finances$advice$fr advice = Translations$finances$advice$fr.internal(_root);
+	late final Translations$finances$categoryWords$fr categoryWords = Translations$finances$categoryWords$fr.internal(_root);
+	late final Translations$finances$export$fr export = Translations$finances$export$fr.internal(_root);
 }
 
 // Path: fasts
@@ -6313,6 +6691,27 @@ class Translations$authorities$sharing$fr {
 	String off({required Object name}) => '${name} ne voit plus tes comptes rendus.';
 }
 
+// Path: authorities.financeSharing
+class Translations$authorities$financeSharing$fr {
+	Translations$authorities$financeSharing$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Partager mon bilan financier'
+	String get title => 'Partager mon bilan financier';
+
+	/// fr: '{name} voit le bilan de ton mois en pourcentages et en oui ou non : jamais un montant, une dépense ni un créancier.'
+	String help({required Object name}) => '${name} voit le bilan de ton mois en pourcentages et en oui ou non : jamais un montant, une dépense ni un créancier.';
+
+	/// fr: 'Ton bilan financier est partagé avec {name}.'
+	String on({required Object name}) => 'Ton bilan financier est partagé avec ${name}.';
+
+	/// fr: '{name} ne voit plus ton bilan financier.'
+	String off({required Object name}) => '${name} ne voit plus ton bilan financier.';
+}
+
 // Path: members.deleteAccount
 class Translations$members$deleteAccount$fr {
 	Translations$members$deleteAccount$fr.internal(this._root);
@@ -8382,6 +8781,33 @@ class Translations$bible$v2$fr {
 	late final Translations$bible$v2$aroundPage$fr aroundPage = Translations$bible$v2$aroundPage$fr.internal(_root);
 }
 
+// Path: disciples.finances
+class Translations$disciples$finances$fr {
+	Translations$disciples$finances$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Finances du mois'
+	String get title => 'Finances du mois';
+
+	/// fr: 'Engagements : {list}'
+	String commitments({required Object list}) => 'Engagements : ${list}';
+
+	/// fr: 'budget'
+	String get budget => 'budget';
+
+	/// fr: 'dîme'
+	String get tithe => 'dîme';
+
+	/// fr: 'offrande'
+	String get offering => 'offrande';
+
+	/// fr: ', '
+	String get separator => ', ';
+}
+
 // Path: seekFirst.shield
 class Translations$seekFirst$shield$fr {
 	Translations$seekFirst$shield$fr.internal(this._root);
@@ -8548,6 +8974,758 @@ class Translations$souls$csv$fr {
 
 	/// fr: 'Notes'
 	String get notes => 'Notes';
+}
+
+// Path: finances.envelopes
+class Translations$finances$envelopes$fr {
+	Translations$finances$envelopes$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Logement'
+	String get housing => 'Logement';
+
+	/// fr: 'Nourriture'
+	String get food => 'Nourriture';
+
+	/// fr: 'Transport'
+	String get transport => 'Transport';
+
+	/// fr: 'Santé'
+	String get health => 'Santé';
+
+	/// fr: 'Famille'
+	String get family => 'Famille';
+
+	/// fr: 'Éducation'
+	String get education => 'Éducation';
+
+	/// fr: 'Autres'
+	String get other => 'Autres';
+
+	/// fr: 'Factures'
+	String get utilities => 'Factures';
+
+	/// fr: 'Sorties'
+	String get leisure => 'Sorties';
+}
+
+// Path: finances.kinds
+class Translations$finances$kinds$fr {
+	Translations$finances$kinds$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Revenu'
+	String get income => 'Revenu';
+
+	/// fr: 'Dîme'
+	String get tithe => 'Dîme';
+
+	/// fr: 'Offrande'
+	String get offering => 'Offrande';
+
+	/// fr: 'Dépense'
+	String get expense => 'Dépense';
+
+	/// fr: 'Épargne'
+	String get saving => 'Épargne';
+
+	/// fr: 'Retrait'
+	String get withdrawal => 'Retrait';
+}
+
+// Path: finances.debtSteps
+class Translations$finances$debtSteps$fr {
+	Translations$finances$debtSteps$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Lister toutes mes dettes'
+	String get list => 'Lister toutes mes dettes';
+
+	/// fr: 'Prier pour chacune'
+	String get pray => 'Prier pour chacune';
+
+	/// fr: 'Me repentir de ce qui m'y a conduit'
+	String get repent => 'Me repentir de ce qui m\'y a conduit';
+
+	/// fr: 'Prier pour les moyens de rembourser'
+	String get means => 'Prier pour les moyens de rembourser';
+
+	/// fr: 'Planifier les remboursements'
+	String get plan => 'Planifier les remboursements';
+
+	/// fr: 'Rembourser une dette après l'autre'
+	String get repay => 'Rembourser une dette après l\'autre';
+}
+
+// Path: finances.report
+class Translations$finances$report$fr {
+	Translations$finances$report$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Bilan de {month}'
+	String title({required Object month}) => 'Bilan de ${month}';
+
+	/// fr: 'Mon bilan financier · {month}'
+	String textTitle({required Object month}) => 'Mon bilan financier · ${month}';
+
+	/// fr: '{label} : {value}'
+	String line({required Object label, required Object value}) => '${label} : ${value}';
+
+	/// fr: 'Donné à Dieu'
+	String get given => 'Donné à Dieu';
+
+	/// fr: 'Fidèle dans la dîme'
+	String get faithful => 'Fidèle dans la dîme';
+
+	/// fr: 'Offrande'
+	String get offering => 'Offrande';
+
+	/// fr: 'Épargne'
+	String get savings => 'Épargne';
+
+	/// fr: 'Dettes'
+	String get debts => 'Dettes';
+
+	/// fr: 'Budget tenu'
+	String get budget => 'Budget tenu';
+
+	/// fr: 'oui'
+	String get yes => 'oui';
+
+	/// fr: 'non'
+	String get no => 'non';
+
+	/// fr: 'pas de revenu'
+	String get noIncome => 'pas de revenu';
+
+	/// fr: 'pas de budget'
+	String get noBudget => 'pas de budget';
+
+	/// fr: 'oui ({percent})'
+	String savedYes({required Object percent}) => 'oui (${percent})';
+
+	/// fr: 'en baisse'
+	String get debtsDown => 'en baisse';
+
+	/// fr: 'pas de remboursement ce mois'
+	String get debtsSame => 'pas de remboursement ce mois';
+
+	/// fr: 'aucune dette'
+	String get noDebt => 'aucune dette';
+
+	/// fr: 'Revenus'
+	String get income => 'Revenus';
+
+	/// fr: 'Dîme'
+	String get tithe => 'Dîme';
+
+	/// fr: 'Épargné'
+	String get saved => 'Épargné';
+
+	/// fr: 'Inclure les montants'
+	String get withAmounts => 'Inclure les montants';
+
+	/// fr: 'Éteint, seuls les pourcentages et les oui ou non sont partagés.'
+	String get withAmountsHint => 'Éteint, seuls les pourcentages et les oui ou non sont partagés.';
+
+	/// fr: 'Partager'
+	String get share => 'Partager';
+
+	/// fr: 'En image'
+	String get asImage => 'En image';
+
+	/// fr: 'En texte'
+	String get asText => 'En texte';
+
+	/// fr: 'CMFI Connect · Mes finances'
+	String get brand => 'CMFI Connect · Mes finances';
+
+	/// fr: '(one) {{n} soldée} (other) {{n} soldées}'
+	String closed({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: '${n} soldée',
+		other: '${n} soldées',
+	);
+}
+
+// Path: finances.wisdom
+class Translations$finances$wisdom$fr {
+	Translations$finances$wisdom$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Sagesse financière'
+	String get title => 'Sagesse financière';
+
+	/// fr: 'Des principes éprouvés, tirés de la Bible et de grands auteurs, dits avec nos mots : pour donner fidèlement, épargner, sortir des dettes et bien gérer.'
+	String get intro => 'Des principes éprouvés, tirés de la Bible et de grands auteurs, dits avec nos mots : pour donner fidèlement, épargner, sortir des dettes et bien gérer.';
+
+	/// fr: 'Principe du jour'
+	String get today => 'Principe du jour';
+
+	/// fr: 'Aujourd'hui : {title}'
+	String todayLine({required Object title}) => 'Aujourd\'hui : ${title}';
+
+	late final Translations$finances$wisdom$themes$fr themes = Translations$finances$wisdom$themes$fr.internal(_root);
+
+	/// fr: 'Inspiré de {author}'
+	String inspiredBy({required Object author}) => 'Inspiré de ${author}';
+
+	/// fr: 'Dans l'app'
+	String get inApp => 'Dans l\'app';
+
+	/// fr: 'Versets : Louis Segond 1910'
+	String get source => 'Versets : Louis Segond 1910';
+
+	List<String> get titles => [
+		'Tout appartient à Dieu',
+		'Dieu d\'abord',
+		'Donner avec joie',
+		'Mets de côté juste après Dieu',
+		'Un coussin pour les imprévus',
+		'Les petites sommes comptent',
+		'Chaque franc a sa mission',
+		'Vivre en dessous de ses moyens',
+		'Plus de nouvelle dette',
+		'La boule de neige',
+		'Le contentement',
+		'Gagne, épargne, donne',
+	];
+	List<String> get texts => [
+		'Tu n\'es pas propriétaire de ton argent, tu en es l\'intendant. Ce que tu gagnes t\'est confié par Dieu, et chaque dépense est une décision prise en son nom. Gérer avec soin, c\'est déjà l\'adorer.',
+		'Le jour où un revenu arrive, mets d\'abord la dîme à part, avant le loyer, avant les courses. Ce qu\'on donne en premier dit à qui l\'on fait confiance ; ce qu\'on donne avec les restes finit souvent par manquer.',
+		'Dieu regarde le cœur plus que le montant. R. G. LeTourneau, industriel américain, a fini par donner 90 % de ses revenus ; il aimait dire que la pelle de Dieu est plus grande que la sienne. Donne librement, comme on sème.',
+		'Premier secret de L\'homme le plus riche de Babylone : une part de tout ce que tu gagnes doit te rester. Après Dieu, mets de côté une part fixe de chaque revenu, avant de dépenser. Ce qui reste se dépense ; ce qui est mis de côté grandit.',
+		'Une panne, une maladie, un deuil : l\'imprévu finit toujours par arriver. Mets de côté, petit à petit, un mois de dépenses, puis trois. Avec ce coussin, l\'imprévu ne devient plus une dette.',
+		'« Prends garde aux petites dépenses : une petite fuite coule un grand navire », écrivait Benjamin Franklin. Un café chaque jour, un abonnement inutile… et, à l\'inverse, une petite somme mise de côté chaque semaine. Les deux s\'additionnent.',
+		'Avant que le mois commence, donne une mission à chaque franc : la dîme, l\'épargne, le logement, la nourriture… jusqu\'à ce que rien ne reste sans destination. Un budget n\'est pas une prison : c\'est une décision prise à l\'avance, à tête reposée.',
+		'La plupart des gens aisés vivent plus simplement qu\'on ne l\'imagine : ils dépensent moins qu\'ils ne gagnent, longtemps, sans chercher à paraître. Règle ton train de vie non sur celui des autres, mais sur ce que tu as reçu.',
+		'Celui qui emprunte travaille pour celui qui prête. Commence par ne plus ajouter de dette : pas de nouveau crédit, pas d\'achat à payer plus tard. On ne sort pas d\'un trou en continuant de creuser.',
+		'Range tes dettes de la plus petite à la plus grande. Paie le minimum partout, et tout le reste sur la plus petite. Une fois soldée, ajoute ce que tu lui donnais à la suivante : la boule de neige grossit, et chaque victoire encourage la suivante.',
+		'Le contentement, ce n\'est pas tout avoir, mais être en paix avec ce que Dieu donne aujourd\'hui. Jeremiah Burroughs l\'appelait un « joyau rare » : il libère des achats qui promettent le bonheur et protège des dettes qui le volent.',
+		'John Wesley résumait l\'usage de l\'argent en trois mots d\'ordre : gagne tout ce que tu peux, honnêtement ; épargne tout ce que tu peux, sans gaspiller ; donne tout ce que tu peux. Le travail diligent nourrit les deux autres.',
+	];
+	List<String> get practices => [
+		'Note chaque mouvement : c\'est ton compte rendu d\'intendant.',
+		'Dès qu\'un revenu est noté, la dîme due s\'affiche : rends-la avant tout le reste.',
+		'Note aussi tes offrandes : elles comptent dans ton bilan du mois.',
+		'Fixe ton objectif d\'épargne dans « Mes engagements », et note chaque mise de côté comme « Épargne ».',
+		'Fais de ce coussin ta première épargne, et n\'y touche que pour un vrai imprévu (« Retrait »).',
+		'Regarde « Dépensé » dans « Entrées et sorties » : ce sont les petites lignes qui font les grosses sommes.',
+		'Au début du mois, donne un montant à chaque enveloppe ; le mois suivant les reprend.',
+		'Garde « Reste ce mois » au-dessus de zéro.',
+		'Dans « Dettes », coche la première des 6 étapes : « Lister toutes mes dettes ».',
+		'Dans « Dettes », la plus petite vient en premier : note chacun de tes remboursements.',
+		'Avant un achat qui n\'est dans aucune enveloppe, attends un jour et prie.',
+		'Chaque mois, ouvre ton bilan : donner, épargner et dépenser y sont sur la même page.',
+	];
+	List<String> get verses => [
+		'« A l’Éternel la terre et ce qu’elle renferme, Le monde et ceux qui l’habitent! »',
+		'« Honore l’Éternel avec tes biens, Et avec les prémices de tout ton revenu… »',
+		'« Que chacun donne comme il l’a résolu en son cœur, sans tristesse ni contrainte; car Dieu aime celui qui donne avec joie. »',
+		'« De précieux trésors et de l’huile sont dans la demeure du sage; Mais l’homme insensé les engloutit. »',
+		'« Les fourmis, peuple sans force, Préparent en été leur nourriture… »',
+		'« La richesse mal acquise diminue, Mais celui qui amasse peu à peu l’augmente. »',
+		'« Car, lequel de vous, s’il veut bâtir une tour, ne s’assied d’abord pour calculer la dépense et voir s’il a de quoi la terminer… »',
+		'« Puis il leur dit: Gardez-vous avec soin de toute avarice; car la vie d’un homme ne dépend pas de ses biens, fût-il dans l’abondance. »',
+		'« Le riche domine sur les pauvres, Et celui qui emprunte est l’esclave de celui qui prête. »',
+		'« Le méchant emprunte, et il ne rend pas; Le juste est compatissant, et il donne. »',
+		'« C’est, en effet, une grande source de gain que la piété avec le contentement… »',
+		'« Celui qui agit d’une main lâche s’appauvrit, Mais la main des diligents enrichit. »',
+	];
+	List<String> get refs => [
+		'Psaume 24.1',
+		'Proverbes 3.9',
+		'2 Corinthiens 9.7',
+		'Proverbes 21.20',
+		'Proverbes 30.25',
+		'Proverbes 13.11',
+		'Luc 14.28',
+		'Luc 12.15',
+		'Proverbes 22.7',
+		'Psaume 37.21',
+		'1 Timothée 6.6',
+		'Proverbes 10.4',
+	];
+}
+
+// Path: finances.categories
+class Translations$finances$categories$fr {
+	Translations$finances$categories$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Logement'
+	String get housing => 'Logement';
+
+	/// fr: 'Nourriture'
+	String get food => 'Nourriture';
+
+	/// fr: 'Transport'
+	String get transport => 'Transport';
+
+	/// fr: 'Factures'
+	String get utilities => 'Factures';
+
+	/// fr: 'Santé'
+	String get health => 'Santé';
+
+	/// fr: 'Éducation et enfants'
+	String get education => 'Éducation et enfants';
+
+	/// fr: 'Famille et entraide'
+	String get family => 'Famille et entraide';
+
+	/// fr: 'Habillement'
+	String get clothing => 'Habillement';
+
+	/// fr: 'Sorties et loisirs'
+	String get leisure => 'Sorties et loisirs';
+
+	/// fr: 'Autre'
+	String get other => 'Autre';
+}
+
+// Path: finances.plan
+class Translations$finances$plan$fr {
+	Translations$finances$plan$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Mon plan du mois'
+	String get title => 'Mon plan du mois';
+
+	/// fr: 'Note ton revenu : ton plan se remplit tout seul.'
+	String get noIncome => 'Note ton revenu : ton plan se remplit tout seul.';
+
+	/// fr: 'fixe'
+	String get fixed => 'fixe';
+
+	/// fr: 'À donner : {amount}'
+	String toGive({required Object amount}) => 'À donner : ${amount}';
+
+	/// fr: 'Donné'
+	String get given => 'Donné';
+
+	/// fr: 'dont {amount} reportés'
+	String carried({required Object amount}) => 'dont ${amount} reportés';
+
+	/// fr: 'À mettre de côté : {amount}'
+	String toSave({required Object amount}) => 'À mettre de côté : ${amount}';
+
+	/// fr: 'Mis de côté'
+	String get saved => 'Mis de côté';
+
+	/// fr: 'Choisir un pourcentage'
+	String get choosePercent => 'Choisir un pourcentage';
+
+	/// fr: 'Rien de prévu ce mois'
+	String get nothingPlanned => 'Rien de prévu ce mois';
+
+	/// fr: 'Payé'
+	String get paid => 'Payé';
+
+	/// fr: 'Non réparti'
+	String get unassigned => 'Non réparti';
+
+	/// fr: 'Tu prévois {amount} de plus que ton revenu.'
+	String overIncome({required Object amount}) => 'Tu prévois ${amount} de plus que ton revenu.';
+
+	/// fr: 'Plan conseillé'
+	String get advised => 'Plan conseillé';
+
+	/// fr: 'Au-dessus du repère'
+	String get aboveBenchmark => 'Au-dessus du repère';
+
+	/// fr: 'À donner ce mois'
+	String get titheToGive => 'À donner ce mois';
+
+	/// fr: 'Prévu'
+	String get planned => 'Prévu';
+
+	/// fr: 'Dépensé'
+	String get spent => 'Dépensé';
+
+	/// fr: 'Reste'
+	String get left => 'Reste';
+
+	/// fr: 'Noter {amount}'
+	String note({required Object amount}) => 'Noter ${amount}';
+
+	/// fr: 'Noter un montant'
+	String get noteAmount => 'Noter un montant';
+
+	/// fr: 'Modifier l'enveloppe'
+	String get editEnvelope => 'Modifier l\'enveloppe';
+
+	/// fr: 'Changer le pourcentage'
+	String get changePercent => 'Changer le pourcentage';
+
+	/// fr: 'Changer le montant de ce mois'
+	String get changeMonth => 'Changer le montant de ce mois';
+
+	/// fr: 'Revenir au montant automatique'
+	String get backToAuto => 'Revenir au montant automatique';
+
+	/// fr: 'Montant changé pour ce mois seulement'
+	String get adjustedHint => 'Montant changé pour ce mois seulement';
+
+	/// fr: '{percent} de ton revenu du mois'
+	String autoHint({required Object percent}) => '${percent} de ton revenu du mois';
+
+	/// fr: 'Montant fixe chaque mois'
+	String get fixedHint => 'Montant fixe chaque mois';
+
+	/// fr: 'Prévu à la main, mois par mois'
+	String get manualHint => 'Prévu à la main, mois par mois';
+
+	/// fr: 'Toujours un dixième de ton revenu'
+	String get titheHint => 'Toujours un dixième de ton revenu';
+
+	/// fr: 'Ton offrande'
+	String get offeringTitle => 'Ton offrande';
+
+	/// fr: 'Ton épargne'
+	String get savingTitle => 'Ton épargne';
+
+	/// fr: 'Pourcentage de ton revenu'
+	String get percentLabel => 'Pourcentage de ton revenu';
+
+	/// fr: 'soit {amount} ce mois'
+	String percentWorth({required Object amount}) => 'soit ${amount} ce mois';
+
+	/// fr: 'Proposé d'après ton objectif « Offrandes » du compte rendu'
+	String get percentFromGoal => 'Proposé d\'après ton objectif « Offrandes » du compte rendu';
+
+	/// fr: 'Entre 0 et 100.'
+	String get percentInvalid => 'Entre 0 et 100.';
+
+	/// fr: 'Pourcentage enregistré'
+	String get percentSaved => 'Pourcentage enregistré';
+
+	/// fr: 'Montant du mois enregistré'
+	String get monthSaved => 'Montant du mois enregistré';
+}
+
+// Path: finances.envelopeForm
+class Translations$finances$envelopeForm$fr {
+	Translations$finances$envelopeForm$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Nouvelle enveloppe'
+	String get addTitle => 'Nouvelle enveloppe';
+
+	/// fr: 'Modifier l'enveloppe'
+	String get editTitle => 'Modifier l\'enveloppe';
+
+	/// fr: 'Donne un nom à l'enveloppe.'
+	String get nameRequired => 'Donne un nom à l\'enveloppe.';
+
+	/// fr: 'Catégorie'
+	String get category => 'Catégorie';
+
+	/// fr: 'Proposée d'après le nom'
+	String get suggested => 'Proposée d\'après le nom';
+
+	/// fr: 'Prévu chaque mois'
+	String get share => 'Prévu chaque mois';
+
+	/// fr: '% du revenu'
+	String get sharePercent => '% du revenu';
+
+	/// fr: 'Montant fixe'
+	String get shareFixed => 'Montant fixe';
+
+	/// fr: 'À la main'
+	String get shareManual => 'À la main';
+
+	/// fr: 'Entre 1 et 100.'
+	String get percentInvalid => 'Entre 1 et 100.';
+
+	/// fr: 'Montant de chaque mois'
+	String get amountLabel => 'Montant de chaque mois';
+
+	/// fr: 'Tu écris toi-même le montant prévu, mois par mois.'
+	String get manualHint => 'Tu écris toi-même le montant prévu, mois par mois.';
+
+	/// fr: 'Le montant suivra ton revenu de chaque mois.'
+	String get noIncomeWorth => 'Le montant suivra ton revenu de chaque mois.';
+
+	/// fr: 'Archiver l'enveloppe'
+	String get archive => 'Archiver l\'enveloppe';
+
+	/// fr: 'Archiver « {name} » ?'
+	String archiveConfirm({required Object name}) => 'Archiver « ${name} » ?';
+
+	/// fr: 'Ses dépenses restent dans leurs mois. Elle ne sera plus proposée.'
+	String get archiveText => 'Ses dépenses restent dans leurs mois. Elle ne sera plus proposée.';
+
+	/// fr: 'Enveloppe archivée'
+	String get archived => 'Enveloppe archivée';
+
+	/// fr: 'Enveloppe enregistrée'
+	String get saved => 'Enveloppe enregistrée';
+
+	/// fr: 'Les mois passés gardent ce qu'ils prévoyaient.'
+	String get pastHint => 'Les mois passés gardent ce qu\'ils prévoyaient.';
+}
+
+// Path: finances.advice
+class Translations$finances$advice$fr {
+	Translations$finances$advice$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Repère : {percent} au plus de ton revenu.'
+	String benchmarkMax({required Object percent}) => 'Repère : ${percent} au plus de ton revenu.';
+
+	/// fr: 'Repère : {low} à {high} de ton revenu.'
+	String benchmarkRange({required Object low, required Object high}) => 'Repère : ${low} à ${high} de ton revenu.';
+
+	/// fr: 'Repère : {percent} au plus pour toutes tes envies (sorties, habillement).'
+	String benchmarkWants({required Object percent}) => 'Repère : ${percent} au plus pour toutes tes envies (sorties, habillement).';
+
+	/// fr: 'Souvent 10 à 15 % du revenu ; plus quand le revenu est petit.'
+	String get benchmarkFood => 'Souvent 10 à 15 % du revenu ; plus quand le revenu est petit.';
+
+	/// fr: 'Source : Ramsey Solutions.'
+	String get sourceRamsey => 'Source : Ramsey Solutions.';
+
+	/// fr: 'Source : Ramsey Solutions. Au-delà de 30 %, un foyer est dit « en surcharge » (norme HUD, États-Unis).'
+	String get sourceHousing => 'Source : Ramsey Solutions. Au-delà de 30 %, un foyer est dit « en surcharge » (norme HUD, États-Unis).';
+
+	/// fr: 'Source : la règle 50/30/20 d'E. Warren et A. Warren Tyagi, « All Your Worth » (2005).'
+	String get sourceWants => 'Source : la règle 50/30/20 d\'E. Warren et A. Warren Tyagi, « All Your Worth » (2005).';
+
+	/// fr: 'Repère courant, sans source unique.'
+	String get sourceFood => 'Repère courant, sans source unique.';
+
+	/// fr: 'Ce sont des repères d'auteurs, surtout nord-américains : adapte-les à ta réalité.'
+	String get disclaimer => 'Ce sont des repères d\'auteurs, surtout nord-américains : adapte-les à ta réalité.';
+
+	/// fr: 'Donner'
+	String get give => 'Donner';
+
+	/// fr: 'Épargner'
+	String get save => 'Épargner';
+
+	/// fr: 'Vivre'
+	String get live => 'Vivre';
+
+	/// fr: 'repère {percent}'
+	String benchmark({required Object percent}) => 'repère ${percent}';
+
+	/// fr: 'Pour vivre : {needs} pour les besoins, {wants} pour les envies (sorties, habillement).'
+	String needsWants({required Object needs, required Object wants}) => 'Pour vivre : ${needs} pour les besoins, ${wants} pour les envies (sorties, habillement).';
+
+	/// fr: 'Repère 50/30/20 : 50 % pour les besoins, 30 % pour les envies, 20 % pour l'épargne.'
+	String get rule503020 => 'Repère 50/30/20 : 50 % pour les besoins, 30 % pour les envies, 20 % pour l\'épargne.';
+
+	/// fr: 'Repère 10 · 10 · 80 : donner 10 %, épargner 10 %, vivre avec 80 %.'
+	String get rule101080 => 'Repère 10 · 10 · 80 : donner 10 %, épargner 10 %, vivre avec 80 %.';
+
+	/// fr: 'Tu prévois d'épargner moins de {percent} : même un petit pas de plus compte.'
+	String saveMore({required Object percent}) => 'Tu prévois d\'épargner moins de ${percent} : même un petit pas de plus compte.';
+
+	/// fr: 'Comprendre ces repères'
+	String get understand => 'Comprendre ces repères';
+
+	/// fr: 'Un plan conseillé pour ton revenu ?'
+	String get offerTitle => 'Un plan conseillé pour ton revenu ?';
+
+	/// fr: 'Ton revenu réparti entre tes enveloppes d'après des repères reconnus. Tu changes ce que tu veux avant d'appliquer.'
+	String get offerText => 'Ton revenu réparti entre tes enveloppes d\'après des repères reconnus. Tu changes ce que tu veux avant d\'appliquer.';
+
+	/// fr: 'Voir le plan conseillé'
+	String get offerSee => 'Voir le plan conseillé';
+
+	/// fr: 'Plus tard'
+	String get offerLater => 'Plus tard';
+
+	/// fr: 'Une façon de répartir tout ton revenu du mois. Change ce que tu veux, puis applique.'
+	String get advisedIntro => 'Une façon de répartir tout ton revenu du mois. Change ce que tu veux, puis applique.';
+
+	/// fr: 'Total'
+	String get total => 'Total';
+
+	/// fr: 'Le total dépasse 100 % : retire {percent}.'
+	String over100({required Object percent}) => 'Le total dépasse 100 % : retire ${percent}.';
+
+	/// fr: 'Appliquer'
+	String get apply => 'Appliquer';
+
+	/// fr: 'Plan appliqué'
+	String get applied => 'Plan appliqué';
+
+	/// fr: 'Le plan conseillé répartit le revenu du mois : note d'abord le tien.'
+	String get needIncome => 'Le plan conseillé répartit le revenu du mois : note d\'abord le tien.';
+
+	/// fr: 'Noter mon revenu'
+	String get noteIncome => 'Noter mon revenu';
+
+	/// fr: 'Montant fixe gardé : {amount}'
+	String fixedKept({required Object amount}) => 'Montant fixe gardé : ${amount}';
+
+	/// fr: 'Pourcentage : {name}'
+	String percentFor({required Object name}) => 'Pourcentage : ${name}';
+}
+
+// Path: finances.categoryWords
+class Translations$finances$categoryWords$fr {
+	Translations$finances$categoryWords$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	List<String> get housing => [
+		'loyer',
+		'maison',
+		'logement',
+		'bail',
+		'appartement',
+		'habitation',
+	];
+	List<String> get food => [
+		'nourriture',
+		'repas',
+		'marché',
+		'courses',
+		'alimentation',
+		'ration',
+		'manger',
+	];
+	List<String> get transport => [
+		'transport',
+		'taxi',
+		'carburant',
+		'essence',
+		'moto',
+		'voiture',
+		'bus',
+	];
+	List<String> get utilities => [
+		'facture',
+		'eau',
+		'électricité',
+		'courant',
+		'téléphone',
+		'internet',
+		'forfait',
+		'gaz',
+	];
+	List<String> get health => [
+		'santé',
+		'médicament',
+		'hôpital',
+		'pharmacie',
+		'soins',
+		'médecin',
+	];
+	List<String> get education => [
+		'école',
+		'scolarité',
+		'éducation',
+		'enfant',
+		'études',
+		'formation',
+		'livres',
+		'fournitures',
+	];
+	List<String> get family => [
+		'famille',
+		'parents',
+		'entraide',
+		'soutien',
+	];
+	List<String> get clothing => [
+		'habit',
+		'vêtement',
+		'habillement',
+		'chaussure',
+		'couture',
+		'tenue',
+	];
+	List<String> get leisure => [
+		'sortie',
+		'loisir',
+		'restaurant',
+		'cinéma',
+		'vacances',
+		'voyage',
+		'détente',
+	];
+}
+
+// Path: finances.export
+class Translations$finances$export$fr {
+	Translations$finances$export$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Exporter en PDF'
+	String get title => 'Exporter en PDF';
+
+	/// fr: 'Semaine, mois ou année'
+	String get tileText => 'Semaine, mois ou année';
+
+	/// fr: 'Exporter mon bilan'
+	String get screenTitle => 'Exporter mon bilan';
+
+	/// fr: 'Semaine'
+	String get week => 'Semaine';
+
+	/// fr: 'Mois'
+	String get month => 'Mois';
+
+	/// fr: 'Année'
+	String get year => 'Année';
+
+	/// fr: 'Période précédente'
+	String get previous => 'Période précédente';
+
+	/// fr: 'Période suivante'
+	String get next => 'Période suivante';
+
+	/// fr: 'Le PDF porte toujours tes montants : c'est ton document.'
+	String get amountsHint => 'Le PDF porte toujours tes montants : c\'est ton document.';
+
+	/// fr: 'Un mois de cette période n'a pas pu être lu. Réessaie quand tu as du réseau.'
+	String get missing => 'Un mois de cette période n\'a pas pu être lu. Réessaie quand tu as du réseau.';
+
+	/// fr: 'Aucun mouvement sur cette période.'
+	String get empty => 'Aucun mouvement sur cette période.';
+
+	/// fr: '(one) {{n} mouvement} (other) {{n} mouvements}'
+	String entriesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: '${n} mouvement',
+		other: '${n} mouvements',
+	);
+
+	late final Translations$finances$export$doc$fr doc = Translations$finances$export$doc$fr.internal(_root);
 }
 
 // Path: journey.groups
@@ -9807,6 +10985,78 @@ class Translations$bible$v2$aroundPage$fr {
 
 	/// fr: 'Apprendre par cœur'
 	String get learn => 'Apprendre par cœur';
+}
+
+// Path: finances.wisdom.themes
+class Translations$finances$wisdom$themes$fr {
+	Translations$finances$wisdom$themes$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Tout'
+	String get all => 'Tout';
+
+	/// fr: 'Le cœur'
+	String get heart => 'Le cœur';
+
+	/// fr: 'Donner'
+	String get give => 'Donner';
+
+	/// fr: 'Épargner'
+	String get save => 'Épargner';
+
+	/// fr: 'Dépenser'
+	String get spend => 'Dépenser';
+
+	/// fr: 'Dettes'
+	String get debt => 'Dettes';
+}
+
+// Path: finances.export.doc
+class Translations$finances$export$doc$fr {
+	Translations$finances$export$doc$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Bilan financier'
+	String get title => 'Bilan financier';
+
+	/// fr: 'Résumé'
+	String get summary => 'Résumé';
+
+	/// fr: 'Fiche ZTF · Finances'
+	String get ztf => 'Fiche ZTF · Finances';
+
+	/// fr: 'Le plan face au réel'
+	String get plan => 'Le plan face au réel';
+
+	/// fr: 'Dépensé par enveloppe'
+	String get byEnvelope => 'Dépensé par enveloppe';
+
+	/// fr: 'Épargne et dettes'
+	String get savingsDebts => 'Épargne et dettes';
+
+	/// fr: 'Remboursé sur la période'
+	String get debtsRepaid => 'Remboursé sur la période';
+
+	/// fr: 'Mois par mois'
+	String get byMonth => 'Mois par mois';
+
+	/// fr: 'Mois'
+	String get monthColumn => 'Mois';
+
+	/// fr: 'Total'
+	String get total => 'Total';
+
+	/// fr: 'Nature'
+	String get kind => 'Nature';
+
+	/// fr: 'Détail'
+	String get detail => 'Détail';
 }
 
 // Path: journey.steps.firstReport
@@ -11249,6 +12499,10 @@ extension on Translations {
 			'authorities.makeMakerText' => ({required Object name}) => '${name} sera prévenu.',
 			'authorities.makeMakerTextFormer' => ({required Object name, required Object former}) => '${name} sera prévenu. ${former} reste parmi tes autorités.',
 			'authorities.madeMaker' => ({required Object name}) => '${name} est maintenant ton faiseur de disciples.',
+			'authorities.financeSharing.title' => 'Partager mon bilan financier',
+			'authorities.financeSharing.help' => ({required Object name}) => '${name} voit le bilan de ton mois en pourcentages et en oui ou non : jamais un montant, une dépense ni un créancier.',
+			'authorities.financeSharing.on' => ({required Object name}) => 'Ton bilan financier est partagé avec ${name}.',
+			'authorities.financeSharing.off' => ({required Object name}) => '${name} ne voit plus ton bilan financier.',
 			'members.username' => 'Pseudo',
 			'members.usernameHint' => 'prenom.nom',
 			'members.usernameHelp' => 'C\'est ainsi que les autres membres te trouveront.',
@@ -11694,12 +12948,12 @@ extension on Translations {
 			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '${price} par an, soit ${perMonth} par mois',
 			'premium.welcome.subscribeAt' => ({required Object price}) => 'S\'abonner · ${price}',
 			'premium.welcome.later' => 'Plus tard',
+			_ => null,
+		} ?? switch (path) {
 			'premium.welcome.yearText' => 'Ta fidélité et tes moments forts, à garder.',
 			'premium.welcome.statsText' => 'Leur évolution, semaine après semaine.',
 			'premium.welcome.offlineText' => 'Écoute les messages partout.',
 			'premium.welcome.supportText' => 'L\'app vit et grandit pour toute la communauté.',
-			_ => null,
-		} ?? switch (path) {
 			'homeWidget.title' => 'Aujourd\'hui',
 			'homeWidget.done' => 'Fait',
 			'homeWidget.todo' => 'À remplir',
@@ -12208,12 +13462,12 @@ extension on Translations {
 			'bible.listen.families.apostolic' => 'Actes et Épîtres',
 			'bible.listen.families.revelation' => 'Apocalypse',
 			'bible.listen.back15' => 'Reculer de 15 secondes',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.forward15' => 'Avancer de 15 secondes',
 			'bible.listen.previousChapter' => 'Chapitre précédent',
 			'bible.listen.nextChapter' => 'Chapitre suivant',
 			'bible.listen.play' => 'Écouter',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.pause' => 'Pause',
 			'bible.listen.creditHint' => 'Ouvrir le site de Trésorsonore',
 			'bible.listen.progress' => 'Progression du chapitre',
@@ -12456,6 +13710,12 @@ extension on Translations {
 			'disciples.withGoals' => ({required Object items, required Object percent}) => '${items} · objectifs ${percent} %',
 			'disciples.noReportDay' => ({required Object date}) => '${date} · pas de compte rendu',
 			'disciples.noReportDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} jour sans compte rendu', other: '${n} jours sans compte rendu', ), 
+			'disciples.finances.title' => 'Finances du mois',
+			'disciples.finances.commitments' => ({required Object list}) => 'Engagements : ${list}',
+			'disciples.finances.budget' => 'budget',
+			'disciples.finances.tithe' => 'dîme',
+			'disciples.finances.offering' => 'offrande',
+			'disciples.finances.separator' => ', ',
 			'weekStory.title' => 'Ta semaine avec Dieu',
 			'weekStory.range' => ({required Object from, required Object to}) => 'Du ${from} au ${to}',
 			'weekStory.intro' => 'Revois ce que tu as vécu avec le Seigneur cette semaine.',
@@ -12716,6 +13976,8 @@ extension on Translations {
 			'teachings.showResults' => 'Afficher',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'Jour ${day}, message ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} min',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} h ${m}',
 			'teachings.left' => ({required Object time}) => 'Reste ${time}',
 			'teachings.nowPlaying' => 'En cours',
@@ -12726,8 +13988,6 @@ extension on Translations {
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} édition', other: '${n} éditions', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Voir le message de ${name}', other: 'Voir les ${n} messages de ${name}', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '1 autre message, hors de cette édition', other: '${n} autres messages, hors de cette édition', ), 
-			_ => null,
-		} ?? switch (path) {
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Télécharger ce message', other: 'Télécharger les ${n} messages', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Télécharger le message qui manque', other: 'Télécharger les ${n} messages qui manquent', ), 
 			'teachings.batchTitle' => 'Garder sur ton téléphone ?',
@@ -12899,6 +14159,425 @@ extension on Translations {
 			'souls.prayerTitle' => 'Prie pour une âme',
 			'souls.prayerBody' => 'Prends un moment pour prier pour la personne du jour.',
 			'souls.prayerChannel' => 'Prière pour les âmes',
+			'finances.reminderTitle' => 'Ton bilan financier',
+			'finances.reminderBody' => 'Le mois s\'achève : prends deux minutes pour faire ton bilan devant Dieu.',
+			'finances.reminderChannel' => 'Bilan financier du mois',
+			'finances.title' => 'Mes finances',
+			'finances.moreSubtitle' => 'Dîme, budget, épargne et dettes',
+			'finances.stepOf' => ({required Object n, required Object total}) => 'Étape ${n} sur ${total}',
+			'finances.next' => 'Suivant',
+			'finances.commit' => 'Je m\'engage',
+			'finances.committed' => 'Tes engagements sont enregistrés. Que Dieu te fortifie !',
+			'finances.stepGive' => 'Donner à Dieu',
+			'finances.giveIntro' => 'Je rends à Dieu ce qui lui revient, sur tous mes revenus.',
+			'finances.tithe' => 'Je donne la dîme',
+			'finances.titheHint' => '10 % de tous mes revenus',
+			'finances.offering' => 'J\'ajoute une offrande',
+			'finances.offeringHint' => 'Au-delà de la dîme, selon ce que Dieu met à cœur',
+			'finances.verseGive' => '« Apportez à la maison du trésor toutes les dîmes… Mettez-moi de la sorte à l\'épreuve, dit l\'Éternel des armées. »',
+			'finances.verseGiveRef' => 'Malachie 3.10',
+			'finances.stepSave' => 'Épargne',
+			'finances.saveIntro' => 'Je mets de côté une part de chaque revenu.',
+			'finances.hasSavings' => 'J\'ai déjà une épargne',
+			'finances.savingsStart' => 'Montant épargné aujourd\'hui',
+			'finances.savingsTarget' => 'Part de mes revenus à épargner',
+			'finances.noTarget' => 'Pas encore',
+			'finances.verseSave' => '« De précieux trésors et de l\'huile sont dans la demeure du sage ; mais l\'homme insensé les engloutit. »',
+			'finances.verseSaveRef' => 'Proverbes 21.20',
+			'finances.stepDebts' => 'Dettes',
+			'finances.debtsIntro' => 'Je sors de mes dettes, une après l\'autre, la plus petite d\'abord.',
+			'finances.inDebt' => 'J\'ai des dettes en ce moment',
+			'finances.verseDebts' => '« Ne devez rien à personne, si ce n\'est de vous aimer les uns les autres. »',
+			'finances.verseDebtsRef' => 'Romains 13.8',
+			'finances.stepBudget' => 'Budget et devise',
+			'finances.budgetIntro' => 'Chaque mois, je prévois ce que je vais dépenser, enveloppe par enveloppe.',
+			'finances.budget' => 'Je tiens un budget chaque mois',
+			'finances.currency' => 'Devise',
+			'finances.currencyHint' => 'Elle ne changera plus une fois tes premiers montants notés.',
+			'finances.invalidAmount' => 'Écris un montant valide.',
+			'finances.envelopes.housing' => 'Logement',
+			'finances.envelopes.food' => 'Nourriture',
+			'finances.envelopes.transport' => 'Transport',
+			'finances.envelopes.health' => 'Santé',
+			'finances.envelopes.family' => 'Famille',
+			'finances.envelopes.education' => 'Éducation',
+			'finances.envelopes.other' => 'Autres',
+			'finances.envelopes.utilities' => 'Factures',
+			'finances.envelopes.leisure' => 'Sorties',
+			'finances.percent' => ({required Object n}) => '${n} %',
+			'finances.income' => 'Revenus',
+			'finances.titheDue' => 'Dîme due ce mois',
+			'finances.titheAhead' => 'Dîme : en avance',
+			'finances.titheGiven' => 'Dîme donnée',
+			'finances.offeringGiven' => 'Offrande',
+			'finances.faithful' => 'Fidèle dans la dîme',
+			'finances.left' => ({required Object amount}) => 'Reste ${amount}',
+			'finances.over' => ({required Object amount}) => 'Dépassé de ${amount}',
+			'finances.plannedTitle' => ({required Object name}) => 'Prévu pour « ${name} »',
+			'finances.plannedLabel' => 'Montant prévu ce mois',
+			'finances.addEnvelope' => 'Ajouter une enveloppe',
+			'finances.envelopeName' => 'Nom de l\'enveloppe',
+			'finances.savingsTitle' => 'Épargne',
+			'finances.savedThisMonth' => ({required Object percent}) => '${percent} de tes revenus ce mois',
+			'finances.savingsGoal' => ({required Object percent}) => 'Objectif : ${percent}',
+			'finances.savingsBalance' => 'Total épargné',
+			'finances.entriesTitle' => 'Mouvements',
+			'finances.noEntries' => 'Aucun mouvement ce mois. Touche + pour noter un revenu, une dîme ou une dépense.',
+			'finances.addEntry' => 'Noter un mouvement',
+			'finances.editEntry' => 'Modifier le mouvement',
+			'finances.amount' => 'Montant',
+			'finances.day' => 'Jour',
+			'finances.envelope' => 'Enveloppe',
+			'finances.note' => 'Note (facultatif)',
+			'finances.deleteEntry' => 'Supprimer',
+			'finances.deleteConfirm' => 'Supprimer ce mouvement ?',
+			'finances.deleted' => 'Mouvement supprimé',
+			'finances.added' => 'C\'est noté !',
+			'finances.hide' => 'Masquer les montants',
+			'finances.show' => 'Afficher les montants',
+			'finances.lock' => ({required Object method}) => 'Verrouiller avec ${method}',
+			'finances.lockedTitle' => 'Tes finances sont verrouillées',
+			'finances.unlock' => 'Déverrouiller',
+			'finances.unlockReason' => 'Ouvre tes finances',
+			'finances.reminder' => 'Rappel du bilan en fin de mois',
+			'finances.commitments' => 'Mes engagements',
+			'finances.previousMonth' => 'Mois précédent',
+			'finances.nextMonth' => 'Mois suivant',
+			'finances.noEnvelope' => 'Ajoute d\'abord une enveloppe.',
+			'finances.kinds.income' => 'Revenu',
+			'finances.kinds.tithe' => 'Dîme',
+			'finances.kinds.offering' => 'Offrande',
+			'finances.kinds.expense' => 'Dépense',
+			'finances.kinds.saving' => 'Épargne',
+			'finances.kinds.withdrawal' => 'Retrait',
+			'finances.debtsTitle' => 'Dettes',
+			'finances.debtsLeft' => 'Reste à rembourser',
+			'finances.nextDebt' => ({required Object name}) => 'Prochaine à rembourser : ${name}',
+			'finances.noDebts' => 'Aucune dette notée. Que Dieu te garde libre !',
+			'finances.addDebt' => 'Ajouter une dette',
+			'finances.editDebt' => 'Modifier la dette',
+			'finances.creditor' => 'À qui',
+			'finances.debtAmount' => 'Montant emprunté',
+			'finances.startedOn' => 'Depuis le',
+			'finances.dueOn' => 'À rembourser avant le',
+			'finances.noDueOn' => 'Pas de date',
+			'finances.debtNote' => 'Note (facultatif)',
+			'finances.deleteDebt' => 'Supprimer la dette',
+			'finances.deleteDebtConfirm' => 'Supprimer cette dette et ses remboursements ?',
+			'finances.debtSaved' => 'Dette enregistrée',
+			'finances.pay' => 'Noter un remboursement',
+			'finances.payTitle' => ({required Object name}) => 'Remboursement à ${name}',
+			'finances.payLabel' => 'Montant remboursé',
+			'finances.paid' => ({required Object paid, required Object amount}) => '${paid} remboursés sur ${amount}',
+			'finances.debtLeft' => ({required Object amount}) => 'Reste ${amount}',
+			'finances.dueBy' => ({required Object date}) => 'Avant le ${date}',
+			'finances.closedDebts' => ({required Object n}) => 'Soldées (${n})',
+			'finances.debtClosed' => 'Dette soldée ! Gloire à Dieu 🎉',
+			'finances.tooLarge' => 'C\'est plus que ce qui reste à rembourser.',
+			'finances.stepsTitle' => 'Les 6 étapes pour sortir des dettes',
+			'finances.stepsDone' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} étape sur 6', other: '${n} étapes sur 6', ), 
+			'finances.debtSteps.list' => 'Lister toutes mes dettes',
+			'finances.debtSteps.pray' => 'Prier pour chacune',
+			'finances.debtSteps.repent' => 'Me repentir de ce qui m\'y a conduit',
+			'finances.debtSteps.means' => 'Prier pour les moyens de rembourser',
+			'finances.debtSteps.plan' => 'Planifier les remboursements',
+			'finances.debtSteps.repay' => 'Rembourser une dette après l\'autre',
+			'finances.flowTitle' => 'Entrées et sorties',
+			'finances.flowIn' => 'Entrées',
+			'finances.flowOut' => 'Sorties',
+			'finances.flowGiven' => 'Donné à Dieu',
+			'finances.flowSpent' => 'Dépensé',
+			'finances.flowSaved' => 'Mis de côté',
+			'finances.flowBalance' => 'Reste ce mois',
+			'finances.flowOver' => 'Tes sorties dépassent tes entrées ce mois.',
+			'finances.flowTrend' => 'Ces derniers mois',
+			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month} : entrées ${incoming}, sorties ${outgoing}',
+			'finances.titheDoneTitle' => 'Dîme rendue en entier !',
+			'finances.amen' => 'Amen',
+			'finances.report.title' => ({required Object month}) => 'Bilan de ${month}',
+			'finances.report.textTitle' => ({required Object month}) => 'Mon bilan financier · ${month}',
+			'finances.report.line' => ({required Object label, required Object value}) => '${label} : ${value}',
+			'finances.report.given' => 'Donné à Dieu',
+			'finances.report.faithful' => 'Fidèle dans la dîme',
+			'finances.report.offering' => 'Offrande',
+			'finances.report.savings' => 'Épargne',
+			'finances.report.debts' => 'Dettes',
+			'finances.report.budget' => 'Budget tenu',
+			'finances.report.yes' => 'oui',
+			'finances.report.no' => 'non',
+			'finances.report.noIncome' => 'pas de revenu',
+			'finances.report.noBudget' => 'pas de budget',
+			'finances.report.savedYes' => ({required Object percent}) => 'oui (${percent})',
+			'finances.report.debtsDown' => 'en baisse',
+			'finances.report.debtsSame' => 'pas de remboursement ce mois',
+			'finances.report.noDebt' => 'aucune dette',
+			'finances.report.income' => 'Revenus',
+			'finances.report.tithe' => 'Dîme',
+			'finances.report.saved' => 'Épargné',
+			'finances.report.withAmounts' => 'Inclure les montants',
+			'finances.report.withAmountsHint' => 'Éteint, seuls les pourcentages et les oui ou non sont partagés.',
+			'finances.report.share' => 'Partager',
+			'finances.report.asImage' => 'En image',
+			'finances.report.asText' => 'En texte',
+			'finances.report.brand' => 'CMFI Connect · Mes finances',
+			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} soldée', other: '${n} soldées', ), 
+			'finances.seeReport' => 'Voir le bilan du mois',
+			'finances.wisdom.title' => 'Sagesse financière',
+			'finances.wisdom.intro' => 'Des principes éprouvés, tirés de la Bible et de grands auteurs, dits avec nos mots : pour donner fidèlement, épargner, sortir des dettes et bien gérer.',
+			'finances.wisdom.today' => 'Principe du jour',
+			'finances.wisdom.todayLine' => ({required Object title}) => 'Aujourd\'hui : ${title}',
+			'finances.wisdom.themes.all' => 'Tout',
+			'finances.wisdom.themes.heart' => 'Le cœur',
+			'finances.wisdom.themes.give' => 'Donner',
+			'finances.wisdom.themes.save' => 'Épargner',
+			'finances.wisdom.themes.spend' => 'Dépenser',
+			'finances.wisdom.themes.debt' => 'Dettes',
+			'finances.wisdom.inspiredBy' => ({required Object author}) => 'Inspiré de ${author}',
+			'finances.wisdom.inApp' => 'Dans l\'app',
+			'finances.wisdom.source' => 'Versets : Louis Segond 1910',
+			'finances.wisdom.titles.0' => 'Tout appartient à Dieu',
+			'finances.wisdom.titles.1' => 'Dieu d\'abord',
+			'finances.wisdom.titles.2' => 'Donner avec joie',
+			'finances.wisdom.titles.3' => 'Mets de côté juste après Dieu',
+			'finances.wisdom.titles.4' => 'Un coussin pour les imprévus',
+			'finances.wisdom.titles.5' => 'Les petites sommes comptent',
+			'finances.wisdom.titles.6' => 'Chaque franc a sa mission',
+			'finances.wisdom.titles.7' => 'Vivre en dessous de ses moyens',
+			'finances.wisdom.titles.8' => 'Plus de nouvelle dette',
+			'finances.wisdom.titles.9' => 'La boule de neige',
+			'finances.wisdom.titles.10' => 'Le contentement',
+			'finances.wisdom.titles.11' => 'Gagne, épargne, donne',
+			'finances.wisdom.texts.0' => 'Tu n\'es pas propriétaire de ton argent, tu en es l\'intendant. Ce que tu gagnes t\'est confié par Dieu, et chaque dépense est une décision prise en son nom. Gérer avec soin, c\'est déjà l\'adorer.',
+			'finances.wisdom.texts.1' => 'Le jour où un revenu arrive, mets d\'abord la dîme à part, avant le loyer, avant les courses. Ce qu\'on donne en premier dit à qui l\'on fait confiance ; ce qu\'on donne avec les restes finit souvent par manquer.',
+			'finances.wisdom.texts.2' => 'Dieu regarde le cœur plus que le montant. R. G. LeTourneau, industriel américain, a fini par donner 90 % de ses revenus ; il aimait dire que la pelle de Dieu est plus grande que la sienne. Donne librement, comme on sème.',
+			'finances.wisdom.texts.3' => 'Premier secret de L\'homme le plus riche de Babylone : une part de tout ce que tu gagnes doit te rester. Après Dieu, mets de côté une part fixe de chaque revenu, avant de dépenser. Ce qui reste se dépense ; ce qui est mis de côté grandit.',
+			'finances.wisdom.texts.4' => 'Une panne, une maladie, un deuil : l\'imprévu finit toujours par arriver. Mets de côté, petit à petit, un mois de dépenses, puis trois. Avec ce coussin, l\'imprévu ne devient plus une dette.',
+			'finances.wisdom.texts.5' => '« Prends garde aux petites dépenses : une petite fuite coule un grand navire », écrivait Benjamin Franklin. Un café chaque jour, un abonnement inutile… et, à l\'inverse, une petite somme mise de côté chaque semaine. Les deux s\'additionnent.',
+			'finances.wisdom.texts.6' => 'Avant que le mois commence, donne une mission à chaque franc : la dîme, l\'épargne, le logement, la nourriture… jusqu\'à ce que rien ne reste sans destination. Un budget n\'est pas une prison : c\'est une décision prise à l\'avance, à tête reposée.',
+			'finances.wisdom.texts.7' => 'La plupart des gens aisés vivent plus simplement qu\'on ne l\'imagine : ils dépensent moins qu\'ils ne gagnent, longtemps, sans chercher à paraître. Règle ton train de vie non sur celui des autres, mais sur ce que tu as reçu.',
+			'finances.wisdom.texts.8' => 'Celui qui emprunte travaille pour celui qui prête. Commence par ne plus ajouter de dette : pas de nouveau crédit, pas d\'achat à payer plus tard. On ne sort pas d\'un trou en continuant de creuser.',
+			'finances.wisdom.texts.9' => 'Range tes dettes de la plus petite à la plus grande. Paie le minimum partout, et tout le reste sur la plus petite. Une fois soldée, ajoute ce que tu lui donnais à la suivante : la boule de neige grossit, et chaque victoire encourage la suivante.',
+			'finances.wisdom.texts.10' => 'Le contentement, ce n\'est pas tout avoir, mais être en paix avec ce que Dieu donne aujourd\'hui. Jeremiah Burroughs l\'appelait un « joyau rare » : il libère des achats qui promettent le bonheur et protège des dettes qui le volent.',
+			'finances.wisdom.texts.11' => 'John Wesley résumait l\'usage de l\'argent en trois mots d\'ordre : gagne tout ce que tu peux, honnêtement ; épargne tout ce que tu peux, sans gaspiller ; donne tout ce que tu peux. Le travail diligent nourrit les deux autres.',
+			'finances.wisdom.practices.0' => 'Note chaque mouvement : c\'est ton compte rendu d\'intendant.',
+			'finances.wisdom.practices.1' => 'Dès qu\'un revenu est noté, la dîme due s\'affiche : rends-la avant tout le reste.',
+			'finances.wisdom.practices.2' => 'Note aussi tes offrandes : elles comptent dans ton bilan du mois.',
+			'finances.wisdom.practices.3' => 'Fixe ton objectif d\'épargne dans « Mes engagements », et note chaque mise de côté comme « Épargne ».',
+			'finances.wisdom.practices.4' => 'Fais de ce coussin ta première épargne, et n\'y touche que pour un vrai imprévu (« Retrait »).',
+			'finances.wisdom.practices.5' => 'Regarde « Dépensé » dans « Entrées et sorties » : ce sont les petites lignes qui font les grosses sommes.',
+			'finances.wisdom.practices.6' => 'Au début du mois, donne un montant à chaque enveloppe ; le mois suivant les reprend.',
+			'finances.wisdom.practices.7' => 'Garde « Reste ce mois » au-dessus de zéro.',
+			'finances.wisdom.practices.8' => 'Dans « Dettes », coche la première des 6 étapes : « Lister toutes mes dettes ».',
+			'finances.wisdom.practices.9' => 'Dans « Dettes », la plus petite vient en premier : note chacun de tes remboursements.',
+			'finances.wisdom.practices.10' => 'Avant un achat qui n\'est dans aucune enveloppe, attends un jour et prie.',
+			'finances.wisdom.practices.11' => 'Chaque mois, ouvre ton bilan : donner, épargner et dépenser y sont sur la même page.',
+			'finances.wisdom.verses.0' => '« A l’Éternel la terre et ce qu’elle renferme, Le monde et ceux qui l’habitent! »',
+			'finances.wisdom.verses.1' => '« Honore l’Éternel avec tes biens, Et avec les prémices de tout ton revenu… »',
+			'finances.wisdom.verses.2' => '« Que chacun donne comme il l’a résolu en son cœur, sans tristesse ni contrainte; car Dieu aime celui qui donne avec joie. »',
+			'finances.wisdom.verses.3' => '« De précieux trésors et de l’huile sont dans la demeure du sage; Mais l’homme insensé les engloutit. »',
+			'finances.wisdom.verses.4' => '« Les fourmis, peuple sans force, Préparent en été leur nourriture… »',
+			'finances.wisdom.verses.5' => '« La richesse mal acquise diminue, Mais celui qui amasse peu à peu l’augmente. »',
+			'finances.wisdom.verses.6' => '« Car, lequel de vous, s’il veut bâtir une tour, ne s’assied d’abord pour calculer la dépense et voir s’il a de quoi la terminer… »',
+			'finances.wisdom.verses.7' => '« Puis il leur dit: Gardez-vous avec soin de toute avarice; car la vie d’un homme ne dépend pas de ses biens, fût-il dans l’abondance. »',
+			'finances.wisdom.verses.8' => '« Le riche domine sur les pauvres, Et celui qui emprunte est l’esclave de celui qui prête. »',
+			'finances.wisdom.verses.9' => '« Le méchant emprunte, et il ne rend pas; Le juste est compatissant, et il donne. »',
+			'finances.wisdom.verses.10' => '« C’est, en effet, une grande source de gain que la piété avec le contentement… »',
+			'finances.wisdom.verses.11' => '« Celui qui agit d’une main lâche s’appauvrit, Mais la main des diligents enrichit. »',
+			'finances.wisdom.refs.0' => 'Psaume 24.1',
+			'finances.wisdom.refs.1' => 'Proverbes 3.9',
+			'finances.wisdom.refs.2' => '2 Corinthiens 9.7',
+			'finances.wisdom.refs.3' => 'Proverbes 21.20',
+			'finances.wisdom.refs.4' => 'Proverbes 30.25',
+			'finances.wisdom.refs.5' => 'Proverbes 13.11',
+			'finances.wisdom.refs.6' => 'Luc 14.28',
+			'finances.wisdom.refs.7' => 'Luc 12.15',
+			'finances.wisdom.refs.8' => 'Proverbes 22.7',
+			'finances.wisdom.refs.9' => 'Psaume 37.21',
+			'finances.wisdom.refs.10' => '1 Timothée 6.6',
+			'finances.wisdom.refs.11' => 'Proverbes 10.4',
+			'finances.categories.housing' => 'Logement',
+			'finances.categories.food' => 'Nourriture',
+			'finances.categories.transport' => 'Transport',
+			'finances.categories.utilities' => 'Factures',
+			'finances.categories.health' => 'Santé',
+			'finances.categories.education' => 'Éducation et enfants',
+			'finances.categories.family' => 'Famille et entraide',
+			'finances.categories.clothing' => 'Habillement',
+			'finances.categories.leisure' => 'Sorties et loisirs',
+			'finances.categories.other' => 'Autre',
+			'finances.plan.title' => 'Mon plan du mois',
+			'finances.plan.noIncome' => 'Note ton revenu : ton plan se remplit tout seul.',
+			'finances.plan.fixed' => 'fixe',
+			'finances.plan.toGive' => ({required Object amount}) => 'À donner : ${amount}',
+			'finances.plan.given' => 'Donné',
+			'finances.plan.carried' => ({required Object amount}) => 'dont ${amount} reportés',
+			'finances.plan.toSave' => ({required Object amount}) => 'À mettre de côté : ${amount}',
+			'finances.plan.saved' => 'Mis de côté',
+			'finances.plan.choosePercent' => 'Choisir un pourcentage',
+			'finances.plan.nothingPlanned' => 'Rien de prévu ce mois',
+			'finances.plan.paid' => 'Payé',
+			'finances.plan.unassigned' => 'Non réparti',
+			'finances.plan.overIncome' => ({required Object amount}) => 'Tu prévois ${amount} de plus que ton revenu.',
+			'finances.plan.advised' => 'Plan conseillé',
+			'finances.plan.aboveBenchmark' => 'Au-dessus du repère',
+			'finances.plan.titheToGive' => 'À donner ce mois',
+			'finances.plan.planned' => 'Prévu',
+			'finances.plan.spent' => 'Dépensé',
+			'finances.plan.left' => 'Reste',
+			'finances.plan.note' => ({required Object amount}) => 'Noter ${amount}',
+			'finances.plan.noteAmount' => 'Noter un montant',
+			'finances.plan.editEnvelope' => 'Modifier l\'enveloppe',
+			'finances.plan.changePercent' => 'Changer le pourcentage',
+			'finances.plan.changeMonth' => 'Changer le montant de ce mois',
+			'finances.plan.backToAuto' => 'Revenir au montant automatique',
+			'finances.plan.adjustedHint' => 'Montant changé pour ce mois seulement',
+			'finances.plan.autoHint' => ({required Object percent}) => '${percent} de ton revenu du mois',
+			'finances.plan.fixedHint' => 'Montant fixe chaque mois',
+			'finances.plan.manualHint' => 'Prévu à la main, mois par mois',
+			'finances.plan.titheHint' => 'Toujours un dixième de ton revenu',
+			'finances.plan.offeringTitle' => 'Ton offrande',
+			'finances.plan.savingTitle' => 'Ton épargne',
+			'finances.plan.percentLabel' => 'Pourcentage de ton revenu',
+			'finances.plan.percentWorth' => ({required Object amount}) => 'soit ${amount} ce mois',
+			'finances.plan.percentFromGoal' => 'Proposé d\'après ton objectif « Offrandes » du compte rendu',
+			'finances.plan.percentInvalid' => 'Entre 0 et 100.',
+			'finances.plan.percentSaved' => 'Pourcentage enregistré',
+			'finances.plan.monthSaved' => 'Montant du mois enregistré',
+			'finances.envelopeForm.addTitle' => 'Nouvelle enveloppe',
+			'finances.envelopeForm.editTitle' => 'Modifier l\'enveloppe',
+			'finances.envelopeForm.nameRequired' => 'Donne un nom à l\'enveloppe.',
+			'finances.envelopeForm.category' => 'Catégorie',
+			'finances.envelopeForm.suggested' => 'Proposée d\'après le nom',
+			'finances.envelopeForm.share' => 'Prévu chaque mois',
+			'finances.envelopeForm.sharePercent' => '% du revenu',
+			'finances.envelopeForm.shareFixed' => 'Montant fixe',
+			'finances.envelopeForm.shareManual' => 'À la main',
+			'finances.envelopeForm.percentInvalid' => 'Entre 1 et 100.',
+			'finances.envelopeForm.amountLabel' => 'Montant de chaque mois',
+			'finances.envelopeForm.manualHint' => 'Tu écris toi-même le montant prévu, mois par mois.',
+			'finances.envelopeForm.noIncomeWorth' => 'Le montant suivra ton revenu de chaque mois.',
+			'finances.envelopeForm.archive' => 'Archiver l\'enveloppe',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => 'Archiver « ${name} » ?',
+			'finances.envelopeForm.archiveText' => 'Ses dépenses restent dans leurs mois. Elle ne sera plus proposée.',
+			'finances.envelopeForm.archived' => 'Enveloppe archivée',
+			'finances.envelopeForm.saved' => 'Enveloppe enregistrée',
+			'finances.envelopeForm.pastHint' => 'Les mois passés gardent ce qu\'ils prévoyaient.',
+			'finances.advice.benchmarkMax' => ({required Object percent}) => 'Repère : ${percent} au plus de ton revenu.',
+			'finances.advice.benchmarkRange' => ({required Object low, required Object high}) => 'Repère : ${low} à ${high} de ton revenu.',
+			'finances.advice.benchmarkWants' => ({required Object percent}) => 'Repère : ${percent} au plus pour toutes tes envies (sorties, habillement).',
+			'finances.advice.benchmarkFood' => 'Souvent 10 à 15 % du revenu ; plus quand le revenu est petit.',
+			'finances.advice.sourceRamsey' => 'Source : Ramsey Solutions.',
+			'finances.advice.sourceHousing' => 'Source : Ramsey Solutions. Au-delà de 30 %, un foyer est dit « en surcharge » (norme HUD, États-Unis).',
+			'finances.advice.sourceWants' => 'Source : la règle 50/30/20 d\'E. Warren et A. Warren Tyagi, « All Your Worth » (2005).',
+			'finances.advice.sourceFood' => 'Repère courant, sans source unique.',
+			'finances.advice.disclaimer' => 'Ce sont des repères d\'auteurs, surtout nord-américains : adapte-les à ta réalité.',
+			'finances.advice.give' => 'Donner',
+			'finances.advice.save' => 'Épargner',
+			'finances.advice.live' => 'Vivre',
+			'finances.advice.benchmark' => ({required Object percent}) => 'repère ${percent}',
+			'finances.advice.needsWants' => ({required Object needs, required Object wants}) => 'Pour vivre : ${needs} pour les besoins, ${wants} pour les envies (sorties, habillement).',
+			'finances.advice.rule503020' => 'Repère 50/30/20 : 50 % pour les besoins, 30 % pour les envies, 20 % pour l\'épargne.',
+			'finances.advice.rule101080' => 'Repère 10 · 10 · 80 : donner 10 %, épargner 10 %, vivre avec 80 %.',
+			'finances.advice.saveMore' => ({required Object percent}) => 'Tu prévois d\'épargner moins de ${percent} : même un petit pas de plus compte.',
+			'finances.advice.understand' => 'Comprendre ces repères',
+			'finances.advice.offerTitle' => 'Un plan conseillé pour ton revenu ?',
+			'finances.advice.offerText' => 'Ton revenu réparti entre tes enveloppes d\'après des repères reconnus. Tu changes ce que tu veux avant d\'appliquer.',
+			'finances.advice.offerSee' => 'Voir le plan conseillé',
+			'finances.advice.offerLater' => 'Plus tard',
+			'finances.advice.advisedIntro' => 'Une façon de répartir tout ton revenu du mois. Change ce que tu veux, puis applique.',
+			'finances.advice.total' => 'Total',
+			'finances.advice.over100' => ({required Object percent}) => 'Le total dépasse 100 % : retire ${percent}.',
+			'finances.advice.apply' => 'Appliquer',
+			'finances.advice.applied' => 'Plan appliqué',
+			'finances.advice.needIncome' => 'Le plan conseillé répartit le revenu du mois : note d\'abord le tien.',
+			_ => null,
+		} ?? switch (path) {
+			'finances.advice.noteIncome' => 'Noter mon revenu',
+			'finances.advice.fixedKept' => ({required Object amount}) => 'Montant fixe gardé : ${amount}',
+			'finances.advice.percentFor' => ({required Object name}) => 'Pourcentage : ${name}',
+			'finances.categoryWords.housing.0' => 'loyer',
+			'finances.categoryWords.housing.1' => 'maison',
+			'finances.categoryWords.housing.2' => 'logement',
+			'finances.categoryWords.housing.3' => 'bail',
+			'finances.categoryWords.housing.4' => 'appartement',
+			'finances.categoryWords.housing.5' => 'habitation',
+			'finances.categoryWords.food.0' => 'nourriture',
+			'finances.categoryWords.food.1' => 'repas',
+			'finances.categoryWords.food.2' => 'marché',
+			'finances.categoryWords.food.3' => 'courses',
+			'finances.categoryWords.food.4' => 'alimentation',
+			'finances.categoryWords.food.5' => 'ration',
+			'finances.categoryWords.food.6' => 'manger',
+			'finances.categoryWords.transport.0' => 'transport',
+			'finances.categoryWords.transport.1' => 'taxi',
+			'finances.categoryWords.transport.2' => 'carburant',
+			'finances.categoryWords.transport.3' => 'essence',
+			'finances.categoryWords.transport.4' => 'moto',
+			'finances.categoryWords.transport.5' => 'voiture',
+			'finances.categoryWords.transport.6' => 'bus',
+			'finances.categoryWords.utilities.0' => 'facture',
+			'finances.categoryWords.utilities.1' => 'eau',
+			'finances.categoryWords.utilities.2' => 'électricité',
+			'finances.categoryWords.utilities.3' => 'courant',
+			'finances.categoryWords.utilities.4' => 'téléphone',
+			'finances.categoryWords.utilities.5' => 'internet',
+			'finances.categoryWords.utilities.6' => 'forfait',
+			'finances.categoryWords.utilities.7' => 'gaz',
+			'finances.categoryWords.health.0' => 'santé',
+			'finances.categoryWords.health.1' => 'médicament',
+			'finances.categoryWords.health.2' => 'hôpital',
+			'finances.categoryWords.health.3' => 'pharmacie',
+			'finances.categoryWords.health.4' => 'soins',
+			'finances.categoryWords.health.5' => 'médecin',
+			'finances.categoryWords.education.0' => 'école',
+			'finances.categoryWords.education.1' => 'scolarité',
+			'finances.categoryWords.education.2' => 'éducation',
+			'finances.categoryWords.education.3' => 'enfant',
+			'finances.categoryWords.education.4' => 'études',
+			'finances.categoryWords.education.5' => 'formation',
+			'finances.categoryWords.education.6' => 'livres',
+			'finances.categoryWords.education.7' => 'fournitures',
+			'finances.categoryWords.family.0' => 'famille',
+			'finances.categoryWords.family.1' => 'parents',
+			'finances.categoryWords.family.2' => 'entraide',
+			'finances.categoryWords.family.3' => 'soutien',
+			'finances.categoryWords.clothing.0' => 'habit',
+			'finances.categoryWords.clothing.1' => 'vêtement',
+			'finances.categoryWords.clothing.2' => 'habillement',
+			'finances.categoryWords.clothing.3' => 'chaussure',
+			'finances.categoryWords.clothing.4' => 'couture',
+			'finances.categoryWords.clothing.5' => 'tenue',
+			'finances.categoryWords.leisure.0' => 'sortie',
+			'finances.categoryWords.leisure.1' => 'loisir',
+			'finances.categoryWords.leisure.2' => 'restaurant',
+			'finances.categoryWords.leisure.3' => 'cinéma',
+			'finances.categoryWords.leisure.4' => 'vacances',
+			'finances.categoryWords.leisure.5' => 'voyage',
+			'finances.categoryWords.leisure.6' => 'détente',
+			'finances.export.title' => 'Exporter en PDF',
+			'finances.export.tileText' => 'Semaine, mois ou année',
+			'finances.export.screenTitle' => 'Exporter mon bilan',
+			'finances.export.week' => 'Semaine',
+			'finances.export.month' => 'Mois',
+			'finances.export.year' => 'Année',
+			'finances.export.previous' => 'Période précédente',
+			'finances.export.next' => 'Période suivante',
+			'finances.export.amountsHint' => 'Le PDF porte toujours tes montants : c\'est ton document.',
+			'finances.export.missing' => 'Un mois de cette période n\'a pas pu être lu. Réessaie quand tu as du réseau.',
+			'finances.export.empty' => 'Aucun mouvement sur cette période.',
+			'finances.export.entriesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} mouvement', other: '${n} mouvements', ), 
+			'finances.export.doc.title' => 'Bilan financier',
+			'finances.export.doc.summary' => 'Résumé',
+			'finances.export.doc.ztf' => 'Fiche ZTF · Finances',
+			'finances.export.doc.plan' => 'Le plan face au réel',
+			'finances.export.doc.byEnvelope' => 'Dépensé par enveloppe',
+			'finances.export.doc.savingsDebts' => 'Épargne et dettes',
+			'finances.export.doc.debtsRepaid' => 'Remboursé sur la période',
+			'finances.export.doc.byMonth' => 'Mois par mois',
+			'finances.export.doc.monthColumn' => 'Mois',
+			'finances.export.doc.total' => 'Total',
+			'finances.export.doc.kind' => 'Nature',
+			'finances.export.doc.detail' => 'Détail',
 			'fasts.title' => 'Mes jeûnes',
 			'fasts.intro' => 'Mets-toi à part pour Dieu : choisis ton jeûne et ce pour quoi tu jeûnes. Chaque jour tenu compte dans ton compte rendu.',
 			'fasts.moreSubtitle' => 'Jeûne complet ou partiel, compté chaque jour',
@@ -13240,8 +14919,6 @@ extension on Translations {
 			'games.journey.places.6' => 'Le tabernacle',
 			'games.journey.places.7' => 'Kadès',
 			'games.journey.places.8' => 'Les plaines de Moab',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.9' => 'Le Jourdain',
 			'games.journey.places.10' => 'Jéricho',
 			'games.journey.places.11' => 'Canaan',
@@ -13327,6 +15004,8 @@ extension on Translations {
 			'tour.spaces.teachings' => 'Enseignements',
 			'tour.spaces.ministry' => 'Notre ministère',
 			'tour.spaces.events' => 'Évènements',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.donate' => 'Faire un don',
 			'tour.spaces.premium' => 'Premium',
 			'tour.spaces.documents' => 'Nos documents',

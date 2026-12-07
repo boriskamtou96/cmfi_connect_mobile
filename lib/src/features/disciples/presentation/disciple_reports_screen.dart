@@ -26,6 +26,7 @@ import '../../reports/domain/measure_format.dart';
 import '../../reports/presentation/reading/book_cover.dart';
 import '../application/disciples.dart';
 import '../domain/disciple.dart';
+import 'widgets/disciple_finances_card.dart';
 import 'widgets/presence_strip.dart';
 
 /// The reports a disciple sends the user (the « Carnet », 06/12/2026): who
@@ -144,6 +145,8 @@ class DiscipleReportsScreen extends HookConsumerWidget {
               _Month(reports: month),
               const SizedBox(height: AppSpacing.xl),
             ],
+            // the month's finances, only when they share them
+            DiscipleFinancesCard(authorityId: authorityId),
             if (range.value case final picked?) ...[
               Align(
                 alignment: AlignmentDirectional.centerStart,

@@ -82,6 +82,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$zh meditation = _Translations$meditation$zh._(_root);
 	@override late final _Translations$memorize$zh memorize = _Translations$memorize$zh._(_root);
 	@override late final _Translations$souls$zh souls = _Translations$souls$zh._(_root);
+	@override late final _Translations$finances$zh finances = _Translations$finances$zh._(_root);
 	@override late final _Translations$fasts$zh fasts = _Translations$fasts$zh._(_root);
 	@override late final _Translations$received$zh received = _Translations$received$zh._(_root);
 	@override late final _Translations$update$zh update = _Translations$update$zh._(_root);
@@ -555,6 +556,7 @@ class _Translations$authorities$zh extends Translations$authorities$fr {
 	@override String makeMakerText({required Object name}) => '${name} 会收到通知。';
 	@override String makeMakerTextFormer({required Object name, required Object former}) => '${name} 会收到通知。${former} 仍是你的属灵权柄之一。';
 	@override String madeMaker({required Object name}) => '${name} 现在是你的门训者。';
+	@override late final _Translations$authorities$financeSharing$zh financeSharing = _Translations$authorities$financeSharing$zh._(_root);
 }
 
 // Path: members
@@ -1276,6 +1278,7 @@ class _Translations$disciples$zh extends Translations$disciples$fr {
 	@override String noReportDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '${n} 天没有报告',
 	);
+	@override late final _Translations$disciples$finances$zh finances = _Translations$disciples$finances$zh._(_root);
 }
 
 // Path: weekStory
@@ -1888,6 +1891,143 @@ class _Translations$souls$zh extends Translations$souls$fr {
 	@override String get prayerTitle => '为一个灵魂代祷';
 	@override String get prayerBody => '花点时间为今天的这个人祷告。';
 	@override String get prayerChannel => '为灵魂代祷';
+}
+
+// Path: finances
+class _Translations$finances$zh extends Translations$finances$fr {
+	_Translations$finances$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get reminderTitle => '你的财务总结';
+	@override String get reminderBody => '本月即将结束：花两分钟在神面前回顾你的财务。';
+	@override String get reminderChannel => '每月财务总结';
+	@override String get title => '我的财务';
+	@override String get moreSubtitle => '十一奉献、预算、储蓄和债务';
+	@override String stepOf({required Object n, required Object total}) => '第 ${n} 步，共 ${total} 步';
+	@override String get next => '下一步';
+	@override String get commit => '我立志';
+	@override String get committed => '你的承诺已保存。愿神坚固你！';
+	@override String get stepGive => '献给神';
+	@override String get giveIntro => '我从一切收入中，将属神的归还给神。';
+	@override String get tithe => '我献上十分之一';
+	@override String get titheHint => '我全部收入的 10%';
+	@override String get offering => '我另献奉献';
+	@override String get offeringHint => '在十分之一之外，照神感动我的心';
+	@override String get verseGive => '“你们要将当纳的十分之一全然送入仓库……以此试试我，万军之耶和华说。”';
+	@override String get verseGiveRef => '玛拉基书 3:10';
+	@override String get stepSave => '储蓄';
+	@override String get saveIntro => '我从每笔收入中留出一部分。';
+	@override String get hasSavings => '我已经有储蓄';
+	@override String get savingsStart => '目前已储蓄的金额';
+	@override String get savingsTarget => '要储蓄的收入比例';
+	@override String get noTarget => '暂不';
+	@override String get verseSave => '“智慧人家中积蓄宝物膏油；愚昧人随得来随吞下。”';
+	@override String get verseSaveRef => '箴言 21:20';
+	@override String get stepDebts => '债务';
+	@override String get debtsIntro => '我要一笔一笔还清债务，先还最小的。';
+	@override String get inDebt => '我目前有债务';
+	@override String get verseDebts => '“凡事都不可亏欠人，惟有彼此相爱要常以为亏欠。”';
+	@override String get verseDebtsRef => '罗马书 13:8';
+	@override String get stepBudget => '预算和货币';
+	@override String get budgetIntro => '每个月，我按信封逐项计划要花的钱。';
+	@override String get budget => '我每月都做预算';
+	@override String get currency => '货币';
+	@override String get currencyHint => '记下第一笔金额后就不能再更改。';
+	@override String get invalidAmount => '请输入有效的金额。';
+	@override late final _Translations$finances$envelopes$zh envelopes = _Translations$finances$envelopes$zh._(_root);
+	@override String percent({required Object n}) => '${n}%';
+	@override String get income => '收入';
+	@override String get titheDue => '本月应缴十一';
+	@override String get titheAhead => '十一：已提前';
+	@override String get titheGiven => '已献十一';
+	@override String get offeringGiven => '奉献';
+	@override String get faithful => '在十一上忠心';
+	@override String left({required Object amount}) => '剩余 ${amount}';
+	@override String over({required Object amount}) => '超出 ${amount}';
+	@override String plannedTitle({required Object name}) => '“${name}”的计划';
+	@override String get plannedLabel => '本月计划金额';
+	@override String get addEnvelope => '添加信封';
+	@override String get envelopeName => '信封名称';
+	@override String get savingsTitle => '储蓄';
+	@override String savedThisMonth({required Object percent}) => '本月收入的 ${percent}';
+	@override String savingsGoal({required Object percent}) => '目标：${percent}';
+	@override String get savingsBalance => '储蓄总额';
+	@override String get entriesTitle => '收支记录';
+	@override String get noEntries => '本月没有记录。轻触 + 记录收入、十一或支出。';
+	@override String get addEntry => '记录一笔';
+	@override String get editEntry => '修改记录';
+	@override String get amount => '金额';
+	@override String get day => '日期';
+	@override String get envelope => '信封';
+	@override String get note => '备注（可选）';
+	@override String get deleteEntry => '删除';
+	@override String get deleteConfirm => '删除这条记录？';
+	@override String get deleted => '记录已删除';
+	@override String get added => '已记录！';
+	@override String get hide => '隐藏金额';
+	@override String get show => '显示金额';
+	@override String lock({required Object method}) => '使用${method}锁定';
+	@override String get lockedTitle => '你的财务已锁定';
+	@override String get unlock => '解锁';
+	@override String get unlockReason => '打开你的财务';
+	@override String get reminder => '月末总结提醒';
+	@override String get commitments => '我的承诺';
+	@override String get previousMonth => '上个月';
+	@override String get nextMonth => '下个月';
+	@override String get noEnvelope => '请先添加一个信封。';
+	@override late final _Translations$finances$kinds$zh kinds = _Translations$finances$kinds$zh._(_root);
+	@override String get debtsTitle => '债务';
+	@override String get debtsLeft => '待还金额';
+	@override String nextDebt({required Object name}) => '下一笔要还：${name}';
+	@override String get noDebts => '没有记录债务。愿神保守你自由！';
+	@override String get addDebt => '添加债务';
+	@override String get editDebt => '修改债务';
+	@override String get creditor => '欠谁';
+	@override String get debtAmount => '借款金额';
+	@override String get startedOn => '开始于';
+	@override String get dueOn => '还款期限';
+	@override String get noDueOn => '无日期';
+	@override String get debtNote => '备注（可选）';
+	@override String get deleteDebt => '删除债务';
+	@override String get deleteDebtConfirm => '删除这笔债务及其还款记录？';
+	@override String get debtSaved => '债务已保存';
+	@override String get pay => '记录一笔还款';
+	@override String payTitle({required Object name}) => '还给 ${name}';
+	@override String get payLabel => '还款金额';
+	@override String paid({required Object paid, required Object amount}) => '已还 ${paid} / 共 ${amount}';
+	@override String debtLeft({required Object amount}) => '剩余 ${amount}';
+	@override String dueBy({required Object date}) => '${date} 之前';
+	@override String closedDebts({required Object n}) => '已还清（${n}）';
+	@override String get debtClosed => '债务已还清！荣耀归神 🎉';
+	@override String get tooLarge => '这超过了剩余的欠款。';
+	@override String get stepsTitle => '走出债务的 6 个步骤';
+	@override String stepsDone({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '第 ${n} / 6 步',
+	);
+	@override late final _Translations$finances$debtSteps$zh debtSteps = _Translations$finances$debtSteps$zh._(_root);
+	@override String get flowTitle => '收入与支出';
+	@override String get flowIn => '收入';
+	@override String get flowOut => '支出';
+	@override String get flowGiven => '献给神';
+	@override String get flowSpent => '花费';
+	@override String get flowSaved => '存下';
+	@override String get flowBalance => '本月剩余';
+	@override String get flowOver => '本月支出多于收入。';
+	@override String get flowTrend => '最近几个月';
+	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}：收入 ${incoming}，支出 ${outgoing}';
+	@override String get titheDoneTitle => '什一奉献已全部献上！';
+	@override String get amen => '阿们';
+	@override late final _Translations$finances$report$zh report = _Translations$finances$report$zh._(_root);
+	@override String get seeReport => '查看本月总结';
+	@override late final _Translations$finances$wisdom$zh wisdom = _Translations$finances$wisdom$zh._(_root);
+	@override late final _Translations$finances$categories$zh categories = _Translations$finances$categories$zh._(_root);
+	@override late final _Translations$finances$plan$zh plan = _Translations$finances$plan$zh._(_root);
+	@override late final _Translations$finances$envelopeForm$zh envelopeForm = _Translations$finances$envelopeForm$zh._(_root);
+	@override late final _Translations$finances$advice$zh advice = _Translations$finances$advice$zh._(_root);
+	@override late final _Translations$finances$categoryWords$zh categoryWords = _Translations$finances$categoryWords$zh._(_root);
+	@override late final _Translations$finances$export$zh export = _Translations$finances$export$zh._(_root);
 }
 
 // Path: fasts
@@ -2882,6 +3022,19 @@ class _Translations$authorities$sharing$zh extends Translations$authorities$shar
 	@override String off({required Object name}) => '${name} 不再能看到你的报告。';
 }
 
+// Path: authorities.financeSharing
+class _Translations$authorities$financeSharing$zh extends Translations$authorities$financeSharing$fr {
+	_Translations$authorities$financeSharing$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '分享我的财务总结';
+	@override String help({required Object name}) => '${name} 会看到你这个月的总结，只有百分比和是或否：绝不会看到金额、支出或债权人。';
+	@override String on({required Object name}) => '你的财务总结已与 ${name} 分享。';
+	@override String off({required Object name}) => '${name} 不再看到你的财务总结。';
+}
+
 // Path: members.deleteAccount
 class _Translations$members$deleteAccount$zh extends Translations$members$deleteAccount$fr {
 	_Translations$members$deleteAccount$zh._(TranslationsZh root) : this._root = root, super.internal(root);
@@ -3847,6 +4000,21 @@ class _Translations$bible$v2$zh extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$aroundPage$zh aroundPage = _Translations$bible$v2$aroundPage$zh._(_root);
 }
 
+// Path: disciples.finances
+class _Translations$disciples$finances$zh extends Translations$disciples$finances$fr {
+	_Translations$disciples$finances$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '本月财务';
+	@override String commitments({required Object list}) => '承诺：${list}';
+	@override String get budget => '预算';
+	@override String get tithe => '十一奉献';
+	@override String get offering => '奉献';
+	@override String get separator => '、';
+}
+
 // Path: seekFirst.shield
 class _Translations$seekFirst$shield$zh extends Translations$seekFirst$shield$fr {
 	_Translations$seekFirst$shield$zh._(TranslationsZh root) : this._root = root, super.internal(root);
@@ -3919,6 +4087,420 @@ class _Translations$souls$csv$zh extends Translations$souls$csv$fr {
 	@override String get stage => '阶段';
 	@override String get next => '下次联系';
 	@override String get notes => '备注';
+}
+
+// Path: finances.envelopes
+class _Translations$finances$envelopes$zh extends Translations$finances$envelopes$fr {
+	_Translations$finances$envelopes$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => '住房';
+	@override String get food => '饮食';
+	@override String get transport => '交通';
+	@override String get health => '健康';
+	@override String get family => '家庭';
+	@override String get education => '教育';
+	@override String get other => '其他';
+	@override String get utilities => '账单';
+	@override String get leisure => '外出';
+}
+
+// Path: finances.kinds
+class _Translations$finances$kinds$zh extends Translations$finances$kinds$fr {
+	_Translations$finances$kinds$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get income => '收入';
+	@override String get tithe => '十一';
+	@override String get offering => '奉献';
+	@override String get expense => '支出';
+	@override String get saving => '储蓄';
+	@override String get withdrawal => '取出';
+}
+
+// Path: finances.debtSteps
+class _Translations$finances$debtSteps$zh extends Translations$finances$debtSteps$fr {
+	_Translations$finances$debtSteps$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get list => '列出我所有的债务';
+	@override String get pray => '为每一笔祷告';
+	@override String get repent => '为导致负债的原因悔改';
+	@override String get means => '为还款的途径祷告';
+	@override String get plan => '计划还款';
+	@override String get repay => '一笔接一笔地还清';
+}
+
+// Path: finances.report
+class _Translations$finances$report$zh extends Translations$finances$report$fr {
+	_Translations$finances$report$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object month}) => '${month} 总结';
+	@override String textTitle({required Object month}) => '我的财务总结 · ${month}';
+	@override String line({required Object label, required Object value}) => '${label}：${value}';
+	@override String get given => '献给神';
+	@override String get faithful => '忠心奉献什一';
+	@override String get offering => '奉献';
+	@override String get savings => '储蓄';
+	@override String get debts => '债务';
+	@override String get budget => '守住预算';
+	@override String get yes => '是';
+	@override String get no => '否';
+	@override String get noIncome => '无收入';
+	@override String get noBudget => '无预算';
+	@override String savedYes({required Object percent}) => '是（${percent}）';
+	@override String get debtsDown => '在减少';
+	@override String get debtsSame => '本月未还款';
+	@override String get noDebt => '无债务';
+	@override String get income => '收入';
+	@override String get tithe => '什一';
+	@override String get saved => '已存';
+	@override String get withAmounts => '包含金额';
+	@override String get withAmountsHint => '关闭时，只分享百分比和是或否。';
+	@override String get share => '分享';
+	@override String get asImage => '以图片';
+	@override String get asText => '以文字';
+	@override String get brand => 'CMFI Connect · 我的财务';
+	@override String closed({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '已还清 ${n} 笔',
+	);
+}
+
+// Path: finances.wisdom
+class _Translations$finances$wisdom$zh extends Translations$finances$wisdom$fr {
+	_Translations$finances$wisdom$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '理财智慧';
+	@override String get intro => '来自圣经和伟大作者、经过验证的原则，用我们自己的话说出：忠心奉献、储蓄、走出债务、好好管理。';
+	@override String get today => '今日原则';
+	@override String todayLine({required Object title}) => '今天：${title}';
+	@override late final _Translations$finances$wisdom$themes$zh themes = _Translations$finances$wisdom$themes$zh._(_root);
+	@override String inspiredBy({required Object author}) => '启发自 ${author}';
+	@override String get inApp => '在应用中';
+	@override String get source => '经文：新标点和合本';
+	@override List<String> get titles => [
+		'一切都属于神',
+		'神为先',
+		'乐意奉献',
+		'紧随神之后储蓄',
+		'为意外准备一个缓冲',
+		'小钱也重要',
+		'每一块钱都有任务',
+		'量入为出，低于所能',
+		'不再借新债',
+		'滚雪球',
+		'知足',
+		'赚取、储蓄、奉献',
+	];
+	@override List<String> get texts => [
+		'你不是钱的主人，而是它的管家。你所赚的是神托付给你的，每一笔花费都是奉祂名作出的决定。用心管理，本身就是敬拜。',
+		'收入到账的那一天，先把十一分出来，在房租之前，在购物之前。我们先给什么，显明我们信靠谁；用剩下的来给，往往最后就不够了。',
+		'神看重的是心，多于数目。美国实业家 R. G. LeTourneau 最后把收入的 90% 奉献出去；他常说神的铲子比他的大。要甘心地给，像撒种一样。',
+		'《The Richest Man in Babylon》的第一个秘诀：你所赚的每一笔，都要留一部分给自己。在神之后，花钱之前，从每笔收入中固定存下一部分。剩下的拿去花，存下的会增长。',
+		'车坏了、生病了、办丧事：意外总会来。一点一点地存下一个月的开销，再存到三个月。有了这个缓冲，意外就不再变成债务。',
+		'富兰克林写道：“当心小开销；小小的漏洞能使大船沉没。”每天一杯咖啡、一个没用的订阅……反过来，每周存下一小笔钱。两者都会累积起来。',
+		'每个月开始之前，给每一块钱一个任务：十一、储蓄、住房、食物……直到没有一块钱没有去处。预算不是牢笼，而是事先冷静作出的决定。',
+		'大多数富足的人，生活比人想象的更简朴：他们长期花得比赚得少，不追求排场。不要按别人的生活来定你的生活水平，而要按你所得着的。',
+		'欠债的为债主工作。先从不再增加债务开始：不借新贷款，不买以后才付钱的东西。在坑里继续挖，是出不来的。',
+		'把你的债务从最小排到最大。每笔都付最低额，其余全部用来还最小的一笔。还清之后，把原来还它的钱加到下一笔：雪球越滚越大，每一次得胜都激励下一次。',
+		'知足不是拥有一切，而是对神今天所赐的感到平安。Jeremiah Burroughs 称之为“稀有的珍宝”：它使人脱离那些许诺幸福的购物，也保护人不被偷走幸福的债务所困。',
+		'约翰·卫斯理把用钱之道总结为三条：尽你所能地诚实赚取；尽你所能地储蓄，不浪费；尽你所能地奉献。殷勤的工作滋养另外两条。',
+	];
+	@override List<String> get practices => [
+		'记下每一笔收支：这是你作管家的汇报。',
+		'一记下收入，应付的十一就会显示：先交上它，再做别的。',
+		'也记下你的奉献：它们计入你的本月总结。',
+		'在“我的承诺”中设定储蓄目标，把每一笔存款记为“储蓄”。',
+		'把这个缓冲作为你的第一笔储蓄，只在真正意外时动用（“取出”）。',
+		'看看“收入与支出”中的“花费”：小小的几行汇成大数目。',
+		'月初给每个信封定一个金额；下个月会沿用。',
+		'让“本月剩余”保持在零以上。',
+		'在“债务”中勾选 6 个步骤中的第一个：“列出我所有的债务”。',
+		'在“债务”中，最小的排在最前：记下你的每一次还款。',
+		'买任何信封里都没有的东西之前，等一天，并且祷告。',
+		'每个月打开你的总结：奉献、储蓄和花费都在同一页上。',
+	];
+	@override List<String> get verses => [
+		'“地和其中所充满的，世界和住在其间的，都属耶和华。”',
+		'“你要以财物和一切初熟的土产尊荣耶和华。”',
+		'“各人要随本心所酌定的，不要作难，不要勉强，因为捐得乐意的人是神所喜爱的。”',
+		'“智慧人家中积蓄宝物膏油；愚昧人随得来随吞下。”',
+		'“蚂蚁是无力之类，却在夏天预备粮食。”',
+		'“不劳而得之财必然消耗；勤劳积蓄的，必见加增。”',
+		'“你们哪一个要盖一座楼，不先坐下算计花费，能盖成不能呢？”',
+		'“于是对众人说：「你们要谨慎自守，免去一切的贪心，因为人的生命不在乎家道丰富。」”',
+		'“富户管辖穷人；欠债的是债主的仆人。”',
+		'“恶人借贷而不偿还；义人却恩待人，并且施舍。”',
+		'“然而，敬虔加上知足的心便是大利了…”',
+		'“手懒的，要受贫穷；手勤的，却要富足。”',
+	];
+	@override List<String> get refs => [
+		'诗篇 24:1',
+		'箴言 3:9',
+		'哥林多后书 9:7',
+		'箴言 21:20',
+		'箴言 30:25',
+		'箴言 13:11',
+		'路加福音 14:28',
+		'路加福音 12:15',
+		'箴言 22:7',
+		'诗篇 37:21',
+		'提摩太前书 6:6',
+		'箴言 10:4',
+	];
+}
+
+// Path: finances.categories
+class _Translations$finances$categories$zh extends Translations$finances$categories$fr {
+	_Translations$finances$categories$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => '住房';
+	@override String get food => '饮食';
+	@override String get transport => '交通';
+	@override String get utilities => '账单';
+	@override String get health => '健康';
+	@override String get education => '教育与孩子';
+	@override String get family => '家庭与互助';
+	@override String get clothing => '衣着';
+	@override String get leisure => '外出与休闲';
+	@override String get other => '其他';
+}
+
+// Path: finances.plan
+class _Translations$finances$plan$zh extends Translations$finances$plan$fr {
+	_Translations$finances$plan$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '我的本月计划';
+	@override String get noIncome => '记下你的收入：计划会自动填好。';
+	@override String get fixed => '固定';
+	@override String toGive({required Object amount}) => '待奉献：${amount}';
+	@override String get given => '已奉献';
+	@override String carried({required Object amount}) => '其中 ${amount} 为结转';
+	@override String toSave({required Object amount}) => '待存入：${amount}';
+	@override String get saved => '已存入';
+	@override String get choosePercent => '选择百分比';
+	@override String get nothingPlanned => '本月没有计划';
+	@override String get paid => '已付清';
+	@override String get unassigned => '未分配';
+	@override String overIncome({required Object amount}) => '你的计划比收入多 ${amount}。';
+	@override String get advised => '建议计划';
+	@override String get aboveBenchmark => '高于参考值';
+	@override String get titheToGive => '本月待奉献';
+	@override String get planned => '计划';
+	@override String get spent => '已花';
+	@override String get left => '剩余';
+	@override String note({required Object amount}) => '记录 ${amount}';
+	@override String get noteAmount => '记录一笔金额';
+	@override String get editEnvelope => '修改信封';
+	@override String get changePercent => '更改百分比';
+	@override String get changeMonth => '更改本月金额';
+	@override String get backToAuto => '恢复自动金额';
+	@override String get adjustedHint => '仅本月的金额已更改';
+	@override String autoHint({required Object percent}) => '你本月收入的 ${percent}';
+	@override String get fixedHint => '每月固定金额';
+	@override String get manualHint => '手动计划，逐月设定';
+	@override String get titheHint => '始终是你收入的十分之一';
+	@override String get offeringTitle => '你的奉献';
+	@override String get savingTitle => '你的储蓄';
+	@override String get percentLabel => '占收入的百分比';
+	@override String percentWorth({required Object amount}) => '即本月 ${amount}';
+	@override String get percentFromGoal => '根据你报告中的“奉献”目标建议';
+	@override String get percentInvalid => '0 到 100 之间。';
+	@override String get percentSaved => '百分比已保存';
+	@override String get monthSaved => '本月金额已保存';
+}
+
+// Path: finances.envelopeForm
+class _Translations$finances$envelopeForm$zh extends Translations$finances$envelopeForm$fr {
+	_Translations$finances$envelopeForm$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get addTitle => '新信封';
+	@override String get editTitle => '修改信封';
+	@override String get nameRequired => '请给信封起个名字。';
+	@override String get category => '类别';
+	@override String get suggested => '根据名称建议';
+	@override String get share => '每月计划';
+	@override String get sharePercent => '收入的百分比';
+	@override String get shareFixed => '固定金额';
+	@override String get shareManual => '手动';
+	@override String get percentInvalid => '请输入 1 到 100。';
+	@override String get amountLabel => '每月金额';
+	@override String get manualHint => '由你自己逐月填写计划金额。';
+	@override String get noIncomeWorth => '金额会随你每月的收入而定。';
+	@override String get archive => '归档信封';
+	@override String archiveConfirm({required Object name}) => '归档“${name}”？';
+	@override String get archiveText => '它的支出仍留在各自的月份，以后不再提供选择。';
+	@override String get archived => '信封已归档';
+	@override String get saved => '信封已保存';
+	@override String get pastHint => '过去的月份保留原来的计划。';
+}
+
+// Path: finances.advice
+class _Translations$finances$advice$zh extends Translations$finances$advice$fr {
+	_Translations$finances$advice$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String benchmarkMax({required Object percent}) => '参考值：最多占收入的 ${percent}。';
+	@override String benchmarkRange({required Object low, required Object high}) => '参考值：占收入的 ${low} 到 ${high}。';
+	@override String benchmarkWants({required Object percent}) => '参考值：所有想要的开销（外出、衣着）最多 ${percent}。';
+	@override String get benchmarkFood => '通常占收入的 10% 到 15%；收入少时会更多。';
+	@override String get sourceRamsey => '来源：Ramsey Solutions。';
+	@override String get sourceHousing => '来源：Ramsey Solutions。超过 30% 的家庭被称为“负担过重”（美国 HUD 标准）。';
+	@override String get sourceWants => '来源：E. Warren 与 A. Warren Tyagi 的 50/30/20 法则，《All Your Worth》（2005）。';
+	@override String get sourceFood => '常见的参考值，没有单一来源。';
+	@override String get disclaimer => '这些是作者们的参考值，多来自北美：请按你的实际情况调整。';
+	@override String get give => '奉献';
+	@override String get save => '储蓄';
+	@override String get live => '生活';
+	@override String benchmark({required Object percent}) => '参考值 ${percent}';
+	@override String needsWants({required Object needs, required Object wants}) => '生活开销：需要 ${needs}，想要（外出、衣着）${wants}。';
+	@override String get rule503020 => '50/30/20 参考值：50% 用于需要，30% 用于想要，20% 用于储蓄。';
+	@override String get rule101080 => '10 · 10 · 80 参考值：奉献 10%，储蓄 10%，用 80% 生活。';
+	@override String saveMore({required Object percent}) => '你计划的储蓄不到 ${percent}：多迈一小步也有意义。';
+	@override String get understand => '了解这些参考值';
+	@override String get offerTitle => '为你的收入做一份建议计划？';
+	@override String get offerText => '按公认的参考值，把你的收入分到各个信封。应用之前，你可以随意修改。';
+	@override String get offerSee => '查看建议计划';
+	@override String get offerLater => '以后再说';
+	@override String get advisedIntro => '这是分配本月全部收入的一种方式。先改成你想要的，再应用。';
+	@override String get total => '合计';
+	@override String over100({required Object percent}) => '合计超过 100%：请减去 ${percent}。';
+	@override String get apply => '应用';
+	@override String get applied => '计划已应用';
+	@override String get needIncome => '建议计划分配的是本月收入：请先记下你的收入。';
+	@override String get noteIncome => '记下我的收入';
+	@override String fixedKept({required Object amount}) => '保留固定金额：${amount}';
+	@override String percentFor({required Object name}) => '百分比：${name}';
+}
+
+// Path: finances.categoryWords
+class _Translations$finances$categoryWords$zh extends Translations$finances$categoryWords$fr {
+	_Translations$finances$categoryWords$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override List<String> get housing => [
+		'房租',
+		'租金',
+		'住房',
+		'房贷',
+		'房子',
+	];
+	@override List<String> get food => [
+		'食物',
+		'伙食',
+		'买菜',
+		'食品',
+		'吃饭',
+		'饮食',
+	];
+	@override List<String> get transport => [
+		'交通',
+		'出租车',
+		'打车',
+		'油费',
+		'汽油',
+		'公交',
+		'地铁',
+		'车费',
+	];
+	@override List<String> get utilities => [
+		'水电',
+		'电费',
+		'水费',
+		'话费',
+		'网费',
+		'燃气',
+		'账单',
+		'电话',
+	];
+	@override List<String> get health => [
+		'健康',
+		'医疗',
+		'药',
+		'医院',
+		'看病',
+		'医生',
+	];
+	@override List<String> get education => [
+		'学校',
+		'学费',
+		'教育',
+		'孩子',
+		'学习',
+		'书本',
+		'培训',
+	];
+	@override List<String> get family => [
+		'家庭',
+		'父母',
+		'亲人',
+		'赡养',
+	];
+	@override List<String> get clothing => [
+		'衣服',
+		'服装',
+		'鞋',
+		'穿着',
+	];
+	@override List<String> get leisure => [
+		'外出',
+		'休闲',
+		'娱乐',
+		'餐厅',
+		'电影',
+		'旅游',
+		'度假',
+		'聚会',
+	];
+}
+
+// Path: finances.export
+class _Translations$finances$export$zh extends Translations$finances$export$fr {
+	_Translations$finances$export$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '导出为 PDF';
+	@override String get tileText => '周、月或年';
+	@override String get screenTitle => '导出我的总结';
+	@override String get week => '周';
+	@override String get month => '月';
+	@override String get year => '年';
+	@override String get previous => '上一个时段';
+	@override String get next => '下一个时段';
+	@override String get amountsHint => 'PDF 始终包含你的金额：这是你自己的文件。';
+	@override String get missing => '这个时段有一个月无法读取。请在有网络时重试。';
+	@override String get empty => '这个时段没有记录。';
+	@override String entriesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '${n} 条记录',
+	);
+	@override late final _Translations$finances$export$doc$zh doc = _Translations$finances$export$doc$zh._(_root);
 }
 
 // Path: journey.groups
@@ -4649,6 +5231,42 @@ class _Translations$bible$v2$aroundPage$zh extends Translations$bible$v2$aroundP
 	);
 	@override String get review => '复习';
 	@override String get learn => '背下来';
+}
+
+// Path: finances.wisdom.themes
+class _Translations$finances$wisdom$themes$zh extends Translations$finances$wisdom$themes$fr {
+	_Translations$finances$wisdom$themes$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get all => '全部';
+	@override String get heart => '心';
+	@override String get give => '奉献';
+	@override String get save => '储蓄';
+	@override String get spend => '花费';
+	@override String get debt => '债务';
+}
+
+// Path: finances.export.doc
+class _Translations$finances$export$doc$zh extends Translations$finances$export$doc$fr {
+	_Translations$finances$export$doc$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '财务总结';
+	@override String get summary => '摘要';
+	@override String get ztf => 'ZTF 表 · 财务';
+	@override String get plan => '计划与实际';
+	@override String get byEnvelope => '各信封的支出';
+	@override String get savingsDebts => '储蓄与债务';
+	@override String get debtsRepaid => '本时段已偿还';
+	@override String get byMonth => '逐月';
+	@override String get monthColumn => '月份';
+	@override String get total => '合计';
+	@override String get kind => '类别';
+	@override String get detail => '明细';
 }
 
 // Path: journey.steps.firstReport
@@ -5863,6 +6481,10 @@ extension on TranslationsZh {
 			'authorities.makeMakerText' => ({required Object name}) => '${name} 会收到通知。',
 			'authorities.makeMakerTextFormer' => ({required Object name, required Object former}) => '${name} 会收到通知。${former} 仍是你的属灵权柄之一。',
 			'authorities.madeMaker' => ({required Object name}) => '${name} 现在是你的门训者。',
+			'authorities.financeSharing.title' => '分享我的财务总结',
+			'authorities.financeSharing.help' => ({required Object name}) => '${name} 会看到你这个月的总结，只有百分比和是或否：绝不会看到金额、支出或债权人。',
+			'authorities.financeSharing.on' => ({required Object name}) => '你的财务总结已与 ${name} 分享。',
+			'authorities.financeSharing.off' => ({required Object name}) => '${name} 不再看到你的财务总结。',
 			'members.username' => '用户名',
 			'members.usernameHint' => 'zhang.san',
 			'members.usernameHelp' => '其他成员会通过它找到你。',
@@ -6308,12 +6930,12 @@ extension on TranslationsZh {
 			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '每年 ${price}，相当于每月 ${perMonth}',
 			'premium.welcome.subscribeAt' => ({required Object price}) => '订阅 · ${price}',
 			'premium.welcome.later' => '以后再说',
+			_ => null,
+		} ?? switch (path) {
 			'premium.welcome.yearText' => '你的忠心与美好时刻，值得珍藏。',
 			'premium.welcome.statsText' => '一周又一周的进步。',
 			'premium.welcome.offlineText' => '随时随地收听信息。',
 			'premium.welcome.supportText' => '让应用为整个团契持续成长。',
-			_ => null,
-		} ?? switch (path) {
 			'homeWidget.title' => '今天',
 			'homeWidget.done' => '已完成',
 			'homeWidget.todo' => '待填写',
@@ -6822,12 +7444,12 @@ extension on TranslationsZh {
 			'bible.listen.families.apostolic' => '使徒行传与书信',
 			'bible.listen.families.revelation' => '启示录',
 			'bible.listen.back15' => '后退 15 秒',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.forward15' => '前进 15 秒',
 			'bible.listen.previousChapter' => '上一章',
 			'bible.listen.nextChapter' => '下一章',
 			'bible.listen.play' => '收听',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.pause' => '暂停',
 			'bible.listen.creditHint' => '打开 Trésorsonore 网站',
 			'bible.listen.progress' => '本章进度',
@@ -7070,6 +7692,12 @@ extension on TranslationsZh {
 			'disciples.withGoals' => ({required Object items, required Object percent}) => '${items} · 目标 ${percent} %',
 			'disciples.noReportDay' => ({required Object date}) => '${date} · 没有报告',
 			'disciples.noReportDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 天没有报告', ), 
+			'disciples.finances.title' => '本月财务',
+			'disciples.finances.commitments' => ({required Object list}) => '承诺：${list}',
+			'disciples.finances.budget' => '预算',
+			'disciples.finances.tithe' => '十一奉献',
+			'disciples.finances.offering' => '奉献',
+			'disciples.finances.separator' => '、',
 			'weekStory.title' => '你与神同在的一周',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from}至${to}',
 			'weekStory.intro' => '回顾这一周你与主同在的点滴。',
@@ -7330,6 +7958,8 @@ extension on TranslationsZh {
 			'teachings.showResults' => '显示',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => '第 ${day} 天，第 ${n} 篇',
 			'teachings.minutes' => ({required Object n}) => '${n} 分钟',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} 小时 ${m} 分',
 			'teachings.left' => ({required Object time}) => '剩余 ${time}',
 			'teachings.nowPlaying' => '正在播放',
@@ -7340,8 +7970,6 @@ extension on TranslationsZh {
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 届', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '查看${name}的全部 ${n} 篇信息', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '另有 ${n} 篇信息不在本届', other: '另有 ${n} 篇信息不在本届', ), 
-			_ => null,
-		} ?? switch (path) {
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '下载这 ${n} 篇信息', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '下载缺少的 ${n} 篇信息', ), 
 			'teachings.batchTitle' => '保存到手机？',
@@ -7513,6 +8141,422 @@ extension on TranslationsZh {
 			'souls.prayerTitle' => '为一个灵魂代祷',
 			'souls.prayerBody' => '花点时间为今天的这个人祷告。',
 			'souls.prayerChannel' => '为灵魂代祷',
+			'finances.reminderTitle' => '你的财务总结',
+			'finances.reminderBody' => '本月即将结束：花两分钟在神面前回顾你的财务。',
+			'finances.reminderChannel' => '每月财务总结',
+			'finances.title' => '我的财务',
+			'finances.moreSubtitle' => '十一奉献、预算、储蓄和债务',
+			'finances.stepOf' => ({required Object n, required Object total}) => '第 ${n} 步，共 ${total} 步',
+			'finances.next' => '下一步',
+			'finances.commit' => '我立志',
+			'finances.committed' => '你的承诺已保存。愿神坚固你！',
+			'finances.stepGive' => '献给神',
+			'finances.giveIntro' => '我从一切收入中，将属神的归还给神。',
+			'finances.tithe' => '我献上十分之一',
+			'finances.titheHint' => '我全部收入的 10%',
+			'finances.offering' => '我另献奉献',
+			'finances.offeringHint' => '在十分之一之外，照神感动我的心',
+			'finances.verseGive' => '“你们要将当纳的十分之一全然送入仓库……以此试试我，万军之耶和华说。”',
+			'finances.verseGiveRef' => '玛拉基书 3:10',
+			'finances.stepSave' => '储蓄',
+			'finances.saveIntro' => '我从每笔收入中留出一部分。',
+			'finances.hasSavings' => '我已经有储蓄',
+			'finances.savingsStart' => '目前已储蓄的金额',
+			'finances.savingsTarget' => '要储蓄的收入比例',
+			'finances.noTarget' => '暂不',
+			'finances.verseSave' => '“智慧人家中积蓄宝物膏油；愚昧人随得来随吞下。”',
+			'finances.verseSaveRef' => '箴言 21:20',
+			'finances.stepDebts' => '债务',
+			'finances.debtsIntro' => '我要一笔一笔还清债务，先还最小的。',
+			'finances.inDebt' => '我目前有债务',
+			'finances.verseDebts' => '“凡事都不可亏欠人，惟有彼此相爱要常以为亏欠。”',
+			'finances.verseDebtsRef' => '罗马书 13:8',
+			'finances.stepBudget' => '预算和货币',
+			'finances.budgetIntro' => '每个月，我按信封逐项计划要花的钱。',
+			'finances.budget' => '我每月都做预算',
+			'finances.currency' => '货币',
+			'finances.currencyHint' => '记下第一笔金额后就不能再更改。',
+			'finances.invalidAmount' => '请输入有效的金额。',
+			'finances.envelopes.housing' => '住房',
+			'finances.envelopes.food' => '饮食',
+			'finances.envelopes.transport' => '交通',
+			'finances.envelopes.health' => '健康',
+			'finances.envelopes.family' => '家庭',
+			'finances.envelopes.education' => '教育',
+			'finances.envelopes.other' => '其他',
+			'finances.envelopes.utilities' => '账单',
+			'finances.envelopes.leisure' => '外出',
+			'finances.percent' => ({required Object n}) => '${n}%',
+			'finances.income' => '收入',
+			'finances.titheDue' => '本月应缴十一',
+			'finances.titheAhead' => '十一：已提前',
+			'finances.titheGiven' => '已献十一',
+			'finances.offeringGiven' => '奉献',
+			'finances.faithful' => '在十一上忠心',
+			'finances.left' => ({required Object amount}) => '剩余 ${amount}',
+			'finances.over' => ({required Object amount}) => '超出 ${amount}',
+			'finances.plannedTitle' => ({required Object name}) => '“${name}”的计划',
+			'finances.plannedLabel' => '本月计划金额',
+			'finances.addEnvelope' => '添加信封',
+			'finances.envelopeName' => '信封名称',
+			'finances.savingsTitle' => '储蓄',
+			'finances.savedThisMonth' => ({required Object percent}) => '本月收入的 ${percent}',
+			'finances.savingsGoal' => ({required Object percent}) => '目标：${percent}',
+			'finances.savingsBalance' => '储蓄总额',
+			'finances.entriesTitle' => '收支记录',
+			'finances.noEntries' => '本月没有记录。轻触 + 记录收入、十一或支出。',
+			'finances.addEntry' => '记录一笔',
+			'finances.editEntry' => '修改记录',
+			'finances.amount' => '金额',
+			'finances.day' => '日期',
+			'finances.envelope' => '信封',
+			'finances.note' => '备注（可选）',
+			'finances.deleteEntry' => '删除',
+			'finances.deleteConfirm' => '删除这条记录？',
+			'finances.deleted' => '记录已删除',
+			'finances.added' => '已记录！',
+			'finances.hide' => '隐藏金额',
+			'finances.show' => '显示金额',
+			'finances.lock' => ({required Object method}) => '使用${method}锁定',
+			'finances.lockedTitle' => '你的财务已锁定',
+			'finances.unlock' => '解锁',
+			'finances.unlockReason' => '打开你的财务',
+			'finances.reminder' => '月末总结提醒',
+			'finances.commitments' => '我的承诺',
+			'finances.previousMonth' => '上个月',
+			'finances.nextMonth' => '下个月',
+			'finances.noEnvelope' => '请先添加一个信封。',
+			'finances.kinds.income' => '收入',
+			'finances.kinds.tithe' => '十一',
+			'finances.kinds.offering' => '奉献',
+			'finances.kinds.expense' => '支出',
+			'finances.kinds.saving' => '储蓄',
+			'finances.kinds.withdrawal' => '取出',
+			'finances.debtsTitle' => '债务',
+			'finances.debtsLeft' => '待还金额',
+			'finances.nextDebt' => ({required Object name}) => '下一笔要还：${name}',
+			'finances.noDebts' => '没有记录债务。愿神保守你自由！',
+			'finances.addDebt' => '添加债务',
+			'finances.editDebt' => '修改债务',
+			'finances.creditor' => '欠谁',
+			'finances.debtAmount' => '借款金额',
+			'finances.startedOn' => '开始于',
+			'finances.dueOn' => '还款期限',
+			'finances.noDueOn' => '无日期',
+			'finances.debtNote' => '备注（可选）',
+			'finances.deleteDebt' => '删除债务',
+			'finances.deleteDebtConfirm' => '删除这笔债务及其还款记录？',
+			'finances.debtSaved' => '债务已保存',
+			'finances.pay' => '记录一笔还款',
+			'finances.payTitle' => ({required Object name}) => '还给 ${name}',
+			'finances.payLabel' => '还款金额',
+			'finances.paid' => ({required Object paid, required Object amount}) => '已还 ${paid} / 共 ${amount}',
+			'finances.debtLeft' => ({required Object amount}) => '剩余 ${amount}',
+			'finances.dueBy' => ({required Object date}) => '${date} 之前',
+			'finances.closedDebts' => ({required Object n}) => '已还清（${n}）',
+			'finances.debtClosed' => '债务已还清！荣耀归神 🎉',
+			'finances.tooLarge' => '这超过了剩余的欠款。',
+			'finances.stepsTitle' => '走出债务的 6 个步骤',
+			'finances.stepsDone' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '第 ${n} / 6 步', ), 
+			'finances.debtSteps.list' => '列出我所有的债务',
+			'finances.debtSteps.pray' => '为每一笔祷告',
+			'finances.debtSteps.repent' => '为导致负债的原因悔改',
+			'finances.debtSteps.means' => '为还款的途径祷告',
+			'finances.debtSteps.plan' => '计划还款',
+			'finances.debtSteps.repay' => '一笔接一笔地还清',
+			'finances.flowTitle' => '收入与支出',
+			'finances.flowIn' => '收入',
+			'finances.flowOut' => '支出',
+			'finances.flowGiven' => '献给神',
+			'finances.flowSpent' => '花费',
+			'finances.flowSaved' => '存下',
+			'finances.flowBalance' => '本月剩余',
+			'finances.flowOver' => '本月支出多于收入。',
+			'finances.flowTrend' => '最近几个月',
+			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}：收入 ${incoming}，支出 ${outgoing}',
+			'finances.titheDoneTitle' => '什一奉献已全部献上！',
+			'finances.amen' => '阿们',
+			'finances.report.title' => ({required Object month}) => '${month} 总结',
+			'finances.report.textTitle' => ({required Object month}) => '我的财务总结 · ${month}',
+			'finances.report.line' => ({required Object label, required Object value}) => '${label}：${value}',
+			'finances.report.given' => '献给神',
+			'finances.report.faithful' => '忠心奉献什一',
+			'finances.report.offering' => '奉献',
+			'finances.report.savings' => '储蓄',
+			'finances.report.debts' => '债务',
+			'finances.report.budget' => '守住预算',
+			'finances.report.yes' => '是',
+			'finances.report.no' => '否',
+			'finances.report.noIncome' => '无收入',
+			'finances.report.noBudget' => '无预算',
+			'finances.report.savedYes' => ({required Object percent}) => '是（${percent}）',
+			'finances.report.debtsDown' => '在减少',
+			'finances.report.debtsSame' => '本月未还款',
+			'finances.report.noDebt' => '无债务',
+			'finances.report.income' => '收入',
+			'finances.report.tithe' => '什一',
+			'finances.report.saved' => '已存',
+			'finances.report.withAmounts' => '包含金额',
+			'finances.report.withAmountsHint' => '关闭时，只分享百分比和是或否。',
+			'finances.report.share' => '分享',
+			'finances.report.asImage' => '以图片',
+			'finances.report.asText' => '以文字',
+			'finances.report.brand' => 'CMFI Connect · 我的财务',
+			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '已还清 ${n} 笔', ), 
+			'finances.seeReport' => '查看本月总结',
+			'finances.wisdom.title' => '理财智慧',
+			'finances.wisdom.intro' => '来自圣经和伟大作者、经过验证的原则，用我们自己的话说出：忠心奉献、储蓄、走出债务、好好管理。',
+			'finances.wisdom.today' => '今日原则',
+			'finances.wisdom.todayLine' => ({required Object title}) => '今天：${title}',
+			'finances.wisdom.themes.all' => '全部',
+			'finances.wisdom.themes.heart' => '心',
+			'finances.wisdom.themes.give' => '奉献',
+			'finances.wisdom.themes.save' => '储蓄',
+			'finances.wisdom.themes.spend' => '花费',
+			'finances.wisdom.themes.debt' => '债务',
+			'finances.wisdom.inspiredBy' => ({required Object author}) => '启发自 ${author}',
+			'finances.wisdom.inApp' => '在应用中',
+			'finances.wisdom.source' => '经文：新标点和合本',
+			'finances.wisdom.titles.0' => '一切都属于神',
+			'finances.wisdom.titles.1' => '神为先',
+			'finances.wisdom.titles.2' => '乐意奉献',
+			'finances.wisdom.titles.3' => '紧随神之后储蓄',
+			'finances.wisdom.titles.4' => '为意外准备一个缓冲',
+			'finances.wisdom.titles.5' => '小钱也重要',
+			'finances.wisdom.titles.6' => '每一块钱都有任务',
+			'finances.wisdom.titles.7' => '量入为出，低于所能',
+			'finances.wisdom.titles.8' => '不再借新债',
+			'finances.wisdom.titles.9' => '滚雪球',
+			'finances.wisdom.titles.10' => '知足',
+			'finances.wisdom.titles.11' => '赚取、储蓄、奉献',
+			'finances.wisdom.texts.0' => '你不是钱的主人，而是它的管家。你所赚的是神托付给你的，每一笔花费都是奉祂名作出的决定。用心管理，本身就是敬拜。',
+			'finances.wisdom.texts.1' => '收入到账的那一天，先把十一分出来，在房租之前，在购物之前。我们先给什么，显明我们信靠谁；用剩下的来给，往往最后就不够了。',
+			'finances.wisdom.texts.2' => '神看重的是心，多于数目。美国实业家 R. G. LeTourneau 最后把收入的 90% 奉献出去；他常说神的铲子比他的大。要甘心地给，像撒种一样。',
+			'finances.wisdom.texts.3' => '《The Richest Man in Babylon》的第一个秘诀：你所赚的每一笔，都要留一部分给自己。在神之后，花钱之前，从每笔收入中固定存下一部分。剩下的拿去花，存下的会增长。',
+			'finances.wisdom.texts.4' => '车坏了、生病了、办丧事：意外总会来。一点一点地存下一个月的开销，再存到三个月。有了这个缓冲，意外就不再变成债务。',
+			'finances.wisdom.texts.5' => '富兰克林写道：“当心小开销；小小的漏洞能使大船沉没。”每天一杯咖啡、一个没用的订阅……反过来，每周存下一小笔钱。两者都会累积起来。',
+			'finances.wisdom.texts.6' => '每个月开始之前，给每一块钱一个任务：十一、储蓄、住房、食物……直到没有一块钱没有去处。预算不是牢笼，而是事先冷静作出的决定。',
+			'finances.wisdom.texts.7' => '大多数富足的人，生活比人想象的更简朴：他们长期花得比赚得少，不追求排场。不要按别人的生活来定你的生活水平，而要按你所得着的。',
+			'finances.wisdom.texts.8' => '欠债的为债主工作。先从不再增加债务开始：不借新贷款，不买以后才付钱的东西。在坑里继续挖，是出不来的。',
+			'finances.wisdom.texts.9' => '把你的债务从最小排到最大。每笔都付最低额，其余全部用来还最小的一笔。还清之后，把原来还它的钱加到下一笔：雪球越滚越大，每一次得胜都激励下一次。',
+			'finances.wisdom.texts.10' => '知足不是拥有一切，而是对神今天所赐的感到平安。Jeremiah Burroughs 称之为“稀有的珍宝”：它使人脱离那些许诺幸福的购物，也保护人不被偷走幸福的债务所困。',
+			'finances.wisdom.texts.11' => '约翰·卫斯理把用钱之道总结为三条：尽你所能地诚实赚取；尽你所能地储蓄，不浪费；尽你所能地奉献。殷勤的工作滋养另外两条。',
+			'finances.wisdom.practices.0' => '记下每一笔收支：这是你作管家的汇报。',
+			'finances.wisdom.practices.1' => '一记下收入，应付的十一就会显示：先交上它，再做别的。',
+			'finances.wisdom.practices.2' => '也记下你的奉献：它们计入你的本月总结。',
+			'finances.wisdom.practices.3' => '在“我的承诺”中设定储蓄目标，把每一笔存款记为“储蓄”。',
+			'finances.wisdom.practices.4' => '把这个缓冲作为你的第一笔储蓄，只在真正意外时动用（“取出”）。',
+			'finances.wisdom.practices.5' => '看看“收入与支出”中的“花费”：小小的几行汇成大数目。',
+			'finances.wisdom.practices.6' => '月初给每个信封定一个金额；下个月会沿用。',
+			'finances.wisdom.practices.7' => '让“本月剩余”保持在零以上。',
+			'finances.wisdom.practices.8' => '在“债务”中勾选 6 个步骤中的第一个：“列出我所有的债务”。',
+			'finances.wisdom.practices.9' => '在“债务”中，最小的排在最前：记下你的每一次还款。',
+			'finances.wisdom.practices.10' => '买任何信封里都没有的东西之前，等一天，并且祷告。',
+			'finances.wisdom.practices.11' => '每个月打开你的总结：奉献、储蓄和花费都在同一页上。',
+			'finances.wisdom.verses.0' => '“地和其中所充满的，世界和住在其间的，都属耶和华。”',
+			'finances.wisdom.verses.1' => '“你要以财物和一切初熟的土产尊荣耶和华。”',
+			'finances.wisdom.verses.2' => '“各人要随本心所酌定的，不要作难，不要勉强，因为捐得乐意的人是神所喜爱的。”',
+			'finances.wisdom.verses.3' => '“智慧人家中积蓄宝物膏油；愚昧人随得来随吞下。”',
+			'finances.wisdom.verses.4' => '“蚂蚁是无力之类，却在夏天预备粮食。”',
+			'finances.wisdom.verses.5' => '“不劳而得之财必然消耗；勤劳积蓄的，必见加增。”',
+			'finances.wisdom.verses.6' => '“你们哪一个要盖一座楼，不先坐下算计花费，能盖成不能呢？”',
+			'finances.wisdom.verses.7' => '“于是对众人说：「你们要谨慎自守，免去一切的贪心，因为人的生命不在乎家道丰富。」”',
+			'finances.wisdom.verses.8' => '“富户管辖穷人；欠债的是债主的仆人。”',
+			'finances.wisdom.verses.9' => '“恶人借贷而不偿还；义人却恩待人，并且施舍。”',
+			'finances.wisdom.verses.10' => '“然而，敬虔加上知足的心便是大利了…”',
+			'finances.wisdom.verses.11' => '“手懒的，要受贫穷；手勤的，却要富足。”',
+			'finances.wisdom.refs.0' => '诗篇 24:1',
+			'finances.wisdom.refs.1' => '箴言 3:9',
+			'finances.wisdom.refs.2' => '哥林多后书 9:7',
+			'finances.wisdom.refs.3' => '箴言 21:20',
+			'finances.wisdom.refs.4' => '箴言 30:25',
+			'finances.wisdom.refs.5' => '箴言 13:11',
+			'finances.wisdom.refs.6' => '路加福音 14:28',
+			'finances.wisdom.refs.7' => '路加福音 12:15',
+			'finances.wisdom.refs.8' => '箴言 22:7',
+			'finances.wisdom.refs.9' => '诗篇 37:21',
+			'finances.wisdom.refs.10' => '提摩太前书 6:6',
+			'finances.wisdom.refs.11' => '箴言 10:4',
+			'finances.categories.housing' => '住房',
+			'finances.categories.food' => '饮食',
+			'finances.categories.transport' => '交通',
+			'finances.categories.utilities' => '账单',
+			'finances.categories.health' => '健康',
+			'finances.categories.education' => '教育与孩子',
+			'finances.categories.family' => '家庭与互助',
+			'finances.categories.clothing' => '衣着',
+			'finances.categories.leisure' => '外出与休闲',
+			'finances.categories.other' => '其他',
+			'finances.plan.title' => '我的本月计划',
+			'finances.plan.noIncome' => '记下你的收入：计划会自动填好。',
+			'finances.plan.fixed' => '固定',
+			'finances.plan.toGive' => ({required Object amount}) => '待奉献：${amount}',
+			'finances.plan.given' => '已奉献',
+			'finances.plan.carried' => ({required Object amount}) => '其中 ${amount} 为结转',
+			'finances.plan.toSave' => ({required Object amount}) => '待存入：${amount}',
+			'finances.plan.saved' => '已存入',
+			'finances.plan.choosePercent' => '选择百分比',
+			'finances.plan.nothingPlanned' => '本月没有计划',
+			'finances.plan.paid' => '已付清',
+			'finances.plan.unassigned' => '未分配',
+			'finances.plan.overIncome' => ({required Object amount}) => '你的计划比收入多 ${amount}。',
+			'finances.plan.advised' => '建议计划',
+			'finances.plan.aboveBenchmark' => '高于参考值',
+			'finances.plan.titheToGive' => '本月待奉献',
+			'finances.plan.planned' => '计划',
+			'finances.plan.spent' => '已花',
+			'finances.plan.left' => '剩余',
+			'finances.plan.note' => ({required Object amount}) => '记录 ${amount}',
+			'finances.plan.noteAmount' => '记录一笔金额',
+			'finances.plan.editEnvelope' => '修改信封',
+			'finances.plan.changePercent' => '更改百分比',
+			'finances.plan.changeMonth' => '更改本月金额',
+			'finances.plan.backToAuto' => '恢复自动金额',
+			'finances.plan.adjustedHint' => '仅本月的金额已更改',
+			'finances.plan.autoHint' => ({required Object percent}) => '你本月收入的 ${percent}',
+			'finances.plan.fixedHint' => '每月固定金额',
+			'finances.plan.manualHint' => '手动计划，逐月设定',
+			'finances.plan.titheHint' => '始终是你收入的十分之一',
+			'finances.plan.offeringTitle' => '你的奉献',
+			'finances.plan.savingTitle' => '你的储蓄',
+			'finances.plan.percentLabel' => '占收入的百分比',
+			'finances.plan.percentWorth' => ({required Object amount}) => '即本月 ${amount}',
+			'finances.plan.percentFromGoal' => '根据你报告中的“奉献”目标建议',
+			'finances.plan.percentInvalid' => '0 到 100 之间。',
+			'finances.plan.percentSaved' => '百分比已保存',
+			'finances.plan.monthSaved' => '本月金额已保存',
+			'finances.envelopeForm.addTitle' => '新信封',
+			'finances.envelopeForm.editTitle' => '修改信封',
+			'finances.envelopeForm.nameRequired' => '请给信封起个名字。',
+			'finances.envelopeForm.category' => '类别',
+			'finances.envelopeForm.suggested' => '根据名称建议',
+			'finances.envelopeForm.share' => '每月计划',
+			'finances.envelopeForm.sharePercent' => '收入的百分比',
+			'finances.envelopeForm.shareFixed' => '固定金额',
+			'finances.envelopeForm.shareManual' => '手动',
+			'finances.envelopeForm.percentInvalid' => '请输入 1 到 100。',
+			'finances.envelopeForm.amountLabel' => '每月金额',
+			'finances.envelopeForm.manualHint' => '由你自己逐月填写计划金额。',
+			'finances.envelopeForm.noIncomeWorth' => '金额会随你每月的收入而定。',
+			'finances.envelopeForm.archive' => '归档信封',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => '归档“${name}”？',
+			'finances.envelopeForm.archiveText' => '它的支出仍留在各自的月份，以后不再提供选择。',
+			'finances.envelopeForm.archived' => '信封已归档',
+			'finances.envelopeForm.saved' => '信封已保存',
+			'finances.envelopeForm.pastHint' => '过去的月份保留原来的计划。',
+			'finances.advice.benchmarkMax' => ({required Object percent}) => '参考值：最多占收入的 ${percent}。',
+			'finances.advice.benchmarkRange' => ({required Object low, required Object high}) => '参考值：占收入的 ${low} 到 ${high}。',
+			'finances.advice.benchmarkWants' => ({required Object percent}) => '参考值：所有想要的开销（外出、衣着）最多 ${percent}。',
+			'finances.advice.benchmarkFood' => '通常占收入的 10% 到 15%；收入少时会更多。',
+			'finances.advice.sourceRamsey' => '来源：Ramsey Solutions。',
+			'finances.advice.sourceHousing' => '来源：Ramsey Solutions。超过 30% 的家庭被称为“负担过重”（美国 HUD 标准）。',
+			'finances.advice.sourceWants' => '来源：E. Warren 与 A. Warren Tyagi 的 50/30/20 法则，《All Your Worth》（2005）。',
+			'finances.advice.sourceFood' => '常见的参考值，没有单一来源。',
+			'finances.advice.disclaimer' => '这些是作者们的参考值，多来自北美：请按你的实际情况调整。',
+			'finances.advice.give' => '奉献',
+			'finances.advice.save' => '储蓄',
+			'finances.advice.live' => '生活',
+			'finances.advice.benchmark' => ({required Object percent}) => '参考值 ${percent}',
+			'finances.advice.needsWants' => ({required Object needs, required Object wants}) => '生活开销：需要 ${needs}，想要（外出、衣着）${wants}。',
+			'finances.advice.rule503020' => '50/30/20 参考值：50% 用于需要，30% 用于想要，20% 用于储蓄。',
+			'finances.advice.rule101080' => '10 · 10 · 80 参考值：奉献 10%，储蓄 10%，用 80% 生活。',
+			'finances.advice.saveMore' => ({required Object percent}) => '你计划的储蓄不到 ${percent}：多迈一小步也有意义。',
+			'finances.advice.understand' => '了解这些参考值',
+			'finances.advice.offerTitle' => '为你的收入做一份建议计划？',
+			'finances.advice.offerText' => '按公认的参考值，把你的收入分到各个信封。应用之前，你可以随意修改。',
+			'finances.advice.offerSee' => '查看建议计划',
+			'finances.advice.offerLater' => '以后再说',
+			'finances.advice.advisedIntro' => '这是分配本月全部收入的一种方式。先改成你想要的，再应用。',
+			'finances.advice.total' => '合计',
+			'finances.advice.over100' => ({required Object percent}) => '合计超过 100%：请减去 ${percent}。',
+			'finances.advice.apply' => '应用',
+			'finances.advice.applied' => '计划已应用',
+			'finances.advice.needIncome' => '建议计划分配的是本月收入：请先记下你的收入。',
+			_ => null,
+		} ?? switch (path) {
+			'finances.advice.noteIncome' => '记下我的收入',
+			'finances.advice.fixedKept' => ({required Object amount}) => '保留固定金额：${amount}',
+			'finances.advice.percentFor' => ({required Object name}) => '百分比：${name}',
+			'finances.categoryWords.housing.0' => '房租',
+			'finances.categoryWords.housing.1' => '租金',
+			'finances.categoryWords.housing.2' => '住房',
+			'finances.categoryWords.housing.3' => '房贷',
+			'finances.categoryWords.housing.4' => '房子',
+			'finances.categoryWords.food.0' => '食物',
+			'finances.categoryWords.food.1' => '伙食',
+			'finances.categoryWords.food.2' => '买菜',
+			'finances.categoryWords.food.3' => '食品',
+			'finances.categoryWords.food.4' => '吃饭',
+			'finances.categoryWords.food.5' => '饮食',
+			'finances.categoryWords.transport.0' => '交通',
+			'finances.categoryWords.transport.1' => '出租车',
+			'finances.categoryWords.transport.2' => '打车',
+			'finances.categoryWords.transport.3' => '油费',
+			'finances.categoryWords.transport.4' => '汽油',
+			'finances.categoryWords.transport.5' => '公交',
+			'finances.categoryWords.transport.6' => '地铁',
+			'finances.categoryWords.transport.7' => '车费',
+			'finances.categoryWords.utilities.0' => '水电',
+			'finances.categoryWords.utilities.1' => '电费',
+			'finances.categoryWords.utilities.2' => '水费',
+			'finances.categoryWords.utilities.3' => '话费',
+			'finances.categoryWords.utilities.4' => '网费',
+			'finances.categoryWords.utilities.5' => '燃气',
+			'finances.categoryWords.utilities.6' => '账单',
+			'finances.categoryWords.utilities.7' => '电话',
+			'finances.categoryWords.health.0' => '健康',
+			'finances.categoryWords.health.1' => '医疗',
+			'finances.categoryWords.health.2' => '药',
+			'finances.categoryWords.health.3' => '医院',
+			'finances.categoryWords.health.4' => '看病',
+			'finances.categoryWords.health.5' => '医生',
+			'finances.categoryWords.education.0' => '学校',
+			'finances.categoryWords.education.1' => '学费',
+			'finances.categoryWords.education.2' => '教育',
+			'finances.categoryWords.education.3' => '孩子',
+			'finances.categoryWords.education.4' => '学习',
+			'finances.categoryWords.education.5' => '书本',
+			'finances.categoryWords.education.6' => '培训',
+			'finances.categoryWords.family.0' => '家庭',
+			'finances.categoryWords.family.1' => '父母',
+			'finances.categoryWords.family.2' => '亲人',
+			'finances.categoryWords.family.3' => '赡养',
+			'finances.categoryWords.clothing.0' => '衣服',
+			'finances.categoryWords.clothing.1' => '服装',
+			'finances.categoryWords.clothing.2' => '鞋',
+			'finances.categoryWords.clothing.3' => '穿着',
+			'finances.categoryWords.leisure.0' => '外出',
+			'finances.categoryWords.leisure.1' => '休闲',
+			'finances.categoryWords.leisure.2' => '娱乐',
+			'finances.categoryWords.leisure.3' => '餐厅',
+			'finances.categoryWords.leisure.4' => '电影',
+			'finances.categoryWords.leisure.5' => '旅游',
+			'finances.categoryWords.leisure.6' => '度假',
+			'finances.categoryWords.leisure.7' => '聚会',
+			'finances.export.title' => '导出为 PDF',
+			'finances.export.tileText' => '周、月或年',
+			'finances.export.screenTitle' => '导出我的总结',
+			'finances.export.week' => '周',
+			'finances.export.month' => '月',
+			'finances.export.year' => '年',
+			'finances.export.previous' => '上一个时段',
+			'finances.export.next' => '下一个时段',
+			'finances.export.amountsHint' => 'PDF 始终包含你的金额：这是你自己的文件。',
+			'finances.export.missing' => '这个时段有一个月无法读取。请在有网络时重试。',
+			'finances.export.empty' => '这个时段没有记录。',
+			'finances.export.entriesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 条记录', ), 
+			'finances.export.doc.title' => '财务总结',
+			'finances.export.doc.summary' => '摘要',
+			'finances.export.doc.ztf' => 'ZTF 表 · 财务',
+			'finances.export.doc.plan' => '计划与实际',
+			'finances.export.doc.byEnvelope' => '各信封的支出',
+			'finances.export.doc.savingsDebts' => '储蓄与债务',
+			'finances.export.doc.debtsRepaid' => '本时段已偿还',
+			'finances.export.doc.byMonth' => '逐月',
+			'finances.export.doc.monthColumn' => '月份',
+			'finances.export.doc.total' => '合计',
+			'finances.export.doc.kind' => '类别',
+			'finances.export.doc.detail' => '明细',
 			'fasts.title' => '我的禁食',
 			'fasts.intro' => '为神分别出来：选择你的禁食和代祷事项。每坚持一天都会计入你的报告。',
 			'fasts.moreSubtitle' => '完全或部分禁食，每天计入',
@@ -7854,8 +8898,6 @@ extension on TranslationsZh {
 			'games.journey.places.6' => '会幕',
 			'games.journey.places.7' => '加低斯',
 			'games.journey.places.8' => '摩押平原',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.9' => '约旦河',
 			'games.journey.places.10' => '耶利哥',
 			'games.journey.places.11' => '迦南',
@@ -7944,6 +8986,8 @@ extension on TranslationsZh {
 			'tour.spaces.donate' => '奉献',
 			'tour.spaces.premium' => 'Premium',
 			'tour.spaces.documents' => '我们的文档',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.notifications' => '通知',
 			'tour.steps.homeDay.title' => '一眼看清你的一天',
 			'tour.steps.homeDay.text' => '金色圆环随着你的每日汇报逐渐填满。旁边是你的目标、退修祷告、连续天数和本周的每一天。',

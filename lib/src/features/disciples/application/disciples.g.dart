@@ -320,3 +320,98 @@ final class DiscipleReportsBetweenFamily extends $Family
   @override
   String toString() => r'discipleReportsBetweenProvider';
 }
+
+/// The finance balance of [month] (its first day) that the disciple
+/// [authorityId] shares with the user, or null.
+
+@ProviderFor(discipleFinances)
+final discipleFinancesProvider = DiscipleFinancesFamily._();
+
+/// The finance balance of [month] (its first day) that the disciple
+/// [authorityId] shares with the user, or null.
+
+final class DiscipleFinancesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<DiscipleFinances?>,
+          DiscipleFinances?,
+          FutureOr<DiscipleFinances?>
+        >
+    with
+        $FutureModifier<DiscipleFinances?>,
+        $FutureProvider<DiscipleFinances?> {
+  /// The finance balance of [month] (its first day) that the disciple
+  /// [authorityId] shares with the user, or null.
+  DiscipleFinancesProvider._({
+    required DiscipleFinancesFamily super.from,
+    required (int, DateTime) super.argument,
+  }) : super(
+         retry: null,
+         name: r'discipleFinancesProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$discipleFinancesHash();
+
+  @override
+  String toString() {
+    return r'discipleFinancesProvider'
+        ''
+        '$argument';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<DiscipleFinances?> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<DiscipleFinances?> create(Ref ref) {
+    final argument = this.argument as (int, DateTime);
+    return discipleFinances(ref, argument.$1, argument.$2);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is DiscipleFinancesProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$discipleFinancesHash() => r'd71c6c776a9d49c378a77e560e88badff1d2c104';
+
+/// The finance balance of [month] (its first day) that the disciple
+/// [authorityId] shares with the user, or null.
+
+final class DiscipleFinancesFamily extends $Family
+    with
+        $FunctionalFamilyOverride<
+          FutureOr<DiscipleFinances?>,
+          (int, DateTime)
+        > {
+  DiscipleFinancesFamily._()
+    : super(
+        retry: null,
+        name: r'discipleFinancesProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// The finance balance of [month] (its first day) that the disciple
+  /// [authorityId] shares with the user, or null.
+
+  DiscipleFinancesProvider call(int authorityId, DateTime month) =>
+      DiscipleFinancesProvider._(argument: (authorityId, month), from: this);
+
+  @override
+  String toString() => r'discipleFinancesProvider';
+}

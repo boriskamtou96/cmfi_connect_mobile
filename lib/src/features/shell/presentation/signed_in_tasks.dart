@@ -30,6 +30,8 @@ import '../../disciples/application/disciples.dart';
 import '../../disciples/application/received_reports.dart';
 import '../../events/application/event_reminders.dart';
 import '../../fasts/application/fasts.dart';
+import '../../finances/application/finances.dart';
+import '../../finances/domain/finance.dart';
 import '../../home/application/week_story.dart';
 import '../../home/application/year_story.dart';
 import '../../home/domain/week_story.dart';
@@ -236,6 +238,7 @@ class SignedInTasks extends HookConsumerWidget {
         final sendDay = sendingDayOf(payload);
         final week = weekStoryOf(payload);
         final year = yearStoryOf(payload);
+        final financeMonth = FinanceReminder.monthOf(payload);
         if (payload == ReportReminder.payload ||
             payload == ComebackNudges.payload) {
           openToday();
@@ -253,6 +256,10 @@ class SignedInTasks extends HookConsumerWidget {
           context.router.push(WeekStoryRoute(monday: week.toApiDate()));
         } else if (year != null && context.mounted) {
           context.router.push(YearStoryRoute(year: year));
+        } else if (financeMonth != null && context.mounted) {
+          context.router.push(
+            FinanceReportRoute(month: financeMonthKey(financeMonth)),
+          );
         } else if (sendDay != null && context.mounted) {
           context.router.push(ReportSendRoute(day: sendDay.toApiDate()));
         } else if (eventId != null) {

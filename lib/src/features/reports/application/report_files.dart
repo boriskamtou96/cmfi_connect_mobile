@@ -8,6 +8,7 @@ import 'package:pdf/widgets.dart' as pw;
 import '../../../core/i18n/strings.g.dart';
 import '../../../core/utils/date_extensions.dart';
 import '../../../core/utils/date_format.dart';
+import '../../../core/utils/pdf_kit.dart';
 import '../domain/daily_report.dart';
 import '../domain/measure_format.dart';
 import '../domain/report_export.dart';
@@ -169,31 +170,8 @@ Uint8List reportAsCsv(
   return Uint8List.fromList(utf8.encode('﻿$csv\r\n'));
 }
 
-// Brand colors, as in the app
-const _blue = PdfColor.fromInt(0xFF0A5EA8);
-const _blueSoft = PdfColor.fromInt(0xFFE2EEFA);
-const _onBlue = PdfColor.fromInt(0xFFDCE9F7);
-const _gold = PdfColor.fromInt(0xFFE2A93B);
-const _ink = PdfColor.fromInt(0xFF0F1A2A);
-const _muted = PdfColor.fromInt(0xFF556375);
-const _line = PdfColor.fromInt(0xFFDFE6EF);
 const _personal = PdfColor.fromInt(0xFF8A5A0F);
 const _personalSoft = PdfColor.fromInt(0xFFFBF1DC);
-
-/// The mark of CMFI Connect (same drawing as CmfiLogoPainter.paintMark, on
-/// its 100×100 grid): the open ring in CMFI blue, the cross in gold.
-const _logo = '''
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <defs>
-    <linearGradient id="g" x1="40" y1="35" x2="60" y2="65" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#E8B348"/>
-      <stop offset="1" stop-color="#C08A1E"/>
-    </linearGradient>
-  </defs>
-  <path d="M70.65 33.87 A26.2 26.2 0 1 1 53.65 24.05" fill="none" stroke="#0A5EA8" stroke-width="8.2" stroke-linecap="round"/>
-  <rect x="46.5" y="35.35" width="7" height="29.3" rx="3.5" fill="url(#g)"/>
-  <rect x="40.45" y="43.55" width="19.1" height="7" rx="3.5" fill="url(#g)"/>
-</svg>''';
 
 /// An A4 document: who and when, regularity, totals per item, then each day.
 Future<Uint8List> reportAsPdf(
@@ -203,11 +181,9 @@ Future<Uint8List> reportAsPdf(
   required ReportOwner owner,
   DateTime? generatedAt,
 }) async {
-  Future<pw.Font> font(String weight) async =>
-      pw.Font.ttf(await rootBundle.load('assets/fonts/Onest-$weight.ttf'));
-  final regular = await font('Regular');
-  final semiBold = await font('SemiBold');
-  final bold = await font('ExtraBold');
+  final kit = await PdfKit.load();
+  final semiBold = kit.semiBold;
+  final bold = kit.bold;
 
   final doc = t.export.doc;
   final items = export.filledItems;
@@ -219,42 +195,16 @@ Future<Uint8List> reportAsPdf(
     title: '${doc.title} – ${owner.name}',
     author: owner.name,
     creator: t.app.name,
-    theme: pw.ThemeData.withFont(base: regular, bold: semiBold),
+    theme: kit.theme,
   );
 
-  pw.Widget headerCell(String text, {pw.TextAlign align = pw.TextAlign.left}) =>
-      pw.Padding(
-        padding: const pw.EdgeInsets.symmetric(horizontal: 6, vertical: 6),
-        child: pw.Text(
-          text.toUpperCase(),
-          textAlign: align,
-          style: pw.TextStyle(
-            font: semiBold,
-            fontSize: 7.5,
-            letterSpacing: 0.6,
-            color: _muted,
-          ),
-        ),
-      );
-
-  pw.Widget cell(
-    String text, {
-    pw.TextAlign align = pw.TextAlign.left,
-    pw.Font? font,
-    PdfColor color = _ink,
-  }) => pw.Padding(
-    padding: const pw.EdgeInsets.symmetric(horizontal: 6, vertical: 5),
-    child: pw.Text(
-      text,
-      textAlign: align,
-      style: pw.TextStyle(font: font, fontSize: 9, color: color),
-    ),
-  );
+  final headerCell = kit.headerCell;
+  final cell = kit.cell;
 
   pw.Widget codeChip(ExportItem item) => pw.Container(
     padding: const pw.EdgeInsets.symmetric(horizontal: 4, vertical: 2),
     decoration: pw.BoxDecoration(
-      color: item.personal ? _personalSoft : _blueSoft,
+      color: item.personal ? _personalSoft : pdfBlueSoft,
       borderRadius: pw.BorderRadius.circular(4),
     ),
     child: pw.Text(
@@ -262,74 +212,39 @@ Future<Uint8List> reportAsPdf(
       style: pw.TextStyle(
         font: bold,
         fontSize: 7.5,
-        color: item.personal ? _personal : _blue,
+        color: item.personal ? _personal : pdfBlue,
       ),
     ),
   );
 
   pdf.addPage(
     pw.MultiPage(
-      pageFormat: PdfPageFormat.a4,
-      margin: const pw.EdgeInsets.fromLTRB(40, 40, 40, 36),
-      footer: (context) => pw.Container(
-        margin: const pw.EdgeInsets.only(top: 12),
-        child: pw.Row(
-          children: [
-            pw.Expanded(
-              child: pw.Text(
-                doc.generated(
-                  date: DateFormat(
-                    'd MMMM y',
-                    locale,
-                  ).format(generatedAt ?? DateTime.now()),
-                ),
-                style: const pw.TextStyle(fontSize: 8, color: _muted),
-              ),
-            ),
-            pw.Text(
-              doc.page(n: context.pageNumber, total: context.pagesCount),
-              style: const pw.TextStyle(fontSize: 8, color: _muted),
-            ),
-          ],
+      pageFormat: PdfKit.pageFormat,
+      margin: PdfKit.margin,
+      footer: (context) => kit.footer(
+        generated: doc.generated(
+          date: DateFormat(
+            'd MMMM y',
+            locale,
+          ).format(generatedAt ?? DateTime.now()),
         ),
+        page: doc.page(n: context.pageNumber, total: context.pagesCount),
       ),
       build: (context) => [
-        pw.Row(
-          crossAxisAlignment: pw.CrossAxisAlignment.center,
-          children: [
-            pw.SvgImage(svg: _logo, width: 38, height: 38),
-            pw.SizedBox(width: 10),
-            pw.Expanded(
-              child: pw.Column(
-                crossAxisAlignment: pw.CrossAxisAlignment.start,
-                children: [
-                  pw.Text(
-                    doc.title,
-                    style: pw.TextStyle(font: bold, fontSize: 20, color: _ink),
-                  ),
-                  if (owner.name.isNotEmpty || owner.church != null)
-                    pw.Text(
-                      [
-                        if (owner.name.isNotEmpty) owner.name,
-                        ?owner.church,
-                      ].join(' · '),
-                      style: const pw.TextStyle(fontSize: 10, color: _muted),
-                    ),
-                ],
-              ),
-            ),
-            pw.Text(
-              exportPeriodLabel(t, locale, export.from, export.to),
-              style: pw.TextStyle(font: semiBold, fontSize: 10, color: _ink),
-            ),
-          ],
+        kit.header(
+          title: doc.title,
+          subtitle: [
+            if (owner.name.isNotEmpty) owner.name,
+            ?owner.church,
+          ].join(' · '),
+          period: exportPeriodLabel(t, locale, export.from, export.to),
         ),
         pw.SizedBox(height: 18),
         // the blue regularity card of the summary view
         pw.Container(
           padding: const pw.EdgeInsets.all(16),
           decoration: pw.BoxDecoration(
-            color: _blue,
+            color: pdfBlue,
             borderRadius: pw.BorderRadius.circular(12),
           ),
           child: pw.Column(
@@ -341,7 +256,7 @@ Future<Uint8List> reportAsPdf(
                   font: semiBold,
                   fontSize: 8,
                   letterSpacing: 0.8,
-                  color: _onBlue,
+                  color: pdfOnBlue,
                 ),
               ),
               pw.SizedBox(height: 6),
@@ -361,7 +276,7 @@ Future<Uint8List> reportAsPdf(
                     padding: const pw.EdgeInsets.only(bottom: 4),
                     child: pw.Text(
                       t.reports.summary.daysFilled,
-                      style: const pw.TextStyle(fontSize: 11, color: _onBlue),
+                      style: const pw.TextStyle(fontSize: 11, color: pdfOnBlue),
                     ),
                   ),
                 ],
@@ -375,7 +290,7 @@ Future<Uint8List> reportAsPdf(
                     if (export.daysReported > 0)
                       pw.Expanded(
                         flex: export.daysReported,
-                        child: pw.Container(height: 6, color: _gold),
+                        child: pw.Container(height: 6, color: pdfGold),
                       ),
                     if (export.daysInRange > export.daysReported)
                       pw.Expanded(
@@ -393,18 +308,12 @@ Future<Uint8List> reportAsPdf(
         ),
         pw.SizedBox(height: 20),
         if (items.isEmpty)
-          pw.Text(t.export.empty, style: const pw.TextStyle(color: _muted))
+          pw.Text(t.export.empty, style: const pw.TextStyle(color: pdfMuted))
         else ...[
-          pw.Text(
-            doc.totals,
-            style: pw.TextStyle(font: bold, fontSize: 12, color: _ink),
-          ),
+          kit.sectionTitle(doc.totals),
           pw.SizedBox(height: 8),
           pw.Table(
-            border: const pw.TableBorder(
-              horizontalInside: pw.BorderSide(color: _line, width: 0.6),
-              bottom: pw.BorderSide(color: _line, width: 0.6),
-            ),
+            border: PdfKit.tableBorder,
             columnWidths: {
               0: const pw.FlexColumnWidth(3.2),
               1: const pw.FlexColumnWidth(1.8),
@@ -414,7 +323,7 @@ Future<Uint8List> reportAsPdf(
             },
             children: [
               pw.TableRow(
-                decoration: const pw.BoxDecoration(color: _blueSoft),
+                decoration: const pw.BoxDecoration(color: pdfBlueSoft),
                 children: [
                   headerCell(doc.item),
                   headerCell(doc.total, align: pw.TextAlign.right),
@@ -458,23 +367,17 @@ Future<Uint8List> reportAsPdf(
                             ? '—'
                             : '${item.goalDays} / ${export.daysInRange}',
                         align: pw.TextAlign.right,
-                        color: item.goal == null ? _muted : _ink,
+                        color: item.goal == null ? pdfMuted : pdfInk,
                       ),
                   ],
                 ),
             ],
           ),
           pw.SizedBox(height: 20),
-          pw.Text(
-            doc.detail,
-            style: pw.TextStyle(font: bold, fontSize: 12, color: _ink),
-          ),
+          kit.sectionTitle(doc.detail),
           pw.SizedBox(height: 8),
           pw.Table(
-            border: const pw.TableBorder(
-              horizontalInside: pw.BorderSide(color: _line, width: 0.6),
-              bottom: pw.BorderSide(color: _line, width: 0.6),
-            ),
+            border: PdfKit.tableBorder,
             columnWidths: const {
               0: pw.FlexColumnWidth(1.5),
               1: pw.FlexColumnWidth(3.4),
@@ -483,7 +386,7 @@ Future<Uint8List> reportAsPdf(
             children: [
               pw.TableRow(
                 repeat: true,
-                decoration: const pw.BoxDecoration(color: _blueSoft),
+                decoration: const pw.BoxDecoration(color: pdfBlueSoft),
                 children: [
                   headerCell(doc.date),
                   headerCell(doc.values),
@@ -497,12 +400,12 @@ Future<Uint8List> reportAsPdf(
                       cell(
                         date(day, 'EEE d MMM'),
                         font: semiBold,
-                        color: report == null ? _muted : _ink,
+                        color: report == null ? pdfMuted : pdfInk,
                       ),
                       report == null
-                          ? cell(doc.noReport, color: _muted)
+                          ? cell(doc.noReport, color: pdfMuted)
                           : cell(_dayValues(t, report)),
-                      cell(report?.note ?? '', color: _muted),
+                      cell(report?.note ?? '', color: pdfMuted),
                     ],
                   ),
             ],

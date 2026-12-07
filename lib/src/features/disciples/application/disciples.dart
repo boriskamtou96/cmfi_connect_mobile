@@ -2,6 +2,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/utils/date_extensions.dart';
 import '../domain/disciple.dart';
+import '../domain/disciple_finances.dart';
 import '../infrastructure/disciples_api.dart';
 
 part 'disciples.g.dart';
@@ -90,3 +91,12 @@ Future<DiscipleReports> discipleReportsBetween(
   required DateTime from,
   required DateTime to,
 }) => ref.watch(disciplesApiProvider).reports(authorityId, from: from, to: to);
+
+/// The finance balance of [month] (its first day) that the disciple
+/// [authorityId] shares with the user, or null.
+@riverpod
+Future<DiscipleFinances?> discipleFinances(
+  Ref ref,
+  int authorityId,
+  DateTime month,
+) => ref.watch(disciplesApiProvider).finances(authorityId, month);

@@ -19,6 +19,7 @@ import 'src/core/storage/preferences.dart';
 import 'src/core/theme/app_motion.dart';
 import 'src/core/theme/app_theme.dart';
 import 'src/features/events/infrastructure/events_local_store.dart';
+import 'src/features/finances/application/finances.dart';
 import 'src/features/games/application/game_downloads.dart';
 import 'src/features/games/infrastructure/game_storage.dart';
 import 'src/features/journey/application/weekly_caps.dart';
@@ -75,6 +76,9 @@ class App extends ConsumerWidget {
         unawaited(ref.read(prayerLocalStoreProvider).clear());
         // the paths kept show this account's progress: not another's
         unawaited(ref.read(gameStorageProvider).clear());
+        // amounts: none of this account's stays on the phone
+        unawaited(ref.read(financesCacheProvider).clear());
+        unawaited(ref.read(financeReminderProvider.notifier).forget());
         unawaited(ref.read(reportReminderProvider.notifier).cancelAll());
         unawaited(ref.read(comebackNudgesProvider.notifier).forget());
         unawaited(ref.read(reportSendingProvider.notifier).forget());

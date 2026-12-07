@@ -374,6 +374,12 @@ class MenuScreen extends ConsumerWidget {
                               onTap: () => go(const FastsRoute()),
                             ),
                             MenuTile(
+                              icon: AppIcons.financesTile,
+                              title: t.finances.title,
+                              subtitle: t.finances.moreSubtitle,
+                              onTap: () => go(const FinancesRoute()),
+                            ),
+                            MenuTile(
                               icon: AppIcons.readingTile,
                               title: t.reading.title,
                               subtitle: reading == 0

@@ -2015,6 +2015,49 @@ class _Translations$finances$de extends Translations$finances$fr {
 	@override String get invalidAmount => 'Gib einen gültigen Betrag ein.';
 	@override late final _Translations$finances$envelopes$de envelopes = _Translations$finances$envelopes$de._(_root);
 	@override String percent({required Object n}) => '${n} %';
+	@override String get income => 'Einnahmen';
+	@override String get titheDue => 'Fälliger Zehnter diesen Monat';
+	@override String get titheAhead => 'Zehnter: im Voraus';
+	@override String get titheGiven => 'Gegebener Zehnter';
+	@override String get offeringGiven => 'Opfer';
+	@override String get faithful => 'Treu im Zehnten';
+	@override String get envelopesTitle => 'Umschläge';
+	@override String plannedOf({required Object spent, required Object planned}) => '${spent} von ${planned}';
+	@override String left({required Object amount}) => 'Noch ${amount}';
+	@override String over({required Object amount}) => 'Überschritten um ${amount}';
+	@override String get noBudget => 'Tippe, um einen Betrag zu planen';
+	@override String plannedTitle({required Object name}) => 'Geplant für „${name}“';
+	@override String get plannedLabel => 'Geplanter Betrag diesen Monat';
+	@override String get addEnvelope => 'Umschlag hinzufügen';
+	@override String get envelopeName => 'Name des Umschlags';
+	@override String get savingsTitle => 'Ersparnisse';
+	@override String savedThisMonth({required Object percent}) => '${percent} deiner Einnahmen diesen Monat';
+	@override String savingsGoal({required Object percent}) => 'Ziel: ${percent}';
+	@override String get savingsBalance => 'Insgesamt gespart';
+	@override String get entriesTitle => 'Buchungen';
+	@override String get noEntries => 'Keine Buchung diesen Monat. Tippe auf +, um eine Einnahme, einen Zehnten oder eine Ausgabe zu notieren.';
+	@override String get addEntry => 'Buchung notieren';
+	@override String get editEntry => 'Buchung bearbeiten';
+	@override String get amount => 'Betrag';
+	@override String get day => 'Tag';
+	@override String get envelope => 'Umschlag';
+	@override String get note => 'Notiz (optional)';
+	@override String get deleteEntry => 'Löschen';
+	@override String get deleteConfirm => 'Diese Buchung löschen?';
+	@override String get deleted => 'Buchung gelöscht';
+	@override String get added => 'Notiert!';
+	@override String get hide => 'Beträge ausblenden';
+	@override String get show => 'Beträge anzeigen';
+	@override String lock({required Object method}) => 'Mit ${method} sperren';
+	@override String get lockedTitle => 'Deine Finanzen sind gesperrt';
+	@override String get unlock => 'Entsperren';
+	@override String get unlockReason => 'Öffne deine Finanzen';
+	@override String get reminder => 'Erinnerung an die Monatsbilanz';
+	@override String get commitments => 'Meine Verpflichtungen';
+	@override String get previousMonth => 'Vorheriger Monat';
+	@override String get nextMonth => 'Nächster Monat';
+	@override String get noEnvelope => 'Füge zuerst einen Umschlag hinzu.';
+	@override late final _Translations$finances$kinds$de kinds = _Translations$finances$kinds$de._(_root);
 }
 
 // Path: fasts
@@ -4106,6 +4149,21 @@ class _Translations$finances$envelopes$de extends Translations$finances$envelope
 	@override String get family => 'Familie';
 	@override String get education => 'Bildung';
 	@override String get other => 'Sonstiges';
+}
+
+// Path: finances.kinds
+class _Translations$finances$kinds$de extends Translations$finances$kinds$fr {
+	_Translations$finances$kinds$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get income => 'Einnahme';
+	@override String get tithe => 'Zehnter';
+	@override String get offering => 'Opfer';
+	@override String get expense => 'Ausgabe';
+	@override String get saving => 'Sparen';
+	@override String get withdrawal => 'Entnahme';
 }
 
 // Path: journey.groups
@@ -7767,6 +7825,54 @@ extension on TranslationsDe {
 			'finances.envelopes.education' => 'Bildung',
 			'finances.envelopes.other' => 'Sonstiges',
 			'finances.percent' => ({required Object n}) => '${n} %',
+			'finances.income' => 'Einnahmen',
+			'finances.titheDue' => 'Fälliger Zehnter diesen Monat',
+			'finances.titheAhead' => 'Zehnter: im Voraus',
+			'finances.titheGiven' => 'Gegebener Zehnter',
+			'finances.offeringGiven' => 'Opfer',
+			'finances.faithful' => 'Treu im Zehnten',
+			'finances.envelopesTitle' => 'Umschläge',
+			'finances.plannedOf' => ({required Object spent, required Object planned}) => '${spent} von ${planned}',
+			'finances.left' => ({required Object amount}) => 'Noch ${amount}',
+			'finances.over' => ({required Object amount}) => 'Überschritten um ${amount}',
+			'finances.noBudget' => 'Tippe, um einen Betrag zu planen',
+			'finances.plannedTitle' => ({required Object name}) => 'Geplant für „${name}“',
+			'finances.plannedLabel' => 'Geplanter Betrag diesen Monat',
+			'finances.addEnvelope' => 'Umschlag hinzufügen',
+			'finances.envelopeName' => 'Name des Umschlags',
+			'finances.savingsTitle' => 'Ersparnisse',
+			'finances.savedThisMonth' => ({required Object percent}) => '${percent} deiner Einnahmen diesen Monat',
+			'finances.savingsGoal' => ({required Object percent}) => 'Ziel: ${percent}',
+			'finances.savingsBalance' => 'Insgesamt gespart',
+			'finances.entriesTitle' => 'Buchungen',
+			'finances.noEntries' => 'Keine Buchung diesen Monat. Tippe auf +, um eine Einnahme, einen Zehnten oder eine Ausgabe zu notieren.',
+			'finances.addEntry' => 'Buchung notieren',
+			'finances.editEntry' => 'Buchung bearbeiten',
+			'finances.amount' => 'Betrag',
+			'finances.day' => 'Tag',
+			'finances.envelope' => 'Umschlag',
+			'finances.note' => 'Notiz (optional)',
+			'finances.deleteEntry' => 'Löschen',
+			'finances.deleteConfirm' => 'Diese Buchung löschen?',
+			'finances.deleted' => 'Buchung gelöscht',
+			'finances.added' => 'Notiert!',
+			'finances.hide' => 'Beträge ausblenden',
+			'finances.show' => 'Beträge anzeigen',
+			'finances.lock' => ({required Object method}) => 'Mit ${method} sperren',
+			'finances.lockedTitle' => 'Deine Finanzen sind gesperrt',
+			'finances.unlock' => 'Entsperren',
+			'finances.unlockReason' => 'Öffne deine Finanzen',
+			'finances.reminder' => 'Erinnerung an die Monatsbilanz',
+			'finances.commitments' => 'Meine Verpflichtungen',
+			'finances.previousMonth' => 'Vorheriger Monat',
+			'finances.nextMonth' => 'Nächster Monat',
+			'finances.noEnvelope' => 'Füge zuerst einen Umschlag hinzu.',
+			'finances.kinds.income' => 'Einnahme',
+			'finances.kinds.tithe' => 'Zehnter',
+			'finances.kinds.offering' => 'Opfer',
+			'finances.kinds.expense' => 'Ausgabe',
+			'finances.kinds.saving' => 'Sparen',
+			'finances.kinds.withdrawal' => 'Entnahme',
 			'fasts.title' => 'Mein Fasten',
 			'fasts.intro' => 'Sondere dich für Gott ab: Wähle dein Fasten und wofür du fastest. Jeder durchgehaltene Tag zählt in deinem Bericht.',
 			'fasts.moreSubtitle' => 'Volles oder teilweises Fasten, täglich gezählt',
@@ -8015,6 +8121,8 @@ extension on TranslationsDe {
 			'reading.editTitle' => 'Buch bearbeiten',
 			'reading.save' => 'Speichern',
 			'reading.saved' => 'Buch geändert.',
+			_ => null,
+		} ?? switch (path) {
 			'games.soonTitle' => 'Die Spiele kommen bald',
 			'games.soonText' => 'Lerne das Wort spielerisch: Level, Punkte und eine Rangliste unter den Mitgliedern. Noch ein wenig Geduld!',
 			'games.start' => 'Starten',
@@ -8063,8 +8171,6 @@ extension on TranslationsDe {
 			'games.boardEmptyCircle' => 'In deinem Kreis hat hier noch niemand Punkte.',
 			'games.notInBoard' => 'Du erscheinst nicht in der Rangliste.',
 			'games.you' => 'Du',
-			_ => null,
-		} ?? switch (path) {
 			'games.dailyTitle' => 'Tagesaufgabe',
 			'games.dailyText' => '5 Fragen · +15 Punkte',
 			'games.dailyDone' => 'Tagesaufgabe geschafft. Bis morgen!',

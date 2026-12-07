@@ -4300,6 +4300,134 @@ class Translations$finances$fr {
 
 	/// fr: '{n} %'
 	String percent({required Object n}) => '${n} %';
+
+	/// fr: 'Revenus'
+	String get income => 'Revenus';
+
+	/// fr: 'Dîme due ce mois'
+	String get titheDue => 'Dîme due ce mois';
+
+	/// fr: 'Dîme : en avance'
+	String get titheAhead => 'Dîme : en avance';
+
+	/// fr: 'Dîme donnée'
+	String get titheGiven => 'Dîme donnée';
+
+	/// fr: 'Offrande'
+	String get offeringGiven => 'Offrande';
+
+	/// fr: 'Fidèle dans la dîme'
+	String get faithful => 'Fidèle dans la dîme';
+
+	/// fr: 'Enveloppes'
+	String get envelopesTitle => 'Enveloppes';
+
+	/// fr: '{spent} sur {planned}'
+	String plannedOf({required Object spent, required Object planned}) => '${spent} sur ${planned}';
+
+	/// fr: 'Reste {amount}'
+	String left({required Object amount}) => 'Reste ${amount}';
+
+	/// fr: 'Dépassé de {amount}'
+	String over({required Object amount}) => 'Dépassé de ${amount}';
+
+	/// fr: 'Touche pour prévoir un montant'
+	String get noBudget => 'Touche pour prévoir un montant';
+
+	/// fr: 'Prévu pour « {name} »'
+	String plannedTitle({required Object name}) => 'Prévu pour « ${name} »';
+
+	/// fr: 'Montant prévu ce mois'
+	String get plannedLabel => 'Montant prévu ce mois';
+
+	/// fr: 'Ajouter une enveloppe'
+	String get addEnvelope => 'Ajouter une enveloppe';
+
+	/// fr: 'Nom de l'enveloppe'
+	String get envelopeName => 'Nom de l\'enveloppe';
+
+	/// fr: 'Épargne'
+	String get savingsTitle => 'Épargne';
+
+	/// fr: '{percent} de tes revenus ce mois'
+	String savedThisMonth({required Object percent}) => '${percent} de tes revenus ce mois';
+
+	/// fr: 'Objectif : {percent}'
+	String savingsGoal({required Object percent}) => 'Objectif : ${percent}';
+
+	/// fr: 'Total épargné'
+	String get savingsBalance => 'Total épargné';
+
+	/// fr: 'Mouvements'
+	String get entriesTitle => 'Mouvements';
+
+	/// fr: 'Aucun mouvement ce mois. Touche + pour noter un revenu, une dîme ou une dépense.'
+	String get noEntries => 'Aucun mouvement ce mois. Touche + pour noter un revenu, une dîme ou une dépense.';
+
+	/// fr: 'Noter un mouvement'
+	String get addEntry => 'Noter un mouvement';
+
+	/// fr: 'Modifier le mouvement'
+	String get editEntry => 'Modifier le mouvement';
+
+	/// fr: 'Montant'
+	String get amount => 'Montant';
+
+	/// fr: 'Jour'
+	String get day => 'Jour';
+
+	/// fr: 'Enveloppe'
+	String get envelope => 'Enveloppe';
+
+	/// fr: 'Note (facultatif)'
+	String get note => 'Note (facultatif)';
+
+	/// fr: 'Supprimer'
+	String get deleteEntry => 'Supprimer';
+
+	/// fr: 'Supprimer ce mouvement ?'
+	String get deleteConfirm => 'Supprimer ce mouvement ?';
+
+	/// fr: 'Mouvement supprimé'
+	String get deleted => 'Mouvement supprimé';
+
+	/// fr: 'C'est noté !'
+	String get added => 'C\'est noté !';
+
+	/// fr: 'Masquer les montants'
+	String get hide => 'Masquer les montants';
+
+	/// fr: 'Afficher les montants'
+	String get show => 'Afficher les montants';
+
+	/// fr: 'Verrouiller avec {method}'
+	String lock({required Object method}) => 'Verrouiller avec ${method}';
+
+	/// fr: 'Tes finances sont verrouillées'
+	String get lockedTitle => 'Tes finances sont verrouillées';
+
+	/// fr: 'Déverrouiller'
+	String get unlock => 'Déverrouiller';
+
+	/// fr: 'Ouvre tes finances'
+	String get unlockReason => 'Ouvre tes finances';
+
+	/// fr: 'Rappel du bilan en fin de mois'
+	String get reminder => 'Rappel du bilan en fin de mois';
+
+	/// fr: 'Mes engagements'
+	String get commitments => 'Mes engagements';
+
+	/// fr: 'Mois précédent'
+	String get previousMonth => 'Mois précédent';
+
+	/// fr: 'Mois suivant'
+	String get nextMonth => 'Mois suivant';
+
+	/// fr: 'Ajoute d'abord une enveloppe.'
+	String get noEnvelope => 'Ajoute d\'abord une enveloppe.';
+
+	late final Translations$finances$kinds$fr kinds = Translations$finances$kinds$fr.internal(_root);
 }
 
 // Path: fasts
@@ -8706,6 +8834,33 @@ class Translations$finances$envelopes$fr {
 	String get other => 'Autres';
 }
 
+// Path: finances.kinds
+class Translations$finances$kinds$fr {
+	Translations$finances$kinds$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Revenu'
+	String get income => 'Revenu';
+
+	/// fr: 'Dîme'
+	String get tithe => 'Dîme';
+
+	/// fr: 'Offrande'
+	String get offering => 'Offrande';
+
+	/// fr: 'Dépense'
+	String get expense => 'Dépense';
+
+	/// fr: 'Épargne'
+	String get saving => 'Épargne';
+
+	/// fr: 'Retrait'
+	String get withdrawal => 'Retrait';
+}
+
 // Path: journey.groups
 class Translations$journey$groups$fr {
 	Translations$journey$groups$fr.internal(this._root);
@@ -13100,6 +13255,54 @@ extension on Translations {
 			'finances.envelopes.education' => 'Éducation',
 			'finances.envelopes.other' => 'Autres',
 			'finances.percent' => ({required Object n}) => '${n} %',
+			'finances.income' => 'Revenus',
+			'finances.titheDue' => 'Dîme due ce mois',
+			'finances.titheAhead' => 'Dîme : en avance',
+			'finances.titheGiven' => 'Dîme donnée',
+			'finances.offeringGiven' => 'Offrande',
+			'finances.faithful' => 'Fidèle dans la dîme',
+			'finances.envelopesTitle' => 'Enveloppes',
+			'finances.plannedOf' => ({required Object spent, required Object planned}) => '${spent} sur ${planned}',
+			'finances.left' => ({required Object amount}) => 'Reste ${amount}',
+			'finances.over' => ({required Object amount}) => 'Dépassé de ${amount}',
+			'finances.noBudget' => 'Touche pour prévoir un montant',
+			'finances.plannedTitle' => ({required Object name}) => 'Prévu pour « ${name} »',
+			'finances.plannedLabel' => 'Montant prévu ce mois',
+			'finances.addEnvelope' => 'Ajouter une enveloppe',
+			'finances.envelopeName' => 'Nom de l\'enveloppe',
+			'finances.savingsTitle' => 'Épargne',
+			'finances.savedThisMonth' => ({required Object percent}) => '${percent} de tes revenus ce mois',
+			'finances.savingsGoal' => ({required Object percent}) => 'Objectif : ${percent}',
+			'finances.savingsBalance' => 'Total épargné',
+			'finances.entriesTitle' => 'Mouvements',
+			'finances.noEntries' => 'Aucun mouvement ce mois. Touche + pour noter un revenu, une dîme ou une dépense.',
+			'finances.addEntry' => 'Noter un mouvement',
+			'finances.editEntry' => 'Modifier le mouvement',
+			'finances.amount' => 'Montant',
+			'finances.day' => 'Jour',
+			'finances.envelope' => 'Enveloppe',
+			'finances.note' => 'Note (facultatif)',
+			'finances.deleteEntry' => 'Supprimer',
+			'finances.deleteConfirm' => 'Supprimer ce mouvement ?',
+			'finances.deleted' => 'Mouvement supprimé',
+			'finances.added' => 'C\'est noté !',
+			'finances.hide' => 'Masquer les montants',
+			'finances.show' => 'Afficher les montants',
+			'finances.lock' => ({required Object method}) => 'Verrouiller avec ${method}',
+			'finances.lockedTitle' => 'Tes finances sont verrouillées',
+			'finances.unlock' => 'Déverrouiller',
+			'finances.unlockReason' => 'Ouvre tes finances',
+			'finances.reminder' => 'Rappel du bilan en fin de mois',
+			'finances.commitments' => 'Mes engagements',
+			'finances.previousMonth' => 'Mois précédent',
+			'finances.nextMonth' => 'Mois suivant',
+			'finances.noEnvelope' => 'Ajoute d\'abord une enveloppe.',
+			'finances.kinds.income' => 'Revenu',
+			'finances.kinds.tithe' => 'Dîme',
+			'finances.kinds.offering' => 'Offrande',
+			'finances.kinds.expense' => 'Dépense',
+			'finances.kinds.saving' => 'Épargne',
+			'finances.kinds.withdrawal' => 'Retrait',
 			'fasts.title' => 'Mes jeûnes',
 			'fasts.intro' => 'Mets-toi à part pour Dieu : choisis ton jeûne et ce pour quoi tu jeûnes. Chaque jour tenu compte dans ton compte rendu.',
 			'fasts.moreSubtitle' => 'Jeûne complet ou partiel, compté chaque jour',
@@ -13348,6 +13551,8 @@ extension on Translations {
 			'reading.editTitle' => 'Modifier le livre',
 			'reading.save' => 'Enregistrer',
 			'reading.saved' => 'Livre modifié.',
+			_ => null,
+		} ?? switch (path) {
 			'games.soonTitle' => 'Les jeux arrivent bientôt',
 			'games.soonText' => 'Apprends la Parole en jouant : des niveaux, des points et un classement entre membres. Encore un peu de patience !',
 			'games.start' => 'Commencer',
@@ -13396,8 +13601,6 @@ extension on Translations {
 			'games.boardEmptyCircle' => 'Personne de ton cercle n\'a encore de points ici.',
 			'games.notInBoard' => 'Tu n\'apparais pas dans le classement.',
 			'games.you' => 'Toi',
-			_ => null,
-		} ?? switch (path) {
 			'games.dailyTitle' => 'Défi du jour',
 			'games.dailyText' => '5 questions · +15 points',
 			'games.dailyDone' => 'Défi du jour relevé. À demain !',

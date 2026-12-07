@@ -2016,6 +2016,49 @@ class _Translations$finances$en extends Translations$finances$fr {
 	@override String get invalidAmount => 'Enter a valid amount.';
 	@override late final _Translations$finances$envelopes$en envelopes = _Translations$finances$envelopes$en._(_root);
 	@override String percent({required Object n}) => '${n}%';
+	@override String get income => 'Income';
+	@override String get titheDue => 'Tithe due this month';
+	@override String get titheAhead => 'Tithe: ahead';
+	@override String get titheGiven => 'Tithe given';
+	@override String get offeringGiven => 'Offering';
+	@override String get faithful => 'Faithful in the tithe';
+	@override String get envelopesTitle => 'Envelopes';
+	@override String plannedOf({required Object spent, required Object planned}) => '${spent} of ${planned}';
+	@override String left({required Object amount}) => '${amount} left';
+	@override String over({required Object amount}) => 'Over by ${amount}';
+	@override String get noBudget => 'Tap to plan an amount';
+	@override String plannedTitle({required Object name}) => 'Planned for “${name}”';
+	@override String get plannedLabel => 'Amount planned this month';
+	@override String get addEnvelope => 'Add an envelope';
+	@override String get envelopeName => 'Envelope name';
+	@override String get savingsTitle => 'Savings';
+	@override String savedThisMonth({required Object percent}) => '${percent} of your income this month';
+	@override String savingsGoal({required Object percent}) => 'Goal: ${percent}';
+	@override String get savingsBalance => 'Total saved';
+	@override String get entriesTitle => 'Entries';
+	@override String get noEntries => 'No entries this month. Tap + to note an income, a tithe or an expense.';
+	@override String get addEntry => 'Note an entry';
+	@override String get editEntry => 'Edit the entry';
+	@override String get amount => 'Amount';
+	@override String get day => 'Day';
+	@override String get envelope => 'Envelope';
+	@override String get note => 'Note (optional)';
+	@override String get deleteEntry => 'Delete';
+	@override String get deleteConfirm => 'Delete this entry?';
+	@override String get deleted => 'Entry deleted';
+	@override String get added => 'Noted!';
+	@override String get hide => 'Hide amounts';
+	@override String get show => 'Show amounts';
+	@override String lock({required Object method}) => 'Lock with ${method}';
+	@override String get lockedTitle => 'Your finances are locked';
+	@override String get unlock => 'Unlock';
+	@override String get unlockReason => 'Open your finances';
+	@override String get reminder => 'Month-end review reminder';
+	@override String get commitments => 'My commitments';
+	@override String get previousMonth => 'Previous month';
+	@override String get nextMonth => 'Next month';
+	@override String get noEnvelope => 'Add an envelope first.';
+	@override late final _Translations$finances$kinds$en kinds = _Translations$finances$kinds$en._(_root);
 }
 
 // Path: fasts
@@ -4107,6 +4150,21 @@ class _Translations$finances$envelopes$en extends Translations$finances$envelope
 	@override String get family => 'Family';
 	@override String get education => 'Education';
 	@override String get other => 'Other';
+}
+
+// Path: finances.kinds
+class _Translations$finances$kinds$en extends Translations$finances$kinds$fr {
+	_Translations$finances$kinds$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get income => 'Income';
+	@override String get tithe => 'Tithe';
+	@override String get offering => 'Offering';
+	@override String get expense => 'Expense';
+	@override String get saving => 'Savings';
+	@override String get withdrawal => 'Withdrawal';
 }
 
 // Path: journey.groups
@@ -7768,6 +7826,54 @@ extension on TranslationsEn {
 			'finances.envelopes.education' => 'Education',
 			'finances.envelopes.other' => 'Other',
 			'finances.percent' => ({required Object n}) => '${n}%',
+			'finances.income' => 'Income',
+			'finances.titheDue' => 'Tithe due this month',
+			'finances.titheAhead' => 'Tithe: ahead',
+			'finances.titheGiven' => 'Tithe given',
+			'finances.offeringGiven' => 'Offering',
+			'finances.faithful' => 'Faithful in the tithe',
+			'finances.envelopesTitle' => 'Envelopes',
+			'finances.plannedOf' => ({required Object spent, required Object planned}) => '${spent} of ${planned}',
+			'finances.left' => ({required Object amount}) => '${amount} left',
+			'finances.over' => ({required Object amount}) => 'Over by ${amount}',
+			'finances.noBudget' => 'Tap to plan an amount',
+			'finances.plannedTitle' => ({required Object name}) => 'Planned for “${name}”',
+			'finances.plannedLabel' => 'Amount planned this month',
+			'finances.addEnvelope' => 'Add an envelope',
+			'finances.envelopeName' => 'Envelope name',
+			'finances.savingsTitle' => 'Savings',
+			'finances.savedThisMonth' => ({required Object percent}) => '${percent} of your income this month',
+			'finances.savingsGoal' => ({required Object percent}) => 'Goal: ${percent}',
+			'finances.savingsBalance' => 'Total saved',
+			'finances.entriesTitle' => 'Entries',
+			'finances.noEntries' => 'No entries this month. Tap + to note an income, a tithe or an expense.',
+			'finances.addEntry' => 'Note an entry',
+			'finances.editEntry' => 'Edit the entry',
+			'finances.amount' => 'Amount',
+			'finances.day' => 'Day',
+			'finances.envelope' => 'Envelope',
+			'finances.note' => 'Note (optional)',
+			'finances.deleteEntry' => 'Delete',
+			'finances.deleteConfirm' => 'Delete this entry?',
+			'finances.deleted' => 'Entry deleted',
+			'finances.added' => 'Noted!',
+			'finances.hide' => 'Hide amounts',
+			'finances.show' => 'Show amounts',
+			'finances.lock' => ({required Object method}) => 'Lock with ${method}',
+			'finances.lockedTitle' => 'Your finances are locked',
+			'finances.unlock' => 'Unlock',
+			'finances.unlockReason' => 'Open your finances',
+			'finances.reminder' => 'Month-end review reminder',
+			'finances.commitments' => 'My commitments',
+			'finances.previousMonth' => 'Previous month',
+			'finances.nextMonth' => 'Next month',
+			'finances.noEnvelope' => 'Add an envelope first.',
+			'finances.kinds.income' => 'Income',
+			'finances.kinds.tithe' => 'Tithe',
+			'finances.kinds.offering' => 'Offering',
+			'finances.kinds.expense' => 'Expense',
+			'finances.kinds.saving' => 'Savings',
+			'finances.kinds.withdrawal' => 'Withdrawal',
 			'fasts.title' => 'My fasts',
 			'fasts.intro' => 'Set yourself apart for God: choose your fast and what you fast for. Each day kept counts in your report.',
 			'fasts.moreSubtitle' => 'Full or partial fast, counted each day',
@@ -8016,6 +8122,8 @@ extension on TranslationsEn {
 			'reading.editTitle' => 'Edit the book',
 			'reading.save' => 'Save',
 			'reading.saved' => 'Book updated.',
+			_ => null,
+		} ?? switch (path) {
 			'games.soonTitle' => 'Games are coming soon',
 			'games.soonText' => 'Learn the Word while playing: levels, points and a leaderboard among members. Just a little more patience!',
 			'games.start' => 'Start',
@@ -8064,8 +8172,6 @@ extension on TranslationsEn {
 			'games.boardEmptyCircle' => 'Nobody in your circle has points here yet.',
 			'games.notInBoard' => 'You do not appear in the leaderboard.',
 			'games.you' => 'You',
-			_ => null,
-		} ?? switch (path) {
 			'games.dailyTitle' => 'Challenge of the day',
 			'games.dailyText' => '5 questions · +15 points',
 			'games.dailyDone' => 'Challenge of the day done. See you tomorrow!',

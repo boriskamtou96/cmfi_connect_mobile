@@ -2294,6 +2294,49 @@ class _Translations$finances$ar extends Translations$finances$fr {
 	@override String get invalidAmount => 'اكتب مبلغًا صالحًا.';
 	@override late final _Translations$finances$envelopes$ar envelopes = _Translations$finances$envelopes$ar._(_root);
 	@override String percent({required Object n}) => '${n}٪';
+	@override String get income => 'المداخيل';
+	@override String get titheDue => 'العشور المستحقة هذا الشهر';
+	@override String get titheAhead => 'العشور: مُقدَّمة';
+	@override String get titheGiven => 'العشور المُعطاة';
+	@override String get offeringGiven => 'التقدمة';
+	@override String get faithful => 'أمين في العشور';
+	@override String get envelopesTitle => 'الظروف';
+	@override String plannedOf({required Object spent, required Object planned}) => '${spent} من ${planned}';
+	@override String left({required Object amount}) => 'المتبقي ${amount}';
+	@override String over({required Object amount}) => 'تجاوز بـ ${amount}';
+	@override String get noBudget => 'المس لتخطيط مبلغ';
+	@override String plannedTitle({required Object name}) => 'المخطط لـ «${name}»';
+	@override String get plannedLabel => 'المبلغ المخطط هذا الشهر';
+	@override String get addEnvelope => 'إضافة ظرف';
+	@override String get envelopeName => 'اسم الظرف';
+	@override String get savingsTitle => 'الادخار';
+	@override String savedThisMonth({required Object percent}) => '${percent} من مداخيلك هذا الشهر';
+	@override String savingsGoal({required Object percent}) => 'الهدف: ${percent}';
+	@override String get savingsBalance => 'إجمالي المدخرات';
+	@override String get entriesTitle => 'الحركات';
+	@override String get noEntries => 'لا حركات هذا الشهر. المس + لتسجيل دخل أو عشور أو مصروف.';
+	@override String get addEntry => 'تسجيل حركة';
+	@override String get editEntry => 'تعديل الحركة';
+	@override String get amount => 'المبلغ';
+	@override String get day => 'اليوم';
+	@override String get envelope => 'الظرف';
+	@override String get note => 'ملاحظة (اختيارية)';
+	@override String get deleteEntry => 'حذف';
+	@override String get deleteConfirm => 'حذف هذه الحركة؟';
+	@override String get deleted => 'تم حذف الحركة';
+	@override String get added => 'تم التسجيل!';
+	@override String get hide => 'إخفاء المبالغ';
+	@override String get show => 'إظهار المبالغ';
+	@override String lock({required Object method}) => 'القفل بـ ${method}';
+	@override String get lockedTitle => 'أموالك مقفلة';
+	@override String get unlock => 'فتح القفل';
+	@override String get unlockReason => 'افتح أموالك';
+	@override String get reminder => 'تذكير بحصيلة نهاية الشهر';
+	@override String get commitments => 'التزاماتي';
+	@override String get previousMonth => 'الشهر السابق';
+	@override String get nextMonth => 'الشهر التالي';
+	@override String get noEnvelope => 'أضف ظرفًا أولًا.';
+	@override late final _Translations$finances$kinds$ar kinds = _Translations$finances$kinds$ar._(_root);
 }
 
 // Path: fasts
@@ -4554,6 +4597,21 @@ class _Translations$finances$envelopes$ar extends Translations$finances$envelope
 	@override String get family => 'العائلة';
 	@override String get education => 'التعليم';
 	@override String get other => 'أخرى';
+}
+
+// Path: finances.kinds
+class _Translations$finances$kinds$ar extends Translations$finances$kinds$fr {
+	_Translations$finances$kinds$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get income => 'دخل';
+	@override String get tithe => 'عشور';
+	@override String get offering => 'تقدمة';
+	@override String get expense => 'مصروف';
+	@override String get saving => 'ادخار';
+	@override String get withdrawal => 'سحب';
 }
 
 // Path: journey.groups
@@ -8298,6 +8356,54 @@ extension on TranslationsAr {
 			'finances.envelopes.education' => 'التعليم',
 			'finances.envelopes.other' => 'أخرى',
 			'finances.percent' => ({required Object n}) => '${n}٪',
+			'finances.income' => 'المداخيل',
+			'finances.titheDue' => 'العشور المستحقة هذا الشهر',
+			'finances.titheAhead' => 'العشور: مُقدَّمة',
+			'finances.titheGiven' => 'العشور المُعطاة',
+			'finances.offeringGiven' => 'التقدمة',
+			'finances.faithful' => 'أمين في العشور',
+			'finances.envelopesTitle' => 'الظروف',
+			'finances.plannedOf' => ({required Object spent, required Object planned}) => '${spent} من ${planned}',
+			'finances.left' => ({required Object amount}) => 'المتبقي ${amount}',
+			'finances.over' => ({required Object amount}) => 'تجاوز بـ ${amount}',
+			'finances.noBudget' => 'المس لتخطيط مبلغ',
+			'finances.plannedTitle' => ({required Object name}) => 'المخطط لـ «${name}»',
+			'finances.plannedLabel' => 'المبلغ المخطط هذا الشهر',
+			'finances.addEnvelope' => 'إضافة ظرف',
+			'finances.envelopeName' => 'اسم الظرف',
+			'finances.savingsTitle' => 'الادخار',
+			'finances.savedThisMonth' => ({required Object percent}) => '${percent} من مداخيلك هذا الشهر',
+			'finances.savingsGoal' => ({required Object percent}) => 'الهدف: ${percent}',
+			'finances.savingsBalance' => 'إجمالي المدخرات',
+			'finances.entriesTitle' => 'الحركات',
+			'finances.noEntries' => 'لا حركات هذا الشهر. المس + لتسجيل دخل أو عشور أو مصروف.',
+			'finances.addEntry' => 'تسجيل حركة',
+			'finances.editEntry' => 'تعديل الحركة',
+			'finances.amount' => 'المبلغ',
+			'finances.day' => 'اليوم',
+			'finances.envelope' => 'الظرف',
+			'finances.note' => 'ملاحظة (اختيارية)',
+			'finances.deleteEntry' => 'حذف',
+			'finances.deleteConfirm' => 'حذف هذه الحركة؟',
+			'finances.deleted' => 'تم حذف الحركة',
+			'finances.added' => 'تم التسجيل!',
+			'finances.hide' => 'إخفاء المبالغ',
+			'finances.show' => 'إظهار المبالغ',
+			'finances.lock' => ({required Object method}) => 'القفل بـ ${method}',
+			'finances.lockedTitle' => 'أموالك مقفلة',
+			'finances.unlock' => 'فتح القفل',
+			'finances.unlockReason' => 'افتح أموالك',
+			'finances.reminder' => 'تذكير بحصيلة نهاية الشهر',
+			'finances.commitments' => 'التزاماتي',
+			'finances.previousMonth' => 'الشهر السابق',
+			'finances.nextMonth' => 'الشهر التالي',
+			'finances.noEnvelope' => 'أضف ظرفًا أولًا.',
+			'finances.kinds.income' => 'دخل',
+			'finances.kinds.tithe' => 'عشور',
+			'finances.kinds.offering' => 'تقدمة',
+			'finances.kinds.expense' => 'مصروف',
+			'finances.kinds.saving' => 'ادخار',
+			'finances.kinds.withdrawal' => 'سحب',
 			'fasts.title' => 'أصوامي',
 			'fasts.intro' => 'تفرّغ لله: اختر صومك ولأجل ماذا تصوم. كل يوم تتمّه يُحتسب في تقريرك.',
 			'fasts.moreSubtitle' => 'صوم كامل أو جزئي، يُحتسب كل يوم',
@@ -8546,6 +8652,8 @@ extension on TranslationsAr {
 			'reading.editTitle' => 'تعديل الكتاب',
 			'reading.save' => 'حفظ',
 			'reading.saved' => 'تم تعديل الكتاب.',
+			_ => null,
+		} ?? switch (path) {
 			'games.soonTitle' => 'الألعاب قادمة قريبًا',
 			'games.soonText' => 'تعلَّم الكلمة وأنت تلعب: مستويات ونقاط وترتيب بين الأعضاء. قليلًا من الصبر!',
 			'games.start' => 'ابدأ',
@@ -8594,8 +8702,6 @@ extension on TranslationsAr {
 			'games.boardEmptyCircle' => 'لا أحد من دائرتك لديه نقاط هنا بعد.',
 			'games.notInBoard' => 'أنت لا تظهر في الترتيب.',
 			'games.you' => 'أنت',
-			_ => null,
-		} ?? switch (path) {
 			'games.dailyTitle' => 'تحدي اليوم',
 			'games.dailyText' => '5 أسئلة · +15 نقطة',
 			'games.dailyDone' => 'أنجزتَ تحدي اليوم. إلى الغد!',

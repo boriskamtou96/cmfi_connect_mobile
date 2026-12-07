@@ -1,0 +1,177 @@
+import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
+import 'package:cmfi_connect/src/core/services/biometrics.dart';
+import 'package:cmfi_connect/src/core/utils/money.dart';
+import 'package:cmfi_connect/src/features/finances/application/finances.dart';
+import 'package:cmfi_connect/src/features/finances/domain/finance.dart';
+import 'package:cmfi_connect/src/features/finances/presentation/finances_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+
+import '../../helpers/fakes.dart';
+import '../../helpers/pump_app.dart';
+
+void main() {
+  setUpAll(initializeDateFormatting);
+  setUp(() => LocaleSettings.setLocale(AppLocale.fr));
+
+  String fcfa(int amount) => formatMinor(amount, 'XAF', 'fr');
+
+  /// Committed, with « Nourriture » planned at 25 000 this month.
+  FakeFinancesApi server() {
+    final now = DateTime.now();
+    return FakeFinancesApi()
+      ..savedProfile = const FinanceProfile()
+      ..envelopeList.add(const FinanceEnvelope(id: 1, name: 'Nourriture'))
+      ..planned[(financeMonthKey(now), 1)] = 25000;
+  }
+
+  Future<TestApp> openMonth(
+    WidgetTester tester, {
+    FakeFinancesApi? api,
+    FakeBiometrics? biometrics,
+    Map<String, Object> preferences = const {},
+  }) async {
+    final app = await pumpApp(
+      tester,
+      token: 't',
+      account: sampleAccount,
+      financesApi: api ?? server(),
+      biometrics: biometrics,
+      initialPreferences: preferences,
+    );
+    await openMenu(tester);
+    await scrollTo(tester, inMenu('Mes finances'));
+    await tester.tap(inMenu('Mes finances'));
+    await tester.pumpAndSettle();
+    return app;
+  }
+
+  Future<void> note(
+    WidgetTester tester, {
+    required String kind,
+    required String amount,
+  }) async {
+    await tester.tap(find.byTooltip('Noter un mouvement'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(kind).last);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.widgetWithText(TextField, 'Montant'), amount);
+    await tester.tap(find.text('Enregistrer'));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('an expense above the envelope shows how far it went over', (
+    tester,
+  ) async {
+    await openMonth(tester);
+    expect(find.text('Nourriture'), findsOneWidget);
+
+    await note(tester, kind: 'Dépense', amount: '30 000');
+
+    await scrollTo(tester, find.textContaining('Dépassé de'));
+    expect(find.text('Dépassé de ${fcfa(5000)}'), findsOneWidget);
+  });
+
+  testWidgets('an income makes its tenth due', (tester) async {
+    await openMonth(tester);
+
+    await note(tester, kind: 'Revenu', amount: '100 000');
+
+    expect(find.text('Dîme due ce mois'), findsOneWidget);
+    expect(find.text(fcfa(10000)), findsWidgets);
+    expect(find.text(fcfa(100000)), findsWidgets);
+  });
+
+  testWidgets('the eye hides every amount', (tester) async {
+    final api = server()
+      ..entries.add(
+        FinanceEntry(
+          id: 9,
+          kind: EntryKind.income,
+          amount: 100000,
+          day: DateTime.now(),
+        ),
+      );
+    await openMonth(tester, api: api);
+    expect(find.textContaining('FCFA'), findsWidgets);
+
+    await tester.tap(find.byTooltip('Masquer les montants'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('FCFA'), findsNothing);
+    expect(find.textContaining('••'), findsWidgets);
+  });
+
+  testWidgets('locked, it asks for Face ID before showing anything', (
+    tester,
+  ) async {
+    final biometrics = FakeBiometrics(
+      available: BiometricKind.face,
+      accept: false,
+    );
+    await openMonth(
+      tester,
+      biometrics: biometrics,
+      preferences: {FinancesLock.key: true},
+    );
+
+    expect(biometrics.prompts, hasLength(1));
+    expect(find.text('Tes finances sont verrouillées'), findsOneWidget);
+    expect(find.text('Nourriture'), findsNothing);
+  });
+
+  testWidgets('without network, noting an entry says so', (tester) async {
+    final api = server();
+    final app = await openMonth(tester, api: api);
+    api.offline = true;
+
+    await note(tester, kind: 'Revenu', amount: '100 000');
+
+    expect(app.toasts.errors.single, contains('Pas de connexion'));
+    expect(find.text('Noter un mouvement'), findsOneWidget, reason: 'kept');
+    expect(api.entries, isEmpty);
+  });
+
+  testWidgets('a planned amount is changed with a tap', (tester) async {
+    final api = server();
+    await openMonth(tester, api: api);
+
+    await tester.tap(find.text('Nourriture'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, '40 000');
+    await tester.tap(find.text('Enregistrer'));
+    await tester.pumpAndSettle();
+
+    expect(api.planned[(financeMonthKey(DateTime.now()), 1)], 40000);
+  });
+
+  testWidgets('at 200 % and in Arabic, nothing is cut', (tester) async {
+    final api = server()
+      ..entries.add(
+        FinanceEntry(
+          id: 9,
+          kind: EntryKind.expense,
+          amount: 30000,
+          envelopeId: 1,
+          day: DateTime.now(),
+          note: 'Marché',
+        ),
+      );
+    await openMonth(tester, api: api);
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await scrollTo(tester, find.text('Marché'));
+    expect(tester.takeException(), isNull);
+
+    LocaleSettings.setLocale(AppLocale.ar);
+    await tester.pumpAndSettle();
+    expect(
+      Directionality.of(tester.element(find.byType(FinancesScreen))),
+      TextDirection.rtl,
+    );
+    expect(tester.takeException(), isNull);
+  });
+}

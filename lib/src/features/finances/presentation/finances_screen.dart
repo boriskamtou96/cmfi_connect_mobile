@@ -1,14 +1,39 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../core/i18n/strings.g.dart';
+import '../../../core/network/app_exception_message.dart';
+import '../../../core/services/biometrics.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_tones.dart';
+import '../../../core/utils/date_format.dart';
+import '../../../core/utils/money.dart';
+import '../../../core/widgets/adaptive_dialogs.dart';
+import '../../../core/widgets/adaptive_menus.dart';
+import '../../../core/widgets/animated_progress_bar.dart';
+import '../../../core/widgets/app_back_button.dart';
+import '../../../core/widgets/app_toast.dart';
+import '../../../core/widgets/biometric_method.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/section_card.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/sub_page.dart';
+import '../../../routing/app_router.dart';
 import '../application/finances.dart';
+import '../domain/finance.dart';
 import 'commitments_screen.dart';
+import 'widgets/entry_sheet.dart';
+import 'widgets/envelope_bars.dart';
+
+/// What an amount looks like with the eye closed.
+const hiddenAmount = '••';
 
 /// Vous › Mon cheminement › Mes finances: the commitments until the member
 /// made them, then the month.
@@ -23,7 +48,7 @@ class FinancesScreen extends ConsumerWidget {
 
     return switch (profile) {
       AsyncData(value: null) => const CommitmentsScreen(),
-      AsyncData() => SubPage(title: t.title, child: const SizedBox.shrink()),
+      AsyncData(:final value?) => _MonthPage(profile: value),
       AsyncError(:final error) => SubPage(
         title: t.title,
         child: ErrorView(
@@ -31,23 +56,739 @@ class FinancesScreen extends ConsumerWidget {
           onRetry: () => ref.invalidate(financeProfileControllerProvider),
         ),
       ),
-      _ => SubPage(
-        title: t.title,
-        child: const Shimmer(
-          child: Padding(
-            padding: EdgeInsets.all(AppSpacing.lg),
-            child: Column(
-              children: [
-                SkeletonBox(height: 140, radius: AppRadius.xl),
-                SizedBox(height: AppSpacing.lg),
-                SkeletonLine(),
-                SizedBox(height: AppSpacing.sm),
-                SkeletonLine(widthFactor: .7),
-              ],
-            ),
+      _ => SubPage(title: t.title, child: const _Loading()),
+    };
+  }
+}
+
+class _Loading extends StatelessWidget {
+  const _Loading();
+
+  @override
+  Widget build(BuildContext context) => const Shimmer(
+    child: Padding(
+      padding: EdgeInsets.all(AppSpacing.lg),
+      child: Column(
+        children: [
+          SkeletonBox(height: 140, radius: AppRadius.xl),
+          SizedBox(height: AppSpacing.lg),
+          SkeletonLine(),
+          SizedBox(height: AppSpacing.sm),
+          SkeletonLine(widthFactor: .7),
+          SizedBox(height: AppSpacing.lg),
+          SkeletonBox(height: 90, radius: AppRadius.xl),
+        ],
+      ),
+    ),
+  );
+}
+
+/// The month: what came in and what was given to God, the envelopes, the
+/// savings, the entries; « + » notes one. Behind Face ID when locked.
+class _MonthPage extends HookConsumerWidget {
+  const _MonthPage({required this.profile});
+
+  final FinanceProfile profile;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.t.finances;
+    final now = DateTime.now();
+    final shown = useState(DateTime(now.year, now.month));
+    final locked = ref.watch(financesLockProvider);
+    final unlocked = useState(!locked);
+    final hidden = ref.watch(financeAmountsHiddenProvider);
+    final reminder = ref.watch(financeReminderProvider);
+    final kind = ref.watch(biometricKindProvider).value;
+    final month = ref.watch(financeMonthControllerProvider(shown.value));
+    final locale = LocaleSettings.currentLocale.languageCode;
+    final currency = month.value?.currency ?? profile.currency;
+
+    String money(int minor) =>
+        hidden ? hiddenAmount : formatMinor(minor, currency, locale);
+
+    Future<void> unlock() async {
+      final reason = context.t.finances.unlockReason;
+      if (await ref.read(biometricsProvider).authenticate(reason)) {
+        unlocked.value = true;
+      }
+    }
+
+    useEffect(() {
+      if (locked && !unlocked.value) {
+        WidgetsBinding.instance.addPostFrameCallback((_) => unlock());
+      }
+      // the next month ends, from today
+      unawaited(ref.read(financeReminderProvider.notifier).reschedule());
+      return null;
+    }, const []);
+
+    if (locked && !unlocked.value) {
+      return _Locked(onUnlock: unlock);
+    }
+
+    void move(int months) =>
+        shown.value = DateTime(shown.value.year, shown.value.month + months);
+
+    Future<void> plan(EnvelopeMonth envelope) async {
+      final toast = ref.read(toasterProvider).of(context);
+      final all = context.t;
+      final typed = await showInputDialog(
+        context,
+        title: t.plannedTitle(name: envelope.name),
+        label: t.plannedLabel,
+        confirmLabel: all.common.save,
+        initialText: envelope.planned == 0
+            ? ''
+            : (financeCurrencyDigits[currency] ?? 2) == 0
+            ? '${envelope.planned}'
+            : (envelope.planned / 100).toStringAsFixed(2),
+        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      );
+      if (typed == null) {
+        return;
+      }
+      final planned = typed.trim().isEmpty ? 0 : parseMinor(typed, currency);
+      if (planned == null) {
+        toast.error(t.invalidAmount);
+        return;
+      }
+      try {
+        await ref
+            .read(financeMonthControllerProvider(shown.value).notifier)
+            .setPlanned(envelope.id, planned);
+      } on Object catch (e) {
+        toast.error(userMessageFor(e, all));
+      }
+    }
+
+    Future<void> addEnvelope() async {
+      final toast = ref.read(toasterProvider).of(context);
+      final all = context.t;
+      final name = await showInputDialog(
+        context,
+        title: t.addEnvelope,
+        label: t.envelopeName,
+        confirmLabel: all.common.save,
+      );
+      if (name == null || name.trim().isEmpty) {
+        return;
+      }
+      try {
+        await ref
+            .read(financeMonthControllerProvider(shown.value).notifier)
+            .addEnvelope(name.trim());
+      } on Object catch (e) {
+        toast.error(userMessageFor(e, all));
+      }
+    }
+
+    void openEntry([FinanceEntry? entry]) => unawaited(
+      showEntrySheet(
+        context,
+        month: shown.value,
+        currency: currency,
+        envelopes: month.value?.envelopes ?? const [],
+        entry: entry,
+      ),
+    );
+
+    final data = month.value;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        floatingActionButton: FloatingActionButton(
+          tooltip: t.addEntry,
+          onPressed: data == null ? null : openEntry,
+          child: const Icon(AppIcons.add),
+        ),
+        body: RefreshIndicator(
+          onRefresh: () =>
+              ref.refresh(financeMonthControllerProvider(shown.value).future),
+          child: CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(
+                child: _Header(
+                  month: shown.value,
+                  income: data == null ? null : money(data.report.income),
+                  canGoForward: shown.value.isBefore(
+                    DateTime(now.year, now.month + 1),
+                  ),
+                  onMove: move,
+                  actions: [
+                    IconButton(
+                      tooltip: hidden ? t.show : t.hide,
+                      onPressed: () => ref
+                          .read(financeAmountsHiddenProvider.notifier)
+                          .toggle(),
+                      icon: Icon(
+                        hidden ? AppIcons.hidden : AppIcons.visible,
+                        color: Colors.white,
+                      ),
+                    ),
+                    AdaptiveMenuButton<int>(
+                      tooltip: context.t.bible.more,
+                      icon: const Icon(
+                        AppIcons.moreOptions,
+                        color: Colors.white,
+                      ),
+                      onSelected: (value) => switch (value) {
+                        0 => context.router.push(
+                          CommitmentsRoute(initial: profile),
+                        ),
+                        1 =>
+                          ref
+                              .read(financeReminderProvider.notifier)
+                              .set(!reminder),
+                        _ =>
+                          ref.read(financesLockProvider.notifier).set(!locked),
+                      },
+                      actions: [
+                        AdaptiveAction(
+                          value: 0,
+                          label: t.commitments,
+                          icon: AppIcons.financeGive,
+                        ),
+                        AdaptiveAction(
+                          value: 1,
+                          label: t.reminder,
+                          icon: AppIcons.reminder,
+                          selected: reminder,
+                        ),
+                        if (kind != null)
+                          AdaptiveAction(
+                            value: 2,
+                            label: t.lock(
+                              method: biometricMethod(context.t, kind),
+                            ),
+                            icon: biometricIcon(kind),
+                            selected: locked,
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              switch (month) {
+                AsyncData(:final value) => SliverPadding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(
+                    AppSpacing.lg,
+                    AppSpacing.lg,
+                    AppSpacing.lg,
+                    96,
+                  ),
+                  sliver: SliverList.list(
+                    children: [
+                      _GiveCard(report: value.report, money: money),
+                      const SizedBox(height: AppSpacing.lg),
+                      SectionLabel(t.envelopesTitle),
+                      const SizedBox(height: AppSpacing.xs),
+                      _Card(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            EnvelopeBars(
+                              envelopes: value.envelopes,
+                              money: money,
+                              onTap: plan,
+                            ),
+                            Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              child: TextButton.icon(
+                                onPressed: addEnvelope,
+                                icon: const Icon(AppIcons.add),
+                                label: Text(t.addEnvelope),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.lg),
+                      _SavingsCard(report: value.report, money: money),
+                      const SizedBox(height: AppSpacing.lg),
+                      SectionLabel(t.entriesTitle),
+                      const SizedBox(height: AppSpacing.xs),
+                      _Entries(month: value, money: money, onTap: openEntry),
+                    ],
+                  ),
+                ),
+                AsyncError(:final error) => SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: ErrorView(
+                    error: error,
+                    onRetry: () => ref.invalidate(
+                      financeMonthControllerProvider(shown.value),
+                    ),
+                  ),
+                ),
+                _ => const SliverToBoxAdapter(child: _Loading()),
+              },
+            ],
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The module's green, rounded at the bottom: back, the title, the eye and
+/// ⋮; ‹ the month ›; what came in, large.
+class _Header extends StatelessWidget {
+  const _Header({
+    required this.month,
+    required this.income,
+    required this.canGoForward,
+    required this.onMove,
+    required this.actions,
+  });
+
+  final DateTime month;
+  final String? income;
+  final bool canGoForward;
+  final ValueChanged<int> onMove;
+  final List<Widget> actions;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t.finances;
+    final tone = AppModule.finances.tone(context);
+    final text = Theme.of(context).textTheme;
+    const white = Colors.white;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: tone.color,
+        borderRadius: const BorderRadius.vertical(
+          bottom: Radius.circular(AppRadius.xxl),
+        ),
+      ),
+      child: SafeArea(
+        bottom: false,
+        child: Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            AppSpacing.xs,
+            0,
+            AppSpacing.xs,
+            AppSpacing.xl,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              IconTheme(
+                data: const IconThemeData(color: white),
+                child: Row(
+                  children: [
+                    const AppBackButton(),
+                    Expanded(
+                      child: Semantics(
+                        header: true,
+                        child: Text(
+                          t.title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: text.titleLarge?.copyWith(
+                            color: white,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                    ),
+                    ...actions,
+                  ],
+                ),
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  IconButton(
+                    tooltip: t.previousMonth,
+                    onPressed: () => onMove(-1),
+                    icon: const Icon(AppIcons.chevronLeft, color: white),
+                  ),
+                  Flexible(
+                    child: Text(
+                      context.formatDate(month, 'MMMM yyyy'),
+                      textAlign: TextAlign.center,
+                      style: text.titleMedium?.copyWith(
+                        color: white,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: t.nextMonth,
+                    onPressed: canGoForward ? () => onMove(1) : null,
+                    icon: Icon(
+                      AppIcons.chevronRight,
+                      color: canGoForward ? white : white.withValues(alpha: .4),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              Text(
+                t.income,
+                textAlign: TextAlign.center,
+                style: text.labelLarge?.copyWith(
+                  color: white.withValues(alpha: .85),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    income ?? hiddenAmount,
+                    style: text.displaySmall?.copyWith(
+                      color: white,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A rounded card on the surface.
+class _Card extends StatelessWidget {
+  const _Card({required this.child, this.color});
+
+  final Widget child;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(AppSpacing.lg),
+    decoration: BoxDecoration(
+      color: color ?? Theme.of(context).colorScheme.surfaceContainerLow,
+      borderRadius: BorderRadius.circular(AppRadius.xl),
+    ),
+    child: child,
+  );
+}
+
+/// « Donner à Dieu »: the tithe due this month (what earlier months left
+/// included), a jauge that turns gold once it is all given, the tithe and
+/// the offering given.
+class _GiveCard extends StatelessWidget {
+  const _GiveCard({required this.report, required this.money});
+
+  final FinanceReport report;
+  final String Function(int minor) money;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t.finances;
+    final tone = AppModule.finances.tone(context);
+    final text = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
+    final owed = report.tithe + report.titheDue;
+    final done = report.titheDue <= 0 && owed > 0;
+    final progress = owed <= 0 ? 0.0 : (report.tithe / owed).clamp(0.0, 1.0);
+
+    return _Card(
+      color: tone.soft,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(AppIcons.financeGive, color: tone.color),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Text(
+                  t.stepGive,
+                  style: text.titleMedium?.copyWith(
+                    color: tone.onSoft,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+              if (report.titheFaithful ?? false)
+                Flexible(
+                  child: Text(
+                    t.faithful,
+                    textAlign: TextAlign.end,
+                    style: text.labelMedium?.copyWith(
+                      color: tone.onSoft,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Text(
+            report.titheDue < 0 ? t.titheAhead : t.titheDue,
+            style: text.bodyMedium?.copyWith(color: tone.onSoft),
+          ),
+          Text(
+            money(report.titheDue.abs()),
+            style: text.headlineSmall?.copyWith(
+              color: tone.onSoft,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          AnimatedProgressBar(
+            value: done ? 1 : progress,
+            minHeight: 10,
+            color: done ? AppColors.gold : tone.color,
+            backgroundColor: scheme.surface,
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Row(
+            children: [
+              Expanded(
+                child: _Figure(label: t.titheGiven, value: money(report.tithe)),
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: _Figure(
+                  label: t.offeringGiven,
+                  value: money(report.offering),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Figure extends StatelessWidget {
+  const _Figure({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final tone = AppModule.finances.tone(context);
+    final text = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: text.bodySmall?.copyWith(color: tone.onSoft)),
+        Text(
+          value,
+          style: text.titleMedium?.copyWith(
+            color: tone.onSoft,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The savings: the share of the month's income set aside, the goal, the
+/// total saved.
+class _SavingsCard extends StatelessWidget {
+  const _SavingsCard({required this.report, required this.money});
+
+  final FinanceReport report;
+  final String Function(int minor) money;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t.finances;
+    final tone = AppModule.finances.tone(context);
+    final text = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
+    final saved = report.savedPercent;
+    final goal = report.savingsTargetPercent;
+
+    String percent(num value) => t.percent(
+      n: value == value.roundToDouble()
+          ? value.round().toString()
+          : value.toStringAsFixed(1),
+    );
+
+    return _Card(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(AppIcons.financeSave, color: tone.color),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Text(
+                  t.savingsTitle,
+                  style: text.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          if (saved != null) Text(t.savedThisMonth(percent: percent(saved))),
+          if (goal != null) ...[
+            const SizedBox(height: AppSpacing.xs),
+            AnimatedProgressBar(
+              value: goal == 0 || saved == null
+                  ? 0
+                  : (saved / goal).clamp(0.0, 1.0),
+              minHeight: 8,
+              color: tone.color,
+              backgroundColor: tone.soft,
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              t.savingsGoal(percent: percent(goal)),
+              style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+            ),
+          ],
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            t.savingsBalance,
+            style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+          ),
+          Text(
+            money(report.savingsBalance),
+            style: text.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The month's entries, the newest first: a tap changes or deletes one.
+class _Entries extends StatelessWidget {
+  const _Entries({
+    required this.month,
+    required this.money,
+    required this.onTap,
+  });
+
+  final FinanceMonth month;
+  final String Function(int minor) money;
+  final ValueChanged<FinanceEntry> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t;
+    final tone = AppModule.finances.tone(context);
+    final scheme = Theme.of(context).colorScheme;
+    final names = {
+      for (final envelope in month.envelopes) envelope.id: envelope.name,
     };
+
+    if (month.entries.isEmpty) {
+      return _Card(
+        child: Text(
+          t.finances.noEntries,
+          style: TextStyle(color: scheme.onSurfaceVariant),
+        ),
+      );
+    }
+    return _Card(
+      child: Column(
+        children: [
+          for (final entry in month.entries)
+            ListTile(
+              contentPadding: EdgeInsetsDirectional.zero,
+              minTileHeight: 56,
+              onTap: () => onTap(entry),
+              leading: CircleAvatar(
+                backgroundColor: tone.soft,
+                foregroundColor: tone.color,
+                child: Icon(entryKindIcon(entry.kind), size: 22),
+              ),
+              title: Text(
+                entry.note.isNotEmpty
+                    ? entry.note
+                    : names[entry.envelopeId] ?? entryKindName(t, entry.kind),
+              ),
+              subtitle: Text(
+                [
+                  entryKindName(t, entry.kind),
+                  if (entry.note.isNotEmpty && entry.envelopeId != null)
+                    ?names[entry.envelopeId],
+                  context.formatDate(entry.day, 'd MMM'),
+                ].join(' · '),
+              ),
+              trailing: Text(
+                '${_incoming(entry.kind) ? '+' : '−'} ${money(entry.amount)}',
+                style: TextStyle(
+                  fontWeight: FontWeight.w700,
+                  color: _incoming(entry.kind) ? tone.color : null,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  static bool _incoming(EntryKind kind) =>
+      kind == EntryKind.income || kind == EntryKind.withdrawal;
+}
+
+class _Locked extends StatelessWidget {
+  const _Locked({required this.onUnlock});
+
+  final VoidCallback onUnlock;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t.finances;
+    final tone = AppModule.finances.tone(context);
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        backgroundColor: tone.color,
+        body: SafeArea(
+          child: Column(
+            children: [
+              const Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: IconTheme(
+                  data: IconThemeData(color: Colors.white),
+                  child: AppBackButton(),
+                ),
+              ),
+              const Spacer(),
+              const Icon(
+                AppIcons.premiumLock,
+                size: 56,
+                color: AppColors.goldLight,
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
+                child: Text(
+                  t.lockedTitle,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleLarge?.copyWith(color: Colors.white),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.xl),
+              FilledButton(
+                onPressed: onUnlock,
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.gold,
+                  foregroundColor: Colors.white,
+                ),
+                child: Text(t.unlock),
+              ),
+              const Spacer(flex: 2),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

@@ -321,6 +321,10 @@ abstract final class AppIcons {
   static const financeSave = PhosphorIconsDuotone.piggyBank;
   static const financeDebts = PhosphorIconsDuotone.handCoins;
   static const financeBudget = PhosphorIconsDuotone.coins;
+  static const financeIncome = PhosphorIconsDuotone.arrowCircleDown;
+  static const financeOffering = PhosphorIconsDuotone.gift;
+  static const financeExpense = PhosphorIconsDuotone.receipt;
+  static const financeWithdrawal = PhosphorIconsDuotone.arrowCircleUp;
 
   /// Mes lectures: the books of the LLC item.
   static const readingTile = PhosphorIconsDuotone.bookOpen;

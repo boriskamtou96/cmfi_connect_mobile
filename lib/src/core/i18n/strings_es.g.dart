@@ -2015,6 +2015,49 @@ class _Translations$finances$es extends Translations$finances$fr {
 	@override String get invalidAmount => 'Escribe un monto válido.';
 	@override late final _Translations$finances$envelopes$es envelopes = _Translations$finances$envelopes$es._(_root);
 	@override String percent({required Object n}) => '${n} %';
+	@override String get income => 'Ingresos';
+	@override String get titheDue => 'Diezmo pendiente este mes';
+	@override String get titheAhead => 'Diezmo: adelantado';
+	@override String get titheGiven => 'Diezmo dado';
+	@override String get offeringGiven => 'Ofrenda';
+	@override String get faithful => 'Fiel en el diezmo';
+	@override String get envelopesTitle => 'Sobres';
+	@override String plannedOf({required Object spent, required Object planned}) => '${spent} de ${planned}';
+	@override String left({required Object amount}) => 'Quedan ${amount}';
+	@override String over({required Object amount}) => 'Excedido en ${amount}';
+	@override String get noBudget => 'Toca para prever un monto';
+	@override String plannedTitle({required Object name}) => 'Previsto para «${name}»';
+	@override String get plannedLabel => 'Monto previsto este mes';
+	@override String get addEnvelope => 'Añadir un sobre';
+	@override String get envelopeName => 'Nombre del sobre';
+	@override String get savingsTitle => 'Ahorro';
+	@override String savedThisMonth({required Object percent}) => '${percent} de tus ingresos este mes';
+	@override String savingsGoal({required Object percent}) => 'Meta: ${percent}';
+	@override String get savingsBalance => 'Total ahorrado';
+	@override String get entriesTitle => 'Movimientos';
+	@override String get noEntries => 'Ningún movimiento este mes. Toca + para anotar un ingreso, un diezmo o un gasto.';
+	@override String get addEntry => 'Anotar un movimiento';
+	@override String get editEntry => 'Editar el movimiento';
+	@override String get amount => 'Monto';
+	@override String get day => 'Día';
+	@override String get envelope => 'Sobre';
+	@override String get note => 'Nota (opcional)';
+	@override String get deleteEntry => 'Eliminar';
+	@override String get deleteConfirm => '¿Eliminar este movimiento?';
+	@override String get deleted => 'Movimiento eliminado';
+	@override String get added => '¡Anotado!';
+	@override String get hide => 'Ocultar los montos';
+	@override String get show => 'Mostrar los montos';
+	@override String lock({required Object method}) => 'Bloquear con ${method}';
+	@override String get lockedTitle => 'Tus finanzas están bloqueadas';
+	@override String get unlock => 'Desbloquear';
+	@override String get unlockReason => 'Abre tus finanzas';
+	@override String get reminder => 'Recordatorio del balance a fin de mes';
+	@override String get commitments => 'Mis compromisos';
+	@override String get previousMonth => 'Mes anterior';
+	@override String get nextMonth => 'Mes siguiente';
+	@override String get noEnvelope => 'Añade primero un sobre.';
+	@override late final _Translations$finances$kinds$es kinds = _Translations$finances$kinds$es._(_root);
 }
 
 // Path: fasts
@@ -4106,6 +4149,21 @@ class _Translations$finances$envelopes$es extends Translations$finances$envelope
 	@override String get family => 'Familia';
 	@override String get education => 'Educación';
 	@override String get other => 'Otros';
+}
+
+// Path: finances.kinds
+class _Translations$finances$kinds$es extends Translations$finances$kinds$fr {
+	_Translations$finances$kinds$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get income => 'Ingreso';
+	@override String get tithe => 'Diezmo';
+	@override String get offering => 'Ofrenda';
+	@override String get expense => 'Gasto';
+	@override String get saving => 'Ahorro';
+	@override String get withdrawal => 'Retiro';
 }
 
 // Path: journey.groups
@@ -7767,6 +7825,54 @@ extension on TranslationsEs {
 			'finances.envelopes.education' => 'Educación',
 			'finances.envelopes.other' => 'Otros',
 			'finances.percent' => ({required Object n}) => '${n} %',
+			'finances.income' => 'Ingresos',
+			'finances.titheDue' => 'Diezmo pendiente este mes',
+			'finances.titheAhead' => 'Diezmo: adelantado',
+			'finances.titheGiven' => 'Diezmo dado',
+			'finances.offeringGiven' => 'Ofrenda',
+			'finances.faithful' => 'Fiel en el diezmo',
+			'finances.envelopesTitle' => 'Sobres',
+			'finances.plannedOf' => ({required Object spent, required Object planned}) => '${spent} de ${planned}',
+			'finances.left' => ({required Object amount}) => 'Quedan ${amount}',
+			'finances.over' => ({required Object amount}) => 'Excedido en ${amount}',
+			'finances.noBudget' => 'Toca para prever un monto',
+			'finances.plannedTitle' => ({required Object name}) => 'Previsto para «${name}»',
+			'finances.plannedLabel' => 'Monto previsto este mes',
+			'finances.addEnvelope' => 'Añadir un sobre',
+			'finances.envelopeName' => 'Nombre del sobre',
+			'finances.savingsTitle' => 'Ahorro',
+			'finances.savedThisMonth' => ({required Object percent}) => '${percent} de tus ingresos este mes',
+			'finances.savingsGoal' => ({required Object percent}) => 'Meta: ${percent}',
+			'finances.savingsBalance' => 'Total ahorrado',
+			'finances.entriesTitle' => 'Movimientos',
+			'finances.noEntries' => 'Ningún movimiento este mes. Toca + para anotar un ingreso, un diezmo o un gasto.',
+			'finances.addEntry' => 'Anotar un movimiento',
+			'finances.editEntry' => 'Editar el movimiento',
+			'finances.amount' => 'Monto',
+			'finances.day' => 'Día',
+			'finances.envelope' => 'Sobre',
+			'finances.note' => 'Nota (opcional)',
+			'finances.deleteEntry' => 'Eliminar',
+			'finances.deleteConfirm' => '¿Eliminar este movimiento?',
+			'finances.deleted' => 'Movimiento eliminado',
+			'finances.added' => '¡Anotado!',
+			'finances.hide' => 'Ocultar los montos',
+			'finances.show' => 'Mostrar los montos',
+			'finances.lock' => ({required Object method}) => 'Bloquear con ${method}',
+			'finances.lockedTitle' => 'Tus finanzas están bloqueadas',
+			'finances.unlock' => 'Desbloquear',
+			'finances.unlockReason' => 'Abre tus finanzas',
+			'finances.reminder' => 'Recordatorio del balance a fin de mes',
+			'finances.commitments' => 'Mis compromisos',
+			'finances.previousMonth' => 'Mes anterior',
+			'finances.nextMonth' => 'Mes siguiente',
+			'finances.noEnvelope' => 'Añade primero un sobre.',
+			'finances.kinds.income' => 'Ingreso',
+			'finances.kinds.tithe' => 'Diezmo',
+			'finances.kinds.offering' => 'Ofrenda',
+			'finances.kinds.expense' => 'Gasto',
+			'finances.kinds.saving' => 'Ahorro',
+			'finances.kinds.withdrawal' => 'Retiro',
 			'fasts.title' => 'Mis ayunos',
 			'fasts.intro' => 'Apártate para Dios: elige tu ayuno y por qué ayunas. Cada día cumplido cuenta en tu informe.',
 			'fasts.moreSubtitle' => 'Ayuno completo o parcial, contado cada día',
@@ -8015,6 +8121,8 @@ extension on TranslationsEs {
 			'reading.editTitle' => 'Modificar el libro',
 			'reading.save' => 'Guardar',
 			'reading.saved' => 'Libro modificado.',
+			_ => null,
+		} ?? switch (path) {
 			'games.soonTitle' => 'Los juegos llegan pronto',
 			'games.soonText' => 'Aprende la Palabra jugando: niveles, puntos y una clasificación entre miembros. ¡Un poco más de paciencia!',
 			'games.start' => 'Empezar',
@@ -8063,8 +8171,6 @@ extension on TranslationsEs {
 			'games.boardEmptyCircle' => 'Nadie de tu círculo tiene puntos aquí todavía.',
 			'games.notInBoard' => 'No apareces en la clasificación.',
 			'games.you' => 'Tú',
-			_ => null,
-		} ?? switch (path) {
 			'games.dailyTitle' => 'Reto del día',
 			'games.dailyText' => '5 preguntas · +15 puntos',
 			'games.dailyDone' => 'Reto del día superado. ¡Hasta mañana!',

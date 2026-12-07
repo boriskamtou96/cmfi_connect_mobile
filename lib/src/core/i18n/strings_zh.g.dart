@@ -1937,6 +1937,49 @@ class _Translations$finances$zh extends Translations$finances$fr {
 	@override String get invalidAmount => '请输入有效的金额。';
 	@override late final _Translations$finances$envelopes$zh envelopes = _Translations$finances$envelopes$zh._(_root);
 	@override String percent({required Object n}) => '${n}%';
+	@override String get income => '收入';
+	@override String get titheDue => '本月应缴十一';
+	@override String get titheAhead => '十一：已提前';
+	@override String get titheGiven => '已献十一';
+	@override String get offeringGiven => '奉献';
+	@override String get faithful => '在十一上忠心';
+	@override String get envelopesTitle => '信封';
+	@override String plannedOf({required Object spent, required Object planned}) => '${spent} / ${planned}';
+	@override String left({required Object amount}) => '剩余 ${amount}';
+	@override String over({required Object amount}) => '超出 ${amount}';
+	@override String get noBudget => '轻触以计划金额';
+	@override String plannedTitle({required Object name}) => '“${name}”的计划';
+	@override String get plannedLabel => '本月计划金额';
+	@override String get addEnvelope => '添加信封';
+	@override String get envelopeName => '信封名称';
+	@override String get savingsTitle => '储蓄';
+	@override String savedThisMonth({required Object percent}) => '本月收入的 ${percent}';
+	@override String savingsGoal({required Object percent}) => '目标：${percent}';
+	@override String get savingsBalance => '储蓄总额';
+	@override String get entriesTitle => '收支记录';
+	@override String get noEntries => '本月没有记录。轻触 + 记录收入、十一或支出。';
+	@override String get addEntry => '记录一笔';
+	@override String get editEntry => '修改记录';
+	@override String get amount => '金额';
+	@override String get day => '日期';
+	@override String get envelope => '信封';
+	@override String get note => '备注（可选）';
+	@override String get deleteEntry => '删除';
+	@override String get deleteConfirm => '删除这条记录？';
+	@override String get deleted => '记录已删除';
+	@override String get added => '已记录！';
+	@override String get hide => '隐藏金额';
+	@override String get show => '显示金额';
+	@override String lock({required Object method}) => '使用${method}锁定';
+	@override String get lockedTitle => '你的财务已锁定';
+	@override String get unlock => '解锁';
+	@override String get unlockReason => '打开你的财务';
+	@override String get reminder => '月末总结提醒';
+	@override String get commitments => '我的承诺';
+	@override String get previousMonth => '上个月';
+	@override String get nextMonth => '下个月';
+	@override String get noEnvelope => '请先添加一个信封。';
+	@override late final _Translations$finances$kinds$zh kinds = _Translations$finances$kinds$zh._(_root);
 }
 
 // Path: fasts
@@ -3984,6 +4027,21 @@ class _Translations$finances$envelopes$zh extends Translations$finances$envelope
 	@override String get family => '家庭';
 	@override String get education => '教育';
 	@override String get other => '其他';
+}
+
+// Path: finances.kinds
+class _Translations$finances$kinds$zh extends Translations$finances$kinds$fr {
+	_Translations$finances$kinds$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get income => '收入';
+	@override String get tithe => '十一';
+	@override String get offering => '奉献';
+	@override String get expense => '支出';
+	@override String get saving => '储蓄';
+	@override String get withdrawal => '取出';
 }
 
 // Path: journey.groups
@@ -7623,6 +7681,54 @@ extension on TranslationsZh {
 			'finances.envelopes.education' => '教育',
 			'finances.envelopes.other' => '其他',
 			'finances.percent' => ({required Object n}) => '${n}%',
+			'finances.income' => '收入',
+			'finances.titheDue' => '本月应缴十一',
+			'finances.titheAhead' => '十一：已提前',
+			'finances.titheGiven' => '已献十一',
+			'finances.offeringGiven' => '奉献',
+			'finances.faithful' => '在十一上忠心',
+			'finances.envelopesTitle' => '信封',
+			'finances.plannedOf' => ({required Object spent, required Object planned}) => '${spent} / ${planned}',
+			'finances.left' => ({required Object amount}) => '剩余 ${amount}',
+			'finances.over' => ({required Object amount}) => '超出 ${amount}',
+			'finances.noBudget' => '轻触以计划金额',
+			'finances.plannedTitle' => ({required Object name}) => '“${name}”的计划',
+			'finances.plannedLabel' => '本月计划金额',
+			'finances.addEnvelope' => '添加信封',
+			'finances.envelopeName' => '信封名称',
+			'finances.savingsTitle' => '储蓄',
+			'finances.savedThisMonth' => ({required Object percent}) => '本月收入的 ${percent}',
+			'finances.savingsGoal' => ({required Object percent}) => '目标：${percent}',
+			'finances.savingsBalance' => '储蓄总额',
+			'finances.entriesTitle' => '收支记录',
+			'finances.noEntries' => '本月没有记录。轻触 + 记录收入、十一或支出。',
+			'finances.addEntry' => '记录一笔',
+			'finances.editEntry' => '修改记录',
+			'finances.amount' => '金额',
+			'finances.day' => '日期',
+			'finances.envelope' => '信封',
+			'finances.note' => '备注（可选）',
+			'finances.deleteEntry' => '删除',
+			'finances.deleteConfirm' => '删除这条记录？',
+			'finances.deleted' => '记录已删除',
+			'finances.added' => '已记录！',
+			'finances.hide' => '隐藏金额',
+			'finances.show' => '显示金额',
+			'finances.lock' => ({required Object method}) => '使用${method}锁定',
+			'finances.lockedTitle' => '你的财务已锁定',
+			'finances.unlock' => '解锁',
+			'finances.unlockReason' => '打开你的财务',
+			'finances.reminder' => '月末总结提醒',
+			'finances.commitments' => '我的承诺',
+			'finances.previousMonth' => '上个月',
+			'finances.nextMonth' => '下个月',
+			'finances.noEnvelope' => '请先添加一个信封。',
+			'finances.kinds.income' => '收入',
+			'finances.kinds.tithe' => '十一',
+			'finances.kinds.offering' => '奉献',
+			'finances.kinds.expense' => '支出',
+			'finances.kinds.saving' => '储蓄',
+			'finances.kinds.withdrawal' => '取出',
 			'fasts.title' => '我的禁食',
 			'fasts.intro' => '为神分别出来：选择你的禁食和代祷事项。每坚持一天都会计入你的报告。',
 			'fasts.moreSubtitle' => '完全或部分禁食，每天计入',
@@ -7871,6 +7977,8 @@ extension on TranslationsZh {
 			'reading.editTitle' => '编辑书籍',
 			'reading.save' => '保存',
 			'reading.saved' => '书籍已更新。',
+			_ => null,
+		} ?? switch (path) {
 			'games.soonTitle' => '游戏即将上线',
 			'games.soonText' => '在游戏中学习神的话语：关卡、积分和成员排行榜。请再耐心等一等！',
 			'games.start' => '开始',
@@ -7919,8 +8027,6 @@ extension on TranslationsZh {
 			'games.boardEmptyCircle' => '你的圈子里还没有人在这里得分。',
 			'games.notInBoard' => '你没有出现在排行榜上。',
 			'games.you' => '你',
-			_ => null,
-		} ?? switch (path) {
 			'games.dailyTitle' => '每日挑战',
 			'games.dailyText' => '5 道题 · +15 分',
 			'games.dailyDone' => '今日挑战已完成。明天见！',

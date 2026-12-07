@@ -39,6 +39,9 @@ import '../features/events/presentation/admin/event_registrants_screen.dart';
 import '../features/events/presentation/event_screen.dart';
 import '../features/events/presentation/events_screen.dart';
 import '../features/fasts/presentation/fasts_screen.dart';
+import '../features/finances/domain/finance.dart';
+import '../features/finances/presentation/commitments_screen.dart';
+import '../features/finances/presentation/finances_screen.dart';
 import '../features/games/presentation/flight_journey_screen.dart';
 import '../features/games/presentation/games_screen.dart';
 import '../features/games/presentation/leaderboard_screen.dart';
@@ -292,6 +295,12 @@ class AppRouter extends RootStackRouter {
     ),
     AutoRoute(path: '/souls', page: SoulsRoute.page, guards: [authGuard]),
     AutoRoute(path: '/fasts', page: FastsRoute.page, guards: [authGuard]),
+    AutoRoute(path: '/finances', page: FinancesRoute.page, guards: [authGuard]),
+    AutoRoute(
+      path: '/finances/commitments',
+      page: CommitmentsRoute.page,
+      guards: [authGuard],
+    ),
     AutoRoute(path: '/reading', page: ReadingRoute.page, guards: [authGuard]),
     AutoRoute(
       path: '/reading/add',

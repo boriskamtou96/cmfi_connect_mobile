@@ -418,6 +418,55 @@ class ChurchFormRouteArgs {
 }
 
 /// generated route for
+/// [CommitmentsScreen]
+class CommitmentsRoute extends PageRouteInfo<CommitmentsRouteArgs> {
+  CommitmentsRoute({
+    FinanceProfile? initial,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         CommitmentsRoute.name,
+         args: CommitmentsRouteArgs(initial: initial, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'CommitmentsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<CommitmentsRouteArgs>(
+        orElse: () => const CommitmentsRouteArgs(),
+      );
+      return CommitmentsScreen(initial: args.initial, key: args.key);
+    },
+  );
+}
+
+class CommitmentsRouteArgs {
+  const CommitmentsRouteArgs({this.initial, this.key});
+
+  final FinanceProfile? initial;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'CommitmentsRouteArgs{initial: $initial, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! CommitmentsRouteArgs) return false;
+    return initial == other.initial && key == other.key;
+  }
+
+  @override
+  int get hashCode => initial.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [CompleteProfileScreen]
 class CompleteProfileRoute extends PageRouteInfo<CompleteProfileRouteArgs> {
   CompleteProfileRoute({
@@ -940,6 +989,22 @@ class FastsRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return const FastsScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [FinancesScreen]
+class FinancesRoute extends PageRouteInfo<void> {
+  const FinancesRoute({List<PageRouteInfo>? children})
+    : super(FinancesRoute.name, initialChildren: children);
+
+  static const String name = 'FinancesRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const FinancesScreen();
     },
   );
 }

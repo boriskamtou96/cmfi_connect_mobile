@@ -1976,6 +1976,42 @@ class _Translations$finances$hi extends Translations$finances$fr {
 	@override String get reminderTitle => 'तुम्हारा वित्तीय हिसाब';
 	@override String get reminderBody => 'महीना ख़त्म हो रहा है: परमेश्वर के सामने अपना हिसाब देखने के लिए दो मिनट निकालो।';
 	@override String get reminderChannel => 'महीने का वित्तीय हिसाब';
+	@override String get title => 'मेरे वित्त';
+	@override String get moreSubtitle => 'दशमांश, बजट, बचत और कर्ज़';
+	@override String stepOf({required Object n, required Object total}) => 'चरण ${n} / ${total}';
+	@override String get next => 'आगे';
+	@override String get commit => 'मैं प्रतिबद्ध हूँ';
+	@override String get committed => 'तुम्हारी प्रतिबद्धताएँ सहेज ली गईं। परमेश्वर तुम्हें दृढ़ करे!';
+	@override String get stepGive => 'परमेश्वर को देना';
+	@override String get giveIntro => 'अपनी सारी आय में से जो परमेश्वर का है, वह उसे लौटाता हूँ।';
+	@override String get tithe => 'मैं दशमांश देता हूँ';
+	@override String get titheHint => 'मेरी सारी आय का 10%';
+	@override String get offering => 'मैं भेंट भी देता हूँ';
+	@override String get offeringHint => 'दशमांश के अलावा, जैसा परमेश्वर मन में डाले';
+	@override String get verseGive => '“सारे दशमांश भण्डार में ले आओ… और इस बात में मुझे परखो, सेनाओं के यहोवा का यही वचन है।”';
+	@override String get verseGiveRef => 'मलाकी 3:10';
+	@override String get stepSave => 'बचत';
+	@override String get saveIntro => 'मैं हर आय का एक हिस्सा अलग रखता हूँ।';
+	@override String get hasSavings => 'मेरे पास पहले से बचत है';
+	@override String get savingsStart => 'आज तक बचाई गई राशि';
+	@override String get savingsTarget => 'बचाने के लिए आय का हिस्सा';
+	@override String get noTarget => 'अभी नहीं';
+	@override String get verseSave => '“बुद्धिमान के घर में उत्तम धन और तेल पाए जाते हैं, परन्तु मूर्ख उनको उड़ा डालता है।”';
+	@override String get verseSaveRef => 'नीतिवचन 21:20';
+	@override String get stepDebts => 'कर्ज़';
+	@override String get debtsIntro => 'मैं अपने कर्ज़ों से निकलता हूँ, एक के बाद एक, सबसे छोटा पहले।';
+	@override String get inDebt => 'अभी मुझ पर कर्ज़ है';
+	@override String get noDebt => 'मुझ पर कोई कर्ज़ नहीं';
+	@override String get verseDebts => '“आपस के प्रेम को छोड़ और किसी बात में किसी के कर्ज़दार न हो।”';
+	@override String get verseDebtsRef => 'रोमियों 13:8';
+	@override String get stepBudget => 'बजट और मुद्रा';
+	@override String get budgetIntro => 'हर महीने मैं योजना बनाता हूँ कि क्या खर्च करूँगा, लिफ़ाफ़े के हिसाब से।';
+	@override String get budget => 'मैं हर महीने बजट रखता हूँ';
+	@override String get currency => 'मुद्रा';
+	@override String get currencyHint => 'पहली राशियाँ दर्ज होने के बाद यह बदली नहीं जा सकेगी।';
+	@override String get invalidAmount => 'सही राशि लिखो।';
+	@override late final _Translations$finances$envelopes$hi envelopes = _Translations$finances$envelopes$hi._(_root);
+	@override String percent({required Object n}) => '${n}%';
 }
 
 // Path: fasts
@@ -4051,6 +4087,22 @@ class _Translations$souls$csv$hi extends Translations$souls$csv$fr {
 	@override String get stage => 'चरण';
 	@override String get next => 'अगला संपर्क';
 	@override String get notes => 'नोट';
+}
+
+// Path: finances.envelopes
+class _Translations$finances$envelopes$hi extends Translations$finances$envelopes$fr {
+	_Translations$finances$envelopes$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => 'घर';
+	@override String get food => 'भोजन';
+	@override String get transport => 'यातायात';
+	@override String get health => 'स्वास्थ्य';
+	@override String get family => 'परिवार';
+	@override String get education => 'शिक्षा';
+	@override String get other => 'अन्य';
 }
 
 // Path: journey.groups
@@ -7670,6 +7722,48 @@ extension on TranslationsHi {
 			'finances.reminderTitle' => 'तुम्हारा वित्तीय हिसाब',
 			'finances.reminderBody' => 'महीना ख़त्म हो रहा है: परमेश्वर के सामने अपना हिसाब देखने के लिए दो मिनट निकालो।',
 			'finances.reminderChannel' => 'महीने का वित्तीय हिसाब',
+			'finances.title' => 'मेरे वित्त',
+			'finances.moreSubtitle' => 'दशमांश, बजट, बचत और कर्ज़',
+			'finances.stepOf' => ({required Object n, required Object total}) => 'चरण ${n} / ${total}',
+			'finances.next' => 'आगे',
+			'finances.commit' => 'मैं प्रतिबद्ध हूँ',
+			'finances.committed' => 'तुम्हारी प्रतिबद्धताएँ सहेज ली गईं। परमेश्वर तुम्हें दृढ़ करे!',
+			'finances.stepGive' => 'परमेश्वर को देना',
+			'finances.giveIntro' => 'अपनी सारी आय में से जो परमेश्वर का है, वह उसे लौटाता हूँ।',
+			'finances.tithe' => 'मैं दशमांश देता हूँ',
+			'finances.titheHint' => 'मेरी सारी आय का 10%',
+			'finances.offering' => 'मैं भेंट भी देता हूँ',
+			'finances.offeringHint' => 'दशमांश के अलावा, जैसा परमेश्वर मन में डाले',
+			'finances.verseGive' => '“सारे दशमांश भण्डार में ले आओ… और इस बात में मुझे परखो, सेनाओं के यहोवा का यही वचन है।”',
+			'finances.verseGiveRef' => 'मलाकी 3:10',
+			'finances.stepSave' => 'बचत',
+			'finances.saveIntro' => 'मैं हर आय का एक हिस्सा अलग रखता हूँ।',
+			'finances.hasSavings' => 'मेरे पास पहले से बचत है',
+			'finances.savingsStart' => 'आज तक बचाई गई राशि',
+			'finances.savingsTarget' => 'बचाने के लिए आय का हिस्सा',
+			'finances.noTarget' => 'अभी नहीं',
+			'finances.verseSave' => '“बुद्धिमान के घर में उत्तम धन और तेल पाए जाते हैं, परन्तु मूर्ख उनको उड़ा डालता है।”',
+			'finances.verseSaveRef' => 'नीतिवचन 21:20',
+			'finances.stepDebts' => 'कर्ज़',
+			'finances.debtsIntro' => 'मैं अपने कर्ज़ों से निकलता हूँ, एक के बाद एक, सबसे छोटा पहले।',
+			'finances.inDebt' => 'अभी मुझ पर कर्ज़ है',
+			'finances.noDebt' => 'मुझ पर कोई कर्ज़ नहीं',
+			'finances.verseDebts' => '“आपस के प्रेम को छोड़ और किसी बात में किसी के कर्ज़दार न हो।”',
+			'finances.verseDebtsRef' => 'रोमियों 13:8',
+			'finances.stepBudget' => 'बजट और मुद्रा',
+			'finances.budgetIntro' => 'हर महीने मैं योजना बनाता हूँ कि क्या खर्च करूँगा, लिफ़ाफ़े के हिसाब से।',
+			'finances.budget' => 'मैं हर महीने बजट रखता हूँ',
+			'finances.currency' => 'मुद्रा',
+			'finances.currencyHint' => 'पहली राशियाँ दर्ज होने के बाद यह बदली नहीं जा सकेगी।',
+			'finances.invalidAmount' => 'सही राशि लिखो।',
+			'finances.envelopes.housing' => 'घर',
+			'finances.envelopes.food' => 'भोजन',
+			'finances.envelopes.transport' => 'यातायात',
+			'finances.envelopes.health' => 'स्वास्थ्य',
+			'finances.envelopes.family' => 'परिवार',
+			'finances.envelopes.education' => 'शिक्षा',
+			'finances.envelopes.other' => 'अन्य',
+			'finances.percent' => ({required Object n}) => '${n}%',
 			'fasts.title' => 'मेरे उपवास',
 			'fasts.intro' => 'परमेश्वर के लिए अलग हो जाओ: अपना उपवास और उसका कारण चुनो। हर पूरा दिन तुम्हारी रिपोर्ट में गिना जाता है।',
 			'fasts.moreSubtitle' => 'पूर्ण या आंशिक उपवास, हर दिन गिना जाता',
@@ -7966,6 +8060,8 @@ extension on TranslationsHi {
 			'games.boardEmptyCircle' => 'तुम्हारे दायरे में अभी किसी के यहाँ अंक नहीं हैं।',
 			'games.notInBoard' => 'तुम लीडरबोर्ड में नहीं दिखते।',
 			'games.you' => 'तुम',
+			_ => null,
+		} ?? switch (path) {
 			'games.dailyTitle' => 'आज की चुनौती',
 			'games.dailyText' => '5 सवाल · +15 अंक',
 			'games.dailyDone' => 'आज की चुनौती पूरी हुई। कल मिलते हैं!',
@@ -8008,8 +8104,6 @@ extension on TranslationsHi {
 			'games.journey.places.3' => 'एलीम',
 			'games.journey.places.4' => 'रपीदीम',
 			'games.journey.places.5' => 'सीनै पर्वत',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.6' => 'मिलापवाला तम्बू',
 			'games.journey.places.7' => 'कादेश',
 			'games.journey.places.8' => 'मोआब के अराबा',

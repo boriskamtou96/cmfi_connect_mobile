@@ -4193,6 +4193,113 @@ class Translations$finances$fr {
 
 	/// fr: 'Bilan financier du mois'
 	String get reminderChannel => 'Bilan financier du mois';
+
+	/// fr: 'Mes finances'
+	String get title => 'Mes finances';
+
+	/// fr: 'Dîme, budget, épargne et dettes'
+	String get moreSubtitle => 'Dîme, budget, épargne et dettes';
+
+	/// fr: 'Étape {n} sur {total}'
+	String stepOf({required Object n, required Object total}) => 'Étape ${n} sur ${total}';
+
+	/// fr: 'Suivant'
+	String get next => 'Suivant';
+
+	/// fr: 'Je m'engage'
+	String get commit => 'Je m\'engage';
+
+	/// fr: 'Tes engagements sont enregistrés. Que Dieu te fortifie !'
+	String get committed => 'Tes engagements sont enregistrés. Que Dieu te fortifie !';
+
+	/// fr: 'Donner à Dieu'
+	String get stepGive => 'Donner à Dieu';
+
+	/// fr: 'Je rends à Dieu ce qui lui revient, sur tous mes revenus.'
+	String get giveIntro => 'Je rends à Dieu ce qui lui revient, sur tous mes revenus.';
+
+	/// fr: 'Je donne la dîme'
+	String get tithe => 'Je donne la dîme';
+
+	/// fr: '10 % de tous mes revenus'
+	String get titheHint => '10 % de tous mes revenus';
+
+	/// fr: 'J'ajoute une offrande'
+	String get offering => 'J\'ajoute une offrande';
+
+	/// fr: 'Au-delà de la dîme, selon ce que Dieu met à cœur'
+	String get offeringHint => 'Au-delà de la dîme, selon ce que Dieu met à cœur';
+
+	/// fr: '« Apportez à la maison du trésor toutes les dîmes… Mettez-moi de la sorte à l'épreuve, dit l'Éternel des armées. »'
+	String get verseGive => '« Apportez à la maison du trésor toutes les dîmes… Mettez-moi de la sorte à l\'épreuve, dit l\'Éternel des armées. »';
+
+	/// fr: 'Malachie 3.10'
+	String get verseGiveRef => 'Malachie 3.10';
+
+	/// fr: 'Épargne'
+	String get stepSave => 'Épargne';
+
+	/// fr: 'Je mets de côté une part de chaque revenu.'
+	String get saveIntro => 'Je mets de côté une part de chaque revenu.';
+
+	/// fr: 'J'ai déjà une épargne'
+	String get hasSavings => 'J\'ai déjà une épargne';
+
+	/// fr: 'Montant épargné aujourd'hui'
+	String get savingsStart => 'Montant épargné aujourd\'hui';
+
+	/// fr: 'Part de mes revenus à épargner'
+	String get savingsTarget => 'Part de mes revenus à épargner';
+
+	/// fr: 'Pas encore'
+	String get noTarget => 'Pas encore';
+
+	/// fr: '« De précieux trésors et de l'huile sont dans la demeure du sage ; mais l'homme insensé les engloutit. »'
+	String get verseSave => '« De précieux trésors et de l\'huile sont dans la demeure du sage ; mais l\'homme insensé les engloutit. »';
+
+	/// fr: 'Proverbes 21.20'
+	String get verseSaveRef => 'Proverbes 21.20';
+
+	/// fr: 'Dettes'
+	String get stepDebts => 'Dettes';
+
+	/// fr: 'Je sors de mes dettes, une après l'autre, la plus petite d'abord.'
+	String get debtsIntro => 'Je sors de mes dettes, une après l\'autre, la plus petite d\'abord.';
+
+	/// fr: 'J'ai des dettes en ce moment'
+	String get inDebt => 'J\'ai des dettes en ce moment';
+
+	/// fr: 'Je n'ai pas de dettes'
+	String get noDebt => 'Je n\'ai pas de dettes';
+
+	/// fr: '« Ne devez rien à personne, si ce n'est de vous aimer les uns les autres. »'
+	String get verseDebts => '« Ne devez rien à personne, si ce n\'est de vous aimer les uns les autres. »';
+
+	/// fr: 'Romains 13.8'
+	String get verseDebtsRef => 'Romains 13.8';
+
+	/// fr: 'Budget et devise'
+	String get stepBudget => 'Budget et devise';
+
+	/// fr: 'Chaque mois, je prévois ce que je vais dépenser, enveloppe par enveloppe.'
+	String get budgetIntro => 'Chaque mois, je prévois ce que je vais dépenser, enveloppe par enveloppe.';
+
+	/// fr: 'Je tiens un budget chaque mois'
+	String get budget => 'Je tiens un budget chaque mois';
+
+	/// fr: 'Devise'
+	String get currency => 'Devise';
+
+	/// fr: 'Elle ne changera plus une fois tes premiers montants notés.'
+	String get currencyHint => 'Elle ne changera plus une fois tes premiers montants notés.';
+
+	/// fr: 'Écris un montant valide.'
+	String get invalidAmount => 'Écris un montant valide.';
+
+	late final Translations$finances$envelopes$fr envelopes = Translations$finances$envelopes$fr.internal(_root);
+
+	/// fr: '{n} %'
+	String percent({required Object n}) => '${n} %';
 }
 
 // Path: fasts
@@ -8569,6 +8676,36 @@ class Translations$souls$csv$fr {
 	String get notes => 'Notes';
 }
 
+// Path: finances.envelopes
+class Translations$finances$envelopes$fr {
+	Translations$finances$envelopes$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Logement'
+	String get housing => 'Logement';
+
+	/// fr: 'Nourriture'
+	String get food => 'Nourriture';
+
+	/// fr: 'Transport'
+	String get transport => 'Transport';
+
+	/// fr: 'Santé'
+	String get health => 'Santé';
+
+	/// fr: 'Famille'
+	String get family => 'Famille';
+
+	/// fr: 'Éducation'
+	String get education => 'Éducation';
+
+	/// fr: 'Autres'
+	String get other => 'Autres';
+}
+
 // Path: journey.groups
 class Translations$journey$groups$fr {
 	Translations$journey$groups$fr.internal(this._root);
@@ -12921,6 +13058,48 @@ extension on Translations {
 			'finances.reminderTitle' => 'Ton bilan financier',
 			'finances.reminderBody' => 'Le mois s\'achève : prends deux minutes pour faire ton bilan devant Dieu.',
 			'finances.reminderChannel' => 'Bilan financier du mois',
+			'finances.title' => 'Mes finances',
+			'finances.moreSubtitle' => 'Dîme, budget, épargne et dettes',
+			'finances.stepOf' => ({required Object n, required Object total}) => 'Étape ${n} sur ${total}',
+			'finances.next' => 'Suivant',
+			'finances.commit' => 'Je m\'engage',
+			'finances.committed' => 'Tes engagements sont enregistrés. Que Dieu te fortifie !',
+			'finances.stepGive' => 'Donner à Dieu',
+			'finances.giveIntro' => 'Je rends à Dieu ce qui lui revient, sur tous mes revenus.',
+			'finances.tithe' => 'Je donne la dîme',
+			'finances.titheHint' => '10 % de tous mes revenus',
+			'finances.offering' => 'J\'ajoute une offrande',
+			'finances.offeringHint' => 'Au-delà de la dîme, selon ce que Dieu met à cœur',
+			'finances.verseGive' => '« Apportez à la maison du trésor toutes les dîmes… Mettez-moi de la sorte à l\'épreuve, dit l\'Éternel des armées. »',
+			'finances.verseGiveRef' => 'Malachie 3.10',
+			'finances.stepSave' => 'Épargne',
+			'finances.saveIntro' => 'Je mets de côté une part de chaque revenu.',
+			'finances.hasSavings' => 'J\'ai déjà une épargne',
+			'finances.savingsStart' => 'Montant épargné aujourd\'hui',
+			'finances.savingsTarget' => 'Part de mes revenus à épargner',
+			'finances.noTarget' => 'Pas encore',
+			'finances.verseSave' => '« De précieux trésors et de l\'huile sont dans la demeure du sage ; mais l\'homme insensé les engloutit. »',
+			'finances.verseSaveRef' => 'Proverbes 21.20',
+			'finances.stepDebts' => 'Dettes',
+			'finances.debtsIntro' => 'Je sors de mes dettes, une après l\'autre, la plus petite d\'abord.',
+			'finances.inDebt' => 'J\'ai des dettes en ce moment',
+			'finances.noDebt' => 'Je n\'ai pas de dettes',
+			'finances.verseDebts' => '« Ne devez rien à personne, si ce n\'est de vous aimer les uns les autres. »',
+			'finances.verseDebtsRef' => 'Romains 13.8',
+			'finances.stepBudget' => 'Budget et devise',
+			'finances.budgetIntro' => 'Chaque mois, je prévois ce que je vais dépenser, enveloppe par enveloppe.',
+			'finances.budget' => 'Je tiens un budget chaque mois',
+			'finances.currency' => 'Devise',
+			'finances.currencyHint' => 'Elle ne changera plus une fois tes premiers montants notés.',
+			'finances.invalidAmount' => 'Écris un montant valide.',
+			'finances.envelopes.housing' => 'Logement',
+			'finances.envelopes.food' => 'Nourriture',
+			'finances.envelopes.transport' => 'Transport',
+			'finances.envelopes.health' => 'Santé',
+			'finances.envelopes.family' => 'Famille',
+			'finances.envelopes.education' => 'Éducation',
+			'finances.envelopes.other' => 'Autres',
+			'finances.percent' => ({required Object n}) => '${n} %',
 			'fasts.title' => 'Mes jeûnes',
 			'fasts.intro' => 'Mets-toi à part pour Dieu : choisis ton jeûne et ce pour quoi tu jeûnes. Chaque jour tenu compte dans ton compte rendu.',
 			'fasts.moreSubtitle' => 'Jeûne complet ou partiel, compté chaque jour',
@@ -13217,6 +13396,8 @@ extension on Translations {
 			'games.boardEmptyCircle' => 'Personne de ton cercle n\'a encore de points ici.',
 			'games.notInBoard' => 'Tu n\'apparais pas dans le classement.',
 			'games.you' => 'Toi',
+			_ => null,
+		} ?? switch (path) {
 			'games.dailyTitle' => 'Défi du jour',
 			'games.dailyText' => '5 questions · +15 points',
 			'games.dailyDone' => 'Défi du jour relevé. À demain !',
@@ -13259,8 +13440,6 @@ extension on Translations {
 			'games.journey.places.3' => 'Élim',
 			'games.journey.places.4' => 'Rephidim',
 			'games.journey.places.5' => 'Le Sinaï',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.6' => 'Le tabernacle',
 			'games.journey.places.7' => 'Kadès',
 			'games.journey.places.8' => 'Les plaines de Moab',

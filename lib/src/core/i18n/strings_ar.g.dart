@@ -2258,6 +2258,42 @@ class _Translations$finances$ar extends Translations$finances$fr {
 	@override String get reminderTitle => 'حصيلتك المالية';
 	@override String get reminderBody => 'الشهر يوشك على الانتهاء: خذ دقيقتين لمراجعة حصيلتك أمام الله.';
 	@override String get reminderChannel => 'الحصيلة المالية الشهرية';
+	@override String get title => 'أموالي';
+	@override String get moreSubtitle => 'العشور والميزانية والادخار والديون';
+	@override String stepOf({required Object n, required Object total}) => 'الخطوة ${n} من ${total}';
+	@override String get next => 'التالي';
+	@override String get commit => 'ألتزم';
+	@override String get committed => 'تم حفظ التزاماتك. ليقوِّك الله!';
+	@override String get stepGive => 'العطاء لله';
+	@override String get giveIntro => 'أردّ لله ما هو له، من كل مداخيلي.';
+	@override String get tithe => 'أعطي العشور';
+	@override String get titheHint => '10٪ من كل مداخيلي';
+	@override String get offering => 'أضيف تقدمة';
+	@override String get offeringHint => 'فوق العشور، كما يضع الله في قلبي';
+	@override String get verseGive => '«هاتوا جميع العشور إلى الخزنة… وجرّبوني بهذا، قال رب الجنود.»';
+	@override String get verseGiveRef => 'ملاخي 3: 10';
+	@override String get stepSave => 'الادخار';
+	@override String get saveIntro => 'أضع جانبًا جزءًا من كل دخل.';
+	@override String get hasSavings => 'لدي مدخرات بالفعل';
+	@override String get savingsStart => 'المبلغ المدّخر اليوم';
+	@override String get savingsTarget => 'نسبة مداخيلي للادخار';
+	@override String get noTarget => 'ليس بعد';
+	@override String get verseSave => '«كنز مشتهى وزيت في بيت الحكيم، أما الرجل الجاهل فيتلفه.»';
+	@override String get verseSaveRef => 'أمثال 21: 20';
+	@override String get stepDebts => 'الديون';
+	@override String get debtsIntro => 'أخرج من ديوني، واحدًا تلو الآخر، الأصغر أولًا.';
+	@override String get inDebt => 'لدي ديون حاليًا';
+	@override String get noDebt => 'ليس لدي ديون';
+	@override String get verseDebts => '«لا تكونوا مديونين لأحد بشيء إلا بأن يحب بعضكم بعضًا.»';
+	@override String get verseDebtsRef => 'رومية 13: 8';
+	@override String get stepBudget => 'الميزانية والعملة';
+	@override String get budgetIntro => 'كل شهر، أخطط لما سأنفقه، ظرفًا بعد ظرف.';
+	@override String get budget => 'ألتزم بميزانية كل شهر';
+	@override String get currency => 'العملة';
+	@override String get currencyHint => 'لن يمكن تغييرها بعد تسجيل أول مبالغك.';
+	@override String get invalidAmount => 'اكتب مبلغًا صالحًا.';
+	@override late final _Translations$finances$envelopes$ar envelopes = _Translations$finances$envelopes$ar._(_root);
+	@override String percent({required Object n}) => '${n}٪';
 }
 
 // Path: fasts
@@ -4502,6 +4538,22 @@ class _Translations$souls$csv$ar extends Translations$souls$csv$fr {
 	@override String get stage => 'المرحلة';
 	@override String get next => 'التواصل القادم';
 	@override String get notes => 'ملاحظات';
+}
+
+// Path: finances.envelopes
+class _Translations$finances$envelopes$ar extends Translations$finances$envelopes$fr {
+	_Translations$finances$envelopes$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => 'السكن';
+	@override String get food => 'الطعام';
+	@override String get transport => 'النقل';
+	@override String get health => 'الصحة';
+	@override String get family => 'العائلة';
+	@override String get education => 'التعليم';
+	@override String get other => 'أخرى';
 }
 
 // Path: journey.groups
@@ -8204,6 +8256,48 @@ extension on TranslationsAr {
 			'finances.reminderTitle' => 'حصيلتك المالية',
 			'finances.reminderBody' => 'الشهر يوشك على الانتهاء: خذ دقيقتين لمراجعة حصيلتك أمام الله.',
 			'finances.reminderChannel' => 'الحصيلة المالية الشهرية',
+			'finances.title' => 'أموالي',
+			'finances.moreSubtitle' => 'العشور والميزانية والادخار والديون',
+			'finances.stepOf' => ({required Object n, required Object total}) => 'الخطوة ${n} من ${total}',
+			'finances.next' => 'التالي',
+			'finances.commit' => 'ألتزم',
+			'finances.committed' => 'تم حفظ التزاماتك. ليقوِّك الله!',
+			'finances.stepGive' => 'العطاء لله',
+			'finances.giveIntro' => 'أردّ لله ما هو له، من كل مداخيلي.',
+			'finances.tithe' => 'أعطي العشور',
+			'finances.titheHint' => '10٪ من كل مداخيلي',
+			'finances.offering' => 'أضيف تقدمة',
+			'finances.offeringHint' => 'فوق العشور، كما يضع الله في قلبي',
+			'finances.verseGive' => '«هاتوا جميع العشور إلى الخزنة… وجرّبوني بهذا، قال رب الجنود.»',
+			'finances.verseGiveRef' => 'ملاخي 3: 10',
+			'finances.stepSave' => 'الادخار',
+			'finances.saveIntro' => 'أضع جانبًا جزءًا من كل دخل.',
+			'finances.hasSavings' => 'لدي مدخرات بالفعل',
+			'finances.savingsStart' => 'المبلغ المدّخر اليوم',
+			'finances.savingsTarget' => 'نسبة مداخيلي للادخار',
+			'finances.noTarget' => 'ليس بعد',
+			'finances.verseSave' => '«كنز مشتهى وزيت في بيت الحكيم، أما الرجل الجاهل فيتلفه.»',
+			'finances.verseSaveRef' => 'أمثال 21: 20',
+			'finances.stepDebts' => 'الديون',
+			'finances.debtsIntro' => 'أخرج من ديوني، واحدًا تلو الآخر، الأصغر أولًا.',
+			'finances.inDebt' => 'لدي ديون حاليًا',
+			'finances.noDebt' => 'ليس لدي ديون',
+			'finances.verseDebts' => '«لا تكونوا مديونين لأحد بشيء إلا بأن يحب بعضكم بعضًا.»',
+			'finances.verseDebtsRef' => 'رومية 13: 8',
+			'finances.stepBudget' => 'الميزانية والعملة',
+			'finances.budgetIntro' => 'كل شهر، أخطط لما سأنفقه، ظرفًا بعد ظرف.',
+			'finances.budget' => 'ألتزم بميزانية كل شهر',
+			'finances.currency' => 'العملة',
+			'finances.currencyHint' => 'لن يمكن تغييرها بعد تسجيل أول مبالغك.',
+			'finances.invalidAmount' => 'اكتب مبلغًا صالحًا.',
+			'finances.envelopes.housing' => 'السكن',
+			'finances.envelopes.food' => 'الطعام',
+			'finances.envelopes.transport' => 'النقل',
+			'finances.envelopes.health' => 'الصحة',
+			'finances.envelopes.family' => 'العائلة',
+			'finances.envelopes.education' => 'التعليم',
+			'finances.envelopes.other' => 'أخرى',
+			'finances.percent' => ({required Object n}) => '${n}٪',
 			'fasts.title' => 'أصوامي',
 			'fasts.intro' => 'تفرّغ لله: اختر صومك ولأجل ماذا تصوم. كل يوم تتمّه يُحتسب في تقريرك.',
 			'fasts.moreSubtitle' => 'صوم كامل أو جزئي، يُحتسب كل يوم',
@@ -8500,6 +8594,8 @@ extension on TranslationsAr {
 			'games.boardEmptyCircle' => 'لا أحد من دائرتك لديه نقاط هنا بعد.',
 			'games.notInBoard' => 'أنت لا تظهر في الترتيب.',
 			'games.you' => 'أنت',
+			_ => null,
+		} ?? switch (path) {
 			'games.dailyTitle' => 'تحدي اليوم',
 			'games.dailyText' => '5 أسئلة · +15 نقطة',
 			'games.dailyDone' => 'أنجزتَ تحدي اليوم. إلى الغد!',
@@ -8542,8 +8638,6 @@ extension on TranslationsAr {
 			'games.journey.places.3' => 'إيليم',
 			'games.journey.places.4' => 'رفيديم',
 			'games.journey.places.5' => 'سيناء',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.6' => 'خيمة الاجتماع',
 			'games.journey.places.7' => 'قادش',
 			'games.journey.places.8' => 'عربات موآب',

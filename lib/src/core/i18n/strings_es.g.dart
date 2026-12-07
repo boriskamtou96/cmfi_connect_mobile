@@ -1979,6 +1979,42 @@ class _Translations$finances$es extends Translations$finances$fr {
 	@override String get reminderTitle => 'Tu balance financiero';
 	@override String get reminderBody => 'El mes termina: tómate dos minutos para hacer tu balance delante de Dios.';
 	@override String get reminderChannel => 'Balance financiero del mes';
+	@override String get title => 'Mis finanzas';
+	@override String get moreSubtitle => 'Diezmo, presupuesto, ahorro y deudas';
+	@override String stepOf({required Object n, required Object total}) => 'Paso ${n} de ${total}';
+	@override String get next => 'Siguiente';
+	@override String get commit => 'Me comprometo';
+	@override String get committed => 'Tus compromisos están guardados. ¡Que Dios te fortalezca!';
+	@override String get stepGive => 'Dar a Dios';
+	@override String get giveIntro => 'Devuelvo a Dios lo que le pertenece, de todos mis ingresos.';
+	@override String get tithe => 'Doy el diezmo';
+	@override String get titheHint => 'El 10 % de todos mis ingresos';
+	@override String get offering => 'Añado una ofrenda';
+	@override String get offeringHint => 'Más allá del diezmo, según Dios ponga en mi corazón';
+	@override String get verseGive => '«Traed todos los diezmos al alfolí… y probadme ahora en esto, dice Jehová de los ejércitos.»';
+	@override String get verseGiveRef => 'Malaquías 3:10';
+	@override String get stepSave => 'Ahorro';
+	@override String get saveIntro => 'Aparto una parte de cada ingreso.';
+	@override String get hasSavings => 'Ya tengo ahorros';
+	@override String get savingsStart => 'Monto ahorrado hoy';
+	@override String get savingsTarget => 'Parte de mis ingresos para ahorrar';
+	@override String get noTarget => 'Todavía no';
+	@override String get verseSave => '«Tesoro codiciable y aceite hay en la casa del sabio; mas el hombre insensato lo disipará.»';
+	@override String get verseSaveRef => 'Proverbios 21:20';
+	@override String get stepDebts => 'Deudas';
+	@override String get debtsIntro => 'Salgo de mis deudas, una tras otra, la más pequeña primero.';
+	@override String get inDebt => 'Tengo deudas en este momento';
+	@override String get noDebt => 'No tengo deudas';
+	@override String get verseDebts => '«No debáis a nadie nada, sino amaros unos a otros.»';
+	@override String get verseDebtsRef => 'Romanos 13:8';
+	@override String get stepBudget => 'Presupuesto y moneda';
+	@override String get budgetIntro => 'Cada mes, preveo lo que voy a gastar, sobre por sobre.';
+	@override String get budget => 'Llevo un presupuesto cada mes';
+	@override String get currency => 'Moneda';
+	@override String get currencyHint => 'Ya no podrá cambiar una vez anotados tus primeros montos.';
+	@override String get invalidAmount => 'Escribe un monto válido.';
+	@override late final _Translations$finances$envelopes$es envelopes = _Translations$finances$envelopes$es._(_root);
+	@override String percent({required Object n}) => '${n} %';
 }
 
 // Path: fasts
@@ -4054,6 +4090,22 @@ class _Translations$souls$csv$es extends Translations$souls$csv$fr {
 	@override String get stage => 'Etapa';
 	@override String get next => 'Próximo contacto';
 	@override String get notes => 'Notas';
+}
+
+// Path: finances.envelopes
+class _Translations$finances$envelopes$es extends Translations$finances$envelopes$fr {
+	_Translations$finances$envelopes$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => 'Vivienda';
+	@override String get food => 'Comida';
+	@override String get transport => 'Transporte';
+	@override String get health => 'Salud';
+	@override String get family => 'Familia';
+	@override String get education => 'Educación';
+	@override String get other => 'Otros';
 }
 
 // Path: journey.groups
@@ -7673,6 +7725,48 @@ extension on TranslationsEs {
 			'finances.reminderTitle' => 'Tu balance financiero',
 			'finances.reminderBody' => 'El mes termina: tómate dos minutos para hacer tu balance delante de Dios.',
 			'finances.reminderChannel' => 'Balance financiero del mes',
+			'finances.title' => 'Mis finanzas',
+			'finances.moreSubtitle' => 'Diezmo, presupuesto, ahorro y deudas',
+			'finances.stepOf' => ({required Object n, required Object total}) => 'Paso ${n} de ${total}',
+			'finances.next' => 'Siguiente',
+			'finances.commit' => 'Me comprometo',
+			'finances.committed' => 'Tus compromisos están guardados. ¡Que Dios te fortalezca!',
+			'finances.stepGive' => 'Dar a Dios',
+			'finances.giveIntro' => 'Devuelvo a Dios lo que le pertenece, de todos mis ingresos.',
+			'finances.tithe' => 'Doy el diezmo',
+			'finances.titheHint' => 'El 10 % de todos mis ingresos',
+			'finances.offering' => 'Añado una ofrenda',
+			'finances.offeringHint' => 'Más allá del diezmo, según Dios ponga en mi corazón',
+			'finances.verseGive' => '«Traed todos los diezmos al alfolí… y probadme ahora en esto, dice Jehová de los ejércitos.»',
+			'finances.verseGiveRef' => 'Malaquías 3:10',
+			'finances.stepSave' => 'Ahorro',
+			'finances.saveIntro' => 'Aparto una parte de cada ingreso.',
+			'finances.hasSavings' => 'Ya tengo ahorros',
+			'finances.savingsStart' => 'Monto ahorrado hoy',
+			'finances.savingsTarget' => 'Parte de mis ingresos para ahorrar',
+			'finances.noTarget' => 'Todavía no',
+			'finances.verseSave' => '«Tesoro codiciable y aceite hay en la casa del sabio; mas el hombre insensato lo disipará.»',
+			'finances.verseSaveRef' => 'Proverbios 21:20',
+			'finances.stepDebts' => 'Deudas',
+			'finances.debtsIntro' => 'Salgo de mis deudas, una tras otra, la más pequeña primero.',
+			'finances.inDebt' => 'Tengo deudas en este momento',
+			'finances.noDebt' => 'No tengo deudas',
+			'finances.verseDebts' => '«No debáis a nadie nada, sino amaros unos a otros.»',
+			'finances.verseDebtsRef' => 'Romanos 13:8',
+			'finances.stepBudget' => 'Presupuesto y moneda',
+			'finances.budgetIntro' => 'Cada mes, preveo lo que voy a gastar, sobre por sobre.',
+			'finances.budget' => 'Llevo un presupuesto cada mes',
+			'finances.currency' => 'Moneda',
+			'finances.currencyHint' => 'Ya no podrá cambiar una vez anotados tus primeros montos.',
+			'finances.invalidAmount' => 'Escribe un monto válido.',
+			'finances.envelopes.housing' => 'Vivienda',
+			'finances.envelopes.food' => 'Comida',
+			'finances.envelopes.transport' => 'Transporte',
+			'finances.envelopes.health' => 'Salud',
+			'finances.envelopes.family' => 'Familia',
+			'finances.envelopes.education' => 'Educación',
+			'finances.envelopes.other' => 'Otros',
+			'finances.percent' => ({required Object n}) => '${n} %',
 			'fasts.title' => 'Mis ayunos',
 			'fasts.intro' => 'Apártate para Dios: elige tu ayuno y por qué ayunas. Cada día cumplido cuenta en tu informe.',
 			'fasts.moreSubtitle' => 'Ayuno completo o parcial, contado cada día',
@@ -7969,6 +8063,8 @@ extension on TranslationsEs {
 			'games.boardEmptyCircle' => 'Nadie de tu círculo tiene puntos aquí todavía.',
 			'games.notInBoard' => 'No apareces en la clasificación.',
 			'games.you' => 'Tú',
+			_ => null,
+		} ?? switch (path) {
 			'games.dailyTitle' => 'Reto del día',
 			'games.dailyText' => '5 preguntas · +15 puntos',
 			'games.dailyDone' => 'Reto del día superado. ¡Hasta mañana!',
@@ -8011,8 +8107,6 @@ extension on TranslationsEs {
 			'games.journey.places.3' => 'Elim',
 			'games.journey.places.4' => 'Rephidim',
 			'games.journey.places.5' => 'El Sinaí',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.6' => 'El tabernáculo',
 			'games.journey.places.7' => 'Cades',
 			'games.journey.places.8' => 'Los campos de Moab',

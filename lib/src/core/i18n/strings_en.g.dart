@@ -1980,6 +1980,42 @@ class _Translations$finances$en extends Translations$finances$fr {
 	@override String get reminderTitle => 'Your financial review';
 	@override String get reminderBody => 'The month is ending: take two minutes to review it before God.';
 	@override String get reminderChannel => 'Monthly financial review';
+	@override String get title => 'My finances';
+	@override String get moreSubtitle => 'Tithe, budget, savings and debts';
+	@override String stepOf({required Object n, required Object total}) => 'Step ${n} of ${total}';
+	@override String get next => 'Next';
+	@override String get commit => 'I commit';
+	@override String get committed => 'Your commitments are saved. May God strengthen you!';
+	@override String get stepGive => 'Giving to God';
+	@override String get giveIntro => 'I give back to God what is His, on all my income.';
+	@override String get tithe => 'I give the tithe';
+	@override String get titheHint => '10% of all my income';
+	@override String get offering => 'I add an offering';
+	@override String get offeringHint => 'Beyond the tithe, as God lays it on my heart';
+	@override String get verseGive => '“Bring ye all the tithes into the storehouse… and prove me now herewith, saith the LORD of hosts.”';
+	@override String get verseGiveRef => 'Malachi 3:10';
+	@override String get stepSave => 'Savings';
+	@override String get saveIntro => 'I set aside a share of every income.';
+	@override String get hasSavings => 'I already have savings';
+	@override String get savingsStart => 'Amount saved today';
+	@override String get savingsTarget => 'Share of my income to save';
+	@override String get noTarget => 'Not yet';
+	@override String get verseSave => '“There is treasure to be desired and oil in the dwelling of the wise; but a foolish man spendeth it up.”';
+	@override String get verseSaveRef => 'Proverbs 21:20';
+	@override String get stepDebts => 'Debts';
+	@override String get debtsIntro => 'I get out of debt, one after the other, the smallest first.';
+	@override String get inDebt => 'I have debts right now';
+	@override String get noDebt => 'I have no debts';
+	@override String get verseDebts => '“Owe no man any thing, but to love one another.”';
+	@override String get verseDebtsRef => 'Romans 13:8';
+	@override String get stepBudget => 'Budget and currency';
+	@override String get budgetIntro => 'Every month, I plan what I will spend, envelope by envelope.';
+	@override String get budget => 'I keep a budget every month';
+	@override String get currency => 'Currency';
+	@override String get currencyHint => 'It can no longer change once your first amounts are noted.';
+	@override String get invalidAmount => 'Enter a valid amount.';
+	@override late final _Translations$finances$envelopes$en envelopes = _Translations$finances$envelopes$en._(_root);
+	@override String percent({required Object n}) => '${n}%';
 }
 
 // Path: fasts
@@ -4055,6 +4091,22 @@ class _Translations$souls$csv$en extends Translations$souls$csv$fr {
 	@override String get stage => 'Stage';
 	@override String get next => 'Next contact';
 	@override String get notes => 'Notes';
+}
+
+// Path: finances.envelopes
+class _Translations$finances$envelopes$en extends Translations$finances$envelopes$fr {
+	_Translations$finances$envelopes$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => 'Housing';
+	@override String get food => 'Food';
+	@override String get transport => 'Transport';
+	@override String get health => 'Health';
+	@override String get family => 'Family';
+	@override String get education => 'Education';
+	@override String get other => 'Other';
 }
 
 // Path: journey.groups
@@ -7674,6 +7726,48 @@ extension on TranslationsEn {
 			'finances.reminderTitle' => 'Your financial review',
 			'finances.reminderBody' => 'The month is ending: take two minutes to review it before God.',
 			'finances.reminderChannel' => 'Monthly financial review',
+			'finances.title' => 'My finances',
+			'finances.moreSubtitle' => 'Tithe, budget, savings and debts',
+			'finances.stepOf' => ({required Object n, required Object total}) => 'Step ${n} of ${total}',
+			'finances.next' => 'Next',
+			'finances.commit' => 'I commit',
+			'finances.committed' => 'Your commitments are saved. May God strengthen you!',
+			'finances.stepGive' => 'Giving to God',
+			'finances.giveIntro' => 'I give back to God what is His, on all my income.',
+			'finances.tithe' => 'I give the tithe',
+			'finances.titheHint' => '10% of all my income',
+			'finances.offering' => 'I add an offering',
+			'finances.offeringHint' => 'Beyond the tithe, as God lays it on my heart',
+			'finances.verseGive' => '“Bring ye all the tithes into the storehouse… and prove me now herewith, saith the LORD of hosts.”',
+			'finances.verseGiveRef' => 'Malachi 3:10',
+			'finances.stepSave' => 'Savings',
+			'finances.saveIntro' => 'I set aside a share of every income.',
+			'finances.hasSavings' => 'I already have savings',
+			'finances.savingsStart' => 'Amount saved today',
+			'finances.savingsTarget' => 'Share of my income to save',
+			'finances.noTarget' => 'Not yet',
+			'finances.verseSave' => '“There is treasure to be desired and oil in the dwelling of the wise; but a foolish man spendeth it up.”',
+			'finances.verseSaveRef' => 'Proverbs 21:20',
+			'finances.stepDebts' => 'Debts',
+			'finances.debtsIntro' => 'I get out of debt, one after the other, the smallest first.',
+			'finances.inDebt' => 'I have debts right now',
+			'finances.noDebt' => 'I have no debts',
+			'finances.verseDebts' => '“Owe no man any thing, but to love one another.”',
+			'finances.verseDebtsRef' => 'Romans 13:8',
+			'finances.stepBudget' => 'Budget and currency',
+			'finances.budgetIntro' => 'Every month, I plan what I will spend, envelope by envelope.',
+			'finances.budget' => 'I keep a budget every month',
+			'finances.currency' => 'Currency',
+			'finances.currencyHint' => 'It can no longer change once your first amounts are noted.',
+			'finances.invalidAmount' => 'Enter a valid amount.',
+			'finances.envelopes.housing' => 'Housing',
+			'finances.envelopes.food' => 'Food',
+			'finances.envelopes.transport' => 'Transport',
+			'finances.envelopes.health' => 'Health',
+			'finances.envelopes.family' => 'Family',
+			'finances.envelopes.education' => 'Education',
+			'finances.envelopes.other' => 'Other',
+			'finances.percent' => ({required Object n}) => '${n}%',
 			'fasts.title' => 'My fasts',
 			'fasts.intro' => 'Set yourself apart for God: choose your fast and what you fast for. Each day kept counts in your report.',
 			'fasts.moreSubtitle' => 'Full or partial fast, counted each day',
@@ -7970,6 +8064,8 @@ extension on TranslationsEn {
 			'games.boardEmptyCircle' => 'Nobody in your circle has points here yet.',
 			'games.notInBoard' => 'You do not appear in the leaderboard.',
 			'games.you' => 'You',
+			_ => null,
+		} ?? switch (path) {
 			'games.dailyTitle' => 'Challenge of the day',
 			'games.dailyText' => '5 questions · +15 points',
 			'games.dailyDone' => 'Challenge of the day done. See you tomorrow!',
@@ -8012,8 +8108,6 @@ extension on TranslationsEn {
 			'games.journey.places.3' => 'Elim',
 			'games.journey.places.4' => 'Rephidim',
 			'games.journey.places.5' => 'Sinai',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.6' => 'The tabernacle',
 			'games.journey.places.7' => 'Kadesh',
 			'games.journey.places.8' => 'The plains of Moab',

@@ -315,6 +315,13 @@ abstract final class AppIcons {
   // Mes jeûnes
   static const fastsTile = PhosphorIconsDuotone.forkKnife;
 
+  // Mes finances
+  static const financesTile = PhosphorIconsDuotone.wallet;
+  static const financeGive = PhosphorIconsDuotone.handHeart;
+  static const financeSave = PhosphorIconsDuotone.piggyBank;
+  static const financeDebts = PhosphorIconsDuotone.handCoins;
+  static const financeBudget = PhosphorIconsDuotone.coins;
+
   /// Mes lectures: the books of the LLC item.
   static const readingTile = PhosphorIconsDuotone.bookOpen;
   static const book = PhosphorIconsRegular.book;

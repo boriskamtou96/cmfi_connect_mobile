@@ -1901,6 +1901,42 @@ class _Translations$finances$zh extends Translations$finances$fr {
 	@override String get reminderTitle => '你的财务总结';
 	@override String get reminderBody => '本月即将结束：花两分钟在神面前回顾你的财务。';
 	@override String get reminderChannel => '每月财务总结';
+	@override String get title => '我的财务';
+	@override String get moreSubtitle => '十一奉献、预算、储蓄和债务';
+	@override String stepOf({required Object n, required Object total}) => '第 ${n} 步，共 ${total} 步';
+	@override String get next => '下一步';
+	@override String get commit => '我立志';
+	@override String get committed => '你的承诺已保存。愿神坚固你！';
+	@override String get stepGive => '献给神';
+	@override String get giveIntro => '我从一切收入中，将属神的归还给神。';
+	@override String get tithe => '我献上十分之一';
+	@override String get titheHint => '我全部收入的 10%';
+	@override String get offering => '我另献奉献';
+	@override String get offeringHint => '在十分之一之外，照神感动我的心';
+	@override String get verseGive => '“你们要将当纳的十分之一全然送入仓库……以此试试我，万军之耶和华说。”';
+	@override String get verseGiveRef => '玛拉基书 3:10';
+	@override String get stepSave => '储蓄';
+	@override String get saveIntro => '我从每笔收入中留出一部分。';
+	@override String get hasSavings => '我已经有储蓄';
+	@override String get savingsStart => '目前已储蓄的金额';
+	@override String get savingsTarget => '要储蓄的收入比例';
+	@override String get noTarget => '暂不';
+	@override String get verseSave => '“智慧人家中积蓄宝物膏油；愚昧人随得来随吞下。”';
+	@override String get verseSaveRef => '箴言 21:20';
+	@override String get stepDebts => '债务';
+	@override String get debtsIntro => '我要一笔一笔还清债务，先还最小的。';
+	@override String get inDebt => '我目前有债务';
+	@override String get noDebt => '我没有债务';
+	@override String get verseDebts => '“凡事都不可亏欠人，惟有彼此相爱要常以为亏欠。”';
+	@override String get verseDebtsRef => '罗马书 13:8';
+	@override String get stepBudget => '预算和货币';
+	@override String get budgetIntro => '每个月，我按信封逐项计划要花的钱。';
+	@override String get budget => '我每月都做预算';
+	@override String get currency => '货币';
+	@override String get currencyHint => '记下第一笔金额后就不能再更改。';
+	@override String get invalidAmount => '请输入有效的金额。';
+	@override late final _Translations$finances$envelopes$zh envelopes = _Translations$finances$envelopes$zh._(_root);
+	@override String percent({required Object n}) => '${n}%';
 }
 
 // Path: fasts
@@ -3932,6 +3968,22 @@ class _Translations$souls$csv$zh extends Translations$souls$csv$fr {
 	@override String get stage => '阶段';
 	@override String get next => '下次联系';
 	@override String get notes => '备注';
+}
+
+// Path: finances.envelopes
+class _Translations$finances$envelopes$zh extends Translations$finances$envelopes$fr {
+	_Translations$finances$envelopes$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => '住房';
+	@override String get food => '饮食';
+	@override String get transport => '交通';
+	@override String get health => '健康';
+	@override String get family => '家庭';
+	@override String get education => '教育';
+	@override String get other => '其他';
 }
 
 // Path: journey.groups
@@ -7529,6 +7581,48 @@ extension on TranslationsZh {
 			'finances.reminderTitle' => '你的财务总结',
 			'finances.reminderBody' => '本月即将结束：花两分钟在神面前回顾你的财务。',
 			'finances.reminderChannel' => '每月财务总结',
+			'finances.title' => '我的财务',
+			'finances.moreSubtitle' => '十一奉献、预算、储蓄和债务',
+			'finances.stepOf' => ({required Object n, required Object total}) => '第 ${n} 步，共 ${total} 步',
+			'finances.next' => '下一步',
+			'finances.commit' => '我立志',
+			'finances.committed' => '你的承诺已保存。愿神坚固你！',
+			'finances.stepGive' => '献给神',
+			'finances.giveIntro' => '我从一切收入中，将属神的归还给神。',
+			'finances.tithe' => '我献上十分之一',
+			'finances.titheHint' => '我全部收入的 10%',
+			'finances.offering' => '我另献奉献',
+			'finances.offeringHint' => '在十分之一之外，照神感动我的心',
+			'finances.verseGive' => '“你们要将当纳的十分之一全然送入仓库……以此试试我，万军之耶和华说。”',
+			'finances.verseGiveRef' => '玛拉基书 3:10',
+			'finances.stepSave' => '储蓄',
+			'finances.saveIntro' => '我从每笔收入中留出一部分。',
+			'finances.hasSavings' => '我已经有储蓄',
+			'finances.savingsStart' => '目前已储蓄的金额',
+			'finances.savingsTarget' => '要储蓄的收入比例',
+			'finances.noTarget' => '暂不',
+			'finances.verseSave' => '“智慧人家中积蓄宝物膏油；愚昧人随得来随吞下。”',
+			'finances.verseSaveRef' => '箴言 21:20',
+			'finances.stepDebts' => '债务',
+			'finances.debtsIntro' => '我要一笔一笔还清债务，先还最小的。',
+			'finances.inDebt' => '我目前有债务',
+			'finances.noDebt' => '我没有债务',
+			'finances.verseDebts' => '“凡事都不可亏欠人，惟有彼此相爱要常以为亏欠。”',
+			'finances.verseDebtsRef' => '罗马书 13:8',
+			'finances.stepBudget' => '预算和货币',
+			'finances.budgetIntro' => '每个月，我按信封逐项计划要花的钱。',
+			'finances.budget' => '我每月都做预算',
+			'finances.currency' => '货币',
+			'finances.currencyHint' => '记下第一笔金额后就不能再更改。',
+			'finances.invalidAmount' => '请输入有效的金额。',
+			'finances.envelopes.housing' => '住房',
+			'finances.envelopes.food' => '饮食',
+			'finances.envelopes.transport' => '交通',
+			'finances.envelopes.health' => '健康',
+			'finances.envelopes.family' => '家庭',
+			'finances.envelopes.education' => '教育',
+			'finances.envelopes.other' => '其他',
+			'finances.percent' => ({required Object n}) => '${n}%',
 			'fasts.title' => '我的禁食',
 			'fasts.intro' => '为神分别出来：选择你的禁食和代祷事项。每坚持一天都会计入你的报告。',
 			'fasts.moreSubtitle' => '完全或部分禁食，每天计入',
@@ -7825,6 +7919,8 @@ extension on TranslationsZh {
 			'games.boardEmptyCircle' => '你的圈子里还没有人在这里得分。',
 			'games.notInBoard' => '你没有出现在排行榜上。',
 			'games.you' => '你',
+			_ => null,
+		} ?? switch (path) {
 			'games.dailyTitle' => '每日挑战',
 			'games.dailyText' => '5 道题 · +15 分',
 			'games.dailyDone' => '今日挑战已完成。明天见！',
@@ -7867,8 +7963,6 @@ extension on TranslationsZh {
 			'games.journey.places.3' => '以琳',
 			'games.journey.places.4' => '利非订',
 			'games.journey.places.5' => '西奈山',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.6' => '会幕',
 			'games.journey.places.7' => '加低斯',
 			'games.journey.places.8' => '摩押平原',

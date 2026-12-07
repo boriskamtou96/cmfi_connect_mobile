@@ -11,6 +11,35 @@ String financeMonthKey(DateTime month) =>
     '${month.year.toString().padLeft(4, '0')}-'
     '${month.month.toString().padLeft(2, '0')}';
 
+/// The currency proposed for a member of [country] (ISO "CM"): the one of
+/// their country when Mes finances keeps it, XAF otherwise.
+String currencyForCountry(String? country) => switch (country?.toUpperCase()) {
+  'CM' || 'GA' || 'CG' || 'TD' || 'CF' || 'GQ' => 'XAF',
+  'SN' || 'CI' || 'BF' || 'ML' || 'NE' || 'TG' || 'BJ' || 'GW' => 'XOF',
+  'CD' => 'CDF',
+  'NG' => 'NGN',
+  'GH' => 'GHS',
+  'KE' => 'KES',
+  'ZA' => 'ZAR',
+  'US' => 'USD',
+  'GB' => 'GBP',
+  'CA' => 'CAD',
+  'CH' => 'CHF',
+  'FR' ||
+  'BE' ||
+  'DE' ||
+  'ES' ||
+  'IT' ||
+  'PT' ||
+  'NL' ||
+  'LU' ||
+  'AT' ||
+  'IE' ||
+  'FI' ||
+  'GR' => 'EUR',
+  _ => 'XAF',
+};
+
 /// The commitments of the ZTF sheet and how the accounts are kept: one per
 /// member, made once ("Je m'engage") and changed afterwards.
 @freezed

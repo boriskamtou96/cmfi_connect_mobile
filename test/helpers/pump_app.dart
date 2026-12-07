@@ -50,6 +50,7 @@ import 'package:cmfi_connect/src/features/bible/presentation/listening/ambient_o
 import 'package:cmfi_connect/src/features/disciples/infrastructure/disciples_api.dart';
 import 'package:cmfi_connect/src/features/documents/infrastructure/documents_api.dart';
 import 'package:cmfi_connect/src/features/events/infrastructure/events_api.dart';
+import 'package:cmfi_connect/src/features/finances/infrastructure/finances_api.dart';
 import 'package:cmfi_connect/src/features/games/infrastructure/game_storage.dart';
 import 'package:cmfi_connect/src/features/games/infrastructure/games_api.dart';
 import 'package:cmfi_connect/src/features/home/presentation/home_screen.dart';
@@ -141,6 +142,7 @@ class TestApp {
     required this.teachingFiles,
     required this.soulsStorage,
     required this.soulsApi,
+    required this.financesApi,
     required this.voice,
     required this.reportSendingsApi,
     required this.lockScreen,
@@ -207,6 +209,7 @@ class TestApp {
   final FakeTeachingFiles teachingFiles;
   final FakeSoulsStorage soulsStorage;
   final FakeSoulsApi soulsApi;
+  final FakeFinancesApi financesApi;
   final FakeVoiceReader voice;
   final FakeReportSendingsApi reportSendingsApi;
   final FakeLockScreenTimer lockScreen;
@@ -252,6 +255,7 @@ Future<TestApp> pumpApp(
   FakeTeachingFiles? teachingFiles,
   FakeSoulsStorage? soulsStorage,
   FakeSoulsApi? soulsApi,
+  FakeFinancesApi? financesApi,
   FakePhoneVerification? phoneVerification,
   FakeSocialSignIn? socialSignIn,
   FakePhotoDownloader? photoDownloader,
@@ -354,6 +358,7 @@ Future<TestApp> pumpApp(
   final files = teachingFiles ?? FakeTeachingFiles();
   final souls = soulsStorage ?? FakeSoulsStorage();
   final soulsServer = soulsApi ?? FakeSoulsApi();
+  final financesServer = financesApi ?? FakeFinancesApi();
   final voice = FakeVoiceReader();
   final lockScreen = FakeLockScreenTimer();
   final sendings = reportSendingsApi ?? FakeReportSendingsApi();
@@ -425,6 +430,7 @@ Future<TestApp> pumpApp(
       teachingFilesProvider.overrideWithValue(files),
       soulsStorageProvider.overrideWithValue(souls),
       soulsApiProvider.overrideWithValue(soulsServer),
+      financesApiProvider.overrideWithValue(financesServer),
       voiceReaderProvider.overrideWithValue(voice),
       lockScreenTimerProvider.overrideWithValue(lockScreen),
       reportSendingsApiProvider.overrideWithValue(sendings),
@@ -514,6 +520,7 @@ Future<TestApp> pumpApp(
     teachingFiles: files,
     soulsStorage: souls,
     soulsApi: soulsServer,
+    financesApi: financesServer,
     voice: voice,
     reportSendingsApi: sendings,
     lockScreen: lockScreen,

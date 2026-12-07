@@ -1,0 +1,206 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+import '../../../core/network/json_converters.dart';
+import '../../../core/utils/date_extensions.dart';
+
+part 'finance.freezed.dart';
+part 'finance.g.dart';
+
+/// "2026-12": how the server names a month.
+String financeMonthKey(DateTime month) =>
+    '${month.year.toString().padLeft(4, '0')}-'
+    '${month.month.toString().padLeft(2, '0')}';
+
+/// The commitments of the ZTF sheet and how the accounts are kept: one per
+/// member, made once ("Je m'engage") and changed afterwards.
+@freezed
+abstract class FinanceProfile with _$FinanceProfile {
+  const factory FinanceProfile({
+    /// Locked once an entry or a debt exists (409 CURRENCY_LOCKED).
+    @Default('XAF') String currency,
+    @Default(true) bool budgetCommitment,
+    @Default(true) bool titheCommitment,
+    @Default(true) bool offeringCommitment,
+
+    /// Of the income, 0 to 100; null when no target was chosen.
+    int? savingsPercent,
+    @Default(false) bool hasSavings,
+
+    /// What was already saved when the member committed, in minor units.
+    @Default(0) int savingsStart,
+    @Default(false) bool inDebt,
+
+    /// The six steps out of debt of the sheet, in order.
+    @Default([false, false, false, false, false, false]) List<bool> debtSteps,
+    DateTime? committedAt,
+    DateTime? updatedAt,
+  }) = _FinanceProfile;
+
+  factory FinanceProfile.fromJson(Map<String, dynamic> json) =>
+      _$FinanceProfileFromJson(json);
+}
+
+/// What an entry of the month is.
+enum EntryKind { income, tithe, offering, expense, saving, withdrawal }
+
+/// A line of the month: money in, given, spent, put aside or taken back.
+@freezed
+abstract class FinanceEntry with _$FinanceEntry {
+  const factory FinanceEntry({
+    int? id,
+    required EntryKind kind,
+
+    /// In the minor unit of the currency, above 0.
+    required int amount,
+    @ApiDateConverter() required DateTime day,
+
+    /// Only for an expense, which always has one.
+    int? envelopeId,
+    @Default('') String note,
+    DateTime? createdAt,
+  }) = _FinanceEntry;
+
+  factory FinanceEntry.fromJson(Map<String, dynamic> json) =>
+      _$FinanceEntryFromJson(json);
+}
+
+/// A budget envelope (Nourriture, Transport…), as listed for editing.
+@freezed
+abstract class FinanceEnvelope with _$FinanceEnvelope {
+  const factory FinanceEnvelope({
+    required int id,
+    required String name,
+    @Default(0) int position,
+  }) = _FinanceEnvelope;
+
+  factory FinanceEnvelope.fromJson(Map<String, dynamic> json) =>
+      _$FinanceEnvelopeFromJson(json);
+}
+
+/// An envelope within a month: what was planned and what went out of it.
+/// An archived one still shows in the months where it has expenses.
+@freezed
+abstract class EnvelopeMonth with _$EnvelopeMonth {
+  const factory EnvelopeMonth({
+    required int id,
+    required String name,
+    @Default(0) int position,
+    @Default(false) bool archived,
+    @Default(0) int planned,
+    @Default(0) int spent,
+  }) = _EnvelopeMonth;
+
+  const EnvelopeMonth._();
+
+  /// Below 0 when the envelope was overspent.
+  int get left => planned - spent;
+
+  factory EnvelopeMonth.fromJson(Map<String, dynamic> json) =>
+      _$EnvelopeMonthFromJson(json);
+}
+
+/// The month's balance, computed by the server: the "Finances" part of the
+/// monthly ZTF report. Percentages have one decimal; null where they would
+/// divide by 0 (no income).
+@freezed
+abstract class FinanceReport with _$FinanceReport {
+  const factory FinanceReport({
+    @Default(0) int income,
+    @Default(0) int tithe,
+    @Default(0) int offering,
+    @Default(0) int expenses,
+    @Default(0) int saved,
+
+    /// Tithe and offering, of the income.
+    double? givenPercent,
+
+    /// The tithe still owed, what earlier months left included; below 0
+    /// when the member gave ahead.
+    @Default(0) int titheDue,
+
+    /// Null in a month with no income at all.
+    bool? titheFaithful,
+    double? savedPercent,
+    int? savingsTargetPercent,
+    @Default(0) int savingsBalance,
+    @Default(false) bool hasSavings,
+
+    /// Null with no budget planned.
+    bool? budgetKept,
+    @Default(0) int debtsLeft,
+    @Default(0) int debtsRepaid,
+    @Default(false) bool debtsGoingDown,
+    @Default(0) int debtsClosed,
+    @Default(false) bool inDebt,
+  }) = _FinanceReport;
+
+  factory FinanceReport.fromJson(Map<String, dynamic> json) =>
+      _$FinanceReportFromJson(json);
+}
+
+/// One month of accounts: its balance, its entries and its envelopes.
+@freezed
+abstract class FinanceMonth with _$FinanceMonth {
+  const factory FinanceMonth({
+    /// "2026-12".
+    required String month,
+    @Default('XAF') String currency,
+    @Default(FinanceReport()) FinanceReport report,
+    @Default(<FinanceEntry>[]) List<FinanceEntry> entries,
+    @Default(<EnvelopeMonth>[]) List<EnvelopeMonth> envelopes,
+  }) = _FinanceMonth;
+
+  factory FinanceMonth.fromJson(Map<String, dynamic> json) =>
+      _$FinanceMonthFromJson(json);
+}
+
+/// A repayment of a debt.
+@freezed
+abstract class DebtPayment with _$DebtPayment {
+  const factory DebtPayment({
+    int? id,
+    required int amount,
+    @ApiDateConverter() required DateTime paidOn,
+  }) = _DebtPayment;
+
+  factory DebtPayment.fromJson(Map<String, dynamic> json) =>
+      _$DebtPaymentFromJson(json);
+}
+
+/// Money owed to someone. Closed once repaid in full; the server lists the
+/// open ones first, the smallest left first.
+@freezed
+abstract class Debt with _$Debt {
+  const factory Debt({
+    int? id,
+    required String creditor,
+    required int amount,
+    @Default(0) int paid,
+    @Default(0) int left,
+    @Default(false) bool closed,
+    @ApiDateConverter() required DateTime startedOn,
+    @ApiDateConverter() DateTime? dueOn,
+    @Default('') String note,
+    @Default(<DebtPayment>[]) List<DebtPayment> payments,
+  }) = _Debt;
+
+  factory Debt.fromJson(Map<String, dynamic> json) => _$DebtFromJson(json);
+}
+
+/// The body of a new or changed entry (no id, no creation time).
+Map<String, dynamic> financeEntryBody(FinanceEntry entry) => {
+  'kind': entry.kind.name,
+  'amount': entry.amount,
+  'day': entry.day.toApiDate(),
+  'envelope_id': ?entry.envelopeId,
+  'note': entry.note,
+};
+
+/// The body of a new or changed debt (no id, no payments).
+Map<String, dynamic> debtBody(Debt debt) => {
+  'creditor': debt.creditor,
+  'amount': debt.amount,
+  'started_on': debt.startedOn.toApiDate(),
+  'due_on': ?debt.dueOn?.toApiDate(),
+  'note': debt.note,
+};

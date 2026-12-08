@@ -1,7 +1,7 @@
 Neu in CMFI Connect
-• Meine Finanzen: deine Zusagen, dein Monatsplan und deine Bilanz, auf Wunsch mit deinen Autoritäten geteilt
-• Meine Jünger: ein übersichtlicheres Heft
-• Lehren: zuerst alle Kategorien, als Karten
-• Die Tableiste blendet sich beim Scrollen aus
-• Besser lesbar bei sehr großer Schrift
+• Deine Daten bleiben in deinem Konto: Bibel, Meditationen, Lieder, Fasten, Seelenbegleitung
+• Suche in der ganzen App über die Lupe auf der Startseite
+• „Dein Jahr mit Gott“ wird lebendig
+• Bibel: NIV und weitere Übersetzungen, eine übersichtlichere Liste
+• Startseite: die neuesten Lehren zuerst, mit „Neu“
 • Fehlerbehebungen

@@ -1744,6 +1744,10 @@ class _Translations$teachings$de extends Translations$teachings$fr {
 		other: 'Die ${n} Botschaften sind auf deinem Handy',
 	);
 	@override String get batchRemove => 'Entfernen';
+	@override String get batchShort => 'Herunterladen';
+	@override String batchShortProgress({required Object done, required Object total}) => '${done} / ${total}';
+	@override String get batchOffline => 'Offline';
+	@override String get batchBusy => 'Ein anderer Download läuft gerade';
 	@override String get batchRemoveTitle => 'Diese Botschaften vom Handy entfernen?';
 	@override String batchRemoveText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
 		one: 'Sie ist dann ohne Netz nicht mehr zu hören. Du kannst sie wieder herunterladen.',
@@ -8127,6 +8131,10 @@ extension on TranslationsDe {
 			'teachings.batchStop' => 'Stoppen',
 			'teachings.batchKept' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: 'Diese Botschaft ist auf deinem Handy', other: 'Die ${n} Botschaften sind auf deinem Handy', ), 
 			'teachings.batchRemove' => 'Entfernen',
+			'teachings.batchShort' => 'Herunterladen',
+			'teachings.batchShortProgress' => ({required Object done, required Object total}) => '${done} / ${total}',
+			'teachings.batchOffline' => 'Offline',
+			'teachings.batchBusy' => 'Ein anderer Download läuft gerade',
 			'teachings.batchRemoveTitle' => 'Diese Botschaften vom Handy entfernen?',
 			'teachings.batchRemoveText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: 'Sie ist dann ohne Netz nicht mehr zu hören. Du kannst sie wieder herunterladen.', other: 'Die ${n} Botschaften sind dann ohne Netz nicht mehr zu hören. Du kannst sie wieder herunterladen.', ), 
 			'teachings.sizeMb' => ({required Object n}) => '${n} MB',
@@ -8615,12 +8623,12 @@ extension on TranslationsDe {
 			'finances.advice.offerText' => 'Dein Einkommen auf deine Umschläge verteilt, nach anerkannten Richtwerten. Du änderst, was du willst, bevor du ihn übernimmst.',
 			'finances.advice.offerSee' => 'Empfohlenen Plan ansehen',
 			'finances.advice.offerLater' => 'Später',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.advisedIntro' => 'Eine Möglichkeit, dein ganzes Monatseinkommen zu verteilen. Ändere, was du willst, und übernimm ihn dann.',
 			'finances.advice.total' => 'Summe',
 			'finances.advice.over100' => ({required Object percent}) => 'Die Summe liegt über 100 %: Nimm ${percent} weg.',
 			'finances.advice.apply' => 'Übernehmen',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.applied' => 'Plan übernommen',
 			'finances.advice.needIncome' => 'Der empfohlene Plan verteilt das Einkommen des Monats: Trag zuerst deins ein.',
 			'finances.advice.noteIncome' => 'Mein Einkommen eintragen',
@@ -9129,12 +9137,12 @@ extension on TranslationsDe {
 			'tour.spaces.events' => 'Veranstaltungen',
 			'tour.spaces.donate' => 'Spenden',
 			'tour.spaces.premium' => 'Premium',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.documents' => 'Unsere Dokumente',
 			'tour.spaces.notifications' => 'Benachrichtigungen',
 			'tour.steps.homeDay.title' => 'Dein Tag auf einen Blick',
 			'tour.steps.homeDay.text' => 'Der goldene Ring füllt sich mit deinem Tagesbericht. Daneben: deine Ziele, deine Gebetszeiten, deine Serie und die Tage deiner Woche.',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.homeReport.title' => 'Dein Bericht für heute',
 			'tour.steps.homeReport.text' => 'Beginne ihn hier oder mach dort weiter, wo du aufgehört hast. Er wird auch ohne Netz gespeichert.',
 			'tour.steps.homeShortcuts.title' => 'Lieder und Gebet',

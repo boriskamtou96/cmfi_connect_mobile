@@ -1328,15 +1328,17 @@ class _EditionCard extends StatelessWidget {
       loading: loading,
       onOpen: onOpen,
       actions: [
-        if (onOpen case final open?)
+        if (onOpen case final open?) ...[
           _CardPill(
             icon: AppIcons.chevronRight,
             label: t.showCount(n: edition.count),
             semanticLabel: '${t.showCount(n: edition.count)}, $title',
             trailing: true,
             onTap: open,
-          )
-        else if (onEditions case final editions?)
+          ),
+          // the whole edition kept on the phone (the opened one has its bar)
+          _EditionDownloadPill(edition: edition, title: title),
+        ] else if (onEditions case final editions?)
           _CardPill(
             icon: AppIcons.chevronDown,
             label: t.editions,
@@ -1632,6 +1634,7 @@ class _CardPill extends StatelessWidget {
     this.semanticLabel,
     this.primary = false,
     this.trailing = false,
+    this.busy = false,
   });
 
   final IconData icon;
@@ -1647,17 +1650,19 @@ class _CardPill extends StatelessWidget {
   /// The icon after the label (a chevron), not before.
   final bool trailing;
 
+  /// A spinner in place of the icon, while what it does gets ready.
+  final bool busy;
+
   @override
   Widget build(BuildContext context) {
     final color = primary ? AppColors.night : Colors.white;
     // beside the text, as tall as it
-    final glyph = Icon(
-      icon,
-      size: MediaQuery.textScalerOf(
-        context,
-      ).clamp(maxScaleFactor: 1.5).scale(14),
-      color: color,
-    );
+    final side = MediaQuery.textScalerOf(
+      context,
+    ).clamp(maxScaleFactor: 1.5).scale(14);
+    final glyph = busy
+        ? AppSpinner(size: side, color: color, strokeWidth: 2)
+        : Icon(icon, size: side, color: color);
     return PillButton(
       onTap: onTap,
       semanticLabel: semanticLabel,
@@ -1690,6 +1695,190 @@ class _CardPill extends StatelessWidget {
   }
 }
 
+/// Whether keeping a whole edition on the phone needs Premium, like a
+/// single message.
+const _batchNeedsPremium = true;
+
+/// Keeping an edition ([day]: one of its days) on the phone, or taking it
+/// off: shared by the card of an edition and the bar under the opened one.
+/// [reading] turns while its messages are read from the server.
+class _EditionKeeping {
+  _EditionKeeping(
+    this.context,
+    this.ref, {
+    required this.edition,
+    required this.reading,
+    this.day,
+  });
+
+  final BuildContext context;
+  final WidgetRef ref;
+  final TeachingEditionFacet edition;
+  final int? day;
+  final ValueNotifier<bool> reading;
+
+  /// Whether the member needs Premium for it (the Premium page instead).
+  /// The widget watches `premiumProvider` itself.
+  bool get locked =>
+      _batchNeedsPremium && !(ref.read(premiumProvider).value ?? false);
+
+  String get scope => TeachingBatch.scopeOf(edition.id, day);
+
+  /// Its messages already on the phone.
+  List<Teaching> keptHere(Map<int, Teaching> kept) => [
+    for (final teaching in kept.values)
+      if (teaching.edition?.id == edition.id &&
+          (day == null || teaching.dayNumber == day))
+        teaching,
+  ];
+
+  /// How many and how heavy, then one message after the other.
+  Future<void> start(Map<int, Teaching> kept) async {
+    if (locked) {
+      unawaited(context.router.push(const PremiumRoute()));
+      return;
+    }
+    final t = context.t.teachings;
+    final notifier = ref.read(teachingBatchProvider.notifier);
+    final toast = ref.read(toasterProvider).of(context);
+    final messages = context.t;
+    reading.value = true;
+    try {
+      final all = await notifier.messagesOf(
+        TeachingQuery(
+          category: edition.categorySlug.isNotEmpty
+              ? edition.categorySlug
+              : edition.categoryName,
+          edition: edition.id,
+          day: day,
+        ),
+      );
+      final missing = [
+        for (final teaching in all)
+          if (!kept.containsKey(teaching.id)) teaching,
+      ];
+      if (!context.mounted || missing.isEmpty) {
+        return;
+      }
+      // read: the spinner goes before the question
+      reading.value = false;
+      final bytes = missing.fold(
+        0,
+        (sum, teaching) => sum + teaching.audio.sizeBytes,
+      );
+      final go = await showConfirmDialog(
+        context,
+        title: t.batchTitle,
+        text: t.batchText(
+          n: missing.length,
+          size: teachingSize(context, bytes),
+        ),
+        confirmLabel: t.batchConfirm,
+      );
+      if (go) {
+        unawaited(notifier.start(scope, all));
+      }
+    } on Object catch (error) {
+      toast.error(userMessageFor(error, messages));
+    } finally {
+      if (context.mounted) {
+        reading.value = false;
+      }
+    }
+  }
+
+  /// Takes [keptHere] off the phone, once asked.
+  Future<void> remove(List<Teaching> keptHere) async {
+    final t = context.t.teachings;
+    final go = await showConfirmDialog(
+      context,
+      title: t.batchRemoveTitle,
+      text: t.batchRemoveText(n: keptHere.length),
+      confirmLabel: t.batchRemove,
+      destructive: true,
+    );
+    if (go) {
+      await ref.read(teachingBatchProvider.notifier).removeAll(keptHere);
+    }
+  }
+}
+
+/// « Télécharger » on the card of an edition, among the editions of its
+/// category: the whole edition kept on the phone in one go (how many and how
+/// heavy first), then « 12 / 133 » (a touch stops it), then « Hors ligne »
+/// (a touch offers to take it off). One edition at a time.
+class _EditionDownloadPill extends HookConsumerWidget {
+  const _EditionDownloadPill({required this.edition, required this.title});
+
+  final TeachingEditionFacet edition;
+
+  /// What the card shows as its title, for who cannot see it.
+  final String title;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.t.teachings;
+    final batch = ref.watch(teachingBatchProvider);
+    final kept =
+        ref.watch(teachingDownloadsProvider).value?.kept ??
+        const <int, Teaching>{};
+    ref.watch(premiumProvider);
+    final reading = useState(false);
+    final keeping = _EditionKeeping(
+      context,
+      ref,
+      edition: edition,
+      reading: reading,
+    );
+    final keptHere = keeping.keptHere(kept);
+    if (edition.count == 0) {
+      return const SizedBox.shrink();
+    }
+    final (icon, label, onTap) = switch (()) {
+      _ when batch.running && batch.scope == keeping.scope => (
+        AppIcons.stopDownload,
+        t.batchShortProgress(done: batch.done, total: batch.total),
+        ref.read(teachingBatchProvider.notifier).stop,
+      ),
+      _ when keptHere.length >= edition.count => (
+        AppIcons.downloaded,
+        t.batchOffline,
+        () => unawaited(keeping.remove(keptHere)),
+      ),
+      _ => (
+        keeping.locked ? AppIcons.premiumLock : AppIcons.downloadOffline,
+        t.batchShort,
+        // a touch on the pill never opens the card under it: one batch at
+        // a time, and nothing while its messages are read
+        switch (()) {
+          _ when reading.value => () {},
+          _ when batch.running =>
+            () => ref.read(toasterProvider).of(context).info(t.batchBusy),
+          _ => () => unawaited(keeping.start(kept)),
+        },
+      ),
+    };
+    final semantic = switch (()) {
+      _ when batch.running && batch.scope == keeping.scope =>
+        '${t.batchProgress(done: batch.done, total: batch.total)}, '
+            '${t.batchStop}',
+      _ when keptHere.length >= edition.count =>
+        '${t.batchKept(n: edition.count)}, ${t.batchRemove}',
+      _ =>
+        keptHere.isEmpty
+            ? t.batchDownload(n: edition.count)
+            : t.batchRest(n: edition.count - keptHere.length),
+    };
+    return _CardPill(
+      icon: icon,
+      label: label,
+      semanticLabel: '$semantic, $title',
+      busy: reading.value,
+      onTap: onTap,
+    );
+  }
+}
+
 /// The edition opened, or the day chosen in it, kept on the phone in one go
 /// (Premium, like a single message; without it, the Premium page): « ☁
 /// Télécharger les 133 messages » (or those missing), then « Téléchargement
@@ -1718,83 +1907,25 @@ class _BatchDownload extends HookConsumerWidget {
     final kept =
         ref.watch(teachingDownloadsProvider).value?.kept ??
         const <int, Teaching>{};
-    final premium = ref.watch(premiumProvider).value ?? false;
+    ref.watch(premiumProvider);
     final reading = useState(false);
-    final scope = TeachingBatch.scopeOf(edition.id, day);
-    final keptHere = [
-      for (final teaching in kept.values)
-        if (teaching.edition?.id == edition.id &&
-            (day == null || teaching.dayNumber == day))
-          teaching,
-    ];
+    final keeping = _EditionKeeping(
+      context,
+      ref,
+      edition: edition,
+      day: day,
+      reading: reading,
+    );
+    final scope = keeping.scope;
+    final keptHere = keeping.keptHere(kept);
+    final locked = keeping.locked;
     if (count == 0) {
       return const SizedBox.shrink();
     }
 
-    Future<void> start() async {
-      if (!premium) {
-        unawaited(context.router.push(const PremiumRoute()));
-        return;
-      }
-      final toast = ref.read(toasterProvider).of(context);
-      final messages = context.t;
-      reading.value = true;
-      try {
-        final all = await notifier.messagesOf(
-          TeachingQuery(
-            category: edition.categorySlug.isNotEmpty
-                ? edition.categorySlug
-                : edition.categoryName,
-            edition: edition.id,
-            day: day,
-          ),
-        );
-        final missing = [
-          for (final teaching in all)
-            if (!kept.containsKey(teaching.id)) teaching,
-        ];
-        if (!context.mounted || missing.isEmpty) {
-          return;
-        }
-        // read: the spinner goes before the question
-        reading.value = false;
-        final bytes = missing.fold(
-          0,
-          (sum, teaching) => sum + teaching.audio.sizeBytes,
-        );
-        final go = await showConfirmDialog(
-          context,
-          title: t.batchTitle,
-          text: t.batchText(
-            n: missing.length,
-            size: teachingSize(context, bytes),
-          ),
-          confirmLabel: t.batchConfirm,
-        );
-        if (go) {
-          unawaited(notifier.start(scope, all));
-        }
-      } on Object catch (error) {
-        toast.error(userMessageFor(error, messages));
-      } finally {
-        if (context.mounted) {
-          reading.value = false;
-        }
-      }
-    }
+    Future<void> start() => keeping.start(kept);
 
-    Future<void> remove() async {
-      final go = await showConfirmDialog(
-        context,
-        title: t.batchRemoveTitle,
-        text: t.batchRemoveText(n: keptHere.length),
-        confirmLabel: t.batchRemove,
-        destructive: true,
-      );
-      if (go) {
-        await notifier.removeAll(keptHere);
-      }
-    }
+    Future<void> remove() => keeping.remove(keptHere);
 
     final small = TextStyle(
       fontSize: 14,
@@ -1850,7 +1981,7 @@ class _BatchDownload extends HookConsumerWidget {
           onPressed: reading.value || batch.running ? null : start,
           icon: reading.value
               ? const AppSpinner(size: 18)
-              : Icon(premium ? AppIcons.downloadOffline : AppIcons.premiumLock),
+              : Icon(locked ? AppIcons.premiumLock : AppIcons.downloadOffline),
           label: Text(
             keptHere.isEmpty
                 ? t.batchDownload(n: count)

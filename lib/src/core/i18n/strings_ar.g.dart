@@ -2027,6 +2027,10 @@ class _Translations$teachings$ar extends Translations$teachings$fr {
 		other: 'الرسائل الـ ${n} على هاتفك',
 	);
 	@override String get batchRemove => 'إزالة';
+	@override String get batchShort => 'تنزيل';
+	@override String batchShortProgress({required Object done, required Object total}) => '${done} / ${total}';
+	@override String get batchOffline => 'دون اتصال';
+	@override String get batchBusy => 'هناك تنزيل آخر قيد التنفيذ';
 	@override String get batchRemoveTitle => 'إزالة هذه الرسائل من الهاتف؟';
 	@override String batchRemoveText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
 		one: 'لن تُسمع بعد الآن دون شبكة. يمكنك تنزيلها من جديد.',
@@ -8678,6 +8682,10 @@ extension on TranslationsAr {
 			'teachings.batchStop' => 'إيقاف',
 			'teachings.batchKept' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'هذه الرسالة على هاتفك', other: 'الرسائل الـ ${n} على هاتفك', ), 
 			'teachings.batchRemove' => 'إزالة',
+			'teachings.batchShort' => 'تنزيل',
+			'teachings.batchShortProgress' => ({required Object done, required Object total}) => '${done} / ${total}',
+			'teachings.batchOffline' => 'دون اتصال',
+			'teachings.batchBusy' => 'هناك تنزيل آخر قيد التنفيذ',
 			'teachings.batchRemoveTitle' => 'إزالة هذه الرسائل من الهاتف؟',
 			'teachings.batchRemoveText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'لن تُسمع بعد الآن دون شبكة. يمكنك تنزيلها من جديد.', other: 'لن تُسمع الرسائل الـ ${n} دون شبكة. يمكنك تنزيلها من جديد.', ), 
 			'teachings.sizeMb' => ({required Object n}) => '${n} م.ب',
@@ -9166,12 +9174,12 @@ extension on TranslationsAr {
 			'finances.advice.offerText' => 'دخلك موزَّع على مظاريفك بحسب معايير معروفة. غيِّر ما تشاء قبل التطبيق.',
 			'finances.advice.offerSee' => 'عرض الخطة المقترحة',
 			'finances.advice.offerLater' => 'لاحقًا',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.advisedIntro' => 'طريقة لتوزيع كل دخلك هذا الشهر. غيِّر ما تشاء ثم طبِّق.',
 			'finances.advice.total' => 'المجموع',
 			'finances.advice.over100' => ({required Object percent}) => 'المجموع يتجاوز 100٪: أنقِص ${percent}.',
 			'finances.advice.apply' => 'تطبيق',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.applied' => 'تم تطبيق الخطة',
 			'finances.advice.needIncome' => 'الخطة المقترحة توزِّع دخل الشهر: سجِّل دخلك أولًا.',
 			'finances.advice.noteIncome' => 'تسجيل دخلي',
@@ -9680,12 +9688,12 @@ extension on TranslationsAr {
 			'tour.spaces.prayer' => 'الصلاة',
 			'tour.spaces.hymns' => 'الترانيم',
 			'tour.spaces.teachings' => 'التعاليم',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.ministry' => 'خدمتنا',
 			'tour.spaces.events' => 'الفعاليات',
 			'tour.spaces.donate' => 'تقديم عطاء',
 			'tour.spaces.premium' => 'بريميوم',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.documents' => 'مستنداتنا',
 			'tour.spaces.notifications' => 'الإشعارات',
 			'tour.steps.homeDay.title' => 'يومك في لمحة',

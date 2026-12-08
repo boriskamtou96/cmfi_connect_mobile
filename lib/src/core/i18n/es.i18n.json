@@ -2696,6 +2696,10 @@
       "other": "Los {n} mensajes están en tu teléfono"
     },
     "batchRemove": "Quitar",
+    "batchShort": "Descargar",
+    "batchShortProgress": "{done} / {total}",
+    "batchOffline": "Sin conexión",
+    "batchBusy": "Hay otra descarga en curso",
     "batchRemoveTitle": "¿Quitar estos mensajes del teléfono?",
     "batchRemoveText(plural, param=n)": {
       "one": "Ya no se podrá escuchar sin red. Podrás descargarlo de nuevo.",

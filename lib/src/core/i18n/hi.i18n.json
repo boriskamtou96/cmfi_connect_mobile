@@ -2693,6 +2693,10 @@
       "other": "सभी {n} संदेश तुम्हारे फ़ोन पर हैं"
     },
     "batchRemove": "हटाएँ",
+    "batchShort": "डाउनलोड करो",
+    "batchShortProgress": "{done} / {total}",
+    "batchOffline": "ऑफ़लाइन",
+    "batchBusy": "एक और डाउनलोड चल रहा है",
     "batchRemoveTitle": "इन संदेशों को फ़ोन से हटाएँ?",
     "batchRemoveText(plural, param=n)": {
       "one": "यह बिना नेटवर्क नहीं सुना जा सकेगा। तुम इसे फिर से डाउनलोड कर सकते हो।",

@@ -1741,6 +1741,10 @@ class _Translations$teachings$hi extends Translations$teachings$fr {
 		other: 'सभी ${n} संदेश तुम्हारे फ़ोन पर हैं',
 	);
 	@override String get batchRemove => 'हटाएँ';
+	@override String get batchShort => 'डाउनलोड करो';
+	@override String batchShortProgress({required Object done, required Object total}) => '${done} / ${total}';
+	@override String get batchOffline => 'ऑफ़लाइन';
+	@override String get batchBusy => 'एक और डाउनलोड चल रहा है';
 	@override String get batchRemoveTitle => 'इन संदेशों को फ़ोन से हटाएँ?';
 	@override String batchRemoveText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
 		one: 'यह बिना नेटवर्क नहीं सुना जा सकेगा। तुम इसे फिर से डाउनलोड कर सकते हो।',
@@ -8122,6 +8126,10 @@ extension on TranslationsHi {
 			'teachings.batchStop' => 'रोकें',
 			'teachings.batchKept' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'यह संदेश तुम्हारे फ़ोन पर है', other: 'सभी ${n} संदेश तुम्हारे फ़ोन पर हैं', ), 
 			'teachings.batchRemove' => 'हटाएँ',
+			'teachings.batchShort' => 'डाउनलोड करो',
+			'teachings.batchShortProgress' => ({required Object done, required Object total}) => '${done} / ${total}',
+			'teachings.batchOffline' => 'ऑफ़लाइन',
+			'teachings.batchBusy' => 'एक और डाउनलोड चल रहा है',
 			'teachings.batchRemoveTitle' => 'इन संदेशों को फ़ोन से हटाएँ?',
 			'teachings.batchRemoveText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'यह बिना नेटवर्क नहीं सुना जा सकेगा। तुम इसे फिर से डाउनलोड कर सकते हो।', other: 'ये ${n} संदेश बिना नेटवर्क नहीं सुने जा सकेंगे। तुम इन्हें फिर से डाउनलोड कर सकते हो।', ), 
 			'teachings.sizeMb' => ({required Object n}) => '${n} MB',
@@ -8610,12 +8618,12 @@ extension on TranslationsHi {
 			'finances.advice.offerText' => 'जाने-माने मानकों के अनुसार तुम्हारी आय तुम्हारे लिफ़ाफ़ों में बाँटी जाती है। लागू करने से पहले जो चाहो बदल लो।',
 			'finances.advice.offerSee' => 'सुझाई गई योजना देखो',
 			'finances.advice.offerLater' => 'बाद में',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.advisedIntro' => 'इस महीने की पूरी आय बाँटने का एक तरीका। जो चाहो बदलो, फिर लागू करो।',
 			'finances.advice.total' => 'कुल',
 			'finances.advice.over100' => ({required Object percent}) => 'कुल 100% से ज़्यादा है: ${percent} घटाओ।',
 			'finances.advice.apply' => 'लागू करो',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.applied' => 'योजना लागू हो गई',
 			'finances.advice.needIncome' => 'सुझाई गई योजना महीने की आय बाँटती है: पहले अपनी आय दर्ज करो।',
 			'finances.advice.noteIncome' => 'मेरी आय दर्ज करो',
@@ -9124,12 +9132,12 @@ extension on TranslationsHi {
 			'tour.spaces.premium' => 'Premium',
 			'tour.spaces.documents' => 'हमारे दस्तावेज़',
 			'tour.spaces.notifications' => 'सूचनाएँ',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.homeDay.title' => 'तुम्हारा दिन एक नज़र में',
 			'tour.steps.homeDay.text' => 'सुनहरा छल्ला तुम्हारी दैनिक रिपोर्ट के साथ भरता है। बगल में: तुम्हारे लक्ष्य, तुम्हारे एकांत, तुम्हारी लगातार दिनों की गिनती और तुम्हारे सप्ताह के दिन।',
 			'tour.steps.homeReport.title' => 'आज की रिपोर्ट',
 			'tour.steps.homeReport.text' => 'इसे यहाँ शुरू करो, या जहाँ छोड़ा था वहीं से जारी रखो। यह बिना नेटवर्क के भी सहेजी जाती है।',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.homeShortcuts.title' => 'भजन और प्रार्थना',
 			'tour.steps.homeShortcuts.text' => 'समुदाय की भजन-पुस्तकें और तुम्हारे 15 मिनट के एकांत बस एक स्पर्श दूर हैं।',
 			'tour.steps.homeBell.title' => 'घोषणाएँ',

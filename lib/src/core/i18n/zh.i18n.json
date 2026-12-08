@@ -2588,6 +2588,10 @@
       "other": "这 {n} 篇信息已保存在手机上"
     },
     "batchRemove": "移除",
+    "batchShort": "下载",
+    "batchShortProgress": "{done} / {total}",
+    "batchOffline": "已离线保存",
+    "batchBusy": "另一项下载正在进行",
     "batchRemoveTitle": "从手机移除这些信息？",
     "batchRemoveText(plural, param=n)": {
       "other": "这 {n} 篇信息将无法离线收听。你可以重新下载。"

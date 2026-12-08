@@ -2696,6 +2696,10 @@
       "other": "Die {n} Botschaften sind auf deinem Handy"
     },
     "batchRemove": "Entfernen",
+    "batchShort": "Herunterladen",
+    "batchShortProgress": "{done} / {total}",
+    "batchOffline": "Offline",
+    "batchBusy": "Ein anderer Download läuft gerade",
     "batchRemoveTitle": "Diese Botschaften vom Handy entfernen?",
     "batchRemoveText(plural, param=n)": {
       "one": "Sie ist dann ohne Netz nicht mehr zu hören. Du kannst sie wieder herunterladen.",

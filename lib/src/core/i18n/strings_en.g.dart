@@ -1745,6 +1745,10 @@ class _Translations$teachings$en extends Translations$teachings$fr {
 		other: 'The ${n} messages are on your phone',
 	);
 	@override String get batchRemove => 'Remove';
+	@override String get batchShort => 'Download';
+	@override String batchShortProgress({required Object done, required Object total}) => '${done} / ${total}';
+	@override String get batchOffline => 'Offline';
+	@override String get batchBusy => 'Another download is in progress';
 	@override String get batchRemoveTitle => 'Remove these messages from your phone?';
 	@override String batchRemoveText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
 		one: 'It will no longer play without network. You can download it again.',
@@ -8136,6 +8140,10 @@ extension on TranslationsEn {
 			'teachings.batchStop' => 'Stop',
 			'teachings.batchKept' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'This message is on your phone', other: 'The ${n} messages are on your phone', ), 
 			'teachings.batchRemove' => 'Remove',
+			'teachings.batchShort' => 'Download',
+			'teachings.batchShortProgress' => ({required Object done, required Object total}) => '${done} / ${total}',
+			'teachings.batchOffline' => 'Offline',
+			'teachings.batchBusy' => 'Another download is in progress',
 			'teachings.batchRemoveTitle' => 'Remove these messages from your phone?',
 			'teachings.batchRemoveText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'It will no longer play without network. You can download it again.', other: 'The ${n} messages will no longer play without network. You can download them again.', ), 
 			'teachings.sizeMb' => ({required Object n}) => '${n} MB',
@@ -8624,12 +8632,12 @@ extension on TranslationsEn {
 			'finances.advice.offerText' => 'Your income shared between your envelopes, following recognised benchmarks. You change what you want before applying.',
 			'finances.advice.offerSee' => 'See the advised plan',
 			'finances.advice.offerLater' => 'Later',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.advisedIntro' => 'One way to share the whole income of the month. Change what you want, then apply.',
 			'finances.advice.total' => 'Total',
 			'finances.advice.over100' => ({required Object percent}) => 'The total is above 100%: take off ${percent}.',
 			'finances.advice.apply' => 'Apply',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.applied' => 'Plan applied',
 			'finances.advice.needIncome' => 'The advised plan shares the income of the month: note yours first.',
 			'finances.advice.noteIncome' => 'Note my income',
@@ -9138,12 +9146,12 @@ extension on TranslationsEn {
 			'tour.spaces.reports' => 'Report',
 			'tour.spaces.games' => 'Games',
 			'tour.spaces.bible' => 'Bible',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.you' => 'You',
 			'tour.spaces.prayer' => 'Prayer',
 			'tour.spaces.hymns' => 'Hymns',
 			'tour.spaces.teachings' => 'Teachings',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.ministry' => 'Our ministry',
 			'tour.spaces.events' => 'Events',
 			'tour.spaces.donate' => 'Give',

@@ -3106,6 +3106,10 @@
       "other": "الرسائل الـ {n} على هاتفك"
     },
     "batchRemove": "إزالة",
+    "batchShort": "تنزيل",
+    "batchShortProgress": "{done} / {total}",
+    "batchOffline": "دون اتصال",
+    "batchBusy": "هناك تنزيل آخر قيد التنفيذ",
     "batchRemoveTitle": "إزالة هذه الرسائل من الهاتف؟",
     "batchRemoveText(plural, param=n)": {
       "one": "لن تُسمع بعد الآن دون شبكة. يمكنك تنزيلها من جديد.",
@@ -3157,7 +3161,8 @@
     "counted": "أُضيف إلى تقريرك",
     "kept": "حُفظ التأمل",
     "undone": "أُزيل من تقريرك",
-    "empty": "ستظهر تأملاتك هنا."
+    "empty": "ستظهر تأملاتك هنا.",
+    "openInBible": "افتحه في الكتاب المقدس"
   },
   "memorize": {
     "title": "الحفظ",

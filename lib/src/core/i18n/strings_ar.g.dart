@@ -2033,6 +2033,10 @@ class _Translations$teachings$ar extends Translations$teachings$fr {
 		other: 'الرسائل الـ ${n} على هاتفك',
 	);
 	@override String get batchRemove => 'إزالة';
+	@override String get batchShort => 'تنزيل';
+	@override String batchShortProgress({required Object done, required Object total}) => '${done} / ${total}';
+	@override String get batchOffline => 'دون اتصال';
+	@override String get batchBusy => 'هناك تنزيل آخر قيد التنفيذ';
 	@override String get batchRemoveTitle => 'إزالة هذه الرسائل من الهاتف؟';
 	@override String batchRemoveText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
 		one: 'لن تُسمع بعد الآن دون شبكة. يمكنك تنزيلها من جديد.',
@@ -2092,6 +2096,7 @@ class _Translations$meditation$ar extends Translations$meditation$fr {
 	@override String get kept => 'حُفظ التأمل';
 	@override String get undone => 'أُزيل من تقريرك';
 	@override String get empty => 'ستظهر تأملاتك هنا.';
+	@override String get openInBible => 'افتحه في الكتاب المقدس';
 }
 
 // Path: memorize
@@ -8716,6 +8721,10 @@ extension on TranslationsAr {
 			'teachings.batchStop' => 'إيقاف',
 			'teachings.batchKept' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'هذه الرسالة على هاتفك', other: 'الرسائل الـ ${n} على هاتفك', ), 
 			'teachings.batchRemove' => 'إزالة',
+			'teachings.batchShort' => 'تنزيل',
+			'teachings.batchShortProgress' => ({required Object done, required Object total}) => '${done} / ${total}',
+			'teachings.batchOffline' => 'دون اتصال',
+			'teachings.batchBusy' => 'هناك تنزيل آخر قيد التنفيذ',
 			'teachings.batchRemoveTitle' => 'إزالة هذه الرسائل من الهاتف؟',
 			'teachings.batchRemoveText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'لن تُسمع بعد الآن دون شبكة. يمكنك تنزيلها من جديد.', other: 'لن تُسمع الرسائل الـ ${n} دون شبكة. يمكنك تنزيلها من جديد.', ), 
 			'teachings.sizeMb' => ({required Object n}) => '${n} م.ب',
@@ -8752,6 +8761,7 @@ extension on TranslationsAr {
 			'meditation.kept' => 'حُفظ التأمل',
 			'meditation.undone' => 'أُزيل من تقريرك',
 			'meditation.empty' => 'ستظهر تأملاتك هنا.',
+			'meditation.openInBible' => 'افتحه في الكتاب المقدس',
 			'memorize.title' => 'الحفظ',
 			'memorize.subtitle' => 'اخبأ الكلمة في قلبك',
 			'memorize.toReview' => 'للمراجعة',
@@ -9203,6 +9213,8 @@ extension on TranslationsAr {
 			'finances.advice.rule503020' => 'معيار 50/30/20: 50٪ للحاجات، 30٪ للرغبات، 20٪ للادخار.',
 			'finances.advice.rule101080' => 'معيار 10 · 10 · 80: أعطِ 10٪، ادَّخر 10٪، وعِش بـ 80٪.',
 			'finances.advice.saveMore' => ({required Object percent}) => 'تخطط لادخار أقل من ${percent}: حتى خطوة صغيرة إضافية لها قيمة.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.understand' => 'افهم هذه المعايير',
 			'finances.advice.offerTitle' => 'خطة مقترحة لدخلك؟',
 			_ => null,
@@ -9210,8 +9222,6 @@ extension on TranslationsAr {
 			'finances.advice.offerText' => 'دخلك موزَّع على مظاريفك بحسب معايير معروفة. غيِّر ما تشاء قبل التطبيق.',
 			'finances.advice.offerSee' => 'عرض الخطة المقترحة',
 			'finances.advice.offerLater' => 'لاحقًا',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.advisedIntro' => 'طريقة لتوزيع كل دخلك هذا الشهر. غيِّر ما تشاء ثم طبِّق.',
 			'finances.advice.total' => 'المجموع',
 			_ => null,
@@ -9721,6 +9731,8 @@ extension on TranslationsAr {
 			'tour.spaces.home' => 'الرئيسية',
 			'tour.spaces.reports' => 'التقرير',
 			'tour.spaces.games' => 'الألعاب',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.bible' => 'الكتاب المقدس',
 			'tour.spaces.you' => 'أنت',
 			_ => null,
@@ -9728,8 +9740,6 @@ extension on TranslationsAr {
 			'tour.spaces.prayer' => 'الصلاة',
 			'tour.spaces.hymns' => 'الترانيم',
 			'tour.spaces.teachings' => 'التعاليم',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.ministry' => 'خدمتنا',
 			'tour.spaces.events' => 'الفعاليات',
 			_ => null,

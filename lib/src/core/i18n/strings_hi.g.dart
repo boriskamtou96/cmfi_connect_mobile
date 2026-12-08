@@ -1747,6 +1747,10 @@ class _Translations$teachings$hi extends Translations$teachings$fr {
 		other: 'सभी ${n} संदेश तुम्हारे फ़ोन पर हैं',
 	);
 	@override String get batchRemove => 'हटाएँ';
+	@override String get batchShort => 'डाउनलोड करो';
+	@override String batchShortProgress({required Object done, required Object total}) => '${done} / ${total}';
+	@override String get batchOffline => 'ऑफ़लाइन';
+	@override String get batchBusy => 'एक और डाउनलोड चल रहा है';
 	@override String get batchRemoveTitle => 'इन संदेशों को फ़ोन से हटाएँ?';
 	@override String batchRemoveText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
 		one: 'यह बिना नेटवर्क नहीं सुना जा सकेगा। तुम इसे फिर से डाउनलोड कर सकते हो।',
@@ -1806,6 +1810,7 @@ class _Translations$meditation$hi extends Translations$meditation$fr {
 	@override String get kept => 'मनन सहेजा गया';
 	@override String get undone => 'तुम्हारी रिपोर्ट से हटाया गया';
 	@override String get empty => 'तुम्हारे मनन यहाँ दिखेंगे।';
+	@override String get openInBible => 'बाइबल में खोलो';
 }
 
 // Path: memorize
@@ -8160,6 +8165,10 @@ extension on TranslationsHi {
 			'teachings.batchStop' => 'रोकें',
 			'teachings.batchKept' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'यह संदेश तुम्हारे फ़ोन पर है', other: 'सभी ${n} संदेश तुम्हारे फ़ोन पर हैं', ), 
 			'teachings.batchRemove' => 'हटाएँ',
+			'teachings.batchShort' => 'डाउनलोड करो',
+			'teachings.batchShortProgress' => ({required Object done, required Object total}) => '${done} / ${total}',
+			'teachings.batchOffline' => 'ऑफ़लाइन',
+			'teachings.batchBusy' => 'एक और डाउनलोड चल रहा है',
 			'teachings.batchRemoveTitle' => 'इन संदेशों को फ़ोन से हटाएँ?',
 			'teachings.batchRemoveText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'यह बिना नेटवर्क नहीं सुना जा सकेगा। तुम इसे फिर से डाउनलोड कर सकते हो।', other: 'ये ${n} संदेश बिना नेटवर्क नहीं सुने जा सकेंगे। तुम इन्हें फिर से डाउनलोड कर सकते हो।', ), 
 			'teachings.sizeMb' => ({required Object n}) => '${n} MB',
@@ -8196,6 +8205,7 @@ extension on TranslationsHi {
 			'meditation.kept' => 'मनन सहेजा गया',
 			'meditation.undone' => 'तुम्हारी रिपोर्ट से हटाया गया',
 			'meditation.empty' => 'तुम्हारे मनन यहाँ दिखेंगे।',
+			'meditation.openInBible' => 'बाइबल में खोलो',
 			'memorize.title' => 'कंठस्थ करना',
 			'memorize.subtitle' => 'वचन को अपने हृदय में रखो',
 			'memorize.toReview' => 'दोहराने को',
@@ -8647,6 +8657,8 @@ extension on TranslationsHi {
 			'finances.advice.rule503020' => '50/30/20 मानक: ज़रूरतों के लिए 50%, चाहतों के लिए 30%, बचत के लिए 20%।',
 			'finances.advice.rule101080' => '10 · 10 · 80 मानक: 10% दो, 10% बचाओ, 80% से जियो।',
 			'finances.advice.saveMore' => ({required Object percent}) => 'तुम ${percent} से कम बचाने की योजना बना रहे हो: एक छोटा कदम और भी मायने रखता है।',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.understand' => 'इन मानकों को समझो',
 			'finances.advice.offerTitle' => 'तुम्हारी आय के लिए सुझाई गई योजना?',
 			_ => null,
@@ -8654,8 +8666,6 @@ extension on TranslationsHi {
 			'finances.advice.offerText' => 'जाने-माने मानकों के अनुसार तुम्हारी आय तुम्हारे लिफ़ाफ़ों में बाँटी जाती है। लागू करने से पहले जो चाहो बदल लो।',
 			'finances.advice.offerSee' => 'सुझाई गई योजना देखो',
 			'finances.advice.offerLater' => 'बाद में',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.advisedIntro' => 'इस महीने की पूरी आय बाँटने का एक तरीका। जो चाहो बदलो, फिर लागू करो।',
 			'finances.advice.total' => 'कुल',
 			_ => null,
@@ -9165,6 +9175,8 @@ extension on TranslationsHi {
 			'tour.spaces.hymns' => 'भजन',
 			'tour.spaces.teachings' => 'शिक्षाएँ',
 			'tour.spaces.ministry' => 'हमारी सेवकाई',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.events' => 'कार्यक्रम',
 			'tour.spaces.donate' => 'दान दें',
 			_ => null,
@@ -9172,8 +9184,6 @@ extension on TranslationsHi {
 			'tour.spaces.premium' => 'Premium',
 			'tour.spaces.documents' => 'हमारे दस्तावेज़',
 			'tour.spaces.notifications' => 'सूचनाएँ',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.homeDay.title' => 'तुम्हारा दिन एक नज़र में',
 			'tour.steps.homeDay.text' => 'सुनहरा छल्ला तुम्हारी दैनिक रिपोर्ट के साथ भरता है। बगल में: तुम्हारे लक्ष्य, तुम्हारे एकांत, तुम्हारी लगातार दिनों की गिनती और तुम्हारे सप्ताह के दिन।',
 			_ => null,

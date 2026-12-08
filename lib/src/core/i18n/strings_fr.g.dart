@@ -3698,6 +3698,18 @@ class Translations$teachings$fr {
 	/// fr: 'Retirer'
 	String get batchRemove => 'Retirer';
 
+	/// fr: 'Télécharger'
+	String get batchShort => 'Télécharger';
+
+	/// fr: '{done} / {total}'
+	String batchShortProgress({required Object done, required Object total}) => '${done} / ${total}';
+
+	/// fr: 'Hors ligne'
+	String get batchOffline => 'Hors ligne';
+
+	/// fr: 'Un autre téléchargement est en cours'
+	String get batchBusy => 'Un autre téléchargement est en cours';
+
 	/// fr: 'Retirer ces messages du téléphone ?'
 	String get batchRemoveTitle => 'Retirer ces messages du téléphone ?';
 
@@ -3823,6 +3835,9 @@ class Translations$meditation$fr {
 
 	/// fr: 'Tes méditations apparaîtront ici.'
 	String get empty => 'Tes méditations apparaîtront ici.';
+
+	/// fr: 'Ouvrir dans la Bible'
+	String get openInBible => 'Ouvrir dans la Bible';
 }
 
 // Path: memorize
@@ -14076,6 +14091,10 @@ extension on Translations {
 			'teachings.batchStop' => 'Arrêter',
 			'teachings.batchKept' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Ce message est sur ton téléphone', other: 'Les ${n} messages sont sur ton téléphone', ), 
 			'teachings.batchRemove' => 'Retirer',
+			'teachings.batchShort' => 'Télécharger',
+			'teachings.batchShortProgress' => ({required Object done, required Object total}) => '${done} / ${total}',
+			'teachings.batchOffline' => 'Hors ligne',
+			'teachings.batchBusy' => 'Un autre téléchargement est en cours',
 			'teachings.batchRemoveTitle' => 'Retirer ces messages du téléphone ?',
 			'teachings.batchRemoveText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Il ne s\'écoutera plus sans réseau. Tu pourras le télécharger de nouveau.', other: 'Les ${n} messages ne s\'écouteront plus sans réseau. Tu pourras les télécharger de nouveau.', ), 
 			'teachings.sizeMb' => ({required Object n}) => '${n} Mo',
@@ -14112,6 +14131,7 @@ extension on Translations {
 			'meditation.kept' => 'Méditation gardée',
 			'meditation.undone' => 'Retirée de ton compte rendu',
 			'meditation.empty' => 'Tes méditations apparaîtront ici.',
+			'meditation.openInBible' => 'Ouvrir dans la Bible',
 			'memorize.title' => 'Mémorisation',
 			'memorize.subtitle' => 'Cache la Parole dans ton cœur',
 			'memorize.toReview' => 'À réviser',
@@ -14563,6 +14583,8 @@ extension on Translations {
 			'finances.advice.rule503020' => 'Repère 50/30/20 : 50 % pour les besoins, 30 % pour les envies, 20 % pour l\'épargne.',
 			'finances.advice.rule101080' => 'Repère 10 · 10 · 80 : donner 10 %, épargner 10 %, vivre avec 80 %.',
 			'finances.advice.saveMore' => ({required Object percent}) => 'Tu prévois d\'épargner moins de ${percent} : même un petit pas de plus compte.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.understand' => 'Comprendre ces repères',
 			'finances.advice.offerTitle' => 'Un plan conseillé pour ton revenu ?',
 			_ => null,
@@ -14570,8 +14592,6 @@ extension on Translations {
 			'finances.advice.offerText' => 'Ton revenu réparti entre tes enveloppes d\'après des repères reconnus. Tu changes ce que tu veux avant d\'appliquer.',
 			'finances.advice.offerSee' => 'Voir le plan conseillé',
 			'finances.advice.offerLater' => 'Plus tard',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.advisedIntro' => 'Une façon de répartir tout ton revenu du mois. Change ce que tu veux, puis applique.',
 			'finances.advice.total' => 'Total',
 			_ => null,
@@ -15081,6 +15101,8 @@ extension on Translations {
 			'tour.stepOf' => ({required Object n, required Object total}) => '${n}/${total}',
 			'tour.replay' => 'Revoir la présentation des espaces',
 			'tour.replayText' => 'Chaque espace se présente de nouveau',
+			_ => null,
+		} ?? switch (path) {
 			'tour.replayed' => 'C\'est noté : chaque espace se présentera de nouveau à ta prochaine visite.',
 			'tour.spaces.home' => 'Accueil',
 			_ => null,
@@ -15088,8 +15110,6 @@ extension on Translations {
 			'tour.spaces.reports' => 'Compte rendu',
 			'tour.spaces.games' => 'Jeux',
 			'tour.spaces.bible' => 'Bible',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.you' => 'Vous',
 			'tour.spaces.prayer' => 'Prière',
 			_ => null,

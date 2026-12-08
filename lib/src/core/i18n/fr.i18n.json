@@ -2710,6 +2710,10 @@
       "other": "Les {n} messages sont sur ton téléphone"
     },
     "batchRemove": "Retirer",
+    "batchShort": "Télécharger",
+    "batchShortProgress": "{done} / {total}",
+    "batchOffline": "Hors ligne",
+    "batchBusy": "Un autre téléchargement est en cours",
     "batchRemoveTitle": "Retirer ces messages du téléphone ?",
     "batchRemoveText(plural, param=n)": {
       "one": "Il ne s'écoutera plus sans réseau. Tu pourras le télécharger de nouveau.",
@@ -2761,7 +2765,8 @@
     "counted": "Ajoutée à ton compte rendu",
     "kept": "Méditation gardée",
     "undone": "Retirée de ton compte rendu",
-    "empty": "Tes méditations apparaîtront ici."
+    "empty": "Tes méditations apparaîtront ici.",
+    "openInBible": "Ouvrir dans la Bible"
   },
   "memorize": {
     "title": "Mémorisation",

@@ -1750,6 +1750,10 @@ class _Translations$teachings$de extends Translations$teachings$fr {
 		other: 'Die ${n} Botschaften sind auf deinem Handy',
 	);
 	@override String get batchRemove => 'Entfernen';
+	@override String get batchShort => 'Herunterladen';
+	@override String batchShortProgress({required Object done, required Object total}) => '${done} / ${total}';
+	@override String get batchOffline => 'Offline';
+	@override String get batchBusy => 'Ein anderer Download läuft gerade';
 	@override String get batchRemoveTitle => 'Diese Botschaften vom Handy entfernen?';
 	@override String batchRemoveText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
 		one: 'Sie ist dann ohne Netz nicht mehr zu hören. Du kannst sie wieder herunterladen.',
@@ -1809,6 +1813,7 @@ class _Translations$meditation$de extends Translations$meditation$fr {
 	@override String get kept => 'Meditation gespeichert';
 	@override String get undone => 'Aus deinem Bericht entfernt';
 	@override String get empty => 'Deine Meditationen erscheinen hier.';
+	@override String get openInBible => 'In der Bibel öffnen';
 }
 
 // Path: memorize
@@ -8165,6 +8170,10 @@ extension on TranslationsDe {
 			'teachings.batchStop' => 'Stoppen',
 			'teachings.batchKept' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: 'Diese Botschaft ist auf deinem Handy', other: 'Die ${n} Botschaften sind auf deinem Handy', ), 
 			'teachings.batchRemove' => 'Entfernen',
+			'teachings.batchShort' => 'Herunterladen',
+			'teachings.batchShortProgress' => ({required Object done, required Object total}) => '${done} / ${total}',
+			'teachings.batchOffline' => 'Offline',
+			'teachings.batchBusy' => 'Ein anderer Download läuft gerade',
 			'teachings.batchRemoveTitle' => 'Diese Botschaften vom Handy entfernen?',
 			'teachings.batchRemoveText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: 'Sie ist dann ohne Netz nicht mehr zu hören. Du kannst sie wieder herunterladen.', other: 'Die ${n} Botschaften sind dann ohne Netz nicht mehr zu hören. Du kannst sie wieder herunterladen.', ), 
 			'teachings.sizeMb' => ({required Object n}) => '${n} MB',
@@ -8201,6 +8210,7 @@ extension on TranslationsDe {
 			'meditation.kept' => 'Meditation gespeichert',
 			'meditation.undone' => 'Aus deinem Bericht entfernt',
 			'meditation.empty' => 'Deine Meditationen erscheinen hier.',
+			'meditation.openInBible' => 'In der Bibel öffnen',
 			'memorize.title' => 'Auswendiglernen',
 			'memorize.subtitle' => 'Bewahre das Wort in deinem Herzen',
 			'memorize.toReview' => 'Zu wiederholen',
@@ -8652,6 +8662,8 @@ extension on TranslationsDe {
 			'finances.advice.rule503020' => 'Richtwert 50/30/20: 50 % für das Nötige, 30 % für Wünsche, 20 % zum Sparen.',
 			'finances.advice.rule101080' => 'Richtwert 10 · 10 · 80: 10 % geben, 10 % sparen, von 80 % leben.',
 			'finances.advice.saveMore' => ({required Object percent}) => 'Du planst, weniger als ${percent} zu sparen: Schon ein kleiner Schritt mehr zählt.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.understand' => 'Diese Richtwerte verstehen',
 			'finances.advice.offerTitle' => 'Ein empfohlener Plan für dein Einkommen?',
 			_ => null,
@@ -8659,8 +8671,6 @@ extension on TranslationsDe {
 			'finances.advice.offerText' => 'Dein Einkommen auf deine Umschläge verteilt, nach anerkannten Richtwerten. Du änderst, was du willst, bevor du ihn übernimmst.',
 			'finances.advice.offerSee' => 'Empfohlenen Plan ansehen',
 			'finances.advice.offerLater' => 'Später',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.advisedIntro' => 'Eine Möglichkeit, dein ganzes Monatseinkommen zu verteilen. Ändere, was du willst, und übernimm ihn dann.',
 			'finances.advice.total' => 'Summe',
 			_ => null,
@@ -9170,6 +9180,8 @@ extension on TranslationsDe {
 			'tour.spaces.you' => 'Du',
 			'tour.spaces.prayer' => 'Gebet',
 			'tour.spaces.hymns' => 'Lieder',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.teachings' => 'Lehren',
 			'tour.spaces.ministry' => 'Unser Dienst',
 			_ => null,
@@ -9177,8 +9189,6 @@ extension on TranslationsDe {
 			'tour.spaces.events' => 'Veranstaltungen',
 			'tour.spaces.donate' => 'Spenden',
 			'tour.spaces.premium' => 'Premium',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.documents' => 'Unsere Dokumente',
 			'tour.spaces.notifications' => 'Benachrichtigungen',
 			_ => null,

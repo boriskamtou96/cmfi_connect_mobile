@@ -182,6 +182,11 @@ class PendingDeepLink extends _$PendingDeepLink {
     return null;
   }
 
+  /// Opens [link] from inside the app, as if it had been touched (a feature
+  /// reaching the screen of another one: the meditation's verse in the
+  /// Bible).
+  void open(AppLink link) => state = link;
+
   /// The link has been opened.
   void clear() => state = null;
 }

@@ -1672,6 +1672,10 @@ class _Translations$teachings$zh extends Translations$teachings$fr {
 		other: '这 ${n} 篇信息已保存在手机上',
 	);
 	@override String get batchRemove => '移除';
+	@override String get batchShort => '下载';
+	@override String batchShortProgress({required Object done, required Object total}) => '${done} / ${total}';
+	@override String get batchOffline => '已离线保存';
+	@override String get batchBusy => '另一项下载正在进行';
 	@override String get batchRemoveTitle => '从手机移除这些信息？';
 	@override String batchRemoveText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '这 ${n} 篇信息将无法离线收听。你可以重新下载。',
@@ -1730,6 +1734,7 @@ class _Translations$meditation$zh extends Translations$meditation$fr {
 	@override String get kept => '默想已保存';
 	@override String get undone => '已从你的报告中移除';
 	@override String get empty => '你的默想会显示在这里。';
+	@override String get openInBible => '在圣经中打开';
 }
 
 // Path: memorize
@@ -8022,6 +8027,10 @@ extension on TranslationsZh {
 			'teachings.batchStop' => '停止',
 			'teachings.batchKept' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '这 ${n} 篇信息已保存在手机上', ), 
 			'teachings.batchRemove' => '移除',
+			'teachings.batchShort' => '下载',
+			'teachings.batchShortProgress' => ({required Object done, required Object total}) => '${done} / ${total}',
+			'teachings.batchOffline' => '已离线保存',
+			'teachings.batchBusy' => '另一项下载正在进行',
 			'teachings.batchRemoveTitle' => '从手机移除这些信息？',
 			'teachings.batchRemoveText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '这 ${n} 篇信息将无法离线收听。你可以重新下载。', ), 
 			'teachings.sizeMb' => ({required Object n}) => '${n} MB',
@@ -8058,6 +8067,7 @@ extension on TranslationsZh {
 			'meditation.kept' => '默想已保存',
 			'meditation.undone' => '已从你的报告中移除',
 			'meditation.empty' => '你的默想会显示在这里。',
+			'meditation.openInBible' => '在圣经中打开',
 			'memorize.title' => '背经',
 			'memorize.subtitle' => '将神的话藏在心里',
 			'memorize.toReview' => '待复习',
@@ -8509,6 +8519,8 @@ extension on TranslationsZh {
 			'finances.advice.rule503020' => '50/30/20 参考值：50% 用于需要，30% 用于想要，20% 用于储蓄。',
 			'finances.advice.rule101080' => '10 · 10 · 80 参考值：奉献 10%，储蓄 10%，用 80% 生活。',
 			'finances.advice.saveMore' => ({required Object percent}) => '你计划的储蓄不到 ${percent}：多迈一小步也有意义。',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.understand' => '了解这些参考值',
 			'finances.advice.offerTitle' => '为你的收入做一份建议计划？',
 			_ => null,
@@ -8516,8 +8528,6 @@ extension on TranslationsZh {
 			'finances.advice.offerText' => '按公认的参考值，把你的收入分到各个信封。应用之前，你可以随意修改。',
 			'finances.advice.offerSee' => '查看建议计划',
 			'finances.advice.offerLater' => '以后再说',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.advisedIntro' => '这是分配本月全部收入的一种方式。先改成你想要的，再应用。',
 			'finances.advice.total' => '合计',
 			_ => null,
@@ -9027,6 +9037,8 @@ extension on TranslationsZh {
 			'tour.replayed' => '好的：下次打开时，每个板块都会再次介绍自己。',
 			'tour.spaces.home' => '首页',
 			'tour.spaces.reports' => '汇报',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.games' => '游戏',
 			'tour.spaces.bible' => '圣经',
 			_ => null,
@@ -9034,8 +9046,6 @@ extension on TranslationsZh {
 			'tour.spaces.you' => '你',
 			'tour.spaces.prayer' => '祷告',
 			'tour.spaces.hymns' => '诗歌',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.teachings' => '教导',
 			'tour.spaces.ministry' => '我们的事工',
 			_ => null,

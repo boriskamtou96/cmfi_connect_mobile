@@ -2711,6 +2711,10 @@
       "other": "The {n} messages are on your phone"
     },
     "batchRemove": "Remove",
+    "batchShort": "Download",
+    "batchShortProgress": "{done} / {total}",
+    "batchOffline": "Offline",
+    "batchBusy": "Another download is in progress",
     "batchRemoveTitle": "Remove these messages from your phone?",
     "batchRemoveText(plural, param=n)": {
       "one": "It will no longer play without network. You can download it again.",
@@ -2762,7 +2766,8 @@
     "counted": "Added to your report",
     "kept": "Meditation kept",
     "undone": "Removed from your report",
-    "empty": "Your meditations will appear here."
+    "empty": "Your meditations will appear here.",
+    "openInBible": "Open in the Bible"
   },
   "memorize": {
     "title": "Memorization",

@@ -139,6 +139,58 @@ class BibleAudioStorageRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [BibleDictionaryScreen]
+class BibleDictionaryRoute extends PageRouteInfo<BibleDictionaryRouteArgs> {
+  BibleDictionaryRoute({
+    String query = '',
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         BibleDictionaryRoute.name,
+         args: BibleDictionaryRouteArgs(query: query, key: key),
+         rawQueryParams: {'query': query},
+         initialChildren: children,
+       );
+
+  static const String name = 'BibleDictionaryRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final queryParams = data.queryParams;
+      final args = data.argsAs<BibleDictionaryRouteArgs>(
+        orElse: () =>
+            BibleDictionaryRouteArgs(query: queryParams.getString('query', '')),
+      );
+      return BibleDictionaryScreen(query: args.query, key: args.key);
+    },
+  );
+}
+
+class BibleDictionaryRouteArgs {
+  const BibleDictionaryRouteArgs({this.query = '', this.key});
+
+  final String query;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'BibleDictionaryRouteArgs{query: $query, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! BibleDictionaryRouteArgs) return false;
+    return query == other.query && key == other.key;
+  }
+
+  @override
+  int get hashCode => query.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [BibleListenScreen]
 class BibleListenRoute extends PageRouteInfo<void> {
   const BibleListenRoute({List<PageRouteInfo>? children})
@@ -638,6 +690,54 @@ class DeleteAccountRoute extends PageRouteInfo<void> {
       return const DeleteAccountScreen();
     },
   );
+}
+
+/// generated route for
+/// [DictionaryEntryScreen]
+class DictionaryEntryRoute extends PageRouteInfo<DictionaryEntryRouteArgs> {
+  DictionaryEntryRoute({int id = 0, Key? key, List<PageRouteInfo>? children})
+    : super(
+        DictionaryEntryRoute.name,
+        args: DictionaryEntryRouteArgs(id: id, key: key),
+        rawQueryParams: {'id': id},
+        initialChildren: children,
+      );
+
+  static const String name = 'DictionaryEntryRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final queryParams = data.queryParams;
+      final args = data.argsAs<DictionaryEntryRouteArgs>(
+        orElse: () => DictionaryEntryRouteArgs(id: queryParams.getInt('id', 0)),
+      );
+      return DictionaryEntryScreen(id: args.id, key: args.key);
+    },
+  );
+}
+
+class DictionaryEntryRouteArgs {
+  const DictionaryEntryRouteArgs({this.id = 0, this.key});
+
+  final int id;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'DictionaryEntryRouteArgs{id: $id, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! DictionaryEntryRouteArgs) return false;
+    return id == other.id && key == other.key;
+  }
+
+  @override
+  int get hashCode => id.hashCode ^ key.hashCode;
 }
 
 /// generated route for
@@ -1674,6 +1774,57 @@ class LessonRouteArgs {
 
   @override
   int get hashCode => lessonId.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [LexiconScreen]
+class LexiconRoute extends PageRouteInfo<LexiconRouteArgs> {
+  LexiconRoute({
+    required String strong,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         LexiconRoute.name,
+         args: LexiconRouteArgs(strong: strong, key: key),
+         rawPathParams: {'strong': strong},
+         initialChildren: children,
+       );
+
+  static const String name = 'LexiconRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<LexiconRouteArgs>(
+        orElse: () => LexiconRouteArgs(strong: pathParams.getString('strong')),
+      );
+      return LexiconScreen(strong: args.strong, key: args.key);
+    },
+  );
+}
+
+class LexiconRouteArgs {
+  const LexiconRouteArgs({required this.strong, this.key});
+
+  final String strong;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'LexiconRouteArgs{strong: $strong, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! LexiconRouteArgs) return false;
+    return strong == other.strong && key == other.key;
+  }
+
+  @override
+  int get hashCode => strong.hashCode ^ key.hashCode;
 }
 
 /// generated route for

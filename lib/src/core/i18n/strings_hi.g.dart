@@ -71,6 +71,7 @@ class TranslationsHi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shortcuts$hi shortcuts = _Translations$shortcuts$hi._(_root);
 	@override late final _Translations$blocking$hi blocking = _Translations$blocking$hi._(_root);
 	@override late final _Translations$verses$hi verses = _Translations$verses$hi._(_root);
+	@override late final _Translations$bibleStudy$hi bibleStudy = _Translations$bibleStudy$hi._(_root);
 	@override late final _Translations$bible$hi bible = _Translations$bible$hi._(_root);
 	@override late final _Translations$profilePhoto$hi profilePhoto = _Translations$profilePhoto$hi._(_root);
 	@override late final _Translations$disciples$hi disciples = _Translations$disciples$hi._(_root);
@@ -1132,6 +1133,37 @@ class _Translations$verses$hi extends Translations$verses$fr {
 	@override String get style => 'शैली';
 	@override String get styleQuote => 'उद्धरण';
 	@override String get styleCard => 'कार्ड';
+}
+
+// Path: bibleStudy
+class _Translations$bibleStudy$hi extends Translations$bibleStudy$fr {
+	_Translations$bibleStudy$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get study => 'अध्ययन';
+	@override String studyOf({required Object passage}) => 'अध्ययन · ${passage}';
+	@override String get dictionary => 'शब्दकोश';
+	@override String get original => 'यूनानी और इब्रानी';
+	@override String get dictionaryTitle => 'बाइबल शब्दकोश';
+	@override String get dictionaryHint => 'कोई व्यक्ति, स्थान, विचार…';
+	@override String get dictionaryTip => 'बाइबल का कोई व्यक्ति, स्थान या विचार खोजो: अब्राहम, यरूशलेम, अनुग्रह…';
+	@override String dictionaryNone({required Object query}) => 'शब्दकोश में “${query}” के लिए कुछ नहीं मिला।';
+	@override String dictionaryOf({required Object word}) => 'बाइबल शब्दकोश: “${word}”';
+	@override String get noEntries => 'शब्दकोश में इन पदों पर कोई लेख नहीं है।';
+	@override String get inEnglish => 'लेख अभी अंग्रेज़ी में हैं।';
+	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, सार्वजनिक डोमेन), Theographic Bible Metadata के माध्यम से (CC BY-SA 4.0)';
+	@override String get hebrew => 'इब्रानी';
+	@override String get greek => 'यूनानी';
+	@override String verseIn({required Object n, required Object language}) => 'पद ${n} · ${language}';
+	@override String get noOriginal => 'इस पद का मूल पाठ नहीं है।';
+	@override String get tapWord => 'किसी शब्द का अर्थ देखने के लिए उसे छुओ।';
+	@override String get glossesInEnglish => 'शब्दशः अनुवाद और परिभाषाएँ अंग्रेज़ी में हैं।';
+	@override String get originalSource => 'मूल पाठ और विश्लेषण: Berean Interlinear Bible (सार्वजनिक डोमेन)';
+	@override String strong({required Object number}) => 'स्ट्रॉन्ग ${number}';
+	@override String get lexiconMissing => 'शब्दकोश में इस शब्द का कोई लेख नहीं है।';
+	@override String get lexiconSource => 'शब्दकोश: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)';
 }
 
 // Path: bible
@@ -7587,6 +7619,28 @@ extension on TranslationsHi {
 			'verses.style' => 'शैली',
 			'verses.styleQuote' => 'उद्धरण',
 			'verses.styleCard' => 'कार्ड',
+			'bibleStudy.study' => 'अध्ययन',
+			'bibleStudy.studyOf' => ({required Object passage}) => 'अध्ययन · ${passage}',
+			'bibleStudy.dictionary' => 'शब्दकोश',
+			'bibleStudy.original' => 'यूनानी और इब्रानी',
+			'bibleStudy.dictionaryTitle' => 'बाइबल शब्दकोश',
+			'bibleStudy.dictionaryHint' => 'कोई व्यक्ति, स्थान, विचार…',
+			'bibleStudy.dictionaryTip' => 'बाइबल का कोई व्यक्ति, स्थान या विचार खोजो: अब्राहम, यरूशलेम, अनुग्रह…',
+			'bibleStudy.dictionaryNone' => ({required Object query}) => 'शब्दकोश में “${query}” के लिए कुछ नहीं मिला।',
+			'bibleStudy.dictionaryOf' => ({required Object word}) => 'बाइबल शब्दकोश: “${word}”',
+			'bibleStudy.noEntries' => 'शब्दकोश में इन पदों पर कोई लेख नहीं है।',
+			'bibleStudy.inEnglish' => 'लेख अभी अंग्रेज़ी में हैं।',
+			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, सार्वजनिक डोमेन), Theographic Bible Metadata के माध्यम से (CC BY-SA 4.0)',
+			'bibleStudy.hebrew' => 'इब्रानी',
+			'bibleStudy.greek' => 'यूनानी',
+			'bibleStudy.verseIn' => ({required Object n, required Object language}) => 'पद ${n} · ${language}',
+			'bibleStudy.noOriginal' => 'इस पद का मूल पाठ नहीं है।',
+			'bibleStudy.tapWord' => 'किसी शब्द का अर्थ देखने के लिए उसे छुओ।',
+			'bibleStudy.glossesInEnglish' => 'शब्दशः अनुवाद और परिभाषाएँ अंग्रेज़ी में हैं।',
+			'bibleStudy.originalSource' => 'मूल पाठ और विश्लेषण: Berean Interlinear Bible (सार्वजनिक डोमेन)',
+			'bibleStudy.strong' => ({required Object number}) => 'स्ट्रॉन्ग ${number}',
+			'bibleStudy.lexiconMissing' => 'शब्दकोश में इस शब्द का कोई लेख नहीं है।',
+			'bibleStudy.lexiconSource' => 'शब्दकोश: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)',
 			'bible.title' => 'बाइबल',
 			'bible.books' => 'पुस्तकें',
 			'bible.oldTestament' => 'पुराना नियम',
@@ -7663,6 +7717,8 @@ extension on TranslationsHi {
 			_ => null,
 		} ?? switch (path) {
 			'bible.occurrences' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'बार', other: 'बार', ), 
+			_ => null,
+		} ?? switch (path) {
 			'bible.inVerses' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} पद में', other: '${n} पदों में', ), 
 			'bible.spread' => 'यह शब्द कहाँ आता है',
 			'bible.forms' => 'मिले हुए रूप',
@@ -8185,6 +8241,8 @@ extension on TranslationsHi {
 			'teachings.cancelDownload' => 'डाउनलोड रोको',
 			'teachings.removeDownload' => 'फ़ोन से हटाओ',
 			'teachings.share' => 'साझा करें',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.back15' => '15 सेकंड पीछे',
 			'teachings.forward15' => '15 सेकंड आगे',
 			'teachings.speed' => ({required Object speed}) => 'गति ${speed}',
@@ -8710,6 +8768,8 @@ extension on TranslationsHi {
 			'finances.advice.benchmarkWants' => ({required Object percent}) => 'मानक: तुम्हारी सभी चाहतों (घूमना, कपड़े) के लिए अधिकतम ${percent}।',
 			'finances.advice.benchmarkFood' => 'अक्सर आय का 10 से 15%; आय कम हो तो ज़्यादा।',
 			'finances.advice.sourceRamsey' => 'स्रोत: Ramsey Solutions।',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.sourceHousing' => 'स्रोत: Ramsey Solutions। 30% से ऊपर परिवार को “बोझ तले” कहा जाता है (HUD मानक, अमेरिका)।',
 			'finances.advice.sourceWants' => 'स्रोत: E. Warren और A. Warren Tyagi का 50/30/20 नियम, “All Your Worth” (2005)।',
 			'finances.advice.sourceFood' => 'आम मानक, कोई एक स्रोत नहीं।',
@@ -9224,6 +9284,8 @@ extension on TranslationsHi {
 			'tour.next' => 'आगे',
 			'tour.done' => 'समझ गया',
 			'tour.stepOf' => ({required Object n, required Object total}) => '${n}/${total}',
+			_ => null,
+		} ?? switch (path) {
 			'tour.replay' => 'हिस्सों का परिचय फिर से देखें',
 			'tour.replayText' => 'हर हिस्सा फिर से अपना परिचय देगा',
 			'tour.replayed' => 'हो गया: अगली बार खोलने पर हर हिस्सा फिर से अपना परिचय देगा।',

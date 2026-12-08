@@ -311,6 +311,10 @@ abstract final class AppIcons {
   static const shareText = PhosphorIconsRegular.textAlignLeft;
   static const shareLink = PhosphorIconsRegular.link;
   static const listenFromHere = PhosphorIconsRegular.playCircle;
+  // Étude biblique : dictionnaire, grec et hébreu
+  static const study = PhosphorIconsRegular.graduationCap;
+  static const dictionary = PhosphorIconsRegular.books;
+  static const originalText = PhosphorIconsRegular.scroll;
 
   // Suivi des âmes
   static const soulsTile = PhosphorIconsDuotone.footprints;

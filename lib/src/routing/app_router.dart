@@ -15,6 +15,7 @@ import '../features/auth/presentation/register_screen.dart';
 import '../features/authorities/presentation/authorities_screen.dart';
 import '../features/authorities/presentation/authority_form_screen.dart';
 import '../features/bible/presentation/bible_audio_storage_screen.dart';
+import '../features/bible/presentation/bible_dictionary_screen.dart';
 import '../features/bible/presentation/bible_listen_screen.dart';
 import '../features/bible/presentation/bible_marks_screen.dart';
 import '../features/bible/presentation/bible_plan_screen.dart';
@@ -264,6 +265,21 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       path: '/bible/concordance',
       page: ConcordanceRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/bible/dictionary',
+      page: BibleDictionaryRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/bible/dictionary/entry',
+      page: DictionaryEntryRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/bible/lexicon/:strong',
+      page: LexiconRoute.page,
       guards: [authGuard],
     ),
     AutoRoute(

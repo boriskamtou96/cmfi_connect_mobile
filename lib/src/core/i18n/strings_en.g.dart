@@ -71,6 +71,7 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shortcuts$en shortcuts = _Translations$shortcuts$en._(_root);
 	@override late final _Translations$blocking$en blocking = _Translations$blocking$en._(_root);
 	@override late final _Translations$verses$en verses = _Translations$verses$en._(_root);
+	@override late final _Translations$bibleStudy$en bibleStudy = _Translations$bibleStudy$en._(_root);
 	@override late final _Translations$bible$en bible = _Translations$bible$en._(_root);
 	@override late final _Translations$profilePhoto$en profilePhoto = _Translations$profilePhoto$en._(_root);
 	@override late final _Translations$disciples$en disciples = _Translations$disciples$en._(_root);
@@ -1133,6 +1134,37 @@ class _Translations$verses$en extends Translations$verses$fr {
 	@override String get style => 'Style';
 	@override String get styleQuote => 'Quote';
 	@override String get styleCard => 'Card';
+}
+
+// Path: bibleStudy
+class _Translations$bibleStudy$en extends Translations$bibleStudy$fr {
+	_Translations$bibleStudy$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get study => 'Study';
+	@override String studyOf({required Object passage}) => 'Study · ${passage}';
+	@override String get dictionary => 'Dictionary';
+	@override String get original => 'Greek & Hebrew';
+	@override String get dictionaryTitle => 'Bible dictionary';
+	@override String get dictionaryHint => 'A person, a place, a word…';
+	@override String get dictionaryTip => 'Look up a person, a place or a word of the Bible: Abraham, Jerusalem, grace…';
+	@override String dictionaryNone({required Object query}) => 'Nothing in the dictionary for “${query}”.';
+	@override String dictionaryOf({required Object word}) => 'Bible dictionary: “${word}”';
+	@override String get noEntries => 'The dictionary has no article on these verses.';
+	@override String get inEnglish => 'The articles are in English for now.';
+	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, public domain), via Theographic Bible Metadata (CC BY-SA 4.0)';
+	@override String get hebrew => 'Hebrew';
+	@override String get greek => 'Greek';
+	@override String verseIn({required Object n, required Object language}) => 'Verse ${n} · ${language}';
+	@override String get noOriginal => 'No original text for this verse.';
+	@override String get tapWord => 'Tap a word for its definition.';
+	@override String get glossesInEnglish => 'The word-for-word and the definitions are in English.';
+	@override String get originalSource => 'Original text and parsing: Berean Interlinear Bible (public domain)';
+	@override String strong({required Object number}) => 'Strong\'s ${number}';
+	@override String get lexiconMissing => 'The lexicon has no article for this word.';
+	@override String get lexiconSource => 'Lexicon: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)';
 }
 
 // Path: bible
@@ -7601,6 +7633,28 @@ extension on TranslationsEn {
 			'verses.style' => 'Style',
 			'verses.styleQuote' => 'Quote',
 			'verses.styleCard' => 'Card',
+			'bibleStudy.study' => 'Study',
+			'bibleStudy.studyOf' => ({required Object passage}) => 'Study · ${passage}',
+			'bibleStudy.dictionary' => 'Dictionary',
+			'bibleStudy.original' => 'Greek & Hebrew',
+			'bibleStudy.dictionaryTitle' => 'Bible dictionary',
+			'bibleStudy.dictionaryHint' => 'A person, a place, a word…',
+			'bibleStudy.dictionaryTip' => 'Look up a person, a place or a word of the Bible: Abraham, Jerusalem, grace…',
+			'bibleStudy.dictionaryNone' => ({required Object query}) => 'Nothing in the dictionary for “${query}”.',
+			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Bible dictionary: “${word}”',
+			'bibleStudy.noEntries' => 'The dictionary has no article on these verses.',
+			'bibleStudy.inEnglish' => 'The articles are in English for now.',
+			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, public domain), via Theographic Bible Metadata (CC BY-SA 4.0)',
+			'bibleStudy.hebrew' => 'Hebrew',
+			'bibleStudy.greek' => 'Greek',
+			'bibleStudy.verseIn' => ({required Object n, required Object language}) => 'Verse ${n} · ${language}',
+			'bibleStudy.noOriginal' => 'No original text for this verse.',
+			'bibleStudy.tapWord' => 'Tap a word for its definition.',
+			'bibleStudy.glossesInEnglish' => 'The word-for-word and the definitions are in English.',
+			'bibleStudy.originalSource' => 'Original text and parsing: Berean Interlinear Bible (public domain)',
+			'bibleStudy.strong' => ({required Object number}) => 'Strong\'s ${number}',
+			'bibleStudy.lexiconMissing' => 'The lexicon has no article for this word.',
+			'bibleStudy.lexiconSource' => 'Lexicon: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)',
 			'bible.title' => 'Bible',
 			'bible.books' => 'Books',
 			'bible.oldTestament' => 'Old Testament',
@@ -7677,6 +7731,8 @@ extension on TranslationsEn {
 			_ => null,
 		} ?? switch (path) {
 			'bible.occurrences' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'occurrence', other: 'occurrences', ), 
+			_ => null,
+		} ?? switch (path) {
 			'bible.inVerses' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'in ${n} verse', other: 'in ${n} verses', ), 
 			'bible.spread' => 'Where this word appears',
 			'bible.forms' => 'Forms found',
@@ -8199,6 +8255,8 @@ extension on TranslationsEn {
 			'teachings.cancelDownload' => 'Stop the download',
 			'teachings.removeDownload' => 'Remove from the phone',
 			'teachings.share' => 'Share',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.back15' => 'Back 15 seconds',
 			'teachings.forward15' => 'Forward 15 seconds',
 			'teachings.speed' => ({required Object speed}) => 'Speed ${speed}',
@@ -8724,6 +8782,8 @@ extension on TranslationsEn {
 			'finances.advice.benchmarkWants' => ({required Object percent}) => 'Benchmark: ${percent} at most for all your wants (outings, clothing).',
 			'finances.advice.benchmarkFood' => 'Often 10 to 15% of income; more when the income is small.',
 			'finances.advice.sourceRamsey' => 'Source: Ramsey Solutions.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.sourceHousing' => 'Source: Ramsey Solutions. Above 30%, a household is called “cost-burdened” (HUD standard, United States).',
 			'finances.advice.sourceWants' => 'Source: the 50/30/20 rule by E. Warren and A. Warren Tyagi, “All Your Worth” (2005).',
 			'finances.advice.sourceFood' => 'A common benchmark, with no single source.',
@@ -9238,6 +9298,8 @@ extension on TranslationsEn {
 			'donation.give' => ({required Object amount}) => 'Give ${amount}',
 			'donation.giveCard' => ({required Object amount}) => 'Give ${amount} by card',
 			'donation.unavailable' => 'Payment is not available for now. Try again later.',
+			_ => null,
+		} ?? switch (path) {
 			'donation.waitingSlow' => 'Still waiting. Your gift will be recorded as soon as the payment arrives, even if you close this page.',
 			'donation.waitingCard' => 'Enter your card on the secure payment page. Your gift is confirmed here as soon as the payment is received.',
 			'donation.thanksTitle' => 'Thank you for your gift!',

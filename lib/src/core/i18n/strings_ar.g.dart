@@ -71,6 +71,7 @@ class TranslationsAr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shortcuts$ar shortcuts = _Translations$shortcuts$ar._(_root);
 	@override late final _Translations$blocking$ar blocking = _Translations$blocking$ar._(_root);
 	@override late final _Translations$verses$ar verses = _Translations$verses$ar._(_root);
+	@override late final _Translations$bibleStudy$ar bibleStudy = _Translations$bibleStudy$ar._(_root);
 	@override late final _Translations$bible$ar bible = _Translations$bible$ar._(_root);
 	@override late final _Translations$profilePhoto$ar profilePhoto = _Translations$profilePhoto$ar._(_root);
 	@override late final _Translations$disciples$ar disciples = _Translations$disciples$ar._(_root);
@@ -1234,6 +1235,37 @@ class _Translations$verses$ar extends Translations$verses$fr {
 	@override String get style => 'النمط';
 	@override String get styleQuote => 'اقتباس';
 	@override String get styleCard => 'بطاقة';
+}
+
+// Path: bibleStudy
+class _Translations$bibleStudy$ar extends Translations$bibleStudy$fr {
+	_Translations$bibleStudy$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get study => 'دراسة';
+	@override String studyOf({required Object passage}) => 'دراسة · ${passage}';
+	@override String get dictionary => 'القاموس';
+	@override String get original => 'اليونانية والعبرية';
+	@override String get dictionaryTitle => 'القاموس الكتابي';
+	@override String get dictionaryHint => 'شخص، مكان، مفهوم…';
+	@override String get dictionaryTip => 'ابحث عن شخص أو مكان أو مفهوم في الكتاب المقدس: إبراهيم، أورشليم، النعمة…';
+	@override String dictionaryNone({required Object query}) => 'لا شيء في القاموس لـ «${query}».';
+	@override String dictionaryOf({required Object word}) => 'القاموس الكتابي: «${word}»';
+	@override String get noEntries => 'لا يحتوي القاموس على مقالات عن هذه الآيات.';
+	@override String get inEnglish => 'المقالات باللغة الإنجليزية حاليًا.';
+	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897، ملكية عامة)، عبر Theographic Bible Metadata (CC BY-SA 4.0)';
+	@override String get hebrew => 'العبرية';
+	@override String get greek => 'اليونانية';
+	@override String verseIn({required Object n, required Object language}) => 'الآية ${n} · ${language}';
+	@override String get noOriginal => 'لا يوجد نص أصلي لهذه الآية.';
+	@override String get tapWord => 'المس كلمة لترى تعريفها.';
+	@override String get glossesInEnglish => 'الترجمة كلمة بكلمة والتعريفات باللغة الإنجليزية.';
+	@override String get originalSource => 'النص الأصلي والتحليل: Berean Interlinear Bible (ملكية عامة)';
+	@override String strong({required Object number}) => 'سترونغ ${number}';
+	@override String get lexiconMissing => 'لا يحتوي المعجم على مقالة لهذه الكلمة.';
+	@override String get lexiconSource => 'المعجم: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)';
 }
 
 // Path: bible
@@ -8147,6 +8179,28 @@ extension on TranslationsAr {
 			'verses.style' => 'النمط',
 			'verses.styleQuote' => 'اقتباس',
 			'verses.styleCard' => 'بطاقة',
+			'bibleStudy.study' => 'دراسة',
+			'bibleStudy.studyOf' => ({required Object passage}) => 'دراسة · ${passage}',
+			'bibleStudy.dictionary' => 'القاموس',
+			'bibleStudy.original' => 'اليونانية والعبرية',
+			'bibleStudy.dictionaryTitle' => 'القاموس الكتابي',
+			'bibleStudy.dictionaryHint' => 'شخص، مكان، مفهوم…',
+			'bibleStudy.dictionaryTip' => 'ابحث عن شخص أو مكان أو مفهوم في الكتاب المقدس: إبراهيم، أورشليم، النعمة…',
+			'bibleStudy.dictionaryNone' => ({required Object query}) => 'لا شيء في القاموس لـ «${query}».',
+			'bibleStudy.dictionaryOf' => ({required Object word}) => 'القاموس الكتابي: «${word}»',
+			'bibleStudy.noEntries' => 'لا يحتوي القاموس على مقالات عن هذه الآيات.',
+			'bibleStudy.inEnglish' => 'المقالات باللغة الإنجليزية حاليًا.',
+			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897، ملكية عامة)، عبر Theographic Bible Metadata (CC BY-SA 4.0)',
+			'bibleStudy.hebrew' => 'العبرية',
+			'bibleStudy.greek' => 'اليونانية',
+			'bibleStudy.verseIn' => ({required Object n, required Object language}) => 'الآية ${n} · ${language}',
+			'bibleStudy.noOriginal' => 'لا يوجد نص أصلي لهذه الآية.',
+			'bibleStudy.tapWord' => 'المس كلمة لترى تعريفها.',
+			'bibleStudy.glossesInEnglish' => 'الترجمة كلمة بكلمة والتعريفات باللغة الإنجليزية.',
+			'bibleStudy.originalSource' => 'النص الأصلي والتحليل: Berean Interlinear Bible (ملكية عامة)',
+			'bibleStudy.strong' => ({required Object number}) => 'سترونغ ${number}',
+			'bibleStudy.lexiconMissing' => 'لا يحتوي المعجم على مقالة لهذه الكلمة.',
+			'bibleStudy.lexiconSource' => 'المعجم: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)',
 			'bible.title' => 'الكتاب المقدس',
 			'bible.books' => 'الأسفار',
 			'bible.oldTestament' => 'العهد القديم',
@@ -8223,6 +8277,8 @@ extension on TranslationsAr {
 			_ => null,
 		} ?? switch (path) {
 			'bible.occurrences' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'مرة', two: 'مرتان', few: 'مرات', many: 'مرة', other: 'مرة', zero: 'مرة', ), 
+			_ => null,
+		} ?? switch (path) {
 			'bible.inVerses' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'في آية واحدة', two: 'في آيتين', few: 'في ${n} آيات', many: 'في ${n} آية', other: 'في ${n} آية', zero: 'في ${n} آية', ), 
 			'bible.spread' => 'أين ترد هذه الكلمة',
 			'bible.forms' => 'الصيغ الموجودة',
@@ -8745,6 +8801,8 @@ extension on TranslationsAr {
 			'teachings.cancelDownload' => 'أوقف التحميل',
 			'teachings.removeDownload' => 'أزل من الهاتف',
 			'teachings.share' => 'مشاركة',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.back15' => 'رجوع 15 ثانية',
 			'teachings.forward15' => 'تقدّم 15 ثانية',
 			'teachings.speed' => ({required Object speed}) => 'السرعة ${speed}',
@@ -9270,6 +9328,8 @@ extension on TranslationsAr {
 			'finances.advice.benchmarkWants' => ({required Object percent}) => 'المعيار: ${percent} على الأكثر لكل رغباتك (النزهات، الملابس).',
 			'finances.advice.benchmarkFood' => 'غالبًا من 10 إلى 15٪ من الدخل؛ وأكثر عندما يكون الدخل صغيرًا.',
 			'finances.advice.sourceRamsey' => 'المصدر: Ramsey Solutions.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.sourceHousing' => 'المصدر: Ramsey Solutions. فوق 30٪ يُقال إن الأسرة «مثقلة بالتكاليف» (معيار HUD، الولايات المتحدة).',
 			'finances.advice.sourceWants' => 'المصدر: قاعدة 50/30/20 لـ E. Warren و A. Warren Tyagi، «All Your Worth» (2005).',
 			'finances.advice.sourceFood' => 'معيار شائع، بلا مصدر واحد.',
@@ -9784,6 +9844,8 @@ extension on TranslationsAr {
 			'donation.waitingCard' => 'أدخل بطاقتك في صفحة الدفع الآمنة. يتأكد عطاؤك هنا فور استلام الدفع.',
 			'donation.thanksTitle' => 'شكرًا على عطائك!',
 			'donation.thanksText' => ({required Object amount}) => 'تم استلام عطائك البالغ ${amount}. ليعوّضك الرب مئة ضعف.',
+			_ => null,
+		} ?? switch (path) {
 			'donation.verse' => '«الْمُعْطِيَ الْمَسْرُورَ يُحِبُّهُ اللهُ.» (٢ كورنثوس ٩: ٧)',
 			'donation.done' => 'إنهاء',
 			'tour.skip' => 'تخطٍّ',

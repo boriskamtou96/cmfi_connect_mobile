@@ -15,6 +15,7 @@ import '../../../routing/app_router.dart';
 import '../application/bible_library.dart';
 import '../application/bible_position.dart';
 import '../application/bible_settings.dart';
+import '../application/bible_study.dart';
 import '../domain/bible.dart';
 import 'widgets/bible_versions_sheet.dart';
 
@@ -84,6 +85,8 @@ class BibleSearchScreen extends HookConsumerWidget {
                 ],
               ),
             ),
+            if (query.isNotEmpty && text.isNotEmpty)
+              _DictionaryLink(query: query, books: books),
             Expanded(
               child: switch (results) {
                 null => _Tip(text: t.bible.searchTip),
@@ -110,6 +113,53 @@ class BibleSearchScreen extends HookConsumerWidget {
                 ),
               ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// « Dictionnaire biblique : « Abraham » » when the dictionary has an
+/// article for what is searched: it opens the dictionary on it.
+class _DictionaryLink extends ConsumerWidget {
+  const _DictionaryLink({required this.query, required this.books});
+
+  final String query;
+
+  /// To tell a passage ("Jean 3") from a word.
+  final List<BibleBook> books;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.t;
+    final tone = AppModule.bible.tone(context);
+    final dictionary = ref.watch(appDictionaryProvider).value;
+    if (dictionary == null ||
+        parseBibleReference(query, books) != null ||
+        dictionary.search(query, limit: 1).isEmpty) {
+      return const SizedBox.shrink();
+    }
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.lg,
+        0,
+        AppSpacing.lg,
+        AppSpacing.xs,
+      ),
+      child: Material(
+        color: tone.soft,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        child: ListTile(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadius.lg),
+          ),
+          onTap: () => context.router.push(BibleDictionaryRoute(query: query)),
+          leading: Icon(AppIcons.dictionary, color: tone.onSoft),
+          title: Text(
+            t.bibleStudy.dictionaryOf(word: query),
+            style: TextStyle(fontWeight: FontWeight.w800, color: tone.onSoft),
+          ),
+          trailing: Icon(AppIcons.chevronRight, color: tone.onSoft),
         ),
       ),
     );

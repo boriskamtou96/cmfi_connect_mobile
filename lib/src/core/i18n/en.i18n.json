@@ -246,6 +246,28 @@
     "games": "Games",
     "menu": "You"
   },
+  "globalSearch": {
+    "open": "Search",
+    "hint": "Hymn, verse, teaching…",
+    "tip": "Search the whole app: hymns, Bible, teachings, documents, events, prayer topics and pages.",
+    "recent": "Recent searches",
+    "clearRecent": "Clear all",
+    "removeRecent": "Remove “{query}”",
+    "all": "All",
+    "kinds": {
+      "pages": "Pages",
+      "bible": "Bible",
+      "hymns": "Hymns",
+      "teachings": "Teachings",
+      "documents": "Documents",
+      "events": "Events",
+      "prayer": "Prayer topics"
+    },
+    "seeAll": "See all",
+    "none": "Nothing found for “{query}”.",
+    "offline": "Offline: this part will come back with the network.",
+    "offlineKept": "Offline: downloaded messages only."
+  },
   "home": {
     "greeting": "Hello {name}",
     "greetingNoName": "Hello",

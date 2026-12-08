@@ -246,6 +246,28 @@
     "games": "Spiele",
     "menu": "Du"
   },
+  "globalSearch": {
+    "open": "Suchen",
+    "hint": "Lied, Vers, Lehre…",
+    "tip": "Durchsuche die ganze App: Lieder, Bibel, Lehren, Dokumente, Veranstaltungen, Gebetsanliegen und Seiten.",
+    "recent": "Letzte Suchen",
+    "clearRecent": "Alle löschen",
+    "removeRecent": "„{query}“ entfernen",
+    "all": "Alle",
+    "kinds": {
+      "pages": "Seiten",
+      "bible": "Bibel",
+      "hymns": "Lieder",
+      "teachings": "Lehren",
+      "documents": "Dokumente",
+      "events": "Veranstaltungen",
+      "prayer": "Gebetsanliegen"
+    },
+    "seeAll": "Alle anzeigen",
+    "none": "Nichts gefunden für „{query}“.",
+    "offline": "Offline: Dieser Teil kommt mit dem Netz zurück.",
+    "offlineKept": "Offline: nur heruntergeladene Botschaften."
+  },
   "home": {
     "greeting": "Hallo {name}",
     "greetingNoName": "Hallo",

@@ -47,6 +47,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$zh auth = _Translations$auth$zh._(_root);
 	@override late final _Translations$countries$zh countries = _Translations$countries$zh._(_root);
 	@override late final _Translations$nav$zh nav = _Translations$nav$zh._(_root);
+	@override late final _Translations$globalSearch$zh globalSearch = _Translations$globalSearch$zh._(_root);
 	@override late final _Translations$home$zh home = _Translations$home$zh._(_root);
 	@override late final _Translations$reports$zh reports = _Translations$reports$zh._(_root);
 	@override late final _Translations$reminder$zh reminder = _Translations$reminder$zh._(_root);
@@ -255,6 +256,27 @@ class _Translations$nav$zh extends Translations$nav$fr {
 	@override String get bible => '圣经';
 	@override String get games => '游戏';
 	@override String get menu => '你';
+}
+
+// Path: globalSearch
+class _Translations$globalSearch$zh extends Translations$globalSearch$fr {
+	_Translations$globalSearch$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get open => '搜索';
+	@override String get hint => '诗歌、经文、教导…';
+	@override String get tip => '在整个应用中搜索：诗歌、圣经、教导、文件、活动、代祷事项和页面。';
+	@override String get recent => '最近搜索';
+	@override String get clearRecent => '全部清除';
+	@override String removeRecent({required Object query}) => '移除“${query}”';
+	@override String get all => '全部';
+	@override late final _Translations$globalSearch$kinds$zh kinds = _Translations$globalSearch$kinds$zh._(_root);
+	@override String get seeAll => '查看全部';
+	@override String none({required Object query}) => '没有找到“${query}”的结果。';
+	@override String get offline => '未联网：联网后这部分会回来。';
+	@override String get offlineKept => '未联网：只显示已下载的信息。';
 }
 
 // Path: home
@@ -2742,6 +2764,22 @@ class _Translations$auth$change$zh extends Translations$auth$change$fr {
 	@override String get submit => '保存';
 	@override String get done => '密码已保存。';
 	@override String get wrongCurrent => '当前密码不正确。';
+}
+
+// Path: globalSearch.kinds
+class _Translations$globalSearch$kinds$zh extends Translations$globalSearch$kinds$fr {
+	_Translations$globalSearch$kinds$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get pages => '页面';
+	@override String get bible => '圣经';
+	@override String get hymns => '诗歌';
+	@override String get teachings => '教导';
+	@override String get documents => '文件';
+	@override String get events => '活动';
+	@override String get prayer => '代祷事项';
 }
 
 // Path: reports.tabs
@@ -6147,6 +6185,24 @@ extension on TranslationsZh {
 			'nav.bible' => '圣经',
 			'nav.games' => '游戏',
 			'nav.menu' => '你',
+			'globalSearch.open' => '搜索',
+			'globalSearch.hint' => '诗歌、经文、教导…',
+			'globalSearch.tip' => '在整个应用中搜索：诗歌、圣经、教导、文件、活动、代祷事项和页面。',
+			'globalSearch.recent' => '最近搜索',
+			'globalSearch.clearRecent' => '全部清除',
+			'globalSearch.removeRecent' => ({required Object query}) => '移除“${query}”',
+			'globalSearch.all' => '全部',
+			'globalSearch.kinds.pages' => '页面',
+			'globalSearch.kinds.bible' => '圣经',
+			'globalSearch.kinds.hymns' => '诗歌',
+			'globalSearch.kinds.teachings' => '教导',
+			'globalSearch.kinds.documents' => '文件',
+			'globalSearch.kinds.events' => '活动',
+			'globalSearch.kinds.prayer' => '代祷事项',
+			'globalSearch.seeAll' => '查看全部',
+			'globalSearch.none' => ({required Object query}) => '没有找到“${query}”的结果。',
+			'globalSearch.offline' => '未联网：联网后这部分会回来。',
+			'globalSearch.offlineKept' => '未联网：只显示已下载的信息。',
 			'home.greeting' => ({required Object name}) => '你好，${name}',
 			'home.greetingNoName' => '你好',
 			'home.progress' => ({required Object filled, required Object total}) => '${filled}/${total}',
@@ -6432,6 +6488,8 @@ extension on TranslationsZh {
 			'more.editProfile' => '编辑我的资料',
 			'more.community' => '团契',
 			'more.events' => '活动',
+			_ => null,
+		} ?? switch (path) {
 			'more.reports' => '每日汇报',
 			'more.myItems' => '我的项目',
 			'more.app' => '应用',
@@ -6450,8 +6508,6 @@ extension on TranslationsZh {
 			'more.logoutPendingTitle' => '还有未发送的汇报',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '有 ${n} 天的汇报是在没有网络时保存的，尚未发送。如果现在退出登录，这些汇报将会丢失。', ), 
 			'more.logoutAnyway' => '仍然退出',
-			_ => null,
-		} ?? switch (path) {
 			'more.admin' => '管理',
 			'more.staff' => '团队与角色',
 			'more.manageEvents' => '管理活动',
@@ -6946,6 +7002,8 @@ extension on TranslationsZh {
 			'premium.renewal.stopTitle' => '停止续订？',
 			'premium.renewal.stopText' => '将不再发送任何付款请求。Premium 将持续到本期结束。',
 			'premium.renewal.stopConfirm' => '停止',
+			_ => null,
+		} ?? switch (path) {
 			'premium.renewal.stopped' => '自动续订已停止。',
 			'premium.devCancel' => '取消订阅 (dev)',
 			'premium.devCancelTitle' => '取消订阅',
@@ -6964,8 +7022,6 @@ extension on TranslationsZh {
 			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '每年 ${price}，相当于每月 ${perMonth}',
 			'premium.welcome.subscribeAt' => ({required Object price}) => '订阅 · ${price}',
 			'premium.welcome.later' => '以后再说',
-			_ => null,
-		} ?? switch (path) {
 			'premium.welcome.yearText' => '你的忠心与美好时刻，值得珍藏。',
 			'premium.welcome.statsText' => '一周又一周的进步。',
 			'premium.welcome.offlineText' => '随时随地收听信息。',
@@ -7463,6 +7519,8 @@ extension on TranslationsZh {
 			'bible.spread' => '这个词出现的位置',
 			'bible.forms' => '找到的形式',
 			'bible.bookCount' => ({required Object book, required Object n}) => '${book}：${n}',
+			_ => null,
+		} ?? switch (path) {
 			'bible.allBooks' => '所有书卷',
 			'bible.pickWord' => '选择一个词',
 			'bible.pickWordHelp' => '经文汇编会列出它出现的每一节经文。',
@@ -7985,6 +8043,8 @@ extension on TranslationsZh {
 			'teachings.forward15' => '前进 15 秒',
 			'teachings.speed' => ({required Object speed}) => '速度 ${speed}',
 			'teachings.recordedOn' => ({required Object date}) => '${date} 的信息',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.moreSubtitle' => '可收听的讲道与教导',
 			'teachings.closePlayer' => '关闭播放器',
 			'teachings.downloadPremium' => '使用 Premium 下载',
@@ -8511,6 +8571,8 @@ extension on TranslationsZh {
 			'finances.advice.sourceWants' => '来源：E. Warren 与 A. Warren Tyagi 的 50/30/20 法则，《All Your Worth》（2005）。',
 			'finances.advice.sourceFood' => '常见的参考值，没有单一来源。',
 			'finances.advice.disclaimer' => '这些是作者们的参考值，多来自北美：请按你的实际情况调整。',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.give' => '奉献',
 			'finances.advice.save' => '储蓄',
 			'finances.advice.live' => '生活',
@@ -9029,6 +9091,8 @@ extension on TranslationsZh {
 			'donation.verse' => '“捐得乐意的人是神所喜爱的。”（哥林多后书 9:7）',
 			'donation.done' => '完成',
 			'tour.skip' => '跳过',
+			_ => null,
+		} ?? switch (path) {
 			'tour.next' => '下一步',
 			'tour.done' => '知道了',
 			'tour.stepOf' => ({required Object n, required Object total}) => '${n}/${total}',

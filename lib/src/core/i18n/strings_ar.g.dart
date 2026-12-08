@@ -47,6 +47,7 @@ class TranslationsAr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$ar auth = _Translations$auth$ar._(_root);
 	@override late final _Translations$countries$ar countries = _Translations$countries$ar._(_root);
 	@override late final _Translations$nav$ar nav = _Translations$nav$ar._(_root);
+	@override late final _Translations$globalSearch$ar globalSearch = _Translations$globalSearch$ar._(_root);
 	@override late final _Translations$home$ar home = _Translations$home$ar._(_root);
 	@override late final _Translations$reports$ar reports = _Translations$reports$ar._(_root);
 	@override late final _Translations$reminder$ar reminder = _Translations$reminder$ar._(_root);
@@ -255,6 +256,27 @@ class _Translations$nav$ar extends Translations$nav$fr {
 	@override String get bible => 'الكتاب المقدس';
 	@override String get games => 'الألعاب';
 	@override String get menu => 'أنت';
+}
+
+// Path: globalSearch
+class _Translations$globalSearch$ar extends Translations$globalSearch$fr {
+	_Translations$globalSearch$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get open => 'بحث';
+	@override String get hint => 'ترنيمة، آية، تعليم…';
+	@override String get tip => 'ابحث في التطبيق كلّه: الترانيم والكتاب المقدس والتعاليم والمستندات والفعاليات وطلبات الصلاة والصفحات.';
+	@override String get recent => 'عمليات البحث الأخيرة';
+	@override String get clearRecent => 'مسح الكل';
+	@override String removeRecent({required Object query}) => 'إزالة «${query}»';
+	@override String get all => 'الكل';
+	@override late final _Translations$globalSearch$kinds$ar kinds = _Translations$globalSearch$kinds$ar._(_root);
+	@override String get seeAll => 'عرض الكل';
+	@override String none({required Object query}) => 'لم يُعثر على شيء لـ «${query}».';
+	@override String get offline => 'بلا اتصال: سيعود هذا الجزء مع الشبكة.';
+	@override String get offlineKept => 'بلا اتصال: الرسائل التي نزّلتها فقط.';
 }
 
 // Path: home
@@ -3204,6 +3226,22 @@ class _Translations$auth$change$ar extends Translations$auth$change$fr {
 	@override String get submit => 'حفظ';
 	@override String get done => 'تم حفظ كلمة المرور.';
 	@override String get wrongCurrent => 'كلمة المرور الحالية غير صحيحة.';
+}
+
+// Path: globalSearch.kinds
+class _Translations$globalSearch$kinds$ar extends Translations$globalSearch$kinds$fr {
+	_Translations$globalSearch$kinds$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get pages => 'الصفحات';
+	@override String get bible => 'الكتاب المقدس';
+	@override String get hymns => 'الترانيم';
+	@override String get teachings => 'التعاليم';
+	@override String get documents => 'المستندات';
+	@override String get events => 'الفعاليات';
+	@override String get prayer => 'طلبات الصلاة';
 }
 
 // Path: reports.tabs
@@ -6841,6 +6879,24 @@ extension on TranslationsAr {
 			'nav.bible' => 'الكتاب المقدس',
 			'nav.games' => 'الألعاب',
 			'nav.menu' => 'أنت',
+			'globalSearch.open' => 'بحث',
+			'globalSearch.hint' => 'ترنيمة، آية، تعليم…',
+			'globalSearch.tip' => 'ابحث في التطبيق كلّه: الترانيم والكتاب المقدس والتعاليم والمستندات والفعاليات وطلبات الصلاة والصفحات.',
+			'globalSearch.recent' => 'عمليات البحث الأخيرة',
+			'globalSearch.clearRecent' => 'مسح الكل',
+			'globalSearch.removeRecent' => ({required Object query}) => 'إزالة «${query}»',
+			'globalSearch.all' => 'الكل',
+			'globalSearch.kinds.pages' => 'الصفحات',
+			'globalSearch.kinds.bible' => 'الكتاب المقدس',
+			'globalSearch.kinds.hymns' => 'الترانيم',
+			'globalSearch.kinds.teachings' => 'التعاليم',
+			'globalSearch.kinds.documents' => 'المستندات',
+			'globalSearch.kinds.events' => 'الفعاليات',
+			'globalSearch.kinds.prayer' => 'طلبات الصلاة',
+			'globalSearch.seeAll' => 'عرض الكل',
+			'globalSearch.none' => ({required Object query}) => 'لم يُعثر على شيء لـ «${query}».',
+			'globalSearch.offline' => 'بلا اتصال: سيعود هذا الجزء مع الشبكة.',
+			'globalSearch.offlineKept' => 'بلا اتصال: الرسائل التي نزّلتها فقط.',
 			'home.greeting' => ({required Object name}) => 'مرحبًا ${name}',
 			'home.greetingNoName' => 'مرحبًا',
 			'home.progress' => ({required Object filled, required Object total}) => '${filled} من ${total}',
@@ -7126,6 +7182,8 @@ extension on TranslationsAr {
 			'more.editProfile' => 'تعديل ملفي الشخصي',
 			'more.community' => 'المجتمع',
 			'more.events' => 'الفعاليات',
+			_ => null,
+		} ?? switch (path) {
 			'more.reports' => 'التقرير',
 			'more.myItems' => 'عناصري',
 			'more.app' => 'التطبيق',
@@ -7144,8 +7202,6 @@ extension on TranslationsAr {
 			'more.logoutPendingTitle' => 'أيام لم تُرسَل بعد',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} يوم محفوظ دون شبكة لم يُرسَل بعد. إذا سجّلت الخروج الآن، فسيضيع.', one: 'يوم واحد محفوظ دون شبكة لم يُرسَل بعد. إذا سجّلت الخروج الآن، فسيضيع.', two: 'يومان محفوظان دون شبكة لم يُرسَلا بعد. إذا سجّلت الخروج الآن، فسيضيعان.', few: '${n} أيام محفوظة دون شبكة لم تُرسَل بعد. إذا سجّلت الخروج الآن، فستضيع.', many: '${n} يومًا محفوظًا دون شبكة لم تُرسَل بعد. إذا سجّلت الخروج الآن، فستضيع.', other: '${n} يوم محفوظ دون شبكة لم تُرسَل بعد. إذا سجّلت الخروج الآن، فستضيع.', ), 
 			'more.logoutAnyway' => 'تسجيل الخروج',
-			_ => null,
-		} ?? switch (path) {
 			'more.admin' => 'الإدارة',
 			'more.staff' => 'الفريق والأدوار',
 			'more.manageEvents' => 'إدارة الفعاليات',
@@ -7640,6 +7696,8 @@ extension on TranslationsAr {
 			'premium.renewal.stopTitle' => 'إيقاف التجديد؟',
 			'premium.renewal.stopText' => 'لن يُرسل أي طلب دفع بعد الآن. يستمر Premium حتى نهاية الفترة.',
 			'premium.renewal.stopConfirm' => 'إيقاف',
+			_ => null,
+		} ?? switch (path) {
 			'premium.renewal.stopped' => 'تم إيقاف التجديد التلقائي.',
 			'premium.devCancel' => 'إلغاء الاشتراك (dev)',
 			'premium.devCancelTitle' => 'إلغاء الاشتراك',
@@ -7658,8 +7716,6 @@ extension on TranslationsAr {
 			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '${price} سنويًا، أي ${perMonth} شهريًا',
 			'premium.welcome.subscribeAt' => ({required Object price}) => 'اشترك · ${price}',
 			'premium.welcome.later' => 'لاحقًا',
-			_ => null,
-		} ?? switch (path) {
 			'premium.welcome.yearText' => 'أمانتك ولحظاتك المميزة، لتحتفظ بها.',
 			'premium.welcome.statsText' => 'تطوّرها أسبوعًا بعد أسبوع.',
 			'premium.welcome.offlineText' => 'استمع إلى الرسائل في كل مكان.',
@@ -8157,6 +8213,8 @@ extension on TranslationsAr {
 			'bible.spread' => 'أين ترد هذه الكلمة',
 			'bible.forms' => 'الصيغ الموجودة',
 			'bible.bookCount' => ({required Object book, required Object n}) => '${book}: ${n}',
+			_ => null,
+		} ?? switch (path) {
 			'bible.allBooks' => 'كل الأسفار',
 			'bible.pickWord' => 'اختر كلمة',
 			'bible.pickWordHelp' => 'يعرض فهرس الكلمات كل آية ترد فيها.',
@@ -8679,6 +8737,8 @@ extension on TranslationsAr {
 			'teachings.forward15' => 'تقدّم 15 ثانية',
 			'teachings.speed' => ({required Object speed}) => 'السرعة ${speed}',
 			'teachings.recordedOn' => ({required Object date}) => 'رسالة ${date}',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.moreSubtitle' => 'عظات وتعاليم للاستماع',
 			'teachings.closePlayer' => 'إغلاق المشغّل',
 			'teachings.downloadPremium' => 'التنزيل مع Premium',
@@ -9205,6 +9265,8 @@ extension on TranslationsAr {
 			'finances.advice.sourceWants' => 'المصدر: قاعدة 50/30/20 لـ E. Warren و A. Warren Tyagi، «All Your Worth» (2005).',
 			'finances.advice.sourceFood' => 'معيار شائع، بلا مصدر واحد.',
 			'finances.advice.disclaimer' => 'هذه معايير من مؤلفين، أغلبهم من أمريكا الشمالية: كيِّفها مع واقعك.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.give' => 'العطاء',
 			'finances.advice.save' => 'الادخار',
 			'finances.advice.live' => 'المعيشة',
@@ -9723,6 +9785,8 @@ extension on TranslationsAr {
 			'donation.done' => 'إنهاء',
 			'tour.skip' => 'تخطٍّ',
 			'tour.next' => 'التالي',
+			_ => null,
+		} ?? switch (path) {
 			'tour.done' => 'فهمت',
 			'tour.stepOf' => ({required Object n, required Object total}) => '${n}/${total}',
 			'tour.replay' => 'أعد عرض تقديم الأقسام',

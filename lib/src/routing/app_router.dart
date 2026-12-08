@@ -94,6 +94,7 @@ import '../features/reports/presentation/reading/reading_screen.dart';
 import '../features/reports/presentation/report_send_screen.dart';
 import '../features/reports/presentation/report_sending_screen.dart';
 import '../features/reports/presentation/reports_screen.dart';
+import '../features/search/presentation/search_screen.dart';
 import '../features/seek_first/presentation/seek_first_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/shell/presentation/app_shell_screen.dart';
@@ -210,6 +211,8 @@ class AppRouter extends RootStackRouter {
     // the profile and the settings, from the menu
     AutoRoute(path: '/profile', page: ProfileRoute.page, guards: [authGuard]),
     AutoRoute(path: '/settings', page: SettingsRoute.page, guards: [authGuard]),
+    // the global search, from the magnifier of the home
+    AutoRoute(path: '/search', page: SearchRoute.page, guards: [authGuard]),
     AutoRoute(
       path: '/bible/search',
       page: BibleSearchRoute.page,

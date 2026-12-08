@@ -47,6 +47,7 @@ class TranslationsHi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$hi auth = _Translations$auth$hi._(_root);
 	@override late final _Translations$countries$hi countries = _Translations$countries$hi._(_root);
 	@override late final _Translations$nav$hi nav = _Translations$nav$hi._(_root);
+	@override late final _Translations$globalSearch$hi globalSearch = _Translations$globalSearch$hi._(_root);
 	@override late final _Translations$home$hi home = _Translations$home$hi._(_root);
 	@override late final _Translations$reports$hi reports = _Translations$reports$hi._(_root);
 	@override late final _Translations$reminder$hi reminder = _Translations$reminder$hi._(_root);
@@ -255,6 +256,27 @@ class _Translations$nav$hi extends Translations$nav$fr {
 	@override String get bible => 'बाइबल';
 	@override String get games => 'खेल';
 	@override String get menu => 'तुम';
+}
+
+// Path: globalSearch
+class _Translations$globalSearch$hi extends Translations$globalSearch$fr {
+	_Translations$globalSearch$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get open => 'खोजें';
+	@override String get hint => 'भजन, पद, शिक्षा…';
+	@override String get tip => 'पूरे ऐप में खोजो: भजन, बाइबल, शिक्षाएँ, दस्तावेज़, कार्यक्रम, प्रार्थना विषय और पेज।';
+	@override String get recent => 'हाल की खोजें';
+	@override String get clearRecent => 'सब मिटाओ';
+	@override String removeRecent({required Object query}) => '“${query}” हटाओ';
+	@override String get all => 'सब';
+	@override late final _Translations$globalSearch$kinds$hi kinds = _Translations$globalSearch$kinds$hi._(_root);
+	@override String get seeAll => 'सब देखो';
+	@override String none({required Object query}) => '“${query}” के लिए कुछ नहीं मिला।';
+	@override String get offline => 'इंटरनेट नहीं: नेटवर्क आने पर यह हिस्सा लौट आएगा।';
+	@override String get offlineKept => 'इंटरनेट नहीं: सिर्फ़ डाउनलोड किए गए संदेश।';
 }
 
 // Path: home
@@ -2839,6 +2861,22 @@ class _Translations$auth$change$hi extends Translations$auth$change$fr {
 	@override String get submit => 'सहेजें';
 	@override String get done => 'पासवर्ड सहेजा गया।';
 	@override String get wrongCurrent => 'मौजूदा पासवर्ड सही नहीं है।';
+}
+
+// Path: globalSearch.kinds
+class _Translations$globalSearch$kinds$hi extends Translations$globalSearch$kinds$fr {
+	_Translations$globalSearch$kinds$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get pages => 'पेज';
+	@override String get bible => 'बाइबल';
+	@override String get hymns => 'भजन';
+	@override String get teachings => 'शिक्षाएँ';
+	@override String get documents => 'दस्तावेज़';
+	@override String get events => 'कार्यक्रम';
+	@override String get prayer => 'प्रार्थना विषय';
 }
 
 // Path: reports.tabs
@@ -6285,6 +6323,24 @@ extension on TranslationsHi {
 			'nav.bible' => 'बाइबल',
 			'nav.games' => 'खेल',
 			'nav.menu' => 'तुम',
+			'globalSearch.open' => 'खोजें',
+			'globalSearch.hint' => 'भजन, पद, शिक्षा…',
+			'globalSearch.tip' => 'पूरे ऐप में खोजो: भजन, बाइबल, शिक्षाएँ, दस्तावेज़, कार्यक्रम, प्रार्थना विषय और पेज।',
+			'globalSearch.recent' => 'हाल की खोजें',
+			'globalSearch.clearRecent' => 'सब मिटाओ',
+			'globalSearch.removeRecent' => ({required Object query}) => '“${query}” हटाओ',
+			'globalSearch.all' => 'सब',
+			'globalSearch.kinds.pages' => 'पेज',
+			'globalSearch.kinds.bible' => 'बाइबल',
+			'globalSearch.kinds.hymns' => 'भजन',
+			'globalSearch.kinds.teachings' => 'शिक्षाएँ',
+			'globalSearch.kinds.documents' => 'दस्तावेज़',
+			'globalSearch.kinds.events' => 'कार्यक्रम',
+			'globalSearch.kinds.prayer' => 'प्रार्थना विषय',
+			'globalSearch.seeAll' => 'सब देखो',
+			'globalSearch.none' => ({required Object query}) => '“${query}” के लिए कुछ नहीं मिला।',
+			'globalSearch.offline' => 'इंटरनेट नहीं: नेटवर्क आने पर यह हिस्सा लौट आएगा।',
+			'globalSearch.offlineKept' => 'इंटरनेट नहीं: सिर्फ़ डाउनलोड किए गए संदेश।',
 			'home.greeting' => ({required Object name}) => 'नमस्ते ${name}',
 			'home.greetingNoName' => 'नमस्ते',
 			'home.progress' => ({required Object total, required Object filled}) => '${total} में से ${filled}',
@@ -6570,6 +6626,8 @@ extension on TranslationsHi {
 			'more.editProfile' => 'प्रोफ़ाइल बदलो',
 			'more.community' => 'समुदाय',
 			'more.events' => 'कार्यक्रम',
+			_ => null,
+		} ?? switch (path) {
 			'more.reports' => 'दैनिक रिपोर्ट',
 			'more.myItems' => 'मेरे आइटम',
 			'more.app' => 'ऐप',
@@ -6588,8 +6646,6 @@ extension on TranslationsHi {
 			'more.logoutPendingTitle' => 'कुछ दिन अभी भेजे नहीं गए',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'बिना नेटवर्क के सेव किया गया ${n} दिन अभी तक भेजा नहीं गया है। अगर अभी लॉग आउट किया, तो वह खो जाएगा।', other: 'बिना नेटवर्क के सेव किए गए ${n} दिन अभी तक भेजे नहीं गए हैं। अगर अभी लॉग आउट किया, तो वे खो जाएँगे।', ), 
 			'more.logoutAnyway' => 'फिर भी लॉग आउट करो',
-			_ => null,
-		} ?? switch (path) {
 			'more.admin' => 'प्रबंधन',
 			'more.staff' => 'टीम और भूमिकाएँ',
 			'more.manageEvents' => 'कार्यक्रम प्रबंधित करें',
@@ -7084,6 +7140,8 @@ extension on TranslationsHi {
 			'premium.renewal.stopTitle' => 'नवीनीकरण रोकें?',
 			'premium.renewal.stopText' => 'अब कोई भुगतान अनुरोध नहीं भेजा जाएगा। Premium अवधि के अंत तक जारी रहेगा।',
 			'premium.renewal.stopConfirm' => 'रोकें',
+			_ => null,
+		} ?? switch (path) {
 			'premium.renewal.stopped' => 'अपने-आप नवीनीकरण रोक दिया गया।',
 			'premium.devCancel' => 'सदस्यता रद्द करें (dev)',
 			'premium.devCancelTitle' => 'सदस्यता रद्द करें',
@@ -7102,8 +7160,6 @@ extension on TranslationsHi {
 			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '${price} प्रति वर्ष, यानी ${perMonth} प्रति माह',
 			'premium.welcome.subscribeAt' => ({required Object price}) => 'सदस्यता लो · ${price}',
 			'premium.welcome.later' => 'बाद में',
-			_ => null,
-		} ?? switch (path) {
 			'premium.welcome.yearText' => 'तुम्हारी वफ़ादारी और ख़ास पल, सँजोने के लिए।',
 			'premium.welcome.statsText' => 'हफ़्ते दर हफ़्ते उनकी प्रगति।',
 			'premium.welcome.offlineText' => 'संदेश कहीं भी सुनो।',
@@ -7601,6 +7657,8 @@ extension on TranslationsHi {
 			'bible.spread' => 'यह शब्द कहाँ आता है',
 			'bible.forms' => 'मिले हुए रूप',
 			'bible.bookCount' => ({required Object book, required Object n}) => '${book}: ${n}',
+			_ => null,
+		} ?? switch (path) {
 			'bible.allBooks' => 'सभी पुस्तकें',
 			'bible.pickWord' => 'एक शब्द चुनें',
 			'bible.pickWordHelp' => 'शब्द-अनुक्रमणिका हर वह पद दिखाती है जिसमें वह आता है।',
@@ -8123,6 +8181,8 @@ extension on TranslationsHi {
 			'teachings.forward15' => '15 सेकंड आगे',
 			'teachings.speed' => ({required Object speed}) => 'गति ${speed}',
 			'teachings.recordedOn' => ({required Object date}) => '${date} का संदेश',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.moreSubtitle' => 'सुनने के लिए प्रवचन और शिक्षाएँ',
 			'teachings.closePlayer' => 'प्लेयर बंद करें',
 			'teachings.downloadPremium' => 'Premium के साथ डाउनलोड करें',
@@ -8649,6 +8709,8 @@ extension on TranslationsHi {
 			'finances.advice.sourceWants' => 'स्रोत: E. Warren और A. Warren Tyagi का 50/30/20 नियम, “All Your Worth” (2005)।',
 			'finances.advice.sourceFood' => 'आम मानक, कोई एक स्रोत नहीं।',
 			'finances.advice.disclaimer' => 'ये लेखकों के मानक हैं, ज़्यादातर उत्तरी अमेरिका के: इन्हें अपनी स्थिति के अनुसार ढालो।',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.give' => 'देना',
 			'finances.advice.save' => 'बचाना',
 			'finances.advice.live' => 'जीना',
@@ -9167,6 +9229,8 @@ extension on TranslationsHi {
 			'tour.replayText' => 'हर हिस्सा फिर से अपना परिचय देगा',
 			'tour.replayed' => 'हो गया: अगली बार खोलने पर हर हिस्सा फिर से अपना परिचय देगा।',
 			'tour.spaces.home' => 'होम',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.reports' => 'रिपोर्ट',
 			'tour.spaces.games' => 'खेल',
 			'tour.spaces.bible' => 'बाइबल',

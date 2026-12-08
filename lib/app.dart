@@ -39,6 +39,7 @@ import 'src/features/reports/application/reports_providers.dart';
 import 'src/features/reports/application/streak_milestones.dart';
 import 'src/features/reports/application/today_widget.dart';
 import 'src/features/reports/infrastructure/reports_local_store.dart';
+import 'src/features/search/application/recent_searches.dart';
 import 'src/features/verses/application/verse_widget.dart';
 import 'src/routing/analytics_observer.dart';
 import 'src/routing/app_router.dart';
@@ -95,6 +96,8 @@ class App extends ConsumerWidget {
         unawaited(ref.read(premiumReminderProvider).clear());
 
         unawaited(ref.read(appShortcutsProvider).clear());
+        // what this account searched
+        unawaited(ref.read(recentSearchesProvider.notifier).clear());
         ref
           ..invalidate(pendingReportsProvider)
           ..invalidate(lastHistoryProvider)

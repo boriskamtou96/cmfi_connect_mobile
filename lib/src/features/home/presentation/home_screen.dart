@@ -436,6 +436,13 @@ class _Summary extends ConsumerWidget {
                         ref.read(homeNumbersHiddenProvider.notifier).toggle(),
                     icon: Icon(hidden ? AppIcons.hidden : AppIcons.visible),
                   ),
+                  // the global search (08/12/2026), left of the bell
+                  IconButton(
+                    tooltip: t.globalSearch.open,
+                    color: Colors.white,
+                    onPressed: () => context.router.push(const SearchRoute()),
+                    icon: const Icon(AppIcons.search),
+                  ),
                   const TourTarget(
                     step: TourStep.homeBell,
                     round: true,

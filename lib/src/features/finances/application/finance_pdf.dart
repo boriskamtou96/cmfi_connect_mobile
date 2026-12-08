@@ -63,7 +63,7 @@ Future<Uint8List> financeAsPdf(
   required String owner,
   DateTime? generatedAt,
 }) async {
-  final kit = await PdfKit.load();
+  final kit = await PdfKit.load(locale: locale);
   final f = t.finances;
   final d = f.export.doc;
   final doc = t.export.doc;
@@ -71,7 +71,7 @@ Future<Uint8List> financeAsPdf(
   String money(int minor) => minor < 0
       ? '-${formatMinor(-minor, export.currency, locale)}'
       : formatMinor(minor, export.currency, locale);
-  const right = pw.TextAlign.right;
+  const atEnd = pw.TextAlign.end;
 
   // A title is never left alone at the foot of a page: a part that has
   // [rows] lines moves whole to the next page when it does not fit (a
@@ -116,7 +116,7 @@ Future<Uint8List> financeAsPdf(
             for (final (index, title) in titles.indexed)
               kit.headerCell(
                 title,
-                align: amounts.contains(index) ? right : pw.TextAlign.left,
+                align: amounts.contains(index) ? atEnd : pw.TextAlign.start,
               ),
           ],
         ),
@@ -126,7 +126,7 @@ Future<Uint8List> financeAsPdf(
             for (final (index, value) in row.indexed)
               kit.cell(
                 value,
-                align: amounts.contains(index) ? right : pw.TextAlign.left,
+                align: amounts.contains(index) ? atEnd : pw.TextAlign.start,
                 color: index == 0 || amounts.contains(index)
                     ? pdfInk
                     : pdfMuted,
@@ -139,7 +139,7 @@ Future<Uint8List> financeAsPdf(
             for (final (index, value) in total.indexed)
               kit.cell(
                 value,
-                align: amounts.contains(index) ? right : pw.TextAlign.left,
+                align: amounts.contains(index) ? atEnd : pw.TextAlign.start,
                 font: kit.semiBold,
               ),
           ],
@@ -150,16 +150,19 @@ Future<Uint8List> financeAsPdf(
   pw.Widget figure(String label, String value, {String? detail}) => pw.Column(
     crossAxisAlignment: pw.CrossAxisAlignment.start,
     children: [
-      pw.Text(label, style: const pw.TextStyle(fontSize: 8.5, color: _onGreen)),
+      pw.Text(
+        kit.shape(label),
+        style: const pw.TextStyle(fontSize: 8.5, color: _onGreen),
+      ),
       pw.SizedBox(height: 2),
       pw.Text(
-        value,
+        kit.shape(value),
         style: pw.TextStyle(font: kit.semiBold, fontSize: 11, color: _white),
       ),
       if (detail != null) ...[
         pw.SizedBox(height: 2),
         pw.Text(
-          detail,
+          kit.shape(detail),
           style: const pw.TextStyle(fontSize: 7.5, color: _onGreen),
         ),
       ],
@@ -191,11 +194,11 @@ Future<Uint8List> financeAsPdf(
                 crossAxisAlignment: pw.CrossAxisAlignment.start,
                 children: [
                   pw.Text(
-                    f.flowIn,
+                    kit.shape(f.flowIn),
                     style: const pw.TextStyle(fontSize: 9, color: _onGreen),
                   ),
                   pw.Text(
-                    money(flow.incoming),
+                    kit.shape(money(flow.incoming)),
                     style: pw.TextStyle(
                       font: kit.bold,
                       fontSize: 22,
@@ -211,11 +214,11 @@ Future<Uint8List> financeAsPdf(
                 // an income rarely falls in the week it pays for: a week
                 // says what went out, not what is left
                 pw.Text(
-                  week ? f.flowOut : f.plan.left,
+                  kit.shape(week ? f.flowOut : f.plan.left),
                   style: const pw.TextStyle(fontSize: 9, color: _onGreen),
                 ),
                 pw.Text(
-                  money(week ? flow.outgoing : flow.balance),
+                  kit.shape(money(week ? flow.outgoing : flow.balance)),
                   style: pw.TextStyle(
                     font: kit.bold,
                     fontSize: 15,
@@ -285,6 +288,7 @@ Future<Uint8List> financeAsPdf(
     pw.MultiPage(
       pageFormat: PdfKit.pageFormat,
       margin: PdfKit.margin,
+      textDirection: kit.textDirection,
       footer: (context) => kit.footer(
         generated: doc.generated(
           date: DateFormat(
@@ -441,7 +445,7 @@ Future<Uint8List> financeAsPdf(
           pw.Padding(
             padding: const pw.EdgeInsets.only(top: 18),
             child: pw.Text(
-              f.export.empty,
+              kit.shape(f.export.empty),
               style: const pw.TextStyle(fontSize: 10, color: pdfMuted),
             ),
           )
@@ -450,7 +454,7 @@ Future<Uint8List> financeAsPdf(
             f.entriesTitle,
             rows: export.entries.length + 1,
             aside: pw.Text(
-              f.export.entriesCount(n: export.entries.length),
+              kit.shape(f.export.entriesCount(n: export.entries.length)),
               style: const pw.TextStyle(fontSize: 9, color: pdfMuted),
             ),
             table(

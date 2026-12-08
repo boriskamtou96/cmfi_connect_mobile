@@ -173,6 +173,10 @@ flutter:
     # the logos of the mobile money operators (credits in
     # assets/payments/CREDITS.md), see features/payments
     - assets/payments/
+    # Noto Sans Arabic, Devanagari and SC (Google Fonts, OFL: assets/fonts/noto/OFL.txt):
+    # only for the PDF exports in Arabic, Hindi and Chinese, loaded for that
+    # language alone (core/utils/pdf_kit.dart)
+    - assets/fonts/noto/
 
   fonts:
     - family: Onest

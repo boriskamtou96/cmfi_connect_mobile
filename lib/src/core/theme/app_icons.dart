@@ -273,6 +273,7 @@ abstract final class AppIcons {
   static const backToMark = PhosphorIconsRegular.arrowUUpLeft;
   static const downloadOffline = PhosphorIconsRegular.cloudArrowDown;
   static const downloaded = PhosphorIconsRegular.cloudCheck;
+
   /// Stops a download under way (a whole edition of teachings).
   static const stopDownload = PhosphorIconsFill.stop;
   static const chapters = PhosphorIconsRegular.listNumbers;

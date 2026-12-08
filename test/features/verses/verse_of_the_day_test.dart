@@ -161,7 +161,11 @@ void main() {
     // the last line invites to get the app
     expect(
       app.share.texts.single,
-      endsWith("Télécharge l'app CMFI Connect : https://cmfi-connect.com"),
+      endsWith(
+        'Verset du jour sur CMFI Connect\n'
+        'Android : https://play.google.com/store/apps/details?id=com.cmficonnect.app\n'
+        'iPhone : https://apps.apple.com/app/id6826900337',
+      ),
     );
     // shared: the sheet closes by itself
     expect(find.text('Partager le texte'), findsNothing);
@@ -178,7 +182,10 @@ void main() {
     final caption = app.share.captions.single!;
     // the verse opens in the Bible of the app (or the site offers the stores)
     expect(caption, contains('https://cmfi-connect.com/open?to=bible/'));
-    expect(caption, endsWith('https://cmfi-connect.com'));
+    expect(
+      caption,
+      endsWith('iPhone : https://apps.apple.com/app/id6826900337'),
+    );
   });
 
   testWidgets("a picture of YouVersion, shared as it is, with the verse's "

@@ -111,7 +111,9 @@ class _Translations$app$de extends Translations$app$fr {
 	@override String get name => 'CMFI Connect';
 	@override String get tagline => 'Gemeinsam wachsen, jeden Tag.';
 	@override String get languageName => 'Deutsch';
-	@override String shareInvite({required Object url}) => 'Lade die App CMFI Connect herunter: ${url}';
+	@override String get shareInvite => 'Lade die App CMFI Connect herunter';
+	@override String shareOnApp({required Object what}) => '${what} in CMFI Connect';
+	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
 }
 
 // Path: common
@@ -6225,7 +6227,9 @@ extension on TranslationsDe {
 			'app.name' => 'CMFI Connect',
 			'app.tagline' => 'Gemeinsam wachsen, jeden Tag.',
 			'app.languageName' => 'Deutsch',
-			'app.shareInvite' => ({required Object url}) => 'Lade die App CMFI Connect herunter: ${url}',
+			'app.shareInvite' => 'Lade die App CMFI Connect herunter',
+			'app.shareOnApp' => ({required Object what}) => '${what} in CMFI Connect',
+			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
 			'common.retry' => 'Erneut versuchen',
 			'common.cancel' => 'Abbrechen',
 			'common.save' => 'Speichern',
@@ -6732,10 +6736,10 @@ extension on TranslationsDe {
 			'newItem.measuresKept' => 'Was er misst, bleibt gleich: Die schon ausgefüllten Tage behalten es.',
 			'more.title' => 'Mehr',
 			'more.editProfile' => 'Profil bearbeiten',
-			'more.community' => 'Gemeinschaft',
-			'more.events' => 'Veranstaltungen',
 			_ => null,
 		} ?? switch (path) {
+			'more.community' => 'Gemeinschaft',
+			'more.events' => 'Veranstaltungen',
 			'more.reports' => 'Tagesbericht',
 			'more.myItems' => 'Meine Elemente',
 			'more.app' => 'App',
@@ -7246,10 +7250,10 @@ extension on TranslationsDe {
 			'premium.nudge.close' => 'Ausblenden',
 			'premium.preview' => 'Vorschau deiner Ziele mit Premium',
 			'premium.renewal.line' => ({required Object date, required Object phone}) => 'Automatische Verlängerung: nächste Zahlungsanfrage am ${date}, an ${phone}.',
-			'premium.renewal.stop' => 'Verlängerung beenden',
-			'premium.renewal.stopTitle' => 'Verlängerung beenden?',
 			_ => null,
 		} ?? switch (path) {
+			'premium.renewal.stop' => 'Verlängerung beenden',
+			'premium.renewal.stopTitle' => 'Verlängerung beenden?',
 			'premium.renewal.stopText' => 'Es werden keine Zahlungsanfragen mehr gesendet. Premium läuft bis zum Ende des Zeitraums weiter.',
 			'premium.renewal.stopConfirm' => 'Beenden',
 			'premium.renewal.stopped' => 'Automatische Verlängerung beendet.',
@@ -7760,10 +7764,10 @@ extension on TranslationsDe {
 			'bible.colors.blue' => 'Blau',
 			'bible.colors.pink' => 'Rosa',
 			'bible.removeHighlight' => 'Farbe entfernen',
-			'bible.addFavorite' => 'Zu Meine Verse hinzufügen',
-			'bible.removeFavorite' => 'Aus Meine Verse entfernen',
 			_ => null,
 		} ?? switch (path) {
+			'bible.addFavorite' => 'Zu Meine Verse hinzufügen',
+			'bible.removeFavorite' => 'Aus Meine Verse entfernen',
 			'bible.favoriteAdded' => 'Zu Meine Verse hinzugefügt',
 			'bible.favoriteRemoved' => 'Aus Meine Verse entfernt',
 			'bible.copy' => 'Kopieren',
@@ -8274,10 +8278,10 @@ extension on TranslationsDe {
 			'biblePlan.todayDone' => 'Die heutige Lesung ist erledigt. Bravo!',
 			'biblePlan.read' => 'Lesen',
 			'biblePlan.behind' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Tag im Rückstand', other: '${n} Tage im Rückstand', ), 
-			'biblePlan.catchUp' => 'Tippe hier, um die offenen Kapitel zu sehen.',
-			'biblePlan.catchUpShort' => 'nachholen',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.catchUp' => 'Tippe hier, um die offenen Kapitel zu sehen.',
+			'biblePlan.catchUpShort' => 'nachholen',
 			'biblePlan.chaptersRead' => ({required Object read, required Object total}) => '${read} von ${total} Kapiteln',
 			'biblePlan.late' => 'Im Rückstand',
 			'biblePlan.upcoming' => 'Als Nächstes',
@@ -8788,10 +8792,10 @@ extension on TranslationsDe {
 			'finances.plan.titheToGive' => 'Diesen Monat zu geben',
 			'finances.plan.planned' => 'Geplant',
 			'finances.plan.spent' => 'Ausgegeben',
-			'finances.plan.left' => 'Rest',
-			'finances.plan.note' => ({required Object amount}) => '${amount} eintragen',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.left' => 'Rest',
+			'finances.plan.note' => ({required Object amount}) => '${amount} eintragen',
 			'finances.plan.noteAmount' => 'Einen Betrag eintragen',
 			'finances.plan.editEnvelope' => 'Umschlag bearbeiten',
 			'finances.plan.changePercent' => 'Prozentsatz ändern',
@@ -9302,10 +9306,10 @@ extension on TranslationsDe {
 			'games.journey.places.6' => 'Die Stiftshütte',
 			'games.journey.places.7' => 'Kades',
 			'games.journey.places.8' => 'Die Ebenen Moabs',
-			'games.journey.places.9' => 'Der Jordan',
-			'games.journey.places.10' => 'Jericho',
 			_ => null,
 		} ?? switch (path) {
+			'games.journey.places.9' => 'Der Jordan',
+			'games.journey.places.10' => 'Jericho',
 			'games.journey.places.11' => 'Kanaan',
 			'games.journey.stories.0' => 'Als Sklave in Ägypten schreit Israel, und Gott hört es.',
 			'games.journey.stories.1' => 'In der Passahnacht führt der HERR sein Volk heraus.',

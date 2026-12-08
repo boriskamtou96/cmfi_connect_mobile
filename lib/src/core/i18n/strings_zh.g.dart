@@ -111,7 +111,9 @@ class _Translations$app$zh extends Translations$app$fr {
 	@override String get name => 'CMFI Connect';
 	@override String get tagline => '一起成长，每一天。';
 	@override String get languageName => '中文';
-	@override String shareInvite({required Object url}) => '下载 CMFI Connect 应用：${url}';
+	@override String get shareInvite => '下载 CMFI Connect 应用';
+	@override String shareOnApp({required Object what}) => 'CMFI Connect 上的${what}';
+	@override String shareStores({required Object android, required Object ios}) => 'Android：${android}\niPhone：${ios}';
 }
 
 // Path: common
@@ -6078,7 +6080,9 @@ extension on TranslationsZh {
 			'app.name' => 'CMFI Connect',
 			'app.tagline' => '一起成长，每一天。',
 			'app.languageName' => '中文',
-			'app.shareInvite' => ({required Object url}) => '下载 CMFI Connect 应用：${url}',
+			'app.shareInvite' => '下载 CMFI Connect 应用',
+			'app.shareOnApp' => ({required Object what}) => 'CMFI Connect 上的${what}',
+			'app.shareStores' => ({required Object android, required Object ios}) => 'Android：${android}\niPhone：${ios}',
 			'common.retry' => '重试',
 			'common.cancel' => '取消',
 			'common.save' => '保存',
@@ -6585,10 +6589,10 @@ extension on TranslationsZh {
 			'newItem.measuresKept' => '记录方式不会改变：已填写的日子会保留它。',
 			'more.title' => '更多',
 			'more.editProfile' => '编辑我的资料',
-			'more.community' => '团契',
-			'more.events' => '活动',
 			_ => null,
 		} ?? switch (path) {
+			'more.community' => '团契',
+			'more.events' => '活动',
 			'more.reports' => '每日汇报',
 			'more.myItems' => '我的项目',
 			'more.app' => '应用',
@@ -7099,10 +7103,10 @@ extension on TranslationsZh {
 			'premium.nudge.close' => '隐藏',
 			'premium.preview' => 'Premium 中你的目标预览',
 			'premium.renewal.line' => ({required Object date, required Object phone}) => '自动续订：下一笔付款请求将于 ${date} 发送到 ${phone}。',
-			'premium.renewal.stop' => '停止续订',
-			'premium.renewal.stopTitle' => '停止续订？',
 			_ => null,
 		} ?? switch (path) {
+			'premium.renewal.stop' => '停止续订',
+			'premium.renewal.stopTitle' => '停止续订？',
 			'premium.renewal.stopText' => '将不再发送任何付款请求。Premium 将持续到本期结束。',
 			'premium.renewal.stopConfirm' => '停止',
 			'premium.renewal.stopped' => '自动续订已停止。',
@@ -7613,10 +7617,10 @@ extension on TranslationsZh {
 			'bible.colors.blue' => '蓝色',
 			'bible.colors.pink' => '粉色',
 			'bible.removeHighlight' => '移除颜色',
-			'bible.addFavorite' => '收藏到我的经文',
-			'bible.removeFavorite' => '从我的经文中移除',
 			_ => null,
 		} ?? switch (path) {
+			'bible.addFavorite' => '收藏到我的经文',
+			'bible.removeFavorite' => '从我的经文中移除',
 			'bible.favoriteAdded' => '已收藏到我的经文',
 			'bible.favoriteRemoved' => '已从我的经文中移除',
 			'bible.copy' => '复制',
@@ -8127,10 +8131,10 @@ extension on TranslationsZh {
 			'biblePlan.todayDone' => '今日读经已完成，真棒！',
 			'biblePlan.read' => '阅读',
 			'biblePlan.behind' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '落后 ${n} 天', ), 
-			'biblePlan.catchUp' => '点这里查看要补读的章节。',
-			'biblePlan.catchUpShort' => '补读',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.catchUp' => '点这里查看要补读的章节。',
+			'biblePlan.catchUpShort' => '补读',
 			'biblePlan.chaptersRead' => ({required Object read, required Object total}) => '已读 ${read} / ${total} 章',
 			'biblePlan.late' => '落后',
 			'biblePlan.upcoming' => '接下来',
@@ -8641,10 +8645,10 @@ extension on TranslationsZh {
 			'finances.plan.titheToGive' => '本月待奉献',
 			'finances.plan.planned' => '计划',
 			'finances.plan.spent' => '已花',
-			'finances.plan.left' => '剩余',
-			'finances.plan.note' => ({required Object amount}) => '记录 ${amount}',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.left' => '剩余',
+			'finances.plan.note' => ({required Object amount}) => '记录 ${amount}',
 			'finances.plan.noteAmount' => '记录一笔金额',
 			'finances.plan.editEnvelope' => '修改信封',
 			'finances.plan.changePercent' => '更改百分比',
@@ -9155,10 +9159,10 @@ extension on TranslationsZh {
 			'games.journey.places.1' => '出埃及',
 			'games.journey.places.2' => '红海',
 			'games.journey.places.3' => '以琳',
-			'games.journey.places.4' => '利非订',
-			'games.journey.places.5' => '西奈山',
 			_ => null,
 		} ?? switch (path) {
+			'games.journey.places.4' => '利非订',
+			'games.journey.places.5' => '西奈山',
 			'games.journey.places.6' => '会幕',
 			'games.journey.places.7' => '加低斯',
 			'games.journey.places.8' => '摩押平原',

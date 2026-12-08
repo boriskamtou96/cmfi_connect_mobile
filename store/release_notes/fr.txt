@@ -1,7 +1,9 @@
 Nouveautés de CMFI Connect
-• Tes données gardées sur ton compte : Bible, méditations, cantiques, jeûnes, suivi des âmes
-• Recherche dans toute l'app, depuis la loupe de l'accueil
-• « Ton année avec Dieu » s'anime
-• Bible : NIV et d'autres versions, une liste plus claire
-• Accueil : les derniers enseignements d'abord, avec « Nouveau »
+• Bible : écoute-la en audio (voix de Trésorsonore) et un nouvel accueil pour étudier
+• Dictionnaire biblique, grec et hébreu mot à mot
+• Cherche des versets par thème
+• Invite tes amis et tes disciples
+• Notifications avec image sur iPhone
+• Nouvelle barre d'onglets sur iPhone
+• Partages avec les liens Android et iPhone de l'app
 • Corrections

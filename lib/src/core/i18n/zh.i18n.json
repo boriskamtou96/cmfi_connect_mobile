@@ -3,7 +3,9 @@
     "name": "CMFI Connect",
     "tagline": "一起成长，每一天。",
     "languageName": "中文",
-    "shareInvite": "下载 CMFI Connect 应用：{url}"
+    "shareInvite": "下载 CMFI Connect 应用",
+    "shareOnApp": "CMFI Connect 上的{what}",
+    "shareStores": "Android：{android}\niPhone：{ios}"
   },
   "common": {
     "retry": "重试",

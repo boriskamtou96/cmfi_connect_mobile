@@ -192,7 +192,10 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(app.share.texts.single, contains('\n$site/open?to=events/2\n'));
-      expect(app.share.texts.single, endsWith(site));
+      expect(
+        app.share.texts.single,
+        endsWith('iPhone : https://apps.apple.com/app/id6826900337'),
+      );
     });
 
     testWidgets('a hymn, with its link under it', (tester) async {

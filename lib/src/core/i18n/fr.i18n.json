@@ -3,7 +3,9 @@
     "name": "CMFI Connect",
     "tagline": "Grandir ensemble, chaque jour.",
     "languageName": "Français",
-    "shareInvite": "Télécharge l'app CMFI Connect : {url}"
+    "shareInvite": "Télécharge l'app CMFI Connect",
+    "shareOnApp": "{what} sur CMFI Connect",
+    "shareStores": "Android : {android}\niPhone : {ios}"
   },
   "common": {
     "retry": "Réessayer",

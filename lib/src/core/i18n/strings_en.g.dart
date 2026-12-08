@@ -111,7 +111,9 @@ class _Translations$app$en extends Translations$app$fr {
 	@override String get name => 'CMFI Connect';
 	@override String get tagline => 'Growing together, every day.';
 	@override String get languageName => 'English';
-	@override String shareInvite({required Object url}) => 'Download the CMFI Connect app: ${url}';
+	@override String get shareInvite => 'Download the CMFI Connect app';
+	@override String shareOnApp({required Object what}) => '${what} on CMFI Connect';
+	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
 }
 
 // Path: common
@@ -6234,7 +6236,9 @@ extension on TranslationsEn {
 			'app.name' => 'CMFI Connect',
 			'app.tagline' => 'Growing together, every day.',
 			'app.languageName' => 'English',
-			'app.shareInvite' => ({required Object url}) => 'Download the CMFI Connect app: ${url}',
+			'app.shareInvite' => 'Download the CMFI Connect app',
+			'app.shareOnApp' => ({required Object what}) => '${what} on CMFI Connect',
+			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
 			'common.retry' => 'Try again',
 			'common.cancel' => 'Cancel',
 			'common.save' => 'Save',
@@ -6741,10 +6745,10 @@ extension on TranslationsEn {
 			'newItem.measuresKept' => 'What it measures doesn\'t change: the days already filled in keep it.',
 			'more.title' => 'More',
 			'more.editProfile' => 'Edit my profile',
-			'more.community' => 'Community',
-			'more.events' => 'Events',
 			_ => null,
 		} ?? switch (path) {
+			'more.community' => 'Community',
+			'more.events' => 'Events',
 			'more.reports' => 'Daily report',
 			'more.myItems' => 'My items',
 			'more.app' => 'App',
@@ -7255,10 +7259,10 @@ extension on TranslationsEn {
 			'premium.nudge.close' => 'Hide',
 			'premium.preview' => 'Preview of your goals with Premium',
 			'premium.renewal.line' => ({required Object date, required Object phone}) => 'Automatic renewal: next payment request on ${date}, to ${phone}.',
-			'premium.renewal.stop' => 'Stop renewing',
-			'premium.renewal.stopTitle' => 'Stop renewing?',
 			_ => null,
 		} ?? switch (path) {
+			'premium.renewal.stop' => 'Stop renewing',
+			'premium.renewal.stopTitle' => 'Stop renewing?',
 			'premium.renewal.stopText' => 'No more payment requests will be sent. Premium goes on until the end of the period.',
 			'premium.renewal.stopConfirm' => 'Stop',
 			'premium.renewal.stopped' => 'Automatic renewal stopped.',
@@ -7769,10 +7773,10 @@ extension on TranslationsEn {
 			'bible.colors.blue' => 'blue',
 			'bible.colors.pink' => 'pink',
 			'bible.removeHighlight' => 'Remove the color',
-			'bible.addFavorite' => 'Save to My verses',
-			'bible.removeFavorite' => 'Remove from My verses',
 			_ => null,
 		} ?? switch (path) {
+			'bible.addFavorite' => 'Save to My verses',
+			'bible.removeFavorite' => 'Remove from My verses',
 			'bible.favoriteAdded' => 'Saved to My verses',
 			'bible.favoriteRemoved' => 'Removed from My verses',
 			'bible.copy' => 'Copy',
@@ -8283,10 +8287,10 @@ extension on TranslationsEn {
 			'biblePlan.todayDone' => 'Today\'s reading is done. Well done!',
 			'biblePlan.read' => 'Read',
 			'biblePlan.behind' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} day behind', other: '${n} days behind', ), 
-			'biblePlan.catchUp' => 'Tap here to see the chapters to catch up.',
-			'biblePlan.catchUpShort' => 'catch up',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.catchUp' => 'Tap here to see the chapters to catch up.',
+			'biblePlan.catchUpShort' => 'catch up',
 			'biblePlan.chaptersRead' => ({required Object read, required Object total}) => '${read} of ${total} chapters',
 			'biblePlan.late' => 'Late',
 			'biblePlan.upcoming' => 'Coming up',
@@ -8797,10 +8801,10 @@ extension on TranslationsEn {
 			'finances.plan.titheToGive' => 'To give this month',
 			'finances.plan.planned' => 'Planned',
 			'finances.plan.spent' => 'Spent',
-			'finances.plan.left' => 'Left',
-			'finances.plan.note' => ({required Object amount}) => 'Note ${amount}',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.left' => 'Left',
+			'finances.plan.note' => ({required Object amount}) => 'Note ${amount}',
 			'finances.plan.noteAmount' => 'Note an amount',
 			'finances.plan.editEnvelope' => 'Edit the envelope',
 			'finances.plan.changePercent' => 'Change the percentage',
@@ -9311,10 +9315,10 @@ extension on TranslationsEn {
 			'games.journey.subtitle' => 'From Egypt to Canaan, one verse per stage',
 			'games.journey.stage' => ({required Object n, required Object total}) => 'Stage ${n} of ${total}',
 			'games.journey.places.0' => 'Egypt',
-			'games.journey.places.1' => 'The way out of Egypt',
-			'games.journey.places.2' => 'The Red Sea',
 			_ => null,
 		} ?? switch (path) {
+			'games.journey.places.1' => 'The way out of Egypt',
+			'games.journey.places.2' => 'The Red Sea',
 			'games.journey.places.3' => 'Elim',
 			'games.journey.places.4' => 'Rephidim',
 			'games.journey.places.5' => 'Sinai',

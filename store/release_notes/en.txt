@@ -1,7 +1,9 @@
 What's new in CMFI Connect
-• Your data kept on your account: Bible, meditations, hymns, fasts, souls you follow
-• Search the whole app from the magnifier on the home screen
-• "Your year with God" comes to life
-• Bible: NIV and more versions, a clearer list
-• Home: the latest teachings first, marked "New"
+• Bible: listen to it in audio (French voice by Trésorsonore) and a new home to study it
+• Bible dictionary, Greek and Hebrew word by word
+• Search verses by theme
+• Invite your friends and your disciples
+• Notifications with pictures on iPhone
+• New tab bar on iPhone
+• Shares now carry the Android and iPhone links of the app
 • Fixes

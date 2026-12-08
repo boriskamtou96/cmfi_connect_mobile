@@ -3,7 +3,9 @@
     "name": "CMFI Connect",
     "tagline": "साथ मिलकर बढ़ना, हर दिन।",
     "languageName": "हिन्दी",
-    "shareInvite": "CMFI Connect ऐप डाउनलोड करो: {url}"
+    "shareInvite": "CMFI Connect ऐप डाउनलोड करो",
+    "shareOnApp": "CMFI Connect पर {what}",
+    "shareStores": "Android: {android}\niPhone: {ios}"
   },
   "common": {
     "retry": "फिर से कोशिश करो",

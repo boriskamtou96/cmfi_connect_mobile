@@ -3,7 +3,9 @@
     "name": "CMFI Connect",
     "tagline": "ننمو معًا، كل يوم.",
     "languageName": "العربية",
-    "shareInvite": "حمّل تطبيق CMFI Connect: {url}"
+    "shareInvite": "حمّل تطبيق CMFI Connect",
+    "shareOnApp": "{what} على CMFI Connect",
+    "shareStores": "أندرويد: {android}\nآيفون: {ios}"
   },
   "common": {
     "retry": "إعادة المحاولة",

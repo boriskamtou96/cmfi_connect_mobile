@@ -110,7 +110,10 @@ void main() {
     final shared = app.share.texts.single;
     expect(shared, contains('Fidèle dans la dîme : oui'));
     expect(shared, isNot(contains('FCFA')), reason: 'amounts off by default');
-    expect(shared.trimRight(), endsWith('https://cmfi-connect.com'));
+    expect(
+      shared.trimRight(),
+      endsWith('iPhone : https://apps.apple.com/app/id6826900337'),
+    );
   });
 
   testWidgets('with the amounts on, the text carries them', (tester) async {

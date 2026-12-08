@@ -111,7 +111,9 @@ class _Translations$app$hi extends Translations$app$fr {
 	@override String get name => 'CMFI Connect';
 	@override String get tagline => 'साथ मिलकर बढ़ना, हर दिन।';
 	@override String get languageName => 'हिन्दी';
-	@override String shareInvite({required Object url}) => 'CMFI Connect ऐप डाउनलोड करो: ${url}';
+	@override String get shareInvite => 'CMFI Connect ऐप डाउनलोड करो';
+	@override String shareOnApp({required Object what}) => 'CMFI Connect पर ${what}';
+	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
 }
 
 // Path: common
@@ -6220,7 +6222,9 @@ extension on TranslationsHi {
 			'app.name' => 'CMFI Connect',
 			'app.tagline' => 'साथ मिलकर बढ़ना, हर दिन।',
 			'app.languageName' => 'हिन्दी',
-			'app.shareInvite' => ({required Object url}) => 'CMFI Connect ऐप डाउनलोड करो: ${url}',
+			'app.shareInvite' => 'CMFI Connect ऐप डाउनलोड करो',
+			'app.shareOnApp' => ({required Object what}) => 'CMFI Connect पर ${what}',
+			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
 			'common.retry' => 'फिर से कोशिश करो',
 			'common.cancel' => 'रद्द करो',
 			'common.save' => 'सेव करो',
@@ -6727,10 +6731,10 @@ extension on TranslationsHi {
 			'newItem.measuresKept' => 'यह क्या मापता है, वह नहीं बदलता: पहले भरे गए दिन उसे रखते हैं।',
 			'more.title' => 'और',
 			'more.editProfile' => 'प्रोफ़ाइल बदलो',
-			'more.community' => 'समुदाय',
-			'more.events' => 'कार्यक्रम',
 			_ => null,
 		} ?? switch (path) {
+			'more.community' => 'समुदाय',
+			'more.events' => 'कार्यक्रम',
 			'more.reports' => 'दैनिक रिपोर्ट',
 			'more.myItems' => 'मेरे आइटम',
 			'more.app' => 'ऐप',
@@ -7241,10 +7245,10 @@ extension on TranslationsHi {
 			'premium.nudge.close' => 'छिपाओ',
 			'premium.preview' => 'Premium के साथ तुम्हारे लक्ष्यों की झलक',
 			'premium.renewal.line' => ({required Object date, required Object phone}) => 'अपने-आप नवीनीकरण: अगला भुगतान अनुरोध ${date} को, ${phone} पर।',
-			'premium.renewal.stop' => 'नवीनीकरण रोकें',
-			'premium.renewal.stopTitle' => 'नवीनीकरण रोकें?',
 			_ => null,
 		} ?? switch (path) {
+			'premium.renewal.stop' => 'नवीनीकरण रोकें',
+			'premium.renewal.stopTitle' => 'नवीनीकरण रोकें?',
 			'premium.renewal.stopText' => 'अब कोई भुगतान अनुरोध नहीं भेजा जाएगा। Premium अवधि के अंत तक जारी रहेगा।',
 			'premium.renewal.stopConfirm' => 'रोकें',
 			'premium.renewal.stopped' => 'अपने-आप नवीनीकरण रोक दिया गया।',
@@ -7755,10 +7759,10 @@ extension on TranslationsHi {
 			'bible.colors.blue' => 'नीले',
 			'bible.colors.pink' => 'गुलाबी',
 			'bible.removeHighlight' => 'रंग हटाएँ',
-			'bible.addFavorite' => 'मेरे पद में सहेजें',
-			'bible.removeFavorite' => 'मेरे पद से हटाएँ',
 			_ => null,
 		} ?? switch (path) {
+			'bible.addFavorite' => 'मेरे पद में सहेजें',
+			'bible.removeFavorite' => 'मेरे पद से हटाएँ',
 			'bible.favoriteAdded' => 'मेरे पद में सहेजा गया',
 			'bible.favoriteRemoved' => 'मेरे पद से हटाया गया',
 			'bible.copy' => 'कॉपी करें',
@@ -8269,10 +8273,10 @@ extension on TranslationsHi {
 			'biblePlan.todayDone' => 'आज का पठन पूरा हुआ। शाबाश!',
 			'biblePlan.read' => 'पढ़ें',
 			'biblePlan.behind' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दिन पीछे', other: '${n} दिन पीछे', ), 
-			'biblePlan.catchUp' => 'पीछे छूटे अध्याय देखने के लिए यहाँ छुओ।',
-			'biblePlan.catchUpShort' => 'पूरा करो',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.catchUp' => 'पीछे छूटे अध्याय देखने के लिए यहाँ छुओ।',
+			'biblePlan.catchUpShort' => 'पूरा करो',
 			'biblePlan.chaptersRead' => ({required Object total, required Object read}) => '${total} में से ${read} अध्याय',
 			'biblePlan.late' => 'पीछे छूटे',
 			'biblePlan.upcoming' => 'आने वाले',
@@ -8783,10 +8787,10 @@ extension on TranslationsHi {
 			'finances.plan.titheToGive' => 'इस महीने देना है',
 			'finances.plan.planned' => 'तय',
 			'finances.plan.spent' => 'ख़र्च',
-			'finances.plan.left' => 'बाक़ी',
-			'finances.plan.note' => ({required Object amount}) => '${amount} लिखो',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.left' => 'बाक़ी',
+			'finances.plan.note' => ({required Object amount}) => '${amount} लिखो',
 			'finances.plan.noteAmount' => 'एक राशि लिखो',
 			'finances.plan.editEnvelope' => 'लिफ़ाफ़ा बदलो',
 			'finances.plan.changePercent' => 'प्रतिशत बदलो',
@@ -9297,10 +9301,10 @@ extension on TranslationsHi {
 			'games.journey.places.8' => 'मोआब के अराबा',
 			'games.journey.places.9' => 'यरदन',
 			'games.journey.places.10' => 'यरीहो',
-			'games.journey.places.11' => 'कनान',
-			'games.journey.stories.0' => 'मिस्र में दास बना इस्राएल पुकारता है, और परमेश्वर सुनता है।',
 			_ => null,
 		} ?? switch (path) {
+			'games.journey.places.11' => 'कनान',
+			'games.journey.stories.0' => 'मिस्र में दास बना इस्राएल पुकारता है, और परमेश्वर सुनता है।',
 			'games.journey.stories.1' => 'फसह की रात यहोवा अपनी प्रजा को निकाल लाता है।',
 			'games.journey.stories.2' => 'समुद्र दो भाग हो जाता है: इस्राएल सूखी भूमि पर पार होता है।',
 			'games.journey.stories.3' => 'प्यास के बाद, पानी के बारह सोते और खजूर के सत्तर पेड़।',

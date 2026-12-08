@@ -111,7 +111,9 @@ class _Translations$app$ar extends Translations$app$fr {
 	@override String get name => 'CMFI Connect';
 	@override String get tagline => 'ننمو معًا، كل يوم.';
 	@override String get languageName => 'العربية';
-	@override String shareInvite({required Object url}) => 'حمّل تطبيق CMFI Connect: ${url}';
+	@override String get shareInvite => 'حمّل تطبيق CMFI Connect';
+	@override String shareOnApp({required Object what}) => '${what} على CMFI Connect';
+	@override String shareStores({required Object android, required Object ios}) => 'أندرويد: ${android}\nآيفون: ${ios}';
 }
 
 // Path: common
@@ -6792,7 +6794,9 @@ extension on TranslationsAr {
 			'app.name' => 'CMFI Connect',
 			'app.tagline' => 'ننمو معًا، كل يوم.',
 			'app.languageName' => 'العربية',
-			'app.shareInvite' => ({required Object url}) => 'حمّل تطبيق CMFI Connect: ${url}',
+			'app.shareInvite' => 'حمّل تطبيق CMFI Connect',
+			'app.shareOnApp' => ({required Object what}) => '${what} على CMFI Connect',
+			'app.shareStores' => ({required Object android, required Object ios}) => 'أندرويد: ${android}\nآيفون: ${ios}',
 			'common.retry' => 'إعادة المحاولة',
 			'common.cancel' => 'إلغاء',
 			'common.save' => 'حفظ',
@@ -7299,10 +7303,10 @@ extension on TranslationsAr {
 			'newItem.measuresKept' => 'ما يقيسه لا يتغير: الأيام المملوءة سابقًا تحتفظ به.',
 			'more.title' => 'المزيد',
 			'more.editProfile' => 'تعديل ملفي الشخصي',
-			'more.community' => 'المجتمع',
-			'more.events' => 'الفعاليات',
 			_ => null,
 		} ?? switch (path) {
+			'more.community' => 'المجتمع',
+			'more.events' => 'الفعاليات',
 			'more.reports' => 'التقرير',
 			'more.myItems' => 'عناصري',
 			'more.app' => 'التطبيق',
@@ -7813,10 +7817,10 @@ extension on TranslationsAr {
 			'premium.nudge.close' => 'إخفاء',
 			'premium.preview' => 'معاينة أهدافك مع Premium',
 			'premium.renewal.line' => ({required Object date, required Object phone}) => 'التجديد التلقائي: طلب الدفع التالي في ${date}، إلى ${phone}.',
-			'premium.renewal.stop' => 'إيقاف التجديد',
-			'premium.renewal.stopTitle' => 'إيقاف التجديد؟',
 			_ => null,
 		} ?? switch (path) {
+			'premium.renewal.stop' => 'إيقاف التجديد',
+			'premium.renewal.stopTitle' => 'إيقاف التجديد؟',
 			'premium.renewal.stopText' => 'لن يُرسل أي طلب دفع بعد الآن. يستمر Premium حتى نهاية الفترة.',
 			'premium.renewal.stopConfirm' => 'إيقاف',
 			'premium.renewal.stopped' => 'تم إيقاف التجديد التلقائي.',
@@ -8327,10 +8331,10 @@ extension on TranslationsAr {
 			'bible.colors.blue' => 'الأزرق',
 			'bible.colors.pink' => 'الوردي',
 			'bible.removeHighlight' => 'إزالة اللون',
-			'bible.addFavorite' => 'حفظ في آياتي',
-			'bible.removeFavorite' => 'إزالة من آياتي',
 			_ => null,
 		} ?? switch (path) {
+			'bible.addFavorite' => 'حفظ في آياتي',
+			'bible.removeFavorite' => 'إزالة من آياتي',
 			'bible.favoriteAdded' => 'حُفظت في آياتي',
 			'bible.favoriteRemoved' => 'أُزيلت من آياتي',
 			'bible.copy' => 'نسخ',
@@ -8841,10 +8845,10 @@ extension on TranslationsAr {
 			'biblePlan.todayDone' => 'تمت قراءة اليوم. أحسنت!',
 			'biblePlan.read' => 'اقرأ',
 			'biblePlan.behind' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'تأخر ${n} يوم', one: 'تأخر يوم واحد', two: 'تأخر يومين', few: 'تأخر ${n} أيام', many: 'تأخر ${n} يومًا', other: 'تأخر ${n} يوم', ), 
-			'biblePlan.catchUp' => 'المس هنا لترى الأصحاحات التي عليك استدراكها.',
-			'biblePlan.catchUpShort' => 'استدراك',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.catchUp' => 'المس هنا لترى الأصحاحات التي عليك استدراكها.',
+			'biblePlan.catchUpShort' => 'استدراك',
 			'biblePlan.chaptersRead' => ({required Object read, required Object total}) => '${read} من ${total} أصحاحًا',
 			'biblePlan.late' => 'متأخر',
 			'biblePlan.upcoming' => 'القادم',
@@ -9355,10 +9359,10 @@ extension on TranslationsAr {
 			'finances.plan.titheToGive' => 'للعطاء هذا الشهر',
 			'finances.plan.planned' => 'المخطط',
 			'finances.plan.spent' => 'المصروف',
-			'finances.plan.left' => 'الباقي',
-			'finances.plan.note' => ({required Object amount}) => 'سجِّل ${amount}',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.left' => 'الباقي',
+			'finances.plan.note' => ({required Object amount}) => 'سجِّل ${amount}',
 			'finances.plan.noteAmount' => 'سجِّل مبلغًا',
 			'finances.plan.editEnvelope' => 'تعديل الظرف',
 			'finances.plan.changePercent' => 'تغيير النسبة',
@@ -9869,10 +9873,10 @@ extension on TranslationsAr {
 			'games.journey.places.2' => 'البحر الأحمر',
 			'games.journey.places.3' => 'إيليم',
 			'games.journey.places.4' => 'رفيديم',
-			'games.journey.places.5' => 'سيناء',
-			'games.journey.places.6' => 'خيمة الاجتماع',
 			_ => null,
 		} ?? switch (path) {
+			'games.journey.places.5' => 'سيناء',
+			'games.journey.places.6' => 'خيمة الاجتماع',
 			'games.journey.places.7' => 'قادش',
 			'games.journey.places.8' => 'عربات موآب',
 			'games.journey.places.9' => 'الأردن',

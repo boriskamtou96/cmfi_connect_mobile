@@ -47,6 +47,7 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$de auth = _Translations$auth$de._(_root);
 	@override late final _Translations$countries$de countries = _Translations$countries$de._(_root);
 	@override late final _Translations$nav$de nav = _Translations$nav$de._(_root);
+	@override late final _Translations$globalSearch$de globalSearch = _Translations$globalSearch$de._(_root);
 	@override late final _Translations$home$de home = _Translations$home$de._(_root);
 	@override late final _Translations$reports$de reports = _Translations$reports$de._(_root);
 	@override late final _Translations$reminder$de reminder = _Translations$reminder$de._(_root);
@@ -255,6 +256,27 @@ class _Translations$nav$de extends Translations$nav$fr {
 	@override String get bible => 'Bibel';
 	@override String get games => 'Spiele';
 	@override String get menu => 'Du';
+}
+
+// Path: globalSearch
+class _Translations$globalSearch$de extends Translations$globalSearch$fr {
+	_Translations$globalSearch$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get open => 'Suchen';
+	@override String get hint => 'Lied, Vers, Lehre…';
+	@override String get tip => 'Durchsuche die ganze App: Lieder, Bibel, Lehren, Dokumente, Veranstaltungen, Gebetsanliegen und Seiten.';
+	@override String get recent => 'Letzte Suchen';
+	@override String get clearRecent => 'Alle löschen';
+	@override String removeRecent({required Object query}) => '„${query}“ entfernen';
+	@override String get all => 'Alle';
+	@override late final _Translations$globalSearch$kinds$de kinds = _Translations$globalSearch$kinds$de._(_root);
+	@override String get seeAll => 'Alle anzeigen';
+	@override String none({required Object query}) => 'Nichts gefunden für „${query}“.';
+	@override String get offline => 'Offline: Dieser Teil kommt mit dem Netz zurück.';
+	@override String get offlineKept => 'Offline: nur heruntergeladene Botschaften.';
 }
 
 // Path: home
@@ -2829,6 +2851,22 @@ class _Translations$auth$change$de extends Translations$auth$change$fr {
 	@override String get submit => 'Speichern';
 	@override String get done => 'Passwort gespeichert.';
 	@override String get wrongCurrent => 'Das aktuelle Passwort ist nicht richtig.';
+}
+
+// Path: globalSearch.kinds
+class _Translations$globalSearch$kinds$de extends Translations$globalSearch$kinds$fr {
+	_Translations$globalSearch$kinds$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get pages => 'Seiten';
+	@override String get bible => 'Bibel';
+	@override String get hymns => 'Lieder';
+	@override String get teachings => 'Lehren';
+	@override String get documents => 'Dokumente';
+	@override String get events => 'Veranstaltungen';
+	@override String get prayer => 'Gebetsanliegen';
 }
 
 // Path: reports.tabs
@@ -6259,6 +6297,24 @@ extension on TranslationsDe {
 			'nav.bible' => 'Bibel',
 			'nav.games' => 'Spiele',
 			'nav.menu' => 'Du',
+			'globalSearch.open' => 'Suchen',
+			'globalSearch.hint' => 'Lied, Vers, Lehre…',
+			'globalSearch.tip' => 'Durchsuche die ganze App: Lieder, Bibel, Lehren, Dokumente, Veranstaltungen, Gebetsanliegen und Seiten.',
+			'globalSearch.recent' => 'Letzte Suchen',
+			'globalSearch.clearRecent' => 'Alle löschen',
+			'globalSearch.removeRecent' => ({required Object query}) => '„${query}“ entfernen',
+			'globalSearch.all' => 'Alle',
+			'globalSearch.kinds.pages' => 'Seiten',
+			'globalSearch.kinds.bible' => 'Bibel',
+			'globalSearch.kinds.hymns' => 'Lieder',
+			'globalSearch.kinds.teachings' => 'Lehren',
+			'globalSearch.kinds.documents' => 'Dokumente',
+			'globalSearch.kinds.events' => 'Veranstaltungen',
+			'globalSearch.kinds.prayer' => 'Gebetsanliegen',
+			'globalSearch.seeAll' => 'Alle anzeigen',
+			'globalSearch.none' => ({required Object query}) => 'Nichts gefunden für „${query}“.',
+			'globalSearch.offline' => 'Offline: Dieser Teil kommt mit dem Netz zurück.',
+			'globalSearch.offlineKept' => 'Offline: nur heruntergeladene Botschaften.',
 			'home.greeting' => ({required Object name}) => 'Hallo ${name}',
 			'home.greetingNoName' => 'Hallo',
 			'home.progress' => ({required Object filled, required Object total}) => '${filled} von ${total}',
@@ -6544,6 +6600,8 @@ extension on TranslationsDe {
 			'more.editProfile' => 'Profil bearbeiten',
 			'more.community' => 'Gemeinschaft',
 			'more.events' => 'Veranstaltungen',
+			_ => null,
+		} ?? switch (path) {
 			'more.reports' => 'Tagesbericht',
 			'more.myItems' => 'Meine Elemente',
 			'more.app' => 'App',
@@ -6562,8 +6620,6 @@ extension on TranslationsDe {
 			'more.logoutPendingTitle' => 'Noch nicht gesendete Tage',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} ohne Netz gespeicherter Tag wurde noch nicht gesendet. Wenn du dich jetzt abmeldest, geht er verloren.', other: '${n} ohne Netz gespeicherte Tage wurden noch nicht gesendet. Wenn du dich jetzt abmeldest, gehen sie verloren.', ), 
 			'more.logoutAnyway' => 'Trotzdem abmelden',
-			_ => null,
-		} ?? switch (path) {
 			'more.admin' => 'Verwaltung',
 			'more.staff' => 'Team und Rollen',
 			'more.manageEvents' => 'Veranstaltungen verwalten',
@@ -7058,6 +7114,8 @@ extension on TranslationsDe {
 			'premium.renewal.stopTitle' => 'Verlängerung beenden?',
 			'premium.renewal.stopText' => 'Es werden keine Zahlungsanfragen mehr gesendet. Premium läuft bis zum Ende des Zeitraums weiter.',
 			'premium.renewal.stopConfirm' => 'Beenden',
+			_ => null,
+		} ?? switch (path) {
 			'premium.renewal.stopped' => 'Automatische Verlängerung beendet.',
 			'premium.devCancel' => 'Abo kündigen (dev)',
 			'premium.devCancelTitle' => 'Abo kündigen',
@@ -7076,8 +7134,6 @@ extension on TranslationsDe {
 			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '${price} im Jahr, nur ${perMonth} im Monat',
 			'premium.welcome.subscribeAt' => ({required Object price}) => 'Abonnieren · ${price}',
 			'premium.welcome.later' => 'Später',
-			_ => null,
-		} ?? switch (path) {
 			'premium.welcome.yearText' => 'Deine Treue und deine Höhepunkte, zum Aufbewahren.',
 			'premium.welcome.statsText' => 'Wie sie wachsen, Woche für Woche.',
 			'premium.welcome.offlineText' => 'Hör die Botschaften überall.',
@@ -7572,6 +7628,8 @@ extension on TranslationsDe {
 			'bible.spread' => 'Wo dieses Wort vorkommt',
 			'bible.forms' => 'Gefundene Formen',
 			'bible.bookCount' => ({required Object book, required Object n}) => '${book}: ${n}',
+			_ => null,
+		} ?? switch (path) {
 			'bible.allBooks' => 'Alle Bücher',
 			'bible.pickWord' => 'Wähle ein Wort',
 			'bible.pickWordHelp' => 'Die Konkordanz zeigt jeden Vers, in dem es vorkommt.',
@@ -7590,8 +7648,6 @@ extension on TranslationsDe {
 			'bible.listen.families.apostolic' => 'Apostelgeschichte und Briefe',
 			'bible.listen.families.revelation' => 'Offenbarung',
 			'bible.listen.back15' => '15 Sekunden zurück',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.forward15' => '15 Sekunden vor',
 			'bible.listen.previousChapter' => 'Vorheriges Kapitel',
 			'bible.listen.nextChapter' => 'Nächstes Kapitel',
@@ -8086,6 +8142,8 @@ extension on TranslationsDe {
 			'teachings.forward15' => '15 Sekunden vor',
 			'teachings.speed' => ({required Object speed}) => 'Geschwindigkeit ${speed}',
 			'teachings.recordedOn' => ({required Object date}) => 'Botschaft vom ${date}',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.moreSubtitle' => 'Predigten und Lehren zum Anhören',
 			'teachings.closePlayer' => 'Player schließen',
 			'teachings.downloadPremium' => 'Mit Premium herunterladen',
@@ -8104,8 +8162,6 @@ extension on TranslationsDe {
 			'teachings.showResults' => 'Anzeigen',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'Tag ${day}, Botschaft ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} Min.',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} Std. ${m}',
 			'teachings.left' => ({required Object time}) => 'Noch ${time}',
 			'teachings.nowPlaying' => 'Läuft',
@@ -8600,6 +8656,8 @@ extension on TranslationsDe {
 			'finances.advice.sourceWants' => 'Quelle: die 50/30/20-Regel von E. Warren und A. Warren Tyagi, „All Your Worth“ (2005).',
 			'finances.advice.sourceFood' => 'Ein gängiger Richtwert ohne einzelne Quelle.',
 			'finances.advice.disclaimer' => 'Das sind Richtwerte von Autoren, vor allem aus Nordamerika: Passe sie an deine Wirklichkeit an.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.give' => 'Geben',
 			'finances.advice.save' => 'Sparen',
 			'finances.advice.live' => 'Leben',
@@ -8618,8 +8676,6 @@ extension on TranslationsDe {
 			'finances.advice.over100' => ({required Object percent}) => 'Die Summe liegt über 100 %: Nimm ${percent} weg.',
 			'finances.advice.apply' => 'Übernehmen',
 			'finances.advice.applied' => 'Plan übernommen',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.needIncome' => 'Der empfohlene Plan verteilt das Einkommen des Monats: Trag zuerst deins ein.',
 			'finances.advice.noteIncome' => 'Mein Einkommen eintragen',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'Fester Betrag bleibt: ${amount}',
@@ -9114,6 +9170,8 @@ extension on TranslationsDe {
 			'tour.stepOf' => ({required Object n, required Object total}) => '${n}/${total}',
 			'tour.replay' => 'Vorstellung der Bereiche erneut zeigen',
 			'tour.replayText' => 'Jeder Bereich stellt sich wieder vor',
+			_ => null,
+		} ?? switch (path) {
 			'tour.replayed' => 'Erledigt: Jeder Bereich stellt sich bei deinem nächsten Besuch wieder vor.',
 			'tour.spaces.home' => 'Start',
 			'tour.spaces.reports' => 'Bericht',
@@ -9132,8 +9190,6 @@ extension on TranslationsDe {
 			'tour.steps.homeDay.title' => 'Dein Tag auf einen Blick',
 			'tour.steps.homeDay.text' => 'Der goldene Ring füllt sich mit deinem Tagesbericht. Daneben: deine Ziele, deine Gebetszeiten, deine Serie und die Tage deiner Woche.',
 			'tour.steps.homeReport.title' => 'Dein Bericht für heute',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.homeReport.text' => 'Beginne ihn hier oder mach dort weiter, wo du aufgehört hast. Er wird auch ohne Netz gespeichert.',
 			'tour.steps.homeShortcuts.title' => 'Lieder und Gebet',
 			'tour.steps.homeShortcuts.text' => 'Die Liederbücher der Gemeinschaft und deine 15-Minuten-Gebetszeiten sind nur einen Tipp entfernt.',

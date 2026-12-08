@@ -246,6 +246,28 @@
     "games": "Juegos",
     "menu": "Tú"
   },
+  "globalSearch": {
+    "open": "Buscar",
+    "hint": "Himno, versículo, enseñanza…",
+    "tip": "Busca en toda la app: himnos, Biblia, enseñanzas, documentos, eventos, motivos de oración y páginas.",
+    "recent": "Búsquedas recientes",
+    "clearRecent": "Borrar todo",
+    "removeRecent": "Quitar «{query}»",
+    "all": "Todo",
+    "kinds": {
+      "pages": "Páginas",
+      "bible": "Biblia",
+      "hymns": "Himnos",
+      "teachings": "Enseñanzas",
+      "documents": "Documentos",
+      "events": "Eventos",
+      "prayer": "Motivos de oración"
+    },
+    "seeAll": "Ver todo",
+    "none": "No se encontró nada para «{query}».",
+    "offline": "Sin conexión: esta parte volverá con la red.",
+    "offlineKept": "Sin conexión: solo los mensajes descargados."
+  },
   "home": {
     "greeting": "Hola, {name}",
     "greetingNoName": "Hola",

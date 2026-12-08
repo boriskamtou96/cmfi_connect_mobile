@@ -2684,6 +2684,22 @@ class RetreatSessionRouteArgs {
 }
 
 /// generated route for
+/// [SearchScreen]
+class SearchRoute extends PageRouteInfo<void> {
+  const SearchRoute({List<PageRouteInfo>? children})
+    : super(SearchRoute.name, initialChildren: children);
+
+  static const String name = 'SearchRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const SearchScreen();
+    },
+  );
+}
+
+/// generated route for
 /// [SeekFirstScreen]
 class SeekFirstRoute extends PageRouteInfo<void> {
   const SeekFirstRoute({List<PageRouteInfo>? children})

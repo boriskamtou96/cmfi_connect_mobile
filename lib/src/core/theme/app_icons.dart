@@ -107,6 +107,9 @@ abstract final class AppIcons {
   static const addCircle = PhosphorIconsRegular.plusCircle;
   static const remove = PhosphorIconsRegular.minus;
   static const search = PhosphorIconsRegular.magnifyingGlass;
+
+  /// A search made before (the recent searches of the global search).
+  static const recentSearch = PhosphorIconsRegular.clockCounterClockwise;
   static const retry = PhosphorIconsRegular.arrowClockwise;
   static const concordance = PhosphorIconsRegular.listMagnifyingGlass;
   static const share = PhosphorIconsRegular.export;

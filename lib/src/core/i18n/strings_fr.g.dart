@@ -49,6 +49,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$auth$fr auth = Translations$auth$fr.internal(_root);
 	late final Translations$countries$fr countries = Translations$countries$fr.internal(_root);
 	late final Translations$nav$fr nav = Translations$nav$fr.internal(_root);
+	late final Translations$globalSearch$fr globalSearch = Translations$globalSearch$fr.internal(_root);
 	late final Translations$home$fr home = Translations$home$fr.internal(_root);
 	late final Translations$reports$fr reports = Translations$reports$fr.internal(_root);
 	late final Translations$reminder$fr reminder = Translations$reminder$fr.internal(_root);
@@ -411,6 +412,50 @@ class Translations$nav$fr {
 
 	/// fr: 'Vous'
 	String get menu => 'Vous';
+}
+
+// Path: globalSearch
+class Translations$globalSearch$fr {
+	Translations$globalSearch$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Rechercher'
+	String get open => 'Rechercher';
+
+	/// fr: 'Cantique, verset, enseignement…'
+	String get hint => 'Cantique, verset, enseignement…';
+
+	/// fr: 'Cherche dans toute l'app : cantiques, Bible, enseignements, documents, évènements, sujets de prière et pages.'
+	String get tip => 'Cherche dans toute l\'app : cantiques, Bible, enseignements, documents, évènements, sujets de prière et pages.';
+
+	/// fr: 'Recherches récentes'
+	String get recent => 'Recherches récentes';
+
+	/// fr: 'Tout effacer'
+	String get clearRecent => 'Tout effacer';
+
+	/// fr: 'Retirer « {query} »'
+	String removeRecent({required Object query}) => 'Retirer « ${query} »';
+
+	/// fr: 'Tout'
+	String get all => 'Tout';
+
+	late final Translations$globalSearch$kinds$fr kinds = Translations$globalSearch$kinds$fr.internal(_root);
+
+	/// fr: 'Tout voir'
+	String get seeAll => 'Tout voir';
+
+	/// fr: 'Rien trouvé pour « {query} ».'
+	String none({required Object query}) => 'Rien trouvé pour « ${query} ».';
+
+	/// fr: 'Sans connexion : cette partie reviendra avec le réseau.'
+	String get offline => 'Sans connexion : cette partie reviendra avec le réseau.';
+
+	/// fr: 'Sans connexion : seulement les messages téléchargés.'
+	String get offlineKept => 'Sans connexion : seulement les messages téléchargés.';
 }
 
 // Path: home
@@ -6092,6 +6137,36 @@ class Translations$auth$change$fr {
 
 	/// fr: 'Le mot de passe actuel n'est pas le bon.'
 	String get wrongCurrent => 'Le mot de passe actuel n\'est pas le bon.';
+}
+
+// Path: globalSearch.kinds
+class Translations$globalSearch$kinds$fr {
+	Translations$globalSearch$kinds$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Pages'
+	String get pages => 'Pages';
+
+	/// fr: 'Bible'
+	String get bible => 'Bible';
+
+	/// fr: 'Cantiques'
+	String get hymns => 'Cantiques';
+
+	/// fr: 'Enseignements'
+	String get teachings => 'Enseignements';
+
+	/// fr: 'Documents'
+	String get documents => 'Documents';
+
+	/// fr: 'Évènements'
+	String get events => 'Évènements';
+
+	/// fr: 'Sujets de prière'
+	String get prayer => 'Sujets de prière';
 }
 
 // Path: reports.tabs
@@ -12137,6 +12212,24 @@ extension on Translations {
 			'nav.bible' => 'Bible',
 			'nav.games' => 'Jeux',
 			'nav.menu' => 'Vous',
+			'globalSearch.open' => 'Rechercher',
+			'globalSearch.hint' => 'Cantique, verset, enseignement…',
+			'globalSearch.tip' => 'Cherche dans toute l\'app : cantiques, Bible, enseignements, documents, évènements, sujets de prière et pages.',
+			'globalSearch.recent' => 'Recherches récentes',
+			'globalSearch.clearRecent' => 'Tout effacer',
+			'globalSearch.removeRecent' => ({required Object query}) => 'Retirer « ${query} »',
+			'globalSearch.all' => 'Tout',
+			'globalSearch.kinds.pages' => 'Pages',
+			'globalSearch.kinds.bible' => 'Bible',
+			'globalSearch.kinds.hymns' => 'Cantiques',
+			'globalSearch.kinds.teachings' => 'Enseignements',
+			'globalSearch.kinds.documents' => 'Documents',
+			'globalSearch.kinds.events' => 'Évènements',
+			'globalSearch.kinds.prayer' => 'Sujets de prière',
+			'globalSearch.seeAll' => 'Tout voir',
+			'globalSearch.none' => ({required Object query}) => 'Rien trouvé pour « ${query} ».',
+			'globalSearch.offline' => 'Sans connexion : cette partie reviendra avec le réseau.',
+			'globalSearch.offlineKept' => 'Sans connexion : seulement les messages téléchargés.',
 			'home.greeting' => ({required Object name}) => 'Bonjour ${name}',
 			'home.greetingNoName' => 'Bonjour',
 			'home.progress' => ({required Object filled, required Object total}) => '${filled} sur ${total}',
@@ -12422,6 +12515,8 @@ extension on Translations {
 			'more.editProfile' => 'Modifier mon profil',
 			'more.community' => 'Communauté',
 			'more.events' => 'Évènements',
+			_ => null,
+		} ?? switch (path) {
 			'more.reports' => 'Compte rendu',
 			'more.myItems' => 'Mes éléments',
 			'more.app' => 'Application',
@@ -12440,8 +12535,6 @@ extension on Translations {
 			'more.logoutPendingTitle' => 'Journées pas encore envoyées',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} journée enregistrée sans réseau n\'a pas encore été envoyée. Si tu te déconnectes maintenant, elle sera perdue.', other: '${n} journées enregistrées sans réseau n\'ont pas encore été envoyées. Si tu te déconnectes maintenant, elles seront perdues.', ), 
 			'more.logoutAnyway' => 'Me déconnecter',
-			_ => null,
-		} ?? switch (path) {
 			'more.admin' => 'Administration',
 			'more.staff' => 'Équipe et rôles',
 			'more.manageEvents' => 'Gérer les évènements',
@@ -12936,6 +13029,8 @@ extension on Translations {
 			'premium.renewal.stopTitle' => 'Arrêter le renouvellement ?',
 			'premium.renewal.stopText' => 'Plus aucune demande de paiement ne sera envoyée. Premium continue jusqu\'à la fin de la période.',
 			'premium.renewal.stopConfirm' => 'Arrêter',
+			_ => null,
+		} ?? switch (path) {
 			'premium.renewal.stopped' => 'Renouvellement automatique arrêté.',
 			'premium.devCancel' => 'Annuler la souscription (dev)',
 			'premium.devCancelTitle' => 'Annuler la souscription',
@@ -12954,8 +13049,6 @@ extension on Translations {
 			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '${price} par an, soit ${perMonth} par mois',
 			'premium.welcome.subscribeAt' => ({required Object price}) => 'S\'abonner · ${price}',
 			'premium.welcome.later' => 'Plus tard',
-			_ => null,
-		} ?? switch (path) {
 			'premium.welcome.yearText' => 'Ta fidélité et tes moments forts, à garder.',
 			'premium.welcome.statsText' => 'Leur évolution, semaine après semaine.',
 			'premium.welcome.offlineText' => 'Écoute les messages partout.',
@@ -13450,6 +13543,8 @@ extension on Translations {
 			'bible.spread' => 'Où ce mot apparaît',
 			'bible.forms' => 'Formes trouvées',
 			'bible.bookCount' => ({required Object book, required Object n}) => '${book} : ${n}',
+			_ => null,
+		} ?? switch (path) {
 			'bible.allBooks' => 'Tous les livres',
 			'bible.pickWord' => 'Choisis un mot',
 			'bible.pickWordHelp' => 'La concordance montre tous les versets où il apparaît.',
@@ -13468,8 +13563,6 @@ extension on Translations {
 			'bible.listen.families.apostolic' => 'Actes et Épîtres',
 			'bible.listen.families.revelation' => 'Apocalypse',
 			'bible.listen.back15' => 'Reculer de 15 secondes',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.forward15' => 'Avancer de 15 secondes',
 			'bible.listen.previousChapter' => 'Chapitre précédent',
 			'bible.listen.nextChapter' => 'Chapitre suivant',
@@ -13964,6 +14057,8 @@ extension on Translations {
 			'teachings.forward15' => 'Avancer de 15 secondes',
 			'teachings.speed' => ({required Object speed}) => 'Vitesse ${speed}',
 			'teachings.recordedOn' => ({required Object date}) => 'Message du ${date}',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.moreSubtitle' => 'Prédications et enseignements à écouter',
 			'teachings.closePlayer' => 'Fermer le lecteur',
 			'teachings.downloadPremium' => 'Télécharger avec Premium',
@@ -13982,8 +14077,6 @@ extension on Translations {
 			'teachings.showResults' => 'Afficher',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'Jour ${day}, message ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} min',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} h ${m}',
 			'teachings.left' => ({required Object time}) => 'Reste ${time}',
 			'teachings.nowPlaying' => 'En cours',
@@ -14478,6 +14571,8 @@ extension on Translations {
 			'finances.advice.sourceWants' => 'Source : la règle 50/30/20 d\'E. Warren et A. Warren Tyagi, « All Your Worth » (2005).',
 			'finances.advice.sourceFood' => 'Repère courant, sans source unique.',
 			'finances.advice.disclaimer' => 'Ce sont des repères d\'auteurs, surtout nord-américains : adapte-les à ta réalité.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.give' => 'Donner',
 			'finances.advice.save' => 'Épargner',
 			'finances.advice.live' => 'Vivre',
@@ -14496,8 +14591,6 @@ extension on Translations {
 			'finances.advice.over100' => ({required Object percent}) => 'Le total dépasse 100 % : retire ${percent}.',
 			'finances.advice.apply' => 'Appliquer',
 			'finances.advice.applied' => 'Plan appliqué',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.needIncome' => 'Le plan conseillé répartit le revenu du mois : note d\'abord le tien.',
 			'finances.advice.noteIncome' => 'Noter mon revenu',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'Montant fixe gardé : ${amount}',
@@ -14992,6 +15085,8 @@ extension on Translations {
 			'donation.waitingCard' => 'Saisis ta carte sur la page de paiement sécurisée. Ton don se confirme ici dès que le paiement est reçu.',
 			'donation.thanksTitle' => 'Merci pour ton don !',
 			'donation.thanksText' => ({required Object amount}) => 'Ton don de ${amount} est bien reçu. Que le Seigneur te le rende au centuple.',
+			_ => null,
+		} ?? switch (path) {
 			'donation.verse' => '« Dieu aime celui qui donne avec joie. » (2 Corinthiens 9.7)',
 			'donation.done' => 'Terminer',
 			'tour.skip' => 'Passer',
@@ -15010,8 +15105,6 @@ extension on Translations {
 			'tour.spaces.hymns' => 'Cantiques',
 			'tour.spaces.teachings' => 'Enseignements',
 			'tour.spaces.ministry' => 'Notre ministère',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.events' => 'Évènements',
 			'tour.spaces.donate' => 'Faire un don',
 			'tour.spaces.premium' => 'Premium',

@@ -246,6 +246,28 @@
     "games": "游戏",
     "menu": "你"
   },
+  "globalSearch": {
+    "open": "搜索",
+    "hint": "诗歌、经文、教导…",
+    "tip": "在整个应用中搜索：诗歌、圣经、教导、文件、活动、代祷事项和页面。",
+    "recent": "最近搜索",
+    "clearRecent": "全部清除",
+    "removeRecent": "移除“{query}”",
+    "all": "全部",
+    "kinds": {
+      "pages": "页面",
+      "bible": "圣经",
+      "hymns": "诗歌",
+      "teachings": "教导",
+      "documents": "文件",
+      "events": "活动",
+      "prayer": "代祷事项"
+    },
+    "seeAll": "查看全部",
+    "none": "没有找到“{query}”的结果。",
+    "offline": "未联网：联网后这部分会回来。",
+    "offlineKept": "未联网：只显示已下载的信息。"
+  },
   "home": {
     "greeting": "你好，{name}",
     "greetingNoName": "你好",

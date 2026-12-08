@@ -2391,6 +2391,16 @@
     "goalsLead": "Tes objectifs",
     "goalsReached": "atteints en moyenne",
     "bestMonth": "Ton meilleur mois : {month} · {percent}",
+    "yearWordLead": "Ton mot de l'année",
+    "yearWords": {
+      "faithfulness": "Fidélité",
+      "prayer": "Prière",
+      "word": "Parole",
+      "consecration": "Consécration",
+      "perseverance": "Persévérance",
+      "beginning": "Commencement"
+    },
+    "yearWordGoals": "{percent} de tes objectifs atteints",
     "summaryTitle": "Mon année avec Dieu",
     "statDays": "jours remplis",
     "statStreak(plural, param=n)": {

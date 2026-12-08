@@ -3046,6 +3046,14 @@ class Translations$yearStory$fr {
 	/// fr: 'Ton meilleur mois : {month} · {percent}'
 	String bestMonth({required Object month, required Object percent}) => 'Ton meilleur mois : ${month} · ${percent}';
 
+	/// fr: 'Ton mot de l'année'
+	String get yearWordLead => 'Ton mot de l\'année';
+
+	late final Translations$yearStory$yearWords$fr yearWords = Translations$yearStory$yearWords$fr.internal(_root);
+
+	/// fr: '{percent} de tes objectifs atteints'
+	String yearWordGoals({required Object percent}) => '${percent} de tes objectifs atteints';
+
 	/// fr: 'Mon année avec Dieu'
 	String get summaryTitle => 'Mon année avec Dieu';
 
@@ -8820,6 +8828,33 @@ class Translations$disciples$finances$fr {
 	String get separator => ', ';
 }
 
+// Path: yearStory.yearWords
+class Translations$yearStory$yearWords$fr {
+	Translations$yearStory$yearWords$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Fidélité'
+	String get faithfulness => 'Fidélité';
+
+	/// fr: 'Prière'
+	String get prayer => 'Prière';
+
+	/// fr: 'Parole'
+	String get word => 'Parole';
+
+	/// fr: 'Consécration'
+	String get consecration => 'Consécration';
+
+	/// fr: 'Persévérance'
+	String get perseverance => 'Persévérance';
+
+	/// fr: 'Commencement'
+	String get beginning => 'Commencement';
+}
+
 // Path: seekFirst.shield
 class Translations$seekFirst$shield$fr {
 	Translations$seekFirst$shield$fr.internal(this._root);
@@ -13801,6 +13836,14 @@ extension on Translations {
 			'yearStory.goalsLead' => 'Tes objectifs',
 			'yearStory.goalsReached' => 'atteints en moyenne',
 			'yearStory.bestMonth' => ({required Object month, required Object percent}) => 'Ton meilleur mois : ${month} · ${percent}',
+			'yearStory.yearWordLead' => 'Ton mot de l\'année',
+			'yearStory.yearWords.faithfulness' => 'Fidélité',
+			'yearStory.yearWords.prayer' => 'Prière',
+			'yearStory.yearWords.word' => 'Parole',
+			'yearStory.yearWords.consecration' => 'Consécration',
+			'yearStory.yearWords.perseverance' => 'Persévérance',
+			'yearStory.yearWords.beginning' => 'Commencement',
+			'yearStory.yearWordGoals' => ({required Object percent}) => '${percent} de tes objectifs atteints',
 			'yearStory.summaryTitle' => 'Mon année avec Dieu',
 			'yearStory.statDays' => 'jours remplis',
 			'yearStory.statStreak' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'jour d\'affilée, ton record', other: 'jours d\'affilée, ton record', ), 
@@ -13989,6 +14032,8 @@ extension on Translations {
 			'teachings.yearLabel' => 'Année',
 			'teachings.allYears' => 'Toutes les années',
 			'teachings.editionLabel' => 'Édition',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.allEditions' => 'Toutes les éditions',
 			'teachings.dayLabel' => 'Jour',
 			'teachings.allDays' => 'Tous les jours',
@@ -13997,8 +14042,6 @@ extension on Translations {
 			'teachings.showResults' => 'Afficher',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'Jour ${day}, message ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} min',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} h ${m}',
 			'teachings.left' => ({required Object time}) => 'Reste ${time}',
 			'teachings.nowPlaying' => 'En cours',
@@ -14508,6 +14551,8 @@ extension on Translations {
 			'finances.advice.saveMore' => ({required Object percent}) => 'Tu prévois d\'épargner moins de ${percent} : même un petit pas de plus compte.',
 			'finances.advice.understand' => 'Comprendre ces repères',
 			'finances.advice.offerTitle' => 'Un plan conseillé pour ton revenu ?',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.offerText' => 'Ton revenu réparti entre tes enveloppes d\'après des repères reconnus. Tu changes ce que tu veux avant d\'appliquer.',
 			'finances.advice.offerSee' => 'Voir le plan conseillé',
 			'finances.advice.offerLater' => 'Plus tard',
@@ -15022,6 +15067,8 @@ extension on Translations {
 			'tour.replayText' => 'Chaque espace se présente de nouveau',
 			'tour.replayed' => 'C\'est noté : chaque espace se présentera de nouveau à ta prochaine visite.',
 			'tour.spaces.home' => 'Accueil',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.reports' => 'Compte rendu',
 			'tour.spaces.games' => 'Jeux',
 			'tour.spaces.bible' => 'Bible',

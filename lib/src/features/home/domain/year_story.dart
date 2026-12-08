@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import '../../../core/utils/date_extensions.dart';
 import '../../bible/domain/memory_verse.dart';
 import '../../bible/domain/reading_plan.dart';
@@ -232,6 +234,38 @@ class YearStory {
   /// The same, month by month from January (null: a month not counted).
   final List<double?> monthlyGoals;
 
+  /// "Ton mot de l'année": what the year was most about (null: nothing
+  /// filled in). A member who came less than [YearWord.beginningDays] days
+  /// ago is at a beginning; otherwise the strongest of the traits wins, the
+  /// first one of [YearWord] on a tie.
+  YearWord? get word {
+    if (daysFilled == 0 || daysCounted == 0) {
+      return null;
+    }
+    if (startedDuring && daysCounted < YearWord.beginningDays) {
+      return YearWord.beginning;
+    }
+    double capped(double score) => score.clamp(0, 1).toDouble();
+    final scores = {
+      YearWord.faithfulness: capped(daysFilled / daysCounted),
+      // a retreat a day, or half an hour of prayer alone a day
+      YearWord.prayer: capped(
+        math.max(
+          retreats.length / daysCounted,
+          prayerMinutes / (30 * daysCounted),
+        ),
+      ),
+      // half of the Bible
+      YearWord.word: capped(bibleShare * 2),
+      // a day of fasting a week
+      YearWord.consecration: capped(fastDays / (daysCounted / 7)),
+      YearWord.perseverance: capped(goals ?? 0),
+    };
+    return scores.entries
+        .reduce((best, each) => each.value > best.value ? each : best)
+        .key;
+  }
+
   /// The month the goals went best, or null.
   ({int month, double goals})? get bestGoalsMonth {
     ({int month, double goals})? best;
@@ -242,6 +276,21 @@ class YearStory {
     }
     return best;
   }
+}
+
+/// "Ton mot de l'année" (a word, not a title: neither masculine nor
+/// feminine).
+enum YearWord {
+  faithfulness,
+  prayer,
+  word,
+  consecration,
+  perseverance,
+  beginning;
+
+  /// Under this many days counted, a member who began during the year is at
+  /// a beginning.
+  static const beginningDays = 60;
 }
 
 /// The year to show on the home screen: from 26 December to 31 January, the

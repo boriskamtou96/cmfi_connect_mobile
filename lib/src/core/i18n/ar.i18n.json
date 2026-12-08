@@ -2720,6 +2720,16 @@
     "goalsLead": "أهدافك",
     "goalsReached": "تحقّقت في المتوسط",
     "bestMonth": "أفضل شهر لك: {month} · {percent}",
+    "yearWordLead": "كلمتك لهذا العام",
+    "yearWords": {
+      "faithfulness": "الأمانة",
+      "prayer": "الصلاة",
+      "word": "الكلمة",
+      "consecration": "التكريس",
+      "perseverance": "المثابرة",
+      "beginning": "البداية"
+    },
+    "yearWordGoals": "تحقق {percent} من أهدافك",
     "summaryTitle": "عامي مع الله",
     "statDays": "أيام مملوءة",
     "statStreak(plural, param=n)": {

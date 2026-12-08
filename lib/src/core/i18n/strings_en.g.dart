@@ -1454,6 +1454,9 @@ class _Translations$yearStory$en extends Translations$yearStory$fr {
 	@override String get goalsLead => 'Your goals';
 	@override String get goalsReached => 'reached on average';
 	@override String bestMonth({required Object month, required Object percent}) => 'Your best month: ${month} · ${percent}';
+	@override String get yearWordLead => 'Your word of the year';
+	@override late final _Translations$yearStory$yearWords$en yearWords = _Translations$yearStory$yearWords$en._(_root);
+	@override String yearWordGoals({required Object percent}) => '${percent} of your goals reached';
 	@override String get summaryTitle => 'My year with God';
 	@override String get statDays => 'days filled in';
 	@override String statStreak({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
@@ -4143,6 +4146,21 @@ class _Translations$disciples$finances$en extends Translations$disciples$finance
 	@override String get tithe => 'tithe';
 	@override String get offering => 'offering';
 	@override String get separator => ', ';
+}
+
+// Path: yearStory.yearWords
+class _Translations$yearStory$yearWords$en extends Translations$yearStory$yearWords$fr {
+	_Translations$yearStory$yearWords$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get faithfulness => 'Faithfulness';
+	@override String get prayer => 'Prayer';
+	@override String get word => 'The Word';
+	@override String get consecration => 'Consecration';
+	@override String get perseverance => 'Perseverance';
+	@override String get beginning => 'A new beginning';
 }
 
 // Path: seekFirst.shield
@@ -7922,6 +7940,14 @@ extension on TranslationsEn {
 			'yearStory.goalsLead' => 'Your goals',
 			'yearStory.goalsReached' => 'reached on average',
 			'yearStory.bestMonth' => ({required Object month, required Object percent}) => 'Your best month: ${month} · ${percent}',
+			'yearStory.yearWordLead' => 'Your word of the year',
+			'yearStory.yearWords.faithfulness' => 'Faithfulness',
+			'yearStory.yearWords.prayer' => 'Prayer',
+			'yearStory.yearWords.word' => 'The Word',
+			'yearStory.yearWords.consecration' => 'Consecration',
+			'yearStory.yearWords.perseverance' => 'Perseverance',
+			'yearStory.yearWords.beginning' => 'A new beginning',
+			'yearStory.yearWordGoals' => ({required Object percent}) => '${percent} of your goals reached',
 			'yearStory.summaryTitle' => 'My year with God',
 			'yearStory.statDays' => 'days filled in',
 			'yearStory.statStreak' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'day in a row, your record', other: 'days in a row, your record', ), 
@@ -8110,6 +8136,8 @@ extension on TranslationsEn {
 			'teachings.yearLabel' => 'Year',
 			'teachings.allYears' => 'All years',
 			'teachings.editionLabel' => 'Edition',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.allEditions' => 'All editions',
 			'teachings.dayLabel' => 'Day',
 			'teachings.allDays' => 'All days',
@@ -8118,8 +8146,6 @@ extension on TranslationsEn {
 			'teachings.showResults' => 'Show',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'Day ${day}, message ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} min',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} h ${m}',
 			'teachings.left' => ({required Object time}) => '${time} left',
 			'teachings.nowPlaying' => 'Playing',
@@ -8629,6 +8655,8 @@ extension on TranslationsEn {
 			'finances.advice.saveMore' => ({required Object percent}) => 'You plan to save less than ${percent}: even one small step more counts.',
 			'finances.advice.understand' => 'Understand these benchmarks',
 			'finances.advice.offerTitle' => 'An advised plan for your income?',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.offerText' => 'Your income shared between your envelopes, following recognised benchmarks. You change what you want before applying.',
 			'finances.advice.offerSee' => 'See the advised plan',
 			'finances.advice.offerLater' => 'Later',
@@ -9143,6 +9171,8 @@ extension on TranslationsEn {
 			'tour.replayText' => 'Each space introduces itself again',
 			'tour.replayed' => 'Done: each space will introduce itself again on your next visit.',
 			'tour.spaces.home' => 'Home',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.reports' => 'Report',
 			'tour.spaces.games' => 'Games',
 			'tour.spaces.bible' => 'Bible',

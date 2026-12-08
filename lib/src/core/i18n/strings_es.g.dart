@@ -1453,6 +1453,9 @@ class _Translations$yearStory$es extends Translations$yearStory$fr {
 	@override String get goalsLead => 'Tus objetivos';
 	@override String get goalsReached => 'alcanzados en promedio';
 	@override String bestMonth({required Object month, required Object percent}) => 'Tu mejor mes: ${month} · ${percent}';
+	@override String get yearWordLead => 'Tu palabra del año';
+	@override late final _Translations$yearStory$yearWords$es yearWords = _Translations$yearStory$yearWords$es._(_root);
+	@override String yearWordGoals({required Object percent}) => '${percent} de tus objetivos alcanzados';
 	@override String get summaryTitle => 'Mi año con Dios';
 	@override String get statDays => 'días llenados';
 	@override String statStreak({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
@@ -4142,6 +4145,21 @@ class _Translations$disciples$finances$es extends Translations$disciples$finance
 	@override String get tithe => 'diezmo';
 	@override String get offering => 'ofrenda';
 	@override String get separator => ', ';
+}
+
+// Path: yearStory.yearWords
+class _Translations$yearStory$yearWords$es extends Translations$yearStory$yearWords$fr {
+	_Translations$yearStory$yearWords$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get faithfulness => 'Fidelidad';
+	@override String get prayer => 'Oración';
+	@override String get word => 'La Palabra';
+	@override String get consecration => 'Consagración';
+	@override String get perseverance => 'Perseverancia';
+	@override String get beginning => 'Un nuevo comienzo';
 }
 
 // Path: seekFirst.shield
@@ -7917,6 +7935,14 @@ extension on TranslationsEs {
 			'yearStory.goalsLead' => 'Tus objetivos',
 			'yearStory.goalsReached' => 'alcanzados en promedio',
 			'yearStory.bestMonth' => ({required Object month, required Object percent}) => 'Tu mejor mes: ${month} · ${percent}',
+			'yearStory.yearWordLead' => 'Tu palabra del año',
+			'yearStory.yearWords.faithfulness' => 'Fidelidad',
+			'yearStory.yearWords.prayer' => 'Oración',
+			'yearStory.yearWords.word' => 'La Palabra',
+			'yearStory.yearWords.consecration' => 'Consagración',
+			'yearStory.yearWords.perseverance' => 'Perseverancia',
+			'yearStory.yearWords.beginning' => 'Un nuevo comienzo',
+			'yearStory.yearWordGoals' => ({required Object percent}) => '${percent} de tus objetivos alcanzados',
 			'yearStory.summaryTitle' => 'Mi año con Dios',
 			'yearStory.statDays' => 'días llenados',
 			'yearStory.statStreak' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'día seguido, tu récord', other: 'días seguidos, tu récord', ), 
@@ -8105,6 +8131,8 @@ extension on TranslationsEs {
 			'teachings.yearLabel' => 'Año',
 			'teachings.allYears' => 'Todos los años',
 			'teachings.editionLabel' => 'Edición',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.allEditions' => 'Todas las ediciones',
 			'teachings.dayLabel' => 'Día',
 			'teachings.allDays' => 'Todos los días',
@@ -8113,8 +8141,6 @@ extension on TranslationsEs {
 			'teachings.showResults' => 'Mostrar',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'Día ${day}, mensaje ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} min',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} h ${m}',
 			'teachings.left' => ({required Object time}) => 'Quedan ${time}',
 			'teachings.nowPlaying' => 'En curso',
@@ -8624,6 +8650,8 @@ extension on TranslationsEs {
 			'finances.advice.saveMore' => ({required Object percent}) => 'Prevés ahorrar menos del ${percent}: hasta un pequeño paso más cuenta.',
 			'finances.advice.understand' => 'Entender estas referencias',
 			'finances.advice.offerTitle' => '¿Un plan aconsejado para tu ingreso?',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.offerText' => 'Tu ingreso repartido entre tus sobres según referencias reconocidas. Cambias lo que quieras antes de aplicarlo.',
 			'finances.advice.offerSee' => 'Ver el plan aconsejado',
 			'finances.advice.offerLater' => 'Más tarde',
@@ -9138,6 +9166,8 @@ extension on TranslationsEs {
 			'tour.spaces.games' => 'Juegos',
 			'tour.spaces.bible' => 'Biblia',
 			'tour.spaces.you' => 'Tú',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.prayer' => 'Oración',
 			'tour.spaces.hymns' => 'Himnos',
 			'tour.spaces.teachings' => 'Enseñanzas',

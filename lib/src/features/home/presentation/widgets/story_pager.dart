@@ -12,12 +12,14 @@ import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/widget_image.dart';
 import '../../../../core/widgets/app_toast.dart';
+import 'story_entrance.dart';
 
 /// Full-screen pages told like stories ("Ta semaine avec Dieu", "Ton année
 /// avec Dieu"). Each page goes on by itself after [pageDuration] (not with
 /// "reduce motion"); a tap on the right goes on, on the left goes back, a
 /// long press holds. The button at the bottom shares the page shown as an
-/// image (1080 px wide).
+/// image (1080 px wide), at the end of its entrance ([StoryEntrance]). A
+/// page comes in fading and rising a little ([AppMotion.slow]).
 class StoryPager extends HookConsumerWidget {
   const StoryPager({
     required this.length,
@@ -60,6 +62,8 @@ class StoryPager extends HookConsumerWidget {
     final reduced = AppMotion.reduced(context);
     final clock = useAnimationController(duration: pageDuration);
     final sharing = useState(false);
+    // fired before a page is shared: its entrance ends at once
+    final finish = useValueNotifier(0);
 
     void go(int delta) {
       final next = index.value + delta;
@@ -101,6 +105,9 @@ class StoryPager extends HookConsumerWidget {
       sharing.value = true;
       hold();
       try {
+        // the image shows the page as it ends, not halfway through
+        finish.value += 1;
+        await WidgetsBinding.instance.endOfFrame;
         final bytes = await pngOf(keys[index.value], width: 1080);
         await service.shareFile(
           bytes,
@@ -127,11 +134,30 @@ class StoryPager extends HookConsumerWidget {
       children: [
         // the page, as shared: its colors, the logo, what it tells
         Positioned.fill(
-          child: AnimatedSwitcher(
-            duration: AppMotion.of(context, AppMotion.medium),
-            child: RepaintBoundary(
-              key: keys[index.value],
-              child: pageBuilder(context, index.value),
+          child: StoryFinish(
+            signal: finish,
+            child: AnimatedSwitcher(
+              duration: AppMotion.of(context, AppMotion.slow),
+              transitionBuilder: (child, animation) => FadeTransition(
+                opacity: animation,
+                child: SlideTransition(
+                  position:
+                      Tween(
+                        begin: const Offset(0, 0.04),
+                        end: Offset.zero,
+                      ).animate(
+                        CurvedAnimation(
+                          parent: animation,
+                          curve: AppMotion.emphasized,
+                        ),
+                      ),
+                  child: child,
+                ),
+              ),
+              child: RepaintBoundary(
+                key: keys[index.value],
+                child: StoryEntrance(child: pageBuilder(context, index.value)),
+              ),
             ),
           ),
         ),

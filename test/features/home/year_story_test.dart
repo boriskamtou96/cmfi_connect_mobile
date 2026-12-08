@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/core/services/local_notifications.dart';
+import 'package:cmfi_connect/src/core/theme/app_motion.dart';
 import 'package:cmfi_connect/src/core/utils/date_extensions.dart';
 import 'package:cmfi_connect/src/features/bible/domain/memory_verse.dart';
 import 'package:cmfi_connect/src/features/home/domain/year_story.dart';
@@ -10,6 +11,7 @@ import 'package:cmfi_connect/src/features/reports/domain/activity_type.dart';
 import 'package:cmfi_connect/src/features/reports/domain/daily_report.dart';
 import 'package:cmfi_connect/src/features/reports/domain/report_goal.dart';
 import 'package:cmfi_connect/src/routing/app_router.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
@@ -241,6 +243,80 @@ void main() {
     });
   });
 
+  group('the word of the year', () {
+    YearStory story({
+      DateTime? start,
+      int daysCounted = 100,
+      int daysFilled = 50,
+      int retreats = 0,
+      int prayerMinutes = 0,
+      int chapters = 0,
+      int fasts = 0,
+      double? goals,
+    }) => YearStory(
+      year: 2026,
+      start: start ?? DateTime(2026),
+      end: DateTime(2026, 12, 31),
+      daysCounted: daysCounted,
+      daysFilled: daysFilled,
+      bestStreak: 0,
+      monthDays: List.filled(12, 0),
+      retreats: [
+        for (var i = 0; i < retreats; i++)
+          RetreatRecord(day: DateTime(2026, 3), moment: RetreatMoment.morning),
+      ],
+      prayerMinutes: prayerMinutes,
+      chapters: chapters,
+      versesKnown: 0,
+      versesLearning: 0,
+      fullFasts: fasts,
+      partialFasts: 0,
+      monthlyGoals: List.filled(12, null),
+      goals: goals,
+    );
+
+    test('nothing filled in: no word', () {
+      expect(story(daysFilled: 0).word, isNull);
+    });
+
+    test('faithfulness, the days filled in', () {
+      expect(story(daysFilled: 90).word, YearWord.faithfulness);
+    });
+
+    test('prayer, a retreat a day or 30 min of prayer alone', () {
+      expect(story(retreats: 100).word, YearWord.prayer);
+      expect(story(prayerMinutes: 3000).word, YearWord.prayer);
+    });
+
+    test('the Word, half of the Bible', () {
+      expect(story(daysFilled: 80, chapters: 600).word, YearWord.word);
+    });
+
+    test('consecration, a day of fasting a week', () {
+      expect(story(daysFilled: 80, fasts: 15).word, YearWord.consecration);
+    });
+
+    test('perseverance, the goals', () {
+      expect(story(daysFilled: 80, goals: 0.95).word, YearWord.perseverance);
+    });
+
+    test('a beginning, for a member who came less than 60 days ago', () {
+      expect(
+        story(
+          start: DateTime(2026, 11, 15),
+          daysCounted: 47,
+          daysFilled: 40,
+        ).word,
+        YearWord.beginning,
+      );
+      // longer: what they lived
+      expect(
+        story(start: DateTime(2026, 9), daysCounted: 122, daysFilled: 120).word,
+        YearWord.faithfulness,
+      );
+    });
+  });
+
   group('when it is told', () {
     test('on the home screen from 26 December to the end of January', () {
       expect(storyYearAt(DateTime(2026, 12, 25, 23)), isNull);
@@ -287,6 +363,7 @@ void main() {
       WidgetTester tester, {
       bool prayer = true,
       bool goals = true,
+      Map<String, Object> preferences = const {},
     }) async {
       final app = await pumpApp(
         tester,
@@ -306,6 +383,7 @@ void main() {
             'report_goals': jsonEncode({
               '1': {'quantity': 3},
             }),
+          ...preferences,
         },
       );
       app.container
@@ -323,6 +401,8 @@ void main() {
       await tester.tapAt(const Offset(330, 420));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
+      // the page comes in: its numbers count, its bars rise
+      await tester.pump(AppMotion.story);
     }
 
     testWidgets('page by page: the year, the days, the prayer, the Word', (
@@ -364,6 +444,12 @@ void main() {
       await next(tester);
       expect(find.text('Tes objectifs'), findsOneWidget);
 
+      // the word of the year, and why
+      await next(tester);
+      expect(find.text("Ton mot de l'année"), findsOneWidget);
+      expect(find.text('Fidélité'), findsOneWidget);
+      expect(find.text('12 jours sur 81'), findsOneWidget);
+
       await next(tester);
       expect(find.text('Mon année avec Dieu'), findsOneWidget);
       expect(find.text('12/81'), findsOneWidget);
@@ -372,7 +458,7 @@ void main() {
       await tester.tapAt(const Offset(40, 420));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
-      expect(find.text('Tes objectifs'), findsOneWidget);
+      expect(find.text("Ton mot de l'année"), findsOneWidget);
     });
 
     testWidgets('a page goes on by itself', (tester) async {
@@ -391,14 +477,24 @@ void main() {
       await next(tester);
       expect(find.text('Tu as lu la Parole'), findsOneWidget);
       await next(tester);
+      expect(find.text("Ton mot de l'année"), findsOneWidget);
+      await next(tester);
       expect(find.text('Mon année avec Dieu'), findsOneWidget);
       expect(find.text('Tu as prié'), findsNothing);
     });
 
-    testWidgets('the page is shared as an image', (tester) async {
+    testWidgets('the page is shared as an image, as it ends', (tester) async {
       final app = await openStory(tester);
+      // halfway through the entrance of the days: still counting
+      await tester.tapAt(const Offset(330, 420));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('12 jours\nsur 81'), findsNothing);
 
       await tester.tap(find.text('Partager mon année'));
+      // the page ends its entrance before its picture is taken
+      await tester.pump();
+      expect(find.text('12 jours\nsur 81'), findsOneWidget);
       await tester.runAsync(() async {
         for (var i = 0; i < 50 && app.share.files.isEmpty; i++) {
           await Future<void>.delayed(const Duration(milliseconds: 20));
@@ -409,6 +505,67 @@ void main() {
       expect(app.share.files.single.mimeType, 'image/png');
       expect(app.share.files.single.name, 'mon-annee-avec-dieu-$year.png');
     });
+
+    testWidgets('with reduced motion, each page shows its end at once', (
+      tester,
+    ) async {
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
+      await openStory(tester);
+
+      await tester.tapAt(const Offset(330, 420));
+      await tester.pump();
+      // no transition, no counting: the page as it ends
+      expect(
+        find.text(
+          'Revois tout ce que tu as vécu avec le Seigneur cette année.',
+        ),
+        findsNothing,
+      );
+      expect(find.text('12 jours\nsur 81'), findsOneWidget);
+      final lead = tester.widget<FadeTransition>(
+        find
+            .ancestor(
+              of: find.text('Tu as été fidèle'),
+              matching: find.byType(FadeTransition),
+            )
+            .first,
+      );
+      expect(lead.opacity.value, 1);
+      // nothing goes on by itself either
+      await tester.pump(const Duration(seconds: 9));
+      expect(find.text('Tu as été fidèle'), findsOneWidget);
+    });
+
+    for (final (language, locale) in [
+      ('fr', AppLocale.fr),
+      ('ar', AppLocale.ar),
+    ]) {
+      testWidgets('every page fits, big text ($language)', (tester) async {
+        tester.view.physicalSize = const Size(1080, 1920);
+        tester.view.devicePixelRatio = 3;
+        addTearDown(tester.view.reset);
+        await LocaleSettings.setLocale(locale);
+        await openStory(tester, preferences: {'language': language});
+        // the text grows once the year covers the home screen (only the
+        // year is looked at here)
+        tester.platformDispatcher.textScaleFactorTestValue = 2;
+        addTearDown(tester.platformDispatcher.clearAllTestValues);
+        await tester.pump();
+        await tester.pump(AppMotion.story);
+        expect(tester.takeException(), isNull);
+
+        // the intro, the days, the prayer, the Word, the goals, the word of
+        // the year, the summary
+        for (var page = 1; page < 7; page++) {
+          await next(tester);
+          expect(tester.takeException(), isNull, reason: 'page $page');
+        }
+      });
+    }
 
     testWidgets('the year so far opens from Plus', (tester) async {
       final now = DateTime.now();

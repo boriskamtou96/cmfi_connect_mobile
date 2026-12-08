@@ -1397,6 +1397,9 @@ class _Translations$yearStory$zh extends Translations$yearStory$fr {
 	@override String get goalsLead => '你的目标';
 	@override String get goalsReached => '平均达成';
 	@override String bestMonth({required Object month, required Object percent}) => '你最好的月份：${month} · ${percent}';
+	@override String get yearWordLead => '你的年度关键词';
+	@override late final _Translations$yearStory$yearWords$zh yearWords = _Translations$yearStory$yearWords$zh._(_root);
+	@override String yearWordGoals({required Object percent}) => '达成了 ${percent} 的目标';
 	@override String get summaryTitle => '我与神同在的一年';
 	@override String get statDays => '天已填写';
 	@override String statStreak({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
@@ -4018,6 +4021,21 @@ class _Translations$disciples$finances$zh extends Translations$disciples$finance
 	@override String get tithe => '十一奉献';
 	@override String get offering => '奉献';
 	@override String get separator => '、';
+}
+
+// Path: yearStory.yearWords
+class _Translations$yearStory$yearWords$zh extends Translations$yearStory$yearWords$fr {
+	_Translations$yearStory$yearWords$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get faithfulness => '忠心';
+	@override String get prayer => '祷告';
+	@override String get word => '神的话';
+	@override String get consecration => '奉献';
+	@override String get perseverance => '坚忍';
+	@override String get beginning => '新的开始';
 }
 
 // Path: seekFirst.shield
@@ -7770,6 +7788,14 @@ extension on TranslationsZh {
 			'yearStory.goalsLead' => '你的目标',
 			'yearStory.goalsReached' => '平均达成',
 			'yearStory.bestMonth' => ({required Object month, required Object percent}) => '你最好的月份：${month} · ${percent}',
+			'yearStory.yearWordLead' => '你的年度关键词',
+			'yearStory.yearWords.faithfulness' => '忠心',
+			'yearStory.yearWords.prayer' => '祷告',
+			'yearStory.yearWords.word' => '神的话',
+			'yearStory.yearWords.consecration' => '奉献',
+			'yearStory.yearWords.perseverance' => '坚忍',
+			'yearStory.yearWords.beginning' => '新的开始',
+			'yearStory.yearWordGoals' => ({required Object percent}) => '达成了 ${percent} 的目标',
 			'yearStory.summaryTitle' => '我与神同在的一年',
 			'yearStory.statDays' => '天已填写',
 			'yearStory.statStreak' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '天连续，你的纪录', ), 
@@ -7958,6 +7984,8 @@ extension on TranslationsZh {
 			'teachings.yearLabel' => '年份',
 			'teachings.allYears' => '所有年份',
 			'teachings.editionLabel' => '届次',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.allEditions' => '所有届次',
 			'teachings.dayLabel' => '天',
 			'teachings.allDays' => '所有天',
@@ -7966,8 +7994,6 @@ extension on TranslationsZh {
 			'teachings.showResults' => '显示',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => '第 ${day} 天，第 ${n} 篇',
 			'teachings.minutes' => ({required Object n}) => '${n} 分钟',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} 小时 ${m} 分',
 			'teachings.left' => ({required Object time}) => '剩余 ${time}',
 			'teachings.nowPlaying' => '正在播放',
@@ -8477,6 +8503,8 @@ extension on TranslationsZh {
 			'finances.advice.saveMore' => ({required Object percent}) => '你计划的储蓄不到 ${percent}：多迈一小步也有意义。',
 			'finances.advice.understand' => '了解这些参考值',
 			'finances.advice.offerTitle' => '为你的收入做一份建议计划？',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.offerText' => '按公认的参考值，把你的收入分到各个信封。应用之前，你可以随意修改。',
 			'finances.advice.offerSee' => '查看建议计划',
 			'finances.advice.offerLater' => '以后再说',
@@ -8991,6 +9019,8 @@ extension on TranslationsZh {
 			'tour.spaces.reports' => '汇报',
 			'tour.spaces.games' => '游戏',
 			'tour.spaces.bible' => '圣经',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.you' => '你',
 			'tour.spaces.prayer' => '祷告',
 			'tour.spaces.hymns' => '诗歌',

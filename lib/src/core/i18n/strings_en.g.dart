@@ -1124,8 +1124,8 @@ class _Translations$bible$en extends Translations$bible$fr {
 	@override String get version => 'Version';
 	@override String get versions => 'Bible version';
 	@override String get search => 'Search the Bible';
-	@override String get searchHint => 'A word, or "John 3:16"';
-	@override String get searchTip => 'Search for a word ("love") or go straight to a passage ("Psalm 23", "John 3:16").';
+	@override String get searchHint => 'A theme, a word, or "John 3:16"';
+	@override String get searchTip => 'Search a theme ("fear"), a word ("love") or go straight to a passage ("Psalm 23", "John 3:16").';
 	@override String get searchNone => 'No verse contains these words.';
 	@override String searchCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
 		one: '${n} verse',
@@ -1133,6 +1133,9 @@ class _Translations$bible$en extends Translations$bible$fr {
 	);
 	@override String searchLimit({required Object n}) => 'The first ${n} verses';
 	@override String get searchNeedsDownload => 'To search for words in the whole Bible, download it. You can already type a passage: "John 3:16".';
+	@override String get searchThemes => 'On this theme';
+	@override String get searchWords => 'With these words';
+	@override String get searchThemesAll => 'See all';
 	@override String open({required Object reference}) => 'Open ${reference}';
 	@override String get previous => 'Previous chapter';
 	@override String get next => 'Next chapter';
@@ -7512,12 +7515,15 @@ extension on TranslationsEn {
 			'bible.version' => 'Version',
 			'bible.versions' => 'Bible version',
 			'bible.search' => 'Search the Bible',
-			'bible.searchHint' => 'A word, or "John 3:16"',
-			'bible.searchTip' => 'Search for a word ("love") or go straight to a passage ("Psalm 23", "John 3:16").',
+			'bible.searchHint' => 'A theme, a word, or "John 3:16"',
+			'bible.searchTip' => 'Search a theme ("fear"), a word ("love") or go straight to a passage ("Psalm 23", "John 3:16").',
 			'bible.searchNone' => 'No verse contains these words.',
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} verse', other: '${n} verses', ), 
 			'bible.searchLimit' => ({required Object n}) => 'The first ${n} verses',
 			'bible.searchNeedsDownload' => 'To search for words in the whole Bible, download it. You can already type a passage: "John 3:16".',
+			'bible.searchThemes' => 'On this theme',
+			'bible.searchWords' => 'With these words',
+			'bible.searchThemesAll' => 'See all',
 			'bible.open' => ({required Object reference}) => 'Open ${reference}',
 			'bible.previous' => 'Previous chapter',
 			'bible.next' => 'Next chapter',
@@ -7596,11 +7602,11 @@ extension on TranslationsEn {
 			'bible.listen.families.poetic' => 'Poetic books',
 			'bible.listen.families.prophets' => 'Prophets',
 			'bible.listen.families.gospels' => 'Gospels',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.families.apostolic' => 'Acts and Epistles',
 			'bible.listen.families.revelation' => 'Revelation',
 			'bible.listen.back15' => 'Back 15 seconds',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.forward15' => 'Forward 15 seconds',
 			'bible.listen.previousChapter' => 'Previous chapter',
 			'bible.listen.nextChapter' => 'Next chapter',
@@ -8110,11 +8116,11 @@ extension on TranslationsEn {
 			'teachings.allDays' => 'All days',
 			'teachings.dayChip' => ({required Object n}) => 'Day ${n}',
 			'teachings.clearFilters' => 'Clear all',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.showResults' => 'Show',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'Day ${day}, message ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} min',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} h ${m}',
 			'teachings.left' => ({required Object time}) => '${time} left',
 			'teachings.nowPlaying' => 'Playing',
@@ -8624,11 +8630,11 @@ extension on TranslationsEn {
 			'finances.advice.offerLater' => 'Later',
 			'finances.advice.advisedIntro' => 'One way to share the whole income of the month. Change what you want, then apply.',
 			'finances.advice.total' => 'Total',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.over100' => ({required Object percent}) => 'The total is above 100%: take off ${percent}.',
 			'finances.advice.apply' => 'Apply',
 			'finances.advice.applied' => 'Plan applied',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.needIncome' => 'The advised plan shares the income of the month: note yours first.',
 			'finances.advice.noteIncome' => 'Note my income',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'Fixed amount kept: ${amount}',
@@ -9138,11 +9144,11 @@ extension on TranslationsEn {
 			'tour.spaces.bible' => 'Bible',
 			'tour.spaces.you' => 'You',
 			'tour.spaces.prayer' => 'Prayer',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.hymns' => 'Hymns',
 			'tour.spaces.teachings' => 'Teachings',
 			'tour.spaces.ministry' => 'Our ministry',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.events' => 'Events',
 			'tour.spaces.donate' => 'Give',
 			'tour.spaces.premium' => 'Premium',

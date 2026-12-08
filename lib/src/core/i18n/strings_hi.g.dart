@@ -1123,8 +1123,8 @@ class _Translations$bible$hi extends Translations$bible$fr {
 	@override String get version => 'अनुवाद';
 	@override String get versions => 'बाइबल का अनुवाद';
 	@override String get search => 'बाइबल में खोजें';
-	@override String get searchHint => 'कोई शब्द, या “यूहन्ना 3:16”';
-	@override String get searchTip => 'कोई शब्द खोजें (“प्रेम”) या सीधे किसी अंश पर जाएँ (“भजन संहिता 23”, “यूहन्ना 3:16”)।';
+	@override String get searchHint => 'कोई विषय, कोई शब्द, या “यूहन्ना 3:16”';
+	@override String get searchTip => 'कोई विषय (“डर”), कोई शब्द (“प्रेम”) खोजो या सीधे किसी अंश पर जाओ (“भजन संहिता 23”, “यूहन्ना 3:16”).';
 	@override String get searchNone => 'किसी भी पद में ये शब्द नहीं हैं।';
 	@override String searchCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
 		one: '${n} पद',
@@ -1132,6 +1132,9 @@ class _Translations$bible$hi extends Translations$bible$fr {
 	);
 	@override String searchLimit({required Object n}) => 'पहले ${n} पद';
 	@override String get searchNeedsDownload => 'पूरी बाइबल में शब्द खोजने के लिए इसे डाउनलोड करें। आप अभी कोई अंश लिख सकते हैं: “यूहन्ना 3:16”।';
+	@override String get searchThemes => 'इस विषय पर';
+	@override String get searchWords => 'इन शब्दों के साथ';
+	@override String get searchThemesAll => 'सभी देखें';
 	@override String open({required Object reference}) => '${reference} खोलें';
 	@override String get previous => 'पिछला अध्याय';
 	@override String get next => 'अगला अध्याय';
@@ -7498,12 +7501,15 @@ extension on TranslationsHi {
 			'bible.version' => 'अनुवाद',
 			'bible.versions' => 'बाइबल का अनुवाद',
 			'bible.search' => 'बाइबल में खोजें',
-			'bible.searchHint' => 'कोई शब्द, या “यूहन्ना 3:16”',
-			'bible.searchTip' => 'कोई शब्द खोजें (“प्रेम”) या सीधे किसी अंश पर जाएँ (“भजन संहिता 23”, “यूहन्ना 3:16”)।',
+			'bible.searchHint' => 'कोई विषय, कोई शब्द, या “यूहन्ना 3:16”',
+			'bible.searchTip' => 'कोई विषय (“डर”), कोई शब्द (“प्रेम”) खोजो या सीधे किसी अंश पर जाओ (“भजन संहिता 23”, “यूहन्ना 3:16”).',
 			'bible.searchNone' => 'किसी भी पद में ये शब्द नहीं हैं।',
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} पद', other: '${n} पद', ), 
 			'bible.searchLimit' => ({required Object n}) => 'पहले ${n} पद',
 			'bible.searchNeedsDownload' => 'पूरी बाइबल में शब्द खोजने के लिए इसे डाउनलोड करें। आप अभी कोई अंश लिख सकते हैं: “यूहन्ना 3:16”।',
+			'bible.searchThemes' => 'इस विषय पर',
+			'bible.searchWords' => 'इन शब्दों के साथ',
+			'bible.searchThemesAll' => 'सभी देखें',
 			'bible.open' => ({required Object reference}) => '${reference} खोलें',
 			'bible.previous' => 'पिछला अध्याय',
 			'bible.next' => 'अगला अध्याय',
@@ -7582,11 +7588,11 @@ extension on TranslationsHi {
 			'bible.listen.families.poetic' => 'काव्य पुस्तकें',
 			'bible.listen.families.prophets' => 'भविष्यद्वक्ता',
 			'bible.listen.families.gospels' => 'सुसमाचार',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.families.apostolic' => 'प्रेरितों के काम और पत्रियाँ',
 			'bible.listen.families.revelation' => 'प्रकाशितवाक्य',
 			'bible.listen.back15' => '15 सेकंड पीछे',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.forward15' => '15 सेकंड आगे',
 			'bible.listen.previousChapter' => 'पिछला अध्याय',
 			'bible.listen.nextChapter' => 'अगला अध्याय',
@@ -8096,11 +8102,11 @@ extension on TranslationsHi {
 			'teachings.allDays' => 'सभी दिन',
 			'teachings.dayChip' => ({required Object n}) => 'दिन ${n}',
 			'teachings.clearFilters' => 'सब हटाएँ',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.showResults' => 'दिखाएँ',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'दिन ${day}, संदेश ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} मिनट',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} घंटे ${m}',
 			'teachings.left' => ({required Object time}) => '${time} बाकी',
 			'teachings.nowPlaying' => 'चल रहा है',
@@ -8610,11 +8616,11 @@ extension on TranslationsHi {
 			'finances.advice.offerLater' => 'बाद में',
 			'finances.advice.advisedIntro' => 'इस महीने की पूरी आय बाँटने का एक तरीका। जो चाहो बदलो, फिर लागू करो।',
 			'finances.advice.total' => 'कुल',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.over100' => ({required Object percent}) => 'कुल 100% से ज़्यादा है: ${percent} घटाओ।',
 			'finances.advice.apply' => 'लागू करो',
 			'finances.advice.applied' => 'योजना लागू हो गई',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.needIncome' => 'सुझाई गई योजना महीने की आय बाँटती है: पहले अपनी आय दर्ज करो।',
 			'finances.advice.noteIncome' => 'मेरी आय दर्ज करो',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'तय राशि बनी रहेगी: ${amount}',
@@ -9124,11 +9130,11 @@ extension on TranslationsHi {
 			'tour.spaces.notifications' => 'सूचनाएँ',
 			'tour.steps.homeDay.title' => 'तुम्हारा दिन एक नज़र में',
 			'tour.steps.homeDay.text' => 'सुनहरा छल्ला तुम्हारी दैनिक रिपोर्ट के साथ भरता है। बगल में: तुम्हारे लक्ष्य, तुम्हारे एकांत, तुम्हारी लगातार दिनों की गिनती और तुम्हारे सप्ताह के दिन।',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.homeReport.title' => 'आज की रिपोर्ट',
 			'tour.steps.homeReport.text' => 'इसे यहाँ शुरू करो, या जहाँ छोड़ा था वहीं से जारी रखो। यह बिना नेटवर्क के भी सहेजी जाती है।',
 			'tour.steps.homeShortcuts.title' => 'भजन और प्रार्थना',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.homeShortcuts.text' => 'समुदाय की भजन-पुस्तकें और तुम्हारे 15 मिनट के एकांत बस एक स्पर्श दूर हैं।',
 			'tour.steps.homeBell.title' => 'घोषणाएँ',
 			'tour.steps.homeBell.text' => 'घंटी तुम्हें तुम्हारे अगुवों की खबरें लाती है; कुछ नया होने पर एक छोटा बिंदु दिखता है।',

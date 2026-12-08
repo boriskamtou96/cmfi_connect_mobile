@@ -35,6 +35,19 @@ class FakeYouVersionBible implements YouVersionBible {
   }
 
   @override
+  bool searchable = true;
+
+  /// What [searchVerses] finds, and the searches asked.
+  List<BiblePassage> themes = const [];
+  final searches = <String>[];
+
+  @override
+  Future<List<BiblePassage>> searchVerses(String query, String language) async {
+    searches.add('$language:$query');
+    return themes;
+  }
+
+  @override
   Future<Map<String, dynamic>> complete(
     int bibleId, {
     void Function(int done, int total)? onProgress,

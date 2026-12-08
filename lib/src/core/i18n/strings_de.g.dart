@@ -1123,8 +1123,8 @@ class _Translations$bible$de extends Translations$bible$fr {
 	@override String get version => 'Übersetzung';
 	@override String get versions => 'Bibelübersetzung';
 	@override String get search => 'In der Bibel suchen';
-	@override String get searchHint => 'Ein Wort oder „Johannes 3,16“';
-	@override String get searchTip => 'Suche ein Wort („Liebe“) oder springe direkt zu einer Stelle („Psalm 23“, „Johannes 3,16“).';
+	@override String get searchHint => 'Ein Thema, ein Wort oder „Johannes 3,16“';
+	@override String get searchTip => 'Suche ein Thema („Angst“), ein Wort („Liebe“) oder geh direkt zu einer Stelle („Psalm 23“, „Johannes 3,16“).';
 	@override String get searchNone => 'Kein Vers enthält diese Wörter.';
 	@override String searchCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
 		one: '${n} Vers',
@@ -1132,6 +1132,9 @@ class _Translations$bible$de extends Translations$bible$fr {
 	);
 	@override String searchLimit({required Object n}) => 'Die ersten ${n} Verse';
 	@override String get searchNeedsDownload => 'Um Wörter in der ganzen Bibel zu suchen, lade sie herunter. Eine Stelle kannst du schon eingeben: „Johannes 3,16“.';
+	@override String get searchThemes => 'Zu diesem Thema';
+	@override String get searchWords => 'Mit diesen Wörtern';
+	@override String get searchThemesAll => 'Alle anzeigen';
 	@override String open({required Object reference}) => '${reference} öffnen';
 	@override String get previous => 'Vorheriges Kapitel';
 	@override String get next => 'Nächstes Kapitel';
@@ -7503,12 +7506,15 @@ extension on TranslationsDe {
 			'bible.version' => 'Übersetzung',
 			'bible.versions' => 'Bibelübersetzung',
 			'bible.search' => 'In der Bibel suchen',
-			'bible.searchHint' => 'Ein Wort oder „Johannes 3,16“',
-			'bible.searchTip' => 'Suche ein Wort („Liebe“) oder springe direkt zu einer Stelle („Psalm 23“, „Johannes 3,16“).',
+			'bible.searchHint' => 'Ein Thema, ein Wort oder „Johannes 3,16“',
+			'bible.searchTip' => 'Suche ein Thema („Angst“), ein Wort („Liebe“) oder geh direkt zu einer Stelle („Psalm 23“, „Johannes 3,16“).',
 			'bible.searchNone' => 'Kein Vers enthält diese Wörter.',
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Vers', other: '${n} Verse', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Die ersten ${n} Verse',
 			'bible.searchNeedsDownload' => 'Um Wörter in der ganzen Bibel zu suchen, lade sie herunter. Eine Stelle kannst du schon eingeben: „Johannes 3,16“.',
+			'bible.searchThemes' => 'Zu diesem Thema',
+			'bible.searchWords' => 'Mit diesen Wörtern',
+			'bible.searchThemesAll' => 'Alle anzeigen',
 			'bible.open' => ({required Object reference}) => '${reference} öffnen',
 			'bible.previous' => 'Vorheriges Kapitel',
 			'bible.next' => 'Nächstes Kapitel',
@@ -7587,11 +7593,11 @@ extension on TranslationsDe {
 			'bible.listen.families.poetic' => 'Poetische Bücher',
 			'bible.listen.families.prophets' => 'Propheten',
 			'bible.listen.families.gospels' => 'Evangelien',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.families.apostolic' => 'Apostelgeschichte und Briefe',
 			'bible.listen.families.revelation' => 'Offenbarung',
 			'bible.listen.back15' => '15 Sekunden zurück',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.forward15' => '15 Sekunden vor',
 			'bible.listen.previousChapter' => 'Vorheriges Kapitel',
 			'bible.listen.nextChapter' => 'Nächstes Kapitel',
@@ -8101,11 +8107,11 @@ extension on TranslationsDe {
 			'teachings.allDays' => 'Alle Tage',
 			'teachings.dayChip' => ({required Object n}) => 'Tag ${n}',
 			'teachings.clearFilters' => 'Alles löschen',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.showResults' => 'Anzeigen',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'Tag ${day}, Botschaft ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} Min.',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} Std. ${m}',
 			'teachings.left' => ({required Object time}) => 'Noch ${time}',
 			'teachings.nowPlaying' => 'Läuft',
@@ -8615,11 +8621,11 @@ extension on TranslationsDe {
 			'finances.advice.offerLater' => 'Später',
 			'finances.advice.advisedIntro' => 'Eine Möglichkeit, dein ganzes Monatseinkommen zu verteilen. Ändere, was du willst, und übernimm ihn dann.',
 			'finances.advice.total' => 'Summe',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.over100' => ({required Object percent}) => 'Die Summe liegt über 100 %: Nimm ${percent} weg.',
 			'finances.advice.apply' => 'Übernehmen',
 			'finances.advice.applied' => 'Plan übernommen',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.needIncome' => 'Der empfohlene Plan verteilt das Einkommen des Monats: Trag zuerst deins ein.',
 			'finances.advice.noteIncome' => 'Mein Einkommen eintragen',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'Fester Betrag bleibt: ${amount}',
@@ -9129,11 +9135,11 @@ extension on TranslationsDe {
 			'tour.spaces.premium' => 'Premium',
 			'tour.spaces.documents' => 'Unsere Dokumente',
 			'tour.spaces.notifications' => 'Benachrichtigungen',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.homeDay.title' => 'Dein Tag auf einen Blick',
 			'tour.steps.homeDay.text' => 'Der goldene Ring füllt sich mit deinem Tagesbericht. Daneben: deine Ziele, deine Gebetszeiten, deine Serie und die Tage deiner Woche.',
 			'tour.steps.homeReport.title' => 'Dein Bericht für heute',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.homeReport.text' => 'Beginne ihn hier oder mach dort weiter, wo du aufgehört hast. Er wird auch ohne Netz gespeichert.',
 			'tour.steps.homeShortcuts.title' => 'Lieder und Gebet',
 			'tour.steps.homeShortcuts.text' => 'Die Liederbücher der Gemeinschaft und deine 15-Minuten-Gebetszeiten sind nur einen Tipp entfernt.',

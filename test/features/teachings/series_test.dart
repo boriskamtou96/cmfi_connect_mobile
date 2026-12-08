@@ -50,6 +50,7 @@ class _SeriesApi extends FakeTeachingsApi {
     TeachingQuery query = const TeachingQuery(),
     int page = 1,
     int size = 20,
+    bool latest = false,
   }) async {
     final all = await super.list(
       query: query.copyWith(series: null),

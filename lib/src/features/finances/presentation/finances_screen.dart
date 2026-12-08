@@ -7,7 +7,6 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../core/i18n/strings.g.dart';
-import '../../../core/services/biometrics.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/app_motion.dart';
@@ -15,10 +14,8 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_tones.dart';
 import '../../../core/utils/date_format.dart';
 import '../../../core/utils/money.dart';
-import '../../../core/widgets/adaptive_menus.dart';
 import '../../../core/widgets/animated_progress_bar.dart';
 import '../../../core/widgets/app_back_button.dart';
-import '../../../core/widgets/biometric_method.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/fade_slide_in.dart';
 import '../../../core/widgets/motion.dart';
@@ -38,6 +35,7 @@ import 'widgets/count_up.dart';
 import 'widgets/entry_sheet.dart';
 import 'widgets/finance_card.dart';
 import 'widgets/finance_celebration.dart';
+import 'widgets/finance_menu_sheet.dart';
 import 'widgets/finances_lock_gate.dart';
 import 'widgets/flow_card.dart';
 import 'widgets/plan_card.dart';
@@ -110,11 +108,8 @@ class _MonthPage extends HookConsumerWidget {
     final t = context.t.finances;
     final now = DateTime.now();
     final shown = useState(DateTime(now.year, now.month));
-    final locked = ref.watch(financesLockProvider);
     final hidden = ref.watch(financeAmountsHiddenProvider);
     final adviceOffered = ref.watch(financeAdviceOfferedProvider);
-    final reminder = ref.watch(financeReminderProvider);
-    final kind = ref.watch(biometricKindProvider).value;
     final month = ref.watch(financeMonthControllerProvider(shown.value));
     final locale = LocaleSettings.currentLocale.languageCode;
     final currency = month.value?.currency ?? profile.currency;
@@ -240,52 +235,31 @@ class _MonthPage extends HookConsumerWidget {
                         color: Colors.white,
                       ),
                     ),
-                    AdaptiveMenuButton<int>(
+                    IconButton(
                       tooltip: context.t.bible.more,
                       icon: const Icon(
                         AppIcons.moreOptions,
                         color: Colors.white,
                       ),
-                      onSelected: (value) => switch (value) {
-                        0 => context.router.push(
-                          CommitmentsRoute(initial: profile),
-                        ),
-                        1 =>
-                          ref
-                              .read(financeReminderProvider.notifier)
-                              .set(!reminder),
-                        3 => context.router.push(const FinanceExportRoute()),
-                        _ =>
-                          ref.read(financesLockProvider.notifier).set(!locked),
+                      onPressed: () async {
+                        final choice = await showFinanceMenu(context);
+                        if (!context.mounted) {
+                          return;
+                        }
+                        switch (choice) {
+                          case FinanceMenuChoice.commitments:
+                            await context.router.push(
+                              CommitmentsRoute(initial: profile),
+                            );
+                          // Premium: without it, the Premium page opens
+                          case FinanceMenuChoice.export:
+                            await context.router.push(
+                              const FinanceExportRoute(),
+                            );
+                          case null:
+                            break;
+                        }
                       },
-                      actions: [
-                        AdaptiveAction(
-                          value: 0,
-                          label: t.commitments,
-                          icon: AppIcons.financeGive,
-                        ),
-                        AdaptiveAction(
-                          value: 1,
-                          label: t.reminder,
-                          icon: AppIcons.reminder,
-                          selected: reminder,
-                        ),
-                        // Premium: without it, the Premium page opens
-                        AdaptiveAction(
-                          value: 3,
-                          label: t.export.title,
-                          icon: AppIcons.pdf,
-                        ),
-                        if (kind != null)
-                          AdaptiveAction(
-                            value: 2,
-                            label: t.lock(
-                              method: biometricMethod(context.t, kind),
-                            ),
-                            icon: biometricIcon(kind),
-                            selected: locked,
-                          ),
-                      ],
                     ),
                   ],
                 ),

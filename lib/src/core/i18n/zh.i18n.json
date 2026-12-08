@@ -2551,6 +2551,7 @@
     "minutes": "{n} 分钟",
     "hoursMinutes": "{h} 小时 {m} 分",
     "left": "剩余 {time}",
+    "fresh": "新",
     "nowPlaying": "正在播放",
     "resume": "继续收听",
     "editions": "届次",

@@ -1700,6 +1700,7 @@ class _Translations$teachings$en extends Translations$teachings$fr {
 	@override String minutes({required Object n}) => '${n} min';
 	@override String hoursMinutes({required Object h, required Object m}) => '${h} h ${m}';
 	@override String left({required Object time}) => '${time} left';
+	@override String get fresh => 'New';
 	@override String get nowPlaying => 'Playing';
 	@override String get resume => 'Resume';
 	@override String get editions => 'Editions';
@@ -8117,6 +8118,7 @@ extension on TranslationsEn {
 		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} h ${m}',
 			'teachings.left' => ({required Object time}) => '${time} left',
+			'teachings.fresh' => 'New',
 			'teachings.nowPlaying' => 'Playing',
 			'teachings.resume' => 'Resume',
 			'teachings.editions' => 'Editions',
@@ -8626,9 +8628,9 @@ extension on TranslationsEn {
 			'finances.advice.total' => 'Total',
 			'finances.advice.over100' => ({required Object percent}) => 'The total is above 100%: take off ${percent}.',
 			'finances.advice.apply' => 'Apply',
-			'finances.advice.applied' => 'Plan applied',
 			_ => null,
 		} ?? switch (path) {
+			'finances.advice.applied' => 'Plan applied',
 			'finances.advice.needIncome' => 'The advised plan shares the income of the month: note yours first.',
 			'finances.advice.noteIncome' => 'Note my income',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'Fixed amount kept: ${amount}',
@@ -9140,9 +9142,9 @@ extension on TranslationsEn {
 			'tour.spaces.prayer' => 'Prayer',
 			'tour.spaces.hymns' => 'Hymns',
 			'tour.spaces.teachings' => 'Teachings',
-			'tour.spaces.ministry' => 'Our ministry',
 			_ => null,
 		} ?? switch (path) {
+			'tour.spaces.ministry' => 'Our ministry',
 			'tour.spaces.events' => 'Events',
 			'tour.spaces.donate' => 'Give',
 			'tour.spaces.premium' => 'Premium',

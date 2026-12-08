@@ -1696,6 +1696,7 @@ class _Translations$teachings$hi extends Translations$teachings$fr {
 	@override String minutes({required Object n}) => '${n} मिनट';
 	@override String hoursMinutes({required Object h, required Object m}) => '${h} घंटे ${m}';
 	@override String left({required Object time}) => '${time} बाकी';
+	@override String get fresh => 'नया';
 	@override String get nowPlaying => 'चल रहा है';
 	@override String get resume => 'फिर से शुरू करें';
 	@override String get editions => 'संस्करण';
@@ -8103,6 +8104,7 @@ extension on TranslationsHi {
 		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} घंटे ${m}',
 			'teachings.left' => ({required Object time}) => '${time} बाकी',
+			'teachings.fresh' => 'नया',
 			'teachings.nowPlaying' => 'चल रहा है',
 			'teachings.resume' => 'फिर से शुरू करें',
 			'teachings.editions' => 'संस्करण',
@@ -8612,9 +8614,9 @@ extension on TranslationsHi {
 			'finances.advice.total' => 'कुल',
 			'finances.advice.over100' => ({required Object percent}) => 'कुल 100% से ज़्यादा है: ${percent} घटाओ।',
 			'finances.advice.apply' => 'लागू करो',
-			'finances.advice.applied' => 'योजना लागू हो गई',
 			_ => null,
 		} ?? switch (path) {
+			'finances.advice.applied' => 'योजना लागू हो गई',
 			'finances.advice.needIncome' => 'सुझाई गई योजना महीने की आय बाँटती है: पहले अपनी आय दर्ज करो।',
 			'finances.advice.noteIncome' => 'मेरी आय दर्ज करो',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'तय राशि बनी रहेगी: ${amount}',
@@ -9126,9 +9128,9 @@ extension on TranslationsHi {
 			'tour.steps.homeDay.text' => 'सुनहरा छल्ला तुम्हारी दैनिक रिपोर्ट के साथ भरता है। बगल में: तुम्हारे लक्ष्य, तुम्हारे एकांत, तुम्हारी लगातार दिनों की गिनती और तुम्हारे सप्ताह के दिन।',
 			'tour.steps.homeReport.title' => 'आज की रिपोर्ट',
 			'tour.steps.homeReport.text' => 'इसे यहाँ शुरू करो, या जहाँ छोड़ा था वहीं से जारी रखो। यह बिना नेटवर्क के भी सहेजी जाती है।',
-			'tour.steps.homeShortcuts.title' => 'भजन और प्रार्थना',
 			_ => null,
 		} ?? switch (path) {
+			'tour.steps.homeShortcuts.title' => 'भजन और प्रार्थना',
 			'tour.steps.homeShortcuts.text' => 'समुदाय की भजन-पुस्तकें और तुम्हारे 15 मिनट के एकांत बस एक स्पर्श दूर हैं।',
 			'tour.steps.homeBell.title' => 'घोषणाएँ',
 			'tour.steps.homeBell.text' => 'घंटी तुम्हें तुम्हारे अगुवों की खबरें लाती है; कुछ नया होने पर एक छोटा बिंदु दिखता है।',

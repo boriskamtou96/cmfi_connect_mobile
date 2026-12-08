@@ -1699,6 +1699,7 @@ class _Translations$teachings$es extends Translations$teachings$fr {
 	@override String minutes({required Object n}) => '${n} min';
 	@override String hoursMinutes({required Object h, required Object m}) => '${h} h ${m}';
 	@override String left({required Object time}) => 'Quedan ${time}';
+	@override String get fresh => 'Nuevo';
 	@override String get nowPlaying => 'En curso';
 	@override String get resume => 'Reanudar';
 	@override String get editions => 'Ediciones';
@@ -8112,6 +8113,7 @@ extension on TranslationsEs {
 		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} h ${m}',
 			'teachings.left' => ({required Object time}) => 'Quedan ${time}',
+			'teachings.fresh' => 'Nuevo',
 			'teachings.nowPlaying' => 'En curso',
 			'teachings.resume' => 'Reanudar',
 			'teachings.editions' => 'Ediciones',
@@ -8621,9 +8623,9 @@ extension on TranslationsEs {
 			'finances.advice.total' => 'Total',
 			'finances.advice.over100' => ({required Object percent}) => 'El total supera el 100 %: quita ${percent}.',
 			'finances.advice.apply' => 'Aplicar',
-			'finances.advice.applied' => 'Plan aplicado',
 			_ => null,
 		} ?? switch (path) {
+			'finances.advice.applied' => 'Plan aplicado',
 			'finances.advice.needIncome' => 'El plan aconsejado reparte el ingreso del mes: anota primero el tuyo.',
 			'finances.advice.noteIncome' => 'Anotar mi ingreso',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'Monto fijo conservado: ${amount}',
@@ -9135,9 +9137,9 @@ extension on TranslationsEs {
 			'tour.spaces.events' => 'Eventos',
 			'tour.spaces.donate' => 'Donar',
 			'tour.spaces.premium' => 'Premium',
-			'tour.spaces.documents' => 'Nuestros documentos',
 			_ => null,
 		} ?? switch (path) {
+			'tour.spaces.documents' => 'Nuestros documentos',
 			'tour.spaces.notifications' => 'Notificaciones',
 			'tour.steps.homeDay.title' => 'Tu día de un vistazo',
 			'tour.steps.homeDay.text' => 'El anillo dorado se llena con tu informe diario. Al lado: tus metas, tus retiros, tu racha y los días de tu semana.',

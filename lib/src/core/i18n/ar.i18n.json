@@ -3035,6 +3035,7 @@
     "minutes": "{n} د",
     "hoursMinutes": "{h} س {m}",
     "left": "متبقٍ {time}",
+    "fresh": "جديد",
     "nowPlaying": "قيد التشغيل",
     "resume": "متابعة",
     "editions": "الدورات",

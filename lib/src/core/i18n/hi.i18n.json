@@ -2648,6 +2648,7 @@
     "minutes": "{n} मिनट",
     "hoursMinutes": "{h} घंटे {m}",
     "left": "{time} बाकी",
+    "fresh": "नया",
     "nowPlaying": "चल रहा है",
     "resume": "फिर से शुरू करें",
     "editions": "संस्करण",

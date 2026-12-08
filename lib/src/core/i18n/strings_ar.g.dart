@@ -1970,6 +1970,7 @@ class _Translations$teachings$ar extends Translations$teachings$fr {
 	@override String minutes({required Object n}) => '${n} د';
 	@override String hoursMinutes({required Object h, required Object m}) => '${h} س ${m}';
 	@override String left({required Object time}) => 'متبقٍ ${time}';
+	@override String get fresh => 'جديد';
 	@override String get nowPlaying => 'قيد التشغيل';
 	@override String get resume => 'متابعة';
 	@override String get editions => 'الدورات';
@@ -8659,6 +8660,7 @@ extension on TranslationsAr {
 		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} س ${m}',
 			'teachings.left' => ({required Object time}) => 'متبقٍ ${time}',
+			'teachings.fresh' => 'جديد',
 			'teachings.nowPlaying' => 'قيد التشغيل',
 			'teachings.resume' => 'متابعة',
 			'teachings.editions' => 'الدورات',
@@ -9168,9 +9170,9 @@ extension on TranslationsAr {
 			'finances.advice.total' => 'المجموع',
 			'finances.advice.over100' => ({required Object percent}) => 'المجموع يتجاوز 100٪: أنقِص ${percent}.',
 			'finances.advice.apply' => 'تطبيق',
-			'finances.advice.applied' => 'تم تطبيق الخطة',
 			_ => null,
 		} ?? switch (path) {
+			'finances.advice.applied' => 'تم تطبيق الخطة',
 			'finances.advice.needIncome' => 'الخطة المقترحة توزِّع دخل الشهر: سجِّل دخلك أولًا.',
 			'finances.advice.noteIncome' => 'تسجيل دخلي',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'المبلغ الثابت محفوظ: ${amount}',
@@ -9682,9 +9684,9 @@ extension on TranslationsAr {
 			'tour.spaces.events' => 'الفعاليات',
 			'tour.spaces.donate' => 'تقديم عطاء',
 			'tour.spaces.premium' => 'بريميوم',
-			'tour.spaces.documents' => 'مستنداتنا',
 			_ => null,
 		} ?? switch (path) {
+			'tour.spaces.documents' => 'مستنداتنا',
 			'tour.spaces.notifications' => 'الإشعارات',
 			'tour.steps.homeDay.title' => 'يومك في لمحة',
 			'tour.steps.homeDay.text' => 'تمتلئ الحلقة الذهبية مع تقريرك اليومي. وبجانبها: أهدافك وخلواتك وسلسلتك وأيام أسبوعك.',

@@ -140,15 +140,36 @@ Future<TeachingFacets> teachingFacets(Ref ref, int? editionId) async {
   }
 }
 
-/// The latest teachings, for « À écouter » on the home screen (its own
-/// list: the Enseignements page keeps loading its own); none without
-/// network.
+/// The last teachings added, for « Enseignements » on the home screen (its
+/// own list: the Enseignements page keeps loading its own); none without
+/// network. The server sorts them (`sort=latest`); a server that doesn't
+/// know it yet gives its own order, sorted here as well as it can.
 @riverpod
 Future<List<Teaching>> latestTeachings(Ref ref) async {
   try {
-    final page = await ref.watch(teachingsApiProvider).list(size: 8);
-    return page.items;
+    final page = await ref
+        .watch(teachingsApiProvider)
+        .list(size: 20, latest: true);
+    return lastAdded(page.items).take(8).toList();
   } on Object {
     return const [];
   }
+}
+
+/// [teachings], the last published first; those without a date keep their
+/// order, after.
+List<Teaching> lastAdded(List<Teaching> teachings) {
+  final indexed = teachings.indexed.toList()
+    ..sort((a, b) {
+      final (i, one) = a;
+      final (j, other) = b;
+      final at = one.publishedAt;
+      final otherAt = other.publishedAt;
+      if (at == null || otherAt == null) {
+        return at == otherAt ? i.compareTo(j) : (at == null ? 1 : -1);
+      }
+      final order = otherAt.compareTo(at);
+      return order != 0 ? order : i.compareTo(j);
+    });
+  return [for (final (_, teaching) in indexed) teaching];
 }

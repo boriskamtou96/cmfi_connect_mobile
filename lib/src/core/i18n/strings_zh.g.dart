@@ -1629,6 +1629,7 @@ class _Translations$teachings$zh extends Translations$teachings$fr {
 	@override String minutes({required Object n}) => '${n} 分钟';
 	@override String hoursMinutes({required Object h, required Object m}) => '${h} 小时 ${m} 分';
 	@override String left({required Object time}) => '剩余 ${time}';
+	@override String get fresh => '新';
 	@override String get nowPlaying => '正在播放';
 	@override String get resume => '继续收听';
 	@override String get editions => '届次';
@@ -7965,6 +7966,7 @@ extension on TranslationsZh {
 		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} 小时 ${m} 分',
 			'teachings.left' => ({required Object time}) => '剩余 ${time}',
+			'teachings.fresh' => '新',
 			'teachings.nowPlaying' => '正在播放',
 			'teachings.resume' => '继续收听',
 			'teachings.editions' => '届次',
@@ -8474,9 +8476,9 @@ extension on TranslationsZh {
 			'finances.advice.total' => '合计',
 			'finances.advice.over100' => ({required Object percent}) => '合计超过 100%：请减去 ${percent}。',
 			'finances.advice.apply' => '应用',
-			'finances.advice.applied' => '计划已应用',
 			_ => null,
 		} ?? switch (path) {
+			'finances.advice.applied' => '计划已应用',
 			'finances.advice.needIncome' => '建议计划分配的是本月收入：请先记下你的收入。',
 			'finances.advice.noteIncome' => '记下我的收入',
 			'finances.advice.fixedKept' => ({required Object amount}) => '保留固定金额：${amount}',
@@ -8988,9 +8990,9 @@ extension on TranslationsZh {
 			'tour.spaces.ministry' => '我们的事工',
 			'tour.spaces.events' => '活动',
 			'tour.spaces.donate' => '奉献',
-			'tour.spaces.premium' => 'Premium',
 			_ => null,
 		} ?? switch (path) {
+			'tour.spaces.premium' => 'Premium',
 			'tour.spaces.documents' => '我们的文档',
 			'tour.spaces.notifications' => '通知',
 			'tour.steps.homeDay.title' => '一眼看清你的一天',

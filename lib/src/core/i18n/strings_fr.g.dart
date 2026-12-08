@@ -3600,6 +3600,9 @@ class Translations$teachings$fr {
 	/// fr: 'Reste {time}'
 	String left({required Object time}) => 'Reste ${time}';
 
+	/// fr: 'Nouveau'
+	String get fresh => 'Nouveau';
+
 	/// fr: 'En cours'
 	String get nowPlaying => 'En cours';
 
@@ -13986,6 +13989,7 @@ extension on Translations {
 		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} h ${m}',
 			'teachings.left' => ({required Object time}) => 'Reste ${time}',
+			'teachings.fresh' => 'Nouveau',
 			'teachings.nowPlaying' => 'En cours',
 			'teachings.resume' => 'Reprendre',
 			'teachings.editions' => 'Éditions',
@@ -14495,9 +14499,9 @@ extension on Translations {
 			'finances.advice.total' => 'Total',
 			'finances.advice.over100' => ({required Object percent}) => 'Le total dépasse 100 % : retire ${percent}.',
 			'finances.advice.apply' => 'Appliquer',
-			'finances.advice.applied' => 'Plan appliqué',
 			_ => null,
 		} ?? switch (path) {
+			'finances.advice.applied' => 'Plan appliqué',
 			'finances.advice.needIncome' => 'Le plan conseillé répartit le revenu du mois : note d\'abord le tien.',
 			'finances.advice.noteIncome' => 'Noter mon revenu',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'Montant fixe gardé : ${amount}',
@@ -15009,9 +15013,9 @@ extension on Translations {
 			'tour.spaces.prayer' => 'Prière',
 			'tour.spaces.hymns' => 'Cantiques',
 			'tour.spaces.teachings' => 'Enseignements',
-			'tour.spaces.ministry' => 'Notre ministère',
 			_ => null,
 		} ?? switch (path) {
+			'tour.spaces.ministry' => 'Notre ministère',
 			'tour.spaces.events' => 'Évènements',
 			'tour.spaces.donate' => 'Faire un don',
 			'tour.spaces.premium' => 'Premium',

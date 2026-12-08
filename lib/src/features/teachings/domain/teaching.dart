@@ -102,6 +102,10 @@ abstract class Teaching with _$Teaching {
     /// Read by the admin site; 0 when unknown (the player knows it then).
     @Default(0) int durationSeconds,
     EventImage? cover,
+
+    /// When it was first published: the day it was added, not the day the
+    /// message was given; null from an older server.
+    DateTime? publishedAt,
   }) = _Teaching;
 
   const Teaching._();
@@ -114,6 +118,15 @@ abstract class Teaching with _$Teaching {
 
   DateTime? get recordedDay =>
       recordedOn == null ? null : DateTime.tryParse(recordedOn!);
+
+  /// How long an added message is « Nouveau » (08/12/2026).
+  static const freshFor = Duration(days: 7);
+
+  /// Added less than [freshFor] ago.
+  bool isFreshAt(DateTime now) {
+    final at = publishedAt;
+    return at != null && now.difference(at) < freshFor;
+  }
 }
 
 /// A category of the published teachings, and how many it holds, those of

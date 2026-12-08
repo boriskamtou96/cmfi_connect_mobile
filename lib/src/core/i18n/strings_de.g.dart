@@ -2098,6 +2098,8 @@ class _Translations$finances$de extends Translations$finances$fr {
 	@override String get flowSaved => 'Zurückgelegt';
 	@override String get flowBalance => 'Übrig in diesem Monat';
 	@override String get flowOver => 'Diesen Monat ging mehr hinaus als herein.';
+	@override String flowPlanned({required Object amount}) => 'von ${amount} geplant';
+	@override String get flowPlanHint => 'Dein Plan sieht vor, trägt aber nichts ein: Tippe auf eine Zeile von „Mein Plan für den Monat“, um einzutragen, was du gegeben, ausgegeben oder zurückgelegt hast.';
 	@override String get flowTrend => 'Die letzten Monate';
 	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: Einnahmen ${incoming}, Ausgaben ${outgoing}';
 	@override String get titheDoneTitle => 'Den ganzen Zehnten gegeben!';
@@ -4463,6 +4465,9 @@ class _Translations$finances$envelopeForm$de extends Translations$finances$envel
 	final TranslationsDe _root; // ignore: unused_field
 
 	// Translations
+	@override String menu({required Object name}) => 'Optionen für „${name}“';
+	@override String get edit => 'Bearbeiten';
+	@override String get remove => 'Löschen';
 	@override String get addTitle => 'Neuer Umschlag';
 	@override String get editTitle => 'Umschlag bearbeiten';
 	@override String get nameRequired => 'Gib dem Umschlag einen Namen.';
@@ -4476,10 +4481,10 @@ class _Translations$finances$envelopeForm$de extends Translations$finances$envel
 	@override String get amountLabel => 'Betrag jeden Monat';
 	@override String get manualHint => 'Du trägst den geplanten Betrag selbst ein, Monat für Monat.';
 	@override String get noIncomeWorth => 'Der Betrag folgt deinem Einkommen jedes Monats.';
-	@override String get archive => 'Umschlag archivieren';
-	@override String archiveConfirm({required Object name}) => '„${name}“ archivieren?';
-	@override String get archiveText => 'Seine Ausgaben bleiben in ihren Monaten. Er wird nicht mehr angeboten.';
-	@override String get archived => 'Umschlag archiviert';
+	@override String get archive => 'Umschlag löschen';
+	@override String archiveConfirm({required Object name}) => '„${name}“ löschen?';
+	@override String get archiveText => 'Bereits eingetragene Ausgaben bleiben in ihren Monaten. Er wird nicht mehr angeboten.';
+	@override String get archived => 'Umschlag gelöscht';
 	@override String get saved => 'Umschlag gespeichert';
 	@override String get pastHint => 'Vergangene Monate behalten, was sie geplant hatten.';
 }
@@ -8419,6 +8424,8 @@ extension on TranslationsDe {
 			'finances.flowSaved' => 'Zurückgelegt',
 			'finances.flowBalance' => 'Übrig in diesem Monat',
 			'finances.flowOver' => 'Diesen Monat ging mehr hinaus als herein.',
+			'finances.flowPlanned' => ({required Object amount}) => 'von ${amount} geplant',
+			'finances.flowPlanHint' => 'Dein Plan sieht vor, trägt aber nichts ein: Tippe auf eine Zeile von „Mein Plan für den Monat“, um einzutragen, was du gegeben, ausgegeben oder zurückgelegt hast.',
 			'finances.flowTrend' => 'Die letzten Monate',
 			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: Einnahmen ${incoming}, Ausgaben ${outgoing}',
 			'finances.titheDoneTitle' => 'Den ganzen Zehnten gegeben!',
@@ -8572,6 +8579,9 @@ extension on TranslationsDe {
 			'finances.plan.percentInvalid' => 'Zwischen 0 und 100.',
 			'finances.plan.percentSaved' => 'Prozentsatz gespeichert',
 			'finances.plan.monthSaved' => 'Betrag des Monats gespeichert',
+			'finances.envelopeForm.menu' => ({required Object name}) => 'Optionen für „${name}“',
+			'finances.envelopeForm.edit' => 'Bearbeiten',
+			'finances.envelopeForm.remove' => 'Löschen',
 			'finances.envelopeForm.addTitle' => 'Neuer Umschlag',
 			'finances.envelopeForm.editTitle' => 'Umschlag bearbeiten',
 			'finances.envelopeForm.nameRequired' => 'Gib dem Umschlag einen Namen.',
@@ -8585,10 +8595,10 @@ extension on TranslationsDe {
 			'finances.envelopeForm.amountLabel' => 'Betrag jeden Monat',
 			'finances.envelopeForm.manualHint' => 'Du trägst den geplanten Betrag selbst ein, Monat für Monat.',
 			'finances.envelopeForm.noIncomeWorth' => 'Der Betrag folgt deinem Einkommen jedes Monats.',
-			'finances.envelopeForm.archive' => 'Umschlag archivieren',
-			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => '„${name}“ archivieren?',
-			'finances.envelopeForm.archiveText' => 'Seine Ausgaben bleiben in ihren Monaten. Er wird nicht mehr angeboten.',
-			'finances.envelopeForm.archived' => 'Umschlag archiviert',
+			'finances.envelopeForm.archive' => 'Umschlag löschen',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => '„${name}“ löschen?',
+			'finances.envelopeForm.archiveText' => 'Bereits eingetragene Ausgaben bleiben in ihren Monaten. Er wird nicht mehr angeboten.',
+			'finances.envelopeForm.archived' => 'Umschlag gelöscht',
 			'finances.envelopeForm.saved' => 'Umschlag gespeichert',
 			'finances.envelopeForm.pastHint' => 'Vergangene Monate behalten, was sie geplant hatten.',
 			'finances.advice.benchmarkMax' => ({required Object percent}) => 'Richtwert: höchstens ${percent} deines Einkommens.',
@@ -8613,13 +8623,13 @@ extension on TranslationsDe {
 			'finances.advice.offerText' => 'Dein Einkommen auf deine Umschläge verteilt, nach anerkannten Richtwerten. Du änderst, was du willst, bevor du ihn übernimmst.',
 			'finances.advice.offerSee' => 'Empfohlenen Plan ansehen',
 			'finances.advice.offerLater' => 'Später',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.advisedIntro' => 'Eine Möglichkeit, dein ganzes Monatseinkommen zu verteilen. Ändere, was du willst, und übernimm ihn dann.',
 			'finances.advice.total' => 'Summe',
 			'finances.advice.over100' => ({required Object percent}) => 'Die Summe liegt über 100 %: Nimm ${percent} weg.',
 			'finances.advice.apply' => 'Übernehmen',
 			'finances.advice.applied' => 'Plan übernommen',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.needIncome' => 'Der empfohlene Plan verteilt das Einkommen des Monats: Trag zuerst deins ein.',
 			'finances.advice.noteIncome' => 'Mein Einkommen eintragen',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'Fester Betrag bleibt: ${amount}',
@@ -9127,13 +9137,13 @@ extension on TranslationsDe {
 			'tour.spaces.events' => 'Veranstaltungen',
 			'tour.spaces.donate' => 'Spenden',
 			'tour.spaces.premium' => 'Premium',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.documents' => 'Unsere Dokumente',
 			'tour.spaces.notifications' => 'Benachrichtigungen',
 			'tour.steps.homeDay.title' => 'Dein Tag auf einen Blick',
 			'tour.steps.homeDay.text' => 'Der goldene Ring füllt sich mit deinem Tagesbericht. Daneben: deine Ziele, deine Gebetszeiten, deine Serie und die Tage deiner Woche.',
 			'tour.steps.homeReport.title' => 'Dein Bericht für heute',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.homeReport.text' => 'Beginne ihn hier oder mach dort weiter, wo du aufgehört hast. Er wird auch ohne Netz gespeichert.',
 			'tour.steps.homeShortcuts.title' => 'Lieder und Gebet',
 			'tour.steps.homeShortcuts.text' => 'Die Liederbücher der Gemeinschaft und deine 15-Minuten-Gebetszeiten sind nur einen Tipp entfernt.',

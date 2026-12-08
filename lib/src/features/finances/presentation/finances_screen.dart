@@ -349,6 +349,21 @@ class _MonthPage extends HookConsumerWidget {
                                     month: financeMonthKey(shown.value),
                                   ),
                                   onAdvised: openAdvised,
+                                  onEditEnvelope: (envelope) =>
+                                      context.router.push(
+                                        EnvelopeFormRoute(
+                                          month: financeMonthKey(shown.value),
+                                          envelopeId: envelope.id,
+                                        ),
+                                      ),
+                                  onRemoveEnvelope: (envelope) => unawaited(
+                                    confirmRemoveEnvelope(
+                                      context,
+                                      ref,
+                                      shown.value,
+                                      envelope,
+                                    ),
+                                  ),
                                   overview: Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.stretch,
@@ -383,6 +398,10 @@ class _MonthPage extends HookConsumerWidget {
                               FlowCard(
                                 month: shown.value,
                                 flow: MonthFlow.of(value.entries),
+                                planned: MonthPlan.of(
+                                  value,
+                                  profile,
+                                ).plannedFlow,
                                 trend: trend ?? const [],
                                 money: money,
                                 onMonth: (m) => shown.value = m,

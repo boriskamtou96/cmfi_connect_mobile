@@ -276,16 +276,18 @@ final class TeachingFacetsFamily extends $Family
   String toString() => r'teachingFacetsProvider';
 }
 
-/// The latest teachings, for « À écouter » on the home screen (its own
-/// list: the Enseignements page keeps loading its own); none without
-/// network.
+/// The last teachings added, for « Enseignements » on the home screen (its
+/// own list: the Enseignements page keeps loading its own); none without
+/// network. The server sorts them (`sort=latest`); a server that doesn't
+/// know it yet gives its own order, sorted here as well as it can.
 
 @ProviderFor(latestTeachings)
 final latestTeachingsProvider = LatestTeachingsProvider._();
 
-/// The latest teachings, for « À écouter » on the home screen (its own
-/// list: the Enseignements page keeps loading its own); none without
-/// network.
+/// The last teachings added, for « Enseignements » on the home screen (its
+/// own list: the Enseignements page keeps loading its own); none without
+/// network. The server sorts them (`sort=latest`); a server that doesn't
+/// know it yet gives its own order, sorted here as well as it can.
 
 final class LatestTeachingsProvider
     extends
@@ -295,9 +297,10 @@ final class LatestTeachingsProvider
           FutureOr<List<Teaching>>
         >
     with $FutureModifier<List<Teaching>>, $FutureProvider<List<Teaching>> {
-  /// The latest teachings, for « À écouter » on the home screen (its own
-  /// list: the Enseignements page keeps loading its own); none without
-  /// network.
+  /// The last teachings added, for « Enseignements » on the home screen (its
+  /// own list: the Enseignements page keeps loading its own); none without
+  /// network. The server sorts them (`sort=latest`); a server that doesn't
+  /// know it yet gives its own order, sorted here as well as it can.
   LatestTeachingsProvider._()
     : super(
         from: null,
@@ -324,4 +327,4 @@ final class LatestTeachingsProvider
   }
 }
 
-String _$latestTeachingsHash() => r'e06ae84ed9cbfd621ed3755843ebed3de1dd3c7e';
+String _$latestTeachingsHash() => r'83f564eff3ede966adaa308e615737c6efedaf83';

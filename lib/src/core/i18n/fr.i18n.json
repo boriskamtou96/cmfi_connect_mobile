@@ -246,6 +246,28 @@
     "games": "Jeux",
     "menu": "Vous"
   },
+  "globalSearch": {
+    "open": "Rechercher",
+    "hint": "Cantique, verset, enseignement…",
+    "tip": "Cherche dans toute l'app : cantiques, Bible, enseignements, documents, évènements, sujets de prière et pages.",
+    "recent": "Recherches récentes",
+    "clearRecent": "Tout effacer",
+    "removeRecent": "Retirer « {query} »",
+    "all": "Tout",
+    "kinds": {
+      "pages": "Pages",
+      "bible": "Bible",
+      "hymns": "Cantiques",
+      "teachings": "Enseignements",
+      "documents": "Documents",
+      "events": "Évènements",
+      "prayer": "Sujets de prière"
+    },
+    "seeAll": "Tout voir",
+    "none": "Rien trouvé pour « {query} ».",
+    "offline": "Sans connexion : cette partie reviendra avec le réseau.",
+    "offlineKept": "Sans connexion : seulement les messages téléchargés."
+  },
   "home": {
     "greeting": "Bonjour {name}",
     "greetingNoName": "Bonjour",
@@ -644,6 +666,11 @@
       "other": "{n} journées enregistrées sans réseau n'ont pas encore été envoyées. Si tu te déconnectes maintenant, elles seront perdues."
     },
     "logoutAnyway": "Me déconnecter",
+    "logoutSyncTitle": "Pas encore sur ton compte",
+    "logoutSyncText(plural, param=n)": {
+      "one": "{n} changement (Bible, méditations…) n'est pas encore enregistré sur ton compte. Il partira à ta prochaine connexion sur ce téléphone.",
+      "other": "{n} changements (Bible, méditations…) ne sont pas encore enregistrés sur ton compte. Ils partiront à ta prochaine connexion sur ce téléphone."
+    },
     "admin": "Administration",
     "staff": "Équipe et rôles",
     "manageEvents": "Gérer les évènements",
@@ -1846,6 +1873,9 @@
     "photoN": "Image {n}",
     "colorN": "Couleur {n}",
     "ownPhoto": "Ta photo",
+    "youversionImages": "Images YouVersion",
+    "youversionImage": "Image YouVersion",
+    "youversionImageN": "Image YouVersion {n}",
     "style": "Style",
     "styleQuote": "Citation",
     "styleCard": "Carte"
@@ -2391,6 +2421,16 @@
     "goalsLead": "Tes objectifs",
     "goalsReached": "atteints en moyenne",
     "bestMonth": "Ton meilleur mois : {month} · {percent}",
+    "yearWordLead": "Ton mot de l'année",
+    "yearWords": {
+      "faithfulness": "Fidélité",
+      "prayer": "Prière",
+      "word": "Parole",
+      "consecration": "Consécration",
+      "perseverance": "Persévérance",
+      "beginning": "Commencement"
+    },
+    "yearWordGoals": "{percent} de tes objectifs atteints",
     "summaryTitle": "Mon année avec Dieu",
     "statDays": "jours remplis",
     "statStreak(plural, param=n)": {
@@ -2651,6 +2691,7 @@
     "minutes": "{n} min",
     "hoursMinutes": "{h} h {m}",
     "left": "Reste {time}",
+    "fresh": "Nouveau",
     "nowPlaying": "En cours",
     "resume": "Reprendre",
     "editions": "Éditions",
@@ -2696,6 +2737,10 @@
       "other": "Les {n} messages sont sur ton téléphone"
     },
     "batchRemove": "Retirer",
+    "batchShort": "Télécharger",
+    "batchShortProgress": "{done} / {total}",
+    "batchOffline": "Hors ligne",
+    "batchBusy": "Un autre téléchargement est en cours",
     "batchRemoveTitle": "Retirer ces messages du téléphone ?",
     "batchRemoveText(plural, param=n)": {
       "one": "Il ne s'écoutera plus sans réseau. Tu pourras le télécharger de nouveau.",
@@ -2747,7 +2792,8 @@
     "counted": "Ajoutée à ton compte rendu",
     "kept": "Méditation gardée",
     "undone": "Retirée de ton compte rendu",
-    "empty": "Tes méditations apparaîtront ici."
+    "empty": "Tes méditations apparaîtront ici.",
+    "openInBible": "Ouvrir dans la Bible"
   },
   "memorize": {
     "title": "Mémorisation",

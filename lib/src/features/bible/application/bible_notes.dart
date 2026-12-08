@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/storage/preferences.dart';
+import '../../../core/sync/account_sync.dart';
 import '../domain/bible.dart';
 import '../domain/bible_note.dart';
 
@@ -12,6 +13,7 @@ part 'bible_notes.g.dart';
 @Riverpod(keepAlive: true)
 class BibleNotes extends _$BibleNotes {
   static const _key = 'bible_notes';
+  static const syncName = 'bible_notes';
 
   @override
   Map<String, BibleNote> build() {
@@ -93,6 +95,31 @@ class BibleNotes extends _$BibleNotes {
     await _save();
   }
 
+  /// The notes as the account keeps them.
+  Map<String, Object> synced() => {
+    for (final note in state.values) note.id: note.toJson(),
+  };
+
+  /// Notes changed on another phone (null: removed there).
+  Future<void> applySynced(Map<String, Object?> changes) async {
+    final next = {...state};
+    for (final MapEntry(:key, :value) in changes.entries) {
+      next.remove(key);
+      if (value is Map<String, dynamic>) {
+        final note = BibleNote.fromJson(value);
+        next[note.id] = note;
+      }
+    }
+    state = next;
+    await _write();
+  }
+
+  /// Signed out: they are on the account.
+  Future<void> clearSynced() async {
+    state = const {};
+    await ref.read(sharedPreferencesProvider).remove(_key);
+  }
+
   /// The verse numbers of [chapter] that any note covers.
   Set<int> versesWithNotes(BibleRef chapter) => {
     for (final note in state.values)
@@ -100,7 +127,12 @@ class BibleNotes extends _$BibleNotes {
         for (var verse = note.first; verse <= note.last; verse++) verse,
   };
 
-  Future<void> _save() => ref
+  Future<void> _save() async {
+    await _write();
+    await ref.read(accountSyncProvider.notifier).changed(syncName);
+  }
+
+  Future<void> _write() => ref
       .read(sharedPreferencesProvider)
       .setString(
         _key,

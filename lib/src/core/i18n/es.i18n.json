@@ -246,6 +246,28 @@
     "games": "Juegos",
     "menu": "Tú"
   },
+  "globalSearch": {
+    "open": "Buscar",
+    "hint": "Himno, versículo, enseñanza…",
+    "tip": "Busca en toda la app: himnos, Biblia, enseñanzas, documentos, eventos, motivos de oración y páginas.",
+    "recent": "Búsquedas recientes",
+    "clearRecent": "Borrar todo",
+    "removeRecent": "Quitar «{query}»",
+    "all": "Todo",
+    "kinds": {
+      "pages": "Páginas",
+      "bible": "Biblia",
+      "hymns": "Himnos",
+      "teachings": "Enseñanzas",
+      "documents": "Documentos",
+      "events": "Eventos",
+      "prayer": "Motivos de oración"
+    },
+    "seeAll": "Ver todo",
+    "none": "No se encontró nada para «{query}».",
+    "offline": "Sin conexión: esta parte volverá con la red.",
+    "offlineKept": "Sin conexión: solo los mensajes descargados."
+  },
   "home": {
     "greeting": "Hola, {name}",
     "greetingNoName": "Hola",
@@ -644,6 +666,11 @@
       "other": "{n} días guardados sin conexión aún no se han enviado. Si cierras sesión ahora, se perderán."
     },
     "logoutAnyway": "Cerrar sesión",
+    "logoutSyncTitle": "Aún no está en tu cuenta",
+    "logoutSyncText(plural, param=n)": {
+      "one": "{n} cambio (Biblia, meditaciones…) aún no está guardado en tu cuenta. Se enviará la próxima vez que inicies sesión en este teléfono.",
+      "other": "{n} cambios (Biblia, meditaciones…) aún no están guardados en tu cuenta. Se enviarán la próxima vez que inicies sesión en este teléfono."
+    },
     "admin": "Administración",
     "staff": "Equipo y roles",
     "manageEvents": "Gestionar eventos",
@@ -1846,6 +1873,9 @@
     "photoN": "Imagen {n}",
     "colorN": "Color {n}",
     "ownPhoto": "Tu foto",
+    "youversionImages": "Imágenes de YouVersion",
+    "youversionImage": "Imagen de YouVersion",
+    "youversionImageN": "Imagen de YouVersion {n}",
     "style": "Estilo",
     "styleQuote": "Cita",
     "styleCard": "Tarjeta"
@@ -2391,6 +2421,16 @@
     "goalsLead": "Tus objetivos",
     "goalsReached": "alcanzados en promedio",
     "bestMonth": "Tu mejor mes: {month} · {percent}",
+    "yearWordLead": "Tu palabra del año",
+    "yearWords": {
+      "faithfulness": "Fidelidad",
+      "prayer": "Oración",
+      "word": "La Palabra",
+      "consecration": "Consagración",
+      "perseverance": "Perseverancia",
+      "beginning": "Un nuevo comienzo"
+    },
+    "yearWordGoals": "{percent} de tus objetivos alcanzados",
     "summaryTitle": "Mi año con Dios",
     "statDays": "días llenados",
     "statStreak(plural, param=n)": {
@@ -2651,6 +2691,7 @@
     "minutes": "{n} min",
     "hoursMinutes": "{h} h {m}",
     "left": "Quedan {time}",
+    "fresh": "Nuevo",
     "nowPlaying": "En curso",
     "resume": "Reanudar",
     "editions": "Ediciones",
@@ -2696,6 +2737,10 @@
       "other": "Los {n} mensajes están en tu teléfono"
     },
     "batchRemove": "Quitar",
+    "batchShort": "Descargar",
+    "batchShortProgress": "{done} / {total}",
+    "batchOffline": "Sin conexión",
+    "batchBusy": "Hay otra descarga en curso",
     "batchRemoveTitle": "¿Quitar estos mensajes del teléfono?",
     "batchRemoveText(plural, param=n)": {
       "one": "Ya no se podrá escuchar sin red. Podrás descargarlo de nuevo.",
@@ -2747,7 +2792,8 @@
     "counted": "Añadida a tu informe",
     "kept": "Meditación guardada",
     "undone": "Quitada de tu informe",
-    "empty": "Tus meditaciones aparecerán aquí."
+    "empty": "Tus meditaciones aparecerán aquí.",
+    "openInBible": "Abrir en la Biblia"
   },
   "memorize": {
     "title": "Memorización",

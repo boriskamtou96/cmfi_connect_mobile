@@ -246,6 +246,28 @@
     "games": "Games",
     "menu": "You"
   },
+  "globalSearch": {
+    "open": "Search",
+    "hint": "Hymn, verse, teaching…",
+    "tip": "Search the whole app: hymns, Bible, teachings, documents, events, prayer topics and pages.",
+    "recent": "Recent searches",
+    "clearRecent": "Clear all",
+    "removeRecent": "Remove “{query}”",
+    "all": "All",
+    "kinds": {
+      "pages": "Pages",
+      "bible": "Bible",
+      "hymns": "Hymns",
+      "teachings": "Teachings",
+      "documents": "Documents",
+      "events": "Events",
+      "prayer": "Prayer topics"
+    },
+    "seeAll": "See all",
+    "none": "Nothing found for “{query}”.",
+    "offline": "Offline: this part will come back with the network.",
+    "offlineKept": "Offline: downloaded messages only."
+  },
   "home": {
     "greeting": "Hello {name}",
     "greetingNoName": "Hello",
@@ -644,6 +666,11 @@
       "other": "{n} days saved without network haven't been sent yet. If you sign out now, they will be lost."
     },
     "logoutAnyway": "Sign out",
+    "logoutSyncTitle": "Not on your account yet",
+    "logoutSyncText(plural, param=n)": {
+      "one": "{n} change (Bible, meditations…) isn't saved on your account yet. It will be sent the next time you sign in on this phone.",
+      "other": "{n} changes (Bible, meditations…) aren't saved on your account yet. They will be sent the next time you sign in on this phone."
+    },
     "admin": "Administration",
     "staff": "Team and roles",
     "manageEvents": "Manage events",
@@ -1847,6 +1874,9 @@
     "photoN": "Image {n}",
     "colorN": "Color {n}",
     "ownPhoto": "Your photo",
+    "youversionImages": "YouVersion images",
+    "youversionImage": "YouVersion image",
+    "youversionImageN": "YouVersion image {n}",
     "style": "Style",
     "styleQuote": "Quote",
     "styleCard": "Card"
@@ -2392,6 +2422,16 @@
     "goalsLead": "Your goals",
     "goalsReached": "reached on average",
     "bestMonth": "Your best month: {month} · {percent}",
+    "yearWordLead": "Your word of the year",
+    "yearWords": {
+      "faithfulness": "Faithfulness",
+      "prayer": "Prayer",
+      "word": "The Word",
+      "consecration": "Consecration",
+      "perseverance": "Perseverance",
+      "beginning": "A new beginning"
+    },
+    "yearWordGoals": "{percent} of your goals reached",
     "summaryTitle": "My year with God",
     "statDays": "days filled in",
     "statStreak(plural, param=n)": {
@@ -2652,6 +2692,7 @@
     "minutes": "{n} min",
     "hoursMinutes": "{h} h {m}",
     "left": "{time} left",
+    "fresh": "New",
     "nowPlaying": "Playing",
     "resume": "Resume",
     "editions": "Editions",
@@ -2697,6 +2738,10 @@
       "other": "The {n} messages are on your phone"
     },
     "batchRemove": "Remove",
+    "batchShort": "Download",
+    "batchShortProgress": "{done} / {total}",
+    "batchOffline": "Offline",
+    "batchBusy": "Another download is in progress",
     "batchRemoveTitle": "Remove these messages from your phone?",
     "batchRemoveText(plural, param=n)": {
       "one": "It will no longer play without network. You can download it again.",
@@ -2748,7 +2793,8 @@
     "counted": "Added to your report",
     "kept": "Meditation kept",
     "undone": "Removed from your report",
-    "empty": "Your meditations will appear here."
+    "empty": "Your meditations will appear here.",
+    "openInBible": "Open in the Bible"
   },
   "memorize": {
     "title": "Memorization",

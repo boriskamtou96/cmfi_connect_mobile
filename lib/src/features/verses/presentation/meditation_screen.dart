@@ -7,6 +7,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../core/i18n/strings.g.dart';
 import '../../../core/services/current_day.dart';
+import '../../../core/services/deep_links.dart';
 import '../../../core/storage/preferences.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_icons.dart';
@@ -170,13 +171,13 @@ class MeditationScreen extends HookConsumerWidget {
 }
 
 /// The verse of the day, in the night and gold of the home's card.
-class _VerseCard extends StatelessWidget {
+class _VerseCard extends ConsumerWidget {
   const _VerseCard({required this.verse});
 
   final Verse verse;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -213,6 +214,32 @@ class _VerseCard extends StatelessWidget {
                 color: Colors.white.withValues(alpha: 0.6),
               ),
             ),
+            if (verse.osis case final osis?) ...[
+              const SizedBox(height: AppSpacing.sm),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  style: TextButton.styleFrom(
+                    foregroundColor: AppColors.goldLight,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.sm,
+                    ),
+                    minimumSize: const Size(48, 48),
+                    textStyle: theme.textTheme.labelLarge?.copyWith(
+                      fontFamily: AppTheme.fontFamily,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  icon: const Icon(AppIcons.bible, size: 18),
+                  // the Bible tab, on the verse (lit): `verses` doesn't know
+                  // `bible`, the app opens it as a link
+                  onPressed: () => ref
+                      .read(pendingDeepLinkProvider.notifier)
+                      .open(BibleLink(osis)),
+                  label: Text(context.t.meditation.openInBible),
+                ),
+              ),
+            ],
           ],
         ),
       ),

@@ -246,6 +246,28 @@
     "games": "游戏",
     "menu": "你"
   },
+  "globalSearch": {
+    "open": "搜索",
+    "hint": "诗歌、经文、教导…",
+    "tip": "在整个应用中搜索：诗歌、圣经、教导、文件、活动、代祷事项和页面。",
+    "recent": "最近搜索",
+    "clearRecent": "全部清除",
+    "removeRecent": "移除“{query}”",
+    "all": "全部",
+    "kinds": {
+      "pages": "页面",
+      "bible": "圣经",
+      "hymns": "诗歌",
+      "teachings": "教导",
+      "documents": "文件",
+      "events": "活动",
+      "prayer": "代祷事项"
+    },
+    "seeAll": "查看全部",
+    "none": "没有找到“{query}”的结果。",
+    "offline": "未联网：联网后这部分会回来。",
+    "offlineKept": "未联网：只显示已下载的信息。"
+  },
   "home": {
     "greeting": "你好，{name}",
     "greetingNoName": "你好",
@@ -628,6 +650,10 @@
       "other": "有 {n} 天的汇报是在没有网络时保存的，尚未发送。如果现在退出登录，这些汇报将会丢失。"
     },
     "logoutAnyway": "仍然退出",
+    "logoutSyncTitle": "尚未保存到你的账户",
+    "logoutSyncText(plural, param=n)": {
+      "other": "有 {n} 处更改（圣经、默想…）尚未保存到你的账户。下次你在这部手机上登录时会自动发送。"
+    },
     "admin": "管理",
     "staff": "团队与角色",
     "manageEvents": "管理活动",
@@ -1794,6 +1820,9 @@
     "photoN": "图片 {n}",
     "colorN": "颜色 {n}",
     "ownPhoto": "你的照片",
+    "youversionImages": "YouVersion 图片",
+    "youversionImage": "YouVersion 图片",
+    "youversionImageN": "YouVersion 图片 {n}",
     "style": "样式",
     "styleQuote": "引文",
     "styleCard": "卡片"
@@ -2305,6 +2334,16 @@
     "goalsLead": "你的目标",
     "goalsReached": "平均达成",
     "bestMonth": "你最好的月份：{month} · {percent}",
+    "yearWordLead": "你的年度关键词",
+    "yearWords": {
+      "faithfulness": "忠心",
+      "prayer": "祷告",
+      "word": "神的话",
+      "consecration": "奉献",
+      "perseverance": "坚忍",
+      "beginning": "新的开始"
+    },
+    "yearWordGoals": "达成了 {percent} 的目标",
     "summaryTitle": "我与神同在的一年",
     "statDays": "天已填写",
     "statStreak(plural, param=n)": {
@@ -2551,6 +2590,7 @@
     "minutes": "{n} 分钟",
     "hoursMinutes": "{h} 小时 {m} 分",
     "left": "剩余 {time}",
+    "fresh": "新",
     "nowPlaying": "正在播放",
     "resume": "继续收听",
     "editions": "届次",
@@ -2588,6 +2628,10 @@
       "other": "这 {n} 篇信息已保存在手机上"
     },
     "batchRemove": "移除",
+    "batchShort": "下载",
+    "batchShortProgress": "{done} / {total}",
+    "batchOffline": "已离线保存",
+    "batchBusy": "另一项下载正在进行",
     "batchRemoveTitle": "从手机移除这些信息？",
     "batchRemoveText(plural, param=n)": {
       "other": "这 {n} 篇信息将无法离线收听。你可以重新下载。"
@@ -2638,7 +2682,8 @@
     "counted": "已加入你的报告",
     "kept": "默想已保存",
     "undone": "已从你的报告中移除",
-    "empty": "你的默想会显示在这里。"
+    "empty": "你的默想会显示在这里。",
+    "openInBible": "在圣经中打开"
   },
   "memorize": {
     "title": "背经",

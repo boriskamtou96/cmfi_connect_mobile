@@ -246,6 +246,28 @@
     "games": "खेल",
     "menu": "तुम"
   },
+  "globalSearch": {
+    "open": "खोजें",
+    "hint": "भजन, पद, शिक्षा…",
+    "tip": "पूरे ऐप में खोजो: भजन, बाइबल, शिक्षाएँ, दस्तावेज़, कार्यक्रम, प्रार्थना विषय और पेज।",
+    "recent": "हाल की खोजें",
+    "clearRecent": "सब मिटाओ",
+    "removeRecent": "“{query}” हटाओ",
+    "all": "सब",
+    "kinds": {
+      "pages": "पेज",
+      "bible": "बाइबल",
+      "hymns": "भजन",
+      "teachings": "शिक्षाएँ",
+      "documents": "दस्तावेज़",
+      "events": "कार्यक्रम",
+      "prayer": "प्रार्थना विषय"
+    },
+    "seeAll": "सब देखो",
+    "none": "“{query}” के लिए कुछ नहीं मिला।",
+    "offline": "इंटरनेट नहीं: नेटवर्क आने पर यह हिस्सा लौट आएगा।",
+    "offlineKept": "इंटरनेट नहीं: सिर्फ़ डाउनलोड किए गए संदेश।"
+  },
   "home": {
     "greeting": "नमस्ते {name}",
     "greetingNoName": "नमस्ते",
@@ -644,6 +666,11 @@
       "other": "बिना नेटवर्क के सेव किए गए {n} दिन अभी तक भेजे नहीं गए हैं। अगर अभी लॉग आउट किया, तो वे खो जाएँगे।"
     },
     "logoutAnyway": "फिर भी लॉग आउट करो",
+    "logoutSyncTitle": "अभी तुम्हारे खाते में नहीं",
+    "logoutSyncText(plural, param=n)": {
+      "one": "{n} बदलाव (बाइबल, मनन…) अभी तुम्हारे खाते में सेव नहीं हुआ है। इस फ़ोन पर अगली बार लॉग इन करने पर वह भेज दिया जाएगा।",
+      "other": "{n} बदलाव (बाइबल, मनन…) अभी तुम्हारे खाते में सेव नहीं हुए हैं। इस फ़ोन पर अगली बार लॉग इन करने पर वे भेज दिए जाएँगे।"
+    },
     "admin": "प्रबंधन",
     "staff": "टीम और भूमिकाएँ",
     "manageEvents": "कार्यक्रम प्रबंधित करें",
@@ -1846,6 +1873,9 @@
     "photoN": "चित्र {n}",
     "colorN": "रंग {n}",
     "ownPhoto": "तुम्हारी फ़ोटो",
+    "youversionImages": "YouVersion के चित्र",
+    "youversionImage": "YouVersion का चित्र",
+    "youversionImageN": "YouVersion का चित्र {n}",
     "style": "शैली",
     "styleQuote": "उद्धरण",
     "styleCard": "कार्ड"
@@ -2388,6 +2418,16 @@
     "goalsLead": "तुम्हारे लक्ष्य",
     "goalsReached": "औसतन पूरे हुए",
     "bestMonth": "तुम्हारा सबसे अच्छा महीना: {month} · {percent}",
+    "yearWordLead": "तुम्हारे साल का शब्द",
+    "yearWords": {
+      "faithfulness": "विश्वासयोग्यता",
+      "prayer": "प्रार्थना",
+      "word": "वचन",
+      "consecration": "समर्पण",
+      "perseverance": "धीरज",
+      "beginning": "नई शुरुआत"
+    },
+    "yearWordGoals": "{percent} लक्ष्य पूरे हुए",
     "summaryTitle": "परमेश्वर के साथ मेरा साल",
     "statDays": "दिन भरे गए",
     "statStreak(plural, param=n)": {
@@ -2648,6 +2688,7 @@
     "minutes": "{n} मिनट",
     "hoursMinutes": "{h} घंटे {m}",
     "left": "{time} बाकी",
+    "fresh": "नया",
     "nowPlaying": "चल रहा है",
     "resume": "फिर से शुरू करें",
     "editions": "संस्करण",
@@ -2693,6 +2734,10 @@
       "other": "सभी {n} संदेश तुम्हारे फ़ोन पर हैं"
     },
     "batchRemove": "हटाएँ",
+    "batchShort": "डाउनलोड करो",
+    "batchShortProgress": "{done} / {total}",
+    "batchOffline": "ऑफ़लाइन",
+    "batchBusy": "एक और डाउनलोड चल रहा है",
     "batchRemoveTitle": "इन संदेशों को फ़ोन से हटाएँ?",
     "batchRemoveText(plural, param=n)": {
       "one": "यह बिना नेटवर्क नहीं सुना जा सकेगा। तुम इसे फिर से डाउनलोड कर सकते हो।",
@@ -2744,7 +2789,8 @@
     "counted": "तुम्हारी रिपोर्ट में जोड़ा गया",
     "kept": "मनन सहेजा गया",
     "undone": "तुम्हारी रिपोर्ट से हटाया गया",
-    "empty": "तुम्हारे मनन यहाँ दिखेंगे।"
+    "empty": "तुम्हारे मनन यहाँ दिखेंगे।",
+    "openInBible": "बाइबल में खोलो"
   },
   "memorize": {
     "title": "कंठस्थ करना",

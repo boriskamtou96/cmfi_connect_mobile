@@ -9,7 +9,8 @@ part of 'meditations.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 /// The guided meditations (04/12/2026), by day, kept on the phone
-/// (`meditations`, kept at sign-out like the notes). « Terminer » adds one
+/// (`meditations`) and on the account (`AccountSync`, one item a day: a
+/// meditation counted on one phone isn't counted again on another). « Terminer » adds one
 /// time and the minutes to « Méditation » in the day's report, once;
 /// « Annuler » takes them back.
 
@@ -17,13 +18,15 @@ part of 'meditations.dart';
 final meditationsProvider = MeditationsProvider._();
 
 /// The guided meditations (04/12/2026), by day, kept on the phone
-/// (`meditations`, kept at sign-out like the notes). « Terminer » adds one
+/// (`meditations`) and on the account (`AccountSync`, one item a day: a
+/// meditation counted on one phone isn't counted again on another). « Terminer » adds one
 /// time and the minutes to « Méditation » in the day's report, once;
 /// « Annuler » takes them back.
 final class MeditationsProvider
     extends $NotifierProvider<Meditations, Map<String, Meditation>> {
   /// The guided meditations (04/12/2026), by day, kept on the phone
-  /// (`meditations`, kept at sign-out like the notes). « Terminer » adds one
+  /// (`meditations`) and on the account (`AccountSync`, one item a day: a
+  /// meditation counted on one phone isn't counted again on another). « Terminer » adds one
   /// time and the minutes to « Méditation » in the day's report, once;
   /// « Annuler » takes them back.
   MeditationsProvider._()
@@ -53,10 +56,11 @@ final class MeditationsProvider
   }
 }
 
-String _$meditationsHash() => r'77a7f3c0166d5b4f7db5be026487164dc693fa9a';
+String _$meditationsHash() => r'66f4542a3f715ed3dedcbc20a83b7fdaa240ed09';
 
 /// The guided meditations (04/12/2026), by day, kept on the phone
-/// (`meditations`, kept at sign-out like the notes). « Terminer » adds one
+/// (`meditations`) and on the account (`AccountSync`, one item a day: a
+/// meditation counted on one phone isn't counted again on another). « Terminer » adds one
 /// time and the minutes to « Méditation » in the day's report, once;
 /// « Annuler » takes them back.
 

@@ -19,6 +19,7 @@ import '../../../core/services/premium_store.dart';
 import '../../../core/services/push_messaging.dart';
 import '../../../core/services/social_photo.dart';
 import '../../../core/session/session.dart';
+import '../../../core/sync/account_sync.dart';
 import '../../../core/utils/date_extensions.dart';
 import '../../../routing/app_router.dart';
 import '../../authorities/application/authorities_controller.dart';
@@ -117,16 +118,28 @@ class SignedInTasks extends HookConsumerWidget {
       return null;
     }, [language]);
 
+    // the member's data kept on the account: up and down now, when the app
+    // comes back to the front and when it goes to the back
+    useEffect(() {
+      unawaited(ref.read(accountSyncProvider.notifier).start());
+      return null;
+    }, const []);
+    useOnAppLifecycleStateChange((_, state) {
+      if (state == AppLifecycleState.resumed ||
+          state == AppLifecycleState.paused) {
+        unawaited(ref.read(accountSyncProvider.notifier).sync());
+      }
+    });
+
     // Cherche d'abord Dieu: signing out opens every app, the settings go
     useEffect(() {
       final subscription = ref.listenManual(sessionProvider, (_, next) {
         if (next.value == SessionStatus.unauthenticated) {
           unawaited(ref.read(seekFirstProvider.notifier).forget());
-          // the reading plan was the account's
-          unawaited(ref.read(biblePlanProvider.notifier).stop());
-          // the verses and the souls stay on the phone, their reminders go;
-          // the teaching heard stops
-          unawaited(ref.read(memoryVersesProvider.notifier).forget());
+          // the reading plan and the verses leave the phone with the other
+          // data of the account (AccountSync, from App), their reminders
+          // too; the souls stay on the phone, their reminders go; the
+          // teaching heard stops
           unawaited(ref.read(soulsProvider.notifier).forget());
           unawaited(ref.read(nowPlayingProvider.notifier).stop());
           // and the messages downloading in a batch

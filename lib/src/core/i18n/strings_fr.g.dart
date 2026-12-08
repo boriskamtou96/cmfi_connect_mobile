@@ -49,6 +49,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$auth$fr auth = Translations$auth$fr.internal(_root);
 	late final Translations$countries$fr countries = Translations$countries$fr.internal(_root);
 	late final Translations$nav$fr nav = Translations$nav$fr.internal(_root);
+	late final Translations$globalSearch$fr globalSearch = Translations$globalSearch$fr.internal(_root);
 	late final Translations$home$fr home = Translations$home$fr.internal(_root);
 	late final Translations$reports$fr reports = Translations$reports$fr.internal(_root);
 	late final Translations$reminder$fr reminder = Translations$reminder$fr.internal(_root);
@@ -411,6 +412,50 @@ class Translations$nav$fr {
 
 	/// fr: 'Vous'
 	String get menu => 'Vous';
+}
+
+// Path: globalSearch
+class Translations$globalSearch$fr {
+	Translations$globalSearch$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Rechercher'
+	String get open => 'Rechercher';
+
+	/// fr: 'Cantique, verset, enseignement…'
+	String get hint => 'Cantique, verset, enseignement…';
+
+	/// fr: 'Cherche dans toute l'app : cantiques, Bible, enseignements, documents, évènements, sujets de prière et pages.'
+	String get tip => 'Cherche dans toute l\'app : cantiques, Bible, enseignements, documents, évènements, sujets de prière et pages.';
+
+	/// fr: 'Recherches récentes'
+	String get recent => 'Recherches récentes';
+
+	/// fr: 'Tout effacer'
+	String get clearRecent => 'Tout effacer';
+
+	/// fr: 'Retirer « {query} »'
+	String removeRecent({required Object query}) => 'Retirer « ${query} »';
+
+	/// fr: 'Tout'
+	String get all => 'Tout';
+
+	late final Translations$globalSearch$kinds$fr kinds = Translations$globalSearch$kinds$fr.internal(_root);
+
+	/// fr: 'Tout voir'
+	String get seeAll => 'Tout voir';
+
+	/// fr: 'Rien trouvé pour « {query} ».'
+	String none({required Object query}) => 'Rien trouvé pour « ${query} ».';
+
+	/// fr: 'Sans connexion : cette partie reviendra avec le réseau.'
+	String get offline => 'Sans connexion : cette partie reviendra avec le réseau.';
+
+	/// fr: 'Sans connexion : seulement les messages téléchargés.'
+	String get offlineKept => 'Sans connexion : seulement les messages téléchargés.';
 }
 
 // Path: home
@@ -994,6 +1039,15 @@ class Translations$more$fr {
 
 	/// fr: 'Me déconnecter'
 	String get logoutAnyway => 'Me déconnecter';
+
+	/// fr: 'Pas encore sur ton compte'
+	String get logoutSyncTitle => 'Pas encore sur ton compte';
+
+	/// fr: '(one) {{n} changement (Bible, méditations…) n'est pas encore enregistré sur ton compte. Il partira à ta prochaine connexion sur ce téléphone.} (other) {{n} changements (Bible, méditations…) ne sont pas encore enregistrés sur ton compte. Ils partiront à ta prochaine connexion sur ce téléphone.}'
+	String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: '${n} changement (Bible, méditations…) n\'est pas encore enregistré sur ton compte. Il partira à ta prochaine connexion sur ce téléphone.',
+		other: '${n} changements (Bible, méditations…) ne sont pas encore enregistrés sur ton compte. Ils partiront à ta prochaine connexion sur ce téléphone.',
+	);
 
 	/// fr: 'Administration'
 	String get admin => 'Administration';
@@ -2264,6 +2318,15 @@ class Translations$verses$fr {
 	/// fr: 'Ta photo'
 	String get ownPhoto => 'Ta photo';
 
+	/// fr: 'Images YouVersion'
+	String get youversionImages => 'Images YouVersion';
+
+	/// fr: 'Image YouVersion'
+	String get youversionImage => 'Image YouVersion';
+
+	/// fr: 'Image YouVersion {n}'
+	String youversionImageN({required Object n}) => 'Image YouVersion ${n}';
+
 	/// fr: 'Style'
 	String get style => 'Style';
 
@@ -3046,6 +3109,14 @@ class Translations$yearStory$fr {
 	/// fr: 'Ton meilleur mois : {month} · {percent}'
 	String bestMonth({required Object month, required Object percent}) => 'Ton meilleur mois : ${month} · ${percent}';
 
+	/// fr: 'Ton mot de l'année'
+	String get yearWordLead => 'Ton mot de l\'année';
+
+	late final Translations$yearStory$yearWords$fr yearWords = Translations$yearStory$yearWords$fr.internal(_root);
+
+	/// fr: '{percent} de tes objectifs atteints'
+	String yearWordGoals({required Object percent}) => '${percent} de tes objectifs atteints';
+
 	/// fr: 'Mon année avec Dieu'
 	String get summaryTitle => 'Mon année avec Dieu';
 
@@ -3600,6 +3671,9 @@ class Translations$teachings$fr {
 	/// fr: 'Reste {time}'
 	String left({required Object time}) => 'Reste ${time}';
 
+	/// fr: 'Nouveau'
+	String get fresh => 'Nouveau';
+
 	/// fr: 'En cours'
 	String get nowPlaying => 'En cours';
 
@@ -3680,6 +3754,18 @@ class Translations$teachings$fr {
 
 	/// fr: 'Retirer'
 	String get batchRemove => 'Retirer';
+
+	/// fr: 'Télécharger'
+	String get batchShort => 'Télécharger';
+
+	/// fr: '{done} / {total}'
+	String batchShortProgress({required Object done, required Object total}) => '${done} / ${total}';
+
+	/// fr: 'Hors ligne'
+	String get batchOffline => 'Hors ligne';
+
+	/// fr: 'Un autre téléchargement est en cours'
+	String get batchBusy => 'Un autre téléchargement est en cours';
 
 	/// fr: 'Retirer ces messages du téléphone ?'
 	String get batchRemoveTitle => 'Retirer ces messages du téléphone ?';
@@ -3806,6 +3892,9 @@ class Translations$meditation$fr {
 
 	/// fr: 'Tes méditations apparaîtront ici.'
 	String get empty => 'Tes méditations apparaîtront ici.';
+
+	/// fr: 'Ouvrir dans la Bible'
+	String get openInBible => 'Ouvrir dans la Bible';
 }
 
 // Path: memorize
@@ -6098,6 +6187,36 @@ class Translations$auth$change$fr {
 
 	/// fr: 'Le mot de passe actuel n'est pas le bon.'
 	String get wrongCurrent => 'Le mot de passe actuel n\'est pas le bon.';
+}
+
+// Path: globalSearch.kinds
+class Translations$globalSearch$kinds$fr {
+	Translations$globalSearch$kinds$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Pages'
+	String get pages => 'Pages';
+
+	/// fr: 'Bible'
+	String get bible => 'Bible';
+
+	/// fr: 'Cantiques'
+	String get hymns => 'Cantiques';
+
+	/// fr: 'Enseignements'
+	String get teachings => 'Enseignements';
+
+	/// fr: 'Documents'
+	String get documents => 'Documents';
+
+	/// fr: 'Évènements'
+	String get events => 'Évènements';
+
+	/// fr: 'Sujets de prière'
+	String get prayer => 'Sujets de prière';
 }
 
 // Path: reports.tabs
@@ -8818,6 +8937,33 @@ class Translations$disciples$finances$fr {
 
 	/// fr: ', '
 	String get separator => ', ';
+}
+
+// Path: yearStory.yearWords
+class Translations$yearStory$yearWords$fr {
+	Translations$yearStory$yearWords$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Fidélité'
+	String get faithfulness => 'Fidélité';
+
+	/// fr: 'Prière'
+	String get prayer => 'Prière';
+
+	/// fr: 'Parole'
+	String get word => 'Parole';
+
+	/// fr: 'Consécration'
+	String get consecration => 'Consécration';
+
+	/// fr: 'Persévérance'
+	String get perseverance => 'Persévérance';
+
+	/// fr: 'Commencement'
+	String get beginning => 'Commencement';
 }
 
 // Path: seekFirst.shield
@@ -12152,6 +12298,24 @@ extension on Translations {
 			'nav.bible' => 'Bible',
 			'nav.games' => 'Jeux',
 			'nav.menu' => 'Vous',
+			'globalSearch.open' => 'Rechercher',
+			'globalSearch.hint' => 'Cantique, verset, enseignement…',
+			'globalSearch.tip' => 'Cherche dans toute l\'app : cantiques, Bible, enseignements, documents, évènements, sujets de prière et pages.',
+			'globalSearch.recent' => 'Recherches récentes',
+			'globalSearch.clearRecent' => 'Tout effacer',
+			'globalSearch.removeRecent' => ({required Object query}) => 'Retirer « ${query} »',
+			'globalSearch.all' => 'Tout',
+			'globalSearch.kinds.pages' => 'Pages',
+			'globalSearch.kinds.bible' => 'Bible',
+			'globalSearch.kinds.hymns' => 'Cantiques',
+			'globalSearch.kinds.teachings' => 'Enseignements',
+			'globalSearch.kinds.documents' => 'Documents',
+			'globalSearch.kinds.events' => 'Évènements',
+			'globalSearch.kinds.prayer' => 'Sujets de prière',
+			'globalSearch.seeAll' => 'Tout voir',
+			'globalSearch.none' => ({required Object query}) => 'Rien trouvé pour « ${query} ».',
+			'globalSearch.offline' => 'Sans connexion : cette partie reviendra avec le réseau.',
+			'globalSearch.offlineKept' => 'Sans connexion : seulement les messages téléchargés.',
 			'home.greeting' => ({required Object name}) => 'Bonjour ${name}',
 			'home.greetingNoName' => 'Bonjour',
 			'home.progress' => ({required Object filled, required Object total}) => '${filled} sur ${total}',
@@ -12437,6 +12601,8 @@ extension on Translations {
 			'more.editProfile' => 'Modifier mon profil',
 			'more.community' => 'Communauté',
 			'more.events' => 'Évènements',
+			_ => null,
+		} ?? switch (path) {
 			'more.reports' => 'Compte rendu',
 			'more.myItems' => 'Mes éléments',
 			'more.app' => 'Application',
@@ -12455,8 +12621,8 @@ extension on Translations {
 			'more.logoutPendingTitle' => 'Journées pas encore envoyées',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} journée enregistrée sans réseau n\'a pas encore été envoyée. Si tu te déconnectes maintenant, elle sera perdue.', other: '${n} journées enregistrées sans réseau n\'ont pas encore été envoyées. Si tu te déconnectes maintenant, elles seront perdues.', ), 
 			'more.logoutAnyway' => 'Me déconnecter',
-			_ => null,
-		} ?? switch (path) {
+			'more.logoutSyncTitle' => 'Pas encore sur ton compte',
+			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} changement (Bible, méditations…) n\'est pas encore enregistré sur ton compte. Il partira à ta prochaine connexion sur ce téléphone.', other: '${n} changements (Bible, méditations…) ne sont pas encore enregistrés sur ton compte. Ils partiront à ta prochaine connexion sur ce téléphone.', ), 
 			'more.admin' => 'Administration',
 			'more.staff' => 'Équipe et rôles',
 			'more.manageEvents' => 'Gérer les évènements',
@@ -12949,6 +13115,8 @@ extension on Translations {
 			'premium.renewal.line' => ({required Object date, required Object phone}) => 'Renouvellement automatique : prochaine demande de paiement le ${date}, sur le ${phone}.',
 			'premium.renewal.stop' => 'Arrêter le renouvellement',
 			'premium.renewal.stopTitle' => 'Arrêter le renouvellement ?',
+			_ => null,
+		} ?? switch (path) {
 			'premium.renewal.stopText' => 'Plus aucune demande de paiement ne sera envoyée. Premium continue jusqu\'à la fin de la période.',
 			'premium.renewal.stopConfirm' => 'Arrêter',
 			'premium.renewal.stopped' => 'Renouvellement automatique arrêté.',
@@ -12969,8 +13137,6 @@ extension on Translations {
 			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '${price} par an, soit ${perMonth} par mois',
 			'premium.welcome.subscribeAt' => ({required Object price}) => 'S\'abonner · ${price}',
 			'premium.welcome.later' => 'Plus tard',
-			_ => null,
-		} ?? switch (path) {
 			'premium.welcome.yearText' => 'Ta fidélité et tes moments forts, à garder.',
 			'premium.welcome.statsText' => 'Leur évolution, semaine après semaine.',
 			'premium.welcome.offlineText' => 'Écoute les messages partout.',
@@ -13384,6 +13550,9 @@ extension on Translations {
 			'verses.photoN' => ({required Object n}) => 'Image ${n}',
 			'verses.colorN' => ({required Object n}) => 'Couleur ${n}',
 			'verses.ownPhoto' => 'Ta photo',
+			'verses.youversionImages' => 'Images YouVersion',
+			'verses.youversionImage' => 'Image YouVersion',
+			'verses.youversionImageN' => ({required Object n}) => 'Image YouVersion ${n}',
 			'verses.style' => 'Style',
 			'verses.styleQuote' => 'Citation',
 			'verses.styleCard' => 'Carte',
@@ -13460,6 +13629,8 @@ extension on Translations {
 			'bible.concordanceNone' => 'Ce mot n\'est pas dans cette Bible.',
 			'bible.exactWord' => 'Ce mot',
 			'bible.startsWith' => 'Commence par…',
+			_ => null,
+		} ?? switch (path) {
 			'bible.occurrences' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'occurrence', other: 'occurrences', ), 
 			'bible.inVerses' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'dans ${n} verset', other: 'dans ${n} versets', ), 
 			'bible.spread' => 'Où ce mot apparaît',
@@ -13483,8 +13654,6 @@ extension on Translations {
 			'bible.listen.families.apostolic' => 'Actes et Épîtres',
 			'bible.listen.families.revelation' => 'Apocalypse',
 			'bible.listen.back15' => 'Reculer de 15 secondes',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.forward15' => 'Avancer de 15 secondes',
 			'bible.listen.previousChapter' => 'Chapitre précédent',
 			'bible.listen.nextChapter' => 'Chapitre suivant',
@@ -13801,6 +13970,14 @@ extension on Translations {
 			'yearStory.goalsLead' => 'Tes objectifs',
 			'yearStory.goalsReached' => 'atteints en moyenne',
 			'yearStory.bestMonth' => ({required Object month, required Object percent}) => 'Ton meilleur mois : ${month} · ${percent}',
+			'yearStory.yearWordLead' => 'Ton mot de l\'année',
+			'yearStory.yearWords.faithfulness' => 'Fidélité',
+			'yearStory.yearWords.prayer' => 'Prière',
+			'yearStory.yearWords.word' => 'Parole',
+			'yearStory.yearWords.consecration' => 'Consécration',
+			'yearStory.yearWords.perseverance' => 'Persévérance',
+			'yearStory.yearWords.beginning' => 'Commencement',
+			'yearStory.yearWordGoals' => ({required Object percent}) => '${percent} de tes objectifs atteints',
 			'yearStory.summaryTitle' => 'Mon année avec Dieu',
 			'yearStory.statDays' => 'jours remplis',
 			'yearStory.statStreak' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'jour d\'affilée, ton record', other: 'jours d\'affilée, ton record', ), 
@@ -13966,6 +14143,8 @@ extension on Translations {
 			'teachings.noneDownloaded' => 'Aucun message téléchargé. Touche le nuage d\'un message pour l\'écouter sans réseau.',
 			'teachings.more' => 'Voir plus',
 			'teachings.offline' => 'Sans réseau : voici les messages gardés sur ton téléphone.',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.play' => 'Écouter',
 			'teachings.pause' => 'Pause',
 			'teachings.heard' => 'Écouté',
@@ -13997,10 +14176,9 @@ extension on Translations {
 			'teachings.showResults' => 'Afficher',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'Jour ${day}, message ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} min',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} h ${m}',
 			'teachings.left' => ({required Object time}) => 'Reste ${time}',
+			'teachings.fresh' => 'Nouveau',
 			'teachings.nowPlaying' => 'En cours',
 			'teachings.resume' => 'Reprendre',
 			'teachings.editions' => 'Éditions',
@@ -14019,6 +14197,10 @@ extension on Translations {
 			'teachings.batchStop' => 'Arrêter',
 			'teachings.batchKept' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Ce message est sur ton téléphone', other: 'Les ${n} messages sont sur ton téléphone', ), 
 			'teachings.batchRemove' => 'Retirer',
+			'teachings.batchShort' => 'Télécharger',
+			'teachings.batchShortProgress' => ({required Object done, required Object total}) => '${done} / ${total}',
+			'teachings.batchOffline' => 'Hors ligne',
+			'teachings.batchBusy' => 'Un autre téléchargement est en cours',
 			'teachings.batchRemoveTitle' => 'Retirer ces messages du téléphone ?',
 			'teachings.batchRemoveText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Il ne s\'écoutera plus sans réseau. Tu pourras le télécharger de nouveau.', other: 'Les ${n} messages ne s\'écouteront plus sans réseau. Tu pourras les télécharger de nouveau.', ), 
 			'teachings.sizeMb' => ({required Object n}) => '${n} Mo',
@@ -14055,6 +14237,7 @@ extension on Translations {
 			'meditation.kept' => 'Méditation gardée',
 			'meditation.undone' => 'Retirée de ton compte rendu',
 			'meditation.empty' => 'Tes méditations apparaîtront ici.',
+			'meditation.openInBible' => 'Ouvrir dans la Bible',
 			'memorize.title' => 'Mémorisation',
 			'memorize.subtitle' => 'Cache la Parole dans ton cœur',
 			'memorize.toReview' => 'À réviser',
@@ -14474,6 +14657,8 @@ extension on Translations {
 			'finances.envelopeForm.editTitle' => 'Modifier l\'enveloppe',
 			'finances.envelopeForm.nameRequired' => 'Donne un nom à l\'enveloppe.',
 			'finances.envelopeForm.category' => 'Catégorie',
+			_ => null,
+		} ?? switch (path) {
 			'finances.envelopeForm.suggested' => 'Proposée d\'après le nom',
 			'finances.envelopeForm.share' => 'Prévu chaque mois',
 			'finances.envelopeForm.sharePercent' => '% du revenu',
@@ -14511,8 +14696,6 @@ extension on Translations {
 			'finances.advice.offerText' => 'Ton revenu réparti entre tes enveloppes d\'après des repères reconnus. Tu changes ce que tu veux avant d\'appliquer.',
 			'finances.advice.offerSee' => 'Voir le plan conseillé',
 			'finances.advice.offerLater' => 'Plus tard',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.advisedIntro' => 'Une façon de répartir tout ton revenu du mois. Change ce que tu veux, puis applique.',
 			'finances.advice.total' => 'Total',
 			'finances.advice.over100' => ({required Object percent}) => 'Le total dépasse 100 % : retire ${percent}.',
@@ -14988,6 +15171,8 @@ extension on Translations {
 			'sheetImport.toFill' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} jour à importer', other: '${n} jours à importer', ), 
 			'sheetImport.nothing' => 'Aucun jour à importer dans ce fichier.',
 			'sheetImport.alreadyFilled' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} jour déjà rempli, laissé tel quel', other: '${n} jours déjà remplis, laissés tels quels', ), 
+			_ => null,
+		} ?? switch (path) {
 			'sheetImport.future' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} ligne dans le futur, ignorée', other: '${n} lignes dans le futur, ignorées', ), 
 			'sheetImport.badRows' => ({required num n, required Object rows}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} ligne illisible (ligne ${rows}) : date ou chiffre à corriger', other: '${n} lignes illisibles (lignes ${rows}) : date ou chiffre à corriger', ), 
 			'sheetImport.unknownColumns' => ({required Object columns}) => 'Colonnes non reconnues : ${columns}',
@@ -15025,8 +15210,6 @@ extension on Translations {
 			'tour.spaces.reports' => 'Compte rendu',
 			'tour.spaces.games' => 'Jeux',
 			'tour.spaces.bible' => 'Bible',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.you' => 'Vous',
 			'tour.spaces.prayer' => 'Prière',
 			'tour.spaces.hymns' => 'Cantiques',

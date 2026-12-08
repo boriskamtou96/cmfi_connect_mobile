@@ -246,6 +246,28 @@
     "games": "Spiele",
     "menu": "Du"
   },
+  "globalSearch": {
+    "open": "Suchen",
+    "hint": "Lied, Vers, Lehre…",
+    "tip": "Durchsuche die ganze App: Lieder, Bibel, Lehren, Dokumente, Veranstaltungen, Gebetsanliegen und Seiten.",
+    "recent": "Letzte Suchen",
+    "clearRecent": "Alle löschen",
+    "removeRecent": "„{query}“ entfernen",
+    "all": "Alle",
+    "kinds": {
+      "pages": "Seiten",
+      "bible": "Bibel",
+      "hymns": "Lieder",
+      "teachings": "Lehren",
+      "documents": "Dokumente",
+      "events": "Veranstaltungen",
+      "prayer": "Gebetsanliegen"
+    },
+    "seeAll": "Alle anzeigen",
+    "none": "Nichts gefunden für „{query}“.",
+    "offline": "Offline: Dieser Teil kommt mit dem Netz zurück.",
+    "offlineKept": "Offline: nur heruntergeladene Botschaften."
+  },
   "home": {
     "greeting": "Hallo {name}",
     "greetingNoName": "Hallo",
@@ -644,6 +666,11 @@
       "other": "{n} ohne Netz gespeicherte Tage wurden noch nicht gesendet. Wenn du dich jetzt abmeldest, gehen sie verloren."
     },
     "logoutAnyway": "Trotzdem abmelden",
+    "logoutSyncTitle": "Noch nicht in deinem Konto",
+    "logoutSyncText(plural, param=n)": {
+      "one": "{n} Änderung (Bibel, Meditationen …) ist noch nicht in deinem Konto gespeichert. Sie wird bei deiner nächsten Anmeldung auf diesem Handy übertragen.",
+      "other": "{n} Änderungen (Bibel, Meditationen …) sind noch nicht in deinem Konto gespeichert. Sie werden bei deiner nächsten Anmeldung auf diesem Handy übertragen."
+    },
     "admin": "Verwaltung",
     "staff": "Team und Rollen",
     "manageEvents": "Veranstaltungen verwalten",
@@ -1846,6 +1873,9 @@
     "photoN": "Bild {n}",
     "colorN": "Farbe {n}",
     "ownPhoto": "Dein Foto",
+    "youversionImages": "Bilder von YouVersion",
+    "youversionImage": "Bild von YouVersion",
+    "youversionImageN": "Bild von YouVersion {n}",
     "style": "Stil",
     "styleQuote": "Zitat",
     "styleCard": "Karte"
@@ -2391,6 +2421,16 @@
     "goalsLead": "Deine Ziele",
     "goalsReached": "im Durchschnitt erreicht",
     "bestMonth": "Dein bester Monat: {month} · {percent}",
+    "yearWordLead": "Dein Wort des Jahres",
+    "yearWords": {
+      "faithfulness": "Treue",
+      "prayer": "Gebet",
+      "word": "Das Wort",
+      "consecration": "Hingabe",
+      "perseverance": "Ausdauer",
+      "beginning": "Neubeginn"
+    },
+    "yearWordGoals": "{percent} deiner Ziele erreicht",
     "summaryTitle": "Mein Jahr mit Gott",
     "statDays": "ausgefüllte Tage",
     "statStreak(plural, param=n)": {
@@ -2651,6 +2691,7 @@
     "minutes": "{n} Min.",
     "hoursMinutes": "{h} Std. {m}",
     "left": "Noch {time}",
+    "fresh": "Neu",
     "nowPlaying": "Läuft",
     "resume": "Fortsetzen",
     "editions": "Ausgaben",
@@ -2696,6 +2737,10 @@
       "other": "Die {n} Botschaften sind auf deinem Handy"
     },
     "batchRemove": "Entfernen",
+    "batchShort": "Herunterladen",
+    "batchShortProgress": "{done} / {total}",
+    "batchOffline": "Offline",
+    "batchBusy": "Ein anderer Download läuft gerade",
     "batchRemoveTitle": "Diese Botschaften vom Handy entfernen?",
     "batchRemoveText(plural, param=n)": {
       "one": "Sie ist dann ohne Netz nicht mehr zu hören. Du kannst sie wieder herunterladen.",
@@ -2747,7 +2792,8 @@
     "counted": "Zu deinem Bericht hinzugefügt",
     "kept": "Meditation gespeichert",
     "undone": "Aus deinem Bericht entfernt",
-    "empty": "Deine Meditationen erscheinen hier."
+    "empty": "Deine Meditationen erscheinen hier.",
+    "openInBible": "In der Bibel öffnen"
   },
   "memorize": {
     "title": "Auswendiglernen",

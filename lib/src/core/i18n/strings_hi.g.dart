@@ -47,6 +47,7 @@ class TranslationsHi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$hi auth = _Translations$auth$hi._(_root);
 	@override late final _Translations$countries$hi countries = _Translations$countries$hi._(_root);
 	@override late final _Translations$nav$hi nav = _Translations$nav$hi._(_root);
+	@override late final _Translations$globalSearch$hi globalSearch = _Translations$globalSearch$hi._(_root);
 	@override late final _Translations$home$hi home = _Translations$home$hi._(_root);
 	@override late final _Translations$reports$hi reports = _Translations$reports$hi._(_root);
 	@override late final _Translations$reminder$hi reminder = _Translations$reminder$hi._(_root);
@@ -255,6 +256,27 @@ class _Translations$nav$hi extends Translations$nav$fr {
 	@override String get bible => 'बाइबल';
 	@override String get games => 'खेल';
 	@override String get menu => 'तुम';
+}
+
+// Path: globalSearch
+class _Translations$globalSearch$hi extends Translations$globalSearch$fr {
+	_Translations$globalSearch$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get open => 'खोजें';
+	@override String get hint => 'भजन, पद, शिक्षा…';
+	@override String get tip => 'पूरे ऐप में खोजो: भजन, बाइबल, शिक्षाएँ, दस्तावेज़, कार्यक्रम, प्रार्थना विषय और पेज।';
+	@override String get recent => 'हाल की खोजें';
+	@override String get clearRecent => 'सब मिटाओ';
+	@override String removeRecent({required Object query}) => '“${query}” हटाओ';
+	@override String get all => 'सब';
+	@override late final _Translations$globalSearch$kinds$hi kinds = _Translations$globalSearch$kinds$hi._(_root);
+	@override String get seeAll => 'सब देखो';
+	@override String none({required Object query}) => '“${query}” के लिए कुछ नहीं मिला।';
+	@override String get offline => 'इंटरनेट नहीं: नेटवर्क आने पर यह हिस्सा लौट आएगा।';
+	@override String get offlineKept => 'इंटरनेट नहीं: सिर्फ़ डाउनलोड किए गए संदेश।';
 }
 
 // Path: home
@@ -511,6 +533,11 @@ class _Translations$more$hi extends Translations$more$fr {
 		other: 'बिना नेटवर्क के सेव किए गए ${n} दिन अभी तक भेजे नहीं गए हैं। अगर अभी लॉग आउट किया, तो वे खो जाएँगे।',
 	);
 	@override String get logoutAnyway => 'फिर भी लॉग आउट करो';
+	@override String get logoutSyncTitle => 'अभी तुम्हारे खाते में नहीं';
+	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} बदलाव (बाइबल, मनन…) अभी तुम्हारे खाते में सेव नहीं हुआ है। इस फ़ोन पर अगली बार लॉग इन करने पर वह भेज दिया जाएगा।',
+		other: '${n} बदलाव (बाइबल, मनन…) अभी तुम्हारे खाते में सेव नहीं हुए हैं। इस फ़ोन पर अगली बार लॉग इन करने पर वे भेज दिए जाएँगे।',
+	);
 	@override String get admin => 'प्रबंधन';
 	@override String get staff => 'टीम और भूमिकाएँ';
 	@override String get manageEvents => 'कार्यक्रम प्रबंधित करें';
@@ -1099,6 +1126,9 @@ class _Translations$verses$hi extends Translations$verses$fr {
 	@override String photoN({required Object n}) => 'चित्र ${n}';
 	@override String colorN({required Object n}) => 'रंग ${n}';
 	@override String get ownPhoto => 'तुम्हारी फ़ोटो';
+	@override String get youversionImages => 'YouVersion के चित्र';
+	@override String get youversionImage => 'YouVersion का चित्र';
+	@override String youversionImageN({required Object n}) => 'YouVersion का चित्र ${n}';
 	@override String get style => 'शैली';
 	@override String get styleQuote => 'उद्धरण';
 	@override String get styleCard => 'कार्ड';
@@ -1450,6 +1480,9 @@ class _Translations$yearStory$hi extends Translations$yearStory$fr {
 	@override String get goalsLead => 'तुम्हारे लक्ष्य';
 	@override String get goalsReached => 'औसतन पूरे हुए';
 	@override String bestMonth({required Object month, required Object percent}) => 'तुम्हारा सबसे अच्छा महीना: ${month} · ${percent}';
+	@override String get yearWordLead => 'तुम्हारे साल का शब्द';
+	@override late final _Translations$yearStory$yearWords$hi yearWords = _Translations$yearStory$yearWords$hi._(_root);
+	@override String yearWordGoals({required Object percent}) => '${percent} लक्ष्य पूरे हुए';
 	@override String get summaryTitle => 'परमेश्वर के साथ मेरा साल';
 	@override String get statDays => 'दिन भरे गए';
 	@override String statStreak({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
@@ -1696,6 +1729,7 @@ class _Translations$teachings$hi extends Translations$teachings$fr {
 	@override String minutes({required Object n}) => '${n} मिनट';
 	@override String hoursMinutes({required Object h, required Object m}) => '${h} घंटे ${m}';
 	@override String left({required Object time}) => '${time} बाकी';
+	@override String get fresh => 'नया';
 	@override String get nowPlaying => 'चल रहा है';
 	@override String get resume => 'फिर से शुरू करें';
 	@override String get editions => 'संस्करण';
@@ -1741,6 +1775,10 @@ class _Translations$teachings$hi extends Translations$teachings$fr {
 		other: 'सभी ${n} संदेश तुम्हारे फ़ोन पर हैं',
 	);
 	@override String get batchRemove => 'हटाएँ';
+	@override String get batchShort => 'डाउनलोड करो';
+	@override String batchShortProgress({required Object done, required Object total}) => '${done} / ${total}';
+	@override String get batchOffline => 'ऑफ़लाइन';
+	@override String get batchBusy => 'एक और डाउनलोड चल रहा है';
 	@override String get batchRemoveTitle => 'इन संदेशों को फ़ोन से हटाएँ?';
 	@override String batchRemoveText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
 		one: 'यह बिना नेटवर्क नहीं सुना जा सकेगा। तुम इसे फिर से डाउनलोड कर सकते हो।',
@@ -1800,6 +1838,7 @@ class _Translations$meditation$hi extends Translations$meditation$fr {
 	@override String get kept => 'मनन सहेजा गया';
 	@override String get undone => 'तुम्हारी रिपोर्ट से हटाया गया';
 	@override String get empty => 'तुम्हारे मनन यहाँ दिखेंगे।';
+	@override String get openInBible => 'बाइबल में खोलो';
 }
 
 // Path: memorize
@@ -2828,6 +2867,22 @@ class _Translations$auth$change$hi extends Translations$auth$change$fr {
 	@override String get submit => 'सहेजें';
 	@override String get done => 'पासवर्ड सहेजा गया।';
 	@override String get wrongCurrent => 'मौजूदा पासवर्ड सही नहीं है।';
+}
+
+// Path: globalSearch.kinds
+class _Translations$globalSearch$kinds$hi extends Translations$globalSearch$kinds$fr {
+	_Translations$globalSearch$kinds$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get pages => 'पेज';
+	@override String get bible => 'बाइबल';
+	@override String get hymns => 'भजन';
+	@override String get teachings => 'शिक्षाएँ';
+	@override String get documents => 'दस्तावेज़';
+	@override String get events => 'कार्यक्रम';
+	@override String get prayer => 'प्रार्थना विषय';
 }
 
 // Path: reports.tabs
@@ -4139,6 +4194,21 @@ class _Translations$disciples$finances$hi extends Translations$disciples$finance
 	@override String get tithe => 'दशमांश';
 	@override String get offering => 'भेंट';
 	@override String get separator => ', ';
+}
+
+// Path: yearStory.yearWords
+class _Translations$yearStory$yearWords$hi extends Translations$yearStory$yearWords$fr {
+	_Translations$yearStory$yearWords$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get faithfulness => 'विश्वासयोग्यता';
+	@override String get prayer => 'प्रार्थना';
+	@override String get word => 'वचन';
+	@override String get consecration => 'समर्पण';
+	@override String get perseverance => 'धीरज';
+	@override String get beginning => 'नई शुरुआत';
 }
 
 // Path: seekFirst.shield
@@ -6259,6 +6329,24 @@ extension on TranslationsHi {
 			'nav.bible' => 'बाइबल',
 			'nav.games' => 'खेल',
 			'nav.menu' => 'तुम',
+			'globalSearch.open' => 'खोजें',
+			'globalSearch.hint' => 'भजन, पद, शिक्षा…',
+			'globalSearch.tip' => 'पूरे ऐप में खोजो: भजन, बाइबल, शिक्षाएँ, दस्तावेज़, कार्यक्रम, प्रार्थना विषय और पेज।',
+			'globalSearch.recent' => 'हाल की खोजें',
+			'globalSearch.clearRecent' => 'सब मिटाओ',
+			'globalSearch.removeRecent' => ({required Object query}) => '“${query}” हटाओ',
+			'globalSearch.all' => 'सब',
+			'globalSearch.kinds.pages' => 'पेज',
+			'globalSearch.kinds.bible' => 'बाइबल',
+			'globalSearch.kinds.hymns' => 'भजन',
+			'globalSearch.kinds.teachings' => 'शिक्षाएँ',
+			'globalSearch.kinds.documents' => 'दस्तावेज़',
+			'globalSearch.kinds.events' => 'कार्यक्रम',
+			'globalSearch.kinds.prayer' => 'प्रार्थना विषय',
+			'globalSearch.seeAll' => 'सब देखो',
+			'globalSearch.none' => ({required Object query}) => '“${query}” के लिए कुछ नहीं मिला।',
+			'globalSearch.offline' => 'इंटरनेट नहीं: नेटवर्क आने पर यह हिस्सा लौट आएगा।',
+			'globalSearch.offlineKept' => 'इंटरनेट नहीं: सिर्फ़ डाउनलोड किए गए संदेश।',
 			'home.greeting' => ({required Object name}) => 'नमस्ते ${name}',
 			'home.greetingNoName' => 'नमस्ते',
 			'home.progress' => ({required Object total, required Object filled}) => '${total} में से ${filled}',
@@ -6544,6 +6632,8 @@ extension on TranslationsHi {
 			'more.editProfile' => 'प्रोफ़ाइल बदलो',
 			'more.community' => 'समुदाय',
 			'more.events' => 'कार्यक्रम',
+			_ => null,
+		} ?? switch (path) {
 			'more.reports' => 'दैनिक रिपोर्ट',
 			'more.myItems' => 'मेरे आइटम',
 			'more.app' => 'ऐप',
@@ -6562,8 +6652,8 @@ extension on TranslationsHi {
 			'more.logoutPendingTitle' => 'कुछ दिन अभी भेजे नहीं गए',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'बिना नेटवर्क के सेव किया गया ${n} दिन अभी तक भेजा नहीं गया है। अगर अभी लॉग आउट किया, तो वह खो जाएगा।', other: 'बिना नेटवर्क के सेव किए गए ${n} दिन अभी तक भेजे नहीं गए हैं। अगर अभी लॉग आउट किया, तो वे खो जाएँगे।', ), 
 			'more.logoutAnyway' => 'फिर भी लॉग आउट करो',
-			_ => null,
-		} ?? switch (path) {
+			'more.logoutSyncTitle' => 'अभी तुम्हारे खाते में नहीं',
+			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} बदलाव (बाइबल, मनन…) अभी तुम्हारे खाते में सेव नहीं हुआ है। इस फ़ोन पर अगली बार लॉग इन करने पर वह भेज दिया जाएगा।', other: '${n} बदलाव (बाइबल, मनन…) अभी तुम्हारे खाते में सेव नहीं हुए हैं। इस फ़ोन पर अगली बार लॉग इन करने पर वे भेज दिए जाएँगे।', ), 
 			'more.admin' => 'प्रबंधन',
 			'more.staff' => 'टीम और भूमिकाएँ',
 			'more.manageEvents' => 'कार्यक्रम प्रबंधित करें',
@@ -7056,6 +7146,8 @@ extension on TranslationsHi {
 			'premium.renewal.line' => ({required Object date, required Object phone}) => 'अपने-आप नवीनीकरण: अगला भुगतान अनुरोध ${date} को, ${phone} पर।',
 			'premium.renewal.stop' => 'नवीनीकरण रोकें',
 			'premium.renewal.stopTitle' => 'नवीनीकरण रोकें?',
+			_ => null,
+		} ?? switch (path) {
 			'premium.renewal.stopText' => 'अब कोई भुगतान अनुरोध नहीं भेजा जाएगा। Premium अवधि के अंत तक जारी रहेगा।',
 			'premium.renewal.stopConfirm' => 'रोकें',
 			'premium.renewal.stopped' => 'अपने-आप नवीनीकरण रोक दिया गया।',
@@ -7076,8 +7168,6 @@ extension on TranslationsHi {
 			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '${price} प्रति वर्ष, यानी ${perMonth} प्रति माह',
 			'premium.welcome.subscribeAt' => ({required Object price}) => 'सदस्यता लो · ${price}',
 			'premium.welcome.later' => 'बाद में',
-			_ => null,
-		} ?? switch (path) {
 			'premium.welcome.yearText' => 'तुम्हारी वफ़ादारी और ख़ास पल, सँजोने के लिए।',
 			'premium.welcome.statsText' => 'हफ़्ते दर हफ़्ते उनकी प्रगति।',
 			'premium.welcome.offlineText' => 'संदेश कहीं भी सुनो।',
@@ -7491,6 +7581,9 @@ extension on TranslationsHi {
 			'verses.photoN' => ({required Object n}) => 'चित्र ${n}',
 			'verses.colorN' => ({required Object n}) => 'रंग ${n}',
 			'verses.ownPhoto' => 'तुम्हारी फ़ोटो',
+			'verses.youversionImages' => 'YouVersion के चित्र',
+			'verses.youversionImage' => 'YouVersion का चित्र',
+			'verses.youversionImageN' => ({required Object n}) => 'YouVersion का चित्र ${n}',
 			'verses.style' => 'शैली',
 			'verses.styleQuote' => 'उद्धरण',
 			'verses.styleCard' => 'कार्ड',
@@ -7567,6 +7660,8 @@ extension on TranslationsHi {
 			'bible.concordanceNone' => 'यह शब्द इस बाइबल में नहीं है।',
 			'bible.exactWord' => 'यही शब्द',
 			'bible.startsWith' => 'से शुरू…',
+			_ => null,
+		} ?? switch (path) {
 			'bible.occurrences' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'बार', other: 'बार', ), 
 			'bible.inVerses' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} पद में', other: '${n} पदों में', ), 
 			'bible.spread' => 'यह शब्द कहाँ आता है',
@@ -7590,8 +7685,6 @@ extension on TranslationsHi {
 			'bible.listen.families.apostolic' => 'प्रेरितों के काम और पत्रियाँ',
 			'bible.listen.families.revelation' => 'प्रकाशितवाक्य',
 			'bible.listen.back15' => '15 सेकंड पीछे',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.forward15' => '15 सेकंड आगे',
 			'bible.listen.previousChapter' => 'पिछला अध्याय',
 			'bible.listen.nextChapter' => 'अगला अध्याय',
@@ -7908,6 +8001,14 @@ extension on TranslationsHi {
 			'yearStory.goalsLead' => 'तुम्हारे लक्ष्य',
 			'yearStory.goalsReached' => 'औसतन पूरे हुए',
 			'yearStory.bestMonth' => ({required Object month, required Object percent}) => 'तुम्हारा सबसे अच्छा महीना: ${month} · ${percent}',
+			'yearStory.yearWordLead' => 'तुम्हारे साल का शब्द',
+			'yearStory.yearWords.faithfulness' => 'विश्वासयोग्यता',
+			'yearStory.yearWords.prayer' => 'प्रार्थना',
+			'yearStory.yearWords.word' => 'वचन',
+			'yearStory.yearWords.consecration' => 'समर्पण',
+			'yearStory.yearWords.perseverance' => 'धीरज',
+			'yearStory.yearWords.beginning' => 'नई शुरुआत',
+			'yearStory.yearWordGoals' => ({required Object percent}) => '${percent} लक्ष्य पूरे हुए',
 			'yearStory.summaryTitle' => 'परमेश्वर के साथ मेरा साल',
 			'yearStory.statDays' => 'दिन भरे गए',
 			'yearStory.statStreak' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'दिन लगातार, तुम्हारा रिकॉर्ड', other: 'दिन लगातार, तुम्हारा रिकॉर्ड', ), 
@@ -8073,6 +8174,8 @@ extension on TranslationsHi {
 			'teachings.noneDownloaded' => 'कोई संदेश डाउनलोड नहीं हुआ। बिना नेटवर्क सुनने के लिए संदेश का बादल छुओ।',
 			'teachings.more' => 'और देखो',
 			'teachings.offline' => 'नेटवर्क नहीं: ये तुम्हारे फ़ोन में रखे संदेश हैं।',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.play' => 'सुनो',
 			'teachings.pause' => 'रोको',
 			'teachings.heard' => 'सुना गया',
@@ -8104,10 +8207,9 @@ extension on TranslationsHi {
 			'teachings.showResults' => 'दिखाएँ',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'दिन ${day}, संदेश ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} मिनट',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} घंटे ${m}',
 			'teachings.left' => ({required Object time}) => '${time} बाकी',
+			'teachings.fresh' => 'नया',
 			'teachings.nowPlaying' => 'चल रहा है',
 			'teachings.resume' => 'फिर से शुरू करें',
 			'teachings.editions' => 'संस्करण',
@@ -8126,6 +8228,10 @@ extension on TranslationsHi {
 			'teachings.batchStop' => 'रोकें',
 			'teachings.batchKept' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'यह संदेश तुम्हारे फ़ोन पर है', other: 'सभी ${n} संदेश तुम्हारे फ़ोन पर हैं', ), 
 			'teachings.batchRemove' => 'हटाएँ',
+			'teachings.batchShort' => 'डाउनलोड करो',
+			'teachings.batchShortProgress' => ({required Object done, required Object total}) => '${done} / ${total}',
+			'teachings.batchOffline' => 'ऑफ़लाइन',
+			'teachings.batchBusy' => 'एक और डाउनलोड चल रहा है',
 			'teachings.batchRemoveTitle' => 'इन संदेशों को फ़ोन से हटाएँ?',
 			'teachings.batchRemoveText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'यह बिना नेटवर्क नहीं सुना जा सकेगा। तुम इसे फिर से डाउनलोड कर सकते हो।', other: 'ये ${n} संदेश बिना नेटवर्क नहीं सुने जा सकेंगे। तुम इन्हें फिर से डाउनलोड कर सकते हो।', ), 
 			'teachings.sizeMb' => ({required Object n}) => '${n} MB',
@@ -8162,6 +8268,7 @@ extension on TranslationsHi {
 			'meditation.kept' => 'मनन सहेजा गया',
 			'meditation.undone' => 'तुम्हारी रिपोर्ट से हटाया गया',
 			'meditation.empty' => 'तुम्हारे मनन यहाँ दिखेंगे।',
+			'meditation.openInBible' => 'बाइबल में खोलो',
 			'memorize.title' => 'कंठस्थ करना',
 			'memorize.subtitle' => 'वचन को अपने हृदय में रखो',
 			'memorize.toReview' => 'दोहराने को',
@@ -8581,6 +8688,8 @@ extension on TranslationsHi {
 			'finances.envelopeForm.editTitle' => 'लिफ़ाफ़ा बदलो',
 			'finances.envelopeForm.nameRequired' => 'लिफ़ाफ़े को एक नाम दो।',
 			'finances.envelopeForm.category' => 'श्रेणी',
+			_ => null,
+		} ?? switch (path) {
 			'finances.envelopeForm.suggested' => 'नाम के अनुसार सुझाई गई',
 			'finances.envelopeForm.share' => 'हर महीने तय',
 			'finances.envelopeForm.sharePercent' => 'आय का %',
@@ -8618,8 +8727,6 @@ extension on TranslationsHi {
 			'finances.advice.offerText' => 'जाने-माने मानकों के अनुसार तुम्हारी आय तुम्हारे लिफ़ाफ़ों में बाँटी जाती है। लागू करने से पहले जो चाहो बदल लो।',
 			'finances.advice.offerSee' => 'सुझाई गई योजना देखो',
 			'finances.advice.offerLater' => 'बाद में',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.advisedIntro' => 'इस महीने की पूरी आय बाँटने का एक तरीका। जो चाहो बदलो, फिर लागू करो।',
 			'finances.advice.total' => 'कुल',
 			'finances.advice.over100' => ({required Object percent}) => 'कुल 100% से ज़्यादा है: ${percent} घटाओ।',
@@ -9095,6 +9202,8 @@ extension on TranslationsHi {
 			'sheetImport.exportTile' => 'निर्यात',
 			'sheetImport.exportHint' => 'PDF, तालिका, WhatsApp',
 			'sheetImport.importTile' => 'आयात',
+			_ => null,
+		} ?? switch (path) {
 			'sheetImport.importHint' => 'Excel से',
 			'donation.title' => 'दान दो',
 			'donation.menuHint' => 'अपनी पसंद की राशि से इस ऐप का सहयोग करो',
@@ -9132,8 +9241,6 @@ extension on TranslationsHi {
 			'tour.spaces.premium' => 'Premium',
 			'tour.spaces.documents' => 'हमारे दस्तावेज़',
 			'tour.spaces.notifications' => 'सूचनाएँ',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.homeDay.title' => 'तुम्हारा दिन एक नज़र में',
 			'tour.steps.homeDay.text' => 'सुनहरा छल्ला तुम्हारी दैनिक रिपोर्ट के साथ भरता है। बगल में: तुम्हारे लक्ष्य, तुम्हारे एकांत, तुम्हारी लगातार दिनों की गिनती और तुम्हारे सप्ताह के दिन।',
 			'tour.steps.homeReport.title' => 'आज की रिपोर्ट',

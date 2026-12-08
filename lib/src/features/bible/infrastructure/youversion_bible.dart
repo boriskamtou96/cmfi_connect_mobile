@@ -8,10 +8,10 @@ import '../domain/bible.dart';
 
 part 'youversion_bible.g.dart';
 
-/// The YouVersion Platform: the Bibles under licence (La Bible du Semeur,
-/// © Biblica, through Biblica's licence). Read with the network, a chapter
-/// at a time, never kept on the phone; the platform counts the readings for
-/// the publisher itself.
+/// The YouVersion Platform: the Bibles under licence (La Bible du Semeur, the
+/// NIV and Biblica's others, © Biblica, through Biblica's licence). Read with
+/// the network a chapter at a time, or downloaded whole; the platform counts
+/// the readings for the publisher itself.
 class YouVersionBible {
   YouVersionBible(this._dio);
 

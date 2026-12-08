@@ -256,6 +256,8 @@ void main() {
       final app = await openStory(tester);
 
       await tester.tap(find.text('Partager ma semaine'));
+      // the page ends its entrance, then its picture is taken
+      await tester.pump();
       await tester.runAsync(() async {
         for (var i = 0; i < 50 && app.share.files.isEmpty; i++) {
           await Future<void>.delayed(const Duration(milliseconds: 20));

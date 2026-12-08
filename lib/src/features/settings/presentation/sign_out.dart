@@ -4,12 +4,15 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../../../core/i18n/strings.g.dart';
 import '../../../core/services/premium_store.dart';
 import '../../../core/session/session.dart';
+import '../../../core/sync/account_sync.dart';
 import '../../../core/widgets/adaptive_dialogs.dart';
 import '../../notifications/application/push_registration.dart';
 import '../../reports/application/pending_reports.dart';
 
 /// Signs out, from Réglages or the menu: days saved offline would be lost,
-/// so it asks first. App listens to the session and opens the login screen.
+/// so it asks first. The changes kept on the account go up first; those that
+/// can't (offline) stay for this account on the phone, which it says. App
+/// listens to the session and opens the login screen.
 Future<void> signOut(BuildContext context, WidgetRef ref) async {
   final t = context.t;
   final pending = ref.read(pendingReportsProvider).length;
@@ -20,6 +23,18 @@ Future<void> signOut(BuildContext context, WidgetRef ref) async {
       text: t.more.logoutPendingText(n: pending),
       confirmLabel: t.more.logoutAnyway,
       destructive: true,
+    );
+    if (!confirmed) {
+      return;
+    }
+  }
+  final waiting = await ref.read(accountSyncProvider.notifier).flush();
+  if (waiting > 0 && context.mounted) {
+    final confirmed = await showConfirmDialog(
+      context,
+      title: t.more.logoutSyncTitle,
+      text: t.more.logoutSyncText(n: waiting),
+      confirmLabel: t.more.logoutAnyway,
     );
     if (!confirmed) {
       return;

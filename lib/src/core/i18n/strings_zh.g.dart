@@ -47,6 +47,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$zh auth = _Translations$auth$zh._(_root);
 	@override late final _Translations$countries$zh countries = _Translations$countries$zh._(_root);
 	@override late final _Translations$nav$zh nav = _Translations$nav$zh._(_root);
+	@override late final _Translations$globalSearch$zh globalSearch = _Translations$globalSearch$zh._(_root);
 	@override late final _Translations$home$zh home = _Translations$home$zh._(_root);
 	@override late final _Translations$reports$zh reports = _Translations$reports$zh._(_root);
 	@override late final _Translations$reminder$zh reminder = _Translations$reminder$zh._(_root);
@@ -255,6 +256,27 @@ class _Translations$nav$zh extends Translations$nav$fr {
 	@override String get bible => '圣经';
 	@override String get games => '游戏';
 	@override String get menu => '你';
+}
+
+// Path: globalSearch
+class _Translations$globalSearch$zh extends Translations$globalSearch$fr {
+	_Translations$globalSearch$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get open => '搜索';
+	@override String get hint => '诗歌、经文、教导…';
+	@override String get tip => '在整个应用中搜索：诗歌、圣经、教导、文件、活动、代祷事项和页面。';
+	@override String get recent => '最近搜索';
+	@override String get clearRecent => '全部清除';
+	@override String removeRecent({required Object query}) => '移除“${query}”';
+	@override String get all => '全部';
+	@override late final _Translations$globalSearch$kinds$zh kinds = _Translations$globalSearch$kinds$zh._(_root);
+	@override String get seeAll => '查看全部';
+	@override String none({required Object query}) => '没有找到“${query}”的结果。';
+	@override String get offline => '未联网：联网后这部分会回来。';
+	@override String get offlineKept => '未联网：只显示已下载的信息。';
 }
 
 // Path: home
@@ -504,6 +526,10 @@ class _Translations$more$zh extends Translations$more$fr {
 		other: '有 ${n} 天的汇报是在没有网络时保存的，尚未发送。如果现在退出登录，这些汇报将会丢失。',
 	);
 	@override String get logoutAnyway => '仍然退出';
+	@override String get logoutSyncTitle => '尚未保存到你的账户';
+	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '有 ${n} 处更改（圣经、默想…）尚未保存到你的账户。下次你在这部手机上登录时会自动发送。',
+	);
 	@override String get admin => '管理';
 	@override String get staff => '团队与角色';
 	@override String get manageEvents => '管理活动';
@@ -1075,6 +1101,9 @@ class _Translations$verses$zh extends Translations$verses$fr {
 	@override String photoN({required Object n}) => '图片 ${n}';
 	@override String colorN({required Object n}) => '颜色 ${n}';
 	@override String get ownPhoto => '你的照片';
+	@override String get youversionImages => 'YouVersion 图片';
+	@override String get youversionImage => 'YouVersion 图片';
+	@override String youversionImageN({required Object n}) => 'YouVersion 图片 ${n}';
 	@override String get style => '样式';
 	@override String get styleQuote => '引文';
 	@override String get styleCard => '卡片';
@@ -1397,6 +1426,9 @@ class _Translations$yearStory$zh extends Translations$yearStory$fr {
 	@override String get goalsLead => '你的目标';
 	@override String get goalsReached => '平均达成';
 	@override String bestMonth({required Object month, required Object percent}) => '你最好的月份：${month} · ${percent}';
+	@override String get yearWordLead => '你的年度关键词';
+	@override late final _Translations$yearStory$yearWords$zh yearWords = _Translations$yearStory$yearWords$zh._(_root);
+	@override String yearWordGoals({required Object percent}) => '达成了 ${percent} 的目标';
 	@override String get summaryTitle => '我与神同在的一年';
 	@override String get statDays => '天已填写';
 	@override String statStreak({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
@@ -1629,6 +1661,7 @@ class _Translations$teachings$zh extends Translations$teachings$fr {
 	@override String minutes({required Object n}) => '${n} 分钟';
 	@override String hoursMinutes({required Object h, required Object m}) => '${h} 小时 ${m} 分';
 	@override String left({required Object time}) => '剩余 ${time}';
+	@override String get fresh => '新';
 	@override String get nowPlaying => '正在播放';
 	@override String get resume => '继续收听';
 	@override String get editions => '届次';
@@ -1666,6 +1699,10 @@ class _Translations$teachings$zh extends Translations$teachings$fr {
 		other: '这 ${n} 篇信息已保存在手机上',
 	);
 	@override String get batchRemove => '移除';
+	@override String get batchShort => '下载';
+	@override String batchShortProgress({required Object done, required Object total}) => '${done} / ${total}';
+	@override String get batchOffline => '已离线保存';
+	@override String get batchBusy => '另一项下载正在进行';
 	@override String get batchRemoveTitle => '从手机移除这些信息？';
 	@override String batchRemoveText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '这 ${n} 篇信息将无法离线收听。你可以重新下载。',
@@ -1724,6 +1761,7 @@ class _Translations$meditation$zh extends Translations$meditation$fr {
 	@override String get kept => '默想已保存';
 	@override String get undone => '已从你的报告中移除';
 	@override String get empty => '你的默想会显示在这里。';
+	@override String get openInBible => '在圣经中打开';
 }
 
 // Path: memorize
@@ -2731,6 +2769,22 @@ class _Translations$auth$change$zh extends Translations$auth$change$fr {
 	@override String get submit => '保存';
 	@override String get done => '密码已保存。';
 	@override String get wrongCurrent => '当前密码不正确。';
+}
+
+// Path: globalSearch.kinds
+class _Translations$globalSearch$kinds$zh extends Translations$globalSearch$kinds$fr {
+	_Translations$globalSearch$kinds$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get pages => '页面';
+	@override String get bible => '圣经';
+	@override String get hymns => '诗歌';
+	@override String get teachings => '教导';
+	@override String get documents => '文件';
+	@override String get events => '活动';
+	@override String get prayer => '代祷事项';
 }
 
 // Path: reports.tabs
@@ -4018,6 +4072,21 @@ class _Translations$disciples$finances$zh extends Translations$disciples$finance
 	@override String get tithe => '十一奉献';
 	@override String get offering => '奉献';
 	@override String get separator => '、';
+}
+
+// Path: yearStory.yearWords
+class _Translations$yearStory$yearWords$zh extends Translations$yearStory$yearWords$fr {
+	_Translations$yearStory$yearWords$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get faithfulness => '忠心';
+	@override String get prayer => '祷告';
+	@override String get word => '神的话';
+	@override String get consecration => '奉献';
+	@override String get perseverance => '坚忍';
+	@override String get beginning => '新的开始';
 }
 
 // Path: seekFirst.shield
@@ -6121,6 +6190,24 @@ extension on TranslationsZh {
 			'nav.bible' => '圣经',
 			'nav.games' => '游戏',
 			'nav.menu' => '你',
+			'globalSearch.open' => '搜索',
+			'globalSearch.hint' => '诗歌、经文、教导…',
+			'globalSearch.tip' => '在整个应用中搜索：诗歌、圣经、教导、文件、活动、代祷事项和页面。',
+			'globalSearch.recent' => '最近搜索',
+			'globalSearch.clearRecent' => '全部清除',
+			'globalSearch.removeRecent' => ({required Object query}) => '移除“${query}”',
+			'globalSearch.all' => '全部',
+			'globalSearch.kinds.pages' => '页面',
+			'globalSearch.kinds.bible' => '圣经',
+			'globalSearch.kinds.hymns' => '诗歌',
+			'globalSearch.kinds.teachings' => '教导',
+			'globalSearch.kinds.documents' => '文件',
+			'globalSearch.kinds.events' => '活动',
+			'globalSearch.kinds.prayer' => '代祷事项',
+			'globalSearch.seeAll' => '查看全部',
+			'globalSearch.none' => ({required Object query}) => '没有找到“${query}”的结果。',
+			'globalSearch.offline' => '未联网：联网后这部分会回来。',
+			'globalSearch.offlineKept' => '未联网：只显示已下载的信息。',
 			'home.greeting' => ({required Object name}) => '你好，${name}',
 			'home.greetingNoName' => '你好',
 			'home.progress' => ({required Object filled, required Object total}) => '${filled}/${total}',
@@ -6406,6 +6493,8 @@ extension on TranslationsZh {
 			'more.editProfile' => '编辑我的资料',
 			'more.community' => '团契',
 			'more.events' => '活动',
+			_ => null,
+		} ?? switch (path) {
 			'more.reports' => '每日汇报',
 			'more.myItems' => '我的项目',
 			'more.app' => '应用',
@@ -6424,8 +6513,8 @@ extension on TranslationsZh {
 			'more.logoutPendingTitle' => '还有未发送的汇报',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '有 ${n} 天的汇报是在没有网络时保存的，尚未发送。如果现在退出登录，这些汇报将会丢失。', ), 
 			'more.logoutAnyway' => '仍然退出',
-			_ => null,
-		} ?? switch (path) {
+			'more.logoutSyncTitle' => '尚未保存到你的账户',
+			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '有 ${n} 处更改（圣经、默想…）尚未保存到你的账户。下次你在这部手机上登录时会自动发送。', ), 
 			'more.admin' => '管理',
 			'more.staff' => '团队与角色',
 			'more.manageEvents' => '管理活动',
@@ -6918,6 +7007,8 @@ extension on TranslationsZh {
 			'premium.renewal.line' => ({required Object date, required Object phone}) => '自动续订：下一笔付款请求将于 ${date} 发送到 ${phone}。',
 			'premium.renewal.stop' => '停止续订',
 			'premium.renewal.stopTitle' => '停止续订？',
+			_ => null,
+		} ?? switch (path) {
 			'premium.renewal.stopText' => '将不再发送任何付款请求。Premium 将持续到本期结束。',
 			'premium.renewal.stopConfirm' => '停止',
 			'premium.renewal.stopped' => '自动续订已停止。',
@@ -6938,8 +7029,6 @@ extension on TranslationsZh {
 			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '每年 ${price}，相当于每月 ${perMonth}',
 			'premium.welcome.subscribeAt' => ({required Object price}) => '订阅 · ${price}',
 			'premium.welcome.later' => '以后再说',
-			_ => null,
-		} ?? switch (path) {
 			'premium.welcome.yearText' => '你的忠心与美好时刻，值得珍藏。',
 			'premium.welcome.statsText' => '一周又一周的进步。',
 			'premium.welcome.offlineText' => '随时随地收听信息。',
@@ -7353,6 +7442,9 @@ extension on TranslationsZh {
 			'verses.photoN' => ({required Object n}) => '图片 ${n}',
 			'verses.colorN' => ({required Object n}) => '颜色 ${n}',
 			'verses.ownPhoto' => '你的照片',
+			'verses.youversionImages' => 'YouVersion 图片',
+			'verses.youversionImage' => 'YouVersion 图片',
+			'verses.youversionImageN' => ({required Object n}) => 'YouVersion 图片 ${n}',
 			'verses.style' => '样式',
 			'verses.styleQuote' => '引文',
 			'verses.styleCard' => '卡片',
@@ -7429,6 +7521,8 @@ extension on TranslationsZh {
 			'bible.concordanceNone' => '这本圣经中没有这个词。',
 			'bible.exactWord' => '这个词',
 			'bible.startsWith' => '开头为…',
+			_ => null,
+		} ?? switch (path) {
 			'bible.occurrences' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '次', ), 
 			'bible.inVerses' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '出现在 ${n} 节经文中', ), 
 			'bible.spread' => '这个词出现的位置',
@@ -7452,8 +7546,6 @@ extension on TranslationsZh {
 			'bible.listen.families.apostolic' => '使徒行传与书信',
 			'bible.listen.families.revelation' => '启示录',
 			'bible.listen.back15' => '后退 15 秒',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.forward15' => '前进 15 秒',
 			'bible.listen.previousChapter' => '上一章',
 			'bible.listen.nextChapter' => '下一章',
@@ -7770,6 +7862,14 @@ extension on TranslationsZh {
 			'yearStory.goalsLead' => '你的目标',
 			'yearStory.goalsReached' => '平均达成',
 			'yearStory.bestMonth' => ({required Object month, required Object percent}) => '你最好的月份：${month} · ${percent}',
+			'yearStory.yearWordLead' => '你的年度关键词',
+			'yearStory.yearWords.faithfulness' => '忠心',
+			'yearStory.yearWords.prayer' => '祷告',
+			'yearStory.yearWords.word' => '神的话',
+			'yearStory.yearWords.consecration' => '奉献',
+			'yearStory.yearWords.perseverance' => '坚忍',
+			'yearStory.yearWords.beginning' => '新的开始',
+			'yearStory.yearWordGoals' => ({required Object percent}) => '达成了 ${percent} 的目标',
 			'yearStory.summaryTitle' => '我与神同在的一年',
 			'yearStory.statDays' => '天已填写',
 			'yearStory.statStreak' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '天连续，你的纪录', ), 
@@ -7935,6 +8035,8 @@ extension on TranslationsZh {
 			'teachings.noneDownloaded' => '还没有下载信息。点信息旁的云朵，即可离线收听。',
 			'teachings.more' => '查看更多',
 			'teachings.offline' => '没有网络：这是保存在手机上的信息。',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.play' => '收听',
 			'teachings.pause' => '暂停',
 			'teachings.heard' => '已听完',
@@ -7966,10 +8068,9 @@ extension on TranslationsZh {
 			'teachings.showResults' => '显示',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => '第 ${day} 天，第 ${n} 篇',
 			'teachings.minutes' => ({required Object n}) => '${n} 分钟',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} 小时 ${m} 分',
 			'teachings.left' => ({required Object time}) => '剩余 ${time}',
+			'teachings.fresh' => '新',
 			'teachings.nowPlaying' => '正在播放',
 			'teachings.resume' => '继续收听',
 			'teachings.editions' => '届次',
@@ -7988,6 +8089,10 @@ extension on TranslationsZh {
 			'teachings.batchStop' => '停止',
 			'teachings.batchKept' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '这 ${n} 篇信息已保存在手机上', ), 
 			'teachings.batchRemove' => '移除',
+			'teachings.batchShort' => '下载',
+			'teachings.batchShortProgress' => ({required Object done, required Object total}) => '${done} / ${total}',
+			'teachings.batchOffline' => '已离线保存',
+			'teachings.batchBusy' => '另一项下载正在进行',
 			'teachings.batchRemoveTitle' => '从手机移除这些信息？',
 			'teachings.batchRemoveText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '这 ${n} 篇信息将无法离线收听。你可以重新下载。', ), 
 			'teachings.sizeMb' => ({required Object n}) => '${n} MB',
@@ -8024,6 +8129,7 @@ extension on TranslationsZh {
 			'meditation.kept' => '默想已保存',
 			'meditation.undone' => '已从你的报告中移除',
 			'meditation.empty' => '你的默想会显示在这里。',
+			'meditation.openInBible' => '在圣经中打开',
 			'memorize.title' => '背经',
 			'memorize.subtitle' => '将神的话藏在心里',
 			'memorize.toReview' => '待复习',
@@ -8443,6 +8549,8 @@ extension on TranslationsZh {
 			'finances.envelopeForm.editTitle' => '修改信封',
 			'finances.envelopeForm.nameRequired' => '请给信封起个名字。',
 			'finances.envelopeForm.category' => '类别',
+			_ => null,
+		} ?? switch (path) {
 			'finances.envelopeForm.suggested' => '根据名称建议',
 			'finances.envelopeForm.share' => '每月计划',
 			'finances.envelopeForm.sharePercent' => '收入的百分比',
@@ -8480,8 +8588,6 @@ extension on TranslationsZh {
 			'finances.advice.offerText' => '按公认的参考值，把你的收入分到各个信封。应用之前，你可以随意修改。',
 			'finances.advice.offerSee' => '查看建议计划',
 			'finances.advice.offerLater' => '以后再说',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.advisedIntro' => '这是分配本月全部收入的一种方式。先改成你想要的，再应用。',
 			'finances.advice.total' => '合计',
 			'finances.advice.over100' => ({required Object percent}) => '合计超过 100%：请减去 ${percent}。',
@@ -8957,6 +9063,8 @@ extension on TranslationsZh {
 			'sheetImport.future' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 行在未来，已忽略', ), 
 			'sheetImport.badRows' => ({required num n, required Object rows}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 行无法读取（第 ${rows} 行）：请更正日期或数字', ), 
 			'sheetImport.unknownColumns' => ({required Object columns}) => '无法识别的列：${columns}',
+			_ => null,
+		} ?? switch (path) {
 			'sheetImport.run' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '导入 ${n} 天', ), 
 			'sheetImport.progress' => ({required Object done, required Object total}) => '${done} / ${total}…',
 			'sheetImport.saved' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '已导入 ${n} 天。', ), 
@@ -8994,8 +9102,6 @@ extension on TranslationsZh {
 			'tour.spaces.you' => '你',
 			'tour.spaces.prayer' => '祷告',
 			'tour.spaces.hymns' => '诗歌',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.teachings' => '教导',
 			'tour.spaces.ministry' => '我们的事工',
 			'tour.spaces.events' => '活动',

@@ -436,6 +436,13 @@ class _Summary extends ConsumerWidget {
                         ref.read(homeNumbersHiddenProvider.notifier).toggle(),
                     icon: Icon(hidden ? AppIcons.hidden : AppIcons.visible),
                   ),
+                  // the global search (08/12/2026), left of the bell
+                  IconButton(
+                    tooltip: t.globalSearch.open,
+                    color: Colors.white,
+                    onPressed: () => context.router.push(const SearchRoute()),
+                    icon: const Icon(AppIcons.search),
+                  ),
                   const TourTarget(
                     step: TourStep.homeBell,
                     round: true,
@@ -1267,33 +1274,28 @@ class _Shortcuts extends StatelessWidget {
   }
 }
 
-/// « Enseignements »: the latest teachings, their covers in a row; the one
-/// begun and not finished comes first, with what is left of it. Each says
-/// where it comes from (its edition, else its category, else its speaker)
-/// and its length. A touch plays it, then the rest of the row, as on the
-/// Enseignements page (`openTeaching`). Nothing without teachings (or
-/// network).
+/// « Enseignements »: the last teachings added, their covers in a row, the
+/// last added first (08/12/2026: not the one begun first any more; it keeps
+/// its bar and what is left of it). One added less than 7 days ago says
+/// « Nouveau » on its cover. Each says where it comes from (its edition,
+/// else its category, else its speaker) and its length. A touch plays it,
+/// then the rest of the row, as on the Enseignements page (`openTeaching`).
+/// Nothing without teachings (or network).
 class _Listen extends ConsumerWidget {
   const _Listen();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.t;
-    final latest =
+    final shown =
         (ref.watch(latestTeachingsProvider).value ?? const <Teaching>[])
             .take(8)
             .toList();
-    if (latest.isEmpty) {
+    if (shown.isEmpty) {
       return const SizedBox.shrink();
     }
-    ref.watch(teachingProgressProvider);
-    final progress = ref.read(teachingProgressProvider.notifier);
-    bool begun(Teaching one) =>
-        progress.fraction(one.id) > 0 && !progress.finished(one.id);
-    final shown = [
-      ...latest.where(begun),
-      ...latest.where((one) => !begun(one)),
-    ];
+    // « Nouveau » goes after 7 days, even in an app left open
+    ref.watch(currentDayProvider);
     // what follows a message played from here: the rest of this row
     final row = TeachingList(shown);
 
@@ -1317,7 +1319,11 @@ class _Listen extends ConsumerWidget {
               children: [
                 for (final (i, teaching) in shown.indexed) ...[
                   if (i > 0) const SizedBox(width: AppSpacing.md),
-                  _ListenCard(teaching: teaching, row: row),
+                  _ListenCard(
+                    teaching: teaching,
+                    row: row,
+                    fresh: teaching.isFreshAt(DateTime.now()),
+                  ),
                 ],
               ],
             ),
@@ -1331,11 +1337,18 @@ class _Listen extends ConsumerWidget {
 /// A teaching of « Enseignements »: its cover (and how far it was heard),
 /// its title, where it comes from, its length or what is left of it.
 class _ListenCard extends ConsumerWidget {
-  const _ListenCard({required this.teaching, required this.row});
+  const _ListenCard({
+    required this.teaching,
+    required this.row,
+    required this.fresh,
+  });
 
   static const _width = 124.0;
 
   final Teaching teaching;
+
+  /// Added less than 7 days ago: « Nouveau » on the cover.
+  final bool fresh;
 
   /// The row it is in, played after it.
   final TeachingList row;
@@ -1381,7 +1394,17 @@ class _ListenCard extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              TeachingCover(teaching: teaching, size: _width),
+              Stack(
+                children: [
+                  TeachingCover(teaching: teaching, size: _width),
+                  if (fresh)
+                    PositionedDirectional(
+                      top: AppSpacing.sm,
+                      start: AppSpacing.sm,
+                      child: _FreshBadge(label: t.fresh),
+                    ),
+                ],
+              ),
               if (begun)
                 Padding(
                   padding: const EdgeInsets.only(top: AppSpacing.sm),
@@ -1439,6 +1462,47 @@ class _ListenCard extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// « Nouveau », a small gold pill on the cover of a teaching just added.
+/// Its words don't grow with a large text: the cover doesn't either.
+class _FreshBadge extends StatelessWidget {
+  const _FreshBadge({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => MediaQuery.withClampedTextScaling(
+    maxScaleFactor: 1.2,
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        color: AppColors.gold,
+        borderRadius: BorderRadius.circular(AppRadius.sm),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x33000000),
+            blurRadius: 4,
+            offset: Offset(0, 1),
+          ),
+        ],
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.sm,
+          vertical: 2,
+        ),
+        child: Text(
+          label.toUpperCase(),
+          style: const TextStyle(
+            color: AppColors.night,
+            fontSize: 11,
+            fontWeight: FontWeight.w800,
+            letterSpacing: .4,
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 class _Tile extends StatelessWidget {

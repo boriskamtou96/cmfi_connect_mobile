@@ -24,6 +24,9 @@ class TeachingsApi {
     TeachingQuery query = const TeachingQuery(),
     int page = 1,
     int size = 20,
+
+    /// The last added first (`sort=latest`), not the newest message.
+    bool latest = false,
   }) => apiCall(() async {
     final response = await _dio.get<Map<String, dynamic>>(
       '/teachings',
@@ -35,6 +38,7 @@ class TeachingsApi {
         if (query.edition != null) 'edition_id': query.edition,
         if (query.day != null) 'day': query.day,
         if (query.series != null) 'series_id': query.series,
+        if (latest) 'sort': 'latest',
         'page': page,
         'size': size,
       },

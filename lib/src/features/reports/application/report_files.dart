@@ -181,7 +181,7 @@ Future<Uint8List> reportAsPdf(
   required ReportOwner owner,
   DateTime? generatedAt,
 }) async {
-  final kit = await PdfKit.load();
+  final kit = await PdfKit.load(locale: locale);
   final semiBold = kit.semiBold;
   final bold = kit.bold;
 
@@ -208,7 +208,7 @@ Future<Uint8List> reportAsPdf(
       borderRadius: pw.BorderRadius.circular(4),
     ),
     child: pw.Text(
-      item.code,
+      kit.shape(item.code),
       style: pw.TextStyle(
         font: bold,
         fontSize: 7.5,
@@ -221,6 +221,7 @@ Future<Uint8List> reportAsPdf(
     pw.MultiPage(
       pageFormat: PdfKit.pageFormat,
       margin: PdfKit.margin,
+      textDirection: kit.textDirection,
       footer: (context) => kit.footer(
         generated: doc.generated(
           date: DateFormat(
@@ -251,11 +252,11 @@ Future<Uint8List> reportAsPdf(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
               pw.Text(
-                doc.regularity.toUpperCase(),
+                kit.shape(doc.regularity.toUpperCase()),
                 style: pw.TextStyle(
                   font: semiBold,
                   fontSize: 8,
-                  letterSpacing: 0.8,
+                  letterSpacing: kit.tracking(0.8),
                   color: pdfOnBlue,
                 ),
               ),
@@ -264,7 +265,7 @@ Future<Uint8List> reportAsPdf(
                 crossAxisAlignment: pw.CrossAxisAlignment.end,
                 children: [
                   pw.Text(
-                    '${export.daysReported} / ${export.daysInRange}',
+                    kit.shape('${export.daysReported} / ${export.daysInRange}'),
                     style: pw.TextStyle(
                       font: bold,
                       fontSize: 26,
@@ -275,7 +276,7 @@ Future<Uint8List> reportAsPdf(
                   pw.Padding(
                     padding: const pw.EdgeInsets.only(bottom: 4),
                     child: pw.Text(
-                      t.reports.summary.daysFilled,
+                      kit.shape(t.reports.summary.daysFilled),
                       style: const pw.TextStyle(fontSize: 11, color: pdfOnBlue),
                     ),
                   ),
@@ -308,7 +309,10 @@ Future<Uint8List> reportAsPdf(
         ),
         pw.SizedBox(height: 20),
         if (items.isEmpty)
-          pw.Text(t.export.empty, style: const pw.TextStyle(color: pdfMuted))
+          pw.Text(
+            kit.shape(t.export.empty),
+            style: const pw.TextStyle(color: pdfMuted),
+          )
         else ...[
           kit.sectionTitle(doc.totals),
           pw.SizedBox(height: 8),
@@ -326,10 +330,10 @@ Future<Uint8List> reportAsPdf(
                 decoration: const pw.BoxDecoration(color: pdfBlueSoft),
                 children: [
                   headerCell(doc.item),
-                  headerCell(doc.total, align: pw.TextAlign.right),
-                  headerCell(doc.days, align: pw.TextAlign.right),
-                  headerCell(doc.average, align: pw.TextAlign.right),
-                  if (hasGoals) headerCell(doc.goal, align: pw.TextAlign.right),
+                  headerCell(doc.total, align: pw.TextAlign.end),
+                  headerCell(doc.days, align: pw.TextAlign.end),
+                  headerCell(doc.average, align: pw.TextAlign.end),
+                  if (hasGoals) headerCell(doc.goal, align: pw.TextAlign.end),
                 ],
               ),
               for (final item in items)
@@ -347,7 +351,7 @@ Future<Uint8List> reportAsPdf(
                           pw.SizedBox(width: 6),
                           pw.Expanded(
                             child: pw.Text(
-                              _label(t, item),
+                              kit.shape(_label(t, item)),
                               style: pw.TextStyle(font: semiBold, fontSize: 9),
                             ),
                           ),
@@ -356,17 +360,17 @@ Future<Uint8List> reportAsPdf(
                     ),
                     cell(
                       _total(t, item),
-                      align: pw.TextAlign.right,
+                      align: pw.TextAlign.end,
                       font: semiBold,
                     ),
-                    cell('${item.daysCount}', align: pw.TextAlign.right),
-                    cell(_average(t, item, locale), align: pw.TextAlign.right),
+                    cell('${item.daysCount}', align: pw.TextAlign.end),
+                    cell(_average(t, item, locale), align: pw.TextAlign.end),
                     if (hasGoals)
                       cell(
                         item.goal == null
                             ? '—'
                             : '${item.goalDays} / ${export.daysInRange}',
-                        align: pw.TextAlign.right,
+                        align: pw.TextAlign.end,
                         color: item.goal == null ? pdfMuted : pdfInk,
                       ),
                   ],

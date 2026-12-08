@@ -36,6 +36,8 @@ import 'package:cmfi_connect/src/core/storage/account_storage.dart';
 import 'package:cmfi_connect/src/core/storage/preferences.dart';
 import 'package:cmfi_connect/src/core/storage/saved_login.dart';
 import 'package:cmfi_connect/src/core/storage/token_storage.dart';
+import 'package:cmfi_connect/src/core/sync/account_sync.dart';
+import 'package:cmfi_connect/src/core/sync/sync_api.dart';
 import 'package:cmfi_connect/src/core/widgets/app_toast.dart';
 import 'package:cmfi_connect/src/core/widgets/dove_mascot.dart';
 import 'package:cmfi_connect/src/core/widgets/tour/space_tour.dart';
@@ -79,6 +81,7 @@ import 'package:cmfi_connect/src/features/souls/infrastructure/souls_storage.dar
 import 'package:cmfi_connect/src/features/teachings/infrastructure/teaching_files.dart';
 import 'package:cmfi_connect/src/features/teachings/infrastructure/teachings_api.dart';
 import 'package:cmfi_connect/src/features/update/presentation/app_update_gate.dart';
+import 'package:cmfi_connect/synced_collections.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -87,6 +90,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'bible_fakes.dart';
 import 'fakes.dart';
+import 'sync_fakes.dart';
 
 // the teaching side of a snapshot (`app.player.snapshot.teaching`)
 export 'package:cmfi_connect/src/features/teachings/application/teaching_audio.dart'
@@ -145,6 +149,7 @@ class TestApp {
     required this.teachingFiles,
     required this.soulsStorage,
     required this.soulsApi,
+    required this.syncApi,
     required this.financesApi,
     required this.financesStorage,
     required this.voice,
@@ -213,6 +218,9 @@ class TestApp {
   final FakeTeachingFiles teachingFiles;
   final FakeSoulsStorage soulsStorage;
   final FakeSoulsApi soulsApi;
+
+  /// The account's data on the server (/v1/sync).
+  final FakeSyncApi syncApi;
   final FakeFinancesApi financesApi;
   final FakeFinancesStorage financesStorage;
   final FakeVoiceReader voice;
@@ -260,6 +268,7 @@ Future<TestApp> pumpApp(
   FakeTeachingFiles? teachingFiles,
   FakeSoulsStorage? soulsStorage,
   FakeSoulsApi? soulsApi,
+  FakeSyncApi? syncApi,
   FakeFinancesApi? financesApi,
   FakeFinancesStorage? financesStorage,
   FakePhoneVerification? phoneVerification,
@@ -301,6 +310,7 @@ Future<TestApp> pumpApp(
   AppShellScreen.hidesOnScroll = tabBarHides;
   // Zoé breathes forever: still in the tests, so that they settle
   DoveMascot.lively = false;
+  AccountSync.sendsLater = false;
   // the orb of the background music breathes while it plays: still too
   AmbientOrb.lively = false;
   // the tours of the spaces would cover the screens the tests tap
@@ -367,6 +377,7 @@ Future<TestApp> pumpApp(
   final files = teachingFiles ?? FakeTeachingFiles();
   final souls = soulsStorage ?? FakeSoulsStorage();
   final soulsServer = soulsApi ?? FakeSoulsApi();
+  final syncServer = syncApi ?? FakeSyncApi();
   final financesServer = financesApi ?? FakeFinancesApi();
   final financesKept = financesStorage ?? FakeFinancesStorage();
   final voice = FakeVoiceReader();
@@ -440,6 +451,8 @@ Future<TestApp> pumpApp(
       teachingFilesProvider.overrideWithValue(files),
       soulsStorageProvider.overrideWithValue(souls),
       soulsApiProvider.overrideWithValue(soulsServer),
+      syncApiProvider.overrideWithValue(syncServer),
+      syncedCollectionsProvider.overrideWith(appSyncedCollections),
       financesApiProvider.overrideWithValue(financesServer),
       financesStorageProvider.overrideWithValue(financesKept),
       voiceReaderProvider.overrideWithValue(voice),
@@ -531,6 +544,7 @@ Future<TestApp> pumpApp(
     teachingFiles: files,
     soulsStorage: souls,
     soulsApi: soulsServer,
+    syncApi: syncServer,
     financesApi: financesServer,
     financesStorage: financesKept,
     voice: voice,

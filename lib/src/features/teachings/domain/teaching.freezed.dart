@@ -842,7 +842,9 @@ mixin _$Teaching {
  TeachingSeriesBrief? get series;/// Part 1, 2… of [series]; null when none.
  int? get partNumber;/// The day the message was given ("1994-08-15"), null when unknown.
  String? get recordedOn; TeachingAudio get audio;/// Read by the admin site; 0 when unknown (the player knows it then).
- int get durationSeconds; EventImage? get cover;
+ int get durationSeconds; EventImage? get cover;/// When it was first published: the day it was added, not the day the
+/// message was given; null from an older server.
+ DateTime? get publishedAt;
 /// Create a copy of Teaching
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -855,16 +857,16 @@ $TeachingCopyWith<Teaching> get copyWith => _$TeachingCopyWithImpl<Teaching>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Teaching&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.speaker, speaker) || other.speaker == speaker)&&(identical(other.description, description) || other.description == description)&&(identical(other.category, category) || other.category == category)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.categorySlug, categorySlug) || other.categorySlug == categorySlug)&&(identical(other.year, year) || other.year == year)&&(identical(other.dayNumber, dayNumber) || other.dayNumber == dayNumber)&&(identical(other.position, position) || other.position == position)&&(identical(other.edition, edition) || other.edition == edition)&&(identical(other.series, series) || other.series == series)&&(identical(other.partNumber, partNumber) || other.partNumber == partNumber)&&(identical(other.recordedOn, recordedOn) || other.recordedOn == recordedOn)&&(identical(other.audio, audio) || other.audio == audio)&&(identical(other.durationSeconds, durationSeconds) || other.durationSeconds == durationSeconds)&&(identical(other.cover, cover) || other.cover == cover));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Teaching&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.speaker, speaker) || other.speaker == speaker)&&(identical(other.description, description) || other.description == description)&&(identical(other.category, category) || other.category == category)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.categorySlug, categorySlug) || other.categorySlug == categorySlug)&&(identical(other.year, year) || other.year == year)&&(identical(other.dayNumber, dayNumber) || other.dayNumber == dayNumber)&&(identical(other.position, position) || other.position == position)&&(identical(other.edition, edition) || other.edition == edition)&&(identical(other.series, series) || other.series == series)&&(identical(other.partNumber, partNumber) || other.partNumber == partNumber)&&(identical(other.recordedOn, recordedOn) || other.recordedOn == recordedOn)&&(identical(other.audio, audio) || other.audio == audio)&&(identical(other.durationSeconds, durationSeconds) || other.durationSeconds == durationSeconds)&&(identical(other.cover, cover) || other.cover == cover)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,speaker,description,category,categoryId,categorySlug,year,dayNumber,position,edition,series,partNumber,recordedOn,audio,durationSeconds,cover);
+int get hashCode => Object.hash(runtimeType,id,title,speaker,description,category,categoryId,categorySlug,year,dayNumber,position,edition,series,partNumber,recordedOn,audio,durationSeconds,cover,publishedAt);
 
 @override
 String toString() {
-  return 'Teaching(id: $id, title: $title, speaker: $speaker, description: $description, category: $category, categoryId: $categoryId, categorySlug: $categorySlug, year: $year, dayNumber: $dayNumber, position: $position, edition: $edition, series: $series, partNumber: $partNumber, recordedOn: $recordedOn, audio: $audio, durationSeconds: $durationSeconds, cover: $cover)';
+  return 'Teaching(id: $id, title: $title, speaker: $speaker, description: $description, category: $category, categoryId: $categoryId, categorySlug: $categorySlug, year: $year, dayNumber: $dayNumber, position: $position, edition: $edition, series: $series, partNumber: $partNumber, recordedOn: $recordedOn, audio: $audio, durationSeconds: $durationSeconds, cover: $cover, publishedAt: $publishedAt)';
 }
 
 
@@ -875,7 +877,7 @@ abstract mixin class $TeachingCopyWith<$Res>  {
   factory $TeachingCopyWith(Teaching value, $Res Function(Teaching) _then) = _$TeachingCopyWithImpl;
 @useResult
 $Res call({
- int id, String title, String speaker, String description, String category, int? categoryId, String categorySlug, int? year, int? dayNumber, int position, TeachingEditionBrief? edition, TeachingSeriesBrief? series, int? partNumber, String? recordedOn, TeachingAudio audio, int durationSeconds, EventImage? cover
+ int id, String title, String speaker, String description, String category, int? categoryId, String categorySlug, int? year, int? dayNumber, int position, TeachingEditionBrief? edition, TeachingSeriesBrief? series, int? partNumber, String? recordedOn, TeachingAudio audio, int durationSeconds, EventImage? cover, DateTime? publishedAt
 });
 
 
@@ -892,7 +894,7 @@ class _$TeachingCopyWithImpl<$Res>
 
 /// Create a copy of Teaching
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? speaker = null,Object? description = null,Object? category = null,Object? categoryId = freezed,Object? categorySlug = null,Object? year = freezed,Object? dayNumber = freezed,Object? position = null,Object? edition = freezed,Object? series = freezed,Object? partNumber = freezed,Object? recordedOn = freezed,Object? audio = null,Object? durationSeconds = null,Object? cover = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? speaker = null,Object? description = null,Object? category = null,Object? categoryId = freezed,Object? categorySlug = null,Object? year = freezed,Object? dayNumber = freezed,Object? position = null,Object? edition = freezed,Object? series = freezed,Object? partNumber = freezed,Object? recordedOn = freezed,Object? audio = null,Object? durationSeconds = null,Object? cover = freezed,Object? publishedAt = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -911,7 +913,8 @@ as int?,recordedOn: freezed == recordedOn ? _self.recordedOn : recordedOn // ign
 as String?,audio: null == audio ? _self.audio : audio // ignore: cast_nullable_to_non_nullable
 as TeachingAudio,durationSeconds: null == durationSeconds ? _self.durationSeconds : durationSeconds // ignore: cast_nullable_to_non_nullable
 as int,cover: freezed == cover ? _self.cover : cover // ignore: cast_nullable_to_non_nullable
-as EventImage?,
+as EventImage?,publishedAt: freezed == publishedAt ? _self.publishedAt : publishedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
   ));
 }
 /// Create a copy of Teaching
@@ -1041,10 +1044,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String title,  String speaker,  String description,  String category,  int? categoryId,  String categorySlug,  int? year,  int? dayNumber,  int position,  TeachingEditionBrief? edition,  TeachingSeriesBrief? series,  int? partNumber,  String? recordedOn,  TeachingAudio audio,  int durationSeconds,  EventImage? cover)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String title,  String speaker,  String description,  String category,  int? categoryId,  String categorySlug,  int? year,  int? dayNumber,  int position,  TeachingEditionBrief? edition,  TeachingSeriesBrief? series,  int? partNumber,  String? recordedOn,  TeachingAudio audio,  int durationSeconds,  EventImage? cover,  DateTime? publishedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Teaching() when $default != null:
-return $default(_that.id,_that.title,_that.speaker,_that.description,_that.category,_that.categoryId,_that.categorySlug,_that.year,_that.dayNumber,_that.position,_that.edition,_that.series,_that.partNumber,_that.recordedOn,_that.audio,_that.durationSeconds,_that.cover);case _:
+return $default(_that.id,_that.title,_that.speaker,_that.description,_that.category,_that.categoryId,_that.categorySlug,_that.year,_that.dayNumber,_that.position,_that.edition,_that.series,_that.partNumber,_that.recordedOn,_that.audio,_that.durationSeconds,_that.cover,_that.publishedAt);case _:
   return orElse();
 
 }
@@ -1062,10 +1065,10 @@ return $default(_that.id,_that.title,_that.speaker,_that.description,_that.categ
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String title,  String speaker,  String description,  String category,  int? categoryId,  String categorySlug,  int? year,  int? dayNumber,  int position,  TeachingEditionBrief? edition,  TeachingSeriesBrief? series,  int? partNumber,  String? recordedOn,  TeachingAudio audio,  int durationSeconds,  EventImage? cover)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String title,  String speaker,  String description,  String category,  int? categoryId,  String categorySlug,  int? year,  int? dayNumber,  int position,  TeachingEditionBrief? edition,  TeachingSeriesBrief? series,  int? partNumber,  String? recordedOn,  TeachingAudio audio,  int durationSeconds,  EventImage? cover,  DateTime? publishedAt)  $default,) {final _that = this;
 switch (_that) {
 case _Teaching():
-return $default(_that.id,_that.title,_that.speaker,_that.description,_that.category,_that.categoryId,_that.categorySlug,_that.year,_that.dayNumber,_that.position,_that.edition,_that.series,_that.partNumber,_that.recordedOn,_that.audio,_that.durationSeconds,_that.cover);case _:
+return $default(_that.id,_that.title,_that.speaker,_that.description,_that.category,_that.categoryId,_that.categorySlug,_that.year,_that.dayNumber,_that.position,_that.edition,_that.series,_that.partNumber,_that.recordedOn,_that.audio,_that.durationSeconds,_that.cover,_that.publishedAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1082,10 +1085,10 @@ return $default(_that.id,_that.title,_that.speaker,_that.description,_that.categ
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String title,  String speaker,  String description,  String category,  int? categoryId,  String categorySlug,  int? year,  int? dayNumber,  int position,  TeachingEditionBrief? edition,  TeachingSeriesBrief? series,  int? partNumber,  String? recordedOn,  TeachingAudio audio,  int durationSeconds,  EventImage? cover)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String title,  String speaker,  String description,  String category,  int? categoryId,  String categorySlug,  int? year,  int? dayNumber,  int position,  TeachingEditionBrief? edition,  TeachingSeriesBrief? series,  int? partNumber,  String? recordedOn,  TeachingAudio audio,  int durationSeconds,  EventImage? cover,  DateTime? publishedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _Teaching() when $default != null:
-return $default(_that.id,_that.title,_that.speaker,_that.description,_that.category,_that.categoryId,_that.categorySlug,_that.year,_that.dayNumber,_that.position,_that.edition,_that.series,_that.partNumber,_that.recordedOn,_that.audio,_that.durationSeconds,_that.cover);case _:
+return $default(_that.id,_that.title,_that.speaker,_that.description,_that.category,_that.categoryId,_that.categorySlug,_that.year,_that.dayNumber,_that.position,_that.edition,_that.series,_that.partNumber,_that.recordedOn,_that.audio,_that.durationSeconds,_that.cover,_that.publishedAt);case _:
   return null;
 
 }
@@ -1097,7 +1100,7 @@ return $default(_that.id,_that.title,_that.speaker,_that.description,_that.categ
 @JsonSerializable()
 
 class _Teaching extends Teaching {
-  const _Teaching({required this.id, required this.title, this.speaker = '', this.description = '', this.category = '', this.categoryId, this.categorySlug = '', this.year, this.dayNumber, this.position = 0, this.edition, this.series, this.partNumber, this.recordedOn, required this.audio, this.durationSeconds = 0, this.cover}): super._();
+  const _Teaching({required this.id, required this.title, this.speaker = '', this.description = '', this.category = '', this.categoryId, this.categorySlug = '', this.year, this.dayNumber, this.position = 0, this.edition, this.series, this.partNumber, this.recordedOn, required this.audio, this.durationSeconds = 0, this.cover, this.publishedAt}): super._();
   factory _Teaching.fromJson(Map<String, dynamic> json) => _$TeachingFromJson(json);
 
 @override final  int id;
@@ -1131,6 +1134,9 @@ class _Teaching extends Teaching {
 /// Read by the admin site; 0 when unknown (the player knows it then).
 @override@JsonKey() final  int durationSeconds;
 @override final  EventImage? cover;
+/// When it was first published: the day it was added, not the day the
+/// message was given; null from an older server.
+@override final  DateTime? publishedAt;
 
 /// Create a copy of Teaching
 /// with the given fields replaced by the non-null parameter values.
@@ -1145,16 +1151,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Teaching&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.speaker, speaker) || other.speaker == speaker)&&(identical(other.description, description) || other.description == description)&&(identical(other.category, category) || other.category == category)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.categorySlug, categorySlug) || other.categorySlug == categorySlug)&&(identical(other.year, year) || other.year == year)&&(identical(other.dayNumber, dayNumber) || other.dayNumber == dayNumber)&&(identical(other.position, position) || other.position == position)&&(identical(other.edition, edition) || other.edition == edition)&&(identical(other.series, series) || other.series == series)&&(identical(other.partNumber, partNumber) || other.partNumber == partNumber)&&(identical(other.recordedOn, recordedOn) || other.recordedOn == recordedOn)&&(identical(other.audio, audio) || other.audio == audio)&&(identical(other.durationSeconds, durationSeconds) || other.durationSeconds == durationSeconds)&&(identical(other.cover, cover) || other.cover == cover));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Teaching&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.speaker, speaker) || other.speaker == speaker)&&(identical(other.description, description) || other.description == description)&&(identical(other.category, category) || other.category == category)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.categorySlug, categorySlug) || other.categorySlug == categorySlug)&&(identical(other.year, year) || other.year == year)&&(identical(other.dayNumber, dayNumber) || other.dayNumber == dayNumber)&&(identical(other.position, position) || other.position == position)&&(identical(other.edition, edition) || other.edition == edition)&&(identical(other.series, series) || other.series == series)&&(identical(other.partNumber, partNumber) || other.partNumber == partNumber)&&(identical(other.recordedOn, recordedOn) || other.recordedOn == recordedOn)&&(identical(other.audio, audio) || other.audio == audio)&&(identical(other.durationSeconds, durationSeconds) || other.durationSeconds == durationSeconds)&&(identical(other.cover, cover) || other.cover == cover)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,speaker,description,category,categoryId,categorySlug,year,dayNumber,position,edition,series,partNumber,recordedOn,audio,durationSeconds,cover);
+int get hashCode => Object.hash(runtimeType,id,title,speaker,description,category,categoryId,categorySlug,year,dayNumber,position,edition,series,partNumber,recordedOn,audio,durationSeconds,cover,publishedAt);
 
 @override
 String toString() {
-  return 'Teaching(id: $id, title: $title, speaker: $speaker, description: $description, category: $category, categoryId: $categoryId, categorySlug: $categorySlug, year: $year, dayNumber: $dayNumber, position: $position, edition: $edition, series: $series, partNumber: $partNumber, recordedOn: $recordedOn, audio: $audio, durationSeconds: $durationSeconds, cover: $cover)';
+  return 'Teaching(id: $id, title: $title, speaker: $speaker, description: $description, category: $category, categoryId: $categoryId, categorySlug: $categorySlug, year: $year, dayNumber: $dayNumber, position: $position, edition: $edition, series: $series, partNumber: $partNumber, recordedOn: $recordedOn, audio: $audio, durationSeconds: $durationSeconds, cover: $cover, publishedAt: $publishedAt)';
 }
 
 
@@ -1165,7 +1171,7 @@ abstract mixin class _$TeachingCopyWith<$Res> implements $TeachingCopyWith<$Res>
   factory _$TeachingCopyWith(_Teaching value, $Res Function(_Teaching) _then) = __$TeachingCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String title, String speaker, String description, String category, int? categoryId, String categorySlug, int? year, int? dayNumber, int position, TeachingEditionBrief? edition, TeachingSeriesBrief? series, int? partNumber, String? recordedOn, TeachingAudio audio, int durationSeconds, EventImage? cover
+ int id, String title, String speaker, String description, String category, int? categoryId, String categorySlug, int? year, int? dayNumber, int position, TeachingEditionBrief? edition, TeachingSeriesBrief? series, int? partNumber, String? recordedOn, TeachingAudio audio, int durationSeconds, EventImage? cover, DateTime? publishedAt
 });
 
 
@@ -1182,7 +1188,7 @@ class __$TeachingCopyWithImpl<$Res>
 
 /// Create a copy of Teaching
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? speaker = null,Object? description = null,Object? category = null,Object? categoryId = freezed,Object? categorySlug = null,Object? year = freezed,Object? dayNumber = freezed,Object? position = null,Object? edition = freezed,Object? series = freezed,Object? partNumber = freezed,Object? recordedOn = freezed,Object? audio = null,Object? durationSeconds = null,Object? cover = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? speaker = null,Object? description = null,Object? category = null,Object? categoryId = freezed,Object? categorySlug = null,Object? year = freezed,Object? dayNumber = freezed,Object? position = null,Object? edition = freezed,Object? series = freezed,Object? partNumber = freezed,Object? recordedOn = freezed,Object? audio = null,Object? durationSeconds = null,Object? cover = freezed,Object? publishedAt = freezed,}) {
   return _then(_Teaching(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -1201,7 +1207,8 @@ as int?,recordedOn: freezed == recordedOn ? _self.recordedOn : recordedOn // ign
 as String?,audio: null == audio ? _self.audio : audio // ignore: cast_nullable_to_non_nullable
 as TeachingAudio,durationSeconds: null == durationSeconds ? _self.durationSeconds : durationSeconds // ignore: cast_nullable_to_non_nullable
 as int,cover: freezed == cover ? _self.cover : cover // ignore: cast_nullable_to_non_nullable
-as EventImage?,
+as EventImage?,publishedAt: freezed == publishedAt ? _self.publishedAt : publishedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
   ));
 }
 

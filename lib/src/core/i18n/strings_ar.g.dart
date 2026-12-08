@@ -47,6 +47,7 @@ class TranslationsAr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$ar auth = _Translations$auth$ar._(_root);
 	@override late final _Translations$countries$ar countries = _Translations$countries$ar._(_root);
 	@override late final _Translations$nav$ar nav = _Translations$nav$ar._(_root);
+	@override late final _Translations$globalSearch$ar globalSearch = _Translations$globalSearch$ar._(_root);
 	@override late final _Translations$home$ar home = _Translations$home$ar._(_root);
 	@override late final _Translations$reports$ar reports = _Translations$reports$ar._(_root);
 	@override late final _Translations$reminder$ar reminder = _Translations$reminder$ar._(_root);
@@ -255,6 +256,27 @@ class _Translations$nav$ar extends Translations$nav$fr {
 	@override String get bible => 'الكتاب المقدس';
 	@override String get games => 'الألعاب';
 	@override String get menu => 'أنت';
+}
+
+// Path: globalSearch
+class _Translations$globalSearch$ar extends Translations$globalSearch$fr {
+	_Translations$globalSearch$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get open => 'بحث';
+	@override String get hint => 'ترنيمة، آية، تعليم…';
+	@override String get tip => 'ابحث في التطبيق كلّه: الترانيم والكتاب المقدس والتعاليم والمستندات والفعاليات وطلبات الصلاة والصفحات.';
+	@override String get recent => 'عمليات البحث الأخيرة';
+	@override String get clearRecent => 'مسح الكل';
+	@override String removeRecent({required Object query}) => 'إزالة «${query}»';
+	@override String get all => 'الكل';
+	@override late final _Translations$globalSearch$kinds$ar kinds = _Translations$globalSearch$kinds$ar._(_root);
+	@override String get seeAll => 'عرض الكل';
+	@override String none({required Object query}) => 'لم يُعثر على شيء لـ «${query}».';
+	@override String get offline => 'بلا اتصال: سيعود هذا الجزء مع الشبكة.';
+	@override String get offlineKept => 'بلا اتصال: الرسائل التي نزّلتها فقط.';
 }
 
 // Path: home
@@ -539,6 +561,15 @@ class _Translations$more$ar extends Translations$more$fr {
 		other: '${n} يوم محفوظ دون شبكة لم تُرسَل بعد. إذا سجّلت الخروج الآن، فستضيع.',
 	);
 	@override String get logoutAnyway => 'تسجيل الخروج';
+	@override String get logoutSyncTitle => 'ليست في حسابك بعد';
+	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: '${n} تغيير (الكتاب المقدس، التأملات…) لم يُحفَظ في حسابك بعد. سيُرسَل عند تسجيل دخولك القادم على هذا الهاتف.',
+		one: 'تغيير واحد (الكتاب المقدس، التأملات…) لم يُحفَظ في حسابك بعد. سيُرسَل عند تسجيل دخولك القادم على هذا الهاتف.',
+		two: 'تغييران (الكتاب المقدس، التأملات…) لم يُحفَظا في حسابك بعد. سيُرسَلان عند تسجيل دخولك القادم على هذا الهاتف.',
+		few: '${n} تغييرات (الكتاب المقدس، التأملات…) لم تُحفَظ في حسابك بعد. ستُرسَل عند تسجيل دخولك القادم على هذا الهاتف.',
+		many: '${n} تغييرًا (الكتاب المقدس، التأملات…) لم تُحفَظ في حسابك بعد. ستُرسَل عند تسجيل دخولك القادم على هذا الهاتف.',
+		other: '${n} تغيير (الكتاب المقدس، التأملات…) لم تُحفَظ في حسابك بعد. ستُرسَل عند تسجيل دخولك القادم على هذا الهاتف.',
+	);
 	@override String get admin => 'الإدارة';
 	@override String get staff => 'الفريق والأدوار';
 	@override String get manageEvents => 'إدارة الفعاليات';
@@ -1197,6 +1228,9 @@ class _Translations$verses$ar extends Translations$verses$fr {
 	@override String photoN({required Object n}) => 'صورة ${n}';
 	@override String colorN({required Object n}) => 'لون ${n}';
 	@override String get ownPhoto => 'صورتك';
+	@override String get youversionImages => 'صور من YouVersion';
+	@override String get youversionImage => 'صورة من YouVersion';
+	@override String youversionImageN({required Object n}) => 'صورة من YouVersion ${n}';
 	@override String get style => 'النمط';
 	@override String get styleQuote => 'اقتباس';
 	@override String get styleCard => 'بطاقة';
@@ -1669,6 +1703,9 @@ class _Translations$yearStory$ar extends Translations$yearStory$fr {
 	@override String get goalsLead => 'أهدافك';
 	@override String get goalsReached => 'تحقّقت في المتوسط';
 	@override String bestMonth({required Object month, required Object percent}) => 'أفضل شهر لك: ${month} · ${percent}';
+	@override String get yearWordLead => 'كلمتك لهذا العام';
+	@override late final _Translations$yearStory$yearWords$ar yearWords = _Translations$yearStory$yearWords$ar._(_root);
+	@override String yearWordGoals({required Object percent}) => 'تحقق ${percent} من أهدافك';
 	@override String get summaryTitle => 'عامي مع الله';
 	@override String get statDays => 'أيام مملوءة';
 	@override String statStreak({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
@@ -1970,6 +2007,7 @@ class _Translations$teachings$ar extends Translations$teachings$fr {
 	@override String minutes({required Object n}) => '${n} د';
 	@override String hoursMinutes({required Object h, required Object m}) => '${h} س ${m}';
 	@override String left({required Object time}) => 'متبقٍ ${time}';
+	@override String get fresh => 'جديد';
 	@override String get nowPlaying => 'قيد التشغيل';
 	@override String get resume => 'متابعة';
 	@override String get editions => 'الدورات';
@@ -2027,6 +2065,10 @@ class _Translations$teachings$ar extends Translations$teachings$fr {
 		other: 'الرسائل الـ ${n} على هاتفك',
 	);
 	@override String get batchRemove => 'إزالة';
+	@override String get batchShort => 'تنزيل';
+	@override String batchShortProgress({required Object done, required Object total}) => '${done} / ${total}';
+	@override String get batchOffline => 'دون اتصال';
+	@override String get batchBusy => 'هناك تنزيل آخر قيد التنفيذ';
 	@override String get batchRemoveTitle => 'إزالة هذه الرسائل من الهاتف؟';
 	@override String batchRemoveText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
 		one: 'لن تُسمع بعد الآن دون شبكة. يمكنك تنزيلها من جديد.',
@@ -2086,6 +2128,7 @@ class _Translations$meditation$ar extends Translations$meditation$fr {
 	@override String get kept => 'حُفظ التأمل';
 	@override String get undone => 'أُزيل من تقريرك';
 	@override String get empty => 'ستظهر تأملاتك هنا.';
+	@override String get openInBible => 'افتحه في الكتاب المقدس';
 }
 
 // Path: memorize
@@ -3193,6 +3236,22 @@ class _Translations$auth$change$ar extends Translations$auth$change$fr {
 	@override String get submit => 'حفظ';
 	@override String get done => 'تم حفظ كلمة المرور.';
 	@override String get wrongCurrent => 'كلمة المرور الحالية غير صحيحة.';
+}
+
+// Path: globalSearch.kinds
+class _Translations$globalSearch$kinds$ar extends Translations$globalSearch$kinds$fr {
+	_Translations$globalSearch$kinds$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get pages => 'الصفحات';
+	@override String get bible => 'الكتاب المقدس';
+	@override String get hymns => 'الترانيم';
+	@override String get teachings => 'التعاليم';
+	@override String get documents => 'المستندات';
+	@override String get events => 'الفعاليات';
+	@override String get prayer => 'طلبات الصلاة';
 }
 
 // Path: reports.tabs
@@ -4598,6 +4657,21 @@ class _Translations$disciples$finances$ar extends Translations$disciples$finance
 	@override String get tithe => 'العشور';
 	@override String get offering => 'التقدمة';
 	@override String get separator => '، ';
+}
+
+// Path: yearStory.yearWords
+class _Translations$yearStory$yearWords$ar extends Translations$yearStory$yearWords$fr {
+	_Translations$yearStory$yearWords$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get faithfulness => 'الأمانة';
+	@override String get prayer => 'الصلاة';
+	@override String get word => 'الكلمة';
+	@override String get consecration => 'التكريس';
+	@override String get perseverance => 'المثابرة';
+	@override String get beginning => 'البداية';
 }
 
 // Path: seekFirst.shield
@@ -6815,6 +6889,24 @@ extension on TranslationsAr {
 			'nav.bible' => 'الكتاب المقدس',
 			'nav.games' => 'الألعاب',
 			'nav.menu' => 'أنت',
+			'globalSearch.open' => 'بحث',
+			'globalSearch.hint' => 'ترنيمة، آية، تعليم…',
+			'globalSearch.tip' => 'ابحث في التطبيق كلّه: الترانيم والكتاب المقدس والتعاليم والمستندات والفعاليات وطلبات الصلاة والصفحات.',
+			'globalSearch.recent' => 'عمليات البحث الأخيرة',
+			'globalSearch.clearRecent' => 'مسح الكل',
+			'globalSearch.removeRecent' => ({required Object query}) => 'إزالة «${query}»',
+			'globalSearch.all' => 'الكل',
+			'globalSearch.kinds.pages' => 'الصفحات',
+			'globalSearch.kinds.bible' => 'الكتاب المقدس',
+			'globalSearch.kinds.hymns' => 'الترانيم',
+			'globalSearch.kinds.teachings' => 'التعاليم',
+			'globalSearch.kinds.documents' => 'المستندات',
+			'globalSearch.kinds.events' => 'الفعاليات',
+			'globalSearch.kinds.prayer' => 'طلبات الصلاة',
+			'globalSearch.seeAll' => 'عرض الكل',
+			'globalSearch.none' => ({required Object query}) => 'لم يُعثر على شيء لـ «${query}».',
+			'globalSearch.offline' => 'بلا اتصال: سيعود هذا الجزء مع الشبكة.',
+			'globalSearch.offlineKept' => 'بلا اتصال: الرسائل التي نزّلتها فقط.',
 			'home.greeting' => ({required Object name}) => 'مرحبًا ${name}',
 			'home.greetingNoName' => 'مرحبًا',
 			'home.progress' => ({required Object filled, required Object total}) => '${filled} من ${total}',
@@ -7100,6 +7192,8 @@ extension on TranslationsAr {
 			'more.editProfile' => 'تعديل ملفي الشخصي',
 			'more.community' => 'المجتمع',
 			'more.events' => 'الفعاليات',
+			_ => null,
+		} ?? switch (path) {
 			'more.reports' => 'التقرير',
 			'more.myItems' => 'عناصري',
 			'more.app' => 'التطبيق',
@@ -7118,8 +7212,8 @@ extension on TranslationsAr {
 			'more.logoutPendingTitle' => 'أيام لم تُرسَل بعد',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} يوم محفوظ دون شبكة لم يُرسَل بعد. إذا سجّلت الخروج الآن، فسيضيع.', one: 'يوم واحد محفوظ دون شبكة لم يُرسَل بعد. إذا سجّلت الخروج الآن، فسيضيع.', two: 'يومان محفوظان دون شبكة لم يُرسَلا بعد. إذا سجّلت الخروج الآن، فسيضيعان.', few: '${n} أيام محفوظة دون شبكة لم تُرسَل بعد. إذا سجّلت الخروج الآن، فستضيع.', many: '${n} يومًا محفوظًا دون شبكة لم تُرسَل بعد. إذا سجّلت الخروج الآن، فستضيع.', other: '${n} يوم محفوظ دون شبكة لم تُرسَل بعد. إذا سجّلت الخروج الآن، فستضيع.', ), 
 			'more.logoutAnyway' => 'تسجيل الخروج',
-			_ => null,
-		} ?? switch (path) {
+			'more.logoutSyncTitle' => 'ليست في حسابك بعد',
+			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} تغيير (الكتاب المقدس، التأملات…) لم يُحفَظ في حسابك بعد. سيُرسَل عند تسجيل دخولك القادم على هذا الهاتف.', one: 'تغيير واحد (الكتاب المقدس، التأملات…) لم يُحفَظ في حسابك بعد. سيُرسَل عند تسجيل دخولك القادم على هذا الهاتف.', two: 'تغييران (الكتاب المقدس، التأملات…) لم يُحفَظا في حسابك بعد. سيُرسَلان عند تسجيل دخولك القادم على هذا الهاتف.', few: '${n} تغييرات (الكتاب المقدس، التأملات…) لم تُحفَظ في حسابك بعد. ستُرسَل عند تسجيل دخولك القادم على هذا الهاتف.', many: '${n} تغييرًا (الكتاب المقدس، التأملات…) لم تُحفَظ في حسابك بعد. ستُرسَل عند تسجيل دخولك القادم على هذا الهاتف.', other: '${n} تغيير (الكتاب المقدس، التأملات…) لم تُحفَظ في حسابك بعد. ستُرسَل عند تسجيل دخولك القادم على هذا الهاتف.', ), 
 			'more.admin' => 'الإدارة',
 			'more.staff' => 'الفريق والأدوار',
 			'more.manageEvents' => 'إدارة الفعاليات',
@@ -7612,6 +7706,8 @@ extension on TranslationsAr {
 			'premium.renewal.line' => ({required Object date, required Object phone}) => 'التجديد التلقائي: طلب الدفع التالي في ${date}، إلى ${phone}.',
 			'premium.renewal.stop' => 'إيقاف التجديد',
 			'premium.renewal.stopTitle' => 'إيقاف التجديد؟',
+			_ => null,
+		} ?? switch (path) {
 			'premium.renewal.stopText' => 'لن يُرسل أي طلب دفع بعد الآن. يستمر Premium حتى نهاية الفترة.',
 			'premium.renewal.stopConfirm' => 'إيقاف',
 			'premium.renewal.stopped' => 'تم إيقاف التجديد التلقائي.',
@@ -7632,8 +7728,6 @@ extension on TranslationsAr {
 			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '${price} سنويًا، أي ${perMonth} شهريًا',
 			'premium.welcome.subscribeAt' => ({required Object price}) => 'اشترك · ${price}',
 			'premium.welcome.later' => 'لاحقًا',
-			_ => null,
-		} ?? switch (path) {
 			'premium.welcome.yearText' => 'أمانتك ولحظاتك المميزة، لتحتفظ بها.',
 			'premium.welcome.statsText' => 'تطوّرها أسبوعًا بعد أسبوع.',
 			'premium.welcome.offlineText' => 'استمع إلى الرسائل في كل مكان.',
@@ -8047,6 +8141,9 @@ extension on TranslationsAr {
 			'verses.photoN' => ({required Object n}) => 'صورة ${n}',
 			'verses.colorN' => ({required Object n}) => 'لون ${n}',
 			'verses.ownPhoto' => 'صورتك',
+			'verses.youversionImages' => 'صور من YouVersion',
+			'verses.youversionImage' => 'صورة من YouVersion',
+			'verses.youversionImageN' => ({required Object n}) => 'صورة من YouVersion ${n}',
 			'verses.style' => 'النمط',
 			'verses.styleQuote' => 'اقتباس',
 			'verses.styleCard' => 'بطاقة',
@@ -8123,6 +8220,8 @@ extension on TranslationsAr {
 			'bible.concordanceNone' => 'هذه الكلمة غير موجودة في هذه الترجمة.',
 			'bible.exactWord' => 'هذه الكلمة',
 			'bible.startsWith' => 'تبدأ بـ…',
+			_ => null,
+		} ?? switch (path) {
 			'bible.occurrences' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'مرة', two: 'مرتان', few: 'مرات', many: 'مرة', other: 'مرة', zero: 'مرة', ), 
 			'bible.inVerses' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'في آية واحدة', two: 'في آيتين', few: 'في ${n} آيات', many: 'في ${n} آية', other: 'في ${n} آية', zero: 'في ${n} آية', ), 
 			'bible.spread' => 'أين ترد هذه الكلمة',
@@ -8146,8 +8245,6 @@ extension on TranslationsAr {
 			'bible.listen.families.apostolic' => 'أعمال الرسل والرسائل',
 			'bible.listen.families.revelation' => 'سفر الرؤيا',
 			'bible.listen.back15' => 'الرجوع 15 ثانية',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.forward15' => 'التقدّم 15 ثانية',
 			'bible.listen.previousChapter' => 'الأصحاح السابق',
 			'bible.listen.nextChapter' => 'الأصحاح التالي',
@@ -8464,6 +8561,14 @@ extension on TranslationsAr {
 			'yearStory.goalsLead' => 'أهدافك',
 			'yearStory.goalsReached' => 'تحقّقت في المتوسط',
 			'yearStory.bestMonth' => ({required Object month, required Object percent}) => 'أفضل شهر لك: ${month} · ${percent}',
+			'yearStory.yearWordLead' => 'كلمتك لهذا العام',
+			'yearStory.yearWords.faithfulness' => 'الأمانة',
+			'yearStory.yearWords.prayer' => 'الصلاة',
+			'yearStory.yearWords.word' => 'الكلمة',
+			'yearStory.yearWords.consecration' => 'التكريس',
+			'yearStory.yearWords.perseverance' => 'المثابرة',
+			'yearStory.yearWords.beginning' => 'البداية',
+			'yearStory.yearWordGoals' => ({required Object percent}) => 'تحقق ${percent} من أهدافك',
 			'yearStory.summaryTitle' => 'عامي مع الله',
 			'yearStory.statDays' => 'أيام مملوءة',
 			'yearStory.statStreak' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'يوم على التوالي، رقمك القياسي', one: 'يوم على التوالي، رقمك القياسي', two: 'يومان على التوالي، رقمك القياسي', few: 'أيام على التوالي، رقمك القياسي', many: 'يومًا على التوالي، رقمك القياسي', other: 'يوم على التوالي، رقمك القياسي', ), 
@@ -8629,6 +8734,8 @@ extension on TranslationsAr {
 			'teachings.noneDownloaded' => 'لا توجد رسائل محمَّلة. المس سحابة الرسالة لتستمع إليها دون شبكة.',
 			'teachings.more' => 'عرض المزيد',
 			'teachings.offline' => 'لا توجد شبكة: هذه هي الرسائل المحفوظة على هاتفك.',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.play' => 'استمع',
 			'teachings.pause' => 'إيقاف مؤقت',
 			'teachings.heard' => 'تم الاستماع',
@@ -8660,10 +8767,9 @@ extension on TranslationsAr {
 			'teachings.showResults' => 'عرض',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'اليوم ${day}، الرسالة ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} د',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} س ${m}',
 			'teachings.left' => ({required Object time}) => 'متبقٍ ${time}',
+			'teachings.fresh' => 'جديد',
 			'teachings.nowPlaying' => 'قيد التشغيل',
 			'teachings.resume' => 'متابعة',
 			'teachings.editions' => 'الدورات',
@@ -8682,6 +8788,10 @@ extension on TranslationsAr {
 			'teachings.batchStop' => 'إيقاف',
 			'teachings.batchKept' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'هذه الرسالة على هاتفك', other: 'الرسائل الـ ${n} على هاتفك', ), 
 			'teachings.batchRemove' => 'إزالة',
+			'teachings.batchShort' => 'تنزيل',
+			'teachings.batchShortProgress' => ({required Object done, required Object total}) => '${done} / ${total}',
+			'teachings.batchOffline' => 'دون اتصال',
+			'teachings.batchBusy' => 'هناك تنزيل آخر قيد التنفيذ',
 			'teachings.batchRemoveTitle' => 'إزالة هذه الرسائل من الهاتف؟',
 			'teachings.batchRemoveText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'لن تُسمع بعد الآن دون شبكة. يمكنك تنزيلها من جديد.', other: 'لن تُسمع الرسائل الـ ${n} دون شبكة. يمكنك تنزيلها من جديد.', ), 
 			'teachings.sizeMb' => ({required Object n}) => '${n} م.ب',
@@ -8718,6 +8828,7 @@ extension on TranslationsAr {
 			'meditation.kept' => 'حُفظ التأمل',
 			'meditation.undone' => 'أُزيل من تقريرك',
 			'meditation.empty' => 'ستظهر تأملاتك هنا.',
+			'meditation.openInBible' => 'افتحه في الكتاب المقدس',
 			'memorize.title' => 'الحفظ',
 			'memorize.subtitle' => 'اخبأ الكلمة في قلبك',
 			'memorize.toReview' => 'للمراجعة',
@@ -9137,6 +9248,8 @@ extension on TranslationsAr {
 			'finances.envelopeForm.editTitle' => 'تعديل الظرف',
 			'finances.envelopeForm.nameRequired' => 'أعطِ الظرف اسمًا.',
 			'finances.envelopeForm.category' => 'الفئة',
+			_ => null,
+		} ?? switch (path) {
 			'finances.envelopeForm.suggested' => 'مقترحة حسب الاسم',
 			'finances.envelopeForm.share' => 'المخطط كل شهر',
 			'finances.envelopeForm.sharePercent' => '٪ من الدخل',
@@ -9174,8 +9287,6 @@ extension on TranslationsAr {
 			'finances.advice.offerText' => 'دخلك موزَّع على مظاريفك بحسب معايير معروفة. غيِّر ما تشاء قبل التطبيق.',
 			'finances.advice.offerSee' => 'عرض الخطة المقترحة',
 			'finances.advice.offerLater' => 'لاحقًا',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.advisedIntro' => 'طريقة لتوزيع كل دخلك هذا الشهر. غيِّر ما تشاء ثم طبِّق.',
 			'finances.advice.total' => 'المجموع',
 			'finances.advice.over100' => ({required Object percent}) => 'المجموع يتجاوز 100٪: أنقِص ${percent}.',
@@ -9651,6 +9762,8 @@ extension on TranslationsAr {
 			'sheetImport.badRows' => ({required num n, required Object rows}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا أسطر غير مقروءة', one: 'سطر واحد غير مقروء (السطر ${rows}): صحّح التاريخ أو الرقم', two: 'سطران غير مقروءين (السطران ${rows}): صحّح التاريخ أو الرقم', few: '${n} أسطر غير مقروءة (الأسطر ${rows}): صحّح التاريخ أو الرقم', many: '${n} سطرًا غير مقروء (الأسطر ${rows}): صحّح التاريخ أو الرقم', other: '${n} سطر غير مقروء (الأسطر ${rows}): صحّح التاريخ أو الرقم', ), 
 			'sheetImport.unknownColumns' => ({required Object columns}) => 'أعمدة غير معروفة: ${columns}',
 			'sheetImport.run' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'استيراد', one: 'استيراد يوم واحد', two: 'استيراد يومين', few: 'استيراد ${n} أيام', many: 'استيراد ${n} يومًا', other: 'استيراد ${n} يوم', ), 
+			_ => null,
+		} ?? switch (path) {
 			'sheetImport.progress' => ({required Object done, required Object total}) => '${done} من ${total}…',
 			'sheetImport.saved' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لم يُستورد أي يوم.', one: 'تم استيراد يوم واحد.', two: 'تم استيراد يومين.', few: 'تم استيراد ${n} أيام.', many: 'تم استيراد ${n} يومًا.', other: 'تم استيراد ${n} يوم.', ), 
 			'sheetImport.failed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '', one: 'تعذّر حفظ يوم واحد.', two: 'تعذّر حفظ يومين.', few: 'تعذّر حفظ ${n} أيام.', many: 'تعذّر حفظ ${n} يومًا.', other: 'تعذّر حفظ ${n} يوم.', ), 
@@ -9688,8 +9801,6 @@ extension on TranslationsAr {
 			'tour.spaces.prayer' => 'الصلاة',
 			'tour.spaces.hymns' => 'الترانيم',
 			'tour.spaces.teachings' => 'التعاليم',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.ministry' => 'خدمتنا',
 			'tour.spaces.events' => 'الفعاليات',
 			'tour.spaces.donate' => 'تقديم عطاء',

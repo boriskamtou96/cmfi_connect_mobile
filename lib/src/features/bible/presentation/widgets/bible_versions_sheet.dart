@@ -7,6 +7,7 @@ import '../../../../core/services/link_launcher.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/app_tones.dart';
 import '../../../../core/widgets/adaptive_dialogs.dart';
 import '../../../../core/widgets/app_toast.dart';
@@ -43,7 +44,10 @@ class _VersionsSheet extends ConsumerWidget {
     final theme = Theme.of(context);
     final current = ref.watch(bibleVersionProvider);
     final semeur = ref.watch(semeurInAppProvider);
-    final versionsOffered = availableBibleVersions(semeur: semeur);
+    final versionsOffered = availableBibleVersions(
+      semeur: semeur,
+      biblica: ref.watch(biblicaInAppProvider),
+    );
     final language = LocaleSettings.currentLocale.languageCode;
     final languages = {
       language,
@@ -55,26 +59,31 @@ class _VersionsSheet extends ConsumerWidget {
       padding: const EdgeInsets.only(bottom: AppSpacing.xl),
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(
+          padding: const EdgeInsetsDirectional.fromSTEB(
             AppSpacing.xl,
             0,
             AppSpacing.xl,
-            AppSpacing.md,
+            AppSpacing.sm,
           ),
-          child: Text(t.bible.versions, style: theme.textTheme.titleLarge),
+          child: Text(
+            t.bible.versions,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
         ),
         _DownloadCard(version: current),
         for (final code in languages)
           if (versionsOffered.where((version) => version.language == code)
               case final versions when versions.isNotEmpty) ...[
             Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(24, 18, 24, 4),
+              padding: const EdgeInsetsDirectional.fromSTEB(24, 14, 24, 2),
               child: Text(
                 _languageName(code).toUpperCase(),
                 style: TextStyle(
-                  fontSize: 12,
+                  fontSize: 11,
                   fontWeight: FontWeight.w800,
-                  letterSpacing: 1.2,
+                  letterSpacing: 1.1,
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
               ),
@@ -134,58 +143,38 @@ class _VersionRow extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.t;
-    final scheme = Theme.of(context).colorScheme;
     final tone = AppModule.bible.tone(context);
     final downloaded =
         ref.watch(bibleDownloadProvider(version.id)).value?.downloaded ?? false;
 
     return Semantics(
       selected: selected,
-      child: ListTile(
-        contentPadding: const EdgeInsetsDirectional.fromSTEB(24, 2, 16, 2),
+      child: _Row(
         onTap: onTap,
-        leading: Container(
-          constraints: const BoxConstraints(minWidth: 52),
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-          decoration: BoxDecoration(
-            color: selected ? tone.color : tone.soft,
-            borderRadius: BorderRadius.circular(AppRadius.sm),
-          ),
-          child: Text(
-            version.abbreviation,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w800,
-              color: selected ? Colors.white : tone.onSoft,
-            ),
-          ),
+        badge: _Badge(
+          version.abbreviation,
+          color: selected ? Colors.white : tone.onSoft,
+          fill: selected ? tone.color : tone.soft,
         ),
-        title: Text(
-          version.name,
-          style: TextStyle(
-            fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
-          ),
-        ),
+        title: version.name,
+        bold: selected,
         subtitle: downloaded
             ? Row(
                 children: [
-                  Icon(AppIcons.downloaded, size: 14, color: tone.onSoft),
+                  Icon(AppIcons.downloaded, size: 13, color: tone.onSoft),
                   const SizedBox(width: 4),
-                  Text(
-                    t.bible.downloaded,
-                    style: TextStyle(fontSize: 12.5, color: tone.onSoft),
+                  Flexible(
+                    child: Text(
+                      t.bible.downloaded,
+                      style: TextStyle(fontSize: 12, color: tone.onSoft),
+                    ),
                   ),
                 ],
               )
             : null,
         trailing: selected
-            ? Icon(AppIcons.check, color: tone.onSoft)
-            : Icon(
-                AppIcons.chevronRight,
-                size: 18,
-                color: scheme.onSurfaceVariant,
-              ),
+            ? Icon(AppIcons.check, size: 20, color: tone.onSoft)
+            : null,
       ),
     );
   }
@@ -203,38 +192,130 @@ class _ExternalRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final tone = AppModule.bible.tone(context);
-    return ListTile(
-      contentPadding: const EdgeInsetsDirectional.fromSTEB(24, 2, 16, 2),
+    return _Row(
       onTap: onTap,
-      leading: Container(
-        constraints: const BoxConstraints(minWidth: 52),
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-        decoration: BoxDecoration(
-          border: Border.all(color: tone.soft, width: 1.5),
-          borderRadius: BorderRadius.circular(AppRadius.sm),
-        ),
-        child: Text(
-          bible.abbreviation,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.w800,
-            color: tone.onSoft,
-          ),
-        ),
+      badge: _Badge(bible.abbreviation, color: tone.onSoft, border: tone.soft),
+      title: bible.name,
+      subtitle: Text(
+        context.t.bible.readOn(site: bible.site),
+        style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
       ),
-      title: Text(
-        bible.name,
-        style: const TextStyle(fontWeight: FontWeight.w600),
-      ),
-      subtitle: Text(context.t.bible.readOn(site: bible.site)),
       trailing: Icon(
         AppIcons.external,
-        size: 18,
+        size: 16,
         color: scheme.onSurfaceVariant,
       ),
     );
   }
+}
+
+/// A line of the list, tight (48 dp at least under the finger): the badge,
+/// the name and what is under it, a sign at the end (the check of the
+/// version read). Nothing is cut: the
+/// name wraps in large text, the badge only grows a little.
+class _Row extends StatelessWidget {
+  const _Row({
+    required this.onTap,
+    required this.badge,
+    required this.title,
+    this.trailing,
+    this.subtitle,
+    this.bold = false,
+  });
+
+  final VoidCallback onTap;
+  final Widget badge;
+  final String title;
+  final Widget? subtitle;
+  final Widget? trailing;
+  final bool bold;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        child: InkWell(
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(24, 6, 16, 6),
+              child: Row(
+                children: [
+                  badge,
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          title,
+                          style: TextStyle(
+                            fontSize: 14.5,
+                            height: 1.25,
+                            fontWeight: bold
+                                ? FontWeight.w800
+                                : FontWeight.w600,
+                            color: scheme.onSurface,
+                          ),
+                        ),
+                        if (subtitle case final subtitle?) ...[
+                          const SizedBox(height: 1),
+                          subtitle,
+                        ],
+                      ],
+                    ),
+                  ),
+                  if (trailing case final trailing?) ...[
+                    const SizedBox(width: AppSpacing.sm),
+                    trailing,
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The abbreviation of a version ("LSG") in its little tile: filled, or
+/// only outlined ([border]) for a Bible read on its site.
+class _Badge extends StatelessWidget {
+  const _Badge(this.text, {required this.color, this.fill, this.border});
+
+  final String text;
+  final Color color;
+  final Color? fill;
+  final Color? border;
+
+  @override
+  Widget build(BuildContext context) => MediaQuery.withClampedTextScaling(
+    // the name beside it carries the large text
+    maxScaleFactor: 1.3,
+    child: Container(
+      constraints: const BoxConstraints(minWidth: 44),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+      decoration: BoxDecoration(
+        color: fill,
+        border: border == null ? null : Border.all(color: border!, width: 1.5),
+        borderRadius: BorderRadius.circular(AppRadius.sm),
+      ),
+      child: Text(
+        text,
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          fontSize: 11.5,
+          fontWeight: FontWeight.w800,
+          color: color,
+        ),
+      ),
+    ),
+  );
 }
 
 /// The version read, on a card: its name and whether it is on the phone,
@@ -281,13 +362,13 @@ class _DownloadCard extends ConsumerWidget {
     final status = downloaded
         ? Row(
             children: [
-              Icon(AppIcons.check, size: 15, color: tone.onSoft),
+              Icon(AppIcons.check, size: 14, color: tone.onSoft),
               const SizedBox(width: 4),
               Flexible(
                 child: Text(
                   t.bible.downloaded,
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 12.5,
                     fontWeight: FontWeight.w700,
                     color: tone.onSoft,
                   ),
@@ -300,8 +381,8 @@ class _DownloadCard extends ConsumerWidget {
                 ? t.bible.downloading(percent: (progress * 100).round())
                 : t.bible.downloadHelp(size: version.megabytes),
             style: TextStyle(
-              fontSize: 13,
-              height: 1.35,
+              fontSize: 12.5,
+              height: 1.3,
               color: scheme.onSurfaceVariant,
             ),
           );
@@ -309,11 +390,11 @@ class _DownloadCard extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
       child: Container(
-        padding: const EdgeInsets.all(AppSpacing.lg),
+        padding: const EdgeInsets.all(AppSpacing.md),
         decoration: BoxDecoration(
           color: scheme.surfaceContainerLowest,
           border: Border.all(color: scheme.outlineVariant),
-          borderRadius: BorderRadius.circular(AppRadius.xl),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -321,15 +402,15 @@ class _DownloadCard extends ConsumerWidget {
             Row(
               children: [
                 Container(
-                  width: 46,
-                  height: 46,
+                  width: 36,
+                  height: 36,
                   decoration: BoxDecoration(
                     color: downloaded ? tone.color : tone.soft,
-                    borderRadius: BorderRadius.circular(AppRadius.md),
+                    borderRadius: BorderRadius.circular(AppRadius.sm),
                   ),
                   child: Icon(
                     downloaded ? AppIcons.downloaded : AppIcons.downloadOffline,
-                    size: 24,
+                    size: 19,
                     color: downloaded ? Colors.white : tone.onSoft,
                   ),
                 ),
@@ -341,12 +422,12 @@ class _DownloadCard extends ConsumerWidget {
                       Text(
                         version.name,
                         style: TextStyle(
-                          fontSize: 16,
+                          fontSize: 14.5,
                           fontWeight: FontWeight.w800,
                           color: scheme.onSurface,
                         ),
                       ),
-                      const SizedBox(height: 3),
+                      const SizedBox(height: 2),
                       status,
                     ],
                   ),
@@ -375,26 +456,31 @@ class _DownloadCard extends ConsumerWidget {
               )
             else if (!downloaded)
               Padding(
-                padding: const EdgeInsets.only(top: AppSpacing.md),
+                padding: const EdgeInsets.only(top: AppSpacing.sm),
                 child: FilledButton.icon(
                   onPressed: download,
                   style: FilledButton.styleFrom(
                     backgroundColor: tone.color,
                     foregroundColor: Colors.white,
+                    textStyle: const TextStyle(
+                      fontFamily: AppTheme.fontFamily,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
-                  icon: const Icon(AppIcons.downloadOffline, size: 20),
+                  icon: const Icon(AppIcons.downloadOffline, size: 18),
                   label: Text(t.bible.download),
                 ),
               ),
             if (version.attribution case final credit?) ...[
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+                padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
                 child: Divider(height: 1, color: scheme.outlineVariant),
               ),
               Text(
                 credit,
                 style: TextStyle(
-                  fontSize: 11.5,
+                  fontSize: 11,
                   height: 1.45,
                   color: scheme.onSurfaceVariant,
                 ),

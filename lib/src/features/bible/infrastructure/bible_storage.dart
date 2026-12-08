@@ -64,6 +64,7 @@ class BibleStorage {
 
 @Riverpod(keepAlive: true)
 BibleStorage bibleStorage(Ref ref) {
-  // La Bible du Semeur switched off: SemeurInApp takes its copy away
+  // a Bible under licence switched off: SemeurInApp, BiblicaInApp take its
+  // copy away
   return BibleStorage(directory: getApplicationSupportDirectory);
 }

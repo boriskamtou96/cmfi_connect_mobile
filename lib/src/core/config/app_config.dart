@@ -41,6 +41,12 @@ class AppConfig {
   static const youversionAppKey = String.fromEnvironment('YOUVERSION_APP_KEY');
   static const semeurByDefault = String.fromEnvironment('BIBLE_SEMEUR') == 'on';
 
+  // Biblica's other Bibles (NIV…) through the same platform and licence,
+  // switched by `bible_biblica` (see BiblicaInApp); BIBLE_BIBLICA=on in .env
+  // only says what the app does while Remote Config has no value.
+  static const biblicaByDefault =
+      String.fromEnvironment('BIBLE_BIBLICA') == 'on';
+
   // The new Bible reader (bible_reader_v2): BIBLE_READER_V2=on in .env only
   // says what the app does while Remote Config has no value.
   static const readerV2ByDefault =

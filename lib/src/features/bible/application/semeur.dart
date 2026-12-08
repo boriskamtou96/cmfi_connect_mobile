@@ -1,6 +1,3 @@
-import 'dart:async';
-
-import 'package:flutter/widgets.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/config/app_config.dart';
@@ -24,23 +21,7 @@ const semeurFlag = 'bible_semeur';
 class SemeurInApp extends _$SemeurInApp {
   @override
   bool build() {
-    final flags = ref.watch(remoteFlagsProvider);
-    final changes = flags.changes.listen((keys) {
-      if (keys.contains(semeurFlag)) {
-        unawaited(_read(flags));
-      }
-    });
-    ref.onDispose(changes.cancel);
-    try {
-      // a change fetched by another reader of Remote Config meanwhile
-      final listener = AppLifecycleListener(
-        onResume: () => unawaited(_read(flags)),
-      );
-      ref.onDispose(listener.dispose);
-    } on Object {
-      // no Flutter binding (a unit test)
-    }
-    unawaited(_read(flags, fetch: true));
+    followRemoteSwitch(ref, semeurFlag, _apply);
     // until Remote Config answers: what the app knew last time it ran
     return _available('');
   }
@@ -48,15 +29,6 @@ class SemeurInApp extends _$SemeurInApp {
   static bool _available(String value) =>
       AppConfig.youversionAppKey.isNotEmpty &&
       remoteSwitch(value, fallback: AppConfig.semeurByDefault);
-
-  Future<void> _read(RemoteFlags flags, {bool fetch = false}) async {
-    if (fetch) {
-      // what is kept on the phone first, then the console
-      await _apply(await flags.read(semeurFlag));
-      await flags.refresh();
-    }
-    await _apply(await flags.read(semeurFlag));
-  }
 
   Future<void> _apply(String value) async {
     if (!ref.mounted) {
@@ -66,6 +38,43 @@ class SemeurInApp extends _$SemeurInApp {
     state = on;
     if (!on) {
       await ref.read(bibleStorageProvider).removeAll(semeurVersion.id);
+    }
+  }
+}
+
+/// The key of Biblica's other Bibles in Firebase Remote Config.
+const biblicaFlag = 'bible_biblica';
+
+/// Biblica's other Bibles read in the app (08/12/2026, [biblicaVersions]:
+/// NIV, Hoffnung für alle, NVI, Ketab El Hayat, 当代译本, सरल हिन्दी बाइबल),
+/// switched on and off together from Firebase Remote Config like La Bible
+/// du Semeur: `bible_biblica` = "on" or "off", only with the key of the
+/// YouVersion Platform in .env; while the console has no value,
+/// BIBLE_BIBLICA of .env decides. Switched off, they leave the versions and
+/// their copies downloaded on the phone go (their licence).
+@Riverpod(keepAlive: true)
+class BiblicaInApp extends _$BiblicaInApp {
+  @override
+  bool build() {
+    followRemoteSwitch(ref, biblicaFlag, _apply);
+    return _available('');
+  }
+
+  static bool _available(String value) =>
+      AppConfig.youversionAppKey.isNotEmpty &&
+      remoteSwitch(value, fallback: AppConfig.biblicaByDefault);
+
+  Future<void> _apply(String value) async {
+    if (!ref.mounted) {
+      return;
+    }
+    final on = _available(value);
+    state = on;
+    if (!on) {
+      final storage = ref.read(bibleStorageProvider);
+      for (final version in biblicaVersions) {
+        await storage.removeAll(version.id);
+      }
     }
   }
 }

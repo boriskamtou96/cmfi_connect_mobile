@@ -22,7 +22,7 @@ export LC_ALL := en_US.UTF-8
 
 .DEFAULT_GOAL := help
 .PHONY: help setup gen gen-clean watch run run-dev run-staging run-prod run-device catalog \
-	analyze test check format brand mascots screenshots landing-screens \
+	analyze test check format brand mascots screenshots landing-screens promo-film \
 	build-apk build-aab build-ipa build-dev-apk pods clean \
 	lanes bump bump-dry ios-beta ios-beta-staging ios-metadata ios-release ios-submit android-beta match-setup match-refresh asc-env play-env ci-secrets publish
 
@@ -106,6 +106,11 @@ landing-screens: ## Refait les écrans du site vitrine dans les 7 langues (build
 	@for language in $(LANGUAGES); do \
 	$(FLUTTER) test tool/store_screenshots_test.dart --plain-name "landing screens $$language" || exit 1; \
 	done
+
+promo-film: ## Refait le film promo vertical (promo/film/out/cmfi-connect-fr.mp4)
+	$(FLUTTER) test tool/promo_screens_test.dart
+	rm -f promo/film/out/cmfi-connect-fr.mp4
+	cd promo/film && npm ci && npm test && npm run render && npm test
 
 # ----- builds -------------------------------------------------------------------------
 

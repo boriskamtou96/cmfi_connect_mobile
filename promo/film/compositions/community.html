@@ -1,0 +1,166 @@
+<template>
+  <!-- Communauté (36–41 s) : les évènements de la démo (events), leurs affiches dessinées
+       (aucun visage) qui arrivent en cascade : l'affiche à la une, puis la liste défile jusqu'à
+       « À venir » (events_more) et les deux petites affiches s'y posent. Puis les nations
+       (nations) : le globe redessiné (Film.globePainter) tourne lentement de 20° et les nations
+       s'allument en or, Yaoundé d'abord. Pas de portrait : ni le fondateur ni le leader. -->
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    /* la carte sans son affiche (le blanc d'AppColors.surface), l'affiche qui arrive */
+    .community-blank {
+      background: #ffffff;
+    }
+    .community-clip {
+      overflow: hidden;
+    }
+    #community-globe {
+      position: absolute;
+    }
+  </style>
+  <div id="root" data-composition-id="community" data-width="1080" data-height="1920">
+    <div class="film-night" id="community-night"></div>
+    <div id="community-stage" data-layout-allow-overflow></div>
+    <div class="zoe" id="community-zoe"></div>
+    <div class="title-card" id="community-title">
+      <span class="title-rule"></span>
+      <h1 class="title-text">Toute la vie de la CMCI</h1>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const s = Film.scene("community", tl);
+      const M = Film.motion;
+      const E = Film.ease;
+      const R = Film.region;
+      const FULL = [0, 0, Film.SCREEN_W, Film.SCREEN_H];
+
+      // Un seul téléphone : les évènements ; les nations arrivent dessus en calque
+      const phone = s.phone("events");
+      const screen = phone.querySelector(".phone-screen");
+      const k = Film.PHONE.width / Film.SCREEN_W;
+      const u = Film.DPR * k; // px du film par dp
+
+      // ── La liste qui défile : sous la barre du haut (zone events.viewport), le contenu de
+      // events, et plus bas celui de events_more (la même liste, défilée de D px de capture :
+      // le titre de l'évènement à la une monte de D)
+      const vp = R("events", "viewport");
+      const D = R("events", "title")[1] - R("events_more", "title")[1];
+      const view = document.createElement("div");
+      view.id = "community-view";
+      view.className = "zone community-clip";
+      view.style.left = vp[0] * k + "px";
+      view.style.top = vp[1] * k + "px";
+      view.style.width = vp[2] * k + "px";
+      view.style.height = vp[3] * k + "px";
+      screen.appendChild(view);
+      const content = document.createElement("div");
+      content.id = "community-list";
+      content.className = "zone";
+      content.style.left = "0px";
+      content.style.top = "0px";
+      content.style.width = vp[2] * k + "px";
+      content.style.height = (vp[3] + D) * k + "px";
+      view.appendChild(content);
+      // un morceau d'un écran dans la liste : `rect` en px de capture, `shift` = son défilement
+      const piece = (screenId, rect, shift, id) =>
+        s.crop(screenId, rect, {
+          id: "community-" + id,
+          into: "events",
+          parent: content,
+          at: [(rect[0] - vp[0]) * k, (rect[1] - vp[1] + shift) * k],
+        });
+      // la place vide d'une affiche (un calque blanc à ses coins arrondis)
+      const blank = (rect, shift, radius, id) => {
+        const el = document.createElement("div");
+        el.id = "community-" + id;
+        el.className = "zone community-blank";
+        el.style.left = (rect[0] - vp[0]) * k + "px";
+        el.style.top = (rect[1] - vp[1] + shift) * k + "px";
+        el.style.width = rect[2] * k + "px";
+        el.style.height = rect[3] * k + "px";
+        el.style.borderRadius = radius;
+        content.appendChild(el);
+        return el;
+      };
+
+      // le haut de la liste, l'affiche à la une (le haut de la carte : AppRadius.xxl, 28 dp)
+      piece("events", vp, 0, "top");
+      const poster = R("events", "poster");
+      const cardRadius = 28 * u + "px " + 28 * u + "px 0 0";
+      blank(poster, 0, cardRadius, "poster-blank");
+      const featured = piece("events", poster, 0, "poster");
+      featured.style.borderRadius = cardRadius;
+      // la suite de la liste (cachée tant que l'affiche à la une arrive : elle la recouvre en partie)
+      const more = piece("events_more", vp, D, "more");
+      // les deux petites affiches d'« À venir » (AppRadius.sm, 8 dp)
+      const rows = ["poster1", "poster2"].map(function (zone, i) {
+        const r = R("events_more", zone);
+        blank(r, D, 8 * u + "px", "row-blank-" + (i + 1));
+        const el = piece("events_more", r, D, "row-" + (i + 1));
+        el.style.borderRadius = 8 * u + "px";
+        return el;
+      });
+
+      // ── Les nations : la capture en calque plein, et le globe redessiné sur le sien
+      const nations = s.crop("nations", FULL, { id: "community-nations", into: "events" });
+      const globeBox = s.at("nations", "globe");
+      const canvas = document.createElement("canvas");
+      canvas.id = "community-globe";
+      canvas.style.left = globeBox.left + "px";
+      canvas.style.top = globeBox.top + "px";
+      screen.appendChild(canvas);
+      const draw = Film.globePainter(canvas, Film.PHONE.width);
+      const globe = { turn: 0, lit: 0 };
+      const paint = () => draw(Film.GLOBE.view(globe.turn), globe.lit);
+      paint();
+
+      // ── Le temps
+      s.titleCard(0.15);
+
+      // Zoé : sur le haut du téléphone, à droite, là où « bible » l'a laissée
+      const start = Film.handoff.bible();
+      s.zoe({ size: start.size });
+      s.zoeAt(start.x, start.y, 0);
+
+      // l'affiche à la une arrive (FadeSlideIn, à l'échelle du film), puis la liste défile
+      s.fromTo(featured, { opacity: 0, y: 40, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: M.slow, ease: E.emphasized }, 0.05);
+      s.fromTo(more, { opacity: 0 }, { opacity: 1, duration: 0.01 }, 0.05 + M.slow);
+      const scroll = 0.95;
+      s.fromTo(content, { y: 0 }, { y: -D * k, duration: 0.9, ease: E.inOut }, scroll);
+      // les petites affiches se posent l'une après l'autre, quand elles entrent dans l'écran
+      rows.forEach(function (el, i) {
+        s.fromTo(el, { opacity: 0, y: 24, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: M.medium, ease: E.pop }, scroll + 0.5 + i * 0.18);
+      });
+
+      // coupe : les nations ; Zoé passe à gauche du téléphone (là où « ending » la reprendra)
+      const cut = 2.3;
+      [nations, canvas].forEach(function (el) {
+        s.fromTo(el, { opacity: 0 }, { opacity: 1, duration: M.fast, ease: E.standard }, cut);
+      });
+      const end = Film.handoff.community();
+      s.zoeTo(end.x, end.y, cut + 0.6, { flight: 0.7, lift: 60 });
+
+      // le globe tourne de 20° vers l'est, les nations s'allument dans l'ordre de la liste
+      s.fromTo(
+        globe,
+        { turn: 0 },
+        { turn: Film.GLOBE.turn, duration: 5 - cut, ease: "sine.inOut", onUpdate: paint },
+        cut,
+      );
+      s.fromTo(
+        globe,
+        { lit: 0 },
+        { lit: window.FilmAppData.nations.length, duration: 2, ease: "power1.in", onUpdate: paint },
+        cut + 0.25,
+      );
+      s.zoeBlink(4.3);
+
+      window.__timelines["community"] = tl;
+    })();
+  </script>
+</template>

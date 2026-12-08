@@ -1,7 +1,7 @@
 Nouveautés de CMFI Connect
-• Mes finances : tes engagements, ton plan du mois et ton bilan, à partager si tu veux avec tes autorités
-• Mes disciples : un carnet plus clair
-• Enseignements : toutes les catégories d'abord, en cartes
-• La barre des onglets se cache quand tu fais défiler
-• Plus lisible en très grand texte
+• Tes données gardées sur ton compte : Bible, méditations, cantiques, jeûnes, suivi des âmes
+• Recherche dans toute l'app, depuis la loupe de l'accueil
+• « Ton année avec Dieu » s'anime
+• Bible : NIV et d'autres versions, une liste plus claire
+• Accueil : les derniers enseignements d'abord, avec « Nouveau »
 • Corrections

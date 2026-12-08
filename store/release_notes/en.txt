@@ -1,7 +1,7 @@
 What's new in CMFI Connect
-• My finances: your commitments, your monthly plan and your report, shared with your authorities if you wish
-• My disciples: a clearer notebook
-• Teachings: every category first, as cards
-• The tab bar hides while you scroll
-• Easier to read with very large text
+• Your data kept on your account: Bible, meditations, hymns, fasts, souls you follow
+• Search the whole app from the magnifier on the home screen
+• "Your year with God" comes to life
+• Bible: NIV and more versions, a clearer list
+• Home: the latest teachings first, marked "New"
 • Fixes

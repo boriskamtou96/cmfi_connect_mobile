@@ -1450,6 +1450,9 @@ class _Translations$yearStory$hi extends Translations$yearStory$fr {
 	@override String get goalsLead => 'तुम्हारे लक्ष्य';
 	@override String get goalsReached => 'औसतन पूरे हुए';
 	@override String bestMonth({required Object month, required Object percent}) => 'तुम्हारा सबसे अच्छा महीना: ${month} · ${percent}';
+	@override String get yearWordLead => 'तुम्हारे साल का शब्द';
+	@override late final _Translations$yearStory$yearWords$hi yearWords = _Translations$yearStory$yearWords$hi._(_root);
+	@override String yearWordGoals({required Object percent}) => '${percent} लक्ष्य पूरे हुए';
 	@override String get summaryTitle => 'परमेश्वर के साथ मेरा साल';
 	@override String get statDays => 'दिन भरे गए';
 	@override String statStreak({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
@@ -4137,6 +4140,21 @@ class _Translations$disciples$finances$hi extends Translations$disciples$finance
 	@override String get tithe => 'दशमांश';
 	@override String get offering => 'भेंट';
 	@override String get separator => ', ';
+}
+
+// Path: yearStory.yearWords
+class _Translations$yearStory$yearWords$hi extends Translations$yearStory$yearWords$fr {
+	_Translations$yearStory$yearWords$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get faithfulness => 'विश्वासयोग्यता';
+	@override String get prayer => 'प्रार्थना';
+	@override String get word => 'वचन';
+	@override String get consecration => 'समर्पण';
+	@override String get perseverance => 'धीरज';
+	@override String get beginning => 'नई शुरुआत';
 }
 
 // Path: seekFirst.shield
@@ -7903,6 +7921,14 @@ extension on TranslationsHi {
 			'yearStory.goalsLead' => 'तुम्हारे लक्ष्य',
 			'yearStory.goalsReached' => 'औसतन पूरे हुए',
 			'yearStory.bestMonth' => ({required Object month, required Object percent}) => 'तुम्हारा सबसे अच्छा महीना: ${month} · ${percent}',
+			'yearStory.yearWordLead' => 'तुम्हारे साल का शब्द',
+			'yearStory.yearWords.faithfulness' => 'विश्वासयोग्यता',
+			'yearStory.yearWords.prayer' => 'प्रार्थना',
+			'yearStory.yearWords.word' => 'वचन',
+			'yearStory.yearWords.consecration' => 'समर्पण',
+			'yearStory.yearWords.perseverance' => 'धीरज',
+			'yearStory.yearWords.beginning' => 'नई शुरुआत',
+			'yearStory.yearWordGoals' => ({required Object percent}) => '${percent} लक्ष्य पूरे हुए',
 			'yearStory.summaryTitle' => 'परमेश्वर के साथ मेरा साल',
 			'yearStory.statDays' => 'दिन भरे गए',
 			'yearStory.statStreak' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'दिन लगातार, तुम्हारा रिकॉर्ड', other: 'दिन लगातार, तुम्हारा रिकॉर्ड', ), 
@@ -8091,6 +8117,8 @@ extension on TranslationsHi {
 			'teachings.yearLabel' => 'वर्ष',
 			'teachings.allYears' => 'सभी वर्ष',
 			'teachings.editionLabel' => 'संस्करण',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.allEditions' => 'सभी संस्करण',
 			'teachings.dayLabel' => 'दिन',
 			'teachings.allDays' => 'सभी दिन',
@@ -8099,8 +8127,6 @@ extension on TranslationsHi {
 			'teachings.showResults' => 'दिखाएँ',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'दिन ${day}, संदेश ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} मिनट',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} घंटे ${m}',
 			'teachings.left' => ({required Object time}) => '${time} बाकी',
 			'teachings.nowPlaying' => 'चल रहा है',
@@ -8605,6 +8631,8 @@ extension on TranslationsHi {
 			'finances.advice.saveMore' => ({required Object percent}) => 'तुम ${percent} से कम बचाने की योजना बना रहे हो: एक छोटा कदम और भी मायने रखता है।',
 			'finances.advice.understand' => 'इन मानकों को समझो',
 			'finances.advice.offerTitle' => 'तुम्हारी आय के लिए सुझाई गई योजना?',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.offerText' => 'जाने-माने मानकों के अनुसार तुम्हारी आय तुम्हारे लिफ़ाफ़ों में बाँटी जाती है। लागू करने से पहले जो चाहो बदल लो।',
 			'finances.advice.offerSee' => 'सुझाई गई योजना देखो',
 			'finances.advice.offerLater' => 'बाद में',
@@ -8613,8 +8641,6 @@ extension on TranslationsHi {
 			'finances.advice.over100' => ({required Object percent}) => 'कुल 100% से ज़्यादा है: ${percent} घटाओ।',
 			'finances.advice.apply' => 'लागू करो',
 			'finances.advice.applied' => 'योजना लागू हो गई',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.needIncome' => 'सुझाई गई योजना महीने की आय बाँटती है: पहले अपनी आय दर्ज करो।',
 			'finances.advice.noteIncome' => 'मेरी आय दर्ज करो',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'तय राशि बनी रहेगी: ${amount}',
@@ -9119,6 +9145,8 @@ extension on TranslationsHi {
 			'tour.spaces.ministry' => 'हमारी सेवकाई',
 			'tour.spaces.events' => 'कार्यक्रम',
 			'tour.spaces.donate' => 'दान दें',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.premium' => 'Premium',
 			'tour.spaces.documents' => 'हमारे दस्तावेज़',
 			'tour.spaces.notifications' => 'सूचनाएँ',
@@ -9127,8 +9155,6 @@ extension on TranslationsHi {
 			'tour.steps.homeReport.title' => 'आज की रिपोर्ट',
 			'tour.steps.homeReport.text' => 'इसे यहाँ शुरू करो, या जहाँ छोड़ा था वहीं से जारी रखो। यह बिना नेटवर्क के भी सहेजी जाती है।',
 			'tour.steps.homeShortcuts.title' => 'भजन और प्रार्थना',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.homeShortcuts.text' => 'समुदाय की भजन-पुस्तकें और तुम्हारे 15 मिनट के एकांत बस एक स्पर्श दूर हैं।',
 			'tour.steps.homeBell.title' => 'घोषणाएँ',
 			'tour.steps.homeBell.text' => 'घंटी तुम्हें तुम्हारे अगुवों की खबरें लाती है; कुछ नया होने पर एक छोटा बिंदु दिखता है।',

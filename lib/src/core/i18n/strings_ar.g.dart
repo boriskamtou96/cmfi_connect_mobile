@@ -1669,6 +1669,9 @@ class _Translations$yearStory$ar extends Translations$yearStory$fr {
 	@override String get goalsLead => 'أهدافك';
 	@override String get goalsReached => 'تحقّقت في المتوسط';
 	@override String bestMonth({required Object month, required Object percent}) => 'أفضل شهر لك: ${month} · ${percent}';
+	@override String get yearWordLead => 'كلمتك لهذا العام';
+	@override late final _Translations$yearStory$yearWords$ar yearWords = _Translations$yearStory$yearWords$ar._(_root);
+	@override String yearWordGoals({required Object percent}) => 'تحقق ${percent} من أهدافك';
 	@override String get summaryTitle => 'عامي مع الله';
 	@override String get statDays => 'أيام مملوءة';
 	@override String statStreak({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
@@ -4596,6 +4599,21 @@ class _Translations$disciples$finances$ar extends Translations$disciples$finance
 	@override String get tithe => 'العشور';
 	@override String get offering => 'التقدمة';
 	@override String get separator => '، ';
+}
+
+// Path: yearStory.yearWords
+class _Translations$yearStory$yearWords$ar extends Translations$yearStory$yearWords$fr {
+	_Translations$yearStory$yearWords$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get faithfulness => 'الأمانة';
+	@override String get prayer => 'الصلاة';
+	@override String get word => 'الكلمة';
+	@override String get consecration => 'التكريس';
+	@override String get perseverance => 'المثابرة';
+	@override String get beginning => 'البداية';
 }
 
 // Path: seekFirst.shield
@@ -8459,6 +8477,14 @@ extension on TranslationsAr {
 			'yearStory.goalsLead' => 'أهدافك',
 			'yearStory.goalsReached' => 'تحقّقت في المتوسط',
 			'yearStory.bestMonth' => ({required Object month, required Object percent}) => 'أفضل شهر لك: ${month} · ${percent}',
+			'yearStory.yearWordLead' => 'كلمتك لهذا العام',
+			'yearStory.yearWords.faithfulness' => 'الأمانة',
+			'yearStory.yearWords.prayer' => 'الصلاة',
+			'yearStory.yearWords.word' => 'الكلمة',
+			'yearStory.yearWords.consecration' => 'التكريس',
+			'yearStory.yearWords.perseverance' => 'المثابرة',
+			'yearStory.yearWords.beginning' => 'البداية',
+			'yearStory.yearWordGoals' => ({required Object percent}) => 'تحقق ${percent} من أهدافك',
 			'yearStory.summaryTitle' => 'عامي مع الله',
 			'yearStory.statDays' => 'أيام مملوءة',
 			'yearStory.statStreak' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'يوم على التوالي، رقمك القياسي', one: 'يوم على التوالي، رقمك القياسي', two: 'يومان على التوالي، رقمك القياسي', few: 'أيام على التوالي، رقمك القياسي', many: 'يومًا على التوالي، رقمك القياسي', other: 'يوم على التوالي، رقمك القياسي', ), 
@@ -8647,6 +8673,8 @@ extension on TranslationsAr {
 			'teachings.yearLabel' => 'السنة',
 			'teachings.allYears' => 'كل السنوات',
 			'teachings.editionLabel' => 'الإصدار',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.allEditions' => 'كل الإصدارات',
 			'teachings.dayLabel' => 'اليوم',
 			'teachings.allDays' => 'كل الأيام',
@@ -8655,8 +8683,6 @@ extension on TranslationsAr {
 			'teachings.showResults' => 'عرض',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'اليوم ${day}، الرسالة ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} د',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} س ${m}',
 			'teachings.left' => ({required Object time}) => 'متبقٍ ${time}',
 			'teachings.nowPlaying' => 'قيد التشغيل',
@@ -9161,6 +9187,8 @@ extension on TranslationsAr {
 			'finances.advice.saveMore' => ({required Object percent}) => 'تخطط لادخار أقل من ${percent}: حتى خطوة صغيرة إضافية لها قيمة.',
 			'finances.advice.understand' => 'افهم هذه المعايير',
 			'finances.advice.offerTitle' => 'خطة مقترحة لدخلك؟',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.offerText' => 'دخلك موزَّع على مظاريفك بحسب معايير معروفة. غيِّر ما تشاء قبل التطبيق.',
 			'finances.advice.offerSee' => 'عرض الخطة المقترحة',
 			'finances.advice.offerLater' => 'لاحقًا',
@@ -9169,8 +9197,6 @@ extension on TranslationsAr {
 			'finances.advice.over100' => ({required Object percent}) => 'المجموع يتجاوز 100٪: أنقِص ${percent}.',
 			'finances.advice.apply' => 'تطبيق',
 			'finances.advice.applied' => 'تم تطبيق الخطة',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.needIncome' => 'الخطة المقترحة توزِّع دخل الشهر: سجِّل دخلك أولًا.',
 			'finances.advice.noteIncome' => 'تسجيل دخلي',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'المبلغ الثابت محفوظ: ${amount}',
@@ -9675,6 +9701,8 @@ extension on TranslationsAr {
 			'tour.spaces.games' => 'الألعاب',
 			'tour.spaces.bible' => 'الكتاب المقدس',
 			'tour.spaces.you' => 'أنت',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.prayer' => 'الصلاة',
 			'tour.spaces.hymns' => 'الترانيم',
 			'tour.spaces.teachings' => 'التعاليم',
@@ -9683,8 +9711,6 @@ extension on TranslationsAr {
 			'tour.spaces.donate' => 'تقديم عطاء',
 			'tour.spaces.premium' => 'بريميوم',
 			'tour.spaces.documents' => 'مستنداتنا',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.notifications' => 'الإشعارات',
 			'tour.steps.homeDay.title' => 'يومك في لمحة',
 			'tour.steps.homeDay.text' => 'تمتلئ الحلقة الذهبية مع تقريرك اليومي. وبجانبها: أهدافك وخلواتك وسلسلتك وأيام أسبوعك.',

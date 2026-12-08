@@ -2305,6 +2305,16 @@
     "goalsLead": "你的目标",
     "goalsReached": "平均达成",
     "bestMonth": "你最好的月份：{month} · {percent}",
+    "yearWordLead": "你的年度关键词",
+    "yearWords": {
+      "faithfulness": "忠心",
+      "prayer": "祷告",
+      "word": "神的话",
+      "consecration": "奉献",
+      "perseverance": "坚忍",
+      "beginning": "新的开始"
+    },
+    "yearWordGoals": "达成了 {percent} 的目标",
     "summaryTitle": "我与神同在的一年",
     "statDays": "天已填写",
     "statStreak(plural, param=n)": {

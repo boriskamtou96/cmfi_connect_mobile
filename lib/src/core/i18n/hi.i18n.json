@@ -2388,6 +2388,16 @@
     "goalsLead": "तुम्हारे लक्ष्य",
     "goalsReached": "औसतन पूरे हुए",
     "bestMonth": "तुम्हारा सबसे अच्छा महीना: {month} · {percent}",
+    "yearWordLead": "तुम्हारे साल का शब्द",
+    "yearWords": {
+      "faithfulness": "विश्वासयोग्यता",
+      "prayer": "प्रार्थना",
+      "word": "वचन",
+      "consecration": "समर्पण",
+      "perseverance": "धीरज",
+      "beginning": "नई शुरुआत"
+    },
+    "yearWordGoals": "{percent} लक्ष्य पूरे हुए",
     "summaryTitle": "परमेश्वर के साथ मेरा साल",
     "statDays": "दिन भरे गए",
     "statStreak(plural, param=n)": {

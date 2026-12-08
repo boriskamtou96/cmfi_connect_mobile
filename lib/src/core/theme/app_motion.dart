@@ -14,6 +14,10 @@ abstract final class AppMotion {
   /// A one-shot celebration (a streak milestone): a burst of light, once.
   static const celebration = Duration(milliseconds: 1100);
 
+  /// The entrance of a page of a story ("Ton année avec Dieu"): its numbers
+  /// count, its bars rise, its words come one after another, once.
+  static const story = Duration(milliseconds: 1400);
+
   /// Delay between two items of a staggered entrance.
   static const stagger = Duration(milliseconds: 50);
 

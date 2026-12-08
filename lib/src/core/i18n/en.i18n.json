@@ -2392,6 +2392,16 @@
     "goalsLead": "Your goals",
     "goalsReached": "reached on average",
     "bestMonth": "Your best month: {month} · {percent}",
+    "yearWordLead": "Your word of the year",
+    "yearWords": {
+      "faithfulness": "Faithfulness",
+      "prayer": "Prayer",
+      "word": "The Word",
+      "consecration": "Consecration",
+      "perseverance": "Perseverance",
+      "beginning": "A new beginning"
+    },
+    "yearWordGoals": "{percent} of your goals reached",
     "summaryTitle": "My year with God",
     "statDays": "days filled in",
     "statStreak(plural, param=n)": {

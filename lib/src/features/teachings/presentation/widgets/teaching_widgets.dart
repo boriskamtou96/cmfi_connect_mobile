@@ -27,6 +27,78 @@ import '../../domain/play_queue.dart';
 import '../../domain/teaching.dart';
 import '../../infrastructure/teaching_files.dart';
 
+/// A round button, a pill to the eye ([minHeight] tall) and 48 dp under the
+/// finger: 4 dp of touch above and below what is drawn. Its label may run on
+/// two lines (a large text size) without leaving its shape. Without [onTap]
+/// it is drawn but answers nothing.
+class PillButton extends StatelessWidget {
+  const PillButton({
+    required this.onTap,
+    required this.color,
+    required this.child,
+    this.side = BorderSide.none,
+    this.padding = const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+    this.semanticLabel,
+    this.selected,
+    super.key,
+  });
+
+  /// What is drawn, without its zone of touch.
+  static const minHeight = 40.0;
+
+  /// The touch beyond the drawing, above and below.
+  static const inset = AppSpacing.xs;
+
+  final VoidCallback? onTap;
+  final Color color;
+  final BorderSide side;
+  final EdgeInsetsGeometry padding;
+  final Widget child;
+
+  /// Said in place of what [child] says (« Écouter, UMPJ »).
+  final String? semanticLabel;
+
+  /// For a tab: whether it is the one chosen.
+  final bool? selected;
+
+  @override
+  Widget build(BuildContext context) {
+    // a pill while it is short, round corners once its label takes two lines
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AppRadius.xl + AppSpacing.xs),
+      side: side,
+    );
+    return Semantics(
+      button: true,
+      enabled: onTap != null,
+      selected: selected,
+      label: semanticLabel,
+      excludeSemantics: semanticLabel != null,
+      onTap: semanticLabel == null ? null : onTap,
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          customBorder: shape.copyWith(side: BorderSide.none),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: inset),
+            child: Ink(
+              decoration: ShapeDecoration(color: color, shape: shape),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: minHeight),
+                child: Padding(
+                  padding: padding,
+                  child: Align(widthFactor: 1, heightFactor: 1, child: child),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// The cover sent by the admins, else night blue: the day of a camp or a
 /// crusade and its year (« Jour 3 », 2026), or headphones for a message
 /// without a day, and on the small covers.
@@ -214,10 +286,11 @@ String durationLabel(BuildContext context, Duration duration) {
   );
 }
 
-/// A teaching as an episode: a line above (the edition and the day, or the
-/// day and the speaker inside an edition), the title, a line of what it is
-/// about, then ▶ and its length (what is left once begun, « Écouté » once
-/// heard), the share and the cloud. A tap plays it.
+/// A teaching as an episode: a line above (its day whole, then the edition
+/// it comes from; inside an edition, the day and the speaker), the title, a
+/// line of what it is about, then ▶ and its length (what is left once begun,
+/// « Écouté » once heard), the share and the cloud, 48 dp each. A tap plays
+/// it.
 class TeachingRow extends ConsumerWidget {
   const TeachingRow({
     required this.teaching,
@@ -236,7 +309,10 @@ class TeachingRow extends ConsumerWidget {
     final scheme = Theme.of(context).colorScheme;
     final edition = teaching.edition;
     final day = teaching.recordedDay;
+    // the day first: the name after it is long, and the same on every line
     final over = [
+      if (day != null)
+        context.formatDate(day, inEdition ? 'EEE d MMM' : 'd MMM yyyy'),
       if (!inEdition)
         if (edition != null && edition.title.isNotEmpty)
           edition.title
@@ -245,9 +321,10 @@ class TeachingRow extends ConsumerWidget {
           series.title
         else if (teaching.category.isNotEmpty)
           teaching.category,
-      if (day != null) context.formatDate(day, 'EEE d MMM'),
       if (inEdition && teaching.speaker.isNotEmpty) teaching.speaker,
     ].join(' · ');
+    // a large text size: nothing cut, the lines take the room they need
+    final large = MediaQuery.textScalerOf(context).scale(1) > 1.3;
     final about = [
       if (!inEdition && teaching.speaker.isNotEmpty) teaching.speaker,
       if (teaching.description.isNotEmpty) teaching.description,
@@ -256,16 +333,22 @@ class TeachingRow extends ConsumerWidget {
     return InkWell(
       onTap: () => openTeaching(context, ref, teaching),
       child: Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 6, 10),
+        // the buttons bring their own 48 dp: less room around them
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          AppSpacing.lg,
+          AppSpacing.md,
+          AppSpacing.xs,
+          AppSpacing.sm,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (over.isNotEmpty)
               Padding(
-                padding: const EdgeInsetsDirectional.only(end: 10),
+                padding: const EdgeInsetsDirectional.only(end: AppSpacing.md),
                 child: Text(
                   over.toUpperCase(),
-                  maxLines: 1,
+                  maxLines: large ? 3 : 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 11.5,
@@ -276,12 +359,15 @@ class TeachingRow extends ConsumerWidget {
                 ),
               ),
             Padding(
-              padding: const EdgeInsetsDirectional.only(top: 3, end: 10),
+              padding: const EdgeInsetsDirectional.only(
+                top: 3,
+                end: AppSpacing.md,
+              ),
               child: Semantics(
                 hint: t.play,
                 child: Text(
                   teachingTitle(context, teaching),
-                  maxLines: 2,
+                  maxLines: large ? 4 : 2,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     fontSize: 15.5,
@@ -293,10 +379,13 @@ class TeachingRow extends ConsumerWidget {
             ),
             if (about.isNotEmpty)
               Padding(
-                padding: const EdgeInsetsDirectional.only(top: 3, end: 10),
+                padding: const EdgeInsetsDirectional.only(
+                  top: 3,
+                  end: AppSpacing.md,
+                ),
                 child: Text(
                   about,
-                  maxLines: 1,
+                  maxLines: large ? 2 : 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 13,
@@ -304,26 +393,19 @@ class TeachingRow extends ConsumerWidget {
                   ),
                 ),
               ),
-            const SizedBox(height: 8),
-            // the buttons tight, the row no taller than the pill
-            IconButtonTheme(
-              data: IconButtonThemeData(
-                style: IconButton.styleFrom(
-                  visualDensity: VisualDensity.compact,
-                ),
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: _ListenPill(teaching: teaching),
-                    ),
+            const SizedBox(height: AppSpacing.xs),
+            // every button 48 dp under the finger
+            Row(
+              children: [
+                Expanded(
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: _ListenPill(teaching: teaching),
                   ),
-                  ShareTeachingButton(teaching: teaching),
-                  DownloadButton(teaching: teaching),
-                ],
-              ),
+                ),
+                ShareTeachingButton(teaching: teaching),
+                DownloadButton(teaching: teaching),
+              ],
             ),
           ],
         ),
@@ -382,58 +464,59 @@ class _ListenPill extends ConsumerWidget {
     }
     final tone = AppModule.reports.tone(context);
 
-    return Row(
-      mainAxisSize: MainAxisSize.min,
+    // side by side; what it says of the listening goes under the pill when
+    // the text is large, rather than squeezing it
+    return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 10,
       children: [
-        Flexible(
-          child: Material(
-            color: tone.soft,
-            shape: const StadiumBorder(),
-            child: InkWell(
-              customBorder: const StadiumBorder(),
-              onTap: on
-                  ? ref.read(nowPlayingProvider.notifier).toggle
-                  : () => openTeaching(context, ref, teaching),
-              child: Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(6, 5, 12, 5),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      width: 24,
-                      height: 24,
-                      decoration: BoxDecoration(
-                        color: tone.onSoft,
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(
-                        now.playing ? AppIcons.pause : AppIcons.play,
-                        size: 12,
-                        color: Colors.white,
-                      ),
-                    ),
-                    const SizedBox(width: 7),
-                    Flexible(
-                      child: Text(
-                        label,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: tone.onSoft,
-                          fontFeatures: const [FontFeature.tabularFigures()],
-                        ),
-                      ),
-                    ),
-                  ],
+        PillButton(
+          color: tone.soft,
+          onTap: on
+              ? ref.read(nowPlayingProvider.notifier).toggle
+              : () => openTeaching(context, ref, teaching),
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            AppSpacing.sm,
+            AppSpacing.xs,
+            AppSpacing.md,
+            AppSpacing.xs,
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 24,
+                height: 24,
+                decoration: BoxDecoration(
+                  color: tone.onSoft,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  now.playing ? AppIcons.pause : AppIcons.play,
+                  size: 12,
+                  color: Colors.white,
                 ),
               ),
-            ),
+              const SizedBox(width: AppSpacing.sm),
+              Flexible(
+                // the figures of the text: tabular ones set a 1 apart
+                // (« Reste 1 8 min »)
+                child: Text(
+                  label,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 13,
+                    height: 1.2,
+                    fontWeight: FontWeight.w700,
+                    color: tone.onSoft,
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
-        if (begun) ...[
-          const SizedBox(width: 10),
+        if (begun)
           SizedBox(
             width: 44,
             child: ClipRRect(
@@ -446,24 +529,24 @@ class _ListenPill extends ConsumerWidget {
               ),
             ),
           ),
-        ],
-        if (finished && !playing) ...[
-          const SizedBox(width: 10),
-          const Icon(AppIcons.check, size: 16, color: AppColors.gold),
-          const SizedBox(width: 4),
-          Flexible(
-            child: Text(
-              t.heard,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w700,
-                color: AppColors.gold,
+        if (finished && !playing)
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(AppIcons.check, size: 16, color: AppColors.gold),
+              const SizedBox(width: AppSpacing.xs),
+              Flexible(
+                child: Text(
+                  t.heard,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.gold,
+                  ),
+                ),
               ),
-            ),
+            ],
           ),
-        ],
       ],
     );
   }

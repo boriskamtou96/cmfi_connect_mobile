@@ -11,6 +11,7 @@ import '../../../core/network/app_exception_message.dart';
 import '../../../core/services/premium_store.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_icons.dart';
+import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_tones.dart';
 import '../../../core/widgets/adaptive.dart';
@@ -32,9 +33,10 @@ import '../domain/teaching_query.dart';
 import 'widgets/teaching_widgets.dart';
 
 /// Plus › Communauté › Enseignements: the audio messages of the community,
-/// like the episodes of a podcast. A night-blue card per category, then per
-/// sub-category, then per edition (« Écouter », « Afficher 21 messages »);
-/// an edition opens as a season (« Reprendre », its days as tabs), «
+/// like the episodes of a podcast. « Tous » shows a night-blue card per
+/// category, then all the messages under their title; a category shows a
+/// card per sub-category, then per edition (« Écouter », « Afficher 21
+/// messages »); an edition opens as a season (« Reprendre », its days as tabs), «
 /// Téléchargés », the search behind the magnifier, the advanced filters
 /// (speaker, year, edition, day) in a sheet, the next page at the end of
 /// the list. Without network, the messages kept on the phone. The one heard
@@ -65,7 +67,8 @@ class TeachingsScreen extends HookConsumerWidget {
     );
     final provider = teachingsProvider(query);
     final teachings = ref.watch(provider);
-    final categories = ref.watch(teachingCategoriesProvider).value ?? const [];
+    final categoriesAnswer = ref.watch(teachingCategoriesProvider);
+    final categories = categoriesAnswer.value ?? const [];
     final base = ref.watch(teachingFacetsProvider(null)).value;
     final facets = ref
         .watch(teachingFacetsProvider(chosen.value.edition))
@@ -319,6 +322,10 @@ class TeachingsScreen extends HookConsumerWidget {
               if (one.count > 0) one,
           ]
         : const <TeachingCategory>[];
+    // the cards are on their way: their shape first, and nothing under them
+    // that they would push down
+    final awaitingCards =
+        home && categoriesAnswer.isLoading && !categoriesAnswer.hasValue;
 
     /// The editions of [category], or of its sub-categories, the latest
     /// first.
@@ -413,6 +420,18 @@ class TeachingsScreen extends HookConsumerWidget {
                           ),
                         ),
                       ),
+                    if (awaitingCards)
+                      const SliverToBoxAdapter(
+                        child: LoadingCards(
+                          height: _NightCard.restingHeight,
+                          padding: EdgeInsetsDirectional.fromSTEB(
+                            AppSpacing.lg,
+                            AppSpacing.md,
+                            AppSpacing.lg,
+                            0,
+                          ),
+                        ),
+                      ),
                     for (final (index, one) in homeCategories.indexed)
                       SliverToBoxAdapter(
                         child: FadeSlideIn(
@@ -462,6 +481,7 @@ class TeachingsScreen extends HookConsumerWidget {
                           child: _EditionCard(
                             edition: edition,
                             items: shown?.items ?? const [],
+                            loading: teachings.isLoading && shown == null,
                             complete: shown != null && !shown.hasMore,
                             days: facets?.days.length ?? 0,
                             onEditions: () => switchEdition(edition),
@@ -480,6 +500,7 @@ class TeachingsScreen extends HookConsumerWidget {
                           child: _SeriesCard(
                             series: series,
                             items: shown?.items ?? const [],
+                            loading: teachings.isLoading && shown == null,
                             complete: shown != null && !shown.hasMore,
                             onBack: closeSeries,
                           ),
@@ -547,7 +568,17 @@ class TeachingsScreen extends HookConsumerWidget {
                           onChanged: (next) => chosen.value = next,
                         ),
                       ),
-                    if (shown != null &&
+                    // under the cards of « Tous »: the list, named
+                    if (homeCategories.isNotEmpty)
+                      SliverToBoxAdapter(
+                        child: _ListTitle(
+                          title: t.allOfCategory,
+                          count: shown == null || shown.total == 0
+                              ? null
+                              : t.count(n: shown.total),
+                        ),
+                      )
+                    else if (shown != null &&
                         shown.total > 0 &&
                         !onlyKept &&
                         !cards &&
@@ -573,15 +604,16 @@ class TeachingsScreen extends HookConsumerWidget {
                           ),
                         ),
                       ),
-                    SliverPadding(
-                      padding: const EdgeInsets.fromLTRB(
-                        AppSpacing.lg,
-                        AppSpacing.sm,
-                        AppSpacing.lg,
-                        AppSpacing.xxl,
+                    if (!awaitingCards)
+                      SliverPadding(
+                        padding: const EdgeInsets.fromLTRB(
+                          AppSpacing.lg,
+                          AppSpacing.sm,
+                          AppSpacing.lg,
+                          AppSpacing.xxl,
+                        ),
+                        sliver: SliverToBoxAdapter(child: body),
                       ),
-                      sliver: SliverToBoxAdapter(child: body),
-                    ),
                   ],
                 ),
               ),
@@ -615,6 +647,34 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.t.teachings;
     final scheme = Theme.of(context).colorScheme;
+    final field = !searching
+        ? const SizedBox(width: double.infinity)
+        : Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              AppSpacing.sm,
+              0,
+              AppSpacing.sm,
+              AppSpacing.xs,
+            ),
+            child: TextField(
+              controller: controller,
+              autofocus: true,
+              textInputAction: TextInputAction.search,
+              decoration: InputDecoration(
+                hintText: t.search,
+                filled: true,
+                fillColor: scheme.surface,
+                prefixIcon: Icon(
+                  AppIcons.search,
+                  color: scheme.onSurfaceVariant,
+                ),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(AppRadius.lg),
+                  borderSide: BorderSide.none,
+                ),
+              ),
+            ),
+          );
 
     return SafeArea(
       bottom: false,
@@ -634,11 +694,18 @@ class _Header extends StatelessWidget {
                 Expanded(
                   child: Semantics(
                     header: true,
-                    child: Text(
-                      t.title,
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: scheme.onSurface,
+                    // one line whatever the text size: it shrinks to the
+                    // room the buttons leave, never breaks in a word
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(
+                        t.title,
+                        maxLines: 1,
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: scheme.onSurface,
+                        ),
                       ),
                     ),
                   ),
@@ -665,45 +732,23 @@ class _Header extends StatelessWidget {
                       label: Text('$activeFilters'),
                       child: Icon(
                         AppIcons.items,
-                        color: activeFilters > 0 ? AppColors.primary : null,
+                        color: activeFilters > 0 ? scheme.primary : null,
                       ),
                     ),
                   ),
                 ),
               ],
             ),
-            AnimatedSize(
-              duration: const Duration(milliseconds: 200),
-              curve: Curves.easeOut,
-              child: !searching
-                  ? const SizedBox(width: double.infinity)
-                  : Padding(
-                      padding: const EdgeInsetsDirectional.fromSTEB(
-                        AppSpacing.sm,
-                        0,
-                        AppSpacing.sm,
-                        AppSpacing.xs,
-                      ),
-                      child: TextField(
-                        controller: controller,
-                        autofocus: true,
-                        textInputAction: TextInputAction.search,
-                        decoration: InputDecoration(
-                          hintText: t.search,
-                          filled: true,
-                          fillColor: scheme.surface,
-                          prefixIcon: const Icon(
-                            AppIcons.search,
-                            color: AppColors.muted,
-                          ),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(AppRadius.lg),
-                            borderSide: BorderSide.none,
-                          ),
-                        ),
-                      ),
-                    ),
-            ),
+            // reduced motion: the field is there at once
+            if (AppMotion.reduced(context))
+              field
+            else
+              AnimatedSize(
+                duration: AppMotion.fast,
+                curve: AppMotion.standard,
+                alignment: AlignmentDirectional.topStart,
+                child: field,
+              ),
           ],
         ),
       ),
@@ -909,20 +954,88 @@ String _speakerOf(BuildContext context, List<Teaching> items) {
   };
 }
 
+/// « Tous les messages » and how many, over the list that follows the cards
+/// of « Tous »: more room above it than below, it belongs to its list.
+class _ListTitle extends StatelessWidget {
+  const _ListTitle({required this.title, required this.count});
+
+  final String title;
+
+  /// « 366 messages », once the server said it.
+  final String? count;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        AppSpacing.xl,
+        AppSpacing.xxl,
+        AppSpacing.xl,
+        AppSpacing.xs,
+      ),
+      // side by side; one under the other when the text is large
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.end,
+        spacing: AppSpacing.md,
+        runSpacing: AppSpacing.xs,
+        children: [
+          Semantics(
+            header: true,
+            child: Text(
+              title,
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w800,
+                color: scheme.onSurface,
+              ),
+            ),
+          ),
+          if (count case final count?)
+            Text(
+              count,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+                color: scheme.onSurfaceVariant,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
 /// The night-blue card of a season (an edition, a series, a category): its
-/// cover, its title, the speaker, its facts, « Écouter » or « Reprendre »
-/// (the first message of [items] not heard yet) and its other actions; a
-/// touch on it runs [onOpen].
+/// cover beside its title, the speaker and its facts, then on their own row
+/// « Écouter » or « Reprendre » (the first message of [items] not heard yet)
+/// and its other actions; a touch on it runs [onOpen]. While its messages
+/// come ([loading]) it already has its height: the line of the speaker is
+/// kept and « Écouter » waits, pale.
 class _NightCard extends ConsumerWidget {
   const _NightCard({
     required this.art,
     required this.title,
     required this.facts,
     required this.items,
+    this.loading = false,
     this.speaker = '',
     this.actions = const [],
     this.onOpen,
   });
+
+  /// The side of its cover.
+  static const artSize = 92.0;
+
+  /// How tall it is with a title on one line, at the usual text size: the
+  /// height of its skeleton.
+  static const restingHeight =
+      AppSpacing.lg +
+      artSize +
+      AppSpacing.sm +
+      PillButton.minHeight +
+      2 * PillButton.inset +
+      AppSpacing.md;
 
   final Widget art;
   final String title;
@@ -931,6 +1044,9 @@ class _NightCard extends ConsumerWidget {
 
   /// Its messages, in the order they are heard.
   final List<Teaching> items;
+
+  /// Whether [items] are still on their way.
+  final bool loading;
   final List<Widget> actions;
   final VoidCallback? onOpen;
 
@@ -943,75 +1059,117 @@ class _NightCard extends ConsumerWidget {
     final next =
         items.where((one) => !progress.finished(one.id)).firstOrNull ??
         items.firstOrNull;
+    // a large text size: nothing cut, the lines take the room they need
+    final large = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    const speakerStyle = TextStyle(
+      fontFamily: 'Lora',
+      fontStyle: FontStyle.italic,
+      fontSize: 14,
+      height: 1.25,
+      color: AppColors.onPrimaryMuted,
+    );
+    final play = begun ? t.resume : t.play;
 
     final content = Padding(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      child: Row(
+      // the buttons bring 4 dp of touch under what is drawn
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        AppSpacing.lg,
+        AppSpacing.lg,
+        AppSpacing.lg,
+        AppSpacing.md,
+      ),
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          art,
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 17,
-                    height: 1.2,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                if (speaker.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 3),
-                    child: Text(
-                      speaker,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontFamily: 'Lora',
-                        fontStyle: FontStyle.italic,
-                        fontSize: 14,
-                        color: AppColors.onPrimaryMuted,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // a picture: it keeps its size, and the title says it already
+              ExcludeSemantics(child: MediaQuery.withNoTextScaling(child: art)),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                // in the middle of the cover while it is the shorter
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: artSize),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        title,
+                        maxLines: large ? null : 3,
+                        overflow: large ? null : TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 17,
+                          height: 1.2,
+                          fontWeight: FontWeight.w800,
+                        ),
                       ),
-                    ),
-                  ),
-                Padding(
-                  padding: const EdgeInsets.only(top: 6),
-                  child: Text(
-                    facts,
-                    style: const TextStyle(
-                      fontSize: 12.5,
-                      color: AppColors.onPrimaryMuted,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                Wrap(
-                  spacing: AppSpacing.sm,
-                  runSpacing: AppSpacing.sm,
-                  children: [
-                    if (next != null)
-                      _CardPill(
-                        icon: AppIcons.play,
-                        label: begun ? t.resume : t.play,
-                        primary: true,
-                        onTap: () => openTeaching(context, ref, next),
+                      if (speaker.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 3),
+                          child: Text(
+                            speaker,
+                            maxLines: large ? null : 2,
+                            overflow: large ? null : TextOverflow.ellipsis,
+                            style: speakerStyle,
+                          ),
+                        )
+                      else if (loading)
+                        // the line the speaker will take, so nothing moves
+                        const Padding(
+                          padding: EdgeInsets.only(top: 3),
+                          child: ExcludeSemantics(
+                            child: Text('\u00A0', style: speakerStyle),
+                          ),
+                        ),
+                      Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Text(
+                          facts,
+                          style: const TextStyle(
+                            fontSize: 12.5,
+                            height: 1.3,
+                            color: AppColors.onPrimaryMuted,
+                          ),
+                        ),
                       ),
-                    ...actions,
-                  ],
+                    ],
+                  ),
                 ),
-              ],
-            ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          // side by side under the cover; one under the other when they
+          // don't fit (a small phone, a large text)
+          Wrap(
+            spacing: AppSpacing.sm,
+            children: [
+              if (next != null || loading)
+                AnimatedOpacity(
+                  opacity: next == null ? 0.5 : 1,
+                  duration: AppMotion.of(context, AppMotion.fast),
+                  curve: AppMotion.standard,
+                  child: _CardPill(
+                    icon: AppIcons.play,
+                    label: play,
+                    // which one, for who cannot see the card around it
+                    semanticLabel: '$play, $title',
+                    primary: true,
+                    onTap: next == null
+                        ? null
+                        : () => openTeaching(context, ref, next),
+                  ),
+                ),
+              ...actions,
+            ],
           ),
         ],
       ),
     );
+    final dark = Theme.of(context).brightness == Brightness.dark;
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(
         AppSpacing.lg,
@@ -1021,7 +1179,13 @@ class _NightCard extends ConsumerWidget {
       ),
       child: Material(
         color: AppColors.night,
-        borderRadius: BorderRadius.circular(AppRadius.xl),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.xl),
+          // night blue on a dark page: a fine line gives it its edge
+          side: dark
+              ? BorderSide(color: Colors.white.withValues(alpha: 0.06))
+              : BorderSide.none,
+        ),
         clipBehavior: Clip.antiAlias,
         child: onOpen == null
             ? content
@@ -1056,7 +1220,8 @@ class _CategoryPreview extends ConsumerWidget {
     final t = context.t.teachings;
     // the very list the category shows once opened
     final query = TeachingQuery(category: _valueOf(category));
-    final state = ref.watch(teachingsProvider(query)).value;
+    final answer = ref.watch(teachingsProvider(query));
+    final state = answer.value;
     final items = state?.items ?? const <Teaching>[];
     final cover = items.where((one) => one.cover != null).firstOrNull;
     final facts = [
@@ -1075,21 +1240,24 @@ class _CategoryPreview extends ConsumerWidget {
       ),
       child: _NightCard(
         art: cover != null
-            ? TeachingCover(teaching: cover, size: 92)
+            ? TeachingCover(teaching: cover, size: _NightCard.artSize)
             : _SeasonArt(
                 kind: category.name,
                 year: editions.firstOrNull?.year ?? 0,
-                size: 92,
+                size: _NightCard.artSize,
               ),
         title: category.name,
         speaker: _speakerOf(context, items),
         facts: facts,
         items: items,
+        loading: answer.isLoading && state == null,
         onOpen: onOpen,
         actions: [
           _CardPill(
             icon: AppIcons.chevronRight,
             label: t.showCount(n: category.count),
+            semanticLabel:
+                '${t.showCount(n: category.count)}, ${category.name}',
             trailing: true,
             onTap: onOpen,
           ),
@@ -1109,6 +1277,7 @@ class _EditionCard extends StatelessWidget {
     required this.items,
     required this.complete,
     required this.days,
+    this.loading = false,
     this.onEditions,
     this.onOpen,
   });
@@ -1117,6 +1286,9 @@ class _EditionCard extends StatelessWidget {
 
   /// The messages of the list, in the order of the days.
   final List<Teaching> items;
+
+  /// Whether [items] are still on their way.
+  final bool loading;
 
   /// Whether [items] hold the whole edition (its total length is known).
   final bool complete;
@@ -1146,19 +1318,21 @@ class _EditionCard extends StatelessWidget {
     final cover = items.where((one) => one.cover != null).firstOrNull;
     return _NightCard(
       art: cover != null
-          ? TeachingCover(teaching: cover, size: 92)
+          ? TeachingCover(teaching: cover, size: _NightCard.artSize)
           // its title beside it already says what it is: the year alone
-          : _SeasonArt(kind: '', year: edition.year, size: 92),
+          : _SeasonArt(kind: '', year: edition.year, size: _NightCard.artSize),
       title: title,
       speaker: _speakerOf(context, items),
       facts: facts,
       items: items,
+      loading: loading,
       onOpen: onOpen,
       actions: [
         if (onOpen case final open?)
           _CardPill(
             icon: AppIcons.chevronRight,
             label: t.showCount(n: edition.count),
+            semanticLabel: '${t.showCount(n: edition.count)}, $title',
             trailing: true,
             onTap: open,
           )
@@ -1192,7 +1366,8 @@ class _EditionPreview extends ConsumerWidget {
           : edition.categoryName,
       edition: edition.id,
     );
-    final state = ref.watch(teachingsProvider(query)).value;
+    final answer = ref.watch(teachingsProvider(query));
+    final state = answer.value;
     final days = ref.watch(teachingFacetsProvider(edition.id)).value;
     final items = state?.items ?? const <Teaching>[];
     return TeachingSequence(
@@ -1205,6 +1380,7 @@ class _EditionPreview extends ConsumerWidget {
       child: _EditionCard(
         edition: edition,
         items: items,
+        loading: answer.isLoading && state == null,
         complete: state != null && !state.hasMore,
         days: days?.days.length ?? 0,
         onOpen: onOpen,
@@ -1222,6 +1398,7 @@ class _SeriesCard extends StatelessWidget {
     required this.series,
     required this.items,
     required this.complete,
+    this.loading = false,
     this.onBack,
     this.onOpen,
   });
@@ -1230,6 +1407,9 @@ class _SeriesCard extends StatelessWidget {
 
   /// Its parts, in order.
   final List<Teaching> items;
+
+  /// Whether [items] are still on their way.
+  final bool loading;
 
   /// Whether [items] hold the whole series (its total length is known).
   final bool complete;
@@ -1254,18 +1434,25 @@ class _SeriesCard extends StatelessWidget {
     final cover = items.where((one) => one.cover != null).firstOrNull;
     return _NightCard(
       art: cover != null
-          ? TeachingCover(teaching: cover, size: 92)
-          : _SeasonArt(kind: series.categoryName, year: 0, size: 92),
+          ? TeachingCover(teaching: cover, size: _NightCard.artSize)
+          : _SeasonArt(
+              kind: series.categoryName,
+              year: 0,
+              size: _NightCard.artSize,
+            ),
       title: series.title,
       speaker: series.speakerName,
       facts: facts,
       items: items,
+      loading: loading,
       onOpen: onOpen,
       actions: [
         if (onOpen case final open?)
           _CardPill(
             icon: AppIcons.chevronRight,
             label: t.showCount(n: series.teachingCount),
+            semanticLabel:
+                '${t.showCount(n: series.teachingCount)}, ${series.title}',
             trailing: true,
             onTap: open,
           )
@@ -1298,7 +1485,8 @@ class _SeriesPreview extends ConsumerWidget {
           : series.categoryName,
       series: series.id,
     );
-    final state = ref.watch(teachingsProvider(query)).value;
+    final answer = ref.watch(teachingsProvider(query));
+    final state = answer.value;
     final items = state?.items ?? const <Teaching>[];
     return TeachingSequence(
       list: TeachingList(
@@ -1310,6 +1498,7 @@ class _SeriesPreview extends ConsumerWidget {
       child: _SeriesCard(
         series: series,
         items: items,
+        loading: answer.isLoading && state == null,
         complete: state != null && !state.hasMore,
         onOpen: onOpen,
       ),
@@ -1370,7 +1559,8 @@ class _OutsideEdition extends StatelessWidget {
 }
 
 /// The cover of an edition without one: night blue, the kind of it in small
-/// capitals and the year in gold.
+/// capitals and the year in gold. A picture: its letters follow [size], not
+/// the text size of the phone (the card draws it without text scaling).
 class _SeasonArt extends StatelessWidget {
   const _SeasonArt({
     required this.kind,
@@ -1405,7 +1595,7 @@ class _SeasonArt extends StatelessWidget {
           Flexible(
             child: Text(
               kind.toUpperCase(),
-              maxLines: 2,
+              maxLines: 3,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: size * 0.085,
@@ -1432,19 +1622,26 @@ class _SeasonArt extends StatelessWidget {
 }
 
 /// « ▶ Reprendre » in white (the action of the card, like the button of the
-/// home screen's summary), « Éditions ▾ » in a veil of white.
+/// home screen's summary), « Éditions ▾ » in a veil of white; 48 dp under
+/// the finger, and a label that runs on two lines rather than being cut.
 class _CardPill extends StatelessWidget {
   const _CardPill({
     required this.icon,
     required this.label,
     required this.onTap,
+    this.semanticLabel,
     this.primary = false,
     this.trailing = false,
   });
 
   final IconData icon;
   final String label;
-  final VoidCallback onTap;
+
+  /// Nothing while what it plays is on its way.
+  final VoidCallback? onTap;
+
+  /// The label and what it acts on (« Écouter, UMPJ »).
+  final String? semanticLabel;
   final bool primary;
 
   /// The icon after the label (a chevron), not before.
@@ -1453,35 +1650,41 @@ class _CardPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = primary ? AppColors.night : Colors.white;
-    final glyph = Icon(icon, size: 14, color: color);
-    return Material(
+    // beside the text, as tall as it
+    final glyph = Icon(
+      icon,
+      size: MediaQuery.textScalerOf(
+        context,
+      ).clamp(maxScaleFactor: 1.5).scale(14),
+      color: color,
+    );
+    return PillButton(
+      onTap: onTap,
+      semanticLabel: semanticLabel,
       color: primary ? Colors.white : Colors.white.withValues(alpha: 0.12),
-      shape: const StadiumBorder(),
-      child: InkWell(
-        customBorder: const StadiumBorder(),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (!trailing) ...[glyph, const SizedBox(width: 6)],
-              Flexible(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: color,
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: 6,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (!trailing) ...[glyph, const SizedBox(width: 6)],
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: color,
+                fontSize: 13.5,
+                height: 1.2,
+                fontWeight: FontWeight.w700,
               ),
-              if (trailing) ...[const SizedBox(width: 4), glyph],
-            ],
+            ),
           ),
-        ),
+          if (trailing) ...[const SizedBox(width: AppSpacing.xs), glyph],
+        ],
       ),
     );
   }
@@ -1772,9 +1975,10 @@ class _Days extends StatelessWidget {
 
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
+      // the tabs bring 4 dp of touch above what is drawn
       padding: const EdgeInsetsDirectional.fromSTEB(
         AppSpacing.lg,
-        AppSpacing.md,
+        AppSpacing.sm,
         AppSpacing.lg,
         0,
       ),
@@ -1797,7 +2001,8 @@ class _Days extends StatelessWidget {
   }
 }
 
-/// A round tab: ink when chosen, white with a fine line otherwise.
+/// A round tab: ink when chosen, white with a fine line otherwise; 48 dp
+/// under the finger.
 class _Pill extends StatelessWidget {
   const _Pill({
     required this.label,
@@ -1814,30 +2019,20 @@ class _Pill extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
-      child: Semantics(
+      child: PillButton(
+        onTap: onTap,
         selected: selected,
-        button: true,
-        child: Material(
-          color: selected ? scheme.onSurface : scheme.surface,
-          shape: StadiumBorder(
-            side: BorderSide(
-              color: selected ? scheme.onSurface : scheme.outlineVariant,
-            ),
-          ),
-          child: InkWell(
-            customBorder: const StadiumBorder(),
-            onTap: onTap,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
-              child: Text(
-                label,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: selected ? scheme.surface : scheme.onSurfaceVariant,
-                ),
-              ),
-            ),
+        color: selected ? scheme.onSurface : scheme.surface,
+        side: BorderSide(
+          color: selected ? scheme.onSurface : scheme.outlineVariant,
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w700,
+            color: selected ? scheme.surface : scheme.onSurfaceVariant,
           ),
         ),
       ),

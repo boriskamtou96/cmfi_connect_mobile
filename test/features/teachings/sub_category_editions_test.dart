@@ -2,6 +2,7 @@ import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/features/teachings/domain/teaching.dart';
 import 'package:cmfi_connect/src/features/teachings/domain/teaching_query.dart';
 import 'package:cmfi_connect/src/features/teachings/infrastructure/teachings_api.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
@@ -88,22 +89,32 @@ void main() {
   setUpAll(initializeDateFormatting);
   setUp(() => LocaleSettings.setLocale(AppLocale.fr));
 
-  testWidgets('a course of the UMPJ opens its latest year, like a season', (
-    tester,
-  ) async {
+  testWidgets('a course of the UMPJ held every year shows a card a year, the '
+      'latest first, and a year opens like a season', (tester) async {
     await pumpApp(tester, token: 't', teachingsApi: _PraiseApi());
     await openMenu(tester);
     await scrollTo(tester, inMenu('Enseignements'));
     await tester.tap(inMenu('Enseignements'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('UMPJ').first);
+    await tester.tap(find.widgetWithText(ChoiceChip, 'UMPJ'));
     await tester.pumpAndSettle();
+    // its card, among the courses of the UMPJ
     await tester.tap(find.text('Louange'));
     await tester.pumpAndSettle();
 
+    // a card per year of the course, 2026 above 2025, no message yet
+    final latest = find.text('UMPJ de la louange 2026');
+    expect(latest, findsOneWidget);
+    expect(
+      tester.getTopLeft(latest).dy,
+      lessThan(tester.getTopLeft(find.text('UMPJ de la louange 2025')).dy),
+    );
+    expect(find.text('Le sacrifice de louange'), findsNothing);
+
     // the 2026 edition of the course, its message, not those of 2025
-    expect(find.text('UMPJ de la louange 2026'), findsOneWidget);
+    await tester.tap(latest);
+    await tester.pumpAndSettle();
     expect(find.text('Le sacrifice de louange'), findsOneWidget);
     expect(find.text('La puissance de la louange'), findsNothing);
     expect(find.text('UMPJ Ministres de Priere1'), findsNothing);

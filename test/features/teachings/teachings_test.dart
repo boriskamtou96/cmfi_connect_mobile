@@ -255,6 +255,8 @@ void main() {
 
   testWidgets('signing out stops the message', (tester) async {
     final app = await openTeachings(tester);
+    // under the cards of the categories
+    await scrollTo(tester, find.text('La prière'));
     await tester.tap(find.text('La prière'));
     await tester.pumpAndSettle();
     expect(app.player.snapshot.teaching, croix[1]);

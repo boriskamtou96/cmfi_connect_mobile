@@ -2556,6 +2556,9 @@
     "editions": "届次",
     "allOfCategory": "全部信息",
     "backToShelves": "返回{name}的分类",
+    "shelvesCount(plural, param=n)": {
+      "other": "{n} 个分类"
+    },
     "editionsCount(plural, param=n)": {
       "other": "{n} 届"
     },

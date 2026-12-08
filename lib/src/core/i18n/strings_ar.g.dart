@@ -1975,6 +1975,14 @@ class _Translations$teachings$ar extends Translations$teachings$fr {
 	@override String get editions => 'الدورات';
 	@override String get allOfCategory => 'كل الرسائل';
 	@override String backToShelves({required Object name}) => 'العودة إلى أقسام ${name}';
+	@override String shelvesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'لا أقسام',
+		one: 'قسم واحد',
+		two: 'قسمان',
+		few: '${n} أقسام',
+		many: '${n} قسمًا',
+		other: '${n} قسم',
+	);
 	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
 		zero: 'لا دورات',
 		one: 'دورة واحدة',
@@ -8656,6 +8664,7 @@ extension on TranslationsAr {
 			'teachings.editions' => 'الدورات',
 			'teachings.allOfCategory' => 'كل الرسائل',
 			'teachings.backToShelves' => ({required Object name}) => 'العودة إلى أقسام ${name}',
+			'teachings.shelvesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا أقسام', one: 'قسم واحد', two: 'قسمان', few: '${n} أقسام', many: '${n} قسمًا', other: '${n} قسم', ), 
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا دورات', one: 'دورة واحدة', two: 'دورتان', few: '${n} دورات', many: '${n} دورة', other: '${n} دورة', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا رسائل في ${name}', one: 'اعرض رسالة ${name}', two: 'اعرض رسالتَي ${name}', few: 'اعرض رسائل ${name} الـ${n}', many: 'اعرض رسائل ${name} الـ${n}', other: 'اعرض رسائل ${name} الـ${n}', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'رسالة أخرى خارج هذه الدورة', other: '${n} رسائل أخرى خارج هذه الدورة', ), 
@@ -9160,9 +9169,9 @@ extension on TranslationsAr {
 			'finances.advice.over100' => ({required Object percent}) => 'المجموع يتجاوز 100٪: أنقِص ${percent}.',
 			'finances.advice.apply' => 'تطبيق',
 			'finances.advice.applied' => 'تم تطبيق الخطة',
-			'finances.advice.needIncome' => 'الخطة المقترحة توزِّع دخل الشهر: سجِّل دخلك أولًا.',
 			_ => null,
 		} ?? switch (path) {
+			'finances.advice.needIncome' => 'الخطة المقترحة توزِّع دخل الشهر: سجِّل دخلك أولًا.',
 			'finances.advice.noteIncome' => 'تسجيل دخلي',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'المبلغ الثابت محفوظ: ${amount}',
 			'finances.advice.percentFor' => ({required Object name}) => 'النسبة: ${name}',
@@ -9674,9 +9683,9 @@ extension on TranslationsAr {
 			'tour.spaces.donate' => 'تقديم عطاء',
 			'tour.spaces.premium' => 'بريميوم',
 			'tour.spaces.documents' => 'مستنداتنا',
-			'tour.spaces.notifications' => 'الإشعارات',
 			_ => null,
 		} ?? switch (path) {
+			'tour.spaces.notifications' => 'الإشعارات',
 			'tour.steps.homeDay.title' => 'يومك في لمحة',
 			'tour.steps.homeDay.text' => 'تمتلئ الحلقة الذهبية مع تقريرك اليومي. وبجانبها: أهدافك وخلواتك وسلسلتك وأيام أسبوعك.',
 			'tour.steps.homeReport.title' => 'تقريرك اليوم',

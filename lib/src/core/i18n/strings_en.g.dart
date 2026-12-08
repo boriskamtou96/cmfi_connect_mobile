@@ -1705,6 +1705,10 @@ class _Translations$teachings$en extends Translations$teachings$fr {
 	@override String get editions => 'Editions';
 	@override String get allOfCategory => 'All messages';
 	@override String backToShelves({required Object name}) => 'Back to the sections of ${name}';
+	@override String shelvesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} section',
+		other: '${n} sections',
+	);
 	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
 		one: '${n} edition',
 		other: '${n} editions',
@@ -8118,6 +8122,7 @@ extension on TranslationsEn {
 			'teachings.editions' => 'Editions',
 			'teachings.allOfCategory' => 'All messages',
 			'teachings.backToShelves' => ({required Object name}) => 'Back to the sections of ${name}',
+			'teachings.shelvesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} section', other: '${n} sections', ), 
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} edition', other: '${n} editions', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'See the message of ${name}', other: 'See all ${n} messages of ${name}', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 more message, outside this edition', other: '${n} more messages, outside this edition', ), 
@@ -8622,9 +8627,9 @@ extension on TranslationsEn {
 			'finances.advice.over100' => ({required Object percent}) => 'The total is above 100%: take off ${percent}.',
 			'finances.advice.apply' => 'Apply',
 			'finances.advice.applied' => 'Plan applied',
-			'finances.advice.needIncome' => 'The advised plan shares the income of the month: note yours first.',
 			_ => null,
 		} ?? switch (path) {
+			'finances.advice.needIncome' => 'The advised plan shares the income of the month: note yours first.',
 			'finances.advice.noteIncome' => 'Note my income',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'Fixed amount kept: ${amount}',
 			'finances.advice.percentFor' => ({required Object name}) => 'Percentage: ${name}',
@@ -9136,9 +9141,9 @@ extension on TranslationsEn {
 			'tour.spaces.hymns' => 'Hymns',
 			'tour.spaces.teachings' => 'Teachings',
 			'tour.spaces.ministry' => 'Our ministry',
-			'tour.spaces.events' => 'Events',
 			_ => null,
 		} ?? switch (path) {
+			'tour.spaces.events' => 'Events',
 			'tour.spaces.donate' => 'Give',
 			'tour.spaces.premium' => 'Premium',
 			'tour.spaces.documents' => 'Our documents',

@@ -2653,6 +2653,10 @@
     "editions": "संस्करण",
     "allOfCategory": "सभी संदेश",
     "backToShelves": "{name} के खंडों पर लौटें",
+    "shelvesCount(plural, param=n)": {
+      "one": "{n} खंड",
+      "other": "{n} खंड"
+    },
     "editionsCount(plural, param=n)": {
       "one": "{n} संस्करण",
       "other": "{n} संस्करण"

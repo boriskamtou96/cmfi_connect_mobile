@@ -1701,6 +1701,10 @@ class _Translations$teachings$hi extends Translations$teachings$fr {
 	@override String get editions => 'संस्करण';
 	@override String get allOfCategory => 'सभी संदेश';
 	@override String backToShelves({required Object name}) => '${name} के खंडों पर लौटें';
+	@override String shelvesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} खंड',
+		other: '${n} खंड',
+	);
 	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
 		one: '${n} संस्करण',
 		other: '${n} संस्करण',
@@ -8104,6 +8108,7 @@ extension on TranslationsHi {
 			'teachings.editions' => 'संस्करण',
 			'teachings.allOfCategory' => 'सभी संदेश',
 			'teachings.backToShelves' => ({required Object name}) => '${name} के खंडों पर लौटें',
+			'teachings.shelvesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} खंड', other: '${n} खंड', ), 
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} संस्करण', other: '${n} संस्करण', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${name} का संदेश देखें', other: '${name} के सभी ${n} संदेश देखें', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'इस संस्करण के बाहर ${n} और संदेश', other: 'इस संस्करण के बाहर ${n} और संदेश', ), 
@@ -8608,9 +8613,9 @@ extension on TranslationsHi {
 			'finances.advice.over100' => ({required Object percent}) => 'कुल 100% से ज़्यादा है: ${percent} घटाओ।',
 			'finances.advice.apply' => 'लागू करो',
 			'finances.advice.applied' => 'योजना लागू हो गई',
-			'finances.advice.needIncome' => 'सुझाई गई योजना महीने की आय बाँटती है: पहले अपनी आय दर्ज करो।',
 			_ => null,
 		} ?? switch (path) {
+			'finances.advice.needIncome' => 'सुझाई गई योजना महीने की आय बाँटती है: पहले अपनी आय दर्ज करो।',
 			'finances.advice.noteIncome' => 'मेरी आय दर्ज करो',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'तय राशि बनी रहेगी: ${amount}',
 			'finances.advice.percentFor' => ({required Object name}) => 'प्रतिशत: ${name}',
@@ -9122,9 +9127,9 @@ extension on TranslationsHi {
 			'tour.steps.homeReport.title' => 'आज की रिपोर्ट',
 			'tour.steps.homeReport.text' => 'इसे यहाँ शुरू करो, या जहाँ छोड़ा था वहीं से जारी रखो। यह बिना नेटवर्क के भी सहेजी जाती है।',
 			'tour.steps.homeShortcuts.title' => 'भजन और प्रार्थना',
-			'tour.steps.homeShortcuts.text' => 'समुदाय की भजन-पुस्तकें और तुम्हारे 15 मिनट के एकांत बस एक स्पर्श दूर हैं।',
 			_ => null,
 		} ?? switch (path) {
+			'tour.steps.homeShortcuts.text' => 'समुदाय की भजन-पुस्तकें और तुम्हारे 15 मिनट के एकांत बस एक स्पर्श दूर हैं।',
 			'tour.steps.homeBell.title' => 'घोषणाएँ',
 			'tour.steps.homeBell.text' => 'घंटी तुम्हें तुम्हारे अगुवों की खबरें लाती है; कुछ नया होने पर एक छोटा बिंदु दिखता है।',
 			'tour.steps.reportsViews.title' => 'आज, इतिहास, सारांश',

@@ -54,14 +54,17 @@ void main() {
     expect(find.byType(TeachingsScreen), findsOneWidget);
     expect(find.text('2 messages'), findsOneWidget);
     expect(find.text('Le message de la croix'), findsOneWidget);
-    expect(find.textContaining('Pr Zacharias Tanee Fomum'), findsOneWidget);
+    // on the card of its category and on its row
+    expect(find.textContaining('Pr Zacharias Tanee Fomum'), findsWidgets);
     // a length to read, not a clock
     expect(find.text('53 min'), findsOneWidget);
 
     // the chips scroll sideways
-    await tester.ensureVisible(find.text('Vie chrétienne'));
+    await tester.ensureVisible(
+      find.widgetWithText(ChoiceChip, 'Vie chrétienne'),
+    );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Vie chrétienne'));
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Vie chrétienne'));
     await tester.pumpAndSettle();
     expect(find.text('Le message de la croix'), findsNothing);
     expect(find.text('La prière'), findsOneWidget);
@@ -252,6 +255,8 @@ void main() {
 
   testWidgets('signing out stops the message', (tester) async {
     final app = await openTeachings(tester);
+    // under the cards of the categories
+    await scrollTo(tester, find.text('La prière'));
     await tester.tap(find.text('La prière'));
     await tester.pumpAndSettle();
     expect(app.player.snapshot.teaching, croix[1]);
@@ -306,14 +311,15 @@ void main() {
       ],
     );
     await openTeachings(tester, api: api);
-    expect(find.text('3 messages'), findsOneWidget);
+    // on the card of its category and above the list
+    expect(find.text('3 messages'), findsWidgets);
 
     await tester.tap(find.byTooltip('Filtres'));
     await tester.pumpAndSettle();
     expect(find.text('Affiner la liste'), findsOneWidget);
     // all in sight: the speakers with their initials, the editions
     expect(find.text('TA'), findsOneWidget);
-    // the button of the sheet, and the latest edition's card under it
+    // the button of the sheet, and the card of its category under it
     expect(find.text('Afficher 3 messages'), findsNWidgets(2));
 
     // in the sheet, over the list
@@ -380,7 +386,7 @@ void main() {
       ),
     );
 
-    await tester.tap(find.text('Croisades'));
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Croisades'));
     await tester.pumpAndSettle();
     // no season card: nothing left out
     expect(find.text('Croisades de prière et de jeûne 2026'), findsNothing);
@@ -388,9 +394,8 @@ void main() {
     expect(find.text('Hors édition'), findsOneWidget);
   });
 
-  testWidgets('a category with editions opens its latest one, like a season', (
-    tester,
-  ) async {
+  testWidgets('a category held in several editions shows a card each; one '
+      'opens like a season', (tester) async {
     const crusade2025 = TeachingEditionBrief(
       id: 6,
       title: 'Croisades de prière et de jeûne 2025',
@@ -440,9 +445,16 @@ void main() {
       ),
     );
 
-    await tester.tap(find.text('Croisades de prière et de jeûne'));
+    await tester.tap(
+      find.widgetWithText(ChoiceChip, 'Croisades de prière et de jeûne'),
+    );
     await tester.pumpAndSettle();
-    // the latest edition, its messages under the names they mean
+    // a card per edition, the latest first; no message yet
+    expect(find.text('Croisades de prière et de jeûne 2025'), findsOneWidget);
+    expect(find.text('Jour 1_1 croisade 2025'), findsNothing);
+    await tester.tap(find.text('Croisades de prière et de jeûne 2026'));
+    await tester.pumpAndSettle();
+    // the edition, its messages under the names they mean
     expect(find.text('Croisades de prière et de jeûne 2026'), findsOneWidget);
     expect(find.text('Jour 1, message 1'), findsOneWidget);
     expect(find.text('Jour 1, message 2'), findsOneWidget);
@@ -516,15 +528,16 @@ void main() {
       ],
     );
 
-    testWidgets('the untouched list opens on its card; a touch opens it '
-        'with its days', (tester) async {
+    testWidgets('the untouched list opens on a card per category; a touch '
+        'opens its only edition with its days', (tester) async {
       await openTeachings(tester, api: api);
-      expect(find.text('Croisades de prière et de jeûne 2026'), findsOneWidget);
-      expect(find.text('Afficher 2 messages'), findsOneWidget);
+      expect(find.text('Afficher 3 messages'), findsOneWidget);
+      expect(find.text('Afficher 1 message'), findsOneWidget);
       expect(find.text('Le message de la croix'), findsOneWidget);
 
-      await tester.tap(find.text('Croisades de prière et de jeûne 2026'));
+      await tester.tap(find.text('Afficher 3 messages'));
       await tester.pumpAndSettle();
+      expect(find.text('Croisades de prière et de jeûne 2026'), findsOneWidget);
       expect(find.text('Jour 2'), findsOneWidget);
       expect(find.text('La sainteté'), findsOneWidget);
       expect(find.text('Le message de la croix'), findsNothing);
@@ -536,7 +549,9 @@ void main() {
     testWidgets('a category mostly in an edition opens it; the others are a '
         'touch away', (tester) async {
       await openTeachings(tester, api: api);
-      await tester.tap(find.text('Croisades de prière et de jeûne'));
+      await tester.tap(
+        find.widgetWithText(ChoiceChip, 'Croisades de prière et de jeûne'),
+      );
       await tester.pumpAndSettle();
       expect(find.text('Jour 2'), findsOneWidget);
       expect(find.text('Hors édition'), findsNothing);

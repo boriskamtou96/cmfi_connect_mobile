@@ -2656,6 +2656,10 @@
     "editions": "Ausgaben",
     "allOfCategory": "Alle Botschaften",
     "backToShelves": "Zurück zu den Bereichen von {name}",
+    "shelvesCount(plural, param=n)": {
+      "one": "{n} Bereich",
+      "other": "{n} Bereiche"
+    },
     "editionsCount(plural, param=n)": {
       "one": "{n} Ausgabe",
       "other": "{n} Ausgaben"

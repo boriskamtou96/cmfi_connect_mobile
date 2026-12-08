@@ -84,12 +84,16 @@ class VerseOfTheDayCard extends ConsumerWidget {
                           color: AppColors.goldLight,
                         ),
                         const SizedBox(width: 6),
-                        Text(
-                          t.title,
-                          style: const TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white,
+                        // in a very large text, the label goes on two
+                        // lines rather than out of the card
+                        Flexible(
+                          child: Text(
+                            t.title,
+                            style: const TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
                           ),
                         ),
                       ],

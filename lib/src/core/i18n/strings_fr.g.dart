@@ -2264,6 +2264,15 @@ class Translations$verses$fr {
 	/// fr: 'Ta photo'
 	String get ownPhoto => 'Ta photo';
 
+	/// fr: 'Images YouVersion'
+	String get youversionImages => 'Images YouVersion';
+
+	/// fr: 'Image YouVersion'
+	String get youversionImage => 'Image YouVersion';
+
+	/// fr: 'Image YouVersion {n}'
+	String youversionImageN({required Object n}) => 'Image YouVersion ${n}';
+
 	/// fr: 'Style'
 	String get style => 'Style';
 
@@ -13419,6 +13428,9 @@ extension on Translations {
 			'verses.photoN' => ({required Object n}) => 'Image ${n}',
 			'verses.colorN' => ({required Object n}) => 'Couleur ${n}',
 			'verses.ownPhoto' => 'Ta photo',
+			'verses.youversionImages' => 'Images YouVersion',
+			'verses.youversionImage' => 'Image YouVersion',
+			'verses.youversionImageN' => ({required Object n}) => 'Image YouVersion ${n}',
 			'verses.style' => 'Style',
 			'verses.styleQuote' => 'Citation',
 			'verses.styleCard' => 'Carte',
@@ -13515,11 +13527,11 @@ extension on Translations {
 			'bible.listen.families.poetic' => 'Livres poétiques',
 			'bible.listen.families.prophets' => 'Prophètes',
 			'bible.listen.families.gospels' => 'Évangiles',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.families.apostolic' => 'Actes et Épîtres',
 			'bible.listen.families.revelation' => 'Apocalypse',
 			'bible.listen.back15' => 'Reculer de 15 secondes',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.forward15' => 'Avancer de 15 secondes',
 			'bible.listen.previousChapter' => 'Chapitre précédent',
 			'bible.listen.nextChapter' => 'Chapitre suivant',
@@ -14039,6 +14051,8 @@ extension on Translations {
 			'teachings.allDays' => 'Tous les jours',
 			'teachings.dayChip' => ({required Object n}) => 'Jour ${n}',
 			'teachings.clearFilters' => 'Tout effacer',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.showResults' => 'Afficher',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'Jour ${day}, message ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} min',
@@ -14560,6 +14574,8 @@ extension on Translations {
 		} ?? switch (path) {
 			'finances.advice.advisedIntro' => 'Une façon de répartir tout ton revenu du mois. Change ce que tu veux, puis applique.',
 			'finances.advice.total' => 'Total',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.over100' => ({required Object percent}) => 'Le total dépasse 100 % : retire ${percent}.',
 			'finances.advice.apply' => 'Appliquer',
 			'finances.advice.applied' => 'Plan appliqué',
@@ -15076,6 +15092,8 @@ extension on Translations {
 		} ?? switch (path) {
 			'tour.spaces.you' => 'Vous',
 			'tour.spaces.prayer' => 'Prière',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.hymns' => 'Cantiques',
 			'tour.spaces.teachings' => 'Enseignements',
 			'tour.spaces.ministry' => 'Notre ministère',

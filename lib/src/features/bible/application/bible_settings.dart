@@ -98,7 +98,11 @@ BibleVersion bibleVersion(Ref ref) {
   final chosen = ref.watch(bibleSettingsControllerProvider).version;
   // read again when the language of the app changes
   ref.watch(savedLanguageProvider);
-  // La Bible du Semeur switched off: back to the Bible of the language
-  return bibleVersionOf(chosen, semeur: ref.watch(semeurInAppProvider)) ??
+  // a Bible under licence switched off: back to the Bible of the language
+  return bibleVersionOf(
+        chosen,
+        semeur: ref.watch(semeurInAppProvider),
+        biblica: ref.watch(biblicaInAppProvider),
+      ) ??
       defaultBibleVersion(LocaleSettings.currentLocale.languageCode);
 }

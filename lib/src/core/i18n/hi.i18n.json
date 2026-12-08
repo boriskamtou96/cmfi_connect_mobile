@@ -1846,6 +1846,9 @@
     "photoN": "चित्र {n}",
     "colorN": "रंग {n}",
     "ownPhoto": "तुम्हारी फ़ोटो",
+    "youversionImages": "YouVersion के चित्र",
+    "youversionImage": "YouVersion का चित्र",
+    "youversionImageN": "YouVersion का चित्र {n}",
     "style": "शैली",
     "styleQuote": "उद्धरण",
     "styleCard": "कार्ड"

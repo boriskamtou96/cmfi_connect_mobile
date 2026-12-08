@@ -215,6 +215,23 @@ void main() {
       expect(platform.asked, isEmpty);
     });
 
+    test('the NIV and the other Bibles of Biblica read from the platform '
+        'by their own id', () async {
+      for (final version in biblicaVersions) {
+        await container.read(bibleChapterProvider(version.id, 'JHN', 3).future);
+      }
+      expect(platform.asked, [
+        '111/JHN.3',
+        '73/JHN.3',
+        '128/JHN.3',
+        '101/JHN.3',
+        '36/JHN.3',
+        '1628/JHN.3',
+      ]);
+      expect(storage.files, isEmpty);
+      expect(free.chaptersAsked, isEmpty);
+    });
+
     test('a free version still reads as before, and is kept', () async {
       await container.read(bibleChapterProvider('fra_lsg', 'JHN', 3).future);
       expect(free.chaptersAsked, ['fra_lsg/JHN.3']);

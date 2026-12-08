@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -32,6 +33,7 @@ import 'package:cmfi_connect/src/core/services/share_service.dart';
 import 'package:cmfi_connect/src/core/services/social_photo.dart';
 import 'package:cmfi_connect/src/core/services/social_sign_in.dart';
 import 'package:cmfi_connect/src/core/services/store_review.dart';
+import 'package:cmfi_connect/src/core/services/verse_images.dart';
 import 'package:cmfi_connect/src/core/services/voice_reader.dart';
 import 'package:cmfi_connect/src/core/session/account.dart';
 import 'package:cmfi_connect/src/core/storage/account_storage.dart';
@@ -1809,6 +1811,42 @@ class FakeMediaImages implements MediaImages {
 
   @override
   ImageProvider of(String url) => MemoryImage(images[url] ?? _pixel);
+}
+
+/// YouVersion's pictures of verses: two for any passage (a 1 × 1 PNG to
+/// look at; their id as the bytes shared), the passages asked kept
+/// (« JHN.3.16-17 fr »).
+class FakeVerseImages implements VerseImages {
+  final asked = <String>[];
+
+  @override
+  Future<List<VerseImage>> of(
+    String passage,
+    String language, {
+    int max = 12,
+  }) async {
+    asked.add('$passage $language');
+    return [
+      for (final n in [1, 2])
+        VerseImage(
+          id: 'image-$n',
+          url: 'https://cdn.youversion.com/images/base/$n',
+          attribution: '© YouVersion',
+        ),
+    ];
+  }
+
+  @override
+  ImageProvider thumbnail(VerseImage image) =>
+      MemoryImage(FakeMediaImages._pixel);
+
+  @override
+  ImageProvider preview(VerseImage image) =>
+      MemoryImage(FakeMediaImages._pixel);
+
+  @override
+  Future<Uint8List> bytes(VerseImage image) async =>
+      Uint8List.fromList(utf8.encode(image.id));
 }
 
 /// Records the entries added to the calendar.

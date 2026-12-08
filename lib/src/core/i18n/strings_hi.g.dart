@@ -1099,6 +1099,9 @@ class _Translations$verses$hi extends Translations$verses$fr {
 	@override String photoN({required Object n}) => 'चित्र ${n}';
 	@override String colorN({required Object n}) => 'रंग ${n}';
 	@override String get ownPhoto => 'तुम्हारी फ़ोटो';
+	@override String get youversionImages => 'YouVersion के चित्र';
+	@override String get youversionImage => 'YouVersion का चित्र';
+	@override String youversionImageN({required Object n}) => 'YouVersion का चित्र ${n}';
 	@override String get style => 'शैली';
 	@override String get styleQuote => 'उद्धरण';
 	@override String get styleCard => 'कार्ड';
@@ -7509,6 +7512,9 @@ extension on TranslationsHi {
 			'verses.photoN' => ({required Object n}) => 'चित्र ${n}',
 			'verses.colorN' => ({required Object n}) => 'रंग ${n}',
 			'verses.ownPhoto' => 'तुम्हारी फ़ोटो',
+			'verses.youversionImages' => 'YouVersion के चित्र',
+			'verses.youversionImage' => 'YouVersion का चित्र',
+			'verses.youversionImageN' => ({required Object n}) => 'YouVersion का चित्र ${n}',
 			'verses.style' => 'शैली',
 			'verses.styleQuote' => 'उद्धरण',
 			'verses.styleCard' => 'कार्ड',
@@ -7605,11 +7611,11 @@ extension on TranslationsHi {
 			'bible.listen.families.poetic' => 'काव्य पुस्तकें',
 			'bible.listen.families.prophets' => 'भविष्यद्वक्ता',
 			'bible.listen.families.gospels' => 'सुसमाचार',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.families.apostolic' => 'प्रेरितों के काम और पत्रियाँ',
 			'bible.listen.families.revelation' => 'प्रकाशितवाक्य',
 			'bible.listen.back15' => '15 सेकंड पीछे',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.forward15' => '15 सेकंड आगे',
 			'bible.listen.previousChapter' => 'पिछला अध्याय',
 			'bible.listen.nextChapter' => 'अगला अध्याय',
@@ -8129,6 +8135,8 @@ extension on TranslationsHi {
 			'teachings.allDays' => 'सभी दिन',
 			'teachings.dayChip' => ({required Object n}) => 'दिन ${n}',
 			'teachings.clearFilters' => 'सब हटाएँ',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.showResults' => 'दिखाएँ',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'दिन ${day}, संदेश ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} मिनट',
@@ -8650,6 +8658,8 @@ extension on TranslationsHi {
 		} ?? switch (path) {
 			'finances.advice.advisedIntro' => 'इस महीने की पूरी आय बाँटने का एक तरीका। जो चाहो बदलो, फिर लागू करो।',
 			'finances.advice.total' => 'कुल',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.over100' => ({required Object percent}) => 'कुल 100% से ज़्यादा है: ${percent} घटाओ।',
 			'finances.advice.apply' => 'लागू करो',
 			'finances.advice.applied' => 'योजना लागू हो गई',
@@ -9166,6 +9176,8 @@ extension on TranslationsHi {
 		} ?? switch (path) {
 			'tour.steps.homeDay.title' => 'तुम्हारा दिन एक नज़र में',
 			'tour.steps.homeDay.text' => 'सुनहरा छल्ला तुम्हारी दैनिक रिपोर्ट के साथ भरता है। बगल में: तुम्हारे लक्ष्य, तुम्हारे एकांत, तुम्हारी लगातार दिनों की गिनती और तुम्हारे सप्ताह के दिन।',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.homeReport.title' => 'आज की रिपोर्ट',
 			'tour.steps.homeReport.text' => 'इसे यहाँ शुरू करो, या जहाँ छोड़ा था वहीं से जारी रखो। यह बिना नेटवर्क के भी सहेजी जाती है।',
 			'tour.steps.homeShortcuts.title' => 'भजन और प्रार्थना',

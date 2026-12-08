@@ -9,17 +9,17 @@ part of 'compare_versions.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 /// The versions shown beside the one read, in the order chosen, kept on the
-/// phone. La Bible du Semeur never is among them.
+/// phone. A Bible under licence (Semeur, Biblica) never is among them.
 
 @ProviderFor(CompareVersions)
 final compareVersionsProvider = CompareVersionsProvider._();
 
 /// The versions shown beside the one read, in the order chosen, kept on the
-/// phone. La Bible du Semeur never is among them.
+/// phone. A Bible under licence (Semeur, Biblica) never is among them.
 final class CompareVersionsProvider
     extends $NotifierProvider<CompareVersions, List<String>> {
   /// The versions shown beside the one read, in the order chosen, kept on the
-  /// phone. La Bible du Semeur never is among them.
+  /// phone. A Bible under licence (Semeur, Biblica) never is among them.
   CompareVersionsProvider._()
     : super(
         from: null,
@@ -47,10 +47,10 @@ final class CompareVersionsProvider
   }
 }
 
-String _$compareVersionsHash() => r'8d7f90964ae9ba222ac58bba433b6de3118f79b2';
+String _$compareVersionsHash() => r'63399a13391d8831752857b3166ea074061ed8f5';
 
 /// The versions shown beside the one read, in the order chosen, kept on the
-/// phone. La Bible du Semeur never is among them.
+/// phone. A Bible under licence (Semeur, Biblica) never is among them.
 
 abstract class _$CompareVersions extends $Notifier<List<String>> {
   List<String> build();

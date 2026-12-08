@@ -16,10 +16,10 @@ const _books = 'books.json';
 
 /// The YouVersion Platform id of [version] when it is a Bible under
 /// licence, else null.
-int? _licensed(String version) =>
-    (bibleVersionOf(version) ??
-            (version == semeurVersion.id ? semeurVersion : null))
-        ?.youversionId;
+int? _licensed(String version) => licensedBibleVersions
+    .where((licensed) => licensed.id == version)
+    .firstOrNull
+    ?.youversionId;
 
 /// The whole of [version] once downloaded (read off the main thread), or
 /// null.

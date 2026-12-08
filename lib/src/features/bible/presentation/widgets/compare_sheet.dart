@@ -102,10 +102,11 @@ Future<void> showCompareVersionsPicker(BuildContext context) =>
     );
 
 /// The versions that can be compared with the one read: every Bible of the
-/// app but the one read, and never La Bible du Semeur.
+/// app but the one read, and never a Bible under licence (La Bible du Semeur,
+/// Biblica's): only [bibleVersions].
 List<BibleVersion> _comparable(BibleVersion read) => [
   for (final version in bibleVersions)
-    if (version.id != read.id && version.id != semeurVersion.id) version,
+    if (version.id != read.id) version,
 ];
 
 class _VersionPicker extends ConsumerWidget {
@@ -156,7 +157,7 @@ class _VersionPicker extends ConsumerWidget {
 }
 
 /// The rows of a passage in several versions: the version read first, then
-/// those chosen (never La Bible du Semeur), at most [limit] when given;
+/// those chosen (never a Bible under licence), at most [limit] when given;
 /// without [includeRead], only those chosen.
 /// [onOpened] is called when a row opens its version, before the reader
 /// changes. [accent] and [muted] colour the abbreviations, names and
@@ -188,9 +189,9 @@ class ComparedVersions extends ConsumerWidget {
     final read = ref.watch(bibleVersionProvider);
     final chosen = ref.watch(compareVersionsProvider);
     final versions = <BibleVersion>[
-      if (includeRead && read.id != semeurVersion.id) read,
+      if (includeRead && !read.online) read,
       for (final id in chosen)
-        if (id != read.id && id != semeurVersion.id) ?bibleVersionOf(id),
+        if (id != read.id) ?bibleVersionOf(id),
     ];
     final shown = limit == null ? versions : versions.take(limit!).toList();
     if (shown.isEmpty) {

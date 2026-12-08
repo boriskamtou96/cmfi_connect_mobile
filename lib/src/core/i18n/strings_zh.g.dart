@@ -1075,6 +1075,9 @@ class _Translations$verses$zh extends Translations$verses$fr {
 	@override String photoN({required Object n}) => '图片 ${n}';
 	@override String colorN({required Object n}) => '颜色 ${n}';
 	@override String get ownPhoto => '你的照片';
+	@override String get youversionImages => 'YouVersion 图片';
+	@override String get youversionImage => 'YouVersion 图片';
+	@override String youversionImageN({required Object n}) => 'YouVersion 图片 ${n}';
 	@override String get style => '样式';
 	@override String get styleQuote => '引文';
 	@override String get styleCard => '卡片';
@@ -7371,6 +7374,9 @@ extension on TranslationsZh {
 			'verses.photoN' => ({required Object n}) => '图片 ${n}',
 			'verses.colorN' => ({required Object n}) => '颜色 ${n}',
 			'verses.ownPhoto' => '你的照片',
+			'verses.youversionImages' => 'YouVersion 图片',
+			'verses.youversionImage' => 'YouVersion 图片',
+			'verses.youversionImageN' => ({required Object n}) => 'YouVersion 图片 ${n}',
 			'verses.style' => '样式',
 			'verses.styleQuote' => '引文',
 			'verses.styleCard' => '卡片',
@@ -7467,11 +7473,11 @@ extension on TranslationsZh {
 			'bible.listen.families.poetic' => '诗歌智慧书',
 			'bible.listen.families.prophets' => '先知书',
 			'bible.listen.families.gospels' => '福音书',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.families.apostolic' => '使徒行传与书信',
 			'bible.listen.families.revelation' => '启示录',
 			'bible.listen.back15' => '后退 15 秒',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.forward15' => '前进 15 秒',
 			'bible.listen.previousChapter' => '上一章',
 			'bible.listen.nextChapter' => '下一章',
@@ -7991,6 +7997,8 @@ extension on TranslationsZh {
 			'teachings.allDays' => '所有天',
 			'teachings.dayChip' => ({required Object n}) => '第 ${n} 天',
 			'teachings.clearFilters' => '全部清除',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.showResults' => '显示',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => '第 ${day} 天，第 ${n} 篇',
 			'teachings.minutes' => ({required Object n}) => '${n} 分钟',
@@ -8512,6 +8520,8 @@ extension on TranslationsZh {
 		} ?? switch (path) {
 			'finances.advice.advisedIntro' => '这是分配本月全部收入的一种方式。先改成你想要的，再应用。',
 			'finances.advice.total' => '合计',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.over100' => ({required Object percent}) => '合计超过 100%：请减去 ${percent}。',
 			'finances.advice.apply' => '应用',
 			'finances.advice.applied' => '计划已应用',
@@ -9028,6 +9038,8 @@ extension on TranslationsZh {
 		} ?? switch (path) {
 			'tour.spaces.teachings' => '教导',
 			'tour.spaces.ministry' => '我们的事工',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.events' => '活动',
 			'tour.spaces.donate' => '奉献',
 			'tour.spaces.premium' => 'Premium',

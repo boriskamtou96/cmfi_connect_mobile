@@ -1794,6 +1794,9 @@
     "photoN": "图片 {n}",
     "colorN": "颜色 {n}",
     "ownPhoto": "你的照片",
+    "youversionImages": "YouVersion 图片",
+    "youversionImage": "YouVersion 图片",
+    "youversionImageN": "YouVersion 图片 {n}",
     "style": "样式",
     "styleQuote": "引文",
     "styleCard": "卡片"

@@ -71,6 +71,8 @@ import 'package:cmfi_connect/src/features/reports/infrastructure/activities_api.
 import 'package:cmfi_connect/src/features/reports/infrastructure/reading_api.dart';
 import 'package:cmfi_connect/src/features/reports/infrastructure/report_sendings_api.dart';
 import 'package:cmfi_connect/src/features/reports/infrastructure/reports_api.dart';
+import 'package:cmfi_connect/src/features/shell/presentation/app_shell_screen.dart';
+import 'package:cmfi_connect/src/features/shell/presentation/app_tab_bar.dart';
 import 'package:cmfi_connect/src/features/shell/presentation/menu_screen.dart';
 import 'package:cmfi_connect/src/features/souls/infrastructure/souls_api.dart';
 import 'package:cmfi_connect/src/features/souls/infrastructure/souls_storage.dart';
@@ -293,7 +295,10 @@ Future<TestApp> pumpApp(
   List<Ambience> ambiences = const [],
   // overrides of a test, after the built-in ones
   List<Override> overrides = const [],
+  // the tab bar hiding on scroll (off: the tests tap the tabs after scrolls)
+  bool tabBarHides = false,
 }) async {
+  AppShellScreen.hidesOnScroll = tabBarHides;
   // Zoé breathes forever: still in the tests, so that they settle
   DoveMascot.lively = false;
   // the orb of the background music breathes while it plays: still too
@@ -546,7 +551,7 @@ Future<void> scrollToEnd(WidgetTester tester) async {
 
 /// Back to the tabs, when pages are open above them (Prière, a hymn).
 Future<void> backToTabs(WidgetTester tester) async {
-  for (var i = 0; i < 6 && find.byType(NavigationBar).evaluate().isEmpty; i++) {
+  for (var i = 0; i < 6 && find.byType(AppTabBar).evaluate().isEmpty; i++) {
     await tester.tap(find.byTooltip('Retour').last);
     await tester.pumpAndSettle();
   }
@@ -557,7 +562,7 @@ Future<void> backToTabs(WidgetTester tester) async {
 Future<void> openMenu(WidgetTester tester) async {
   await backToTabs(tester);
   final tab = find.descendant(
-    of: find.byType(NavigationBar),
+    of: find.byType(AppTabBar),
     matching: find.text('Vous'),
   );
   await tester.tap(tab, warnIfMissed: false);
@@ -578,10 +583,7 @@ Finder inMenu(String text) =>
 Future<void> openFromHome(WidgetTester tester, String name) async {
   await backToTabs(tester);
   await tester.tap(
-    find.descendant(
-      of: find.byType(NavigationBar),
-      matching: find.text('Accueil'),
-    ),
+    find.descendant(of: find.byType(AppTabBar), matching: find.text('Accueil')),
     warnIfMissed: false,
   );
   await tester.pumpAndSettle();

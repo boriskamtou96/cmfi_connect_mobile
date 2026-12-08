@@ -1,44 +1,36 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../core/i18n/strings.g.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/app_motion.dart';
-import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/app_tones.dart';
 import '../../../routing/app_router.dart';
-import '../../authorities/application/authorities_controller.dart';
-import '../../disciples/application/disciples.dart';
-import '../../disciples/application/received_reports.dart';
-import '../../members/presentation/widgets/member_avatar.dart';
-import '../../profile/application/current_profile.dart';
+import '../../reports/application/report_timer.dart';
 import '../../reports/presentation/widgets/timer_banner.dart';
+import 'app_tab_bar.dart';
 import 'signed_in_tasks.dart';
 
 /// The signed-in app: five tabs (12/11/2026: the games in the middle, the
 /// menu last under the photo of the member; the hymns and the prayer open
 /// from the menu), a stopwatch running above them. Each module lights its
-/// tab in its own color.
+/// tab in its own color. The bar of the tabs ([AppTabBar], adaptive) goes
+/// away while the member scrolls down and comes back as soon as they scroll
+/// up (08/12/2026).
 @RoutePage()
 class AppShellScreen extends StatelessWidget {
   const AppShellScreen({super.key});
 
-  static const _tabModules = [
-    null,
-    AppModule.reports,
-    null,
-    AppModule.bible,
-    null,
-  ];
+  /// Whether the tab bar hides on scroll. Off in the tests (`pumpApp`),
+  /// which tap the tabs after scrolling, unless a test checks it.
+  static bool hidesOnScroll = true;
 
   static final _zoomIn = Tween<double>(begin: 0.98, end: 1);
 
   @override
   Widget build(BuildContext context) {
-    final t = context.t;
-
     return AutoTabsRouter(
       routes: const [
         HomeRoute(),
@@ -60,136 +52,132 @@ class AppShellScreen extends StatelessWidget {
                 child: child,
               ),
             ),
-      builder: (context, child) {
-        final tabsRouter = AutoTabsRouter.of(context);
-        final scheme = Theme.of(context).colorScheme;
-        final module = _tabModules[tabsRouter.activeIndex];
-        // the reports module is the brand blue: keep the theme colors for it
-        final tone = module == null || module == AppModule.reports
-            ? null
-            : module.tone(context);
-        final accent = tone?.onSoft ?? scheme.primary;
-        final indicator = tone?.soft ?? scheme.primaryContainer;
-
-        return SignedInTasks(
-          child: Scaffold(
-            body: child,
-            // a stopwatch running shows above the tabs
-            bottomNavigationBar: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const TimerBanner(),
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    border: Border(
-                      top: BorderSide(color: scheme.outlineVariant),
-                    ),
-                  ),
-                  child: NavigationBarTheme(
-                    data: NavigationBarTheme.of(context).copyWith(
-                      indicatorColor: indicator,
-                      iconTheme: WidgetStateProperty.resolveWith(
-                        (states) => IconThemeData(
-                          size: 22,
-                          color: states.contains(WidgetState.selected)
-                              ? accent
-                              : scheme.onSurfaceVariant,
-                        ),
-                      ),
-                      labelTextStyle: WidgetStateProperty.resolveWith(
-                        (states) => TextStyle(
-                          fontFamily: AppTheme.fontFamily,
-                          fontSize: 11,
-                          fontWeight: states.contains(WidgetState.selected)
-                              ? FontWeight.w600
-                              : FontWeight.w500,
-                          letterSpacing: -0.1,
-                          color: states.contains(WidgetState.selected)
-                              ? accent
-                              : scheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ),
-                    // the labels keep their size with a large text, as in
-                    // the tab bars of iOS: at 120 % « Compte rendu » already
-                    // went on two lines (the icons still tell the tabs apart)
-                    child: MediaQuery.withClampedTextScaling(
-                      maxScaleFactor: 1,
-                      child: NavigationBar(
-                        selectedIndex: tabsRouter.activeIndex,
-                        onDestinationSelected: tabsRouter.setActiveIndex,
-                        destinations: [
-                          NavigationDestination(
-                            icon: const Icon(AppIcons.home),
-                            selectedIcon: const Icon(AppIcons.homeActive),
-                            label: t.nav.home,
-                          ),
-                          NavigationDestination(
-                            icon: const Icon(AppIcons.reports),
-                            selectedIcon: const Icon(AppIcons.reportsActive),
-                            label: t.nav.reports,
-                          ),
-                          NavigationDestination(
-                            icon: const Icon(AppIcons.games),
-                            selectedIcon: const Icon(AppIcons.gamesActive),
-                            label: t.nav.games,
-                          ),
-                          NavigationDestination(
-                            icon: const Icon(AppIcons.bible),
-                            selectedIcon: const Icon(AppIcons.bibleActive),
-                            label: t.nav.bible,
-                          ),
-                          NavigationDestination(
-                            icon: const _Photo(),
-                            selectedIcon: _Photo(ring: accent),
-                            label: t.nav.menu,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
+      builder: (context, child) => SignedInTasks(
+        child: _Tabs(tabsRouter: AutoTabsRouter.of(context), child: child),
+      ),
     );
   }
 }
 
-/// The tab of the menu: the photo of the member (their initials without
-/// one), in a ring of the accent color when the menu is shown. A badge says
-/// what waits in « Vous »: requests of disciples, reports received not opened.
-class _Photo extends ConsumerWidget {
-  const _Photo({this.ring});
+/// The tab shown and the bar under it, which hides on scroll.
+class _Tabs extends HookConsumerWidget {
+  const _Tabs({required this.tabsRouter, required this.child});
 
-  final Color? ring;
+  final TabsRouter tabsRouter;
+  final Widget child;
+
+  static const _tabModules = [
+    null,
+    AppModule.reports,
+    null,
+    AppModule.bible,
+    null,
+  ];
+
+  /// A page shorter than this beyond the screen keeps its bar: hidden, its
+  /// space would let the page fit, with nothing left to scroll to get it back.
+  static const _scrollToHide = 2 * kBottomNavigationBarHeight;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final profile = ref.watch(currentProfileProvider).value;
-    final requests = ref.watch(authorityRequestsProvider).value?.length ?? 0;
-    final disciples = ref.watch(disciplesListProvider()).value?.total ?? 0;
-    final received = disciples > 0
-        ? ref.watch(receivedReportsUnreadProvider)
-        : 0;
-    final waiting = requests + received;
+    final scheme = Theme.of(context).colorScheme;
+    final index = tabsRouter.activeIndex;
+    final module = _tabModules[index];
+    // the reports module is the brand blue: keep the theme colors for it
+    final tone = module == null || module == AppModule.reports
+        ? null
+        : module.tone(context);
 
-    return Badge.count(
-      count: waiting,
-      isLabelVisible: waiting > 0,
-      child: Container(
-        padding: const EdgeInsets.all(1.5),
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(color: ring ?? Colors.transparent, width: 1.5),
-        ),
-        child: MemberAvatar(
-          initials: profile?.initials ?? '',
-          photo: profile?.avatar,
-          size: 24,
-        ),
+    // the tab on which the bar was hidden: another tab shows it again
+    final hiddenOn = useState<int?>(null);
+    // back in the app: the bar is there
+    useOnAppLifecycleStateChange((_, state) {
+      if (state == AppLifecycleState.resumed) {
+        hiddenOn.value = null;
+      }
+    });
+    // VoiceOver and TalkBack always reach the tabs
+    final pinned =
+        !AppShellScreen.hidesOnScroll ||
+        MediaQuery.accessibleNavigationOf(context);
+    final shown = pinned || hiddenOn.value != index;
+
+    final reduced = AppMotion.reduced(context);
+    final shownness = useAnimationController(
+      duration: AppMotion.medium,
+      initialValue: 1,
+    );
+    useEffect(() {
+      final target = shown ? 1.0 : 0.0;
+      if (reduced) {
+        // reduced motion: there or not, at once
+        shownness.value = target;
+      } else {
+        shownness.animateTo(target, curve: AppMotion.standard);
+      }
+      return null;
+    }, [shown, reduced]);
+
+    bool onScroll(ScrollNotification notification) {
+      final metrics = notification.metrics;
+      if (pinned || metrics.axis != Axis.vertical) {
+        return false;
+      }
+      if (notification is UserScrollNotification) {
+        switch (notification.direction) {
+          // down the page
+          case ScrollDirection.reverse
+              when metrics.maxScrollExtent > _scrollToHide:
+            hiddenOn.value = index;
+          // back up
+          case ScrollDirection.forward:
+            hiddenOn.value = null;
+          case _:
+            break;
+        }
+      } else if (notification is ScrollUpdateNotification &&
+          metrics.extentBefore <= 0) {
+        // at the top of the page
+        hiddenOn.value = null;
+      }
+      return false;
+    }
+
+    // the stopwatch stays when the tabs go: it takes their place, above the
+    // home indicator
+    final timing = ref.watch(reportTimerProvider.select((t) => t != null));
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
+
+    return Scaffold(
+      body: NotificationListener<ScrollNotification>(
+        onNotification: onScroll,
+        child: child,
+      ),
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          AnimatedBuilder(
+            animation: shownness,
+            builder: (context, banner) => Padding(
+              padding: EdgeInsets.only(
+                bottom: timing ? bottomInset * (1 - shownness.value) : 0,
+              ),
+              child: banner,
+            ),
+            child: const TimerBanner(),
+          ),
+          // slides down under the edge of the screen, its top last
+          SizeTransition(
+            sizeFactor: shownness,
+            axisAlignment: -1,
+            child: AppTabBar(
+              activeIndex: index,
+              onSelected: tabsRouter.setActiveIndex,
+              accent: tone?.onSoft ?? scheme.primary,
+              indicator: tone?.soft ?? scheme.primaryContainer,
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -1,8 +1,7 @@
 Novedades de CMFI Connect
-• Premium: un mes gratis para probar el plan anual
-• Enseñanzas: subcategorías y series, escuchadas en orden
-• Oración: mira cuántos hermanos y hermanas oraron en cada retiro del día
-• Una palabra amable si paras unos días (se puede desactivar)
-• Perfil: ciudad, iglesia y asamblea
-• Comparte versículos como cita, sobre una foto suave
+• Mis finanzas: tus compromisos, tu plan del mes y tu balance, para compartir si quieres con tus autoridades
+• Mis discípulos: un cuaderno más claro
+• Enseñanzas: primero todas las categorías, en tarjetas
+• La barra de pestañas se oculta al desplazarte
+• Más legible con texto muy grande
 • Correcciones

@@ -1,8 +1,7 @@
 What's new in CMFI Connect
-• Premium: a free month to try the yearly plan
-• Teachings: sub-categories and series, heard in order
-• Prayer: see how many brothers and sisters prayed in each retreat of the day
-• A gentle word if you stop for a few days (can be turned off)
-• Profile: city, church and assembly
-• Share verses as a quote, on a soft photo
+• My finances: your commitments, your monthly plan and your report, shared with your authorities if you wish
+• My disciples: a clearer notebook
+• Teachings: every category first, as cards
+• The tab bar hides while you scroll
+• Easier to read with very large text
 • Fixes

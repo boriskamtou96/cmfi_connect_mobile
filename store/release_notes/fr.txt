@@ -1,8 +1,7 @@
 Nouveautés de CMFI Connect
-• Premium : un mois d'essai gratuit sur l'abonnement annuel
-• Enseignements : sous-catégories et séries, écoutées dans l'ordre
-• Prière : vois combien de frères et sœurs ont prié à chaque retraite du jour
-• Un petit mot si tu t'arrêtes quelques jours (réglable)
-• Profil : ville, église et assemblée
-• Versets à partager en citation, sur une photo douce
+• Mes finances : tes engagements, ton plan du mois et ton bilan, à partager si tu veux avec tes autorités
+• Mes disciples : un carnet plus clair
+• Enseignements : toutes les catégories d'abord, en cartes
+• La barre des onglets se cache quand tu fais défiler
+• Plus lisible en très grand texte
 • Corrections

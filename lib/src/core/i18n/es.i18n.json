@@ -3054,6 +3054,8 @@
     "flowSaved": "Apartado",
     "flowBalance": "Queda este mes",
     "flowOver": "Este mes salió más de lo que entró.",
+    "flowPlanned": "de {amount} previstos",
+    "flowPlanHint": "Tu plan prevé, pero no registra nada: toca una línea de «Mi plan del mes» para anotar lo que diste, gastaste o ahorraste.",
     "flowTrend": "Los últimos meses",
     "flowColumn": "{month}: entradas {incoming}, salidas {outgoing}",
     "titheDoneTitle": "¡Diezmo entregado por completo!",
@@ -3231,6 +3233,9 @@
       "monthSaved": "Importe del mes guardado"
     },
     "envelopeForm": {
+      "menu": "Opciones de «{name}»",
+      "edit": "Modificar",
+      "remove": "Eliminar",
       "addTitle": "Nuevo sobre",
       "editTitle": "Modificar el sobre",
       "nameRequired": "Ponle un nombre al sobre.",
@@ -3244,10 +3249,10 @@
       "amountLabel": "Importe de cada mes",
       "manualHint": "Tú escribes el importe previsto, mes a mes.",
       "noIncomeWorth": "El importe seguirá tu ingreso de cada mes.",
-      "archive": "Archivar el sobre",
-      "archiveConfirm": "¿Archivar «{name}»?",
-      "archiveText": "Sus gastos se quedan en sus meses. Ya no se propondrá.",
-      "archived": "Sobre archivado",
+      "archive": "Eliminar el sobre",
+      "archiveConfirm": "¿Eliminar «{name}»?",
+      "archiveText": "Los gastos ya anotados se quedan en sus meses. Ya no se propondrá.",
+      "archived": "Sobre eliminado",
       "saved": "Sobre guardado",
       "pastHint": "Los meses pasados conservan lo que preveían."
     },

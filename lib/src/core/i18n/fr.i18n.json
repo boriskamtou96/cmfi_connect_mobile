@@ -3054,6 +3054,8 @@
     "flowSaved": "Mis de côté",
     "flowBalance": "Reste ce mois",
     "flowOver": "Tes sorties dépassent tes entrées ce mois.",
+    "flowPlanned": "sur {amount} prévus",
+    "flowPlanHint": "Ton plan prévoit, il n'enregistre rien : touche une ligne de « Mon plan du mois » pour noter ce que tu as donné, dépensé ou mis de côté.",
     "flowTrend": "Ces derniers mois",
     "flowColumn": "{month} : entrées {incoming}, sorties {outgoing}",
     "titheDoneTitle": "Dîme rendue en entier !",
@@ -3231,6 +3233,9 @@
       "monthSaved": "Montant du mois enregistré"
     },
     "envelopeForm": {
+      "menu": "Options de « {name} »",
+      "edit": "Modifier",
+      "remove": "Supprimer",
       "addTitle": "Nouvelle enveloppe",
       "editTitle": "Modifier l'enveloppe",
       "nameRequired": "Donne un nom à l'enveloppe.",
@@ -3244,10 +3249,10 @@
       "amountLabel": "Montant de chaque mois",
       "manualHint": "Tu écris toi-même le montant prévu, mois par mois.",
       "noIncomeWorth": "Le montant suivra ton revenu de chaque mois.",
-      "archive": "Archiver l'enveloppe",
-      "archiveConfirm": "Archiver « {name} » ?",
-      "archiveText": "Ses dépenses restent dans leurs mois. Elle ne sera plus proposée.",
-      "archived": "Enveloppe archivée",
+      "archive": "Supprimer l'enveloppe",
+      "archiveConfirm": "Supprimer « {name} » ?",
+      "archiveText": "Les dépenses déjà notées restent dans leurs mois. Elle ne sera plus proposée.",
+      "archived": "Enveloppe supprimée",
       "saved": "Enveloppe enregistrée",
       "pastHint": "Les mois passés gardent ce qu'ils prévoyaient."
     },

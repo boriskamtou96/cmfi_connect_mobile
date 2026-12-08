@@ -253,7 +253,7 @@ void main() {
     expect(form, findsOneWidget);
   });
 
-  testWidgets('an envelope is archived after a confirmation', (tester) async {
+  testWidgets('an envelope is deleted after a confirmation', (tester) async {
     final api = server()
       ..entries.add(
         entryToday(EntryKind.expense, 5000, envelopeId: 1).copyWith(id: 91),
@@ -261,15 +261,88 @@ void main() {
     final app = await openFinances(tester, api: api);
 
     await openEdit(tester, 1);
-    await tester.tap(find.byTooltip('Archiver l\'enveloppe'));
+    await tester.tap(find.byTooltip('Supprimer l\'enveloppe'));
     await tester.pumpAndSettle();
-    expect(find.text('Archiver « Nourriture » ?'), findsOneWidget);
-    await tester.tap(find.text('Archiver l\'enveloppe').last);
+    expect(find.text('Supprimer « Nourriture » ?'), findsOneWidget);
+    await tester.tap(find.text('Supprimer l\'enveloppe').last);
     await tester.pumpAndSettle();
 
     expect(api.archived, {1});
     expect(form, findsNothing);
-    expect(app.toasts.messages, contains('Enveloppe archivée'));
+    expect(app.toasts.messages, contains('Enveloppe supprimée'));
+  });
+
+  Future<void> openMenu(WidgetTester tester, String name) async {
+    final menu = find.byTooltip('Options de « $name »');
+    await scrollTo(tester, menu);
+    await tester.ensureVisible(menu);
+    await tester.pumpAndSettle();
+    await tester.tap(menu);
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('each envelope has a menu to edit it', (tester) async {
+    await openFinances(tester, api: server());
+
+    await openMenu(tester, 'Nourriture');
+    await tester.tap(find.text('Modifier').last);
+    await tester.pumpAndSettle();
+
+    expect(form, findsOneWidget);
+    expect(find.text('Modifier l\'enveloppe'), findsOneWidget);
+    expect(
+      tester.widget<TextField>(field('Nom de l\'enveloppe')).controller!.text,
+      'Nourriture',
+    );
+  });
+
+  testWidgets('an envelope is deleted from its menu, without expenses gone', (
+    tester,
+  ) async {
+    final api = server()
+      ..envelopeList.add(
+        const FinanceEnvelope(id: 2, name: 'Sorties', position: 2),
+      );
+    final app = await openFinances(tester, api: api);
+
+    await openMenu(tester, 'Sorties');
+    await tester.tap(find.text('Supprimer').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Supprimer « Sorties » ?'), findsOneWidget);
+
+    // cancelled first: nothing changes
+    await tester.tap(find.text('Annuler'));
+    await tester.pumpAndSettle();
+    expect(api.calls, isNot(contains('deleteEnvelope')));
+
+    await openMenu(tester, 'Sorties');
+    await tester.tap(find.text('Supprimer').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Supprimer l\'enveloppe').last);
+    await tester.pumpAndSettle();
+
+    expect(api.envelopeList.map((e) => e.name), ['Nourriture']);
+    expect(planLine('envelope-2'), findsNothing);
+    expect(app.toasts.messages, contains('Enveloppe supprimée'));
+  });
+
+  testWidgets('the tithe, the offering and the savings have no menu', (
+    tester,
+  ) async {
+    await openFinances(tester, api: server());
+    await scrollTo(tester, planLine('envelope-1'));
+
+    for (final key in ['tithe', 'offering', 'saving']) {
+      expect(
+        find.descendant(
+          of: planLine(key),
+          matching: find.byTooltip(RegExp('^Options de')),
+        ),
+        findsNothing,
+        reason: key,
+      );
+    }
+    expect(find.byTooltip('Options de « Nourriture »'), findsOneWidget);
   });
 
   testWidgets('without network, the envelope is kept on the form', (

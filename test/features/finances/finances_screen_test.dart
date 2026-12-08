@@ -204,6 +204,61 @@ void main() {
     expect(incoming.width, greaterThan(outgoing.width * 2.5));
   });
 
+  testWidgets('the flow only counts what was noted, not what is planned', (
+    tester,
+  ) async {
+    // the income alone: the tithe is planned (15 250), nothing went out
+    final api = server()
+      ..entries.add(
+        FinanceEntry(
+          id: 1,
+          kind: EntryKind.income,
+          amount: 152500,
+          day: DateTime.now(),
+        ),
+      );
+    await openMonth(tester, api: api);
+
+    Finder flowLine(String label, String value) => find.descendant(
+      of: find.ancestor(of: find.text(label), matching: find.byType(Row)),
+      matching: find.text(value),
+    );
+    await scrollTo(tester, find.text('Reste ce mois'));
+    expect(flowLine('Donné à Dieu', fcfa(0)), findsOneWidget);
+    // what the plan expects shows under the line, and why it is still 0
+    expect(
+      flowLine('Donné à Dieu', 'sur ${fcfa(15250)} prévus'),
+      findsOneWidget,
+    );
+    final hint = find.textContaining("Ton plan prévoit, il n'enregistre rien");
+    expect(hint, findsOneWidget);
+    final parts = find.descendant(
+      of: find.byKey(const Key('flow-split')),
+      matching: find.byType(ColoredBox),
+    );
+    final before = tester.getSize(parts.last).width;
+
+    // the tithe given, from its line of the plan
+    await scrollTo(tester, find.byKey(const ValueKey('plan-tithe')));
+    await tester.ensureVisible(find.byKey(const ValueKey('plan-tithe')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('plan-tithe')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Noter ${fcfa(15250)}'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Enregistrer'));
+    await tester.pumpAndSettle();
+    expect(find.text('Dîme rendue en entier !'), findsOneWidget);
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
+
+    await scrollTo(tester, find.text('Reste ce mois'));
+    expect(flowLine('Donné à Dieu', fcfa(15250)), findsOneWidget);
+    expect(find.text(fcfa(137250)), findsOneWidget, reason: 'left');
+    expect(hint, findsNothing);
+    expect(tester.getSize(parts.last).width, greaterThan(before));
+  });
+
   testWidgets('more going out than coming in is said', (tester) async {
     final api = server()
       ..entries.add(

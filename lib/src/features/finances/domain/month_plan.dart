@@ -109,4 +109,17 @@ class MonthPlan {
   int get unassigned => income - planned;
 
   bool get over => unassigned < 0;
+
+  /// What the plan expects to go out, as a flow: given (the tithe and the
+  /// offering of this month), spent (the envelopes), set aside.
+  MonthFlow get plannedFlow {
+    int of(bool Function(PlanLine line) test) =>
+        lines.where(test).fold<int>(0, (sum, line) => sum + line.planned);
+    return MonthFlow(
+      incoming: income,
+      given: of((l) => l.part == PlanPart.tithe || l.part == PlanPart.offering),
+      spent: of((l) => l.part == PlanPart.envelope),
+      saved: of((l) => l.part == PlanPart.saving),
+    );
+  }
 }

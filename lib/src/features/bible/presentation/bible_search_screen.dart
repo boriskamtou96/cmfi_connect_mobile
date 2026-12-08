@@ -16,12 +16,14 @@ import '../application/bible_library.dart';
 import '../application/bible_position.dart';
 import '../application/bible_settings.dart';
 import '../application/bible_study.dart';
+import '../application/bible_themes.dart';
 import '../domain/bible.dart';
 import 'widgets/bible_versions_sheet.dart';
 
 /// Searches the version read: a passage ("Jean 3:16", "Psaume 23") opens
-/// it; words find the verses that hold them all (once the version is on the
-/// phone). A result opens the Bible on its verse.
+/// it; anything else finds the verses on its theme (the YouVersion
+/// Platform, with network) and the verses that hold all its words (once
+/// the version is on the phone). A result opens the Bible on its verse.
 @RoutePage()
 class BibleSearchScreen extends HookConsumerWidget {
   const BibleSearchScreen({super.key});
@@ -38,6 +40,13 @@ class BibleSearchScreen extends HookConsumerWidget {
     final results = query.isEmpty || text.isEmpty
         ? null
         : ref.watch(bibleSearchProvider(version.id, query));
+    // a passage typed opens; anything else is also looked for as a theme
+    final themes = switch (results) {
+      AsyncValue(value: final found?) when found.reference == null => ref.watch(
+        bibleThemesProvider(version.id, query),
+      ),
+      _ => null,
+    };
 
     Future<void> open(BibleRef place) async {
       FocusScope.of(context).unfocus();
@@ -92,6 +101,7 @@ class BibleSearchScreen extends HookConsumerWidget {
                 null => _Tip(text: t.bible.searchTip),
                 AsyncValue(value: final found?) => _Results(
                   found: found,
+                  themes: themes,
                   query: query,
                   books: books,
                   onOpen: open,
@@ -210,12 +220,16 @@ class _Tip extends StatelessWidget {
 class _Results extends StatelessWidget {
   const _Results({
     required this.found,
+    required this.themes,
     required this.query,
     required this.books,
     required this.onOpen,
   });
 
   final BibleSearch found;
+
+  /// The verses on the theme of [query]; null for a passage typed.
+  final AsyncValue<List<BibleThemeVerse>>? themes;
   final String query;
   final List<BibleBook> books;
 
@@ -228,62 +242,64 @@ class _Results extends StatelessWidget {
     final tone = AppModule.bible.tone(context);
     final reference = found.reference;
     final verses = found.verses;
+    final onTheme = themes?.value ?? const <BibleThemeVerse>[];
+    final themesLoading = themes != null && !themes!.hasValue;
 
-    if (reference == null && verses.isEmpty) {
+    Widget downloadButton() => FilledButton.icon(
+      onPressed: () => showBibleVersions(context),
+      style: FilledButton.styleFrom(
+        backgroundColor: tone.color,
+        foregroundColor: Colors.white,
+      ),
+      icon: const Icon(AppIcons.downloadOffline),
+      label: Text(t.bible.download),
+    );
+
+    if (reference == null &&
+        verses.isEmpty &&
+        onTheme.isEmpty &&
+        !themesLoading) {
       return found.downloaded
           ? _Tip(text: t.bible.searchNone)
-          : _Tip(
-              text: t.bible.searchNeedsDownload,
-              action: FilledButton.icon(
-                onPressed: () => showBibleVersions(context),
-                style: FilledButton.styleFrom(
-                  backgroundColor: tone.color,
-                  foregroundColor: Colors.white,
-                ),
-                icon: const Icon(AppIcons.downloadOffline),
-                label: Text(t.bible.download),
-              ),
-            );
+          : _Tip(text: t.bible.searchNeedsDownload, action: downloadButton());
     }
 
-    return ListView.builder(
-      padding: const EdgeInsets.only(bottom: AppSpacing.xl),
-      itemCount: verses.length + 1,
-      itemBuilder: (context, index) {
-        if (index == 0) {
-          if (reference != null) {
-            final label = bibleLabel(reference.chapterRef, books, [
+    final word = query.trim();
+    final top = <Widget>[
+      if (reference != null)
+        _OpenRow(
+          icon: AppIcons.bibleTile,
+          label: t.bible.open(
+            reference: bibleLabel(reference.chapterRef, books, [
               ?reference.verse,
-            ]);
-            return Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.lg,
-                AppSpacing.sm,
-                AppSpacing.lg,
-                AppSpacing.sm,
-              ),
-              child: Material(
-                color: tone.soft,
-                borderRadius: BorderRadius.circular(AppRadius.lg),
-                child: ListTile(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(AppRadius.lg),
-                  ),
-                  onTap: () => onOpen(reference),
-                  leading: Icon(AppIcons.bibleTile, color: tone.onSoft),
-                  title: Text(
-                    t.bible.open(reference: label),
-                    style: TextStyle(
-                      fontWeight: FontWeight.w800,
-                      color: tone.onSoft,
-                    ),
-                  ),
-                  trailing: Icon(AppIcons.chevronRight, color: tone.onSoft),
-                ),
-              ),
-            );
-          }
-          final count = Padding(
+            ]),
+          ),
+          onTap: () => onOpen(reference),
+        )
+      else ...[
+        if (themesLoading) ...[
+          _SectionTitle(t.bible.searchThemes),
+          const Shimmer(
+            child: Column(
+              children: [
+                SkeletonRow(leading: 0, widthFactor: 0.4),
+                SkeletonRow(leading: 0, widthFactor: 0.35),
+              ],
+            ),
+          ),
+        ] else if (onTheme.isNotEmpty)
+          _ThemeSection(verses: onTheme, books: books, onOpen: onOpen),
+        if (verses.isNotEmpty) ...[
+          if (onTheme.isNotEmpty || themesLoading)
+            _SectionTitle(t.bible.searchWords),
+          // one word: all its verses, book by book
+          if (!word.contains(' '))
+            _OpenRow(
+              icon: AppIcons.concordance,
+              label: t.bible.concordanceOf(word: word),
+              onTap: () => context.router.push(ConcordanceRoute(word: word)),
+            ),
+          Padding(
             padding: const EdgeInsetsDirectional.fromSTEB(24, 8, 24, 4),
             child: Text(
               verses.length >= 200
@@ -295,64 +311,92 @@ class _Results extends StatelessWidget {
                 color: scheme.onSurfaceVariant,
               ),
             ),
-          );
-          final word = query.trim();
-          if (word.contains(' ')) {
-            return count;
-          }
-          // one word: all its verses, book by book
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.lg,
-                  AppSpacing.sm,
-                  AppSpacing.lg,
-                  AppSpacing.xs,
-                ),
-                child: Material(
-                  color: tone.soft,
-                  borderRadius: BorderRadius.circular(AppRadius.lg),
-                  child: ListTile(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(AppRadius.lg),
-                    ),
-                    onTap: () =>
-                        context.router.push(ConcordanceRoute(word: word)),
-                    leading: Icon(AppIcons.concordance, color: tone.onSoft),
-                    title: Text(
-                      t.bible.concordanceOf(word: word),
-                      style: TextStyle(
-                        fontWeight: FontWeight.w800,
-                        color: tone.onSoft,
-                      ),
-                    ),
-                    trailing: Icon(AppIcons.chevronRight, color: tone.onSoft),
+          ),
+        ] else if (!found.downloaded)
+          // the words are searched in a Bible on the phone only
+          Padding(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            child: Column(
+              children: [
+                Text(
+                  t.bible.searchNeedsDownload,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 14,
+                    height: 1.4,
+                    color: scheme.onSurfaceVariant,
                   ),
                 ),
-              ),
-              count,
-            ],
-          );
-        }
-        final verse = verses[index - 1];
-        return ListTile(
-          contentPadding: const EdgeInsetsDirectional.fromSTEB(24, 4, 24, 4),
-          onTap: () => onOpen(verse.ref),
-          title: Text(
-            bibleLabel(verse.ref.chapterRef, books, [?verse.ref.verse]),
-            style: TextStyle(
-              fontSize: 13.5,
-              fontWeight: FontWeight.w800,
-              color: tone.onSoft,
+                const SizedBox(height: AppSpacing.md),
+                downloadButton(),
+              ],
             ),
           ),
-          subtitle: Padding(
-            padding: const EdgeInsets.only(top: 2),
-            child: _Emphasized(
+      ],
+    ];
+
+    return ListView.builder(
+      padding: const EdgeInsets.only(bottom: AppSpacing.xl),
+      itemCount: top.length + verses.length,
+      itemBuilder: (context, index) {
+        if (index < top.length) {
+          return top[index];
+        }
+        final verse = verses[index - top.length];
+        return _VerseTile(
+          label: bibleLabel(verse.ref.chapterRef, books, [?verse.ref.verse]),
+          onTap: () => onOpen(verse.ref),
+          text: _Emphasized(
+            verse.text,
+            query: query,
+            style: TextStyle(
+              fontSize: 15,
+              height: 1.4,
+              color: scheme.onSurface,
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// The verses on a theme, the first five, then all of them.
+class _ThemeSection extends HookWidget {
+  const _ThemeSection({
+    required this.verses,
+    required this.books,
+    required this.onOpen,
+  });
+
+  static const _first = 5;
+
+  final List<BibleThemeVerse> verses;
+  final List<BibleBook> books;
+  final ValueChanged<BibleRef> onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t;
+    final scheme = Theme.of(context).colorScheme;
+    final all = useState(false);
+    final shown = all.value ? verses : verses.take(_first).toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _SectionTitle(t.bible.searchThemes),
+        for (final verse in shown)
+          _VerseTile(
+            label: bibleLabel(
+              verse.passage.from.chapterRef,
+              books,
+              verse.passage.verses,
+            ),
+            onTap: () => onOpen(verse.passage.from),
+            text: Text(
               verse.text,
-              query: query,
+              maxLines: 4,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: 15,
                 height: 1.4,
@@ -360,10 +404,118 @@ class _Results extends StatelessWidget {
               ),
             ),
           ),
-        );
-      },
+        if (!all.value && verses.length > _first)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Padding(
+              padding: const EdgeInsetsDirectional.only(start: AppSpacing.sm),
+              child: TextButton(
+                onPressed: () => all.value = true,
+                style: TextButton.styleFrom(
+                  minimumSize: const Size(48, 48),
+                  foregroundColor: AppModule.bible.tone(context).onSoft,
+                ),
+                child: Text(t.bible.searchThemesAll),
+              ),
+            ),
+          ),
+      ],
     );
   }
+}
+
+/// The small title above a group of results.
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsetsDirectional.fromSTEB(24, 16, 24, 4),
+    child: Semantics(
+      header: true,
+      child: Text(
+        text.toUpperCase(),
+        style: TextStyle(
+          fontSize: 12.5,
+          fontWeight: FontWeight.w800,
+          letterSpacing: 0.6,
+          color: AppModule.bible.tone(context).onSoft,
+        ),
+      ),
+    ),
+  );
+}
+
+/// A tinted row that opens something (a passage, the concordance).
+class _OpenRow extends StatelessWidget {
+  const _OpenRow({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final tone = AppModule.bible.tone(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.lg,
+        AppSpacing.sm,
+        AppSpacing.lg,
+        AppSpacing.xs,
+      ),
+      child: Material(
+        color: tone.soft,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        child: ListTile(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadius.lg),
+          ),
+          onTap: onTap,
+          leading: Icon(icon, color: tone.onSoft),
+          title: Text(
+            label,
+            style: TextStyle(fontWeight: FontWeight.w800, color: tone.onSoft),
+          ),
+          trailing: Icon(AppIcons.chevronRight, color: tone.onSoft),
+        ),
+      ),
+    );
+  }
+}
+
+/// A verse found: its place, then its words.
+class _VerseTile extends StatelessWidget {
+  const _VerseTile({
+    required this.label,
+    required this.text,
+    required this.onTap,
+  });
+
+  final String label;
+  final Widget text;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => ListTile(
+    contentPadding: const EdgeInsetsDirectional.fromSTEB(24, 4, 24, 4),
+    onTap: onTap,
+    title: Text(
+      label,
+      style: TextStyle(
+        fontSize: 13.5,
+        fontWeight: FontWeight.w800,
+        color: AppModule.bible.tone(context).onSoft,
+      ),
+    ),
+    subtitle: Padding(padding: const EdgeInsets.only(top: 2), child: text),
+  );
 }
 
 /// [text] with the words searched in bold.

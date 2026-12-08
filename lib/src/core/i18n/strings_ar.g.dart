@@ -1291,8 +1291,8 @@ class _Translations$bible$ar extends Translations$bible$fr {
 	@override String get version => 'الترجمة';
 	@override String get versions => 'ترجمة الكتاب المقدس';
 	@override String get search => 'البحث في الكتاب المقدس';
-	@override String get searchHint => 'كلمة، أو «يوحنا 3:16»';
-	@override String get searchTip => 'ابحث عن كلمة («محبة») أو انتقل مباشرة إلى مقطع («مزمور 23»، «يوحنا 3:16»).';
+	@override String get searchHint => 'موضوع، أو كلمة، أو «يوحنا 3:16»';
+	@override String get searchTip => 'ابحث عن موضوع («الخوف») أو كلمة («محبة») أو اذهب مباشرة إلى مقطع («مزمور 23»، «يوحنا 3:16»).';
 	@override String get searchNone => 'لا توجد آية تحتوي على هذه الكلمات.';
 	@override String searchCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
 		zero: '${n} آية',
@@ -1304,6 +1304,9 @@ class _Translations$bible$ar extends Translations$bible$fr {
 	);
 	@override String searchLimit({required Object n}) => 'أول ${n} آية';
 	@override String get searchNeedsDownload => 'للبحث عن كلمات في الكتاب المقدس كله، قم بتنزيله. يمكنك الآن كتابة مقطع: «يوحنا 3:16».';
+	@override String get searchThemes => 'حول هذا الموضوع';
+	@override String get searchWords => 'بهذه الكلمات';
+	@override String get searchThemesAll => 'عرض الكل';
 	@override String open({required Object reference}) => 'فتح ${reference}';
 	@override String get previous => 'الأصحاح السابق';
 	@override String get next => 'الأصحاح التالي';
@@ -8210,12 +8213,15 @@ extension on TranslationsAr {
 			'bible.version' => 'الترجمة',
 			'bible.versions' => 'ترجمة الكتاب المقدس',
 			'bible.search' => 'البحث في الكتاب المقدس',
-			'bible.searchHint' => 'كلمة، أو «يوحنا 3:16»',
-			'bible.searchTip' => 'ابحث عن كلمة («محبة») أو انتقل مباشرة إلى مقطع («مزمور 23»، «يوحنا 3:16»).',
+			'bible.searchHint' => 'موضوع، أو كلمة، أو «يوحنا 3:16»',
+			'bible.searchTip' => 'ابحث عن موضوع («الخوف») أو كلمة («محبة») أو اذهب مباشرة إلى مقطع («مزمور 23»، «يوحنا 3:16»).',
 			'bible.searchNone' => 'لا توجد آية تحتوي على هذه الكلمات.',
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} آية', one: 'آية واحدة', two: 'آيتان', few: '${n} آيات', many: '${n} آية', other: '${n} آية', ), 
 			'bible.searchLimit' => ({required Object n}) => 'أول ${n} آية',
 			'bible.searchNeedsDownload' => 'للبحث عن كلمات في الكتاب المقدس كله، قم بتنزيله. يمكنك الآن كتابة مقطع: «يوحنا 3:16».',
+			'bible.searchThemes' => 'حول هذا الموضوع',
+			'bible.searchWords' => 'بهذه الكلمات',
+			'bible.searchThemesAll' => 'عرض الكل',
 			'bible.open' => ({required Object reference}) => 'فتح ${reference}',
 			'bible.previous' => 'الأصحاح السابق',
 			'bible.next' => 'الأصحاح التالي',
@@ -8298,6 +8304,8 @@ extension on TranslationsAr {
 			'bible.listen.families.poetic' => 'الأسفار الشعرية',
 			'bible.listen.families.prophets' => 'الأنبياء',
 			'bible.listen.families.gospels' => 'الأناجيل',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.families.apostolic' => 'أعمال الرسل والرسائل',
 			'bible.listen.families.revelation' => 'سفر الرؤيا',
 			'bible.listen.back15' => 'الرجوع 15 ثانية',
@@ -8822,6 +8830,8 @@ extension on TranslationsAr {
 			'teachings.allDays' => 'كل الأيام',
 			'teachings.dayChip' => ({required Object n}) => 'اليوم ${n}',
 			'teachings.clearFilters' => 'مسح الكل',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.showResults' => 'عرض',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'اليوم ${day}، الرسالة ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} د',
@@ -9349,6 +9359,8 @@ extension on TranslationsAr {
 			'finances.advice.offerLater' => 'لاحقًا',
 			'finances.advice.advisedIntro' => 'طريقة لتوزيع كل دخلك هذا الشهر. غيِّر ما تشاء ثم طبِّق.',
 			'finances.advice.total' => 'المجموع',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.over100' => ({required Object percent}) => 'المجموع يتجاوز 100٪: أنقِص ${percent}.',
 			'finances.advice.apply' => 'تطبيق',
 			'finances.advice.applied' => 'تم تطبيق الخطة',
@@ -9865,6 +9877,8 @@ extension on TranslationsAr {
 			'tour.spaces.teachings' => 'التعاليم',
 			'tour.spaces.ministry' => 'خدمتنا',
 			'tour.spaces.events' => 'الفعاليات',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.donate' => 'تقديم عطاء',
 			'tour.spaces.premium' => 'بريميوم',
 			'tour.spaces.documents' => 'مستنداتنا',

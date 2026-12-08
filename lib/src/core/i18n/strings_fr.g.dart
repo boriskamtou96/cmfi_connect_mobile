@@ -2451,11 +2451,11 @@ class Translations$bible$fr {
 	/// fr: 'Rechercher dans la Bible'
 	String get search => 'Rechercher dans la Bible';
 
-	/// fr: 'Un mot, ou « Jean 3:16 »'
-	String get searchHint => 'Un mot, ou « Jean 3:16 »';
+	/// fr: 'Un thème, un mot, ou « Jean 3:16 »'
+	String get searchHint => 'Un thème, un mot, ou « Jean 3:16 »';
 
-	/// fr: 'Cherche un mot (« amour ») ou va directement à un passage (« Psaume 23 », « Jean 3:16 »).'
-	String get searchTip => 'Cherche un mot (« amour ») ou va directement à un passage (« Psaume 23 », « Jean 3:16 »).';
+	/// fr: 'Cherche un thème (« la peur »), un mot (« amour ») ou va directement à un passage (« Psaume 23 », « Jean 3:16 »).'
+	String get searchTip => 'Cherche un thème (« la peur »), un mot (« amour ») ou va directement à un passage (« Psaume 23 », « Jean 3:16 »).';
 
 	/// fr: 'Aucun verset ne contient ces mots.'
 	String get searchNone => 'Aucun verset ne contient ces mots.';
@@ -2471,6 +2471,15 @@ class Translations$bible$fr {
 
 	/// fr: 'Pour chercher des mots dans toute la Bible, télécharge-la. Tu peux déjà taper un passage : « Jean 3:16 ».'
 	String get searchNeedsDownload => 'Pour chercher des mots dans toute la Bible, télécharge-la. Tu peux déjà taper un passage : « Jean 3:16 ».';
+
+	/// fr: 'Sur ce thème'
+	String get searchThemes => 'Sur ce thème';
+
+	/// fr: 'Avec ces mots'
+	String get searchWords => 'Avec ces mots';
+
+	/// fr: 'Voir tout'
+	String get searchThemesAll => 'Voir tout';
 
 	/// fr: 'Ouvrir {reference}'
 	String open({required Object reference}) => 'Ouvrir ${reference}';
@@ -13663,12 +13672,15 @@ extension on Translations {
 			'bible.version' => 'Version',
 			'bible.versions' => 'Version de la Bible',
 			'bible.search' => 'Rechercher dans la Bible',
-			'bible.searchHint' => 'Un mot, ou « Jean 3:16 »',
-			'bible.searchTip' => 'Cherche un mot (« amour ») ou va directement à un passage (« Psaume 23 », « Jean 3:16 »).',
+			'bible.searchHint' => 'Un thème, un mot, ou « Jean 3:16 »',
+			'bible.searchTip' => 'Cherche un thème (« la peur »), un mot (« amour ») ou va directement à un passage (« Psaume 23 », « Jean 3:16 »).',
 			'bible.searchNone' => 'Aucun verset ne contient ces mots.',
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} verset', other: '${n} versets', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Les ${n} premiers versets',
 			'bible.searchNeedsDownload' => 'Pour chercher des mots dans toute la Bible, télécharge-la. Tu peux déjà taper un passage : « Jean 3:16 ».',
+			'bible.searchThemes' => 'Sur ce thème',
+			'bible.searchWords' => 'Avec ces mots',
+			'bible.searchThemesAll' => 'Voir tout',
 			'bible.open' => ({required Object reference}) => 'Ouvrir ${reference}',
 			'bible.previous' => 'Chapitre précédent',
 			'bible.next' => 'Chapitre suivant',
@@ -13751,6 +13763,8 @@ extension on Translations {
 			'bible.listen.families.poetic' => 'Livres poétiques',
 			'bible.listen.families.prophets' => 'Prophètes',
 			'bible.listen.families.gospels' => 'Évangiles',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.families.apostolic' => 'Actes et Épîtres',
 			'bible.listen.families.revelation' => 'Apocalypse',
 			'bible.listen.back15' => 'Reculer de 15 secondes',
@@ -14275,6 +14289,8 @@ extension on Translations {
 			'teachings.allDays' => 'Tous les jours',
 			'teachings.dayChip' => ({required Object n}) => 'Jour ${n}',
 			'teachings.clearFilters' => 'Tout effacer',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.showResults' => 'Afficher',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'Jour ${day}, message ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} min',
@@ -14802,6 +14818,8 @@ extension on Translations {
 			'finances.advice.offerLater' => 'Plus tard',
 			'finances.advice.advisedIntro' => 'Une façon de répartir tout ton revenu du mois. Change ce que tu veux, puis applique.',
 			'finances.advice.total' => 'Total',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.over100' => ({required Object percent}) => 'Le total dépasse 100 % : retire ${percent}.',
 			'finances.advice.apply' => 'Appliquer',
 			'finances.advice.applied' => 'Plan appliqué',
@@ -15318,6 +15336,8 @@ extension on Translations {
 			'tour.spaces.bible' => 'Bible',
 			'tour.spaces.you' => 'Vous',
 			'tour.spaces.prayer' => 'Prière',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.hymns' => 'Cantiques',
 			'tour.spaces.teachings' => 'Enseignements',
 			'tour.spaces.ministry' => 'Notre ministère',

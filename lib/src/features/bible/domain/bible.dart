@@ -276,6 +276,48 @@ class BibleRef {
   String toString() => key;
 }
 
+/// Verses that follow each other in one chapter: [from] (with its verse)
+/// to the verse [to] ("JHN.3.16-18"; [to] is the verse of [from] for one).
+class BiblePassage {
+  const BiblePassage(this.from, this.to);
+
+  /// "JHN.3.16" or "JHN.3.16-18"; null if it isn't one (a chapter alone,
+  /// a passage over two chapters, an end before its start).
+  static BiblePassage? parse(String? key) {
+    final match = RegExp(
+      r'^([1-3A-Z]{3})\.(\d+)\.(\d+)(?:-(\d+))?$',
+    ).firstMatch(key?.trim() ?? '');
+    if (match == null) {
+      return null;
+    }
+    final first = int.parse(match.group(3)!);
+    final last = match.group(4) == null ? first : int.parse(match.group(4)!);
+    if (last < first) {
+      return null;
+    }
+    return BiblePassage(
+      BibleRef(match.group(1)!, int.parse(match.group(2)!), first),
+      last,
+    );
+  }
+
+  final BibleRef from;
+  final int to;
+
+  /// The numbers of its verses, in order.
+  List<int> get verses => [for (var v = from.verse!; v <= to; v++) v];
+
+  @override
+  bool operator ==(Object other) =>
+      other is BiblePassage && other.from == from && other.to == to;
+
+  @override
+  int get hashCode => Object.hash(from, to);
+
+  @override
+  String toString() => from.verse == to ? from.key : '${from.key}-$to';
+}
+
 extension BibleBookList on List<BibleBook> {
   BibleBook? byId(String id) => where((book) => book.id == id).firstOrNull;
 

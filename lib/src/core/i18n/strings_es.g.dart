@@ -533,6 +533,11 @@ class _Translations$more$es extends Translations$more$fr {
 		other: '${n} días guardados sin conexión aún no se han enviado. Si cierras sesión ahora, se perderán.',
 	);
 	@override String get logoutAnyway => 'Cerrar sesión';
+	@override String get logoutSyncTitle => 'Aún no está en tu cuenta';
+	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: '${n} cambio (Biblia, meditaciones…) aún no está guardado en tu cuenta. Se enviará la próxima vez que inicies sesión en este teléfono.',
+		other: '${n} cambios (Biblia, meditaciones…) aún no están guardados en tu cuenta. Se enviarán la próxima vez que inicies sesión en este teléfono.',
+	);
 	@override String get admin => 'Administración';
 	@override String get staff => 'Equipo y roles';
 	@override String get manageEvents => 'Gestionar eventos';
@@ -1727,6 +1732,7 @@ class _Translations$teachings$es extends Translations$teachings$fr {
 	@override String minutes({required Object n}) => '${n} min';
 	@override String hoursMinutes({required Object h, required Object m}) => '${h} h ${m}';
 	@override String left({required Object time}) => 'Quedan ${time}';
+	@override String get fresh => 'Nuevo';
 	@override String get nowPlaying => 'En curso';
 	@override String get resume => 'Reanudar';
 	@override String get editions => 'Ediciones';
@@ -6655,6 +6661,8 @@ extension on TranslationsEs {
 			'more.logoutPendingTitle' => 'Días aún no enviados',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} día guardado sin conexión aún no se ha enviado. Si cierras sesión ahora, se perderá.', other: '${n} días guardados sin conexión aún no se han enviado. Si cierras sesión ahora, se perderán.', ), 
 			'more.logoutAnyway' => 'Cerrar sesión',
+			'more.logoutSyncTitle' => 'Aún no está en tu cuenta',
+			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} cambio (Biblia, meditaciones…) aún no está guardado en tu cuenta. Se enviará la próxima vez que inicies sesión en este teléfono.', other: '${n} cambios (Biblia, meditaciones…) aún no están guardados en tu cuenta. Se enviarán la próxima vez que inicies sesión en este teléfono.', ), 
 			'more.admin' => 'Administración',
 			'more.staff' => 'Equipo y roles',
 			'more.manageEvents' => 'Gestionar eventos',
@@ -7147,10 +7155,10 @@ extension on TranslationsEs {
 			'premium.renewal.line' => ({required Object date, required Object phone}) => 'Renovación automática: próxima solicitud de pago el ${date}, al ${phone}.',
 			'premium.renewal.stop' => 'Detener la renovación',
 			'premium.renewal.stopTitle' => '¿Detener la renovación?',
-			'premium.renewal.stopText' => 'Ya no se enviará ninguna solicitud de pago. Premium sigue hasta el final del periodo.',
-			'premium.renewal.stopConfirm' => 'Detener',
 			_ => null,
 		} ?? switch (path) {
+			'premium.renewal.stopText' => 'Ya no se enviará ninguna solicitud de pago. Premium sigue hasta el final del periodo.',
+			'premium.renewal.stopConfirm' => 'Detener',
 			'premium.renewal.stopped' => 'Renovación automática detenida.',
 			'premium.devCancel' => 'Cancelar la suscripción (dev)',
 			'premium.devCancelTitle' => 'Cancelar la suscripción',
@@ -7661,13 +7669,13 @@ extension on TranslationsEs {
 			'bible.concordanceNone' => 'Esta palabra no está en esta Biblia.',
 			'bible.exactWord' => 'Esta palabra',
 			'bible.startsWith' => 'Empieza por…',
+			_ => null,
+		} ?? switch (path) {
 			'bible.occurrences' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'vez', other: 'veces', ), 
 			'bible.inVerses' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'en ${n} versículo', other: 'en ${n} versículos', ), 
 			'bible.spread' => 'Dónde aparece esta palabra',
 			'bible.forms' => 'Formas encontradas',
 			'bible.bookCount' => ({required Object book, required Object n}) => '${book}: ${n}',
-			_ => null,
-		} ?? switch (path) {
 			'bible.allBooks' => 'Todos los libros',
 			'bible.pickWord' => 'Elige una palabra',
 			'bible.pickWordHelp' => 'La concordancia muestra todos los versículos donde aparece.',
@@ -7683,8 +7691,6 @@ extension on TranslationsEs {
 			'bible.listen.families.poetic' => 'Libros poéticos',
 			'bible.listen.families.prophets' => 'Profetas',
 			'bible.listen.families.gospels' => 'Evangelios',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.families.apostolic' => 'Hechos y Epístolas',
 			'bible.listen.families.revelation' => 'Apocalipsis',
 			'bible.listen.back15' => 'Retroceder 15 segundos',
@@ -8177,6 +8183,8 @@ extension on TranslationsEs {
 			'teachings.noneDownloaded' => 'Ningún mensaje descargado. Toca la nube de un mensaje para escucharlo sin red.',
 			'teachings.more' => 'Ver más',
 			'teachings.offline' => 'Sin red: estos son los mensajes guardados en tu teléfono.',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.play' => 'Escuchar',
 			'teachings.pause' => 'Pausa',
 			'teachings.heard' => 'Escuchado',
@@ -8190,8 +8198,6 @@ extension on TranslationsEs {
 			'teachings.forward15' => 'Avanzar 15 segundos',
 			'teachings.speed' => ({required Object speed}) => 'Velocidad ${speed}',
 			'teachings.recordedOn' => ({required Object date}) => 'Mensaje del ${date}',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.moreSubtitle' => 'Predicaciones y enseñanzas para escuchar',
 			'teachings.closePlayer' => 'Cerrar el reproductor',
 			'teachings.downloadPremium' => 'Descargar con Premium',
@@ -8202,20 +8208,17 @@ extension on TranslationsEs {
 			'teachings.yearLabel' => 'Año',
 			'teachings.allYears' => 'Todos los años',
 			'teachings.editionLabel' => 'Edición',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.allEditions' => 'Todas las ediciones',
 			'teachings.dayLabel' => 'Día',
 			'teachings.allDays' => 'Todos los días',
 			'teachings.dayChip' => ({required Object n}) => 'Día ${n}',
 			'teachings.clearFilters' => 'Borrar todo',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.showResults' => 'Mostrar',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'Día ${day}, mensaje ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} min',
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} h ${m}',
 			'teachings.left' => ({required Object time}) => 'Quedan ${time}',
+			'teachings.fresh' => 'Nuevo',
 			'teachings.nowPlaying' => 'En curso',
 			'teachings.resume' => 'Reanudar',
 			'teachings.editions' => 'Ediciones',
@@ -8694,6 +8697,8 @@ extension on TranslationsEs {
 			'finances.envelopeForm.editTitle' => 'Modificar el sobre',
 			'finances.envelopeForm.nameRequired' => 'Ponle un nombre al sobre.',
 			'finances.envelopeForm.category' => 'Categoría',
+			_ => null,
+		} ?? switch (path) {
 			'finances.envelopeForm.suggested' => 'Propuesta según el nombre',
 			'finances.envelopeForm.share' => 'Previsto cada mes',
 			'finances.envelopeForm.sharePercent' => '% del ingreso',
@@ -8718,8 +8723,6 @@ extension on TranslationsEs {
 			'finances.advice.sourceWants' => 'Fuente: la regla 50/30/20 de E. Warren y A. Warren Tyagi, «All Your Worth» (2005).',
 			'finances.advice.sourceFood' => 'Referencia habitual, sin una fuente única.',
 			'finances.advice.disclaimer' => 'Son referencias de autores, sobre todo norteamericanos: adáptalas a tu realidad.',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.give' => 'Dar',
 			'finances.advice.save' => 'Ahorrar',
 			'finances.advice.live' => 'Vivir',
@@ -8728,19 +8731,13 @@ extension on TranslationsEs {
 			'finances.advice.rule503020' => 'Referencia 50/30/20: 50 % para las necesidades, 30 % para los gustos, 20 % para el ahorro.',
 			'finances.advice.rule101080' => 'Referencia 10 · 10 · 80: dar el 10 %, ahorrar el 10 %, vivir con el 80 %.',
 			'finances.advice.saveMore' => ({required Object percent}) => 'Prevés ahorrar menos del ${percent}: hasta un pequeño paso más cuenta.',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.understand' => 'Entender estas referencias',
 			'finances.advice.offerTitle' => '¿Un plan aconsejado para tu ingreso?',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.offerText' => 'Tu ingreso repartido entre tus sobres según referencias reconocidas. Cambias lo que quieras antes de aplicarlo.',
 			'finances.advice.offerSee' => 'Ver el plan aconsejado',
 			'finances.advice.offerLater' => 'Más tarde',
 			'finances.advice.advisedIntro' => 'Una forma de repartir todo tu ingreso del mes. Cambia lo que quieras y luego aplícalo.',
 			'finances.advice.total' => 'Total',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.over100' => ({required Object percent}) => 'El total supera el 100 %: quita ${percent}.',
 			'finances.advice.apply' => 'Aplicar',
 			'finances.advice.applied' => 'Plan aplicado',
@@ -9214,6 +9211,8 @@ extension on TranslationsEs {
 			'sheetImport.badRows' => ({required num n, required Object rows}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} fila ilegible (fila ${rows}): fecha o cifra por corregir', other: '${n} filas ilegibles (filas ${rows}): fecha o cifra por corregir', ), 
 			'sheetImport.unknownColumns' => ({required Object columns}) => 'Columnas no reconocidas: ${columns}',
 			'sheetImport.run' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'Importar ${n} día', other: 'Importar ${n} días', ), 
+			_ => null,
+		} ?? switch (path) {
 			'sheetImport.progress' => ({required Object done, required Object total}) => '${done} de ${total}…',
 			'sheetImport.saved' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} día importado.', other: '${n} días importados.', ), 
 			'sheetImport.failed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} día no se pudo guardar.', other: '${n} días no se pudieron guardar.', ), 
@@ -9238,8 +9237,6 @@ extension on TranslationsEs {
 			'donation.done' => 'Terminar',
 			'tour.skip' => 'Omitir',
 			'tour.next' => 'Siguiente',
-			_ => null,
-		} ?? switch (path) {
 			'tour.done' => 'Entendido',
 			'tour.stepOf' => ({required Object n, required Object total}) => '${n}/${total}',
 			'tour.replay' => 'Volver a ver la presentación de los espacios',
@@ -9248,19 +9245,13 @@ extension on TranslationsEs {
 			'tour.spaces.home' => 'Inicio',
 			'tour.spaces.reports' => 'Informe',
 			'tour.spaces.games' => 'Juegos',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.bible' => 'Biblia',
 			'tour.spaces.you' => 'Tú',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.prayer' => 'Oración',
 			'tour.spaces.hymns' => 'Himnos',
 			'tour.spaces.teachings' => 'Enseñanzas',
 			'tour.spaces.ministry' => 'Nuestro ministerio',
 			'tour.spaces.events' => 'Eventos',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.donate' => 'Donar',
 			'tour.spaces.premium' => 'Premium',
 			'tour.spaces.documents' => 'Nuestros documentos',

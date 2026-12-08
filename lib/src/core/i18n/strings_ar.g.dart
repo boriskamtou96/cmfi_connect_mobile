@@ -561,6 +561,15 @@ class _Translations$more$ar extends Translations$more$fr {
 		other: '${n} يوم محفوظ دون شبكة لم تُرسَل بعد. إذا سجّلت الخروج الآن، فستضيع.',
 	);
 	@override String get logoutAnyway => 'تسجيل الخروج';
+	@override String get logoutSyncTitle => 'ليست في حسابك بعد';
+	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: '${n} تغيير (الكتاب المقدس، التأملات…) لم يُحفَظ في حسابك بعد. سيُرسَل عند تسجيل دخولك القادم على هذا الهاتف.',
+		one: 'تغيير واحد (الكتاب المقدس، التأملات…) لم يُحفَظ في حسابك بعد. سيُرسَل عند تسجيل دخولك القادم على هذا الهاتف.',
+		two: 'تغييران (الكتاب المقدس، التأملات…) لم يُحفَظا في حسابك بعد. سيُرسَلان عند تسجيل دخولك القادم على هذا الهاتف.',
+		few: '${n} تغييرات (الكتاب المقدس، التأملات…) لم تُحفَظ في حسابك بعد. ستُرسَل عند تسجيل دخولك القادم على هذا الهاتف.',
+		many: '${n} تغييرًا (الكتاب المقدس، التأملات…) لم تُحفَظ في حسابك بعد. ستُرسَل عند تسجيل دخولك القادم على هذا الهاتف.',
+		other: '${n} تغيير (الكتاب المقدس، التأملات…) لم تُحفَظ في حسابك بعد. ستُرسَل عند تسجيل دخولك القادم على هذا الهاتف.',
+	);
 	@override String get admin => 'الإدارة';
 	@override String get staff => 'الفريق والأدوار';
 	@override String get manageEvents => 'إدارة الفعاليات';
@@ -1998,6 +2007,7 @@ class _Translations$teachings$ar extends Translations$teachings$fr {
 	@override String minutes({required Object n}) => '${n} د';
 	@override String hoursMinutes({required Object h, required Object m}) => '${h} س ${m}';
 	@override String left({required Object time}) => 'متبقٍ ${time}';
+	@override String get fresh => 'جديد';
 	@override String get nowPlaying => 'قيد التشغيل';
 	@override String get resume => 'متابعة';
 	@override String get editions => 'الدورات';
@@ -7202,6 +7212,8 @@ extension on TranslationsAr {
 			'more.logoutPendingTitle' => 'أيام لم تُرسَل بعد',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} يوم محفوظ دون شبكة لم يُرسَل بعد. إذا سجّلت الخروج الآن، فسيضيع.', one: 'يوم واحد محفوظ دون شبكة لم يُرسَل بعد. إذا سجّلت الخروج الآن، فسيضيع.', two: 'يومان محفوظان دون شبكة لم يُرسَلا بعد. إذا سجّلت الخروج الآن، فسيضيعان.', few: '${n} أيام محفوظة دون شبكة لم تُرسَل بعد. إذا سجّلت الخروج الآن، فستضيع.', many: '${n} يومًا محفوظًا دون شبكة لم تُرسَل بعد. إذا سجّلت الخروج الآن، فستضيع.', other: '${n} يوم محفوظ دون شبكة لم تُرسَل بعد. إذا سجّلت الخروج الآن، فستضيع.', ), 
 			'more.logoutAnyway' => 'تسجيل الخروج',
+			'more.logoutSyncTitle' => 'ليست في حسابك بعد',
+			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} تغيير (الكتاب المقدس، التأملات…) لم يُحفَظ في حسابك بعد. سيُرسَل عند تسجيل دخولك القادم على هذا الهاتف.', one: 'تغيير واحد (الكتاب المقدس، التأملات…) لم يُحفَظ في حسابك بعد. سيُرسَل عند تسجيل دخولك القادم على هذا الهاتف.', two: 'تغييران (الكتاب المقدس، التأملات…) لم يُحفَظا في حسابك بعد. سيُرسَلان عند تسجيل دخولك القادم على هذا الهاتف.', few: '${n} تغييرات (الكتاب المقدس، التأملات…) لم تُحفَظ في حسابك بعد. ستُرسَل عند تسجيل دخولك القادم على هذا الهاتف.', many: '${n} تغييرًا (الكتاب المقدس، التأملات…) لم تُحفَظ في حسابك بعد. ستُرسَل عند تسجيل دخولك القادم على هذا الهاتف.', other: '${n} تغيير (الكتاب المقدس، التأملات…) لم تُحفَظ في حسابك بعد. ستُرسَل عند تسجيل دخولك القادم على هذا الهاتف.', ), 
 			'more.admin' => 'الإدارة',
 			'more.staff' => 'الفريق والأدوار',
 			'more.manageEvents' => 'إدارة الفعاليات',
@@ -7694,10 +7706,10 @@ extension on TranslationsAr {
 			'premium.renewal.line' => ({required Object date, required Object phone}) => 'التجديد التلقائي: طلب الدفع التالي في ${date}، إلى ${phone}.',
 			'premium.renewal.stop' => 'إيقاف التجديد',
 			'premium.renewal.stopTitle' => 'إيقاف التجديد؟',
-			'premium.renewal.stopText' => 'لن يُرسل أي طلب دفع بعد الآن. يستمر Premium حتى نهاية الفترة.',
-			'premium.renewal.stopConfirm' => 'إيقاف',
 			_ => null,
 		} ?? switch (path) {
+			'premium.renewal.stopText' => 'لن يُرسل أي طلب دفع بعد الآن. يستمر Premium حتى نهاية الفترة.',
+			'premium.renewal.stopConfirm' => 'إيقاف',
 			'premium.renewal.stopped' => 'تم إيقاف التجديد التلقائي.',
 			'premium.devCancel' => 'إلغاء الاشتراك (dev)',
 			'premium.devCancelTitle' => 'إلغاء الاشتراك',
@@ -8208,13 +8220,13 @@ extension on TranslationsAr {
 			'bible.concordanceNone' => 'هذه الكلمة غير موجودة في هذه الترجمة.',
 			'bible.exactWord' => 'هذه الكلمة',
 			'bible.startsWith' => 'تبدأ بـ…',
+			_ => null,
+		} ?? switch (path) {
 			'bible.occurrences' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'مرة', two: 'مرتان', few: 'مرات', many: 'مرة', other: 'مرة', zero: 'مرة', ), 
 			'bible.inVerses' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'في آية واحدة', two: 'في آيتين', few: 'في ${n} آيات', many: 'في ${n} آية', other: 'في ${n} آية', zero: 'في ${n} آية', ), 
 			'bible.spread' => 'أين ترد هذه الكلمة',
 			'bible.forms' => 'الصيغ الموجودة',
 			'bible.bookCount' => ({required Object book, required Object n}) => '${book}: ${n}',
-			_ => null,
-		} ?? switch (path) {
 			'bible.allBooks' => 'كل الأسفار',
 			'bible.pickWord' => 'اختر كلمة',
 			'bible.pickWordHelp' => 'يعرض فهرس الكلمات كل آية ترد فيها.',
@@ -8230,8 +8242,6 @@ extension on TranslationsAr {
 			'bible.listen.families.poetic' => 'الأسفار الشعرية',
 			'bible.listen.families.prophets' => 'الأنبياء',
 			'bible.listen.families.gospels' => 'الأناجيل',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.families.apostolic' => 'أعمال الرسل والرسائل',
 			'bible.listen.families.revelation' => 'سفر الرؤيا',
 			'bible.listen.back15' => 'الرجوع 15 ثانية',
@@ -8724,6 +8734,8 @@ extension on TranslationsAr {
 			'teachings.noneDownloaded' => 'لا توجد رسائل محمَّلة. المس سحابة الرسالة لتستمع إليها دون شبكة.',
 			'teachings.more' => 'عرض المزيد',
 			'teachings.offline' => 'لا توجد شبكة: هذه هي الرسائل المحفوظة على هاتفك.',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.play' => 'استمع',
 			'teachings.pause' => 'إيقاف مؤقت',
 			'teachings.heard' => 'تم الاستماع',
@@ -8737,8 +8749,6 @@ extension on TranslationsAr {
 			'teachings.forward15' => 'تقدّم 15 ثانية',
 			'teachings.speed' => ({required Object speed}) => 'السرعة ${speed}',
 			'teachings.recordedOn' => ({required Object date}) => 'رسالة ${date}',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.moreSubtitle' => 'عظات وتعاليم للاستماع',
 			'teachings.closePlayer' => 'إغلاق المشغّل',
 			'teachings.downloadPremium' => 'التنزيل مع Premium',
@@ -8749,20 +8759,17 @@ extension on TranslationsAr {
 			'teachings.yearLabel' => 'السنة',
 			'teachings.allYears' => 'كل السنوات',
 			'teachings.editionLabel' => 'الإصدار',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.allEditions' => 'كل الإصدارات',
 			'teachings.dayLabel' => 'اليوم',
 			'teachings.allDays' => 'كل الأيام',
 			'teachings.dayChip' => ({required Object n}) => 'اليوم ${n}',
 			'teachings.clearFilters' => 'مسح الكل',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.showResults' => 'عرض',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'اليوم ${day}، الرسالة ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} د',
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} س ${m}',
 			'teachings.left' => ({required Object time}) => 'متبقٍ ${time}',
+			'teachings.fresh' => 'جديد',
 			'teachings.nowPlaying' => 'قيد التشغيل',
 			'teachings.resume' => 'متابعة',
 			'teachings.editions' => 'الدورات',
@@ -9241,6 +9248,8 @@ extension on TranslationsAr {
 			'finances.envelopeForm.editTitle' => 'تعديل الظرف',
 			'finances.envelopeForm.nameRequired' => 'أعطِ الظرف اسمًا.',
 			'finances.envelopeForm.category' => 'الفئة',
+			_ => null,
+		} ?? switch (path) {
 			'finances.envelopeForm.suggested' => 'مقترحة حسب الاسم',
 			'finances.envelopeForm.share' => 'المخطط كل شهر',
 			'finances.envelopeForm.sharePercent' => '٪ من الدخل',
@@ -9265,8 +9274,6 @@ extension on TranslationsAr {
 			'finances.advice.sourceWants' => 'المصدر: قاعدة 50/30/20 لـ E. Warren و A. Warren Tyagi، «All Your Worth» (2005).',
 			'finances.advice.sourceFood' => 'معيار شائع، بلا مصدر واحد.',
 			'finances.advice.disclaimer' => 'هذه معايير من مؤلفين، أغلبهم من أمريكا الشمالية: كيِّفها مع واقعك.',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.give' => 'العطاء',
 			'finances.advice.save' => 'الادخار',
 			'finances.advice.live' => 'المعيشة',
@@ -9275,19 +9282,13 @@ extension on TranslationsAr {
 			'finances.advice.rule503020' => 'معيار 50/30/20: 50٪ للحاجات، 30٪ للرغبات، 20٪ للادخار.',
 			'finances.advice.rule101080' => 'معيار 10 · 10 · 80: أعطِ 10٪، ادَّخر 10٪، وعِش بـ 80٪.',
 			'finances.advice.saveMore' => ({required Object percent}) => 'تخطط لادخار أقل من ${percent}: حتى خطوة صغيرة إضافية لها قيمة.',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.understand' => 'افهم هذه المعايير',
 			'finances.advice.offerTitle' => 'خطة مقترحة لدخلك؟',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.offerText' => 'دخلك موزَّع على مظاريفك بحسب معايير معروفة. غيِّر ما تشاء قبل التطبيق.',
 			'finances.advice.offerSee' => 'عرض الخطة المقترحة',
 			'finances.advice.offerLater' => 'لاحقًا',
 			'finances.advice.advisedIntro' => 'طريقة لتوزيع كل دخلك هذا الشهر. غيِّر ما تشاء ثم طبِّق.',
 			'finances.advice.total' => 'المجموع',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.over100' => ({required Object percent}) => 'المجموع يتجاوز 100٪: أنقِص ${percent}.',
 			'finances.advice.apply' => 'تطبيق',
 			'finances.advice.applied' => 'تم تطبيق الخطة',
@@ -9761,6 +9762,8 @@ extension on TranslationsAr {
 			'sheetImport.badRows' => ({required num n, required Object rows}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا أسطر غير مقروءة', one: 'سطر واحد غير مقروء (السطر ${rows}): صحّح التاريخ أو الرقم', two: 'سطران غير مقروءين (السطران ${rows}): صحّح التاريخ أو الرقم', few: '${n} أسطر غير مقروءة (الأسطر ${rows}): صحّح التاريخ أو الرقم', many: '${n} سطرًا غير مقروء (الأسطر ${rows}): صحّح التاريخ أو الرقم', other: '${n} سطر غير مقروء (الأسطر ${rows}): صحّح التاريخ أو الرقم', ), 
 			'sheetImport.unknownColumns' => ({required Object columns}) => 'أعمدة غير معروفة: ${columns}',
 			'sheetImport.run' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'استيراد', one: 'استيراد يوم واحد', two: 'استيراد يومين', few: 'استيراد ${n} أيام', many: 'استيراد ${n} يومًا', other: 'استيراد ${n} يوم', ), 
+			_ => null,
+		} ?? switch (path) {
 			'sheetImport.progress' => ({required Object done, required Object total}) => '${done} من ${total}…',
 			'sheetImport.saved' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لم يُستورد أي يوم.', one: 'تم استيراد يوم واحد.', two: 'تم استيراد يومين.', few: 'تم استيراد ${n} أيام.', many: 'تم استيراد ${n} يومًا.', other: 'تم استيراد ${n} يوم.', ), 
 			'sheetImport.failed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '', one: 'تعذّر حفظ يوم واحد.', two: 'تعذّر حفظ يومين.', few: 'تعذّر حفظ ${n} أيام.', many: 'تعذّر حفظ ${n} يومًا.', other: 'تعذّر حفظ ${n} يوم.', ), 
@@ -9785,8 +9788,6 @@ extension on TranslationsAr {
 			'donation.done' => 'إنهاء',
 			'tour.skip' => 'تخطٍّ',
 			'tour.next' => 'التالي',
-			_ => null,
-		} ?? switch (path) {
 			'tour.done' => 'فهمت',
 			'tour.stepOf' => ({required Object n, required Object total}) => '${n}/${total}',
 			'tour.replay' => 'أعد عرض تقديم الأقسام',
@@ -9795,19 +9796,13 @@ extension on TranslationsAr {
 			'tour.spaces.home' => 'الرئيسية',
 			'tour.spaces.reports' => 'التقرير',
 			'tour.spaces.games' => 'الألعاب',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.bible' => 'الكتاب المقدس',
 			'tour.spaces.you' => 'أنت',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.prayer' => 'الصلاة',
 			'tour.spaces.hymns' => 'الترانيم',
 			'tour.spaces.teachings' => 'التعاليم',
 			'tour.spaces.ministry' => 'خدمتنا',
 			'tour.spaces.events' => 'الفعاليات',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.donate' => 'تقديم عطاء',
 			'tour.spaces.premium' => 'بريميوم',
 			'tour.spaces.documents' => 'مستنداتنا',

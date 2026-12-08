@@ -526,6 +526,10 @@ class _Translations$more$zh extends Translations$more$fr {
 		other: '有 ${n} 天的汇报是在没有网络时保存的，尚未发送。如果现在退出登录，这些汇报将会丢失。',
 	);
 	@override String get logoutAnyway => '仍然退出';
+	@override String get logoutSyncTitle => '尚未保存到你的账户';
+	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '有 ${n} 处更改（圣经、默想…）尚未保存到你的账户。下次你在这部手机上登录时会自动发送。',
+	);
 	@override String get admin => '管理';
 	@override String get staff => '团队与角色';
 	@override String get manageEvents => '管理活动';
@@ -1657,6 +1661,7 @@ class _Translations$teachings$zh extends Translations$teachings$fr {
 	@override String minutes({required Object n}) => '${n} 分钟';
 	@override String hoursMinutes({required Object h, required Object m}) => '${h} 小时 ${m} 分';
 	@override String left({required Object time}) => '剩余 ${time}';
+	@override String get fresh => '新';
 	@override String get nowPlaying => '正在播放';
 	@override String get resume => '继续收听';
 	@override String get editions => '届次';
@@ -6508,6 +6513,8 @@ extension on TranslationsZh {
 			'more.logoutPendingTitle' => '还有未发送的汇报',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '有 ${n} 天的汇报是在没有网络时保存的，尚未发送。如果现在退出登录，这些汇报将会丢失。', ), 
 			'more.logoutAnyway' => '仍然退出',
+			'more.logoutSyncTitle' => '尚未保存到你的账户',
+			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '有 ${n} 处更改（圣经、默想…）尚未保存到你的账户。下次你在这部手机上登录时会自动发送。', ), 
 			'more.admin' => '管理',
 			'more.staff' => '团队与角色',
 			'more.manageEvents' => '管理活动',
@@ -7000,10 +7007,10 @@ extension on TranslationsZh {
 			'premium.renewal.line' => ({required Object date, required Object phone}) => '自动续订：下一笔付款请求将于 ${date} 发送到 ${phone}。',
 			'premium.renewal.stop' => '停止续订',
 			'premium.renewal.stopTitle' => '停止续订？',
-			'premium.renewal.stopText' => '将不再发送任何付款请求。Premium 将持续到本期结束。',
-			'premium.renewal.stopConfirm' => '停止',
 			_ => null,
 		} ?? switch (path) {
+			'premium.renewal.stopText' => '将不再发送任何付款请求。Premium 将持续到本期结束。',
+			'premium.renewal.stopConfirm' => '停止',
 			'premium.renewal.stopped' => '自动续订已停止。',
 			'premium.devCancel' => '取消订阅 (dev)',
 			'premium.devCancelTitle' => '取消订阅',
@@ -7514,13 +7521,13 @@ extension on TranslationsZh {
 			'bible.concordanceNone' => '这本圣经中没有这个词。',
 			'bible.exactWord' => '这个词',
 			'bible.startsWith' => '开头为…',
+			_ => null,
+		} ?? switch (path) {
 			'bible.occurrences' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '次', ), 
 			'bible.inVerses' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '出现在 ${n} 节经文中', ), 
 			'bible.spread' => '这个词出现的位置',
 			'bible.forms' => '找到的形式',
 			'bible.bookCount' => ({required Object book, required Object n}) => '${book}：${n}',
-			_ => null,
-		} ?? switch (path) {
 			'bible.allBooks' => '所有书卷',
 			'bible.pickWord' => '选择一个词',
 			'bible.pickWordHelp' => '经文汇编会列出它出现的每一节经文。',
@@ -7536,8 +7543,6 @@ extension on TranslationsZh {
 			'bible.listen.families.poetic' => '诗歌智慧书',
 			'bible.listen.families.prophets' => '先知书',
 			'bible.listen.families.gospels' => '福音书',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.families.apostolic' => '使徒行传与书信',
 			'bible.listen.families.revelation' => '启示录',
 			'bible.listen.back15' => '后退 15 秒',
@@ -8030,6 +8035,8 @@ extension on TranslationsZh {
 			'teachings.noneDownloaded' => '还没有下载信息。点信息旁的云朵，即可离线收听。',
 			'teachings.more' => '查看更多',
 			'teachings.offline' => '没有网络：这是保存在手机上的信息。',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.play' => '收听',
 			'teachings.pause' => '暂停',
 			'teachings.heard' => '已听完',
@@ -8043,8 +8050,6 @@ extension on TranslationsZh {
 			'teachings.forward15' => '前进 15 秒',
 			'teachings.speed' => ({required Object speed}) => '速度 ${speed}',
 			'teachings.recordedOn' => ({required Object date}) => '${date} 的信息',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.moreSubtitle' => '可收听的讲道与教导',
 			'teachings.closePlayer' => '关闭播放器',
 			'teachings.downloadPremium' => '使用 Premium 下载',
@@ -8055,20 +8060,17 @@ extension on TranslationsZh {
 			'teachings.yearLabel' => '年份',
 			'teachings.allYears' => '所有年份',
 			'teachings.editionLabel' => '届次',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.allEditions' => '所有届次',
 			'teachings.dayLabel' => '天',
 			'teachings.allDays' => '所有天',
 			'teachings.dayChip' => ({required Object n}) => '第 ${n} 天',
 			'teachings.clearFilters' => '全部清除',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.showResults' => '显示',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => '第 ${day} 天，第 ${n} 篇',
 			'teachings.minutes' => ({required Object n}) => '${n} 分钟',
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} 小时 ${m} 分',
 			'teachings.left' => ({required Object time}) => '剩余 ${time}',
+			'teachings.fresh' => '新',
 			'teachings.nowPlaying' => '正在播放',
 			'teachings.resume' => '继续收听',
 			'teachings.editions' => '届次',
@@ -8547,6 +8549,8 @@ extension on TranslationsZh {
 			'finances.envelopeForm.editTitle' => '修改信封',
 			'finances.envelopeForm.nameRequired' => '请给信封起个名字。',
 			'finances.envelopeForm.category' => '类别',
+			_ => null,
+		} ?? switch (path) {
 			'finances.envelopeForm.suggested' => '根据名称建议',
 			'finances.envelopeForm.share' => '每月计划',
 			'finances.envelopeForm.sharePercent' => '收入的百分比',
@@ -8571,8 +8575,6 @@ extension on TranslationsZh {
 			'finances.advice.sourceWants' => '来源：E. Warren 与 A. Warren Tyagi 的 50/30/20 法则，《All Your Worth》（2005）。',
 			'finances.advice.sourceFood' => '常见的参考值，没有单一来源。',
 			'finances.advice.disclaimer' => '这些是作者们的参考值，多来自北美：请按你的实际情况调整。',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.give' => '奉献',
 			'finances.advice.save' => '储蓄',
 			'finances.advice.live' => '生活',
@@ -8581,19 +8583,13 @@ extension on TranslationsZh {
 			'finances.advice.rule503020' => '50/30/20 参考值：50% 用于需要，30% 用于想要，20% 用于储蓄。',
 			'finances.advice.rule101080' => '10 · 10 · 80 参考值：奉献 10%，储蓄 10%，用 80% 生活。',
 			'finances.advice.saveMore' => ({required Object percent}) => '你计划的储蓄不到 ${percent}：多迈一小步也有意义。',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.understand' => '了解这些参考值',
 			'finances.advice.offerTitle' => '为你的收入做一份建议计划？',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.offerText' => '按公认的参考值，把你的收入分到各个信封。应用之前，你可以随意修改。',
 			'finances.advice.offerSee' => '查看建议计划',
 			'finances.advice.offerLater' => '以后再说',
 			'finances.advice.advisedIntro' => '这是分配本月全部收入的一种方式。先改成你想要的，再应用。',
 			'finances.advice.total' => '合计',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.over100' => ({required Object percent}) => '合计超过 100%：请减去 ${percent}。',
 			'finances.advice.apply' => '应用',
 			'finances.advice.applied' => '计划已应用',
@@ -9067,6 +9063,8 @@ extension on TranslationsZh {
 			'sheetImport.future' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 行在未来，已忽略', ), 
 			'sheetImport.badRows' => ({required num n, required Object rows}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 行无法读取（第 ${rows} 行）：请更正日期或数字', ), 
 			'sheetImport.unknownColumns' => ({required Object columns}) => '无法识别的列：${columns}',
+			_ => null,
+		} ?? switch (path) {
 			'sheetImport.run' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '导入 ${n} 天', ), 
 			'sheetImport.progress' => ({required Object done, required Object total}) => '${done} / ${total}…',
 			'sheetImport.saved' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '已导入 ${n} 天。', ), 
@@ -9091,8 +9089,6 @@ extension on TranslationsZh {
 			'donation.verse' => '“捐得乐意的人是神所喜爱的。”（哥林多后书 9:7）',
 			'donation.done' => '完成',
 			'tour.skip' => '跳过',
-			_ => null,
-		} ?? switch (path) {
 			'tour.next' => '下一步',
 			'tour.done' => '知道了',
 			'tour.stepOf' => ({required Object n, required Object total}) => '${n}/${total}',
@@ -9101,19 +9097,13 @@ extension on TranslationsZh {
 			'tour.replayed' => '好的：下次打开时，每个板块都会再次介绍自己。',
 			'tour.spaces.home' => '首页',
 			'tour.spaces.reports' => '汇报',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.games' => '游戏',
 			'tour.spaces.bible' => '圣经',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.you' => '你',
 			'tour.spaces.prayer' => '祷告',
 			'tour.spaces.hymns' => '诗歌',
 			'tour.spaces.teachings' => '教导',
 			'tour.spaces.ministry' => '我们的事工',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.events' => '活动',
 			'tour.spaces.donate' => '奉献',
 			'tour.spaces.premium' => 'Premium',

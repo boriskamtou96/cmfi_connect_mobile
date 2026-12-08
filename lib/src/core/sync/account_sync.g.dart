@@ -195,7 +195,7 @@ final class AccountSyncProvider extends $NotifierProvider<AccountSync, int> {
   }
 }
 
-String _$accountSyncHash() => r'976322adfcd69452944dfb04bf9ec4db6a6ad65e';
+String _$accountSyncHash() => r'7133ff9eaf52cc68b1efa79bc31599bea20e91fb';
 
 /// Keeps the member's data on their account (docs/superpowers/specs/
 /// 2026-12-08-sync-compte-design.md): each feature writes on the phone

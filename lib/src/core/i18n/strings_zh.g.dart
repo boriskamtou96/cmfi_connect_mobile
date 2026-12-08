@@ -2023,6 +2023,8 @@ class _Translations$finances$zh extends Translations$finances$fr {
 	@override String get flowSaved => '存下';
 	@override String get flowBalance => '本月剩余';
 	@override String get flowOver => '本月支出多于收入。';
+	@override String flowPlanned({required Object amount}) => '计划 ${amount}';
+	@override String get flowPlanHint => '计划只是预算，不会自动记账：点按「我的本月计划」中的一行，记下你奉献、支出或存下的金额。';
 	@override String get flowTrend => '最近几个月';
 	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}：收入 ${incoming}，支出 ${outgoing}';
 	@override String get titheDoneTitle => '什一奉献已全部献上！';
@@ -4343,6 +4345,9 @@ class _Translations$finances$envelopeForm$zh extends Translations$finances$envel
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
+	@override String menu({required Object name}) => '“${name}”的选项';
+	@override String get edit => '修改';
+	@override String get remove => '删除';
 	@override String get addTitle => '新信封';
 	@override String get editTitle => '修改信封';
 	@override String get nameRequired => '请给信封起个名字。';
@@ -4356,10 +4361,10 @@ class _Translations$finances$envelopeForm$zh extends Translations$finances$envel
 	@override String get amountLabel => '每月金额';
 	@override String get manualHint => '由你自己逐月填写计划金额。';
 	@override String get noIncomeWorth => '金额会随你每月的收入而定。';
-	@override String get archive => '归档信封';
-	@override String archiveConfirm({required Object name}) => '归档“${name}”？';
-	@override String get archiveText => '它的支出仍留在各自的月份，以后不再提供选择。';
-	@override String get archived => '信封已归档';
+	@override String get archive => '删除信封';
+	@override String archiveConfirm({required Object name}) => '删除“${name}”？';
+	@override String get archiveText => '已记下的支出仍留在各自的月份，以后不再提供选择。';
+	@override String get archived => '信封已删除';
 	@override String get saved => '信封已保存';
 	@override String get pastHint => '过去的月份保留原来的计划。';
 }
@@ -8286,6 +8291,8 @@ extension on TranslationsZh {
 			'finances.flowSaved' => '存下',
 			'finances.flowBalance' => '本月剩余',
 			'finances.flowOver' => '本月支出多于收入。',
+			'finances.flowPlanned' => ({required Object amount}) => '计划 ${amount}',
+			'finances.flowPlanHint' => '计划只是预算，不会自动记账：点按「我的本月计划」中的一行，记下你奉献、支出或存下的金额。',
 			'finances.flowTrend' => '最近几个月',
 			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}：收入 ${incoming}，支出 ${outgoing}',
 			'finances.titheDoneTitle' => '什一奉献已全部献上！',
@@ -8439,6 +8446,9 @@ extension on TranslationsZh {
 			'finances.plan.percentInvalid' => '0 到 100 之间。',
 			'finances.plan.percentSaved' => '百分比已保存',
 			'finances.plan.monthSaved' => '本月金额已保存',
+			'finances.envelopeForm.menu' => ({required Object name}) => '“${name}”的选项',
+			'finances.envelopeForm.edit' => '修改',
+			'finances.envelopeForm.remove' => '删除',
 			'finances.envelopeForm.addTitle' => '新信封',
 			'finances.envelopeForm.editTitle' => '修改信封',
 			'finances.envelopeForm.nameRequired' => '请给信封起个名字。',
@@ -8452,10 +8462,10 @@ extension on TranslationsZh {
 			'finances.envelopeForm.amountLabel' => '每月金额',
 			'finances.envelopeForm.manualHint' => '由你自己逐月填写计划金额。',
 			'finances.envelopeForm.noIncomeWorth' => '金额会随你每月的收入而定。',
-			'finances.envelopeForm.archive' => '归档信封',
-			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => '归档“${name}”？',
-			'finances.envelopeForm.archiveText' => '它的支出仍留在各自的月份，以后不再提供选择。',
-			'finances.envelopeForm.archived' => '信封已归档',
+			'finances.envelopeForm.archive' => '删除信封',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => '删除“${name}”？',
+			'finances.envelopeForm.archiveText' => '已记下的支出仍留在各自的月份，以后不再提供选择。',
+			'finances.envelopeForm.archived' => '信封已删除',
 			'finances.envelopeForm.saved' => '信封已保存',
 			'finances.envelopeForm.pastHint' => '过去的月份保留原来的计划。',
 			'finances.advice.benchmarkMax' => ({required Object percent}) => '参考值：最多占收入的 ${percent}。',
@@ -8475,13 +8485,13 @@ extension on TranslationsZh {
 			'finances.advice.rule503020' => '50/30/20 参考值：50% 用于需要，30% 用于想要，20% 用于储蓄。',
 			'finances.advice.rule101080' => '10 · 10 · 80 参考值：奉献 10%，储蓄 10%，用 80% 生活。',
 			'finances.advice.saveMore' => ({required Object percent}) => '你计划的储蓄不到 ${percent}：多迈一小步也有意义。',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.understand' => '了解这些参考值',
 			'finances.advice.offerTitle' => '为你的收入做一份建议计划？',
 			'finances.advice.offerText' => '按公认的参考值，把你的收入分到各个信封。应用之前，你可以随意修改。',
 			'finances.advice.offerSee' => '查看建议计划',
 			'finances.advice.offerLater' => '以后再说',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.advisedIntro' => '这是分配本月全部收入的一种方式。先改成你想要的，再应用。',
 			'finances.advice.total' => '合计',
 			'finances.advice.over100' => ({required Object percent}) => '合计超过 100%：请减去 ${percent}。',
@@ -8989,13 +8999,13 @@ extension on TranslationsZh {
 			'tour.replayed' => '好的：下次打开时，每个板块都会再次介绍自己。',
 			'tour.spaces.home' => '首页',
 			'tour.spaces.reports' => '汇报',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.games' => '游戏',
 			'tour.spaces.bible' => '圣经',
 			'tour.spaces.you' => '你',
 			'tour.spaces.prayer' => '祷告',
 			'tour.spaces.hymns' => '诗歌',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.teachings' => '教导',
 			'tour.spaces.ministry' => '我们的事工',
 			'tour.spaces.events' => '活动',

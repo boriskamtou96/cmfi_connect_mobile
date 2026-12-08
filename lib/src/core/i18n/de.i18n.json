@@ -3059,6 +3059,8 @@
     "flowSaved": "Zurückgelegt",
     "flowBalance": "Übrig in diesem Monat",
     "flowOver": "Diesen Monat ging mehr hinaus als herein.",
+    "flowPlanned": "von {amount} geplant",
+    "flowPlanHint": "Dein Plan sieht vor, trägt aber nichts ein: Tippe auf eine Zeile von „Mein Plan für den Monat“, um einzutragen, was du gegeben, ausgegeben oder zurückgelegt hast.",
     "flowTrend": "Die letzten Monate",
     "flowColumn": "{month}: Einnahmen {incoming}, Ausgaben {outgoing}",
     "titheDoneTitle": "Den ganzen Zehnten gegeben!",
@@ -3236,6 +3238,9 @@
       "monthSaved": "Betrag des Monats gespeichert"
     },
     "envelopeForm": {
+      "menu": "Optionen für „{name}“",
+      "edit": "Bearbeiten",
+      "remove": "Löschen",
       "addTitle": "Neuer Umschlag",
       "editTitle": "Umschlag bearbeiten",
       "nameRequired": "Gib dem Umschlag einen Namen.",
@@ -3249,10 +3254,10 @@
       "amountLabel": "Betrag jeden Monat",
       "manualHint": "Du trägst den geplanten Betrag selbst ein, Monat für Monat.",
       "noIncomeWorth": "Der Betrag folgt deinem Einkommen jedes Monats.",
-      "archive": "Umschlag archivieren",
-      "archiveConfirm": "„{name}“ archivieren?",
-      "archiveText": "Seine Ausgaben bleiben in ihren Monaten. Er wird nicht mehr angeboten.",
-      "archived": "Umschlag archiviert",
+      "archive": "Umschlag löschen",
+      "archiveConfirm": "„{name}“ löschen?",
+      "archiveText": "Bereits eingetragene Ausgaben bleiben in ihren Monaten. Er wird nicht mehr angeboten.",
+      "archived": "Umschlag gelöscht",
       "saved": "Umschlag gespeichert",
       "pastHint": "Vergangene Monate behalten, was sie geplant hatten."
     },

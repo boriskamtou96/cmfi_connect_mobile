@@ -2104,6 +2104,8 @@ class _Translations$finances$en extends Translations$finances$fr {
 	@override String get flowSaved => 'Set aside';
 	@override String get flowBalance => 'Left this month';
 	@override String get flowOver => 'More went out than came in this month.';
+	@override String flowPlanned({required Object amount}) => 'of ${amount} planned';
+	@override String get flowPlanHint => 'Your plan sets amounts aside but records nothing: tap a line of “My plan for the month” to note what you gave, spent or saved.';
 	@override String get flowTrend => 'Recent months';
 	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: in ${incoming}, out ${outgoing}';
 	@override String get titheDoneTitle => 'Whole tithe given!';
@@ -4469,6 +4471,9 @@ class _Translations$finances$envelopeForm$en extends Translations$finances$envel
 	final TranslationsEn _root; // ignore: unused_field
 
 	// Translations
+	@override String menu({required Object name}) => 'Options for “${name}”';
+	@override String get edit => 'Edit';
+	@override String get remove => 'Delete';
 	@override String get addTitle => 'New envelope';
 	@override String get editTitle => 'Edit the envelope';
 	@override String get nameRequired => 'Give the envelope a name.';
@@ -4482,10 +4487,10 @@ class _Translations$finances$envelopeForm$en extends Translations$finances$envel
 	@override String get amountLabel => 'Amount each month';
 	@override String get manualHint => 'You write the planned amount yourself, month by month.';
 	@override String get noIncomeWorth => 'The amount will follow your income each month.';
-	@override String get archive => 'Archive the envelope';
-	@override String archiveConfirm({required Object name}) => 'Archive “${name}”?';
-	@override String get archiveText => 'Its expenses stay in their months. It won\'t be offered any more.';
-	@override String get archived => 'Envelope archived';
+	@override String get archive => 'Delete the envelope';
+	@override String archiveConfirm({required Object name}) => 'Delete “${name}”?';
+	@override String get archiveText => 'Expenses already noted stay in their months. It won\'t be offered any more.';
+	@override String get archived => 'Envelope deleted';
 	@override String get saved => 'Envelope saved';
 	@override String get pastHint => 'Past months keep what they planned.';
 }
@@ -8438,6 +8443,8 @@ extension on TranslationsEn {
 			'finances.flowSaved' => 'Set aside',
 			'finances.flowBalance' => 'Left this month',
 			'finances.flowOver' => 'More went out than came in this month.',
+			'finances.flowPlanned' => ({required Object amount}) => 'of ${amount} planned',
+			'finances.flowPlanHint' => 'Your plan sets amounts aside but records nothing: tap a line of “My plan for the month” to note what you gave, spent or saved.',
 			'finances.flowTrend' => 'Recent months',
 			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: in ${incoming}, out ${outgoing}',
 			'finances.titheDoneTitle' => 'Whole tithe given!',
@@ -8591,6 +8598,9 @@ extension on TranslationsEn {
 			'finances.plan.percentInvalid' => 'Between 0 and 100.',
 			'finances.plan.percentSaved' => 'Percentage saved',
 			'finances.plan.monthSaved' => 'Month\'s amount saved',
+			'finances.envelopeForm.menu' => ({required Object name}) => 'Options for “${name}”',
+			'finances.envelopeForm.edit' => 'Edit',
+			'finances.envelopeForm.remove' => 'Delete',
 			'finances.envelopeForm.addTitle' => 'New envelope',
 			'finances.envelopeForm.editTitle' => 'Edit the envelope',
 			'finances.envelopeForm.nameRequired' => 'Give the envelope a name.',
@@ -8604,10 +8614,10 @@ extension on TranslationsEn {
 			'finances.envelopeForm.amountLabel' => 'Amount each month',
 			'finances.envelopeForm.manualHint' => 'You write the planned amount yourself, month by month.',
 			'finances.envelopeForm.noIncomeWorth' => 'The amount will follow your income each month.',
-			'finances.envelopeForm.archive' => 'Archive the envelope',
-			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => 'Archive “${name}”?',
-			'finances.envelopeForm.archiveText' => 'Its expenses stay in their months. It won\'t be offered any more.',
-			'finances.envelopeForm.archived' => 'Envelope archived',
+			'finances.envelopeForm.archive' => 'Delete the envelope',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => 'Delete “${name}”?',
+			'finances.envelopeForm.archiveText' => 'Expenses already noted stay in their months. It won\'t be offered any more.',
+			'finances.envelopeForm.archived' => 'Envelope deleted',
 			'finances.envelopeForm.saved' => 'Envelope saved',
 			'finances.envelopeForm.pastHint' => 'Past months keep what they planned.',
 			'finances.advice.benchmarkMax' => ({required Object percent}) => 'Benchmark: ${percent} of your income at most.',
@@ -8627,13 +8637,13 @@ extension on TranslationsEn {
 			'finances.advice.rule503020' => '50/30/20 benchmark: 50% for needs, 30% for wants, 20% for savings.',
 			'finances.advice.rule101080' => '10 · 10 · 80 benchmark: give 10%, save 10%, live on 80%.',
 			'finances.advice.saveMore' => ({required Object percent}) => 'You plan to save less than ${percent}: even one small step more counts.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.understand' => 'Understand these benchmarks',
 			'finances.advice.offerTitle' => 'An advised plan for your income?',
 			'finances.advice.offerText' => 'Your income shared between your envelopes, following recognised benchmarks. You change what you want before applying.',
 			'finances.advice.offerSee' => 'See the advised plan',
 			'finances.advice.offerLater' => 'Later',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.advisedIntro' => 'One way to share the whole income of the month. Change what you want, then apply.',
 			'finances.advice.total' => 'Total',
 			'finances.advice.over100' => ({required Object percent}) => 'The total is above 100%: take off ${percent}.',
@@ -9141,13 +9151,13 @@ extension on TranslationsEn {
 			'tour.stepOf' => ({required Object n, required Object total}) => '${n}/${total}',
 			'tour.replay' => 'Show the space tours again',
 			'tour.replayText' => 'Each space introduces itself again',
+			_ => null,
+		} ?? switch (path) {
 			'tour.replayed' => 'Done: each space will introduce itself again on your next visit.',
 			'tour.spaces.home' => 'Home',
 			'tour.spaces.reports' => 'Report',
 			'tour.spaces.games' => 'Games',
 			'tour.spaces.bible' => 'Bible',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.you' => 'You',
 			'tour.spaces.prayer' => 'Prayer',
 			'tour.spaces.hymns' => 'Hymns',

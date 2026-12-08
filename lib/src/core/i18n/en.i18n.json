@@ -3060,6 +3060,8 @@
     "flowSaved": "Set aside",
     "flowBalance": "Left this month",
     "flowOver": "More went out than came in this month.",
+    "flowPlanned": "of {amount} planned",
+    "flowPlanHint": "Your plan sets amounts aside but records nothing: tap a line of “My plan for the month” to note what you gave, spent or saved.",
     "flowTrend": "Recent months",
     "flowColumn": "{month}: in {incoming}, out {outgoing}",
     "titheDoneTitle": "Whole tithe given!",
@@ -3237,6 +3239,9 @@
       "monthSaved": "Month's amount saved"
     },
     "envelopeForm": {
+      "menu": "Options for “{name}”",
+      "edit": "Edit",
+      "remove": "Delete",
       "addTitle": "New envelope",
       "editTitle": "Edit the envelope",
       "nameRequired": "Give the envelope a name.",
@@ -3250,10 +3255,10 @@
       "amountLabel": "Amount each month",
       "manualHint": "You write the planned amount yourself, month by month.",
       "noIncomeWorth": "The amount will follow your income each month.",
-      "archive": "Archive the envelope",
-      "archiveConfirm": "Archive “{name}”?",
-      "archiveText": "Its expenses stay in their months. It won't be offered any more.",
-      "archived": "Envelope archived",
+      "archive": "Delete the envelope",
+      "archiveConfirm": "Delete “{name}”?",
+      "archiveText": "Expenses already noted stay in their months. It won't be offered any more.",
+      "archived": "Envelope deleted",
       "saved": "Envelope saved",
       "pastHint": "Past months keep what they planned."
     },

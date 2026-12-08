@@ -2949,6 +2949,8 @@
     "flowSaved": "存下",
     "flowBalance": "本月剩余",
     "flowOver": "本月支出多于收入。",
+    "flowPlanned": "计划 {amount}",
+    "flowPlanHint": "计划只是预算，不会自动记账：点按「我的本月计划」中的一行，记下你奉献、支出或存下的金额。",
     "flowTrend": "最近几个月",
     "flowColumn": "{month}：收入 {incoming}，支出 {outgoing}",
     "titheDoneTitle": "什一奉献已全部献上！",
@@ -3125,6 +3127,9 @@
       "monthSaved": "本月金额已保存"
     },
     "envelopeForm": {
+      "menu": "“{name}”的选项",
+      "edit": "修改",
+      "remove": "删除",
       "addTitle": "新信封",
       "editTitle": "修改信封",
       "nameRequired": "请给信封起个名字。",
@@ -3138,10 +3143,10 @@
       "amountLabel": "每月金额",
       "manualHint": "由你自己逐月填写计划金额。",
       "noIncomeWorth": "金额会随你每月的收入而定。",
-      "archive": "归档信封",
-      "archiveConfirm": "归档“{name}”？",
-      "archiveText": "它的支出仍留在各自的月份，以后不再提供选择。",
-      "archived": "信封已归档",
+      "archive": "删除信封",
+      "archiveConfirm": "删除“{name}”？",
+      "archiveText": "已记下的支出仍留在各自的月份，以后不再提供选择。",
+      "archived": "信封已删除",
       "saved": "信封已保存",
       "pastHint": "过去的月份保留原来的计划。"
     },

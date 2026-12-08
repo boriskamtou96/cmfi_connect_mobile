@@ -5,6 +5,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_tones.dart';
+import '../../../../core/widgets/adaptive_menus.dart';
 import '../../../../core/widgets/animated_progress_bar.dart';
 import '../../../../core/widgets/motion.dart';
 import '../../domain/finance.dart';
@@ -117,6 +118,8 @@ class PlanCard extends StatelessWidget {
     required this.onLine,
     required this.envelopeForm,
     required this.onAdvised,
+    this.onEditEnvelope,
+    this.onRemoveEnvelope,
     this.overview,
     super.key,
   });
@@ -134,8 +137,21 @@ class PlanCard extends StatelessWidget {
   final Widget envelopeForm;
   final VoidCallback onAdvised;
 
+  /// The ⋮ of an envelope line: change it, delete it. The tithe, the
+  /// offering and the savings are part of every plan and have none.
+  final ValueChanged<EnvelopeMonth>? onEditEnvelope;
+  final ValueChanged<EnvelopeMonth>? onRemoveEnvelope;
+
   /// Under the title: the plan in three parts, against the benchmarks.
   final Widget? overview;
+
+  Widget? _envelopeMenu(BuildContext context, EnvelopeMonth? envelope) =>
+      _envelopeMenuOf(
+        context,
+        envelope,
+        onEdit: onEditEnvelope,
+        onRemove: onRemoveEnvelope,
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -186,6 +202,7 @@ class PlanCard extends StatelessWidget {
               onTap: (line.envelope?.archived ?? false)
                   ? null
                   : () => onLine(line),
+              menu: _envelopeMenu(context, line.envelope),
             ),
           if (hasIncome) ...[
             const Divider(height: AppSpacing.xl),
@@ -244,6 +261,47 @@ class PlanCard extends StatelessWidget {
   }
 }
 
+enum _EnvelopeAction { edit, remove }
+
+/// The ⋮ of an envelope that is not archived; null for the other lines.
+Widget? _envelopeMenuOf(
+  BuildContext context,
+  EnvelopeMonth? envelope, {
+  required ValueChanged<EnvelopeMonth>? onEdit,
+  required ValueChanged<EnvelopeMonth>? onRemove,
+}) {
+  if (envelope == null ||
+      envelope.archived ||
+      (onEdit == null && onRemove == null)) {
+    return null;
+  }
+  final f = context.t.finances.envelopeForm;
+  return AdaptiveMenuButton<_EnvelopeAction>(
+    key: ValueKey('envelope-menu-${envelope.id}'),
+    tooltip: f.menu(name: envelope.name),
+    title: envelope.name,
+    actions: [
+      if (onEdit != null)
+        AdaptiveAction(
+          value: _EnvelopeAction.edit,
+          label: f.edit,
+          icon: AppIcons.edit,
+        ),
+      if (onRemove != null)
+        AdaptiveAction(
+          value: _EnvelopeAction.remove,
+          label: f.remove,
+          icon: AppIcons.delete,
+          destructive: true,
+        ),
+    ],
+    onSelected: (action) => switch (action) {
+      _EnvelopeAction.edit => onEdit!(envelope),
+      _EnvelopeAction.remove => onRemove!(envelope),
+    },
+  );
+}
+
 /// « Note ton revenu : ton plan se remplit tout seul. »
 class _Invitation extends StatelessWidget {
   const _Invitation({required this.text});
@@ -286,6 +344,7 @@ class _PlanRow extends StatelessWidget {
     required this.money,
     required this.warned,
     required this.onTap,
+    this.menu,
     super.key,
   });
 
@@ -293,6 +352,9 @@ class _PlanRow extends StatelessWidget {
   final String Function(int minor) money;
   final bool warned;
   final VoidCallback? onTap;
+
+  /// At the end of the line: the ⋮ of an envelope.
+  final Widget? menu;
 
   static const _icon = 36.0;
 
@@ -421,6 +483,7 @@ class _PlanRow extends StatelessWidget {
                   ],
                 ),
               ),
+              ?menu,
             ],
           ),
         ),

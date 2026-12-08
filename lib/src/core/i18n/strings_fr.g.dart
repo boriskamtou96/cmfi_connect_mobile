@@ -4549,6 +4549,12 @@ class Translations$finances$fr {
 	/// fr: 'Tes sorties dépassent tes entrées ce mois.'
 	String get flowOver => 'Tes sorties dépassent tes entrées ce mois.';
 
+	/// fr: 'sur {amount} prévus'
+	String flowPlanned({required Object amount}) => 'sur ${amount} prévus';
+
+	/// fr: 'Ton plan prévoit, il n'enregistre rien : touche une ligne de « Mon plan du mois » pour noter ce que tu as donné, dépensé ou mis de côté.'
+	String get flowPlanHint => 'Ton plan prévoit, il n\'enregistre rien : touche une ligne de « Mon plan du mois » pour noter ce que tu as donné, dépensé ou mis de côté.';
+
 	/// fr: 'Ces derniers mois'
 	String get flowTrend => 'Ces derniers mois';
 
@@ -9453,6 +9459,15 @@ class Translations$finances$envelopeForm$fr {
 
 	// Translations
 
+	/// fr: 'Options de « {name} »'
+	String menu({required Object name}) => 'Options de « ${name} »';
+
+	/// fr: 'Modifier'
+	String get edit => 'Modifier';
+
+	/// fr: 'Supprimer'
+	String get remove => 'Supprimer';
+
 	/// fr: 'Nouvelle enveloppe'
 	String get addTitle => 'Nouvelle enveloppe';
 
@@ -9492,17 +9507,17 @@ class Translations$finances$envelopeForm$fr {
 	/// fr: 'Le montant suivra ton revenu de chaque mois.'
 	String get noIncomeWorth => 'Le montant suivra ton revenu de chaque mois.';
 
-	/// fr: 'Archiver l'enveloppe'
-	String get archive => 'Archiver l\'enveloppe';
+	/// fr: 'Supprimer l'enveloppe'
+	String get archive => 'Supprimer l\'enveloppe';
 
-	/// fr: 'Archiver « {name} » ?'
-	String archiveConfirm({required Object name}) => 'Archiver « ${name} » ?';
+	/// fr: 'Supprimer « {name} » ?'
+	String archiveConfirm({required Object name}) => 'Supprimer « ${name} » ?';
 
-	/// fr: 'Ses dépenses restent dans leurs mois. Elle ne sera plus proposée.'
-	String get archiveText => 'Ses dépenses restent dans leurs mois. Elle ne sera plus proposée.';
+	/// fr: 'Les dépenses déjà notées restent dans leurs mois. Elle ne sera plus proposée.'
+	String get archiveText => 'Les dépenses déjà notées restent dans leurs mois. Elle ne sera plus proposée.';
 
-	/// fr: 'Enveloppe archivée'
-	String get archived => 'Enveloppe archivée';
+	/// fr: 'Enveloppe supprimée'
+	String get archived => 'Enveloppe supprimée';
 
 	/// fr: 'Enveloppe enregistrée'
 	String get saved => 'Enveloppe enregistrée';
@@ -14317,6 +14332,8 @@ extension on Translations {
 			'finances.flowSaved' => 'Mis de côté',
 			'finances.flowBalance' => 'Reste ce mois',
 			'finances.flowOver' => 'Tes sorties dépassent tes entrées ce mois.',
+			'finances.flowPlanned' => ({required Object amount}) => 'sur ${amount} prévus',
+			'finances.flowPlanHint' => 'Ton plan prévoit, il n\'enregistre rien : touche une ligne de « Mon plan du mois » pour noter ce que tu as donné, dépensé ou mis de côté.',
 			'finances.flowTrend' => 'Ces derniers mois',
 			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month} : entrées ${incoming}, sorties ${outgoing}',
 			'finances.titheDoneTitle' => 'Dîme rendue en entier !',
@@ -14470,6 +14487,9 @@ extension on Translations {
 			'finances.plan.percentInvalid' => 'Entre 0 et 100.',
 			'finances.plan.percentSaved' => 'Pourcentage enregistré',
 			'finances.plan.monthSaved' => 'Montant du mois enregistré',
+			'finances.envelopeForm.menu' => ({required Object name}) => 'Options de « ${name} »',
+			'finances.envelopeForm.edit' => 'Modifier',
+			'finances.envelopeForm.remove' => 'Supprimer',
 			'finances.envelopeForm.addTitle' => 'Nouvelle enveloppe',
 			'finances.envelopeForm.editTitle' => 'Modifier l\'enveloppe',
 			'finances.envelopeForm.nameRequired' => 'Donne un nom à l\'enveloppe.',
@@ -14483,10 +14503,10 @@ extension on Translations {
 			'finances.envelopeForm.amountLabel' => 'Montant de chaque mois',
 			'finances.envelopeForm.manualHint' => 'Tu écris toi-même le montant prévu, mois par mois.',
 			'finances.envelopeForm.noIncomeWorth' => 'Le montant suivra ton revenu de chaque mois.',
-			'finances.envelopeForm.archive' => 'Archiver l\'enveloppe',
-			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => 'Archiver « ${name} » ?',
-			'finances.envelopeForm.archiveText' => 'Ses dépenses restent dans leurs mois. Elle ne sera plus proposée.',
-			'finances.envelopeForm.archived' => 'Enveloppe archivée',
+			'finances.envelopeForm.archive' => 'Supprimer l\'enveloppe',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => 'Supprimer « ${name} » ?',
+			'finances.envelopeForm.archiveText' => 'Les dépenses déjà notées restent dans leurs mois. Elle ne sera plus proposée.',
+			'finances.envelopeForm.archived' => 'Enveloppe supprimée',
 			'finances.envelopeForm.saved' => 'Enveloppe enregistrée',
 			'finances.envelopeForm.pastHint' => 'Les mois passés gardent ce qu\'ils prévoyaient.',
 			'finances.advice.benchmarkMax' => ({required Object percent}) => 'Repère : ${percent} au plus de ton revenu.',
@@ -14506,13 +14526,13 @@ extension on Translations {
 			'finances.advice.rule503020' => 'Repère 50/30/20 : 50 % pour les besoins, 30 % pour les envies, 20 % pour l\'épargne.',
 			'finances.advice.rule101080' => 'Repère 10 · 10 · 80 : donner 10 %, épargner 10 %, vivre avec 80 %.',
 			'finances.advice.saveMore' => ({required Object percent}) => 'Tu prévois d\'épargner moins de ${percent} : même un petit pas de plus compte.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.understand' => 'Comprendre ces repères',
 			'finances.advice.offerTitle' => 'Un plan conseillé pour ton revenu ?',
 			'finances.advice.offerText' => 'Ton revenu réparti entre tes enveloppes d\'après des repères reconnus. Tu changes ce que tu veux avant d\'appliquer.',
 			'finances.advice.offerSee' => 'Voir le plan conseillé',
 			'finances.advice.offerLater' => 'Plus tard',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.advisedIntro' => 'Une façon de répartir tout ton revenu du mois. Change ce que tu veux, puis applique.',
 			'finances.advice.total' => 'Total',
 			'finances.advice.over100' => ({required Object percent}) => 'Le total dépasse 100 % : retire ${percent}.',
@@ -15020,13 +15040,13 @@ extension on Translations {
 			'tour.stepOf' => ({required Object n, required Object total}) => '${n}/${total}',
 			'tour.replay' => 'Revoir la présentation des espaces',
 			'tour.replayText' => 'Chaque espace se présente de nouveau',
+			_ => null,
+		} ?? switch (path) {
 			'tour.replayed' => 'C\'est noté : chaque espace se présentera de nouveau à ta prochaine visite.',
 			'tour.spaces.home' => 'Accueil',
 			'tour.spaces.reports' => 'Compte rendu',
 			'tour.spaces.games' => 'Jeux',
 			'tour.spaces.bible' => 'Bible',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.you' => 'Vous',
 			'tour.spaces.prayer' => 'Prière',
 			'tour.spaces.hymns' => 'Cantiques',

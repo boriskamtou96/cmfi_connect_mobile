@@ -2103,6 +2103,8 @@ class _Translations$finances$es extends Translations$finances$fr {
 	@override String get flowSaved => 'Apartado';
 	@override String get flowBalance => 'Queda este mes';
 	@override String get flowOver => 'Este mes salió más de lo que entró.';
+	@override String flowPlanned({required Object amount}) => 'de ${amount} previstos';
+	@override String get flowPlanHint => 'Tu plan prevé, pero no registra nada: toca una línea de «Mi plan del mes» para anotar lo que diste, gastaste o ahorraste.';
 	@override String get flowTrend => 'Los últimos meses';
 	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: entradas ${incoming}, salidas ${outgoing}';
 	@override String get titheDoneTitle => '¡Diezmo entregado por completo!';
@@ -4468,6 +4470,9 @@ class _Translations$finances$envelopeForm$es extends Translations$finances$envel
 	final TranslationsEs _root; // ignore: unused_field
 
 	// Translations
+	@override String menu({required Object name}) => 'Opciones de «${name}»';
+	@override String get edit => 'Modificar';
+	@override String get remove => 'Eliminar';
 	@override String get addTitle => 'Nuevo sobre';
 	@override String get editTitle => 'Modificar el sobre';
 	@override String get nameRequired => 'Ponle un nombre al sobre.';
@@ -4481,10 +4486,10 @@ class _Translations$finances$envelopeForm$es extends Translations$finances$envel
 	@override String get amountLabel => 'Importe de cada mes';
 	@override String get manualHint => 'Tú escribes el importe previsto, mes a mes.';
 	@override String get noIncomeWorth => 'El importe seguirá tu ingreso de cada mes.';
-	@override String get archive => 'Archivar el sobre';
-	@override String archiveConfirm({required Object name}) => '¿Archivar «${name}»?';
-	@override String get archiveText => 'Sus gastos se quedan en sus meses. Ya no se propondrá.';
-	@override String get archived => 'Sobre archivado';
+	@override String get archive => 'Eliminar el sobre';
+	@override String archiveConfirm({required Object name}) => '¿Eliminar «${name}»?';
+	@override String get archiveText => 'Los gastos ya anotados se quedan en sus meses. Ya no se propondrá.';
+	@override String get archived => 'Sobre eliminado';
 	@override String get saved => 'Sobre guardado';
 	@override String get pastHint => 'Los meses pasados conservan lo que preveían.';
 }
@@ -8433,6 +8438,8 @@ extension on TranslationsEs {
 			'finances.flowSaved' => 'Apartado',
 			'finances.flowBalance' => 'Queda este mes',
 			'finances.flowOver' => 'Este mes salió más de lo que entró.',
+			'finances.flowPlanned' => ({required Object amount}) => 'de ${amount} previstos',
+			'finances.flowPlanHint' => 'Tu plan prevé, pero no registra nada: toca una línea de «Mi plan del mes» para anotar lo que diste, gastaste o ahorraste.',
 			'finances.flowTrend' => 'Los últimos meses',
 			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: entradas ${incoming}, salidas ${outgoing}',
 			'finances.titheDoneTitle' => '¡Diezmo entregado por completo!',
@@ -8586,6 +8593,9 @@ extension on TranslationsEs {
 			'finances.plan.percentInvalid' => 'Entre 0 y 100.',
 			'finances.plan.percentSaved' => 'Porcentaje guardado',
 			'finances.plan.monthSaved' => 'Importe del mes guardado',
+			'finances.envelopeForm.menu' => ({required Object name}) => 'Opciones de «${name}»',
+			'finances.envelopeForm.edit' => 'Modificar',
+			'finances.envelopeForm.remove' => 'Eliminar',
 			'finances.envelopeForm.addTitle' => 'Nuevo sobre',
 			'finances.envelopeForm.editTitle' => 'Modificar el sobre',
 			'finances.envelopeForm.nameRequired' => 'Ponle un nombre al sobre.',
@@ -8599,10 +8609,10 @@ extension on TranslationsEs {
 			'finances.envelopeForm.amountLabel' => 'Importe de cada mes',
 			'finances.envelopeForm.manualHint' => 'Tú escribes el importe previsto, mes a mes.',
 			'finances.envelopeForm.noIncomeWorth' => 'El importe seguirá tu ingreso de cada mes.',
-			'finances.envelopeForm.archive' => 'Archivar el sobre',
-			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => '¿Archivar «${name}»?',
-			'finances.envelopeForm.archiveText' => 'Sus gastos se quedan en sus meses. Ya no se propondrá.',
-			'finances.envelopeForm.archived' => 'Sobre archivado',
+			'finances.envelopeForm.archive' => 'Eliminar el sobre',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => '¿Eliminar «${name}»?',
+			'finances.envelopeForm.archiveText' => 'Los gastos ya anotados se quedan en sus meses. Ya no se propondrá.',
+			'finances.envelopeForm.archived' => 'Sobre eliminado',
 			'finances.envelopeForm.saved' => 'Sobre guardado',
 			'finances.envelopeForm.pastHint' => 'Los meses pasados conservan lo que preveían.',
 			'finances.advice.benchmarkMax' => ({required Object percent}) => 'Referencia: ${percent} de tu ingreso como máximo.',
@@ -8622,13 +8632,13 @@ extension on TranslationsEs {
 			'finances.advice.rule503020' => 'Referencia 50/30/20: 50 % para las necesidades, 30 % para los gustos, 20 % para el ahorro.',
 			'finances.advice.rule101080' => 'Referencia 10 · 10 · 80: dar el 10 %, ahorrar el 10 %, vivir con el 80 %.',
 			'finances.advice.saveMore' => ({required Object percent}) => 'Prevés ahorrar menos del ${percent}: hasta un pequeño paso más cuenta.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.understand' => 'Entender estas referencias',
 			'finances.advice.offerTitle' => '¿Un plan aconsejado para tu ingreso?',
 			'finances.advice.offerText' => 'Tu ingreso repartido entre tus sobres según referencias reconocidas. Cambias lo que quieras antes de aplicarlo.',
 			'finances.advice.offerSee' => 'Ver el plan aconsejado',
 			'finances.advice.offerLater' => 'Más tarde',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.advisedIntro' => 'Una forma de repartir todo tu ingreso del mes. Cambia lo que quieras y luego aplícalo.',
 			'finances.advice.total' => 'Total',
 			'finances.advice.over100' => ({required Object percent}) => 'El total supera el 100 %: quita ${percent}.',
@@ -9136,13 +9146,13 @@ extension on TranslationsEs {
 			'tour.spaces.home' => 'Inicio',
 			'tour.spaces.reports' => 'Informe',
 			'tour.spaces.games' => 'Juegos',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.bible' => 'Biblia',
 			'tour.spaces.you' => 'Tú',
 			'tour.spaces.prayer' => 'Oración',
 			'tour.spaces.hymns' => 'Himnos',
 			'tour.spaces.teachings' => 'Enseñanzas',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.ministry' => 'Nuestro ministerio',
 			'tour.spaces.events' => 'Eventos',
 			'tour.spaces.donate' => 'Donar',

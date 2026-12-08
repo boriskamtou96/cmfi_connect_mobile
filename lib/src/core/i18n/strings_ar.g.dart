@@ -2390,6 +2390,8 @@ class _Translations$finances$ar extends Translations$finances$fr {
 	@override String get flowSaved => 'ما ادّخرتَه';
 	@override String get flowBalance => 'الباقي هذا الشهر';
 	@override String get flowOver => 'خرج هذا الشهر أكثر مما دخل.';
+	@override String flowPlanned({required Object amount}) => 'من ${amount} مخطط لها';
+	@override String get flowPlanHint => 'خطتك تُقدِّر المبالغ لكنها لا تسجّل شيئًا: المس سطرًا من «خطتي لهذا الشهر» لتسجّل ما أعطيت أو أنفقت أو ادّخرت.';
 	@override String get flowTrend => 'الأشهر الأخيرة';
 	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: الداخل ${incoming}، الخارج ${outgoing}';
 	@override String get titheDoneTitle => 'قدّمتَ العُشر كاملًا!';
@@ -4928,6 +4930,9 @@ class _Translations$finances$envelopeForm$ar extends Translations$finances$envel
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
+	@override String menu({required Object name}) => 'خيارات «${name}»';
+	@override String get edit => 'تعديل';
+	@override String get remove => 'حذف';
 	@override String get addTitle => 'ظرف جديد';
 	@override String get editTitle => 'تعديل الظرف';
 	@override String get nameRequired => 'أعطِ الظرف اسمًا.';
@@ -4941,10 +4946,10 @@ class _Translations$finances$envelopeForm$ar extends Translations$finances$envel
 	@override String get amountLabel => 'مبلغ كل شهر';
 	@override String get manualHint => 'تكتب أنت المبلغ المخطط، شهرًا بشهر.';
 	@override String get noIncomeWorth => 'سيتبع المبلغ دخلك في كل شهر.';
-	@override String get archive => 'أرشفة الظرف';
-	@override String archiveConfirm({required Object name}) => 'أرشفة «${name}»؟';
-	@override String get archiveText => 'تبقى مصروفاته في أشهرها. لن يُقترح بعد الآن.';
-	@override String get archived => 'تمت أرشفة الظرف';
+	@override String get archive => 'حذف الظرف';
+	@override String archiveConfirm({required Object name}) => 'حذف «${name}»؟';
+	@override String get archiveText => 'تبقى المصروفات المسجّلة في أشهرها. لن يُقترح بعد الآن.';
+	@override String get archived => 'تم حذف الظرف';
 	@override String get saved => 'تم حفظ الظرف';
 	@override String get pastHint => 'تحتفظ الأشهر الماضية بما كانت تخططه.';
 }
@@ -8980,6 +8985,8 @@ extension on TranslationsAr {
 			'finances.flowSaved' => 'ما ادّخرتَه',
 			'finances.flowBalance' => 'الباقي هذا الشهر',
 			'finances.flowOver' => 'خرج هذا الشهر أكثر مما دخل.',
+			'finances.flowPlanned' => ({required Object amount}) => 'من ${amount} مخطط لها',
+			'finances.flowPlanHint' => 'خطتك تُقدِّر المبالغ لكنها لا تسجّل شيئًا: المس سطرًا من «خطتي لهذا الشهر» لتسجّل ما أعطيت أو أنفقت أو ادّخرت.',
 			'finances.flowTrend' => 'الأشهر الأخيرة',
 			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: الداخل ${incoming}، الخارج ${outgoing}',
 			'finances.titheDoneTitle' => 'قدّمتَ العُشر كاملًا!',
@@ -9133,6 +9140,9 @@ extension on TranslationsAr {
 			'finances.plan.percentInvalid' => 'بين 0 و100.',
 			'finances.plan.percentSaved' => 'تم حفظ النسبة',
 			'finances.plan.monthSaved' => 'تم حفظ مبلغ الشهر',
+			'finances.envelopeForm.menu' => ({required Object name}) => 'خيارات «${name}»',
+			'finances.envelopeForm.edit' => 'تعديل',
+			'finances.envelopeForm.remove' => 'حذف',
 			'finances.envelopeForm.addTitle' => 'ظرف جديد',
 			'finances.envelopeForm.editTitle' => 'تعديل الظرف',
 			'finances.envelopeForm.nameRequired' => 'أعطِ الظرف اسمًا.',
@@ -9146,10 +9156,10 @@ extension on TranslationsAr {
 			'finances.envelopeForm.amountLabel' => 'مبلغ كل شهر',
 			'finances.envelopeForm.manualHint' => 'تكتب أنت المبلغ المخطط، شهرًا بشهر.',
 			'finances.envelopeForm.noIncomeWorth' => 'سيتبع المبلغ دخلك في كل شهر.',
-			'finances.envelopeForm.archive' => 'أرشفة الظرف',
-			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => 'أرشفة «${name}»؟',
-			'finances.envelopeForm.archiveText' => 'تبقى مصروفاته في أشهرها. لن يُقترح بعد الآن.',
-			'finances.envelopeForm.archived' => 'تمت أرشفة الظرف',
+			'finances.envelopeForm.archive' => 'حذف الظرف',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => 'حذف «${name}»؟',
+			'finances.envelopeForm.archiveText' => 'تبقى المصروفات المسجّلة في أشهرها. لن يُقترح بعد الآن.',
+			'finances.envelopeForm.archived' => 'تم حذف الظرف',
 			'finances.envelopeForm.saved' => 'تم حفظ الظرف',
 			'finances.envelopeForm.pastHint' => 'تحتفظ الأشهر الماضية بما كانت تخططه.',
 			'finances.advice.benchmarkMax' => ({required Object percent}) => 'المعيار: ${percent} من دخلك على الأكثر.',
@@ -9169,13 +9179,13 @@ extension on TranslationsAr {
 			'finances.advice.rule503020' => 'معيار 50/30/20: 50٪ للحاجات، 30٪ للرغبات، 20٪ للادخار.',
 			'finances.advice.rule101080' => 'معيار 10 · 10 · 80: أعطِ 10٪، ادَّخر 10٪، وعِش بـ 80٪.',
 			'finances.advice.saveMore' => ({required Object percent}) => 'تخطط لادخار أقل من ${percent}: حتى خطوة صغيرة إضافية لها قيمة.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.understand' => 'افهم هذه المعايير',
 			'finances.advice.offerTitle' => 'خطة مقترحة لدخلك؟',
 			'finances.advice.offerText' => 'دخلك موزَّع على مظاريفك بحسب معايير معروفة. غيِّر ما تشاء قبل التطبيق.',
 			'finances.advice.offerSee' => 'عرض الخطة المقترحة',
 			'finances.advice.offerLater' => 'لاحقًا',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.advisedIntro' => 'طريقة لتوزيع كل دخلك هذا الشهر. غيِّر ما تشاء ثم طبِّق.',
 			'finances.advice.total' => 'المجموع',
 			'finances.advice.over100' => ({required Object percent}) => 'المجموع يتجاوز 100٪: أنقِص ${percent}.',
@@ -9683,13 +9693,13 @@ extension on TranslationsAr {
 			'tour.spaces.home' => 'الرئيسية',
 			'tour.spaces.reports' => 'التقرير',
 			'tour.spaces.games' => 'الألعاب',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.bible' => 'الكتاب المقدس',
 			'tour.spaces.you' => 'أنت',
 			'tour.spaces.prayer' => 'الصلاة',
 			'tour.spaces.hymns' => 'الترانيم',
 			'tour.spaces.teachings' => 'التعاليم',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.ministry' => 'خدمتنا',
 			'tour.spaces.events' => 'الفعاليات',
 			'tour.spaces.donate' => 'تقديم عطاء',

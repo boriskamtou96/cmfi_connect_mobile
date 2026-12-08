@@ -19,6 +19,7 @@ class FlowCard extends StatelessWidget {
     required this.month,
     required this.flow,
     required this.trend,
+    this.planned,
     required this.money,
     required this.onMonth,
     super.key,
@@ -26,6 +27,10 @@ class FlowCard extends StatelessWidget {
 
   final DateTime month;
   final MonthFlow flow;
+
+  /// What the plan of the month expects to go out: shown under each line,
+  /// since the plan itself notes nothing (only the entries count).
+  final MonthFlow? planned;
   final List<(DateTime, MonthFlow)> trend;
   final String Function(int minor) money;
   final ValueChanged<DateTime> onMonth;
@@ -38,6 +43,11 @@ class FlowCard extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final outColor = scheme.tertiary;
     final over = flow.balance < 0;
+    String? plannedOf(int? amount) => amount == null || amount <= 0
+        ? null
+        : t.flowPlanned(amount: money(amount));
+    // the plan expects something to go out and nothing was noted yet
+    final nothingNoted = flow.outgoing == 0 && (planned?.outgoing ?? 0) > 0;
 
     return FinanceCard(
       child: Column(
@@ -95,13 +105,27 @@ class FlowCard extends StatelessWidget {
             color: AppColors.gold,
             label: t.flowGiven,
             value: money(flow.given),
+            planned: plannedOf(planned?.given),
           ),
-          _Line(color: outColor, label: t.flowSpent, value: money(flow.spent)),
+          _Line(
+            color: outColor,
+            label: t.flowSpent,
+            value: money(flow.spent),
+            planned: plannedOf(planned?.spent),
+          ),
           _Line(
             color: tone.onSoft,
             label: t.flowSaved,
             value: money(flow.saved),
+            planned: plannedOf(planned?.saved),
           ),
+          if (nothingNoted) ...[
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              t.flowPlanHint,
+              style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+            ),
+          ],
           const Divider(height: AppSpacing.xl),
           Wrap(
             alignment: WrapAlignment.spaceBetween,
@@ -256,11 +280,19 @@ class _SplitBar extends StatelessWidget {
 }
 
 class _Line extends StatelessWidget {
-  const _Line({required this.color, required this.label, required this.value});
+  const _Line({
+    required this.color,
+    required this.label,
+    required this.value,
+    this.planned,
+  });
 
   final Color color;
   final String label;
   final String value;
+
+  /// « sur 15 250 FCFA prévus », under the amount.
+  final String? planned;
 
   @override
   Widget build(BuildContext context) {
@@ -278,10 +310,23 @@ class _Line extends StatelessWidget {
           Expanded(child: Text(label, style: text.bodyMedium)),
           const SizedBox(width: AppSpacing.sm),
           Flexible(
-            child: Text(
-              value,
-              textAlign: TextAlign.end,
-              style: text.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(
+                  value,
+                  textAlign: TextAlign.end,
+                  style: text.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
+                ),
+                if (planned != null)
+                  Text(
+                    planned!,
+                    textAlign: TextAlign.end,
+                    style: text.bodySmall?.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+              ],
             ),
           ),
         ],

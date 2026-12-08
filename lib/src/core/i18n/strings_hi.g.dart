@@ -2100,6 +2100,8 @@ class _Translations$finances$hi extends Translations$finances$fr {
 	@override String get flowSaved => 'बचाकर रखा';
 	@override String get flowBalance => 'इस महीने बाकी';
 	@override String get flowOver => 'इस महीने आमद से ज़्यादा खर्च हुआ।';
+	@override String flowPlanned({required Object amount}) => '${amount} में से तय';
+	@override String get flowPlanHint => 'तुम्हारी योजना अनुमान लगाती है, कुछ दर्ज नहीं करती: जो तुमने दिया, खर्च किया या बचाया, उसे दर्ज करने के लिए «इस महीने की मेरी योजना» की कोई पंक्ति छुओ।';
 	@override String get flowTrend => 'पिछले कुछ महीने';
 	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: आमद ${incoming}, खर्च ${outgoing}';
 	@override String get titheDoneTitle => 'पूरा दशमांश दे दिया!';
@@ -4465,6 +4467,9 @@ class _Translations$finances$envelopeForm$hi extends Translations$finances$envel
 	final TranslationsHi _root; // ignore: unused_field
 
 	// Translations
+	@override String menu({required Object name}) => '“${name}” के विकल्प';
+	@override String get edit => 'बदलो';
+	@override String get remove => 'हटाओ';
 	@override String get addTitle => 'नया लिफ़ाफ़ा';
 	@override String get editTitle => 'लिफ़ाफ़ा बदलो';
 	@override String get nameRequired => 'लिफ़ाफ़े को एक नाम दो।';
@@ -4478,10 +4483,10 @@ class _Translations$finances$envelopeForm$hi extends Translations$finances$envel
 	@override String get amountLabel => 'हर महीने की राशि';
 	@override String get manualHint => 'तय राशि तुम ख़ुद लिखते हो, महीने दर महीने।';
 	@override String get noIncomeWorth => 'राशि हर महीने तुम्हारी आय के अनुसार होगी।';
-	@override String get archive => 'लिफ़ाफ़ा संग्रहित करो';
-	@override String archiveConfirm({required Object name}) => '“${name}” को संग्रहित करें?';
-	@override String get archiveText => 'इसके ख़र्च अपने महीनों में बने रहेंगे। यह आगे नहीं दिखेगा।';
-	@override String get archived => 'लिफ़ाफ़ा संग्रहित हुआ';
+	@override String get archive => 'लिफ़ाफ़ा हटाओ';
+	@override String archiveConfirm({required Object name}) => '“${name}” को हटाएँ?';
+	@override String get archiveText => 'पहले से दर्ज ख़र्च अपने महीनों में बने रहेंगे। यह आगे नहीं दिखेगा।';
+	@override String get archived => 'लिफ़ाफ़ा हटाया गया';
 	@override String get saved => 'लिफ़ाफ़ा सहेजा गया';
 	@override String get pastHint => 'पिछले महीने वही रखते हैं जो उनमें तय था।';
 }
@@ -8424,6 +8429,8 @@ extension on TranslationsHi {
 			'finances.flowSaved' => 'बचाकर रखा',
 			'finances.flowBalance' => 'इस महीने बाकी',
 			'finances.flowOver' => 'इस महीने आमद से ज़्यादा खर्च हुआ।',
+			'finances.flowPlanned' => ({required Object amount}) => '${amount} में से तय',
+			'finances.flowPlanHint' => 'तुम्हारी योजना अनुमान लगाती है, कुछ दर्ज नहीं करती: जो तुमने दिया, खर्च किया या बचाया, उसे दर्ज करने के लिए «इस महीने की मेरी योजना» की कोई पंक्ति छुओ।',
 			'finances.flowTrend' => 'पिछले कुछ महीने',
 			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: आमद ${incoming}, खर्च ${outgoing}',
 			'finances.titheDoneTitle' => 'पूरा दशमांश दे दिया!',
@@ -8577,6 +8584,9 @@ extension on TranslationsHi {
 			'finances.plan.percentInvalid' => '0 से 100 के बीच।',
 			'finances.plan.percentSaved' => 'प्रतिशत सहेजा गया',
 			'finances.plan.monthSaved' => 'महीने की राशि सहेजी गई',
+			'finances.envelopeForm.menu' => ({required Object name}) => '“${name}” के विकल्प',
+			'finances.envelopeForm.edit' => 'बदलो',
+			'finances.envelopeForm.remove' => 'हटाओ',
 			'finances.envelopeForm.addTitle' => 'नया लिफ़ाफ़ा',
 			'finances.envelopeForm.editTitle' => 'लिफ़ाफ़ा बदलो',
 			'finances.envelopeForm.nameRequired' => 'लिफ़ाफ़े को एक नाम दो।',
@@ -8590,10 +8600,10 @@ extension on TranslationsHi {
 			'finances.envelopeForm.amountLabel' => 'हर महीने की राशि',
 			'finances.envelopeForm.manualHint' => 'तय राशि तुम ख़ुद लिखते हो, महीने दर महीने।',
 			'finances.envelopeForm.noIncomeWorth' => 'राशि हर महीने तुम्हारी आय के अनुसार होगी।',
-			'finances.envelopeForm.archive' => 'लिफ़ाफ़ा संग्रहित करो',
-			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => '“${name}” को संग्रहित करें?',
-			'finances.envelopeForm.archiveText' => 'इसके ख़र्च अपने महीनों में बने रहेंगे। यह आगे नहीं दिखेगा।',
-			'finances.envelopeForm.archived' => 'लिफ़ाफ़ा संग्रहित हुआ',
+			'finances.envelopeForm.archive' => 'लिफ़ाफ़ा हटाओ',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => '“${name}” को हटाएँ?',
+			'finances.envelopeForm.archiveText' => 'पहले से दर्ज ख़र्च अपने महीनों में बने रहेंगे। यह आगे नहीं दिखेगा।',
+			'finances.envelopeForm.archived' => 'लिफ़ाफ़ा हटाया गया',
 			'finances.envelopeForm.saved' => 'लिफ़ाफ़ा सहेजा गया',
 			'finances.envelopeForm.pastHint' => 'पिछले महीने वही रखते हैं जो उनमें तय था।',
 			'finances.advice.benchmarkMax' => ({required Object percent}) => 'मानक: तुम्हारी आय का अधिकतम ${percent}।',
@@ -8613,13 +8623,13 @@ extension on TranslationsHi {
 			'finances.advice.rule503020' => '50/30/20 मानक: ज़रूरतों के लिए 50%, चाहतों के लिए 30%, बचत के लिए 20%।',
 			'finances.advice.rule101080' => '10 · 10 · 80 मानक: 10% दो, 10% बचाओ, 80% से जियो।',
 			'finances.advice.saveMore' => ({required Object percent}) => 'तुम ${percent} से कम बचाने की योजना बना रहे हो: एक छोटा कदम और भी मायने रखता है।',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.understand' => 'इन मानकों को समझो',
 			'finances.advice.offerTitle' => 'तुम्हारी आय के लिए सुझाई गई योजना?',
 			'finances.advice.offerText' => 'जाने-माने मानकों के अनुसार तुम्हारी आय तुम्हारे लिफ़ाफ़ों में बाँटी जाती है। लागू करने से पहले जो चाहो बदल लो।',
 			'finances.advice.offerSee' => 'सुझाई गई योजना देखो',
 			'finances.advice.offerLater' => 'बाद में',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.advisedIntro' => 'इस महीने की पूरी आय बाँटने का एक तरीका। जो चाहो बदलो, फिर लागू करो।',
 			'finances.advice.total' => 'कुल',
 			'finances.advice.over100' => ({required Object percent}) => 'कुल 100% से ज़्यादा है: ${percent} घटाओ।',
@@ -9127,13 +9137,13 @@ extension on TranslationsHi {
 			'tour.spaces.hymns' => 'भजन',
 			'tour.spaces.teachings' => 'शिक्षाएँ',
 			'tour.spaces.ministry' => 'हमारी सेवकाई',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.events' => 'कार्यक्रम',
 			'tour.spaces.donate' => 'दान दें',
 			'tour.spaces.premium' => 'Premium',
 			'tour.spaces.documents' => 'हमारे दस्तावेज़',
 			'tour.spaces.notifications' => 'सूचनाएँ',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.homeDay.title' => 'तुम्हारा दिन एक नज़र में',
 			'tour.steps.homeDay.text' => 'सुनहरा छल्ला तुम्हारी दैनिक रिपोर्ट के साथ भरता है। बगल में: तुम्हारे लक्ष्य, तुम्हारे एकांत, तुम्हारी लगातार दिनों की गिनती और तुम्हारे सप्ताह के दिन।',
 			'tour.steps.homeReport.title' => 'आज की रिपोर्ट',

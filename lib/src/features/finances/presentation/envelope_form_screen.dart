@@ -45,6 +45,38 @@ Map<EnvelopeCategory, List<String>> categoryWordsOf(Translations all) {
   };
 }
 
+/// Asks, then deletes [envelope] of [month]: the server archives it when it
+/// has expenses, which stay in their months. True once it is gone.
+Future<bool> confirmRemoveEnvelope(
+  BuildContext context,
+  WidgetRef ref,
+  DateTime month,
+  EnvelopeMonth envelope,
+) async {
+  final all = context.t;
+  final f = all.finances.envelopeForm;
+  final toast = ref.read(toasterProvider).of(context);
+  final controller = ref.read(financeMonthControllerProvider(month).notifier);
+  final sure = await showConfirmDialog(
+    context,
+    title: f.archiveConfirm(name: envelope.name),
+    text: f.archiveText,
+    confirmLabel: f.archive,
+    destructive: true,
+  );
+  if (!sure) {
+    return false;
+  }
+  try {
+    await controller.removeEnvelope(envelope.id);
+    toast.success(f.archived);
+    return true;
+  } on Object catch (e) {
+    toast.error(userMessageFor(e, all));
+    return false;
+  }
+}
+
 /// How an envelope is planned each month.
 enum _ShareMode { percent, fixed, manual }
 
@@ -53,7 +85,8 @@ enum _ShareMode { percent, fixed, manual }
 /// chooses), and what it plans each month: a percent of the income, a
 /// fixed amount, or by hand. Under the share, what it is worth in [month]
 /// and the benchmark of the category, in amber above it: a mark, never a
-/// refusal. An envelope that exists can be archived from here.
+/// refusal. An envelope that exists can be deleted from here (archived by
+/// the server when it has expenses).
 @RoutePage()
 class EnvelopeFormScreen extends HookConsumerWidget {
   const EnvelopeFormScreen({
@@ -226,24 +259,9 @@ class _Form extends HookConsumerWidget {
     }
 
     Future<void> archive() async {
-      final toast = ref.read(toasterProvider).of(context);
       final router = context.router;
-      final sure = await showConfirmDialog(
-        context,
-        title: f.archiveConfirm(name: existing!.name),
-        text: f.archiveText,
-        confirmLabel: f.archive,
-        destructive: true,
-      );
-      if (!sure) {
-        return;
-      }
-      try {
-        await controller.removeEnvelope(existing.id);
+      if (await confirmRemoveEnvelope(context, ref, month, existing!)) {
         await router.maybePop();
-        toast.success(f.archived);
-      } on Object catch (e) {
-        toast.error(userMessageFor(e, all));
       }
     }
 
@@ -257,7 +275,7 @@ class _Form extends HookConsumerWidget {
           IconButton(
             tooltip: f.archive,
             onPressed: archive,
-            icon: const Icon(AppIcons.financeArchive),
+            icon: const Icon(AppIcons.delete),
           ),
       ],
       bottom: Padding(

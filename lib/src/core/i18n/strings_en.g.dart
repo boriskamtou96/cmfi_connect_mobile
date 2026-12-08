@@ -1804,6 +1804,7 @@ class _Translations$meditation$en extends Translations$meditation$fr {
 	@override String get kept => 'Meditation kept';
 	@override String get undone => 'Removed from your report';
 	@override String get empty => 'Your meditations will appear here.';
+	@override String get openInBible => 'Open in the Bible';
 }
 
 // Path: memorize
@@ -8171,6 +8172,7 @@ extension on TranslationsEn {
 			'meditation.kept' => 'Meditation kept',
 			'meditation.undone' => 'Removed from your report',
 			'meditation.empty' => 'Your meditations will appear here.',
+			'meditation.openInBible' => 'Open in the Bible',
 			'memorize.title' => 'Memorization',
 			'memorize.subtitle' => 'Hide the Word in your heart',
 			'memorize.toReview' => 'To review',
@@ -8626,9 +8628,9 @@ extension on TranslationsEn {
 			'finances.advice.total' => 'Total',
 			'finances.advice.over100' => ({required Object percent}) => 'The total is above 100%: take off ${percent}.',
 			'finances.advice.apply' => 'Apply',
-			'finances.advice.applied' => 'Plan applied',
 			_ => null,
 		} ?? switch (path) {
+			'finances.advice.applied' => 'Plan applied',
 			'finances.advice.needIncome' => 'The advised plan shares the income of the month: note yours first.',
 			'finances.advice.noteIncome' => 'Note my income',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'Fixed amount kept: ${amount}',
@@ -9140,9 +9142,9 @@ extension on TranslationsEn {
 			'tour.spaces.prayer' => 'Prayer',
 			'tour.spaces.hymns' => 'Hymns',
 			'tour.spaces.teachings' => 'Teachings',
-			'tour.spaces.ministry' => 'Our ministry',
 			_ => null,
 		} ?? switch (path) {
+			'tour.spaces.ministry' => 'Our ministry',
 			'tour.spaces.events' => 'Events',
 			'tour.spaces.donate' => 'Give',
 			'tour.spaces.premium' => 'Premium',

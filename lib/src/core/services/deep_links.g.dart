@@ -92,7 +92,7 @@ final class PendingDeepLinkProvider
   }
 }
 
-String _$pendingDeepLinkHash() => r'506563562d75762b6f7b374db98f6844ceba8713';
+String _$pendingDeepLinkHash() => r'0ae43d8d9c15218e50adf44fd2d0e7b56498c67f';
 
 /// The screen a link asked for, kept until the app can open it (signed in:
 /// `SignedInTasks` opens it, then clears it). A link arriving signed out

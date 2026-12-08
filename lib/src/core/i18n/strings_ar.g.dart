@@ -2086,6 +2086,7 @@ class _Translations$meditation$ar extends Translations$meditation$fr {
 	@override String get kept => 'حُفظ التأمل';
 	@override String get undone => 'أُزيل من تقريرك';
 	@override String get empty => 'ستظهر تأملاتك هنا.';
+	@override String get openInBible => 'افتحه في الكتاب المقدس';
 }
 
 // Path: memorize
@@ -8713,6 +8714,7 @@ extension on TranslationsAr {
 			'meditation.kept' => 'حُفظ التأمل',
 			'meditation.undone' => 'أُزيل من تقريرك',
 			'meditation.empty' => 'ستظهر تأملاتك هنا.',
+			'meditation.openInBible' => 'افتحه في الكتاب المقدس',
 			'memorize.title' => 'الحفظ',
 			'memorize.subtitle' => 'اخبأ الكلمة في قلبك',
 			'memorize.toReview' => 'للمراجعة',
@@ -9168,9 +9170,9 @@ extension on TranslationsAr {
 			'finances.advice.total' => 'المجموع',
 			'finances.advice.over100' => ({required Object percent}) => 'المجموع يتجاوز 100٪: أنقِص ${percent}.',
 			'finances.advice.apply' => 'تطبيق',
-			'finances.advice.applied' => 'تم تطبيق الخطة',
 			_ => null,
 		} ?? switch (path) {
+			'finances.advice.applied' => 'تم تطبيق الخطة',
 			'finances.advice.needIncome' => 'الخطة المقترحة توزِّع دخل الشهر: سجِّل دخلك أولًا.',
 			'finances.advice.noteIncome' => 'تسجيل دخلي',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'المبلغ الثابت محفوظ: ${amount}',
@@ -9682,9 +9684,9 @@ extension on TranslationsAr {
 			'tour.spaces.events' => 'الفعاليات',
 			'tour.spaces.donate' => 'تقديم عطاء',
 			'tour.spaces.premium' => 'بريميوم',
-			'tour.spaces.documents' => 'مستنداتنا',
 			_ => null,
 		} ?? switch (path) {
+			'tour.spaces.documents' => 'مستنداتنا',
 			'tour.spaces.notifications' => 'الإشعارات',
 			'tour.steps.homeDay.title' => 'يومك في لمحة',
 			'tour.steps.homeDay.text' => 'تمتلئ الحلقة الذهبية مع تقريرك اليومي. وبجانبها: أهدافك وخلواتك وسلسلتك وأيام أسبوعك.',

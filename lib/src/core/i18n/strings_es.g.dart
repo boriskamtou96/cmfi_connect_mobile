@@ -1803,6 +1803,7 @@ class _Translations$meditation$es extends Translations$meditation$fr {
 	@override String get kept => 'Meditación guardada';
 	@override String get undone => 'Quitada de tu informe';
 	@override String get empty => 'Tus meditaciones aparecerán aquí.';
+	@override String get openInBible => 'Abrir en la Biblia';
 }
 
 // Path: memorize
@@ -8166,6 +8167,7 @@ extension on TranslationsEs {
 			'meditation.kept' => 'Meditación guardada',
 			'meditation.undone' => 'Quitada de tu informe',
 			'meditation.empty' => 'Tus meditaciones aparecerán aquí.',
+			'meditation.openInBible' => 'Abrir en la Biblia',
 			'memorize.title' => 'Memorización',
 			'memorize.subtitle' => 'Guarda la Palabra en tu corazón',
 			'memorize.toReview' => 'Por repasar',
@@ -8621,9 +8623,9 @@ extension on TranslationsEs {
 			'finances.advice.total' => 'Total',
 			'finances.advice.over100' => ({required Object percent}) => 'El total supera el 100 %: quita ${percent}.',
 			'finances.advice.apply' => 'Aplicar',
-			'finances.advice.applied' => 'Plan aplicado',
 			_ => null,
 		} ?? switch (path) {
+			'finances.advice.applied' => 'Plan aplicado',
 			'finances.advice.needIncome' => 'El plan aconsejado reparte el ingreso del mes: anota primero el tuyo.',
 			'finances.advice.noteIncome' => 'Anotar mi ingreso',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'Monto fijo conservado: ${amount}',
@@ -9135,9 +9137,9 @@ extension on TranslationsEs {
 			'tour.spaces.events' => 'Eventos',
 			'tour.spaces.donate' => 'Donar',
 			'tour.spaces.premium' => 'Premium',
-			'tour.spaces.documents' => 'Nuestros documentos',
 			_ => null,
 		} ?? switch (path) {
+			'tour.spaces.documents' => 'Nuestros documentos',
 			'tour.spaces.notifications' => 'Notificaciones',
 			'tour.steps.homeDay.title' => 'Tu día de un vistazo',
 			'tour.steps.homeDay.text' => 'El anillo dorado se llena con tu informe diario. Al lado: tus metas, tus retiros, tu racha y los días de tu semana.',

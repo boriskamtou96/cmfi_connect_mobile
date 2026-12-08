@@ -5,6 +5,9 @@ import 'dart:io';
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/core/utils/date_extensions.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_home.dart';
+import 'package:cmfi_connect/src/features/bible/application/bible_position.dart';
+import 'package:cmfi_connect/src/features/bible/domain/bible.dart';
+import 'package:cmfi_connect/src/features/bible/presentation/bible_screen.dart';
 import 'package:cmfi_connect/src/features/bible/application/reader_v2.dart';
 import 'package:cmfi_connect/src/features/bible/presentation/bible_study_home.dart';
 import 'package:cmfi_connect/src/features/reports/domain/activity_type.dart';
@@ -129,6 +132,28 @@ void main() {
     expect(find.text(verse['text'] as String), findsOneWidget);
     expect(find.text(verse['ref'] as String), findsOneWidget);
     expect(find.text('1. Que me dit ce texte sur Dieu ?'), findsOneWidget);
+  });
+
+  testWidgets('« Ouvrir dans la Bible » opens the verse in the Bible tab', (
+    tester,
+  ) async {
+    final app = await pumpApp(
+      tester,
+      token: 't',
+      initialPreferences: {'bible_tap_hint_seen': true},
+    );
+    unawaited(app.container.read(appRouterProvider).push(MeditationRoute()));
+    await tester.pumpAndSettle();
+    final osis = todaysVerse()['osis'] as String;
+
+    await tapVisible(tester, find.text('Ouvrir dans la Bible'));
+
+    expect(find.byType(MeditationScreen), findsNothing);
+    expect(find.byType(BibleScreen), findsOneWidget);
+    expect(
+      app.container.read(biblePositionProvider),
+      BibleRef.parse(osis)!.chapterRef,
+    );
   });
 
   testWidgets(

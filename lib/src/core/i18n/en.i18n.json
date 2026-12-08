@@ -2748,7 +2748,8 @@
     "counted": "Added to your report",
     "kept": "Meditation kept",
     "undone": "Removed from your report",
-    "empty": "Your meditations will appear here."
+    "empty": "Your meditations will appear here.",
+    "openInBible": "Open in the Bible"
   },
   "memorize": {
     "title": "Memorization",

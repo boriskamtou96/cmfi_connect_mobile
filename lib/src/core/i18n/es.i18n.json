@@ -2747,7 +2747,8 @@
     "counted": "Añadida a tu informe",
     "kept": "Meditación guardada",
     "undone": "Quitada de tu informe",
-    "empty": "Tus meditaciones aparecerán aquí."
+    "empty": "Tus meditaciones aparecerán aquí.",
+    "openInBible": "Abrir en la Biblia"
   },
   "memorize": {
     "title": "Memorización",

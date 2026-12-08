@@ -1803,6 +1803,7 @@ class _Translations$meditation$de extends Translations$meditation$fr {
 	@override String get kept => 'Meditation gespeichert';
 	@override String get undone => 'Aus deinem Bericht entfernt';
 	@override String get empty => 'Deine Meditationen erscheinen hier.';
+	@override String get openInBible => 'In der Bibel öffnen';
 }
 
 // Path: memorize
@@ -8162,6 +8163,7 @@ extension on TranslationsDe {
 			'meditation.kept' => 'Meditation gespeichert',
 			'meditation.undone' => 'Aus deinem Bericht entfernt',
 			'meditation.empty' => 'Deine Meditationen erscheinen hier.',
+			'meditation.openInBible' => 'In der Bibel öffnen',
 			'memorize.title' => 'Auswendiglernen',
 			'memorize.subtitle' => 'Bewahre das Wort in deinem Herzen',
 			'memorize.toReview' => 'Zu wiederholen',
@@ -8617,9 +8619,9 @@ extension on TranslationsDe {
 			'finances.advice.total' => 'Summe',
 			'finances.advice.over100' => ({required Object percent}) => 'Die Summe liegt über 100 %: Nimm ${percent} weg.',
 			'finances.advice.apply' => 'Übernehmen',
-			'finances.advice.applied' => 'Plan übernommen',
 			_ => null,
 		} ?? switch (path) {
+			'finances.advice.applied' => 'Plan übernommen',
 			'finances.advice.needIncome' => 'Der empfohlene Plan verteilt das Einkommen des Monats: Trag zuerst deins ein.',
 			'finances.advice.noteIncome' => 'Mein Einkommen eintragen',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'Fester Betrag bleibt: ${amount}',
@@ -9131,9 +9133,9 @@ extension on TranslationsDe {
 			'tour.spaces.notifications' => 'Benachrichtigungen',
 			'tour.steps.homeDay.title' => 'Dein Tag auf einen Blick',
 			'tour.steps.homeDay.text' => 'Der goldene Ring füllt sich mit deinem Tagesbericht. Daneben: deine Ziele, deine Gebetszeiten, deine Serie und die Tage deiner Woche.',
-			'tour.steps.homeReport.title' => 'Dein Bericht für heute',
 			_ => null,
 		} ?? switch (path) {
+			'tour.steps.homeReport.title' => 'Dein Bericht für heute',
 			'tour.steps.homeReport.text' => 'Beginne ihn hier oder mach dort weiter, wo du aufgehört hast. Er wird auch ohne Netz gespeichert.',
 			'tour.steps.homeShortcuts.title' => 'Lieder und Gebet',
 			'tour.steps.homeShortcuts.text' => 'Die Liederbücher der Gemeinschaft und deine 15-Minuten-Gebetszeiten sind nur einen Tipp entfernt.',

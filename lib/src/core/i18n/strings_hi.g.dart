@@ -1800,6 +1800,7 @@ class _Translations$meditation$hi extends Translations$meditation$fr {
 	@override String get kept => 'मनन सहेजा गया';
 	@override String get undone => 'तुम्हारी रिपोर्ट से हटाया गया';
 	@override String get empty => 'तुम्हारे मनन यहाँ दिखेंगे।';
+	@override String get openInBible => 'बाइबल में खोलो';
 }
 
 // Path: memorize
@@ -8157,6 +8158,7 @@ extension on TranslationsHi {
 			'meditation.kept' => 'मनन सहेजा गया',
 			'meditation.undone' => 'तुम्हारी रिपोर्ट से हटाया गया',
 			'meditation.empty' => 'तुम्हारे मनन यहाँ दिखेंगे।',
+			'meditation.openInBible' => 'बाइबल में खोलो',
 			'memorize.title' => 'कंठस्थ करना',
 			'memorize.subtitle' => 'वचन को अपने हृदय में रखो',
 			'memorize.toReview' => 'दोहराने को',
@@ -8612,9 +8614,9 @@ extension on TranslationsHi {
 			'finances.advice.total' => 'कुल',
 			'finances.advice.over100' => ({required Object percent}) => 'कुल 100% से ज़्यादा है: ${percent} घटाओ।',
 			'finances.advice.apply' => 'लागू करो',
-			'finances.advice.applied' => 'योजना लागू हो गई',
 			_ => null,
 		} ?? switch (path) {
+			'finances.advice.applied' => 'योजना लागू हो गई',
 			'finances.advice.needIncome' => 'सुझाई गई योजना महीने की आय बाँटती है: पहले अपनी आय दर्ज करो।',
 			'finances.advice.noteIncome' => 'मेरी आय दर्ज करो',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'तय राशि बनी रहेगी: ${amount}',
@@ -9126,9 +9128,9 @@ extension on TranslationsHi {
 			'tour.steps.homeDay.text' => 'सुनहरा छल्ला तुम्हारी दैनिक रिपोर्ट के साथ भरता है। बगल में: तुम्हारे लक्ष्य, तुम्हारे एकांत, तुम्हारी लगातार दिनों की गिनती और तुम्हारे सप्ताह के दिन।',
 			'tour.steps.homeReport.title' => 'आज की रिपोर्ट',
 			'tour.steps.homeReport.text' => 'इसे यहाँ शुरू करो, या जहाँ छोड़ा था वहीं से जारी रखो। यह बिना नेटवर्क के भी सहेजी जाती है।',
-			'tour.steps.homeShortcuts.title' => 'भजन और प्रार्थना',
 			_ => null,
 		} ?? switch (path) {
+			'tour.steps.homeShortcuts.title' => 'भजन और प्रार्थना',
 			'tour.steps.homeShortcuts.text' => 'समुदाय की भजन-पुस्तकें और तुम्हारे 15 मिनट के एकांत बस एक स्पर्श दूर हैं।',
 			'tour.steps.homeBell.title' => 'घोषणाएँ',
 			'tour.steps.homeBell.text' => 'घंटी तुम्हें तुम्हारे अगुवों की खबरें लाती है; कुछ नया होने पर एक छोटा बिंदु दिखता है।',

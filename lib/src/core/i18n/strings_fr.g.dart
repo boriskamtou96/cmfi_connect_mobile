@@ -3806,6 +3806,9 @@ class Translations$meditation$fr {
 
 	/// fr: 'Tes méditations apparaîtront ici.'
 	String get empty => 'Tes méditations apparaîtront ici.';
+
+	/// fr: 'Ouvrir dans la Bible'
+	String get openInBible => 'Ouvrir dans la Bible';
 }
 
 // Path: memorize
@@ -14040,6 +14043,7 @@ extension on Translations {
 			'meditation.kept' => 'Méditation gardée',
 			'meditation.undone' => 'Retirée de ton compte rendu',
 			'meditation.empty' => 'Tes méditations apparaîtront ici.',
+			'meditation.openInBible' => 'Ouvrir dans la Bible',
 			'memorize.title' => 'Mémorisation',
 			'memorize.subtitle' => 'Cache la Parole dans ton cœur',
 			'memorize.toReview' => 'À réviser',
@@ -14495,9 +14499,9 @@ extension on Translations {
 			'finances.advice.total' => 'Total',
 			'finances.advice.over100' => ({required Object percent}) => 'Le total dépasse 100 % : retire ${percent}.',
 			'finances.advice.apply' => 'Appliquer',
-			'finances.advice.applied' => 'Plan appliqué',
 			_ => null,
 		} ?? switch (path) {
+			'finances.advice.applied' => 'Plan appliqué',
 			'finances.advice.needIncome' => 'Le plan conseillé répartit le revenu du mois : note d\'abord le tien.',
 			'finances.advice.noteIncome' => 'Noter mon revenu',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'Montant fixe gardé : ${amount}',
@@ -15009,9 +15013,9 @@ extension on Translations {
 			'tour.spaces.prayer' => 'Prière',
 			'tour.spaces.hymns' => 'Cantiques',
 			'tour.spaces.teachings' => 'Enseignements',
-			'tour.spaces.ministry' => 'Notre ministère',
 			_ => null,
 		} ?? switch (path) {
+			'tour.spaces.ministry' => 'Notre ministère',
 			'tour.spaces.events' => 'Évènements',
 			'tour.spaces.donate' => 'Faire un don',
 			'tour.spaces.premium' => 'Premium',

@@ -2747,7 +2747,8 @@
     "counted": "Zu deinem Bericht hinzugefügt",
     "kept": "Meditation gespeichert",
     "undone": "Aus deinem Bericht entfernt",
-    "empty": "Deine Meditationen erscheinen hier."
+    "empty": "Deine Meditationen erscheinen hier.",
+    "openInBible": "In der Bibel öffnen"
   },
   "memorize": {
     "title": "Auswendiglernen",

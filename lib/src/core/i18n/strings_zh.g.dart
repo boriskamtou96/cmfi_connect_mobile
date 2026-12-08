@@ -1724,6 +1724,7 @@ class _Translations$meditation$zh extends Translations$meditation$fr {
 	@override String get kept => '默想已保存';
 	@override String get undone => '已从你的报告中移除';
 	@override String get empty => '你的默想会显示在这里。';
+	@override String get openInBible => '在圣经中打开';
 }
 
 // Path: memorize
@@ -8019,6 +8020,7 @@ extension on TranslationsZh {
 			'meditation.kept' => '默想已保存',
 			'meditation.undone' => '已从你的报告中移除',
 			'meditation.empty' => '你的默想会显示在这里。',
+			'meditation.openInBible' => '在圣经中打开',
 			'memorize.title' => '背经',
 			'memorize.subtitle' => '将神的话藏在心里',
 			'memorize.toReview' => '待复习',
@@ -8474,9 +8476,9 @@ extension on TranslationsZh {
 			'finances.advice.total' => '合计',
 			'finances.advice.over100' => ({required Object percent}) => '合计超过 100%：请减去 ${percent}。',
 			'finances.advice.apply' => '应用',
-			'finances.advice.applied' => '计划已应用',
 			_ => null,
 		} ?? switch (path) {
+			'finances.advice.applied' => '计划已应用',
 			'finances.advice.needIncome' => '建议计划分配的是本月收入：请先记下你的收入。',
 			'finances.advice.noteIncome' => '记下我的收入',
 			'finances.advice.fixedKept' => ({required Object amount}) => '保留固定金额：${amount}',
@@ -8988,9 +8990,9 @@ extension on TranslationsZh {
 			'tour.spaces.ministry' => '我们的事工',
 			'tour.spaces.events' => '活动',
 			'tour.spaces.donate' => '奉献',
-			'tour.spaces.premium' => 'Premium',
 			_ => null,
 		} ?? switch (path) {
+			'tour.spaces.premium' => 'Premium',
 			'tour.spaces.documents' => '我们的文档',
 			'tour.spaces.notifications' => '通知',
 			'tour.steps.homeDay.title' => '一眼看清你的一天',

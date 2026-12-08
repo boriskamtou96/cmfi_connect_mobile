@@ -15,6 +15,11 @@
 #   MATCH_GIT_URL               the private repository of match
 #   MATCH_PASSWORD              the passphrase of match
 #   MATCH_GIT_BASIC_AUTHORIZATION   base64 of "user:token" to read that repository
+#
+# iOS signs every target of fastlane's IOS_TARGETS (the app and its
+# extensions, NotificationService included) with its profile from match,
+# read only here: a new extension needs its identifier in Apple Developer and
+# `make match-setup` (and `make match-setup-dev`) run once on a Mac first.
 name: Release
 
 on:

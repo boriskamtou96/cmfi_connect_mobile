@@ -7615,6 +7615,8 @@ extension on TranslationsZh {
 			'bible.removeHighlight' => '移除颜色',
 			'bible.addFavorite' => '收藏到我的经文',
 			'bible.removeFavorite' => '从我的经文中移除',
+			_ => null,
+		} ?? switch (path) {
 			'bible.favoriteAdded' => '已收藏到我的经文',
 			'bible.favoriteRemoved' => '已从我的经文中移除',
 			'bible.copy' => '复制',
@@ -7640,11 +7642,7 @@ extension on TranslationsZh {
 			'bible.concordanceNone' => '这本圣经中没有这个词。',
 			'bible.exactWord' => '这个词',
 			'bible.startsWith' => '开头为…',
-			_ => null,
-		} ?? switch (path) {
 			'bible.occurrences' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '次', ), 
-			_ => null,
-		} ?? switch (path) {
 			'bible.inVerses' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '出现在 ${n} 节经文中', ), 
 			'bible.spread' => '这个词出现的位置',
 			'bible.forms' => '找到的形式',
@@ -7664,8 +7662,6 @@ extension on TranslationsZh {
 			'bible.listen.families.poetic' => '诗歌智慧书',
 			'bible.listen.families.prophets' => '先知书',
 			'bible.listen.families.gospels' => '福音书',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.families.apostolic' => '使徒行传与书信',
 			'bible.listen.families.revelation' => '启示录',
 			'bible.listen.back15' => '后退 15 秒',
@@ -8133,6 +8129,8 @@ extension on TranslationsZh {
 			'biblePlan.behind' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '落后 ${n} 天', ), 
 			'biblePlan.catchUp' => '点这里查看要补读的章节。',
 			'biblePlan.catchUpShort' => '补读',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.chaptersRead' => ({required Object read, required Object total}) => '已读 ${read} / ${total} 章',
 			'biblePlan.late' => '落后',
 			'biblePlan.upcoming' => '接下来',
@@ -8158,8 +8156,6 @@ extension on TranslationsZh {
 			'teachings.noneDownloaded' => '还没有下载信息。点信息旁的云朵，即可离线收听。',
 			'teachings.more' => '查看更多',
 			'teachings.offline' => '没有网络：这是保存在手机上的信息。',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.play' => '收听',
 			'teachings.pause' => '暂停',
 			'teachings.heard' => '已听完',
@@ -8169,8 +8165,6 @@ extension on TranslationsZh {
 			'teachings.cancelDownload' => '停止下载',
 			'teachings.removeDownload' => '从手机移除',
 			'teachings.share' => '分享',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.back15' => '后退 15 秒',
 			'teachings.forward15' => '前进 15 秒',
 			'teachings.speed' => ({required Object speed}) => '速度 ${speed}',
@@ -8190,8 +8184,6 @@ extension on TranslationsZh {
 			'teachings.allDays' => '所有天',
 			'teachings.dayChip' => ({required Object n}) => '第 ${n} 天',
 			'teachings.clearFilters' => '全部清除',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.showResults' => '显示',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => '第 ${day} 天，第 ${n} 篇',
 			'teachings.minutes' => ({required Object n}) => '${n} 分钟',
@@ -8651,6 +8643,8 @@ extension on TranslationsZh {
 			'finances.plan.spent' => '已花',
 			'finances.plan.left' => '剩余',
 			'finances.plan.note' => ({required Object amount}) => '记录 ${amount}',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.noteAmount' => '记录一笔金额',
 			'finances.plan.editEnvelope' => '修改信封',
 			'finances.plan.changePercent' => '更改百分比',
@@ -8676,8 +8670,6 @@ extension on TranslationsZh {
 			'finances.envelopeForm.editTitle' => '修改信封',
 			'finances.envelopeForm.nameRequired' => '请给信封起个名字。',
 			'finances.envelopeForm.category' => '类别',
-			_ => null,
-		} ?? switch (path) {
 			'finances.envelopeForm.suggested' => '根据名称建议',
 			'finances.envelopeForm.share' => '每月计划',
 			'finances.envelopeForm.sharePercent' => '收入的百分比',
@@ -8698,8 +8690,6 @@ extension on TranslationsZh {
 			'finances.advice.benchmarkWants' => ({required Object percent}) => '参考值：所有想要的开销（外出、衣着）最多 ${percent}。',
 			'finances.advice.benchmarkFood' => '通常占收入的 10% 到 15%；收入少时会更多。',
 			'finances.advice.sourceRamsey' => '来源：Ramsey Solutions。',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.sourceHousing' => '来源：Ramsey Solutions。超过 30% 的家庭被称为“负担过重”（美国 HUD 标准）。',
 			'finances.advice.sourceWants' => '来源：E. Warren 与 A. Warren Tyagi 的 50/30/20 法则，《All Your Worth》（2005）。',
 			'finances.advice.sourceFood' => '常见的参考值，没有单一来源。',
@@ -8719,8 +8709,6 @@ extension on TranslationsZh {
 			'finances.advice.offerLater' => '以后再说',
 			'finances.advice.advisedIntro' => '这是分配本月全部收入的一种方式。先改成你想要的，再应用。',
 			'finances.advice.total' => '合计',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.over100' => ({required Object percent}) => '合计超过 100%：请减去 ${percent}。',
 			'finances.advice.apply' => '应用',
 			'finances.advice.applied' => '计划已应用',
@@ -9169,6 +9157,8 @@ extension on TranslationsZh {
 			'games.journey.places.3' => '以琳',
 			'games.journey.places.4' => '利非订',
 			'games.journey.places.5' => '西奈山',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.places.6' => '会幕',
 			'games.journey.places.7' => '加低斯',
 			'games.journey.places.8' => '摩押平原',
@@ -9217,8 +9207,6 @@ extension on TranslationsZh {
 			'sheetImport.future' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 行在未来，已忽略', ), 
 			'sheetImport.badRows' => ({required num n, required Object rows}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 行无法读取（第 ${rows} 行）：请更正日期或数字', ), 
 			'sheetImport.unknownColumns' => ({required Object columns}) => '无法识别的列：${columns}',
-			_ => null,
-		} ?? switch (path) {
 			'sheetImport.run' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '导入 ${n} 天', ), 
 			'sheetImport.progress' => ({required Object done, required Object total}) => '${done} / ${total}…',
 			'sheetImport.saved' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '已导入 ${n} 天。', ), 
@@ -9239,8 +9227,6 @@ extension on TranslationsZh {
 			'donation.waitingSlow' => '仍在等待。付款一到，你的奉献就会被记录，即使你关闭此页面。',
 			'donation.waitingCard' => '请在安全的付款页面输入你的银行卡。收到付款后，你的奉献会在这里确认。',
 			'donation.thanksTitle' => '感谢你的奉献！',
-			_ => null,
-		} ?? switch (path) {
 			'donation.thanksText' => ({required Object amount}) => '已收到你 ${amount} 的奉献。愿主百倍地报答你。',
 			'donation.verse' => '“捐得乐意的人是神所喜爱的。”（哥林多后书 9:7）',
 			'donation.done' => '完成',
@@ -9260,8 +9246,6 @@ extension on TranslationsZh {
 			'tour.spaces.hymns' => '诗歌',
 			'tour.spaces.teachings' => '教导',
 			'tour.spaces.ministry' => '我们的事工',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.events' => '活动',
 			'tour.spaces.donate' => '奉献',
 			'tour.spaces.premium' => 'Premium',

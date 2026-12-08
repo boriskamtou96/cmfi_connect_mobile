@@ -13823,6 +13823,8 @@ extension on Translations {
 			'bible.removeHighlight' => 'Retirer la couleur',
 			'bible.addFavorite' => 'Ajouter à Mes versets',
 			'bible.removeFavorite' => 'Retirer de Mes versets',
+			_ => null,
+		} ?? switch (path) {
 			'bible.favoriteAdded' => 'Ajouté à Mes versets',
 			'bible.favoriteRemoved' => 'Retiré de Mes versets',
 			'bible.copy' => 'Copier',
@@ -13848,11 +13850,7 @@ extension on Translations {
 			'bible.concordanceNone' => 'Ce mot n\'est pas dans cette Bible.',
 			'bible.exactWord' => 'Ce mot',
 			'bible.startsWith' => 'Commence par…',
-			_ => null,
-		} ?? switch (path) {
 			'bible.occurrences' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'occurrence', other: 'occurrences', ), 
-			_ => null,
-		} ?? switch (path) {
 			'bible.inVerses' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'dans ${n} verset', other: 'dans ${n} versets', ), 
 			'bible.spread' => 'Où ce mot apparaît',
 			'bible.forms' => 'Formes trouvées',
@@ -13872,8 +13870,6 @@ extension on Translations {
 			'bible.listen.families.poetic' => 'Livres poétiques',
 			'bible.listen.families.prophets' => 'Prophètes',
 			'bible.listen.families.gospels' => 'Évangiles',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.families.apostolic' => 'Actes et Épîtres',
 			'bible.listen.families.revelation' => 'Apocalypse',
 			'bible.listen.back15' => 'Reculer de 15 secondes',
@@ -14341,6 +14337,8 @@ extension on Translations {
 			'biblePlan.behind' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} jour de retard', other: '${n} jours de retard', ), 
 			'biblePlan.catchUp' => 'Touche ici pour voir les chapitres à rattraper.',
 			'biblePlan.catchUpShort' => 'rattraper',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.chaptersRead' => ({required Object read, required Object total}) => '${read} chapitres sur ${total}',
 			'biblePlan.late' => 'En retard',
 			'biblePlan.upcoming' => 'À venir',
@@ -14366,8 +14364,6 @@ extension on Translations {
 			'teachings.noneDownloaded' => 'Aucun message téléchargé. Touche le nuage d\'un message pour l\'écouter sans réseau.',
 			'teachings.more' => 'Voir plus',
 			'teachings.offline' => 'Sans réseau : voici les messages gardés sur ton téléphone.',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.play' => 'Écouter',
 			'teachings.pause' => 'Pause',
 			'teachings.heard' => 'Écouté',
@@ -14377,8 +14373,6 @@ extension on Translations {
 			'teachings.cancelDownload' => 'Arrêter le téléchargement',
 			'teachings.removeDownload' => 'Retirer du téléphone',
 			'teachings.share' => 'Partager',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.back15' => 'Reculer de 15 secondes',
 			'teachings.forward15' => 'Avancer de 15 secondes',
 			'teachings.speed' => ({required Object speed}) => 'Vitesse ${speed}',
@@ -14398,8 +14392,6 @@ extension on Translations {
 			'teachings.allDays' => 'Tous les jours',
 			'teachings.dayChip' => ({required Object n}) => 'Jour ${n}',
 			'teachings.clearFilters' => 'Tout effacer',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.showResults' => 'Afficher',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'Jour ${day}, message ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} min',
@@ -14859,6 +14851,8 @@ extension on Translations {
 			'finances.plan.spent' => 'Dépensé',
 			'finances.plan.left' => 'Reste',
 			'finances.plan.note' => ({required Object amount}) => 'Noter ${amount}',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.noteAmount' => 'Noter un montant',
 			'finances.plan.editEnvelope' => 'Modifier l\'enveloppe',
 			'finances.plan.changePercent' => 'Changer le pourcentage',
@@ -14884,8 +14878,6 @@ extension on Translations {
 			'finances.envelopeForm.editTitle' => 'Modifier l\'enveloppe',
 			'finances.envelopeForm.nameRequired' => 'Donne un nom à l\'enveloppe.',
 			'finances.envelopeForm.category' => 'Catégorie',
-			_ => null,
-		} ?? switch (path) {
 			'finances.envelopeForm.suggested' => 'Proposée d\'après le nom',
 			'finances.envelopeForm.share' => 'Prévu chaque mois',
 			'finances.envelopeForm.sharePercent' => '% du revenu',
@@ -14906,8 +14898,6 @@ extension on Translations {
 			'finances.advice.benchmarkWants' => ({required Object percent}) => 'Repère : ${percent} au plus pour toutes tes envies (sorties, habillement).',
 			'finances.advice.benchmarkFood' => 'Souvent 10 à 15 % du revenu ; plus quand le revenu est petit.',
 			'finances.advice.sourceRamsey' => 'Source : Ramsey Solutions.',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.sourceHousing' => 'Source : Ramsey Solutions. Au-delà de 30 %, un foyer est dit « en surcharge » (norme HUD, États-Unis).',
 			'finances.advice.sourceWants' => 'Source : la règle 50/30/20 d\'E. Warren et A. Warren Tyagi, « All Your Worth » (2005).',
 			'finances.advice.sourceFood' => 'Repère courant, sans source unique.',
@@ -14927,8 +14917,6 @@ extension on Translations {
 			'finances.advice.offerLater' => 'Plus tard',
 			'finances.advice.advisedIntro' => 'Une façon de répartir tout ton revenu du mois. Change ce que tu veux, puis applique.',
 			'finances.advice.total' => 'Total',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.over100' => ({required Object percent}) => 'Le total dépasse 100 % : retire ${percent}.',
 			'finances.advice.apply' => 'Appliquer',
 			'finances.advice.applied' => 'Plan appliqué',
@@ -15377,6 +15365,8 @@ extension on Translations {
 			'games.journey.places.0' => 'L’Égypte',
 			'games.journey.places.1' => 'La sortie d’Égypte',
 			'games.journey.places.2' => 'La mer Rouge',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.places.3' => 'Élim',
 			'games.journey.places.4' => 'Rephidim',
 			'games.journey.places.5' => 'Le Sinaï',
@@ -15425,8 +15415,6 @@ extension on Translations {
 			'sheetImport.toFill' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} jour à importer', other: '${n} jours à importer', ), 
 			'sheetImport.nothing' => 'Aucun jour à importer dans ce fichier.',
 			'sheetImport.alreadyFilled' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} jour déjà rempli, laissé tel quel', other: '${n} jours déjà remplis, laissés tels quels', ), 
-			_ => null,
-		} ?? switch (path) {
 			'sheetImport.future' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} ligne dans le futur, ignorée', other: '${n} lignes dans le futur, ignorées', ), 
 			'sheetImport.badRows' => ({required num n, required Object rows}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} ligne illisible (ligne ${rows}) : date ou chiffre à corriger', other: '${n} lignes illisibles (lignes ${rows}) : date ou chiffre à corriger', ), 
 			'sheetImport.unknownColumns' => ({required Object columns}) => 'Colonnes non reconnues : ${columns}',
@@ -15447,8 +15435,6 @@ extension on Translations {
 			'donation.give' => ({required Object amount}) => 'Donner ${amount}',
 			'donation.giveCard' => ({required Object amount}) => 'Donner ${amount} par carte',
 			'donation.unavailable' => 'Le paiement n’est pas disponible pour le moment. Réessaie plus tard.',
-			_ => null,
-		} ?? switch (path) {
 			'donation.waitingSlow' => 'Toujours en attente. Ton don sera enregistré dès que le paiement arrive, même si tu fermes cette page.',
 			'donation.waitingCard' => 'Saisis ta carte sur la page de paiement sécurisée. Ton don se confirme ici dès que le paiement est reçu.',
 			'donation.thanksTitle' => 'Merci pour ton don !',
@@ -15468,8 +15454,6 @@ extension on Translations {
 			'tour.spaces.bible' => 'Bible',
 			'tour.spaces.you' => 'Vous',
 			'tour.spaces.prayer' => 'Prière',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.hymns' => 'Cantiques',
 			'tour.spaces.teachings' => 'Enseignements',
 			'tour.spaces.ministry' => 'Notre ministère',

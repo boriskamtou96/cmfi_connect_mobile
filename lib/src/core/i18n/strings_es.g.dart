@@ -7766,6 +7766,8 @@ extension on TranslationsEs {
 			'bible.removeHighlight' => 'Quitar el color',
 			'bible.addFavorite' => 'Guardar en Mis versículos',
 			'bible.removeFavorite' => 'Quitar de Mis versículos',
+			_ => null,
+		} ?? switch (path) {
 			'bible.favoriteAdded' => 'Guardado en Mis versículos',
 			'bible.favoriteRemoved' => 'Quitado de Mis versículos',
 			'bible.copy' => 'Copiar',
@@ -7791,11 +7793,7 @@ extension on TranslationsEs {
 			'bible.concordanceNone' => 'Esta palabra no está en esta Biblia.',
 			'bible.exactWord' => 'Esta palabra',
 			'bible.startsWith' => 'Empieza por…',
-			_ => null,
-		} ?? switch (path) {
 			'bible.occurrences' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'vez', other: 'veces', ), 
-			_ => null,
-		} ?? switch (path) {
 			'bible.inVerses' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'en ${n} versículo', other: 'en ${n} versículos', ), 
 			'bible.spread' => 'Dónde aparece esta palabra',
 			'bible.forms' => 'Formas encontradas',
@@ -7815,8 +7813,6 @@ extension on TranslationsEs {
 			'bible.listen.families.poetic' => 'Libros poéticos',
 			'bible.listen.families.prophets' => 'Profetas',
 			'bible.listen.families.gospels' => 'Evangelios',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.families.apostolic' => 'Hechos y Epístolas',
 			'bible.listen.families.revelation' => 'Apocalipsis',
 			'bible.listen.back15' => 'Retroceder 15 segundos',
@@ -8284,6 +8280,8 @@ extension on TranslationsEs {
 			'biblePlan.behind' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} día de retraso', other: '${n} días de retraso', ), 
 			'biblePlan.catchUp' => 'Toca aquí para ver los capítulos atrasados.',
 			'biblePlan.catchUpShort' => 'ponerse al día',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.chaptersRead' => ({required Object read, required Object total}) => '${read} de ${total} capítulos',
 			'biblePlan.late' => 'Atrasados',
 			'biblePlan.upcoming' => 'Próximos',
@@ -8309,8 +8307,6 @@ extension on TranslationsEs {
 			'teachings.noneDownloaded' => 'Ningún mensaje descargado. Toca la nube de un mensaje para escucharlo sin red.',
 			'teachings.more' => 'Ver más',
 			'teachings.offline' => 'Sin red: estos son los mensajes guardados en tu teléfono.',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.play' => 'Escuchar',
 			'teachings.pause' => 'Pausa',
 			'teachings.heard' => 'Escuchado',
@@ -8320,8 +8316,6 @@ extension on TranslationsEs {
 			'teachings.cancelDownload' => 'Detener la descarga',
 			'teachings.removeDownload' => 'Quitar del teléfono',
 			'teachings.share' => 'Compartir',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.back15' => 'Retroceder 15 segundos',
 			'teachings.forward15' => 'Avanzar 15 segundos',
 			'teachings.speed' => ({required Object speed}) => 'Velocidad ${speed}',
@@ -8341,8 +8335,6 @@ extension on TranslationsEs {
 			'teachings.allDays' => 'Todos los días',
 			'teachings.dayChip' => ({required Object n}) => 'Día ${n}',
 			'teachings.clearFilters' => 'Borrar todo',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.showResults' => 'Mostrar',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'Día ${day}, mensaje ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} min',
@@ -8802,6 +8794,8 @@ extension on TranslationsEs {
 			'finances.plan.spent' => 'Gastado',
 			'finances.plan.left' => 'Queda',
 			'finances.plan.note' => ({required Object amount}) => 'Anotar ${amount}',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.noteAmount' => 'Anotar un importe',
 			'finances.plan.editEnvelope' => 'Editar el sobre',
 			'finances.plan.changePercent' => 'Cambiar el porcentaje',
@@ -8827,8 +8821,6 @@ extension on TranslationsEs {
 			'finances.envelopeForm.editTitle' => 'Modificar el sobre',
 			'finances.envelopeForm.nameRequired' => 'Ponle un nombre al sobre.',
 			'finances.envelopeForm.category' => 'Categoría',
-			_ => null,
-		} ?? switch (path) {
 			'finances.envelopeForm.suggested' => 'Propuesta según el nombre',
 			'finances.envelopeForm.share' => 'Previsto cada mes',
 			'finances.envelopeForm.sharePercent' => '% del ingreso',
@@ -8849,8 +8841,6 @@ extension on TranslationsEs {
 			'finances.advice.benchmarkWants' => ({required Object percent}) => 'Referencia: ${percent} como máximo para todos tus gustos (salidas, ropa).',
 			'finances.advice.benchmarkFood' => 'A menudo del 10 al 15 % del ingreso; más cuando el ingreso es pequeño.',
 			'finances.advice.sourceRamsey' => 'Fuente: Ramsey Solutions.',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.sourceHousing' => 'Fuente: Ramsey Solutions. Por encima del 30 %, se dice que un hogar está «sobrecargado» (norma HUD, Estados Unidos).',
 			'finances.advice.sourceWants' => 'Fuente: la regla 50/30/20 de E. Warren y A. Warren Tyagi, «All Your Worth» (2005).',
 			'finances.advice.sourceFood' => 'Referencia habitual, sin una fuente única.',
@@ -8870,8 +8860,6 @@ extension on TranslationsEs {
 			'finances.advice.offerLater' => 'Más tarde',
 			'finances.advice.advisedIntro' => 'Una forma de repartir todo tu ingreso del mes. Cambia lo que quieras y luego aplícalo.',
 			'finances.advice.total' => 'Total',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.over100' => ({required Object percent}) => 'El total supera el 100 %: quita ${percent}.',
 			'finances.advice.apply' => 'Aplicar',
 			'finances.advice.applied' => 'Plan aplicado',
@@ -9320,6 +9308,8 @@ extension on TranslationsEs {
 			'games.journey.places.4' => 'Rephidim',
 			'games.journey.places.5' => 'El Sinaí',
 			'games.journey.places.6' => 'El tabernáculo',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.places.7' => 'Cades',
 			'games.journey.places.8' => 'Los campos de Moab',
 			'games.journey.places.9' => 'El Jordán',
@@ -9368,8 +9358,6 @@ extension on TranslationsEs {
 			'sheetImport.badRows' => ({required num n, required Object rows}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} fila ilegible (fila ${rows}): fecha o cifra por corregir', other: '${n} filas ilegibles (filas ${rows}): fecha o cifra por corregir', ), 
 			'sheetImport.unknownColumns' => ({required Object columns}) => 'Columnas no reconocidas: ${columns}',
 			'sheetImport.run' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'Importar ${n} día', other: 'Importar ${n} días', ), 
-			_ => null,
-		} ?? switch (path) {
 			'sheetImport.progress' => ({required Object done, required Object total}) => '${done} de ${total}…',
 			'sheetImport.saved' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} día importado.', other: '${n} días importados.', ), 
 			'sheetImport.failed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} día no se pudo guardar.', other: '${n} días no se pudieron guardar.', ), 
@@ -9390,8 +9378,6 @@ extension on TranslationsEs {
 			'donation.waitingCard' => 'Introduce tu tarjeta en la página de pago segura. Tu ofrenda se confirma aquí en cuanto se recibe el pago.',
 			'donation.thanksTitle' => '¡Gracias por tu ofrenda!',
 			'donation.thanksText' => ({required Object amount}) => 'Tu ofrenda de ${amount} se ha recibido. Que el Señor te lo devuelva al ciento por uno.',
-			_ => null,
-		} ?? switch (path) {
 			'donation.verse' => '«Dios ama el dador alegre.» (2 Corintios 9:7)',
 			'donation.done' => 'Terminar',
 			'tour.skip' => 'Omitir',
@@ -9411,8 +9397,6 @@ extension on TranslationsEs {
 			'tour.spaces.teachings' => 'Enseñanzas',
 			'tour.spaces.ministry' => 'Nuestro ministerio',
 			'tour.spaces.events' => 'Eventos',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.donate' => 'Donar',
 			'tour.spaces.premium' => 'Premium',
 			'tour.spaces.documents' => 'Nuestros documentos',

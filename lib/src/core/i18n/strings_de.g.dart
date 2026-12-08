@@ -7762,6 +7762,8 @@ extension on TranslationsDe {
 			'bible.removeHighlight' => 'Farbe entfernen',
 			'bible.addFavorite' => 'Zu Meine Verse hinzufügen',
 			'bible.removeFavorite' => 'Aus Meine Verse entfernen',
+			_ => null,
+		} ?? switch (path) {
 			'bible.favoriteAdded' => 'Zu Meine Verse hinzugefügt',
 			'bible.favoriteRemoved' => 'Aus Meine Verse entfernt',
 			'bible.copy' => 'Kopieren',
@@ -7787,11 +7789,7 @@ extension on TranslationsDe {
 			'bible.concordanceNone' => 'Dieses Wort steht nicht in dieser Bibel.',
 			'bible.exactWord' => 'Dieses Wort',
 			'bible.startsWith' => 'Beginnt mit…',
-			_ => null,
-		} ?? switch (path) {
 			'bible.occurrences' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: 'Vorkommen', other: 'Vorkommen', ), 
-			_ => null,
-		} ?? switch (path) {
 			'bible.inVerses' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: 'in ${n} Vers', other: 'in ${n} Versen', ), 
 			'bible.spread' => 'Wo dieses Wort vorkommt',
 			'bible.forms' => 'Gefundene Formen',
@@ -7811,8 +7809,6 @@ extension on TranslationsDe {
 			'bible.listen.families.poetic' => 'Poetische Bücher',
 			'bible.listen.families.prophets' => 'Propheten',
 			'bible.listen.families.gospels' => 'Evangelien',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.families.apostolic' => 'Apostelgeschichte und Briefe',
 			'bible.listen.families.revelation' => 'Offenbarung',
 			'bible.listen.back15' => '15 Sekunden zurück',
@@ -8280,6 +8276,8 @@ extension on TranslationsDe {
 			'biblePlan.behind' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Tag im Rückstand', other: '${n} Tage im Rückstand', ), 
 			'biblePlan.catchUp' => 'Tippe hier, um die offenen Kapitel zu sehen.',
 			'biblePlan.catchUpShort' => 'nachholen',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.chaptersRead' => ({required Object read, required Object total}) => '${read} von ${total} Kapiteln',
 			'biblePlan.late' => 'Im Rückstand',
 			'biblePlan.upcoming' => 'Als Nächstes',
@@ -8305,8 +8303,6 @@ extension on TranslationsDe {
 			'teachings.noneDownloaded' => 'Keine Botschaft heruntergeladen. Tippe auf die Wolke einer Botschaft, um sie offline zu hören.',
 			'teachings.more' => 'Mehr anzeigen',
 			'teachings.offline' => 'Kein Netz: Hier sind die Botschaften auf deinem Handy.',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.play' => 'Anhören',
 			'teachings.pause' => 'Pause',
 			'teachings.heard' => 'Gehört',
@@ -8316,8 +8312,6 @@ extension on TranslationsDe {
 			'teachings.cancelDownload' => 'Download abbrechen',
 			'teachings.removeDownload' => 'Vom Handy entfernen',
 			'teachings.share' => 'Teilen',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.back15' => '15 Sekunden zurück',
 			'teachings.forward15' => '15 Sekunden vor',
 			'teachings.speed' => ({required Object speed}) => 'Geschwindigkeit ${speed}',
@@ -8337,8 +8331,6 @@ extension on TranslationsDe {
 			'teachings.allDays' => 'Alle Tage',
 			'teachings.dayChip' => ({required Object n}) => 'Tag ${n}',
 			'teachings.clearFilters' => 'Alles löschen',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.showResults' => 'Anzeigen',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'Tag ${day}, Botschaft ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} Min.',
@@ -8798,6 +8790,8 @@ extension on TranslationsDe {
 			'finances.plan.spent' => 'Ausgegeben',
 			'finances.plan.left' => 'Rest',
 			'finances.plan.note' => ({required Object amount}) => '${amount} eintragen',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.noteAmount' => 'Einen Betrag eintragen',
 			'finances.plan.editEnvelope' => 'Umschlag bearbeiten',
 			'finances.plan.changePercent' => 'Prozentsatz ändern',
@@ -8823,8 +8817,6 @@ extension on TranslationsDe {
 			'finances.envelopeForm.editTitle' => 'Umschlag bearbeiten',
 			'finances.envelopeForm.nameRequired' => 'Gib dem Umschlag einen Namen.',
 			'finances.envelopeForm.category' => 'Kategorie',
-			_ => null,
-		} ?? switch (path) {
 			'finances.envelopeForm.suggested' => 'Nach dem Namen vorgeschlagen',
 			'finances.envelopeForm.share' => 'Jeden Monat geplant',
 			'finances.envelopeForm.sharePercent' => '% des Einkommens',
@@ -8845,8 +8837,6 @@ extension on TranslationsDe {
 			'finances.advice.benchmarkWants' => ({required Object percent}) => 'Richtwert: höchstens ${percent} für alle deine Wünsche (Ausgehen, Kleidung).',
 			'finances.advice.benchmarkFood' => 'Oft 10 bis 15 % des Einkommens; mehr, wenn das Einkommen klein ist.',
 			'finances.advice.sourceRamsey' => 'Quelle: Ramsey Solutions.',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.sourceHousing' => 'Quelle: Ramsey Solutions. Über 30 % gilt ein Haushalt als „überlastet“ (HUD-Norm, USA).',
 			'finances.advice.sourceWants' => 'Quelle: die 50/30/20-Regel von E. Warren und A. Warren Tyagi, „All Your Worth“ (2005).',
 			'finances.advice.sourceFood' => 'Ein gängiger Richtwert ohne einzelne Quelle.',
@@ -8866,8 +8856,6 @@ extension on TranslationsDe {
 			'finances.advice.offerLater' => 'Später',
 			'finances.advice.advisedIntro' => 'Eine Möglichkeit, dein ganzes Monatseinkommen zu verteilen. Ändere, was du willst, und übernimm ihn dann.',
 			'finances.advice.total' => 'Summe',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.over100' => ({required Object percent}) => 'Die Summe liegt über 100 %: Nimm ${percent} weg.',
 			'finances.advice.apply' => 'Übernehmen',
 			'finances.advice.applied' => 'Plan übernommen',
@@ -9316,6 +9304,8 @@ extension on TranslationsDe {
 			'games.journey.places.8' => 'Die Ebenen Moabs',
 			'games.journey.places.9' => 'Der Jordan',
 			'games.journey.places.10' => 'Jericho',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.places.11' => 'Kanaan',
 			'games.journey.stories.0' => 'Als Sklave in Ägypten schreit Israel, und Gott hört es.',
 			'games.journey.stories.1' => 'In der Passahnacht führt der HERR sein Volk heraus.',
@@ -9364,8 +9354,6 @@ extension on TranslationsDe {
 			'sheetImport.saved' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Tag importiert.', other: '${n} Tage importiert.', ), 
 			'sheetImport.failed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Tag konnte nicht gespeichert werden.', other: '${n} Tage konnten nicht gespeichert werden.', ), 
 			'sheetImport.exportTile' => 'Exportieren',
-			_ => null,
-		} ?? switch (path) {
 			'sheetImport.exportHint' => 'PDF, Tabelle, WhatsApp',
 			'sheetImport.importTile' => 'Importieren',
 			'sheetImport.importHint' => 'Aus Excel',
@@ -9386,8 +9374,6 @@ extension on TranslationsDe {
 			'donation.done' => 'Fertig',
 			'tour.skip' => 'Überspringen',
 			'tour.next' => 'Weiter',
-			_ => null,
-		} ?? switch (path) {
 			'tour.done' => 'Verstanden',
 			'tour.stepOf' => ({required Object n, required Object total}) => '${n}/${total}',
 			'tour.replay' => 'Vorstellung der Bereiche erneut zeigen',
@@ -9407,8 +9393,6 @@ extension on TranslationsDe {
 			'tour.spaces.premium' => 'Premium',
 			'tour.spaces.documents' => 'Unsere Dokumente',
 			'tour.spaces.notifications' => 'Benachrichtigungen',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.homeDay.title' => 'Dein Tag auf einen Blick',
 			'tour.steps.homeDay.text' => 'Der goldene Ring füllt sich mit deinem Tagesbericht. Daneben: deine Ziele, deine Gebetszeiten, deine Serie und die Tage deiner Woche.',
 			'tour.steps.homeReport.title' => 'Dein Bericht für heute',

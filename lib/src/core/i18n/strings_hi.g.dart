@@ -7757,6 +7757,8 @@ extension on TranslationsHi {
 			'bible.removeHighlight' => 'रंग हटाएँ',
 			'bible.addFavorite' => 'मेरे पद में सहेजें',
 			'bible.removeFavorite' => 'मेरे पद से हटाएँ',
+			_ => null,
+		} ?? switch (path) {
 			'bible.favoriteAdded' => 'मेरे पद में सहेजा गया',
 			'bible.favoriteRemoved' => 'मेरे पद से हटाया गया',
 			'bible.copy' => 'कॉपी करें',
@@ -7782,11 +7784,7 @@ extension on TranslationsHi {
 			'bible.concordanceNone' => 'यह शब्द इस बाइबल में नहीं है।',
 			'bible.exactWord' => 'यही शब्द',
 			'bible.startsWith' => 'से शुरू…',
-			_ => null,
-		} ?? switch (path) {
 			'bible.occurrences' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'बार', other: 'बार', ), 
-			_ => null,
-		} ?? switch (path) {
 			'bible.inVerses' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} पद में', other: '${n} पदों में', ), 
 			'bible.spread' => 'यह शब्द कहाँ आता है',
 			'bible.forms' => 'मिले हुए रूप',
@@ -7806,8 +7804,6 @@ extension on TranslationsHi {
 			'bible.listen.families.poetic' => 'काव्य पुस्तकें',
 			'bible.listen.families.prophets' => 'भविष्यद्वक्ता',
 			'bible.listen.families.gospels' => 'सुसमाचार',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.families.apostolic' => 'प्रेरितों के काम और पत्रियाँ',
 			'bible.listen.families.revelation' => 'प्रकाशितवाक्य',
 			'bible.listen.back15' => '15 सेकंड पीछे',
@@ -8275,6 +8271,8 @@ extension on TranslationsHi {
 			'biblePlan.behind' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दिन पीछे', other: '${n} दिन पीछे', ), 
 			'biblePlan.catchUp' => 'पीछे छूटे अध्याय देखने के लिए यहाँ छुओ।',
 			'biblePlan.catchUpShort' => 'पूरा करो',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.chaptersRead' => ({required Object total, required Object read}) => '${total} में से ${read} अध्याय',
 			'biblePlan.late' => 'पीछे छूटे',
 			'biblePlan.upcoming' => 'आने वाले',
@@ -8300,8 +8298,6 @@ extension on TranslationsHi {
 			'teachings.noneDownloaded' => 'कोई संदेश डाउनलोड नहीं हुआ। बिना नेटवर्क सुनने के लिए संदेश का बादल छुओ।',
 			'teachings.more' => 'और देखो',
 			'teachings.offline' => 'नेटवर्क नहीं: ये तुम्हारे फ़ोन में रखे संदेश हैं।',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.play' => 'सुनो',
 			'teachings.pause' => 'रोको',
 			'teachings.heard' => 'सुना गया',
@@ -8311,8 +8307,6 @@ extension on TranslationsHi {
 			'teachings.cancelDownload' => 'डाउनलोड रोको',
 			'teachings.removeDownload' => 'फ़ोन से हटाओ',
 			'teachings.share' => 'साझा करें',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.back15' => '15 सेकंड पीछे',
 			'teachings.forward15' => '15 सेकंड आगे',
 			'teachings.speed' => ({required Object speed}) => 'गति ${speed}',
@@ -8332,8 +8326,6 @@ extension on TranslationsHi {
 			'teachings.allDays' => 'सभी दिन',
 			'teachings.dayChip' => ({required Object n}) => 'दिन ${n}',
 			'teachings.clearFilters' => 'सब हटाएँ',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.showResults' => 'दिखाएँ',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'दिन ${day}, संदेश ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} मिनट',
@@ -8793,6 +8785,8 @@ extension on TranslationsHi {
 			'finances.plan.spent' => 'ख़र्च',
 			'finances.plan.left' => 'बाक़ी',
 			'finances.plan.note' => ({required Object amount}) => '${amount} लिखो',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.noteAmount' => 'एक राशि लिखो',
 			'finances.plan.editEnvelope' => 'लिफ़ाफ़ा बदलो',
 			'finances.plan.changePercent' => 'प्रतिशत बदलो',
@@ -8818,8 +8812,6 @@ extension on TranslationsHi {
 			'finances.envelopeForm.editTitle' => 'लिफ़ाफ़ा बदलो',
 			'finances.envelopeForm.nameRequired' => 'लिफ़ाफ़े को एक नाम दो।',
 			'finances.envelopeForm.category' => 'श्रेणी',
-			_ => null,
-		} ?? switch (path) {
 			'finances.envelopeForm.suggested' => 'नाम के अनुसार सुझाई गई',
 			'finances.envelopeForm.share' => 'हर महीने तय',
 			'finances.envelopeForm.sharePercent' => 'आय का %',
@@ -8840,8 +8832,6 @@ extension on TranslationsHi {
 			'finances.advice.benchmarkWants' => ({required Object percent}) => 'मानक: तुम्हारी सभी चाहतों (घूमना, कपड़े) के लिए अधिकतम ${percent}।',
 			'finances.advice.benchmarkFood' => 'अक्सर आय का 10 से 15%; आय कम हो तो ज़्यादा।',
 			'finances.advice.sourceRamsey' => 'स्रोत: Ramsey Solutions।',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.sourceHousing' => 'स्रोत: Ramsey Solutions। 30% से ऊपर परिवार को “बोझ तले” कहा जाता है (HUD मानक, अमेरिका)।',
 			'finances.advice.sourceWants' => 'स्रोत: E. Warren और A. Warren Tyagi का 50/30/20 नियम, “All Your Worth” (2005)।',
 			'finances.advice.sourceFood' => 'आम मानक, कोई एक स्रोत नहीं।',
@@ -8861,8 +8851,6 @@ extension on TranslationsHi {
 			'finances.advice.offerLater' => 'बाद में',
 			'finances.advice.advisedIntro' => 'इस महीने की पूरी आय बाँटने का एक तरीका। जो चाहो बदलो, फिर लागू करो।',
 			'finances.advice.total' => 'कुल',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.over100' => ({required Object percent}) => 'कुल 100% से ज़्यादा है: ${percent} घटाओ।',
 			'finances.advice.apply' => 'लागू करो',
 			'finances.advice.applied' => 'योजना लागू हो गई',
@@ -9311,6 +9299,8 @@ extension on TranslationsHi {
 			'games.journey.places.10' => 'यरीहो',
 			'games.journey.places.11' => 'कनान',
 			'games.journey.stories.0' => 'मिस्र में दास बना इस्राएल पुकारता है, और परमेश्वर सुनता है।',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.stories.1' => 'फसह की रात यहोवा अपनी प्रजा को निकाल लाता है।',
 			'games.journey.stories.2' => 'समुद्र दो भाग हो जाता है: इस्राएल सूखी भूमि पर पार होता है।',
 			'games.journey.stories.3' => 'प्यास के बाद, पानी के बारह सोते और खजूर के सत्तर पेड़।',
@@ -9359,8 +9349,6 @@ extension on TranslationsHi {
 			'sheetImport.exportTile' => 'निर्यात',
 			'sheetImport.exportHint' => 'PDF, तालिका, WhatsApp',
 			'sheetImport.importTile' => 'आयात',
-			_ => null,
-		} ?? switch (path) {
 			'sheetImport.importHint' => 'Excel से',
 			'donation.title' => 'दान दो',
 			'donation.menuHint' => 'अपनी पसंद की राशि से इस ऐप का सहयोग करो',
@@ -9381,8 +9369,6 @@ extension on TranslationsHi {
 			'tour.next' => 'आगे',
 			'tour.done' => 'समझ गया',
 			'tour.stepOf' => ({required Object n, required Object total}) => '${n}/${total}',
-			_ => null,
-		} ?? switch (path) {
 			'tour.replay' => 'हिस्सों का परिचय फिर से देखें',
 			'tour.replayText' => 'हर हिस्सा फिर से अपना परिचय देगा',
 			'tour.replayed' => 'हो गया: अगली बार खोलने पर हर हिस्सा फिर से अपना परिचय देगा।',
@@ -9402,8 +9388,6 @@ extension on TranslationsHi {
 			'tour.spaces.notifications' => 'सूचनाएँ',
 			'tour.steps.homeDay.title' => 'तुम्हारा दिन एक नज़र में',
 			'tour.steps.homeDay.text' => 'सुनहरा छल्ला तुम्हारी दैनिक रिपोर्ट के साथ भरता है। बगल में: तुम्हारे लक्ष्य, तुम्हारे एकांत, तुम्हारी लगातार दिनों की गिनती और तुम्हारे सप्ताह के दिन।',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.homeReport.title' => 'आज की रिपोर्ट',
 			'tour.steps.homeReport.text' => 'इसे यहाँ शुरू करो, या जहाँ छोड़ा था वहीं से जारी रखो। यह बिना नेटवर्क के भी सहेजी जाती है।',
 			'tour.steps.homeShortcuts.title' => 'भजन और प्रार्थना',

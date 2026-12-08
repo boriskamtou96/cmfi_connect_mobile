@@ -8329,6 +8329,8 @@ extension on TranslationsAr {
 			'bible.removeHighlight' => 'إزالة اللون',
 			'bible.addFavorite' => 'حفظ في آياتي',
 			'bible.removeFavorite' => 'إزالة من آياتي',
+			_ => null,
+		} ?? switch (path) {
 			'bible.favoriteAdded' => 'حُفظت في آياتي',
 			'bible.favoriteRemoved' => 'أُزيلت من آياتي',
 			'bible.copy' => 'نسخ',
@@ -8354,11 +8356,7 @@ extension on TranslationsAr {
 			'bible.concordanceNone' => 'هذه الكلمة غير موجودة في هذه الترجمة.',
 			'bible.exactWord' => 'هذه الكلمة',
 			'bible.startsWith' => 'تبدأ بـ…',
-			_ => null,
-		} ?? switch (path) {
 			'bible.occurrences' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'مرة', two: 'مرتان', few: 'مرات', many: 'مرة', other: 'مرة', zero: 'مرة', ), 
-			_ => null,
-		} ?? switch (path) {
 			'bible.inVerses' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'في آية واحدة', two: 'في آيتين', few: 'في ${n} آيات', many: 'في ${n} آية', other: 'في ${n} آية', zero: 'في ${n} آية', ), 
 			'bible.spread' => 'أين ترد هذه الكلمة',
 			'bible.forms' => 'الصيغ الموجودة',
@@ -8378,8 +8376,6 @@ extension on TranslationsAr {
 			'bible.listen.families.poetic' => 'الأسفار الشعرية',
 			'bible.listen.families.prophets' => 'الأنبياء',
 			'bible.listen.families.gospels' => 'الأناجيل',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.families.apostolic' => 'أعمال الرسل والرسائل',
 			'bible.listen.families.revelation' => 'سفر الرؤيا',
 			'bible.listen.back15' => 'الرجوع 15 ثانية',
@@ -8847,6 +8843,8 @@ extension on TranslationsAr {
 			'biblePlan.behind' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'تأخر ${n} يوم', one: 'تأخر يوم واحد', two: 'تأخر يومين', few: 'تأخر ${n} أيام', many: 'تأخر ${n} يومًا', other: 'تأخر ${n} يوم', ), 
 			'biblePlan.catchUp' => 'المس هنا لترى الأصحاحات التي عليك استدراكها.',
 			'biblePlan.catchUpShort' => 'استدراك',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.chaptersRead' => ({required Object read, required Object total}) => '${read} من ${total} أصحاحًا',
 			'biblePlan.late' => 'متأخر',
 			'biblePlan.upcoming' => 'القادم',
@@ -8872,8 +8870,6 @@ extension on TranslationsAr {
 			'teachings.noneDownloaded' => 'لا توجد رسائل محمَّلة. المس سحابة الرسالة لتستمع إليها دون شبكة.',
 			'teachings.more' => 'عرض المزيد',
 			'teachings.offline' => 'لا توجد شبكة: هذه هي الرسائل المحفوظة على هاتفك.',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.play' => 'استمع',
 			'teachings.pause' => 'إيقاف مؤقت',
 			'teachings.heard' => 'تم الاستماع',
@@ -8883,8 +8879,6 @@ extension on TranslationsAr {
 			'teachings.cancelDownload' => 'أوقف التحميل',
 			'teachings.removeDownload' => 'أزل من الهاتف',
 			'teachings.share' => 'مشاركة',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.back15' => 'رجوع 15 ثانية',
 			'teachings.forward15' => 'تقدّم 15 ثانية',
 			'teachings.speed' => ({required Object speed}) => 'السرعة ${speed}',
@@ -8904,8 +8898,6 @@ extension on TranslationsAr {
 			'teachings.allDays' => 'كل الأيام',
 			'teachings.dayChip' => ({required Object n}) => 'اليوم ${n}',
 			'teachings.clearFilters' => 'مسح الكل',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.showResults' => 'عرض',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'اليوم ${day}، الرسالة ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} د',
@@ -9365,6 +9357,8 @@ extension on TranslationsAr {
 			'finances.plan.spent' => 'المصروف',
 			'finances.plan.left' => 'الباقي',
 			'finances.plan.note' => ({required Object amount}) => 'سجِّل ${amount}',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.noteAmount' => 'سجِّل مبلغًا',
 			'finances.plan.editEnvelope' => 'تعديل الظرف',
 			'finances.plan.changePercent' => 'تغيير النسبة',
@@ -9390,8 +9384,6 @@ extension on TranslationsAr {
 			'finances.envelopeForm.editTitle' => 'تعديل الظرف',
 			'finances.envelopeForm.nameRequired' => 'أعطِ الظرف اسمًا.',
 			'finances.envelopeForm.category' => 'الفئة',
-			_ => null,
-		} ?? switch (path) {
 			'finances.envelopeForm.suggested' => 'مقترحة حسب الاسم',
 			'finances.envelopeForm.share' => 'المخطط كل شهر',
 			'finances.envelopeForm.sharePercent' => '٪ من الدخل',
@@ -9412,8 +9404,6 @@ extension on TranslationsAr {
 			'finances.advice.benchmarkWants' => ({required Object percent}) => 'المعيار: ${percent} على الأكثر لكل رغباتك (النزهات، الملابس).',
 			'finances.advice.benchmarkFood' => 'غالبًا من 10 إلى 15٪ من الدخل؛ وأكثر عندما يكون الدخل صغيرًا.',
 			'finances.advice.sourceRamsey' => 'المصدر: Ramsey Solutions.',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.sourceHousing' => 'المصدر: Ramsey Solutions. فوق 30٪ يُقال إن الأسرة «مثقلة بالتكاليف» (معيار HUD، الولايات المتحدة).',
 			'finances.advice.sourceWants' => 'المصدر: قاعدة 50/30/20 لـ E. Warren و A. Warren Tyagi، «All Your Worth» (2005).',
 			'finances.advice.sourceFood' => 'معيار شائع، بلا مصدر واحد.',
@@ -9433,8 +9423,6 @@ extension on TranslationsAr {
 			'finances.advice.offerLater' => 'لاحقًا',
 			'finances.advice.advisedIntro' => 'طريقة لتوزيع كل دخلك هذا الشهر. غيِّر ما تشاء ثم طبِّق.',
 			'finances.advice.total' => 'المجموع',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.over100' => ({required Object percent}) => 'المجموع يتجاوز 100٪: أنقِص ${percent}.',
 			'finances.advice.apply' => 'تطبيق',
 			'finances.advice.applied' => 'تم تطبيق الخطة',
@@ -9883,6 +9871,8 @@ extension on TranslationsAr {
 			'games.journey.places.4' => 'رفيديم',
 			'games.journey.places.5' => 'سيناء',
 			'games.journey.places.6' => 'خيمة الاجتماع',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.places.7' => 'قادش',
 			'games.journey.places.8' => 'عربات موآب',
 			'games.journey.places.9' => 'الأردن',
@@ -9931,8 +9921,6 @@ extension on TranslationsAr {
 			'sheetImport.badRows' => ({required num n, required Object rows}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا أسطر غير مقروءة', one: 'سطر واحد غير مقروء (السطر ${rows}): صحّح التاريخ أو الرقم', two: 'سطران غير مقروءين (السطران ${rows}): صحّح التاريخ أو الرقم', few: '${n} أسطر غير مقروءة (الأسطر ${rows}): صحّح التاريخ أو الرقم', many: '${n} سطرًا غير مقروء (الأسطر ${rows}): صحّح التاريخ أو الرقم', other: '${n} سطر غير مقروء (الأسطر ${rows}): صحّح التاريخ أو الرقم', ), 
 			'sheetImport.unknownColumns' => ({required Object columns}) => 'أعمدة غير معروفة: ${columns}',
 			'sheetImport.run' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'استيراد', one: 'استيراد يوم واحد', two: 'استيراد يومين', few: 'استيراد ${n} أيام', many: 'استيراد ${n} يومًا', other: 'استيراد ${n} يوم', ), 
-			_ => null,
-		} ?? switch (path) {
 			'sheetImport.progress' => ({required Object done, required Object total}) => '${done} من ${total}…',
 			'sheetImport.saved' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لم يُستورد أي يوم.', one: 'تم استيراد يوم واحد.', two: 'تم استيراد يومين.', few: 'تم استيراد ${n} أيام.', many: 'تم استيراد ${n} يومًا.', other: 'تم استيراد ${n} يوم.', ), 
 			'sheetImport.failed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '', one: 'تعذّر حفظ يوم واحد.', two: 'تعذّر حفظ يومين.', few: 'تعذّر حفظ ${n} أيام.', many: 'تعذّر حفظ ${n} يومًا.', other: 'تعذّر حفظ ${n} يوم.', ), 
@@ -9953,8 +9941,6 @@ extension on TranslationsAr {
 			'donation.waitingCard' => 'أدخل بطاقتك في صفحة الدفع الآمنة. يتأكد عطاؤك هنا فور استلام الدفع.',
 			'donation.thanksTitle' => 'شكرًا على عطائك!',
 			'donation.thanksText' => ({required Object amount}) => 'تم استلام عطائك البالغ ${amount}. ليعوّضك الرب مئة ضعف.',
-			_ => null,
-		} ?? switch (path) {
 			'donation.verse' => '«الْمُعْطِيَ الْمَسْرُورَ يُحِبُّهُ اللهُ.» (٢ كورنثوس ٩: ٧)',
 			'donation.done' => 'إنهاء',
 			'tour.skip' => 'تخطٍّ',
@@ -9974,8 +9960,6 @@ extension on TranslationsAr {
 			'tour.spaces.teachings' => 'التعاليم',
 			'tour.spaces.ministry' => 'خدمتنا',
 			'tour.spaces.events' => 'الفعاليات',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.donate' => 'تقديم عطاء',
 			'tour.spaces.premium' => 'بريميوم',
 			'tour.spaces.documents' => 'مستنداتنا',

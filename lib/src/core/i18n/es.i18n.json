@@ -1846,6 +1846,9 @@
     "photoN": "Imagen {n}",
     "colorN": "Color {n}",
     "ownPhoto": "Tu foto",
+    "youversionImages": "Imágenes de YouVersion",
+    "youversionImage": "Imagen de YouVersion",
+    "youversionImageN": "Imagen de YouVersion {n}",
     "style": "Estilo",
     "styleQuote": "Cita",
     "styleCard": "Tarjeta"

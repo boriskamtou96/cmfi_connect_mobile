@@ -379,6 +379,15 @@ class _Reader extends HookConsumerWidget {
     String label(List<BibleVerse> verses) =>
         bibleLabel(current, books, [for (final verse in verses) verse.number]);
 
+    // "JHN.3.16-17": the verses chosen, first to last (their pictures)
+    String passageOf(List<BibleVerse> verses) {
+      final numbers = [for (final verse in verses) verse.number];
+      final first = numbers.reduce(min);
+      final last = numbers.reduce(max);
+      return '${current.book}.${current.chapter}.$first'
+          '${last > first ? '-$last' : ''}';
+    }
+
     // "16 Car Dieu… 17 Dieu, en effet…", then "Jean 3:16-17 (LSG)"
     String asText(List<BibleVerse> verses) {
       final words = verses.length == 1
@@ -508,6 +517,7 @@ class _Reader extends HookConsumerWidget {
               shareText: withAppInvite(t, BibleLink(key).under(asText(verses))),
               subject: reference,
               fileName: 'verset_${key.replaceAll('.', '-')}.png',
+              passage: passageOf(verses),
             ),
           );
         case ShareTextVerses():

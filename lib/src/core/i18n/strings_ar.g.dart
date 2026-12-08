@@ -1197,6 +1197,9 @@ class _Translations$verses$ar extends Translations$verses$fr {
 	@override String photoN({required Object n}) => 'صورة ${n}';
 	@override String colorN({required Object n}) => 'لون ${n}';
 	@override String get ownPhoto => 'صورتك';
+	@override String get youversionImages => 'صور من YouVersion';
+	@override String get youversionImage => 'صورة من YouVersion';
+	@override String youversionImageN({required Object n}) => 'صورة من YouVersion ${n}';
 	@override String get style => 'النمط';
 	@override String get styleQuote => 'اقتباس';
 	@override String get styleCard => 'بطاقة';
@@ -8042,6 +8045,9 @@ extension on TranslationsAr {
 			'verses.photoN' => ({required Object n}) => 'صورة ${n}',
 			'verses.colorN' => ({required Object n}) => 'لون ${n}',
 			'verses.ownPhoto' => 'صورتك',
+			'verses.youversionImages' => 'صور من YouVersion',
+			'verses.youversionImage' => 'صورة من YouVersion',
+			'verses.youversionImageN' => ({required Object n}) => 'صورة من YouVersion ${n}',
 			'verses.style' => 'النمط',
 			'verses.styleQuote' => 'اقتباس',
 			'verses.styleCard' => 'بطاقة',
@@ -8138,11 +8144,11 @@ extension on TranslationsAr {
 			'bible.listen.families.poetic' => 'الأسفار الشعرية',
 			'bible.listen.families.prophets' => 'الأنبياء',
 			'bible.listen.families.gospels' => 'الأناجيل',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.families.apostolic' => 'أعمال الرسل والرسائل',
 			'bible.listen.families.revelation' => 'سفر الرؤيا',
 			'bible.listen.back15' => 'الرجوع 15 ثانية',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.forward15' => 'التقدّم 15 ثانية',
 			'bible.listen.previousChapter' => 'الأصحاح السابق',
 			'bible.listen.nextChapter' => 'الأصحاح التالي',
@@ -8652,11 +8658,11 @@ extension on TranslationsAr {
 			'teachings.allDays' => 'كل الأيام',
 			'teachings.dayChip' => ({required Object n}) => 'اليوم ${n}',
 			'teachings.clearFilters' => 'مسح الكل',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.showResults' => 'عرض',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'اليوم ${day}، الرسالة ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} د',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} س ${m}',
 			'teachings.left' => ({required Object time}) => 'متبقٍ ${time}',
 			'teachings.nowPlaying' => 'قيد التشغيل',
@@ -9166,11 +9172,11 @@ extension on TranslationsAr {
 			'finances.advice.offerLater' => 'لاحقًا',
 			'finances.advice.advisedIntro' => 'طريقة لتوزيع كل دخلك هذا الشهر. غيِّر ما تشاء ثم طبِّق.',
 			'finances.advice.total' => 'المجموع',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.over100' => ({required Object percent}) => 'المجموع يتجاوز 100٪: أنقِص ${percent}.',
 			'finances.advice.apply' => 'تطبيق',
 			'finances.advice.applied' => 'تم تطبيق الخطة',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.needIncome' => 'الخطة المقترحة توزِّع دخل الشهر: سجِّل دخلك أولًا.',
 			'finances.advice.noteIncome' => 'تسجيل دخلي',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'المبلغ الثابت محفوظ: ${amount}',
@@ -9680,11 +9686,11 @@ extension on TranslationsAr {
 			'tour.spaces.teachings' => 'التعاليم',
 			'tour.spaces.ministry' => 'خدمتنا',
 			'tour.spaces.events' => 'الفعاليات',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.donate' => 'تقديم عطاء',
 			'tour.spaces.premium' => 'بريميوم',
 			'tour.spaces.documents' => 'مستنداتنا',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.notifications' => 'الإشعارات',
 			'tour.steps.homeDay.title' => 'يومك في لمحة',
 			'tour.steps.homeDay.text' => 'تمتلئ الحلقة الذهبية مع تقريرك اليومي. وبجانبها: أهدافك وخلواتك وسلسلتك وأيام أسبوعك.',

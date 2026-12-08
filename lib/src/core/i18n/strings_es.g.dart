@@ -1099,6 +1099,9 @@ class _Translations$verses$es extends Translations$verses$fr {
 	@override String photoN({required Object n}) => 'Imagen ${n}';
 	@override String colorN({required Object n}) => 'Color ${n}';
 	@override String get ownPhoto => 'Tu foto';
+	@override String get youversionImages => 'Imágenes de YouVersion';
+	@override String get youversionImage => 'Imagen de YouVersion';
+	@override String youversionImageN({required Object n}) => 'Imagen de YouVersion ${n}';
 	@override String get style => 'Estilo';
 	@override String get styleQuote => 'Cita';
 	@override String get styleCard => 'Tarjeta';
@@ -7495,6 +7498,9 @@ extension on TranslationsEs {
 			'verses.photoN' => ({required Object n}) => 'Imagen ${n}',
 			'verses.colorN' => ({required Object n}) => 'Color ${n}',
 			'verses.ownPhoto' => 'Tu foto',
+			'verses.youversionImages' => 'Imágenes de YouVersion',
+			'verses.youversionImage' => 'Imagen de YouVersion',
+			'verses.youversionImageN' => ({required Object n}) => 'Imagen de YouVersion ${n}',
 			'verses.style' => 'Estilo',
 			'verses.styleQuote' => 'Cita',
 			'verses.styleCard' => 'Tarjeta',
@@ -7591,11 +7597,11 @@ extension on TranslationsEs {
 			'bible.listen.families.poetic' => 'Libros poéticos',
 			'bible.listen.families.prophets' => 'Profetas',
 			'bible.listen.families.gospels' => 'Evangelios',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.families.apostolic' => 'Hechos y Epístolas',
 			'bible.listen.families.revelation' => 'Apocalipsis',
 			'bible.listen.back15' => 'Retroceder 15 segundos',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.forward15' => 'Avanzar 15 segundos',
 			'bible.listen.previousChapter' => 'Capítulo anterior',
 			'bible.listen.nextChapter' => 'Capítulo siguiente',
@@ -8105,11 +8111,11 @@ extension on TranslationsEs {
 			'teachings.allDays' => 'Todos los días',
 			'teachings.dayChip' => ({required Object n}) => 'Día ${n}',
 			'teachings.clearFilters' => 'Borrar todo',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.showResults' => 'Mostrar',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'Día ${day}, mensaje ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} min',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} h ${m}',
 			'teachings.left' => ({required Object time}) => 'Quedan ${time}',
 			'teachings.nowPlaying' => 'En curso',
@@ -8619,11 +8625,11 @@ extension on TranslationsEs {
 			'finances.advice.offerLater' => 'Más tarde',
 			'finances.advice.advisedIntro' => 'Una forma de repartir todo tu ingreso del mes. Cambia lo que quieras y luego aplícalo.',
 			'finances.advice.total' => 'Total',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.over100' => ({required Object percent}) => 'El total supera el 100 %: quita ${percent}.',
 			'finances.advice.apply' => 'Aplicar',
 			'finances.advice.applied' => 'Plan aplicado',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.needIncome' => 'El plan aconsejado reparte el ingreso del mes: anota primero el tuyo.',
 			'finances.advice.noteIncome' => 'Anotar mi ingreso',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'Monto fijo conservado: ${amount}',
@@ -9133,11 +9139,11 @@ extension on TranslationsEs {
 			'tour.spaces.teachings' => 'Enseñanzas',
 			'tour.spaces.ministry' => 'Nuestro ministerio',
 			'tour.spaces.events' => 'Eventos',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.donate' => 'Donar',
 			'tour.spaces.premium' => 'Premium',
 			'tour.spaces.documents' => 'Nuestros documentos',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.notifications' => 'Notificaciones',
 			'tour.steps.homeDay.title' => 'Tu día de un vistazo',
 			'tour.steps.homeDay.text' => 'El anillo dorado se llena con tu informe diario. Al lado: tus metas, tus retiros, tu racha y los días de tu semana.',

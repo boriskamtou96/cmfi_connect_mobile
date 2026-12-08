@@ -2053,6 +2053,9 @@
     "photoN": "صورة {n}",
     "colorN": "لون {n}",
     "ownPhoto": "صورتك",
+    "youversionImages": "صور من YouVersion",
+    "youversionImage": "صورة من YouVersion",
+    "youversionImageN": "صورة من YouVersion {n}",
     "style": "النمط",
     "styleQuote": "اقتباس",
     "styleCard": "بطاقة"

@@ -1100,6 +1100,9 @@ class _Translations$verses$en extends Translations$verses$fr {
 	@override String photoN({required Object n}) => 'Image ${n}';
 	@override String colorN({required Object n}) => 'Color ${n}';
 	@override String get ownPhoto => 'Your photo';
+	@override String get youversionImages => 'YouVersion images';
+	@override String get youversionImage => 'YouVersion image';
+	@override String youversionImageN({required Object n}) => 'YouVersion image ${n}';
 	@override String get style => 'Style';
 	@override String get styleQuote => 'Quote';
 	@override String get styleCard => 'Card';
@@ -7500,6 +7503,9 @@ extension on TranslationsEn {
 			'verses.photoN' => ({required Object n}) => 'Image ${n}',
 			'verses.colorN' => ({required Object n}) => 'Color ${n}',
 			'verses.ownPhoto' => 'Your photo',
+			'verses.youversionImages' => 'YouVersion images',
+			'verses.youversionImage' => 'YouVersion image',
+			'verses.youversionImageN' => ({required Object n}) => 'YouVersion image ${n}',
 			'verses.style' => 'Style',
 			'verses.styleQuote' => 'Quote',
 			'verses.styleCard' => 'Card',
@@ -7596,11 +7602,11 @@ extension on TranslationsEn {
 			'bible.listen.families.poetic' => 'Poetic books',
 			'bible.listen.families.prophets' => 'Prophets',
 			'bible.listen.families.gospels' => 'Gospels',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.families.apostolic' => 'Acts and Epistles',
 			'bible.listen.families.revelation' => 'Revelation',
 			'bible.listen.back15' => 'Back 15 seconds',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.forward15' => 'Forward 15 seconds',
 			'bible.listen.previousChapter' => 'Previous chapter',
 			'bible.listen.nextChapter' => 'Next chapter',
@@ -8110,11 +8116,11 @@ extension on TranslationsEn {
 			'teachings.allDays' => 'All days',
 			'teachings.dayChip' => ({required Object n}) => 'Day ${n}',
 			'teachings.clearFilters' => 'Clear all',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.showResults' => 'Show',
 			'teachings.dayMessage' => ({required Object day, required Object n}) => 'Day ${day}, message ${n}',
 			'teachings.minutes' => ({required Object n}) => '${n} min',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} h ${m}',
 			'teachings.left' => ({required Object time}) => '${time} left',
 			'teachings.nowPlaying' => 'Playing',
@@ -8624,11 +8630,11 @@ extension on TranslationsEn {
 			'finances.advice.offerLater' => 'Later',
 			'finances.advice.advisedIntro' => 'One way to share the whole income of the month. Change what you want, then apply.',
 			'finances.advice.total' => 'Total',
+			_ => null,
+		} ?? switch (path) {
 			'finances.advice.over100' => ({required Object percent}) => 'The total is above 100%: take off ${percent}.',
 			'finances.advice.apply' => 'Apply',
 			'finances.advice.applied' => 'Plan applied',
-			_ => null,
-		} ?? switch (path) {
 			'finances.advice.needIncome' => 'The advised plan shares the income of the month: note yours first.',
 			'finances.advice.noteIncome' => 'Note my income',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'Fixed amount kept: ${amount}',
@@ -9138,11 +9144,11 @@ extension on TranslationsEn {
 			'tour.spaces.bible' => 'Bible',
 			'tour.spaces.you' => 'You',
 			'tour.spaces.prayer' => 'Prayer',
+			_ => null,
+		} ?? switch (path) {
 			'tour.spaces.hymns' => 'Hymns',
 			'tour.spaces.teachings' => 'Teachings',
 			'tour.spaces.ministry' => 'Our ministry',
-			_ => null,
-		} ?? switch (path) {
 			'tour.spaces.events' => 'Events',
 			'tour.spaces.donate' => 'Give',
 			'tour.spaces.premium' => 'Premium',

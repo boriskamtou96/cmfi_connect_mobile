@@ -218,9 +218,7 @@ void main() {
     test('the NIV and the other Bibles of Biblica read from the platform '
         'by their own id', () async {
       for (final version in biblicaVersions) {
-        await container.read(
-          bibleChapterProvider(version.id, 'JHN', 3).future,
-        );
+        await container.read(bibleChapterProvider(version.id, 'JHN', 3).future);
       }
       expect(platform.asked, [
         '111/JHN.3',

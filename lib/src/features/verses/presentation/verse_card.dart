@@ -243,5 +243,6 @@ VerseShare verseShareOf(Translations t, Verse verse) {
     fileName:
         'verset_${day.month.toString().padLeft(2, '0')}'
         '-${day.day.toString().padLeft(2, '0')}.png',
+    passage: verse.osis,
   );
 }

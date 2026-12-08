@@ -13,7 +13,7 @@ import 'bible_settings.dart';
 part 'compare_versions.g.dart';
 
 /// The versions shown beside the one read, in the order chosen, kept on the
-/// phone. La Bible du Semeur never is among them.
+/// phone. A Bible under licence (Semeur, Biblica) never is among them.
 @Riverpod(keepAlive: true)
 class CompareVersions extends _$CompareVersions {
   static const _key = 'bible_compare_versions';
@@ -38,7 +38,8 @@ class CompareVersions extends _$CompareVersions {
     ]);
   }
 
-  /// Keeps [ids] (unknown ones and the Semeur dropped) in this order.
+  /// Keeps [ids] (unknown ones and the Bibles under licence dropped) in this
+  /// order.
   Future<void> set(List<String> ids) async {
     final kept = _known(ids);
     state = kept;
@@ -49,7 +50,7 @@ class CompareVersions extends _$CompareVersions {
     final offered = {for (final version in bibleVersions) version.id};
     return [
       for (final id in ids.toSet())
-        if (id != semeurVersion.id && offered.contains(id)) id,
+        if (offered.contains(id)) id,
     ];
   }
 }

@@ -155,29 +155,119 @@ const bibleVersions = [
   ),
 ];
 
-/// The versions offered: [bibleVersions], and La Bible du Semeur after the
-/// other French ones when [semeur] (switched on).
-List<BibleVersion> availableBibleVersions({required bool semeur}) {
-  if (!semeur) {
+/// The Bibles of Biblica's licence on the YouVersion Platform (the same
+/// "Fast-track" licence as La Bible du Semeur, accepted for the app): one in
+/// each language of the app but French, among the versions while
+/// `bible_biblica` is switched on ([availableBibleVersions], `BiblicaInApp`);
+/// their notice as the platform gives it.
+const biblicaVersions = [
+  BibleVersion(
+    id: 'eng_niv',
+    abbreviation: 'NIV',
+    name: 'New International Version',
+    language: 'en',
+    megabytes: 8,
+    youversionId: 111,
+    attribution:
+        'The Holy Bible, New International Version® NIV® Copyright © 1973, '
+        '1978, 1984, 2011 by Biblica, Inc.® Used by Permission of Biblica, '
+        'Inc.® All rights reserved worldwide.',
+  ),
+  BibleVersion(
+    id: 'deu_hfa',
+    abbreviation: 'HFA',
+    name: 'Hoffnung für alle',
+    language: 'de',
+    megabytes: 8,
+    youversionId: 73,
+    attribution:
+        'Hoffnung für alle® (Hope for all) Copyright © 1983, 1996, 2002, 2015 '
+        'by Biblica, Inc.® Used by Permission of Biblica, Inc.® All rights '
+        'reserved worldwide.',
+  ),
+  BibleVersion(
+    id: 'spa_nvi',
+    abbreviation: 'NVI',
+    name: 'Nueva Versión Internacional',
+    language: 'es',
+    megabytes: 8,
+    youversionId: 128,
+    attribution:
+        'Santa Biblia, Nueva Versión Internacional® NVI® © 1999, 2015, 2022 '
+        'por Biblica, Inc. Usado con permiso. Reservados todos los derechos '
+        'en todo el mundo.',
+  ),
+  BibleVersion(
+    id: 'arb_keh',
+    abbreviation: 'KEH',
+    name: 'كتاب الحياة',
+    language: 'ar',
+    megabytes: 10,
+    rtl: true,
+    youversionId: 101,
+    attribution:
+        'الكتاب المقدس، كتاب الحياة. حقوق الطبع © 1988، 1997، 2012 '
+        'Biblica, Inc.® جميع الحقوق محفوظة في جميع أنحاء العالم، مستخدم '
+        'بإذن من الناشر.',
+  ),
+  BibleVersion(
+    id: 'cmn_ccb',
+    abbreviation: 'CCB',
+    name: '当代译本',
+    language: 'zh',
+    megabytes: 7,
+    youversionId: 36,
+    attribution:
+        '圣经 当代译本™ 版权所有©1979, 2005, 2007, 2011, 2022 Biblica, Inc. '
+        '版权所有。切勿翻印。',
+  ),
+  BibleVersion(
+    id: 'hin_hcv',
+    abbreviation: 'HCV',
+    name: 'सरल हिन्दी बाइबल',
+    language: 'hi',
+    megabytes: 14,
+    youversionId: 1628,
+    attribution:
+        'Holy Bible, Hindi Contemporary Version™ Copyright © 2016, 2019, '
+        '2026 by Biblica, Inc. Used with permission. All rights reserved '
+        'worldwide.',
+  ),
+];
+
+/// Every Bible under licence the app knows, switched on or not.
+const licensedBibleVersions = [semeurVersion, ...biblicaVersions];
+
+/// The versions offered: [bibleVersions], with La Bible du Semeur when
+/// [semeur] and Biblica's other Bibles when [biblica] (switched on), each
+/// after the other versions of its language.
+List<BibleVersion> availableBibleVersions({
+  required bool semeur,
+  bool biblica = false,
+}) {
+  final licensed = [if (semeur) semeurVersion, if (biblica) ...biblicaVersions];
+  if (licensed.isEmpty) {
     return bibleVersions;
   }
-  final after =
-      bibleVersions.lastIndexWhere(
-        (version) => version.language == semeurVersion.language,
-      ) +
-      1;
-  return [
-    ...bibleVersions.take(after),
-    semeurVersion,
-    ...bibleVersions.skip(after),
-  ];
+  final offered = [...bibleVersions];
+  for (final version in licensed) {
+    final after =
+        offered.lastIndexWhere((other) => other.language == version.language) +
+        1;
+    offered.insert(after == 0 ? offered.length : after, version);
+  }
+  return offered;
 }
 
 /// The version of [id] among those offered, or null.
-BibleVersion? bibleVersionOf(String? id, {bool semeur = false}) =>
-    availableBibleVersions(
-      semeur: semeur,
-    ).where((version) => version.id == id).firstOrNull;
+BibleVersion? bibleVersionOf(
+  String? id, {
+  bool semeur = false,
+  bool biblica = false,
+}) => availableBibleVersions(
+  semeur: semeur,
+  biblica: biblica,
+).where((version) => version.id == id).firstOrNull;
 
 /// The first version of [language], English otherwise.
 BibleVersion defaultBibleVersion(String language) =>

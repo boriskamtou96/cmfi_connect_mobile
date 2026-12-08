@@ -666,6 +666,11 @@
       "other": "{n} days saved without network haven't been sent yet. If you sign out now, they will be lost."
     },
     "logoutAnyway": "Sign out",
+    "logoutSyncTitle": "Not on your account yet",
+    "logoutSyncText(plural, param=n)": {
+      "one": "{n} change (Bible, meditations…) isn't saved on your account yet. It will be sent the next time you sign in on this phone.",
+      "other": "{n} changes (Bible, meditations…) aren't saved on your account yet. They will be sent the next time you sign in on this phone."
+    },
     "admin": "Administration",
     "staff": "Team and roles",
     "manageEvents": "Manage events",

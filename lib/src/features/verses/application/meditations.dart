@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/services/analytics.dart';
 import '../../../core/storage/preferences.dart';
+import '../../../core/sync/account_sync.dart';
 import '../../reports/application/report_counts.dart';
 import '../domain/meditation.dart';
 
@@ -13,12 +14,14 @@ part 'meditations.g.dart';
 const meditationCode = 'RDQAD';
 
 /// The guided meditations (04/12/2026), by day, kept on the phone
-/// (`meditations`, kept at sign-out like the notes). « Terminer » adds one
+/// (`meditations`) and on the account (`AccountSync`, one item a day: a
+/// meditation counted on one phone isn't counted again on another). « Terminer » adds one
 /// time and the minutes to « Méditation » in the day's report, once;
 /// « Annuler » takes them back.
 @Riverpod(keepAlive: true)
 class Meditations extends _$Meditations {
   static const key = 'meditations';
+  static const syncName = 'meditations';
 
   @override
   Map<String, Meditation> build() {
@@ -117,15 +120,47 @@ class Meditations extends _$Meditations {
 
   Future<void> _save(Meditation meditation) async {
     state = {...state, meditation.key: meditation};
-    await ref
-        .read(sharedPreferencesProvider)
-        .setString(
-          key,
-          jsonEncode([
-            for (final kept in state.values)
-              if (!kept.isBlank || kept.openedAt != null) kept.toJson(),
-          ]),
-        );
+    await _write();
+    await ref.read(accountSyncProvider.notifier).changed(syncName);
+  }
+
+  static bool _kept(Meditation meditation) =>
+      !meditation.isBlank || meditation.openedAt != null;
+
+  Future<void> _write() => ref
+      .read(sharedPreferencesProvider)
+      .setString(
+        key,
+        jsonEncode([
+          for (final kept in state.values)
+            if (_kept(kept)) kept.toJson(),
+        ]),
+      );
+
+  /// The meditations as the account keeps them.
+  Map<String, Object> synced() => {
+    for (final meditation in state.values)
+      if (_kept(meditation)) meditation.key: meditation.toJson(),
+  };
+
+  /// Meditations written on another phone.
+  Future<void> applySynced(Map<String, Object?> changes) async {
+    final next = {...state};
+    for (final MapEntry(:key, :value) in changes.entries) {
+      next.remove(key);
+      if (value is Map<String, dynamic>) {
+        final meditation = Meditation.fromJson(value);
+        next[meditation.key] = meditation;
+      }
+    }
+    state = next;
+    await _write();
+  }
+
+  /// Signed out: they are on the account.
+  Future<void> clearSynced() async {
+    state = const {};
+    await ref.read(sharedPreferencesProvider).remove(key);
   }
 }
 

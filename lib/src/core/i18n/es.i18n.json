@@ -666,6 +666,11 @@
       "other": "{n} días guardados sin conexión aún no se han enviado. Si cierras sesión ahora, se perderán."
     },
     "logoutAnyway": "Cerrar sesión",
+    "logoutSyncTitle": "Aún no está en tu cuenta",
+    "logoutSyncText(plural, param=n)": {
+      "one": "{n} cambio (Biblia, meditaciones…) aún no está guardado en tu cuenta. Se enviará la próxima vez que inicies sesión en este teléfono.",
+      "other": "{n} cambios (Biblia, meditaciones…) aún no están guardados en tu cuenta. Se enviarán la próxima vez que inicies sesión en este teléfono."
+    },
     "admin": "Administración",
     "staff": "Equipo y roles",
     "manageEvents": "Gestionar eventos",

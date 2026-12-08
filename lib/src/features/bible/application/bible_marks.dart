@@ -4,6 +4,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/storage/preferences.dart';
+import '../../../core/sync/account_sync.dart';
 import '../domain/bible.dart';
 
 part 'bible_marks.freezed.dart';
@@ -35,10 +36,12 @@ abstract class BibleMark with _$BibleMark {
   BibleRef get ref => BibleRef.parse(key)!;
 }
 
-/// The highlights and favourite verses, kept on the phone (by verse key).
+/// The highlights and favourite verses (by verse key), kept on the phone and
+/// on the account (`AccountSync`, collection [syncName]).
 @Riverpod(keepAlive: true)
 class BibleMarks extends _$BibleMarks {
   static const _key = 'bible_marks';
+  static const syncName = 'bible_marks';
 
   /// How many highlight colours there are (yellow, green, blue, pink).
   static const colors = 4;
@@ -81,6 +84,31 @@ class BibleMarks extends _$BibleMarks {
     await _save();
   }
 
+  /// The marks as the account keeps them.
+  Map<String, Object> synced() => {
+    for (final mark in state.values) mark.key: mark.toJson(),
+  };
+
+  /// Marks changed on another phone (null: removed there).
+  Future<void> applySynced(Map<String, Object?> changes) async {
+    final next = {...state};
+    for (final MapEntry(:key, :value) in changes.entries) {
+      if (value is Map<String, dynamic> && BibleRef.parse(key) != null) {
+        next[key] = BibleMark.fromJson(value).copyWith(key: key);
+      } else {
+        next.remove(key);
+      }
+    }
+    state = next;
+    await _write();
+  }
+
+  /// Signed out: they are on the account.
+  Future<void> clearSynced() async {
+    state = const {};
+    await ref.read(sharedPreferencesProvider).remove(_key);
+  }
+
   Future<void> _change(
     List<({BibleRef ref, String text})> verses,
     String version,
@@ -110,7 +138,12 @@ class BibleMarks extends _$BibleMarks {
     await _save();
   }
 
-  Future<void> _save() => ref
+  Future<void> _save() async {
+    await _write();
+    await ref.read(accountSyncProvider.notifier).changed(syncName);
+  }
+
+  Future<void> _write() => ref
       .read(sharedPreferencesProvider)
       .setString(
         _key,

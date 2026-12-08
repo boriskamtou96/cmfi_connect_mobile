@@ -666,6 +666,11 @@
       "other": "{n} ohne Netz gespeicherte Tage wurden noch nicht gesendet. Wenn du dich jetzt abmeldest, gehen sie verloren."
     },
     "logoutAnyway": "Trotzdem abmelden",
+    "logoutSyncTitle": "Noch nicht in deinem Konto",
+    "logoutSyncText(plural, param=n)": {
+      "one": "{n} Änderung (Bibel, Meditationen …) ist noch nicht in deinem Konto gespeichert. Sie wird bei deiner nächsten Anmeldung auf diesem Handy übertragen.",
+      "other": "{n} Änderungen (Bibel, Meditationen …) sind noch nicht in deinem Konto gespeichert. Sie werden bei deiner nächsten Anmeldung auf diesem Handy übertragen."
+    },
     "admin": "Verwaltung",
     "staff": "Team und Rollen",
     "manageEvents": "Veranstaltungen verwalten",

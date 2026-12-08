@@ -5,6 +5,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../core/i18n/strings.g.dart';
 import '../../../core/services/local_notifications.dart';
 import '../../../core/storage/preferences.dart';
+import '../../../core/sync/account_sync.dart';
 import '../../../core/utils/date_extensions.dart';
 import '../domain/memory_verse.dart';
 
@@ -21,6 +22,9 @@ typedef MemoryReminder = ({bool on, int minutes});
 @Riverpod(keepAlive: true)
 class MemoryVerses extends _$MemoryVerses {
   static const key = 'memory_verses';
+
+  /// On the account (`AccountSync`): one item per passage, with its progress.
+  static const syncName = 'memory_verses';
   static const reminderKey = 'memory_reminder';
 
   /// The payload of the reminder: opens the reviews.
@@ -44,6 +48,12 @@ class MemoryVerses extends _$MemoryVerses {
   }
 
   Future<void> _save(List<MemoryVerse> verses) async {
+    await _write(verses);
+    await ref.read(accountSyncProvider.notifier).changed(syncName);
+    await reschedule();
+  }
+
+  Future<void> _write(List<MemoryVerse> verses) async {
     state = verses;
     await ref
         .read(sharedPreferencesProvider)
@@ -51,7 +61,35 @@ class MemoryVerses extends _$MemoryVerses {
           key,
           jsonEncode([for (final verse in verses) verse.toJson()]),
         );
+  }
+
+  /// The verses as the account keeps them.
+  Map<String, Object> synced() => {
+    for (final verse in state) verse.id: verse.toJson(),
+  };
+
+  /// Verses added, reviewed or removed on another phone.
+  Future<void> applySynced(Map<String, Object?> changes) async {
+    final byId = {for (final verse in state) verse.id: verse};
+    for (final MapEntry(:key, :value) in changes.entries) {
+      byId.remove(key);
+      if (value is Map<String, dynamic>) {
+        final verse = MemoryVerse.fromJson(value);
+        byId[verse.id] = verse;
+      }
+    }
+    // the latest added first, as on the phone that added them
+    await _write(
+      byId.values.toList()..sort((a, b) => b.added.compareTo(a.added)),
+    );
     await reschedule();
+  }
+
+  /// Signed out: the verses are on the account; their reminders stop.
+  Future<void> clearSynced() async {
+    state = const [];
+    await ref.read(sharedPreferencesProvider).remove(key);
+    await forget();
   }
 
   bool has(String id) => state.any((verse) => verse.id == id);
@@ -166,7 +204,7 @@ class MemoryVerses extends _$MemoryVerses {
     );
   }
 
-  /// Signing out: the verses stay on the phone, the reminders stop.
+  /// The reminders stop.
   Future<void> forget() =>
       ref.read(localNotificationsProvider).cancel(NotificationGroup.memory);
 }

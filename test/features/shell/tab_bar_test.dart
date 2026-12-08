@@ -4,7 +4,6 @@ import 'package:cmfi_connect/src/features/home/presentation/home_screen.dart';
 import 'package:cmfi_connect/src/features/reports/application/report_timer.dart';
 import 'package:cmfi_connect/src/features/reports/presentation/widgets/timer_banner.dart';
 import 'package:cmfi_connect/src/features/shell/presentation/app_tab_bar.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -44,8 +43,8 @@ void main() {
     (tester) async {
       await pumpApp(tester, token: 't', tabBarHides: true);
       final ios = defaultTargetPlatform == TargetPlatform.iOS;
-      // the tab bar of iOS on iPhone, the Material one on Android
-      expect(find.byType(CupertinoTabBar), ios ? findsOneWidget : findsNothing);
+      // the glass tab bar of iOS on iPhone, the Material one on Android
+      expect(find.byType(IosTabBar), ios ? findsOneWidget : findsNothing);
       expect(find.byType(NavigationBar), ios ? findsNothing : findsOneWidget);
       expect(barShown(tester), isTrue);
 

@@ -68,6 +68,7 @@ import 'widgets/sliding_title.dart';
 import 'widgets/tag_sheet.dart';
 import 'widgets/verse_actions.dart';
 import 'widgets/verse_panel.dart';
+import 'widgets/verse_study_sheet.dart';
 
 /// The Bible tab: the chapter read last, in the version of the app's
 /// language (or the one chosen). Swipe to the next or previous chapter; the
@@ -474,6 +475,13 @@ class _Reader extends HookConsumerWidget {
           } else if (context.mounted) {
             await showConcordanceWords(context, words);
           }
+        case StudyVerses():
+          await showVerseStudy(
+            context,
+            verses: [for (final (:ref, text: _) in marked(verses)) ref],
+            text: verses.map((verse) => verse.text).join(' '),
+            label: label(verses),
+          );
         case CrossReferenceVerses():
           await showCrossReferences(
             context,
@@ -904,6 +912,7 @@ enum _MenuAction {
   memory,
   marks,
   concordance,
+  dictionary,
   download,
   display,
 }
@@ -1337,6 +1346,9 @@ class _TopBar extends ConsumerWidget {
                   _MenuAction.concordance => context.router.push(
                     ConcordanceRoute(),
                   ),
+                  _MenuAction.dictionary => context.router.push(
+                    BibleDictionaryRoute(),
+                  ),
                   _MenuAction.download => download(),
                   _MenuAction.display => showBibleSettings(context),
                 },
@@ -1367,6 +1379,11 @@ class _TopBar extends ConsumerWidget {
                     value: _MenuAction.concordance,
                     icon: AppIcons.concordance,
                     label: t.bible.concordance,
+                  ),
+                  AdaptiveAction(
+                    value: _MenuAction.dictionary,
+                    icon: AppIcons.dictionary,
+                    label: t.bibleStudy.dictionaryTitle,
                   ),
                   if (!downloaded)
                     AdaptiveAction(

@@ -71,6 +71,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shortcuts$zh shortcuts = _Translations$shortcuts$zh._(_root);
 	@override late final _Translations$blocking$zh blocking = _Translations$blocking$zh._(_root);
 	@override late final _Translations$verses$zh verses = _Translations$verses$zh._(_root);
+	@override late final _Translations$bibleStudy$zh bibleStudy = _Translations$bibleStudy$zh._(_root);
 	@override late final _Translations$bible$zh bible = _Translations$bible$zh._(_root);
 	@override late final _Translations$profilePhoto$zh profilePhoto = _Translations$profilePhoto$zh._(_root);
 	@override late final _Translations$disciples$zh disciples = _Translations$disciples$zh._(_root);
@@ -91,6 +92,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$gamification$zh gamification = _Translations$gamification$zh._(_root);
 	@override late final _Translations$menu$zh menu = _Translations$menu$zh._(_root);
 	@override late final _Translations$me$zh me = _Translations$me$zh._(_root);
+	@override late final _Translations$invite$zh invite = _Translations$invite$zh._(_root);
 	@override late final _Translations$settings$zh settings = _Translations$settings$zh._(_root);
 	@override late final _Translations$reading$zh reading = _Translations$reading$zh._(_root);
 	@override late final _Translations$games$zh games = _Translations$games$zh._(_root);
@@ -109,7 +111,9 @@ class _Translations$app$zh extends Translations$app$fr {
 	@override String get name => 'CMFI Connect';
 	@override String get tagline => '一起成长，每一天。';
 	@override String get languageName => '中文';
-	@override String shareInvite({required Object url}) => '下载 CMFI Connect 应用：${url}';
+	@override String get shareInvite => '下载 CMFI Connect 应用';
+	@override String shareOnApp({required Object what}) => 'CMFI Connect 上的${what}';
+	@override String shareStores({required Object android, required Object ios}) => 'Android：${android}\niPhone：${ios}';
 }
 
 // Path: common
@@ -1109,6 +1113,37 @@ class _Translations$verses$zh extends Translations$verses$fr {
 	@override String get styleCard => '卡片';
 }
 
+// Path: bibleStudy
+class _Translations$bibleStudy$zh extends Translations$bibleStudy$fr {
+	_Translations$bibleStudy$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get study => '研读';
+	@override String studyOf({required Object passage}) => '研读 · ${passage}';
+	@override String get dictionary => '词典';
+	@override String get original => '希腊文与希伯来文';
+	@override String get dictionaryTitle => '圣经词典';
+	@override String get dictionaryHint => '人物、地点、概念…';
+	@override String get dictionaryTip => '查找圣经中的人物、地点或概念：亚伯拉罕、耶路撒冷、恩典…';
+	@override String dictionaryNone({required Object query}) => '词典中没有“${query}”。';
+	@override String dictionaryOf({required Object word}) => '圣经词典：“${word}”';
+	@override String get noEntries => '词典中没有关于这些经文的条目。';
+	@override String get inEnglish => '条目目前为英文。';
+	@override String get dictionarySource => 'Easton\'s Bible Dictionary（1897，公有领域），来自 Theographic Bible Metadata（CC BY-SA 4.0）';
+	@override String get hebrew => '希伯来文';
+	@override String get greek => '希腊文';
+	@override String verseIn({required Object n, required Object language}) => '第 ${n} 节 · ${language}';
+	@override String get noOriginal => '这节经文没有原文。';
+	@override String get tapWord => '点按一个词查看释义。';
+	@override String get glossesInEnglish => '逐词翻译和释义为英文。';
+	@override String get originalSource => '原文与语法分析：Berean Interlinear Bible（公有领域）';
+	@override String strong({required Object number}) => '斯特朗 ${number}';
+	@override String get lexiconMissing => '词库中没有这个词的条目。';
+	@override String get lexiconSource => '词库：STEPBible.org / Tyndale House, Cambridge（CC BY 4.0）';
+}
+
 // Path: bible
 class _Translations$bible$zh extends Translations$bible$fr {
 	_Translations$bible$zh._(TranslationsZh root) : this._root = root, super.internal(root);
@@ -1135,6 +1170,9 @@ class _Translations$bible$zh extends Translations$bible$fr {
 	);
 	@override String searchLimit({required Object n}) => '前 ${n} 节经文';
 	@override String get searchNeedsDownload => '下载这本圣经后，即可在全书中搜索词语。现在已经可以输入经文：“约翰福音 3:16”。';
+	@override String get searchThemes => '关于这个主题';
+	@override String get searchWords => '包含这些词';
+	@override String get searchThemesAll => '查看全部';
 	@override String open({required Object reference}) => '打开 ${reference}';
 	@override String get previous => '上一章';
 	@override String get next => '下一章';
@@ -2252,6 +2290,21 @@ class _Translations$me$zh extends Translations$me$fr {
 		one: '${n} 人',
 		other: '${n} 人',
 	);
+}
+
+// Path: invite
+class _Translations$invite$zh extends Translations$invite$fr {
+	_Translations$invite$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get menuTitle => '邀请朋友';
+	@override String get menuSubtitle => '对方完成第一周后，各得 1 个月 Premium';
+	@override String get renameWarning => '如果你更改昵称，已经发出的邀请链接将失效。';
+	@override late final _Translations$invite$screen$zh screen = _Translations$invite$screen$zh._(_root);
+	@override late final _Translations$invite$field$zh field = _Translations$invite$field$zh._(_root);
+	@override String get alreadyMember => '你已经有账户了：这个邀请是给新成员的。';
 }
 
 // Path: settings
@@ -4773,6 +4826,49 @@ class _Translations$gamification$collective$zh extends Translations$gamification
 	@override String get anonymous => '全组总数，不显示姓名，也不排名。';
 }
 
+// Path: invite.screen
+class _Translations$invite$screen$zh extends Translations$invite$screen$fr {
+	_Translations$invite$screen$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '邀请朋友';
+	@override String get discipleTitle => '邀请门徒';
+	@override String get headline => '带你的弟兄姊妹来';
+	@override String get reward => '对方在第一个月内填写 7 份报告后，你和他各得 1 个月 Premium。每年最多赠送 12 个月。';
+	@override String get discipleHeadline => '陪伴一位新门徒';
+	@override String get discipleText => '你未来的门徒用这个链接注册：他会向你发送门徒培育者请求，你轻点一下即可接受。他完成第一周后，你们各得一个月 Premium。';
+	@override String get toDisciple => '你在陪伴某人吗？发送你的门徒培育者链接';
+	@override String get shareButton => '分享我的链接';
+	@override String share({required Object link}) => '我邀请你加入 CMFI Connect，这是团契的应用，每天记录你与神同行的脚步。用我的链接注册：${link}';
+	@override String discipleShare({required Object link}) => '我邀请你加入 CMFI Connect，好在你与神同行的路上陪伴你。用这个链接注册，并选择我作为你的门徒培育者：${link}';
+	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '已邀请 ${n} 人',
+	);
+	@override String active({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '${n} 人完成了第一周',
+	);
+	@override String months({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '今年已获得 ${n} 个月，共 ${max} 个月',
+	);
+}
+
+// Path: invite.field
+class _Translations$invite$field$zh extends Translations$invite$field$fr {
+	_Translations$invite$field$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => '谁邀请了你？';
+	@override String get hint => '对方的昵称，例如 paul.ngono';
+	@override String found({required Object name}) => '邀请人：${name}';
+	@override String get unknown => '找不到这个昵称';
+	@override String disciple({required Object name}) => '${name} 成为我的门徒培育者 · 会看到我的报告';
+	@override String request({required Object name}) => '${name} 会收到你的请求。';
+}
+
 // Path: games.journey
 class _Translations$games$journey$zh extends Translations$games$journey$fr {
 	_Translations$games$journey$zh._(TranslationsZh root) : this._root = root, super.internal(root);
@@ -5984,7 +6080,9 @@ extension on TranslationsZh {
 			'app.name' => 'CMFI Connect',
 			'app.tagline' => '一起成长，每一天。',
 			'app.languageName' => '中文',
-			'app.shareInvite' => ({required Object url}) => '下载 CMFI Connect 应用：${url}',
+			'app.shareInvite' => '下载 CMFI Connect 应用',
+			'app.shareOnApp' => ({required Object what}) => 'CMFI Connect 上的${what}',
+			'app.shareStores' => ({required Object android, required Object ios}) => 'Android：${android}\niPhone：${ios}',
 			'common.retry' => '重试',
 			'common.cancel' => '取消',
 			'common.save' => '保存',
@@ -6491,10 +6589,10 @@ extension on TranslationsZh {
 			'newItem.measuresKept' => '记录方式不会改变：已填写的日子会保留它。',
 			'more.title' => '更多',
 			'more.editProfile' => '编辑我的资料',
-			'more.community' => '团契',
-			'more.events' => '活动',
 			_ => null,
 		} ?? switch (path) {
+			'more.community' => '团契',
+			'more.events' => '活动',
 			'more.reports' => '每日汇报',
 			'more.myItems' => '我的项目',
 			'more.app' => '应用',
@@ -7005,10 +7103,10 @@ extension on TranslationsZh {
 			'premium.nudge.close' => '隐藏',
 			'premium.preview' => 'Premium 中你的目标预览',
 			'premium.renewal.line' => ({required Object date, required Object phone}) => '自动续订：下一笔付款请求将于 ${date} 发送到 ${phone}。',
-			'premium.renewal.stop' => '停止续订',
-			'premium.renewal.stopTitle' => '停止续订？',
 			_ => null,
 		} ?? switch (path) {
+			'premium.renewal.stop' => '停止续订',
+			'premium.renewal.stopTitle' => '停止续订？',
 			'premium.renewal.stopText' => '将不再发送任何付款请求。Premium 将持续到本期结束。',
 			'premium.renewal.stopConfirm' => '停止',
 			'premium.renewal.stopped' => '自动续订已停止。',
@@ -7448,6 +7546,28 @@ extension on TranslationsZh {
 			'verses.style' => '样式',
 			'verses.styleQuote' => '引文',
 			'verses.styleCard' => '卡片',
+			'bibleStudy.study' => '研读',
+			'bibleStudy.studyOf' => ({required Object passage}) => '研读 · ${passage}',
+			'bibleStudy.dictionary' => '词典',
+			'bibleStudy.original' => '希腊文与希伯来文',
+			'bibleStudy.dictionaryTitle' => '圣经词典',
+			'bibleStudy.dictionaryHint' => '人物、地点、概念…',
+			'bibleStudy.dictionaryTip' => '查找圣经中的人物、地点或概念：亚伯拉罕、耶路撒冷、恩典…',
+			'bibleStudy.dictionaryNone' => ({required Object query}) => '词典中没有“${query}”。',
+			'bibleStudy.dictionaryOf' => ({required Object word}) => '圣经词典：“${word}”',
+			'bibleStudy.noEntries' => '词典中没有关于这些经文的条目。',
+			'bibleStudy.inEnglish' => '条目目前为英文。',
+			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary（1897，公有领域），来自 Theographic Bible Metadata（CC BY-SA 4.0）',
+			'bibleStudy.hebrew' => '希伯来文',
+			'bibleStudy.greek' => '希腊文',
+			'bibleStudy.verseIn' => ({required Object n, required Object language}) => '第 ${n} 节 · ${language}',
+			'bibleStudy.noOriginal' => '这节经文没有原文。',
+			'bibleStudy.tapWord' => '点按一个词查看释义。',
+			'bibleStudy.glossesInEnglish' => '逐词翻译和释义为英文。',
+			'bibleStudy.originalSource' => '原文与语法分析：Berean Interlinear Bible（公有领域）',
+			'bibleStudy.strong' => ({required Object number}) => '斯特朗 ${number}',
+			'bibleStudy.lexiconMissing' => '词库中没有这个词的条目。',
+			'bibleStudy.lexiconSource' => '词库：STEPBible.org / Tyndale House, Cambridge（CC BY 4.0）',
 			'bible.title' => '圣经',
 			'bible.books' => '书卷',
 			'bible.oldTestament' => '旧约',
@@ -7463,6 +7583,9 @@ extension on TranslationsZh {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 节经文', ), 
 			'bible.searchLimit' => ({required Object n}) => '前 ${n} 节经文',
 			'bible.searchNeedsDownload' => '下载这本圣经后，即可在全书中搜索词语。现在已经可以输入经文：“约翰福音 3:16”。',
+			'bible.searchThemes' => '关于这个主题',
+			'bible.searchWords' => '包含这些词',
+			'bible.searchThemesAll' => '查看全部',
 			'bible.open' => ({required Object reference}) => '打开 ${reference}',
 			'bible.previous' => '上一章',
 			'bible.next' => '下一章',
@@ -7494,6 +7617,8 @@ extension on TranslationsZh {
 			'bible.colors.blue' => '蓝色',
 			'bible.colors.pink' => '粉色',
 			'bible.removeHighlight' => '移除颜色',
+			_ => null,
+		} ?? switch (path) {
 			'bible.addFavorite' => '收藏到我的经文',
 			'bible.removeFavorite' => '从我的经文中移除',
 			'bible.favoriteAdded' => '已收藏到我的经文',
@@ -7521,8 +7646,6 @@ extension on TranslationsZh {
 			'bible.concordanceNone' => '这本圣经中没有这个词。',
 			'bible.exactWord' => '这个词',
 			'bible.startsWith' => '开头为…',
-			_ => null,
-		} ?? switch (path) {
 			'bible.occurrences' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '次', ), 
 			'bible.inVerses' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '出现在 ${n} 节经文中', ), 
 			'bible.spread' => '这个词出现的位置',
@@ -8008,6 +8131,8 @@ extension on TranslationsZh {
 			'biblePlan.todayDone' => '今日读经已完成，真棒！',
 			'biblePlan.read' => '阅读',
 			'biblePlan.behind' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '落后 ${n} 天', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.catchUp' => '点这里查看要补读的章节。',
 			'biblePlan.catchUpShort' => '补读',
 			'biblePlan.chaptersRead' => ({required Object read, required Object total}) => '已读 ${read} / ${total} 章',
@@ -8035,8 +8160,6 @@ extension on TranslationsZh {
 			'teachings.noneDownloaded' => '还没有下载信息。点信息旁的云朵，即可离线收听。',
 			'teachings.more' => '查看更多',
 			'teachings.offline' => '没有网络：这是保存在手机上的信息。',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.play' => '收听',
 			'teachings.pause' => '暂停',
 			'teachings.heard' => '已听完',
@@ -8522,6 +8645,8 @@ extension on TranslationsZh {
 			'finances.plan.titheToGive' => '本月待奉献',
 			'finances.plan.planned' => '计划',
 			'finances.plan.spent' => '已花',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.left' => '剩余',
 			'finances.plan.note' => ({required Object amount}) => '记录 ${amount}',
 			'finances.plan.noteAmount' => '记录一笔金额',
@@ -8549,8 +8674,6 @@ extension on TranslationsZh {
 			'finances.envelopeForm.editTitle' => '修改信封',
 			'finances.envelopeForm.nameRequired' => '请给信封起个名字。',
 			'finances.envelopeForm.category' => '类别',
-			_ => null,
-		} ?? switch (path) {
 			'finances.envelopeForm.suggested' => '根据名称建议',
 			'finances.envelopeForm.share' => '每月计划',
 			'finances.envelopeForm.sharePercent' => '收入的百分比',
@@ -8862,6 +8985,29 @@ extension on TranslationsZh {
 			'me.nextStep' => ({required Object name}) => '下一个：${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} 人待再次联系',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '${n} 人', other: '${n} 人', ), 
+			'invite.menuTitle' => '邀请朋友',
+			'invite.menuSubtitle' => '对方完成第一周后，各得 1 个月 Premium',
+			'invite.renameWarning' => '如果你更改昵称，已经发出的邀请链接将失效。',
+			'invite.screen.title' => '邀请朋友',
+			'invite.screen.discipleTitle' => '邀请门徒',
+			'invite.screen.headline' => '带你的弟兄姊妹来',
+			'invite.screen.reward' => '对方在第一个月内填写 7 份报告后，你和他各得 1 个月 Premium。每年最多赠送 12 个月。',
+			'invite.screen.discipleHeadline' => '陪伴一位新门徒',
+			'invite.screen.discipleText' => '你未来的门徒用这个链接注册：他会向你发送门徒培育者请求，你轻点一下即可接受。他完成第一周后，你们各得一个月 Premium。',
+			'invite.screen.toDisciple' => '你在陪伴某人吗？发送你的门徒培育者链接',
+			'invite.screen.shareButton' => '分享我的链接',
+			'invite.screen.share' => ({required Object link}) => '我邀请你加入 CMFI Connect，这是团契的应用，每天记录你与神同行的脚步。用我的链接注册：${link}',
+			'invite.screen.discipleShare' => ({required Object link}) => '我邀请你加入 CMFI Connect，好在你与神同行的路上陪伴你。用这个链接注册，并选择我作为你的门徒培育者：${link}',
+			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '已邀请 ${n} 人', ), 
+			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 人完成了第一周', ), 
+			'invite.screen.months' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '今年已获得 ${n} 个月，共 ${max} 个月', ), 
+			'invite.field.label' => '谁邀请了你？',
+			'invite.field.hint' => '对方的昵称，例如 paul.ngono',
+			'invite.field.found' => ({required Object name}) => '邀请人：${name}',
+			'invite.field.unknown' => '找不到这个昵称',
+			'invite.field.disciple' => ({required Object name}) => '${name} 成为我的门徒培育者 · 会看到我的报告',
+			'invite.field.request' => ({required Object name}) => '${name} 会收到你的请求。',
+			'invite.alreadyMember' => '你已经有账户了：这个邀请是给新成员的。',
 			'settings.analytics' => '帮助改进应用',
 			'settings.analyticsText' => '使用统计，不含你的姓名、号码或你写的内容',
 			'settings.title' => '设置',
@@ -9013,6 +9159,8 @@ extension on TranslationsZh {
 			'games.journey.places.1' => '出埃及',
 			'games.journey.places.2' => '红海',
 			'games.journey.places.3' => '以琳',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.places.4' => '利非订',
 			'games.journey.places.5' => '西奈山',
 			'games.journey.places.6' => '会幕',
@@ -9063,8 +9211,6 @@ extension on TranslationsZh {
 			'sheetImport.future' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 行在未来，已忽略', ), 
 			'sheetImport.badRows' => ({required num n, required Object rows}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 行无法读取（第 ${rows} 行）：请更正日期或数字', ), 
 			'sheetImport.unknownColumns' => ({required Object columns}) => '无法识别的列：${columns}',
-			_ => null,
-		} ?? switch (path) {
 			'sheetImport.run' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '导入 ${n} 天', ), 
 			'sheetImport.progress' => ({required Object done, required Object total}) => '${done} / ${total}…',
 			'sheetImport.saved' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '已导入 ${n} 天。', ), 

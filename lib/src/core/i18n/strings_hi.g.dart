@@ -71,6 +71,7 @@ class TranslationsHi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shortcuts$hi shortcuts = _Translations$shortcuts$hi._(_root);
 	@override late final _Translations$blocking$hi blocking = _Translations$blocking$hi._(_root);
 	@override late final _Translations$verses$hi verses = _Translations$verses$hi._(_root);
+	@override late final _Translations$bibleStudy$hi bibleStudy = _Translations$bibleStudy$hi._(_root);
 	@override late final _Translations$bible$hi bible = _Translations$bible$hi._(_root);
 	@override late final _Translations$profilePhoto$hi profilePhoto = _Translations$profilePhoto$hi._(_root);
 	@override late final _Translations$disciples$hi disciples = _Translations$disciples$hi._(_root);
@@ -91,6 +92,7 @@ class TranslationsHi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$gamification$hi gamification = _Translations$gamification$hi._(_root);
 	@override late final _Translations$menu$hi menu = _Translations$menu$hi._(_root);
 	@override late final _Translations$me$hi me = _Translations$me$hi._(_root);
+	@override late final _Translations$invite$hi invite = _Translations$invite$hi._(_root);
 	@override late final _Translations$settings$hi settings = _Translations$settings$hi._(_root);
 	@override late final _Translations$reading$hi reading = _Translations$reading$hi._(_root);
 	@override late final _Translations$games$hi games = _Translations$games$hi._(_root);
@@ -109,7 +111,9 @@ class _Translations$app$hi extends Translations$app$fr {
 	@override String get name => 'CMFI Connect';
 	@override String get tagline => 'साथ मिलकर बढ़ना, हर दिन।';
 	@override String get languageName => 'हिन्दी';
-	@override String shareInvite({required Object url}) => 'CMFI Connect ऐप डाउनलोड करो: ${url}';
+	@override String get shareInvite => 'CMFI Connect ऐप डाउनलोड करो';
+	@override String shareOnApp({required Object what}) => 'CMFI Connect पर ${what}';
+	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
 }
 
 // Path: common
@@ -1134,6 +1138,37 @@ class _Translations$verses$hi extends Translations$verses$fr {
 	@override String get styleCard => 'कार्ड';
 }
 
+// Path: bibleStudy
+class _Translations$bibleStudy$hi extends Translations$bibleStudy$fr {
+	_Translations$bibleStudy$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get study => 'अध्ययन';
+	@override String studyOf({required Object passage}) => 'अध्ययन · ${passage}';
+	@override String get dictionary => 'शब्दकोश';
+	@override String get original => 'यूनानी और इब्रानी';
+	@override String get dictionaryTitle => 'बाइबल शब्दकोश';
+	@override String get dictionaryHint => 'कोई व्यक्ति, स्थान, विचार…';
+	@override String get dictionaryTip => 'बाइबल का कोई व्यक्ति, स्थान या विचार खोजो: अब्राहम, यरूशलेम, अनुग्रह…';
+	@override String dictionaryNone({required Object query}) => 'शब्दकोश में “${query}” के लिए कुछ नहीं मिला।';
+	@override String dictionaryOf({required Object word}) => 'बाइबल शब्दकोश: “${word}”';
+	@override String get noEntries => 'शब्दकोश में इन पदों पर कोई लेख नहीं है।';
+	@override String get inEnglish => 'लेख अभी अंग्रेज़ी में हैं।';
+	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, सार्वजनिक डोमेन), Theographic Bible Metadata के माध्यम से (CC BY-SA 4.0)';
+	@override String get hebrew => 'इब्रानी';
+	@override String get greek => 'यूनानी';
+	@override String verseIn({required Object n, required Object language}) => 'पद ${n} · ${language}';
+	@override String get noOriginal => 'इस पद का मूल पाठ नहीं है।';
+	@override String get tapWord => 'किसी शब्द का अर्थ देखने के लिए उसे छुओ।';
+	@override String get glossesInEnglish => 'शब्दशः अनुवाद और परिभाषाएँ अंग्रेज़ी में हैं।';
+	@override String get originalSource => 'मूल पाठ और विश्लेषण: Berean Interlinear Bible (सार्वजनिक डोमेन)';
+	@override String strong({required Object number}) => 'स्ट्रॉन्ग ${number}';
+	@override String get lexiconMissing => 'शब्दकोश में इस शब्द का कोई लेख नहीं है।';
+	@override String get lexiconSource => 'शब्दकोश: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)';
+}
+
 // Path: bible
 class _Translations$bible$hi extends Translations$bible$fr {
 	_Translations$bible$hi._(TranslationsHi root) : this._root = root, super.internal(root);
@@ -1153,8 +1188,8 @@ class _Translations$bible$hi extends Translations$bible$fr {
 	@override String get version => 'अनुवाद';
 	@override String get versions => 'बाइबल का अनुवाद';
 	@override String get search => 'बाइबल में खोजें';
-	@override String get searchHint => 'कोई शब्द, या “यूहन्ना 3:16”';
-	@override String get searchTip => 'कोई शब्द खोजें (“प्रेम”) या सीधे किसी अंश पर जाएँ (“भजन संहिता 23”, “यूहन्ना 3:16”)।';
+	@override String get searchHint => 'कोई विषय, कोई शब्द, या “यूहन्ना 3:16”';
+	@override String get searchTip => 'कोई विषय (“डर”), कोई शब्द (“प्रेम”) खोजो या सीधे किसी अंश पर जाओ (“भजन संहिता 23”, “यूहन्ना 3:16”).';
 	@override String get searchNone => 'किसी भी पद में ये शब्द नहीं हैं।';
 	@override String searchCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
 		one: '${n} पद',
@@ -1162,6 +1197,9 @@ class _Translations$bible$hi extends Translations$bible$fr {
 	);
 	@override String searchLimit({required Object n}) => 'पहले ${n} पद';
 	@override String get searchNeedsDownload => 'पूरी बाइबल में शब्द खोजने के लिए इसे डाउनलोड करें। आप अभी कोई अंश लिख सकते हैं: “यूहन्ना 3:16”।';
+	@override String get searchThemes => 'इस विषय पर';
+	@override String get searchWords => 'इन शब्दों के साथ';
+	@override String get searchThemesAll => 'सभी देखें';
 	@override String open({required Object reference}) => '${reference} खोलें';
 	@override String get previous => 'पिछला अध्याय';
 	@override String get next => 'अगला अध्याय';
@@ -2331,6 +2369,21 @@ class _Translations$me$hi extends Translations$me$fr {
 		one: '${n} व्यक्ति',
 		other: '${n} व्यक्ति',
 	);
+}
+
+// Path: invite
+class _Translations$invite$hi extends Translations$invite$fr {
+	_Translations$invite$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get menuTitle => 'दोस्तों को आमंत्रित करो';
+	@override String get menuSubtitle => 'पहले हफ़्ते के बाद हर एक को 1 महीने का Premium';
+	@override String get renameWarning => 'अगर तुम इसे बदलोगे, तो पहले भेजे गए निमंत्रण लिंक काम नहीं करेंगे।';
+	@override late final _Translations$invite$screen$hi screen = _Translations$invite$screen$hi._(_root);
+	@override late final _Translations$invite$field$hi field = _Translations$invite$field$hi._(_root);
+	@override String get alreadyMember => 'तुम्हारा खाता पहले से है: यह निमंत्रण नए सदस्यों के लिए है।';
 }
 
 // Path: settings
@@ -4906,6 +4959,52 @@ class _Translations$gamification$collective$hi extends Translations$gamification
 	@override String get anonymous => 'समूह का कुल, बिना नाम और बिना क्रम।';
 }
 
+// Path: invite.screen
+class _Translations$invite$screen$hi extends Translations$invite$screen$fr {
+	_Translations$invite$screen$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'दोस्तों को आमंत्रित करो';
+	@override String get discipleTitle => 'एक शिष्य को आमंत्रित करो';
+	@override String get headline => 'अपने भाई-बहनों को लाओ';
+	@override String get reward => 'जैसे ही वह अपने पहले महीने में 7 रिपोर्ट भर ले, तुम्हें और उसे 1 महीने का Premium। साल में 12 महीने तक उपहार।';
+	@override String get discipleHeadline => 'एक नए शिष्य के साथ चलो';
+	@override String get discipleText => 'तुम्हारा भावी शिष्य इस लिंक से रजिस्टर करता है: वह तुम्हें शिष्य-निर्माता का अनुरोध भेजता है, जिसे तुम एक टैप में स्वीकार करते हो। उसके पहले हफ़्ते के बाद, दोनों को एक महीने का Premium।';
+	@override String get toDisciple => 'किसी के साथ चल रहे हो? अपना शिष्य-निर्माता लिंक भेजो';
+	@override String get shareButton => 'मेरा लिंक साझा करो';
+	@override String share({required Object link}) => 'मैं तुम्हें CMFI Connect पर आमंत्रित करता हूँ, यह समुदाय का ऐप है जिसमें हर दिन परमेश्वर के साथ अपनी यात्रा लिखी जाती है। मेरे लिंक से रजिस्टर करो: ${link}';
+	@override String discipleShare({required Object link}) => 'मैं तुम्हें CMFI Connect पर आमंत्रित करता हूँ ताकि परमेश्वर के साथ तुम्हारी यात्रा में तुम्हारे साथ चल सकूँ। इस लिंक से रजिस्टर करो और मुझे अपना शिष्य-निर्माता चुनो: ${link}';
+	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} व्यक्ति आमंत्रित',
+		other: '${n} लोग आमंत्रित',
+	);
+	@override String active({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} ने अपना पहला हफ़्ता पूरा किया',
+		other: '${n} ने अपना पहला हफ़्ता पूरा किया',
+	);
+	@override String months({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: 'इस साल ${max} में से ${n} महीना मिला',
+		other: 'इस साल ${max} में से ${n} महीने मिले',
+	);
+}
+
+// Path: invite.field
+class _Translations$invite$field$hi extends Translations$invite$field$fr {
+	_Translations$invite$field$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'तुम्हें किसने आमंत्रित किया?';
+	@override String get hint => 'उनका उपनाम, जैसे paul.ngono';
+	@override String found({required Object name}) => '${name} ने आमंत्रित किया';
+	@override String get unknown => 'उपनाम नहीं मिला';
+	@override String disciple({required Object name}) => '${name} मेरे शिष्य-निर्माता बनेंगे · वे मेरी रिपोर्ट देखेंगे';
+	@override String request({required Object name}) => '${name} को तुम्हारा अनुरोध मिलेगा।';
+}
+
 // Path: games.journey
 class _Translations$games$journey$hi extends Translations$games$journey$fr {
 	_Translations$games$journey$hi._(TranslationsHi root) : this._root = root, super.internal(root);
@@ -6123,7 +6222,9 @@ extension on TranslationsHi {
 			'app.name' => 'CMFI Connect',
 			'app.tagline' => 'साथ मिलकर बढ़ना, हर दिन।',
 			'app.languageName' => 'हिन्दी',
-			'app.shareInvite' => ({required Object url}) => 'CMFI Connect ऐप डाउनलोड करो: ${url}',
+			'app.shareInvite' => 'CMFI Connect ऐप डाउनलोड करो',
+			'app.shareOnApp' => ({required Object what}) => 'CMFI Connect पर ${what}',
+			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
 			'common.retry' => 'फिर से कोशिश करो',
 			'common.cancel' => 'रद्द करो',
 			'common.save' => 'सेव करो',
@@ -6630,10 +6731,10 @@ extension on TranslationsHi {
 			'newItem.measuresKept' => 'यह क्या मापता है, वह नहीं बदलता: पहले भरे गए दिन उसे रखते हैं।',
 			'more.title' => 'और',
 			'more.editProfile' => 'प्रोफ़ाइल बदलो',
-			'more.community' => 'समुदाय',
-			'more.events' => 'कार्यक्रम',
 			_ => null,
 		} ?? switch (path) {
+			'more.community' => 'समुदाय',
+			'more.events' => 'कार्यक्रम',
 			'more.reports' => 'दैनिक रिपोर्ट',
 			'more.myItems' => 'मेरे आइटम',
 			'more.app' => 'ऐप',
@@ -7144,10 +7245,10 @@ extension on TranslationsHi {
 			'premium.nudge.close' => 'छिपाओ',
 			'premium.preview' => 'Premium के साथ तुम्हारे लक्ष्यों की झलक',
 			'premium.renewal.line' => ({required Object date, required Object phone}) => 'अपने-आप नवीनीकरण: अगला भुगतान अनुरोध ${date} को, ${phone} पर।',
-			'premium.renewal.stop' => 'नवीनीकरण रोकें',
-			'premium.renewal.stopTitle' => 'नवीनीकरण रोकें?',
 			_ => null,
 		} ?? switch (path) {
+			'premium.renewal.stop' => 'नवीनीकरण रोकें',
+			'premium.renewal.stopTitle' => 'नवीनीकरण रोकें?',
 			'premium.renewal.stopText' => 'अब कोई भुगतान अनुरोध नहीं भेजा जाएगा। Premium अवधि के अंत तक जारी रहेगा।',
 			'premium.renewal.stopConfirm' => 'रोकें',
 			'premium.renewal.stopped' => 'अपने-आप नवीनीकरण रोक दिया गया।',
@@ -7587,6 +7688,28 @@ extension on TranslationsHi {
 			'verses.style' => 'शैली',
 			'verses.styleQuote' => 'उद्धरण',
 			'verses.styleCard' => 'कार्ड',
+			'bibleStudy.study' => 'अध्ययन',
+			'bibleStudy.studyOf' => ({required Object passage}) => 'अध्ययन · ${passage}',
+			'bibleStudy.dictionary' => 'शब्दकोश',
+			'bibleStudy.original' => 'यूनानी और इब्रानी',
+			'bibleStudy.dictionaryTitle' => 'बाइबल शब्दकोश',
+			'bibleStudy.dictionaryHint' => 'कोई व्यक्ति, स्थान, विचार…',
+			'bibleStudy.dictionaryTip' => 'बाइबल का कोई व्यक्ति, स्थान या विचार खोजो: अब्राहम, यरूशलेम, अनुग्रह…',
+			'bibleStudy.dictionaryNone' => ({required Object query}) => 'शब्दकोश में “${query}” के लिए कुछ नहीं मिला।',
+			'bibleStudy.dictionaryOf' => ({required Object word}) => 'बाइबल शब्दकोश: “${word}”',
+			'bibleStudy.noEntries' => 'शब्दकोश में इन पदों पर कोई लेख नहीं है।',
+			'bibleStudy.inEnglish' => 'लेख अभी अंग्रेज़ी में हैं।',
+			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, सार्वजनिक डोमेन), Theographic Bible Metadata के माध्यम से (CC BY-SA 4.0)',
+			'bibleStudy.hebrew' => 'इब्रानी',
+			'bibleStudy.greek' => 'यूनानी',
+			'bibleStudy.verseIn' => ({required Object n, required Object language}) => 'पद ${n} · ${language}',
+			'bibleStudy.noOriginal' => 'इस पद का मूल पाठ नहीं है।',
+			'bibleStudy.tapWord' => 'किसी शब्द का अर्थ देखने के लिए उसे छुओ।',
+			'bibleStudy.glossesInEnglish' => 'शब्दशः अनुवाद और परिभाषाएँ अंग्रेज़ी में हैं।',
+			'bibleStudy.originalSource' => 'मूल पाठ और विश्लेषण: Berean Interlinear Bible (सार्वजनिक डोमेन)',
+			'bibleStudy.strong' => ({required Object number}) => 'स्ट्रॉन्ग ${number}',
+			'bibleStudy.lexiconMissing' => 'शब्दकोश में इस शब्द का कोई लेख नहीं है।',
+			'bibleStudy.lexiconSource' => 'शब्दकोश: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)',
 			'bible.title' => 'बाइबल',
 			'bible.books' => 'पुस्तकें',
 			'bible.oldTestament' => 'पुराना नियम',
@@ -7596,12 +7719,15 @@ extension on TranslationsHi {
 			'bible.version' => 'अनुवाद',
 			'bible.versions' => 'बाइबल का अनुवाद',
 			'bible.search' => 'बाइबल में खोजें',
-			'bible.searchHint' => 'कोई शब्द, या “यूहन्ना 3:16”',
-			'bible.searchTip' => 'कोई शब्द खोजें (“प्रेम”) या सीधे किसी अंश पर जाएँ (“भजन संहिता 23”, “यूहन्ना 3:16”)।',
+			'bible.searchHint' => 'कोई विषय, कोई शब्द, या “यूहन्ना 3:16”',
+			'bible.searchTip' => 'कोई विषय (“डर”), कोई शब्द (“प्रेम”) खोजो या सीधे किसी अंश पर जाओ (“भजन संहिता 23”, “यूहन्ना 3:16”).',
 			'bible.searchNone' => 'किसी भी पद में ये शब्द नहीं हैं।',
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} पद', other: '${n} पद', ), 
 			'bible.searchLimit' => ({required Object n}) => 'पहले ${n} पद',
 			'bible.searchNeedsDownload' => 'पूरी बाइबल में शब्द खोजने के लिए इसे डाउनलोड करें। आप अभी कोई अंश लिख सकते हैं: “यूहन्ना 3:16”।',
+			'bible.searchThemes' => 'इस विषय पर',
+			'bible.searchWords' => 'इन शब्दों के साथ',
+			'bible.searchThemesAll' => 'सभी देखें',
 			'bible.open' => ({required Object reference}) => '${reference} खोलें',
 			'bible.previous' => 'पिछला अध्याय',
 			'bible.next' => 'अगला अध्याय',
@@ -7633,6 +7759,8 @@ extension on TranslationsHi {
 			'bible.colors.blue' => 'नीले',
 			'bible.colors.pink' => 'गुलाबी',
 			'bible.removeHighlight' => 'रंग हटाएँ',
+			_ => null,
+		} ?? switch (path) {
 			'bible.addFavorite' => 'मेरे पद में सहेजें',
 			'bible.removeFavorite' => 'मेरे पद से हटाएँ',
 			'bible.favoriteAdded' => 'मेरे पद में सहेजा गया',
@@ -7660,8 +7788,6 @@ extension on TranslationsHi {
 			'bible.concordanceNone' => 'यह शब्द इस बाइबल में नहीं है।',
 			'bible.exactWord' => 'यही शब्द',
 			'bible.startsWith' => 'से शुरू…',
-			_ => null,
-		} ?? switch (path) {
 			'bible.occurrences' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'बार', other: 'बार', ), 
 			'bible.inVerses' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} पद में', other: '${n} पदों में', ), 
 			'bible.spread' => 'यह शब्द कहाँ आता है',
@@ -8147,6 +8273,8 @@ extension on TranslationsHi {
 			'biblePlan.todayDone' => 'आज का पठन पूरा हुआ। शाबाश!',
 			'biblePlan.read' => 'पढ़ें',
 			'biblePlan.behind' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दिन पीछे', other: '${n} दिन पीछे', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.catchUp' => 'पीछे छूटे अध्याय देखने के लिए यहाँ छुओ।',
 			'biblePlan.catchUpShort' => 'पूरा करो',
 			'biblePlan.chaptersRead' => ({required Object total, required Object read}) => '${total} में से ${read} अध्याय',
@@ -8174,8 +8302,6 @@ extension on TranslationsHi {
 			'teachings.noneDownloaded' => 'कोई संदेश डाउनलोड नहीं हुआ। बिना नेटवर्क सुनने के लिए संदेश का बादल छुओ।',
 			'teachings.more' => 'और देखो',
 			'teachings.offline' => 'नेटवर्क नहीं: ये तुम्हारे फ़ोन में रखे संदेश हैं।',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.play' => 'सुनो',
 			'teachings.pause' => 'रोको',
 			'teachings.heard' => 'सुना गया',
@@ -8661,6 +8787,8 @@ extension on TranslationsHi {
 			'finances.plan.titheToGive' => 'इस महीने देना है',
 			'finances.plan.planned' => 'तय',
 			'finances.plan.spent' => 'ख़र्च',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.left' => 'बाक़ी',
 			'finances.plan.note' => ({required Object amount}) => '${amount} लिखो',
 			'finances.plan.noteAmount' => 'एक राशि लिखो',
@@ -8688,8 +8816,6 @@ extension on TranslationsHi {
 			'finances.envelopeForm.editTitle' => 'लिफ़ाफ़ा बदलो',
 			'finances.envelopeForm.nameRequired' => 'लिफ़ाफ़े को एक नाम दो।',
 			'finances.envelopeForm.category' => 'श्रेणी',
-			_ => null,
-		} ?? switch (path) {
 			'finances.envelopeForm.suggested' => 'नाम के अनुसार सुझाई गई',
 			'finances.envelopeForm.share' => 'हर महीने तय',
 			'finances.envelopeForm.sharePercent' => 'आय का %',
@@ -8994,6 +9120,29 @@ extension on TranslationsHi {
 			'me.nextStep' => ({required Object name}) => 'अगला: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} से फिर संपर्क करना है',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} व्यक्ति', other: '${n} व्यक्ति', ), 
+			'invite.menuTitle' => 'दोस्तों को आमंत्रित करो',
+			'invite.menuSubtitle' => 'पहले हफ़्ते के बाद हर एक को 1 महीने का Premium',
+			'invite.renameWarning' => 'अगर तुम इसे बदलोगे, तो पहले भेजे गए निमंत्रण लिंक काम नहीं करेंगे।',
+			'invite.screen.title' => 'दोस्तों को आमंत्रित करो',
+			'invite.screen.discipleTitle' => 'एक शिष्य को आमंत्रित करो',
+			'invite.screen.headline' => 'अपने भाई-बहनों को लाओ',
+			'invite.screen.reward' => 'जैसे ही वह अपने पहले महीने में 7 रिपोर्ट भर ले, तुम्हें और उसे 1 महीने का Premium। साल में 12 महीने तक उपहार।',
+			'invite.screen.discipleHeadline' => 'एक नए शिष्य के साथ चलो',
+			'invite.screen.discipleText' => 'तुम्हारा भावी शिष्य इस लिंक से रजिस्टर करता है: वह तुम्हें शिष्य-निर्माता का अनुरोध भेजता है, जिसे तुम एक टैप में स्वीकार करते हो। उसके पहले हफ़्ते के बाद, दोनों को एक महीने का Premium।',
+			'invite.screen.toDisciple' => 'किसी के साथ चल रहे हो? अपना शिष्य-निर्माता लिंक भेजो',
+			'invite.screen.shareButton' => 'मेरा लिंक साझा करो',
+			'invite.screen.share' => ({required Object link}) => 'मैं तुम्हें CMFI Connect पर आमंत्रित करता हूँ, यह समुदाय का ऐप है जिसमें हर दिन परमेश्वर के साथ अपनी यात्रा लिखी जाती है। मेरे लिंक से रजिस्टर करो: ${link}',
+			'invite.screen.discipleShare' => ({required Object link}) => 'मैं तुम्हें CMFI Connect पर आमंत्रित करता हूँ ताकि परमेश्वर के साथ तुम्हारी यात्रा में तुम्हारे साथ चल सकूँ। इस लिंक से रजिस्टर करो और मुझे अपना शिष्य-निर्माता चुनो: ${link}',
+			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} व्यक्ति आमंत्रित', other: '${n} लोग आमंत्रित', ), 
+			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} ने अपना पहला हफ़्ता पूरा किया', other: '${n} ने अपना पहला हफ़्ता पूरा किया', ), 
+			'invite.screen.months' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'इस साल ${max} में से ${n} महीना मिला', other: 'इस साल ${max} में से ${n} महीने मिले', ), 
+			'invite.field.label' => 'तुम्हें किसने आमंत्रित किया?',
+			'invite.field.hint' => 'उनका उपनाम, जैसे paul.ngono',
+			'invite.field.found' => ({required Object name}) => '${name} ने आमंत्रित किया',
+			'invite.field.unknown' => 'उपनाम नहीं मिला',
+			'invite.field.disciple' => ({required Object name}) => '${name} मेरे शिष्य-निर्माता बनेंगे · वे मेरी रिपोर्ट देखेंगे',
+			'invite.field.request' => ({required Object name}) => '${name} को तुम्हारा अनुरोध मिलेगा।',
+			'invite.alreadyMember' => 'तुम्हारा खाता पहले से है: यह निमंत्रण नए सदस्यों के लिए है।',
 			'settings.analytics' => 'ऐप को बेहतर बनाने में मदद करो',
 			'settings.analyticsText' => 'उपयोग के आँकड़े, तुम्हारे नाम, नंबर या तुम्हारे लिखे बिना',
 			'settings.title' => 'सेटिंग्स',
@@ -9152,6 +9301,8 @@ extension on TranslationsHi {
 			'games.journey.places.8' => 'मोआब के अराबा',
 			'games.journey.places.9' => 'यरदन',
 			'games.journey.places.10' => 'यरीहो',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.places.11' => 'कनान',
 			'games.journey.stories.0' => 'मिस्र में दास बना इस्राएल पुकारता है, और परमेश्वर सुनता है।',
 			'games.journey.stories.1' => 'फसह की रात यहोवा अपनी प्रजा को निकाल लाता है।',
@@ -9202,8 +9353,6 @@ extension on TranslationsHi {
 			'sheetImport.exportTile' => 'निर्यात',
 			'sheetImport.exportHint' => 'PDF, तालिका, WhatsApp',
 			'sheetImport.importTile' => 'आयात',
-			_ => null,
-		} ?? switch (path) {
 			'sheetImport.importHint' => 'Excel से',
 			'donation.title' => 'दान दो',
 			'donation.menuHint' => 'अपनी पसंद की राशि से इस ऐप का सहयोग करो',

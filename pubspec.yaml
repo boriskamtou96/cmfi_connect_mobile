@@ -3,7 +3,7 @@ description: 'CMFI Connect'
 
 publish_to: 'none'
 
-version: 1.1.16+44
+version: 1.1.17+45
 
 environment:
   sdk: ^3.10.8
@@ -92,6 +92,10 @@ dependencies:
   firebase_auth: ^6.7.0
   firebase_crashlytics: ^5.4.0
   firebase_analytics: ^12.6.1
+
+  # Who invited: Google Play gives back the link of the invitation at the
+  # first start (Android only)
+  play_install_referrer: ^0.5.0
 
   # The store rating, asked once at the right moment (7 days in a row)
   in_app_review: ^2.0.12

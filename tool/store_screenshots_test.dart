@@ -13,9 +13,7 @@
 // build/landing_screens/<language>/<screen>.png (600 × 1298, to turn into
 // WebP for public/screens of the landing page).
 import 'dart:async';
-import 'dart:convert';
 import 'dart:io';
-import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
@@ -25,12 +23,6 @@ import 'package:cmfi_connect/src/core/utils/date_extensions.dart';
 import 'package:cmfi_connect/src/core/widgets/cmfi_logo.dart';
 import 'package:cmfi_connect/src/core/widgets/dove_mascot.dart';
 import 'package:cmfi_connect/src/core/widgets/goal_ring.dart';
-import 'package:cmfi_connect/src/features/authorities/domain/authority.dart';
-import 'package:cmfi_connect/src/features/hymns/domain/hymn.dart';
-import 'package:cmfi_connect/src/features/ministry/domain/nation.dart';
-import 'package:cmfi_connect/src/features/profile/domain/profile.dart';
-import 'package:cmfi_connect/src/features/reports/domain/activity_type.dart';
-import 'package:cmfi_connect/src/features/reports/domain/daily_report.dart';
 import 'package:cmfi_connect/src/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -39,365 +31,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import '../test/helpers/fakes.dart';
 import '../test/helpers/pump_app.dart';
-
-// ----- the demo account -------------------------------------------------------
-
-const _activities = [
-  ActivityType(
-    id: 1,
-    code: 'LB',
-    label: 'Lecture biblique',
-    tracksQuantity: true,
-    quantityUnit: 'chapitres',
-    isStandard: true,
-  ),
-  ActivityType(
-    id: 2,
-    code: 'PS',
-    label: 'Prière seule',
-    tracksDuration: true,
-    isStandard: true,
-  ),
-  ActivityType(
-    id: 3,
-    code: 'EV',
-    label: 'Évangélisation',
-    tracksQuantity: true,
-    quantityUnit: 'personnes',
-    isStandard: true,
-  ),
-  ActivityType(
-    id: 4,
-    code: 'MV',
-    label: 'Mémorisation',
-    tracksQuantity: true,
-    quantityUnit: 'versets',
-    isStandard: true,
-  ),
-  ActivityType(
-    id: 5,
-    code: 'JE',
-    label: 'Jeûne',
-    tracksDuration: true,
-    isStandard: true,
-  ),
-];
-
-const _goals = {
-  '1': {'quantity': 3},
-  '2': {'minutes': 60},
-  '3': {'quantity': 2},
-  '4': {'quantity': 2},
-};
-
-ReportEntry _entry(int id, {int? quantity, int? minutes}) {
-  final activity = _activities.firstWhere((a) => a.id == id);
-  return ReportEntry(
-    activityTypeId: id,
-    code: activity.code,
-    label: activity.label,
-    tracksQuantity: activity.tracksQuantity,
-    quantityUnit: activity.quantityUnit,
-    tracksDuration: activity.tracksDuration,
-    quantity: quantity,
-    durationMinutes: minutes,
-  );
-}
-
-/// Three months of reports, growing: the last 23 days without a gap, today
-/// every goal reached.
-Map<DateTime, DailyReport> _reportDays() {
-  final random = math.Random(3);
-  final now = today();
-  final days = <DateTime, DailyReport>{};
-  for (var i = 0; i < 90; i++) {
-    if (i >= 23 && i % 7 == 3) {
-      continue;
-    }
-    final day = DateTime(now.year, now.month, now.day - i);
-    final growth = (90 - i) / 90;
-    final entries = i == 0
-        ? [
-            _entry(1, quantity: 4),
-            _entry(2, minutes: 75),
-            _entry(3, quantity: 2),
-            _entry(4, quantity: 2),
-          ]
-        : [
-            _entry(1, quantity: 1 + (growth * 3).round() + random.nextInt(2)),
-            _entry(
-              2,
-              minutes: 20 + (growth * 45).round() + random.nextInt(4) * 5,
-            ),
-            if (random.nextDouble() < 0.3 + growth * 0.5)
-              _entry(3, quantity: 1 + random.nextInt(3)),
-            if (random.nextDouble() < 0.4 + growth * 0.5)
-              _entry(4, quantity: 1 + random.nextInt(2)),
-            if (day.weekday == DateTime.friday) _entry(5, minutes: 720),
-          ];
-    days[day] = DailyReport(date: day, submitted: true, entries: entries);
-  }
-  return days;
-}
-
-const _profile = Profile(
-  firstName: 'Grâce',
-  lastName: 'Nkodo',
-  phoneNumber: '+237690000001',
-  city: 'Yaoundé',
-  country: 'CM',
-  church: 'CMCI Yaoundé',
-  assembly: 'Assemblée de Mvolyé',
-);
-
-const _authorities = [
-  Authority(
-    id: 7,
-    firstName: 'Paul',
-    lastName: 'Ndi',
-    phoneNumber: '+237 6 77 00 00 07',
-    email: 'paul.ndi@example.com',
-    isDiscipleMaker: true,
-  ),
-  Authority(
-    id: 8,
-    firstName: 'Marie',
-    lastName: 'Ekane',
-    phoneNumber: '+237 6 99 00 00 08',
-  ),
-];
-
-List<HymnBook> _books() => [
-  for (final code in ['chants-edification-1', 'christ-est-vainqueur'])
-    HymnBook.fromJson(
-      jsonDecode(File('assets/hymns/$code.json').readAsStringSync())
-          as Map<String, dynamic>,
-    ),
-];
-
-List<Nation> _nations() => [
-  for (final json
-      in jsonDecode(File('assets/ministry/nations.json').readAsStringSync())
-          as List)
-    Nation.fromJson(json as Map<String, dynamic>),
-];
-
-// ----- posters of the demo events -----------------------------------------------
-
-typedef _PosterLook = ({List<Color> colors, String title, String theme});
-
-const _posterLooks = <String, _PosterLook>{
-  '/v1/media/poster.jpg': (
-    colors: [Color(0xFF0B3B70), Color(0xFF041C3A)],
-    title: 'Conférence\nannuelle 2026',
-    theme: "Marcher dans l'Esprit",
-  ),
-  '/v1/media/youth.jpg': (
-    colors: [Color(0xFF6A2C91), Color(0xFF2A0F45)],
-    title: 'Retraite\ndes jeunes',
-    theme: 'Brûlants pour Lui',
-  ),
-  '/v1/media/mission.jpg': (
-    colors: [Color(0xFFB4532A), Color(0xFF4A1A0C)],
-    title: "Campagne\nd'évangélisation",
-    theme: 'Allez par tout le monde',
-  ),
-};
-
-Future<Uint8List> _poster(_PosterLook look) async {
-  const size = Size(1080, 1350);
-  final recorder = ui.PictureRecorder();
-  final canvas = Canvas(recorder);
-  final rect = Offset.zero & size;
-  canvas.drawRect(
-    rect,
-    Paint()
-      ..shader = ui.Gradient.linear(
-        rect.topCenter,
-        rect.bottomCenter,
-        look.colors,
-      ),
-  );
-  // rays of light from the top
-  final rays = Paint()..color = Colors.white.withValues(alpha: 0.06);
-  for (var i = 0; i < 9; i++) {
-    final angle = -math.pi / 2 + (i - 4) * 0.18;
-    final path = Path()
-      ..moveTo(size.width / 2, -80)
-      ..lineTo(
-        size.width / 2 + math.cos(angle - 0.04) * 2200,
-        -80 - math.sin(angle - 0.04) * -2200,
-      )
-      ..lineTo(
-        size.width / 2 + math.cos(angle + 0.04) * 2200,
-        -80 - math.sin(angle + 0.04) * -2200,
-      )
-      ..close();
-    canvas.drawPath(path, rays);
-  }
-  canvas
-    ..save()
-    ..translate(size.width / 2 - 90, 140);
-  const CmfiLogoPainter(disc: true).paint(canvas, const Size.square(180));
-  canvas.restore();
-
-  void text(String value, TextStyle style, double top) {
-    final painter = TextPainter(
-      text: TextSpan(text: value, style: style),
-      textAlign: TextAlign.center,
-      textDirection: TextDirection.ltr,
-    )..layout(maxWidth: size.width - 140);
-    painter.paint(canvas, Offset((size.width - painter.width) / 2, top));
-  }
-
-  text(
-    look.title.toUpperCase(),
-    const TextStyle(
-      fontFamily: 'Onest',
-      fontSize: 104,
-      height: 1.02,
-      fontWeight: FontWeight.w800,
-      color: Colors.white,
-    ),
-    470,
-  );
-  text(
-    look.theme,
-    const TextStyle(
-      fontFamily: 'Lora',
-      fontStyle: FontStyle.italic,
-      fontSize: 62,
-      color: AppColors.goldLight,
-    ),
-    760,
-  );
-  text(
-    'YAOUNDÉ · CAMEROUN',
-    TextStyle(
-      fontFamily: 'Onest',
-      fontSize: 38,
-      letterSpacing: 8,
-      fontWeight: FontWeight.w700,
-      color: Colors.white.withValues(alpha: 0.8),
-    ),
-    1180,
-  );
-  final image = await recorder.endRecording().toImage(
-    size.width.toInt(),
-    size.height.toInt(),
-  );
-  final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-  return bytes!.buffer.asUint8List();
-}
-
-// ----- taking the app ------------------------------------------------------------
-
-/// The app signed in with the demo account, on an iPhone (status bar and
-/// home indicator areas included).
-Future<(TestApp, GlobalKey)> _pumpDemo(
-  WidgetTester tester,
-  Map<String, Uint8List> posters,
-) async {
-  final key = GlobalKey();
-  final next = sampleEvents(daysAhead: 12).next;
-  final books = _books();
-  final app = await pumpApp(
-    tester,
-    token: 't',
-    account: sampleAccount.copyWith(
-      firstName: 'Grâce',
-      lastName: 'Nkodo',
-      username: 'grace.nkodo',
-    ),
-    profile: _profile,
-    activities: _activities,
-    reportDays: _reportDays(),
-    authoritiesApi: FakeAuthoritiesApi(_authorities),
-    hymnsApi: FakeHymnsApi(books: books),
-    hymnStorage: FakeHymnBookStorage(bundled: books),
-    premium: FakePremiumStore(active: true),
-    ministryApi: FakeMinistryApi(list: _nations()),
-    mediaImages: FakeMediaImages(posters),
-    eventsApi: FakeEventsApi(
-      upcoming: [
-        next.copyWith(poster: samplePoster.copyWith(color: '#082B55')),
-        next.copyWith(
-          id: 3,
-          title: 'Retraite des jeunes',
-          theme: 'Brûlants pour Lui',
-          startsAt: next.startsAt.add(const Duration(days: 21)),
-          endsAt: next.endsAt.add(const Duration(days: 21)),
-          city: 'Douala',
-          poster: samplePoster.copyWith(
-            id: 3,
-            url: '/v1/media/youth.jpg',
-            color: '#4A1F6B',
-          ),
-        ),
-        next.copyWith(
-          id: 4,
-          title: "Campagne d'évangélisation",
-          theme: 'Allez par tout le monde',
-          startsAt: next.startsAt.add(const Duration(days: 40)),
-          endsAt: next.endsAt.add(const Duration(days: 40)),
-          city: 'Bafoussam',
-          poster: samplePoster.copyWith(
-            id: 4,
-            url: '/v1/media/mission.jpg',
-            color: '#7A2E14',
-          ),
-        ),
-      ],
-    ),
-    initialPreferences: {
-      'report_goals': jsonEncode(_goals),
-      'report_sending': jsonEncode({
-        'enabled': true,
-        'rhythm': 'weekly',
-        'weekday': DateTime.sunday,
-        'minutes': 20 * 60,
-        'authorities': [7, 8],
-      }),
-    },
-    screenKey: key,
-  );
-  // an iPhone: the status bar and the home indicator
-  tester.view.padding = const FakeViewPadding(top: 59 * 3, bottom: 34 * 3);
-  tester.view.viewPadding = const FakeViewPadding(top: 59 * 3, bottom: 34 * 3);
-  await _settle(tester, posters);
-  return (app, key);
-}
-
-/// Lets the images (posters) decode, then the screen settle.
-Future<void> _settle(
-  WidgetTester tester, [
-  Map<String, Uint8List> posters = const {},
-]) async {
-  await tester.pumpAndSettle();
-  await tester.runAsync(() async {
-    final context = tester.element(find.byType(MaterialApp).first);
-    for (final bytes in posters.values) {
-      await precacheImage(MemoryImage(bytes), context);
-    }
-    await Future<void>.delayed(const Duration(milliseconds: 200));
-  });
-  await tester.pumpAndSettle();
-}
-
-Future<ui.Image> _shoot(WidgetTester tester, GlobalKey key) async {
-  final boundary =
-      key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-  return (await tester.runAsync(() => boundary.toImage(pixelRatio: 3)))!;
-}
-
-Future<void> _openTab(WidgetTester tester, String label) async {
-  await tester.tap(find.text(label).last);
-  await tester.pumpAndSettle();
-}
-
-AppRouter _router(TestApp app) => app.container.read(appRouterProvider);
+import 'demo/demo_app.dart';
 
 // ----- the frames -------------------------------------------------------------------
 
@@ -941,61 +576,41 @@ final _shots = <_Shot>[
 final _scenes = <String, Future<void> Function(WidgetTester, TestApp)>{
   '01_accueil': (tester, app) async {},
   '02_compte_rendu': (tester, app) async {
-    await _openTab(tester, 'Compte rendu');
+    await openDemoTab(tester, 'Compte rendu');
   },
   '03_bilan': (tester, app) async {
-    await _openTab(tester, 'Compte rendu');
+    await openDemoTab(tester, 'Compte rendu');
     await tester.tap(find.text('Bilan'));
     await tester.pumpAndSettle();
   },
   '04_cantiques': (tester, app) async {
     unawaited(
-      _router(
+      demoRouter(
         app,
       ).push(HymnReaderRoute(bookCode: 'chants-edification-1', number: 1)),
     );
     await tester.pumpAndSettle();
   },
   '05_priere': (tester, app) async {
-    unawaited(_router(app).push(const PrayerRoute()));
+    unawaited(demoRouter(app).push(const PrayerRoute()));
     await tester.pumpAndSettle();
   },
   '06_evenements': (tester, app) async {
-    unawaited(_router(app).push(EventRoute(eventId: 2)));
+    unawaited(demoRouter(app).push(EventRoute(eventId: 2)));
     await tester.pumpAndSettle();
   },
   '07_ministere': (tester, app) async {
-    unawaited(_router(app).push(const NationsRoute()));
+    unawaited(demoRouter(app).push(const NationsRoute()));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Voyage'));
     await tester.pump(const Duration(milliseconds: 1500));
   },
   '08_autorites': (tester, app) async {
-    unawaited(_router(app).push(ReportSendRoute(day: today().toApiDate())));
+    unawaited(demoRouter(app).push(ReportSendRoute(day: today().toApiDate())));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('WhatsApp').first);
   },
 };
-
-/// The Mac's fonts of the scripts Onest doesn't draw, for the landing
-/// screens.
-const _scriptFonts = {
-  'ar': '/System/Library/Fonts/SFArabic.ttf',
-  'zh': '/System/Library/Fonts/Hiragino Sans GB.ttc',
-  'hi': '/System/Library/Fonts/Kohinoor.ttc',
-};
-
-// ----- writing -----------------------------------------------------------------------
-
-Future<void> _loadFont(String family, List<String> files) async {
-  final loader = FontLoader(family);
-  for (final file in files) {
-    loader.addFont(
-      Future.value(ByteData.sublistView(File(file).readAsBytesSync())),
-    );
-  }
-  await loader.load();
-}
 
 Future<void> _render(
   WidgetTester tester,
@@ -1040,51 +655,17 @@ void main() {
 
   setUpAll(() async {
     await initializeDateFormatting();
-    await _loadFont('Onest', [
-      for (final weight in [
-        'Regular',
-        'Medium',
-        'SemiBold',
-        'Bold',
-        'ExtraBold',
-      ])
-        'assets/fonts/Onest-$weight.ttf',
-    ]);
-    await _loadFont('Lora', [
-      'assets/fonts/Lora-Regular.ttf',
-      'assets/fonts/Lora-SemiBold.ttf',
-      'assets/fonts/Lora-Italic.ttf',
-    ]);
-    final phosphor =
-        '${Platform.environment['HOME']}/.pub-cache/hosted/pub.dev/'
-        'phosphor_flutter-2.1.0/lib/fonts';
-    for (final (family, file) in [
-      ('Regular', 'Phosphor'),
-      ('Bold', 'Phosphor-Bold'),
-      ('Fill', 'Phosphor-Fill'),
-      ('Duotone', 'Phosphor-Duotone'),
-    ]) {
-      await _loadFont('packages/phosphor_flutter/Phosphor$family', [
-        '$phosphor/$file.ttf',
-      ]);
-    }
-    // the flags (Notre ministère): the Mac's colour font
-    await _loadFont('Apple Color Emoji', [
-      '/System/Library/Fonts/Apple Color Emoji.ttc',
-    ]);
-    posters = {
-      for (final MapEntry(:key, :value) in _posterLooks.entries)
-        key: await _poster(value),
-    };
+    await loadDemoFonts();
+    posters = await makeDemoPosters();
   });
   setUp(() => LocaleSettings.setLocale(AppLocale.fr));
 
   for (final shot in _shots) {
     testWidgets('store screenshot ${shot.name}', (tester) async {
-      final (app, key) = await _pumpDemo(tester, posters);
+      final (app, key) = await pumpDemo(tester, posters);
       await _scenes[shot.name]!(tester, app);
-      await _settle(tester, posters);
-      final screen = await _shoot(tester, key);
+      await settleDemo(tester, posters);
+      final screen = await shootDemo(tester, key);
       if (shot.name == '07_ministere') {
         // the journey stops before the app goes
         await tester.tap(find.text('Pause'));
@@ -1228,11 +809,11 @@ void main() {
       // Onest has no Arabic, Chinese or Devanagari letters: the Mac's font
       // of the script, as the fallback the app names (run these one by one:
       // a second one would not be used)
-      if (_scriptFonts[locale.languageCode] case final font?) {
-        await _loadFont('Noto Color Emoji', [font]);
+      if (scriptFonts[locale.languageCode] case final font?) {
+        await loadFont('Noto Color Emoji', [font]);
       }
       await LocaleSettings.setLocale(locale);
-      final (app, key) = await _pumpDemo(tester, posters);
+      final (app, key) = await pumpDemo(tester, posters);
       Future<void> save(String name) async {
         final boundary =
             key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
@@ -1246,11 +827,11 @@ void main() {
       }
 
       await save('home');
-      unawaited(_router(app).navigate(const ReportsRoute()));
-      await _settle(tester, posters);
+      unawaited(demoRouter(app).navigate(const ReportsRoute()));
+      await settleDemo(tester, posters);
       await save('report');
-      unawaited(_router(app).navigate(const HymnsRoute()));
-      await _settle(tester, posters);
+      unawaited(demoRouter(app).navigate(const HymnsRoute()));
+      await settleDemo(tester, posters);
       await save('hymns');
     });
   }

@@ -3,7 +3,9 @@
     "name": "CMFI Connect",
     "tagline": "ننمو معًا، كل يوم.",
     "languageName": "العربية",
-    "shareInvite": "حمّل تطبيق CMFI Connect: {url}"
+    "shareInvite": "حمّل تطبيق CMFI Connect",
+    "shareOnApp": "{what} على CMFI Connect",
+    "shareStores": "أندرويد: {android}\nآيفون: {ios}"
   },
   "common": {
     "retry": "إعادة المحاولة",
@@ -2091,6 +2093,30 @@
     "styleQuote": "اقتباس",
     "styleCard": "بطاقة"
   },
+  "bibleStudy": {
+    "study": "دراسة",
+    "studyOf": "دراسة · {passage}",
+    "dictionary": "القاموس",
+    "original": "اليونانية والعبرية",
+    "dictionaryTitle": "القاموس الكتابي",
+    "dictionaryHint": "شخص، مكان، مفهوم…",
+    "dictionaryTip": "ابحث عن شخص أو مكان أو مفهوم في الكتاب المقدس: إبراهيم، أورشليم، النعمة…",
+    "dictionaryNone": "لا شيء في القاموس لـ «{query}».",
+    "dictionaryOf": "القاموس الكتابي: «{word}»",
+    "noEntries": "لا يحتوي القاموس على مقالات عن هذه الآيات.",
+    "inEnglish": "المقالات باللغة الإنجليزية حاليًا.",
+    "dictionarySource": "Easton's Bible Dictionary (1897، ملكية عامة)، عبر Theographic Bible Metadata (CC BY-SA 4.0)",
+    "hebrew": "العبرية",
+    "greek": "اليونانية",
+    "verseIn": "الآية {n} · {language}",
+    "noOriginal": "لا يوجد نص أصلي لهذه الآية.",
+    "tapWord": "المس كلمة لترى تعريفها.",
+    "glossesInEnglish": "الترجمة كلمة بكلمة والتعريفات باللغة الإنجليزية.",
+    "originalSource": "النص الأصلي والتحليل: Berean Interlinear Bible (ملكية عامة)",
+    "strong": "سترونغ {number}",
+    "lexiconMissing": "لا يحتوي المعجم على مقالة لهذه الكلمة.",
+    "lexiconSource": "المعجم: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)"
+  },
   "bible": {
     "title": "الكتاب المقدس",
     "books": "الأسفار",
@@ -2108,8 +2134,8 @@
     "version": "الترجمة",
     "versions": "ترجمة الكتاب المقدس",
     "search": "البحث في الكتاب المقدس",
-    "searchHint": "كلمة، أو «يوحنا 3:16»",
-    "searchTip": "ابحث عن كلمة («محبة») أو انتقل مباشرة إلى مقطع («مزمور 23»، «يوحنا 3:16»).",
+    "searchHint": "موضوع، أو كلمة، أو «يوحنا 3:16»",
+    "searchTip": "ابحث عن موضوع («الخوف») أو كلمة («محبة») أو اذهب مباشرة إلى مقطع («مزمور 23»، «يوحنا 3:16»).",
     "searchNone": "لا توجد آية تحتوي على هذه الكلمات.",
     "searchCount(plural, param=n)": {
       "zero": "{n} آية",
@@ -2121,6 +2147,9 @@
     },
     "searchLimit": "أول {n} آية",
     "searchNeedsDownload": "للبحث عن كلمات في الكتاب المقدس كله، قم بتنزيله. يمكنك الآن كتابة مقطع: «يوحنا 3:16».",
+    "searchThemes": "حول هذا الموضوع",
+    "searchWords": "بهذه الكلمات",
+    "searchThemesAll": "عرض الكل",
     "open": "فتح {reference}",
     "previous": "الأصحاح السابق",
     "next": "الأصحاح التالي",
@@ -4236,6 +4265,56 @@
       "one": "شخص واحد",
       "other": "{n} أشخاص"
     }
+  },
+  "invite": {
+    "menuTitle": "ادعُ أصدقاءك",
+    "menuSubtitle": "شهر من Premium لكلٍّ منكما بعد أسبوعه الأول",
+    "renameWarning": "إذا غيّرته، فلن تعمل روابط الدعوة التي أرسلتها من قبل.",
+    "screen": {
+      "title": "ادعُ أصدقاءك",
+      "discipleTitle": "ادعُ تلميذًا",
+      "headline": "ادعُ إخوتك وأخواتك",
+      "reward": "شهر من Premium لك وله، حالما يملأ 7 تقارير في شهره الأول. حتى 12 شهرًا هدية في السنة.",
+      "discipleHeadline": "رافِق تلميذًا جديدًا",
+      "discipleText": "يسجّل تلميذك المقبل بهذا الرابط: يرسل إليك طلبًا لتكون صانع التلاميذ له، فتقبله بلمسة. بعد أسبوعه الأول، شهر من Premium لكلٍّ منكما.",
+      "toDisciple": "ترافق أحدًا؟ أرسل رابطك كصانع للتلاميذ",
+      "shareButton": "شارك رابطي",
+      "share": "أدعوك إلى CMFI Connect، تطبيق الجماعة لتدوّن كل يوم مسيرتك مع الله. سجّل برابطي: {link}",
+      "discipleShare": "أدعوك إلى CMFI Connect لأرافقك في مسيرتك مع الله. سجّل بهذا الرابط واخترني صانع التلاميذ لك: {link}",
+      "invited(plural, param=n)": {
+        "zero": "{n} من المدعوين",
+        "one": "{n} من المدعوين",
+        "two": "{n} من المدعوين",
+        "few": "{n} من المدعوين",
+        "many": "{n} من المدعوين",
+        "other": "{n} من المدعوين"
+      },
+      "active(plural, param=n)": {
+        "zero": "{n} أتمّوا أسبوعهم الأول",
+        "one": "{n} أتمّوا أسبوعهم الأول",
+        "two": "{n} أتمّوا أسبوعهم الأول",
+        "few": "{n} أتمّوا أسبوعهم الأول",
+        "many": "{n} أتمّوا أسبوعهم الأول",
+        "other": "{n} أتمّوا أسبوعهم الأول"
+      },
+      "months(plural, param=n)": {
+        "zero": "{n} من الأشهر هذا العام من أصل {max}",
+        "one": "{n} من الأشهر هذا العام من أصل {max}",
+        "two": "{n} من الأشهر هذا العام من أصل {max}",
+        "few": "{n} من الأشهر هذا العام من أصل {max}",
+        "many": "{n} من الأشهر هذا العام من أصل {max}",
+        "other": "{n} من الأشهر هذا العام من أصل {max}"
+      }
+    },
+    "field": {
+      "label": "من دعاك؟",
+      "hint": "اسمه المستعار، مثل paul.ngono",
+      "found": "بدعوة من {name}",
+      "unknown": "الاسم المستعار غير موجود",
+      "disciple": "{name} يصبح صانع التلاميذ لي · سيرى تقاريري",
+      "request": "سيستلم {name} طلبك."
+    },
+    "alreadyMember": "لديك حساب بالفعل: هذه الدعوة مخصّصة للأعضاء الجدد."
   },
   "settings": {
     "analytics": "ساعد في تحسين التطبيق",

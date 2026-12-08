@@ -15,6 +15,7 @@ import '../features/auth/presentation/register_screen.dart';
 import '../features/authorities/presentation/authorities_screen.dart';
 import '../features/authorities/presentation/authority_form_screen.dart';
 import '../features/bible/presentation/bible_audio_storage_screen.dart';
+import '../features/bible/presentation/bible_dictionary_screen.dart';
 import '../features/bible/presentation/bible_listen_screen.dart';
 import '../features/bible/presentation/bible_marks_screen.dart';
 import '../features/bible/presentation/bible_plan_screen.dart';
@@ -61,6 +62,7 @@ import '../features/hymns/presentation/hymn_reader_screen.dart';
 import '../features/hymns/presentation/hymns_screen.dart';
 import '../features/journey/presentation/journey_screen.dart';
 import '../features/members/presentation/delete_account_screen.dart';
+import '../features/members/presentation/invite_screen.dart';
 import '../features/ministry/presentation/life_screen.dart';
 import '../features/ministry/presentation/ministry_people_screen.dart';
 import '../features/ministry/presentation/ministry_screen.dart';
@@ -267,6 +269,21 @@ class AppRouter extends RootStackRouter {
       guards: [authGuard],
     ),
     AutoRoute(
+      path: '/bible/dictionary',
+      page: BibleDictionaryRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/bible/dictionary/entry',
+      page: DictionaryEntryRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/bible/lexicon/:strong',
+      page: LexiconRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
       path: '/bible/memory',
       page: MemoryRoute.page,
       guards: [authGuard],
@@ -457,6 +474,8 @@ class AppRouter extends RootStackRouter {
       page: DisciplesRoute.page,
       guards: [authGuard],
     ),
+    // « Inviter des amis », « Inviter un disciple »
+    AutoRoute(path: '/invite', page: InviteRoute.page, guards: [authGuard]),
     AutoRoute(
       path: '/disciples/received',
       page: ReceivedReportsRoute.page,

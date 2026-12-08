@@ -227,7 +227,7 @@ String _withLink(Verse verse, String text) => switch (verse.osis) {
 /// The words sent with the image (14/11/2026, like a song shared from
 /// Spotify): the reference, its link, then the invitation to get the app.
 String _verseCaption(Translations t, Verse verse) =>
-    withAppInvite(t, _withLink(verse, verse.reference));
+    withAppInvite(t, _withLink(verse, verse.reference), what: t.verses.title);
 
 /// The verse of the day as it is shared: on a card, with its link and the
 /// invitation to get the app; or as text.
@@ -242,6 +242,7 @@ VerseShare verseShareOf(Translations t, Verse verse) {
     shareText: withAppInvite(
       t,
       _withLink(verse, '« ${verse.text} »\n${verse.reference}'),
+      what: t.verses.title,
     ),
     subject: t.verses.title,
     fileName:

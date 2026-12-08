@@ -19,6 +19,7 @@ import 'package:cmfi_connect/src/core/services/document_picking.dart';
 import 'package:cmfi_connect/src/core/services/game_sounds.dart';
 import 'package:cmfi_connect/src/core/services/home_widgets.dart';
 import 'package:cmfi_connect/src/core/services/image_picking.dart';
+import 'package:cmfi_connect/src/core/services/install_referrer.dart';
 import 'package:cmfi_connect/src/core/services/link_launcher.dart';
 import 'package:cmfi_connect/src/core/services/local_notifications.dart';
 import 'package:cmfi_connect/src/core/services/lock_screen_timer.dart';
@@ -67,6 +68,7 @@ import 'package:cmfi_connect/src/features/hymns/domain/hymn.dart';
 import 'package:cmfi_connect/src/features/hymns/infrastructure/hymn_book_storage.dart';
 import 'package:cmfi_connect/src/features/hymns/infrastructure/hymns_api.dart';
 import 'package:cmfi_connect/src/features/members/domain/member.dart';
+import 'package:cmfi_connect/src/features/members/domain/referral_stats.dart';
 import 'package:cmfi_connect/src/features/members/infrastructure/members_api.dart';
 import 'package:cmfi_connect/src/features/ministry/domain/ministry_person.dart';
 import 'package:cmfi_connect/src/features/ministry/domain/nation.dart';
@@ -159,6 +161,15 @@ class FakeAuthApi implements AuthApi {
   final resets = <(String, String)>[];
   AppException? resetError;
 
+  /// The members an invitation can name: pseudo → first name.
+  final invitations = <String, String>{'paul': 'Paul'};
+
+  /// Who invited, as sent with the last sign-up (phone or Google/Apple).
+  ({String? invitedBy, bool asDisciple})? registeredInvite;
+
+  @override
+  Future<String?> invitation(String username) async => invitations[username];
+
   @override
   Future<void> register({
     required String firstName,
@@ -167,12 +178,15 @@ class FakeAuthApi implements AuthApi {
     required String password,
     required String username,
     String? email,
+    String? invitedBy,
+    bool asDisciple = false,
   }) async {
     if (registerError case final error?) {
       throw error;
     }
     registered.add(phoneNumber);
     registeredUsername = username;
+    registeredInvite = (invitedBy: invitedBy, asDisciple: asDisciple);
   }
 
   @override
@@ -242,10 +256,13 @@ class FakeAuthApi implements AuthApi {
     required String firstName,
     required String lastName,
     required String phoneNumber,
+    String? invitedBy,
+    bool asDisciple = false,
   }) async {
     if (takenPhones.contains(phoneNumber)) {
       throw const ApiException(status: 409, code: 'PHONE_TAKEN', message: '');
     }
+    registeredInvite = (invitedBy: invitedBy, asDisciple: asDisciple);
     socialAccounts.add(firebaseToken);
     socialRegistered.add((firebaseToken, phoneNumber));
     return _social(phoneNumber);
@@ -1228,6 +1245,12 @@ class FakeMembersApi implements MembersApi {
 
   @override
   Future<Account> me() async => account;
+
+  /// What the invitations gave (« Inviter des amis »).
+  ReferralStats referralStats = ReferralStats.none;
+
+  @override
+  Future<ReferralStats> referrals() async => referralStats;
 
   /// The password [deleteAccount] accepts; the passwords it was given.
   String password = 'Secret123';
@@ -2821,6 +2844,21 @@ class FakeDisciplesApi implements DisciplesApi {
 
 /// The links that open the app: [launchedWith] the one the app was opened
 /// with (given first, like app_links), [add] the next ones.
+/// What Google Play gives back at the first start ([referrer]), and how
+/// many times it was asked.
+class FakeInstallReferrer implements InstallReferrer {
+  FakeInstallReferrer([this.referrer]);
+
+  final String? referrer;
+  var reads = 0;
+
+  @override
+  Future<String?> read() async {
+    reads++;
+    return referrer;
+  }
+}
+
 class FakeIncomingLinks implements IncomingLinks {
   FakeIncomingLinks({Uri? launchedWith}) {
     if (launchedWith != null) {

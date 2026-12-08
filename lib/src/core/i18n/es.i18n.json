@@ -3,7 +3,9 @@
     "name": "CMFI Connect",
     "tagline": "Crecer juntos, cada día.",
     "languageName": "Español",
-    "shareInvite": "Descarga la app CMFI Connect: {url}"
+    "shareInvite": "Descarga la app CMFI Connect",
+    "shareOnApp": "{what} en CMFI Connect",
+    "shareStores": "Android: {android}\niPhone: {ios}"
   },
   "common": {
     "retry": "Reintentar",
@@ -1880,6 +1882,30 @@
     "styleQuote": "Cita",
     "styleCard": "Tarjeta"
   },
+  "bibleStudy": {
+    "study": "Estudiar",
+    "studyOf": "Estudio · {passage}",
+    "dictionary": "Diccionario",
+    "original": "Griego y hebreo",
+    "dictionaryTitle": "Diccionario bíblico",
+    "dictionaryHint": "Una persona, un lugar, una noción…",
+    "dictionaryTip": "Busca una persona, un lugar o una noción de la Biblia: Abraham, Jerusalén, gracia…",
+    "dictionaryNone": "Nada en el diccionario para «{query}».",
+    "dictionaryOf": "Diccionario bíblico: «{word}»",
+    "noEntries": "El diccionario no tiene artículos sobre estos versículos.",
+    "inEnglish": "Por ahora, los artículos están en inglés.",
+    "dictionarySource": "Easton's Bible Dictionary (1897, dominio público), vía Theographic Bible Metadata (CC BY-SA 4.0)",
+    "hebrew": "Hebreo",
+    "greek": "Griego",
+    "verseIn": "Versículo {n} · {language}",
+    "noOriginal": "No hay texto original para este versículo.",
+    "tapWord": "Toca una palabra para ver su definición.",
+    "glossesInEnglish": "La traducción palabra por palabra y las definiciones están en inglés.",
+    "originalSource": "Texto original y análisis: Berean Interlinear Bible (dominio público)",
+    "strong": "Strong {number}",
+    "lexiconMissing": "El léxico no tiene artículo para esta palabra.",
+    "lexiconSource": "Léxico: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)"
+  },
   "bible": {
     "title": "Biblia",
     "books": "Libros",
@@ -1902,6 +1928,9 @@
     },
     "searchLimit": "Los primeros {n} versículos",
     "searchNeedsDownload": "Para buscar palabras en toda la Biblia, descárgala. Ya puedes escribir un pasaje: «Juan 3:16».",
+    "searchThemes": "Sobre este tema",
+    "searchWords": "Con estas palabras",
+    "searchThemesAll": "Ver todo",
     "open": "Abrir {reference}",
     "previous": "Capítulo anterior",
     "next": "Capítulo siguiente",
@@ -3756,6 +3785,44 @@
       "one": "{n} persona",
       "other": "{n} personas"
     }
+  },
+  "invite": {
+    "menuTitle": "Invitar a amigos",
+    "menuSubtitle": "1 mes de Premium para cada uno tras su primera semana",
+    "renameWarning": "Si lo cambias, los enlaces de invitación que ya enviaste dejarán de funcionar.",
+    "screen": {
+      "title": "Invitar a amigos",
+      "discipleTitle": "Invitar a un discípulo",
+      "headline": "Trae a tus hermanos y hermanas",
+      "reward": "1 mes de Premium para ti y para él, en cuanto haya llenado 7 informes en su primer mes. Hasta 12 meses regalados al año.",
+      "discipleHeadline": "Acompaña a un nuevo discípulo",
+      "discipleText": "Tu futuro discípulo se registra con este enlace: te envía una solicitud de hacedor de discípulos, que aceptas con un toque. Tras su primera semana, un mes de Premium para cada uno.",
+      "toDisciple": "¿Acompañas a alguien? Envía tu enlace de hacedor de discípulos",
+      "shareButton": "Compartir mi enlace",
+      "share": "Te invito a CMFI Connect, la app de la comunidad para anotar cada día tu camino con Dios. Regístrate con mi enlace: {link}",
+      "discipleShare": "Te invito a CMFI Connect para acompañarte en tu camino con Dios. Regístrate con este enlace y elígeme como hacedor de discípulos: {link}",
+      "invited(plural, param=n)": {
+        "one": "{n} persona invitada",
+        "other": "{n} personas invitadas"
+      },
+      "active(plural, param=n)": {
+        "one": "{n} hizo su primera semana",
+        "other": "{n} hicieron su primera semana"
+      },
+      "months(plural, param=n)": {
+        "one": "{n} mes recibido este año de {max}",
+        "other": "{n} meses recibidos este año de {max}"
+      }
+    },
+    "field": {
+      "label": "¿Quién te invitó?",
+      "hint": "su seudónimo, por ejemplo paul.ngono",
+      "found": "Invitado por {name}",
+      "unknown": "Seudónimo no encontrado",
+      "disciple": "{name} será mi hacedor de discípulos · verá mis informes",
+      "request": "{name} recibirá tu solicitud."
+    },
+    "alreadyMember": "Ya tienes una cuenta: esta invitación es para los nuevos miembros."
   },
   "settings": {
     "analytics": "Ayudar a mejorar la app",

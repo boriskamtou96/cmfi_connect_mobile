@@ -3,7 +3,9 @@
     "name": "CMFI Connect",
     "tagline": "Grandir ensemble, chaque jour.",
     "languageName": "Français",
-    "shareInvite": "Télécharge l'app CMFI Connect : {url}"
+    "shareInvite": "Télécharge l'app CMFI Connect",
+    "shareOnApp": "{what} sur CMFI Connect",
+    "shareStores": "Android : {android}\niPhone : {ios}"
   },
   "common": {
     "retry": "Réessayer",
@@ -1880,6 +1882,30 @@
     "styleQuote": "Citation",
     "styleCard": "Carte"
   },
+  "bibleStudy": {
+    "study": "Étudier",
+    "studyOf": "Étude · {passage}",
+    "dictionary": "Dictionnaire",
+    "original": "Grec et hébreu",
+    "dictionaryTitle": "Dictionnaire biblique",
+    "dictionaryHint": "Une personne, un lieu, une notion…",
+    "dictionaryTip": "Cherche une personne, un lieu ou une notion de la Bible : Abraham, Jérusalem, grâce…",
+    "dictionaryNone": "Rien dans le dictionnaire pour « {query} ».",
+    "dictionaryOf": "Dictionnaire biblique : « {word} »",
+    "noEntries": "Le dictionnaire n'a pas d'article sur ces versets.",
+    "inEnglish": "Les articles sont en anglais pour l'instant.",
+    "dictionarySource": "Easton's Bible Dictionary (1897, domaine public), via Theographic Bible Metadata (CC BY-SA 4.0)",
+    "hebrew": "Hébreu",
+    "greek": "Grec",
+    "verseIn": "Verset {n} · {language}",
+    "noOriginal": "Pas de texte original pour ce verset.",
+    "tapWord": "Touche un mot pour sa définition.",
+    "glossesInEnglish": "Le mot à mot et les définitions sont en anglais.",
+    "originalSource": "Texte original et analyse : Berean Interlinear Bible (domaine public)",
+    "strong": "Strong {number}",
+    "lexiconMissing": "Le lexique n'a pas d'article pour ce mot.",
+    "lexiconSource": "Lexique : STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)"
+  },
   "bible": {
     "title": "Bible",
     "books": "Livres",
@@ -1893,8 +1919,8 @@
     "version": "Version",
     "versions": "Version de la Bible",
     "search": "Rechercher dans la Bible",
-    "searchHint": "Un mot, ou « Jean 3:16 »",
-    "searchTip": "Cherche un mot (« amour ») ou va directement à un passage (« Psaume 23 », « Jean 3:16 »).",
+    "searchHint": "Un thème, un mot, ou « Jean 3:16 »",
+    "searchTip": "Cherche un thème (« la peur »), un mot (« amour ») ou va directement à un passage (« Psaume 23 », « Jean 3:16 »).",
     "searchNone": "Aucun verset ne contient ces mots.",
     "searchCount(plural, param=n)": {
       "one": "{n} verset",
@@ -1902,6 +1928,9 @@
     },
     "searchLimit": "Les {n} premiers versets",
     "searchNeedsDownload": "Pour chercher des mots dans toute la Bible, télécharge-la. Tu peux déjà taper un passage : « Jean 3:16 ».",
+    "searchThemes": "Sur ce thème",
+    "searchWords": "Avec ces mots",
+    "searchThemesAll": "Voir tout",
     "open": "Ouvrir {reference}",
     "previous": "Chapitre précédent",
     "next": "Chapitre suivant",
@@ -3760,6 +3789,44 @@
       "one": "{n} personne",
       "other": "{n} personnes"
     }
+  },
+  "invite": {
+    "menuTitle": "Inviter des amis",
+    "menuSubtitle": "1 mois de Premium chacun après sa première semaine",
+    "renameWarning": "Si tu le changes, tes liens d'invitation déjà envoyés ne marcheront plus.",
+    "screen": {
+      "title": "Inviter des amis",
+      "discipleTitle": "Inviter un disciple",
+      "headline": "Fais venir tes frères et sœurs",
+      "reward": "1 mois de Premium pour toi et pour lui, dès qu'il a rempli 7 comptes rendus dans son premier mois. Jusqu'à 12 mois offerts par an.",
+      "discipleHeadline": "Accompagne un nouveau disciple",
+      "discipleText": "Ton futur disciple s'inscrit avec ce lien : il t'envoie une demande de faiseur de disciples, que tu acceptes d'un toucher. Après sa première semaine, un mois de Premium pour chacun.",
+      "toDisciple": "Tu accompagnes quelqu'un ? Envoie ton lien de faiseur de disciples",
+      "shareButton": "Partager mon lien",
+      "share": "Je t'invite sur CMFI Connect, l'app de la communauté pour noter chaque jour ta marche avec Dieu. Inscris-toi avec mon lien : {link}",
+      "discipleShare": "Je t'invite sur CMFI Connect pour t'accompagner dans ta marche avec Dieu. Inscris-toi avec ce lien et choisis-moi comme faiseur de disciples : {link}",
+      "invited(plural, param=n)": {
+        "one": "{n} personne invitée",
+        "other": "{n} personnes invitées"
+      },
+      "active(plural, param=n)": {
+        "one": "{n} a fait sa première semaine",
+        "other": "{n} ont fait leur première semaine"
+      },
+      "months(plural, param=n)": {
+        "one": "{n} mois reçu cette année sur {max}",
+        "other": "{n} mois reçus cette année sur {max}"
+      }
+    },
+    "field": {
+      "label": "Qui t'a invité ?",
+      "hint": "son pseudo, par exemple paul.ngono",
+      "found": "Invité par {name}",
+      "unknown": "Pseudo introuvable",
+      "disciple": "{name} devient mon faiseur de disciples · il verra mes comptes rendus",
+      "request": "{name} recevra ta demande."
+    },
+    "alreadyMember": "Tu as déjà un compte : cette invitation sert aux nouveaux membres."
   },
   "settings": {
     "analytics": "Aider à améliorer l'app",

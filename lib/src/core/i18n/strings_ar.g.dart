@@ -71,6 +71,7 @@ class TranslationsAr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shortcuts$ar shortcuts = _Translations$shortcuts$ar._(_root);
 	@override late final _Translations$blocking$ar blocking = _Translations$blocking$ar._(_root);
 	@override late final _Translations$verses$ar verses = _Translations$verses$ar._(_root);
+	@override late final _Translations$bibleStudy$ar bibleStudy = _Translations$bibleStudy$ar._(_root);
 	@override late final _Translations$bible$ar bible = _Translations$bible$ar._(_root);
 	@override late final _Translations$profilePhoto$ar profilePhoto = _Translations$profilePhoto$ar._(_root);
 	@override late final _Translations$disciples$ar disciples = _Translations$disciples$ar._(_root);
@@ -91,6 +92,7 @@ class TranslationsAr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$gamification$ar gamification = _Translations$gamification$ar._(_root);
 	@override late final _Translations$menu$ar menu = _Translations$menu$ar._(_root);
 	@override late final _Translations$me$ar me = _Translations$me$ar._(_root);
+	@override late final _Translations$invite$ar invite = _Translations$invite$ar._(_root);
 	@override late final _Translations$settings$ar settings = _Translations$settings$ar._(_root);
 	@override late final _Translations$reading$ar reading = _Translations$reading$ar._(_root);
 	@override late final _Translations$games$ar games = _Translations$games$ar._(_root);
@@ -109,7 +111,9 @@ class _Translations$app$ar extends Translations$app$fr {
 	@override String get name => 'CMFI Connect';
 	@override String get tagline => 'ننمو معًا، كل يوم.';
 	@override String get languageName => 'العربية';
-	@override String shareInvite({required Object url}) => 'حمّل تطبيق CMFI Connect: ${url}';
+	@override String get shareInvite => 'حمّل تطبيق CMFI Connect';
+	@override String shareOnApp({required Object what}) => '${what} على CMFI Connect';
+	@override String shareStores({required Object android, required Object ios}) => 'أندرويد: ${android}\nآيفون: ${ios}';
 }
 
 // Path: common
@@ -1236,6 +1240,37 @@ class _Translations$verses$ar extends Translations$verses$fr {
 	@override String get styleCard => 'بطاقة';
 }
 
+// Path: bibleStudy
+class _Translations$bibleStudy$ar extends Translations$bibleStudy$fr {
+	_Translations$bibleStudy$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get study => 'دراسة';
+	@override String studyOf({required Object passage}) => 'دراسة · ${passage}';
+	@override String get dictionary => 'القاموس';
+	@override String get original => 'اليونانية والعبرية';
+	@override String get dictionaryTitle => 'القاموس الكتابي';
+	@override String get dictionaryHint => 'شخص، مكان، مفهوم…';
+	@override String get dictionaryTip => 'ابحث عن شخص أو مكان أو مفهوم في الكتاب المقدس: إبراهيم، أورشليم، النعمة…';
+	@override String dictionaryNone({required Object query}) => 'لا شيء في القاموس لـ «${query}».';
+	@override String dictionaryOf({required Object word}) => 'القاموس الكتابي: «${word}»';
+	@override String get noEntries => 'لا يحتوي القاموس على مقالات عن هذه الآيات.';
+	@override String get inEnglish => 'المقالات باللغة الإنجليزية حاليًا.';
+	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897، ملكية عامة)، عبر Theographic Bible Metadata (CC BY-SA 4.0)';
+	@override String get hebrew => 'العبرية';
+	@override String get greek => 'اليونانية';
+	@override String verseIn({required Object n, required Object language}) => 'الآية ${n} · ${language}';
+	@override String get noOriginal => 'لا يوجد نص أصلي لهذه الآية.';
+	@override String get tapWord => 'المس كلمة لترى تعريفها.';
+	@override String get glossesInEnglish => 'الترجمة كلمة بكلمة والتعريفات باللغة الإنجليزية.';
+	@override String get originalSource => 'النص الأصلي والتحليل: Berean Interlinear Bible (ملكية عامة)';
+	@override String strong({required Object number}) => 'سترونغ ${number}';
+	@override String get lexiconMissing => 'لا يحتوي المعجم على مقالة لهذه الكلمة.';
+	@override String get lexiconSource => 'المعجم: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)';
+}
+
 // Path: bible
 class _Translations$bible$ar extends Translations$bible$fr {
 	_Translations$bible$ar._(TranslationsAr root) : this._root = root, super.internal(root);
@@ -1259,8 +1294,8 @@ class _Translations$bible$ar extends Translations$bible$fr {
 	@override String get version => 'الترجمة';
 	@override String get versions => 'ترجمة الكتاب المقدس';
 	@override String get search => 'البحث في الكتاب المقدس';
-	@override String get searchHint => 'كلمة، أو «يوحنا 3:16»';
-	@override String get searchTip => 'ابحث عن كلمة («محبة») أو انتقل مباشرة إلى مقطع («مزمور 23»، «يوحنا 3:16»).';
+	@override String get searchHint => 'موضوع، أو كلمة، أو «يوحنا 3:16»';
+	@override String get searchTip => 'ابحث عن موضوع («الخوف») أو كلمة («محبة») أو اذهب مباشرة إلى مقطع («مزمور 23»، «يوحنا 3:16»).';
 	@override String get searchNone => 'لا توجد آية تحتوي على هذه الكلمات.';
 	@override String searchCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
 		zero: '${n} آية',
@@ -1272,6 +1307,9 @@ class _Translations$bible$ar extends Translations$bible$fr {
 	);
 	@override String searchLimit({required Object n}) => 'أول ${n} آية';
 	@override String get searchNeedsDownload => 'للبحث عن كلمات في الكتاب المقدس كله، قم بتنزيله. يمكنك الآن كتابة مقطع: «يوحنا 3:16».';
+	@override String get searchThemes => 'حول هذا الموضوع';
+	@override String get searchWords => 'بهذه الكلمات';
+	@override String get searchThemesAll => 'عرض الكل';
 	@override String open({required Object reference}) => 'فتح ${reference}';
 	@override String get previous => 'الأصحاح السابق';
 	@override String get next => 'الأصحاح التالي';
@@ -2629,6 +2667,21 @@ class _Translations$me$ar extends Translations$me$fr {
 		one: 'شخص واحد',
 		other: '${n} أشخاص',
 	);
+}
+
+// Path: invite
+class _Translations$invite$ar extends Translations$invite$fr {
+	_Translations$invite$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get menuTitle => 'ادعُ أصدقاءك';
+	@override String get menuSubtitle => 'شهر من Premium لكلٍّ منكما بعد أسبوعه الأول';
+	@override String get renameWarning => 'إذا غيّرته، فلن تعمل روابط الدعوة التي أرسلتها من قبل.';
+	@override late final _Translations$invite$screen$ar screen = _Translations$invite$screen$ar._(_root);
+	@override late final _Translations$invite$field$ar field = _Translations$invite$field$ar._(_root);
+	@override String get alreadyMember => 'لديك حساب بالفعل: هذه الدعوة مخصّصة للأعضاء الجدد.';
 }
 
 // Path: settings
@@ -5447,6 +5500,64 @@ class _Translations$gamification$collective$ar extends Translations$gamification
 	@override String get anonymous => 'مجموع المجموعة، دون أسماء ودون ترتيب.';
 }
 
+// Path: invite.screen
+class _Translations$invite$screen$ar extends Translations$invite$screen$fr {
+	_Translations$invite$screen$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ادعُ أصدقاءك';
+	@override String get discipleTitle => 'ادعُ تلميذًا';
+	@override String get headline => 'ادعُ إخوتك وأخواتك';
+	@override String get reward => 'شهر من Premium لك وله، حالما يملأ 7 تقارير في شهره الأول. حتى 12 شهرًا هدية في السنة.';
+	@override String get discipleHeadline => 'رافِق تلميذًا جديدًا';
+	@override String get discipleText => 'يسجّل تلميذك المقبل بهذا الرابط: يرسل إليك طلبًا لتكون صانع التلاميذ له، فتقبله بلمسة. بعد أسبوعه الأول، شهر من Premium لكلٍّ منكما.';
+	@override String get toDisciple => 'ترافق أحدًا؟ أرسل رابطك كصانع للتلاميذ';
+	@override String get shareButton => 'شارك رابطي';
+	@override String share({required Object link}) => 'أدعوك إلى CMFI Connect، تطبيق الجماعة لتدوّن كل يوم مسيرتك مع الله. سجّل برابطي: ${link}';
+	@override String discipleShare({required Object link}) => 'أدعوك إلى CMFI Connect لأرافقك في مسيرتك مع الله. سجّل بهذا الرابط واخترني صانع التلاميذ لك: ${link}';
+	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: '${n} من المدعوين',
+		one: '${n} من المدعوين',
+		two: '${n} من المدعوين',
+		few: '${n} من المدعوين',
+		many: '${n} من المدعوين',
+		other: '${n} من المدعوين',
+	);
+	@override String active({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: '${n} أتمّوا أسبوعهم الأول',
+		one: '${n} أتمّوا أسبوعهم الأول',
+		two: '${n} أتمّوا أسبوعهم الأول',
+		few: '${n} أتمّوا أسبوعهم الأول',
+		many: '${n} أتمّوا أسبوعهم الأول',
+		other: '${n} أتمّوا أسبوعهم الأول',
+	);
+	@override String months({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: '${n} من الأشهر هذا العام من أصل ${max}',
+		one: '${n} من الأشهر هذا العام من أصل ${max}',
+		two: '${n} من الأشهر هذا العام من أصل ${max}',
+		few: '${n} من الأشهر هذا العام من أصل ${max}',
+		many: '${n} من الأشهر هذا العام من أصل ${max}',
+		other: '${n} من الأشهر هذا العام من أصل ${max}',
+	);
+}
+
+// Path: invite.field
+class _Translations$invite$field$ar extends Translations$invite$field$fr {
+	_Translations$invite$field$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'من دعاك؟';
+	@override String get hint => 'اسمه المستعار، مثل paul.ngono';
+	@override String found({required Object name}) => 'بدعوة من ${name}';
+	@override String get unknown => 'الاسم المستعار غير موجود';
+	@override String disciple({required Object name}) => '${name} يصبح صانع التلاميذ لي · سيرى تقاريري';
+	@override String request({required Object name}) => 'سيستلم ${name} طلبك.';
+}
+
 // Path: games.journey
 class _Translations$games$journey$ar extends Translations$games$journey$fr {
 	_Translations$games$journey$ar._(TranslationsAr root) : this._root = root, super.internal(root);
@@ -6683,7 +6794,9 @@ extension on TranslationsAr {
 			'app.name' => 'CMFI Connect',
 			'app.tagline' => 'ننمو معًا، كل يوم.',
 			'app.languageName' => 'العربية',
-			'app.shareInvite' => ({required Object url}) => 'حمّل تطبيق CMFI Connect: ${url}',
+			'app.shareInvite' => 'حمّل تطبيق CMFI Connect',
+			'app.shareOnApp' => ({required Object what}) => '${what} على CMFI Connect',
+			'app.shareStores' => ({required Object android, required Object ios}) => 'أندرويد: ${android}\nآيفون: ${ios}',
 			'common.retry' => 'إعادة المحاولة',
 			'common.cancel' => 'إلغاء',
 			'common.save' => 'حفظ',
@@ -7190,10 +7303,10 @@ extension on TranslationsAr {
 			'newItem.measuresKept' => 'ما يقيسه لا يتغير: الأيام المملوءة سابقًا تحتفظ به.',
 			'more.title' => 'المزيد',
 			'more.editProfile' => 'تعديل ملفي الشخصي',
-			'more.community' => 'المجتمع',
-			'more.events' => 'الفعاليات',
 			_ => null,
 		} ?? switch (path) {
+			'more.community' => 'المجتمع',
+			'more.events' => 'الفعاليات',
 			'more.reports' => 'التقرير',
 			'more.myItems' => 'عناصري',
 			'more.app' => 'التطبيق',
@@ -7704,10 +7817,10 @@ extension on TranslationsAr {
 			'premium.nudge.close' => 'إخفاء',
 			'premium.preview' => 'معاينة أهدافك مع Premium',
 			'premium.renewal.line' => ({required Object date, required Object phone}) => 'التجديد التلقائي: طلب الدفع التالي في ${date}، إلى ${phone}.',
-			'premium.renewal.stop' => 'إيقاف التجديد',
-			'premium.renewal.stopTitle' => 'إيقاف التجديد؟',
 			_ => null,
 		} ?? switch (path) {
+			'premium.renewal.stop' => 'إيقاف التجديد',
+			'premium.renewal.stopTitle' => 'إيقاف التجديد؟',
 			'premium.renewal.stopText' => 'لن يُرسل أي طلب دفع بعد الآن. يستمر Premium حتى نهاية الفترة.',
 			'premium.renewal.stopConfirm' => 'إيقاف',
 			'premium.renewal.stopped' => 'تم إيقاف التجديد التلقائي.',
@@ -8147,6 +8260,28 @@ extension on TranslationsAr {
 			'verses.style' => 'النمط',
 			'verses.styleQuote' => 'اقتباس',
 			'verses.styleCard' => 'بطاقة',
+			'bibleStudy.study' => 'دراسة',
+			'bibleStudy.studyOf' => ({required Object passage}) => 'دراسة · ${passage}',
+			'bibleStudy.dictionary' => 'القاموس',
+			'bibleStudy.original' => 'اليونانية والعبرية',
+			'bibleStudy.dictionaryTitle' => 'القاموس الكتابي',
+			'bibleStudy.dictionaryHint' => 'شخص، مكان، مفهوم…',
+			'bibleStudy.dictionaryTip' => 'ابحث عن شخص أو مكان أو مفهوم في الكتاب المقدس: إبراهيم، أورشليم، النعمة…',
+			'bibleStudy.dictionaryNone' => ({required Object query}) => 'لا شيء في القاموس لـ «${query}».',
+			'bibleStudy.dictionaryOf' => ({required Object word}) => 'القاموس الكتابي: «${word}»',
+			'bibleStudy.noEntries' => 'لا يحتوي القاموس على مقالات عن هذه الآيات.',
+			'bibleStudy.inEnglish' => 'المقالات باللغة الإنجليزية حاليًا.',
+			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897، ملكية عامة)، عبر Theographic Bible Metadata (CC BY-SA 4.0)',
+			'bibleStudy.hebrew' => 'العبرية',
+			'bibleStudy.greek' => 'اليونانية',
+			'bibleStudy.verseIn' => ({required Object n, required Object language}) => 'الآية ${n} · ${language}',
+			'bibleStudy.noOriginal' => 'لا يوجد نص أصلي لهذه الآية.',
+			'bibleStudy.tapWord' => 'المس كلمة لترى تعريفها.',
+			'bibleStudy.glossesInEnglish' => 'الترجمة كلمة بكلمة والتعريفات باللغة الإنجليزية.',
+			'bibleStudy.originalSource' => 'النص الأصلي والتحليل: Berean Interlinear Bible (ملكية عامة)',
+			'bibleStudy.strong' => ({required Object number}) => 'سترونغ ${number}',
+			'bibleStudy.lexiconMissing' => 'لا يحتوي المعجم على مقالة لهذه الكلمة.',
+			'bibleStudy.lexiconSource' => 'المعجم: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)',
 			'bible.title' => 'الكتاب المقدس',
 			'bible.books' => 'الأسفار',
 			'bible.oldTestament' => 'العهد القديم',
@@ -8156,12 +8291,15 @@ extension on TranslationsAr {
 			'bible.version' => 'الترجمة',
 			'bible.versions' => 'ترجمة الكتاب المقدس',
 			'bible.search' => 'البحث في الكتاب المقدس',
-			'bible.searchHint' => 'كلمة، أو «يوحنا 3:16»',
-			'bible.searchTip' => 'ابحث عن كلمة («محبة») أو انتقل مباشرة إلى مقطع («مزمور 23»، «يوحنا 3:16»).',
+			'bible.searchHint' => 'موضوع، أو كلمة، أو «يوحنا 3:16»',
+			'bible.searchTip' => 'ابحث عن موضوع («الخوف») أو كلمة («محبة») أو اذهب مباشرة إلى مقطع («مزمور 23»، «يوحنا 3:16»).',
 			'bible.searchNone' => 'لا توجد آية تحتوي على هذه الكلمات.',
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} آية', one: 'آية واحدة', two: 'آيتان', few: '${n} آيات', many: '${n} آية', other: '${n} آية', ), 
 			'bible.searchLimit' => ({required Object n}) => 'أول ${n} آية',
 			'bible.searchNeedsDownload' => 'للبحث عن كلمات في الكتاب المقدس كله، قم بتنزيله. يمكنك الآن كتابة مقطع: «يوحنا 3:16».',
+			'bible.searchThemes' => 'حول هذا الموضوع',
+			'bible.searchWords' => 'بهذه الكلمات',
+			'bible.searchThemesAll' => 'عرض الكل',
 			'bible.open' => ({required Object reference}) => 'فتح ${reference}',
 			'bible.previous' => 'الأصحاح السابق',
 			'bible.next' => 'الأصحاح التالي',
@@ -8193,6 +8331,8 @@ extension on TranslationsAr {
 			'bible.colors.blue' => 'الأزرق',
 			'bible.colors.pink' => 'الوردي',
 			'bible.removeHighlight' => 'إزالة اللون',
+			_ => null,
+		} ?? switch (path) {
 			'bible.addFavorite' => 'حفظ في آياتي',
 			'bible.removeFavorite' => 'إزالة من آياتي',
 			'bible.favoriteAdded' => 'حُفظت في آياتي',
@@ -8220,8 +8360,6 @@ extension on TranslationsAr {
 			'bible.concordanceNone' => 'هذه الكلمة غير موجودة في هذه الترجمة.',
 			'bible.exactWord' => 'هذه الكلمة',
 			'bible.startsWith' => 'تبدأ بـ…',
-			_ => null,
-		} ?? switch (path) {
 			'bible.occurrences' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'مرة', two: 'مرتان', few: 'مرات', many: 'مرة', other: 'مرة', zero: 'مرة', ), 
 			'bible.inVerses' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'في آية واحدة', two: 'في آيتين', few: 'في ${n} آيات', many: 'في ${n} آية', other: 'في ${n} آية', zero: 'في ${n} آية', ), 
 			'bible.spread' => 'أين ترد هذه الكلمة',
@@ -8707,6 +8845,8 @@ extension on TranslationsAr {
 			'biblePlan.todayDone' => 'تمت قراءة اليوم. أحسنت!',
 			'biblePlan.read' => 'اقرأ',
 			'biblePlan.behind' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'تأخر ${n} يوم', one: 'تأخر يوم واحد', two: 'تأخر يومين', few: 'تأخر ${n} أيام', many: 'تأخر ${n} يومًا', other: 'تأخر ${n} يوم', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.catchUp' => 'المس هنا لترى الأصحاحات التي عليك استدراكها.',
 			'biblePlan.catchUpShort' => 'استدراك',
 			'biblePlan.chaptersRead' => ({required Object read, required Object total}) => '${read} من ${total} أصحاحًا',
@@ -8734,8 +8874,6 @@ extension on TranslationsAr {
 			'teachings.noneDownloaded' => 'لا توجد رسائل محمَّلة. المس سحابة الرسالة لتستمع إليها دون شبكة.',
 			'teachings.more' => 'عرض المزيد',
 			'teachings.offline' => 'لا توجد شبكة: هذه هي الرسائل المحفوظة على هاتفك.',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.play' => 'استمع',
 			'teachings.pause' => 'إيقاف مؤقت',
 			'teachings.heard' => 'تم الاستماع',
@@ -9221,6 +9359,8 @@ extension on TranslationsAr {
 			'finances.plan.titheToGive' => 'للعطاء هذا الشهر',
 			'finances.plan.planned' => 'المخطط',
 			'finances.plan.spent' => 'المصروف',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.left' => 'الباقي',
 			'finances.plan.note' => ({required Object amount}) => 'سجِّل ${amount}',
 			'finances.plan.noteAmount' => 'سجِّل مبلغًا',
@@ -9248,8 +9388,6 @@ extension on TranslationsAr {
 			'finances.envelopeForm.editTitle' => 'تعديل الظرف',
 			'finances.envelopeForm.nameRequired' => 'أعطِ الظرف اسمًا.',
 			'finances.envelopeForm.category' => 'الفئة',
-			_ => null,
-		} ?? switch (path) {
 			'finances.envelopeForm.suggested' => 'مقترحة حسب الاسم',
 			'finances.envelopeForm.share' => 'المخطط كل شهر',
 			'finances.envelopeForm.sharePercent' => '٪ من الدخل',
@@ -9560,6 +9698,29 @@ extension on TranslationsAr {
 			'me.nextStep' => ({required Object name}) => 'التالية: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} لإعادة التواصل',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'شخص واحد', other: '${n} أشخاص', ), 
+			'invite.menuTitle' => 'ادعُ أصدقاءك',
+			'invite.menuSubtitle' => 'شهر من Premium لكلٍّ منكما بعد أسبوعه الأول',
+			'invite.renameWarning' => 'إذا غيّرته، فلن تعمل روابط الدعوة التي أرسلتها من قبل.',
+			'invite.screen.title' => 'ادعُ أصدقاءك',
+			'invite.screen.discipleTitle' => 'ادعُ تلميذًا',
+			'invite.screen.headline' => 'ادعُ إخوتك وأخواتك',
+			'invite.screen.reward' => 'شهر من Premium لك وله، حالما يملأ 7 تقارير في شهره الأول. حتى 12 شهرًا هدية في السنة.',
+			'invite.screen.discipleHeadline' => 'رافِق تلميذًا جديدًا',
+			'invite.screen.discipleText' => 'يسجّل تلميذك المقبل بهذا الرابط: يرسل إليك طلبًا لتكون صانع التلاميذ له، فتقبله بلمسة. بعد أسبوعه الأول، شهر من Premium لكلٍّ منكما.',
+			'invite.screen.toDisciple' => 'ترافق أحدًا؟ أرسل رابطك كصانع للتلاميذ',
+			'invite.screen.shareButton' => 'شارك رابطي',
+			'invite.screen.share' => ({required Object link}) => 'أدعوك إلى CMFI Connect، تطبيق الجماعة لتدوّن كل يوم مسيرتك مع الله. سجّل برابطي: ${link}',
+			'invite.screen.discipleShare' => ({required Object link}) => 'أدعوك إلى CMFI Connect لأرافقك في مسيرتك مع الله. سجّل بهذا الرابط واخترني صانع التلاميذ لك: ${link}',
+			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} من المدعوين', one: '${n} من المدعوين', two: '${n} من المدعوين', few: '${n} من المدعوين', many: '${n} من المدعوين', other: '${n} من المدعوين', ), 
+			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} أتمّوا أسبوعهم الأول', one: '${n} أتمّوا أسبوعهم الأول', two: '${n} أتمّوا أسبوعهم الأول', few: '${n} أتمّوا أسبوعهم الأول', many: '${n} أتمّوا أسبوعهم الأول', other: '${n} أتمّوا أسبوعهم الأول', ), 
+			'invite.screen.months' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} من الأشهر هذا العام من أصل ${max}', one: '${n} من الأشهر هذا العام من أصل ${max}', two: '${n} من الأشهر هذا العام من أصل ${max}', few: '${n} من الأشهر هذا العام من أصل ${max}', many: '${n} من الأشهر هذا العام من أصل ${max}', other: '${n} من الأشهر هذا العام من أصل ${max}', ), 
+			'invite.field.label' => 'من دعاك؟',
+			'invite.field.hint' => 'اسمه المستعار، مثل paul.ngono',
+			'invite.field.found' => ({required Object name}) => 'بدعوة من ${name}',
+			'invite.field.unknown' => 'الاسم المستعار غير موجود',
+			'invite.field.disciple' => ({required Object name}) => '${name} يصبح صانع التلاميذ لي · سيرى تقاريري',
+			'invite.field.request' => ({required Object name}) => 'سيستلم ${name} طلبك.',
+			'invite.alreadyMember' => 'لديك حساب بالفعل: هذه الدعوة مخصّصة للأعضاء الجدد.',
 			'settings.analytics' => 'ساعد في تحسين التطبيق',
 			'settings.analyticsText' => 'إحصاءات استخدام، بدون اسمك أو رقمك أو ما تكتبه',
 			'settings.title' => 'الإعدادات',
@@ -9712,6 +9873,8 @@ extension on TranslationsAr {
 			'games.journey.places.2' => 'البحر الأحمر',
 			'games.journey.places.3' => 'إيليم',
 			'games.journey.places.4' => 'رفيديم',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.places.5' => 'سيناء',
 			'games.journey.places.6' => 'خيمة الاجتماع',
 			'games.journey.places.7' => 'قادش',
@@ -9762,8 +9925,6 @@ extension on TranslationsAr {
 			'sheetImport.badRows' => ({required num n, required Object rows}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا أسطر غير مقروءة', one: 'سطر واحد غير مقروء (السطر ${rows}): صحّح التاريخ أو الرقم', two: 'سطران غير مقروءين (السطران ${rows}): صحّح التاريخ أو الرقم', few: '${n} أسطر غير مقروءة (الأسطر ${rows}): صحّح التاريخ أو الرقم', many: '${n} سطرًا غير مقروء (الأسطر ${rows}): صحّح التاريخ أو الرقم', other: '${n} سطر غير مقروء (الأسطر ${rows}): صحّح التاريخ أو الرقم', ), 
 			'sheetImport.unknownColumns' => ({required Object columns}) => 'أعمدة غير معروفة: ${columns}',
 			'sheetImport.run' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'استيراد', one: 'استيراد يوم واحد', two: 'استيراد يومين', few: 'استيراد ${n} أيام', many: 'استيراد ${n} يومًا', other: 'استيراد ${n} يوم', ), 
-			_ => null,
-		} ?? switch (path) {
 			'sheetImport.progress' => ({required Object done, required Object total}) => '${done} من ${total}…',
 			'sheetImport.saved' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لم يُستورد أي يوم.', one: 'تم استيراد يوم واحد.', two: 'تم استيراد يومين.', few: 'تم استيراد ${n} أيام.', many: 'تم استيراد ${n} يومًا.', other: 'تم استيراد ${n} يوم.', ), 
 			'sheetImport.failed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '', one: 'تعذّر حفظ يوم واحد.', two: 'تعذّر حفظ يومين.', few: 'تعذّر حفظ ${n} أيام.', many: 'تعذّر حفظ ${n} يومًا.', other: 'تعذّر حفظ ${n} يوم.', ), 

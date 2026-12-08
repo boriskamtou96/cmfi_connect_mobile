@@ -3,7 +3,9 @@
     "name": "CMFI Connect",
     "tagline": "一起成长，每一天。",
     "languageName": "中文",
-    "shareInvite": "下载 CMFI Connect 应用：{url}"
+    "shareInvite": "下载 CMFI Connect 应用",
+    "shareOnApp": "CMFI Connect 上的{what}",
+    "shareStores": "Android：{android}\niPhone：{ios}"
   },
   "common": {
     "retry": "重试",
@@ -1827,6 +1829,30 @@
     "styleQuote": "引文",
     "styleCard": "卡片"
   },
+  "bibleStudy": {
+    "study": "研读",
+    "studyOf": "研读 · {passage}",
+    "dictionary": "词典",
+    "original": "希腊文与希伯来文",
+    "dictionaryTitle": "圣经词典",
+    "dictionaryHint": "人物、地点、概念…",
+    "dictionaryTip": "查找圣经中的人物、地点或概念：亚伯拉罕、耶路撒冷、恩典…",
+    "dictionaryNone": "词典中没有“{query}”。",
+    "dictionaryOf": "圣经词典：“{word}”",
+    "noEntries": "词典中没有关于这些经文的条目。",
+    "inEnglish": "条目目前为英文。",
+    "dictionarySource": "Easton's Bible Dictionary（1897，公有领域），来自 Theographic Bible Metadata（CC BY-SA 4.0）",
+    "hebrew": "希伯来文",
+    "greek": "希腊文",
+    "verseIn": "第 {n} 节 · {language}",
+    "noOriginal": "这节经文没有原文。",
+    "tapWord": "点按一个词查看释义。",
+    "glossesInEnglish": "逐词翻译和释义为英文。",
+    "originalSource": "原文与语法分析：Berean Interlinear Bible（公有领域）",
+    "strong": "斯特朗 {number}",
+    "lexiconMissing": "词库中没有这个词的条目。",
+    "lexiconSource": "词库：STEPBible.org / Tyndale House, Cambridge（CC BY 4.0）"
+  },
   "bible": {
     "title": "圣经",
     "books": "书卷",
@@ -1847,6 +1873,9 @@
     },
     "searchLimit": "前 {n} 节经文",
     "searchNeedsDownload": "下载这本圣经后，即可在全书中搜索词语。现在已经可以输入经文：“约翰福音 3:16”。",
+    "searchThemes": "关于这个主题",
+    "searchWords": "包含这些词",
+    "searchThemesAll": "查看全部",
     "open": "打开 {reference}",
     "previous": "上一章",
     "next": "下一章",
@@ -3627,6 +3656,41 @@
       "one": "{n} 人",
       "other": "{n} 人"
     }
+  },
+  "invite": {
+    "menuTitle": "邀请朋友",
+    "menuSubtitle": "对方完成第一周后，各得 1 个月 Premium",
+    "renameWarning": "如果你更改昵称，已经发出的邀请链接将失效。",
+    "screen": {
+      "title": "邀请朋友",
+      "discipleTitle": "邀请门徒",
+      "headline": "带你的弟兄姊妹来",
+      "reward": "对方在第一个月内填写 7 份报告后，你和他各得 1 个月 Premium。每年最多赠送 12 个月。",
+      "discipleHeadline": "陪伴一位新门徒",
+      "discipleText": "你未来的门徒用这个链接注册：他会向你发送门徒培育者请求，你轻点一下即可接受。他完成第一周后，你们各得一个月 Premium。",
+      "toDisciple": "你在陪伴某人吗？发送你的门徒培育者链接",
+      "shareButton": "分享我的链接",
+      "share": "我邀请你加入 CMFI Connect，这是团契的应用，每天记录你与神同行的脚步。用我的链接注册：{link}",
+      "discipleShare": "我邀请你加入 CMFI Connect，好在你与神同行的路上陪伴你。用这个链接注册，并选择我作为你的门徒培育者：{link}",
+      "invited(plural, param=n)": {
+        "other": "已邀请 {n} 人"
+      },
+      "active(plural, param=n)": {
+        "other": "{n} 人完成了第一周"
+      },
+      "months(plural, param=n)": {
+        "other": "今年已获得 {n} 个月，共 {max} 个月"
+      }
+    },
+    "field": {
+      "label": "谁邀请了你？",
+      "hint": "对方的昵称，例如 paul.ngono",
+      "found": "邀请人：{name}",
+      "unknown": "找不到这个昵称",
+      "disciple": "{name} 成为我的门徒培育者 · 会看到我的报告",
+      "request": "{name} 会收到你的请求。"
+    },
+    "alreadyMember": "你已经有账户了：这个邀请是给新成员的。"
   },
   "settings": {
     "analytics": "帮助改进应用",

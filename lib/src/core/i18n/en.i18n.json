@@ -3,7 +3,9 @@
     "name": "CMFI Connect",
     "tagline": "Growing together, every day.",
     "languageName": "English",
-    "shareInvite": "Download the CMFI Connect app: {url}"
+    "shareInvite": "Download the CMFI Connect app",
+    "shareOnApp": "{what} on CMFI Connect",
+    "shareStores": "Android: {android}\niPhone: {ios}"
   },
   "common": {
     "retry": "Try again",
@@ -1881,6 +1883,30 @@
     "styleQuote": "Quote",
     "styleCard": "Card"
   },
+  "bibleStudy": {
+    "study": "Study",
+    "studyOf": "Study · {passage}",
+    "dictionary": "Dictionary",
+    "original": "Greek & Hebrew",
+    "dictionaryTitle": "Bible dictionary",
+    "dictionaryHint": "A person, a place, a word…",
+    "dictionaryTip": "Look up a person, a place or a word of the Bible: Abraham, Jerusalem, grace…",
+    "dictionaryNone": "Nothing in the dictionary for “{query}”.",
+    "dictionaryOf": "Bible dictionary: “{word}”",
+    "noEntries": "The dictionary has no article on these verses.",
+    "inEnglish": "The articles are in English for now.",
+    "dictionarySource": "Easton's Bible Dictionary (1897, public domain), via Theographic Bible Metadata (CC BY-SA 4.0)",
+    "hebrew": "Hebrew",
+    "greek": "Greek",
+    "verseIn": "Verse {n} · {language}",
+    "noOriginal": "No original text for this verse.",
+    "tapWord": "Tap a word for its definition.",
+    "glossesInEnglish": "The word-for-word and the definitions are in English.",
+    "originalSource": "Original text and parsing: Berean Interlinear Bible (public domain)",
+    "strong": "Strong's {number}",
+    "lexiconMissing": "The lexicon has no article for this word.",
+    "lexiconSource": "Lexicon: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)"
+  },
   "bible": {
     "title": "Bible",
     "books": "Books",
@@ -1894,8 +1920,8 @@
     "version": "Version",
     "versions": "Bible version",
     "search": "Search the Bible",
-    "searchHint": "A word, or \"John 3:16\"",
-    "searchTip": "Search for a word (\"love\") or go straight to a passage (\"Psalm 23\", \"John 3:16\").",
+    "searchHint": "A theme, a word, or \"John 3:16\"",
+    "searchTip": "Search a theme (\"fear\"), a word (\"love\") or go straight to a passage (\"Psalm 23\", \"John 3:16\").",
     "searchNone": "No verse contains these words.",
     "searchCount(plural, param=n)": {
       "one": "{n} verse",
@@ -1903,6 +1929,9 @@
     },
     "searchLimit": "The first {n} verses",
     "searchNeedsDownload": "To search for words in the whole Bible, download it. You can already type a passage: \"John 3:16\".",
+    "searchThemes": "On this theme",
+    "searchWords": "With these words",
+    "searchThemesAll": "See all",
     "open": "Open {reference}",
     "previous": "Previous chapter",
     "next": "Next chapter",
@@ -3761,6 +3790,44 @@
       "one": "{n} person",
       "other": "{n} people"
     }
+  },
+  "invite": {
+    "menuTitle": "Invite friends",
+    "menuSubtitle": "1 month of Premium each after their first week",
+    "renameWarning": "If you change it, the invitation links you already sent will stop working.",
+    "screen": {
+      "title": "Invite friends",
+      "discipleTitle": "Invite a disciple",
+      "headline": "Bring your brothers and sisters",
+      "reward": "1 month of Premium for you and for them, once they have filled 7 reports in their first month. Up to 12 months offered a year.",
+      "discipleHeadline": "Walk with a new disciple",
+      "discipleText": "Your future disciple signs up with this link: they send you a disciple maker request, which you accept in one tap. After their first week, a month of Premium for each of you.",
+      "toDisciple": "Walking with someone? Send your disciple maker link",
+      "shareButton": "Share my link",
+      "share": "I invite you to CMFI Connect, the community's app to note your walk with God every day. Sign up with my link: {link}",
+      "discipleShare": "I invite you to CMFI Connect so I can walk with you with God. Sign up with this link and choose me as your disciple maker: {link}",
+      "invited(plural, param=n)": {
+        "one": "{n} person invited",
+        "other": "{n} people invited"
+      },
+      "active(plural, param=n)": {
+        "one": "{n} made their first week",
+        "other": "{n} made their first week"
+      },
+      "months(plural, param=n)": {
+        "one": "{n} month received this year out of {max}",
+        "other": "{n} months received this year out of {max}"
+      }
+    },
+    "field": {
+      "label": "Who invited you?",
+      "hint": "their pseudo, e.g. paul.ngono",
+      "found": "Invited by {name}",
+      "unknown": "Pseudo not found",
+      "disciple": "{name} becomes my disciple maker · they will see my reports",
+      "request": "{name} will receive your request."
+    },
+    "alreadyMember": "You already have an account: this invitation is for new members."
   },
   "settings": {
     "analytics": "Help improve the app",

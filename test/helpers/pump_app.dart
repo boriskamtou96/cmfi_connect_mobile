@@ -16,6 +16,7 @@ import 'package:cmfi_connect/src/core/services/document_picking.dart';
 import 'package:cmfi_connect/src/core/services/game_sounds.dart';
 import 'package:cmfi_connect/src/core/services/home_widgets.dart';
 import 'package:cmfi_connect/src/core/services/image_picking.dart';
+import 'package:cmfi_connect/src/core/services/install_referrer.dart';
 import 'package:cmfi_connect/src/core/services/link_launcher.dart';
 import 'package:cmfi_connect/src/core/services/local_notifications.dart';
 import 'package:cmfi_connect/src/core/services/lock_screen_timer.dart';
@@ -277,6 +278,7 @@ Future<TestApp> pumpApp(
   FakeStoreReview? storeReview,
   FakeAppShortcuts? shortcuts,
   FakeIncomingLinks? incomingLinks,
+  FakeInstallReferrer? installReferrer,
   FakeDisciplesApi? disciplesApi,
   FakeReportSendingsApi? reportSendingsApi,
   FakeBibleApi? bibleApi,
@@ -459,6 +461,9 @@ Future<TestApp> pumpApp(
       lockScreenTimerProvider.overrideWithValue(lockScreen),
       reportSendingsApiProvider.overrideWithValue(sendings),
       crashReportingProvider.overrideWithValue(const NoCrashReporting()),
+      installReferrerProvider.overrideWithValue(
+        installReferrer ?? FakeInstallReferrer(),
+      ),
       analyticsProvider.overrideWithValue(measured),
       updateRulesSourceProvider.overrideWithValue(rules),
       appInstallerProvider.overrideWithValue(appInstaller),
@@ -612,6 +617,9 @@ Future<void> openFromHome(WidgetTester tester, String name) async {
 /// Mon profil, from the top of the menu.
 Future<void> openProfile(WidgetTester tester) async {
   await openMenu(tester);
+  // « Vous » may be scrolled down already
+  await tester.ensureVisible(find.byTooltip('Voir mon profil'));
+  await tester.pumpAndSettle();
   await tester.tap(find.byTooltip('Voir mon profil'));
   await tester.pumpAndSettle();
 }

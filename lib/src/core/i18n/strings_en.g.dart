@@ -71,6 +71,7 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shortcuts$en shortcuts = _Translations$shortcuts$en._(_root);
 	@override late final _Translations$blocking$en blocking = _Translations$blocking$en._(_root);
 	@override late final _Translations$verses$en verses = _Translations$verses$en._(_root);
+	@override late final _Translations$bibleStudy$en bibleStudy = _Translations$bibleStudy$en._(_root);
 	@override late final _Translations$bible$en bible = _Translations$bible$en._(_root);
 	@override late final _Translations$profilePhoto$en profilePhoto = _Translations$profilePhoto$en._(_root);
 	@override late final _Translations$disciples$en disciples = _Translations$disciples$en._(_root);
@@ -91,6 +92,7 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$gamification$en gamification = _Translations$gamification$en._(_root);
 	@override late final _Translations$menu$en menu = _Translations$menu$en._(_root);
 	@override late final _Translations$me$en me = _Translations$me$en._(_root);
+	@override late final _Translations$invite$en invite = _Translations$invite$en._(_root);
 	@override late final _Translations$settings$en settings = _Translations$settings$en._(_root);
 	@override late final _Translations$reading$en reading = _Translations$reading$en._(_root);
 	@override late final _Translations$games$en games = _Translations$games$en._(_root);
@@ -109,7 +111,9 @@ class _Translations$app$en extends Translations$app$fr {
 	@override String get name => 'CMFI Connect';
 	@override String get tagline => 'Growing together, every day.';
 	@override String get languageName => 'English';
-	@override String shareInvite({required Object url}) => 'Download the CMFI Connect app: ${url}';
+	@override String get shareInvite => 'Download the CMFI Connect app';
+	@override String shareOnApp({required Object what}) => '${what} on CMFI Connect';
+	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
 }
 
 // Path: common
@@ -1135,6 +1139,37 @@ class _Translations$verses$en extends Translations$verses$fr {
 	@override String get styleCard => 'Card';
 }
 
+// Path: bibleStudy
+class _Translations$bibleStudy$en extends Translations$bibleStudy$fr {
+	_Translations$bibleStudy$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get study => 'Study';
+	@override String studyOf({required Object passage}) => 'Study · ${passage}';
+	@override String get dictionary => 'Dictionary';
+	@override String get original => 'Greek & Hebrew';
+	@override String get dictionaryTitle => 'Bible dictionary';
+	@override String get dictionaryHint => 'A person, a place, a word…';
+	@override String get dictionaryTip => 'Look up a person, a place or a word of the Bible: Abraham, Jerusalem, grace…';
+	@override String dictionaryNone({required Object query}) => 'Nothing in the dictionary for “${query}”.';
+	@override String dictionaryOf({required Object word}) => 'Bible dictionary: “${word}”';
+	@override String get noEntries => 'The dictionary has no article on these verses.';
+	@override String get inEnglish => 'The articles are in English for now.';
+	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, public domain), via Theographic Bible Metadata (CC BY-SA 4.0)';
+	@override String get hebrew => 'Hebrew';
+	@override String get greek => 'Greek';
+	@override String verseIn({required Object n, required Object language}) => 'Verse ${n} · ${language}';
+	@override String get noOriginal => 'No original text for this verse.';
+	@override String get tapWord => 'Tap a word for its definition.';
+	@override String get glossesInEnglish => 'The word-for-word and the definitions are in English.';
+	@override String get originalSource => 'Original text and parsing: Berean Interlinear Bible (public domain)';
+	@override String strong({required Object number}) => 'Strong\'s ${number}';
+	@override String get lexiconMissing => 'The lexicon has no article for this word.';
+	@override String get lexiconSource => 'Lexicon: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)';
+}
+
 // Path: bible
 class _Translations$bible$en extends Translations$bible$fr {
 	_Translations$bible$en._(TranslationsEn root) : this._root = root, super.internal(root);
@@ -1154,8 +1189,8 @@ class _Translations$bible$en extends Translations$bible$fr {
 	@override String get version => 'Version';
 	@override String get versions => 'Bible version';
 	@override String get search => 'Search the Bible';
-	@override String get searchHint => 'A word, or "John 3:16"';
-	@override String get searchTip => 'Search for a word ("love") or go straight to a passage ("Psalm 23", "John 3:16").';
+	@override String get searchHint => 'A theme, a word, or "John 3:16"';
+	@override String get searchTip => 'Search a theme ("fear"), a word ("love") or go straight to a passage ("Psalm 23", "John 3:16").';
 	@override String get searchNone => 'No verse contains these words.';
 	@override String searchCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
 		one: '${n} verse',
@@ -1163,6 +1198,9 @@ class _Translations$bible$en extends Translations$bible$fr {
 	);
 	@override String searchLimit({required Object n}) => 'The first ${n} verses';
 	@override String get searchNeedsDownload => 'To search for words in the whole Bible, download it. You can already type a passage: "John 3:16".';
+	@override String get searchThemes => 'On this theme';
+	@override String get searchWords => 'With these words';
+	@override String get searchThemesAll => 'See all';
 	@override String open({required Object reference}) => 'Open ${reference}';
 	@override String get previous => 'Previous chapter';
 	@override String get next => 'Next chapter';
@@ -2335,6 +2373,21 @@ class _Translations$me$en extends Translations$me$fr {
 		one: '${n} person',
 		other: '${n} people',
 	);
+}
+
+// Path: invite
+class _Translations$invite$en extends Translations$invite$fr {
+	_Translations$invite$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get menuTitle => 'Invite friends';
+	@override String get menuSubtitle => '1 month of Premium each after their first week';
+	@override String get renameWarning => 'If you change it, the invitation links you already sent will stop working.';
+	@override late final _Translations$invite$screen$en screen = _Translations$invite$screen$en._(_root);
+	@override late final _Translations$invite$field$en field = _Translations$invite$field$en._(_root);
+	@override String get alreadyMember => 'You already have an account: this invitation is for new members.';
 }
 
 // Path: settings
@@ -4920,6 +4973,52 @@ class _Translations$gamification$collective$en extends Translations$gamification
 	@override String get anonymous => 'A total for the group, without names and without a ranking.';
 }
 
+// Path: invite.screen
+class _Translations$invite$screen$en extends Translations$invite$screen$fr {
+	_Translations$invite$screen$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Invite friends';
+	@override String get discipleTitle => 'Invite a disciple';
+	@override String get headline => 'Bring your brothers and sisters';
+	@override String get reward => '1 month of Premium for you and for them, once they have filled 7 reports in their first month. Up to 12 months offered a year.';
+	@override String get discipleHeadline => 'Walk with a new disciple';
+	@override String get discipleText => 'Your future disciple signs up with this link: they send you a disciple maker request, which you accept in one tap. After their first week, a month of Premium for each of you.';
+	@override String get toDisciple => 'Walking with someone? Send your disciple maker link';
+	@override String get shareButton => 'Share my link';
+	@override String share({required Object link}) => 'I invite you to CMFI Connect, the community\'s app to note your walk with God every day. Sign up with my link: ${link}';
+	@override String discipleShare({required Object link}) => 'I invite you to CMFI Connect so I can walk with you with God. Sign up with this link and choose me as your disciple maker: ${link}';
+	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} person invited',
+		other: '${n} people invited',
+	);
+	@override String active({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} made their first week',
+		other: '${n} made their first week',
+	);
+	@override String months({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} month received this year out of ${max}',
+		other: '${n} months received this year out of ${max}',
+	);
+}
+
+// Path: invite.field
+class _Translations$invite$field$en extends Translations$invite$field$fr {
+	_Translations$invite$field$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Who invited you?';
+	@override String get hint => 'their pseudo, e.g. paul.ngono';
+	@override String found({required Object name}) => 'Invited by ${name}';
+	@override String get unknown => 'Pseudo not found';
+	@override String disciple({required Object name}) => '${name} becomes my disciple maker · they will see my reports';
+	@override String request({required Object name}) => '${name} will receive your request.';
+}
+
 // Path: games.journey
 class _Translations$games$journey$en extends Translations$games$journey$fr {
 	_Translations$games$journey$en._(TranslationsEn root) : this._root = root, super.internal(root);
@@ -6137,7 +6236,9 @@ extension on TranslationsEn {
 			'app.name' => 'CMFI Connect',
 			'app.tagline' => 'Growing together, every day.',
 			'app.languageName' => 'English',
-			'app.shareInvite' => ({required Object url}) => 'Download the CMFI Connect app: ${url}',
+			'app.shareInvite' => 'Download the CMFI Connect app',
+			'app.shareOnApp' => ({required Object what}) => '${what} on CMFI Connect',
+			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
 			'common.retry' => 'Try again',
 			'common.cancel' => 'Cancel',
 			'common.save' => 'Save',
@@ -6644,10 +6745,10 @@ extension on TranslationsEn {
 			'newItem.measuresKept' => 'What it measures doesn\'t change: the days already filled in keep it.',
 			'more.title' => 'More',
 			'more.editProfile' => 'Edit my profile',
-			'more.community' => 'Community',
-			'more.events' => 'Events',
 			_ => null,
 		} ?? switch (path) {
+			'more.community' => 'Community',
+			'more.events' => 'Events',
 			'more.reports' => 'Daily report',
 			'more.myItems' => 'My items',
 			'more.app' => 'App',
@@ -7158,10 +7259,10 @@ extension on TranslationsEn {
 			'premium.nudge.close' => 'Hide',
 			'premium.preview' => 'Preview of your goals with Premium',
 			'premium.renewal.line' => ({required Object date, required Object phone}) => 'Automatic renewal: next payment request on ${date}, to ${phone}.',
-			'premium.renewal.stop' => 'Stop renewing',
-			'premium.renewal.stopTitle' => 'Stop renewing?',
 			_ => null,
 		} ?? switch (path) {
+			'premium.renewal.stop' => 'Stop renewing',
+			'premium.renewal.stopTitle' => 'Stop renewing?',
 			'premium.renewal.stopText' => 'No more payment requests will be sent. Premium goes on until the end of the period.',
 			'premium.renewal.stopConfirm' => 'Stop',
 			'premium.renewal.stopped' => 'Automatic renewal stopped.',
@@ -7601,6 +7702,28 @@ extension on TranslationsEn {
 			'verses.style' => 'Style',
 			'verses.styleQuote' => 'Quote',
 			'verses.styleCard' => 'Card',
+			'bibleStudy.study' => 'Study',
+			'bibleStudy.studyOf' => ({required Object passage}) => 'Study · ${passage}',
+			'bibleStudy.dictionary' => 'Dictionary',
+			'bibleStudy.original' => 'Greek & Hebrew',
+			'bibleStudy.dictionaryTitle' => 'Bible dictionary',
+			'bibleStudy.dictionaryHint' => 'A person, a place, a word…',
+			'bibleStudy.dictionaryTip' => 'Look up a person, a place or a word of the Bible: Abraham, Jerusalem, grace…',
+			'bibleStudy.dictionaryNone' => ({required Object query}) => 'Nothing in the dictionary for “${query}”.',
+			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Bible dictionary: “${word}”',
+			'bibleStudy.noEntries' => 'The dictionary has no article on these verses.',
+			'bibleStudy.inEnglish' => 'The articles are in English for now.',
+			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, public domain), via Theographic Bible Metadata (CC BY-SA 4.0)',
+			'bibleStudy.hebrew' => 'Hebrew',
+			'bibleStudy.greek' => 'Greek',
+			'bibleStudy.verseIn' => ({required Object n, required Object language}) => 'Verse ${n} · ${language}',
+			'bibleStudy.noOriginal' => 'No original text for this verse.',
+			'bibleStudy.tapWord' => 'Tap a word for its definition.',
+			'bibleStudy.glossesInEnglish' => 'The word-for-word and the definitions are in English.',
+			'bibleStudy.originalSource' => 'Original text and parsing: Berean Interlinear Bible (public domain)',
+			'bibleStudy.strong' => ({required Object number}) => 'Strong\'s ${number}',
+			'bibleStudy.lexiconMissing' => 'The lexicon has no article for this word.',
+			'bibleStudy.lexiconSource' => 'Lexicon: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)',
 			'bible.title' => 'Bible',
 			'bible.books' => 'Books',
 			'bible.oldTestament' => 'Old Testament',
@@ -7610,12 +7733,15 @@ extension on TranslationsEn {
 			'bible.version' => 'Version',
 			'bible.versions' => 'Bible version',
 			'bible.search' => 'Search the Bible',
-			'bible.searchHint' => 'A word, or "John 3:16"',
-			'bible.searchTip' => 'Search for a word ("love") or go straight to a passage ("Psalm 23", "John 3:16").',
+			'bible.searchHint' => 'A theme, a word, or "John 3:16"',
+			'bible.searchTip' => 'Search a theme ("fear"), a word ("love") or go straight to a passage ("Psalm 23", "John 3:16").',
 			'bible.searchNone' => 'No verse contains these words.',
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} verse', other: '${n} verses', ), 
 			'bible.searchLimit' => ({required Object n}) => 'The first ${n} verses',
 			'bible.searchNeedsDownload' => 'To search for words in the whole Bible, download it. You can already type a passage: "John 3:16".',
+			'bible.searchThemes' => 'On this theme',
+			'bible.searchWords' => 'With these words',
+			'bible.searchThemesAll' => 'See all',
 			'bible.open' => ({required Object reference}) => 'Open ${reference}',
 			'bible.previous' => 'Previous chapter',
 			'bible.next' => 'Next chapter',
@@ -7647,6 +7773,8 @@ extension on TranslationsEn {
 			'bible.colors.blue' => 'blue',
 			'bible.colors.pink' => 'pink',
 			'bible.removeHighlight' => 'Remove the color',
+			_ => null,
+		} ?? switch (path) {
 			'bible.addFavorite' => 'Save to My verses',
 			'bible.removeFavorite' => 'Remove from My verses',
 			'bible.favoriteAdded' => 'Saved to My verses',
@@ -7674,8 +7802,6 @@ extension on TranslationsEn {
 			'bible.concordanceNone' => 'This word is not in this Bible.',
 			'bible.exactWord' => 'This word',
 			'bible.startsWith' => 'Starts with…',
-			_ => null,
-		} ?? switch (path) {
 			'bible.occurrences' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'occurrence', other: 'occurrences', ), 
 			'bible.inVerses' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'in ${n} verse', other: 'in ${n} verses', ), 
 			'bible.spread' => 'Where this word appears',
@@ -8161,6 +8287,8 @@ extension on TranslationsEn {
 			'biblePlan.todayDone' => 'Today\'s reading is done. Well done!',
 			'biblePlan.read' => 'Read',
 			'biblePlan.behind' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} day behind', other: '${n} days behind', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.catchUp' => 'Tap here to see the chapters to catch up.',
 			'biblePlan.catchUpShort' => 'catch up',
 			'biblePlan.chaptersRead' => ({required Object read, required Object total}) => '${read} of ${total} chapters',
@@ -8188,8 +8316,6 @@ extension on TranslationsEn {
 			'teachings.noneDownloaded' => 'No message downloaded. Tap a message\'s cloud to listen without network.',
 			'teachings.more' => 'See more',
 			'teachings.offline' => 'No network: here are the messages kept on your phone.',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.play' => 'Listen',
 			'teachings.pause' => 'Pause',
 			'teachings.heard' => 'Heard',
@@ -8675,6 +8801,8 @@ extension on TranslationsEn {
 			'finances.plan.titheToGive' => 'To give this month',
 			'finances.plan.planned' => 'Planned',
 			'finances.plan.spent' => 'Spent',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.left' => 'Left',
 			'finances.plan.note' => ({required Object amount}) => 'Note ${amount}',
 			'finances.plan.noteAmount' => 'Note an amount',
@@ -8702,8 +8830,6 @@ extension on TranslationsEn {
 			'finances.envelopeForm.editTitle' => 'Edit the envelope',
 			'finances.envelopeForm.nameRequired' => 'Give the envelope a name.',
 			'finances.envelopeForm.category' => 'Category',
-			_ => null,
-		} ?? switch (path) {
 			'finances.envelopeForm.suggested' => 'Suggested from the name',
 			'finances.envelopeForm.share' => 'Planned each month',
 			'finances.envelopeForm.sharePercent' => '% of income',
@@ -9018,6 +9144,29 @@ extension on TranslationsEn {
 			'me.nextStep' => ({required Object name}) => 'next: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} to contact again',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} person', other: '${n} people', ), 
+			'invite.menuTitle' => 'Invite friends',
+			'invite.menuSubtitle' => '1 month of Premium each after their first week',
+			'invite.renameWarning' => 'If you change it, the invitation links you already sent will stop working.',
+			'invite.screen.title' => 'Invite friends',
+			'invite.screen.discipleTitle' => 'Invite a disciple',
+			'invite.screen.headline' => 'Bring your brothers and sisters',
+			'invite.screen.reward' => '1 month of Premium for you and for them, once they have filled 7 reports in their first month. Up to 12 months offered a year.',
+			'invite.screen.discipleHeadline' => 'Walk with a new disciple',
+			'invite.screen.discipleText' => 'Your future disciple signs up with this link: they send you a disciple maker request, which you accept in one tap. After their first week, a month of Premium for each of you.',
+			'invite.screen.toDisciple' => 'Walking with someone? Send your disciple maker link',
+			'invite.screen.shareButton' => 'Share my link',
+			'invite.screen.share' => ({required Object link}) => 'I invite you to CMFI Connect, the community\'s app to note your walk with God every day. Sign up with my link: ${link}',
+			'invite.screen.discipleShare' => ({required Object link}) => 'I invite you to CMFI Connect so I can walk with you with God. Sign up with this link and choose me as your disciple maker: ${link}',
+			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} person invited', other: '${n} people invited', ), 
+			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} made their first week', other: '${n} made their first week', ), 
+			'invite.screen.months' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} month received this year out of ${max}', other: '${n} months received this year out of ${max}', ), 
+			'invite.field.label' => 'Who invited you?',
+			'invite.field.hint' => 'their pseudo, e.g. paul.ngono',
+			'invite.field.found' => ({required Object name}) => 'Invited by ${name}',
+			'invite.field.unknown' => 'Pseudo not found',
+			'invite.field.disciple' => ({required Object name}) => '${name} becomes my disciple maker · they will see my reports',
+			'invite.field.request' => ({required Object name}) => '${name} will receive your request.',
+			'invite.alreadyMember' => 'You already have an account: this invitation is for new members.',
 			'settings.analytics' => 'Help improve the app',
 			'settings.analyticsText' => 'Usage statistics, without your name, your number or what you write',
 			'settings.title' => 'Settings',
@@ -9166,6 +9315,8 @@ extension on TranslationsEn {
 			'games.journey.subtitle' => 'From Egypt to Canaan, one verse per stage',
 			'games.journey.stage' => ({required Object n, required Object total}) => 'Stage ${n} of ${total}',
 			'games.journey.places.0' => 'Egypt',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.places.1' => 'The way out of Egypt',
 			'games.journey.places.2' => 'The Red Sea',
 			'games.journey.places.3' => 'Elim',
@@ -9216,8 +9367,6 @@ extension on TranslationsEn {
 			'sheetImport.toFill' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} day to import', other: '${n} days to import', ), 
 			'sheetImport.nothing' => 'No day to import in this file.',
 			'sheetImport.alreadyFilled' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} day already filled, left as it is', other: '${n} days already filled, left as they are', ), 
-			_ => null,
-		} ?? switch (path) {
 			'sheetImport.future' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} row in the future, ignored', other: '${n} rows in the future, ignored', ), 
 			'sheetImport.badRows' => ({required num n, required Object rows}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} unreadable row (row ${rows}): a date or a number to fix', other: '${n} unreadable rows (rows ${rows}): a date or a number to fix', ), 
 			'sheetImport.unknownColumns' => ({required Object columns}) => 'Columns not recognised: ${columns}',

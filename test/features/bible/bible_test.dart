@@ -179,7 +179,11 @@ void main() {
     // then the invitation to get the app
     expect(
       shared,
-      endsWith('Télécharge l\'app CMFI Connect : https://cmfi-connect.com'),
+      endsWith(
+        "Télécharge l'app CMFI Connect\n"
+        'Android : https://play.google.com/store/apps/details?id=com.cmficonnect.app\n'
+        'iPhone : https://apps.apple.com/app/id6826900337',
+      ),
     );
   });
 

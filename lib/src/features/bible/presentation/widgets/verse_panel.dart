@@ -171,6 +171,11 @@ class VersePanel extends HookWidget {
           t.bible.v2.concordance,
           const ConcordanceVerses(),
         ),
+        _Item(
+          AppIcons.originalText,
+          t.bibleStudy.original,
+          const StudyVerses(),
+        ),
       ],
       [
         _Item(AppIcons.image, t.bible.v2.image, const ShareVerses()),

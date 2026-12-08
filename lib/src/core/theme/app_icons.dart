@@ -53,6 +53,9 @@ abstract final class AppIcons {
   static const heartFilled = PhosphorIconsFill.heart;
   // « Faire un don »
   static const donateTile = PhosphorIconsDuotone.handHeart;
+  // « Inviter des amis » (« Vous ») and « Inviter un disciple »
+  static const inviteTile = PhosphorIconsDuotone.usersThree;
+  static const inviteDisciple = PhosphorIconsRegular.userPlus;
   static const streak = PhosphorIconsFill.flame;
   static const offline = PhosphorIconsRegular.cloudSlash;
 
@@ -270,6 +273,7 @@ abstract final class AppIcons {
   static const backToMark = PhosphorIconsRegular.arrowUUpLeft;
   static const downloadOffline = PhosphorIconsRegular.cloudArrowDown;
   static const downloaded = PhosphorIconsRegular.cloudCheck;
+
   /// Stops a download under way (a whole edition of teachings).
   static const stopDownload = PhosphorIconsFill.stop;
   static const chapters = PhosphorIconsRegular.listNumbers;
@@ -311,6 +315,10 @@ abstract final class AppIcons {
   static const shareText = PhosphorIconsRegular.textAlignLeft;
   static const shareLink = PhosphorIconsRegular.link;
   static const listenFromHere = PhosphorIconsRegular.playCircle;
+  // Étude biblique : dictionnaire, grec et hébreu
+  static const study = PhosphorIconsRegular.graduationCap;
+  static const dictionary = PhosphorIconsRegular.books;
+  static const originalText = PhosphorIconsRegular.scroll;
 
   // Suivi des âmes
   static const soulsTile = PhosphorIconsDuotone.footprints;

@@ -1,0 +1,86 @@
+<template>
+  <!-- Ouverture (0–4 s) : fond nuit ; l'anneau se dessine, la croix d'or s'allume ; Zoé sort
+       de l'anneau par son ouverture et se pose dessus ; le titre arrive en dernier. -->
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    /* un grand anneau ouvert, à peine visible (le BrandRing de l'app), qui tourne lentement */
+    #opening-halo {
+      position: absolute;
+      left: -210px;
+      top: 380px;
+      width: 1500px;
+      height: 1500px;
+    }
+    /* la lumière d'or derrière la croix, centrée sur la marque (540, 1130) */
+    #opening-glow {
+      position: absolute;
+      left: 230px;
+      top: 820px;
+      width: 620px;
+      height: 620px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(246, 210, 122, 0.42) 0%, rgba(226, 169, 59, 0.16) 38%, rgba(226, 169, 59, 0) 70%);
+    }
+    /* la marque : 760 px pour la grille 100 × 100, l'anneau centré en (540, 1130) */
+    #opening-mark {
+      position: absolute;
+      left: 160px;
+      top: 750px;
+      width: 760px;
+      height: 760px;
+    }
+  </style>
+  <div id="root" data-composition-id="opening" data-width="1080" data-height="1920">
+    <div class="film-night" id="opening-night"></div>
+    <svg id="opening-halo" viewBox="0 0 100 100" aria-hidden="true" data-layout-allow-overflow>
+      <path d="M72.627 72.627A32 32 0 1 1 72.627 27.373" fill="none" stroke="#FFF4E0" stroke-opacity="0.045" stroke-width="2.4" stroke-linecap="round" />
+    </svg>
+    <div id="opening-glow"></div>
+    <div class="film-mark" id="opening-mark"></div>
+    <div class="zoe" id="opening-zoe"></div>
+    <div class="title-card" id="opening-title">
+      <span class="title-rule"></span>
+      <h1 class="title-text">Ta vie avec Dieu, chaque jour.</h1>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const s = Film.scene("opening", tl);
+      const M = Film.motion;
+
+      // où Zoé se pose à la fin : la scène suivante (report) part de là
+      const end = Film.handoff.opening;
+      s.mark();
+      s.zoe({ size: end.size });
+
+      // le grand anneau tourne lentement tout du long (3° par seconde)
+      s.fromTo("#opening-halo", { rotation: -6 }, { rotation: 6, duration: 4, ease: "none" }, 0);
+
+      // l'anneau se dessine (1,2 s), la croix s'allume quand il se ferme
+      s.markIn(0, { draw: 1.2, glow: "#opening-glow" });
+
+      // Zoé naît au centre de l'anneau, sort par son ouverture (en haut à droite)
+      // et se pose sur l'anneau, en haut à gauche
+      s.fromTo("#opening-zoe", { opacity: 0 }, { opacity: 1, duration: M.fast, ease: Film.ease.standard }, 0.95);
+      const landed = s.zoeTo(end.x, end.y, 1.65, {
+        from: [560, 1110, 0.3],
+        via: [700, 800],
+        flight: 0.7,
+      });
+
+      // le titre arrive en dernier, pendant que Zoé descend se poser, et reste jusqu'à la fin :
+      // lisible plus de 2,3 s (test/scenes.test.mjs)
+      s.titleCard(landed - 0.8);
+
+      // un clin d'œil pendant qu'on lit
+      s.zoeBlink(2.85);
+
+      window.__timelines["opening"] = tl;
+    })();
+  </script>
+</template>

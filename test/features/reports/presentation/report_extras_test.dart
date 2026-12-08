@@ -472,7 +472,10 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(app.share.texts.single, startsWith('*Compte rendu'));
-      expect(app.share.texts.single, endsWith('https://cmfi-connect.com'));
+      expect(
+        app.share.texts.single,
+        endsWith('iPhone : https://apps.apple.com/app/id6826900337'),
+      );
       expect(app.share.texts.single, contains('Régularité'));
     });
 

@@ -71,6 +71,7 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shortcuts$es shortcuts = _Translations$shortcuts$es._(_root);
 	@override late final _Translations$blocking$es blocking = _Translations$blocking$es._(_root);
 	@override late final _Translations$verses$es verses = _Translations$verses$es._(_root);
+	@override late final _Translations$bibleStudy$es bibleStudy = _Translations$bibleStudy$es._(_root);
 	@override late final _Translations$bible$es bible = _Translations$bible$es._(_root);
 	@override late final _Translations$profilePhoto$es profilePhoto = _Translations$profilePhoto$es._(_root);
 	@override late final _Translations$disciples$es disciples = _Translations$disciples$es._(_root);
@@ -91,6 +92,7 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$gamification$es gamification = _Translations$gamification$es._(_root);
 	@override late final _Translations$menu$es menu = _Translations$menu$es._(_root);
 	@override late final _Translations$me$es me = _Translations$me$es._(_root);
+	@override late final _Translations$invite$es invite = _Translations$invite$es._(_root);
 	@override late final _Translations$settings$es settings = _Translations$settings$es._(_root);
 	@override late final _Translations$reading$es reading = _Translations$reading$es._(_root);
 	@override late final _Translations$games$es games = _Translations$games$es._(_root);
@@ -109,7 +111,9 @@ class _Translations$app$es extends Translations$app$fr {
 	@override String get name => 'CMFI Connect';
 	@override String get tagline => 'Crecer juntos, cada día.';
 	@override String get languageName => 'Español';
-	@override String shareInvite({required Object url}) => 'Descarga la app CMFI Connect: ${url}';
+	@override String get shareInvite => 'Descarga la app CMFI Connect';
+	@override String shareOnApp({required Object what}) => '${what} en CMFI Connect';
+	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
 }
 
 // Path: common
@@ -1134,6 +1138,37 @@ class _Translations$verses$es extends Translations$verses$fr {
 	@override String get styleCard => 'Tarjeta';
 }
 
+// Path: bibleStudy
+class _Translations$bibleStudy$es extends Translations$bibleStudy$fr {
+	_Translations$bibleStudy$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get study => 'Estudiar';
+	@override String studyOf({required Object passage}) => 'Estudio · ${passage}';
+	@override String get dictionary => 'Diccionario';
+	@override String get original => 'Griego y hebreo';
+	@override String get dictionaryTitle => 'Diccionario bíblico';
+	@override String get dictionaryHint => 'Una persona, un lugar, una noción…';
+	@override String get dictionaryTip => 'Busca una persona, un lugar o una noción de la Biblia: Abraham, Jerusalén, gracia…';
+	@override String dictionaryNone({required Object query}) => 'Nada en el diccionario para «${query}».';
+	@override String dictionaryOf({required Object word}) => 'Diccionario bíblico: «${word}»';
+	@override String get noEntries => 'El diccionario no tiene artículos sobre estos versículos.';
+	@override String get inEnglish => 'Por ahora, los artículos están en inglés.';
+	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, dominio público), vía Theographic Bible Metadata (CC BY-SA 4.0)';
+	@override String get hebrew => 'Hebreo';
+	@override String get greek => 'Griego';
+	@override String verseIn({required Object n, required Object language}) => 'Versículo ${n} · ${language}';
+	@override String get noOriginal => 'No hay texto original para este versículo.';
+	@override String get tapWord => 'Toca una palabra para ver su definición.';
+	@override String get glossesInEnglish => 'La traducción palabra por palabra y las definiciones están en inglés.';
+	@override String get originalSource => 'Texto original y análisis: Berean Interlinear Bible (dominio público)';
+	@override String strong({required Object number}) => 'Strong ${number}';
+	@override String get lexiconMissing => 'El léxico no tiene artículo para esta palabra.';
+	@override String get lexiconSource => 'Léxico: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)';
+}
+
 // Path: bible
 class _Translations$bible$es extends Translations$bible$fr {
 	_Translations$bible$es._(TranslationsEs root) : this._root = root, super.internal(root);
@@ -1162,6 +1197,9 @@ class _Translations$bible$es extends Translations$bible$fr {
 	);
 	@override String searchLimit({required Object n}) => 'Los primeros ${n} versículos';
 	@override String get searchNeedsDownload => 'Para buscar palabras en toda la Biblia, descárgala. Ya puedes escribir un pasaje: «Juan 3:16».';
+	@override String get searchThemes => 'Sobre este tema';
+	@override String get searchWords => 'Con estas palabras';
+	@override String get searchThemesAll => 'Ver todo';
 	@override String open({required Object reference}) => 'Abrir ${reference}';
 	@override String get previous => 'Capítulo anterior';
 	@override String get next => 'Capítulo siguiente';
@@ -2334,6 +2372,21 @@ class _Translations$me$es extends Translations$me$fr {
 		one: '${n} persona',
 		other: '${n} personas',
 	);
+}
+
+// Path: invite
+class _Translations$invite$es extends Translations$invite$fr {
+	_Translations$invite$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get menuTitle => 'Invitar a amigos';
+	@override String get menuSubtitle => '1 mes de Premium para cada uno tras su primera semana';
+	@override String get renameWarning => 'Si lo cambias, los enlaces de invitación que ya enviaste dejarán de funcionar.';
+	@override late final _Translations$invite$screen$es screen = _Translations$invite$screen$es._(_root);
+	@override late final _Translations$invite$field$es field = _Translations$invite$field$es._(_root);
+	@override String get alreadyMember => 'Ya tienes una cuenta: esta invitación es para los nuevos miembros.';
 }
 
 // Path: settings
@@ -4915,6 +4968,52 @@ class _Translations$gamification$collective$es extends Translations$gamification
 	@override String get anonymous => 'Un total del grupo, sin nombres ni clasificación.';
 }
 
+// Path: invite.screen
+class _Translations$invite$screen$es extends Translations$invite$screen$fr {
+	_Translations$invite$screen$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Invitar a amigos';
+	@override String get discipleTitle => 'Invitar a un discípulo';
+	@override String get headline => 'Trae a tus hermanos y hermanas';
+	@override String get reward => '1 mes de Premium para ti y para él, en cuanto haya llenado 7 informes en su primer mes. Hasta 12 meses regalados al año.';
+	@override String get discipleHeadline => 'Acompaña a un nuevo discípulo';
+	@override String get discipleText => 'Tu futuro discípulo se registra con este enlace: te envía una solicitud de hacedor de discípulos, que aceptas con un toque. Tras su primera semana, un mes de Premium para cada uno.';
+	@override String get toDisciple => '¿Acompañas a alguien? Envía tu enlace de hacedor de discípulos';
+	@override String get shareButton => 'Compartir mi enlace';
+	@override String share({required Object link}) => 'Te invito a CMFI Connect, la app de la comunidad para anotar cada día tu camino con Dios. Regístrate con mi enlace: ${link}';
+	@override String discipleShare({required Object link}) => 'Te invito a CMFI Connect para acompañarte en tu camino con Dios. Regístrate con este enlace y elígeme como hacedor de discípulos: ${link}';
+	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: '${n} persona invitada',
+		other: '${n} personas invitadas',
+	);
+	@override String active({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: '${n} hizo su primera semana',
+		other: '${n} hicieron su primera semana',
+	);
+	@override String months({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: '${n} mes recibido este año de ${max}',
+		other: '${n} meses recibidos este año de ${max}',
+	);
+}
+
+// Path: invite.field
+class _Translations$invite$field$es extends Translations$invite$field$fr {
+	_Translations$invite$field$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => '¿Quién te invitó?';
+	@override String get hint => 'su seudónimo, por ejemplo paul.ngono';
+	@override String found({required Object name}) => 'Invitado por ${name}';
+	@override String get unknown => 'Seudónimo no encontrado';
+	@override String disciple({required Object name}) => '${name} será mi hacedor de discípulos · verá mis informes';
+	@override String request({required Object name}) => '${name} recibirá tu solicitud.';
+}
+
 // Path: games.journey
 class _Translations$games$journey$es extends Translations$games$journey$fr {
 	_Translations$games$journey$es._(TranslationsEs root) : this._root = root, super.internal(root);
@@ -6132,7 +6231,9 @@ extension on TranslationsEs {
 			'app.name' => 'CMFI Connect',
 			'app.tagline' => 'Crecer juntos, cada día.',
 			'app.languageName' => 'Español',
-			'app.shareInvite' => ({required Object url}) => 'Descarga la app CMFI Connect: ${url}',
+			'app.shareInvite' => 'Descarga la app CMFI Connect',
+			'app.shareOnApp' => ({required Object what}) => '${what} en CMFI Connect',
+			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
 			'common.retry' => 'Reintentar',
 			'common.cancel' => 'Cancelar',
 			'common.save' => 'Guardar',
@@ -6639,10 +6740,10 @@ extension on TranslationsEs {
 			'newItem.measuresKept' => 'Lo que mide no cambia: los días ya completados lo conservan.',
 			'more.title' => 'Más',
 			'more.editProfile' => 'Editar mi perfil',
-			'more.community' => 'Comunidad',
-			'more.events' => 'Eventos',
 			_ => null,
 		} ?? switch (path) {
+			'more.community' => 'Comunidad',
+			'more.events' => 'Eventos',
 			'more.reports' => 'Informe diario',
 			'more.myItems' => 'Mis elementos',
 			'more.app' => 'Aplicación',
@@ -7153,10 +7254,10 @@ extension on TranslationsEs {
 			'premium.nudge.close' => 'Ocultar',
 			'premium.preview' => 'Vista previa de tus objetivos con Premium',
 			'premium.renewal.line' => ({required Object date, required Object phone}) => 'Renovación automática: próxima solicitud de pago el ${date}, al ${phone}.',
-			'premium.renewal.stop' => 'Detener la renovación',
-			'premium.renewal.stopTitle' => '¿Detener la renovación?',
 			_ => null,
 		} ?? switch (path) {
+			'premium.renewal.stop' => 'Detener la renovación',
+			'premium.renewal.stopTitle' => '¿Detener la renovación?',
 			'premium.renewal.stopText' => 'Ya no se enviará ninguna solicitud de pago. Premium sigue hasta el final del periodo.',
 			'premium.renewal.stopConfirm' => 'Detener',
 			'premium.renewal.stopped' => 'Renovación automática detenida.',
@@ -7596,6 +7697,28 @@ extension on TranslationsEs {
 			'verses.style' => 'Estilo',
 			'verses.styleQuote' => 'Cita',
 			'verses.styleCard' => 'Tarjeta',
+			'bibleStudy.study' => 'Estudiar',
+			'bibleStudy.studyOf' => ({required Object passage}) => 'Estudio · ${passage}',
+			'bibleStudy.dictionary' => 'Diccionario',
+			'bibleStudy.original' => 'Griego y hebreo',
+			'bibleStudy.dictionaryTitle' => 'Diccionario bíblico',
+			'bibleStudy.dictionaryHint' => 'Una persona, un lugar, una noción…',
+			'bibleStudy.dictionaryTip' => 'Busca una persona, un lugar o una noción de la Biblia: Abraham, Jerusalén, gracia…',
+			'bibleStudy.dictionaryNone' => ({required Object query}) => 'Nada en el diccionario para «${query}».',
+			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Diccionario bíblico: «${word}»',
+			'bibleStudy.noEntries' => 'El diccionario no tiene artículos sobre estos versículos.',
+			'bibleStudy.inEnglish' => 'Por ahora, los artículos están en inglés.',
+			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, dominio público), vía Theographic Bible Metadata (CC BY-SA 4.0)',
+			'bibleStudy.hebrew' => 'Hebreo',
+			'bibleStudy.greek' => 'Griego',
+			'bibleStudy.verseIn' => ({required Object n, required Object language}) => 'Versículo ${n} · ${language}',
+			'bibleStudy.noOriginal' => 'No hay texto original para este versículo.',
+			'bibleStudy.tapWord' => 'Toca una palabra para ver su definición.',
+			'bibleStudy.glossesInEnglish' => 'La traducción palabra por palabra y las definiciones están en inglés.',
+			'bibleStudy.originalSource' => 'Texto original y análisis: Berean Interlinear Bible (dominio público)',
+			'bibleStudy.strong' => ({required Object number}) => 'Strong ${number}',
+			'bibleStudy.lexiconMissing' => 'El léxico no tiene artículo para esta palabra.',
+			'bibleStudy.lexiconSource' => 'Léxico: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)',
 			'bible.title' => 'Biblia',
 			'bible.books' => 'Libros',
 			'bible.oldTestament' => 'Antiguo Testamento',
@@ -7611,6 +7734,9 @@ extension on TranslationsEs {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} versículo', other: '${n} versículos', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Los primeros ${n} versículos',
 			'bible.searchNeedsDownload' => 'Para buscar palabras en toda la Biblia, descárgala. Ya puedes escribir un pasaje: «Juan 3:16».',
+			'bible.searchThemes' => 'Sobre este tema',
+			'bible.searchWords' => 'Con estas palabras',
+			'bible.searchThemesAll' => 'Ver todo',
 			'bible.open' => ({required Object reference}) => 'Abrir ${reference}',
 			'bible.previous' => 'Capítulo anterior',
 			'bible.next' => 'Capítulo siguiente',
@@ -7642,6 +7768,8 @@ extension on TranslationsEs {
 			'bible.colors.blue' => 'azul',
 			'bible.colors.pink' => 'rosa',
 			'bible.removeHighlight' => 'Quitar el color',
+			_ => null,
+		} ?? switch (path) {
 			'bible.addFavorite' => 'Guardar en Mis versículos',
 			'bible.removeFavorite' => 'Quitar de Mis versículos',
 			'bible.favoriteAdded' => 'Guardado en Mis versículos',
@@ -7669,8 +7797,6 @@ extension on TranslationsEs {
 			'bible.concordanceNone' => 'Esta palabra no está en esta Biblia.',
 			'bible.exactWord' => 'Esta palabra',
 			'bible.startsWith' => 'Empieza por…',
-			_ => null,
-		} ?? switch (path) {
 			'bible.occurrences' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'vez', other: 'veces', ), 
 			'bible.inVerses' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'en ${n} versículo', other: 'en ${n} versículos', ), 
 			'bible.spread' => 'Dónde aparece esta palabra',
@@ -8156,6 +8282,8 @@ extension on TranslationsEs {
 			'biblePlan.todayDone' => 'Lectura del día hecha. ¡Bravo!',
 			'biblePlan.read' => 'Leer',
 			'biblePlan.behind' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} día de retraso', other: '${n} días de retraso', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.catchUp' => 'Toca aquí para ver los capítulos atrasados.',
 			'biblePlan.catchUpShort' => 'ponerse al día',
 			'biblePlan.chaptersRead' => ({required Object read, required Object total}) => '${read} de ${total} capítulos',
@@ -8183,8 +8311,6 @@ extension on TranslationsEs {
 			'teachings.noneDownloaded' => 'Ningún mensaje descargado. Toca la nube de un mensaje para escucharlo sin red.',
 			'teachings.more' => 'Ver más',
 			'teachings.offline' => 'Sin red: estos son los mensajes guardados en tu teléfono.',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.play' => 'Escuchar',
 			'teachings.pause' => 'Pausa',
 			'teachings.heard' => 'Escuchado',
@@ -8670,6 +8796,8 @@ extension on TranslationsEs {
 			'finances.plan.titheToGive' => 'Por dar este mes',
 			'finances.plan.planned' => 'Previsto',
 			'finances.plan.spent' => 'Gastado',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.left' => 'Queda',
 			'finances.plan.note' => ({required Object amount}) => 'Anotar ${amount}',
 			'finances.plan.noteAmount' => 'Anotar un importe',
@@ -8697,8 +8825,6 @@ extension on TranslationsEs {
 			'finances.envelopeForm.editTitle' => 'Modificar el sobre',
 			'finances.envelopeForm.nameRequired' => 'Ponle un nombre al sobre.',
 			'finances.envelopeForm.category' => 'Categoría',
-			_ => null,
-		} ?? switch (path) {
 			'finances.envelopeForm.suggested' => 'Propuesta según el nombre',
 			'finances.envelopeForm.share' => 'Previsto cada mes',
 			'finances.envelopeForm.sharePercent' => '% del ingreso',
@@ -9009,6 +9135,29 @@ extension on TranslationsEs {
 			'me.nextStep' => ({required Object name}) => 'siguiente: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} por volver a contactar',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} persona', other: '${n} personas', ), 
+			'invite.menuTitle' => 'Invitar a amigos',
+			'invite.menuSubtitle' => '1 mes de Premium para cada uno tras su primera semana',
+			'invite.renameWarning' => 'Si lo cambias, los enlaces de invitación que ya enviaste dejarán de funcionar.',
+			'invite.screen.title' => 'Invitar a amigos',
+			'invite.screen.discipleTitle' => 'Invitar a un discípulo',
+			'invite.screen.headline' => 'Trae a tus hermanos y hermanas',
+			'invite.screen.reward' => '1 mes de Premium para ti y para él, en cuanto haya llenado 7 informes en su primer mes. Hasta 12 meses regalados al año.',
+			'invite.screen.discipleHeadline' => 'Acompaña a un nuevo discípulo',
+			'invite.screen.discipleText' => 'Tu futuro discípulo se registra con este enlace: te envía una solicitud de hacedor de discípulos, que aceptas con un toque. Tras su primera semana, un mes de Premium para cada uno.',
+			'invite.screen.toDisciple' => '¿Acompañas a alguien? Envía tu enlace de hacedor de discípulos',
+			'invite.screen.shareButton' => 'Compartir mi enlace',
+			'invite.screen.share' => ({required Object link}) => 'Te invito a CMFI Connect, la app de la comunidad para anotar cada día tu camino con Dios. Regístrate con mi enlace: ${link}',
+			'invite.screen.discipleShare' => ({required Object link}) => 'Te invito a CMFI Connect para acompañarte en tu camino con Dios. Regístrate con este enlace y elígeme como hacedor de discípulos: ${link}',
+			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} persona invitada', other: '${n} personas invitadas', ), 
+			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} hizo su primera semana', other: '${n} hicieron su primera semana', ), 
+			'invite.screen.months' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} mes recibido este año de ${max}', other: '${n} meses recibidos este año de ${max}', ), 
+			'invite.field.label' => '¿Quién te invitó?',
+			'invite.field.hint' => 'su seudónimo, por ejemplo paul.ngono',
+			'invite.field.found' => ({required Object name}) => 'Invitado por ${name}',
+			'invite.field.unknown' => 'Seudónimo no encontrado',
+			'invite.field.disciple' => ({required Object name}) => '${name} será mi hacedor de discípulos · verá mis informes',
+			'invite.field.request' => ({required Object name}) => '${name} recibirá tu solicitud.',
+			'invite.alreadyMember' => 'Ya tienes una cuenta: esta invitación es para los nuevos miembros.',
 			'settings.analytics' => 'Ayudar a mejorar la app',
 			'settings.analyticsText' => 'Estadísticas de uso, sin tu nombre, tu número ni lo que escribes',
 			'settings.title' => 'Ajustes',
@@ -9161,6 +9310,8 @@ extension on TranslationsEs {
 			'games.journey.places.2' => 'El mar Rojo',
 			'games.journey.places.3' => 'Elim',
 			'games.journey.places.4' => 'Rephidim',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.places.5' => 'El Sinaí',
 			'games.journey.places.6' => 'El tabernáculo',
 			'games.journey.places.7' => 'Cades',
@@ -9211,8 +9362,6 @@ extension on TranslationsEs {
 			'sheetImport.badRows' => ({required num n, required Object rows}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} fila ilegible (fila ${rows}): fecha o cifra por corregir', other: '${n} filas ilegibles (filas ${rows}): fecha o cifra por corregir', ), 
 			'sheetImport.unknownColumns' => ({required Object columns}) => 'Columnas no reconocidas: ${columns}',
 			'sheetImport.run' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'Importar ${n} día', other: 'Importar ${n} días', ), 
-			_ => null,
-		} ?? switch (path) {
 			'sheetImport.progress' => ({required Object done, required Object total}) => '${done} de ${total}…',
 			'sheetImport.saved' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} día importado.', other: '${n} días importados.', ), 
 			'sheetImport.failed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} día no se pudo guardar.', other: '${n} días no se pudieron guardar.', ), 

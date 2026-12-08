@@ -44,6 +44,11 @@ class CrossReferenceVerses extends VerseAction {
   const CrossReferenceVerses();
 }
 
+/// Study the verses: the Bible dictionary, the Greek or Hebrew text.
+class StudyVerses extends VerseAction {
+  const StudyVerses();
+}
+
 /// Learn the verses by heart (Mémorisation).
 class MemorizeVerses extends VerseAction {
   const MemorizeVerses();
@@ -84,7 +89,8 @@ class ShareTextVerses extends VerseAction {
   const ShareTextVerses();
 }
 
-/// Under the selected verses: their reference, the concordance, the
+/// Under the selected verses: their reference, the study (dictionary, Greek
+/// and Hebrew), the cross references, the concordance, the
 /// highlight colors, keep, copy and share; memorize them. [anchor] (share) is where the iPad sheet points from.
 class VerseActions extends StatelessWidget {
   const VerseActions({
@@ -170,6 +176,12 @@ class VerseActions extends StatelessWidget {
                           color: palette.text,
                         ),
                       ),
+                    ),
+                    IconButton(
+                      tooltip: t.bibleStudy.study,
+                      onPressed: () => onAction(const StudyVerses()),
+                      color: palette.text,
+                      icon: const Icon(AppIcons.study, size: 22),
                     ),
                     IconButton(
                       tooltip: t.bible.crossReferences,

@@ -511,6 +511,11 @@ class _Translations$more$de extends Translations$more$fr {
 		other: '${n} ohne Netz gespeicherte Tage wurden noch nicht gesendet. Wenn du dich jetzt abmeldest, gehen sie verloren.',
 	);
 	@override String get logoutAnyway => 'Trotzdem abmelden';
+	@override String get logoutSyncTitle => 'Noch nicht in deinem Konto';
+	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
+		one: '${n} Änderung (Bibel, Meditationen …) ist noch nicht in deinem Konto gespeichert. Sie wird bei deiner nächsten Anmeldung auf diesem Handy übertragen.',
+		other: '${n} Änderungen (Bibel, Meditationen …) sind noch nicht in deinem Konto gespeichert. Sie werden bei deiner nächsten Anmeldung auf diesem Handy übertragen.',
+	);
 	@override String get admin => 'Verwaltung';
 	@override String get staff => 'Team und Rollen';
 	@override String get manageEvents => 'Veranstaltungen verwalten';
@@ -6564,6 +6569,8 @@ extension on TranslationsDe {
 			'more.logoutAnyway' => 'Trotzdem abmelden',
 			_ => null,
 		} ?? switch (path) {
+			'more.logoutSyncTitle' => 'Noch nicht in deinem Konto',
+			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Änderung (Bibel, Meditationen …) ist noch nicht in deinem Konto gespeichert. Sie wird bei deiner nächsten Anmeldung auf diesem Handy übertragen.', other: '${n} Änderungen (Bibel, Meditationen …) sind noch nicht in deinem Konto gespeichert. Sie werden bei deiner nächsten Anmeldung auf diesem Handy übertragen.', ), 
 			'more.admin' => 'Verwaltung',
 			'more.staff' => 'Team und Rollen',
 			'more.manageEvents' => 'Veranstaltungen verwalten',
@@ -7074,10 +7081,10 @@ extension on TranslationsDe {
 			'premium.welcome.daysTag' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Tag gratis', other: '${n} Tage gratis', ), 
 			'premium.welcome.monthlyLine' => ({required Object price}) => '${price} im Monat, ohne Bindung',
 			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '${price} im Jahr, nur ${perMonth} im Monat',
-			'premium.welcome.subscribeAt' => ({required Object price}) => 'Abonnieren · ${price}',
-			'premium.welcome.later' => 'Später',
 			_ => null,
 		} ?? switch (path) {
+			'premium.welcome.subscribeAt' => ({required Object price}) => 'Abonnieren · ${price}',
+			'premium.welcome.later' => 'Später',
 			'premium.welcome.yearText' => 'Deine Treue und deine Höhepunkte, zum Aufbewahren.',
 			'premium.welcome.statsText' => 'Wie sie wachsen, Woche für Woche.',
 			'premium.welcome.offlineText' => 'Hör die Botschaften überall.',
@@ -7588,10 +7595,10 @@ extension on TranslationsDe {
 			'bible.listen.families.prophets' => 'Propheten',
 			'bible.listen.families.gospels' => 'Evangelien',
 			'bible.listen.families.apostolic' => 'Apostelgeschichte und Briefe',
-			'bible.listen.families.revelation' => 'Offenbarung',
-			'bible.listen.back15' => '15 Sekunden zurück',
 			_ => null,
 		} ?? switch (path) {
+			'bible.listen.families.revelation' => 'Offenbarung',
+			'bible.listen.back15' => '15 Sekunden zurück',
 			'bible.listen.forward15' => '15 Sekunden vor',
 			'bible.listen.previousChapter' => 'Vorheriges Kapitel',
 			'bible.listen.nextChapter' => 'Nächstes Kapitel',
@@ -8102,10 +8109,10 @@ extension on TranslationsDe {
 			'teachings.dayChip' => ({required Object n}) => 'Tag ${n}',
 			'teachings.clearFilters' => 'Alles löschen',
 			'teachings.showResults' => 'Anzeigen',
-			'teachings.dayMessage' => ({required Object day, required Object n}) => 'Tag ${day}, Botschaft ${n}',
-			'teachings.minutes' => ({required Object n}) => '${n} Min.',
 			_ => null,
 		} ?? switch (path) {
+			'teachings.dayMessage' => ({required Object day, required Object n}) => 'Tag ${day}, Botschaft ${n}',
+			'teachings.minutes' => ({required Object n}) => '${n} Min.',
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} Std. ${m}',
 			'teachings.left' => ({required Object time}) => 'Noch ${time}',
 			'teachings.nowPlaying' => 'Läuft',
@@ -8616,10 +8623,10 @@ extension on TranslationsDe {
 			'finances.advice.advisedIntro' => 'Eine Möglichkeit, dein ganzes Monatseinkommen zu verteilen. Ändere, was du willst, und übernimm ihn dann.',
 			'finances.advice.total' => 'Summe',
 			'finances.advice.over100' => ({required Object percent}) => 'Die Summe liegt über 100 %: Nimm ${percent} weg.',
-			'finances.advice.apply' => 'Übernehmen',
-			'finances.advice.applied' => 'Plan übernommen',
 			_ => null,
 		} ?? switch (path) {
+			'finances.advice.apply' => 'Übernehmen',
+			'finances.advice.applied' => 'Plan übernommen',
 			'finances.advice.needIncome' => 'Der empfohlene Plan verteilt das Einkommen des Monats: Trag zuerst deins ein.',
 			'finances.advice.noteIncome' => 'Mein Einkommen eintragen',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'Fester Betrag bleibt: ${amount}',
@@ -9130,10 +9137,10 @@ extension on TranslationsDe {
 			'tour.spaces.documents' => 'Unsere Dokumente',
 			'tour.spaces.notifications' => 'Benachrichtigungen',
 			'tour.steps.homeDay.title' => 'Dein Tag auf einen Blick',
-			'tour.steps.homeDay.text' => 'Der goldene Ring füllt sich mit deinem Tagesbericht. Daneben: deine Ziele, deine Gebetszeiten, deine Serie und die Tage deiner Woche.',
-			'tour.steps.homeReport.title' => 'Dein Bericht für heute',
 			_ => null,
 		} ?? switch (path) {
+			'tour.steps.homeDay.text' => 'Der goldene Ring füllt sich mit deinem Tagesbericht. Daneben: deine Ziele, deine Gebetszeiten, deine Serie und die Tage deiner Woche.',
+			'tour.steps.homeReport.title' => 'Dein Bericht für heute',
 			'tour.steps.homeReport.text' => 'Beginne ihn hier oder mach dort weiter, wo du aufgehört hast. Er wird auch ohne Netz gespeichert.',
 			'tour.steps.homeShortcuts.title' => 'Lieder und Gebet',
 			'tour.steps.homeShortcuts.text' => 'Die Liederbücher der Gemeinschaft und deine 15-Minuten-Gebetszeiten sind nur einen Tipp entfernt.',

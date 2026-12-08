@@ -44,7 +44,7 @@ final class BibleTagsProvider
   }
 }
 
-String _$bibleTagsHash() => r'f360cb1246f3cb43190ba2a7eb934ebe1773fee0';
+String _$bibleTagsHash() => r'eef240bab65ae03163974a1c1fb411b301c736fc';
 
 /// The member's tags on verses, kept on the phone.
 

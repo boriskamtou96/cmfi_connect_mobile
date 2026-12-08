@@ -539,6 +539,15 @@ class _Translations$more$ar extends Translations$more$fr {
 		other: '${n} يوم محفوظ دون شبكة لم تُرسَل بعد. إذا سجّلت الخروج الآن، فستضيع.',
 	);
 	@override String get logoutAnyway => 'تسجيل الخروج';
+	@override String get logoutSyncTitle => 'ليست في حسابك بعد';
+	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: '${n} تغيير (الكتاب المقدس، التأملات…) لم يُحفَظ في حسابك بعد. سيُرسَل عند تسجيل دخولك القادم على هذا الهاتف.',
+		one: 'تغيير واحد (الكتاب المقدس، التأملات…) لم يُحفَظ في حسابك بعد. سيُرسَل عند تسجيل دخولك القادم على هذا الهاتف.',
+		two: 'تغييران (الكتاب المقدس، التأملات…) لم يُحفَظا في حسابك بعد. سيُرسَلان عند تسجيل دخولك القادم على هذا الهاتف.',
+		few: '${n} تغييرات (الكتاب المقدس، التأملات…) لم تُحفَظ في حسابك بعد. ستُرسَل عند تسجيل دخولك القادم على هذا الهاتف.',
+		many: '${n} تغييرًا (الكتاب المقدس، التأملات…) لم تُحفَظ في حسابك بعد. ستُرسَل عند تسجيل دخولك القادم على هذا الهاتف.',
+		other: '${n} تغيير (الكتاب المقدس، التأملات…) لم تُحفَظ في حسابك بعد. ستُرسَل عند تسجيل دخولك القادم على هذا الهاتف.',
+	);
 	@override String get admin => 'الإدارة';
 	@override String get staff => 'الفريق والأدوار';
 	@override String get manageEvents => 'إدارة الفعاليات';
@@ -7115,6 +7124,8 @@ extension on TranslationsAr {
 			'more.logoutAnyway' => 'تسجيل الخروج',
 			_ => null,
 		} ?? switch (path) {
+			'more.logoutSyncTitle' => 'ليست في حسابك بعد',
+			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} تغيير (الكتاب المقدس، التأملات…) لم يُحفَظ في حسابك بعد. سيُرسَل عند تسجيل دخولك القادم على هذا الهاتف.', one: 'تغيير واحد (الكتاب المقدس، التأملات…) لم يُحفَظ في حسابك بعد. سيُرسَل عند تسجيل دخولك القادم على هذا الهاتف.', two: 'تغييران (الكتاب المقدس، التأملات…) لم يُحفَظا في حسابك بعد. سيُرسَلان عند تسجيل دخولك القادم على هذا الهاتف.', few: '${n} تغييرات (الكتاب المقدس، التأملات…) لم تُحفَظ في حسابك بعد. ستُرسَل عند تسجيل دخولك القادم على هذا الهاتف.', many: '${n} تغييرًا (الكتاب المقدس، التأملات…) لم تُحفَظ في حسابك بعد. ستُرسَل عند تسجيل دخولك القادم على هذا الهاتف.', other: '${n} تغيير (الكتاب المقدس، التأملات…) لم تُحفَظ في حسابك بعد. ستُرسَل عند تسجيل دخولك القادم على هذا الهاتف.', ), 
 			'more.admin' => 'الإدارة',
 			'more.staff' => 'الفريق والأدوار',
 			'more.manageEvents' => 'إدارة الفعاليات',
@@ -7625,10 +7636,10 @@ extension on TranslationsAr {
 			'premium.welcome.daysTag' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'مجانًا', one: 'يوم مجاني', two: 'يومان مجانًا', few: '${n} أيام مجانًا', many: '${n} يومًا مجانًا', other: '${n} يوم مجانًا', ), 
 			'premium.welcome.monthlyLine' => ({required Object price}) => '${price} شهريًا، دون التزام',
 			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '${price} سنويًا، أي ${perMonth} شهريًا',
-			'premium.welcome.subscribeAt' => ({required Object price}) => 'اشترك · ${price}',
-			'premium.welcome.later' => 'لاحقًا',
 			_ => null,
 		} ?? switch (path) {
+			'premium.welcome.subscribeAt' => ({required Object price}) => 'اشترك · ${price}',
+			'premium.welcome.later' => 'لاحقًا',
 			'premium.welcome.yearText' => 'أمانتك ولحظاتك المميزة، لتحتفظ بها.',
 			'premium.welcome.statsText' => 'تطوّرها أسبوعًا بعد أسبوع.',
 			'premium.welcome.offlineText' => 'استمع إلى الرسائل في كل مكان.',
@@ -8139,10 +8150,10 @@ extension on TranslationsAr {
 			'bible.listen.families.prophets' => 'الأنبياء',
 			'bible.listen.families.gospels' => 'الأناجيل',
 			'bible.listen.families.apostolic' => 'أعمال الرسل والرسائل',
-			'bible.listen.families.revelation' => 'سفر الرؤيا',
-			'bible.listen.back15' => 'الرجوع 15 ثانية',
 			_ => null,
 		} ?? switch (path) {
+			'bible.listen.families.revelation' => 'سفر الرؤيا',
+			'bible.listen.back15' => 'الرجوع 15 ثانية',
 			'bible.listen.forward15' => 'التقدّم 15 ثانية',
 			'bible.listen.previousChapter' => 'الأصحاح السابق',
 			'bible.listen.nextChapter' => 'الأصحاح التالي',
@@ -8653,10 +8664,10 @@ extension on TranslationsAr {
 			'teachings.dayChip' => ({required Object n}) => 'اليوم ${n}',
 			'teachings.clearFilters' => 'مسح الكل',
 			'teachings.showResults' => 'عرض',
-			'teachings.dayMessage' => ({required Object day, required Object n}) => 'اليوم ${day}، الرسالة ${n}',
-			'teachings.minutes' => ({required Object n}) => '${n} د',
 			_ => null,
 		} ?? switch (path) {
+			'teachings.dayMessage' => ({required Object day, required Object n}) => 'اليوم ${day}، الرسالة ${n}',
+			'teachings.minutes' => ({required Object n}) => '${n} د',
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} س ${m}',
 			'teachings.left' => ({required Object time}) => 'متبقٍ ${time}',
 			'teachings.nowPlaying' => 'قيد التشغيل',
@@ -9167,10 +9178,10 @@ extension on TranslationsAr {
 			'finances.advice.advisedIntro' => 'طريقة لتوزيع كل دخلك هذا الشهر. غيِّر ما تشاء ثم طبِّق.',
 			'finances.advice.total' => 'المجموع',
 			'finances.advice.over100' => ({required Object percent}) => 'المجموع يتجاوز 100٪: أنقِص ${percent}.',
-			'finances.advice.apply' => 'تطبيق',
-			'finances.advice.applied' => 'تم تطبيق الخطة',
 			_ => null,
 		} ?? switch (path) {
+			'finances.advice.apply' => 'تطبيق',
+			'finances.advice.applied' => 'تم تطبيق الخطة',
 			'finances.advice.needIncome' => 'الخطة المقترحة توزِّع دخل الشهر: سجِّل دخلك أولًا.',
 			'finances.advice.noteIncome' => 'تسجيل دخلي',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'المبلغ الثابت محفوظ: ${amount}',
@@ -9681,10 +9692,10 @@ extension on TranslationsAr {
 			'tour.spaces.ministry' => 'خدمتنا',
 			'tour.spaces.events' => 'الفعاليات',
 			'tour.spaces.donate' => 'تقديم عطاء',
-			'tour.spaces.premium' => 'بريميوم',
-			'tour.spaces.documents' => 'مستنداتنا',
 			_ => null,
 		} ?? switch (path) {
+			'tour.spaces.premium' => 'بريميوم',
+			'tour.spaces.documents' => 'مستنداتنا',
 			'tour.spaces.notifications' => 'الإشعارات',
 			'tour.steps.homeDay.title' => 'يومك في لمحة',
 			'tour.steps.homeDay.text' => 'تمتلئ الحلقة الذهبية مع تقريرك اليومي. وبجانبها: أهدافك وخلواتك وسلسلتك وأيام أسبوعك.',

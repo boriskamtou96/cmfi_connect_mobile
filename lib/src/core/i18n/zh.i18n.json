@@ -628,6 +628,10 @@
       "other": "有 {n} 天的汇报是在没有网络时保存的，尚未发送。如果现在退出登录，这些汇报将会丢失。"
     },
     "logoutAnyway": "仍然退出",
+    "logoutSyncTitle": "尚未保存到你的账户",
+    "logoutSyncText(plural, param=n)": {
+      "other": "有 {n} 处更改（圣经、默想…）尚未保存到你的账户。下次你在这部手机上登录时会自动发送。"
+    },
     "admin": "管理",
     "staff": "团队与角色",
     "manageEvents": "管理活动",

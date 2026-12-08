@@ -53,7 +53,7 @@ final class MemoryVersesProvider
   }
 }
 
-String _$memoryVersesHash() => r'9ab62631e3716743b71604de33aa05dd93243a9b';
+String _$memoryVersesHash() => r'e95d95594b8ad76b692b10066eca91cc4bb73aed';
 
 /// The verses learnt by heart, on the phone (key `memory_verses`), the
 /// newest first; the reviews of the day and their reminder (key

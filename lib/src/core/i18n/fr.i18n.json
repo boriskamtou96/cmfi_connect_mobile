@@ -644,6 +644,11 @@
       "other": "{n} journées enregistrées sans réseau n'ont pas encore été envoyées. Si tu te déconnectes maintenant, elles seront perdues."
     },
     "logoutAnyway": "Me déconnecter",
+    "logoutSyncTitle": "Pas encore sur ton compte",
+    "logoutSyncText(plural, param=n)": {
+      "one": "{n} changement (Bible, méditations…) n'est pas encore enregistré sur ton compte. Il partira à ta prochaine connexion sur ce téléphone.",
+      "other": "{n} changements (Bible, méditations…) ne sont pas encore enregistrés sur ton compte. Ils partiront à ta prochaine connexion sur ce téléphone."
+    },
     "admin": "Administration",
     "staff": "Équipe et rôles",
     "manageEvents": "Gérer les évènements",

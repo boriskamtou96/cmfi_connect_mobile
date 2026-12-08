@@ -504,6 +504,10 @@ class _Translations$more$zh extends Translations$more$fr {
 		other: '有 ${n} 天的汇报是在没有网络时保存的，尚未发送。如果现在退出登录，这些汇报将会丢失。',
 	);
 	@override String get logoutAnyway => '仍然退出';
+	@override String get logoutSyncTitle => '尚未保存到你的账户';
+	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '有 ${n} 处更改（圣经、默想…）尚未保存到你的账户。下次你在这部手机上登录时会自动发送。',
+	);
 	@override String get admin => '管理';
 	@override String get staff => '团队与角色';
 	@override String get manageEvents => '管理活动';
@@ -6421,6 +6425,8 @@ extension on TranslationsZh {
 			'more.logoutAnyway' => '仍然退出',
 			_ => null,
 		} ?? switch (path) {
+			'more.logoutSyncTitle' => '尚未保存到你的账户',
+			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '有 ${n} 处更改（圣经、默想…）尚未保存到你的账户。下次你在这部手机上登录时会自动发送。', ), 
 			'more.admin' => '管理',
 			'more.staff' => '团队与角色',
 			'more.manageEvents' => '管理活动',
@@ -6931,10 +6937,10 @@ extension on TranslationsZh {
 			'premium.welcome.daysTag' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '免费 ${n} 天', ), 
 			'premium.welcome.monthlyLine' => ({required Object price}) => '每月 ${price}，随时可取消',
 			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '每年 ${price}，相当于每月 ${perMonth}',
-			'premium.welcome.subscribeAt' => ({required Object price}) => '订阅 · ${price}',
-			'premium.welcome.later' => '以后再说',
 			_ => null,
 		} ?? switch (path) {
+			'premium.welcome.subscribeAt' => ({required Object price}) => '订阅 · ${price}',
+			'premium.welcome.later' => '以后再说',
 			'premium.welcome.yearText' => '你的忠心与美好时刻，值得珍藏。',
 			'premium.welcome.statsText' => '一周又一周的进步。',
 			'premium.welcome.offlineText' => '随时随地收听信息。',
@@ -7445,10 +7451,10 @@ extension on TranslationsZh {
 			'bible.listen.families.prophets' => '先知书',
 			'bible.listen.families.gospels' => '福音书',
 			'bible.listen.families.apostolic' => '使徒行传与书信',
-			'bible.listen.families.revelation' => '启示录',
-			'bible.listen.back15' => '后退 15 秒',
 			_ => null,
 		} ?? switch (path) {
+			'bible.listen.families.revelation' => '启示录',
+			'bible.listen.back15' => '后退 15 秒',
 			'bible.listen.forward15' => '前进 15 秒',
 			'bible.listen.previousChapter' => '上一章',
 			'bible.listen.nextChapter' => '下一章',
@@ -7959,10 +7965,10 @@ extension on TranslationsZh {
 			'teachings.dayChip' => ({required Object n}) => '第 ${n} 天',
 			'teachings.clearFilters' => '全部清除',
 			'teachings.showResults' => '显示',
-			'teachings.dayMessage' => ({required Object day, required Object n}) => '第 ${day} 天，第 ${n} 篇',
-			'teachings.minutes' => ({required Object n}) => '${n} 分钟',
 			_ => null,
 		} ?? switch (path) {
+			'teachings.dayMessage' => ({required Object day, required Object n}) => '第 ${day} 天，第 ${n} 篇',
+			'teachings.minutes' => ({required Object n}) => '${n} 分钟',
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} 小时 ${m} 分',
 			'teachings.left' => ({required Object time}) => '剩余 ${time}',
 			'teachings.nowPlaying' => '正在播放',
@@ -8473,10 +8479,10 @@ extension on TranslationsZh {
 			'finances.advice.advisedIntro' => '这是分配本月全部收入的一种方式。先改成你想要的，再应用。',
 			'finances.advice.total' => '合计',
 			'finances.advice.over100' => ({required Object percent}) => '合计超过 100%：请减去 ${percent}。',
-			'finances.advice.apply' => '应用',
-			'finances.advice.applied' => '计划已应用',
 			_ => null,
 		} ?? switch (path) {
+			'finances.advice.apply' => '应用',
+			'finances.advice.applied' => '计划已应用',
 			'finances.advice.needIncome' => '建议计划分配的是本月收入：请先记下你的收入。',
 			'finances.advice.noteIncome' => '记下我的收入',
 			'finances.advice.fixedKept' => ({required Object amount}) => '保留固定金额：${amount}',
@@ -8987,10 +8993,10 @@ extension on TranslationsZh {
 			'tour.spaces.teachings' => '教导',
 			'tour.spaces.ministry' => '我们的事工',
 			'tour.spaces.events' => '活动',
-			'tour.spaces.donate' => '奉献',
-			'tour.spaces.premium' => 'Premium',
 			_ => null,
 		} ?? switch (path) {
+			'tour.spaces.donate' => '奉献',
+			'tour.spaces.premium' => 'Premium',
 			'tour.spaces.documents' => '我们的文档',
 			'tour.spaces.notifications' => '通知',
 			'tour.steps.homeDay.title' => '一眼看清你的一天',

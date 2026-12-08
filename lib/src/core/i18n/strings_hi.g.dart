@@ -511,6 +511,11 @@ class _Translations$more$hi extends Translations$more$fr {
 		other: 'बिना नेटवर्क के सेव किए गए ${n} दिन अभी तक भेजे नहीं गए हैं। अगर अभी लॉग आउट किया, तो वे खो जाएँगे।',
 	);
 	@override String get logoutAnyway => 'फिर भी लॉग आउट करो';
+	@override String get logoutSyncTitle => 'अभी तुम्हारे खाते में नहीं';
+	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} बदलाव (बाइबल, मनन…) अभी तुम्हारे खाते में सेव नहीं हुआ है। इस फ़ोन पर अगली बार लॉग इन करने पर वह भेज दिया जाएगा।',
+		other: '${n} बदलाव (बाइबल, मनन…) अभी तुम्हारे खाते में सेव नहीं हुए हैं। इस फ़ोन पर अगली बार लॉग इन करने पर वे भेज दिए जाएँगे।',
+	);
 	@override String get admin => 'प्रबंधन';
 	@override String get staff => 'टीम और भूमिकाएँ';
 	@override String get manageEvents => 'कार्यक्रम प्रबंधित करें';
@@ -6559,6 +6564,8 @@ extension on TranslationsHi {
 			'more.logoutAnyway' => 'फिर भी लॉग आउट करो',
 			_ => null,
 		} ?? switch (path) {
+			'more.logoutSyncTitle' => 'अभी तुम्हारे खाते में नहीं',
+			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} बदलाव (बाइबल, मनन…) अभी तुम्हारे खाते में सेव नहीं हुआ है। इस फ़ोन पर अगली बार लॉग इन करने पर वह भेज दिया जाएगा।', other: '${n} बदलाव (बाइबल, मनन…) अभी तुम्हारे खाते में सेव नहीं हुए हैं। इस फ़ोन पर अगली बार लॉग इन करने पर वे भेज दिए जाएँगे।', ), 
 			'more.admin' => 'प्रबंधन',
 			'more.staff' => 'टीम और भूमिकाएँ',
 			'more.manageEvents' => 'कार्यक्रम प्रबंधित करें',
@@ -7069,10 +7076,10 @@ extension on TranslationsHi {
 			'premium.welcome.daysTag' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दिन मुफ़्त', other: '${n} दिन मुफ़्त', ), 
 			'premium.welcome.monthlyLine' => ({required Object price}) => '${price} प्रति माह, कोई बंधन नहीं',
 			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '${price} प्रति वर्ष, यानी ${perMonth} प्रति माह',
-			'premium.welcome.subscribeAt' => ({required Object price}) => 'सदस्यता लो · ${price}',
-			'premium.welcome.later' => 'बाद में',
 			_ => null,
 		} ?? switch (path) {
+			'premium.welcome.subscribeAt' => ({required Object price}) => 'सदस्यता लो · ${price}',
+			'premium.welcome.later' => 'बाद में',
 			'premium.welcome.yearText' => 'तुम्हारी वफ़ादारी और ख़ास पल, सँजोने के लिए।',
 			'premium.welcome.statsText' => 'हफ़्ते दर हफ़्ते उनकी प्रगति।',
 			'premium.welcome.offlineText' => 'संदेश कहीं भी सुनो।',
@@ -7583,10 +7590,10 @@ extension on TranslationsHi {
 			'bible.listen.families.prophets' => 'भविष्यद्वक्ता',
 			'bible.listen.families.gospels' => 'सुसमाचार',
 			'bible.listen.families.apostolic' => 'प्रेरितों के काम और पत्रियाँ',
-			'bible.listen.families.revelation' => 'प्रकाशितवाक्य',
-			'bible.listen.back15' => '15 सेकंड पीछे',
 			_ => null,
 		} ?? switch (path) {
+			'bible.listen.families.revelation' => 'प्रकाशितवाक्य',
+			'bible.listen.back15' => '15 सेकंड पीछे',
 			'bible.listen.forward15' => '15 सेकंड आगे',
 			'bible.listen.previousChapter' => 'पिछला अध्याय',
 			'bible.listen.nextChapter' => 'अगला अध्याय',
@@ -8097,10 +8104,10 @@ extension on TranslationsHi {
 			'teachings.dayChip' => ({required Object n}) => 'दिन ${n}',
 			'teachings.clearFilters' => 'सब हटाएँ',
 			'teachings.showResults' => 'दिखाएँ',
-			'teachings.dayMessage' => ({required Object day, required Object n}) => 'दिन ${day}, संदेश ${n}',
-			'teachings.minutes' => ({required Object n}) => '${n} मिनट',
 			_ => null,
 		} ?? switch (path) {
+			'teachings.dayMessage' => ({required Object day, required Object n}) => 'दिन ${day}, संदेश ${n}',
+			'teachings.minutes' => ({required Object n}) => '${n} मिनट',
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} घंटे ${m}',
 			'teachings.left' => ({required Object time}) => '${time} बाकी',
 			'teachings.nowPlaying' => 'चल रहा है',
@@ -8611,10 +8618,10 @@ extension on TranslationsHi {
 			'finances.advice.advisedIntro' => 'इस महीने की पूरी आय बाँटने का एक तरीका। जो चाहो बदलो, फिर लागू करो।',
 			'finances.advice.total' => 'कुल',
 			'finances.advice.over100' => ({required Object percent}) => 'कुल 100% से ज़्यादा है: ${percent} घटाओ।',
-			'finances.advice.apply' => 'लागू करो',
-			'finances.advice.applied' => 'योजना लागू हो गई',
 			_ => null,
 		} ?? switch (path) {
+			'finances.advice.apply' => 'लागू करो',
+			'finances.advice.applied' => 'योजना लागू हो गई',
 			'finances.advice.needIncome' => 'सुझाई गई योजना महीने की आय बाँटती है: पहले अपनी आय दर्ज करो।',
 			'finances.advice.noteIncome' => 'मेरी आय दर्ज करो',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'तय राशि बनी रहेगी: ${amount}',
@@ -9125,10 +9132,10 @@ extension on TranslationsHi {
 			'tour.steps.homeDay.title' => 'तुम्हारा दिन एक नज़र में',
 			'tour.steps.homeDay.text' => 'सुनहरा छल्ला तुम्हारी दैनिक रिपोर्ट के साथ भरता है। बगल में: तुम्हारे लक्ष्य, तुम्हारे एकांत, तुम्हारी लगातार दिनों की गिनती और तुम्हारे सप्ताह के दिन।',
 			'tour.steps.homeReport.title' => 'आज की रिपोर्ट',
-			'tour.steps.homeReport.text' => 'इसे यहाँ शुरू करो, या जहाँ छोड़ा था वहीं से जारी रखो। यह बिना नेटवर्क के भी सहेजी जाती है।',
-			'tour.steps.homeShortcuts.title' => 'भजन और प्रार्थना',
 			_ => null,
 		} ?? switch (path) {
+			'tour.steps.homeReport.text' => 'इसे यहाँ शुरू करो, या जहाँ छोड़ा था वहीं से जारी रखो। यह बिना नेटवर्क के भी सहेजी जाती है।',
+			'tour.steps.homeShortcuts.title' => 'भजन और प्रार्थना',
 			'tour.steps.homeShortcuts.text' => 'समुदाय की भजन-पुस्तकें और तुम्हारे 15 मिनट के एकांत बस एक स्पर्श दूर हैं।',
 			'tour.steps.homeBell.title' => 'घोषणाएँ',
 			'tour.steps.homeBell.text' => 'घंटी तुम्हें तुम्हारे अगुवों की खबरें लाती है; कुछ नया होने पर एक छोटा बिंदु दिखता है।',

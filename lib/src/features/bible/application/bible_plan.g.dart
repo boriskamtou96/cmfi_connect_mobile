@@ -8,8 +8,9 @@ part of 'bible_plan.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The Bible reading plan of the member (one at a time), kept on the phone:
-/// what was asked (`bible_plan`) and the chapters read (`bible_plan_read`).
+/// The Bible reading plan of the member (one at a time), kept on the phone
+/// and on the account (`AccountSync`): what was asked (`bible_plan`, one item
+/// `current`) and the chapters read (`bible_plan_read`, one item each).
 /// A chapter marked "J'ai lu ce chapitre" in the reader is read in the plan
 /// too. The reminder of each day is planned 14 days ahead, silent once the
 /// day's reading is done.
@@ -17,15 +18,17 @@ part of 'bible_plan.dart';
 @ProviderFor(BiblePlan)
 final biblePlanProvider = BiblePlanProvider._();
 
-/// The Bible reading plan of the member (one at a time), kept on the phone:
-/// what was asked (`bible_plan`) and the chapters read (`bible_plan_read`).
+/// The Bible reading plan of the member (one at a time), kept on the phone
+/// and on the account (`AccountSync`): what was asked (`bible_plan`, one item
+/// `current`) and the chapters read (`bible_plan_read`, one item each).
 /// A chapter marked "J'ai lu ce chapitre" in the reader is read in the plan
 /// too. The reminder of each day is planned 14 days ahead, silent once the
 /// day's reading is done.
 final class BiblePlanProvider
     extends $NotifierProvider<BiblePlan, PlanProgress?> {
-  /// The Bible reading plan of the member (one at a time), kept on the phone:
-  /// what was asked (`bible_plan`) and the chapters read (`bible_plan_read`).
+  /// The Bible reading plan of the member (one at a time), kept on the phone
+  /// and on the account (`AccountSync`): what was asked (`bible_plan`, one item
+  /// `current`) and the chapters read (`bible_plan_read`, one item each).
   /// A chapter marked "J'ai lu ce chapitre" in the reader is read in the plan
   /// too. The reminder of each day is planned 14 days ahead, silent once the
   /// day's reading is done.
@@ -56,10 +59,11 @@ final class BiblePlanProvider
   }
 }
 
-String _$biblePlanHash() => r'3541474fd4aca00ac12b19a4bedbc5fce3a060f0';
+String _$biblePlanHash() => r'd432490e605af9590eefc23af78f72f759c4c10f';
 
-/// The Bible reading plan of the member (one at a time), kept on the phone:
-/// what was asked (`bible_plan`) and the chapters read (`bible_plan_read`).
+/// The Bible reading plan of the member (one at a time), kept on the phone
+/// and on the account (`AccountSync`): what was asked (`bible_plan`, one item
+/// `current`) and the chapters read (`bible_plan_read`, one item each).
 /// A chapter marked "J'ai lu ce chapitre" in the reader is read in the plan
 /// too. The reminder of each day is planned 14 days ahead, silent once the
 /// day's reading is done.

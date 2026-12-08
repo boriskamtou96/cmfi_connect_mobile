@@ -31,15 +31,18 @@ Map<String, dynamic> _$BibleMarkToJson(_BibleMark instance) =>
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The highlights and favourite verses, kept on the phone (by verse key).
+/// The highlights and favourite verses (by verse key), kept on the phone and
+/// on the account (`AccountSync`, collection [syncName]).
 
 @ProviderFor(BibleMarks)
 final bibleMarksProvider = BibleMarksProvider._();
 
-/// The highlights and favourite verses, kept on the phone (by verse key).
+/// The highlights and favourite verses (by verse key), kept on the phone and
+/// on the account (`AccountSync`, collection [syncName]).
 final class BibleMarksProvider
     extends $NotifierProvider<BibleMarks, Map<String, BibleMark>> {
-  /// The highlights and favourite verses, kept on the phone (by verse key).
+  /// The highlights and favourite verses (by verse key), kept on the phone and
+  /// on the account (`AccountSync`, collection [syncName]).
   BibleMarksProvider._()
     : super(
         from: null,
@@ -67,9 +70,10 @@ final class BibleMarksProvider
   }
 }
 
-String _$bibleMarksHash() => r'52a3a156be4a1259734fbc88fe40614fd9bccf08';
+String _$bibleMarksHash() => r'58d91ab2676f7ffdbebbaeda45d01a41b2f87f1c';
 
-/// The highlights and favourite verses, kept on the phone (by verse key).
+/// The highlights and favourite verses (by verse key), kept on the phone and
+/// on the account (`AccountSync`, collection [syncName]).
 
 abstract class _$BibleMarks extends $Notifier<Map<String, BibleMark>> {
   Map<String, BibleMark> build();

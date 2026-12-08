@@ -16,6 +16,7 @@ import 'src/core/services/premium_reminder.dart';
 import 'src/core/services/premium_store.dart';
 import 'src/core/session/session.dart';
 import 'src/core/storage/preferences.dart';
+import 'src/core/sync/account_sync.dart';
 import 'src/core/theme/app_motion.dart';
 import 'src/core/theme/app_theme.dart';
 import 'src/features/events/infrastructure/events_local_store.dart';
@@ -70,6 +71,16 @@ class App extends ConsumerWidget {
             const LoginRoute(),
         ]);
 
+        // the data kept on the account leave the phone
+        unawaited(
+          ref
+              .read(accountSyncProvider.notifier)
+              .signedOut(
+                accountDeleted: ref
+                    .read(sessionProvider.notifier)
+                    .accountWasDeleted(),
+              ),
+        );
         unawaited(ref.read(reportsLocalStoreProvider).clear());
         unawaited(ref.read(eventsLocalStoreProvider).clear());
         unawaited(ref.read(inboxLocalStoreProvider).clear());

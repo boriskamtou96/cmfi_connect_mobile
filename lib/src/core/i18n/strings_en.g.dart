@@ -511,6 +511,11 @@ class _Translations$more$en extends Translations$more$fr {
 		other: '${n} days saved without network haven\'t been sent yet. If you sign out now, they will be lost.',
 	);
 	@override String get logoutAnyway => 'Sign out';
+	@override String get logoutSyncTitle => 'Not on your account yet';
+	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} change (Bible, meditations…) isn\'t saved on your account yet. It will be sent the next time you sign in on this phone.',
+		other: '${n} changes (Bible, meditations…) aren\'t saved on your account yet. They will be sent the next time you sign in on this phone.',
+	);
 	@override String get admin => 'Administration';
 	@override String get staff => 'Team and roles';
 	@override String get manageEvents => 'Manage events';
@@ -6573,6 +6578,8 @@ extension on TranslationsEn {
 			'more.logoutAnyway' => 'Sign out',
 			_ => null,
 		} ?? switch (path) {
+			'more.logoutSyncTitle' => 'Not on your account yet',
+			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} change (Bible, meditations…) isn\'t saved on your account yet. It will be sent the next time you sign in on this phone.', other: '${n} changes (Bible, meditations…) aren\'t saved on your account yet. They will be sent the next time you sign in on this phone.', ), 
 			'more.admin' => 'Administration',
 			'more.staff' => 'Team and roles',
 			'more.manageEvents' => 'Manage events',
@@ -7083,10 +7090,10 @@ extension on TranslationsEn {
 			'premium.welcome.daysTag' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} day free', other: '${n} days free', ), 
 			'premium.welcome.monthlyLine' => ({required Object price}) => '${price} a month, no commitment',
 			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '${price} a year, just ${perMonth} a month',
-			'premium.welcome.subscribeAt' => ({required Object price}) => 'Subscribe · ${price}',
-			'premium.welcome.later' => 'Maybe later',
 			_ => null,
 		} ?? switch (path) {
+			'premium.welcome.subscribeAt' => ({required Object price}) => 'Subscribe · ${price}',
+			'premium.welcome.later' => 'Maybe later',
 			'premium.welcome.yearText' => 'Your faithfulness and highlights, to keep.',
 			'premium.welcome.statsText' => 'How they grow, week after week.',
 			'premium.welcome.offlineText' => 'Listen to the messages anywhere.',
@@ -7597,10 +7604,10 @@ extension on TranslationsEn {
 			'bible.listen.families.prophets' => 'Prophets',
 			'bible.listen.families.gospels' => 'Gospels',
 			'bible.listen.families.apostolic' => 'Acts and Epistles',
-			'bible.listen.families.revelation' => 'Revelation',
-			'bible.listen.back15' => 'Back 15 seconds',
 			_ => null,
 		} ?? switch (path) {
+			'bible.listen.families.revelation' => 'Revelation',
+			'bible.listen.back15' => 'Back 15 seconds',
 			'bible.listen.forward15' => 'Forward 15 seconds',
 			'bible.listen.previousChapter' => 'Previous chapter',
 			'bible.listen.nextChapter' => 'Next chapter',
@@ -8111,10 +8118,10 @@ extension on TranslationsEn {
 			'teachings.dayChip' => ({required Object n}) => 'Day ${n}',
 			'teachings.clearFilters' => 'Clear all',
 			'teachings.showResults' => 'Show',
-			'teachings.dayMessage' => ({required Object day, required Object n}) => 'Day ${day}, message ${n}',
-			'teachings.minutes' => ({required Object n}) => '${n} min',
 			_ => null,
 		} ?? switch (path) {
+			'teachings.dayMessage' => ({required Object day, required Object n}) => 'Day ${day}, message ${n}',
+			'teachings.minutes' => ({required Object n}) => '${n} min',
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} h ${m}',
 			'teachings.left' => ({required Object time}) => '${time} left',
 			'teachings.nowPlaying' => 'Playing',
@@ -8625,10 +8632,10 @@ extension on TranslationsEn {
 			'finances.advice.advisedIntro' => 'One way to share the whole income of the month. Change what you want, then apply.',
 			'finances.advice.total' => 'Total',
 			'finances.advice.over100' => ({required Object percent}) => 'The total is above 100%: take off ${percent}.',
-			'finances.advice.apply' => 'Apply',
-			'finances.advice.applied' => 'Plan applied',
 			_ => null,
 		} ?? switch (path) {
+			'finances.advice.apply' => 'Apply',
+			'finances.advice.applied' => 'Plan applied',
 			'finances.advice.needIncome' => 'The advised plan shares the income of the month: note yours first.',
 			'finances.advice.noteIncome' => 'Note my income',
 			'finances.advice.fixedKept' => ({required Object amount}) => 'Fixed amount kept: ${amount}',
@@ -9139,10 +9146,10 @@ extension on TranslationsEn {
 			'tour.spaces.you' => 'You',
 			'tour.spaces.prayer' => 'Prayer',
 			'tour.spaces.hymns' => 'Hymns',
-			'tour.spaces.teachings' => 'Teachings',
-			'tour.spaces.ministry' => 'Our ministry',
 			_ => null,
 		} ?? switch (path) {
+			'tour.spaces.teachings' => 'Teachings',
+			'tour.spaces.ministry' => 'Our ministry',
 			'tour.spaces.events' => 'Events',
 			'tour.spaces.donate' => 'Give',
 			'tour.spaces.premium' => 'Premium',

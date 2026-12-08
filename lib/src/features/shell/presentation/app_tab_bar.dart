@@ -1,9 +1,11 @@
-import 'package:flutter/cupertino.dart';
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../core/i18n/strings.g.dart';
 import '../../../core/theme/app_icons.dart';
+import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/adaptive.dart';
 import '../../authorities/application/authorities_controller.dart';
@@ -12,8 +14,9 @@ import '../../disciples/application/received_reports.dart';
 import '../../members/presentation/widgets/member_avatar.dart';
 import '../../profile/application/current_profile.dart';
 
-/// The bar of the five tabs, at the bottom of the screen: the tab bar of iOS
-/// on iPhone, the Material [NavigationBar] on Android. [accent] lights the
+/// The bar of the five tabs, at the bottom of the screen: the floating glass
+/// tab bar of iOS 26 on iPhone ([IosTabBar]), the Material [NavigationBar]
+/// on Android. [accent] lights the
 /// tab shown (the color of its module), [indicator] is the pill behind its
 /// icon on Android. The labels keep their size with a large text, as in the
 /// tab bars of iOS: at 120 % « Compte rendu » already went on two lines (the
@@ -35,69 +38,45 @@ class AppTabBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.t;
-    final tabs = [
-      (AppIcons.home, AppIcons.homeActive, t.nav.home),
-      (AppIcons.reports, AppIcons.reportsActive, t.nav.reports),
-      (AppIcons.games, AppIcons.gamesActive, t.nav.games),
-      (AppIcons.bible, AppIcons.bibleActive, t.nav.bible),
+    final tabs = <({Widget icon, Widget active, String label})>[
+      (
+        icon: Icon(AppIcons.home),
+        active: Icon(AppIcons.homeActive),
+        label: t.nav.home,
+      ),
+      (
+        icon: Icon(AppIcons.reports),
+        active: Icon(AppIcons.reportsActive),
+        label: t.nav.reports,
+      ),
+      (
+        icon: Icon(AppIcons.games),
+        active: Icon(AppIcons.gamesActive),
+        label: t.nav.games,
+      ),
+      (
+        icon: Icon(AppIcons.bible),
+        active: Icon(AppIcons.bibleActive),
+        label: t.nav.bible,
+      ),
+      (icon: const _Photo(), active: _Photo(ring: accent), label: t.nav.menu),
     ];
     final bar = context.isCupertino
-        ? _cupertino(context, [
-            for (final (icon, active, label) in tabs)
-              BottomNavigationBarItem(
-                icon: Icon(icon),
-                activeIcon: Icon(active),
-                label: label,
-              ),
-            BottomNavigationBarItem(
-              icon: const _Photo(),
-              activeIcon: _Photo(ring: accent),
-              label: t.nav.menu,
-            ),
-          ])
+        ? IosTabBar(
+            activeIndex: activeIndex,
+            onSelected: onSelected,
+            accent: accent,
+            tabs: tabs,
+          )
         : _material(context, [
-            for (final (icon, active, label) in tabs)
+            for (final tab in tabs)
               NavigationDestination(
-                icon: Icon(icon),
-                selectedIcon: Icon(active),
-                label: label,
+                icon: tab.icon,
+                selectedIcon: tab.active,
+                label: tab.label,
               ),
-            NavigationDestination(
-              icon: const _Photo(),
-              selectedIcon: _Photo(ring: accent),
-              label: t.nav.menu,
-            ),
           ]);
     return MediaQuery.withClampedTextScaling(maxScaleFactor: 1, child: bar);
-  }
-
-  /// iPhone: the iOS tab bar, its hairline on top, small labels under the
-  /// icons, the tab shown in its color (no pill).
-  Widget _cupertino(BuildContext context, List<BottomNavigationBarItem> items) {
-    final scheme = Theme.of(context).colorScheme;
-    final cupertino = CupertinoTheme.of(context);
-    return CupertinoTheme(
-      data: cupertino.copyWith(
-        textTheme: cupertino.textTheme.copyWith(
-          tabLabelTextStyle: const TextStyle(
-            fontFamily: AppTheme.fontFamily,
-            fontSize: 10.5,
-            fontWeight: FontWeight.w600,
-            letterSpacing: -0.1,
-          ),
-        ),
-      ),
-      child: CupertinoTabBar(
-        currentIndex: activeIndex,
-        onTap: onSelected,
-        activeColor: accent,
-        inactiveColor: scheme.onSurfaceVariant,
-        backgroundColor: scheme.surface,
-        iconSize: 24,
-        border: Border(top: BorderSide(color: scheme.outlineVariant, width: 0)),
-        items: items,
-      ),
-    );
   }
 
   /// Android: the Material 3 navigation bar, a pill of the module's color
@@ -143,6 +122,178 @@ class AppTabBar extends StatelessWidget {
   }
 }
 
+/// iPhone (08/12/2026): the tab bar of iOS 26, a capsule of frosted glass
+/// floating above the home indicator, the tab shown on a lighter capsule in
+/// its color. The former [CupertinoTabBar] still looked like Android to the
+/// testers, and cut the badge of « Vous ».
+class IosTabBar extends StatelessWidget {
+  const IosTabBar({
+    required this.activeIndex,
+    required this.onSelected,
+    required this.accent,
+    required this.tabs,
+    super.key,
+  });
+
+  final int activeIndex;
+  final ValueChanged<int> onSelected;
+  final Color accent;
+  final List<({Widget icon, Widget active, String label})> tabs;
+
+  /// Height of the capsule.
+  static const height = 62.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final opaque = MediaQuery.highContrastOf(context);
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
+    final glass = opaque
+        ? scheme.surfaceContainerHigh
+        : (dark ? scheme.surfaceContainerHigh : scheme.surface).withValues(
+            alpha: dark ? 0.78 : 0.82,
+          );
+    final edge = (dark ? Colors.white : Colors.black).withValues(
+      alpha: dark ? 0.14 : 0.08,
+    );
+    final radius = BorderRadius.circular(height / 2);
+
+    // over the background of the page: the capsule floats on it
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        16,
+        6,
+        16,
+        bottomInset > 0 ? (bottomInset - 10).clamp(12, 40) : 12,
+      ),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: radius,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: dark ? 0.40 : 0.10),
+              blurRadius: 24,
+              offset: const Offset(0, 8),
+            ),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: radius,
+          child: BackdropFilter(
+            filter: ui.ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: glass,
+                borderRadius: radius,
+                border: Border.all(color: edge, width: 0.6),
+              ),
+              child: SizedBox(
+                height: height,
+                child: Padding(
+                  padding: const EdgeInsets.all(4),
+                  child: Row(
+                    children: [
+                      for (final (i, tab) in tabs.indexed)
+                        Expanded(
+                          child: _IosTab(
+                            tab: tab,
+                            selected: i == activeIndex,
+                            accent: accent,
+                            highlight: (dark ? Colors.white : Colors.black)
+                                .withValues(alpha: dark ? 0.12 : 0.06),
+                            color: scheme.onSurface,
+                            onTap: () => onSelected(i),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// One tab of [IosTabBar]: the icon over a small label, on a lighter capsule
+/// and in the accent color when shown.
+class _IosTab extends StatelessWidget {
+  const _IosTab({
+    required this.tab,
+    required this.selected,
+    required this.accent,
+    required this.highlight,
+    required this.color,
+    required this.onTap,
+  });
+
+  final ({Widget icon, Widget active, String label}) tab;
+  final bool selected;
+  final Color accent;
+  final Color highlight;
+  final Color color;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final tint = selected ? accent : color;
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: tab.label,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: AppMotion.fast,
+          curve: AppMotion.standard,
+          decoration: BoxDecoration(
+            color: selected ? highlight : highlight.withValues(alpha: 0),
+            borderRadius: BorderRadius.circular(IosTabBar.height / 2),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              // the photo of « Vous » is taller than an icon: same box
+              SizedBox(
+                height: 30,
+                child: Center(
+                  child: IconTheme.merge(
+                    data: IconThemeData(size: 24, color: tint),
+                    child: selected ? tab.active : tab.icon,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 1),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 2),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    tab.label,
+                    maxLines: 1,
+                    style: TextStyle(
+                      fontFamily: AppTheme.fontFamily,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: -0.1,
+                      color: tint,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// The tab of the menu: the photo of the member (their initials without
 /// one), in a ring of the accent color when the menu is shown. A badge says
 /// what waits in « Vous »: requests of disciples, reports received not opened.
@@ -161,9 +312,13 @@ class _Photo extends ConsumerWidget {
         : 0;
     final waiting = requests + received;
 
+    // drawn over the top right of the photo, inside the bar (it was cut by
+    // the top of the bar)
     return Badge.count(
       count: waiting,
       isLabelVisible: waiting > 0,
+      alignment: AlignmentDirectional.topEnd,
+      offset: const Offset(6, -5),
       child: Container(
         padding: const EdgeInsets.all(1.5),
         decoration: BoxDecoration(

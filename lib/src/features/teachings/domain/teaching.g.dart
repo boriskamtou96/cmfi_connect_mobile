@@ -87,6 +87,9 @@ _Teaching _$TeachingFromJson(Map<String, dynamic> json) => _Teaching(
   cover: json['cover'] == null
       ? null
       : EventImage.fromJson(json['cover'] as Map<String, dynamic>),
+  publishedAt: json['published_at'] == null
+      ? null
+      : DateTime.parse(json['published_at'] as String),
 );
 
 Map<String, dynamic> _$TeachingToJson(_Teaching instance) => <String, dynamic>{
@@ -107,6 +110,7 @@ Map<String, dynamic> _$TeachingToJson(_Teaching instance) => <String, dynamic>{
   'audio': instance.audio.toJson(),
   'duration_seconds': instance.durationSeconds,
   'cover': ?instance.cover?.toJson(),
+  'published_at': ?instance.publishedAt?.toIso8601String(),
 };
 
 _TeachingCategory _$TeachingCategoryFromJson(Map<String, dynamic> json) =>

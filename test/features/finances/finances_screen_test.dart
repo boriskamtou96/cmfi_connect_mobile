@@ -3,8 +3,10 @@ import 'package:cmfi_connect/src/core/services/biometrics.dart';
 import 'package:cmfi_connect/src/core/utils/money.dart';
 import 'package:cmfi_connect/src/features/finances/application/finances.dart';
 import 'package:cmfi_connect/src/features/finances/domain/finance.dart';
+import 'package:cmfi_connect/src/features/finances/presentation/commitments_screen.dart';
 import 'package:cmfi_connect/src/features/finances/presentation/finances_screen.dart';
 import 'package:cmfi_connect/src/features/reports/domain/activity_type.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -141,6 +143,39 @@ void main() {
     expect(find.text('Tes finances sont verrouillées'), findsOneWidget);
     expect(find.text('Nourriture'), findsNothing);
   });
+
+  testWidgets(
+    'the ⋮ opens a bottom sheet on iPhone too: its switches stay in it',
+    (tester) async {
+      final app = await openMonth(
+        tester,
+        biometrics: FakeBiometrics(available: BiometricKind.face),
+      );
+
+      await tester.tap(find.byTooltip("Plus d'options"));
+      await tester.pumpAndSettle();
+      expect(find.byType(BottomSheet), findsOneWidget);
+      expect(find.byType(CupertinoActionSheet), findsNothing);
+      expect(find.text('Mes engagements'), findsOneWidget);
+      expect(find.textContaining('Exporter en PDF'), findsOneWidget);
+
+      // the reminder and the lock switch without closing the sheet
+      await tester.tap(find.text('Rappel du bilan en fin de mois'));
+      await tester.pumpAndSettle();
+      expect(app.container.read(financeReminderProvider), isTrue);
+      await tester.tap(find.text('Verrouiller avec Face ID'));
+      await tester.pumpAndSettle();
+      expect(app.container.read(financesLockProvider), isTrue);
+      expect(find.byType(BottomSheet), findsOneWidget);
+
+      // a page closes it
+      await tester.tap(find.text('Mes engagements'));
+      await tester.pumpAndSettle();
+      expect(find.byType(BottomSheet), findsNothing);
+      expect(find.byType(CommitmentsScreen), findsOneWidget);
+    },
+    variant: TargetPlatformVariant.only(TargetPlatform.iOS),
+  );
 
   testWidgets('without network, noting an entry says so', (tester) async {
     final api = server();

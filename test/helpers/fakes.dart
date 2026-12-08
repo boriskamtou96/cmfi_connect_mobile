@@ -3373,14 +3373,25 @@ class FakeTeachingsApi implements TeachingsApi {
     ),
   ];
 
+  /// How many lists were asked with `sort=latest`.
+  int latestAsked = 0;
+
+  /// Answers `sort=latest` like a server that knows it; false: like an
+  /// older one, which gives its own order.
+  bool sortsLatest = true;
+
   @override
   Future<TeachingsPage> list({
     TeachingQuery query = const TeachingQuery(),
     int page = 1,
     int size = 20,
+    bool latest = false,
   }) async {
     if (offline) {
       throw const NetworkException();
+    }
+    if (latest) {
+      latestAsked++;
     }
     final words = query.search
         .toLowerCase()
@@ -3407,6 +3418,12 @@ class FakeTeachingsApi implements TeachingsApi {
             ))
           teaching,
     ];
+    if (latest && sortsLatest) {
+      final epoch = DateTime.utc(1900);
+      kept.sort(
+        (a, b) => (b.publishedAt ?? epoch).compareTo(a.publishedAt ?? epoch),
+      );
+    }
     final start = (page - 1) * size;
     return (items: kept.skip(start).take(size).toList(), total: kept.length);
   }

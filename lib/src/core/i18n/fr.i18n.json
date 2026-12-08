@@ -2651,6 +2651,7 @@
     "minutes": "{n} min",
     "hoursMinutes": "{h} h {m}",
     "left": "Reste {time}",
+    "fresh": "Nouveau",
     "nowPlaying": "En cours",
     "resume": "Reprendre",
     "editions": "Éditions",

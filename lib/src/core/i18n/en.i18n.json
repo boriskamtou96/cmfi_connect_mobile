@@ -2652,6 +2652,7 @@
     "minutes": "{n} min",
     "hoursMinutes": "{h} h {m}",
     "left": "{time} left",
+    "fresh": "New",
     "nowPlaying": "Playing",
     "resume": "Resume",
     "editions": "Editions",

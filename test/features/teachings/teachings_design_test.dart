@@ -67,6 +67,7 @@ class _LibraryApi extends FakeTeachingsApi {
     TeachingQuery query = const TeachingQuery(),
     int page = 1,
     int size = 20,
+    bool latest = false,
   }) async {
     // the list of a card waits; the one of « Tous » comes at once
     if (query.category.isNotEmpty) {

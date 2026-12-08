@@ -40,6 +40,8 @@ IOS_TARGETS = {
   "ShieldActions" => "com.cmficonnect.mobile.ShieldActions",
   "ShieldConfig" => "com.cmficonnect.mobile.ShieldConfig",
   "ShieldMonitor" => "com.cmficonnect.mobile.ShieldMonitor",
+  # the image of a push (ios/NotificationService)
+  "NotificationService" => "com.cmficonnect.mobile.NotificationService",
 }.freeze
 
 # the dev flavor on TestFlight: its own app, « CMFI Connect Test », on the
@@ -47,6 +49,7 @@ IOS_TARGETS = {
 IOS_DEV_TARGETS = {
   "Runner" => "com.cmficonnect.mobile.dev",
   "TodayWidget" => "com.cmficonnect.mobile.dev.TodayWidget",
+  "NotificationService" => "com.cmficonnect.mobile.dev.NotificationService",
 }.freeze
 STAGING_API = "https://staging-api.cmfi-connect.com/v1"
 
@@ -252,14 +255,17 @@ platform :ios do
   end
 
   desc "Une fois (puis à chaque nouvelle extension) : crée certificat et profils App Store dans le dépôt de match. " \
-       "force:true refait les profils (une capacité ajoutée à un identifiant, comme Sign in with Apple)"
+       "force:true refait les profils (une capacité ajoutée à un identifiant, comme Sign in with Apple) ; " \
+       "dev:true fait ceux de l'app dev « CMFI Connect Test » (sans rien construire)"
   lane :certificates do |options|
+    dev = options.fetch(:dev, false).to_s == "true"
     match(
       api_key: app_store_key,
       type: "appstore",
       readonly: false,
       # the profiles made before a new capability don't carry its entitlement
       force: options.fetch(:force, false).to_s == "true",
+      **(dev ? { app_identifier: IOS_DEV_TARGETS.values } : {}),
     )
   end
 

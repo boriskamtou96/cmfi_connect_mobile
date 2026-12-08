@@ -20,8 +20,10 @@ import '../../../core/widgets/password_field.dart';
 import '../../../core/widgets/phone_field.dart';
 import '../../../core/widgets/sub_page.dart';
 import '../../../routing/app_router.dart';
+import '../application/pending_invite.dart';
 import '../infrastructure/auth_api.dart';
 import '../infrastructure/login_response.dart';
+import 'widgets/invited_by_field.dart';
 
 /// The first sign-in with Google or Apple: the name it gave, to check, and
 /// the number (the community finds members by it). A number that already
@@ -43,6 +45,10 @@ class CompleteProfileScreen extends HookConsumerWidget {
     final password = useTextEditingController();
     final country = ref.watch(phoneCountryProvider);
     final saving = useState(false);
+    // « Qui t'a invité ? » (a new account only)
+    final invitedBy = useMemoized(
+      () => ValueNotifier<InvitedBy>((username: null, asDisciple: false)),
+    );
     // the number has an account: its password links it
     final phoneTaken = useState<String?>(null);
     useEffect(() {
@@ -68,7 +74,12 @@ class CompleteProfileScreen extends HookConsumerWidget {
       // a new account, or one linked with its password
       ref.read(analyticsProvider).log(typed == null ? 'sign_up' : 'login', {
         'method': account.provider.name,
+        if (typed == null) 'invited': invitedBy.value.username == null ? 0 : 1,
       });
+      if (typed == null) {
+        // the invitation served
+        await ref.read(pendingInviteProvider.notifier).clear();
+      }
       await ref
           .read(sessionProvider.notifier)
           .signIn(response.accessToken, account: response.account);
@@ -115,6 +126,8 @@ class CompleteProfileScreen extends HookConsumerWidget {
               firstName: firstName.text.trim(),
               lastName: lastName.text.trim(),
               phoneNumber: number,
+              invitedBy: invitedBy.value.username,
+              asDisciple: invitedBy.value.asDisciple,
             ),
           );
         }
@@ -252,6 +265,9 @@ class CompleteProfileScreen extends HookConsumerWidget {
               ),
               const SizedBox(height: AppSpacing.lg),
               PasswordField(controller: password, onSubmitted: submit),
+            ] else ...[
+              const SizedBox(height: AppSpacing.lg),
+              InvitedByField(value: invitedBy),
             ],
           ],
         ),

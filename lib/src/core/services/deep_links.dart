@@ -30,6 +30,7 @@ sealed class AppLink {
   static final _topic = RegExp(r'^prayer/topics/(\d+)$');
   static final _importunity = RegExp(r'^prayer/importunities/(\d+)$');
   static final _bible = RegExp(r'^bible/([1-3A-Z]{3}\.\d+(?:\.\d+)?)$');
+  static final _invite = RegExp(r'^invite/([a-z0-9._]{3,30})(/disciple)?$');
 
   /// The screen of [uri], or null for a link that isn't one of ours (the
   /// links of the home screen widget, `cmficonnect://today`, are read by
@@ -71,8 +72,24 @@ sealed class AppLink {
     if (_bible.firstMatch(to) case final m?) {
       return BibleLink(m[1]!);
     }
+    if (_invite.firstMatch(to) case final m?) {
+      return InviteLink(m[1]!, disciple: m[2] != null);
+    }
     return null;
   }
+}
+
+/// « Inviter des amis »: the pseudo of the one who invites; [disciple] for
+/// the link of a disciple maker (the invitee asks them to accompany them).
+class InviteLink extends AppLink {
+  const InviteLink(this.username, {this.disciple = false});
+
+  final String username;
+  final bool disciple;
+
+  @override
+  String get path =>
+      disciple ? 'invite/$username/disciple' : 'invite/$username';
 }
 
 class EventLink extends AppLink {

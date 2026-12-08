@@ -3788,6 +3788,44 @@
       "other": "{n} personnes"
     }
   },
+  "invite": {
+    "menuTitle": "Inviter des amis",
+    "menuSubtitle": "1 mois de Premium chacun après sa première semaine",
+    "renameWarning": "Si tu le changes, tes liens d'invitation déjà envoyés ne marcheront plus.",
+    "screen": {
+      "title": "Inviter des amis",
+      "discipleTitle": "Inviter un disciple",
+      "headline": "Fais venir tes frères et sœurs",
+      "reward": "1 mois de Premium pour toi et pour lui, dès qu'il a rempli 7 comptes rendus dans son premier mois. Jusqu'à 12 mois offerts par an.",
+      "discipleHeadline": "Accompagne un nouveau disciple",
+      "discipleText": "Ton futur disciple s'inscrit avec ce lien : il t'envoie une demande de faiseur de disciples, que tu acceptes d'un toucher. Après sa première semaine, un mois de Premium pour chacun.",
+      "toDisciple": "Tu accompagnes quelqu'un ? Envoie ton lien de faiseur de disciples",
+      "shareButton": "Partager mon lien",
+      "share": "Je t'invite sur CMFI Connect, l'app de la communauté pour noter chaque jour ta marche avec Dieu. Inscris-toi avec mon lien : {link}",
+      "discipleShare": "Je t'invite sur CMFI Connect pour t'accompagner dans ta marche avec Dieu. Inscris-toi avec ce lien et choisis-moi comme faiseur de disciples : {link}",
+      "invited(plural, param=n)": {
+        "one": "{n} personne invitée",
+        "other": "{n} personnes invitées"
+      },
+      "active(plural, param=n)": {
+        "one": "{n} a fait sa première semaine",
+        "other": "{n} ont fait leur première semaine"
+      },
+      "months(plural, param=n)": {
+        "one": "{n} mois reçu cette année sur {max}",
+        "other": "{n} mois reçus cette année sur {max}"
+      }
+    },
+    "field": {
+      "label": "Qui t'a invité ?",
+      "hint": "son pseudo, par exemple paul.ngono",
+      "found": "Invité par {name}",
+      "unknown": "Pseudo introuvable",
+      "disciple": "{name} devient mon faiseur de disciples · il verra mes comptes rendus",
+      "request": "{name} recevra ta demande."
+    },
+    "alreadyMember": "Tu as déjà un compte : cette invitation sert aux nouveaux membres."
+  },
   "settings": {
     "analytics": "Aider à améliorer l'app",
     "analyticsText": "Des statistiques d'usage, sans ton nom, ton numéro ni ce que tu écris",

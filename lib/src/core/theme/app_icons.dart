@@ -53,6 +53,9 @@ abstract final class AppIcons {
   static const heartFilled = PhosphorIconsFill.heart;
   // « Faire un don »
   static const donateTile = PhosphorIconsDuotone.handHeart;
+  // « Inviter des amis » (« Vous ») and « Inviter un disciple »
+  static const inviteTile = PhosphorIconsDuotone.usersThree;
+  static const inviteDisciple = PhosphorIconsRegular.userPlus;
   static const streak = PhosphorIconsFill.flame;
   static const offline = PhosphorIconsRegular.cloudSlash;
 

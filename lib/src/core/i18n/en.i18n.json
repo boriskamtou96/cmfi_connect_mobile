@@ -3789,6 +3789,44 @@
       "other": "{n} people"
     }
   },
+  "invite": {
+    "menuTitle": "Invite friends",
+    "menuSubtitle": "1 month of Premium each after their first week",
+    "renameWarning": "If you change it, the invitation links you already sent will stop working.",
+    "screen": {
+      "title": "Invite friends",
+      "discipleTitle": "Invite a disciple",
+      "headline": "Bring your brothers and sisters",
+      "reward": "1 month of Premium for you and for them, once they have filled 7 reports in their first month. Up to 12 months offered a year.",
+      "discipleHeadline": "Walk with a new disciple",
+      "discipleText": "Your future disciple signs up with this link: they send you a disciple maker request, which you accept in one tap. After their first week, a month of Premium for each of you.",
+      "toDisciple": "Walking with someone? Send your disciple maker link",
+      "shareButton": "Share my link",
+      "share": "I invite you to CMFI Connect, the community's app to note your walk with God every day. Sign up with my link: {link}",
+      "discipleShare": "I invite you to CMFI Connect so I can walk with you with God. Sign up with this link and choose me as your disciple maker: {link}",
+      "invited(plural, param=n)": {
+        "one": "{n} person invited",
+        "other": "{n} people invited"
+      },
+      "active(plural, param=n)": {
+        "one": "{n} made their first week",
+        "other": "{n} made their first week"
+      },
+      "months(plural, param=n)": {
+        "one": "{n} month received this year out of {max}",
+        "other": "{n} months received this year out of {max}"
+      }
+    },
+    "field": {
+      "label": "Who invited you?",
+      "hint": "their pseudo, e.g. paul.ngono",
+      "found": "Invited by {name}",
+      "unknown": "Pseudo not found",
+      "disciple": "{name} becomes my disciple maker · they will see my reports",
+      "request": "{name} will receive your request."
+    },
+    "alreadyMember": "You already have an account: this invitation is for new members."
+  },
   "settings": {
     "analytics": "Help improve the app",
     "analyticsText": "Usage statistics, without your name, your number or what you write",

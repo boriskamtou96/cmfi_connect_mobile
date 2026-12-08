@@ -3780,6 +3780,44 @@
       "other": "{n} Personen"
     }
   },
+  "invite": {
+    "menuTitle": "Freunde einladen",
+    "menuSubtitle": "1 Monat Premium für jeden nach der ersten Woche",
+    "renameWarning": "Wenn du es änderst, funktionieren deine schon verschickten Einladungslinks nicht mehr.",
+    "screen": {
+      "title": "Freunde einladen",
+      "discipleTitle": "Einen Jünger einladen",
+      "headline": "Bring deine Brüder und Schwestern mit",
+      "reward": "1 Monat Premium für dich und für ihn, sobald er in seinem ersten Monat 7 Berichte ausgefüllt hat. Bis zu 12 geschenkte Monate pro Jahr.",
+      "discipleHeadline": "Begleite einen neuen Jünger",
+      "discipleText": "Dein künftiger Jünger meldet sich mit diesem Link an: Er schickt dir eine Anfrage als Jüngermacher, die du mit einem Tippen annimmst. Nach seiner ersten Woche bekommt jeder einen Monat Premium.",
+      "toDisciple": "Begleitest du jemanden? Schick deinen Jüngermacher-Link",
+      "shareButton": "Meinen Link teilen",
+      "share": "Ich lade dich zu CMFI Connect ein, der App der Gemeinschaft, um jeden Tag deinen Weg mit Gott festzuhalten. Melde dich mit meinem Link an: {link}",
+      "discipleShare": "Ich lade dich zu CMFI Connect ein, um dich auf deinem Weg mit Gott zu begleiten. Melde dich mit diesem Link an und wähle mich als Jüngermacher: {link}",
+      "invited(plural, param=n)": {
+        "one": "{n} Person eingeladen",
+        "other": "{n} Personen eingeladen"
+      },
+      "active(plural, param=n)": {
+        "one": "{n} hat die erste Woche geschafft",
+        "other": "{n} haben die erste Woche geschafft"
+      },
+      "months(plural, param=n)": {
+        "one": "{n} Monat dieses Jahr erhalten von {max}",
+        "other": "{n} Monate dieses Jahr erhalten von {max}"
+      }
+    },
+    "field": {
+      "label": "Wer hat dich eingeladen?",
+      "hint": "sein Pseudonym, z. B. paul.ngono",
+      "found": "Eingeladen von {name}",
+      "unknown": "Pseudonym nicht gefunden",
+      "disciple": "{name} wird mein Jüngermacher · sieht meine Berichte",
+      "request": "{name} erhält deine Anfrage."
+    },
+    "alreadyMember": "Du hast schon ein Konto: Diese Einladung ist für neue Mitglieder."
+  },
   "settings": {
     "analytics": "Hilf, die App zu verbessern",
     "analyticsText": "Nutzungsstatistiken, ohne deinen Namen, deine Nummer oder das, was du schreibst",

@@ -1665,6 +1665,52 @@ class ImportunityRouteArgs {
 }
 
 /// generated route for
+/// [InviteScreen]
+class InviteRoute extends PageRouteInfo<InviteRouteArgs> {
+  InviteRoute({bool disciple = false, Key? key, List<PageRouteInfo>? children})
+    : super(
+        InviteRoute.name,
+        args: InviteRouteArgs(disciple: disciple, key: key),
+        initialChildren: children,
+      );
+
+  static const String name = 'InviteRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<InviteRouteArgs>(
+        orElse: () => const InviteRouteArgs(),
+      );
+      return InviteScreen(disciple: args.disciple, key: args.key);
+    },
+  );
+}
+
+class InviteRouteArgs {
+  const InviteRouteArgs({this.disciple = false, this.key});
+
+  final bool disciple;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'InviteRouteArgs{disciple: $disciple, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! InviteRouteArgs) return false;
+    return disciple == other.disciple && key == other.key;
+  }
+
+  @override
+  int get hashCode => disciple.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [ItemsScreen]
 class ItemsRoute extends PageRouteInfo<void> {
   const ItemsRoute({List<PageRouteInfo>? children})

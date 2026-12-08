@@ -5,6 +5,7 @@ import '../../../core/network/api_call.dart';
 import '../../../core/network/dio_provider.dart';
 import '../../../core/session/account.dart';
 import '../domain/member.dart';
+import '../domain/referral_stats.dart';
 
 part 'members_api.g.dart';
 
@@ -44,6 +45,12 @@ class MembersApi {
   Future<Account> me() => apiCall(() async {
     final response = await _dio.get<Map<String, dynamic>>('/users/me');
     return Account.fromJson(response.content['user'] as Map<String, dynamic>);
+  });
+
+  /// What the member's invitations gave (« Inviter des amis »).
+  Future<ReferralStats> referrals() => apiCall(() async {
+    final response = await _dio.get<Map<String, dynamic>>('/referrals/me');
+    return ReferralStats.fromJson(response.content);
   });
 
   /// 409 USERNAME_TAKEN, 400 USERNAME_INVALID / USERNAME_RESERVED.

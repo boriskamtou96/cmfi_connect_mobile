@@ -283,6 +283,18 @@ class MenuScreen extends ConsumerWidget {
                           ),
                           const SizedBox(height: AppSpacing.lg),
                         ],
+                        // « Inviter des amis »: a month of Premium for both
+                        SectionCard(
+                          children: [
+                            MenuTile(
+                              icon: AppIcons.inviteTile,
+                              title: t.invite.menuTitle,
+                              subtitle: t.invite.menuSubtitle,
+                              onTap: () => go(InviteRoute()),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: AppSpacing.lg),
                         // the people they walk with (moved from « Mon profil »
                         // on 19/11/2026: what waits for them shows here)
                         SectionLabel(t.more.accompaniment),

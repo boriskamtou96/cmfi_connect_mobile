@@ -62,6 +62,7 @@ import '../features/hymns/presentation/hymn_reader_screen.dart';
 import '../features/hymns/presentation/hymns_screen.dart';
 import '../features/journey/presentation/journey_screen.dart';
 import '../features/members/presentation/delete_account_screen.dart';
+import '../features/members/presentation/invite_screen.dart';
 import '../features/ministry/presentation/life_screen.dart';
 import '../features/ministry/presentation/ministry_people_screen.dart';
 import '../features/ministry/presentation/ministry_screen.dart';
@@ -473,6 +474,8 @@ class AppRouter extends RootStackRouter {
       page: DisciplesRoute.page,
       guards: [authGuard],
     ),
+    // « Inviter des amis », « Inviter un disciple »
+    AutoRoute(path: '/invite', page: InviteRoute.page, guards: [authGuard]),
     AutoRoute(
       path: '/disciples/received',
       page: ReceivedReportsRoute.page,

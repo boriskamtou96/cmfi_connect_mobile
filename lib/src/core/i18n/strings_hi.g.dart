@@ -92,6 +92,7 @@ class TranslationsHi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$gamification$hi gamification = _Translations$gamification$hi._(_root);
 	@override late final _Translations$menu$hi menu = _Translations$menu$hi._(_root);
 	@override late final _Translations$me$hi me = _Translations$me$hi._(_root);
+	@override late final _Translations$invite$hi invite = _Translations$invite$hi._(_root);
 	@override late final _Translations$settings$hi settings = _Translations$settings$hi._(_root);
 	@override late final _Translations$reading$hi reading = _Translations$reading$hi._(_root);
 	@override late final _Translations$games$hi games = _Translations$games$hi._(_root);
@@ -2366,6 +2367,21 @@ class _Translations$me$hi extends Translations$me$fr {
 		one: '${n} व्यक्ति',
 		other: '${n} व्यक्ति',
 	);
+}
+
+// Path: invite
+class _Translations$invite$hi extends Translations$invite$fr {
+	_Translations$invite$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get menuTitle => 'दोस्तों को आमंत्रित करो';
+	@override String get menuSubtitle => 'पहले हफ़्ते के बाद हर एक को 1 महीने का Premium';
+	@override String get renameWarning => 'अगर तुम इसे बदलोगे, तो पहले भेजे गए निमंत्रण लिंक काम नहीं करेंगे।';
+	@override late final _Translations$invite$screen$hi screen = _Translations$invite$screen$hi._(_root);
+	@override late final _Translations$invite$field$hi field = _Translations$invite$field$hi._(_root);
+	@override String get alreadyMember => 'तुम्हारा खाता पहले से है: यह निमंत्रण नए सदस्यों के लिए है।';
 }
 
 // Path: settings
@@ -4939,6 +4955,52 @@ class _Translations$gamification$collective$hi extends Translations$gamification
 	);
 	@override String get noDisciples => 'रास्ता साथ मिलकर भी चला जाता है: जब तुम चेलों का साथ देते हो, उनका इस सप्ताह का सफ़र यहाँ दिखेगा, बिना नाम।';
 	@override String get anonymous => 'समूह का कुल, बिना नाम और बिना क्रम।';
+}
+
+// Path: invite.screen
+class _Translations$invite$screen$hi extends Translations$invite$screen$fr {
+	_Translations$invite$screen$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'दोस्तों को आमंत्रित करो';
+	@override String get discipleTitle => 'एक शिष्य को आमंत्रित करो';
+	@override String get headline => 'अपने भाई-बहनों को लाओ';
+	@override String get reward => 'जैसे ही वह अपने पहले महीने में 7 रिपोर्ट भर ले, तुम्हें और उसे 1 महीने का Premium। साल में 12 महीने तक उपहार।';
+	@override String get discipleHeadline => 'एक नए शिष्य के साथ चलो';
+	@override String get discipleText => 'तुम्हारा भावी शिष्य इस लिंक से रजिस्टर करता है: वह तुम्हें शिष्य-निर्माता का अनुरोध भेजता है, जिसे तुम एक टैप में स्वीकार करते हो। उसके पहले हफ़्ते के बाद, दोनों को एक महीने का Premium।';
+	@override String get toDisciple => 'किसी के साथ चल रहे हो? अपना शिष्य-निर्माता लिंक भेजो';
+	@override String get shareButton => 'मेरा लिंक साझा करो';
+	@override String share({required Object link}) => 'मैं तुम्हें CMFI Connect पर आमंत्रित करता हूँ, यह समुदाय का ऐप है जिसमें हर दिन परमेश्वर के साथ अपनी यात्रा लिखी जाती है। मेरे लिंक से रजिस्टर करो: ${link}';
+	@override String discipleShare({required Object link}) => 'मैं तुम्हें CMFI Connect पर आमंत्रित करता हूँ ताकि परमेश्वर के साथ तुम्हारी यात्रा में तुम्हारे साथ चल सकूँ। इस लिंक से रजिस्टर करो और मुझे अपना शिष्य-निर्माता चुनो: ${link}';
+	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} व्यक्ति आमंत्रित',
+		other: '${n} लोग आमंत्रित',
+	);
+	@override String active({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} ने अपना पहला हफ़्ता पूरा किया',
+		other: '${n} ने अपना पहला हफ़्ता पूरा किया',
+	);
+	@override String months({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: 'इस साल ${max} में से ${n} महीना मिला',
+		other: 'इस साल ${max} में से ${n} महीने मिले',
+	);
+}
+
+// Path: invite.field
+class _Translations$invite$field$hi extends Translations$invite$field$fr {
+	_Translations$invite$field$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'तुम्हें किसने आमंत्रित किया?';
+	@override String get hint => 'उनका उपनाम, जैसे paul.ngono';
+	@override String found({required Object name}) => '${name} ने आमंत्रित किया';
+	@override String get unknown => 'उपनाम नहीं मिला';
+	@override String disciple({required Object name}) => '${name} मेरे शिष्य-निर्माता बनेंगे · वे मेरी रिपोर्ट देखेंगे';
+	@override String request({required Object name}) => '${name} को तुम्हारा अनुरोध मिलेगा।';
 }
 
 // Path: games.journey
@@ -9066,6 +9128,29 @@ extension on TranslationsHi {
 			'me.nextStep' => ({required Object name}) => 'अगला: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} से फिर संपर्क करना है',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} व्यक्ति', other: '${n} व्यक्ति', ), 
+			'invite.menuTitle' => 'दोस्तों को आमंत्रित करो',
+			'invite.menuSubtitle' => 'पहले हफ़्ते के बाद हर एक को 1 महीने का Premium',
+			'invite.renameWarning' => 'अगर तुम इसे बदलोगे, तो पहले भेजे गए निमंत्रण लिंक काम नहीं करेंगे।',
+			'invite.screen.title' => 'दोस्तों को आमंत्रित करो',
+			'invite.screen.discipleTitle' => 'एक शिष्य को आमंत्रित करो',
+			'invite.screen.headline' => 'अपने भाई-बहनों को लाओ',
+			'invite.screen.reward' => 'जैसे ही वह अपने पहले महीने में 7 रिपोर्ट भर ले, तुम्हें और उसे 1 महीने का Premium। साल में 12 महीने तक उपहार।',
+			'invite.screen.discipleHeadline' => 'एक नए शिष्य के साथ चलो',
+			'invite.screen.discipleText' => 'तुम्हारा भावी शिष्य इस लिंक से रजिस्टर करता है: वह तुम्हें शिष्य-निर्माता का अनुरोध भेजता है, जिसे तुम एक टैप में स्वीकार करते हो। उसके पहले हफ़्ते के बाद, दोनों को एक महीने का Premium।',
+			'invite.screen.toDisciple' => 'किसी के साथ चल रहे हो? अपना शिष्य-निर्माता लिंक भेजो',
+			'invite.screen.shareButton' => 'मेरा लिंक साझा करो',
+			'invite.screen.share' => ({required Object link}) => 'मैं तुम्हें CMFI Connect पर आमंत्रित करता हूँ, यह समुदाय का ऐप है जिसमें हर दिन परमेश्वर के साथ अपनी यात्रा लिखी जाती है। मेरे लिंक से रजिस्टर करो: ${link}',
+			'invite.screen.discipleShare' => ({required Object link}) => 'मैं तुम्हें CMFI Connect पर आमंत्रित करता हूँ ताकि परमेश्वर के साथ तुम्हारी यात्रा में तुम्हारे साथ चल सकूँ। इस लिंक से रजिस्टर करो और मुझे अपना शिष्य-निर्माता चुनो: ${link}',
+			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} व्यक्ति आमंत्रित', other: '${n} लोग आमंत्रित', ), 
+			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} ने अपना पहला हफ़्ता पूरा किया', other: '${n} ने अपना पहला हफ़्ता पूरा किया', ), 
+			'invite.screen.months' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'इस साल ${max} में से ${n} महीना मिला', other: 'इस साल ${max} में से ${n} महीने मिले', ), 
+			'invite.field.label' => 'तुम्हें किसने आमंत्रित किया?',
+			'invite.field.hint' => 'उनका उपनाम, जैसे paul.ngono',
+			'invite.field.found' => ({required Object name}) => '${name} ने आमंत्रित किया',
+			'invite.field.unknown' => 'उपनाम नहीं मिला',
+			'invite.field.disciple' => ({required Object name}) => '${name} मेरे शिष्य-निर्माता बनेंगे · वे मेरी रिपोर्ट देखेंगे',
+			'invite.field.request' => ({required Object name}) => '${name} को तुम्हारा अनुरोध मिलेगा।',
+			'invite.alreadyMember' => 'तुम्हारा खाता पहले से है: यह निमंत्रण नए सदस्यों के लिए है।',
 			'settings.analytics' => 'ऐप को बेहतर बनाने में मदद करो',
 			'settings.analyticsText' => 'उपयोग के आँकड़े, तुम्हारे नाम, नंबर या तुम्हारे लिखे बिना',
 			'settings.title' => 'सेटिंग्स',

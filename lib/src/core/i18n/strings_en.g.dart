@@ -92,6 +92,7 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$gamification$en gamification = _Translations$gamification$en._(_root);
 	@override late final _Translations$menu$en menu = _Translations$menu$en._(_root);
 	@override late final _Translations$me$en me = _Translations$me$en._(_root);
+	@override late final _Translations$invite$en invite = _Translations$invite$en._(_root);
 	@override late final _Translations$settings$en settings = _Translations$settings$en._(_root);
 	@override late final _Translations$reading$en reading = _Translations$reading$en._(_root);
 	@override late final _Translations$games$en games = _Translations$games$en._(_root);
@@ -2370,6 +2371,21 @@ class _Translations$me$en extends Translations$me$fr {
 		one: '${n} person',
 		other: '${n} people',
 	);
+}
+
+// Path: invite
+class _Translations$invite$en extends Translations$invite$fr {
+	_Translations$invite$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get menuTitle => 'Invite friends';
+	@override String get menuSubtitle => '1 month of Premium each after their first week';
+	@override String get renameWarning => 'If you change it, the invitation links you already sent will stop working.';
+	@override late final _Translations$invite$screen$en screen = _Translations$invite$screen$en._(_root);
+	@override late final _Translations$invite$field$en field = _Translations$invite$field$en._(_root);
+	@override String get alreadyMember => 'You already have an account: this invitation is for new members.';
 }
 
 // Path: settings
@@ -4953,6 +4969,52 @@ class _Translations$gamification$collective$en extends Translations$gamification
 	);
 	@override String get noDisciples => 'The path is also walked together: when you accompany disciples, their walk of the week will appear here, without names.';
 	@override String get anonymous => 'A total for the group, without names and without a ranking.';
+}
+
+// Path: invite.screen
+class _Translations$invite$screen$en extends Translations$invite$screen$fr {
+	_Translations$invite$screen$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Invite friends';
+	@override String get discipleTitle => 'Invite a disciple';
+	@override String get headline => 'Bring your brothers and sisters';
+	@override String get reward => '1 month of Premium for you and for them, once they have filled 7 reports in their first month. Up to 12 months offered a year.';
+	@override String get discipleHeadline => 'Walk with a new disciple';
+	@override String get discipleText => 'Your future disciple signs up with this link: they send you a disciple maker request, which you accept in one tap. After their first week, a month of Premium for each of you.';
+	@override String get toDisciple => 'Walking with someone? Send your disciple maker link';
+	@override String get shareButton => 'Share my link';
+	@override String share({required Object link}) => 'I invite you to CMFI Connect, the community\'s app to note your walk with God every day. Sign up with my link: ${link}';
+	@override String discipleShare({required Object link}) => 'I invite you to CMFI Connect so I can walk with you with God. Sign up with this link and choose me as your disciple maker: ${link}';
+	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} person invited',
+		other: '${n} people invited',
+	);
+	@override String active({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} made their first week',
+		other: '${n} made their first week',
+	);
+	@override String months({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} month received this year out of ${max}',
+		other: '${n} months received this year out of ${max}',
+	);
+}
+
+// Path: invite.field
+class _Translations$invite$field$en extends Translations$invite$field$fr {
+	_Translations$invite$field$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Who invited you?';
+	@override String get hint => 'their pseudo, e.g. paul.ngono';
+	@override String found({required Object name}) => 'Invited by ${name}';
+	@override String get unknown => 'Pseudo not found';
+	@override String disciple({required Object name}) => '${name} becomes my disciple maker · they will see my reports';
+	@override String request({required Object name}) => '${name} will receive your request.';
 }
 
 // Path: games.journey
@@ -9090,6 +9152,29 @@ extension on TranslationsEn {
 			'me.nextStep' => ({required Object name}) => 'next: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} to contact again',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} person', other: '${n} people', ), 
+			'invite.menuTitle' => 'Invite friends',
+			'invite.menuSubtitle' => '1 month of Premium each after their first week',
+			'invite.renameWarning' => 'If you change it, the invitation links you already sent will stop working.',
+			'invite.screen.title' => 'Invite friends',
+			'invite.screen.discipleTitle' => 'Invite a disciple',
+			'invite.screen.headline' => 'Bring your brothers and sisters',
+			'invite.screen.reward' => '1 month of Premium for you and for them, once they have filled 7 reports in their first month. Up to 12 months offered a year.',
+			'invite.screen.discipleHeadline' => 'Walk with a new disciple',
+			'invite.screen.discipleText' => 'Your future disciple signs up with this link: they send you a disciple maker request, which you accept in one tap. After their first week, a month of Premium for each of you.',
+			'invite.screen.toDisciple' => 'Walking with someone? Send your disciple maker link',
+			'invite.screen.shareButton' => 'Share my link',
+			'invite.screen.share' => ({required Object link}) => 'I invite you to CMFI Connect, the community\'s app to note your walk with God every day. Sign up with my link: ${link}',
+			'invite.screen.discipleShare' => ({required Object link}) => 'I invite you to CMFI Connect so I can walk with you with God. Sign up with this link and choose me as your disciple maker: ${link}',
+			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} person invited', other: '${n} people invited', ), 
+			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} made their first week', other: '${n} made their first week', ), 
+			'invite.screen.months' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} month received this year out of ${max}', other: '${n} months received this year out of ${max}', ), 
+			'invite.field.label' => 'Who invited you?',
+			'invite.field.hint' => 'their pseudo, e.g. paul.ngono',
+			'invite.field.found' => ({required Object name}) => 'Invited by ${name}',
+			'invite.field.unknown' => 'Pseudo not found',
+			'invite.field.disciple' => ({required Object name}) => '${name} becomes my disciple maker · they will see my reports',
+			'invite.field.request' => ({required Object name}) => '${name} will receive your request.',
+			'invite.alreadyMember' => 'You already have an account: this invitation is for new members.',
 			'settings.analytics' => 'Help improve the app',
 			'settings.analyticsText' => 'Usage statistics, without your name, your number or what you write',
 			'settings.title' => 'Settings',

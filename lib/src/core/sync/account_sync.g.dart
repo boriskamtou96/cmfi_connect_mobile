@@ -118,9 +118,9 @@ String _$syncClockHash() => r'c02b1d0a7e2e6d34fcd79235b527cfb9a1f4e513';
 /// Keeps the member's data on their account (docs/superpowers/specs/
 /// 2026-12-08-sync-compte-design.md): each feature writes on the phone
 /// first, then says that a collection changed ([changed]); the items that
-/// differ from what the sync last saw (`sync_seen`: the date and a digest of
-/// each item on the phone) wait in the account's queue
-/// (`sync_outbox_<account>`, with their values) and go up in batches, then
+/// differ from what the sync last saw (`sync_seen:<collection>` in the
+/// `LocalStore`: the date and a digest of each item on the phone) wait in the
+/// account's queue (`sync_outbox:<account>`, with their values) and go up in batches, then
 /// the changes made on the other phones come down from where this one stopped
 /// (`sync_cursor_<account>`). The latest change of each item wins.
 ///
@@ -138,9 +138,9 @@ final accountSyncProvider = AccountSyncProvider._();
 /// Keeps the member's data on their account (docs/superpowers/specs/
 /// 2026-12-08-sync-compte-design.md): each feature writes on the phone
 /// first, then says that a collection changed ([changed]); the items that
-/// differ from what the sync last saw (`sync_seen`: the date and a digest of
-/// each item on the phone) wait in the account's queue
-/// (`sync_outbox_<account>`, with their values) and go up in batches, then
+/// differ from what the sync last saw (`sync_seen:<collection>` in the
+/// `LocalStore`: the date and a digest of each item on the phone) wait in the
+/// account's queue (`sync_outbox:<account>`, with their values) and go up in batches, then
 /// the changes made on the other phones come down from where this one stopped
 /// (`sync_cursor_<account>`). The latest change of each item wins.
 ///
@@ -155,9 +155,9 @@ final class AccountSyncProvider extends $NotifierProvider<AccountSync, int> {
   /// Keeps the member's data on their account (docs/superpowers/specs/
   /// 2026-12-08-sync-compte-design.md): each feature writes on the phone
   /// first, then says that a collection changed ([changed]); the items that
-  /// differ from what the sync last saw (`sync_seen`: the date and a digest of
-  /// each item on the phone) wait in the account's queue
-  /// (`sync_outbox_<account>`, with their values) and go up in batches, then
+  /// differ from what the sync last saw (`sync_seen:<collection>` in the
+  /// `LocalStore`: the date and a digest of each item on the phone) wait in the
+  /// account's queue (`sync_outbox:<account>`, with their values) and go up in batches, then
   /// the changes made on the other phones come down from where this one stopped
   /// (`sync_cursor_<account>`). The latest change of each item wins.
   ///
@@ -195,14 +195,14 @@ final class AccountSyncProvider extends $NotifierProvider<AccountSync, int> {
   }
 }
 
-String _$accountSyncHash() => r'7133ff9eaf52cc68b1efa79bc31599bea20e91fb';
+String _$accountSyncHash() => r'9e90b50dc3fca0ead9a5b7526c43bf60028b727d';
 
 /// Keeps the member's data on their account (docs/superpowers/specs/
 /// 2026-12-08-sync-compte-design.md): each feature writes on the phone
 /// first, then says that a collection changed ([changed]); the items that
-/// differ from what the sync last saw (`sync_seen`: the date and a digest of
-/// each item on the phone) wait in the account's queue
-/// (`sync_outbox_<account>`, with their values) and go up in batches, then
+/// differ from what the sync last saw (`sync_seen:<collection>` in the
+/// `LocalStore`: the date and a digest of each item on the phone) wait in the
+/// account's queue (`sync_outbox:<account>`, with their values) and go up in batches, then
 /// the changes made on the other phones come down from where this one stopped
 /// (`sync_cursor_<account>`). The latest change of each item wins.
 ///

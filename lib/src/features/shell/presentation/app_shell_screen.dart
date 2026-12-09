@@ -7,6 +7,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/app_tones.dart';
+import '../../../core/widgets/adaptive.dart';
 import '../../../routing/app_router.dart';
 import '../../reports/application/report_timer.dart';
 import '../../reports/presentation/widgets/timer_banner.dart';
@@ -149,6 +150,9 @@ class _Tabs extends HookConsumerWidget {
     final bottomInset = MediaQuery.paddingOf(context).bottom;
 
     return Scaffold(
+      // iPhone: the page passes under the floating glass capsule (no band
+      // behind it); the tabs find its height in the bottom padding
+      extendBody: context.isCupertino,
       body: NotificationListener<ScrollNotification>(
         onNotification: onScroll,
         child: child,

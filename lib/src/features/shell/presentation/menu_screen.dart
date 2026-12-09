@@ -119,7 +119,9 @@ class MenuScreen extends ConsumerWidget {
           body: Stack(
             children: [
               ListView(
-                padding: const EdgeInsets.only(bottom: AppSpacing.xl),
+                padding: EdgeInsets.only(
+                  bottom: AppSpacing.xl + MediaQuery.paddingOf(context).bottom,
+                ),
                 children: [
                   // the member (their card, « Mon profil ») and their numbers
                   DecoratedBox(

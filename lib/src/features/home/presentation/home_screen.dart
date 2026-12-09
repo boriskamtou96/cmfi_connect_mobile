@@ -124,7 +124,10 @@ class HomeScreen extends ConsumerWidget {
                 onRefresh: refresh,
                 edgeOffset: top,
                 child: ListView(
-                  padding: const EdgeInsets.only(bottom: 36),
+                  // under the tab bar of the iPhone, which floats over the page
+                  padding: EdgeInsets.only(
+                    bottom: 36 + MediaQuery.paddingOf(context).bottom,
+                  ),
                   children: [
                     FadeSlideIn(
                       child: _Summary(

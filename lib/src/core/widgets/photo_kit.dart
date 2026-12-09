@@ -13,37 +13,37 @@ import '../theme/app_colors.dart';
 /// member (a list, a topic, the ministry) is a real one: the member's photo
 /// or the portraits of the ministry, never one of these.
 abstract final class StockPhotos {
-  static const reading = 'assets/photos/man_bench_book.jpg';
-  static const prayingByWindow = 'assets/photos/pray_window.jpg';
-  static const prayingHands = 'assets/photos/pray_hands.jpg';
-  static const worship = 'assets/photos/worship_hands.jpg';
-  static const womanWorshipping = 'assets/photos/woman_scarf.jpg';
-  static const family = 'assets/photos/family_grass.jpg';
+  static const reading = 'assets/photos/man_bench_book.webp';
+  static const prayingByWindow = 'assets/photos/pray_window.webp';
+  static const prayingHands = 'assets/photos/pray_hands.webp';
+  static const worship = 'assets/photos/worship_hands.webp';
+  static const womanWorshipping = 'assets/photos/woman_scarf.webp';
+  static const family = 'assets/photos/family_grass.webp';
 
   /// Decorative faces (welcome and sign-in illustrations only).
   static const FaceCrop manSmiling = (
-    asset: 'assets/photos/man_smile2.jpg',
+    asset: 'assets/photos/man_smile2.webp',
     aspect: 466 / 700,
     cx: 0.49,
     cy: 0.33,
     scale: 1.9,
   );
   static const FaceCrop womanLaughing = (
-    asset: 'assets/photos/woman_ebony2.jpg',
+    asset: 'assets/photos/woman_ebony2.webp',
     aspect: 700 / 525,
     cx: 0.69,
     cy: 0.42,
     scale: 4.4,
   );
   static const FaceCrop womanGlasses = (
-    asset: 'assets/photos/woman_ebony.jpg',
+    asset: 'assets/photos/woman_ebony.webp',
     aspect: 700 / 525,
     cx: 0.475,
     cy: 0.46,
     scale: 4.0,
   );
   static const FaceCrop elder = (
-    asset: 'assets/photos/man_beard_nappy.jpg',
+    asset: 'assets/photos/man_beard_nappy.webp',
     aspect: 700 / 466,
     cx: 0.42,
     cy: 0.31,

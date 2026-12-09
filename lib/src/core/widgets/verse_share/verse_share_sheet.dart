@@ -79,6 +79,17 @@ Future<void> showVerseShareSheet(
   context: context,
   isScrollControlled: true,
   showDragHandle: true,
+  // with the pictures of YouVersion the sheet grew taller than the screen:
+  // its handle went under the status bar and nothing was left to tap above
+  // it, so it no longer closed. It stays under the status bar, the page
+  // showing above it.
+  useSafeArea: true,
+  constraints: BoxConstraints(
+    maxHeight:
+        MediaQuery.sizeOf(context).height -
+        MediaQuery.paddingOf(context).top -
+        kMinInteractiveDimension,
+  ),
   builder: (context) => _VerseShareSheet(share: share, onShared: onShared),
 );
 

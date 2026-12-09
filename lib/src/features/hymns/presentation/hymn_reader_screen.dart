@@ -25,10 +25,12 @@ import '../../../core/widgets/skeleton.dart';
 import '../../../routing/app_router.dart';
 import '../application/hymn_collections.dart';
 import '../application/hymn_library.dart';
+import '../application/hymn_listening.dart';
 import '../application/hymn_reader_settings.dart';
 import '../domain/hymn.dart';
 import '../domain/hymn_text.dart';
 import 'widgets/book_cover.dart';
+import 'widgets/hymn_listen_bar.dart';
 import 'widgets/hymn_view.dart';
 import 'widgets/lyrics_share_sheet.dart';
 import 'widgets/reader_settings_sheet.dart';
@@ -115,6 +117,35 @@ class HymnReaderScreen extends HookConsumerWidget {
       }
       return null;
     }, const []);
+
+    // the hymn heard, when it is one of this book
+    final listening = ref.watch(hymnListeningProvider);
+    final heard = listening.hymn?.bookCode == bookCode ? listening.hymn : null;
+
+    // the listening goes on to the next hymn: the page follows it, when it
+    // showed the one that ended
+    final heardBefore = usePrevious(heard?.number);
+    useEffect(() {
+      final next = heard?.number;
+      if (book != null &&
+          heardBefore != null &&
+          next != null &&
+          next != heardBefore &&
+          hymn?.number == heardBefore) {
+        final index = book.indexOf(next);
+        if (index >= 0 && pageController.hasClients) {
+          final duration = AppMotion.of(context, AppMotion.medium);
+          Future.microtask(
+            () => pageController.animateToPage(
+              index,
+              duration: duration,
+              curve: AppMotion.standard,
+            ),
+          );
+        }
+      }
+      return null;
+    }, [heard?.number]);
 
     if (book == null || hymn == null) {
       return Scaffold(
@@ -203,6 +234,18 @@ class HymnReaderScreen extends HookConsumerWidget {
           );
     }
 
+    Future<void> listen() async {
+      final toast = ref.read(toasterProvider).of(context);
+      try {
+        await ref.read(hymnListeningProvider.notifier).play(book, hymn);
+      } on AudioInterrupted {
+        // another one asked meanwhile
+      } catch (_) {
+        toast.error(t.hymns.audio.offline);
+      }
+    }
+
+    final heardHymn = heard == null ? null : book.hymn(heard.number);
     final barColor = palette.text;
     // the bottom of the page, under the bar of actions
     final bottomColor = onBook
@@ -289,6 +332,21 @@ class HymnReaderScreen extends HookConsumerWidget {
                             ],
                           ),
                         ),
+                        if (hymn.audio != null)
+                          IconButton(
+                            tooltip: t.hymns.audio.listen,
+                            onPressed: heard?.number == hymn.number
+                                ? ref
+                                      .read(hymnListeningProvider.notifier)
+                                      .toggle
+                                : listen,
+                            icon: Icon(
+                              heard?.number == hymn.number && listening.playing
+                                  ? AppIcons.listening
+                                  : AppIcons.listen,
+                              color: barColor,
+                            ),
+                          ),
                         Builder(
                           builder: (menuContext) =>
                               AdaptiveMenuButton<_MenuAction>(
@@ -373,11 +431,12 @@ class HymnReaderScreen extends HookConsumerWidget {
                                       ? chosen.value
                                       : const {},
                                   onLineTap: toggleLine,
-                                  padding: const EdgeInsets.fromLTRB(
+                                  // the last lines clear the bars
+                                  padding: EdgeInsets.fromLTRB(
                                     AppSpacing.xl,
                                     AppSpacing.md,
                                     AppSpacing.xl,
-                                    140,
+                                    heardHymn == null ? 140 : 220,
                                   ),
                                 ),
                               ),
@@ -412,34 +471,74 @@ class HymnReaderScreen extends HookConsumerWidget {
                         start: AppSpacing.md,
                         end: AppSpacing.md,
                         bottom: AppSpacing.md,
-                        child: AnimatedSwitcher(
-                          duration: AppMotion.of(context, AppMotion.fast),
-                          child: choosing.value
-                              ? _ChosenBar(
-                                  count: chosen.value.length,
-                                  onShare: shareChosen,
-                                  onClear: stopChoosing,
-                                )
-                              : _ActionBar(
-                                  palette: palette,
-                                  onBook: onBook,
-                                  favorite: favorite,
-                                  onPrevious: current.value > 0
-                                      ? () => go(-1)
-                                      : null,
-                                  onNext: current.value < book.hymns.length - 1
-                                      ? () => go(1)
-                                      : null,
-                                  onFavorite: toggleFavorite,
-                                  onDisplay: () => showReaderSettings(context),
-                                  onShare: () => choosing.value = true,
-                                  onProject: () => context.router.push(
-                                    HymnProjectionRoute(
-                                      bookCode: bookCode,
-                                      number: hymn.number,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            AnimatedSize(
+                              duration: AppMotion.of(context, AppMotion.fast),
+                              curve: AppMotion.standard,
+                              child: heardHymn == null || choosing.value
+                                  ? const SizedBox(width: double.infinity)
+                                  : Padding(
+                                      padding: const EdgeInsets.only(
+                                        bottom: AppSpacing.sm,
+                                      ),
+                                      child: HymnListenBar(
+                                        snapshot: listening,
+                                        title:
+                                            '${heardHymn.number}. ${heardHymn.title}',
+                                        palette: palette,
+                                        onBook: onBook,
+                                        onToggle: ref
+                                            .read(
+                                              hymnListeningProvider.notifier,
+                                            )
+                                            .toggle,
+                                        onStop: ref
+                                            .read(
+                                              hymnListeningProvider.notifier,
+                                            )
+                                            .stop,
+                                        onOpen: heardHymn.number == hymn.number
+                                            ? null
+                                            : () => pageController.jumpToPage(
+                                                book.indexOf(heardHymn.number),
+                                              ),
+                                      ),
                                     ),
-                                  ),
-                                ),
+                            ),
+                            AnimatedSwitcher(
+                              duration: AppMotion.of(context, AppMotion.fast),
+                              child: choosing.value
+                                  ? _ChosenBar(
+                                      count: chosen.value.length,
+                                      onShare: shareChosen,
+                                      onClear: stopChoosing,
+                                    )
+                                  : _ActionBar(
+                                      palette: palette,
+                                      onBook: onBook,
+                                      favorite: favorite,
+                                      onPrevious: current.value > 0
+                                          ? () => go(-1)
+                                          : null,
+                                      onNext:
+                                          current.value < book.hymns.length - 1
+                                          ? () => go(1)
+                                          : null,
+                                      onFavorite: toggleFavorite,
+                                      onDisplay: () =>
+                                          showReaderSettings(context),
+                                      onShare: () => choosing.value = true,
+                                      onProject: () => context.router.push(
+                                        HymnProjectionRoute(
+                                          bookCode: bookCode,
+                                          number: hymn.number,
+                                        ),
+                                      ),
+                                    ),
+                            ),
+                          ],
                         ),
                       ),
                     ],

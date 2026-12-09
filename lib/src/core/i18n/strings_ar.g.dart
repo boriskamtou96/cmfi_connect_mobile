@@ -715,6 +715,7 @@ class _Translations$hymns$ar extends Translations$hymns$fr {
 	@override String get changeBook => 'تغيير كتاب الترانيم';
 	@override String get random => 'عشوائيًا';
 	@override late final _Translations$hymns$lyrics$ar lyrics = _Translations$hymns$lyrics$ar._(_root);
+	@override late final _Translations$hymns$audio$ar audio = _Translations$hymns$audio$ar._(_root);
 }
 
 // Path: comingSoon
@@ -3774,6 +3775,22 @@ class _Translations$hymns$lyrics$ar extends Translations$hymns$lyrics$fr {
 	@override String get shareText => 'مشاركة النص';
 	@override String get copy => 'نسخ';
 	@override String reference({required Object number, required Object title}) => '— الترنيمة ${number}، ${title}';
+}
+
+// Path: hymns.audio
+class _Translations$hymns$audio$ar extends Translations$hymns$audio$fr {
+	_Translations$hymns$audio$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get listen => 'استمع إلى هذه الترنيمة';
+	@override String get pause => 'إيقاف مؤقت';
+	@override String get resume => 'متابعة';
+	@override String get stop => 'إيقاف الاستماع';
+	@override String get offline => 'لا يمكنك الاستماع إلى هذه الترنيمة دون شبكة بعد. بعد أن تستمع إليها، تبقى على هاتفك.';
+	@override String get hasAudio => 'متاحة للاستماع';
+	@override String get nowPlaying => 'قيد الاستماع';
 }
 
 // Path: events.tabs
@@ -7508,6 +7525,13 @@ extension on TranslationsAr {
 			'hymns.lyrics.shareText' => 'مشاركة النص',
 			'hymns.lyrics.copy' => 'نسخ',
 			'hymns.lyrics.reference' => ({required Object number, required Object title}) => '— الترنيمة ${number}، ${title}',
+			'hymns.audio.listen' => 'استمع إلى هذه الترنيمة',
+			'hymns.audio.pause' => 'إيقاف مؤقت',
+			'hymns.audio.resume' => 'متابعة',
+			'hymns.audio.stop' => 'إيقاف الاستماع',
+			'hymns.audio.offline' => 'لا يمكنك الاستماع إلى هذه الترنيمة دون شبكة بعد. بعد أن تستمع إليها، تبقى على هاتفك.',
+			'hymns.audio.hasAudio' => 'متاحة للاستماع',
+			'hymns.audio.nowPlaying' => 'قيد الاستماع',
 			'comingSoon.badge' => 'قريبًا',
 			'comingSoon.backHome' => 'العودة إلى الرئيسية',
 			'events.title' => 'الفعاليات',
@@ -7810,6 +7834,8 @@ extension on TranslationsAr {
 			'premium.end.dayTitle' => 'ينتهي Premium غدًا',
 			'premium.end.dayBody' => 'مدِّده الآن حتى لا تفقد شيئًا: تُضاف الفترة الجديدة إلى النهاية.',
 			'premium.end.renewTitle' => 'يتجدّد Premium قريبًا',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => 'في ${date}، سيصل طلب دفع إلى هاتفك: أكّده برمزك السري للمتابعة.',
 			'premium.nudge.title' => 'احتفظ بأثر مسيرتك',
 			'premium.nudge.text' => 'سنتك مع الله، وتطوّر أهدافك، وأداة الشاشة الرئيسية.',
@@ -7817,8 +7843,6 @@ extension on TranslationsAr {
 			'premium.nudge.close' => 'إخفاء',
 			'premium.preview' => 'معاينة أهدافك مع Premium',
 			'premium.renewal.line' => ({required Object date, required Object phone}) => 'التجديد التلقائي: طلب الدفع التالي في ${date}، إلى ${phone}.',
-			_ => null,
-		} ?? switch (path) {
 			'premium.renewal.stop' => 'إيقاف التجديد',
 			'premium.renewal.stopTitle' => 'إيقاف التجديد؟',
 			'premium.renewal.stopText' => 'لن يُرسل أي طلب دفع بعد الآن. يستمر Premium حتى نهاية الفترة.',
@@ -8324,6 +8348,8 @@ extension on TranslationsAr {
 			'bible.highlights' => 'المظللة',
 			'bible.noFavorites' => 'المس آية ثم «حفظ في آياتي» لتجدها هنا.',
 			'bible.noHighlights' => 'المس آية ثم لونًا لتظليلها.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.tapHint' => 'المس آية لتظليلها أو حفظها أو نسخها أو مشاركتها.',
 			'bible.highlight' => ({required Object color}) => 'تظليل باللون ${color}',
 			'bible.colors.yellow' => 'الأصفر',
@@ -8331,8 +8357,6 @@ extension on TranslationsAr {
 			'bible.colors.blue' => 'الأزرق',
 			'bible.colors.pink' => 'الوردي',
 			'bible.removeHighlight' => 'إزالة اللون',
-			_ => null,
-		} ?? switch (path) {
 			'bible.addFavorite' => 'حفظ في آياتي',
 			'bible.removeFavorite' => 'إزالة من آياتي',
 			'bible.favoriteAdded' => 'حُفظت في آياتي',
@@ -8838,6 +8862,8 @@ extension on TranslationsAr {
 			'biblePlan.customDays' => 'عدد الأيام',
 			'biblePlan.customDaysHint' => 'من 1 إلى 730 يومًا',
 			'biblePlan.endsOn' => ({required Object date}) => 'ينتهي في ${date}',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'تبدأ الخطة في ${date}.',
 			'biblePlan.start' => 'ابدأ الخطة',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => 'اليوم ${day} من ${total}',
@@ -8845,8 +8871,6 @@ extension on TranslationsAr {
 			'biblePlan.todayDone' => 'تمت قراءة اليوم. أحسنت!',
 			'biblePlan.read' => 'اقرأ',
 			'biblePlan.behind' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'تأخر ${n} يوم', one: 'تأخر يوم واحد', two: 'تأخر يومين', few: 'تأخر ${n} أيام', many: 'تأخر ${n} يومًا', other: 'تأخر ${n} يوم', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.catchUp' => 'المس هنا لترى الأصحاحات التي عليك استدراكها.',
 			'biblePlan.catchUpShort' => 'استدراك',
 			'biblePlan.chaptersRead' => ({required Object read, required Object total}) => '${read} من ${total} أصحاحًا',
@@ -9352,6 +9376,8 @@ extension on TranslationsAr {
 			'finances.plan.choosePercent' => 'اختر نسبة مئوية',
 			'finances.plan.nothingPlanned' => 'لا شيء مخطط هذا الشهر',
 			'finances.plan.paid' => 'مدفوع',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.unassigned' => 'غير موزَّع',
 			'finances.plan.overIncome' => ({required Object amount}) => 'تخطط لأكثر من دخلك بمقدار ${amount}.',
 			'finances.plan.advised' => 'الخطة المقترحة',
@@ -9359,8 +9385,6 @@ extension on TranslationsAr {
 			'finances.plan.titheToGive' => 'للعطاء هذا الشهر',
 			'finances.plan.planned' => 'المخطط',
 			'finances.plan.spent' => 'المصروف',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.left' => 'الباقي',
 			'finances.plan.note' => ({required Object amount}) => 'سجِّل ${amount}',
 			'finances.plan.noteAmount' => 'سجِّل مبلغًا',
@@ -9866,6 +9890,8 @@ extension on TranslationsAr {
 			'games.flightNext' => 'آية أخرى',
 			'games.flightDone' => 'إنهاء',
 			'games.journey.title' => 'امتلاك كنعان',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.subtitle' => 'من مصر إلى كنعان، آية في كل مرحلة',
 			'games.journey.stage' => ({required Object n, required Object total}) => 'المرحلة ${n} من ${total}',
 			'games.journey.places.0' => 'مصر',
@@ -9873,8 +9899,6 @@ extension on TranslationsAr {
 			'games.journey.places.2' => 'البحر الأحمر',
 			'games.journey.places.3' => 'إيليم',
 			'games.journey.places.4' => 'رفيديم',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.5' => 'سيناء',
 			'games.journey.places.6' => 'خيمة الاجتماع',
 			'games.journey.places.7' => 'قادش',

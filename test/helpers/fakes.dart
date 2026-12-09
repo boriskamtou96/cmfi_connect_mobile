@@ -65,6 +65,7 @@ import 'package:cmfi_connect/src/features/games/domain/game.dart';
 import 'package:cmfi_connect/src/features/games/infrastructure/game_storage.dart';
 import 'package:cmfi_connect/src/features/games/infrastructure/games_api.dart';
 import 'package:cmfi_connect/src/features/hymns/domain/hymn.dart';
+import 'package:cmfi_connect/src/features/hymns/infrastructure/hymn_audio_files.dart';
 import 'package:cmfi_connect/src/features/hymns/infrastructure/hymn_book_storage.dart';
 import 'package:cmfi_connect/src/features/hymns/infrastructure/hymns_api.dart';
 import 'package:cmfi_connect/src/features/members/domain/member.dart';
@@ -975,6 +976,28 @@ class FakeHymnBookStorage implements HymnBookStorage {
 }
 
 /// The server's books; answers "not modified" (null) when the phone has the current version.
+/// The hymns' recordings "kept" on the phone: [kept] by hymn key
+/// (« chants-edification-1:3 »), and the ones asked to be kept.
+class FakeHymnAudioFiles implements HymnAudioFiles {
+  final kept = <String, File>{};
+  final downloads = <String>[];
+
+  /// The next downloads fail (no network).
+  bool fail = false;
+
+  @override
+  Future<File?> fileOf(HymnRef hymn, HymnAudio audio) async => kept[hymn.key];
+
+  @override
+  Future<void> download(HymnRef hymn, HymnAudio audio, Uri url) async {
+    downloads.add(hymn.key);
+    if (fail) {
+      throw const NetworkException();
+    }
+    kept[hymn.key] = File('/kept/hymn_audio/${hymn.key}');
+  }
+}
+
 class FakeHymnsApi implements HymnsApi {
   FakeHymnsApi({
     List<HymnBook> books = const [sampleHymnBook, sampleEnglishBook],

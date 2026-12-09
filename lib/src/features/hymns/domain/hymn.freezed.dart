@@ -294,7 +294,8 @@ as List<String>,
 mixin _$Hymn {
 
  int get number; String get title;/// Words / music credit printed under the hymn, when the book has one.
- String? get author; String get firstLine; List<HymnPart> get parts;
+ String? get author; String get firstLine; List<HymnPart> get parts;/// The recording of the hymn, when the book has one.
+ HymnAudio? get audio;
 /// Create a copy of Hymn
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -307,16 +308,16 @@ $HymnCopyWith<Hymn> get copyWith => _$HymnCopyWithImpl<Hymn>(this as Hymn, _$ide
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Hymn&&(identical(other.number, number) || other.number == number)&&(identical(other.title, title) || other.title == title)&&(identical(other.author, author) || other.author == author)&&(identical(other.firstLine, firstLine) || other.firstLine == firstLine)&&const DeepCollectionEquality().equals(other.parts, parts));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Hymn&&(identical(other.number, number) || other.number == number)&&(identical(other.title, title) || other.title == title)&&(identical(other.author, author) || other.author == author)&&(identical(other.firstLine, firstLine) || other.firstLine == firstLine)&&const DeepCollectionEquality().equals(other.parts, parts)&&(identical(other.audio, audio) || other.audio == audio));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,number,title,author,firstLine,const DeepCollectionEquality().hash(parts));
+int get hashCode => Object.hash(runtimeType,number,title,author,firstLine,const DeepCollectionEquality().hash(parts),audio);
 
 @override
 String toString() {
-  return 'Hymn(number: $number, title: $title, author: $author, firstLine: $firstLine, parts: $parts)';
+  return 'Hymn(number: $number, title: $title, author: $author, firstLine: $firstLine, parts: $parts, audio: $audio)';
 }
 
 
@@ -327,11 +328,11 @@ abstract mixin class $HymnCopyWith<$Res>  {
   factory $HymnCopyWith(Hymn value, $Res Function(Hymn) _then) = _$HymnCopyWithImpl;
 @useResult
 $Res call({
- int number, String title, String? author, String firstLine, List<HymnPart> parts
+ int number, String title, String? author, String firstLine, List<HymnPart> parts, HymnAudio? audio
 });
 
 
-
+$HymnAudioCopyWith<$Res>? get audio;
 
 }
 /// @nodoc
@@ -344,17 +345,30 @@ class _$HymnCopyWithImpl<$Res>
 
 /// Create a copy of Hymn
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? number = null,Object? title = null,Object? author = freezed,Object? firstLine = null,Object? parts = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? number = null,Object? title = null,Object? author = freezed,Object? firstLine = null,Object? parts = null,Object? audio = freezed,}) {
   return _then(_self.copyWith(
 number: null == number ? _self.number : number // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,author: freezed == author ? _self.author : author // ignore: cast_nullable_to_non_nullable
 as String?,firstLine: null == firstLine ? _self.firstLine : firstLine // ignore: cast_nullable_to_non_nullable
 as String,parts: null == parts ? _self.parts : parts // ignore: cast_nullable_to_non_nullable
-as List<HymnPart>,
+as List<HymnPart>,audio: freezed == audio ? _self.audio : audio // ignore: cast_nullable_to_non_nullable
+as HymnAudio?,
   ));
 }
+/// Create a copy of Hymn
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$HymnAudioCopyWith<$Res>? get audio {
+    if (_self.audio == null) {
+    return null;
+  }
 
+  return $HymnAudioCopyWith<$Res>(_self.audio!, (value) {
+    return _then(_self.copyWith(audio: value));
+  });
+}
 }
 
 
@@ -436,10 +450,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int number,  String title,  String? author,  String firstLine,  List<HymnPart> parts)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int number,  String title,  String? author,  String firstLine,  List<HymnPart> parts,  HymnAudio? audio)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Hymn() when $default != null:
-return $default(_that.number,_that.title,_that.author,_that.firstLine,_that.parts);case _:
+return $default(_that.number,_that.title,_that.author,_that.firstLine,_that.parts,_that.audio);case _:
   return orElse();
 
 }
@@ -457,10 +471,10 @@ return $default(_that.number,_that.title,_that.author,_that.firstLine,_that.part
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int number,  String title,  String? author,  String firstLine,  List<HymnPart> parts)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int number,  String title,  String? author,  String firstLine,  List<HymnPart> parts,  HymnAudio? audio)  $default,) {final _that = this;
 switch (_that) {
 case _Hymn():
-return $default(_that.number,_that.title,_that.author,_that.firstLine,_that.parts);case _:
+return $default(_that.number,_that.title,_that.author,_that.firstLine,_that.parts,_that.audio);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -477,10 +491,10 @@ return $default(_that.number,_that.title,_that.author,_that.firstLine,_that.part
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int number,  String title,  String? author,  String firstLine,  List<HymnPart> parts)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int number,  String title,  String? author,  String firstLine,  List<HymnPart> parts,  HymnAudio? audio)?  $default,) {final _that = this;
 switch (_that) {
 case _Hymn() when $default != null:
-return $default(_that.number,_that.title,_that.author,_that.firstLine,_that.parts);case _:
+return $default(_that.number,_that.title,_that.author,_that.firstLine,_that.parts,_that.audio);case _:
   return null;
 
 }
@@ -492,7 +506,7 @@ return $default(_that.number,_that.title,_that.author,_that.firstLine,_that.part
 @JsonSerializable()
 
 class _Hymn implements Hymn {
-  const _Hymn({required this.number, required this.title, this.author, this.firstLine = '', required final  List<HymnPart> parts}): _parts = parts;
+  const _Hymn({required this.number, required this.title, this.author, this.firstLine = '', required final  List<HymnPart> parts, this.audio}): _parts = parts;
   factory _Hymn.fromJson(Map<String, dynamic> json) => _$HymnFromJson(json);
 
 @override final  int number;
@@ -507,6 +521,8 @@ class _Hymn implements Hymn {
   return EqualUnmodifiableListView(_parts);
 }
 
+/// The recording of the hymn, when the book has one.
+@override final  HymnAudio? audio;
 
 /// Create a copy of Hymn
 /// with the given fields replaced by the non-null parameter values.
@@ -521,16 +537,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Hymn&&(identical(other.number, number) || other.number == number)&&(identical(other.title, title) || other.title == title)&&(identical(other.author, author) || other.author == author)&&(identical(other.firstLine, firstLine) || other.firstLine == firstLine)&&const DeepCollectionEquality().equals(other._parts, _parts));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Hymn&&(identical(other.number, number) || other.number == number)&&(identical(other.title, title) || other.title == title)&&(identical(other.author, author) || other.author == author)&&(identical(other.firstLine, firstLine) || other.firstLine == firstLine)&&const DeepCollectionEquality().equals(other._parts, _parts)&&(identical(other.audio, audio) || other.audio == audio));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,number,title,author,firstLine,const DeepCollectionEquality().hash(_parts));
+int get hashCode => Object.hash(runtimeType,number,title,author,firstLine,const DeepCollectionEquality().hash(_parts),audio);
 
 @override
 String toString() {
-  return 'Hymn(number: $number, title: $title, author: $author, firstLine: $firstLine, parts: $parts)';
+  return 'Hymn(number: $number, title: $title, author: $author, firstLine: $firstLine, parts: $parts, audio: $audio)';
 }
 
 
@@ -541,11 +557,11 @@ abstract mixin class _$HymnCopyWith<$Res> implements $HymnCopyWith<$Res> {
   factory _$HymnCopyWith(_Hymn value, $Res Function(_Hymn) _then) = __$HymnCopyWithImpl;
 @override @useResult
 $Res call({
- int number, String title, String? author, String firstLine, List<HymnPart> parts
+ int number, String title, String? author, String firstLine, List<HymnPart> parts, HymnAudio? audio
 });
 
 
-
+@override $HymnAudioCopyWith<$Res>? get audio;
 
 }
 /// @nodoc
@@ -558,14 +574,296 @@ class __$HymnCopyWithImpl<$Res>
 
 /// Create a copy of Hymn
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? number = null,Object? title = null,Object? author = freezed,Object? firstLine = null,Object? parts = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? number = null,Object? title = null,Object? author = freezed,Object? firstLine = null,Object? parts = null,Object? audio = freezed,}) {
   return _then(_Hymn(
 number: null == number ? _self.number : number // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,author: freezed == author ? _self.author : author // ignore: cast_nullable_to_non_nullable
 as String?,firstLine: null == firstLine ? _self.firstLine : firstLine // ignore: cast_nullable_to_non_nullable
 as String,parts: null == parts ? _self._parts : parts // ignore: cast_nullable_to_non_nullable
-as List<HymnPart>,
+as List<HymnPart>,audio: freezed == audio ? _self.audio : audio // ignore: cast_nullable_to_non_nullable
+as HymnAudio?,
+  ));
+}
+
+/// Create a copy of Hymn
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$HymnAudioCopyWith<$Res>? get audio {
+    if (_self.audio == null) {
+    return null;
+  }
+
+  return $HymnAudioCopyWith<$Res>(_self.audio!, (value) {
+    return _then(_self.copyWith(audio: value));
+  });
+}
+}
+
+
+/// @nodoc
+mixin _$HymnAudio {
+
+ String get url; int get durationSeconds; int get sizeBytes;
+/// Create a copy of HymnAudio
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$HymnAudioCopyWith<HymnAudio> get copyWith => _$HymnAudioCopyWithImpl<HymnAudio>(this as HymnAudio, _$identity);
+
+  /// Serializes this HymnAudio to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HymnAudio&&(identical(other.url, url) || other.url == url)&&(identical(other.durationSeconds, durationSeconds) || other.durationSeconds == durationSeconds)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,url,durationSeconds,sizeBytes);
+
+@override
+String toString() {
+  return 'HymnAudio(url: $url, durationSeconds: $durationSeconds, sizeBytes: $sizeBytes)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $HymnAudioCopyWith<$Res>  {
+  factory $HymnAudioCopyWith(HymnAudio value, $Res Function(HymnAudio) _then) = _$HymnAudioCopyWithImpl;
+@useResult
+$Res call({
+ String url, int durationSeconds, int sizeBytes
+});
+
+
+
+
+}
+/// @nodoc
+class _$HymnAudioCopyWithImpl<$Res>
+    implements $HymnAudioCopyWith<$Res> {
+  _$HymnAudioCopyWithImpl(this._self, this._then);
+
+  final HymnAudio _self;
+  final $Res Function(HymnAudio) _then;
+
+/// Create a copy of HymnAudio
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? url = null,Object? durationSeconds = null,Object? sizeBytes = null,}) {
+  return _then(_self.copyWith(
+url: null == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
+as String,durationSeconds: null == durationSeconds ? _self.durationSeconds : durationSeconds // ignore: cast_nullable_to_non_nullable
+as int,sizeBytes: null == sizeBytes ? _self.sizeBytes : sizeBytes // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [HymnAudio].
+extension HymnAudioPatterns on HymnAudio {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _HymnAudio value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _HymnAudio() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _HymnAudio value)  $default,){
+final _that = this;
+switch (_that) {
+case _HymnAudio():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _HymnAudio value)?  $default,){
+final _that = this;
+switch (_that) {
+case _HymnAudio() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String url,  int durationSeconds,  int sizeBytes)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _HymnAudio() when $default != null:
+return $default(_that.url,_that.durationSeconds,_that.sizeBytes);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String url,  int durationSeconds,  int sizeBytes)  $default,) {final _that = this;
+switch (_that) {
+case _HymnAudio():
+return $default(_that.url,_that.durationSeconds,_that.sizeBytes);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String url,  int durationSeconds,  int sizeBytes)?  $default,) {final _that = this;
+switch (_that) {
+case _HymnAudio() when $default != null:
+return $default(_that.url,_that.durationSeconds,_that.sizeBytes);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _HymnAudio extends HymnAudio {
+  const _HymnAudio({required this.url, this.durationSeconds = 0, this.sizeBytes = 0}): super._();
+  factory _HymnAudio.fromJson(Map<String, dynamic> json) => _$HymnAudioFromJson(json);
+
+@override final  String url;
+@override@JsonKey() final  int durationSeconds;
+@override@JsonKey() final  int sizeBytes;
+
+/// Create a copy of HymnAudio
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$HymnAudioCopyWith<_HymnAudio> get copyWith => __$HymnAudioCopyWithImpl<_HymnAudio>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$HymnAudioToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HymnAudio&&(identical(other.url, url) || other.url == url)&&(identical(other.durationSeconds, durationSeconds) || other.durationSeconds == durationSeconds)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,url,durationSeconds,sizeBytes);
+
+@override
+String toString() {
+  return 'HymnAudio(url: $url, durationSeconds: $durationSeconds, sizeBytes: $sizeBytes)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$HymnAudioCopyWith<$Res> implements $HymnAudioCopyWith<$Res> {
+  factory _$HymnAudioCopyWith(_HymnAudio value, $Res Function(_HymnAudio) _then) = __$HymnAudioCopyWithImpl;
+@override @useResult
+$Res call({
+ String url, int durationSeconds, int sizeBytes
+});
+
+
+
+
+}
+/// @nodoc
+class __$HymnAudioCopyWithImpl<$Res>
+    implements _$HymnAudioCopyWith<$Res> {
+  __$HymnAudioCopyWithImpl(this._self, this._then);
+
+  final _HymnAudio _self;
+  final $Res Function(_HymnAudio) _then;
+
+/// Create a copy of HymnAudio
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? url = null,Object? durationSeconds = null,Object? sizeBytes = null,}) {
+  return _then(_HymnAudio(
+url: null == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
+as String,durationSeconds: null == durationSeconds ? _self.durationSeconds : durationSeconds // ignore: cast_nullable_to_non_nullable
+as int,sizeBytes: null == sizeBytes ? _self.sizeBytes : sizeBytes // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 

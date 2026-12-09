@@ -661,6 +661,7 @@ class _Translations$hymns$zh extends Translations$hymns$fr {
 	@override String get changeBook => '切换诗歌本';
 	@override String get random => '随机';
 	@override late final _Translations$hymns$lyrics$zh lyrics = _Translations$hymns$lyrics$zh._(_root);
+	@override late final _Translations$hymns$audio$zh audio = _Translations$hymns$audio$zh._(_root);
 }
 
 // Path: comingSoon
@@ -3277,6 +3278,22 @@ class _Translations$hymns$lyrics$zh extends Translations$hymns$lyrics$fr {
 	@override String get shareText => '分享文字';
 	@override String get copy => '复制';
 	@override String reference({required Object number, required Object title}) => '— 第 ${number} 首，${title}';
+}
+
+// Path: hymns.audio
+class _Translations$hymns$audio$zh extends Translations$hymns$audio$fr {
+	_Translations$hymns$audio$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get listen => '收听这首诗歌';
+	@override String get pause => '暂停';
+	@override String get resume => '继续';
+	@override String get stop => '停止收听';
+	@override String get offline => '没有网络时还不能收听这首诗歌。听过一次后，它会保存在你的手机上。';
+	@override String get hasAudio => '可收听';
+	@override String get nowPlaying => '正在收听';
 }
 
 // Path: events.tabs
@@ -6794,6 +6811,13 @@ extension on TranslationsZh {
 			'hymns.lyrics.shareText' => '分享文字',
 			'hymns.lyrics.copy' => '复制',
 			'hymns.lyrics.reference' => ({required Object number, required Object title}) => '— 第 ${number} 首，${title}',
+			'hymns.audio.listen' => '收听这首诗歌',
+			'hymns.audio.pause' => '暂停',
+			'hymns.audio.resume' => '继续',
+			'hymns.audio.stop' => '停止收听',
+			'hymns.audio.offline' => '没有网络时还不能收听这首诗歌。听过一次后，它会保存在你的手机上。',
+			'hymns.audio.hasAudio' => '可收听',
+			'hymns.audio.nowPlaying' => '正在收听',
 			'comingSoon.badge' => '即将推出',
 			'comingSoon.backHome' => '返回首页',
 			'events.title' => '活动',
@@ -7096,6 +7120,8 @@ extension on TranslationsZh {
 			'premium.end.dayTitle' => '你的 Premium 明天到期',
 			'premium.end.dayBody' => '现在续期，什么都不会丢失：新的时段会接在后面。',
 			'premium.end.renewTitle' => '你的 Premium 即将续订',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => '${date}，一笔付款请求将发到你的手机：用 PIN 码确认即可继续。',
 			'premium.nudge.title' => '记录你的属灵历程',
 			'premium.nudge.text' => '你与神同行的一年、目标的进展，以及主屏幕小组件。',
@@ -7103,8 +7129,6 @@ extension on TranslationsZh {
 			'premium.nudge.close' => '隐藏',
 			'premium.preview' => 'Premium 中你的目标预览',
 			'premium.renewal.line' => ({required Object date, required Object phone}) => '自动续订：下一笔付款请求将于 ${date} 发送到 ${phone}。',
-			_ => null,
-		} ?? switch (path) {
 			'premium.renewal.stop' => '停止续订',
 			'premium.renewal.stopTitle' => '停止续订？',
 			'premium.renewal.stopText' => '将不再发送任何付款请求。Premium 将持续到本期结束。',
@@ -7610,6 +7634,8 @@ extension on TranslationsZh {
 			'bible.highlights' => '标记',
 			'bible.noFavorites' => '点一节经文，再点“收藏到我的经文”，就能在这里找到它。',
 			'bible.noHighlights' => '点一节经文，再选一种颜色来标记它。',
+			_ => null,
+		} ?? switch (path) {
 			'bible.tapHint' => '点一节经文，即可标记、收藏、复制或分享。',
 			'bible.highlight' => ({required Object color}) => '用${color}标记',
 			'bible.colors.yellow' => '黄色',
@@ -7617,8 +7643,6 @@ extension on TranslationsZh {
 			'bible.colors.blue' => '蓝色',
 			'bible.colors.pink' => '粉色',
 			'bible.removeHighlight' => '移除颜色',
-			_ => null,
-		} ?? switch (path) {
 			'bible.addFavorite' => '收藏到我的经文',
 			'bible.removeFavorite' => '从我的经文中移除',
 			'bible.favoriteAdded' => '已收藏到我的经文',
@@ -8124,6 +8148,8 @@ extension on TranslationsZh {
 			'biblePlan.customDays' => '天数',
 			'biblePlan.customDaysHint' => '1 到 730 天',
 			'biblePlan.endsOn' => ({required Object date}) => '${date} 结束',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => '计划将于 ${date} 开始。',
 			'biblePlan.start' => '开始计划',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => '第 ${day} 天，共 ${total} 天',
@@ -8131,8 +8157,6 @@ extension on TranslationsZh {
 			'biblePlan.todayDone' => '今日读经已完成，真棒！',
 			'biblePlan.read' => '阅读',
 			'biblePlan.behind' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '落后 ${n} 天', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.catchUp' => '点这里查看要补读的章节。',
 			'biblePlan.catchUpShort' => '补读',
 			'biblePlan.chaptersRead' => ({required Object read, required Object total}) => '已读 ${read} / ${total} 章',
@@ -8638,6 +8662,8 @@ extension on TranslationsZh {
 			'finances.plan.choosePercent' => '选择百分比',
 			'finances.plan.nothingPlanned' => '本月没有计划',
 			'finances.plan.paid' => '已付清',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.unassigned' => '未分配',
 			'finances.plan.overIncome' => ({required Object amount}) => '你的计划比收入多 ${amount}。',
 			'finances.plan.advised' => '建议计划',
@@ -8645,8 +8671,6 @@ extension on TranslationsZh {
 			'finances.plan.titheToGive' => '本月待奉献',
 			'finances.plan.planned' => '计划',
 			'finances.plan.spent' => '已花',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.left' => '剩余',
 			'finances.plan.note' => ({required Object amount}) => '记录 ${amount}',
 			'finances.plan.noteAmount' => '记录一笔金额',
@@ -9152,6 +9176,8 @@ extension on TranslationsZh {
 			'games.flightAgain' => '再试一次',
 			'games.flightNext' => '换一节经文',
 			'games.flightDone' => '完成',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.title' => '征服迦南',
 			'games.journey.subtitle' => '从埃及到迦南，每一站一节经文',
 			'games.journey.stage' => ({required Object n, required Object total}) => '第 ${n} 站，共 ${total} 站',
@@ -9159,8 +9185,6 @@ extension on TranslationsZh {
 			'games.journey.places.1' => '出埃及',
 			'games.journey.places.2' => '红海',
 			'games.journey.places.3' => '以琳',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.4' => '利非订',
 			'games.journey.places.5' => '西奈山',
 			'games.journey.places.6' => '会幕',

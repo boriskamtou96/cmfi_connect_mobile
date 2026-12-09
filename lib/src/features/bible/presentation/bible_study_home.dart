@@ -90,11 +90,11 @@ class BibleStudyHome extends HookConsumerWidget {
       body: SafeArea(
         bottom: false,
         child: ListView(
-          padding: const EdgeInsetsDirectional.fromSTEB(
+          padding: EdgeInsetsDirectional.fromSTEB(
             20,
             18,
             20,
-            AppSpacing.xxl,
+            AppSpacing.xxl + MediaQuery.paddingOf(context).bottom,
           ),
           children: [
             Row(

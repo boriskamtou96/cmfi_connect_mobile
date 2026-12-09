@@ -618,6 +618,9 @@ class _Reader extends HookConsumerWidget {
           ]);
     void leaveAround() => around.value = null;
     void study() => ref.read(bibleTabProvider.notifier).study();
+    // iPhone: the glass tab bar floats over the chapter; what sits at the
+    // bottom of the reader stays above it
+    final underBar = MediaQuery.paddingOf(context).bottom;
 
     // the new reader: the system back comes back to « Étudier » (after the
     // passage of « Autour du verset », closed first)
@@ -769,12 +772,14 @@ class _Reader extends HookConsumerWidget {
                                 onTapOutside: v2 && selected.value.isNotEmpty
                                     ? () => selected.value = {}
                                     : null,
-                                bottomSpace: v2 && selected.value.isNotEmpty
-                                    ? max(
-                                        150,
-                                        panelHeight.value + AppSpacing.xl,
-                                      )
-                                    : 150,
+                                bottomSpace:
+                                    underBar +
+                                    (v2 && selected.value.isNotEmpty
+                                        ? max(
+                                            150,
+                                            panelHeight.value + AppSpacing.xl,
+                                          )
+                                        : 150),
                                 around:
                                     passage != null && pages[page] == current
                                     ? (
@@ -804,7 +809,7 @@ class _Reader extends HookConsumerWidget {
                         PositionedDirectional(
                           start: 0,
                           end: 0,
-                          bottom: 0,
+                          bottom: underBar,
                           child: AnimatedSwitcher(
                             duration: AppMotion.of(
                               context,

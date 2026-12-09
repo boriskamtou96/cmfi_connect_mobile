@@ -60,6 +60,40 @@ void main() {
       ..values.add(TargetPlatform.iOS),
   );
 
+  testWidgets(
+    'iPhone: the page passes under the glass capsule, no band behind it',
+    (tester) async {
+      await pumpApp(tester, token: 't');
+      final shell = tester.widget<Scaffold>(
+        find
+            .ancestor(
+              of: find.byType(AppTabBar),
+              matching: find.byType(Scaffold),
+            )
+            .first,
+      );
+      final ios = defaultTargetPlatform == TargetPlatform.iOS;
+      // the home reaches the bottom of the screen, under the bar
+      expect(shell.extendBody, ios);
+      final home = tester.getRect(find.byType(HomeScreen));
+      expect(home.bottom, ios ? screenHeight : lessThan(screenHeight));
+      // and its list keeps room for the bar after its last card
+      final list = tester.widget<ListView>(
+        find
+            .descendant(
+              of: find.byType(HomeScreen),
+              matching: find.byType(ListView),
+            )
+            .first,
+      );
+      final room = (list.padding! as EdgeInsets).bottom;
+      final bar = screenHeight - barTop(tester);
+      expect(room, ios ? greaterThanOrEqualTo(bar) : 36);
+    },
+    variant: TargetPlatformVariant.only(TargetPlatform.android)
+      ..values.add(TargetPlatform.iOS),
+  );
+
   testWidgets('another tab or the return to the app shows it again', (
     tester,
   ) async {

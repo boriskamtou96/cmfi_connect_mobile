@@ -55,11 +55,11 @@ class HistoryView extends HookConsumerWidget {
       onRefresh: () =>
           ref.refresh(provider.future).then((_) {}, onError: (_) {}),
       child: ListView(
-        padding: const EdgeInsetsDirectional.fromSTEB(
+        padding: EdgeInsetsDirectional.fromSTEB(
           AppSpacing.lg,
           AppSpacing.md,
           AppSpacing.lg,
-          AppSpacing.xl,
+          AppSpacing.xl + MediaQuery.paddingOf(context).bottom,
         ),
         children: [
           _MonthCalendar(

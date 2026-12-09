@@ -3,7 +3,7 @@
     "name": "CMFI Connect",
     "tagline": "Együtt növekedünk, nap mint nap.",
     "languageName": "Magyar",
-    "shareInvite": "Töltsd le a CMFI Connect alkalmazást: {url}",
+    "shareInvite": "Töltsd le a CMFI Connect alkalmazást",
     "shareOnApp": "{what} a CMFI Connectben",
     "shareStores": "Android: {android}\niPhone: {ios}"
   },

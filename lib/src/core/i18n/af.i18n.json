@@ -3,7 +3,7 @@
     "name": "CMFI Connect",
     "tagline": "Saam groei, elke dag.",
     "languageName": "Afrikaans",
-    "shareInvite": "Laai die CMFI Connect-toep af: {url}",
+    "shareInvite": "Laai die CMFI Connect-toep af",
     "shareOnApp": "{what} op CMFI Connect",
     "shareStores": "Android: {android}\niPhone: {ios}"
   },

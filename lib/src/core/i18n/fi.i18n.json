@@ -3,7 +3,7 @@
     "name": "CMFI Connect",
     "tagline": "Kasvamme yhdessä, joka päivä.",
     "languageName": "Suomi",
-    "shareInvite": "Lataa CMFI Connect -sovellus: {url}",
+    "shareInvite": "Lataa CMFI Connect -sovellus",
     "shareOnApp": "{what} CMFI Connectissa",
     "shareStores": "Android: {android}\niPhone: {ios}"
   },

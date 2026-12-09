@@ -3,7 +3,7 @@
     "name": "CMFI Connect",
     "tagline": "매일 함께 자라 가요.",
     "languageName": "한국어",
-    "shareInvite": "CMFI Connect 앱을 내려받으세요: {url}",
+    "shareInvite": "CMFI Connect 앱을 내려받으세요",
     "shareOnApp": "CMFI Connect의 {what}",
     "shareStores": "Android: {android}\niPhone: {ios}"
   },

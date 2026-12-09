@@ -111,7 +111,7 @@ class _Translations$app$ca extends Translations$app$fr {
 	@override String get name => 'CMFI Connect';
 	@override String get tagline => 'Créixer junts, cada dia.';
 	@override String get languageName => 'Català';
-	@override String shareInvite({required Object url}) => 'Descarrega l\'app CMFI Connect: ${url}';
+	@override String get shareInvite => 'Descarrega l\'app CMFI Connect';
 	@override String shareOnApp({required Object what}) => '${what} a CMFI Connect';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
 }
@@ -6253,7 +6253,7 @@ extension on TranslationsCa {
 			'app.name' => 'CMFI Connect',
 			'app.tagline' => 'Créixer junts, cada dia.',
 			'app.languageName' => 'Català',
-			'app.shareInvite' => ({required Object url}) => 'Descarrega l\'app CMFI Connect: ${url}',
+			'app.shareInvite' => 'Descarrega l\'app CMFI Connect',
 			'app.shareOnApp' => ({required Object what}) => '${what} a CMFI Connect',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
 			'common.retry' => 'Torna-ho a provar',

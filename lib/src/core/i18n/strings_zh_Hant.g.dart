@@ -112,7 +112,7 @@ class _Translations$app$zh_Hant extends Translations$app$zh {
 	@override String get name => 'CMFI Connect';
 	@override String get tagline => '每天一起成長。';
 	@override String get languageName => '繁體中文';
-	@override String shareInvite({required Object url}) => '下載 CMFI Connect 應用程式：${url}';
+	@override String get shareInvite => '下載 CMFI Connect 應用程式';
 	@override String shareOnApp({required Object what}) => 'CMFI Connect 上的${what}';
 	@override String shareStores({required Object android, required Object ios}) => 'Android：${android}\niPhone：${ios}';
 }
@@ -6088,7 +6088,7 @@ extension on TranslationsZhHant {
 			'app.name' => 'CMFI Connect',
 			'app.tagline' => '每天一起成長。',
 			'app.languageName' => '繁體中文',
-			'app.shareInvite' => ({required Object url}) => '下載 CMFI Connect 應用程式：${url}',
+			'app.shareInvite' => '下載 CMFI Connect 應用程式',
 			'app.shareOnApp' => ({required Object what}) => 'CMFI Connect 上的${what}',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android：${android}\niPhone：${ios}',
 			'common.retry' => '再試一次',

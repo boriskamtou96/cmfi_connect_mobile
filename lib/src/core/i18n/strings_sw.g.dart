@@ -111,7 +111,7 @@ class _Translations$app$sw extends Translations$app$fr {
 	@override String get name => 'CMFI Connect';
 	@override String get tagline => 'Tukue pamoja, kila siku.';
 	@override String get languageName => 'Kiswahili';
-	@override String shareInvite({required Object url}) => 'Pakua programu ya CMFI Connect: ${url}';
+	@override String get shareInvite => 'Pakua programu ya CMFI Connect';
 	@override String shareOnApp({required Object what}) => '${what} kwenye CMFI Connect';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
 }
@@ -6253,7 +6253,7 @@ extension on TranslationsSw {
 			'app.name' => 'CMFI Connect',
 			'app.tagline' => 'Tukue pamoja, kila siku.',
 			'app.languageName' => 'Kiswahili',
-			'app.shareInvite' => ({required Object url}) => 'Pakua programu ya CMFI Connect: ${url}',
+			'app.shareInvite' => 'Pakua programu ya CMFI Connect',
 			'app.shareOnApp' => ({required Object what}) => '${what} kwenye CMFI Connect',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
 			'common.retry' => 'Jaribu tena',

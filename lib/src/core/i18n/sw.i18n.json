@@ -3,7 +3,7 @@
     "name": "CMFI Connect",
     "tagline": "Tukue pamoja, kila siku.",
     "languageName": "Kiswahili",
-    "shareInvite": "Pakua programu ya CMFI Connect: {url}",
+    "shareInvite": "Pakua programu ya CMFI Connect",
     "shareOnApp": "{what} kwenye CMFI Connect",
     "shareStores": "Android: {android}\niPhone: {ios}"
   },

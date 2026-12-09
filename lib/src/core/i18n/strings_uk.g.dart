@@ -111,7 +111,7 @@ class _Translations$app$uk extends Translations$app$fr {
 	@override String get name => 'CMFI Connect';
 	@override String get tagline => 'Зростаємо разом, щодня.';
 	@override String get languageName => 'Українська';
-	@override String shareInvite({required Object url}) => 'Завантаж застосунок CMFI Connect: ${url}';
+	@override String get shareInvite => 'Завантаж застосунок CMFI Connect';
 	@override String shareOnApp({required Object what}) => '${what} у CMFI Connect';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
 }
@@ -6588,7 +6588,7 @@ extension on TranslationsUk {
 			'app.name' => 'CMFI Connect',
 			'app.tagline' => 'Зростаємо разом, щодня.',
 			'app.languageName' => 'Українська',
-			'app.shareInvite' => ({required Object url}) => 'Завантаж застосунок CMFI Connect: ${url}',
+			'app.shareInvite' => 'Завантаж застосунок CMFI Connect',
 			'app.shareOnApp' => ({required Object what}) => '${what} у CMFI Connect',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
 			'common.retry' => 'Спробувати ще раз',

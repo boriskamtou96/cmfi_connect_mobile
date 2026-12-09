@@ -111,7 +111,7 @@ class _Translations$app$vi extends Translations$app$fr {
 	@override String get name => 'CMFI Connect';
 	@override String get tagline => 'Cùng nhau lớn lên mỗi ngày.';
 	@override String get languageName => 'Tiếng Việt';
-	@override String shareInvite({required Object url}) => 'Tải ứng dụng CMFI Connect nhé: ${url}';
+	@override String get shareInvite => 'Tải ứng dụng CMFI Connect nhé';
 	@override String shareOnApp({required Object what}) => '${what} trên CMFI Connect';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
 }
@@ -6087,7 +6087,7 @@ extension on TranslationsVi {
 			'app.name' => 'CMFI Connect',
 			'app.tagline' => 'Cùng nhau lớn lên mỗi ngày.',
 			'app.languageName' => 'Tiếng Việt',
-			'app.shareInvite' => ({required Object url}) => 'Tải ứng dụng CMFI Connect nhé: ${url}',
+			'app.shareInvite' => 'Tải ứng dụng CMFI Connect nhé',
 			'app.shareOnApp' => ({required Object what}) => '${what} trên CMFI Connect',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
 			'common.retry' => 'Thử lại',

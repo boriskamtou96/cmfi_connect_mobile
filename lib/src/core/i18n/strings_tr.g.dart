@@ -111,7 +111,7 @@ class _Translations$app$tr extends Translations$app$fr {
 	@override String get name => 'CMFI Connect';
 	@override String get tagline => 'Her gün birlikte büyüyoruz.';
 	@override String get languageName => 'Türkçe';
-	@override String shareInvite({required Object url}) => 'CMFI Connect uygulamasını indir: ${url}';
+	@override String get shareInvite => 'CMFI Connect uygulamasını indir';
 	@override String shareOnApp({required Object what}) => 'CMFI Connect\'te ${what}';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
 }
@@ -6254,7 +6254,7 @@ extension on TranslationsTr {
 			'app.name' => 'CMFI Connect',
 			'app.tagline' => 'Her gün birlikte büyüyoruz.',
 			'app.languageName' => 'Türkçe',
-			'app.shareInvite' => ({required Object url}) => 'CMFI Connect uygulamasını indir: ${url}',
+			'app.shareInvite' => 'CMFI Connect uygulamasını indir',
 			'app.shareOnApp' => ({required Object what}) => 'CMFI Connect\'te ${what}',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
 			'common.retry' => 'Tekrar dene',

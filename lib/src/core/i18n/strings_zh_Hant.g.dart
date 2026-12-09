@@ -48,6 +48,7 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	@override late final _Translations$auth$zh_Hant auth = _Translations$auth$zh_Hant._(_root);
 	@override late final _Translations$countries$zh_Hant countries = _Translations$countries$zh_Hant._(_root);
 	@override late final _Translations$nav$zh_Hant nav = _Translations$nav$zh_Hant._(_root);
+	@override late final _Translations$globalSearch$zh_Hant globalSearch = _Translations$globalSearch$zh_Hant._(_root);
 	@override late final _Translations$home$zh_Hant home = _Translations$home$zh_Hant._(_root);
 	@override late final _Translations$reports$zh_Hant reports = _Translations$reports$zh_Hant._(_root);
 	@override late final _Translations$reminder$zh_Hant reminder = _Translations$reminder$zh_Hant._(_root);
@@ -71,6 +72,7 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	@override late final _Translations$shortcuts$zh_Hant shortcuts = _Translations$shortcuts$zh_Hant._(_root);
 	@override late final _Translations$blocking$zh_Hant blocking = _Translations$blocking$zh_Hant._(_root);
 	@override late final _Translations$verses$zh_Hant verses = _Translations$verses$zh_Hant._(_root);
+	@override late final _Translations$bibleStudy$zh_Hant bibleStudy = _Translations$bibleStudy$zh_Hant._(_root);
 	@override late final _Translations$bible$zh_Hant bible = _Translations$bible$zh_Hant._(_root);
 	@override late final _Translations$profilePhoto$zh_Hant profilePhoto = _Translations$profilePhoto$zh_Hant._(_root);
 	@override late final _Translations$disciples$zh_Hant disciples = _Translations$disciples$zh_Hant._(_root);
@@ -83,6 +85,7 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	@override late final _Translations$meditation$zh_Hant meditation = _Translations$meditation$zh_Hant._(_root);
 	@override late final _Translations$memorize$zh_Hant memorize = _Translations$memorize$zh_Hant._(_root);
 	@override late final _Translations$souls$zh_Hant souls = _Translations$souls$zh_Hant._(_root);
+	@override late final _Translations$finances$zh_Hant finances = _Translations$finances$zh_Hant._(_root);
 	@override late final _Translations$fasts$zh_Hant fasts = _Translations$fasts$zh_Hant._(_root);
 	@override late final _Translations$received$zh_Hant received = _Translations$received$zh_Hant._(_root);
 	@override late final _Translations$update$zh_Hant update = _Translations$update$zh_Hant._(_root);
@@ -90,6 +93,7 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	@override late final _Translations$gamification$zh_Hant gamification = _Translations$gamification$zh_Hant._(_root);
 	@override late final _Translations$menu$zh_Hant menu = _Translations$menu$zh_Hant._(_root);
 	@override late final _Translations$me$zh_Hant me = _Translations$me$zh_Hant._(_root);
+	@override late final _Translations$invite$zh_Hant invite = _Translations$invite$zh_Hant._(_root);
 	@override late final _Translations$settings$zh_Hant settings = _Translations$settings$zh_Hant._(_root);
 	@override late final _Translations$reading$zh_Hant reading = _Translations$reading$zh_Hant._(_root);
 	@override late final _Translations$games$zh_Hant games = _Translations$games$zh_Hant._(_root);
@@ -109,6 +113,8 @@ class _Translations$app$zh_Hant extends Translations$app$zh {
 	@override String get tagline => '每天一起成長。';
 	@override String get languageName => '繁體中文';
 	@override String shareInvite({required Object url}) => '下載 CMFI Connect 應用程式：${url}';
+	@override String shareOnApp({required Object what}) => 'CMFI Connect 上的${what}';
+	@override String shareStores({required Object android, required Object ios}) => 'Android：${android}\niPhone：${ios}';
 }
 
 // Path: common
@@ -255,6 +261,27 @@ class _Translations$nav$zh_Hant extends Translations$nav$zh {
 	@override String get bible => '聖經';
 	@override String get games => '遊戲';
 	@override String get menu => '我';
+}
+
+// Path: globalSearch
+class _Translations$globalSearch$zh_Hant extends Translations$globalSearch$zh {
+	_Translations$globalSearch$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get open => '搜尋';
+	@override String get hint => '詩歌、經文、教導……';
+	@override String get tip => '搜尋整個應用程式：詩歌、聖經、教導、文件、活動、禱告事項和頁面。';
+	@override String get recent => '最近的搜尋';
+	@override String get clearRecent => '全部清除';
+	@override String removeRecent({required Object query}) => '移除「${query}」';
+	@override String get all => '全部';
+	@override late final _Translations$globalSearch$kinds$zh_Hant kinds = _Translations$globalSearch$kinds$zh_Hant._(_root);
+	@override String get seeAll => '查看全部';
+	@override String none({required Object query}) => '找不到「${query}」的相關結果。';
+	@override String get offline => '沒有網路：連線恢復後，這部分會再出現。';
+	@override String get offlineKept => '沒有網路：只顯示已下載的信息。';
 }
 
 // Path: home
@@ -504,6 +531,10 @@ class _Translations$more$zh_Hant extends Translations$more$zh {
 		other: '有 ${n} 天在沒有網路時儲存的內容還沒有送出。如果現在登出，這些內容將會遺失。',
 	);
 	@override String get logoutAnyway => '登出';
+	@override String get logoutSyncTitle => '尚未存到你的帳號';
+	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '有 ${n} 項變更（聖經、默想……）尚未存到你的帳號。下次你在這支手機登入時，就會送出。',
+	);
 	@override String get admin => '管理';
 	@override String get staff => '團隊與角色';
 	@override String get manageEvents => '管理活動';
@@ -556,6 +587,7 @@ class _Translations$authorities$zh_Hant extends Translations$authorities$zh {
 	@override String makeMakerText({required Object name}) => '${name} 會收到通知。';
 	@override String makeMakerTextFormer({required Object name, required Object former}) => '${name} 會收到通知。${former} 仍會留在你的屬靈領袖中。';
 	@override String madeMaker({required Object name}) => '${name} 現在是你的門徒訓練導師。';
+	@override late final _Translations$authorities$financeSharing$zh_Hant financeSharing = _Translations$authorities$financeSharing$zh_Hant._(_root);
 }
 
 // Path: members
@@ -630,6 +662,7 @@ class _Translations$hymns$zh_Hant extends Translations$hymns$zh {
 	@override String get changeBook => '更換詩歌本';
 	@override String get random => '隨機';
 	@override late final _Translations$hymns$lyrics$zh_Hant lyrics = _Translations$hymns$lyrics$zh_Hant._(_root);
+	@override late final _Translations$hymns$audio$zh_Hant audio = _Translations$hymns$audio$zh_Hant._(_root);
 }
 
 // Path: comingSoon
@@ -1074,9 +1107,43 @@ class _Translations$verses$zh_Hant extends Translations$verses$zh {
 	@override String photoN({required Object n}) => '圖片 ${n}';
 	@override String colorN({required Object n}) => '顏色 ${n}';
 	@override String get ownPhoto => '你的照片';
+	@override String get youversionImages => 'YouVersion 圖片';
+	@override String get youversionImage => 'YouVersion 圖片';
+	@override String youversionImageN({required Object n}) => 'YouVersion 圖片 ${n}';
 	@override String get style => '樣式';
 	@override String get styleQuote => '引文';
 	@override String get styleCard => '卡片';
+}
+
+// Path: bibleStudy
+class _Translations$bibleStudy$zh_Hant extends Translations$bibleStudy$zh {
+	_Translations$bibleStudy$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get study => '研讀';
+	@override String studyOf({required Object passage}) => '研讀 · ${passage}';
+	@override String get dictionary => '辭典';
+	@override String get original => '希臘文與希伯來文';
+	@override String get dictionaryTitle => '聖經辭典';
+	@override String get dictionaryHint => '人物、地名、字詞……';
+	@override String get dictionaryTip => '查詢聖經中的人物、地名或字詞：亞伯拉罕、耶路撒冷、恩典……';
+	@override String dictionaryNone({required Object query}) => '辭典中沒有「${query}」的條目。';
+	@override String dictionaryOf({required Object word}) => '聖經辭典：「${word}」';
+	@override String get noEntries => '辭典中沒有關於這些經文的條目。';
+	@override String get inEnglish => '條目目前為英文。';
+	@override String get dictionarySource => 'Easton\'s Bible Dictionary（1897，公共領域），經由 Theographic Bible Metadata（CC BY-SA 4.0）';
+	@override String get hebrew => '希伯來文';
+	@override String get greek => '希臘文';
+	@override String verseIn({required Object n, required Object language}) => '第 ${n} 節 · ${language}';
+	@override String get noOriginal => '這節經文沒有原文。';
+	@override String get tapWord => '點一個字詞查看釋義。';
+	@override String get glossesInEnglish => '逐字對照和釋義為英文。';
+	@override String get originalSource => '原文與文法解析：Berean Interlinear Bible（公共領域）';
+	@override String strong({required Object number}) => 'Strong ${number}';
+	@override String get lexiconMissing => '原文詞典中沒有這個字詞的條目。';
+	@override String get lexiconSource => '原文詞典：STEPBible.org / Tyndale House, Cambridge（CC BY 4.0）';
 }
 
 // Path: bible
@@ -1105,6 +1172,9 @@ class _Translations$bible$zh_Hant extends Translations$bible$zh {
 	);
 	@override String searchLimit({required Object n}) => '前 ${n} 節經文';
 	@override String get searchNeedsDownload => '若要在整本聖經中搜尋詞語，請先下載。你現在就可以輸入經文出處：「約翰福音 3:16」。';
+	@override String get searchThemes => '相關主題';
+	@override String get searchWords => '包含這些字詞';
+	@override String get searchThemesAll => '查看全部';
 	@override String open({required Object reference}) => '打開 ${reference}';
 	@override String get previous => '上一章';
 	@override String get next => '下一章';
@@ -1279,6 +1349,7 @@ class _Translations$disciples$zh_Hant extends Translations$disciples$zh {
 	@override String noReportDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '${n} 天沒有報告',
 	);
+	@override late final _Translations$disciples$finances$zh_Hant finances = _Translations$disciples$finances$zh_Hant._(_root);
 }
 
 // Path: weekStory
@@ -1397,6 +1468,9 @@ class _Translations$yearStory$zh_Hant extends Translations$yearStory$zh {
 	@override String get goalsLead => '你的目標';
 	@override String get goalsReached => '平均達成';
 	@override String bestMonth({required Object month, required Object percent}) => '你最棒的月份：${month} · ${percent}';
+	@override String get yearWordLead => '你的年度關鍵字';
+	@override late final _Translations$yearStory$yearWords$zh_Hant yearWords = _Translations$yearStory$yearWords$zh_Hant._(_root);
+	@override String yearWordGoals({required Object percent}) => '已達成 ${percent} 的目標';
 	@override String get summaryTitle => '我與神同在的一年';
 	@override String get statDays => '天已填寫';
 	@override String statStreak({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
@@ -1628,11 +1702,15 @@ class _Translations$teachings$zh_Hant extends Translations$teachings$zh {
 	@override String minutes({required Object n}) => '${n} 分鐘';
 	@override String hoursMinutes({required Object h, required Object m}) => '${h} 小時 ${m} 分';
 	@override String left({required Object time}) => '剩 ${time}';
+	@override String get fresh => '最新';
 	@override String get nowPlaying => '播放中';
 	@override String get resume => '繼續';
 	@override String get editions => '屆次';
 	@override String get allOfCategory => '所有信息';
 	@override String backToShelves({required Object name}) => '回到 ${name} 的各個分類';
+	@override String shelvesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '${n} 個分區',
+	);
 	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '${n} 屆',
 	);
@@ -1661,6 +1739,10 @@ class _Translations$teachings$zh_Hant extends Translations$teachings$zh {
 		other: '這 ${n} 篇信息已在你的手機上',
 	);
 	@override String get batchRemove => '移除';
+	@override String get batchShort => '下載';
+	@override String batchShortProgress({required Object done, required Object total}) => '${done} / ${total}';
+	@override String get batchOffline => '離線';
+	@override String get batchBusy => '另一個下載正在進行中';
 	@override String get batchRemoveTitle => '要從手機移除這些信息嗎？';
 	@override String batchRemoveText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '這 ${n} 篇信息將無法在沒有網路時播放。你可以再次下載。',
@@ -1716,6 +1798,7 @@ class _Translations$meditation$zh_Hant extends Translations$meditation$zh {
 	@override String get kept => '默想已保存';
 	@override String get undone => '已從你的報告中移除';
 	@override String get empty => '你的默想會顯示在這裡。';
+	@override String get openInBible => '在聖經中開啟';
 }
 
 // Path: memorize
@@ -1878,6 +1961,145 @@ class _Translations$souls$zh_Hant extends Translations$souls$zh {
 	@override String get prayerTitle => '為一個靈魂禱告';
 	@override String get prayerBody => '花一點時間，為今天的這個人禱告。';
 	@override String get prayerChannel => '為靈魂禱告';
+}
+
+// Path: finances
+class _Translations$finances$zh_Hant extends Translations$finances$zh {
+	_Translations$finances$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get reminderTitle => '你的財務回顧';
+	@override String get reminderBody => '這個月快結束了：花兩分鐘在神面前回顧一下吧。';
+	@override String get reminderChannel => '每月財務回顧';
+	@override String get title => '我的財務';
+	@override String get moreSubtitle => '十一奉獻、預算、儲蓄與債務';
+	@override String stepOf({required Object n, required Object total}) => '第 ${n} 步，共 ${total} 步';
+	@override String get next => '下一步';
+	@override String get commit => '我承諾';
+	@override String get committed => '你的承諾已儲存。願神堅固你！';
+	@override String get stepGive => '奉獻給神';
+	@override String get giveIntro => '我從所有收入中，把屬於神的歸還給神。';
+	@override String get tithe => '我獻上十分之一';
+	@override String get titheHint => '我所有收入的 10%';
+	@override String get offering => '我另外奉獻';
+	@override String get offeringHint => '在十一奉獻之外，照神放在我心裡的';
+	@override String get verseGive => '「萬軍之耶和華說：你們要將當納的十分之一全然送入倉庫……以此試試我。」';
+	@override String get verseGiveRef => '瑪拉基書 3:10';
+	@override String get stepSave => '儲蓄';
+	@override String get saveIntro => '每一筆收入，我都存下一部分。';
+	@override String get hasSavings => '我已經有儲蓄';
+	@override String get savingsStart => '目前已存下的金額';
+	@override String get savingsTarget => '收入中要儲蓄的比例';
+	@override String get noTarget => '暫時沒有';
+	@override String get verseSave => '「智慧人家中積蓄寶物膏油；愚昧人隨得來隨吞下。」';
+	@override String get verseSaveRef => '箴言 21:20';
+	@override String get stepDebts => '債務';
+	@override String get debtsIntro => '我一筆接一筆脫離債務，先還最小的。';
+	@override String get inDebt => '我目前有債務';
+	@override String get verseDebts => '「凡事都不可虧欠人，惟有彼此相愛要常以為虧欠。」';
+	@override String get verseDebtsRef => '羅馬書 13:8';
+	@override String get stepBudget => '預算與幣別';
+	@override String get budgetIntro => '每個月，我一個信封一個信封地規劃要花的錢。';
+	@override String get budget => '我每個月都做預算';
+	@override String get currency => '幣別';
+	@override String get currencyHint => '記下第一筆金額後就無法再更改。';
+	@override String get invalidAmount => '請輸入有效的金額。';
+	@override late final _Translations$finances$envelopes$zh_Hant envelopes = _Translations$finances$envelopes$zh_Hant._(_root);
+	@override String percent({required Object n}) => '${n}%';
+	@override String get income => '收入';
+	@override String get titheDue => '本月應獻的十分之一';
+	@override String get titheAhead => '十一奉獻：已提前';
+	@override String get titheGiven => '已獻的十分之一';
+	@override String get offeringGiven => '奉獻';
+	@override String get faithful => '在十一奉獻上忠心';
+	@override String left({required Object amount}) => '還剩 ${amount}';
+	@override String over({required Object amount}) => '超出 ${amount}';
+	@override String plannedTitle({required Object name}) => '「${name}」的預算';
+	@override String get plannedLabel => '本月預算金額';
+	@override String get addEnvelope => '新增信封';
+	@override String get envelopeName => '信封名稱';
+	@override String get savingsTitle => '儲蓄';
+	@override String savedThisMonth({required Object percent}) => '本月收入的 ${percent}';
+	@override String savingsGoal({required Object percent}) => '目標：${percent}';
+	@override String get savingsBalance => '總儲蓄';
+	@override String get entriesTitle => '紀錄';
+	@override String get noEntries => '本月沒有紀錄。點 + 記下一筆收入、十一奉獻或支出。';
+	@override String get addEntry => '記一筆';
+	@override String get editEntry => '編輯紀錄';
+	@override String get amount => '金額';
+	@override String get day => '日期';
+	@override String get envelope => '信封';
+	@override String get note => '備註（選填）';
+	@override String get deleteEntry => '刪除';
+	@override String get deleteConfirm => '要刪除這筆紀錄嗎？';
+	@override String get deleted => '紀錄已刪除';
+	@override String get added => '已記下！';
+	@override String get hide => '隱藏金額';
+	@override String get show => '顯示金額';
+	@override String lock({required Object method}) => '使用${method}鎖定';
+	@override String get lockedTitle => '你的財務已鎖定';
+	@override String get unlock => '解鎖';
+	@override String get unlockReason => '開啟你的財務';
+	@override String get reminder => '月底回顧提醒';
+	@override String get commitments => '我的承諾';
+	@override String get previousMonth => '上個月';
+	@override String get nextMonth => '下個月';
+	@override String get noEnvelope => '請先新增一個信封。';
+	@override late final _Translations$finances$kinds$zh_Hant kinds = _Translations$finances$kinds$zh_Hant._(_root);
+	@override String get debtsTitle => '債務';
+	@override String get debtsLeft => '尚待償還';
+	@override String nextDebt({required Object name}) => '下一筆要還：${name}';
+	@override String get noDebts => '沒有記錄任何債務。願神保守你自由！';
+	@override String get addDebt => '新增債務';
+	@override String get editDebt => '編輯債務';
+	@override String get creditor => '欠款對象';
+	@override String get debtAmount => '借款金額';
+	@override String get startedOn => '開始日期';
+	@override String get dueOn => '還款期限';
+	@override String get noDueOn => '無日期';
+	@override String get debtNote => '備註（選填）';
+	@override String get deleteDebt => '刪除債務';
+	@override String get deleteDebtConfirm => '要刪除這筆債務及其還款紀錄嗎？';
+	@override String get debtSaved => '債務已儲存';
+	@override String get pay => '記下一筆還款';
+	@override String payTitle({required Object name}) => '還款給 ${name}';
+	@override String get payLabel => '還款金額';
+	@override String paid({required Object paid, required Object amount}) => '已還 ${paid}，共 ${amount}';
+	@override String debtLeft({required Object amount}) => '還剩 ${amount}';
+	@override String dueBy({required Object date}) => '${date} 之前';
+	@override String closedDebts({required Object n}) => '已還清（${n}）';
+	@override String get debtClosed => '債務已還清！榮耀歸給神 🎉';
+	@override String get tooLarge => '這超過了尚待償還的金額。';
+	@override String get stepsTitle => '脫離債務的 6 個步驟';
+	@override String stepsDone({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '6 個步驟中已完成 ${n} 個',
+	);
+	@override late final _Translations$finances$debtSteps$zh_Hant debtSteps = _Translations$finances$debtSteps$zh_Hant._(_root);
+	@override String get flowTitle => '收入與支出';
+	@override String get flowIn => '收入';
+	@override String get flowOut => '支出';
+	@override String get flowGiven => '獻給神';
+	@override String get flowSpent => '已花費';
+	@override String get flowSaved => '已存下';
+	@override String get flowBalance => '本月結餘';
+	@override String get flowOver => '本月支出多於收入。';
+	@override String flowPlanned({required Object amount}) => '預算 ${amount}';
+	@override String get flowPlanHint => '你的計畫只是預留金額，並不會記錄任何東西：點「我的本月計畫」中的一行，記下你奉獻、花費或存下的錢。';
+	@override String get flowTrend => '最近幾個月';
+	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}：收入 ${incoming}，支出 ${outgoing}';
+	@override String get titheDoneTitle => '十分之一已全部獻上！';
+	@override String get amen => '阿們';
+	@override late final _Translations$finances$report$zh_Hant report = _Translations$finances$report$zh_Hant._(_root);
+	@override String get seeReport => '查看本月總結';
+	@override late final _Translations$finances$wisdom$zh_Hant wisdom = _Translations$finances$wisdom$zh_Hant._(_root);
+	@override late final _Translations$finances$categories$zh_Hant categories = _Translations$finances$categories$zh_Hant._(_root);
+	@override late final _Translations$finances$plan$zh_Hant plan = _Translations$finances$plan$zh_Hant._(_root);
+	@override late final _Translations$finances$envelopeForm$zh_Hant envelopeForm = _Translations$finances$envelopeForm$zh_Hant._(_root);
+	@override late final _Translations$finances$advice$zh_Hant advice = _Translations$finances$advice$zh_Hant._(_root);
+	@override late final _Translations$finances$categoryWords$zh_Hant categoryWords = _Translations$finances$categoryWords$zh_Hant._(_root);
+	@override late final _Translations$finances$export$zh_Hant export = _Translations$finances$export$zh_Hant._(_root);
 }
 
 // Path: fasts
@@ -2056,6 +2278,21 @@ class _Translations$me$zh_Hant extends Translations$me$zh {
 	@override String souls({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '${n} 人',
 	);
+}
+
+// Path: invite
+class _Translations$invite$zh_Hant extends Translations$invite$zh {
+	_Translations$invite$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get menuTitle => '邀請朋友';
+	@override String get menuSubtitle => '對方完成第一週後，雙方各得 1 個月 Premium';
+	@override String get renameWarning => '如果你更改它，你之前寄出的邀請連結將會失效。';
+	@override late final _Translations$invite$screen$zh_Hant screen = _Translations$invite$screen$zh_Hant._(_root);
+	@override late final _Translations$invite$field$zh_Hant field = _Translations$invite$field$zh_Hant._(_root);
+	@override String get alreadyMember => '你已經有帳號了：這個邀請是給新成員的。';
 }
 
 // Path: settings
@@ -2576,6 +2813,22 @@ class _Translations$auth$change$zh_Hant extends Translations$auth$change$zh {
 	@override String get wrongCurrent => '目前的密碼不正確。';
 }
 
+// Path: globalSearch.kinds
+class _Translations$globalSearch$kinds$zh_Hant extends Translations$globalSearch$kinds$zh {
+	_Translations$globalSearch$kinds$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get pages => '頁面';
+	@override String get bible => '聖經';
+	@override String get hymns => '詩歌';
+	@override String get teachings => '教導';
+	@override String get documents => '文件';
+	@override String get events => '活動';
+	@override String get prayer => '禱告事項';
+}
+
 // Path: reports.tabs
 class _Translations$reports$tabs$zh_Hant extends Translations$reports$tabs$zh {
 	_Translations$reports$tabs$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
@@ -2870,6 +3123,19 @@ class _Translations$authorities$sharing$zh_Hant extends Translations$authorities
 	@override String off({required Object name}) => '${name} 已看不到你的報告。';
 }
 
+// Path: authorities.financeSharing
+class _Translations$authorities$financeSharing$zh_Hant extends Translations$authorities$financeSharing$zh {
+	_Translations$authorities$financeSharing$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '分享我的財務總結';
+	@override String help({required Object name}) => '${name} 會以百分比和「是／否」看到你當月的總結：絕不會看到金額、支出或債主。';
+	@override String on({required Object name}) => '你的財務總結已分享給 ${name}。';
+	@override String off({required Object name}) => '${name} 已看不到你的財務總結。';
+}
+
 // Path: members.deleteAccount
 class _Translations$members$deleteAccount$zh_Hant extends Translations$members$deleteAccount$zh {
 	_Translations$members$deleteAccount$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
@@ -2999,6 +3265,22 @@ class _Translations$hymns$lyrics$zh_Hant extends Translations$hymns$lyrics$zh {
 	@override String get shareText => '分享文字';
 	@override String get copy => '複製';
 	@override String reference({required Object number, required Object title}) => '— 詩歌第 ${number} 首，${title}';
+}
+
+// Path: hymns.audio
+class _Translations$hymns$audio$zh_Hant extends Translations$hymns$audio$zh {
+	_Translations$hymns$audio$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get listen => '聆聽這首詩歌';
+	@override String get pause => '暫停';
+	@override String get resume => '繼續';
+	@override String get stop => '停止聆聽';
+	@override String get offline => '這首詩歌目前還無法在沒有網路時聆聽。聽過一次之後，就會保存在你的手機上。';
+	@override String get hasAudio => '可聆聽';
+	@override String get nowPlaying => '正在播放';
 }
 
 // Path: events.tabs
@@ -3834,6 +4116,36 @@ class _Translations$bible$v2$zh_Hant extends Translations$bible$v2$zh {
 	@override late final _Translations$bible$v2$aroundPage$zh_Hant aroundPage = _Translations$bible$v2$aroundPage$zh_Hant._(_root);
 }
 
+// Path: disciples.finances
+class _Translations$disciples$finances$zh_Hant extends Translations$disciples$finances$zh {
+	_Translations$disciples$finances$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '本月財務';
+	@override String commitments({required Object list}) => '承諾：${list}';
+	@override String get budget => '預算';
+	@override String get tithe => '十一奉獻';
+	@override String get offering => '奉獻';
+	@override String get separator => '、';
+}
+
+// Path: yearStory.yearWords
+class _Translations$yearStory$yearWords$zh_Hant extends Translations$yearStory$yearWords$zh {
+	_Translations$yearStory$yearWords$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get faithfulness => '忠心';
+	@override String get prayer => '禱告';
+	@override String get word => '神的話語';
+	@override String get consecration => '奉獻自己';
+	@override String get perseverance => '堅忍';
+	@override String get beginning => '新的開始';
+}
+
 // Path: seekFirst.shield
 class _Translations$seekFirst$shield$zh_Hant extends Translations$seekFirst$shield$zh {
 	_Translations$seekFirst$shield$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
@@ -3906,6 +4218,427 @@ class _Translations$souls$csv$zh_Hant extends Translations$souls$csv$zh {
 	@override String get stage => '階段';
 	@override String get next => '下次聯絡';
 	@override String get notes => '備註';
+}
+
+// Path: finances.envelopes
+class _Translations$finances$envelopes$zh_Hant extends Translations$finances$envelopes$zh {
+	_Translations$finances$envelopes$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => '住房';
+	@override String get food => '飲食';
+	@override String get transport => '交通';
+	@override String get health => '健康';
+	@override String get family => '家庭';
+	@override String get education => '教育';
+	@override String get other => '其他';
+	@override String get utilities => '帳單';
+	@override String get leisure => '外出';
+}
+
+// Path: finances.kinds
+class _Translations$finances$kinds$zh_Hant extends Translations$finances$kinds$zh {
+	_Translations$finances$kinds$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get income => '收入';
+	@override String get tithe => '十一奉獻';
+	@override String get offering => '奉獻';
+	@override String get expense => '支出';
+	@override String get saving => '儲蓄';
+	@override String get withdrawal => '提領';
+}
+
+// Path: finances.debtSteps
+class _Translations$finances$debtSteps$zh_Hant extends Translations$finances$debtSteps$zh {
+	_Translations$finances$debtSteps$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get list => '列出我所有的債務';
+	@override String get pray => '為每一筆債務禱告';
+	@override String get repent => '為導致負債的原因悔改';
+	@override String get means => '求神賜下還債的途徑';
+	@override String get plan => '規劃還款';
+	@override String get repay => '一筆接一筆還清債務';
+}
+
+// Path: finances.report
+class _Translations$finances$report$zh_Hant extends Translations$finances$report$zh {
+	_Translations$finances$report$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object month}) => '${month}總結';
+	@override String textTitle({required Object month}) => '我的財務總結 · ${month}';
+	@override String line({required Object label, required Object value}) => '${label}：${value}';
+	@override String get given => '獻給神';
+	@override String get faithful => '在十一奉獻上忠心';
+	@override String get offering => '奉獻';
+	@override String get savings => '儲蓄';
+	@override String get debts => '債務';
+	@override String get budget => '遵守預算';
+	@override String get yes => '是';
+	@override String get no => '否';
+	@override String get noIncome => '沒有收入';
+	@override String get noBudget => '沒有預算';
+	@override String savedYes({required Object percent}) => '是（${percent}）';
+	@override String get debtsDown => '正在減少';
+	@override String get debtsSame => '本月沒有還款';
+	@override String get noDebt => '沒有債務';
+	@override String get income => '收入';
+	@override String get tithe => '十一奉獻';
+	@override String get saved => '已存下';
+	@override String get withAmounts => '包含金額';
+	@override String get withAmountsHint => '關閉時，只分享百分比和「是／否」。';
+	@override String get share => '分享';
+	@override String get asImage => '以圖片';
+	@override String get asText => '以文字';
+	@override String get brand => 'CMFI Connect · 我的財務';
+	@override String closed({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '已還清 ${n} 筆',
+	);
+}
+
+// Path: finances.wisdom
+class _Translations$finances$wisdom$zh_Hant extends Translations$finances$wisdom$zh {
+	_Translations$finances$wisdom$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '理財智慧';
+	@override String get intro => '取自聖經和偉大作者、經過驗證的原則，以我們自己的話寫成：幫助你忠心奉獻、儲蓄、脫離債務並好好管理。';
+	@override String get today => '今日原則';
+	@override String todayLine({required Object title}) => '今天：${title}';
+	@override late final _Translations$finances$wisdom$themes$zh_Hant themes = _Translations$finances$wisdom$themes$zh_Hant._(_root);
+	@override String inspiredBy({required Object author}) => '靈感來自 ${author}';
+	@override String get inApp => '在應用程式中';
+	@override String get source => '經文：和合本';
+	@override List<String> get titles => [
+		'一切都屬於神',
+		'神為首',
+		'樂意地給',
+		'獻給神之後立刻存起來',
+		'應急的緩衝',
+		'積少成多',
+		'讓每一塊錢都有任務',
+		'量入為出',
+		'不再借新債',
+		'雪球法',
+		'知足',
+		'賺取、儲蓄、給予',
+	];
+	@override List<String> get texts => [
+		'你的錢不屬於你；你是它的管家。你所賺的是神託付給你的，每一筆支出都是奉祂名做的決定。用心管理金錢，本身就是敬拜。',
+		'收入進來的那天，先把十分之一分出來，在房租之前，在採買之前。我們先給的，顯明我們信靠誰；從剩下的給，往往最後就不夠了。',
+		'神看的是心，多於金額。美國實業家 R. G. LeTourneau 最後把收入的 90% 奉獻出去；他常說神的鏟子比他的更大。像撒種一樣，慷慨地給吧。',
+		'《巴比倫最富有的人》的第一個祕訣：你賺的每一分錢都要有一部分留給自己。在獻給神之後、花錢之前，先從每筆收入存下固定的比例。剩下的會被花掉；存下的會增長。',
+		'車子故障、生病、喪事：意外總會來。一點一點地存下一個月的開銷，再存到三個月。有了這個緩衝，意外就不會再變成債務。',
+		'班傑明・富蘭克林寫道：「小心小額開銷；小小的漏洞能使大船沉沒。」每天一杯咖啡、一個沒用的訂閱……反過來，每週存下一小筆錢。兩者都會累積。',
+		'在月初之前，就讓每一塊錢都有任務：十一奉獻、儲蓄、住房、飲食……直到沒有一塊錢沒有用途。預算不是監獄：而是頭腦清醒時預先做好的決定。',
+		'大多數富裕的人過得比你想像的更簡樸：他們長期花得比賺得少，也不想讓人印象深刻。不要照別人的生活方式定你的生活水準，而要按你所領受的。',
+		'借貸的人為放債的人做工。先從不再增加債務開始：不借新貸款，不買先享受後付款的東西。挖得更深是爬不出坑的。',
+		'把債務從最小到最大列出來。每一筆都付最低還款額，其餘的全部用來還最小的那筆。還清之後，把原本還它的錢加到下一筆：雪球越滾越大，每一次勝利都激勵下一次。',
+		'知足不是擁有一切，而是對神今天所賜的感到平安。Jeremiah Burroughs 稱它為「稀有的珍寶」：它使你不被那些承諾幸福的消費綑綁，也保護你遠離偷走幸福的債務。',
+		'約翰・衛斯理用三條原則總結金錢的使用：誠實地盡力賺取；不浪費地盡力儲蓄；盡力給予。殷勤工作滋養另外兩者。',
+	];
+	@override List<String> get practices => [
+		'記下每一筆：這是你作管家的報告。',
+		'一記下收入，應獻的十分之一就會出現：先把它獻上，再做其他事。',
+		'也記下你的奉獻：它們會計入你的每月總結。',
+		'在「我的承諾」中設定儲蓄目標，並把每筆存下的錢記為「儲蓄」。',
+		'把這個緩衝當作你的第一筆儲蓄，只在真正緊急時才動用（「提領」）。',
+		'看看「收入與支出」中的「已花費」：小筆的金額會累積成大數目。',
+		'月初時給每個信封一個金額；下個月會沿用。',
+		'讓「本月結餘」保持在零以上。',
+		'在「債務」中勾選 6 個步驟的第一步：「列出我所有的債務」。',
+		'在「債務」中最小的排在最前面：記下你的每一筆還款。',
+		'要買不在任何信封裡的東西之前，先等一天並禱告。',
+		'每個月打開你的總結：奉獻、儲蓄和花費都在同一頁上。',
+	];
+	@override List<String> get verses => [
+		'「地和其中所充滿的，世界和住在其間的，都屬耶和華。」',
+		'「你要以財物和一切初熟的土產尊榮耶和華……」',
+		'「各人要隨本心所酌定的，不要作難，不要勉強，因為捐得樂意的人是神所喜愛的。」',
+		'「智慧人家中積蓄寶物膏油；愚昧人隨得來隨吞下。」',
+		'「螞蟻是無力之類，卻在夏天預備糧食……」',
+		'「不勞而得之財必然消耗；勤勞積蓄的，必見加增。」',
+		'「你們哪一個要蓋一座樓，不先坐下算計花費，能蓋成不能呢？」',
+		'「於是對眾人說：你們要謹慎自守，免去一切的貪心；因為人的生命不在乎家道豐富。」',
+		'「富戶管轄窮人；欠債的是債主的僕人。」',
+		'「惡人借貸而不償還；義人卻恩待人，並且施捨。」',
+		'「然而，敬虔加上知足的心便是大利了。」',
+		'「手懶的，要受貧窮；手勤的，卻要富足。」',
+	];
+	@override List<String> get refs => [
+		'詩篇 24:1',
+		'箴言 3:9',
+		'哥林多後書 9:7',
+		'箴言 21:20',
+		'箴言 30:25',
+		'箴言 13:11',
+		'路加福音 14:28',
+		'路加福音 12:15',
+		'箴言 22:7',
+		'詩篇 37:21',
+		'提摩太前書 6:6',
+		'箴言 10:4',
+	];
+}
+
+// Path: finances.categories
+class _Translations$finances$categories$zh_Hant extends Translations$finances$categories$zh {
+	_Translations$finances$categories$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => '住房';
+	@override String get food => '飲食';
+	@override String get transport => '交通';
+	@override String get utilities => '帳單';
+	@override String get health => '健康';
+	@override String get education => '教育與孩子';
+	@override String get family => '家庭與支援';
+	@override String get clothing => '服飾';
+	@override String get leisure => '外出與休閒';
+	@override String get other => '其他';
+}
+
+// Path: finances.plan
+class _Translations$finances$plan$zh_Hant extends Translations$finances$plan$zh {
+	_Translations$finances$plan$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '我的本月計畫';
+	@override String get noIncome => '記下你的收入：計畫會自動填好。';
+	@override String get fixed => '固定';
+	@override String toGive({required Object amount}) => '應奉獻：${amount}';
+	@override String get given => '已奉獻';
+	@override String carried({required Object amount}) => '其中 ${amount} 從上月轉入';
+	@override String toSave({required Object amount}) => '應存下：${amount}';
+	@override String get saved => '已存下';
+	@override String get choosePercent => '選擇百分比';
+	@override String get nothingPlanned => '本月沒有任何規劃';
+	@override String get paid => '已支付';
+	@override String get unassigned => '未分配';
+	@override String overIncome({required Object amount}) => '你的規劃比收入多出 ${amount}。';
+	@override String get advised => '建議計畫';
+	@override String get aboveBenchmark => '高於參考值';
+	@override String get titheToGive => '本月應獻';
+	@override String get planned => '預算';
+	@override String get spent => '已花費';
+	@override String get left => '剩餘';
+	@override String note({required Object amount}) => '記下 ${amount}';
+	@override String get noteAmount => '記下金額';
+	@override String get editEnvelope => '編輯信封';
+	@override String get changePercent => '更改百分比';
+	@override String get changeMonth => '更改本月金額';
+	@override String get backToAuto => '恢復自動金額';
+	@override String get adjustedHint => '金額僅在本月更改';
+	@override String autoHint({required Object percent}) => '本月收入的 ${percent}';
+	@override String get fixedHint => '每月固定金額';
+	@override String get manualHint => '每月手動規劃';
+	@override String get titheHint => '永遠是收入的十分之一';
+	@override String get offeringTitle => '你的奉獻';
+	@override String get savingTitle => '你的儲蓄';
+	@override String get percentLabel => '收入的百分比';
+	@override String percentWorth({required Object amount}) => '本月即 ${amount}';
+	@override String get percentFromGoal => '依據你報告中的「奉獻」目標建議';
+	@override String get percentInvalid => '介於 0 到 100 之間。';
+	@override String get percentSaved => '百分比已儲存';
+	@override String get monthSaved => '本月金額已儲存';
+}
+
+// Path: finances.envelopeForm
+class _Translations$finances$envelopeForm$zh_Hant extends Translations$finances$envelopeForm$zh {
+	_Translations$finances$envelopeForm$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String menu({required Object name}) => '「${name}」的選項';
+	@override String get edit => '編輯';
+	@override String get remove => '刪除';
+	@override String get addTitle => '新信封';
+	@override String get editTitle => '編輯信封';
+	@override String get nameRequired => '請為信封命名。';
+	@override String get category => '類別';
+	@override String get suggested => '依名稱建議';
+	@override String get share => '每月規劃';
+	@override String get sharePercent => '收入的 %';
+	@override String get shareFixed => '固定金額';
+	@override String get shareManual => '手動';
+	@override String get percentInvalid => '介於 1 到 100 之間。';
+	@override String get amountLabel => '每月金額';
+	@override String get manualHint => '每個月由你自己填寫規劃金額。';
+	@override String get noIncomeWorth => '金額每月會隨你的收入而定。';
+	@override String get archive => '刪除信封';
+	@override String archiveConfirm({required Object name}) => '要刪除「${name}」嗎？';
+	@override String get archiveText => '已記下的支出仍保留在各自的月份。之後不會再提供這個信封。';
+	@override String get archived => '信封已刪除';
+	@override String get saved => '信封已儲存';
+	@override String get pastHint => '過去的月份保留原本的規劃。';
+}
+
+// Path: finances.advice
+class _Translations$finances$advice$zh_Hant extends Translations$finances$advice$zh {
+	_Translations$finances$advice$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String benchmarkMax({required Object percent}) => '參考值：最多為收入的 ${percent}。';
+	@override String benchmarkRange({required Object low, required Object high}) => '參考值：收入的 ${low} 到 ${high}。';
+	@override String benchmarkWants({required Object percent}) => '參考值：所有想要的（外出、服飾）最多 ${percent}。';
+	@override String get benchmarkFood => '通常為收入的 10% 到 15%；收入較少時會更高。';
+	@override String get sourceRamsey => '來源：Ramsey Solutions。';
+	@override String get sourceHousing => '來源：Ramsey Solutions。超過 30% 的家庭被稱為「成本負擔過重」（美國 HUD 標準）。';
+	@override String get sourceWants => '來源：E. Warren 與 A. Warren Tyagi 的 50/30/20 法則，《All Your Worth》（2005）。';
+	@override String get sourceFood => '常見的參考值，沒有單一來源。';
+	@override String get disclaimer => '這些是作者們（多數來自北美）提出的參考值：請依你的實際情況調整。';
+	@override String get give => '奉獻';
+	@override String get save => '儲蓄';
+	@override String get live => '生活';
+	@override String benchmark({required Object percent}) => '參考值 ${percent}';
+	@override String needsWants({required Object needs, required Object wants}) => '生活費：${needs} 用於需要，${wants} 用於想要（外出、服飾）。';
+	@override String get rule503020 => '50/30/20 參考值：50% 用於需要，30% 用於想要，20% 用於儲蓄。';
+	@override String get rule101080 => '10 · 10 · 80 參考值：奉獻 10%，儲蓄 10%，用 80% 生活。';
+	@override String saveMore({required Object percent}) => '你規劃的儲蓄少於 ${percent}：哪怕多跨出一小步也有意義。';
+	@override String get understand => '了解這些參考值';
+	@override String get offerTitle => '為你的收入提供建議計畫？';
+	@override String get offerText => '依照公認的參考值，把你的收入分配到各個信封。套用前你可以隨意修改。';
+	@override String get offerSee => '查看建議計畫';
+	@override String get offerLater => '稍後';
+	@override String get advisedIntro => '這是分配本月全部收入的一種方式。隨意修改，然後套用。';
+	@override String get total => '總計';
+	@override String over100({required Object percent}) => '總計超過 100%：請減少 ${percent}。';
+	@override String get apply => '套用';
+	@override String get applied => '計畫已套用';
+	@override String get needIncome => '建議計畫會分配本月收入：請先記下你的收入。';
+	@override String get noteIncome => '記下我的收入';
+	@override String fixedKept({required Object amount}) => '保留固定金額：${amount}';
+	@override String percentFor({required Object name}) => '百分比：${name}';
+}
+
+// Path: finances.categoryWords
+class _Translations$finances$categoryWords$zh_Hant extends Translations$finances$categoryWords$zh {
+	_Translations$finances$categoryWords$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override List<String> get housing => [
+		'房租',
+		'租金',
+		'房子',
+		'住房',
+		'公寓',
+		'房貸',
+		'住宿',
+	];
+	@override List<String> get food => [
+		'飲食',
+		'食物',
+		'伙食',
+		'買菜',
+		'菜錢',
+		'餐費',
+		'超市',
+	];
+	@override List<String> get transport => [
+		'交通',
+		'計程車',
+		'油錢',
+		'加油',
+		'車費',
+		'公車',
+		'捷運',
+		'車',
+	];
+	@override List<String> get utilities => [
+		'帳單',
+		'電費',
+		'水費',
+		'電話',
+		'網路',
+		'瓦斯',
+		'手機',
+	];
+	@override List<String> get health => [
+		'健康',
+		'醫療',
+		'藥',
+		'醫院',
+		'藥局',
+		'看病',
+	];
+	@override List<String> get education => [
+		'學校',
+		'學費',
+		'教育',
+		'孩子',
+		'小孩',
+		'書',
+		'補習',
+		'課程',
+	];
+	@override List<String> get family => [
+		'家庭',
+		'家人',
+		'父母',
+		'親戚',
+		'孝親',
+	];
+	@override List<String> get clothing => [
+		'衣服',
+		'服飾',
+		'鞋',
+		'穿著',
+	];
+	@override List<String> get leisure => [
+		'外出',
+		'休閒',
+		'娛樂',
+		'餐廳',
+		'電影',
+		'旅遊',
+		'度假',
+		'咖啡',
+	];
+}
+
+// Path: finances.export
+class _Translations$finances$export$zh_Hant extends Translations$finances$export$zh {
+	_Translations$finances$export$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '匯出為 PDF';
+	@override String get tileText => '週、月或年';
+	@override String get screenTitle => '匯出我的財務報表';
+	@override String get week => '週';
+	@override String get month => '月';
+	@override String get year => '年';
+	@override String get previous => '上一期';
+	@override String get next => '下一期';
+	@override String get amountsHint => 'PDF 一定會包含你的金額：這是你的文件。';
+	@override String get missing => '這段期間有一個月份無法讀取。有網路時請再試一次。';
+	@override String get empty => '這段期間沒有紀錄。';
+	@override String entriesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '${n} 筆紀錄',
+	);
+	@override late final _Translations$finances$export$doc$zh_Hant doc = _Translations$finances$export$doc$zh_Hant._(_root);
 }
 
 // Path: journey.groups
@@ -4099,6 +4832,49 @@ class _Translations$gamification$collective$zh_Hant extends Translations$gamific
 	);
 	@override String get noDisciples => '這條路也是一起走的：當你陪伴門徒時，他們本週的旅程會顯示在這裡，不會顯示姓名。';
 	@override String get anonymous => '這是整個團體的總數，沒有姓名，也沒有排名。';
+}
+
+// Path: invite.screen
+class _Translations$invite$screen$zh_Hant extends Translations$invite$screen$zh {
+	_Translations$invite$screen$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '邀請朋友';
+	@override String get discipleTitle => '邀請門徒';
+	@override String get headline => '帶你的弟兄姊妹一起來';
+	@override String get reward => '他們在第一個月填寫 7 份報告後，你和他們都能獲得 1 個月 Premium。每年最多可獲贈 12 個月。';
+	@override String get discipleHeadline => '陪伴一位新門徒';
+	@override String get discipleText => '你未來的門徒用這個連結註冊：他會向你發出門徒訓練導師的請求，你只要點一下就能接受。在他的第一週之後，你們各得一個月 Premium。';
+	@override String get toDisciple => '正在陪伴某人嗎？傳送你的門徒訓練導師連結';
+	@override String get shareButton => '分享我的連結';
+	@override String share({required Object link}) => '我邀請你使用 CMFI Connect，這是團契的應用程式，讓你每天記錄與神同行的腳蹤。用我的連結註冊：${link}';
+	@override String discipleShare({required Object link}) => '我邀請你使用 CMFI Connect，好讓我能陪伴你與神同行。用這個連結註冊，並選擇我作你的門徒訓練導師：${link}';
+	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '已邀請 ${n} 人',
+	);
+	@override String active({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '${n} 人已完成第一週',
+	);
+	@override String months({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '今年已獲得 ${n} 個月，上限 ${max} 個月',
+	);
+}
+
+// Path: invite.field
+class _Translations$invite$field$zh_Hant extends Translations$invite$field$zh {
+	_Translations$invite$field$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => '誰邀請了你？';
+	@override String get hint => '對方的使用者名稱，例如 paul.ngono';
+	@override String found({required Object name}) => '由 ${name} 邀請';
+	@override String get unknown => '找不到這個使用者名稱';
+	@override String disciple({required Object name}) => '${name} 成為我的門徒訓練導師 · 他會看到我的報告';
+	@override String request({required Object name}) => '${name} 將收到你的請求。';
 }
 
 // Path: games.journey
@@ -4636,6 +5412,42 @@ class _Translations$bible$v2$aroundPage$zh_Hant extends Translations$bible$v2$ar
 	);
 	@override String get review => '複習';
 	@override String get learn => '背下來';
+}
+
+// Path: finances.wisdom.themes
+class _Translations$finances$wisdom$themes$zh_Hant extends Translations$finances$wisdom$themes$zh {
+	_Translations$finances$wisdom$themes$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get all => '全部';
+	@override String get heart => '心態';
+	@override String get give => '奉獻';
+	@override String get save => '儲蓄';
+	@override String get spend => '花費';
+	@override String get debt => '債務';
+}
+
+// Path: finances.export.doc
+class _Translations$finances$export$doc$zh_Hant extends Translations$finances$export$doc$zh {
+	_Translations$finances$export$doc$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '財務報表';
+	@override String get summary => '摘要';
+	@override String get ztf => 'ZTF 表 · 財務';
+	@override String get plan => '計畫與實際';
+	@override String get byEnvelope => '各信封的花費';
+	@override String get savingsDebts => '儲蓄與債務';
+	@override String get debtsRepaid => '本期已還款';
+	@override String get byMonth => '逐月';
+	@override String get monthColumn => '月份';
+	@override String get total => '總計';
+	@override String get kind => '類型';
+	@override String get detail => '明細';
 }
 
 // Path: journey.steps.firstReport
@@ -5277,6 +6089,8 @@ extension on TranslationsZhHant {
 			'app.tagline' => '每天一起成長。',
 			'app.languageName' => '繁體中文',
 			'app.shareInvite' => ({required Object url}) => '下載 CMFI Connect 應用程式：${url}',
+			'app.shareOnApp' => ({required Object what}) => 'CMFI Connect 上的${what}',
+			'app.shareStores' => ({required Object android, required Object ios}) => 'Android：${android}\niPhone：${ios}',
 			'common.retry' => '再試一次',
 			'common.cancel' => '取消',
 			'common.save' => '儲存',
@@ -5482,6 +6296,24 @@ extension on TranslationsZhHant {
 			'nav.bible' => '聖經',
 			'nav.games' => '遊戲',
 			'nav.menu' => '我',
+			'globalSearch.open' => '搜尋',
+			'globalSearch.hint' => '詩歌、經文、教導……',
+			'globalSearch.tip' => '搜尋整個應用程式：詩歌、聖經、教導、文件、活動、禱告事項和頁面。',
+			'globalSearch.recent' => '最近的搜尋',
+			'globalSearch.clearRecent' => '全部清除',
+			'globalSearch.removeRecent' => ({required Object query}) => '移除「${query}」',
+			'globalSearch.all' => '全部',
+			'globalSearch.kinds.pages' => '頁面',
+			'globalSearch.kinds.bible' => '聖經',
+			'globalSearch.kinds.hymns' => '詩歌',
+			'globalSearch.kinds.teachings' => '教導',
+			'globalSearch.kinds.documents' => '文件',
+			'globalSearch.kinds.events' => '活動',
+			'globalSearch.kinds.prayer' => '禱告事項',
+			'globalSearch.seeAll' => '查看全部',
+			'globalSearch.none' => ({required Object query}) => '找不到「${query}」的相關結果。',
+			'globalSearch.offline' => '沒有網路：連線恢復後，這部分會再出現。',
+			'globalSearch.offlineKept' => '沒有網路：只顯示已下載的信息。',
 			'home.greeting' => ({required Object name}) => '${name}，你好',
 			'home.greetingNoName' => '你好',
 			'home.progress' => ({required Object filled, required Object total}) => '${filled} / ${total}',
@@ -5765,6 +6597,8 @@ extension on TranslationsZhHant {
 			'newItem.measuresKept' => '衡量的內容不能更改：已填寫的日子會保留原樣。',
 			'more.title' => '更多',
 			'more.editProfile' => '編輯我的個人資料',
+			_ => null,
+		} ?? switch (path) {
 			'more.community' => '團契',
 			'more.events' => '活動',
 			'more.reports' => '每日報告',
@@ -5785,8 +6619,8 @@ extension on TranslationsZhHant {
 			'more.logoutPendingTitle' => '尚未送出的日子',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '有 ${n} 天在沒有網路時儲存的內容還沒有送出。如果現在登出，這些內容將會遺失。', ), 
 			'more.logoutAnyway' => '登出',
-			_ => null,
-		} ?? switch (path) {
+			'more.logoutSyncTitle' => '尚未存到你的帳號',
+			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '有 ${n} 項變更（聖經、默想……）尚未存到你的帳號。下次你在這支手機登入時，就會送出。', ), 
 			'more.admin' => '管理',
 			'more.staff' => '團隊與角色',
 			'more.manageEvents' => '管理活動',
@@ -5850,6 +6684,10 @@ extension on TranslationsZhHant {
 			'authorities.makeMakerText' => ({required Object name}) => '${name} 會收到通知。',
 			'authorities.makeMakerTextFormer' => ({required Object name, required Object former}) => '${name} 會收到通知。${former} 仍會留在你的屬靈領袖中。',
 			'authorities.madeMaker' => ({required Object name}) => '${name} 現在是你的門徒訓練導師。',
+			'authorities.financeSharing.title' => '分享我的財務總結',
+			'authorities.financeSharing.help' => ({required Object name}) => '${name} 會以百分比和「是／否」看到你當月的總結：絕不會看到金額、支出或債主。',
+			'authorities.financeSharing.on' => ({required Object name}) => '你的財務總結已分享給 ${name}。',
+			'authorities.financeSharing.off' => ({required Object name}) => '${name} 已看不到你的財務總結。',
 			'members.username' => '使用者名稱',
 			'members.usernameHint' => '名.姓',
 			'members.usernameHelp' => '其他成員會用它來找到你。',
@@ -5964,6 +6802,13 @@ extension on TranslationsZhHant {
 			'hymns.lyrics.shareText' => '分享文字',
 			'hymns.lyrics.copy' => '複製',
 			'hymns.lyrics.reference' => ({required Object number, required Object title}) => '— 詩歌第 ${number} 首，${title}',
+			'hymns.audio.listen' => '聆聽這首詩歌',
+			'hymns.audio.pause' => '暫停',
+			'hymns.audio.resume' => '繼續',
+			'hymns.audio.stop' => '停止聆聽',
+			'hymns.audio.offline' => '這首詩歌目前還無法在沒有網路時聆聽。聽過一次之後，就會保存在你的手機上。',
+			'hymns.audio.hasAudio' => '可聆聽',
+			'hymns.audio.nowPlaying' => '正在播放',
 			'comingSoon.badge' => '即將推出',
 			'comingSoon.backHome' => '回到首頁',
 			'events.title' => '活動',
@@ -6266,6 +7111,8 @@ extension on TranslationsZhHant {
 			'premium.end.dayTitle' => '你的 Premium 明天到期',
 			'premium.end.dayBody' => '現在就延長，什麼都不會流失：新的期間會接在後面。',
 			'premium.end.renewTitle' => '你的 Premium 即將續訂',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => '${date} 會有一筆付款請求傳到你的手機：請輸入密碼核准，就能繼續使用。',
 			'premium.nudge.title' => '記錄你的屬靈旅程',
 			'premium.nudge.text' => '你與神同在的一年、目標的進展，還有主畫面小工具。',
@@ -6299,8 +7146,6 @@ extension on TranslationsZhHant {
 			'premium.welcome.statsText' => '看它們週復一週的成長。',
 			'premium.welcome.offlineText' => '隨處聆聽信息。',
 			'premium.welcome.supportText' => '應用程式為整個團契而存在、成長。',
-			_ => null,
-		} ?? switch (path) {
 			'homeWidget.title' => '今天',
 			'homeWidget.done' => '已完成',
 			'homeWidget.todo' => '待填寫',
@@ -6710,9 +7555,34 @@ extension on TranslationsZhHant {
 			'verses.photoN' => ({required Object n}) => '圖片 ${n}',
 			'verses.colorN' => ({required Object n}) => '顏色 ${n}',
 			'verses.ownPhoto' => '你的照片',
+			'verses.youversionImages' => 'YouVersion 圖片',
+			'verses.youversionImage' => 'YouVersion 圖片',
+			'verses.youversionImageN' => ({required Object n}) => 'YouVersion 圖片 ${n}',
 			'verses.style' => '樣式',
 			'verses.styleQuote' => '引文',
 			'verses.styleCard' => '卡片',
+			'bibleStudy.study' => '研讀',
+			'bibleStudy.studyOf' => ({required Object passage}) => '研讀 · ${passage}',
+			'bibleStudy.dictionary' => '辭典',
+			'bibleStudy.original' => '希臘文與希伯來文',
+			'bibleStudy.dictionaryTitle' => '聖經辭典',
+			'bibleStudy.dictionaryHint' => '人物、地名、字詞……',
+			'bibleStudy.dictionaryTip' => '查詢聖經中的人物、地名或字詞：亞伯拉罕、耶路撒冷、恩典……',
+			'bibleStudy.dictionaryNone' => ({required Object query}) => '辭典中沒有「${query}」的條目。',
+			'bibleStudy.dictionaryOf' => ({required Object word}) => '聖經辭典：「${word}」',
+			'bibleStudy.noEntries' => '辭典中沒有關於這些經文的條目。',
+			'bibleStudy.inEnglish' => '條目目前為英文。',
+			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary（1897，公共領域），經由 Theographic Bible Metadata（CC BY-SA 4.0）',
+			'bibleStudy.hebrew' => '希伯來文',
+			'bibleStudy.greek' => '希臘文',
+			'bibleStudy.verseIn' => ({required Object n, required Object language}) => '第 ${n} 節 · ${language}',
+			'bibleStudy.noOriginal' => '這節經文沒有原文。',
+			'bibleStudy.tapWord' => '點一個字詞查看釋義。',
+			'bibleStudy.glossesInEnglish' => '逐字對照和釋義為英文。',
+			'bibleStudy.originalSource' => '原文與文法解析：Berean Interlinear Bible（公共領域）',
+			'bibleStudy.strong' => ({required Object number}) => 'Strong ${number}',
+			'bibleStudy.lexiconMissing' => '原文詞典中沒有這個字詞的條目。',
+			'bibleStudy.lexiconSource' => '原文詞典：STEPBible.org / Tyndale House, Cambridge（CC BY 4.0）',
 			'bible.title' => '聖經',
 			'bible.books' => '書卷',
 			'bible.oldTestament' => '舊約',
@@ -6728,6 +7598,9 @@ extension on TranslationsZhHant {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 節經文', ), 
 			'bible.searchLimit' => ({required Object n}) => '前 ${n} 節經文',
 			'bible.searchNeedsDownload' => '若要在整本聖經中搜尋詞語，請先下載。你現在就可以輸入經文出處：「約翰福音 3:16」。',
+			'bible.searchThemes' => '相關主題',
+			'bible.searchWords' => '包含這些字詞',
+			'bible.searchThemesAll' => '查看全部',
 			'bible.open' => ({required Object reference}) => '打開 ${reference}',
 			'bible.previous' => '上一章',
 			'bible.next' => '下一章',
@@ -6752,6 +7625,8 @@ extension on TranslationsZhHant {
 			'bible.highlights' => '已標記',
 			'bible.noFavorites' => '點一節經文，再點「收藏到我的經文」，就能在這裡找到它。',
 			'bible.noHighlights' => '點一節經文，再選一種顏色，就能標記它。',
+			_ => null,
+		} ?? switch (path) {
 			'bible.tapHint' => '點一節經文，即可標記、收藏、複製或分享。',
 			'bible.highlight' => ({required Object color}) => '標記為${color}',
 			'bible.colors.yellow' => '黃色',
@@ -6813,8 +7688,6 @@ extension on TranslationsZhHant {
 			'bible.listen.previousChapter' => '上一章',
 			'bible.listen.nextChapter' => '下一章',
 			'bible.listen.play' => '播放',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.pause' => '暫停',
 			'bible.listen.creditHint' => '打開 Trésorsonore 網站',
 			'bible.listen.progress' => '本章進度',
@@ -7057,6 +7930,12 @@ extension on TranslationsZhHant {
 			'disciples.withGoals' => ({required Object items, required Object percent}) => '${items} · 目標 ${percent} %',
 			'disciples.noReportDay' => ({required Object date}) => '${date} · 沒有報告',
 			'disciples.noReportDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 天沒有報告', ), 
+			'disciples.finances.title' => '本月財務',
+			'disciples.finances.commitments' => ({required Object list}) => '承諾：${list}',
+			'disciples.finances.budget' => '預算',
+			'disciples.finances.tithe' => '十一奉獻',
+			'disciples.finances.offering' => '奉獻',
+			'disciples.finances.separator' => '、',
 			'weekStory.title' => '你與神同在的一週',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} 到 ${to}',
 			'weekStory.intro' => '回顧你這週與主同行的點點滴滴。',
@@ -7121,6 +8000,14 @@ extension on TranslationsZhHant {
 			'yearStory.goalsLead' => '你的目標',
 			'yearStory.goalsReached' => '平均達成',
 			'yearStory.bestMonth' => ({required Object month, required Object percent}) => '你最棒的月份：${month} · ${percent}',
+			'yearStory.yearWordLead' => '你的年度關鍵字',
+			'yearStory.yearWords.faithfulness' => '忠心',
+			'yearStory.yearWords.prayer' => '禱告',
+			'yearStory.yearWords.word' => '神的話語',
+			'yearStory.yearWords.consecration' => '奉獻自己',
+			'yearStory.yearWords.perseverance' => '堅忍',
+			'yearStory.yearWords.beginning' => '新的開始',
+			'yearStory.yearWordGoals' => ({required Object percent}) => '已達成 ${percent} 的目標',
 			'yearStory.summaryTitle' => '我與神同在的一年',
 			'yearStory.statDays' => '天已填寫',
 			'yearStory.statStreak' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '天連續，你的紀錄', ), 
@@ -7252,6 +8139,8 @@ extension on TranslationsZhHant {
 			'biblePlan.customDays' => '天數',
 			'biblePlan.customDaysHint' => '1 到 730 天',
 			'biblePlan.endsOn' => ({required Object date}) => '結束於 ${date}',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => '計畫從 ${date} 開始。',
 			'biblePlan.start' => '開始計畫',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => '第 ${day} 天，共 ${total} 天',
@@ -7319,16 +8208,16 @@ extension on TranslationsZhHant {
 			'teachings.minutes' => ({required Object n}) => '${n} 分鐘',
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} 小時 ${m} 分',
 			'teachings.left' => ({required Object time}) => '剩 ${time}',
+			'teachings.fresh' => '最新',
 			'teachings.nowPlaying' => '播放中',
 			'teachings.resume' => '繼續',
 			'teachings.editions' => '屆次',
 			'teachings.allOfCategory' => '所有信息',
 			'teachings.backToShelves' => ({required Object name}) => '回到 ${name} 的各個分類',
+			'teachings.shelvesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 個分區', ), 
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 屆', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '查看 ${name} 的全部 ${n} 篇信息', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '另外還有 ${n} 篇信息，不在這一屆', ), 
-			_ => null,
-		} ?? switch (path) {
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '下載這 ${n} 篇信息', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '下載缺少的 ${n} 篇信息', ), 
 			'teachings.batchTitle' => '要保存到手機嗎？',
@@ -7338,6 +8227,10 @@ extension on TranslationsZhHant {
 			'teachings.batchStop' => '停止',
 			'teachings.batchKept' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '這 ${n} 篇信息已在你的手機上', ), 
 			'teachings.batchRemove' => '移除',
+			'teachings.batchShort' => '下載',
+			'teachings.batchShortProgress' => ({required Object done, required Object total}) => '${done} / ${total}',
+			'teachings.batchOffline' => '離線',
+			'teachings.batchBusy' => '另一個下載正在進行中',
 			'teachings.batchRemoveTitle' => '要從手機移除這些信息嗎？',
 			'teachings.batchRemoveText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '這 ${n} 篇信息將無法在沒有網路時播放。你可以再次下載。', ), 
 			'teachings.sizeMb' => ({required Object n}) => '${n} MB',
@@ -7374,6 +8267,7 @@ extension on TranslationsZhHant {
 			'meditation.kept' => '默想已保存',
 			'meditation.undone' => '已從你的報告中移除',
 			'meditation.empty' => '你的默想會顯示在這裡。',
+			'meditation.openInBible' => '在聖經中開啟',
 			'memorize.title' => '背誦經文',
 			'memorize.subtitle' => '把神的話藏在心裡',
 			'memorize.toReview' => '待複習',
@@ -7500,6 +8394,431 @@ extension on TranslationsZhHant {
 			'souls.prayerTitle' => '為一個靈魂禱告',
 			'souls.prayerBody' => '花一點時間，為今天的這個人禱告。',
 			'souls.prayerChannel' => '為靈魂禱告',
+			'finances.reminderTitle' => '你的財務回顧',
+			'finances.reminderBody' => '這個月快結束了：花兩分鐘在神面前回顧一下吧。',
+			'finances.reminderChannel' => '每月財務回顧',
+			'finances.title' => '我的財務',
+			'finances.moreSubtitle' => '十一奉獻、預算、儲蓄與債務',
+			'finances.stepOf' => ({required Object n, required Object total}) => '第 ${n} 步，共 ${total} 步',
+			'finances.next' => '下一步',
+			'finances.commit' => '我承諾',
+			'finances.committed' => '你的承諾已儲存。願神堅固你！',
+			'finances.stepGive' => '奉獻給神',
+			'finances.giveIntro' => '我從所有收入中，把屬於神的歸還給神。',
+			'finances.tithe' => '我獻上十分之一',
+			'finances.titheHint' => '我所有收入的 10%',
+			'finances.offering' => '我另外奉獻',
+			'finances.offeringHint' => '在十一奉獻之外，照神放在我心裡的',
+			'finances.verseGive' => '「萬軍之耶和華說：你們要將當納的十分之一全然送入倉庫……以此試試我。」',
+			'finances.verseGiveRef' => '瑪拉基書 3:10',
+			'finances.stepSave' => '儲蓄',
+			'finances.saveIntro' => '每一筆收入，我都存下一部分。',
+			'finances.hasSavings' => '我已經有儲蓄',
+			'finances.savingsStart' => '目前已存下的金額',
+			'finances.savingsTarget' => '收入中要儲蓄的比例',
+			'finances.noTarget' => '暫時沒有',
+			'finances.verseSave' => '「智慧人家中積蓄寶物膏油；愚昧人隨得來隨吞下。」',
+			'finances.verseSaveRef' => '箴言 21:20',
+			'finances.stepDebts' => '債務',
+			'finances.debtsIntro' => '我一筆接一筆脫離債務，先還最小的。',
+			'finances.inDebt' => '我目前有債務',
+			'finances.verseDebts' => '「凡事都不可虧欠人，惟有彼此相愛要常以為虧欠。」',
+			'finances.verseDebtsRef' => '羅馬書 13:8',
+			'finances.stepBudget' => '預算與幣別',
+			'finances.budgetIntro' => '每個月，我一個信封一個信封地規劃要花的錢。',
+			'finances.budget' => '我每個月都做預算',
+			'finances.currency' => '幣別',
+			'finances.currencyHint' => '記下第一筆金額後就無法再更改。',
+			'finances.invalidAmount' => '請輸入有效的金額。',
+			'finances.envelopes.housing' => '住房',
+			'finances.envelopes.food' => '飲食',
+			'finances.envelopes.transport' => '交通',
+			'finances.envelopes.health' => '健康',
+			'finances.envelopes.family' => '家庭',
+			'finances.envelopes.education' => '教育',
+			'finances.envelopes.other' => '其他',
+			'finances.envelopes.utilities' => '帳單',
+			'finances.envelopes.leisure' => '外出',
+			'finances.percent' => ({required Object n}) => '${n}%',
+			'finances.income' => '收入',
+			'finances.titheDue' => '本月應獻的十分之一',
+			'finances.titheAhead' => '十一奉獻：已提前',
+			'finances.titheGiven' => '已獻的十分之一',
+			'finances.offeringGiven' => '奉獻',
+			'finances.faithful' => '在十一奉獻上忠心',
+			'finances.left' => ({required Object amount}) => '還剩 ${amount}',
+			'finances.over' => ({required Object amount}) => '超出 ${amount}',
+			'finances.plannedTitle' => ({required Object name}) => '「${name}」的預算',
+			'finances.plannedLabel' => '本月預算金額',
+			'finances.addEnvelope' => '新增信封',
+			'finances.envelopeName' => '信封名稱',
+			'finances.savingsTitle' => '儲蓄',
+			'finances.savedThisMonth' => ({required Object percent}) => '本月收入的 ${percent}',
+			'finances.savingsGoal' => ({required Object percent}) => '目標：${percent}',
+			'finances.savingsBalance' => '總儲蓄',
+			'finances.entriesTitle' => '紀錄',
+			'finances.noEntries' => '本月沒有紀錄。點 + 記下一筆收入、十一奉獻或支出。',
+			'finances.addEntry' => '記一筆',
+			'finances.editEntry' => '編輯紀錄',
+			'finances.amount' => '金額',
+			'finances.day' => '日期',
+			'finances.envelope' => '信封',
+			'finances.note' => '備註（選填）',
+			'finances.deleteEntry' => '刪除',
+			'finances.deleteConfirm' => '要刪除這筆紀錄嗎？',
+			'finances.deleted' => '紀錄已刪除',
+			'finances.added' => '已記下！',
+			'finances.hide' => '隱藏金額',
+			'finances.show' => '顯示金額',
+			'finances.lock' => ({required Object method}) => '使用${method}鎖定',
+			'finances.lockedTitle' => '你的財務已鎖定',
+			'finances.unlock' => '解鎖',
+			'finances.unlockReason' => '開啟你的財務',
+			'finances.reminder' => '月底回顧提醒',
+			'finances.commitments' => '我的承諾',
+			'finances.previousMonth' => '上個月',
+			'finances.nextMonth' => '下個月',
+			'finances.noEnvelope' => '請先新增一個信封。',
+			'finances.kinds.income' => '收入',
+			'finances.kinds.tithe' => '十一奉獻',
+			'finances.kinds.offering' => '奉獻',
+			'finances.kinds.expense' => '支出',
+			'finances.kinds.saving' => '儲蓄',
+			'finances.kinds.withdrawal' => '提領',
+			'finances.debtsTitle' => '債務',
+			'finances.debtsLeft' => '尚待償還',
+			'finances.nextDebt' => ({required Object name}) => '下一筆要還：${name}',
+			'finances.noDebts' => '沒有記錄任何債務。願神保守你自由！',
+			'finances.addDebt' => '新增債務',
+			'finances.editDebt' => '編輯債務',
+			'finances.creditor' => '欠款對象',
+			'finances.debtAmount' => '借款金額',
+			'finances.startedOn' => '開始日期',
+			'finances.dueOn' => '還款期限',
+			'finances.noDueOn' => '無日期',
+			'finances.debtNote' => '備註（選填）',
+			'finances.deleteDebt' => '刪除債務',
+			'finances.deleteDebtConfirm' => '要刪除這筆債務及其還款紀錄嗎？',
+			'finances.debtSaved' => '債務已儲存',
+			'finances.pay' => '記下一筆還款',
+			'finances.payTitle' => ({required Object name}) => '還款給 ${name}',
+			'finances.payLabel' => '還款金額',
+			'finances.paid' => ({required Object paid, required Object amount}) => '已還 ${paid}，共 ${amount}',
+			'finances.debtLeft' => ({required Object amount}) => '還剩 ${amount}',
+			'finances.dueBy' => ({required Object date}) => '${date} 之前',
+			'finances.closedDebts' => ({required Object n}) => '已還清（${n}）',
+			'finances.debtClosed' => '債務已還清！榮耀歸給神 🎉',
+			'finances.tooLarge' => '這超過了尚待償還的金額。',
+			'finances.stepsTitle' => '脫離債務的 6 個步驟',
+			'finances.stepsDone' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '6 個步驟中已完成 ${n} 個', ), 
+			'finances.debtSteps.list' => '列出我所有的債務',
+			'finances.debtSteps.pray' => '為每一筆債務禱告',
+			'finances.debtSteps.repent' => '為導致負債的原因悔改',
+			'finances.debtSteps.means' => '求神賜下還債的途徑',
+			'finances.debtSteps.plan' => '規劃還款',
+			'finances.debtSteps.repay' => '一筆接一筆還清債務',
+			'finances.flowTitle' => '收入與支出',
+			'finances.flowIn' => '收入',
+			'finances.flowOut' => '支出',
+			'finances.flowGiven' => '獻給神',
+			'finances.flowSpent' => '已花費',
+			'finances.flowSaved' => '已存下',
+			'finances.flowBalance' => '本月結餘',
+			'finances.flowOver' => '本月支出多於收入。',
+			'finances.flowPlanned' => ({required Object amount}) => '預算 ${amount}',
+			'finances.flowPlanHint' => '你的計畫只是預留金額，並不會記錄任何東西：點「我的本月計畫」中的一行，記下你奉獻、花費或存下的錢。',
+			'finances.flowTrend' => '最近幾個月',
+			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}：收入 ${incoming}，支出 ${outgoing}',
+			'finances.titheDoneTitle' => '十分之一已全部獻上！',
+			'finances.amen' => '阿們',
+			'finances.report.title' => ({required Object month}) => '${month}總結',
+			'finances.report.textTitle' => ({required Object month}) => '我的財務總結 · ${month}',
+			'finances.report.line' => ({required Object label, required Object value}) => '${label}：${value}',
+			'finances.report.given' => '獻給神',
+			'finances.report.faithful' => '在十一奉獻上忠心',
+			'finances.report.offering' => '奉獻',
+			'finances.report.savings' => '儲蓄',
+			'finances.report.debts' => '債務',
+			'finances.report.budget' => '遵守預算',
+			'finances.report.yes' => '是',
+			'finances.report.no' => '否',
+			'finances.report.noIncome' => '沒有收入',
+			'finances.report.noBudget' => '沒有預算',
+			'finances.report.savedYes' => ({required Object percent}) => '是（${percent}）',
+			'finances.report.debtsDown' => '正在減少',
+			'finances.report.debtsSame' => '本月沒有還款',
+			'finances.report.noDebt' => '沒有債務',
+			'finances.report.income' => '收入',
+			'finances.report.tithe' => '十一奉獻',
+			'finances.report.saved' => '已存下',
+			'finances.report.withAmounts' => '包含金額',
+			'finances.report.withAmountsHint' => '關閉時，只分享百分比和「是／否」。',
+			'finances.report.share' => '分享',
+			'finances.report.asImage' => '以圖片',
+			'finances.report.asText' => '以文字',
+			'finances.report.brand' => 'CMFI Connect · 我的財務',
+			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '已還清 ${n} 筆', ), 
+			'finances.seeReport' => '查看本月總結',
+			'finances.wisdom.title' => '理財智慧',
+			'finances.wisdom.intro' => '取自聖經和偉大作者、經過驗證的原則，以我們自己的話寫成：幫助你忠心奉獻、儲蓄、脫離債務並好好管理。',
+			'finances.wisdom.today' => '今日原則',
+			'finances.wisdom.todayLine' => ({required Object title}) => '今天：${title}',
+			'finances.wisdom.themes.all' => '全部',
+			'finances.wisdom.themes.heart' => '心態',
+			'finances.wisdom.themes.give' => '奉獻',
+			'finances.wisdom.themes.save' => '儲蓄',
+			'finances.wisdom.themes.spend' => '花費',
+			'finances.wisdom.themes.debt' => '債務',
+			'finances.wisdom.inspiredBy' => ({required Object author}) => '靈感來自 ${author}',
+			'finances.wisdom.inApp' => '在應用程式中',
+			'finances.wisdom.source' => '經文：和合本',
+			'finances.wisdom.titles.0' => '一切都屬於神',
+			'finances.wisdom.titles.1' => '神為首',
+			'finances.wisdom.titles.2' => '樂意地給',
+			'finances.wisdom.titles.3' => '獻給神之後立刻存起來',
+			'finances.wisdom.titles.4' => '應急的緩衝',
+			'finances.wisdom.titles.5' => '積少成多',
+			'finances.wisdom.titles.6' => '讓每一塊錢都有任務',
+			'finances.wisdom.titles.7' => '量入為出',
+			'finances.wisdom.titles.8' => '不再借新債',
+			'finances.wisdom.titles.9' => '雪球法',
+			'finances.wisdom.titles.10' => '知足',
+			'finances.wisdom.titles.11' => '賺取、儲蓄、給予',
+			'finances.wisdom.texts.0' => '你的錢不屬於你；你是它的管家。你所賺的是神託付給你的，每一筆支出都是奉祂名做的決定。用心管理金錢，本身就是敬拜。',
+			'finances.wisdom.texts.1' => '收入進來的那天，先把十分之一分出來，在房租之前，在採買之前。我們先給的，顯明我們信靠誰；從剩下的給，往往最後就不夠了。',
+			'finances.wisdom.texts.2' => '神看的是心，多於金額。美國實業家 R. G. LeTourneau 最後把收入的 90% 奉獻出去；他常說神的鏟子比他的更大。像撒種一樣，慷慨地給吧。',
+			'finances.wisdom.texts.3' => '《巴比倫最富有的人》的第一個祕訣：你賺的每一分錢都要有一部分留給自己。在獻給神之後、花錢之前，先從每筆收入存下固定的比例。剩下的會被花掉；存下的會增長。',
+			'finances.wisdom.texts.4' => '車子故障、生病、喪事：意外總會來。一點一點地存下一個月的開銷，再存到三個月。有了這個緩衝，意外就不會再變成債務。',
+			'finances.wisdom.texts.5' => '班傑明・富蘭克林寫道：「小心小額開銷；小小的漏洞能使大船沉沒。」每天一杯咖啡、一個沒用的訂閱……反過來，每週存下一小筆錢。兩者都會累積。',
+			'finances.wisdom.texts.6' => '在月初之前，就讓每一塊錢都有任務：十一奉獻、儲蓄、住房、飲食……直到沒有一塊錢沒有用途。預算不是監獄：而是頭腦清醒時預先做好的決定。',
+			'finances.wisdom.texts.7' => '大多數富裕的人過得比你想像的更簡樸：他們長期花得比賺得少，也不想讓人印象深刻。不要照別人的生活方式定你的生活水準，而要按你所領受的。',
+			'finances.wisdom.texts.8' => '借貸的人為放債的人做工。先從不再增加債務開始：不借新貸款，不買先享受後付款的東西。挖得更深是爬不出坑的。',
+			'finances.wisdom.texts.9' => '把債務從最小到最大列出來。每一筆都付最低還款額，其餘的全部用來還最小的那筆。還清之後，把原本還它的錢加到下一筆：雪球越滾越大，每一次勝利都激勵下一次。',
+			'finances.wisdom.texts.10' => '知足不是擁有一切，而是對神今天所賜的感到平安。Jeremiah Burroughs 稱它為「稀有的珍寶」：它使你不被那些承諾幸福的消費綑綁，也保護你遠離偷走幸福的債務。',
+			'finances.wisdom.texts.11' => '約翰・衛斯理用三條原則總結金錢的使用：誠實地盡力賺取；不浪費地盡力儲蓄；盡力給予。殷勤工作滋養另外兩者。',
+			'finances.wisdom.practices.0' => '記下每一筆：這是你作管家的報告。',
+			'finances.wisdom.practices.1' => '一記下收入，應獻的十分之一就會出現：先把它獻上，再做其他事。',
+			'finances.wisdom.practices.2' => '也記下你的奉獻：它們會計入你的每月總結。',
+			'finances.wisdom.practices.3' => '在「我的承諾」中設定儲蓄目標，並把每筆存下的錢記為「儲蓄」。',
+			'finances.wisdom.practices.4' => '把這個緩衝當作你的第一筆儲蓄，只在真正緊急時才動用（「提領」）。',
+			'finances.wisdom.practices.5' => '看看「收入與支出」中的「已花費」：小筆的金額會累積成大數目。',
+			'finances.wisdom.practices.6' => '月初時給每個信封一個金額；下個月會沿用。',
+			'finances.wisdom.practices.7' => '讓「本月結餘」保持在零以上。',
+			'finances.wisdom.practices.8' => '在「債務」中勾選 6 個步驟的第一步：「列出我所有的債務」。',
+			'finances.wisdom.practices.9' => '在「債務」中最小的排在最前面：記下你的每一筆還款。',
+			'finances.wisdom.practices.10' => '要買不在任何信封裡的東西之前，先等一天並禱告。',
+			'finances.wisdom.practices.11' => '每個月打開你的總結：奉獻、儲蓄和花費都在同一頁上。',
+			'finances.wisdom.verses.0' => '「地和其中所充滿的，世界和住在其間的，都屬耶和華。」',
+			'finances.wisdom.verses.1' => '「你要以財物和一切初熟的土產尊榮耶和華……」',
+			'finances.wisdom.verses.2' => '「各人要隨本心所酌定的，不要作難，不要勉強，因為捐得樂意的人是神所喜愛的。」',
+			'finances.wisdom.verses.3' => '「智慧人家中積蓄寶物膏油；愚昧人隨得來隨吞下。」',
+			'finances.wisdom.verses.4' => '「螞蟻是無力之類，卻在夏天預備糧食……」',
+			'finances.wisdom.verses.5' => '「不勞而得之財必然消耗；勤勞積蓄的，必見加增。」',
+			'finances.wisdom.verses.6' => '「你們哪一個要蓋一座樓，不先坐下算計花費，能蓋成不能呢？」',
+			'finances.wisdom.verses.7' => '「於是對眾人說：你們要謹慎自守，免去一切的貪心；因為人的生命不在乎家道豐富。」',
+			'finances.wisdom.verses.8' => '「富戶管轄窮人；欠債的是債主的僕人。」',
+			'finances.wisdom.verses.9' => '「惡人借貸而不償還；義人卻恩待人，並且施捨。」',
+			'finances.wisdom.verses.10' => '「然而，敬虔加上知足的心便是大利了。」',
+			'finances.wisdom.verses.11' => '「手懶的，要受貧窮；手勤的，卻要富足。」',
+			'finances.wisdom.refs.0' => '詩篇 24:1',
+			'finances.wisdom.refs.1' => '箴言 3:9',
+			'finances.wisdom.refs.2' => '哥林多後書 9:7',
+			'finances.wisdom.refs.3' => '箴言 21:20',
+			'finances.wisdom.refs.4' => '箴言 30:25',
+			'finances.wisdom.refs.5' => '箴言 13:11',
+			'finances.wisdom.refs.6' => '路加福音 14:28',
+			'finances.wisdom.refs.7' => '路加福音 12:15',
+			'finances.wisdom.refs.8' => '箴言 22:7',
+			'finances.wisdom.refs.9' => '詩篇 37:21',
+			'finances.wisdom.refs.10' => '提摩太前書 6:6',
+			'finances.wisdom.refs.11' => '箴言 10:4',
+			'finances.categories.housing' => '住房',
+			'finances.categories.food' => '飲食',
+			'finances.categories.transport' => '交通',
+			'finances.categories.utilities' => '帳單',
+			'finances.categories.health' => '健康',
+			'finances.categories.education' => '教育與孩子',
+			'finances.categories.family' => '家庭與支援',
+			'finances.categories.clothing' => '服飾',
+			'finances.categories.leisure' => '外出與休閒',
+			'finances.categories.other' => '其他',
+			'finances.plan.title' => '我的本月計畫',
+			'finances.plan.noIncome' => '記下你的收入：計畫會自動填好。',
+			'finances.plan.fixed' => '固定',
+			'finances.plan.toGive' => ({required Object amount}) => '應奉獻：${amount}',
+			'finances.plan.given' => '已奉獻',
+			'finances.plan.carried' => ({required Object amount}) => '其中 ${amount} 從上月轉入',
+			'finances.plan.toSave' => ({required Object amount}) => '應存下：${amount}',
+			'finances.plan.saved' => '已存下',
+			'finances.plan.choosePercent' => '選擇百分比',
+			'finances.plan.nothingPlanned' => '本月沒有任何規劃',
+			'finances.plan.paid' => '已支付',
+			_ => null,
+		} ?? switch (path) {
+			'finances.plan.unassigned' => '未分配',
+			'finances.plan.overIncome' => ({required Object amount}) => '你的規劃比收入多出 ${amount}。',
+			'finances.plan.advised' => '建議計畫',
+			'finances.plan.aboveBenchmark' => '高於參考值',
+			'finances.plan.titheToGive' => '本月應獻',
+			'finances.plan.planned' => '預算',
+			'finances.plan.spent' => '已花費',
+			'finances.plan.left' => '剩餘',
+			'finances.plan.note' => ({required Object amount}) => '記下 ${amount}',
+			'finances.plan.noteAmount' => '記下金額',
+			'finances.plan.editEnvelope' => '編輯信封',
+			'finances.plan.changePercent' => '更改百分比',
+			'finances.plan.changeMonth' => '更改本月金額',
+			'finances.plan.backToAuto' => '恢復自動金額',
+			'finances.plan.adjustedHint' => '金額僅在本月更改',
+			'finances.plan.autoHint' => ({required Object percent}) => '本月收入的 ${percent}',
+			'finances.plan.fixedHint' => '每月固定金額',
+			'finances.plan.manualHint' => '每月手動規劃',
+			'finances.plan.titheHint' => '永遠是收入的十分之一',
+			'finances.plan.offeringTitle' => '你的奉獻',
+			'finances.plan.savingTitle' => '你的儲蓄',
+			'finances.plan.percentLabel' => '收入的百分比',
+			'finances.plan.percentWorth' => ({required Object amount}) => '本月即 ${amount}',
+			'finances.plan.percentFromGoal' => '依據你報告中的「奉獻」目標建議',
+			'finances.plan.percentInvalid' => '介於 0 到 100 之間。',
+			'finances.plan.percentSaved' => '百分比已儲存',
+			'finances.plan.monthSaved' => '本月金額已儲存',
+			'finances.envelopeForm.menu' => ({required Object name}) => '「${name}」的選項',
+			'finances.envelopeForm.edit' => '編輯',
+			'finances.envelopeForm.remove' => '刪除',
+			'finances.envelopeForm.addTitle' => '新信封',
+			'finances.envelopeForm.editTitle' => '編輯信封',
+			'finances.envelopeForm.nameRequired' => '請為信封命名。',
+			'finances.envelopeForm.category' => '類別',
+			'finances.envelopeForm.suggested' => '依名稱建議',
+			'finances.envelopeForm.share' => '每月規劃',
+			'finances.envelopeForm.sharePercent' => '收入的 %',
+			'finances.envelopeForm.shareFixed' => '固定金額',
+			'finances.envelopeForm.shareManual' => '手動',
+			'finances.envelopeForm.percentInvalid' => '介於 1 到 100 之間。',
+			'finances.envelopeForm.amountLabel' => '每月金額',
+			'finances.envelopeForm.manualHint' => '每個月由你自己填寫規劃金額。',
+			'finances.envelopeForm.noIncomeWorth' => '金額每月會隨你的收入而定。',
+			'finances.envelopeForm.archive' => '刪除信封',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => '要刪除「${name}」嗎？',
+			'finances.envelopeForm.archiveText' => '已記下的支出仍保留在各自的月份。之後不會再提供這個信封。',
+			'finances.envelopeForm.archived' => '信封已刪除',
+			'finances.envelopeForm.saved' => '信封已儲存',
+			'finances.envelopeForm.pastHint' => '過去的月份保留原本的規劃。',
+			'finances.advice.benchmarkMax' => ({required Object percent}) => '參考值：最多為收入的 ${percent}。',
+			'finances.advice.benchmarkRange' => ({required Object low, required Object high}) => '參考值：收入的 ${low} 到 ${high}。',
+			'finances.advice.benchmarkWants' => ({required Object percent}) => '參考值：所有想要的（外出、服飾）最多 ${percent}。',
+			'finances.advice.benchmarkFood' => '通常為收入的 10% 到 15%；收入較少時會更高。',
+			'finances.advice.sourceRamsey' => '來源：Ramsey Solutions。',
+			'finances.advice.sourceHousing' => '來源：Ramsey Solutions。超過 30% 的家庭被稱為「成本負擔過重」（美國 HUD 標準）。',
+			'finances.advice.sourceWants' => '來源：E. Warren 與 A. Warren Tyagi 的 50/30/20 法則，《All Your Worth》（2005）。',
+			'finances.advice.sourceFood' => '常見的參考值，沒有單一來源。',
+			'finances.advice.disclaimer' => '這些是作者們（多數來自北美）提出的參考值：請依你的實際情況調整。',
+			'finances.advice.give' => '奉獻',
+			'finances.advice.save' => '儲蓄',
+			'finances.advice.live' => '生活',
+			'finances.advice.benchmark' => ({required Object percent}) => '參考值 ${percent}',
+			'finances.advice.needsWants' => ({required Object needs, required Object wants}) => '生活費：${needs} 用於需要，${wants} 用於想要（外出、服飾）。',
+			'finances.advice.rule503020' => '50/30/20 參考值：50% 用於需要，30% 用於想要，20% 用於儲蓄。',
+			'finances.advice.rule101080' => '10 · 10 · 80 參考值：奉獻 10%，儲蓄 10%，用 80% 生活。',
+			'finances.advice.saveMore' => ({required Object percent}) => '你規劃的儲蓄少於 ${percent}：哪怕多跨出一小步也有意義。',
+			'finances.advice.understand' => '了解這些參考值',
+			'finances.advice.offerTitle' => '為你的收入提供建議計畫？',
+			'finances.advice.offerText' => '依照公認的參考值，把你的收入分配到各個信封。套用前你可以隨意修改。',
+			'finances.advice.offerSee' => '查看建議計畫',
+			'finances.advice.offerLater' => '稍後',
+			'finances.advice.advisedIntro' => '這是分配本月全部收入的一種方式。隨意修改，然後套用。',
+			'finances.advice.total' => '總計',
+			'finances.advice.over100' => ({required Object percent}) => '總計超過 100%：請減少 ${percent}。',
+			'finances.advice.apply' => '套用',
+			'finances.advice.applied' => '計畫已套用',
+			'finances.advice.needIncome' => '建議計畫會分配本月收入：請先記下你的收入。',
+			'finances.advice.noteIncome' => '記下我的收入',
+			'finances.advice.fixedKept' => ({required Object amount}) => '保留固定金額：${amount}',
+			'finances.advice.percentFor' => ({required Object name}) => '百分比：${name}',
+			'finances.categoryWords.housing.0' => '房租',
+			'finances.categoryWords.housing.1' => '租金',
+			'finances.categoryWords.housing.2' => '房子',
+			'finances.categoryWords.housing.3' => '住房',
+			'finances.categoryWords.housing.4' => '公寓',
+			'finances.categoryWords.housing.5' => '房貸',
+			'finances.categoryWords.housing.6' => '住宿',
+			'finances.categoryWords.food.0' => '飲食',
+			'finances.categoryWords.food.1' => '食物',
+			'finances.categoryWords.food.2' => '伙食',
+			'finances.categoryWords.food.3' => '買菜',
+			'finances.categoryWords.food.4' => '菜錢',
+			'finances.categoryWords.food.5' => '餐費',
+			'finances.categoryWords.food.6' => '超市',
+			'finances.categoryWords.transport.0' => '交通',
+			'finances.categoryWords.transport.1' => '計程車',
+			'finances.categoryWords.transport.2' => '油錢',
+			'finances.categoryWords.transport.3' => '加油',
+			'finances.categoryWords.transport.4' => '車費',
+			'finances.categoryWords.transport.5' => '公車',
+			'finances.categoryWords.transport.6' => '捷運',
+			'finances.categoryWords.transport.7' => '車',
+			'finances.categoryWords.utilities.0' => '帳單',
+			'finances.categoryWords.utilities.1' => '電費',
+			'finances.categoryWords.utilities.2' => '水費',
+			'finances.categoryWords.utilities.3' => '電話',
+			'finances.categoryWords.utilities.4' => '網路',
+			'finances.categoryWords.utilities.5' => '瓦斯',
+			'finances.categoryWords.utilities.6' => '手機',
+			'finances.categoryWords.health.0' => '健康',
+			'finances.categoryWords.health.1' => '醫療',
+			'finances.categoryWords.health.2' => '藥',
+			'finances.categoryWords.health.3' => '醫院',
+			'finances.categoryWords.health.4' => '藥局',
+			'finances.categoryWords.health.5' => '看病',
+			'finances.categoryWords.education.0' => '學校',
+			'finances.categoryWords.education.1' => '學費',
+			'finances.categoryWords.education.2' => '教育',
+			'finances.categoryWords.education.3' => '孩子',
+			'finances.categoryWords.education.4' => '小孩',
+			'finances.categoryWords.education.5' => '書',
+			'finances.categoryWords.education.6' => '補習',
+			'finances.categoryWords.education.7' => '課程',
+			'finances.categoryWords.family.0' => '家庭',
+			'finances.categoryWords.family.1' => '家人',
+			'finances.categoryWords.family.2' => '父母',
+			'finances.categoryWords.family.3' => '親戚',
+			'finances.categoryWords.family.4' => '孝親',
+			'finances.categoryWords.clothing.0' => '衣服',
+			'finances.categoryWords.clothing.1' => '服飾',
+			'finances.categoryWords.clothing.2' => '鞋',
+			'finances.categoryWords.clothing.3' => '穿著',
+			'finances.categoryWords.leisure.0' => '外出',
+			'finances.categoryWords.leisure.1' => '休閒',
+			'finances.categoryWords.leisure.2' => '娛樂',
+			'finances.categoryWords.leisure.3' => '餐廳',
+			'finances.categoryWords.leisure.4' => '電影',
+			'finances.categoryWords.leisure.5' => '旅遊',
+			'finances.categoryWords.leisure.6' => '度假',
+			'finances.categoryWords.leisure.7' => '咖啡',
+			'finances.export.title' => '匯出為 PDF',
+			'finances.export.tileText' => '週、月或年',
+			'finances.export.screenTitle' => '匯出我的財務報表',
+			'finances.export.week' => '週',
+			'finances.export.month' => '月',
+			'finances.export.year' => '年',
+			'finances.export.previous' => '上一期',
+			'finances.export.next' => '下一期',
+			'finances.export.amountsHint' => 'PDF 一定會包含你的金額：這是你的文件。',
+			'finances.export.missing' => '這段期間有一個月份無法讀取。有網路時請再試一次。',
+			'finances.export.empty' => '這段期間沒有紀錄。',
+			'finances.export.entriesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 筆紀錄', ), 
+			'finances.export.doc.title' => '財務報表',
+			'finances.export.doc.summary' => '摘要',
+			'finances.export.doc.ztf' => 'ZTF 表 · 財務',
+			'finances.export.doc.plan' => '計畫與實際',
+			'finances.export.doc.byEnvelope' => '各信封的花費',
+			'finances.export.doc.savingsDebts' => '儲蓄與債務',
+			'finances.export.doc.debtsRepaid' => '本期已還款',
+			'finances.export.doc.byMonth' => '逐月',
+			'finances.export.doc.monthColumn' => '月份',
+			'finances.export.doc.total' => '總計',
+			'finances.export.doc.kind' => '類型',
+			'finances.export.doc.detail' => '明細',
 			'fasts.title' => '我的禁食',
 			'fasts.intro' => '為神分別出來：選擇你的禁食方式和禁食的目的。每守住一天，都會計入你的報告。',
 			'fasts.moreSubtitle' => '完全禁食或部分禁食，每天計算',
@@ -7685,6 +9004,29 @@ extension on TranslationsZhHant {
 			'me.nextStep' => ({required Object name}) => '下一個：${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} 位需要再次聯絡',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 人', ), 
+			'invite.menuTitle' => '邀請朋友',
+			'invite.menuSubtitle' => '對方完成第一週後，雙方各得 1 個月 Premium',
+			'invite.renameWarning' => '如果你更改它，你之前寄出的邀請連結將會失效。',
+			'invite.screen.title' => '邀請朋友',
+			'invite.screen.discipleTitle' => '邀請門徒',
+			'invite.screen.headline' => '帶你的弟兄姊妹一起來',
+			'invite.screen.reward' => '他們在第一個月填寫 7 份報告後，你和他們都能獲得 1 個月 Premium。每年最多可獲贈 12 個月。',
+			'invite.screen.discipleHeadline' => '陪伴一位新門徒',
+			'invite.screen.discipleText' => '你未來的門徒用這個連結註冊：他會向你發出門徒訓練導師的請求，你只要點一下就能接受。在他的第一週之後，你們各得一個月 Premium。',
+			'invite.screen.toDisciple' => '正在陪伴某人嗎？傳送你的門徒訓練導師連結',
+			'invite.screen.shareButton' => '分享我的連結',
+			'invite.screen.share' => ({required Object link}) => '我邀請你使用 CMFI Connect，這是團契的應用程式，讓你每天記錄與神同行的腳蹤。用我的連結註冊：${link}',
+			'invite.screen.discipleShare' => ({required Object link}) => '我邀請你使用 CMFI Connect，好讓我能陪伴你與神同行。用這個連結註冊，並選擇我作你的門徒訓練導師：${link}',
+			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '已邀請 ${n} 人', ), 
+			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 人已完成第一週', ), 
+			'invite.screen.months' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '今年已獲得 ${n} 個月，上限 ${max} 個月', ), 
+			'invite.field.label' => '誰邀請了你？',
+			'invite.field.hint' => '對方的使用者名稱，例如 paul.ngono',
+			'invite.field.found' => ({required Object name}) => '由 ${name} 邀請',
+			'invite.field.unknown' => '找不到這個使用者名稱',
+			'invite.field.disciple' => ({required Object name}) => '${name} 成為我的門徒訓練導師 · 他會看到我的報告',
+			'invite.field.request' => ({required Object name}) => '${name} 將收到你的請求。',
+			'invite.alreadyMember' => '你已經有帳號了：這個邀請是給新成員的。',
 			'settings.analytics' => '協助改善應用程式',
 			'settings.analyticsText' => '使用統計資料，不包含你的姓名、號碼或你寫的內容',
 			'settings.title' => '設定',
@@ -7825,6 +9167,8 @@ extension on TranslationsZhHant {
 			'games.flightHint' => '點 Zoé 的上方或下方讓她飛起來，並依順序接住字詞。',
 			'games.flightWon' => '經文背熟了！',
 			'games.flightLost' => 'Zoé 的愛心用完了',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightLostText' => '沒關係：經文還在等你。再試一次！',
 			'games.flightAgain' => '再試一次',
 			'games.flightNext' => '換一節經文',
@@ -7841,8 +9185,6 @@ extension on TranslationsZhHant {
 			'games.journey.places.6' => '會幕',
 			'games.journey.places.7' => '加低斯',
 			'games.journey.places.8' => '摩押平原',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.9' => '約旦河',
 			'games.journey.places.10' => '耶利哥',
 			'games.journey.places.11' => '迦南',

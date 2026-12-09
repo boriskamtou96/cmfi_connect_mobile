@@ -47,6 +47,7 @@ class TranslationsUk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$uk auth = _Translations$auth$uk._(_root);
 	@override late final _Translations$countries$uk countries = _Translations$countries$uk._(_root);
 	@override late final _Translations$nav$uk nav = _Translations$nav$uk._(_root);
+	@override late final _Translations$globalSearch$uk globalSearch = _Translations$globalSearch$uk._(_root);
 	@override late final _Translations$home$uk home = _Translations$home$uk._(_root);
 	@override late final _Translations$reports$uk reports = _Translations$reports$uk._(_root);
 	@override late final _Translations$reminder$uk reminder = _Translations$reminder$uk._(_root);
@@ -70,6 +71,7 @@ class TranslationsUk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shortcuts$uk shortcuts = _Translations$shortcuts$uk._(_root);
 	@override late final _Translations$blocking$uk blocking = _Translations$blocking$uk._(_root);
 	@override late final _Translations$verses$uk verses = _Translations$verses$uk._(_root);
+	@override late final _Translations$bibleStudy$uk bibleStudy = _Translations$bibleStudy$uk._(_root);
 	@override late final _Translations$bible$uk bible = _Translations$bible$uk._(_root);
 	@override late final _Translations$profilePhoto$uk profilePhoto = _Translations$profilePhoto$uk._(_root);
 	@override late final _Translations$disciples$uk disciples = _Translations$disciples$uk._(_root);
@@ -82,6 +84,7 @@ class TranslationsUk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$uk meditation = _Translations$meditation$uk._(_root);
 	@override late final _Translations$memorize$uk memorize = _Translations$memorize$uk._(_root);
 	@override late final _Translations$souls$uk souls = _Translations$souls$uk._(_root);
+	@override late final _Translations$finances$uk finances = _Translations$finances$uk._(_root);
 	@override late final _Translations$fasts$uk fasts = _Translations$fasts$uk._(_root);
 	@override late final _Translations$received$uk received = _Translations$received$uk._(_root);
 	@override late final _Translations$update$uk update = _Translations$update$uk._(_root);
@@ -89,6 +92,7 @@ class TranslationsUk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$gamification$uk gamification = _Translations$gamification$uk._(_root);
 	@override late final _Translations$menu$uk menu = _Translations$menu$uk._(_root);
 	@override late final _Translations$me$uk me = _Translations$me$uk._(_root);
+	@override late final _Translations$invite$uk invite = _Translations$invite$uk._(_root);
 	@override late final _Translations$settings$uk settings = _Translations$settings$uk._(_root);
 	@override late final _Translations$reading$uk reading = _Translations$reading$uk._(_root);
 	@override late final _Translations$games$uk games = _Translations$games$uk._(_root);
@@ -108,6 +112,8 @@ class _Translations$app$uk extends Translations$app$fr {
 	@override String get tagline => 'Зростаємо разом, щодня.';
 	@override String get languageName => 'Українська';
 	@override String shareInvite({required Object url}) => 'Завантаж застосунок CMFI Connect: ${url}';
+	@override String shareOnApp({required Object what}) => '${what} у CMFI Connect';
+	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
 }
 
 // Path: common
@@ -254,6 +260,27 @@ class _Translations$nav$uk extends Translations$nav$fr {
 	@override String get bible => 'Біблія';
 	@override String get games => 'Ігри';
 	@override String get menu => 'Ти';
+}
+
+// Path: globalSearch
+class _Translations$globalSearch$uk extends Translations$globalSearch$fr {
+	_Translations$globalSearch$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get open => 'Пошук';
+	@override String get hint => 'Гімн, вірш, повчання…';
+	@override String get tip => 'Шукай у всьому застосунку: гімни, Біблія, повчання, документи, події, теми молитви та сторінки.';
+	@override String get recent => 'Нещодавні пошуки';
+	@override String get clearRecent => 'Очистити все';
+	@override String removeRecent({required Object query}) => 'Видалити «${query}»';
+	@override String get all => 'Усе';
+	@override late final _Translations$globalSearch$kinds$uk kinds = _Translations$globalSearch$kinds$uk._(_root);
+	@override String get seeAll => 'Показати все';
+	@override String none({required Object query}) => 'Нічого не знайдено за запитом «${query}».';
+	@override String get offline => 'Немає мережі: ця частина повернеться, коли з\'явиться зв\'язок.';
+	@override String get offlineKept => 'Немає мережі: лише завантажені проповіді.';
 }
 
 // Path: home
@@ -524,6 +551,13 @@ class _Translations$more$uk extends Translations$more$fr {
 		other: '${n} дня, збережених без мережі, ще не надіслано. Якщо вийдеш зараз, вони будуть втрачені.',
 	);
 	@override String get logoutAnyway => 'Вийти';
+	@override String get logoutSyncTitle => 'Ще не у твоєму акаунті';
+	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n,
+		one: '${n} зміна (Біблія, роздуми…) ще не збережена у твоєму акаунті. Її буде надіслано, коли ти наступного разу увійдеш на цьому телефоні.',
+		few: '${n} зміни (Біблія, роздуми…) ще не збережені у твоєму акаунті. Їх буде надіслано, коли ти наступного разу увійдеш на цьому телефоні.',
+		many: '${n} змін (Біблія, роздуми…) ще не збережені у твоєму акаунті. Їх буде надіслано, коли ти наступного разу увійдеш на цьому телефоні.',
+		other: '${n} зміни (Біблія, роздуми…) ще не збережені у твоєму акаунті. Їх буде надіслано, коли ти наступного разу увійдеш на цьому телефоні.',
+	);
 	@override String get admin => 'Адміністрування';
 	@override String get staff => 'Команда й ролі';
 	@override String get manageEvents => 'Керувати подіями';
@@ -582,6 +616,7 @@ class _Translations$authorities$uk extends Translations$authorities$fr {
 	@override String makeMakerText({required Object name}) => '${name} отримає сповіщення.';
 	@override String makeMakerTextFormer({required Object name, required Object former}) => '${name} отримає сповіщення. ${former} залишається серед твоїх лідерів.';
 	@override String madeMaker({required Object name}) => '${name} тепер твій наставник.';
+	@override late final _Translations$authorities$financeSharing$uk financeSharing = _Translations$authorities$financeSharing$uk._(_root);
 }
 
 // Path: members
@@ -659,6 +694,7 @@ class _Translations$hymns$uk extends Translations$hymns$fr {
 	@override String get changeBook => 'Змінити збірник гімнів';
 	@override String get random => 'Випадковий';
 	@override late final _Translations$hymns$lyrics$uk lyrics = _Translations$hymns$lyrics$uk._(_root);
+	@override late final _Translations$hymns$audio$uk audio = _Translations$hymns$audio$uk._(_root);
 }
 
 // Path: comingSoon
@@ -1148,9 +1184,43 @@ class _Translations$verses$uk extends Translations$verses$fr {
 	@override String photoN({required Object n}) => 'Зображення ${n}';
 	@override String colorN({required Object n}) => 'Колір ${n}';
 	@override String get ownPhoto => 'Твоє фото';
+	@override String get youversionImages => 'Зображення YouVersion';
+	@override String get youversionImage => 'Зображення YouVersion';
+	@override String youversionImageN({required Object n}) => 'Зображення YouVersion ${n}';
 	@override String get style => 'Стиль';
 	@override String get styleQuote => 'Цитата';
 	@override String get styleCard => 'Картка';
+}
+
+// Path: bibleStudy
+class _Translations$bibleStudy$uk extends Translations$bibleStudy$fr {
+	_Translations$bibleStudy$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get study => 'Вивчати';
+	@override String studyOf({required Object passage}) => 'Вивчення · ${passage}';
+	@override String get dictionary => 'Словник';
+	@override String get original => 'Грецька та іврит';
+	@override String get dictionaryTitle => 'Біблійний словник';
+	@override String get dictionaryHint => 'Особа, місце, слово…';
+	@override String get dictionaryTip => 'Знайди особу, місце чи слово з Біблії: Авраам, Єрусалим, благодать…';
+	@override String dictionaryNone({required Object query}) => 'У словнику нічого немає за запитом «${query}».';
+	@override String dictionaryOf({required Object word}) => 'Біблійний словник: «${word}»';
+	@override String get noEntries => 'У словнику немає статей про ці вірші.';
+	@override String get inEnglish => 'Поки що статті англійською.';
+	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, суспільне надбання), через Theographic Bible Metadata (CC BY-SA 4.0)';
+	@override String get hebrew => 'Іврит';
+	@override String get greek => 'Грецька';
+	@override String verseIn({required Object n, required Object language}) => 'Вірш ${n} · ${language}';
+	@override String get noOriginal => 'Для цього вірша немає оригінального тексту.';
+	@override String get tapWord => 'Торкнись слова, щоб побачити його значення.';
+	@override String get glossesInEnglish => 'Дослівний переклад і визначення англійською.';
+	@override String get originalSource => 'Оригінальний текст і граматичний розбір: Berean Interlinear Bible (суспільне надбання)';
+	@override String strong({required Object number}) => 'Стронг ${number}';
+	@override String get lexiconMissing => 'У лексиконі немає статті для цього слова.';
+	@override String get lexiconSource => 'Лексикон: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)';
 }
 
 // Path: bible
@@ -1185,6 +1255,9 @@ class _Translations$bible$uk extends Translations$bible$fr {
 	);
 	@override String searchLimit({required Object n}) => 'Перші ${n} віршів';
 	@override String get searchNeedsDownload => 'Щоб шукати слова в усій Біблії, завантаж її. Уривок уже можна ввести: «Івана 3:16».';
+	@override String get searchThemes => 'На цю тему';
+	@override String get searchWords => 'З цими словами';
+	@override String get searchThemesAll => 'Показати все';
 	@override String open({required Object reference}) => 'Відкрити ${reference}';
 	@override String get previous => 'Попередній розділ';
 	@override String get next => 'Наступний розділ';
@@ -1389,6 +1462,7 @@ class _Translations$disciples$uk extends Translations$disciples$fr {
 		many: '${n} днів без звіту',
 		other: '${n} дня без звіту',
 	);
+	@override late final _Translations$disciples$finances$uk finances = _Translations$disciples$finances$uk._(_root);
 }
 
 // Path: weekStory
@@ -1561,6 +1635,9 @@ class _Translations$yearStory$uk extends Translations$yearStory$fr {
 	@override String get goalsLead => 'Твої цілі';
 	@override String get goalsReached => 'досягнуто в середньому';
 	@override String bestMonth({required Object month, required Object percent}) => 'Твій найкращий місяць: ${month} · ${percent}';
+	@override String get yearWordLead => 'Твоє слово року';
+	@override late final _Translations$yearStory$yearWords$uk yearWords = _Translations$yearStory$yearWords$uk._(_root);
+	@override String yearWordGoals({required Object percent}) => 'Досягнуто ${percent} твоїх цілей';
 	@override String get summaryTitle => 'Мій рік з Богом';
 	@override String get statDays => 'днів заповнено';
 	@override String statStreak({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n,
@@ -1837,11 +1914,18 @@ class _Translations$teachings$uk extends Translations$teachings$fr {
 	@override String minutes({required Object n}) => '${n} хв';
 	@override String hoursMinutes({required Object h, required Object m}) => '${h} год ${m}';
 	@override String left({required Object time}) => 'Залишилось ${time}';
+	@override String get fresh => 'Нове';
 	@override String get nowPlaying => 'Грає';
 	@override String get resume => 'Продовжити';
 	@override String get editions => 'Видання';
 	@override String get allOfCategory => 'Усі проповіді';
 	@override String backToShelves({required Object name}) => 'Назад до розділів: ${name}';
+	@override String shelvesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n,
+		one: '${n} розділ',
+		few: '${n} розділи',
+		many: '${n} розділів',
+		other: '${n} розділу',
+	);
 	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n,
 		one: '${n} видання',
 		few: '${n} видання',
@@ -1894,6 +1978,10 @@ class _Translations$teachings$uk extends Translations$teachings$fr {
 		other: 'Ці ${n} проповіді на твоєму телефоні',
 	);
 	@override String get batchRemove => 'Видалити';
+	@override String get batchShort => 'Завантажити';
+	@override String batchShortProgress({required Object done, required Object total}) => '${done} / ${total}';
+	@override String get batchOffline => 'Без мережі';
+	@override String get batchBusy => 'Триває інше завантаження';
 	@override String get batchRemoveTitle => 'Видалити ці проповіді з телефона?';
 	@override String batchRemoveText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n,
 		one: 'Вона більше не відтворюватиметься без мережі. Її можна завантажити знову.',
@@ -1961,6 +2049,7 @@ class _Translations$meditation$uk extends Translations$meditation$fr {
 	@override String get kept => 'Роздуми збережено';
 	@override String get undone => 'Прибрано з твого звіту';
 	@override String get empty => 'Твої роздуми з\'являться тут.';
+	@override String get openInBible => 'Відкрити в Біблії';
 }
 
 // Path: memorize
@@ -2147,6 +2236,148 @@ class _Translations$souls$uk extends Translations$souls$fr {
 	@override String get prayerTitle => 'Помолись за душу';
 	@override String get prayerBody => 'Знайди хвилинку, щоб помолитися за сьогоднішню людину.';
 	@override String get prayerChannel => 'Молитва за душі';
+}
+
+// Path: finances
+class _Translations$finances$uk extends Translations$finances$fr {
+	_Translations$finances$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get reminderTitle => 'Твій фінансовий підсумок';
+	@override String get reminderBody => 'Місяць добігає кінця: виділи дві хвилини, щоб переглянути його перед Богом.';
+	@override String get reminderChannel => 'Щомісячний фінансовий підсумок';
+	@override String get title => 'Мої фінанси';
+	@override String get moreSubtitle => 'Десятина, бюджет, заощадження та борги';
+	@override String stepOf({required Object n, required Object total}) => 'Крок ${n} з ${total}';
+	@override String get next => 'Далі';
+	@override String get commit => 'Я зобов\'язуюся';
+	@override String get committed => 'Твої зобов\'язання збережено. Нехай Бог зміцнить тебе!';
+	@override String get stepGive => 'Давати Богові';
+	@override String get giveIntro => 'Я повертаю Богові те, що належить Йому, з усіх моїх доходів.';
+	@override String get tithe => 'Я віддаю десятину';
+	@override String get titheHint => '10% від усіх моїх доходів';
+	@override String get offering => 'Я додаю пожертву';
+	@override String get offeringHint => 'Понад десятину, як Бог покладе мені на серце';
+	@override String get verseGive => '«Принесіть же всю десятину до дому скарбниці… і випробуйте Мене цим, — говорить Господь Саваот.»';
+	@override String get verseGiveRef => 'Малахії 3:10';
+	@override String get stepSave => 'Заощадження';
+	@override String get saveIntro => 'Я відкладаю частину кожного доходу.';
+	@override String get hasSavings => 'У мене вже є заощадження';
+	@override String get savingsStart => 'Сума, відкладена на сьогодні';
+	@override String get savingsTarget => 'Частка доходу для заощаджень';
+	@override String get noTarget => 'Поки ні';
+	@override String get verseSave => '«Коштовний скарб та олива в домі мудрого, а нерозумна людина їх розтринькує.»';
+	@override String get verseSaveRef => 'Приповісті 21:20';
+	@override String get stepDebts => 'Борги';
+	@override String get debtsIntro => 'Я виходжу з боргів, один за одним, спершу найменший.';
+	@override String get inDebt => 'Зараз у мене є борги';
+	@override String get verseDebts => '«Не будьте винні нікому нічого, крім того, щоб любити один одного.»';
+	@override String get verseDebtsRef => 'Римлян 13:8';
+	@override String get stepBudget => 'Бюджет і валюта';
+	@override String get budgetIntro => 'Щомісяця я планую, що витрачу, конверт за конвертом.';
+	@override String get budget => 'Я веду бюджет щомісяця';
+	@override String get currency => 'Валюта';
+	@override String get currencyHint => 'Її вже не можна буде змінити, щойно ти внесеш перші суми.';
+	@override String get invalidAmount => 'Введи правильну суму.';
+	@override late final _Translations$finances$envelopes$uk envelopes = _Translations$finances$envelopes$uk._(_root);
+	@override String percent({required Object n}) => '${n}%';
+	@override String get income => 'Дохід';
+	@override String get titheDue => 'Десятина до сплати цього місяця';
+	@override String get titheAhead => 'Десятина: з випередженням';
+	@override String get titheGiven => 'Віддана десятина';
+	@override String get offeringGiven => 'Пожертва';
+	@override String get faithful => 'Вірний у десятині';
+	@override String left({required Object amount}) => 'Залишилося ${amount}';
+	@override String over({required Object amount}) => 'Перевищено на ${amount}';
+	@override String plannedTitle({required Object name}) => 'Заплановано на «${name}»';
+	@override String get plannedLabel => 'Сума, запланована на цей місяць';
+	@override String get addEnvelope => 'Додати конверт';
+	@override String get envelopeName => 'Назва конверта';
+	@override String get savingsTitle => 'Заощадження';
+	@override String savedThisMonth({required Object percent}) => '${percent} твого доходу цього місяця';
+	@override String savingsGoal({required Object percent}) => 'Мета: ${percent}';
+	@override String get savingsBalance => 'Усього заощаджено';
+	@override String get entriesTitle => 'Записи';
+	@override String get noEntries => 'Цього місяця записів немає. Торкнись +, щоб записати дохід, десятину чи витрату.';
+	@override String get addEntry => 'Додати запис';
+	@override String get editEntry => 'Редагувати запис';
+	@override String get amount => 'Сума';
+	@override String get day => 'День';
+	@override String get envelope => 'Конверт';
+	@override String get note => 'Примітка (необов\'язково)';
+	@override String get deleteEntry => 'Видалити';
+	@override String get deleteConfirm => 'Видалити цей запис?';
+	@override String get deleted => 'Запис видалено';
+	@override String get added => 'Записано!';
+	@override String get hide => 'Приховати суми';
+	@override String get show => 'Показати суми';
+	@override String lock({required Object method}) => 'Блокувати за допомогою ${method}';
+	@override String get lockedTitle => 'Твої фінанси заблоковані';
+	@override String get unlock => 'Розблокувати';
+	@override String get unlockReason => 'Відкрити твої фінанси';
+	@override String get reminder => 'Нагадування про підсумок у кінці місяця';
+	@override String get commitments => 'Мої зобов\'язання';
+	@override String get previousMonth => 'Попередній місяць';
+	@override String get nextMonth => 'Наступний місяць';
+	@override String get noEnvelope => 'Спершу додай конверт.';
+	@override late final _Translations$finances$kinds$uk kinds = _Translations$finances$kinds$uk._(_root);
+	@override String get debtsTitle => 'Борги';
+	@override String get debtsLeft => 'Залишилося повернути';
+	@override String nextDebt({required Object name}) => 'Наступний до повернення: ${name}';
+	@override String get noDebts => 'Боргів не записано. Нехай Бог береже тебе вільним!';
+	@override String get addDebt => 'Додати борг';
+	@override String get editDebt => 'Редагувати борг';
+	@override String get creditor => 'Кому винен';
+	@override String get debtAmount => 'Позичена сума';
+	@override String get startedOn => 'Від';
+	@override String get dueOn => 'Повернути до';
+	@override String get noDueOn => 'Без дати';
+	@override String get debtNote => 'Примітка (необов\'язково)';
+	@override String get deleteDebt => 'Видалити борг';
+	@override String get deleteDebtConfirm => 'Видалити цей борг і його виплати?';
+	@override String get debtSaved => 'Борг збережено';
+	@override String get pay => 'Записати виплату';
+	@override String payTitle({required Object name}) => 'Виплата для ${name}';
+	@override String get payLabel => 'Повернена сума';
+	@override String paid({required Object paid, required Object amount}) => 'Повернено ${paid} з ${amount}';
+	@override String debtLeft({required Object amount}) => 'Залишилося ${amount}';
+	@override String dueBy({required Object date}) => 'До ${date}';
+	@override String closedDebts({required Object n}) => 'Погашені (${n})';
+	@override String get debtClosed => 'Борг погашено! Слава Богу 🎉';
+	@override String get tooLarge => 'Це більше, ніж залишилося повернути.';
+	@override String get stepsTitle => '6 кроків виходу з боргів';
+	@override String stepsDone({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n,
+		one: '${n} крок із 6',
+		few: '${n} кроки із 6',
+		many: '${n} кроків із 6',
+		other: '${n} кроку із 6',
+	);
+	@override late final _Translations$finances$debtSteps$uk debtSteps = _Translations$finances$debtSteps$uk._(_root);
+	@override String get flowTitle => 'Надходження і витрати';
+	@override String get flowIn => 'Надійшло';
+	@override String get flowOut => 'Вийшло';
+	@override String get flowGiven => 'Віддано Богові';
+	@override String get flowSpent => 'Витрачено';
+	@override String get flowSaved => 'Відкладено';
+	@override String get flowBalance => 'Залишок цього місяця';
+	@override String get flowOver => 'Цього місяця вийшло більше, ніж надійшло.';
+	@override String flowPlanned({required Object amount}) => 'із ${amount} запланованих';
+	@override String get flowPlanHint => 'Твій план відкладає суми, але нічого не записує: торкнись рядка в «Мій план на місяць», щоб записати, що ти віддав, витратив чи відклав.';
+	@override String get flowTrend => 'Останні місяці';
+	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: надійшло ${incoming}, вийшло ${outgoing}';
+	@override String get titheDoneTitle => 'Усю десятину віддано!';
+	@override String get amen => 'Амінь';
+	@override late final _Translations$finances$report$uk report = _Translations$finances$report$uk._(_root);
+	@override String get seeReport => 'Переглянути підсумок місяця';
+	@override late final _Translations$finances$wisdom$uk wisdom = _Translations$finances$wisdom$uk._(_root);
+	@override late final _Translations$finances$categories$uk categories = _Translations$finances$categories$uk._(_root);
+	@override late final _Translations$finances$plan$uk plan = _Translations$finances$plan$uk._(_root);
+	@override late final _Translations$finances$envelopeForm$uk envelopeForm = _Translations$finances$envelopeForm$uk._(_root);
+	@override late final _Translations$finances$advice$uk advice = _Translations$finances$advice$uk._(_root);
+	@override late final _Translations$finances$categoryWords$uk categoryWords = _Translations$finances$categoryWords$uk._(_root);
+	@override late final _Translations$finances$export$uk export = _Translations$finances$export$uk._(_root);
 }
 
 // Path: fasts
@@ -2337,6 +2568,21 @@ class _Translations$me$uk extends Translations$me$fr {
 		many: '${n} людей',
 		other: '${n} людини',
 	);
+}
+
+// Path: invite
+class _Translations$invite$uk extends Translations$invite$fr {
+	_Translations$invite$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get menuTitle => 'Запросити друзів';
+	@override String get menuSubtitle => '1 місяць Premium кожному після їхнього першого тижня';
+	@override String get renameWarning => 'Якщо ти його зміниш, уже надіслані посилання-запрошення перестануть працювати.';
+	@override late final _Translations$invite$screen$uk screen = _Translations$invite$screen$uk._(_root);
+	@override late final _Translations$invite$field$uk field = _Translations$invite$field$uk._(_root);
+	@override String get alreadyMember => 'У тебе вже є акаунт: це запрошення для нових учасників.';
 }
 
 // Path: settings
@@ -2911,6 +3157,22 @@ class _Translations$auth$change$uk extends Translations$auth$change$fr {
 	@override String get wrongCurrent => 'Поточний пароль неправильний.';
 }
 
+// Path: globalSearch.kinds
+class _Translations$globalSearch$kinds$uk extends Translations$globalSearch$kinds$fr {
+	_Translations$globalSearch$kinds$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get pages => 'Сторінки';
+	@override String get bible => 'Біблія';
+	@override String get hymns => 'Гімни';
+	@override String get teachings => 'Повчання';
+	@override String get documents => 'Документи';
+	@override String get events => 'Події';
+	@override String get prayer => 'Теми молитви';
+}
+
 // Path: reports.tabs
 class _Translations$reports$tabs$uk extends Translations$reports$tabs$fr {
 	_Translations$reports$tabs$uk._(TranslationsUk root) : this._root = root, super.internal(root);
@@ -3223,6 +3485,19 @@ class _Translations$authorities$sharing$uk extends Translations$authorities$shar
 	@override String off({required Object name}) => '${name} більше не бачить твоїх звітів.';
 }
 
+// Path: authorities.financeSharing
+class _Translations$authorities$financeSharing$uk extends Translations$authorities$financeSharing$fr {
+	_Translations$authorities$financeSharing$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Ділитися моїм фінансовим підсумком';
+	@override String help({required Object name}) => '${name} бачить підсумок твого місяця у відсотках і «так» чи «ні»: ніколи не суму, витрату чи кредитора.';
+	@override String on({required Object name}) => 'Твій фінансовий підсумок бачить ${name}.';
+	@override String off({required Object name}) => '${name} більше не бачить твого фінансового підсумку.';
+}
+
 // Path: members.deleteAccount
 class _Translations$members$deleteAccount$uk extends Translations$members$deleteAccount$fr {
 	_Translations$members$deleteAccount$uk._(TranslationsUk root) : this._root = root, super.internal(root);
@@ -3355,6 +3630,22 @@ class _Translations$hymns$lyrics$uk extends Translations$hymns$lyrics$fr {
 	@override String get shareText => 'Поділитися текстом';
 	@override String get copy => 'Копіювати';
 	@override String reference({required Object number, required Object title}) => '— Гімн ${number}, ${title}';
+}
+
+// Path: hymns.audio
+class _Translations$hymns$audio$uk extends Translations$hymns$audio$fr {
+	_Translations$hymns$audio$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get listen => 'Слухати цей гімн';
+	@override String get pause => 'Пауза';
+	@override String get resume => 'Продовжити';
+	@override String get stop => 'Зупинити прослуховування';
+	@override String get offline => 'Цей гімн поки не можна слухати без мережі. Щойно ти його прослухаєш, він залишиться на твоєму телефоні.';
+	@override String get hasAudio => 'Можна послухати';
+	@override String get nowPlaying => 'Зараз звучить';
 }
 
 // Path: events.tabs
@@ -4244,6 +4535,36 @@ class _Translations$bible$v2$uk extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$aroundPage$uk aroundPage = _Translations$bible$v2$aroundPage$uk._(_root);
 }
 
+// Path: disciples.finances
+class _Translations$disciples$finances$uk extends Translations$disciples$finances$fr {
+	_Translations$disciples$finances$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Фінанси за місяць';
+	@override String commitments({required Object list}) => 'Зобов\'язання: ${list}';
+	@override String get budget => 'бюджет';
+	@override String get tithe => 'десятина';
+	@override String get offering => 'пожертва';
+	@override String get separator => ', ';
+}
+
+// Path: yearStory.yearWords
+class _Translations$yearStory$yearWords$uk extends Translations$yearStory$yearWords$fr {
+	_Translations$yearStory$yearWords$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get faithfulness => 'Вірність';
+	@override String get prayer => 'Молитва';
+	@override String get word => 'Слово';
+	@override String get consecration => 'Посвята';
+	@override String get perseverance => 'Наполегливість';
+	@override String get beginning => 'Новий початок';
+}
+
 // Path: seekFirst.shield
 class _Translations$seekFirst$shield$uk extends Translations$seekFirst$shield$fr {
 	_Translations$seekFirst$shield$uk._(TranslationsUk root) : this._root = root, super.internal(root);
@@ -4316,6 +4637,433 @@ class _Translations$souls$csv$uk extends Translations$souls$csv$fr {
 	@override String get stage => 'Етап';
 	@override String get next => 'Наступний контакт';
 	@override String get notes => 'Нотатки';
+}
+
+// Path: finances.envelopes
+class _Translations$finances$envelopes$uk extends Translations$finances$envelopes$fr {
+	_Translations$finances$envelopes$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => 'Житло';
+	@override String get food => 'Харчування';
+	@override String get transport => 'Транспорт';
+	@override String get health => 'Здоров\'я';
+	@override String get family => 'Сім\'я';
+	@override String get education => 'Освіта';
+	@override String get other => 'Інше';
+	@override String get utilities => 'Рахунки';
+	@override String get leisure => 'Дозвілля';
+}
+
+// Path: finances.kinds
+class _Translations$finances$kinds$uk extends Translations$finances$kinds$fr {
+	_Translations$finances$kinds$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get income => 'Дохід';
+	@override String get tithe => 'Десятина';
+	@override String get offering => 'Пожертва';
+	@override String get expense => 'Витрата';
+	@override String get saving => 'Заощадження';
+	@override String get withdrawal => 'Зняття';
+}
+
+// Path: finances.debtSteps
+class _Translations$finances$debtSteps$uk extends Translations$finances$debtSteps$fr {
+	_Translations$finances$debtSteps$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get list => 'Записати всі мої борги';
+	@override String get pray => 'Помолитися за кожен із них';
+	@override String get repent => 'Покаятися в тому, що мене до цього привело';
+	@override String get means => 'Молитися про засоби для повернення';
+	@override String get plan => 'Спланувати виплати';
+	@override String get repay => 'Повертати борги один за одним';
+}
+
+// Path: finances.report
+class _Translations$finances$report$uk extends Translations$finances$report$fr {
+	_Translations$finances$report$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object month}) => 'Підсумок за ${month}';
+	@override String textTitle({required Object month}) => 'Мій фінансовий підсумок · ${month}';
+	@override String line({required Object label, required Object value}) => '${label}: ${value}';
+	@override String get given => 'Віддано Богові';
+	@override String get faithful => 'Вірний у десятині';
+	@override String get offering => 'Пожертва';
+	@override String get savings => 'Заощадження';
+	@override String get debts => 'Борги';
+	@override String get budget => 'Бюджету дотримано';
+	@override String get yes => 'так';
+	@override String get no => 'ні';
+	@override String get noIncome => 'немає доходу';
+	@override String get noBudget => 'немає бюджету';
+	@override String savedYes({required Object percent}) => 'так (${percent})';
+	@override String get debtsDown => 'зменшуються';
+	@override String get debtsSame => 'цього місяця виплат немає';
+	@override String get noDebt => 'немає боргів';
+	@override String get income => 'Дохід';
+	@override String get tithe => 'Десятина';
+	@override String get saved => 'Відкладено';
+	@override String get withAmounts => 'Додати суми';
+	@override String get withAmountsHint => 'Якщо вимкнено, діляться лише відсотками й «так» чи «ні».';
+	@override String get share => 'Поділитися';
+	@override String get asImage => 'Як зображення';
+	@override String get asText => 'Як текст';
+	@override String get brand => 'CMFI Connect · Мої фінанси';
+	@override String closed({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n,
+		one: '${n} погашений',
+		few: '${n} погашені',
+		many: '${n} погашених',
+		other: '${n} погашеного',
+	);
+}
+
+// Path: finances.wisdom
+class _Translations$finances$wisdom$uk extends Translations$finances$wisdom$fr {
+	_Translations$finances$wisdom$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Фінансова мудрість';
+	@override String get intro => 'Перевірені принципи з Біблії та від великих авторів, нашими словами: щоб вірно давати, заощаджувати, виходити з боргів і добре розпоряджатися.';
+	@override String get today => 'Принцип дня';
+	@override String todayLine({required Object title}) => 'Сьогодні: ${title}';
+	@override late final _Translations$finances$wisdom$themes$uk themes = _Translations$finances$wisdom$themes$uk._(_root);
+	@override String inspiredBy({required Object author}) => 'За мотивами: ${author}';
+	@override String get inApp => 'У застосунку';
+	@override String get source => 'Вірші: переклад Івана Огієнка';
+	@override List<String> get titles => [
+		'Усе належить Богові',
+		'Бог на першому місці',
+		'Давай з радістю',
+		'Відкладай одразу після Бога',
+		'Подушка на непередбачене',
+		'Дрібні суми складаються',
+		'Кожній монеті — своє завдання',
+		'Живи нижче своїх можливостей',
+		'Жодних нових боргів',
+		'Сніжна куля',
+		'Задоволення',
+		'Заробляй, заощаджуй, давай',
+	];
+	@override List<String> get texts => [
+		'Твої гроші — не твоя власність; ти ними розпоряджаєшся. Те, що ти заробляєш, довірив тобі Бог, і кожна витрата — це рішення, ухвалене в Його ім\'я. Розпоряджатися ними дбайливо — це вже поклоніння.',
+		'У день, коли надходить дохід, спершу відклади десятину — раніше за оренду, раніше за покупки. Те, що ми даємо першим, показує, кому ми довіряємо; те, що даємо із залишків, часто так і не знаходиться.',
+		'Бог дивиться більше на серце, ніж на суму. Американський промисловець Р. Г. Летурно зрештою віддавав 90% свого доходу; він любив казати, що Божа лопата більша за його. Давай щедро, як сієш.',
+		'Перший секрет книжки «Найбагатша людина у Вавилоні»: частина всього, що ти заробляєш, має залишатися в тебе. Після Бога відкладай фіксовану частку кожного доходу, перш ніж витрачати. Що залишилося — витрачається; що відкладено — зростає.',
+		'Поломка, хвороба, похорон: непередбачене приходить завжди. Потроху відклади витрати на один місяць, потім на три. З такою подушкою непередбачене вже не перетворюється на борг.',
+		'«Остерігайся дрібних витрат: невелика пробоїна топить великий корабель», — писав Бенджамін Франклін. Кава щодня, непотрібна підписка… і навпаки — невелика сума, відкладена щотижня. І те, і те складається.',
+		'Ще до початку місяця дай кожній монеті своє завдання: десятина, заощадження, житло, харчування… доки нічого не залишиться без мети. Бюджет — не в\'язниця: це рішення, ухвалене заздалегідь, на свіжу голову.',
+		'Більшість заможних людей живуть простіше, ніж ти думаєш: вони довго витрачають менше, ніж заробляють, не намагаючись когось вразити. Визначай свій спосіб життя не за чужим, а за тим, що отримав ти.',
+		'Позичальник працює на того, хто позичає. Почни з того, щоб не додавати боргів: жодних нових кредитів, жодних покупок із оплатою потім. З ями не вибираються, копаючи глибше.',
+		'Склади список боргів від найменшого до найбільшого. Сплачуй мінімум за всіма, а все інше — за найменшим. Коли його погашено, додай те, що ти віддавав на нього, до наступного: сніжна куля росте, і кожна перемога надихає на наступну.',
+		'Задоволення — це не мати все, а бути в мирі з тим, що Бог дає сьогодні. Джеремайя Берроуз називав його «рідкісною перлиною»: воно звільняє від покупок, що обіцяють щастя, і береже від боргів, що його крадуть.',
+		'Джон Веслі звів використання грошей до трьох правил: заробляй, скільки можеш, чесно; заощаджуй, скільки можеш, без марнотратства; віддавай, скільки можеш. Старанна праця живить решту двох.',
+	];
+	@override List<String> get practices => [
+		'Записуй кожен запис: це твій звіт управителя.',
+		'Щойно дохід записано, з\'являється десятина до сплати: віддай її раніше за все інше.',
+		'Записуй і свої пожертви: вони враховуються в підсумку місяця.',
+		'Визнач мету заощаджень у «Мої зобов\'язання» і записуй кожну відкладену суму як «Заощадження».',
+		'Зроби цю подушку своїм першим заощадженням і торкайся її лише в справжній надзвичайній ситуації («Зняття»).',
+		'Подивись на «Витрачено» в «Надходження і витрати»: дрібні рядки складають великі суми.',
+		'На початку місяця признач кожному конверту суму; наступний місяць їх переймає.',
+		'Тримай «Залишок цього місяця» вище нуля.',
+		'У «Борги» познач перший із 6 кроків: «Записати всі мої борги».',
+		'У «Борги» найменший іде першим: записуй кожну свою виплату.',
+		'Перед покупкою, якої немає в жодному конверті, зачекай день і помолися.',
+		'Щомісяця відкривай свій підсумок: давання, заощадження й витрати на одній сторінці.',
+	];
+	@override List<String> get verses => [
+		'«Господня земля і все, що на ній, вселенна й мешканці її.»',
+		'«Шануй Господа із маєтку свого, і з початку всіх плодів своїх…»',
+		'«Кожен давай, як серце йому призволяє, не в смутку й не з примусу, бо Бог любить того, хто з радістю дає!»',
+		'«Коштовний скарб та олива в домі мудрого, а нерозумна людина їх розтринькує.»',
+		'«Мурашки — народ не міцний, та вони свою їжу готують на літо…»',
+		'«Багатство з марноти зменшиться, хто ж потроху збирає, той збільшить.»',
+		'«Бо хто з вас, що бажає будувати башту, не сяде перше й не порахує видатків, чи має потрібне на виконання?»',
+		'«І сказав Він до них: Глядіть, остерігайтесь від усякої зажерливости, бо життя чоловіка не залежить від достатку маєтку його.»',
+		'«Багатий панує над бідним, а боржник — раб позикодавця.»',
+		'«Безбожний позичає й не віддає, а праведний милує й дає.»',
+		'«Великий же зиск — то побожність із задоволенням.»',
+		'«Лінива рука убожить, а рука пильних збагачує.»',
+	];
+	@override List<String> get refs => [
+		'Псалом 24:1',
+		'Приповісті 3:9',
+		'2 Коринтян 9:7',
+		'Приповісті 21:20',
+		'Приповісті 30:25',
+		'Приповісті 13:11',
+		'Луки 14:28',
+		'Луки 12:15',
+		'Приповісті 22:7',
+		'Псалом 37:21',
+		'1 Тимофія 6:6',
+		'Приповісті 10:4',
+	];
+}
+
+// Path: finances.categories
+class _Translations$finances$categories$uk extends Translations$finances$categories$fr {
+	_Translations$finances$categories$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => 'Житло';
+	@override String get food => 'Харчування';
+	@override String get transport => 'Транспорт';
+	@override String get utilities => 'Рахунки';
+	@override String get health => 'Здоров\'я';
+	@override String get education => 'Освіта й діти';
+	@override String get family => 'Сім\'я і підтримка';
+	@override String get clothing => 'Одяг';
+	@override String get leisure => 'Дозвілля й розваги';
+	@override String get other => 'Інше';
+}
+
+// Path: finances.plan
+class _Translations$finances$plan$uk extends Translations$finances$plan$fr {
+	_Translations$finances$plan$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Мій план на місяць';
+	@override String get noIncome => 'Запиши свій дохід: план заповниться сам.';
+	@override String get fixed => 'фіксовано';
+	@override String toGive({required Object amount}) => 'Віддати: ${amount}';
+	@override String get given => 'Віддано';
+	@override String carried({required Object amount}) => 'з них ${amount} перенесено';
+	@override String toSave({required Object amount}) => 'Відкласти: ${amount}';
+	@override String get saved => 'Відкладено';
+	@override String get choosePercent => 'Обрати відсоток';
+	@override String get nothingPlanned => 'Цього місяця нічого не заплановано';
+	@override String get paid => 'Сплачено';
+	@override String get unassigned => 'Не розподілено';
+	@override String overIncome({required Object amount}) => 'Ти плануєш на ${amount} більше, ніж твій дохід.';
+	@override String get advised => 'Рекомендований план';
+	@override String get aboveBenchmark => 'Вище орієнтира';
+	@override String get titheToGive => 'Віддати цього місяця';
+	@override String get planned => 'Заплановано';
+	@override String get spent => 'Витрачено';
+	@override String get left => 'Залишилося';
+	@override String note({required Object amount}) => 'Записати ${amount}';
+	@override String get noteAmount => 'Записати суму';
+	@override String get editEnvelope => 'Редагувати конверт';
+	@override String get changePercent => 'Змінити відсоток';
+	@override String get changeMonth => 'Змінити суму цього місяця';
+	@override String get backToAuto => 'Повернутися до автоматичної суми';
+	@override String get adjustedHint => 'Суму змінено лише на цей місяць';
+	@override String autoHint({required Object percent}) => '${percent} доходу за місяць';
+	@override String get fixedHint => 'Фіксована сума щомісяця';
+	@override String get manualHint => 'Плануєш вручну, місяць за місяцем';
+	@override String get titheHint => 'Завжди десята частина доходу';
+	@override String get offeringTitle => 'Твоя пожертва';
+	@override String get savingTitle => 'Твої заощадження';
+	@override String get percentLabel => 'Відсоток від доходу';
+	@override String percentWorth({required Object amount}) => 'тобто ${amount} цього місяця';
+	@override String get percentFromGoal => 'Запропоновано з твоєї мети «Пожертви» у звіті';
+	@override String get percentInvalid => 'Від 0 до 100.';
+	@override String get percentSaved => 'Відсоток збережено';
+	@override String get monthSaved => 'Суму місяця збережено';
+}
+
+// Path: finances.envelopeForm
+class _Translations$finances$envelopeForm$uk extends Translations$finances$envelopeForm$fr {
+	_Translations$finances$envelopeForm$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String menu({required Object name}) => 'Параметри «${name}»';
+	@override String get edit => 'Редагувати';
+	@override String get remove => 'Видалити';
+	@override String get addTitle => 'Новий конверт';
+	@override String get editTitle => 'Редагувати конверт';
+	@override String get nameRequired => 'Дай конверту назву.';
+	@override String get category => 'Категорія';
+	@override String get suggested => 'Запропоновано за назвою';
+	@override String get share => 'Заплановано щомісяця';
+	@override String get sharePercent => '% доходу';
+	@override String get shareFixed => 'Фіксована сума';
+	@override String get shareManual => 'Вручну';
+	@override String get percentInvalid => 'Від 1 до 100.';
+	@override String get amountLabel => 'Сума щомісяця';
+	@override String get manualHint => 'Ти сам вписуєш заплановану суму, місяць за місяцем.';
+	@override String get noIncomeWorth => 'Сума щомісяця відповідатиме твоєму доходу.';
+	@override String get archive => 'Видалити конверт';
+	@override String archiveConfirm({required Object name}) => 'Видалити «${name}»?';
+	@override String get archiveText => 'Уже записані витрати залишаються у своїх місяцях. Його більше не пропонуватимуть.';
+	@override String get archived => 'Конверт видалено';
+	@override String get saved => 'Конверт збережено';
+	@override String get pastHint => 'Минулі місяці зберігають те, що в них було заплановано.';
+}
+
+// Path: finances.advice
+class _Translations$finances$advice$uk extends Translations$finances$advice$fr {
+	_Translations$finances$advice$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String benchmarkMax({required Object percent}) => 'Орієнтир: щонайбільше ${percent} твого доходу.';
+	@override String benchmarkRange({required Object low, required Object high}) => 'Орієнтир: від ${low} до ${high} твого доходу.';
+	@override String benchmarkWants({required Object percent}) => 'Орієнтир: щонайбільше ${percent} на всі твої бажання (дозвілля, одяг).';
+	@override String get benchmarkFood => 'Часто 10–15% доходу; більше, коли дохід невеликий.';
+	@override String get sourceRamsey => 'Джерело: Ramsey Solutions.';
+	@override String get sourceHousing => 'Джерело: Ramsey Solutions. Понад 30% — домогосподарство вважається «перевантаженим витратами» (стандарт HUD, США).';
+	@override String get sourceWants => 'Джерело: правило 50/30/20 Е. Воррен і А. Воррен Тягі, «All Your Worth» (2005).';
+	@override String get sourceFood => 'Поширений орієнтир, без єдиного джерела.';
+	@override String get disclaimer => 'Це орієнтири від авторів, переважно північноамериканських: пристосуй їх до своїх реалій.';
+	@override String get give => 'Давати';
+	@override String get save => 'Заощаджувати';
+	@override String get live => 'Жити';
+	@override String benchmark({required Object percent}) => 'орієнтир ${percent}';
+	@override String needsWants({required Object needs, required Object wants}) => 'На життя: ${needs} на потреби, ${wants} на бажання (дозвілля, одяг).';
+	@override String get rule503020 => 'Орієнтир 50/30/20: 50% на потреби, 30% на бажання, 20% на заощадження.';
+	@override String get rule101080 => 'Орієнтир 10 · 10 · 80: віддавай 10%, заощаджуй 10%, живи на 80%.';
+	@override String saveMore({required Object percent}) => 'Ти плануєш заощаджувати менше ніж ${percent}: навіть ще один маленький крок важить.';
+	@override String get understand => 'Зрозуміти ці орієнтири';
+	@override String get offerTitle => 'Рекомендований план для твого доходу?';
+	@override String get offerText => 'Твій дохід розподілено між конвертами за визнаними орієнтирами. Перед застосуванням можеш змінити, що захочеш.';
+	@override String get offerSee => 'Переглянути рекомендований план';
+	@override String get offerLater => 'Пізніше';
+	@override String get advisedIntro => 'Один зі способів розподілити весь дохід місяця. Зміни, що захочеш, і застосуй.';
+	@override String get total => 'Разом';
+	@override String over100({required Object percent}) => 'Разом більше ніж 100%: зменш на ${percent}.';
+	@override String get apply => 'Застосувати';
+	@override String get applied => 'План застосовано';
+	@override String get needIncome => 'Рекомендований план розподіляє дохід місяця: спершу запиши свій.';
+	@override String get noteIncome => 'Записати мій дохід';
+	@override String fixedKept({required Object amount}) => 'Фіксовану суму збережено: ${amount}';
+	@override String percentFor({required Object name}) => 'Відсоток: ${name}';
+}
+
+// Path: finances.categoryWords
+class _Translations$finances$categoryWords$uk extends Translations$finances$categoryWords$fr {
+	_Translations$finances$categoryWords$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override List<String> get housing => [
+		'оренда',
+		'житло',
+		'квартира',
+		'дім',
+		'будинок',
+		'іпотека',
+		'комуналка',
+	];
+	@override List<String> get food => [
+		'їжа',
+		'харчування',
+		'продукти',
+		'ринок',
+		'супермаркет',
+		'обід',
+	];
+	@override List<String> get transport => [
+		'транспорт',
+		'таксі',
+		'пальне',
+		'бензин',
+		'проїзд',
+		'автобус',
+		'авто',
+		'маршрутка',
+	];
+	@override List<String> get utilities => [
+		'рахунок',
+		'рахунки',
+		'електрика',
+		'світло',
+		'вода',
+		'газ',
+		'телефон',
+		'інтернет',
+	];
+	@override List<String> get health => [
+		'здоров\'я',
+		'ліки',
+		'лікарня',
+		'аптека',
+		'лікар',
+		'медицина',
+	];
+	@override List<String> get education => [
+		'школа',
+		'навчання',
+		'освіта',
+		'діти',
+		'дитина',
+		'книжки',
+		'курси',
+		'садок',
+	];
+	@override List<String> get family => [
+		'сім\'я',
+		'родина',
+		'батьки',
+		'рідні',
+		'підтримка',
+	];
+	@override List<String> get clothing => [
+		'одяг',
+		'взуття',
+		'речі',
+		'вбрання',
+	];
+	@override List<String> get leisure => [
+		'дозвілля',
+		'розваги',
+		'ресторан',
+		'кафе',
+		'кіно',
+		'відпустка',
+		'подорож',
+		'відпочинок',
+	];
+}
+
+// Path: finances.export
+class _Translations$finances$export$uk extends Translations$finances$export$fr {
+	_Translations$finances$export$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Експорт у PDF';
+	@override String get tileText => 'Тиждень, місяць або рік';
+	@override String get screenTitle => 'Експортувати мій баланс';
+	@override String get week => 'Тиждень';
+	@override String get month => 'Місяць';
+	@override String get year => 'Рік';
+	@override String get previous => 'Попередній період';
+	@override String get next => 'Наступний період';
+	@override String get amountsHint => 'PDF завжди містить твої суми: це твій документ.';
+	@override String get missing => 'Не вдалося прочитати один місяць цього періоду. Спробуй знову, коли буде зв\'язок.';
+	@override String get empty => 'За цей період записів немає.';
+	@override String entriesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n,
+		one: '${n} запис',
+		few: '${n} записи',
+		many: '${n} записів',
+		other: '${n} запису',
+	);
+	@override late final _Translations$finances$export$doc$uk doc = _Translations$finances$export$doc$uk._(_root);
 }
 
 // Path: journey.groups
@@ -4557,6 +5305,58 @@ class _Translations$gamification$collective$uk extends Translations$gamification
 	);
 	@override String get noDisciples => 'Цей шлях проходять і разом: коли ти супроводжуватимеш учнів, їхня хода цього тижня з\'явиться тут, без імен.';
 	@override String get anonymous => 'Загальний підсумок для групи, без імен і без рейтингу.';
+}
+
+// Path: invite.screen
+class _Translations$invite$screen$uk extends Translations$invite$screen$fr {
+	_Translations$invite$screen$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Запросити друзів';
+	@override String get discipleTitle => 'Запросити учня';
+	@override String get headline => 'Приводь своїх братів і сестер';
+	@override String get reward => '1 місяць Premium тобі й їм, щойно вони заповнять 7 звітів у перший місяць. До 12 місяців у подарунок на рік.';
+	@override String get discipleHeadline => 'Іди поруч із новим учнем';
+	@override String get discipleText => 'Твій майбутній учень реєструється за цим посиланням: він надсилає тобі запит на наставництво, а ти приймаєш його одним дотиком. Після його першого тижня — місяць Premium кожному з вас.';
+	@override String get toDisciple => 'Супроводжуєш когось? Надішли своє посилання наставника';
+	@override String get shareButton => 'Поділитися моїм посиланням';
+	@override String share({required Object link}) => 'Запрошую тебе до CMFI Connect — застосунку спільноти, щоб щодня записувати свою ходу з Богом. Зареєструйся за моїм посиланням: ${link}';
+	@override String discipleShare({required Object link}) => 'Запрошую тебе до CMFI Connect, щоб я міг іти поруч із тобою в ході з Богом. Зареєструйся за цим посиланням і обери мене своїм наставником: ${link}';
+	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n,
+		one: 'Запрошено ${n} особу',
+		few: 'Запрошено ${n} особи',
+		many: 'Запрошено ${n} осіб',
+		other: 'Запрошено ${n} особи',
+	);
+	@override String active({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n,
+		one: '${n} пройшов свій перший тиждень',
+		few: '${n} пройшли свій перший тиждень',
+		many: '${n} пройшли свій перший тиждень',
+		other: '${n} пройшли свій перший тиждень',
+	);
+	@override String months({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n,
+		one: '${n} місяць отримано цього року з ${max}',
+		few: '${n} місяці отримано цього року з ${max}',
+		many: '${n} місяців отримано цього року з ${max}',
+		other: '${n} місяця отримано цього року з ${max}',
+	);
+}
+
+// Path: invite.field
+class _Translations$invite$field$uk extends Translations$invite$field$fr {
+	_Translations$invite$field$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Хто тебе запросив?';
+	@override String get hint => 'ім\'я користувача, напр. paul.ngono';
+	@override String found({required Object name}) => 'Запрошення від ${name}';
+	@override String get unknown => 'Ім\'я користувача не знайдено';
+	@override String disciple({required Object name}) => '${name} стає моїм наставником · бачитиме мої звіти';
+	@override String request({required Object name}) => '${name} отримає твій запит.';
 }
 
 // Path: games.journey
@@ -5112,6 +5912,42 @@ class _Translations$bible$v2$aroundPage$uk extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'Повторити';
 	@override String get learn => 'Вивчити напам\'ять';
+}
+
+// Path: finances.wisdom.themes
+class _Translations$finances$wisdom$themes$uk extends Translations$finances$wisdom$themes$fr {
+	_Translations$finances$wisdom$themes$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get all => 'Усі';
+	@override String get heart => 'Серце';
+	@override String get give => 'Давати';
+	@override String get save => 'Заощаджувати';
+	@override String get spend => 'Витрачати';
+	@override String get debt => 'Борги';
+}
+
+// Path: finances.export.doc
+class _Translations$finances$export$doc$uk extends Translations$finances$export$doc$fr {
+	_Translations$finances$export$doc$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Фінансовий баланс';
+	@override String get summary => 'Підсумок';
+	@override String get ztf => 'Аркуш ZTF · Фінанси';
+	@override String get plan => 'План і реальність';
+	@override String get byEnvelope => 'Витрати за конвертами';
+	@override String get savingsDebts => 'Заощадження та борги';
+	@override String get debtsRepaid => 'Повернено за період';
+	@override String get byMonth => 'Місяць за місяцем';
+	@override String get monthColumn => 'Місяць';
+	@override String get total => 'Разом';
+	@override String get kind => 'Тип';
+	@override String get detail => 'Деталі';
 }
 
 // Path: journey.steps.firstReport
@@ -5753,6 +6589,8 @@ extension on TranslationsUk {
 			'app.tagline' => 'Зростаємо разом, щодня.',
 			'app.languageName' => 'Українська',
 			'app.shareInvite' => ({required Object url}) => 'Завантаж застосунок CMFI Connect: ${url}',
+			'app.shareOnApp' => ({required Object what}) => '${what} у CMFI Connect',
+			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
 			'common.retry' => 'Спробувати ще раз',
 			'common.cancel' => 'Скасувати',
 			'common.save' => 'Зберегти',
@@ -5958,6 +6796,24 @@ extension on TranslationsUk {
 			'nav.bible' => 'Біблія',
 			'nav.games' => 'Ігри',
 			'nav.menu' => 'Ти',
+			'globalSearch.open' => 'Пошук',
+			'globalSearch.hint' => 'Гімн, вірш, повчання…',
+			'globalSearch.tip' => 'Шукай у всьому застосунку: гімни, Біблія, повчання, документи, події, теми молитви та сторінки.',
+			'globalSearch.recent' => 'Нещодавні пошуки',
+			'globalSearch.clearRecent' => 'Очистити все',
+			'globalSearch.removeRecent' => ({required Object query}) => 'Видалити «${query}»',
+			'globalSearch.all' => 'Усе',
+			'globalSearch.kinds.pages' => 'Сторінки',
+			'globalSearch.kinds.bible' => 'Біблія',
+			'globalSearch.kinds.hymns' => 'Гімни',
+			'globalSearch.kinds.teachings' => 'Повчання',
+			'globalSearch.kinds.documents' => 'Документи',
+			'globalSearch.kinds.events' => 'Події',
+			'globalSearch.kinds.prayer' => 'Теми молитви',
+			'globalSearch.seeAll' => 'Показати все',
+			'globalSearch.none' => ({required Object query}) => 'Нічого не знайдено за запитом «${query}».',
+			'globalSearch.offline' => 'Немає мережі: ця частина повернеться, коли з\'явиться зв\'язок.',
+			'globalSearch.offlineKept' => 'Немає мережі: лише завантажені проповіді.',
 			'home.greeting' => ({required Object name}) => 'Привіт, ${name}',
 			'home.greetingNoName' => 'Привіт',
 			'home.progress' => ({required Object filled, required Object total}) => '${filled} з ${total}',
@@ -6241,6 +7097,8 @@ extension on TranslationsUk {
 			'newItem.measuresKept' => 'Те, що вимірюється, не змінюється: уже заповнені дні його зберігають.',
 			'more.title' => 'Ще',
 			'more.editProfile' => 'Редагувати мій профіль',
+			_ => null,
+		} ?? switch (path) {
 			'more.community' => 'Спільнота',
 			'more.events' => 'Події',
 			'more.reports' => 'Щоденний звіт',
@@ -6261,8 +7119,8 @@ extension on TranslationsUk {
 			'more.logoutPendingTitle' => 'Ще не надіслані дні',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} день, збережений без мережі, ще не надіслано. Якщо вийдеш зараз, він буде втрачений.', few: '${n} дні, збережені без мережі, ще не надіслано. Якщо вийдеш зараз, вони будуть втрачені.', many: '${n} днів, збережених без мережі, ще не надіслано. Якщо вийдеш зараз, вони будуть втрачені.', other: '${n} дня, збережених без мережі, ще не надіслано. Якщо вийдеш зараз, вони будуть втрачені.', ), 
 			'more.logoutAnyway' => 'Вийти',
-			_ => null,
-		} ?? switch (path) {
+			'more.logoutSyncTitle' => 'Ще не у твоєму акаунті',
+			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} зміна (Біблія, роздуми…) ще не збережена у твоєму акаунті. Її буде надіслано, коли ти наступного разу увійдеш на цьому телефоні.', few: '${n} зміни (Біблія, роздуми…) ще не збережені у твоєму акаунті. Їх буде надіслано, коли ти наступного разу увійдеш на цьому телефоні.', many: '${n} змін (Біблія, роздуми…) ще не збережені у твоєму акаунті. Їх буде надіслано, коли ти наступного разу увійдеш на цьому телефоні.', other: '${n} зміни (Біблія, роздуми…) ще не збережені у твоєму акаунті. Їх буде надіслано, коли ти наступного разу увійдеш на цьому телефоні.', ), 
 			'more.admin' => 'Адміністрування',
 			'more.staff' => 'Команда й ролі',
 			'more.manageEvents' => 'Керувати подіями',
@@ -6326,6 +7184,10 @@ extension on TranslationsUk {
 			'authorities.makeMakerText' => ({required Object name}) => '${name} отримає сповіщення.',
 			'authorities.makeMakerTextFormer' => ({required Object name, required Object former}) => '${name} отримає сповіщення. ${former} залишається серед твоїх лідерів.',
 			'authorities.madeMaker' => ({required Object name}) => '${name} тепер твій наставник.',
+			'authorities.financeSharing.title' => 'Ділитися моїм фінансовим підсумком',
+			'authorities.financeSharing.help' => ({required Object name}) => '${name} бачить підсумок твого місяця у відсотках і «так» чи «ні»: ніколи не суму, витрату чи кредитора.',
+			'authorities.financeSharing.on' => ({required Object name}) => 'Твій фінансовий підсумок бачить ${name}.',
+			'authorities.financeSharing.off' => ({required Object name}) => '${name} більше не бачить твого фінансового підсумку.',
 			'members.username' => 'Ім\'я користувача',
 			'members.usernameHint' => 'імя.прізвище',
 			'members.usernameHelp' => 'Так інші учасники знаходитимуть тебе.',
@@ -6440,6 +7302,13 @@ extension on TranslationsUk {
 			'hymns.lyrics.shareText' => 'Поділитися текстом',
 			'hymns.lyrics.copy' => 'Копіювати',
 			'hymns.lyrics.reference' => ({required Object number, required Object title}) => '— Гімн ${number}, ${title}',
+			'hymns.audio.listen' => 'Слухати цей гімн',
+			'hymns.audio.pause' => 'Пауза',
+			'hymns.audio.resume' => 'Продовжити',
+			'hymns.audio.stop' => 'Зупинити прослуховування',
+			'hymns.audio.offline' => 'Цей гімн поки не можна слухати без мережі. Щойно ти його прослухаєш, він залишиться на твоєму телефоні.',
+			'hymns.audio.hasAudio' => 'Можна послухати',
+			'hymns.audio.nowPlaying' => 'Зараз звучить',
 			'comingSoon.badge' => 'Скоро',
 			'comingSoon.backHome' => 'На головну',
 			'events.title' => 'Події',
@@ -6742,6 +7611,8 @@ extension on TranslationsUk {
 			'premium.end.dayTitle' => 'Твій Premium завершується завтра',
 			'premium.end.dayBody' => 'Продовж його зараз, щоб нічого не втратити: новий період додасться в кінець.',
 			'premium.end.renewTitle' => 'Твій Premium скоро поновиться',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => '${date} на твій телефон надійде запит на оплату: схвали його своїм PIN-кодом, щоб продовжити.',
 			'premium.nudge.title' => 'Стеж за своєю ходою',
 			'premium.nudge.text' => 'Твій рік з Богом, поступ твоїх цілей і віджет на головному екрані.',
@@ -6775,8 +7646,6 @@ extension on TranslationsUk {
 			'premium.welcome.statsText' => 'Як вони зростають тиждень за тижнем.',
 			'premium.welcome.offlineText' => 'Слухай проповіді будь-де.',
 			'premium.welcome.supportText' => 'Застосунок живе й розвивається для всієї спільноти.',
-			_ => null,
-		} ?? switch (path) {
 			'homeWidget.title' => 'Сьогодні',
 			'homeWidget.done' => 'Готово',
 			'homeWidget.todo' => 'Заповнити',
@@ -7186,9 +8055,34 @@ extension on TranslationsUk {
 			'verses.photoN' => ({required Object n}) => 'Зображення ${n}',
 			'verses.colorN' => ({required Object n}) => 'Колір ${n}',
 			'verses.ownPhoto' => 'Твоє фото',
+			'verses.youversionImages' => 'Зображення YouVersion',
+			'verses.youversionImage' => 'Зображення YouVersion',
+			'verses.youversionImageN' => ({required Object n}) => 'Зображення YouVersion ${n}',
 			'verses.style' => 'Стиль',
 			'verses.styleQuote' => 'Цитата',
 			'verses.styleCard' => 'Картка',
+			'bibleStudy.study' => 'Вивчати',
+			'bibleStudy.studyOf' => ({required Object passage}) => 'Вивчення · ${passage}',
+			'bibleStudy.dictionary' => 'Словник',
+			'bibleStudy.original' => 'Грецька та іврит',
+			'bibleStudy.dictionaryTitle' => 'Біблійний словник',
+			'bibleStudy.dictionaryHint' => 'Особа, місце, слово…',
+			'bibleStudy.dictionaryTip' => 'Знайди особу, місце чи слово з Біблії: Авраам, Єрусалим, благодать…',
+			'bibleStudy.dictionaryNone' => ({required Object query}) => 'У словнику нічого немає за запитом «${query}».',
+			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Біблійний словник: «${word}»',
+			'bibleStudy.noEntries' => 'У словнику немає статей про ці вірші.',
+			'bibleStudy.inEnglish' => 'Поки що статті англійською.',
+			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, суспільне надбання), через Theographic Bible Metadata (CC BY-SA 4.0)',
+			'bibleStudy.hebrew' => 'Іврит',
+			'bibleStudy.greek' => 'Грецька',
+			'bibleStudy.verseIn' => ({required Object n, required Object language}) => 'Вірш ${n} · ${language}',
+			'bibleStudy.noOriginal' => 'Для цього вірша немає оригінального тексту.',
+			'bibleStudy.tapWord' => 'Торкнись слова, щоб побачити його значення.',
+			'bibleStudy.glossesInEnglish' => 'Дослівний переклад і визначення англійською.',
+			'bibleStudy.originalSource' => 'Оригінальний текст і граматичний розбір: Berean Interlinear Bible (суспільне надбання)',
+			'bibleStudy.strong' => ({required Object number}) => 'Стронг ${number}',
+			'bibleStudy.lexiconMissing' => 'У лексиконі немає статті для цього слова.',
+			'bibleStudy.lexiconSource' => 'Лексикон: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)',
 			'bible.title' => 'Біблія',
 			'bible.books' => 'Книги',
 			'bible.oldTestament' => 'Старий Заповіт',
@@ -7204,6 +8098,9 @@ extension on TranslationsUk {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} вірш', few: '${n} вірші', many: '${n} віршів', other: '${n} вірша', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Перші ${n} віршів',
 			'bible.searchNeedsDownload' => 'Щоб шукати слова в усій Біблії, завантаж її. Уривок уже можна ввести: «Івана 3:16».',
+			'bible.searchThemes' => 'На цю тему',
+			'bible.searchWords' => 'З цими словами',
+			'bible.searchThemesAll' => 'Показати все',
 			'bible.open' => ({required Object reference}) => 'Відкрити ${reference}',
 			'bible.previous' => 'Попередній розділ',
 			'bible.next' => 'Наступний розділ',
@@ -7228,6 +8125,8 @@ extension on TranslationsUk {
 			'bible.highlights' => 'Виділені',
 			'bible.noFavorites' => 'Торкнись вірша, потім «Зберегти до моїх віршів», щоб знайти його тут.',
 			'bible.noHighlights' => 'Торкнись вірша, потім кольору, щоб виділити його.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.tapHint' => 'Торкнись вірша, щоб виділити, зберегти, скопіювати чи поділитися ним.',
 			'bible.highlight' => ({required Object color}) => 'Виділити: ${color}',
 			'bible.colors.yellow' => 'жовтий',
@@ -7289,8 +8188,6 @@ extension on TranslationsUk {
 			'bible.listen.previousChapter' => 'Попередній розділ',
 			'bible.listen.nextChapter' => 'Наступний розділ',
 			'bible.listen.play' => 'Відтворити',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.pause' => 'Пауза',
 			'bible.listen.creditHint' => 'Відкрити сайт Trésorsonore',
 			'bible.listen.progress' => 'Прогрес розділу',
@@ -7533,6 +8430,12 @@ extension on TranslationsUk {
 			'disciples.withGoals' => ({required Object items, required Object percent}) => '${items} · цілі ${percent} %',
 			'disciples.noReportDay' => ({required Object date}) => '${date} · немає звіту',
 			'disciples.noReportDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} день без звіту', few: '${n} дні без звіту', many: '${n} днів без звіту', other: '${n} дня без звіту', ), 
+			'disciples.finances.title' => 'Фінанси за місяць',
+			'disciples.finances.commitments' => ({required Object list}) => 'Зобов\'язання: ${list}',
+			'disciples.finances.budget' => 'бюджет',
+			'disciples.finances.tithe' => 'десятина',
+			'disciples.finances.offering' => 'пожертва',
+			'disciples.finances.separator' => ', ',
 			'weekStory.title' => 'Твій тиждень з Богом',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} – ${to}',
 			'weekStory.intro' => 'Озирнись на те, що ти пережив(ла) з Господом цього тижня.',
@@ -7597,6 +8500,14 @@ extension on TranslationsUk {
 			'yearStory.goalsLead' => 'Твої цілі',
 			'yearStory.goalsReached' => 'досягнуто в середньому',
 			'yearStory.bestMonth' => ({required Object month, required Object percent}) => 'Твій найкращий місяць: ${month} · ${percent}',
+			'yearStory.yearWordLead' => 'Твоє слово року',
+			'yearStory.yearWords.faithfulness' => 'Вірність',
+			'yearStory.yearWords.prayer' => 'Молитва',
+			'yearStory.yearWords.word' => 'Слово',
+			'yearStory.yearWords.consecration' => 'Посвята',
+			'yearStory.yearWords.perseverance' => 'Наполегливість',
+			'yearStory.yearWords.beginning' => 'Новий початок',
+			'yearStory.yearWordGoals' => ({required Object percent}) => 'Досягнуто ${percent} твоїх цілей',
 			'yearStory.summaryTitle' => 'Мій рік з Богом',
 			'yearStory.statDays' => 'днів заповнено',
 			'yearStory.statStreak' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'день поспіль, твій рекорд', few: 'дні поспіль, твій рекорд', many: 'днів поспіль, твій рекорд', other: 'дня поспіль, твій рекорд', ), 
@@ -7728,6 +8639,8 @@ extension on TranslationsUk {
 			'biblePlan.customDays' => 'Кількість днів',
 			'biblePlan.customDaysHint' => 'Від 1 до 730 днів',
 			'biblePlan.endsOn' => ({required Object date}) => 'Завершується ${date}',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'План починається ${date}.',
 			'biblePlan.start' => 'Почати план',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => 'День ${day} з ${total}',
@@ -7795,16 +8708,16 @@ extension on TranslationsUk {
 			'teachings.minutes' => ({required Object n}) => '${n} хв',
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} год ${m}',
 			'teachings.left' => ({required Object time}) => 'Залишилось ${time}',
+			'teachings.fresh' => 'Нове',
 			'teachings.nowPlaying' => 'Грає',
 			'teachings.resume' => 'Продовжити',
 			'teachings.editions' => 'Видання',
 			'teachings.allOfCategory' => 'Усі проповіді',
 			'teachings.backToShelves' => ({required Object name}) => 'Назад до розділів: ${name}',
+			'teachings.shelvesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} розділ', few: '${n} розділи', many: '${n} розділів', other: '${n} розділу', ), 
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} видання', few: '${n} видання', many: '${n} видань', other: '${n} видання', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Переглянути проповідь: ${name}', few: 'Переглянути всі ${n} проповіді: ${name}', many: 'Переглянути всі ${n} проповідей: ${name}', other: 'Переглянути всі ${n} проповіді: ${name}', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Ще ${n} проповідь поза цим виданням', few: 'Ще ${n} проповіді поза цим виданням', many: 'Ще ${n} проповідей поза цим виданням', other: 'Ще ${n} проповіді поза цим виданням', ), 
-			_ => null,
-		} ?? switch (path) {
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Завантажити ${n} проповідь', few: 'Завантажити ${n} проповіді', many: 'Завантажити ${n} проповідей', other: 'Завантажити ${n} проповіді', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Завантажити ${n} відсутню проповідь', few: 'Завантажити ${n} відсутні проповіді', many: 'Завантажити ${n} відсутніх проповідей', other: 'Завантажити ${n} відсутньої проповіді', ), 
 			'teachings.batchTitle' => 'Зберегти на телефоні?',
@@ -7814,6 +8727,10 @@ extension on TranslationsUk {
 			'teachings.batchStop' => 'Зупинити',
 			'teachings.batchKept' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Ця проповідь на твоєму телефоні', few: 'Ці ${n} проповіді на твоєму телефоні', many: 'Ці ${n} проповідей на твоєму телефоні', other: 'Ці ${n} проповіді на твоєму телефоні', ), 
 			'teachings.batchRemove' => 'Видалити',
+			'teachings.batchShort' => 'Завантажити',
+			'teachings.batchShortProgress' => ({required Object done, required Object total}) => '${done} / ${total}',
+			'teachings.batchOffline' => 'Без мережі',
+			'teachings.batchBusy' => 'Триває інше завантаження',
 			'teachings.batchRemoveTitle' => 'Видалити ці проповіді з телефона?',
 			'teachings.batchRemoveText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Вона більше не відтворюватиметься без мережі. Її можна завантажити знову.', few: 'Ці ${n} проповіді більше не відтворюватимуться без мережі. Їх можна завантажити знову.', many: 'Ці ${n} проповідей більше не відтворюватимуться без мережі. Їх можна завантажити знову.', other: 'Ці ${n} проповіді більше не відтворюватимуться без мережі. Їх можна завантажити знову.', ), 
 			'teachings.sizeMb' => ({required Object n}) => '${n} МБ',
@@ -7850,6 +8767,7 @@ extension on TranslationsUk {
 			'meditation.kept' => 'Роздуми збережено',
 			'meditation.undone' => 'Прибрано з твого звіту',
 			'meditation.empty' => 'Твої роздуми з\'являться тут.',
+			'meditation.openInBible' => 'Відкрити в Біблії',
 			'memorize.title' => 'Вивчення напам\'ять',
 			'memorize.subtitle' => 'Заховай Слово в своєму серці',
 			'memorize.toReview' => 'Для повторення',
@@ -7976,6 +8894,431 @@ extension on TranslationsUk {
 			'souls.prayerTitle' => 'Помолись за душу',
 			'souls.prayerBody' => 'Знайди хвилинку, щоб помолитися за сьогоднішню людину.',
 			'souls.prayerChannel' => 'Молитва за душі',
+			'finances.reminderTitle' => 'Твій фінансовий підсумок',
+			'finances.reminderBody' => 'Місяць добігає кінця: виділи дві хвилини, щоб переглянути його перед Богом.',
+			'finances.reminderChannel' => 'Щомісячний фінансовий підсумок',
+			'finances.title' => 'Мої фінанси',
+			'finances.moreSubtitle' => 'Десятина, бюджет, заощадження та борги',
+			'finances.stepOf' => ({required Object n, required Object total}) => 'Крок ${n} з ${total}',
+			'finances.next' => 'Далі',
+			'finances.commit' => 'Я зобов\'язуюся',
+			'finances.committed' => 'Твої зобов\'язання збережено. Нехай Бог зміцнить тебе!',
+			'finances.stepGive' => 'Давати Богові',
+			'finances.giveIntro' => 'Я повертаю Богові те, що належить Йому, з усіх моїх доходів.',
+			'finances.tithe' => 'Я віддаю десятину',
+			'finances.titheHint' => '10% від усіх моїх доходів',
+			'finances.offering' => 'Я додаю пожертву',
+			'finances.offeringHint' => 'Понад десятину, як Бог покладе мені на серце',
+			'finances.verseGive' => '«Принесіть же всю десятину до дому скарбниці… і випробуйте Мене цим, — говорить Господь Саваот.»',
+			'finances.verseGiveRef' => 'Малахії 3:10',
+			'finances.stepSave' => 'Заощадження',
+			'finances.saveIntro' => 'Я відкладаю частину кожного доходу.',
+			'finances.hasSavings' => 'У мене вже є заощадження',
+			'finances.savingsStart' => 'Сума, відкладена на сьогодні',
+			'finances.savingsTarget' => 'Частка доходу для заощаджень',
+			'finances.noTarget' => 'Поки ні',
+			'finances.verseSave' => '«Коштовний скарб та олива в домі мудрого, а нерозумна людина їх розтринькує.»',
+			'finances.verseSaveRef' => 'Приповісті 21:20',
+			'finances.stepDebts' => 'Борги',
+			'finances.debtsIntro' => 'Я виходжу з боргів, один за одним, спершу найменший.',
+			'finances.inDebt' => 'Зараз у мене є борги',
+			'finances.verseDebts' => '«Не будьте винні нікому нічого, крім того, щоб любити один одного.»',
+			'finances.verseDebtsRef' => 'Римлян 13:8',
+			'finances.stepBudget' => 'Бюджет і валюта',
+			'finances.budgetIntro' => 'Щомісяця я планую, що витрачу, конверт за конвертом.',
+			'finances.budget' => 'Я веду бюджет щомісяця',
+			'finances.currency' => 'Валюта',
+			'finances.currencyHint' => 'Її вже не можна буде змінити, щойно ти внесеш перші суми.',
+			'finances.invalidAmount' => 'Введи правильну суму.',
+			'finances.envelopes.housing' => 'Житло',
+			'finances.envelopes.food' => 'Харчування',
+			'finances.envelopes.transport' => 'Транспорт',
+			'finances.envelopes.health' => 'Здоров\'я',
+			'finances.envelopes.family' => 'Сім\'я',
+			'finances.envelopes.education' => 'Освіта',
+			'finances.envelopes.other' => 'Інше',
+			'finances.envelopes.utilities' => 'Рахунки',
+			'finances.envelopes.leisure' => 'Дозвілля',
+			'finances.percent' => ({required Object n}) => '${n}%',
+			'finances.income' => 'Дохід',
+			'finances.titheDue' => 'Десятина до сплати цього місяця',
+			'finances.titheAhead' => 'Десятина: з випередженням',
+			'finances.titheGiven' => 'Віддана десятина',
+			'finances.offeringGiven' => 'Пожертва',
+			'finances.faithful' => 'Вірний у десятині',
+			'finances.left' => ({required Object amount}) => 'Залишилося ${amount}',
+			'finances.over' => ({required Object amount}) => 'Перевищено на ${amount}',
+			'finances.plannedTitle' => ({required Object name}) => 'Заплановано на «${name}»',
+			'finances.plannedLabel' => 'Сума, запланована на цей місяць',
+			'finances.addEnvelope' => 'Додати конверт',
+			'finances.envelopeName' => 'Назва конверта',
+			'finances.savingsTitle' => 'Заощадження',
+			'finances.savedThisMonth' => ({required Object percent}) => '${percent} твого доходу цього місяця',
+			'finances.savingsGoal' => ({required Object percent}) => 'Мета: ${percent}',
+			'finances.savingsBalance' => 'Усього заощаджено',
+			'finances.entriesTitle' => 'Записи',
+			'finances.noEntries' => 'Цього місяця записів немає. Торкнись +, щоб записати дохід, десятину чи витрату.',
+			'finances.addEntry' => 'Додати запис',
+			'finances.editEntry' => 'Редагувати запис',
+			'finances.amount' => 'Сума',
+			'finances.day' => 'День',
+			'finances.envelope' => 'Конверт',
+			'finances.note' => 'Примітка (необов\'язково)',
+			'finances.deleteEntry' => 'Видалити',
+			'finances.deleteConfirm' => 'Видалити цей запис?',
+			'finances.deleted' => 'Запис видалено',
+			'finances.added' => 'Записано!',
+			'finances.hide' => 'Приховати суми',
+			'finances.show' => 'Показати суми',
+			'finances.lock' => ({required Object method}) => 'Блокувати за допомогою ${method}',
+			'finances.lockedTitle' => 'Твої фінанси заблоковані',
+			'finances.unlock' => 'Розблокувати',
+			'finances.unlockReason' => 'Відкрити твої фінанси',
+			'finances.reminder' => 'Нагадування про підсумок у кінці місяця',
+			'finances.commitments' => 'Мої зобов\'язання',
+			'finances.previousMonth' => 'Попередній місяць',
+			'finances.nextMonth' => 'Наступний місяць',
+			'finances.noEnvelope' => 'Спершу додай конверт.',
+			'finances.kinds.income' => 'Дохід',
+			'finances.kinds.tithe' => 'Десятина',
+			'finances.kinds.offering' => 'Пожертва',
+			'finances.kinds.expense' => 'Витрата',
+			'finances.kinds.saving' => 'Заощадження',
+			'finances.kinds.withdrawal' => 'Зняття',
+			'finances.debtsTitle' => 'Борги',
+			'finances.debtsLeft' => 'Залишилося повернути',
+			'finances.nextDebt' => ({required Object name}) => 'Наступний до повернення: ${name}',
+			'finances.noDebts' => 'Боргів не записано. Нехай Бог береже тебе вільним!',
+			'finances.addDebt' => 'Додати борг',
+			'finances.editDebt' => 'Редагувати борг',
+			'finances.creditor' => 'Кому винен',
+			'finances.debtAmount' => 'Позичена сума',
+			'finances.startedOn' => 'Від',
+			'finances.dueOn' => 'Повернути до',
+			'finances.noDueOn' => 'Без дати',
+			'finances.debtNote' => 'Примітка (необов\'язково)',
+			'finances.deleteDebt' => 'Видалити борг',
+			'finances.deleteDebtConfirm' => 'Видалити цей борг і його виплати?',
+			'finances.debtSaved' => 'Борг збережено',
+			'finances.pay' => 'Записати виплату',
+			'finances.payTitle' => ({required Object name}) => 'Виплата для ${name}',
+			'finances.payLabel' => 'Повернена сума',
+			'finances.paid' => ({required Object paid, required Object amount}) => 'Повернено ${paid} з ${amount}',
+			'finances.debtLeft' => ({required Object amount}) => 'Залишилося ${amount}',
+			'finances.dueBy' => ({required Object date}) => 'До ${date}',
+			'finances.closedDebts' => ({required Object n}) => 'Погашені (${n})',
+			'finances.debtClosed' => 'Борг погашено! Слава Богу 🎉',
+			'finances.tooLarge' => 'Це більше, ніж залишилося повернути.',
+			'finances.stepsTitle' => '6 кроків виходу з боргів',
+			'finances.stepsDone' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} крок із 6', few: '${n} кроки із 6', many: '${n} кроків із 6', other: '${n} кроку із 6', ), 
+			'finances.debtSteps.list' => 'Записати всі мої борги',
+			'finances.debtSteps.pray' => 'Помолитися за кожен із них',
+			'finances.debtSteps.repent' => 'Покаятися в тому, що мене до цього привело',
+			'finances.debtSteps.means' => 'Молитися про засоби для повернення',
+			'finances.debtSteps.plan' => 'Спланувати виплати',
+			'finances.debtSteps.repay' => 'Повертати борги один за одним',
+			'finances.flowTitle' => 'Надходження і витрати',
+			'finances.flowIn' => 'Надійшло',
+			'finances.flowOut' => 'Вийшло',
+			'finances.flowGiven' => 'Віддано Богові',
+			'finances.flowSpent' => 'Витрачено',
+			'finances.flowSaved' => 'Відкладено',
+			'finances.flowBalance' => 'Залишок цього місяця',
+			'finances.flowOver' => 'Цього місяця вийшло більше, ніж надійшло.',
+			'finances.flowPlanned' => ({required Object amount}) => 'із ${amount} запланованих',
+			'finances.flowPlanHint' => 'Твій план відкладає суми, але нічого не записує: торкнись рядка в «Мій план на місяць», щоб записати, що ти віддав, витратив чи відклав.',
+			'finances.flowTrend' => 'Останні місяці',
+			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: надійшло ${incoming}, вийшло ${outgoing}',
+			'finances.titheDoneTitle' => 'Усю десятину віддано!',
+			'finances.amen' => 'Амінь',
+			'finances.report.title' => ({required Object month}) => 'Підсумок за ${month}',
+			'finances.report.textTitle' => ({required Object month}) => 'Мій фінансовий підсумок · ${month}',
+			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
+			'finances.report.given' => 'Віддано Богові',
+			'finances.report.faithful' => 'Вірний у десятині',
+			'finances.report.offering' => 'Пожертва',
+			'finances.report.savings' => 'Заощадження',
+			'finances.report.debts' => 'Борги',
+			'finances.report.budget' => 'Бюджету дотримано',
+			'finances.report.yes' => 'так',
+			'finances.report.no' => 'ні',
+			'finances.report.noIncome' => 'немає доходу',
+			'finances.report.noBudget' => 'немає бюджету',
+			'finances.report.savedYes' => ({required Object percent}) => 'так (${percent})',
+			'finances.report.debtsDown' => 'зменшуються',
+			'finances.report.debtsSame' => 'цього місяця виплат немає',
+			'finances.report.noDebt' => 'немає боргів',
+			'finances.report.income' => 'Дохід',
+			'finances.report.tithe' => 'Десятина',
+			'finances.report.saved' => 'Відкладено',
+			'finances.report.withAmounts' => 'Додати суми',
+			'finances.report.withAmountsHint' => 'Якщо вимкнено, діляться лише відсотками й «так» чи «ні».',
+			'finances.report.share' => 'Поділитися',
+			'finances.report.asImage' => 'Як зображення',
+			'finances.report.asText' => 'Як текст',
+			'finances.report.brand' => 'CMFI Connect · Мої фінанси',
+			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} погашений', few: '${n} погашені', many: '${n} погашених', other: '${n} погашеного', ), 
+			'finances.seeReport' => 'Переглянути підсумок місяця',
+			'finances.wisdom.title' => 'Фінансова мудрість',
+			'finances.wisdom.intro' => 'Перевірені принципи з Біблії та від великих авторів, нашими словами: щоб вірно давати, заощаджувати, виходити з боргів і добре розпоряджатися.',
+			'finances.wisdom.today' => 'Принцип дня',
+			'finances.wisdom.todayLine' => ({required Object title}) => 'Сьогодні: ${title}',
+			'finances.wisdom.themes.all' => 'Усі',
+			'finances.wisdom.themes.heart' => 'Серце',
+			'finances.wisdom.themes.give' => 'Давати',
+			'finances.wisdom.themes.save' => 'Заощаджувати',
+			'finances.wisdom.themes.spend' => 'Витрачати',
+			'finances.wisdom.themes.debt' => 'Борги',
+			'finances.wisdom.inspiredBy' => ({required Object author}) => 'За мотивами: ${author}',
+			'finances.wisdom.inApp' => 'У застосунку',
+			'finances.wisdom.source' => 'Вірші: переклад Івана Огієнка',
+			'finances.wisdom.titles.0' => 'Усе належить Богові',
+			'finances.wisdom.titles.1' => 'Бог на першому місці',
+			'finances.wisdom.titles.2' => 'Давай з радістю',
+			'finances.wisdom.titles.3' => 'Відкладай одразу після Бога',
+			'finances.wisdom.titles.4' => 'Подушка на непередбачене',
+			'finances.wisdom.titles.5' => 'Дрібні суми складаються',
+			'finances.wisdom.titles.6' => 'Кожній монеті — своє завдання',
+			'finances.wisdom.titles.7' => 'Живи нижче своїх можливостей',
+			'finances.wisdom.titles.8' => 'Жодних нових боргів',
+			'finances.wisdom.titles.9' => 'Сніжна куля',
+			'finances.wisdom.titles.10' => 'Задоволення',
+			'finances.wisdom.titles.11' => 'Заробляй, заощаджуй, давай',
+			'finances.wisdom.texts.0' => 'Твої гроші — не твоя власність; ти ними розпоряджаєшся. Те, що ти заробляєш, довірив тобі Бог, і кожна витрата — це рішення, ухвалене в Його ім\'я. Розпоряджатися ними дбайливо — це вже поклоніння.',
+			'finances.wisdom.texts.1' => 'У день, коли надходить дохід, спершу відклади десятину — раніше за оренду, раніше за покупки. Те, що ми даємо першим, показує, кому ми довіряємо; те, що даємо із залишків, часто так і не знаходиться.',
+			'finances.wisdom.texts.2' => 'Бог дивиться більше на серце, ніж на суму. Американський промисловець Р. Г. Летурно зрештою віддавав 90% свого доходу; він любив казати, що Божа лопата більша за його. Давай щедро, як сієш.',
+			'finances.wisdom.texts.3' => 'Перший секрет книжки «Найбагатша людина у Вавилоні»: частина всього, що ти заробляєш, має залишатися в тебе. Після Бога відкладай фіксовану частку кожного доходу, перш ніж витрачати. Що залишилося — витрачається; що відкладено — зростає.',
+			'finances.wisdom.texts.4' => 'Поломка, хвороба, похорон: непередбачене приходить завжди. Потроху відклади витрати на один місяць, потім на три. З такою подушкою непередбачене вже не перетворюється на борг.',
+			'finances.wisdom.texts.5' => '«Остерігайся дрібних витрат: невелика пробоїна топить великий корабель», — писав Бенджамін Франклін. Кава щодня, непотрібна підписка… і навпаки — невелика сума, відкладена щотижня. І те, і те складається.',
+			'finances.wisdom.texts.6' => 'Ще до початку місяця дай кожній монеті своє завдання: десятина, заощадження, житло, харчування… доки нічого не залишиться без мети. Бюджет — не в\'язниця: це рішення, ухвалене заздалегідь, на свіжу голову.',
+			'finances.wisdom.texts.7' => 'Більшість заможних людей живуть простіше, ніж ти думаєш: вони довго витрачають менше, ніж заробляють, не намагаючись когось вразити. Визначай свій спосіб життя не за чужим, а за тим, що отримав ти.',
+			'finances.wisdom.texts.8' => 'Позичальник працює на того, хто позичає. Почни з того, щоб не додавати боргів: жодних нових кредитів, жодних покупок із оплатою потім. З ями не вибираються, копаючи глибше.',
+			'finances.wisdom.texts.9' => 'Склади список боргів від найменшого до найбільшого. Сплачуй мінімум за всіма, а все інше — за найменшим. Коли його погашено, додай те, що ти віддавав на нього, до наступного: сніжна куля росте, і кожна перемога надихає на наступну.',
+			'finances.wisdom.texts.10' => 'Задоволення — це не мати все, а бути в мирі з тим, що Бог дає сьогодні. Джеремайя Берроуз називав його «рідкісною перлиною»: воно звільняє від покупок, що обіцяють щастя, і береже від боргів, що його крадуть.',
+			'finances.wisdom.texts.11' => 'Джон Веслі звів використання грошей до трьох правил: заробляй, скільки можеш, чесно; заощаджуй, скільки можеш, без марнотратства; віддавай, скільки можеш. Старанна праця живить решту двох.',
+			'finances.wisdom.practices.0' => 'Записуй кожен запис: це твій звіт управителя.',
+			'finances.wisdom.practices.1' => 'Щойно дохід записано, з\'являється десятина до сплати: віддай її раніше за все інше.',
+			'finances.wisdom.practices.2' => 'Записуй і свої пожертви: вони враховуються в підсумку місяця.',
+			'finances.wisdom.practices.3' => 'Визнач мету заощаджень у «Мої зобов\'язання» і записуй кожну відкладену суму як «Заощадження».',
+			'finances.wisdom.practices.4' => 'Зроби цю подушку своїм першим заощадженням і торкайся її лише в справжній надзвичайній ситуації («Зняття»).',
+			'finances.wisdom.practices.5' => 'Подивись на «Витрачено» в «Надходження і витрати»: дрібні рядки складають великі суми.',
+			'finances.wisdom.practices.6' => 'На початку місяця признач кожному конверту суму; наступний місяць їх переймає.',
+			'finances.wisdom.practices.7' => 'Тримай «Залишок цього місяця» вище нуля.',
+			'finances.wisdom.practices.8' => 'У «Борги» познач перший із 6 кроків: «Записати всі мої борги».',
+			'finances.wisdom.practices.9' => 'У «Борги» найменший іде першим: записуй кожну свою виплату.',
+			'finances.wisdom.practices.10' => 'Перед покупкою, якої немає в жодному конверті, зачекай день і помолися.',
+			'finances.wisdom.practices.11' => 'Щомісяця відкривай свій підсумок: давання, заощадження й витрати на одній сторінці.',
+			'finances.wisdom.verses.0' => '«Господня земля і все, що на ній, вселенна й мешканці її.»',
+			'finances.wisdom.verses.1' => '«Шануй Господа із маєтку свого, і з початку всіх плодів своїх…»',
+			'finances.wisdom.verses.2' => '«Кожен давай, як серце йому призволяє, не в смутку й не з примусу, бо Бог любить того, хто з радістю дає!»',
+			'finances.wisdom.verses.3' => '«Коштовний скарб та олива в домі мудрого, а нерозумна людина їх розтринькує.»',
+			'finances.wisdom.verses.4' => '«Мурашки — народ не міцний, та вони свою їжу готують на літо…»',
+			'finances.wisdom.verses.5' => '«Багатство з марноти зменшиться, хто ж потроху збирає, той збільшить.»',
+			'finances.wisdom.verses.6' => '«Бо хто з вас, що бажає будувати башту, не сяде перше й не порахує видатків, чи має потрібне на виконання?»',
+			'finances.wisdom.verses.7' => '«І сказав Він до них: Глядіть, остерігайтесь від усякої зажерливости, бо життя чоловіка не залежить від достатку маєтку його.»',
+			'finances.wisdom.verses.8' => '«Багатий панує над бідним, а боржник — раб позикодавця.»',
+			'finances.wisdom.verses.9' => '«Безбожний позичає й не віддає, а праведний милує й дає.»',
+			'finances.wisdom.verses.10' => '«Великий же зиск — то побожність із задоволенням.»',
+			'finances.wisdom.verses.11' => '«Лінива рука убожить, а рука пильних збагачує.»',
+			'finances.wisdom.refs.0' => 'Псалом 24:1',
+			'finances.wisdom.refs.1' => 'Приповісті 3:9',
+			'finances.wisdom.refs.2' => '2 Коринтян 9:7',
+			'finances.wisdom.refs.3' => 'Приповісті 21:20',
+			'finances.wisdom.refs.4' => 'Приповісті 30:25',
+			'finances.wisdom.refs.5' => 'Приповісті 13:11',
+			'finances.wisdom.refs.6' => 'Луки 14:28',
+			'finances.wisdom.refs.7' => 'Луки 12:15',
+			'finances.wisdom.refs.8' => 'Приповісті 22:7',
+			'finances.wisdom.refs.9' => 'Псалом 37:21',
+			'finances.wisdom.refs.10' => '1 Тимофія 6:6',
+			'finances.wisdom.refs.11' => 'Приповісті 10:4',
+			'finances.categories.housing' => 'Житло',
+			'finances.categories.food' => 'Харчування',
+			'finances.categories.transport' => 'Транспорт',
+			'finances.categories.utilities' => 'Рахунки',
+			'finances.categories.health' => 'Здоров\'я',
+			'finances.categories.education' => 'Освіта й діти',
+			'finances.categories.family' => 'Сім\'я і підтримка',
+			'finances.categories.clothing' => 'Одяг',
+			'finances.categories.leisure' => 'Дозвілля й розваги',
+			'finances.categories.other' => 'Інше',
+			'finances.plan.title' => 'Мій план на місяць',
+			'finances.plan.noIncome' => 'Запиши свій дохід: план заповниться сам.',
+			'finances.plan.fixed' => 'фіксовано',
+			'finances.plan.toGive' => ({required Object amount}) => 'Віддати: ${amount}',
+			'finances.plan.given' => 'Віддано',
+			'finances.plan.carried' => ({required Object amount}) => 'з них ${amount} перенесено',
+			'finances.plan.toSave' => ({required Object amount}) => 'Відкласти: ${amount}',
+			'finances.plan.saved' => 'Відкладено',
+			'finances.plan.choosePercent' => 'Обрати відсоток',
+			'finances.plan.nothingPlanned' => 'Цього місяця нічого не заплановано',
+			'finances.plan.paid' => 'Сплачено',
+			_ => null,
+		} ?? switch (path) {
+			'finances.plan.unassigned' => 'Не розподілено',
+			'finances.plan.overIncome' => ({required Object amount}) => 'Ти плануєш на ${amount} більше, ніж твій дохід.',
+			'finances.plan.advised' => 'Рекомендований план',
+			'finances.plan.aboveBenchmark' => 'Вище орієнтира',
+			'finances.plan.titheToGive' => 'Віддати цього місяця',
+			'finances.plan.planned' => 'Заплановано',
+			'finances.plan.spent' => 'Витрачено',
+			'finances.plan.left' => 'Залишилося',
+			'finances.plan.note' => ({required Object amount}) => 'Записати ${amount}',
+			'finances.plan.noteAmount' => 'Записати суму',
+			'finances.plan.editEnvelope' => 'Редагувати конверт',
+			'finances.plan.changePercent' => 'Змінити відсоток',
+			'finances.plan.changeMonth' => 'Змінити суму цього місяця',
+			'finances.plan.backToAuto' => 'Повернутися до автоматичної суми',
+			'finances.plan.adjustedHint' => 'Суму змінено лише на цей місяць',
+			'finances.plan.autoHint' => ({required Object percent}) => '${percent} доходу за місяць',
+			'finances.plan.fixedHint' => 'Фіксована сума щомісяця',
+			'finances.plan.manualHint' => 'Плануєш вручну, місяць за місяцем',
+			'finances.plan.titheHint' => 'Завжди десята частина доходу',
+			'finances.plan.offeringTitle' => 'Твоя пожертва',
+			'finances.plan.savingTitle' => 'Твої заощадження',
+			'finances.plan.percentLabel' => 'Відсоток від доходу',
+			'finances.plan.percentWorth' => ({required Object amount}) => 'тобто ${amount} цього місяця',
+			'finances.plan.percentFromGoal' => 'Запропоновано з твоєї мети «Пожертви» у звіті',
+			'finances.plan.percentInvalid' => 'Від 0 до 100.',
+			'finances.plan.percentSaved' => 'Відсоток збережено',
+			'finances.plan.monthSaved' => 'Суму місяця збережено',
+			'finances.envelopeForm.menu' => ({required Object name}) => 'Параметри «${name}»',
+			'finances.envelopeForm.edit' => 'Редагувати',
+			'finances.envelopeForm.remove' => 'Видалити',
+			'finances.envelopeForm.addTitle' => 'Новий конверт',
+			'finances.envelopeForm.editTitle' => 'Редагувати конверт',
+			'finances.envelopeForm.nameRequired' => 'Дай конверту назву.',
+			'finances.envelopeForm.category' => 'Категорія',
+			'finances.envelopeForm.suggested' => 'Запропоновано за назвою',
+			'finances.envelopeForm.share' => 'Заплановано щомісяця',
+			'finances.envelopeForm.sharePercent' => '% доходу',
+			'finances.envelopeForm.shareFixed' => 'Фіксована сума',
+			'finances.envelopeForm.shareManual' => 'Вручну',
+			'finances.envelopeForm.percentInvalid' => 'Від 1 до 100.',
+			'finances.envelopeForm.amountLabel' => 'Сума щомісяця',
+			'finances.envelopeForm.manualHint' => 'Ти сам вписуєш заплановану суму, місяць за місяцем.',
+			'finances.envelopeForm.noIncomeWorth' => 'Сума щомісяця відповідатиме твоєму доходу.',
+			'finances.envelopeForm.archive' => 'Видалити конверт',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => 'Видалити «${name}»?',
+			'finances.envelopeForm.archiveText' => 'Уже записані витрати залишаються у своїх місяцях. Його більше не пропонуватимуть.',
+			'finances.envelopeForm.archived' => 'Конверт видалено',
+			'finances.envelopeForm.saved' => 'Конверт збережено',
+			'finances.envelopeForm.pastHint' => 'Минулі місяці зберігають те, що в них було заплановано.',
+			'finances.advice.benchmarkMax' => ({required Object percent}) => 'Орієнтир: щонайбільше ${percent} твого доходу.',
+			'finances.advice.benchmarkRange' => ({required Object low, required Object high}) => 'Орієнтир: від ${low} до ${high} твого доходу.',
+			'finances.advice.benchmarkWants' => ({required Object percent}) => 'Орієнтир: щонайбільше ${percent} на всі твої бажання (дозвілля, одяг).',
+			'finances.advice.benchmarkFood' => 'Часто 10–15% доходу; більше, коли дохід невеликий.',
+			'finances.advice.sourceRamsey' => 'Джерело: Ramsey Solutions.',
+			'finances.advice.sourceHousing' => 'Джерело: Ramsey Solutions. Понад 30% — домогосподарство вважається «перевантаженим витратами» (стандарт HUD, США).',
+			'finances.advice.sourceWants' => 'Джерело: правило 50/30/20 Е. Воррен і А. Воррен Тягі, «All Your Worth» (2005).',
+			'finances.advice.sourceFood' => 'Поширений орієнтир, без єдиного джерела.',
+			'finances.advice.disclaimer' => 'Це орієнтири від авторів, переважно північноамериканських: пристосуй їх до своїх реалій.',
+			'finances.advice.give' => 'Давати',
+			'finances.advice.save' => 'Заощаджувати',
+			'finances.advice.live' => 'Жити',
+			'finances.advice.benchmark' => ({required Object percent}) => 'орієнтир ${percent}',
+			'finances.advice.needsWants' => ({required Object needs, required Object wants}) => 'На життя: ${needs} на потреби, ${wants} на бажання (дозвілля, одяг).',
+			'finances.advice.rule503020' => 'Орієнтир 50/30/20: 50% на потреби, 30% на бажання, 20% на заощадження.',
+			'finances.advice.rule101080' => 'Орієнтир 10 · 10 · 80: віддавай 10%, заощаджуй 10%, живи на 80%.',
+			'finances.advice.saveMore' => ({required Object percent}) => 'Ти плануєш заощаджувати менше ніж ${percent}: навіть ще один маленький крок важить.',
+			'finances.advice.understand' => 'Зрозуміти ці орієнтири',
+			'finances.advice.offerTitle' => 'Рекомендований план для твого доходу?',
+			'finances.advice.offerText' => 'Твій дохід розподілено між конвертами за визнаними орієнтирами. Перед застосуванням можеш змінити, що захочеш.',
+			'finances.advice.offerSee' => 'Переглянути рекомендований план',
+			'finances.advice.offerLater' => 'Пізніше',
+			'finances.advice.advisedIntro' => 'Один зі способів розподілити весь дохід місяця. Зміни, що захочеш, і застосуй.',
+			'finances.advice.total' => 'Разом',
+			'finances.advice.over100' => ({required Object percent}) => 'Разом більше ніж 100%: зменш на ${percent}.',
+			'finances.advice.apply' => 'Застосувати',
+			'finances.advice.applied' => 'План застосовано',
+			'finances.advice.needIncome' => 'Рекомендований план розподіляє дохід місяця: спершу запиши свій.',
+			'finances.advice.noteIncome' => 'Записати мій дохід',
+			'finances.advice.fixedKept' => ({required Object amount}) => 'Фіксовану суму збережено: ${amount}',
+			'finances.advice.percentFor' => ({required Object name}) => 'Відсоток: ${name}',
+			'finances.categoryWords.housing.0' => 'оренда',
+			'finances.categoryWords.housing.1' => 'житло',
+			'finances.categoryWords.housing.2' => 'квартира',
+			'finances.categoryWords.housing.3' => 'дім',
+			'finances.categoryWords.housing.4' => 'будинок',
+			'finances.categoryWords.housing.5' => 'іпотека',
+			'finances.categoryWords.housing.6' => 'комуналка',
+			'finances.categoryWords.food.0' => 'їжа',
+			'finances.categoryWords.food.1' => 'харчування',
+			'finances.categoryWords.food.2' => 'продукти',
+			'finances.categoryWords.food.3' => 'ринок',
+			'finances.categoryWords.food.4' => 'супермаркет',
+			'finances.categoryWords.food.5' => 'обід',
+			'finances.categoryWords.transport.0' => 'транспорт',
+			'finances.categoryWords.transport.1' => 'таксі',
+			'finances.categoryWords.transport.2' => 'пальне',
+			'finances.categoryWords.transport.3' => 'бензин',
+			'finances.categoryWords.transport.4' => 'проїзд',
+			'finances.categoryWords.transport.5' => 'автобус',
+			'finances.categoryWords.transport.6' => 'авто',
+			'finances.categoryWords.transport.7' => 'маршрутка',
+			'finances.categoryWords.utilities.0' => 'рахунок',
+			'finances.categoryWords.utilities.1' => 'рахунки',
+			'finances.categoryWords.utilities.2' => 'електрика',
+			'finances.categoryWords.utilities.3' => 'світло',
+			'finances.categoryWords.utilities.4' => 'вода',
+			'finances.categoryWords.utilities.5' => 'газ',
+			'finances.categoryWords.utilities.6' => 'телефон',
+			'finances.categoryWords.utilities.7' => 'інтернет',
+			'finances.categoryWords.health.0' => 'здоров\'я',
+			'finances.categoryWords.health.1' => 'ліки',
+			'finances.categoryWords.health.2' => 'лікарня',
+			'finances.categoryWords.health.3' => 'аптека',
+			'finances.categoryWords.health.4' => 'лікар',
+			'finances.categoryWords.health.5' => 'медицина',
+			'finances.categoryWords.education.0' => 'школа',
+			'finances.categoryWords.education.1' => 'навчання',
+			'finances.categoryWords.education.2' => 'освіта',
+			'finances.categoryWords.education.3' => 'діти',
+			'finances.categoryWords.education.4' => 'дитина',
+			'finances.categoryWords.education.5' => 'книжки',
+			'finances.categoryWords.education.6' => 'курси',
+			'finances.categoryWords.education.7' => 'садок',
+			'finances.categoryWords.family.0' => 'сім\'я',
+			'finances.categoryWords.family.1' => 'родина',
+			'finances.categoryWords.family.2' => 'батьки',
+			'finances.categoryWords.family.3' => 'рідні',
+			'finances.categoryWords.family.4' => 'підтримка',
+			'finances.categoryWords.clothing.0' => 'одяг',
+			'finances.categoryWords.clothing.1' => 'взуття',
+			'finances.categoryWords.clothing.2' => 'речі',
+			'finances.categoryWords.clothing.3' => 'вбрання',
+			'finances.categoryWords.leisure.0' => 'дозвілля',
+			'finances.categoryWords.leisure.1' => 'розваги',
+			'finances.categoryWords.leisure.2' => 'ресторан',
+			'finances.categoryWords.leisure.3' => 'кафе',
+			'finances.categoryWords.leisure.4' => 'кіно',
+			'finances.categoryWords.leisure.5' => 'відпустка',
+			'finances.categoryWords.leisure.6' => 'подорож',
+			'finances.categoryWords.leisure.7' => 'відпочинок',
+			'finances.export.title' => 'Експорт у PDF',
+			'finances.export.tileText' => 'Тиждень, місяць або рік',
+			'finances.export.screenTitle' => 'Експортувати мій баланс',
+			'finances.export.week' => 'Тиждень',
+			'finances.export.month' => 'Місяць',
+			'finances.export.year' => 'Рік',
+			'finances.export.previous' => 'Попередній період',
+			'finances.export.next' => 'Наступний період',
+			'finances.export.amountsHint' => 'PDF завжди містить твої суми: це твій документ.',
+			'finances.export.missing' => 'Не вдалося прочитати один місяць цього періоду. Спробуй знову, коли буде зв\'язок.',
+			'finances.export.empty' => 'За цей період записів немає.',
+			'finances.export.entriesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} запис', few: '${n} записи', many: '${n} записів', other: '${n} запису', ), 
+			'finances.export.doc.title' => 'Фінансовий баланс',
+			'finances.export.doc.summary' => 'Підсумок',
+			'finances.export.doc.ztf' => 'Аркуш ZTF · Фінанси',
+			'finances.export.doc.plan' => 'План і реальність',
+			'finances.export.doc.byEnvelope' => 'Витрати за конвертами',
+			'finances.export.doc.savingsDebts' => 'Заощадження та борги',
+			'finances.export.doc.debtsRepaid' => 'Повернено за період',
+			'finances.export.doc.byMonth' => 'Місяць за місяцем',
+			'finances.export.doc.monthColumn' => 'Місяць',
+			'finances.export.doc.total' => 'Разом',
+			'finances.export.doc.kind' => 'Тип',
+			'finances.export.doc.detail' => 'Деталі',
 			'fasts.title' => 'Мої пости',
 			'fasts.intro' => 'Відділи себе для Бога: вибери свій піст і те, за що постиш. Кожен виконаний день зараховується у твоєму звіті.',
 			'fasts.moreSubtitle' => 'Повний або частковий піст, що рахується щодня',
@@ -8161,6 +9504,29 @@ extension on TranslationsUk {
 			'me.nextStep' => ({required Object name}) => 'далі: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n}: зв\'язатися знову',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} людина', few: '${n} людини', many: '${n} людей', other: '${n} людини', ), 
+			'invite.menuTitle' => 'Запросити друзів',
+			'invite.menuSubtitle' => '1 місяць Premium кожному після їхнього першого тижня',
+			'invite.renameWarning' => 'Якщо ти його зміниш, уже надіслані посилання-запрошення перестануть працювати.',
+			'invite.screen.title' => 'Запросити друзів',
+			'invite.screen.discipleTitle' => 'Запросити учня',
+			'invite.screen.headline' => 'Приводь своїх братів і сестер',
+			'invite.screen.reward' => '1 місяць Premium тобі й їм, щойно вони заповнять 7 звітів у перший місяць. До 12 місяців у подарунок на рік.',
+			'invite.screen.discipleHeadline' => 'Іди поруч із новим учнем',
+			'invite.screen.discipleText' => 'Твій майбутній учень реєструється за цим посиланням: він надсилає тобі запит на наставництво, а ти приймаєш його одним дотиком. Після його першого тижня — місяць Premium кожному з вас.',
+			'invite.screen.toDisciple' => 'Супроводжуєш когось? Надішли своє посилання наставника',
+			'invite.screen.shareButton' => 'Поділитися моїм посиланням',
+			'invite.screen.share' => ({required Object link}) => 'Запрошую тебе до CMFI Connect — застосунку спільноти, щоб щодня записувати свою ходу з Богом. Зареєструйся за моїм посиланням: ${link}',
+			'invite.screen.discipleShare' => ({required Object link}) => 'Запрошую тебе до CMFI Connect, щоб я міг іти поруч із тобою в ході з Богом. Зареєструйся за цим посиланням і обери мене своїм наставником: ${link}',
+			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Запрошено ${n} особу', few: 'Запрошено ${n} особи', many: 'Запрошено ${n} осіб', other: 'Запрошено ${n} особи', ), 
+			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} пройшов свій перший тиждень', few: '${n} пройшли свій перший тиждень', many: '${n} пройшли свій перший тиждень', other: '${n} пройшли свій перший тиждень', ), 
+			'invite.screen.months' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} місяць отримано цього року з ${max}', few: '${n} місяці отримано цього року з ${max}', many: '${n} місяців отримано цього року з ${max}', other: '${n} місяця отримано цього року з ${max}', ), 
+			'invite.field.label' => 'Хто тебе запросив?',
+			'invite.field.hint' => 'ім\'я користувача, напр. paul.ngono',
+			'invite.field.found' => ({required Object name}) => 'Запрошення від ${name}',
+			'invite.field.unknown' => 'Ім\'я користувача не знайдено',
+			'invite.field.disciple' => ({required Object name}) => '${name} стає моїм наставником · бачитиме мої звіти',
+			'invite.field.request' => ({required Object name}) => '${name} отримає твій запит.',
+			'invite.alreadyMember' => 'У тебе вже є акаунт: це запрошення для нових учасників.',
 			'settings.analytics' => 'Допомогти покращити застосунок',
 			'settings.analyticsText' => 'Статистика використання, без твого імені, номера й того, що ти пишеш',
 			'settings.title' => 'Налаштування',
@@ -8301,6 +9667,8 @@ extension on TranslationsUk {
 			'games.flightHint' => 'Торкайся над Зоє або під нею, щоб вона летіла, і лови слова по порядку.',
 			'games.flightWon' => 'Вірш вивчено!',
 			'games.flightLost' => 'Зоє втратила серця',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightLostText' => 'Нічого страшного: вірш чекає. Спробуй ще раз!',
 			'games.flightAgain' => 'Спробувати ще раз',
 			'games.flightNext' => 'Інший вірш',
@@ -8317,8 +9685,6 @@ extension on TranslationsUk {
 			'games.journey.places.6' => 'Скинія',
 			'games.journey.places.7' => 'Кадеш',
 			'games.journey.places.8' => 'Моавські рівнини',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.9' => 'Йордан',
 			'games.journey.places.10' => 'Єрихон',
 			'games.journey.places.11' => 'Ханаан',

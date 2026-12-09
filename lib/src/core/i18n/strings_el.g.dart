@@ -47,6 +47,7 @@ class TranslationsEl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$el auth = _Translations$auth$el._(_root);
 	@override late final _Translations$countries$el countries = _Translations$countries$el._(_root);
 	@override late final _Translations$nav$el nav = _Translations$nav$el._(_root);
+	@override late final _Translations$globalSearch$el globalSearch = _Translations$globalSearch$el._(_root);
 	@override late final _Translations$home$el home = _Translations$home$el._(_root);
 	@override late final _Translations$reports$el reports = _Translations$reports$el._(_root);
 	@override late final _Translations$reminder$el reminder = _Translations$reminder$el._(_root);
@@ -70,6 +71,7 @@ class TranslationsEl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shortcuts$el shortcuts = _Translations$shortcuts$el._(_root);
 	@override late final _Translations$blocking$el blocking = _Translations$blocking$el._(_root);
 	@override late final _Translations$verses$el verses = _Translations$verses$el._(_root);
+	@override late final _Translations$bibleStudy$el bibleStudy = _Translations$bibleStudy$el._(_root);
 	@override late final _Translations$bible$el bible = _Translations$bible$el._(_root);
 	@override late final _Translations$profilePhoto$el profilePhoto = _Translations$profilePhoto$el._(_root);
 	@override late final _Translations$disciples$el disciples = _Translations$disciples$el._(_root);
@@ -82,6 +84,7 @@ class TranslationsEl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$el meditation = _Translations$meditation$el._(_root);
 	@override late final _Translations$memorize$el memorize = _Translations$memorize$el._(_root);
 	@override late final _Translations$souls$el souls = _Translations$souls$el._(_root);
+	@override late final _Translations$finances$el finances = _Translations$finances$el._(_root);
 	@override late final _Translations$fasts$el fasts = _Translations$fasts$el._(_root);
 	@override late final _Translations$received$el received = _Translations$received$el._(_root);
 	@override late final _Translations$update$el update = _Translations$update$el._(_root);
@@ -89,6 +92,7 @@ class TranslationsEl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$gamification$el gamification = _Translations$gamification$el._(_root);
 	@override late final _Translations$menu$el menu = _Translations$menu$el._(_root);
 	@override late final _Translations$me$el me = _Translations$me$el._(_root);
+	@override late final _Translations$invite$el invite = _Translations$invite$el._(_root);
 	@override late final _Translations$settings$el settings = _Translations$settings$el._(_root);
 	@override late final _Translations$reading$el reading = _Translations$reading$el._(_root);
 	@override late final _Translations$games$el games = _Translations$games$el._(_root);
@@ -108,6 +112,8 @@ class _Translations$app$el extends Translations$app$fr {
 	@override String get tagline => 'Μεγαλώνουμε μαζί, κάθε μέρα.';
 	@override String get languageName => 'Ελληνικά';
 	@override String shareInvite({required Object url}) => 'Κατέβασε την εφαρμογή CMFI Connect: ${url}';
+	@override String shareOnApp({required Object what}) => '${what} στο CMFI Connect';
+	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
 }
 
 // Path: common
@@ -254,6 +260,27 @@ class _Translations$nav$el extends Translations$nav$fr {
 	@override String get bible => 'Βίβλος';
 	@override String get games => 'Παιχνίδια';
 	@override String get menu => 'Εσύ';
+}
+
+// Path: globalSearch
+class _Translations$globalSearch$el extends Translations$globalSearch$fr {
+	_Translations$globalSearch$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get open => 'Αναζήτηση';
+	@override String get hint => 'Ύμνος, στίχος, διδασκαλία…';
+	@override String get tip => 'Αναζήτησε σε όλη την εφαρμογή: ύμνους, Βίβλο, διδασκαλίες, έγγραφα, εκδηλώσεις, θέματα προσευχής και σελίδες.';
+	@override String get recent => 'Πρόσφατες αναζητήσεις';
+	@override String get clearRecent => 'Διαγραφή όλων';
+	@override String removeRecent({required Object query}) => 'Αφαίρεση του «${query}»';
+	@override String get all => 'Όλα';
+	@override late final _Translations$globalSearch$kinds$el kinds = _Translations$globalSearch$kinds$el._(_root);
+	@override String get seeAll => 'Δες όλα';
+	@override String none({required Object query}) => 'Δεν βρέθηκε τίποτα για «${query}».';
+	@override String get offline => 'Χωρίς δίκτυο: αυτό το μέρος θα επιστρέψει μαζί με το δίκτυο.';
+	@override String get offlineKept => 'Χωρίς δίκτυο: μόνο τα κατεβασμένα μηνύματα.';
 }
 
 // Path: home
@@ -510,6 +537,11 @@ class _Translations$more$el extends Translations$more$fr {
 		other: '${n} ημέρες που αποθηκεύτηκαν χωρίς δίκτυο δεν έχουν σταλεί ακόμη. Αν αποσυνδεθείς τώρα, θα χαθούν.',
 	);
 	@override String get logoutAnyway => 'Αποσύνδεση';
+	@override String get logoutSyncTitle => 'Δεν είναι ακόμη στον λογαριασμό σου';
+	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
+		one: '${n} αλλαγή (Βίβλος, περισυλλογές…) δεν έχει αποθηκευτεί ακόμη στον λογαριασμό σου. Θα σταλεί την επόμενη φορά που θα συνδεθείς σε αυτό το τηλέφωνο.',
+		other: '${n} αλλαγές (Βίβλος, περισυλλογές…) δεν έχουν αποθηκευτεί ακόμη στον λογαριασμό σου. Θα σταλούν την επόμενη φορά που θα συνδεθείς σε αυτό το τηλέφωνο.',
+	);
 	@override String get admin => 'Διαχείριση';
 	@override String get staff => 'Ομάδα και ρόλοι';
 	@override String get manageEvents => 'Διαχείριση εκδηλώσεων';
@@ -564,6 +596,7 @@ class _Translations$authorities$el extends Translations$authorities$fr {
 	@override String makeMakerText({required Object name}) => 'Ο/Η ${name} θα ενημερωθεί.';
 	@override String makeMakerTextFormer({required Object name, required Object former}) => 'Ο/Η ${name} θα ενημερωθεί. Ο/Η ${former} μένει ανάμεσα στους ηγέτες σου.';
 	@override String madeMaker({required Object name}) => 'Ο/Η ${name} είναι πλέον ο μαθητοποιός σου.';
+	@override late final _Translations$authorities$financeSharing$el financeSharing = _Translations$authorities$financeSharing$el._(_root);
 }
 
 // Path: members
@@ -639,6 +672,7 @@ class _Translations$hymns$el extends Translations$hymns$fr {
 	@override String get changeBook => 'Αλλαγή βιβλίου ύμνων';
 	@override String get random => 'Τυχαίος';
 	@override late final _Translations$hymns$lyrics$el lyrics = _Translations$hymns$lyrics$el._(_root);
+	@override late final _Translations$hymns$audio$el audio = _Translations$hymns$audio$el._(_root);
 }
 
 // Path: comingSoon
@@ -1098,9 +1132,43 @@ class _Translations$verses$el extends Translations$verses$fr {
 	@override String photoN({required Object n}) => 'Εικόνα ${n}';
 	@override String colorN({required Object n}) => 'Χρώμα ${n}';
 	@override String get ownPhoto => 'Η φωτογραφία σου';
+	@override String get youversionImages => 'Εικόνες YouVersion';
+	@override String get youversionImage => 'Εικόνα YouVersion';
+	@override String youversionImageN({required Object n}) => 'Εικόνα YouVersion ${n}';
 	@override String get style => 'Στυλ';
 	@override String get styleQuote => 'Απόσπασμα';
 	@override String get styleCard => 'Κάρτα';
+}
+
+// Path: bibleStudy
+class _Translations$bibleStudy$el extends Translations$bibleStudy$fr {
+	_Translations$bibleStudy$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get study => 'Μελέτη';
+	@override String studyOf({required Object passage}) => 'Μελέτη · ${passage}';
+	@override String get dictionary => 'Λεξικό';
+	@override String get original => 'Ελληνικά και εβραϊκά';
+	@override String get dictionaryTitle => 'Βιβλικό λεξικό';
+	@override String get dictionaryHint => 'Ένα πρόσωπο, ένας τόπος, μια λέξη…';
+	@override String get dictionaryTip => 'Αναζήτησε ένα πρόσωπο, έναν τόπο ή μια λέξη της Βίβλου: Αβραάμ, Ιερουσαλήμ, χάρη…';
+	@override String dictionaryNone({required Object query}) => 'Τίποτα στο λεξικό για «${query}».';
+	@override String dictionaryOf({required Object word}) => 'Βιβλικό λεξικό: «${word}»';
+	@override String get noEntries => 'Το λεξικό δεν έχει λήμμα για αυτούς τους στίχους.';
+	@override String get inEnglish => 'Τα λήμματα είναι προς το παρόν στα αγγλικά.';
+	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, κοινό κτήμα), μέσω Theographic Bible Metadata (CC BY-SA 4.0)';
+	@override String get hebrew => 'Εβραϊκά';
+	@override String get greek => 'Ελληνικά';
+	@override String verseIn({required Object n, required Object language}) => 'Στίχος ${n} · ${language}';
+	@override String get noOriginal => 'Δεν υπάρχει πρωτότυπο κείμενο για αυτόν τον στίχο.';
+	@override String get tapWord => 'Πάτησε μια λέξη για να δεις τον ορισμό της.';
+	@override String get glossesInEnglish => 'Η κατά λέξη απόδοση και οι ορισμοί είναι στα αγγλικά.';
+	@override String get originalSource => 'Πρωτότυπο κείμενο και γραμματική ανάλυση: Berean Interlinear Bible (κοινό κτήμα)';
+	@override String strong({required Object number}) => 'Strong ${number}';
+	@override String get lexiconMissing => 'Το λεξικό δεν έχει λήμμα για αυτή τη λέξη.';
+	@override String get lexiconSource => 'Λεξικό: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)';
 }
 
 // Path: bible
@@ -1131,6 +1199,9 @@ class _Translations$bible$el extends Translations$bible$fr {
 	);
 	@override String searchLimit({required Object n}) => 'Οι πρώτοι ${n} στίχοι';
 	@override String get searchNeedsDownload => 'Για να αναζητήσεις λέξεις σε ολόκληρη τη Βίβλο, κατέβασέ την. Μπορείς ήδη να γράψεις ένα χωρίο: «Ιωάννης 3:16».';
+	@override String get searchThemes => 'Σε αυτό το θέμα';
+	@override String get searchWords => 'Με αυτές τις λέξεις';
+	@override String get searchThemesAll => 'Δες όλα';
 	@override String open({required Object reference}) => 'Άνοιγμα: ${reference}';
 	@override String get previous => 'Προηγούμενο κεφάλαιο';
 	@override String get next => 'Επόμενο κεφάλαιο';
@@ -1315,6 +1386,7 @@ class _Translations$disciples$el extends Translations$disciples$fr {
 		one: '${n} ημέρα χωρίς αναφορά',
 		other: '${n} ημέρες χωρίς αναφορά',
 	);
+	@override late final _Translations$disciples$finances$el finances = _Translations$disciples$finances$el._(_root);
 }
 
 // Path: weekStory
@@ -1451,6 +1523,9 @@ class _Translations$yearStory$el extends Translations$yearStory$fr {
 	@override String get goalsLead => 'Οι στόχοι σου';
 	@override String get goalsReached => 'επιτεύχθηκαν κατά μέσο όρο';
 	@override String bestMonth({required Object month, required Object percent}) => 'Ο καλύτερος μήνας σου: ${month} · ${percent}';
+	@override String get yearWordLead => 'Η λέξη της χρονιάς σου';
+	@override late final _Translations$yearStory$yearWords$el yearWords = _Translations$yearStory$yearWords$el._(_root);
+	@override String yearWordGoals({required Object percent}) => '${percent} των στόχων σου επιτεύχθηκε';
 	@override String get summaryTitle => 'Η χρονιά μου με τον Θεό';
 	@override String get statDays => 'ημέρες συμπληρωμένες';
 	@override String statStreak({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
@@ -1697,11 +1772,16 @@ class _Translations$teachings$el extends Translations$teachings$fr {
 	@override String minutes({required Object n}) => '${n} λ';
 	@override String hoursMinutes({required Object h, required Object m}) => '${h} ώ ${m}';
 	@override String left({required Object time}) => 'απομένουν ${time}';
+	@override String get fresh => 'Νέο';
 	@override String get nowPlaying => 'Σε αναπαραγωγή';
 	@override String get resume => 'Συνέχεια';
 	@override String get editions => 'Διοργανώσεις';
 	@override String get allOfCategory => 'Όλα τα μηνύματα';
 	@override String backToShelves({required Object name}) => 'Πίσω στις ενότητες: ${name}';
+	@override String shelvesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
+		one: '${n} ενότητα',
+		other: '${n} ενότητες',
+	);
 	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
 		one: '${n} διοργάνωση',
 		other: '${n} διοργανώσεις',
@@ -1738,6 +1818,10 @@ class _Translations$teachings$el extends Translations$teachings$fr {
 		other: 'Τα ${n} μηνύματα είναι στο τηλέφωνό σου',
 	);
 	@override String get batchRemove => 'Αφαίρεση';
+	@override String get batchShort => 'Λήψη';
+	@override String batchShortProgress({required Object done, required Object total}) => '${done} / ${total}';
+	@override String get batchOffline => 'Εκτός σύνδεσης';
+	@override String get batchBusy => 'Μια άλλη λήψη είναι σε εξέλιξη';
 	@override String get batchRemoveTitle => 'Αφαίρεση αυτών των μηνυμάτων από το τηλέφωνό σου;';
 	@override String batchRemoveText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
 		one: 'Δεν θα παίζει πια χωρίς δίκτυο. Μπορείς να το κατεβάσεις ξανά.',
@@ -1797,6 +1881,7 @@ class _Translations$meditation$el extends Translations$meditation$fr {
 	@override String get kept => 'Η περισυλλογή αποθηκεύτηκε';
 	@override String get undone => 'Αφαιρέθηκε από την αναφορά σου';
 	@override String get empty => 'Οι περισυλλογές σου θα εμφανίζονται εδώ.';
+	@override String get openInBible => 'Άνοιγμα στη Βίβλο';
 }
 
 // Path: memorize
@@ -1967,6 +2052,146 @@ class _Translations$souls$el extends Translations$souls$fr {
 	@override String get prayerTitle => 'Προσευχήσου για μια ψυχή';
 	@override String get prayerBody => 'Αφιέρωσε μια στιγμή να προσευχηθείς για το άτομο της ημέρας.';
 	@override String get prayerChannel => 'Προσευχή για ψυχές';
+}
+
+// Path: finances
+class _Translations$finances$el extends Translations$finances$fr {
+	_Translations$finances$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get reminderTitle => 'Ο οικονομικός σου απολογισμός';
+	@override String get reminderBody => 'Ο μήνας τελειώνει: αφιέρωσε δύο λεπτά για να τον εξετάσεις ενώπιον του Θεού.';
+	@override String get reminderChannel => 'Μηνιαίος οικονομικός απολογισμός';
+	@override String get title => 'Τα οικονομικά μου';
+	@override String get moreSubtitle => 'Δέκατο, προϋπολογισμός, αποταμίευση και χρέη';
+	@override String stepOf({required Object n, required Object total}) => 'Βήμα ${n} από ${total}';
+	@override String get next => 'Επόμενο';
+	@override String get commit => 'Δεσμεύομαι';
+	@override String get committed => 'Οι δεσμεύσεις σου αποθηκεύτηκαν. Ο Θεός να σε ενδυναμώνει!';
+	@override String get stepGive => 'Δίνω στον Θεό';
+	@override String get giveIntro => 'Επιστρέφω στον Θεό ό,τι είναι δικό Του, από όλο μου το εισόδημα.';
+	@override String get tithe => 'Δίνω το δέκατο';
+	@override String get titheHint => '10% από όλο μου το εισόδημα';
+	@override String get offering => 'Προσθέτω μια προσφορά';
+	@override String get offeringHint => 'Πέρα από το δέκατο, όπως ο Θεός το βάζει στην καρδιά μου';
+	@override String get verseGive => '«Φέρτε όλα τα δέκατα στην αποθήκη… και δοκιμάστε με τώρα σε αυτό, λέει ο Κύριος των δυνάμεων.»';
+	@override String get verseGiveRef => 'Μαλαχίας 3:10';
+	@override String get stepSave => 'Αποταμίευση';
+	@override String get saveIntro => 'Βάζω στην άκρη ένα μέρος από κάθε εισόδημα.';
+	@override String get hasSavings => 'Έχω ήδη αποταμιεύσεις';
+	@override String get savingsStart => 'Ποσό που έχω αποταμιεύσει σήμερα';
+	@override String get savingsTarget => 'Μέρος του εισοδήματός μου για αποταμίευση';
+	@override String get noTarget => 'Όχι ακόμη';
+	@override String get verseSave => '«Πολύτιμος θησαυρός και λάδι βρίσκονται στην κατοικία του σοφού· ο άφρων όμως άνθρωπος τα σπαταλά.»';
+	@override String get verseSaveRef => 'Παροιμίες 21:20';
+	@override String get stepDebts => 'Χρέη';
+	@override String get debtsIntro => 'Βγαίνω από τα χρέη, το ένα μετά το άλλο, πρώτα το μικρότερο.';
+	@override String get inDebt => 'Έχω χρέη αυτή τη στιγμή';
+	@override String get verseDebts => '«Να μη χρωστάτε σε κανέναν τίποτα, παρά μόνο να αγαπάτε ο ένας τον άλλον.»';
+	@override String get verseDebtsRef => 'Ρωμαίους 13:8';
+	@override String get stepBudget => 'Προϋπολογισμός και νόμισμα';
+	@override String get budgetIntro => 'Κάθε μήνα σχεδιάζω τι θα ξοδέψω, φάκελο προς φάκελο.';
+	@override String get budget => 'Κάνω προϋπολογισμό κάθε μήνα';
+	@override String get currency => 'Νόμισμα';
+	@override String get currencyHint => 'Δεν μπορεί πια να αλλάξει μόλις καταγραφούν τα πρώτα σου ποσά.';
+	@override String get invalidAmount => 'Δώσε ένα έγκυρο ποσό.';
+	@override late final _Translations$finances$envelopes$el envelopes = _Translations$finances$envelopes$el._(_root);
+	@override String percent({required Object n}) => '${n}%';
+	@override String get income => 'Εισόδημα';
+	@override String get titheDue => 'Δέκατο προς απόδοση αυτόν τον μήνα';
+	@override String get titheAhead => 'Δέκατο: σε προπορεία';
+	@override String get titheGiven => 'Δέκατο που δόθηκε';
+	@override String get offeringGiven => 'Προσφορά';
+	@override String get faithful => 'Πιστός στο δέκατο';
+	@override String left({required Object amount}) => 'Απομένουν ${amount}';
+	@override String over({required Object amount}) => 'Υπέρβαση κατά ${amount}';
+	@override String plannedTitle({required Object name}) => 'Προγραμματισμένο για «${name}»';
+	@override String get plannedLabel => 'Προγραμματισμένο ποσό αυτόν τον μήνα';
+	@override String get addEnvelope => 'Προσθήκη φακέλου';
+	@override String get envelopeName => 'Όνομα φακέλου';
+	@override String get savingsTitle => 'Αποταμίευση';
+	@override String savedThisMonth({required Object percent}) => '${percent} του εισοδήματός σου αυτόν τον μήνα';
+	@override String savingsGoal({required Object percent}) => 'Στόχος: ${percent}';
+	@override String get savingsBalance => 'Σύνολο αποταμίευσης';
+	@override String get entriesTitle => 'Κινήσεις';
+	@override String get noEntries => 'Καμία κίνηση αυτόν τον μήνα. Πάτησε + για να καταγράψεις ένα έσοδο, ένα δέκατο ή ένα έξοδο.';
+	@override String get addEntry => 'Καταγραφή κίνησης';
+	@override String get editEntry => 'Επεξεργασία της κίνησης';
+	@override String get amount => 'Ποσό';
+	@override String get day => 'Ημέρα';
+	@override String get envelope => 'Φάκελος';
+	@override String get note => 'Σημείωση (προαιρετική)';
+	@override String get deleteEntry => 'Διαγραφή';
+	@override String get deleteConfirm => 'Διαγραφή αυτής της κίνησης;';
+	@override String get deleted => 'Η κίνηση διαγράφηκε';
+	@override String get added => 'Καταγράφηκε!';
+	@override String get hide => 'Απόκρυψη ποσών';
+	@override String get show => 'Εμφάνιση ποσών';
+	@override String lock({required Object method}) => 'Κλείδωμα με ${method}';
+	@override String get lockedTitle => 'Τα οικονομικά σου είναι κλειδωμένα';
+	@override String get unlock => 'Ξεκλείδωμα';
+	@override String get unlockReason => 'Άνοιξε τα οικονομικά σου';
+	@override String get reminder => 'Υπενθύμιση απολογισμού στο τέλος του μήνα';
+	@override String get commitments => 'Οι δεσμεύσεις μου';
+	@override String get previousMonth => 'Προηγούμενος μήνας';
+	@override String get nextMonth => 'Επόμενος μήνας';
+	@override String get noEnvelope => 'Πρόσθεσε πρώτα έναν φάκελο.';
+	@override late final _Translations$finances$kinds$el kinds = _Translations$finances$kinds$el._(_root);
+	@override String get debtsTitle => 'Χρέη';
+	@override String get debtsLeft => 'Υπόλοιπο προς αποπληρωμή';
+	@override String nextDebt({required Object name}) => 'Επόμενο προς αποπληρωμή: ${name}';
+	@override String get noDebts => 'Κανένα χρέος καταγεγραμμένο. Ο Θεός να σε κρατά ελεύθερο!';
+	@override String get addDebt => 'Προσθήκη χρέους';
+	@override String get editDebt => 'Επεξεργασία του χρέους';
+	@override String get creditor => 'Οφείλεται σε';
+	@override String get debtAmount => 'Ποσό δανείου';
+	@override String get startedOn => 'Από';
+	@override String get dueOn => 'Αποπληρωμή έως';
+	@override String get noDueOn => 'Χωρίς ημερομηνία';
+	@override String get debtNote => 'Σημείωση (προαιρετική)';
+	@override String get deleteDebt => 'Διαγραφή του χρέους';
+	@override String get deleteDebtConfirm => 'Διαγραφή αυτού του χρέους και των αποπληρωμών του;';
+	@override String get debtSaved => 'Το χρέος αποθηκεύτηκε';
+	@override String get pay => 'Καταγραφή αποπληρωμής';
+	@override String payTitle({required Object name}) => 'Αποπληρωμή στον/στην ${name}';
+	@override String get payLabel => 'Ποσό που αποπληρώθηκε';
+	@override String paid({required Object paid, required Object amount}) => '${paid} αποπληρώθηκαν από ${amount}';
+	@override String debtLeft({required Object amount}) => 'Απομένουν ${amount}';
+	@override String dueBy({required Object date}) => 'Έως ${date}';
+	@override String closedDebts({required Object n}) => 'Εξοφλημένα (${n})';
+	@override String get debtClosed => 'Το χρέος εξοφλήθηκε! Δόξα στον Θεό 🎉';
+	@override String get tooLarge => 'Αυτό είναι περισσότερο από όσο απομένει να αποπληρωθεί.';
+	@override String get stepsTitle => 'Τα 6 βήματα για να βγεις από τα χρέη';
+	@override String stepsDone({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
+		one: '${n} από 6 βήματα',
+		other: '${n} από 6 βήματα',
+	);
+	@override late final _Translations$finances$debtSteps$el debtSteps = _Translations$finances$debtSteps$el._(_root);
+	@override String get flowTitle => 'Χρήματα που μπαίνουν και βγαίνουν';
+	@override String get flowIn => 'Μπαίνουν';
+	@override String get flowOut => 'Βγαίνουν';
+	@override String get flowGiven => 'Δόθηκαν στον Θεό';
+	@override String get flowSpent => 'Ξοδεύτηκαν';
+	@override String get flowSaved => 'Μπήκαν στην άκρη';
+	@override String get flowBalance => 'Απομένουν αυτόν τον μήνα';
+	@override String get flowOver => 'Αυτόν τον μήνα βγήκαν περισσότερα από όσα μπήκαν.';
+	@override String flowPlanned({required Object amount}) => 'από ${amount} προγραμματισμένα';
+	@override String get flowPlanHint => 'Το πλάνο σου προβλέπει αλλά δεν καταγράφει τίποτα: πάτησε μια γραμμή του «Το πλάνο μου για τον μήνα» για να καταγράψεις τι έδωσες, ξόδεψες ή έβαλες στην άκρη.';
+	@override String get flowTrend => 'Τελευταίοι μήνες';
+	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: μπήκαν ${incoming}, βγήκαν ${outgoing}';
+	@override String get titheDoneTitle => 'Ολόκληρο το δέκατο δόθηκε!';
+	@override String get amen => 'Αμήν';
+	@override late final _Translations$finances$report$el report = _Translations$finances$report$el._(_root);
+	@override String get seeReport => 'Δες τη σύνοψη του μήνα';
+	@override late final _Translations$finances$wisdom$el wisdom = _Translations$finances$wisdom$el._(_root);
+	@override late final _Translations$finances$categories$el categories = _Translations$finances$categories$el._(_root);
+	@override late final _Translations$finances$plan$el plan = _Translations$finances$plan$el._(_root);
+	@override late final _Translations$finances$envelopeForm$el envelopeForm = _Translations$finances$envelopeForm$el._(_root);
+	@override late final _Translations$finances$advice$el advice = _Translations$finances$advice$el._(_root);
+	@override late final _Translations$finances$categoryWords$el categoryWords = _Translations$finances$categoryWords$el._(_root);
+	@override late final _Translations$finances$export$el export = _Translations$finances$export$el._(_root);
 }
 
 // Path: fasts
@@ -2149,6 +2374,21 @@ class _Translations$me$el extends Translations$me$fr {
 		one: '${n} άτομο',
 		other: '${n} άτομα',
 	);
+}
+
+// Path: invite
+class _Translations$invite$el extends Translations$invite$fr {
+	_Translations$invite$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get menuTitle => 'Προσκάλεσε φίλους';
+	@override String get menuSubtitle => '1 μήνας Premium στον καθένα μετά την πρώτη του εβδομάδα';
+	@override String get renameWarning => 'Αν το αλλάξεις, οι σύνδεσμοι πρόσκλησης που έχεις ήδη στείλει θα σταματήσουν να λειτουργούν.';
+	@override late final _Translations$invite$screen$el screen = _Translations$invite$screen$el._(_root);
+	@override late final _Translations$invite$field$el field = _Translations$invite$field$el._(_root);
+	@override String get alreadyMember => 'Έχεις ήδη λογαριασμό: αυτή η πρόσκληση είναι για νέα μέλη.';
 }
 
 // Path: settings
@@ -2687,6 +2927,22 @@ class _Translations$auth$change$el extends Translations$auth$change$fr {
 	@override String get wrongCurrent => 'Ο τρέχων κωδικός δεν είναι σωστός.';
 }
 
+// Path: globalSearch.kinds
+class _Translations$globalSearch$kinds$el extends Translations$globalSearch$kinds$fr {
+	_Translations$globalSearch$kinds$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get pages => 'Σελίδες';
+	@override String get bible => 'Βίβλος';
+	@override String get hymns => 'Ύμνοι';
+	@override String get teachings => 'Διδασκαλίες';
+	@override String get documents => 'Έγγραφα';
+	@override String get events => 'Εκδηλώσεις';
+	@override String get prayer => 'Θέματα προσευχής';
+}
+
 // Path: reports.tabs
 class _Translations$reports$tabs$el extends Translations$reports$tabs$fr {
 	_Translations$reports$tabs$el._(TranslationsEl root) : this._root = root, super.internal(root);
@@ -2987,6 +3243,19 @@ class _Translations$authorities$sharing$el extends Translations$authorities$shar
 	@override String off({required Object name}) => 'Ο/Η ${name} δεν βλέπει πια τις αναφορές σου.';
 }
 
+// Path: authorities.financeSharing
+class _Translations$authorities$financeSharing$el extends Translations$authorities$financeSharing$fr {
+	_Translations$authorities$financeSharing$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Κοινοποίηση της οικονομικής μου σύνοψης';
+	@override String help({required Object name}) => 'Ο/Η ${name} βλέπει τη σύνοψη του μήνα σου σε ποσοστά και ναι ή όχι: ποτέ κάποιο ποσό, κάποιο έξοδο ή κάποιον πιστωτή.';
+	@override String on({required Object name}) => 'Η οικονομική σου σύνοψη κοινοποιείται στον/στην ${name}.';
+	@override String off({required Object name}) => 'Ο/Η ${name} δεν βλέπει πια την οικονομική σου σύνοψη.';
+}
+
 // Path: members.deleteAccount
 class _Translations$members$deleteAccount$el extends Translations$members$deleteAccount$fr {
 	_Translations$members$deleteAccount$el._(TranslationsEl root) : this._root = root, super.internal(root);
@@ -3117,6 +3386,22 @@ class _Translations$hymns$lyrics$el extends Translations$hymns$lyrics$fr {
 	@override String get shareText => 'Κοινοποίηση κειμένου';
 	@override String get copy => 'Αντιγραφή';
 	@override String reference({required Object number, required Object title}) => '— Ύμνος ${number}, ${title}';
+}
+
+// Path: hymns.audio
+class _Translations$hymns$audio$el extends Translations$hymns$audio$fr {
+	_Translations$hymns$audio$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get listen => 'Άκουσε αυτόν τον ύμνο';
+	@override String get pause => 'Παύση';
+	@override String get resume => 'Συνέχεια';
+	@override String get stop => 'Διακοπή ακρόασης';
+	@override String get offline => 'Αυτός ο ύμνος δεν μπορεί ακόμη να ακουστεί χωρίς δίκτυο. Μόλις τον ακούσεις, μένει στο τηλέφωνό σου.';
+	@override String get hasAudio => 'Μπορεί να ακουστεί';
+	@override String get nowPlaying => 'Παίζει τώρα';
 }
 
 // Path: events.tabs
@@ -3970,6 +4255,36 @@ class _Translations$bible$v2$el extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$aroundPage$el aroundPage = _Translations$bible$v2$aroundPage$el._(_root);
 }
 
+// Path: disciples.finances
+class _Translations$disciples$finances$el extends Translations$disciples$finances$fr {
+	_Translations$disciples$finances$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Οικονομικά του μήνα';
+	@override String commitments({required Object list}) => 'Δεσμεύσεις: ${list}';
+	@override String get budget => 'προϋπολογισμός';
+	@override String get tithe => 'δέκατο';
+	@override String get offering => 'προσφορά';
+	@override String get separator => ', ';
+}
+
+// Path: yearStory.yearWords
+class _Translations$yearStory$yearWords$el extends Translations$yearStory$yearWords$fr {
+	_Translations$yearStory$yearWords$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get faithfulness => 'Πιστότητα';
+	@override String get prayer => 'Προσευχή';
+	@override String get word => 'Ο Λόγος';
+	@override String get consecration => 'Αφιέρωση';
+	@override String get perseverance => 'Επιμονή';
+	@override String get beginning => 'Ένα νέο ξεκίνημα';
+}
+
 // Path: seekFirst.shield
 class _Translations$seekFirst$shield$el extends Translations$seekFirst$shield$fr {
 	_Translations$seekFirst$shield$el._(TranslationsEl root) : this._root = root, super.internal(root);
@@ -4042,6 +4357,428 @@ class _Translations$souls$csv$el extends Translations$souls$csv$fr {
 	@override String get stage => 'Στάδιο';
 	@override String get next => 'Επόμενη επικοινωνία';
 	@override String get notes => 'Σημειώσεις';
+}
+
+// Path: finances.envelopes
+class _Translations$finances$envelopes$el extends Translations$finances$envelopes$fr {
+	_Translations$finances$envelopes$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => 'Στέγαση';
+	@override String get food => 'Τροφή';
+	@override String get transport => 'Μετακινήσεις';
+	@override String get health => 'Υγεία';
+	@override String get family => 'Οικογένεια';
+	@override String get education => 'Εκπαίδευση';
+	@override String get other => 'Άλλα';
+	@override String get utilities => 'Λογαριασμοί';
+	@override String get leisure => 'Έξοδοι';
+}
+
+// Path: finances.kinds
+class _Translations$finances$kinds$el extends Translations$finances$kinds$fr {
+	_Translations$finances$kinds$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get income => 'Έσοδο';
+	@override String get tithe => 'Δέκατο';
+	@override String get offering => 'Προσφορά';
+	@override String get expense => 'Έξοδο';
+	@override String get saving => 'Αποταμίευση';
+	@override String get withdrawal => 'Ανάληψη';
+}
+
+// Path: finances.debtSteps
+class _Translations$finances$debtSteps$el extends Translations$finances$debtSteps$fr {
+	_Translations$finances$debtSteps$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get list => 'Να καταγράψω όλα τα χρέη μου';
+	@override String get pray => 'Να προσευχηθώ για το καθένα';
+	@override String get repent => 'Να μετανοήσω για ό,τι με οδήγησε εκεί';
+	@override String get means => 'Να προσευχηθώ για τα μέσα αποπληρωμής';
+	@override String get plan => 'Να σχεδιάσω τις αποπληρωμές';
+	@override String get repay => 'Να αποπληρώνω το ένα χρέος μετά το άλλο';
+}
+
+// Path: finances.report
+class _Translations$finances$report$el extends Translations$finances$report$fr {
+	_Translations$finances$report$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object month}) => 'Σύνοψη ${month}';
+	@override String textTitle({required Object month}) => 'Η οικονομική μου σύνοψη · ${month}';
+	@override String line({required Object label, required Object value}) => '${label}: ${value}';
+	@override String get given => 'Δόθηκαν στον Θεό';
+	@override String get faithful => 'Πιστός στο δέκατο';
+	@override String get offering => 'Προσφορά';
+	@override String get savings => 'Αποταμίευση';
+	@override String get debts => 'Χρέη';
+	@override String get budget => 'Τήρηση προϋπολογισμού';
+	@override String get yes => 'ναι';
+	@override String get no => 'όχι';
+	@override String get noIncome => 'χωρίς εισόδημα';
+	@override String get noBudget => 'χωρίς προϋπολογισμό';
+	@override String savedYes({required Object percent}) => 'ναι (${percent})';
+	@override String get debtsDown => 'μειώνονται';
+	@override String get debtsSame => 'καμία αποπληρωμή αυτόν τον μήνα';
+	@override String get noDebt => 'χωρίς χρέη';
+	@override String get income => 'Εισόδημα';
+	@override String get tithe => 'Δέκατο';
+	@override String get saved => 'Αποταμιεύτηκαν';
+	@override String get withAmounts => 'Να συμπεριληφθούν τα ποσά';
+	@override String get withAmountsHint => 'Όταν είναι απενεργοποιημένο, κοινοποιούνται μόνο ποσοστά και ναι ή όχι.';
+	@override String get share => 'Κοινοποίηση';
+	@override String get asImage => 'Ως εικόνα';
+	@override String get asText => 'Ως κείμενο';
+	@override String get brand => 'CMFI Connect · Τα οικονομικά μου';
+	@override String closed({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
+		one: '${n} εξοφλημένο',
+		other: '${n} εξοφλημένα',
+	);
+}
+
+// Path: finances.wisdom
+class _Translations$finances$wisdom$el extends Translations$finances$wisdom$fr {
+	_Translations$finances$wisdom$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Οικονομική σοφία';
+	@override String get intro => 'Δοκιμασμένες αρχές από τη Βίβλο και μεγάλους συγγραφείς, με δικά μας λόγια: για να δίνεις με πιστότητα, να αποταμιεύεις, να βγεις από τα χρέη και να διαχειρίζεσαι σωστά.';
+	@override String get today => 'Αρχή της ημέρας';
+	@override String todayLine({required Object title}) => 'Σήμερα: ${title}';
+	@override late final _Translations$finances$wisdom$themes$el themes = _Translations$finances$wisdom$themes$el._(_root);
+	@override String inspiredBy({required Object author}) => 'Εμπνευσμένο από: ${author}';
+	@override String get inApp => 'Στην εφαρμογή';
+	@override String get source => 'Στίχοι: ελεύθερη απόδοση';
+	@override List<String> get titles => [
+		'Όλα ανήκουν στον Θεό',
+		'Πρώτα ο Θεός',
+		'Δώσε με χαρά',
+		'Βάλε στην άκρη αμέσως μετά τον Θεό',
+		'Ένα μαξιλάρι για τα απρόοπτα',
+		'Τα μικρά ποσά αθροίζονται',
+		'Δώσε σε κάθε νόμισμα μια δουλειά',
+		'Ζήσε κάτω από τις δυνατότητές σου',
+		'Κανένα νέο χρέος',
+		'Η χιονόμπαλα',
+		'Η αυτάρκεια',
+		'Κέρδισε, αποταμίευσε, δώσε',
+	];
+	@override List<String> get texts => [
+		'Τα χρήματά σου δεν είναι δικά σου· τα διαχειρίζεσαι. Ό,τι κερδίζεις σου το εμπιστεύεται ο Θεός, και κάθε έξοδο είναι μια απόφαση που παίρνεται στο όνομά Του. Το να τα διαχειρίζεσαι με φροντίδα είναι ήδη λατρεία.',
+		'Τη μέρα που έρχεται το εισόδημα, βάλε πρώτα στην άκρη το δέκατο, πριν από το ενοίκιο, πριν από τα ψώνια. Ό,τι δίνουμε πρώτο δείχνει σε ποιον εμπιστευόμαστε· ό,τι δίνουμε από τα περισσεύματα συχνά καταλήγει να λείπει.',
+		'Ο Θεός κοιτάζει την καρδιά περισσότερο από το ποσό. Ο R. G. LeTourneau, Αμερικανός βιομήχανος, έφτασε να δίνει το 90% του εισοδήματός του· του άρεσε να λέει ότι το φτυάρι του Θεού είναι μεγαλύτερο από το δικό του. Δίνε απλόχερα, όπως σπέρνεις.',
+		'Το πρώτο μυστικό του βιβλίου «Ο πλουσιότερος άνθρωπος της Βαβυλώνας»: ένα μέρος από όλα όσα κερδίζεις πρέπει να μένει σε σένα. Μετά τον Θεό, βάλε στην άκρη ένα σταθερό μέρος από κάθε εισόδημα πριν ξοδέψεις. Ό,τι απομένει ξοδεύεται· ό,τι μπαίνει στην άκρη μεγαλώνει.',
+		'Μια βλάβη, μια αρρώστια, μια κηδεία: το απρόοπτο έρχεται πάντα. Σιγά σιγά, βάλε στην άκρη τα έξοδα ενός μήνα, μετά τριών. Με αυτό το μαξιλάρι, το απρόοπτο δεν γίνεται πια χρέος.',
+		'«Πρόσεχε τα μικρά έξοδα· μια μικρή διαρροή θα βυθίσει ένα μεγάλο πλοίο», έγραψε ο Benjamin Franklin. Ένας καφές κάθε μέρα, μια άχρηστη συνδρομή… και, αντίστροφα, ένα μικρό ποσό στην άκρη κάθε εβδομάδα. Και τα δύο αθροίζονται.',
+		'Πριν αρχίσει ο μήνας, δώσε σε κάθε νόμισμα μια δουλειά: το δέκατο, την αποταμίευση, τη στέγαση, την τροφή… ώσπου να μη μείνει τίποτα χωρίς σκοπό. Ο προϋπολογισμός δεν είναι φυλακή: είναι μια απόφαση που παίρνεται εκ των προτέρων, με καθαρό μυαλό.',
+		'Οι περισσότεροι εύποροι άνθρωποι ζουν πιο απλά απ\' ό,τι θα νόμιζες: ξοδεύουν λιγότερα από όσα κερδίζουν, για πολύ καιρό, χωρίς να προσπαθούν να εντυπωσιάσουν. Μη ρυθμίζεις τον τρόπο ζωής σου με βάση των άλλων, αλλά με βάση όσα έχεις λάβει.',
+		'Ο δανειζόμενος δουλεύει για τον δανειστή. Ξεκίνα με το να μην προσθέτεις άλλο χρέος: κανένα νέο δάνειο, καμία αγορά για να πληρωθεί αργότερα. Δεν βγαίνεις από μια τρύπα σκάβοντας πιο βαθιά.',
+		'Κατάγραψε τα χρέη σου από το μικρότερο στο μεγαλύτερο. Πλήρωνε το ελάχιστο σε όλα, και όλα τα υπόλοιπα στο μικρότερο. Μόλις εξοφληθεί, πρόσθεσε ό,τι του έδινες στο επόμενο: η χιονόμπαλα μεγαλώνει, και κάθε νίκη ενθαρρύνει την επόμενη.',
+		'Η αυτάρκεια δεν είναι να τα έχεις όλα, αλλά να έχεις ειρήνη με ό,τι δίνει ο Θεός σήμερα. Ο Jeremiah Burroughs την ονόμαζε «σπάνιο κόσμημα»: σε ελευθερώνει από αγορές που υπόσχονται ευτυχία και σε προστατεύει από χρέη που την κλέβουν.',
+		'Ο John Wesley συνόψισε τη χρήση του χρήματος σε τρεις κανόνες: κέρδισε όσα μπορείς, τίμια· αποταμίευσε όσα μπορείς, χωρίς σπατάλη· δώσε όσα μπορείς. Η επιμελής εργασία τρέφει τους άλλους δύο.',
+	];
+	@override List<String> get practices => [
+		'Κατάγραφε κάθε κίνηση: είναι η αναφορά σου ως οικονόμου.',
+		'Μόλις καταγραφεί ένα έσοδο, εμφανίζεται το δέκατο προς απόδοση: δώσ\' το πριν από οτιδήποτε άλλο.',
+		'Κατάγραφε και τις προσφορές σου: μετρούν στη σύνοψη του μήνα σου.',
+		'Όρισε τον στόχο αποταμίευσης στις «Οι δεσμεύσεις μου» και κατάγραψε κάθε ποσό που βάζεις στην άκρη ως «Αποταμίευση».',
+		'Κάνε αυτό το μαξιλάρι την πρώτη σου αποταμίευση και άγγιξέ το μόνο για πραγματική ανάγκη («Ανάληψη»).',
+		'Κοίτα τα «Ξοδεύτηκαν» στο «Χρήματα που μπαίνουν και βγαίνουν»: οι μικρές γραμμές κάνουν τα μεγάλα ποσά.',
+		'Στην αρχή του μήνα, δώσε σε κάθε φάκελο ένα ποσό· ο επόμενος μήνας τα παίρνει ξανά.',
+		'Κράτα το «Απομένουν αυτόν τον μήνα» πάνω από το μηδέν.',
+		'Στα «Χρέη», τσέκαρε το πρώτο από τα 6 βήματα: «Να καταγράψω όλα τα χρέη μου».',
+		'Στα «Χρέη», το μικρότερο έρχεται πρώτο: κατάγραφε κάθε αποπληρωμή σου.',
+		'Πριν από μια αγορά που δεν ανήκει σε κανέναν φάκελο, περίμενε μια μέρα και προσευχήσου.',
+		'Κάθε μήνα, άνοιγε τη σύνοψή σου: το δόσιμο, η αποταμίευση και τα έξοδα είναι στην ίδια σελίδα.',
+	];
+	@override List<String> get verses => [
+		'«Του Κυρίου είναι η γη και το πλήρωμά της, η οικουμένη και όσοι κατοικούν σε αυτήν.»',
+		'«Τίμα τον Κύριο από τα υπάρχοντά σου και από τις απαρχές όλων των εισοδημάτων σου…»',
+		'«Ο καθένας ας δίνει όπως αποφάσισε στην καρδιά του, όχι με λύπη ή από ανάγκη· επειδή, ο Θεός αγαπάει αυτόν που δίνει με χαρά.»',
+		'«Πολύτιμος θησαυρός και λάδι βρίσκονται στην κατοικία του σοφού· ο άφρων όμως άνθρωπος τα σπαταλά.»',
+		'«Τα μυρμήγκια είναι λαός χωρίς δύναμη, κι όμως ετοιμάζουν την τροφή τους το καλοκαίρι…»',
+		'«Ο πλούτος που αποκτήθηκε με ματαιότητα θα ελαττωθεί· όποιος όμως μαζεύει με κόπο θα αυξηθεί.»',
+		'«Επειδή, ποιος από σας, θέλοντας να χτίσει έναν πύργο, δεν κάθεται πρώτα να λογαριάσει τη δαπάνη, αν έχει αρκετά για να τον τελειώσει;»',
+		'«Και τους είπε: Προσέχετε και φυλάγεστε από κάθε πλεονεξία· επειδή, η ζωή κάποιου δεν βρίσκεται στην αφθονία των υπαρχόντων του.»',
+		'«Ο πλούσιος εξουσιάζει τους φτωχούς, και ο δανειζόμενος γίνεται δούλος του δανειστή.»',
+		'«Ο ασεβής δανείζεται και δεν ξεπληρώνει· ο δίκαιος όμως ελεεί και δίνει.»',
+		'«Η ευσέβεια με αυτάρκεια είναι μεγάλο κέρδος.»',
+		'«Το νωθρό χέρι φέρνει φτώχεια· το χέρι όμως των επιμελών πλουτίζει.»',
+	];
+	@override List<String> get refs => [
+		'Ψαλμός 24:1',
+		'Παροιμίες 3:9',
+		'Β΄ Κορινθίους 9:7',
+		'Παροιμίες 21:20',
+		'Παροιμίες 30:25',
+		'Παροιμίες 13:11',
+		'Λουκάς 14:28',
+		'Λουκάς 12:15',
+		'Παροιμίες 22:7',
+		'Ψαλμός 37:21',
+		'Α΄ Τιμόθεον 6:6',
+		'Παροιμίες 10:4',
+	];
+}
+
+// Path: finances.categories
+class _Translations$finances$categories$el extends Translations$finances$categories$fr {
+	_Translations$finances$categories$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => 'Στέγαση';
+	@override String get food => 'Τροφή';
+	@override String get transport => 'Μετακινήσεις';
+	@override String get utilities => 'Λογαριασμοί';
+	@override String get health => 'Υγεία';
+	@override String get education => 'Εκπαίδευση και παιδιά';
+	@override String get family => 'Οικογένεια και στήριξη';
+	@override String get clothing => 'Ρουχισμός';
+	@override String get leisure => 'Έξοδοι και ψυχαγωγία';
+	@override String get other => 'Άλλα';
+}
+
+// Path: finances.plan
+class _Translations$finances$plan$el extends Translations$finances$plan$fr {
+	_Translations$finances$plan$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Το πλάνο μου για τον μήνα';
+	@override String get noIncome => 'Κατάγραψε το εισόδημά σου: το πλάνο σου συμπληρώνεται μόνο του.';
+	@override String get fixed => 'σταθερό';
+	@override String toGive({required Object amount}) => 'Προς απόδοση: ${amount}';
+	@override String get given => 'Δόθηκε';
+	@override String carried({required Object amount}) => 'εκ των οποίων ${amount} μεταφέρθηκαν';
+	@override String toSave({required Object amount}) => 'Για την άκρη: ${amount}';
+	@override String get saved => 'Μπήκε στην άκρη';
+	@override String get choosePercent => 'Διάλεξε ένα ποσοστό';
+	@override String get nothingPlanned => 'Τίποτα προγραμματισμένο αυτόν τον μήνα';
+	@override String get paid => 'Πληρώθηκε';
+	@override String get unassigned => 'Χωρίς κατανομή';
+	@override String overIncome({required Object amount}) => 'Προγραμματίζεις ${amount} περισσότερα από το εισόδημά σου.';
+	@override String get advised => 'Προτεινόμενο πλάνο';
+	@override String get aboveBenchmark => 'Πάνω από το σημείο αναφοράς';
+	@override String get titheToGive => 'Προς απόδοση αυτόν τον μήνα';
+	@override String get planned => 'Προγραμματισμένο';
+	@override String get spent => 'Ξοδεύτηκε';
+	@override String get left => 'Απομένει';
+	@override String note({required Object amount}) => 'Καταγραφή ${amount}';
+	@override String get noteAmount => 'Καταγραφή ποσού';
+	@override String get editEnvelope => 'Επεξεργασία του φακέλου';
+	@override String get changePercent => 'Αλλαγή του ποσοστού';
+	@override String get changeMonth => 'Αλλαγή του ποσού αυτού του μήνα';
+	@override String get backToAuto => 'Επιστροφή στο αυτόματο ποσό';
+	@override String get adjustedHint => 'Το ποσό άλλαξε μόνο για αυτόν τον μήνα';
+	@override String autoHint({required Object percent}) => '${percent} του εισοδήματος του μήνα';
+	@override String get fixedHint => 'Σταθερό ποσό κάθε μήνα';
+	@override String get manualHint => 'Προγραμματίζεται χειροκίνητα, μήνα με τον μήνα';
+	@override String get titheHint => 'Πάντα το ένα δέκατο του εισοδήματός σου';
+	@override String get offeringTitle => 'Η προσφορά σου';
+	@override String get savingTitle => 'Η αποταμίευσή σου';
+	@override String get percentLabel => 'Ποσοστό του εισοδήματός σου';
+	@override String percentWorth({required Object amount}) => 'δηλαδή ${amount} αυτόν τον μήνα';
+	@override String get percentFromGoal => 'Προτείνεται με βάση τον στόχο σου «Προσφορές» στην αναφορά';
+	@override String get percentInvalid => 'Από 0 έως 100.';
+	@override String get percentSaved => 'Το ποσοστό αποθηκεύτηκε';
+	@override String get monthSaved => 'Το ποσό του μήνα αποθηκεύτηκε';
+}
+
+// Path: finances.envelopeForm
+class _Translations$finances$envelopeForm$el extends Translations$finances$envelopeForm$fr {
+	_Translations$finances$envelopeForm$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String menu({required Object name}) => 'Επιλογές για «${name}»';
+	@override String get edit => 'Επεξεργασία';
+	@override String get remove => 'Διαγραφή';
+	@override String get addTitle => 'Νέος φάκελος';
+	@override String get editTitle => 'Επεξεργασία του φακέλου';
+	@override String get nameRequired => 'Δώσε ένα όνομα στον φάκελο.';
+	@override String get category => 'Κατηγορία';
+	@override String get suggested => 'Προτείνεται με βάση το όνομα';
+	@override String get share => 'Προγραμματισμένο κάθε μήνα';
+	@override String get sharePercent => '% του εισοδήματος';
+	@override String get shareFixed => 'Σταθερό ποσό';
+	@override String get shareManual => 'Χειροκίνητα';
+	@override String get percentInvalid => 'Από 1 έως 100.';
+	@override String get amountLabel => 'Ποσό κάθε μήνα';
+	@override String get manualHint => 'Γράφεις μόνος σου το προγραμματισμένο ποσό, μήνα με τον μήνα.';
+	@override String get noIncomeWorth => 'Το ποσό θα ακολουθεί το εισόδημά σου κάθε μήνα.';
+	@override String get archive => 'Διαγραφή του φακέλου';
+	@override String archiveConfirm({required Object name}) => 'Διαγραφή του «${name}»;';
+	@override String get archiveText => 'Τα έξοδα που έχουν ήδη καταγραφεί μένουν στους μήνες τους. Δεν θα προτείνεται πια.';
+	@override String get archived => 'Ο φάκελος διαγράφηκε';
+	@override String get saved => 'Ο φάκελος αποθηκεύτηκε';
+	@override String get pastHint => 'Οι προηγούμενοι μήνες κρατούν ό,τι είχαν προγραμματίσει.';
+}
+
+// Path: finances.advice
+class _Translations$finances$advice$el extends Translations$finances$advice$fr {
+	_Translations$finances$advice$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String benchmarkMax({required Object percent}) => 'Σημείο αναφοράς: το πολύ ${percent} του εισοδήματός σου.';
+	@override String benchmarkRange({required Object low, required Object high}) => 'Σημείο αναφοράς: ${low} έως ${high} του εισοδήματός σου.';
+	@override String benchmarkWants({required Object percent}) => 'Σημείο αναφοράς: το πολύ ${percent} για όλες τις επιθυμίες σου (έξοδοι, ρούχα).';
+	@override String get benchmarkFood => 'Συχνά 10 έως 15% του εισοδήματος· περισσότερο όταν το εισόδημα είναι μικρό.';
+	@override String get sourceRamsey => 'Πηγή: Ramsey Solutions.';
+	@override String get sourceHousing => 'Πηγή: Ramsey Solutions. Πάνω από 30%, ένα νοικοκυριό θεωρείται «cost-burdened» (πρότυπο HUD, Ηνωμένες Πολιτείες).';
+	@override String get sourceWants => 'Πηγή: ο κανόνας 50/30/20 των E. Warren και A. Warren Tyagi, «All Your Worth» (2005).';
+	@override String get sourceFood => 'Ένα συνηθισμένο σημείο αναφοράς, χωρίς μία συγκεκριμένη πηγή.';
+	@override String get disclaimer => 'Είναι σημεία αναφοράς συγγραφέων, κυρίως βορειοαμερικανών: προσάρμοσέ τα στη δική σου πραγματικότητα.';
+	@override String get give => 'Δίνω';
+	@override String get save => 'Αποταμιεύω';
+	@override String get live => 'Ζω';
+	@override String benchmark({required Object percent}) => 'σημείο αναφοράς ${percent}';
+	@override String needsWants({required Object needs, required Object wants}) => 'Για να ζεις: ${needs} για ανάγκες, ${wants} για επιθυμίες (έξοδοι, ρούχα).';
+	@override String get rule503020 => 'Σημείο αναφοράς 50/30/20: 50% για ανάγκες, 30% για επιθυμίες, 20% για αποταμίευση.';
+	@override String get rule101080 => 'Σημείο αναφοράς 10 · 10 · 80: δώσε 10%, αποταμίευσε 10%, ζήσε με το 80%.';
+	@override String saveMore({required Object percent}) => 'Προγραμματίζεις να αποταμιεύσεις λιγότερο από ${percent}: ακόμη κι ένα μικρό βήμα παραπάνω μετράει.';
+	@override String get understand => 'Κατανόηση αυτών των σημείων αναφοράς';
+	@override String get offerTitle => 'Ένα προτεινόμενο πλάνο για το εισόδημά σου;';
+	@override String get offerText => 'Το εισόδημά σου μοιρασμένο στους φακέλους σου, σύμφωνα με αναγνωρισμένα σημεία αναφοράς. Αλλάζεις ό,τι θέλεις πριν το εφαρμόσεις.';
+	@override String get offerSee => 'Δες το προτεινόμενο πλάνο';
+	@override String get offerLater => 'Αργότερα';
+	@override String get advisedIntro => 'Ένας τρόπος να μοιράσεις όλο το εισόδημα του μήνα. Άλλαξε ό,τι θέλεις και μετά εφάρμοσέ το.';
+	@override String get total => 'Σύνολο';
+	@override String over100({required Object percent}) => 'Το σύνολο ξεπερνά το 100%: αφαίρεσε ${percent}.';
+	@override String get apply => 'Εφαρμογή';
+	@override String get applied => 'Το πλάνο εφαρμόστηκε';
+	@override String get needIncome => 'Το προτεινόμενο πλάνο μοιράζει το εισόδημα του μήνα: κατάγραψε πρώτα το δικό σου.';
+	@override String get noteIncome => 'Καταγραφή του εισοδήματός μου';
+	@override String fixedKept({required Object amount}) => 'Το σταθερό ποσό διατηρήθηκε: ${amount}';
+	@override String percentFor({required Object name}) => 'Ποσοστό: ${name}';
+}
+
+// Path: finances.categoryWords
+class _Translations$finances$categoryWords$el extends Translations$finances$categoryWords$fr {
+	_Translations$finances$categoryWords$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override List<String> get housing => [
+		'ενοίκιο',
+		'σπίτι',
+		'στέγαση',
+		'διαμέρισμα',
+		'στεγαστικό',
+		'δάνειο σπιτιού',
+		'κατοικία',
+	];
+	@override List<String> get food => [
+		'φαγητό',
+		'τρόφιμα',
+		'ψώνια',
+		'σούπερ μάρκετ',
+		'αγορά',
+		'γεύμα',
+	];
+	@override List<String> get transport => [
+		'μετακίνηση',
+		'ταξί',
+		'καύσιμα',
+		'βενζίνη',
+		'πετρέλαιο',
+		'εισιτήριο',
+		'αυτοκίνητο',
+		'όχημα',
+	];
+	@override List<String> get utilities => [
+		'λογαριασμός',
+		'ρεύμα',
+		'νερό',
+		'τηλέφωνο',
+		'ίντερνετ',
+		'κινητό',
+		'θέρμανση',
+		'ενέργεια',
+	];
+	@override List<String> get health => [
+		'υγεία',
+		'φάρμακα',
+		'νοσοκομείο',
+		'φαρμακείο',
+		'γιατρός',
+		'ιατρικά',
+	];
+	@override List<String> get education => [
+		'σχολείο',
+		'δίδακτρα',
+		'εκπαίδευση',
+		'παιδί',
+		'παιδιά',
+		'βιβλία',
+		'φροντιστήριο',
+		'σπουδές',
+	];
+	@override List<String> get family => [
+		'οικογένεια',
+		'γονείς',
+		'συγγενείς',
+		'στήριξη',
+	];
+	@override List<String> get clothing => [
+		'ρούχα',
+		'ρουχισμός',
+		'παπούτσια',
+		'ένδυση',
+	];
+	@override List<String> get leisure => [
+		'έξοδος',
+		'ψυχαγωγία',
+		'εστιατόριο',
+		'σινεμά',
+		'ταινία',
+		'διακοπές',
+		'ταξίδι',
+		'διασκέδαση',
+	];
+}
+
+// Path: finances.export
+class _Translations$finances$export$el extends Translations$finances$export$fr {
+	_Translations$finances$export$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Εξαγωγή σε PDF';
+	@override String get tileText => 'Εβδομάδα, μήνας ή έτος';
+	@override String get screenTitle => 'Εξαγωγή του απολογισμού μου';
+	@override String get week => 'Εβδομάδα';
+	@override String get month => 'Μήνας';
+	@override String get year => 'Έτος';
+	@override String get previous => 'Προηγούμενη περίοδος';
+	@override String get next => 'Επόμενη περίοδος';
+	@override String get amountsHint => 'Το PDF περιέχει πάντα τα ποσά σου: είναι το δικό σου έγγραφο.';
+	@override String get missing => 'Ένας μήνας αυτής της περιόδου δεν μπόρεσε να διαβαστεί. Δοκίμασε ξανά όταν έχεις σύνδεση.';
+	@override String get empty => 'Καμία κίνηση σε αυτή την περίοδο.';
+	@override String entriesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
+		one: '${n} κίνηση',
+		other: '${n} κινήσεις',
+	);
+	@override late final _Translations$finances$export$doc$el doc = _Translations$finances$export$doc$el._(_root);
 }
 
 // Path: journey.groups
@@ -4251,6 +4988,52 @@ class _Translations$gamification$collective$el extends Translations$gamification
 	);
 	@override String get noDisciples => 'Τον δρόμο τον περπατάμε και μαζί: όταν συνοδεύεις μαθητές, η πορεία τους μέσα στην εβδομάδα θα εμφανίζεται εδώ, χωρίς ονόματα.';
 	@override String get anonymous => 'Ένα σύνολο για την ομάδα, χωρίς ονόματα και χωρίς κατάταξη.';
+}
+
+// Path: invite.screen
+class _Translations$invite$screen$el extends Translations$invite$screen$fr {
+	_Translations$invite$screen$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Προσκάλεσε φίλους';
+	@override String get discipleTitle => 'Προσκάλεσε έναν μαθητή';
+	@override String get headline => 'Φέρε τους αδελφούς και τις αδελφές σου';
+	@override String get reward => '1 μήνας Premium για σένα και για εκείνον, μόλις συμπληρώσει 7 αναφορές τον πρώτο του μήνα. Έως 12 μήνες δώρο τον χρόνο.';
+	@override String get discipleHeadline => 'Συνόδευσε έναν νέο μαθητή';
+	@override String get discipleText => 'Ο μελλοντικός μαθητής σου εγγράφεται με αυτόν τον σύνδεσμο: σου στέλνει αίτημα μαθητοποιού, που το αποδέχεσαι με ένα πάτημα. Μετά την πρώτη του εβδομάδα, ένας μήνας Premium για τον καθένα σας.';
+	@override String get toDisciple => 'Συνοδεύεις κάποιον; Στείλε τον σύνδεσμό σου ως μαθητοποιός';
+	@override String get shareButton => 'Κοινοποίηση του συνδέσμου μου';
+	@override String share({required Object link}) => 'Σε προσκαλώ στο CMFI Connect, την εφαρμογή της κοινότητας για να καταγράφεις κάθε μέρα την πορεία σου με τον Θεό. Εγγράψου με τον σύνδεσμό μου: ${link}';
+	@override String discipleShare({required Object link}) => 'Σε προσκαλώ στο CMFI Connect για να σε συνοδεύω στην πορεία σου με τον Θεό. Εγγράψου με αυτόν τον σύνδεσμο και διάλεξέ με ως μαθητοποιό σου: ${link}';
+	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
+		one: '${n} άτομο προσκλήθηκε',
+		other: '${n} άτομα προσκλήθηκαν',
+	);
+	@override String active({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
+		one: '${n} ολοκλήρωσε την πρώτη του εβδομάδα',
+		other: '${n} ολοκλήρωσαν την πρώτη τους εβδομάδα',
+	);
+	@override String months({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
+		one: '${n} μήνας ελήφθη φέτος από ${max}',
+		other: '${n} μήνες ελήφθησαν φέτος από ${max}',
+	);
+}
+
+// Path: invite.field
+class _Translations$invite$field$el extends Translations$invite$field$fr {
+	_Translations$invite$field$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Ποιος σε προσκάλεσε;';
+	@override String get hint => 'το όνομα χρήστη του, π.χ. paul.ngono';
+	@override String found({required Object name}) => 'Πρόσκληση από ${name}';
+	@override String get unknown => 'Το όνομα χρήστη δεν βρέθηκε';
+	@override String disciple({required Object name}) => 'Ο/Η ${name} γίνεται ο μαθητοποιός μου · θα βλέπει τις αναφορές μου';
+	@override String request({required Object name}) => 'Ο/Η ${name} θα λάβει το αίτημά σου.';
 }
 
 // Path: games.journey
@@ -4794,6 +5577,42 @@ class _Translations$bible$v2$aroundPage$el extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'Επανάληψη';
 	@override String get learn => 'Μάθε απέξω';
+}
+
+// Path: finances.wisdom.themes
+class _Translations$finances$wisdom$themes$el extends Translations$finances$wisdom$themes$fr {
+	_Translations$finances$wisdom$themes$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get all => 'Όλες';
+	@override String get heart => 'Η καρδιά';
+	@override String get give => 'Δίνω';
+	@override String get save => 'Αποταμιεύω';
+	@override String get spend => 'Ξοδεύω';
+	@override String get debt => 'Χρέη';
+}
+
+// Path: finances.export.doc
+class _Translations$finances$export$doc$el extends Translations$finances$export$doc$fr {
+	_Translations$finances$export$doc$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Οικονομικός απολογισμός';
+	@override String get summary => 'Σύνοψη';
+	@override String get ztf => 'Φύλλο ZTF · Οικονομικά';
+	@override String get plan => 'Το πλάνο απέναντι στην πραγματικότητα';
+	@override String get byEnvelope => 'Έξοδα ανά φάκελο';
+	@override String get savingsDebts => 'Αποταμίευση και χρέη';
+	@override String get debtsRepaid => 'Αποπληρώθηκαν στην περίοδο';
+	@override String get byMonth => 'Μήνα με τον μήνα';
+	@override String get monthColumn => 'Μήνας';
+	@override String get total => 'Σύνολο';
+	@override String get kind => 'Είδος';
+	@override String get detail => 'Λεπτομέρειες';
 }
 
 // Path: journey.steps.firstReport
@@ -5435,6 +6254,8 @@ extension on TranslationsEl {
 			'app.tagline' => 'Μεγαλώνουμε μαζί, κάθε μέρα.',
 			'app.languageName' => 'Ελληνικά',
 			'app.shareInvite' => ({required Object url}) => 'Κατέβασε την εφαρμογή CMFI Connect: ${url}',
+			'app.shareOnApp' => ({required Object what}) => '${what} στο CMFI Connect',
+			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
 			'common.retry' => 'Δοκίμασε ξανά',
 			'common.cancel' => 'Ακύρωση',
 			'common.save' => 'Αποθήκευση',
@@ -5640,6 +6461,24 @@ extension on TranslationsEl {
 			'nav.bible' => 'Βίβλος',
 			'nav.games' => 'Παιχνίδια',
 			'nav.menu' => 'Εσύ',
+			'globalSearch.open' => 'Αναζήτηση',
+			'globalSearch.hint' => 'Ύμνος, στίχος, διδασκαλία…',
+			'globalSearch.tip' => 'Αναζήτησε σε όλη την εφαρμογή: ύμνους, Βίβλο, διδασκαλίες, έγγραφα, εκδηλώσεις, θέματα προσευχής και σελίδες.',
+			'globalSearch.recent' => 'Πρόσφατες αναζητήσεις',
+			'globalSearch.clearRecent' => 'Διαγραφή όλων',
+			'globalSearch.removeRecent' => ({required Object query}) => 'Αφαίρεση του «${query}»',
+			'globalSearch.all' => 'Όλα',
+			'globalSearch.kinds.pages' => 'Σελίδες',
+			'globalSearch.kinds.bible' => 'Βίβλος',
+			'globalSearch.kinds.hymns' => 'Ύμνοι',
+			'globalSearch.kinds.teachings' => 'Διδασκαλίες',
+			'globalSearch.kinds.documents' => 'Έγγραφα',
+			'globalSearch.kinds.events' => 'Εκδηλώσεις',
+			'globalSearch.kinds.prayer' => 'Θέματα προσευχής',
+			'globalSearch.seeAll' => 'Δες όλα',
+			'globalSearch.none' => ({required Object query}) => 'Δεν βρέθηκε τίποτα για «${query}».',
+			'globalSearch.offline' => 'Χωρίς δίκτυο: αυτό το μέρος θα επιστρέψει μαζί με το δίκτυο.',
+			'globalSearch.offlineKept' => 'Χωρίς δίκτυο: μόνο τα κατεβασμένα μηνύματα.',
 			'home.greeting' => ({required Object name}) => 'Γεια σου ${name}',
 			'home.greetingNoName' => 'Γεια σου',
 			'home.progress' => ({required Object filled, required Object total}) => '${filled} από ${total}',
@@ -5923,6 +6762,8 @@ extension on TranslationsEl {
 			'newItem.measuresKept' => 'Αυτό που μετράει δεν αλλάζει: οι ημέρες που έχουν ήδη συμπληρωθεί το κρατούν.',
 			'more.title' => 'Περισσότερα',
 			'more.editProfile' => 'Επεξεργασία του προφίλ μου',
+			_ => null,
+		} ?? switch (path) {
 			'more.community' => 'Κοινότητα',
 			'more.events' => 'Εκδηλώσεις',
 			'more.reports' => 'Ημερήσια αναφορά',
@@ -5943,8 +6784,8 @@ extension on TranslationsEl {
 			'more.logoutPendingTitle' => 'Ημέρες που δεν έχουν σταλεί ακόμη',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} ημέρα που αποθηκεύτηκε χωρίς δίκτυο δεν έχει σταλεί ακόμη. Αν αποσυνδεθείς τώρα, θα χαθεί.', other: '${n} ημέρες που αποθηκεύτηκαν χωρίς δίκτυο δεν έχουν σταλεί ακόμη. Αν αποσυνδεθείς τώρα, θα χαθούν.', ), 
 			'more.logoutAnyway' => 'Αποσύνδεση',
-			_ => null,
-		} ?? switch (path) {
+			'more.logoutSyncTitle' => 'Δεν είναι ακόμη στον λογαριασμό σου',
+			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} αλλαγή (Βίβλος, περισυλλογές…) δεν έχει αποθηκευτεί ακόμη στον λογαριασμό σου. Θα σταλεί την επόμενη φορά που θα συνδεθείς σε αυτό το τηλέφωνο.', other: '${n} αλλαγές (Βίβλος, περισυλλογές…) δεν έχουν αποθηκευτεί ακόμη στον λογαριασμό σου. Θα σταλούν την επόμενη φορά που θα συνδεθείς σε αυτό το τηλέφωνο.', ), 
 			'more.admin' => 'Διαχείριση',
 			'more.staff' => 'Ομάδα και ρόλοι',
 			'more.manageEvents' => 'Διαχείριση εκδηλώσεων',
@@ -6008,6 +6849,10 @@ extension on TranslationsEl {
 			'authorities.makeMakerText' => ({required Object name}) => 'Ο/Η ${name} θα ενημερωθεί.',
 			'authorities.makeMakerTextFormer' => ({required Object name, required Object former}) => 'Ο/Η ${name} θα ενημερωθεί. Ο/Η ${former} μένει ανάμεσα στους ηγέτες σου.',
 			'authorities.madeMaker' => ({required Object name}) => 'Ο/Η ${name} είναι πλέον ο μαθητοποιός σου.',
+			'authorities.financeSharing.title' => 'Κοινοποίηση της οικονομικής μου σύνοψης',
+			'authorities.financeSharing.help' => ({required Object name}) => 'Ο/Η ${name} βλέπει τη σύνοψη του μήνα σου σε ποσοστά και ναι ή όχι: ποτέ κάποιο ποσό, κάποιο έξοδο ή κάποιον πιστωτή.',
+			'authorities.financeSharing.on' => ({required Object name}) => 'Η οικονομική σου σύνοψη κοινοποιείται στον/στην ${name}.',
+			'authorities.financeSharing.off' => ({required Object name}) => 'Ο/Η ${name} δεν βλέπει πια την οικονομική σου σύνοψη.',
 			'members.username' => 'Όνομα χρήστη',
 			'members.usernameHint' => 'onoma.eponymo',
 			'members.usernameHelp' => 'Έτσι θα σε βρίσκουν τα άλλα μέλη.',
@@ -6122,6 +6967,13 @@ extension on TranslationsEl {
 			'hymns.lyrics.shareText' => 'Κοινοποίηση κειμένου',
 			'hymns.lyrics.copy' => 'Αντιγραφή',
 			'hymns.lyrics.reference' => ({required Object number, required Object title}) => '— Ύμνος ${number}, ${title}',
+			'hymns.audio.listen' => 'Άκουσε αυτόν τον ύμνο',
+			'hymns.audio.pause' => 'Παύση',
+			'hymns.audio.resume' => 'Συνέχεια',
+			'hymns.audio.stop' => 'Διακοπή ακρόασης',
+			'hymns.audio.offline' => 'Αυτός ο ύμνος δεν μπορεί ακόμη να ακουστεί χωρίς δίκτυο. Μόλις τον ακούσεις, μένει στο τηλέφωνό σου.',
+			'hymns.audio.hasAudio' => 'Μπορεί να ακουστεί',
+			'hymns.audio.nowPlaying' => 'Παίζει τώρα',
 			'comingSoon.badge' => 'Έρχεται σύντομα',
 			'comingSoon.backHome' => 'Πίσω στην αρχική',
 			'events.title' => 'Εκδηλώσεις',
@@ -6424,6 +7276,8 @@ extension on TranslationsEl {
 			'premium.end.dayTitle' => 'Το Premium σου λήγει αύριο',
 			'premium.end.dayBody' => 'Παράτεινέ το τώρα για να μη χάσεις τίποτα: η νέα περίοδος προστίθεται στο τέλος.',
 			'premium.end.renewTitle' => 'Το Premium σου ανανεώνεται σύντομα',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => 'Στις ${date}, ένα αίτημα πληρωμής θα έρθει στο τηλέφωνό σου: έγκρινέ το με το PIN σου για να συνεχίσεις.',
 			'premium.nudge.title' => 'Παρακολούθησε την πορεία σου',
 			'premium.nudge.text' => 'Η χρονιά σου με τον Θεό, η πρόοδος των στόχων σου και το widget της αρχικής οθόνης.',
@@ -6457,8 +7311,6 @@ extension on TranslationsEl {
 			'premium.welcome.statsText' => 'Πώς μεγαλώνουν, εβδομάδα με την εβδομάδα.',
 			'premium.welcome.offlineText' => 'Άκουσε τα μηνύματα οπουδήποτε.',
 			'premium.welcome.supportText' => 'Η εφαρμογή ζει και μεγαλώνει για όλη την κοινωνία των πιστών.',
-			_ => null,
-		} ?? switch (path) {
 			'homeWidget.title' => 'Σήμερα',
 			'homeWidget.done' => 'Έτοιμο',
 			'homeWidget.todo' => 'Προς συμπλήρωση',
@@ -6868,9 +7720,34 @@ extension on TranslationsEl {
 			'verses.photoN' => ({required Object n}) => 'Εικόνα ${n}',
 			'verses.colorN' => ({required Object n}) => 'Χρώμα ${n}',
 			'verses.ownPhoto' => 'Η φωτογραφία σου',
+			'verses.youversionImages' => 'Εικόνες YouVersion',
+			'verses.youversionImage' => 'Εικόνα YouVersion',
+			'verses.youversionImageN' => ({required Object n}) => 'Εικόνα YouVersion ${n}',
 			'verses.style' => 'Στυλ',
 			'verses.styleQuote' => 'Απόσπασμα',
 			'verses.styleCard' => 'Κάρτα',
+			'bibleStudy.study' => 'Μελέτη',
+			'bibleStudy.studyOf' => ({required Object passage}) => 'Μελέτη · ${passage}',
+			'bibleStudy.dictionary' => 'Λεξικό',
+			'bibleStudy.original' => 'Ελληνικά και εβραϊκά',
+			'bibleStudy.dictionaryTitle' => 'Βιβλικό λεξικό',
+			'bibleStudy.dictionaryHint' => 'Ένα πρόσωπο, ένας τόπος, μια λέξη…',
+			'bibleStudy.dictionaryTip' => 'Αναζήτησε ένα πρόσωπο, έναν τόπο ή μια λέξη της Βίβλου: Αβραάμ, Ιερουσαλήμ, χάρη…',
+			'bibleStudy.dictionaryNone' => ({required Object query}) => 'Τίποτα στο λεξικό για «${query}».',
+			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Βιβλικό λεξικό: «${word}»',
+			'bibleStudy.noEntries' => 'Το λεξικό δεν έχει λήμμα για αυτούς τους στίχους.',
+			'bibleStudy.inEnglish' => 'Τα λήμματα είναι προς το παρόν στα αγγλικά.',
+			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, κοινό κτήμα), μέσω Theographic Bible Metadata (CC BY-SA 4.0)',
+			'bibleStudy.hebrew' => 'Εβραϊκά',
+			'bibleStudy.greek' => 'Ελληνικά',
+			'bibleStudy.verseIn' => ({required Object n, required Object language}) => 'Στίχος ${n} · ${language}',
+			'bibleStudy.noOriginal' => 'Δεν υπάρχει πρωτότυπο κείμενο για αυτόν τον στίχο.',
+			'bibleStudy.tapWord' => 'Πάτησε μια λέξη για να δεις τον ορισμό της.',
+			'bibleStudy.glossesInEnglish' => 'Η κατά λέξη απόδοση και οι ορισμοί είναι στα αγγλικά.',
+			'bibleStudy.originalSource' => 'Πρωτότυπο κείμενο και γραμματική ανάλυση: Berean Interlinear Bible (κοινό κτήμα)',
+			'bibleStudy.strong' => ({required Object number}) => 'Strong ${number}',
+			'bibleStudy.lexiconMissing' => 'Το λεξικό δεν έχει λήμμα για αυτή τη λέξη.',
+			'bibleStudy.lexiconSource' => 'Λεξικό: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)',
 			'bible.title' => 'Βίβλος',
 			'bible.books' => 'Βιβλία',
 			'bible.oldTestament' => 'Παλαιά Διαθήκη',
@@ -6886,6 +7763,9 @@ extension on TranslationsEl {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} στίχος', other: '${n} στίχοι', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Οι πρώτοι ${n} στίχοι',
 			'bible.searchNeedsDownload' => 'Για να αναζητήσεις λέξεις σε ολόκληρη τη Βίβλο, κατέβασέ την. Μπορείς ήδη να γράψεις ένα χωρίο: «Ιωάννης 3:16».',
+			'bible.searchThemes' => 'Σε αυτό το θέμα',
+			'bible.searchWords' => 'Με αυτές τις λέξεις',
+			'bible.searchThemesAll' => 'Δες όλα',
 			'bible.open' => ({required Object reference}) => 'Άνοιγμα: ${reference}',
 			'bible.previous' => 'Προηγούμενο κεφάλαιο',
 			'bible.next' => 'Επόμενο κεφάλαιο',
@@ -6910,6 +7790,8 @@ extension on TranslationsEl {
 			'bible.highlights' => 'Επισημασμένοι',
 			'bible.noFavorites' => 'Πάτησε έναν στίχο και μετά «Αποθήκευση στους στίχους μου» για να τον βρίσκεις εδώ.',
 			'bible.noHighlights' => 'Πάτησε έναν στίχο και μετά ένα χρώμα για να τον επισημάνεις.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.tapHint' => 'Πάτησε έναν στίχο για να τον επισημάνεις, να τον αποθηκεύσεις, να τον αντιγράψεις ή να τον κοινοποιήσεις.',
 			'bible.highlight' => ({required Object color}) => 'Επισήμανση σε ${color}',
 			'bible.colors.yellow' => 'κίτρινο',
@@ -6971,8 +7853,6 @@ extension on TranslationsEl {
 			'bible.listen.previousChapter' => 'Προηγούμενο κεφάλαιο',
 			'bible.listen.nextChapter' => 'Επόμενο κεφάλαιο',
 			'bible.listen.play' => 'Αναπαραγωγή',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.pause' => 'Παύση',
 			'bible.listen.creditHint' => 'Άνοιγμα της ιστοσελίδας Trésorsonore',
 			'bible.listen.progress' => 'Πρόοδος του κεφαλαίου',
@@ -7215,6 +8095,12 @@ extension on TranslationsEl {
 			'disciples.withGoals' => ({required Object items, required Object percent}) => '${items} · στόχοι ${percent} %',
 			'disciples.noReportDay' => ({required Object date}) => '${date} · καμία αναφορά',
 			'disciples.noReportDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} ημέρα χωρίς αναφορά', other: '${n} ημέρες χωρίς αναφορά', ), 
+			'disciples.finances.title' => 'Οικονομικά του μήνα',
+			'disciples.finances.commitments' => ({required Object list}) => 'Δεσμεύσεις: ${list}',
+			'disciples.finances.budget' => 'προϋπολογισμός',
+			'disciples.finances.tithe' => 'δέκατο',
+			'disciples.finances.offering' => 'προσφορά',
+			'disciples.finances.separator' => ', ',
 			'weekStory.title' => 'Η εβδομάδα σου με τον Θεό',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} έως ${to}',
 			'weekStory.intro' => 'Κοίταξε πίσω σε όσα έζησες με τον Κύριο αυτή την εβδομάδα.',
@@ -7279,6 +8165,14 @@ extension on TranslationsEl {
 			'yearStory.goalsLead' => 'Οι στόχοι σου',
 			'yearStory.goalsReached' => 'επιτεύχθηκαν κατά μέσο όρο',
 			'yearStory.bestMonth' => ({required Object month, required Object percent}) => 'Ο καλύτερος μήνας σου: ${month} · ${percent}',
+			'yearStory.yearWordLead' => 'Η λέξη της χρονιάς σου',
+			'yearStory.yearWords.faithfulness' => 'Πιστότητα',
+			'yearStory.yearWords.prayer' => 'Προσευχή',
+			'yearStory.yearWords.word' => 'Ο Λόγος',
+			'yearStory.yearWords.consecration' => 'Αφιέρωση',
+			'yearStory.yearWords.perseverance' => 'Επιμονή',
+			'yearStory.yearWords.beginning' => 'Ένα νέο ξεκίνημα',
+			'yearStory.yearWordGoals' => ({required Object percent}) => '${percent} των στόχων σου επιτεύχθηκε',
 			'yearStory.summaryTitle' => 'Η χρονιά μου με τον Θεό',
 			'yearStory.statDays' => 'ημέρες συμπληρωμένες',
 			'yearStory.statStreak' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'ημέρα στη σειρά, το ρεκόρ σου', other: 'ημέρες στη σειρά, το ρεκόρ σου', ), 
@@ -7410,6 +8304,8 @@ extension on TranslationsEl {
 			'biblePlan.customDays' => 'Αριθμός ημερών',
 			'biblePlan.customDaysHint' => 'Από 1 έως 730 ημέρες',
 			'biblePlan.endsOn' => ({required Object date}) => 'Τελειώνει στις ${date}',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'Το πρόγραμμα ξεκινά στις ${date}.',
 			'biblePlan.start' => 'Ξεκίνα το πρόγραμμα',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => 'Ημέρα ${day} από ${total}',
@@ -7477,16 +8373,16 @@ extension on TranslationsEl {
 			'teachings.minutes' => ({required Object n}) => '${n} λ',
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} ώ ${m}',
 			'teachings.left' => ({required Object time}) => 'απομένουν ${time}',
+			'teachings.fresh' => 'Νέο',
 			'teachings.nowPlaying' => 'Σε αναπαραγωγή',
 			'teachings.resume' => 'Συνέχεια',
 			'teachings.editions' => 'Διοργανώσεις',
 			'teachings.allOfCategory' => 'Όλα τα μηνύματα',
 			'teachings.backToShelves' => ({required Object name}) => 'Πίσω στις ενότητες: ${name}',
+			'teachings.shelvesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} ενότητα', other: '${n} ενότητες', ), 
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} διοργάνωση', other: '${n} διοργανώσεις', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'Δες το μήνυμα: ${name}', other: 'Δες και τα ${n} μηνύματα: ${name}', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '1 ακόμη μήνυμα, εκτός αυτής της διοργάνωσης', other: '${n} ακόμη μηνύματα, εκτός αυτής της διοργάνωσης', ), 
-			_ => null,
-		} ?? switch (path) {
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'Λήψη αυτού του μηνύματος', other: 'Λήψη των ${n} μηνυμάτων', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'Λήψη του μηνύματος που λείπει', other: 'Λήψη των ${n} μηνυμάτων που λείπουν', ), 
 			'teachings.batchTitle' => 'Να κρατηθούν στο τηλέφωνό σου;',
@@ -7496,6 +8392,10 @@ extension on TranslationsEl {
 			'teachings.batchStop' => 'Διακοπή',
 			'teachings.batchKept' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'Αυτό το μήνυμα είναι στο τηλέφωνό σου', other: 'Τα ${n} μηνύματα είναι στο τηλέφωνό σου', ), 
 			'teachings.batchRemove' => 'Αφαίρεση',
+			'teachings.batchShort' => 'Λήψη',
+			'teachings.batchShortProgress' => ({required Object done, required Object total}) => '${done} / ${total}',
+			'teachings.batchOffline' => 'Εκτός σύνδεσης',
+			'teachings.batchBusy' => 'Μια άλλη λήψη είναι σε εξέλιξη',
 			'teachings.batchRemoveTitle' => 'Αφαίρεση αυτών των μηνυμάτων από το τηλέφωνό σου;',
 			'teachings.batchRemoveText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'Δεν θα παίζει πια χωρίς δίκτυο. Μπορείς να το κατεβάσεις ξανά.', other: 'Τα ${n} μηνύματα δεν θα παίζουν πια χωρίς δίκτυο. Μπορείς να τα κατεβάσεις ξανά.', ), 
 			'teachings.sizeMb' => ({required Object n}) => '${n} MB',
@@ -7532,6 +8432,7 @@ extension on TranslationsEl {
 			'meditation.kept' => 'Η περισυλλογή αποθηκεύτηκε',
 			'meditation.undone' => 'Αφαιρέθηκε από την αναφορά σου',
 			'meditation.empty' => 'Οι περισυλλογές σου θα εμφανίζονται εδώ.',
+			'meditation.openInBible' => 'Άνοιγμα στη Βίβλο',
 			'memorize.title' => 'Απομνημόνευση',
 			'memorize.subtitle' => 'Κρύψε τον Λόγο στην καρδιά σου',
 			'memorize.toReview' => 'Για επανάληψη',
@@ -7658,6 +8559,430 @@ extension on TranslationsEl {
 			'souls.prayerTitle' => 'Προσευχήσου για μια ψυχή',
 			'souls.prayerBody' => 'Αφιέρωσε μια στιγμή να προσευχηθείς για το άτομο της ημέρας.',
 			'souls.prayerChannel' => 'Προσευχή για ψυχές',
+			'finances.reminderTitle' => 'Ο οικονομικός σου απολογισμός',
+			'finances.reminderBody' => 'Ο μήνας τελειώνει: αφιέρωσε δύο λεπτά για να τον εξετάσεις ενώπιον του Θεού.',
+			'finances.reminderChannel' => 'Μηνιαίος οικονομικός απολογισμός',
+			'finances.title' => 'Τα οικονομικά μου',
+			'finances.moreSubtitle' => 'Δέκατο, προϋπολογισμός, αποταμίευση και χρέη',
+			'finances.stepOf' => ({required Object n, required Object total}) => 'Βήμα ${n} από ${total}',
+			'finances.next' => 'Επόμενο',
+			'finances.commit' => 'Δεσμεύομαι',
+			'finances.committed' => 'Οι δεσμεύσεις σου αποθηκεύτηκαν. Ο Θεός να σε ενδυναμώνει!',
+			'finances.stepGive' => 'Δίνω στον Θεό',
+			'finances.giveIntro' => 'Επιστρέφω στον Θεό ό,τι είναι δικό Του, από όλο μου το εισόδημα.',
+			'finances.tithe' => 'Δίνω το δέκατο',
+			'finances.titheHint' => '10% από όλο μου το εισόδημα',
+			'finances.offering' => 'Προσθέτω μια προσφορά',
+			'finances.offeringHint' => 'Πέρα από το δέκατο, όπως ο Θεός το βάζει στην καρδιά μου',
+			'finances.verseGive' => '«Φέρτε όλα τα δέκατα στην αποθήκη… και δοκιμάστε με τώρα σε αυτό, λέει ο Κύριος των δυνάμεων.»',
+			'finances.verseGiveRef' => 'Μαλαχίας 3:10',
+			'finances.stepSave' => 'Αποταμίευση',
+			'finances.saveIntro' => 'Βάζω στην άκρη ένα μέρος από κάθε εισόδημα.',
+			'finances.hasSavings' => 'Έχω ήδη αποταμιεύσεις',
+			'finances.savingsStart' => 'Ποσό που έχω αποταμιεύσει σήμερα',
+			'finances.savingsTarget' => 'Μέρος του εισοδήματός μου για αποταμίευση',
+			'finances.noTarget' => 'Όχι ακόμη',
+			'finances.verseSave' => '«Πολύτιμος θησαυρός και λάδι βρίσκονται στην κατοικία του σοφού· ο άφρων όμως άνθρωπος τα σπαταλά.»',
+			'finances.verseSaveRef' => 'Παροιμίες 21:20',
+			'finances.stepDebts' => 'Χρέη',
+			'finances.debtsIntro' => 'Βγαίνω από τα χρέη, το ένα μετά το άλλο, πρώτα το μικρότερο.',
+			'finances.inDebt' => 'Έχω χρέη αυτή τη στιγμή',
+			'finances.verseDebts' => '«Να μη χρωστάτε σε κανέναν τίποτα, παρά μόνο να αγαπάτε ο ένας τον άλλον.»',
+			'finances.verseDebtsRef' => 'Ρωμαίους 13:8',
+			'finances.stepBudget' => 'Προϋπολογισμός και νόμισμα',
+			'finances.budgetIntro' => 'Κάθε μήνα σχεδιάζω τι θα ξοδέψω, φάκελο προς φάκελο.',
+			'finances.budget' => 'Κάνω προϋπολογισμό κάθε μήνα',
+			'finances.currency' => 'Νόμισμα',
+			'finances.currencyHint' => 'Δεν μπορεί πια να αλλάξει μόλις καταγραφούν τα πρώτα σου ποσά.',
+			'finances.invalidAmount' => 'Δώσε ένα έγκυρο ποσό.',
+			'finances.envelopes.housing' => 'Στέγαση',
+			'finances.envelopes.food' => 'Τροφή',
+			'finances.envelopes.transport' => 'Μετακινήσεις',
+			'finances.envelopes.health' => 'Υγεία',
+			'finances.envelopes.family' => 'Οικογένεια',
+			'finances.envelopes.education' => 'Εκπαίδευση',
+			'finances.envelopes.other' => 'Άλλα',
+			'finances.envelopes.utilities' => 'Λογαριασμοί',
+			'finances.envelopes.leisure' => 'Έξοδοι',
+			'finances.percent' => ({required Object n}) => '${n}%',
+			'finances.income' => 'Εισόδημα',
+			'finances.titheDue' => 'Δέκατο προς απόδοση αυτόν τον μήνα',
+			'finances.titheAhead' => 'Δέκατο: σε προπορεία',
+			'finances.titheGiven' => 'Δέκατο που δόθηκε',
+			'finances.offeringGiven' => 'Προσφορά',
+			'finances.faithful' => 'Πιστός στο δέκατο',
+			'finances.left' => ({required Object amount}) => 'Απομένουν ${amount}',
+			'finances.over' => ({required Object amount}) => 'Υπέρβαση κατά ${amount}',
+			'finances.plannedTitle' => ({required Object name}) => 'Προγραμματισμένο για «${name}»',
+			'finances.plannedLabel' => 'Προγραμματισμένο ποσό αυτόν τον μήνα',
+			'finances.addEnvelope' => 'Προσθήκη φακέλου',
+			'finances.envelopeName' => 'Όνομα φακέλου',
+			'finances.savingsTitle' => 'Αποταμίευση',
+			'finances.savedThisMonth' => ({required Object percent}) => '${percent} του εισοδήματός σου αυτόν τον μήνα',
+			'finances.savingsGoal' => ({required Object percent}) => 'Στόχος: ${percent}',
+			'finances.savingsBalance' => 'Σύνολο αποταμίευσης',
+			'finances.entriesTitle' => 'Κινήσεις',
+			'finances.noEntries' => 'Καμία κίνηση αυτόν τον μήνα. Πάτησε + για να καταγράψεις ένα έσοδο, ένα δέκατο ή ένα έξοδο.',
+			'finances.addEntry' => 'Καταγραφή κίνησης',
+			'finances.editEntry' => 'Επεξεργασία της κίνησης',
+			'finances.amount' => 'Ποσό',
+			'finances.day' => 'Ημέρα',
+			'finances.envelope' => 'Φάκελος',
+			'finances.note' => 'Σημείωση (προαιρετική)',
+			'finances.deleteEntry' => 'Διαγραφή',
+			'finances.deleteConfirm' => 'Διαγραφή αυτής της κίνησης;',
+			'finances.deleted' => 'Η κίνηση διαγράφηκε',
+			'finances.added' => 'Καταγράφηκε!',
+			'finances.hide' => 'Απόκρυψη ποσών',
+			'finances.show' => 'Εμφάνιση ποσών',
+			'finances.lock' => ({required Object method}) => 'Κλείδωμα με ${method}',
+			'finances.lockedTitle' => 'Τα οικονομικά σου είναι κλειδωμένα',
+			'finances.unlock' => 'Ξεκλείδωμα',
+			'finances.unlockReason' => 'Άνοιξε τα οικονομικά σου',
+			'finances.reminder' => 'Υπενθύμιση απολογισμού στο τέλος του μήνα',
+			'finances.commitments' => 'Οι δεσμεύσεις μου',
+			'finances.previousMonth' => 'Προηγούμενος μήνας',
+			'finances.nextMonth' => 'Επόμενος μήνας',
+			'finances.noEnvelope' => 'Πρόσθεσε πρώτα έναν φάκελο.',
+			'finances.kinds.income' => 'Έσοδο',
+			'finances.kinds.tithe' => 'Δέκατο',
+			'finances.kinds.offering' => 'Προσφορά',
+			'finances.kinds.expense' => 'Έξοδο',
+			'finances.kinds.saving' => 'Αποταμίευση',
+			'finances.kinds.withdrawal' => 'Ανάληψη',
+			'finances.debtsTitle' => 'Χρέη',
+			'finances.debtsLeft' => 'Υπόλοιπο προς αποπληρωμή',
+			'finances.nextDebt' => ({required Object name}) => 'Επόμενο προς αποπληρωμή: ${name}',
+			'finances.noDebts' => 'Κανένα χρέος καταγεγραμμένο. Ο Θεός να σε κρατά ελεύθερο!',
+			'finances.addDebt' => 'Προσθήκη χρέους',
+			'finances.editDebt' => 'Επεξεργασία του χρέους',
+			'finances.creditor' => 'Οφείλεται σε',
+			'finances.debtAmount' => 'Ποσό δανείου',
+			'finances.startedOn' => 'Από',
+			'finances.dueOn' => 'Αποπληρωμή έως',
+			'finances.noDueOn' => 'Χωρίς ημερομηνία',
+			'finances.debtNote' => 'Σημείωση (προαιρετική)',
+			'finances.deleteDebt' => 'Διαγραφή του χρέους',
+			'finances.deleteDebtConfirm' => 'Διαγραφή αυτού του χρέους και των αποπληρωμών του;',
+			'finances.debtSaved' => 'Το χρέος αποθηκεύτηκε',
+			'finances.pay' => 'Καταγραφή αποπληρωμής',
+			'finances.payTitle' => ({required Object name}) => 'Αποπληρωμή στον/στην ${name}',
+			'finances.payLabel' => 'Ποσό που αποπληρώθηκε',
+			'finances.paid' => ({required Object paid, required Object amount}) => '${paid} αποπληρώθηκαν από ${amount}',
+			'finances.debtLeft' => ({required Object amount}) => 'Απομένουν ${amount}',
+			'finances.dueBy' => ({required Object date}) => 'Έως ${date}',
+			'finances.closedDebts' => ({required Object n}) => 'Εξοφλημένα (${n})',
+			'finances.debtClosed' => 'Το χρέος εξοφλήθηκε! Δόξα στον Θεό 🎉',
+			'finances.tooLarge' => 'Αυτό είναι περισσότερο από όσο απομένει να αποπληρωθεί.',
+			'finances.stepsTitle' => 'Τα 6 βήματα για να βγεις από τα χρέη',
+			'finances.stepsDone' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} από 6 βήματα', other: '${n} από 6 βήματα', ), 
+			'finances.debtSteps.list' => 'Να καταγράψω όλα τα χρέη μου',
+			'finances.debtSteps.pray' => 'Να προσευχηθώ για το καθένα',
+			'finances.debtSteps.repent' => 'Να μετανοήσω για ό,τι με οδήγησε εκεί',
+			'finances.debtSteps.means' => 'Να προσευχηθώ για τα μέσα αποπληρωμής',
+			'finances.debtSteps.plan' => 'Να σχεδιάσω τις αποπληρωμές',
+			'finances.debtSteps.repay' => 'Να αποπληρώνω το ένα χρέος μετά το άλλο',
+			'finances.flowTitle' => 'Χρήματα που μπαίνουν και βγαίνουν',
+			'finances.flowIn' => 'Μπαίνουν',
+			'finances.flowOut' => 'Βγαίνουν',
+			'finances.flowGiven' => 'Δόθηκαν στον Θεό',
+			'finances.flowSpent' => 'Ξοδεύτηκαν',
+			'finances.flowSaved' => 'Μπήκαν στην άκρη',
+			'finances.flowBalance' => 'Απομένουν αυτόν τον μήνα',
+			'finances.flowOver' => 'Αυτόν τον μήνα βγήκαν περισσότερα από όσα μπήκαν.',
+			'finances.flowPlanned' => ({required Object amount}) => 'από ${amount} προγραμματισμένα',
+			'finances.flowPlanHint' => 'Το πλάνο σου προβλέπει αλλά δεν καταγράφει τίποτα: πάτησε μια γραμμή του «Το πλάνο μου για τον μήνα» για να καταγράψεις τι έδωσες, ξόδεψες ή έβαλες στην άκρη.',
+			'finances.flowTrend' => 'Τελευταίοι μήνες',
+			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: μπήκαν ${incoming}, βγήκαν ${outgoing}',
+			'finances.titheDoneTitle' => 'Ολόκληρο το δέκατο δόθηκε!',
+			'finances.amen' => 'Αμήν',
+			'finances.report.title' => ({required Object month}) => 'Σύνοψη ${month}',
+			'finances.report.textTitle' => ({required Object month}) => 'Η οικονομική μου σύνοψη · ${month}',
+			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
+			'finances.report.given' => 'Δόθηκαν στον Θεό',
+			'finances.report.faithful' => 'Πιστός στο δέκατο',
+			'finances.report.offering' => 'Προσφορά',
+			'finances.report.savings' => 'Αποταμίευση',
+			'finances.report.debts' => 'Χρέη',
+			'finances.report.budget' => 'Τήρηση προϋπολογισμού',
+			'finances.report.yes' => 'ναι',
+			'finances.report.no' => 'όχι',
+			'finances.report.noIncome' => 'χωρίς εισόδημα',
+			'finances.report.noBudget' => 'χωρίς προϋπολογισμό',
+			'finances.report.savedYes' => ({required Object percent}) => 'ναι (${percent})',
+			'finances.report.debtsDown' => 'μειώνονται',
+			'finances.report.debtsSame' => 'καμία αποπληρωμή αυτόν τον μήνα',
+			'finances.report.noDebt' => 'χωρίς χρέη',
+			'finances.report.income' => 'Εισόδημα',
+			'finances.report.tithe' => 'Δέκατο',
+			'finances.report.saved' => 'Αποταμιεύτηκαν',
+			'finances.report.withAmounts' => 'Να συμπεριληφθούν τα ποσά',
+			'finances.report.withAmountsHint' => 'Όταν είναι απενεργοποιημένο, κοινοποιούνται μόνο ποσοστά και ναι ή όχι.',
+			'finances.report.share' => 'Κοινοποίηση',
+			'finances.report.asImage' => 'Ως εικόνα',
+			'finances.report.asText' => 'Ως κείμενο',
+			'finances.report.brand' => 'CMFI Connect · Τα οικονομικά μου',
+			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} εξοφλημένο', other: '${n} εξοφλημένα', ), 
+			'finances.seeReport' => 'Δες τη σύνοψη του μήνα',
+			'finances.wisdom.title' => 'Οικονομική σοφία',
+			'finances.wisdom.intro' => 'Δοκιμασμένες αρχές από τη Βίβλο και μεγάλους συγγραφείς, με δικά μας λόγια: για να δίνεις με πιστότητα, να αποταμιεύεις, να βγεις από τα χρέη και να διαχειρίζεσαι σωστά.',
+			'finances.wisdom.today' => 'Αρχή της ημέρας',
+			'finances.wisdom.todayLine' => ({required Object title}) => 'Σήμερα: ${title}',
+			'finances.wisdom.themes.all' => 'Όλες',
+			'finances.wisdom.themes.heart' => 'Η καρδιά',
+			'finances.wisdom.themes.give' => 'Δίνω',
+			'finances.wisdom.themes.save' => 'Αποταμιεύω',
+			'finances.wisdom.themes.spend' => 'Ξοδεύω',
+			'finances.wisdom.themes.debt' => 'Χρέη',
+			'finances.wisdom.inspiredBy' => ({required Object author}) => 'Εμπνευσμένο από: ${author}',
+			'finances.wisdom.inApp' => 'Στην εφαρμογή',
+			'finances.wisdom.source' => 'Στίχοι: ελεύθερη απόδοση',
+			'finances.wisdom.titles.0' => 'Όλα ανήκουν στον Θεό',
+			'finances.wisdom.titles.1' => 'Πρώτα ο Θεός',
+			'finances.wisdom.titles.2' => 'Δώσε με χαρά',
+			'finances.wisdom.titles.3' => 'Βάλε στην άκρη αμέσως μετά τον Θεό',
+			'finances.wisdom.titles.4' => 'Ένα μαξιλάρι για τα απρόοπτα',
+			'finances.wisdom.titles.5' => 'Τα μικρά ποσά αθροίζονται',
+			'finances.wisdom.titles.6' => 'Δώσε σε κάθε νόμισμα μια δουλειά',
+			'finances.wisdom.titles.7' => 'Ζήσε κάτω από τις δυνατότητές σου',
+			'finances.wisdom.titles.8' => 'Κανένα νέο χρέος',
+			'finances.wisdom.titles.9' => 'Η χιονόμπαλα',
+			'finances.wisdom.titles.10' => 'Η αυτάρκεια',
+			'finances.wisdom.titles.11' => 'Κέρδισε, αποταμίευσε, δώσε',
+			'finances.wisdom.texts.0' => 'Τα χρήματά σου δεν είναι δικά σου· τα διαχειρίζεσαι. Ό,τι κερδίζεις σου το εμπιστεύεται ο Θεός, και κάθε έξοδο είναι μια απόφαση που παίρνεται στο όνομά Του. Το να τα διαχειρίζεσαι με φροντίδα είναι ήδη λατρεία.',
+			'finances.wisdom.texts.1' => 'Τη μέρα που έρχεται το εισόδημα, βάλε πρώτα στην άκρη το δέκατο, πριν από το ενοίκιο, πριν από τα ψώνια. Ό,τι δίνουμε πρώτο δείχνει σε ποιον εμπιστευόμαστε· ό,τι δίνουμε από τα περισσεύματα συχνά καταλήγει να λείπει.',
+			'finances.wisdom.texts.2' => 'Ο Θεός κοιτάζει την καρδιά περισσότερο από το ποσό. Ο R. G. LeTourneau, Αμερικανός βιομήχανος, έφτασε να δίνει το 90% του εισοδήματός του· του άρεσε να λέει ότι το φτυάρι του Θεού είναι μεγαλύτερο από το δικό του. Δίνε απλόχερα, όπως σπέρνεις.',
+			'finances.wisdom.texts.3' => 'Το πρώτο μυστικό του βιβλίου «Ο πλουσιότερος άνθρωπος της Βαβυλώνας»: ένα μέρος από όλα όσα κερδίζεις πρέπει να μένει σε σένα. Μετά τον Θεό, βάλε στην άκρη ένα σταθερό μέρος από κάθε εισόδημα πριν ξοδέψεις. Ό,τι απομένει ξοδεύεται· ό,τι μπαίνει στην άκρη μεγαλώνει.',
+			'finances.wisdom.texts.4' => 'Μια βλάβη, μια αρρώστια, μια κηδεία: το απρόοπτο έρχεται πάντα. Σιγά σιγά, βάλε στην άκρη τα έξοδα ενός μήνα, μετά τριών. Με αυτό το μαξιλάρι, το απρόοπτο δεν γίνεται πια χρέος.',
+			'finances.wisdom.texts.5' => '«Πρόσεχε τα μικρά έξοδα· μια μικρή διαρροή θα βυθίσει ένα μεγάλο πλοίο», έγραψε ο Benjamin Franklin. Ένας καφές κάθε μέρα, μια άχρηστη συνδρομή… και, αντίστροφα, ένα μικρό ποσό στην άκρη κάθε εβδομάδα. Και τα δύο αθροίζονται.',
+			'finances.wisdom.texts.6' => 'Πριν αρχίσει ο μήνας, δώσε σε κάθε νόμισμα μια δουλειά: το δέκατο, την αποταμίευση, τη στέγαση, την τροφή… ώσπου να μη μείνει τίποτα χωρίς σκοπό. Ο προϋπολογισμός δεν είναι φυλακή: είναι μια απόφαση που παίρνεται εκ των προτέρων, με καθαρό μυαλό.',
+			'finances.wisdom.texts.7' => 'Οι περισσότεροι εύποροι άνθρωποι ζουν πιο απλά απ\' ό,τι θα νόμιζες: ξοδεύουν λιγότερα από όσα κερδίζουν, για πολύ καιρό, χωρίς να προσπαθούν να εντυπωσιάσουν. Μη ρυθμίζεις τον τρόπο ζωής σου με βάση των άλλων, αλλά με βάση όσα έχεις λάβει.',
+			'finances.wisdom.texts.8' => 'Ο δανειζόμενος δουλεύει για τον δανειστή. Ξεκίνα με το να μην προσθέτεις άλλο χρέος: κανένα νέο δάνειο, καμία αγορά για να πληρωθεί αργότερα. Δεν βγαίνεις από μια τρύπα σκάβοντας πιο βαθιά.',
+			'finances.wisdom.texts.9' => 'Κατάγραψε τα χρέη σου από το μικρότερο στο μεγαλύτερο. Πλήρωνε το ελάχιστο σε όλα, και όλα τα υπόλοιπα στο μικρότερο. Μόλις εξοφληθεί, πρόσθεσε ό,τι του έδινες στο επόμενο: η χιονόμπαλα μεγαλώνει, και κάθε νίκη ενθαρρύνει την επόμενη.',
+			'finances.wisdom.texts.10' => 'Η αυτάρκεια δεν είναι να τα έχεις όλα, αλλά να έχεις ειρήνη με ό,τι δίνει ο Θεός σήμερα. Ο Jeremiah Burroughs την ονόμαζε «σπάνιο κόσμημα»: σε ελευθερώνει από αγορές που υπόσχονται ευτυχία και σε προστατεύει από χρέη που την κλέβουν.',
+			'finances.wisdom.texts.11' => 'Ο John Wesley συνόψισε τη χρήση του χρήματος σε τρεις κανόνες: κέρδισε όσα μπορείς, τίμια· αποταμίευσε όσα μπορείς, χωρίς σπατάλη· δώσε όσα μπορείς. Η επιμελής εργασία τρέφει τους άλλους δύο.',
+			'finances.wisdom.practices.0' => 'Κατάγραφε κάθε κίνηση: είναι η αναφορά σου ως οικονόμου.',
+			'finances.wisdom.practices.1' => 'Μόλις καταγραφεί ένα έσοδο, εμφανίζεται το δέκατο προς απόδοση: δώσ\' το πριν από οτιδήποτε άλλο.',
+			'finances.wisdom.practices.2' => 'Κατάγραφε και τις προσφορές σου: μετρούν στη σύνοψη του μήνα σου.',
+			'finances.wisdom.practices.3' => 'Όρισε τον στόχο αποταμίευσης στις «Οι δεσμεύσεις μου» και κατάγραψε κάθε ποσό που βάζεις στην άκρη ως «Αποταμίευση».',
+			'finances.wisdom.practices.4' => 'Κάνε αυτό το μαξιλάρι την πρώτη σου αποταμίευση και άγγιξέ το μόνο για πραγματική ανάγκη («Ανάληψη»).',
+			'finances.wisdom.practices.5' => 'Κοίτα τα «Ξοδεύτηκαν» στο «Χρήματα που μπαίνουν και βγαίνουν»: οι μικρές γραμμές κάνουν τα μεγάλα ποσά.',
+			'finances.wisdom.practices.6' => 'Στην αρχή του μήνα, δώσε σε κάθε φάκελο ένα ποσό· ο επόμενος μήνας τα παίρνει ξανά.',
+			'finances.wisdom.practices.7' => 'Κράτα το «Απομένουν αυτόν τον μήνα» πάνω από το μηδέν.',
+			'finances.wisdom.practices.8' => 'Στα «Χρέη», τσέκαρε το πρώτο από τα 6 βήματα: «Να καταγράψω όλα τα χρέη μου».',
+			'finances.wisdom.practices.9' => 'Στα «Χρέη», το μικρότερο έρχεται πρώτο: κατάγραφε κάθε αποπληρωμή σου.',
+			'finances.wisdom.practices.10' => 'Πριν από μια αγορά που δεν ανήκει σε κανέναν φάκελο, περίμενε μια μέρα και προσευχήσου.',
+			'finances.wisdom.practices.11' => 'Κάθε μήνα, άνοιγε τη σύνοψή σου: το δόσιμο, η αποταμίευση και τα έξοδα είναι στην ίδια σελίδα.',
+			'finances.wisdom.verses.0' => '«Του Κυρίου είναι η γη και το πλήρωμά της, η οικουμένη και όσοι κατοικούν σε αυτήν.»',
+			'finances.wisdom.verses.1' => '«Τίμα τον Κύριο από τα υπάρχοντά σου και από τις απαρχές όλων των εισοδημάτων σου…»',
+			'finances.wisdom.verses.2' => '«Ο καθένας ας δίνει όπως αποφάσισε στην καρδιά του, όχι με λύπη ή από ανάγκη· επειδή, ο Θεός αγαπάει αυτόν που δίνει με χαρά.»',
+			'finances.wisdom.verses.3' => '«Πολύτιμος θησαυρός και λάδι βρίσκονται στην κατοικία του σοφού· ο άφρων όμως άνθρωπος τα σπαταλά.»',
+			'finances.wisdom.verses.4' => '«Τα μυρμήγκια είναι λαός χωρίς δύναμη, κι όμως ετοιμάζουν την τροφή τους το καλοκαίρι…»',
+			'finances.wisdom.verses.5' => '«Ο πλούτος που αποκτήθηκε με ματαιότητα θα ελαττωθεί· όποιος όμως μαζεύει με κόπο θα αυξηθεί.»',
+			'finances.wisdom.verses.6' => '«Επειδή, ποιος από σας, θέλοντας να χτίσει έναν πύργο, δεν κάθεται πρώτα να λογαριάσει τη δαπάνη, αν έχει αρκετά για να τον τελειώσει;»',
+			'finances.wisdom.verses.7' => '«Και τους είπε: Προσέχετε και φυλάγεστε από κάθε πλεονεξία· επειδή, η ζωή κάποιου δεν βρίσκεται στην αφθονία των υπαρχόντων του.»',
+			'finances.wisdom.verses.8' => '«Ο πλούσιος εξουσιάζει τους φτωχούς, και ο δανειζόμενος γίνεται δούλος του δανειστή.»',
+			'finances.wisdom.verses.9' => '«Ο ασεβής δανείζεται και δεν ξεπληρώνει· ο δίκαιος όμως ελεεί και δίνει.»',
+			'finances.wisdom.verses.10' => '«Η ευσέβεια με αυτάρκεια είναι μεγάλο κέρδος.»',
+			'finances.wisdom.verses.11' => '«Το νωθρό χέρι φέρνει φτώχεια· το χέρι όμως των επιμελών πλουτίζει.»',
+			'finances.wisdom.refs.0' => 'Ψαλμός 24:1',
+			'finances.wisdom.refs.1' => 'Παροιμίες 3:9',
+			'finances.wisdom.refs.2' => 'Β΄ Κορινθίους 9:7',
+			'finances.wisdom.refs.3' => 'Παροιμίες 21:20',
+			'finances.wisdom.refs.4' => 'Παροιμίες 30:25',
+			'finances.wisdom.refs.5' => 'Παροιμίες 13:11',
+			'finances.wisdom.refs.6' => 'Λουκάς 14:28',
+			'finances.wisdom.refs.7' => 'Λουκάς 12:15',
+			'finances.wisdom.refs.8' => 'Παροιμίες 22:7',
+			'finances.wisdom.refs.9' => 'Ψαλμός 37:21',
+			'finances.wisdom.refs.10' => 'Α΄ Τιμόθεον 6:6',
+			'finances.wisdom.refs.11' => 'Παροιμίες 10:4',
+			'finances.categories.housing' => 'Στέγαση',
+			'finances.categories.food' => 'Τροφή',
+			'finances.categories.transport' => 'Μετακινήσεις',
+			'finances.categories.utilities' => 'Λογαριασμοί',
+			'finances.categories.health' => 'Υγεία',
+			'finances.categories.education' => 'Εκπαίδευση και παιδιά',
+			'finances.categories.family' => 'Οικογένεια και στήριξη',
+			'finances.categories.clothing' => 'Ρουχισμός',
+			'finances.categories.leisure' => 'Έξοδοι και ψυχαγωγία',
+			'finances.categories.other' => 'Άλλα',
+			'finances.plan.title' => 'Το πλάνο μου για τον μήνα',
+			'finances.plan.noIncome' => 'Κατάγραψε το εισόδημά σου: το πλάνο σου συμπληρώνεται μόνο του.',
+			'finances.plan.fixed' => 'σταθερό',
+			'finances.plan.toGive' => ({required Object amount}) => 'Προς απόδοση: ${amount}',
+			'finances.plan.given' => 'Δόθηκε',
+			'finances.plan.carried' => ({required Object amount}) => 'εκ των οποίων ${amount} μεταφέρθηκαν',
+			'finances.plan.toSave' => ({required Object amount}) => 'Για την άκρη: ${amount}',
+			'finances.plan.saved' => 'Μπήκε στην άκρη',
+			'finances.plan.choosePercent' => 'Διάλεξε ένα ποσοστό',
+			'finances.plan.nothingPlanned' => 'Τίποτα προγραμματισμένο αυτόν τον μήνα',
+			'finances.plan.paid' => 'Πληρώθηκε',
+			_ => null,
+		} ?? switch (path) {
+			'finances.plan.unassigned' => 'Χωρίς κατανομή',
+			'finances.plan.overIncome' => ({required Object amount}) => 'Προγραμματίζεις ${amount} περισσότερα από το εισόδημά σου.',
+			'finances.plan.advised' => 'Προτεινόμενο πλάνο',
+			'finances.plan.aboveBenchmark' => 'Πάνω από το σημείο αναφοράς',
+			'finances.plan.titheToGive' => 'Προς απόδοση αυτόν τον μήνα',
+			'finances.plan.planned' => 'Προγραμματισμένο',
+			'finances.plan.spent' => 'Ξοδεύτηκε',
+			'finances.plan.left' => 'Απομένει',
+			'finances.plan.note' => ({required Object amount}) => 'Καταγραφή ${amount}',
+			'finances.plan.noteAmount' => 'Καταγραφή ποσού',
+			'finances.plan.editEnvelope' => 'Επεξεργασία του φακέλου',
+			'finances.plan.changePercent' => 'Αλλαγή του ποσοστού',
+			'finances.plan.changeMonth' => 'Αλλαγή του ποσού αυτού του μήνα',
+			'finances.plan.backToAuto' => 'Επιστροφή στο αυτόματο ποσό',
+			'finances.plan.adjustedHint' => 'Το ποσό άλλαξε μόνο για αυτόν τον μήνα',
+			'finances.plan.autoHint' => ({required Object percent}) => '${percent} του εισοδήματος του μήνα',
+			'finances.plan.fixedHint' => 'Σταθερό ποσό κάθε μήνα',
+			'finances.plan.manualHint' => 'Προγραμματίζεται χειροκίνητα, μήνα με τον μήνα',
+			'finances.plan.titheHint' => 'Πάντα το ένα δέκατο του εισοδήματός σου',
+			'finances.plan.offeringTitle' => 'Η προσφορά σου',
+			'finances.plan.savingTitle' => 'Η αποταμίευσή σου',
+			'finances.plan.percentLabel' => 'Ποσοστό του εισοδήματός σου',
+			'finances.plan.percentWorth' => ({required Object amount}) => 'δηλαδή ${amount} αυτόν τον μήνα',
+			'finances.plan.percentFromGoal' => 'Προτείνεται με βάση τον στόχο σου «Προσφορές» στην αναφορά',
+			'finances.plan.percentInvalid' => 'Από 0 έως 100.',
+			'finances.plan.percentSaved' => 'Το ποσοστό αποθηκεύτηκε',
+			'finances.plan.monthSaved' => 'Το ποσό του μήνα αποθηκεύτηκε',
+			'finances.envelopeForm.menu' => ({required Object name}) => 'Επιλογές για «${name}»',
+			'finances.envelopeForm.edit' => 'Επεξεργασία',
+			'finances.envelopeForm.remove' => 'Διαγραφή',
+			'finances.envelopeForm.addTitle' => 'Νέος φάκελος',
+			'finances.envelopeForm.editTitle' => 'Επεξεργασία του φακέλου',
+			'finances.envelopeForm.nameRequired' => 'Δώσε ένα όνομα στον φάκελο.',
+			'finances.envelopeForm.category' => 'Κατηγορία',
+			'finances.envelopeForm.suggested' => 'Προτείνεται με βάση το όνομα',
+			'finances.envelopeForm.share' => 'Προγραμματισμένο κάθε μήνα',
+			'finances.envelopeForm.sharePercent' => '% του εισοδήματος',
+			'finances.envelopeForm.shareFixed' => 'Σταθερό ποσό',
+			'finances.envelopeForm.shareManual' => 'Χειροκίνητα',
+			'finances.envelopeForm.percentInvalid' => 'Από 1 έως 100.',
+			'finances.envelopeForm.amountLabel' => 'Ποσό κάθε μήνα',
+			'finances.envelopeForm.manualHint' => 'Γράφεις μόνος σου το προγραμματισμένο ποσό, μήνα με τον μήνα.',
+			'finances.envelopeForm.noIncomeWorth' => 'Το ποσό θα ακολουθεί το εισόδημά σου κάθε μήνα.',
+			'finances.envelopeForm.archive' => 'Διαγραφή του φακέλου',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => 'Διαγραφή του «${name}»;',
+			'finances.envelopeForm.archiveText' => 'Τα έξοδα που έχουν ήδη καταγραφεί μένουν στους μήνες τους. Δεν θα προτείνεται πια.',
+			'finances.envelopeForm.archived' => 'Ο φάκελος διαγράφηκε',
+			'finances.envelopeForm.saved' => 'Ο φάκελος αποθηκεύτηκε',
+			'finances.envelopeForm.pastHint' => 'Οι προηγούμενοι μήνες κρατούν ό,τι είχαν προγραμματίσει.',
+			'finances.advice.benchmarkMax' => ({required Object percent}) => 'Σημείο αναφοράς: το πολύ ${percent} του εισοδήματός σου.',
+			'finances.advice.benchmarkRange' => ({required Object low, required Object high}) => 'Σημείο αναφοράς: ${low} έως ${high} του εισοδήματός σου.',
+			'finances.advice.benchmarkWants' => ({required Object percent}) => 'Σημείο αναφοράς: το πολύ ${percent} για όλες τις επιθυμίες σου (έξοδοι, ρούχα).',
+			'finances.advice.benchmarkFood' => 'Συχνά 10 έως 15% του εισοδήματος· περισσότερο όταν το εισόδημα είναι μικρό.',
+			'finances.advice.sourceRamsey' => 'Πηγή: Ramsey Solutions.',
+			'finances.advice.sourceHousing' => 'Πηγή: Ramsey Solutions. Πάνω από 30%, ένα νοικοκυριό θεωρείται «cost-burdened» (πρότυπο HUD, Ηνωμένες Πολιτείες).',
+			'finances.advice.sourceWants' => 'Πηγή: ο κανόνας 50/30/20 των E. Warren και A. Warren Tyagi, «All Your Worth» (2005).',
+			'finances.advice.sourceFood' => 'Ένα συνηθισμένο σημείο αναφοράς, χωρίς μία συγκεκριμένη πηγή.',
+			'finances.advice.disclaimer' => 'Είναι σημεία αναφοράς συγγραφέων, κυρίως βορειοαμερικανών: προσάρμοσέ τα στη δική σου πραγματικότητα.',
+			'finances.advice.give' => 'Δίνω',
+			'finances.advice.save' => 'Αποταμιεύω',
+			'finances.advice.live' => 'Ζω',
+			'finances.advice.benchmark' => ({required Object percent}) => 'σημείο αναφοράς ${percent}',
+			'finances.advice.needsWants' => ({required Object needs, required Object wants}) => 'Για να ζεις: ${needs} για ανάγκες, ${wants} για επιθυμίες (έξοδοι, ρούχα).',
+			'finances.advice.rule503020' => 'Σημείο αναφοράς 50/30/20: 50% για ανάγκες, 30% για επιθυμίες, 20% για αποταμίευση.',
+			'finances.advice.rule101080' => 'Σημείο αναφοράς 10 · 10 · 80: δώσε 10%, αποταμίευσε 10%, ζήσε με το 80%.',
+			'finances.advice.saveMore' => ({required Object percent}) => 'Προγραμματίζεις να αποταμιεύσεις λιγότερο από ${percent}: ακόμη κι ένα μικρό βήμα παραπάνω μετράει.',
+			'finances.advice.understand' => 'Κατανόηση αυτών των σημείων αναφοράς',
+			'finances.advice.offerTitle' => 'Ένα προτεινόμενο πλάνο για το εισόδημά σου;',
+			'finances.advice.offerText' => 'Το εισόδημά σου μοιρασμένο στους φακέλους σου, σύμφωνα με αναγνωρισμένα σημεία αναφοράς. Αλλάζεις ό,τι θέλεις πριν το εφαρμόσεις.',
+			'finances.advice.offerSee' => 'Δες το προτεινόμενο πλάνο',
+			'finances.advice.offerLater' => 'Αργότερα',
+			'finances.advice.advisedIntro' => 'Ένας τρόπος να μοιράσεις όλο το εισόδημα του μήνα. Άλλαξε ό,τι θέλεις και μετά εφάρμοσέ το.',
+			'finances.advice.total' => 'Σύνολο',
+			'finances.advice.over100' => ({required Object percent}) => 'Το σύνολο ξεπερνά το 100%: αφαίρεσε ${percent}.',
+			'finances.advice.apply' => 'Εφαρμογή',
+			'finances.advice.applied' => 'Το πλάνο εφαρμόστηκε',
+			'finances.advice.needIncome' => 'Το προτεινόμενο πλάνο μοιράζει το εισόδημα του μήνα: κατάγραψε πρώτα το δικό σου.',
+			'finances.advice.noteIncome' => 'Καταγραφή του εισοδήματός μου',
+			'finances.advice.fixedKept' => ({required Object amount}) => 'Το σταθερό ποσό διατηρήθηκε: ${amount}',
+			'finances.advice.percentFor' => ({required Object name}) => 'Ποσοστό: ${name}',
+			'finances.categoryWords.housing.0' => 'ενοίκιο',
+			'finances.categoryWords.housing.1' => 'σπίτι',
+			'finances.categoryWords.housing.2' => 'στέγαση',
+			'finances.categoryWords.housing.3' => 'διαμέρισμα',
+			'finances.categoryWords.housing.4' => 'στεγαστικό',
+			'finances.categoryWords.housing.5' => 'δάνειο σπιτιού',
+			'finances.categoryWords.housing.6' => 'κατοικία',
+			'finances.categoryWords.food.0' => 'φαγητό',
+			'finances.categoryWords.food.1' => 'τρόφιμα',
+			'finances.categoryWords.food.2' => 'ψώνια',
+			'finances.categoryWords.food.3' => 'σούπερ μάρκετ',
+			'finances.categoryWords.food.4' => 'αγορά',
+			'finances.categoryWords.food.5' => 'γεύμα',
+			'finances.categoryWords.transport.0' => 'μετακίνηση',
+			'finances.categoryWords.transport.1' => 'ταξί',
+			'finances.categoryWords.transport.2' => 'καύσιμα',
+			'finances.categoryWords.transport.3' => 'βενζίνη',
+			'finances.categoryWords.transport.4' => 'πετρέλαιο',
+			'finances.categoryWords.transport.5' => 'εισιτήριο',
+			'finances.categoryWords.transport.6' => 'αυτοκίνητο',
+			'finances.categoryWords.transport.7' => 'όχημα',
+			'finances.categoryWords.utilities.0' => 'λογαριασμός',
+			'finances.categoryWords.utilities.1' => 'ρεύμα',
+			'finances.categoryWords.utilities.2' => 'νερό',
+			'finances.categoryWords.utilities.3' => 'τηλέφωνο',
+			'finances.categoryWords.utilities.4' => 'ίντερνετ',
+			'finances.categoryWords.utilities.5' => 'κινητό',
+			'finances.categoryWords.utilities.6' => 'θέρμανση',
+			'finances.categoryWords.utilities.7' => 'ενέργεια',
+			'finances.categoryWords.health.0' => 'υγεία',
+			'finances.categoryWords.health.1' => 'φάρμακα',
+			'finances.categoryWords.health.2' => 'νοσοκομείο',
+			'finances.categoryWords.health.3' => 'φαρμακείο',
+			'finances.categoryWords.health.4' => 'γιατρός',
+			'finances.categoryWords.health.5' => 'ιατρικά',
+			'finances.categoryWords.education.0' => 'σχολείο',
+			'finances.categoryWords.education.1' => 'δίδακτρα',
+			'finances.categoryWords.education.2' => 'εκπαίδευση',
+			'finances.categoryWords.education.3' => 'παιδί',
+			'finances.categoryWords.education.4' => 'παιδιά',
+			'finances.categoryWords.education.5' => 'βιβλία',
+			'finances.categoryWords.education.6' => 'φροντιστήριο',
+			'finances.categoryWords.education.7' => 'σπουδές',
+			'finances.categoryWords.family.0' => 'οικογένεια',
+			'finances.categoryWords.family.1' => 'γονείς',
+			'finances.categoryWords.family.2' => 'συγγενείς',
+			'finances.categoryWords.family.3' => 'στήριξη',
+			'finances.categoryWords.clothing.0' => 'ρούχα',
+			'finances.categoryWords.clothing.1' => 'ρουχισμός',
+			'finances.categoryWords.clothing.2' => 'παπούτσια',
+			'finances.categoryWords.clothing.3' => 'ένδυση',
+			'finances.categoryWords.leisure.0' => 'έξοδος',
+			'finances.categoryWords.leisure.1' => 'ψυχαγωγία',
+			'finances.categoryWords.leisure.2' => 'εστιατόριο',
+			'finances.categoryWords.leisure.3' => 'σινεμά',
+			'finances.categoryWords.leisure.4' => 'ταινία',
+			'finances.categoryWords.leisure.5' => 'διακοπές',
+			'finances.categoryWords.leisure.6' => 'ταξίδι',
+			'finances.categoryWords.leisure.7' => 'διασκέδαση',
+			'finances.export.title' => 'Εξαγωγή σε PDF',
+			'finances.export.tileText' => 'Εβδομάδα, μήνας ή έτος',
+			'finances.export.screenTitle' => 'Εξαγωγή του απολογισμού μου',
+			'finances.export.week' => 'Εβδομάδα',
+			'finances.export.month' => 'Μήνας',
+			'finances.export.year' => 'Έτος',
+			'finances.export.previous' => 'Προηγούμενη περίοδος',
+			'finances.export.next' => 'Επόμενη περίοδος',
+			'finances.export.amountsHint' => 'Το PDF περιέχει πάντα τα ποσά σου: είναι το δικό σου έγγραφο.',
+			'finances.export.missing' => 'Ένας μήνας αυτής της περιόδου δεν μπόρεσε να διαβαστεί. Δοκίμασε ξανά όταν έχεις σύνδεση.',
+			'finances.export.empty' => 'Καμία κίνηση σε αυτή την περίοδο.',
+			'finances.export.entriesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} κίνηση', other: '${n} κινήσεις', ), 
+			'finances.export.doc.title' => 'Οικονομικός απολογισμός',
+			'finances.export.doc.summary' => 'Σύνοψη',
+			'finances.export.doc.ztf' => 'Φύλλο ZTF · Οικονομικά',
+			'finances.export.doc.plan' => 'Το πλάνο απέναντι στην πραγματικότητα',
+			'finances.export.doc.byEnvelope' => 'Έξοδα ανά φάκελο',
+			'finances.export.doc.savingsDebts' => 'Αποταμίευση και χρέη',
+			'finances.export.doc.debtsRepaid' => 'Αποπληρώθηκαν στην περίοδο',
+			'finances.export.doc.byMonth' => 'Μήνα με τον μήνα',
+			'finances.export.doc.monthColumn' => 'Μήνας',
+			'finances.export.doc.total' => 'Σύνολο',
+			'finances.export.doc.kind' => 'Είδος',
+			'finances.export.doc.detail' => 'Λεπτομέρειες',
 			'fasts.title' => 'Οι νηστείες μου',
 			'fasts.intro' => 'Αφιερώσου στον Θεό: διάλεξε τη νηστεία σου και για ποιον σκοπό νηστεύεις. Κάθε ημέρα που τηρείς μετράει στην αναφορά σου.',
 			'fasts.moreSubtitle' => 'Πλήρης ή μερική νηστεία, μετρημένη κάθε ημέρα',
@@ -7843,6 +9168,29 @@ extension on TranslationsEl {
 			'me.nextStep' => ({required Object name}) => 'επόμενο: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} για νέα επικοινωνία',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} άτομο', other: '${n} άτομα', ), 
+			'invite.menuTitle' => 'Προσκάλεσε φίλους',
+			'invite.menuSubtitle' => '1 μήνας Premium στον καθένα μετά την πρώτη του εβδομάδα',
+			'invite.renameWarning' => 'Αν το αλλάξεις, οι σύνδεσμοι πρόσκλησης που έχεις ήδη στείλει θα σταματήσουν να λειτουργούν.',
+			'invite.screen.title' => 'Προσκάλεσε φίλους',
+			'invite.screen.discipleTitle' => 'Προσκάλεσε έναν μαθητή',
+			'invite.screen.headline' => 'Φέρε τους αδελφούς και τις αδελφές σου',
+			'invite.screen.reward' => '1 μήνας Premium για σένα και για εκείνον, μόλις συμπληρώσει 7 αναφορές τον πρώτο του μήνα. Έως 12 μήνες δώρο τον χρόνο.',
+			'invite.screen.discipleHeadline' => 'Συνόδευσε έναν νέο μαθητή',
+			'invite.screen.discipleText' => 'Ο μελλοντικός μαθητής σου εγγράφεται με αυτόν τον σύνδεσμο: σου στέλνει αίτημα μαθητοποιού, που το αποδέχεσαι με ένα πάτημα. Μετά την πρώτη του εβδομάδα, ένας μήνας Premium για τον καθένα σας.',
+			'invite.screen.toDisciple' => 'Συνοδεύεις κάποιον; Στείλε τον σύνδεσμό σου ως μαθητοποιός',
+			'invite.screen.shareButton' => 'Κοινοποίηση του συνδέσμου μου',
+			'invite.screen.share' => ({required Object link}) => 'Σε προσκαλώ στο CMFI Connect, την εφαρμογή της κοινότητας για να καταγράφεις κάθε μέρα την πορεία σου με τον Θεό. Εγγράψου με τον σύνδεσμό μου: ${link}',
+			'invite.screen.discipleShare' => ({required Object link}) => 'Σε προσκαλώ στο CMFI Connect για να σε συνοδεύω στην πορεία σου με τον Θεό. Εγγράψου με αυτόν τον σύνδεσμο και διάλεξέ με ως μαθητοποιό σου: ${link}',
+			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} άτομο προσκλήθηκε', other: '${n} άτομα προσκλήθηκαν', ), 
+			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} ολοκλήρωσε την πρώτη του εβδομάδα', other: '${n} ολοκλήρωσαν την πρώτη τους εβδομάδα', ), 
+			'invite.screen.months' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} μήνας ελήφθη φέτος από ${max}', other: '${n} μήνες ελήφθησαν φέτος από ${max}', ), 
+			'invite.field.label' => 'Ποιος σε προσκάλεσε;',
+			'invite.field.hint' => 'το όνομα χρήστη του, π.χ. paul.ngono',
+			'invite.field.found' => ({required Object name}) => 'Πρόσκληση από ${name}',
+			'invite.field.unknown' => 'Το όνομα χρήστη δεν βρέθηκε',
+			'invite.field.disciple' => ({required Object name}) => 'Ο/Η ${name} γίνεται ο μαθητοποιός μου · θα βλέπει τις αναφορές μου',
+			'invite.field.request' => ({required Object name}) => 'Ο/Η ${name} θα λάβει το αίτημά σου.',
+			'invite.alreadyMember' => 'Έχεις ήδη λογαριασμό: αυτή η πρόσκληση είναι για νέα μέλη.',
 			'settings.analytics' => 'Βοήθησε να βελτιωθεί η εφαρμογή',
 			'settings.analyticsText' => 'Στατιστικά χρήσης, χωρίς το όνομά σου, τον αριθμό σου ή όσα γράφεις',
 			'settings.title' => 'Ρυθμίσεις',
@@ -7984,6 +9332,8 @@ extension on TranslationsEl {
 			'games.flightWon' => 'Ο στίχος μαθεύτηκε!',
 			'games.flightLost' => 'Η Zoé έχασε τις καρδιές της',
 			'games.flightLostText' => 'Δεν πειράζει: ο στίχος σε περιμένει. Δοκίμασε ξανά!',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightAgain' => 'Δοκίμασε ξανά',
 			'games.flightNext' => 'Άλλος στίχος',
 			'games.flightDone' => 'Τέλος',
@@ -7999,8 +9349,6 @@ extension on TranslationsEl {
 			'games.journey.places.6' => 'Η σκηνή του μαρτυρίου',
 			'games.journey.places.7' => 'Κάδης',
 			'games.journey.places.8' => 'Οι πεδιάδες του Μωάβ',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.9' => 'Ο Ιορδάνης',
 			'games.journey.places.10' => 'Ιεριχώ',
 			'games.journey.places.11' => 'Χαναάν',

@@ -47,6 +47,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$hu auth = _Translations$auth$hu._(_root);
 	@override late final _Translations$countries$hu countries = _Translations$countries$hu._(_root);
 	@override late final _Translations$nav$hu nav = _Translations$nav$hu._(_root);
+	@override late final _Translations$globalSearch$hu globalSearch = _Translations$globalSearch$hu._(_root);
 	@override late final _Translations$home$hu home = _Translations$home$hu._(_root);
 	@override late final _Translations$reports$hu reports = _Translations$reports$hu._(_root);
 	@override late final _Translations$reminder$hu reminder = _Translations$reminder$hu._(_root);
@@ -70,6 +71,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shortcuts$hu shortcuts = _Translations$shortcuts$hu._(_root);
 	@override late final _Translations$blocking$hu blocking = _Translations$blocking$hu._(_root);
 	@override late final _Translations$verses$hu verses = _Translations$verses$hu._(_root);
+	@override late final _Translations$bibleStudy$hu bibleStudy = _Translations$bibleStudy$hu._(_root);
 	@override late final _Translations$bible$hu bible = _Translations$bible$hu._(_root);
 	@override late final _Translations$profilePhoto$hu profilePhoto = _Translations$profilePhoto$hu._(_root);
 	@override late final _Translations$disciples$hu disciples = _Translations$disciples$hu._(_root);
@@ -82,6 +84,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$hu meditation = _Translations$meditation$hu._(_root);
 	@override late final _Translations$memorize$hu memorize = _Translations$memorize$hu._(_root);
 	@override late final _Translations$souls$hu souls = _Translations$souls$hu._(_root);
+	@override late final _Translations$finances$hu finances = _Translations$finances$hu._(_root);
 	@override late final _Translations$fasts$hu fasts = _Translations$fasts$hu._(_root);
 	@override late final _Translations$received$hu received = _Translations$received$hu._(_root);
 	@override late final _Translations$update$hu update = _Translations$update$hu._(_root);
@@ -89,6 +92,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$gamification$hu gamification = _Translations$gamification$hu._(_root);
 	@override late final _Translations$menu$hu menu = _Translations$menu$hu._(_root);
 	@override late final _Translations$me$hu me = _Translations$me$hu._(_root);
+	@override late final _Translations$invite$hu invite = _Translations$invite$hu._(_root);
 	@override late final _Translations$settings$hu settings = _Translations$settings$hu._(_root);
 	@override late final _Translations$reading$hu reading = _Translations$reading$hu._(_root);
 	@override late final _Translations$games$hu games = _Translations$games$hu._(_root);
@@ -108,6 +112,8 @@ class _Translations$app$hu extends Translations$app$fr {
 	@override String get tagline => 'Együtt növekedünk, nap mint nap.';
 	@override String get languageName => 'Magyar';
 	@override String shareInvite({required Object url}) => 'Töltsd le a CMFI Connect alkalmazást: ${url}';
+	@override String shareOnApp({required Object what}) => '${what} a CMFI Connectben';
+	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
 }
 
 // Path: common
@@ -254,6 +260,27 @@ class _Translations$nav$hu extends Translations$nav$fr {
 	@override String get bible => 'Biblia';
 	@override String get games => 'Játékok';
 	@override String get menu => 'Te';
+}
+
+// Path: globalSearch
+class _Translations$globalSearch$hu extends Translations$globalSearch$fr {
+	_Translations$globalSearch$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get open => 'Keresés';
+	@override String get hint => 'Ének, ige, tanítás…';
+	@override String get tip => 'Keress az egész alkalmazásban: énekek, Biblia, tanítások, dokumentumok, események, imatémák és oldalak.';
+	@override String get recent => 'Legutóbbi keresések';
+	@override String get clearRecent => 'Összes törlése';
+	@override String removeRecent({required Object query}) => '„${query}” eltávolítása';
+	@override String get all => 'Összes';
+	@override late final _Translations$globalSearch$kinds$hu kinds = _Translations$globalSearch$kinds$hu._(_root);
+	@override String get seeAll => 'Összes megtekintése';
+	@override String none({required Object query}) => 'Nincs találat erre: „${query}”.';
+	@override String get offline => 'Offline: ez a rész visszatér, ha lesz hálózat.';
+	@override String get offlineKept => 'Offline: csak a letöltött üzenetek.';
 }
 
 // Path: home
@@ -510,6 +537,11 @@ class _Translations$more$hu extends Translations$more$fr {
 		other: '${n} hálózat nélkül elmentett nap még nincs elküldve. Ha most kijelentkezel, el fognak veszni.',
 	);
 	@override String get logoutAnyway => 'Kijelentkezés';
+	@override String get logoutSyncTitle => 'Még nincs a fiókodban';
+	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
+		one: '${n} módosítás (Biblia, elmélkedések…) még nincs elmentve a fiókodba. A következő bejelentkezéskor küldjük el erről a telefonról.',
+		other: '${n} módosítás (Biblia, elmélkedések…) még nincs elmentve a fiókodba. A következő bejelentkezéskor küldjük el őket erről a telefonról.',
+	);
 	@override String get admin => 'Adminisztráció';
 	@override String get staff => 'Csapat és szerepkörök';
 	@override String get manageEvents => 'Események kezelése';
@@ -564,6 +596,7 @@ class _Translations$authorities$hu extends Translations$authorities$fr {
 	@override String makeMakerText({required Object name}) => '${name} értesítést kap.';
 	@override String makeMakerTextFormer({required Object name, required Object former}) => '${name} értesítést kap. ${former} továbbra is a vezetőid között marad.';
 	@override String madeMaker({required Object name}) => '${name} mostantól a tanítványozód.';
+	@override late final _Translations$authorities$financeSharing$hu financeSharing = _Translations$authorities$financeSharing$hu._(_root);
 }
 
 // Path: members
@@ -639,6 +672,7 @@ class _Translations$hymns$hu extends Translations$hymns$fr {
 	@override String get changeBook => 'Énekeskönyv váltása';
 	@override String get random => 'Véletlen';
 	@override late final _Translations$hymns$lyrics$hu lyrics = _Translations$hymns$lyrics$hu._(_root);
+	@override late final _Translations$hymns$audio$hu audio = _Translations$hymns$audio$hu._(_root);
 }
 
 // Path: comingSoon
@@ -1098,9 +1132,43 @@ class _Translations$verses$hu extends Translations$verses$fr {
 	@override String photoN({required Object n}) => '${n}. kép';
 	@override String colorN({required Object n}) => '${n}. szín';
 	@override String get ownPhoto => 'A te fotód';
+	@override String get youversionImages => 'YouVersion-képek';
+	@override String get youversionImage => 'YouVersion-kép';
+	@override String youversionImageN({required Object n}) => 'YouVersion-kép ${n}';
 	@override String get style => 'Stílus';
 	@override String get styleQuote => 'Idézet';
 	@override String get styleCard => 'Kártya';
+}
+
+// Path: bibleStudy
+class _Translations$bibleStudy$hu extends Translations$bibleStudy$fr {
+	_Translations$bibleStudy$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get study => 'Tanulmányozás';
+	@override String studyOf({required Object passage}) => 'Tanulmányozás · ${passage}';
+	@override String get dictionary => 'Szótár';
+	@override String get original => 'Görög és héber';
+	@override String get dictionaryTitle => 'Bibliai szótár';
+	@override String get dictionaryHint => 'Személy, hely, szó…';
+	@override String get dictionaryTip => 'Keress a Biblia egy személyére, helyére vagy szavára: Ábrahám, Jeruzsálem, kegyelem…';
+	@override String dictionaryNone({required Object query}) => 'Nincs találat a szótárban erre: „${query}”.';
+	@override String dictionaryOf({required Object word}) => 'Bibliai szótár: „${word}”';
+	@override String get noEntries => 'A szótárban nincs szócikk ezekről az igékről.';
+	@override String get inEnglish => 'A szócikkek egyelőre angolul vannak.';
+	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, közkincs), a Theographic Bible Metadata révén (CC BY-SA 4.0)';
+	@override String get hebrew => 'Héber';
+	@override String get greek => 'Görög';
+	@override String verseIn({required Object n, required Object language}) => '${n}. vers · ${language}';
+	@override String get noOriginal => 'Ehhez a vershez nincs eredeti szöveg.';
+	@override String get tapWord => 'Koppints egy szóra a jelentéséért.';
+	@override String get glossesInEnglish => 'A szó szerinti fordítás és a meghatározások angolul vannak.';
+	@override String get originalSource => 'Eredeti szöveg és elemzés: Berean Interlinear Bible (közkincs)';
+	@override String strong({required Object number}) => 'Strong ${number}';
+	@override String get lexiconMissing => 'A szótárban nincs szócikk erről a szóról.';
+	@override String get lexiconSource => 'Szótár: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)';
 }
 
 // Path: bible
@@ -1131,6 +1199,9 @@ class _Translations$bible$hu extends Translations$bible$fr {
 	);
 	@override String searchLimit({required Object n}) => 'Az első ${n} vers';
 	@override String get searchNeedsDownload => 'Ha az egész Bibliában szavakra szeretnél keresni, töltsd le. Igehelyet már most beírhatsz: „János 3,16”.';
+	@override String get searchThemes => 'Ebben a témában';
+	@override String get searchWords => 'Ezekkel a szavakkal';
+	@override String get searchThemesAll => 'Összes megtekintése';
 	@override String open({required Object reference}) => '${reference} megnyitása';
 	@override String get previous => 'Előző fejezet';
 	@override String get next => 'Következő fejezet';
@@ -1315,6 +1386,7 @@ class _Translations$disciples$hu extends Translations$disciples$fr {
 		one: '${n} nap jelentés nélkül',
 		other: '${n} nap jelentés nélkül',
 	);
+	@override late final _Translations$disciples$finances$hu finances = _Translations$disciples$finances$hu._(_root);
 }
 
 // Path: weekStory
@@ -1451,6 +1523,9 @@ class _Translations$yearStory$hu extends Translations$yearStory$fr {
 	@override String get goalsLead => 'A céljaid';
 	@override String get goalsReached => 'átlagosan teljesítve';
 	@override String bestMonth({required Object month, required Object percent}) => 'A legjobb hónapod: ${month} · ${percent}';
+	@override String get yearWordLead => 'Az éved szava';
+	@override late final _Translations$yearStory$yearWords$hu yearWords = _Translations$yearStory$yearWords$hu._(_root);
+	@override String yearWordGoals({required Object percent}) => 'A céljaid ${percent}-a elérve';
 	@override String get summaryTitle => 'Az évem Istennel';
 	@override String get statDays => 'nap kitöltve';
 	@override String statStreak({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
@@ -1697,11 +1772,16 @@ class _Translations$teachings$hu extends Translations$teachings$fr {
 	@override String minutes({required Object n}) => '${n} perc';
 	@override String hoursMinutes({required Object h, required Object m}) => '${h} ó ${m} p';
 	@override String left({required Object time}) => '${time} van hátra';
+	@override String get fresh => 'Új';
 	@override String get nowPlaying => 'Lejátszás';
 	@override String get resume => 'Folytatás';
 	@override String get editions => 'Alkalmak';
 	@override String get allOfCategory => 'Minden üzenet';
 	@override String backToShelves({required Object name}) => 'Vissza a(z) ${name} szakaszaihoz';
+	@override String shelvesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
+		one: '${n} rovat',
+		other: '${n} rovat',
+	);
 	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
 		one: '${n} alkalom',
 		other: '${n} alkalom',
@@ -1738,6 +1818,10 @@ class _Translations$teachings$hu extends Translations$teachings$fr {
 		other: 'A(z) ${n} üzenet a telefonodon van',
 	);
 	@override String get batchRemove => 'Eltávolítás';
+	@override String get batchShort => 'Letöltés';
+	@override String batchShortProgress({required Object done, required Object total}) => '${done} / ${total}';
+	@override String get batchOffline => 'Offline';
+	@override String get batchBusy => 'Egy másik letöltés folyamatban van';
 	@override String get batchRemoveTitle => 'Eltávolítod ezeket az üzeneteket a telefonodról?';
 	@override String batchRemoveText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
 		one: 'Hálózat nélkül már nem játszható le. Újra letöltheted.',
@@ -1797,6 +1881,7 @@ class _Translations$meditation$hu extends Translations$meditation$fr {
 	@override String get kept => 'Elmélkedés megtartva';
 	@override String get undone => 'Eltávolítva a jelentésedből';
 	@override String get empty => 'Az elmélkedéseid itt jelennek meg.';
+	@override String get openInBible => 'Megnyitás a Bibliában';
 }
 
 // Path: memorize
@@ -1967,6 +2052,146 @@ class _Translations$souls$hu extends Translations$souls$fr {
 	@override String get prayerTitle => 'Imádkozz egy lelkért';
 	@override String get prayerBody => 'Szánj egy pillanatot a mai személyért való imára.';
 	@override String get prayerChannel => 'Ima a lelkekért';
+}
+
+// Path: finances
+class _Translations$finances$hu extends Translations$finances$fr {
+	_Translations$finances$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get reminderTitle => 'Pénzügyi áttekintésed';
+	@override String get reminderBody => 'Véget ér a hónap: szánj rá két percet, hogy Isten előtt áttekintsd.';
+	@override String get reminderChannel => 'Havi pénzügyi áttekintés';
+	@override String get title => 'Pénzügyeim';
+	@override String get moreSubtitle => 'Tized, költségvetés, megtakarítás és adósságok';
+	@override String stepOf({required Object n, required Object total}) => '${n}. lépés / ${total}';
+	@override String get next => 'Tovább';
+	@override String get commit => 'Vállalom';
+	@override String get committed => 'A vállalásaid el vannak mentve. Isten erősítsen meg!';
+	@override String get stepGive => 'Adni Istennek';
+	@override String get giveIntro => 'Visszaadom Istennek, ami az Övé, minden jövedelmemből.';
+	@override String get tithe => 'Tizedet adok';
+	@override String get titheHint => 'Minden jövedelmem 10%-a';
+	@override String get offering => 'Adományt is adok';
+	@override String get offeringHint => 'A tizeden felül, ahogy Isten a szívemre helyezi';
+	@override String get verseGive => '„Hozzátok be a tizedet mind az én tárházamba… És próbáljatok meg engem ebben, azt mondja a Seregeknek Ura.”';
+	@override String get verseGiveRef => 'Malakiás 3:10';
+	@override String get stepSave => 'Megtakarítás';
+	@override String get saveIntro => 'Minden jövedelmem egy részét félreteszem.';
+	@override String get hasSavings => 'Már van megtakarításom';
+	@override String get savingsStart => 'Ma megtakarított összeg';
+	@override String get savingsTarget => 'Jövedelmem megtakarítandó része';
+	@override String get noTarget => 'Még nem';
+	@override String get verseSave => '„Kívánatos kincs és olaj van a bölcsnek lakásában; a bolond ember pedig elnyeli azt.”';
+	@override String get verseSaveRef => 'Példabeszédek 21:20';
+	@override String get stepDebts => 'Adósságok';
+	@override String get debtsIntro => 'Kijövök az adósságból, egyiket a másik után, a legkisebbel kezdve.';
+	@override String get inDebt => 'Jelenleg vannak adósságaim';
+	@override String get verseDebts => '„Senkinek semmivel ne tartozzatok, hanem csak azzal, hogy egymást szeressétek.”';
+	@override String get verseDebtsRef => 'Róma 13:8';
+	@override String get stepBudget => 'Költségvetés és pénznem';
+	@override String get budgetIntro => 'Minden hónapban megtervezem, mit fogok költeni, borítékról borítékra.';
+	@override String get budget => 'Minden hónapban költségvetést készítek';
+	@override String get currency => 'Pénznem';
+	@override String get currencyHint => 'Az első összegek rögzítése után már nem módosítható.';
+	@override String get invalidAmount => 'Adj meg egy érvényes összeget.';
+	@override late final _Translations$finances$envelopes$hu envelopes = _Translations$finances$envelopes$hu._(_root);
+	@override String percent({required Object n}) => '${n}%';
+	@override String get income => 'Jövedelem';
+	@override String get titheDue => 'E havi esedékes tized';
+	@override String get titheAhead => 'Tized: előre megadva';
+	@override String get titheGiven => 'Megadott tized';
+	@override String get offeringGiven => 'Adomány';
+	@override String get faithful => 'Hűséges a tizedben';
+	@override String left({required Object amount}) => '${amount} maradt';
+	@override String over({required Object amount}) => 'Túllépés: ${amount}';
+	@override String plannedTitle({required Object name}) => 'Tervezett: „${name}”';
+	@override String get plannedLabel => 'E hónapra tervezett összeg';
+	@override String get addEnvelope => 'Boríték hozzáadása';
+	@override String get envelopeName => 'Boríték neve';
+	@override String get savingsTitle => 'Megtakarítás';
+	@override String savedThisMonth({required Object percent}) => 'A jövedelmed ${percent}-a ebben a hónapban';
+	@override String savingsGoal({required Object percent}) => 'Cél: ${percent}';
+	@override String get savingsBalance => 'Összes megtakarítás';
+	@override String get entriesTitle => 'Tételek';
+	@override String get noEntries => 'Ebben a hónapban nincs tétel. Koppints a + gombra jövedelem, tized vagy kiadás rögzítéséhez.';
+	@override String get addEntry => 'Tétel rögzítése';
+	@override String get editEntry => 'Tétel szerkesztése';
+	@override String get amount => 'Összeg';
+	@override String get day => 'Nap';
+	@override String get envelope => 'Boríték';
+	@override String get note => 'Megjegyzés (nem kötelező)';
+	@override String get deleteEntry => 'Törlés';
+	@override String get deleteConfirm => 'Törlöd ezt a tételt?';
+	@override String get deleted => 'Tétel törölve';
+	@override String get added => 'Rögzítve!';
+	@override String get hide => 'Összegek elrejtése';
+	@override String get show => 'Összegek megjelenítése';
+	@override String lock({required Object method}) => 'Zárolás: ${method}';
+	@override String get lockedTitle => 'A pénzügyeid zárolva vannak';
+	@override String get unlock => 'Feloldás';
+	@override String get unlockReason => 'Pénzügyeid megnyitása';
+	@override String get reminder => 'Hó végi áttekintés emlékeztető';
+	@override String get commitments => 'Vállalásaim';
+	@override String get previousMonth => 'Előző hónap';
+	@override String get nextMonth => 'Következő hónap';
+	@override String get noEnvelope => 'Előbb adj hozzá egy borítékot.';
+	@override late final _Translations$finances$kinds$hu kinds = _Translations$finances$kinds$hu._(_root);
+	@override String get debtsTitle => 'Adósságok';
+	@override String get debtsLeft => 'Még visszafizetendő';
+	@override String nextDebt({required Object name}) => 'Következő visszafizetendő: ${name}';
+	@override String get noDebts => 'Nincs rögzített adósság. Isten tartson meg szabadnak!';
+	@override String get addDebt => 'Adósság hozzáadása';
+	@override String get editDebt => 'Adósság szerkesztése';
+	@override String get creditor => 'Kinek';
+	@override String get debtAmount => 'Kölcsönvett összeg';
+	@override String get startedOn => 'Mióta';
+	@override String get dueOn => 'Visszafizetés határideje';
+	@override String get noDueOn => 'Nincs dátum';
+	@override String get debtNote => 'Megjegyzés (nem kötelező)';
+	@override String get deleteDebt => 'Adósság törlése';
+	@override String get deleteDebtConfirm => 'Törlöd ezt az adósságot és a törlesztéseit?';
+	@override String get debtSaved => 'Adósság elmentve';
+	@override String get pay => 'Törlesztés rögzítése';
+	@override String payTitle({required Object name}) => 'Törlesztés neki: ${name}';
+	@override String get payLabel => 'Visszafizetett összeg';
+	@override String paid({required Object paid, required Object amount}) => '${paid} visszafizetve ebből: ${amount}';
+	@override String debtLeft({required Object amount}) => '${amount} maradt';
+	@override String dueBy({required Object date}) => 'Határidő: ${date}';
+	@override String closedDebts({required Object n}) => 'Rendezett (${n})';
+	@override String get debtClosed => 'Adósság rendezve! Dicsőség Istennek 🎉';
+	@override String get tooLarge => 'Ez több, mint amennyi még visszafizetendő.';
+	@override String get stepsTitle => '6 lépés az adósságból';
+	@override String stepsDone({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
+		one: '${n} / 6 lépés',
+		other: '${n} / 6 lépés',
+	);
+	@override late final _Translations$finances$debtSteps$hu debtSteps = _Translations$finances$debtSteps$hu._(_root);
+	@override String get flowTitle => 'Bevétel és kiadás';
+	@override String get flowIn => 'Be';
+	@override String get flowOut => 'Ki';
+	@override String get flowGiven => 'Istennek adva';
+	@override String get flowSpent => 'Elköltve';
+	@override String get flowSaved => 'Félretéve';
+	@override String get flowBalance => 'E hónapban maradt';
+	@override String get flowOver => 'Ebben a hónapban több ment ki, mint amennyi bejött.';
+	@override String flowPlanned({required Object amount}) => '/ ${amount} tervezett';
+	@override String get flowPlanHint => 'A terved félretesz összegeket, de semmit sem rögzít: koppints a „Havi tervem” egy sorára, hogy rögzítsd, mit adtál, költöttél vagy tettél félre.';
+	@override String get flowTrend => 'Utóbbi hónapok';
+	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: be ${incoming}, ki ${outgoing}';
+	@override String get titheDoneTitle => 'A teljes tized megadva!';
+	@override String get amen => 'Ámen';
+	@override late final _Translations$finances$report$hu report = _Translations$finances$report$hu._(_root);
+	@override String get seeReport => 'Havi összegzés megtekintése';
+	@override late final _Translations$finances$wisdom$hu wisdom = _Translations$finances$wisdom$hu._(_root);
+	@override late final _Translations$finances$categories$hu categories = _Translations$finances$categories$hu._(_root);
+	@override late final _Translations$finances$plan$hu plan = _Translations$finances$plan$hu._(_root);
+	@override late final _Translations$finances$envelopeForm$hu envelopeForm = _Translations$finances$envelopeForm$hu._(_root);
+	@override late final _Translations$finances$advice$hu advice = _Translations$finances$advice$hu._(_root);
+	@override late final _Translations$finances$categoryWords$hu categoryWords = _Translations$finances$categoryWords$hu._(_root);
+	@override late final _Translations$finances$export$hu export = _Translations$finances$export$hu._(_root);
 }
 
 // Path: fasts
@@ -2149,6 +2374,21 @@ class _Translations$me$hu extends Translations$me$fr {
 		one: '${n} személy',
 		other: '${n} személy',
 	);
+}
+
+// Path: invite
+class _Translations$invite$hu extends Translations$invite$fr {
+	_Translations$invite$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get menuTitle => 'Barátok meghívása';
+	@override String get menuSubtitle => '1 hónap Premium mindkettőtöknek az első hetük után';
+	@override String get renameWarning => 'Ha módosítod, a már elküldött meghívólinkjeid nem fognak működni.';
+	@override late final _Translations$invite$screen$hu screen = _Translations$invite$screen$hu._(_root);
+	@override late final _Translations$invite$field$hu field = _Translations$invite$field$hu._(_root);
+	@override String get alreadyMember => 'Már van fiókod: ez a meghívó új tagoknak szól.';
 }
 
 // Path: settings
@@ -2687,6 +2927,22 @@ class _Translations$auth$change$hu extends Translations$auth$change$fr {
 	@override String get wrongCurrent => 'A jelenlegi jelszó nem helyes.';
 }
 
+// Path: globalSearch.kinds
+class _Translations$globalSearch$kinds$hu extends Translations$globalSearch$kinds$fr {
+	_Translations$globalSearch$kinds$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get pages => 'Oldalak';
+	@override String get bible => 'Biblia';
+	@override String get hymns => 'Énekek';
+	@override String get teachings => 'Tanítások';
+	@override String get documents => 'Dokumentumok';
+	@override String get events => 'Események';
+	@override String get prayer => 'Imatémák';
+}
+
 // Path: reports.tabs
 class _Translations$reports$tabs$hu extends Translations$reports$tabs$fr {
 	_Translations$reports$tabs$hu._(TranslationsHu root) : this._root = root, super.internal(root);
@@ -2987,6 +3243,19 @@ class _Translations$authorities$sharing$hu extends Translations$authorities$shar
 	@override String off({required Object name}) => '${name} többé nem látja a jelentéseidet.';
 }
 
+// Path: authorities.financeSharing
+class _Translations$authorities$financeSharing$hu extends Translations$authorities$financeSharing$fr {
+	_Translations$authorities$financeSharing$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Pénzügyi összegzésem megosztása';
+	@override String help({required Object name}) => '${name} a hónapod összegzését százalékokban és igen/nem formában látja: soha nem lát összeget, kiadást vagy hitelezőt.';
+	@override String on({required Object name}) => 'A pénzügyi összegzésed meg van osztva vele: ${name}.';
+	@override String off({required Object name}) => '${name} már nem látja a pénzügyi összegzésedet.';
+}
+
 // Path: members.deleteAccount
 class _Translations$members$deleteAccount$hu extends Translations$members$deleteAccount$fr {
 	_Translations$members$deleteAccount$hu._(TranslationsHu root) : this._root = root, super.internal(root);
@@ -3117,6 +3386,22 @@ class _Translations$hymns$lyrics$hu extends Translations$hymns$lyrics$fr {
 	@override String get shareText => 'Szöveg megosztása';
 	@override String get copy => 'Másolás';
 	@override String reference({required Object number, required Object title}) => '— ${number}. ének, ${title}';
+}
+
+// Path: hymns.audio
+class _Translations$hymns$audio$hu extends Translations$hymns$audio$fr {
+	_Translations$hymns$audio$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get listen => 'Ének meghallgatása';
+	@override String get pause => 'Szünet';
+	@override String get resume => 'Folytatás';
+	@override String get stop => 'Lejátszás leállítása';
+	@override String get offline => 'Ez az ének még nem hallgatható meg hálózat nélkül. Ha egyszer meghallgattad, a telefonodon marad.';
+	@override String get hasAudio => 'Meghallgatható';
+	@override String get nowPlaying => 'Most szól';
 }
 
 // Path: events.tabs
@@ -3970,6 +4255,36 @@ class _Translations$bible$v2$hu extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$aroundPage$hu aroundPage = _Translations$bible$v2$aroundPage$hu._(_root);
 }
 
+// Path: disciples.finances
+class _Translations$disciples$finances$hu extends Translations$disciples$finances$fr {
+	_Translations$disciples$finances$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'A hónap pénzügyei';
+	@override String commitments({required Object list}) => 'Vállalások: ${list}';
+	@override String get budget => 'költségvetés';
+	@override String get tithe => 'tized';
+	@override String get offering => 'adomány';
+	@override String get separator => ', ';
+}
+
+// Path: yearStory.yearWords
+class _Translations$yearStory$yearWords$hu extends Translations$yearStory$yearWords$fr {
+	_Translations$yearStory$yearWords$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get faithfulness => 'Hűség';
+	@override String get prayer => 'Ima';
+	@override String get word => 'Az Ige';
+	@override String get consecration => 'Odaszánás';
+	@override String get perseverance => 'Kitartás';
+	@override String get beginning => 'Új kezdet';
+}
+
 // Path: seekFirst.shield
 class _Translations$seekFirst$shield$hu extends Translations$seekFirst$shield$fr {
 	_Translations$seekFirst$shield$hu._(TranslationsHu root) : this._root = root, super.internal(root);
@@ -4042,6 +4357,430 @@ class _Translations$souls$csv$hu extends Translations$souls$csv$fr {
 	@override String get stage => 'Szakasz';
 	@override String get next => 'Következő felkeresés';
 	@override String get notes => 'Jegyzetek';
+}
+
+// Path: finances.envelopes
+class _Translations$finances$envelopes$hu extends Translations$finances$envelopes$fr {
+	_Translations$finances$envelopes$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => 'Lakhatás';
+	@override String get food => 'Élelem';
+	@override String get transport => 'Közlekedés';
+	@override String get health => 'Egészség';
+	@override String get family => 'Család';
+	@override String get education => 'Oktatás';
+	@override String get other => 'Egyéb';
+	@override String get utilities => 'Számlák';
+	@override String get leisure => 'Kikapcsolódás';
+}
+
+// Path: finances.kinds
+class _Translations$finances$kinds$hu extends Translations$finances$kinds$fr {
+	_Translations$finances$kinds$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get income => 'Jövedelem';
+	@override String get tithe => 'Tized';
+	@override String get offering => 'Adomány';
+	@override String get expense => 'Kiadás';
+	@override String get saving => 'Megtakarítás';
+	@override String get withdrawal => 'Kivét';
+}
+
+// Path: finances.debtSteps
+class _Translations$finances$debtSteps$hu extends Translations$finances$debtSteps$fr {
+	_Translations$finances$debtSteps$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get list => 'Összes adósságom felsorolása';
+	@override String get pray => 'Imádkozni mindegyikért';
+	@override String get repent => 'Megtérni abból, ami idáig vezetett';
+	@override String get means => 'Imádkozni a visszafizetés eszközeiért';
+	@override String get plan => 'Megtervezni a törlesztéseket';
+	@override String get repay => 'Egyik adósságot a másik után visszafizetni';
+}
+
+// Path: finances.report
+class _Translations$finances$report$hu extends Translations$finances$report$fr {
+	_Translations$finances$report$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object month}) => '${month} összegzése';
+	@override String textTitle({required Object month}) => 'Pénzügyi összegzésem · ${month}';
+	@override String line({required Object label, required Object value}) => '${label}: ${value}';
+	@override String get given => 'Istennek adva';
+	@override String get faithful => 'Hűséges a tizedben';
+	@override String get offering => 'Adomány';
+	@override String get savings => 'Megtakarítás';
+	@override String get debts => 'Adósságok';
+	@override String get budget => 'Költségvetés betartva';
+	@override String get yes => 'igen';
+	@override String get no => 'nem';
+	@override String get noIncome => 'nincs jövedelem';
+	@override String get noBudget => 'nincs költségvetés';
+	@override String savedYes({required Object percent}) => 'igen (${percent})';
+	@override String get debtsDown => 'csökken';
+	@override String get debtsSame => 'ebben a hónapban nem volt törlesztés';
+	@override String get noDebt => 'nincs adósság';
+	@override String get income => 'Jövedelem';
+	@override String get tithe => 'Tized';
+	@override String get saved => 'Megtakarítva';
+	@override String get withAmounts => 'Összegekkel együtt';
+	@override String get withAmountsHint => 'Kikapcsolva csak a százalékok és az igen/nem válaszok kerülnek megosztásra.';
+	@override String get share => 'Megosztás';
+	@override String get asImage => 'Képként';
+	@override String get asText => 'Szövegként';
+	@override String get brand => 'CMFI Connect · Pénzügyeim';
+	@override String closed({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
+		one: '${n} rendezve',
+		other: '${n} rendezve',
+	);
+}
+
+// Path: finances.wisdom
+class _Translations$finances$wisdom$hu extends Translations$finances$wisdom$fr {
+	_Translations$finances$wisdom$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Pénzügyi bölcsesség';
+	@override String get intro => 'Bevált elvek a Bibliából és nagy szerzőktől, a saját szavainkkal: hűségesen adni, takarékoskodni, kijönni az adósságból és jól gazdálkodni.';
+	@override String get today => 'A nap elve';
+	@override String todayLine({required Object title}) => 'Ma: ${title}';
+	@override late final _Translations$finances$wisdom$themes$hu themes = _Translations$finances$wisdom$themes$hu._(_root);
+	@override String inspiredBy({required Object author}) => 'Ihlette: ${author}';
+	@override String get inApp => 'Az alkalmazásban';
+	@override String get source => 'Igék: Károli-fordítás';
+	@override List<String> get titles => [
+		'Minden Istené',
+		'Először Isten',
+		'Adj jókedvvel',
+		'Tégy félre rögtön Isten után',
+		'Tartalék a váratlanra',
+		'A kis összegek összeadódnak',
+		'Minden pénzérmének adj feladatot',
+		'Élj a lehetőségeid alatt',
+		'Nincs új adósság',
+		'A hógolyó',
+		'Megelégedés',
+		'Keress, takarékoskodj, adj',
+	];
+	@override List<String> get texts => [
+		'A pénzed nem a tiéd; te sáfárkodsz vele. Amit keresel, azt Isten bízta rád, és minden kiadás az Ő nevében hozott döntés. Gondosan bánni vele már maga is istentisztelet.',
+		'Azon a napon, amikor megjön a jövedelem, először a tizedet tedd félre, a lakbér előtt, a bevásárlás előtt. Amit először adunk, megmutatja, kiben bízunk; amit a maradékból adunk, az gyakran végül hiányzik.',
+		'Isten inkább a szívet nézi, mint az összeget. R. G. LeTourneau amerikai gyáros végül jövedelme 90%-át adta oda; szívesen mondogatta, hogy Isten lapátja nagyobb, mint az övé. Adj szabadon, ahogy vetni szokás.',
+		'A babiloni leggazdagabb ember első titka: abból, amit keresel, egy résznek nálad kell maradnia. Isten után tégy félre minden jövedelemből egy állandó részt, mielőtt költenél. Ami megmarad, elköltődik; ami félre van téve, gyarapszik.',
+		'Egy meghibásodás, egy betegség, egy temetés: a váratlan mindig eljön. Lépésről lépésre tégy félre egy hónapnyi kiadást, aztán hármat. Ezzel a tartalékkal a váratlan többé nem válik adóssággá.',
+		'„Óvakodj a kis kiadásoktól; egy kis lék is elsüllyeszti a nagy hajót” – írta Benjamin Franklin. Egy kávé minden nap, egy fölösleges előfizetés… és fordítva, egy kis összeg félretéve minden héten. Mindkettő összeadódik.',
+		'Mielőtt elkezdődik a hónap, adj feladatot minden pénzérmének: tized, megtakarítás, lakhatás, élelem… amíg semmi sem marad cél nélkül. A költségvetés nem börtön: előre, tiszta fejjel meghozott döntés.',
+		'A legtöbb jómódú ember egyszerűbben él, mint gondolnánk: kevesebbet költ, mint amennyit keres, hosszú ideig, anélkül hogy le akarna nyűgözni bárkit. Az életmódodat ne mások életmódjához igazítsd, hanem ahhoz, amit kaptál.',
+		'Aki kölcsönt vesz, a kölcsönadónak dolgozik. Kezdd azzal, hogy nem veszel fel új adósságot: se új hitel, se később fizetendő vásárlás. A gödörből nem úgy jutsz ki, hogy mélyebbre ásol.',
+		'Sorold fel az adósságaidat a legkisebbtől a legnagyobbig. Mindegyikre fizesd a minimumot, a többit pedig a legkisebbre. Ha az kifizetve, amit rá fordítottál, add hozzá a következőhöz: a hógolyó nő, és minden győzelem bátorít a következőre.',
+		'A megelégedés nem azt jelenti, hogy mindened megvan, hanem hogy békében vagy azzal, amit Isten ma ad. Jeremiah Burroughs „ritka ékszernek” nevezte: megszabadít a boldogságot ígérő vásárlásoktól, és megvéd az azt elrabló adósságoktól.',
+		'John Wesley három szabályban foglalta össze a pénz használatát: keress, amennyit csak tudsz, becsületesen; takaríts meg, amennyit csak tudsz, pazarlás nélkül; adj, amennyit csak tudsz. A szorgalmas munka táplálja a másik kettőt.',
+	];
+	@override List<String> get practices => [
+		'Rögzíts minden tételt: ez a sáfárod beszámolója.',
+		'Amint rögzítesz egy jövedelmet, megjelenik az esedékes tized: add meg minden más előtt.',
+		'Az adományaidat is rögzítsd: számítanak a havi összegzésben.',
+		'Állítsd be a megtakarítási célodat a „Vállalásaim” alatt, és minden félretett összeget rögzíts „Megtakarításként”.',
+		'Ez a tartalék legyen az első megtakarításod, és csak valódi vészhelyzetben nyúlj hozzá („Kivét”).',
+		'Nézd meg az „Elköltve” sort a „Bevétel és kiadás” alatt: a kis tételek adják a nagy összegeket.',
+		'A hónap elején adj minden borítéknak egy összeget; a következő hónap átveszi őket.',
+		'Tartsd az „E hónapban maradt” értéket nulla felett.',
+		'Az „Adósságok” alatt pipáld ki a 6 lépés elsőjét: „Összes adósságom felsorolása”.',
+		'Az „Adósságok” alatt a legkisebb az első: rögzítsd minden törlesztésedet.',
+		'Egy olyan vásárlás előtt, amely egyik borítékba sem tartozik, várj egy napot és imádkozz.',
+		'Minden hónapban nyisd meg az összegzésedet: adás, takarékosság és költés egy oldalon.',
+	];
+	@override List<String> get verses => [
+		'„Az Úré a föld és annak teljessége; a földkerekség és annak lakosai.”',
+		'„Tiszteld az Urat a te vagyonodból, és minden jövedelmed zsengéjéből…”',
+		'„Kiki amint eltökélte szívében, nem kedvetlenül, vagy kényszerítésből; mert a jókedvű adakozót szereti az Isten.”',
+		'„Kívánatos kincs és olaj van a bölcsnek lakásában; a bolond ember pedig elnyeli azt.”',
+		'„A hangyák nem erős nép, mégis nyárban gyűjtik meg az ő eledelöket…”',
+		'„Az álnoksággal szerzett vagyon megfogy; aki pedig kézzel gyűjt, öregbíti azt.”',
+		'„Mert ki az közületek, aki tornyot akarván építeni, előbb le nem ül és ki nem számítja a költséget, ha van-é mivel elvégeznie?”',
+		'„Monda pedig nékik: Vigyázzatok és őrizkedjetek a telhetetlenségtől; mert ha bővölködik is valaki, nem a vagyonában van az ő élete.”',
+		'„A gazdag a szegényeken uralkodik, és szolgája a kölcsönvevő a kölcsönadónak.”',
+		'„Kölcsönt vesz az istentelen és meg nem fizeti; az igaz pedig könyörül és ad.”',
+		'„Pedig nagy nyereség az istenfélelem megelégedéssel.”',
+		'„Szegénnyé lesz, aki csalárd kézzel munkálkodik; a szorgalmatosnak keze pedig gazdagít.”',
+	];
+	@override List<String> get refs => [
+		'Zsoltárok 24:1',
+		'Példabeszédek 3:9',
+		'2Korinthus 9:7',
+		'Példabeszédek 21:20',
+		'Példabeszédek 30:25',
+		'Példabeszédek 13:11',
+		'Lukács 14:28',
+		'Lukács 12:15',
+		'Példabeszédek 22:7',
+		'Zsoltárok 37:21',
+		'1Timóteus 6:6',
+		'Példabeszédek 10:4',
+	];
+}
+
+// Path: finances.categories
+class _Translations$finances$categories$hu extends Translations$finances$categories$fr {
+	_Translations$finances$categories$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => 'Lakhatás';
+	@override String get food => 'Élelem';
+	@override String get transport => 'Közlekedés';
+	@override String get utilities => 'Számlák';
+	@override String get health => 'Egészség';
+	@override String get education => 'Oktatás és gyerekek';
+	@override String get family => 'Család és támogatás';
+	@override String get clothing => 'Ruházat';
+	@override String get leisure => 'Kikapcsolódás és szabadidő';
+	@override String get other => 'Egyéb';
+}
+
+// Path: finances.plan
+class _Translations$finances$plan$hu extends Translations$finances$plan$fr {
+	_Translations$finances$plan$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Havi tervem';
+	@override String get noIncome => 'Rögzítsd a jövedelmedet: a terved magától kitöltődik.';
+	@override String get fixed => 'fix';
+	@override String toGive({required Object amount}) => 'Adandó: ${amount}';
+	@override String get given => 'Megadva';
+	@override String carried({required Object amount}) => 'ebből ${amount} áthozva';
+	@override String toSave({required Object amount}) => 'Félreteendő: ${amount}';
+	@override String get saved => 'Félretéve';
+	@override String get choosePercent => 'Válassz százalékot';
+	@override String get nothingPlanned => 'Ebben a hónapban nincs semmi tervezve';
+	@override String get paid => 'Kifizetve';
+	@override String get unassigned => 'Nincs elosztva';
+	@override String overIncome({required Object amount}) => 'A jövedelmednél ${amount} összeggel többet tervezel.';
+	@override String get advised => 'Javasolt terv';
+	@override String get aboveBenchmark => 'Az irányérték felett';
+	@override String get titheToGive => 'E hónapban adandó';
+	@override String get planned => 'Tervezett';
+	@override String get spent => 'Elköltve';
+	@override String get left => 'Maradt';
+	@override String note({required Object amount}) => '${amount} rögzítése';
+	@override String get noteAmount => 'Összeg rögzítése';
+	@override String get editEnvelope => 'Boríték szerkesztése';
+	@override String get changePercent => 'Százalék módosítása';
+	@override String get changeMonth => 'E havi összeg módosítása';
+	@override String get backToAuto => 'Vissza az automatikus összeghez';
+	@override String get adjustedHint => 'Az összeg csak erre a hónapra módosult';
+	@override String autoHint({required Object percent}) => 'A havi jövedelmed ${percent}-a';
+	@override String get fixedHint => 'Fix összeg minden hónapban';
+	@override String get manualHint => 'Kézzel tervezve, hónapról hónapra';
+	@override String get titheHint => 'Mindig a jövedelmed tizede';
+	@override String get offeringTitle => 'Adományod';
+	@override String get savingTitle => 'Megtakarításod';
+	@override String get percentLabel => 'A jövedelmed százaléka';
+	@override String percentWorth({required Object amount}) => 'vagyis ${amount} ebben a hónapban';
+	@override String get percentFromGoal => 'A jelentésed „Adományok” céljából javasolva';
+	@override String get percentInvalid => '0 és 100 között.';
+	@override String get percentSaved => 'Százalék elmentve';
+	@override String get monthSaved => 'Havi összeg elmentve';
+}
+
+// Path: finances.envelopeForm
+class _Translations$finances$envelopeForm$hu extends Translations$finances$envelopeForm$fr {
+	_Translations$finances$envelopeForm$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String menu({required Object name}) => '„${name}” beállításai';
+	@override String get edit => 'Szerkesztés';
+	@override String get remove => 'Törlés';
+	@override String get addTitle => 'Új boríték';
+	@override String get editTitle => 'Boríték szerkesztése';
+	@override String get nameRequired => 'Adj nevet a borítéknak.';
+	@override String get category => 'Kategória';
+	@override String get suggested => 'A név alapján javasolva';
+	@override String get share => 'Havonta tervezve';
+	@override String get sharePercent => 'a jövedelem %-a';
+	@override String get shareFixed => 'Fix összeg';
+	@override String get shareManual => 'Kézzel';
+	@override String get percentInvalid => '1 és 100 között.';
+	@override String get amountLabel => 'Összeg havonta';
+	@override String get manualHint => 'A tervezett összeget te írod be, hónapról hónapra.';
+	@override String get noIncomeWorth => 'Az összeg minden hónapban a jövedelmedet követi.';
+	@override String get archive => 'Boríték törlése';
+	@override String archiveConfirm({required Object name}) => 'Törlöd ezt: „${name}”?';
+	@override String get archiveText => 'A már rögzített kiadások a hónapjukban maradnak. Többé nem lesz felajánlva.';
+	@override String get archived => 'Boríték törölve';
+	@override String get saved => 'Boríték elmentve';
+	@override String get pastHint => 'A korábbi hónapok megtartják, amit terveztek.';
+}
+
+// Path: finances.advice
+class _Translations$finances$advice$hu extends Translations$finances$advice$fr {
+	_Translations$finances$advice$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String benchmarkMax({required Object percent}) => 'Irányérték: legfeljebb a jövedelmed ${percent}-a.';
+	@override String benchmarkRange({required Object low, required Object high}) => 'Irányérték: a jövedelmed ${low}–${high}-a.';
+	@override String benchmarkWants({required Object percent}) => 'Irányérték: legfeljebb ${percent} az összes vágyadra (kikapcsolódás, ruházat).';
+	@override String get benchmarkFood => 'Gyakran a jövedelem 10–15%-a; több, ha kicsi a jövedelem.';
+	@override String get sourceRamsey => 'Forrás: Ramsey Solutions.';
+	@override String get sourceHousing => 'Forrás: Ramsey Solutions. 30% felett egy háztartást „költségekkel túlterheltnek” neveznek (HUD-szabvány, Egyesült Államok).';
+	@override String get sourceWants => 'Forrás: E. Warren és A. Warren Tyagi 50/30/20-as szabálya, „All Your Worth” (2005).';
+	@override String get sourceFood => 'Általános irányérték, egyetlen forrás nélkül.';
+	@override String get disclaimer => 'Ezek többnyire észak-amerikai szerzők irányértékei: igazítsd őket a saját valóságodhoz.';
+	@override String get give => 'Adni';
+	@override String get save => 'Takarékoskodni';
+	@override String get live => 'Élni';
+	@override String benchmark({required Object percent}) => 'irányérték ${percent}';
+	@override String needsWants({required Object needs, required Object wants}) => 'Megélhetésre: ${needs} a szükségletekre, ${wants} a vágyakra (kikapcsolódás, ruházat).';
+	@override String get rule503020 => '50/30/20 irányérték: 50% a szükségletekre, 30% a vágyakra, 20% megtakarításra.';
+	@override String get rule101080 => '10 · 10 · 80 irányérték: adj 10%-ot, takaríts meg 10%-ot, élj 80%-ból.';
+	@override String saveMore({required Object percent}) => 'Kevesebb mint ${percent} megtakarítást tervezel: egy kis lépés is számít.';
+	@override String get understand => 'Irányértékek megértése';
+	@override String get offerTitle => 'Javasolt terv a jövedelmedhez?';
+	@override String get offerText => 'A jövedelmed elosztva a borítékjaid között, elismert irányértékek szerint. Alkalmazás előtt módosíthatod, amit szeretnél.';
+	@override String get offerSee => 'Javasolt terv megtekintése';
+	@override String get offerLater => 'Később';
+	@override String get advisedIntro => 'Egy mód a hónap teljes jövedelmének elosztására. Módosítsd, amit szeretnél, aztán alkalmazd.';
+	@override String get total => 'Összesen';
+	@override String over100({required Object percent}) => 'Az összeg 100% felett van: csökkentsd ${percent} értékkel.';
+	@override String get apply => 'Alkalmazás';
+	@override String get applied => 'Terv alkalmazva';
+	@override String get needIncome => 'A javasolt terv a hónap jövedelmét osztja el: előbb rögzítsd a sajátodat.';
+	@override String get noteIncome => 'Jövedelmem rögzítése';
+	@override String fixedKept({required Object amount}) => 'Megtartott fix összeg: ${amount}';
+	@override String percentFor({required Object name}) => 'Százalék: ${name}';
+}
+
+// Path: finances.categoryWords
+class _Translations$finances$categoryWords$hu extends Translations$finances$categoryWords$fr {
+	_Translations$finances$categoryWords$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override List<String> get housing => [
+		'lakbér',
+		'ház',
+		'lakás',
+		'albérlet',
+		'bérlet',
+		'jelzálog',
+		'otthon',
+		'rezsi',
+	];
+	@override List<String> get food => [
+		'étel',
+		'élelmiszer',
+		'bevásárlás',
+		'kaja',
+		'étkezés',
+		'piac',
+		'ennivaló',
+	];
+	@override List<String> get transport => [
+		'közlekedés',
+		'taxi',
+		'üzemanyag',
+		'benzin',
+		'jegy',
+		'bérletjegy',
+		'autó',
+		'busz',
+	];
+	@override List<String> get utilities => [
+		'számla',
+		'villany',
+		'áram',
+		'víz',
+		'telefon',
+		'internet',
+		'gáz',
+		'egyenleg',
+	];
+	@override List<String> get health => [
+		'egészség',
+		'gyógyszer',
+		'kórház',
+		'patika',
+		'gyógyszertár',
+		'orvos',
+	];
+	@override List<String> get education => [
+		'iskola',
+		'tandíj',
+		'oktatás',
+		'gyerek',
+		'gyerekek',
+		'könyvek',
+		'képzés',
+		'tanulmányok',
+	];
+	@override List<String> get family => [
+		'család',
+		'szülők',
+		'rokonok',
+		'támogatás',
+	];
+	@override List<String> get clothing => [
+		'ruha',
+		'ruházat',
+		'cipő',
+		'öltözet',
+	];
+	@override List<String> get leisure => [
+		'kirándulás',
+		'szabadidő',
+		'étterem',
+		'mozi',
+		'film',
+		'nyaralás',
+		'szabadság',
+		'szórakozás',
+	];
+}
+
+// Path: finances.export
+class _Translations$finances$export$hu extends Translations$finances$export$fr {
+	_Translations$finances$export$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Exportálás PDF-be';
+	@override String get tileText => 'Hét, hónap vagy év';
+	@override String get screenTitle => 'Mérlegem exportálása';
+	@override String get week => 'Hét';
+	@override String get month => 'Hónap';
+	@override String get year => 'Év';
+	@override String get previous => 'Előző időszak';
+	@override String get next => 'Következő időszak';
+	@override String get amountsHint => 'A PDF mindig tartalmazza az összegeidet: ez a te dokumentumod.';
+	@override String get missing => 'Az időszak egyik hónapját nem sikerült beolvasni. Próbáld újra, amikor van kapcsolatod.';
+	@override String get empty => 'Ebben az időszakban nincs tétel.';
+	@override String entriesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
+		one: '${n} tétel',
+		other: '${n} tétel',
+	);
+	@override late final _Translations$finances$export$doc$hu doc = _Translations$finances$export$doc$hu._(_root);
 }
 
 // Path: journey.groups
@@ -4251,6 +4990,52 @@ class _Translations$gamification$collective$hu extends Translations$gamification
 	);
 	@override String get noDisciples => 'Az utat együtt is járjuk: amikor tanítványokat kísérsz, a heti útjuk itt jelenik meg, nevek nélkül.';
 	@override String get anonymous => 'A csoport összesítése, nevek és rangsor nélkül.';
+}
+
+// Path: invite.screen
+class _Translations$invite$screen$hu extends Translations$invite$screen$fr {
+	_Translations$invite$screen$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Barátok meghívása';
+	@override String get discipleTitle => 'Tanítvány meghívása';
+	@override String get headline => 'Hozd el a testvéreidet';
+	@override String get reward => '1 hónap Premium neked és nekik is, amint az első hónapjukban kitöltöttek 7 jelentést. Évente legfeljebb 12 ajándék hónap.';
+	@override String get discipleHeadline => 'Járj együtt egy új tanítvánnyal';
+	@override String get discipleText => 'A leendő tanítványod ezzel a linkkel regisztrál: tanítványozói kérést küld neked, amelyet egy koppintással elfogadsz. Az első hete után egy hónap Premium mindkettőtöknek.';
+	@override String get toDisciple => 'Valakivel együtt jársz? Küldd el a tanítványozói linkedet';
+	@override String get shareButton => 'Linkem megosztása';
+	@override String share({required Object link}) => 'Meghívlak a CMFI Connectbe, a közösség alkalmazásába, amellyel minden nap rögzítheted az utadat Istennel. Regisztrálj a linkemmel: ${link}';
+	@override String discipleShare({required Object link}) => 'Meghívlak a CMFI Connectbe, hogy együtt járhassak veled Istennel. Regisztrálj ezzel a linkkel, és válassz engem tanítványozódnak: ${link}';
+	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
+		one: '${n} meghívott személy',
+		other: '${n} meghívott személy',
+	);
+	@override String active({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
+		one: '${n} teljesítette az első hetét',
+		other: '${n} teljesítette az első hetét',
+	);
+	@override String months({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
+		one: '${n} hónap kapva idén, legfeljebb ${max}',
+		other: '${n} hónap kapva idén, legfeljebb ${max}',
+	);
+}
+
+// Path: invite.field
+class _Translations$invite$field$hu extends Translations$invite$field$fr {
+	_Translations$invite$field$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Ki hívott meg?';
+	@override String get hint => 'a felhasználóneve, pl. paul.ngono';
+	@override String found({required Object name}) => 'Meghívó: ${name}';
+	@override String get unknown => 'Felhasználónév nem található';
+	@override String disciple({required Object name}) => '${name} lesz a tanítványozóm · látni fogja a jelentéseimet';
+	@override String request({required Object name}) => '${name} megkapja a kérésedet.';
 }
 
 // Path: games.journey
@@ -4794,6 +5579,42 @@ class _Translations$bible$v2$aroundPage$hu extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'Átismétlés';
 	@override String get learn => 'Kívülről tanulás';
+}
+
+// Path: finances.wisdom.themes
+class _Translations$finances$wisdom$themes$hu extends Translations$finances$wisdom$themes$fr {
+	_Translations$finances$wisdom$themes$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get all => 'Összes';
+	@override String get heart => 'A szív';
+	@override String get give => 'Adni';
+	@override String get save => 'Takarékoskodni';
+	@override String get spend => 'Költeni';
+	@override String get debt => 'Adósságok';
+}
+
+// Path: finances.export.doc
+class _Translations$finances$export$doc$hu extends Translations$finances$export$doc$fr {
+	_Translations$finances$export$doc$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Pénzügyi mérleg';
+	@override String get summary => 'Összegzés';
+	@override String get ztf => 'ZTF-lap · Pénzügyek';
+	@override String get plan => 'A terv és a valóság';
+	@override String get byEnvelope => 'Költés borítékonként';
+	@override String get savingsDebts => 'Megtakarítás és adósságok';
+	@override String get debtsRepaid => 'Visszafizetve az időszakban';
+	@override String get byMonth => 'Hónapról hónapra';
+	@override String get monthColumn => 'Hónap';
+	@override String get total => 'Összesen';
+	@override String get kind => 'Fajta';
+	@override String get detail => 'Részletek';
 }
 
 // Path: journey.steps.firstReport
@@ -5435,6 +6256,8 @@ extension on TranslationsHu {
 			'app.tagline' => 'Együtt növekedünk, nap mint nap.',
 			'app.languageName' => 'Magyar',
 			'app.shareInvite' => ({required Object url}) => 'Töltsd le a CMFI Connect alkalmazást: ${url}',
+			'app.shareOnApp' => ({required Object what}) => '${what} a CMFI Connectben',
+			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
 			'common.retry' => 'Újra',
 			'common.cancel' => 'Mégse',
 			'common.save' => 'Mentés',
@@ -5640,6 +6463,24 @@ extension on TranslationsHu {
 			'nav.bible' => 'Biblia',
 			'nav.games' => 'Játékok',
 			'nav.menu' => 'Te',
+			'globalSearch.open' => 'Keresés',
+			'globalSearch.hint' => 'Ének, ige, tanítás…',
+			'globalSearch.tip' => 'Keress az egész alkalmazásban: énekek, Biblia, tanítások, dokumentumok, események, imatémák és oldalak.',
+			'globalSearch.recent' => 'Legutóbbi keresések',
+			'globalSearch.clearRecent' => 'Összes törlése',
+			'globalSearch.removeRecent' => ({required Object query}) => '„${query}” eltávolítása',
+			'globalSearch.all' => 'Összes',
+			'globalSearch.kinds.pages' => 'Oldalak',
+			'globalSearch.kinds.bible' => 'Biblia',
+			'globalSearch.kinds.hymns' => 'Énekek',
+			'globalSearch.kinds.teachings' => 'Tanítások',
+			'globalSearch.kinds.documents' => 'Dokumentumok',
+			'globalSearch.kinds.events' => 'Események',
+			'globalSearch.kinds.prayer' => 'Imatémák',
+			'globalSearch.seeAll' => 'Összes megtekintése',
+			'globalSearch.none' => ({required Object query}) => 'Nincs találat erre: „${query}”.',
+			'globalSearch.offline' => 'Offline: ez a rész visszatér, ha lesz hálózat.',
+			'globalSearch.offlineKept' => 'Offline: csak a letöltött üzenetek.',
 			'home.greeting' => ({required Object name}) => 'Szia, ${name}!',
 			'home.greetingNoName' => 'Szia!',
 			'home.progress' => ({required Object filled, required Object total}) => '${filled} / ${total}',
@@ -5923,6 +6764,8 @@ extension on TranslationsHu {
 			'newItem.measuresKept' => 'Az, hogy mit mér, nem változik: a már kitöltött napok megtartják.',
 			'more.title' => 'Továbbiak',
 			'more.editProfile' => 'Profilom szerkesztése',
+			_ => null,
+		} ?? switch (path) {
 			'more.community' => 'Közösség',
 			'more.events' => 'Események',
 			'more.reports' => 'Napi jelentés',
@@ -5943,8 +6786,8 @@ extension on TranslationsHu {
 			'more.logoutPendingTitle' => 'Még el nem küldött napok',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} hálózat nélkül elmentett nap még nincs elküldve. Ha most kijelentkezel, elvész.', other: '${n} hálózat nélkül elmentett nap még nincs elküldve. Ha most kijelentkezel, el fognak veszni.', ), 
 			'more.logoutAnyway' => 'Kijelentkezés',
-			_ => null,
-		} ?? switch (path) {
+			'more.logoutSyncTitle' => 'Még nincs a fiókodban',
+			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} módosítás (Biblia, elmélkedések…) még nincs elmentve a fiókodba. A következő bejelentkezéskor küldjük el erről a telefonról.', other: '${n} módosítás (Biblia, elmélkedések…) még nincs elmentve a fiókodba. A következő bejelentkezéskor küldjük el őket erről a telefonról.', ), 
 			'more.admin' => 'Adminisztráció',
 			'more.staff' => 'Csapat és szerepkörök',
 			'more.manageEvents' => 'Események kezelése',
@@ -6008,6 +6851,10 @@ extension on TranslationsHu {
 			'authorities.makeMakerText' => ({required Object name}) => '${name} értesítést kap.',
 			'authorities.makeMakerTextFormer' => ({required Object name, required Object former}) => '${name} értesítést kap. ${former} továbbra is a vezetőid között marad.',
 			'authorities.madeMaker' => ({required Object name}) => '${name} mostantól a tanítványozód.',
+			'authorities.financeSharing.title' => 'Pénzügyi összegzésem megosztása',
+			'authorities.financeSharing.help' => ({required Object name}) => '${name} a hónapod összegzését százalékokban és igen/nem formában látja: soha nem lát összeget, kiadást vagy hitelezőt.',
+			'authorities.financeSharing.on' => ({required Object name}) => 'A pénzügyi összegzésed meg van osztva vele: ${name}.',
+			'authorities.financeSharing.off' => ({required Object name}) => '${name} már nem látja a pénzügyi összegzésedet.',
 			'members.username' => 'Felhasználónév',
 			'members.usernameHint' => 'keresztnev.vezeteknev',
 			'members.usernameHelp' => 'Így találnak meg téged a többi tagok.',
@@ -6122,6 +6969,13 @@ extension on TranslationsHu {
 			'hymns.lyrics.shareText' => 'Szöveg megosztása',
 			'hymns.lyrics.copy' => 'Másolás',
 			'hymns.lyrics.reference' => ({required Object number, required Object title}) => '— ${number}. ének, ${title}',
+			'hymns.audio.listen' => 'Ének meghallgatása',
+			'hymns.audio.pause' => 'Szünet',
+			'hymns.audio.resume' => 'Folytatás',
+			'hymns.audio.stop' => 'Lejátszás leállítása',
+			'hymns.audio.offline' => 'Ez az ének még nem hallgatható meg hálózat nélkül. Ha egyszer meghallgattad, a telefonodon marad.',
+			'hymns.audio.hasAudio' => 'Meghallgatható',
+			'hymns.audio.nowPlaying' => 'Most szól',
 			'comingSoon.badge' => 'Hamarosan',
 			'comingSoon.backHome' => 'Vissza a kezdőlapra',
 			'events.title' => 'Események',
@@ -6424,6 +7278,8 @@ extension on TranslationsHu {
 			'premium.end.dayTitle' => 'A Premiumod holnap lejár',
 			'premium.end.dayBody' => 'Hosszabbítsd meg most, hogy semmit se veszíts el: az új időszak a végéhez adódik.',
 			'premium.end.renewTitle' => 'A Premiumod hamarosan megújul',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => '${date} napján fizetési kérés érkezik a telefonodra: hagyd jóvá a PIN-kóddal, hogy folytathasd.',
 			'premium.nudge.title' => 'Kövesd nyomon az utadat',
 			'premium.nudge.text' => 'Az éved Istennel, a céljaid fejlődése és a kezdőképernyő-widget.',
@@ -6457,8 +7313,6 @@ extension on TranslationsHu {
 			'premium.welcome.statsText' => 'Hogyan fejlődnek, hétről hétre.',
 			'premium.welcome.offlineText' => 'Hallgasd az üzeneteket bárhol.',
 			'premium.welcome.supportText' => 'Az alkalmazás él és növekszik az egész közösségért.',
-			_ => null,
-		} ?? switch (path) {
 			'homeWidget.title' => 'Ma',
 			'homeWidget.done' => 'Kész',
 			'homeWidget.todo' => 'Kitöltendő',
@@ -6868,9 +7722,34 @@ extension on TranslationsHu {
 			'verses.photoN' => ({required Object n}) => '${n}. kép',
 			'verses.colorN' => ({required Object n}) => '${n}. szín',
 			'verses.ownPhoto' => 'A te fotód',
+			'verses.youversionImages' => 'YouVersion-képek',
+			'verses.youversionImage' => 'YouVersion-kép',
+			'verses.youversionImageN' => ({required Object n}) => 'YouVersion-kép ${n}',
 			'verses.style' => 'Stílus',
 			'verses.styleQuote' => 'Idézet',
 			'verses.styleCard' => 'Kártya',
+			'bibleStudy.study' => 'Tanulmányozás',
+			'bibleStudy.studyOf' => ({required Object passage}) => 'Tanulmányozás · ${passage}',
+			'bibleStudy.dictionary' => 'Szótár',
+			'bibleStudy.original' => 'Görög és héber',
+			'bibleStudy.dictionaryTitle' => 'Bibliai szótár',
+			'bibleStudy.dictionaryHint' => 'Személy, hely, szó…',
+			'bibleStudy.dictionaryTip' => 'Keress a Biblia egy személyére, helyére vagy szavára: Ábrahám, Jeruzsálem, kegyelem…',
+			'bibleStudy.dictionaryNone' => ({required Object query}) => 'Nincs találat a szótárban erre: „${query}”.',
+			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Bibliai szótár: „${word}”',
+			'bibleStudy.noEntries' => 'A szótárban nincs szócikk ezekről az igékről.',
+			'bibleStudy.inEnglish' => 'A szócikkek egyelőre angolul vannak.',
+			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, közkincs), a Theographic Bible Metadata révén (CC BY-SA 4.0)',
+			'bibleStudy.hebrew' => 'Héber',
+			'bibleStudy.greek' => 'Görög',
+			'bibleStudy.verseIn' => ({required Object n, required Object language}) => '${n}. vers · ${language}',
+			'bibleStudy.noOriginal' => 'Ehhez a vershez nincs eredeti szöveg.',
+			'bibleStudy.tapWord' => 'Koppints egy szóra a jelentéséért.',
+			'bibleStudy.glossesInEnglish' => 'A szó szerinti fordítás és a meghatározások angolul vannak.',
+			'bibleStudy.originalSource' => 'Eredeti szöveg és elemzés: Berean Interlinear Bible (közkincs)',
+			'bibleStudy.strong' => ({required Object number}) => 'Strong ${number}',
+			'bibleStudy.lexiconMissing' => 'A szótárban nincs szócikk erről a szóról.',
+			'bibleStudy.lexiconSource' => 'Szótár: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)',
 			'bible.title' => 'Biblia',
 			'bible.books' => 'Könyvek',
 			'bible.oldTestament' => 'Ószövetség',
@@ -6886,6 +7765,9 @@ extension on TranslationsHu {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} vers', other: '${n} vers', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Az első ${n} vers',
 			'bible.searchNeedsDownload' => 'Ha az egész Bibliában szavakra szeretnél keresni, töltsd le. Igehelyet már most beírhatsz: „János 3,16”.',
+			'bible.searchThemes' => 'Ebben a témában',
+			'bible.searchWords' => 'Ezekkel a szavakkal',
+			'bible.searchThemesAll' => 'Összes megtekintése',
 			'bible.open' => ({required Object reference}) => '${reference} megnyitása',
 			'bible.previous' => 'Előző fejezet',
 			'bible.next' => 'Következő fejezet',
@@ -6910,6 +7792,8 @@ extension on TranslationsHu {
 			'bible.highlights' => 'Kiemelt',
 			'bible.noFavorites' => 'Koppints egy versre, majd a „Mentés a Verseimbe” gombra, hogy itt megtaláld.',
 			'bible.noHighlights' => 'Koppints egy versre, majd egy színre a kiemeléshez.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.tapHint' => 'Koppints egy versre a kiemeléshez, mentéshez, másoláshoz vagy megosztáshoz.',
 			'bible.highlight' => ({required Object color}) => 'Kiemelés (${color})',
 			'bible.colors.yellow' => 'sárga',
@@ -6971,8 +7855,6 @@ extension on TranslationsHu {
 			'bible.listen.previousChapter' => 'Előző fejezet',
 			'bible.listen.nextChapter' => 'Következő fejezet',
 			'bible.listen.play' => 'Lejátszás',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.pause' => 'Szünet',
 			'bible.listen.creditHint' => 'A Trésorsonore weboldalának megnyitása',
 			'bible.listen.progress' => 'A fejezet előrehaladása',
@@ -7215,6 +8097,12 @@ extension on TranslationsHu {
 			'disciples.withGoals' => ({required Object items, required Object percent}) => '${items} · célok ${percent} %',
 			'disciples.noReportDay' => ({required Object date}) => '${date} · nincs jelentés',
 			'disciples.noReportDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} nap jelentés nélkül', other: '${n} nap jelentés nélkül', ), 
+			'disciples.finances.title' => 'A hónap pénzügyei',
+			'disciples.finances.commitments' => ({required Object list}) => 'Vállalások: ${list}',
+			'disciples.finances.budget' => 'költségvetés',
+			'disciples.finances.tithe' => 'tized',
+			'disciples.finances.offering' => 'adomány',
+			'disciples.finances.separator' => ', ',
 			'weekStory.title' => 'A heted Istennel',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} – ${to}',
 			'weekStory.intro' => 'Tekints vissza arra, amit ezen a héten az Úrral éltél át.',
@@ -7279,6 +8167,14 @@ extension on TranslationsHu {
 			'yearStory.goalsLead' => 'A céljaid',
 			'yearStory.goalsReached' => 'átlagosan teljesítve',
 			'yearStory.bestMonth' => ({required Object month, required Object percent}) => 'A legjobb hónapod: ${month} · ${percent}',
+			'yearStory.yearWordLead' => 'Az éved szava',
+			'yearStory.yearWords.faithfulness' => 'Hűség',
+			'yearStory.yearWords.prayer' => 'Ima',
+			'yearStory.yearWords.word' => 'Az Ige',
+			'yearStory.yearWords.consecration' => 'Odaszánás',
+			'yearStory.yearWords.perseverance' => 'Kitartás',
+			'yearStory.yearWords.beginning' => 'Új kezdet',
+			'yearStory.yearWordGoals' => ({required Object percent}) => 'A céljaid ${percent}-a elérve',
 			'yearStory.summaryTitle' => 'Az évem Istennel',
 			'yearStory.statDays' => 'nap kitöltve',
 			'yearStory.statStreak' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'nap egymás után, a rekordod', other: 'nap egymás után, a rekordod', ), 
@@ -7410,6 +8306,8 @@ extension on TranslationsHu {
 			'biblePlan.customDays' => 'Napok száma',
 			'biblePlan.customDaysHint' => '1-től 730 napig',
 			'biblePlan.endsOn' => ({required Object date}) => 'Vége: ${date}',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'A terv kezdete: ${date}.',
 			'biblePlan.start' => 'Terv indítása',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => '${day}. nap a ${total}-ból',
@@ -7477,16 +8375,16 @@ extension on TranslationsHu {
 			'teachings.minutes' => ({required Object n}) => '${n} perc',
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} ó ${m} p',
 			'teachings.left' => ({required Object time}) => '${time} van hátra',
+			'teachings.fresh' => 'Új',
 			'teachings.nowPlaying' => 'Lejátszás',
 			'teachings.resume' => 'Folytatás',
 			'teachings.editions' => 'Alkalmak',
 			'teachings.allOfCategory' => 'Minden üzenet',
 			'teachings.backToShelves' => ({required Object name}) => 'Vissza a(z) ${name} szakaszaihoz',
+			'teachings.shelvesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} rovat', other: '${n} rovat', ), 
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} alkalom', other: '${n} alkalom', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${name} üzenetének megtekintése', other: '${name} mind a(z) ${n} üzenetének megtekintése', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'Még 1 üzenet, ezen az alkalmon kívül', other: 'Még ${n} üzenet, ezen az alkalmon kívül', ), 
-			_ => null,
-		} ?? switch (path) {
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'Üzenet letöltése', other: 'A(z) ${n} üzenet letöltése', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'A hiányzó üzenet letöltése', other: 'A(z) ${n} hiányzó üzenet letöltése', ), 
 			'teachings.batchTitle' => 'Megtartod a telefonodon?',
@@ -7496,6 +8394,10 @@ extension on TranslationsHu {
 			'teachings.batchStop' => 'Leállítás',
 			'teachings.batchKept' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'Ez az üzenet a telefonodon van', other: 'A(z) ${n} üzenet a telefonodon van', ), 
 			'teachings.batchRemove' => 'Eltávolítás',
+			'teachings.batchShort' => 'Letöltés',
+			'teachings.batchShortProgress' => ({required Object done, required Object total}) => '${done} / ${total}',
+			'teachings.batchOffline' => 'Offline',
+			'teachings.batchBusy' => 'Egy másik letöltés folyamatban van',
 			'teachings.batchRemoveTitle' => 'Eltávolítod ezeket az üzeneteket a telefonodról?',
 			'teachings.batchRemoveText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'Hálózat nélkül már nem játszható le. Újra letöltheted.', other: 'A(z) ${n} üzenet hálózat nélkül már nem játszható le. Újra letöltheted őket.', ), 
 			'teachings.sizeMb' => ({required Object n}) => '${n} MB',
@@ -7532,6 +8434,7 @@ extension on TranslationsHu {
 			'meditation.kept' => 'Elmélkedés megtartva',
 			'meditation.undone' => 'Eltávolítva a jelentésedből',
 			'meditation.empty' => 'Az elmélkedéseid itt jelennek meg.',
+			'meditation.openInBible' => 'Megnyitás a Bibliában',
 			'memorize.title' => 'Memorizálás',
 			'memorize.subtitle' => 'Rejtsd el az Igét a szívedben',
 			'memorize.toReview' => 'Átismétlendő',
@@ -7658,6 +8561,432 @@ extension on TranslationsHu {
 			'souls.prayerTitle' => 'Imádkozz egy lelkért',
 			'souls.prayerBody' => 'Szánj egy pillanatot a mai személyért való imára.',
 			'souls.prayerChannel' => 'Ima a lelkekért',
+			'finances.reminderTitle' => 'Pénzügyi áttekintésed',
+			'finances.reminderBody' => 'Véget ér a hónap: szánj rá két percet, hogy Isten előtt áttekintsd.',
+			'finances.reminderChannel' => 'Havi pénzügyi áttekintés',
+			'finances.title' => 'Pénzügyeim',
+			'finances.moreSubtitle' => 'Tized, költségvetés, megtakarítás és adósságok',
+			'finances.stepOf' => ({required Object n, required Object total}) => '${n}. lépés / ${total}',
+			'finances.next' => 'Tovább',
+			'finances.commit' => 'Vállalom',
+			'finances.committed' => 'A vállalásaid el vannak mentve. Isten erősítsen meg!',
+			'finances.stepGive' => 'Adni Istennek',
+			'finances.giveIntro' => 'Visszaadom Istennek, ami az Övé, minden jövedelmemből.',
+			'finances.tithe' => 'Tizedet adok',
+			'finances.titheHint' => 'Minden jövedelmem 10%-a',
+			'finances.offering' => 'Adományt is adok',
+			'finances.offeringHint' => 'A tizeden felül, ahogy Isten a szívemre helyezi',
+			'finances.verseGive' => '„Hozzátok be a tizedet mind az én tárházamba… És próbáljatok meg engem ebben, azt mondja a Seregeknek Ura.”',
+			'finances.verseGiveRef' => 'Malakiás 3:10',
+			'finances.stepSave' => 'Megtakarítás',
+			'finances.saveIntro' => 'Minden jövedelmem egy részét félreteszem.',
+			'finances.hasSavings' => 'Már van megtakarításom',
+			'finances.savingsStart' => 'Ma megtakarított összeg',
+			'finances.savingsTarget' => 'Jövedelmem megtakarítandó része',
+			'finances.noTarget' => 'Még nem',
+			'finances.verseSave' => '„Kívánatos kincs és olaj van a bölcsnek lakásában; a bolond ember pedig elnyeli azt.”',
+			'finances.verseSaveRef' => 'Példabeszédek 21:20',
+			'finances.stepDebts' => 'Adósságok',
+			'finances.debtsIntro' => 'Kijövök az adósságból, egyiket a másik után, a legkisebbel kezdve.',
+			'finances.inDebt' => 'Jelenleg vannak adósságaim',
+			'finances.verseDebts' => '„Senkinek semmivel ne tartozzatok, hanem csak azzal, hogy egymást szeressétek.”',
+			'finances.verseDebtsRef' => 'Róma 13:8',
+			'finances.stepBudget' => 'Költségvetés és pénznem',
+			'finances.budgetIntro' => 'Minden hónapban megtervezem, mit fogok költeni, borítékról borítékra.',
+			'finances.budget' => 'Minden hónapban költségvetést készítek',
+			'finances.currency' => 'Pénznem',
+			'finances.currencyHint' => 'Az első összegek rögzítése után már nem módosítható.',
+			'finances.invalidAmount' => 'Adj meg egy érvényes összeget.',
+			'finances.envelopes.housing' => 'Lakhatás',
+			'finances.envelopes.food' => 'Élelem',
+			'finances.envelopes.transport' => 'Közlekedés',
+			'finances.envelopes.health' => 'Egészség',
+			'finances.envelopes.family' => 'Család',
+			'finances.envelopes.education' => 'Oktatás',
+			'finances.envelopes.other' => 'Egyéb',
+			'finances.envelopes.utilities' => 'Számlák',
+			'finances.envelopes.leisure' => 'Kikapcsolódás',
+			'finances.percent' => ({required Object n}) => '${n}%',
+			'finances.income' => 'Jövedelem',
+			'finances.titheDue' => 'E havi esedékes tized',
+			'finances.titheAhead' => 'Tized: előre megadva',
+			'finances.titheGiven' => 'Megadott tized',
+			'finances.offeringGiven' => 'Adomány',
+			'finances.faithful' => 'Hűséges a tizedben',
+			'finances.left' => ({required Object amount}) => '${amount} maradt',
+			'finances.over' => ({required Object amount}) => 'Túllépés: ${amount}',
+			'finances.plannedTitle' => ({required Object name}) => 'Tervezett: „${name}”',
+			'finances.plannedLabel' => 'E hónapra tervezett összeg',
+			'finances.addEnvelope' => 'Boríték hozzáadása',
+			'finances.envelopeName' => 'Boríték neve',
+			'finances.savingsTitle' => 'Megtakarítás',
+			'finances.savedThisMonth' => ({required Object percent}) => 'A jövedelmed ${percent}-a ebben a hónapban',
+			'finances.savingsGoal' => ({required Object percent}) => 'Cél: ${percent}',
+			'finances.savingsBalance' => 'Összes megtakarítás',
+			'finances.entriesTitle' => 'Tételek',
+			'finances.noEntries' => 'Ebben a hónapban nincs tétel. Koppints a + gombra jövedelem, tized vagy kiadás rögzítéséhez.',
+			'finances.addEntry' => 'Tétel rögzítése',
+			'finances.editEntry' => 'Tétel szerkesztése',
+			'finances.amount' => 'Összeg',
+			'finances.day' => 'Nap',
+			'finances.envelope' => 'Boríték',
+			'finances.note' => 'Megjegyzés (nem kötelező)',
+			'finances.deleteEntry' => 'Törlés',
+			'finances.deleteConfirm' => 'Törlöd ezt a tételt?',
+			'finances.deleted' => 'Tétel törölve',
+			'finances.added' => 'Rögzítve!',
+			'finances.hide' => 'Összegek elrejtése',
+			'finances.show' => 'Összegek megjelenítése',
+			'finances.lock' => ({required Object method}) => 'Zárolás: ${method}',
+			'finances.lockedTitle' => 'A pénzügyeid zárolva vannak',
+			'finances.unlock' => 'Feloldás',
+			'finances.unlockReason' => 'Pénzügyeid megnyitása',
+			'finances.reminder' => 'Hó végi áttekintés emlékeztető',
+			'finances.commitments' => 'Vállalásaim',
+			'finances.previousMonth' => 'Előző hónap',
+			'finances.nextMonth' => 'Következő hónap',
+			'finances.noEnvelope' => 'Előbb adj hozzá egy borítékot.',
+			'finances.kinds.income' => 'Jövedelem',
+			'finances.kinds.tithe' => 'Tized',
+			'finances.kinds.offering' => 'Adomány',
+			'finances.kinds.expense' => 'Kiadás',
+			'finances.kinds.saving' => 'Megtakarítás',
+			'finances.kinds.withdrawal' => 'Kivét',
+			'finances.debtsTitle' => 'Adósságok',
+			'finances.debtsLeft' => 'Még visszafizetendő',
+			'finances.nextDebt' => ({required Object name}) => 'Következő visszafizetendő: ${name}',
+			'finances.noDebts' => 'Nincs rögzített adósság. Isten tartson meg szabadnak!',
+			'finances.addDebt' => 'Adósság hozzáadása',
+			'finances.editDebt' => 'Adósság szerkesztése',
+			'finances.creditor' => 'Kinek',
+			'finances.debtAmount' => 'Kölcsönvett összeg',
+			'finances.startedOn' => 'Mióta',
+			'finances.dueOn' => 'Visszafizetés határideje',
+			'finances.noDueOn' => 'Nincs dátum',
+			'finances.debtNote' => 'Megjegyzés (nem kötelező)',
+			'finances.deleteDebt' => 'Adósság törlése',
+			'finances.deleteDebtConfirm' => 'Törlöd ezt az adósságot és a törlesztéseit?',
+			'finances.debtSaved' => 'Adósság elmentve',
+			'finances.pay' => 'Törlesztés rögzítése',
+			'finances.payTitle' => ({required Object name}) => 'Törlesztés neki: ${name}',
+			'finances.payLabel' => 'Visszafizetett összeg',
+			'finances.paid' => ({required Object paid, required Object amount}) => '${paid} visszafizetve ebből: ${amount}',
+			'finances.debtLeft' => ({required Object amount}) => '${amount} maradt',
+			'finances.dueBy' => ({required Object date}) => 'Határidő: ${date}',
+			'finances.closedDebts' => ({required Object n}) => 'Rendezett (${n})',
+			'finances.debtClosed' => 'Adósság rendezve! Dicsőség Istennek 🎉',
+			'finances.tooLarge' => 'Ez több, mint amennyi még visszafizetendő.',
+			'finances.stepsTitle' => '6 lépés az adósságból',
+			'finances.stepsDone' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} / 6 lépés', other: '${n} / 6 lépés', ), 
+			'finances.debtSteps.list' => 'Összes adósságom felsorolása',
+			'finances.debtSteps.pray' => 'Imádkozni mindegyikért',
+			'finances.debtSteps.repent' => 'Megtérni abból, ami idáig vezetett',
+			'finances.debtSteps.means' => 'Imádkozni a visszafizetés eszközeiért',
+			'finances.debtSteps.plan' => 'Megtervezni a törlesztéseket',
+			'finances.debtSteps.repay' => 'Egyik adósságot a másik után visszafizetni',
+			'finances.flowTitle' => 'Bevétel és kiadás',
+			'finances.flowIn' => 'Be',
+			'finances.flowOut' => 'Ki',
+			'finances.flowGiven' => 'Istennek adva',
+			'finances.flowSpent' => 'Elköltve',
+			'finances.flowSaved' => 'Félretéve',
+			'finances.flowBalance' => 'E hónapban maradt',
+			'finances.flowOver' => 'Ebben a hónapban több ment ki, mint amennyi bejött.',
+			'finances.flowPlanned' => ({required Object amount}) => '/ ${amount} tervezett',
+			'finances.flowPlanHint' => 'A terved félretesz összegeket, de semmit sem rögzít: koppints a „Havi tervem” egy sorára, hogy rögzítsd, mit adtál, költöttél vagy tettél félre.',
+			'finances.flowTrend' => 'Utóbbi hónapok',
+			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: be ${incoming}, ki ${outgoing}',
+			'finances.titheDoneTitle' => 'A teljes tized megadva!',
+			'finances.amen' => 'Ámen',
+			'finances.report.title' => ({required Object month}) => '${month} összegzése',
+			'finances.report.textTitle' => ({required Object month}) => 'Pénzügyi összegzésem · ${month}',
+			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
+			'finances.report.given' => 'Istennek adva',
+			'finances.report.faithful' => 'Hűséges a tizedben',
+			'finances.report.offering' => 'Adomány',
+			'finances.report.savings' => 'Megtakarítás',
+			'finances.report.debts' => 'Adósságok',
+			'finances.report.budget' => 'Költségvetés betartva',
+			'finances.report.yes' => 'igen',
+			'finances.report.no' => 'nem',
+			'finances.report.noIncome' => 'nincs jövedelem',
+			'finances.report.noBudget' => 'nincs költségvetés',
+			'finances.report.savedYes' => ({required Object percent}) => 'igen (${percent})',
+			'finances.report.debtsDown' => 'csökken',
+			'finances.report.debtsSame' => 'ebben a hónapban nem volt törlesztés',
+			'finances.report.noDebt' => 'nincs adósság',
+			'finances.report.income' => 'Jövedelem',
+			'finances.report.tithe' => 'Tized',
+			'finances.report.saved' => 'Megtakarítva',
+			'finances.report.withAmounts' => 'Összegekkel együtt',
+			'finances.report.withAmountsHint' => 'Kikapcsolva csak a százalékok és az igen/nem válaszok kerülnek megosztásra.',
+			'finances.report.share' => 'Megosztás',
+			'finances.report.asImage' => 'Képként',
+			'finances.report.asText' => 'Szövegként',
+			'finances.report.brand' => 'CMFI Connect · Pénzügyeim',
+			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} rendezve', other: '${n} rendezve', ), 
+			'finances.seeReport' => 'Havi összegzés megtekintése',
+			'finances.wisdom.title' => 'Pénzügyi bölcsesség',
+			'finances.wisdom.intro' => 'Bevált elvek a Bibliából és nagy szerzőktől, a saját szavainkkal: hűségesen adni, takarékoskodni, kijönni az adósságból és jól gazdálkodni.',
+			'finances.wisdom.today' => 'A nap elve',
+			'finances.wisdom.todayLine' => ({required Object title}) => 'Ma: ${title}',
+			'finances.wisdom.themes.all' => 'Összes',
+			'finances.wisdom.themes.heart' => 'A szív',
+			'finances.wisdom.themes.give' => 'Adni',
+			'finances.wisdom.themes.save' => 'Takarékoskodni',
+			'finances.wisdom.themes.spend' => 'Költeni',
+			'finances.wisdom.themes.debt' => 'Adósságok',
+			'finances.wisdom.inspiredBy' => ({required Object author}) => 'Ihlette: ${author}',
+			'finances.wisdom.inApp' => 'Az alkalmazásban',
+			'finances.wisdom.source' => 'Igék: Károli-fordítás',
+			'finances.wisdom.titles.0' => 'Minden Istené',
+			'finances.wisdom.titles.1' => 'Először Isten',
+			'finances.wisdom.titles.2' => 'Adj jókedvvel',
+			'finances.wisdom.titles.3' => 'Tégy félre rögtön Isten után',
+			'finances.wisdom.titles.4' => 'Tartalék a váratlanra',
+			'finances.wisdom.titles.5' => 'A kis összegek összeadódnak',
+			'finances.wisdom.titles.6' => 'Minden pénzérmének adj feladatot',
+			'finances.wisdom.titles.7' => 'Élj a lehetőségeid alatt',
+			'finances.wisdom.titles.8' => 'Nincs új adósság',
+			'finances.wisdom.titles.9' => 'A hógolyó',
+			'finances.wisdom.titles.10' => 'Megelégedés',
+			'finances.wisdom.titles.11' => 'Keress, takarékoskodj, adj',
+			'finances.wisdom.texts.0' => 'A pénzed nem a tiéd; te sáfárkodsz vele. Amit keresel, azt Isten bízta rád, és minden kiadás az Ő nevében hozott döntés. Gondosan bánni vele már maga is istentisztelet.',
+			'finances.wisdom.texts.1' => 'Azon a napon, amikor megjön a jövedelem, először a tizedet tedd félre, a lakbér előtt, a bevásárlás előtt. Amit először adunk, megmutatja, kiben bízunk; amit a maradékból adunk, az gyakran végül hiányzik.',
+			'finances.wisdom.texts.2' => 'Isten inkább a szívet nézi, mint az összeget. R. G. LeTourneau amerikai gyáros végül jövedelme 90%-át adta oda; szívesen mondogatta, hogy Isten lapátja nagyobb, mint az övé. Adj szabadon, ahogy vetni szokás.',
+			'finances.wisdom.texts.3' => 'A babiloni leggazdagabb ember első titka: abból, amit keresel, egy résznek nálad kell maradnia. Isten után tégy félre minden jövedelemből egy állandó részt, mielőtt költenél. Ami megmarad, elköltődik; ami félre van téve, gyarapszik.',
+			'finances.wisdom.texts.4' => 'Egy meghibásodás, egy betegség, egy temetés: a váratlan mindig eljön. Lépésről lépésre tégy félre egy hónapnyi kiadást, aztán hármat. Ezzel a tartalékkal a váratlan többé nem válik adóssággá.',
+			'finances.wisdom.texts.5' => '„Óvakodj a kis kiadásoktól; egy kis lék is elsüllyeszti a nagy hajót” – írta Benjamin Franklin. Egy kávé minden nap, egy fölösleges előfizetés… és fordítva, egy kis összeg félretéve minden héten. Mindkettő összeadódik.',
+			'finances.wisdom.texts.6' => 'Mielőtt elkezdődik a hónap, adj feladatot minden pénzérmének: tized, megtakarítás, lakhatás, élelem… amíg semmi sem marad cél nélkül. A költségvetés nem börtön: előre, tiszta fejjel meghozott döntés.',
+			'finances.wisdom.texts.7' => 'A legtöbb jómódú ember egyszerűbben él, mint gondolnánk: kevesebbet költ, mint amennyit keres, hosszú ideig, anélkül hogy le akarna nyűgözni bárkit. Az életmódodat ne mások életmódjához igazítsd, hanem ahhoz, amit kaptál.',
+			'finances.wisdom.texts.8' => 'Aki kölcsönt vesz, a kölcsönadónak dolgozik. Kezdd azzal, hogy nem veszel fel új adósságot: se új hitel, se később fizetendő vásárlás. A gödörből nem úgy jutsz ki, hogy mélyebbre ásol.',
+			'finances.wisdom.texts.9' => 'Sorold fel az adósságaidat a legkisebbtől a legnagyobbig. Mindegyikre fizesd a minimumot, a többit pedig a legkisebbre. Ha az kifizetve, amit rá fordítottál, add hozzá a következőhöz: a hógolyó nő, és minden győzelem bátorít a következőre.',
+			'finances.wisdom.texts.10' => 'A megelégedés nem azt jelenti, hogy mindened megvan, hanem hogy békében vagy azzal, amit Isten ma ad. Jeremiah Burroughs „ritka ékszernek” nevezte: megszabadít a boldogságot ígérő vásárlásoktól, és megvéd az azt elrabló adósságoktól.',
+			'finances.wisdom.texts.11' => 'John Wesley három szabályban foglalta össze a pénz használatát: keress, amennyit csak tudsz, becsületesen; takaríts meg, amennyit csak tudsz, pazarlás nélkül; adj, amennyit csak tudsz. A szorgalmas munka táplálja a másik kettőt.',
+			'finances.wisdom.practices.0' => 'Rögzíts minden tételt: ez a sáfárod beszámolója.',
+			'finances.wisdom.practices.1' => 'Amint rögzítesz egy jövedelmet, megjelenik az esedékes tized: add meg minden más előtt.',
+			'finances.wisdom.practices.2' => 'Az adományaidat is rögzítsd: számítanak a havi összegzésben.',
+			'finances.wisdom.practices.3' => 'Állítsd be a megtakarítási célodat a „Vállalásaim” alatt, és minden félretett összeget rögzíts „Megtakarításként”.',
+			'finances.wisdom.practices.4' => 'Ez a tartalék legyen az első megtakarításod, és csak valódi vészhelyzetben nyúlj hozzá („Kivét”).',
+			'finances.wisdom.practices.5' => 'Nézd meg az „Elköltve” sort a „Bevétel és kiadás” alatt: a kis tételek adják a nagy összegeket.',
+			'finances.wisdom.practices.6' => 'A hónap elején adj minden borítéknak egy összeget; a következő hónap átveszi őket.',
+			'finances.wisdom.practices.7' => 'Tartsd az „E hónapban maradt” értéket nulla felett.',
+			'finances.wisdom.practices.8' => 'Az „Adósságok” alatt pipáld ki a 6 lépés elsőjét: „Összes adósságom felsorolása”.',
+			'finances.wisdom.practices.9' => 'Az „Adósságok” alatt a legkisebb az első: rögzítsd minden törlesztésedet.',
+			'finances.wisdom.practices.10' => 'Egy olyan vásárlás előtt, amely egyik borítékba sem tartozik, várj egy napot és imádkozz.',
+			'finances.wisdom.practices.11' => 'Minden hónapban nyisd meg az összegzésedet: adás, takarékosság és költés egy oldalon.',
+			'finances.wisdom.verses.0' => '„Az Úré a föld és annak teljessége; a földkerekség és annak lakosai.”',
+			'finances.wisdom.verses.1' => '„Tiszteld az Urat a te vagyonodból, és minden jövedelmed zsengéjéből…”',
+			'finances.wisdom.verses.2' => '„Kiki amint eltökélte szívében, nem kedvetlenül, vagy kényszerítésből; mert a jókedvű adakozót szereti az Isten.”',
+			'finances.wisdom.verses.3' => '„Kívánatos kincs és olaj van a bölcsnek lakásában; a bolond ember pedig elnyeli azt.”',
+			'finances.wisdom.verses.4' => '„A hangyák nem erős nép, mégis nyárban gyűjtik meg az ő eledelöket…”',
+			'finances.wisdom.verses.5' => '„Az álnoksággal szerzett vagyon megfogy; aki pedig kézzel gyűjt, öregbíti azt.”',
+			'finances.wisdom.verses.6' => '„Mert ki az közületek, aki tornyot akarván építeni, előbb le nem ül és ki nem számítja a költséget, ha van-é mivel elvégeznie?”',
+			'finances.wisdom.verses.7' => '„Monda pedig nékik: Vigyázzatok és őrizkedjetek a telhetetlenségtől; mert ha bővölködik is valaki, nem a vagyonában van az ő élete.”',
+			'finances.wisdom.verses.8' => '„A gazdag a szegényeken uralkodik, és szolgája a kölcsönvevő a kölcsönadónak.”',
+			'finances.wisdom.verses.9' => '„Kölcsönt vesz az istentelen és meg nem fizeti; az igaz pedig könyörül és ad.”',
+			'finances.wisdom.verses.10' => '„Pedig nagy nyereség az istenfélelem megelégedéssel.”',
+			'finances.wisdom.verses.11' => '„Szegénnyé lesz, aki csalárd kézzel munkálkodik; a szorgalmatosnak keze pedig gazdagít.”',
+			'finances.wisdom.refs.0' => 'Zsoltárok 24:1',
+			'finances.wisdom.refs.1' => 'Példabeszédek 3:9',
+			'finances.wisdom.refs.2' => '2Korinthus 9:7',
+			'finances.wisdom.refs.3' => 'Példabeszédek 21:20',
+			'finances.wisdom.refs.4' => 'Példabeszédek 30:25',
+			'finances.wisdom.refs.5' => 'Példabeszédek 13:11',
+			'finances.wisdom.refs.6' => 'Lukács 14:28',
+			'finances.wisdom.refs.7' => 'Lukács 12:15',
+			'finances.wisdom.refs.8' => 'Példabeszédek 22:7',
+			'finances.wisdom.refs.9' => 'Zsoltárok 37:21',
+			'finances.wisdom.refs.10' => '1Timóteus 6:6',
+			'finances.wisdom.refs.11' => 'Példabeszédek 10:4',
+			'finances.categories.housing' => 'Lakhatás',
+			'finances.categories.food' => 'Élelem',
+			'finances.categories.transport' => 'Közlekedés',
+			'finances.categories.utilities' => 'Számlák',
+			'finances.categories.health' => 'Egészség',
+			'finances.categories.education' => 'Oktatás és gyerekek',
+			'finances.categories.family' => 'Család és támogatás',
+			'finances.categories.clothing' => 'Ruházat',
+			'finances.categories.leisure' => 'Kikapcsolódás és szabadidő',
+			'finances.categories.other' => 'Egyéb',
+			'finances.plan.title' => 'Havi tervem',
+			'finances.plan.noIncome' => 'Rögzítsd a jövedelmedet: a terved magától kitöltődik.',
+			'finances.plan.fixed' => 'fix',
+			'finances.plan.toGive' => ({required Object amount}) => 'Adandó: ${amount}',
+			'finances.plan.given' => 'Megadva',
+			'finances.plan.carried' => ({required Object amount}) => 'ebből ${amount} áthozva',
+			'finances.plan.toSave' => ({required Object amount}) => 'Félreteendő: ${amount}',
+			'finances.plan.saved' => 'Félretéve',
+			'finances.plan.choosePercent' => 'Válassz százalékot',
+			'finances.plan.nothingPlanned' => 'Ebben a hónapban nincs semmi tervezve',
+			'finances.plan.paid' => 'Kifizetve',
+			_ => null,
+		} ?? switch (path) {
+			'finances.plan.unassigned' => 'Nincs elosztva',
+			'finances.plan.overIncome' => ({required Object amount}) => 'A jövedelmednél ${amount} összeggel többet tervezel.',
+			'finances.plan.advised' => 'Javasolt terv',
+			'finances.plan.aboveBenchmark' => 'Az irányérték felett',
+			'finances.plan.titheToGive' => 'E hónapban adandó',
+			'finances.plan.planned' => 'Tervezett',
+			'finances.plan.spent' => 'Elköltve',
+			'finances.plan.left' => 'Maradt',
+			'finances.plan.note' => ({required Object amount}) => '${amount} rögzítése',
+			'finances.plan.noteAmount' => 'Összeg rögzítése',
+			'finances.plan.editEnvelope' => 'Boríték szerkesztése',
+			'finances.plan.changePercent' => 'Százalék módosítása',
+			'finances.plan.changeMonth' => 'E havi összeg módosítása',
+			'finances.plan.backToAuto' => 'Vissza az automatikus összeghez',
+			'finances.plan.adjustedHint' => 'Az összeg csak erre a hónapra módosult',
+			'finances.plan.autoHint' => ({required Object percent}) => 'A havi jövedelmed ${percent}-a',
+			'finances.plan.fixedHint' => 'Fix összeg minden hónapban',
+			'finances.plan.manualHint' => 'Kézzel tervezve, hónapról hónapra',
+			'finances.plan.titheHint' => 'Mindig a jövedelmed tizede',
+			'finances.plan.offeringTitle' => 'Adományod',
+			'finances.plan.savingTitle' => 'Megtakarításod',
+			'finances.plan.percentLabel' => 'A jövedelmed százaléka',
+			'finances.plan.percentWorth' => ({required Object amount}) => 'vagyis ${amount} ebben a hónapban',
+			'finances.plan.percentFromGoal' => 'A jelentésed „Adományok” céljából javasolva',
+			'finances.plan.percentInvalid' => '0 és 100 között.',
+			'finances.plan.percentSaved' => 'Százalék elmentve',
+			'finances.plan.monthSaved' => 'Havi összeg elmentve',
+			'finances.envelopeForm.menu' => ({required Object name}) => '„${name}” beállításai',
+			'finances.envelopeForm.edit' => 'Szerkesztés',
+			'finances.envelopeForm.remove' => 'Törlés',
+			'finances.envelopeForm.addTitle' => 'Új boríték',
+			'finances.envelopeForm.editTitle' => 'Boríték szerkesztése',
+			'finances.envelopeForm.nameRequired' => 'Adj nevet a borítéknak.',
+			'finances.envelopeForm.category' => 'Kategória',
+			'finances.envelopeForm.suggested' => 'A név alapján javasolva',
+			'finances.envelopeForm.share' => 'Havonta tervezve',
+			'finances.envelopeForm.sharePercent' => 'a jövedelem %-a',
+			'finances.envelopeForm.shareFixed' => 'Fix összeg',
+			'finances.envelopeForm.shareManual' => 'Kézzel',
+			'finances.envelopeForm.percentInvalid' => '1 és 100 között.',
+			'finances.envelopeForm.amountLabel' => 'Összeg havonta',
+			'finances.envelopeForm.manualHint' => 'A tervezett összeget te írod be, hónapról hónapra.',
+			'finances.envelopeForm.noIncomeWorth' => 'Az összeg minden hónapban a jövedelmedet követi.',
+			'finances.envelopeForm.archive' => 'Boríték törlése',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => 'Törlöd ezt: „${name}”?',
+			'finances.envelopeForm.archiveText' => 'A már rögzített kiadások a hónapjukban maradnak. Többé nem lesz felajánlva.',
+			'finances.envelopeForm.archived' => 'Boríték törölve',
+			'finances.envelopeForm.saved' => 'Boríték elmentve',
+			'finances.envelopeForm.pastHint' => 'A korábbi hónapok megtartják, amit terveztek.',
+			'finances.advice.benchmarkMax' => ({required Object percent}) => 'Irányérték: legfeljebb a jövedelmed ${percent}-a.',
+			'finances.advice.benchmarkRange' => ({required Object low, required Object high}) => 'Irányérték: a jövedelmed ${low}–${high}-a.',
+			'finances.advice.benchmarkWants' => ({required Object percent}) => 'Irányérték: legfeljebb ${percent} az összes vágyadra (kikapcsolódás, ruházat).',
+			'finances.advice.benchmarkFood' => 'Gyakran a jövedelem 10–15%-a; több, ha kicsi a jövedelem.',
+			'finances.advice.sourceRamsey' => 'Forrás: Ramsey Solutions.',
+			'finances.advice.sourceHousing' => 'Forrás: Ramsey Solutions. 30% felett egy háztartást „költségekkel túlterheltnek” neveznek (HUD-szabvány, Egyesült Államok).',
+			'finances.advice.sourceWants' => 'Forrás: E. Warren és A. Warren Tyagi 50/30/20-as szabálya, „All Your Worth” (2005).',
+			'finances.advice.sourceFood' => 'Általános irányérték, egyetlen forrás nélkül.',
+			'finances.advice.disclaimer' => 'Ezek többnyire észak-amerikai szerzők irányértékei: igazítsd őket a saját valóságodhoz.',
+			'finances.advice.give' => 'Adni',
+			'finances.advice.save' => 'Takarékoskodni',
+			'finances.advice.live' => 'Élni',
+			'finances.advice.benchmark' => ({required Object percent}) => 'irányérték ${percent}',
+			'finances.advice.needsWants' => ({required Object needs, required Object wants}) => 'Megélhetésre: ${needs} a szükségletekre, ${wants} a vágyakra (kikapcsolódás, ruházat).',
+			'finances.advice.rule503020' => '50/30/20 irányérték: 50% a szükségletekre, 30% a vágyakra, 20% megtakarításra.',
+			'finances.advice.rule101080' => '10 · 10 · 80 irányérték: adj 10%-ot, takaríts meg 10%-ot, élj 80%-ból.',
+			'finances.advice.saveMore' => ({required Object percent}) => 'Kevesebb mint ${percent} megtakarítást tervezel: egy kis lépés is számít.',
+			'finances.advice.understand' => 'Irányértékek megértése',
+			'finances.advice.offerTitle' => 'Javasolt terv a jövedelmedhez?',
+			'finances.advice.offerText' => 'A jövedelmed elosztva a borítékjaid között, elismert irányértékek szerint. Alkalmazás előtt módosíthatod, amit szeretnél.',
+			'finances.advice.offerSee' => 'Javasolt terv megtekintése',
+			'finances.advice.offerLater' => 'Később',
+			'finances.advice.advisedIntro' => 'Egy mód a hónap teljes jövedelmének elosztására. Módosítsd, amit szeretnél, aztán alkalmazd.',
+			'finances.advice.total' => 'Összesen',
+			'finances.advice.over100' => ({required Object percent}) => 'Az összeg 100% felett van: csökkentsd ${percent} értékkel.',
+			'finances.advice.apply' => 'Alkalmazás',
+			'finances.advice.applied' => 'Terv alkalmazva',
+			'finances.advice.needIncome' => 'A javasolt terv a hónap jövedelmét osztja el: előbb rögzítsd a sajátodat.',
+			'finances.advice.noteIncome' => 'Jövedelmem rögzítése',
+			'finances.advice.fixedKept' => ({required Object amount}) => 'Megtartott fix összeg: ${amount}',
+			'finances.advice.percentFor' => ({required Object name}) => 'Százalék: ${name}',
+			'finances.categoryWords.housing.0' => 'lakbér',
+			'finances.categoryWords.housing.1' => 'ház',
+			'finances.categoryWords.housing.2' => 'lakás',
+			'finances.categoryWords.housing.3' => 'albérlet',
+			'finances.categoryWords.housing.4' => 'bérlet',
+			'finances.categoryWords.housing.5' => 'jelzálog',
+			'finances.categoryWords.housing.6' => 'otthon',
+			'finances.categoryWords.housing.7' => 'rezsi',
+			'finances.categoryWords.food.0' => 'étel',
+			'finances.categoryWords.food.1' => 'élelmiszer',
+			'finances.categoryWords.food.2' => 'bevásárlás',
+			'finances.categoryWords.food.3' => 'kaja',
+			'finances.categoryWords.food.4' => 'étkezés',
+			'finances.categoryWords.food.5' => 'piac',
+			'finances.categoryWords.food.6' => 'ennivaló',
+			'finances.categoryWords.transport.0' => 'közlekedés',
+			'finances.categoryWords.transport.1' => 'taxi',
+			'finances.categoryWords.transport.2' => 'üzemanyag',
+			'finances.categoryWords.transport.3' => 'benzin',
+			'finances.categoryWords.transport.4' => 'jegy',
+			'finances.categoryWords.transport.5' => 'bérletjegy',
+			'finances.categoryWords.transport.6' => 'autó',
+			'finances.categoryWords.transport.7' => 'busz',
+			'finances.categoryWords.utilities.0' => 'számla',
+			'finances.categoryWords.utilities.1' => 'villany',
+			'finances.categoryWords.utilities.2' => 'áram',
+			'finances.categoryWords.utilities.3' => 'víz',
+			'finances.categoryWords.utilities.4' => 'telefon',
+			'finances.categoryWords.utilities.5' => 'internet',
+			'finances.categoryWords.utilities.6' => 'gáz',
+			'finances.categoryWords.utilities.7' => 'egyenleg',
+			'finances.categoryWords.health.0' => 'egészség',
+			'finances.categoryWords.health.1' => 'gyógyszer',
+			'finances.categoryWords.health.2' => 'kórház',
+			'finances.categoryWords.health.3' => 'patika',
+			'finances.categoryWords.health.4' => 'gyógyszertár',
+			'finances.categoryWords.health.5' => 'orvos',
+			'finances.categoryWords.education.0' => 'iskola',
+			'finances.categoryWords.education.1' => 'tandíj',
+			'finances.categoryWords.education.2' => 'oktatás',
+			'finances.categoryWords.education.3' => 'gyerek',
+			'finances.categoryWords.education.4' => 'gyerekek',
+			'finances.categoryWords.education.5' => 'könyvek',
+			'finances.categoryWords.education.6' => 'képzés',
+			'finances.categoryWords.education.7' => 'tanulmányok',
+			'finances.categoryWords.family.0' => 'család',
+			'finances.categoryWords.family.1' => 'szülők',
+			'finances.categoryWords.family.2' => 'rokonok',
+			'finances.categoryWords.family.3' => 'támogatás',
+			'finances.categoryWords.clothing.0' => 'ruha',
+			'finances.categoryWords.clothing.1' => 'ruházat',
+			'finances.categoryWords.clothing.2' => 'cipő',
+			'finances.categoryWords.clothing.3' => 'öltözet',
+			'finances.categoryWords.leisure.0' => 'kirándulás',
+			'finances.categoryWords.leisure.1' => 'szabadidő',
+			'finances.categoryWords.leisure.2' => 'étterem',
+			'finances.categoryWords.leisure.3' => 'mozi',
+			'finances.categoryWords.leisure.4' => 'film',
+			'finances.categoryWords.leisure.5' => 'nyaralás',
+			'finances.categoryWords.leisure.6' => 'szabadság',
+			'finances.categoryWords.leisure.7' => 'szórakozás',
+			'finances.export.title' => 'Exportálás PDF-be',
+			'finances.export.tileText' => 'Hét, hónap vagy év',
+			'finances.export.screenTitle' => 'Mérlegem exportálása',
+			'finances.export.week' => 'Hét',
+			'finances.export.month' => 'Hónap',
+			'finances.export.year' => 'Év',
+			'finances.export.previous' => 'Előző időszak',
+			'finances.export.next' => 'Következő időszak',
+			'finances.export.amountsHint' => 'A PDF mindig tartalmazza az összegeidet: ez a te dokumentumod.',
+			'finances.export.missing' => 'Az időszak egyik hónapját nem sikerült beolvasni. Próbáld újra, amikor van kapcsolatod.',
+			'finances.export.empty' => 'Ebben az időszakban nincs tétel.',
+			'finances.export.entriesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} tétel', other: '${n} tétel', ), 
+			'finances.export.doc.title' => 'Pénzügyi mérleg',
+			'finances.export.doc.summary' => 'Összegzés',
+			'finances.export.doc.ztf' => 'ZTF-lap · Pénzügyek',
+			'finances.export.doc.plan' => 'A terv és a valóság',
+			'finances.export.doc.byEnvelope' => 'Költés borítékonként',
+			'finances.export.doc.savingsDebts' => 'Megtakarítás és adósságok',
+			'finances.export.doc.debtsRepaid' => 'Visszafizetve az időszakban',
+			'finances.export.doc.byMonth' => 'Hónapról hónapra',
+			'finances.export.doc.monthColumn' => 'Hónap',
+			'finances.export.doc.total' => 'Összesen',
+			'finances.export.doc.kind' => 'Fajta',
+			'finances.export.doc.detail' => 'Részletek',
 			'fasts.title' => 'Böjtjeim',
 			'fasts.intro' => 'Válaszd el magad Istennek: válaszd ki a böjtöd és azt, hogy miért böjtölsz. Minden megtartott nap beleszámít a jelentésedbe.',
 			'fasts.moreSubtitle' => 'Teljes vagy részleges böjt, naponta számolva',
@@ -7843,6 +9172,29 @@ extension on TranslationsHu {
 			'me.nextStep' => ({required Object name}) => 'következő: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} újra felkeresendő',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} személy', other: '${n} személy', ), 
+			'invite.menuTitle' => 'Barátok meghívása',
+			'invite.menuSubtitle' => '1 hónap Premium mindkettőtöknek az első hetük után',
+			'invite.renameWarning' => 'Ha módosítod, a már elküldött meghívólinkjeid nem fognak működni.',
+			'invite.screen.title' => 'Barátok meghívása',
+			'invite.screen.discipleTitle' => 'Tanítvány meghívása',
+			'invite.screen.headline' => 'Hozd el a testvéreidet',
+			'invite.screen.reward' => '1 hónap Premium neked és nekik is, amint az első hónapjukban kitöltöttek 7 jelentést. Évente legfeljebb 12 ajándék hónap.',
+			'invite.screen.discipleHeadline' => 'Járj együtt egy új tanítvánnyal',
+			'invite.screen.discipleText' => 'A leendő tanítványod ezzel a linkkel regisztrál: tanítványozói kérést küld neked, amelyet egy koppintással elfogadsz. Az első hete után egy hónap Premium mindkettőtöknek.',
+			'invite.screen.toDisciple' => 'Valakivel együtt jársz? Küldd el a tanítványozói linkedet',
+			'invite.screen.shareButton' => 'Linkem megosztása',
+			'invite.screen.share' => ({required Object link}) => 'Meghívlak a CMFI Connectbe, a közösség alkalmazásába, amellyel minden nap rögzítheted az utadat Istennel. Regisztrálj a linkemmel: ${link}',
+			'invite.screen.discipleShare' => ({required Object link}) => 'Meghívlak a CMFI Connectbe, hogy együtt járhassak veled Istennel. Regisztrálj ezzel a linkkel, és válassz engem tanítványozódnak: ${link}',
+			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} meghívott személy', other: '${n} meghívott személy', ), 
+			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} teljesítette az első hetét', other: '${n} teljesítette az első hetét', ), 
+			'invite.screen.months' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} hónap kapva idén, legfeljebb ${max}', other: '${n} hónap kapva idén, legfeljebb ${max}', ), 
+			'invite.field.label' => 'Ki hívott meg?',
+			'invite.field.hint' => 'a felhasználóneve, pl. paul.ngono',
+			'invite.field.found' => ({required Object name}) => 'Meghívó: ${name}',
+			'invite.field.unknown' => 'Felhasználónév nem található',
+			'invite.field.disciple' => ({required Object name}) => '${name} lesz a tanítványozóm · látni fogja a jelentéseimet',
+			'invite.field.request' => ({required Object name}) => '${name} megkapja a kérésedet.',
+			'invite.alreadyMember' => 'Már van fiókod: ez a meghívó új tagoknak szól.',
 			'settings.analytics' => 'Segíts fejleszteni az alkalmazást',
 			'settings.analyticsText' => 'Használati statisztikák, a neved, a számod és az általad írt tartalom nélkül',
 			'settings.title' => 'Beállítások',
@@ -7982,6 +9334,8 @@ extension on TranslationsHu {
 			'games.flightText' => 'Bónusz: kapd el egy vers szavait sorrendben',
 			'games.flightHint' => 'Koppints Zoé fölé vagy alá, hogy repüljön, és kapd el a szavakat sorrendben.',
 			'games.flightWon' => 'A vers megtanulva!',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightLost' => 'Zoé elvesztette a szíveit',
 			'games.flightLostText' => 'Nem baj: a vers vár. Próbáld újra!',
 			'games.flightAgain' => 'Újra',
@@ -7999,8 +9353,6 @@ extension on TranslationsHu {
 			'games.journey.places.6' => 'A szent sátor',
 			'games.journey.places.7' => 'Kádes',
 			'games.journey.places.8' => 'Moáb síksága',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.9' => 'A Jordán',
 			'games.journey.places.10' => 'Jerikó',
 			'games.journey.places.11' => 'Kánaán',

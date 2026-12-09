@@ -47,6 +47,7 @@ class TranslationsNb extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$nb auth = _Translations$auth$nb._(_root);
 	@override late final _Translations$countries$nb countries = _Translations$countries$nb._(_root);
 	@override late final _Translations$nav$nb nav = _Translations$nav$nb._(_root);
+	@override late final _Translations$globalSearch$nb globalSearch = _Translations$globalSearch$nb._(_root);
 	@override late final _Translations$home$nb home = _Translations$home$nb._(_root);
 	@override late final _Translations$reports$nb reports = _Translations$reports$nb._(_root);
 	@override late final _Translations$reminder$nb reminder = _Translations$reminder$nb._(_root);
@@ -70,6 +71,7 @@ class TranslationsNb extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shortcuts$nb shortcuts = _Translations$shortcuts$nb._(_root);
 	@override late final _Translations$blocking$nb blocking = _Translations$blocking$nb._(_root);
 	@override late final _Translations$verses$nb verses = _Translations$verses$nb._(_root);
+	@override late final _Translations$bibleStudy$nb bibleStudy = _Translations$bibleStudy$nb._(_root);
 	@override late final _Translations$bible$nb bible = _Translations$bible$nb._(_root);
 	@override late final _Translations$profilePhoto$nb profilePhoto = _Translations$profilePhoto$nb._(_root);
 	@override late final _Translations$disciples$nb disciples = _Translations$disciples$nb._(_root);
@@ -82,6 +84,7 @@ class TranslationsNb extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$nb meditation = _Translations$meditation$nb._(_root);
 	@override late final _Translations$memorize$nb memorize = _Translations$memorize$nb._(_root);
 	@override late final _Translations$souls$nb souls = _Translations$souls$nb._(_root);
+	@override late final _Translations$finances$nb finances = _Translations$finances$nb._(_root);
 	@override late final _Translations$fasts$nb fasts = _Translations$fasts$nb._(_root);
 	@override late final _Translations$received$nb received = _Translations$received$nb._(_root);
 	@override late final _Translations$update$nb update = _Translations$update$nb._(_root);
@@ -89,6 +92,7 @@ class TranslationsNb extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$gamification$nb gamification = _Translations$gamification$nb._(_root);
 	@override late final _Translations$menu$nb menu = _Translations$menu$nb._(_root);
 	@override late final _Translations$me$nb me = _Translations$me$nb._(_root);
+	@override late final _Translations$invite$nb invite = _Translations$invite$nb._(_root);
 	@override late final _Translations$settings$nb settings = _Translations$settings$nb._(_root);
 	@override late final _Translations$reading$nb reading = _Translations$reading$nb._(_root);
 	@override late final _Translations$games$nb games = _Translations$games$nb._(_root);
@@ -108,6 +112,8 @@ class _Translations$app$nb extends Translations$app$fr {
 	@override String get tagline => 'Vi vokser sammen, hver dag.';
 	@override String get languageName => 'Norsk bokmål';
 	@override String shareInvite({required Object url}) => 'Last ned CMFI Connect-appen: ${url}';
+	@override String shareOnApp({required Object what}) => '${what} på CMFI Connect';
+	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
 }
 
 // Path: common
@@ -254,6 +260,27 @@ class _Translations$nav$nb extends Translations$nav$fr {
 	@override String get bible => 'Bibel';
 	@override String get games => 'Spill';
 	@override String get menu => 'Deg';
+}
+
+// Path: globalSearch
+class _Translations$globalSearch$nb extends Translations$globalSearch$fr {
+	_Translations$globalSearch$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get open => 'Søk';
+	@override String get hint => 'Salme, vers, undervisning …';
+	@override String get tip => 'Søk i hele appen: salmer, Bibelen, undervisning, dokumenter, arrangementer, bønneemner og sider.';
+	@override String get recent => 'Nylige søk';
+	@override String get clearRecent => 'Fjern alle';
+	@override String removeRecent({required Object query}) => 'Fjern «${query}»';
+	@override String get all => 'Alle';
+	@override late final _Translations$globalSearch$kinds$nb kinds = _Translations$globalSearch$kinds$nb._(_root);
+	@override String get seeAll => 'Se alle';
+	@override String none({required Object query}) => 'Fant ingenting for «${query}».';
+	@override String get offline => 'Uten nett: denne delen kommer tilbake når du har nettverk.';
+	@override String get offlineKept => 'Uten nett: bare nedlastede budskap.';
 }
 
 // Path: home
@@ -510,6 +537,11 @@ class _Translations$more$nb extends Translations$more$fr {
 		other: '${n} dager som ble lagret uten nettverk, er ikke sendt ennå. Hvis du logger ut nå, går de tapt.',
 	);
 	@override String get logoutAnyway => 'Logg ut';
+	@override String get logoutSyncTitle => 'Ikke på kontoen din ennå';
+	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n,
+		one: '${n} endring (Bibelen, meditasjoner …) er ikke lagret på kontoen din ennå. Den sendes neste gang du logger inn på denne telefonen.',
+		other: '${n} endringer (Bibelen, meditasjoner …) er ikke lagret på kontoen din ennå. De sendes neste gang du logger inn på denne telefonen.',
+	);
 	@override String get admin => 'Administrasjon';
 	@override String get staff => 'Team og roller';
 	@override String get manageEvents => 'Administrer arrangementer';
@@ -564,6 +596,7 @@ class _Translations$authorities$nb extends Translations$authorities$fr {
 	@override String makeMakerText({required Object name}) => '${name} får beskjed.';
 	@override String makeMakerTextFormer({required Object name, required Object former}) => '${name} får beskjed. ${former} forblir blant lederne dine.';
 	@override String madeMaker({required Object name}) => '${name} er nå disippelgiveren din.';
+	@override late final _Translations$authorities$financeSharing$nb financeSharing = _Translations$authorities$financeSharing$nb._(_root);
 }
 
 // Path: members
@@ -639,6 +672,7 @@ class _Translations$hymns$nb extends Translations$hymns$fr {
 	@override String get changeBook => 'Bytt salmebok';
 	@override String get random => 'Tilfeldig';
 	@override late final _Translations$hymns$lyrics$nb lyrics = _Translations$hymns$lyrics$nb._(_root);
+	@override late final _Translations$hymns$audio$nb audio = _Translations$hymns$audio$nb._(_root);
 }
 
 // Path: comingSoon
@@ -1098,9 +1132,43 @@ class _Translations$verses$nb extends Translations$verses$fr {
 	@override String photoN({required Object n}) => 'Bilde ${n}';
 	@override String colorN({required Object n}) => 'Farge ${n}';
 	@override String get ownPhoto => 'Ditt eget bilde';
+	@override String get youversionImages => 'YouVersion-bilder';
+	@override String get youversionImage => 'YouVersion-bilde';
+	@override String youversionImageN({required Object n}) => 'YouVersion-bilde ${n}';
 	@override String get style => 'Stil';
 	@override String get styleQuote => 'Sitat';
 	@override String get styleCard => 'Kort';
+}
+
+// Path: bibleStudy
+class _Translations$bibleStudy$nb extends Translations$bibleStudy$fr {
+	_Translations$bibleStudy$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get study => 'Studie';
+	@override String studyOf({required Object passage}) => 'Studie · ${passage}';
+	@override String get dictionary => 'Ordbok';
+	@override String get original => 'Gresk og hebraisk';
+	@override String get dictionaryTitle => 'Bibelordbok';
+	@override String get dictionaryHint => 'En person, et sted, et ord …';
+	@override String get dictionaryTip => 'Slå opp en person, et sted eller et ord fra Bibelen: Abraham, Jerusalem, nåde …';
+	@override String dictionaryNone({required Object query}) => 'Ingenting i ordboken for «${query}».';
+	@override String dictionaryOf({required Object word}) => 'Bibelordbok: «${word}»';
+	@override String get noEntries => 'Ordboken har ingen artikkel om disse versene.';
+	@override String get inEnglish => 'Artiklene er på engelsk foreløpig.';
+	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, fritt materiale), via Theographic Bible Metadata (CC BY-SA 4.0)';
+	@override String get hebrew => 'Hebraisk';
+	@override String get greek => 'Gresk';
+	@override String verseIn({required Object n, required Object language}) => 'Vers ${n} · ${language}';
+	@override String get noOriginal => 'Ingen grunntekst for dette verset.';
+	@override String get tapWord => 'Trykk på et ord for å se betydningen.';
+	@override String get glossesInEnglish => 'Ord-for-ord-oversettelsen og definisjonene er på engelsk.';
+	@override String get originalSource => 'Grunntekst og grammatisk analyse: Berean Interlinear Bible (fritt materiale)';
+	@override String strong({required Object number}) => 'Strong ${number}';
+	@override String get lexiconMissing => 'Leksikonet har ingen artikkel om dette ordet.';
+	@override String get lexiconSource => 'Leksikon: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)';
 }
 
 // Path: bible
@@ -1131,6 +1199,9 @@ class _Translations$bible$nb extends Translations$bible$fr {
 	);
 	@override String searchLimit({required Object n}) => 'De første ${n} versene';
 	@override String get searchNeedsDownload => 'For å søke etter ord i hele Bibelen må du laste den ned. Du kan allerede skrive inn en tekst: «Johannes 3,16».';
+	@override String get searchThemes => 'Om dette temaet';
+	@override String get searchWords => 'Med disse ordene';
+	@override String get searchThemesAll => 'Se alle';
 	@override String open({required Object reference}) => 'Åpne ${reference}';
 	@override String get previous => 'Forrige kapittel';
 	@override String get next => 'Neste kapittel';
@@ -1315,6 +1386,7 @@ class _Translations$disciples$nb extends Translations$disciples$fr {
 		one: '${n} dag uten rapport',
 		other: '${n} dager uten rapport',
 	);
+	@override late final _Translations$disciples$finances$nb finances = _Translations$disciples$finances$nb._(_root);
 }
 
 // Path: weekStory
@@ -1451,6 +1523,9 @@ class _Translations$yearStory$nb extends Translations$yearStory$fr {
 	@override String get goalsLead => 'Målene dine';
 	@override String get goalsReached => 'nådd i gjennomsnitt';
 	@override String bestMonth({required Object month, required Object percent}) => 'Din beste måned: ${month} · ${percent}';
+	@override String get yearWordLead => 'Ditt ord for året';
+	@override late final _Translations$yearStory$yearWords$nb yearWords = _Translations$yearStory$yearWords$nb._(_root);
+	@override String yearWordGoals({required Object percent}) => '${percent} av målene dine nådd';
 	@override String get summaryTitle => 'Året mitt med Gud';
 	@override String get statDays => 'dager utfylt';
 	@override String statStreak({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n,
@@ -1697,11 +1772,16 @@ class _Translations$teachings$nb extends Translations$teachings$fr {
 	@override String minutes({required Object n}) => '${n} min';
 	@override String hoursMinutes({required Object h, required Object m}) => '${h} t ${m}';
 	@override String left({required Object time}) => '${time} igjen';
+	@override String get fresh => 'Ny';
 	@override String get nowPlaying => 'Spilles av';
 	@override String get resume => 'Fortsett';
 	@override String get editions => 'Utgaver';
 	@override String get allOfCategory => 'Alle budskap';
 	@override String backToShelves({required Object name}) => 'Tilbake til seksjonene til ${name}';
+	@override String shelvesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n,
+		one: '${n} seksjon',
+		other: '${n} seksjoner',
+	);
 	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n,
 		one: '${n} utgave',
 		other: '${n} utgaver',
@@ -1738,6 +1818,10 @@ class _Translations$teachings$nb extends Translations$teachings$fr {
 		other: 'De ${n} budskapene ligger på telefonen din',
 	);
 	@override String get batchRemove => 'Fjern';
+	@override String get batchShort => 'Last ned';
+	@override String batchShortProgress({required Object done, required Object total}) => '${done} / ${total}';
+	@override String get batchOffline => 'Uten nett';
+	@override String get batchBusy => 'En annen nedlasting pågår';
 	@override String get batchRemoveTitle => 'Fjerne disse budskapene fra telefonen din?';
 	@override String batchRemoveText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n,
 		one: 'Det spilles ikke lenger av uten nett. Du kan laste det ned igjen.',
@@ -1797,6 +1881,7 @@ class _Translations$meditation$nb extends Translations$meditation$fr {
 	@override String get kept => 'Meditasjonen er lagret';
 	@override String get undone => 'Fjernet fra rapporten din';
 	@override String get empty => 'Meditasjonene dine vises her.';
+	@override String get openInBible => 'Åpne i Bibelen';
 }
 
 // Path: memorize
@@ -1967,6 +2052,146 @@ class _Translations$souls$nb extends Translations$souls$fr {
 	@override String get prayerTitle => 'Be for en sjel';
 	@override String get prayerBody => 'Ta et øyeblikk til å be for dagens person.';
 	@override String get prayerChannel => 'Bønn for sjeler';
+}
+
+// Path: finances
+class _Translations$finances$nb extends Translations$finances$fr {
+	_Translations$finances$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get reminderTitle => 'Økonomigjennomgangen din';
+	@override String get reminderBody => 'Måneden går mot slutten: ta to minutter og gå gjennom den for Guds ansikt.';
+	@override String get reminderChannel => 'Månedlig økonomigjennomgang';
+	@override String get title => 'Min økonomi';
+	@override String get moreSubtitle => 'Tiende, budsjett, sparing og gjeld';
+	@override String stepOf({required Object n, required Object total}) => 'Trinn ${n} av ${total}';
+	@override String get next => 'Neste';
+	@override String get commit => 'Jeg forplikter meg';
+	@override String get committed => 'Forpliktelsene dine er lagret. Måtte Gud styrke deg!';
+	@override String get stepGive => 'Gi til Gud';
+	@override String get giveIntro => 'Jeg gir Gud tilbake det som er hans, av all min inntekt.';
+	@override String get tithe => 'Jeg gir tiende';
+	@override String get titheHint => '10 % av all min inntekt';
+	@override String get offering => 'Jeg legger til en offergave';
+	@override String get offeringHint => 'Utover tienden, slik Gud legger det på mitt hjerte';
+	@override String get verseGive => '«Før hele tienden inn i forrådshuset … og prøv mig på denne måte, sier Herren, hærskarenes Gud.»';
+	@override String get verseGiveRef => 'Malaki 3,10';
+	@override String get stepSave => 'Sparing';
+	@override String get saveIntro => 'Jeg setter av en del av hver inntekt.';
+	@override String get hasSavings => 'Jeg har allerede sparepenger';
+	@override String get savingsStart => 'Spart beløp i dag';
+	@override String get savingsTarget => 'Andel av inntekten som skal spares';
+	@override String get noTarget => 'Ikke ennå';
+	@override String get verseSave => '«Kostelige skatter og olje er i den vises bolig, men en dåre av et menneske sluker dem op.»';
+	@override String get verseSaveRef => 'Ordspråkene 21,20';
+	@override String get stepDebts => 'Gjeld';
+	@override String get debtsIntro => 'Jeg kommer meg ut av gjelden, den ene etter den andre, den minste først.';
+	@override String get inDebt => 'Jeg har gjeld nå';
+	@override String get verseDebts => '«Bli ingen noget skyldig uten det å elske hverandre.»';
+	@override String get verseDebtsRef => 'Romerne 13,8';
+	@override String get stepBudget => 'Budsjett og valuta';
+	@override String get budgetIntro => 'Hver måned planlegger jeg hva jeg skal bruke, konvolutt for konvolutt.';
+	@override String get budget => 'Jeg fører budsjett hver måned';
+	@override String get currency => 'Valuta';
+	@override String get currencyHint => 'Den kan ikke endres etter at de første beløpene dine er ført.';
+	@override String get invalidAmount => 'Skriv inn et gyldig beløp.';
+	@override late final _Translations$finances$envelopes$nb envelopes = _Translations$finances$envelopes$nb._(_root);
+	@override String percent({required Object n}) => '${n} %';
+	@override String get income => 'Inntekt';
+	@override String get titheDue => 'Tiende for denne måneden';
+	@override String get titheAhead => 'Tiende: i forkant';
+	@override String get titheGiven => 'Gitt tiende';
+	@override String get offeringGiven => 'Offergave';
+	@override String get faithful => 'Trofast i tienden';
+	@override String left({required Object amount}) => '${amount} igjen';
+	@override String over({required Object amount}) => '${amount} over';
+	@override String plannedTitle({required Object name}) => 'Planlagt for «${name}»';
+	@override String get plannedLabel => 'Planlagt beløp denne måneden';
+	@override String get addEnvelope => 'Legg til en konvolutt';
+	@override String get envelopeName => 'Navn på konvolutten';
+	@override String get savingsTitle => 'Sparing';
+	@override String savedThisMonth({required Object percent}) => '${percent} av inntekten din denne måneden';
+	@override String savingsGoal({required Object percent}) => 'Mål: ${percent}';
+	@override String get savingsBalance => 'Totalt spart';
+	@override String get entriesTitle => 'Føringer';
+	@override String get noEntries => 'Ingen føringer denne måneden. Trykk på + for å føre en inntekt, en tiende eller en utgift.';
+	@override String get addEntry => 'Før en post';
+	@override String get editEntry => 'Rediger posten';
+	@override String get amount => 'Beløp';
+	@override String get day => 'Dag';
+	@override String get envelope => 'Konvolutt';
+	@override String get note => 'Notat (valgfritt)';
+	@override String get deleteEntry => 'Slett';
+	@override String get deleteConfirm => 'Slette denne posten?';
+	@override String get deleted => 'Posten er slettet';
+	@override String get added => 'Ført!';
+	@override String get hide => 'Skjul beløp';
+	@override String get show => 'Vis beløp';
+	@override String lock({required Object method}) => 'Lås med ${method}';
+	@override String get lockedTitle => 'Økonomien din er låst';
+	@override String get unlock => 'Lås opp';
+	@override String get unlockReason => 'Åpne økonomien din';
+	@override String get reminder => 'Påminnelse om gjennomgang ved månedsslutt';
+	@override String get commitments => 'Mine forpliktelser';
+	@override String get previousMonth => 'Forrige måned';
+	@override String get nextMonth => 'Neste måned';
+	@override String get noEnvelope => 'Legg til en konvolutt først.';
+	@override late final _Translations$finances$kinds$nb kinds = _Translations$finances$kinds$nb._(_root);
+	@override String get debtsTitle => 'Gjeld';
+	@override String get debtsLeft => 'Igjen å betale';
+	@override String nextDebt({required Object name}) => 'Neste å betale: ${name}';
+	@override String get noDebts => 'Ingen gjeld ført. Måtte Gud bevare deg fri!';
+	@override String get addDebt => 'Legg til en gjeld';
+	@override String get editDebt => 'Rediger gjelden';
+	@override String get creditor => 'Skyldig til';
+	@override String get debtAmount => 'Lånt beløp';
+	@override String get startedOn => 'Siden';
+	@override String get dueOn => 'Betales før';
+	@override String get noDueOn => 'Ingen dato';
+	@override String get debtNote => 'Notat (valgfritt)';
+	@override String get deleteDebt => 'Slett gjelden';
+	@override String get deleteDebtConfirm => 'Slette denne gjelden og nedbetalingene?';
+	@override String get debtSaved => 'Gjelden er lagret';
+	@override String get pay => 'Før en nedbetaling';
+	@override String payTitle({required Object name}) => 'Nedbetaling til ${name}';
+	@override String get payLabel => 'Nedbetalt beløp';
+	@override String paid({required Object paid, required Object amount}) => '${paid} nedbetalt av ${amount}';
+	@override String debtLeft({required Object amount}) => '${amount} igjen';
+	@override String dueBy({required Object date}) => 'Før ${date}';
+	@override String closedDebts({required Object n}) => 'Nedbetalt (${n})';
+	@override String get debtClosed => 'Gjelden er nedbetalt! Gud være ære 🎉';
+	@override String get tooLarge => 'Det er mer enn det som gjenstår å betale.';
+	@override String get stepsTitle => 'De 6 trinnene ut av gjeld';
+	@override String stepsDone({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n,
+		one: '${n} av 6 trinn',
+		other: '${n} av 6 trinn',
+	);
+	@override late final _Translations$finances$debtSteps$nb debtSteps = _Translations$finances$debtSteps$nb._(_root);
+	@override String get flowTitle => 'Penger inn og ut';
+	@override String get flowIn => 'Inn';
+	@override String get flowOut => 'Ut';
+	@override String get flowGiven => 'Gitt til Gud';
+	@override String get flowSpent => 'Brukt';
+	@override String get flowSaved => 'Satt av';
+	@override String get flowBalance => 'Igjen denne måneden';
+	@override String get flowOver => 'Det gikk mer ut enn det kom inn denne måneden.';
+	@override String flowPlanned({required Object amount}) => 'av ${amount} planlagt';
+	@override String get flowPlanHint => 'Planen din setter av beløp, men fører ingenting: trykk på en linje i «Min plan for måneden» for å føre det du har gitt, brukt eller spart.';
+	@override String get flowTrend => 'Siste måneder';
+	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: inn ${incoming}, ut ${outgoing}';
+	@override String get titheDoneTitle => 'Hele tienden er gitt!';
+	@override String get amen => 'Amen';
+	@override late final _Translations$finances$report$nb report = _Translations$finances$report$nb._(_root);
+	@override String get seeReport => 'Se månedsoversikten';
+	@override late final _Translations$finances$wisdom$nb wisdom = _Translations$finances$wisdom$nb._(_root);
+	@override late final _Translations$finances$categories$nb categories = _Translations$finances$categories$nb._(_root);
+	@override late final _Translations$finances$plan$nb plan = _Translations$finances$plan$nb._(_root);
+	@override late final _Translations$finances$envelopeForm$nb envelopeForm = _Translations$finances$envelopeForm$nb._(_root);
+	@override late final _Translations$finances$advice$nb advice = _Translations$finances$advice$nb._(_root);
+	@override late final _Translations$finances$categoryWords$nb categoryWords = _Translations$finances$categoryWords$nb._(_root);
+	@override late final _Translations$finances$export$nb export = _Translations$finances$export$nb._(_root);
 }
 
 // Path: fasts
@@ -2149,6 +2374,21 @@ class _Translations$me$nb extends Translations$me$fr {
 		one: '${n} person',
 		other: '${n} personer',
 	);
+}
+
+// Path: invite
+class _Translations$invite$nb extends Translations$invite$fr {
+	_Translations$invite$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get menuTitle => 'Inviter venner';
+	@override String get menuSubtitle => '1 måned Premium hver etter deres første uke';
+	@override String get renameWarning => 'Hvis du endrer det, slutter invitasjonslenkene du allerede har sendt, å virke.';
+	@override late final _Translations$invite$screen$nb screen = _Translations$invite$screen$nb._(_root);
+	@override late final _Translations$invite$field$nb field = _Translations$invite$field$nb._(_root);
+	@override String get alreadyMember => 'Du har allerede en konto: denne invitasjonen er for nye medlemmer.';
 }
 
 // Path: settings
@@ -2687,6 +2927,22 @@ class _Translations$auth$change$nb extends Translations$auth$change$fr {
 	@override String get wrongCurrent => 'Det nåværende passordet er feil.';
 }
 
+// Path: globalSearch.kinds
+class _Translations$globalSearch$kinds$nb extends Translations$globalSearch$kinds$fr {
+	_Translations$globalSearch$kinds$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get pages => 'Sider';
+	@override String get bible => 'Bibelen';
+	@override String get hymns => 'Salmer';
+	@override String get teachings => 'Undervisning';
+	@override String get documents => 'Dokumenter';
+	@override String get events => 'Arrangementer';
+	@override String get prayer => 'Bønneemner';
+}
+
 // Path: reports.tabs
 class _Translations$reports$tabs$nb extends Translations$reports$tabs$fr {
 	_Translations$reports$tabs$nb._(TranslationsNb root) : this._root = root, super.internal(root);
@@ -2987,6 +3243,19 @@ class _Translations$authorities$sharing$nb extends Translations$authorities$shar
 	@override String off({required Object name}) => '${name} ser ikke rapportene dine lenger.';
 }
 
+// Path: authorities.financeSharing
+class _Translations$authorities$financeSharing$nb extends Translations$authorities$financeSharing$fr {
+	_Translations$authorities$financeSharing$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Del økonomioversikten min';
+	@override String help({required Object name}) => '${name} ser månedsoversikten din i prosent og ja eller nei: aldri et beløp, en utgift eller en kreditor.';
+	@override String on({required Object name}) => 'Økonomioversikten din deles med ${name}.';
+	@override String off({required Object name}) => '${name} ser ikke lenger økonomioversikten din.';
+}
+
 // Path: members.deleteAccount
 class _Translations$members$deleteAccount$nb extends Translations$members$deleteAccount$fr {
 	_Translations$members$deleteAccount$nb._(TranslationsNb root) : this._root = root, super.internal(root);
@@ -3117,6 +3386,22 @@ class _Translations$hymns$lyrics$nb extends Translations$hymns$lyrics$fr {
 	@override String get shareText => 'Del tekst';
 	@override String get copy => 'Kopier';
 	@override String reference({required Object number, required Object title}) => '— Salme ${number}, ${title}';
+}
+
+// Path: hymns.audio
+class _Translations$hymns$audio$nb extends Translations$hymns$audio$fr {
+	_Translations$hymns$audio$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get listen => 'Hør denne salmen';
+	@override String get pause => 'Pause';
+	@override String get resume => 'Fortsett';
+	@override String get stop => 'Slutt å lytte';
+	@override String get offline => 'Denne salmen kan ikke høres uten nett ennå. Når du har hørt den én gang, blir den liggende på telefonen.';
+	@override String get hasAudio => 'Kan høres';
+	@override String get nowPlaying => 'Spilles nå';
 }
 
 // Path: events.tabs
@@ -3970,6 +4255,36 @@ class _Translations$bible$v2$nb extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$aroundPage$nb aroundPage = _Translations$bible$v2$aroundPage$nb._(_root);
 }
 
+// Path: disciples.finances
+class _Translations$disciples$finances$nb extends Translations$disciples$finances$fr {
+	_Translations$disciples$finances$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Månedens økonomi';
+	@override String commitments({required Object list}) => 'Forpliktelser: ${list}';
+	@override String get budget => 'budsjett';
+	@override String get tithe => 'tiende';
+	@override String get offering => 'offergave';
+	@override String get separator => ', ';
+}
+
+// Path: yearStory.yearWords
+class _Translations$yearStory$yearWords$nb extends Translations$yearStory$yearWords$fr {
+	_Translations$yearStory$yearWords$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get faithfulness => 'Trofasthet';
+	@override String get prayer => 'Bønn';
+	@override String get word => 'Ordet';
+	@override String get consecration => 'Innvielse';
+	@override String get perseverance => 'Utholdenhet';
+	@override String get beginning => 'En ny begynnelse';
+}
+
 // Path: seekFirst.shield
 class _Translations$seekFirst$shield$nb extends Translations$seekFirst$shield$fr {
 	_Translations$seekFirst$shield$nb._(TranslationsNb root) : this._root = root, super.internal(root);
@@ -4042,6 +4357,425 @@ class _Translations$souls$csv$nb extends Translations$souls$csv$fr {
 	@override String get stage => 'Trinn';
 	@override String get next => 'Neste kontakt';
 	@override String get notes => 'Notater';
+}
+
+// Path: finances.envelopes
+class _Translations$finances$envelopes$nb extends Translations$finances$envelopes$fr {
+	_Translations$finances$envelopes$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => 'Bolig';
+	@override String get food => 'Mat';
+	@override String get transport => 'Transport';
+	@override String get health => 'Helse';
+	@override String get family => 'Familie';
+	@override String get education => 'Utdanning';
+	@override String get other => 'Annet';
+	@override String get utilities => 'Regninger';
+	@override String get leisure => 'Utflukter';
+}
+
+// Path: finances.kinds
+class _Translations$finances$kinds$nb extends Translations$finances$kinds$fr {
+	_Translations$finances$kinds$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get income => 'Inntekt';
+	@override String get tithe => 'Tiende';
+	@override String get offering => 'Offergave';
+	@override String get expense => 'Utgift';
+	@override String get saving => 'Sparing';
+	@override String get withdrawal => 'Uttak';
+}
+
+// Path: finances.debtSteps
+class _Translations$finances$debtSteps$nb extends Translations$finances$debtSteps$fr {
+	_Translations$finances$debtSteps$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get list => 'Skrive opp all gjelden min';
+	@override String get pray => 'Be over hver enkelt';
+	@override String get repent => 'Omvende meg fra det som førte meg dit';
+	@override String get means => 'Be om midler til å betale';
+	@override String get plan => 'Planlegge nedbetalingene';
+	@override String get repay => 'Betale den ene gjelden etter den andre';
+}
+
+// Path: finances.report
+class _Translations$finances$report$nb extends Translations$finances$report$fr {
+	_Translations$finances$report$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object month}) => 'Oversikt for ${month}';
+	@override String textTitle({required Object month}) => 'Min økonomioversikt · ${month}';
+	@override String line({required Object label, required Object value}) => '${label}: ${value}';
+	@override String get given => 'Gitt til Gud';
+	@override String get faithful => 'Trofast i tienden';
+	@override String get offering => 'Offergave';
+	@override String get savings => 'Sparing';
+	@override String get debts => 'Gjeld';
+	@override String get budget => 'Budsjett overholdt';
+	@override String get yes => 'ja';
+	@override String get no => 'nei';
+	@override String get noIncome => 'ingen inntekt';
+	@override String get noBudget => 'intet budsjett';
+	@override String savedYes({required Object percent}) => 'ja (${percent})';
+	@override String get debtsDown => 'på vei ned';
+	@override String get debtsSame => 'ingen nedbetaling denne måneden';
+	@override String get noDebt => 'ingen gjeld';
+	@override String get income => 'Inntekt';
+	@override String get tithe => 'Tiende';
+	@override String get saved => 'Spart';
+	@override String get withAmounts => 'Ta med beløpene';
+	@override String get withAmountsHint => 'Av: bare prosenter og ja eller nei deles.';
+	@override String get share => 'Del';
+	@override String get asImage => 'Som bilde';
+	@override String get asText => 'Som tekst';
+	@override String get brand => 'CMFI Connect · Min økonomi';
+	@override String closed({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n,
+		one: '${n} nedbetalt',
+		other: '${n} nedbetalt',
+	);
+}
+
+// Path: finances.wisdom
+class _Translations$finances$wisdom$nb extends Translations$finances$wisdom$fr {
+	_Translations$finances$wisdom$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Økonomisk visdom';
+	@override String get intro => 'Velprøvde prinsipper hentet fra Bibelen og store forfattere, med våre egne ord: for å gi trofast, spare, komme ut av gjeld og forvalte godt.';
+	@override String get today => 'Dagens prinsipp';
+	@override String todayLine({required Object title}) => 'I dag: ${title}';
+	@override late final _Translations$finances$wisdom$themes$nb themes = _Translations$finances$wisdom$themes$nb._(_root);
+	@override String inspiredBy({required Object author}) => 'Inspirert av ${author}';
+	@override String get inApp => 'I appen';
+	@override String get source => 'Vers: Bibelen 1930';
+	@override List<String> get titles => [
+		'Alt tilhører Gud',
+		'Gud først',
+		'Gi med glede',
+		'Sett av rett etter Gud',
+		'En buffer for det uventede',
+		'Små beløp blir store',
+		'Gi hver mynt en oppgave',
+		'Lev under evne',
+		'Ingen ny gjeld',
+		'Snøballen',
+		'Nøysomhet',
+		'Tjen, spar, gi',
+	];
+	@override List<String> get texts => [
+		'Du eier ikke pengene dine; du forvalter dem. Det du tjener, er betrodd deg av Gud, og hver utgift er en avgjørelse tatt i hans navn. Å forvalte dem med omhu er allerede tilbedelse.',
+		'Den dagen inntekten kommer, sett av tienden først, før husleien, før handlingen. Det vi gir først, viser hvem vi stoler på; det vi gir av restene, ender ofte med å mangle.',
+		'Gud ser mer på hjertet enn på beløpet. R. G. LeTourneau, en amerikansk industrimann, endte med å gi 90 % av inntekten sin; han likte å si at Guds spade er større enn hans. Gi rundhåndet, slik man sår.',
+		'Den første hemmeligheten i «Den rikeste mannen i Babylon»: en del av alt du tjener, skal bli hos deg. Etter Gud, sett av en fast andel av hver inntekt før du bruker noe. Det som blir igjen, blir brukt; det som er satt av, vokser.',
+		'En bil som går i stykker, sykdom, en begravelse: det uventede kommer alltid. Sett av litt etter litt én måneds utgifter, så tre. Med denne bufferen blir det uventede ikke lenger til gjeld.',
+		'«Vokt deg for små utgifter; en liten lekkasje kan senke et stort skip», skrev Benjamin Franklin. En kaffe hver dag, et unødvendig abonnement … og motsatt, en liten sum satt av hver uke. Begge deler vokser.',
+		'Før måneden begynner, gi hver mynt en oppgave: tienden, sparing, bolig, mat … til ingenting står igjen uten formål. Et budsjett er ikke et fengsel: det er en avgjørelse tatt på forhånd, med klart hode.',
+		'De fleste velstående lever enklere enn man skulle tro: de bruker mindre enn de tjener, over lang tid, uten å prøve å imponere. Tilpass livsstilen din, ikke etter andres, men etter det du har fått.',
+		'Den som låner, arbeider for den som låner ut. Begynn med å ikke legge til mer gjeld: ingen nye lån, ingen kjøp som skal betales senere. Man kommer ikke opp av et hull ved å grave dypere.',
+		'Skriv opp gjelden din fra den minste til den største. Betal minstebeløpet på alle, og alt annet på den minste. Når den er nedbetalt, legg det du ga til den, til den neste: snøballen vokser, og hver seier oppmuntrer til den neste.',
+		'Nøysomhet er ikke å ha alt, men å ha fred med det Gud gir i dag. Jeremiah Burroughs kalte det en «sjelden juvel»: den gjør deg fri fra kjøp som lover lykke, og beskytter deg mot gjeld som stjeler den.',
+		'John Wesley oppsummerte bruken av penger i tre regler: tjen alt du kan, ærlig; spar alt du kan, uten sløseri; gi alt du kan. Flittig arbeid gir næring til de to andre.',
+	];
+	@override List<String> get practices => [
+		'Før hver post: det er forvalterens rapport.',
+		'Så snart en inntekt er ført, vises tienden: gi den før alt annet.',
+		'Før også offergavene dine: de teller med i månedsoversikten.',
+		'Sett sparemålet ditt i «Mine forpliktelser», og før hver sum du setter av som «Sparing».',
+		'Gjør denne bufferen til din første sparing, og rør den bare i en virkelig nødsituasjon («Uttak»).',
+		'Se på «Brukt» i «Penger inn og ut»: de små linjene blir til store summer.',
+		'Ved begynnelsen av måneden, gi hver konvolutt et beløp; neste måned tar dem over.',
+		'Hold «Igjen denne måneden» over null.',
+		'Under «Gjeld», kryss av det første av de 6 trinnene: «Skrive opp all gjelden min».',
+		'Under «Gjeld» kommer den minste først: før hver nedbetaling.',
+		'Før et kjøp som ikke hører til noen konvolutt, vent en dag og be.',
+		'Åpne oversikten din hver måned: å gi, spare og bruke står på samme side.',
+	];
+	@override List<String> get verses => [
+		'«Herren hører jorden til og dens fylde, jorderike og de som bor på det.»',
+		'«Ær Herren med ditt gods og med førstegrøden av all din avling …»',
+		'«Enhver gi så som han har foresatt sig i sitt hjerte, ikke med ulyst eller av tvang; for Gud elsker en glad giver.»',
+		'«Kostelige skatter og olje er i den vises bolig, men en dåre av et menneske sluker dem op.»',
+		'«Maurene, et folk uten styrke, og som dog lager sin føde i stand om sommeren …»',
+		'«Rikdom som er vunnet på lettvint vis, minker, men den som samler litt efter litt, øker sitt gods.»',
+		'«For hvem av eder som vil bygge et tårn, setter sig ikke først ned og beregner omkostningen, om han har nok til å fullføre det?»',
+		'«Og han sa til dem: Se til og vokt eder for all havesyke! for ingens liv beror på hans eiendom, enda han har overflod.»',
+		'«Den rike hersker over de fattige, og den som låner, blir træl av den som låner ut.»',
+		'«Den ugudelige låner og betaler ikke tilbake, men den rettferdige forbarmer sig og gir.»',
+		'«Og gudsfrykt med nøisomhet er en stor vinning.»',
+		'«Den som arbeider med lat hånd, blir fattig, men de flittiges hånd gjør rik.»',
+	];
+	@override List<String> get refs => [
+		'Salme 24,1',
+		'Ordspråkene 3,9',
+		'2. Korinter 9,7',
+		'Ordspråkene 21,20',
+		'Ordspråkene 30,25',
+		'Ordspråkene 13,11',
+		'Lukas 14,28',
+		'Lukas 12,15',
+		'Ordspråkene 22,7',
+		'Salme 37,21',
+		'1. Timoteus 6,6',
+		'Ordspråkene 10,4',
+	];
+}
+
+// Path: finances.categories
+class _Translations$finances$categories$nb extends Translations$finances$categories$fr {
+	_Translations$finances$categories$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => 'Bolig';
+	@override String get food => 'Mat';
+	@override String get transport => 'Transport';
+	@override String get utilities => 'Regninger';
+	@override String get health => 'Helse';
+	@override String get education => 'Utdanning og barn';
+	@override String get family => 'Familie og støtte';
+	@override String get clothing => 'Klær';
+	@override String get leisure => 'Utflukter og fritid';
+	@override String get other => 'Annet';
+}
+
+// Path: finances.plan
+class _Translations$finances$plan$nb extends Translations$finances$plan$fr {
+	_Translations$finances$plan$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Min plan for måneden';
+	@override String get noIncome => 'Før inntekten din: planen fyller seg ut av seg selv.';
+	@override String get fixed => 'fast';
+	@override String toGive({required Object amount}) => 'Å gi: ${amount}';
+	@override String get given => 'Gitt';
+	@override String carried({required Object amount}) => '${amount} av det overført';
+	@override String toSave({required Object amount}) => 'Å sette av: ${amount}';
+	@override String get saved => 'Satt av';
+	@override String get choosePercent => 'Velg en prosent';
+	@override String get nothingPlanned => 'Ingenting planlagt denne måneden';
+	@override String get paid => 'Betalt';
+	@override String get unassigned => 'Ikke fordelt';
+	@override String overIncome({required Object amount}) => 'Du planlegger ${amount} mer enn inntekten din.';
+	@override String get advised => 'Anbefalt plan';
+	@override String get aboveBenchmark => 'Over referansen';
+	@override String get titheToGive => 'Å gi denne måneden';
+	@override String get planned => 'Planlagt';
+	@override String get spent => 'Brukt';
+	@override String get left => 'Igjen';
+	@override String note({required Object amount}) => 'Før ${amount}';
+	@override String get noteAmount => 'Før et beløp';
+	@override String get editEnvelope => 'Rediger konvolutten';
+	@override String get changePercent => 'Endre prosenten';
+	@override String get changeMonth => 'Endre beløpet for denne måneden';
+	@override String get backToAuto => 'Tilbake til automatisk beløp';
+	@override String get adjustedHint => 'Beløpet er endret bare for denne måneden';
+	@override String autoHint({required Object percent}) => '${percent} av månedens inntekt';
+	@override String get fixedHint => 'Fast beløp hver måned';
+	@override String get manualHint => 'Planlagt for hånd, måned for måned';
+	@override String get titheHint => 'Alltid en tidel av inntekten din';
+	@override String get offeringTitle => 'Offergaven din';
+	@override String get savingTitle => 'Sparingen din';
+	@override String get percentLabel => 'Prosent av inntekten din';
+	@override String percentWorth({required Object amount}) => 'det vil si ${amount} denne måneden';
+	@override String get percentFromGoal => 'Foreslått ut fra «Offergaver»-målet ditt i oversikten';
+	@override String get percentInvalid => 'Mellom 0 og 100.';
+	@override String get percentSaved => 'Prosenten er lagret';
+	@override String get monthSaved => 'Månedens beløp er lagret';
+}
+
+// Path: finances.envelopeForm
+class _Translations$finances$envelopeForm$nb extends Translations$finances$envelopeForm$fr {
+	_Translations$finances$envelopeForm$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String menu({required Object name}) => 'Valg for «${name}»';
+	@override String get edit => 'Rediger';
+	@override String get remove => 'Slett';
+	@override String get addTitle => 'Ny konvolutt';
+	@override String get editTitle => 'Rediger konvolutten';
+	@override String get nameRequired => 'Gi konvolutten et navn.';
+	@override String get category => 'Kategori';
+	@override String get suggested => 'Foreslått ut fra navnet';
+	@override String get share => 'Planlagt hver måned';
+	@override String get sharePercent => '% av inntekten';
+	@override String get shareFixed => 'Fast beløp';
+	@override String get shareManual => 'For hånd';
+	@override String get percentInvalid => 'Mellom 1 og 100.';
+	@override String get amountLabel => 'Beløp hver måned';
+	@override String get manualHint => 'Du skriver selv inn det planlagte beløpet, måned for måned.';
+	@override String get noIncomeWorth => 'Beløpet vil følge inntekten din hver måned.';
+	@override String get archive => 'Slett konvolutten';
+	@override String archiveConfirm({required Object name}) => 'Slette «${name}»?';
+	@override String get archiveText => 'Utgifter som allerede er ført, blir stående i sine måneder. Den blir ikke lenger foreslått.';
+	@override String get archived => 'Konvolutten er slettet';
+	@override String get saved => 'Konvolutten er lagret';
+	@override String get pastHint => 'Tidligere måneder beholder det de planla.';
+}
+
+// Path: finances.advice
+class _Translations$finances$advice$nb extends Translations$finances$advice$fr {
+	_Translations$finances$advice$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String benchmarkMax({required Object percent}) => 'Referanse: høyst ${percent} av inntekten din.';
+	@override String benchmarkRange({required Object low, required Object high}) => 'Referanse: ${low} til ${high} av inntekten din.';
+	@override String benchmarkWants({required Object percent}) => 'Referanse: høyst ${percent} til alt du har lyst på (utflukter, klær).';
+	@override String get benchmarkFood => 'Ofte 10 til 15 % av inntekten; mer når inntekten er liten.';
+	@override String get sourceRamsey => 'Kilde: Ramsey Solutions.';
+	@override String get sourceHousing => 'Kilde: Ramsey Solutions. Over 30 % regnes en husholdning som «cost-burdened» (HUD-standard, USA).';
+	@override String get sourceWants => 'Kilde: 50/30/20-regelen av E. Warren og A. Warren Tyagi, «All Your Worth» (2005).';
+	@override String get sourceFood => 'En vanlig referanse, uten én enkelt kilde.';
+	@override String get disclaimer => 'Dette er referanser fra forfattere, for det meste nordamerikanske: tilpass dem til din virkelighet.';
+	@override String get give => 'Gi';
+	@override String get save => 'Spare';
+	@override String get live => 'Leve';
+	@override String benchmark({required Object percent}) => 'referanse ${percent}';
+	@override String needsWants({required Object needs, required Object wants}) => 'Å leve av: ${needs} til behov, ${wants} til ønsker (utflukter, klær).';
+	@override String get rule503020 => '50/30/20-referansen: 50 % til behov, 30 % til ønsker, 20 % til sparing.';
+	@override String get rule101080 => '10 · 10 · 80-referansen: gi 10 %, spar 10 %, lev av 80 %.';
+	@override String saveMore({required Object percent}) => 'Du planlegger å spare mindre enn ${percent}: selv et lite steg til teller.';
+	@override String get understand => 'Forstå disse referansene';
+	@override String get offerTitle => 'En anbefalt plan for inntekten din?';
+	@override String get offerText => 'Inntekten din fordelt på konvoluttene dine, etter anerkjente referanser. Du endrer det du vil før du bruker den.';
+	@override String get offerSee => 'Se den anbefalte planen';
+	@override String get offerLater => 'Senere';
+	@override String get advisedIntro => 'Én måte å fordele hele månedens inntekt på. Endre det du vil, og bruk den.';
+	@override String get total => 'Totalt';
+	@override String over100({required Object percent}) => 'Totalen er over 100 %: trekk fra ${percent}.';
+	@override String get apply => 'Bruk';
+	@override String get applied => 'Planen er tatt i bruk';
+	@override String get needIncome => 'Den anbefalte planen fordeler månedens inntekt: før din først.';
+	@override String get noteIncome => 'Før inntekten min';
+	@override String fixedKept({required Object amount}) => 'Fast beløp beholdt: ${amount}';
+	@override String percentFor({required Object name}) => 'Prosent: ${name}';
+}
+
+// Path: finances.categoryWords
+class _Translations$finances$categoryWords$nb extends Translations$finances$categoryWords$fr {
+	_Translations$finances$categoryWords$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override List<String> get housing => [
+		'husleie',
+		'hus',
+		'bolig',
+		'leie',
+		'leilighet',
+		'boliglån',
+		'hjem',
+	];
+	@override List<String> get food => [
+		'mat',
+		'dagligvarer',
+		'handling',
+		'måltid',
+		'marked',
+		'butikk',
+	];
+	@override List<String> get transport => [
+		'transport',
+		'taxi',
+		'drivstoff',
+		'bensin',
+		'diesel',
+		'billett',
+		'bil',
+		'buss',
+	];
+	@override List<String> get utilities => [
+		'regning',
+		'strøm',
+		'vann',
+		'telefon',
+		'mobil',
+		'internett',
+		'gass',
+	];
+	@override List<String> get health => [
+		'helse',
+		'medisin',
+		'sykehus',
+		'apotek',
+		'lege',
+		'tannlege',
+	];
+	@override List<String> get education => [
+		'skole',
+		'skolepenger',
+		'utdanning',
+		'barn',
+		'bøker',
+		'kurs',
+		'studier',
+	];
+	@override List<String> get family => [
+		'familie',
+		'foreldre',
+		'slektninger',
+		'støtte',
+	];
+	@override List<String> get clothing => [
+		'klær',
+		'sko',
+		'antrekk',
+		'bekledning',
+	];
+	@override List<String> get leisure => [
+		'utflukt',
+		'fritid',
+		'restaurant',
+		'kino',
+		'ferie',
+		'reise',
+		'underholdning',
+	];
+}
+
+// Path: finances.export
+class _Translations$finances$export$nb extends Translations$finances$export$fr {
+	_Translations$finances$export$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Eksporter som PDF';
+	@override String get tileText => 'Uke, måned eller år';
+	@override String get screenTitle => 'Eksporter regnskapet mitt';
+	@override String get week => 'Uke';
+	@override String get month => 'Måned';
+	@override String get year => 'År';
+	@override String get previous => 'Forrige periode';
+	@override String get next => 'Neste periode';
+	@override String get amountsHint => 'PDF-en viser alltid beløpene dine: det er ditt dokument.';
+	@override String get missing => 'En måned i denne perioden kunne ikke leses. Prøv igjen når du har tilkobling.';
+	@override String get empty => 'Ingen føringer i denne perioden.';
+	@override String entriesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n,
+		one: '${n} føring',
+		other: '${n} føringer',
+	);
+	@override late final _Translations$finances$export$doc$nb doc = _Translations$finances$export$doc$nb._(_root);
 }
 
 // Path: journey.groups
@@ -4251,6 +4985,52 @@ class _Translations$gamification$collective$nb extends Translations$gamification
 	);
 	@override String get noDisciples => 'Veien går man også sammen: når du følger opp disipler, vises ukens vandring deres her, uten navn.';
 	@override String get anonymous => 'Et totalt tall for gruppen, uten navn og uten rangering.';
+}
+
+// Path: invite.screen
+class _Translations$invite$screen$nb extends Translations$invite$screen$fr {
+	_Translations$invite$screen$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Inviter venner';
+	@override String get discipleTitle => 'Inviter en disippel';
+	@override String get headline => 'Ta med deg brødrene og søstrene dine';
+	@override String get reward => '1 måned Premium til deg og til dem, så snart de har fylt ut 7 rapporter i sin første måned. Opptil 12 måneder gis per år.';
+	@override String get discipleHeadline => 'Gå sammen med en ny disippel';
+	@override String get discipleText => 'Den fremtidige disippelen din registrerer seg med denne lenken: de sender deg en forespørsel om å bli disippelgiver, som du godtar med ett trykk. Etter deres første uke får dere begge en måned Premium.';
+	@override String get toDisciple => 'Følger du opp noen? Send lenken din som disippelgiver';
+	@override String get shareButton => 'Del lenken min';
+	@override String share({required Object link}) => 'Jeg inviterer deg til CMFI Connect, fellesskapets app for å skrive ned vandringen din med Gud hver dag. Registrer deg med lenken min: ${link}';
+	@override String discipleShare({required Object link}) => 'Jeg inviterer deg til CMFI Connect, så jeg kan gå sammen med deg i vandringen med Gud. Registrer deg med denne lenken og velg meg som disippelgiver: ${link}';
+	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n,
+		one: '${n} person invitert',
+		other: '${n} personer invitert',
+	);
+	@override String active({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n,
+		one: '${n} har fullført første uke',
+		other: '${n} har fullført første uke',
+	);
+	@override String months({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n,
+		one: '${n} måned mottatt i år av ${max}',
+		other: '${n} måneder mottatt i år av ${max}',
+	);
+}
+
+// Path: invite.field
+class _Translations$invite$field$nb extends Translations$invite$field$fr {
+	_Translations$invite$field$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Hvem inviterte deg?';
+	@override String get hint => 'brukernavnet deres, f.eks. paul.ngono';
+	@override String found({required Object name}) => 'Invitert av ${name}';
+	@override String get unknown => 'Fant ikke brukernavnet';
+	@override String disciple({required Object name}) => '${name} blir min disippelgiver · vil se rapportene mine';
+	@override String request({required Object name}) => '${name} vil motta forespørselen din.';
 }
 
 // Path: games.journey
@@ -4794,6 +5574,42 @@ class _Translations$bible$v2$aroundPage$nb extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'Repeter';
 	@override String get learn => 'Lær utenat';
+}
+
+// Path: finances.wisdom.themes
+class _Translations$finances$wisdom$themes$nb extends Translations$finances$wisdom$themes$fr {
+	_Translations$finances$wisdom$themes$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get all => 'Alle';
+	@override String get heart => 'Hjertet';
+	@override String get give => 'Gi';
+	@override String get save => 'Spare';
+	@override String get spend => 'Bruke';
+	@override String get debt => 'Gjeld';
+}
+
+// Path: finances.export.doc
+class _Translations$finances$export$doc$nb extends Translations$finances$export$doc$fr {
+	_Translations$finances$export$doc$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Økonomisk regnskap';
+	@override String get summary => 'Sammendrag';
+	@override String get ztf => 'ZTF-ark · Økonomi';
+	@override String get plan => 'Planen mot virkeligheten';
+	@override String get byEnvelope => 'Brukt per konvolutt';
+	@override String get savingsDebts => 'Sparing og gjeld';
+	@override String get debtsRepaid => 'Nedbetalt i perioden';
+	@override String get byMonth => 'Måned for måned';
+	@override String get monthColumn => 'Måned';
+	@override String get total => 'Totalt';
+	@override String get kind => 'Type';
+	@override String get detail => 'Detaljer';
 }
 
 // Path: journey.steps.firstReport
@@ -5435,6 +6251,8 @@ extension on TranslationsNb {
 			'app.tagline' => 'Vi vokser sammen, hver dag.',
 			'app.languageName' => 'Norsk bokmål',
 			'app.shareInvite' => ({required Object url}) => 'Last ned CMFI Connect-appen: ${url}',
+			'app.shareOnApp' => ({required Object what}) => '${what} på CMFI Connect',
+			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
 			'common.retry' => 'Prøv igjen',
 			'common.cancel' => 'Avbryt',
 			'common.save' => 'Lagre',
@@ -5640,6 +6458,24 @@ extension on TranslationsNb {
 			'nav.bible' => 'Bibel',
 			'nav.games' => 'Spill',
 			'nav.menu' => 'Deg',
+			'globalSearch.open' => 'Søk',
+			'globalSearch.hint' => 'Salme, vers, undervisning …',
+			'globalSearch.tip' => 'Søk i hele appen: salmer, Bibelen, undervisning, dokumenter, arrangementer, bønneemner og sider.',
+			'globalSearch.recent' => 'Nylige søk',
+			'globalSearch.clearRecent' => 'Fjern alle',
+			'globalSearch.removeRecent' => ({required Object query}) => 'Fjern «${query}»',
+			'globalSearch.all' => 'Alle',
+			'globalSearch.kinds.pages' => 'Sider',
+			'globalSearch.kinds.bible' => 'Bibelen',
+			'globalSearch.kinds.hymns' => 'Salmer',
+			'globalSearch.kinds.teachings' => 'Undervisning',
+			'globalSearch.kinds.documents' => 'Dokumenter',
+			'globalSearch.kinds.events' => 'Arrangementer',
+			'globalSearch.kinds.prayer' => 'Bønneemner',
+			'globalSearch.seeAll' => 'Se alle',
+			'globalSearch.none' => ({required Object query}) => 'Fant ingenting for «${query}».',
+			'globalSearch.offline' => 'Uten nett: denne delen kommer tilbake når du har nettverk.',
+			'globalSearch.offlineKept' => 'Uten nett: bare nedlastede budskap.',
 			'home.greeting' => ({required Object name}) => 'Hei ${name}',
 			'home.greetingNoName' => 'Hei',
 			'home.progress' => ({required Object filled, required Object total}) => '${filled} av ${total}',
@@ -5923,6 +6759,8 @@ extension on TranslationsNb {
 			'newItem.measuresKept' => 'Det punktet måler, endres ikke: dagene som allerede er fylt ut, beholder det.',
 			'more.title' => 'Mer',
 			'more.editProfile' => 'Rediger profilen min',
+			_ => null,
+		} ?? switch (path) {
 			'more.community' => 'Fellesskap',
 			'more.events' => 'Arrangementer',
 			'more.reports' => 'Daglig rapport',
@@ -5943,8 +6781,8 @@ extension on TranslationsNb {
 			'more.logoutPendingTitle' => 'Dager som ikke er sendt ennå',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} dag som ble lagret uten nettverk, er ikke sendt ennå. Hvis du logger ut nå, går den tapt.', other: '${n} dager som ble lagret uten nettverk, er ikke sendt ennå. Hvis du logger ut nå, går de tapt.', ), 
 			'more.logoutAnyway' => 'Logg ut',
-			_ => null,
-		} ?? switch (path) {
+			'more.logoutSyncTitle' => 'Ikke på kontoen din ennå',
+			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} endring (Bibelen, meditasjoner …) er ikke lagret på kontoen din ennå. Den sendes neste gang du logger inn på denne telefonen.', other: '${n} endringer (Bibelen, meditasjoner …) er ikke lagret på kontoen din ennå. De sendes neste gang du logger inn på denne telefonen.', ), 
 			'more.admin' => 'Administrasjon',
 			'more.staff' => 'Team og roller',
 			'more.manageEvents' => 'Administrer arrangementer',
@@ -6008,6 +6846,10 @@ extension on TranslationsNb {
 			'authorities.makeMakerText' => ({required Object name}) => '${name} får beskjed.',
 			'authorities.makeMakerTextFormer' => ({required Object name, required Object former}) => '${name} får beskjed. ${former} forblir blant lederne dine.',
 			'authorities.madeMaker' => ({required Object name}) => '${name} er nå disippelgiveren din.',
+			'authorities.financeSharing.title' => 'Del økonomioversikten min',
+			'authorities.financeSharing.help' => ({required Object name}) => '${name} ser månedsoversikten din i prosent og ja eller nei: aldri et beløp, en utgift eller en kreditor.',
+			'authorities.financeSharing.on' => ({required Object name}) => 'Økonomioversikten din deles med ${name}.',
+			'authorities.financeSharing.off' => ({required Object name}) => '${name} ser ikke lenger økonomioversikten din.',
 			'members.username' => 'Brukernavn',
 			'members.usernameHint' => 'fornavn.etternavn',
 			'members.usernameHelp' => 'Slik finner andre medlemmer deg.',
@@ -6122,6 +6964,13 @@ extension on TranslationsNb {
 			'hymns.lyrics.shareText' => 'Del tekst',
 			'hymns.lyrics.copy' => 'Kopier',
 			'hymns.lyrics.reference' => ({required Object number, required Object title}) => '— Salme ${number}, ${title}',
+			'hymns.audio.listen' => 'Hør denne salmen',
+			'hymns.audio.pause' => 'Pause',
+			'hymns.audio.resume' => 'Fortsett',
+			'hymns.audio.stop' => 'Slutt å lytte',
+			'hymns.audio.offline' => 'Denne salmen kan ikke høres uten nett ennå. Når du har hørt den én gang, blir den liggende på telefonen.',
+			'hymns.audio.hasAudio' => 'Kan høres',
+			'hymns.audio.nowPlaying' => 'Spilles nå',
 			'comingSoon.badge' => 'Kommer snart',
 			'comingSoon.backHome' => 'Tilbake til hjem',
 			'events.title' => 'Arrangementer',
@@ -6424,6 +7273,8 @@ extension on TranslationsNb {
 			'premium.end.dayTitle' => 'Premium utløper i morgen',
 			'premium.end.dayBody' => 'Forleng det nå, så mister du ingenting: den nye perioden legges til på slutten.',
 			'premium.end.renewTitle' => 'Premium fornyes snart',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => 'Den ${date} kommer en betalingsforespørsel til telefonen din: godkjenn den med PIN-koden din for å fortsette.',
 			'premium.nudge.title' => 'Hold oversikt over vandringen din',
 			'premium.nudge.text' => 'Året ditt med Gud, hvordan målene dine utvikler seg og widgeten på startskjermen.',
@@ -6457,8 +7308,6 @@ extension on TranslationsNb {
 			'premium.welcome.statsText' => 'Hvordan de vokser, uke etter uke.',
 			'premium.welcome.offlineText' => 'Lytt til budskapene hvor som helst.',
 			'premium.welcome.supportText' => 'Appen lever og vokser for hele fellesskapet.',
-			_ => null,
-		} ?? switch (path) {
 			'homeWidget.title' => 'I dag',
 			'homeWidget.done' => 'Ferdig',
 			'homeWidget.todo' => 'Å fylle ut',
@@ -6868,9 +7717,34 @@ extension on TranslationsNb {
 			'verses.photoN' => ({required Object n}) => 'Bilde ${n}',
 			'verses.colorN' => ({required Object n}) => 'Farge ${n}',
 			'verses.ownPhoto' => 'Ditt eget bilde',
+			'verses.youversionImages' => 'YouVersion-bilder',
+			'verses.youversionImage' => 'YouVersion-bilde',
+			'verses.youversionImageN' => ({required Object n}) => 'YouVersion-bilde ${n}',
 			'verses.style' => 'Stil',
 			'verses.styleQuote' => 'Sitat',
 			'verses.styleCard' => 'Kort',
+			'bibleStudy.study' => 'Studie',
+			'bibleStudy.studyOf' => ({required Object passage}) => 'Studie · ${passage}',
+			'bibleStudy.dictionary' => 'Ordbok',
+			'bibleStudy.original' => 'Gresk og hebraisk',
+			'bibleStudy.dictionaryTitle' => 'Bibelordbok',
+			'bibleStudy.dictionaryHint' => 'En person, et sted, et ord …',
+			'bibleStudy.dictionaryTip' => 'Slå opp en person, et sted eller et ord fra Bibelen: Abraham, Jerusalem, nåde …',
+			'bibleStudy.dictionaryNone' => ({required Object query}) => 'Ingenting i ordboken for «${query}».',
+			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Bibelordbok: «${word}»',
+			'bibleStudy.noEntries' => 'Ordboken har ingen artikkel om disse versene.',
+			'bibleStudy.inEnglish' => 'Artiklene er på engelsk foreløpig.',
+			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, fritt materiale), via Theographic Bible Metadata (CC BY-SA 4.0)',
+			'bibleStudy.hebrew' => 'Hebraisk',
+			'bibleStudy.greek' => 'Gresk',
+			'bibleStudy.verseIn' => ({required Object n, required Object language}) => 'Vers ${n} · ${language}',
+			'bibleStudy.noOriginal' => 'Ingen grunntekst for dette verset.',
+			'bibleStudy.tapWord' => 'Trykk på et ord for å se betydningen.',
+			'bibleStudy.glossesInEnglish' => 'Ord-for-ord-oversettelsen og definisjonene er på engelsk.',
+			'bibleStudy.originalSource' => 'Grunntekst og grammatisk analyse: Berean Interlinear Bible (fritt materiale)',
+			'bibleStudy.strong' => ({required Object number}) => 'Strong ${number}',
+			'bibleStudy.lexiconMissing' => 'Leksikonet har ingen artikkel om dette ordet.',
+			'bibleStudy.lexiconSource' => 'Leksikon: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)',
 			'bible.title' => 'Bibel',
 			'bible.books' => 'Bøker',
 			'bible.oldTestament' => 'Det gamle testamente',
@@ -6886,6 +7760,9 @@ extension on TranslationsNb {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} vers', other: '${n} vers', ), 
 			'bible.searchLimit' => ({required Object n}) => 'De første ${n} versene',
 			'bible.searchNeedsDownload' => 'For å søke etter ord i hele Bibelen må du laste den ned. Du kan allerede skrive inn en tekst: «Johannes 3,16».',
+			'bible.searchThemes' => 'Om dette temaet',
+			'bible.searchWords' => 'Med disse ordene',
+			'bible.searchThemesAll' => 'Se alle',
 			'bible.open' => ({required Object reference}) => 'Åpne ${reference}',
 			'bible.previous' => 'Forrige kapittel',
 			'bible.next' => 'Neste kapittel',
@@ -6910,6 +7787,8 @@ extension on TranslationsNb {
 			'bible.highlights' => 'Markert',
 			'bible.noFavorites' => 'Trykk på et vers, deretter «Lagre i Mine vers», for å finne det her.',
 			'bible.noHighlights' => 'Trykk på et vers, deretter en farge, for å markere det.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.tapHint' => 'Trykk på et vers for å markere, lagre, kopiere eller dele det.',
 			'bible.highlight' => ({required Object color}) => 'Marker med ${color}',
 			'bible.colors.yellow' => 'gult',
@@ -6971,8 +7850,6 @@ extension on TranslationsNb {
 			'bible.listen.previousChapter' => 'Forrige kapittel',
 			'bible.listen.nextChapter' => 'Neste kapittel',
 			'bible.listen.play' => 'Spill av',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.pause' => 'Pause',
 			'bible.listen.creditHint' => 'Åpne nettstedet til Trésorsonore',
 			'bible.listen.progress' => 'Framdrift i kapitlet',
@@ -7215,6 +8092,12 @@ extension on TranslationsNb {
 			'disciples.withGoals' => ({required Object items, required Object percent}) => '${items} · mål ${percent} %',
 			'disciples.noReportDay' => ({required Object date}) => '${date} · ingen rapport',
 			'disciples.noReportDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} dag uten rapport', other: '${n} dager uten rapport', ), 
+			'disciples.finances.title' => 'Månedens økonomi',
+			'disciples.finances.commitments' => ({required Object list}) => 'Forpliktelser: ${list}',
+			'disciples.finances.budget' => 'budsjett',
+			'disciples.finances.tithe' => 'tiende',
+			'disciples.finances.offering' => 'offergave',
+			'disciples.finances.separator' => ', ',
 			'weekStory.title' => 'Uken din med Gud',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} til ${to}',
 			'weekStory.intro' => 'Se tilbake på det du opplevde med Herren denne uken.',
@@ -7279,6 +8162,14 @@ extension on TranslationsNb {
 			'yearStory.goalsLead' => 'Målene dine',
 			'yearStory.goalsReached' => 'nådd i gjennomsnitt',
 			'yearStory.bestMonth' => ({required Object month, required Object percent}) => 'Din beste måned: ${month} · ${percent}',
+			'yearStory.yearWordLead' => 'Ditt ord for året',
+			'yearStory.yearWords.faithfulness' => 'Trofasthet',
+			'yearStory.yearWords.prayer' => 'Bønn',
+			'yearStory.yearWords.word' => 'Ordet',
+			'yearStory.yearWords.consecration' => 'Innvielse',
+			'yearStory.yearWords.perseverance' => 'Utholdenhet',
+			'yearStory.yearWords.beginning' => 'En ny begynnelse',
+			'yearStory.yearWordGoals' => ({required Object percent}) => '${percent} av målene dine nådd',
 			'yearStory.summaryTitle' => 'Året mitt med Gud',
 			'yearStory.statDays' => 'dager utfylt',
 			'yearStory.statStreak' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: 'dag på rad, rekorden din', other: 'dager på rad, rekorden din', ), 
@@ -7410,6 +8301,8 @@ extension on TranslationsNb {
 			'biblePlan.customDays' => 'Antall dager',
 			'biblePlan.customDaysHint' => 'Fra 1 til 730 dager',
 			'biblePlan.endsOn' => ({required Object date}) => 'Slutter ${date}',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'Planen starter ${date}.',
 			'biblePlan.start' => 'Start planen',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => 'Dag ${day} av ${total}',
@@ -7477,16 +8370,16 @@ extension on TranslationsNb {
 			'teachings.minutes' => ({required Object n}) => '${n} min',
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} t ${m}',
 			'teachings.left' => ({required Object time}) => '${time} igjen',
+			'teachings.fresh' => 'Ny',
 			'teachings.nowPlaying' => 'Spilles av',
 			'teachings.resume' => 'Fortsett',
 			'teachings.editions' => 'Utgaver',
 			'teachings.allOfCategory' => 'Alle budskap',
 			'teachings.backToShelves' => ({required Object name}) => 'Tilbake til seksjonene til ${name}',
+			'teachings.shelvesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} seksjon', other: '${n} seksjoner', ), 
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} utgave', other: '${n} utgaver', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: 'Se budskapet fra ${name}', other: 'Se alle ${n} budskapene fra ${name}', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '1 budskap til, utenfor denne utgaven', other: '${n} budskap til, utenfor denne utgaven', ), 
-			_ => null,
-		} ?? switch (path) {
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: 'Last ned dette budskapet', other: 'Last ned de ${n} budskapene', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: 'Last ned budskapet som mangler', other: 'Last ned de ${n} budskapene som mangler', ), 
 			'teachings.batchTitle' => 'Lagre på telefonen din?',
@@ -7496,6 +8389,10 @@ extension on TranslationsNb {
 			'teachings.batchStop' => 'Stopp',
 			'teachings.batchKept' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: 'Dette budskapet ligger på telefonen din', other: 'De ${n} budskapene ligger på telefonen din', ), 
 			'teachings.batchRemove' => 'Fjern',
+			'teachings.batchShort' => 'Last ned',
+			'teachings.batchShortProgress' => ({required Object done, required Object total}) => '${done} / ${total}',
+			'teachings.batchOffline' => 'Uten nett',
+			'teachings.batchBusy' => 'En annen nedlasting pågår',
 			'teachings.batchRemoveTitle' => 'Fjerne disse budskapene fra telefonen din?',
 			'teachings.batchRemoveText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: 'Det spilles ikke lenger av uten nett. Du kan laste det ned igjen.', other: 'De ${n} budskapene spilles ikke lenger av uten nett. Du kan laste dem ned igjen.', ), 
 			'teachings.sizeMb' => ({required Object n}) => '${n} MB',
@@ -7532,6 +8429,7 @@ extension on TranslationsNb {
 			'meditation.kept' => 'Meditasjonen er lagret',
 			'meditation.undone' => 'Fjernet fra rapporten din',
 			'meditation.empty' => 'Meditasjonene dine vises her.',
+			'meditation.openInBible' => 'Åpne i Bibelen',
 			'memorize.title' => 'Memorering',
 			'memorize.subtitle' => 'Gjem Ordet i hjertet ditt',
 			'memorize.toReview' => 'Til repetisjon',
@@ -7658,6 +8556,427 @@ extension on TranslationsNb {
 			'souls.prayerTitle' => 'Be for en sjel',
 			'souls.prayerBody' => 'Ta et øyeblikk til å be for dagens person.',
 			'souls.prayerChannel' => 'Bønn for sjeler',
+			'finances.reminderTitle' => 'Økonomigjennomgangen din',
+			'finances.reminderBody' => 'Måneden går mot slutten: ta to minutter og gå gjennom den for Guds ansikt.',
+			'finances.reminderChannel' => 'Månedlig økonomigjennomgang',
+			'finances.title' => 'Min økonomi',
+			'finances.moreSubtitle' => 'Tiende, budsjett, sparing og gjeld',
+			'finances.stepOf' => ({required Object n, required Object total}) => 'Trinn ${n} av ${total}',
+			'finances.next' => 'Neste',
+			'finances.commit' => 'Jeg forplikter meg',
+			'finances.committed' => 'Forpliktelsene dine er lagret. Måtte Gud styrke deg!',
+			'finances.stepGive' => 'Gi til Gud',
+			'finances.giveIntro' => 'Jeg gir Gud tilbake det som er hans, av all min inntekt.',
+			'finances.tithe' => 'Jeg gir tiende',
+			'finances.titheHint' => '10 % av all min inntekt',
+			'finances.offering' => 'Jeg legger til en offergave',
+			'finances.offeringHint' => 'Utover tienden, slik Gud legger det på mitt hjerte',
+			'finances.verseGive' => '«Før hele tienden inn i forrådshuset … og prøv mig på denne måte, sier Herren, hærskarenes Gud.»',
+			'finances.verseGiveRef' => 'Malaki 3,10',
+			'finances.stepSave' => 'Sparing',
+			'finances.saveIntro' => 'Jeg setter av en del av hver inntekt.',
+			'finances.hasSavings' => 'Jeg har allerede sparepenger',
+			'finances.savingsStart' => 'Spart beløp i dag',
+			'finances.savingsTarget' => 'Andel av inntekten som skal spares',
+			'finances.noTarget' => 'Ikke ennå',
+			'finances.verseSave' => '«Kostelige skatter og olje er i den vises bolig, men en dåre av et menneske sluker dem op.»',
+			'finances.verseSaveRef' => 'Ordspråkene 21,20',
+			'finances.stepDebts' => 'Gjeld',
+			'finances.debtsIntro' => 'Jeg kommer meg ut av gjelden, den ene etter den andre, den minste først.',
+			'finances.inDebt' => 'Jeg har gjeld nå',
+			'finances.verseDebts' => '«Bli ingen noget skyldig uten det å elske hverandre.»',
+			'finances.verseDebtsRef' => 'Romerne 13,8',
+			'finances.stepBudget' => 'Budsjett og valuta',
+			'finances.budgetIntro' => 'Hver måned planlegger jeg hva jeg skal bruke, konvolutt for konvolutt.',
+			'finances.budget' => 'Jeg fører budsjett hver måned',
+			'finances.currency' => 'Valuta',
+			'finances.currencyHint' => 'Den kan ikke endres etter at de første beløpene dine er ført.',
+			'finances.invalidAmount' => 'Skriv inn et gyldig beløp.',
+			'finances.envelopes.housing' => 'Bolig',
+			'finances.envelopes.food' => 'Mat',
+			'finances.envelopes.transport' => 'Transport',
+			'finances.envelopes.health' => 'Helse',
+			'finances.envelopes.family' => 'Familie',
+			'finances.envelopes.education' => 'Utdanning',
+			'finances.envelopes.other' => 'Annet',
+			'finances.envelopes.utilities' => 'Regninger',
+			'finances.envelopes.leisure' => 'Utflukter',
+			'finances.percent' => ({required Object n}) => '${n} %',
+			'finances.income' => 'Inntekt',
+			'finances.titheDue' => 'Tiende for denne måneden',
+			'finances.titheAhead' => 'Tiende: i forkant',
+			'finances.titheGiven' => 'Gitt tiende',
+			'finances.offeringGiven' => 'Offergave',
+			'finances.faithful' => 'Trofast i tienden',
+			'finances.left' => ({required Object amount}) => '${amount} igjen',
+			'finances.over' => ({required Object amount}) => '${amount} over',
+			'finances.plannedTitle' => ({required Object name}) => 'Planlagt for «${name}»',
+			'finances.plannedLabel' => 'Planlagt beløp denne måneden',
+			'finances.addEnvelope' => 'Legg til en konvolutt',
+			'finances.envelopeName' => 'Navn på konvolutten',
+			'finances.savingsTitle' => 'Sparing',
+			'finances.savedThisMonth' => ({required Object percent}) => '${percent} av inntekten din denne måneden',
+			'finances.savingsGoal' => ({required Object percent}) => 'Mål: ${percent}',
+			'finances.savingsBalance' => 'Totalt spart',
+			'finances.entriesTitle' => 'Føringer',
+			'finances.noEntries' => 'Ingen føringer denne måneden. Trykk på + for å føre en inntekt, en tiende eller en utgift.',
+			'finances.addEntry' => 'Før en post',
+			'finances.editEntry' => 'Rediger posten',
+			'finances.amount' => 'Beløp',
+			'finances.day' => 'Dag',
+			'finances.envelope' => 'Konvolutt',
+			'finances.note' => 'Notat (valgfritt)',
+			'finances.deleteEntry' => 'Slett',
+			'finances.deleteConfirm' => 'Slette denne posten?',
+			'finances.deleted' => 'Posten er slettet',
+			'finances.added' => 'Ført!',
+			'finances.hide' => 'Skjul beløp',
+			'finances.show' => 'Vis beløp',
+			'finances.lock' => ({required Object method}) => 'Lås med ${method}',
+			'finances.lockedTitle' => 'Økonomien din er låst',
+			'finances.unlock' => 'Lås opp',
+			'finances.unlockReason' => 'Åpne økonomien din',
+			'finances.reminder' => 'Påminnelse om gjennomgang ved månedsslutt',
+			'finances.commitments' => 'Mine forpliktelser',
+			'finances.previousMonth' => 'Forrige måned',
+			'finances.nextMonth' => 'Neste måned',
+			'finances.noEnvelope' => 'Legg til en konvolutt først.',
+			'finances.kinds.income' => 'Inntekt',
+			'finances.kinds.tithe' => 'Tiende',
+			'finances.kinds.offering' => 'Offergave',
+			'finances.kinds.expense' => 'Utgift',
+			'finances.kinds.saving' => 'Sparing',
+			'finances.kinds.withdrawal' => 'Uttak',
+			'finances.debtsTitle' => 'Gjeld',
+			'finances.debtsLeft' => 'Igjen å betale',
+			'finances.nextDebt' => ({required Object name}) => 'Neste å betale: ${name}',
+			'finances.noDebts' => 'Ingen gjeld ført. Måtte Gud bevare deg fri!',
+			'finances.addDebt' => 'Legg til en gjeld',
+			'finances.editDebt' => 'Rediger gjelden',
+			'finances.creditor' => 'Skyldig til',
+			'finances.debtAmount' => 'Lånt beløp',
+			'finances.startedOn' => 'Siden',
+			'finances.dueOn' => 'Betales før',
+			'finances.noDueOn' => 'Ingen dato',
+			'finances.debtNote' => 'Notat (valgfritt)',
+			'finances.deleteDebt' => 'Slett gjelden',
+			'finances.deleteDebtConfirm' => 'Slette denne gjelden og nedbetalingene?',
+			'finances.debtSaved' => 'Gjelden er lagret',
+			'finances.pay' => 'Før en nedbetaling',
+			'finances.payTitle' => ({required Object name}) => 'Nedbetaling til ${name}',
+			'finances.payLabel' => 'Nedbetalt beløp',
+			'finances.paid' => ({required Object paid, required Object amount}) => '${paid} nedbetalt av ${amount}',
+			'finances.debtLeft' => ({required Object amount}) => '${amount} igjen',
+			'finances.dueBy' => ({required Object date}) => 'Før ${date}',
+			'finances.closedDebts' => ({required Object n}) => 'Nedbetalt (${n})',
+			'finances.debtClosed' => 'Gjelden er nedbetalt! Gud være ære 🎉',
+			'finances.tooLarge' => 'Det er mer enn det som gjenstår å betale.',
+			'finances.stepsTitle' => 'De 6 trinnene ut av gjeld',
+			'finances.stepsDone' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} av 6 trinn', other: '${n} av 6 trinn', ), 
+			'finances.debtSteps.list' => 'Skrive opp all gjelden min',
+			'finances.debtSteps.pray' => 'Be over hver enkelt',
+			'finances.debtSteps.repent' => 'Omvende meg fra det som førte meg dit',
+			'finances.debtSteps.means' => 'Be om midler til å betale',
+			'finances.debtSteps.plan' => 'Planlegge nedbetalingene',
+			'finances.debtSteps.repay' => 'Betale den ene gjelden etter den andre',
+			'finances.flowTitle' => 'Penger inn og ut',
+			'finances.flowIn' => 'Inn',
+			'finances.flowOut' => 'Ut',
+			'finances.flowGiven' => 'Gitt til Gud',
+			'finances.flowSpent' => 'Brukt',
+			'finances.flowSaved' => 'Satt av',
+			'finances.flowBalance' => 'Igjen denne måneden',
+			'finances.flowOver' => 'Det gikk mer ut enn det kom inn denne måneden.',
+			'finances.flowPlanned' => ({required Object amount}) => 'av ${amount} planlagt',
+			'finances.flowPlanHint' => 'Planen din setter av beløp, men fører ingenting: trykk på en linje i «Min plan for måneden» for å føre det du har gitt, brukt eller spart.',
+			'finances.flowTrend' => 'Siste måneder',
+			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: inn ${incoming}, ut ${outgoing}',
+			'finances.titheDoneTitle' => 'Hele tienden er gitt!',
+			'finances.amen' => 'Amen',
+			'finances.report.title' => ({required Object month}) => 'Oversikt for ${month}',
+			'finances.report.textTitle' => ({required Object month}) => 'Min økonomioversikt · ${month}',
+			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
+			'finances.report.given' => 'Gitt til Gud',
+			'finances.report.faithful' => 'Trofast i tienden',
+			'finances.report.offering' => 'Offergave',
+			'finances.report.savings' => 'Sparing',
+			'finances.report.debts' => 'Gjeld',
+			'finances.report.budget' => 'Budsjett overholdt',
+			'finances.report.yes' => 'ja',
+			'finances.report.no' => 'nei',
+			'finances.report.noIncome' => 'ingen inntekt',
+			'finances.report.noBudget' => 'intet budsjett',
+			'finances.report.savedYes' => ({required Object percent}) => 'ja (${percent})',
+			'finances.report.debtsDown' => 'på vei ned',
+			'finances.report.debtsSame' => 'ingen nedbetaling denne måneden',
+			'finances.report.noDebt' => 'ingen gjeld',
+			'finances.report.income' => 'Inntekt',
+			'finances.report.tithe' => 'Tiende',
+			'finances.report.saved' => 'Spart',
+			'finances.report.withAmounts' => 'Ta med beløpene',
+			'finances.report.withAmountsHint' => 'Av: bare prosenter og ja eller nei deles.',
+			'finances.report.share' => 'Del',
+			'finances.report.asImage' => 'Som bilde',
+			'finances.report.asText' => 'Som tekst',
+			'finances.report.brand' => 'CMFI Connect · Min økonomi',
+			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} nedbetalt', other: '${n} nedbetalt', ), 
+			'finances.seeReport' => 'Se månedsoversikten',
+			'finances.wisdom.title' => 'Økonomisk visdom',
+			'finances.wisdom.intro' => 'Velprøvde prinsipper hentet fra Bibelen og store forfattere, med våre egne ord: for å gi trofast, spare, komme ut av gjeld og forvalte godt.',
+			'finances.wisdom.today' => 'Dagens prinsipp',
+			'finances.wisdom.todayLine' => ({required Object title}) => 'I dag: ${title}',
+			'finances.wisdom.themes.all' => 'Alle',
+			'finances.wisdom.themes.heart' => 'Hjertet',
+			'finances.wisdom.themes.give' => 'Gi',
+			'finances.wisdom.themes.save' => 'Spare',
+			'finances.wisdom.themes.spend' => 'Bruke',
+			'finances.wisdom.themes.debt' => 'Gjeld',
+			'finances.wisdom.inspiredBy' => ({required Object author}) => 'Inspirert av ${author}',
+			'finances.wisdom.inApp' => 'I appen',
+			'finances.wisdom.source' => 'Vers: Bibelen 1930',
+			'finances.wisdom.titles.0' => 'Alt tilhører Gud',
+			'finances.wisdom.titles.1' => 'Gud først',
+			'finances.wisdom.titles.2' => 'Gi med glede',
+			'finances.wisdom.titles.3' => 'Sett av rett etter Gud',
+			'finances.wisdom.titles.4' => 'En buffer for det uventede',
+			'finances.wisdom.titles.5' => 'Små beløp blir store',
+			'finances.wisdom.titles.6' => 'Gi hver mynt en oppgave',
+			'finances.wisdom.titles.7' => 'Lev under evne',
+			'finances.wisdom.titles.8' => 'Ingen ny gjeld',
+			'finances.wisdom.titles.9' => 'Snøballen',
+			'finances.wisdom.titles.10' => 'Nøysomhet',
+			'finances.wisdom.titles.11' => 'Tjen, spar, gi',
+			'finances.wisdom.texts.0' => 'Du eier ikke pengene dine; du forvalter dem. Det du tjener, er betrodd deg av Gud, og hver utgift er en avgjørelse tatt i hans navn. Å forvalte dem med omhu er allerede tilbedelse.',
+			'finances.wisdom.texts.1' => 'Den dagen inntekten kommer, sett av tienden først, før husleien, før handlingen. Det vi gir først, viser hvem vi stoler på; det vi gir av restene, ender ofte med å mangle.',
+			'finances.wisdom.texts.2' => 'Gud ser mer på hjertet enn på beløpet. R. G. LeTourneau, en amerikansk industrimann, endte med å gi 90 % av inntekten sin; han likte å si at Guds spade er større enn hans. Gi rundhåndet, slik man sår.',
+			'finances.wisdom.texts.3' => 'Den første hemmeligheten i «Den rikeste mannen i Babylon»: en del av alt du tjener, skal bli hos deg. Etter Gud, sett av en fast andel av hver inntekt før du bruker noe. Det som blir igjen, blir brukt; det som er satt av, vokser.',
+			'finances.wisdom.texts.4' => 'En bil som går i stykker, sykdom, en begravelse: det uventede kommer alltid. Sett av litt etter litt én måneds utgifter, så tre. Med denne bufferen blir det uventede ikke lenger til gjeld.',
+			'finances.wisdom.texts.5' => '«Vokt deg for små utgifter; en liten lekkasje kan senke et stort skip», skrev Benjamin Franklin. En kaffe hver dag, et unødvendig abonnement … og motsatt, en liten sum satt av hver uke. Begge deler vokser.',
+			'finances.wisdom.texts.6' => 'Før måneden begynner, gi hver mynt en oppgave: tienden, sparing, bolig, mat … til ingenting står igjen uten formål. Et budsjett er ikke et fengsel: det er en avgjørelse tatt på forhånd, med klart hode.',
+			'finances.wisdom.texts.7' => 'De fleste velstående lever enklere enn man skulle tro: de bruker mindre enn de tjener, over lang tid, uten å prøve å imponere. Tilpass livsstilen din, ikke etter andres, men etter det du har fått.',
+			'finances.wisdom.texts.8' => 'Den som låner, arbeider for den som låner ut. Begynn med å ikke legge til mer gjeld: ingen nye lån, ingen kjøp som skal betales senere. Man kommer ikke opp av et hull ved å grave dypere.',
+			'finances.wisdom.texts.9' => 'Skriv opp gjelden din fra den minste til den største. Betal minstebeløpet på alle, og alt annet på den minste. Når den er nedbetalt, legg det du ga til den, til den neste: snøballen vokser, og hver seier oppmuntrer til den neste.',
+			'finances.wisdom.texts.10' => 'Nøysomhet er ikke å ha alt, men å ha fred med det Gud gir i dag. Jeremiah Burroughs kalte det en «sjelden juvel»: den gjør deg fri fra kjøp som lover lykke, og beskytter deg mot gjeld som stjeler den.',
+			'finances.wisdom.texts.11' => 'John Wesley oppsummerte bruken av penger i tre regler: tjen alt du kan, ærlig; spar alt du kan, uten sløseri; gi alt du kan. Flittig arbeid gir næring til de to andre.',
+			'finances.wisdom.practices.0' => 'Før hver post: det er forvalterens rapport.',
+			'finances.wisdom.practices.1' => 'Så snart en inntekt er ført, vises tienden: gi den før alt annet.',
+			'finances.wisdom.practices.2' => 'Før også offergavene dine: de teller med i månedsoversikten.',
+			'finances.wisdom.practices.3' => 'Sett sparemålet ditt i «Mine forpliktelser», og før hver sum du setter av som «Sparing».',
+			'finances.wisdom.practices.4' => 'Gjør denne bufferen til din første sparing, og rør den bare i en virkelig nødsituasjon («Uttak»).',
+			'finances.wisdom.practices.5' => 'Se på «Brukt» i «Penger inn og ut»: de små linjene blir til store summer.',
+			'finances.wisdom.practices.6' => 'Ved begynnelsen av måneden, gi hver konvolutt et beløp; neste måned tar dem over.',
+			'finances.wisdom.practices.7' => 'Hold «Igjen denne måneden» over null.',
+			'finances.wisdom.practices.8' => 'Under «Gjeld», kryss av det første av de 6 trinnene: «Skrive opp all gjelden min».',
+			'finances.wisdom.practices.9' => 'Under «Gjeld» kommer den minste først: før hver nedbetaling.',
+			'finances.wisdom.practices.10' => 'Før et kjøp som ikke hører til noen konvolutt, vent en dag og be.',
+			'finances.wisdom.practices.11' => 'Åpne oversikten din hver måned: å gi, spare og bruke står på samme side.',
+			'finances.wisdom.verses.0' => '«Herren hører jorden til og dens fylde, jorderike og de som bor på det.»',
+			'finances.wisdom.verses.1' => '«Ær Herren med ditt gods og med førstegrøden av all din avling …»',
+			'finances.wisdom.verses.2' => '«Enhver gi så som han har foresatt sig i sitt hjerte, ikke med ulyst eller av tvang; for Gud elsker en glad giver.»',
+			'finances.wisdom.verses.3' => '«Kostelige skatter og olje er i den vises bolig, men en dåre av et menneske sluker dem op.»',
+			'finances.wisdom.verses.4' => '«Maurene, et folk uten styrke, og som dog lager sin føde i stand om sommeren …»',
+			'finances.wisdom.verses.5' => '«Rikdom som er vunnet på lettvint vis, minker, men den som samler litt efter litt, øker sitt gods.»',
+			'finances.wisdom.verses.6' => '«For hvem av eder som vil bygge et tårn, setter sig ikke først ned og beregner omkostningen, om han har nok til å fullføre det?»',
+			'finances.wisdom.verses.7' => '«Og han sa til dem: Se til og vokt eder for all havesyke! for ingens liv beror på hans eiendom, enda han har overflod.»',
+			'finances.wisdom.verses.8' => '«Den rike hersker over de fattige, og den som låner, blir træl av den som låner ut.»',
+			'finances.wisdom.verses.9' => '«Den ugudelige låner og betaler ikke tilbake, men den rettferdige forbarmer sig og gir.»',
+			'finances.wisdom.verses.10' => '«Og gudsfrykt med nøisomhet er en stor vinning.»',
+			'finances.wisdom.verses.11' => '«Den som arbeider med lat hånd, blir fattig, men de flittiges hånd gjør rik.»',
+			'finances.wisdom.refs.0' => 'Salme 24,1',
+			'finances.wisdom.refs.1' => 'Ordspråkene 3,9',
+			'finances.wisdom.refs.2' => '2. Korinter 9,7',
+			'finances.wisdom.refs.3' => 'Ordspråkene 21,20',
+			'finances.wisdom.refs.4' => 'Ordspråkene 30,25',
+			'finances.wisdom.refs.5' => 'Ordspråkene 13,11',
+			'finances.wisdom.refs.6' => 'Lukas 14,28',
+			'finances.wisdom.refs.7' => 'Lukas 12,15',
+			'finances.wisdom.refs.8' => 'Ordspråkene 22,7',
+			'finances.wisdom.refs.9' => 'Salme 37,21',
+			'finances.wisdom.refs.10' => '1. Timoteus 6,6',
+			'finances.wisdom.refs.11' => 'Ordspråkene 10,4',
+			'finances.categories.housing' => 'Bolig',
+			'finances.categories.food' => 'Mat',
+			'finances.categories.transport' => 'Transport',
+			'finances.categories.utilities' => 'Regninger',
+			'finances.categories.health' => 'Helse',
+			'finances.categories.education' => 'Utdanning og barn',
+			'finances.categories.family' => 'Familie og støtte',
+			'finances.categories.clothing' => 'Klær',
+			'finances.categories.leisure' => 'Utflukter og fritid',
+			'finances.categories.other' => 'Annet',
+			'finances.plan.title' => 'Min plan for måneden',
+			'finances.plan.noIncome' => 'Før inntekten din: planen fyller seg ut av seg selv.',
+			'finances.plan.fixed' => 'fast',
+			'finances.plan.toGive' => ({required Object amount}) => 'Å gi: ${amount}',
+			'finances.plan.given' => 'Gitt',
+			'finances.plan.carried' => ({required Object amount}) => '${amount} av det overført',
+			'finances.plan.toSave' => ({required Object amount}) => 'Å sette av: ${amount}',
+			'finances.plan.saved' => 'Satt av',
+			'finances.plan.choosePercent' => 'Velg en prosent',
+			'finances.plan.nothingPlanned' => 'Ingenting planlagt denne måneden',
+			'finances.plan.paid' => 'Betalt',
+			_ => null,
+		} ?? switch (path) {
+			'finances.plan.unassigned' => 'Ikke fordelt',
+			'finances.plan.overIncome' => ({required Object amount}) => 'Du planlegger ${amount} mer enn inntekten din.',
+			'finances.plan.advised' => 'Anbefalt plan',
+			'finances.plan.aboveBenchmark' => 'Over referansen',
+			'finances.plan.titheToGive' => 'Å gi denne måneden',
+			'finances.plan.planned' => 'Planlagt',
+			'finances.plan.spent' => 'Brukt',
+			'finances.plan.left' => 'Igjen',
+			'finances.plan.note' => ({required Object amount}) => 'Før ${amount}',
+			'finances.plan.noteAmount' => 'Før et beløp',
+			'finances.plan.editEnvelope' => 'Rediger konvolutten',
+			'finances.plan.changePercent' => 'Endre prosenten',
+			'finances.plan.changeMonth' => 'Endre beløpet for denne måneden',
+			'finances.plan.backToAuto' => 'Tilbake til automatisk beløp',
+			'finances.plan.adjustedHint' => 'Beløpet er endret bare for denne måneden',
+			'finances.plan.autoHint' => ({required Object percent}) => '${percent} av månedens inntekt',
+			'finances.plan.fixedHint' => 'Fast beløp hver måned',
+			'finances.plan.manualHint' => 'Planlagt for hånd, måned for måned',
+			'finances.plan.titheHint' => 'Alltid en tidel av inntekten din',
+			'finances.plan.offeringTitle' => 'Offergaven din',
+			'finances.plan.savingTitle' => 'Sparingen din',
+			'finances.plan.percentLabel' => 'Prosent av inntekten din',
+			'finances.plan.percentWorth' => ({required Object amount}) => 'det vil si ${amount} denne måneden',
+			'finances.plan.percentFromGoal' => 'Foreslått ut fra «Offergaver»-målet ditt i oversikten',
+			'finances.plan.percentInvalid' => 'Mellom 0 og 100.',
+			'finances.plan.percentSaved' => 'Prosenten er lagret',
+			'finances.plan.monthSaved' => 'Månedens beløp er lagret',
+			'finances.envelopeForm.menu' => ({required Object name}) => 'Valg for «${name}»',
+			'finances.envelopeForm.edit' => 'Rediger',
+			'finances.envelopeForm.remove' => 'Slett',
+			'finances.envelopeForm.addTitle' => 'Ny konvolutt',
+			'finances.envelopeForm.editTitle' => 'Rediger konvolutten',
+			'finances.envelopeForm.nameRequired' => 'Gi konvolutten et navn.',
+			'finances.envelopeForm.category' => 'Kategori',
+			'finances.envelopeForm.suggested' => 'Foreslått ut fra navnet',
+			'finances.envelopeForm.share' => 'Planlagt hver måned',
+			'finances.envelopeForm.sharePercent' => '% av inntekten',
+			'finances.envelopeForm.shareFixed' => 'Fast beløp',
+			'finances.envelopeForm.shareManual' => 'For hånd',
+			'finances.envelopeForm.percentInvalid' => 'Mellom 1 og 100.',
+			'finances.envelopeForm.amountLabel' => 'Beløp hver måned',
+			'finances.envelopeForm.manualHint' => 'Du skriver selv inn det planlagte beløpet, måned for måned.',
+			'finances.envelopeForm.noIncomeWorth' => 'Beløpet vil følge inntekten din hver måned.',
+			'finances.envelopeForm.archive' => 'Slett konvolutten',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => 'Slette «${name}»?',
+			'finances.envelopeForm.archiveText' => 'Utgifter som allerede er ført, blir stående i sine måneder. Den blir ikke lenger foreslått.',
+			'finances.envelopeForm.archived' => 'Konvolutten er slettet',
+			'finances.envelopeForm.saved' => 'Konvolutten er lagret',
+			'finances.envelopeForm.pastHint' => 'Tidligere måneder beholder det de planla.',
+			'finances.advice.benchmarkMax' => ({required Object percent}) => 'Referanse: høyst ${percent} av inntekten din.',
+			'finances.advice.benchmarkRange' => ({required Object low, required Object high}) => 'Referanse: ${low} til ${high} av inntekten din.',
+			'finances.advice.benchmarkWants' => ({required Object percent}) => 'Referanse: høyst ${percent} til alt du har lyst på (utflukter, klær).',
+			'finances.advice.benchmarkFood' => 'Ofte 10 til 15 % av inntekten; mer når inntekten er liten.',
+			'finances.advice.sourceRamsey' => 'Kilde: Ramsey Solutions.',
+			'finances.advice.sourceHousing' => 'Kilde: Ramsey Solutions. Over 30 % regnes en husholdning som «cost-burdened» (HUD-standard, USA).',
+			'finances.advice.sourceWants' => 'Kilde: 50/30/20-regelen av E. Warren og A. Warren Tyagi, «All Your Worth» (2005).',
+			'finances.advice.sourceFood' => 'En vanlig referanse, uten én enkelt kilde.',
+			'finances.advice.disclaimer' => 'Dette er referanser fra forfattere, for det meste nordamerikanske: tilpass dem til din virkelighet.',
+			'finances.advice.give' => 'Gi',
+			'finances.advice.save' => 'Spare',
+			'finances.advice.live' => 'Leve',
+			'finances.advice.benchmark' => ({required Object percent}) => 'referanse ${percent}',
+			'finances.advice.needsWants' => ({required Object needs, required Object wants}) => 'Å leve av: ${needs} til behov, ${wants} til ønsker (utflukter, klær).',
+			'finances.advice.rule503020' => '50/30/20-referansen: 50 % til behov, 30 % til ønsker, 20 % til sparing.',
+			'finances.advice.rule101080' => '10 · 10 · 80-referansen: gi 10 %, spar 10 %, lev av 80 %.',
+			'finances.advice.saveMore' => ({required Object percent}) => 'Du planlegger å spare mindre enn ${percent}: selv et lite steg til teller.',
+			'finances.advice.understand' => 'Forstå disse referansene',
+			'finances.advice.offerTitle' => 'En anbefalt plan for inntekten din?',
+			'finances.advice.offerText' => 'Inntekten din fordelt på konvoluttene dine, etter anerkjente referanser. Du endrer det du vil før du bruker den.',
+			'finances.advice.offerSee' => 'Se den anbefalte planen',
+			'finances.advice.offerLater' => 'Senere',
+			'finances.advice.advisedIntro' => 'Én måte å fordele hele månedens inntekt på. Endre det du vil, og bruk den.',
+			'finances.advice.total' => 'Totalt',
+			'finances.advice.over100' => ({required Object percent}) => 'Totalen er over 100 %: trekk fra ${percent}.',
+			'finances.advice.apply' => 'Bruk',
+			'finances.advice.applied' => 'Planen er tatt i bruk',
+			'finances.advice.needIncome' => 'Den anbefalte planen fordeler månedens inntekt: før din først.',
+			'finances.advice.noteIncome' => 'Før inntekten min',
+			'finances.advice.fixedKept' => ({required Object amount}) => 'Fast beløp beholdt: ${amount}',
+			'finances.advice.percentFor' => ({required Object name}) => 'Prosent: ${name}',
+			'finances.categoryWords.housing.0' => 'husleie',
+			'finances.categoryWords.housing.1' => 'hus',
+			'finances.categoryWords.housing.2' => 'bolig',
+			'finances.categoryWords.housing.3' => 'leie',
+			'finances.categoryWords.housing.4' => 'leilighet',
+			'finances.categoryWords.housing.5' => 'boliglån',
+			'finances.categoryWords.housing.6' => 'hjem',
+			'finances.categoryWords.food.0' => 'mat',
+			'finances.categoryWords.food.1' => 'dagligvarer',
+			'finances.categoryWords.food.2' => 'handling',
+			'finances.categoryWords.food.3' => 'måltid',
+			'finances.categoryWords.food.4' => 'marked',
+			'finances.categoryWords.food.5' => 'butikk',
+			'finances.categoryWords.transport.0' => 'transport',
+			'finances.categoryWords.transport.1' => 'taxi',
+			'finances.categoryWords.transport.2' => 'drivstoff',
+			'finances.categoryWords.transport.3' => 'bensin',
+			'finances.categoryWords.transport.4' => 'diesel',
+			'finances.categoryWords.transport.5' => 'billett',
+			'finances.categoryWords.transport.6' => 'bil',
+			'finances.categoryWords.transport.7' => 'buss',
+			'finances.categoryWords.utilities.0' => 'regning',
+			'finances.categoryWords.utilities.1' => 'strøm',
+			'finances.categoryWords.utilities.2' => 'vann',
+			'finances.categoryWords.utilities.3' => 'telefon',
+			'finances.categoryWords.utilities.4' => 'mobil',
+			'finances.categoryWords.utilities.5' => 'internett',
+			'finances.categoryWords.utilities.6' => 'gass',
+			'finances.categoryWords.health.0' => 'helse',
+			'finances.categoryWords.health.1' => 'medisin',
+			'finances.categoryWords.health.2' => 'sykehus',
+			'finances.categoryWords.health.3' => 'apotek',
+			'finances.categoryWords.health.4' => 'lege',
+			'finances.categoryWords.health.5' => 'tannlege',
+			'finances.categoryWords.education.0' => 'skole',
+			'finances.categoryWords.education.1' => 'skolepenger',
+			'finances.categoryWords.education.2' => 'utdanning',
+			'finances.categoryWords.education.3' => 'barn',
+			'finances.categoryWords.education.4' => 'bøker',
+			'finances.categoryWords.education.5' => 'kurs',
+			'finances.categoryWords.education.6' => 'studier',
+			'finances.categoryWords.family.0' => 'familie',
+			'finances.categoryWords.family.1' => 'foreldre',
+			'finances.categoryWords.family.2' => 'slektninger',
+			'finances.categoryWords.family.3' => 'støtte',
+			'finances.categoryWords.clothing.0' => 'klær',
+			'finances.categoryWords.clothing.1' => 'sko',
+			'finances.categoryWords.clothing.2' => 'antrekk',
+			'finances.categoryWords.clothing.3' => 'bekledning',
+			'finances.categoryWords.leisure.0' => 'utflukt',
+			'finances.categoryWords.leisure.1' => 'fritid',
+			'finances.categoryWords.leisure.2' => 'restaurant',
+			'finances.categoryWords.leisure.3' => 'kino',
+			'finances.categoryWords.leisure.4' => 'ferie',
+			'finances.categoryWords.leisure.5' => 'reise',
+			'finances.categoryWords.leisure.6' => 'underholdning',
+			'finances.export.title' => 'Eksporter som PDF',
+			'finances.export.tileText' => 'Uke, måned eller år',
+			'finances.export.screenTitle' => 'Eksporter regnskapet mitt',
+			'finances.export.week' => 'Uke',
+			'finances.export.month' => 'Måned',
+			'finances.export.year' => 'År',
+			'finances.export.previous' => 'Forrige periode',
+			'finances.export.next' => 'Neste periode',
+			'finances.export.amountsHint' => 'PDF-en viser alltid beløpene dine: det er ditt dokument.',
+			'finances.export.missing' => 'En måned i denne perioden kunne ikke leses. Prøv igjen når du har tilkobling.',
+			'finances.export.empty' => 'Ingen føringer i denne perioden.',
+			'finances.export.entriesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} føring', other: '${n} føringer', ), 
+			'finances.export.doc.title' => 'Økonomisk regnskap',
+			'finances.export.doc.summary' => 'Sammendrag',
+			'finances.export.doc.ztf' => 'ZTF-ark · Økonomi',
+			'finances.export.doc.plan' => 'Planen mot virkeligheten',
+			'finances.export.doc.byEnvelope' => 'Brukt per konvolutt',
+			'finances.export.doc.savingsDebts' => 'Sparing og gjeld',
+			'finances.export.doc.debtsRepaid' => 'Nedbetalt i perioden',
+			'finances.export.doc.byMonth' => 'Måned for måned',
+			'finances.export.doc.monthColumn' => 'Måned',
+			'finances.export.doc.total' => 'Totalt',
+			'finances.export.doc.kind' => 'Type',
+			'finances.export.doc.detail' => 'Detaljer',
 			'fasts.title' => 'Mine faster',
 			'fasts.intro' => 'Sett deg selv til side for Gud: velg fasten din og hva du faster for. Hver dag du holder ut, teller i rapporten din.',
 			'fasts.moreSubtitle' => 'Full eller delvis faste, regnet dag for dag',
@@ -7843,6 +9162,29 @@ extension on TranslationsNb {
 			'me.nextStep' => ({required Object name}) => 'neste: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} å kontakte igjen',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} person', other: '${n} personer', ), 
+			'invite.menuTitle' => 'Inviter venner',
+			'invite.menuSubtitle' => '1 måned Premium hver etter deres første uke',
+			'invite.renameWarning' => 'Hvis du endrer det, slutter invitasjonslenkene du allerede har sendt, å virke.',
+			'invite.screen.title' => 'Inviter venner',
+			'invite.screen.discipleTitle' => 'Inviter en disippel',
+			'invite.screen.headline' => 'Ta med deg brødrene og søstrene dine',
+			'invite.screen.reward' => '1 måned Premium til deg og til dem, så snart de har fylt ut 7 rapporter i sin første måned. Opptil 12 måneder gis per år.',
+			'invite.screen.discipleHeadline' => 'Gå sammen med en ny disippel',
+			'invite.screen.discipleText' => 'Den fremtidige disippelen din registrerer seg med denne lenken: de sender deg en forespørsel om å bli disippelgiver, som du godtar med ett trykk. Etter deres første uke får dere begge en måned Premium.',
+			'invite.screen.toDisciple' => 'Følger du opp noen? Send lenken din som disippelgiver',
+			'invite.screen.shareButton' => 'Del lenken min',
+			'invite.screen.share' => ({required Object link}) => 'Jeg inviterer deg til CMFI Connect, fellesskapets app for å skrive ned vandringen din med Gud hver dag. Registrer deg med lenken min: ${link}',
+			'invite.screen.discipleShare' => ({required Object link}) => 'Jeg inviterer deg til CMFI Connect, så jeg kan gå sammen med deg i vandringen med Gud. Registrer deg med denne lenken og velg meg som disippelgiver: ${link}',
+			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} person invitert', other: '${n} personer invitert', ), 
+			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} har fullført første uke', other: '${n} har fullført første uke', ), 
+			'invite.screen.months' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} måned mottatt i år av ${max}', other: '${n} måneder mottatt i år av ${max}', ), 
+			'invite.field.label' => 'Hvem inviterte deg?',
+			'invite.field.hint' => 'brukernavnet deres, f.eks. paul.ngono',
+			'invite.field.found' => ({required Object name}) => 'Invitert av ${name}',
+			'invite.field.unknown' => 'Fant ikke brukernavnet',
+			'invite.field.disciple' => ({required Object name}) => '${name} blir min disippelgiver · vil se rapportene mine',
+			'invite.field.request' => ({required Object name}) => '${name} vil motta forespørselen din.',
+			'invite.alreadyMember' => 'Du har allerede en konto: denne invitasjonen er for nye medlemmer.',
 			'settings.analytics' => 'Hjelp til med å forbedre appen',
 			'settings.analyticsText' => 'Bruksstatistikk, uten navnet ditt, nummeret ditt eller det du skriver',
 			'settings.title' => 'Innstillinger',
@@ -7987,6 +9329,8 @@ extension on TranslationsNb {
 			'games.flightAgain' => 'Prøv igjen',
 			'games.flightNext' => 'Et annet vers',
 			'games.flightDone' => 'Ferdig',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.title' => 'Erobringen av Kanaan',
 			'games.journey.subtitle' => 'Fra Egypt til Kanaan, ett vers per etappe',
 			'games.journey.stage' => ({required Object n, required Object total}) => 'Etappe ${n} av ${total}',
@@ -7999,8 +9343,6 @@ extension on TranslationsNb {
 			'games.journey.places.6' => 'Tabernaklet',
 			'games.journey.places.7' => 'Kadesj',
 			'games.journey.places.8' => 'Moabs sletter',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.9' => 'Jordan',
 			'games.journey.places.10' => 'Jeriko',
 			'games.journey.places.11' => 'Kanaan',

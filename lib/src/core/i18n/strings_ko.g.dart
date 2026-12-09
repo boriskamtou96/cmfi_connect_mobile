@@ -47,6 +47,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$ko auth = _Translations$auth$ko._(_root);
 	@override late final _Translations$countries$ko countries = _Translations$countries$ko._(_root);
 	@override late final _Translations$nav$ko nav = _Translations$nav$ko._(_root);
+	@override late final _Translations$globalSearch$ko globalSearch = _Translations$globalSearch$ko._(_root);
 	@override late final _Translations$home$ko home = _Translations$home$ko._(_root);
 	@override late final _Translations$reports$ko reports = _Translations$reports$ko._(_root);
 	@override late final _Translations$reminder$ko reminder = _Translations$reminder$ko._(_root);
@@ -70,6 +71,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shortcuts$ko shortcuts = _Translations$shortcuts$ko._(_root);
 	@override late final _Translations$blocking$ko blocking = _Translations$blocking$ko._(_root);
 	@override late final _Translations$verses$ko verses = _Translations$verses$ko._(_root);
+	@override late final _Translations$bibleStudy$ko bibleStudy = _Translations$bibleStudy$ko._(_root);
 	@override late final _Translations$bible$ko bible = _Translations$bible$ko._(_root);
 	@override late final _Translations$profilePhoto$ko profilePhoto = _Translations$profilePhoto$ko._(_root);
 	@override late final _Translations$disciples$ko disciples = _Translations$disciples$ko._(_root);
@@ -82,6 +84,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$ko meditation = _Translations$meditation$ko._(_root);
 	@override late final _Translations$memorize$ko memorize = _Translations$memorize$ko._(_root);
 	@override late final _Translations$souls$ko souls = _Translations$souls$ko._(_root);
+	@override late final _Translations$finances$ko finances = _Translations$finances$ko._(_root);
 	@override late final _Translations$fasts$ko fasts = _Translations$fasts$ko._(_root);
 	@override late final _Translations$received$ko received = _Translations$received$ko._(_root);
 	@override late final _Translations$update$ko update = _Translations$update$ko._(_root);
@@ -89,6 +92,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$gamification$ko gamification = _Translations$gamification$ko._(_root);
 	@override late final _Translations$menu$ko menu = _Translations$menu$ko._(_root);
 	@override late final _Translations$me$ko me = _Translations$me$ko._(_root);
+	@override late final _Translations$invite$ko invite = _Translations$invite$ko._(_root);
 	@override late final _Translations$settings$ko settings = _Translations$settings$ko._(_root);
 	@override late final _Translations$reading$ko reading = _Translations$reading$ko._(_root);
 	@override late final _Translations$games$ko games = _Translations$games$ko._(_root);
@@ -108,6 +112,8 @@ class _Translations$app$ko extends Translations$app$fr {
 	@override String get tagline => '매일 함께 자라 가요.';
 	@override String get languageName => '한국어';
 	@override String shareInvite({required Object url}) => 'CMFI Connect 앱을 내려받으세요: ${url}';
+	@override String shareOnApp({required Object what}) => 'CMFI Connect의 ${what}';
+	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
 }
 
 // Path: common
@@ -254,6 +260,27 @@ class _Translations$nav$ko extends Translations$nav$fr {
 	@override String get bible => '성경';
 	@override String get games => '게임';
 	@override String get menu => '나';
+}
+
+// Path: globalSearch
+class _Translations$globalSearch$ko extends Translations$globalSearch$fr {
+	_Translations$globalSearch$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get open => '검색';
+	@override String get hint => '찬송가, 성경 구절, 말씀 가르침…';
+	@override String get tip => '앱 전체에서 찾아보세요: 찬송가, 성경, 말씀 가르침, 문서, 행사, 기도 제목과 페이지까지.';
+	@override String get recent => '최근 검색';
+	@override String get clearRecent => '모두 지우기';
+	@override String removeRecent({required Object query}) => '“${query}” 삭제';
+	@override String get all => '전체';
+	@override late final _Translations$globalSearch$kinds$ko kinds = _Translations$globalSearch$kinds$ko._(_root);
+	@override String get seeAll => '모두 보기';
+	@override String none({required Object query}) => '“${query}”에 대한 결과가 없어요.';
+	@override String get offline => '오프라인: 네트워크가 연결되면 이 부분이 다시 나타나요.';
+	@override String get offlineKept => '오프라인: 내려받은 말씀만 보여요.';
 }
 
 // Path: home
@@ -503,6 +530,10 @@ class _Translations$more$ko extends Translations$more$fr {
 		other: '네트워크 없이 저장한 ${n}일치 기록을 아직 보내지 못했어요. 지금 로그아웃하면 사라져요.',
 	);
 	@override String get logoutAnyway => '로그아웃';
+	@override String get logoutSyncTitle => '아직 계정에 저장되지 않았어요';
+	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
+		other: '변경 사항 ${n}개(성경, 묵상…)가 아직 계정에 저장되지 않았어요. 다음에 이 휴대폰에서 로그인할 때 전송돼요.',
+	);
 	@override String get admin => '관리';
 	@override String get staff => '팀과 역할';
 	@override String get manageEvents => '행사 관리';
@@ -555,6 +586,7 @@ class _Translations$authorities$ko extends Translations$authorities$fr {
 	@override String makeMakerText({required Object name}) => '${name}님에게 알려 드려요.';
 	@override String makeMakerTextFormer({required Object name, required Object former}) => '${name}님에게 알려 드려요. ${former}님은 계속 내 리더로 남아요.';
 	@override String madeMaker({required Object name}) => '${name}님이 이제 제자 삼는 분이에요.';
+	@override late final _Translations$authorities$financeSharing$ko financeSharing = _Translations$authorities$financeSharing$ko._(_root);
 }
 
 // Path: members
@@ -629,6 +661,7 @@ class _Translations$hymns$ko extends Translations$hymns$fr {
 	@override String get changeBook => '찬송가집 바꾸기';
 	@override String get random => '무작위';
 	@override late final _Translations$hymns$lyrics$ko lyrics = _Translations$hymns$lyrics$ko._(_root);
+	@override late final _Translations$hymns$audio$ko audio = _Translations$hymns$audio$ko._(_root);
 }
 
 // Path: comingSoon
@@ -1073,9 +1106,43 @@ class _Translations$verses$ko extends Translations$verses$fr {
 	@override String photoN({required Object n}) => '이미지 ${n}';
 	@override String colorN({required Object n}) => '색상 ${n}';
 	@override String get ownPhoto => '내 사진';
+	@override String get youversionImages => 'YouVersion 이미지';
+	@override String get youversionImage => 'YouVersion 이미지';
+	@override String youversionImageN({required Object n}) => 'YouVersion 이미지 ${n}';
 	@override String get style => '스타일';
 	@override String get styleQuote => '인용';
 	@override String get styleCard => '카드';
+}
+
+// Path: bibleStudy
+class _Translations$bibleStudy$ko extends Translations$bibleStudy$fr {
+	_Translations$bibleStudy$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get study => '연구';
+	@override String studyOf({required Object passage}) => '연구 · ${passage}';
+	@override String get dictionary => '사전';
+	@override String get original => '헬라어와 히브리어';
+	@override String get dictionaryTitle => '성경 사전';
+	@override String get dictionaryHint => '인물, 장소, 단어…';
+	@override String get dictionaryTip => '성경의 인물, 장소, 단어를 찾아보세요: 아브라함, 예루살렘, 은혜…';
+	@override String dictionaryNone({required Object query}) => '사전에 “${query}”에 대한 항목이 없어요.';
+	@override String dictionaryOf({required Object word}) => '성경 사전: “${word}”';
+	@override String get noEntries => '이 구절들에 대한 사전 항목이 없어요.';
+	@override String get inEnglish => '지금은 항목이 영어로만 제공돼요.';
+	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, 퍼블릭 도메인), Theographic Bible Metadata 제공 (CC BY-SA 4.0)';
+	@override String get hebrew => '히브리어';
+	@override String get greek => '헬라어';
+	@override String verseIn({required Object n, required Object language}) => '${n}절 · ${language}';
+	@override String get noOriginal => '이 구절에는 원문이 없어요.';
+	@override String get tapWord => '단어를 누르면 뜻이 나와요.';
+	@override String get glossesInEnglish => '직역과 뜻풀이는 영어로 제공돼요.';
+	@override String get originalSource => '원문과 문법 분석: Berean Interlinear Bible (퍼블릭 도메인)';
+	@override String strong({required Object number}) => 'Strong ${number}';
+	@override String get lexiconMissing => '사전에 이 단어에 대한 항목이 없어요.';
+	@override String get lexiconSource => '사전: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)';
 }
 
 // Path: bible
@@ -1104,6 +1171,9 @@ class _Translations$bible$ko extends Translations$bible$fr {
 	);
 	@override String searchLimit({required Object n}) => '처음 ${n}구절';
 	@override String get searchNeedsDownload => '성경 전체에서 단어를 검색하려면 먼저 내려받아 주세요. 구절은 지금도 입력할 수 있어요: "요한복음 3:16".';
+	@override String get searchThemes => '이 주제에 관해';
+	@override String get searchWords => '이 단어가 들어간 구절';
+	@override String get searchThemesAll => '모두 보기';
 	@override String open({required Object reference}) => '${reference} 열기';
 	@override String get previous => '이전 장';
 	@override String get next => '다음 장';
@@ -1278,6 +1348,7 @@ class _Translations$disciples$ko extends Translations$disciples$fr {
 	@override String noReportDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
 		other: '보고서 없는 날 ${n}일',
 	);
+	@override late final _Translations$disciples$finances$ko finances = _Translations$disciples$finances$ko._(_root);
 }
 
 // Path: weekStory
@@ -1396,6 +1467,9 @@ class _Translations$yearStory$ko extends Translations$yearStory$fr {
 	@override String get goalsLead => '나의 목표';
 	@override String get goalsReached => '평균 달성';
 	@override String bestMonth({required Object month, required Object percent}) => '가장 좋았던 달: ${month} · ${percent}';
+	@override String get yearWordLead => '올해의 단어';
+	@override late final _Translations$yearStory$yearWords$ko yearWords = _Translations$yearStory$yearWords$ko._(_root);
+	@override String yearWordGoals({required Object percent}) => '목표의 ${percent} 달성';
 	@override String get summaryTitle => '하나님과 함께한 나의 한 해';
 	@override String get statDays => '일 작성함';
 	@override String statStreak({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
@@ -1627,11 +1701,15 @@ class _Translations$teachings$ko extends Translations$teachings$fr {
 	@override String minutes({required Object n}) => '${n}분';
 	@override String hoursMinutes({required Object h, required Object m}) => '${h}시간 ${m}분';
 	@override String left({required Object time}) => '${time} 남음';
+	@override String get fresh => '새 말씀';
 	@override String get nowPlaying => '재생 중';
 	@override String get resume => '이어 듣기';
 	@override String get editions => '회차';
 	@override String get allOfCategory => '모든 말씀';
 	@override String backToShelves({required Object name}) => '${name}의 분류로 돌아가기';
+	@override String shelvesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
+		other: '${n}개 섹션',
+	);
 	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
 		other: '회차 ${n}개',
 	);
@@ -1660,6 +1738,10 @@ class _Translations$teachings$ko extends Translations$teachings$fr {
 		other: '말씀 ${n}편이 휴대폰에 있어요',
 	);
 	@override String get batchRemove => '삭제';
+	@override String get batchShort => '내려받기';
+	@override String batchShortProgress({required Object done, required Object total}) => '${done} / ${total}';
+	@override String get batchOffline => '오프라인';
+	@override String get batchBusy => '다른 내려받기가 진행 중이에요';
 	@override String get batchRemoveTitle => '휴대폰에서 이 말씀들을 삭제할까요?';
 	@override String batchRemoveText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
 		other: '말씀 ${n}편을 네트워크 없이 더 이상 들을 수 없어요. 다시 내려받을 수 있어요.',
@@ -1715,6 +1797,7 @@ class _Translations$meditation$ko extends Translations$meditation$fr {
 	@override String get kept => '묵상을 저장했어요';
 	@override String get undone => '보고서에서 뺐어요';
 	@override String get empty => '묵상 기록이 여기에 나타나요.';
+	@override String get openInBible => '성경에서 열기';
 }
 
 // Path: memorize
@@ -1877,6 +1960,145 @@ class _Translations$souls$ko extends Translations$souls$fr {
 	@override String get prayerTitle => '한 영혼을 위해 기도해요';
 	@override String get prayerBody => '오늘 기도할 사람을 위해 잠시 기도해 보세요.';
 	@override String get prayerChannel => '영혼을 위한 기도';
+}
+
+// Path: finances
+class _Translations$finances$ko extends Translations$finances$fr {
+	_Translations$finances$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get reminderTitle => '재정 점검';
+	@override String get reminderBody => '한 달이 끝나가요. 2분만 내어 하나님 앞에서 이번 달을 돌아보세요.';
+	@override String get reminderChannel => '월간 재정 점검';
+	@override String get title => '내 재정';
+	@override String get moreSubtitle => '십일조, 예산, 저축, 빚';
+	@override String stepOf({required Object total, required Object n}) => '${total}단계 중 ${n}단계';
+	@override String get next => '다음';
+	@override String get commit => '다짐해요';
+	@override String get committed => '다짐이 저장되었어요. 하나님께서 힘 주시기를!';
+	@override String get stepGive => '하나님께 드리기';
+	@override String get giveIntro => '나의 모든 수입에서 하나님의 것을 하나님께 돌려드려요.';
+	@override String get tithe => '십일조를 드려요';
+	@override String get titheHint => '모든 수입의 10%';
+	@override String get offering => '헌금을 더 드려요';
+	@override String get offeringHint => '십일조 외에, 하나님께서 마음에 주시는 대로';
+	@override String get verseGive => '“너희의 온전한 십일조를 창고에 들여… 그것으로 나를 시험하여 … 만군의 여호와가 이르노라”';
+	@override String get verseGiveRef => '말라기 3:10';
+	@override String get stepSave => '저축';
+	@override String get saveIntro => '수입이 생길 때마다 일부를 따로 떼어 두어요.';
+	@override String get hasSavings => '이미 저축이 있어요';
+	@override String get savingsStart => '현재 저축액';
+	@override String get savingsTarget => '저축할 수입 비율';
+	@override String get noTarget => '아직 없음';
+	@override String get verseSave => '“지혜 있는 자의 집에는 귀한 보배와 기름이 있으나 미련한 자는 이것을 다 삼켜 버리느니라”';
+	@override String get verseSaveRef => '잠언 21:20';
+	@override String get stepDebts => '빚';
+	@override String get debtsIntro => '가장 작은 빚부터 하나씩 갚아 빚에서 벗어나요.';
+	@override String get inDebt => '지금 빚이 있어요';
+	@override String get verseDebts => '“피차 사랑의 빚 외에는 아무에게든지 아무 빚도 지지 말라”';
+	@override String get verseDebtsRef => '로마서 13:8';
+	@override String get stepBudget => '예산과 통화';
+	@override String get budgetIntro => '매달 쓸 돈을 봉투별로 미리 계획해요.';
+	@override String get budget => '매달 예산을 세워요';
+	@override String get currency => '통화';
+	@override String get currencyHint => '첫 금액을 기록하고 나면 더 이상 바꿀 수 없어요.';
+	@override String get invalidAmount => '올바른 금액을 입력하세요.';
+	@override late final _Translations$finances$envelopes$ko envelopes = _Translations$finances$envelopes$ko._(_root);
+	@override String percent({required Object n}) => '${n}%';
+	@override String get income => '수입';
+	@override String get titheDue => '이번 달 드릴 십일조';
+	@override String get titheAhead => '십일조: 미리 드림';
+	@override String get titheGiven => '드린 십일조';
+	@override String get offeringGiven => '헌금';
+	@override String get faithful => '십일조에 신실함';
+	@override String left({required Object amount}) => '${amount} 남음';
+	@override String over({required Object amount}) => '${amount} 초과';
+	@override String plannedTitle({required Object name}) => '“${name}” 계획';
+	@override String get plannedLabel => '이번 달 계획 금액';
+	@override String get addEnvelope => '봉투 추가';
+	@override String get envelopeName => '봉투 이름';
+	@override String get savingsTitle => '저축';
+	@override String savedThisMonth({required Object percent}) => '이번 달 수입의 ${percent}';
+	@override String savingsGoal({required Object percent}) => '목표: ${percent}';
+	@override String get savingsBalance => '총 저축액';
+	@override String get entriesTitle => '기록';
+	@override String get noEntries => '이번 달 기록이 없어요. +를 눌러 수입, 십일조, 지출을 기록하세요.';
+	@override String get addEntry => '기록하기';
+	@override String get editEntry => '기록 수정';
+	@override String get amount => '금액';
+	@override String get day => '날짜';
+	@override String get envelope => '봉투';
+	@override String get note => '메모 (선택)';
+	@override String get deleteEntry => '삭제';
+	@override String get deleteConfirm => '이 기록을 삭제할까요?';
+	@override String get deleted => '기록을 삭제했어요';
+	@override String get added => '기록했어요!';
+	@override String get hide => '금액 숨기기';
+	@override String get show => '금액 보기';
+	@override String lock({required Object method}) => '${method}(으)로 잠그기';
+	@override String get lockedTitle => '재정이 잠겨 있어요';
+	@override String get unlock => '잠금 해제';
+	@override String get unlockReason => '내 재정 열기';
+	@override String get reminder => '월말 점검 알림';
+	@override String get commitments => '나의 다짐';
+	@override String get previousMonth => '이전 달';
+	@override String get nextMonth => '다음 달';
+	@override String get noEnvelope => '먼저 봉투를 추가하세요.';
+	@override late final _Translations$finances$kinds$ko kinds = _Translations$finances$kinds$ko._(_root);
+	@override String get debtsTitle => '빚';
+	@override String get debtsLeft => '남은 상환액';
+	@override String nextDebt({required Object name}) => '다음 상환: ${name}';
+	@override String get noDebts => '기록된 빚이 없어요. 하나님께서 자유롭게 지켜 주시기를!';
+	@override String get addDebt => '빚 추가';
+	@override String get editDebt => '빚 수정';
+	@override String get creditor => '빌려준 사람';
+	@override String get debtAmount => '빌린 금액';
+	@override String get startedOn => '시작일';
+	@override String get dueOn => '상환 기한';
+	@override String get noDueOn => '기한 없음';
+	@override String get debtNote => '메모 (선택)';
+	@override String get deleteDebt => '빚 삭제';
+	@override String get deleteDebtConfirm => '이 빚과 상환 기록을 삭제할까요?';
+	@override String get debtSaved => '빚을 저장했어요';
+	@override String get pay => '상환 기록하기';
+	@override String payTitle({required Object name}) => '${name}님께 상환';
+	@override String get payLabel => '상환 금액';
+	@override String paid({required Object amount, required Object paid}) => '${amount} 중 ${paid} 상환';
+	@override String debtLeft({required Object amount}) => '${amount} 남음';
+	@override String dueBy({required Object date}) => '${date}까지';
+	@override String closedDebts({required Object n}) => '완납 (${n})';
+	@override String get debtClosed => '빚을 다 갚았어요! 하나님께 영광 🎉';
+	@override String get tooLarge => '남은 상환액보다 많아요.';
+	@override String get stepsTitle => '빚에서 벗어나는 6단계';
+	@override String stepsDone({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
+		other: '6단계 중 ${n}단계',
+	);
+	@override late final _Translations$finances$debtSteps$ko debtSteps = _Translations$finances$debtSteps$ko._(_root);
+	@override String get flowTitle => '들어온 돈과 나간 돈';
+	@override String get flowIn => '들어온 돈';
+	@override String get flowOut => '나간 돈';
+	@override String get flowGiven => '하나님께 드림';
+	@override String get flowSpent => '지출';
+	@override String get flowSaved => '따로 떼어 둠';
+	@override String get flowBalance => '이번 달 남은 돈';
+	@override String get flowOver => '이번 달은 들어온 돈보다 나간 돈이 많아요.';
+	@override String flowPlanned({required Object amount}) => '계획 ${amount} 중';
+	@override String get flowPlanHint => '계획은 금액을 떼어 둘 뿐 아무것도 기록하지 않아요. “이번 달 계획”의 항목을 눌러 드린 돈, 쓴 돈, 저축한 돈을 기록하세요.';
+	@override String get flowTrend => '최근 몇 달';
+	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: 들어온 돈 ${incoming}, 나간 돈 ${outgoing}';
+	@override String get titheDoneTitle => '십일조를 모두 드렸어요!';
+	@override String get amen => '아멘';
+	@override late final _Translations$finances$report$ko report = _Translations$finances$report$ko._(_root);
+	@override String get seeReport => '이번 달 요약 보기';
+	@override late final _Translations$finances$wisdom$ko wisdom = _Translations$finances$wisdom$ko._(_root);
+	@override late final _Translations$finances$categories$ko categories = _Translations$finances$categories$ko._(_root);
+	@override late final _Translations$finances$plan$ko plan = _Translations$finances$plan$ko._(_root);
+	@override late final _Translations$finances$envelopeForm$ko envelopeForm = _Translations$finances$envelopeForm$ko._(_root);
+	@override late final _Translations$finances$advice$ko advice = _Translations$finances$advice$ko._(_root);
+	@override late final _Translations$finances$categoryWords$ko categoryWords = _Translations$finances$categoryWords$ko._(_root);
+	@override late final _Translations$finances$export$ko export = _Translations$finances$export$ko._(_root);
 }
 
 // Path: fasts
@@ -2055,6 +2277,21 @@ class _Translations$me$ko extends Translations$me$fr {
 	@override String souls({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
 		other: '${n}명',
 	);
+}
+
+// Path: invite
+class _Translations$invite$ko extends Translations$invite$fr {
+	_Translations$invite$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get menuTitle => '친구 초대';
+	@override String get menuSubtitle => '첫 주를 마치면 서로 Premium 1개월';
+	@override String get renameWarning => '바꾸면 이미 보낸 초대 링크가 더 이상 작동하지 않아요.';
+	@override late final _Translations$invite$screen$ko screen = _Translations$invite$screen$ko._(_root);
+	@override late final _Translations$invite$field$ko field = _Translations$invite$field$ko._(_root);
+	@override String get alreadyMember => '이미 계정이 있어요. 이 초대는 새 회원을 위한 거예요.';
 }
 
 // Path: settings
@@ -2575,6 +2812,22 @@ class _Translations$auth$change$ko extends Translations$auth$change$fr {
 	@override String get wrongCurrent => '현재 비밀번호가 맞지 않아요.';
 }
 
+// Path: globalSearch.kinds
+class _Translations$globalSearch$kinds$ko extends Translations$globalSearch$kinds$fr {
+	_Translations$globalSearch$kinds$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get pages => '페이지';
+	@override String get bible => '성경';
+	@override String get hymns => '찬송가';
+	@override String get teachings => '말씀 가르침';
+	@override String get documents => '문서';
+	@override String get events => '행사';
+	@override String get prayer => '기도 제목';
+}
+
 // Path: reports.tabs
 class _Translations$reports$tabs$ko extends Translations$reports$tabs$fr {
 	_Translations$reports$tabs$ko._(TranslationsKo root) : this._root = root, super.internal(root);
@@ -2869,6 +3122,19 @@ class _Translations$authorities$sharing$ko extends Translations$authorities$shar
 	@override String off({required Object name}) => '${name}님은 더 이상 내 보고서를 볼 수 없어요.';
 }
 
+// Path: authorities.financeSharing
+class _Translations$authorities$financeSharing$ko extends Translations$authorities$financeSharing$fr {
+	_Translations$authorities$financeSharing$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '내 재정 요약 공유';
+	@override String help({required Object name}) => '${name}님은 이번 달 요약을 퍼센트와 예/아니요로만 봐요. 금액, 지출, 채권자는 절대 보이지 않아요.';
+	@override String on({required Object name}) => '${name}님과 재정 요약을 공유하고 있어요.';
+	@override String off({required Object name}) => '${name}님은 더 이상 재정 요약을 볼 수 없어요.';
+}
+
 // Path: members.deleteAccount
 class _Translations$members$deleteAccount$ko extends Translations$members$deleteAccount$fr {
 	_Translations$members$deleteAccount$ko._(TranslationsKo root) : this._root = root, super.internal(root);
@@ -2998,6 +3264,22 @@ class _Translations$hymns$lyrics$ko extends Translations$hymns$lyrics$fr {
 	@override String get shareText => '텍스트 공유';
 	@override String get copy => '복사';
 	@override String reference({required Object number, required Object title}) => '— 찬송가 ${number}장, ${title}';
+}
+
+// Path: hymns.audio
+class _Translations$hymns$audio$ko extends Translations$hymns$audio$fr {
+	_Translations$hymns$audio$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get listen => '이 찬송가 듣기';
+	@override String get pause => '일시정지';
+	@override String get resume => '이어 듣기';
+	@override String get stop => '듣기 중지';
+	@override String get offline => '이 찬송가는 아직 네트워크 없이 들을 수 없어요. 한 번 들으면 휴대폰에 저장돼요.';
+	@override String get hasAudio => '들을 수 있음';
+	@override String get nowPlaying => '재생 중';
 }
 
 // Path: events.tabs
@@ -3833,6 +4115,36 @@ class _Translations$bible$v2$ko extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$aroundPage$ko aroundPage = _Translations$bible$v2$aroundPage$ko._(_root);
 }
 
+// Path: disciples.finances
+class _Translations$disciples$finances$ko extends Translations$disciples$finances$fr {
+	_Translations$disciples$finances$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '이번 달 재정';
+	@override String commitments({required Object list}) => '다짐: ${list}';
+	@override String get budget => '예산';
+	@override String get tithe => '십일조';
+	@override String get offering => '헌금';
+	@override String get separator => ', ';
+}
+
+// Path: yearStory.yearWords
+class _Translations$yearStory$yearWords$ko extends Translations$yearStory$yearWords$fr {
+	_Translations$yearStory$yearWords$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get faithfulness => '신실함';
+	@override String get prayer => '기도';
+	@override String get word => '말씀';
+	@override String get consecration => '헌신';
+	@override String get perseverance => '인내';
+	@override String get beginning => '새로운 시작';
+}
+
 // Path: seekFirst.shield
 class _Translations$seekFirst$shield$ko extends Translations$seekFirst$shield$fr {
 	_Translations$seekFirst$shield$ko._(TranslationsKo root) : this._root = root, super.internal(root);
@@ -3905,6 +4217,430 @@ class _Translations$souls$csv$ko extends Translations$souls$csv$fr {
 	@override String get stage => '단계';
 	@override String get next => '다음 연락';
 	@override String get notes => '메모';
+}
+
+// Path: finances.envelopes
+class _Translations$finances$envelopes$ko extends Translations$finances$envelopes$fr {
+	_Translations$finances$envelopes$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => '주거';
+	@override String get food => '식비';
+	@override String get transport => '교통';
+	@override String get health => '건강';
+	@override String get family => '가족';
+	@override String get education => '교육';
+	@override String get other => '기타';
+	@override String get utilities => '공과금';
+	@override String get leisure => '외출';
+}
+
+// Path: finances.kinds
+class _Translations$finances$kinds$ko extends Translations$finances$kinds$fr {
+	_Translations$finances$kinds$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get income => '수입';
+	@override String get tithe => '십일조';
+	@override String get offering => '헌금';
+	@override String get expense => '지출';
+	@override String get saving => '저축';
+	@override String get withdrawal => '인출';
+}
+
+// Path: finances.debtSteps
+class _Translations$finances$debtSteps$ko extends Translations$finances$debtSteps$fr {
+	_Translations$finances$debtSteps$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get list => '모든 빚을 목록으로 적기';
+	@override String get pray => '빚 하나하나를 놓고 기도하기';
+	@override String get repent => '빚지게 된 원인을 회개하기';
+	@override String get means => '갚을 방법을 위해 기도하기';
+	@override String get plan => '상환 계획 세우기';
+	@override String get repay => '빚을 하나씩 갚기';
+}
+
+// Path: finances.report
+class _Translations$finances$report$ko extends Translations$finances$report$fr {
+	_Translations$finances$report$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object month}) => '${month} 요약';
+	@override String textTitle({required Object month}) => '내 재정 요약 · ${month}';
+	@override String line({required Object label, required Object value}) => '${label}: ${value}';
+	@override String get given => '하나님께 드림';
+	@override String get faithful => '십일조에 신실함';
+	@override String get offering => '헌금';
+	@override String get savings => '저축';
+	@override String get debts => '빚';
+	@override String get budget => '예산 지킴';
+	@override String get yes => '예';
+	@override String get no => '아니요';
+	@override String get noIncome => '수입 없음';
+	@override String get noBudget => '예산 없음';
+	@override String savedYes({required Object percent}) => '예 (${percent})';
+	@override String get debtsDown => '줄어드는 중';
+	@override String get debtsSame => '이번 달 상환 없음';
+	@override String get noDebt => '빚 없음';
+	@override String get income => '수입';
+	@override String get tithe => '십일조';
+	@override String get saved => '저축';
+	@override String get withAmounts => '금액 포함';
+	@override String get withAmountsHint => '끄면 퍼센트와 예/아니요만 공유돼요.';
+	@override String get share => '공유';
+	@override String get asImage => '이미지로';
+	@override String get asText => '텍스트로';
+	@override String get brand => 'CMFI Connect · 내 재정';
+	@override String closed({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
+		other: '${n}건 완납',
+	);
+}
+
+// Path: finances.wisdom
+class _Translations$finances$wisdom$ko extends Translations$finances$wisdom$fr {
+	_Translations$finances$wisdom$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '재정의 지혜';
+	@override String get intro => '성경과 훌륭한 저자들에게서 얻은 검증된 원칙을 우리말로 정리했어요. 신실하게 드리고, 저축하고, 빚에서 벗어나고, 잘 관리하기 위해서요.';
+	@override String get today => '오늘의 원칙';
+	@override String todayLine({required Object title}) => '오늘: ${title}';
+	@override late final _Translations$finances$wisdom$themes$ko themes = _Translations$finances$wisdom$themes$ko._(_root);
+	@override String inspiredBy({required Object author}) => '${author}에게서 영감을 받음';
+	@override String get inApp => '앱에서';
+	@override String get source => '성경 구절: 개역한글';
+	@override List<String> get titles => [
+		'모든 것은 하나님의 것',
+		'하나님이 먼저',
+		'기쁨으로 드리기',
+		'하나님 다음엔 저축',
+		'뜻밖의 일을 위한 비상금',
+		'작은 돈이 쌓여요',
+		'모든 돈에 할 일을 주기',
+		'형편보다 낮게 살기',
+		'새 빚은 그만',
+		'눈덩이 방식',
+		'자족',
+		'벌고, 저축하고, 드리기',
+	];
+	@override List<String> get texts => [
+		'당신의 돈은 당신의 소유가 아니라 맡아 관리하는 것이에요. 버는 것은 하나님께서 맡기신 것이고, 모든 지출은 그분의 이름으로 내리는 결정이에요. 정성껏 관리하는 것 자체가 이미 예배예요.',
+		'수입이 들어오는 날, 월세나 장보기보다 먼저 십일조를 떼어 두세요. 먼저 드리는 것은 누구를 신뢰하는지 보여 주고, 남은 것에서 드리려 하면 결국 모자라기 쉬워요.',
+		'하나님은 금액보다 마음을 보세요. 미국의 기업가 R. G. 르투르노는 결국 수입의 90%를 드렸고, 하나님의 삽이 자기 삽보다 더 크다고 즐겨 말했어요. 씨를 뿌리듯 아낌없이 드리세요.',
+		'『바빌론 부자들의 돈 버는 지혜』의 첫 번째 비밀: 버는 모든 것의 일부는 내 곁에 남아야 해요. 하나님께 드린 다음, 쓰기 전에 모든 수입의 일정 비율을 떼어 두세요. 남은 것은 쓰이고, 떼어 둔 것은 자라요.',
+		'고장, 질병, 장례… 뜻밖의 일은 반드시 찾아와요. 조금씩 한 달 치 생활비를, 그다음엔 석 달 치를 모아 두세요. 이 비상금이 있으면 뜻밖의 일이 더는 빚으로 이어지지 않아요.',
+		'“작은 지출을 조심하라. 작은 구멍 하나가 큰 배를 가라앉힌다”라고 벤저민 프랭클린은 썼어요. 매일 마시는 커피, 쓸모없는 구독… 반대로 매주 따로 떼어 두는 작은 돈도 있어요. 둘 다 쌓여요.',
+		'한 달이 시작되기 전에 모든 돈에 할 일을 정해 주세요. 십일조, 저축, 주거, 식비… 목적 없는 돈이 하나도 남지 않을 때까지요. 예산은 감옥이 아니라, 맑은 정신으로 미리 내린 결정이에요.',
+		'형편이 넉넉한 사람들 대부분은 생각보다 소박하게 살아요. 오랫동안 버는 것보다 적게 쓰고, 남에게 보이려 하지 않아요. 생활 수준을 다른 사람에게 맞추지 말고, 받은 것에 맞추세요.',
+		'빌린 사람은 빌려준 사람을 위해 일해요. 먼저 빚을 더 늘리지 마세요. 새 대출도, 나중에 갚는 구매도 하지 마세요. 구덩이에서 나오려면 더 파지 말아야 해요.',
+		'빚을 가장 작은 것부터 가장 큰 것까지 적어 보세요. 모든 빚에 최소 금액을 내고, 나머지는 모두 가장 작은 빚에 넣으세요. 그 빚을 다 갚으면, 거기에 내던 금액을 다음 빚에 더하세요. 눈덩이가 커지고, 하나의 승리가 다음 승리를 북돋아요.',
+		'자족은 모든 것을 가지는 것이 아니라, 하나님께서 오늘 주신 것으로 평안한 것이에요. 제러마이아 버로스는 이를 “희귀한 보석”이라 불렀어요. 행복을 약속하는 구매에서 자유롭게 하고, 행복을 빼앗는 빚에서 지켜 줘요.',
+		'존 웨슬리는 돈 사용법을 세 가지 규칙으로 정리했어요. 정직하게 할 수 있는 만큼 벌고, 낭비 없이 할 수 있는 만큼 저축하고, 할 수 있는 만큼 드리라. 부지런한 일이 나머지 둘을 먹여 살려요.',
+	];
+	@override List<String> get practices => [
+		'모든 기록을 남기세요. 그것이 청지기의 보고서예요.',
+		'수입을 기록하면 드릴 십일조가 표시돼요. 무엇보다 먼저 드리세요.',
+		'헌금도 기록하세요. 이번 달 요약에 포함돼요.',
+		'“나의 다짐”에서 저축 목표를 정하고, 떼어 둔 금액은 “저축”으로 기록하세요.',
+		'이 비상금을 첫 저축으로 삼고, 정말 급한 일에만 꺼내 쓰세요(“인출”).',
+		'“들어온 돈과 나간 돈”에서 “지출”을 보세요. 작은 항목이 큰 금액을 만들어요.',
+		'월초에 봉투마다 금액을 정하세요. 다음 달에도 그대로 이어져요.',
+		'“이번 달 남은 돈”을 0보다 크게 유지하세요.',
+		'“빚”에서 6단계 중 첫 단계 “모든 빚을 목록으로 적기”에 체크하세요.',
+		'“빚”에서는 가장 작은 빚이 먼저 나와요. 상환할 때마다 기록하세요.',
+		'어느 봉투에도 없는 물건을 사기 전에, 하루 기다리며 기도하세요.',
+		'매달 요약을 열어 보세요. 드린 것, 저축한 것, 쓴 것이 한 페이지에 있어요.',
+	];
+	@override List<String> get verses => [
+		'“땅과 거기 충만한 것과 세계와 그 중에 거하는 자는 다 여호와의 것이로다”',
+		'“네 재물과 네 소산물의 처음 익은 열매로 여호와를 공경하라…”',
+		'“각각 그 마음에 정한 대로 할 것이요 인색함으로나 억지로 하지 말지니 하나님은 즐겨 내는 자를 사랑하시느니라”',
+		'“지혜 있는 자의 집에는 귀한 보배와 기름이 있으나 미련한 자는 이것을 다 삼켜 버리느니라”',
+		'“곧 힘이 없는 종류로되 먹을 것을 여름에 예비하는 개미와…”',
+		'“망령되이 얻은 재물은 줄어가고 손으로 모은 것은 늘어가느니라”',
+		'“너희 중에 누가 망대를 세우고자 할진대 자기의 가진 것이 준공하기까지에 족할는지 먼저 앉아 그 비용을 예산하지 아니하겠느냐”',
+		'“그들에게 이르시되 삼가 모든 탐심을 물리치라 사람의 생명이 그 소유의 넉넉한 데 있지 아니하니라”',
+		'“부자는 가난한 자를 주관하고 빚진 자는 채주의 종이 되느니라”',
+		'“악인은 꾸고 갚지 아니하나 의인은 은혜를 베풀고 주는도다”',
+		'“그러나 자족하는 마음이 있으면 경건이 큰 이익이 되느니라”',
+		'“손을 게으르게 놀리는 자는 가난하게 되고 손이 부지런한 자는 부하게 되느니라”',
+	];
+	@override List<String> get refs => [
+		'시편 24:1',
+		'잠언 3:9',
+		'고린도후서 9:7',
+		'잠언 21:20',
+		'잠언 30:25',
+		'잠언 13:11',
+		'누가복음 14:28',
+		'누가복음 12:15',
+		'잠언 22:7',
+		'시편 37:21',
+		'디모데전서 6:6',
+		'잠언 10:4',
+	];
+}
+
+// Path: finances.categories
+class _Translations$finances$categories$ko extends Translations$finances$categories$fr {
+	_Translations$finances$categories$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => '주거';
+	@override String get food => '식비';
+	@override String get transport => '교통';
+	@override String get utilities => '공과금';
+	@override String get health => '건강';
+	@override String get education => '교육과 자녀';
+	@override String get family => '가족과 부양';
+	@override String get clothing => '의류';
+	@override String get leisure => '외출과 여가';
+	@override String get other => '기타';
+}
+
+// Path: finances.plan
+class _Translations$finances$plan$ko extends Translations$finances$plan$fr {
+	_Translations$finances$plan$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '이번 달 계획';
+	@override String get noIncome => '수입을 기록하면 계획이 저절로 채워져요.';
+	@override String get fixed => '고정';
+	@override String toGive({required Object amount}) => '드릴 금액: ${amount}';
+	@override String get given => '드림';
+	@override String carried({required Object amount}) => '그중 ${amount} 이월';
+	@override String toSave({required Object amount}) => '떼어 둘 금액: ${amount}';
+	@override String get saved => '떼어 둠';
+	@override String get choosePercent => '비율 선택';
+	@override String get nothingPlanned => '이번 달 계획 없음';
+	@override String get paid => '지불함';
+	@override String get unassigned => '미배정';
+	@override String overIncome({required Object amount}) => '수입보다 ${amount} 더 많이 계획했어요.';
+	@override String get advised => '추천 계획';
+	@override String get aboveBenchmark => '기준보다 높음';
+	@override String get titheToGive => '이번 달 드릴 금액';
+	@override String get planned => '계획';
+	@override String get spent => '지출';
+	@override String get left => '남음';
+	@override String note({required Object amount}) => '${amount} 기록';
+	@override String get noteAmount => '금액 기록';
+	@override String get editEnvelope => '봉투 수정';
+	@override String get changePercent => '비율 변경';
+	@override String get changeMonth => '이번 달 금액 변경';
+	@override String get backToAuto => '자동 금액으로 되돌리기';
+	@override String get adjustedHint => '이번 달에만 금액을 변경했어요';
+	@override String autoHint({required Object percent}) => '이번 달 수입의 ${percent}';
+	@override String get fixedHint => '매달 고정 금액';
+	@override String get manualHint => '매달 직접 계획';
+	@override String get titheHint => '항상 수입의 10분의 1';
+	@override String get offeringTitle => '나의 헌금';
+	@override String get savingTitle => '나의 저축';
+	@override String get percentLabel => '수입 대비 비율';
+	@override String percentWorth({required Object amount}) => '이번 달 ${amount}';
+	@override String get percentFromGoal => '요약의 “헌금” 목표를 바탕으로 추천';
+	@override String get percentInvalid => '0에서 100 사이로 입력하세요.';
+	@override String get percentSaved => '비율을 저장했어요';
+	@override String get monthSaved => '이번 달 금액을 저장했어요';
+}
+
+// Path: finances.envelopeForm
+class _Translations$finances$envelopeForm$ko extends Translations$finances$envelopeForm$fr {
+	_Translations$finances$envelopeForm$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String menu({required Object name}) => '“${name}” 옵션';
+	@override String get edit => '수정';
+	@override String get remove => '삭제';
+	@override String get addTitle => '새 봉투';
+	@override String get editTitle => '봉투 수정';
+	@override String get nameRequired => '봉투 이름을 정해 주세요.';
+	@override String get category => '카테고리';
+	@override String get suggested => '이름을 바탕으로 추천';
+	@override String get share => '매달 계획';
+	@override String get sharePercent => '수입의 %';
+	@override String get shareFixed => '고정 금액';
+	@override String get shareManual => '직접 입력';
+	@override String get percentInvalid => '1에서 100 사이로 입력하세요.';
+	@override String get amountLabel => '매달 금액';
+	@override String get manualHint => '계획 금액을 매달 직접 입력해요.';
+	@override String get noIncomeWorth => '금액이 매달 수입에 따라 달라져요.';
+	@override String get archive => '봉투 삭제';
+	@override String archiveConfirm({required Object name}) => '“${name}”을(를) 삭제할까요?';
+	@override String get archiveText => '이미 기록한 지출은 해당 달에 그대로 남아요. 이 봉투는 더 이상 제안되지 않아요.';
+	@override String get archived => '봉투를 삭제했어요';
+	@override String get saved => '봉투를 저장했어요';
+	@override String get pastHint => '지난 달들은 계획했던 금액을 그대로 유지해요.';
+}
+
+// Path: finances.advice
+class _Translations$finances$advice$ko extends Translations$finances$advice$fr {
+	_Translations$finances$advice$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String benchmarkMax({required Object percent}) => '기준: 수입의 최대 ${percent}.';
+	@override String benchmarkRange({required Object low, required Object high}) => '기준: 수입의 ${low}~${high}.';
+	@override String benchmarkWants({required Object percent}) => '기준: 원하는 것 전체(외출, 의류)에 최대 ${percent}.';
+	@override String get benchmarkFood => '보통 수입의 10~15%이고, 수입이 적으면 더 많아요.';
+	@override String get sourceRamsey => '출처: Ramsey Solutions.';
+	@override String get sourceHousing => '출처: Ramsey Solutions. 30%를 넘으면 “주거비 과부담” 가구로 봐요(미국 HUD 기준).';
+	@override String get sourceWants => '출처: E. 워런과 A. 워런 티아기의 50/30/20 규칙, “All Your Worth”(2005).';
+	@override String get sourceFood => '흔히 쓰는 기준이며, 하나의 출처는 없어요.';
+	@override String get disclaimer => '주로 북미 저자들의 기준이에요. 자신의 상황에 맞게 조정하세요.';
+	@override String get give => '드리기';
+	@override String get save => '저축';
+	@override String get live => '생활';
+	@override String benchmark({required Object percent}) => '기준 ${percent}';
+	@override String needsWants({required Object needs, required Object wants}) => '생활비: 필요한 것에 ${needs}, 원하는 것(외출, 의류)에 ${wants}.';
+	@override String get rule503020 => '50/30/20 기준: 필요한 것 50%, 원하는 것 30%, 저축 20%.';
+	@override String get rule101080 => '10 · 10 · 80 기준: 10% 드리고, 10% 저축하고, 80%로 생활하기.';
+	@override String saveMore({required Object percent}) => '저축 계획이 ${percent}보다 적어요. 조금만 더 늘려도 의미가 있어요.';
+	@override String get understand => '이 기준 이해하기';
+	@override String get offerTitle => '수입에 맞는 추천 계획을 볼까요?';
+	@override String get offerText => '인정받는 기준에 따라 수입을 봉투별로 나눠 드려요. 적용하기 전에 원하는 대로 바꿀 수 있어요.';
+	@override String get offerSee => '추천 계획 보기';
+	@override String get offerLater => '나중에';
+	@override String get advisedIntro => '이번 달 수입 전체를 나누는 한 가지 방법이에요. 원하는 대로 바꾼 다음 적용하세요.';
+	@override String get total => '합계';
+	@override String over100({required Object percent}) => '합계가 100%를 넘어요. ${percent}를 줄이세요.';
+	@override String get apply => '적용';
+	@override String get applied => '계획을 적용했어요';
+	@override String get needIncome => '추천 계획은 이번 달 수입을 나눠요. 먼저 수입을 기록하세요.';
+	@override String get noteIncome => '수입 기록하기';
+	@override String fixedKept({required Object amount}) => '고정 금액 유지: ${amount}';
+	@override String percentFor({required Object name}) => '비율: ${name}';
+}
+
+// Path: finances.categoryWords
+class _Translations$finances$categoryWords$ko extends Translations$finances$categoryWords$fr {
+	_Translations$finances$categoryWords$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override List<String> get housing => [
+		'월세',
+		'집',
+		'주거',
+		'전세',
+		'관리비',
+		'아파트',
+		'주택',
+		'대출',
+	];
+	@override List<String> get food => [
+		'식비',
+		'음식',
+		'장보기',
+		'식료품',
+		'식사',
+		'시장',
+		'마트',
+	];
+	@override List<String> get transport => [
+		'교통',
+		'택시',
+		'주유',
+		'기름',
+		'버스',
+		'지하철',
+		'차',
+		'자동차',
+	];
+	@override List<String> get utilities => [
+		'공과금',
+		'전기',
+		'수도',
+		'가스',
+		'휴대폰',
+		'전화',
+		'인터넷',
+		'통신비',
+	];
+	@override List<String> get health => [
+		'건강',
+		'약',
+		'병원',
+		'약국',
+		'의사',
+		'의료',
+	];
+	@override List<String> get education => [
+		'학교',
+		'학비',
+		'교육',
+		'아이',
+		'자녀',
+		'책',
+		'학원',
+		'공부',
+	];
+	@override List<String> get family => [
+		'가족',
+		'부모',
+		'부모님',
+		'친척',
+		'부양',
+		'용돈',
+	];
+	@override List<String> get clothing => [
+		'옷',
+		'의류',
+		'신발',
+		'의복',
+	];
+	@override List<String> get leisure => [
+		'외출',
+		'여가',
+		'외식',
+		'식당',
+		'영화',
+		'휴가',
+		'여행',
+		'취미',
+	];
+}
+
+// Path: finances.export
+class _Translations$finances$export$ko extends Translations$finances$export$fr {
+	_Translations$finances$export$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'PDF로 내보내기';
+	@override String get tileText => '주, 월, 연';
+	@override String get screenTitle => '내 결산 내보내기';
+	@override String get week => '주';
+	@override String get month => '월';
+	@override String get year => '연';
+	@override String get previous => '이전 기간';
+	@override String get next => '다음 기간';
+	@override String get amountsHint => 'PDF에는 항상 금액이 포함돼요. 나만의 문서니까요.';
+	@override String get missing => '이 기간 중 한 달을 읽지 못했어요. 연결되면 다시 시도하세요.';
+	@override String get empty => '이 기간에는 기록이 없어요.';
+	@override String entriesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
+		other: '기록 ${n}건',
+	);
+	@override late final _Translations$finances$export$doc$ko doc = _Translations$finances$export$doc$ko._(_root);
 }
 
 // Path: journey.groups
@@ -4098,6 +4834,49 @@ class _Translations$gamification$collective$ko extends Translations$gamification
 	);
 	@override String get noDisciples => '이 길은 함께 걷는 길이기도 해요. 제자들과 동행하면 이번 주의 걸음이 이름 없이 여기에 나타나요.';
 	@override String get anonymous => '이름도 순위도 없는 그룹 전체의 합계예요.';
+}
+
+// Path: invite.screen
+class _Translations$invite$screen$ko extends Translations$invite$screen$fr {
+	_Translations$invite$screen$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '친구 초대';
+	@override String get discipleTitle => '제자 초대';
+	@override String get headline => '형제자매를 데려오세요';
+	@override String get reward => '초대받은 사람이 첫 달에 보고서를 7번 작성하면, 나와 그 사람 모두 Premium 1개월을 받아요. 1년에 최대 12개월까지 받을 수 있어요.';
+	@override String get discipleHeadline => '새 제자와 함께 걸어요';
+	@override String get discipleText => '미래의 제자가 이 링크로 가입하면 나에게 제자 삼는 분 요청을 보내요. 한 번 눌러 수락하면 돼요. 첫 주가 지나면 서로 Premium 1개월을 받아요.';
+	@override String get toDisciple => '누군가와 동행하고 있나요? 제자 삼는 분 링크를 보내세요';
+	@override String get shareButton => '내 링크 공유';
+	@override String share({required Object link}) => 'CMFI Connect에 초대할게요. 매일 하나님과 동행한 기록을 남기는 공동체 앱이에요. 내 링크로 가입하세요: ${link}';
+	@override String discipleShare({required Object link}) => '하나님과 동행하는 길을 함께 걷고 싶어서 CMFI Connect에 초대할게요. 이 링크로 가입하고 나를 제자 삼는 분으로 선택해 주세요: ${link}';
+	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
+		other: '${n}명 초대함',
+	);
+	@override String active({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
+		other: '${n}명이 첫 주를 마침',
+	);
+	@override String months({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
+		other: '올해 ${max}개월 중 ${n}개월 받음',
+	);
+}
+
+// Path: invite.field
+class _Translations$invite$field$ko extends Translations$invite$field$fr {
+	_Translations$invite$field$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => '누가 초대했나요?';
+	@override String get hint => '사용자 이름, 예: paul.ngono';
+	@override String found({required Object name}) => '${name}님이 초대함';
+	@override String get unknown => '사용자 이름을 찾을 수 없어요';
+	@override String disciple({required Object name}) => '${name}님이 나의 제자 삼는 분이 돼요 · 내 보고서를 보게 돼요';
+	@override String request({required Object name}) => '${name}님이 요청을 받게 돼요.';
 }
 
 // Path: games.journey
@@ -4635,6 +5414,42 @@ class _Translations$bible$v2$aroundPage$ko extends Translations$bible$v2$aroundP
 	);
 	@override String get review => '복습';
 	@override String get learn => '외우기';
+}
+
+// Path: finances.wisdom.themes
+class _Translations$finances$wisdom$themes$ko extends Translations$finances$wisdom$themes$fr {
+	_Translations$finances$wisdom$themes$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get all => '전체';
+	@override String get heart => '마음';
+	@override String get give => '드리기';
+	@override String get save => '저축하기';
+	@override String get spend => '쓰기';
+	@override String get debt => '빚';
+}
+
+// Path: finances.export.doc
+class _Translations$finances$export$doc$ko extends Translations$finances$export$doc$fr {
+	_Translations$finances$export$doc$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '재정 결산';
+	@override String get summary => '요약';
+	@override String get ztf => 'ZTF 시트 · 재정';
+	@override String get plan => '계획과 실제';
+	@override String get byEnvelope => '봉투별 지출';
+	@override String get savingsDebts => '저축과 빚';
+	@override String get debtsRepaid => '기간 중 상환액';
+	@override String get byMonth => '월별';
+	@override String get monthColumn => '월';
+	@override String get total => '합계';
+	@override String get kind => '종류';
+	@override String get detail => '내용';
 }
 
 // Path: journey.steps.firstReport
@@ -5276,6 +6091,8 @@ extension on TranslationsKo {
 			'app.tagline' => '매일 함께 자라 가요.',
 			'app.languageName' => '한국어',
 			'app.shareInvite' => ({required Object url}) => 'CMFI Connect 앱을 내려받으세요: ${url}',
+			'app.shareOnApp' => ({required Object what}) => 'CMFI Connect의 ${what}',
+			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
 			'common.retry' => '다시 시도',
 			'common.cancel' => '취소',
 			'common.save' => '저장',
@@ -5481,6 +6298,24 @@ extension on TranslationsKo {
 			'nav.bible' => '성경',
 			'nav.games' => '게임',
 			'nav.menu' => '나',
+			'globalSearch.open' => '검색',
+			'globalSearch.hint' => '찬송가, 성경 구절, 말씀 가르침…',
+			'globalSearch.tip' => '앱 전체에서 찾아보세요: 찬송가, 성경, 말씀 가르침, 문서, 행사, 기도 제목과 페이지까지.',
+			'globalSearch.recent' => '최근 검색',
+			'globalSearch.clearRecent' => '모두 지우기',
+			'globalSearch.removeRecent' => ({required Object query}) => '“${query}” 삭제',
+			'globalSearch.all' => '전체',
+			'globalSearch.kinds.pages' => '페이지',
+			'globalSearch.kinds.bible' => '성경',
+			'globalSearch.kinds.hymns' => '찬송가',
+			'globalSearch.kinds.teachings' => '말씀 가르침',
+			'globalSearch.kinds.documents' => '문서',
+			'globalSearch.kinds.events' => '행사',
+			'globalSearch.kinds.prayer' => '기도 제목',
+			'globalSearch.seeAll' => '모두 보기',
+			'globalSearch.none' => ({required Object query}) => '“${query}”에 대한 결과가 없어요.',
+			'globalSearch.offline' => '오프라인: 네트워크가 연결되면 이 부분이 다시 나타나요.',
+			'globalSearch.offlineKept' => '오프라인: 내려받은 말씀만 보여요.',
 			'home.greeting' => ({required Object name}) => '${name}님, 안녕하세요',
 			'home.greetingNoName' => '안녕하세요',
 			'home.progress' => ({required Object total, required Object filled}) => '${total}개 중 ${filled}개',
@@ -5764,6 +6599,8 @@ extension on TranslationsKo {
 			'newItem.measuresKept' => '측정 대상은 바꿀 수 없어요. 이미 작성한 날들의 기록이 그대로 유지돼요.',
 			'more.title' => '더 보기',
 			'more.editProfile' => '내 프로필 수정',
+			_ => null,
+		} ?? switch (path) {
 			'more.community' => '공동체',
 			'more.events' => '행사',
 			'more.reports' => '일일 보고서',
@@ -5784,8 +6621,8 @@ extension on TranslationsKo {
 			'more.logoutPendingTitle' => '아직 전송 안 된 기록',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '네트워크 없이 저장한 ${n}일치 기록을 아직 보내지 못했어요. 지금 로그아웃하면 사라져요.', ), 
 			'more.logoutAnyway' => '로그아웃',
-			_ => null,
-		} ?? switch (path) {
+			'more.logoutSyncTitle' => '아직 계정에 저장되지 않았어요',
+			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '변경 사항 ${n}개(성경, 묵상…)가 아직 계정에 저장되지 않았어요. 다음에 이 휴대폰에서 로그인할 때 전송돼요.', ), 
 			'more.admin' => '관리',
 			'more.staff' => '팀과 역할',
 			'more.manageEvents' => '행사 관리',
@@ -5849,6 +6686,10 @@ extension on TranslationsKo {
 			'authorities.makeMakerText' => ({required Object name}) => '${name}님에게 알려 드려요.',
 			'authorities.makeMakerTextFormer' => ({required Object name, required Object former}) => '${name}님에게 알려 드려요. ${former}님은 계속 내 리더로 남아요.',
 			'authorities.madeMaker' => ({required Object name}) => '${name}님이 이제 제자 삼는 분이에요.',
+			'authorities.financeSharing.title' => '내 재정 요약 공유',
+			'authorities.financeSharing.help' => ({required Object name}) => '${name}님은 이번 달 요약을 퍼센트와 예/아니요로만 봐요. 금액, 지출, 채권자는 절대 보이지 않아요.',
+			'authorities.financeSharing.on' => ({required Object name}) => '${name}님과 재정 요약을 공유하고 있어요.',
+			'authorities.financeSharing.off' => ({required Object name}) => '${name}님은 더 이상 재정 요약을 볼 수 없어요.',
 			'members.username' => '사용자 이름',
 			'members.usernameHint' => '이름.성',
 			'members.usernameHelp' => '다른 멤버들이 나를 찾을 때 쓰는 이름이에요.',
@@ -5963,6 +6804,13 @@ extension on TranslationsKo {
 			'hymns.lyrics.shareText' => '텍스트 공유',
 			'hymns.lyrics.copy' => '복사',
 			'hymns.lyrics.reference' => ({required Object number, required Object title}) => '— 찬송가 ${number}장, ${title}',
+			'hymns.audio.listen' => '이 찬송가 듣기',
+			'hymns.audio.pause' => '일시정지',
+			'hymns.audio.resume' => '이어 듣기',
+			'hymns.audio.stop' => '듣기 중지',
+			'hymns.audio.offline' => '이 찬송가는 아직 네트워크 없이 들을 수 없어요. 한 번 들으면 휴대폰에 저장돼요.',
+			'hymns.audio.hasAudio' => '들을 수 있음',
+			'hymns.audio.nowPlaying' => '재생 중',
 			'comingSoon.badge' => '곧 만나요',
 			'comingSoon.backHome' => '홈으로',
 			'events.title' => '행사',
@@ -6265,6 +7113,8 @@ extension on TranslationsKo {
 			'premium.end.dayTitle' => 'Premium이 내일 끝나요',
 			'premium.end.dayBody' => '지금 연장하면 손해 없이 이어져요. 새 기간은 끝나는 날부터 더해져요.',
 			'premium.end.renewTitle' => 'Premium이 곧 갱신돼요',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => '${date}에 휴대폰으로 결제 요청이 가요. PIN으로 승인하면 계속 이용할 수 있어요.',
 			'premium.nudge.title' => '동행의 발자취를 기록해 보세요',
 			'premium.nudge.text' => '하나님과 함께한 한 해, 목표 진행 상황, 홈 화면 위젯을 만나 보세요.',
@@ -6298,8 +7148,6 @@ extension on TranslationsKo {
 			'premium.welcome.statsText' => '주마다 어떻게 자라는지 확인하세요.',
 			'premium.welcome.offlineText' => '어디서나 메시지를 들어요.',
 			'premium.welcome.supportText' => '앱이 모든 교제를 위해 살아 있고 자라 가요.',
-			_ => null,
-		} ?? switch (path) {
 			'homeWidget.title' => '오늘',
 			'homeWidget.done' => '완료',
 			'homeWidget.todo' => '작성할 것',
@@ -6709,9 +7557,34 @@ extension on TranslationsKo {
 			'verses.photoN' => ({required Object n}) => '이미지 ${n}',
 			'verses.colorN' => ({required Object n}) => '색상 ${n}',
 			'verses.ownPhoto' => '내 사진',
+			'verses.youversionImages' => 'YouVersion 이미지',
+			'verses.youversionImage' => 'YouVersion 이미지',
+			'verses.youversionImageN' => ({required Object n}) => 'YouVersion 이미지 ${n}',
 			'verses.style' => '스타일',
 			'verses.styleQuote' => '인용',
 			'verses.styleCard' => '카드',
+			'bibleStudy.study' => '연구',
+			'bibleStudy.studyOf' => ({required Object passage}) => '연구 · ${passage}',
+			'bibleStudy.dictionary' => '사전',
+			'bibleStudy.original' => '헬라어와 히브리어',
+			'bibleStudy.dictionaryTitle' => '성경 사전',
+			'bibleStudy.dictionaryHint' => '인물, 장소, 단어…',
+			'bibleStudy.dictionaryTip' => '성경의 인물, 장소, 단어를 찾아보세요: 아브라함, 예루살렘, 은혜…',
+			'bibleStudy.dictionaryNone' => ({required Object query}) => '사전에 “${query}”에 대한 항목이 없어요.',
+			'bibleStudy.dictionaryOf' => ({required Object word}) => '성경 사전: “${word}”',
+			'bibleStudy.noEntries' => '이 구절들에 대한 사전 항목이 없어요.',
+			'bibleStudy.inEnglish' => '지금은 항목이 영어로만 제공돼요.',
+			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, 퍼블릭 도메인), Theographic Bible Metadata 제공 (CC BY-SA 4.0)',
+			'bibleStudy.hebrew' => '히브리어',
+			'bibleStudy.greek' => '헬라어',
+			'bibleStudy.verseIn' => ({required Object n, required Object language}) => '${n}절 · ${language}',
+			'bibleStudy.noOriginal' => '이 구절에는 원문이 없어요.',
+			'bibleStudy.tapWord' => '단어를 누르면 뜻이 나와요.',
+			'bibleStudy.glossesInEnglish' => '직역과 뜻풀이는 영어로 제공돼요.',
+			'bibleStudy.originalSource' => '원문과 문법 분석: Berean Interlinear Bible (퍼블릭 도메인)',
+			'bibleStudy.strong' => ({required Object number}) => 'Strong ${number}',
+			'bibleStudy.lexiconMissing' => '사전에 이 단어에 대한 항목이 없어요.',
+			'bibleStudy.lexiconSource' => '사전: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)',
 			'bible.title' => '성경',
 			'bible.books' => '성경 목록',
 			'bible.oldTestament' => '구약',
@@ -6727,6 +7600,9 @@ extension on TranslationsKo {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}구절', ), 
 			'bible.searchLimit' => ({required Object n}) => '처음 ${n}구절',
 			'bible.searchNeedsDownload' => '성경 전체에서 단어를 검색하려면 먼저 내려받아 주세요. 구절은 지금도 입력할 수 있어요: "요한복음 3:16".',
+			'bible.searchThemes' => '이 주제에 관해',
+			'bible.searchWords' => '이 단어가 들어간 구절',
+			'bible.searchThemesAll' => '모두 보기',
 			'bible.open' => ({required Object reference}) => '${reference} 열기',
 			'bible.previous' => '이전 장',
 			'bible.next' => '다음 장',
@@ -6751,6 +7627,8 @@ extension on TranslationsKo {
 			'bible.highlights' => '형광펜',
 			'bible.noFavorites' => '구절을 누르고 "내 구절에 저장"을 선택하면 여기서 볼 수 있어요.',
 			'bible.noHighlights' => '구절을 누르고 색상을 선택하면 형광펜으로 표시돼요.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.tapHint' => '구절을 눌러 형광펜 표시, 저장, 복사, 공유를 할 수 있어요.',
 			'bible.highlight' => ({required Object color}) => '${color}으로 표시',
 			'bible.colors.yellow' => '노란색',
@@ -6812,8 +7690,6 @@ extension on TranslationsKo {
 			'bible.listen.previousChapter' => '이전 장',
 			'bible.listen.nextChapter' => '다음 장',
 			'bible.listen.play' => '재생',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.pause' => '일시정지',
 			'bible.listen.creditHint' => 'Trésorsonore 웹사이트 열기',
 			'bible.listen.progress' => '장 진행 상황',
@@ -7056,6 +7932,12 @@ extension on TranslationsKo {
 			'disciples.withGoals' => ({required Object items, required Object percent}) => '${items} · 목표 ${percent}%',
 			'disciples.noReportDay' => ({required Object date}) => '${date} · 보고서 없음',
 			'disciples.noReportDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '보고서 없는 날 ${n}일', ), 
+			'disciples.finances.title' => '이번 달 재정',
+			'disciples.finances.commitments' => ({required Object list}) => '다짐: ${list}',
+			'disciples.finances.budget' => '예산',
+			'disciples.finances.tithe' => '십일조',
+			'disciples.finances.offering' => '헌금',
+			'disciples.finances.separator' => ', ',
 			'weekStory.title' => '하나님과 함께한 한 주',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} ~ ${to}',
 			'weekStory.intro' => '이번 주 주님과 함께한 시간을 돌아보세요.',
@@ -7120,6 +8002,14 @@ extension on TranslationsKo {
 			'yearStory.goalsLead' => '나의 목표',
 			'yearStory.goalsReached' => '평균 달성',
 			'yearStory.bestMonth' => ({required Object month, required Object percent}) => '가장 좋았던 달: ${month} · ${percent}',
+			'yearStory.yearWordLead' => '올해의 단어',
+			'yearStory.yearWords.faithfulness' => '신실함',
+			'yearStory.yearWords.prayer' => '기도',
+			'yearStory.yearWords.word' => '말씀',
+			'yearStory.yearWords.consecration' => '헌신',
+			'yearStory.yearWords.perseverance' => '인내',
+			'yearStory.yearWords.beginning' => '새로운 시작',
+			'yearStory.yearWordGoals' => ({required Object percent}) => '목표의 ${percent} 달성',
 			'yearStory.summaryTitle' => '하나님과 함께한 나의 한 해',
 			'yearStory.statDays' => '일 작성함',
 			'yearStory.statStreak' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '일 연속, 최고 기록', ), 
@@ -7251,6 +8141,8 @@ extension on TranslationsKo {
 			'biblePlan.customDays' => '일수',
 			'biblePlan.customDaysHint' => '1일에서 730일까지',
 			'biblePlan.endsOn' => ({required Object date}) => '${date}에 끝나요',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => '계획은 ${date}에 시작해요.',
 			'biblePlan.start' => '계획 시작',
 			'biblePlan.dayOf' => ({required Object total, required Object day}) => '${total}일 중 ${day}일째',
@@ -7318,16 +8210,16 @@ extension on TranslationsKo {
 			'teachings.minutes' => ({required Object n}) => '${n}분',
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h}시간 ${m}분',
 			'teachings.left' => ({required Object time}) => '${time} 남음',
+			'teachings.fresh' => '새 말씀',
 			'teachings.nowPlaying' => '재생 중',
 			'teachings.resume' => '이어 듣기',
 			'teachings.editions' => '회차',
 			'teachings.allOfCategory' => '모든 말씀',
 			'teachings.backToShelves' => ({required Object name}) => '${name}의 분류로 돌아가기',
+			'teachings.shelvesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}개 섹션', ), 
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '회차 ${n}개', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${name}의 말씀 ${n}편 모두 보기', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '이 회차 밖의 말씀 ${n}편 더 있어요', ), 
-			_ => null,
-		} ?? switch (path) {
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '말씀 ${n}편 내려받기', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '없는 말씀 ${n}편 내려받기', ), 
 			'teachings.batchTitle' => '휴대폰에 저장할까요?',
@@ -7337,6 +8229,10 @@ extension on TranslationsKo {
 			'teachings.batchStop' => '중단',
 			'teachings.batchKept' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '말씀 ${n}편이 휴대폰에 있어요', ), 
 			'teachings.batchRemove' => '삭제',
+			'teachings.batchShort' => '내려받기',
+			'teachings.batchShortProgress' => ({required Object done, required Object total}) => '${done} / ${total}',
+			'teachings.batchOffline' => '오프라인',
+			'teachings.batchBusy' => '다른 내려받기가 진행 중이에요',
 			'teachings.batchRemoveTitle' => '휴대폰에서 이 말씀들을 삭제할까요?',
 			'teachings.batchRemoveText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '말씀 ${n}편을 네트워크 없이 더 이상 들을 수 없어요. 다시 내려받을 수 있어요.', ), 
 			'teachings.sizeMb' => ({required Object n}) => '${n}MB',
@@ -7373,6 +8269,7 @@ extension on TranslationsKo {
 			'meditation.kept' => '묵상을 저장했어요',
 			'meditation.undone' => '보고서에서 뺐어요',
 			'meditation.empty' => '묵상 기록이 여기에 나타나요.',
+			'meditation.openInBible' => '성경에서 열기',
 			'memorize.title' => '말씀 암송',
 			'memorize.subtitle' => '말씀을 마음에 새겨요',
 			'memorize.toReview' => '복습할 것',
@@ -7499,6 +8396,434 @@ extension on TranslationsKo {
 			'souls.prayerTitle' => '한 영혼을 위해 기도해요',
 			'souls.prayerBody' => '오늘 기도할 사람을 위해 잠시 기도해 보세요.',
 			'souls.prayerChannel' => '영혼을 위한 기도',
+			'finances.reminderTitle' => '재정 점검',
+			'finances.reminderBody' => '한 달이 끝나가요. 2분만 내어 하나님 앞에서 이번 달을 돌아보세요.',
+			'finances.reminderChannel' => '월간 재정 점검',
+			'finances.title' => '내 재정',
+			'finances.moreSubtitle' => '십일조, 예산, 저축, 빚',
+			'finances.stepOf' => ({required Object total, required Object n}) => '${total}단계 중 ${n}단계',
+			'finances.next' => '다음',
+			'finances.commit' => '다짐해요',
+			'finances.committed' => '다짐이 저장되었어요. 하나님께서 힘 주시기를!',
+			'finances.stepGive' => '하나님께 드리기',
+			'finances.giveIntro' => '나의 모든 수입에서 하나님의 것을 하나님께 돌려드려요.',
+			'finances.tithe' => '십일조를 드려요',
+			'finances.titheHint' => '모든 수입의 10%',
+			'finances.offering' => '헌금을 더 드려요',
+			'finances.offeringHint' => '십일조 외에, 하나님께서 마음에 주시는 대로',
+			'finances.verseGive' => '“너희의 온전한 십일조를 창고에 들여… 그것으로 나를 시험하여 … 만군의 여호와가 이르노라”',
+			'finances.verseGiveRef' => '말라기 3:10',
+			'finances.stepSave' => '저축',
+			'finances.saveIntro' => '수입이 생길 때마다 일부를 따로 떼어 두어요.',
+			'finances.hasSavings' => '이미 저축이 있어요',
+			'finances.savingsStart' => '현재 저축액',
+			'finances.savingsTarget' => '저축할 수입 비율',
+			'finances.noTarget' => '아직 없음',
+			'finances.verseSave' => '“지혜 있는 자의 집에는 귀한 보배와 기름이 있으나 미련한 자는 이것을 다 삼켜 버리느니라”',
+			'finances.verseSaveRef' => '잠언 21:20',
+			'finances.stepDebts' => '빚',
+			'finances.debtsIntro' => '가장 작은 빚부터 하나씩 갚아 빚에서 벗어나요.',
+			'finances.inDebt' => '지금 빚이 있어요',
+			'finances.verseDebts' => '“피차 사랑의 빚 외에는 아무에게든지 아무 빚도 지지 말라”',
+			'finances.verseDebtsRef' => '로마서 13:8',
+			'finances.stepBudget' => '예산과 통화',
+			'finances.budgetIntro' => '매달 쓸 돈을 봉투별로 미리 계획해요.',
+			'finances.budget' => '매달 예산을 세워요',
+			'finances.currency' => '통화',
+			'finances.currencyHint' => '첫 금액을 기록하고 나면 더 이상 바꿀 수 없어요.',
+			'finances.invalidAmount' => '올바른 금액을 입력하세요.',
+			'finances.envelopes.housing' => '주거',
+			'finances.envelopes.food' => '식비',
+			'finances.envelopes.transport' => '교통',
+			'finances.envelopes.health' => '건강',
+			'finances.envelopes.family' => '가족',
+			'finances.envelopes.education' => '교육',
+			'finances.envelopes.other' => '기타',
+			'finances.envelopes.utilities' => '공과금',
+			'finances.envelopes.leisure' => '외출',
+			'finances.percent' => ({required Object n}) => '${n}%',
+			'finances.income' => '수입',
+			'finances.titheDue' => '이번 달 드릴 십일조',
+			'finances.titheAhead' => '십일조: 미리 드림',
+			'finances.titheGiven' => '드린 십일조',
+			'finances.offeringGiven' => '헌금',
+			'finances.faithful' => '십일조에 신실함',
+			'finances.left' => ({required Object amount}) => '${amount} 남음',
+			'finances.over' => ({required Object amount}) => '${amount} 초과',
+			'finances.plannedTitle' => ({required Object name}) => '“${name}” 계획',
+			'finances.plannedLabel' => '이번 달 계획 금액',
+			'finances.addEnvelope' => '봉투 추가',
+			'finances.envelopeName' => '봉투 이름',
+			'finances.savingsTitle' => '저축',
+			'finances.savedThisMonth' => ({required Object percent}) => '이번 달 수입의 ${percent}',
+			'finances.savingsGoal' => ({required Object percent}) => '목표: ${percent}',
+			'finances.savingsBalance' => '총 저축액',
+			'finances.entriesTitle' => '기록',
+			'finances.noEntries' => '이번 달 기록이 없어요. +를 눌러 수입, 십일조, 지출을 기록하세요.',
+			'finances.addEntry' => '기록하기',
+			'finances.editEntry' => '기록 수정',
+			'finances.amount' => '금액',
+			'finances.day' => '날짜',
+			'finances.envelope' => '봉투',
+			'finances.note' => '메모 (선택)',
+			'finances.deleteEntry' => '삭제',
+			'finances.deleteConfirm' => '이 기록을 삭제할까요?',
+			'finances.deleted' => '기록을 삭제했어요',
+			'finances.added' => '기록했어요!',
+			'finances.hide' => '금액 숨기기',
+			'finances.show' => '금액 보기',
+			'finances.lock' => ({required Object method}) => '${method}(으)로 잠그기',
+			'finances.lockedTitle' => '재정이 잠겨 있어요',
+			'finances.unlock' => '잠금 해제',
+			'finances.unlockReason' => '내 재정 열기',
+			'finances.reminder' => '월말 점검 알림',
+			'finances.commitments' => '나의 다짐',
+			'finances.previousMonth' => '이전 달',
+			'finances.nextMonth' => '다음 달',
+			'finances.noEnvelope' => '먼저 봉투를 추가하세요.',
+			'finances.kinds.income' => '수입',
+			'finances.kinds.tithe' => '십일조',
+			'finances.kinds.offering' => '헌금',
+			'finances.kinds.expense' => '지출',
+			'finances.kinds.saving' => '저축',
+			'finances.kinds.withdrawal' => '인출',
+			'finances.debtsTitle' => '빚',
+			'finances.debtsLeft' => '남은 상환액',
+			'finances.nextDebt' => ({required Object name}) => '다음 상환: ${name}',
+			'finances.noDebts' => '기록된 빚이 없어요. 하나님께서 자유롭게 지켜 주시기를!',
+			'finances.addDebt' => '빚 추가',
+			'finances.editDebt' => '빚 수정',
+			'finances.creditor' => '빌려준 사람',
+			'finances.debtAmount' => '빌린 금액',
+			'finances.startedOn' => '시작일',
+			'finances.dueOn' => '상환 기한',
+			'finances.noDueOn' => '기한 없음',
+			'finances.debtNote' => '메모 (선택)',
+			'finances.deleteDebt' => '빚 삭제',
+			'finances.deleteDebtConfirm' => '이 빚과 상환 기록을 삭제할까요?',
+			'finances.debtSaved' => '빚을 저장했어요',
+			'finances.pay' => '상환 기록하기',
+			'finances.payTitle' => ({required Object name}) => '${name}님께 상환',
+			'finances.payLabel' => '상환 금액',
+			'finances.paid' => ({required Object amount, required Object paid}) => '${amount} 중 ${paid} 상환',
+			'finances.debtLeft' => ({required Object amount}) => '${amount} 남음',
+			'finances.dueBy' => ({required Object date}) => '${date}까지',
+			'finances.closedDebts' => ({required Object n}) => '완납 (${n})',
+			'finances.debtClosed' => '빚을 다 갚았어요! 하나님께 영광 🎉',
+			'finances.tooLarge' => '남은 상환액보다 많아요.',
+			'finances.stepsTitle' => '빚에서 벗어나는 6단계',
+			'finances.stepsDone' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '6단계 중 ${n}단계', ), 
+			'finances.debtSteps.list' => '모든 빚을 목록으로 적기',
+			'finances.debtSteps.pray' => '빚 하나하나를 놓고 기도하기',
+			'finances.debtSteps.repent' => '빚지게 된 원인을 회개하기',
+			'finances.debtSteps.means' => '갚을 방법을 위해 기도하기',
+			'finances.debtSteps.plan' => '상환 계획 세우기',
+			'finances.debtSteps.repay' => '빚을 하나씩 갚기',
+			'finances.flowTitle' => '들어온 돈과 나간 돈',
+			'finances.flowIn' => '들어온 돈',
+			'finances.flowOut' => '나간 돈',
+			'finances.flowGiven' => '하나님께 드림',
+			'finances.flowSpent' => '지출',
+			'finances.flowSaved' => '따로 떼어 둠',
+			'finances.flowBalance' => '이번 달 남은 돈',
+			'finances.flowOver' => '이번 달은 들어온 돈보다 나간 돈이 많아요.',
+			'finances.flowPlanned' => ({required Object amount}) => '계획 ${amount} 중',
+			'finances.flowPlanHint' => '계획은 금액을 떼어 둘 뿐 아무것도 기록하지 않아요. “이번 달 계획”의 항목을 눌러 드린 돈, 쓴 돈, 저축한 돈을 기록하세요.',
+			'finances.flowTrend' => '최근 몇 달',
+			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: 들어온 돈 ${incoming}, 나간 돈 ${outgoing}',
+			'finances.titheDoneTitle' => '십일조를 모두 드렸어요!',
+			'finances.amen' => '아멘',
+			'finances.report.title' => ({required Object month}) => '${month} 요약',
+			'finances.report.textTitle' => ({required Object month}) => '내 재정 요약 · ${month}',
+			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
+			'finances.report.given' => '하나님께 드림',
+			'finances.report.faithful' => '십일조에 신실함',
+			'finances.report.offering' => '헌금',
+			'finances.report.savings' => '저축',
+			'finances.report.debts' => '빚',
+			'finances.report.budget' => '예산 지킴',
+			'finances.report.yes' => '예',
+			'finances.report.no' => '아니요',
+			'finances.report.noIncome' => '수입 없음',
+			'finances.report.noBudget' => '예산 없음',
+			'finances.report.savedYes' => ({required Object percent}) => '예 (${percent})',
+			'finances.report.debtsDown' => '줄어드는 중',
+			'finances.report.debtsSame' => '이번 달 상환 없음',
+			'finances.report.noDebt' => '빚 없음',
+			'finances.report.income' => '수입',
+			'finances.report.tithe' => '십일조',
+			'finances.report.saved' => '저축',
+			'finances.report.withAmounts' => '금액 포함',
+			'finances.report.withAmountsHint' => '끄면 퍼센트와 예/아니요만 공유돼요.',
+			'finances.report.share' => '공유',
+			'finances.report.asImage' => '이미지로',
+			'finances.report.asText' => '텍스트로',
+			'finances.report.brand' => 'CMFI Connect · 내 재정',
+			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}건 완납', ), 
+			'finances.seeReport' => '이번 달 요약 보기',
+			'finances.wisdom.title' => '재정의 지혜',
+			'finances.wisdom.intro' => '성경과 훌륭한 저자들에게서 얻은 검증된 원칙을 우리말로 정리했어요. 신실하게 드리고, 저축하고, 빚에서 벗어나고, 잘 관리하기 위해서요.',
+			'finances.wisdom.today' => '오늘의 원칙',
+			'finances.wisdom.todayLine' => ({required Object title}) => '오늘: ${title}',
+			'finances.wisdom.themes.all' => '전체',
+			'finances.wisdom.themes.heart' => '마음',
+			'finances.wisdom.themes.give' => '드리기',
+			'finances.wisdom.themes.save' => '저축하기',
+			'finances.wisdom.themes.spend' => '쓰기',
+			'finances.wisdom.themes.debt' => '빚',
+			'finances.wisdom.inspiredBy' => ({required Object author}) => '${author}에게서 영감을 받음',
+			'finances.wisdom.inApp' => '앱에서',
+			'finances.wisdom.source' => '성경 구절: 개역한글',
+			'finances.wisdom.titles.0' => '모든 것은 하나님의 것',
+			'finances.wisdom.titles.1' => '하나님이 먼저',
+			'finances.wisdom.titles.2' => '기쁨으로 드리기',
+			'finances.wisdom.titles.3' => '하나님 다음엔 저축',
+			'finances.wisdom.titles.4' => '뜻밖의 일을 위한 비상금',
+			'finances.wisdom.titles.5' => '작은 돈이 쌓여요',
+			'finances.wisdom.titles.6' => '모든 돈에 할 일을 주기',
+			'finances.wisdom.titles.7' => '형편보다 낮게 살기',
+			'finances.wisdom.titles.8' => '새 빚은 그만',
+			'finances.wisdom.titles.9' => '눈덩이 방식',
+			'finances.wisdom.titles.10' => '자족',
+			'finances.wisdom.titles.11' => '벌고, 저축하고, 드리기',
+			'finances.wisdom.texts.0' => '당신의 돈은 당신의 소유가 아니라 맡아 관리하는 것이에요. 버는 것은 하나님께서 맡기신 것이고, 모든 지출은 그분의 이름으로 내리는 결정이에요. 정성껏 관리하는 것 자체가 이미 예배예요.',
+			'finances.wisdom.texts.1' => '수입이 들어오는 날, 월세나 장보기보다 먼저 십일조를 떼어 두세요. 먼저 드리는 것은 누구를 신뢰하는지 보여 주고, 남은 것에서 드리려 하면 결국 모자라기 쉬워요.',
+			'finances.wisdom.texts.2' => '하나님은 금액보다 마음을 보세요. 미국의 기업가 R. G. 르투르노는 결국 수입의 90%를 드렸고, 하나님의 삽이 자기 삽보다 더 크다고 즐겨 말했어요. 씨를 뿌리듯 아낌없이 드리세요.',
+			'finances.wisdom.texts.3' => '『바빌론 부자들의 돈 버는 지혜』의 첫 번째 비밀: 버는 모든 것의 일부는 내 곁에 남아야 해요. 하나님께 드린 다음, 쓰기 전에 모든 수입의 일정 비율을 떼어 두세요. 남은 것은 쓰이고, 떼어 둔 것은 자라요.',
+			'finances.wisdom.texts.4' => '고장, 질병, 장례… 뜻밖의 일은 반드시 찾아와요. 조금씩 한 달 치 생활비를, 그다음엔 석 달 치를 모아 두세요. 이 비상금이 있으면 뜻밖의 일이 더는 빚으로 이어지지 않아요.',
+			'finances.wisdom.texts.5' => '“작은 지출을 조심하라. 작은 구멍 하나가 큰 배를 가라앉힌다”라고 벤저민 프랭클린은 썼어요. 매일 마시는 커피, 쓸모없는 구독… 반대로 매주 따로 떼어 두는 작은 돈도 있어요. 둘 다 쌓여요.',
+			'finances.wisdom.texts.6' => '한 달이 시작되기 전에 모든 돈에 할 일을 정해 주세요. 십일조, 저축, 주거, 식비… 목적 없는 돈이 하나도 남지 않을 때까지요. 예산은 감옥이 아니라, 맑은 정신으로 미리 내린 결정이에요.',
+			'finances.wisdom.texts.7' => '형편이 넉넉한 사람들 대부분은 생각보다 소박하게 살아요. 오랫동안 버는 것보다 적게 쓰고, 남에게 보이려 하지 않아요. 생활 수준을 다른 사람에게 맞추지 말고, 받은 것에 맞추세요.',
+			'finances.wisdom.texts.8' => '빌린 사람은 빌려준 사람을 위해 일해요. 먼저 빚을 더 늘리지 마세요. 새 대출도, 나중에 갚는 구매도 하지 마세요. 구덩이에서 나오려면 더 파지 말아야 해요.',
+			'finances.wisdom.texts.9' => '빚을 가장 작은 것부터 가장 큰 것까지 적어 보세요. 모든 빚에 최소 금액을 내고, 나머지는 모두 가장 작은 빚에 넣으세요. 그 빚을 다 갚으면, 거기에 내던 금액을 다음 빚에 더하세요. 눈덩이가 커지고, 하나의 승리가 다음 승리를 북돋아요.',
+			'finances.wisdom.texts.10' => '자족은 모든 것을 가지는 것이 아니라, 하나님께서 오늘 주신 것으로 평안한 것이에요. 제러마이아 버로스는 이를 “희귀한 보석”이라 불렀어요. 행복을 약속하는 구매에서 자유롭게 하고, 행복을 빼앗는 빚에서 지켜 줘요.',
+			'finances.wisdom.texts.11' => '존 웨슬리는 돈 사용법을 세 가지 규칙으로 정리했어요. 정직하게 할 수 있는 만큼 벌고, 낭비 없이 할 수 있는 만큼 저축하고, 할 수 있는 만큼 드리라. 부지런한 일이 나머지 둘을 먹여 살려요.',
+			'finances.wisdom.practices.0' => '모든 기록을 남기세요. 그것이 청지기의 보고서예요.',
+			'finances.wisdom.practices.1' => '수입을 기록하면 드릴 십일조가 표시돼요. 무엇보다 먼저 드리세요.',
+			'finances.wisdom.practices.2' => '헌금도 기록하세요. 이번 달 요약에 포함돼요.',
+			'finances.wisdom.practices.3' => '“나의 다짐”에서 저축 목표를 정하고, 떼어 둔 금액은 “저축”으로 기록하세요.',
+			'finances.wisdom.practices.4' => '이 비상금을 첫 저축으로 삼고, 정말 급한 일에만 꺼내 쓰세요(“인출”).',
+			'finances.wisdom.practices.5' => '“들어온 돈과 나간 돈”에서 “지출”을 보세요. 작은 항목이 큰 금액을 만들어요.',
+			'finances.wisdom.practices.6' => '월초에 봉투마다 금액을 정하세요. 다음 달에도 그대로 이어져요.',
+			'finances.wisdom.practices.7' => '“이번 달 남은 돈”을 0보다 크게 유지하세요.',
+			'finances.wisdom.practices.8' => '“빚”에서 6단계 중 첫 단계 “모든 빚을 목록으로 적기”에 체크하세요.',
+			'finances.wisdom.practices.9' => '“빚”에서는 가장 작은 빚이 먼저 나와요. 상환할 때마다 기록하세요.',
+			'finances.wisdom.practices.10' => '어느 봉투에도 없는 물건을 사기 전에, 하루 기다리며 기도하세요.',
+			'finances.wisdom.practices.11' => '매달 요약을 열어 보세요. 드린 것, 저축한 것, 쓴 것이 한 페이지에 있어요.',
+			'finances.wisdom.verses.0' => '“땅과 거기 충만한 것과 세계와 그 중에 거하는 자는 다 여호와의 것이로다”',
+			'finances.wisdom.verses.1' => '“네 재물과 네 소산물의 처음 익은 열매로 여호와를 공경하라…”',
+			'finances.wisdom.verses.2' => '“각각 그 마음에 정한 대로 할 것이요 인색함으로나 억지로 하지 말지니 하나님은 즐겨 내는 자를 사랑하시느니라”',
+			'finances.wisdom.verses.3' => '“지혜 있는 자의 집에는 귀한 보배와 기름이 있으나 미련한 자는 이것을 다 삼켜 버리느니라”',
+			'finances.wisdom.verses.4' => '“곧 힘이 없는 종류로되 먹을 것을 여름에 예비하는 개미와…”',
+			'finances.wisdom.verses.5' => '“망령되이 얻은 재물은 줄어가고 손으로 모은 것은 늘어가느니라”',
+			'finances.wisdom.verses.6' => '“너희 중에 누가 망대를 세우고자 할진대 자기의 가진 것이 준공하기까지에 족할는지 먼저 앉아 그 비용을 예산하지 아니하겠느냐”',
+			'finances.wisdom.verses.7' => '“그들에게 이르시되 삼가 모든 탐심을 물리치라 사람의 생명이 그 소유의 넉넉한 데 있지 아니하니라”',
+			'finances.wisdom.verses.8' => '“부자는 가난한 자를 주관하고 빚진 자는 채주의 종이 되느니라”',
+			'finances.wisdom.verses.9' => '“악인은 꾸고 갚지 아니하나 의인은 은혜를 베풀고 주는도다”',
+			'finances.wisdom.verses.10' => '“그러나 자족하는 마음이 있으면 경건이 큰 이익이 되느니라”',
+			'finances.wisdom.verses.11' => '“손을 게으르게 놀리는 자는 가난하게 되고 손이 부지런한 자는 부하게 되느니라”',
+			'finances.wisdom.refs.0' => '시편 24:1',
+			'finances.wisdom.refs.1' => '잠언 3:9',
+			'finances.wisdom.refs.2' => '고린도후서 9:7',
+			'finances.wisdom.refs.3' => '잠언 21:20',
+			'finances.wisdom.refs.4' => '잠언 30:25',
+			'finances.wisdom.refs.5' => '잠언 13:11',
+			'finances.wisdom.refs.6' => '누가복음 14:28',
+			'finances.wisdom.refs.7' => '누가복음 12:15',
+			'finances.wisdom.refs.8' => '잠언 22:7',
+			'finances.wisdom.refs.9' => '시편 37:21',
+			'finances.wisdom.refs.10' => '디모데전서 6:6',
+			'finances.wisdom.refs.11' => '잠언 10:4',
+			'finances.categories.housing' => '주거',
+			'finances.categories.food' => '식비',
+			'finances.categories.transport' => '교통',
+			'finances.categories.utilities' => '공과금',
+			'finances.categories.health' => '건강',
+			'finances.categories.education' => '교육과 자녀',
+			'finances.categories.family' => '가족과 부양',
+			'finances.categories.clothing' => '의류',
+			'finances.categories.leisure' => '외출과 여가',
+			'finances.categories.other' => '기타',
+			'finances.plan.title' => '이번 달 계획',
+			'finances.plan.noIncome' => '수입을 기록하면 계획이 저절로 채워져요.',
+			'finances.plan.fixed' => '고정',
+			'finances.plan.toGive' => ({required Object amount}) => '드릴 금액: ${amount}',
+			'finances.plan.given' => '드림',
+			'finances.plan.carried' => ({required Object amount}) => '그중 ${amount} 이월',
+			'finances.plan.toSave' => ({required Object amount}) => '떼어 둘 금액: ${amount}',
+			'finances.plan.saved' => '떼어 둠',
+			'finances.plan.choosePercent' => '비율 선택',
+			'finances.plan.nothingPlanned' => '이번 달 계획 없음',
+			'finances.plan.paid' => '지불함',
+			_ => null,
+		} ?? switch (path) {
+			'finances.plan.unassigned' => '미배정',
+			'finances.plan.overIncome' => ({required Object amount}) => '수입보다 ${amount} 더 많이 계획했어요.',
+			'finances.plan.advised' => '추천 계획',
+			'finances.plan.aboveBenchmark' => '기준보다 높음',
+			'finances.plan.titheToGive' => '이번 달 드릴 금액',
+			'finances.plan.planned' => '계획',
+			'finances.plan.spent' => '지출',
+			'finances.plan.left' => '남음',
+			'finances.plan.note' => ({required Object amount}) => '${amount} 기록',
+			'finances.plan.noteAmount' => '금액 기록',
+			'finances.plan.editEnvelope' => '봉투 수정',
+			'finances.plan.changePercent' => '비율 변경',
+			'finances.plan.changeMonth' => '이번 달 금액 변경',
+			'finances.plan.backToAuto' => '자동 금액으로 되돌리기',
+			'finances.plan.adjustedHint' => '이번 달에만 금액을 변경했어요',
+			'finances.plan.autoHint' => ({required Object percent}) => '이번 달 수입의 ${percent}',
+			'finances.plan.fixedHint' => '매달 고정 금액',
+			'finances.plan.manualHint' => '매달 직접 계획',
+			'finances.plan.titheHint' => '항상 수입의 10분의 1',
+			'finances.plan.offeringTitle' => '나의 헌금',
+			'finances.plan.savingTitle' => '나의 저축',
+			'finances.plan.percentLabel' => '수입 대비 비율',
+			'finances.plan.percentWorth' => ({required Object amount}) => '이번 달 ${amount}',
+			'finances.plan.percentFromGoal' => '요약의 “헌금” 목표를 바탕으로 추천',
+			'finances.plan.percentInvalid' => '0에서 100 사이로 입력하세요.',
+			'finances.plan.percentSaved' => '비율을 저장했어요',
+			'finances.plan.monthSaved' => '이번 달 금액을 저장했어요',
+			'finances.envelopeForm.menu' => ({required Object name}) => '“${name}” 옵션',
+			'finances.envelopeForm.edit' => '수정',
+			'finances.envelopeForm.remove' => '삭제',
+			'finances.envelopeForm.addTitle' => '새 봉투',
+			'finances.envelopeForm.editTitle' => '봉투 수정',
+			'finances.envelopeForm.nameRequired' => '봉투 이름을 정해 주세요.',
+			'finances.envelopeForm.category' => '카테고리',
+			'finances.envelopeForm.suggested' => '이름을 바탕으로 추천',
+			'finances.envelopeForm.share' => '매달 계획',
+			'finances.envelopeForm.sharePercent' => '수입의 %',
+			'finances.envelopeForm.shareFixed' => '고정 금액',
+			'finances.envelopeForm.shareManual' => '직접 입력',
+			'finances.envelopeForm.percentInvalid' => '1에서 100 사이로 입력하세요.',
+			'finances.envelopeForm.amountLabel' => '매달 금액',
+			'finances.envelopeForm.manualHint' => '계획 금액을 매달 직접 입력해요.',
+			'finances.envelopeForm.noIncomeWorth' => '금액이 매달 수입에 따라 달라져요.',
+			'finances.envelopeForm.archive' => '봉투 삭제',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => '“${name}”을(를) 삭제할까요?',
+			'finances.envelopeForm.archiveText' => '이미 기록한 지출은 해당 달에 그대로 남아요. 이 봉투는 더 이상 제안되지 않아요.',
+			'finances.envelopeForm.archived' => '봉투를 삭제했어요',
+			'finances.envelopeForm.saved' => '봉투를 저장했어요',
+			'finances.envelopeForm.pastHint' => '지난 달들은 계획했던 금액을 그대로 유지해요.',
+			'finances.advice.benchmarkMax' => ({required Object percent}) => '기준: 수입의 최대 ${percent}.',
+			'finances.advice.benchmarkRange' => ({required Object low, required Object high}) => '기준: 수입의 ${low}~${high}.',
+			'finances.advice.benchmarkWants' => ({required Object percent}) => '기준: 원하는 것 전체(외출, 의류)에 최대 ${percent}.',
+			'finances.advice.benchmarkFood' => '보통 수입의 10~15%이고, 수입이 적으면 더 많아요.',
+			'finances.advice.sourceRamsey' => '출처: Ramsey Solutions.',
+			'finances.advice.sourceHousing' => '출처: Ramsey Solutions. 30%를 넘으면 “주거비 과부담” 가구로 봐요(미국 HUD 기준).',
+			'finances.advice.sourceWants' => '출처: E. 워런과 A. 워런 티아기의 50/30/20 규칙, “All Your Worth”(2005).',
+			'finances.advice.sourceFood' => '흔히 쓰는 기준이며, 하나의 출처는 없어요.',
+			'finances.advice.disclaimer' => '주로 북미 저자들의 기준이에요. 자신의 상황에 맞게 조정하세요.',
+			'finances.advice.give' => '드리기',
+			'finances.advice.save' => '저축',
+			'finances.advice.live' => '생활',
+			'finances.advice.benchmark' => ({required Object percent}) => '기준 ${percent}',
+			'finances.advice.needsWants' => ({required Object needs, required Object wants}) => '생활비: 필요한 것에 ${needs}, 원하는 것(외출, 의류)에 ${wants}.',
+			'finances.advice.rule503020' => '50/30/20 기준: 필요한 것 50%, 원하는 것 30%, 저축 20%.',
+			'finances.advice.rule101080' => '10 · 10 · 80 기준: 10% 드리고, 10% 저축하고, 80%로 생활하기.',
+			'finances.advice.saveMore' => ({required Object percent}) => '저축 계획이 ${percent}보다 적어요. 조금만 더 늘려도 의미가 있어요.',
+			'finances.advice.understand' => '이 기준 이해하기',
+			'finances.advice.offerTitle' => '수입에 맞는 추천 계획을 볼까요?',
+			'finances.advice.offerText' => '인정받는 기준에 따라 수입을 봉투별로 나눠 드려요. 적용하기 전에 원하는 대로 바꿀 수 있어요.',
+			'finances.advice.offerSee' => '추천 계획 보기',
+			'finances.advice.offerLater' => '나중에',
+			'finances.advice.advisedIntro' => '이번 달 수입 전체를 나누는 한 가지 방법이에요. 원하는 대로 바꾼 다음 적용하세요.',
+			'finances.advice.total' => '합계',
+			'finances.advice.over100' => ({required Object percent}) => '합계가 100%를 넘어요. ${percent}를 줄이세요.',
+			'finances.advice.apply' => '적용',
+			'finances.advice.applied' => '계획을 적용했어요',
+			'finances.advice.needIncome' => '추천 계획은 이번 달 수입을 나눠요. 먼저 수입을 기록하세요.',
+			'finances.advice.noteIncome' => '수입 기록하기',
+			'finances.advice.fixedKept' => ({required Object amount}) => '고정 금액 유지: ${amount}',
+			'finances.advice.percentFor' => ({required Object name}) => '비율: ${name}',
+			'finances.categoryWords.housing.0' => '월세',
+			'finances.categoryWords.housing.1' => '집',
+			'finances.categoryWords.housing.2' => '주거',
+			'finances.categoryWords.housing.3' => '전세',
+			'finances.categoryWords.housing.4' => '관리비',
+			'finances.categoryWords.housing.5' => '아파트',
+			'finances.categoryWords.housing.6' => '주택',
+			'finances.categoryWords.housing.7' => '대출',
+			'finances.categoryWords.food.0' => '식비',
+			'finances.categoryWords.food.1' => '음식',
+			'finances.categoryWords.food.2' => '장보기',
+			'finances.categoryWords.food.3' => '식료품',
+			'finances.categoryWords.food.4' => '식사',
+			'finances.categoryWords.food.5' => '시장',
+			'finances.categoryWords.food.6' => '마트',
+			'finances.categoryWords.transport.0' => '교통',
+			'finances.categoryWords.transport.1' => '택시',
+			'finances.categoryWords.transport.2' => '주유',
+			'finances.categoryWords.transport.3' => '기름',
+			'finances.categoryWords.transport.4' => '버스',
+			'finances.categoryWords.transport.5' => '지하철',
+			'finances.categoryWords.transport.6' => '차',
+			'finances.categoryWords.transport.7' => '자동차',
+			'finances.categoryWords.utilities.0' => '공과금',
+			'finances.categoryWords.utilities.1' => '전기',
+			'finances.categoryWords.utilities.2' => '수도',
+			'finances.categoryWords.utilities.3' => '가스',
+			'finances.categoryWords.utilities.4' => '휴대폰',
+			'finances.categoryWords.utilities.5' => '전화',
+			'finances.categoryWords.utilities.6' => '인터넷',
+			'finances.categoryWords.utilities.7' => '통신비',
+			'finances.categoryWords.health.0' => '건강',
+			'finances.categoryWords.health.1' => '약',
+			'finances.categoryWords.health.2' => '병원',
+			'finances.categoryWords.health.3' => '약국',
+			'finances.categoryWords.health.4' => '의사',
+			'finances.categoryWords.health.5' => '의료',
+			'finances.categoryWords.education.0' => '학교',
+			'finances.categoryWords.education.1' => '학비',
+			'finances.categoryWords.education.2' => '교육',
+			'finances.categoryWords.education.3' => '아이',
+			'finances.categoryWords.education.4' => '자녀',
+			'finances.categoryWords.education.5' => '책',
+			'finances.categoryWords.education.6' => '학원',
+			'finances.categoryWords.education.7' => '공부',
+			'finances.categoryWords.family.0' => '가족',
+			'finances.categoryWords.family.1' => '부모',
+			'finances.categoryWords.family.2' => '부모님',
+			'finances.categoryWords.family.3' => '친척',
+			'finances.categoryWords.family.4' => '부양',
+			'finances.categoryWords.family.5' => '용돈',
+			'finances.categoryWords.clothing.0' => '옷',
+			'finances.categoryWords.clothing.1' => '의류',
+			'finances.categoryWords.clothing.2' => '신발',
+			'finances.categoryWords.clothing.3' => '의복',
+			'finances.categoryWords.leisure.0' => '외출',
+			'finances.categoryWords.leisure.1' => '여가',
+			'finances.categoryWords.leisure.2' => '외식',
+			'finances.categoryWords.leisure.3' => '식당',
+			'finances.categoryWords.leisure.4' => '영화',
+			'finances.categoryWords.leisure.5' => '휴가',
+			'finances.categoryWords.leisure.6' => '여행',
+			'finances.categoryWords.leisure.7' => '취미',
+			'finances.export.title' => 'PDF로 내보내기',
+			'finances.export.tileText' => '주, 월, 연',
+			'finances.export.screenTitle' => '내 결산 내보내기',
+			'finances.export.week' => '주',
+			'finances.export.month' => '월',
+			'finances.export.year' => '연',
+			'finances.export.previous' => '이전 기간',
+			'finances.export.next' => '다음 기간',
+			'finances.export.amountsHint' => 'PDF에는 항상 금액이 포함돼요. 나만의 문서니까요.',
+			'finances.export.missing' => '이 기간 중 한 달을 읽지 못했어요. 연결되면 다시 시도하세요.',
+			'finances.export.empty' => '이 기간에는 기록이 없어요.',
+			'finances.export.entriesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '기록 ${n}건', ), 
+			'finances.export.doc.title' => '재정 결산',
+			'finances.export.doc.summary' => '요약',
+			'finances.export.doc.ztf' => 'ZTF 시트 · 재정',
+			'finances.export.doc.plan' => '계획과 실제',
+			'finances.export.doc.byEnvelope' => '봉투별 지출',
+			'finances.export.doc.savingsDebts' => '저축과 빚',
+			'finances.export.doc.debtsRepaid' => '기간 중 상환액',
+			'finances.export.doc.byMonth' => '월별',
+			'finances.export.doc.monthColumn' => '월',
+			'finances.export.doc.total' => '합계',
+			'finances.export.doc.kind' => '종류',
+			'finances.export.doc.detail' => '내용',
 			'fasts.title' => '나의 금식',
 			'fasts.intro' => '하나님을 위해 자신을 구별해요. 금식의 종류와 금식하는 이유를 정해 보세요. 지킨 날마다 보고서에 기록돼요.',
 			'fasts.moreSubtitle' => '완전 금식 또는 부분 금식, 날마다 기록',
@@ -7684,6 +9009,29 @@ extension on TranslationsKo {
 			'me.nextStep' => ({required Object name}) => '다음: ${name}',
 			'me.soulsDue' => ({required Object n}) => '다시 연락할 사람 ${n}명',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}명', ), 
+			'invite.menuTitle' => '친구 초대',
+			'invite.menuSubtitle' => '첫 주를 마치면 서로 Premium 1개월',
+			'invite.renameWarning' => '바꾸면 이미 보낸 초대 링크가 더 이상 작동하지 않아요.',
+			'invite.screen.title' => '친구 초대',
+			'invite.screen.discipleTitle' => '제자 초대',
+			'invite.screen.headline' => '형제자매를 데려오세요',
+			'invite.screen.reward' => '초대받은 사람이 첫 달에 보고서를 7번 작성하면, 나와 그 사람 모두 Premium 1개월을 받아요. 1년에 최대 12개월까지 받을 수 있어요.',
+			'invite.screen.discipleHeadline' => '새 제자와 함께 걸어요',
+			'invite.screen.discipleText' => '미래의 제자가 이 링크로 가입하면 나에게 제자 삼는 분 요청을 보내요. 한 번 눌러 수락하면 돼요. 첫 주가 지나면 서로 Premium 1개월을 받아요.',
+			'invite.screen.toDisciple' => '누군가와 동행하고 있나요? 제자 삼는 분 링크를 보내세요',
+			'invite.screen.shareButton' => '내 링크 공유',
+			'invite.screen.share' => ({required Object link}) => 'CMFI Connect에 초대할게요. 매일 하나님과 동행한 기록을 남기는 공동체 앱이에요. 내 링크로 가입하세요: ${link}',
+			'invite.screen.discipleShare' => ({required Object link}) => '하나님과 동행하는 길을 함께 걷고 싶어서 CMFI Connect에 초대할게요. 이 링크로 가입하고 나를 제자 삼는 분으로 선택해 주세요: ${link}',
+			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}명 초대함', ), 
+			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}명이 첫 주를 마침', ), 
+			'invite.screen.months' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '올해 ${max}개월 중 ${n}개월 받음', ), 
+			'invite.field.label' => '누가 초대했나요?',
+			'invite.field.hint' => '사용자 이름, 예: paul.ngono',
+			'invite.field.found' => ({required Object name}) => '${name}님이 초대함',
+			'invite.field.unknown' => '사용자 이름을 찾을 수 없어요',
+			'invite.field.disciple' => ({required Object name}) => '${name}님이 나의 제자 삼는 분이 돼요 · 내 보고서를 보게 돼요',
+			'invite.field.request' => ({required Object name}) => '${name}님이 요청을 받게 돼요.',
+			'invite.alreadyMember' => '이미 계정이 있어요. 이 초대는 새 회원을 위한 거예요.',
 			'settings.analytics' => '앱 개선에 도움 주기',
 			'settings.analyticsText' => '이름, 번호, 작성 내용 없이 이용 통계만 수집해요',
 			'settings.title' => '설정',
@@ -7821,6 +9169,8 @@ extension on TranslationsKo {
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '레슨 ${n}개', ), 
 			'games.flightTitle' => '날아가는 말씀',
 			'games.flightText' => '보너스: 말씀의 단어를 순서대로 잡아요',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightHint' => '조에의 위나 아래를 눌러 날게 하고, 단어를 순서대로 잡아 보세요.',
 			'games.flightWon' => '말씀을 외웠어요!',
 			'games.flightLost' => '조에가 하트를 모두 잃었어요',
@@ -7840,8 +9190,6 @@ extension on TranslationsKo {
 			'games.journey.places.6' => '성막',
 			'games.journey.places.7' => '가데스',
 			'games.journey.places.8' => '모압 평지',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.9' => '요단강',
 			'games.journey.places.10' => '여리고',
 			'games.journey.places.11' => '가나안',

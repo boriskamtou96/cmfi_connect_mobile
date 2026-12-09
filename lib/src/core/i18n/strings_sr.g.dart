@@ -47,6 +47,7 @@ class TranslationsSr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$sr auth = _Translations$auth$sr._(_root);
 	@override late final _Translations$countries$sr countries = _Translations$countries$sr._(_root);
 	@override late final _Translations$nav$sr nav = _Translations$nav$sr._(_root);
+	@override late final _Translations$globalSearch$sr globalSearch = _Translations$globalSearch$sr._(_root);
 	@override late final _Translations$home$sr home = _Translations$home$sr._(_root);
 	@override late final _Translations$reports$sr reports = _Translations$reports$sr._(_root);
 	@override late final _Translations$reminder$sr reminder = _Translations$reminder$sr._(_root);
@@ -70,6 +71,7 @@ class TranslationsSr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shortcuts$sr shortcuts = _Translations$shortcuts$sr._(_root);
 	@override late final _Translations$blocking$sr blocking = _Translations$blocking$sr._(_root);
 	@override late final _Translations$verses$sr verses = _Translations$verses$sr._(_root);
+	@override late final _Translations$bibleStudy$sr bibleStudy = _Translations$bibleStudy$sr._(_root);
 	@override late final _Translations$bible$sr bible = _Translations$bible$sr._(_root);
 	@override late final _Translations$profilePhoto$sr profilePhoto = _Translations$profilePhoto$sr._(_root);
 	@override late final _Translations$disciples$sr disciples = _Translations$disciples$sr._(_root);
@@ -82,6 +84,7 @@ class TranslationsSr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$sr meditation = _Translations$meditation$sr._(_root);
 	@override late final _Translations$memorize$sr memorize = _Translations$memorize$sr._(_root);
 	@override late final _Translations$souls$sr souls = _Translations$souls$sr._(_root);
+	@override late final _Translations$finances$sr finances = _Translations$finances$sr._(_root);
 	@override late final _Translations$fasts$sr fasts = _Translations$fasts$sr._(_root);
 	@override late final _Translations$received$sr received = _Translations$received$sr._(_root);
 	@override late final _Translations$update$sr update = _Translations$update$sr._(_root);
@@ -89,6 +92,7 @@ class TranslationsSr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$gamification$sr gamification = _Translations$gamification$sr._(_root);
 	@override late final _Translations$menu$sr menu = _Translations$menu$sr._(_root);
 	@override late final _Translations$me$sr me = _Translations$me$sr._(_root);
+	@override late final _Translations$invite$sr invite = _Translations$invite$sr._(_root);
 	@override late final _Translations$settings$sr settings = _Translations$settings$sr._(_root);
 	@override late final _Translations$reading$sr reading = _Translations$reading$sr._(_root);
 	@override late final _Translations$games$sr games = _Translations$games$sr._(_root);
@@ -108,6 +112,8 @@ class _Translations$app$sr extends Translations$app$fr {
 	@override String get tagline => 'Растемо заједно, сваког дана.';
 	@override String get languageName => 'Српски';
 	@override String shareInvite({required Object url}) => 'Преузми апликацију CMFI Connect: ${url}';
+	@override String shareOnApp({required Object what}) => '${what} на CMFI Connect';
+	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
 }
 
 // Path: common
@@ -254,6 +260,27 @@ class _Translations$nav$sr extends Translations$nav$fr {
 	@override String get bible => 'Библија';
 	@override String get games => 'Игре';
 	@override String get menu => 'Ти';
+}
+
+// Path: globalSearch
+class _Translations$globalSearch$sr extends Translations$globalSearch$fr {
+	_Translations$globalSearch$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get open => 'Претрага';
+	@override String get hint => 'Песма, стих, поука…';
+	@override String get tip => 'Претражи целу апликацију: песме, Библију, поуке, документе, догађаје, молитвене теме и странице.';
+	@override String get recent => 'Недавне претраге';
+	@override String get clearRecent => 'Обриши све';
+	@override String removeRecent({required Object query}) => 'Уклони „${query}“';
+	@override String get all => 'Све';
+	@override late final _Translations$globalSearch$kinds$sr kinds = _Translations$globalSearch$kinds$sr._(_root);
+	@override String get seeAll => 'Прикажи све';
+	@override String none({required Object query}) => 'Ништа није пронађено за „${query}“.';
+	@override String get offline => 'Без мреже: овај део ће се вратити када мрежа буде доступна.';
+	@override String get offlineKept => 'Без мреже: само преузете поруке.';
 }
 
 // Path: home
@@ -517,6 +544,12 @@ class _Translations$more$sr extends Translations$more$fr {
 		other: '${n} дана сачувано без мреже још није послато. Ако се одјавиш сада, биће изгубљено.',
 	);
 	@override String get logoutAnyway => 'Одјави се';
+	@override String get logoutSyncTitle => 'Још није на твом налогу';
+	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
+		one: '${n} измена (Библија, медитације…) још није сачувана на твом налогу. Биће послата следећи пут када се пријавиш на овом телефону.',
+		few: '${n} измене (Библија, медитације…) још нису сачуване на твом налогу. Биће послате следећи пут када се пријавиш на овом телефону.',
+		other: '${n} измена (Библија, медитације…) још није сачувано на твом налогу. Биће послате следећи пут када се пријавиш на овом телефону.',
+	);
 	@override String get admin => 'Администрација';
 	@override String get staff => 'Тим и улоге';
 	@override String get manageEvents => 'Управљај догађајима';
@@ -573,6 +606,7 @@ class _Translations$authorities$sr extends Translations$authorities$fr {
 	@override String makeMakerText({required Object name}) => '${name} ће бити обавештен/а.';
 	@override String makeMakerTextFormer({required Object name, required Object former}) => '${name} ће бити обавештен/а. ${former} остаје међу твојим вођама.';
 	@override String madeMaker({required Object name}) => '${name} је сада твој духовни ментор.';
+	@override late final _Translations$authorities$financeSharing$sr financeSharing = _Translations$authorities$financeSharing$sr._(_root);
 }
 
 // Path: members
@@ -649,6 +683,7 @@ class _Translations$hymns$sr extends Translations$hymns$fr {
 	@override String get changeBook => 'Промени песмарицу';
 	@override String get random => 'Насумично';
 	@override late final _Translations$hymns$lyrics$sr lyrics = _Translations$hymns$lyrics$sr._(_root);
+	@override late final _Translations$hymns$audio$sr audio = _Translations$hymns$audio$sr._(_root);
 }
 
 // Path: comingSoon
@@ -1123,9 +1158,43 @@ class _Translations$verses$sr extends Translations$verses$fr {
 	@override String photoN({required Object n}) => 'Слика ${n}';
 	@override String colorN({required Object n}) => 'Боја ${n}';
 	@override String get ownPhoto => 'Твоја фотографија';
+	@override String get youversionImages => 'YouVersion слике';
+	@override String get youversionImage => 'YouVersion слика';
+	@override String youversionImageN({required Object n}) => 'YouVersion слика ${n}';
 	@override String get style => 'Стил';
 	@override String get styleQuote => 'Цитат';
 	@override String get styleCard => 'Картица';
+}
+
+// Path: bibleStudy
+class _Translations$bibleStudy$sr extends Translations$bibleStudy$fr {
+	_Translations$bibleStudy$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get study => 'Проучавање';
+	@override String studyOf({required Object passage}) => 'Проучавање · ${passage}';
+	@override String get dictionary => 'Речник';
+	@override String get original => 'Грчки и хебрејски';
+	@override String get dictionaryTitle => 'Библијски речник';
+	@override String get dictionaryHint => 'Особа, место, реч…';
+	@override String get dictionaryTip => 'Потражи особу, место или реч из Библије: Аврам, Јерусалим, милост…';
+	@override String dictionaryNone({required Object query}) => 'У речнику нема ничега за „${query}“.';
+	@override String dictionaryOf({required Object word}) => 'Библијски речник: „${word}“';
+	@override String get noEntries => 'Речник нема ниједан чланак о овим стиховима.';
+	@override String get inEnglish => 'Чланци су за сада на енглеском.';
+	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, јавно власништво), преко Theographic Bible Metadata (CC BY-SA 4.0)';
+	@override String get hebrew => 'Хебрејски';
+	@override String get greek => 'Грчки';
+	@override String verseIn({required Object n, required Object language}) => 'Стих ${n} · ${language}';
+	@override String get noOriginal => 'Нема изворног текста за овај стих.';
+	@override String get tapWord => 'Додирни реч да видиш њено значење.';
+	@override String get glossesInEnglish => 'Превод реч по реч и дефиниције су на енглеском.';
+	@override String get originalSource => 'Изворни текст и анализа: Berean Interlinear Bible (јавно власништво)';
+	@override String strong({required Object number}) => 'Стронг ${number}';
+	@override String get lexiconMissing => 'Лексикон нема чланак за ову реч.';
+	@override String get lexiconSource => 'Лексикон: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)';
 }
 
 // Path: bible
@@ -1158,6 +1227,9 @@ class _Translations$bible$sr extends Translations$bible$fr {
 	);
 	@override String searchLimit({required Object n}) => 'Првих ${n} стихова';
 	@override String get searchNeedsDownload => 'Да претражујеш речи у целој Библији, преузми је. Већ можеш укуцати одломак: „Јован 3,16“.';
+	@override String get searchThemes => 'На ову тему';
+	@override String get searchWords => 'Са овим речима';
+	@override String get searchThemesAll => 'Прикажи све';
 	@override String open({required Object reference}) => 'Отвори ${reference}';
 	@override String get previous => 'Претходно поглавље';
 	@override String get next => 'Следеће поглавље';
@@ -1352,6 +1424,7 @@ class _Translations$disciples$sr extends Translations$disciples$fr {
 		few: '${n} дана без извештаја',
 		other: '${n} дана без извештаја',
 	);
+	@override late final _Translations$disciples$finances$sr finances = _Translations$disciples$finances$sr._(_root);
 }
 
 // Path: weekStory
@@ -1506,6 +1579,9 @@ class _Translations$yearStory$sr extends Translations$yearStory$fr {
 	@override String get goalsLead => 'Твоји циљеви';
 	@override String get goalsReached => 'достигнуто у просеку';
 	@override String bestMonth({required Object month, required Object percent}) => 'Твој најбољи месец: ${month} · ${percent}';
+	@override String get yearWordLead => 'Твоја реч године';
+	@override late final _Translations$yearStory$yearWords$sr yearWords = _Translations$yearStory$yearWords$sr._(_root);
+	@override String yearWordGoals({required Object percent}) => '${percent} твојих циљева остварено';
 	@override String get summaryTitle => 'Моја година с Богом';
 	@override String get statDays => 'дана попуњено';
 	@override String statStreak({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
@@ -1767,11 +1843,17 @@ class _Translations$teachings$sr extends Translations$teachings$fr {
 	@override String minutes({required Object n}) => '${n} мин';
 	@override String hoursMinutes({required Object h, required Object m}) => '${h} ч ${m}';
 	@override String left({required Object time}) => 'Још ${time}';
+	@override String get fresh => 'Ново';
 	@override String get nowPlaying => 'Пушта се';
 	@override String get resume => 'Настави';
 	@override String get editions => 'Издања';
 	@override String get allOfCategory => 'Све поруке';
 	@override String backToShelves({required Object name}) => 'Назад на одељке: ${name}';
+	@override String shelvesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
+		one: '${n} одељак',
+		few: '${n} одељка',
+		other: '${n} одељака',
+	);
 	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
 		one: '${n} издање',
 		few: '${n} издања',
@@ -1816,6 +1898,10 @@ class _Translations$teachings$sr extends Translations$teachings$fr {
 		other: '${n} порука је на твом телефону',
 	);
 	@override String get batchRemove => 'Уклони';
+	@override String get batchShort => 'Преузми';
+	@override String batchShortProgress({required Object done, required Object total}) => '${done} / ${total}';
+	@override String get batchOffline => 'Без мреже';
+	@override String get batchBusy => 'Друго преузимање је у току';
 	@override String get batchRemoveTitle => 'Уклонити ове поруке са телефона?';
 	@override String batchRemoveText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
 		one: 'Више се неће пуштати без мреже. Можеш је поново преузети.',
@@ -1879,6 +1965,7 @@ class _Translations$meditation$sr extends Translations$meditation$fr {
 	@override String get kept => 'Медитација је сачувана';
 	@override String get undone => 'Уклоњено из твог извештаја';
 	@override String get empty => 'Твоје медитације ће се појавити овде.';
+	@override String get openInBible => 'Отвори у Библији';
 }
 
 // Path: memorize
@@ -2057,6 +2144,147 @@ class _Translations$souls$sr extends Translations$souls$fr {
 	@override String get prayerTitle => 'Моли се за једну душу';
 	@override String get prayerBody => 'Одвој тренутак да се помолиш за данашњу особу.';
 	@override String get prayerChannel => 'Молитва за душе';
+}
+
+// Path: finances
+class _Translations$finances$sr extends Translations$finances$fr {
+	_Translations$finances$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get reminderTitle => 'Твој финансијски преглед';
+	@override String get reminderBody => 'Месец се завршава: одвоји два минута да га прегледаш пред Богом.';
+	@override String get reminderChannel => 'Месечни финансијски преглед';
+	@override String get title => 'Моје финансије';
+	@override String get moreSubtitle => 'Десетак, буџет, уштеђевина и дугови';
+	@override String stepOf({required Object n, required Object total}) => 'Корак ${n} од ${total}';
+	@override String get next => 'Даље';
+	@override String get commit => 'Обавезујем се';
+	@override String get committed => 'Твоје обавезе су сачуване. Нека те Бог оснажи!';
+	@override String get stepGive => 'Давати Богу';
+	@override String get giveIntro => 'Враћам Богу оно што је Његово, од свих својих прихода.';
+	@override String get tithe => 'Дајем десетак';
+	@override String get titheHint => '10% од свих мојих прихода';
+	@override String get offering => 'Додајем прилог';
+	@override String get offeringHint => 'Поред десетка, како ми Бог стави на срце';
+	@override String get verseGive => '„Донесите све десетке у кућу где је ризница… и тиме ме окушајте, вели Господ над војскама.“';
+	@override String get verseGiveRef => 'Малахија 3:10';
+	@override String get stepSave => 'Штедња';
+	@override String get saveIntro => 'Одвајам део сваког прихода.';
+	@override String get hasSavings => 'Већ имам уштеђевину';
+	@override String get savingsStart => 'Уштеђени износ данас';
+	@override String get savingsTarget => 'Део прихода за штедњу';
+	@override String get noTarget => 'Још не';
+	@override String get verseSave => '„Благо је драго и уље у стану мудрога, а безуман човек прождире га.“';
+	@override String get verseSaveRef => 'Приче 21:20';
+	@override String get stepDebts => 'Дугови';
+	@override String get debtsIntro => 'Излазим из дугова, један за другим, почевши од најмањег.';
+	@override String get inDebt => 'Тренутно имам дугове';
+	@override String get verseDebts => '„Не будите никоме ништа дужни осим да љубите један другога.“';
+	@override String get verseDebtsRef => 'Римљанима 13:8';
+	@override String get stepBudget => 'Буџет и валута';
+	@override String get budgetIntro => 'Сваког месеца планирам шта ћу потрошити, коверту по коверту.';
+	@override String get budget => 'Водим буџет сваког месеца';
+	@override String get currency => 'Валута';
+	@override String get currencyHint => 'Више не може да се промени када забележиш прве износе.';
+	@override String get invalidAmount => 'Унеси исправан износ.';
+	@override late final _Translations$finances$envelopes$sr envelopes = _Translations$finances$envelopes$sr._(_root);
+	@override String percent({required Object n}) => '${n}%';
+	@override String get income => 'Приходи';
+	@override String get titheDue => 'Десетак за овај месец';
+	@override String get titheAhead => 'Десетак: унапред';
+	@override String get titheGiven => 'Десетак дат';
+	@override String get offeringGiven => 'Прилог';
+	@override String get faithful => 'Веран у десетку';
+	@override String left({required Object amount}) => 'Преостало ${amount}';
+	@override String over({required Object amount}) => 'Прекорачено за ${amount}';
+	@override String plannedTitle({required Object name}) => 'Планирано за „${name}“';
+	@override String get plannedLabel => 'Износ планиран за овај месец';
+	@override String get addEnvelope => 'Додај коверту';
+	@override String get envelopeName => 'Назив коверте';
+	@override String get savingsTitle => 'Штедња';
+	@override String savedThisMonth({required Object percent}) => '${percent} твојих прихода овог месеца';
+	@override String savingsGoal({required Object percent}) => 'Циљ: ${percent}';
+	@override String get savingsBalance => 'Укупно уштеђено';
+	@override String get entriesTitle => 'Ставке';
+	@override String get noEntries => 'Нема ставки овог месеца. Додирни + да забележиш приход, десетак или трошак.';
+	@override String get addEntry => 'Забележи ставку';
+	@override String get editEntry => 'Измени ставку';
+	@override String get amount => 'Износ';
+	@override String get day => 'Дан';
+	@override String get envelope => 'Коверта';
+	@override String get note => 'Белешка (необавезно)';
+	@override String get deleteEntry => 'Обриши';
+	@override String get deleteConfirm => 'Обрисати ову ставку?';
+	@override String get deleted => 'Ставка обрисана';
+	@override String get added => 'Забележено!';
+	@override String get hide => 'Сакриј износе';
+	@override String get show => 'Прикажи износе';
+	@override String lock({required Object method}) => 'Закључај помоћу: ${method}';
+	@override String get lockedTitle => 'Твоје финансије су закључане';
+	@override String get unlock => 'Откључај';
+	@override String get unlockReason => 'Отвори своје финансије';
+	@override String get reminder => 'Подсетник за преглед на крају месеца';
+	@override String get commitments => 'Моје обавезе';
+	@override String get previousMonth => 'Претходни месец';
+	@override String get nextMonth => 'Следећи месец';
+	@override String get noEnvelope => 'Прво додај коверту.';
+	@override late final _Translations$finances$kinds$sr kinds = _Translations$finances$kinds$sr._(_root);
+	@override String get debtsTitle => 'Дугови';
+	@override String get debtsLeft => 'Преостало за враћање';
+	@override String nextDebt({required Object name}) => 'Следеће за враћање: ${name}';
+	@override String get noDebts => 'Нема забележених дугова. Нека те Бог чува слободним!';
+	@override String get addDebt => 'Додај дуг';
+	@override String get editDebt => 'Измени дуг';
+	@override String get creditor => 'Дугујем';
+	@override String get debtAmount => 'Позајмљени износ';
+	@override String get startedOn => 'Од';
+	@override String get dueOn => 'Вратити до';
+	@override String get noDueOn => 'Без датума';
+	@override String get debtNote => 'Белешка (необавезно)';
+	@override String get deleteDebt => 'Обриши дуг';
+	@override String get deleteDebtConfirm => 'Обрисати овај дуг и његове отплате?';
+	@override String get debtSaved => 'Дуг сачуван';
+	@override String get pay => 'Забележи отплату';
+	@override String payTitle({required Object name}) => 'Отплата за ${name}';
+	@override String get payLabel => 'Враћени износ';
+	@override String paid({required Object paid, required Object amount}) => 'Враћено ${paid} од ${amount}';
+	@override String debtLeft({required Object amount}) => 'Преостало ${amount}';
+	@override String dueBy({required Object date}) => 'До ${date}';
+	@override String closedDebts({required Object n}) => 'Измирени (${n})';
+	@override String get debtClosed => 'Дуг измирен! Слава Богу 🎉';
+	@override String get tooLarge => 'То је више од онога што је преостало за враћање.';
+	@override String get stepsTitle => '6 корака за излазак из дугова';
+	@override String stepsDone({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
+		one: '${n} од 6 корака',
+		few: '${n} од 6 корака',
+		other: '${n} од 6 корака',
+	);
+	@override late final _Translations$finances$debtSteps$sr debtSteps = _Translations$finances$debtSteps$sr._(_root);
+	@override String get flowTitle => 'Приливи и одливи';
+	@override String get flowIn => 'Приливи';
+	@override String get flowOut => 'Одливи';
+	@override String get flowGiven => 'Дато Богу';
+	@override String get flowSpent => 'Потрошено';
+	@override String get flowSaved => 'Одвојено';
+	@override String get flowBalance => 'Преостало овог месеца';
+	@override String get flowOver => 'Овог месеца је изашло више него што је ушло.';
+	@override String flowPlanned({required Object amount}) => 'од планираних ${amount}';
+	@override String get flowPlanHint => 'Твој план резервише износе, али ништа не бележи: додирни ред у „Мој план за месец“ да забележиш шта си дао, потрошио или одвојио.';
+	@override String get flowTrend => 'Последњи месеци';
+	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: приливи ${incoming}, одливи ${outgoing}';
+	@override String get titheDoneTitle => 'Цео десетак је дат!';
+	@override String get amen => 'Амин';
+	@override late final _Translations$finances$report$sr report = _Translations$finances$report$sr._(_root);
+	@override String get seeReport => 'Погледај преглед месеца';
+	@override late final _Translations$finances$wisdom$sr wisdom = _Translations$finances$wisdom$sr._(_root);
+	@override late final _Translations$finances$categories$sr categories = _Translations$finances$categories$sr._(_root);
+	@override late final _Translations$finances$plan$sr plan = _Translations$finances$plan$sr._(_root);
+	@override late final _Translations$finances$envelopeForm$sr envelopeForm = _Translations$finances$envelopeForm$sr._(_root);
+	@override late final _Translations$finances$advice$sr advice = _Translations$finances$advice$sr._(_root);
+	@override late final _Translations$finances$categoryWords$sr categoryWords = _Translations$finances$categoryWords$sr._(_root);
+	@override late final _Translations$finances$export$sr export = _Translations$finances$export$sr._(_root);
 }
 
 // Path: fasts
@@ -2243,6 +2471,21 @@ class _Translations$me$sr extends Translations$me$fr {
 		few: '${n} особе',
 		other: '${n} особа',
 	);
+}
+
+// Path: invite
+class _Translations$invite$sr extends Translations$invite$fr {
+	_Translations$invite$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get menuTitle => 'Позови пријатеље';
+	@override String get menuSubtitle => 'По 1 месец Premium-а свакоме после њихове прве недеље';
+	@override String get renameWarning => 'Ако га промениш, линкови за позив које си већ послао престаће да раде.';
+	@override late final _Translations$invite$screen$sr screen = _Translations$invite$screen$sr._(_root);
+	@override late final _Translations$invite$field$sr field = _Translations$invite$field$sr._(_root);
+	@override String get alreadyMember => 'Већ имаш налог: овај позив је за нове чланове.';
 }
 
 // Path: settings
@@ -2799,6 +3042,22 @@ class _Translations$auth$change$sr extends Translations$auth$change$fr {
 	@override String get wrongCurrent => 'Тренутна лозинка није тачна.';
 }
 
+// Path: globalSearch.kinds
+class _Translations$globalSearch$kinds$sr extends Translations$globalSearch$kinds$fr {
+	_Translations$globalSearch$kinds$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get pages => 'Странице';
+	@override String get bible => 'Библија';
+	@override String get hymns => 'Песме';
+	@override String get teachings => 'Поуке';
+	@override String get documents => 'Документи';
+	@override String get events => 'Догађаји';
+	@override String get prayer => 'Молитвене теме';
+}
+
 // Path: reports.tabs
 class _Translations$reports$tabs$sr extends Translations$reports$tabs$fr {
 	_Translations$reports$tabs$sr._(TranslationsSr root) : this._root = root, super.internal(root);
@@ -3105,6 +3364,19 @@ class _Translations$authorities$sharing$sr extends Translations$authorities$shar
 	@override String off({required Object name}) => '${name} више не види твоје извештаје.';
 }
 
+// Path: authorities.financeSharing
+class _Translations$authorities$financeSharing$sr extends Translations$authorities$financeSharing$fr {
+	_Translations$authorities$financeSharing$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Дели мој финансијски преглед';
+	@override String help({required Object name}) => '${name} види преглед твог месеца у процентима и као да или не: никада износ, трошак или повериоца.';
+	@override String on({required Object name}) => 'Твој финансијски преглед се дели са: ${name}.';
+	@override String off({required Object name}) => '${name} више не види твој финансијски преглед.';
+}
+
 // Path: members.deleteAccount
 class _Translations$members$deleteAccount$sr extends Translations$members$deleteAccount$fr {
 	_Translations$members$deleteAccount$sr._(TranslationsSr root) : this._root = root, super.internal(root);
@@ -3236,6 +3508,22 @@ class _Translations$hymns$lyrics$sr extends Translations$hymns$lyrics$fr {
 	@override String get shareText => 'Подели текст';
 	@override String get copy => 'Копирај';
 	@override String reference({required Object number, required Object title}) => '— Песма ${number}, ${title}';
+}
+
+// Path: hymns.audio
+class _Translations$hymns$audio$sr extends Translations$hymns$audio$fr {
+	_Translations$hymns$audio$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get listen => 'Слушај ову песму';
+	@override String get pause => 'Пауза';
+	@override String get resume => 'Настави';
+	@override String get stop => 'Заустави слушање';
+	@override String get offline => 'Ова песма још не може да се слуша без мреже. Када је једном преслушаш, остаје на твом телефону.';
+	@override String get hasAudio => 'Може да се слуша';
+	@override String get nowPlaying => 'Сада свира';
 }
 
 // Path: events.tabs
@@ -4107,6 +4395,36 @@ class _Translations$bible$v2$sr extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$aroundPage$sr aroundPage = _Translations$bible$v2$aroundPage$sr._(_root);
 }
 
+// Path: disciples.finances
+class _Translations$disciples$finances$sr extends Translations$disciples$finances$fr {
+	_Translations$disciples$finances$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Финансије за месец';
+	@override String commitments({required Object list}) => 'Обавезе: ${list}';
+	@override String get budget => 'буџет';
+	@override String get tithe => 'десетак';
+	@override String get offering => 'прилог';
+	@override String get separator => ', ';
+}
+
+// Path: yearStory.yearWords
+class _Translations$yearStory$yearWords$sr extends Translations$yearStory$yearWords$fr {
+	_Translations$yearStory$yearWords$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get faithfulness => 'Верност';
+	@override String get prayer => 'Молитва';
+	@override String get word => 'Реч';
+	@override String get consecration => 'Посвећење';
+	@override String get perseverance => 'Истрајност';
+	@override String get beginning => 'Нови почетак';
+}
+
 // Path: seekFirst.shield
 class _Translations$seekFirst$shield$sr extends Translations$seekFirst$shield$fr {
 	_Translations$seekFirst$shield$sr._(TranslationsSr root) : this._root = root, super.internal(root);
@@ -4179,6 +4497,431 @@ class _Translations$souls$csv$sr extends Translations$souls$csv$fr {
 	@override String get stage => 'Фаза';
 	@override String get next => 'Следећи контакт';
 	@override String get notes => 'Белешке';
+}
+
+// Path: finances.envelopes
+class _Translations$finances$envelopes$sr extends Translations$finances$envelopes$fr {
+	_Translations$finances$envelopes$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => 'Становање';
+	@override String get food => 'Храна';
+	@override String get transport => 'Превоз';
+	@override String get health => 'Здравље';
+	@override String get family => 'Породица';
+	@override String get education => 'Образовање';
+	@override String get other => 'Остало';
+	@override String get utilities => 'Рачуни';
+	@override String get leisure => 'Изласци';
+}
+
+// Path: finances.kinds
+class _Translations$finances$kinds$sr extends Translations$finances$kinds$fr {
+	_Translations$finances$kinds$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get income => 'Приход';
+	@override String get tithe => 'Десетак';
+	@override String get offering => 'Прилог';
+	@override String get expense => 'Трошак';
+	@override String get saving => 'Штедња';
+	@override String get withdrawal => 'Подизање';
+}
+
+// Path: finances.debtSteps
+class _Translations$finances$debtSteps$sr extends Translations$finances$debtSteps$fr {
+	_Translations$finances$debtSteps$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get list => 'Направити списак свих мојих дугова';
+	@override String get pray => 'Молити се за сваки';
+	@override String get repent => 'Покајати се за оно што ме је довело дотле';
+	@override String get means => 'Молити се за средства за враћање';
+	@override String get plan => 'Испланирати отплате';
+	@override String get repay => 'Враћати дугове један за другим';
+}
+
+// Path: finances.report
+class _Translations$finances$report$sr extends Translations$finances$report$fr {
+	_Translations$finances$report$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object month}) => 'Преглед: ${month}';
+	@override String textTitle({required Object month}) => 'Мој финансијски преглед · ${month}';
+	@override String line({required Object label, required Object value}) => '${label}: ${value}';
+	@override String get given => 'Дато Богу';
+	@override String get faithful => 'Веран у десетку';
+	@override String get offering => 'Прилог';
+	@override String get savings => 'Штедња';
+	@override String get debts => 'Дугови';
+	@override String get budget => 'Буџет испоштован';
+	@override String get yes => 'да';
+	@override String get no => 'не';
+	@override String get noIncome => 'нема прихода';
+	@override String get noBudget => 'нема буџета';
+	@override String savedYes({required Object percent}) => 'да (${percent})';
+	@override String get debtsDown => 'смањују се';
+	@override String get debtsSame => 'нема отплате овог месеца';
+	@override String get noDebt => 'нема дугова';
+	@override String get income => 'Приходи';
+	@override String get tithe => 'Десетак';
+	@override String get saved => 'Уштеђено';
+	@override String get withAmounts => 'Укључи износе';
+	@override String get withAmountsHint => 'Кад је искључено, деле се само проценти и да или не.';
+	@override String get share => 'Подели';
+	@override String get asImage => 'Као слику';
+	@override String get asText => 'Као текст';
+	@override String get brand => 'CMFI Connect · Моје финансије';
+	@override String closed({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
+		one: '${n} измирен',
+		few: '${n} измирена',
+		other: '${n} измирених',
+	);
+}
+
+// Path: finances.wisdom
+class _Translations$finances$wisdom$sr extends Translations$finances$wisdom$fr {
+	_Translations$finances$wisdom$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Финансијска мудрост';
+	@override String get intro => 'Проверена начела из Библије и од великих аутора, исказана нашим речима: да верно дајеш, штедиш, изађеш из дугова и добро управљаш.';
+	@override String get today => 'Начело дана';
+	@override String todayLine({required Object title}) => 'Данас: ${title}';
+	@override late final _Translations$finances$wisdom$themes$sr themes = _Translations$finances$wisdom$themes$sr._(_root);
+	@override String inspiredBy({required Object author}) => 'Надахнуто делом: ${author}';
+	@override String get inApp => 'У апликацији';
+	@override String get source => 'Стихови: превод Ђуре Даничића и Вука Караџића';
+	@override List<String> get titles => [
+		'Све припада Богу',
+		'Бог на првом месту',
+		'Давати радосно',
+		'Одвојити одмах после Бога',
+		'Резерва за неочекивано',
+		'Мали износи се сабирају',
+		'Сваком новчићу задатак',
+		'Живети испод својих могућности',
+		'Ниједан нови дуг',
+		'Грудва снега',
+		'Задовољство',
+		'Зарађуј, штеди, дај',
+	];
+	@override List<String> get texts => [
+		'Твој новац није твој: ти њиме управљаш. Оно што зарађујеш поверио ти је Бог, а сваки трошак је одлука донета у Његово име. Пажљиво управљати њиме већ је поклоњење.',
+		'Оног дана кад стигне приход, прво одвој десетак, пре кирије, пре куповине. Оно што дајемо прво показује коме верујемо; оно што дајемо од остатка често на крају изостане.',
+		'Бог гледа више на срце него на износ. Р. Г. Летурно, амерички индустријалац, на крају је давао 90% својих прихода; волео је да каже да је Божја лопата већа од његове. Дај великодушно, као што се сеје.',
+		'Прва тајна из књиге „Најбогатији човек у Вавилону“: део свега што зарадиш мора да остане теби. После Бога, одвој сталан део сваког прихода пре трошења. Оно што остане потроши се; оно што је одвојено расте.',
+		'Квар, болест, сахрана: неочекивано увек дође. Мало-помало, одвој трошкове за један месец, па за три. Са овом резервом неочекивано се више не претвара у дуг.',
+		'„Чувајте се малих трошкова; мала пукотина потопиће велики брод“, писао је Бенџамин Франклин. Кафа сваког дана, непотребна претплата… и обрнуто, мала сума одвојена сваке недеље. И једно и друго се сабира.',
+		'Пре него што месец почне, дај сваком новчићу задатак: десетак, штедња, становање, храна… док ништа не остане без намене. Буџет није затвор: то је одлука донета унапред, бистре главе.',
+		'Већина имућних људи живи једноставније него што би се рекло: дуго троше мање него што зарађују, не трудећи се да импресионирају. Свој начин живота не мери по туђем, него по ономе што си примио.',
+		'Онај ко позајмљује ради за онога ко даје у зајам. Почни тако што нећеш додавати ниједан дуг: ниједан нови кредит, ниједна куповина на одложено плаћање. Из рупе се не излази копањем дубље.',
+		'Направи списак својих дугова од најмањег до највећег. За све плаћај минимум, а све остало дај за најмањи. Када га измириш, додај оно што си давао за њега следећем: грудва расте, а свака победа охрабрује следећу.',
+		'Задовољство не значи имати све, него бити у миру са оним што Бог даје данас. Џеремаја Бароуз га је назвао „ретким драгуљем“: ослобађа од куповина које обећавају срећу и чува од дугова који је краду.',
+		'Џон Весли је употребу новца сажео у три правила: зарађуј колико можеш, поштено; штеди колико можеш, без расипања; дај колико можеш. Вредан рад храни друга два.',
+	];
+	@override List<String> get practices => [
+		'Бележи сваку ставку: то је твој извештај управитеља.',
+		'Чим забележиш приход, појави се десетак за давање: дај га пре свега другог.',
+		'Бележи и своје прилоге: рачунају се у прегледу месеца.',
+		'Постави свој циљ штедње у „Моје обавезе“ и сваку одвојену суму забележи као „Штедња“.',
+		'Нека ова резерва буде твоја прва уштеђевина и дирај је само у правој невољи („Подизање“).',
+		'Погледај „Потрошено“ у „Приливи и одливи“: мали редови праве велике суме.',
+		'На почетку месеца дај свакој коверти износ; следећи месец их преузима.',
+		'Држи „Преостало овог месеца“ изнад нуле.',
+		'У „Дугови“ означи први од 6 корака: „Направити списак свих мојих дугова“.',
+		'У „Дугови“ најмањи иде први: бележи сваку своју отплату.',
+		'Пре куповине која није ни у једној коверти, сачекај дан и помоли се.',
+		'Сваког месеца отвори свој преглед: давање, штедња и трошење су на истој страници.',
+	];
+	@override List<String> get verses => [
+		'„Господња је земља и шта је год у њој, васиљена и све што живи на њој.“',
+		'„Поштуј Господа имањем својим и првинама од свега дохотка својега…“',
+		'„Сваки по вољи срца, а не са жалошћу или од невоље; јер Бог љуби онога који драге воље даје.“',
+		'„Благо је драго и уље у стану мудрога, а безуман човек прождире га.“',
+		'„Мрави, народ слаб, али лети припремају себи храну…“',
+		'„Имање стечено таштином умањује се, а ко сабира руком, умножава га.“',
+		'„Јер који од вас кад хоће кулу да зида не седне најпре и не прорачуна трошак, хоће ли имати чим да сврши?“',
+		'„А њима рече: Гледајте и чувајте се од лакомства, јер никога живот не стоји у сувишку имања његова.“',
+		'„Богати влада сиромасима, и ко узима у зајам, слуга је ономе који даје у зајам.“',
+		'„Безбожник узима у зајам и не враћа; а праведник даје милостињу и поклања.“',
+		'„А велики је добитак побожност са задовољством.“',
+		'„Немарна рука осиромашује, а вредна рука обогаћује.“',
+	];
+	@override List<String> get refs => [
+		'Псалам 24:1',
+		'Приче 3:9',
+		'2. Коринћанима 9:7',
+		'Приче 21:20',
+		'Приче 30:25',
+		'Приче 13:11',
+		'Лука 14:28',
+		'Лука 12:15',
+		'Приче 22:7',
+		'Псалам 37:21',
+		'1. Тимотеју 6:6',
+		'Приче 10:4',
+	];
+}
+
+// Path: finances.categories
+class _Translations$finances$categories$sr extends Translations$finances$categories$fr {
+	_Translations$finances$categories$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => 'Становање';
+	@override String get food => 'Храна';
+	@override String get transport => 'Превоз';
+	@override String get utilities => 'Рачуни';
+	@override String get health => 'Здравље';
+	@override String get education => 'Образовање и деца';
+	@override String get family => 'Породица и подршка';
+	@override String get clothing => 'Одећа';
+	@override String get leisure => 'Изласци и разонода';
+	@override String get other => 'Остало';
+}
+
+// Path: finances.plan
+class _Translations$finances$plan$sr extends Translations$finances$plan$fr {
+	_Translations$finances$plan$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Мој план за месец';
+	@override String get noIncome => 'Забележи своје приходе: твој план се попуњава сам.';
+	@override String get fixed => 'фиксно';
+	@override String toGive({required Object amount}) => 'За давање: ${amount}';
+	@override String get given => 'Дато';
+	@override String carried({required Object amount}) => 'од тога ${amount} пренето';
+	@override String toSave({required Object amount}) => 'За одвајање: ${amount}';
+	@override String get saved => 'Одвојено';
+	@override String get choosePercent => 'Изабери проценат';
+	@override String get nothingPlanned => 'Ништа није планирано овог месеца';
+	@override String get paid => 'Плаћено';
+	@override String get unassigned => 'Нераспоређено';
+	@override String overIncome({required Object amount}) => 'Планираш ${amount} више од својих прихода.';
+	@override String get advised => 'Препоручени план';
+	@override String get aboveBenchmark => 'Изнад смернице';
+	@override String get titheToGive => 'За давање овог месеца';
+	@override String get planned => 'Планирано';
+	@override String get spent => 'Потрошено';
+	@override String get left => 'Преостало';
+	@override String note({required Object amount}) => 'Забележи ${amount}';
+	@override String get noteAmount => 'Забележи износ';
+	@override String get editEnvelope => 'Измени коверту';
+	@override String get changePercent => 'Промени проценат';
+	@override String get changeMonth => 'Промени износ за овај месец';
+	@override String get backToAuto => 'Врати аутоматски износ';
+	@override String get adjustedHint => 'Износ промењен само за овај месец';
+	@override String autoHint({required Object percent}) => '${percent} од прихода у месецу';
+	@override String get fixedHint => 'Фиксни износ сваког месеца';
+	@override String get manualHint => 'Ручно планирано, месец по месец';
+	@override String get titheHint => 'Увек десетина твојих прихода';
+	@override String get offeringTitle => 'Твој прилог';
+	@override String get savingTitle => 'Твоја штедња';
+	@override String get percentLabel => 'Проценат твојих прихода';
+	@override String percentWorth({required Object amount}) => 'то јест ${amount} овог месеца';
+	@override String get percentFromGoal => 'Предложено према твом циљу „Прилози“ из извештаја';
+	@override String get percentInvalid => 'Између 0 и 100.';
+	@override String get percentSaved => 'Проценат сачуван';
+	@override String get monthSaved => 'Износ за месец сачуван';
+}
+
+// Path: finances.envelopeForm
+class _Translations$finances$envelopeForm$sr extends Translations$finances$envelopeForm$fr {
+	_Translations$finances$envelopeForm$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String menu({required Object name}) => 'Опције за „${name}“';
+	@override String get edit => 'Измени';
+	@override String get remove => 'Обриши';
+	@override String get addTitle => 'Нова коверта';
+	@override String get editTitle => 'Измени коверту';
+	@override String get nameRequired => 'Дај коверти назив.';
+	@override String get category => 'Категорија';
+	@override String get suggested => 'Предложено према називу';
+	@override String get share => 'Планирано сваког месеца';
+	@override String get sharePercent => '% прихода';
+	@override String get shareFixed => 'Фиксни износ';
+	@override String get shareManual => 'Ручно';
+	@override String get percentInvalid => 'Између 1 и 100.';
+	@override String get amountLabel => 'Износ сваког месеца';
+	@override String get manualHint => 'Сам уписујеш планирани износ, месец по месец.';
+	@override String get noIncomeWorth => 'Износ ће пратити твоје приходе сваког месеца.';
+	@override String get archive => 'Обриши коверту';
+	@override String archiveConfirm({required Object name}) => 'Обрисати „${name}“?';
+	@override String get archiveText => 'Већ забележени трошкови остају у својим месецима. Више неће бити понуђена.';
+	@override String get archived => 'Коверта обрисана';
+	@override String get saved => 'Коверта сачувана';
+	@override String get pastHint => 'Претходни месеци задржавају оно што је било планирано.';
+}
+
+// Path: finances.advice
+class _Translations$finances$advice$sr extends Translations$finances$advice$fr {
+	_Translations$finances$advice$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String benchmarkMax({required Object percent}) => 'Смерница: највише ${percent} твојих прихода.';
+	@override String benchmarkRange({required Object low, required Object high}) => 'Смерница: од ${low} до ${high} твојих прихода.';
+	@override String benchmarkWants({required Object percent}) => 'Смерница: највише ${percent} за све твоје жеље (изласци, одећа).';
+	@override String get benchmarkFood => 'Често 10–15% прихода; више када су приходи мали.';
+	@override String get sourceRamsey => 'Извор: Ramsey Solutions.';
+	@override String get sourceHousing => 'Извор: Ramsey Solutions. Изнад 30% домаћинство се сматра „преоптерећеним“ (HUD стандард, САД).';
+	@override String get sourceWants => 'Извор: правило 50/30/20 Е. Ворен и А. Ворен Тјаги, „All Your Worth“ (2005).';
+	@override String get sourceFood => 'Уобичајена смерница, без јединственог извора.';
+	@override String get disclaimer => 'Ово су смернице аутора, углавном северноамеричких: прилагоди их својој стварности.';
+	@override String get give => 'Давати';
+	@override String get save => 'Штедети';
+	@override String get live => 'Живети';
+	@override String benchmark({required Object percent}) => 'смерница ${percent}';
+	@override String needsWants({required Object needs, required Object wants}) => 'За живот: ${needs} за потребе, ${wants} за жеље (изласци, одећа).';
+	@override String get rule503020 => 'Смерница 50/30/20: 50% за потребе, 30% за жеље, 20% за штедњу.';
+	@override String get rule101080 => 'Смерница 10 · 10 · 80: дај 10%, уштеди 10%, живи од 80%.';
+	@override String saveMore({required Object percent}) => 'Планираш да уштедиш мање од ${percent}: и мали корак више се рачуна.';
+	@override String get understand => 'Разумети ове смернице';
+	@override String get offerTitle => 'Препоручени план за твоје приходе?';
+	@override String get offerText => 'Твоји приходи распоређени по твојим ковертама, према признатим смерницама. Мењаш шта желиш пре примене.';
+	@override String get offerSee => 'Погледај препоручени план';
+	@override String get offerLater => 'Касније';
+	@override String get advisedIntro => 'Један начин да се распореди цео приход у месецу. Промени шта желиш, па примени.';
+	@override String get total => 'Укупно';
+	@override String over100({required Object percent}) => 'Укупно прелази 100%: одузми ${percent}.';
+	@override String get apply => 'Примени';
+	@override String get applied => 'План примењен';
+	@override String get needIncome => 'Препоручени план распоређује приход у месецу: прво забележи свој.';
+	@override String get noteIncome => 'Забележи моје приходе';
+	@override String fixedKept({required Object amount}) => 'Фиксни износ задржан: ${amount}';
+	@override String percentFor({required Object name}) => 'Проценат: ${name}';
+}
+
+// Path: finances.categoryWords
+class _Translations$finances$categoryWords$sr extends Translations$finances$categoryWords$fr {
+	_Translations$finances$categoryWords$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override List<String> get housing => [
+		'кирија',
+		'станарина',
+		'кућа',
+		'стан',
+		'становање',
+		'кредит',
+		'дом',
+	];
+	@override List<String> get food => [
+		'храна',
+		'намирнице',
+		'куповина',
+		'оброк',
+		'пијаца',
+		'продавница',
+	];
+	@override List<String> get transport => [
+		'превоз',
+		'такси',
+		'гориво',
+		'бензин',
+		'дизел',
+		'карта',
+		'ауто',
+		'аутобус',
+	];
+	@override List<String> get utilities => [
+		'рачун',
+		'рачуни',
+		'струја',
+		'вода',
+		'телефон',
+		'интернет',
+		'грејање',
+		'кредит за телефон',
+	];
+	@override List<String> get health => [
+		'здравље',
+		'лекови',
+		'болница',
+		'апотека',
+		'лекар',
+		'доктор',
+	];
+	@override List<String> get education => [
+		'школа',
+		'школарина',
+		'образовање',
+		'дете',
+		'деца',
+		'књиге',
+		'обука',
+		'студије',
+	];
+	@override List<String> get family => [
+		'породица',
+		'родитељи',
+		'рођаци',
+		'подршка',
+		'помоћ',
+	];
+	@override List<String> get clothing => [
+		'одећа',
+		'гардероба',
+		'обућа',
+		'ципеле',
+	];
+	@override List<String> get leisure => [
+		'излазак',
+		'разонода',
+		'ресторан',
+		'биоскоп',
+		'филм',
+		'одмор',
+		'летовање',
+		'забава',
+	];
+}
+
+// Path: finances.export
+class _Translations$finances$export$sr extends Translations$finances$export$fr {
+	_Translations$finances$export$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Извези у PDF';
+	@override String get tileText => 'Недеља, месец или година';
+	@override String get screenTitle => 'Извези мој биланс';
+	@override String get week => 'Недеља';
+	@override String get month => 'Месец';
+	@override String get year => 'Година';
+	@override String get previous => 'Претходни период';
+	@override String get next => 'Следећи период';
+	@override String get amountsHint => 'PDF увек садржи твоје износе: то је твој документ.';
+	@override String get missing => 'Један месец из овог периода није могао да се прочита. Покушај поново када будеш имао везу.';
+	@override String get empty => 'Нема ставки у овом периоду.';
+	@override String entriesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
+		one: '${n} ставка',
+		few: '${n} ставке',
+		other: '${n} ставки',
+	);
+	@override late final _Translations$finances$export$doc$sr doc = _Translations$finances$export$doc$sr._(_root);
 }
 
 // Path: journey.groups
@@ -4404,6 +5147,55 @@ class _Translations$gamification$collective$sr extends Translations$gamification
 	);
 	@override String get noDisciples => 'Пут се ходи и заједно: када будеш пратио/ла ученике, њихов ход у недељи појавиће се овде, без имена.';
 	@override String get anonymous => 'Збир за групу, без имена и без ранг-листе.';
+}
+
+// Path: invite.screen
+class _Translations$invite$screen$sr extends Translations$invite$screen$fr {
+	_Translations$invite$screen$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Позови пријатеље';
+	@override String get discipleTitle => 'Позови ученика';
+	@override String get headline => 'Доведи своју браћу и сестре';
+	@override String get reward => '1 месец Premium-а за тебе и за њих, чим попуне 7 извештаја у свом првом месецу. До 12 поклоњених месеци годишње.';
+	@override String get discipleHeadline => 'Прати новог ученика';
+	@override String get discipleText => 'Твој будући ученик се региструје преко овог линка: шаље ти захтев за духовног ментора, који прихваташ једним додиром. После његове прве недеље, месец Premium-а за сваког од вас.';
+	@override String get toDisciple => 'Пратиш некога? Пошаљи свој линк духовног ментора';
+	@override String get shareButton => 'Подели мој линк';
+	@override String share({required Object link}) => 'Позивам те на CMFI Connect, апликацију заједнице у којој сваког дана бележиш свој ход са Богом. Региструј се преко мог линка: ${link}';
+	@override String discipleShare({required Object link}) => 'Позивам те на CMFI Connect да бих те пратио у ходу са Богом. Региструј се преко овог линка и изабери мене за свог духовног ментора: ${link}';
+	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
+		one: '${n} позвана особа',
+		few: '${n} позване особе',
+		other: '${n} позваних особа',
+	);
+	@override String active({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
+		one: '${n} је прошао прву недељу',
+		few: '${n} су прошла прву недељу',
+		other: '${n} је прошло прву недељу',
+	);
+	@override String months({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
+		one: '${n} месец примљен ове године од ${max}',
+		few: '${n} месеца примљена ове године од ${max}',
+		other: '${n} месеци примљено ове године од ${max}',
+	);
+}
+
+// Path: invite.field
+class _Translations$invite$field$sr extends Translations$invite$field$fr {
+	_Translations$invite$field$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Ко те је позвао?';
+	@override String get hint => 'његово корисничко име, нпр. paul.ngono';
+	@override String found({required Object name}) => 'Позвао те је ${name}';
+	@override String get unknown => 'Корисничко име није пронађено';
+	@override String disciple({required Object name}) => '${name} постаје мој духовни ментор · видеће моје извештаје';
+	@override String request({required Object name}) => '${name} ће примити твој захтев.';
 }
 
 // Path: games.journey
@@ -4953,6 +5745,42 @@ class _Translations$bible$v2$aroundPage$sr extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'Понови';
 	@override String get learn => 'Научи напамет';
+}
+
+// Path: finances.wisdom.themes
+class _Translations$finances$wisdom$themes$sr extends Translations$finances$wisdom$themes$fr {
+	_Translations$finances$wisdom$themes$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get all => 'Све';
+	@override String get heart => 'Срце';
+	@override String get give => 'Давати';
+	@override String get save => 'Штедети';
+	@override String get spend => 'Трошити';
+	@override String get debt => 'Дугови';
+}
+
+// Path: finances.export.doc
+class _Translations$finances$export$doc$sr extends Translations$finances$export$doc$fr {
+	_Translations$finances$export$doc$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Финансијски биланс';
+	@override String get summary => 'Резиме';
+	@override String get ztf => 'ZTF лист · Финансије';
+	@override String get plan => 'План наспрам оствареног';
+	@override String get byEnvelope => 'Потрошено по ковертама';
+	@override String get savingsDebts => 'Штедња и дугови';
+	@override String get debtsRepaid => 'Враћено у периоду';
+	@override String get byMonth => 'Месец по месец';
+	@override String get monthColumn => 'Месец';
+	@override String get total => 'Укупно';
+	@override String get kind => 'Врста';
+	@override String get detail => 'Детаљ';
 }
 
 // Path: journey.steps.firstReport
@@ -5594,6 +6422,8 @@ extension on TranslationsSr {
 			'app.tagline' => 'Растемо заједно, сваког дана.',
 			'app.languageName' => 'Српски',
 			'app.shareInvite' => ({required Object url}) => 'Преузми апликацију CMFI Connect: ${url}',
+			'app.shareOnApp' => ({required Object what}) => '${what} на CMFI Connect',
+			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
 			'common.retry' => 'Покушај поново',
 			'common.cancel' => 'Откажи',
 			'common.save' => 'Сачувај',
@@ -5799,6 +6629,24 @@ extension on TranslationsSr {
 			'nav.bible' => 'Библија',
 			'nav.games' => 'Игре',
 			'nav.menu' => 'Ти',
+			'globalSearch.open' => 'Претрага',
+			'globalSearch.hint' => 'Песма, стих, поука…',
+			'globalSearch.tip' => 'Претражи целу апликацију: песме, Библију, поуке, документе, догађаје, молитвене теме и странице.',
+			'globalSearch.recent' => 'Недавне претраге',
+			'globalSearch.clearRecent' => 'Обриши све',
+			'globalSearch.removeRecent' => ({required Object query}) => 'Уклони „${query}“',
+			'globalSearch.all' => 'Све',
+			'globalSearch.kinds.pages' => 'Странице',
+			'globalSearch.kinds.bible' => 'Библија',
+			'globalSearch.kinds.hymns' => 'Песме',
+			'globalSearch.kinds.teachings' => 'Поуке',
+			'globalSearch.kinds.documents' => 'Документи',
+			'globalSearch.kinds.events' => 'Догађаји',
+			'globalSearch.kinds.prayer' => 'Молитвене теме',
+			'globalSearch.seeAll' => 'Прикажи све',
+			'globalSearch.none' => ({required Object query}) => 'Ништа није пронађено за „${query}“.',
+			'globalSearch.offline' => 'Без мреже: овај део ће се вратити када мрежа буде доступна.',
+			'globalSearch.offlineKept' => 'Без мреже: само преузете поруке.',
 			'home.greeting' => ({required Object name}) => 'Здраво, ${name}',
 			'home.greetingNoName' => 'Здраво',
 			'home.progress' => ({required Object filled, required Object total}) => '${filled} од ${total}',
@@ -6082,6 +6930,8 @@ extension on TranslationsSr {
 			'newItem.measuresKept' => 'Оно што се мери се не мења: већ попуњени дани то задржавају.',
 			'more.title' => 'Више',
 			'more.editProfile' => 'Измени мој профил',
+			_ => null,
+		} ?? switch (path) {
 			'more.community' => 'Заједница',
 			'more.events' => 'Догађаји',
 			'more.reports' => 'Дневни извештај',
@@ -6102,8 +6952,8 @@ extension on TranslationsSr {
 			'more.logoutPendingTitle' => 'Дани који још нису послати',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} дан сачуван без мреже још није послат. Ако се одјавиш сада, биће изгубљен.', few: '${n} дана сачувана без мреже још нису послата. Ако се одјавиш сада, биће изгубљена.', other: '${n} дана сачувано без мреже још није послато. Ако се одјавиш сада, биће изгубљено.', ), 
 			'more.logoutAnyway' => 'Одјави се',
-			_ => null,
-		} ?? switch (path) {
+			'more.logoutSyncTitle' => 'Још није на твом налогу',
+			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} измена (Библија, медитације…) још није сачувана на твом налогу. Биће послата следећи пут када се пријавиш на овом телефону.', few: '${n} измене (Библија, медитације…) још нису сачуване на твом налогу. Биће послате следећи пут када се пријавиш на овом телефону.', other: '${n} измена (Библија, медитације…) још није сачувано на твом налогу. Биће послате следећи пут када се пријавиш на овом телефону.', ), 
 			'more.admin' => 'Администрација',
 			'more.staff' => 'Тим и улоге',
 			'more.manageEvents' => 'Управљај догађајима',
@@ -6167,6 +7017,10 @@ extension on TranslationsSr {
 			'authorities.makeMakerText' => ({required Object name}) => '${name} ће бити обавештен/а.',
 			'authorities.makeMakerTextFormer' => ({required Object name, required Object former}) => '${name} ће бити обавештен/а. ${former} остаје међу твојим вођама.',
 			'authorities.madeMaker' => ({required Object name}) => '${name} је сада твој духовни ментор.',
+			'authorities.financeSharing.title' => 'Дели мој финансијски преглед',
+			'authorities.financeSharing.help' => ({required Object name}) => '${name} види преглед твог месеца у процентима и као да или не: никада износ, трошак или повериоца.',
+			'authorities.financeSharing.on' => ({required Object name}) => 'Твој финансијски преглед се дели са: ${name}.',
+			'authorities.financeSharing.off' => ({required Object name}) => '${name} више не види твој финансијски преглед.',
 			'members.username' => 'Корисничко име',
 			'members.usernameHint' => 'име.презиме',
 			'members.usernameHelp' => 'Тако ће те други чланови пронаћи.',
@@ -6281,6 +7135,13 @@ extension on TranslationsSr {
 			'hymns.lyrics.shareText' => 'Подели текст',
 			'hymns.lyrics.copy' => 'Копирај',
 			'hymns.lyrics.reference' => ({required Object number, required Object title}) => '— Песма ${number}, ${title}',
+			'hymns.audio.listen' => 'Слушај ову песму',
+			'hymns.audio.pause' => 'Пауза',
+			'hymns.audio.resume' => 'Настави',
+			'hymns.audio.stop' => 'Заустави слушање',
+			'hymns.audio.offline' => 'Ова песма још не може да се слуша без мреже. Када је једном преслушаш, остаје на твом телефону.',
+			'hymns.audio.hasAudio' => 'Може да се слуша',
+			'hymns.audio.nowPlaying' => 'Сада свира',
 			'comingSoon.badge' => 'Ускоро',
 			'comingSoon.backHome' => 'Назад на почетну',
 			'events.title' => 'Догађаји',
@@ -6583,6 +7444,8 @@ extension on TranslationsSr {
 			'premium.end.dayTitle' => 'Твој Premium истиче сутра',
 			'premium.end.dayBody' => 'Продужи га сада да ништа не изгубиш: нови период се додаје на крај.',
 			'premium.end.renewTitle' => 'Твој Premium се ускоро обнавља',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => 'На дан ${date} на твој телефон стиже захтев за плаћање: одобри га својим PIN-ом да наставиш.',
 			'premium.nudge.title' => 'Прати свој ход',
 			'premium.nudge.text' => 'Твоја година с Богом, напредак твојих циљева и виџет на почетном екрану.',
@@ -6616,8 +7479,6 @@ extension on TranslationsSr {
 			'premium.welcome.statsText' => 'Како расту, из недеље у недељу.',
 			'premium.welcome.offlineText' => 'Слушај поруке где год си.',
 			'premium.welcome.supportText' => 'Апликација живи и расте за целу заједницу.',
-			_ => null,
-		} ?? switch (path) {
 			'homeWidget.title' => 'Данас',
 			'homeWidget.done' => 'Готово',
 			'homeWidget.todo' => 'За попуњавање',
@@ -7027,9 +7888,34 @@ extension on TranslationsSr {
 			'verses.photoN' => ({required Object n}) => 'Слика ${n}',
 			'verses.colorN' => ({required Object n}) => 'Боја ${n}',
 			'verses.ownPhoto' => 'Твоја фотографија',
+			'verses.youversionImages' => 'YouVersion слике',
+			'verses.youversionImage' => 'YouVersion слика',
+			'verses.youversionImageN' => ({required Object n}) => 'YouVersion слика ${n}',
 			'verses.style' => 'Стил',
 			'verses.styleQuote' => 'Цитат',
 			'verses.styleCard' => 'Картица',
+			'bibleStudy.study' => 'Проучавање',
+			'bibleStudy.studyOf' => ({required Object passage}) => 'Проучавање · ${passage}',
+			'bibleStudy.dictionary' => 'Речник',
+			'bibleStudy.original' => 'Грчки и хебрејски',
+			'bibleStudy.dictionaryTitle' => 'Библијски речник',
+			'bibleStudy.dictionaryHint' => 'Особа, место, реч…',
+			'bibleStudy.dictionaryTip' => 'Потражи особу, место или реч из Библије: Аврам, Јерусалим, милост…',
+			'bibleStudy.dictionaryNone' => ({required Object query}) => 'У речнику нема ничега за „${query}“.',
+			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Библијски речник: „${word}“',
+			'bibleStudy.noEntries' => 'Речник нема ниједан чланак о овим стиховима.',
+			'bibleStudy.inEnglish' => 'Чланци су за сада на енглеском.',
+			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, јавно власништво), преко Theographic Bible Metadata (CC BY-SA 4.0)',
+			'bibleStudy.hebrew' => 'Хебрејски',
+			'bibleStudy.greek' => 'Грчки',
+			'bibleStudy.verseIn' => ({required Object n, required Object language}) => 'Стих ${n} · ${language}',
+			'bibleStudy.noOriginal' => 'Нема изворног текста за овај стих.',
+			'bibleStudy.tapWord' => 'Додирни реч да видиш њено значење.',
+			'bibleStudy.glossesInEnglish' => 'Превод реч по реч и дефиниције су на енглеском.',
+			'bibleStudy.originalSource' => 'Изворни текст и анализа: Berean Interlinear Bible (јавно власништво)',
+			'bibleStudy.strong' => ({required Object number}) => 'Стронг ${number}',
+			'bibleStudy.lexiconMissing' => 'Лексикон нема чланак за ову реч.',
+			'bibleStudy.lexiconSource' => 'Лексикон: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)',
 			'bible.title' => 'Библија',
 			'bible.books' => 'Књиге',
 			'bible.oldTestament' => 'Стари завет',
@@ -7045,6 +7931,9 @@ extension on TranslationsSr {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} стих', few: '${n} стиха', other: '${n} стихова', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Првих ${n} стихова',
 			'bible.searchNeedsDownload' => 'Да претражујеш речи у целој Библији, преузми је. Већ можеш укуцати одломак: „Јован 3,16“.',
+			'bible.searchThemes' => 'На ову тему',
+			'bible.searchWords' => 'Са овим речима',
+			'bible.searchThemesAll' => 'Прикажи све',
 			'bible.open' => ({required Object reference}) => 'Отвори ${reference}',
 			'bible.previous' => 'Претходно поглавље',
 			'bible.next' => 'Следеће поглавље',
@@ -7069,6 +7958,8 @@ extension on TranslationsSr {
 			'bible.highlights' => 'Истакнуто',
 			'bible.noFavorites' => 'Додирни стих, па „Сачувај у Моје стихове“, да га нађеш овде.',
 			'bible.noHighlights' => 'Додирни стих, па боју, да га истакнеш.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.tapHint' => 'Додирни стих да га истакнеш, сачуваш, копираш или поделиш.',
 			'bible.highlight' => ({required Object color}) => 'Истакни бојом: ${color}',
 			'bible.colors.yellow' => 'жуто',
@@ -7130,8 +8021,6 @@ extension on TranslationsSr {
 			'bible.listen.previousChapter' => 'Претходно поглавље',
 			'bible.listen.nextChapter' => 'Следеће поглавље',
 			'bible.listen.play' => 'Пусти',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.pause' => 'Паузирај',
 			'bible.listen.creditHint' => 'Отвори сајт Trésorsonore',
 			'bible.listen.progress' => 'Напредак поглавља',
@@ -7374,6 +8263,12 @@ extension on TranslationsSr {
 			'disciples.withGoals' => ({required Object items, required Object percent}) => '${items} · циљеви ${percent} %',
 			'disciples.noReportDay' => ({required Object date}) => '${date} · нема извештаја',
 			'disciples.noReportDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} дан без извештаја', few: '${n} дана без извештаја', other: '${n} дана без извештаја', ), 
+			'disciples.finances.title' => 'Финансије за месец',
+			'disciples.finances.commitments' => ({required Object list}) => 'Обавезе: ${list}',
+			'disciples.finances.budget' => 'буџет',
+			'disciples.finances.tithe' => 'десетак',
+			'disciples.finances.offering' => 'прилог',
+			'disciples.finances.separator' => ', ',
 			'weekStory.title' => 'Твоја недеља с Богом',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} до ${to}',
 			'weekStory.intro' => 'Осврни се на оно што си проживео/ла с Господом ове недеље.',
@@ -7438,6 +8333,14 @@ extension on TranslationsSr {
 			'yearStory.goalsLead' => 'Твоји циљеви',
 			'yearStory.goalsReached' => 'достигнуто у просеку',
 			'yearStory.bestMonth' => ({required Object month, required Object percent}) => 'Твој најбољи месец: ${month} · ${percent}',
+			'yearStory.yearWordLead' => 'Твоја реч године',
+			'yearStory.yearWords.faithfulness' => 'Верност',
+			'yearStory.yearWords.prayer' => 'Молитва',
+			'yearStory.yearWords.word' => 'Реч',
+			'yearStory.yearWords.consecration' => 'Посвећење',
+			'yearStory.yearWords.perseverance' => 'Истрајност',
+			'yearStory.yearWords.beginning' => 'Нови почетак',
+			'yearStory.yearWordGoals' => ({required Object percent}) => '${percent} твојих циљева остварено',
 			'yearStory.summaryTitle' => 'Моја година с Богом',
 			'yearStory.statDays' => 'дана попуњено',
 			'yearStory.statStreak' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'дан узастопно, твој рекорд', few: 'дана узастопно, твој рекорд', other: 'дана узастопно, твој рекорд', ), 
@@ -7569,6 +8472,8 @@ extension on TranslationsSr {
 			'biblePlan.customDays' => 'Број дана',
 			'biblePlan.customDaysHint' => 'Од 1 до 730 дана',
 			'biblePlan.endsOn' => ({required Object date}) => 'Завршава се ${date}',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'План почиње ${date}.',
 			'biblePlan.start' => 'Почни план',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => 'Дан ${day} од ${total}',
@@ -7636,16 +8541,16 @@ extension on TranslationsSr {
 			'teachings.minutes' => ({required Object n}) => '${n} мин',
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} ч ${m}',
 			'teachings.left' => ({required Object time}) => 'Још ${time}',
+			'teachings.fresh' => 'Ново',
 			'teachings.nowPlaying' => 'Пушта се',
 			'teachings.resume' => 'Настави',
 			'teachings.editions' => 'Издања',
 			'teachings.allOfCategory' => 'Све поруке',
 			'teachings.backToShelves' => ({required Object name}) => 'Назад на одељке: ${name}',
+			'teachings.shelvesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} одељак', few: '${n} одељка', other: '${n} одељака', ), 
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} издање', few: '${n} издања', other: '${n} издања', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Погледај поруку: ${name}', few: 'Погледај свих ${n} поруке: ${name}', other: 'Погледај свих ${n} порука: ${name}', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Још 1 порука, ван овог издања', few: 'Још ${n} поруке, ван овог издања', other: 'Још ${n} порука, ван овог издања', ), 
-			_ => null,
-		} ?? switch (path) {
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Преузми ову поруку', few: 'Преузми ${n} поруке', other: 'Преузми ${n} порука', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Преузми поруку која недостаје', few: 'Преузми ${n} поруке које недостају', other: 'Преузми ${n} порука које недостају', ), 
 			'teachings.batchTitle' => 'Сачувати на телефону?',
@@ -7655,6 +8560,10 @@ extension on TranslationsSr {
 			'teachings.batchStop' => 'Заустави',
 			'teachings.batchKept' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Ова порука је на твом телефону', few: '${n} поруке су на твом телефону', other: '${n} порука је на твом телефону', ), 
 			'teachings.batchRemove' => 'Уклони',
+			'teachings.batchShort' => 'Преузми',
+			'teachings.batchShortProgress' => ({required Object done, required Object total}) => '${done} / ${total}',
+			'teachings.batchOffline' => 'Без мреже',
+			'teachings.batchBusy' => 'Друго преузимање је у току',
 			'teachings.batchRemoveTitle' => 'Уклонити ове поруке са телефона?',
 			'teachings.batchRemoveText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Више се неће пуштати без мреже. Можеш је поново преузети.', few: '${n} поруке се више неће пуштати без мреже. Можеш их поново преузети.', other: '${n} порука се више неће пуштати без мреже. Можеш их поново преузети.', ), 
 			'teachings.sizeMb' => ({required Object n}) => '${n} MB',
@@ -7691,6 +8600,7 @@ extension on TranslationsSr {
 			'meditation.kept' => 'Медитација је сачувана',
 			'meditation.undone' => 'Уклоњено из твог извештаја',
 			'meditation.empty' => 'Твоје медитације ће се појавити овде.',
+			'meditation.openInBible' => 'Отвори у Библији',
 			'memorize.title' => 'Учење напамет',
 			'memorize.subtitle' => 'Сакриј Реч у своје срце',
 			'memorize.toReview' => 'За понављање',
@@ -7817,6 +8727,431 @@ extension on TranslationsSr {
 			'souls.prayerTitle' => 'Моли се за једну душу',
 			'souls.prayerBody' => 'Одвој тренутак да се помолиш за данашњу особу.',
 			'souls.prayerChannel' => 'Молитва за душе',
+			'finances.reminderTitle' => 'Твој финансијски преглед',
+			'finances.reminderBody' => 'Месец се завршава: одвоји два минута да га прегледаш пред Богом.',
+			'finances.reminderChannel' => 'Месечни финансијски преглед',
+			'finances.title' => 'Моје финансије',
+			'finances.moreSubtitle' => 'Десетак, буџет, уштеђевина и дугови',
+			'finances.stepOf' => ({required Object n, required Object total}) => 'Корак ${n} од ${total}',
+			'finances.next' => 'Даље',
+			'finances.commit' => 'Обавезујем се',
+			'finances.committed' => 'Твоје обавезе су сачуване. Нека те Бог оснажи!',
+			'finances.stepGive' => 'Давати Богу',
+			'finances.giveIntro' => 'Враћам Богу оно што је Његово, од свих својих прихода.',
+			'finances.tithe' => 'Дајем десетак',
+			'finances.titheHint' => '10% од свих мојих прихода',
+			'finances.offering' => 'Додајем прилог',
+			'finances.offeringHint' => 'Поред десетка, како ми Бог стави на срце',
+			'finances.verseGive' => '„Донесите све десетке у кућу где је ризница… и тиме ме окушајте, вели Господ над војскама.“',
+			'finances.verseGiveRef' => 'Малахија 3:10',
+			'finances.stepSave' => 'Штедња',
+			'finances.saveIntro' => 'Одвајам део сваког прихода.',
+			'finances.hasSavings' => 'Већ имам уштеђевину',
+			'finances.savingsStart' => 'Уштеђени износ данас',
+			'finances.savingsTarget' => 'Део прихода за штедњу',
+			'finances.noTarget' => 'Још не',
+			'finances.verseSave' => '„Благо је драго и уље у стану мудрога, а безуман човек прождире га.“',
+			'finances.verseSaveRef' => 'Приче 21:20',
+			'finances.stepDebts' => 'Дугови',
+			'finances.debtsIntro' => 'Излазим из дугова, један за другим, почевши од најмањег.',
+			'finances.inDebt' => 'Тренутно имам дугове',
+			'finances.verseDebts' => '„Не будите никоме ништа дужни осим да љубите један другога.“',
+			'finances.verseDebtsRef' => 'Римљанима 13:8',
+			'finances.stepBudget' => 'Буџет и валута',
+			'finances.budgetIntro' => 'Сваког месеца планирам шта ћу потрошити, коверту по коверту.',
+			'finances.budget' => 'Водим буџет сваког месеца',
+			'finances.currency' => 'Валута',
+			'finances.currencyHint' => 'Више не може да се промени када забележиш прве износе.',
+			'finances.invalidAmount' => 'Унеси исправан износ.',
+			'finances.envelopes.housing' => 'Становање',
+			'finances.envelopes.food' => 'Храна',
+			'finances.envelopes.transport' => 'Превоз',
+			'finances.envelopes.health' => 'Здравље',
+			'finances.envelopes.family' => 'Породица',
+			'finances.envelopes.education' => 'Образовање',
+			'finances.envelopes.other' => 'Остало',
+			'finances.envelopes.utilities' => 'Рачуни',
+			'finances.envelopes.leisure' => 'Изласци',
+			'finances.percent' => ({required Object n}) => '${n}%',
+			'finances.income' => 'Приходи',
+			'finances.titheDue' => 'Десетак за овај месец',
+			'finances.titheAhead' => 'Десетак: унапред',
+			'finances.titheGiven' => 'Десетак дат',
+			'finances.offeringGiven' => 'Прилог',
+			'finances.faithful' => 'Веран у десетку',
+			'finances.left' => ({required Object amount}) => 'Преостало ${amount}',
+			'finances.over' => ({required Object amount}) => 'Прекорачено за ${amount}',
+			'finances.plannedTitle' => ({required Object name}) => 'Планирано за „${name}“',
+			'finances.plannedLabel' => 'Износ планиран за овај месец',
+			'finances.addEnvelope' => 'Додај коверту',
+			'finances.envelopeName' => 'Назив коверте',
+			'finances.savingsTitle' => 'Штедња',
+			'finances.savedThisMonth' => ({required Object percent}) => '${percent} твојих прихода овог месеца',
+			'finances.savingsGoal' => ({required Object percent}) => 'Циљ: ${percent}',
+			'finances.savingsBalance' => 'Укупно уштеђено',
+			'finances.entriesTitle' => 'Ставке',
+			'finances.noEntries' => 'Нема ставки овог месеца. Додирни + да забележиш приход, десетак или трошак.',
+			'finances.addEntry' => 'Забележи ставку',
+			'finances.editEntry' => 'Измени ставку',
+			'finances.amount' => 'Износ',
+			'finances.day' => 'Дан',
+			'finances.envelope' => 'Коверта',
+			'finances.note' => 'Белешка (необавезно)',
+			'finances.deleteEntry' => 'Обриши',
+			'finances.deleteConfirm' => 'Обрисати ову ставку?',
+			'finances.deleted' => 'Ставка обрисана',
+			'finances.added' => 'Забележено!',
+			'finances.hide' => 'Сакриј износе',
+			'finances.show' => 'Прикажи износе',
+			'finances.lock' => ({required Object method}) => 'Закључај помоћу: ${method}',
+			'finances.lockedTitle' => 'Твоје финансије су закључане',
+			'finances.unlock' => 'Откључај',
+			'finances.unlockReason' => 'Отвори своје финансије',
+			'finances.reminder' => 'Подсетник за преглед на крају месеца',
+			'finances.commitments' => 'Моје обавезе',
+			'finances.previousMonth' => 'Претходни месец',
+			'finances.nextMonth' => 'Следећи месец',
+			'finances.noEnvelope' => 'Прво додај коверту.',
+			'finances.kinds.income' => 'Приход',
+			'finances.kinds.tithe' => 'Десетак',
+			'finances.kinds.offering' => 'Прилог',
+			'finances.kinds.expense' => 'Трошак',
+			'finances.kinds.saving' => 'Штедња',
+			'finances.kinds.withdrawal' => 'Подизање',
+			'finances.debtsTitle' => 'Дугови',
+			'finances.debtsLeft' => 'Преостало за враћање',
+			'finances.nextDebt' => ({required Object name}) => 'Следеће за враћање: ${name}',
+			'finances.noDebts' => 'Нема забележених дугова. Нека те Бог чува слободним!',
+			'finances.addDebt' => 'Додај дуг',
+			'finances.editDebt' => 'Измени дуг',
+			'finances.creditor' => 'Дугујем',
+			'finances.debtAmount' => 'Позајмљени износ',
+			'finances.startedOn' => 'Од',
+			'finances.dueOn' => 'Вратити до',
+			'finances.noDueOn' => 'Без датума',
+			'finances.debtNote' => 'Белешка (необавезно)',
+			'finances.deleteDebt' => 'Обриши дуг',
+			'finances.deleteDebtConfirm' => 'Обрисати овај дуг и његове отплате?',
+			'finances.debtSaved' => 'Дуг сачуван',
+			'finances.pay' => 'Забележи отплату',
+			'finances.payTitle' => ({required Object name}) => 'Отплата за ${name}',
+			'finances.payLabel' => 'Враћени износ',
+			'finances.paid' => ({required Object paid, required Object amount}) => 'Враћено ${paid} од ${amount}',
+			'finances.debtLeft' => ({required Object amount}) => 'Преостало ${amount}',
+			'finances.dueBy' => ({required Object date}) => 'До ${date}',
+			'finances.closedDebts' => ({required Object n}) => 'Измирени (${n})',
+			'finances.debtClosed' => 'Дуг измирен! Слава Богу 🎉',
+			'finances.tooLarge' => 'То је више од онога што је преостало за враћање.',
+			'finances.stepsTitle' => '6 корака за излазак из дугова',
+			'finances.stepsDone' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} од 6 корака', few: '${n} од 6 корака', other: '${n} од 6 корака', ), 
+			'finances.debtSteps.list' => 'Направити списак свих мојих дугова',
+			'finances.debtSteps.pray' => 'Молити се за сваки',
+			'finances.debtSteps.repent' => 'Покајати се за оно што ме је довело дотле',
+			'finances.debtSteps.means' => 'Молити се за средства за враћање',
+			'finances.debtSteps.plan' => 'Испланирати отплате',
+			'finances.debtSteps.repay' => 'Враћати дугове један за другим',
+			'finances.flowTitle' => 'Приливи и одливи',
+			'finances.flowIn' => 'Приливи',
+			'finances.flowOut' => 'Одливи',
+			'finances.flowGiven' => 'Дато Богу',
+			'finances.flowSpent' => 'Потрошено',
+			'finances.flowSaved' => 'Одвојено',
+			'finances.flowBalance' => 'Преостало овог месеца',
+			'finances.flowOver' => 'Овог месеца је изашло више него што је ушло.',
+			'finances.flowPlanned' => ({required Object amount}) => 'од планираних ${amount}',
+			'finances.flowPlanHint' => 'Твој план резервише износе, али ништа не бележи: додирни ред у „Мој план за месец“ да забележиш шта си дао, потрошио или одвојио.',
+			'finances.flowTrend' => 'Последњи месеци',
+			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: приливи ${incoming}, одливи ${outgoing}',
+			'finances.titheDoneTitle' => 'Цео десетак је дат!',
+			'finances.amen' => 'Амин',
+			'finances.report.title' => ({required Object month}) => 'Преглед: ${month}',
+			'finances.report.textTitle' => ({required Object month}) => 'Мој финансијски преглед · ${month}',
+			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
+			'finances.report.given' => 'Дато Богу',
+			'finances.report.faithful' => 'Веран у десетку',
+			'finances.report.offering' => 'Прилог',
+			'finances.report.savings' => 'Штедња',
+			'finances.report.debts' => 'Дугови',
+			'finances.report.budget' => 'Буџет испоштован',
+			'finances.report.yes' => 'да',
+			'finances.report.no' => 'не',
+			'finances.report.noIncome' => 'нема прихода',
+			'finances.report.noBudget' => 'нема буџета',
+			'finances.report.savedYes' => ({required Object percent}) => 'да (${percent})',
+			'finances.report.debtsDown' => 'смањују се',
+			'finances.report.debtsSame' => 'нема отплате овог месеца',
+			'finances.report.noDebt' => 'нема дугова',
+			'finances.report.income' => 'Приходи',
+			'finances.report.tithe' => 'Десетак',
+			'finances.report.saved' => 'Уштеђено',
+			'finances.report.withAmounts' => 'Укључи износе',
+			'finances.report.withAmountsHint' => 'Кад је искључено, деле се само проценти и да или не.',
+			'finances.report.share' => 'Подели',
+			'finances.report.asImage' => 'Као слику',
+			'finances.report.asText' => 'Као текст',
+			'finances.report.brand' => 'CMFI Connect · Моје финансије',
+			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} измирен', few: '${n} измирена', other: '${n} измирених', ), 
+			'finances.seeReport' => 'Погледај преглед месеца',
+			'finances.wisdom.title' => 'Финансијска мудрост',
+			'finances.wisdom.intro' => 'Проверена начела из Библије и од великих аутора, исказана нашим речима: да верно дајеш, штедиш, изађеш из дугова и добро управљаш.',
+			'finances.wisdom.today' => 'Начело дана',
+			'finances.wisdom.todayLine' => ({required Object title}) => 'Данас: ${title}',
+			'finances.wisdom.themes.all' => 'Све',
+			'finances.wisdom.themes.heart' => 'Срце',
+			'finances.wisdom.themes.give' => 'Давати',
+			'finances.wisdom.themes.save' => 'Штедети',
+			'finances.wisdom.themes.spend' => 'Трошити',
+			'finances.wisdom.themes.debt' => 'Дугови',
+			'finances.wisdom.inspiredBy' => ({required Object author}) => 'Надахнуто делом: ${author}',
+			'finances.wisdom.inApp' => 'У апликацији',
+			'finances.wisdom.source' => 'Стихови: превод Ђуре Даничића и Вука Караџића',
+			'finances.wisdom.titles.0' => 'Све припада Богу',
+			'finances.wisdom.titles.1' => 'Бог на првом месту',
+			'finances.wisdom.titles.2' => 'Давати радосно',
+			'finances.wisdom.titles.3' => 'Одвојити одмах после Бога',
+			'finances.wisdom.titles.4' => 'Резерва за неочекивано',
+			'finances.wisdom.titles.5' => 'Мали износи се сабирају',
+			'finances.wisdom.titles.6' => 'Сваком новчићу задатак',
+			'finances.wisdom.titles.7' => 'Живети испод својих могућности',
+			'finances.wisdom.titles.8' => 'Ниједан нови дуг',
+			'finances.wisdom.titles.9' => 'Грудва снега',
+			'finances.wisdom.titles.10' => 'Задовољство',
+			'finances.wisdom.titles.11' => 'Зарађуј, штеди, дај',
+			'finances.wisdom.texts.0' => 'Твој новац није твој: ти њиме управљаш. Оно што зарађујеш поверио ти је Бог, а сваки трошак је одлука донета у Његово име. Пажљиво управљати њиме већ је поклоњење.',
+			'finances.wisdom.texts.1' => 'Оног дана кад стигне приход, прво одвој десетак, пре кирије, пре куповине. Оно што дајемо прво показује коме верујемо; оно што дајемо од остатка често на крају изостане.',
+			'finances.wisdom.texts.2' => 'Бог гледа више на срце него на износ. Р. Г. Летурно, амерички индустријалац, на крају је давао 90% својих прихода; волео је да каже да је Божја лопата већа од његове. Дај великодушно, као што се сеје.',
+			'finances.wisdom.texts.3' => 'Прва тајна из књиге „Најбогатији човек у Вавилону“: део свега што зарадиш мора да остане теби. После Бога, одвој сталан део сваког прихода пре трошења. Оно што остане потроши се; оно што је одвојено расте.',
+			'finances.wisdom.texts.4' => 'Квар, болест, сахрана: неочекивано увек дође. Мало-помало, одвој трошкове за један месец, па за три. Са овом резервом неочекивано се више не претвара у дуг.',
+			'finances.wisdom.texts.5' => '„Чувајте се малих трошкова; мала пукотина потопиће велики брод“, писао је Бенџамин Франклин. Кафа сваког дана, непотребна претплата… и обрнуто, мала сума одвојена сваке недеље. И једно и друго се сабира.',
+			'finances.wisdom.texts.6' => 'Пре него што месец почне, дај сваком новчићу задатак: десетак, штедња, становање, храна… док ништа не остане без намене. Буџет није затвор: то је одлука донета унапред, бистре главе.',
+			'finances.wisdom.texts.7' => 'Већина имућних људи живи једноставније него што би се рекло: дуго троше мање него што зарађују, не трудећи се да импресионирају. Свој начин живота не мери по туђем, него по ономе што си примио.',
+			'finances.wisdom.texts.8' => 'Онај ко позајмљује ради за онога ко даје у зајам. Почни тако што нећеш додавати ниједан дуг: ниједан нови кредит, ниједна куповина на одложено плаћање. Из рупе се не излази копањем дубље.',
+			'finances.wisdom.texts.9' => 'Направи списак својих дугова од најмањег до највећег. За све плаћај минимум, а све остало дај за најмањи. Када га измириш, додај оно што си давао за њега следећем: грудва расте, а свака победа охрабрује следећу.',
+			'finances.wisdom.texts.10' => 'Задовољство не значи имати све, него бити у миру са оним што Бог даје данас. Џеремаја Бароуз га је назвао „ретким драгуљем“: ослобађа од куповина које обећавају срећу и чува од дугова који је краду.',
+			'finances.wisdom.texts.11' => 'Џон Весли је употребу новца сажео у три правила: зарађуј колико можеш, поштено; штеди колико можеш, без расипања; дај колико можеш. Вредан рад храни друга два.',
+			'finances.wisdom.practices.0' => 'Бележи сваку ставку: то је твој извештај управитеља.',
+			'finances.wisdom.practices.1' => 'Чим забележиш приход, појави се десетак за давање: дај га пре свега другог.',
+			'finances.wisdom.practices.2' => 'Бележи и своје прилоге: рачунају се у прегледу месеца.',
+			'finances.wisdom.practices.3' => 'Постави свој циљ штедње у „Моје обавезе“ и сваку одвојену суму забележи као „Штедња“.',
+			'finances.wisdom.practices.4' => 'Нека ова резерва буде твоја прва уштеђевина и дирај је само у правој невољи („Подизање“).',
+			'finances.wisdom.practices.5' => 'Погледај „Потрошено“ у „Приливи и одливи“: мали редови праве велике суме.',
+			'finances.wisdom.practices.6' => 'На почетку месеца дај свакој коверти износ; следећи месец их преузима.',
+			'finances.wisdom.practices.7' => 'Држи „Преостало овог месеца“ изнад нуле.',
+			'finances.wisdom.practices.8' => 'У „Дугови“ означи први од 6 корака: „Направити списак свих мојих дугова“.',
+			'finances.wisdom.practices.9' => 'У „Дугови“ најмањи иде први: бележи сваку своју отплату.',
+			'finances.wisdom.practices.10' => 'Пре куповине која није ни у једној коверти, сачекај дан и помоли се.',
+			'finances.wisdom.practices.11' => 'Сваког месеца отвори свој преглед: давање, штедња и трошење су на истој страници.',
+			'finances.wisdom.verses.0' => '„Господња је земља и шта је год у њој, васиљена и све што живи на њој.“',
+			'finances.wisdom.verses.1' => '„Поштуј Господа имањем својим и првинама од свега дохотка својега…“',
+			'finances.wisdom.verses.2' => '„Сваки по вољи срца, а не са жалошћу или од невоље; јер Бог љуби онога који драге воље даје.“',
+			'finances.wisdom.verses.3' => '„Благо је драго и уље у стану мудрога, а безуман човек прождире га.“',
+			'finances.wisdom.verses.4' => '„Мрави, народ слаб, али лети припремају себи храну…“',
+			'finances.wisdom.verses.5' => '„Имање стечено таштином умањује се, а ко сабира руком, умножава га.“',
+			'finances.wisdom.verses.6' => '„Јер који од вас кад хоће кулу да зида не седне најпре и не прорачуна трошак, хоће ли имати чим да сврши?“',
+			'finances.wisdom.verses.7' => '„А њима рече: Гледајте и чувајте се од лакомства, јер никога живот не стоји у сувишку имања његова.“',
+			'finances.wisdom.verses.8' => '„Богати влада сиромасима, и ко узима у зајам, слуга је ономе који даје у зајам.“',
+			'finances.wisdom.verses.9' => '„Безбожник узима у зајам и не враћа; а праведник даје милостињу и поклања.“',
+			'finances.wisdom.verses.10' => '„А велики је добитак побожност са задовољством.“',
+			'finances.wisdom.verses.11' => '„Немарна рука осиромашује, а вредна рука обогаћује.“',
+			'finances.wisdom.refs.0' => 'Псалам 24:1',
+			'finances.wisdom.refs.1' => 'Приче 3:9',
+			'finances.wisdom.refs.2' => '2. Коринћанима 9:7',
+			'finances.wisdom.refs.3' => 'Приче 21:20',
+			'finances.wisdom.refs.4' => 'Приче 30:25',
+			'finances.wisdom.refs.5' => 'Приче 13:11',
+			'finances.wisdom.refs.6' => 'Лука 14:28',
+			'finances.wisdom.refs.7' => 'Лука 12:15',
+			'finances.wisdom.refs.8' => 'Приче 22:7',
+			'finances.wisdom.refs.9' => 'Псалам 37:21',
+			'finances.wisdom.refs.10' => '1. Тимотеју 6:6',
+			'finances.wisdom.refs.11' => 'Приче 10:4',
+			'finances.categories.housing' => 'Становање',
+			'finances.categories.food' => 'Храна',
+			'finances.categories.transport' => 'Превоз',
+			'finances.categories.utilities' => 'Рачуни',
+			'finances.categories.health' => 'Здравље',
+			'finances.categories.education' => 'Образовање и деца',
+			'finances.categories.family' => 'Породица и подршка',
+			'finances.categories.clothing' => 'Одећа',
+			'finances.categories.leisure' => 'Изласци и разонода',
+			'finances.categories.other' => 'Остало',
+			'finances.plan.title' => 'Мој план за месец',
+			'finances.plan.noIncome' => 'Забележи своје приходе: твој план се попуњава сам.',
+			'finances.plan.fixed' => 'фиксно',
+			'finances.plan.toGive' => ({required Object amount}) => 'За давање: ${amount}',
+			'finances.plan.given' => 'Дато',
+			'finances.plan.carried' => ({required Object amount}) => 'од тога ${amount} пренето',
+			'finances.plan.toSave' => ({required Object amount}) => 'За одвајање: ${amount}',
+			'finances.plan.saved' => 'Одвојено',
+			'finances.plan.choosePercent' => 'Изабери проценат',
+			'finances.plan.nothingPlanned' => 'Ништа није планирано овог месеца',
+			'finances.plan.paid' => 'Плаћено',
+			_ => null,
+		} ?? switch (path) {
+			'finances.plan.unassigned' => 'Нераспоређено',
+			'finances.plan.overIncome' => ({required Object amount}) => 'Планираш ${amount} више од својих прихода.',
+			'finances.plan.advised' => 'Препоручени план',
+			'finances.plan.aboveBenchmark' => 'Изнад смернице',
+			'finances.plan.titheToGive' => 'За давање овог месеца',
+			'finances.plan.planned' => 'Планирано',
+			'finances.plan.spent' => 'Потрошено',
+			'finances.plan.left' => 'Преостало',
+			'finances.plan.note' => ({required Object amount}) => 'Забележи ${amount}',
+			'finances.plan.noteAmount' => 'Забележи износ',
+			'finances.plan.editEnvelope' => 'Измени коверту',
+			'finances.plan.changePercent' => 'Промени проценат',
+			'finances.plan.changeMonth' => 'Промени износ за овај месец',
+			'finances.plan.backToAuto' => 'Врати аутоматски износ',
+			'finances.plan.adjustedHint' => 'Износ промењен само за овај месец',
+			'finances.plan.autoHint' => ({required Object percent}) => '${percent} од прихода у месецу',
+			'finances.plan.fixedHint' => 'Фиксни износ сваког месеца',
+			'finances.plan.manualHint' => 'Ручно планирано, месец по месец',
+			'finances.plan.titheHint' => 'Увек десетина твојих прихода',
+			'finances.plan.offeringTitle' => 'Твој прилог',
+			'finances.plan.savingTitle' => 'Твоја штедња',
+			'finances.plan.percentLabel' => 'Проценат твојих прихода',
+			'finances.plan.percentWorth' => ({required Object amount}) => 'то јест ${amount} овог месеца',
+			'finances.plan.percentFromGoal' => 'Предложено према твом циљу „Прилози“ из извештаја',
+			'finances.plan.percentInvalid' => 'Између 0 и 100.',
+			'finances.plan.percentSaved' => 'Проценат сачуван',
+			'finances.plan.monthSaved' => 'Износ за месец сачуван',
+			'finances.envelopeForm.menu' => ({required Object name}) => 'Опције за „${name}“',
+			'finances.envelopeForm.edit' => 'Измени',
+			'finances.envelopeForm.remove' => 'Обриши',
+			'finances.envelopeForm.addTitle' => 'Нова коверта',
+			'finances.envelopeForm.editTitle' => 'Измени коверту',
+			'finances.envelopeForm.nameRequired' => 'Дај коверти назив.',
+			'finances.envelopeForm.category' => 'Категорија',
+			'finances.envelopeForm.suggested' => 'Предложено према називу',
+			'finances.envelopeForm.share' => 'Планирано сваког месеца',
+			'finances.envelopeForm.sharePercent' => '% прихода',
+			'finances.envelopeForm.shareFixed' => 'Фиксни износ',
+			'finances.envelopeForm.shareManual' => 'Ручно',
+			'finances.envelopeForm.percentInvalid' => 'Између 1 и 100.',
+			'finances.envelopeForm.amountLabel' => 'Износ сваког месеца',
+			'finances.envelopeForm.manualHint' => 'Сам уписујеш планирани износ, месец по месец.',
+			'finances.envelopeForm.noIncomeWorth' => 'Износ ће пратити твоје приходе сваког месеца.',
+			'finances.envelopeForm.archive' => 'Обриши коверту',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => 'Обрисати „${name}“?',
+			'finances.envelopeForm.archiveText' => 'Већ забележени трошкови остају у својим месецима. Више неће бити понуђена.',
+			'finances.envelopeForm.archived' => 'Коверта обрисана',
+			'finances.envelopeForm.saved' => 'Коверта сачувана',
+			'finances.envelopeForm.pastHint' => 'Претходни месеци задржавају оно што је било планирано.',
+			'finances.advice.benchmarkMax' => ({required Object percent}) => 'Смерница: највише ${percent} твојих прихода.',
+			'finances.advice.benchmarkRange' => ({required Object low, required Object high}) => 'Смерница: од ${low} до ${high} твојих прихода.',
+			'finances.advice.benchmarkWants' => ({required Object percent}) => 'Смерница: највише ${percent} за све твоје жеље (изласци, одећа).',
+			'finances.advice.benchmarkFood' => 'Често 10–15% прихода; више када су приходи мали.',
+			'finances.advice.sourceRamsey' => 'Извор: Ramsey Solutions.',
+			'finances.advice.sourceHousing' => 'Извор: Ramsey Solutions. Изнад 30% домаћинство се сматра „преоптерећеним“ (HUD стандард, САД).',
+			'finances.advice.sourceWants' => 'Извор: правило 50/30/20 Е. Ворен и А. Ворен Тјаги, „All Your Worth“ (2005).',
+			'finances.advice.sourceFood' => 'Уобичајена смерница, без јединственог извора.',
+			'finances.advice.disclaimer' => 'Ово су смернице аутора, углавном северноамеричких: прилагоди их својој стварности.',
+			'finances.advice.give' => 'Давати',
+			'finances.advice.save' => 'Штедети',
+			'finances.advice.live' => 'Живети',
+			'finances.advice.benchmark' => ({required Object percent}) => 'смерница ${percent}',
+			'finances.advice.needsWants' => ({required Object needs, required Object wants}) => 'За живот: ${needs} за потребе, ${wants} за жеље (изласци, одећа).',
+			'finances.advice.rule503020' => 'Смерница 50/30/20: 50% за потребе, 30% за жеље, 20% за штедњу.',
+			'finances.advice.rule101080' => 'Смерница 10 · 10 · 80: дај 10%, уштеди 10%, живи од 80%.',
+			'finances.advice.saveMore' => ({required Object percent}) => 'Планираш да уштедиш мање од ${percent}: и мали корак више се рачуна.',
+			'finances.advice.understand' => 'Разумети ове смернице',
+			'finances.advice.offerTitle' => 'Препоручени план за твоје приходе?',
+			'finances.advice.offerText' => 'Твоји приходи распоређени по твојим ковертама, према признатим смерницама. Мењаш шта желиш пре примене.',
+			'finances.advice.offerSee' => 'Погледај препоручени план',
+			'finances.advice.offerLater' => 'Касније',
+			'finances.advice.advisedIntro' => 'Један начин да се распореди цео приход у месецу. Промени шта желиш, па примени.',
+			'finances.advice.total' => 'Укупно',
+			'finances.advice.over100' => ({required Object percent}) => 'Укупно прелази 100%: одузми ${percent}.',
+			'finances.advice.apply' => 'Примени',
+			'finances.advice.applied' => 'План примењен',
+			'finances.advice.needIncome' => 'Препоручени план распоређује приход у месецу: прво забележи свој.',
+			'finances.advice.noteIncome' => 'Забележи моје приходе',
+			'finances.advice.fixedKept' => ({required Object amount}) => 'Фиксни износ задржан: ${amount}',
+			'finances.advice.percentFor' => ({required Object name}) => 'Проценат: ${name}',
+			'finances.categoryWords.housing.0' => 'кирија',
+			'finances.categoryWords.housing.1' => 'станарина',
+			'finances.categoryWords.housing.2' => 'кућа',
+			'finances.categoryWords.housing.3' => 'стан',
+			'finances.categoryWords.housing.4' => 'становање',
+			'finances.categoryWords.housing.5' => 'кредит',
+			'finances.categoryWords.housing.6' => 'дом',
+			'finances.categoryWords.food.0' => 'храна',
+			'finances.categoryWords.food.1' => 'намирнице',
+			'finances.categoryWords.food.2' => 'куповина',
+			'finances.categoryWords.food.3' => 'оброк',
+			'finances.categoryWords.food.4' => 'пијаца',
+			'finances.categoryWords.food.5' => 'продавница',
+			'finances.categoryWords.transport.0' => 'превоз',
+			'finances.categoryWords.transport.1' => 'такси',
+			'finances.categoryWords.transport.2' => 'гориво',
+			'finances.categoryWords.transport.3' => 'бензин',
+			'finances.categoryWords.transport.4' => 'дизел',
+			'finances.categoryWords.transport.5' => 'карта',
+			'finances.categoryWords.transport.6' => 'ауто',
+			'finances.categoryWords.transport.7' => 'аутобус',
+			'finances.categoryWords.utilities.0' => 'рачун',
+			'finances.categoryWords.utilities.1' => 'рачуни',
+			'finances.categoryWords.utilities.2' => 'струја',
+			'finances.categoryWords.utilities.3' => 'вода',
+			'finances.categoryWords.utilities.4' => 'телефон',
+			'finances.categoryWords.utilities.5' => 'интернет',
+			'finances.categoryWords.utilities.6' => 'грејање',
+			'finances.categoryWords.utilities.7' => 'кредит за телефон',
+			'finances.categoryWords.health.0' => 'здравље',
+			'finances.categoryWords.health.1' => 'лекови',
+			'finances.categoryWords.health.2' => 'болница',
+			'finances.categoryWords.health.3' => 'апотека',
+			'finances.categoryWords.health.4' => 'лекар',
+			'finances.categoryWords.health.5' => 'доктор',
+			'finances.categoryWords.education.0' => 'школа',
+			'finances.categoryWords.education.1' => 'школарина',
+			'finances.categoryWords.education.2' => 'образовање',
+			'finances.categoryWords.education.3' => 'дете',
+			'finances.categoryWords.education.4' => 'деца',
+			'finances.categoryWords.education.5' => 'књиге',
+			'finances.categoryWords.education.6' => 'обука',
+			'finances.categoryWords.education.7' => 'студије',
+			'finances.categoryWords.family.0' => 'породица',
+			'finances.categoryWords.family.1' => 'родитељи',
+			'finances.categoryWords.family.2' => 'рођаци',
+			'finances.categoryWords.family.3' => 'подршка',
+			'finances.categoryWords.family.4' => 'помоћ',
+			'finances.categoryWords.clothing.0' => 'одећа',
+			'finances.categoryWords.clothing.1' => 'гардероба',
+			'finances.categoryWords.clothing.2' => 'обућа',
+			'finances.categoryWords.clothing.3' => 'ципеле',
+			'finances.categoryWords.leisure.0' => 'излазак',
+			'finances.categoryWords.leisure.1' => 'разонода',
+			'finances.categoryWords.leisure.2' => 'ресторан',
+			'finances.categoryWords.leisure.3' => 'биоскоп',
+			'finances.categoryWords.leisure.4' => 'филм',
+			'finances.categoryWords.leisure.5' => 'одмор',
+			'finances.categoryWords.leisure.6' => 'летовање',
+			'finances.categoryWords.leisure.7' => 'забава',
+			'finances.export.title' => 'Извези у PDF',
+			'finances.export.tileText' => 'Недеља, месец или година',
+			'finances.export.screenTitle' => 'Извези мој биланс',
+			'finances.export.week' => 'Недеља',
+			'finances.export.month' => 'Месец',
+			'finances.export.year' => 'Година',
+			'finances.export.previous' => 'Претходни период',
+			'finances.export.next' => 'Следећи период',
+			'finances.export.amountsHint' => 'PDF увек садржи твоје износе: то је твој документ.',
+			'finances.export.missing' => 'Један месец из овог периода није могао да се прочита. Покушај поново када будеш имао везу.',
+			'finances.export.empty' => 'Нема ставки у овом периоду.',
+			'finances.export.entriesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} ставка', few: '${n} ставке', other: '${n} ставки', ), 
+			'finances.export.doc.title' => 'Финансијски биланс',
+			'finances.export.doc.summary' => 'Резиме',
+			'finances.export.doc.ztf' => 'ZTF лист · Финансије',
+			'finances.export.doc.plan' => 'План наспрам оствареног',
+			'finances.export.doc.byEnvelope' => 'Потрошено по ковертама',
+			'finances.export.doc.savingsDebts' => 'Штедња и дугови',
+			'finances.export.doc.debtsRepaid' => 'Враћено у периоду',
+			'finances.export.doc.byMonth' => 'Месец по месец',
+			'finances.export.doc.monthColumn' => 'Месец',
+			'finances.export.doc.total' => 'Укупно',
+			'finances.export.doc.kind' => 'Врста',
+			'finances.export.doc.detail' => 'Детаљ',
 			'fasts.title' => 'Моји постови',
 			'fasts.intro' => 'Одвој се за Бога: изабери свој пост и за шта постиш. Сваки одржани дан рачуна се у твом извештају.',
 			'fasts.moreSubtitle' => 'Потпуни или делимични пост, рачуна се сваког дана',
@@ -8002,6 +9337,29 @@ extension on TranslationsSr {
 			'me.nextStep' => ({required Object name}) => 'следеће: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} за поновни контакт',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} особа', few: '${n} особе', other: '${n} особа', ), 
+			'invite.menuTitle' => 'Позови пријатеље',
+			'invite.menuSubtitle' => 'По 1 месец Premium-а свакоме после њихове прве недеље',
+			'invite.renameWarning' => 'Ако га промениш, линкови за позив које си већ послао престаће да раде.',
+			'invite.screen.title' => 'Позови пријатеље',
+			'invite.screen.discipleTitle' => 'Позови ученика',
+			'invite.screen.headline' => 'Доведи своју браћу и сестре',
+			'invite.screen.reward' => '1 месец Premium-а за тебе и за њих, чим попуне 7 извештаја у свом првом месецу. До 12 поклоњених месеци годишње.',
+			'invite.screen.discipleHeadline' => 'Прати новог ученика',
+			'invite.screen.discipleText' => 'Твој будући ученик се региструје преко овог линка: шаље ти захтев за духовног ментора, који прихваташ једним додиром. После његове прве недеље, месец Premium-а за сваког од вас.',
+			'invite.screen.toDisciple' => 'Пратиш некога? Пошаљи свој линк духовног ментора',
+			'invite.screen.shareButton' => 'Подели мој линк',
+			'invite.screen.share' => ({required Object link}) => 'Позивам те на CMFI Connect, апликацију заједнице у којој сваког дана бележиш свој ход са Богом. Региструј се преко мог линка: ${link}',
+			'invite.screen.discipleShare' => ({required Object link}) => 'Позивам те на CMFI Connect да бих те пратио у ходу са Богом. Региструј се преко овог линка и изабери мене за свог духовног ментора: ${link}',
+			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} позвана особа', few: '${n} позване особе', other: '${n} позваних особа', ), 
+			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} је прошао прву недељу', few: '${n} су прошла прву недељу', other: '${n} је прошло прву недељу', ), 
+			'invite.screen.months' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} месец примљен ове године од ${max}', few: '${n} месеца примљена ове године од ${max}', other: '${n} месеци примљено ове године од ${max}', ), 
+			'invite.field.label' => 'Ко те је позвао?',
+			'invite.field.hint' => 'његово корисничко име, нпр. paul.ngono',
+			'invite.field.found' => ({required Object name}) => 'Позвао те је ${name}',
+			'invite.field.unknown' => 'Корисничко име није пронађено',
+			'invite.field.disciple' => ({required Object name}) => '${name} постаје мој духовни ментор · видеће моје извештаје',
+			'invite.field.request' => ({required Object name}) => '${name} ће примити твој захтев.',
+			'invite.alreadyMember' => 'Већ имаш налог: овај позив је за нове чланове.',
 			'settings.analytics' => 'Помози да се апликација побољша',
 			'settings.analyticsText' => 'Статистика коришћења, без твог имена, твог броја или онога што пишеш',
 			'settings.title' => 'Подешавања',
@@ -8142,6 +9500,8 @@ extension on TranslationsSr {
 			'games.flightHint' => 'Додирни изнад или испод Зое да би полетела и хватај речи редом.',
 			'games.flightWon' => 'Стих је научен!',
 			'games.flightLost' => 'Зое је изгубила срца',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightLostText' => 'Нема везе: стих те чека. Покушај поново!',
 			'games.flightAgain' => 'Покушај поново',
 			'games.flightNext' => 'Други стих',
@@ -8158,8 +9518,6 @@ extension on TranslationsSr {
 			'games.journey.places.6' => 'Скинија',
 			'games.journey.places.7' => 'Кадес',
 			'games.journey.places.8' => 'Моавске равнице',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.9' => 'Јордан',
 			'games.journey.places.10' => 'Јерихон',
 			'games.journey.places.11' => 'Ханан',

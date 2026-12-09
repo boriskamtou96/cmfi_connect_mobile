@@ -47,6 +47,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$ru auth = _Translations$auth$ru._(_root);
 	@override late final _Translations$countries$ru countries = _Translations$countries$ru._(_root);
 	@override late final _Translations$nav$ru nav = _Translations$nav$ru._(_root);
+	@override late final _Translations$globalSearch$ru globalSearch = _Translations$globalSearch$ru._(_root);
 	@override late final _Translations$home$ru home = _Translations$home$ru._(_root);
 	@override late final _Translations$reports$ru reports = _Translations$reports$ru._(_root);
 	@override late final _Translations$reminder$ru reminder = _Translations$reminder$ru._(_root);
@@ -70,6 +71,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shortcuts$ru shortcuts = _Translations$shortcuts$ru._(_root);
 	@override late final _Translations$blocking$ru blocking = _Translations$blocking$ru._(_root);
 	@override late final _Translations$verses$ru verses = _Translations$verses$ru._(_root);
+	@override late final _Translations$bibleStudy$ru bibleStudy = _Translations$bibleStudy$ru._(_root);
 	@override late final _Translations$bible$ru bible = _Translations$bible$ru._(_root);
 	@override late final _Translations$profilePhoto$ru profilePhoto = _Translations$profilePhoto$ru._(_root);
 	@override late final _Translations$disciples$ru disciples = _Translations$disciples$ru._(_root);
@@ -82,6 +84,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$ru meditation = _Translations$meditation$ru._(_root);
 	@override late final _Translations$memorize$ru memorize = _Translations$memorize$ru._(_root);
 	@override late final _Translations$souls$ru souls = _Translations$souls$ru._(_root);
+	@override late final _Translations$finances$ru finances = _Translations$finances$ru._(_root);
 	@override late final _Translations$fasts$ru fasts = _Translations$fasts$ru._(_root);
 	@override late final _Translations$received$ru received = _Translations$received$ru._(_root);
 	@override late final _Translations$update$ru update = _Translations$update$ru._(_root);
@@ -89,6 +92,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$gamification$ru gamification = _Translations$gamification$ru._(_root);
 	@override late final _Translations$menu$ru menu = _Translations$menu$ru._(_root);
 	@override late final _Translations$me$ru me = _Translations$me$ru._(_root);
+	@override late final _Translations$invite$ru invite = _Translations$invite$ru._(_root);
 	@override late final _Translations$settings$ru settings = _Translations$settings$ru._(_root);
 	@override late final _Translations$reading$ru reading = _Translations$reading$ru._(_root);
 	@override late final _Translations$games$ru games = _Translations$games$ru._(_root);
@@ -108,6 +112,8 @@ class _Translations$app$ru extends Translations$app$fr {
 	@override String get tagline => 'Расти вместе с нами каждый день.';
 	@override String get languageName => 'Русский';
 	@override String shareInvite({required Object url}) => 'Скачай приложение CMFI Connect: ${url}';
+	@override String shareOnApp({required Object what}) => '${what} в CMFI Connect';
+	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
 }
 
 // Path: common
@@ -254,6 +260,27 @@ class _Translations$nav$ru extends Translations$nav$fr {
 	@override String get bible => 'Библия';
 	@override String get games => 'Игры';
 	@override String get menu => 'Я';
+}
+
+// Path: globalSearch
+class _Translations$globalSearch$ru extends Translations$globalSearch$fr {
+	_Translations$globalSearch$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get open => 'Поиск';
+	@override String get hint => 'Гимн, стих, учение…';
+	@override String get tip => 'Ищи по всему приложению: гимны, Библия, учения, документы, мероприятия, молитвенные нужды и страницы.';
+	@override String get recent => 'Недавние запросы';
+	@override String get clearRecent => 'Очистить всё';
+	@override String removeRecent({required Object query}) => 'Удалить «${query}»';
+	@override String get all => 'Все';
+	@override late final _Translations$globalSearch$kinds$ru kinds = _Translations$globalSearch$kinds$ru._(_root);
+	@override String get seeAll => 'Показать все';
+	@override String none({required Object query}) => 'По запросу «${query}» ничего не найдено.';
+	@override String get offline => 'Нет сети: эта часть вернётся, когда появится связь.';
+	@override String get offlineKept => 'Нет сети: только скачанные проповеди.';
 }
 
 // Path: home
@@ -524,6 +551,13 @@ class _Translations$more$ru extends Translations$more$fr {
 		other: '${n} дня, сохранённые без сети, ещё не отправлены. Если выйти сейчас, они будут потеряны.',
 	);
 	@override String get logoutAnyway => 'Всё равно выйти';
+	@override String get logoutSyncTitle => 'Ещё не сохранено в аккаунте';
+	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
+		one: '${n} изменение (Библия, размышления…) ещё не сохранено в твоём аккаунте. Оно будет отправлено, когда ты снова войдёшь на этом телефоне.',
+		few: '${n} изменения (Библия, размышления…) ещё не сохранены в твоём аккаунте. Они будут отправлены, когда ты снова войдёшь на этом телефоне.',
+		many: '${n} изменений (Библия, размышления…) ещё не сохранены в твоём аккаунте. Они будут отправлены, когда ты снова войдёшь на этом телефоне.',
+		other: '${n} изменения (Библия, размышления…) ещё не сохранены в твоём аккаунте. Они будут отправлены, когда ты снова войдёшь на этом телефоне.',
+	);
 	@override String get admin => 'Администрирование';
 	@override String get staff => 'Команда и роли';
 	@override String get manageEvents => 'Управление мероприятиями';
@@ -582,6 +616,7 @@ class _Translations$authorities$ru extends Translations$authorities$fr {
 	@override String makeMakerText({required Object name}) => '${name} получит уведомление.';
 	@override String makeMakerTextFormer({required Object name, required Object former}) => '${name} получит уведомление. ${former} останется среди твоих руководителей.';
 	@override String madeMaker({required Object name}) => '${name} теперь твой наставник.';
+	@override late final _Translations$authorities$financeSharing$ru financeSharing = _Translations$authorities$financeSharing$ru._(_root);
 }
 
 // Path: members
@@ -659,6 +694,7 @@ class _Translations$hymns$ru extends Translations$hymns$fr {
 	@override String get changeBook => 'Сменить сборник';
 	@override String get random => 'Случайный';
 	@override late final _Translations$hymns$lyrics$ru lyrics = _Translations$hymns$lyrics$ru._(_root);
+	@override late final _Translations$hymns$audio$ru audio = _Translations$hymns$audio$ru._(_root);
 }
 
 // Path: comingSoon
@@ -1148,9 +1184,43 @@ class _Translations$verses$ru extends Translations$verses$fr {
 	@override String photoN({required Object n}) => 'Картинка ${n}';
 	@override String colorN({required Object n}) => 'Цвет ${n}';
 	@override String get ownPhoto => 'Твоё фото';
+	@override String get youversionImages => 'Картинки YouVersion';
+	@override String get youversionImage => 'Картинка YouVersion';
+	@override String youversionImageN({required Object n}) => 'Картинка YouVersion ${n}';
 	@override String get style => 'Стиль';
 	@override String get styleQuote => 'Цитата';
 	@override String get styleCard => 'Карточка';
+}
+
+// Path: bibleStudy
+class _Translations$bibleStudy$ru extends Translations$bibleStudy$fr {
+	_Translations$bibleStudy$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get study => 'Изучение';
+	@override String studyOf({required Object passage}) => 'Изучение · ${passage}';
+	@override String get dictionary => 'Словарь';
+	@override String get original => 'Греческий и иврит';
+	@override String get dictionaryTitle => 'Библейский словарь';
+	@override String get dictionaryHint => 'Человек, место, слово…';
+	@override String get dictionaryTip => 'Найди человека, место или слово из Библии: Авраам, Иерусалим, благодать…';
+	@override String dictionaryNone({required Object query}) => 'В словаре нет ничего по запросу «${query}».';
+	@override String dictionaryOf({required Object word}) => 'Библейский словарь: «${word}»';
+	@override String get noEntries => 'В словаре нет статей об этих стихах.';
+	@override String get inEnglish => 'Пока статьи только на английском.';
+	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, общественное достояние), через Theographic Bible Metadata (CC BY-SA 4.0)';
+	@override String get hebrew => 'Иврит';
+	@override String get greek => 'Греческий';
+	@override String verseIn({required Object n, required Object language}) => 'Стих ${n} · ${language}';
+	@override String get noOriginal => 'Для этого стиха нет оригинального текста.';
+	@override String get tapWord => 'Нажми на слово, чтобы увидеть его значение.';
+	@override String get glossesInEnglish => 'Подстрочный перевод и определения — на английском.';
+	@override String get originalSource => 'Оригинальный текст и разбор: Berean Interlinear Bible (общественное достояние)';
+	@override String strong({required Object number}) => 'Стронг ${number}';
+	@override String get lexiconMissing => 'В лексиконе нет статьи об этом слове.';
+	@override String get lexiconSource => 'Лексикон: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)';
 }
 
 // Path: bible
@@ -1185,6 +1255,9 @@ class _Translations$bible$ru extends Translations$bible$fr {
 	);
 	@override String searchLimit({required Object n}) => 'Первые ${n} стихов';
 	@override String get searchNeedsDownload => 'Чтобы искать слова по всей Библии, скачай её. Отрывок можно ввести и сейчас: «Иоанна 3:16».';
+	@override String get searchThemes => 'На эту тему';
+	@override String get searchWords => 'С этими словами';
+	@override String get searchThemesAll => 'Показать все';
 	@override String open({required Object reference}) => 'Открыть ${reference}';
 	@override String get previous => 'Предыдущая глава';
 	@override String get next => 'Следующая глава';
@@ -1389,6 +1462,7 @@ class _Translations$disciples$ru extends Translations$disciples$fr {
 		many: '${n} дней без отчёта',
 		other: '${n} дня без отчёта',
 	);
+	@override late final _Translations$disciples$finances$ru finances = _Translations$disciples$finances$ru._(_root);
 }
 
 // Path: weekStory
@@ -1561,6 +1635,9 @@ class _Translations$yearStory$ru extends Translations$yearStory$fr {
 	@override String get goalsLead => 'Твои цели';
 	@override String get goalsReached => 'достигнуты в среднем';
 	@override String bestMonth({required Object month, required Object percent}) => 'Твой лучший месяц: ${month} · ${percent}';
+	@override String get yearWordLead => 'Твоё слово года';
+	@override late final _Translations$yearStory$yearWords$ru yearWords = _Translations$yearStory$yearWords$ru._(_root);
+	@override String yearWordGoals({required Object percent}) => 'Достигнуто ${percent} твоих целей';
 	@override String get summaryTitle => 'Мой год с Богом';
 	@override String get statDays => 'дней заполнено';
 	@override String statStreak({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
@@ -1837,11 +1914,18 @@ class _Translations$teachings$ru extends Translations$teachings$fr {
 	@override String minutes({required Object n}) => '${n} мин';
 	@override String hoursMinutes({required Object h, required Object m}) => '${h} ч ${m}';
 	@override String left({required Object time}) => 'Осталось ${time}';
+	@override String get fresh => 'Новое';
 	@override String get nowPlaying => 'Сейчас играет';
 	@override String get resume => 'Продолжить';
 	@override String get editions => 'Выпуски';
 	@override String get allOfCategory => 'Все проповеди';
 	@override String backToShelves({required Object name}) => 'Назад к разделам «${name}»';
+	@override String shelvesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
+		one: '${n} раздел',
+		few: '${n} раздела',
+		many: '${n} разделов',
+		other: '${n} раздела',
+	);
 	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
 		one: '${n} выпуск',
 		few: '${n} выпуска',
@@ -1894,6 +1978,10 @@ class _Translations$teachings$ru extends Translations$teachings$fr {
 		other: 'Все ${n} проповеди на твоём телефоне',
 	);
 	@override String get batchRemove => 'Удалить';
+	@override String get batchShort => 'Скачать';
+	@override String batchShortProgress({required Object done, required Object total}) => '${done} / ${total}';
+	@override String get batchOffline => 'Нет сети';
+	@override String get batchBusy => 'Уже идёт другая загрузка';
 	@override String get batchRemoveTitle => 'Удалить эти проповеди с телефона?';
 	@override String batchRemoveText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
 		one: 'Её нельзя будет слушать без сети. Ты сможешь скачать её снова.',
@@ -1961,6 +2049,7 @@ class _Translations$meditation$ru extends Translations$meditation$fr {
 	@override String get kept => 'Размышление сохранено';
 	@override String get undone => 'Убрано из твоего отчёта';
 	@override String get empty => 'Здесь появятся твои размышления.';
+	@override String get openInBible => 'Открыть в Библии';
 }
 
 // Path: memorize
@@ -2147,6 +2236,148 @@ class _Translations$souls$ru extends Translations$souls$fr {
 	@override String get prayerTitle => 'Помолись за душу';
 	@override String get prayerBody => 'Удели минуту, чтобы помолиться за человека дня.';
 	@override String get prayerChannel => 'Молитва за души';
+}
+
+// Path: finances
+class _Translations$finances$ru extends Translations$finances$fr {
+	_Translations$finances$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get reminderTitle => 'Твой финансовый итог';
+	@override String get reminderBody => 'Месяц подходит к концу: удели две минуты, чтобы подвести его итог перед Богом.';
+	@override String get reminderChannel => 'Ежемесячный финансовый итог';
+	@override String get title => 'Мои финансы';
+	@override String get moreSubtitle => 'Десятина, бюджет, сбережения и долги';
+	@override String stepOf({required Object n, required Object total}) => 'Шаг ${n} из ${total}';
+	@override String get next => 'Далее';
+	@override String get commit => 'Я обязуюсь';
+	@override String get committed => 'Твои обязательства сохранены. Да укрепит тебя Бог!';
+	@override String get stepGive => 'Давать Богу';
+	@override String get giveIntro => 'Я возвращаю Богу то, что принадлежит Ему, со всех моих доходов.';
+	@override String get tithe => 'Я отдаю десятину';
+	@override String get titheHint => '10% всех моих доходов';
+	@override String get offering => 'Я добавляю пожертвование';
+	@override String get offeringHint => 'Сверх десятины, как Бог положит мне на сердце';
+	@override String get verseGive => '«Принесите все десятины в дом хранилища… и хотя в этом испытайте Меня, говорит Господь Саваоф».';
+	@override String get verseGiveRef => 'Малахия 3:10';
+	@override String get stepSave => 'Сбережения';
+	@override String get saveIntro => 'Я откладываю часть каждого дохода.';
+	@override String get hasSavings => 'У меня уже есть сбережения';
+	@override String get savingsStart => 'Сумма сбережений на сегодня';
+	@override String get savingsTarget => 'Доля доходов, которую откладывать';
+	@override String get noTarget => 'Пока нет';
+	@override String get verseSave => '«Вожделенное сокровище и тук — в доме мудрого; а глупый человек расточает их».';
+	@override String get verseSaveRef => 'Притчи 21:20';
+	@override String get stepDebts => 'Долги';
+	@override String get debtsIntro => 'Я выхожу из долгов, один за другим, начиная с самого маленького.';
+	@override String get inDebt => 'Сейчас у меня есть долги';
+	@override String get verseDebts => '«Не оставайтесь должными никому ничем, кроме взаимной любви».';
+	@override String get verseDebtsRef => 'Римлянам 13:8';
+	@override String get stepBudget => 'Бюджет и валюта';
+	@override String get budgetIntro => 'Каждый месяц я планирую, что потрачу, конверт за конвертом.';
+	@override String get budget => 'Я веду бюджет каждый месяц';
+	@override String get currency => 'Валюта';
+	@override String get currencyHint => 'Её нельзя будет изменить после того, как ты запишешь первые суммы.';
+	@override String get invalidAmount => 'Введи корректную сумму.';
+	@override late final _Translations$finances$envelopes$ru envelopes = _Translations$finances$envelopes$ru._(_root);
+	@override String percent({required Object n}) => '${n}%';
+	@override String get income => 'Доходы';
+	@override String get titheDue => 'Десятина к отдаче в этом месяце';
+	@override String get titheAhead => 'Десятина: с опережением';
+	@override String get titheGiven => 'Десятина отдана';
+	@override String get offeringGiven => 'Пожертвование';
+	@override String get faithful => 'Верен в десятине';
+	@override String left({required Object amount}) => 'Осталось ${amount}';
+	@override String over({required Object amount}) => 'Превышено на ${amount}';
+	@override String plannedTitle({required Object name}) => 'Запланировано на «${name}»';
+	@override String get plannedLabel => 'Сумма, запланированная на этот месяц';
+	@override String get addEnvelope => 'Добавить конверт';
+	@override String get envelopeName => 'Название конверта';
+	@override String get savingsTitle => 'Сбережения';
+	@override String savedThisMonth({required Object percent}) => '${percent} твоих доходов в этом месяце';
+	@override String savingsGoal({required Object percent}) => 'Цель: ${percent}';
+	@override String get savingsBalance => 'Всего отложено';
+	@override String get entriesTitle => 'Записи';
+	@override String get noEntries => 'В этом месяце записей нет. Нажми +, чтобы записать доход, десятину или расход.';
+	@override String get addEntry => 'Добавить запись';
+	@override String get editEntry => 'Изменить запись';
+	@override String get amount => 'Сумма';
+	@override String get day => 'День';
+	@override String get envelope => 'Конверт';
+	@override String get note => 'Заметка (необязательно)';
+	@override String get deleteEntry => 'Удалить';
+	@override String get deleteConfirm => 'Удалить эту запись?';
+	@override String get deleted => 'Запись удалена';
+	@override String get added => 'Записано!';
+	@override String get hide => 'Скрыть суммы';
+	@override String get show => 'Показать суммы';
+	@override String lock({required Object method}) => 'Блокировать с помощью ${method}';
+	@override String get lockedTitle => 'Твои финансы заблокированы';
+	@override String get unlock => 'Разблокировать';
+	@override String get unlockReason => 'Открыть твои финансы';
+	@override String get reminder => 'Напоминание об итоге в конце месяца';
+	@override String get commitments => 'Мои обязательства';
+	@override String get previousMonth => 'Предыдущий месяц';
+	@override String get nextMonth => 'Следующий месяц';
+	@override String get noEnvelope => 'Сначала добавь конверт.';
+	@override late final _Translations$finances$kinds$ru kinds = _Translations$finances$kinds$ru._(_root);
+	@override String get debtsTitle => 'Долги';
+	@override String get debtsLeft => 'Осталось вернуть';
+	@override String nextDebt({required Object name}) => 'Следующий к погашению: ${name}';
+	@override String get noDebts => 'Долгов не записано. Да хранит тебя Бог свободным!';
+	@override String get addDebt => 'Добавить долг';
+	@override String get editDebt => 'Изменить долг';
+	@override String get creditor => 'Кому должен';
+	@override String get debtAmount => 'Сумма займа';
+	@override String get startedOn => 'С';
+	@override String get dueOn => 'Вернуть до';
+	@override String get noDueOn => 'Без срока';
+	@override String get debtNote => 'Заметка (необязательно)';
+	@override String get deleteDebt => 'Удалить долг';
+	@override String get deleteDebtConfirm => 'Удалить этот долг и его погашения?';
+	@override String get debtSaved => 'Долг сохранён';
+	@override String get pay => 'Записать погашение';
+	@override String payTitle({required Object name}) => 'Погашение для ${name}';
+	@override String get payLabel => 'Возвращённая сумма';
+	@override String paid({required Object paid, required Object amount}) => 'Возвращено ${paid} из ${amount}';
+	@override String debtLeft({required Object amount}) => 'Осталось ${amount}';
+	@override String dueBy({required Object date}) => 'До ${date}';
+	@override String closedDebts({required Object n}) => 'Погашенные (${n})';
+	@override String get debtClosed => 'Долг погашен! Слава Богу 🎉';
+	@override String get tooLarge => 'Это больше, чем осталось вернуть.';
+	@override String get stepsTitle => '6 шагов к свободе от долгов';
+	@override String stepsDone({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
+		one: '${n} шаг из 6',
+		few: '${n} шага из 6',
+		many: '${n} шагов из 6',
+		other: '${n} шага из 6',
+	);
+	@override late final _Translations$finances$debtSteps$ru debtSteps = _Translations$finances$debtSteps$ru._(_root);
+	@override String get flowTitle => 'Приход и расход';
+	@override String get flowIn => 'Приход';
+	@override String get flowOut => 'Расход';
+	@override String get flowGiven => 'Отдано Богу';
+	@override String get flowSpent => 'Потрачено';
+	@override String get flowSaved => 'Отложено';
+	@override String get flowBalance => 'Остаток за месяц';
+	@override String get flowOver => 'В этом месяце ушло больше, чем пришло.';
+	@override String flowPlanned({required Object amount}) => 'из ${amount} по плану';
+	@override String get flowPlanHint => 'Твой план резервирует суммы, но ничего не записывает: нажми на строку в «Мой план на месяц», чтобы записать, что ты отдал, потратил или отложил.';
+	@override String get flowTrend => 'Последние месяцы';
+	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: приход ${incoming}, расход ${outgoing}';
+	@override String get titheDoneTitle => 'Вся десятина отдана!';
+	@override String get amen => 'Аминь';
+	@override late final _Translations$finances$report$ru report = _Translations$finances$report$ru._(_root);
+	@override String get seeReport => 'Посмотреть итоги месяца';
+	@override late final _Translations$finances$wisdom$ru wisdom = _Translations$finances$wisdom$ru._(_root);
+	@override late final _Translations$finances$categories$ru categories = _Translations$finances$categories$ru._(_root);
+	@override late final _Translations$finances$plan$ru plan = _Translations$finances$plan$ru._(_root);
+	@override late final _Translations$finances$envelopeForm$ru envelopeForm = _Translations$finances$envelopeForm$ru._(_root);
+	@override late final _Translations$finances$advice$ru advice = _Translations$finances$advice$ru._(_root);
+	@override late final _Translations$finances$categoryWords$ru categoryWords = _Translations$finances$categoryWords$ru._(_root);
+	@override late final _Translations$finances$export$ru export = _Translations$finances$export$ru._(_root);
 }
 
 // Path: fasts
@@ -2337,6 +2568,21 @@ class _Translations$me$ru extends Translations$me$fr {
 		many: '${n} человек',
 		other: '${n} человека',
 	);
+}
+
+// Path: invite
+class _Translations$invite$ru extends Translations$invite$fr {
+	_Translations$invite$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get menuTitle => 'Пригласить друзей';
+	@override String get menuSubtitle => 'По месяцу Premium каждому после их первой недели';
+	@override String get renameWarning => 'Если ты его изменишь, уже отправленные ссылки-приглашения перестанут работать.';
+	@override late final _Translations$invite$screen$ru screen = _Translations$invite$screen$ru._(_root);
+	@override late final _Translations$invite$field$ru field = _Translations$invite$field$ru._(_root);
+	@override String get alreadyMember => 'У тебя уже есть аккаунт: это приглашение для новых участников.';
 }
 
 // Path: settings
@@ -2911,6 +3157,22 @@ class _Translations$auth$change$ru extends Translations$auth$change$fr {
 	@override String get wrongCurrent => 'Неверный текущий пароль.';
 }
 
+// Path: globalSearch.kinds
+class _Translations$globalSearch$kinds$ru extends Translations$globalSearch$kinds$fr {
+	_Translations$globalSearch$kinds$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get pages => 'Страницы';
+	@override String get bible => 'Библия';
+	@override String get hymns => 'Гимны';
+	@override String get teachings => 'Учения';
+	@override String get documents => 'Документы';
+	@override String get events => 'Мероприятия';
+	@override String get prayer => 'Молитвенные нужды';
+}
+
 // Path: reports.tabs
 class _Translations$reports$tabs$ru extends Translations$reports$tabs$fr {
 	_Translations$reports$tabs$ru._(TranslationsRu root) : this._root = root, super.internal(root);
@@ -3223,6 +3485,19 @@ class _Translations$authorities$sharing$ru extends Translations$authorities$shar
 	@override String off({required Object name}) => '${name} больше не видит твои отчёты.';
 }
 
+// Path: authorities.financeSharing
+class _Translations$authorities$financeSharing$ru extends Translations$authorities$financeSharing$fr {
+	_Translations$authorities$financeSharing$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Делиться финансовой сводкой';
+	@override String help({required Object name}) => '${name} видит сводку твоего месяца в процентах и в виде «да» или «нет»: никогда не суммы, не расходы и не кредиторов.';
+	@override String on({required Object name}) => 'Твоя финансовая сводка доступна ${name}.';
+	@override String off({required Object name}) => '${name} больше не видит твою финансовую сводку.';
+}
+
 // Path: members.deleteAccount
 class _Translations$members$deleteAccount$ru extends Translations$members$deleteAccount$fr {
 	_Translations$members$deleteAccount$ru._(TranslationsRu root) : this._root = root, super.internal(root);
@@ -3355,6 +3630,22 @@ class _Translations$hymns$lyrics$ru extends Translations$hymns$lyrics$fr {
 	@override String get shareText => 'Поделиться текстом';
 	@override String get copy => 'Копировать';
 	@override String reference({required Object number, required Object title}) => '— Гимн ${number}, ${title}';
+}
+
+// Path: hymns.audio
+class _Translations$hymns$audio$ru extends Translations$hymns$audio$fr {
+	_Translations$hymns$audio$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get listen => 'Слушать этот гимн';
+	@override String get pause => 'Пауза';
+	@override String get resume => 'Продолжить';
+	@override String get stop => 'Остановить';
+	@override String get offline => 'Этот гимн пока нельзя послушать без сети. После первого прослушивания он остаётся на твоём телефоне.';
+	@override String get hasAudio => 'Можно послушать';
+	@override String get nowPlaying => 'Сейчас звучит';
 }
 
 // Path: events.tabs
@@ -4244,6 +4535,36 @@ class _Translations$bible$v2$ru extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$aroundPage$ru aroundPage = _Translations$bible$v2$aroundPage$ru._(_root);
 }
 
+// Path: disciples.finances
+class _Translations$disciples$finances$ru extends Translations$disciples$finances$fr {
+	_Translations$disciples$finances$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Финансы за месяц';
+	@override String commitments({required Object list}) => 'Обязательства: ${list}';
+	@override String get budget => 'бюджет';
+	@override String get tithe => 'десятина';
+	@override String get offering => 'пожертвование';
+	@override String get separator => ', ';
+}
+
+// Path: yearStory.yearWords
+class _Translations$yearStory$yearWords$ru extends Translations$yearStory$yearWords$fr {
+	_Translations$yearStory$yearWords$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get faithfulness => 'Верность';
+	@override String get prayer => 'Молитва';
+	@override String get word => 'Слово';
+	@override String get consecration => 'Посвящение';
+	@override String get perseverance => 'Стойкость';
+	@override String get beginning => 'Новое начало';
+}
+
 // Path: seekFirst.shield
 class _Translations$seekFirst$shield$ru extends Translations$seekFirst$shield$fr {
 	_Translations$seekFirst$shield$ru._(TranslationsRu root) : this._root = root, super.internal(root);
@@ -4316,6 +4637,433 @@ class _Translations$souls$csv$ru extends Translations$souls$csv$fr {
 	@override String get stage => 'Этап';
 	@override String get next => 'Следующий контакт';
 	@override String get notes => 'Заметки';
+}
+
+// Path: finances.envelopes
+class _Translations$finances$envelopes$ru extends Translations$finances$envelopes$fr {
+	_Translations$finances$envelopes$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => 'Жильё';
+	@override String get food => 'Питание';
+	@override String get transport => 'Транспорт';
+	@override String get health => 'Здоровье';
+	@override String get family => 'Семья';
+	@override String get education => 'Образование';
+	@override String get other => 'Другое';
+	@override String get utilities => 'Счета';
+	@override String get leisure => 'Досуг';
+}
+
+// Path: finances.kinds
+class _Translations$finances$kinds$ru extends Translations$finances$kinds$fr {
+	_Translations$finances$kinds$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get income => 'Доход';
+	@override String get tithe => 'Десятина';
+	@override String get offering => 'Пожертвование';
+	@override String get expense => 'Расход';
+	@override String get saving => 'Сбережения';
+	@override String get withdrawal => 'Снятие';
+}
+
+// Path: finances.debtSteps
+class _Translations$finances$debtSteps$ru extends Translations$finances$debtSteps$fr {
+	_Translations$finances$debtSteps$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get list => 'Составить список всех моих долгов';
+	@override String get pray => 'Помолиться о каждом';
+	@override String get repent => 'Покаяться в том, что меня к этому привело';
+	@override String get means => 'Молиться о средствах для погашения';
+	@override String get plan => 'Спланировать погашения';
+	@override String get repay => 'Возвращать долги один за другим';
+}
+
+// Path: finances.report
+class _Translations$finances$report$ru extends Translations$finances$report$fr {
+	_Translations$finances$report$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object month}) => 'Итоги: ${month}';
+	@override String textTitle({required Object month}) => 'Мои финансовые итоги · ${month}';
+	@override String line({required Object label, required Object value}) => '${label}: ${value}';
+	@override String get given => 'Отдано Богу';
+	@override String get faithful => 'Верен в десятине';
+	@override String get offering => 'Пожертвование';
+	@override String get savings => 'Сбережения';
+	@override String get debts => 'Долги';
+	@override String get budget => 'Бюджет соблюдён';
+	@override String get yes => 'да';
+	@override String get no => 'нет';
+	@override String get noIncome => 'нет доходов';
+	@override String get noBudget => 'нет бюджета';
+	@override String savedYes({required Object percent}) => 'да (${percent})';
+	@override String get debtsDown => 'уменьшаются';
+	@override String get debtsSame => 'в этом месяце погашений не было';
+	@override String get noDebt => 'нет долгов';
+	@override String get income => 'Доходы';
+	@override String get tithe => 'Десятина';
+	@override String get saved => 'Отложено';
+	@override String get withAmounts => 'Включить суммы';
+	@override String get withAmountsHint => 'Если выключено, передаются только проценты и «да» или «нет».';
+	@override String get share => 'Поделиться';
+	@override String get asImage => 'Картинкой';
+	@override String get asText => 'Текстом';
+	@override String get brand => 'CMFI Connect · Мои финансы';
+	@override String closed({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
+		one: '${n} погашен',
+		few: '${n} погашено',
+		many: '${n} погашено',
+		other: '${n} погашено',
+	);
+}
+
+// Path: finances.wisdom
+class _Translations$finances$wisdom$ru extends Translations$finances$wisdom$fr {
+	_Translations$finances$wisdom$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Финансовая мудрость';
+	@override String get intro => 'Проверенные принципы из Библии и от великих авторов, пересказанные своими словами: чтобы верно давать, копить, выходить из долгов и хорошо управлять.';
+	@override String get today => 'Принцип дня';
+	@override String todayLine({required Object title}) => 'Сегодня: ${title}';
+	@override late final _Translations$finances$wisdom$themes$ru themes = _Translations$finances$wisdom$themes$ru._(_root);
+	@override String inspiredBy({required Object author}) => 'По мотивам: ${author}';
+	@override String get inApp => 'В приложении';
+	@override String get source => 'Стихи: Синодальный перевод';
+	@override List<String> get titles => [
+		'Всё принадлежит Богу',
+		'Бог на первом месте',
+		'Давать с радостью',
+		'Откладывать сразу после Бога',
+		'Подушка на непредвиденное',
+		'Маленькие суммы складываются',
+		'У каждой монеты своя задача',
+		'Жить скромнее своих возможностей',
+		'Никаких новых долгов',
+		'Снежный ком',
+		'Довольство',
+		'Зарабатывать, копить, давать',
+	];
+	@override List<String> get texts => [
+		'Твои деньги тебе не принадлежат: ты ими управляешь. То, что ты зарабатываешь, доверено тебе Богом, и каждый расход — это решение, принятое от Его имени. Бережно управлять ими — уже поклонение.',
+		'В день, когда приходит доход, сначала отложи десятину — до аренды, до покупок. То, что мы отдаём первым, показывает, кому мы доверяем; то, что отдаём из остатков, часто так и не находится.',
+		'Бог смотрит больше на сердце, чем на сумму. Р. Г. Летурно, американский промышленник, в итоге отдавал 90% своих доходов; он любил говорить, что Божья лопата больше его собственной. Давай щедро, как сеют.',
+		'Первый секрет «Самого богатого человека в Вавилоне»: часть всего, что ты зарабатываешь, должна оставаться у тебя. После Бога откладывай постоянную долю каждого дохода, прежде чем тратить. То, что остаётся, тратится; то, что отложено, растёт.',
+		'Поломка, болезнь, похороны: непредвиденное приходит всегда. Понемногу отложи расходы на один месяц, потом на три. С такой подушкой непредвиденное больше не превращается в долг.',
+		'«Остерегайтесь мелких расходов: маленькая течь потопит большой корабль», — писал Бенджамин Франклин. Кофе каждый день, ненужная подписка… и наоборот, небольшая сумма, отложенная каждую неделю. И то и другое складывается.',
+		'Перед началом месяца дай каждой монете задачу: десятина, сбережения, жильё, питание… пока ничего не останется без назначения. Бюджет — не тюрьма: это решение, принятое заранее, на трезвую голову.',
+		'Большинство состоятельных людей живут проще, чем можно подумать: долгое время тратят меньше, чем зарабатывают, не стараясь произвести впечатление. Равняй свой образ жизни не на других, а на то, что ты получил.',
+		'Должник работает на заимодавца. Начни с того, чтобы не добавлять долгов: никаких новых кредитов, никаких покупок с оплатой потом. Из ямы не выбраться, копая глубже.',
+		'Составь список долгов от самого маленького к самому большому. По всем плати минимум, а всё остальное — в самый маленький. Когда он погашен, добавь то, что отдавал ему, к следующему: снежный ком растёт, и каждая победа ободряет к следующей.',
+		'Довольство — это не иметь всё, а быть в мире с тем, что Бог даёт сегодня. Джеремайя Берроуз называл его «редкой драгоценностью»: оно освобождает от покупок, обещающих счастье, и защищает от долгов, которые его крадут.',
+		'Джон Уэсли свёл обращение с деньгами к трём правилам: зарабатывай сколько можешь, честно; сберегай сколько можешь, без расточительства; отдавай сколько можешь. Усердный труд питает два других правила.',
+	];
+	@override List<String> get practices => [
+		'Записывай каждую операцию: это твой отчёт управителя.',
+		'Как только записан доход, появляется десятина к отдаче: отдай её прежде всего остального.',
+		'Записывай и пожертвования: они учитываются в итогах месяца.',
+		'Задай цель сбережений в «Мои обязательства» и записывай каждую отложенную сумму как «Сбережения».',
+		'Сделай эту подушку своими первыми сбережениями и трогай её только в настоящей беде («Снятие»).',
+		'Посмотри на «Потрачено» в «Приход и расход»: мелкие строки складываются в крупные суммы.',
+		'В начале месяца назначь сумму каждому конверту; следующий месяц их перенимает.',
+		'Держи «Остаток за месяц» выше нуля.',
+		'В «Долгах» отметь первый из 6 шагов: «Составить список всех моих долгов».',
+		'В «Долгах» самый маленький идёт первым: записывай каждое погашение.',
+		'Перед покупкой, которой нет ни в одном конверте, подожди день и помолись.',
+		'Каждый месяц открывай свои итоги: давать, копить и тратить — на одной странице.',
+	];
+	@override List<String> get verses => [
+		'«Господня земля и что наполняет её, вселенная и всё живущее в ней».',
+		'«Чти Господа от имения твоего и от начатков всех прибытков твоих…»',
+		'«Каждый уделяй по расположению сердца, не с огорчением и не с принуждением; ибо доброхотно дающего любит Бог».',
+		'«Вожделенное сокровище и тук — в доме мудрого; а глупый человек расточает их».',
+		'«Муравьи — народ несильный, но летом заготовляют пищу свою…»',
+		'«Богатство от суеты истощается, а собирающий трудами умножает его».',
+		'«Ибо кто из вас, желая построить башню, не сядет прежде и не вычислит издержек, имеет ли он, что нужно для совершения её?»',
+		'«При этом сказал им: смотрите, берегитесь любостяжания, ибо жизнь человека не зависит от изобилия его имения».',
+		'«Богатый господствует над бедным, и должник делается рабом заимодавца».',
+		'«Нечестивый берёт взаймы и не отдаёт, а праведник милует и даёт».',
+		'«Великое приобретение — быть благочестивым и довольным».',
+		'«Ленивая рука делает бедным, а рука прилежных обогащает».',
+	];
+	@override List<String> get refs => [
+		'Псалом 23:1',
+		'Притчи 3:9',
+		'2 Коринфянам 9:7',
+		'Притчи 21:20',
+		'Притчи 30:25',
+		'Притчи 13:11',
+		'Луки 14:28',
+		'Луки 12:15',
+		'Притчи 22:7',
+		'Псалом 36:21',
+		'1 Тимофею 6:6',
+		'Притчи 10:4',
+	];
+}
+
+// Path: finances.categories
+class _Translations$finances$categories$ru extends Translations$finances$categories$fr {
+	_Translations$finances$categories$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => 'Жильё';
+	@override String get food => 'Питание';
+	@override String get transport => 'Транспорт';
+	@override String get utilities => 'Счета';
+	@override String get health => 'Здоровье';
+	@override String get education => 'Образование и дети';
+	@override String get family => 'Семья и помощь';
+	@override String get clothing => 'Одежда';
+	@override String get leisure => 'Досуг и отдых';
+	@override String get other => 'Другое';
+}
+
+// Path: finances.plan
+class _Translations$finances$plan$ru extends Translations$finances$plan$fr {
+	_Translations$finances$plan$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Мой план на месяц';
+	@override String get noIncome => 'Запиши свои доходы: план заполнится сам.';
+	@override String get fixed => 'фикс.';
+	@override String toGive({required Object amount}) => 'Отдать: ${amount}';
+	@override String get given => 'Отдано';
+	@override String carried({required Object amount}) => 'из них ${amount} перенесено';
+	@override String toSave({required Object amount}) => 'Отложить: ${amount}';
+	@override String get saved => 'Отложено';
+	@override String get choosePercent => 'Выбрать процент';
+	@override String get nothingPlanned => 'На этот месяц ничего не запланировано';
+	@override String get paid => 'Оплачено';
+	@override String get unassigned => 'Не распределено';
+	@override String overIncome({required Object amount}) => 'Ты планируешь на ${amount} больше своих доходов.';
+	@override String get advised => 'Рекомендуемый план';
+	@override String get aboveBenchmark => 'Выше ориентира';
+	@override String get titheToGive => 'Отдать в этом месяце';
+	@override String get planned => 'Запланировано';
+	@override String get spent => 'Потрачено';
+	@override String get left => 'Осталось';
+	@override String note({required Object amount}) => 'Записать ${amount}';
+	@override String get noteAmount => 'Записать сумму';
+	@override String get editEnvelope => 'Изменить конверт';
+	@override String get changePercent => 'Изменить процент';
+	@override String get changeMonth => 'Изменить сумму этого месяца';
+	@override String get backToAuto => 'Вернуть автоматическую сумму';
+	@override String get adjustedHint => 'Сумма изменена только на этот месяц';
+	@override String autoHint({required Object percent}) => '${percent} доходов за месяц';
+	@override String get fixedHint => 'Фиксированная сумма каждый месяц';
+	@override String get manualHint => 'Вручную, месяц за месяцем';
+	@override String get titheHint => 'Всегда десятая часть твоих доходов';
+	@override String get offeringTitle => 'Твоё пожертвование';
+	@override String get savingTitle => 'Твои сбережения';
+	@override String get percentLabel => 'Процент от твоих доходов';
+	@override String percentWorth({required Object amount}) => 'то есть ${amount} в этом месяце';
+	@override String get percentFromGoal => 'Предложено по твоей цели «Пожертвования» в отчёте';
+	@override String get percentInvalid => 'От 0 до 100.';
+	@override String get percentSaved => 'Процент сохранён';
+	@override String get monthSaved => 'Сумма месяца сохранена';
+}
+
+// Path: finances.envelopeForm
+class _Translations$finances$envelopeForm$ru extends Translations$finances$envelopeForm$fr {
+	_Translations$finances$envelopeForm$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String menu({required Object name}) => 'Параметры «${name}»';
+	@override String get edit => 'Изменить';
+	@override String get remove => 'Удалить';
+	@override String get addTitle => 'Новый конверт';
+	@override String get editTitle => 'Изменить конверт';
+	@override String get nameRequired => 'Дай конверту название.';
+	@override String get category => 'Категория';
+	@override String get suggested => 'Предложено по названию';
+	@override String get share => 'Планируется каждый месяц';
+	@override String get sharePercent => '% доходов';
+	@override String get shareFixed => 'Фиксированная сумма';
+	@override String get shareManual => 'Вручную';
+	@override String get percentInvalid => 'От 1 до 100.';
+	@override String get amountLabel => 'Сумма каждый месяц';
+	@override String get manualHint => 'Ты сам вписываешь запланированную сумму, месяц за месяцем.';
+	@override String get noIncomeWorth => 'Сумма будет каждый месяц следовать за твоими доходами.';
+	@override String get archive => 'Удалить конверт';
+	@override String archiveConfirm({required Object name}) => 'Удалить «${name}»?';
+	@override String get archiveText => 'Уже записанные расходы остаются в своих месяцах. Конверт больше не будет предлагаться.';
+	@override String get archived => 'Конверт удалён';
+	@override String get saved => 'Конверт сохранён';
+	@override String get pastHint => 'Прошлые месяцы сохраняют то, что было запланировано.';
+}
+
+// Path: finances.advice
+class _Translations$finances$advice$ru extends Translations$finances$advice$fr {
+	_Translations$finances$advice$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String benchmarkMax({required Object percent}) => 'Ориентир: не больше ${percent} твоих доходов.';
+	@override String benchmarkRange({required Object low, required Object high}) => 'Ориентир: от ${low} до ${high} твоих доходов.';
+	@override String benchmarkWants({required Object percent}) => 'Ориентир: не больше ${percent} на все твои желания (досуг, одежда).';
+	@override String get benchmarkFood => 'Часто 10–15% доходов; больше, когда доход небольшой.';
+	@override String get sourceRamsey => 'Источник: Ramsey Solutions.';
+	@override String get sourceHousing => 'Источник: Ramsey Solutions. Свыше 30% домохозяйство считается «перегруженным расходами» (норматив HUD, США).';
+	@override String get sourceWants => 'Источник: правило 50/30/20 Э. Уоррен и А. Уоррен Тьяги, «All Your Worth» (2005).';
+	@override String get sourceFood => 'Распространённый ориентир без единого источника.';
+	@override String get disclaimer => 'Это ориентиры авторов, в основном североамериканских: приспособь их к своей реальности.';
+	@override String get give => 'Давать';
+	@override String get save => 'Копить';
+	@override String get live => 'Жить';
+	@override String benchmark({required Object percent}) => 'ориентир ${percent}';
+	@override String needsWants({required Object needs, required Object wants}) => 'На жизнь: ${needs} на нужды, ${wants} на желания (досуг, одежда).';
+	@override String get rule503020 => 'Ориентир 50/30/20: 50% на нужды, 30% на желания, 20% на сбережения.';
+	@override String get rule101080 => 'Ориентир 10 · 10 · 80: отдавать 10%, копить 10%, жить на 80%.';
+	@override String saveMore({required Object percent}) => 'Ты планируешь откладывать меньше ${percent}: даже маленький шаг вперёд имеет значение.';
+	@override String get understand => 'Понять эти ориентиры';
+	@override String get offerTitle => 'Рекомендуемый план для твоих доходов?';
+	@override String get offerText => 'Твои доходы, распределённые по конвертам согласно признанным ориентирам. Перед применением можно изменить всё, что хочешь.';
+	@override String get offerSee => 'Посмотреть рекомендуемый план';
+	@override String get offerLater => 'Позже';
+	@override String get advisedIntro => 'Один из способов распределить весь доход месяца. Измени, что хочешь, и примени.';
+	@override String get total => 'Итого';
+	@override String over100({required Object percent}) => 'Итого больше 100%: убери ${percent}.';
+	@override String get apply => 'Применить';
+	@override String get applied => 'План применён';
+	@override String get needIncome => 'Рекомендуемый план распределяет доход месяца: сначала запиши свой доход.';
+	@override String get noteIncome => 'Записать мои доходы';
+	@override String fixedKept({required Object amount}) => 'Фиксированная сумма сохранена: ${amount}';
+	@override String percentFor({required Object name}) => 'Процент: ${name}';
+}
+
+// Path: finances.categoryWords
+class _Translations$finances$categoryWords$ru extends Translations$finances$categoryWords$fr {
+	_Translations$finances$categoryWords$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override List<String> get housing => [
+		'аренда',
+		'квартплата',
+		'дом',
+		'жильё',
+		'квартира',
+		'ипотека',
+		'коммуналка',
+	];
+	@override List<String> get food => [
+		'еда',
+		'питание',
+		'продукты',
+		'покупки',
+		'обед',
+		'рынок',
+		'магазин',
+	];
+	@override List<String> get transport => [
+		'транспорт',
+		'такси',
+		'бензин',
+		'топливо',
+		'проезд',
+		'машина',
+		'автобус',
+		'метро',
+	];
+	@override List<String> get utilities => [
+		'счёт',
+		'счета',
+		'электричество',
+		'свет',
+		'вода',
+		'телефон',
+		'интернет',
+		'газ',
+	];
+	@override List<String> get health => [
+		'здоровье',
+		'лекарства',
+		'больница',
+		'аптека',
+		'врач',
+		'медицина',
+	];
+	@override List<String> get education => [
+		'школа',
+		'учёба',
+		'образование',
+		'ребёнок',
+		'дети',
+		'книги',
+		'курсы',
+		'обучение',
+	];
+	@override List<String> get family => [
+		'семья',
+		'родители',
+		'родственники',
+		'помощь',
+		'поддержка',
+	];
+	@override List<String> get clothing => [
+		'одежда',
+		'обувь',
+		'вещи',
+	];
+	@override List<String> get leisure => [
+		'досуг',
+		'отдых',
+		'ресторан',
+		'кино',
+		'кафе',
+		'отпуск',
+		'развлечения',
+		'прогулка',
+	];
+}
+
+// Path: finances.export
+class _Translations$finances$export$ru extends Translations$finances$export$fr {
+	_Translations$finances$export$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Экспорт в PDF';
+	@override String get tileText => 'Неделя, месяц или год';
+	@override String get screenTitle => 'Экспорт моего баланса';
+	@override String get week => 'Неделя';
+	@override String get month => 'Месяц';
+	@override String get year => 'Год';
+	@override String get previous => 'Предыдущий период';
+	@override String get next => 'Следующий период';
+	@override String get amountsHint => 'PDF всегда содержит твои суммы: это твой документ.';
+	@override String get missing => 'Не удалось прочитать один из месяцев этого периода. Попробуй снова, когда будет связь.';
+	@override String get empty => 'За этот период записей нет.';
+	@override String entriesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
+		one: '${n} запись',
+		few: '${n} записи',
+		many: '${n} записей',
+		other: '${n} записи',
+	);
+	@override late final _Translations$finances$export$doc$ru doc = _Translations$finances$export$doc$ru._(_root);
 }
 
 // Path: journey.groups
@@ -4557,6 +5305,58 @@ class _Translations$gamification$collective$ru extends Translations$gamification
 	);
 	@override String get noDisciples => 'Путь можно проходить и вместе: когда ты будешь сопровождать учеников, их неделя появится здесь, без имён.';
 	@override String get anonymous => 'Общий итог группы, без имён и без рейтинга.';
+}
+
+// Path: invite.screen
+class _Translations$invite$screen$ru extends Translations$invite$screen$fr {
+	_Translations$invite$screen$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Пригласить друзей';
+	@override String get discipleTitle => 'Пригласить ученика';
+	@override String get headline => 'Приведи своих братьев и сестёр';
+	@override String get reward => '1 месяц Premium тебе и им, как только они заполнят 7 отчётов за первый месяц. До 12 месяцев в подарок за год.';
+	@override String get discipleHeadline => 'Сопровождай нового ученика';
+	@override String get discipleText => 'Твой будущий ученик регистрируется по этой ссылке: он отправляет тебе запрос на наставничество, который ты принимаешь одним нажатием. После его первой недели — месяц Premium каждому из вас.';
+	@override String get toDisciple => 'Сопровождаешь кого-то? Отправь свою ссылку наставника';
+	@override String get shareButton => 'Поделиться ссылкой';
+	@override String share({required Object link}) => 'Приглашаю тебя в CMFI Connect — приложение общины, чтобы каждый день отмечать свой путь с Богом. Зарегистрируйся по моей ссылке: ${link}';
+	@override String discipleShare({required Object link}) => 'Приглашаю тебя в CMFI Connect, чтобы сопровождать тебя в пути с Богом. Зарегистрируйся по этой ссылке и выбери меня своим наставником: ${link}';
+	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
+		one: 'Приглашён ${n} человек',
+		few: 'Приглашены ${n} человека',
+		many: 'Приглашено ${n} человек',
+		other: 'Приглашено ${n} человека',
+	);
+	@override String active({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
+		one: '${n} прошёл первую неделю',
+		few: '${n} прошли первую неделю',
+		many: '${n} прошли первую неделю',
+		other: '${n} прошли первую неделю',
+	);
+	@override String months({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
+		one: '${n} месяц получен в этом году из ${max}',
+		few: '${n} месяца получено в этом году из ${max}',
+		many: '${n} месяцев получено в этом году из ${max}',
+		other: '${n} месяца получено в этом году из ${max}',
+	);
+}
+
+// Path: invite.field
+class _Translations$invite$field$ru extends Translations$invite$field$fr {
+	_Translations$invite$field$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Кто тебя пригласил?';
+	@override String get hint => 'его ник, например paul.ngono';
+	@override String found({required Object name}) => 'Приглашение от ${name}';
+	@override String get unknown => 'Ник не найден';
+	@override String disciple({required Object name}) => '${name} становится моим наставником · будет видеть мои отчёты';
+	@override String request({required Object name}) => '${name} получит твой запрос.';
 }
 
 // Path: games.journey
@@ -5112,6 +5912,42 @@ class _Translations$bible$v2$aroundPage$ru extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'Повторить';
 	@override String get learn => 'Выучить наизусть';
+}
+
+// Path: finances.wisdom.themes
+class _Translations$finances$wisdom$themes$ru extends Translations$finances$wisdom$themes$fr {
+	_Translations$finances$wisdom$themes$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get all => 'Все';
+	@override String get heart => 'Сердце';
+	@override String get give => 'Давать';
+	@override String get save => 'Копить';
+	@override String get spend => 'Тратить';
+	@override String get debt => 'Долги';
+}
+
+// Path: finances.export.doc
+class _Translations$finances$export$doc$ru extends Translations$finances$export$doc$fr {
+	_Translations$finances$export$doc$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Финансовый баланс';
+	@override String get summary => 'Сводка';
+	@override String get ztf => 'Лист ZTF · Финансы';
+	@override String get plan => 'План и факт';
+	@override String get byEnvelope => 'Расходы по конвертам';
+	@override String get savingsDebts => 'Сбережения и долги';
+	@override String get debtsRepaid => 'Погашено за период';
+	@override String get byMonth => 'По месяцам';
+	@override String get monthColumn => 'Месяц';
+	@override String get total => 'Итого';
+	@override String get kind => 'Тип';
+	@override String get detail => 'Подробности';
 }
 
 // Path: journey.steps.firstReport
@@ -5753,6 +6589,8 @@ extension on TranslationsRu {
 			'app.tagline' => 'Расти вместе с нами каждый день.',
 			'app.languageName' => 'Русский',
 			'app.shareInvite' => ({required Object url}) => 'Скачай приложение CMFI Connect: ${url}',
+			'app.shareOnApp' => ({required Object what}) => '${what} в CMFI Connect',
+			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
 			'common.retry' => 'Повторить',
 			'common.cancel' => 'Отмена',
 			'common.save' => 'Сохранить',
@@ -5958,6 +6796,24 @@ extension on TranslationsRu {
 			'nav.bible' => 'Библия',
 			'nav.games' => 'Игры',
 			'nav.menu' => 'Я',
+			'globalSearch.open' => 'Поиск',
+			'globalSearch.hint' => 'Гимн, стих, учение…',
+			'globalSearch.tip' => 'Ищи по всему приложению: гимны, Библия, учения, документы, мероприятия, молитвенные нужды и страницы.',
+			'globalSearch.recent' => 'Недавние запросы',
+			'globalSearch.clearRecent' => 'Очистить всё',
+			'globalSearch.removeRecent' => ({required Object query}) => 'Удалить «${query}»',
+			'globalSearch.all' => 'Все',
+			'globalSearch.kinds.pages' => 'Страницы',
+			'globalSearch.kinds.bible' => 'Библия',
+			'globalSearch.kinds.hymns' => 'Гимны',
+			'globalSearch.kinds.teachings' => 'Учения',
+			'globalSearch.kinds.documents' => 'Документы',
+			'globalSearch.kinds.events' => 'Мероприятия',
+			'globalSearch.kinds.prayer' => 'Молитвенные нужды',
+			'globalSearch.seeAll' => 'Показать все',
+			'globalSearch.none' => ({required Object query}) => 'По запросу «${query}» ничего не найдено.',
+			'globalSearch.offline' => 'Нет сети: эта часть вернётся, когда появится связь.',
+			'globalSearch.offlineKept' => 'Нет сети: только скачанные проповеди.',
 			'home.greeting' => ({required Object name}) => 'Привет, ${name}',
 			'home.greetingNoName' => 'Привет',
 			'home.progress' => ({required Object filled, required Object total}) => '${filled} из ${total}',
@@ -6241,6 +7097,8 @@ extension on TranslationsRu {
 			'newItem.measuresKept' => 'То, что он измеряет, не меняется: уже заполненные дни это сохраняют.',
 			'more.title' => 'Ещё',
 			'more.editProfile' => 'Изменить профиль',
+			_ => null,
+		} ?? switch (path) {
 			'more.community' => 'Община',
 			'more.events' => 'Мероприятия',
 			'more.reports' => 'Отчёт',
@@ -6261,8 +7119,8 @@ extension on TranslationsRu {
 			'more.logoutPendingTitle' => 'Дни ещё не отправлены',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} день, сохранённый без сети, ещё не отправлен. Если выйти сейчас, он будет потерян.', few: '${n} дня, сохранённые без сети, ещё не отправлены. Если выйти сейчас, они будут потеряны.', many: '${n} дней, сохранённых без сети, ещё не отправлены. Если выйти сейчас, они будут потеряны.', other: '${n} дня, сохранённые без сети, ещё не отправлены. Если выйти сейчас, они будут потеряны.', ), 
 			'more.logoutAnyway' => 'Всё равно выйти',
-			_ => null,
-		} ?? switch (path) {
+			'more.logoutSyncTitle' => 'Ещё не сохранено в аккаунте',
+			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} изменение (Библия, размышления…) ещё не сохранено в твоём аккаунте. Оно будет отправлено, когда ты снова войдёшь на этом телефоне.', few: '${n} изменения (Библия, размышления…) ещё не сохранены в твоём аккаунте. Они будут отправлены, когда ты снова войдёшь на этом телефоне.', many: '${n} изменений (Библия, размышления…) ещё не сохранены в твоём аккаунте. Они будут отправлены, когда ты снова войдёшь на этом телефоне.', other: '${n} изменения (Библия, размышления…) ещё не сохранены в твоём аккаунте. Они будут отправлены, когда ты снова войдёшь на этом телефоне.', ), 
 			'more.admin' => 'Администрирование',
 			'more.staff' => 'Команда и роли',
 			'more.manageEvents' => 'Управление мероприятиями',
@@ -6326,6 +7184,10 @@ extension on TranslationsRu {
 			'authorities.makeMakerText' => ({required Object name}) => '${name} получит уведомление.',
 			'authorities.makeMakerTextFormer' => ({required Object name, required Object former}) => '${name} получит уведомление. ${former} останется среди твоих руководителей.',
 			'authorities.madeMaker' => ({required Object name}) => '${name} теперь твой наставник.',
+			'authorities.financeSharing.title' => 'Делиться финансовой сводкой',
+			'authorities.financeSharing.help' => ({required Object name}) => '${name} видит сводку твоего месяца в процентах и в виде «да» или «нет»: никогда не суммы, не расходы и не кредиторов.',
+			'authorities.financeSharing.on' => ({required Object name}) => 'Твоя финансовая сводка доступна ${name}.',
+			'authorities.financeSharing.off' => ({required Object name}) => '${name} больше не видит твою финансовую сводку.',
 			'members.username' => 'Ник',
 			'members.usernameHint' => 'imya.familiya',
 			'members.usernameHelp' => 'По нему тебя найдут другие участники.',
@@ -6440,6 +7302,13 @@ extension on TranslationsRu {
 			'hymns.lyrics.shareText' => 'Поделиться текстом',
 			'hymns.lyrics.copy' => 'Копировать',
 			'hymns.lyrics.reference' => ({required Object number, required Object title}) => '— Гимн ${number}, ${title}',
+			'hymns.audio.listen' => 'Слушать этот гимн',
+			'hymns.audio.pause' => 'Пауза',
+			'hymns.audio.resume' => 'Продолжить',
+			'hymns.audio.stop' => 'Остановить',
+			'hymns.audio.offline' => 'Этот гимн пока нельзя послушать без сети. После первого прослушивания он остаётся на твоём телефоне.',
+			'hymns.audio.hasAudio' => 'Можно послушать',
+			'hymns.audio.nowPlaying' => 'Сейчас звучит',
 			'comingSoon.badge' => 'Скоро',
 			'comingSoon.backHome' => 'На главную',
 			'events.title' => 'Мероприятия',
@@ -6742,6 +7611,8 @@ extension on TranslationsRu {
 			'premium.end.dayTitle' => 'Твой Premium закончится завтра',
 			'premium.end.dayBody' => 'Продли сейчас, чтобы ничего не потерять: новый период добавится в конце.',
 			'premium.end.renewTitle' => 'Твой Premium скоро продлится',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => '${date} на твой телефон придёт запрос на оплату: подтверди его PIN-кодом, чтобы продолжить.',
 			'premium.nudge.title' => 'Сохраняй след своего пути',
 			'premium.nudge.text' => 'Твой год с Богом, динамика целей и виджет на главном экране.',
@@ -6775,8 +7646,6 @@ extension on TranslationsRu {
 			'premium.welcome.statsText' => 'Их динамика неделя за неделей.',
 			'premium.welcome.offlineText' => 'Слушай проповеди где угодно.',
 			'premium.welcome.supportText' => 'Приложение живёт и растёт для всей общины.',
-			_ => null,
-		} ?? switch (path) {
 			'homeWidget.title' => 'Сегодня',
 			'homeWidget.done' => 'Готово',
 			'homeWidget.todo' => 'Заполнить',
@@ -7186,9 +8055,34 @@ extension on TranslationsRu {
 			'verses.photoN' => ({required Object n}) => 'Картинка ${n}',
 			'verses.colorN' => ({required Object n}) => 'Цвет ${n}',
 			'verses.ownPhoto' => 'Твоё фото',
+			'verses.youversionImages' => 'Картинки YouVersion',
+			'verses.youversionImage' => 'Картинка YouVersion',
+			'verses.youversionImageN' => ({required Object n}) => 'Картинка YouVersion ${n}',
 			'verses.style' => 'Стиль',
 			'verses.styleQuote' => 'Цитата',
 			'verses.styleCard' => 'Карточка',
+			'bibleStudy.study' => 'Изучение',
+			'bibleStudy.studyOf' => ({required Object passage}) => 'Изучение · ${passage}',
+			'bibleStudy.dictionary' => 'Словарь',
+			'bibleStudy.original' => 'Греческий и иврит',
+			'bibleStudy.dictionaryTitle' => 'Библейский словарь',
+			'bibleStudy.dictionaryHint' => 'Человек, место, слово…',
+			'bibleStudy.dictionaryTip' => 'Найди человека, место или слово из Библии: Авраам, Иерусалим, благодать…',
+			'bibleStudy.dictionaryNone' => ({required Object query}) => 'В словаре нет ничего по запросу «${query}».',
+			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Библейский словарь: «${word}»',
+			'bibleStudy.noEntries' => 'В словаре нет статей об этих стихах.',
+			'bibleStudy.inEnglish' => 'Пока статьи только на английском.',
+			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, общественное достояние), через Theographic Bible Metadata (CC BY-SA 4.0)',
+			'bibleStudy.hebrew' => 'Иврит',
+			'bibleStudy.greek' => 'Греческий',
+			'bibleStudy.verseIn' => ({required Object n, required Object language}) => 'Стих ${n} · ${language}',
+			'bibleStudy.noOriginal' => 'Для этого стиха нет оригинального текста.',
+			'bibleStudy.tapWord' => 'Нажми на слово, чтобы увидеть его значение.',
+			'bibleStudy.glossesInEnglish' => 'Подстрочный перевод и определения — на английском.',
+			'bibleStudy.originalSource' => 'Оригинальный текст и разбор: Berean Interlinear Bible (общественное достояние)',
+			'bibleStudy.strong' => ({required Object number}) => 'Стронг ${number}',
+			'bibleStudy.lexiconMissing' => 'В лексиконе нет статьи об этом слове.',
+			'bibleStudy.lexiconSource' => 'Лексикон: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)',
 			'bible.title' => 'Библия',
 			'bible.books' => 'Книги',
 			'bible.oldTestament' => 'Ветхий Завет',
@@ -7204,6 +8098,9 @@ extension on TranslationsRu {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} стих', few: '${n} стиха', many: '${n} стихов', other: '${n} стиха', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Первые ${n} стихов',
 			'bible.searchNeedsDownload' => 'Чтобы искать слова по всей Библии, скачай её. Отрывок можно ввести и сейчас: «Иоанна 3:16».',
+			'bible.searchThemes' => 'На эту тему',
+			'bible.searchWords' => 'С этими словами',
+			'bible.searchThemesAll' => 'Показать все',
 			'bible.open' => ({required Object reference}) => 'Открыть ${reference}',
 			'bible.previous' => 'Предыдущая глава',
 			'bible.next' => 'Следующая глава',
@@ -7228,6 +8125,8 @@ extension on TranslationsRu {
 			'bible.highlights' => 'Выделенные',
 			'bible.noFavorites' => 'Коснись стиха, затем «Добавить в Мои стихи», чтобы найти его здесь.',
 			'bible.noHighlights' => 'Коснись стиха, затем цвета, чтобы выделить его.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.tapHint' => 'Коснись стиха, чтобы выделить, сохранить, скопировать или поделиться им.',
 			'bible.highlight' => ({required Object color}) => 'Выделить: ${color}',
 			'bible.colors.yellow' => 'жёлтый',
@@ -7289,8 +8188,6 @@ extension on TranslationsRu {
 			'bible.listen.previousChapter' => 'Предыдущая глава',
 			'bible.listen.nextChapter' => 'Следующая глава',
 			'bible.listen.play' => 'Слушать',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.pause' => 'Пауза',
 			'bible.listen.creditHint' => 'Открыть сайт Trésorsonore',
 			'bible.listen.progress' => 'Ход главы',
@@ -7533,6 +8430,12 @@ extension on TranslationsRu {
 			'disciples.withGoals' => ({required Object items, required Object percent}) => '${items} · цели ${percent} %',
 			'disciples.noReportDay' => ({required Object date}) => '${date} · нет отчёта',
 			'disciples.noReportDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} день без отчёта', few: '${n} дня без отчёта', many: '${n} дней без отчёта', other: '${n} дня без отчёта', ), 
+			'disciples.finances.title' => 'Финансы за месяц',
+			'disciples.finances.commitments' => ({required Object list}) => 'Обязательства: ${list}',
+			'disciples.finances.budget' => 'бюджет',
+			'disciples.finances.tithe' => 'десятина',
+			'disciples.finances.offering' => 'пожертвование',
+			'disciples.finances.separator' => ', ',
 			'weekStory.title' => 'Твоя неделя с Богом',
 			'weekStory.range' => ({required Object from, required Object to}) => 'С ${from} по ${to}',
 			'weekStory.intro' => 'Вспомни, что ты пережил с Господом на этой неделе.',
@@ -7597,6 +8500,14 @@ extension on TranslationsRu {
 			'yearStory.goalsLead' => 'Твои цели',
 			'yearStory.goalsReached' => 'достигнуты в среднем',
 			'yearStory.bestMonth' => ({required Object month, required Object percent}) => 'Твой лучший месяц: ${month} · ${percent}',
+			'yearStory.yearWordLead' => 'Твоё слово года',
+			'yearStory.yearWords.faithfulness' => 'Верность',
+			'yearStory.yearWords.prayer' => 'Молитва',
+			'yearStory.yearWords.word' => 'Слово',
+			'yearStory.yearWords.consecration' => 'Посвящение',
+			'yearStory.yearWords.perseverance' => 'Стойкость',
+			'yearStory.yearWords.beginning' => 'Новое начало',
+			'yearStory.yearWordGoals' => ({required Object percent}) => 'Достигнуто ${percent} твоих целей',
 			'yearStory.summaryTitle' => 'Мой год с Богом',
 			'yearStory.statDays' => 'дней заполнено',
 			'yearStory.statStreak' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: 'день подряд — твой рекорд', few: 'дня подряд — твой рекорд', many: 'дней подряд — твой рекорд', other: 'дня подряд — твой рекорд', ), 
@@ -7728,6 +8639,8 @@ extension on TranslationsRu {
 			'biblePlan.customDays' => 'Число дней',
 			'biblePlan.customDaysHint' => 'От 1 до 730 дней',
 			'biblePlan.endsOn' => ({required Object date}) => 'Окончание: ${date}',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'План начнётся ${date}.',
 			'biblePlan.start' => 'Начать план',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => 'День ${day} из ${total}',
@@ -7795,16 +8708,16 @@ extension on TranslationsRu {
 			'teachings.minutes' => ({required Object n}) => '${n} мин',
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} ч ${m}',
 			'teachings.left' => ({required Object time}) => 'Осталось ${time}',
+			'teachings.fresh' => 'Новое',
 			'teachings.nowPlaying' => 'Сейчас играет',
 			'teachings.resume' => 'Продолжить',
 			'teachings.editions' => 'Выпуски',
 			'teachings.allOfCategory' => 'Все проповеди',
 			'teachings.backToShelves' => ({required Object name}) => 'Назад к разделам «${name}»',
+			'teachings.shelvesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} раздел', few: '${n} раздела', many: '${n} разделов', other: '${n} раздела', ), 
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} выпуск', few: '${n} выпуска', many: '${n} выпусков', other: '${n} выпуска', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: 'Смотреть ${n} проповедь: ${name}', few: 'Смотреть все ${n} проповеди: ${name}', many: 'Смотреть все ${n} проповедей: ${name}', other: 'Смотреть все ${n} проповеди: ${name}', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: 'Ещё ${n} проповедь вне этого выпуска', few: 'Ещё ${n} проповеди вне этого выпуска', many: 'Ещё ${n} проповедей вне этого выпуска', other: 'Ещё ${n} проповеди вне этого выпуска', ), 
-			_ => null,
-		} ?? switch (path) {
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: 'Скачать ${n} проповедь', few: 'Скачать ${n} проповеди', many: 'Скачать ${n} проповедей', other: 'Скачать ${n} проповеди', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: 'Скачать недостающую ${n} проповедь', few: 'Скачать недостающие ${n} проповеди', many: 'Скачать недостающие ${n} проповедей', other: 'Скачать недостающие ${n} проповеди', ), 
 			'teachings.batchTitle' => 'Сохранить на телефоне?',
@@ -7814,6 +8727,10 @@ extension on TranslationsRu {
 			'teachings.batchStop' => 'Остановить',
 			'teachings.batchKept' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} проповедь на твоём телефоне', few: 'Все ${n} проповеди на твоём телефоне', many: 'Все ${n} проповедей на твоём телефоне', other: 'Все ${n} проповеди на твоём телефоне', ), 
 			'teachings.batchRemove' => 'Удалить',
+			'teachings.batchShort' => 'Скачать',
+			'teachings.batchShortProgress' => ({required Object done, required Object total}) => '${done} / ${total}',
+			'teachings.batchOffline' => 'Нет сети',
+			'teachings.batchBusy' => 'Уже идёт другая загрузка',
 			'teachings.batchRemoveTitle' => 'Удалить эти проповеди с телефона?',
 			'teachings.batchRemoveText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: 'Её нельзя будет слушать без сети. Ты сможешь скачать её снова.', few: 'Эти ${n} проповеди нельзя будет слушать без сети. Ты сможешь скачать их снова.', many: 'Эти ${n} проповедей нельзя будет слушать без сети. Ты сможешь скачать их снова.', other: 'Эти ${n} проповеди нельзя будет слушать без сети. Ты сможешь скачать их снова.', ), 
 			'teachings.sizeMb' => ({required Object n}) => '${n} МБ',
@@ -7850,6 +8767,7 @@ extension on TranslationsRu {
 			'meditation.kept' => 'Размышление сохранено',
 			'meditation.undone' => 'Убрано из твоего отчёта',
 			'meditation.empty' => 'Здесь появятся твои размышления.',
+			'meditation.openInBible' => 'Открыть в Библии',
 			'memorize.title' => 'Заучивание',
 			'memorize.subtitle' => 'Сокрой Слово в своём сердце',
 			'memorize.toReview' => 'Повторить',
@@ -7976,6 +8894,431 @@ extension on TranslationsRu {
 			'souls.prayerTitle' => 'Помолись за душу',
 			'souls.prayerBody' => 'Удели минуту, чтобы помолиться за человека дня.',
 			'souls.prayerChannel' => 'Молитва за души',
+			'finances.reminderTitle' => 'Твой финансовый итог',
+			'finances.reminderBody' => 'Месяц подходит к концу: удели две минуты, чтобы подвести его итог перед Богом.',
+			'finances.reminderChannel' => 'Ежемесячный финансовый итог',
+			'finances.title' => 'Мои финансы',
+			'finances.moreSubtitle' => 'Десятина, бюджет, сбережения и долги',
+			'finances.stepOf' => ({required Object n, required Object total}) => 'Шаг ${n} из ${total}',
+			'finances.next' => 'Далее',
+			'finances.commit' => 'Я обязуюсь',
+			'finances.committed' => 'Твои обязательства сохранены. Да укрепит тебя Бог!',
+			'finances.stepGive' => 'Давать Богу',
+			'finances.giveIntro' => 'Я возвращаю Богу то, что принадлежит Ему, со всех моих доходов.',
+			'finances.tithe' => 'Я отдаю десятину',
+			'finances.titheHint' => '10% всех моих доходов',
+			'finances.offering' => 'Я добавляю пожертвование',
+			'finances.offeringHint' => 'Сверх десятины, как Бог положит мне на сердце',
+			'finances.verseGive' => '«Принесите все десятины в дом хранилища… и хотя в этом испытайте Меня, говорит Господь Саваоф».',
+			'finances.verseGiveRef' => 'Малахия 3:10',
+			'finances.stepSave' => 'Сбережения',
+			'finances.saveIntro' => 'Я откладываю часть каждого дохода.',
+			'finances.hasSavings' => 'У меня уже есть сбережения',
+			'finances.savingsStart' => 'Сумма сбережений на сегодня',
+			'finances.savingsTarget' => 'Доля доходов, которую откладывать',
+			'finances.noTarget' => 'Пока нет',
+			'finances.verseSave' => '«Вожделенное сокровище и тук — в доме мудрого; а глупый человек расточает их».',
+			'finances.verseSaveRef' => 'Притчи 21:20',
+			'finances.stepDebts' => 'Долги',
+			'finances.debtsIntro' => 'Я выхожу из долгов, один за другим, начиная с самого маленького.',
+			'finances.inDebt' => 'Сейчас у меня есть долги',
+			'finances.verseDebts' => '«Не оставайтесь должными никому ничем, кроме взаимной любви».',
+			'finances.verseDebtsRef' => 'Римлянам 13:8',
+			'finances.stepBudget' => 'Бюджет и валюта',
+			'finances.budgetIntro' => 'Каждый месяц я планирую, что потрачу, конверт за конвертом.',
+			'finances.budget' => 'Я веду бюджет каждый месяц',
+			'finances.currency' => 'Валюта',
+			'finances.currencyHint' => 'Её нельзя будет изменить после того, как ты запишешь первые суммы.',
+			'finances.invalidAmount' => 'Введи корректную сумму.',
+			'finances.envelopes.housing' => 'Жильё',
+			'finances.envelopes.food' => 'Питание',
+			'finances.envelopes.transport' => 'Транспорт',
+			'finances.envelopes.health' => 'Здоровье',
+			'finances.envelopes.family' => 'Семья',
+			'finances.envelopes.education' => 'Образование',
+			'finances.envelopes.other' => 'Другое',
+			'finances.envelopes.utilities' => 'Счета',
+			'finances.envelopes.leisure' => 'Досуг',
+			'finances.percent' => ({required Object n}) => '${n}%',
+			'finances.income' => 'Доходы',
+			'finances.titheDue' => 'Десятина к отдаче в этом месяце',
+			'finances.titheAhead' => 'Десятина: с опережением',
+			'finances.titheGiven' => 'Десятина отдана',
+			'finances.offeringGiven' => 'Пожертвование',
+			'finances.faithful' => 'Верен в десятине',
+			'finances.left' => ({required Object amount}) => 'Осталось ${amount}',
+			'finances.over' => ({required Object amount}) => 'Превышено на ${amount}',
+			'finances.plannedTitle' => ({required Object name}) => 'Запланировано на «${name}»',
+			'finances.plannedLabel' => 'Сумма, запланированная на этот месяц',
+			'finances.addEnvelope' => 'Добавить конверт',
+			'finances.envelopeName' => 'Название конверта',
+			'finances.savingsTitle' => 'Сбережения',
+			'finances.savedThisMonth' => ({required Object percent}) => '${percent} твоих доходов в этом месяце',
+			'finances.savingsGoal' => ({required Object percent}) => 'Цель: ${percent}',
+			'finances.savingsBalance' => 'Всего отложено',
+			'finances.entriesTitle' => 'Записи',
+			'finances.noEntries' => 'В этом месяце записей нет. Нажми +, чтобы записать доход, десятину или расход.',
+			'finances.addEntry' => 'Добавить запись',
+			'finances.editEntry' => 'Изменить запись',
+			'finances.amount' => 'Сумма',
+			'finances.day' => 'День',
+			'finances.envelope' => 'Конверт',
+			'finances.note' => 'Заметка (необязательно)',
+			'finances.deleteEntry' => 'Удалить',
+			'finances.deleteConfirm' => 'Удалить эту запись?',
+			'finances.deleted' => 'Запись удалена',
+			'finances.added' => 'Записано!',
+			'finances.hide' => 'Скрыть суммы',
+			'finances.show' => 'Показать суммы',
+			'finances.lock' => ({required Object method}) => 'Блокировать с помощью ${method}',
+			'finances.lockedTitle' => 'Твои финансы заблокированы',
+			'finances.unlock' => 'Разблокировать',
+			'finances.unlockReason' => 'Открыть твои финансы',
+			'finances.reminder' => 'Напоминание об итоге в конце месяца',
+			'finances.commitments' => 'Мои обязательства',
+			'finances.previousMonth' => 'Предыдущий месяц',
+			'finances.nextMonth' => 'Следующий месяц',
+			'finances.noEnvelope' => 'Сначала добавь конверт.',
+			'finances.kinds.income' => 'Доход',
+			'finances.kinds.tithe' => 'Десятина',
+			'finances.kinds.offering' => 'Пожертвование',
+			'finances.kinds.expense' => 'Расход',
+			'finances.kinds.saving' => 'Сбережения',
+			'finances.kinds.withdrawal' => 'Снятие',
+			'finances.debtsTitle' => 'Долги',
+			'finances.debtsLeft' => 'Осталось вернуть',
+			'finances.nextDebt' => ({required Object name}) => 'Следующий к погашению: ${name}',
+			'finances.noDebts' => 'Долгов не записано. Да хранит тебя Бог свободным!',
+			'finances.addDebt' => 'Добавить долг',
+			'finances.editDebt' => 'Изменить долг',
+			'finances.creditor' => 'Кому должен',
+			'finances.debtAmount' => 'Сумма займа',
+			'finances.startedOn' => 'С',
+			'finances.dueOn' => 'Вернуть до',
+			'finances.noDueOn' => 'Без срока',
+			'finances.debtNote' => 'Заметка (необязательно)',
+			'finances.deleteDebt' => 'Удалить долг',
+			'finances.deleteDebtConfirm' => 'Удалить этот долг и его погашения?',
+			'finances.debtSaved' => 'Долг сохранён',
+			'finances.pay' => 'Записать погашение',
+			'finances.payTitle' => ({required Object name}) => 'Погашение для ${name}',
+			'finances.payLabel' => 'Возвращённая сумма',
+			'finances.paid' => ({required Object paid, required Object amount}) => 'Возвращено ${paid} из ${amount}',
+			'finances.debtLeft' => ({required Object amount}) => 'Осталось ${amount}',
+			'finances.dueBy' => ({required Object date}) => 'До ${date}',
+			'finances.closedDebts' => ({required Object n}) => 'Погашенные (${n})',
+			'finances.debtClosed' => 'Долг погашен! Слава Богу 🎉',
+			'finances.tooLarge' => 'Это больше, чем осталось вернуть.',
+			'finances.stepsTitle' => '6 шагов к свободе от долгов',
+			'finances.stepsDone' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} шаг из 6', few: '${n} шага из 6', many: '${n} шагов из 6', other: '${n} шага из 6', ), 
+			'finances.debtSteps.list' => 'Составить список всех моих долгов',
+			'finances.debtSteps.pray' => 'Помолиться о каждом',
+			'finances.debtSteps.repent' => 'Покаяться в том, что меня к этому привело',
+			'finances.debtSteps.means' => 'Молиться о средствах для погашения',
+			'finances.debtSteps.plan' => 'Спланировать погашения',
+			'finances.debtSteps.repay' => 'Возвращать долги один за другим',
+			'finances.flowTitle' => 'Приход и расход',
+			'finances.flowIn' => 'Приход',
+			'finances.flowOut' => 'Расход',
+			'finances.flowGiven' => 'Отдано Богу',
+			'finances.flowSpent' => 'Потрачено',
+			'finances.flowSaved' => 'Отложено',
+			'finances.flowBalance' => 'Остаток за месяц',
+			'finances.flowOver' => 'В этом месяце ушло больше, чем пришло.',
+			'finances.flowPlanned' => ({required Object amount}) => 'из ${amount} по плану',
+			'finances.flowPlanHint' => 'Твой план резервирует суммы, но ничего не записывает: нажми на строку в «Мой план на месяц», чтобы записать, что ты отдал, потратил или отложил.',
+			'finances.flowTrend' => 'Последние месяцы',
+			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: приход ${incoming}, расход ${outgoing}',
+			'finances.titheDoneTitle' => 'Вся десятина отдана!',
+			'finances.amen' => 'Аминь',
+			'finances.report.title' => ({required Object month}) => 'Итоги: ${month}',
+			'finances.report.textTitle' => ({required Object month}) => 'Мои финансовые итоги · ${month}',
+			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
+			'finances.report.given' => 'Отдано Богу',
+			'finances.report.faithful' => 'Верен в десятине',
+			'finances.report.offering' => 'Пожертвование',
+			'finances.report.savings' => 'Сбережения',
+			'finances.report.debts' => 'Долги',
+			'finances.report.budget' => 'Бюджет соблюдён',
+			'finances.report.yes' => 'да',
+			'finances.report.no' => 'нет',
+			'finances.report.noIncome' => 'нет доходов',
+			'finances.report.noBudget' => 'нет бюджета',
+			'finances.report.savedYes' => ({required Object percent}) => 'да (${percent})',
+			'finances.report.debtsDown' => 'уменьшаются',
+			'finances.report.debtsSame' => 'в этом месяце погашений не было',
+			'finances.report.noDebt' => 'нет долгов',
+			'finances.report.income' => 'Доходы',
+			'finances.report.tithe' => 'Десятина',
+			'finances.report.saved' => 'Отложено',
+			'finances.report.withAmounts' => 'Включить суммы',
+			'finances.report.withAmountsHint' => 'Если выключено, передаются только проценты и «да» или «нет».',
+			'finances.report.share' => 'Поделиться',
+			'finances.report.asImage' => 'Картинкой',
+			'finances.report.asText' => 'Текстом',
+			'finances.report.brand' => 'CMFI Connect · Мои финансы',
+			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} погашен', few: '${n} погашено', many: '${n} погашено', other: '${n} погашено', ), 
+			'finances.seeReport' => 'Посмотреть итоги месяца',
+			'finances.wisdom.title' => 'Финансовая мудрость',
+			'finances.wisdom.intro' => 'Проверенные принципы из Библии и от великих авторов, пересказанные своими словами: чтобы верно давать, копить, выходить из долгов и хорошо управлять.',
+			'finances.wisdom.today' => 'Принцип дня',
+			'finances.wisdom.todayLine' => ({required Object title}) => 'Сегодня: ${title}',
+			'finances.wisdom.themes.all' => 'Все',
+			'finances.wisdom.themes.heart' => 'Сердце',
+			'finances.wisdom.themes.give' => 'Давать',
+			'finances.wisdom.themes.save' => 'Копить',
+			'finances.wisdom.themes.spend' => 'Тратить',
+			'finances.wisdom.themes.debt' => 'Долги',
+			'finances.wisdom.inspiredBy' => ({required Object author}) => 'По мотивам: ${author}',
+			'finances.wisdom.inApp' => 'В приложении',
+			'finances.wisdom.source' => 'Стихи: Синодальный перевод',
+			'finances.wisdom.titles.0' => 'Всё принадлежит Богу',
+			'finances.wisdom.titles.1' => 'Бог на первом месте',
+			'finances.wisdom.titles.2' => 'Давать с радостью',
+			'finances.wisdom.titles.3' => 'Откладывать сразу после Бога',
+			'finances.wisdom.titles.4' => 'Подушка на непредвиденное',
+			'finances.wisdom.titles.5' => 'Маленькие суммы складываются',
+			'finances.wisdom.titles.6' => 'У каждой монеты своя задача',
+			'finances.wisdom.titles.7' => 'Жить скромнее своих возможностей',
+			'finances.wisdom.titles.8' => 'Никаких новых долгов',
+			'finances.wisdom.titles.9' => 'Снежный ком',
+			'finances.wisdom.titles.10' => 'Довольство',
+			'finances.wisdom.titles.11' => 'Зарабатывать, копить, давать',
+			'finances.wisdom.texts.0' => 'Твои деньги тебе не принадлежат: ты ими управляешь. То, что ты зарабатываешь, доверено тебе Богом, и каждый расход — это решение, принятое от Его имени. Бережно управлять ими — уже поклонение.',
+			'finances.wisdom.texts.1' => 'В день, когда приходит доход, сначала отложи десятину — до аренды, до покупок. То, что мы отдаём первым, показывает, кому мы доверяем; то, что отдаём из остатков, часто так и не находится.',
+			'finances.wisdom.texts.2' => 'Бог смотрит больше на сердце, чем на сумму. Р. Г. Летурно, американский промышленник, в итоге отдавал 90% своих доходов; он любил говорить, что Божья лопата больше его собственной. Давай щедро, как сеют.',
+			'finances.wisdom.texts.3' => 'Первый секрет «Самого богатого человека в Вавилоне»: часть всего, что ты зарабатываешь, должна оставаться у тебя. После Бога откладывай постоянную долю каждого дохода, прежде чем тратить. То, что остаётся, тратится; то, что отложено, растёт.',
+			'finances.wisdom.texts.4' => 'Поломка, болезнь, похороны: непредвиденное приходит всегда. Понемногу отложи расходы на один месяц, потом на три. С такой подушкой непредвиденное больше не превращается в долг.',
+			'finances.wisdom.texts.5' => '«Остерегайтесь мелких расходов: маленькая течь потопит большой корабль», — писал Бенджамин Франклин. Кофе каждый день, ненужная подписка… и наоборот, небольшая сумма, отложенная каждую неделю. И то и другое складывается.',
+			'finances.wisdom.texts.6' => 'Перед началом месяца дай каждой монете задачу: десятина, сбережения, жильё, питание… пока ничего не останется без назначения. Бюджет — не тюрьма: это решение, принятое заранее, на трезвую голову.',
+			'finances.wisdom.texts.7' => 'Большинство состоятельных людей живут проще, чем можно подумать: долгое время тратят меньше, чем зарабатывают, не стараясь произвести впечатление. Равняй свой образ жизни не на других, а на то, что ты получил.',
+			'finances.wisdom.texts.8' => 'Должник работает на заимодавца. Начни с того, чтобы не добавлять долгов: никаких новых кредитов, никаких покупок с оплатой потом. Из ямы не выбраться, копая глубже.',
+			'finances.wisdom.texts.9' => 'Составь список долгов от самого маленького к самому большому. По всем плати минимум, а всё остальное — в самый маленький. Когда он погашен, добавь то, что отдавал ему, к следующему: снежный ком растёт, и каждая победа ободряет к следующей.',
+			'finances.wisdom.texts.10' => 'Довольство — это не иметь всё, а быть в мире с тем, что Бог даёт сегодня. Джеремайя Берроуз называл его «редкой драгоценностью»: оно освобождает от покупок, обещающих счастье, и защищает от долгов, которые его крадут.',
+			'finances.wisdom.texts.11' => 'Джон Уэсли свёл обращение с деньгами к трём правилам: зарабатывай сколько можешь, честно; сберегай сколько можешь, без расточительства; отдавай сколько можешь. Усердный труд питает два других правила.',
+			'finances.wisdom.practices.0' => 'Записывай каждую операцию: это твой отчёт управителя.',
+			'finances.wisdom.practices.1' => 'Как только записан доход, появляется десятина к отдаче: отдай её прежде всего остального.',
+			'finances.wisdom.practices.2' => 'Записывай и пожертвования: они учитываются в итогах месяца.',
+			'finances.wisdom.practices.3' => 'Задай цель сбережений в «Мои обязательства» и записывай каждую отложенную сумму как «Сбережения».',
+			'finances.wisdom.practices.4' => 'Сделай эту подушку своими первыми сбережениями и трогай её только в настоящей беде («Снятие»).',
+			'finances.wisdom.practices.5' => 'Посмотри на «Потрачено» в «Приход и расход»: мелкие строки складываются в крупные суммы.',
+			'finances.wisdom.practices.6' => 'В начале месяца назначь сумму каждому конверту; следующий месяц их перенимает.',
+			'finances.wisdom.practices.7' => 'Держи «Остаток за месяц» выше нуля.',
+			'finances.wisdom.practices.8' => 'В «Долгах» отметь первый из 6 шагов: «Составить список всех моих долгов».',
+			'finances.wisdom.practices.9' => 'В «Долгах» самый маленький идёт первым: записывай каждое погашение.',
+			'finances.wisdom.practices.10' => 'Перед покупкой, которой нет ни в одном конверте, подожди день и помолись.',
+			'finances.wisdom.practices.11' => 'Каждый месяц открывай свои итоги: давать, копить и тратить — на одной странице.',
+			'finances.wisdom.verses.0' => '«Господня земля и что наполняет её, вселенная и всё живущее в ней».',
+			'finances.wisdom.verses.1' => '«Чти Господа от имения твоего и от начатков всех прибытков твоих…»',
+			'finances.wisdom.verses.2' => '«Каждый уделяй по расположению сердца, не с огорчением и не с принуждением; ибо доброхотно дающего любит Бог».',
+			'finances.wisdom.verses.3' => '«Вожделенное сокровище и тук — в доме мудрого; а глупый человек расточает их».',
+			'finances.wisdom.verses.4' => '«Муравьи — народ несильный, но летом заготовляют пищу свою…»',
+			'finances.wisdom.verses.5' => '«Богатство от суеты истощается, а собирающий трудами умножает его».',
+			'finances.wisdom.verses.6' => '«Ибо кто из вас, желая построить башню, не сядет прежде и не вычислит издержек, имеет ли он, что нужно для совершения её?»',
+			'finances.wisdom.verses.7' => '«При этом сказал им: смотрите, берегитесь любостяжания, ибо жизнь человека не зависит от изобилия его имения».',
+			'finances.wisdom.verses.8' => '«Богатый господствует над бедным, и должник делается рабом заимодавца».',
+			'finances.wisdom.verses.9' => '«Нечестивый берёт взаймы и не отдаёт, а праведник милует и даёт».',
+			'finances.wisdom.verses.10' => '«Великое приобретение — быть благочестивым и довольным».',
+			'finances.wisdom.verses.11' => '«Ленивая рука делает бедным, а рука прилежных обогащает».',
+			'finances.wisdom.refs.0' => 'Псалом 23:1',
+			'finances.wisdom.refs.1' => 'Притчи 3:9',
+			'finances.wisdom.refs.2' => '2 Коринфянам 9:7',
+			'finances.wisdom.refs.3' => 'Притчи 21:20',
+			'finances.wisdom.refs.4' => 'Притчи 30:25',
+			'finances.wisdom.refs.5' => 'Притчи 13:11',
+			'finances.wisdom.refs.6' => 'Луки 14:28',
+			'finances.wisdom.refs.7' => 'Луки 12:15',
+			'finances.wisdom.refs.8' => 'Притчи 22:7',
+			'finances.wisdom.refs.9' => 'Псалом 36:21',
+			'finances.wisdom.refs.10' => '1 Тимофею 6:6',
+			'finances.wisdom.refs.11' => 'Притчи 10:4',
+			'finances.categories.housing' => 'Жильё',
+			'finances.categories.food' => 'Питание',
+			'finances.categories.transport' => 'Транспорт',
+			'finances.categories.utilities' => 'Счета',
+			'finances.categories.health' => 'Здоровье',
+			'finances.categories.education' => 'Образование и дети',
+			'finances.categories.family' => 'Семья и помощь',
+			'finances.categories.clothing' => 'Одежда',
+			'finances.categories.leisure' => 'Досуг и отдых',
+			'finances.categories.other' => 'Другое',
+			'finances.plan.title' => 'Мой план на месяц',
+			'finances.plan.noIncome' => 'Запиши свои доходы: план заполнится сам.',
+			'finances.plan.fixed' => 'фикс.',
+			'finances.plan.toGive' => ({required Object amount}) => 'Отдать: ${amount}',
+			'finances.plan.given' => 'Отдано',
+			'finances.plan.carried' => ({required Object amount}) => 'из них ${amount} перенесено',
+			'finances.plan.toSave' => ({required Object amount}) => 'Отложить: ${amount}',
+			'finances.plan.saved' => 'Отложено',
+			'finances.plan.choosePercent' => 'Выбрать процент',
+			'finances.plan.nothingPlanned' => 'На этот месяц ничего не запланировано',
+			'finances.plan.paid' => 'Оплачено',
+			_ => null,
+		} ?? switch (path) {
+			'finances.plan.unassigned' => 'Не распределено',
+			'finances.plan.overIncome' => ({required Object amount}) => 'Ты планируешь на ${amount} больше своих доходов.',
+			'finances.plan.advised' => 'Рекомендуемый план',
+			'finances.plan.aboveBenchmark' => 'Выше ориентира',
+			'finances.plan.titheToGive' => 'Отдать в этом месяце',
+			'finances.plan.planned' => 'Запланировано',
+			'finances.plan.spent' => 'Потрачено',
+			'finances.plan.left' => 'Осталось',
+			'finances.plan.note' => ({required Object amount}) => 'Записать ${amount}',
+			'finances.plan.noteAmount' => 'Записать сумму',
+			'finances.plan.editEnvelope' => 'Изменить конверт',
+			'finances.plan.changePercent' => 'Изменить процент',
+			'finances.plan.changeMonth' => 'Изменить сумму этого месяца',
+			'finances.plan.backToAuto' => 'Вернуть автоматическую сумму',
+			'finances.plan.adjustedHint' => 'Сумма изменена только на этот месяц',
+			'finances.plan.autoHint' => ({required Object percent}) => '${percent} доходов за месяц',
+			'finances.plan.fixedHint' => 'Фиксированная сумма каждый месяц',
+			'finances.plan.manualHint' => 'Вручную, месяц за месяцем',
+			'finances.plan.titheHint' => 'Всегда десятая часть твоих доходов',
+			'finances.plan.offeringTitle' => 'Твоё пожертвование',
+			'finances.plan.savingTitle' => 'Твои сбережения',
+			'finances.plan.percentLabel' => 'Процент от твоих доходов',
+			'finances.plan.percentWorth' => ({required Object amount}) => 'то есть ${amount} в этом месяце',
+			'finances.plan.percentFromGoal' => 'Предложено по твоей цели «Пожертвования» в отчёте',
+			'finances.plan.percentInvalid' => 'От 0 до 100.',
+			'finances.plan.percentSaved' => 'Процент сохранён',
+			'finances.plan.monthSaved' => 'Сумма месяца сохранена',
+			'finances.envelopeForm.menu' => ({required Object name}) => 'Параметры «${name}»',
+			'finances.envelopeForm.edit' => 'Изменить',
+			'finances.envelopeForm.remove' => 'Удалить',
+			'finances.envelopeForm.addTitle' => 'Новый конверт',
+			'finances.envelopeForm.editTitle' => 'Изменить конверт',
+			'finances.envelopeForm.nameRequired' => 'Дай конверту название.',
+			'finances.envelopeForm.category' => 'Категория',
+			'finances.envelopeForm.suggested' => 'Предложено по названию',
+			'finances.envelopeForm.share' => 'Планируется каждый месяц',
+			'finances.envelopeForm.sharePercent' => '% доходов',
+			'finances.envelopeForm.shareFixed' => 'Фиксированная сумма',
+			'finances.envelopeForm.shareManual' => 'Вручную',
+			'finances.envelopeForm.percentInvalid' => 'От 1 до 100.',
+			'finances.envelopeForm.amountLabel' => 'Сумма каждый месяц',
+			'finances.envelopeForm.manualHint' => 'Ты сам вписываешь запланированную сумму, месяц за месяцем.',
+			'finances.envelopeForm.noIncomeWorth' => 'Сумма будет каждый месяц следовать за твоими доходами.',
+			'finances.envelopeForm.archive' => 'Удалить конверт',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => 'Удалить «${name}»?',
+			'finances.envelopeForm.archiveText' => 'Уже записанные расходы остаются в своих месяцах. Конверт больше не будет предлагаться.',
+			'finances.envelopeForm.archived' => 'Конверт удалён',
+			'finances.envelopeForm.saved' => 'Конверт сохранён',
+			'finances.envelopeForm.pastHint' => 'Прошлые месяцы сохраняют то, что было запланировано.',
+			'finances.advice.benchmarkMax' => ({required Object percent}) => 'Ориентир: не больше ${percent} твоих доходов.',
+			'finances.advice.benchmarkRange' => ({required Object low, required Object high}) => 'Ориентир: от ${low} до ${high} твоих доходов.',
+			'finances.advice.benchmarkWants' => ({required Object percent}) => 'Ориентир: не больше ${percent} на все твои желания (досуг, одежда).',
+			'finances.advice.benchmarkFood' => 'Часто 10–15% доходов; больше, когда доход небольшой.',
+			'finances.advice.sourceRamsey' => 'Источник: Ramsey Solutions.',
+			'finances.advice.sourceHousing' => 'Источник: Ramsey Solutions. Свыше 30% домохозяйство считается «перегруженным расходами» (норматив HUD, США).',
+			'finances.advice.sourceWants' => 'Источник: правило 50/30/20 Э. Уоррен и А. Уоррен Тьяги, «All Your Worth» (2005).',
+			'finances.advice.sourceFood' => 'Распространённый ориентир без единого источника.',
+			'finances.advice.disclaimer' => 'Это ориентиры авторов, в основном североамериканских: приспособь их к своей реальности.',
+			'finances.advice.give' => 'Давать',
+			'finances.advice.save' => 'Копить',
+			'finances.advice.live' => 'Жить',
+			'finances.advice.benchmark' => ({required Object percent}) => 'ориентир ${percent}',
+			'finances.advice.needsWants' => ({required Object needs, required Object wants}) => 'На жизнь: ${needs} на нужды, ${wants} на желания (досуг, одежда).',
+			'finances.advice.rule503020' => 'Ориентир 50/30/20: 50% на нужды, 30% на желания, 20% на сбережения.',
+			'finances.advice.rule101080' => 'Ориентир 10 · 10 · 80: отдавать 10%, копить 10%, жить на 80%.',
+			'finances.advice.saveMore' => ({required Object percent}) => 'Ты планируешь откладывать меньше ${percent}: даже маленький шаг вперёд имеет значение.',
+			'finances.advice.understand' => 'Понять эти ориентиры',
+			'finances.advice.offerTitle' => 'Рекомендуемый план для твоих доходов?',
+			'finances.advice.offerText' => 'Твои доходы, распределённые по конвертам согласно признанным ориентирам. Перед применением можно изменить всё, что хочешь.',
+			'finances.advice.offerSee' => 'Посмотреть рекомендуемый план',
+			'finances.advice.offerLater' => 'Позже',
+			'finances.advice.advisedIntro' => 'Один из способов распределить весь доход месяца. Измени, что хочешь, и примени.',
+			'finances.advice.total' => 'Итого',
+			'finances.advice.over100' => ({required Object percent}) => 'Итого больше 100%: убери ${percent}.',
+			'finances.advice.apply' => 'Применить',
+			'finances.advice.applied' => 'План применён',
+			'finances.advice.needIncome' => 'Рекомендуемый план распределяет доход месяца: сначала запиши свой доход.',
+			'finances.advice.noteIncome' => 'Записать мои доходы',
+			'finances.advice.fixedKept' => ({required Object amount}) => 'Фиксированная сумма сохранена: ${amount}',
+			'finances.advice.percentFor' => ({required Object name}) => 'Процент: ${name}',
+			'finances.categoryWords.housing.0' => 'аренда',
+			'finances.categoryWords.housing.1' => 'квартплата',
+			'finances.categoryWords.housing.2' => 'дом',
+			'finances.categoryWords.housing.3' => 'жильё',
+			'finances.categoryWords.housing.4' => 'квартира',
+			'finances.categoryWords.housing.5' => 'ипотека',
+			'finances.categoryWords.housing.6' => 'коммуналка',
+			'finances.categoryWords.food.0' => 'еда',
+			'finances.categoryWords.food.1' => 'питание',
+			'finances.categoryWords.food.2' => 'продукты',
+			'finances.categoryWords.food.3' => 'покупки',
+			'finances.categoryWords.food.4' => 'обед',
+			'finances.categoryWords.food.5' => 'рынок',
+			'finances.categoryWords.food.6' => 'магазин',
+			'finances.categoryWords.transport.0' => 'транспорт',
+			'finances.categoryWords.transport.1' => 'такси',
+			'finances.categoryWords.transport.2' => 'бензин',
+			'finances.categoryWords.transport.3' => 'топливо',
+			'finances.categoryWords.transport.4' => 'проезд',
+			'finances.categoryWords.transport.5' => 'машина',
+			'finances.categoryWords.transport.6' => 'автобус',
+			'finances.categoryWords.transport.7' => 'метро',
+			'finances.categoryWords.utilities.0' => 'счёт',
+			'finances.categoryWords.utilities.1' => 'счета',
+			'finances.categoryWords.utilities.2' => 'электричество',
+			'finances.categoryWords.utilities.3' => 'свет',
+			'finances.categoryWords.utilities.4' => 'вода',
+			'finances.categoryWords.utilities.5' => 'телефон',
+			'finances.categoryWords.utilities.6' => 'интернет',
+			'finances.categoryWords.utilities.7' => 'газ',
+			'finances.categoryWords.health.0' => 'здоровье',
+			'finances.categoryWords.health.1' => 'лекарства',
+			'finances.categoryWords.health.2' => 'больница',
+			'finances.categoryWords.health.3' => 'аптека',
+			'finances.categoryWords.health.4' => 'врач',
+			'finances.categoryWords.health.5' => 'медицина',
+			'finances.categoryWords.education.0' => 'школа',
+			'finances.categoryWords.education.1' => 'учёба',
+			'finances.categoryWords.education.2' => 'образование',
+			'finances.categoryWords.education.3' => 'ребёнок',
+			'finances.categoryWords.education.4' => 'дети',
+			'finances.categoryWords.education.5' => 'книги',
+			'finances.categoryWords.education.6' => 'курсы',
+			'finances.categoryWords.education.7' => 'обучение',
+			'finances.categoryWords.family.0' => 'семья',
+			'finances.categoryWords.family.1' => 'родители',
+			'finances.categoryWords.family.2' => 'родственники',
+			'finances.categoryWords.family.3' => 'помощь',
+			'finances.categoryWords.family.4' => 'поддержка',
+			'finances.categoryWords.clothing.0' => 'одежда',
+			'finances.categoryWords.clothing.1' => 'обувь',
+			'finances.categoryWords.clothing.2' => 'вещи',
+			'finances.categoryWords.leisure.0' => 'досуг',
+			'finances.categoryWords.leisure.1' => 'отдых',
+			'finances.categoryWords.leisure.2' => 'ресторан',
+			'finances.categoryWords.leisure.3' => 'кино',
+			'finances.categoryWords.leisure.4' => 'кафе',
+			'finances.categoryWords.leisure.5' => 'отпуск',
+			'finances.categoryWords.leisure.6' => 'развлечения',
+			'finances.categoryWords.leisure.7' => 'прогулка',
+			'finances.export.title' => 'Экспорт в PDF',
+			'finances.export.tileText' => 'Неделя, месяц или год',
+			'finances.export.screenTitle' => 'Экспорт моего баланса',
+			'finances.export.week' => 'Неделя',
+			'finances.export.month' => 'Месяц',
+			'finances.export.year' => 'Год',
+			'finances.export.previous' => 'Предыдущий период',
+			'finances.export.next' => 'Следующий период',
+			'finances.export.amountsHint' => 'PDF всегда содержит твои суммы: это твой документ.',
+			'finances.export.missing' => 'Не удалось прочитать один из месяцев этого периода. Попробуй снова, когда будет связь.',
+			'finances.export.empty' => 'За этот период записей нет.',
+			'finances.export.entriesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} запись', few: '${n} записи', many: '${n} записей', other: '${n} записи', ), 
+			'finances.export.doc.title' => 'Финансовый баланс',
+			'finances.export.doc.summary' => 'Сводка',
+			'finances.export.doc.ztf' => 'Лист ZTF · Финансы',
+			'finances.export.doc.plan' => 'План и факт',
+			'finances.export.doc.byEnvelope' => 'Расходы по конвертам',
+			'finances.export.doc.savingsDebts' => 'Сбережения и долги',
+			'finances.export.doc.debtsRepaid' => 'Погашено за период',
+			'finances.export.doc.byMonth' => 'По месяцам',
+			'finances.export.doc.monthColumn' => 'Месяц',
+			'finances.export.doc.total' => 'Итого',
+			'finances.export.doc.kind' => 'Тип',
+			'finances.export.doc.detail' => 'Подробности',
 			'fasts.title' => 'Мои посты',
 			'fasts.intro' => 'Отделись для Бога: выбери вид поста и то, ради чего постишься. Каждый выдержанный день учитывается в отчёте.',
 			'fasts.moreSubtitle' => 'Полный или частичный пост, учёт каждый день',
@@ -8161,6 +9504,29 @@ extension on TranslationsRu {
 			'me.nextStep' => ({required Object name}) => 'следующий: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} — связаться снова',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} человек', few: '${n} человека', many: '${n} человек', other: '${n} человека', ), 
+			'invite.menuTitle' => 'Пригласить друзей',
+			'invite.menuSubtitle' => 'По месяцу Premium каждому после их первой недели',
+			'invite.renameWarning' => 'Если ты его изменишь, уже отправленные ссылки-приглашения перестанут работать.',
+			'invite.screen.title' => 'Пригласить друзей',
+			'invite.screen.discipleTitle' => 'Пригласить ученика',
+			'invite.screen.headline' => 'Приведи своих братьев и сестёр',
+			'invite.screen.reward' => '1 месяц Premium тебе и им, как только они заполнят 7 отчётов за первый месяц. До 12 месяцев в подарок за год.',
+			'invite.screen.discipleHeadline' => 'Сопровождай нового ученика',
+			'invite.screen.discipleText' => 'Твой будущий ученик регистрируется по этой ссылке: он отправляет тебе запрос на наставничество, который ты принимаешь одним нажатием. После его первой недели — месяц Premium каждому из вас.',
+			'invite.screen.toDisciple' => 'Сопровождаешь кого-то? Отправь свою ссылку наставника',
+			'invite.screen.shareButton' => 'Поделиться ссылкой',
+			'invite.screen.share' => ({required Object link}) => 'Приглашаю тебя в CMFI Connect — приложение общины, чтобы каждый день отмечать свой путь с Богом. Зарегистрируйся по моей ссылке: ${link}',
+			'invite.screen.discipleShare' => ({required Object link}) => 'Приглашаю тебя в CMFI Connect, чтобы сопровождать тебя в пути с Богом. Зарегистрируйся по этой ссылке и выбери меня своим наставником: ${link}',
+			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: 'Приглашён ${n} человек', few: 'Приглашены ${n} человека', many: 'Приглашено ${n} человек', other: 'Приглашено ${n} человека', ), 
+			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} прошёл первую неделю', few: '${n} прошли первую неделю', many: '${n} прошли первую неделю', other: '${n} прошли первую неделю', ), 
+			'invite.screen.months' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} месяц получен в этом году из ${max}', few: '${n} месяца получено в этом году из ${max}', many: '${n} месяцев получено в этом году из ${max}', other: '${n} месяца получено в этом году из ${max}', ), 
+			'invite.field.label' => 'Кто тебя пригласил?',
+			'invite.field.hint' => 'его ник, например paul.ngono',
+			'invite.field.found' => ({required Object name}) => 'Приглашение от ${name}',
+			'invite.field.unknown' => 'Ник не найден',
+			'invite.field.disciple' => ({required Object name}) => '${name} становится моим наставником · будет видеть мои отчёты',
+			'invite.field.request' => ({required Object name}) => '${name} получит твой запрос.',
+			'invite.alreadyMember' => 'У тебя уже есть аккаунт: это приглашение для новых участников.',
 			'settings.analytics' => 'Помогать улучшать приложение',
 			'settings.analyticsText' => 'Статистика использования, без твоего имени, номера и того, что ты пишешь',
 			'settings.title' => 'Настройки',
@@ -8301,6 +9667,8 @@ extension on TranslationsRu {
 			'games.flightHint' => 'Нажимай выше или ниже Zoé, чтобы она летела, и лови слова по порядку.',
 			'games.flightWon' => 'Стих запечатлён!',
 			'games.flightLost' => 'Zoé потеряла все сердечки',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightLostText' => 'Ничего страшного: стих ждёт тебя. Попробуй снова!',
 			'games.flightAgain' => 'Заново',
 			'games.flightNext' => 'Другой стих',
@@ -8317,8 +9685,6 @@ extension on TranslationsRu {
 			'games.journey.places.6' => 'Скиния',
 			'games.journey.places.7' => 'Кадес',
 			'games.journey.places.8' => 'Равнины Моава',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.9' => 'Иордан',
 			'games.journey.places.10' => 'Иерихон',
 			'games.journey.places.11' => 'Ханаан',

@@ -47,6 +47,7 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$tr auth = _Translations$auth$tr._(_root);
 	@override late final _Translations$countries$tr countries = _Translations$countries$tr._(_root);
 	@override late final _Translations$nav$tr nav = _Translations$nav$tr._(_root);
+	@override late final _Translations$globalSearch$tr globalSearch = _Translations$globalSearch$tr._(_root);
 	@override late final _Translations$home$tr home = _Translations$home$tr._(_root);
 	@override late final _Translations$reports$tr reports = _Translations$reports$tr._(_root);
 	@override late final _Translations$reminder$tr reminder = _Translations$reminder$tr._(_root);
@@ -70,6 +71,7 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shortcuts$tr shortcuts = _Translations$shortcuts$tr._(_root);
 	@override late final _Translations$blocking$tr blocking = _Translations$blocking$tr._(_root);
 	@override late final _Translations$verses$tr verses = _Translations$verses$tr._(_root);
+	@override late final _Translations$bibleStudy$tr bibleStudy = _Translations$bibleStudy$tr._(_root);
 	@override late final _Translations$bible$tr bible = _Translations$bible$tr._(_root);
 	@override late final _Translations$profilePhoto$tr profilePhoto = _Translations$profilePhoto$tr._(_root);
 	@override late final _Translations$disciples$tr disciples = _Translations$disciples$tr._(_root);
@@ -82,6 +84,7 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$tr meditation = _Translations$meditation$tr._(_root);
 	@override late final _Translations$memorize$tr memorize = _Translations$memorize$tr._(_root);
 	@override late final _Translations$souls$tr souls = _Translations$souls$tr._(_root);
+	@override late final _Translations$finances$tr finances = _Translations$finances$tr._(_root);
 	@override late final _Translations$fasts$tr fasts = _Translations$fasts$tr._(_root);
 	@override late final _Translations$received$tr received = _Translations$received$tr._(_root);
 	@override late final _Translations$update$tr update = _Translations$update$tr._(_root);
@@ -89,6 +92,7 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$gamification$tr gamification = _Translations$gamification$tr._(_root);
 	@override late final _Translations$menu$tr menu = _Translations$menu$tr._(_root);
 	@override late final _Translations$me$tr me = _Translations$me$tr._(_root);
+	@override late final _Translations$invite$tr invite = _Translations$invite$tr._(_root);
 	@override late final _Translations$settings$tr settings = _Translations$settings$tr._(_root);
 	@override late final _Translations$reading$tr reading = _Translations$reading$tr._(_root);
 	@override late final _Translations$games$tr games = _Translations$games$tr._(_root);
@@ -108,6 +112,8 @@ class _Translations$app$tr extends Translations$app$fr {
 	@override String get tagline => 'Her gün birlikte büyüyoruz.';
 	@override String get languageName => 'Türkçe';
 	@override String shareInvite({required Object url}) => 'CMFI Connect uygulamasını indir: ${url}';
+	@override String shareOnApp({required Object what}) => 'CMFI Connect\'te ${what}';
+	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
 }
 
 // Path: common
@@ -254,6 +260,27 @@ class _Translations$nav$tr extends Translations$nav$fr {
 	@override String get bible => 'Kutsal Kitap';
 	@override String get games => 'Oyunlar';
 	@override String get menu => 'Sen';
+}
+
+// Path: globalSearch
+class _Translations$globalSearch$tr extends Translations$globalSearch$fr {
+	_Translations$globalSearch$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get open => 'Ara';
+	@override String get hint => 'İlahi, ayet, öğreti…';
+	@override String get tip => 'Uygulamanın tamamında ara: ilahiler, Kutsal Kitap, öğretiler, belgeler, etkinlikler, dua konuları ve sayfalar.';
+	@override String get recent => 'Son aramalar';
+	@override String get clearRecent => 'Tümünü temizle';
+	@override String removeRecent({required Object query}) => '“${query}” aramasını kaldır';
+	@override String get all => 'Tümü';
+	@override late final _Translations$globalSearch$kinds$tr kinds = _Translations$globalSearch$kinds$tr._(_root);
+	@override String get seeAll => 'Tümünü gör';
+	@override String none({required Object query}) => '“${query}” için hiçbir şey bulunamadı.';
+	@override String get offline => 'Ağ yok: bu bölüm bağlantı gelince geri gelecek.';
+	@override String get offlineKept => 'Ağ yok: yalnızca indirilen mesajlar.';
 }
 
 // Path: home
@@ -510,6 +537,11 @@ class _Translations$more$tr extends Translations$more$fr {
 		other: 'Ağ yokken kaydedilen ${n} gün henüz gönderilmedi. Şimdi çıkış yaparsan kaybolacaklar.',
 	);
 	@override String get logoutAnyway => 'Çıkış yap';
+	@override String get logoutSyncTitle => 'Henüz hesabında değil';
+	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
+		one: '${n} değişiklik (Kutsal Kitap, tefekkürler…) henüz hesabına kaydedilmedi. Bu telefonda bir sonraki girişinde gönderilecek.',
+		other: '${n} değişiklik (Kutsal Kitap, tefekkürler…) henüz hesabına kaydedilmedi. Bu telefonda bir sonraki girişinde gönderilecek.',
+	);
 	@override String get admin => 'Yönetim';
 	@override String get staff => 'Ekip ve roller';
 	@override String get manageEvents => 'Etkinlikleri yönet';
@@ -564,6 +596,7 @@ class _Translations$authorities$tr extends Translations$authorities$fr {
 	@override String makeMakerText({required Object name}) => '${name} bilgilendirilecek.';
 	@override String makeMakerTextFormer({required Object name, required Object former}) => '${name} bilgilendirilecek. ${former} önderlerin arasında kalır.';
 	@override String madeMaker({required Object name}) => '${name} artık senin mürit yetiştirenin.';
+	@override late final _Translations$authorities$financeSharing$tr financeSharing = _Translations$authorities$financeSharing$tr._(_root);
 }
 
 // Path: members
@@ -639,6 +672,7 @@ class _Translations$hymns$tr extends Translations$hymns$fr {
 	@override String get changeBook => 'İlahi kitabını değiştir';
 	@override String get random => 'Rastgele';
 	@override late final _Translations$hymns$lyrics$tr lyrics = _Translations$hymns$lyrics$tr._(_root);
+	@override late final _Translations$hymns$audio$tr audio = _Translations$hymns$audio$tr._(_root);
 }
 
 // Path: comingSoon
@@ -1098,9 +1132,43 @@ class _Translations$verses$tr extends Translations$verses$fr {
 	@override String photoN({required Object n}) => 'Görsel ${n}';
 	@override String colorN({required Object n}) => 'Renk ${n}';
 	@override String get ownPhoto => 'Senin fotoğrafın';
+	@override String get youversionImages => 'YouVersion görselleri';
+	@override String get youversionImage => 'YouVersion görseli';
+	@override String youversionImageN({required Object n}) => 'YouVersion görseli ${n}';
 	@override String get style => 'Stil';
 	@override String get styleQuote => 'Alıntı';
 	@override String get styleCard => 'Kart';
+}
+
+// Path: bibleStudy
+class _Translations$bibleStudy$tr extends Translations$bibleStudy$fr {
+	_Translations$bibleStudy$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get study => 'İncele';
+	@override String studyOf({required Object passage}) => 'İnceleme · ${passage}';
+	@override String get dictionary => 'Sözlük';
+	@override String get original => 'Grekçe ve İbranice';
+	@override String get dictionaryTitle => 'Kutsal Kitap sözlüğü';
+	@override String get dictionaryHint => 'Bir kişi, bir yer, bir kelime…';
+	@override String get dictionaryTip => 'Kutsal Kitap\'tan bir kişi, bir yer ya da bir kelime ara: İbrahim, Yeruşalim, lütuf…';
+	@override String dictionaryNone({required Object query}) => 'Sözlükte “${query}” için hiçbir şey yok.';
+	@override String dictionaryOf({required Object word}) => 'Kutsal Kitap sözlüğü: “${word}”';
+	@override String get noEntries => 'Sözlükte bu ayetlerle ilgili bir madde yok.';
+	@override String get inEnglish => 'Maddeler şimdilik İngilizce.';
+	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, kamu malı), Theographic Bible Metadata aracılığıyla (CC BY-SA 4.0)';
+	@override String get hebrew => 'İbranice';
+	@override String get greek => 'Grekçe';
+	@override String verseIn({required Object n, required Object language}) => 'Ayet ${n} · ${language}';
+	@override String get noOriginal => 'Bu ayet için özgün metin yok.';
+	@override String get tapWord => 'Anlamını görmek için bir kelimeye dokun.';
+	@override String get glossesInEnglish => 'Kelimesi kelimesine çeviri ve tanımlar İngilizce.';
+	@override String get originalSource => 'Özgün metin ve dilbilgisi çözümlemesi: Berean Interlinear Bible (kamu malı)';
+	@override String strong({required Object number}) => 'Strong ${number}';
+	@override String get lexiconMissing => 'Sözlükte bu kelime için bir madde yok.';
+	@override String get lexiconSource => 'Sözlük: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)';
 }
 
 // Path: bible
@@ -1131,6 +1199,9 @@ class _Translations$bible$tr extends Translations$bible$fr {
 	);
 	@override String searchLimit({required Object n}) => 'İlk ${n} ayet';
 	@override String get searchNeedsDownload => 'Tüm Kutsal Kitap\'ta sözcük aramak için indir. Bir bölüm yazmak şimdiden mümkün: "Yuhanna 3:16".';
+	@override String get searchThemes => 'Bu konuda';
+	@override String get searchWords => 'Bu kelimelerle';
+	@override String get searchThemesAll => 'Tümünü gör';
 	@override String open({required Object reference}) => '${reference} bölümünü aç';
 	@override String get previous => 'Önceki bölüm';
 	@override String get next => 'Sonraki bölüm';
@@ -1315,6 +1386,7 @@ class _Translations$disciples$tr extends Translations$disciples$fr {
 		one: 'Raporsuz ${n} gün',
 		other: 'Raporsuz ${n} gün',
 	);
+	@override late final _Translations$disciples$finances$tr finances = _Translations$disciples$finances$tr._(_root);
 }
 
 // Path: weekStory
@@ -1451,6 +1523,9 @@ class _Translations$yearStory$tr extends Translations$yearStory$fr {
 	@override String get goalsLead => 'Hedeflerin';
 	@override String get goalsReached => 'ortalama ulaşıldı';
 	@override String bestMonth({required Object month, required Object percent}) => 'En iyi ayın: ${month} · ${percent}';
+	@override String get yearWordLead => 'Yılın sözün';
+	@override late final _Translations$yearStory$yearWords$tr yearWords = _Translations$yearStory$yearWords$tr._(_root);
+	@override String yearWordGoals({required Object percent}) => 'Hedeflerinin ${percent} kadarına ulaşıldı';
 	@override String get summaryTitle => 'Tanrı ile yılım';
 	@override String get statDays => 'gün dolduruldu';
 	@override String statStreak({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
@@ -1697,11 +1772,16 @@ class _Translations$teachings$tr extends Translations$teachings$fr {
 	@override String minutes({required Object n}) => '${n} dk';
 	@override String hoursMinutes({required Object h, required Object m}) => '${h} sa ${m} dk';
 	@override String left({required Object time}) => '${time} kaldı';
+	@override String get fresh => 'Yeni';
 	@override String get nowPlaying => 'Çalıyor';
 	@override String get resume => 'Devam et';
 	@override String get editions => 'Yıllar';
 	@override String get allOfCategory => 'Tüm mesajlar';
 	@override String backToShelves({required Object name}) => '${name} bölümlerine dön';
+	@override String shelvesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
+		one: '${n} bölüm',
+		other: '${n} bölüm',
+	);
 	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
 		one: '${n} yıl',
 		other: '${n} yıl',
@@ -1738,6 +1818,10 @@ class _Translations$teachings$tr extends Translations$teachings$fr {
 		other: '${n} mesaj telefonunda',
 	);
 	@override String get batchRemove => 'Kaldır';
+	@override String get batchShort => 'İndir';
+	@override String batchShortProgress({required Object done, required Object total}) => '${done} / ${total}';
+	@override String get batchOffline => 'Ağ yok';
+	@override String get batchBusy => 'Başka bir indirme sürüyor';
 	@override String get batchRemoveTitle => 'Bu mesajlar telefonundan kaldırılsın mı?';
 	@override String batchRemoveText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
 		one: 'Artık ağ olmadan çalmayacak. Yeniden indirebilirsin.',
@@ -1797,6 +1881,7 @@ class _Translations$meditation$tr extends Translations$meditation$fr {
 	@override String get kept => 'Tefekkür saklandı';
 	@override String get undone => 'Raporundan çıkarıldı';
 	@override String get empty => 'Tefekkürlerin burada görünecek.';
+	@override String get openInBible => 'Kutsal Kitap\'ta aç';
 }
 
 // Path: memorize
@@ -1967,6 +2052,146 @@ class _Translations$souls$tr extends Translations$souls$fr {
 	@override String get prayerTitle => 'Bir can için dua et';
 	@override String get prayerBody => 'Bugünün kişisi için dua etmek üzere bir an ayır.';
 	@override String get prayerChannel => 'Canlar için dua';
+}
+
+// Path: finances
+class _Translations$finances$tr extends Translations$finances$fr {
+	_Translations$finances$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get reminderTitle => 'Finansal değerlendirmen';
+	@override String get reminderBody => 'Ay bitiyor: Tanrı\'nın önünde onu gözden geçirmek için iki dakika ayır.';
+	@override String get reminderChannel => 'Aylık finansal değerlendirme';
+	@override String get title => 'Finanslarım';
+	@override String get moreSubtitle => 'Ondalık, bütçe, birikim ve borçlar';
+	@override String stepOf({required Object n, required Object total}) => 'Adım ${n} / ${total}';
+	@override String get next => 'İleri';
+	@override String get commit => 'Söz veriyorum';
+	@override String get committed => 'Taahhütlerin kaydedildi. Tanrı seni güçlendirsin!';
+	@override String get stepGive => 'Tanrı\'ya vermek';
+	@override String get giveIntro => 'Tüm gelirimden, Tanrı\'ya O\'na ait olanı geri veriyorum.';
+	@override String get tithe => 'Ondalığımı veriyorum';
+	@override String get titheHint => 'Tüm gelirimin %10\'u';
+	@override String get offering => 'Bir bağış ekliyorum';
+	@override String get offeringHint => 'Ondalığın ötesinde, Tanrı yüreğime koyduğu gibi';
+	@override String get verseGive => '“Ondalıkların tümünü ambara getirin… Bu konuda beni sınayın, diyor Her Şeye Egemen RAB.”';
+	@override String get verseGiveRef => 'Malaki 3:10';
+	@override String get stepSave => 'Birikim';
+	@override String get saveIntro => 'Her gelirden bir pay ayırıyorum.';
+	@override String get hasSavings => 'Zaten birikimim var';
+	@override String get savingsStart => 'Bugün biriktirilen tutar';
+	@override String get savingsTarget => 'Gelirimden biriktirilecek pay';
+	@override String get noTarget => 'Henüz değil';
+	@override String get verseSave => '“Bilgenin evinde değerli hazine ve yağ bulunur, akılsız kişi ise varını yoğunu tüketir.”';
+	@override String get verseSaveRef => 'Süleyman\'ın Özdeyişleri 21:20';
+	@override String get stepDebts => 'Borçlar';
+	@override String get debtsIntro => 'Borçtan çıkıyorum, birbiri ardına, önce en küçüğü.';
+	@override String get inDebt => 'Şu anda borçlarım var';
+	@override String get verseDebts => '“Birbirinizi sevmek dışında kimseye borçlu kalmayın.”';
+	@override String get verseDebtsRef => 'Romalılar 13:8';
+	@override String get stepBudget => 'Bütçe ve para birimi';
+	@override String get budgetIntro => 'Her ay, harcayacaklarımı zarf zarf planlıyorum.';
+	@override String get budget => 'Her ay bütçe tutuyorum';
+	@override String get currency => 'Para birimi';
+	@override String get currencyHint => 'İlk tutarların kaydedildikten sonra artık değiştirilemez.';
+	@override String get invalidAmount => 'Geçerli bir tutar gir.';
+	@override late final _Translations$finances$envelopes$tr envelopes = _Translations$finances$envelopes$tr._(_root);
+	@override String percent({required Object n}) => '%${n}';
+	@override String get income => 'Gelir';
+	@override String get titheDue => 'Bu ay verilecek ondalık';
+	@override String get titheAhead => 'Ondalık: öndesin';
+	@override String get titheGiven => 'Verilen ondalık';
+	@override String get offeringGiven => 'Bağış';
+	@override String get faithful => 'Ondalıkta sadık';
+	@override String left({required Object amount}) => '${amount} kaldı';
+	@override String over({required Object amount}) => '${amount} aşıldı';
+	@override String plannedTitle({required Object name}) => '“${name}” için planlanan';
+	@override String get plannedLabel => 'Bu ay planlanan tutar';
+	@override String get addEnvelope => 'Zarf ekle';
+	@override String get envelopeName => 'Zarfın adı';
+	@override String get savingsTitle => 'Birikim';
+	@override String savedThisMonth({required Object percent}) => 'Bu ay gelirinin ${percent} kadarı';
+	@override String savingsGoal({required Object percent}) => 'Hedef: ${percent}';
+	@override String get savingsBalance => 'Toplam birikim';
+	@override String get entriesTitle => 'Kayıtlar';
+	@override String get noEntries => 'Bu ay kayıt yok. Bir gelir, ondalık ya da harcama kaydetmek için + simgesine dokun.';
+	@override String get addEntry => 'Kayıt ekle';
+	@override String get editEntry => 'Kaydı düzenle';
+	@override String get amount => 'Tutar';
+	@override String get day => 'Gün';
+	@override String get envelope => 'Zarf';
+	@override String get note => 'Not (isteğe bağlı)';
+	@override String get deleteEntry => 'Sil';
+	@override String get deleteConfirm => 'Bu kayıt silinsin mi?';
+	@override String get deleted => 'Kayıt silindi';
+	@override String get added => 'Kaydedildi!';
+	@override String get hide => 'Tutarları gizle';
+	@override String get show => 'Tutarları göster';
+	@override String lock({required Object method}) => '${method} ile kilitle';
+	@override String get lockedTitle => 'Finansların kilitli';
+	@override String get unlock => 'Kilidi aç';
+	@override String get unlockReason => 'Finanslarını aç';
+	@override String get reminder => 'Ay sonu değerlendirme hatırlatıcısı';
+	@override String get commitments => 'Taahhütlerim';
+	@override String get previousMonth => 'Önceki ay';
+	@override String get nextMonth => 'Sonraki ay';
+	@override String get noEnvelope => 'Önce bir zarf ekle.';
+	@override late final _Translations$finances$kinds$tr kinds = _Translations$finances$kinds$tr._(_root);
+	@override String get debtsTitle => 'Borçlar';
+	@override String get debtsLeft => 'Ödenecek kalan';
+	@override String nextDebt({required Object name}) => 'Sıradaki ödenecek: ${name}';
+	@override String get noDebts => 'Kayıtlı borç yok. Tanrı seni özgür tutsun!';
+	@override String get addDebt => 'Borç ekle';
+	@override String get editDebt => 'Borcu düzenle';
+	@override String get creditor => 'Alacaklı';
+	@override String get debtAmount => 'Borç alınan tutar';
+	@override String get startedOn => 'Başlangıç';
+	@override String get dueOn => 'Son ödeme tarihi';
+	@override String get noDueOn => 'Tarih yok';
+	@override String get debtNote => 'Not (isteğe bağlı)';
+	@override String get deleteDebt => 'Borcu sil';
+	@override String get deleteDebtConfirm => 'Bu borç ve ödemeleri silinsin mi?';
+	@override String get debtSaved => 'Borç kaydedildi';
+	@override String get pay => 'Ödeme kaydet';
+	@override String payTitle({required Object name}) => '${name} için ödeme';
+	@override String get payLabel => 'Ödenen tutar';
+	@override String paid({required Object amount, required Object paid}) => '${amount} borcun ${paid} kadarı ödendi';
+	@override String debtLeft({required Object amount}) => '${amount} kaldı';
+	@override String dueBy({required Object date}) => '${date} tarihinden önce';
+	@override String closedDebts({required Object n}) => 'Kapananlar (${n})';
+	@override String get debtClosed => 'Borç kapandı! Tanrı\'ya yücelik olsun 🎉';
+	@override String get tooLarge => 'Bu, ödenecek kalan tutardan fazla.';
+	@override String get stepsTitle => 'Borçtan çıkmanın 6 adımı';
+	@override String stepsDone({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
+		one: '6 adımın ${n} tanesi',
+		other: '6 adımın ${n} tanesi',
+	);
+	@override late final _Translations$finances$debtSteps$tr debtSteps = _Translations$finances$debtSteps$tr._(_root);
+	@override String get flowTitle => 'Giren ve çıkan para';
+	@override String get flowIn => 'Giren';
+	@override String get flowOut => 'Çıkan';
+	@override String get flowGiven => 'Tanrı\'ya verilen';
+	@override String get flowSpent => 'Harcanan';
+	@override String get flowSaved => 'Kenara ayrılan';
+	@override String get flowBalance => 'Bu ay kalan';
+	@override String get flowOver => 'Bu ay girenden fazlası çıktı.';
+	@override String flowPlanned({required Object amount}) => 'planlanan ${amount} tutarından';
+	@override String get flowPlanHint => 'Planın tutarları ayırır ama hiçbir şey kaydetmez: verdiğini, harcadığını ya da biriktirdiğini kaydetmek için “Ayın planım” bölümünde bir satıra dokun.';
+	@override String get flowTrend => 'Son aylar';
+	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: giren ${incoming}, çıkan ${outgoing}';
+	@override String get titheDoneTitle => 'Ondalığın tamamı verildi!';
+	@override String get amen => 'Amin';
+	@override late final _Translations$finances$report$tr report = _Translations$finances$report$tr._(_root);
+	@override String get seeReport => 'Ayın özetini gör';
+	@override late final _Translations$finances$wisdom$tr wisdom = _Translations$finances$wisdom$tr._(_root);
+	@override late final _Translations$finances$categories$tr categories = _Translations$finances$categories$tr._(_root);
+	@override late final _Translations$finances$plan$tr plan = _Translations$finances$plan$tr._(_root);
+	@override late final _Translations$finances$envelopeForm$tr envelopeForm = _Translations$finances$envelopeForm$tr._(_root);
+	@override late final _Translations$finances$advice$tr advice = _Translations$finances$advice$tr._(_root);
+	@override late final _Translations$finances$categoryWords$tr categoryWords = _Translations$finances$categoryWords$tr._(_root);
+	@override late final _Translations$finances$export$tr export = _Translations$finances$export$tr._(_root);
 }
 
 // Path: fasts
@@ -2149,6 +2374,21 @@ class _Translations$me$tr extends Translations$me$fr {
 		one: '${n} kişi',
 		other: '${n} kişi',
 	);
+}
+
+// Path: invite
+class _Translations$invite$tr extends Translations$invite$fr {
+	_Translations$invite$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get menuTitle => 'Arkadaşlarını davet et';
+	@override String get menuSubtitle => 'İlk haftalarından sonra her birinize 1 ay Premium';
+	@override String get renameWarning => 'Bunu değiştirirsen, daha önce gönderdiğin davet bağlantıları artık çalışmaz.';
+	@override late final _Translations$invite$screen$tr screen = _Translations$invite$screen$tr._(_root);
+	@override late final _Translations$invite$field$tr field = _Translations$invite$field$tr._(_root);
+	@override String get alreadyMember => 'Zaten bir hesabın var: bu davet yeni üyeler içindir.';
 }
 
 // Path: settings
@@ -2687,6 +2927,22 @@ class _Translations$auth$change$tr extends Translations$auth$change$fr {
 	@override String get wrongCurrent => 'Mevcut parola doğru değil.';
 }
 
+// Path: globalSearch.kinds
+class _Translations$globalSearch$kinds$tr extends Translations$globalSearch$kinds$fr {
+	_Translations$globalSearch$kinds$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get pages => 'Sayfalar';
+	@override String get bible => 'Kutsal Kitap';
+	@override String get hymns => 'İlahiler';
+	@override String get teachings => 'Öğretiler';
+	@override String get documents => 'Belgeler';
+	@override String get events => 'Etkinlikler';
+	@override String get prayer => 'Dua konuları';
+}
+
 // Path: reports.tabs
 class _Translations$reports$tabs$tr extends Translations$reports$tabs$fr {
 	_Translations$reports$tabs$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -2987,6 +3243,19 @@ class _Translations$authorities$sharing$tr extends Translations$authorities$shar
 	@override String off({required Object name}) => '${name} artık raporlarını görmüyor.';
 }
 
+// Path: authorities.financeSharing
+class _Translations$authorities$financeSharing$tr extends Translations$authorities$financeSharing$fr {
+	_Translations$authorities$financeSharing$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Finans özetimi paylaş';
+	@override String help({required Object name}) => '${name} ayının özetini yüzdeler ve evet ya da hayır olarak görür: asla bir tutar, bir harcama ya da bir alacaklı değil.';
+	@override String on({required Object name}) => 'Finans özetin ${name} ile paylaşılıyor.';
+	@override String off({required Object name}) => '${name} artık finans özetini görmüyor.';
+}
+
 // Path: members.deleteAccount
 class _Translations$members$deleteAccount$tr extends Translations$members$deleteAccount$fr {
 	_Translations$members$deleteAccount$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -3117,6 +3386,22 @@ class _Translations$hymns$lyrics$tr extends Translations$hymns$lyrics$fr {
 	@override String get shareText => 'Metni paylaş';
 	@override String get copy => 'Kopyala';
 	@override String reference({required Object number, required Object title}) => '— İlahi ${number}, ${title}';
+}
+
+// Path: hymns.audio
+class _Translations$hymns$audio$tr extends Translations$hymns$audio$fr {
+	_Translations$hymns$audio$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get listen => 'Bu ilahiyi dinle';
+	@override String get pause => 'Duraklat';
+	@override String get resume => 'Devam et';
+	@override String get stop => 'Dinlemeyi durdur';
+	@override String get offline => 'Bu ilahi henüz ağ olmadan dinlenemiyor. Bir kez dinledikten sonra telefonunda kalır.';
+	@override String get hasAudio => 'Dinlenebilir';
+	@override String get nowPlaying => 'Şimdi çalıyor';
 }
 
 // Path: events.tabs
@@ -3970,6 +4255,36 @@ class _Translations$bible$v2$tr extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$aroundPage$tr aroundPage = _Translations$bible$v2$aroundPage$tr._(_root);
 }
 
+// Path: disciples.finances
+class _Translations$disciples$finances$tr extends Translations$disciples$finances$fr {
+	_Translations$disciples$finances$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Ayın finansları';
+	@override String commitments({required Object list}) => 'Taahhütler: ${list}';
+	@override String get budget => 'bütçe';
+	@override String get tithe => 'ondalık';
+	@override String get offering => 'bağış';
+	@override String get separator => ', ';
+}
+
+// Path: yearStory.yearWords
+class _Translations$yearStory$yearWords$tr extends Translations$yearStory$yearWords$fr {
+	_Translations$yearStory$yearWords$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get faithfulness => 'Sadakat';
+	@override String get prayer => 'Dua';
+	@override String get word => 'Söz';
+	@override String get consecration => 'Adanmışlık';
+	@override String get perseverance => 'Sebat';
+	@override String get beginning => 'Yeni bir başlangıç';
+}
+
 // Path: seekFirst.shield
 class _Translations$seekFirst$shield$tr extends Translations$seekFirst$shield$fr {
 	_Translations$seekFirst$shield$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -4042,6 +4357,429 @@ class _Translations$souls$csv$tr extends Translations$souls$csv$fr {
 	@override String get stage => 'Aşama';
 	@override String get next => 'Sonraki görüşme';
 	@override String get notes => 'Notlar';
+}
+
+// Path: finances.envelopes
+class _Translations$finances$envelopes$tr extends Translations$finances$envelopes$fr {
+	_Translations$finances$envelopes$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => 'Konut';
+	@override String get food => 'Gıda';
+	@override String get transport => 'Ulaşım';
+	@override String get health => 'Sağlık';
+	@override String get family => 'Aile';
+	@override String get education => 'Eğitim';
+	@override String get other => 'Diğer';
+	@override String get utilities => 'Faturalar';
+	@override String get leisure => 'Gezmeler';
+}
+
+// Path: finances.kinds
+class _Translations$finances$kinds$tr extends Translations$finances$kinds$fr {
+	_Translations$finances$kinds$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get income => 'Gelir';
+	@override String get tithe => 'Ondalık';
+	@override String get offering => 'Bağış';
+	@override String get expense => 'Harcama';
+	@override String get saving => 'Birikim';
+	@override String get withdrawal => 'Çekim';
+}
+
+// Path: finances.debtSteps
+class _Translations$finances$debtSteps$tr extends Translations$finances$debtSteps$fr {
+	_Translations$finances$debtSteps$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get list => 'Tüm borçlarımı listele';
+	@override String get pray => 'Her biri için dua et';
+	@override String get repent => 'Beni buraya getiren şeyden tövbe et';
+	@override String get means => 'Ödeme imkânı için dua et';
+	@override String get plan => 'Ödemeleri planla';
+	@override String get repay => 'Borçları birbiri ardına öde';
+}
+
+// Path: finances.report
+class _Translations$finances$report$tr extends Translations$finances$report$fr {
+	_Translations$finances$report$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object month}) => '${month} özeti';
+	@override String textTitle({required Object month}) => 'Finans özetim · ${month}';
+	@override String line({required Object label, required Object value}) => '${label}: ${value}';
+	@override String get given => 'Tanrı\'ya verilen';
+	@override String get faithful => 'Ondalıkta sadık';
+	@override String get offering => 'Bağış';
+	@override String get savings => 'Birikim';
+	@override String get debts => 'Borçlar';
+	@override String get budget => 'Bütçeye uyuldu';
+	@override String get yes => 'evet';
+	@override String get no => 'hayır';
+	@override String get noIncome => 'gelir yok';
+	@override String get noBudget => 'bütçe yok';
+	@override String savedYes({required Object percent}) => 'evet (${percent})';
+	@override String get debtsDown => 'azalıyor';
+	@override String get debtsSame => 'bu ay ödeme yok';
+	@override String get noDebt => 'borç yok';
+	@override String get income => 'Gelir';
+	@override String get tithe => 'Ondalık';
+	@override String get saved => 'Biriktirilen';
+	@override String get withAmounts => 'Tutarları ekle';
+	@override String get withAmountsHint => 'Kapalıyken yalnızca yüzdeler ve evet ya da hayır paylaşılır.';
+	@override String get share => 'Paylaş';
+	@override String get asImage => 'Görsel olarak';
+	@override String get asText => 'Metin olarak';
+	@override String get brand => 'CMFI Connect · Finanslarım';
+	@override String closed({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
+		one: '${n} kapandı',
+		other: '${n} kapandı',
+	);
+}
+
+// Path: finances.wisdom
+class _Translations$finances$wisdom$tr extends Translations$finances$wisdom$fr {
+	_Translations$finances$wisdom$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Finansal bilgelik';
+	@override String get intro => 'Kutsal Kitap\'tan ve büyük yazarlardan alınmış, kendini kanıtlamış ilkeler, kendi sözlerimizle: sadakatle vermek, biriktirmek, borçtan çıkmak ve iyi yönetmek için.';
+	@override String get today => 'Günün ilkesi';
+	@override String todayLine({required Object title}) => 'Bugün: ${title}';
+	@override late final _Translations$finances$wisdom$themes$tr themes = _Translations$finances$wisdom$themes$tr._(_root);
+	@override String inspiredBy({required Object author}) => '${author} esinlenmesiyle';
+	@override String get inApp => 'Uygulamada';
+	@override String get source => 'Ayetler: Kutsal Kitap, Yeni Çeviri';
+	@override List<String> get titles => [
+		'Her şey Tanrı\'nındır',
+		'Önce Tanrı',
+		'Sevinçle ver',
+		'Tanrı\'dan hemen sonra kenara ayır',
+		'Beklenmedik durumlar için yastık',
+		'Küçük tutarlar birikir',
+		'Her kuruşa bir görev ver',
+		'İmkânlarının altında yaşa',
+		'Yeni borç yok',
+		'Kartopu',
+		'Kanaat',
+		'Kazan, biriktir, ver',
+	];
+	@override List<String> get texts => [
+		'Paran senin malın değil; sen onun kâhyasısın. Kazandığın şey sana Tanrı tarafından emanet edilmiştir ve her harcama O\'nun adına verilmiş bir karardır. Onu özenle yönetmek zaten tapınmadır.',
+		'Gelirin geldiği gün, kiradan önce, alışverişten önce ilk iş ondalığı ayır. İlk verdiğimiz, kime güvendiğimizi gösterir; artandan verdiğimiz ise çoğu zaman eksik kalır.',
+		'Tanrı tutardan çok yüreğe bakar. Amerikalı sanayici R. G. LeTourneau sonunda gelirinin %90\'ını verir oldu; Tanrı\'nın küreğinin kendisininkinden büyük olduğunu söylemeyi severdi. Tohum eker gibi, cömertçe ver.',
+		'The Richest Man in Babylon kitabının ilk sırrı: kazandığın her şeyin bir kısmı sende kalmalı. Tanrı\'dan sonra, harcamadan önce her gelirin sabit bir payını ayır. Kalan harcanır; ayrılan büyür.',
+		'Bir arıza, bir hastalık, bir cenaze: beklenmedik olan her zaman gelir. Azar azar, bir aylık harcamayı, sonra üç aylığı kenara koy. Bu yastıkla beklenmedik durumlar artık borca dönüşmez.',
+		'“Küçük harcamalara dikkat et; küçük bir sızıntı büyük bir gemiyi batırır,” diye yazdı Benjamin Franklin. Her gün bir kahve, gereksiz bir abonelik… ve tersine, her hafta kenara konan küçük bir tutar. İkisi de birikir.',
+		'Ay başlamadan önce her kuruşa bir görev ver: ondalık, birikim, konut, gıda… amaçsız hiçbir şey kalmayana dek. Bütçe bir hapishane değildir: önceden, sakin bir kafayla verilmiş bir karardır.',
+		'Varlıklı insanların çoğu sandığından daha sade yaşar: uzun süre boyunca kazandıklarından azını harcarlar, kimseyi etkilemeye çalışmadan. Yaşam tarzını başkalarınınkine göre değil, aldığın şeye göre belirle.',
+		'Borç alan, borç verenin kölesidir. Önce borç eklemeyerek başla: yeni kredi yok, sonra ödenecek alışveriş yok. Bir çukurdan daha derin kazarak çıkılmaz.',
+		'Borçlarını en küçüğünden en büyüğüne doğru listele. Hepsine asgari ödemeyi yap, geri kalan her şeyi en küçüğüne ver. O bitince, ona verdiğini bir sonrakine ekle: kartopu büyür ve her zafer bir sonrakini cesaretlendirir.',
+		'Kanaat her şeye sahip olmak değil, Tanrı\'nın bugün verdikleriyle huzur içinde olmaktır. Jeremiah Burroughs ona “nadir bir mücevher” derdi: seni mutluluk vaat eden alışverişlerden özgür kılar ve mutluluğu çalan borçlardan korur.',
+		'John Wesley paranın kullanımını üç kurala özetledi: dürüstçe kazanabildiğin kadar kazan; israf etmeden biriktirebildiğin kadar biriktir; verebildiğin kadar ver. Çalışkanlık diğer ikisini besler.',
+	];
+	@override List<String> get practices => [
+		'Her kaydı yaz: bu senin kâhyalık raporundur.',
+		'Bir gelir kaydedilir kaydedilmez verilecek ondalık görünür: onu her şeyden önce ver.',
+		'Bağışlarını da kaydet: ay özetinde sayılırlar.',
+		'Birikim hedefini “Taahhütlerim” bölümünde belirle ve kenara konan her tutarı “Birikim” olarak kaydet.',
+		'Bu yastığı ilk birikimin yap ve ona yalnızca gerçek bir acil durumda dokun (“Çekim”).',
+		'“Giren ve çıkan para” bölümünde “Harcanan”a bak: küçük satırlar büyük toplamları oluşturur.',
+		'Ayın başında her zarfa bir tutar ver; sonraki ay bunları devralır.',
+		'“Bu ay kalan” tutarını sıfırın üzerinde tut.',
+		'“Borçlar” bölümünde 6 adımın ilkini işaretle: “Tüm borçlarımı listele”.',
+		'“Borçlar” bölümünde en küçüğü önce gelir: her ödemeni kaydet.',
+		'Hiçbir zarfa girmeyen bir alışverişten önce bir gün bekle ve dua et.',
+		'Her ay özetini aç: vermek, biriktirmek ve harcamak aynı sayfada.',
+	];
+	@override List<String> get verses => [
+		'“Dünya ve içindeki her şey, Yeryüzü ve orada yaşayanlar RAB\'bindir.”',
+		'“Servetinle ve bütün ürününün turfandasıyla RAB\'bi onurlandır…”',
+		'“Herkes yüreğinde niyet ettiği gibi versin; isteksizce ya da zorunlulukla değil. Çünkü Tanrı sevinçle vereni sever.”',
+		'“Bilgenin evinde değerli hazine ve yağ bulunur, akılsız kişi ise varını yoğunu tüketir.”',
+		'“Karıncalar güçsüz yaratıklardır, ama yiyeceklerini yazın toplarlar…”',
+		'“Kolay yoldan kazanılan para tükenir, azar azar biriktirense çoğalır.”',
+		'“Aranızda kim bir kule yapmak ister de, bitirmeye yetecek parası olup olmadığını anlamak için önce oturup hesap etmez?”',
+		'“Onlara, ‘Dikkatli olun!’ dedi. ‘Her türlü açgözlülükten sakının. Çünkü insanın yaşamı, malının çokluğuna bağlı değildir.’”',
+		'“Zengin yoksulu yönetir, borç alan borç verene kul olur.”',
+		'“Kötü kişi borç alır, geri ödemez, doğru kişi cömertçe verir.”',
+		'“Elbette Tanrı yolunda yaşamak, kanaatle birlikte büyük kazançtır.”',
+		'“Tembel eller insanı yoksul kılar, çalışkan eller zengin eder.”',
+	];
+	@override List<String> get refs => [
+		'Mezmur 24:1',
+		'Süleyman\'ın Özdeyişleri 3:9',
+		'2 Korintliler 9:7',
+		'Süleyman\'ın Özdeyişleri 21:20',
+		'Süleyman\'ın Özdeyişleri 30:25',
+		'Süleyman\'ın Özdeyişleri 13:11',
+		'Luka 14:28',
+		'Luka 12:15',
+		'Süleyman\'ın Özdeyişleri 22:7',
+		'Mezmur 37:21',
+		'1 Timoteos 6:6',
+		'Süleyman\'ın Özdeyişleri 10:4',
+	];
+}
+
+// Path: finances.categories
+class _Translations$finances$categories$tr extends Translations$finances$categories$fr {
+	_Translations$finances$categories$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => 'Konut';
+	@override String get food => 'Gıda';
+	@override String get transport => 'Ulaşım';
+	@override String get utilities => 'Faturalar';
+	@override String get health => 'Sağlık';
+	@override String get education => 'Eğitim ve çocuklar';
+	@override String get family => 'Aile ve destek';
+	@override String get clothing => 'Giyim';
+	@override String get leisure => 'Gezme ve eğlence';
+	@override String get other => 'Diğer';
+}
+
+// Path: finances.plan
+class _Translations$finances$plan$tr extends Translations$finances$plan$fr {
+	_Translations$finances$plan$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Ayın planım';
+	@override String get noIncome => 'Gelirini kaydet: planın kendiliğinden dolar.';
+	@override String get fixed => 'sabit';
+	@override String toGive({required Object amount}) => 'Verilecek: ${amount}';
+	@override String get given => 'Verildi';
+	@override String carried({required Object amount}) => '${amount} kadarı devredildi';
+	@override String toSave({required Object amount}) => 'Kenara ayrılacak: ${amount}';
+	@override String get saved => 'Kenara ayrıldı';
+	@override String get choosePercent => 'Bir yüzde seç';
+	@override String get nothingPlanned => 'Bu ay planlanan bir şey yok';
+	@override String get paid => 'Ödendi';
+	@override String get unassigned => 'Atanmamış';
+	@override String overIncome({required Object amount}) => 'Gelirinden ${amount} fazla planlıyorsun.';
+	@override String get advised => 'Önerilen plan';
+	@override String get aboveBenchmark => 'Ölçütün üzerinde';
+	@override String get titheToGive => 'Bu ay verilecek';
+	@override String get planned => 'Planlanan';
+	@override String get spent => 'Harcanan';
+	@override String get left => 'Kalan';
+	@override String note({required Object amount}) => '${amount} kaydet';
+	@override String get noteAmount => 'Tutar kaydet';
+	@override String get editEnvelope => 'Zarfı düzenle';
+	@override String get changePercent => 'Yüzdeyi değiştir';
+	@override String get changeMonth => 'Bu ayın tutarını değiştir';
+	@override String get backToAuto => 'Otomatik tutara dön';
+	@override String get adjustedHint => 'Tutar yalnızca bu ay için değiştirildi';
+	@override String autoHint({required Object percent}) => 'Ayın gelirinin ${percent} kadarı';
+	@override String get fixedHint => 'Her ay sabit tutar';
+	@override String get manualHint => 'Elle, ay ay planlanır';
+	@override String get titheHint => 'Her zaman gelirinin onda biri';
+	@override String get offeringTitle => 'Bağışın';
+	@override String get savingTitle => 'Birikimin';
+	@override String get percentLabel => 'Gelirinin yüzdesi';
+	@override String percentWorth({required Object amount}) => 'yani bu ay ${amount}';
+	@override String get percentFromGoal => 'Rapordaki “Bağışlar” hedefinden önerildi';
+	@override String get percentInvalid => '0 ile 100 arasında.';
+	@override String get percentSaved => 'Yüzde kaydedildi';
+	@override String get monthSaved => 'Ayın tutarı kaydedildi';
+}
+
+// Path: finances.envelopeForm
+class _Translations$finances$envelopeForm$tr extends Translations$finances$envelopeForm$fr {
+	_Translations$finances$envelopeForm$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String menu({required Object name}) => '“${name}” seçenekleri';
+	@override String get edit => 'Düzenle';
+	@override String get remove => 'Sil';
+	@override String get addTitle => 'Yeni zarf';
+	@override String get editTitle => 'Zarfı düzenle';
+	@override String get nameRequired => 'Zarfa bir ad ver.';
+	@override String get category => 'Kategori';
+	@override String get suggested => 'Addan önerildi';
+	@override String get share => 'Her ay planlanan';
+	@override String get sharePercent => 'Gelirin %\'si';
+	@override String get shareFixed => 'Sabit tutar';
+	@override String get shareManual => 'Elle';
+	@override String get percentInvalid => '1 ile 100 arasında.';
+	@override String get amountLabel => 'Her ayki tutar';
+	@override String get manualHint => 'Planlanan tutarı ay ay kendin yazarsın.';
+	@override String get noIncomeWorth => 'Tutar her ay gelirini izleyecek.';
+	@override String get archive => 'Zarfı sil';
+	@override String archiveConfirm({required Object name}) => '“${name}” silinsin mi?';
+	@override String get archiveText => 'Önceden kaydedilen harcamalar kendi aylarında kalır. Artık önerilmeyecek.';
+	@override String get archived => 'Zarf silindi';
+	@override String get saved => 'Zarf kaydedildi';
+	@override String get pastHint => 'Geçmiş aylar planladıklarını korur.';
+}
+
+// Path: finances.advice
+class _Translations$finances$advice$tr extends Translations$finances$advice$fr {
+	_Translations$finances$advice$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String benchmarkMax({required Object percent}) => 'Ölçüt: gelirinin en fazla ${percent} kadarı.';
+	@override String benchmarkRange({required Object low, required Object high}) => 'Ölçüt: gelirinin ${low} ile ${high} arası.';
+	@override String benchmarkWants({required Object percent}) => 'Ölçüt: tüm isteklerin (gezme, giyim) için en fazla ${percent}.';
+	@override String get benchmarkFood => 'Çoğu zaman gelirin %10 ile %15\'i; gelir küçükse daha fazla.';
+	@override String get sourceRamsey => 'Kaynak: Ramsey Solutions.';
+	@override String get sourceHousing => 'Kaynak: Ramsey Solutions. %30\'un üzerinde bir hane “maliyet yükü altında” sayılır (HUD standardı, Amerika Birleşik Devletleri).';
+	@override String get sourceWants => 'Kaynak: E. Warren ve A. Warren Tyagi\'nin 50/30/20 kuralı, “All Your Worth” (2005).';
+	@override String get sourceFood => 'Yaygın bir ölçüt, tek bir kaynağı yok.';
+	@override String get disclaimer => 'Bunlar çoğunlukla Kuzey Amerikalı yazarlardan alınan ölçütlerdir: kendi gerçekliğine uyarla.';
+	@override String get give => 'Ver';
+	@override String get save => 'Biriktir';
+	@override String get live => 'Yaşa';
+	@override String benchmark({required Object percent}) => 'ölçüt ${percent}';
+	@override String needsWants({required Object needs, required Object wants}) => 'Yaşamak için: ihtiyaçlara ${needs}, isteklere (gezme, giyim) ${wants}.';
+	@override String get rule503020 => '50/30/20 ölçütü: ihtiyaçlara %50, isteklere %30, birikime %20.';
+	@override String get rule101080 => '10 · 10 · 80 ölçütü: %10 ver, %10 biriktir, %80 ile yaşa.';
+	@override String saveMore({required Object percent}) => '${percent} altında biriktirmeyi planlıyorsun: küçük bir adım daha bile sayılır.';
+	@override String get understand => 'Bu ölçütleri anla';
+	@override String get offerTitle => 'Gelirine göre önerilen bir plan?';
+	@override String get offerText => 'Gelirin, tanınmış ölçütlere göre zarfların arasında paylaştırılır. Uygulamadan önce istediğini değiştirirsin.';
+	@override String get offerSee => 'Önerilen planı gör';
+	@override String get offerLater => 'Sonra';
+	@override String get advisedIntro => 'Ayın tüm gelirini paylaştırmanın bir yolu. İstediğini değiştir, sonra uygula.';
+	@override String get total => 'Toplam';
+	@override String over100({required Object percent}) => 'Toplam %100\'ün üzerinde: ${percent} düş.';
+	@override String get apply => 'Uygula';
+	@override String get applied => 'Plan uygulandı';
+	@override String get needIncome => 'Önerilen plan ayın gelirini paylaştırır: önce gelirini kaydet.';
+	@override String get noteIncome => 'Gelirimi kaydet';
+	@override String fixedKept({required Object amount}) => 'Sabit tutar korundu: ${amount}';
+	@override String percentFor({required Object name}) => 'Yüzde: ${name}';
+}
+
+// Path: finances.categoryWords
+class _Translations$finances$categoryWords$tr extends Translations$finances$categoryWords$fr {
+	_Translations$finances$categoryWords$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override List<String> get housing => [
+		'kira',
+		'ev',
+		'konut',
+		'daire',
+		'aidat',
+		'kredi',
+		'emlak',
+	];
+	@override List<String> get food => [
+		'gıda',
+		'yemek',
+		'market',
+		'pazar',
+		'mutfak',
+		'bakkal',
+	];
+	@override List<String> get transport => [
+		'ulaşım',
+		'taksi',
+		'yakıt',
+		'benzin',
+		'mazot',
+		'otobüs',
+		'araba',
+		'dolmuş',
+	];
+	@override List<String> get utilities => [
+		'fatura',
+		'elektrik',
+		'su',
+		'telefon',
+		'internet',
+		'doğalgaz',
+		'gaz',
+		'kontör',
+	];
+	@override List<String> get health => [
+		'sağlık',
+		'ilaç',
+		'hastane',
+		'eczane',
+		'doktor',
+		'tedavi',
+	];
+	@override List<String> get education => [
+		'okul',
+		'eğitim',
+		'harç',
+		'çocuk',
+		'çocuklar',
+		'kitap',
+		'kurs',
+		'ders',
+	];
+	@override List<String> get family => [
+		'aile',
+		'anne',
+		'baba',
+		'akraba',
+		'destek',
+	];
+	@override List<String> get clothing => [
+		'giyim',
+		'kıyafet',
+		'elbise',
+		'ayakkabı',
+	];
+	@override List<String> get leisure => [
+		'gezme',
+		'eğlence',
+		'restoran',
+		'sinema',
+		'tatil',
+		'kafe',
+		'hobi',
+		'oyun',
+	];
+}
+
+// Path: finances.export
+class _Translations$finances$export$tr extends Translations$finances$export$fr {
+	_Translations$finances$export$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'PDF olarak dışa aktar';
+	@override String get tileText => 'Hafta, ay veya yıl';
+	@override String get screenTitle => 'Bilançomu dışa aktar';
+	@override String get week => 'Hafta';
+	@override String get month => 'Ay';
+	@override String get year => 'Yıl';
+	@override String get previous => 'Önceki dönem';
+	@override String get next => 'Sonraki dönem';
+	@override String get amountsHint => 'PDF her zaman tutarlarını içerir: o senin belgendir.';
+	@override String get missing => 'Bu dönemin bir ayı okunamadı. Bağlantın olduğunda tekrar dene.';
+	@override String get empty => 'Bu dönemde kayıt yok.';
+	@override String entriesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
+		one: '${n} kayıt',
+		other: '${n} kayıt',
+	);
+	@override late final _Translations$finances$export$doc$tr doc = _Translations$finances$export$doc$tr._(_root);
 }
 
 // Path: journey.groups
@@ -4251,6 +4989,52 @@ class _Translations$gamification$collective$tr extends Translations$gamification
 	);
 	@override String get noDisciples => 'Yol birlikte de yürünür: müritlere eşlik ettiğinde haftalık yürüyüşleri burada, isimsiz olarak görünür.';
 	@override String get anonymous => 'Grup için bir toplam; isimsiz ve sıralamasız.';
+}
+
+// Path: invite.screen
+class _Translations$invite$screen$tr extends Translations$invite$screen$fr {
+	_Translations$invite$screen$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Arkadaşlarını davet et';
+	@override String get discipleTitle => 'Bir mürit davet et';
+	@override String get headline => 'Kardeşlerini getir';
+	@override String get reward => 'İlk aylarında 7 rapor doldurduklarında sana ve onlara 1 ay Premium. Yılda 12 aya kadar hediye.';
+	@override String get discipleHeadline => 'Yeni bir mürit ile yürü';
+	@override String get discipleText => 'Gelecekteki müridin bu bağlantıyla kaydolur: sana bir mürit yetiştiren isteği gönderir, sen de tek dokunuşla kabul edersin. İlk haftasından sonra her birinize bir ay Premium.';
+	@override String get toDisciple => 'Biriyle mi yürüyorsun? Mürit yetiştiren bağlantını gönder';
+	@override String get shareButton => 'Bağlantımı paylaş';
+	@override String share({required Object link}) => 'Seni CMFI Connect\'e davet ediyorum; Tanrı ile yürüyüşünü her gün kaydetmen için cemaatin uygulaması. Bağlantımla kaydol: ${link}';
+	@override String discipleShare({required Object link}) => 'Tanrı ile yürüyüşünde sana eşlik edebilmem için seni CMFI Connect\'e davet ediyorum. Bu bağlantıyla kaydol ve beni mürit yetiştirenin olarak seç: ${link}';
+	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
+		one: '${n} kişi davet edildi',
+		other: '${n} kişi davet edildi',
+	);
+	@override String active({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
+		one: '${n} kişi ilk haftasını tamamladı',
+		other: '${n} kişi ilk haftasını tamamladı',
+	);
+	@override String months({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
+		one: 'Bu yıl ${max} ayın ${n} tanesi alındı',
+		other: 'Bu yıl ${max} ayın ${n} tanesi alındı',
+	);
+}
+
+// Path: invite.field
+class _Translations$invite$field$tr extends Translations$invite$field$fr {
+	_Translations$invite$field$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Seni kim davet etti?';
+	@override String get hint => 'kullanıcı adı, örneğin paul.ngono';
+	@override String found({required Object name}) => '${name} tarafından davet edildin';
+	@override String get unknown => 'Kullanıcı adı bulunamadı';
+	@override String disciple({required Object name}) => '${name} mürit yetiştirenim olur · raporlarımı görecek';
+	@override String request({required Object name}) => '${name} isteğini alacak.';
 }
 
 // Path: games.journey
@@ -4794,6 +5578,42 @@ class _Translations$bible$v2$aroundPage$tr extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'Tekrar et';
 	@override String get learn => 'Ezberle';
+}
+
+// Path: finances.wisdom.themes
+class _Translations$finances$wisdom$themes$tr extends Translations$finances$wisdom$themes$fr {
+	_Translations$finances$wisdom$themes$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get all => 'Tümü';
+	@override String get heart => 'Yürek';
+	@override String get give => 'Vermek';
+	@override String get save => 'Biriktirmek';
+	@override String get spend => 'Harcamak';
+	@override String get debt => 'Borçlar';
+}
+
+// Path: finances.export.doc
+class _Translations$finances$export$doc$tr extends Translations$finances$export$doc$fr {
+	_Translations$finances$export$doc$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Finansal bilanço';
+	@override String get summary => 'Özet';
+	@override String get ztf => 'ZTF formu · Finanslar';
+	@override String get plan => 'Plan ve gerçekleşen';
+	@override String get byEnvelope => 'Zarflara göre harcama';
+	@override String get savingsDebts => 'Birikim ve borçlar';
+	@override String get debtsRepaid => 'Dönem içinde ödenen';
+	@override String get byMonth => 'Ay ay';
+	@override String get monthColumn => 'Ay';
+	@override String get total => 'Toplam';
+	@override String get kind => 'Tür';
+	@override String get detail => 'Ayrıntı';
 }
 
 // Path: journey.steps.firstReport
@@ -5435,6 +6255,8 @@ extension on TranslationsTr {
 			'app.tagline' => 'Her gün birlikte büyüyoruz.',
 			'app.languageName' => 'Türkçe',
 			'app.shareInvite' => ({required Object url}) => 'CMFI Connect uygulamasını indir: ${url}',
+			'app.shareOnApp' => ({required Object what}) => 'CMFI Connect\'te ${what}',
+			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
 			'common.retry' => 'Tekrar dene',
 			'common.cancel' => 'Vazgeç',
 			'common.save' => 'Kaydet',
@@ -5640,6 +6462,24 @@ extension on TranslationsTr {
 			'nav.bible' => 'Kutsal Kitap',
 			'nav.games' => 'Oyunlar',
 			'nav.menu' => 'Sen',
+			'globalSearch.open' => 'Ara',
+			'globalSearch.hint' => 'İlahi, ayet, öğreti…',
+			'globalSearch.tip' => 'Uygulamanın tamamında ara: ilahiler, Kutsal Kitap, öğretiler, belgeler, etkinlikler, dua konuları ve sayfalar.',
+			'globalSearch.recent' => 'Son aramalar',
+			'globalSearch.clearRecent' => 'Tümünü temizle',
+			'globalSearch.removeRecent' => ({required Object query}) => '“${query}” aramasını kaldır',
+			'globalSearch.all' => 'Tümü',
+			'globalSearch.kinds.pages' => 'Sayfalar',
+			'globalSearch.kinds.bible' => 'Kutsal Kitap',
+			'globalSearch.kinds.hymns' => 'İlahiler',
+			'globalSearch.kinds.teachings' => 'Öğretiler',
+			'globalSearch.kinds.documents' => 'Belgeler',
+			'globalSearch.kinds.events' => 'Etkinlikler',
+			'globalSearch.kinds.prayer' => 'Dua konuları',
+			'globalSearch.seeAll' => 'Tümünü gör',
+			'globalSearch.none' => ({required Object query}) => '“${query}” için hiçbir şey bulunamadı.',
+			'globalSearch.offline' => 'Ağ yok: bu bölüm bağlantı gelince geri gelecek.',
+			'globalSearch.offlineKept' => 'Ağ yok: yalnızca indirilen mesajlar.',
 			'home.greeting' => ({required Object name}) => 'Merhaba ${name}',
 			'home.greetingNoName' => 'Merhaba',
 			'home.progress' => ({required Object filled, required Object total}) => '${filled} / ${total}',
@@ -5923,6 +6763,8 @@ extension on TranslationsTr {
 			'newItem.measuresKept' => 'Ölçtüğü şey değişmez: önceden doldurulan günler onu korur.',
 			'more.title' => 'Daha fazla',
 			'more.editProfile' => 'Profilimi düzenle',
+			_ => null,
+		} ?? switch (path) {
 			'more.community' => 'Cemaat',
 			'more.events' => 'Etkinlikler',
 			'more.reports' => 'Günlük rapor',
@@ -5943,8 +6785,8 @@ extension on TranslationsTr {
 			'more.logoutPendingTitle' => 'Henüz gönderilmeyen günler',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: 'Ağ yokken kaydedilen ${n} gün henüz gönderilmedi. Şimdi çıkış yaparsan kaybolacak.', other: 'Ağ yokken kaydedilen ${n} gün henüz gönderilmedi. Şimdi çıkış yaparsan kaybolacaklar.', ), 
 			'more.logoutAnyway' => 'Çıkış yap',
-			_ => null,
-		} ?? switch (path) {
+			'more.logoutSyncTitle' => 'Henüz hesabında değil',
+			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} değişiklik (Kutsal Kitap, tefekkürler…) henüz hesabına kaydedilmedi. Bu telefonda bir sonraki girişinde gönderilecek.', other: '${n} değişiklik (Kutsal Kitap, tefekkürler…) henüz hesabına kaydedilmedi. Bu telefonda bir sonraki girişinde gönderilecek.', ), 
 			'more.admin' => 'Yönetim',
 			'more.staff' => 'Ekip ve roller',
 			'more.manageEvents' => 'Etkinlikleri yönet',
@@ -6008,6 +6850,10 @@ extension on TranslationsTr {
 			'authorities.makeMakerText' => ({required Object name}) => '${name} bilgilendirilecek.',
 			'authorities.makeMakerTextFormer' => ({required Object name, required Object former}) => '${name} bilgilendirilecek. ${former} önderlerin arasında kalır.',
 			'authorities.madeMaker' => ({required Object name}) => '${name} artık senin mürit yetiştirenin.',
+			'authorities.financeSharing.title' => 'Finans özetimi paylaş',
+			'authorities.financeSharing.help' => ({required Object name}) => '${name} ayının özetini yüzdeler ve evet ya da hayır olarak görür: asla bir tutar, bir harcama ya da bir alacaklı değil.',
+			'authorities.financeSharing.on' => ({required Object name}) => 'Finans özetin ${name} ile paylaşılıyor.',
+			'authorities.financeSharing.off' => ({required Object name}) => '${name} artık finans özetini görmüyor.',
 			'members.username' => 'Kullanıcı adı',
 			'members.usernameHint' => 'ad.soyad',
 			'members.usernameHelp' => 'Diğer üyeler seni böyle bulacak.',
@@ -6122,6 +6968,13 @@ extension on TranslationsTr {
 			'hymns.lyrics.shareText' => 'Metni paylaş',
 			'hymns.lyrics.copy' => 'Kopyala',
 			'hymns.lyrics.reference' => ({required Object number, required Object title}) => '— İlahi ${number}, ${title}',
+			'hymns.audio.listen' => 'Bu ilahiyi dinle',
+			'hymns.audio.pause' => 'Duraklat',
+			'hymns.audio.resume' => 'Devam et',
+			'hymns.audio.stop' => 'Dinlemeyi durdur',
+			'hymns.audio.offline' => 'Bu ilahi henüz ağ olmadan dinlenemiyor. Bir kez dinledikten sonra telefonunda kalır.',
+			'hymns.audio.hasAudio' => 'Dinlenebilir',
+			'hymns.audio.nowPlaying' => 'Şimdi çalıyor',
 			'comingSoon.badge' => 'Yakında',
 			'comingSoon.backHome' => 'Ana sayfaya dön',
 			'events.title' => 'Etkinlikler',
@@ -6424,6 +7277,8 @@ extension on TranslationsTr {
 			'premium.end.dayTitle' => 'Premium\'un yarın bitiyor',
 			'premium.end.dayBody' => 'Hiçbir şey kaybetmemek için şimdi uzat: yeni süre sonuna eklenir.',
 			'premium.end.renewTitle' => 'Premium\'un yakında yenileniyor',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => '${date} tarihinde telefonuna bir ödeme isteği gelecek: devam etmek için PIN\'inle onayla.',
 			'premium.nudge.title' => 'Yürüyüşünü takip et',
 			'premium.nudge.text' => 'Tanrı ile yılın, hedeflerinin ilerleyişi ve ana ekran widget\'ı.',
@@ -6457,8 +7312,6 @@ extension on TranslationsTr {
 			'premium.welcome.statsText' => 'Hafta hafta nasıl büyüdükleri.',
 			'premium.welcome.offlineText' => 'Mesajları her yerde dinle.',
 			'premium.welcome.supportText' => 'Uygulama tüm kardeşlik için yaşıyor ve büyüyor.',
-			_ => null,
-		} ?? switch (path) {
 			'homeWidget.title' => 'Bugün',
 			'homeWidget.done' => 'Tamam',
 			'homeWidget.todo' => 'Doldurulacak',
@@ -6868,9 +7721,34 @@ extension on TranslationsTr {
 			'verses.photoN' => ({required Object n}) => 'Görsel ${n}',
 			'verses.colorN' => ({required Object n}) => 'Renk ${n}',
 			'verses.ownPhoto' => 'Senin fotoğrafın',
+			'verses.youversionImages' => 'YouVersion görselleri',
+			'verses.youversionImage' => 'YouVersion görseli',
+			'verses.youversionImageN' => ({required Object n}) => 'YouVersion görseli ${n}',
 			'verses.style' => 'Stil',
 			'verses.styleQuote' => 'Alıntı',
 			'verses.styleCard' => 'Kart',
+			'bibleStudy.study' => 'İncele',
+			'bibleStudy.studyOf' => ({required Object passage}) => 'İnceleme · ${passage}',
+			'bibleStudy.dictionary' => 'Sözlük',
+			'bibleStudy.original' => 'Grekçe ve İbranice',
+			'bibleStudy.dictionaryTitle' => 'Kutsal Kitap sözlüğü',
+			'bibleStudy.dictionaryHint' => 'Bir kişi, bir yer, bir kelime…',
+			'bibleStudy.dictionaryTip' => 'Kutsal Kitap\'tan bir kişi, bir yer ya da bir kelime ara: İbrahim, Yeruşalim, lütuf…',
+			'bibleStudy.dictionaryNone' => ({required Object query}) => 'Sözlükte “${query}” için hiçbir şey yok.',
+			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Kutsal Kitap sözlüğü: “${word}”',
+			'bibleStudy.noEntries' => 'Sözlükte bu ayetlerle ilgili bir madde yok.',
+			'bibleStudy.inEnglish' => 'Maddeler şimdilik İngilizce.',
+			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, kamu malı), Theographic Bible Metadata aracılığıyla (CC BY-SA 4.0)',
+			'bibleStudy.hebrew' => 'İbranice',
+			'bibleStudy.greek' => 'Grekçe',
+			'bibleStudy.verseIn' => ({required Object n, required Object language}) => 'Ayet ${n} · ${language}',
+			'bibleStudy.noOriginal' => 'Bu ayet için özgün metin yok.',
+			'bibleStudy.tapWord' => 'Anlamını görmek için bir kelimeye dokun.',
+			'bibleStudy.glossesInEnglish' => 'Kelimesi kelimesine çeviri ve tanımlar İngilizce.',
+			'bibleStudy.originalSource' => 'Özgün metin ve dilbilgisi çözümlemesi: Berean Interlinear Bible (kamu malı)',
+			'bibleStudy.strong' => ({required Object number}) => 'Strong ${number}',
+			'bibleStudy.lexiconMissing' => 'Sözlükte bu kelime için bir madde yok.',
+			'bibleStudy.lexiconSource' => 'Sözlük: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)',
 			'bible.title' => 'Kutsal Kitap',
 			'bible.books' => 'Kitaplar',
 			'bible.oldTestament' => 'Eski Antlaşma',
@@ -6886,6 +7764,9 @@ extension on TranslationsTr {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} ayet', other: '${n} ayet', ), 
 			'bible.searchLimit' => ({required Object n}) => 'İlk ${n} ayet',
 			'bible.searchNeedsDownload' => 'Tüm Kutsal Kitap\'ta sözcük aramak için indir. Bir bölüm yazmak şimdiden mümkün: "Yuhanna 3:16".',
+			'bible.searchThemes' => 'Bu konuda',
+			'bible.searchWords' => 'Bu kelimelerle',
+			'bible.searchThemesAll' => 'Tümünü gör',
 			'bible.open' => ({required Object reference}) => '${reference} bölümünü aç',
 			'bible.previous' => 'Önceki bölüm',
 			'bible.next' => 'Sonraki bölüm',
@@ -6910,6 +7791,8 @@ extension on TranslationsTr {
 			'bible.highlights' => 'Vurgulananlar',
 			'bible.noFavorites' => 'Burada bulmak için bir ayete dokun, sonra “Ayetlerime kaydet”e dokun.',
 			'bible.noHighlights' => 'Vurgulamak için bir ayete, sonra bir renge dokun.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.tapHint' => 'Vurgulamak, kaydetmek, kopyalamak ya da paylaşmak için bir ayete dokun.',
 			'bible.highlight' => ({required Object color}) => '${color} ile vurgula',
 			'bible.colors.yellow' => 'sarı',
@@ -6971,8 +7854,6 @@ extension on TranslationsTr {
 			'bible.listen.previousChapter' => 'Önceki bölüm',
 			'bible.listen.nextChapter' => 'Sonraki bölüm',
 			'bible.listen.play' => 'Oynat',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.pause' => 'Duraklat',
 			'bible.listen.creditHint' => 'Trésorsonore sitesini aç',
 			'bible.listen.progress' => 'Bölüm ilerlemesi',
@@ -7215,6 +8096,12 @@ extension on TranslationsTr {
 			'disciples.withGoals' => ({required Object items, required Object percent}) => '${items} · hedefler %${percent}',
 			'disciples.noReportDay' => ({required Object date}) => '${date} · rapor yok',
 			'disciples.noReportDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: 'Raporsuz ${n} gün', other: 'Raporsuz ${n} gün', ), 
+			'disciples.finances.title' => 'Ayın finansları',
+			'disciples.finances.commitments' => ({required Object list}) => 'Taahhütler: ${list}',
+			'disciples.finances.budget' => 'bütçe',
+			'disciples.finances.tithe' => 'ondalık',
+			'disciples.finances.offering' => 'bağış',
+			'disciples.finances.separator' => ', ',
 			'weekStory.title' => 'Tanrı ile haftan',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} – ${to}',
 			'weekStory.intro' => 'Bu hafta Rab ile yaşadıklarına bir bak.',
@@ -7279,6 +8166,14 @@ extension on TranslationsTr {
 			'yearStory.goalsLead' => 'Hedeflerin',
 			'yearStory.goalsReached' => 'ortalama ulaşıldı',
 			'yearStory.bestMonth' => ({required Object month, required Object percent}) => 'En iyi ayın: ${month} · ${percent}',
+			'yearStory.yearWordLead' => 'Yılın sözün',
+			'yearStory.yearWords.faithfulness' => 'Sadakat',
+			'yearStory.yearWords.prayer' => 'Dua',
+			'yearStory.yearWords.word' => 'Söz',
+			'yearStory.yearWords.consecration' => 'Adanmışlık',
+			'yearStory.yearWords.perseverance' => 'Sebat',
+			'yearStory.yearWords.beginning' => 'Yeni bir başlangıç',
+			'yearStory.yearWordGoals' => ({required Object percent}) => 'Hedeflerinin ${percent} kadarına ulaşıldı',
 			'yearStory.summaryTitle' => 'Tanrı ile yılım',
 			'yearStory.statDays' => 'gün dolduruldu',
 			'yearStory.statStreak' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: 'gün üst üste, rekorun', other: 'gün üst üste, rekorun', ), 
@@ -7410,6 +8305,8 @@ extension on TranslationsTr {
 			'biblePlan.customDays' => 'Gün sayısı',
 			'biblePlan.customDaysHint' => '1 ile 730 gün arası',
 			'biblePlan.endsOn' => ({required Object date}) => '${date} tarihinde biter',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'Plan ${date} tarihinde başlar.',
 			'biblePlan.start' => 'Planı başlat',
 			'biblePlan.dayOf' => ({required Object total, required Object day}) => '${total} günün ${day}. günü',
@@ -7477,16 +8374,16 @@ extension on TranslationsTr {
 			'teachings.minutes' => ({required Object n}) => '${n} dk',
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} sa ${m} dk',
 			'teachings.left' => ({required Object time}) => '${time} kaldı',
+			'teachings.fresh' => 'Yeni',
 			'teachings.nowPlaying' => 'Çalıyor',
 			'teachings.resume' => 'Devam et',
 			'teachings.editions' => 'Yıllar',
 			'teachings.allOfCategory' => 'Tüm mesajlar',
 			'teachings.backToShelves' => ({required Object name}) => '${name} bölümlerine dön',
+			'teachings.shelvesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} bölüm', other: '${n} bölüm', ), 
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} yıl', other: '${n} yıl', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${name} mesajını gör', other: '${name} için tüm ${n} mesajı gör', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: 'Bu yılın dışında 1 mesaj daha', other: 'Bu yılın dışında ${n} mesaj daha', ), 
-			_ => null,
-		} ?? switch (path) {
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: 'Bu mesajı indir', other: '${n} mesajı indir', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: 'Eksik mesajı indir', other: 'Eksik ${n} mesajı indir', ), 
 			'teachings.batchTitle' => 'Telefonunda saklansın mı?',
@@ -7496,6 +8393,10 @@ extension on TranslationsTr {
 			'teachings.batchStop' => 'Durdur',
 			'teachings.batchKept' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: 'Bu mesaj telefonunda', other: '${n} mesaj telefonunda', ), 
 			'teachings.batchRemove' => 'Kaldır',
+			'teachings.batchShort' => 'İndir',
+			'teachings.batchShortProgress' => ({required Object done, required Object total}) => '${done} / ${total}',
+			'teachings.batchOffline' => 'Ağ yok',
+			'teachings.batchBusy' => 'Başka bir indirme sürüyor',
 			'teachings.batchRemoveTitle' => 'Bu mesajlar telefonundan kaldırılsın mı?',
 			'teachings.batchRemoveText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: 'Artık ağ olmadan çalmayacak. Yeniden indirebilirsin.', other: '${n} mesaj artık ağ olmadan çalmayacak. Yeniden indirebilirsin.', ), 
 			'teachings.sizeMb' => ({required Object n}) => '${n} MB',
@@ -7532,6 +8433,7 @@ extension on TranslationsTr {
 			'meditation.kept' => 'Tefekkür saklandı',
 			'meditation.undone' => 'Raporundan çıkarıldı',
 			'meditation.empty' => 'Tefekkürlerin burada görünecek.',
+			'meditation.openInBible' => 'Kutsal Kitap\'ta aç',
 			'memorize.title' => 'Ezber',
 			'memorize.subtitle' => 'Sözü yüreğine sakla',
 			'memorize.toReview' => 'Tekrar edilecek',
@@ -7658,6 +8560,431 @@ extension on TranslationsTr {
 			'souls.prayerTitle' => 'Bir can için dua et',
 			'souls.prayerBody' => 'Bugünün kişisi için dua etmek üzere bir an ayır.',
 			'souls.prayerChannel' => 'Canlar için dua',
+			'finances.reminderTitle' => 'Finansal değerlendirmen',
+			'finances.reminderBody' => 'Ay bitiyor: Tanrı\'nın önünde onu gözden geçirmek için iki dakika ayır.',
+			'finances.reminderChannel' => 'Aylık finansal değerlendirme',
+			'finances.title' => 'Finanslarım',
+			'finances.moreSubtitle' => 'Ondalık, bütçe, birikim ve borçlar',
+			'finances.stepOf' => ({required Object n, required Object total}) => 'Adım ${n} / ${total}',
+			'finances.next' => 'İleri',
+			'finances.commit' => 'Söz veriyorum',
+			'finances.committed' => 'Taahhütlerin kaydedildi. Tanrı seni güçlendirsin!',
+			'finances.stepGive' => 'Tanrı\'ya vermek',
+			'finances.giveIntro' => 'Tüm gelirimden, Tanrı\'ya O\'na ait olanı geri veriyorum.',
+			'finances.tithe' => 'Ondalığımı veriyorum',
+			'finances.titheHint' => 'Tüm gelirimin %10\'u',
+			'finances.offering' => 'Bir bağış ekliyorum',
+			'finances.offeringHint' => 'Ondalığın ötesinde, Tanrı yüreğime koyduğu gibi',
+			'finances.verseGive' => '“Ondalıkların tümünü ambara getirin… Bu konuda beni sınayın, diyor Her Şeye Egemen RAB.”',
+			'finances.verseGiveRef' => 'Malaki 3:10',
+			'finances.stepSave' => 'Birikim',
+			'finances.saveIntro' => 'Her gelirden bir pay ayırıyorum.',
+			'finances.hasSavings' => 'Zaten birikimim var',
+			'finances.savingsStart' => 'Bugün biriktirilen tutar',
+			'finances.savingsTarget' => 'Gelirimden biriktirilecek pay',
+			'finances.noTarget' => 'Henüz değil',
+			'finances.verseSave' => '“Bilgenin evinde değerli hazine ve yağ bulunur, akılsız kişi ise varını yoğunu tüketir.”',
+			'finances.verseSaveRef' => 'Süleyman\'ın Özdeyişleri 21:20',
+			'finances.stepDebts' => 'Borçlar',
+			'finances.debtsIntro' => 'Borçtan çıkıyorum, birbiri ardına, önce en küçüğü.',
+			'finances.inDebt' => 'Şu anda borçlarım var',
+			'finances.verseDebts' => '“Birbirinizi sevmek dışında kimseye borçlu kalmayın.”',
+			'finances.verseDebtsRef' => 'Romalılar 13:8',
+			'finances.stepBudget' => 'Bütçe ve para birimi',
+			'finances.budgetIntro' => 'Her ay, harcayacaklarımı zarf zarf planlıyorum.',
+			'finances.budget' => 'Her ay bütçe tutuyorum',
+			'finances.currency' => 'Para birimi',
+			'finances.currencyHint' => 'İlk tutarların kaydedildikten sonra artık değiştirilemez.',
+			'finances.invalidAmount' => 'Geçerli bir tutar gir.',
+			'finances.envelopes.housing' => 'Konut',
+			'finances.envelopes.food' => 'Gıda',
+			'finances.envelopes.transport' => 'Ulaşım',
+			'finances.envelopes.health' => 'Sağlık',
+			'finances.envelopes.family' => 'Aile',
+			'finances.envelopes.education' => 'Eğitim',
+			'finances.envelopes.other' => 'Diğer',
+			'finances.envelopes.utilities' => 'Faturalar',
+			'finances.envelopes.leisure' => 'Gezmeler',
+			'finances.percent' => ({required Object n}) => '%${n}',
+			'finances.income' => 'Gelir',
+			'finances.titheDue' => 'Bu ay verilecek ondalık',
+			'finances.titheAhead' => 'Ondalık: öndesin',
+			'finances.titheGiven' => 'Verilen ondalık',
+			'finances.offeringGiven' => 'Bağış',
+			'finances.faithful' => 'Ondalıkta sadık',
+			'finances.left' => ({required Object amount}) => '${amount} kaldı',
+			'finances.over' => ({required Object amount}) => '${amount} aşıldı',
+			'finances.plannedTitle' => ({required Object name}) => '“${name}” için planlanan',
+			'finances.plannedLabel' => 'Bu ay planlanan tutar',
+			'finances.addEnvelope' => 'Zarf ekle',
+			'finances.envelopeName' => 'Zarfın adı',
+			'finances.savingsTitle' => 'Birikim',
+			'finances.savedThisMonth' => ({required Object percent}) => 'Bu ay gelirinin ${percent} kadarı',
+			'finances.savingsGoal' => ({required Object percent}) => 'Hedef: ${percent}',
+			'finances.savingsBalance' => 'Toplam birikim',
+			'finances.entriesTitle' => 'Kayıtlar',
+			'finances.noEntries' => 'Bu ay kayıt yok. Bir gelir, ondalık ya da harcama kaydetmek için + simgesine dokun.',
+			'finances.addEntry' => 'Kayıt ekle',
+			'finances.editEntry' => 'Kaydı düzenle',
+			'finances.amount' => 'Tutar',
+			'finances.day' => 'Gün',
+			'finances.envelope' => 'Zarf',
+			'finances.note' => 'Not (isteğe bağlı)',
+			'finances.deleteEntry' => 'Sil',
+			'finances.deleteConfirm' => 'Bu kayıt silinsin mi?',
+			'finances.deleted' => 'Kayıt silindi',
+			'finances.added' => 'Kaydedildi!',
+			'finances.hide' => 'Tutarları gizle',
+			'finances.show' => 'Tutarları göster',
+			'finances.lock' => ({required Object method}) => '${method} ile kilitle',
+			'finances.lockedTitle' => 'Finansların kilitli',
+			'finances.unlock' => 'Kilidi aç',
+			'finances.unlockReason' => 'Finanslarını aç',
+			'finances.reminder' => 'Ay sonu değerlendirme hatırlatıcısı',
+			'finances.commitments' => 'Taahhütlerim',
+			'finances.previousMonth' => 'Önceki ay',
+			'finances.nextMonth' => 'Sonraki ay',
+			'finances.noEnvelope' => 'Önce bir zarf ekle.',
+			'finances.kinds.income' => 'Gelir',
+			'finances.kinds.tithe' => 'Ondalık',
+			'finances.kinds.offering' => 'Bağış',
+			'finances.kinds.expense' => 'Harcama',
+			'finances.kinds.saving' => 'Birikim',
+			'finances.kinds.withdrawal' => 'Çekim',
+			'finances.debtsTitle' => 'Borçlar',
+			'finances.debtsLeft' => 'Ödenecek kalan',
+			'finances.nextDebt' => ({required Object name}) => 'Sıradaki ödenecek: ${name}',
+			'finances.noDebts' => 'Kayıtlı borç yok. Tanrı seni özgür tutsun!',
+			'finances.addDebt' => 'Borç ekle',
+			'finances.editDebt' => 'Borcu düzenle',
+			'finances.creditor' => 'Alacaklı',
+			'finances.debtAmount' => 'Borç alınan tutar',
+			'finances.startedOn' => 'Başlangıç',
+			'finances.dueOn' => 'Son ödeme tarihi',
+			'finances.noDueOn' => 'Tarih yok',
+			'finances.debtNote' => 'Not (isteğe bağlı)',
+			'finances.deleteDebt' => 'Borcu sil',
+			'finances.deleteDebtConfirm' => 'Bu borç ve ödemeleri silinsin mi?',
+			'finances.debtSaved' => 'Borç kaydedildi',
+			'finances.pay' => 'Ödeme kaydet',
+			'finances.payTitle' => ({required Object name}) => '${name} için ödeme',
+			'finances.payLabel' => 'Ödenen tutar',
+			'finances.paid' => ({required Object amount, required Object paid}) => '${amount} borcun ${paid} kadarı ödendi',
+			'finances.debtLeft' => ({required Object amount}) => '${amount} kaldı',
+			'finances.dueBy' => ({required Object date}) => '${date} tarihinden önce',
+			'finances.closedDebts' => ({required Object n}) => 'Kapananlar (${n})',
+			'finances.debtClosed' => 'Borç kapandı! Tanrı\'ya yücelik olsun 🎉',
+			'finances.tooLarge' => 'Bu, ödenecek kalan tutardan fazla.',
+			'finances.stepsTitle' => 'Borçtan çıkmanın 6 adımı',
+			'finances.stepsDone' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '6 adımın ${n} tanesi', other: '6 adımın ${n} tanesi', ), 
+			'finances.debtSteps.list' => 'Tüm borçlarımı listele',
+			'finances.debtSteps.pray' => 'Her biri için dua et',
+			'finances.debtSteps.repent' => 'Beni buraya getiren şeyden tövbe et',
+			'finances.debtSteps.means' => 'Ödeme imkânı için dua et',
+			'finances.debtSteps.plan' => 'Ödemeleri planla',
+			'finances.debtSteps.repay' => 'Borçları birbiri ardına öde',
+			'finances.flowTitle' => 'Giren ve çıkan para',
+			'finances.flowIn' => 'Giren',
+			'finances.flowOut' => 'Çıkan',
+			'finances.flowGiven' => 'Tanrı\'ya verilen',
+			'finances.flowSpent' => 'Harcanan',
+			'finances.flowSaved' => 'Kenara ayrılan',
+			'finances.flowBalance' => 'Bu ay kalan',
+			'finances.flowOver' => 'Bu ay girenden fazlası çıktı.',
+			'finances.flowPlanned' => ({required Object amount}) => 'planlanan ${amount} tutarından',
+			'finances.flowPlanHint' => 'Planın tutarları ayırır ama hiçbir şey kaydetmez: verdiğini, harcadığını ya da biriktirdiğini kaydetmek için “Ayın planım” bölümünde bir satıra dokun.',
+			'finances.flowTrend' => 'Son aylar',
+			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: giren ${incoming}, çıkan ${outgoing}',
+			'finances.titheDoneTitle' => 'Ondalığın tamamı verildi!',
+			'finances.amen' => 'Amin',
+			'finances.report.title' => ({required Object month}) => '${month} özeti',
+			'finances.report.textTitle' => ({required Object month}) => 'Finans özetim · ${month}',
+			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
+			'finances.report.given' => 'Tanrı\'ya verilen',
+			'finances.report.faithful' => 'Ondalıkta sadık',
+			'finances.report.offering' => 'Bağış',
+			'finances.report.savings' => 'Birikim',
+			'finances.report.debts' => 'Borçlar',
+			'finances.report.budget' => 'Bütçeye uyuldu',
+			'finances.report.yes' => 'evet',
+			'finances.report.no' => 'hayır',
+			'finances.report.noIncome' => 'gelir yok',
+			'finances.report.noBudget' => 'bütçe yok',
+			'finances.report.savedYes' => ({required Object percent}) => 'evet (${percent})',
+			'finances.report.debtsDown' => 'azalıyor',
+			'finances.report.debtsSame' => 'bu ay ödeme yok',
+			'finances.report.noDebt' => 'borç yok',
+			'finances.report.income' => 'Gelir',
+			'finances.report.tithe' => 'Ondalık',
+			'finances.report.saved' => 'Biriktirilen',
+			'finances.report.withAmounts' => 'Tutarları ekle',
+			'finances.report.withAmountsHint' => 'Kapalıyken yalnızca yüzdeler ve evet ya da hayır paylaşılır.',
+			'finances.report.share' => 'Paylaş',
+			'finances.report.asImage' => 'Görsel olarak',
+			'finances.report.asText' => 'Metin olarak',
+			'finances.report.brand' => 'CMFI Connect · Finanslarım',
+			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} kapandı', other: '${n} kapandı', ), 
+			'finances.seeReport' => 'Ayın özetini gör',
+			'finances.wisdom.title' => 'Finansal bilgelik',
+			'finances.wisdom.intro' => 'Kutsal Kitap\'tan ve büyük yazarlardan alınmış, kendini kanıtlamış ilkeler, kendi sözlerimizle: sadakatle vermek, biriktirmek, borçtan çıkmak ve iyi yönetmek için.',
+			'finances.wisdom.today' => 'Günün ilkesi',
+			'finances.wisdom.todayLine' => ({required Object title}) => 'Bugün: ${title}',
+			'finances.wisdom.themes.all' => 'Tümü',
+			'finances.wisdom.themes.heart' => 'Yürek',
+			'finances.wisdom.themes.give' => 'Vermek',
+			'finances.wisdom.themes.save' => 'Biriktirmek',
+			'finances.wisdom.themes.spend' => 'Harcamak',
+			'finances.wisdom.themes.debt' => 'Borçlar',
+			'finances.wisdom.inspiredBy' => ({required Object author}) => '${author} esinlenmesiyle',
+			'finances.wisdom.inApp' => 'Uygulamada',
+			'finances.wisdom.source' => 'Ayetler: Kutsal Kitap, Yeni Çeviri',
+			'finances.wisdom.titles.0' => 'Her şey Tanrı\'nındır',
+			'finances.wisdom.titles.1' => 'Önce Tanrı',
+			'finances.wisdom.titles.2' => 'Sevinçle ver',
+			'finances.wisdom.titles.3' => 'Tanrı\'dan hemen sonra kenara ayır',
+			'finances.wisdom.titles.4' => 'Beklenmedik durumlar için yastık',
+			'finances.wisdom.titles.5' => 'Küçük tutarlar birikir',
+			'finances.wisdom.titles.6' => 'Her kuruşa bir görev ver',
+			'finances.wisdom.titles.7' => 'İmkânlarının altında yaşa',
+			'finances.wisdom.titles.8' => 'Yeni borç yok',
+			'finances.wisdom.titles.9' => 'Kartopu',
+			'finances.wisdom.titles.10' => 'Kanaat',
+			'finances.wisdom.titles.11' => 'Kazan, biriktir, ver',
+			'finances.wisdom.texts.0' => 'Paran senin malın değil; sen onun kâhyasısın. Kazandığın şey sana Tanrı tarafından emanet edilmiştir ve her harcama O\'nun adına verilmiş bir karardır. Onu özenle yönetmek zaten tapınmadır.',
+			'finances.wisdom.texts.1' => 'Gelirin geldiği gün, kiradan önce, alışverişten önce ilk iş ondalığı ayır. İlk verdiğimiz, kime güvendiğimizi gösterir; artandan verdiğimiz ise çoğu zaman eksik kalır.',
+			'finances.wisdom.texts.2' => 'Tanrı tutardan çok yüreğe bakar. Amerikalı sanayici R. G. LeTourneau sonunda gelirinin %90\'ını verir oldu; Tanrı\'nın küreğinin kendisininkinden büyük olduğunu söylemeyi severdi. Tohum eker gibi, cömertçe ver.',
+			'finances.wisdom.texts.3' => 'The Richest Man in Babylon kitabının ilk sırrı: kazandığın her şeyin bir kısmı sende kalmalı. Tanrı\'dan sonra, harcamadan önce her gelirin sabit bir payını ayır. Kalan harcanır; ayrılan büyür.',
+			'finances.wisdom.texts.4' => 'Bir arıza, bir hastalık, bir cenaze: beklenmedik olan her zaman gelir. Azar azar, bir aylık harcamayı, sonra üç aylığı kenara koy. Bu yastıkla beklenmedik durumlar artık borca dönüşmez.',
+			'finances.wisdom.texts.5' => '“Küçük harcamalara dikkat et; küçük bir sızıntı büyük bir gemiyi batırır,” diye yazdı Benjamin Franklin. Her gün bir kahve, gereksiz bir abonelik… ve tersine, her hafta kenara konan küçük bir tutar. İkisi de birikir.',
+			'finances.wisdom.texts.6' => 'Ay başlamadan önce her kuruşa bir görev ver: ondalık, birikim, konut, gıda… amaçsız hiçbir şey kalmayana dek. Bütçe bir hapishane değildir: önceden, sakin bir kafayla verilmiş bir karardır.',
+			'finances.wisdom.texts.7' => 'Varlıklı insanların çoğu sandığından daha sade yaşar: uzun süre boyunca kazandıklarından azını harcarlar, kimseyi etkilemeye çalışmadan. Yaşam tarzını başkalarınınkine göre değil, aldığın şeye göre belirle.',
+			'finances.wisdom.texts.8' => 'Borç alan, borç verenin kölesidir. Önce borç eklemeyerek başla: yeni kredi yok, sonra ödenecek alışveriş yok. Bir çukurdan daha derin kazarak çıkılmaz.',
+			'finances.wisdom.texts.9' => 'Borçlarını en küçüğünden en büyüğüne doğru listele. Hepsine asgari ödemeyi yap, geri kalan her şeyi en küçüğüne ver. O bitince, ona verdiğini bir sonrakine ekle: kartopu büyür ve her zafer bir sonrakini cesaretlendirir.',
+			'finances.wisdom.texts.10' => 'Kanaat her şeye sahip olmak değil, Tanrı\'nın bugün verdikleriyle huzur içinde olmaktır. Jeremiah Burroughs ona “nadir bir mücevher” derdi: seni mutluluk vaat eden alışverişlerden özgür kılar ve mutluluğu çalan borçlardan korur.',
+			'finances.wisdom.texts.11' => 'John Wesley paranın kullanımını üç kurala özetledi: dürüstçe kazanabildiğin kadar kazan; israf etmeden biriktirebildiğin kadar biriktir; verebildiğin kadar ver. Çalışkanlık diğer ikisini besler.',
+			'finances.wisdom.practices.0' => 'Her kaydı yaz: bu senin kâhyalık raporundur.',
+			'finances.wisdom.practices.1' => 'Bir gelir kaydedilir kaydedilmez verilecek ondalık görünür: onu her şeyden önce ver.',
+			'finances.wisdom.practices.2' => 'Bağışlarını da kaydet: ay özetinde sayılırlar.',
+			'finances.wisdom.practices.3' => 'Birikim hedefini “Taahhütlerim” bölümünde belirle ve kenara konan her tutarı “Birikim” olarak kaydet.',
+			'finances.wisdom.practices.4' => 'Bu yastığı ilk birikimin yap ve ona yalnızca gerçek bir acil durumda dokun (“Çekim”).',
+			'finances.wisdom.practices.5' => '“Giren ve çıkan para” bölümünde “Harcanan”a bak: küçük satırlar büyük toplamları oluşturur.',
+			'finances.wisdom.practices.6' => 'Ayın başında her zarfa bir tutar ver; sonraki ay bunları devralır.',
+			'finances.wisdom.practices.7' => '“Bu ay kalan” tutarını sıfırın üzerinde tut.',
+			'finances.wisdom.practices.8' => '“Borçlar” bölümünde 6 adımın ilkini işaretle: “Tüm borçlarımı listele”.',
+			'finances.wisdom.practices.9' => '“Borçlar” bölümünde en küçüğü önce gelir: her ödemeni kaydet.',
+			'finances.wisdom.practices.10' => 'Hiçbir zarfa girmeyen bir alışverişten önce bir gün bekle ve dua et.',
+			'finances.wisdom.practices.11' => 'Her ay özetini aç: vermek, biriktirmek ve harcamak aynı sayfada.',
+			'finances.wisdom.verses.0' => '“Dünya ve içindeki her şey, Yeryüzü ve orada yaşayanlar RAB\'bindir.”',
+			'finances.wisdom.verses.1' => '“Servetinle ve bütün ürününün turfandasıyla RAB\'bi onurlandır…”',
+			'finances.wisdom.verses.2' => '“Herkes yüreğinde niyet ettiği gibi versin; isteksizce ya da zorunlulukla değil. Çünkü Tanrı sevinçle vereni sever.”',
+			'finances.wisdom.verses.3' => '“Bilgenin evinde değerli hazine ve yağ bulunur, akılsız kişi ise varını yoğunu tüketir.”',
+			'finances.wisdom.verses.4' => '“Karıncalar güçsüz yaratıklardır, ama yiyeceklerini yazın toplarlar…”',
+			'finances.wisdom.verses.5' => '“Kolay yoldan kazanılan para tükenir, azar azar biriktirense çoğalır.”',
+			'finances.wisdom.verses.6' => '“Aranızda kim bir kule yapmak ister de, bitirmeye yetecek parası olup olmadığını anlamak için önce oturup hesap etmez?”',
+			'finances.wisdom.verses.7' => '“Onlara, ‘Dikkatli olun!’ dedi. ‘Her türlü açgözlülükten sakının. Çünkü insanın yaşamı, malının çokluğuna bağlı değildir.’”',
+			'finances.wisdom.verses.8' => '“Zengin yoksulu yönetir, borç alan borç verene kul olur.”',
+			'finances.wisdom.verses.9' => '“Kötü kişi borç alır, geri ödemez, doğru kişi cömertçe verir.”',
+			'finances.wisdom.verses.10' => '“Elbette Tanrı yolunda yaşamak, kanaatle birlikte büyük kazançtır.”',
+			'finances.wisdom.verses.11' => '“Tembel eller insanı yoksul kılar, çalışkan eller zengin eder.”',
+			'finances.wisdom.refs.0' => 'Mezmur 24:1',
+			'finances.wisdom.refs.1' => 'Süleyman\'ın Özdeyişleri 3:9',
+			'finances.wisdom.refs.2' => '2 Korintliler 9:7',
+			'finances.wisdom.refs.3' => 'Süleyman\'ın Özdeyişleri 21:20',
+			'finances.wisdom.refs.4' => 'Süleyman\'ın Özdeyişleri 30:25',
+			'finances.wisdom.refs.5' => 'Süleyman\'ın Özdeyişleri 13:11',
+			'finances.wisdom.refs.6' => 'Luka 14:28',
+			'finances.wisdom.refs.7' => 'Luka 12:15',
+			'finances.wisdom.refs.8' => 'Süleyman\'ın Özdeyişleri 22:7',
+			'finances.wisdom.refs.9' => 'Mezmur 37:21',
+			'finances.wisdom.refs.10' => '1 Timoteos 6:6',
+			'finances.wisdom.refs.11' => 'Süleyman\'ın Özdeyişleri 10:4',
+			'finances.categories.housing' => 'Konut',
+			'finances.categories.food' => 'Gıda',
+			'finances.categories.transport' => 'Ulaşım',
+			'finances.categories.utilities' => 'Faturalar',
+			'finances.categories.health' => 'Sağlık',
+			'finances.categories.education' => 'Eğitim ve çocuklar',
+			'finances.categories.family' => 'Aile ve destek',
+			'finances.categories.clothing' => 'Giyim',
+			'finances.categories.leisure' => 'Gezme ve eğlence',
+			'finances.categories.other' => 'Diğer',
+			'finances.plan.title' => 'Ayın planım',
+			'finances.plan.noIncome' => 'Gelirini kaydet: planın kendiliğinden dolar.',
+			'finances.plan.fixed' => 'sabit',
+			'finances.plan.toGive' => ({required Object amount}) => 'Verilecek: ${amount}',
+			'finances.plan.given' => 'Verildi',
+			'finances.plan.carried' => ({required Object amount}) => '${amount} kadarı devredildi',
+			'finances.plan.toSave' => ({required Object amount}) => 'Kenara ayrılacak: ${amount}',
+			'finances.plan.saved' => 'Kenara ayrıldı',
+			'finances.plan.choosePercent' => 'Bir yüzde seç',
+			'finances.plan.nothingPlanned' => 'Bu ay planlanan bir şey yok',
+			'finances.plan.paid' => 'Ödendi',
+			_ => null,
+		} ?? switch (path) {
+			'finances.plan.unassigned' => 'Atanmamış',
+			'finances.plan.overIncome' => ({required Object amount}) => 'Gelirinden ${amount} fazla planlıyorsun.',
+			'finances.plan.advised' => 'Önerilen plan',
+			'finances.plan.aboveBenchmark' => 'Ölçütün üzerinde',
+			'finances.plan.titheToGive' => 'Bu ay verilecek',
+			'finances.plan.planned' => 'Planlanan',
+			'finances.plan.spent' => 'Harcanan',
+			'finances.plan.left' => 'Kalan',
+			'finances.plan.note' => ({required Object amount}) => '${amount} kaydet',
+			'finances.plan.noteAmount' => 'Tutar kaydet',
+			'finances.plan.editEnvelope' => 'Zarfı düzenle',
+			'finances.plan.changePercent' => 'Yüzdeyi değiştir',
+			'finances.plan.changeMonth' => 'Bu ayın tutarını değiştir',
+			'finances.plan.backToAuto' => 'Otomatik tutara dön',
+			'finances.plan.adjustedHint' => 'Tutar yalnızca bu ay için değiştirildi',
+			'finances.plan.autoHint' => ({required Object percent}) => 'Ayın gelirinin ${percent} kadarı',
+			'finances.plan.fixedHint' => 'Her ay sabit tutar',
+			'finances.plan.manualHint' => 'Elle, ay ay planlanır',
+			'finances.plan.titheHint' => 'Her zaman gelirinin onda biri',
+			'finances.plan.offeringTitle' => 'Bağışın',
+			'finances.plan.savingTitle' => 'Birikimin',
+			'finances.plan.percentLabel' => 'Gelirinin yüzdesi',
+			'finances.plan.percentWorth' => ({required Object amount}) => 'yani bu ay ${amount}',
+			'finances.plan.percentFromGoal' => 'Rapordaki “Bağışlar” hedefinden önerildi',
+			'finances.plan.percentInvalid' => '0 ile 100 arasında.',
+			'finances.plan.percentSaved' => 'Yüzde kaydedildi',
+			'finances.plan.monthSaved' => 'Ayın tutarı kaydedildi',
+			'finances.envelopeForm.menu' => ({required Object name}) => '“${name}” seçenekleri',
+			'finances.envelopeForm.edit' => 'Düzenle',
+			'finances.envelopeForm.remove' => 'Sil',
+			'finances.envelopeForm.addTitle' => 'Yeni zarf',
+			'finances.envelopeForm.editTitle' => 'Zarfı düzenle',
+			'finances.envelopeForm.nameRequired' => 'Zarfa bir ad ver.',
+			'finances.envelopeForm.category' => 'Kategori',
+			'finances.envelopeForm.suggested' => 'Addan önerildi',
+			'finances.envelopeForm.share' => 'Her ay planlanan',
+			'finances.envelopeForm.sharePercent' => 'Gelirin %\'si',
+			'finances.envelopeForm.shareFixed' => 'Sabit tutar',
+			'finances.envelopeForm.shareManual' => 'Elle',
+			'finances.envelopeForm.percentInvalid' => '1 ile 100 arasında.',
+			'finances.envelopeForm.amountLabel' => 'Her ayki tutar',
+			'finances.envelopeForm.manualHint' => 'Planlanan tutarı ay ay kendin yazarsın.',
+			'finances.envelopeForm.noIncomeWorth' => 'Tutar her ay gelirini izleyecek.',
+			'finances.envelopeForm.archive' => 'Zarfı sil',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => '“${name}” silinsin mi?',
+			'finances.envelopeForm.archiveText' => 'Önceden kaydedilen harcamalar kendi aylarında kalır. Artık önerilmeyecek.',
+			'finances.envelopeForm.archived' => 'Zarf silindi',
+			'finances.envelopeForm.saved' => 'Zarf kaydedildi',
+			'finances.envelopeForm.pastHint' => 'Geçmiş aylar planladıklarını korur.',
+			'finances.advice.benchmarkMax' => ({required Object percent}) => 'Ölçüt: gelirinin en fazla ${percent} kadarı.',
+			'finances.advice.benchmarkRange' => ({required Object low, required Object high}) => 'Ölçüt: gelirinin ${low} ile ${high} arası.',
+			'finances.advice.benchmarkWants' => ({required Object percent}) => 'Ölçüt: tüm isteklerin (gezme, giyim) için en fazla ${percent}.',
+			'finances.advice.benchmarkFood' => 'Çoğu zaman gelirin %10 ile %15\'i; gelir küçükse daha fazla.',
+			'finances.advice.sourceRamsey' => 'Kaynak: Ramsey Solutions.',
+			'finances.advice.sourceHousing' => 'Kaynak: Ramsey Solutions. %30\'un üzerinde bir hane “maliyet yükü altında” sayılır (HUD standardı, Amerika Birleşik Devletleri).',
+			'finances.advice.sourceWants' => 'Kaynak: E. Warren ve A. Warren Tyagi\'nin 50/30/20 kuralı, “All Your Worth” (2005).',
+			'finances.advice.sourceFood' => 'Yaygın bir ölçüt, tek bir kaynağı yok.',
+			'finances.advice.disclaimer' => 'Bunlar çoğunlukla Kuzey Amerikalı yazarlardan alınan ölçütlerdir: kendi gerçekliğine uyarla.',
+			'finances.advice.give' => 'Ver',
+			'finances.advice.save' => 'Biriktir',
+			'finances.advice.live' => 'Yaşa',
+			'finances.advice.benchmark' => ({required Object percent}) => 'ölçüt ${percent}',
+			'finances.advice.needsWants' => ({required Object needs, required Object wants}) => 'Yaşamak için: ihtiyaçlara ${needs}, isteklere (gezme, giyim) ${wants}.',
+			'finances.advice.rule503020' => '50/30/20 ölçütü: ihtiyaçlara %50, isteklere %30, birikime %20.',
+			'finances.advice.rule101080' => '10 · 10 · 80 ölçütü: %10 ver, %10 biriktir, %80 ile yaşa.',
+			'finances.advice.saveMore' => ({required Object percent}) => '${percent} altında biriktirmeyi planlıyorsun: küçük bir adım daha bile sayılır.',
+			'finances.advice.understand' => 'Bu ölçütleri anla',
+			'finances.advice.offerTitle' => 'Gelirine göre önerilen bir plan?',
+			'finances.advice.offerText' => 'Gelirin, tanınmış ölçütlere göre zarfların arasında paylaştırılır. Uygulamadan önce istediğini değiştirirsin.',
+			'finances.advice.offerSee' => 'Önerilen planı gör',
+			'finances.advice.offerLater' => 'Sonra',
+			'finances.advice.advisedIntro' => 'Ayın tüm gelirini paylaştırmanın bir yolu. İstediğini değiştir, sonra uygula.',
+			'finances.advice.total' => 'Toplam',
+			'finances.advice.over100' => ({required Object percent}) => 'Toplam %100\'ün üzerinde: ${percent} düş.',
+			'finances.advice.apply' => 'Uygula',
+			'finances.advice.applied' => 'Plan uygulandı',
+			'finances.advice.needIncome' => 'Önerilen plan ayın gelirini paylaştırır: önce gelirini kaydet.',
+			'finances.advice.noteIncome' => 'Gelirimi kaydet',
+			'finances.advice.fixedKept' => ({required Object amount}) => 'Sabit tutar korundu: ${amount}',
+			'finances.advice.percentFor' => ({required Object name}) => 'Yüzde: ${name}',
+			'finances.categoryWords.housing.0' => 'kira',
+			'finances.categoryWords.housing.1' => 'ev',
+			'finances.categoryWords.housing.2' => 'konut',
+			'finances.categoryWords.housing.3' => 'daire',
+			'finances.categoryWords.housing.4' => 'aidat',
+			'finances.categoryWords.housing.5' => 'kredi',
+			'finances.categoryWords.housing.6' => 'emlak',
+			'finances.categoryWords.food.0' => 'gıda',
+			'finances.categoryWords.food.1' => 'yemek',
+			'finances.categoryWords.food.2' => 'market',
+			'finances.categoryWords.food.3' => 'pazar',
+			'finances.categoryWords.food.4' => 'mutfak',
+			'finances.categoryWords.food.5' => 'bakkal',
+			'finances.categoryWords.transport.0' => 'ulaşım',
+			'finances.categoryWords.transport.1' => 'taksi',
+			'finances.categoryWords.transport.2' => 'yakıt',
+			'finances.categoryWords.transport.3' => 'benzin',
+			'finances.categoryWords.transport.4' => 'mazot',
+			'finances.categoryWords.transport.5' => 'otobüs',
+			'finances.categoryWords.transport.6' => 'araba',
+			'finances.categoryWords.transport.7' => 'dolmuş',
+			'finances.categoryWords.utilities.0' => 'fatura',
+			'finances.categoryWords.utilities.1' => 'elektrik',
+			'finances.categoryWords.utilities.2' => 'su',
+			'finances.categoryWords.utilities.3' => 'telefon',
+			'finances.categoryWords.utilities.4' => 'internet',
+			'finances.categoryWords.utilities.5' => 'doğalgaz',
+			'finances.categoryWords.utilities.6' => 'gaz',
+			'finances.categoryWords.utilities.7' => 'kontör',
+			'finances.categoryWords.health.0' => 'sağlık',
+			'finances.categoryWords.health.1' => 'ilaç',
+			'finances.categoryWords.health.2' => 'hastane',
+			'finances.categoryWords.health.3' => 'eczane',
+			'finances.categoryWords.health.4' => 'doktor',
+			'finances.categoryWords.health.5' => 'tedavi',
+			'finances.categoryWords.education.0' => 'okul',
+			'finances.categoryWords.education.1' => 'eğitim',
+			'finances.categoryWords.education.2' => 'harç',
+			'finances.categoryWords.education.3' => 'çocuk',
+			'finances.categoryWords.education.4' => 'çocuklar',
+			'finances.categoryWords.education.5' => 'kitap',
+			'finances.categoryWords.education.6' => 'kurs',
+			'finances.categoryWords.education.7' => 'ders',
+			'finances.categoryWords.family.0' => 'aile',
+			'finances.categoryWords.family.1' => 'anne',
+			'finances.categoryWords.family.2' => 'baba',
+			'finances.categoryWords.family.3' => 'akraba',
+			'finances.categoryWords.family.4' => 'destek',
+			'finances.categoryWords.clothing.0' => 'giyim',
+			'finances.categoryWords.clothing.1' => 'kıyafet',
+			'finances.categoryWords.clothing.2' => 'elbise',
+			'finances.categoryWords.clothing.3' => 'ayakkabı',
+			'finances.categoryWords.leisure.0' => 'gezme',
+			'finances.categoryWords.leisure.1' => 'eğlence',
+			'finances.categoryWords.leisure.2' => 'restoran',
+			'finances.categoryWords.leisure.3' => 'sinema',
+			'finances.categoryWords.leisure.4' => 'tatil',
+			'finances.categoryWords.leisure.5' => 'kafe',
+			'finances.categoryWords.leisure.6' => 'hobi',
+			'finances.categoryWords.leisure.7' => 'oyun',
+			'finances.export.title' => 'PDF olarak dışa aktar',
+			'finances.export.tileText' => 'Hafta, ay veya yıl',
+			'finances.export.screenTitle' => 'Bilançomu dışa aktar',
+			'finances.export.week' => 'Hafta',
+			'finances.export.month' => 'Ay',
+			'finances.export.year' => 'Yıl',
+			'finances.export.previous' => 'Önceki dönem',
+			'finances.export.next' => 'Sonraki dönem',
+			'finances.export.amountsHint' => 'PDF her zaman tutarlarını içerir: o senin belgendir.',
+			'finances.export.missing' => 'Bu dönemin bir ayı okunamadı. Bağlantın olduğunda tekrar dene.',
+			'finances.export.empty' => 'Bu dönemde kayıt yok.',
+			'finances.export.entriesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} kayıt', other: '${n} kayıt', ), 
+			'finances.export.doc.title' => 'Finansal bilanço',
+			'finances.export.doc.summary' => 'Özet',
+			'finances.export.doc.ztf' => 'ZTF formu · Finanslar',
+			'finances.export.doc.plan' => 'Plan ve gerçekleşen',
+			'finances.export.doc.byEnvelope' => 'Zarflara göre harcama',
+			'finances.export.doc.savingsDebts' => 'Birikim ve borçlar',
+			'finances.export.doc.debtsRepaid' => 'Dönem içinde ödenen',
+			'finances.export.doc.byMonth' => 'Ay ay',
+			'finances.export.doc.monthColumn' => 'Ay',
+			'finances.export.doc.total' => 'Toplam',
+			'finances.export.doc.kind' => 'Tür',
+			'finances.export.doc.detail' => 'Ayrıntı',
 			'fasts.title' => 'Oruçlarım',
 			'fasts.intro' => 'Kendini Tanrı için ayır: orucunu ve ne için oruç tuttuğunu seç. Tutulan her gün raporunda sayılır.',
 			'fasts.moreSubtitle' => 'Tam ya da kısmi oruç, her gün sayılır',
@@ -7843,6 +9170,29 @@ extension on TranslationsTr {
 			'me.nextStep' => ({required Object name}) => 'sıradaki: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} kişi tekrar görüşülecek',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} kişi', other: '${n} kişi', ), 
+			'invite.menuTitle' => 'Arkadaşlarını davet et',
+			'invite.menuSubtitle' => 'İlk haftalarından sonra her birinize 1 ay Premium',
+			'invite.renameWarning' => 'Bunu değiştirirsen, daha önce gönderdiğin davet bağlantıları artık çalışmaz.',
+			'invite.screen.title' => 'Arkadaşlarını davet et',
+			'invite.screen.discipleTitle' => 'Bir mürit davet et',
+			'invite.screen.headline' => 'Kardeşlerini getir',
+			'invite.screen.reward' => 'İlk aylarında 7 rapor doldurduklarında sana ve onlara 1 ay Premium. Yılda 12 aya kadar hediye.',
+			'invite.screen.discipleHeadline' => 'Yeni bir mürit ile yürü',
+			'invite.screen.discipleText' => 'Gelecekteki müridin bu bağlantıyla kaydolur: sana bir mürit yetiştiren isteği gönderir, sen de tek dokunuşla kabul edersin. İlk haftasından sonra her birinize bir ay Premium.',
+			'invite.screen.toDisciple' => 'Biriyle mi yürüyorsun? Mürit yetiştiren bağlantını gönder',
+			'invite.screen.shareButton' => 'Bağlantımı paylaş',
+			'invite.screen.share' => ({required Object link}) => 'Seni CMFI Connect\'e davet ediyorum; Tanrı ile yürüyüşünü her gün kaydetmen için cemaatin uygulaması. Bağlantımla kaydol: ${link}',
+			'invite.screen.discipleShare' => ({required Object link}) => 'Tanrı ile yürüyüşünde sana eşlik edebilmem için seni CMFI Connect\'e davet ediyorum. Bu bağlantıyla kaydol ve beni mürit yetiştirenin olarak seç: ${link}',
+			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} kişi davet edildi', other: '${n} kişi davet edildi', ), 
+			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} kişi ilk haftasını tamamladı', other: '${n} kişi ilk haftasını tamamladı', ), 
+			'invite.screen.months' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: 'Bu yıl ${max} ayın ${n} tanesi alındı', other: 'Bu yıl ${max} ayın ${n} tanesi alındı', ), 
+			'invite.field.label' => 'Seni kim davet etti?',
+			'invite.field.hint' => 'kullanıcı adı, örneğin paul.ngono',
+			'invite.field.found' => ({required Object name}) => '${name} tarafından davet edildin',
+			'invite.field.unknown' => 'Kullanıcı adı bulunamadı',
+			'invite.field.disciple' => ({required Object name}) => '${name} mürit yetiştirenim olur · raporlarımı görecek',
+			'invite.field.request' => ({required Object name}) => '${name} isteğini alacak.',
+			'invite.alreadyMember' => 'Zaten bir hesabın var: bu davet yeni üyeler içindir.',
 			'settings.analytics' => 'Uygulamayı geliştirmeye yardım et',
 			'settings.analyticsText' => 'Adın, numaran ya da yazdıkların olmadan kullanım istatistikleri',
 			'settings.title' => 'Ayarlar',
@@ -7983,6 +9333,8 @@ extension on TranslationsTr {
 			'games.flightHint' => 'Zoé\'yi uçurmak için üstüne ya da altına dokun ve sözcükleri sırayla yakala.',
 			'games.flightWon' => 'Ayet öğrenildi!',
 			'games.flightLost' => 'Zoé kalplerini kaybetti',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightLostText' => 'Önemli değil: ayet seni bekliyor. Tekrar dene!',
 			'games.flightAgain' => 'Tekrar dene',
 			'games.flightNext' => 'Başka bir ayet',
@@ -7999,8 +9351,6 @@ extension on TranslationsTr {
 			'games.journey.places.6' => 'Buluşma Çadırı',
 			'games.journey.places.7' => 'Kadeş',
 			'games.journey.places.8' => 'Moav ovaları',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.9' => 'Şeria Irmağı',
 			'games.journey.places.10' => 'Eriha',
 			'games.journey.places.11' => 'Kenan',

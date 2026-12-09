@@ -47,6 +47,7 @@ class TranslationsVi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$vi auth = _Translations$auth$vi._(_root);
 	@override late final _Translations$countries$vi countries = _Translations$countries$vi._(_root);
 	@override late final _Translations$nav$vi nav = _Translations$nav$vi._(_root);
+	@override late final _Translations$globalSearch$vi globalSearch = _Translations$globalSearch$vi._(_root);
 	@override late final _Translations$home$vi home = _Translations$home$vi._(_root);
 	@override late final _Translations$reports$vi reports = _Translations$reports$vi._(_root);
 	@override late final _Translations$reminder$vi reminder = _Translations$reminder$vi._(_root);
@@ -70,6 +71,7 @@ class TranslationsVi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shortcuts$vi shortcuts = _Translations$shortcuts$vi._(_root);
 	@override late final _Translations$blocking$vi blocking = _Translations$blocking$vi._(_root);
 	@override late final _Translations$verses$vi verses = _Translations$verses$vi._(_root);
+	@override late final _Translations$bibleStudy$vi bibleStudy = _Translations$bibleStudy$vi._(_root);
 	@override late final _Translations$bible$vi bible = _Translations$bible$vi._(_root);
 	@override late final _Translations$profilePhoto$vi profilePhoto = _Translations$profilePhoto$vi._(_root);
 	@override late final _Translations$disciples$vi disciples = _Translations$disciples$vi._(_root);
@@ -82,6 +84,7 @@ class TranslationsVi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$vi meditation = _Translations$meditation$vi._(_root);
 	@override late final _Translations$memorize$vi memorize = _Translations$memorize$vi._(_root);
 	@override late final _Translations$souls$vi souls = _Translations$souls$vi._(_root);
+	@override late final _Translations$finances$vi finances = _Translations$finances$vi._(_root);
 	@override late final _Translations$fasts$vi fasts = _Translations$fasts$vi._(_root);
 	@override late final _Translations$received$vi received = _Translations$received$vi._(_root);
 	@override late final _Translations$update$vi update = _Translations$update$vi._(_root);
@@ -89,6 +92,7 @@ class TranslationsVi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$gamification$vi gamification = _Translations$gamification$vi._(_root);
 	@override late final _Translations$menu$vi menu = _Translations$menu$vi._(_root);
 	@override late final _Translations$me$vi me = _Translations$me$vi._(_root);
+	@override late final _Translations$invite$vi invite = _Translations$invite$vi._(_root);
 	@override late final _Translations$settings$vi settings = _Translations$settings$vi._(_root);
 	@override late final _Translations$reading$vi reading = _Translations$reading$vi._(_root);
 	@override late final _Translations$games$vi games = _Translations$games$vi._(_root);
@@ -108,6 +112,8 @@ class _Translations$app$vi extends Translations$app$fr {
 	@override String get tagline => 'Cùng nhau lớn lên mỗi ngày.';
 	@override String get languageName => 'Tiếng Việt';
 	@override String shareInvite({required Object url}) => 'Tải ứng dụng CMFI Connect nhé: ${url}';
+	@override String shareOnApp({required Object what}) => '${what} trên CMFI Connect';
+	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
 }
 
 // Path: common
@@ -254,6 +260,27 @@ class _Translations$nav$vi extends Translations$nav$fr {
 	@override String get bible => 'Kinh Thánh';
 	@override String get games => 'Trò chơi';
 	@override String get menu => 'Bạn';
+}
+
+// Path: globalSearch
+class _Translations$globalSearch$vi extends Translations$globalSearch$fr {
+	_Translations$globalSearch$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get open => 'Tìm kiếm';
+	@override String get hint => 'Thánh ca, câu Kinh Thánh, bài giảng…';
+	@override String get tip => 'Tìm trong toàn bộ ứng dụng: thánh ca, Kinh Thánh, bài giảng, tài liệu, sự kiện, đề tài cầu nguyện và các trang.';
+	@override String get recent => 'Tìm kiếm gần đây';
+	@override String get clearRecent => 'Xóa tất cả';
+	@override String removeRecent({required Object query}) => 'Xóa “${query}”';
+	@override String get all => 'Tất cả';
+	@override late final _Translations$globalSearch$kinds$vi kinds = _Translations$globalSearch$kinds$vi._(_root);
+	@override String get seeAll => 'Xem tất cả';
+	@override String none({required Object query}) => 'Không tìm thấy gì cho “${query}”.';
+	@override String get offline => 'Không có mạng: phần này sẽ trở lại khi có kết nối.';
+	@override String get offlineKept => 'Không có mạng: chỉ các sứ điệp đã tải.';
 }
 
 // Path: home
@@ -503,6 +530,10 @@ class _Translations$more$vi extends Translations$more$fr {
 		other: '${n} ngày được lưu khi không có mạng vẫn chưa được gửi. Nếu bạn đăng xuất bây giờ, những ngày này sẽ bị mất.',
 	);
 	@override String get logoutAnyway => 'Đăng xuất';
+	@override String get logoutSyncTitle => 'Chưa có trên tài khoản của bạn';
+	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
+		other: '${n} thay đổi (Kinh Thánh, suy ngẫm…) chưa được lưu vào tài khoản của bạn. Chúng sẽ được gửi vào lần tới bạn đăng nhập trên điện thoại này.',
+	);
 	@override String get admin => 'Quản trị';
 	@override String get staff => 'Đội ngũ và vai trò';
 	@override String get manageEvents => 'Quản lý sự kiện';
@@ -555,6 +586,7 @@ class _Translations$authorities$vi extends Translations$authorities$fr {
 	@override String makeMakerText({required Object name}) => '${name} sẽ được thông báo.';
 	@override String makeMakerTextFormer({required Object name, required Object former}) => '${name} sẽ được thông báo. ${former} vẫn ở trong danh sách những người dẫn dắt của bạn.';
 	@override String madeMaker({required Object name}) => '${name} giờ là người đào tạo môn đồ của bạn.';
+	@override late final _Translations$authorities$financeSharing$vi financeSharing = _Translations$authorities$financeSharing$vi._(_root);
 }
 
 // Path: members
@@ -629,6 +661,7 @@ class _Translations$hymns$vi extends Translations$hymns$fr {
 	@override String get changeBook => 'Đổi sách thánh ca';
 	@override String get random => 'Ngẫu nhiên';
 	@override late final _Translations$hymns$lyrics$vi lyrics = _Translations$hymns$lyrics$vi._(_root);
+	@override late final _Translations$hymns$audio$vi audio = _Translations$hymns$audio$vi._(_root);
 }
 
 // Path: comingSoon
@@ -1073,9 +1106,43 @@ class _Translations$verses$vi extends Translations$verses$fr {
 	@override String photoN({required Object n}) => 'Hình ${n}';
 	@override String colorN({required Object n}) => 'Màu ${n}';
 	@override String get ownPhoto => 'Ảnh của bạn';
+	@override String get youversionImages => 'Hình ảnh YouVersion';
+	@override String get youversionImage => 'Hình ảnh YouVersion';
+	@override String youversionImageN({required Object n}) => 'Hình ảnh YouVersion ${n}';
 	@override String get style => 'Kiểu';
 	@override String get styleQuote => 'Trích dẫn';
 	@override String get styleCard => 'Thẻ';
+}
+
+// Path: bibleStudy
+class _Translations$bibleStudy$vi extends Translations$bibleStudy$fr {
+	_Translations$bibleStudy$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get study => 'Nghiên cứu';
+	@override String studyOf({required Object passage}) => 'Nghiên cứu · ${passage}';
+	@override String get dictionary => 'Từ điển';
+	@override String get original => 'Hy Lạp & Hê-bơ-rơ';
+	@override String get dictionaryTitle => 'Từ điển Kinh Thánh';
+	@override String get dictionaryHint => 'Một người, một nơi, một từ…';
+	@override String get dictionaryTip => 'Tra một người, một nơi hoặc một từ trong Kinh Thánh: Áp-ra-ham, Giê-ru-sa-lem, ân điển…';
+	@override String dictionaryNone({required Object query}) => 'Từ điển không có gì cho “${query}”.';
+	@override String dictionaryOf({required Object word}) => 'Từ điển Kinh Thánh: “${word}”';
+	@override String get noEntries => 'Từ điển không có bài viết nào về các câu này.';
+	@override String get inEnglish => 'Hiện các bài viết đều bằng tiếng Anh.';
+	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, phạm vi công cộng), qua Theographic Bible Metadata (CC BY-SA 4.0)';
+	@override String get hebrew => 'Hê-bơ-rơ';
+	@override String get greek => 'Hy Lạp';
+	@override String verseIn({required Object n, required Object language}) => 'Câu ${n} · ${language}';
+	@override String get noOriginal => 'Không có nguyên văn cho câu này.';
+	@override String get tapWord => 'Chạm vào một từ để xem định nghĩa.';
+	@override String get glossesInEnglish => 'Phần dịch từng chữ và các định nghĩa bằng tiếng Anh.';
+	@override String get originalSource => 'Nguyên văn và phân tích ngữ pháp: Berean Interlinear Bible (phạm vi công cộng)';
+	@override String strong({required Object number}) => 'Strong ${number}';
+	@override String get lexiconMissing => 'Từ điển nguyên ngữ không có bài viết cho từ này.';
+	@override String get lexiconSource => 'Từ điển nguyên ngữ: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)';
 }
 
 // Path: bible
@@ -1104,6 +1171,9 @@ class _Translations$bible$vi extends Translations$bible$fr {
 	);
 	@override String searchLimit({required Object n}) => '${n} câu đầu tiên';
 	@override String get searchNeedsDownload => 'Để tìm từ trong cả Kinh Thánh, hãy tải về. Bạn vẫn có thể gõ một đoạn: “Giăng 3:16”.';
+	@override String get searchThemes => 'Về chủ đề này';
+	@override String get searchWords => 'Có những từ này';
+	@override String get searchThemesAll => 'Xem tất cả';
 	@override String open({required Object reference}) => 'Mở ${reference}';
 	@override String get previous => 'Chương trước';
 	@override String get next => 'Chương sau';
@@ -1278,6 +1348,7 @@ class _Translations$disciples$vi extends Translations$disciples$fr {
 	@override String noReportDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
 		other: '${n} ngày chưa có báo cáo',
 	);
+	@override late final _Translations$disciples$finances$vi finances = _Translations$disciples$finances$vi._(_root);
 }
 
 // Path: weekStory
@@ -1396,6 +1467,9 @@ class _Translations$yearStory$vi extends Translations$yearStory$fr {
 	@override String get goalsLead => 'Các mục tiêu của bạn';
 	@override String get goalsReached => 'đạt được trung bình';
 	@override String bestMonth({required Object month, required Object percent}) => 'Tháng tốt nhất của bạn: ${month} · ${percent}';
+	@override String get yearWordLead => 'Chữ của năm dành cho bạn';
+	@override late final _Translations$yearStory$yearWords$vi yearWords = _Translations$yearStory$yearWords$vi._(_root);
+	@override String yearWordGoals({required Object percent}) => 'Đạt ${percent} mục tiêu của bạn';
 	@override String get summaryTitle => 'Năm của tôi với Đức Chúa Trời';
 	@override String get statDays => 'ngày đã điền';
 	@override String statStreak({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
@@ -1627,11 +1701,15 @@ class _Translations$teachings$vi extends Translations$teachings$fr {
 	@override String minutes({required Object n}) => '${n} phút';
 	@override String hoursMinutes({required Object h, required Object m}) => '${h} giờ ${m}';
 	@override String left({required Object time}) => 'Còn ${time}';
+	@override String get fresh => 'Mới';
 	@override String get nowPlaying => 'Đang phát';
 	@override String get resume => 'Tiếp tục';
 	@override String get editions => 'Các kỳ';
 	@override String get allOfCategory => 'Tất cả sứ điệp';
 	@override String backToShelves({required Object name}) => 'Quay lại các mục của ${name}';
+	@override String shelvesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
+		other: '${n} mục',
+	);
 	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
 		other: '${n} kỳ',
 	);
@@ -1660,6 +1738,10 @@ class _Translations$teachings$vi extends Translations$teachings$fr {
 		other: '${n} sứ điệp đã có trên điện thoại của bạn',
 	);
 	@override String get batchRemove => 'Xóa';
+	@override String get batchShort => 'Tải về';
+	@override String batchShortProgress({required Object done, required Object total}) => '${done} / ${total}';
+	@override String get batchOffline => 'Không có mạng';
+	@override String get batchBusy => 'Đang có lượt tải khác';
 	@override String get batchRemoveTitle => 'Xóa các sứ điệp này khỏi điện thoại?';
 	@override String batchRemoveText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
 		other: '${n} sứ điệp sẽ không phát được khi không có mạng nữa. Bạn có thể tải lại sau.',
@@ -1715,6 +1797,7 @@ class _Translations$meditation$vi extends Translations$meditation$fr {
 	@override String get kept => 'Đã lưu phần suy ngẫm';
 	@override String get undone => 'Đã bỏ khỏi báo cáo của bạn';
 	@override String get empty => 'Các lần suy ngẫm của bạn sẽ hiện ở đây.';
+	@override String get openInBible => 'Mở trong Kinh Thánh';
 }
 
 // Path: memorize
@@ -1877,6 +1960,145 @@ class _Translations$souls$vi extends Translations$souls$fr {
 	@override String get prayerTitle => 'Cầu nguyện cho một linh hồn';
 	@override String get prayerBody => 'Hãy dành một chút thời gian cầu nguyện cho người của ngày hôm nay.';
 	@override String get prayerChannel => 'Cầu nguyện cho các linh hồn';
+}
+
+// Path: finances
+class _Translations$finances$vi extends Translations$finances$fr {
+	_Translations$finances$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get reminderTitle => 'Tổng kết tài chính của bạn';
+	@override String get reminderBody => 'Tháng sắp kết thúc: hãy dành hai phút để xem lại trước mặt Đức Chúa Trời.';
+	@override String get reminderChannel => 'Tổng kết tài chính hằng tháng';
+	@override String get title => 'Tài chính của tôi';
+	@override String get moreSubtitle => 'Phần mười, ngân sách, tiết kiệm và nợ';
+	@override String stepOf({required Object n, required Object total}) => 'Bước ${n} / ${total}';
+	@override String get next => 'Tiếp';
+	@override String get commit => 'Tôi cam kết';
+	@override String get committed => 'Các cam kết của bạn đã được lưu. Nguyện Chúa thêm sức cho bạn!';
+	@override String get stepGive => 'Dâng cho Chúa';
+	@override String get giveIntro => 'Tôi dâng lại cho Đức Chúa Trời phần thuộc về Ngài, trên mọi khoản thu nhập.';
+	@override String get tithe => 'Tôi dâng phần mười';
+	@override String get titheHint => '10% trên mọi thu nhập của tôi';
+	@override String get offering => 'Tôi dâng thêm của lễ';
+	@override String get offeringHint => 'Ngoài phần mười, theo điều Chúa đặt trong lòng tôi';
+	@override String get verseGive => '“Các ngươi hãy đem hết thảy phần mười vào kho… và từ nay các ngươi khá lấy điều nầy mà thử ta, Đức Giê-hô-va vạn quân phán.”';
+	@override String get verseGiveRef => 'Ma-la-chi 3:10';
+	@override String get stepSave => 'Tiết kiệm';
+	@override String get saveIntro => 'Tôi để dành một phần của mỗi khoản thu nhập.';
+	@override String get hasSavings => 'Tôi đã có tiền tiết kiệm';
+	@override String get savingsStart => 'Số tiền đã tiết kiệm đến hôm nay';
+	@override String get savingsTarget => 'Phần thu nhập dành để tiết kiệm';
+	@override String get noTarget => 'Chưa';
+	@override String get verseSave => '“Có bửu vật và dầu trong nhà người khôn ngoan; còn kẻ ngu muội nuốt nó đi.”';
+	@override String get verseSaveRef => 'Châm Ngôn 21:20';
+	@override String get stepDebts => 'Nợ';
+	@override String get debtsIntro => 'Tôi thoát khỏi nợ, từng khoản một, khoản nhỏ nhất trước.';
+	@override String get inDebt => 'Hiện tôi đang có nợ';
+	@override String get verseDebts => '“Chớ mắc nợ ai chi hết, chỉ mắc nợ về sự yêu thương nhau mà thôi.”';
+	@override String get verseDebtsRef => 'Rô-ma 13:8';
+	@override String get stepBudget => 'Ngân sách và tiền tệ';
+	@override String get budgetIntro => 'Mỗi tháng, tôi dự trù những gì mình sẽ chi, từng phong bì một.';
+	@override String get budget => 'Tôi lập ngân sách mỗi tháng';
+	@override String get currency => 'Tiền tệ';
+	@override String get currencyHint => 'Không thể thay đổi nữa sau khi bạn ghi những số tiền đầu tiên.';
+	@override String get invalidAmount => 'Hãy nhập số tiền hợp lệ.';
+	@override late final _Translations$finances$envelopes$vi envelopes = _Translations$finances$envelopes$vi._(_root);
+	@override String percent({required Object n}) => '${n}%';
+	@override String get income => 'Thu nhập';
+	@override String get titheDue => 'Phần mười cần dâng tháng này';
+	@override String get titheAhead => 'Phần mười: đã dâng trước';
+	@override String get titheGiven => 'Phần mười đã dâng';
+	@override String get offeringGiven => 'Của lễ';
+	@override String get faithful => 'Trung tín trong phần mười';
+	@override String left({required Object amount}) => 'Còn ${amount}';
+	@override String over({required Object amount}) => 'Vượt ${amount}';
+	@override String plannedTitle({required Object name}) => 'Dự trù cho “${name}”';
+	@override String get plannedLabel => 'Số tiền dự trù tháng này';
+	@override String get addEnvelope => 'Thêm phong bì';
+	@override String get envelopeName => 'Tên phong bì';
+	@override String get savingsTitle => 'Tiết kiệm';
+	@override String savedThisMonth({required Object percent}) => '${percent} thu nhập của bạn tháng này';
+	@override String savingsGoal({required Object percent}) => 'Mục tiêu: ${percent}';
+	@override String get savingsBalance => 'Tổng tiết kiệm';
+	@override String get entriesTitle => 'Các khoản ghi';
+	@override String get noEntries => 'Tháng này chưa có khoản ghi nào. Chạm + để ghi một khoản thu, phần mười hoặc khoản chi.';
+	@override String get addEntry => 'Ghi một khoản';
+	@override String get editEntry => 'Sửa khoản ghi';
+	@override String get amount => 'Số tiền';
+	@override String get day => 'Ngày';
+	@override String get envelope => 'Phong bì';
+	@override String get note => 'Ghi chú (không bắt buộc)';
+	@override String get deleteEntry => 'Xóa';
+	@override String get deleteConfirm => 'Xóa khoản ghi này?';
+	@override String get deleted => 'Đã xóa khoản ghi';
+	@override String get added => 'Đã ghi!';
+	@override String get hide => 'Ẩn số tiền';
+	@override String get show => 'Hiện số tiền';
+	@override String lock({required Object method}) => 'Khóa bằng ${method}';
+	@override String get lockedTitle => 'Tài chính của bạn đang bị khóa';
+	@override String get unlock => 'Mở khóa';
+	@override String get unlockReason => 'Mở tài chính của bạn';
+	@override String get reminder => 'Nhắc tổng kết cuối tháng';
+	@override String get commitments => 'Cam kết của tôi';
+	@override String get previousMonth => 'Tháng trước';
+	@override String get nextMonth => 'Tháng sau';
+	@override String get noEnvelope => 'Hãy thêm một phong bì trước.';
+	@override late final _Translations$finances$kinds$vi kinds = _Translations$finances$kinds$vi._(_root);
+	@override String get debtsTitle => 'Nợ';
+	@override String get debtsLeft => 'Còn phải trả';
+	@override String nextDebt({required Object name}) => 'Khoản trả tiếp theo: ${name}';
+	@override String get noDebts => 'Chưa ghi khoản nợ nào. Nguyện Chúa giữ bạn được tự do!';
+	@override String get addDebt => 'Thêm khoản nợ';
+	@override String get editDebt => 'Sửa khoản nợ';
+	@override String get creditor => 'Nợ ai';
+	@override String get debtAmount => 'Số tiền đã vay';
+	@override String get startedOn => 'Từ';
+	@override String get dueOn => 'Trả trước ngày';
+	@override String get noDueOn => 'Không có ngày';
+	@override String get debtNote => 'Ghi chú (không bắt buộc)';
+	@override String get deleteDebt => 'Xóa khoản nợ';
+	@override String get deleteDebtConfirm => 'Xóa khoản nợ này và các lần trả?';
+	@override String get debtSaved => 'Đã lưu khoản nợ';
+	@override String get pay => 'Ghi một lần trả';
+	@override String payTitle({required Object name}) => 'Trả cho ${name}';
+	@override String get payLabel => 'Số tiền đã trả';
+	@override String paid({required Object paid, required Object amount}) => 'Đã trả ${paid} trên ${amount}';
+	@override String debtLeft({required Object amount}) => 'Còn ${amount}';
+	@override String dueBy({required Object date}) => 'Trước ${date}';
+	@override String closedDebts({required Object n}) => 'Đã trả xong (${n})';
+	@override String get debtClosed => 'Đã trả xong nợ! Vinh hiển thuộc về Đức Chúa Trời 🎉';
+	@override String get tooLarge => 'Số này lớn hơn số còn phải trả.';
+	@override String get stepsTitle => '6 bước thoát nợ';
+	@override String stepsDone({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
+		other: '${n} trên 6 bước',
+	);
+	@override late final _Translations$finances$debtSteps$vi debtSteps = _Translations$finances$debtSteps$vi._(_root);
+	@override String get flowTitle => 'Tiền vào và tiền ra';
+	@override String get flowIn => 'Vào';
+	@override String get flowOut => 'Ra';
+	@override String get flowGiven => 'Dâng cho Chúa';
+	@override String get flowSpent => 'Đã chi';
+	@override String get flowSaved => 'Để dành';
+	@override String get flowBalance => 'Còn lại tháng này';
+	@override String get flowOver => 'Tháng này tiền ra nhiều hơn tiền vào.';
+	@override String flowPlanned({required Object amount}) => 'trên ${amount} dự trù';
+	@override String get flowPlanHint => 'Kế hoạch của bạn dành sẵn các số tiền nhưng không ghi lại gì: chạm vào một dòng trong “Kế hoạch tháng của tôi” để ghi điều bạn đã dâng, đã chi hoặc đã để dành.';
+	@override String get flowTrend => 'Các tháng gần đây';
+	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: vào ${incoming}, ra ${outgoing}';
+	@override String get titheDoneTitle => 'Đã dâng trọn phần mười!';
+	@override String get amen => 'A-men';
+	@override late final _Translations$finances$report$vi report = _Translations$finances$report$vi._(_root);
+	@override String get seeReport => 'Xem tổng kết tháng';
+	@override late final _Translations$finances$wisdom$vi wisdom = _Translations$finances$wisdom$vi._(_root);
+	@override late final _Translations$finances$categories$vi categories = _Translations$finances$categories$vi._(_root);
+	@override late final _Translations$finances$plan$vi plan = _Translations$finances$plan$vi._(_root);
+	@override late final _Translations$finances$envelopeForm$vi envelopeForm = _Translations$finances$envelopeForm$vi._(_root);
+	@override late final _Translations$finances$advice$vi advice = _Translations$finances$advice$vi._(_root);
+	@override late final _Translations$finances$categoryWords$vi categoryWords = _Translations$finances$categoryWords$vi._(_root);
+	@override late final _Translations$finances$export$vi export = _Translations$finances$export$vi._(_root);
 }
 
 // Path: fasts
@@ -2055,6 +2277,21 @@ class _Translations$me$vi extends Translations$me$fr {
 	@override String souls({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
 		other: '${n} người',
 	);
+}
+
+// Path: invite
+class _Translations$invite$vi extends Translations$invite$fr {
+	_Translations$invite$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get menuTitle => 'Mời bạn bè';
+	@override String get menuSubtitle => 'Mỗi người 1 tháng Premium sau tuần đầu tiên của họ';
+	@override String get renameWarning => 'Nếu bạn đổi tên này, các liên kết mời bạn đã gửi sẽ không còn hoạt động.';
+	@override late final _Translations$invite$screen$vi screen = _Translations$invite$screen$vi._(_root);
+	@override late final _Translations$invite$field$vi field = _Translations$invite$field$vi._(_root);
+	@override String get alreadyMember => 'Bạn đã có tài khoản: lời mời này dành cho thành viên mới.';
 }
 
 // Path: settings
@@ -2575,6 +2812,22 @@ class _Translations$auth$change$vi extends Translations$auth$change$fr {
 	@override String get wrongCurrent => 'Mật khẩu hiện tại không đúng.';
 }
 
+// Path: globalSearch.kinds
+class _Translations$globalSearch$kinds$vi extends Translations$globalSearch$kinds$fr {
+	_Translations$globalSearch$kinds$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get pages => 'Trang';
+	@override String get bible => 'Kinh Thánh';
+	@override String get hymns => 'Thánh ca';
+	@override String get teachings => 'Bài giảng';
+	@override String get documents => 'Tài liệu';
+	@override String get events => 'Sự kiện';
+	@override String get prayer => 'Đề tài cầu nguyện';
+}
+
 // Path: reports.tabs
 class _Translations$reports$tabs$vi extends Translations$reports$tabs$fr {
 	_Translations$reports$tabs$vi._(TranslationsVi root) : this._root = root, super.internal(root);
@@ -2869,6 +3122,19 @@ class _Translations$authorities$sharing$vi extends Translations$authorities$shar
 	@override String off({required Object name}) => '${name} không còn xem được báo cáo của bạn.';
 }
 
+// Path: authorities.financeSharing
+class _Translations$authorities$financeSharing$vi extends Translations$authorities$financeSharing$fr {
+	_Translations$authorities$financeSharing$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Chia sẻ tổng kết tài chính của tôi';
+	@override String help({required Object name}) => '${name} thấy tổng kết tháng của bạn bằng phần trăm và có hay không: không bao giờ thấy số tiền, khoản chi hay chủ nợ.';
+	@override String on({required Object name}) => 'Tổng kết tài chính của bạn được chia sẻ với ${name}.';
+	@override String off({required Object name}) => '${name} không còn thấy tổng kết tài chính của bạn.';
+}
+
 // Path: members.deleteAccount
 class _Translations$members$deleteAccount$vi extends Translations$members$deleteAccount$fr {
 	_Translations$members$deleteAccount$vi._(TranslationsVi root) : this._root = root, super.internal(root);
@@ -2998,6 +3264,22 @@ class _Translations$hymns$lyrics$vi extends Translations$hymns$lyrics$fr {
 	@override String get shareText => 'Chia sẻ văn bản';
 	@override String get copy => 'Sao chép';
 	@override String reference({required Object number, required Object title}) => '— Thánh ca số ${number}, ${title}';
+}
+
+// Path: hymns.audio
+class _Translations$hymns$audio$vi extends Translations$hymns$audio$fr {
+	_Translations$hymns$audio$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get listen => 'Nghe bài thánh ca này';
+	@override String get pause => 'Tạm dừng';
+	@override String get resume => 'Tiếp tục';
+	@override String get stop => 'Dừng nghe';
+	@override String get offline => 'Bài thánh ca này chưa thể nghe khi không có mạng. Sau khi bạn đã nghe một lần, nó sẽ được lưu trên điện thoại.';
+	@override String get hasAudio => 'Có thể nghe';
+	@override String get nowPlaying => 'Đang phát';
 }
 
 // Path: events.tabs
@@ -3833,6 +4115,36 @@ class _Translations$bible$v2$vi extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$aroundPage$vi aroundPage = _Translations$bible$v2$aroundPage$vi._(_root);
 }
 
+// Path: disciples.finances
+class _Translations$disciples$finances$vi extends Translations$disciples$finances$fr {
+	_Translations$disciples$finances$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Tài chính trong tháng';
+	@override String commitments({required Object list}) => 'Cam kết: ${list}';
+	@override String get budget => 'ngân sách';
+	@override String get tithe => 'phần mười';
+	@override String get offering => 'dâng hiến';
+	@override String get separator => ', ';
+}
+
+// Path: yearStory.yearWords
+class _Translations$yearStory$yearWords$vi extends Translations$yearStory$yearWords$fr {
+	_Translations$yearStory$yearWords$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get faithfulness => 'Trung tín';
+	@override String get prayer => 'Cầu nguyện';
+	@override String get word => 'Lời Chúa';
+	@override String get consecration => 'Biệt riêng';
+	@override String get perseverance => 'Kiên trì';
+	@override String get beginning => 'Một khởi đầu mới';
+}
+
 // Path: seekFirst.shield
 class _Translations$seekFirst$shield$vi extends Translations$seekFirst$shield$fr {
 	_Translations$seekFirst$shield$vi._(TranslationsVi root) : this._root = root, super.internal(root);
@@ -3905,6 +4217,427 @@ class _Translations$souls$csv$vi extends Translations$souls$csv$fr {
 	@override String get stage => 'Giai đoạn';
 	@override String get next => 'Liên lạc kế tiếp';
 	@override String get notes => 'Ghi chú';
+}
+
+// Path: finances.envelopes
+class _Translations$finances$envelopes$vi extends Translations$finances$envelopes$fr {
+	_Translations$finances$envelopes$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => 'Nhà ở';
+	@override String get food => 'Ăn uống';
+	@override String get transport => 'Đi lại';
+	@override String get health => 'Sức khỏe';
+	@override String get family => 'Gia đình';
+	@override String get education => 'Học hành';
+	@override String get other => 'Khác';
+	@override String get utilities => 'Hóa đơn';
+	@override String get leisure => 'Đi chơi';
+}
+
+// Path: finances.kinds
+class _Translations$finances$kinds$vi extends Translations$finances$kinds$fr {
+	_Translations$finances$kinds$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get income => 'Thu nhập';
+	@override String get tithe => 'Phần mười';
+	@override String get offering => 'Của lễ';
+	@override String get expense => 'Khoản chi';
+	@override String get saving => 'Tiết kiệm';
+	@override String get withdrawal => 'Rút tiền';
+}
+
+// Path: finances.debtSteps
+class _Translations$finances$debtSteps$vi extends Translations$finances$debtSteps$fr {
+	_Translations$finances$debtSteps$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get list => 'Liệt kê mọi khoản nợ của tôi';
+	@override String get pray => 'Cầu nguyện cho từng khoản';
+	@override String get repent => 'Ăn năn về điều đã dẫn tôi đến đó';
+	@override String get means => 'Cầu xin phương tiện để trả nợ';
+	@override String get plan => 'Lập kế hoạch trả nợ';
+	@override String get repay => 'Trả từng khoản nợ một';
+}
+
+// Path: finances.report
+class _Translations$finances$report$vi extends Translations$finances$report$fr {
+	_Translations$finances$report$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object month}) => 'Tổng kết ${month}';
+	@override String textTitle({required Object month}) => 'Tổng kết tài chính của tôi · ${month}';
+	@override String line({required Object label, required Object value}) => '${label}: ${value}';
+	@override String get given => 'Dâng cho Chúa';
+	@override String get faithful => 'Trung tín trong phần mười';
+	@override String get offering => 'Của lễ';
+	@override String get savings => 'Tiết kiệm';
+	@override String get debts => 'Nợ';
+	@override String get budget => 'Giữ đúng ngân sách';
+	@override String get yes => 'có';
+	@override String get no => 'không';
+	@override String get noIncome => 'không có thu nhập';
+	@override String get noBudget => 'không có ngân sách';
+	@override String savedYes({required Object percent}) => 'có (${percent})';
+	@override String get debtsDown => 'đang giảm';
+	@override String get debtsSame => 'tháng này chưa trả';
+	@override String get noDebt => 'không có nợ';
+	@override String get income => 'Thu nhập';
+	@override String get tithe => 'Phần mười';
+	@override String get saved => 'Đã để dành';
+	@override String get withAmounts => 'Kèm số tiền';
+	@override String get withAmountsHint => 'Khi tắt, chỉ chia sẻ phần trăm và có hay không.';
+	@override String get share => 'Chia sẻ';
+	@override String get asImage => 'Dạng hình ảnh';
+	@override String get asText => 'Dạng văn bản';
+	@override String get brand => 'CMFI Connect · Tài chính của tôi';
+	@override String closed({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
+		other: '${n} đã trả xong',
+	);
+}
+
+// Path: finances.wisdom
+class _Translations$finances$wisdom$vi extends Translations$finances$wisdom$fr {
+	_Translations$finances$wisdom$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Khôn ngoan tài chính';
+	@override String get intro => 'Những nguyên tắc đã được kiểm chứng, rút từ Kinh Thánh và các tác giả lớn, viết lại bằng lời của chúng tôi: để dâng hiến trung tín, tiết kiệm, thoát nợ và quản lý tốt.';
+	@override String get today => 'Nguyên tắc hôm nay';
+	@override String todayLine({required Object title}) => 'Hôm nay: ${title}';
+	@override late final _Translations$finances$wisdom$themes$vi themes = _Translations$finances$wisdom$themes$vi._(_root);
+	@override String inspiredBy({required Object author}) => 'Lấy cảm hứng từ ${author}';
+	@override String get inApp => 'Trong ứng dụng';
+	@override String get source => 'Câu Kinh Thánh: Bản Truyền Thống 1925';
+	@override List<String> get titles => [
+		'Mọi thứ đều thuộc về Đức Chúa Trời',
+		'Đức Chúa Trời trước hết',
+		'Dâng cách vui lòng',
+		'Để dành ngay sau phần của Chúa',
+		'Quỹ dự phòng',
+		'Tích tiểu thành đại',
+		'Giao việc cho từng đồng',
+		'Sống dưới mức thu nhập',
+		'Không thêm nợ mới',
+		'Quả cầu tuyết',
+		'Sự thỏa lòng',
+		'Kiếm, để dành, dâng hiến',
+	];
+	@override List<String> get texts => [
+		'Tiền của bạn không phải là của bạn; bạn là người quản lý nó. Những gì bạn kiếm được là do Đức Chúa Trời giao phó, và mỗi khoản chi là một quyết định nhân danh Ngài. Quản lý nó cẩn thận đã là sự thờ phượng.',
+		'Ngày thu nhập về, hãy để riêng phần mười trước tiên, trước tiền nhà, trước tiền chợ. Điều ta dâng trước tiên cho thấy ta tin cậy ai; điều ta dâng từ phần còn thừa thường cuối cùng lại thiếu.',
+		'Đức Chúa Trời nhìn tấm lòng hơn là số tiền. R. G. LeTourneau, một nhà công nghiệp người Mỹ, cuối cùng đã dâng 90% thu nhập của mình; ông thích nói rằng cái xẻng của Chúa lớn hơn cái xẻng của ông. Hãy dâng rộng rãi, như người gieo giống.',
+		'Bí quyết đầu tiên của cuốn The Richest Man in Babylon: một phần của mọi thứ bạn kiếm được phải ở lại với bạn. Sau phần của Chúa, hãy để riêng một tỷ lệ cố định của mỗi khoản thu nhập trước khi chi tiêu. Phần còn lại sẽ được tiêu; phần để dành sẽ lớn lên.',
+		'Hỏng xe, bệnh tật, tang lễ: điều bất ngờ luôn đến. Từng chút một, hãy để dành chi phí một tháng, rồi ba tháng. Có quỹ này, điều bất ngờ không còn biến thành nợ.',
+		'“Hãy coi chừng những khoản chi nhỏ; một lỗ rò nhỏ có thể làm chìm cả con tàu lớn,” Benjamin Franklin đã viết. Một ly cà phê mỗi ngày, một gói đăng ký vô ích… và ngược lại, một khoản nhỏ để dành mỗi tuần. Cả hai đều cộng dồn.',
+		'Trước khi tháng bắt đầu, hãy giao cho từng đồng một việc: phần mười, tiết kiệm, nhà ở, ăn uống… cho đến khi không còn gì không có mục đích. Ngân sách không phải là nhà tù: đó là một quyết định được đưa ra trước, với cái đầu tỉnh táo.',
+		'Phần lớn người khá giả sống giản dị hơn bạn nghĩ: họ chi ít hơn mình kiếm được, trong thời gian dài, mà không tìm cách gây ấn tượng. Đừng định mức sống theo người khác, mà theo những gì bạn đã nhận.',
+		'Kẻ đi vay làm việc cho người cho vay. Hãy bắt đầu bằng việc không thêm nợ: không vay mới, không mua trả sau. Không ai ra khỏi hố bằng cách đào sâu thêm.',
+		'Liệt kê các khoản nợ từ nhỏ nhất đến lớn nhất. Trả mức tối thiểu cho tất cả, và dồn mọi phần còn lại vào khoản nhỏ nhất. Khi trả xong, cộng số tiền bạn đã trả cho nó vào khoản tiếp theo: quả cầu tuyết lớn dần, và mỗi chiến thắng khích lệ chiến thắng kế tiếp.',
+		'Thỏa lòng không phải là có mọi thứ, mà là bình an với những gì Đức Chúa Trời ban hôm nay. Jeremiah Burroughs gọi đó là “viên ngọc hiếm”: nó giải phóng bạn khỏi những món mua sắm hứa hẹn hạnh phúc và bảo vệ bạn khỏi những khoản nợ đánh cắp hạnh phúc.',
+		'John Wesley tóm tắt cách dùng tiền trong ba quy tắc: kiếm hết sức có thể, một cách ngay thẳng; để dành hết sức có thể, không phung phí; dâng hết sức có thể. Làm việc siêng năng nuôi dưỡng hai điều kia.',
+	];
+	@override List<String> get practices => [
+		'Ghi lại mọi khoản: đó là bản báo cáo của người quản gia.',
+		'Ngay khi ghi một khoản thu nhập, phần mười cần dâng sẽ hiện ra: hãy dâng nó trước mọi thứ khác.',
+		'Ghi cả các của lễ: chúng được tính trong tổng kết tháng của bạn.',
+		'Đặt mục tiêu tiết kiệm trong “Cam kết của tôi”, và ghi mỗi khoản để dành là “Tiết kiệm”.',
+		'Hãy biến quỹ dự phòng này thành khoản tiết kiệm đầu tiên, và chỉ dùng đến khi thật sự khẩn cấp (“Rút tiền”).',
+		'Xem “Đã chi” trong “Tiền vào và tiền ra”: những dòng nhỏ làm nên tổng số lớn.',
+		'Đầu tháng, hãy định cho mỗi phong bì một số tiền; tháng sau sẽ giữ tiếp.',
+		'Giữ “Còn lại tháng này” luôn trên số không.',
+		'Trong “Nợ”, đánh dấu bước đầu tiên trong 6 bước: “Liệt kê mọi khoản nợ của tôi”.',
+		'Trong “Nợ”, khoản nhỏ nhất đứng đầu: hãy ghi lại mỗi lần trả.',
+		'Trước khi mua thứ gì không thuộc phong bì nào, hãy đợi một ngày và cầu nguyện.',
+		'Mỗi tháng, hãy mở tổng kết của bạn: dâng hiến, tiết kiệm và chi tiêu nằm trên cùng một trang.',
+	];
+	@override List<String> get verses => [
+		'“Đất và muôn vật trên đất, Thế gian và những kẻ ở trong đó, đều thuộc về Đức Giê-hô-va.”',
+		'“Hãy lấy tài vật và huê lợi đầu mùa của con, Mà tôn vinh Đức Giê-hô-va…”',
+		'“Mỗi người nên tùy theo lòng mình đã định mà quyên ra, không phải phàn nàn hay là vì ép uổng; vì Đức Chúa Trời yêu kẻ dâng của cách vui lòng.”',
+		'“Có bửu vật và dầu trong nhà người khôn ngoan; còn kẻ ngu muội nuốt nó đi.”',
+		'“Con kiến dầu là loại không có sức, Lo sắm sửa vật thực mình trong mùa hạ…”',
+		'“Hoạnh tài ắt sẽ hao bớt; Còn ai lấy tay thâu góp sẽ được thêm của nhiều lên.”',
+		'“Vả, trong các ngươi có ai là người muốn xây một cái tháp, mà trước không ngồi tính phí tổn cho biết mình có đủ của đặng làm xong việc cùng chăng?”',
+		'“Đoạn, Ngài phán cùng chúng rằng: Hãy giữ cẩn thận chớ hà tiện gì hết; vì sự sống của người ta không phải cốt tại của cải mình dư dật đâu.”',
+		'“Người giàu quản hạt kẻ nghèo; Kẻ nào mượn là tôi tớ của kẻ cho mượn.”',
+		'“Kẻ ác mượn, mà không trả lại; Còn người công bình làm ơn, và ban cho.”',
+		'“Vả, sự tin kính cùng sự thỏa lòng ấy là một lợi lớn.”',
+		'“Kẻ làm việc tay biếng nhác trở nên nghèo hèn; Còn tay kẻ siêng năng làm cho được giàu có.”',
+	];
+	@override List<String> get refs => [
+		'Thi Thiên 24:1',
+		'Châm Ngôn 3:9',
+		'2 Cô-rinh-tô 9:7',
+		'Châm Ngôn 21:20',
+		'Châm Ngôn 30:25',
+		'Châm Ngôn 13:11',
+		'Lu-ca 14:28',
+		'Lu-ca 12:15',
+		'Châm Ngôn 22:7',
+		'Thi Thiên 37:21',
+		'1 Ti-mô-thê 6:6',
+		'Châm Ngôn 10:4',
+	];
+}
+
+// Path: finances.categories
+class _Translations$finances$categories$vi extends Translations$finances$categories$fr {
+	_Translations$finances$categories$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => 'Nhà ở';
+	@override String get food => 'Ăn uống';
+	@override String get transport => 'Đi lại';
+	@override String get utilities => 'Hóa đơn';
+	@override String get health => 'Sức khỏe';
+	@override String get education => 'Học hành và con cái';
+	@override String get family => 'Gia đình và hỗ trợ';
+	@override String get clothing => 'Quần áo';
+	@override String get leisure => 'Đi chơi và giải trí';
+	@override String get other => 'Khác';
+}
+
+// Path: finances.plan
+class _Translations$finances$plan$vi extends Translations$finances$plan$fr {
+	_Translations$finances$plan$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kế hoạch tháng của tôi';
+	@override String get noIncome => 'Hãy ghi thu nhập của bạn: kế hoạch sẽ tự điền.';
+	@override String get fixed => 'cố định';
+	@override String toGive({required Object amount}) => 'Cần dâng: ${amount}';
+	@override String get given => 'Đã dâng';
+	@override String carried({required Object amount}) => 'trong đó ${amount} chuyển từ tháng trước';
+	@override String toSave({required Object amount}) => 'Cần để dành: ${amount}';
+	@override String get saved => 'Đã để dành';
+	@override String get choosePercent => 'Chọn một tỷ lệ phần trăm';
+	@override String get nothingPlanned => 'Tháng này chưa dự trù gì';
+	@override String get paid => 'Đã trả';
+	@override String get unassigned => 'Chưa phân bổ';
+	@override String overIncome({required Object amount}) => 'Bạn dự trù nhiều hơn thu nhập ${amount}.';
+	@override String get advised => 'Kế hoạch gợi ý';
+	@override String get aboveBenchmark => 'Cao hơn mức tham khảo';
+	@override String get titheToGive => 'Cần dâng tháng này';
+	@override String get planned => 'Dự trù';
+	@override String get spent => 'Đã chi';
+	@override String get left => 'Còn lại';
+	@override String note({required Object amount}) => 'Ghi ${amount}';
+	@override String get noteAmount => 'Ghi một số tiền';
+	@override String get editEnvelope => 'Sửa phong bì';
+	@override String get changePercent => 'Đổi tỷ lệ phần trăm';
+	@override String get changeMonth => 'Đổi số tiền tháng này';
+	@override String get backToAuto => 'Trở lại số tiền tự động';
+	@override String get adjustedHint => 'Số tiền chỉ được đổi cho tháng này';
+	@override String autoHint({required Object percent}) => '${percent} thu nhập trong tháng của bạn';
+	@override String get fixedHint => 'Số tiền cố định mỗi tháng';
+	@override String get manualHint => 'Dự trù bằng tay, từng tháng';
+	@override String get titheHint => 'Luôn là một phần mười thu nhập của bạn';
+	@override String get offeringTitle => 'Của lễ của bạn';
+	@override String get savingTitle => 'Tiết kiệm của bạn';
+	@override String get percentLabel => 'Tỷ lệ phần trăm thu nhập';
+	@override String percentWorth({required Object amount}) => 'tức là ${amount} tháng này';
+	@override String get percentFromGoal => 'Gợi ý từ mục tiêu “Dâng hiến” trong báo cáo của bạn';
+	@override String get percentInvalid => 'Từ 0 đến 100.';
+	@override String get percentSaved => 'Đã lưu tỷ lệ phần trăm';
+	@override String get monthSaved => 'Đã lưu số tiền của tháng';
+}
+
+// Path: finances.envelopeForm
+class _Translations$finances$envelopeForm$vi extends Translations$finances$envelopeForm$fr {
+	_Translations$finances$envelopeForm$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String menu({required Object name}) => 'Tùy chọn cho “${name}”';
+	@override String get edit => 'Sửa';
+	@override String get remove => 'Xóa';
+	@override String get addTitle => 'Phong bì mới';
+	@override String get editTitle => 'Sửa phong bì';
+	@override String get nameRequired => 'Hãy đặt tên cho phong bì.';
+	@override String get category => 'Danh mục';
+	@override String get suggested => 'Gợi ý theo tên';
+	@override String get share => 'Dự trù mỗi tháng';
+	@override String get sharePercent => '% thu nhập';
+	@override String get shareFixed => 'Số tiền cố định';
+	@override String get shareManual => 'Bằng tay';
+	@override String get percentInvalid => 'Từ 1 đến 100.';
+	@override String get amountLabel => 'Số tiền mỗi tháng';
+	@override String get manualHint => 'Bạn tự ghi số tiền dự trù, từng tháng.';
+	@override String get noIncomeWorth => 'Số tiền sẽ theo thu nhập của bạn mỗi tháng.';
+	@override String get archive => 'Xóa phong bì';
+	@override String archiveConfirm({required Object name}) => 'Xóa “${name}”?';
+	@override String get archiveText => 'Các khoản chi đã ghi vẫn ở trong tháng của chúng. Phong bì này sẽ không được đề xuất nữa.';
+	@override String get archived => 'Đã xóa phong bì';
+	@override String get saved => 'Đã lưu phong bì';
+	@override String get pastHint => 'Các tháng trước vẫn giữ những gì đã dự trù.';
+}
+
+// Path: finances.advice
+class _Translations$finances$advice$vi extends Translations$finances$advice$fr {
+	_Translations$finances$advice$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String benchmarkMax({required Object percent}) => 'Mức tham khảo: tối đa ${percent} thu nhập của bạn.';
+	@override String benchmarkRange({required Object low, required Object high}) => 'Mức tham khảo: từ ${low} đến ${high} thu nhập của bạn.';
+	@override String benchmarkWants({required Object percent}) => 'Mức tham khảo: tối đa ${percent} cho mọi nhu cầu không thiết yếu (đi chơi, quần áo).';
+	@override String get benchmarkFood => 'Thường là 10 đến 15% thu nhập; nhiều hơn khi thu nhập thấp.';
+	@override String get sourceRamsey => 'Nguồn: Ramsey Solutions.';
+	@override String get sourceHousing => 'Nguồn: Ramsey Solutions. Trên 30%, một hộ gia đình được xem là “gánh nặng chi phí” (chuẩn HUD, Hoa Kỳ).';
+	@override String get sourceWants => 'Nguồn: quy tắc 50/30/20 của E. Warren và A. Warren Tyagi, “All Your Worth” (2005).';
+	@override String get sourceFood => 'Một mức tham khảo phổ biến, không có nguồn duy nhất.';
+	@override String get disclaimer => 'Đây là các mức tham khảo của những tác giả, phần lớn ở Bắc Mỹ: hãy điều chỉnh theo hoàn cảnh của bạn.';
+	@override String get give => 'Dâng';
+	@override String get save => 'Để dành';
+	@override String get live => 'Sinh sống';
+	@override String benchmark({required Object percent}) => 'tham khảo ${percent}';
+	@override String needsWants({required Object needs, required Object wants}) => 'Để sinh sống: ${needs} cho nhu cầu thiết yếu, ${wants} cho nhu cầu không thiết yếu (đi chơi, quần áo).';
+	@override String get rule503020 => 'Mức tham khảo 50/30/20: 50% cho nhu cầu thiết yếu, 30% cho nhu cầu không thiết yếu, 20% để tiết kiệm.';
+	@override String get rule101080 => 'Mức tham khảo 10 · 10 · 80: dâng 10%, để dành 10%, sống bằng 80%.';
+	@override String saveMore({required Object percent}) => 'Bạn dự định để dành ít hơn ${percent}: dù chỉ thêm một bước nhỏ cũng đáng kể.';
+	@override String get understand => 'Hiểu các mức tham khảo này';
+	@override String get offerTitle => 'Một kế hoạch gợi ý cho thu nhập của bạn?';
+	@override String get offerText => 'Thu nhập của bạn được chia cho các phong bì theo những mức tham khảo được công nhận. Bạn có thể sửa tùy ý trước khi áp dụng.';
+	@override String get offerSee => 'Xem kế hoạch gợi ý';
+	@override String get offerLater => 'Để sau';
+	@override String get advisedIntro => 'Một cách để chia toàn bộ thu nhập của tháng. Sửa tùy ý, rồi áp dụng.';
+	@override String get total => 'Tổng';
+	@override String over100({required Object percent}) => 'Tổng vượt quá 100%: hãy bớt ${percent}.';
+	@override String get apply => 'Áp dụng';
+	@override String get applied => 'Đã áp dụng kế hoạch';
+	@override String get needIncome => 'Kế hoạch gợi ý chia thu nhập của tháng: hãy ghi thu nhập của bạn trước.';
+	@override String get noteIncome => 'Ghi thu nhập của tôi';
+	@override String fixedKept({required Object amount}) => 'Giữ số tiền cố định: ${amount}';
+	@override String percentFor({required Object name}) => 'Tỷ lệ phần trăm: ${name}';
+}
+
+// Path: finances.categoryWords
+class _Translations$finances$categoryWords$vi extends Translations$finances$categoryWords$fr {
+	_Translations$finances$categoryWords$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override List<String> get housing => [
+		'tiền nhà',
+		'nhà',
+		'thuê nhà',
+		'nhà ở',
+		'căn hộ',
+		'phòng trọ',
+		'trả góp nhà',
+	];
+	@override List<String> get food => [
+		'ăn uống',
+		'đồ ăn',
+		'thức ăn',
+		'đi chợ',
+		'chợ',
+		'siêu thị',
+	];
+	@override List<String> get transport => [
+		'đi lại',
+		'xăng',
+		'taxi',
+		'xe ôm',
+		'grab',
+		'xe buýt',
+		'xe',
+		'vé xe',
+	];
+	@override List<String> get utilities => [
+		'hóa đơn',
+		'tiền điện',
+		'điện',
+		'nước',
+		'điện thoại',
+		'internet',
+		'mạng',
+		'gas',
+	];
+	@override List<String> get health => [
+		'sức khỏe',
+		'thuốc',
+		'bệnh viện',
+		'nhà thuốc',
+		'bác sĩ',
+		'khám bệnh',
+	];
+	@override List<String> get education => [
+		'học',
+		'trường',
+		'học phí',
+		'học hành',
+		'con cái',
+		'con',
+		'sách',
+		'khóa học',
+	];
+	@override List<String> get family => [
+		'gia đình',
+		'bố mẹ',
+		'cha mẹ',
+		'họ hàng',
+		'hỗ trợ',
+	];
+	@override List<String> get clothing => [
+		'quần áo',
+		'áo',
+		'giày',
+		'giày dép',
+	];
+	@override List<String> get leisure => [
+		'đi chơi',
+		'giải trí',
+		'nhà hàng',
+		'cà phê',
+		'xem phim',
+		'du lịch',
+		'nghỉ mát',
+		'ăn ngoài',
+	];
+}
+
+// Path: finances.export
+class _Translations$finances$export$vi extends Translations$finances$export$fr {
+	_Translations$finances$export$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Xuất PDF';
+	@override String get tileText => 'Tuần, tháng hoặc năm';
+	@override String get screenTitle => 'Xuất bảng tổng kết của tôi';
+	@override String get week => 'Tuần';
+	@override String get month => 'Tháng';
+	@override String get year => 'Năm';
+	@override String get previous => 'Kỳ trước';
+	@override String get next => 'Kỳ sau';
+	@override String get amountsHint => 'Tệp PDF luôn có số tiền của bạn: đó là tài liệu của bạn.';
+	@override String get missing => 'Không đọc được một tháng trong kỳ này. Hãy thử lại khi có kết nối.';
+	@override String get empty => 'Không có khoản ghi nào trong kỳ này.';
+	@override String entriesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
+		other: '${n} khoản ghi',
+	);
+	@override late final _Translations$finances$export$doc$vi doc = _Translations$finances$export$doc$vi._(_root);
 }
 
 // Path: journey.groups
@@ -4098,6 +4831,49 @@ class _Translations$gamification$collective$vi extends Translations$gamification
 	);
 	@override String get noDisciples => 'Con đường cũng được đi cùng nhau: khi bạn đồng hành với các môn đồ, hành trình trong tuần của họ sẽ hiện ở đây, không kèm tên.';
 	@override String get anonymous => 'Một con số tổng cho cả nhóm, không có tên và không xếp hạng.';
+}
+
+// Path: invite.screen
+class _Translations$invite$screen$vi extends Translations$invite$screen$fr {
+	_Translations$invite$screen$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Mời bạn bè';
+	@override String get discipleTitle => 'Mời một môn đồ';
+	@override String get headline => 'Mời anh chị em của bạn';
+	@override String get reward => '1 tháng Premium cho bạn và cho họ, khi họ đã điền 7 báo cáo trong tháng đầu tiên. Tối đa 12 tháng miễn phí mỗi năm.';
+	@override String get discipleHeadline => 'Đồng hành với một môn đồ mới';
+	@override String get discipleText => 'Môn đồ tương lai của bạn đăng ký bằng liên kết này: họ gửi cho bạn một yêu cầu người đào tạo môn đồ, bạn chấp nhận chỉ với một chạm. Sau tuần đầu tiên của họ, mỗi người được một tháng Premium.';
+	@override String get toDisciple => 'Bạn đang đồng hành với ai đó? Gửi liên kết người đào tạo môn đồ của bạn';
+	@override String get shareButton => 'Chia sẻ liên kết của tôi';
+	@override String share({required Object link}) => 'Mình mời bạn dùng CMFI Connect, ứng dụng của cộng đồng để ghi lại bước đi với Đức Chúa Trời mỗi ngày. Hãy đăng ký bằng liên kết của mình: ${link}';
+	@override String discipleShare({required Object link}) => 'Mình mời bạn dùng CMFI Connect để mình có thể đồng hành với bạn trong bước đi với Đức Chúa Trời. Hãy đăng ký bằng liên kết này và chọn mình làm người đào tạo môn đồ của bạn: ${link}';
+	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
+		other: 'Đã mời ${n} người',
+	);
+	@override String active({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
+		other: '${n} người đã hoàn thành tuần đầu tiên',
+	);
+	@override String months({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
+		other: 'Đã nhận ${n} tháng trong năm nay trên tối đa ${max}',
+	);
+}
+
+// Path: invite.field
+class _Translations$invite$field$vi extends Translations$invite$field$fr {
+	_Translations$invite$field$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Ai đã mời bạn?';
+	@override String get hint => 'tên người dùng của họ, ví dụ paul.ngono';
+	@override String found({required Object name}) => 'Được mời bởi ${name}';
+	@override String get unknown => 'Không tìm thấy tên người dùng';
+	@override String disciple({required Object name}) => '${name} trở thành người đào tạo môn đồ của tôi · sẽ thấy các báo cáo của tôi';
+	@override String request({required Object name}) => '${name} sẽ nhận được yêu cầu của bạn.';
 }
 
 // Path: games.journey
@@ -4635,6 +5411,42 @@ class _Translations$bible$v2$aroundPage$vi extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'Ôn lại';
 	@override String get learn => 'Học thuộc lòng';
+}
+
+// Path: finances.wisdom.themes
+class _Translations$finances$wisdom$themes$vi extends Translations$finances$wisdom$themes$fr {
+	_Translations$finances$wisdom$themes$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get all => 'Tất cả';
+	@override String get heart => 'Tấm lòng';
+	@override String get give => 'Dâng hiến';
+	@override String get save => 'Tiết kiệm';
+	@override String get spend => 'Chi tiêu';
+	@override String get debt => 'Nợ';
+}
+
+// Path: finances.export.doc
+class _Translations$finances$export$doc$vi extends Translations$finances$export$doc$fr {
+	_Translations$finances$export$doc$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Bảng tổng kết tài chính';
+	@override String get summary => 'Tóm tắt';
+	@override String get ztf => 'Phiếu ZTF · Tài chính';
+	@override String get plan => 'Kế hoạch so với thực tế';
+	@override String get byEnvelope => 'Chi tiêu theo phong bì';
+	@override String get savingsDebts => 'Tiết kiệm và nợ';
+	@override String get debtsRepaid => 'Đã trả trong kỳ';
+	@override String get byMonth => 'Từng tháng';
+	@override String get monthColumn => 'Tháng';
+	@override String get total => 'Tổng';
+	@override String get kind => 'Loại';
+	@override String get detail => 'Chi tiết';
 }
 
 // Path: journey.steps.firstReport
@@ -5276,6 +6088,8 @@ extension on TranslationsVi {
 			'app.tagline' => 'Cùng nhau lớn lên mỗi ngày.',
 			'app.languageName' => 'Tiếng Việt',
 			'app.shareInvite' => ({required Object url}) => 'Tải ứng dụng CMFI Connect nhé: ${url}',
+			'app.shareOnApp' => ({required Object what}) => '${what} trên CMFI Connect',
+			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
 			'common.retry' => 'Thử lại',
 			'common.cancel' => 'Hủy',
 			'common.save' => 'Lưu',
@@ -5481,6 +6295,24 @@ extension on TranslationsVi {
 			'nav.bible' => 'Kinh Thánh',
 			'nav.games' => 'Trò chơi',
 			'nav.menu' => 'Bạn',
+			'globalSearch.open' => 'Tìm kiếm',
+			'globalSearch.hint' => 'Thánh ca, câu Kinh Thánh, bài giảng…',
+			'globalSearch.tip' => 'Tìm trong toàn bộ ứng dụng: thánh ca, Kinh Thánh, bài giảng, tài liệu, sự kiện, đề tài cầu nguyện và các trang.',
+			'globalSearch.recent' => 'Tìm kiếm gần đây',
+			'globalSearch.clearRecent' => 'Xóa tất cả',
+			'globalSearch.removeRecent' => ({required Object query}) => 'Xóa “${query}”',
+			'globalSearch.all' => 'Tất cả',
+			'globalSearch.kinds.pages' => 'Trang',
+			'globalSearch.kinds.bible' => 'Kinh Thánh',
+			'globalSearch.kinds.hymns' => 'Thánh ca',
+			'globalSearch.kinds.teachings' => 'Bài giảng',
+			'globalSearch.kinds.documents' => 'Tài liệu',
+			'globalSearch.kinds.events' => 'Sự kiện',
+			'globalSearch.kinds.prayer' => 'Đề tài cầu nguyện',
+			'globalSearch.seeAll' => 'Xem tất cả',
+			'globalSearch.none' => ({required Object query}) => 'Không tìm thấy gì cho “${query}”.',
+			'globalSearch.offline' => 'Không có mạng: phần này sẽ trở lại khi có kết nối.',
+			'globalSearch.offlineKept' => 'Không có mạng: chỉ các sứ điệp đã tải.',
 			'home.greeting' => ({required Object name}) => 'Xin chào ${name}',
 			'home.greetingNoName' => 'Xin chào',
 			'home.progress' => ({required Object filled, required Object total}) => '${filled}/${total}',
@@ -5764,6 +6596,8 @@ extension on TranslationsVi {
 			'newItem.measuresKept' => 'Cách đo không thay đổi: những ngày đã điền vẫn giữ nguyên.',
 			'more.title' => 'Thêm',
 			'more.editProfile' => 'Sửa hồ sơ của tôi',
+			_ => null,
+		} ?? switch (path) {
 			'more.community' => 'Cộng đồng',
 			'more.events' => 'Sự kiện',
 			'more.reports' => 'Báo cáo hằng ngày',
@@ -5784,8 +6618,8 @@ extension on TranslationsVi {
 			'more.logoutPendingTitle' => 'Có ngày chưa được gửi',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} ngày được lưu khi không có mạng vẫn chưa được gửi. Nếu bạn đăng xuất bây giờ, những ngày này sẽ bị mất.', ), 
 			'more.logoutAnyway' => 'Đăng xuất',
-			_ => null,
-		} ?? switch (path) {
+			'more.logoutSyncTitle' => 'Chưa có trên tài khoản của bạn',
+			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} thay đổi (Kinh Thánh, suy ngẫm…) chưa được lưu vào tài khoản của bạn. Chúng sẽ được gửi vào lần tới bạn đăng nhập trên điện thoại này.', ), 
 			'more.admin' => 'Quản trị',
 			'more.staff' => 'Đội ngũ và vai trò',
 			'more.manageEvents' => 'Quản lý sự kiện',
@@ -5849,6 +6683,10 @@ extension on TranslationsVi {
 			'authorities.makeMakerText' => ({required Object name}) => '${name} sẽ được thông báo.',
 			'authorities.makeMakerTextFormer' => ({required Object name, required Object former}) => '${name} sẽ được thông báo. ${former} vẫn ở trong danh sách những người dẫn dắt của bạn.',
 			'authorities.madeMaker' => ({required Object name}) => '${name} giờ là người đào tạo môn đồ của bạn.',
+			'authorities.financeSharing.title' => 'Chia sẻ tổng kết tài chính của tôi',
+			'authorities.financeSharing.help' => ({required Object name}) => '${name} thấy tổng kết tháng của bạn bằng phần trăm và có hay không: không bao giờ thấy số tiền, khoản chi hay chủ nợ.',
+			'authorities.financeSharing.on' => ({required Object name}) => 'Tổng kết tài chính của bạn được chia sẻ với ${name}.',
+			'authorities.financeSharing.off' => ({required Object name}) => '${name} không còn thấy tổng kết tài chính của bạn.',
 			'members.username' => 'Tên người dùng',
 			'members.usernameHint' => 'ten.ho',
 			'members.usernameHelp' => 'Các thành viên khác sẽ tìm bạn bằng tên này.',
@@ -5963,6 +6801,13 @@ extension on TranslationsVi {
 			'hymns.lyrics.shareText' => 'Chia sẻ văn bản',
 			'hymns.lyrics.copy' => 'Sao chép',
 			'hymns.lyrics.reference' => ({required Object number, required Object title}) => '— Thánh ca số ${number}, ${title}',
+			'hymns.audio.listen' => 'Nghe bài thánh ca này',
+			'hymns.audio.pause' => 'Tạm dừng',
+			'hymns.audio.resume' => 'Tiếp tục',
+			'hymns.audio.stop' => 'Dừng nghe',
+			'hymns.audio.offline' => 'Bài thánh ca này chưa thể nghe khi không có mạng. Sau khi bạn đã nghe một lần, nó sẽ được lưu trên điện thoại.',
+			'hymns.audio.hasAudio' => 'Có thể nghe',
+			'hymns.audio.nowPlaying' => 'Đang phát',
 			'comingSoon.badge' => 'Sắp ra mắt',
 			'comingSoon.backHome' => 'Về trang chủ',
 			'events.title' => 'Sự kiện',
@@ -6265,6 +7110,8 @@ extension on TranslationsVi {
 			'premium.end.dayTitle' => 'Premium của bạn hết hạn vào ngày mai',
 			'premium.end.dayBody' => 'Hãy gia hạn ngay để không mất gì: thời gian mới sẽ được cộng vào cuối kỳ.',
 			'premium.end.renewTitle' => 'Premium của bạn sắp gia hạn',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => 'Vào ngày ${date}, một yêu cầu thanh toán sẽ gửi đến điện thoại của bạn: hãy chấp thuận bằng mã PIN để tiếp tục.',
 			'premium.nudge.title' => 'Theo dõi hành trình của bạn',
 			'premium.nudge.text' => 'Năm của bạn với Đức Chúa Trời, các mục tiêu tiến triển ra sao và tiện ích trên màn hình chính.',
@@ -6298,8 +7145,6 @@ extension on TranslationsVi {
 			'premium.welcome.statsText' => 'Xem chúng phát triển từng tuần.',
 			'premium.welcome.offlineText' => 'Nghe các bài giảng ở bất cứ đâu.',
 			'premium.welcome.supportText' => 'Ứng dụng được duy trì và phát triển cho cả cộng đồng.',
-			_ => null,
-		} ?? switch (path) {
 			'homeWidget.title' => 'Hôm nay',
 			'homeWidget.done' => 'Xong',
 			'homeWidget.todo' => 'Cần điền',
@@ -6709,9 +7554,34 @@ extension on TranslationsVi {
 			'verses.photoN' => ({required Object n}) => 'Hình ${n}',
 			'verses.colorN' => ({required Object n}) => 'Màu ${n}',
 			'verses.ownPhoto' => 'Ảnh của bạn',
+			'verses.youversionImages' => 'Hình ảnh YouVersion',
+			'verses.youversionImage' => 'Hình ảnh YouVersion',
+			'verses.youversionImageN' => ({required Object n}) => 'Hình ảnh YouVersion ${n}',
 			'verses.style' => 'Kiểu',
 			'verses.styleQuote' => 'Trích dẫn',
 			'verses.styleCard' => 'Thẻ',
+			'bibleStudy.study' => 'Nghiên cứu',
+			'bibleStudy.studyOf' => ({required Object passage}) => 'Nghiên cứu · ${passage}',
+			'bibleStudy.dictionary' => 'Từ điển',
+			'bibleStudy.original' => 'Hy Lạp & Hê-bơ-rơ',
+			'bibleStudy.dictionaryTitle' => 'Từ điển Kinh Thánh',
+			'bibleStudy.dictionaryHint' => 'Một người, một nơi, một từ…',
+			'bibleStudy.dictionaryTip' => 'Tra một người, một nơi hoặc một từ trong Kinh Thánh: Áp-ra-ham, Giê-ru-sa-lem, ân điển…',
+			'bibleStudy.dictionaryNone' => ({required Object query}) => 'Từ điển không có gì cho “${query}”.',
+			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Từ điển Kinh Thánh: “${word}”',
+			'bibleStudy.noEntries' => 'Từ điển không có bài viết nào về các câu này.',
+			'bibleStudy.inEnglish' => 'Hiện các bài viết đều bằng tiếng Anh.',
+			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, phạm vi công cộng), qua Theographic Bible Metadata (CC BY-SA 4.0)',
+			'bibleStudy.hebrew' => 'Hê-bơ-rơ',
+			'bibleStudy.greek' => 'Hy Lạp',
+			'bibleStudy.verseIn' => ({required Object n, required Object language}) => 'Câu ${n} · ${language}',
+			'bibleStudy.noOriginal' => 'Không có nguyên văn cho câu này.',
+			'bibleStudy.tapWord' => 'Chạm vào một từ để xem định nghĩa.',
+			'bibleStudy.glossesInEnglish' => 'Phần dịch từng chữ và các định nghĩa bằng tiếng Anh.',
+			'bibleStudy.originalSource' => 'Nguyên văn và phân tích ngữ pháp: Berean Interlinear Bible (phạm vi công cộng)',
+			'bibleStudy.strong' => ({required Object number}) => 'Strong ${number}',
+			'bibleStudy.lexiconMissing' => 'Từ điển nguyên ngữ không có bài viết cho từ này.',
+			'bibleStudy.lexiconSource' => 'Từ điển nguyên ngữ: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)',
 			'bible.title' => 'Kinh Thánh',
 			'bible.books' => 'Các sách',
 			'bible.oldTestament' => 'Cựu Ước',
@@ -6727,6 +7597,9 @@ extension on TranslationsVi {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} câu', ), 
 			'bible.searchLimit' => ({required Object n}) => '${n} câu đầu tiên',
 			'bible.searchNeedsDownload' => 'Để tìm từ trong cả Kinh Thánh, hãy tải về. Bạn vẫn có thể gõ một đoạn: “Giăng 3:16”.',
+			'bible.searchThemes' => 'Về chủ đề này',
+			'bible.searchWords' => 'Có những từ này',
+			'bible.searchThemesAll' => 'Xem tất cả',
 			'bible.open' => ({required Object reference}) => 'Mở ${reference}',
 			'bible.previous' => 'Chương trước',
 			'bible.next' => 'Chương sau',
@@ -6751,6 +7624,8 @@ extension on TranslationsVi {
 			'bible.highlights' => 'Đã tô màu',
 			'bible.noFavorites' => 'Chạm vào một câu, rồi “Lưu vào Các câu của tôi”, để tìm lại ở đây.',
 			'bible.noHighlights' => 'Chạm vào một câu, rồi chọn một màu để tô.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.tapHint' => 'Chạm vào một câu để tô màu, lưu, sao chép hoặc chia sẻ.',
 			'bible.highlight' => ({required Object color}) => 'Tô màu ${color}',
 			'bible.colors.yellow' => 'vàng',
@@ -6812,8 +7687,6 @@ extension on TranslationsVi {
 			'bible.listen.previousChapter' => 'Chương trước',
 			'bible.listen.nextChapter' => 'Chương sau',
 			'bible.listen.play' => 'Phát',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.pause' => 'Tạm dừng',
 			'bible.listen.creditHint' => 'Mở trang web Trésorsonore',
 			'bible.listen.progress' => 'Tiến độ chương',
@@ -7056,6 +7929,12 @@ extension on TranslationsVi {
 			'disciples.withGoals' => ({required Object items, required Object percent}) => '${items} · mục tiêu ${percent} %',
 			'disciples.noReportDay' => ({required Object date}) => '${date} · chưa có báo cáo',
 			'disciples.noReportDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} ngày chưa có báo cáo', ), 
+			'disciples.finances.title' => 'Tài chính trong tháng',
+			'disciples.finances.commitments' => ({required Object list}) => 'Cam kết: ${list}',
+			'disciples.finances.budget' => 'ngân sách',
+			'disciples.finances.tithe' => 'phần mười',
+			'disciples.finances.offering' => 'dâng hiến',
+			'disciples.finances.separator' => ', ',
 			'weekStory.title' => 'Tuần của bạn với Đức Chúa Trời',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} đến ${to}',
 			'weekStory.intro' => 'Nhìn lại những gì bạn đã sống với Chúa trong tuần này.',
@@ -7120,6 +7999,14 @@ extension on TranslationsVi {
 			'yearStory.goalsLead' => 'Các mục tiêu của bạn',
 			'yearStory.goalsReached' => 'đạt được trung bình',
 			'yearStory.bestMonth' => ({required Object month, required Object percent}) => 'Tháng tốt nhất của bạn: ${month} · ${percent}',
+			'yearStory.yearWordLead' => 'Chữ của năm dành cho bạn',
+			'yearStory.yearWords.faithfulness' => 'Trung tín',
+			'yearStory.yearWords.prayer' => 'Cầu nguyện',
+			'yearStory.yearWords.word' => 'Lời Chúa',
+			'yearStory.yearWords.consecration' => 'Biệt riêng',
+			'yearStory.yearWords.perseverance' => 'Kiên trì',
+			'yearStory.yearWords.beginning' => 'Một khởi đầu mới',
+			'yearStory.yearWordGoals' => ({required Object percent}) => 'Đạt ${percent} mục tiêu của bạn',
 			'yearStory.summaryTitle' => 'Năm của tôi với Đức Chúa Trời',
 			'yearStory.statDays' => 'ngày đã điền',
 			'yearStory.statStreak' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'ngày liên tiếp, kỷ lục của bạn', ), 
@@ -7251,6 +8138,8 @@ extension on TranslationsVi {
 			'biblePlan.customDays' => 'Số ngày',
 			'biblePlan.customDaysHint' => 'Từ 1 đến 730 ngày',
 			'biblePlan.endsOn' => ({required Object date}) => 'Kết thúc ngày ${date}',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'Kế hoạch bắt đầu ngày ${date}.',
 			'biblePlan.start' => 'Bắt đầu kế hoạch',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => 'Ngày ${day}/${total}',
@@ -7318,16 +8207,16 @@ extension on TranslationsVi {
 			'teachings.minutes' => ({required Object n}) => '${n} phút',
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} giờ ${m}',
 			'teachings.left' => ({required Object time}) => 'Còn ${time}',
+			'teachings.fresh' => 'Mới',
 			'teachings.nowPlaying' => 'Đang phát',
 			'teachings.resume' => 'Tiếp tục',
 			'teachings.editions' => 'Các kỳ',
 			'teachings.allOfCategory' => 'Tất cả sứ điệp',
 			'teachings.backToShelves' => ({required Object name}) => 'Quay lại các mục của ${name}',
+			'teachings.shelvesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} mục', ), 
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} kỳ', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Xem tất cả ${n} sứ điệp của ${name}', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Còn ${n} sứ điệp nữa, ngoài kỳ này', ), 
-			_ => null,
-		} ?? switch (path) {
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Tải ${n} sứ điệp', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Tải ${n} sứ điệp còn thiếu', ), 
 			'teachings.batchTitle' => 'Lưu trên điện thoại?',
@@ -7337,6 +8226,10 @@ extension on TranslationsVi {
 			'teachings.batchStop' => 'Dừng',
 			'teachings.batchKept' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} sứ điệp đã có trên điện thoại của bạn', ), 
 			'teachings.batchRemove' => 'Xóa',
+			'teachings.batchShort' => 'Tải về',
+			'teachings.batchShortProgress' => ({required Object done, required Object total}) => '${done} / ${total}',
+			'teachings.batchOffline' => 'Không có mạng',
+			'teachings.batchBusy' => 'Đang có lượt tải khác',
 			'teachings.batchRemoveTitle' => 'Xóa các sứ điệp này khỏi điện thoại?',
 			'teachings.batchRemoveText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} sứ điệp sẽ không phát được khi không có mạng nữa. Bạn có thể tải lại sau.', ), 
 			'teachings.sizeMb' => ({required Object n}) => '${n} MB',
@@ -7373,6 +8266,7 @@ extension on TranslationsVi {
 			'meditation.kept' => 'Đã lưu phần suy ngẫm',
 			'meditation.undone' => 'Đã bỏ khỏi báo cáo của bạn',
 			'meditation.empty' => 'Các lần suy ngẫm của bạn sẽ hiện ở đây.',
+			'meditation.openInBible' => 'Mở trong Kinh Thánh',
 			'memorize.title' => 'Học thuộc lòng',
 			'memorize.subtitle' => 'Giấu Lời Chúa trong lòng',
 			'memorize.toReview' => 'Cần ôn lại',
@@ -7499,6 +8393,431 @@ extension on TranslationsVi {
 			'souls.prayerTitle' => 'Cầu nguyện cho một linh hồn',
 			'souls.prayerBody' => 'Hãy dành một chút thời gian cầu nguyện cho người của ngày hôm nay.',
 			'souls.prayerChannel' => 'Cầu nguyện cho các linh hồn',
+			'finances.reminderTitle' => 'Tổng kết tài chính của bạn',
+			'finances.reminderBody' => 'Tháng sắp kết thúc: hãy dành hai phút để xem lại trước mặt Đức Chúa Trời.',
+			'finances.reminderChannel' => 'Tổng kết tài chính hằng tháng',
+			'finances.title' => 'Tài chính của tôi',
+			'finances.moreSubtitle' => 'Phần mười, ngân sách, tiết kiệm và nợ',
+			'finances.stepOf' => ({required Object n, required Object total}) => 'Bước ${n} / ${total}',
+			'finances.next' => 'Tiếp',
+			'finances.commit' => 'Tôi cam kết',
+			'finances.committed' => 'Các cam kết của bạn đã được lưu. Nguyện Chúa thêm sức cho bạn!',
+			'finances.stepGive' => 'Dâng cho Chúa',
+			'finances.giveIntro' => 'Tôi dâng lại cho Đức Chúa Trời phần thuộc về Ngài, trên mọi khoản thu nhập.',
+			'finances.tithe' => 'Tôi dâng phần mười',
+			'finances.titheHint' => '10% trên mọi thu nhập của tôi',
+			'finances.offering' => 'Tôi dâng thêm của lễ',
+			'finances.offeringHint' => 'Ngoài phần mười, theo điều Chúa đặt trong lòng tôi',
+			'finances.verseGive' => '“Các ngươi hãy đem hết thảy phần mười vào kho… và từ nay các ngươi khá lấy điều nầy mà thử ta, Đức Giê-hô-va vạn quân phán.”',
+			'finances.verseGiveRef' => 'Ma-la-chi 3:10',
+			'finances.stepSave' => 'Tiết kiệm',
+			'finances.saveIntro' => 'Tôi để dành một phần của mỗi khoản thu nhập.',
+			'finances.hasSavings' => 'Tôi đã có tiền tiết kiệm',
+			'finances.savingsStart' => 'Số tiền đã tiết kiệm đến hôm nay',
+			'finances.savingsTarget' => 'Phần thu nhập dành để tiết kiệm',
+			'finances.noTarget' => 'Chưa',
+			'finances.verseSave' => '“Có bửu vật và dầu trong nhà người khôn ngoan; còn kẻ ngu muội nuốt nó đi.”',
+			'finances.verseSaveRef' => 'Châm Ngôn 21:20',
+			'finances.stepDebts' => 'Nợ',
+			'finances.debtsIntro' => 'Tôi thoát khỏi nợ, từng khoản một, khoản nhỏ nhất trước.',
+			'finances.inDebt' => 'Hiện tôi đang có nợ',
+			'finances.verseDebts' => '“Chớ mắc nợ ai chi hết, chỉ mắc nợ về sự yêu thương nhau mà thôi.”',
+			'finances.verseDebtsRef' => 'Rô-ma 13:8',
+			'finances.stepBudget' => 'Ngân sách và tiền tệ',
+			'finances.budgetIntro' => 'Mỗi tháng, tôi dự trù những gì mình sẽ chi, từng phong bì một.',
+			'finances.budget' => 'Tôi lập ngân sách mỗi tháng',
+			'finances.currency' => 'Tiền tệ',
+			'finances.currencyHint' => 'Không thể thay đổi nữa sau khi bạn ghi những số tiền đầu tiên.',
+			'finances.invalidAmount' => 'Hãy nhập số tiền hợp lệ.',
+			'finances.envelopes.housing' => 'Nhà ở',
+			'finances.envelopes.food' => 'Ăn uống',
+			'finances.envelopes.transport' => 'Đi lại',
+			'finances.envelopes.health' => 'Sức khỏe',
+			'finances.envelopes.family' => 'Gia đình',
+			'finances.envelopes.education' => 'Học hành',
+			'finances.envelopes.other' => 'Khác',
+			'finances.envelopes.utilities' => 'Hóa đơn',
+			'finances.envelopes.leisure' => 'Đi chơi',
+			'finances.percent' => ({required Object n}) => '${n}%',
+			'finances.income' => 'Thu nhập',
+			'finances.titheDue' => 'Phần mười cần dâng tháng này',
+			'finances.titheAhead' => 'Phần mười: đã dâng trước',
+			'finances.titheGiven' => 'Phần mười đã dâng',
+			'finances.offeringGiven' => 'Của lễ',
+			'finances.faithful' => 'Trung tín trong phần mười',
+			'finances.left' => ({required Object amount}) => 'Còn ${amount}',
+			'finances.over' => ({required Object amount}) => 'Vượt ${amount}',
+			'finances.plannedTitle' => ({required Object name}) => 'Dự trù cho “${name}”',
+			'finances.plannedLabel' => 'Số tiền dự trù tháng này',
+			'finances.addEnvelope' => 'Thêm phong bì',
+			'finances.envelopeName' => 'Tên phong bì',
+			'finances.savingsTitle' => 'Tiết kiệm',
+			'finances.savedThisMonth' => ({required Object percent}) => '${percent} thu nhập của bạn tháng này',
+			'finances.savingsGoal' => ({required Object percent}) => 'Mục tiêu: ${percent}',
+			'finances.savingsBalance' => 'Tổng tiết kiệm',
+			'finances.entriesTitle' => 'Các khoản ghi',
+			'finances.noEntries' => 'Tháng này chưa có khoản ghi nào. Chạm + để ghi một khoản thu, phần mười hoặc khoản chi.',
+			'finances.addEntry' => 'Ghi một khoản',
+			'finances.editEntry' => 'Sửa khoản ghi',
+			'finances.amount' => 'Số tiền',
+			'finances.day' => 'Ngày',
+			'finances.envelope' => 'Phong bì',
+			'finances.note' => 'Ghi chú (không bắt buộc)',
+			'finances.deleteEntry' => 'Xóa',
+			'finances.deleteConfirm' => 'Xóa khoản ghi này?',
+			'finances.deleted' => 'Đã xóa khoản ghi',
+			'finances.added' => 'Đã ghi!',
+			'finances.hide' => 'Ẩn số tiền',
+			'finances.show' => 'Hiện số tiền',
+			'finances.lock' => ({required Object method}) => 'Khóa bằng ${method}',
+			'finances.lockedTitle' => 'Tài chính của bạn đang bị khóa',
+			'finances.unlock' => 'Mở khóa',
+			'finances.unlockReason' => 'Mở tài chính của bạn',
+			'finances.reminder' => 'Nhắc tổng kết cuối tháng',
+			'finances.commitments' => 'Cam kết của tôi',
+			'finances.previousMonth' => 'Tháng trước',
+			'finances.nextMonth' => 'Tháng sau',
+			'finances.noEnvelope' => 'Hãy thêm một phong bì trước.',
+			'finances.kinds.income' => 'Thu nhập',
+			'finances.kinds.tithe' => 'Phần mười',
+			'finances.kinds.offering' => 'Của lễ',
+			'finances.kinds.expense' => 'Khoản chi',
+			'finances.kinds.saving' => 'Tiết kiệm',
+			'finances.kinds.withdrawal' => 'Rút tiền',
+			'finances.debtsTitle' => 'Nợ',
+			'finances.debtsLeft' => 'Còn phải trả',
+			'finances.nextDebt' => ({required Object name}) => 'Khoản trả tiếp theo: ${name}',
+			'finances.noDebts' => 'Chưa ghi khoản nợ nào. Nguyện Chúa giữ bạn được tự do!',
+			'finances.addDebt' => 'Thêm khoản nợ',
+			'finances.editDebt' => 'Sửa khoản nợ',
+			'finances.creditor' => 'Nợ ai',
+			'finances.debtAmount' => 'Số tiền đã vay',
+			'finances.startedOn' => 'Từ',
+			'finances.dueOn' => 'Trả trước ngày',
+			'finances.noDueOn' => 'Không có ngày',
+			'finances.debtNote' => 'Ghi chú (không bắt buộc)',
+			'finances.deleteDebt' => 'Xóa khoản nợ',
+			'finances.deleteDebtConfirm' => 'Xóa khoản nợ này và các lần trả?',
+			'finances.debtSaved' => 'Đã lưu khoản nợ',
+			'finances.pay' => 'Ghi một lần trả',
+			'finances.payTitle' => ({required Object name}) => 'Trả cho ${name}',
+			'finances.payLabel' => 'Số tiền đã trả',
+			'finances.paid' => ({required Object paid, required Object amount}) => 'Đã trả ${paid} trên ${amount}',
+			'finances.debtLeft' => ({required Object amount}) => 'Còn ${amount}',
+			'finances.dueBy' => ({required Object date}) => 'Trước ${date}',
+			'finances.closedDebts' => ({required Object n}) => 'Đã trả xong (${n})',
+			'finances.debtClosed' => 'Đã trả xong nợ! Vinh hiển thuộc về Đức Chúa Trời 🎉',
+			'finances.tooLarge' => 'Số này lớn hơn số còn phải trả.',
+			'finances.stepsTitle' => '6 bước thoát nợ',
+			'finances.stepsDone' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} trên 6 bước', ), 
+			'finances.debtSteps.list' => 'Liệt kê mọi khoản nợ của tôi',
+			'finances.debtSteps.pray' => 'Cầu nguyện cho từng khoản',
+			'finances.debtSteps.repent' => 'Ăn năn về điều đã dẫn tôi đến đó',
+			'finances.debtSteps.means' => 'Cầu xin phương tiện để trả nợ',
+			'finances.debtSteps.plan' => 'Lập kế hoạch trả nợ',
+			'finances.debtSteps.repay' => 'Trả từng khoản nợ một',
+			'finances.flowTitle' => 'Tiền vào và tiền ra',
+			'finances.flowIn' => 'Vào',
+			'finances.flowOut' => 'Ra',
+			'finances.flowGiven' => 'Dâng cho Chúa',
+			'finances.flowSpent' => 'Đã chi',
+			'finances.flowSaved' => 'Để dành',
+			'finances.flowBalance' => 'Còn lại tháng này',
+			'finances.flowOver' => 'Tháng này tiền ra nhiều hơn tiền vào.',
+			'finances.flowPlanned' => ({required Object amount}) => 'trên ${amount} dự trù',
+			'finances.flowPlanHint' => 'Kế hoạch của bạn dành sẵn các số tiền nhưng không ghi lại gì: chạm vào một dòng trong “Kế hoạch tháng của tôi” để ghi điều bạn đã dâng, đã chi hoặc đã để dành.',
+			'finances.flowTrend' => 'Các tháng gần đây',
+			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: vào ${incoming}, ra ${outgoing}',
+			'finances.titheDoneTitle' => 'Đã dâng trọn phần mười!',
+			'finances.amen' => 'A-men',
+			'finances.report.title' => ({required Object month}) => 'Tổng kết ${month}',
+			'finances.report.textTitle' => ({required Object month}) => 'Tổng kết tài chính của tôi · ${month}',
+			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
+			'finances.report.given' => 'Dâng cho Chúa',
+			'finances.report.faithful' => 'Trung tín trong phần mười',
+			'finances.report.offering' => 'Của lễ',
+			'finances.report.savings' => 'Tiết kiệm',
+			'finances.report.debts' => 'Nợ',
+			'finances.report.budget' => 'Giữ đúng ngân sách',
+			'finances.report.yes' => 'có',
+			'finances.report.no' => 'không',
+			'finances.report.noIncome' => 'không có thu nhập',
+			'finances.report.noBudget' => 'không có ngân sách',
+			'finances.report.savedYes' => ({required Object percent}) => 'có (${percent})',
+			'finances.report.debtsDown' => 'đang giảm',
+			'finances.report.debtsSame' => 'tháng này chưa trả',
+			'finances.report.noDebt' => 'không có nợ',
+			'finances.report.income' => 'Thu nhập',
+			'finances.report.tithe' => 'Phần mười',
+			'finances.report.saved' => 'Đã để dành',
+			'finances.report.withAmounts' => 'Kèm số tiền',
+			'finances.report.withAmountsHint' => 'Khi tắt, chỉ chia sẻ phần trăm và có hay không.',
+			'finances.report.share' => 'Chia sẻ',
+			'finances.report.asImage' => 'Dạng hình ảnh',
+			'finances.report.asText' => 'Dạng văn bản',
+			'finances.report.brand' => 'CMFI Connect · Tài chính của tôi',
+			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} đã trả xong', ), 
+			'finances.seeReport' => 'Xem tổng kết tháng',
+			'finances.wisdom.title' => 'Khôn ngoan tài chính',
+			'finances.wisdom.intro' => 'Những nguyên tắc đã được kiểm chứng, rút từ Kinh Thánh và các tác giả lớn, viết lại bằng lời của chúng tôi: để dâng hiến trung tín, tiết kiệm, thoát nợ và quản lý tốt.',
+			'finances.wisdom.today' => 'Nguyên tắc hôm nay',
+			'finances.wisdom.todayLine' => ({required Object title}) => 'Hôm nay: ${title}',
+			'finances.wisdom.themes.all' => 'Tất cả',
+			'finances.wisdom.themes.heart' => 'Tấm lòng',
+			'finances.wisdom.themes.give' => 'Dâng hiến',
+			'finances.wisdom.themes.save' => 'Tiết kiệm',
+			'finances.wisdom.themes.spend' => 'Chi tiêu',
+			'finances.wisdom.themes.debt' => 'Nợ',
+			'finances.wisdom.inspiredBy' => ({required Object author}) => 'Lấy cảm hứng từ ${author}',
+			'finances.wisdom.inApp' => 'Trong ứng dụng',
+			'finances.wisdom.source' => 'Câu Kinh Thánh: Bản Truyền Thống 1925',
+			'finances.wisdom.titles.0' => 'Mọi thứ đều thuộc về Đức Chúa Trời',
+			'finances.wisdom.titles.1' => 'Đức Chúa Trời trước hết',
+			'finances.wisdom.titles.2' => 'Dâng cách vui lòng',
+			'finances.wisdom.titles.3' => 'Để dành ngay sau phần của Chúa',
+			'finances.wisdom.titles.4' => 'Quỹ dự phòng',
+			'finances.wisdom.titles.5' => 'Tích tiểu thành đại',
+			'finances.wisdom.titles.6' => 'Giao việc cho từng đồng',
+			'finances.wisdom.titles.7' => 'Sống dưới mức thu nhập',
+			'finances.wisdom.titles.8' => 'Không thêm nợ mới',
+			'finances.wisdom.titles.9' => 'Quả cầu tuyết',
+			'finances.wisdom.titles.10' => 'Sự thỏa lòng',
+			'finances.wisdom.titles.11' => 'Kiếm, để dành, dâng hiến',
+			'finances.wisdom.texts.0' => 'Tiền của bạn không phải là của bạn; bạn là người quản lý nó. Những gì bạn kiếm được là do Đức Chúa Trời giao phó, và mỗi khoản chi là một quyết định nhân danh Ngài. Quản lý nó cẩn thận đã là sự thờ phượng.',
+			'finances.wisdom.texts.1' => 'Ngày thu nhập về, hãy để riêng phần mười trước tiên, trước tiền nhà, trước tiền chợ. Điều ta dâng trước tiên cho thấy ta tin cậy ai; điều ta dâng từ phần còn thừa thường cuối cùng lại thiếu.',
+			'finances.wisdom.texts.2' => 'Đức Chúa Trời nhìn tấm lòng hơn là số tiền. R. G. LeTourneau, một nhà công nghiệp người Mỹ, cuối cùng đã dâng 90% thu nhập của mình; ông thích nói rằng cái xẻng của Chúa lớn hơn cái xẻng của ông. Hãy dâng rộng rãi, như người gieo giống.',
+			'finances.wisdom.texts.3' => 'Bí quyết đầu tiên của cuốn The Richest Man in Babylon: một phần của mọi thứ bạn kiếm được phải ở lại với bạn. Sau phần của Chúa, hãy để riêng một tỷ lệ cố định của mỗi khoản thu nhập trước khi chi tiêu. Phần còn lại sẽ được tiêu; phần để dành sẽ lớn lên.',
+			'finances.wisdom.texts.4' => 'Hỏng xe, bệnh tật, tang lễ: điều bất ngờ luôn đến. Từng chút một, hãy để dành chi phí một tháng, rồi ba tháng. Có quỹ này, điều bất ngờ không còn biến thành nợ.',
+			'finances.wisdom.texts.5' => '“Hãy coi chừng những khoản chi nhỏ; một lỗ rò nhỏ có thể làm chìm cả con tàu lớn,” Benjamin Franklin đã viết. Một ly cà phê mỗi ngày, một gói đăng ký vô ích… và ngược lại, một khoản nhỏ để dành mỗi tuần. Cả hai đều cộng dồn.',
+			'finances.wisdom.texts.6' => 'Trước khi tháng bắt đầu, hãy giao cho từng đồng một việc: phần mười, tiết kiệm, nhà ở, ăn uống… cho đến khi không còn gì không có mục đích. Ngân sách không phải là nhà tù: đó là một quyết định được đưa ra trước, với cái đầu tỉnh táo.',
+			'finances.wisdom.texts.7' => 'Phần lớn người khá giả sống giản dị hơn bạn nghĩ: họ chi ít hơn mình kiếm được, trong thời gian dài, mà không tìm cách gây ấn tượng. Đừng định mức sống theo người khác, mà theo những gì bạn đã nhận.',
+			'finances.wisdom.texts.8' => 'Kẻ đi vay làm việc cho người cho vay. Hãy bắt đầu bằng việc không thêm nợ: không vay mới, không mua trả sau. Không ai ra khỏi hố bằng cách đào sâu thêm.',
+			'finances.wisdom.texts.9' => 'Liệt kê các khoản nợ từ nhỏ nhất đến lớn nhất. Trả mức tối thiểu cho tất cả, và dồn mọi phần còn lại vào khoản nhỏ nhất. Khi trả xong, cộng số tiền bạn đã trả cho nó vào khoản tiếp theo: quả cầu tuyết lớn dần, và mỗi chiến thắng khích lệ chiến thắng kế tiếp.',
+			'finances.wisdom.texts.10' => 'Thỏa lòng không phải là có mọi thứ, mà là bình an với những gì Đức Chúa Trời ban hôm nay. Jeremiah Burroughs gọi đó là “viên ngọc hiếm”: nó giải phóng bạn khỏi những món mua sắm hứa hẹn hạnh phúc và bảo vệ bạn khỏi những khoản nợ đánh cắp hạnh phúc.',
+			'finances.wisdom.texts.11' => 'John Wesley tóm tắt cách dùng tiền trong ba quy tắc: kiếm hết sức có thể, một cách ngay thẳng; để dành hết sức có thể, không phung phí; dâng hết sức có thể. Làm việc siêng năng nuôi dưỡng hai điều kia.',
+			'finances.wisdom.practices.0' => 'Ghi lại mọi khoản: đó là bản báo cáo của người quản gia.',
+			'finances.wisdom.practices.1' => 'Ngay khi ghi một khoản thu nhập, phần mười cần dâng sẽ hiện ra: hãy dâng nó trước mọi thứ khác.',
+			'finances.wisdom.practices.2' => 'Ghi cả các của lễ: chúng được tính trong tổng kết tháng của bạn.',
+			'finances.wisdom.practices.3' => 'Đặt mục tiêu tiết kiệm trong “Cam kết của tôi”, và ghi mỗi khoản để dành là “Tiết kiệm”.',
+			'finances.wisdom.practices.4' => 'Hãy biến quỹ dự phòng này thành khoản tiết kiệm đầu tiên, và chỉ dùng đến khi thật sự khẩn cấp (“Rút tiền”).',
+			'finances.wisdom.practices.5' => 'Xem “Đã chi” trong “Tiền vào và tiền ra”: những dòng nhỏ làm nên tổng số lớn.',
+			'finances.wisdom.practices.6' => 'Đầu tháng, hãy định cho mỗi phong bì một số tiền; tháng sau sẽ giữ tiếp.',
+			'finances.wisdom.practices.7' => 'Giữ “Còn lại tháng này” luôn trên số không.',
+			'finances.wisdom.practices.8' => 'Trong “Nợ”, đánh dấu bước đầu tiên trong 6 bước: “Liệt kê mọi khoản nợ của tôi”.',
+			'finances.wisdom.practices.9' => 'Trong “Nợ”, khoản nhỏ nhất đứng đầu: hãy ghi lại mỗi lần trả.',
+			'finances.wisdom.practices.10' => 'Trước khi mua thứ gì không thuộc phong bì nào, hãy đợi một ngày và cầu nguyện.',
+			'finances.wisdom.practices.11' => 'Mỗi tháng, hãy mở tổng kết của bạn: dâng hiến, tiết kiệm và chi tiêu nằm trên cùng một trang.',
+			'finances.wisdom.verses.0' => '“Đất và muôn vật trên đất, Thế gian và những kẻ ở trong đó, đều thuộc về Đức Giê-hô-va.”',
+			'finances.wisdom.verses.1' => '“Hãy lấy tài vật và huê lợi đầu mùa của con, Mà tôn vinh Đức Giê-hô-va…”',
+			'finances.wisdom.verses.2' => '“Mỗi người nên tùy theo lòng mình đã định mà quyên ra, không phải phàn nàn hay là vì ép uổng; vì Đức Chúa Trời yêu kẻ dâng của cách vui lòng.”',
+			'finances.wisdom.verses.3' => '“Có bửu vật và dầu trong nhà người khôn ngoan; còn kẻ ngu muội nuốt nó đi.”',
+			'finances.wisdom.verses.4' => '“Con kiến dầu là loại không có sức, Lo sắm sửa vật thực mình trong mùa hạ…”',
+			'finances.wisdom.verses.5' => '“Hoạnh tài ắt sẽ hao bớt; Còn ai lấy tay thâu góp sẽ được thêm của nhiều lên.”',
+			'finances.wisdom.verses.6' => '“Vả, trong các ngươi có ai là người muốn xây một cái tháp, mà trước không ngồi tính phí tổn cho biết mình có đủ của đặng làm xong việc cùng chăng?”',
+			'finances.wisdom.verses.7' => '“Đoạn, Ngài phán cùng chúng rằng: Hãy giữ cẩn thận chớ hà tiện gì hết; vì sự sống của người ta không phải cốt tại của cải mình dư dật đâu.”',
+			'finances.wisdom.verses.8' => '“Người giàu quản hạt kẻ nghèo; Kẻ nào mượn là tôi tớ của kẻ cho mượn.”',
+			'finances.wisdom.verses.9' => '“Kẻ ác mượn, mà không trả lại; Còn người công bình làm ơn, và ban cho.”',
+			'finances.wisdom.verses.10' => '“Vả, sự tin kính cùng sự thỏa lòng ấy là một lợi lớn.”',
+			'finances.wisdom.verses.11' => '“Kẻ làm việc tay biếng nhác trở nên nghèo hèn; Còn tay kẻ siêng năng làm cho được giàu có.”',
+			'finances.wisdom.refs.0' => 'Thi Thiên 24:1',
+			'finances.wisdom.refs.1' => 'Châm Ngôn 3:9',
+			'finances.wisdom.refs.2' => '2 Cô-rinh-tô 9:7',
+			'finances.wisdom.refs.3' => 'Châm Ngôn 21:20',
+			'finances.wisdom.refs.4' => 'Châm Ngôn 30:25',
+			'finances.wisdom.refs.5' => 'Châm Ngôn 13:11',
+			'finances.wisdom.refs.6' => 'Lu-ca 14:28',
+			'finances.wisdom.refs.7' => 'Lu-ca 12:15',
+			'finances.wisdom.refs.8' => 'Châm Ngôn 22:7',
+			'finances.wisdom.refs.9' => 'Thi Thiên 37:21',
+			'finances.wisdom.refs.10' => '1 Ti-mô-thê 6:6',
+			'finances.wisdom.refs.11' => 'Châm Ngôn 10:4',
+			'finances.categories.housing' => 'Nhà ở',
+			'finances.categories.food' => 'Ăn uống',
+			'finances.categories.transport' => 'Đi lại',
+			'finances.categories.utilities' => 'Hóa đơn',
+			'finances.categories.health' => 'Sức khỏe',
+			'finances.categories.education' => 'Học hành và con cái',
+			'finances.categories.family' => 'Gia đình và hỗ trợ',
+			'finances.categories.clothing' => 'Quần áo',
+			'finances.categories.leisure' => 'Đi chơi và giải trí',
+			'finances.categories.other' => 'Khác',
+			'finances.plan.title' => 'Kế hoạch tháng của tôi',
+			'finances.plan.noIncome' => 'Hãy ghi thu nhập của bạn: kế hoạch sẽ tự điền.',
+			'finances.plan.fixed' => 'cố định',
+			'finances.plan.toGive' => ({required Object amount}) => 'Cần dâng: ${amount}',
+			'finances.plan.given' => 'Đã dâng',
+			'finances.plan.carried' => ({required Object amount}) => 'trong đó ${amount} chuyển từ tháng trước',
+			'finances.plan.toSave' => ({required Object amount}) => 'Cần để dành: ${amount}',
+			'finances.plan.saved' => 'Đã để dành',
+			'finances.plan.choosePercent' => 'Chọn một tỷ lệ phần trăm',
+			'finances.plan.nothingPlanned' => 'Tháng này chưa dự trù gì',
+			'finances.plan.paid' => 'Đã trả',
+			_ => null,
+		} ?? switch (path) {
+			'finances.plan.unassigned' => 'Chưa phân bổ',
+			'finances.plan.overIncome' => ({required Object amount}) => 'Bạn dự trù nhiều hơn thu nhập ${amount}.',
+			'finances.plan.advised' => 'Kế hoạch gợi ý',
+			'finances.plan.aboveBenchmark' => 'Cao hơn mức tham khảo',
+			'finances.plan.titheToGive' => 'Cần dâng tháng này',
+			'finances.plan.planned' => 'Dự trù',
+			'finances.plan.spent' => 'Đã chi',
+			'finances.plan.left' => 'Còn lại',
+			'finances.plan.note' => ({required Object amount}) => 'Ghi ${amount}',
+			'finances.plan.noteAmount' => 'Ghi một số tiền',
+			'finances.plan.editEnvelope' => 'Sửa phong bì',
+			'finances.plan.changePercent' => 'Đổi tỷ lệ phần trăm',
+			'finances.plan.changeMonth' => 'Đổi số tiền tháng này',
+			'finances.plan.backToAuto' => 'Trở lại số tiền tự động',
+			'finances.plan.adjustedHint' => 'Số tiền chỉ được đổi cho tháng này',
+			'finances.plan.autoHint' => ({required Object percent}) => '${percent} thu nhập trong tháng của bạn',
+			'finances.plan.fixedHint' => 'Số tiền cố định mỗi tháng',
+			'finances.plan.manualHint' => 'Dự trù bằng tay, từng tháng',
+			'finances.plan.titheHint' => 'Luôn là một phần mười thu nhập của bạn',
+			'finances.plan.offeringTitle' => 'Của lễ của bạn',
+			'finances.plan.savingTitle' => 'Tiết kiệm của bạn',
+			'finances.plan.percentLabel' => 'Tỷ lệ phần trăm thu nhập',
+			'finances.plan.percentWorth' => ({required Object amount}) => 'tức là ${amount} tháng này',
+			'finances.plan.percentFromGoal' => 'Gợi ý từ mục tiêu “Dâng hiến” trong báo cáo của bạn',
+			'finances.plan.percentInvalid' => 'Từ 0 đến 100.',
+			'finances.plan.percentSaved' => 'Đã lưu tỷ lệ phần trăm',
+			'finances.plan.monthSaved' => 'Đã lưu số tiền của tháng',
+			'finances.envelopeForm.menu' => ({required Object name}) => 'Tùy chọn cho “${name}”',
+			'finances.envelopeForm.edit' => 'Sửa',
+			'finances.envelopeForm.remove' => 'Xóa',
+			'finances.envelopeForm.addTitle' => 'Phong bì mới',
+			'finances.envelopeForm.editTitle' => 'Sửa phong bì',
+			'finances.envelopeForm.nameRequired' => 'Hãy đặt tên cho phong bì.',
+			'finances.envelopeForm.category' => 'Danh mục',
+			'finances.envelopeForm.suggested' => 'Gợi ý theo tên',
+			'finances.envelopeForm.share' => 'Dự trù mỗi tháng',
+			'finances.envelopeForm.sharePercent' => '% thu nhập',
+			'finances.envelopeForm.shareFixed' => 'Số tiền cố định',
+			'finances.envelopeForm.shareManual' => 'Bằng tay',
+			'finances.envelopeForm.percentInvalid' => 'Từ 1 đến 100.',
+			'finances.envelopeForm.amountLabel' => 'Số tiền mỗi tháng',
+			'finances.envelopeForm.manualHint' => 'Bạn tự ghi số tiền dự trù, từng tháng.',
+			'finances.envelopeForm.noIncomeWorth' => 'Số tiền sẽ theo thu nhập của bạn mỗi tháng.',
+			'finances.envelopeForm.archive' => 'Xóa phong bì',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => 'Xóa “${name}”?',
+			'finances.envelopeForm.archiveText' => 'Các khoản chi đã ghi vẫn ở trong tháng của chúng. Phong bì này sẽ không được đề xuất nữa.',
+			'finances.envelopeForm.archived' => 'Đã xóa phong bì',
+			'finances.envelopeForm.saved' => 'Đã lưu phong bì',
+			'finances.envelopeForm.pastHint' => 'Các tháng trước vẫn giữ những gì đã dự trù.',
+			'finances.advice.benchmarkMax' => ({required Object percent}) => 'Mức tham khảo: tối đa ${percent} thu nhập của bạn.',
+			'finances.advice.benchmarkRange' => ({required Object low, required Object high}) => 'Mức tham khảo: từ ${low} đến ${high} thu nhập của bạn.',
+			'finances.advice.benchmarkWants' => ({required Object percent}) => 'Mức tham khảo: tối đa ${percent} cho mọi nhu cầu không thiết yếu (đi chơi, quần áo).',
+			'finances.advice.benchmarkFood' => 'Thường là 10 đến 15% thu nhập; nhiều hơn khi thu nhập thấp.',
+			'finances.advice.sourceRamsey' => 'Nguồn: Ramsey Solutions.',
+			'finances.advice.sourceHousing' => 'Nguồn: Ramsey Solutions. Trên 30%, một hộ gia đình được xem là “gánh nặng chi phí” (chuẩn HUD, Hoa Kỳ).',
+			'finances.advice.sourceWants' => 'Nguồn: quy tắc 50/30/20 của E. Warren và A. Warren Tyagi, “All Your Worth” (2005).',
+			'finances.advice.sourceFood' => 'Một mức tham khảo phổ biến, không có nguồn duy nhất.',
+			'finances.advice.disclaimer' => 'Đây là các mức tham khảo của những tác giả, phần lớn ở Bắc Mỹ: hãy điều chỉnh theo hoàn cảnh của bạn.',
+			'finances.advice.give' => 'Dâng',
+			'finances.advice.save' => 'Để dành',
+			'finances.advice.live' => 'Sinh sống',
+			'finances.advice.benchmark' => ({required Object percent}) => 'tham khảo ${percent}',
+			'finances.advice.needsWants' => ({required Object needs, required Object wants}) => 'Để sinh sống: ${needs} cho nhu cầu thiết yếu, ${wants} cho nhu cầu không thiết yếu (đi chơi, quần áo).',
+			'finances.advice.rule503020' => 'Mức tham khảo 50/30/20: 50% cho nhu cầu thiết yếu, 30% cho nhu cầu không thiết yếu, 20% để tiết kiệm.',
+			'finances.advice.rule101080' => 'Mức tham khảo 10 · 10 · 80: dâng 10%, để dành 10%, sống bằng 80%.',
+			'finances.advice.saveMore' => ({required Object percent}) => 'Bạn dự định để dành ít hơn ${percent}: dù chỉ thêm một bước nhỏ cũng đáng kể.',
+			'finances.advice.understand' => 'Hiểu các mức tham khảo này',
+			'finances.advice.offerTitle' => 'Một kế hoạch gợi ý cho thu nhập của bạn?',
+			'finances.advice.offerText' => 'Thu nhập của bạn được chia cho các phong bì theo những mức tham khảo được công nhận. Bạn có thể sửa tùy ý trước khi áp dụng.',
+			'finances.advice.offerSee' => 'Xem kế hoạch gợi ý',
+			'finances.advice.offerLater' => 'Để sau',
+			'finances.advice.advisedIntro' => 'Một cách để chia toàn bộ thu nhập của tháng. Sửa tùy ý, rồi áp dụng.',
+			'finances.advice.total' => 'Tổng',
+			'finances.advice.over100' => ({required Object percent}) => 'Tổng vượt quá 100%: hãy bớt ${percent}.',
+			'finances.advice.apply' => 'Áp dụng',
+			'finances.advice.applied' => 'Đã áp dụng kế hoạch',
+			'finances.advice.needIncome' => 'Kế hoạch gợi ý chia thu nhập của tháng: hãy ghi thu nhập của bạn trước.',
+			'finances.advice.noteIncome' => 'Ghi thu nhập của tôi',
+			'finances.advice.fixedKept' => ({required Object amount}) => 'Giữ số tiền cố định: ${amount}',
+			'finances.advice.percentFor' => ({required Object name}) => 'Tỷ lệ phần trăm: ${name}',
+			'finances.categoryWords.housing.0' => 'tiền nhà',
+			'finances.categoryWords.housing.1' => 'nhà',
+			'finances.categoryWords.housing.2' => 'thuê nhà',
+			'finances.categoryWords.housing.3' => 'nhà ở',
+			'finances.categoryWords.housing.4' => 'căn hộ',
+			'finances.categoryWords.housing.5' => 'phòng trọ',
+			'finances.categoryWords.housing.6' => 'trả góp nhà',
+			'finances.categoryWords.food.0' => 'ăn uống',
+			'finances.categoryWords.food.1' => 'đồ ăn',
+			'finances.categoryWords.food.2' => 'thức ăn',
+			'finances.categoryWords.food.3' => 'đi chợ',
+			'finances.categoryWords.food.4' => 'chợ',
+			'finances.categoryWords.food.5' => 'siêu thị',
+			'finances.categoryWords.transport.0' => 'đi lại',
+			'finances.categoryWords.transport.1' => 'xăng',
+			'finances.categoryWords.transport.2' => 'taxi',
+			'finances.categoryWords.transport.3' => 'xe ôm',
+			'finances.categoryWords.transport.4' => 'grab',
+			'finances.categoryWords.transport.5' => 'xe buýt',
+			'finances.categoryWords.transport.6' => 'xe',
+			'finances.categoryWords.transport.7' => 'vé xe',
+			'finances.categoryWords.utilities.0' => 'hóa đơn',
+			'finances.categoryWords.utilities.1' => 'tiền điện',
+			'finances.categoryWords.utilities.2' => 'điện',
+			'finances.categoryWords.utilities.3' => 'nước',
+			'finances.categoryWords.utilities.4' => 'điện thoại',
+			'finances.categoryWords.utilities.5' => 'internet',
+			'finances.categoryWords.utilities.6' => 'mạng',
+			'finances.categoryWords.utilities.7' => 'gas',
+			'finances.categoryWords.health.0' => 'sức khỏe',
+			'finances.categoryWords.health.1' => 'thuốc',
+			'finances.categoryWords.health.2' => 'bệnh viện',
+			'finances.categoryWords.health.3' => 'nhà thuốc',
+			'finances.categoryWords.health.4' => 'bác sĩ',
+			'finances.categoryWords.health.5' => 'khám bệnh',
+			'finances.categoryWords.education.0' => 'học',
+			'finances.categoryWords.education.1' => 'trường',
+			'finances.categoryWords.education.2' => 'học phí',
+			'finances.categoryWords.education.3' => 'học hành',
+			'finances.categoryWords.education.4' => 'con cái',
+			'finances.categoryWords.education.5' => 'con',
+			'finances.categoryWords.education.6' => 'sách',
+			'finances.categoryWords.education.7' => 'khóa học',
+			'finances.categoryWords.family.0' => 'gia đình',
+			'finances.categoryWords.family.1' => 'bố mẹ',
+			'finances.categoryWords.family.2' => 'cha mẹ',
+			'finances.categoryWords.family.3' => 'họ hàng',
+			'finances.categoryWords.family.4' => 'hỗ trợ',
+			'finances.categoryWords.clothing.0' => 'quần áo',
+			'finances.categoryWords.clothing.1' => 'áo',
+			'finances.categoryWords.clothing.2' => 'giày',
+			'finances.categoryWords.clothing.3' => 'giày dép',
+			'finances.categoryWords.leisure.0' => 'đi chơi',
+			'finances.categoryWords.leisure.1' => 'giải trí',
+			'finances.categoryWords.leisure.2' => 'nhà hàng',
+			'finances.categoryWords.leisure.3' => 'cà phê',
+			'finances.categoryWords.leisure.4' => 'xem phim',
+			'finances.categoryWords.leisure.5' => 'du lịch',
+			'finances.categoryWords.leisure.6' => 'nghỉ mát',
+			'finances.categoryWords.leisure.7' => 'ăn ngoài',
+			'finances.export.title' => 'Xuất PDF',
+			'finances.export.tileText' => 'Tuần, tháng hoặc năm',
+			'finances.export.screenTitle' => 'Xuất bảng tổng kết của tôi',
+			'finances.export.week' => 'Tuần',
+			'finances.export.month' => 'Tháng',
+			'finances.export.year' => 'Năm',
+			'finances.export.previous' => 'Kỳ trước',
+			'finances.export.next' => 'Kỳ sau',
+			'finances.export.amountsHint' => 'Tệp PDF luôn có số tiền của bạn: đó là tài liệu của bạn.',
+			'finances.export.missing' => 'Không đọc được một tháng trong kỳ này. Hãy thử lại khi có kết nối.',
+			'finances.export.empty' => 'Không có khoản ghi nào trong kỳ này.',
+			'finances.export.entriesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} khoản ghi', ), 
+			'finances.export.doc.title' => 'Bảng tổng kết tài chính',
+			'finances.export.doc.summary' => 'Tóm tắt',
+			'finances.export.doc.ztf' => 'Phiếu ZTF · Tài chính',
+			'finances.export.doc.plan' => 'Kế hoạch so với thực tế',
+			'finances.export.doc.byEnvelope' => 'Chi tiêu theo phong bì',
+			'finances.export.doc.savingsDebts' => 'Tiết kiệm và nợ',
+			'finances.export.doc.debtsRepaid' => 'Đã trả trong kỳ',
+			'finances.export.doc.byMonth' => 'Từng tháng',
+			'finances.export.doc.monthColumn' => 'Tháng',
+			'finances.export.doc.total' => 'Tổng',
+			'finances.export.doc.kind' => 'Loại',
+			'finances.export.doc.detail' => 'Chi tiết',
 			'fasts.title' => 'Các kỳ kiêng ăn của tôi',
 			'fasts.intro' => 'Hãy biệt riêng mình cho Đức Chúa Trời: chọn cách kiêng ăn và điều bạn kiêng ăn vì. Mỗi ngày giữ được đều được tính vào báo cáo của bạn.',
 			'fasts.moreSubtitle' => 'Kiêng ăn hoàn toàn hoặc một phần, tính theo từng ngày',
@@ -7684,6 +9003,29 @@ extension on TranslationsVi {
 			'me.nextStep' => ({required Object name}) => 'kế tiếp: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} người cần liên lạc lại',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} người', ), 
+			'invite.menuTitle' => 'Mời bạn bè',
+			'invite.menuSubtitle' => 'Mỗi người 1 tháng Premium sau tuần đầu tiên của họ',
+			'invite.renameWarning' => 'Nếu bạn đổi tên này, các liên kết mời bạn đã gửi sẽ không còn hoạt động.',
+			'invite.screen.title' => 'Mời bạn bè',
+			'invite.screen.discipleTitle' => 'Mời một môn đồ',
+			'invite.screen.headline' => 'Mời anh chị em của bạn',
+			'invite.screen.reward' => '1 tháng Premium cho bạn và cho họ, khi họ đã điền 7 báo cáo trong tháng đầu tiên. Tối đa 12 tháng miễn phí mỗi năm.',
+			'invite.screen.discipleHeadline' => 'Đồng hành với một môn đồ mới',
+			'invite.screen.discipleText' => 'Môn đồ tương lai của bạn đăng ký bằng liên kết này: họ gửi cho bạn một yêu cầu người đào tạo môn đồ, bạn chấp nhận chỉ với một chạm. Sau tuần đầu tiên của họ, mỗi người được một tháng Premium.',
+			'invite.screen.toDisciple' => 'Bạn đang đồng hành với ai đó? Gửi liên kết người đào tạo môn đồ của bạn',
+			'invite.screen.shareButton' => 'Chia sẻ liên kết của tôi',
+			'invite.screen.share' => ({required Object link}) => 'Mình mời bạn dùng CMFI Connect, ứng dụng của cộng đồng để ghi lại bước đi với Đức Chúa Trời mỗi ngày. Hãy đăng ký bằng liên kết của mình: ${link}',
+			'invite.screen.discipleShare' => ({required Object link}) => 'Mình mời bạn dùng CMFI Connect để mình có thể đồng hành với bạn trong bước đi với Đức Chúa Trời. Hãy đăng ký bằng liên kết này và chọn mình làm người đào tạo môn đồ của bạn: ${link}',
+			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Đã mời ${n} người', ), 
+			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} người đã hoàn thành tuần đầu tiên', ), 
+			'invite.screen.months' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Đã nhận ${n} tháng trong năm nay trên tối đa ${max}', ), 
+			'invite.field.label' => 'Ai đã mời bạn?',
+			'invite.field.hint' => 'tên người dùng của họ, ví dụ paul.ngono',
+			'invite.field.found' => ({required Object name}) => 'Được mời bởi ${name}',
+			'invite.field.unknown' => 'Không tìm thấy tên người dùng',
+			'invite.field.disciple' => ({required Object name}) => '${name} trở thành người đào tạo môn đồ của tôi · sẽ thấy các báo cáo của tôi',
+			'invite.field.request' => ({required Object name}) => '${name} sẽ nhận được yêu cầu của bạn.',
+			'invite.alreadyMember' => 'Bạn đã có tài khoản: lời mời này dành cho thành viên mới.',
 			'settings.analytics' => 'Giúp cải thiện ứng dụng',
 			'settings.analyticsText' => 'Thống kê sử dụng, không kèm tên, số điện thoại hay nội dung bạn viết',
 			'settings.title' => 'Cài đặt',
@@ -7824,6 +9166,8 @@ extension on TranslationsVi {
 			'games.flightHint' => 'Chạm phía trên hoặc phía dưới Zoé để bạn ấy bay, và bắt các từ theo thứ tự.',
 			'games.flightWon' => 'Đã học xong câu Kinh Thánh!',
 			'games.flightLost' => 'Zoé hết tim',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightLostText' => 'Không sao đâu: câu Kinh Thánh vẫn đang chờ. Thử lại nhé!',
 			'games.flightAgain' => 'Thử lại',
 			'games.flightNext' => 'Một câu khác',
@@ -7840,8 +9184,6 @@ extension on TranslationsVi {
 			'games.journey.places.6' => 'Đền tạm',
 			'games.journey.places.7' => 'Ca-đe',
 			'games.journey.places.8' => 'Đồng bằng Mô-áp',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.9' => 'Sông Giô-đanh',
 			'games.journey.places.10' => 'Giê-ri-cô',
 			'games.journey.places.11' => 'Ca-na-an',

@@ -47,6 +47,7 @@ class TranslationsAf extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$af auth = _Translations$auth$af._(_root);
 	@override late final _Translations$countries$af countries = _Translations$countries$af._(_root);
 	@override late final _Translations$nav$af nav = _Translations$nav$af._(_root);
+	@override late final _Translations$globalSearch$af globalSearch = _Translations$globalSearch$af._(_root);
 	@override late final _Translations$home$af home = _Translations$home$af._(_root);
 	@override late final _Translations$reports$af reports = _Translations$reports$af._(_root);
 	@override late final _Translations$reminder$af reminder = _Translations$reminder$af._(_root);
@@ -70,6 +71,7 @@ class TranslationsAf extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shortcuts$af shortcuts = _Translations$shortcuts$af._(_root);
 	@override late final _Translations$blocking$af blocking = _Translations$blocking$af._(_root);
 	@override late final _Translations$verses$af verses = _Translations$verses$af._(_root);
+	@override late final _Translations$bibleStudy$af bibleStudy = _Translations$bibleStudy$af._(_root);
 	@override late final _Translations$bible$af bible = _Translations$bible$af._(_root);
 	@override late final _Translations$profilePhoto$af profilePhoto = _Translations$profilePhoto$af._(_root);
 	@override late final _Translations$disciples$af disciples = _Translations$disciples$af._(_root);
@@ -82,6 +84,7 @@ class TranslationsAf extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$af meditation = _Translations$meditation$af._(_root);
 	@override late final _Translations$memorize$af memorize = _Translations$memorize$af._(_root);
 	@override late final _Translations$souls$af souls = _Translations$souls$af._(_root);
+	@override late final _Translations$finances$af finances = _Translations$finances$af._(_root);
 	@override late final _Translations$fasts$af fasts = _Translations$fasts$af._(_root);
 	@override late final _Translations$received$af received = _Translations$received$af._(_root);
 	@override late final _Translations$update$af update = _Translations$update$af._(_root);
@@ -89,6 +92,7 @@ class TranslationsAf extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$gamification$af gamification = _Translations$gamification$af._(_root);
 	@override late final _Translations$menu$af menu = _Translations$menu$af._(_root);
 	@override late final _Translations$me$af me = _Translations$me$af._(_root);
+	@override late final _Translations$invite$af invite = _Translations$invite$af._(_root);
 	@override late final _Translations$settings$af settings = _Translations$settings$af._(_root);
 	@override late final _Translations$reading$af reading = _Translations$reading$af._(_root);
 	@override late final _Translations$games$af games = _Translations$games$af._(_root);
@@ -108,6 +112,8 @@ class _Translations$app$af extends Translations$app$fr {
 	@override String get tagline => 'Saam groei, elke dag.';
 	@override String get languageName => 'Afrikaans';
 	@override String shareInvite({required Object url}) => 'Laai die CMFI Connect-toep af: ${url}';
+	@override String shareOnApp({required Object what}) => '${what} op CMFI Connect';
+	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
 }
 
 // Path: common
@@ -254,6 +260,27 @@ class _Translations$nav$af extends Translations$nav$fr {
 	@override String get bible => 'Bybel';
 	@override String get games => 'Speletjies';
 	@override String get menu => 'Jy';
+}
+
+// Path: globalSearch
+class _Translations$globalSearch$af extends Translations$globalSearch$fr {
+	_Translations$globalSearch$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get open => 'Soek';
+	@override String get hint => 'Lied, vers, lering…';
+	@override String get tip => 'Soek in die hele toep: liedere, Bybel, leringe, dokumente, geleenthede, gebedsonderwerpe en bladsye.';
+	@override String get recent => 'Onlangse soektogte';
+	@override String get clearRecent => 'Vee alles uit';
+	@override String removeRecent({required Object query}) => 'Verwyder “${query}”';
+	@override String get all => 'Almal';
+	@override late final _Translations$globalSearch$kinds$af kinds = _Translations$globalSearch$kinds$af._(_root);
+	@override String get seeAll => 'Sien alles';
+	@override String none({required Object query}) => 'Niks gevind vir “${query}” nie.';
+	@override String get offline => 'Geen netwerk nie: hierdie deel kom terug saam met die netwerk.';
+	@override String get offlineKept => 'Geen netwerk nie: slegs afgelaaide boodskappe.';
 }
 
 // Path: home
@@ -510,6 +537,11 @@ class _Translations$more$af extends Translations$more$fr {
 		other: '${n} dae wat sonder netwerk gestoor is, is nog nie gestuur nie. As jy nou uitteken, sal hulle verlore gaan.',
 	);
 	@override String get logoutAnyway => 'Teken uit';
+	@override String get logoutSyncTitle => 'Nog nie op jou rekening nie';
+	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n,
+		one: '${n} verandering (Bybel, meditasies…) is nog nie op jou rekening gestoor nie. Dit sal gestuur word die volgende keer dat jy op hierdie foon aanteken.',
+		other: '${n} veranderinge (Bybel, meditasies…) is nog nie op jou rekening gestoor nie. Hulle sal gestuur word die volgende keer dat jy op hierdie foon aanteken.',
+	);
 	@override String get admin => 'Administrasie';
 	@override String get staff => 'Span en rolle';
 	@override String get manageEvents => 'Bestuur geleenthede';
@@ -564,6 +596,7 @@ class _Translations$authorities$af extends Translations$authorities$fr {
 	@override String makeMakerText({required Object name}) => '${name} sal ingelig word.';
 	@override String makeMakerTextFormer({required Object name, required Object former}) => '${name} sal ingelig word. ${former} bly onder jou owerhede.';
 	@override String madeMaker({required Object name}) => '${name} is nou jou dissipelmaker.';
+	@override late final _Translations$authorities$financeSharing$af financeSharing = _Translations$authorities$financeSharing$af._(_root);
 }
 
 // Path: members
@@ -639,6 +672,7 @@ class _Translations$hymns$af extends Translations$hymns$fr {
 	@override String get changeBook => 'Verander liedereboek';
 	@override String get random => 'Lukraak';
 	@override late final _Translations$hymns$lyrics$af lyrics = _Translations$hymns$lyrics$af._(_root);
+	@override late final _Translations$hymns$audio$af audio = _Translations$hymns$audio$af._(_root);
 }
 
 // Path: comingSoon
@@ -1098,9 +1132,43 @@ class _Translations$verses$af extends Translations$verses$fr {
 	@override String photoN({required Object n}) => 'Beeld ${n}';
 	@override String colorN({required Object n}) => 'Kleur ${n}';
 	@override String get ownPhoto => 'Jou foto';
+	@override String get youversionImages => 'YouVersion-beelde';
+	@override String get youversionImage => 'YouVersion-beeld';
+	@override String youversionImageN({required Object n}) => 'YouVersion-beeld ${n}';
 	@override String get style => 'Styl';
 	@override String get styleQuote => 'Aanhaling';
 	@override String get styleCard => 'Kaart';
+}
+
+// Path: bibleStudy
+class _Translations$bibleStudy$af extends Translations$bibleStudy$fr {
+	_Translations$bibleStudy$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get study => 'Studie';
+	@override String studyOf({required Object passage}) => 'Studie · ${passage}';
+	@override String get dictionary => 'Woordeboek';
+	@override String get original => 'Grieks en Hebreeus';
+	@override String get dictionaryTitle => 'Bybelwoordeboek';
+	@override String get dictionaryHint => '\'n Persoon, \'n plek, \'n woord…';
+	@override String get dictionaryTip => 'Soek \'n persoon, \'n plek of \'n woord uit die Bybel: Abraham, Jerusalem, genade…';
+	@override String dictionaryNone({required Object query}) => 'Niks in die woordeboek vir “${query}” nie.';
+	@override String dictionaryOf({required Object word}) => 'Bybelwoordeboek: “${word}”';
+	@override String get noEntries => 'Die woordeboek het geen artikel oor hierdie verse nie.';
+	@override String get inEnglish => 'Die artikels is vir eers in Engels.';
+	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, publieke domein), via Theographic Bible Metadata (CC BY-SA 4.0)';
+	@override String get hebrew => 'Hebreeus';
+	@override String get greek => 'Grieks';
+	@override String verseIn({required Object n, required Object language}) => 'Vers ${n} · ${language}';
+	@override String get noOriginal => 'Geen oorspronklike teks vir hierdie vers nie.';
+	@override String get tapWord => 'Tik op \'n woord vir sy betekenis.';
+	@override String get glossesInEnglish => 'Die woord-vir-woord en die betekenisse is in Engels.';
+	@override String get originalSource => 'Oorspronklike teks en ontleding: Berean Interlinear Bible (publieke domein)';
+	@override String strong({required Object number}) => 'Strong ${number}';
+	@override String get lexiconMissing => 'Die leksikon het geen artikel vir hierdie woord nie.';
+	@override String get lexiconSource => 'Leksikon: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)';
 }
 
 // Path: bible
@@ -1131,6 +1199,9 @@ class _Translations$bible$af extends Translations$bible$fr {
 	);
 	@override String searchLimit({required Object n}) => 'Die eerste ${n} verse';
 	@override String get searchNeedsDownload => 'Om na woorde in die hele Bybel te soek, laai dit af. Jy kan reeds \'n gedeelte tik: "Johannes 3:16".';
+	@override String get searchThemes => 'Oor hierdie tema';
+	@override String get searchWords => 'Met hierdie woorde';
+	@override String get searchThemesAll => 'Sien alles';
 	@override String open({required Object reference}) => 'Maak ${reference} oop';
 	@override String get previous => 'Vorige hoofstuk';
 	@override String get next => 'Volgende hoofstuk';
@@ -1315,6 +1386,7 @@ class _Translations$disciples$af extends Translations$disciples$fr {
 		one: '${n} dag sonder verslag',
 		other: '${n} dae sonder verslag',
 	);
+	@override late final _Translations$disciples$finances$af finances = _Translations$disciples$finances$af._(_root);
 }
 
 // Path: weekStory
@@ -1451,6 +1523,9 @@ class _Translations$yearStory$af extends Translations$yearStory$fr {
 	@override String get goalsLead => 'Jou doelwitte';
 	@override String get goalsReached => 'gemiddeld bereik';
 	@override String bestMonth({required Object month, required Object percent}) => 'Jou beste maand: ${month} · ${percent}';
+	@override String get yearWordLead => 'Jou woord van die jaar';
+	@override late final _Translations$yearStory$yearWords$af yearWords = _Translations$yearStory$yearWords$af._(_root);
+	@override String yearWordGoals({required Object percent}) => '${percent} van jou doelwitte bereik';
 	@override String get summaryTitle => 'My jaar met God';
 	@override String get statDays => 'dae ingevul';
 	@override String statStreak({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n,
@@ -1697,11 +1772,16 @@ class _Translations$teachings$af extends Translations$teachings$fr {
 	@override String minutes({required Object n}) => '${n} min';
 	@override String hoursMinutes({required Object h, required Object m}) => '${h} u ${m}';
 	@override String left({required Object time}) => '${time} oor';
+	@override String get fresh => 'Nuut';
 	@override String get nowPlaying => 'Speel tans';
 	@override String get resume => 'Hervat';
 	@override String get editions => 'Uitgawes';
 	@override String get allOfCategory => 'Alle boodskappe';
 	@override String backToShelves({required Object name}) => 'Terug na die afdelings van ${name}';
+	@override String shelvesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n,
+		one: '${n} afdeling',
+		other: '${n} afdelings',
+	);
 	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n,
 		one: '${n} uitgawe',
 		other: '${n} uitgawes',
@@ -1738,6 +1818,10 @@ class _Translations$teachings$af extends Translations$teachings$fr {
 		other: 'Die ${n} boodskappe is op jou foon',
 	);
 	@override String get batchRemove => 'Verwyder';
+	@override String get batchShort => 'Laai af';
+	@override String batchShortProgress({required Object done, required Object total}) => '${done} / ${total}';
+	@override String get batchOffline => 'Geen netwerk';
+	@override String get batchBusy => '\'n Ander aflaai is aan die gang';
 	@override String get batchRemoveTitle => 'Verwyder hierdie boodskappe van jou foon?';
 	@override String batchRemoveText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n,
 		one: 'Dit sal nie meer sonder netwerk speel nie. Jy kan dit weer aflaai.',
@@ -1797,6 +1881,7 @@ class _Translations$meditation$af extends Translations$meditation$fr {
 	@override String get kept => 'Meditasie bewaar';
 	@override String get undone => 'Uit jou verslag verwyder';
 	@override String get empty => 'Jou meditasies sal hier verskyn.';
+	@override String get openInBible => 'Maak oop in die Bybel';
 }
 
 // Path: memorize
@@ -1967,6 +2052,146 @@ class _Translations$souls$af extends Translations$souls$fr {
 	@override String get prayerTitle => 'Bid vir \'n siel';
 	@override String get prayerBody => 'Neem \'n oomblik om vir vandag se persoon te bid.';
 	@override String get prayerChannel => 'Gebed vir siele';
+}
+
+// Path: finances
+class _Translations$finances$af extends Translations$finances$fr {
+	_Translations$finances$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get reminderTitle => 'Jou finansiële oorsig';
+	@override String get reminderBody => 'Die maand loop ten einde: neem twee minute om dit voor God te hersien.';
+	@override String get reminderChannel => 'Maandelikse finansiële oorsig';
+	@override String get title => 'My finansies';
+	@override String get moreSubtitle => 'Tiende, begroting, spaargeld en skuld';
+	@override String stepOf({required Object n, required Object total}) => 'Stap ${n} van ${total}';
+	@override String get next => 'Volgende';
+	@override String get commit => 'Ek verbind my';
+	@override String get committed => 'Jou verbintenisse is gestoor. Mag God jou versterk!';
+	@override String get stepGive => 'Gee aan God';
+	@override String get giveIntro => 'Ek gee aan God terug wat aan Hom behoort, uit al my inkomste.';
+	@override String get tithe => 'Ek gee die tiende';
+	@override String get titheHint => '10% van al my inkomste';
+	@override String get offering => 'Ek voeg \'n offergawe by';
+	@override String get offeringHint => 'Bo en behalwe die tiende, soos God dit op my hart lê';
+	@override String get verseGive => '“Bring die hele tiende na die skathuis… en beproef My tog hierin, sê die HERE van die leërskare.”';
+	@override String get verseGiveRef => 'Maleagi 3:10';
+	@override String get stepSave => 'Spaargeld';
+	@override String get saveIntro => 'Ek sit \'n deel van elke inkomste opsy.';
+	@override String get hasSavings => 'Ek het reeds spaargeld';
+	@override String get savingsStart => 'Bedrag vandag gespaar';
+	@override String get savingsTarget => 'Deel van my inkomste om te spaar';
+	@override String get noTarget => 'Nog nie';
+	@override String get verseSave => '“\'n Kosbare skat en olie is in die woning van die wyse, maar \'n dwase mens verkwis dit.”';
+	@override String get verseSaveRef => 'Spreuke 21:20';
+	@override String get stepDebts => 'Skuld';
+	@override String get debtsIntro => 'Ek kom uit die skuld, een na die ander, die kleinste eerste.';
+	@override String get inDebt => 'Ek het tans skuld';
+	@override String get verseDebts => '“Wees niemand iets skuldig nie, behalwe om mekaar lief te hê.”';
+	@override String get verseDebtsRef => 'Romeine 13:8';
+	@override String get stepBudget => 'Begroting en geldeenheid';
+	@override String get budgetIntro => 'Elke maand beplan ek wat ek gaan uitgee, koevert vir koevert.';
+	@override String get budget => 'Ek hou elke maand \'n begroting';
+	@override String get currency => 'Geldeenheid';
+	@override String get currencyHint => 'Dit kan nie meer verander sodra jou eerste bedrae aangeteken is nie.';
+	@override String get invalidAmount => 'Voer \'n geldige bedrag in.';
+	@override late final _Translations$finances$envelopes$af envelopes = _Translations$finances$envelopes$af._(_root);
+	@override String percent({required Object n}) => '${n}%';
+	@override String get income => 'Inkomste';
+	@override String get titheDue => 'Tiende verskuldig hierdie maand';
+	@override String get titheAhead => 'Tiende: vooruit';
+	@override String get titheGiven => 'Tiende gegee';
+	@override String get offeringGiven => 'Offergawe';
+	@override String get faithful => 'Getrou in die tiende';
+	@override String left({required Object amount}) => '${amount} oor';
+	@override String over({required Object amount}) => '${amount} oor die perk';
+	@override String plannedTitle({required Object name}) => 'Beplan vir “${name}”';
+	@override String get plannedLabel => 'Bedrag beplan hierdie maand';
+	@override String get addEnvelope => 'Voeg \'n koevert by';
+	@override String get envelopeName => 'Naam van die koevert';
+	@override String get savingsTitle => 'Spaargeld';
+	@override String savedThisMonth({required Object percent}) => '${percent} van jou inkomste hierdie maand';
+	@override String savingsGoal({required Object percent}) => 'Doelwit: ${percent}';
+	@override String get savingsBalance => 'Totaal gespaar';
+	@override String get entriesTitle => 'Inskrywings';
+	@override String get noEntries => 'Geen inskrywings hierdie maand nie. Tik op + om \'n inkomste, \'n tiende of \'n uitgawe aan te teken.';
+	@override String get addEntry => 'Teken \'n inskrywing aan';
+	@override String get editEntry => 'Wysig die inskrywing';
+	@override String get amount => 'Bedrag';
+	@override String get day => 'Dag';
+	@override String get envelope => 'Koevert';
+	@override String get note => 'Nota (opsioneel)';
+	@override String get deleteEntry => 'Vee uit';
+	@override String get deleteConfirm => 'Vee hierdie inskrywing uit?';
+	@override String get deleted => 'Inskrywing uitgevee';
+	@override String get added => 'Aangeteken!';
+	@override String get hide => 'Versteek bedrae';
+	@override String get show => 'Wys bedrae';
+	@override String lock({required Object method}) => 'Sluit met ${method}';
+	@override String get lockedTitle => 'Jou finansies is gesluit';
+	@override String get unlock => 'Ontsluit';
+	@override String get unlockReason => 'Maak jou finansies oop';
+	@override String get reminder => 'Herinnering vir die maandeinde-oorsig';
+	@override String get commitments => 'My verbintenisse';
+	@override String get previousMonth => 'Vorige maand';
+	@override String get nextMonth => 'Volgende maand';
+	@override String get noEnvelope => 'Voeg eers \'n koevert by.';
+	@override late final _Translations$finances$kinds$af kinds = _Translations$finances$kinds$af._(_root);
+	@override String get debtsTitle => 'Skuld';
+	@override String get debtsLeft => 'Nog terug te betaal';
+	@override String nextDebt({required Object name}) => 'Volgende om terug te betaal: ${name}';
+	@override String get noDebts => 'Geen skuld aangeteken nie. Mag God jou vry hou!';
+	@override String get addDebt => 'Voeg \'n skuld by';
+	@override String get editDebt => 'Wysig die skuld';
+	@override String get creditor => 'Verskuldig aan';
+	@override String get debtAmount => 'Bedrag geleen';
+	@override String get startedOn => 'Sedert';
+	@override String get dueOn => 'Terugbetaal voor';
+	@override String get noDueOn => 'Geen datum';
+	@override String get debtNote => 'Nota (opsioneel)';
+	@override String get deleteDebt => 'Vee die skuld uit';
+	@override String get deleteDebtConfirm => 'Vee hierdie skuld en sy terugbetalings uit?';
+	@override String get debtSaved => 'Skuld gestoor';
+	@override String get pay => 'Teken \'n terugbetaling aan';
+	@override String payTitle({required Object name}) => 'Terugbetaling aan ${name}';
+	@override String get payLabel => 'Bedrag terugbetaal';
+	@override String paid({required Object paid, required Object amount}) => '${paid} van ${amount} terugbetaal';
+	@override String debtLeft({required Object amount}) => '${amount} oor';
+	@override String dueBy({required Object date}) => 'Voor ${date}';
+	@override String closedDebts({required Object n}) => 'Afbetaal (${n})';
+	@override String get debtClosed => 'Skuld afbetaal! Eer aan God 🎉';
+	@override String get tooLarge => 'Dit is meer as wat nog terugbetaal moet word.';
+	@override String get stepsTitle => 'Die 6 stappe uit die skuld';
+	@override String stepsDone({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n,
+		one: '${n} van 6 stappe',
+		other: '${n} van 6 stappe',
+	);
+	@override late final _Translations$finances$debtSteps$af debtSteps = _Translations$finances$debtSteps$af._(_root);
+	@override String get flowTitle => 'Geld in en uit';
+	@override String get flowIn => 'In';
+	@override String get flowOut => 'Uit';
+	@override String get flowGiven => 'Aan God gegee';
+	@override String get flowSpent => 'Uitgegee';
+	@override String get flowSaved => 'Opsy gesit';
+	@override String get flowBalance => 'Oor hierdie maand';
+	@override String get flowOver => 'Meer het uitgegaan as wat ingekom het hierdie maand.';
+	@override String flowPlanned({required Object amount}) => 'van ${amount} beplan';
+	@override String get flowPlanHint => 'Jou plan sit bedrae opsy maar teken niks aan nie: tik op \'n reël van “My plan vir die maand” om aan te teken wat jy gegee, uitgegee of opsy gesit het.';
+	@override String get flowTrend => 'Onlangse maande';
+	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: in ${incoming}, uit ${outgoing}';
+	@override String get titheDoneTitle => 'Hele tiende gegee!';
+	@override String get amen => 'Amen';
+	@override late final _Translations$finances$report$af report = _Translations$finances$report$af._(_root);
+	@override String get seeReport => 'Sien die maand se opsomming';
+	@override late final _Translations$finances$wisdom$af wisdom = _Translations$finances$wisdom$af._(_root);
+	@override late final _Translations$finances$categories$af categories = _Translations$finances$categories$af._(_root);
+	@override late final _Translations$finances$plan$af plan = _Translations$finances$plan$af._(_root);
+	@override late final _Translations$finances$envelopeForm$af envelopeForm = _Translations$finances$envelopeForm$af._(_root);
+	@override late final _Translations$finances$advice$af advice = _Translations$finances$advice$af._(_root);
+	@override late final _Translations$finances$categoryWords$af categoryWords = _Translations$finances$categoryWords$af._(_root);
+	@override late final _Translations$finances$export$af export = _Translations$finances$export$af._(_root);
 }
 
 // Path: fasts
@@ -2149,6 +2374,21 @@ class _Translations$me$af extends Translations$me$fr {
 		one: '${n} persoon',
 		other: '${n} mense',
 	);
+}
+
+// Path: invite
+class _Translations$invite$af extends Translations$invite$fr {
+	_Translations$invite$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get menuTitle => 'Nooi vriende';
+	@override String get menuSubtitle => '1 maand Premium elk ná hul eerste week';
+	@override String get renameWarning => 'As jy dit verander, sal die uitnodigingskakels wat jy reeds gestuur het, ophou werk.';
+	@override late final _Translations$invite$screen$af screen = _Translations$invite$screen$af._(_root);
+	@override late final _Translations$invite$field$af field = _Translations$invite$field$af._(_root);
+	@override String get alreadyMember => 'Jy het reeds \'n rekening: hierdie uitnodiging is vir nuwe lede.';
 }
 
 // Path: settings
@@ -2687,6 +2927,22 @@ class _Translations$auth$change$af extends Translations$auth$change$fr {
 	@override String get wrongCurrent => 'Die huidige wagwoord is nie die regte een nie.';
 }
 
+// Path: globalSearch.kinds
+class _Translations$globalSearch$kinds$af extends Translations$globalSearch$kinds$fr {
+	_Translations$globalSearch$kinds$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get pages => 'Bladsye';
+	@override String get bible => 'Bybel';
+	@override String get hymns => 'Liedere';
+	@override String get teachings => 'Leringe';
+	@override String get documents => 'Dokumente';
+	@override String get events => 'Geleenthede';
+	@override String get prayer => 'Gebedsonderwerpe';
+}
+
 // Path: reports.tabs
 class _Translations$reports$tabs$af extends Translations$reports$tabs$fr {
 	_Translations$reports$tabs$af._(TranslationsAf root) : this._root = root, super.internal(root);
@@ -2987,6 +3243,19 @@ class _Translations$authorities$sharing$af extends Translations$authorities$shar
 	@override String off({required Object name}) => '${name} sien nie meer jou verslae nie.';
 }
 
+// Path: authorities.financeSharing
+class _Translations$authorities$financeSharing$af extends Translations$authorities$financeSharing$fr {
+	_Translations$authorities$financeSharing$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Deel my finansiële opsomming';
+	@override String help({required Object name}) => '${name} sien jou maand se opsomming in persentasies en ja of nee: nooit \'n bedrag, \'n uitgawe of \'n skuldeiser nie.';
+	@override String on({required Object name}) => 'Jou finansiële opsomming word met ${name} gedeel.';
+	@override String off({required Object name}) => '${name} sien nie meer jou finansiële opsomming nie.';
+}
+
 // Path: members.deleteAccount
 class _Translations$members$deleteAccount$af extends Translations$members$deleteAccount$fr {
 	_Translations$members$deleteAccount$af._(TranslationsAf root) : this._root = root, super.internal(root);
@@ -3117,6 +3386,22 @@ class _Translations$hymns$lyrics$af extends Translations$hymns$lyrics$fr {
 	@override String get shareText => 'Deel teks';
 	@override String get copy => 'Kopieer';
 	@override String reference({required Object number, required Object title}) => '— Lied ${number}, ${title}';
+}
+
+// Path: hymns.audio
+class _Translations$hymns$audio$af extends Translations$hymns$audio$fr {
+	_Translations$hymns$audio$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get listen => 'Luister na hierdie lied';
+	@override String get pause => 'Onderbreek';
+	@override String get resume => 'Gaan voort';
+	@override String get stop => 'Hou op luister';
+	@override String get offline => 'Hierdie lied kan nog nie sonder netwerk gehoor word nie. Sodra jy daarna geluister het, bly dit op jou foon.';
+	@override String get hasAudio => 'Kan gehoor word';
+	@override String get nowPlaying => 'Speel tans';
 }
 
 // Path: events.tabs
@@ -3970,6 +4255,36 @@ class _Translations$bible$v2$af extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$aroundPage$af aroundPage = _Translations$bible$v2$aroundPage$af._(_root);
 }
 
+// Path: disciples.finances
+class _Translations$disciples$finances$af extends Translations$disciples$finances$fr {
+	_Translations$disciples$finances$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Finansies van die maand';
+	@override String commitments({required Object list}) => 'Verbintenisse: ${list}';
+	@override String get budget => 'begroting';
+	@override String get tithe => 'tiende';
+	@override String get offering => 'offergawe';
+	@override String get separator => ', ';
+}
+
+// Path: yearStory.yearWords
+class _Translations$yearStory$yearWords$af extends Translations$yearStory$yearWords$fr {
+	_Translations$yearStory$yearWords$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get faithfulness => 'Getrouheid';
+	@override String get prayer => 'Gebed';
+	@override String get word => 'Die Woord';
+	@override String get consecration => 'Toewyding';
+	@override String get perseverance => 'Volharding';
+	@override String get beginning => '\'n Nuwe begin';
+}
+
 // Path: seekFirst.shield
 class _Translations$seekFirst$shield$af extends Translations$seekFirst$shield$fr {
 	_Translations$seekFirst$shield$af._(TranslationsAf root) : this._root = root, super.internal(root);
@@ -4042,6 +4357,428 @@ class _Translations$souls$csv$af extends Translations$souls$csv$fr {
 	@override String get stage => 'Stadium';
 	@override String get next => 'Volgende kontak';
 	@override String get notes => 'Notas';
+}
+
+// Path: finances.envelopes
+class _Translations$finances$envelopes$af extends Translations$finances$envelopes$fr {
+	_Translations$finances$envelopes$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => 'Behuising';
+	@override String get food => 'Kos';
+	@override String get transport => 'Vervoer';
+	@override String get health => 'Gesondheid';
+	@override String get family => 'Gesin';
+	@override String get education => 'Onderwys';
+	@override String get other => 'Ander';
+	@override String get utilities => 'Rekeninge';
+	@override String get leisure => 'Uitstappies';
+}
+
+// Path: finances.kinds
+class _Translations$finances$kinds$af extends Translations$finances$kinds$fr {
+	_Translations$finances$kinds$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get income => 'Inkomste';
+	@override String get tithe => 'Tiende';
+	@override String get offering => 'Offergawe';
+	@override String get expense => 'Uitgawe';
+	@override String get saving => 'Spaargeld';
+	@override String get withdrawal => 'Onttrekking';
+}
+
+// Path: finances.debtSteps
+class _Translations$finances$debtSteps$af extends Translations$finances$debtSteps$fr {
+	_Translations$finances$debtSteps$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get list => 'Lys al my skuld';
+	@override String get pray => 'Bid oor elkeen';
+	@override String get repent => 'Bekeer my van wat my daar gebring het';
+	@override String get means => 'Bid vir die middele om terug te betaal';
+	@override String get plan => 'Beplan die terugbetalings';
+	@override String get repay => 'Betaal een skuld na die ander terug';
+}
+
+// Path: finances.report
+class _Translations$finances$report$af extends Translations$finances$report$fr {
+	_Translations$finances$report$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object month}) => 'Opsomming van ${month}';
+	@override String textTitle({required Object month}) => 'My finansiële opsomming · ${month}';
+	@override String line({required Object label, required Object value}) => '${label}: ${value}';
+	@override String get given => 'Aan God gegee';
+	@override String get faithful => 'Getrou in die tiende';
+	@override String get offering => 'Offergawe';
+	@override String get savings => 'Spaargeld';
+	@override String get debts => 'Skuld';
+	@override String get budget => 'Begroting gehou';
+	@override String get yes => 'ja';
+	@override String get no => 'nee';
+	@override String get noIncome => 'geen inkomste';
+	@override String get noBudget => 'geen begroting';
+	@override String savedYes({required Object percent}) => 'ja (${percent})';
+	@override String get debtsDown => 'besig om te daal';
+	@override String get debtsSame => 'geen terugbetaling hierdie maand';
+	@override String get noDebt => 'geen skuld';
+	@override String get income => 'Inkomste';
+	@override String get tithe => 'Tiende';
+	@override String get saved => 'Gespaar';
+	@override String get withAmounts => 'Sluit die bedrae in';
+	@override String get withAmountsHint => 'Afgeskakel word slegs persentasies en ja of nee gedeel.';
+	@override String get share => 'Deel';
+	@override String get asImage => 'As \'n beeld';
+	@override String get asText => 'As teks';
+	@override String get brand => 'CMFI Connect · My finansies';
+	@override String closed({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n,
+		one: '${n} afbetaal',
+		other: '${n} afbetaal',
+	);
+}
+
+// Path: finances.wisdom
+class _Translations$finances$wisdom$af extends Translations$finances$wisdom$fr {
+	_Translations$finances$wisdom$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Finansiële wysheid';
+	@override String get intro => 'Beproefde beginsels uit die Bybel en van groot skrywers, in ons eie woorde: om getrou te gee, te spaar, uit die skuld te kom en goed te bestuur.';
+	@override String get today => 'Beginsel van die dag';
+	@override String todayLine({required Object title}) => 'Vandag: ${title}';
+	@override late final _Translations$finances$wisdom$themes$af themes = _Translations$finances$wisdom$themes$af._(_root);
+	@override String inspiredBy({required Object author}) => 'Geïnspireer deur ${author}';
+	@override String get inApp => 'In die toep';
+	@override String get source => 'Verse: vrye vertaling';
+	@override List<String> get titles => [
+		'Alles behoort aan God',
+		'God eerste',
+		'Gee met blydskap',
+		'Sit opsy net ná God',
+		'\'n Kussing vir die onverwagte',
+		'Klein bedrae tel op',
+		'Gee elke muntstuk \'n taak',
+		'Leef onder jou vermoë',
+		'Geen nuwe skuld nie',
+		'Die sneeubal',
+		'Tevredenheid',
+		'Verdien, spaar, gee',
+	];
+	@override List<String> get texts => [
+		'Jou geld is nie joune nie; jy bestuur dit. Wat jy verdien, is deur God aan jou toevertrou, en elke uitgawe is \'n besluit wat in sy naam geneem word. Om dit sorgvuldig te bestuur, is reeds aanbidding.',
+		'Die dag wanneer die inkomste inkom, sit eers die tiende opsy, voor die huur, voor die inkopies. Wat ons eerste gee, wys op wie ons vertrou; wat ons uit die oorskiet gee, ontbreek dikwels uiteindelik.',
+		'God kyk meer na die hart as na die bedrag. R. G. LeTourneau, \'n Amerikaanse nyweraar, het uiteindelik 90% van sy inkomste gegee; hy het graag gesê dat God se graaf groter is as syne. Gee vrylik, soos jy saai.',
+		'Die eerste geheim van The Richest Man in Babylon: \'n deel van alles wat jy verdien, moet by jou bly. Ná God, sit \'n vaste deel van elke inkomste opsy voordat jy spandeer. Wat oorbly, word uitgegee; wat opsy gesit word, groei.',
+		'\'n Onklaar motor, \'n siekte, \'n begrafnis: die onverwagte kom altyd. Sit stadig maar seker een maand se uitgawes opsy, dan drie. Met hierdie kussing word die onverwagte nie meer skuld nie.',
+		'“Pasop vir klein uitgawes; \'n klein lek sal \'n groot skip laat sink,” het Benjamin Franklin geskryf. Elke dag \'n koffie, \'n nuttelose intekening… en andersom, \'n klein bedraggie wat elke week opsy gesit word. Albei tel op.',
+		'Voordat die maand begin, gee elke muntstuk \'n taak: die tiende, spaargeld, behuising, kos… totdat niks sonder \'n doel oorbly nie. \'n Begroting is nie \'n tronk nie: dit is \'n besluit wat vooraf, met \'n helder kop, geneem word.',
+		'Die meeste welgestelde mense leef eenvoudiger as wat jy sou dink: hulle spandeer minder as wat hulle verdien, vir \'n lang tyd, sonder om te probeer beïndruk. Stel jou lewenstyl nie volgens ander s\'n nie, maar volgens wat jy ontvang het.',
+		'Die lener werk vir die uitlener. Begin deur geen skuld meer by te voeg nie: geen nuwe lening nie, geen aankoop om later te betaal nie. Jy kom nie uit \'n gat deur dieper te grawe nie.',
+		'Lys jou skuld van die kleinste tot die grootste. Betaal die minimum op almal, en alles anders op die kleinste. Sodra dit afbetaal is, voeg wat jy daarop betaal het by die volgende: die sneeubal groei, en elke oorwinning moedig die volgende aan.',
+		'Tevredenheid is nie om alles te hê nie, maar om in vrede te wees met wat God vandag gee. Jeremiah Burroughs het dit \'n “seldsame juweel” genoem: dit bevry jou van aankope wat geluk belowe en beskerm jou teen skuld wat dit steel.',
+		'John Wesley het die gebruik van geld in drie reëls opgesom: verdien soveel as wat jy kan, eerlik; spaar soveel as wat jy kan, sonder vermorsing; gee soveel as wat jy kan. Ywerige werk voed die ander twee.',
+	];
+	@override List<String> get practices => [
+		'Teken elke inskrywing aan: dit is jou verslag as rentmeester.',
+		'Sodra \'n inkomste aangeteken is, verskyn die verskuldigde tiende: gee dit voor enigiets anders.',
+		'Teken jou offergawes ook aan: hulle tel in jou maand se opsomming.',
+		'Stel jou spaardoelwit in “My verbintenisse”, en teken elke bedrag wat opsy gesit word as “Spaargeld” aan.',
+		'Maak hierdie kussing jou eerste spaargeld, en raak dit net aan vir \'n ware noodgeval (“Onttrekking”).',
+		'Kyk na “Uitgegee” in “Geld in en uit”: die klein reëls maak die groot somme.',
+		'Gee aan die begin van die maand elke koevert \'n bedrag; die volgende maand neem dit oor.',
+		'Hou “Oor hierdie maand” bo nul.',
+		'Merk in “Skuld” die eerste van die 6 stappe af: “Lys al my skuld”.',
+		'In “Skuld” kom die kleinste eerste: teken elkeen van jou terugbetalings aan.',
+		'Voor \'n aankoop wat in geen koevert is nie, wag \'n dag en bid.',
+		'Maak elke maand jou opsomming oop: gee, spaar en spandeer is op dieselfde bladsy.',
+	];
+	@override List<String> get verses => [
+		'“Aan die HERE behoort die aarde en wat daarin is, die wêreld en die wat daarin woon.”',
+		'“Eer die HERE met jou besitting en met die eerstelinge van al jou inkomste…”',
+		'“Elkeen moet gee soos hy in sy hart besluit het, nie met teësin of uit dwang nie; want God het \'n blymoedige gewer lief.”',
+		'“\'n Kosbare skat en olie is in die woning van die wyse, maar \'n dwase mens verkwis dit.”',
+		'“Die miere is \'n volk sonder krag, en tog berei hulle in die somer hul voedsel…”',
+		'“Rykdom wat vinnig verkry is, word minder; maar wie geleidelik versamel, vermeerder dit.”',
+		'“Want wie van julle wat \'n toring wil bou, gaan nie eers sit en die koste bereken of hy genoeg het om dit klaar te maak nie?”',
+		'“En Hy sê vir hulle: Pas op en wees op julle hoede vir hebsug, want iemand se lewe bestaan nie in die oorvloed van sy besittings nie.”',
+		'“Die ryke heers oor die armes, en die een wat leen, is die slaaf van die een wat uitleen.”',
+		'“Die goddelose leen en betaal nie terug nie, maar die regverdige is barmhartig en gee.”',
+		'“Maar die godsvrug met tevredenheid is \'n groot gewin.”',
+		'“Wie met \'n lui hand werk, word arm, maar die hand van die vlytiges maak ryk.”',
+	];
+	@override List<String> get refs => [
+		'Psalm 24:1',
+		'Spreuke 3:9',
+		'2 Korintiërs 9:7',
+		'Spreuke 21:20',
+		'Spreuke 30:25',
+		'Spreuke 13:11',
+		'Lukas 14:28',
+		'Lukas 12:15',
+		'Spreuke 22:7',
+		'Psalm 37:21',
+		'1 Timoteus 6:6',
+		'Spreuke 10:4',
+	];
+}
+
+// Path: finances.categories
+class _Translations$finances$categories$af extends Translations$finances$categories$fr {
+	_Translations$finances$categories$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => 'Behuising';
+	@override String get food => 'Kos';
+	@override String get transport => 'Vervoer';
+	@override String get utilities => 'Rekeninge';
+	@override String get health => 'Gesondheid';
+	@override String get education => 'Onderwys en kinders';
+	@override String get family => 'Gesin en ondersteuning';
+	@override String get clothing => 'Klere';
+	@override String get leisure => 'Uitstappies en ontspanning';
+	@override String get other => 'Ander';
+}
+
+// Path: finances.plan
+class _Translations$finances$plan$af extends Translations$finances$plan$fr {
+	_Translations$finances$plan$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'My plan vir die maand';
+	@override String get noIncome => 'Teken jou inkomste aan: jou plan vul homself in.';
+	@override String get fixed => 'vas';
+	@override String toGive({required Object amount}) => 'Om te gee: ${amount}';
+	@override String get given => 'Gegee';
+	@override String carried({required Object amount}) => '${amount} daarvan oorgedra';
+	@override String toSave({required Object amount}) => 'Om opsy te sit: ${amount}';
+	@override String get saved => 'Opsy gesit';
+	@override String get choosePercent => 'Kies \'n persentasie';
+	@override String get nothingPlanned => 'Niks beplan hierdie maand nie';
+	@override String get paid => 'Betaal';
+	@override String get unassigned => 'Nie toegewys nie';
+	@override String overIncome({required Object amount}) => 'Jy beplan ${amount} meer as jou inkomste.';
+	@override String get advised => 'Aanbevole plan';
+	@override String get aboveBenchmark => 'Bo die maatstaf';
+	@override String get titheToGive => 'Om hierdie maand te gee';
+	@override String get planned => 'Beplan';
+	@override String get spent => 'Uitgegee';
+	@override String get left => 'Oor';
+	@override String note({required Object amount}) => 'Teken ${amount} aan';
+	@override String get noteAmount => 'Teken \'n bedrag aan';
+	@override String get editEnvelope => 'Wysig die koevert';
+	@override String get changePercent => 'Verander die persentasie';
+	@override String get changeMonth => 'Verander hierdie maand se bedrag';
+	@override String get backToAuto => 'Terug na die outomatiese bedrag';
+	@override String get adjustedHint => 'Bedrag slegs vir hierdie maand verander';
+	@override String autoHint({required Object percent}) => '${percent} van jou maand se inkomste';
+	@override String get fixedHint => 'Vaste bedrag elke maand';
+	@override String get manualHint => 'Met die hand beplan, maand vir maand';
+	@override String get titheHint => 'Altyd \'n tiende van jou inkomste';
+	@override String get offeringTitle => 'Jou offergawe';
+	@override String get savingTitle => 'Jou spaargeld';
+	@override String get percentLabel => 'Persentasie van jou inkomste';
+	@override String percentWorth({required Object amount}) => 'dit is ${amount} hierdie maand';
+	@override String get percentFromGoal => 'Voorgestel uit jou “Offergawes”-doelwit in die verslag';
+	@override String get percentInvalid => 'Tussen 0 en 100.';
+	@override String get percentSaved => 'Persentasie gestoor';
+	@override String get monthSaved => 'Maand se bedrag gestoor';
+}
+
+// Path: finances.envelopeForm
+class _Translations$finances$envelopeForm$af extends Translations$finances$envelopeForm$fr {
+	_Translations$finances$envelopeForm$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String menu({required Object name}) => 'Opsies vir “${name}”';
+	@override String get edit => 'Wysig';
+	@override String get remove => 'Vee uit';
+	@override String get addTitle => 'Nuwe koevert';
+	@override String get editTitle => 'Wysig die koevert';
+	@override String get nameRequired => 'Gee die koevert \'n naam.';
+	@override String get category => 'Kategorie';
+	@override String get suggested => 'Voorgestel uit die naam';
+	@override String get share => 'Elke maand beplan';
+	@override String get sharePercent => '% van inkomste';
+	@override String get shareFixed => 'Vaste bedrag';
+	@override String get shareManual => 'Met die hand';
+	@override String get percentInvalid => 'Tussen 1 en 100.';
+	@override String get amountLabel => 'Bedrag elke maand';
+	@override String get manualHint => 'Jy skryf self die beplande bedrag, maand vir maand.';
+	@override String get noIncomeWorth => 'Die bedrag sal elke maand jou inkomste volg.';
+	@override String get archive => 'Vee die koevert uit';
+	@override String archiveConfirm({required Object name}) => 'Vee “${name}” uit?';
+	@override String get archiveText => 'Uitgawes wat reeds aangeteken is, bly in hul maande. Dit sal nie meer aangebied word nie.';
+	@override String get archived => 'Koevert uitgevee';
+	@override String get saved => 'Koevert gestoor';
+	@override String get pastHint => 'Vorige maande behou wat hulle beplan het.';
+}
+
+// Path: finances.advice
+class _Translations$finances$advice$af extends Translations$finances$advice$fr {
+	_Translations$finances$advice$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String benchmarkMax({required Object percent}) => 'Maatstaf: hoogstens ${percent} van jou inkomste.';
+	@override String benchmarkRange({required Object low, required Object high}) => 'Maatstaf: ${low} tot ${high} van jou inkomste.';
+	@override String benchmarkWants({required Object percent}) => 'Maatstaf: hoogstens ${percent} vir al jou begeertes (uitstappies, klere).';
+	@override String get benchmarkFood => 'Dikwels 10 tot 15% van die inkomste; meer wanneer die inkomste klein is.';
+	@override String get sourceRamsey => 'Bron: Ramsey Solutions.';
+	@override String get sourceHousing => 'Bron: Ramsey Solutions. Bo 30% word \'n huishouding as “cost-burdened” beskou (HUD-standaard, Verenigde State).';
+	@override String get sourceWants => 'Bron: die 50/30/20-reël van E. Warren en A. Warren Tyagi, “All Your Worth” (2005).';
+	@override String get sourceFood => '\'n Algemene maatstaf, sonder \'n enkele bron.';
+	@override String get disclaimer => 'Dit is maatstawwe van skrywers, meestal Noord-Amerikaans: pas dit by jou werklikheid aan.';
+	@override String get give => 'Gee';
+	@override String get save => 'Spaar';
+	@override String get live => 'Leef';
+	@override String benchmark({required Object percent}) => 'maatstaf ${percent}';
+	@override String needsWants({required Object needs, required Object wants}) => 'Om van te leef: ${needs} vir behoeftes, ${wants} vir begeertes (uitstappies, klere).';
+	@override String get rule503020 => '50/30/20-maatstaf: 50% vir behoeftes, 30% vir begeertes, 20% vir spaargeld.';
+	@override String get rule101080 => '10 · 10 · 80-maatstaf: gee 10%, spaar 10%, leef van 80%.';
+	@override String saveMore({required Object percent}) => 'Jy beplan om minder as ${percent} te spaar: selfs een klein treetjie meer tel.';
+	@override String get understand => 'Verstaan hierdie maatstawwe';
+	@override String get offerTitle => '\'n Aanbevole plan vir jou inkomste?';
+	@override String get offerText => 'Jou inkomste verdeel tussen jou koeverte, volgens erkende maatstawwe. Jy verander wat jy wil voordat jy dit toepas.';
+	@override String get offerSee => 'Sien die aanbevole plan';
+	@override String get offerLater => 'Later';
+	@override String get advisedIntro => 'Een manier om die hele inkomste van die maand te verdeel. Verander wat jy wil, en pas dan toe.';
+	@override String get total => 'Totaal';
+	@override String over100({required Object percent}) => 'Die totaal is meer as 100%: haal ${percent} af.';
+	@override String get apply => 'Pas toe';
+	@override String get applied => 'Plan toegepas';
+	@override String get needIncome => 'Die aanbevole plan verdeel die inkomste van die maand: teken eers joune aan.';
+	@override String get noteIncome => 'Teken my inkomste aan';
+	@override String fixedKept({required Object amount}) => 'Vaste bedrag behou: ${amount}';
+	@override String percentFor({required Object name}) => 'Persentasie: ${name}';
+}
+
+// Path: finances.categoryWords
+class _Translations$finances$categoryWords$af extends Translations$finances$categoryWords$fr {
+	_Translations$finances$categoryWords$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override List<String> get housing => [
+		'huur',
+		'huis',
+		'behuising',
+		'woonstel',
+		'verband',
+		'huislening',
+		'tuiste',
+	];
+	@override List<String> get food => [
+		'kos',
+		'kruideniers',
+		'inkopies',
+		'ete',
+		'mark',
+		'voedsel',
+	];
+	@override List<String> get transport => [
+		'vervoer',
+		'taxi',
+		'brandstof',
+		'petrol',
+		'diesel',
+		'bus',
+		'voertuig',
+		'motor',
+	];
+	@override List<String> get utilities => [
+		'rekening',
+		'elektrisiteit',
+		'krag',
+		'water',
+		'foon',
+		'internet',
+		'lugtyd',
+		'data',
+	];
+	@override List<String> get health => [
+		'gesondheid',
+		'medisyne',
+		'hospitaal',
+		'apteek',
+		'dokter',
+		'mediese',
+	];
+	@override List<String> get education => [
+		'skool',
+		'skoolgeld',
+		'onderwys',
+		'kind',
+		'kinders',
+		'boeke',
+		'opleiding',
+		'studie',
+	];
+	@override List<String> get family => [
+		'gesin',
+		'familie',
+		'ouers',
+		'ondersteuning',
+	];
+	@override List<String> get clothing => [
+		'klere',
+		'kleding',
+		'skoene',
+		'uitrusting',
+	];
+	@override List<String> get leisure => [
+		'uitstappie',
+		'ontspanning',
+		'restaurant',
+		'fliek',
+		'bioskoop',
+		'vakansie',
+		'verlof',
+		'vermaak',
+	];
+}
+
+// Path: finances.export
+class _Translations$finances$export$af extends Translations$finances$export$fr {
+	_Translations$finances$export$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Voer uit as PDF';
+	@override String get tileText => 'Week, maand of jaar';
+	@override String get screenTitle => 'Voer my balans uit';
+	@override String get week => 'Week';
+	@override String get month => 'Maand';
+	@override String get year => 'Jaar';
+	@override String get previous => 'Vorige tydperk';
+	@override String get next => 'Volgende tydperk';
+	@override String get amountsHint => 'Die PDF bevat altyd jou bedrae: dit is jou dokument.';
+	@override String get missing => '\'n Maand van hierdie tydperk kon nie gelees word nie. Probeer weer wanneer jy \'n verbinding het.';
+	@override String get empty => 'Geen inskrywing oor hierdie tydperk nie.';
+	@override String entriesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n,
+		one: '${n} inskrywing',
+		other: '${n} inskrywings',
+	);
+	@override late final _Translations$finances$export$doc$af doc = _Translations$finances$export$doc$af._(_root);
 }
 
 // Path: journey.groups
@@ -4251,6 +4988,52 @@ class _Translations$gamification$collective$af extends Translations$gamification
 	);
 	@override String get noDisciples => 'Die pad word ook saam geloop: wanneer jy dissipels vergesel, sal hul wandel van die week hier verskyn, sonder name.';
 	@override String get anonymous => '\'n Totaal vir die groep, sonder name en sonder \'n rangorde.';
+}
+
+// Path: invite.screen
+class _Translations$invite$screen$af extends Translations$invite$screen$fr {
+	_Translations$invite$screen$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Nooi vriende';
+	@override String get discipleTitle => 'Nooi \'n dissipel';
+	@override String get headline => 'Bring jou broers en susters';
+	@override String get reward => '1 maand Premium vir jou en vir hulle, sodra hulle 7 verslae in hul eerste maand ingevul het. Tot 12 maande gratis per jaar.';
+	@override String get discipleHeadline => 'Loop saam met \'n nuwe dissipel';
+	@override String get discipleText => 'Jou toekomstige dissipel teken aan met hierdie skakel: hulle stuur vir jou \'n dissipelmaker-versoek, wat jy met een tik aanvaar. Ná hul eerste week, \'n maand Premium vir elkeen van julle.';
+	@override String get toDisciple => 'Loop jy saam met iemand? Stuur jou dissipelmaker-skakel';
+	@override String get shareButton => 'Deel my skakel';
+	@override String share({required Object link}) => 'Ek nooi jou na CMFI Connect, die gemeenskap se toep om elke dag jou wandel met God aan te teken. Teken aan met my skakel: ${link}';
+	@override String discipleShare({required Object link}) => 'Ek nooi jou na CMFI Connect sodat ek saam met jou in jou wandel met God kan loop. Teken aan met hierdie skakel en kies my as jou dissipelmaker: ${link}';
+	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n,
+		one: '${n} persoon genooi',
+		other: '${n} mense genooi',
+	);
+	@override String active({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n,
+		one: '${n} het hul eerste week voltooi',
+		other: '${n} het hul eerste week voltooi',
+	);
+	@override String months({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n,
+		one: '${n} maand hierdie jaar ontvang uit ${max}',
+		other: '${n} maande hierdie jaar ontvang uit ${max}',
+	);
+}
+
+// Path: invite.field
+class _Translations$invite$field$af extends Translations$invite$field$fr {
+	_Translations$invite$field$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Wie het jou genooi?';
+	@override String get hint => 'hul gebruikersnaam, bv. paul.ngono';
+	@override String found({required Object name}) => 'Genooi deur ${name}';
+	@override String get unknown => 'Gebruikersnaam nie gevind nie';
+	@override String disciple({required Object name}) => '${name} word my dissipelmaker · hulle sal my verslae sien';
+	@override String request({required Object name}) => '${name} sal jou versoek ontvang.';
 }
 
 // Path: games.journey
@@ -4794,6 +5577,42 @@ class _Translations$bible$v2$aroundPage$af extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'Hersien';
 	@override String get learn => 'Leer uit jou kop';
+}
+
+// Path: finances.wisdom.themes
+class _Translations$finances$wisdom$themes$af extends Translations$finances$wisdom$themes$fr {
+	_Translations$finances$wisdom$themes$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get all => 'Almal';
+	@override String get heart => 'Die hart';
+	@override String get give => 'Gee';
+	@override String get save => 'Spaar';
+	@override String get spend => 'Spandeer';
+	@override String get debt => 'Skuld';
+}
+
+// Path: finances.export.doc
+class _Translations$finances$export$doc$af extends Translations$finances$export$doc$fr {
+	_Translations$finances$export$doc$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Finansiële balans';
+	@override String get summary => 'Opsomming';
+	@override String get ztf => 'ZTF-blad · Finansies';
+	@override String get plan => 'Die plan teenoor die werklikheid';
+	@override String get byEnvelope => 'Uitgegee per koevert';
+	@override String get savingsDebts => 'Spaargeld en skuld';
+	@override String get debtsRepaid => 'Terugbetaal oor die tydperk';
+	@override String get byMonth => 'Maand vir maand';
+	@override String get monthColumn => 'Maand';
+	@override String get total => 'Totaal';
+	@override String get kind => 'Soort';
+	@override String get detail => 'Besonderhede';
 }
 
 // Path: journey.steps.firstReport
@@ -5435,6 +6254,8 @@ extension on TranslationsAf {
 			'app.tagline' => 'Saam groei, elke dag.',
 			'app.languageName' => 'Afrikaans',
 			'app.shareInvite' => ({required Object url}) => 'Laai die CMFI Connect-toep af: ${url}',
+			'app.shareOnApp' => ({required Object what}) => '${what} op CMFI Connect',
+			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
 			'common.retry' => 'Probeer weer',
 			'common.cancel' => 'Kanselleer',
 			'common.save' => 'Stoor',
@@ -5640,6 +6461,24 @@ extension on TranslationsAf {
 			'nav.bible' => 'Bybel',
 			'nav.games' => 'Speletjies',
 			'nav.menu' => 'Jy',
+			'globalSearch.open' => 'Soek',
+			'globalSearch.hint' => 'Lied, vers, lering…',
+			'globalSearch.tip' => 'Soek in die hele toep: liedere, Bybel, leringe, dokumente, geleenthede, gebedsonderwerpe en bladsye.',
+			'globalSearch.recent' => 'Onlangse soektogte',
+			'globalSearch.clearRecent' => 'Vee alles uit',
+			'globalSearch.removeRecent' => ({required Object query}) => 'Verwyder “${query}”',
+			'globalSearch.all' => 'Almal',
+			'globalSearch.kinds.pages' => 'Bladsye',
+			'globalSearch.kinds.bible' => 'Bybel',
+			'globalSearch.kinds.hymns' => 'Liedere',
+			'globalSearch.kinds.teachings' => 'Leringe',
+			'globalSearch.kinds.documents' => 'Dokumente',
+			'globalSearch.kinds.events' => 'Geleenthede',
+			'globalSearch.kinds.prayer' => 'Gebedsonderwerpe',
+			'globalSearch.seeAll' => 'Sien alles',
+			'globalSearch.none' => ({required Object query}) => 'Niks gevind vir “${query}” nie.',
+			'globalSearch.offline' => 'Geen netwerk nie: hierdie deel kom terug saam met die netwerk.',
+			'globalSearch.offlineKept' => 'Geen netwerk nie: slegs afgelaaide boodskappe.',
 			'home.greeting' => ({required Object name}) => 'Hallo ${name}',
 			'home.greetingNoName' => 'Hallo',
 			'home.progress' => ({required Object filled, required Object total}) => '${filled} van ${total}',
@@ -5923,6 +6762,8 @@ extension on TranslationsAf {
 			'newItem.measuresKept' => 'Wat dit meet, verander nie: die dae wat reeds ingevul is, behou dit.',
 			'more.title' => 'Meer',
 			'more.editProfile' => 'Wysig my profiel',
+			_ => null,
+		} ?? switch (path) {
 			'more.community' => 'Gemeenskap',
 			'more.events' => 'Geleenthede',
 			'more.reports' => 'Daaglikse verslag',
@@ -5943,8 +6784,8 @@ extension on TranslationsAf {
 			'more.logoutPendingTitle' => 'Dae nog nie gestuur nie',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} dag wat sonder netwerk gestoor is, is nog nie gestuur nie. As jy nou uitteken, sal dit verlore gaan.', other: '${n} dae wat sonder netwerk gestoor is, is nog nie gestuur nie. As jy nou uitteken, sal hulle verlore gaan.', ), 
 			'more.logoutAnyway' => 'Teken uit',
-			_ => null,
-		} ?? switch (path) {
+			'more.logoutSyncTitle' => 'Nog nie op jou rekening nie',
+			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} verandering (Bybel, meditasies…) is nog nie op jou rekening gestoor nie. Dit sal gestuur word die volgende keer dat jy op hierdie foon aanteken.', other: '${n} veranderinge (Bybel, meditasies…) is nog nie op jou rekening gestoor nie. Hulle sal gestuur word die volgende keer dat jy op hierdie foon aanteken.', ), 
 			'more.admin' => 'Administrasie',
 			'more.staff' => 'Span en rolle',
 			'more.manageEvents' => 'Bestuur geleenthede',
@@ -6008,6 +6849,10 @@ extension on TranslationsAf {
 			'authorities.makeMakerText' => ({required Object name}) => '${name} sal ingelig word.',
 			'authorities.makeMakerTextFormer' => ({required Object name, required Object former}) => '${name} sal ingelig word. ${former} bly onder jou owerhede.',
 			'authorities.madeMaker' => ({required Object name}) => '${name} is nou jou dissipelmaker.',
+			'authorities.financeSharing.title' => 'Deel my finansiële opsomming',
+			'authorities.financeSharing.help' => ({required Object name}) => '${name} sien jou maand se opsomming in persentasies en ja of nee: nooit \'n bedrag, \'n uitgawe of \'n skuldeiser nie.',
+			'authorities.financeSharing.on' => ({required Object name}) => 'Jou finansiële opsomming word met ${name} gedeel.',
+			'authorities.financeSharing.off' => ({required Object name}) => '${name} sien nie meer jou finansiële opsomming nie.',
 			'members.username' => 'Gebruikersnaam',
 			'members.usernameHint' => 'voornaam.van',
 			'members.usernameHelp' => 'So sal ander lede jou vind.',
@@ -6122,6 +6967,13 @@ extension on TranslationsAf {
 			'hymns.lyrics.shareText' => 'Deel teks',
 			'hymns.lyrics.copy' => 'Kopieer',
 			'hymns.lyrics.reference' => ({required Object number, required Object title}) => '— Lied ${number}, ${title}',
+			'hymns.audio.listen' => 'Luister na hierdie lied',
+			'hymns.audio.pause' => 'Onderbreek',
+			'hymns.audio.resume' => 'Gaan voort',
+			'hymns.audio.stop' => 'Hou op luister',
+			'hymns.audio.offline' => 'Hierdie lied kan nog nie sonder netwerk gehoor word nie. Sodra jy daarna geluister het, bly dit op jou foon.',
+			'hymns.audio.hasAudio' => 'Kan gehoor word',
+			'hymns.audio.nowPlaying' => 'Speel tans',
 			'comingSoon.badge' => 'Binnekort',
 			'comingSoon.backHome' => 'Terug na tuis',
 			'events.title' => 'Geleenthede',
@@ -6424,6 +7276,8 @@ extension on TranslationsAf {
 			'premium.end.dayTitle' => 'Jou Premium eindig môre',
 			'premium.end.dayBody' => 'Verleng dit nou sodat jy niks verloor nie: die nuwe tydperk word aan die einde bygevoeg.',
 			'premium.end.renewTitle' => 'Jou Premium hernu binnekort',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => 'Op ${date} sal \'n betalingsversoek op jou foon kom: keur dit met jou PIN goed om voort te gaan.',
 			'premium.nudge.title' => 'Hou jou wandel dop',
 			'premium.nudge.text' => 'Jou jaar met God, hoe jou doelwitte vorder en die tuisskerm-legstuk.',
@@ -6457,8 +7311,6 @@ extension on TranslationsAf {
 			'premium.welcome.statsText' => 'Hoe hulle groei, week na week.',
 			'premium.welcome.offlineText' => 'Luister oral na die boodskappe.',
 			'premium.welcome.supportText' => 'Die toep leef en groei vir die hele gemeenskap.',
-			_ => null,
-		} ?? switch (path) {
 			'homeWidget.title' => 'Vandag',
 			'homeWidget.done' => 'Klaar',
 			'homeWidget.todo' => 'Om in te vul',
@@ -6868,9 +7720,34 @@ extension on TranslationsAf {
 			'verses.photoN' => ({required Object n}) => 'Beeld ${n}',
 			'verses.colorN' => ({required Object n}) => 'Kleur ${n}',
 			'verses.ownPhoto' => 'Jou foto',
+			'verses.youversionImages' => 'YouVersion-beelde',
+			'verses.youversionImage' => 'YouVersion-beeld',
+			'verses.youversionImageN' => ({required Object n}) => 'YouVersion-beeld ${n}',
 			'verses.style' => 'Styl',
 			'verses.styleQuote' => 'Aanhaling',
 			'verses.styleCard' => 'Kaart',
+			'bibleStudy.study' => 'Studie',
+			'bibleStudy.studyOf' => ({required Object passage}) => 'Studie · ${passage}',
+			'bibleStudy.dictionary' => 'Woordeboek',
+			'bibleStudy.original' => 'Grieks en Hebreeus',
+			'bibleStudy.dictionaryTitle' => 'Bybelwoordeboek',
+			'bibleStudy.dictionaryHint' => '\'n Persoon, \'n plek, \'n woord…',
+			'bibleStudy.dictionaryTip' => 'Soek \'n persoon, \'n plek of \'n woord uit die Bybel: Abraham, Jerusalem, genade…',
+			'bibleStudy.dictionaryNone' => ({required Object query}) => 'Niks in die woordeboek vir “${query}” nie.',
+			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Bybelwoordeboek: “${word}”',
+			'bibleStudy.noEntries' => 'Die woordeboek het geen artikel oor hierdie verse nie.',
+			'bibleStudy.inEnglish' => 'Die artikels is vir eers in Engels.',
+			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, publieke domein), via Theographic Bible Metadata (CC BY-SA 4.0)',
+			'bibleStudy.hebrew' => 'Hebreeus',
+			'bibleStudy.greek' => 'Grieks',
+			'bibleStudy.verseIn' => ({required Object n, required Object language}) => 'Vers ${n} · ${language}',
+			'bibleStudy.noOriginal' => 'Geen oorspronklike teks vir hierdie vers nie.',
+			'bibleStudy.tapWord' => 'Tik op \'n woord vir sy betekenis.',
+			'bibleStudy.glossesInEnglish' => 'Die woord-vir-woord en die betekenisse is in Engels.',
+			'bibleStudy.originalSource' => 'Oorspronklike teks en ontleding: Berean Interlinear Bible (publieke domein)',
+			'bibleStudy.strong' => ({required Object number}) => 'Strong ${number}',
+			'bibleStudy.lexiconMissing' => 'Die leksikon het geen artikel vir hierdie woord nie.',
+			'bibleStudy.lexiconSource' => 'Leksikon: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)',
 			'bible.title' => 'Bybel',
 			'bible.books' => 'Boeke',
 			'bible.oldTestament' => 'Ou Testament',
@@ -6886,6 +7763,9 @@ extension on TranslationsAf {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} vers', other: '${n} verse', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Die eerste ${n} verse',
 			'bible.searchNeedsDownload' => 'Om na woorde in die hele Bybel te soek, laai dit af. Jy kan reeds \'n gedeelte tik: "Johannes 3:16".',
+			'bible.searchThemes' => 'Oor hierdie tema',
+			'bible.searchWords' => 'Met hierdie woorde',
+			'bible.searchThemesAll' => 'Sien alles',
 			'bible.open' => ({required Object reference}) => 'Maak ${reference} oop',
 			'bible.previous' => 'Vorige hoofstuk',
 			'bible.next' => 'Volgende hoofstuk',
@@ -6910,6 +7790,8 @@ extension on TranslationsAf {
 			'bible.highlights' => 'Gemerk',
 			'bible.noFavorites' => 'Tik op \'n vers, dan “Stoor in My verse”, om dit hier te vind.',
 			'bible.noHighlights' => 'Tik op \'n vers, dan \'n kleur, om dit te merk.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.tapHint' => 'Tik op \'n vers om dit te merk, te stoor, te kopieer of te deel.',
 			'bible.highlight' => ({required Object color}) => 'Merk in ${color}',
 			'bible.colors.yellow' => 'geel',
@@ -6971,8 +7853,6 @@ extension on TranslationsAf {
 			'bible.listen.previousChapter' => 'Vorige hoofstuk',
 			'bible.listen.nextChapter' => 'Volgende hoofstuk',
 			'bible.listen.play' => 'Speel',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.pause' => 'Onderbreek',
 			'bible.listen.creditHint' => 'Maak die Trésorsonore-webwerf oop',
 			'bible.listen.progress' => 'Vordering van die hoofstuk',
@@ -7215,6 +8095,12 @@ extension on TranslationsAf {
 			'disciples.withGoals' => ({required Object items, required Object percent}) => '${items} · doelwitte ${percent} %',
 			'disciples.noReportDay' => ({required Object date}) => '${date} · geen verslag',
 			'disciples.noReportDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} dag sonder verslag', other: '${n} dae sonder verslag', ), 
+			'disciples.finances.title' => 'Finansies van die maand',
+			'disciples.finances.commitments' => ({required Object list}) => 'Verbintenisse: ${list}',
+			'disciples.finances.budget' => 'begroting',
+			'disciples.finances.tithe' => 'tiende',
+			'disciples.finances.offering' => 'offergawe',
+			'disciples.finances.separator' => ', ',
 			'weekStory.title' => 'Jou week met God',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} tot ${to}',
 			'weekStory.intro' => 'Kyk terug op wat jy hierdie week saam met die Here beleef het.',
@@ -7279,6 +8165,14 @@ extension on TranslationsAf {
 			'yearStory.goalsLead' => 'Jou doelwitte',
 			'yearStory.goalsReached' => 'gemiddeld bereik',
 			'yearStory.bestMonth' => ({required Object month, required Object percent}) => 'Jou beste maand: ${month} · ${percent}',
+			'yearStory.yearWordLead' => 'Jou woord van die jaar',
+			'yearStory.yearWords.faithfulness' => 'Getrouheid',
+			'yearStory.yearWords.prayer' => 'Gebed',
+			'yearStory.yearWords.word' => 'Die Woord',
+			'yearStory.yearWords.consecration' => 'Toewyding',
+			'yearStory.yearWords.perseverance' => 'Volharding',
+			'yearStory.yearWords.beginning' => '\'n Nuwe begin',
+			'yearStory.yearWordGoals' => ({required Object percent}) => '${percent} van jou doelwitte bereik',
 			'yearStory.summaryTitle' => 'My jaar met God',
 			'yearStory.statDays' => 'dae ingevul',
 			'yearStory.statStreak' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: 'dag aaneen, jou rekord', other: 'dae aaneen, jou rekord', ), 
@@ -7410,6 +8304,8 @@ extension on TranslationsAf {
 			'biblePlan.customDays' => 'Aantal dae',
 			'biblePlan.customDaysHint' => 'Van 1 tot 730 dae',
 			'biblePlan.endsOn' => ({required Object date}) => 'Eindig op ${date}',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'Die plan begin op ${date}.',
 			'biblePlan.start' => 'Begin die plan',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => 'Dag ${day} van ${total}',
@@ -7477,16 +8373,16 @@ extension on TranslationsAf {
 			'teachings.minutes' => ({required Object n}) => '${n} min',
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} u ${m}',
 			'teachings.left' => ({required Object time}) => '${time} oor',
+			'teachings.fresh' => 'Nuut',
 			'teachings.nowPlaying' => 'Speel tans',
 			'teachings.resume' => 'Hervat',
 			'teachings.editions' => 'Uitgawes',
 			'teachings.allOfCategory' => 'Alle boodskappe',
 			'teachings.backToShelves' => ({required Object name}) => 'Terug na die afdelings van ${name}',
+			'teachings.shelvesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} afdeling', other: '${n} afdelings', ), 
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} uitgawe', other: '${n} uitgawes', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: 'Sien die boodskap van ${name}', other: 'Sien al ${n} boodskappe van ${name}', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '1 boodskap meer, buite hierdie uitgawe', other: '${n} boodskappe meer, buite hierdie uitgawe', ), 
-			_ => null,
-		} ?? switch (path) {
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: 'Laai hierdie boodskap af', other: 'Laai die ${n} boodskappe af', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: 'Laai die ontbrekende boodskap af', other: 'Laai die ${n} ontbrekende boodskappe af', ), 
 			'teachings.batchTitle' => 'Op jou foon bewaar?',
@@ -7496,6 +8392,10 @@ extension on TranslationsAf {
 			'teachings.batchStop' => 'Stop',
 			'teachings.batchKept' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: 'Hierdie boodskap is op jou foon', other: 'Die ${n} boodskappe is op jou foon', ), 
 			'teachings.batchRemove' => 'Verwyder',
+			'teachings.batchShort' => 'Laai af',
+			'teachings.batchShortProgress' => ({required Object done, required Object total}) => '${done} / ${total}',
+			'teachings.batchOffline' => 'Geen netwerk',
+			'teachings.batchBusy' => '\'n Ander aflaai is aan die gang',
 			'teachings.batchRemoveTitle' => 'Verwyder hierdie boodskappe van jou foon?',
 			'teachings.batchRemoveText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: 'Dit sal nie meer sonder netwerk speel nie. Jy kan dit weer aflaai.', other: 'Die ${n} boodskappe sal nie meer sonder netwerk speel nie. Jy kan hulle weer aflaai.', ), 
 			'teachings.sizeMb' => ({required Object n}) => '${n} MB',
@@ -7532,6 +8432,7 @@ extension on TranslationsAf {
 			'meditation.kept' => 'Meditasie bewaar',
 			'meditation.undone' => 'Uit jou verslag verwyder',
 			'meditation.empty' => 'Jou meditasies sal hier verskyn.',
+			'meditation.openInBible' => 'Maak oop in die Bybel',
 			'memorize.title' => 'Memorisering',
 			'memorize.subtitle' => 'Bêre die Woord in jou hart',
 			'memorize.toReview' => 'Om te hersien',
@@ -7658,6 +8559,430 @@ extension on TranslationsAf {
 			'souls.prayerTitle' => 'Bid vir \'n siel',
 			'souls.prayerBody' => 'Neem \'n oomblik om vir vandag se persoon te bid.',
 			'souls.prayerChannel' => 'Gebed vir siele',
+			'finances.reminderTitle' => 'Jou finansiële oorsig',
+			'finances.reminderBody' => 'Die maand loop ten einde: neem twee minute om dit voor God te hersien.',
+			'finances.reminderChannel' => 'Maandelikse finansiële oorsig',
+			'finances.title' => 'My finansies',
+			'finances.moreSubtitle' => 'Tiende, begroting, spaargeld en skuld',
+			'finances.stepOf' => ({required Object n, required Object total}) => 'Stap ${n} van ${total}',
+			'finances.next' => 'Volgende',
+			'finances.commit' => 'Ek verbind my',
+			'finances.committed' => 'Jou verbintenisse is gestoor. Mag God jou versterk!',
+			'finances.stepGive' => 'Gee aan God',
+			'finances.giveIntro' => 'Ek gee aan God terug wat aan Hom behoort, uit al my inkomste.',
+			'finances.tithe' => 'Ek gee die tiende',
+			'finances.titheHint' => '10% van al my inkomste',
+			'finances.offering' => 'Ek voeg \'n offergawe by',
+			'finances.offeringHint' => 'Bo en behalwe die tiende, soos God dit op my hart lê',
+			'finances.verseGive' => '“Bring die hele tiende na die skathuis… en beproef My tog hierin, sê die HERE van die leërskare.”',
+			'finances.verseGiveRef' => 'Maleagi 3:10',
+			'finances.stepSave' => 'Spaargeld',
+			'finances.saveIntro' => 'Ek sit \'n deel van elke inkomste opsy.',
+			'finances.hasSavings' => 'Ek het reeds spaargeld',
+			'finances.savingsStart' => 'Bedrag vandag gespaar',
+			'finances.savingsTarget' => 'Deel van my inkomste om te spaar',
+			'finances.noTarget' => 'Nog nie',
+			'finances.verseSave' => '“\'n Kosbare skat en olie is in die woning van die wyse, maar \'n dwase mens verkwis dit.”',
+			'finances.verseSaveRef' => 'Spreuke 21:20',
+			'finances.stepDebts' => 'Skuld',
+			'finances.debtsIntro' => 'Ek kom uit die skuld, een na die ander, die kleinste eerste.',
+			'finances.inDebt' => 'Ek het tans skuld',
+			'finances.verseDebts' => '“Wees niemand iets skuldig nie, behalwe om mekaar lief te hê.”',
+			'finances.verseDebtsRef' => 'Romeine 13:8',
+			'finances.stepBudget' => 'Begroting en geldeenheid',
+			'finances.budgetIntro' => 'Elke maand beplan ek wat ek gaan uitgee, koevert vir koevert.',
+			'finances.budget' => 'Ek hou elke maand \'n begroting',
+			'finances.currency' => 'Geldeenheid',
+			'finances.currencyHint' => 'Dit kan nie meer verander sodra jou eerste bedrae aangeteken is nie.',
+			'finances.invalidAmount' => 'Voer \'n geldige bedrag in.',
+			'finances.envelopes.housing' => 'Behuising',
+			'finances.envelopes.food' => 'Kos',
+			'finances.envelopes.transport' => 'Vervoer',
+			'finances.envelopes.health' => 'Gesondheid',
+			'finances.envelopes.family' => 'Gesin',
+			'finances.envelopes.education' => 'Onderwys',
+			'finances.envelopes.other' => 'Ander',
+			'finances.envelopes.utilities' => 'Rekeninge',
+			'finances.envelopes.leisure' => 'Uitstappies',
+			'finances.percent' => ({required Object n}) => '${n}%',
+			'finances.income' => 'Inkomste',
+			'finances.titheDue' => 'Tiende verskuldig hierdie maand',
+			'finances.titheAhead' => 'Tiende: vooruit',
+			'finances.titheGiven' => 'Tiende gegee',
+			'finances.offeringGiven' => 'Offergawe',
+			'finances.faithful' => 'Getrou in die tiende',
+			'finances.left' => ({required Object amount}) => '${amount} oor',
+			'finances.over' => ({required Object amount}) => '${amount} oor die perk',
+			'finances.plannedTitle' => ({required Object name}) => 'Beplan vir “${name}”',
+			'finances.plannedLabel' => 'Bedrag beplan hierdie maand',
+			'finances.addEnvelope' => 'Voeg \'n koevert by',
+			'finances.envelopeName' => 'Naam van die koevert',
+			'finances.savingsTitle' => 'Spaargeld',
+			'finances.savedThisMonth' => ({required Object percent}) => '${percent} van jou inkomste hierdie maand',
+			'finances.savingsGoal' => ({required Object percent}) => 'Doelwit: ${percent}',
+			'finances.savingsBalance' => 'Totaal gespaar',
+			'finances.entriesTitle' => 'Inskrywings',
+			'finances.noEntries' => 'Geen inskrywings hierdie maand nie. Tik op + om \'n inkomste, \'n tiende of \'n uitgawe aan te teken.',
+			'finances.addEntry' => 'Teken \'n inskrywing aan',
+			'finances.editEntry' => 'Wysig die inskrywing',
+			'finances.amount' => 'Bedrag',
+			'finances.day' => 'Dag',
+			'finances.envelope' => 'Koevert',
+			'finances.note' => 'Nota (opsioneel)',
+			'finances.deleteEntry' => 'Vee uit',
+			'finances.deleteConfirm' => 'Vee hierdie inskrywing uit?',
+			'finances.deleted' => 'Inskrywing uitgevee',
+			'finances.added' => 'Aangeteken!',
+			'finances.hide' => 'Versteek bedrae',
+			'finances.show' => 'Wys bedrae',
+			'finances.lock' => ({required Object method}) => 'Sluit met ${method}',
+			'finances.lockedTitle' => 'Jou finansies is gesluit',
+			'finances.unlock' => 'Ontsluit',
+			'finances.unlockReason' => 'Maak jou finansies oop',
+			'finances.reminder' => 'Herinnering vir die maandeinde-oorsig',
+			'finances.commitments' => 'My verbintenisse',
+			'finances.previousMonth' => 'Vorige maand',
+			'finances.nextMonth' => 'Volgende maand',
+			'finances.noEnvelope' => 'Voeg eers \'n koevert by.',
+			'finances.kinds.income' => 'Inkomste',
+			'finances.kinds.tithe' => 'Tiende',
+			'finances.kinds.offering' => 'Offergawe',
+			'finances.kinds.expense' => 'Uitgawe',
+			'finances.kinds.saving' => 'Spaargeld',
+			'finances.kinds.withdrawal' => 'Onttrekking',
+			'finances.debtsTitle' => 'Skuld',
+			'finances.debtsLeft' => 'Nog terug te betaal',
+			'finances.nextDebt' => ({required Object name}) => 'Volgende om terug te betaal: ${name}',
+			'finances.noDebts' => 'Geen skuld aangeteken nie. Mag God jou vry hou!',
+			'finances.addDebt' => 'Voeg \'n skuld by',
+			'finances.editDebt' => 'Wysig die skuld',
+			'finances.creditor' => 'Verskuldig aan',
+			'finances.debtAmount' => 'Bedrag geleen',
+			'finances.startedOn' => 'Sedert',
+			'finances.dueOn' => 'Terugbetaal voor',
+			'finances.noDueOn' => 'Geen datum',
+			'finances.debtNote' => 'Nota (opsioneel)',
+			'finances.deleteDebt' => 'Vee die skuld uit',
+			'finances.deleteDebtConfirm' => 'Vee hierdie skuld en sy terugbetalings uit?',
+			'finances.debtSaved' => 'Skuld gestoor',
+			'finances.pay' => 'Teken \'n terugbetaling aan',
+			'finances.payTitle' => ({required Object name}) => 'Terugbetaling aan ${name}',
+			'finances.payLabel' => 'Bedrag terugbetaal',
+			'finances.paid' => ({required Object paid, required Object amount}) => '${paid} van ${amount} terugbetaal',
+			'finances.debtLeft' => ({required Object amount}) => '${amount} oor',
+			'finances.dueBy' => ({required Object date}) => 'Voor ${date}',
+			'finances.closedDebts' => ({required Object n}) => 'Afbetaal (${n})',
+			'finances.debtClosed' => 'Skuld afbetaal! Eer aan God 🎉',
+			'finances.tooLarge' => 'Dit is meer as wat nog terugbetaal moet word.',
+			'finances.stepsTitle' => 'Die 6 stappe uit die skuld',
+			'finances.stepsDone' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} van 6 stappe', other: '${n} van 6 stappe', ), 
+			'finances.debtSteps.list' => 'Lys al my skuld',
+			'finances.debtSteps.pray' => 'Bid oor elkeen',
+			'finances.debtSteps.repent' => 'Bekeer my van wat my daar gebring het',
+			'finances.debtSteps.means' => 'Bid vir die middele om terug te betaal',
+			'finances.debtSteps.plan' => 'Beplan die terugbetalings',
+			'finances.debtSteps.repay' => 'Betaal een skuld na die ander terug',
+			'finances.flowTitle' => 'Geld in en uit',
+			'finances.flowIn' => 'In',
+			'finances.flowOut' => 'Uit',
+			'finances.flowGiven' => 'Aan God gegee',
+			'finances.flowSpent' => 'Uitgegee',
+			'finances.flowSaved' => 'Opsy gesit',
+			'finances.flowBalance' => 'Oor hierdie maand',
+			'finances.flowOver' => 'Meer het uitgegaan as wat ingekom het hierdie maand.',
+			'finances.flowPlanned' => ({required Object amount}) => 'van ${amount} beplan',
+			'finances.flowPlanHint' => 'Jou plan sit bedrae opsy maar teken niks aan nie: tik op \'n reël van “My plan vir die maand” om aan te teken wat jy gegee, uitgegee of opsy gesit het.',
+			'finances.flowTrend' => 'Onlangse maande',
+			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: in ${incoming}, uit ${outgoing}',
+			'finances.titheDoneTitle' => 'Hele tiende gegee!',
+			'finances.amen' => 'Amen',
+			'finances.report.title' => ({required Object month}) => 'Opsomming van ${month}',
+			'finances.report.textTitle' => ({required Object month}) => 'My finansiële opsomming · ${month}',
+			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
+			'finances.report.given' => 'Aan God gegee',
+			'finances.report.faithful' => 'Getrou in die tiende',
+			'finances.report.offering' => 'Offergawe',
+			'finances.report.savings' => 'Spaargeld',
+			'finances.report.debts' => 'Skuld',
+			'finances.report.budget' => 'Begroting gehou',
+			'finances.report.yes' => 'ja',
+			'finances.report.no' => 'nee',
+			'finances.report.noIncome' => 'geen inkomste',
+			'finances.report.noBudget' => 'geen begroting',
+			'finances.report.savedYes' => ({required Object percent}) => 'ja (${percent})',
+			'finances.report.debtsDown' => 'besig om te daal',
+			'finances.report.debtsSame' => 'geen terugbetaling hierdie maand',
+			'finances.report.noDebt' => 'geen skuld',
+			'finances.report.income' => 'Inkomste',
+			'finances.report.tithe' => 'Tiende',
+			'finances.report.saved' => 'Gespaar',
+			'finances.report.withAmounts' => 'Sluit die bedrae in',
+			'finances.report.withAmountsHint' => 'Afgeskakel word slegs persentasies en ja of nee gedeel.',
+			'finances.report.share' => 'Deel',
+			'finances.report.asImage' => 'As \'n beeld',
+			'finances.report.asText' => 'As teks',
+			'finances.report.brand' => 'CMFI Connect · My finansies',
+			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} afbetaal', other: '${n} afbetaal', ), 
+			'finances.seeReport' => 'Sien die maand se opsomming',
+			'finances.wisdom.title' => 'Finansiële wysheid',
+			'finances.wisdom.intro' => 'Beproefde beginsels uit die Bybel en van groot skrywers, in ons eie woorde: om getrou te gee, te spaar, uit die skuld te kom en goed te bestuur.',
+			'finances.wisdom.today' => 'Beginsel van die dag',
+			'finances.wisdom.todayLine' => ({required Object title}) => 'Vandag: ${title}',
+			'finances.wisdom.themes.all' => 'Almal',
+			'finances.wisdom.themes.heart' => 'Die hart',
+			'finances.wisdom.themes.give' => 'Gee',
+			'finances.wisdom.themes.save' => 'Spaar',
+			'finances.wisdom.themes.spend' => 'Spandeer',
+			'finances.wisdom.themes.debt' => 'Skuld',
+			'finances.wisdom.inspiredBy' => ({required Object author}) => 'Geïnspireer deur ${author}',
+			'finances.wisdom.inApp' => 'In die toep',
+			'finances.wisdom.source' => 'Verse: vrye vertaling',
+			'finances.wisdom.titles.0' => 'Alles behoort aan God',
+			'finances.wisdom.titles.1' => 'God eerste',
+			'finances.wisdom.titles.2' => 'Gee met blydskap',
+			'finances.wisdom.titles.3' => 'Sit opsy net ná God',
+			'finances.wisdom.titles.4' => '\'n Kussing vir die onverwagte',
+			'finances.wisdom.titles.5' => 'Klein bedrae tel op',
+			'finances.wisdom.titles.6' => 'Gee elke muntstuk \'n taak',
+			'finances.wisdom.titles.7' => 'Leef onder jou vermoë',
+			'finances.wisdom.titles.8' => 'Geen nuwe skuld nie',
+			'finances.wisdom.titles.9' => 'Die sneeubal',
+			'finances.wisdom.titles.10' => 'Tevredenheid',
+			'finances.wisdom.titles.11' => 'Verdien, spaar, gee',
+			'finances.wisdom.texts.0' => 'Jou geld is nie joune nie; jy bestuur dit. Wat jy verdien, is deur God aan jou toevertrou, en elke uitgawe is \'n besluit wat in sy naam geneem word. Om dit sorgvuldig te bestuur, is reeds aanbidding.',
+			'finances.wisdom.texts.1' => 'Die dag wanneer die inkomste inkom, sit eers die tiende opsy, voor die huur, voor die inkopies. Wat ons eerste gee, wys op wie ons vertrou; wat ons uit die oorskiet gee, ontbreek dikwels uiteindelik.',
+			'finances.wisdom.texts.2' => 'God kyk meer na die hart as na die bedrag. R. G. LeTourneau, \'n Amerikaanse nyweraar, het uiteindelik 90% van sy inkomste gegee; hy het graag gesê dat God se graaf groter is as syne. Gee vrylik, soos jy saai.',
+			'finances.wisdom.texts.3' => 'Die eerste geheim van The Richest Man in Babylon: \'n deel van alles wat jy verdien, moet by jou bly. Ná God, sit \'n vaste deel van elke inkomste opsy voordat jy spandeer. Wat oorbly, word uitgegee; wat opsy gesit word, groei.',
+			'finances.wisdom.texts.4' => '\'n Onklaar motor, \'n siekte, \'n begrafnis: die onverwagte kom altyd. Sit stadig maar seker een maand se uitgawes opsy, dan drie. Met hierdie kussing word die onverwagte nie meer skuld nie.',
+			'finances.wisdom.texts.5' => '“Pasop vir klein uitgawes; \'n klein lek sal \'n groot skip laat sink,” het Benjamin Franklin geskryf. Elke dag \'n koffie, \'n nuttelose intekening… en andersom, \'n klein bedraggie wat elke week opsy gesit word. Albei tel op.',
+			'finances.wisdom.texts.6' => 'Voordat die maand begin, gee elke muntstuk \'n taak: die tiende, spaargeld, behuising, kos… totdat niks sonder \'n doel oorbly nie. \'n Begroting is nie \'n tronk nie: dit is \'n besluit wat vooraf, met \'n helder kop, geneem word.',
+			'finances.wisdom.texts.7' => 'Die meeste welgestelde mense leef eenvoudiger as wat jy sou dink: hulle spandeer minder as wat hulle verdien, vir \'n lang tyd, sonder om te probeer beïndruk. Stel jou lewenstyl nie volgens ander s\'n nie, maar volgens wat jy ontvang het.',
+			'finances.wisdom.texts.8' => 'Die lener werk vir die uitlener. Begin deur geen skuld meer by te voeg nie: geen nuwe lening nie, geen aankoop om later te betaal nie. Jy kom nie uit \'n gat deur dieper te grawe nie.',
+			'finances.wisdom.texts.9' => 'Lys jou skuld van die kleinste tot die grootste. Betaal die minimum op almal, en alles anders op die kleinste. Sodra dit afbetaal is, voeg wat jy daarop betaal het by die volgende: die sneeubal groei, en elke oorwinning moedig die volgende aan.',
+			'finances.wisdom.texts.10' => 'Tevredenheid is nie om alles te hê nie, maar om in vrede te wees met wat God vandag gee. Jeremiah Burroughs het dit \'n “seldsame juweel” genoem: dit bevry jou van aankope wat geluk belowe en beskerm jou teen skuld wat dit steel.',
+			'finances.wisdom.texts.11' => 'John Wesley het die gebruik van geld in drie reëls opgesom: verdien soveel as wat jy kan, eerlik; spaar soveel as wat jy kan, sonder vermorsing; gee soveel as wat jy kan. Ywerige werk voed die ander twee.',
+			'finances.wisdom.practices.0' => 'Teken elke inskrywing aan: dit is jou verslag as rentmeester.',
+			'finances.wisdom.practices.1' => 'Sodra \'n inkomste aangeteken is, verskyn die verskuldigde tiende: gee dit voor enigiets anders.',
+			'finances.wisdom.practices.2' => 'Teken jou offergawes ook aan: hulle tel in jou maand se opsomming.',
+			'finances.wisdom.practices.3' => 'Stel jou spaardoelwit in “My verbintenisse”, en teken elke bedrag wat opsy gesit word as “Spaargeld” aan.',
+			'finances.wisdom.practices.4' => 'Maak hierdie kussing jou eerste spaargeld, en raak dit net aan vir \'n ware noodgeval (“Onttrekking”).',
+			'finances.wisdom.practices.5' => 'Kyk na “Uitgegee” in “Geld in en uit”: die klein reëls maak die groot somme.',
+			'finances.wisdom.practices.6' => 'Gee aan die begin van die maand elke koevert \'n bedrag; die volgende maand neem dit oor.',
+			'finances.wisdom.practices.7' => 'Hou “Oor hierdie maand” bo nul.',
+			'finances.wisdom.practices.8' => 'Merk in “Skuld” die eerste van die 6 stappe af: “Lys al my skuld”.',
+			'finances.wisdom.practices.9' => 'In “Skuld” kom die kleinste eerste: teken elkeen van jou terugbetalings aan.',
+			'finances.wisdom.practices.10' => 'Voor \'n aankoop wat in geen koevert is nie, wag \'n dag en bid.',
+			'finances.wisdom.practices.11' => 'Maak elke maand jou opsomming oop: gee, spaar en spandeer is op dieselfde bladsy.',
+			'finances.wisdom.verses.0' => '“Aan die HERE behoort die aarde en wat daarin is, die wêreld en die wat daarin woon.”',
+			'finances.wisdom.verses.1' => '“Eer die HERE met jou besitting en met die eerstelinge van al jou inkomste…”',
+			'finances.wisdom.verses.2' => '“Elkeen moet gee soos hy in sy hart besluit het, nie met teësin of uit dwang nie; want God het \'n blymoedige gewer lief.”',
+			'finances.wisdom.verses.3' => '“\'n Kosbare skat en olie is in die woning van die wyse, maar \'n dwase mens verkwis dit.”',
+			'finances.wisdom.verses.4' => '“Die miere is \'n volk sonder krag, en tog berei hulle in die somer hul voedsel…”',
+			'finances.wisdom.verses.5' => '“Rykdom wat vinnig verkry is, word minder; maar wie geleidelik versamel, vermeerder dit.”',
+			'finances.wisdom.verses.6' => '“Want wie van julle wat \'n toring wil bou, gaan nie eers sit en die koste bereken of hy genoeg het om dit klaar te maak nie?”',
+			'finances.wisdom.verses.7' => '“En Hy sê vir hulle: Pas op en wees op julle hoede vir hebsug, want iemand se lewe bestaan nie in die oorvloed van sy besittings nie.”',
+			'finances.wisdom.verses.8' => '“Die ryke heers oor die armes, en die een wat leen, is die slaaf van die een wat uitleen.”',
+			'finances.wisdom.verses.9' => '“Die goddelose leen en betaal nie terug nie, maar die regverdige is barmhartig en gee.”',
+			'finances.wisdom.verses.10' => '“Maar die godsvrug met tevredenheid is \'n groot gewin.”',
+			'finances.wisdom.verses.11' => '“Wie met \'n lui hand werk, word arm, maar die hand van die vlytiges maak ryk.”',
+			'finances.wisdom.refs.0' => 'Psalm 24:1',
+			'finances.wisdom.refs.1' => 'Spreuke 3:9',
+			'finances.wisdom.refs.2' => '2 Korintiërs 9:7',
+			'finances.wisdom.refs.3' => 'Spreuke 21:20',
+			'finances.wisdom.refs.4' => 'Spreuke 30:25',
+			'finances.wisdom.refs.5' => 'Spreuke 13:11',
+			'finances.wisdom.refs.6' => 'Lukas 14:28',
+			'finances.wisdom.refs.7' => 'Lukas 12:15',
+			'finances.wisdom.refs.8' => 'Spreuke 22:7',
+			'finances.wisdom.refs.9' => 'Psalm 37:21',
+			'finances.wisdom.refs.10' => '1 Timoteus 6:6',
+			'finances.wisdom.refs.11' => 'Spreuke 10:4',
+			'finances.categories.housing' => 'Behuising',
+			'finances.categories.food' => 'Kos',
+			'finances.categories.transport' => 'Vervoer',
+			'finances.categories.utilities' => 'Rekeninge',
+			'finances.categories.health' => 'Gesondheid',
+			'finances.categories.education' => 'Onderwys en kinders',
+			'finances.categories.family' => 'Gesin en ondersteuning',
+			'finances.categories.clothing' => 'Klere',
+			'finances.categories.leisure' => 'Uitstappies en ontspanning',
+			'finances.categories.other' => 'Ander',
+			'finances.plan.title' => 'My plan vir die maand',
+			'finances.plan.noIncome' => 'Teken jou inkomste aan: jou plan vul homself in.',
+			'finances.plan.fixed' => 'vas',
+			'finances.plan.toGive' => ({required Object amount}) => 'Om te gee: ${amount}',
+			'finances.plan.given' => 'Gegee',
+			'finances.plan.carried' => ({required Object amount}) => '${amount} daarvan oorgedra',
+			'finances.plan.toSave' => ({required Object amount}) => 'Om opsy te sit: ${amount}',
+			'finances.plan.saved' => 'Opsy gesit',
+			'finances.plan.choosePercent' => 'Kies \'n persentasie',
+			'finances.plan.nothingPlanned' => 'Niks beplan hierdie maand nie',
+			'finances.plan.paid' => 'Betaal',
+			_ => null,
+		} ?? switch (path) {
+			'finances.plan.unassigned' => 'Nie toegewys nie',
+			'finances.plan.overIncome' => ({required Object amount}) => 'Jy beplan ${amount} meer as jou inkomste.',
+			'finances.plan.advised' => 'Aanbevole plan',
+			'finances.plan.aboveBenchmark' => 'Bo die maatstaf',
+			'finances.plan.titheToGive' => 'Om hierdie maand te gee',
+			'finances.plan.planned' => 'Beplan',
+			'finances.plan.spent' => 'Uitgegee',
+			'finances.plan.left' => 'Oor',
+			'finances.plan.note' => ({required Object amount}) => 'Teken ${amount} aan',
+			'finances.plan.noteAmount' => 'Teken \'n bedrag aan',
+			'finances.plan.editEnvelope' => 'Wysig die koevert',
+			'finances.plan.changePercent' => 'Verander die persentasie',
+			'finances.plan.changeMonth' => 'Verander hierdie maand se bedrag',
+			'finances.plan.backToAuto' => 'Terug na die outomatiese bedrag',
+			'finances.plan.adjustedHint' => 'Bedrag slegs vir hierdie maand verander',
+			'finances.plan.autoHint' => ({required Object percent}) => '${percent} van jou maand se inkomste',
+			'finances.plan.fixedHint' => 'Vaste bedrag elke maand',
+			'finances.plan.manualHint' => 'Met die hand beplan, maand vir maand',
+			'finances.plan.titheHint' => 'Altyd \'n tiende van jou inkomste',
+			'finances.plan.offeringTitle' => 'Jou offergawe',
+			'finances.plan.savingTitle' => 'Jou spaargeld',
+			'finances.plan.percentLabel' => 'Persentasie van jou inkomste',
+			'finances.plan.percentWorth' => ({required Object amount}) => 'dit is ${amount} hierdie maand',
+			'finances.plan.percentFromGoal' => 'Voorgestel uit jou “Offergawes”-doelwit in die verslag',
+			'finances.plan.percentInvalid' => 'Tussen 0 en 100.',
+			'finances.plan.percentSaved' => 'Persentasie gestoor',
+			'finances.plan.monthSaved' => 'Maand se bedrag gestoor',
+			'finances.envelopeForm.menu' => ({required Object name}) => 'Opsies vir “${name}”',
+			'finances.envelopeForm.edit' => 'Wysig',
+			'finances.envelopeForm.remove' => 'Vee uit',
+			'finances.envelopeForm.addTitle' => 'Nuwe koevert',
+			'finances.envelopeForm.editTitle' => 'Wysig die koevert',
+			'finances.envelopeForm.nameRequired' => 'Gee die koevert \'n naam.',
+			'finances.envelopeForm.category' => 'Kategorie',
+			'finances.envelopeForm.suggested' => 'Voorgestel uit die naam',
+			'finances.envelopeForm.share' => 'Elke maand beplan',
+			'finances.envelopeForm.sharePercent' => '% van inkomste',
+			'finances.envelopeForm.shareFixed' => 'Vaste bedrag',
+			'finances.envelopeForm.shareManual' => 'Met die hand',
+			'finances.envelopeForm.percentInvalid' => 'Tussen 1 en 100.',
+			'finances.envelopeForm.amountLabel' => 'Bedrag elke maand',
+			'finances.envelopeForm.manualHint' => 'Jy skryf self die beplande bedrag, maand vir maand.',
+			'finances.envelopeForm.noIncomeWorth' => 'Die bedrag sal elke maand jou inkomste volg.',
+			'finances.envelopeForm.archive' => 'Vee die koevert uit',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => 'Vee “${name}” uit?',
+			'finances.envelopeForm.archiveText' => 'Uitgawes wat reeds aangeteken is, bly in hul maande. Dit sal nie meer aangebied word nie.',
+			'finances.envelopeForm.archived' => 'Koevert uitgevee',
+			'finances.envelopeForm.saved' => 'Koevert gestoor',
+			'finances.envelopeForm.pastHint' => 'Vorige maande behou wat hulle beplan het.',
+			'finances.advice.benchmarkMax' => ({required Object percent}) => 'Maatstaf: hoogstens ${percent} van jou inkomste.',
+			'finances.advice.benchmarkRange' => ({required Object low, required Object high}) => 'Maatstaf: ${low} tot ${high} van jou inkomste.',
+			'finances.advice.benchmarkWants' => ({required Object percent}) => 'Maatstaf: hoogstens ${percent} vir al jou begeertes (uitstappies, klere).',
+			'finances.advice.benchmarkFood' => 'Dikwels 10 tot 15% van die inkomste; meer wanneer die inkomste klein is.',
+			'finances.advice.sourceRamsey' => 'Bron: Ramsey Solutions.',
+			'finances.advice.sourceHousing' => 'Bron: Ramsey Solutions. Bo 30% word \'n huishouding as “cost-burdened” beskou (HUD-standaard, Verenigde State).',
+			'finances.advice.sourceWants' => 'Bron: die 50/30/20-reël van E. Warren en A. Warren Tyagi, “All Your Worth” (2005).',
+			'finances.advice.sourceFood' => '\'n Algemene maatstaf, sonder \'n enkele bron.',
+			'finances.advice.disclaimer' => 'Dit is maatstawwe van skrywers, meestal Noord-Amerikaans: pas dit by jou werklikheid aan.',
+			'finances.advice.give' => 'Gee',
+			'finances.advice.save' => 'Spaar',
+			'finances.advice.live' => 'Leef',
+			'finances.advice.benchmark' => ({required Object percent}) => 'maatstaf ${percent}',
+			'finances.advice.needsWants' => ({required Object needs, required Object wants}) => 'Om van te leef: ${needs} vir behoeftes, ${wants} vir begeertes (uitstappies, klere).',
+			'finances.advice.rule503020' => '50/30/20-maatstaf: 50% vir behoeftes, 30% vir begeertes, 20% vir spaargeld.',
+			'finances.advice.rule101080' => '10 · 10 · 80-maatstaf: gee 10%, spaar 10%, leef van 80%.',
+			'finances.advice.saveMore' => ({required Object percent}) => 'Jy beplan om minder as ${percent} te spaar: selfs een klein treetjie meer tel.',
+			'finances.advice.understand' => 'Verstaan hierdie maatstawwe',
+			'finances.advice.offerTitle' => '\'n Aanbevole plan vir jou inkomste?',
+			'finances.advice.offerText' => 'Jou inkomste verdeel tussen jou koeverte, volgens erkende maatstawwe. Jy verander wat jy wil voordat jy dit toepas.',
+			'finances.advice.offerSee' => 'Sien die aanbevole plan',
+			'finances.advice.offerLater' => 'Later',
+			'finances.advice.advisedIntro' => 'Een manier om die hele inkomste van die maand te verdeel. Verander wat jy wil, en pas dan toe.',
+			'finances.advice.total' => 'Totaal',
+			'finances.advice.over100' => ({required Object percent}) => 'Die totaal is meer as 100%: haal ${percent} af.',
+			'finances.advice.apply' => 'Pas toe',
+			'finances.advice.applied' => 'Plan toegepas',
+			'finances.advice.needIncome' => 'Die aanbevole plan verdeel die inkomste van die maand: teken eers joune aan.',
+			'finances.advice.noteIncome' => 'Teken my inkomste aan',
+			'finances.advice.fixedKept' => ({required Object amount}) => 'Vaste bedrag behou: ${amount}',
+			'finances.advice.percentFor' => ({required Object name}) => 'Persentasie: ${name}',
+			'finances.categoryWords.housing.0' => 'huur',
+			'finances.categoryWords.housing.1' => 'huis',
+			'finances.categoryWords.housing.2' => 'behuising',
+			'finances.categoryWords.housing.3' => 'woonstel',
+			'finances.categoryWords.housing.4' => 'verband',
+			'finances.categoryWords.housing.5' => 'huislening',
+			'finances.categoryWords.housing.6' => 'tuiste',
+			'finances.categoryWords.food.0' => 'kos',
+			'finances.categoryWords.food.1' => 'kruideniers',
+			'finances.categoryWords.food.2' => 'inkopies',
+			'finances.categoryWords.food.3' => 'ete',
+			'finances.categoryWords.food.4' => 'mark',
+			'finances.categoryWords.food.5' => 'voedsel',
+			'finances.categoryWords.transport.0' => 'vervoer',
+			'finances.categoryWords.transport.1' => 'taxi',
+			'finances.categoryWords.transport.2' => 'brandstof',
+			'finances.categoryWords.transport.3' => 'petrol',
+			'finances.categoryWords.transport.4' => 'diesel',
+			'finances.categoryWords.transport.5' => 'bus',
+			'finances.categoryWords.transport.6' => 'voertuig',
+			'finances.categoryWords.transport.7' => 'motor',
+			'finances.categoryWords.utilities.0' => 'rekening',
+			'finances.categoryWords.utilities.1' => 'elektrisiteit',
+			'finances.categoryWords.utilities.2' => 'krag',
+			'finances.categoryWords.utilities.3' => 'water',
+			'finances.categoryWords.utilities.4' => 'foon',
+			'finances.categoryWords.utilities.5' => 'internet',
+			'finances.categoryWords.utilities.6' => 'lugtyd',
+			'finances.categoryWords.utilities.7' => 'data',
+			'finances.categoryWords.health.0' => 'gesondheid',
+			'finances.categoryWords.health.1' => 'medisyne',
+			'finances.categoryWords.health.2' => 'hospitaal',
+			'finances.categoryWords.health.3' => 'apteek',
+			'finances.categoryWords.health.4' => 'dokter',
+			'finances.categoryWords.health.5' => 'mediese',
+			'finances.categoryWords.education.0' => 'skool',
+			'finances.categoryWords.education.1' => 'skoolgeld',
+			'finances.categoryWords.education.2' => 'onderwys',
+			'finances.categoryWords.education.3' => 'kind',
+			'finances.categoryWords.education.4' => 'kinders',
+			'finances.categoryWords.education.5' => 'boeke',
+			'finances.categoryWords.education.6' => 'opleiding',
+			'finances.categoryWords.education.7' => 'studie',
+			'finances.categoryWords.family.0' => 'gesin',
+			'finances.categoryWords.family.1' => 'familie',
+			'finances.categoryWords.family.2' => 'ouers',
+			'finances.categoryWords.family.3' => 'ondersteuning',
+			'finances.categoryWords.clothing.0' => 'klere',
+			'finances.categoryWords.clothing.1' => 'kleding',
+			'finances.categoryWords.clothing.2' => 'skoene',
+			'finances.categoryWords.clothing.3' => 'uitrusting',
+			'finances.categoryWords.leisure.0' => 'uitstappie',
+			'finances.categoryWords.leisure.1' => 'ontspanning',
+			'finances.categoryWords.leisure.2' => 'restaurant',
+			'finances.categoryWords.leisure.3' => 'fliek',
+			'finances.categoryWords.leisure.4' => 'bioskoop',
+			'finances.categoryWords.leisure.5' => 'vakansie',
+			'finances.categoryWords.leisure.6' => 'verlof',
+			'finances.categoryWords.leisure.7' => 'vermaak',
+			'finances.export.title' => 'Voer uit as PDF',
+			'finances.export.tileText' => 'Week, maand of jaar',
+			'finances.export.screenTitle' => 'Voer my balans uit',
+			'finances.export.week' => 'Week',
+			'finances.export.month' => 'Maand',
+			'finances.export.year' => 'Jaar',
+			'finances.export.previous' => 'Vorige tydperk',
+			'finances.export.next' => 'Volgende tydperk',
+			'finances.export.amountsHint' => 'Die PDF bevat altyd jou bedrae: dit is jou dokument.',
+			'finances.export.missing' => '\'n Maand van hierdie tydperk kon nie gelees word nie. Probeer weer wanneer jy \'n verbinding het.',
+			'finances.export.empty' => 'Geen inskrywing oor hierdie tydperk nie.',
+			'finances.export.entriesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} inskrywing', other: '${n} inskrywings', ), 
+			'finances.export.doc.title' => 'Finansiële balans',
+			'finances.export.doc.summary' => 'Opsomming',
+			'finances.export.doc.ztf' => 'ZTF-blad · Finansies',
+			'finances.export.doc.plan' => 'Die plan teenoor die werklikheid',
+			'finances.export.doc.byEnvelope' => 'Uitgegee per koevert',
+			'finances.export.doc.savingsDebts' => 'Spaargeld en skuld',
+			'finances.export.doc.debtsRepaid' => 'Terugbetaal oor die tydperk',
+			'finances.export.doc.byMonth' => 'Maand vir maand',
+			'finances.export.doc.monthColumn' => 'Maand',
+			'finances.export.doc.total' => 'Totaal',
+			'finances.export.doc.kind' => 'Soort',
+			'finances.export.doc.detail' => 'Besonderhede',
 			'fasts.title' => 'My vasdae',
 			'fasts.intro' => 'Sonder jou af vir God: kies jou vas en waarvoor jy vas. Elke dag wat jy hou, tel in jou verslag.',
 			'fasts.moreSubtitle' => 'Volle of gedeeltelike vas, elke dag getel',
@@ -7843,6 +9168,29 @@ extension on TranslationsAf {
 			'me.nextStep' => ({required Object name}) => 'volgende: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} om weer te kontak',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} persoon', other: '${n} mense', ), 
+			'invite.menuTitle' => 'Nooi vriende',
+			'invite.menuSubtitle' => '1 maand Premium elk ná hul eerste week',
+			'invite.renameWarning' => 'As jy dit verander, sal die uitnodigingskakels wat jy reeds gestuur het, ophou werk.',
+			'invite.screen.title' => 'Nooi vriende',
+			'invite.screen.discipleTitle' => 'Nooi \'n dissipel',
+			'invite.screen.headline' => 'Bring jou broers en susters',
+			'invite.screen.reward' => '1 maand Premium vir jou en vir hulle, sodra hulle 7 verslae in hul eerste maand ingevul het. Tot 12 maande gratis per jaar.',
+			'invite.screen.discipleHeadline' => 'Loop saam met \'n nuwe dissipel',
+			'invite.screen.discipleText' => 'Jou toekomstige dissipel teken aan met hierdie skakel: hulle stuur vir jou \'n dissipelmaker-versoek, wat jy met een tik aanvaar. Ná hul eerste week, \'n maand Premium vir elkeen van julle.',
+			'invite.screen.toDisciple' => 'Loop jy saam met iemand? Stuur jou dissipelmaker-skakel',
+			'invite.screen.shareButton' => 'Deel my skakel',
+			'invite.screen.share' => ({required Object link}) => 'Ek nooi jou na CMFI Connect, die gemeenskap se toep om elke dag jou wandel met God aan te teken. Teken aan met my skakel: ${link}',
+			'invite.screen.discipleShare' => ({required Object link}) => 'Ek nooi jou na CMFI Connect sodat ek saam met jou in jou wandel met God kan loop. Teken aan met hierdie skakel en kies my as jou dissipelmaker: ${link}',
+			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} persoon genooi', other: '${n} mense genooi', ), 
+			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} het hul eerste week voltooi', other: '${n} het hul eerste week voltooi', ), 
+			'invite.screen.months' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} maand hierdie jaar ontvang uit ${max}', other: '${n} maande hierdie jaar ontvang uit ${max}', ), 
+			'invite.field.label' => 'Wie het jou genooi?',
+			'invite.field.hint' => 'hul gebruikersnaam, bv. paul.ngono',
+			'invite.field.found' => ({required Object name}) => 'Genooi deur ${name}',
+			'invite.field.unknown' => 'Gebruikersnaam nie gevind nie',
+			'invite.field.disciple' => ({required Object name}) => '${name} word my dissipelmaker · hulle sal my verslae sien',
+			'invite.field.request' => ({required Object name}) => '${name} sal jou versoek ontvang.',
+			'invite.alreadyMember' => 'Jy het reeds \'n rekening: hierdie uitnodiging is vir nuwe lede.',
 			'settings.analytics' => 'Help om die toep te verbeter',
 			'settings.analyticsText' => 'Gebruiksstatistiek, sonder jou naam, jou nommer of wat jy skryf',
 			'settings.title' => 'Instellings',
@@ -7984,6 +9332,8 @@ extension on TranslationsAf {
 			'games.flightWon' => 'Vers geleer!',
 			'games.flightLost' => 'Zoé het haar harte verloor',
 			'games.flightLostText' => 'Maak nie saak nie: die vers wag. Probeer weer!',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightAgain' => 'Probeer weer',
 			'games.flightNext' => 'Nog \'n vers',
 			'games.flightDone' => 'Klaar',
@@ -7999,8 +9349,6 @@ extension on TranslationsAf {
 			'games.journey.places.6' => 'Die tabernakel',
 			'games.journey.places.7' => 'Kades',
 			'games.journey.places.8' => 'Die vlaktes van Moab',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.9' => 'Die Jordaan',
 			'games.journey.places.10' => 'Jérigo',
 			'games.journey.places.11' => 'Kanaän',

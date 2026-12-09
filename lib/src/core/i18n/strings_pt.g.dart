@@ -47,6 +47,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$auth$pt auth = Translations$auth$pt.internal(_root);
 	@override late final Translations$countries$pt countries = Translations$countries$pt.internal(_root);
 	@override late final Translations$nav$pt nav = Translations$nav$pt.internal(_root);
+	@override late final Translations$globalSearch$pt globalSearch = Translations$globalSearch$pt.internal(_root);
 	@override late final Translations$home$pt home = Translations$home$pt.internal(_root);
 	@override late final Translations$reports$pt reports = Translations$reports$pt.internal(_root);
 	@override late final Translations$reminder$pt reminder = Translations$reminder$pt.internal(_root);
@@ -70,6 +71,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$shortcuts$pt shortcuts = Translations$shortcuts$pt.internal(_root);
 	@override late final Translations$blocking$pt blocking = Translations$blocking$pt.internal(_root);
 	@override late final Translations$verses$pt verses = Translations$verses$pt.internal(_root);
+	@override late final Translations$bibleStudy$pt bibleStudy = Translations$bibleStudy$pt.internal(_root);
 	@override late final Translations$bible$pt bible = Translations$bible$pt.internal(_root);
 	@override late final Translations$profilePhoto$pt profilePhoto = Translations$profilePhoto$pt.internal(_root);
 	@override late final Translations$disciples$pt disciples = Translations$disciples$pt.internal(_root);
@@ -82,6 +84,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$meditation$pt meditation = Translations$meditation$pt.internal(_root);
 	@override late final Translations$memorize$pt memorize = Translations$memorize$pt.internal(_root);
 	@override late final Translations$souls$pt souls = Translations$souls$pt.internal(_root);
+	@override late final Translations$finances$pt finances = Translations$finances$pt.internal(_root);
 	@override late final Translations$fasts$pt fasts = Translations$fasts$pt.internal(_root);
 	@override late final Translations$received$pt received = Translations$received$pt.internal(_root);
 	@override late final Translations$update$pt update = Translations$update$pt.internal(_root);
@@ -89,6 +92,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$gamification$pt gamification = Translations$gamification$pt.internal(_root);
 	@override late final Translations$menu$pt menu = Translations$menu$pt.internal(_root);
 	@override late final Translations$me$pt me = Translations$me$pt.internal(_root);
+	@override late final Translations$invite$pt invite = Translations$invite$pt.internal(_root);
 	@override late final Translations$settings$pt settings = Translations$settings$pt.internal(_root);
 	@override late final Translations$reading$pt reading = Translations$reading$pt.internal(_root);
 	@override late final Translations$games$pt games = Translations$games$pt.internal(_root);
@@ -108,6 +112,8 @@ class Translations$app$pt extends Translations$app$fr {
 	@override String get tagline => 'Crescer juntos, todos os dias.';
 	@override String get languageName => 'Português';
 	@override String shareInvite({required Object url}) => 'Descarrega a app CMFI Connect: ${url}';
+	@override String shareOnApp({required Object what}) => '${what} no CMFI Connect';
+	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
 }
 
 // Path: common
@@ -254,6 +260,27 @@ class Translations$nav$pt extends Translations$nav$fr {
 	@override String get bible => 'Bíblia';
 	@override String get games => 'Jogos';
 	@override String get menu => 'Tu';
+}
+
+// Path: globalSearch
+class Translations$globalSearch$pt extends Translations$globalSearch$fr {
+	Translations$globalSearch$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get open => 'Pesquisar';
+	@override String get hint => 'Cântico, versículo, ensinamento…';
+	@override String get tip => 'Pesquisa em toda a app: cânticos, Bíblia, ensinamentos, documentos, eventos, motivos de oração e páginas.';
+	@override String get recent => 'Pesquisas recentes';
+	@override String get clearRecent => 'Apagar tudo';
+	@override String removeRecent({required Object query}) => 'Remover «${query}»';
+	@override String get all => 'Tudo';
+	@override late final Translations$globalSearch$kinds$pt kinds = Translations$globalSearch$kinds$pt.internal(_root);
+	@override String get seeAll => 'Ver tudo';
+	@override String none({required Object query}) => 'Nada encontrado para «${query}».';
+	@override String get offline => 'Sem ligação: esta parte volta com a rede.';
+	@override String get offlineKept => 'Sem ligação: apenas as mensagens descarregadas.';
 }
 
 // Path: home
@@ -510,6 +537,11 @@ class Translations$more$pt extends Translations$more$fr {
 		other: '${n} dias guardados sem rede ainda não foram enviados. Se terminares sessão agora, eles perder-se-ão.',
 	);
 	@override String get logoutAnyway => 'Terminar sessão';
+	@override String get logoutSyncTitle => 'Ainda não está na tua conta';
+	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} alteração (Bíblia, meditações…) ainda não está guardada na tua conta. Será enviada da próxima vez que iniciares sessão neste telemóvel.',
+		other: '${n} alterações (Bíblia, meditações…) ainda não estão guardadas na tua conta. Serão enviadas da próxima vez que iniciares sessão neste telemóvel.',
+	);
 	@override String get admin => 'Administração';
 	@override String get staff => 'Equipa e funções';
 	@override String get manageEvents => 'Gerir os eventos';
@@ -564,6 +596,7 @@ class Translations$authorities$pt extends Translations$authorities$fr {
 	@override String makeMakerText({required Object name}) => '${name} será avisado.';
 	@override String makeMakerTextFormer({required Object name, required Object former}) => '${name} será avisado. ${former} continua entre as tuas autoridades.';
 	@override String madeMaker({required Object name}) => '${name} é agora o teu fazedor de discípulos.';
+	@override late final Translations$authorities$financeSharing$pt financeSharing = Translations$authorities$financeSharing$pt.internal(_root);
 }
 
 // Path: members
@@ -639,6 +672,7 @@ class Translations$hymns$pt extends Translations$hymns$fr {
 	@override String get changeBook => 'Mudar de hinário';
 	@override String get random => 'Ao acaso';
 	@override late final Translations$hymns$lyrics$pt lyrics = Translations$hymns$lyrics$pt.internal(_root);
+	@override late final Translations$hymns$audio$pt audio = Translations$hymns$audio$pt.internal(_root);
 }
 
 // Path: comingSoon
@@ -1098,9 +1132,43 @@ class Translations$verses$pt extends Translations$verses$fr {
 	@override String photoN({required Object n}) => 'Imagem ${n}';
 	@override String colorN({required Object n}) => 'Cor ${n}';
 	@override String get ownPhoto => 'A tua foto';
+	@override String get youversionImages => 'Imagens YouVersion';
+	@override String get youversionImage => 'Imagem YouVersion';
+	@override String youversionImageN({required Object n}) => 'Imagem YouVersion ${n}';
 	@override String get style => 'Estilo';
 	@override String get styleQuote => 'Citação';
 	@override String get styleCard => 'Cartão';
+}
+
+// Path: bibleStudy
+class Translations$bibleStudy$pt extends Translations$bibleStudy$fr {
+	Translations$bibleStudy$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get study => 'Estudo';
+	@override String studyOf({required Object passage}) => 'Estudo · ${passage}';
+	@override String get dictionary => 'Dicionário';
+	@override String get original => 'Grego e hebraico';
+	@override String get dictionaryTitle => 'Dicionário bíblico';
+	@override String get dictionaryHint => 'Uma pessoa, um lugar, uma palavra…';
+	@override String get dictionaryTip => 'Procura uma pessoa, um lugar ou uma palavra da Bíblia: Abraão, Jerusalém, graça…';
+	@override String dictionaryNone({required Object query}) => 'Nada no dicionário para «${query}».';
+	@override String dictionaryOf({required Object word}) => 'Dicionário bíblico: «${word}»';
+	@override String get noEntries => 'O dicionário não tem nenhum artigo sobre estes versículos.';
+	@override String get inEnglish => 'Por agora, os artigos estão em inglês.';
+	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, domínio público), via Theographic Bible Metadata (CC BY-SA 4.0)';
+	@override String get hebrew => 'Hebraico';
+	@override String get greek => 'Grego';
+	@override String verseIn({required Object n, required Object language}) => 'Versículo ${n} · ${language}';
+	@override String get noOriginal => 'Não há texto original para este versículo.';
+	@override String get tapWord => 'Toca numa palavra para ver a definição.';
+	@override String get glossesInEnglish => 'A tradução palavra a palavra e as definições estão em inglês.';
+	@override String get originalSource => 'Texto original e análise: Berean Interlinear Bible (domínio público)';
+	@override String strong({required Object number}) => 'Strong ${number}';
+	@override String get lexiconMissing => 'O léxico não tem nenhum artigo para esta palavra.';
+	@override String get lexiconSource => 'Léxico: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)';
 }
 
 // Path: bible
@@ -1131,6 +1199,9 @@ class Translations$bible$pt extends Translations$bible$fr {
 	);
 	@override String searchLimit({required Object n}) => 'Os ${n} primeiros versículos';
 	@override String get searchNeedsDownload => 'Para procurares palavras em toda a Bíblia, descarrega-a. Já podes escrever uma passagem: «João 3:16».';
+	@override String get searchThemes => 'Sobre este tema';
+	@override String get searchWords => 'Com estas palavras';
+	@override String get searchThemesAll => 'Ver tudo';
 	@override String open({required Object reference}) => 'Abrir ${reference}';
 	@override String get previous => 'Capítulo anterior';
 	@override String get next => 'Capítulo seguinte';
@@ -1315,6 +1386,7 @@ class Translations$disciples$pt extends Translations$disciples$fr {
 		one: '${n} dia sem relatório',
 		other: '${n} dias sem relatório',
 	);
+	@override late final Translations$disciples$finances$pt finances = Translations$disciples$finances$pt.internal(_root);
 }
 
 // Path: weekStory
@@ -1451,6 +1523,9 @@ class Translations$yearStory$pt extends Translations$yearStory$fr {
 	@override String get goalsLead => 'Os teus objetivos';
 	@override String get goalsReached => 'alcançados em média';
 	@override String bestMonth({required Object month, required Object percent}) => 'O teu melhor mês: ${month} · ${percent}';
+	@override String get yearWordLead => 'A tua palavra do ano';
+	@override late final Translations$yearStory$yearWords$pt yearWords = Translations$yearStory$yearWords$pt.internal(_root);
+	@override String yearWordGoals({required Object percent}) => '${percent} dos teus objetivos alcançados';
 	@override String get summaryTitle => 'O meu ano com Deus';
 	@override String get statDays => 'dias preenchidos';
 	@override String statStreak({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
@@ -1697,11 +1772,16 @@ class Translations$teachings$pt extends Translations$teachings$fr {
 	@override String minutes({required Object n}) => '${n} min';
 	@override String hoursMinutes({required Object h, required Object m}) => '${h} h ${m}';
 	@override String left({required Object time}) => 'Faltam ${time}';
+	@override String get fresh => 'Novo';
 	@override String get nowPlaying => 'A tocar';
 	@override String get resume => 'Retomar';
 	@override String get editions => 'Edições';
 	@override String get allOfCategory => 'Todas as mensagens';
 	@override String backToShelves({required Object name}) => 'Voltar às secções de ${name}';
+	@override String shelvesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} secção',
+		other: '${n} secções',
+	);
 	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
 		one: '${n} edição',
 		other: '${n} edições',
@@ -1738,6 +1818,10 @@ class Translations$teachings$pt extends Translations$teachings$fr {
 		other: 'As ${n} mensagens estão no teu telemóvel',
 	);
 	@override String get batchRemove => 'Remover';
+	@override String get batchShort => 'Descarregar';
+	@override String batchShortProgress({required Object done, required Object total}) => '${done} / ${total}';
+	@override String get batchOffline => 'Sem ligação';
+	@override String get batchBusy => 'Já está a decorrer outra transferência';
 	@override String get batchRemoveTitle => 'Remover estas mensagens do telemóvel?';
 	@override String batchRemoveText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
 		one: 'Deixará de poder ser ouvida sem rede. Poderás descarregá-la de novo.',
@@ -1797,6 +1881,7 @@ class Translations$meditation$pt extends Translations$meditation$fr {
 	@override String get kept => 'Meditação guardada';
 	@override String get undone => 'Removida do teu relatório';
 	@override String get empty => 'As tuas meditações vão aparecer aqui.';
+	@override String get openInBible => 'Abrir na Bíblia';
 }
 
 // Path: memorize
@@ -1967,6 +2052,146 @@ class Translations$souls$pt extends Translations$souls$fr {
 	@override String get prayerTitle => 'Ora por uma alma';
 	@override String get prayerBody => 'Tira um momento para orar pela pessoa do dia.';
 	@override String get prayerChannel => 'Oração pelas almas';
+}
+
+// Path: finances
+class Translations$finances$pt extends Translations$finances$fr {
+	Translations$finances$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get reminderTitle => 'O teu balanço financeiro';
+	@override String get reminderBody => 'O mês está a acabar: tira dois minutos para fazer o balanço diante de Deus.';
+	@override String get reminderChannel => 'Balanço financeiro mensal';
+	@override String get title => 'As minhas finanças';
+	@override String get moreSubtitle => 'Dízimo, orçamento, poupança e dívidas';
+	@override String stepOf({required Object n, required Object total}) => 'Passo ${n} de ${total}';
+	@override String get next => 'Seguinte';
+	@override String get commit => 'Comprometo-me';
+	@override String get committed => 'Os teus compromissos estão guardados. Que Deus te fortaleça!';
+	@override String get stepGive => 'Dar a Deus';
+	@override String get giveIntro => 'Devolvo a Deus o que Lhe pertence, sobre todos os meus rendimentos.';
+	@override String get tithe => 'Dou o dízimo';
+	@override String get titheHint => '10% de todos os meus rendimentos';
+	@override String get offering => 'Acrescento uma oferta';
+	@override String get offeringHint => 'Além do dízimo, conforme Deus me põe no coração';
+	@override String get verseGive => '«Trazei todos os dízimos à casa do tesouro… e depois fazei prova de mim nisto, diz o SENHOR dos Exércitos.»';
+	@override String get verseGiveRef => 'Malaquias 3:10';
+	@override String get stepSave => 'Poupança';
+	@override String get saveIntro => 'Ponho de lado uma parte de cada rendimento.';
+	@override String get hasSavings => 'Já tenho poupanças';
+	@override String get savingsStart => 'Montante poupado hoje';
+	@override String get savingsTarget => 'Parte dos meus rendimentos a poupar';
+	@override String get noTarget => 'Ainda não';
+	@override String get verseSave => '«Tesouro desejável e azeite há na casa do sábio, mas o homem insensato os devora.»';
+	@override String get verseSaveRef => 'Provérbios 21:20';
+	@override String get stepDebts => 'Dívidas';
+	@override String get debtsIntro => 'Saio das dívidas, uma após a outra, começando pela mais pequena.';
+	@override String get inDebt => 'Neste momento tenho dívidas';
+	@override String get verseDebts => '«A ninguém devais coisa alguma, a não ser o amor com que vos ameis uns aos outros.»';
+	@override String get verseDebtsRef => 'Romanos 13:8';
+	@override String get stepBudget => 'Orçamento e moeda';
+	@override String get budgetIntro => 'Todos os meses, planeio o que vou gastar, envelope a envelope.';
+	@override String get budget => 'Faço um orçamento todos os meses';
+	@override String get currency => 'Moeda';
+	@override String get currencyHint => 'Já não pode ser alterada depois de registares os primeiros montantes.';
+	@override String get invalidAmount => 'Introduz um montante válido.';
+	@override late final Translations$finances$envelopes$pt envelopes = Translations$finances$envelopes$pt.internal(_root);
+	@override String percent({required Object n}) => '${n}%';
+	@override String get income => 'Rendimentos';
+	@override String get titheDue => 'Dízimo a dar este mês';
+	@override String get titheAhead => 'Dízimo: adiantado';
+	@override String get titheGiven => 'Dízimo dado';
+	@override String get offeringGiven => 'Oferta';
+	@override String get faithful => 'Fiel no dízimo';
+	@override String left({required Object amount}) => 'Restam ${amount}';
+	@override String over({required Object amount}) => 'Excedido em ${amount}';
+	@override String plannedTitle({required Object name}) => 'Previsto para «${name}»';
+	@override String get plannedLabel => 'Montante previsto este mês';
+	@override String get addEnvelope => 'Adicionar um envelope';
+	@override String get envelopeName => 'Nome do envelope';
+	@override String get savingsTitle => 'Poupança';
+	@override String savedThisMonth({required Object percent}) => '${percent} dos teus rendimentos este mês';
+	@override String savingsGoal({required Object percent}) => 'Objetivo: ${percent}';
+	@override String get savingsBalance => 'Total poupado';
+	@override String get entriesTitle => 'Movimentos';
+	@override String get noEntries => 'Nenhum movimento este mês. Toca em + para registar um rendimento, um dízimo ou uma despesa.';
+	@override String get addEntry => 'Registar um movimento';
+	@override String get editEntry => 'Editar o movimento';
+	@override String get amount => 'Montante';
+	@override String get day => 'Dia';
+	@override String get envelope => 'Envelope';
+	@override String get note => 'Nota (opcional)';
+	@override String get deleteEntry => 'Eliminar';
+	@override String get deleteConfirm => 'Eliminar este movimento?';
+	@override String get deleted => 'Movimento eliminado';
+	@override String get added => 'Registado!';
+	@override String get hide => 'Ocultar os montantes';
+	@override String get show => 'Mostrar os montantes';
+	@override String lock({required Object method}) => 'Bloquear com ${method}';
+	@override String get lockedTitle => 'As tuas finanças estão bloqueadas';
+	@override String get unlock => 'Desbloquear';
+	@override String get unlockReason => 'Abrir as tuas finanças';
+	@override String get reminder => 'Lembrete do balanço de fim de mês';
+	@override String get commitments => 'Os meus compromissos';
+	@override String get previousMonth => 'Mês anterior';
+	@override String get nextMonth => 'Mês seguinte';
+	@override String get noEnvelope => 'Adiciona primeiro um envelope.';
+	@override late final Translations$finances$kinds$pt kinds = Translations$finances$kinds$pt.internal(_root);
+	@override String get debtsTitle => 'Dívidas';
+	@override String get debtsLeft => 'Falta pagar';
+	@override String nextDebt({required Object name}) => 'A seguir a pagar: ${name}';
+	@override String get noDebts => 'Nenhuma dívida registada. Que Deus te guarde livre!';
+	@override String get addDebt => 'Adicionar uma dívida';
+	@override String get editDebt => 'Editar a dívida';
+	@override String get creditor => 'Devido a';
+	@override String get debtAmount => 'Montante emprestado';
+	@override String get startedOn => 'Desde';
+	@override String get dueOn => 'Pagar até';
+	@override String get noDueOn => 'Sem data';
+	@override String get debtNote => 'Nota (opcional)';
+	@override String get deleteDebt => 'Eliminar a dívida';
+	@override String get deleteDebtConfirm => 'Eliminar esta dívida e os seus pagamentos?';
+	@override String get debtSaved => 'Dívida guardada';
+	@override String get pay => 'Registar um pagamento';
+	@override String payTitle({required Object name}) => 'Pagamento a ${name}';
+	@override String get payLabel => 'Montante pago';
+	@override String paid({required Object paid, required Object amount}) => '${paid} pagos de ${amount}';
+	@override String debtLeft({required Object amount}) => 'Restam ${amount}';
+	@override String dueBy({required Object date}) => 'Até ${date}';
+	@override String closedDebts({required Object n}) => 'Saldadas (${n})';
+	@override String get debtClosed => 'Dívida saldada! Glória a Deus 🎉';
+	@override String get tooLarge => 'É mais do que o que falta pagar.';
+	@override String get stepsTitle => 'Os 6 passos para sair das dívidas';
+	@override String stepsDone({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} de 6 passos',
+		other: '${n} de 6 passos',
+	);
+	@override late final Translations$finances$debtSteps$pt debtSteps = Translations$finances$debtSteps$pt.internal(_root);
+	@override String get flowTitle => 'Entradas e saídas';
+	@override String get flowIn => 'Entradas';
+	@override String get flowOut => 'Saídas';
+	@override String get flowGiven => 'Dado a Deus';
+	@override String get flowSpent => 'Gasto';
+	@override String get flowSaved => 'Posto de lado';
+	@override String get flowBalance => 'Resta este mês';
+	@override String get flowOver => 'Este mês saiu mais do que entrou.';
+	@override String flowPlanned({required Object amount}) => 'de ${amount} previstos';
+	@override String get flowPlanHint => 'O teu plano reserva montantes mas não regista nada: toca numa linha de «O meu plano do mês» para registar o que deste, gastaste ou puseste de lado.';
+	@override String get flowTrend => 'Últimos meses';
+	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: entradas ${incoming}, saídas ${outgoing}';
+	@override String get titheDoneTitle => 'Dízimo dado por inteiro!';
+	@override String get amen => 'Ámen';
+	@override late final Translations$finances$report$pt report = Translations$finances$report$pt.internal(_root);
+	@override String get seeReport => 'Ver o resumo do mês';
+	@override late final Translations$finances$wisdom$pt wisdom = Translations$finances$wisdom$pt.internal(_root);
+	@override late final Translations$finances$categories$pt categories = Translations$finances$categories$pt.internal(_root);
+	@override late final Translations$finances$plan$pt plan = Translations$finances$plan$pt.internal(_root);
+	@override late final Translations$finances$envelopeForm$pt envelopeForm = Translations$finances$envelopeForm$pt.internal(_root);
+	@override late final Translations$finances$advice$pt advice = Translations$finances$advice$pt.internal(_root);
+	@override late final Translations$finances$categoryWords$pt categoryWords = Translations$finances$categoryWords$pt.internal(_root);
+	@override late final Translations$finances$export$pt export = Translations$finances$export$pt.internal(_root);
 }
 
 // Path: fasts
@@ -2149,6 +2374,21 @@ class Translations$me$pt extends Translations$me$fr {
 		one: '${n} pessoa',
 		other: '${n} pessoas',
 	);
+}
+
+// Path: invite
+class Translations$invite$pt extends Translations$invite$fr {
+	Translations$invite$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get menuTitle => 'Convidar amigos';
+	@override String get menuSubtitle => '1 mês de Premium para cada um após a primeira semana deles';
+	@override String get renameWarning => 'Se o alterares, os links de convite que já enviaste deixarão de funcionar.';
+	@override late final Translations$invite$screen$pt screen = Translations$invite$screen$pt.internal(_root);
+	@override late final Translations$invite$field$pt field = Translations$invite$field$pt.internal(_root);
+	@override String get alreadyMember => 'Já tens uma conta: este convite é para novos membros.';
 }
 
 // Path: settings
@@ -2687,6 +2927,22 @@ class Translations$auth$change$pt extends Translations$auth$change$fr {
 	@override String get wrongCurrent => 'A palavra-passe atual não está certa.';
 }
 
+// Path: globalSearch.kinds
+class Translations$globalSearch$kinds$pt extends Translations$globalSearch$kinds$fr {
+	Translations$globalSearch$kinds$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get pages => 'Páginas';
+	@override String get bible => 'Bíblia';
+	@override String get hymns => 'Cânticos';
+	@override String get teachings => 'Ensinamentos';
+	@override String get documents => 'Documentos';
+	@override String get events => 'Eventos';
+	@override String get prayer => 'Motivos de oração';
+}
+
 // Path: reports.tabs
 class Translations$reports$tabs$pt extends Translations$reports$tabs$fr {
 	Translations$reports$tabs$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
@@ -2987,6 +3243,19 @@ class Translations$authorities$sharing$pt extends Translations$authorities$shari
 	@override String off({required Object name}) => '${name} já não vê os teus relatórios.';
 }
 
+// Path: authorities.financeSharing
+class Translations$authorities$financeSharing$pt extends Translations$authorities$financeSharing$fr {
+	Translations$authorities$financeSharing$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Partilhar o meu resumo financeiro';
+	@override String help({required Object name}) => '${name} vê o resumo do teu mês em percentagens e em sim ou não: nunca um montante, uma despesa ou um credor.';
+	@override String on({required Object name}) => 'O teu resumo financeiro é partilhado com ${name}.';
+	@override String off({required Object name}) => '${name} já não vê o teu resumo financeiro.';
+}
+
 // Path: members.deleteAccount
 class Translations$members$deleteAccount$pt extends Translations$members$deleteAccount$fr {
 	Translations$members$deleteAccount$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
@@ -3117,6 +3386,22 @@ class Translations$hymns$lyrics$pt extends Translations$hymns$lyrics$fr {
 	@override String get shareText => 'Partilhar o texto';
 	@override String get copy => 'Copiar';
 	@override String reference({required Object number, required Object title}) => '— Cântico ${number}, ${title}';
+}
+
+// Path: hymns.audio
+class Translations$hymns$audio$pt extends Translations$hymns$audio$fr {
+	Translations$hymns$audio$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get listen => 'Ouvir este cântico';
+	@override String get pause => 'Pausa';
+	@override String get resume => 'Retomar';
+	@override String get stop => 'Parar de ouvir';
+	@override String get offline => 'Este cântico ainda não pode ser ouvido sem rede. Depois de o ouvires, fica no teu telemóvel.';
+	@override String get hasAudio => 'Pode ser ouvido';
+	@override String get nowPlaying => 'A tocar';
 }
 
 // Path: events.tabs
@@ -3970,6 +4255,36 @@ class Translations$bible$v2$pt extends Translations$bible$v2$fr {
 	@override late final Translations$bible$v2$aroundPage$pt aroundPage = Translations$bible$v2$aroundPage$pt.internal(_root);
 }
 
+// Path: disciples.finances
+class Translations$disciples$finances$pt extends Translations$disciples$finances$fr {
+	Translations$disciples$finances$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Finanças do mês';
+	@override String commitments({required Object list}) => 'Compromissos: ${list}';
+	@override String get budget => 'orçamento';
+	@override String get tithe => 'dízimo';
+	@override String get offering => 'oferta';
+	@override String get separator => ', ';
+}
+
+// Path: yearStory.yearWords
+class Translations$yearStory$yearWords$pt extends Translations$yearStory$yearWords$fr {
+	Translations$yearStory$yearWords$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get faithfulness => 'Fidelidade';
+	@override String get prayer => 'Oração';
+	@override String get word => 'A Palavra';
+	@override String get consecration => 'Consagração';
+	@override String get perseverance => 'Perseverança';
+	@override String get beginning => 'Um novo começo';
+}
+
 // Path: seekFirst.shield
 class Translations$seekFirst$shield$pt extends Translations$seekFirst$shield$fr {
 	Translations$seekFirst$shield$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
@@ -4042,6 +4357,430 @@ class Translations$souls$csv$pt extends Translations$souls$csv$fr {
 	@override String get stage => 'Etapa';
 	@override String get next => 'Próximo contacto';
 	@override String get notes => 'Notas';
+}
+
+// Path: finances.envelopes
+class Translations$finances$envelopes$pt extends Translations$finances$envelopes$fr {
+	Translations$finances$envelopes$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => 'Habitação';
+	@override String get food => 'Alimentação';
+	@override String get transport => 'Transporte';
+	@override String get health => 'Saúde';
+	@override String get family => 'Família';
+	@override String get education => 'Educação';
+	@override String get other => 'Outros';
+	@override String get utilities => 'Contas';
+	@override String get leisure => 'Saídas';
+}
+
+// Path: finances.kinds
+class Translations$finances$kinds$pt extends Translations$finances$kinds$fr {
+	Translations$finances$kinds$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get income => 'Rendimento';
+	@override String get tithe => 'Dízimo';
+	@override String get offering => 'Oferta';
+	@override String get expense => 'Despesa';
+	@override String get saving => 'Poupança';
+	@override String get withdrawal => 'Levantamento';
+}
+
+// Path: finances.debtSteps
+class Translations$finances$debtSteps$pt extends Translations$finances$debtSteps$fr {
+	Translations$finances$debtSteps$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get list => 'Fazer a lista de todas as minhas dívidas';
+	@override String get pray => 'Orar por cada uma';
+	@override String get repent => 'Arrepender-me do que me levou até aqui';
+	@override String get means => 'Orar pelos meios para pagar';
+	@override String get plan => 'Planear os pagamentos';
+	@override String get repay => 'Pagar uma dívida após a outra';
+}
+
+// Path: finances.report
+class Translations$finances$report$pt extends Translations$finances$report$fr {
+	Translations$finances$report$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object month}) => 'Resumo de ${month}';
+	@override String textTitle({required Object month}) => 'O meu resumo financeiro · ${month}';
+	@override String line({required Object label, required Object value}) => '${label}: ${value}';
+	@override String get given => 'Dado a Deus';
+	@override String get faithful => 'Fiel no dízimo';
+	@override String get offering => 'Oferta';
+	@override String get savings => 'Poupança';
+	@override String get debts => 'Dívidas';
+	@override String get budget => 'Orçamento cumprido';
+	@override String get yes => 'sim';
+	@override String get no => 'não';
+	@override String get noIncome => 'sem rendimentos';
+	@override String get noBudget => 'sem orçamento';
+	@override String savedYes({required Object percent}) => 'sim (${percent})';
+	@override String get debtsDown => 'a diminuir';
+	@override String get debtsSame => 'nenhum pagamento este mês';
+	@override String get noDebt => 'sem dívidas';
+	@override String get income => 'Rendimentos';
+	@override String get tithe => 'Dízimo';
+	@override String get saved => 'Poupado';
+	@override String get withAmounts => 'Incluir os montantes';
+	@override String get withAmountsHint => 'Desligado, só são partilhadas percentagens e sim ou não.';
+	@override String get share => 'Partilhar';
+	@override String get asImage => 'Como imagem';
+	@override String get asText => 'Como texto';
+	@override String get brand => 'CMFI Connect · As minhas finanças';
+	@override String closed({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} saldada',
+		other: '${n} saldadas',
+	);
+}
+
+// Path: finances.wisdom
+class Translations$finances$wisdom$pt extends Translations$finances$wisdom$fr {
+	Translations$finances$wisdom$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Sabedoria financeira';
+	@override String get intro => 'Princípios comprovados, tirados da Bíblia e de grandes autores, contados por palavras nossas: para dar com fidelidade, poupar, sair das dívidas e gerir bem.';
+	@override String get today => 'Princípio do dia';
+	@override String todayLine({required Object title}) => 'Hoje: ${title}';
+	@override late final Translations$finances$wisdom$themes$pt themes = Translations$finances$wisdom$themes$pt.internal(_root);
+	@override String inspiredBy({required Object author}) => 'Inspirado em ${author}';
+	@override String get inApp => 'Na app';
+	@override String get source => 'Versículos: João Ferreira de Almeida (Revista e Corrigida)';
+	@override List<String> get titles => [
+		'Tudo pertence a Deus',
+		'Deus em primeiro lugar',
+		'Dar com alegria',
+		'Pôr de lado logo a seguir a Deus',
+		'Uma reserva para os imprevistos',
+		'Os pequenos montantes somam-se',
+		'Dar uma missão a cada moeda',
+		'Viver abaixo das tuas possibilidades',
+		'Nenhuma dívida nova',
+		'A bola de neve',
+		'O contentamento',
+		'Ganhar, poupar, dar',
+	];
+	@override List<String> get texts => [
+		'O teu dinheiro não é teu: és tu quem o gere. O que ganhas é-te confiado por Deus, e cada despesa é uma decisão tomada em Seu nome. Geri-lo com cuidado já é adoração.',
+		'No dia em que o rendimento chega, põe primeiro o dízimo de lado, antes da renda, antes das compras. O que damos primeiro mostra em quem confiamos; o que damos do que sobra acaba muitas vezes por faltar.',
+		'Deus olha mais para o coração do que para o montante. R. G. LeTourneau, industrial americano, acabou por dar 90% dos seus rendimentos; gostava de dizer que a pá de Deus é maior do que a dele. Dá de boa vontade, como quem semeia.',
+		'O primeiro segredo de O Homem Mais Rico da Babilónia: uma parte de tudo o que ganhas deve ficar contigo. Depois de Deus, põe de lado uma parte fixa de cada rendimento antes de gastar. O que sobra é gasto; o que é posto de lado cresce.',
+		'Uma avaria, uma doença, um funeral: o imprevisto chega sempre. Pouco a pouco, põe de lado um mês de despesas, depois três. Com esta reserva, o imprevisto já não se transforma em dívida.',
+		'«Cuidado com as pequenas despesas; uma pequena fuga afunda um grande navio», escreveu Benjamin Franklin. Um café todos os dias, uma assinatura inútil… e, ao contrário, uma pequena quantia posta de lado todas as semanas. Ambas se somam.',
+		'Antes de o mês começar, dá uma missão a cada moeda: o dízimo, a poupança, a habitação, a alimentação… até nada ficar sem destino. Um orçamento não é uma prisão: é uma decisão tomada com antecedência, de cabeça fria.',
+		'A maioria das pessoas abastadas vive de forma mais simples do que se imagina: gastam menos do que ganham, durante muito tempo, sem procurar impressionar. Ajusta o teu estilo de vida não pelo dos outros, mas pelo que recebeste.',
+		'Quem pede emprestado trabalha para quem empresta. Começa por não acrescentar nenhuma dívida: nenhum empréstimo novo, nenhuma compra para pagar depois. Não se sai de um buraco cavando mais fundo.',
+		'Faz a lista das tuas dívidas da mais pequena à maior. Paga o mínimo em todas e todo o resto na mais pequena. Quando estiver saldada, junta o que lhe davas à seguinte: a bola de neve cresce, e cada vitória encoraja a próxima.',
+		'O contentamento não é ter tudo, mas estar em paz com o que Deus dá hoje. Jeremiah Burroughs chamava-lhe uma «joia rara»: liberta das compras que prometem a felicidade e protege das dívidas que a roubam.',
+		'John Wesley resumiu o uso do dinheiro em três regras: ganha tudo o que puderes, honestamente; poupa tudo o que puderes, sem desperdício; dá tudo o que puderes. O trabalho diligente alimenta as outras duas.',
+	];
+	@override List<String> get practices => [
+		'Regista cada movimento: é o teu relatório de mordomo.',
+		'Assim que registas um rendimento, aparece o dízimo a dar: dá-o antes de tudo o resto.',
+		'Regista também as tuas ofertas: contam no resumo do mês.',
+		'Define o teu objetivo de poupança em «Os meus compromissos» e regista cada quantia posta de lado como «Poupança».',
+		'Faz desta reserva a tua primeira poupança e só lhe toques numa verdadeira urgência («Levantamento»).',
+		'Olha para «Gasto» em «Entradas e saídas»: as pequenas linhas fazem as grandes somas.',
+		'No início do mês, dá um montante a cada envelope; o mês seguinte retoma-os.',
+		'Mantém «Resta este mês» acima de zero.',
+		'Em «Dívidas», marca o primeiro dos 6 passos: «Fazer a lista de todas as minhas dívidas».',
+		'Em «Dívidas», a mais pequena vem primeiro: regista cada um dos teus pagamentos.',
+		'Antes de uma compra que não está em nenhum envelope, espera um dia e ora.',
+		'Todos os meses, abre o teu resumo: dar, poupar e gastar estão na mesma página.',
+	];
+	@override List<String> get verses => [
+		'«Do SENHOR é a terra e a sua plenitude, o mundo e aqueles que nele habitam.»',
+		'«Honra ao SENHOR com a tua fazenda e com as primícias de toda a tua renda…»',
+		'«Cada um contribua segundo propôs no seu coração, não com tristeza ou por necessidade; porque Deus ama ao que dá com alegria.»',
+		'«Tesouro desejável e azeite há na casa do sábio, mas o homem insensato os devora.»',
+		'«As formigas são um povo impotente; todavia, no verão preparam a sua comida…»',
+		'«A fazenda que procede da vaidade diminuirá, mas quem a ajunta pelo trabalho terá aumento.»',
+		'«Pois qual de vós, querendo edificar uma torre, não se assenta primeiro a fazer as contas dos gastos, para ver se tem com que a acabar?»',
+		'«E disse-lhes: Acautelai-vos e guardai-vos da avareza, porque a vida de qualquer não consiste na abundância do que possui.»',
+		'«O rico domina sobre os pobres, e o que toma emprestado é servo do que empresta.»',
+		'«O ímpio toma emprestado e não paga, mas o justo se compadece e dá.»',
+		'«Mas é grande ganho a piedade com contentamento.»',
+		'«O que trabalha com mão enganosa empobrece, mas a mão dos diligentes enriquece.»',
+	];
+	@override List<String> get refs => [
+		'Salmo 24:1',
+		'Provérbios 3:9',
+		'2 Coríntios 9:7',
+		'Provérbios 21:20',
+		'Provérbios 30:25',
+		'Provérbios 13:11',
+		'Lucas 14:28',
+		'Lucas 12:15',
+		'Provérbios 22:7',
+		'Salmo 37:21',
+		'1 Timóteo 6:6',
+		'Provérbios 10:4',
+	];
+}
+
+// Path: finances.categories
+class Translations$finances$categories$pt extends Translations$finances$categories$fr {
+	Translations$finances$categories$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => 'Habitação';
+	@override String get food => 'Alimentação';
+	@override String get transport => 'Transporte';
+	@override String get utilities => 'Contas';
+	@override String get health => 'Saúde';
+	@override String get education => 'Educação e filhos';
+	@override String get family => 'Família e apoio';
+	@override String get clothing => 'Vestuário';
+	@override String get leisure => 'Saídas e lazer';
+	@override String get other => 'Outros';
+}
+
+// Path: finances.plan
+class Translations$finances$plan$pt extends Translations$finances$plan$fr {
+	Translations$finances$plan$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'O meu plano do mês';
+	@override String get noIncome => 'Regista os teus rendimentos: o teu plano preenche-se sozinho.';
+	@override String get fixed => 'fixo';
+	@override String toGive({required Object amount}) => 'A dar: ${amount}';
+	@override String get given => 'Dado';
+	@override String carried({required Object amount}) => 'dos quais ${amount} transitados';
+	@override String toSave({required Object amount}) => 'A pôr de lado: ${amount}';
+	@override String get saved => 'Posto de lado';
+	@override String get choosePercent => 'Escolher uma percentagem';
+	@override String get nothingPlanned => 'Nada previsto este mês';
+	@override String get paid => 'Pago';
+	@override String get unassigned => 'Não atribuído';
+	@override String overIncome({required Object amount}) => 'Prevês ${amount} a mais do que os teus rendimentos.';
+	@override String get advised => 'Plano aconselhado';
+	@override String get aboveBenchmark => 'Acima da referência';
+	@override String get titheToGive => 'A dar este mês';
+	@override String get planned => 'Previsto';
+	@override String get spent => 'Gasto';
+	@override String get left => 'Resta';
+	@override String note({required Object amount}) => 'Registar ${amount}';
+	@override String get noteAmount => 'Registar um montante';
+	@override String get editEnvelope => 'Editar o envelope';
+	@override String get changePercent => 'Alterar a percentagem';
+	@override String get changeMonth => 'Alterar o montante deste mês';
+	@override String get backToAuto => 'Voltar ao montante automático';
+	@override String get adjustedHint => 'Montante alterado só para este mês';
+	@override String autoHint({required Object percent}) => '${percent} dos rendimentos do mês';
+	@override String get fixedHint => 'Montante fixo todos os meses';
+	@override String get manualHint => 'Previsto à mão, mês a mês';
+	@override String get titheHint => 'Sempre um décimo dos teus rendimentos';
+	@override String get offeringTitle => 'A tua oferta';
+	@override String get savingTitle => 'A tua poupança';
+	@override String get percentLabel => 'Percentagem dos teus rendimentos';
+	@override String percentWorth({required Object amount}) => 'ou seja, ${amount} este mês';
+	@override String get percentFromGoal => 'Sugerido a partir do teu objetivo «Ofertas» do relatório';
+	@override String get percentInvalid => 'Entre 0 e 100.';
+	@override String get percentSaved => 'Percentagem guardada';
+	@override String get monthSaved => 'Montante do mês guardado';
+}
+
+// Path: finances.envelopeForm
+class Translations$finances$envelopeForm$pt extends Translations$finances$envelopeForm$fr {
+	Translations$finances$envelopeForm$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String menu({required Object name}) => 'Opções de «${name}»';
+	@override String get edit => 'Editar';
+	@override String get remove => 'Eliminar';
+	@override String get addTitle => 'Novo envelope';
+	@override String get editTitle => 'Editar o envelope';
+	@override String get nameRequired => 'Dá um nome ao envelope.';
+	@override String get category => 'Categoria';
+	@override String get suggested => 'Sugerido a partir do nome';
+	@override String get share => 'Previsto todos os meses';
+	@override String get sharePercent => '% dos rendimentos';
+	@override String get shareFixed => 'Montante fixo';
+	@override String get shareManual => 'À mão';
+	@override String get percentInvalid => 'Entre 1 e 100.';
+	@override String get amountLabel => 'Montante todos os meses';
+	@override String get manualHint => 'Escreves tu o montante previsto, mês a mês.';
+	@override String get noIncomeWorth => 'O montante seguirá os teus rendimentos todos os meses.';
+	@override String get archive => 'Eliminar o envelope';
+	@override String archiveConfirm({required Object name}) => 'Eliminar «${name}»?';
+	@override String get archiveText => 'As despesas já registadas ficam nos seus meses. Deixará de ser proposto.';
+	@override String get archived => 'Envelope eliminado';
+	@override String get saved => 'Envelope guardado';
+	@override String get pastHint => 'Os meses passados mantêm o que tinham previsto.';
+}
+
+// Path: finances.advice
+class Translations$finances$advice$pt extends Translations$finances$advice$fr {
+	Translations$finances$advice$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String benchmarkMax({required Object percent}) => 'Referência: no máximo ${percent} dos teus rendimentos.';
+	@override String benchmarkRange({required Object low, required Object high}) => 'Referência: ${low} a ${high} dos teus rendimentos.';
+	@override String benchmarkWants({required Object percent}) => 'Referência: no máximo ${percent} para todos os teus desejos (saídas, vestuário).';
+	@override String get benchmarkFood => 'Muitas vezes 10 a 15% dos rendimentos; mais quando os rendimentos são pequenos.';
+	@override String get sourceRamsey => 'Fonte: Ramsey Solutions.';
+	@override String get sourceHousing => 'Fonte: Ramsey Solutions. Acima de 30%, considera-se um agregado «sobrecarregado» (norma HUD, Estados Unidos).';
+	@override String get sourceWants => 'Fonte: a regra 50/30/20 de E. Warren e A. Warren Tyagi, «All Your Worth» (2005).';
+	@override String get sourceFood => 'Uma referência comum, sem fonte única.';
+	@override String get disclaimer => 'São referências de autores, sobretudo norte-americanos: adapta-as à tua realidade.';
+	@override String get give => 'Dar';
+	@override String get save => 'Poupar';
+	@override String get live => 'Viver';
+	@override String benchmark({required Object percent}) => 'referência ${percent}';
+	@override String needsWants({required Object needs, required Object wants}) => 'Para viver: ${needs} para as necessidades, ${wants} para os desejos (saídas, vestuário).';
+	@override String get rule503020 => 'Referência 50/30/20: 50% para as necessidades, 30% para os desejos, 20% para a poupança.';
+	@override String get rule101080 => 'Referência 10 · 10 · 80: dar 10%, poupar 10%, viver com 80%.';
+	@override String saveMore({required Object percent}) => 'Prevês poupar menos de ${percent}: mesmo um pequeno passo a mais conta.';
+	@override String get understand => 'Compreender estas referências';
+	@override String get offerTitle => 'Um plano aconselhado para os teus rendimentos?';
+	@override String get offerText => 'Os teus rendimentos repartidos pelos teus envelopes, segundo referências reconhecidas. Alteras o que quiseres antes de aplicar.';
+	@override String get offerSee => 'Ver o plano aconselhado';
+	@override String get offerLater => 'Mais tarde';
+	@override String get advisedIntro => 'Uma forma de repartir todos os rendimentos do mês. Altera o que quiseres e depois aplica.';
+	@override String get total => 'Total';
+	@override String over100({required Object percent}) => 'O total passa de 100%: retira ${percent}.';
+	@override String get apply => 'Aplicar';
+	@override String get applied => 'Plano aplicado';
+	@override String get needIncome => 'O plano aconselhado reparte os rendimentos do mês: regista primeiro os teus.';
+	@override String get noteIncome => 'Registar os meus rendimentos';
+	@override String fixedKept({required Object amount}) => 'Montante fixo mantido: ${amount}';
+	@override String percentFor({required Object name}) => 'Percentagem: ${name}';
+}
+
+// Path: finances.categoryWords
+class Translations$finances$categoryWords$pt extends Translations$finances$categoryWords$fr {
+	Translations$finances$categoryWords$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override List<String> get housing => [
+		'renda',
+		'casa',
+		'habitação',
+		'aluguer',
+		'apartamento',
+		'crédito habitação',
+		'lar',
+	];
+	@override List<String> get food => [
+		'comida',
+		'alimentação',
+		'compras',
+		'supermercado',
+		'refeição',
+		'mercado',
+		'mercearia',
+	];
+	@override List<String> get transport => [
+		'transporte',
+		'táxi',
+		'combustível',
+		'gasolina',
+		'gasóleo',
+		'bilhete',
+		'carro',
+		'passe',
+	];
+	@override List<String> get utilities => [
+		'conta',
+		'eletricidade',
+		'luz',
+		'água',
+		'telefone',
+		'internet',
+		'saldo',
+		'gás',
+	];
+	@override List<String> get health => [
+		'saúde',
+		'medicamento',
+		'hospital',
+		'farmácia',
+		'médico',
+		'consulta',
+	];
+	@override List<String> get education => [
+		'escola',
+		'propinas',
+		'educação',
+		'filho',
+		'filhos',
+		'crianças',
+		'livros',
+		'formação',
+		'estudos',
+	];
+	@override List<String> get family => [
+		'família',
+		'pais',
+		'parentes',
+		'apoio',
+		'ajuda',
+	];
+	@override List<String> get clothing => [
+		'roupa',
+		'vestuário',
+		'sapatos',
+		'calçado',
+	];
+	@override List<String> get leisure => [
+		'saída',
+		'lazer',
+		'restaurante',
+		'cinema',
+		'férias',
+		'passeio',
+		'diversão',
+	];
+}
+
+// Path: finances.export
+class Translations$finances$export$pt extends Translations$finances$export$fr {
+	Translations$finances$export$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Exportar em PDF';
+	@override String get tileText => 'Semana, mês ou ano';
+	@override String get screenTitle => 'Exportar o meu balanço';
+	@override String get week => 'Semana';
+	@override String get month => 'Mês';
+	@override String get year => 'Ano';
+	@override String get previous => 'Período anterior';
+	@override String get next => 'Período seguinte';
+	@override String get amountsHint => 'O PDF inclui sempre os teus montantes: é o teu documento.';
+	@override String get missing => 'Não foi possível ler um mês deste período. Tenta de novo quando tiveres ligação.';
+	@override String get empty => 'Nenhum movimento neste período.';
+	@override String entriesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} movimento',
+		other: '${n} movimentos',
+	);
+	@override late final Translations$finances$export$doc$pt doc = Translations$finances$export$doc$pt.internal(_root);
 }
 
 // Path: journey.groups
@@ -4251,6 +4990,52 @@ class Translations$gamification$collective$pt extends Translations$gamification$
 	);
 	@override String get noDisciples => 'O caminho também se percorre em conjunto: quando acompanhares discípulos, a caminhada deles na semana vai aparecer aqui, sem nomes.';
 	@override String get anonymous => 'Um total do grupo, sem nomes e sem classificação.';
+}
+
+// Path: invite.screen
+class Translations$invite$screen$pt extends Translations$invite$screen$fr {
+	Translations$invite$screen$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Convidar amigos';
+	@override String get discipleTitle => 'Convidar um discípulo';
+	@override String get headline => 'Traz os teus irmãos e irmãs';
+	@override String get reward => '1 mês de Premium para ti e para eles, assim que tiverem preenchido 7 relatórios no primeiro mês. Até 12 meses oferecidos por ano.';
+	@override String get discipleHeadline => 'Acompanhar um novo discípulo';
+	@override String get discipleText => 'O teu futuro discípulo inscreve-se com este link: envia-te um pedido de fazedor de discípulos, que aceitas num toque. Após a primeira semana dele, um mês de Premium para cada um.';
+	@override String get toDisciple => 'Acompanhas alguém? Envia o teu link de fazedor de discípulos';
+	@override String get shareButton => 'Partilhar o meu link';
+	@override String share({required Object link}) => 'Convido-te para o CMFI Connect, a app da comunidade para registar todos os dias a tua caminhada com Deus. Inscreve-te com o meu link: ${link}';
+	@override String discipleShare({required Object link}) => 'Convido-te para o CMFI Connect para te acompanhar na caminhada com Deus. Inscreve-te com este link e escolhe-me como fazedor de discípulos: ${link}';
+	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} pessoa convidada',
+		other: '${n} pessoas convidadas',
+	);
+	@override String active({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} fez a primeira semana',
+		other: '${n} fizeram a primeira semana',
+	);
+	@override String months({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} mês recebido este ano de ${max}',
+		other: '${n} meses recebidos este ano de ${max}',
+	);
+}
+
+// Path: invite.field
+class Translations$invite$field$pt extends Translations$invite$field$fr {
+	Translations$invite$field$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Quem te convidou?';
+	@override String get hint => 'o nome de utilizador, por exemplo paul.ngono';
+	@override String found({required Object name}) => 'Convidado por ${name}';
+	@override String get unknown => 'Nome de utilizador não encontrado';
+	@override String disciple({required Object name}) => '${name} torna-se o meu fazedor de discípulos · verá os meus relatórios';
+	@override String request({required Object name}) => '${name} vai receber o teu pedido.';
 }
 
 // Path: games.journey
@@ -4794,6 +5579,42 @@ class Translations$bible$v2$aroundPage$pt extends Translations$bible$v2$aroundPa
 	);
 	@override String get review => 'Rever';
 	@override String get learn => 'Decorar';
+}
+
+// Path: finances.wisdom.themes
+class Translations$finances$wisdom$themes$pt extends Translations$finances$wisdom$themes$fr {
+	Translations$finances$wisdom$themes$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get all => 'Todos';
+	@override String get heart => 'O coração';
+	@override String get give => 'Dar';
+	@override String get save => 'Poupar';
+	@override String get spend => 'Gastar';
+	@override String get debt => 'Dívidas';
+}
+
+// Path: finances.export.doc
+class Translations$finances$export$doc$pt extends Translations$finances$export$doc$fr {
+	Translations$finances$export$doc$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Balanço financeiro';
+	@override String get summary => 'Resumo';
+	@override String get ztf => 'Ficha ZTF · Finanças';
+	@override String get plan => 'O plano face ao realizado';
+	@override String get byEnvelope => 'Gasto por envelope';
+	@override String get savingsDebts => 'Poupança e dívidas';
+	@override String get debtsRepaid => 'Pago no período';
+	@override String get byMonth => 'Mês a mês';
+	@override String get monthColumn => 'Mês';
+	@override String get total => 'Total';
+	@override String get kind => 'Tipo';
+	@override String get detail => 'Detalhe';
 }
 
 // Path: journey.steps.firstReport
@@ -5435,6 +6256,8 @@ extension on TranslationsPt {
 			'app.tagline' => 'Crescer juntos, todos os dias.',
 			'app.languageName' => 'Português',
 			'app.shareInvite' => ({required Object url}) => 'Descarrega a app CMFI Connect: ${url}',
+			'app.shareOnApp' => ({required Object what}) => '${what} no CMFI Connect',
+			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
 			'common.retry' => 'Tentar novamente',
 			'common.cancel' => 'Cancelar',
 			'common.save' => 'Guardar',
@@ -5640,6 +6463,24 @@ extension on TranslationsPt {
 			'nav.bible' => 'Bíblia',
 			'nav.games' => 'Jogos',
 			'nav.menu' => 'Tu',
+			'globalSearch.open' => 'Pesquisar',
+			'globalSearch.hint' => 'Cântico, versículo, ensinamento…',
+			'globalSearch.tip' => 'Pesquisa em toda a app: cânticos, Bíblia, ensinamentos, documentos, eventos, motivos de oração e páginas.',
+			'globalSearch.recent' => 'Pesquisas recentes',
+			'globalSearch.clearRecent' => 'Apagar tudo',
+			'globalSearch.removeRecent' => ({required Object query}) => 'Remover «${query}»',
+			'globalSearch.all' => 'Tudo',
+			'globalSearch.kinds.pages' => 'Páginas',
+			'globalSearch.kinds.bible' => 'Bíblia',
+			'globalSearch.kinds.hymns' => 'Cânticos',
+			'globalSearch.kinds.teachings' => 'Ensinamentos',
+			'globalSearch.kinds.documents' => 'Documentos',
+			'globalSearch.kinds.events' => 'Eventos',
+			'globalSearch.kinds.prayer' => 'Motivos de oração',
+			'globalSearch.seeAll' => 'Ver tudo',
+			'globalSearch.none' => ({required Object query}) => 'Nada encontrado para «${query}».',
+			'globalSearch.offline' => 'Sem ligação: esta parte volta com a rede.',
+			'globalSearch.offlineKept' => 'Sem ligação: apenas as mensagens descarregadas.',
 			'home.greeting' => ({required Object name}) => 'Olá ${name}',
 			'home.greetingNoName' => 'Olá',
 			'home.progress' => ({required Object filled, required Object total}) => '${filled} de ${total}',
@@ -5923,6 +6764,8 @@ extension on TranslationsPt {
 			'newItem.measuresKept' => 'O que ele mede não muda: os dias já preenchidos mantêm-no.',
 			'more.title' => 'Mais',
 			'more.editProfile' => 'Editar o meu perfil',
+			_ => null,
+		} ?? switch (path) {
 			'more.community' => 'Comunidade',
 			'more.events' => 'Eventos',
 			'more.reports' => 'Relatório',
@@ -5943,8 +6786,8 @@ extension on TranslationsPt {
 			'more.logoutPendingTitle' => 'Dias ainda não enviados',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} dia guardado sem rede ainda não foi enviado. Se terminares sessão agora, ele perder-se-á.', other: '${n} dias guardados sem rede ainda não foram enviados. Se terminares sessão agora, eles perder-se-ão.', ), 
 			'more.logoutAnyway' => 'Terminar sessão',
-			_ => null,
-		} ?? switch (path) {
+			'more.logoutSyncTitle' => 'Ainda não está na tua conta',
+			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} alteração (Bíblia, meditações…) ainda não está guardada na tua conta. Será enviada da próxima vez que iniciares sessão neste telemóvel.', other: '${n} alterações (Bíblia, meditações…) ainda não estão guardadas na tua conta. Serão enviadas da próxima vez que iniciares sessão neste telemóvel.', ), 
 			'more.admin' => 'Administração',
 			'more.staff' => 'Equipa e funções',
 			'more.manageEvents' => 'Gerir os eventos',
@@ -6008,6 +6851,10 @@ extension on TranslationsPt {
 			'authorities.makeMakerText' => ({required Object name}) => '${name} será avisado.',
 			'authorities.makeMakerTextFormer' => ({required Object name, required Object former}) => '${name} será avisado. ${former} continua entre as tuas autoridades.',
 			'authorities.madeMaker' => ({required Object name}) => '${name} é agora o teu fazedor de discípulos.',
+			'authorities.financeSharing.title' => 'Partilhar o meu resumo financeiro',
+			'authorities.financeSharing.help' => ({required Object name}) => '${name} vê o resumo do teu mês em percentagens e em sim ou não: nunca um montante, uma despesa ou um credor.',
+			'authorities.financeSharing.on' => ({required Object name}) => 'O teu resumo financeiro é partilhado com ${name}.',
+			'authorities.financeSharing.off' => ({required Object name}) => '${name} já não vê o teu resumo financeiro.',
 			'members.username' => 'Nome de utilizador',
 			'members.usernameHint' => 'nome.apelido',
 			'members.usernameHelp' => 'É assim que os outros membros te vão encontrar.',
@@ -6122,6 +6969,13 @@ extension on TranslationsPt {
 			'hymns.lyrics.shareText' => 'Partilhar o texto',
 			'hymns.lyrics.copy' => 'Copiar',
 			'hymns.lyrics.reference' => ({required Object number, required Object title}) => '— Cântico ${number}, ${title}',
+			'hymns.audio.listen' => 'Ouvir este cântico',
+			'hymns.audio.pause' => 'Pausa',
+			'hymns.audio.resume' => 'Retomar',
+			'hymns.audio.stop' => 'Parar de ouvir',
+			'hymns.audio.offline' => 'Este cântico ainda não pode ser ouvido sem rede. Depois de o ouvires, fica no teu telemóvel.',
+			'hymns.audio.hasAudio' => 'Pode ser ouvido',
+			'hymns.audio.nowPlaying' => 'A tocar',
 			'comingSoon.badge' => 'Disponível em breve',
 			'comingSoon.backHome' => 'Voltar ao início',
 			'events.title' => 'Eventos',
@@ -6424,6 +7278,8 @@ extension on TranslationsPt {
 			'premium.end.dayTitle' => 'O teu Premium termina amanhã',
 			'premium.end.dayBody' => 'Prolonga-o agora para não perderes nada: o novo período junta-se ao fim.',
 			'premium.end.renewTitle' => 'O teu Premium renova-se em breve',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => 'A ${date}, um pedido de pagamento chegará ao teu telemóvel: confirma-o com o teu código PIN para continuares.',
 			'premium.nudge.title' => 'Guarda o registo da tua caminhada',
 			'premium.nudge.text' => 'O teu ano com Deus, a evolução dos teus objetivos e o widget do ecrã principal.',
@@ -6457,8 +7313,6 @@ extension on TranslationsPt {
 			'premium.welcome.statsText' => 'A sua evolução, semana após semana.',
 			'premium.welcome.offlineText' => 'Ouve as mensagens em qualquer lugar.',
 			'premium.welcome.supportText' => 'A app vive e cresce para toda a comunidade.',
-			_ => null,
-		} ?? switch (path) {
 			'homeWidget.title' => 'Hoje',
 			'homeWidget.done' => 'Feito',
 			'homeWidget.todo' => 'Por preencher',
@@ -6868,9 +7722,34 @@ extension on TranslationsPt {
 			'verses.photoN' => ({required Object n}) => 'Imagem ${n}',
 			'verses.colorN' => ({required Object n}) => 'Cor ${n}',
 			'verses.ownPhoto' => 'A tua foto',
+			'verses.youversionImages' => 'Imagens YouVersion',
+			'verses.youversionImage' => 'Imagem YouVersion',
+			'verses.youversionImageN' => ({required Object n}) => 'Imagem YouVersion ${n}',
 			'verses.style' => 'Estilo',
 			'verses.styleQuote' => 'Citação',
 			'verses.styleCard' => 'Cartão',
+			'bibleStudy.study' => 'Estudo',
+			'bibleStudy.studyOf' => ({required Object passage}) => 'Estudo · ${passage}',
+			'bibleStudy.dictionary' => 'Dicionário',
+			'bibleStudy.original' => 'Grego e hebraico',
+			'bibleStudy.dictionaryTitle' => 'Dicionário bíblico',
+			'bibleStudy.dictionaryHint' => 'Uma pessoa, um lugar, uma palavra…',
+			'bibleStudy.dictionaryTip' => 'Procura uma pessoa, um lugar ou uma palavra da Bíblia: Abraão, Jerusalém, graça…',
+			'bibleStudy.dictionaryNone' => ({required Object query}) => 'Nada no dicionário para «${query}».',
+			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Dicionário bíblico: «${word}»',
+			'bibleStudy.noEntries' => 'O dicionário não tem nenhum artigo sobre estes versículos.',
+			'bibleStudy.inEnglish' => 'Por agora, os artigos estão em inglês.',
+			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, domínio público), via Theographic Bible Metadata (CC BY-SA 4.0)',
+			'bibleStudy.hebrew' => 'Hebraico',
+			'bibleStudy.greek' => 'Grego',
+			'bibleStudy.verseIn' => ({required Object n, required Object language}) => 'Versículo ${n} · ${language}',
+			'bibleStudy.noOriginal' => 'Não há texto original para este versículo.',
+			'bibleStudy.tapWord' => 'Toca numa palavra para ver a definição.',
+			'bibleStudy.glossesInEnglish' => 'A tradução palavra a palavra e as definições estão em inglês.',
+			'bibleStudy.originalSource' => 'Texto original e análise: Berean Interlinear Bible (domínio público)',
+			'bibleStudy.strong' => ({required Object number}) => 'Strong ${number}',
+			'bibleStudy.lexiconMissing' => 'O léxico não tem nenhum artigo para esta palavra.',
+			'bibleStudy.lexiconSource' => 'Léxico: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)',
 			'bible.title' => 'Bíblia',
 			'bible.books' => 'Livros',
 			'bible.oldTestament' => 'Antigo Testamento',
@@ -6886,6 +7765,9 @@ extension on TranslationsPt {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} versículo', other: '${n} versículos', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Os ${n} primeiros versículos',
 			'bible.searchNeedsDownload' => 'Para procurares palavras em toda a Bíblia, descarrega-a. Já podes escrever uma passagem: «João 3:16».',
+			'bible.searchThemes' => 'Sobre este tema',
+			'bible.searchWords' => 'Com estas palavras',
+			'bible.searchThemesAll' => 'Ver tudo',
 			'bible.open' => ({required Object reference}) => 'Abrir ${reference}',
 			'bible.previous' => 'Capítulo anterior',
 			'bible.next' => 'Capítulo seguinte',
@@ -6910,6 +7792,8 @@ extension on TranslationsPt {
 			'bible.highlights' => 'Destacados',
 			'bible.noFavorites' => 'Toca num versículo e depois em «Adicionar a Os meus versículos» para o encontrares aqui.',
 			'bible.noHighlights' => 'Toca num versículo e depois numa cor para o destacares.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.tapHint' => 'Toca num versículo para o destacar, guardar, copiar ou partilhar.',
 			'bible.highlight' => ({required Object color}) => 'Destacar a ${color}',
 			'bible.colors.yellow' => 'amarelo',
@@ -6971,8 +7855,6 @@ extension on TranslationsPt {
 			'bible.listen.previousChapter' => 'Capítulo anterior',
 			'bible.listen.nextChapter' => 'Capítulo seguinte',
 			'bible.listen.play' => 'Ouvir',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.pause' => 'Pausa',
 			'bible.listen.creditHint' => 'Abrir o site de Trésorsonore',
 			'bible.listen.progress' => 'Progresso do capítulo',
@@ -7215,6 +8097,12 @@ extension on TranslationsPt {
 			'disciples.withGoals' => ({required Object items, required Object percent}) => '${items} · objetivos ${percent} %',
 			'disciples.noReportDay' => ({required Object date}) => '${date} · sem relatório',
 			'disciples.noReportDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} dia sem relatório', other: '${n} dias sem relatório', ), 
+			'disciples.finances.title' => 'Finanças do mês',
+			'disciples.finances.commitments' => ({required Object list}) => 'Compromissos: ${list}',
+			'disciples.finances.budget' => 'orçamento',
+			'disciples.finances.tithe' => 'dízimo',
+			'disciples.finances.offering' => 'oferta',
+			'disciples.finances.separator' => ', ',
 			'weekStory.title' => 'A tua semana com Deus',
 			'weekStory.range' => ({required Object from, required Object to}) => 'De ${from} a ${to}',
 			'weekStory.intro' => 'Revê o que viveste com o Senhor esta semana.',
@@ -7279,6 +8167,14 @@ extension on TranslationsPt {
 			'yearStory.goalsLead' => 'Os teus objetivos',
 			'yearStory.goalsReached' => 'alcançados em média',
 			'yearStory.bestMonth' => ({required Object month, required Object percent}) => 'O teu melhor mês: ${month} · ${percent}',
+			'yearStory.yearWordLead' => 'A tua palavra do ano',
+			'yearStory.yearWords.faithfulness' => 'Fidelidade',
+			'yearStory.yearWords.prayer' => 'Oração',
+			'yearStory.yearWords.word' => 'A Palavra',
+			'yearStory.yearWords.consecration' => 'Consagração',
+			'yearStory.yearWords.perseverance' => 'Perseverança',
+			'yearStory.yearWords.beginning' => 'Um novo começo',
+			'yearStory.yearWordGoals' => ({required Object percent}) => '${percent} dos teus objetivos alcançados',
 			'yearStory.summaryTitle' => 'O meu ano com Deus',
 			'yearStory.statDays' => 'dias preenchidos',
 			'yearStory.statStreak' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'dia seguido, o teu recorde', other: 'dias seguidos, o teu recorde', ), 
@@ -7410,6 +8306,8 @@ extension on TranslationsPt {
 			'biblePlan.customDays' => 'Número de dias',
 			'biblePlan.customDaysHint' => 'De 1 a 730 dias',
 			'biblePlan.endsOn' => ({required Object date}) => 'Termina a ${date}',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'O plano começa a ${date}.',
 			'biblePlan.start' => 'Começar o plano',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => 'Dia ${day} de ${total}',
@@ -7477,16 +8375,16 @@ extension on TranslationsPt {
 			'teachings.minutes' => ({required Object n}) => '${n} min',
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} h ${m}',
 			'teachings.left' => ({required Object time}) => 'Faltam ${time}',
+			'teachings.fresh' => 'Novo',
 			'teachings.nowPlaying' => 'A tocar',
 			'teachings.resume' => 'Retomar',
 			'teachings.editions' => 'Edições',
 			'teachings.allOfCategory' => 'Todas as mensagens',
 			'teachings.backToShelves' => ({required Object name}) => 'Voltar às secções de ${name}',
+			'teachings.shelvesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} secção', other: '${n} secções', ), 
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} edição', other: '${n} edições', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'Ver a mensagem de ${name}', other: 'Ver as ${n} mensagens de ${name}', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '1 outra mensagem, fora desta edição', other: '${n} outras mensagens, fora desta edição', ), 
-			_ => null,
-		} ?? switch (path) {
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'Descarregar esta mensagem', other: 'Descarregar as ${n} mensagens', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'Descarregar a mensagem que falta', other: 'Descarregar as ${n} mensagens que faltam', ), 
 			'teachings.batchTitle' => 'Guardar no teu telemóvel?',
@@ -7496,6 +8394,10 @@ extension on TranslationsPt {
 			'teachings.batchStop' => 'Parar',
 			'teachings.batchKept' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'Esta mensagem está no teu telemóvel', other: 'As ${n} mensagens estão no teu telemóvel', ), 
 			'teachings.batchRemove' => 'Remover',
+			'teachings.batchShort' => 'Descarregar',
+			'teachings.batchShortProgress' => ({required Object done, required Object total}) => '${done} / ${total}',
+			'teachings.batchOffline' => 'Sem ligação',
+			'teachings.batchBusy' => 'Já está a decorrer outra transferência',
 			'teachings.batchRemoveTitle' => 'Remover estas mensagens do telemóvel?',
 			'teachings.batchRemoveText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'Deixará de poder ser ouvida sem rede. Poderás descarregá-la de novo.', other: 'As ${n} mensagens deixarão de poder ser ouvidas sem rede. Poderás descarregá-las de novo.', ), 
 			'teachings.sizeMb' => ({required Object n}) => '${n} MB',
@@ -7532,6 +8434,7 @@ extension on TranslationsPt {
 			'meditation.kept' => 'Meditação guardada',
 			'meditation.undone' => 'Removida do teu relatório',
 			'meditation.empty' => 'As tuas meditações vão aparecer aqui.',
+			'meditation.openInBible' => 'Abrir na Bíblia',
 			'memorize.title' => 'Memorização',
 			'memorize.subtitle' => 'Guarda a Palavra no teu coração',
 			'memorize.toReview' => 'Para rever',
@@ -7658,6 +8561,432 @@ extension on TranslationsPt {
 			'souls.prayerTitle' => 'Ora por uma alma',
 			'souls.prayerBody' => 'Tira um momento para orar pela pessoa do dia.',
 			'souls.prayerChannel' => 'Oração pelas almas',
+			'finances.reminderTitle' => 'O teu balanço financeiro',
+			'finances.reminderBody' => 'O mês está a acabar: tira dois minutos para fazer o balanço diante de Deus.',
+			'finances.reminderChannel' => 'Balanço financeiro mensal',
+			'finances.title' => 'As minhas finanças',
+			'finances.moreSubtitle' => 'Dízimo, orçamento, poupança e dívidas',
+			'finances.stepOf' => ({required Object n, required Object total}) => 'Passo ${n} de ${total}',
+			'finances.next' => 'Seguinte',
+			'finances.commit' => 'Comprometo-me',
+			'finances.committed' => 'Os teus compromissos estão guardados. Que Deus te fortaleça!',
+			'finances.stepGive' => 'Dar a Deus',
+			'finances.giveIntro' => 'Devolvo a Deus o que Lhe pertence, sobre todos os meus rendimentos.',
+			'finances.tithe' => 'Dou o dízimo',
+			'finances.titheHint' => '10% de todos os meus rendimentos',
+			'finances.offering' => 'Acrescento uma oferta',
+			'finances.offeringHint' => 'Além do dízimo, conforme Deus me põe no coração',
+			'finances.verseGive' => '«Trazei todos os dízimos à casa do tesouro… e depois fazei prova de mim nisto, diz o SENHOR dos Exércitos.»',
+			'finances.verseGiveRef' => 'Malaquias 3:10',
+			'finances.stepSave' => 'Poupança',
+			'finances.saveIntro' => 'Ponho de lado uma parte de cada rendimento.',
+			'finances.hasSavings' => 'Já tenho poupanças',
+			'finances.savingsStart' => 'Montante poupado hoje',
+			'finances.savingsTarget' => 'Parte dos meus rendimentos a poupar',
+			'finances.noTarget' => 'Ainda não',
+			'finances.verseSave' => '«Tesouro desejável e azeite há na casa do sábio, mas o homem insensato os devora.»',
+			'finances.verseSaveRef' => 'Provérbios 21:20',
+			'finances.stepDebts' => 'Dívidas',
+			'finances.debtsIntro' => 'Saio das dívidas, uma após a outra, começando pela mais pequena.',
+			'finances.inDebt' => 'Neste momento tenho dívidas',
+			'finances.verseDebts' => '«A ninguém devais coisa alguma, a não ser o amor com que vos ameis uns aos outros.»',
+			'finances.verseDebtsRef' => 'Romanos 13:8',
+			'finances.stepBudget' => 'Orçamento e moeda',
+			'finances.budgetIntro' => 'Todos os meses, planeio o que vou gastar, envelope a envelope.',
+			'finances.budget' => 'Faço um orçamento todos os meses',
+			'finances.currency' => 'Moeda',
+			'finances.currencyHint' => 'Já não pode ser alterada depois de registares os primeiros montantes.',
+			'finances.invalidAmount' => 'Introduz um montante válido.',
+			'finances.envelopes.housing' => 'Habitação',
+			'finances.envelopes.food' => 'Alimentação',
+			'finances.envelopes.transport' => 'Transporte',
+			'finances.envelopes.health' => 'Saúde',
+			'finances.envelopes.family' => 'Família',
+			'finances.envelopes.education' => 'Educação',
+			'finances.envelopes.other' => 'Outros',
+			'finances.envelopes.utilities' => 'Contas',
+			'finances.envelopes.leisure' => 'Saídas',
+			'finances.percent' => ({required Object n}) => '${n}%',
+			'finances.income' => 'Rendimentos',
+			'finances.titheDue' => 'Dízimo a dar este mês',
+			'finances.titheAhead' => 'Dízimo: adiantado',
+			'finances.titheGiven' => 'Dízimo dado',
+			'finances.offeringGiven' => 'Oferta',
+			'finances.faithful' => 'Fiel no dízimo',
+			'finances.left' => ({required Object amount}) => 'Restam ${amount}',
+			'finances.over' => ({required Object amount}) => 'Excedido em ${amount}',
+			'finances.plannedTitle' => ({required Object name}) => 'Previsto para «${name}»',
+			'finances.plannedLabel' => 'Montante previsto este mês',
+			'finances.addEnvelope' => 'Adicionar um envelope',
+			'finances.envelopeName' => 'Nome do envelope',
+			'finances.savingsTitle' => 'Poupança',
+			'finances.savedThisMonth' => ({required Object percent}) => '${percent} dos teus rendimentos este mês',
+			'finances.savingsGoal' => ({required Object percent}) => 'Objetivo: ${percent}',
+			'finances.savingsBalance' => 'Total poupado',
+			'finances.entriesTitle' => 'Movimentos',
+			'finances.noEntries' => 'Nenhum movimento este mês. Toca em + para registar um rendimento, um dízimo ou uma despesa.',
+			'finances.addEntry' => 'Registar um movimento',
+			'finances.editEntry' => 'Editar o movimento',
+			'finances.amount' => 'Montante',
+			'finances.day' => 'Dia',
+			'finances.envelope' => 'Envelope',
+			'finances.note' => 'Nota (opcional)',
+			'finances.deleteEntry' => 'Eliminar',
+			'finances.deleteConfirm' => 'Eliminar este movimento?',
+			'finances.deleted' => 'Movimento eliminado',
+			'finances.added' => 'Registado!',
+			'finances.hide' => 'Ocultar os montantes',
+			'finances.show' => 'Mostrar os montantes',
+			'finances.lock' => ({required Object method}) => 'Bloquear com ${method}',
+			'finances.lockedTitle' => 'As tuas finanças estão bloqueadas',
+			'finances.unlock' => 'Desbloquear',
+			'finances.unlockReason' => 'Abrir as tuas finanças',
+			'finances.reminder' => 'Lembrete do balanço de fim de mês',
+			'finances.commitments' => 'Os meus compromissos',
+			'finances.previousMonth' => 'Mês anterior',
+			'finances.nextMonth' => 'Mês seguinte',
+			'finances.noEnvelope' => 'Adiciona primeiro um envelope.',
+			'finances.kinds.income' => 'Rendimento',
+			'finances.kinds.tithe' => 'Dízimo',
+			'finances.kinds.offering' => 'Oferta',
+			'finances.kinds.expense' => 'Despesa',
+			'finances.kinds.saving' => 'Poupança',
+			'finances.kinds.withdrawal' => 'Levantamento',
+			'finances.debtsTitle' => 'Dívidas',
+			'finances.debtsLeft' => 'Falta pagar',
+			'finances.nextDebt' => ({required Object name}) => 'A seguir a pagar: ${name}',
+			'finances.noDebts' => 'Nenhuma dívida registada. Que Deus te guarde livre!',
+			'finances.addDebt' => 'Adicionar uma dívida',
+			'finances.editDebt' => 'Editar a dívida',
+			'finances.creditor' => 'Devido a',
+			'finances.debtAmount' => 'Montante emprestado',
+			'finances.startedOn' => 'Desde',
+			'finances.dueOn' => 'Pagar até',
+			'finances.noDueOn' => 'Sem data',
+			'finances.debtNote' => 'Nota (opcional)',
+			'finances.deleteDebt' => 'Eliminar a dívida',
+			'finances.deleteDebtConfirm' => 'Eliminar esta dívida e os seus pagamentos?',
+			'finances.debtSaved' => 'Dívida guardada',
+			'finances.pay' => 'Registar um pagamento',
+			'finances.payTitle' => ({required Object name}) => 'Pagamento a ${name}',
+			'finances.payLabel' => 'Montante pago',
+			'finances.paid' => ({required Object paid, required Object amount}) => '${paid} pagos de ${amount}',
+			'finances.debtLeft' => ({required Object amount}) => 'Restam ${amount}',
+			'finances.dueBy' => ({required Object date}) => 'Até ${date}',
+			'finances.closedDebts' => ({required Object n}) => 'Saldadas (${n})',
+			'finances.debtClosed' => 'Dívida saldada! Glória a Deus 🎉',
+			'finances.tooLarge' => 'É mais do que o que falta pagar.',
+			'finances.stepsTitle' => 'Os 6 passos para sair das dívidas',
+			'finances.stepsDone' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} de 6 passos', other: '${n} de 6 passos', ), 
+			'finances.debtSteps.list' => 'Fazer a lista de todas as minhas dívidas',
+			'finances.debtSteps.pray' => 'Orar por cada uma',
+			'finances.debtSteps.repent' => 'Arrepender-me do que me levou até aqui',
+			'finances.debtSteps.means' => 'Orar pelos meios para pagar',
+			'finances.debtSteps.plan' => 'Planear os pagamentos',
+			'finances.debtSteps.repay' => 'Pagar uma dívida após a outra',
+			'finances.flowTitle' => 'Entradas e saídas',
+			'finances.flowIn' => 'Entradas',
+			'finances.flowOut' => 'Saídas',
+			'finances.flowGiven' => 'Dado a Deus',
+			'finances.flowSpent' => 'Gasto',
+			'finances.flowSaved' => 'Posto de lado',
+			'finances.flowBalance' => 'Resta este mês',
+			'finances.flowOver' => 'Este mês saiu mais do que entrou.',
+			'finances.flowPlanned' => ({required Object amount}) => 'de ${amount} previstos',
+			'finances.flowPlanHint' => 'O teu plano reserva montantes mas não regista nada: toca numa linha de «O meu plano do mês» para registar o que deste, gastaste ou puseste de lado.',
+			'finances.flowTrend' => 'Últimos meses',
+			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: entradas ${incoming}, saídas ${outgoing}',
+			'finances.titheDoneTitle' => 'Dízimo dado por inteiro!',
+			'finances.amen' => 'Ámen',
+			'finances.report.title' => ({required Object month}) => 'Resumo de ${month}',
+			'finances.report.textTitle' => ({required Object month}) => 'O meu resumo financeiro · ${month}',
+			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
+			'finances.report.given' => 'Dado a Deus',
+			'finances.report.faithful' => 'Fiel no dízimo',
+			'finances.report.offering' => 'Oferta',
+			'finances.report.savings' => 'Poupança',
+			'finances.report.debts' => 'Dívidas',
+			'finances.report.budget' => 'Orçamento cumprido',
+			'finances.report.yes' => 'sim',
+			'finances.report.no' => 'não',
+			'finances.report.noIncome' => 'sem rendimentos',
+			'finances.report.noBudget' => 'sem orçamento',
+			'finances.report.savedYes' => ({required Object percent}) => 'sim (${percent})',
+			'finances.report.debtsDown' => 'a diminuir',
+			'finances.report.debtsSame' => 'nenhum pagamento este mês',
+			'finances.report.noDebt' => 'sem dívidas',
+			'finances.report.income' => 'Rendimentos',
+			'finances.report.tithe' => 'Dízimo',
+			'finances.report.saved' => 'Poupado',
+			'finances.report.withAmounts' => 'Incluir os montantes',
+			'finances.report.withAmountsHint' => 'Desligado, só são partilhadas percentagens e sim ou não.',
+			'finances.report.share' => 'Partilhar',
+			'finances.report.asImage' => 'Como imagem',
+			'finances.report.asText' => 'Como texto',
+			'finances.report.brand' => 'CMFI Connect · As minhas finanças',
+			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} saldada', other: '${n} saldadas', ), 
+			'finances.seeReport' => 'Ver o resumo do mês',
+			'finances.wisdom.title' => 'Sabedoria financeira',
+			'finances.wisdom.intro' => 'Princípios comprovados, tirados da Bíblia e de grandes autores, contados por palavras nossas: para dar com fidelidade, poupar, sair das dívidas e gerir bem.',
+			'finances.wisdom.today' => 'Princípio do dia',
+			'finances.wisdom.todayLine' => ({required Object title}) => 'Hoje: ${title}',
+			'finances.wisdom.themes.all' => 'Todos',
+			'finances.wisdom.themes.heart' => 'O coração',
+			'finances.wisdom.themes.give' => 'Dar',
+			'finances.wisdom.themes.save' => 'Poupar',
+			'finances.wisdom.themes.spend' => 'Gastar',
+			'finances.wisdom.themes.debt' => 'Dívidas',
+			'finances.wisdom.inspiredBy' => ({required Object author}) => 'Inspirado em ${author}',
+			'finances.wisdom.inApp' => 'Na app',
+			'finances.wisdom.source' => 'Versículos: João Ferreira de Almeida (Revista e Corrigida)',
+			'finances.wisdom.titles.0' => 'Tudo pertence a Deus',
+			'finances.wisdom.titles.1' => 'Deus em primeiro lugar',
+			'finances.wisdom.titles.2' => 'Dar com alegria',
+			'finances.wisdom.titles.3' => 'Pôr de lado logo a seguir a Deus',
+			'finances.wisdom.titles.4' => 'Uma reserva para os imprevistos',
+			'finances.wisdom.titles.5' => 'Os pequenos montantes somam-se',
+			'finances.wisdom.titles.6' => 'Dar uma missão a cada moeda',
+			'finances.wisdom.titles.7' => 'Viver abaixo das tuas possibilidades',
+			'finances.wisdom.titles.8' => 'Nenhuma dívida nova',
+			'finances.wisdom.titles.9' => 'A bola de neve',
+			'finances.wisdom.titles.10' => 'O contentamento',
+			'finances.wisdom.titles.11' => 'Ganhar, poupar, dar',
+			'finances.wisdom.texts.0' => 'O teu dinheiro não é teu: és tu quem o gere. O que ganhas é-te confiado por Deus, e cada despesa é uma decisão tomada em Seu nome. Geri-lo com cuidado já é adoração.',
+			'finances.wisdom.texts.1' => 'No dia em que o rendimento chega, põe primeiro o dízimo de lado, antes da renda, antes das compras. O que damos primeiro mostra em quem confiamos; o que damos do que sobra acaba muitas vezes por faltar.',
+			'finances.wisdom.texts.2' => 'Deus olha mais para o coração do que para o montante. R. G. LeTourneau, industrial americano, acabou por dar 90% dos seus rendimentos; gostava de dizer que a pá de Deus é maior do que a dele. Dá de boa vontade, como quem semeia.',
+			'finances.wisdom.texts.3' => 'O primeiro segredo de O Homem Mais Rico da Babilónia: uma parte de tudo o que ganhas deve ficar contigo. Depois de Deus, põe de lado uma parte fixa de cada rendimento antes de gastar. O que sobra é gasto; o que é posto de lado cresce.',
+			'finances.wisdom.texts.4' => 'Uma avaria, uma doença, um funeral: o imprevisto chega sempre. Pouco a pouco, põe de lado um mês de despesas, depois três. Com esta reserva, o imprevisto já não se transforma em dívida.',
+			'finances.wisdom.texts.5' => '«Cuidado com as pequenas despesas; uma pequena fuga afunda um grande navio», escreveu Benjamin Franklin. Um café todos os dias, uma assinatura inútil… e, ao contrário, uma pequena quantia posta de lado todas as semanas. Ambas se somam.',
+			'finances.wisdom.texts.6' => 'Antes de o mês começar, dá uma missão a cada moeda: o dízimo, a poupança, a habitação, a alimentação… até nada ficar sem destino. Um orçamento não é uma prisão: é uma decisão tomada com antecedência, de cabeça fria.',
+			'finances.wisdom.texts.7' => 'A maioria das pessoas abastadas vive de forma mais simples do que se imagina: gastam menos do que ganham, durante muito tempo, sem procurar impressionar. Ajusta o teu estilo de vida não pelo dos outros, mas pelo que recebeste.',
+			'finances.wisdom.texts.8' => 'Quem pede emprestado trabalha para quem empresta. Começa por não acrescentar nenhuma dívida: nenhum empréstimo novo, nenhuma compra para pagar depois. Não se sai de um buraco cavando mais fundo.',
+			'finances.wisdom.texts.9' => 'Faz a lista das tuas dívidas da mais pequena à maior. Paga o mínimo em todas e todo o resto na mais pequena. Quando estiver saldada, junta o que lhe davas à seguinte: a bola de neve cresce, e cada vitória encoraja a próxima.',
+			'finances.wisdom.texts.10' => 'O contentamento não é ter tudo, mas estar em paz com o que Deus dá hoje. Jeremiah Burroughs chamava-lhe uma «joia rara»: liberta das compras que prometem a felicidade e protege das dívidas que a roubam.',
+			'finances.wisdom.texts.11' => 'John Wesley resumiu o uso do dinheiro em três regras: ganha tudo o que puderes, honestamente; poupa tudo o que puderes, sem desperdício; dá tudo o que puderes. O trabalho diligente alimenta as outras duas.',
+			'finances.wisdom.practices.0' => 'Regista cada movimento: é o teu relatório de mordomo.',
+			'finances.wisdom.practices.1' => 'Assim que registas um rendimento, aparece o dízimo a dar: dá-o antes de tudo o resto.',
+			'finances.wisdom.practices.2' => 'Regista também as tuas ofertas: contam no resumo do mês.',
+			'finances.wisdom.practices.3' => 'Define o teu objetivo de poupança em «Os meus compromissos» e regista cada quantia posta de lado como «Poupança».',
+			'finances.wisdom.practices.4' => 'Faz desta reserva a tua primeira poupança e só lhe toques numa verdadeira urgência («Levantamento»).',
+			'finances.wisdom.practices.5' => 'Olha para «Gasto» em «Entradas e saídas»: as pequenas linhas fazem as grandes somas.',
+			'finances.wisdom.practices.6' => 'No início do mês, dá um montante a cada envelope; o mês seguinte retoma-os.',
+			'finances.wisdom.practices.7' => 'Mantém «Resta este mês» acima de zero.',
+			'finances.wisdom.practices.8' => 'Em «Dívidas», marca o primeiro dos 6 passos: «Fazer a lista de todas as minhas dívidas».',
+			'finances.wisdom.practices.9' => 'Em «Dívidas», a mais pequena vem primeiro: regista cada um dos teus pagamentos.',
+			'finances.wisdom.practices.10' => 'Antes de uma compra que não está em nenhum envelope, espera um dia e ora.',
+			'finances.wisdom.practices.11' => 'Todos os meses, abre o teu resumo: dar, poupar e gastar estão na mesma página.',
+			'finances.wisdom.verses.0' => '«Do SENHOR é a terra e a sua plenitude, o mundo e aqueles que nele habitam.»',
+			'finances.wisdom.verses.1' => '«Honra ao SENHOR com a tua fazenda e com as primícias de toda a tua renda…»',
+			'finances.wisdom.verses.2' => '«Cada um contribua segundo propôs no seu coração, não com tristeza ou por necessidade; porque Deus ama ao que dá com alegria.»',
+			'finances.wisdom.verses.3' => '«Tesouro desejável e azeite há na casa do sábio, mas o homem insensato os devora.»',
+			'finances.wisdom.verses.4' => '«As formigas são um povo impotente; todavia, no verão preparam a sua comida…»',
+			'finances.wisdom.verses.5' => '«A fazenda que procede da vaidade diminuirá, mas quem a ajunta pelo trabalho terá aumento.»',
+			'finances.wisdom.verses.6' => '«Pois qual de vós, querendo edificar uma torre, não se assenta primeiro a fazer as contas dos gastos, para ver se tem com que a acabar?»',
+			'finances.wisdom.verses.7' => '«E disse-lhes: Acautelai-vos e guardai-vos da avareza, porque a vida de qualquer não consiste na abundância do que possui.»',
+			'finances.wisdom.verses.8' => '«O rico domina sobre os pobres, e o que toma emprestado é servo do que empresta.»',
+			'finances.wisdom.verses.9' => '«O ímpio toma emprestado e não paga, mas o justo se compadece e dá.»',
+			'finances.wisdom.verses.10' => '«Mas é grande ganho a piedade com contentamento.»',
+			'finances.wisdom.verses.11' => '«O que trabalha com mão enganosa empobrece, mas a mão dos diligentes enriquece.»',
+			'finances.wisdom.refs.0' => 'Salmo 24:1',
+			'finances.wisdom.refs.1' => 'Provérbios 3:9',
+			'finances.wisdom.refs.2' => '2 Coríntios 9:7',
+			'finances.wisdom.refs.3' => 'Provérbios 21:20',
+			'finances.wisdom.refs.4' => 'Provérbios 30:25',
+			'finances.wisdom.refs.5' => 'Provérbios 13:11',
+			'finances.wisdom.refs.6' => 'Lucas 14:28',
+			'finances.wisdom.refs.7' => 'Lucas 12:15',
+			'finances.wisdom.refs.8' => 'Provérbios 22:7',
+			'finances.wisdom.refs.9' => 'Salmo 37:21',
+			'finances.wisdom.refs.10' => '1 Timóteo 6:6',
+			'finances.wisdom.refs.11' => 'Provérbios 10:4',
+			'finances.categories.housing' => 'Habitação',
+			'finances.categories.food' => 'Alimentação',
+			'finances.categories.transport' => 'Transporte',
+			'finances.categories.utilities' => 'Contas',
+			'finances.categories.health' => 'Saúde',
+			'finances.categories.education' => 'Educação e filhos',
+			'finances.categories.family' => 'Família e apoio',
+			'finances.categories.clothing' => 'Vestuário',
+			'finances.categories.leisure' => 'Saídas e lazer',
+			'finances.categories.other' => 'Outros',
+			'finances.plan.title' => 'O meu plano do mês',
+			'finances.plan.noIncome' => 'Regista os teus rendimentos: o teu plano preenche-se sozinho.',
+			'finances.plan.fixed' => 'fixo',
+			'finances.plan.toGive' => ({required Object amount}) => 'A dar: ${amount}',
+			'finances.plan.given' => 'Dado',
+			'finances.plan.carried' => ({required Object amount}) => 'dos quais ${amount} transitados',
+			'finances.plan.toSave' => ({required Object amount}) => 'A pôr de lado: ${amount}',
+			'finances.plan.saved' => 'Posto de lado',
+			'finances.plan.choosePercent' => 'Escolher uma percentagem',
+			'finances.plan.nothingPlanned' => 'Nada previsto este mês',
+			'finances.plan.paid' => 'Pago',
+			_ => null,
+		} ?? switch (path) {
+			'finances.plan.unassigned' => 'Não atribuído',
+			'finances.plan.overIncome' => ({required Object amount}) => 'Prevês ${amount} a mais do que os teus rendimentos.',
+			'finances.plan.advised' => 'Plano aconselhado',
+			'finances.plan.aboveBenchmark' => 'Acima da referência',
+			'finances.plan.titheToGive' => 'A dar este mês',
+			'finances.plan.planned' => 'Previsto',
+			'finances.plan.spent' => 'Gasto',
+			'finances.plan.left' => 'Resta',
+			'finances.plan.note' => ({required Object amount}) => 'Registar ${amount}',
+			'finances.plan.noteAmount' => 'Registar um montante',
+			'finances.plan.editEnvelope' => 'Editar o envelope',
+			'finances.plan.changePercent' => 'Alterar a percentagem',
+			'finances.plan.changeMonth' => 'Alterar o montante deste mês',
+			'finances.plan.backToAuto' => 'Voltar ao montante automático',
+			'finances.plan.adjustedHint' => 'Montante alterado só para este mês',
+			'finances.plan.autoHint' => ({required Object percent}) => '${percent} dos rendimentos do mês',
+			'finances.plan.fixedHint' => 'Montante fixo todos os meses',
+			'finances.plan.manualHint' => 'Previsto à mão, mês a mês',
+			'finances.plan.titheHint' => 'Sempre um décimo dos teus rendimentos',
+			'finances.plan.offeringTitle' => 'A tua oferta',
+			'finances.plan.savingTitle' => 'A tua poupança',
+			'finances.plan.percentLabel' => 'Percentagem dos teus rendimentos',
+			'finances.plan.percentWorth' => ({required Object amount}) => 'ou seja, ${amount} este mês',
+			'finances.plan.percentFromGoal' => 'Sugerido a partir do teu objetivo «Ofertas» do relatório',
+			'finances.plan.percentInvalid' => 'Entre 0 e 100.',
+			'finances.plan.percentSaved' => 'Percentagem guardada',
+			'finances.plan.monthSaved' => 'Montante do mês guardado',
+			'finances.envelopeForm.menu' => ({required Object name}) => 'Opções de «${name}»',
+			'finances.envelopeForm.edit' => 'Editar',
+			'finances.envelopeForm.remove' => 'Eliminar',
+			'finances.envelopeForm.addTitle' => 'Novo envelope',
+			'finances.envelopeForm.editTitle' => 'Editar o envelope',
+			'finances.envelopeForm.nameRequired' => 'Dá um nome ao envelope.',
+			'finances.envelopeForm.category' => 'Categoria',
+			'finances.envelopeForm.suggested' => 'Sugerido a partir do nome',
+			'finances.envelopeForm.share' => 'Previsto todos os meses',
+			'finances.envelopeForm.sharePercent' => '% dos rendimentos',
+			'finances.envelopeForm.shareFixed' => 'Montante fixo',
+			'finances.envelopeForm.shareManual' => 'À mão',
+			'finances.envelopeForm.percentInvalid' => 'Entre 1 e 100.',
+			'finances.envelopeForm.amountLabel' => 'Montante todos os meses',
+			'finances.envelopeForm.manualHint' => 'Escreves tu o montante previsto, mês a mês.',
+			'finances.envelopeForm.noIncomeWorth' => 'O montante seguirá os teus rendimentos todos os meses.',
+			'finances.envelopeForm.archive' => 'Eliminar o envelope',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => 'Eliminar «${name}»?',
+			'finances.envelopeForm.archiveText' => 'As despesas já registadas ficam nos seus meses. Deixará de ser proposto.',
+			'finances.envelopeForm.archived' => 'Envelope eliminado',
+			'finances.envelopeForm.saved' => 'Envelope guardado',
+			'finances.envelopeForm.pastHint' => 'Os meses passados mantêm o que tinham previsto.',
+			'finances.advice.benchmarkMax' => ({required Object percent}) => 'Referência: no máximo ${percent} dos teus rendimentos.',
+			'finances.advice.benchmarkRange' => ({required Object low, required Object high}) => 'Referência: ${low} a ${high} dos teus rendimentos.',
+			'finances.advice.benchmarkWants' => ({required Object percent}) => 'Referência: no máximo ${percent} para todos os teus desejos (saídas, vestuário).',
+			'finances.advice.benchmarkFood' => 'Muitas vezes 10 a 15% dos rendimentos; mais quando os rendimentos são pequenos.',
+			'finances.advice.sourceRamsey' => 'Fonte: Ramsey Solutions.',
+			'finances.advice.sourceHousing' => 'Fonte: Ramsey Solutions. Acima de 30%, considera-se um agregado «sobrecarregado» (norma HUD, Estados Unidos).',
+			'finances.advice.sourceWants' => 'Fonte: a regra 50/30/20 de E. Warren e A. Warren Tyagi, «All Your Worth» (2005).',
+			'finances.advice.sourceFood' => 'Uma referência comum, sem fonte única.',
+			'finances.advice.disclaimer' => 'São referências de autores, sobretudo norte-americanos: adapta-as à tua realidade.',
+			'finances.advice.give' => 'Dar',
+			'finances.advice.save' => 'Poupar',
+			'finances.advice.live' => 'Viver',
+			'finances.advice.benchmark' => ({required Object percent}) => 'referência ${percent}',
+			'finances.advice.needsWants' => ({required Object needs, required Object wants}) => 'Para viver: ${needs} para as necessidades, ${wants} para os desejos (saídas, vestuário).',
+			'finances.advice.rule503020' => 'Referência 50/30/20: 50% para as necessidades, 30% para os desejos, 20% para a poupança.',
+			'finances.advice.rule101080' => 'Referência 10 · 10 · 80: dar 10%, poupar 10%, viver com 80%.',
+			'finances.advice.saveMore' => ({required Object percent}) => 'Prevês poupar menos de ${percent}: mesmo um pequeno passo a mais conta.',
+			'finances.advice.understand' => 'Compreender estas referências',
+			'finances.advice.offerTitle' => 'Um plano aconselhado para os teus rendimentos?',
+			'finances.advice.offerText' => 'Os teus rendimentos repartidos pelos teus envelopes, segundo referências reconhecidas. Alteras o que quiseres antes de aplicar.',
+			'finances.advice.offerSee' => 'Ver o plano aconselhado',
+			'finances.advice.offerLater' => 'Mais tarde',
+			'finances.advice.advisedIntro' => 'Uma forma de repartir todos os rendimentos do mês. Altera o que quiseres e depois aplica.',
+			'finances.advice.total' => 'Total',
+			'finances.advice.over100' => ({required Object percent}) => 'O total passa de 100%: retira ${percent}.',
+			'finances.advice.apply' => 'Aplicar',
+			'finances.advice.applied' => 'Plano aplicado',
+			'finances.advice.needIncome' => 'O plano aconselhado reparte os rendimentos do mês: regista primeiro os teus.',
+			'finances.advice.noteIncome' => 'Registar os meus rendimentos',
+			'finances.advice.fixedKept' => ({required Object amount}) => 'Montante fixo mantido: ${amount}',
+			'finances.advice.percentFor' => ({required Object name}) => 'Percentagem: ${name}',
+			'finances.categoryWords.housing.0' => 'renda',
+			'finances.categoryWords.housing.1' => 'casa',
+			'finances.categoryWords.housing.2' => 'habitação',
+			'finances.categoryWords.housing.3' => 'aluguer',
+			'finances.categoryWords.housing.4' => 'apartamento',
+			'finances.categoryWords.housing.5' => 'crédito habitação',
+			'finances.categoryWords.housing.6' => 'lar',
+			'finances.categoryWords.food.0' => 'comida',
+			'finances.categoryWords.food.1' => 'alimentação',
+			'finances.categoryWords.food.2' => 'compras',
+			'finances.categoryWords.food.3' => 'supermercado',
+			'finances.categoryWords.food.4' => 'refeição',
+			'finances.categoryWords.food.5' => 'mercado',
+			'finances.categoryWords.food.6' => 'mercearia',
+			'finances.categoryWords.transport.0' => 'transporte',
+			'finances.categoryWords.transport.1' => 'táxi',
+			'finances.categoryWords.transport.2' => 'combustível',
+			'finances.categoryWords.transport.3' => 'gasolina',
+			'finances.categoryWords.transport.4' => 'gasóleo',
+			'finances.categoryWords.transport.5' => 'bilhete',
+			'finances.categoryWords.transport.6' => 'carro',
+			'finances.categoryWords.transport.7' => 'passe',
+			'finances.categoryWords.utilities.0' => 'conta',
+			'finances.categoryWords.utilities.1' => 'eletricidade',
+			'finances.categoryWords.utilities.2' => 'luz',
+			'finances.categoryWords.utilities.3' => 'água',
+			'finances.categoryWords.utilities.4' => 'telefone',
+			'finances.categoryWords.utilities.5' => 'internet',
+			'finances.categoryWords.utilities.6' => 'saldo',
+			'finances.categoryWords.utilities.7' => 'gás',
+			'finances.categoryWords.health.0' => 'saúde',
+			'finances.categoryWords.health.1' => 'medicamento',
+			'finances.categoryWords.health.2' => 'hospital',
+			'finances.categoryWords.health.3' => 'farmácia',
+			'finances.categoryWords.health.4' => 'médico',
+			'finances.categoryWords.health.5' => 'consulta',
+			'finances.categoryWords.education.0' => 'escola',
+			'finances.categoryWords.education.1' => 'propinas',
+			'finances.categoryWords.education.2' => 'educação',
+			'finances.categoryWords.education.3' => 'filho',
+			'finances.categoryWords.education.4' => 'filhos',
+			'finances.categoryWords.education.5' => 'crianças',
+			'finances.categoryWords.education.6' => 'livros',
+			'finances.categoryWords.education.7' => 'formação',
+			'finances.categoryWords.education.8' => 'estudos',
+			'finances.categoryWords.family.0' => 'família',
+			'finances.categoryWords.family.1' => 'pais',
+			'finances.categoryWords.family.2' => 'parentes',
+			'finances.categoryWords.family.3' => 'apoio',
+			'finances.categoryWords.family.4' => 'ajuda',
+			'finances.categoryWords.clothing.0' => 'roupa',
+			'finances.categoryWords.clothing.1' => 'vestuário',
+			'finances.categoryWords.clothing.2' => 'sapatos',
+			'finances.categoryWords.clothing.3' => 'calçado',
+			'finances.categoryWords.leisure.0' => 'saída',
+			'finances.categoryWords.leisure.1' => 'lazer',
+			'finances.categoryWords.leisure.2' => 'restaurante',
+			'finances.categoryWords.leisure.3' => 'cinema',
+			'finances.categoryWords.leisure.4' => 'férias',
+			'finances.categoryWords.leisure.5' => 'passeio',
+			'finances.categoryWords.leisure.6' => 'diversão',
+			'finances.export.title' => 'Exportar em PDF',
+			'finances.export.tileText' => 'Semana, mês ou ano',
+			'finances.export.screenTitle' => 'Exportar o meu balanço',
+			'finances.export.week' => 'Semana',
+			'finances.export.month' => 'Mês',
+			'finances.export.year' => 'Ano',
+			'finances.export.previous' => 'Período anterior',
+			'finances.export.next' => 'Período seguinte',
+			'finances.export.amountsHint' => 'O PDF inclui sempre os teus montantes: é o teu documento.',
+			'finances.export.missing' => 'Não foi possível ler um mês deste período. Tenta de novo quando tiveres ligação.',
+			'finances.export.empty' => 'Nenhum movimento neste período.',
+			'finances.export.entriesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} movimento', other: '${n} movimentos', ), 
+			'finances.export.doc.title' => 'Balanço financeiro',
+			'finances.export.doc.summary' => 'Resumo',
+			'finances.export.doc.ztf' => 'Ficha ZTF · Finanças',
+			'finances.export.doc.plan' => 'O plano face ao realizado',
+			'finances.export.doc.byEnvelope' => 'Gasto por envelope',
+			'finances.export.doc.savingsDebts' => 'Poupança e dívidas',
+			'finances.export.doc.debtsRepaid' => 'Pago no período',
+			'finances.export.doc.byMonth' => 'Mês a mês',
+			'finances.export.doc.monthColumn' => 'Mês',
+			'finances.export.doc.total' => 'Total',
+			'finances.export.doc.kind' => 'Tipo',
+			'finances.export.doc.detail' => 'Detalhe',
 			'fasts.title' => 'Os meus jejuns',
 			'fasts.intro' => 'Separa-te para Deus: escolhe o teu jejum e aquilo pelo qual jejuas. Cada dia cumprido conta no teu relatório.',
 			'fasts.moreSubtitle' => 'Jejum completo ou parcial, contado cada dia',
@@ -7843,6 +9172,29 @@ extension on TranslationsPt {
 			'me.nextStep' => ({required Object name}) => 'próxima: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} a recontactar',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} pessoa', other: '${n} pessoas', ), 
+			'invite.menuTitle' => 'Convidar amigos',
+			'invite.menuSubtitle' => '1 mês de Premium para cada um após a primeira semana deles',
+			'invite.renameWarning' => 'Se o alterares, os links de convite que já enviaste deixarão de funcionar.',
+			'invite.screen.title' => 'Convidar amigos',
+			'invite.screen.discipleTitle' => 'Convidar um discípulo',
+			'invite.screen.headline' => 'Traz os teus irmãos e irmãs',
+			'invite.screen.reward' => '1 mês de Premium para ti e para eles, assim que tiverem preenchido 7 relatórios no primeiro mês. Até 12 meses oferecidos por ano.',
+			'invite.screen.discipleHeadline' => 'Acompanhar um novo discípulo',
+			'invite.screen.discipleText' => 'O teu futuro discípulo inscreve-se com este link: envia-te um pedido de fazedor de discípulos, que aceitas num toque. Após a primeira semana dele, um mês de Premium para cada um.',
+			'invite.screen.toDisciple' => 'Acompanhas alguém? Envia o teu link de fazedor de discípulos',
+			'invite.screen.shareButton' => 'Partilhar o meu link',
+			'invite.screen.share' => ({required Object link}) => 'Convido-te para o CMFI Connect, a app da comunidade para registar todos os dias a tua caminhada com Deus. Inscreve-te com o meu link: ${link}',
+			'invite.screen.discipleShare' => ({required Object link}) => 'Convido-te para o CMFI Connect para te acompanhar na caminhada com Deus. Inscreve-te com este link e escolhe-me como fazedor de discípulos: ${link}',
+			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} pessoa convidada', other: '${n} pessoas convidadas', ), 
+			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} fez a primeira semana', other: '${n} fizeram a primeira semana', ), 
+			'invite.screen.months' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} mês recebido este ano de ${max}', other: '${n} meses recebidos este ano de ${max}', ), 
+			'invite.field.label' => 'Quem te convidou?',
+			'invite.field.hint' => 'o nome de utilizador, por exemplo paul.ngono',
+			'invite.field.found' => ({required Object name}) => 'Convidado por ${name}',
+			'invite.field.unknown' => 'Nome de utilizador não encontrado',
+			'invite.field.disciple' => ({required Object name}) => '${name} torna-se o meu fazedor de discípulos · verá os meus relatórios',
+			'invite.field.request' => ({required Object name}) => '${name} vai receber o teu pedido.',
+			'invite.alreadyMember' => 'Já tens uma conta: este convite é para novos membros.',
 			'settings.analytics' => 'Ajudar a melhorar a app',
 			'settings.analyticsText' => 'Estatísticas de utilização, sem o teu nome, o teu número nem o que escreves',
 			'settings.title' => 'Definições',
@@ -7982,6 +9334,8 @@ extension on TranslationsPt {
 			'games.flightText' => 'Bónus: apanha as palavras de um versículo pela ordem',
 			'games.flightHint' => 'Toca acima ou abaixo da Zoé para a fazer voar e apanha as palavras pela ordem.',
 			'games.flightWon' => 'Versículo gravado!',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightLost' => 'A Zoé perdeu os corações',
 			'games.flightLostText' => 'Não faz mal: o versículo espera por ti. Recomeça!',
 			'games.flightAgain' => 'Recomeçar',
@@ -7999,8 +9353,6 @@ extension on TranslationsPt {
 			'games.journey.places.6' => 'O tabernáculo',
 			'games.journey.places.7' => 'Cades',
 			'games.journey.places.8' => 'As planícies de Moabe',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.9' => 'O Jordão',
 			'games.journey.places.10' => 'Jericó',
 			'games.journey.places.11' => 'Canaã',

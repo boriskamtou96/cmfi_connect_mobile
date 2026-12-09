@@ -47,6 +47,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$ja auth = _Translations$auth$ja._(_root);
 	@override late final _Translations$countries$ja countries = _Translations$countries$ja._(_root);
 	@override late final _Translations$nav$ja nav = _Translations$nav$ja._(_root);
+	@override late final _Translations$globalSearch$ja globalSearch = _Translations$globalSearch$ja._(_root);
 	@override late final _Translations$home$ja home = _Translations$home$ja._(_root);
 	@override late final _Translations$reports$ja reports = _Translations$reports$ja._(_root);
 	@override late final _Translations$reminder$ja reminder = _Translations$reminder$ja._(_root);
@@ -70,6 +71,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shortcuts$ja shortcuts = _Translations$shortcuts$ja._(_root);
 	@override late final _Translations$blocking$ja blocking = _Translations$blocking$ja._(_root);
 	@override late final _Translations$verses$ja verses = _Translations$verses$ja._(_root);
+	@override late final _Translations$bibleStudy$ja bibleStudy = _Translations$bibleStudy$ja._(_root);
 	@override late final _Translations$bible$ja bible = _Translations$bible$ja._(_root);
 	@override late final _Translations$profilePhoto$ja profilePhoto = _Translations$profilePhoto$ja._(_root);
 	@override late final _Translations$disciples$ja disciples = _Translations$disciples$ja._(_root);
@@ -82,6 +84,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$ja meditation = _Translations$meditation$ja._(_root);
 	@override late final _Translations$memorize$ja memorize = _Translations$memorize$ja._(_root);
 	@override late final _Translations$souls$ja souls = _Translations$souls$ja._(_root);
+	@override late final _Translations$finances$ja finances = _Translations$finances$ja._(_root);
 	@override late final _Translations$fasts$ja fasts = _Translations$fasts$ja._(_root);
 	@override late final _Translations$received$ja received = _Translations$received$ja._(_root);
 	@override late final _Translations$update$ja update = _Translations$update$ja._(_root);
@@ -89,6 +92,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$gamification$ja gamification = _Translations$gamification$ja._(_root);
 	@override late final _Translations$menu$ja menu = _Translations$menu$ja._(_root);
 	@override late final _Translations$me$ja me = _Translations$me$ja._(_root);
+	@override late final _Translations$invite$ja invite = _Translations$invite$ja._(_root);
 	@override late final _Translations$settings$ja settings = _Translations$settings$ja._(_root);
 	@override late final _Translations$reading$ja reading = _Translations$reading$ja._(_root);
 	@override late final _Translations$games$ja games = _Translations$games$ja._(_root);
@@ -108,6 +112,8 @@ class _Translations$app$ja extends Translations$app$fr {
 	@override String get tagline => '毎日、いっしょに成長しよう。';
 	@override String get languageName => '日本語';
 	@override String shareInvite({required Object url}) => 'CMFI Connectアプリをダウンロードしよう: ${url}';
+	@override String shareOnApp({required Object what}) => 'CMFI Connectの${what}';
+	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
 }
 
 // Path: common
@@ -254,6 +260,27 @@ class _Translations$nav$ja extends Translations$nav$fr {
 	@override String get bible => '聖書';
 	@override String get games => 'ゲーム';
 	@override String get menu => 'マイページ';
+}
+
+// Path: globalSearch
+class _Translations$globalSearch$ja extends Translations$globalSearch$fr {
+	_Translations$globalSearch$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get open => '検索';
+	@override String get hint => '賛美歌、聖句、教え…';
+	@override String get tip => 'アプリ全体を検索: 賛美歌、聖書、教え、資料、イベント、祈りの課題、ページ。';
+	@override String get recent => '最近の検索';
+	@override String get clearRecent => 'すべて消去';
+	@override String removeRecent({required Object query}) => '「${query}」を削除';
+	@override String get all => 'すべて';
+	@override late final _Translations$globalSearch$kinds$ja kinds = _Translations$globalSearch$kinds$ja._(_root);
+	@override String get seeAll => 'すべて見る';
+	@override String none({required Object query}) => '「${query}」は見つかりませんでした。';
+	@override String get offline => 'オフライン: この部分はネットワークが戻ると表示されます。';
+	@override String get offlineKept => 'オフライン: ダウンロード済みのメッセージのみ。';
 }
 
 // Path: home
@@ -503,6 +530,10 @@ class _Translations$more$ja extends Translations$more$fr {
 		other: 'ネットワークなしで保存した${n}日分がまだ送信されていません。今ログアウトすると失われます。',
 	);
 	@override String get logoutAnyway => 'ログアウト';
+	@override String get logoutSyncTitle => 'まだアカウントに保存されていません';
+	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
+		other: '${n}件の変更(聖書、黙想…)がまだアカウントに保存されていません。次にこのスマホでログインしたときに送信されます。',
+	);
 	@override String get admin => '管理';
 	@override String get staff => 'チームと役割';
 	@override String get manageEvents => 'イベントを管理';
@@ -555,6 +586,7 @@ class _Translations$authorities$ja extends Translations$authorities$fr {
 	@override String makeMakerText({required Object name}) => '${name}さんに知らせます。';
 	@override String makeMakerTextFormer({required Object name, required Object former}) => '${name}さんに知らせます。${former}さんはあなたのリーダーに残ります。';
 	@override String madeMaker({required Object name}) => '${name}さんがあなたの弟子づくりの師になりました。';
+	@override late final _Translations$authorities$financeSharing$ja financeSharing = _Translations$authorities$financeSharing$ja._(_root);
 }
 
 // Path: members
@@ -629,6 +661,7 @@ class _Translations$hymns$ja extends Translations$hymns$fr {
 	@override String get changeBook => '賛美歌集を変更';
 	@override String get random => 'ランダム';
 	@override late final _Translations$hymns$lyrics$ja lyrics = _Translations$hymns$lyrics$ja._(_root);
+	@override late final _Translations$hymns$audio$ja audio = _Translations$hymns$audio$ja._(_root);
 }
 
 // Path: comingSoon
@@ -1073,9 +1106,43 @@ class _Translations$verses$ja extends Translations$verses$fr {
 	@override String photoN({required Object n}) => '画像 ${n}';
 	@override String colorN({required Object n}) => '色 ${n}';
 	@override String get ownPhoto => 'あなたの写真';
+	@override String get youversionImages => 'YouVersionの画像';
+	@override String get youversionImage => 'YouVersionの画像';
+	@override String youversionImageN({required Object n}) => 'YouVersionの画像 ${n}';
 	@override String get style => 'スタイル';
 	@override String get styleQuote => '引用';
 	@override String get styleCard => 'カード';
+}
+
+// Path: bibleStudy
+class _Translations$bibleStudy$ja extends Translations$bibleStudy$fr {
+	_Translations$bibleStudy$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get study => '学ぶ';
+	@override String studyOf({required Object passage}) => '学び · ${passage}';
+	@override String get dictionary => '辞典';
+	@override String get original => 'ギリシャ語とヘブライ語';
+	@override String get dictionaryTitle => '聖書辞典';
+	@override String get dictionaryHint => '人物、場所、言葉…';
+	@override String get dictionaryTip => '聖書の人物、場所、言葉を調べよう: アブラハム、エルサレム、恵み…';
+	@override String dictionaryNone({required Object query}) => '辞典に「${query}」は見つかりませんでした。';
+	@override String dictionaryOf({required Object word}) => '聖書辞典: 「${word}」';
+	@override String get noEntries => 'これらの聖句についての項目は辞典にありません。';
+	@override String get inEnglish => '項目は今のところ英語です。';
+	@override String get dictionarySource => 'Easton\'s Bible Dictionary(1897年、パブリックドメイン)、Theographic Bible Metadata経由(CC BY-SA 4.0)';
+	@override String get hebrew => 'ヘブライ語';
+	@override String get greek => 'ギリシャ語';
+	@override String verseIn({required Object n, required Object language}) => '${n}節 · ${language}';
+	@override String get noOriginal => 'この節の原文はありません。';
+	@override String get tapWord => '単語をタップすると意味が表示されます。';
+	@override String get glossesInEnglish => '逐語訳と定義は英語です。';
+	@override String get originalSource => '原文と文法解析: Berean Interlinear Bible(パブリックドメイン)';
+	@override String strong({required Object number}) => 'ストロング番号 ${number}';
+	@override String get lexiconMissing => 'この単語の項目は辞書にありません。';
+	@override String get lexiconSource => '辞書: STEPBible.org / Tyndale House, Cambridge(CC BY 4.0)';
 }
 
 // Path: bible
@@ -1104,6 +1171,9 @@ class _Translations$bible$ja extends Translations$bible$fr {
 	);
 	@override String searchLimit({required Object n}) => '最初の${n}節';
 	@override String get searchNeedsDownload => '聖書全体から言葉を検索するには、ダウンロードしてね。「ヨハネ 3:16」のように箇所は入力できます。';
+	@override String get searchThemes => 'このテーマについて';
+	@override String get searchWords => 'これらの言葉を含む';
+	@override String get searchThemesAll => 'すべて見る';
 	@override String open({required Object reference}) => '${reference}を開く';
 	@override String get previous => '前の章';
 	@override String get next => '次の章';
@@ -1278,6 +1348,7 @@ class _Translations$disciples$ja extends Translations$disciples$fr {
 	@override String noReportDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
 		other: '報告のない日が${n}日',
 	);
+	@override late final _Translations$disciples$finances$ja finances = _Translations$disciples$finances$ja._(_root);
 }
 
 // Path: weekStory
@@ -1396,6 +1467,9 @@ class _Translations$yearStory$ja extends Translations$yearStory$fr {
 	@override String get goalsLead => 'あなたの目標';
 	@override String get goalsReached => '平均達成率';
 	@override String bestMonth({required Object month, required Object percent}) => 'いちばん良かった月: ${month} · ${percent}';
+	@override String get yearWordLead => 'あなたの今年の言葉';
+	@override late final _Translations$yearStory$yearWords$ja yearWords = _Translations$yearStory$yearWords$ja._(_root);
+	@override String yearWordGoals({required Object percent}) => '目標の${percent}を達成';
 	@override String get summaryTitle => '神とともに過ごした私の1年';
 	@override String get statDays => '日記入';
 	@override String statStreak({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
@@ -1627,11 +1701,15 @@ class _Translations$teachings$ja extends Translations$teachings$fr {
 	@override String minutes({required Object n}) => '${n}分';
 	@override String hoursMinutes({required Object h, required Object m}) => '${h}時間${m}分';
 	@override String left({required Object time}) => '残り${time}';
+	@override String get fresh => '新着';
 	@override String get nowPlaying => '再生中';
 	@override String get resume => '再開';
 	@override String get editions => '開催回';
 	@override String get allOfCategory => 'すべてのメッセージ';
 	@override String backToShelves({required Object name}) => '${name}のセクションに戻る';
+	@override String shelvesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
+		other: '${n}セクション',
+	);
 	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
 		other: '${n}回の開催',
 	);
@@ -1660,6 +1738,10 @@ class _Translations$teachings$ja extends Translations$teachings$fr {
 		other: '${n}件のメッセージがスマホにあります',
 	);
 	@override String get batchRemove => '削除';
+	@override String get batchShort => 'ダウンロード';
+	@override String batchShortProgress({required Object done, required Object total}) => '${done} / ${total}';
+	@override String get batchOffline => 'オフライン';
+	@override String get batchBusy => '別のダウンロードが進行中です';
 	@override String get batchRemoveTitle => 'これらのメッセージをスマホから削除しますか?';
 	@override String batchRemoveText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
 		other: '${n}件のメッセージは、ネットワークなしでは再生できなくなります。もう一度ダウンロードできます。',
@@ -1715,6 +1797,7 @@ class _Translations$meditation$ja extends Translations$meditation$fr {
 	@override String get kept => '黙想を保存しました';
 	@override String get undone => '報告から外しました';
 	@override String get empty => 'あなたの黙想がここに表示されます。';
+	@override String get openInBible => '聖書で開く';
 }
 
 // Path: memorize
@@ -1877,6 +1960,145 @@ class _Translations$souls$ja extends Translations$souls$fr {
 	@override String get prayerTitle => 'ひとりの魂のために祈る';
 	@override String get prayerBody => '今日の人のために、少し祈る時間を持とう。';
 	@override String get prayerChannel => '魂のための祈り';
+}
+
+// Path: finances
+class _Translations$finances$ja extends Translations$finances$fr {
+	_Translations$finances$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get reminderTitle => '家計のふり返り';
+	@override String get reminderBody => '月末です。2分だけ取って、神の前で今月をふり返ろう。';
+	@override String get reminderChannel => '毎月の家計ふり返り';
+	@override String get title => 'わたしの家計';
+	@override String get moreSubtitle => '十分の一献金、予算、貯金、借金';
+	@override String stepOf({required Object n, required Object total}) => 'ステップ ${n} / ${total}';
+	@override String get next => '次へ';
+	@override String get commit => '決心する';
+	@override String get committed => '決心を保存しました。神があなたを強めてくださいますように!';
+	@override String get stepGive => '神にささげる';
+	@override String get giveIntro => 'すべての収入から、神のものを神にお返しします。';
+	@override String get tithe => '十分の一献金をささげる';
+	@override String get titheHint => 'すべての収入の10%';
+	@override String get offering => '献金も加える';
+	@override String get offeringHint => '十分の一献金に加えて、神が心に示されるとおりに';
+	@override String get verseGive => '「十分の一全部をわたしの倉に携えてきなさい。……これをもってわたしを試みなさいと、万軍の主は言われる。」';
+	@override String get verseGiveRef => 'マラキ書 3:10';
+	@override String get stepSave => '貯金';
+	@override String get saveIntro => '収入のたびに、その一部を取り分けます。';
+	@override String get hasSavings => 'すでに貯金がある';
+	@override String get savingsStart => '現在の貯金額';
+	@override String get savingsTarget => '収入のうち貯金する割合';
+	@override String get noTarget => 'まだ決めない';
+	@override String get verseSave => '「知恵ある者の住まいには尊い宝があり、愚かな者はこれを飲みつくす。」';
+	@override String get verseSaveRef => '箴言 21:20';
+	@override String get stepDebts => '借金';
+	@override String get debtsIntro => '借金から抜け出します。一つずつ、小さいものから。';
+	@override String get inDebt => '今、借金がある';
+	@override String get verseDebts => '「互に愛し合うことの外は、何人にも借りがあってはならない。」';
+	@override String get verseDebtsRef => 'ローマ人への手紙 13:8';
+	@override String get stepBudget => '予算と通貨';
+	@override String get budgetIntro => '毎月、使う予定を封筒ごとに計画します。';
+	@override String get budget => '毎月予算を立てる';
+	@override String get currency => '通貨';
+	@override String get currencyHint => '最初の金額を記録すると、もう変更できません。';
+	@override String get invalidAmount => '正しい金額を入力してね。';
+	@override late final _Translations$finances$envelopes$ja envelopes = _Translations$finances$envelopes$ja._(_root);
+	@override String percent({required Object n}) => '${n}%';
+	@override String get income => '収入';
+	@override String get titheDue => '今月の十分の一献金';
+	@override String get titheAhead => '十分の一献金: 先払い済み';
+	@override String get titheGiven => 'ささげた十分の一献金';
+	@override String get offeringGiven => '献金';
+	@override String get faithful => '十分の一献金に忠実';
+	@override String left({required Object amount}) => '残り ${amount}';
+	@override String over({required Object amount}) => '${amount} 超過';
+	@override String plannedTitle({required Object name}) => '「${name}」の予定';
+	@override String get plannedLabel => '今月の予定額';
+	@override String get addEnvelope => '封筒を追加';
+	@override String get envelopeName => '封筒の名前';
+	@override String get savingsTitle => '貯金';
+	@override String savedThisMonth({required Object percent}) => '今月の収入の${percent}';
+	@override String savingsGoal({required Object percent}) => '目標: ${percent}';
+	@override String get savingsBalance => '貯金の合計';
+	@override String get entriesTitle => '記録';
+	@override String get noEntries => '今月の記録はありません。+ をタップして、収入、十分の一献金、支出を記録しよう。';
+	@override String get addEntry => '記録する';
+	@override String get editEntry => '記録を編集';
+	@override String get amount => '金額';
+	@override String get day => '日';
+	@override String get envelope => '封筒';
+	@override String get note => 'メモ(任意)';
+	@override String get deleteEntry => '削除';
+	@override String get deleteConfirm => 'この記録を削除しますか?';
+	@override String get deleted => '記録を削除しました';
+	@override String get added => '記録しました!';
+	@override String get hide => '金額を隠す';
+	@override String get show => '金額を表示';
+	@override String lock({required Object method}) => '${method}でロック';
+	@override String get lockedTitle => '家計はロックされています';
+	@override String get unlock => 'ロック解除';
+	@override String get unlockReason => '家計を開く';
+	@override String get reminder => '月末ふり返りのリマインダー';
+	@override String get commitments => 'わたしの決心';
+	@override String get previousMonth => '前の月';
+	@override String get nextMonth => '次の月';
+	@override String get noEnvelope => 'まず封筒を追加してね。';
+	@override late final _Translations$finances$kinds$ja kinds = _Translations$finances$kinds$ja._(_root);
+	@override String get debtsTitle => '借金';
+	@override String get debtsLeft => '返済残高';
+	@override String nextDebt({required Object name}) => '次に返すもの: ${name}';
+	@override String get noDebts => '借金の記録はありません。神があなたを自由に守ってくださいますように!';
+	@override String get addDebt => '借金を追加';
+	@override String get editDebt => '借金を編集';
+	@override String get creditor => '借りた相手';
+	@override String get debtAmount => '借りた金額';
+	@override String get startedOn => '開始日';
+	@override String get dueOn => '返済期限';
+	@override String get noDueOn => '期限なし';
+	@override String get debtNote => 'メモ(任意)';
+	@override String get deleteDebt => '借金を削除';
+	@override String get deleteDebtConfirm => 'この借金と返済記録を削除しますか?';
+	@override String get debtSaved => '借金を保存しました';
+	@override String get pay => '返済を記録';
+	@override String payTitle({required Object name}) => '${name}への返済';
+	@override String get payLabel => '返済額';
+	@override String paid({required Object amount, required Object paid}) => '${amount}のうち${paid}を返済';
+	@override String debtLeft({required Object amount}) => '残り ${amount}';
+	@override String dueBy({required Object date}) => '${date}まで';
+	@override String closedDebts({required Object n}) => '完済(${n})';
+	@override String get debtClosed => '完済しました!神に栄光 🎉';
+	@override String get tooLarge => '返済残高より多い金額です。';
+	@override String get stepsTitle => '借金から抜け出す6つのステップ';
+	@override String stepsDone({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
+		other: '6ステップ中${n}',
+	);
+	@override late final _Translations$finances$debtSteps$ja debtSteps = _Translations$finances$debtSteps$ja._(_root);
+	@override String get flowTitle => 'お金の出入り';
+	@override String get flowIn => '入';
+	@override String get flowOut => '出';
+	@override String get flowGiven => '神にささげた';
+	@override String get flowSpent => '使った';
+	@override String get flowSaved => '取り分けた';
+	@override String get flowBalance => '今月の残り';
+	@override String get flowOver => '今月は入ったより出たほうが多くなりました。';
+	@override String flowPlanned({required Object amount}) => '予定 ${amount} のうち';
+	@override String get flowPlanHint => '計画は金額を取り分けますが、何も記録しません。「今月のわたしの計画」の行をタップして、ささげた、使った、貯めた金額を記録しよう。';
+	@override String get flowTrend => '最近の月';
+	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: 入 ${incoming}、出 ${outgoing}';
+	@override String get titheDoneTitle => '十分の一献金をすべてささげました!';
+	@override String get amen => 'アーメン';
+	@override late final _Translations$finances$report$ja report = _Translations$finances$report$ja._(_root);
+	@override String get seeReport => '今月のまとめを見る';
+	@override late final _Translations$finances$wisdom$ja wisdom = _Translations$finances$wisdom$ja._(_root);
+	@override late final _Translations$finances$categories$ja categories = _Translations$finances$categories$ja._(_root);
+	@override late final _Translations$finances$plan$ja plan = _Translations$finances$plan$ja._(_root);
+	@override late final _Translations$finances$envelopeForm$ja envelopeForm = _Translations$finances$envelopeForm$ja._(_root);
+	@override late final _Translations$finances$advice$ja advice = _Translations$finances$advice$ja._(_root);
+	@override late final _Translations$finances$categoryWords$ja categoryWords = _Translations$finances$categoryWords$ja._(_root);
+	@override late final _Translations$finances$export$ja export = _Translations$finances$export$ja._(_root);
 }
 
 // Path: fasts
@@ -2055,6 +2277,21 @@ class _Translations$me$ja extends Translations$me$fr {
 	@override String souls({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
 		other: '${n}人',
 	);
+}
+
+// Path: invite
+class _Translations$invite$ja extends Translations$invite$fr {
+	_Translations$invite$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get menuTitle => '友だちを招待';
+	@override String get menuSubtitle => '最初の1週間のあと、それぞれにPremium 1か月';
+	@override String get renameWarning => '変更すると、すでに送った招待リンクは使えなくなります。';
+	@override late final _Translations$invite$screen$ja screen = _Translations$invite$screen$ja._(_root);
+	@override late final _Translations$invite$field$ja field = _Translations$invite$field$ja._(_root);
+	@override String get alreadyMember => 'すでにアカウントがあります。この招待は新しいメンバー向けです。';
 }
 
 // Path: settings
@@ -2575,6 +2812,22 @@ class _Translations$auth$change$ja extends Translations$auth$change$fr {
 	@override String get wrongCurrent => '現在のパスワードが違います。';
 }
 
+// Path: globalSearch.kinds
+class _Translations$globalSearch$kinds$ja extends Translations$globalSearch$kinds$fr {
+	_Translations$globalSearch$kinds$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get pages => 'ページ';
+	@override String get bible => '聖書';
+	@override String get hymns => '賛美歌';
+	@override String get teachings => '教え';
+	@override String get documents => '資料';
+	@override String get events => 'イベント';
+	@override String get prayer => '祈りの課題';
+}
+
 // Path: reports.tabs
 class _Translations$reports$tabs$ja extends Translations$reports$tabs$fr {
 	_Translations$reports$tabs$ja._(TranslationsJa root) : this._root = root, super.internal(root);
@@ -2869,6 +3122,19 @@ class _Translations$authorities$sharing$ja extends Translations$authorities$shar
 	@override String off({required Object name}) => '${name}さんにはもう報告が見えません。';
 }
 
+// Path: authorities.financeSharing
+class _Translations$authorities$financeSharing$ja extends Translations$authorities$financeSharing$fr {
+	_Translations$authorities$financeSharing$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '家計のまとめを共有する';
+	@override String help({required Object name}) => '${name}さんには、その月のまとめがパーセントとはい/いいえで表示されます。金額、支出、貸し手は一切表示されません。';
+	@override String on({required Object name}) => '家計のまとめを${name}さんと共有しています。';
+	@override String off({required Object name}) => '${name}さんには家計のまとめが表示されなくなりました。';
+}
+
 // Path: members.deleteAccount
 class _Translations$members$deleteAccount$ja extends Translations$members$deleteAccount$fr {
 	_Translations$members$deleteAccount$ja._(TranslationsJa root) : this._root = root, super.internal(root);
@@ -2998,6 +3264,22 @@ class _Translations$hymns$lyrics$ja extends Translations$hymns$lyrics$fr {
 	@override String get shareText => 'テキストを共有';
 	@override String get copy => 'コピー';
 	@override String reference({required Object number, required Object title}) => '— 賛美歌${number}番、${title}';
+}
+
+// Path: hymns.audio
+class _Translations$hymns$audio$ja extends Translations$hymns$audio$fr {
+	_Translations$hymns$audio$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get listen => 'この賛美歌を聴く';
+	@override String get pause => '一時停止';
+	@override String get resume => '再開';
+	@override String get stop => '再生を停止';
+	@override String get offline => 'この賛美歌はまだネットワークなしでは聴けません。一度聴くと、スマホに保存されます。';
+	@override String get hasAudio => '音声あり';
+	@override String get nowPlaying => '再生中';
 }
 
 // Path: events.tabs
@@ -3833,6 +4115,36 @@ class _Translations$bible$v2$ja extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$aroundPage$ja aroundPage = _Translations$bible$v2$aroundPage$ja._(_root);
 }
 
+// Path: disciples.finances
+class _Translations$disciples$finances$ja extends Translations$disciples$finances$fr {
+	_Translations$disciples$finances$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '今月の家計';
+	@override String commitments({required Object list}) => '決心: ${list}';
+	@override String get budget => '予算';
+	@override String get tithe => '十分の一献金';
+	@override String get offering => '献金';
+	@override String get separator => '、';
+}
+
+// Path: yearStory.yearWords
+class _Translations$yearStory$yearWords$ja extends Translations$yearStory$yearWords$fr {
+	_Translations$yearStory$yearWords$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get faithfulness => '忠実';
+	@override String get prayer => '祈り';
+	@override String get word => 'みことば';
+	@override String get consecration => '献身';
+	@override String get perseverance => '忍耐';
+	@override String get beginning => '新しい始まり';
+}
+
 // Path: seekFirst.shield
 class _Translations$seekFirst$shield$ja extends Translations$seekFirst$shield$fr {
 	_Translations$seekFirst$shield$ja._(TranslationsJa root) : this._root = root, super.internal(root);
@@ -3905,6 +4217,431 @@ class _Translations$souls$csv$ja extends Translations$souls$csv$fr {
 	@override String get stage => '状態';
 	@override String get next => '次の連絡';
 	@override String get notes => 'メモ';
+}
+
+// Path: finances.envelopes
+class _Translations$finances$envelopes$ja extends Translations$finances$envelopes$fr {
+	_Translations$finances$envelopes$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => '住居';
+	@override String get food => '食費';
+	@override String get transport => '交通';
+	@override String get health => '健康';
+	@override String get family => '家族';
+	@override String get education => '教育';
+	@override String get other => 'その他';
+	@override String get utilities => '公共料金';
+	@override String get leisure => 'お出かけ';
+}
+
+// Path: finances.kinds
+class _Translations$finances$kinds$ja extends Translations$finances$kinds$fr {
+	_Translations$finances$kinds$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get income => '収入';
+	@override String get tithe => '十分の一献金';
+	@override String get offering => '献金';
+	@override String get expense => '支出';
+	@override String get saving => '貯金';
+	@override String get withdrawal => '引き出し';
+}
+
+// Path: finances.debtSteps
+class _Translations$finances$debtSteps$ja extends Translations$finances$debtSteps$fr {
+	_Translations$finances$debtSteps$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get list => 'すべての借金を書き出す';
+	@override String get pray => '一つひとつのために祈る';
+	@override String get repent => 'そこに至った原因を悔い改める';
+	@override String get means => '返済の手段のために祈る';
+	@override String get plan => '返済の計画を立てる';
+	@override String get repay => '借金を一つずつ返す';
+}
+
+// Path: finances.report
+class _Translations$finances$report$ja extends Translations$finances$report$fr {
+	_Translations$finances$report$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object month}) => '${month}のまとめ';
+	@override String textTitle({required Object month}) => 'わたしの家計のまとめ · ${month}';
+	@override String line({required Object label, required Object value}) => '${label}: ${value}';
+	@override String get given => '神にささげた';
+	@override String get faithful => '十分の一献金に忠実';
+	@override String get offering => '献金';
+	@override String get savings => '貯金';
+	@override String get debts => '借金';
+	@override String get budget => '予算を守った';
+	@override String get yes => 'はい';
+	@override String get no => 'いいえ';
+	@override String get noIncome => '収入なし';
+	@override String get noBudget => '予算なし';
+	@override String savedYes({required Object percent}) => 'はい(${percent})';
+	@override String get debtsDown => '減っている';
+	@override String get debtsSame => '今月は返済なし';
+	@override String get noDebt => '借金なし';
+	@override String get income => '収入';
+	@override String get tithe => '十分の一献金';
+	@override String get saved => '貯金';
+	@override String get withAmounts => '金額を含める';
+	@override String get withAmountsHint => 'オフのときは、パーセントとはい/いいえだけが共有されます。';
+	@override String get share => '共有';
+	@override String get asImage => '画像で';
+	@override String get asText => 'テキストで';
+	@override String get brand => 'CMFI Connect · わたしの家計';
+	@override String closed({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
+		other: '${n}件完済',
+	);
+}
+
+// Path: finances.wisdom
+class _Translations$finances$wisdom$ja extends Translations$finances$wisdom$fr {
+	_Translations$finances$wisdom$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'お金の知恵';
+	@override String get intro => '聖書と偉大な著者たちから学んだ確かな原則を、わたしたちの言葉で。忠実にささげ、貯め、借金から抜け出し、よく管理するために。';
+	@override String get today => '今日の原則';
+	@override String todayLine({required Object title}) => '今日: ${title}';
+	@override late final _Translations$finances$wisdom$themes$ja themes = _Translations$finances$wisdom$themes$ja._(_root);
+	@override String inspiredBy({required Object author}) => '${author}にならって';
+	@override String get inApp => 'アプリでは';
+	@override String get source => '聖句: 口語訳聖書';
+	@override List<String> get titles => [
+		'すべては神のもの',
+		'まず神',
+		'喜んでささげる',
+		'神の次にすぐ取り分ける',
+		'思わぬ出費へのクッション',
+		'小さな金額が積み重なる',
+		'すべてのお金に役割を',
+		'収入より低い生活を',
+		'新しい借金をしない',
+		'雪だるま式',
+		'満ち足りる心',
+		'稼ぎ、貯め、ささげる',
+	];
+	@override List<String> get texts => [
+		'お金はあなたのものではなく、あなたが管理するものです。得たものは神から託されたもので、一つひとつの支出は神の名によってなされる決断です。心を込めて管理すること自体が、すでに礼拝です。',
+		'収入が入った日には、家賃や買い物より先に、まず十分の一献金を取り分けよう。最初にささげるものは、だれに信頼しているかを表します。残りからささげようとすると、たいてい足りなくなります。',
+		'神は金額より心をご覧になります。アメリカの実業家R・G・ルトゥルノーは、ついに収入の90%をささげるようになりました。神のシャベルは自分のものより大きい、と好んで言っていたそうです。種をまくように、惜しみなくささげよう。',
+		'『バビロンの大富豪』の第一の秘訣は、稼いだものの一部を自分のもとに残すこと。神の次に、使う前に、毎回の収入から決まった割合を取り分けよう。残ったものは使われ、取り分けたものは増えていきます。',
+		'故障、病気、葬儀。思わぬ出来事は必ずやって来ます。少しずつ、1か月分の生活費、そして3か月分を取り分けよう。このクッションがあれば、思わぬ出来事が借金に変わることはもうありません。',
+		'「小さな出費に用心せよ。小さな水漏れが大きな船を沈める」とベンジャミン・フランクリンは書きました。毎日のコーヒー、使っていないサブスク… 逆に、毎週取り分ける小さな額。どちらも積み重なります。',
+		'月が始まる前に、すべてのお金に役割を与えよう。十分の一献金、貯金、住居、食費… 目的のないお金がなくなるまで。予算は牢獄ではなく、冷静な頭で前もって下す決断です。',
+		'裕福な人の多くは、思ったより質素に暮らしています。長い間、稼ぐより少なく使い、人に見せようとしません。生活水準を他人に合わせず、自分が受けたものに合わせよう。',
+		'借りる者は貸す者のために働きます。まずは借金を増やさないことから。新しいローンも、後払いの買い物もなし。穴から出るのに、さらに深く掘る人はいません。',
+		'借金を小さい順に書き出そう。すべてに最低額を払い、残りは全部いちばん小さいものに。それを完済したら、払っていた額を次の借金に加えよう。雪だるまは大きくなり、一つの勝利が次の勝利を励まします。',
+		'満ち足りるとは、すべてを持つことではなく、神が今日くださるものに平安を持つことです。ジェレマイア・バローズはそれを「まれな宝石」と呼びました。幸せを約束する買い物から解放し、幸せを奪う借金から守ってくれます。',
+		'ジョン・ウェスレーはお金の使い方を三つのルールにまとめました。正直に、できるだけ稼ぎなさい。無駄なく、できるだけ貯めなさい。できるだけ与えなさい。勤勉な働きが、ほかの二つを支えます。',
+	];
+	@override List<String> get practices => [
+		'すべての出入りを記録しよう。それが管理人としてのあなたの報告です。',
+		'収入を記録するとすぐに、十分の一献金の額が表示されます。何よりも先にささげよう。',
+		'献金も記録しよう。月のまとめに反映されます。',
+		'「わたしの決心」で貯金の目標を決め、取り分けた額は「貯金」として記録しよう。',
+		'このクッションを最初の貯金にして、本当の緊急時だけ使おう(「引き出し」)。',
+		'「お金の出入り」の「使った」を見てみよう。小さな行が大きな額になります。',
+		'月の初めに、各封筒に金額を決めよう。翌月もそれが引き継がれます。',
+		'「今月の残り」をゼロより上に保とう。',
+		'「借金」で、6つのステップの最初「すべての借金を書き出す」にチェックを入れよう。',
+		'「借金」ではいちばん小さいものが先。返済のたびに記録しよう。',
+		'どの封筒にも入らない買い物の前は、一日待って祈ろう。',
+		'毎月まとめを開こう。ささげる、貯める、使うが一つのページで見られます。',
+	];
+	@override List<String> get verses => [
+		'「地と、それに満ちるもの、世界と、そのうちに住む者とは主のものである。」',
+		'「あなたの財産と、すべての産物の初物とをもって主をあがめよ。……」',
+		'「各自は惜しむ心からでなく、また、しいられてでもなく、自ら心で決めたとおりにすべきである。神は喜んで施す人を愛して下さるのである。」',
+		'「知恵ある者の住まいには尊い宝があり、愚かな者はこれを飲みつくす。」',
+		'「ありは力のない種類だが、その食物を夏のうちに備える。……」',
+		'「急いで得た富は減る、少しずつたくわえる者はそれを増すことができる。」',
+		'「あなたがたのうちで、だれかが邸宅を建てようと思うなら、それを仕上げるのに足りるだけの金を持っているかどうかを見るために、まず、すわってその費用を計算しないだろうか。」',
+		'「それから人々にむかって言われた、『あらゆる貪欲に対してよくよく警戒しなさい。たといたくさんの物を持っていても、人のいのちは、持ち物にはよらないのである』。」',
+		'「富める者は貧しい者を治め、借りる者は貸す人の奴隷となる。」',
+		'「悪しき者は物を借りて返さない、しかし正しい者は寛大であって施す。」',
+		'「しかし、信心があって足ることを知るのは、大きな利得である。」',
+		'「手を動かすことを怠る者は貧しくなり、勤め働く者の手は富を得る。」',
+	];
+	@override List<String> get refs => [
+		'詩篇 24:1',
+		'箴言 3:9',
+		'コリント人への第二の手紙 9:7',
+		'箴言 21:20',
+		'箴言 30:25',
+		'箴言 13:11',
+		'ルカによる福音書 14:28',
+		'ルカによる福音書 12:15',
+		'箴言 22:7',
+		'詩篇 37:21',
+		'テモテへの第一の手紙 6:6',
+		'箴言 10:4',
+	];
+}
+
+// Path: finances.categories
+class _Translations$finances$categories$ja extends Translations$finances$categories$fr {
+	_Translations$finances$categories$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => '住居';
+	@override String get food => '食費';
+	@override String get transport => '交通';
+	@override String get utilities => '公共料金';
+	@override String get health => '健康';
+	@override String get education => '教育と子ども';
+	@override String get family => '家族と支援';
+	@override String get clothing => '衣服';
+	@override String get leisure => 'お出かけと娯楽';
+	@override String get other => 'その他';
+}
+
+// Path: finances.plan
+class _Translations$finances$plan$ja extends Translations$finances$plan$fr {
+	_Translations$finances$plan$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '今月のわたしの計画';
+	@override String get noIncome => '収入を記録しよう。計画が自動で埋まります。';
+	@override String get fixed => '固定';
+	@override String toGive({required Object amount}) => 'ささげる額: ${amount}';
+	@override String get given => 'ささげた';
+	@override String carried({required Object amount}) => 'うち ${amount} は繰り越し';
+	@override String toSave({required Object amount}) => '取り分ける額: ${amount}';
+	@override String get saved => '取り分けた';
+	@override String get choosePercent => '割合を選ぶ';
+	@override String get nothingPlanned => '今月の予定はありません';
+	@override String get paid => '支払済み';
+	@override String get unassigned => '未配分';
+	@override String overIncome({required Object amount}) => '収入より${amount}多く計画しています。';
+	@override String get advised => 'おすすめの計画';
+	@override String get aboveBenchmark => '目安を超えています';
+	@override String get titheToGive => '今月ささげる額';
+	@override String get planned => '予定';
+	@override String get spent => '使った';
+	@override String get left => '残り';
+	@override String note({required Object amount}) => '${amount}を記録';
+	@override String get noteAmount => '金額を記録';
+	@override String get editEnvelope => '封筒を編集';
+	@override String get changePercent => '割合を変更';
+	@override String get changeMonth => '今月の金額を変更';
+	@override String get backToAuto => '自動の金額に戻す';
+	@override String get adjustedHint => '今月だけ金額を変更しました';
+	@override String autoHint({required Object percent}) => '今月の収入の${percent}';
+	@override String get fixedHint => '毎月決まった金額';
+	@override String get manualHint => '毎月、手動で計画';
+	@override String get titheHint => 'いつも収入の10分の1';
+	@override String get offeringTitle => 'あなたの献金';
+	@override String get savingTitle => 'あなたの貯金';
+	@override String get percentLabel => '収入に対する割合';
+	@override String percentWorth({required Object amount}) => '今月は${amount}';
+	@override String get percentFromGoal => '報告の「献金」の目標からの提案';
+	@override String get percentInvalid => '0から100の間。';
+	@override String get percentSaved => '割合を保存しました';
+	@override String get monthSaved => '今月の金額を保存しました';
+}
+
+// Path: finances.envelopeForm
+class _Translations$finances$envelopeForm$ja extends Translations$finances$envelopeForm$fr {
+	_Translations$finances$envelopeForm$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String menu({required Object name}) => '「${name}」のオプション';
+	@override String get edit => '編集';
+	@override String get remove => '削除';
+	@override String get addTitle => '新しい封筒';
+	@override String get editTitle => '封筒を編集';
+	@override String get nameRequired => '封筒に名前をつけてね。';
+	@override String get category => 'カテゴリー';
+	@override String get suggested => '名前からの提案';
+	@override String get share => '毎月の予定';
+	@override String get sharePercent => '収入の%';
+	@override String get shareFixed => '固定額';
+	@override String get shareManual => '手動';
+	@override String get percentInvalid => '1から100の間。';
+	@override String get amountLabel => '毎月の金額';
+	@override String get manualHint => '予定額は毎月自分で入力します。';
+	@override String get noIncomeWorth => '金額は毎月の収入に合わせて変わります。';
+	@override String get archive => '封筒を削除';
+	@override String archiveConfirm({required Object name}) => '「${name}」を削除しますか?';
+	@override String get archiveText => 'すでに記録した支出はそれぞれの月に残ります。今後は表示されません。';
+	@override String get archived => '封筒を削除しました';
+	@override String get saved => '封筒を保存しました';
+	@override String get pastHint => '過去の月は、その月の計画をそのまま残します。';
+}
+
+// Path: finances.advice
+class _Translations$finances$advice$ja extends Translations$finances$advice$fr {
+	_Translations$finances$advice$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String benchmarkMax({required Object percent}) => '目安: 収入の${percent}まで。';
+	@override String benchmarkRange({required Object low, required Object high}) => '目安: 収入の${low}〜${high}。';
+	@override String benchmarkWants({required Object percent}) => '目安: 欲しいもの全体(お出かけ、衣服)で${percent}まで。';
+	@override String get benchmarkFood => '収入の10〜15%が多く、収入が少ないともっと多くなります。';
+	@override String get sourceRamsey => '出典: Ramsey Solutions。';
+	@override String get sourceHousing => '出典: Ramsey Solutions。30%を超えると、その世帯は「住居費負担過重」とされます(HUD基準、アメリカ)。';
+	@override String get sourceWants => '出典: E・ウォーレンとA・ウォーレン・ティアギの50/30/20ルール、『All Your Worth』(2005年)。';
+	@override String get sourceFood => '一般的な目安で、特定の出典はありません。';
+	@override String get disclaimer => 'これらは主に北米の著者による目安です。あなたの状況に合わせて調整しよう。';
+	@override String get give => 'ささげる';
+	@override String get save => '貯める';
+	@override String get live => '暮らす';
+	@override String benchmark({required Object percent}) => '目安 ${percent}';
+	@override String needsWants({required Object needs, required Object wants}) => '暮らしに: 必要なものに${needs}、欲しいもの(お出かけ、衣服)に${wants}。';
+	@override String get rule503020 => '50/30/20の目安: 必要なものに50%、欲しいものに30%、貯金に20%。';
+	@override String get rule101080 => '10 · 10 · 80の目安: 10%をささげ、10%を貯め、80%で暮らす。';
+	@override String saveMore({required Object percent}) => '貯金の計画が${percent}未満です。小さな一歩でも意味があります。';
+	@override String get understand => '目安について知る';
+	@override String get offerTitle => 'あなたの収入に合ったおすすめの計画は?';
+	@override String get offerText => '定評ある目安に沿って、収入を封筒に振り分けます。適用する前に好きなように変更できます。';
+	@override String get offerSee => 'おすすめの計画を見る';
+	@override String get offerLater => 'あとで';
+	@override String get advisedIntro => '今月の収入全体を振り分ける一つの方法です。好きなように変更してから適用しよう。';
+	@override String get total => '合計';
+	@override String over100({required Object percent}) => '合計が100%を超えています。${percent}減らしてね。';
+	@override String get apply => '適用';
+	@override String get applied => '計画を適用しました';
+	@override String get needIncome => 'おすすめの計画は今月の収入を振り分けます。まず収入を記録してね。';
+	@override String get noteIncome => '収入を記録';
+	@override String fixedKept({required Object amount}) => '固定額を維持: ${amount}';
+	@override String percentFor({required Object name}) => '割合: ${name}';
+}
+
+// Path: finances.categoryWords
+class _Translations$finances$categoryWords$ja extends Translations$finances$categoryWords$fr {
+	_Translations$finances$categoryWords$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override List<String> get housing => [
+		'家賃',
+		'家',
+		'住居',
+		'住宅',
+		'賃貸',
+		'アパート',
+		'マンション',
+		'ローン',
+	];
+	@override List<String> get food => [
+		'食費',
+		'食料',
+		'食品',
+		'買い物',
+		'食事',
+		'スーパー',
+		'市場',
+	];
+	@override List<String> get transport => [
+		'交通',
+		'タクシー',
+		'燃料',
+		'ガソリン',
+		'運賃',
+		'車',
+		'電車',
+		'バス',
+		'通勤',
+	];
+	@override List<String> get utilities => [
+		'料金',
+		'請求',
+		'電気',
+		'水道',
+		'電話',
+		'携帯',
+		'インターネット',
+		'ガス',
+		'光熱費',
+	];
+	@override List<String> get health => [
+		'健康',
+		'薬',
+		'病院',
+		'薬局',
+		'医者',
+		'医療',
+	];
+	@override List<String> get education => [
+		'学校',
+		'学費',
+		'教育',
+		'子ども',
+		'子供',
+		'本',
+		'研修',
+		'勉強',
+	];
+	@override List<String> get family => [
+		'家族',
+		'両親',
+		'親戚',
+		'仕送り',
+		'支援',
+	];
+	@override List<String> get clothing => [
+		'服',
+		'衣服',
+		'衣類',
+		'靴',
+	];
+	@override List<String> get leisure => [
+		'お出かけ',
+		'娯楽',
+		'レジャー',
+		'外食',
+		'レストラン',
+		'映画',
+		'旅行',
+		'休暇',
+	];
+}
+
+// Path: finances.export
+class _Translations$finances$export$ja extends Translations$finances$export$fr {
+	_Translations$finances$export$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'PDFで書き出す';
+	@override String get tileText => '週、月、年';
+	@override String get screenTitle => '収支を書き出す';
+	@override String get week => '週';
+	@override String get month => '月';
+	@override String get year => '年';
+	@override String get previous => '前の期間';
+	@override String get next => '次の期間';
+	@override String get amountsHint => 'PDFには常に金額が含まれます。あなた自身の書類だからです。';
+	@override String get missing => 'この期間のうち1か月分を読み込めませんでした。接続があるときにもう一度試してね。';
+	@override String get empty => 'この期間の記録はありません。';
+	@override String entriesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
+		other: '${n}件',
+	);
+	@override late final _Translations$finances$export$doc$ja doc = _Translations$finances$export$doc$ja._(_root);
 }
 
 // Path: journey.groups
@@ -4098,6 +4835,49 @@ class _Translations$gamification$collective$ja extends Translations$gamification
 	);
 	@override String get noDisciples => '道はともに歩くものです。弟子に同伴すると、今週の歩みが名前なしでここに表示されます。';
 	@override String get anonymous => 'グループの合計です。名前も順位もありません。';
+}
+
+// Path: invite.screen
+class _Translations$invite$screen$ja extends Translations$invite$screen$fr {
+	_Translations$invite$screen$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '友だちを招待';
+	@override String get discipleTitle => '弟子を招待';
+	@override String get headline => '兄弟姉妹を誘おう';
+	@override String get reward => '相手が最初の1か月で報告を7回記入したら、あなたと相手にPremium 1か月。年に最大12か月までもらえます。';
+	@override String get discipleHeadline => '新しい弟子とともに歩もう';
+	@override String get discipleText => '未来の弟子がこのリンクで登録すると、あなたに弟子づくりの師のリクエストが届きます。ワンタップで承認できます。相手の最初の1週間のあと、お二人それぞれにPremium 1か月。';
+	@override String get toDisciple => 'だれかとともに歩んでいる? 弟子づくりの師のリンクを送ろう';
+	@override String get shareButton => 'リンクを共有';
+	@override String share({required Object link}) => 'CMFI Connectに招待します。神との歩みを毎日記録できる、共同体のアプリです。わたしのリンクから登録してね: ${link}';
+	@override String discipleShare({required Object link}) => 'CMFI Connectに招待します。神とともに、あなたと一緒に歩むためです。このリンクから登録して、わたしを弟子づくりの師に選んでね: ${link}';
+	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
+		other: '${n}人を招待',
+	);
+	@override String active({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
+		other: '${n}人が最初の1週間を達成',
+	);
+	@override String months({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
+		other: '今年もらった月数: ${n} / ${max}か月',
+	);
+}
+
+// Path: invite.field
+class _Translations$invite$field$ja extends Translations$invite$field$fr {
+	_Translations$invite$field$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'だれに招待されましたか?';
+	@override String get hint => '相手のユーザー名(例: paul.ngono)';
+	@override String found({required Object name}) => '${name}さんからの招待';
+	@override String get unknown => 'ユーザー名が見つかりません';
+	@override String disciple({required Object name}) => '${name}さんがわたしの弟子づくりの師になります · わたしの報告を見られます';
+	@override String request({required Object name}) => '${name}さんにリクエストが届きます。';
 }
 
 // Path: games.journey
@@ -4635,6 +5415,42 @@ class _Translations$bible$v2$aroundPage$ja extends Translations$bible$v2$aroundP
 	);
 	@override String get review => '復習';
 	@override String get learn => '暗記する';
+}
+
+// Path: finances.wisdom.themes
+class _Translations$finances$wisdom$themes$ja extends Translations$finances$wisdom$themes$fr {
+	_Translations$finances$wisdom$themes$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get all => 'すべて';
+	@override String get heart => '心';
+	@override String get give => 'ささげる';
+	@override String get save => '貯める';
+	@override String get spend => '使う';
+	@override String get debt => '借金';
+}
+
+// Path: finances.export.doc
+class _Translations$finances$export$doc$ja extends Translations$finances$export$doc$fr {
+	_Translations$finances$export$doc$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '収支報告';
+	@override String get summary => 'まとめ';
+	@override String get ztf => 'ZTFシート · 家計';
+	@override String get plan => '計画と実際';
+	@override String get byEnvelope => '封筒ごとの支出';
+	@override String get savingsDebts => '貯金と借金';
+	@override String get debtsRepaid => '期間中の返済額';
+	@override String get byMonth => '月ごと';
+	@override String get monthColumn => '月';
+	@override String get total => '合計';
+	@override String get kind => '種類';
+	@override String get detail => '詳細';
 }
 
 // Path: journey.steps.firstReport
@@ -5276,6 +6092,8 @@ extension on TranslationsJa {
 			'app.tagline' => '毎日、いっしょに成長しよう。',
 			'app.languageName' => '日本語',
 			'app.shareInvite' => ({required Object url}) => 'CMFI Connectアプリをダウンロードしよう: ${url}',
+			'app.shareOnApp' => ({required Object what}) => 'CMFI Connectの${what}',
+			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
 			'common.retry' => 'もう一度',
 			'common.cancel' => 'キャンセル',
 			'common.save' => '保存',
@@ -5481,6 +6299,24 @@ extension on TranslationsJa {
 			'nav.bible' => '聖書',
 			'nav.games' => 'ゲーム',
 			'nav.menu' => 'マイページ',
+			'globalSearch.open' => '検索',
+			'globalSearch.hint' => '賛美歌、聖句、教え…',
+			'globalSearch.tip' => 'アプリ全体を検索: 賛美歌、聖書、教え、資料、イベント、祈りの課題、ページ。',
+			'globalSearch.recent' => '最近の検索',
+			'globalSearch.clearRecent' => 'すべて消去',
+			'globalSearch.removeRecent' => ({required Object query}) => '「${query}」を削除',
+			'globalSearch.all' => 'すべて',
+			'globalSearch.kinds.pages' => 'ページ',
+			'globalSearch.kinds.bible' => '聖書',
+			'globalSearch.kinds.hymns' => '賛美歌',
+			'globalSearch.kinds.teachings' => '教え',
+			'globalSearch.kinds.documents' => '資料',
+			'globalSearch.kinds.events' => 'イベント',
+			'globalSearch.kinds.prayer' => '祈りの課題',
+			'globalSearch.seeAll' => 'すべて見る',
+			'globalSearch.none' => ({required Object query}) => '「${query}」は見つかりませんでした。',
+			'globalSearch.offline' => 'オフライン: この部分はネットワークが戻ると表示されます。',
+			'globalSearch.offlineKept' => 'オフライン: ダウンロード済みのメッセージのみ。',
 			'home.greeting' => ({required Object name}) => 'こんにちは、${name}さん',
 			'home.greetingNoName' => 'こんにちは',
 			'home.progress' => ({required Object filled, required Object total}) => '${filled}/${total}',
@@ -5764,6 +6600,8 @@ extension on TranslationsJa {
 			'newItem.measuresKept' => '記録するものは変更できません。記入済みの日はそのまま残ります。',
 			'more.title' => 'その他',
 			'more.editProfile' => 'プロフィールを編集',
+			_ => null,
+		} ?? switch (path) {
 			'more.community' => '共同体',
 			'more.events' => 'イベント',
 			'more.reports' => '日々の報告',
@@ -5784,8 +6622,8 @@ extension on TranslationsJa {
 			'more.logoutPendingTitle' => '未送信の日があります',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'ネットワークなしで保存した${n}日分がまだ送信されていません。今ログアウトすると失われます。', ), 
 			'more.logoutAnyway' => 'ログアウト',
-			_ => null,
-		} ?? switch (path) {
+			'more.logoutSyncTitle' => 'まだアカウントに保存されていません',
+			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}件の変更(聖書、黙想…)がまだアカウントに保存されていません。次にこのスマホでログインしたときに送信されます。', ), 
 			'more.admin' => '管理',
 			'more.staff' => 'チームと役割',
 			'more.manageEvents' => 'イベントを管理',
@@ -5849,6 +6687,10 @@ extension on TranslationsJa {
 			'authorities.makeMakerText' => ({required Object name}) => '${name}さんに知らせます。',
 			'authorities.makeMakerTextFormer' => ({required Object name, required Object former}) => '${name}さんに知らせます。${former}さんはあなたのリーダーに残ります。',
 			'authorities.madeMaker' => ({required Object name}) => '${name}さんがあなたの弟子づくりの師になりました。',
+			'authorities.financeSharing.title' => '家計のまとめを共有する',
+			'authorities.financeSharing.help' => ({required Object name}) => '${name}さんには、その月のまとめがパーセントとはい/いいえで表示されます。金額、支出、貸し手は一切表示されません。',
+			'authorities.financeSharing.on' => ({required Object name}) => '家計のまとめを${name}さんと共有しています。',
+			'authorities.financeSharing.off' => ({required Object name}) => '${name}さんには家計のまとめが表示されなくなりました。',
 			'members.username' => 'ユーザー名',
 			'members.usernameHint' => '名.姓',
 			'members.usernameHelp' => 'ほかのメンバーがあなたを探すときに使います。',
@@ -5963,6 +6805,13 @@ extension on TranslationsJa {
 			'hymns.lyrics.shareText' => 'テキストを共有',
 			'hymns.lyrics.copy' => 'コピー',
 			'hymns.lyrics.reference' => ({required Object number, required Object title}) => '— 賛美歌${number}番、${title}',
+			'hymns.audio.listen' => 'この賛美歌を聴く',
+			'hymns.audio.pause' => '一時停止',
+			'hymns.audio.resume' => '再開',
+			'hymns.audio.stop' => '再生を停止',
+			'hymns.audio.offline' => 'この賛美歌はまだネットワークなしでは聴けません。一度聴くと、スマホに保存されます。',
+			'hymns.audio.hasAudio' => '音声あり',
+			'hymns.audio.nowPlaying' => '再生中',
 			'comingSoon.badge' => '近日公開',
 			'comingSoon.backHome' => 'ホームに戻る',
 			'events.title' => 'イベント',
@@ -6265,6 +7114,8 @@ extension on TranslationsJa {
 			'premium.end.dayTitle' => 'Premiumは明日終了します',
 			'premium.end.dayBody' => '何も失わないよう、今のうちに延長してね。新しい期間は終了日のあとに加わります。',
 			'premium.end.renewTitle' => 'まもなくPremiumが更新されます',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => '${date}に、スマホへ支払いのリクエストが届きます。PINで承認すると続けられます。',
 			'premium.nudge.title' => '歩みを記録に残そう',
 			'premium.nudge.text' => '神とともに歩んだ1年、目標の推移、ホーム画面ウィジェット。',
@@ -6298,8 +7149,6 @@ extension on TranslationsJa {
 			'premium.welcome.statsText' => '週ごとの成長を見よう。',
 			'premium.welcome.offlineText' => 'メッセージをどこでも聴けます。',
 			'premium.welcome.supportText' => '交わり全体のために、アプリが生き、育ちます。',
-			_ => null,
-		} ?? switch (path) {
 			'homeWidget.title' => '今日',
 			'homeWidget.done' => '完了',
 			'homeWidget.todo' => '未記入',
@@ -6709,9 +7558,34 @@ extension on TranslationsJa {
 			'verses.photoN' => ({required Object n}) => '画像 ${n}',
 			'verses.colorN' => ({required Object n}) => '色 ${n}',
 			'verses.ownPhoto' => 'あなたの写真',
+			'verses.youversionImages' => 'YouVersionの画像',
+			'verses.youversionImage' => 'YouVersionの画像',
+			'verses.youversionImageN' => ({required Object n}) => 'YouVersionの画像 ${n}',
 			'verses.style' => 'スタイル',
 			'verses.styleQuote' => '引用',
 			'verses.styleCard' => 'カード',
+			'bibleStudy.study' => '学ぶ',
+			'bibleStudy.studyOf' => ({required Object passage}) => '学び · ${passage}',
+			'bibleStudy.dictionary' => '辞典',
+			'bibleStudy.original' => 'ギリシャ語とヘブライ語',
+			'bibleStudy.dictionaryTitle' => '聖書辞典',
+			'bibleStudy.dictionaryHint' => '人物、場所、言葉…',
+			'bibleStudy.dictionaryTip' => '聖書の人物、場所、言葉を調べよう: アブラハム、エルサレム、恵み…',
+			'bibleStudy.dictionaryNone' => ({required Object query}) => '辞典に「${query}」は見つかりませんでした。',
+			'bibleStudy.dictionaryOf' => ({required Object word}) => '聖書辞典: 「${word}」',
+			'bibleStudy.noEntries' => 'これらの聖句についての項目は辞典にありません。',
+			'bibleStudy.inEnglish' => '項目は今のところ英語です。',
+			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary(1897年、パブリックドメイン)、Theographic Bible Metadata経由(CC BY-SA 4.0)',
+			'bibleStudy.hebrew' => 'ヘブライ語',
+			'bibleStudy.greek' => 'ギリシャ語',
+			'bibleStudy.verseIn' => ({required Object n, required Object language}) => '${n}節 · ${language}',
+			'bibleStudy.noOriginal' => 'この節の原文はありません。',
+			'bibleStudy.tapWord' => '単語をタップすると意味が表示されます。',
+			'bibleStudy.glossesInEnglish' => '逐語訳と定義は英語です。',
+			'bibleStudy.originalSource' => '原文と文法解析: Berean Interlinear Bible(パブリックドメイン)',
+			'bibleStudy.strong' => ({required Object number}) => 'ストロング番号 ${number}',
+			'bibleStudy.lexiconMissing' => 'この単語の項目は辞書にありません。',
+			'bibleStudy.lexiconSource' => '辞書: STEPBible.org / Tyndale House, Cambridge(CC BY 4.0)',
 			'bible.title' => '聖書',
 			'bible.books' => '書名',
 			'bible.oldTestament' => '旧約聖書',
@@ -6727,6 +7601,9 @@ extension on TranslationsJa {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}節', ), 
 			'bible.searchLimit' => ({required Object n}) => '最初の${n}節',
 			'bible.searchNeedsDownload' => '聖書全体から言葉を検索するには、ダウンロードしてね。「ヨハネ 3:16」のように箇所は入力できます。',
+			'bible.searchThemes' => 'このテーマについて',
+			'bible.searchWords' => 'これらの言葉を含む',
+			'bible.searchThemesAll' => 'すべて見る',
 			'bible.open' => ({required Object reference}) => '${reference}を開く',
 			'bible.previous' => '前の章',
 			'bible.next' => '次の章',
@@ -6751,6 +7628,8 @@ extension on TranslationsJa {
 			'bible.highlights' => 'ハイライト',
 			'bible.noFavorites' => '節をタップして「私の御言葉に保存」を選ぶと、ここに表示されます。',
 			'bible.noHighlights' => '節をタップして色を選ぶと、ハイライトできます。',
+			_ => null,
+		} ?? switch (path) {
 			'bible.tapHint' => '節をタップすると、ハイライト、保存、コピー、共有ができます。',
 			'bible.highlight' => ({required Object color}) => '${color}でハイライト',
 			'bible.colors.yellow' => '黄色',
@@ -6812,8 +7691,6 @@ extension on TranslationsJa {
 			'bible.listen.previousChapter' => '前の章',
 			'bible.listen.nextChapter' => '次の章',
 			'bible.listen.play' => '再生',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.pause' => '一時停止',
 			'bible.listen.creditHint' => 'Trésorsonoreのウェブサイトを開く',
 			'bible.listen.progress' => '章の進み具合',
@@ -7056,6 +7933,12 @@ extension on TranslationsJa {
 			'disciples.withGoals' => ({required Object items, required Object percent}) => '${items} · 目標 ${percent}%',
 			'disciples.noReportDay' => ({required Object date}) => '${date} · 報告なし',
 			'disciples.noReportDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '報告のない日が${n}日', ), 
+			'disciples.finances.title' => '今月の家計',
+			'disciples.finances.commitments' => ({required Object list}) => '決心: ${list}',
+			'disciples.finances.budget' => '予算',
+			'disciples.finances.tithe' => '十分の一献金',
+			'disciples.finances.offering' => '献金',
+			'disciples.finances.separator' => '、',
 			'weekStory.title' => '神とともに過ごした今週',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from}から${to}まで',
 			'weekStory.intro' => '今週、主とともに過ごしたことを振り返ろう。',
@@ -7120,6 +8003,14 @@ extension on TranslationsJa {
 			'yearStory.goalsLead' => 'あなたの目標',
 			'yearStory.goalsReached' => '平均達成率',
 			'yearStory.bestMonth' => ({required Object month, required Object percent}) => 'いちばん良かった月: ${month} · ${percent}',
+			'yearStory.yearWordLead' => 'あなたの今年の言葉',
+			'yearStory.yearWords.faithfulness' => '忠実',
+			'yearStory.yearWords.prayer' => '祈り',
+			'yearStory.yearWords.word' => 'みことば',
+			'yearStory.yearWords.consecration' => '献身',
+			'yearStory.yearWords.perseverance' => '忍耐',
+			'yearStory.yearWords.beginning' => '新しい始まり',
+			'yearStory.yearWordGoals' => ({required Object percent}) => '目標の${percent}を達成',
 			'yearStory.summaryTitle' => '神とともに過ごした私の1年',
 			'yearStory.statDays' => '日記入',
 			'yearStory.statStreak' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '日連続(自己ベスト)', ), 
@@ -7251,6 +8142,8 @@ extension on TranslationsJa {
 			'biblePlan.customDays' => '日数',
 			'biblePlan.customDaysHint' => '1日から730日まで',
 			'biblePlan.endsOn' => ({required Object date}) => '${date}に終了',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'プランは${date}に始まります。',
 			'biblePlan.start' => 'プランを始める',
 			'biblePlan.dayOf' => ({required Object total, required Object day}) => '${total}日中${day}日目',
@@ -7318,16 +8211,16 @@ extension on TranslationsJa {
 			'teachings.minutes' => ({required Object n}) => '${n}分',
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h}時間${m}分',
 			'teachings.left' => ({required Object time}) => '残り${time}',
+			'teachings.fresh' => '新着',
 			'teachings.nowPlaying' => '再生中',
 			'teachings.resume' => '再開',
 			'teachings.editions' => '開催回',
 			'teachings.allOfCategory' => 'すべてのメッセージ',
 			'teachings.backToShelves' => ({required Object name}) => '${name}のセクションに戻る',
+			'teachings.shelvesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}セクション', ), 
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}回の開催', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${name}のメッセージ${n}件をすべて見る', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'この開催回以外に、あと${n}件のメッセージ', ), 
-			_ => null,
-		} ?? switch (path) {
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}件のメッセージをダウンロード', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '未保存の${n}件のメッセージをダウンロード', ), 
 			'teachings.batchTitle' => 'スマホに保存しますか?',
@@ -7337,6 +8230,10 @@ extension on TranslationsJa {
 			'teachings.batchStop' => '止める',
 			'teachings.batchKept' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}件のメッセージがスマホにあります', ), 
 			'teachings.batchRemove' => '削除',
+			'teachings.batchShort' => 'ダウンロード',
+			'teachings.batchShortProgress' => ({required Object done, required Object total}) => '${done} / ${total}',
+			'teachings.batchOffline' => 'オフライン',
+			'teachings.batchBusy' => '別のダウンロードが進行中です',
 			'teachings.batchRemoveTitle' => 'これらのメッセージをスマホから削除しますか?',
 			'teachings.batchRemoveText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}件のメッセージは、ネットワークなしでは再生できなくなります。もう一度ダウンロードできます。', ), 
 			'teachings.sizeMb' => ({required Object n}) => '${n} MB',
@@ -7373,6 +8270,7 @@ extension on TranslationsJa {
 			'meditation.kept' => '黙想を保存しました',
 			'meditation.undone' => '報告から外しました',
 			'meditation.empty' => 'あなたの黙想がここに表示されます。',
+			'meditation.openInBible' => '聖書で開く',
 			'memorize.title' => '暗唱',
 			'memorize.subtitle' => '御言葉を心にたくわえよう',
 			'memorize.toReview' => '復習する',
@@ -7499,6 +8397,435 @@ extension on TranslationsJa {
 			'souls.prayerTitle' => 'ひとりの魂のために祈る',
 			'souls.prayerBody' => '今日の人のために、少し祈る時間を持とう。',
 			'souls.prayerChannel' => '魂のための祈り',
+			'finances.reminderTitle' => '家計のふり返り',
+			'finances.reminderBody' => '月末です。2分だけ取って、神の前で今月をふり返ろう。',
+			'finances.reminderChannel' => '毎月の家計ふり返り',
+			'finances.title' => 'わたしの家計',
+			'finances.moreSubtitle' => '十分の一献金、予算、貯金、借金',
+			'finances.stepOf' => ({required Object n, required Object total}) => 'ステップ ${n} / ${total}',
+			'finances.next' => '次へ',
+			'finances.commit' => '決心する',
+			'finances.committed' => '決心を保存しました。神があなたを強めてくださいますように!',
+			'finances.stepGive' => '神にささげる',
+			'finances.giveIntro' => 'すべての収入から、神のものを神にお返しします。',
+			'finances.tithe' => '十分の一献金をささげる',
+			'finances.titheHint' => 'すべての収入の10%',
+			'finances.offering' => '献金も加える',
+			'finances.offeringHint' => '十分の一献金に加えて、神が心に示されるとおりに',
+			'finances.verseGive' => '「十分の一全部をわたしの倉に携えてきなさい。……これをもってわたしを試みなさいと、万軍の主は言われる。」',
+			'finances.verseGiveRef' => 'マラキ書 3:10',
+			'finances.stepSave' => '貯金',
+			'finances.saveIntro' => '収入のたびに、その一部を取り分けます。',
+			'finances.hasSavings' => 'すでに貯金がある',
+			'finances.savingsStart' => '現在の貯金額',
+			'finances.savingsTarget' => '収入のうち貯金する割合',
+			'finances.noTarget' => 'まだ決めない',
+			'finances.verseSave' => '「知恵ある者の住まいには尊い宝があり、愚かな者はこれを飲みつくす。」',
+			'finances.verseSaveRef' => '箴言 21:20',
+			'finances.stepDebts' => '借金',
+			'finances.debtsIntro' => '借金から抜け出します。一つずつ、小さいものから。',
+			'finances.inDebt' => '今、借金がある',
+			'finances.verseDebts' => '「互に愛し合うことの外は、何人にも借りがあってはならない。」',
+			'finances.verseDebtsRef' => 'ローマ人への手紙 13:8',
+			'finances.stepBudget' => '予算と通貨',
+			'finances.budgetIntro' => '毎月、使う予定を封筒ごとに計画します。',
+			'finances.budget' => '毎月予算を立てる',
+			'finances.currency' => '通貨',
+			'finances.currencyHint' => '最初の金額を記録すると、もう変更できません。',
+			'finances.invalidAmount' => '正しい金額を入力してね。',
+			'finances.envelopes.housing' => '住居',
+			'finances.envelopes.food' => '食費',
+			'finances.envelopes.transport' => '交通',
+			'finances.envelopes.health' => '健康',
+			'finances.envelopes.family' => '家族',
+			'finances.envelopes.education' => '教育',
+			'finances.envelopes.other' => 'その他',
+			'finances.envelopes.utilities' => '公共料金',
+			'finances.envelopes.leisure' => 'お出かけ',
+			'finances.percent' => ({required Object n}) => '${n}%',
+			'finances.income' => '収入',
+			'finances.titheDue' => '今月の十分の一献金',
+			'finances.titheAhead' => '十分の一献金: 先払い済み',
+			'finances.titheGiven' => 'ささげた十分の一献金',
+			'finances.offeringGiven' => '献金',
+			'finances.faithful' => '十分の一献金に忠実',
+			'finances.left' => ({required Object amount}) => '残り ${amount}',
+			'finances.over' => ({required Object amount}) => '${amount} 超過',
+			'finances.plannedTitle' => ({required Object name}) => '「${name}」の予定',
+			'finances.plannedLabel' => '今月の予定額',
+			'finances.addEnvelope' => '封筒を追加',
+			'finances.envelopeName' => '封筒の名前',
+			'finances.savingsTitle' => '貯金',
+			'finances.savedThisMonth' => ({required Object percent}) => '今月の収入の${percent}',
+			'finances.savingsGoal' => ({required Object percent}) => '目標: ${percent}',
+			'finances.savingsBalance' => '貯金の合計',
+			'finances.entriesTitle' => '記録',
+			'finances.noEntries' => '今月の記録はありません。+ をタップして、収入、十分の一献金、支出を記録しよう。',
+			'finances.addEntry' => '記録する',
+			'finances.editEntry' => '記録を編集',
+			'finances.amount' => '金額',
+			'finances.day' => '日',
+			'finances.envelope' => '封筒',
+			'finances.note' => 'メモ(任意)',
+			'finances.deleteEntry' => '削除',
+			'finances.deleteConfirm' => 'この記録を削除しますか?',
+			'finances.deleted' => '記録を削除しました',
+			'finances.added' => '記録しました!',
+			'finances.hide' => '金額を隠す',
+			'finances.show' => '金額を表示',
+			'finances.lock' => ({required Object method}) => '${method}でロック',
+			'finances.lockedTitle' => '家計はロックされています',
+			'finances.unlock' => 'ロック解除',
+			'finances.unlockReason' => '家計を開く',
+			'finances.reminder' => '月末ふり返りのリマインダー',
+			'finances.commitments' => 'わたしの決心',
+			'finances.previousMonth' => '前の月',
+			'finances.nextMonth' => '次の月',
+			'finances.noEnvelope' => 'まず封筒を追加してね。',
+			'finances.kinds.income' => '収入',
+			'finances.kinds.tithe' => '十分の一献金',
+			'finances.kinds.offering' => '献金',
+			'finances.kinds.expense' => '支出',
+			'finances.kinds.saving' => '貯金',
+			'finances.kinds.withdrawal' => '引き出し',
+			'finances.debtsTitle' => '借金',
+			'finances.debtsLeft' => '返済残高',
+			'finances.nextDebt' => ({required Object name}) => '次に返すもの: ${name}',
+			'finances.noDebts' => '借金の記録はありません。神があなたを自由に守ってくださいますように!',
+			'finances.addDebt' => '借金を追加',
+			'finances.editDebt' => '借金を編集',
+			'finances.creditor' => '借りた相手',
+			'finances.debtAmount' => '借りた金額',
+			'finances.startedOn' => '開始日',
+			'finances.dueOn' => '返済期限',
+			'finances.noDueOn' => '期限なし',
+			'finances.debtNote' => 'メモ(任意)',
+			'finances.deleteDebt' => '借金を削除',
+			'finances.deleteDebtConfirm' => 'この借金と返済記録を削除しますか?',
+			'finances.debtSaved' => '借金を保存しました',
+			'finances.pay' => '返済を記録',
+			'finances.payTitle' => ({required Object name}) => '${name}への返済',
+			'finances.payLabel' => '返済額',
+			'finances.paid' => ({required Object amount, required Object paid}) => '${amount}のうち${paid}を返済',
+			'finances.debtLeft' => ({required Object amount}) => '残り ${amount}',
+			'finances.dueBy' => ({required Object date}) => '${date}まで',
+			'finances.closedDebts' => ({required Object n}) => '完済(${n})',
+			'finances.debtClosed' => '完済しました!神に栄光 🎉',
+			'finances.tooLarge' => '返済残高より多い金額です。',
+			'finances.stepsTitle' => '借金から抜け出す6つのステップ',
+			'finances.stepsDone' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '6ステップ中${n}', ), 
+			'finances.debtSteps.list' => 'すべての借金を書き出す',
+			'finances.debtSteps.pray' => '一つひとつのために祈る',
+			'finances.debtSteps.repent' => 'そこに至った原因を悔い改める',
+			'finances.debtSteps.means' => '返済の手段のために祈る',
+			'finances.debtSteps.plan' => '返済の計画を立てる',
+			'finances.debtSteps.repay' => '借金を一つずつ返す',
+			'finances.flowTitle' => 'お金の出入り',
+			'finances.flowIn' => '入',
+			'finances.flowOut' => '出',
+			'finances.flowGiven' => '神にささげた',
+			'finances.flowSpent' => '使った',
+			'finances.flowSaved' => '取り分けた',
+			'finances.flowBalance' => '今月の残り',
+			'finances.flowOver' => '今月は入ったより出たほうが多くなりました。',
+			'finances.flowPlanned' => ({required Object amount}) => '予定 ${amount} のうち',
+			'finances.flowPlanHint' => '計画は金額を取り分けますが、何も記録しません。「今月のわたしの計画」の行をタップして、ささげた、使った、貯めた金額を記録しよう。',
+			'finances.flowTrend' => '最近の月',
+			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: 入 ${incoming}、出 ${outgoing}',
+			'finances.titheDoneTitle' => '十分の一献金をすべてささげました!',
+			'finances.amen' => 'アーメン',
+			'finances.report.title' => ({required Object month}) => '${month}のまとめ',
+			'finances.report.textTitle' => ({required Object month}) => 'わたしの家計のまとめ · ${month}',
+			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
+			'finances.report.given' => '神にささげた',
+			'finances.report.faithful' => '十分の一献金に忠実',
+			'finances.report.offering' => '献金',
+			'finances.report.savings' => '貯金',
+			'finances.report.debts' => '借金',
+			'finances.report.budget' => '予算を守った',
+			'finances.report.yes' => 'はい',
+			'finances.report.no' => 'いいえ',
+			'finances.report.noIncome' => '収入なし',
+			'finances.report.noBudget' => '予算なし',
+			'finances.report.savedYes' => ({required Object percent}) => 'はい(${percent})',
+			'finances.report.debtsDown' => '減っている',
+			'finances.report.debtsSame' => '今月は返済なし',
+			'finances.report.noDebt' => '借金なし',
+			'finances.report.income' => '収入',
+			'finances.report.tithe' => '十分の一献金',
+			'finances.report.saved' => '貯金',
+			'finances.report.withAmounts' => '金額を含める',
+			'finances.report.withAmountsHint' => 'オフのときは、パーセントとはい/いいえだけが共有されます。',
+			'finances.report.share' => '共有',
+			'finances.report.asImage' => '画像で',
+			'finances.report.asText' => 'テキストで',
+			'finances.report.brand' => 'CMFI Connect · わたしの家計',
+			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}件完済', ), 
+			'finances.seeReport' => '今月のまとめを見る',
+			'finances.wisdom.title' => 'お金の知恵',
+			'finances.wisdom.intro' => '聖書と偉大な著者たちから学んだ確かな原則を、わたしたちの言葉で。忠実にささげ、貯め、借金から抜け出し、よく管理するために。',
+			'finances.wisdom.today' => '今日の原則',
+			'finances.wisdom.todayLine' => ({required Object title}) => '今日: ${title}',
+			'finances.wisdom.themes.all' => 'すべて',
+			'finances.wisdom.themes.heart' => '心',
+			'finances.wisdom.themes.give' => 'ささげる',
+			'finances.wisdom.themes.save' => '貯める',
+			'finances.wisdom.themes.spend' => '使う',
+			'finances.wisdom.themes.debt' => '借金',
+			'finances.wisdom.inspiredBy' => ({required Object author}) => '${author}にならって',
+			'finances.wisdom.inApp' => 'アプリでは',
+			'finances.wisdom.source' => '聖句: 口語訳聖書',
+			'finances.wisdom.titles.0' => 'すべては神のもの',
+			'finances.wisdom.titles.1' => 'まず神',
+			'finances.wisdom.titles.2' => '喜んでささげる',
+			'finances.wisdom.titles.3' => '神の次にすぐ取り分ける',
+			'finances.wisdom.titles.4' => '思わぬ出費へのクッション',
+			'finances.wisdom.titles.5' => '小さな金額が積み重なる',
+			'finances.wisdom.titles.6' => 'すべてのお金に役割を',
+			'finances.wisdom.titles.7' => '収入より低い生活を',
+			'finances.wisdom.titles.8' => '新しい借金をしない',
+			'finances.wisdom.titles.9' => '雪だるま式',
+			'finances.wisdom.titles.10' => '満ち足りる心',
+			'finances.wisdom.titles.11' => '稼ぎ、貯め、ささげる',
+			'finances.wisdom.texts.0' => 'お金はあなたのものではなく、あなたが管理するものです。得たものは神から託されたもので、一つひとつの支出は神の名によってなされる決断です。心を込めて管理すること自体が、すでに礼拝です。',
+			'finances.wisdom.texts.1' => '収入が入った日には、家賃や買い物より先に、まず十分の一献金を取り分けよう。最初にささげるものは、だれに信頼しているかを表します。残りからささげようとすると、たいてい足りなくなります。',
+			'finances.wisdom.texts.2' => '神は金額より心をご覧になります。アメリカの実業家R・G・ルトゥルノーは、ついに収入の90%をささげるようになりました。神のシャベルは自分のものより大きい、と好んで言っていたそうです。種をまくように、惜しみなくささげよう。',
+			'finances.wisdom.texts.3' => '『バビロンの大富豪』の第一の秘訣は、稼いだものの一部を自分のもとに残すこと。神の次に、使う前に、毎回の収入から決まった割合を取り分けよう。残ったものは使われ、取り分けたものは増えていきます。',
+			'finances.wisdom.texts.4' => '故障、病気、葬儀。思わぬ出来事は必ずやって来ます。少しずつ、1か月分の生活費、そして3か月分を取り分けよう。このクッションがあれば、思わぬ出来事が借金に変わることはもうありません。',
+			'finances.wisdom.texts.5' => '「小さな出費に用心せよ。小さな水漏れが大きな船を沈める」とベンジャミン・フランクリンは書きました。毎日のコーヒー、使っていないサブスク… 逆に、毎週取り分ける小さな額。どちらも積み重なります。',
+			'finances.wisdom.texts.6' => '月が始まる前に、すべてのお金に役割を与えよう。十分の一献金、貯金、住居、食費… 目的のないお金がなくなるまで。予算は牢獄ではなく、冷静な頭で前もって下す決断です。',
+			'finances.wisdom.texts.7' => '裕福な人の多くは、思ったより質素に暮らしています。長い間、稼ぐより少なく使い、人に見せようとしません。生活水準を他人に合わせず、自分が受けたものに合わせよう。',
+			'finances.wisdom.texts.8' => '借りる者は貸す者のために働きます。まずは借金を増やさないことから。新しいローンも、後払いの買い物もなし。穴から出るのに、さらに深く掘る人はいません。',
+			'finances.wisdom.texts.9' => '借金を小さい順に書き出そう。すべてに最低額を払い、残りは全部いちばん小さいものに。それを完済したら、払っていた額を次の借金に加えよう。雪だるまは大きくなり、一つの勝利が次の勝利を励まします。',
+			'finances.wisdom.texts.10' => '満ち足りるとは、すべてを持つことではなく、神が今日くださるものに平安を持つことです。ジェレマイア・バローズはそれを「まれな宝石」と呼びました。幸せを約束する買い物から解放し、幸せを奪う借金から守ってくれます。',
+			'finances.wisdom.texts.11' => 'ジョン・ウェスレーはお金の使い方を三つのルールにまとめました。正直に、できるだけ稼ぎなさい。無駄なく、できるだけ貯めなさい。できるだけ与えなさい。勤勉な働きが、ほかの二つを支えます。',
+			'finances.wisdom.practices.0' => 'すべての出入りを記録しよう。それが管理人としてのあなたの報告です。',
+			'finances.wisdom.practices.1' => '収入を記録するとすぐに、十分の一献金の額が表示されます。何よりも先にささげよう。',
+			'finances.wisdom.practices.2' => '献金も記録しよう。月のまとめに反映されます。',
+			'finances.wisdom.practices.3' => '「わたしの決心」で貯金の目標を決め、取り分けた額は「貯金」として記録しよう。',
+			'finances.wisdom.practices.4' => 'このクッションを最初の貯金にして、本当の緊急時だけ使おう(「引き出し」)。',
+			'finances.wisdom.practices.5' => '「お金の出入り」の「使った」を見てみよう。小さな行が大きな額になります。',
+			'finances.wisdom.practices.6' => '月の初めに、各封筒に金額を決めよう。翌月もそれが引き継がれます。',
+			'finances.wisdom.practices.7' => '「今月の残り」をゼロより上に保とう。',
+			'finances.wisdom.practices.8' => '「借金」で、6つのステップの最初「すべての借金を書き出す」にチェックを入れよう。',
+			'finances.wisdom.practices.9' => '「借金」ではいちばん小さいものが先。返済のたびに記録しよう。',
+			'finances.wisdom.practices.10' => 'どの封筒にも入らない買い物の前は、一日待って祈ろう。',
+			'finances.wisdom.practices.11' => '毎月まとめを開こう。ささげる、貯める、使うが一つのページで見られます。',
+			'finances.wisdom.verses.0' => '「地と、それに満ちるもの、世界と、そのうちに住む者とは主のものである。」',
+			'finances.wisdom.verses.1' => '「あなたの財産と、すべての産物の初物とをもって主をあがめよ。……」',
+			'finances.wisdom.verses.2' => '「各自は惜しむ心からでなく、また、しいられてでもなく、自ら心で決めたとおりにすべきである。神は喜んで施す人を愛して下さるのである。」',
+			'finances.wisdom.verses.3' => '「知恵ある者の住まいには尊い宝があり、愚かな者はこれを飲みつくす。」',
+			'finances.wisdom.verses.4' => '「ありは力のない種類だが、その食物を夏のうちに備える。……」',
+			'finances.wisdom.verses.5' => '「急いで得た富は減る、少しずつたくわえる者はそれを増すことができる。」',
+			'finances.wisdom.verses.6' => '「あなたがたのうちで、だれかが邸宅を建てようと思うなら、それを仕上げるのに足りるだけの金を持っているかどうかを見るために、まず、すわってその費用を計算しないだろうか。」',
+			'finances.wisdom.verses.7' => '「それから人々にむかって言われた、『あらゆる貪欲に対してよくよく警戒しなさい。たといたくさんの物を持っていても、人のいのちは、持ち物にはよらないのである』。」',
+			'finances.wisdom.verses.8' => '「富める者は貧しい者を治め、借りる者は貸す人の奴隷となる。」',
+			'finances.wisdom.verses.9' => '「悪しき者は物を借りて返さない、しかし正しい者は寛大であって施す。」',
+			'finances.wisdom.verses.10' => '「しかし、信心があって足ることを知るのは、大きな利得である。」',
+			'finances.wisdom.verses.11' => '「手を動かすことを怠る者は貧しくなり、勤め働く者の手は富を得る。」',
+			'finances.wisdom.refs.0' => '詩篇 24:1',
+			'finances.wisdom.refs.1' => '箴言 3:9',
+			'finances.wisdom.refs.2' => 'コリント人への第二の手紙 9:7',
+			'finances.wisdom.refs.3' => '箴言 21:20',
+			'finances.wisdom.refs.4' => '箴言 30:25',
+			'finances.wisdom.refs.5' => '箴言 13:11',
+			'finances.wisdom.refs.6' => 'ルカによる福音書 14:28',
+			'finances.wisdom.refs.7' => 'ルカによる福音書 12:15',
+			'finances.wisdom.refs.8' => '箴言 22:7',
+			'finances.wisdom.refs.9' => '詩篇 37:21',
+			'finances.wisdom.refs.10' => 'テモテへの第一の手紙 6:6',
+			'finances.wisdom.refs.11' => '箴言 10:4',
+			'finances.categories.housing' => '住居',
+			'finances.categories.food' => '食費',
+			'finances.categories.transport' => '交通',
+			'finances.categories.utilities' => '公共料金',
+			'finances.categories.health' => '健康',
+			'finances.categories.education' => '教育と子ども',
+			'finances.categories.family' => '家族と支援',
+			'finances.categories.clothing' => '衣服',
+			'finances.categories.leisure' => 'お出かけと娯楽',
+			'finances.categories.other' => 'その他',
+			'finances.plan.title' => '今月のわたしの計画',
+			'finances.plan.noIncome' => '収入を記録しよう。計画が自動で埋まります。',
+			'finances.plan.fixed' => '固定',
+			'finances.plan.toGive' => ({required Object amount}) => 'ささげる額: ${amount}',
+			'finances.plan.given' => 'ささげた',
+			'finances.plan.carried' => ({required Object amount}) => 'うち ${amount} は繰り越し',
+			'finances.plan.toSave' => ({required Object amount}) => '取り分ける額: ${amount}',
+			'finances.plan.saved' => '取り分けた',
+			'finances.plan.choosePercent' => '割合を選ぶ',
+			'finances.plan.nothingPlanned' => '今月の予定はありません',
+			'finances.plan.paid' => '支払済み',
+			_ => null,
+		} ?? switch (path) {
+			'finances.plan.unassigned' => '未配分',
+			'finances.plan.overIncome' => ({required Object amount}) => '収入より${amount}多く計画しています。',
+			'finances.plan.advised' => 'おすすめの計画',
+			'finances.plan.aboveBenchmark' => '目安を超えています',
+			'finances.plan.titheToGive' => '今月ささげる額',
+			'finances.plan.planned' => '予定',
+			'finances.plan.spent' => '使った',
+			'finances.plan.left' => '残り',
+			'finances.plan.note' => ({required Object amount}) => '${amount}を記録',
+			'finances.plan.noteAmount' => '金額を記録',
+			'finances.plan.editEnvelope' => '封筒を編集',
+			'finances.plan.changePercent' => '割合を変更',
+			'finances.plan.changeMonth' => '今月の金額を変更',
+			'finances.plan.backToAuto' => '自動の金額に戻す',
+			'finances.plan.adjustedHint' => '今月だけ金額を変更しました',
+			'finances.plan.autoHint' => ({required Object percent}) => '今月の収入の${percent}',
+			'finances.plan.fixedHint' => '毎月決まった金額',
+			'finances.plan.manualHint' => '毎月、手動で計画',
+			'finances.plan.titheHint' => 'いつも収入の10分の1',
+			'finances.plan.offeringTitle' => 'あなたの献金',
+			'finances.plan.savingTitle' => 'あなたの貯金',
+			'finances.plan.percentLabel' => '収入に対する割合',
+			'finances.plan.percentWorth' => ({required Object amount}) => '今月は${amount}',
+			'finances.plan.percentFromGoal' => '報告の「献金」の目標からの提案',
+			'finances.plan.percentInvalid' => '0から100の間。',
+			'finances.plan.percentSaved' => '割合を保存しました',
+			'finances.plan.monthSaved' => '今月の金額を保存しました',
+			'finances.envelopeForm.menu' => ({required Object name}) => '「${name}」のオプション',
+			'finances.envelopeForm.edit' => '編集',
+			'finances.envelopeForm.remove' => '削除',
+			'finances.envelopeForm.addTitle' => '新しい封筒',
+			'finances.envelopeForm.editTitle' => '封筒を編集',
+			'finances.envelopeForm.nameRequired' => '封筒に名前をつけてね。',
+			'finances.envelopeForm.category' => 'カテゴリー',
+			'finances.envelopeForm.suggested' => '名前からの提案',
+			'finances.envelopeForm.share' => '毎月の予定',
+			'finances.envelopeForm.sharePercent' => '収入の%',
+			'finances.envelopeForm.shareFixed' => '固定額',
+			'finances.envelopeForm.shareManual' => '手動',
+			'finances.envelopeForm.percentInvalid' => '1から100の間。',
+			'finances.envelopeForm.amountLabel' => '毎月の金額',
+			'finances.envelopeForm.manualHint' => '予定額は毎月自分で入力します。',
+			'finances.envelopeForm.noIncomeWorth' => '金額は毎月の収入に合わせて変わります。',
+			'finances.envelopeForm.archive' => '封筒を削除',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => '「${name}」を削除しますか?',
+			'finances.envelopeForm.archiveText' => 'すでに記録した支出はそれぞれの月に残ります。今後は表示されません。',
+			'finances.envelopeForm.archived' => '封筒を削除しました',
+			'finances.envelopeForm.saved' => '封筒を保存しました',
+			'finances.envelopeForm.pastHint' => '過去の月は、その月の計画をそのまま残します。',
+			'finances.advice.benchmarkMax' => ({required Object percent}) => '目安: 収入の${percent}まで。',
+			'finances.advice.benchmarkRange' => ({required Object low, required Object high}) => '目安: 収入の${low}〜${high}。',
+			'finances.advice.benchmarkWants' => ({required Object percent}) => '目安: 欲しいもの全体(お出かけ、衣服)で${percent}まで。',
+			'finances.advice.benchmarkFood' => '収入の10〜15%が多く、収入が少ないともっと多くなります。',
+			'finances.advice.sourceRamsey' => '出典: Ramsey Solutions。',
+			'finances.advice.sourceHousing' => '出典: Ramsey Solutions。30%を超えると、その世帯は「住居費負担過重」とされます(HUD基準、アメリカ)。',
+			'finances.advice.sourceWants' => '出典: E・ウォーレンとA・ウォーレン・ティアギの50/30/20ルール、『All Your Worth』(2005年)。',
+			'finances.advice.sourceFood' => '一般的な目安で、特定の出典はありません。',
+			'finances.advice.disclaimer' => 'これらは主に北米の著者による目安です。あなたの状況に合わせて調整しよう。',
+			'finances.advice.give' => 'ささげる',
+			'finances.advice.save' => '貯める',
+			'finances.advice.live' => '暮らす',
+			'finances.advice.benchmark' => ({required Object percent}) => '目安 ${percent}',
+			'finances.advice.needsWants' => ({required Object needs, required Object wants}) => '暮らしに: 必要なものに${needs}、欲しいもの(お出かけ、衣服)に${wants}。',
+			'finances.advice.rule503020' => '50/30/20の目安: 必要なものに50%、欲しいものに30%、貯金に20%。',
+			'finances.advice.rule101080' => '10 · 10 · 80の目安: 10%をささげ、10%を貯め、80%で暮らす。',
+			'finances.advice.saveMore' => ({required Object percent}) => '貯金の計画が${percent}未満です。小さな一歩でも意味があります。',
+			'finances.advice.understand' => '目安について知る',
+			'finances.advice.offerTitle' => 'あなたの収入に合ったおすすめの計画は?',
+			'finances.advice.offerText' => '定評ある目安に沿って、収入を封筒に振り分けます。適用する前に好きなように変更できます。',
+			'finances.advice.offerSee' => 'おすすめの計画を見る',
+			'finances.advice.offerLater' => 'あとで',
+			'finances.advice.advisedIntro' => '今月の収入全体を振り分ける一つの方法です。好きなように変更してから適用しよう。',
+			'finances.advice.total' => '合計',
+			'finances.advice.over100' => ({required Object percent}) => '合計が100%を超えています。${percent}減らしてね。',
+			'finances.advice.apply' => '適用',
+			'finances.advice.applied' => '計画を適用しました',
+			'finances.advice.needIncome' => 'おすすめの計画は今月の収入を振り分けます。まず収入を記録してね。',
+			'finances.advice.noteIncome' => '収入を記録',
+			'finances.advice.fixedKept' => ({required Object amount}) => '固定額を維持: ${amount}',
+			'finances.advice.percentFor' => ({required Object name}) => '割合: ${name}',
+			'finances.categoryWords.housing.0' => '家賃',
+			'finances.categoryWords.housing.1' => '家',
+			'finances.categoryWords.housing.2' => '住居',
+			'finances.categoryWords.housing.3' => '住宅',
+			'finances.categoryWords.housing.4' => '賃貸',
+			'finances.categoryWords.housing.5' => 'アパート',
+			'finances.categoryWords.housing.6' => 'マンション',
+			'finances.categoryWords.housing.7' => 'ローン',
+			'finances.categoryWords.food.0' => '食費',
+			'finances.categoryWords.food.1' => '食料',
+			'finances.categoryWords.food.2' => '食品',
+			'finances.categoryWords.food.3' => '買い物',
+			'finances.categoryWords.food.4' => '食事',
+			'finances.categoryWords.food.5' => 'スーパー',
+			'finances.categoryWords.food.6' => '市場',
+			'finances.categoryWords.transport.0' => '交通',
+			'finances.categoryWords.transport.1' => 'タクシー',
+			'finances.categoryWords.transport.2' => '燃料',
+			'finances.categoryWords.transport.3' => 'ガソリン',
+			'finances.categoryWords.transport.4' => '運賃',
+			'finances.categoryWords.transport.5' => '車',
+			'finances.categoryWords.transport.6' => '電車',
+			'finances.categoryWords.transport.7' => 'バス',
+			'finances.categoryWords.transport.8' => '通勤',
+			'finances.categoryWords.utilities.0' => '料金',
+			'finances.categoryWords.utilities.1' => '請求',
+			'finances.categoryWords.utilities.2' => '電気',
+			'finances.categoryWords.utilities.3' => '水道',
+			'finances.categoryWords.utilities.4' => '電話',
+			'finances.categoryWords.utilities.5' => '携帯',
+			'finances.categoryWords.utilities.6' => 'インターネット',
+			'finances.categoryWords.utilities.7' => 'ガス',
+			'finances.categoryWords.utilities.8' => '光熱費',
+			'finances.categoryWords.health.0' => '健康',
+			'finances.categoryWords.health.1' => '薬',
+			'finances.categoryWords.health.2' => '病院',
+			'finances.categoryWords.health.3' => '薬局',
+			'finances.categoryWords.health.4' => '医者',
+			'finances.categoryWords.health.5' => '医療',
+			'finances.categoryWords.education.0' => '学校',
+			'finances.categoryWords.education.1' => '学費',
+			'finances.categoryWords.education.2' => '教育',
+			'finances.categoryWords.education.3' => '子ども',
+			'finances.categoryWords.education.4' => '子供',
+			'finances.categoryWords.education.5' => '本',
+			'finances.categoryWords.education.6' => '研修',
+			'finances.categoryWords.education.7' => '勉強',
+			'finances.categoryWords.family.0' => '家族',
+			'finances.categoryWords.family.1' => '両親',
+			'finances.categoryWords.family.2' => '親戚',
+			'finances.categoryWords.family.3' => '仕送り',
+			'finances.categoryWords.family.4' => '支援',
+			'finances.categoryWords.clothing.0' => '服',
+			'finances.categoryWords.clothing.1' => '衣服',
+			'finances.categoryWords.clothing.2' => '衣類',
+			'finances.categoryWords.clothing.3' => '靴',
+			'finances.categoryWords.leisure.0' => 'お出かけ',
+			'finances.categoryWords.leisure.1' => '娯楽',
+			'finances.categoryWords.leisure.2' => 'レジャー',
+			'finances.categoryWords.leisure.3' => '外食',
+			'finances.categoryWords.leisure.4' => 'レストラン',
+			'finances.categoryWords.leisure.5' => '映画',
+			'finances.categoryWords.leisure.6' => '旅行',
+			'finances.categoryWords.leisure.7' => '休暇',
+			'finances.export.title' => 'PDFで書き出す',
+			'finances.export.tileText' => '週、月、年',
+			'finances.export.screenTitle' => '収支を書き出す',
+			'finances.export.week' => '週',
+			'finances.export.month' => '月',
+			'finances.export.year' => '年',
+			'finances.export.previous' => '前の期間',
+			'finances.export.next' => '次の期間',
+			'finances.export.amountsHint' => 'PDFには常に金額が含まれます。あなた自身の書類だからです。',
+			'finances.export.missing' => 'この期間のうち1か月分を読み込めませんでした。接続があるときにもう一度試してね。',
+			'finances.export.empty' => 'この期間の記録はありません。',
+			'finances.export.entriesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}件', ), 
+			'finances.export.doc.title' => '収支報告',
+			'finances.export.doc.summary' => 'まとめ',
+			'finances.export.doc.ztf' => 'ZTFシート · 家計',
+			'finances.export.doc.plan' => '計画と実際',
+			'finances.export.doc.byEnvelope' => '封筒ごとの支出',
+			'finances.export.doc.savingsDebts' => '貯金と借金',
+			'finances.export.doc.debtsRepaid' => '期間中の返済額',
+			'finances.export.doc.byMonth' => '月ごと',
+			'finances.export.doc.monthColumn' => '月',
+			'finances.export.doc.total' => '合計',
+			'finances.export.doc.kind' => '種類',
+			'finances.export.doc.detail' => '詳細',
 			'fasts.title' => '私の断食',
 			'fasts.intro' => '神のために自分を聖別しよう。断食の種類と、何のために断食するかを選んでね。守った日は報告に数えられます。',
 			'fasts.moreSubtitle' => '完全断食か部分断食、毎日数えます',
@@ -7684,6 +9011,29 @@ extension on TranslationsJa {
 			'me.nextStep' => ({required Object name}) => '次: ${name}',
 			'me.soulsDue' => ({required Object n}) => 'もう一度連絡する人: ${n}人',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}人', ), 
+			'invite.menuTitle' => '友だちを招待',
+			'invite.menuSubtitle' => '最初の1週間のあと、それぞれにPremium 1か月',
+			'invite.renameWarning' => '変更すると、すでに送った招待リンクは使えなくなります。',
+			'invite.screen.title' => '友だちを招待',
+			'invite.screen.discipleTitle' => '弟子を招待',
+			'invite.screen.headline' => '兄弟姉妹を誘おう',
+			'invite.screen.reward' => '相手が最初の1か月で報告を7回記入したら、あなたと相手にPremium 1か月。年に最大12か月までもらえます。',
+			'invite.screen.discipleHeadline' => '新しい弟子とともに歩もう',
+			'invite.screen.discipleText' => '未来の弟子がこのリンクで登録すると、あなたに弟子づくりの師のリクエストが届きます。ワンタップで承認できます。相手の最初の1週間のあと、お二人それぞれにPremium 1か月。',
+			'invite.screen.toDisciple' => 'だれかとともに歩んでいる? 弟子づくりの師のリンクを送ろう',
+			'invite.screen.shareButton' => 'リンクを共有',
+			'invite.screen.share' => ({required Object link}) => 'CMFI Connectに招待します。神との歩みを毎日記録できる、共同体のアプリです。わたしのリンクから登録してね: ${link}',
+			'invite.screen.discipleShare' => ({required Object link}) => 'CMFI Connectに招待します。神とともに、あなたと一緒に歩むためです。このリンクから登録して、わたしを弟子づくりの師に選んでね: ${link}',
+			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}人を招待', ), 
+			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}人が最初の1週間を達成', ), 
+			'invite.screen.months' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '今年もらった月数: ${n} / ${max}か月', ), 
+			'invite.field.label' => 'だれに招待されましたか?',
+			'invite.field.hint' => '相手のユーザー名(例: paul.ngono)',
+			'invite.field.found' => ({required Object name}) => '${name}さんからの招待',
+			'invite.field.unknown' => 'ユーザー名が見つかりません',
+			'invite.field.disciple' => ({required Object name}) => '${name}さんがわたしの弟子づくりの師になります · わたしの報告を見られます',
+			'invite.field.request' => ({required Object name}) => '${name}さんにリクエストが届きます。',
+			'invite.alreadyMember' => 'すでにアカウントがあります。この招待は新しいメンバー向けです。',
 			'settings.analytics' => 'アプリの改善に協力する',
 			'settings.analyticsText' => '利用統計のみ。名前、電話番号、書いた内容は含みません',
 			'settings.title' => '設定',
@@ -7820,6 +9170,8 @@ extension on TranslationsJa {
 			'games.offlineKeptShort' => '保存済み',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}レッスン', ), 
 			'games.flightTitle' => '空飛ぶ御言葉',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightText' => 'ボーナス: 御言葉の言葉を順番につかまえよう',
 			'games.flightHint' => 'ゾエの上か下をタップして飛ばし、言葉を順番につかまえてね。',
 			'games.flightWon' => '御言葉を覚えました!',
@@ -7840,8 +9192,6 @@ extension on TranslationsJa {
 			'games.journey.places.6' => '幕屋',
 			'games.journey.places.7' => 'カデシュ',
 			'games.journey.places.8' => 'モアブの平野',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.9' => 'ヨルダン川',
 			'games.journey.places.10' => 'エリコ',
 			'games.journey.places.11' => 'カナン',

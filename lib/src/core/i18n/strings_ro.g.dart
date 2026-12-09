@@ -47,6 +47,7 @@ class TranslationsRo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$ro auth = _Translations$auth$ro._(_root);
 	@override late final _Translations$countries$ro countries = _Translations$countries$ro._(_root);
 	@override late final _Translations$nav$ro nav = _Translations$nav$ro._(_root);
+	@override late final _Translations$globalSearch$ro globalSearch = _Translations$globalSearch$ro._(_root);
 	@override late final _Translations$home$ro home = _Translations$home$ro._(_root);
 	@override late final _Translations$reports$ro reports = _Translations$reports$ro._(_root);
 	@override late final _Translations$reminder$ro reminder = _Translations$reminder$ro._(_root);
@@ -70,6 +71,7 @@ class TranslationsRo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shortcuts$ro shortcuts = _Translations$shortcuts$ro._(_root);
 	@override late final _Translations$blocking$ro blocking = _Translations$blocking$ro._(_root);
 	@override late final _Translations$verses$ro verses = _Translations$verses$ro._(_root);
+	@override late final _Translations$bibleStudy$ro bibleStudy = _Translations$bibleStudy$ro._(_root);
 	@override late final _Translations$bible$ro bible = _Translations$bible$ro._(_root);
 	@override late final _Translations$profilePhoto$ro profilePhoto = _Translations$profilePhoto$ro._(_root);
 	@override late final _Translations$disciples$ro disciples = _Translations$disciples$ro._(_root);
@@ -82,6 +84,7 @@ class TranslationsRo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$ro meditation = _Translations$meditation$ro._(_root);
 	@override late final _Translations$memorize$ro memorize = _Translations$memorize$ro._(_root);
 	@override late final _Translations$souls$ro souls = _Translations$souls$ro._(_root);
+	@override late final _Translations$finances$ro finances = _Translations$finances$ro._(_root);
 	@override late final _Translations$fasts$ro fasts = _Translations$fasts$ro._(_root);
 	@override late final _Translations$received$ro received = _Translations$received$ro._(_root);
 	@override late final _Translations$update$ro update = _Translations$update$ro._(_root);
@@ -89,6 +92,7 @@ class TranslationsRo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$gamification$ro gamification = _Translations$gamification$ro._(_root);
 	@override late final _Translations$menu$ro menu = _Translations$menu$ro._(_root);
 	@override late final _Translations$me$ro me = _Translations$me$ro._(_root);
+	@override late final _Translations$invite$ro invite = _Translations$invite$ro._(_root);
 	@override late final _Translations$settings$ro settings = _Translations$settings$ro._(_root);
 	@override late final _Translations$reading$ro reading = _Translations$reading$ro._(_root);
 	@override late final _Translations$games$ro games = _Translations$games$ro._(_root);
@@ -108,6 +112,8 @@ class _Translations$app$ro extends Translations$app$fr {
 	@override String get tagline => 'Creștem împreună, în fiecare zi.';
 	@override String get languageName => 'Română';
 	@override String shareInvite({required Object url}) => 'Descarcă aplicația CMFI Connect: ${url}';
+	@override String shareOnApp({required Object what}) => '${what} pe CMFI Connect';
+	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
 }
 
 // Path: common
@@ -254,6 +260,27 @@ class _Translations$nav$ro extends Translations$nav$fr {
 	@override String get bible => 'Biblia';
 	@override String get games => 'Jocuri';
 	@override String get menu => 'Tu';
+}
+
+// Path: globalSearch
+class _Translations$globalSearch$ro extends Translations$globalSearch$fr {
+	_Translations$globalSearch$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get open => 'Caută';
+	@override String get hint => 'Cântare, verset, învățătură…';
+	@override String get tip => 'Caută în toată aplicația: cântări, Biblie, învățături, documente, evenimente, subiecte de rugăciune și pagini.';
+	@override String get recent => 'Căutări recente';
+	@override String get clearRecent => 'Șterge tot';
+	@override String removeRecent({required Object query}) => 'Elimină „${query}”';
+	@override String get all => 'Tot';
+	@override late final _Translations$globalSearch$kinds$ro kinds = _Translations$globalSearch$kinds$ro._(_root);
+	@override String get seeAll => 'Vezi tot';
+	@override String none({required Object query}) => 'Nimic găsit pentru „${query}”.';
+	@override String get offline => 'Fără conexiune: această parte revine odată cu rețeaua.';
+	@override String get offlineKept => 'Fără conexiune: doar mesajele descărcate.';
 }
 
 // Path: home
@@ -517,6 +544,12 @@ class _Translations$more$ro extends Translations$more$fr {
 		other: '${n} de zile salvate fără rețea nu au fost încă trimise. Dacă te deconectezi acum, vor fi pierdute.',
 	);
 	@override String get logoutAnyway => 'Deconectează-te';
+	@override String get logoutSyncTitle => 'Încă nu sunt în contul tău';
+	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
+		one: '${n} modificare (Biblie, meditații…) nu este încă salvată în contul tău. Va fi trimisă data viitoare când te conectezi pe acest telefon.',
+		few: '${n} modificări (Biblie, meditații…) nu sunt încă salvate în contul tău. Vor fi trimise data viitoare când te conectezi pe acest telefon.',
+		other: '${n} de modificări (Biblie, meditații…) nu sunt încă salvate în contul tău. Vor fi trimise data viitoare când te conectezi pe acest telefon.',
+	);
 	@override String get admin => 'Administrare';
 	@override String get staff => 'Echipă și roluri';
 	@override String get manageEvents => 'Gestionează evenimentele';
@@ -573,6 +606,7 @@ class _Translations$authorities$ro extends Translations$authorities$fr {
 	@override String makeMakerText({required Object name}) => '${name} va fi înștiințat.';
 	@override String makeMakerTextFormer({required Object name, required Object former}) => '${name} va fi înștiințat. ${former} rămâne printre liderii tăi.';
 	@override String madeMaker({required Object name}) => '${name} este acum ucenicizatorul tău.';
+	@override late final _Translations$authorities$financeSharing$ro financeSharing = _Translations$authorities$financeSharing$ro._(_root);
 }
 
 // Path: members
@@ -649,6 +683,7 @@ class _Translations$hymns$ro extends Translations$hymns$fr {
 	@override String get changeBook => 'Schimbă cărticica de cântări';
 	@override String get random => 'Aleatoriu';
 	@override late final _Translations$hymns$lyrics$ro lyrics = _Translations$hymns$lyrics$ro._(_root);
+	@override late final _Translations$hymns$audio$ro audio = _Translations$hymns$audio$ro._(_root);
 }
 
 // Path: comingSoon
@@ -1123,9 +1158,43 @@ class _Translations$verses$ro extends Translations$verses$fr {
 	@override String photoN({required Object n}) => 'Imaginea ${n}';
 	@override String colorN({required Object n}) => 'Culoarea ${n}';
 	@override String get ownPhoto => 'Fotografia ta';
+	@override String get youversionImages => 'Imagini YouVersion';
+	@override String get youversionImage => 'Imagine YouVersion';
+	@override String youversionImageN({required Object n}) => 'Imagine YouVersion ${n}';
 	@override String get style => 'Stil';
 	@override String get styleQuote => 'Citat';
 	@override String get styleCard => 'Card';
+}
+
+// Path: bibleStudy
+class _Translations$bibleStudy$ro extends Translations$bibleStudy$fr {
+	_Translations$bibleStudy$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get study => 'Studiu';
+	@override String studyOf({required Object passage}) => 'Studiu · ${passage}';
+	@override String get dictionary => 'Dicționar';
+	@override String get original => 'Greacă și ebraică';
+	@override String get dictionaryTitle => 'Dicționar biblic';
+	@override String get dictionaryHint => 'O persoană, un loc, un cuvânt…';
+	@override String get dictionaryTip => 'Caută o persoană, un loc sau un cuvânt din Biblie: Avraam, Ierusalim, har…';
+	@override String dictionaryNone({required Object query}) => 'Nimic în dicționar pentru „${query}”.';
+	@override String dictionaryOf({required Object word}) => 'Dicționar biblic: „${word}”';
+	@override String get noEntries => 'Dicționarul nu are niciun articol despre aceste versete.';
+	@override String get inEnglish => 'Deocamdată articolele sunt în engleză.';
+	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, domeniu public), prin Theographic Bible Metadata (CC BY-SA 4.0)';
+	@override String get hebrew => 'Ebraică';
+	@override String get greek => 'Greacă';
+	@override String verseIn({required Object n, required Object language}) => 'Versetul ${n} · ${language}';
+	@override String get noOriginal => 'Nu există text original pentru acest verset.';
+	@override String get tapWord => 'Atinge un cuvânt ca să vezi definiția.';
+	@override String get glossesInEnglish => 'Traducerea cuvânt cu cuvânt și definițiile sunt în engleză.';
+	@override String get originalSource => 'Text original și analiză: Berean Interlinear Bible (domeniu public)';
+	@override String strong({required Object number}) => 'Strong ${number}';
+	@override String get lexiconMissing => 'Lexiconul nu are niciun articol pentru acest cuvânt.';
+	@override String get lexiconSource => 'Lexicon: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)';
 }
 
 // Path: bible
@@ -1158,6 +1227,9 @@ class _Translations$bible$ro extends Translations$bible$fr {
 	);
 	@override String searchLimit({required Object n}) => 'Primele ${n} versete';
 	@override String get searchNeedsDownload => 'Ca să cauți cuvinte în toată Biblia, descarc-o. Poți deja să scrii un pasaj: „Ioan 3:16”.';
+	@override String get searchThemes => 'Pe această temă';
+	@override String get searchWords => 'Cu aceste cuvinte';
+	@override String get searchThemesAll => 'Vezi tot';
 	@override String open({required Object reference}) => 'Deschide ${reference}';
 	@override String get previous => 'Capitolul anterior';
 	@override String get next => 'Capitolul următor';
@@ -1352,6 +1424,7 @@ class _Translations$disciples$ro extends Translations$disciples$fr {
 		few: '${n} zile fără raport',
 		other: '${n} de zile fără raport',
 	);
+	@override late final _Translations$disciples$finances$ro finances = _Translations$disciples$finances$ro._(_root);
 }
 
 // Path: weekStory
@@ -1506,6 +1579,9 @@ class _Translations$yearStory$ro extends Translations$yearStory$fr {
 	@override String get goalsLead => 'Obiectivele tale';
 	@override String get goalsReached => 'atinse în medie';
 	@override String bestMonth({required Object month, required Object percent}) => 'Cea mai bună lună a ta: ${month} · ${percent}';
+	@override String get yearWordLead => 'Cuvântul tău al anului';
+	@override late final _Translations$yearStory$yearWords$ro yearWords = _Translations$yearStory$yearWords$ro._(_root);
+	@override String yearWordGoals({required Object percent}) => '${percent} din obiectivele tale atinse';
 	@override String get summaryTitle => 'Anul meu cu Dumnezeu';
 	@override String get statDays => 'zile completate';
 	@override String statStreak({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
@@ -1767,11 +1843,17 @@ class _Translations$teachings$ro extends Translations$teachings$fr {
 	@override String minutes({required Object n}) => '${n} min';
 	@override String hoursMinutes({required Object h, required Object m}) => '${h} h ${m}';
 	@override String left({required Object time}) => '${time} rămase';
+	@override String get fresh => 'Nou';
 	@override String get nowPlaying => 'Se redă';
 	@override String get resume => 'Reia';
 	@override String get editions => 'Ediții';
 	@override String get allOfCategory => 'Toate mesajele';
 	@override String backToShelves({required Object name}) => 'Înapoi la secțiunile ${name}';
+	@override String shelvesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
+		one: '${n} secțiune',
+		few: '${n} secțiuni',
+		other: '${n} de secțiuni',
+	);
 	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
 		one: '${n} ediție',
 		few: '${n} ediții',
@@ -1816,6 +1898,10 @@ class _Translations$teachings$ro extends Translations$teachings$fr {
 		other: 'Cele ${n} de mesaje sunt pe telefonul tău',
 	);
 	@override String get batchRemove => 'Elimină';
+	@override String get batchShort => 'Descarcă';
+	@override String batchShortProgress({required Object done, required Object total}) => '${done} / ${total}';
+	@override String get batchOffline => 'Fără conexiune';
+	@override String get batchBusy => 'O altă descărcare este în curs';
 	@override String get batchRemoveTitle => 'Elimini aceste mesaje de pe telefon?';
 	@override String batchRemoveText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
 		one: 'Nu se va mai reda fără rețea. Îl poți descărca din nou.',
@@ -1879,6 +1965,7 @@ class _Translations$meditation$ro extends Translations$meditation$fr {
 	@override String get kept => 'Meditație păstrată';
 	@override String get undone => 'Eliminat din raportul tău';
 	@override String get empty => 'Meditațiile tale vor apărea aici.';
+	@override String get openInBible => 'Deschide în Biblie';
 }
 
 // Path: memorize
@@ -2057,6 +2144,147 @@ class _Translations$souls$ro extends Translations$souls$fr {
 	@override String get prayerTitle => 'Roagă-te pentru un suflet';
 	@override String get prayerBody => 'Ia un moment ca să te rogi pentru persoana de azi.';
 	@override String get prayerChannel => 'Rugăciune pentru suflete';
+}
+
+// Path: finances
+class _Translations$finances$ro extends Translations$finances$fr {
+	_Translations$finances$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get reminderTitle => 'Bilanțul tău financiar';
+	@override String get reminderBody => 'Luna se încheie: ia două minute ca să faci bilanțul ei înaintea lui Dumnezeu.';
+	@override String get reminderChannel => 'Bilanț financiar lunar';
+	@override String get title => 'Finanțele mele';
+	@override String get moreSubtitle => 'Zeciuială, buget, economii și datorii';
+	@override String stepOf({required Object n, required Object total}) => 'Pasul ${n} din ${total}';
+	@override String get next => 'Continuă';
+	@override String get commit => 'Mă angajez';
+	@override String get committed => 'Angajamentele tale sunt salvate. Dumnezeu să te întărească!';
+	@override String get stepGive => 'A da lui Dumnezeu';
+	@override String get giveIntro => 'Îi dau înapoi lui Dumnezeu ce este al Lui, din toate veniturile mele.';
+	@override String get tithe => 'Dau zeciuiala';
+	@override String get titheHint => '10% din toate veniturile mele';
+	@override String get offering => 'Adaug un dar';
+	@override String get offeringHint => 'Pe lângă zeciuială, după cum îmi pune Dumnezeu pe inimă';
+	@override String get verseGive => '„Aduceți însă la casa vistieriei toate zeciuielile… și puneți-Mă astfel la încercare, zice Domnul oștirilor.”';
+	@override String get verseGiveRef => 'Maleahi 3:10';
+	@override String get stepSave => 'Economii';
+	@override String get saveIntro => 'Pun deoparte o parte din fiecare venit.';
+	@override String get hasSavings => 'Am deja economii';
+	@override String get savingsStart => 'Suma economisită astăzi';
+	@override String get savingsTarget => 'Partea din venituri de economisit';
+	@override String get noTarget => 'Încă nu';
+	@override String get verseSave => '„Comori de preț și untdelemn sunt în locuința celui înțelept, dar omul nechibzuit le risipește.”';
+	@override String get verseSaveRef => 'Proverbele 21:20';
+	@override String get stepDebts => 'Datorii';
+	@override String get debtsIntro => 'Ies din datorii, una după alta, începând cu cea mai mică.';
+	@override String get inDebt => 'Am datorii în prezent';
+	@override String get verseDebts => '„Să nu datorați nimănui nimic, decât să vă iubiți unii pe alții.”';
+	@override String get verseDebtsRef => 'Romani 13:8';
+	@override String get stepBudget => 'Buget și monedă';
+	@override String get budgetIntro => 'În fiecare lună, planific ce voi cheltui, plic cu plic.';
+	@override String get budget => 'Îmi fac un buget în fiecare lună';
+	@override String get currency => 'Moneda';
+	@override String get currencyHint => 'Nu se mai poate schimba după ce ai notat primele sume.';
+	@override String get invalidAmount => 'Introdu o sumă validă.';
+	@override late final _Translations$finances$envelopes$ro envelopes = _Translations$finances$envelopes$ro._(_root);
+	@override String percent({required Object n}) => '${n}%';
+	@override String get income => 'Venituri';
+	@override String get titheDue => 'Zeciuiala de dat luna aceasta';
+	@override String get titheAhead => 'Zeciuială: în avans';
+	@override String get titheGiven => 'Zeciuială dată';
+	@override String get offeringGiven => 'Dar';
+	@override String get faithful => 'Credincios în zeciuială';
+	@override String left({required Object amount}) => 'Mai rămân ${amount}';
+	@override String over({required Object amount}) => 'Depășit cu ${amount}';
+	@override String plannedTitle({required Object name}) => 'Planificat pentru „${name}”';
+	@override String get plannedLabel => 'Suma planificată luna aceasta';
+	@override String get addEnvelope => 'Adaugă un plic';
+	@override String get envelopeName => 'Numele plicului';
+	@override String get savingsTitle => 'Economii';
+	@override String savedThisMonth({required Object percent}) => '${percent} din veniturile tale luna aceasta';
+	@override String savingsGoal({required Object percent}) => 'Obiectiv: ${percent}';
+	@override String get savingsBalance => 'Total economisit';
+	@override String get entriesTitle => 'Înregistrări';
+	@override String get noEntries => 'Nicio înregistrare luna aceasta. Atinge + ca să notezi un venit, o zeciuială sau o cheltuială.';
+	@override String get addEntry => 'Notează o înregistrare';
+	@override String get editEntry => 'Modifică înregistrarea';
+	@override String get amount => 'Suma';
+	@override String get day => 'Ziua';
+	@override String get envelope => 'Plic';
+	@override String get note => 'Notă (opțional)';
+	@override String get deleteEntry => 'Șterge';
+	@override String get deleteConfirm => 'Ștergi această înregistrare?';
+	@override String get deleted => 'Înregistrare ștearsă';
+	@override String get added => 'Notat!';
+	@override String get hide => 'Ascunde sumele';
+	@override String get show => 'Arată sumele';
+	@override String lock({required Object method}) => 'Blochează cu ${method}';
+	@override String get lockedTitle => 'Finanțele tale sunt blocate';
+	@override String get unlock => 'Deblochează';
+	@override String get unlockReason => 'Deschide finanțele tale';
+	@override String get reminder => 'Memento pentru bilanțul de sfârșit de lună';
+	@override String get commitments => 'Angajamentele mele';
+	@override String get previousMonth => 'Luna anterioară';
+	@override String get nextMonth => 'Luna următoare';
+	@override String get noEnvelope => 'Adaugă mai întâi un plic.';
+	@override late final _Translations$finances$kinds$ro kinds = _Translations$finances$kinds$ro._(_root);
+	@override String get debtsTitle => 'Datorii';
+	@override String get debtsLeft => 'Rămas de rambursat';
+	@override String nextDebt({required Object name}) => 'Următoarea de rambursat: ${name}';
+	@override String get noDebts => 'Nicio datorie notată. Dumnezeu să te păzească liber!';
+	@override String get addDebt => 'Adaugă o datorie';
+	@override String get editDebt => 'Modifică datoria';
+	@override String get creditor => 'Datorată lui';
+	@override String get debtAmount => 'Suma împrumutată';
+	@override String get startedOn => 'Din';
+	@override String get dueOn => 'De rambursat până la';
+	@override String get noDueOn => 'Fără dată';
+	@override String get debtNote => 'Notă (opțional)';
+	@override String get deleteDebt => 'Șterge datoria';
+	@override String get deleteDebtConfirm => 'Ștergi această datorie și rambursările ei?';
+	@override String get debtSaved => 'Datorie salvată';
+	@override String get pay => 'Notează o rambursare';
+	@override String payTitle({required Object name}) => 'Rambursare către ${name}';
+	@override String get payLabel => 'Suma rambursată';
+	@override String paid({required Object paid, required Object amount}) => '${paid} rambursați din ${amount}';
+	@override String debtLeft({required Object amount}) => 'Mai rămân ${amount}';
+	@override String dueBy({required Object date}) => 'Până la ${date}';
+	@override String closedDebts({required Object n}) => 'Achitate (${n})';
+	@override String get debtClosed => 'Datorie achitată! Slavă lui Dumnezeu 🎉';
+	@override String get tooLarge => 'E mai mult decât ce a mai rămas de rambursat.';
+	@override String get stepsTitle => 'Cei 6 pași pentru a ieși din datorii';
+	@override String stepsDone({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
+		one: '${n} din 6 pași',
+		few: '${n} din 6 pași',
+		other: '${n} din 6 pași',
+	);
+	@override late final _Translations$finances$debtSteps$ro debtSteps = _Translations$finances$debtSteps$ro._(_root);
+	@override String get flowTitle => 'Intrări și ieșiri';
+	@override String get flowIn => 'Intrări';
+	@override String get flowOut => 'Ieșiri';
+	@override String get flowGiven => 'Dat lui Dumnezeu';
+	@override String get flowSpent => 'Cheltuit';
+	@override String get flowSaved => 'Pus deoparte';
+	@override String get flowBalance => 'Rămas luna aceasta';
+	@override String get flowOver => 'Luna aceasta a ieșit mai mult decât a intrat.';
+	@override String flowPlanned({required Object amount}) => 'din ${amount} planificați';
+	@override String get flowPlanHint => 'Planul tău rezervă sume, dar nu înregistrează nimic: atinge o linie din „Planul meu pentru lună” ca să notezi ce ai dat, cheltuit sau pus deoparte.';
+	@override String get flowTrend => 'Ultimele luni';
+	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: intrări ${incoming}, ieșiri ${outgoing}';
+	@override String get titheDoneTitle => 'Zeciuiala dată în întregime!';
+	@override String get amen => 'Amin';
+	@override late final _Translations$finances$report$ro report = _Translations$finances$report$ro._(_root);
+	@override String get seeReport => 'Vezi rezumatul lunii';
+	@override late final _Translations$finances$wisdom$ro wisdom = _Translations$finances$wisdom$ro._(_root);
+	@override late final _Translations$finances$categories$ro categories = _Translations$finances$categories$ro._(_root);
+	@override late final _Translations$finances$plan$ro plan = _Translations$finances$plan$ro._(_root);
+	@override late final _Translations$finances$envelopeForm$ro envelopeForm = _Translations$finances$envelopeForm$ro._(_root);
+	@override late final _Translations$finances$advice$ro advice = _Translations$finances$advice$ro._(_root);
+	@override late final _Translations$finances$categoryWords$ro categoryWords = _Translations$finances$categoryWords$ro._(_root);
+	@override late final _Translations$finances$export$ro export = _Translations$finances$export$ro._(_root);
 }
 
 // Path: fasts
@@ -2243,6 +2471,21 @@ class _Translations$me$ro extends Translations$me$fr {
 		few: '${n} persoane',
 		other: '${n} de persoane',
 	);
+}
+
+// Path: invite
+class _Translations$invite$ro extends Translations$invite$fr {
+	_Translations$invite$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get menuTitle => 'Invită prieteni';
+	@override String get menuSubtitle => '1 lună de Premium fiecăruia după prima lor săptămână';
+	@override String get renameWarning => 'Dacă îl schimbi, linkurile de invitație pe care le-ai trimis deja nu vor mai funcționa.';
+	@override late final _Translations$invite$screen$ro screen = _Translations$invite$screen$ro._(_root);
+	@override late final _Translations$invite$field$ro field = _Translations$invite$field$ro._(_root);
+	@override String get alreadyMember => 'Ai deja un cont: această invitație este pentru membrii noi.';
 }
 
 // Path: settings
@@ -2799,6 +3042,22 @@ class _Translations$auth$change$ro extends Translations$auth$change$fr {
 	@override String get wrongCurrent => 'Parola actuală nu este cea corectă.';
 }
 
+// Path: globalSearch.kinds
+class _Translations$globalSearch$kinds$ro extends Translations$globalSearch$kinds$fr {
+	_Translations$globalSearch$kinds$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get pages => 'Pagini';
+	@override String get bible => 'Biblie';
+	@override String get hymns => 'Cântări';
+	@override String get teachings => 'Învățături';
+	@override String get documents => 'Documente';
+	@override String get events => 'Evenimente';
+	@override String get prayer => 'Subiecte de rugăciune';
+}
+
 // Path: reports.tabs
 class _Translations$reports$tabs$ro extends Translations$reports$tabs$fr {
 	_Translations$reports$tabs$ro._(TranslationsRo root) : this._root = root, super.internal(root);
@@ -3105,6 +3364,19 @@ class _Translations$authorities$sharing$ro extends Translations$authorities$shar
 	@override String off({required Object name}) => '${name} nu-ți mai vede rapoartele.';
 }
 
+// Path: authorities.financeSharing
+class _Translations$authorities$financeSharing$ro extends Translations$authorities$financeSharing$fr {
+	_Translations$authorities$financeSharing$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Împărtășește rezumatul meu financiar';
+	@override String help({required Object name}) => '${name} vede rezumatul lunii tale în procente și în da sau nu: niciodată o sumă, o cheltuială sau un creditor.';
+	@override String on({required Object name}) => 'Rezumatul tău financiar este împărtășit cu ${name}.';
+	@override String off({required Object name}) => '${name} nu mai vede rezumatul tău financiar.';
+}
+
 // Path: members.deleteAccount
 class _Translations$members$deleteAccount$ro extends Translations$members$deleteAccount$fr {
 	_Translations$members$deleteAccount$ro._(TranslationsRo root) : this._root = root, super.internal(root);
@@ -3236,6 +3508,22 @@ class _Translations$hymns$lyrics$ro extends Translations$hymns$lyrics$fr {
 	@override String get shareText => 'Distribuie textul';
 	@override String get copy => 'Copiază';
 	@override String reference({required Object number, required Object title}) => '— Cântarea ${number}, ${title}';
+}
+
+// Path: hymns.audio
+class _Translations$hymns$audio$ro extends Translations$hymns$audio$fr {
+	_Translations$hymns$audio$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get listen => 'Ascultă această cântare';
+	@override String get pause => 'Pauză';
+	@override String get resume => 'Reia';
+	@override String get stop => 'Oprește ascultarea';
+	@override String get offline => 'Această cântare nu poate fi încă ascultată fără rețea. După ce ai ascultat-o, rămâne pe telefonul tău.';
+	@override String get hasAudio => 'Se poate asculta';
+	@override String get nowPlaying => 'Se redă acum';
 }
 
 // Path: events.tabs
@@ -4107,6 +4395,36 @@ class _Translations$bible$v2$ro extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$aroundPage$ro aroundPage = _Translations$bible$v2$aroundPage$ro._(_root);
 }
 
+// Path: disciples.finances
+class _Translations$disciples$finances$ro extends Translations$disciples$finances$fr {
+	_Translations$disciples$finances$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Finanțele lunii';
+	@override String commitments({required Object list}) => 'Angajamente: ${list}';
+	@override String get budget => 'buget';
+	@override String get tithe => 'zeciuială';
+	@override String get offering => 'dar';
+	@override String get separator => ', ';
+}
+
+// Path: yearStory.yearWords
+class _Translations$yearStory$yearWords$ro extends Translations$yearStory$yearWords$fr {
+	_Translations$yearStory$yearWords$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get faithfulness => 'Credincioșie';
+	@override String get prayer => 'Rugăciune';
+	@override String get word => 'Cuvântul';
+	@override String get consecration => 'Consacrare';
+	@override String get perseverance => 'Perseverență';
+	@override String get beginning => 'Un nou început';
+}
+
 // Path: seekFirst.shield
 class _Translations$seekFirst$shield$ro extends Translations$seekFirst$shield$fr {
 	_Translations$seekFirst$shield$ro._(TranslationsRo root) : this._root = root, super.internal(root);
@@ -4179,6 +4497,432 @@ class _Translations$souls$csv$ro extends Translations$souls$csv$fr {
 	@override String get stage => 'Etapă';
 	@override String get next => 'Următorul contact';
 	@override String get notes => 'Note';
+}
+
+// Path: finances.envelopes
+class _Translations$finances$envelopes$ro extends Translations$finances$envelopes$fr {
+	_Translations$finances$envelopes$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => 'Locuință';
+	@override String get food => 'Mâncare';
+	@override String get transport => 'Transport';
+	@override String get health => 'Sănătate';
+	@override String get family => 'Familie';
+	@override String get education => 'Educație';
+	@override String get other => 'Altele';
+	@override String get utilities => 'Facturi';
+	@override String get leisure => 'Ieșiri';
+}
+
+// Path: finances.kinds
+class _Translations$finances$kinds$ro extends Translations$finances$kinds$fr {
+	_Translations$finances$kinds$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get income => 'Venit';
+	@override String get tithe => 'Zeciuială';
+	@override String get offering => 'Dar';
+	@override String get expense => 'Cheltuială';
+	@override String get saving => 'Economii';
+	@override String get withdrawal => 'Retragere';
+}
+
+// Path: finances.debtSteps
+class _Translations$finances$debtSteps$ro extends Translations$finances$debtSteps$fr {
+	_Translations$finances$debtSteps$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get list => 'Să fac lista tuturor datoriilor mele';
+	@override String get pray => 'Să mă rog pentru fiecare';
+	@override String get repent => 'Să mă pocăiesc de ce m-a adus aici';
+	@override String get means => 'Să mă rog pentru mijloacele de a rambursa';
+	@override String get plan => 'Să planific rambursările';
+	@override String get repay => 'Să rambursez o datorie după alta';
+}
+
+// Path: finances.report
+class _Translations$finances$report$ro extends Translations$finances$report$fr {
+	_Translations$finances$report$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object month}) => 'Rezumatul lunii ${month}';
+	@override String textTitle({required Object month}) => 'Rezumatul meu financiar · ${month}';
+	@override String line({required Object label, required Object value}) => '${label}: ${value}';
+	@override String get given => 'Dat lui Dumnezeu';
+	@override String get faithful => 'Credincios în zeciuială';
+	@override String get offering => 'Dar';
+	@override String get savings => 'Economii';
+	@override String get debts => 'Datorii';
+	@override String get budget => 'Buget respectat';
+	@override String get yes => 'da';
+	@override String get no => 'nu';
+	@override String get noIncome => 'fără venituri';
+	@override String get noBudget => 'fără buget';
+	@override String savedYes({required Object percent}) => 'da (${percent})';
+	@override String get debtsDown => 'în scădere';
+	@override String get debtsSame => 'nicio rambursare luna aceasta';
+	@override String get noDebt => 'fără datorii';
+	@override String get income => 'Venituri';
+	@override String get tithe => 'Zeciuială';
+	@override String get saved => 'Economisit';
+	@override String get withAmounts => 'Include sumele';
+	@override String get withAmountsHint => 'Dezactivat, se împărtășesc doar procente și da sau nu.';
+	@override String get share => 'Împărtășește';
+	@override String get asImage => 'Ca imagine';
+	@override String get asText => 'Ca text';
+	@override String get brand => 'CMFI Connect · Finanțele mele';
+	@override String closed({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
+		one: '${n} achitată',
+		few: '${n} achitate',
+		other: '${n} de achitate',
+	);
+}
+
+// Path: finances.wisdom
+class _Translations$finances$wisdom$ro extends Translations$finances$wisdom$fr {
+	_Translations$finances$wisdom$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Înțelepciune financiară';
+	@override String get intro => 'Principii verificate, luate din Biblie și de la mari autori, spuse cu cuvintele noastre: ca să dai cu credincioșie, să economisești, să ieși din datorii și să administrezi bine.';
+	@override String get today => 'Principiul zilei';
+	@override String todayLine({required Object title}) => 'Astăzi: ${title}';
+	@override late final _Translations$finances$wisdom$themes$ro themes = _Translations$finances$wisdom$themes$ro._(_root);
+	@override String inspiredBy({required Object author}) => 'Inspirat de ${author}';
+	@override String get inApp => 'În aplicație';
+	@override String get source => 'Versete: Cornilescu (1924)';
+	@override List<String> get titles => [
+		'Totul este al lui Dumnezeu',
+		'Dumnezeu pe primul loc',
+		'Dă cu bucurie',
+		'Pune deoparte imediat după Dumnezeu',
+		'O rezervă pentru neprevăzut',
+		'Sumele mici se adună',
+		'Dă fiecărui ban o misiune',
+		'Trăiește sub posibilitățile tale',
+		'Nicio datorie nouă',
+		'Bulgărele de zăpadă',
+		'Mulțumirea',
+		'Câștigă, economisește, dă',
+	];
+	@override List<String> get texts => [
+		'Banii tăi nu sunt ai tăi: tu doar îi administrezi. Ce câștigi îți este încredințat de Dumnezeu, iar fiecare cheltuială este o decizie luată în Numele Lui. A-i administra cu grijă este deja închinare.',
+		'În ziua în care vine venitul, pune mai întâi zeciuiala deoparte, înainte de chirie, înainte de cumpărături. Ce dăm primul arată în cine ne încredem; ce dăm din ce rămâne ajunge adesea să lipsească.',
+		'Dumnezeu se uită mai mult la inimă decât la sumă. R. G. LeTourneau, industriaș american, a ajuns să dea 90% din veniturile lui; îi plăcea să spună că lopata lui Dumnezeu e mai mare decât a lui. Dă cu dărnicie, cum semeni.',
+		'Primul secret din Cel mai bogat om din Babilon: o parte din tot ce câștigi trebuie să rămână la tine. După Dumnezeu, pune deoparte o parte fixă din fiecare venit înainte să cheltuiești. Ce rămâne se cheltuiește; ce e pus deoparte crește.',
+		'O defecțiune, o boală, o înmormântare: neprevăzutul vine întotdeauna. Puțin câte puțin, pune deoparte cheltuielile pe o lună, apoi pe trei. Cu această rezervă, neprevăzutul nu se mai transformă în datorie.',
+		'„Ferește-te de cheltuielile mici; o spărtură mică scufundă o corabie mare”, scria Benjamin Franklin. O cafea în fiecare zi, un abonament inutil… și, invers, o sumă mică pusă deoparte în fiecare săptămână. Și unele, și altele se adună.',
+		'Înainte să înceapă luna, dă fiecărui ban o misiune: zeciuiala, economiile, locuința, mâncarea… până nu mai rămâne nimic fără destinație. Un buget nu e o închisoare: e o decizie luată dinainte, cu mintea limpede.',
+		'Cei mai mulți oameni înstăriți trăiesc mai simplu decât ți-ai închipui: cheltuiesc mai puțin decât câștigă, multă vreme, fără să încerce să impresioneze. Potrivește-ți stilul de viață nu după al altora, ci după ce ai primit.',
+		'Cel care ia cu împrumut lucrează pentru cel care împrumută. Începe prin a nu mai adăuga nicio datorie: niciun împrumut nou, nicio cumpărătură de plătit mai târziu. Nu ieși dintr-o groapă săpând mai adânc.',
+		'Fă lista datoriilor tale de la cea mai mică la cea mai mare. Plătește minimul la toate și tot restul la cea mai mică. Odată achitată, adaugă ce îi dădeai ei la următoarea: bulgărele crește, iar fiecare victorie o încurajează pe următoarea.',
+		'Mulțumirea nu înseamnă să ai totul, ci să fii în pace cu ce îți dă Dumnezeu astăzi. Jeremiah Burroughs o numea o „bijuterie rară”: te eliberează de cumpărăturile care promit fericirea și te ferește de datoriile care o fură.',
+		'John Wesley a rezumat folosirea banilor în trei reguli: câștigă tot ce poți, cinstit; economisește tot ce poți, fără risipă; dă tot ce poți. Munca harnică le hrănește pe celelalte două.',
+	];
+	@override List<String> get practices => [
+		'Notează fiecare înregistrare: este raportul tău de ispravnic.',
+		'Imediat ce notezi un venit, apare zeciuiala de dat: dă-o înainte de orice altceva.',
+		'Notează și darurile tale: contează în rezumatul lunii.',
+		'Stabilește-ți obiectivul de economii în „Angajamentele mele” și notează fiecare sumă pusă deoparte ca „Economii”.',
+		'Fă din această rezervă primele tale economii și atinge-te de ea doar pentru o adevărată urgență („Retragere”).',
+		'Uită-te la „Cheltuit” în „Intrări și ieșiri”: liniile mici fac sumele mari.',
+		'La începutul lunii, dă o sumă fiecărui plic; luna următoare le preia.',
+		'Păstrează „Rămas luna aceasta” peste zero.',
+		'În „Datorii”, bifează primul dintre cei 6 pași: „Să fac lista tuturor datoriilor mele”.',
+		'În „Datorii”, cea mai mică vine prima: notează fiecare rambursare.',
+		'Înainte de o cumpărătură care nu e în niciun plic, așteaptă o zi și roagă-te.',
+		'În fiecare lună, deschide rezumatul: a da, a economisi și a cheltui sunt pe aceeași pagină.',
+	];
+	@override List<String> get verses => [
+		'„Al Domnului este pământul cu tot ce este pe el, lumea și cei ce o locuiesc!”',
+		'„Cinstește pe Domnul cu averile tale și cu cele dintâi roade din tot venitul tău…”',
+		'„Fiecare să dea după cum a hotărât în inima lui: nu cu părere de rău sau de silă, căci pe cine dă cu bucurie îl iubește Dumnezeu.”',
+		'„Comori de preț și untdelemn sunt în locuința celui înțelept, dar omul nechibzuit le risipește.”',
+		'„Furnicile, un popor fără putere, dar își pregătesc hrana vara…”',
+		'„Bogăția câștigată fără muncă se împuținează, dar ce se strânge treptat se mărește.”',
+		'„Căci cine dintre voi, dacă vrea să zidească un turn, nu stă mai întâi să-și facă socoteala cheltuielilor, ca să vadă dacă are cu ce să-l isprăvească?”',
+		'„Apoi le-a zis: Vedeți și păziți-vă de orice fel de lăcomie de bani; căci viața cuiva nu stă în belșugul avuției lui.”',
+		'„Bogatul stăpânește peste cei săraci, și cel ce ia cu împrumut este robul celui ce-i dă cu împrumut.”',
+		'„Cel rău ia cu împrumut și nu dă înapoi, dar cel neprihănit este milos și dă.”',
+		'„Negreșit, evlavia însoțită de mulțumire este un mare câștig.”',
+		'„Cine lucrează cu o mână leneșă sărăcește, dar mâna celor harnici îmbogățește.”',
+	];
+	@override List<String> get refs => [
+		'Psalmul 24:1',
+		'Proverbele 3:9',
+		'2 Corinteni 9:7',
+		'Proverbele 21:20',
+		'Proverbele 30:25',
+		'Proverbele 13:11',
+		'Luca 14:28',
+		'Luca 12:15',
+		'Proverbele 22:7',
+		'Psalmul 37:21',
+		'1 Timotei 6:6',
+		'Proverbele 10:4',
+	];
+}
+
+// Path: finances.categories
+class _Translations$finances$categories$ro extends Translations$finances$categories$fr {
+	_Translations$finances$categories$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => 'Locuință';
+	@override String get food => 'Mâncare';
+	@override String get transport => 'Transport';
+	@override String get utilities => 'Facturi';
+	@override String get health => 'Sănătate';
+	@override String get education => 'Educație și copii';
+	@override String get family => 'Familie și sprijin';
+	@override String get clothing => 'Îmbrăcăminte';
+	@override String get leisure => 'Ieșiri și timp liber';
+	@override String get other => 'Altele';
+}
+
+// Path: finances.plan
+class _Translations$finances$plan$ro extends Translations$finances$plan$fr {
+	_Translations$finances$plan$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Planul meu pentru lună';
+	@override String get noIncome => 'Notează-ți veniturile: planul tău se completează singur.';
+	@override String get fixed => 'fix';
+	@override String toGive({required Object amount}) => 'De dat: ${amount}';
+	@override String get given => 'Dat';
+	@override String carried({required Object amount}) => 'din care ${amount} reportați';
+	@override String toSave({required Object amount}) => 'De pus deoparte: ${amount}';
+	@override String get saved => 'Pus deoparte';
+	@override String get choosePercent => 'Alege un procent';
+	@override String get nothingPlanned => 'Nimic planificat luna aceasta';
+	@override String get paid => 'Plătit';
+	@override String get unassigned => 'Nealocat';
+	@override String overIncome({required Object amount}) => 'Planifici cu ${amount} mai mult decât veniturile tale.';
+	@override String get advised => 'Plan recomandat';
+	@override String get aboveBenchmark => 'Peste reper';
+	@override String get titheToGive => 'De dat luna aceasta';
+	@override String get planned => 'Planificat';
+	@override String get spent => 'Cheltuit';
+	@override String get left => 'Rămas';
+	@override String note({required Object amount}) => 'Notează ${amount}';
+	@override String get noteAmount => 'Notează o sumă';
+	@override String get editEnvelope => 'Modifică plicul';
+	@override String get changePercent => 'Schimbă procentul';
+	@override String get changeMonth => 'Schimbă suma lunii acesteia';
+	@override String get backToAuto => 'Revino la suma automată';
+	@override String get adjustedHint => 'Sumă schimbată doar pentru luna aceasta';
+	@override String autoHint({required Object percent}) => '${percent} din veniturile lunii';
+	@override String get fixedHint => 'Sumă fixă în fiecare lună';
+	@override String get manualHint => 'Planificat manual, lună de lună';
+	@override String get titheHint => 'Întotdeauna o zecime din veniturile tale';
+	@override String get offeringTitle => 'Darul tău';
+	@override String get savingTitle => 'Economiile tale';
+	@override String get percentLabel => 'Procent din veniturile tale';
+	@override String percentWorth({required Object amount}) => 'adică ${amount} luna aceasta';
+	@override String get percentFromGoal => 'Propus după obiectivul tău „Daruri” din raport';
+	@override String get percentInvalid => 'Între 0 și 100.';
+	@override String get percentSaved => 'Procent salvat';
+	@override String get monthSaved => 'Suma lunii salvată';
+}
+
+// Path: finances.envelopeForm
+class _Translations$finances$envelopeForm$ro extends Translations$finances$envelopeForm$fr {
+	_Translations$finances$envelopeForm$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String menu({required Object name}) => 'Opțiuni pentru „${name}”';
+	@override String get edit => 'Modifică';
+	@override String get remove => 'Șterge';
+	@override String get addTitle => 'Plic nou';
+	@override String get editTitle => 'Modifică plicul';
+	@override String get nameRequired => 'Dă un nume plicului.';
+	@override String get category => 'Categorie';
+	@override String get suggested => 'Propus după nume';
+	@override String get share => 'Planificat în fiecare lună';
+	@override String get sharePercent => '% din venituri';
+	@override String get shareFixed => 'Sumă fixă';
+	@override String get shareManual => 'Manual';
+	@override String get percentInvalid => 'Între 1 și 100.';
+	@override String get amountLabel => 'Suma în fiecare lună';
+	@override String get manualHint => 'Scrii tu suma planificată, lună de lună.';
+	@override String get noIncomeWorth => 'Suma va urma veniturile tale în fiecare lună.';
+	@override String get archive => 'Șterge plicul';
+	@override String archiveConfirm({required Object name}) => 'Ștergi „${name}”?';
+	@override String get archiveText => 'Cheltuielile deja notate rămân în lunile lor. Nu va mai fi propus.';
+	@override String get archived => 'Plic șters';
+	@override String get saved => 'Plic salvat';
+	@override String get pastHint => 'Lunile trecute își păstrează ce au planificat.';
+}
+
+// Path: finances.advice
+class _Translations$finances$advice$ro extends Translations$finances$advice$fr {
+	_Translations$finances$advice$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String benchmarkMax({required Object percent}) => 'Reper: cel mult ${percent} din veniturile tale.';
+	@override String benchmarkRange({required Object low, required Object high}) => 'Reper: între ${low} și ${high} din veniturile tale.';
+	@override String benchmarkWants({required Object percent}) => 'Reper: cel mult ${percent} pentru toate dorințele tale (ieșiri, îmbrăcăminte).';
+	@override String get benchmarkFood => 'Adesea 10–15% din venituri; mai mult când veniturile sunt mici.';
+	@override String get sourceRamsey => 'Sursa: Ramsey Solutions.';
+	@override String get sourceHousing => 'Sursa: Ramsey Solutions. Peste 30%, o gospodărie este considerată „suprasolicitată” (standardul HUD, Statele Unite).';
+	@override String get sourceWants => 'Sursa: regula 50/30/20 a lui E. Warren și A. Warren Tyagi, „All Your Worth” (2005).';
+	@override String get sourceFood => 'Un reper obișnuit, fără o sursă unică.';
+	@override String get disclaimer => 'Acestea sunt repere de la autori, mai ales nord-americani: adaptează-le la realitatea ta.';
+	@override String get give => 'A da';
+	@override String get save => 'A economisi';
+	@override String get live => 'A trăi';
+	@override String benchmark({required Object percent}) => 'reper ${percent}';
+	@override String needsWants({required Object needs, required Object wants}) => 'Pentru trai: ${needs} pentru nevoi, ${wants} pentru dorințe (ieșiri, îmbrăcăminte).';
+	@override String get rule503020 => 'Reper 50/30/20: 50% pentru nevoi, 30% pentru dorințe, 20% pentru economii.';
+	@override String get rule101080 => 'Reper 10 · 10 · 80: dai 10%, economisești 10%, trăiești cu 80%.';
+	@override String saveMore({required Object percent}) => 'Planifici să economisești mai puțin de ${percent}: chiar și un pas mic în plus contează.';
+	@override String get understand => 'Înțelege aceste repere';
+	@override String get offerTitle => 'Un plan recomandat pentru veniturile tale?';
+	@override String get offerText => 'Veniturile tale împărțite între plicuri, după repere recunoscute. Schimbi ce vrei înainte să aplici.';
+	@override String get offerSee => 'Vezi planul recomandat';
+	@override String get offerLater => 'Mai târziu';
+	@override String get advisedIntro => 'Un mod de a împărți toate veniturile lunii. Schimbă ce vrei, apoi aplică.';
+	@override String get total => 'Total';
+	@override String over100({required Object percent}) => 'Totalul depășește 100%: scade ${percent}.';
+	@override String get apply => 'Aplică';
+	@override String get applied => 'Plan aplicat';
+	@override String get needIncome => 'Planul recomandat împarte veniturile lunii: notează-le mai întâi pe ale tale.';
+	@override String get noteIncome => 'Notează veniturile mele';
+	@override String fixedKept({required Object amount}) => 'Sumă fixă păstrată: ${amount}';
+	@override String percentFor({required Object name}) => 'Procent: ${name}';
+}
+
+// Path: finances.categoryWords
+class _Translations$finances$categoryWords$ro extends Translations$finances$categoryWords$fr {
+	_Translations$finances$categoryWords$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override List<String> get housing => [
+		'chirie',
+		'casă',
+		'locuință',
+		'apartament',
+		'credit ipotecar',
+		'întreținere',
+		'acasă',
+	];
+	@override List<String> get food => [
+		'mâncare',
+		'hrană',
+		'cumpărături',
+		'alimente',
+		'masă',
+		'piață',
+		'supermarket',
+	];
+	@override List<String> get transport => [
+		'transport',
+		'taxi',
+		'benzină',
+		'motorină',
+		'carburant',
+		'bilet',
+		'mașină',
+		'abonament transport',
+	];
+	@override List<String> get utilities => [
+		'factură',
+		'facturi',
+		'curent',
+		'electricitate',
+		'apă',
+		'telefon',
+		'internet',
+		'gaz',
+	];
+	@override List<String> get health => [
+		'sănătate',
+		'medicamente',
+		'spital',
+		'farmacie',
+		'doctor',
+		'medic',
+	];
+	@override List<String> get education => [
+		'școală',
+		'taxe școlare',
+		'educație',
+		'copil',
+		'copii',
+		'cărți',
+		'curs',
+		'studii',
+	];
+	@override List<String> get family => [
+		'familie',
+		'părinți',
+		'rude',
+		'sprijin',
+		'ajutor',
+	];
+	@override List<String> get clothing => [
+		'haine',
+		'îmbrăcăminte',
+		'pantofi',
+		'încălțăminte',
+	];
+	@override List<String> get leisure => [
+		'ieșire',
+		'timp liber',
+		'restaurant',
+		'cinema',
+		'film',
+		'vacanță',
+		'concediu',
+		'distracție',
+	];
+}
+
+// Path: finances.export
+class _Translations$finances$export$ro extends Translations$finances$export$fr {
+	_Translations$finances$export$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Exportă în PDF';
+	@override String get tileText => 'Săptămână, lună sau an';
+	@override String get screenTitle => 'Exportă bilanțul meu';
+	@override String get week => 'Săptămână';
+	@override String get month => 'Lună';
+	@override String get year => 'An';
+	@override String get previous => 'Perioada anterioară';
+	@override String get next => 'Perioada următoare';
+	@override String get amountsHint => 'PDF-ul conține întotdeauna sumele tale: este documentul tău.';
+	@override String get missing => 'O lună din această perioadă nu a putut fi citită. Încearcă din nou când ai conexiune.';
+	@override String get empty => 'Nicio înregistrare în această perioadă.';
+	@override String entriesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
+		one: '${n} înregistrare',
+		few: '${n} înregistrări',
+		other: '${n} de înregistrări',
+	);
+	@override late final _Translations$finances$export$doc$ro doc = _Translations$finances$export$doc$ro._(_root);
 }
 
 // Path: journey.groups
@@ -4404,6 +5148,55 @@ class _Translations$gamification$collective$ro extends Translations$gamification
 	);
 	@override String get noDisciples => 'Drumul se parcurge și împreună: când însoțești ucenici, drumul lor din săptămână va apărea aici, fără nume.';
 	@override String get anonymous => 'Un total pentru grup, fără nume și fără clasament.';
+}
+
+// Path: invite.screen
+class _Translations$invite$screen$ro extends Translations$invite$screen$fr {
+	_Translations$invite$screen$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Invită prieteni';
+	@override String get discipleTitle => 'Invită un ucenic';
+	@override String get headline => 'Adu-ți frații și surorile';
+	@override String get reward => '1 lună de Premium pentru tine și pentru ei, după ce au completat 7 rapoarte în prima lor lună. Până la 12 luni oferite pe an.';
+	@override String get discipleHeadline => 'Însoțește un nou ucenic';
+	@override String get discipleText => 'Viitorul tău ucenic se înscrie cu acest link: îți trimite o cerere de ucenicizator, pe care o accepți dintr-o atingere. După prima lui săptămână, o lună de Premium pentru fiecare dintre voi.';
+	@override String get toDisciple => 'Însoțești pe cineva? Trimite-i linkul tău de ucenicizator';
+	@override String get shareButton => 'Împărtășește linkul meu';
+	@override String share({required Object link}) => 'Te invit pe CMFI Connect, aplicația comunității ca să-ți notezi zilnic umblarea cu Dumnezeu. Înscrie-te cu linkul meu: ${link}';
+	@override String discipleShare({required Object link}) => 'Te invit pe CMFI Connect ca să te însoțesc în umblarea cu Dumnezeu. Înscrie-te cu acest link și alege-mă ca ucenicizator: ${link}';
+	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
+		one: '${n} persoană invitată',
+		few: '${n} persoane invitate',
+		other: '${n} de persoane invitate',
+	);
+	@override String active({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
+		one: '${n} și-a făcut prima săptămână',
+		few: '${n} și-au făcut prima săptămână',
+		other: '${n} și-au făcut prima săptămână',
+	);
+	@override String months({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
+		one: '${n} lună primită anul acesta din ${max}',
+		few: '${n} luni primite anul acesta din ${max}',
+		other: '${n} de luni primite anul acesta din ${max}',
+	);
+}
+
+// Path: invite.field
+class _Translations$invite$field$ro extends Translations$invite$field$fr {
+	_Translations$invite$field$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Cine te-a invitat?';
+	@override String get hint => 'numele său de utilizator, de exemplu paul.ngono';
+	@override String found({required Object name}) => 'Invitat de ${name}';
+	@override String get unknown => 'Nume de utilizator negăsit';
+	@override String disciple({required Object name}) => '${name} devine ucenicizatorul meu · îmi va vedea rapoartele';
+	@override String request({required Object name}) => '${name} va primi cererea ta.';
 }
 
 // Path: games.journey
@@ -4953,6 +5746,42 @@ class _Translations$bible$v2$aroundPage$ro extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'Recapitulează';
 	@override String get learn => 'Învață pe de rost';
+}
+
+// Path: finances.wisdom.themes
+class _Translations$finances$wisdom$themes$ro extends Translations$finances$wisdom$themes$fr {
+	_Translations$finances$wisdom$themes$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get all => 'Toate';
+	@override String get heart => 'Inima';
+	@override String get give => 'A da';
+	@override String get save => 'A economisi';
+	@override String get spend => 'A cheltui';
+	@override String get debt => 'Datorii';
+}
+
+// Path: finances.export.doc
+class _Translations$finances$export$doc$ro extends Translations$finances$export$doc$fr {
+	_Translations$finances$export$doc$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Bilanț financiar';
+	@override String get summary => 'Rezumat';
+	@override String get ztf => 'Fișa ZTF · Finanțe';
+	@override String get plan => 'Planul față de realitate';
+	@override String get byEnvelope => 'Cheltuit pe plic';
+	@override String get savingsDebts => 'Economii și datorii';
+	@override String get debtsRepaid => 'Rambursat în perioadă';
+	@override String get byMonth => 'Lună de lună';
+	@override String get monthColumn => 'Luna';
+	@override String get total => 'Total';
+	@override String get kind => 'Tip';
+	@override String get detail => 'Detaliu';
 }
 
 // Path: journey.steps.firstReport
@@ -5594,6 +6423,8 @@ extension on TranslationsRo {
 			'app.tagline' => 'Creștem împreună, în fiecare zi.',
 			'app.languageName' => 'Română',
 			'app.shareInvite' => ({required Object url}) => 'Descarcă aplicația CMFI Connect: ${url}',
+			'app.shareOnApp' => ({required Object what}) => '${what} pe CMFI Connect',
+			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
 			'common.retry' => 'Încearcă din nou',
 			'common.cancel' => 'Anulează',
 			'common.save' => 'Salvează',
@@ -5799,6 +6630,24 @@ extension on TranslationsRo {
 			'nav.bible' => 'Biblia',
 			'nav.games' => 'Jocuri',
 			'nav.menu' => 'Tu',
+			'globalSearch.open' => 'Caută',
+			'globalSearch.hint' => 'Cântare, verset, învățătură…',
+			'globalSearch.tip' => 'Caută în toată aplicația: cântări, Biblie, învățături, documente, evenimente, subiecte de rugăciune și pagini.',
+			'globalSearch.recent' => 'Căutări recente',
+			'globalSearch.clearRecent' => 'Șterge tot',
+			'globalSearch.removeRecent' => ({required Object query}) => 'Elimină „${query}”',
+			'globalSearch.all' => 'Tot',
+			'globalSearch.kinds.pages' => 'Pagini',
+			'globalSearch.kinds.bible' => 'Biblie',
+			'globalSearch.kinds.hymns' => 'Cântări',
+			'globalSearch.kinds.teachings' => 'Învățături',
+			'globalSearch.kinds.documents' => 'Documente',
+			'globalSearch.kinds.events' => 'Evenimente',
+			'globalSearch.kinds.prayer' => 'Subiecte de rugăciune',
+			'globalSearch.seeAll' => 'Vezi tot',
+			'globalSearch.none' => ({required Object query}) => 'Nimic găsit pentru „${query}”.',
+			'globalSearch.offline' => 'Fără conexiune: această parte revine odată cu rețeaua.',
+			'globalSearch.offlineKept' => 'Fără conexiune: doar mesajele descărcate.',
 			'home.greeting' => ({required Object name}) => 'Bună, ${name}',
 			'home.greetingNoName' => 'Bună',
 			'home.progress' => ({required Object filled, required Object total}) => '${filled} din ${total}',
@@ -6082,6 +6931,8 @@ extension on TranslationsRo {
 			'newItem.measuresKept' => 'Ce măsoară nu se schimbă: zilele deja completate îl păstrează.',
 			'more.title' => 'Mai mult',
 			'more.editProfile' => 'Modifică profilul meu',
+			_ => null,
+		} ?? switch (path) {
 			'more.community' => 'Comunitate',
 			'more.events' => 'Evenimente',
 			'more.reports' => 'Raport zilnic',
@@ -6102,8 +6953,8 @@ extension on TranslationsRo {
 			'more.logoutPendingTitle' => 'Zile netrimise încă',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} zi salvată fără rețea nu a fost încă trimisă. Dacă te deconectezi acum, va fi pierdută.', few: '${n} zile salvate fără rețea nu au fost încă trimise. Dacă te deconectezi acum, vor fi pierdute.', other: '${n} de zile salvate fără rețea nu au fost încă trimise. Dacă te deconectezi acum, vor fi pierdute.', ), 
 			'more.logoutAnyway' => 'Deconectează-te',
-			_ => null,
-		} ?? switch (path) {
+			'more.logoutSyncTitle' => 'Încă nu sunt în contul tău',
+			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} modificare (Biblie, meditații…) nu este încă salvată în contul tău. Va fi trimisă data viitoare când te conectezi pe acest telefon.', few: '${n} modificări (Biblie, meditații…) nu sunt încă salvate în contul tău. Vor fi trimise data viitoare când te conectezi pe acest telefon.', other: '${n} de modificări (Biblie, meditații…) nu sunt încă salvate în contul tău. Vor fi trimise data viitoare când te conectezi pe acest telefon.', ), 
 			'more.admin' => 'Administrare',
 			'more.staff' => 'Echipă și roluri',
 			'more.manageEvents' => 'Gestionează evenimentele',
@@ -6167,6 +7018,10 @@ extension on TranslationsRo {
 			'authorities.makeMakerText' => ({required Object name}) => '${name} va fi înștiințat.',
 			'authorities.makeMakerTextFormer' => ({required Object name, required Object former}) => '${name} va fi înștiințat. ${former} rămâne printre liderii tăi.',
 			'authorities.madeMaker' => ({required Object name}) => '${name} este acum ucenicizatorul tău.',
+			'authorities.financeSharing.title' => 'Împărtășește rezumatul meu financiar',
+			'authorities.financeSharing.help' => ({required Object name}) => '${name} vede rezumatul lunii tale în procente și în da sau nu: niciodată o sumă, o cheltuială sau un creditor.',
+			'authorities.financeSharing.on' => ({required Object name}) => 'Rezumatul tău financiar este împărtășit cu ${name}.',
+			'authorities.financeSharing.off' => ({required Object name}) => '${name} nu mai vede rezumatul tău financiar.',
 			'members.username' => 'Nume de utilizator',
 			'members.usernameHint' => 'prenume.nume',
 			'members.usernameHelp' => 'Așa te vor găsi ceilalți membri.',
@@ -6281,6 +7136,13 @@ extension on TranslationsRo {
 			'hymns.lyrics.shareText' => 'Distribuie textul',
 			'hymns.lyrics.copy' => 'Copiază',
 			'hymns.lyrics.reference' => ({required Object number, required Object title}) => '— Cântarea ${number}, ${title}',
+			'hymns.audio.listen' => 'Ascultă această cântare',
+			'hymns.audio.pause' => 'Pauză',
+			'hymns.audio.resume' => 'Reia',
+			'hymns.audio.stop' => 'Oprește ascultarea',
+			'hymns.audio.offline' => 'Această cântare nu poate fi încă ascultată fără rețea. După ce ai ascultat-o, rămâne pe telefonul tău.',
+			'hymns.audio.hasAudio' => 'Se poate asculta',
+			'hymns.audio.nowPlaying' => 'Se redă acum',
 			'comingSoon.badge' => 'În curând',
 			'comingSoon.backHome' => 'Înapoi acasă',
 			'events.title' => 'Evenimente',
@@ -6583,6 +7445,8 @@ extension on TranslationsRo {
 			'premium.end.dayTitle' => 'Premium se termină mâine',
 			'premium.end.dayBody' => 'Prelungește-l acum ca să nu pierzi nimic: noua perioadă se adaugă la sfârșit.',
 			'premium.end.renewTitle' => 'Premium se reînnoiește în curând',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => 'Pe ${date}, o cerere de plată va veni pe telefonul tău: aprob-o cu PIN-ul ca să continui.',
 			'premium.nudge.title' => 'Urmărește-ți drumul',
 			'premium.nudge.text' => 'Anul tău cu Dumnezeu, cum evoluează obiectivele tale și widgetul de pe ecranul principal.',
@@ -6616,8 +7480,6 @@ extension on TranslationsRo {
 			'premium.welcome.statsText' => 'Cum cresc ele, săptămână după săptămână.',
 			'premium.welcome.offlineText' => 'Ascultă mesajele oriunde.',
 			'premium.welcome.supportText' => 'Aplicația trăiește și crește pentru întreaga frăție.',
-			_ => null,
-		} ?? switch (path) {
 			'homeWidget.title' => 'Azi',
 			'homeWidget.done' => 'Gata',
 			'homeWidget.todo' => 'De completat',
@@ -7027,9 +7889,34 @@ extension on TranslationsRo {
 			'verses.photoN' => ({required Object n}) => 'Imaginea ${n}',
 			'verses.colorN' => ({required Object n}) => 'Culoarea ${n}',
 			'verses.ownPhoto' => 'Fotografia ta',
+			'verses.youversionImages' => 'Imagini YouVersion',
+			'verses.youversionImage' => 'Imagine YouVersion',
+			'verses.youversionImageN' => ({required Object n}) => 'Imagine YouVersion ${n}',
 			'verses.style' => 'Stil',
 			'verses.styleQuote' => 'Citat',
 			'verses.styleCard' => 'Card',
+			'bibleStudy.study' => 'Studiu',
+			'bibleStudy.studyOf' => ({required Object passage}) => 'Studiu · ${passage}',
+			'bibleStudy.dictionary' => 'Dicționar',
+			'bibleStudy.original' => 'Greacă și ebraică',
+			'bibleStudy.dictionaryTitle' => 'Dicționar biblic',
+			'bibleStudy.dictionaryHint' => 'O persoană, un loc, un cuvânt…',
+			'bibleStudy.dictionaryTip' => 'Caută o persoană, un loc sau un cuvânt din Biblie: Avraam, Ierusalim, har…',
+			'bibleStudy.dictionaryNone' => ({required Object query}) => 'Nimic în dicționar pentru „${query}”.',
+			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Dicționar biblic: „${word}”',
+			'bibleStudy.noEntries' => 'Dicționarul nu are niciun articol despre aceste versete.',
+			'bibleStudy.inEnglish' => 'Deocamdată articolele sunt în engleză.',
+			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, domeniu public), prin Theographic Bible Metadata (CC BY-SA 4.0)',
+			'bibleStudy.hebrew' => 'Ebraică',
+			'bibleStudy.greek' => 'Greacă',
+			'bibleStudy.verseIn' => ({required Object n, required Object language}) => 'Versetul ${n} · ${language}',
+			'bibleStudy.noOriginal' => 'Nu există text original pentru acest verset.',
+			'bibleStudy.tapWord' => 'Atinge un cuvânt ca să vezi definiția.',
+			'bibleStudy.glossesInEnglish' => 'Traducerea cuvânt cu cuvânt și definițiile sunt în engleză.',
+			'bibleStudy.originalSource' => 'Text original și analiză: Berean Interlinear Bible (domeniu public)',
+			'bibleStudy.strong' => ({required Object number}) => 'Strong ${number}',
+			'bibleStudy.lexiconMissing' => 'Lexiconul nu are niciun articol pentru acest cuvânt.',
+			'bibleStudy.lexiconSource' => 'Lexicon: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)',
 			'bible.title' => 'Biblia',
 			'bible.books' => 'Cărți',
 			'bible.oldTestament' => 'Vechiul Testament',
@@ -7045,6 +7932,9 @@ extension on TranslationsRo {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} verset', few: '${n} versete', other: '${n} de versete', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Primele ${n} versete',
 			'bible.searchNeedsDownload' => 'Ca să cauți cuvinte în toată Biblia, descarc-o. Poți deja să scrii un pasaj: „Ioan 3:16”.',
+			'bible.searchThemes' => 'Pe această temă',
+			'bible.searchWords' => 'Cu aceste cuvinte',
+			'bible.searchThemesAll' => 'Vezi tot',
 			'bible.open' => ({required Object reference}) => 'Deschide ${reference}',
 			'bible.previous' => 'Capitolul anterior',
 			'bible.next' => 'Capitolul următor',
@@ -7069,6 +7959,8 @@ extension on TranslationsRo {
 			'bible.highlights' => 'Evidențiate',
 			'bible.noFavorites' => 'Atinge un verset, apoi „Salvează în Versetele mele”, ca să-l găsești aici.',
 			'bible.noHighlights' => 'Atinge un verset, apoi o culoare, ca să-l evidențiezi.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.tapHint' => 'Atinge un verset ca să-l evidențiezi, să-l salvezi, să-l copiezi sau să-l distribui.',
 			'bible.highlight' => ({required Object color}) => 'Evidențiază cu ${color}',
 			'bible.colors.yellow' => 'galben',
@@ -7130,8 +8022,6 @@ extension on TranslationsRo {
 			'bible.listen.previousChapter' => 'Capitolul anterior',
 			'bible.listen.nextChapter' => 'Capitolul următor',
 			'bible.listen.play' => 'Redă',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.pause' => 'Pauză',
 			'bible.listen.creditHint' => 'Deschide site-ul Trésorsonore',
 			'bible.listen.progress' => 'Progresul capitolului',
@@ -7374,6 +8264,12 @@ extension on TranslationsRo {
 			'disciples.withGoals' => ({required Object items, required Object percent}) => '${items} · obiective ${percent} %',
 			'disciples.noReportDay' => ({required Object date}) => '${date} · fără raport',
 			'disciples.noReportDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} zi fără raport', few: '${n} zile fără raport', other: '${n} de zile fără raport', ), 
+			'disciples.finances.title' => 'Finanțele lunii',
+			'disciples.finances.commitments' => ({required Object list}) => 'Angajamente: ${list}',
+			'disciples.finances.budget' => 'buget',
+			'disciples.finances.tithe' => 'zeciuială',
+			'disciples.finances.offering' => 'dar',
+			'disciples.finances.separator' => ', ',
 			'weekStory.title' => 'Săptămâna ta cu Dumnezeu',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} – ${to}',
 			'weekStory.intro' => 'Privește înapoi la ce ai trăit cu Domnul săptămâna aceasta.',
@@ -7438,6 +8334,14 @@ extension on TranslationsRo {
 			'yearStory.goalsLead' => 'Obiectivele tale',
 			'yearStory.goalsReached' => 'atinse în medie',
 			'yearStory.bestMonth' => ({required Object month, required Object percent}) => 'Cea mai bună lună a ta: ${month} · ${percent}',
+			'yearStory.yearWordLead' => 'Cuvântul tău al anului',
+			'yearStory.yearWords.faithfulness' => 'Credincioșie',
+			'yearStory.yearWords.prayer' => 'Rugăciune',
+			'yearStory.yearWords.word' => 'Cuvântul',
+			'yearStory.yearWords.consecration' => 'Consacrare',
+			'yearStory.yearWords.perseverance' => 'Perseverență',
+			'yearStory.yearWords.beginning' => 'Un nou început',
+			'yearStory.yearWordGoals' => ({required Object percent}) => '${percent} din obiectivele tale atinse',
 			'yearStory.summaryTitle' => 'Anul meu cu Dumnezeu',
 			'yearStory.statDays' => 'zile completate',
 			'yearStory.statStreak' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'zi la rând, recordul tău', few: 'zile la rând, recordul tău', other: 'de zile la rând, recordul tău', ), 
@@ -7569,6 +8473,8 @@ extension on TranslationsRo {
 			'biblePlan.customDays' => 'Număr de zile',
 			'biblePlan.customDaysHint' => 'De la 1 la 730 de zile',
 			'biblePlan.endsOn' => ({required Object date}) => 'Se termină pe ${date}',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'Planul începe pe ${date}.',
 			'biblePlan.start' => 'Începe planul',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => 'Ziua ${day} din ${total}',
@@ -7636,16 +8542,16 @@ extension on TranslationsRo {
 			'teachings.minutes' => ({required Object n}) => '${n} min',
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} h ${m}',
 			'teachings.left' => ({required Object time}) => '${time} rămase',
+			'teachings.fresh' => 'Nou',
 			'teachings.nowPlaying' => 'Se redă',
 			'teachings.resume' => 'Reia',
 			'teachings.editions' => 'Ediții',
 			'teachings.allOfCategory' => 'Toate mesajele',
 			'teachings.backToShelves' => ({required Object name}) => 'Înapoi la secțiunile ${name}',
+			'teachings.shelvesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} secțiune', few: '${n} secțiuni', other: '${n} de secțiuni', ), 
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} ediție', few: '${n} ediții', other: '${n} de ediții', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Vezi mesajul din ${name}', few: 'Vezi toate cele ${n} mesaje din ${name}', other: 'Vezi toate cele ${n} de mesaje din ${name}', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Încă 1 mesaj, în afara acestei ediții', few: 'Încă ${n} mesaje, în afara acestei ediții', other: 'Încă ${n} de mesaje, în afara acestei ediții', ), 
-			_ => null,
-		} ?? switch (path) {
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Descarcă acest mesaj', few: 'Descarcă cele ${n} mesaje', other: 'Descarcă cele ${n} de mesaje', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Descarcă mesajul lipsă', few: 'Descarcă cele ${n} mesaje lipsă', other: 'Descarcă cele ${n} de mesaje lipsă', ), 
 			'teachings.batchTitle' => 'Le păstrezi pe telefon?',
@@ -7655,6 +8561,10 @@ extension on TranslationsRo {
 			'teachings.batchStop' => 'Oprește',
 			'teachings.batchKept' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Acest mesaj este pe telefonul tău', few: 'Cele ${n} mesaje sunt pe telefonul tău', other: 'Cele ${n} de mesaje sunt pe telefonul tău', ), 
 			'teachings.batchRemove' => 'Elimină',
+			'teachings.batchShort' => 'Descarcă',
+			'teachings.batchShortProgress' => ({required Object done, required Object total}) => '${done} / ${total}',
+			'teachings.batchOffline' => 'Fără conexiune',
+			'teachings.batchBusy' => 'O altă descărcare este în curs',
 			'teachings.batchRemoveTitle' => 'Elimini aceste mesaje de pe telefon?',
 			'teachings.batchRemoveText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Nu se va mai reda fără rețea. Îl poți descărca din nou.', few: 'Cele ${n} mesaje nu se vor mai reda fără rețea. Le poți descărca din nou.', other: 'Cele ${n} de mesaje nu se vor mai reda fără rețea. Le poți descărca din nou.', ), 
 			'teachings.sizeMb' => ({required Object n}) => '${n} MB',
@@ -7691,6 +8601,7 @@ extension on TranslationsRo {
 			'meditation.kept' => 'Meditație păstrată',
 			'meditation.undone' => 'Eliminat din raportul tău',
 			'meditation.empty' => 'Meditațiile tale vor apărea aici.',
+			'meditation.openInBible' => 'Deschide în Biblie',
 			'memorize.title' => 'Memorizare',
 			'memorize.subtitle' => 'Ascunde Cuvântul în inima ta',
 			'memorize.toReview' => 'De recapitulat',
@@ -7817,6 +8728,432 @@ extension on TranslationsRo {
 			'souls.prayerTitle' => 'Roagă-te pentru un suflet',
 			'souls.prayerBody' => 'Ia un moment ca să te rogi pentru persoana de azi.',
 			'souls.prayerChannel' => 'Rugăciune pentru suflete',
+			'finances.reminderTitle' => 'Bilanțul tău financiar',
+			'finances.reminderBody' => 'Luna se încheie: ia două minute ca să faci bilanțul ei înaintea lui Dumnezeu.',
+			'finances.reminderChannel' => 'Bilanț financiar lunar',
+			'finances.title' => 'Finanțele mele',
+			'finances.moreSubtitle' => 'Zeciuială, buget, economii și datorii',
+			'finances.stepOf' => ({required Object n, required Object total}) => 'Pasul ${n} din ${total}',
+			'finances.next' => 'Continuă',
+			'finances.commit' => 'Mă angajez',
+			'finances.committed' => 'Angajamentele tale sunt salvate. Dumnezeu să te întărească!',
+			'finances.stepGive' => 'A da lui Dumnezeu',
+			'finances.giveIntro' => 'Îi dau înapoi lui Dumnezeu ce este al Lui, din toate veniturile mele.',
+			'finances.tithe' => 'Dau zeciuiala',
+			'finances.titheHint' => '10% din toate veniturile mele',
+			'finances.offering' => 'Adaug un dar',
+			'finances.offeringHint' => 'Pe lângă zeciuială, după cum îmi pune Dumnezeu pe inimă',
+			'finances.verseGive' => '„Aduceți însă la casa vistieriei toate zeciuielile… și puneți-Mă astfel la încercare, zice Domnul oștirilor.”',
+			'finances.verseGiveRef' => 'Maleahi 3:10',
+			'finances.stepSave' => 'Economii',
+			'finances.saveIntro' => 'Pun deoparte o parte din fiecare venit.',
+			'finances.hasSavings' => 'Am deja economii',
+			'finances.savingsStart' => 'Suma economisită astăzi',
+			'finances.savingsTarget' => 'Partea din venituri de economisit',
+			'finances.noTarget' => 'Încă nu',
+			'finances.verseSave' => '„Comori de preț și untdelemn sunt în locuința celui înțelept, dar omul nechibzuit le risipește.”',
+			'finances.verseSaveRef' => 'Proverbele 21:20',
+			'finances.stepDebts' => 'Datorii',
+			'finances.debtsIntro' => 'Ies din datorii, una după alta, începând cu cea mai mică.',
+			'finances.inDebt' => 'Am datorii în prezent',
+			'finances.verseDebts' => '„Să nu datorați nimănui nimic, decât să vă iubiți unii pe alții.”',
+			'finances.verseDebtsRef' => 'Romani 13:8',
+			'finances.stepBudget' => 'Buget și monedă',
+			'finances.budgetIntro' => 'În fiecare lună, planific ce voi cheltui, plic cu plic.',
+			'finances.budget' => 'Îmi fac un buget în fiecare lună',
+			'finances.currency' => 'Moneda',
+			'finances.currencyHint' => 'Nu se mai poate schimba după ce ai notat primele sume.',
+			'finances.invalidAmount' => 'Introdu o sumă validă.',
+			'finances.envelopes.housing' => 'Locuință',
+			'finances.envelopes.food' => 'Mâncare',
+			'finances.envelopes.transport' => 'Transport',
+			'finances.envelopes.health' => 'Sănătate',
+			'finances.envelopes.family' => 'Familie',
+			'finances.envelopes.education' => 'Educație',
+			'finances.envelopes.other' => 'Altele',
+			'finances.envelopes.utilities' => 'Facturi',
+			'finances.envelopes.leisure' => 'Ieșiri',
+			'finances.percent' => ({required Object n}) => '${n}%',
+			'finances.income' => 'Venituri',
+			'finances.titheDue' => 'Zeciuiala de dat luna aceasta',
+			'finances.titheAhead' => 'Zeciuială: în avans',
+			'finances.titheGiven' => 'Zeciuială dată',
+			'finances.offeringGiven' => 'Dar',
+			'finances.faithful' => 'Credincios în zeciuială',
+			'finances.left' => ({required Object amount}) => 'Mai rămân ${amount}',
+			'finances.over' => ({required Object amount}) => 'Depășit cu ${amount}',
+			'finances.plannedTitle' => ({required Object name}) => 'Planificat pentru „${name}”',
+			'finances.plannedLabel' => 'Suma planificată luna aceasta',
+			'finances.addEnvelope' => 'Adaugă un plic',
+			'finances.envelopeName' => 'Numele plicului',
+			'finances.savingsTitle' => 'Economii',
+			'finances.savedThisMonth' => ({required Object percent}) => '${percent} din veniturile tale luna aceasta',
+			'finances.savingsGoal' => ({required Object percent}) => 'Obiectiv: ${percent}',
+			'finances.savingsBalance' => 'Total economisit',
+			'finances.entriesTitle' => 'Înregistrări',
+			'finances.noEntries' => 'Nicio înregistrare luna aceasta. Atinge + ca să notezi un venit, o zeciuială sau o cheltuială.',
+			'finances.addEntry' => 'Notează o înregistrare',
+			'finances.editEntry' => 'Modifică înregistrarea',
+			'finances.amount' => 'Suma',
+			'finances.day' => 'Ziua',
+			'finances.envelope' => 'Plic',
+			'finances.note' => 'Notă (opțional)',
+			'finances.deleteEntry' => 'Șterge',
+			'finances.deleteConfirm' => 'Ștergi această înregistrare?',
+			'finances.deleted' => 'Înregistrare ștearsă',
+			'finances.added' => 'Notat!',
+			'finances.hide' => 'Ascunde sumele',
+			'finances.show' => 'Arată sumele',
+			'finances.lock' => ({required Object method}) => 'Blochează cu ${method}',
+			'finances.lockedTitle' => 'Finanțele tale sunt blocate',
+			'finances.unlock' => 'Deblochează',
+			'finances.unlockReason' => 'Deschide finanțele tale',
+			'finances.reminder' => 'Memento pentru bilanțul de sfârșit de lună',
+			'finances.commitments' => 'Angajamentele mele',
+			'finances.previousMonth' => 'Luna anterioară',
+			'finances.nextMonth' => 'Luna următoare',
+			'finances.noEnvelope' => 'Adaugă mai întâi un plic.',
+			'finances.kinds.income' => 'Venit',
+			'finances.kinds.tithe' => 'Zeciuială',
+			'finances.kinds.offering' => 'Dar',
+			'finances.kinds.expense' => 'Cheltuială',
+			'finances.kinds.saving' => 'Economii',
+			'finances.kinds.withdrawal' => 'Retragere',
+			'finances.debtsTitle' => 'Datorii',
+			'finances.debtsLeft' => 'Rămas de rambursat',
+			'finances.nextDebt' => ({required Object name}) => 'Următoarea de rambursat: ${name}',
+			'finances.noDebts' => 'Nicio datorie notată. Dumnezeu să te păzească liber!',
+			'finances.addDebt' => 'Adaugă o datorie',
+			'finances.editDebt' => 'Modifică datoria',
+			'finances.creditor' => 'Datorată lui',
+			'finances.debtAmount' => 'Suma împrumutată',
+			'finances.startedOn' => 'Din',
+			'finances.dueOn' => 'De rambursat până la',
+			'finances.noDueOn' => 'Fără dată',
+			'finances.debtNote' => 'Notă (opțional)',
+			'finances.deleteDebt' => 'Șterge datoria',
+			'finances.deleteDebtConfirm' => 'Ștergi această datorie și rambursările ei?',
+			'finances.debtSaved' => 'Datorie salvată',
+			'finances.pay' => 'Notează o rambursare',
+			'finances.payTitle' => ({required Object name}) => 'Rambursare către ${name}',
+			'finances.payLabel' => 'Suma rambursată',
+			'finances.paid' => ({required Object paid, required Object amount}) => '${paid} rambursați din ${amount}',
+			'finances.debtLeft' => ({required Object amount}) => 'Mai rămân ${amount}',
+			'finances.dueBy' => ({required Object date}) => 'Până la ${date}',
+			'finances.closedDebts' => ({required Object n}) => 'Achitate (${n})',
+			'finances.debtClosed' => 'Datorie achitată! Slavă lui Dumnezeu 🎉',
+			'finances.tooLarge' => 'E mai mult decât ce a mai rămas de rambursat.',
+			'finances.stepsTitle' => 'Cei 6 pași pentru a ieși din datorii',
+			'finances.stepsDone' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} din 6 pași', few: '${n} din 6 pași', other: '${n} din 6 pași', ), 
+			'finances.debtSteps.list' => 'Să fac lista tuturor datoriilor mele',
+			'finances.debtSteps.pray' => 'Să mă rog pentru fiecare',
+			'finances.debtSteps.repent' => 'Să mă pocăiesc de ce m-a adus aici',
+			'finances.debtSteps.means' => 'Să mă rog pentru mijloacele de a rambursa',
+			'finances.debtSteps.plan' => 'Să planific rambursările',
+			'finances.debtSteps.repay' => 'Să rambursez o datorie după alta',
+			'finances.flowTitle' => 'Intrări și ieșiri',
+			'finances.flowIn' => 'Intrări',
+			'finances.flowOut' => 'Ieșiri',
+			'finances.flowGiven' => 'Dat lui Dumnezeu',
+			'finances.flowSpent' => 'Cheltuit',
+			'finances.flowSaved' => 'Pus deoparte',
+			'finances.flowBalance' => 'Rămas luna aceasta',
+			'finances.flowOver' => 'Luna aceasta a ieșit mai mult decât a intrat.',
+			'finances.flowPlanned' => ({required Object amount}) => 'din ${amount} planificați',
+			'finances.flowPlanHint' => 'Planul tău rezervă sume, dar nu înregistrează nimic: atinge o linie din „Planul meu pentru lună” ca să notezi ce ai dat, cheltuit sau pus deoparte.',
+			'finances.flowTrend' => 'Ultimele luni',
+			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: intrări ${incoming}, ieșiri ${outgoing}',
+			'finances.titheDoneTitle' => 'Zeciuiala dată în întregime!',
+			'finances.amen' => 'Amin',
+			'finances.report.title' => ({required Object month}) => 'Rezumatul lunii ${month}',
+			'finances.report.textTitle' => ({required Object month}) => 'Rezumatul meu financiar · ${month}',
+			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
+			'finances.report.given' => 'Dat lui Dumnezeu',
+			'finances.report.faithful' => 'Credincios în zeciuială',
+			'finances.report.offering' => 'Dar',
+			'finances.report.savings' => 'Economii',
+			'finances.report.debts' => 'Datorii',
+			'finances.report.budget' => 'Buget respectat',
+			'finances.report.yes' => 'da',
+			'finances.report.no' => 'nu',
+			'finances.report.noIncome' => 'fără venituri',
+			'finances.report.noBudget' => 'fără buget',
+			'finances.report.savedYes' => ({required Object percent}) => 'da (${percent})',
+			'finances.report.debtsDown' => 'în scădere',
+			'finances.report.debtsSame' => 'nicio rambursare luna aceasta',
+			'finances.report.noDebt' => 'fără datorii',
+			'finances.report.income' => 'Venituri',
+			'finances.report.tithe' => 'Zeciuială',
+			'finances.report.saved' => 'Economisit',
+			'finances.report.withAmounts' => 'Include sumele',
+			'finances.report.withAmountsHint' => 'Dezactivat, se împărtășesc doar procente și da sau nu.',
+			'finances.report.share' => 'Împărtășește',
+			'finances.report.asImage' => 'Ca imagine',
+			'finances.report.asText' => 'Ca text',
+			'finances.report.brand' => 'CMFI Connect · Finanțele mele',
+			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} achitată', few: '${n} achitate', other: '${n} de achitate', ), 
+			'finances.seeReport' => 'Vezi rezumatul lunii',
+			'finances.wisdom.title' => 'Înțelepciune financiară',
+			'finances.wisdom.intro' => 'Principii verificate, luate din Biblie și de la mari autori, spuse cu cuvintele noastre: ca să dai cu credincioșie, să economisești, să ieși din datorii și să administrezi bine.',
+			'finances.wisdom.today' => 'Principiul zilei',
+			'finances.wisdom.todayLine' => ({required Object title}) => 'Astăzi: ${title}',
+			'finances.wisdom.themes.all' => 'Toate',
+			'finances.wisdom.themes.heart' => 'Inima',
+			'finances.wisdom.themes.give' => 'A da',
+			'finances.wisdom.themes.save' => 'A economisi',
+			'finances.wisdom.themes.spend' => 'A cheltui',
+			'finances.wisdom.themes.debt' => 'Datorii',
+			'finances.wisdom.inspiredBy' => ({required Object author}) => 'Inspirat de ${author}',
+			'finances.wisdom.inApp' => 'În aplicație',
+			'finances.wisdom.source' => 'Versete: Cornilescu (1924)',
+			'finances.wisdom.titles.0' => 'Totul este al lui Dumnezeu',
+			'finances.wisdom.titles.1' => 'Dumnezeu pe primul loc',
+			'finances.wisdom.titles.2' => 'Dă cu bucurie',
+			'finances.wisdom.titles.3' => 'Pune deoparte imediat după Dumnezeu',
+			'finances.wisdom.titles.4' => 'O rezervă pentru neprevăzut',
+			'finances.wisdom.titles.5' => 'Sumele mici se adună',
+			'finances.wisdom.titles.6' => 'Dă fiecărui ban o misiune',
+			'finances.wisdom.titles.7' => 'Trăiește sub posibilitățile tale',
+			'finances.wisdom.titles.8' => 'Nicio datorie nouă',
+			'finances.wisdom.titles.9' => 'Bulgărele de zăpadă',
+			'finances.wisdom.titles.10' => 'Mulțumirea',
+			'finances.wisdom.titles.11' => 'Câștigă, economisește, dă',
+			'finances.wisdom.texts.0' => 'Banii tăi nu sunt ai tăi: tu doar îi administrezi. Ce câștigi îți este încredințat de Dumnezeu, iar fiecare cheltuială este o decizie luată în Numele Lui. A-i administra cu grijă este deja închinare.',
+			'finances.wisdom.texts.1' => 'În ziua în care vine venitul, pune mai întâi zeciuiala deoparte, înainte de chirie, înainte de cumpărături. Ce dăm primul arată în cine ne încredem; ce dăm din ce rămâne ajunge adesea să lipsească.',
+			'finances.wisdom.texts.2' => 'Dumnezeu se uită mai mult la inimă decât la sumă. R. G. LeTourneau, industriaș american, a ajuns să dea 90% din veniturile lui; îi plăcea să spună că lopata lui Dumnezeu e mai mare decât a lui. Dă cu dărnicie, cum semeni.',
+			'finances.wisdom.texts.3' => 'Primul secret din Cel mai bogat om din Babilon: o parte din tot ce câștigi trebuie să rămână la tine. După Dumnezeu, pune deoparte o parte fixă din fiecare venit înainte să cheltuiești. Ce rămâne se cheltuiește; ce e pus deoparte crește.',
+			'finances.wisdom.texts.4' => 'O defecțiune, o boală, o înmormântare: neprevăzutul vine întotdeauna. Puțin câte puțin, pune deoparte cheltuielile pe o lună, apoi pe trei. Cu această rezervă, neprevăzutul nu se mai transformă în datorie.',
+			'finances.wisdom.texts.5' => '„Ferește-te de cheltuielile mici; o spărtură mică scufundă o corabie mare”, scria Benjamin Franklin. O cafea în fiecare zi, un abonament inutil… și, invers, o sumă mică pusă deoparte în fiecare săptămână. Și unele, și altele se adună.',
+			'finances.wisdom.texts.6' => 'Înainte să înceapă luna, dă fiecărui ban o misiune: zeciuiala, economiile, locuința, mâncarea… până nu mai rămâne nimic fără destinație. Un buget nu e o închisoare: e o decizie luată dinainte, cu mintea limpede.',
+			'finances.wisdom.texts.7' => 'Cei mai mulți oameni înstăriți trăiesc mai simplu decât ți-ai închipui: cheltuiesc mai puțin decât câștigă, multă vreme, fără să încerce să impresioneze. Potrivește-ți stilul de viață nu după al altora, ci după ce ai primit.',
+			'finances.wisdom.texts.8' => 'Cel care ia cu împrumut lucrează pentru cel care împrumută. Începe prin a nu mai adăuga nicio datorie: niciun împrumut nou, nicio cumpărătură de plătit mai târziu. Nu ieși dintr-o groapă săpând mai adânc.',
+			'finances.wisdom.texts.9' => 'Fă lista datoriilor tale de la cea mai mică la cea mai mare. Plătește minimul la toate și tot restul la cea mai mică. Odată achitată, adaugă ce îi dădeai ei la următoarea: bulgărele crește, iar fiecare victorie o încurajează pe următoarea.',
+			'finances.wisdom.texts.10' => 'Mulțumirea nu înseamnă să ai totul, ci să fii în pace cu ce îți dă Dumnezeu astăzi. Jeremiah Burroughs o numea o „bijuterie rară”: te eliberează de cumpărăturile care promit fericirea și te ferește de datoriile care o fură.',
+			'finances.wisdom.texts.11' => 'John Wesley a rezumat folosirea banilor în trei reguli: câștigă tot ce poți, cinstit; economisește tot ce poți, fără risipă; dă tot ce poți. Munca harnică le hrănește pe celelalte două.',
+			'finances.wisdom.practices.0' => 'Notează fiecare înregistrare: este raportul tău de ispravnic.',
+			'finances.wisdom.practices.1' => 'Imediat ce notezi un venit, apare zeciuiala de dat: dă-o înainte de orice altceva.',
+			'finances.wisdom.practices.2' => 'Notează și darurile tale: contează în rezumatul lunii.',
+			'finances.wisdom.practices.3' => 'Stabilește-ți obiectivul de economii în „Angajamentele mele” și notează fiecare sumă pusă deoparte ca „Economii”.',
+			'finances.wisdom.practices.4' => 'Fă din această rezervă primele tale economii și atinge-te de ea doar pentru o adevărată urgență („Retragere”).',
+			'finances.wisdom.practices.5' => 'Uită-te la „Cheltuit” în „Intrări și ieșiri”: liniile mici fac sumele mari.',
+			'finances.wisdom.practices.6' => 'La începutul lunii, dă o sumă fiecărui plic; luna următoare le preia.',
+			'finances.wisdom.practices.7' => 'Păstrează „Rămas luna aceasta” peste zero.',
+			'finances.wisdom.practices.8' => 'În „Datorii”, bifează primul dintre cei 6 pași: „Să fac lista tuturor datoriilor mele”.',
+			'finances.wisdom.practices.9' => 'În „Datorii”, cea mai mică vine prima: notează fiecare rambursare.',
+			'finances.wisdom.practices.10' => 'Înainte de o cumpărătură care nu e în niciun plic, așteaptă o zi și roagă-te.',
+			'finances.wisdom.practices.11' => 'În fiecare lună, deschide rezumatul: a da, a economisi și a cheltui sunt pe aceeași pagină.',
+			'finances.wisdom.verses.0' => '„Al Domnului este pământul cu tot ce este pe el, lumea și cei ce o locuiesc!”',
+			'finances.wisdom.verses.1' => '„Cinstește pe Domnul cu averile tale și cu cele dintâi roade din tot venitul tău…”',
+			'finances.wisdom.verses.2' => '„Fiecare să dea după cum a hotărât în inima lui: nu cu părere de rău sau de silă, căci pe cine dă cu bucurie îl iubește Dumnezeu.”',
+			'finances.wisdom.verses.3' => '„Comori de preț și untdelemn sunt în locuința celui înțelept, dar omul nechibzuit le risipește.”',
+			'finances.wisdom.verses.4' => '„Furnicile, un popor fără putere, dar își pregătesc hrana vara…”',
+			'finances.wisdom.verses.5' => '„Bogăția câștigată fără muncă se împuținează, dar ce se strânge treptat se mărește.”',
+			'finances.wisdom.verses.6' => '„Căci cine dintre voi, dacă vrea să zidească un turn, nu stă mai întâi să-și facă socoteala cheltuielilor, ca să vadă dacă are cu ce să-l isprăvească?”',
+			'finances.wisdom.verses.7' => '„Apoi le-a zis: Vedeți și păziți-vă de orice fel de lăcomie de bani; căci viața cuiva nu stă în belșugul avuției lui.”',
+			'finances.wisdom.verses.8' => '„Bogatul stăpânește peste cei săraci, și cel ce ia cu împrumut este robul celui ce-i dă cu împrumut.”',
+			'finances.wisdom.verses.9' => '„Cel rău ia cu împrumut și nu dă înapoi, dar cel neprihănit este milos și dă.”',
+			'finances.wisdom.verses.10' => '„Negreșit, evlavia însoțită de mulțumire este un mare câștig.”',
+			'finances.wisdom.verses.11' => '„Cine lucrează cu o mână leneșă sărăcește, dar mâna celor harnici îmbogățește.”',
+			'finances.wisdom.refs.0' => 'Psalmul 24:1',
+			'finances.wisdom.refs.1' => 'Proverbele 3:9',
+			'finances.wisdom.refs.2' => '2 Corinteni 9:7',
+			'finances.wisdom.refs.3' => 'Proverbele 21:20',
+			'finances.wisdom.refs.4' => 'Proverbele 30:25',
+			'finances.wisdom.refs.5' => 'Proverbele 13:11',
+			'finances.wisdom.refs.6' => 'Luca 14:28',
+			'finances.wisdom.refs.7' => 'Luca 12:15',
+			'finances.wisdom.refs.8' => 'Proverbele 22:7',
+			'finances.wisdom.refs.9' => 'Psalmul 37:21',
+			'finances.wisdom.refs.10' => '1 Timotei 6:6',
+			'finances.wisdom.refs.11' => 'Proverbele 10:4',
+			'finances.categories.housing' => 'Locuință',
+			'finances.categories.food' => 'Mâncare',
+			'finances.categories.transport' => 'Transport',
+			'finances.categories.utilities' => 'Facturi',
+			'finances.categories.health' => 'Sănătate',
+			'finances.categories.education' => 'Educație și copii',
+			'finances.categories.family' => 'Familie și sprijin',
+			'finances.categories.clothing' => 'Îmbrăcăminte',
+			'finances.categories.leisure' => 'Ieșiri și timp liber',
+			'finances.categories.other' => 'Altele',
+			'finances.plan.title' => 'Planul meu pentru lună',
+			'finances.plan.noIncome' => 'Notează-ți veniturile: planul tău se completează singur.',
+			'finances.plan.fixed' => 'fix',
+			'finances.plan.toGive' => ({required Object amount}) => 'De dat: ${amount}',
+			'finances.plan.given' => 'Dat',
+			'finances.plan.carried' => ({required Object amount}) => 'din care ${amount} reportați',
+			'finances.plan.toSave' => ({required Object amount}) => 'De pus deoparte: ${amount}',
+			'finances.plan.saved' => 'Pus deoparte',
+			'finances.plan.choosePercent' => 'Alege un procent',
+			'finances.plan.nothingPlanned' => 'Nimic planificat luna aceasta',
+			'finances.plan.paid' => 'Plătit',
+			_ => null,
+		} ?? switch (path) {
+			'finances.plan.unassigned' => 'Nealocat',
+			'finances.plan.overIncome' => ({required Object amount}) => 'Planifici cu ${amount} mai mult decât veniturile tale.',
+			'finances.plan.advised' => 'Plan recomandat',
+			'finances.plan.aboveBenchmark' => 'Peste reper',
+			'finances.plan.titheToGive' => 'De dat luna aceasta',
+			'finances.plan.planned' => 'Planificat',
+			'finances.plan.spent' => 'Cheltuit',
+			'finances.plan.left' => 'Rămas',
+			'finances.plan.note' => ({required Object amount}) => 'Notează ${amount}',
+			'finances.plan.noteAmount' => 'Notează o sumă',
+			'finances.plan.editEnvelope' => 'Modifică plicul',
+			'finances.plan.changePercent' => 'Schimbă procentul',
+			'finances.plan.changeMonth' => 'Schimbă suma lunii acesteia',
+			'finances.plan.backToAuto' => 'Revino la suma automată',
+			'finances.plan.adjustedHint' => 'Sumă schimbată doar pentru luna aceasta',
+			'finances.plan.autoHint' => ({required Object percent}) => '${percent} din veniturile lunii',
+			'finances.plan.fixedHint' => 'Sumă fixă în fiecare lună',
+			'finances.plan.manualHint' => 'Planificat manual, lună de lună',
+			'finances.plan.titheHint' => 'Întotdeauna o zecime din veniturile tale',
+			'finances.plan.offeringTitle' => 'Darul tău',
+			'finances.plan.savingTitle' => 'Economiile tale',
+			'finances.plan.percentLabel' => 'Procent din veniturile tale',
+			'finances.plan.percentWorth' => ({required Object amount}) => 'adică ${amount} luna aceasta',
+			'finances.plan.percentFromGoal' => 'Propus după obiectivul tău „Daruri” din raport',
+			'finances.plan.percentInvalid' => 'Între 0 și 100.',
+			'finances.plan.percentSaved' => 'Procent salvat',
+			'finances.plan.monthSaved' => 'Suma lunii salvată',
+			'finances.envelopeForm.menu' => ({required Object name}) => 'Opțiuni pentru „${name}”',
+			'finances.envelopeForm.edit' => 'Modifică',
+			'finances.envelopeForm.remove' => 'Șterge',
+			'finances.envelopeForm.addTitle' => 'Plic nou',
+			'finances.envelopeForm.editTitle' => 'Modifică plicul',
+			'finances.envelopeForm.nameRequired' => 'Dă un nume plicului.',
+			'finances.envelopeForm.category' => 'Categorie',
+			'finances.envelopeForm.suggested' => 'Propus după nume',
+			'finances.envelopeForm.share' => 'Planificat în fiecare lună',
+			'finances.envelopeForm.sharePercent' => '% din venituri',
+			'finances.envelopeForm.shareFixed' => 'Sumă fixă',
+			'finances.envelopeForm.shareManual' => 'Manual',
+			'finances.envelopeForm.percentInvalid' => 'Între 1 și 100.',
+			'finances.envelopeForm.amountLabel' => 'Suma în fiecare lună',
+			'finances.envelopeForm.manualHint' => 'Scrii tu suma planificată, lună de lună.',
+			'finances.envelopeForm.noIncomeWorth' => 'Suma va urma veniturile tale în fiecare lună.',
+			'finances.envelopeForm.archive' => 'Șterge plicul',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => 'Ștergi „${name}”?',
+			'finances.envelopeForm.archiveText' => 'Cheltuielile deja notate rămân în lunile lor. Nu va mai fi propus.',
+			'finances.envelopeForm.archived' => 'Plic șters',
+			'finances.envelopeForm.saved' => 'Plic salvat',
+			'finances.envelopeForm.pastHint' => 'Lunile trecute își păstrează ce au planificat.',
+			'finances.advice.benchmarkMax' => ({required Object percent}) => 'Reper: cel mult ${percent} din veniturile tale.',
+			'finances.advice.benchmarkRange' => ({required Object low, required Object high}) => 'Reper: între ${low} și ${high} din veniturile tale.',
+			'finances.advice.benchmarkWants' => ({required Object percent}) => 'Reper: cel mult ${percent} pentru toate dorințele tale (ieșiri, îmbrăcăminte).',
+			'finances.advice.benchmarkFood' => 'Adesea 10–15% din venituri; mai mult când veniturile sunt mici.',
+			'finances.advice.sourceRamsey' => 'Sursa: Ramsey Solutions.',
+			'finances.advice.sourceHousing' => 'Sursa: Ramsey Solutions. Peste 30%, o gospodărie este considerată „suprasolicitată” (standardul HUD, Statele Unite).',
+			'finances.advice.sourceWants' => 'Sursa: regula 50/30/20 a lui E. Warren și A. Warren Tyagi, „All Your Worth” (2005).',
+			'finances.advice.sourceFood' => 'Un reper obișnuit, fără o sursă unică.',
+			'finances.advice.disclaimer' => 'Acestea sunt repere de la autori, mai ales nord-americani: adaptează-le la realitatea ta.',
+			'finances.advice.give' => 'A da',
+			'finances.advice.save' => 'A economisi',
+			'finances.advice.live' => 'A trăi',
+			'finances.advice.benchmark' => ({required Object percent}) => 'reper ${percent}',
+			'finances.advice.needsWants' => ({required Object needs, required Object wants}) => 'Pentru trai: ${needs} pentru nevoi, ${wants} pentru dorințe (ieșiri, îmbrăcăminte).',
+			'finances.advice.rule503020' => 'Reper 50/30/20: 50% pentru nevoi, 30% pentru dorințe, 20% pentru economii.',
+			'finances.advice.rule101080' => 'Reper 10 · 10 · 80: dai 10%, economisești 10%, trăiești cu 80%.',
+			'finances.advice.saveMore' => ({required Object percent}) => 'Planifici să economisești mai puțin de ${percent}: chiar și un pas mic în plus contează.',
+			'finances.advice.understand' => 'Înțelege aceste repere',
+			'finances.advice.offerTitle' => 'Un plan recomandat pentru veniturile tale?',
+			'finances.advice.offerText' => 'Veniturile tale împărțite între plicuri, după repere recunoscute. Schimbi ce vrei înainte să aplici.',
+			'finances.advice.offerSee' => 'Vezi planul recomandat',
+			'finances.advice.offerLater' => 'Mai târziu',
+			'finances.advice.advisedIntro' => 'Un mod de a împărți toate veniturile lunii. Schimbă ce vrei, apoi aplică.',
+			'finances.advice.total' => 'Total',
+			'finances.advice.over100' => ({required Object percent}) => 'Totalul depășește 100%: scade ${percent}.',
+			'finances.advice.apply' => 'Aplică',
+			'finances.advice.applied' => 'Plan aplicat',
+			'finances.advice.needIncome' => 'Planul recomandat împarte veniturile lunii: notează-le mai întâi pe ale tale.',
+			'finances.advice.noteIncome' => 'Notează veniturile mele',
+			'finances.advice.fixedKept' => ({required Object amount}) => 'Sumă fixă păstrată: ${amount}',
+			'finances.advice.percentFor' => ({required Object name}) => 'Procent: ${name}',
+			'finances.categoryWords.housing.0' => 'chirie',
+			'finances.categoryWords.housing.1' => 'casă',
+			'finances.categoryWords.housing.2' => 'locuință',
+			'finances.categoryWords.housing.3' => 'apartament',
+			'finances.categoryWords.housing.4' => 'credit ipotecar',
+			'finances.categoryWords.housing.5' => 'întreținere',
+			'finances.categoryWords.housing.6' => 'acasă',
+			'finances.categoryWords.food.0' => 'mâncare',
+			'finances.categoryWords.food.1' => 'hrană',
+			'finances.categoryWords.food.2' => 'cumpărături',
+			'finances.categoryWords.food.3' => 'alimente',
+			'finances.categoryWords.food.4' => 'masă',
+			'finances.categoryWords.food.5' => 'piață',
+			'finances.categoryWords.food.6' => 'supermarket',
+			'finances.categoryWords.transport.0' => 'transport',
+			'finances.categoryWords.transport.1' => 'taxi',
+			'finances.categoryWords.transport.2' => 'benzină',
+			'finances.categoryWords.transport.3' => 'motorină',
+			'finances.categoryWords.transport.4' => 'carburant',
+			'finances.categoryWords.transport.5' => 'bilet',
+			'finances.categoryWords.transport.6' => 'mașină',
+			'finances.categoryWords.transport.7' => 'abonament transport',
+			'finances.categoryWords.utilities.0' => 'factură',
+			'finances.categoryWords.utilities.1' => 'facturi',
+			'finances.categoryWords.utilities.2' => 'curent',
+			'finances.categoryWords.utilities.3' => 'electricitate',
+			'finances.categoryWords.utilities.4' => 'apă',
+			'finances.categoryWords.utilities.5' => 'telefon',
+			'finances.categoryWords.utilities.6' => 'internet',
+			'finances.categoryWords.utilities.7' => 'gaz',
+			'finances.categoryWords.health.0' => 'sănătate',
+			'finances.categoryWords.health.1' => 'medicamente',
+			'finances.categoryWords.health.2' => 'spital',
+			'finances.categoryWords.health.3' => 'farmacie',
+			'finances.categoryWords.health.4' => 'doctor',
+			'finances.categoryWords.health.5' => 'medic',
+			'finances.categoryWords.education.0' => 'școală',
+			'finances.categoryWords.education.1' => 'taxe școlare',
+			'finances.categoryWords.education.2' => 'educație',
+			'finances.categoryWords.education.3' => 'copil',
+			'finances.categoryWords.education.4' => 'copii',
+			'finances.categoryWords.education.5' => 'cărți',
+			'finances.categoryWords.education.6' => 'curs',
+			'finances.categoryWords.education.7' => 'studii',
+			'finances.categoryWords.family.0' => 'familie',
+			'finances.categoryWords.family.1' => 'părinți',
+			'finances.categoryWords.family.2' => 'rude',
+			'finances.categoryWords.family.3' => 'sprijin',
+			'finances.categoryWords.family.4' => 'ajutor',
+			'finances.categoryWords.clothing.0' => 'haine',
+			'finances.categoryWords.clothing.1' => 'îmbrăcăminte',
+			'finances.categoryWords.clothing.2' => 'pantofi',
+			'finances.categoryWords.clothing.3' => 'încălțăminte',
+			'finances.categoryWords.leisure.0' => 'ieșire',
+			'finances.categoryWords.leisure.1' => 'timp liber',
+			'finances.categoryWords.leisure.2' => 'restaurant',
+			'finances.categoryWords.leisure.3' => 'cinema',
+			'finances.categoryWords.leisure.4' => 'film',
+			'finances.categoryWords.leisure.5' => 'vacanță',
+			'finances.categoryWords.leisure.6' => 'concediu',
+			'finances.categoryWords.leisure.7' => 'distracție',
+			'finances.export.title' => 'Exportă în PDF',
+			'finances.export.tileText' => 'Săptămână, lună sau an',
+			'finances.export.screenTitle' => 'Exportă bilanțul meu',
+			'finances.export.week' => 'Săptămână',
+			'finances.export.month' => 'Lună',
+			'finances.export.year' => 'An',
+			'finances.export.previous' => 'Perioada anterioară',
+			'finances.export.next' => 'Perioada următoare',
+			'finances.export.amountsHint' => 'PDF-ul conține întotdeauna sumele tale: este documentul tău.',
+			'finances.export.missing' => 'O lună din această perioadă nu a putut fi citită. Încearcă din nou când ai conexiune.',
+			'finances.export.empty' => 'Nicio înregistrare în această perioadă.',
+			'finances.export.entriesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} înregistrare', few: '${n} înregistrări', other: '${n} de înregistrări', ), 
+			'finances.export.doc.title' => 'Bilanț financiar',
+			'finances.export.doc.summary' => 'Rezumat',
+			'finances.export.doc.ztf' => 'Fișa ZTF · Finanțe',
+			'finances.export.doc.plan' => 'Planul față de realitate',
+			'finances.export.doc.byEnvelope' => 'Cheltuit pe plic',
+			'finances.export.doc.savingsDebts' => 'Economii și datorii',
+			'finances.export.doc.debtsRepaid' => 'Rambursat în perioadă',
+			'finances.export.doc.byMonth' => 'Lună de lună',
+			'finances.export.doc.monthColumn' => 'Luna',
+			'finances.export.doc.total' => 'Total',
+			'finances.export.doc.kind' => 'Tip',
+			'finances.export.doc.detail' => 'Detaliu',
 			'fasts.title' => 'Posturile mele',
 			'fasts.intro' => 'Pune-te deoparte pentru Dumnezeu: alege-ți postul și pentru ce postești. Fiecare zi ținută contează în raportul tău.',
 			'fasts.moreSubtitle' => 'Post complet sau parțial, numărat în fiecare zi',
@@ -8002,6 +9339,29 @@ extension on TranslationsRo {
 			'me.nextStep' => ({required Object name}) => 'următorul: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} de contactat din nou',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} persoană', few: '${n} persoane', other: '${n} de persoane', ), 
+			'invite.menuTitle' => 'Invită prieteni',
+			'invite.menuSubtitle' => '1 lună de Premium fiecăruia după prima lor săptămână',
+			'invite.renameWarning' => 'Dacă îl schimbi, linkurile de invitație pe care le-ai trimis deja nu vor mai funcționa.',
+			'invite.screen.title' => 'Invită prieteni',
+			'invite.screen.discipleTitle' => 'Invită un ucenic',
+			'invite.screen.headline' => 'Adu-ți frații și surorile',
+			'invite.screen.reward' => '1 lună de Premium pentru tine și pentru ei, după ce au completat 7 rapoarte în prima lor lună. Până la 12 luni oferite pe an.',
+			'invite.screen.discipleHeadline' => 'Însoțește un nou ucenic',
+			'invite.screen.discipleText' => 'Viitorul tău ucenic se înscrie cu acest link: îți trimite o cerere de ucenicizator, pe care o accepți dintr-o atingere. După prima lui săptămână, o lună de Premium pentru fiecare dintre voi.',
+			'invite.screen.toDisciple' => 'Însoțești pe cineva? Trimite-i linkul tău de ucenicizator',
+			'invite.screen.shareButton' => 'Împărtășește linkul meu',
+			'invite.screen.share' => ({required Object link}) => 'Te invit pe CMFI Connect, aplicația comunității ca să-ți notezi zilnic umblarea cu Dumnezeu. Înscrie-te cu linkul meu: ${link}',
+			'invite.screen.discipleShare' => ({required Object link}) => 'Te invit pe CMFI Connect ca să te însoțesc în umblarea cu Dumnezeu. Înscrie-te cu acest link și alege-mă ca ucenicizator: ${link}',
+			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} persoană invitată', few: '${n} persoane invitate', other: '${n} de persoane invitate', ), 
+			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} și-a făcut prima săptămână', few: '${n} și-au făcut prima săptămână', other: '${n} și-au făcut prima săptămână', ), 
+			'invite.screen.months' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} lună primită anul acesta din ${max}', few: '${n} luni primite anul acesta din ${max}', other: '${n} de luni primite anul acesta din ${max}', ), 
+			'invite.field.label' => 'Cine te-a invitat?',
+			'invite.field.hint' => 'numele său de utilizator, de exemplu paul.ngono',
+			'invite.field.found' => ({required Object name}) => 'Invitat de ${name}',
+			'invite.field.unknown' => 'Nume de utilizator negăsit',
+			'invite.field.disciple' => ({required Object name}) => '${name} devine ucenicizatorul meu · îmi va vedea rapoartele',
+			'invite.field.request' => ({required Object name}) => '${name} va primi cererea ta.',
+			'invite.alreadyMember' => 'Ai deja un cont: această invitație este pentru membrii noi.',
 			'settings.analytics' => 'Ajută la îmbunătățirea aplicației',
 			'settings.analyticsText' => 'Statistici de utilizare, fără numele tău, numărul tău sau ce scrii',
 			'settings.title' => 'Setări',
@@ -8141,6 +9501,8 @@ extension on TranslationsRo {
 			'games.flightText' => 'Bonus: prinde în ordine cuvintele unui verset',
 			'games.flightHint' => 'Atinge deasupra sau dedesubtul lui Zoé ca s-o faci să zboare și prinde cuvintele în ordine.',
 			'games.flightWon' => 'Verset învățat!',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightLost' => 'Zoé și-a pierdut inimile',
 			'games.flightLostText' => 'Nu-i nimic: versetul te așteaptă. Încearcă din nou!',
 			'games.flightAgain' => 'Încearcă din nou',
@@ -8158,8 +9520,6 @@ extension on TranslationsRo {
 			'games.journey.places.6' => 'Cortul întâlnirii',
 			'games.journey.places.7' => 'Cades',
 			'games.journey.places.8' => 'Câmpiile Moabului',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.9' => 'Iordanul',
 			'games.journey.places.10' => 'Ierihon',
 			'games.journey.places.11' => 'Canaan',

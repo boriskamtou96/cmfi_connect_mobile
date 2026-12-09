@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home-screen widget in the launcher's list (TodayWidgetProvider) -->
+<resources>
+    <string name="today_widget_name">Dagens rapport</string>
+    <string name="today_widget_description">Din rapport for dagen og dine mål.</string>
+    <string name="today_widget_title">I dag</string>
+    <string name="today_widget_todo">At udfylde</string>
+    <!-- the "Verset du jour" widget (VerseWidgetProvider) -->
+    <string name="verse_widget_name">Dagens vers</string>
+    <string name="verse_widget_description">Et bibelvers hver dag.</string>
+    <string name="verse_widget_title">Dagens vers</string>
+    <string name="verse_widget_empty">Åbn appen for at få dagens vers.</string>
+    <string name="verse_widget_sample">For således elskede Gud verden, at han gav sin Søn, den enbårne.</string>
+    <string name="verse_widget_sample_reference">Johannes 3,16</string>
+</resources>

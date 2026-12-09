@@ -11,7 +11,7 @@ import '../domain/verse.dart';
 part 'verse_of_the_day.g.dart';
 
 /// The languages with a verse calendar; another one reads the English.
-const _languages = {'fr', 'en', 'es', 'de', 'zh', 'ar', 'hi'};
+const _languages = {'fr', 'en', 'es', 'de', 'zh', 'ar', 'hi', 'pt', 'sw', 'ru'};
 
 /// The calendar of [language], read once from the assets.
 @Riverpod(keepAlive: true)

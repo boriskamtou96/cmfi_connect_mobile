@@ -20,15 +20,31 @@ PUBSPEC = File.join(ROOT, "pubspec.yaml")
 NOTES = File.join(ROOT, "store", "release_notes")
 
 # the app's languages, and their names on each store
-LANGUAGES = %w[fr en de es ar zh hi].freeze
+LANGUAGES = %w[fr en de es ar zh hi pt sw ru].freeze
+# (the App Store has no Swahili)
 APP_STORE_LOCALES = {
   "fr" => "fr-FR", "en" => "en-US", "de" => "de-DE", "es" => "es-ES",
-  "ar" => "ar-SA", "zh" => "zh-Hans", "hi" => "hi",
+  "ar" => "ar-SA", "zh" => "zh-Hans", "hi" => "hi", "pt" => "pt-PT", "ru" => "ru",
 }.freeze
 PLAY_LOCALES = {
   "fr" => "fr-FR", "en" => "en-US", "de" => "de-DE", "es" => "es-ES",
-  "ar" => "ar", "zh" => "zh-CN", "hi" => "hi-IN",
+  "ar" => "ar", "zh" => "zh-CN", "hi" => "hi-IN", "pt" => "pt-PT", "sw" => "sw",
+  "ru" => "ru-RU",
 }.freeze
+# The languages whose listing exists on the stores: their notes are sent.
+# Portuguese, Swahili and Russian (09/12/2026) are written in
+# store/release_notes but sent only once their listing is made: App Store
+# with `make ios-metadata` (fastlane/metadata/pt-PT, ru), Google Play by hand
+# (store/listings/<language>.md). Then add them here.
+STORE_LANGUAGES = %w[fr en de es ar zh hi].freeze
+
+# The notes of a store: { locale => text }, for the languages it shows.
+def store_notes(notes, locales)
+  notes.each_with_object({}) do |(language, text), out|
+    next unless STORE_LANGUAGES.include?(language) && locales.key?(language)
+    out[locales.fetch(language)] = text
+  end
+end
 
 # Google Play refuses longer notes
 PLAY_NOTES_LIMIT = 500
@@ -132,6 +148,52 @@ def leave_out_screen_time
      "#{File.join(ROOT, 'ios/Runner/Runner.entitlements').shellescape} || true")
 end
 
+# Crashlytics: the Dart code of a store build is obfuscated and its debug
+# symbols kept apart (--obfuscate --split-debug-info: a lighter app), then the
+# symbols are sent to Crashlytics so its traces stay readable. Only with a
+# Firebase service account (FIREBASE_SERVICE_ACCOUNT: its JSON key, role
+# « Firebase Crashlytics Admin » in the project of the app); without it the
+# build stays as before: never a trace that nobody can read.
+FIREBASE_APPS = {
+  %w[android prod] => "1:894070393803:android:222ff7ffe763dde77c844e",
+  %w[ios prod] => "1:894070393803:ios:edb99959cafb353e7c844e",
+  %w[ios dev] => "1:920730632543:ios:33bea93aa01934eedff6ea",
+}.freeze
+FIREBASE_TOOLS = "firebase-tools@13.29.1"
+
+def firebase_service_account
+  ENV["FIREBASE_SERVICE_ACCOUNT"].to_s.strip
+end
+
+def dart_symbols_dir(platform)
+  File.join(ROOT, "build", "symbols", platform)
+end
+
+# The flags of `flutter build` (empty without the service account)
+def dart_symbols_flags(platform)
+  if firebase_service_account.empty?
+    UI.important("FIREBASE_SERVICE_ACCOUNT absent : Dart non obscurci, symboles gardés dans l'app")
+    return ""
+  end
+  FileUtils.rm_rf(dart_symbols_dir(platform))
+  "--obfuscate --split-debug-info=#{dart_symbols_dir(platform).shellescape}"
+end
+
+# Sends the symbols of the build to Crashlytics, before the store gets it: a
+# failure stops the release (a version without its symbols would be unreadable).
+def upload_dart_symbols(platform, flavor)
+  key = firebase_service_account
+  return if key.empty?
+  app = FIREBASE_APPS.fetch([platform, flavor])
+  Dir.mktmpdir do |dir|
+    credentials = File.join(dir, "firebase-service-account.json")
+    File.write(credentials, key)
+    at_root("GOOGLE_APPLICATION_CREDENTIALS=#{credentials.shellescape} " \
+            "npx --yes #{FIREBASE_TOOLS} crashlytics:symbols:upload --app=#{app} " \
+            "#{dart_symbols_dir(platform).shellescape}")
+  end
+end
+
 # The key of App Store Connect (ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 in
 # base64), for match, TestFlight and the App Store.
 def app_store_key
@@ -222,8 +284,9 @@ platform :ios do
     # (build/native_assets/ios); Xcode's archive copies what it finds there,
     # and without it path_provider fails on the phone (1.1.12+28: no hymns,
     # no profile photo).
+    # Generated.xcconfig keeps the obfuscation for the archive of Xcode
     at_root("flutter build ios --release --no-codesign --flavor #{flavor} --dart-define-from-file=.env #{defines} " \
-            "--dart-define=SCREEN_TIME=#{screen_time}")
+            "--dart-define=SCREEN_TIME=#{screen_time} #{dart_symbols_flags('ios')}")
     build_app(
       workspace: File.join(ROOT, "ios", "Runner.xcworkspace"),
       scheme: flavor,
@@ -238,6 +301,7 @@ platform :ios do
       },
     )
     check_native_assets(ipa: lane_context[SharedValues::IPA_OUTPUT_PATH])
+    upload_dart_symbols("ios", flavor)
   end
 
   # Refuses an .ipa whose native code of the Dart packages is missing or made
@@ -276,9 +340,7 @@ platform :ios do
     upload_to_testflight(
       api_key: key,
       # « À tester », in each language (it waits for Apple to process the build)
-      localized_build_info: notes.to_h do |language, text|
-        [APP_STORE_LOCALES.fetch(language), { whats_new: text }]
-      end,
+      localized_build_info: store_notes(notes, APP_STORE_LOCALES).transform_values { |text| { whats_new: text } },
       distribute_external: false,
     )
   end
@@ -317,9 +379,7 @@ platform :ios do
       api_key: app_store_key,
       app_version: "#{major}.#{minor}.#{patch}",
       metadata_path: File.join(__dir__, "metadata"),
-      release_notes: notes.to_h do |language, text|
-        [APP_STORE_LOCALES.fetch(language), text]
-      end,
+      release_notes: store_notes(notes, APP_STORE_LOCALES),
       skip_binary_upload: true,
       skip_screenshots: true,
       submit_for_review: false,
@@ -336,9 +396,7 @@ platform :ios do
     upload_to_app_store(
       api_key: key,
       app_version: "#{major}.#{minor}.#{patch}",
-      release_notes: notes.to_h do |language, text|
-        [APP_STORE_LOCALES.fetch(language), text]
-      end,
+      release_notes: store_notes(notes, APP_STORE_LOCALES),
       metadata_path: File.join(__dir__, "metadata"),
       skip_screenshots: true,
       skip_metadata: false,
@@ -358,9 +416,7 @@ platform :ios do
       app_version: "#{major}.#{minor}.#{patch}",
       build_number: build.to_s,
       skip_binary_upload: true,
-      release_notes: notes.to_h do |language, text|
-        [APP_STORE_LOCALES.fetch(language), text]
-      end,
+      release_notes: store_notes(notes, APP_STORE_LOCALES),
       metadata_path: File.join(__dir__, "metadata"),
       skip_screenshots: true,
       skip_metadata: false,
@@ -385,12 +441,13 @@ platform :android do
   lane :beta do |options|
     notes = release_notes
     track = (options[:track] || "internal").to_s
-    at_root("flutter build appbundle --release --flavor prod --dart-define-from-file=.env")
+    at_root("flutter build appbundle --release --flavor prod --dart-define-from-file=.env #{dart_symbols_flags('android')}")
+    upload_dart_symbols("android", "prod")
     build = pubspec_version.last
     # the notes, where supply reads them: <locale>/changelogs/<build>.txt
     Dir.mktmpdir do |metadata|
-      notes.each do |language, text|
-        folder = File.join(metadata, PLAY_LOCALES.fetch(language), "changelogs")
+      store_notes(notes, PLAY_LOCALES).each do |locale, text|
+        folder = File.join(metadata, locale, "changelogs")
         FileUtils.mkdir_p(folder)
         File.write(File.join(folder, "#{build}.txt"), text)
       end

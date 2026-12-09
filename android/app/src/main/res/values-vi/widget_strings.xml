@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home-screen widget in the launcher's list (TodayWidgetProvider) -->
+<resources>
+    <string name="today_widget_name">Báo cáo hôm nay</string>
+    <string name="today_widget_description">Báo cáo trong ngày và các mục tiêu của bạn.</string>
+    <string name="today_widget_title">Hôm nay</string>
+    <string name="today_widget_todo">Cần điền</string>
+    <!-- the "Verset du jour" widget (VerseWidgetProvider) -->
+    <string name="verse_widget_name">Câu Kinh Thánh trong ngày</string>
+    <string name="verse_widget_description">Mỗi ngày một câu Kinh Thánh.</string>
+    <string name="verse_widget_title">Câu Kinh Thánh trong ngày</string>
+    <string name="verse_widget_empty">Hãy mở ứng dụng để nhận câu Kinh Thánh trong ngày.</string>
+    <string name="verse_widget_sample">Vì Đức Chúa Trời yêu thương thế gian, đến nỗi đã ban Con một của Ngài, hầu cho hễ ai tin Con ấy không bị hư mất mà được sự sống đời đời.</string>
+    <string name="verse_widget_sample_reference">Giăng 3:16</string>
+</resources>

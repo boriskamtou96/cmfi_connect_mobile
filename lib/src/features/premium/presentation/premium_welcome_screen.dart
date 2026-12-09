@@ -43,7 +43,7 @@ class PremiumWelcomeScreen extends HookConsumerWidget {
 
   final bool reminder;
 
-  static const photo = 'assets/photos/dawn_rays.jpg';
+  static const photo = 'assets/photos/dawn_rays.webp';
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

@@ -16,7 +16,7 @@ Comme la plupart des applis, proposer Premium au moment où le membre vient de c
 
 ## Écran (`PremiumWelcomeScreen`, `/premium/welcome`)
 
-- En haut, une photo d'aube (`assets/photos/dawn_rays.jpg`, la série « lumière de l'aube » déjà dans l'app), la croix en verre dépoli en haut à gauche (`PositionedDirectional(start:)`).
+- En haut, une photo d'aube (`assets/photos/dawn_rays.webp`, la série « lumière de l'aube » déjà dans l'app), la croix en verre dépoli en haut à gauche (`PositionedDirectional(start:)`).
 - Un panneau qui monte du bas, coins hauts arrondis : crème (`AppColors.cream`) en clair, bleu nuit en sombre ; le sceau Premium (rond bleu nuit, liseré or, étincelle) posé sur son bord.
 - Titre en Lora : « Va plus loin dans ta **marche** avec Dieu », « marche » sur le surligneur or de la bienvenue.
 - Sous le titre : avec essai « Ton premier mois est offert » (or) ; Mensuel « 4,99 € par mois, sans engagement » ; Annuel sans essai « 39,99 € par an, soit 3,33 € par mois ».

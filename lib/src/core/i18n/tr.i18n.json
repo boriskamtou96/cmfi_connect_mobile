@@ -1,0 +1,4332 @@
+{
+  "app": {
+    "name": "CMFI Connect",
+    "tagline": "Her gün birlikte büyüyoruz.",
+    "languageName": "Türkçe",
+    "shareInvite": "CMFI Connect uygulamasını indir",
+    "shareOnApp": "CMFI Connect'te {what}",
+    "shareStores": "Android: {android}\niPhone: {ios}"
+  },
+  "common": {
+    "retry": "Tekrar dene",
+    "cancel": "Vazgeç",
+    "save": "Kaydet",
+    "close": "Kapat",
+    "back": "Geri",
+    "soon": "Yakında",
+    "optional": "(isteğe bağlı)",
+    "and": "ve",
+    "loading": "Yükleniyor…",
+    "done": "Tamam",
+    "rangeStart": "Başlangıç",
+    "rangeEnd": "Bitiş"
+  },
+  "errors": {
+    "network": "İnternet bağlantısı yok. Ağını kontrol edip tekrar dene.",
+    "unauthorized": "Oturumunun süresi doldu. Lütfen yeniden giriş yap.",
+    "invalidCredentials": "Telefon numarası ya da parola yanlış.",
+    "badRequest": "Bazı bilgiler geçerli değil.",
+    "conflict": "Bu öğe zaten var.",
+    "notFound": "Öğe bulunamadı.",
+    "server": "Sunucuda bir sorun çıktı. Birazdan tekrar dene.",
+    "unknown": "Bir şeyler ters gitti. Tekrar dene.",
+    "forbidden": "Bunu yapmaya iznin yok.",
+    "eventFull": "Bu etkinlikte boş yer kalmadı.",
+    "registrationClosed": "Bu etkinliğin kaydı kapandı.",
+    "mediaTooLarge": "Bu görsel çok büyük (en fazla 8 MB).",
+    "mediaUnsupported": "JPEG ya da PNG bir görsel seç.",
+    "notParticipant": "Duyurularını saymak için önce bu konuya katıl.",
+    "importunityClosed": "Bu konu kapandı: artık duyuru saymıyor.",
+    "usernameNotFound": "Bu kullanıcı adına sahip kimse yok. Yazımı kontrol et.",
+    "ownerCannotLeave": "Bu konuyu sen oluşturdun: ayrılmak yerine sil.",
+    "tooManyPeople": "Listelerin dolu (en fazla 500 kişi).",
+    "avatarInvalid": "Bu fotoğraf kullanılamıyor. Başka bir tane seç.",
+    "reportsNotShared": "Bu üye artık raporlarını paylaşmıyor.",
+    "invalidPhone": "Bu numara tanınmadı. Ülke kodunu ekle (+237…).",
+    "providerUnavailable": "Bu operatör şu anda bu ödemeyi kabul etmiyor.",
+    "amountOutOfBounds": "Bu tutar operatörün kabul ettiği sınırların dışında.",
+    "alreadyPaid": "Kaydının ödemesi zaten yapıldı.",
+    "paymentsDisabled": "Mobil para ile ödeme henüz kullanılamıyor.",
+    "paymentRequired": "Bu etkinlik ücretli: kaydını mobil para ile öde.",
+    "paidRegistration": "Ücretli kayıt: iptal etmek için organizatörlerle iletişime geç.",
+    "eventHasPayments": "Üyeler ödeme yaptı: önce yönetim sitesinden ödemelerini iade et.",
+    "peoplePaid": "Ücretli bir kayıttaki kişi sayısı artık değiştirilemez.",
+    "cardsDisabled": "Kartla ödeme şu anda kullanılamıyor.",
+    "cardMinimum": "Bu tutar kart için çok düşük: mobil para ile öde."
+  },
+  "validation": {
+    "required": "Bu alan zorunlu",
+    "phoneRequired": "Numaranı gir",
+    "passwordRequired": "Parolanı gir",
+    "passwordTooShort": "En az 6 karakter",
+    "invalidPhone": "Geçersiz telefon numarası",
+    "invalidEmail": "Geçersiz e-posta adresi",
+    "invalidCode": "Yalnızca harf ve rakam, boşluk yok"
+  },
+  "welcome": {
+    "seek": {
+      "before": "Her gün önce ",
+      "marked": "Tanrı'yı",
+      "after": " ara",
+      "text": "Kutsal Kitap okumanı, duanı ve orucunu saniyeler içinde kaydet… ve ilerlemeni hafta hafta izle."
+    },
+    "worship": {
+      "before": "Nerede olursan ol ",
+      "marked": "dua et",
+      "after": " ve ilahi söyle",
+      "text": "Cemaatin ilahilerini bul ve her gün kardeşlerinle birlikte dua konularını taşı."
+    },
+    "community": {
+      "before": "Kardeşlerine ve ",
+      "marked": "cemaatine",
+      "after": " yakın ol",
+      "text": "Toplantındaki etkinlikler ve duyurular tek yerde, hiçbir şeyi kaçırma."
+    },
+    "step": "Ekran {current} / {total}",
+    "sample": {
+      "name": "Grace",
+      "withGod": "Bugün Tanrı ile 1 sa 15 dk",
+      "streakDays": "24 g",
+      "bibleReading": "Kutsal Kitap okuma",
+      "chapters": "10 böl.",
+      "hymnNumber": "No. 1",
+      "hymnTitle": "Donnons-Lui la gloire",
+      "hymnBook": "Chants d'édification, volume 1",
+      "hymnLines": "Alléluia, louez notre Dieu,\nLe Tout-Puissant qui a pris Son règne.",
+      "hymnChorus": "Donnons-Lui la gloire (2x)",
+      "praying": "12 kişi dua ediyor",
+      "retreat": "Gençlik inzivası",
+      "place": "Yaoundé · 3 gün",
+      "register": "Kaydol",
+      "announcement": "Duyuru",
+      "notice": "Pazar ayini saat 9'da başlıyor."
+    },
+    "next": "Devam",
+    "skip": "Geç",
+    "createAccount": "Hesabımı oluştur",
+    "haveAccount": "Zaten hesabım var"
+  },
+  "auth": {
+    "phone": "Telefon",
+    "dialCode": "Ülke kodu: {code}",
+    "password": "Parola",
+    "showPassword": "Parolayı göster",
+    "hidePassword": "Parolayı gizle",
+    "login": {
+      "title": "Tekrar hoş geldin",
+      "subtitle": "Tanrı ile yürüyüşüne ve cemaatine kaldığın yerden devam etmek için giriş yap.",
+      "welcomeBack": "Burada olmana sevindik!",
+      "submit": "Giriş yap",
+      "noAccount": "Henüz hesabın yok mu?",
+      "createAccount": "Hesap oluştur"
+    },
+    "register": {
+      "step": "{current} / {total}",
+      "title": "Hesabını oluştur",
+      "subtitle": "Telefon numaranla giriş yapacaksın.",
+      "firstName": "Ad",
+      "lastName": "Soyad",
+      "passwordHelp": "En az 6 karakter",
+      "email": "E-posta",
+      "submit": "Devam",
+      "haveAccount": "Zaten hesabın var mı?",
+      "login": "Giriş yap",
+      "alreadyUsed": "Bu telefon numarası ya da e-posta için zaten bir hesap var. Bunun yerine giriş yap.",
+      "emailHint": "sen@ornek.com"
+    },
+    "church": {
+      "title": "Kilisen",
+      "subtitle": "Bu, önderlerinin seni bulmasına yardım eder. Sonra değiştirebilirsin.",
+      "editTitle": "Profilim",
+      "editSubtitle": "Adını, kilisen ve toplantını güncelle.",
+      "country": "Ülke",
+      "countryHint": "Ülkeni seç",
+      "city": "Şehir",
+      "cityHint": "Yaoundé",
+      "church": "Kilise",
+      "churchHint": "Kilisenin adı",
+      "assembly": "Toplantı",
+      "assemblyHint": "Toplantının adı",
+      "info": "Taşındın ya da toplantı mı değiştirdin? Her şeyi profilinden güncelleyebilirsin.",
+      "submit": "Bitir",
+      "skip": "Bu adımı geç",
+      "saved": "Profil kaydedildi"
+    },
+    "forgot": {
+      "link": "Parolanı mı unuttun?",
+      "title": "Parolamı unuttum",
+      "phoneText": "Numaranı gir: yeni bir parola seçmen için sana bir kod göndereceğiz.",
+      "sendCode": "Kodu al",
+      "codeTitle": "Kodu gir",
+      "codeText": "{phone} numarasına 6 haneli bir kod gönderdik.",
+      "code": "SMS ile gelen kod",
+      "codeInvalid": "Kod 6 haneli",
+      "verify": "Doğrula",
+      "resend": "Kodu tekrar gönder",
+      "resendIn": "{seconds} sn sonra tekrar gönder",
+      "changeNumber": "Numarayı değiştir",
+      "passwordTitle": "Yeni parola",
+      "passwordText": "Hesabın için yeni bir parola seç.",
+      "submit": "Kaydet ve giriş yap",
+      "done": "Parola değişti. Tekrar hoş geldin!",
+      "remembered": "Hatırladın mı?",
+      "invalidCode": "Bu kod doğru değil.",
+      "expired": "Kodun süresi doldu. Yeni bir kod iste.",
+      "tooManyRequests": "Çok fazla deneme yaptın. Biraz sonra tekrar dene.",
+      "unavailable": "Parola sıfırlama şu anda kullanılamıyor.",
+      "noAccount": "Bu numarayı kullanan bir hesap yok.",
+      "adminText": "Toplantının bir önderinden ya da CMFI Connect ekibinden sana geçici bir parola vermesini iste.",
+      "adminNext": "Numaran ve bu parolayla giriş yap: uygulama hemen yeni bir parola seçmeni isteyecek.",
+      "writeTeam": "Ekibe yaz",
+      "mailSubject": "Unutulan parola"
+    },
+    "biometric": {
+      "faceId": "Face ID",
+      "touchId": "Touch ID",
+      "fingerprint": "parmak izin",
+      "face": "yüzün",
+      "signIn": "{method} ile giriş yap",
+      "askTitle": "{method} ile giriş yapılsın mı?",
+      "askText": "Bir dahaki sefere parolanı yazmana gerek kalmaz: telefonunun güvenli kasasında saklanır.",
+      "enable": "Aç",
+      "later": "Sonra",
+      "reason": "CMFI Connect'e giriş yap",
+      "enableReason": "CMFI Connect'e hızlı girişi aç",
+      "changed": "Parolan değişti: parolanla giriş yap, ardından {method} özelliğini tekrar aç.",
+      "settings": "{method} ile giriş yap",
+      "settingsText": "Parolanı yazmadan",
+      "passwordTitle": "Parolan",
+      "passwordLabel": "Parola",
+      "confirm": "Onayla",
+      "enabled": "{method} ile giriş açık"
+    },
+    "social": {
+      "or": "ya da",
+      "orWith": "ya da şununla devam et",
+      "continueWith": "{provider} ile devam et",
+      "unavailable": "Google ya da Apple ile giriş şu anda kullanılamıyor.",
+      "failed": "Giriş yapılamadı. Tekrar dene.",
+      "expired": "Girişin süresi doldu. Google ya da Apple ile baştan başla.",
+      "completeTitle": "Son bir adım",
+      "completeText": "{provider} hesabın doğrulandı. Adını yaz; numaran isteğe bağlı.",
+      "create": "Hesabımı oluştur",
+      "phoneTakenTitle": "Bu numaranın zaten bir hesabı var",
+      "phoneTakenText": "Bağlamak için parolasını gir: sonra {provider} ile ya da parolanla giriş yapabilirsin.",
+      "link": "Bağla ve giriş yap",
+      "identityTaken": "Bu {provider} hesabı zaten başka bir CMFI Connect hesabına bağlı."
+    },
+    "change": {
+      "title": "Parola",
+      "text": "Hesabın için yeni bir parola seç.",
+      "setTitle": "Parola oluştur",
+      "setText": "Hesabın Google ya da Apple ile giriş yapıyor. Bir parola, numaranla da giriş yapmanı sağlar.",
+      "forcedTitle": "Parolanı seç",
+      "forcedText": "Geçici bir parolayla giriş yaptın. Devam etmek için yalnızca senin bildiğin yeni bir parola seç.",
+      "current": "Mevcut parola",
+      "newPassword": "Yeni parola",
+      "again": "Yeni parolayı onayla",
+      "mismatch": "İki parola eşleşmiyor.",
+      "same": "Mevcut parolandan farklı bir parola seç.",
+      "submit": "Kaydet",
+      "done": "Parola kaydedildi.",
+      "wrongCurrent": "Mevcut parola doğru değil."
+    }
+  },
+  "countries": {
+    "dialCodeTitle": "Ülke kodu",
+    "title": "Ülken",
+    "search": "Ülke ya da kod ara",
+    "none": "Eşleşen ülke yok",
+    "change": "Ülkeyi değiştir"
+  },
+  "nav": {
+    "home": "Ana sayfa",
+    "reports": "Rapor",
+    "hymns": "İlahiler",
+    "prayer": "Dua",
+    "bible": "Kutsal Kitap",
+    "games": "Oyunlar",
+    "menu": "Sen"
+  },
+  "globalSearch": {
+    "open": "Ara",
+    "hint": "İlahi, ayet, öğreti…",
+    "tip": "Uygulamanın tamamında ara: ilahiler, Kutsal Kitap, öğretiler, belgeler, etkinlikler, dua konuları ve sayfalar.",
+    "recent": "Son aramalar",
+    "clearRecent": "Tümünü temizle",
+    "removeRecent": "“{query}” aramasını kaldır",
+    "all": "Tümü",
+    "kinds": {
+      "pages": "Sayfalar",
+      "bible": "Kutsal Kitap",
+      "hymns": "İlahiler",
+      "teachings": "Öğretiler",
+      "documents": "Belgeler",
+      "events": "Etkinlikler",
+      "prayer": "Dua konuları"
+    },
+    "seeAll": "Tümünü gör",
+    "none": "“{query}” için hiçbir şey bulunamadı.",
+    "offline": "Ağ yok: bu bölüm bağlantı gelince geri gelecek.",
+    "offlineKept": "Ağ yok: yalnızca indirilen mesajlar."
+  },
+  "home": {
+    "greeting": "Merhaba {name}",
+    "greetingNoName": "Merhaba",
+    "progress": "{filled} / {total}",
+    "progressLabel": "öğe dolduruldu",
+    "goals": "hedef",
+    "weekTitle": "Haftan",
+    "community": "Şu anda CMFI'de",
+    "eventsTitle": "Etkinlikler",
+    "hymnsTitle": "İlahiler",
+    "hymnsOpen": "İlahi kitabını aç",
+    "continueMyReport": "Raporuma devam et",
+    "startMyReport": "Raporuma başla",
+    "items": "öğe",
+    "goalsTitle": "Hedefler",
+    "retreatsTitle": "İnziva zamanları",
+    "retreatsValue": "{n} / 4",
+    "streakTitle": "Seri",
+    "resume": "Kaldığın yerden devam et",
+    "hymnNumber": "İlahi no. {number}",
+    "seeAll": "Tümünü gör",
+    "retreatsDone": "Günün 4 inziva zamanı tamamlandı",
+    "days(plural, param=n)": {
+      "one": "{n} gün",
+      "other": "{n} gün"
+    },
+    "hideNumbers": "Rakamlarımı gizle",
+    "showNumbers": "Rakamlarımı göster",
+    "numbersHidden": "gizli",
+    "daysShort": "{n} g",
+    "prayTogether": "Birlikte dua edelim",
+    "invitedBy": "{name} seni dua etmeye çağırıyor",
+    "soulsTitle": "Tekrar görüşülecek canlar",
+    "listenTitle": "Öğretiler",
+    "soulsText(plural, param=n)": {
+      "one": "Bugün {n} kişi",
+      "other": "Bugün {n} kişi"
+    },
+    "timeToday": "Bugün Tanrı ile {time}",
+    "timeTodayNone": "Bugün Tanrı ile geçirilen süre henüz kaydedilmedi",
+    "timeSpoken": "Tanrı ile geçirilen süre: {time}"
+  },
+  "reports": {
+    "title": "Günlük rapor",
+    "myItems": "Öğelerim",
+    "tabs": {
+      "today": "Bugün",
+      "history": "Geçmiş",
+      "summary": "Özet"
+    },
+    "pickDay": "Günü seç",
+    "filled": "{filled} / {total} dolduruldu",
+    "statusSaved": "Kaydedildi",
+    "statusModified": "Kaydedilmedi",
+    "standard": "Standart",
+    "personal": "Öğelerim",
+    "createItem": "Öğe oluştur",
+    "add": "{label} ekle",
+    "note": "Günün notu",
+    "noteHint": "Bir ayet, şükrettiğin bir şey…",
+    "save": "Günü kaydet",
+    "saved": "Gün kaydedildi",
+    "measure": {
+      "quantity": "{unit}",
+      "duration": "süre",
+      "both": "{unit} ve süre",
+      "quantityNoUnit": "miktar",
+      "bothNoUnit": "miktar ve süre"
+    },
+    "times(plural, param=n)": {
+      "one": "{n} kez",
+      "other": "{n} kez"
+    },
+    "sheet": {
+      "quantity": "Miktar",
+      "duration": "Süre",
+      "minus1": "− 1 dk",
+      "plus1": "+ 1 dk",
+      "removeMinute": "Bir dakika çıkar",
+      "addMinute": "Bir dakika ekle",
+      "holdToRepeat": "Hızlandırmak için basılı tut",
+      "decrease": "Azalt",
+      "increase": "Artır",
+      "clear": "Temizle",
+      "validate": "Tamam"
+    },
+    "history": {
+      "daysFilled": "{total} günün {filled} günü dolduruldu",
+      "legendFilled": "Dolduruldu",
+      "legendMissing": "Rapor yok",
+      "none": "Rapor yok",
+      "fill": "Doldur",
+      "inProgress": "Devam ediyor",
+      "previousMonth": "Önceki ay",
+      "nextMonth": "Sonraki ay",
+      "today": "bugün"
+    },
+    "summary": {
+      "week": "Hafta",
+      "month": "Ay",
+      "year": "Yıl",
+      "range": "{from} – {to} arası",
+      "regularity": "Düzenlilik",
+      "daysFilled": "gün dolduruldu",
+      "missingDays(plural, param=n)": {
+        "one": "Raporsuz {n} gün: {days}",
+        "other": "Raporsuz {n} gün: {days}"
+      },
+      "missingCount(plural, param=n)": {
+        "one": "Raporsuz {n} gün",
+        "other": "Raporsuz {n} gün"
+      },
+      "noMissing": "Hiç gün kaçırmadın, aferin!",
+      "perDay": "Doldurulan gün başına {value}",
+      "days(plural, param=n)": {
+        "one": "{n} gün",
+        "other": "{n} gün"
+      },
+      "notFilled": "Henüz doldurulmadı",
+      "barsCaption": "Günlük · en yüksek çubuk: {max}",
+      "barsCaptionMonthly": "Aylık · en yüksek çubuk: {max}",
+      "empty": "Bu dönem için rapor yok.",
+      "goalDays(plural, param=n)": {
+        "one": "{total} günün {n} gününde hedefe ulaşıldı",
+        "other": "{total} günün {n} gününde hedefe ulaşıldı"
+      },
+      "share": "Bu özeti paylaş",
+      "goals": "Hedefler",
+      "goalsAverage": "Hedeflerinin ortalama tamamlanma oranı",
+      "goalsHint": "Her gün sayılır, boş olan da. Bugün, doldurulunca sayılır.",
+      "evolution": "Hedeflerin nasıl ilerliyor",
+      "evolutionHint": "Son 12 hafta, hafta hafta.",
+      "premiumYear": "Yıl özeti ve hedef ilerlemen Premium ile gelir.",
+      "time": {
+        "title": "Tanrı ile geçirilen süre",
+        "perDay": "yani günde ortalama {time}",
+        "none": "Bu dönemde kaydedilen süre yok."
+      }
+    },
+    "noItems": "Henüz doldurulacak bir şey yok.",
+    "statusPending": "Henüz gönderilmedi",
+    "savedOffline": "Ağ yok: gün telefonunda saklandı ve en kısa sürede gönderilecek.",
+    "pendingBanner(plural, param=n)": {
+      "one": "{n} gün gönderilmek için ağı bekliyor",
+      "other": "{n} gün gönderilmek için ağı bekliyor"
+    },
+    "export": "Raporumu dışa aktar",
+    "goal": "Hedef: {value}",
+    "goalReached": "Hedefe ulaşıldı",
+    "dayGoals": "Günün hedefleri",
+    "goalsReached": "Ulaşılan: {reached} / {total}",
+    "standardItems": {
+      "lb": "Kutsal Kitap okuma",
+      "ps": "Kişisel dua",
+      "rdqad": "Tefekkür",
+      "pg": "Grup duası",
+      "llc": "Hristiyan kitapları okuma",
+      "jc": "Tam oruç",
+      "jp": "Kısmi oruç",
+      "dimes": "Ondalık",
+      "off": "Sunular"
+    },
+    "units": {
+      "chapters": {
+        "name": "Bölüm sayısı",
+        "label": "bölüm",
+        "symbol": "bölüm",
+        "count(plural, param=n)": {
+          "one": "{value} bölüm",
+          "other": "{value} bölüm"
+        }
+      },
+      "times": {
+        "name": "Kez sayısı",
+        "label": "kez",
+        "symbol": "kez",
+        "count(plural, param=n)": {
+          "one": "{value} kez",
+          "other": "{value} kez"
+        }
+      },
+      "pages": {
+        "name": "Sayfa sayısı",
+        "label": "sayfa",
+        "symbol": "sayfa",
+        "count(plural, param=n)": {
+          "one": "{value} sayfa",
+          "other": "{value} sayfa"
+        }
+      },
+      "percent": {
+        "name": "Yüzde",
+        "label": "yüzde",
+        "symbol": "%",
+        "count": "%{value}"
+      }
+    },
+    "timer": {
+      "start": "Kronometreyi başlat",
+      "running": "Kronometre çalışıyor",
+      "startEnd": "Başlangıç – bitiş",
+      "from": "Başlangıç saati",
+      "to": "Bitiş saati",
+      "span": "{from} – {to} arası",
+      "pause": "Duraklat",
+      "resume": "Devam et",
+      "finish": "Bitir",
+      "discard": "Kronometreyi iptal et",
+      "paused": "Duraklatıldı",
+      "added": "\"{item}\" öğesine {time} eklendi",
+      "noItem": "Kronometre durdu ama bu öğe artık raporunda yok.",
+      "replaceTitle": "Kronometre değiştirilsin mi?",
+      "replaceText": "\"{item}\" için zaten çalışan bir kronometre var. Sayılmadan durdurulacak.",
+      "replace": "Değiştir",
+      "channel": "Çalışan kronometre",
+      "ongoingBody": "Duraklatmak ya da bitirmek için dokun",
+      "pickButton": "Kronometre başlat",
+      "pickTitle": "Neyi ölçmek istiyorsun?",
+      "pickHint": "Bitirdiğinde dakikalar bugünün raporuna kendiliğinden eklenir.",
+      "pickEmpty": "Raporundaki öğelerin hiçbiri süreyle sayılmıyor.",
+      "todayMinutes": "Bugün {time}",
+      "notYet": "Bugün henüz yok"
+    }
+  },
+  "reminder": {
+    "comeback": {
+      "channel": "Nazik hatırlatmalar",
+      "day3Title": "Rab seni bekliyor",
+      "day3Body": "Gününle ilgili iki söz? Bir öğe bile yeter.",
+      "day7Title": "Bir hafta oldu",
+      "day7Body": "İstediğin zaman, nerede olursan ol kaldığın yerden devam et.",
+      "day21Title": "Yerin hâlâ burada",
+      "day21Body": "Raporun seni bekliyor, telafi edecek hiçbir şey yok.",
+      "setting": "Birkaç gün ara verirsem hatırlat",
+      "settingText": "En fazla 3 kısa mesaj, sonra hiçbir şey"
+    },
+    "title": "Günlük raporun",
+    "body": "Gün bitmeden okumanı, duanı… not etmek için bir dakika ayır.",
+    "channel": "Rapor hatırlatması",
+    "settings": "Akşam hatırlatması",
+    "off": "Kapalı",
+    "switchLabel": "Günümü doldurmamı hatırlat",
+    "switchHint": "Yalnızca gün henüz doldurulmadıysa.",
+    "time": "Hatırlatma saati",
+    "offerTitle": "Her akşam bir hatırlatma ister misin?",
+    "offerText": "Günün henüz doldurulmadıysa uygulama seçtiğin saatte sana hatırlatır. Zaten yapıldıysa hiçbir şey göndermez.",
+    "offerAccept": "Hatırlatmayı aç",
+    "offerLater": "Sonra",
+    "enabled": "Hatırlatma {time} için ayarlandı",
+    "denied": "CMFI Connect için bildirimler engellenmiş. Telefon ayarlarından izin ver."
+  },
+  "export": {
+    "title": "Dışa aktar",
+    "period": "Dönem",
+    "thisWeek": "Bu hafta",
+    "lastWeek": "Geçen hafta",
+    "thisMonth": "Bu ay",
+    "lastMonth": "Geçen ay",
+    "thisYear": "Bu yıl",
+    "custom": "Başka tarihler",
+    "customPick": "Tarihleri seç",
+    "format": "Biçim",
+    "pdf": "PDF",
+    "pdfHint": "Göndermek ya da yazdırmak için bir belge",
+    "csv": "Elektronik tablo",
+    "csvHint": "Excel veya Google Sheets için bir CSV dosyası",
+    "text": "Mesaj",
+    "textHint": "WhatsApp'a yapıştırmak için bir özet",
+    "button": "Dışa aktar",
+    "shareButton": "Paylaş",
+    "preview(plural, param=filled)": {
+      "one": "{total} günün {filled} günü dolduruldu · {items}",
+      "other": "{total} günün {filled} günü dolduruldu · {items}"
+    },
+    "previewItems(plural, param=n)": {
+      "one": "{n} öğe",
+      "other": "{n} öğe"
+    },
+    "empty": "Bu dönemde rapor yok.",
+    "tooLong": "En fazla 366 gün seç.",
+    "fileName": "gunluk-rapor",
+    "subject": "Günlük raporum, {period}",
+    "doc": {
+      "title": "Günlük rapor",
+      "regularity": "Düzenlilik",
+      "daysFilled(plural, param=filled)": {
+        "one": "{total} günün {filled} günü dolduruldu",
+        "other": "{total} günün {filled} günü dolduruldu"
+      },
+      "totals": "Dönem boyunca",
+      "item": "Öğe",
+      "total": "Toplam",
+      "days": "Gün",
+      "average": "Ortalama / doldurulan gün",
+      "goal": "Hedefe ulaşıldı",
+      "detail": "Gün gün",
+      "date": "Tarih",
+      "values": "Doldurulan",
+      "note": "Not",
+      "noReport": "Rapor yok",
+      "generated": "{date} tarihinde CMFI Connect ile hazırlandı",
+      "page": "Sayfa {n} / {total}",
+      "filledColumn": "Rapor",
+      "yes": "evet",
+      "no": "hayır",
+      "sentFrom": "CMFI Connect'ten gönderildi"
+    }
+  },
+  "items": {
+    "title": "Öğelerim",
+    "standardSection": "Standart · herkes için",
+    "personalSection": "Kişisel öğelerim",
+    "emptyPersonal": "Henüz kişisel bir öğen yok.",
+    "archive": "Arşivle",
+    "archiveTitle": "{code} arşivlensin mi?",
+    "archiveText": "Artık raporunda sunulmayacak. Rakamları geçmişinde kalır.",
+    "archived": "{code} arşivlendi",
+    "create": "Öğe oluştur",
+    "footnote": "Arşivlenen öğe artık raporunda sunulmaz, ama rakamları geçmişinde kalır.",
+    "measure": {
+      "quantity": "Miktar · {unit}",
+      "quantityNoUnit": "Miktar",
+      "duration": "Süre",
+      "both": "Miktar ({unit}) ve süre",
+      "bothNoUnit": "Miktar ve süre"
+    },
+    "goalAdd": "Hedef ekle",
+    "goal": "Hedef: günde {value}",
+    "goalTitle": "Günlük hedef",
+    "goalHint": "Her gün için hedefin. Telefonunda saklanır.",
+    "goalRemove": "Kaldır",
+    "goalSaved": "Hedef kaydedildi",
+    "goalRemoved": "Hedef kaldırıldı",
+    "edit": "{code} öğesini düzenle",
+    "limit": {
+      "title": "Premium ile daha fazla öğe",
+      "text(plural, param=n)": {
+        "one": "Premium olmadan en fazla {n} kişisel öğe oluşturabilirsin. Sahip olduğun öğelerin hepsi sende kalır; bir öğeyi arşivlemek yer açar. Premium ile Tanrı ile yürüyüşünde önemli olan her şeyi takip etmek için istediğin kadar öğe oluştur.",
+        "other": "Premium olmadan en fazla {n} kişisel öğe oluşturabilirsin. Sahip olduğun öğelerin hepsi sende kalır; bir öğeyi arşivlemek yer açar. Premium ile Tanrı ile yürüyüşünde önemli olan her şeyi takip etmek için istediğin kadar öğe oluştur."
+      },
+      "discover": "Premium'u keşfet",
+      "later": "Şimdi değil",
+      "count": "{used} / {limit}",
+      "countLabel": "Kişisel öğeler: {used} / {limit}"
+    }
+  },
+  "newItem": {
+    "title": "Yeni öğe",
+    "code": "Kod",
+    "label": "Ad",
+    "help": "Harf ve rakam, en fazla 20 karakter. Standart bir öğenin kodu (LB, PS…) kullanılamaz.",
+    "measures": "Neyi ölçüyorsun",
+    "quantity": "Bir miktar",
+    "quantityHint": "Bölüm, sayfa, kişi…",
+    "unit": "Rakamdan sonra gösterilen birim",
+    "unitHint": "kişi",
+    "duration": "Bir süre",
+    "durationHint": "Saat ve dakika olarak",
+    "noMeasure": "En az bir ölçü seç: miktar, süre ya da ikisi.",
+    "preview": "Raporunda önizleme",
+    "previewCode": "KOD",
+    "previewLabel": "Öğe adı",
+    "submit": "Öğeyi oluştur",
+    "created": "{code} oluşturuldu.",
+    "codeTaken": "Bu kodu bir standart öğe ya da öğelerinden biri (arşivlenmiş olsa bile) zaten kullanıyor.",
+    "codeHint": "EVG",
+    "labelHint": "Müjdecilik",
+    "editTitle": "Öğeyi düzenle",
+    "save": "Kaydet",
+    "saved": "{code} güncellendi.",
+    "measuresKept": "Ölçtüğü şey değişmez: önceden doldurulan günler onu korur."
+  },
+  "more": {
+    "title": "Daha fazla",
+    "editProfile": "Profilimi düzenle",
+    "community": "Cemaat",
+    "events": "Etkinlikler",
+    "reports": "Günlük rapor",
+    "myItems": "Öğelerim",
+    "app": "Uygulama",
+    "language": "Dil",
+    "appearance": "Görünüm",
+    "themeSystem": "Otomatik",
+    "themeSystemHint": "Otomatik, telefonunun açık ya da koyu ayarını izler.",
+    "themeLight": "Açık",
+    "themeDark": "Koyu",
+    "logout": "Çıkış yap",
+    "account": "Hesap",
+    "languageTitle": "Uygulama dili",
+    "completeProfile": "Adını ekle",
+    "accompaniment": "Eşlik",
+    "exportReport": "Raporumu dışa aktar",
+    "logoutPendingTitle": "Henüz gönderilmeyen günler",
+    "logoutPendingText(plural, param=n)": {
+      "one": "Ağ yokken kaydedilen {n} gün henüz gönderilmedi. Şimdi çıkış yaparsan kaybolacak.",
+      "other": "Ağ yokken kaydedilen {n} gün henüz gönderilmedi. Şimdi çıkış yaparsan kaybolacaklar."
+    },
+    "logoutAnyway": "Çıkış yap",
+    "logoutSyncTitle": "Henüz hesabında değil",
+    "logoutSyncText(plural, param=n)": {
+      "one": "{n} değişiklik (Kutsal Kitap, tefekkürler…) henüz hesabına kaydedilmedi. Bu telefonda bir sonraki girişinde gönderilecek.",
+      "other": "{n} değişiklik (Kutsal Kitap, tefekkürler…) henüz hesabına kaydedilmedi. Bu telefonda bir sonraki girişinde gönderilecek."
+    },
+    "admin": "Yönetim",
+    "staff": "Ekip ve roller",
+    "manageEvents": "Etkinlikleri yönet",
+    "manageDocuments": "Belgeleri yönet",
+    "disciples": "Müritlerim",
+    "version": "Sürüm {version}",
+    "copyright": "© {year} Christian Missionary Fellowship International. Tüm hakları saklıdır."
+  },
+  "authorities": {
+    "title": "Ruhsal önderlerim",
+    "intro": "İmanında seninle yürüyen kişiler: mürit yetiştirenin ve diğer önderlerin.",
+    "discipleMaker": "Mürit yetiştiren",
+    "discipleMakerOf": "Mürit yetiştiren: {name}",
+    "noDiscipleMaker": "Henüz mürit yetiştirenin yok",
+    "others": "Diğer önderler",
+    "empty": "Henüz kimseyi eklemedin.",
+    "add": "Önder ekle",
+    "remove": "Kaldır",
+    "removeTitle": "{name} kaldırılsın mı?",
+    "removeText": "{name} artık ruhsal önderlerin listesinde olmayacak.",
+    "removed": "{name} artık listende değil.",
+    "count(plural, param=n)": {
+      "zero": "Henüz kimse yok",
+      "one": "{n} kişi",
+      "other": "{n} kişi"
+    },
+    "form": {
+      "title": "Yeni önder",
+      "emailHint": "ad@ornek.com",
+      "isDiscipleMaker": "Bu benim mürit yetiştirenim",
+      "isDiscipleMakerHelp": "Seninle kişisel olarak ilgilenen kişi. Yalnızca bir tane olabilir.",
+      "discipleMakerTaken": "{name} zaten senin mürit yetiştirenin. Başka birini seçmek için onu listeden kaldır.",
+      "submit": "Ekle",
+      "added": "{name} artık önderlerinden biri.",
+      "searchLabel": "Kullanıcı adı",
+      "searchHint": "kullanıcı adı",
+      "search": "Ara",
+      "searchHelp": "CMFI Connect kullanıyorsa onu kullanıcı adıyla bul. İsteğin ona ulaşır; kabul ettiğinde iletişim bilgileri görünür.",
+      "notFound": "@{username} kullanıcı adına sahip kimse yok.",
+      "invite": "Onu CMFI Connect'e davet et",
+      "inviteText": "Merhaba! Tanrı ile yürüyüşümü takip etmek için CMFI Connect kullanıyorum ve bana eşlik etmeni istiyorum. Uygulamayı yükle, hesabını oluştur, sonra seni ekleyebilmem için bana kullanıcı adını gönder.",
+      "inviteMine": "Kullanıcı adım: @{username}",
+      "manual": "Uygulamada değil mi? Bilgilerini gir",
+      "backToSearch": "Bunun yerine kullanıcı adıyla ara",
+      "request": "İsteği gönder",
+      "requested": "İstek {name} kişisine gönderildi.",
+      "alreadyAdded": "Bu kişi zaten önderlerinden biri.",
+      "makerExists": "Zaten bir mürit yetiştirenin var.",
+      "yourself": "Bu senin kendi kullanıcı adın.",
+      "sharingHelp": "{name} raporlarını görecek: doldurulan öğeleri, düzenliliğini ve yüzdelerini; notunu asla. Bunu kişinin kartından durdurabilirsin."
+    },
+    "statusPending": "Bekliyor",
+    "statusDeclined": "Reddedildi",
+    "pendingHelp": "{name} kabul edince iletişim bilgileri görünecek.",
+    "requests": "İstekler",
+    "requestDiscipleMaker": "Mürit yetiştireni olmanı istiyor",
+    "requestAuthority": "Ona eşlik etmeni istiyor",
+    "accept": "Kabul et",
+    "decline": "Reddet",
+    "acceptedRequest": "Artık {name} kişisine eşlik ediyorsun.",
+    "declinedRequest": "{name} kişisinin isteği reddedildi.",
+    "requestsCount(plural, param=n)": {
+      "one": "Görülecek {n} istek",
+      "other": "Görülecek {n} istek"
+    },
+    "sharing": {
+      "title": "Raporlarımı paylaş",
+      "help": "{name} raporlarını görür: doldurulan öğeleri, düzenliliğini ve yüzdelerini; notunu asla.",
+      "on": "Raporların {name} ile paylaşılıyor.",
+      "off": "{name} artık raporlarını görmüyor."
+    },
+    "makeMaker": "Mürit yetiştirenim yap",
+    "makeMakerTitle": "{name} mürit yetiştirenin olsun mu?",
+    "makeMakerText": "{name} bilgilendirilecek.",
+    "makeMakerTextFormer": "{name} bilgilendirilecek. {former} önderlerin arasında kalır.",
+    "madeMaker": "{name} artık senin mürit yetiştirenin.",
+    "financeSharing": {
+      "title": "Finans özetimi paylaş",
+      "help": "{name} ayının özetini yüzdeler ve evet ya da hayır olarak görür: asla bir tutar, bir harcama ya da bir alacaklı değil.",
+      "on": "Finans özetin {name} ile paylaşılıyor.",
+      "off": "{name} artık finans özetini görmüyor."
+    }
+  },
+  "members": {
+    "username": "Kullanıcı adı",
+    "usernameHint": "ad.soyad",
+    "usernameHelp": "Diğer üyeler seni böyle bulacak.",
+    "usernameChecking": "Kontrol ediliyor…",
+    "usernameFree": "@{username} kullanılabilir",
+    "usernameCurrent": "Bu senin mevcut kullanıcı adın",
+    "usernameTaken": "Bu kullanıcı adı zaten alınmış.",
+    "usernameInvalid": "3 ila 30 karakter: harf, rakam, \".\" ve \"_\"; bir işaretle başlamamalı ya da bitmemeli.",
+    "usernameReserved": "Bu kullanıcı adı ayrılmış.",
+    "usernameSaved": "Kullanıcı adı kaydedildi: @{username}",
+    "deleteAccount": {
+      "button": "Hesabımı sil",
+      "title": "Hesabımı sil",
+      "intro": "Bu kalıcıdır. Hesabın ve ona bağlı her şey silinecek:",
+      "itemProfile": "profilin, fotoğrafın, kullanıcı adın ve parolan",
+      "itemReports": "tüm raporların, öğelerin ve hedeflerin",
+      "itemAuthorities": "ruhsal önderlerin ve aldığın istekler",
+      "itemEvents": "etkinlik kayıtların",
+      "itemPrayer": "dua listelerin, inziva zamanların ve ısrarlı dua konuların",
+      "kept": "Yönetici olarak yayımladığın etkinlikler, haberler, fotoğraflar ve dua konuları adın olmadan cemaat için kalır.",
+      "passwordHelp": "Gerçekten sen olduğunu doğrulamak için.",
+      "confirm": "Kalıcı olarak sil",
+      "done": "Hesabın silindi. Tanrı seni kutsasın!",
+      "wrongPassword": "Parola yanlış.",
+      "lastSuperadmin": "Tek süper yönetici sensin: hesabını silmeden önce bu rolü bir başkasına ver.",
+      "socialHelp": "Hesabın Google ya da Apple ile giriş yapıyor: silme işlemini parolasız bu onaylar.",
+      "socialMissing": "Google ya da Apple ile tekrar giriş yap, sonra yeniden dene."
+    }
+  },
+  "admin": {
+    "title": "Ekip ve roller",
+    "intro": "Yöneticiler tüm cemaatin paylaştıklarını yönetir. Bir rolü yalnızca süper yönetici verir ya da geri alır.",
+    "roleUser": "Üye",
+    "roleAdmin": "Yönetici",
+    "roleSuperadmin": "Süper yönetici",
+    "giveRole": "Rol ver",
+    "you": "sen",
+    "roleFor": "@{username} kullanıcısının rolü",
+    "roleChanged": "@{username}: {role}",
+    "memberUsername": "Üyenin kullanıcı adı",
+    "empty": "Henüz yönetici yok."
+  },
+  "hymns": {
+    "searchHint": "Numara, başlık ya da sözler",
+    "openNumber": "Bir numaraya git",
+    "tabs": {
+      "all": "Tümü",
+      "favorites": "Favoriler",
+      "recent": "Son açılanlar"
+    },
+    "chooseBook": "İlahi kitabını seç",
+    "count(plural, param=n)": {
+      "one": "{n} ilahi",
+      "other": "{n} ilahi"
+    },
+    "number": "No. {number}",
+    "emptyFavorites": "Bir ilahiyi burada bulmak için yıldızına dokun.",
+    "emptyRecent": "Açtığın ilahiler burada görünecek.",
+    "noResult": "“{query}” ile eşleşen ilahi yok.",
+    "otherBooks": "Diğer ilahi kitaplarında",
+    "upToDate": "İlahi kitapları güncel.",
+    "updated": "İlahi kitapları güncellendi.",
+    "chorus": "Nakarat",
+    "chorusNumber": "Nakarat {label}",
+    "verse": "Kıta {label}",
+    "times": "×{n}",
+    "loadFailed": "İlahi kitapları açılamadı.",
+    "reader": {
+      "smaller": "Daha küçük yazı",
+      "larger": "Daha büyük yazı",
+      "display": "Görünüm",
+      "textSize": "Yazı boyutu",
+      "typeface": "Yazı tipi",
+      "typefaceAuto": "Otomatik",
+      "typefaceSans": "Modern",
+      "typefaceSerif": "Klasik",
+      "typefaceAutoHelp": "Yazı büyükken klasik",
+      "background": "Arka plan",
+      "themeAuto": "Otomatik",
+      "themeLight": "Açık",
+      "themeSepia": "Sepya",
+      "themeDark": "Koyu",
+      "repeatChorus": "Her kıtadan sonra nakaratı tekrarla",
+      "keepScreenOn": "Ekranı açık tut",
+      "addFavorite": "Favorilere ekle",
+      "removeFavorite": "Favorilerden çıkar",
+      "favoriteAdded": "Favorilere eklendi",
+      "favoriteRemoved": "Favorilerden çıkarıldı",
+      "more": "Diğer seçenekler",
+      "copy": "Sözleri kopyala",
+      "copied": "Sözler kopyalandı",
+      "project": "Yansıtma modu",
+      "pinchHint": "Yazıyı büyütmek ya da küçültmek için ekranı iki parmakla sıkıştır.",
+      "notFound": "Bu ilahi artık kitapta yok.",
+      "share": "Sözleri paylaş",
+      "shareLines": "Bir alıntı paylaş",
+      "themeBook": "Kitap",
+      "previous": "Önceki ilahi",
+      "next": "Sonraki ilahi"
+    },
+    "projection": {
+      "exit": "Yansıtma modundan çık",
+      "previous": "Önceki kıta",
+      "next": "Sonraki kıta",
+      "position": "{current} / {total}",
+      "hint": "İlerlemek için sağa, geri dönmek için sola dokun."
+    },
+    "pad": {
+      "title": "İlahiye git",
+      "open": "Aç",
+      "erase": "Sil",
+      "notFound": "Bu kitapta {number} numaralı ilahi yok",
+      "placeholder": "Bir numara yaz"
+    },
+    "changeBook": "İlahi kitabını değiştir",
+    "random": "Rastgele",
+    "lyrics": {
+      "hint": "Eklemek için bir satıra dokun",
+      "chosen(plural, param=n)": {
+        "one": "{n} satır seçildi",
+        "other": "{n} satır seçildi"
+      },
+      "share": "Paylaş",
+      "clear": "Seçimi temizle",
+      "image": "Görsel",
+      "text": "Metin",
+      "color": "Kart rengi",
+      "save": "Kaydet",
+      "saved": "Görsel fotoğraflarına kaydedildi",
+      "saveDenied": "Görseli kaydetmek için fotoğraflarına erişime izin ver.",
+      "saveFailed": "Görsel kaydedilemedi.",
+      "shareImage": "Görseli paylaş",
+      "shareText": "Metni paylaş",
+      "copy": "Kopyala",
+      "reference": "— İlahi {number}, {title}"
+    },
+    "audio": {
+      "listen": "Bu ilahiyi dinle",
+      "pause": "Duraklat",
+      "resume": "Devam et",
+      "stop": "Dinlemeyi durdur",
+      "offline": "Bu ilahi henüz ağ olmadan dinlenemiyor. Bir kez dinledikten sonra telefonunda kalır.",
+      "hasAudio": "Dinlenebilir",
+      "nowPlaying": "Şimdi çalıyor"
+    }
+  },
+  "comingSoon": {
+    "badge": "Yakında",
+    "backHome": "Ana sayfaya dön"
+  },
+  "events": {
+    "title": "Etkinlikler",
+    "featured": "Öne çıkan",
+    "upcoming": "Yaklaşanlar",
+    "past": "Geçmiş etkinlikler",
+    "emptyTitle": "Yaklaşan etkinlik yok",
+    "emptyText": "Tüm cemaatin konferansları ve toplantıları programlarıyla burada görünecek.",
+    "manage": "Etkinlikleri yönet",
+    "next": "Sonraki etkinlik",
+    "seeAll": "Tüm etkinlikler",
+    "homeText": "Cemaatin toplantıları, programları ve haberleri.",
+    "today": "Bugün",
+    "tomorrow": "Yarın",
+    "inDays(plural, param=n)": {
+      "one": "{n} gün sonra",
+      "other": "{n} gün sonra"
+    },
+    "daysLeft(plural, param=n)": {
+      "one": "{n} gün",
+      "other": "{n} gün"
+    },
+    "onNow": "Şu anda sürüyor",
+    "over": "Bitti",
+    "cancelled": "İptal edildi",
+    "draft": "Taslak",
+    "registered": "Kayıtlı",
+    "stateOpen": "Kayıt açık",
+    "stateClosed": "Kayıt kapalı",
+    "stateFull": "Dolu",
+    "registrations(plural, param=n)": {
+      "zero": "İlk kaydolan sen ol",
+      "one": "{count} kayıtlı",
+      "other": "{count} kayıtlı"
+    },
+    "people(plural, param=n)": {
+      "one": "{count} kişi",
+      "other": "{count} kişi"
+    },
+    "placesLeft(plural, param=n)": {
+      "zero": "boş yer kalmadı",
+      "one": "{count} yer kaldı",
+      "other": "{count} yer kaldı"
+    },
+    "oneDay": "{start} – {end} arası",
+    "severalDays": "{startDay} günü saat {start}'de başlar, {endDay} günü saat {end}'de biter",
+    "venueTime": "{place} saati",
+    "addToCalendar": "Takvime ekle",
+    "share": "Paylaş",
+    "directions": "Yol tarifi",
+    "viewPoster": "Afişi gör",
+    "tabs": {
+      "program": "Program",
+      "news": "Haberler",
+      "info": "Bilgi",
+      "photos": "Fotoğraflar"
+    },
+    "noProgram": "Program yakında yayımlanacak.",
+    "noNews": "Bu etkinlik için henüz haber yok.",
+    "pinned": "Sabitlendi",
+    "now": "Şu anda oluyor",
+    "hymn": "İlahi {number}",
+    "about": "Hakkında",
+    "fees": "Ücret",
+    "deadline": "Kayıt {date} tarihine kadar",
+    "contact": "İletişim",
+    "call": "{name} kişisini ara",
+    "otherEditions": "Diğer yıllar",
+    "cancelledBanner": "Bu etkinlik iptal edildi.",
+    "calendarFailed": "Telefonun takvimi açılamadı.",
+    "linkFailed": "Bu bağlantı açılamadı.",
+    "shareText": "{title}\n{dates} · {place}\nCMFI Connect uygulamasında kaydol.",
+    "full": "Bu etkinlikte boş yer kalmadı.",
+    "closed": "Bu etkinliğin kaydı kapandı.",
+    "register": {
+      "cta": "Geliyorum",
+      "title": "Geliyorum",
+      "people": "Kaç kişisiniz?",
+      "peopleHint": "Sen dahil, ailenle ya da grubunla.",
+      "less": "Bir kişi az",
+      "more": "Bir kişi fazla",
+      "lodging": "Konaklamaya ihtiyacım var",
+      "lodgingHint": "Organizatörler yatakları planlar.",
+      "departure": "Yola çıkacağın şehir",
+      "departureHint": "Örn. Douala",
+      "confirm": "Kaydımı onayla",
+      "update": "Güncelle",
+      "cancel": "Kaydımı iptal et",
+      "done": "Tamam, kaydoldun! Bir gün önce sana hatırlatacağız.",
+      "updated": "Kaydın güncel.",
+      "cancelled": "Kaydın iptal edildi.",
+      "edit": "Değiştir",
+      "youAre": "Kayıtlısın",
+      "cancelTitle": "Kaydın iptal edilsin mi?",
+      "cancelText": "Yerin başkasına verilecek.",
+      "keep": "Yerimi koru",
+      "lodgingShort": "konaklama",
+      "youAreHint": "Seni bekliyoruz!"
+    },
+    "reminder": {
+      "channel": "Etkinlik hatırlatmaları",
+      "tomorrow": "Yarın: {title}",
+      "soon": "1 saat sonra: {title}"
+    },
+    "admin": {
+      "title": "Etkinlikleri yönet",
+      "create": "Etkinlik oluştur",
+      "edit": "Etkinliği düzenle",
+      "empty": "Henüz etkinlik yok. İlkini oluştur!",
+      "poster": "Afiş",
+      "posterAdd": "Afiş seç",
+      "posterChange": "Afişi değiştir",
+      "posterRemove": "Afişi kaldır",
+      "posterHint": "4:5 dikey önerilir (1080 × 1350), JPEG ya da PNG.",
+      "uploading": "Görsel gönderiliyor…",
+      "general": "Etkinlik",
+      "titleField": "Başlık",
+      "titleHint": "Örn. 2026 yıllık konferansı",
+      "titleRequired": "Etkinliğe bir başlık ver.",
+      "theme": "Tema",
+      "themeHint": "Örn. Ruhta yürümek",
+      "verse": "Tema ayeti",
+      "description": "Tanıtım",
+      "when": "Tarihler",
+      "starts": "Başlangıç",
+      "ends": "Bitiş",
+      "endsBeforeStart": "Bitiş, başlangıçtan sonra olmalı.",
+      "timeZone": "Mekânın saati ({zone}).",
+      "where": "Mekân",
+      "venue": "Mekân",
+      "venueHint": "Örn. Mvolyé konferans merkezi",
+      "address": "Adres",
+      "city": "Şehir",
+      "country": "Ülke",
+      "mapsUrl": "Google Maps bağlantısı",
+      "registration": "Kayıt",
+      "registrationOpen": "Kayıt açık",
+      "deadline": "Son tarih",
+      "noDeadline": "Son tarih yok",
+      "capacity": "Yer sayısı",
+      "capacityHint": "Boş: sınır yok",
+      "asksLodging": "Kimin konaklamaya ihtiyacı olduğunu sor",
+      "asksDeparture": "Yola çıkılan şehri sor",
+      "fees": "Ücret",
+      "feesHint": "Örn. Giriş ücretsiz. Yemekler: günde 2.000 FCFA.",
+      "contact": "İletişim",
+      "contactName": "İletişim kişisinin adı",
+      "contactPhone": "İletişim telefonu",
+      "visibility": "Görünürlük",
+      "statusDraft": "Taslak",
+      "statusDraftHint": "Yalnızca yöneticiler görür",
+      "statusPublished": "Yayımlandı",
+      "statusPublishedHint": "Tüm cemaat görür",
+      "statusCancelled": "İptal edildi",
+      "statusCancelledHint": "İptal edildi olarak gösterilir, kayıt alınmaz",
+      "saved": "Etkinlik kaydedildi.",
+      "menu": "Yönet",
+      "program": "Program",
+      "registrants": "Kayıtlılar",
+      "post": "Haber paylaş",
+      "photos": "Fotoğraf ekle",
+      "nextEdition": "Sonraki yılı hazırla",
+      "delete": "Etkinliği sil",
+      "deleteTitle": "Bu etkinlik silinsin mi?",
+      "deleteText": "Kayıtları, haberleri ve fotoğrafları da silinecek.",
+      "deleteConfirm": "Sil",
+      "deleted": "Etkinlik silindi.",
+      "nextEditionTitle": "Sonraki yıl hazırlansın mı?",
+      "nextEditionText": "Bir yıl sonrası için aynı mekân ve programla bir taslak oluşturulur. Yayımlamadan önce her şeyi ayarlayabilirsin.",
+      "nextEditionConfirm": "Hazırla",
+      "nextEditionDone": "Sonraki yıl taslak olarak hazır.",
+      "programEmpty": "Etkinliğin anlarını ekle: karşılama, ayinler, öğretiler, dua gecesi…",
+      "addSession": "Bir an ekle",
+      "editSession": "Bu anı düzenle",
+      "sessionTitle": "Başlık",
+      "sessionTitleHint": "Örn. Açılış ayini",
+      "speaker": "Konuşmacı",
+      "place": "Salon",
+      "day": "Gün",
+      "from": "Başlangıç",
+      "to": "Bitiş",
+      "hymns": "İlahiler",
+      "hymnsHint": "Numaralar, örn. 12, 45",
+      "removeSession": "Kaldır",
+      "saveProgram": "Programı kaydet",
+      "programSaved": "Program kaydedildi.",
+      "registrantsEmpty": "Henüz kimse kaydolmadı.",
+      "totalRegistrations": "Kayıtlar",
+      "totalPeople": "Kişi",
+      "totalLodging": "Konaklatılacak",
+      "byCity": "Yola çıkılan şehre göre",
+      "list": "Liste",
+      "exportCsv": "Listeyi dışa aktar (CSV)",
+      "csvHeader": "Ad,Kullanıcı adı,Telefon,Kilise,Toplantı,Kişi,Konaklama,Yola çıkılan şehir,Kayıt tarihi",
+      "yes": "evet",
+      "no": "hayır",
+      "postBody": "Mesaj",
+      "postBodyHint": "Örn. Kayıtlar açıldı!",
+      "postImage": "Görsel ekle",
+      "postPinned": "En üste sabitle",
+      "postSend": "Paylaş",
+      "postDone": "Haber paylaşıldı.",
+      "postDelete": "Bu haberi sil",
+      "postDeleted": "Haber silindi.",
+      "photosAdded(plural, param=n)": {
+        "one": "{n} fotoğraf eklendi.",
+        "other": "{n} fotoğraf eklendi."
+      },
+      "photosSending": "Fotoğraflar gönderiliyor ({done}/{total})…",
+      "photoDelete": "Bu fotoğrafı sil",
+      "photoDeleted": "Fotoğraf silindi.",
+      "confirmDelete": "Sil",
+      "price": "Kişi başı ücret (FCFA)",
+      "priceHint": "Boş: ücretsiz. Kayıt sırasında mobil para ile ödenir."
+    },
+    "upcomingCount(plural, param=n)": {
+      "one": "{n} yaklaşan etkinlik",
+      "other": "{n} yaklaşan etkinlik"
+    },
+    "slide": "Etkinlik {current} / {total}",
+    "pay": {
+      "title": "Mobil para ile ödeme",
+      "perPerson": "Kişi başı {price}",
+      "total": "Ödenecek toplam",
+      "phone": "Mobil para numarası",
+      "phoneHint": "+237 6 70 00 00 00",
+      "phoneHelp": "Ülke koduyla birlikte. Ödeme isteği bu telefona gelir.",
+      "operator": "Operatör",
+      "pay": "{amount} öde",
+      "waitingTitle": "Telefonunda onayla",
+      "waitingText": "Telefonuna {amount} tutarında bir istek geliyor. Onaylamak için mobil para PIN'ini gir.",
+      "waitingSlow": "Hâlâ bekleniyor. Bu pencereyi kapatsan bile ödeme gelir gelmez kaydın onaylanacak.",
+      "close": "Kapat",
+      "retry": "Tekrar dene",
+      "done": "Ödeme alındı: kaydoldun!",
+      "failedTitle": "Ödeme yapılamadı",
+      "paidNote": "Kayıt ödendi. İptal etmek için organizatörlerle iletişime geç: sana geri ödeme yapacaklar.",
+      "peopleLocked": "Ödemesi yapılan kişi sayısı artık değiştirilemez.",
+      "failures": {
+        "insufficientBalance": "Bu mobil para hesabında yeterli bakiye yok.",
+        "payerNotFound": "Bu numaranın bu operatörde mobil para hesabı yok.",
+        "limitReached": "Bu mobil para hesabı sınırına ulaştı.",
+        "notApproved": "Ödeme onaylanmadı: PIN girilmedi ya da reddedildi.",
+        "unavailable": "Operatör şu anda kullanılamıyor. Daha sonra tekrar dene.",
+        "generic": "Ödeme başarısız oldu. Tekrar dene ya da başka bir numara kullan.",
+        "sandbox": "Test modunda yalnızca test numaraları kabul edilir: örneğin 6 53 45 67 89 kullan."
+      },
+      "later": "Sonra ödeyeceğim",
+      "toPay": "Ödenecek: {amount}",
+      "payNow": "Öde",
+      "unavailable": "Mobil para ile ödeme henüz kullanılamıyor: şimdi kaydol, sonra ödeyebilirsin.",
+      "laterDone": "Kaydoldun! Etkinlikten önce {amount} ödemeyi unutma.",
+      "paidShort": "ödendi",
+      "how": "Nasıl ödemek istersin?",
+      "methodMobile": "Mobile Money",
+      "methodCard": "Banka kartı",
+      "cardNote": "Güvenli bir ödeme sayfasında ödersin (Visa, Mastercard).",
+      "payCard": "{amount} kartla öde",
+      "waitingCardTitle": "Ödemeyi güvenli sayfada tamamla",
+      "waitingCardText": "Kart bilgilerini güvenli ödeme sayfasına gir. Ödeme gelir gelmez kaydın burada onaylanır.",
+      "reopen": "Ödeme sayfasını yeniden aç"
+    }
+  },
+  "notifications": {
+    "title": "Bildirimler",
+    "channel": "Cemaat duyuruları",
+    "empty": "Henüz bildirim yok",
+    "emptyHint": "Cemaatin duyuruları buraya gelecek.",
+    "unreadLabel": "Okunmadı: {title}",
+    "documents(plural, param=n)": {
+      "one": "{n} PDF belgesi",
+      "other": "{n} PDF belgesi"
+    },
+    "unread(plural, param=n)": {
+      "one": "{n} okunmamış",
+      "other": "{n} okunmamış"
+    },
+    "image": "Görsel {n}",
+    "document": "PDF belgesi",
+    "documentSize": "{kb} KB"
+  },
+  "premium": {
+    "name": "CMFI Connect Premium",
+    "pill": "Premium",
+    "subtitle": "Tanrı ile yürüyüşünde daha ileri git ve hizmete destek ol.",
+    "widgetTitle": "Ana ekran widget'ı",
+    "widgetText": "Bugünün raporu ve hedeflerin, uygulamayı açmadan ana ekranında.",
+    "statsTitle": "Yıl boyunca hedeflerin",
+    "statsText": "Yılının özeti ve hedeflerinin hafta hafta nasıl büyüdüğü.",
+    "itemsTitle": "Sınırsız öğe",
+    "itemsText": "Raporunda istediğin kadar kişisel öğe oluştur.",
+    "supportTitle": "Hizmete destek oluyorsun",
+    "supportText": "Desteğin, uygulamanın ve yeni özelliklerinin tüm cemaat için sürmesini sağlar.",
+    "annual": "Yıllık",
+    "lifetime": "Ömür boyu",
+    "monthly": "Aylık",
+    "perYear": "{price} / yıl",
+    "once": "Bir kez {price}",
+    "perMonth": "{price} / ay",
+    "annualPerMonth": "yani ayda {price}",
+    "best": "En uygun",
+    "trialDays(plural, param=n)": {
+      "one": "{n} günlük ücretsiz deneme",
+      "other": "{n} günlük ücretsiz deneme"
+    },
+    "trialMonths(plural, param=n)": {
+      "one": "{n} aylık ücretsiz deneme",
+      "other": "{n} aylık ücretsiz deneme"
+    },
+    "subscribe": "Abone ol",
+    "startTrial": "Ücretsiz denemeyi başlat",
+    "restore": "Satın alımları geri yükle",
+    "restored": "Premium bu telefona geri geldi",
+    "nothingToRestore": "Bu hesap için Premium satın alımı yok",
+    "thanks": "Teşekkürler! Premium açıldı.",
+    "failed": "Satın alma tamamlanamadı. Birazdan tekrar dene.",
+    "pending": "Satın alımın onay bekliyor. Kabul edilir edilmez Premium açılacak.",
+    "renews": "Abonelik otomatik olarak yenilenir. {store} hesap ayarlarından istediğin zaman iptal edebilirsin.",
+    "terms": "Kullanım koşulları",
+    "trialThen": "{trial}, sonra {price}",
+    "savePercent": "−%{percent}",
+    "choose": "Planını seç",
+    "cancelAnytime": "Taahhüt yok, istediğin zaman iptal et",
+    "restoreShort": "Geri yükle",
+    "semiannual": "6 ay",
+    "perSemester": "{price} / 6 ay",
+    "buyLifetime": "Ömür boyu satın al",
+    "lifetimeNote": "Ömür boyu: tek ödeme, abonelik yok, hiçbir şey yenilenmez.",
+    "manage": "Aboneliğimi yönet",
+    "manageFailed": "Abonelik yönetimi açılmıyor. Daha sonra tekrar dene.",
+    "unavailable": "Teklifler şu anda kullanılamıyor.",
+    "privacy": "Gizlilik",
+    "activeTitle": "Premium üyesisin",
+    "activeText": "CMFI Connect'e destek olduğun için teşekkürler! Widget, yılın, özetin, çevrimdışı öğretiler ve sınırsız öğe açıldı.",
+    "staffText": "Premium, CMFI Connect ekibinin bir üyesi olarak sana sunuluyor.",
+    "moreSubtitle": "Widget, yılın, çevrimdışı öğretiler, sınırsız öğe",
+    "become": "Premium ol",
+    "moreActive": "Etkin",
+    "unlock": "Premium ile aç",
+    "termsShort": "Koşullar",
+    "crown": "Premium üye",
+    "offlineTitle": "Çevrimdışı öğretiler",
+    "offlineText": "Mesajları indir ve bağlantı olmadan bile her yerde dinle.",
+    "yearTitle": "“Tanrı ile bir yılın”",
+    "yearText": "Yılının hikâyesi: bağlılığın, dua sürelerin, öne çıkan anların; saklaman ve paylaşman için.",
+    "freeForAll": "Kutsal Kitap, dua, inziva zamanları, rapor ve ilahiler herkes için ücretsiz kalır.",
+    "includes": "Premium ile",
+    "end": {
+      "channel": "Premium'un sonu",
+      "weekTitle": "Premium'un yakında bitiyor",
+      "weekBody": "{date} tarihine kadar 7 gün kaldı. Yılını ve widget'ını korumak için uzat.",
+      "dayTitle": "Premium'un yarın bitiyor",
+      "dayBody": "Hiçbir şey kaybetmemek için şimdi uzat: yeni süre sonuna eklenir.",
+      "renewTitle": "Premium'un yakında yenileniyor",
+      "renewBody": "{date} tarihinde telefonuna bir ödeme isteği gelecek: devam etmek için PIN'inle onayla."
+    },
+    "nudge": {
+      "title": "Yürüyüşünü takip et",
+      "text": "Tanrı ile yılın, hedeflerinin ilerleyişi ve ana ekran widget'ı.",
+      "action": "Premium'u keşfet",
+      "close": "Gizle"
+    },
+    "preview": "Premium ile hedeflerinin önizlemesi",
+    "renewal": {
+      "line": "Otomatik yenileme: bir sonraki ödeme isteği {date} tarihinde, {phone} numarasına.",
+      "stop": "Yenilemeyi durdur",
+      "stopTitle": "Yenileme durdurulsun mu?",
+      "stopText": "Artık ödeme isteği gönderilmeyecek. Premium dönemin sonuna kadar sürer.",
+      "stopConfirm": "Durdur",
+      "stopped": "Otomatik yenileme durduruldu."
+    },
+    "devCancel": "Aboneliği iptal et (dev)",
+    "devCancelTitle": "Aboneliği iptal et",
+    "devCancelText": "Mağazadan (Test Store) alınan Premium, yeni bir satın alımı denemek için bu telefonda unutulur. Web sitesinden alınan ya da ekibe verilen Premium değişmez.",
+    "devCancelDone": "Abonelik iptal edildi (dev)",
+    "exportTitle": "Raporunu dışa ve içe aktar",
+    "exportText": "Haftalık ya da aylık, PDF veya Excel olarak.",
+    "welcome": {
+      "titleBefore": "Tanrı ile ",
+      "titleMarked": "yürüyüşünde",
+      "titleAfter": " daha ileri git",
+      "freeMonths(plural, param=n)": {
+        "one": "İlk ayın ücretsiz",
+        "other": "İlk {n} ayın ücretsiz"
+      },
+      "freeDays(plural, param=n)": {
+        "one": "İlk günün ücretsiz",
+        "other": "İlk {n} günün ücretsiz"
+      },
+      "monthsTag(plural, param=n)": {
+        "one": "{n} ay ücretsiz",
+        "other": "{n} ay ücretsiz"
+      },
+      "daysTag(plural, param=n)": {
+        "one": "{n} gün ücretsiz",
+        "other": "{n} gün ücretsiz"
+      },
+      "monthlyLine": "Ayda {price}, taahhüt yok",
+      "annualLine": "Yılda {price}, yani ayda sadece {perMonth}",
+      "subscribeAt": "Abone ol · {price}",
+      "later": "Belki sonra",
+      "yearText": "Bağlılığın ve öne çıkan anların, saklaman için.",
+      "statsText": "Hafta hafta nasıl büyüdükleri.",
+      "offlineText": "Mesajları her yerde dinle.",
+      "supportText": "Uygulama tüm kardeşlik için yaşıyor ve büyüyor."
+    }
+  },
+  "homeWidget": {
+    "title": "Bugün",
+    "done": "Tamam",
+    "todo": "Doldurulacak",
+    "open": "Doldur",
+    "locked": "Widget'ı Premium ile aç",
+    "signedOut": "Uygulamada giriş yap"
+  },
+  "ministry": {
+    "title": "Hizmetimiz",
+    "tagline": "Dünyanın dört bucağına",
+    "count(plural, param=n)": {
+      "one": "{n} ulus",
+      "other": "{n} ulus"
+    },
+    "fromYaounde": "Yaoundé'den başlayarak Müjde ulustan ulusa ilerliyor.",
+    "dragHint": "Küreyi parmağınla çevir, bir ulusa dokun.",
+    "globeLabel(plural, param=n)": {
+      "one": "Küre: hizmetin var olduğu {n} ulus. Aşağıdaki liste onu veriyor.",
+      "other": "Küre: hizmetin var olduğu {n} ulus. Aşağıdaki liste hepsini veriyor."
+    },
+    "voyage": "Yolculuk",
+    "pause": "Duraklat",
+    "previous": "Önceki ulus",
+    "next": "Sonraki ulus",
+    "number": "Ulus no. {n}",
+    "since": "{year} yılından beri",
+    "pray": "Dua et",
+    "prayTitle": "{country} için dua et",
+    "prayThanks": "{country} ülkesindeki Tanrı'nın işi için şükret.",
+    "prayAssemblies": "{country} ülkesindeki toplantılar ve önderleri için dua et.",
+    "prayUnreached": "{country} ülkesinde henüz iman etmemiş olanların İsa ile tanışması için dua et.",
+    "purpose": "Amacımız",
+    "nations": "Uluslar",
+    "search": "Ulus ara",
+    "none": "Eşleşen ulus yok",
+    "homeText(plural, param=n)": {
+      "one": "{n} ulusta var",
+      "other": "{n} ulusta var"
+    },
+    "nationsSubtitle": "Küre ve ulustan ulusa yolculuk",
+    "purposeSubtitle": "Üç hedefimiz",
+    "missionaries": "Misyonerlerimiz",
+    "missionariesSubtitle": "Rabbin uluslara gönderdikleri",
+    "heroes": "Kahramanlarımız",
+    "heroesSubtitle": "İmanıyla bize ilham verenler",
+    "founder": "Kurucumuz",
+    "founderSubtitle": "Prof. Zacharias Tanee Fomum",
+    "leader": "Önderimiz",
+    "leaderSubtitle": "Theodore Andoseh",
+    "missionariesEmpty": "Misyonerlerimizin portreleri yakında geliyor.",
+    "heroesEmpty": "Kahramanlarımızın portreleri yakında geliyor.",
+    "personGone": "Bu portre artık mevcut değil.",
+    "photoOf": "{name} fotoğrafı",
+    "keyDates": "Önemli tarihler",
+    "life": "Hayatı",
+    "story": "Hikâyeleri",
+    "goalOf": "HEDEFİMİZ · {n}/{total}",
+    "previousGoal": "Önceki hedef",
+    "nextGoal": "Sonraki hedef",
+    "media(map)": {
+      "books": "Kitaplar",
+      "tracts": "Broşürler",
+      "magazines": "Dergiler",
+      "cds": "CD'ler",
+      "dvds": "DVD'ler",
+      "radio": "Radyo",
+      "tv": "Televizyon",
+      "internet": "İnternet"
+    },
+    "goals": {
+      "crusade": {
+        "title": "Her Yaratığa Müjde Seferi",
+        "text": "Kuşağımızda yaşayacak herkese müjdeyi duyurmak; böylece 10 milyar insana, Kutsal Ruh'un gücüyle vaaz edilen müjdenin, tüm iletişim araçlarıyla (kitaplarımız, broşürlerimiz, dergilerimiz, CD'lerimiz, DVD'lerimiz, radyomuz, televizyonumuz ve İnternet) en acil biçimde ulaştırılması.",
+        "reached": "müjdenin ulaştığı kişi"
+      },
+      "disciples": {
+        "title": "Mürit yetiştirmek",
+        "text": "250 ulustan 1 milyar insanın İsa Mesih'i Rab ve Kurtarıcı olarak tanımasını sağlamak, onları her şeyde O'na itaat eden müritler yapmak ve 2065 yılına kadar 25 milyon ev kilisesinde toplanmaları için örgütlemek.",
+        "people": "mürit",
+        "nations": "ulus",
+        "churches": "ev kilisesi",
+        "by": "{year} yılına kadar"
+      },
+      "revival": {
+        "title": "Dünya uyanışını hızlandırmak",
+        "text": "Kuşağımızda gökleri yırtacak, yeri sarsacak ve Mesih'i yüceltecek dünya çapındaki uyanış için oruç ve şefaatle Tanrı ile işbirliği yapmak; Rabbimiz İsa Mesih'in hazırlanmış Gelini'ni karşılamak üzere gökten yakında dönüşünü çabuklaştırmak.",
+        "fasting": "Oruç",
+        "intercession": "Şefaat",
+        "pray": "Şimdi dua et"
+      }
+    },
+    "lives": {
+      "founder": {
+        "name": "Prof. Zacharias Tanee Fomum",
+        "line": "1945 – 2009 · CMFI'nin kurucusu",
+        "facts": [
+          "CMFI kuruldu",
+          "yazılan kitap",
+          "ziyaret edilen ulus"
+        ],
+        "dates": [
+          "20 Haziran'da Kamerun'da Presbiteryen bir ailede doğdu.",
+          "13 Haziran'da bir broşür aracılığıyla hayatını İsa Mesih'e verdi.",
+          "1 Ekim'de Sierra Leone'de kendini tümüyle Rab'be adadı.",
+          "24 Ekim'de yedi günlük duanın ardından Kutsal Ruh'la doldu.",
+          "12 Mayıs'ta Yaoundé'de CMFI'yi kurdu.",
+          "Durham Üniversitesi'nden Bilim Doktoru unvanı aldı.",
+          "14 Mart'ta Rab'bin yanına gitti."
+        ],
+        "story": [
+          "Zacharias Tanee Fomum, 20 Haziran 1945'te Kamerun'da, Kuzeybatı'daki Batibo'dan Presbiteryen bir ailede doğdu. Daha okul çağındayken, 13 Haziran 1956'da “Biri senin için öldü” adlı bir broşür aracılığıyla hayatını İsa Mesih'e verdi.",
+          "Sierra Leone'deki Fourah Bay College'da öğrenciyken, 1 Ekim 1966'da kendini çekincesiz Rab'be ve O'na hizmete adadı. 24 Ekim 1970'te, yedi gün dua ve orucun sonunda Kutsal Ruh'la doldu. O günden sonra dua hayatının merkezi oldu.",
+          "Uganda'daki Makerere Üniversitesi'nden organik kimya doktorasıyla Yaoundé Üniversitesi'nde ders verdi ve profesör oldu. Yaklaşık yüz tez ve bitirme çalışmasına danışmanlık yaptı; 2005'te Büyük Britanya'daki Durham Üniversitesi, tüm çalışmaları için kendisine Bilim Doktoru unvanı verdi.",
+          "12 Mayıs 1975'te Yaoundé'de Christian Missionary Fellowship International'ı kurdu: can kazanmak, mürit yetiştirmek, kiliseler dikmek ve misyoner göndermek için bir hareket. Kamerun'da 700'den fazla, altı kıtada 70'ten fazla ulusta 500'den fazla misyon yolculuğu yaptı.",
+          "Her gün Tanrı ile uzun saatler yalnız kaldı, birçok dua seferi, kuşatması ve yürüyüşü yönetti, sık sık oruç tuttu. Dua, oruç, kutsallık, müritlik ve misyon üzerine, birçok dilde okunan 150'den fazla kitap yazdı.",
+          "Çocuklara hizmet eden eşi Prisca Zei Fomum ile Müjde işine katılan yedi çocukları oldu. Gelirlerinin büyük kısmını Müjde'ye verebilmek için birlikte sade bir yaşam sürdüler.",
+          "14 Mart 2009'da Rab'bin yanına gitti ve 21 Mart'ta Yaoundé'de defnedildi. Kurduğu iş uluslar arasında sürüyor."
+        ]
+      },
+      "leader": {
+        "name": "Theodore Andoseh",
+        "line": "2009'dan beri CMFI'nin önderi",
+        "facts": [
+          "dikilen kilise",
+          "Nijerya'da geçen yıl",
+          "CMFI'yi yönetiyor"
+        ],
+        "dates": [
+          "Prof. Fomum'un vaazıyla hayatını İsa Mesih'e verdi.",
+          "Yaoundé'de piskopos olarak kutsandı.",
+          "Eşi Adela ile birlikte Nijerya'ya misyoner olarak gönderildi.",
+          "CMFI'nin önderliğini üstlendi.",
+          "3. Dünya Kongresi'nin mesajlarını 93 ulustan üyelere ulaştırdı."
+        ],
+        "story": [
+          "Theodore Andoseh, 1978'de Prof. Zacharias Tanee Fomum'un vaazını dinleyerek hayatını İsa Mesih'e verdi; Fomum onun ruhsal babası oldu ve onu mürit olarak yetiştirdi.",
+          "Önce onun yanında hizmet etti: Yaoundé Üniversitesi'nde laboratuvar asistanı, sonra kişisel asistanı ve özel sekreteri olarak. Bu yıllarda ilk uyanış broşürünü, “Tanrı işitmek isteyen insanla konuşur”u yayımladı ve Yaoundé'deki ilk dua zincirini başlattı.",
+          "Ulusal bir misyoner olarak Kamerun'da elliden fazla kilise dikti. 1989'da Yaoundé'de piskopos olarak kutsandı.",
+          "1994'te eşi Adela ile birlikte misyoner olarak Nijerya'ya gitti. Orada on dört yıl hizmet ettiler.",
+          "Prof. Fomum'un Rab'bin yanına gittiği 2009'dan beri CMFI'yi uluslar arasında yönetiyor. Aralık 2019'da Bertoua yakınlarındaki Koume'de, üçüncü Dünya Kongresi'nin mesajlarını 93 ulustan üyelere iletti. Aynı zamanda Tanrı'ya hizmet etme ve Kilise'yi inşa etme konusunda birkaç kitabın yazarı."
+        ]
+      }
+    }
+  },
+  "prayer": {
+    "presence": {
+      "anyToday(plural, param=n)": {
+        "one": "{n} kardeş bugün zaten dua etti",
+        "other": "{n} kardeş bugün zaten dua etti"
+      },
+      "today(plural, param=n)": {
+        "one": "{n} kardeş bugün bu inziva zamanında zaten dua etti",
+        "other": "{n} kardeş bugün bu inziva zamanında zaten dua etti"
+      },
+      "reminder(plural, param=n)": {
+        "one": "Her gün yaklaşık {n} kardeş {when} dua ediyor.",
+        "other": "Her gün yaklaşık {n} kardeş {when} dua ediyor."
+      },
+      "when(map)": {
+        "morning": "sabah",
+        "noon": "öğlen",
+        "evening": "akşam",
+        "night": "gece"
+      }
+    },
+    "moments(map)": {
+      "morning": "Sabah",
+      "noon": "Öğlen",
+      "evening": "Akşam",
+      "night": "Gece"
+    },
+    "retreatOf(map)": {
+      "morning": "Sabah inzivası",
+      "noon": "Öğle inzivası",
+      "evening": "Akşam inzivası",
+      "night": "Gece inzivası"
+    },
+    "hero": {
+      "now": "{retreat} · şimdi",
+      "title": "Rab ile\n15 dakika",
+      "preview(map)": {
+        "morning": "Şükret; gününü, işini ve ailenin her ferdini Rab'be adat…",
+        "noon": "Toplantın, önderlerin, listenden 5 kişi, uluslar…",
+        "evening": "Dua hayatın, hizmetin, birlikte çalıştığın kişiler…",
+        "night": "Hastalar, uluslar arasında Müjde, gece için korunma…"
+      },
+      "meta": "15 madde · her biri 1 dk",
+      "start": "Başla",
+      "allDone": "Günün 4 inziva zamanı tamamlandı. Tanrı yanıt versin!",
+      "doneNow": "{retreat} tamamlandı. Sıradaki: {next}"
+    },
+    "today": {
+      "toPray": "Dua edilecek",
+      "week(plural, param=n)": {
+        "zero": "Bu hafta inziva yok",
+        "one": "Bu hafta {n} inziva",
+        "other": "Bu hafta {n} inziva"
+      }
+    },
+    "routine": {
+      "title": "Günlük düzenin",
+      "count": "{done} / 4",
+      "days(plural, param=n)": {
+        "one": "7 günün {n} günü",
+        "other": "7 günün {n} günü"
+      },
+      "week": "Bu hafta {time}",
+      "done": "Tamam · 15 dk",
+      "now": "Şimdi · 15 dk",
+      "next": "Sırada · 15 dk",
+      "reminder": "Saat {time} hatırlatması",
+      "later(map)": {
+        "morning": "Sabah · 15 dk",
+        "noon": "Öğlen · 15 dk",
+        "evening": "Akşam · 15 dk",
+        "night": "Gece · 15 dk"
+      }
+    },
+    "together": "Birlikte dua ediyoruz",
+    "reminders": {
+      "title": "İnziva hatırlatmaları",
+      "intro": "Her inziva zamanında, yalnızca henüz yapılmadıysa bir hatırlatma.",
+      "off": "Kapalı",
+      "channel": "Dua inzivaları",
+      "body": "Rab ile 15 dakika."
+    },
+    "retreat": {
+      "title": "15 dakikalık inzivalar",
+      "hours(map)": {
+        "morning": "Uyandığında",
+        "noon": "Öğlen 12 ile 2 arası",
+        "evening": "Öğleden sonra geç saatlerde",
+        "night": "Uyumadan önce"
+      },
+      "reminderAt": "hatırlatma saat {time}",
+      "intro": "15 madde, her biri bir dakika; istersen hafif müzikle.",
+      "done": "Bugün tamamlandı",
+      "start": "Başla · 15 dk",
+      "selfPaced": "Kendi hızımda oku, zamanlayıcı yok",
+      "hints": {
+        "assembly": "Toplantın: {name}",
+        "assemblyMissing": "Profiline toplantını ekle",
+        "authorities": "Önderlerin: {names}",
+        "authoritiesMissing": "Daha fazla bölümünden ruhsal önderlerini ekle",
+        "list": "Listelerim · {list}",
+        "listEmpty": "\"{list}\" listen boş: isim ekle",
+        "nation": "Bugün: {name}",
+        "myCountry": "Ülken: {name}",
+        "hymn": "İlahileri aç"
+      }
+    },
+    "session": {
+      "point": "Madde {n} / 15",
+      "remaining": "kaldı",
+      "paused": "duraklatıldı",
+      "inYourList": "Listende · {list}",
+      "tomorrow": "Yarın, sonrakiler.",
+      "footer": "Ekran açık kalır · madde başına bir dakika",
+      "previous": "Önceki madde",
+      "next": "Sonraki madde",
+      "pause": "Duraklat",
+      "resume": "Devam et",
+      "finish": "İnzivayı bitir",
+      "quitTitle": "İnziva durdurulsun mu?",
+      "quitText": "Gününe sayılmayacak.",
+      "quit": "Durdur",
+      "keepPraying": "Dua etmeye devam et",
+      "voiceOff": "Sesli oku",
+      "voiceOn": "Sesli okunuyor",
+      "musicOff": "Fon müziği",
+      "musicOn": "Fon müziği açık"
+    },
+    "done": {
+      "title": "{retreat} bitti",
+      "text": "Rab ile 15 dakika.\nDualarının her birini duydu.",
+      "report": "Raporuna eklendi",
+      "reportDetail": "Yalnız dua: +{added} dk · bugün {total} dk",
+      "undo": "Geri al",
+      "undone": "İnziva gününden kaldırıldı.",
+      "today": "Bugün",
+      "count(plural, param=n)": {
+        "one": "4 inzivadan {n}",
+        "other": "4 inzivadan {n}"
+      },
+      "verse": "“Durmadan dua edin.”",
+      "reference": "1. Selanikliler 5:17",
+      "finish": "Bitir",
+      "hymn": "Bir ilahi söyle"
+    },
+    "topics": {
+      "title": "Cemaat konuları",
+      "all": "Tümünü gör",
+      "empty": "Şu anda konu yok. Önderler sonrakileri burada yayımlayacak.",
+      "categories(map)": {
+        "church": "Kilise",
+        "nations": "Uluslar",
+        "sick": "Hastalar",
+        "event": "Etkinlik",
+        "fasting": "Oruç",
+        "other": "Konu"
+      },
+      "until": "{date} tarihine kadar",
+      "archive": "Geçmiş konular",
+      "archiveEmpty": "Geçmiş konu yok.",
+      "current": "Şu anda",
+      "documentSize": "{kb} KB",
+      "download": "PDF'yi indir",
+      "noDocument": "PDF yok",
+      "openDocument": "PDF'yi aç"
+    },
+    "lists": {
+      "title": "Dua listelerim",
+      "private": "Yalnızca sana özel",
+      "names(map)": {
+        "unbelievers": "Henüz iman etmemiş olanlar",
+        "believers": "İmanlılar",
+        "backsliders": "Gerileyenler",
+        "coworkers": "Birlikte çalıştıkların"
+      },
+      "uses(map)": {
+        "unbelievers": "Öğle inzivası her gün bu listeden sırayla 10 kişi için dua eder (5 + 5).",
+        "believers": "Öğle inzivası her gün bu listeden sırayla 5 kişi için dua eder.",
+        "backsliders": "Öğle inzivası her gün bu listeden sırayla 5 kişi için dua eder.",
+        "coworkers": "Akşam inzivası her gün birlikte çalıştıklarından sırayla 10 kişi için dua eder (5 + 5)."
+      },
+      "privateNote": "Yalnızca sen görebilirsin.",
+      "count(plural, param=n)": {
+        "zero": "Kimse yok",
+        "one": "{n} kişi",
+        "other": "{n} kişi"
+      },
+      "empty": "Henüz kimse yok. Dua ettiğin kişileri ekle.",
+      "add": "Kişi ekle",
+      "prayedToday": "Bugün",
+      "next": "Sırada",
+      "answeredTitle(map)": {
+        "unbelievers": "Rab'be iman etti",
+        "believers": "Yanıtlanan dualar",
+        "backsliders": "Rab'be geri döndü",
+        "coworkers": "Yanıtlanan dualar"
+      },
+      "answeredOn": {
+        "unbelievers": "{date} tarihinde Rab'be iman etti",
+        "believers": "{date} tarihinde yanıtlandı",
+        "backsliders": "{date} tarihinde geri döndü",
+        "coworkers": "{date} tarihinde yanıtlandı"
+      },
+      "markAnswered(map)": {
+        "unbelievers": "Rab'be iman etti!",
+        "believers": "Dua yanıtlandı",
+        "backsliders": "Rab'be geri döndü!",
+        "coworkers": "Dua yanıtlandı"
+      },
+      "answeredToast": "Tanrı'ya övgüler olsun!",
+      "putBack": "Listeye geri koy",
+      "answeredBanner(plural, param=n)": {
+        "one": "Bu ay {n} dua yanıtlandı",
+        "other": "Bu ay {n} dua yanıtlandı"
+      },
+      "lastAnswered": "{name}: {what}",
+      "sheet": {
+        "addTitle": "Kişi ekle",
+        "editTitle": "Düzenle",
+        "name": "Ad",
+        "namePlaceholder": "Paul M.",
+        "note": "Not",
+        "notePlaceholder": "İş arkadaşı, komşu, kuzen…",
+        "list": "Liste",
+        "save": "Kaydet",
+        "remove": "Listeden çıkar",
+        "removeTitle": "{name} çıkarılsın mı?",
+        "removeText": "İnzivalarında artık bu kişi için dua etmeyeceksin."
+      },
+      "addShort": "Ekle"
+    },
+    "importunity": {
+      "title": "Israrlı dua konuları",
+      "newTopic": "Yeni konu",
+      "intro": "Yanıt gelene dek yılmadan Rab'bin önüne getirdiğin bir konu. Bir ilan sayısı belirle ve kardeşlerini seninle dua etmeye davet et.",
+      "invitedBy": "{name} seni dua etmeye çağırıyor",
+      "join": "Seninle dua edeceğim",
+      "decline": "Şimdi değil",
+      "joined": "Artık bu konu için dua ediyorsun.",
+      "progress": "{total} / {goal}",
+      "total(plural, param=n)": {
+        "one": "{count} ilan",
+        "other": "{count} ilan"
+      },
+      "reached": "Hedefe ulaşıldı!",
+      "closed": "Kapandı",
+      "participants(plural, param=n)": {
+        "one": "{n} kişi dua ediyor",
+        "other": "{n} kişi dua ediyor"
+      },
+      "mine": "Sen: {n}",
+      "tapHint": "Her ilanda dokun",
+      "addMany": "Elle ayarla",
+      "addManyTitle": "Kaç ilan yaptın?",
+      "addManyLabel": "İlanlarım",
+      "add": "Ekle",
+      "pending(plural, param=n)": {
+        "one": "{n} gönderilmeyi bekliyor",
+        "other": "{n} gönderilmeyi bekliyor"
+      },
+      "invite": "Davet et",
+      "members": "Dua edenler",
+      "waiting(plural, param=n)": {
+        "one": "{n} davet bekliyor",
+        "other": "{n} davet bekliyor"
+      },
+      "edit": "Düzenle",
+      "close": "Konuyu kapat",
+      "reopen": "Konuyu yeniden aç",
+      "delete": "Konuyu sil",
+      "deleteTitle": "Bu konu silinsin mi?",
+      "deleteText": "Seninle dua eden herkes için kaybolur.",
+      "leave": "Bu konudan ayrıl",
+      "leaveTitle": "Bu konudan ayrılasın mı?",
+      "leaveText": "İlanların toplamda kalır.",
+      "form": {
+        "newTitle": "Yeni ısrarlı dua konusu",
+        "editTitle": "Konuyu düzenle",
+        "subject": "Konu",
+        "subjectPlaceholder": "Rab, Paul'ü kurtar",
+        "description": "Ayrıntılar",
+        "descriptionPlaceholder": "Kim için, neden…",
+        "goal": "Hedef",
+        "goalHint": "Birlikte ulaşılacak ilan sayısı. Hedefsiz saymak için boş bırak.",
+        "goalPlaceholder": "10.000",
+        "create": "Oluştur",
+        "save": "Kaydet"
+      },
+      "inviteSheet": {
+        "title": "Dua etmeye davet et",
+        "family": "Ruhsal ailem",
+        "familyText(plural, param=n)": {
+          "one": "{name} ve müritleri: {n} kişi",
+          "other": "{name} ve müritleri: {n} kişi"
+        },
+        "familyMissing": "Ruhsal aileni davet etmek için Ruhsal önderlerim bölümünde mürit yetiştireni bağla.",
+        "byUsername": "Kullanıcı adıyla",
+        "usernameLabel": "Kullanıcı adı",
+        "addUsername": "Ekle",
+        "send": "Davetleri gönder",
+        "sent(plural, param=n)": {
+          "zero": "Zaten davet edilmişlerdi.",
+          "one": "{n} davet gönderildi",
+          "other": "{n} davet gönderildi"
+        }
+      },
+      "eyebrow": "Israrlı dua konusu",
+      "proclaim": "İlan et",
+      "timer": "Duamı zamanla",
+      "timeLabel": "Bu konu için dua süresi",
+      "mineTime": "Sen: {n} · {time} dua",
+      "timerNote": "Süre, raporundaki \"Kişisel dua\" öğesine eklenir.",
+      "minusOne": "Bir ilanı çıkar",
+      "set": "Kaydet"
+    },
+    "free": {
+      "title": "Kişisel dua",
+      "text": "İnziva yok: süren “Kişisel dua”ya sayılır.",
+      "start": "Zamanla",
+      "running": "Kişisel dua sürüyor"
+    }
+  },
+  "sending": {
+    "title": "Önderlerime gönder",
+    "moreOff": "Kapalı",
+    "intro": "Seçtiğin saatte CMFI Connect o döneme ait raporunu hazırlar. Yalnızca ruhsal önderlerine göndermen kalır.",
+    "enabled": "Beni düzenli olarak hazırla",
+    "rhythm": "Sıklık",
+    "weekly": "Her hafta",
+    "biweekly": "2 haftada bir",
+    "monthly": "Her ay",
+    "day": "Gün",
+    "monthlyDay": "Her ayın 1'inde, yeni biten ay için",
+    "time": "Saat",
+    "recipients": "Alıcılar",
+    "noAuthorities": "Önce ruhsal önderlerini ekle.",
+    "addAuthorities": "Önderlerimi ekle",
+    "viaWhatsApp": "WhatsApp ile",
+    "viaEmail": "E-posta ile",
+    "viaBoth": "WhatsApp ya da e-posta ile",
+    "viaShare": "Paylaşarak",
+    "next": "Sonraki: {date}",
+    "prepareNow": "Şimdi hazırla",
+    "history": "Son gönderilenler",
+    "notificationTitle": "Raporun hazır",
+    "notificationBody": "Önderlerine tek dokunuşla gönder.",
+    "channel": "Rapor gönderimi",
+    "readyTitle": "Raporun hazır",
+    "preview": "Mesaj önizlemesi",
+    "greeting": "Merhaba {name},",
+    "whatsApp": "WhatsApp",
+    "email": "E-posta",
+    "sharePdf": "PDF'yi paylaş",
+    "shareText": "Metni paylaş",
+    "sent": "Gönderildi",
+    "shared": "Paylaşıldı",
+    "noRecipients": "Ayarlardan alıcılarını seç ya da PDF'yi paylaş.",
+    "settings": "Ayarlar",
+    "permissionDenied": "Doğru zamanda haberdar olmak için bildirimlere izin ver.",
+    "inApp": "Uygulamada gönder",
+    "viaApp": "Uygulamada",
+    "inAppSent": "{name} kişisine uygulamada gönderildi",
+    "inAppUnavailable": "{name} şimdilik uygulamada alamıyor.",
+    "inAppHistory": "Uygulamada gönderilenler",
+    "replied": "Yanıtlandı",
+    "seen": "Okundu",
+    "formerAuthority": "Eski önder",
+    "theirReply": "“{text}”"
+  },
+  "streak": {
+    "title(plural, param=n)": {
+      "one": "Üst üste {n} gün!",
+      "other": "Üst üste {n} gün!"
+    },
+    "cardDays(plural, param=n)": {
+      "one": "Tanrı ile geçen gün",
+      "other": "Tanrı ile geçen gün"
+    },
+    "lines": {
+      "week": "Bir hafta boyunca her gün Rab ile. Aferin, böyle devam et!",
+      "month": "Bir ay bağlılık! Her gün ektiklerin meyve verir.",
+      "hundred": "Tanrı ile yüz gün! Sebatın güzel bir tanıklık.",
+      "year": "Tanrı ile koca bir yıl! Bağlılığın için O'na övgüler olsun."
+    },
+    "share": "Paylaş",
+    "close": "Devam"
+  },
+  "shortcuts": {
+    "today": "Raporumu doldur",
+    "hymns": "İlahiler",
+    "retreat": "Şimdiki inziva"
+  },
+  "blocking": {
+    "report": "Bildir",
+    "block": "{name} kişisini engelle",
+    "blockTitle": "{name} engellensin mi?",
+    "blockText": "Artık {name} kişisinden davet almayacaksın. Bu davet kaldırılır.",
+    "blockAction": "Engelle",
+    "blocked": "{name} artık seni davet edemez.",
+    "reportTitle": "Bu daveti bildir",
+    "reportText": "Neyin yanlış olduğunu bize söyle: cemaatin önderleri ilgilenecek.",
+    "reasons": {
+      "spam": "İstenmeyen",
+      "offensive": "Şok edici ya da saldırgan içerik",
+      "other": "Diğer"
+    },
+    "comment": "Yorum",
+    "commentHint": "Önderlerin bilmesi gereken",
+    "send": "Bildirimi gönder",
+    "reported": "Teşekkürler, önderler ilgilenecek.",
+    "listTitle": "Engellenen üyeler",
+    "intro": "Dua davetleri artık sana ulaşmıyor.",
+    "empty": "Kimseyi engellemedin.",
+    "unblock": "Engeli kaldır",
+    "unblocked": "{name} seni yeniden davet edebilir."
+  },
+  "verses": {
+    "title": "Günün ayeti",
+    "share": "Ayeti paylaş",
+    "shareImage": "Görseli paylaş",
+    "shareText": "Metni paylaş",
+    "background": "Arka plan",
+    "photos": "Görseller",
+    "colors": "Renkler",
+    "photoN": "Görsel {n}",
+    "colorN": "Renk {n}",
+    "ownPhoto": "Senin fotoğrafın",
+    "youversionImages": "YouVersion görselleri",
+    "youversionImage": "YouVersion görseli",
+    "youversionImageN": "YouVersion görseli {n}",
+    "style": "Stil",
+    "styleQuote": "Alıntı",
+    "styleCard": "Kart"
+  },
+  "bibleStudy": {
+    "study": "İncele",
+    "studyOf": "İnceleme · {passage}",
+    "dictionary": "Sözlük",
+    "original": "Grekçe ve İbranice",
+    "dictionaryTitle": "Kutsal Kitap sözlüğü",
+    "dictionaryHint": "Bir kişi, bir yer, bir kelime…",
+    "dictionaryTip": "Kutsal Kitap'tan bir kişi, bir yer ya da bir kelime ara: İbrahim, Yeruşalim, lütuf…",
+    "dictionaryNone": "Sözlükte “{query}” için hiçbir şey yok.",
+    "dictionaryOf": "Kutsal Kitap sözlüğü: “{word}”",
+    "noEntries": "Sözlükte bu ayetlerle ilgili bir madde yok.",
+    "inEnglish": "Maddeler şimdilik İngilizce.",
+    "dictionarySource": "Easton's Bible Dictionary (1897, kamu malı), Theographic Bible Metadata aracılığıyla (CC BY-SA 4.0)",
+    "hebrew": "İbranice",
+    "greek": "Grekçe",
+    "verseIn": "Ayet {n} · {language}",
+    "noOriginal": "Bu ayet için özgün metin yok.",
+    "tapWord": "Anlamını görmek için bir kelimeye dokun.",
+    "glossesInEnglish": "Kelimesi kelimesine çeviri ve tanımlar İngilizce.",
+    "originalSource": "Özgün metin ve dilbilgisi çözümlemesi: Berean Interlinear Bible (kamu malı)",
+    "strong": "Strong {number}",
+    "lexiconMissing": "Sözlükte bu kelime için bir madde yok.",
+    "lexiconSource": "Sözlük: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)"
+  },
+  "bible": {
+    "title": "Kutsal Kitap",
+    "books": "Kitaplar",
+    "oldTestament": "Eski Antlaşma",
+    "newTestament": "Yeni Antlaşma",
+    "chapters(plural, param=n)": {
+      "one": "{n} bölüm",
+      "other": "{n} bölüm"
+    },
+    "chapter": "Bölüm {n}",
+    "version": "Çeviri",
+    "versions": "Kutsal Kitap çevirisi",
+    "search": "Kutsal Kitap'ta ara",
+    "searchHint": "Bir sözcük ya da \"Yuhanna 3:16\"",
+    "searchTip": "Bir sözcük ara (\"sevgi\") ya da doğrudan bir bölüme git (\"Mezmur 23\", \"Yuhanna 3:16\").",
+    "searchNone": "Bu sözcükleri içeren ayet yok.",
+    "searchCount(plural, param=n)": {
+      "one": "{n} ayet",
+      "other": "{n} ayet"
+    },
+    "searchLimit": "İlk {n} ayet",
+    "searchNeedsDownload": "Tüm Kutsal Kitap'ta sözcük aramak için indir. Bir bölüm yazmak şimdiden mümkün: \"Yuhanna 3:16\".",
+    "searchThemes": "Bu konuda",
+    "searchWords": "Bu kelimelerle",
+    "searchThemesAll": "Tümünü gör",
+    "open": "{reference} bölümünü aç",
+    "previous": "Önceki bölüm",
+    "next": "Sonraki bölüm",
+    "markRead": "Bu bölümü okudum",
+    "markedRead": "Bugün okundu",
+    "markReadHint": "Raporundaki \"Kutsal Kitap okuma\" öğesine 1 bölüm ekler.",
+    "addedToReport(plural, param=n)": {
+      "one": "Rapor: bugün {n} bölüm okundu",
+      "other": "Rapor: bugün {n} bölüm okundu"
+    },
+    "removedFromReport": "Raporundan çıkarıldı",
+    "noReadingItem": "Raporunda \"Kutsal Kitap okuma\" öğesi yok.",
+    "download": "Bu Kutsal Kitap'ı indir",
+    "downloadHelp": "Yaklaşık {size} MB; ağ olmadan okumak ve aramak için.",
+    "downloading": "İndiriliyor… %{percent}",
+    "downloaded": "Telefonunda",
+    "downloadDone": "{version} telefonunda",
+    "removeDownload": "Telefondan kaldır",
+    "removeDownloadTitle": "{version} telefonundan kaldırılsın mı?",
+    "removeDownloadText": "Daha önce okuduğun bölümler çevrimdışı erişilebilir kalır.",
+    "offline": "Bu bölüm henüz telefonunda değil. Yeniden çevrimiçi ol ya da ağ olmadan okumak için bu Kutsal Kitap'ı indir.",
+    "notInVersion": "Bu bölüm bu çeviride yok.",
+    "marks": "Ayetlerim",
+    "favorites": "Kaydedilenler",
+    "highlights": "Vurgulananlar",
+    "noFavorites": "Burada bulmak için bir ayete dokun, sonra “Ayetlerime kaydet”e dokun.",
+    "noHighlights": "Vurgulamak için bir ayete, sonra bir renge dokun.",
+    "tapHint": "Vurgulamak, kaydetmek, kopyalamak ya da paylaşmak için bir ayete dokun.",
+    "highlight": "{color} ile vurgula",
+    "colors": {
+      "yellow": "sarı",
+      "green": "yeşil",
+      "blue": "mavi",
+      "pink": "pembe"
+    },
+    "removeHighlight": "Rengi kaldır",
+    "addFavorite": "Ayetlerime kaydet",
+    "removeFavorite": "Ayetlerimden çıkar",
+    "favoriteAdded": "Ayetlerime kaydedildi",
+    "favoriteRemoved": "Ayetlerimden çıkarıldı",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "share": "Paylaş",
+    "closeSelection": "Seçimi kapat",
+    "markChapter": "Bu bölüme yer imi koy",
+    "unmarkChapter": "Yer imini kaldır",
+    "bookmarkSet": "Yer imi {place} konumuna konuldu",
+    "bookmarkRemoved": "Yer imi kaldırıldı",
+    "bookmark": "Yer imi",
+    "backToBookmark": "{place} konumuna dön",
+    "display": "Görünüm",
+    "jesusInRed": "İsa'nın sözleri kırmızı",
+    "jesusInRedHelp": "Bunları işaretleyen çevirilerde",
+    "remove": "Kaldır",
+    "readInBible": "Kutsal Kitap'ta oku",
+    "concordance": "Konkordans",
+    "concordanceOf": "“{word}” konkordansı",
+    "concordanceHint": "Kutsal Kitap'tan bir sözcük",
+    "concordanceTip": "Bir sözcük yaz: konkordans, geçtiği her ayeti kitap kitap gösterir.",
+    "concordanceNeedsDownload": "Konkordans tüm Kutsal Kitap'ı tarar: önce indir.",
+    "concordanceNone": "Bu sözcük bu Kutsal Kitap'ta yok.",
+    "exactWord": "Bu sözcük",
+    "startsWith": "Şununla başlayan…",
+    "occurrences(plural, param=n)": {
+      "one": "geçiş",
+      "other": "geçiş"
+    },
+    "inVerses(plural, param=n)": {
+      "one": "{n} ayette",
+      "other": "{n} ayette"
+    },
+    "spread": "Bu sözcüğün geçtiği yerler",
+    "forms": "Bulunan biçimler",
+    "bookCount": "{book}: {n}",
+    "allBooks": "Tüm kitaplar",
+    "pickWord": "Bir sözcük seç",
+    "pickWordHelp": "Konkordans, sözcüğün geçtiği her ayeti gösterir.",
+    "more": "Diğer seçenekler",
+    "crossReferences": "Çapraz referanslar",
+    "crossReferencesOf": "Çapraz referanslar · {passage}",
+    "noCrossReferences": "Bu bölüm için çapraz referans yok.",
+    "crossReferencesSource": "Kaynak: OpenBible.info (CC-BY)",
+    "readOn": "{site} sitesinde oku (telif hakkı olan metin)",
+    "listen": {
+      "chapter": "Bu bölümü dinle",
+      "families": {
+        "pentateuch": "Yasa Kitapları",
+        "historical": "Tarih Kitapları",
+        "poetic": "Şiir Kitapları",
+        "prophets": "Peygamberler",
+        "gospels": "İnciller",
+        "apostolic": "Elçilerin İşleri ve Mektuplar",
+        "revelation": "Vahiy"
+      },
+      "back15": "15 saniye geri",
+      "forward15": "15 saniye ileri",
+      "previousChapter": "Önceki bölüm",
+      "nextChapter": "Sonraki bölüm",
+      "play": "Oynat",
+      "pause": "Duraklat",
+      "creditHint": "Trésorsonore sitesini aç",
+      "progress": "Bölüm ilerlemesi",
+      "progressValue": "{position} / {duration}",
+      "minutes": "{m} dk {s} sn",
+      "hours": "{h} sa {m} dk {s} sn",
+      "cover": "{book} {chapter}",
+      "collapse": "Daralt",
+      "more": "Diğer seçenekler",
+      "share": "Paylaş",
+      "shared": "{reference} · Trésorsonore",
+      "choose": "Kitabı ve bölümü seç",
+      "source": "LSG · Trésorsonore",
+      "sourceVoice": "LSG · Yalnız ses",
+      "variants": "Kayıt",
+      "variantMain": "Ana sürüm",
+      "variantVoice": "Yalnız ses",
+      "read": "Oku",
+      "voiceChip": "Trésorsonore",
+      "voiceInfo": "Trésorsonore sesi Louis Segond 1910 çevirisini okur.",
+      "music": "Fon müziği",
+      "noMusic": "Müzik yok",
+      "musicLow": "Düşük",
+      "musicMedium": "Orta",
+      "musicHigh": "Yüksek",
+      "previousMusic": "Önceki müzik",
+      "nextMusic": "Sonraki müzik",
+      "musicLevel": "Müzik sesi",
+      "speedShort": "×{speed}",
+      "speed": "Hız ×{speed}",
+      "repeat": "Bölümü tekrarla",
+      "sleepTimer": "Uyku zamanlayıcısı",
+      "sleepIn(plural, param=n)": {
+        "one": "{n} dk sonra",
+        "other": "{n} dk sonra"
+      },
+      "sleepAtEnd": "Bölümün sonunda",
+      "sleepOff": "İptal",
+      "sleepUntil": "{time} saatinde durur",
+      "sleepAfterThis": "Bölümün sonunda durur",
+      "offline": "Ağ yok",
+      "offlineText": "Bu bölüm henüz telefonunda değil.",
+      "phoneVoice": "Telefonun sesiyle dinle",
+      "fromStart": "Trésorsonore bölümü baştan okur.",
+      "fromChapter": "Bölümü dinle",
+      "stopMusic": "Müziği durdur",
+      "open": "Oynatıcıyı aç",
+      "pill": "Dinleme ve bölümler",
+      "titleShort": "{place} · {version}",
+      "downloadBook": "Kitabı indir",
+      "downloadAsk": "{book} indirilsin mi ({size})?",
+      "downloadText": "Ağ olmadan dinlemek için. Ayarlar › Depolama bölümünden kaldırabilirsin.",
+      "download": "İndir",
+      "downloading": "Kitap indiriliyor · {percent}",
+      "cancelDownload": "İndirmeyi iptal et",
+      "downloaded": "{book} telefonunda.",
+      "downloadStopped": "İndirme durdu. Tamamlanan bölümler telefonunda kalır; devam edebilirsin.",
+      "sizeMb": "{n} MB",
+      "storage": {
+        "title": "İndirilen sesli Kutsal Kitap",
+        "empty": "İndirilen kitap yok",
+        "emptyText": "Ağ olmadan dinlemek için dinleme ekranından (⋯) bir kitap indir.",
+        "total": "Toplam: {size}",
+        "row": "{book} · {size}",
+        "options": "{book} için seçenekler",
+        "delete": "Sil",
+        "deleteAsk": "{book} silinsin mi?",
+        "deleteText": "Yeniden indirebilirsin.",
+        "resume": "Devam et",
+        "partial": "Tam indirilmedi"
+      }
+    },
+    "listeningAt": "{place} · ayet {verse}",
+    "stopListening": "Okumayı durdur",
+    "note": "Not",
+    "noteOpen": "Notu göster",
+    "studyHome": {
+      "title": "İnceleme",
+      "eyebrow": "Kutsal Kitap · {version}",
+      "edit": "Düzenle",
+      "done": "Tamam",
+      "editHint": "Bir bölümü gizlemek ya da geri getirmek için göze dokun.",
+      "hidden": "Gizli bölümler: {n}",
+      "hide": "“{section}” bölümünü gizle",
+      "show": "“{section}” bölümünü göster",
+      "back": "İncelemeye dön",
+      "resume": "Okumana devam et",
+      "read": "Oku",
+      "listen": "Dinle",
+      "library": "Kitaplığım",
+      "highlights": "Vurgular",
+      "favorites": "Favoriler",
+      "tags": "Etiketler",
+      "toReview": "Tekrar edilecek",
+      "plan": "Planım",
+      "planStart": "Bir okuma planı başlat",
+      "planStartText": "Kutsal Kitap kendi hızında, her gün.",
+      "planToday": "Bugün: {reading}",
+      "planDone": "Bugünün okuması tamam",
+      "explore": "Derinleş",
+      "search": "Ara",
+      "searchText": "Bir bölüm ya da sözcükler",
+      "concordance": "Konkordans",
+      "concordanceText": "Tüm Kutsal Kitap'ta bir sözcük",
+      "meditation": "Tefekkür",
+      "meditationText": "Günün ayeti üzerine tefekkür",
+      "versions": "Çeviriler",
+      "versionsText": "Kutsal Kitap'ını seç",
+      "offline": "Çevrimdışı",
+      "offlineText": "Bu Kutsal Kitap'ı sakla",
+      "offlineDone": "Bu Kutsal Kitap saklandı",
+      "listenTitle": "Kutsal Kitap'ı dinle",
+      "listenChapter": "{place} bölümünü dinle",
+      "listenText": "Bölüm sesli okunur, sonra devamı gelir",
+      "memory": "Ezberle",
+      "memoryDue": "Bugün tekrar edilecek: {n}",
+      "memoryUpToDate": "Tüm ayetlerin tekrar edildi.",
+      "review": "Tekrar et",
+      "memoryOpen": "Ayetlerimi gör"
+    },
+    "v2": {
+      "annotate": "Not al",
+      "study": "İncele",
+      "share": "Paylaş",
+      "note": "Not",
+      "tag": "Etiket",
+      "favorite": "Favori",
+      "unfavorite": "Favorilerden çıkar",
+      "memorize": "Ezberle",
+      "copy": "Kopyala",
+      "around": "Ayetin çevresi",
+      "compare": "Karşılaştır",
+      "references": "Referanslar",
+      "concordance": "Konkordans",
+      "image": "Görsel",
+      "text": "Metin",
+      "link": "Bağlantı",
+      "listenFrom": "Buradan itibaren dinle",
+      "seeNote": "Notu gör",
+      "seeTags": "Etiketleri gör",
+      "tabs": "Bu ayetlerle yapabileceklerin",
+      "editor": {
+        "title": "Notum",
+        "hint": "Bu bölümün sana ne söylediğini yaz…",
+        "saved": "Not kaydedildi",
+        "deleted": "Not silindi",
+        "saveFailed": "Not kaydedilemedi. Tekrar dene.",
+        "delete": "Notu sil",
+        "deleteTitle": "Bu not silinsin mi?",
+        "deleteText": "Telefonundan silinecek.",
+        "draftTitle": "Taslak saklansın mı?",
+        "saveDraft": "Kaydet",
+        "discard": "Kaydetmeden çık",
+        "keepWriting": "Yazmaya devam et",
+        "more": "Diğer seçenekler",
+        "quoteOffline": "Bölümün metni çevrimdışı kullanılamıyor.",
+        "invalidLink": "Bu bağlantı hiçbir bölüme çıkmıyor.",
+        "deleteFailed": "Not silinemedi. Tekrar dene."
+      },
+      "compareSheet": {
+        "title": "Karşılaştır · {passage}",
+        "choose": "Çevirileri seç",
+        "chooseTitle": "Karşılaştırılacak çeviriler",
+        "textOf": "{version} metni",
+        "download": "İndir",
+        "downloadTip": "{version} çevirisini indir",
+        "offline": "Henüz telefonunda değil.",
+        "error": "Bu metin yüklenemedi.",
+        "retry": "Tekrar dene",
+        "none": "Karşılaştırmak için çeviri seç.",
+        "empty": "Bu bölüm bu çeviride yok.",
+        "open": "{version} çevirisinde oku"
+      },
+      "tags": {
+        "title": "Etiketler",
+        "newTag": "Yeni etiket",
+        "add": "Ekle",
+        "empty": "Henüz etiket yok. Bir ayete dokun, sonra Etiket'e.",
+        "noVerses": "Bu etiketli ayet yok.",
+        "rename": "Yeniden adlandır",
+        "renameTitle": "Etiketi yeniden adlandır",
+        "delete": "Sil",
+        "deleteTitle": "Bu etiket silinsin mi?",
+        "deleteText": "Ayetler yalnızca etiketi kaybeder.",
+        "more": "{name} etiketi için seçenekler",
+        "mergeTitle": "İki etiket birleştirilsin mi?",
+        "mergeText": "\"{name}\" zaten var. İki etiketin ayetleri birleştirilecek.",
+        "merge": "Birleştir",
+        "offline": "Metin çevrimdışı kullanılamıyor"
+      },
+      "aroundPage": {
+        "title": "{passage} çevresi",
+        "readWhole": "Tüm bölümü oku",
+        "versions": "Diğer çevirilerde",
+        "noteHintVerse": "Bu ayetin sana ne söylediğini yaz…",
+        "noteHintPassage": "Bu bölümün sana ne söylediğini yaz…",
+        "tags": "Etiketlerim",
+        "seeAll(plural, param=n)": {
+          "one": "{n} referansı gör",
+          "other": "{n} referansın tümünü gör"
+        },
+        "review": "Tekrar et",
+        "learn": "Ezberle"
+      }
+    }
+  },
+  "profilePhoto": {
+    "title": "Profil fotoğrafı",
+    "add": "Profil fotoğrafı ekle",
+    "change": "Profil fotoğrafını değiştir",
+    "seenBy": "Diğer üyeler, adının geçtiği her yerde onu görür.",
+    "camera": "Fotoğraf çek",
+    "gallery": "Galeriden seç",
+    "remove": "Fotoğrafı kaldır",
+    "cropTitle": "Fotoğrafını kırp",
+    "cropHint": "Fotoğrafı parmaklarınla kaydır ve büyüt.",
+    "use": "Bu fotoğrafı kullan",
+    "unreadable": "Bu görsel açılamıyor. Başka birini seç.",
+    "saved": "Profil fotoğrafın kaydedildi.",
+    "removed": "Profil fotoğrafın kaldırıldı."
+  },
+  "disciples": {
+    "title": "Müritlerim",
+    "empty": "Henüz mürit yok",
+    "emptyText": "Bir üye seni mürit yetiştireni ya da önderi olarak seçip isteğini kabul ettiğinde burada görünür.",
+    "count(plural, param=n)": {
+      "one": "{n} mürit",
+      "other": "{n} mürit"
+    },
+    "notShared": "Raporlarını paylaşmıyor",
+    "roleMaker": "Onun mürit yetiştireni sensin",
+    "roleAuthority": "Onun önderlerinden birisin",
+    "dayGoals": "Hedefler %{percent}",
+    "dayItems": "{total} öğenin {filled} tanesi · %{percent}",
+    "older": "Önceki 30 günü gör",
+    "noReports": "Bu dönemde rapor yok.",
+    "searchHint": "Ad ya da kullanıcı adı",
+    "noMatch": "“{search}” ile eşleşen mürit yok.",
+    "filter": "Tarihe göre süz",
+    "filterPick": "Bir dönem seç",
+    "filterTooLong": "En fazla 92 gün seç.",
+    "filterClear": "Süzgeci temizle",
+    "overdueTitle": "Hatırlatılacak · {n}",
+    "upToDateTitle": "Herkes güncel",
+    "upToDate": "Tüm müritlerin raporunu yakın zamanda doldurdu.",
+    "daysShort": "{n} g",
+    "never": "Henüz rapor yok",
+    "since": "{days} süredir hiçbir şey yok",
+    "remind": "Hatırlat",
+    "reminded": "Hatırlatıldı",
+    "remindAll": "Hepsine hatırlat",
+    "remindSent": "Gönderilen hatırlatmalar: {n}",
+    "remindNone": "Bugün zaten hatırlatıldı.",
+    "showAll": "Diğer {n} kişiyi gör",
+    "showLess": "Daha az gör",
+    "overdueHidden": "{n} kişi raporlarını paylaşmıyor: onlar hakkında bir şey bilinmiyor.",
+    "toSee": "Bakılacak",
+    "lastToday": "Rapor bugün dolduruldu",
+    "lastYesterday": "Rapor dün dolduruldu",
+    "lastAgo(plural, param=n)": {
+      "one": "Son rapor {n} gün önce",
+      "other": "Son rapor {n} gün önce"
+    },
+    "presence(plural, param=n)": {
+      "zero": "Son 14 günde hiç gün doldurulmadı",
+      "one": "Son 14 günde {n} gün dolduruldu",
+      "other": "Son 14 günde {n} gün dolduruldu"
+    },
+    "threshold": "Raporsuz süre",
+    "thresholdLabel": "{days} raporsuz",
+    "thresholdDays(plural, param=n)": {
+      "one": "{n} gün",
+      "other": "{n} gün"
+    },
+    "monthTitle": "Son 30 gün",
+    "filledOf30(plural, param=n)": {
+      "zero": "30 günün hiçbiri doldurulmadı",
+      "one": "30 günün {n} günü dolduruldu",
+      "other": "30 günün {n} günü dolduruldu"
+    },
+    "streakDays(plural, param=n)": {
+      "one": "{n} günlük seri",
+      "other": "{n} günlük seri"
+    },
+    "withGoals": "{items} · hedefler %{percent}",
+    "noReportDay": "{date} · rapor yok",
+    "noReportDays(plural, param=n)": {
+      "one": "Raporsuz {n} gün",
+      "other": "Raporsuz {n} gün"
+    },
+    "finances": {
+      "title": "Ayın finansları",
+      "commitments": "Taahhütler: {list}",
+      "budget": "bütçe",
+      "tithe": "ondalık",
+      "offering": "bağış",
+      "separator": ", "
+    }
+  },
+  "weekStory": {
+    "title": "Tanrı ile haftan",
+    "range": "{from} – {to}",
+    "intro": "Bu hafta Rab ile yaşadıklarına bir bak.",
+    "tapHint": "İlerlemek için sağa, geri dönmek için sola dokun.",
+    "faithfulLead": "Sadıktın",
+    "emptyLead": "Yeni bir hafta seni bekliyor",
+    "days(plural, param=n)": {
+      "one": "{total} günün\n{n} günü",
+      "other": "{total} günün\n{n} günü"
+    },
+    "streak(plural, param=n)": {
+      "one": "Üst üste {n} gün",
+      "other": "Üst üste {n} gün"
+    },
+    "streakRecord(plural, param=n)": {
+      "one": "Üst üste {n} gün: rekorun!",
+      "other": "Üst üste {n} gün: rekorun!"
+    },
+    "emptyText": "Raporunu her gün doldur: gelecek haftan burada yazılacak.",
+    "prayerLead": "Dua ettin",
+    "retreats(plural, param=n)": {
+      "one": "{n} inziva",
+      "other": "{n} inziva"
+    },
+    "retreatsTime": "15 dakikalık · Rab ile {time}",
+    "faithfulMoment(plural, param=n)": {
+      "one": "En sadık olduğun zaman: {moment} ({n} kez)",
+      "other": "En sadık olduğun zaman: {moment} ({n} kez)"
+    },
+    "noRetreat": "Bu hafta inziva yok",
+    "noRetreatText": "Öğle inzivası seni bekliyor: Rab ile 15 dakika.",
+    "goalsLead": "Hedeflerin",
+    "goalsReached": "ortalama ulaşıldı",
+    "bestDay": "En iyi günün: {day} · {percent}",
+    "summaryTitle": "Tanrı ile haftam",
+    "statDays": "gün dolduruldu",
+    "statStreak(plural, param=n)": {
+      "one": "gün üst üste",
+      "other": "gün üst üste"
+    },
+    "statRetreats(plural, param=n)": {
+      "one": "inziva",
+      "other": "inziva"
+    },
+    "statGoals": "hedef",
+    "share": "Haftamı paylaş",
+    "homeText": "Bu haftaki bağlılığın, duan ve hedeflerin.",
+    "open": "Haftamı gör",
+    "notificationTitle": "Tanrı ile haftan hazır",
+    "notificationBody": "Bu haftaki bağlılığına bir bak ve paylaş.",
+    "channel": "Tanrı ile haftan",
+    "thisWeek": "Bu hafta",
+    "pastWeeks": "Geçmiş haftalar",
+    "weekOf": "{date} haftası",
+    "page": "{current} / {total}"
+  },
+  "yearStory": {
+    "title": "Tanrı ile yılın",
+    "since": "{date} tarihinden beri",
+    "intro": "Bu yıl Rab ile yaşadığın her şeye bir bak.",
+    "tapHint": "İlerlemek için sağa, geri dönmek için sola dokun.",
+    "page": "{current} / {total}",
+    "faithfulLead": "Sadıktın",
+    "days(plural, param=n)": {
+      "one": "{total} günün\n{n} günü",
+      "other": "{total} günün\n{n} günü"
+    },
+    "bestStreak(plural, param=n)": {
+      "one": "En uzun serin: {n} gün",
+      "other": "En uzun serin: üst üste {n} gün"
+    },
+    "faithfulMonth(plural, param=n)": {
+      "one": "En sadık olduğun ay: {month} ({n} gün)",
+      "other": "En sadık olduğun ay: {month} ({n} gün)"
+    },
+    "prayerLead": "Dua ettin",
+    "retreats(plural, param=n)": {
+      "one": "{n} inziva",
+      "other": "{n} inziva"
+    },
+    "retreatsTime": "15 dakikalık · Rab ile {time}",
+    "prayerAlone": "{time} kişisel dua",
+    "prayerAloneText": "Rab ile kişisel dua",
+    "faithfulMoment(plural, param=n)": {
+      "one": "En sadık olduğun zaman: {moment} ({n} kez)",
+      "other": "En sadık olduğun zaman: {moment} ({n} kez)"
+    },
+    "wordLead": "Sözü okudun",
+    "memoryLead": "Sözü yüreğine sakladın",
+    "chapters(plural, param=n)": {
+      "one": "{n} bölüm",
+      "other": "{n} bölüm"
+    },
+    "bibleShare": "Kutsal Kitap'ın %{percent}'i",
+    "wholeBible": "Tüm Kutsal Kitap kadar!",
+    "versesKnown(plural, param=n)": {
+      "one": "ayet ezberlendi",
+      "other": "ayet ezberlendi"
+    },
+    "versesLearning(plural, param=n)": {
+      "one": "ayet ezberleniyor",
+      "other": "ayet ezberleniyor"
+    },
+    "fastLead": "Oruç tuttun",
+    "fastDays(plural, param=n)": {
+      "one": "{n} gün",
+      "other": "{n} gün"
+    },
+    "fastText": "Rab'bin önünde oruç",
+    "fullFasts(plural, param=n)": {
+      "one": "gün tam oruç",
+      "other": "gün tam oruç"
+    },
+    "partialFasts(plural, param=n)": {
+      "one": "gün kısmi oruç",
+      "other": "gün kısmi oruç"
+    },
+    "goalsLead": "Hedeflerin",
+    "goalsReached": "ortalama ulaşıldı",
+    "bestMonth": "En iyi ayın: {month} · {percent}",
+    "yearWordLead": "Yılın sözün",
+    "yearWords": {
+      "faithfulness": "Sadakat",
+      "prayer": "Dua",
+      "word": "Söz",
+      "consecration": "Adanmışlık",
+      "perseverance": "Sebat",
+      "beginning": "Yeni bir başlangıç"
+    },
+    "yearWordGoals": "Hedeflerinin {percent} kadarına ulaşıldı",
+    "summaryTitle": "Tanrı ile yılım",
+    "statDays": "gün dolduruldu",
+    "statStreak(plural, param=n)": {
+      "one": "gün üst üste, rekorun",
+      "other": "gün üst üste, rekorun"
+    },
+    "statRetreats(plural, param=n)": {
+      "one": "inziva",
+      "other": "inziva"
+    },
+    "statPrayer": "kişisel dua",
+    "statChapters(plural, param=n)": {
+      "one": "bölüm okundu",
+      "other": "bölüm okundu"
+    },
+    "statFasts(plural, param=n)": {
+      "one": "gün oruç",
+      "other": "gün oruç"
+    },
+    "statGoals": "hedef",
+    "emptyText": "Raporunu her gün doldur: yılın burada yazılacak.",
+    "share": "Yılımı paylaş",
+    "homeText": "Bağlılığın, duan, Söz: {year} yılında Tanrı ile yaşadığın her şeye bir bak.",
+    "open": "Yılımı gör",
+    "notificationTitle": "Tanrı ile yılın hazır",
+    "notificationBody": "{year} yılında Rab ile yaşadığın her şeye bir bak ve paylaş.",
+    "channel": "Tanrı ile yılın",
+    "moreTitle": "Tanrı ile yılım",
+    "moreSoFar": "{year} şimdiye kadar",
+    "moreDone": "{year} yılının tamamı"
+  },
+  "seekFirst": {
+    "title": "Önce Tanrı'yı ara",
+    "verse": "Ama siz önce Tanrı'nın egemenliğini ve doğruluğunu arayın; bunların hepsi size ayrıca verilecek.",
+    "verseRef": "Matta 6:33",
+    "intro": "Her gün, seçtiğin uygulamalar günlük raporun kaydedilene kadar kapalı kalır. Gününe Tanrı ile başla; gerisi gelir.",
+    "enable": "Aç",
+    "apps": "Kapalı tutulacak uygulamalar",
+    "appsNone": "Uygulama seçilmedi",
+    "appCount(plural, param=n)": {
+      "one": "{n} uygulama",
+      "other": "{n} uygulama"
+    },
+    "categoryCount(plural, param=n)": {
+      "one": "{n} kategori",
+      "other": "{n} kategori"
+    },
+    "siteCount(plural, param=n)": {
+      "one": "{n} site",
+      "other": "{n} site"
+    },
+    "start": "Şu saatten itibaren kapalı",
+    "pauses": "5 dakikalık molalar",
+    "pausesText": "Acil durum için günde 3 tane",
+    "pausesLeft(plural, param=n)": {
+      "zero": "Bugün mola hakkın kalmadı",
+      "one": "Bugün {n} mola hakkın kaldı",
+      "other": "Bugün {n} mola hakkın kaldı"
+    },
+    "todayOpen": "Bugün uygulamaların açık: önce Tanrı'yı aradın.",
+    "todayLocked": "Uygulamaların bugünün raporuna kadar kapalı kalır.",
+    "todayBefore": "Raporun henüz kaydedilmediyse uygulamaların saat {time}'de kapanacak.",
+    "fillReport": "Raporumu doldur",
+    "denied": "Ekran Süresi erişimi olmadan CMFI Connect uygulamaları kapatamaz. Ayarlar › Ekran Süresi bölümünden izin verebilirsin.",
+    "noApps": "Kapalı tutulacak en az bir uygulama seç.",
+    "unsupported": "Bu telefonda yakında.",
+    "moreOn": "{time} saatinden raporuna kadar",
+    "moreOff": "Raporun bitene kadar uygulamaları kapat",
+    "privacy": "CMFI Connect seçtiğin uygulamaları asla görmez: iPhone'un bunları kendine saklar.",
+    "shield": {
+      "title": "Önce Tanrı'yı ara",
+      "subtitle": "{app} bugünün raporuna kadar kapalı kalır.",
+      "thisApp": "Bu uygulama",
+      "fill": "Raporumu doldur",
+      "pause": "5 dk mola ({n}/3)",
+      "notificationTitle": "Önce Tanrı'yı ara",
+      "notificationBody": "Raporunu doldurmak için buraya dokun.",
+      "serviceBody": "Uygulamaların her gün raporuna kadar kapanır."
+    },
+    "permissionsAndroid": "Uygulamalarını kapatmak için CMFI Connect'in, açılacak ayarlarda etkinleştirmen gereken iki izne ihtiyacı var: \"Kullanım erişimi\" (hangi uygulamanın açık olduğunu bilmek için) ve \"Diğer uygulamaların üzerinde göster\" (Önce Tanrı'yı ara ekranını göstermek için). Hiçbir şey telefonundan çıkmaz.",
+    "permissionsContinue": "Devam",
+    "deniedAndroid": "Bu iki izin olmadan CMFI Connect uygulamaları kapatamaz. Bunları Ayarlar › Uygulamalar › Özel erişim bölümünden açabilirsin.",
+    "privacyAndroid": "Seçtiğin uygulamalar telefonunda kalır: CMFI Connect bunları asla göndermez."
+  },
+  "documents": {
+    "title": "Belgelerimiz",
+    "subtitle": "Öğretiler, kurallar, formlar…",
+    "moreSubtitle": "Cemaatin kitaplığı",
+    "search": "Belge ara",
+    "all": "Tümü",
+    "empty": "Henüz belge yok. Cemaatin yayımladığı belgeler burada görünecek.",
+    "none": "Aramanla eşleşen belge yok.",
+    "sizeKb": "{n} KB",
+    "sizeMb": "{n} MB",
+    "pdf": "PDF",
+    "word": "Word",
+    "open": "Belgeyi aç",
+    "download": "İndir",
+    "share": "Paylaş",
+    "count(plural, param=n)": {
+      "one": "{n} belge",
+      "other": "{n} belge"
+    },
+    "more": "Daha fazla göster",
+    "admin": {
+      "title": "Belgeleri yönet",
+      "manage": "Belgeleri yönet",
+      "create": "Yeni belge",
+      "edit": "Belgeyi düzenle",
+      "empty": "Henüz belge yok. Bir tane yayımlamak için « Yeni belge »ye dokun.",
+      "file": "Dosya",
+      "pickFile": "Bir PDF ya da Word dosyası seç",
+      "fileHint": "Dosyalar'dan ya da telefonundan · en fazla 10 MB",
+      "replace": "Değiştir",
+      "uploading": "Dosya gönderiliyor…",
+      "tooLarge": "Bu dosya çok büyük (en fazla 10 MB).",
+      "fileRequired": "Belgenin dosyasını seç.",
+      "general": "Belge",
+      "titleField": "Başlık",
+      "titleHint": "Örn. İç yönetmelik",
+      "titleRequired": "Belgeye bir başlık ver.",
+      "description": "Açıklama (isteğe bağlı)",
+      "category": "Kategori",
+      "noCategory": "Yok",
+      "newCategory": "Yeni kategori",
+      "newCategoryHint": "Kategori adı",
+      "visibility": "Yayın",
+      "published": "Şimdi yayımla",
+      "publishedHint": "Üyeler onu Belgelerimiz'de görür.",
+      "notify": "Üyeleri bilgilendir",
+      "notifyHint": "İlk yayımlandığında bir bildirim.",
+      "draft": "Taslak",
+      "saved": "Belge kaydedildi",
+      "deleted": "Belge silindi",
+      "delete": "Sil",
+      "deleteTitle": "Bu belge silinsin mi?",
+      "deleteText": "Tüm üyeler için kaybolur. Bu geri alınamaz."
+    }
+  },
+  "biblePlan": {
+    "title": "Okuma planı",
+    "duration": "Süre",
+    "months3": "3 ay",
+    "months6": "6 ay",
+    "year": "1 yıl",
+    "custom": "Diğer",
+    "unitMonths(plural, param=n)": {
+      "one": "ay",
+      "other": "ay"
+    },
+    "unitYear": "yıl",
+    "days(plural, param=n)": {
+      "one": "{n} gün",
+      "other": "{n} gün"
+    },
+    "scope": "Ne okuyorsun",
+    "scopes(map)": {
+      "bible": "Tüm Kutsal Kitap",
+      "newTestament": "Yeni Antlaşma",
+      "oldTestament": "Eski Antlaşma",
+      "psalmsProverbs": "Mezmurlar ve Özdeyişler"
+    },
+    "chaptersShort(plural, param=n)": {
+      "one": "{n} böl.",
+      "other": "{n} böl."
+    },
+    "oldTestament": "Eski Antlaşma",
+    "newTestament": "Yeni Antlaşma",
+    "order": "Sıra",
+    "orders(map)": {
+      "canonical": "Kitap kitap",
+      "parallel": "Her gün EA + YA"
+    },
+    "reminder": "Günlük hatırlatma",
+    "reminderAt": "Hatırlatma saati",
+    "summary": "{days} günde {chapters} bölüm, günde yaklaşık {perDay}",
+    "chapterCount(plural, param=n)": {
+      "one": "{n} bölüm",
+      "other": "{n} bölüm"
+    },
+    "inDays": "{days} içinde",
+    "perDayAbout": "günde yaklaşık {perDay}",
+    "customDays": "Gün sayısı",
+    "customDaysHint": "1 ile 730 gün arası",
+    "endsOn": "{date} tarihinde biter",
+    "startsOn": "Plan {date} tarihinde başlar.",
+    "start": "Planı başlat",
+    "dayOf": "{total} günün {day}. günü",
+    "today": "Bugünün okuması",
+    "todayDone": "Bugünün okuması tamam. Aferin!",
+    "read": "Oku",
+    "behind(plural, param=n)": {
+      "one": "{n} gün geride",
+      "other": "{n} gün geride"
+    },
+    "catchUp": "Geride kalan bölümleri görmek için buraya dokun.",
+    "catchUpShort": "yetiş",
+    "chaptersRead": "{total} bölümün {read} bölümü",
+    "late": "Geciken",
+    "upcoming": "Sırada",
+    "dayNumber": "Gün {n}",
+    "finished": "Plan bitti! Hepsini okudun.",
+    "stop": "Planı durdur",
+    "stopTitle": "Bu plan durdurulsun mu?",
+    "stopText": "Bu plandaki ilerlemen silinecek. Raporlarında sayılan bölümler olduğu gibi kalır.",
+    "reminderTitle": "Bugünün okuması",
+    "reminderChannel": "Okuma planı",
+    "homeTitle": "Bugünün okuması",
+    "check": "{chapter} bölümünü okundu işaretle",
+    "uncheck": "{chapter}: okundu",
+    "listen": "Bugünün okumasını dinle"
+  },
+  "teachings": {
+    "title": "Öğretiler",
+    "subtitle": "Sözü nerede olursan ol dinle",
+    "search": "Bir mesaj, bir konuşmacı ara…",
+    "all": "Tümü",
+    "downloadedChip": "İndirilenler",
+    "count(plural, param=n)": {
+      "one": "{n} mesaj",
+      "other": "{n} mesaj"
+    },
+    "empty": "Henüz öğreti yok.",
+    "none": "Eşleşen öğreti yok.",
+    "noneDownloaded": "İndirilen mesaj yok. Ağ olmadan dinlemek için bir mesajın bulutuna dokun.",
+    "more": "Daha fazla gör",
+    "offline": "Ağ yok: telefonunda saklanan mesajlar burada.",
+    "play": "Dinle",
+    "pause": "Duraklat",
+    "heard": "Dinlendi",
+    "download": "Çevrimdışı dinlemek için indir",
+    "downloaded": "Telefonunda saklanıyor",
+    "removed": "Telefondan kaldırıldı",
+    "cancelDownload": "İndirmeyi durdur",
+    "removeDownload": "Telefondan kaldır",
+    "share": "Paylaş",
+    "back15": "15 saniye geri",
+    "forward15": "15 saniye ileri",
+    "speed": "Hız {speed}",
+    "recordedOn": "{date} tarihli mesaj",
+    "moreSubtitle": "Dinlenecek vaazlar ve öğretiler",
+    "closePlayer": "Oynatıcıyı kapat",
+    "downloadPremium": "Premium ile indir",
+    "filters": "Süzgeçler",
+    "filtersTitle": "Listeyi daralt",
+    "speakerLabel": "Konuşmacı",
+    "allSpeakers": "Tüm konuşmacılar",
+    "yearLabel": "Yıl",
+    "allYears": "Tüm yıllar",
+    "editionLabel": "Etkinlik yılı",
+    "allEditions": "Tüm yıllar",
+    "dayLabel": "Gün",
+    "allDays": "Tüm günler",
+    "dayChip(n)": "Gün {n}",
+    "clearFilters": "Tümünü temizle",
+    "showResults": "Göster",
+    "dayMessage": "Gün {day}, mesaj {n}",
+    "minutes": "{n} dk",
+    "hoursMinutes": "{h} sa {m} dk",
+    "left": "{time} kaldı",
+    "fresh": "Yeni",
+    "nowPlaying": "Çalıyor",
+    "resume": "Devam et",
+    "editions": "Yıllar",
+    "allOfCategory": "Tüm mesajlar",
+    "backToShelves": "{name} bölümlerine dön",
+    "shelvesCount(plural, param=n)": {
+      "one": "{n} bölüm",
+      "other": "{n} bölüm"
+    },
+    "editionsCount(plural, param=n)": {
+      "one": "{n} yıl",
+      "other": "{n} yıl"
+    },
+    "allOfShelves(plural, param=n)": {
+      "one": "{name} mesajını gör",
+      "other": "{name} için tüm {n} mesajı gör"
+    },
+    "outsideEdition(plural, param=n)": {
+      "one": "Bu yılın dışında 1 mesaj daha",
+      "other": "Bu yılın dışında {n} mesaj daha"
+    },
+    "batchDownload(plural, param=n)": {
+      "one": "Bu mesajı indir",
+      "other": "{n} mesajı indir"
+    },
+    "batchRest(plural, param=n)": {
+      "one": "Eksik mesajı indir",
+      "other": "Eksik {n} mesajı indir"
+    },
+    "batchTitle": "Telefonunda saklansın mı?",
+    "batchText(plural, param=n)": {
+      "one": "1 mesaj, {size}, ağ olmadan dinlemek için. Wi-Fi daha iyi.",
+      "other": "{n} mesaj, {size}, ağ olmadan dinlemek için. Wi-Fi daha iyi: biri bittikten sonra diğeri iner."
+    },
+    "batchConfirm": "İndir",
+    "batchProgress(plural, param=total)": {
+      "one": "İndiriliyor: {total} içinden {done}",
+      "other": "İndiriliyor: {total} içinden {done}"
+    },
+    "batchStop": "Durdur",
+    "batchKept(plural, param=n)": {
+      "one": "Bu mesaj telefonunda",
+      "other": "{n} mesaj telefonunda"
+    },
+    "batchRemove": "Kaldır",
+    "batchShort": "İndir",
+    "batchShortProgress": "{done} / {total}",
+    "batchOffline": "Ağ yok",
+    "batchBusy": "Başka bir indirme sürüyor",
+    "batchRemoveTitle": "Bu mesajlar telefonundan kaldırılsın mı?",
+    "batchRemoveText(plural, param=n)": {
+      "one": "Artık ağ olmadan çalmayacak. Yeniden indirebilirsin.",
+      "other": "{n} mesaj artık ağ olmadan çalmayacak. Yeniden indirebilirsin."
+    },
+    "sizeMb": "{n} MB",
+    "sizeGb": "{n} GB",
+    "daysCount(plural, param=n)": {
+      "one": "{n} gün",
+      "other": "{n} gün"
+    },
+    "andOthers(plural, param=n)": {
+      "one": "{name} ve 1 kişi daha",
+      "other": "{name} ve {n} kişi daha"
+    },
+    "showCount(plural, param=n)": {
+      "one": "{n} mesajı göster",
+      "other": "{n} mesajı göster"
+    },
+    "searchOpen": "Ara",
+    "searchClose": "Aramayı kapat",
+    "dayAll": "Tümü",
+    "previousMessage": "Önceki mesaj",
+    "nextMessage": "Sonraki mesaj",
+    "upNext": "Sırada",
+    "continuous": "Sürekli oynat",
+    "sleepTimer": "Uyku zamanlayıcısı",
+    "sleepIn": "{n} dk sonra",
+    "sleepInHour": "1 saat sonra",
+    "sleepAtEnd": "Bu mesajın sonunda",
+    "sleepOff": "Zamanlayıcıyı kapat",
+    "sleepUntil": "{time} saatinde durur",
+    "sleepAfterThis": "Mesajın sonunda durur",
+    "nextUnavailable": "Ağ olmadan devamı kullanılamıyor."
+  },
+  "meditation": {
+    "title": "Bugünün tefekkürü",
+    "history": "Tefekkürlerim",
+    "questions": [
+      "Bu metin bana Tanrı hakkında ne söylüyor?",
+      "Bir vaat, bir buyruk, bırakılacak bir günah var mı?",
+      "Bugün için sakladığım şey"
+    ],
+    "answerHint": "Yanıtın (isteğe bağlı)",
+    "finish": "Tefekkürümü bitir",
+    "done": "Tefekkür tamam · {time}",
+    "doneShort": "Tamam",
+    "undo": "Geri al",
+    "counted": "Raporuna eklendi",
+    "kept": "Tefekkür saklandı",
+    "undone": "Raporundan çıkarıldı",
+    "empty": "Tefekkürlerin burada görünecek.",
+    "openInBible": "Kutsal Kitap'ta aç"
+  },
+  "memorize": {
+    "title": "Ezber",
+    "subtitle": "Sözü yüreğine sakla",
+    "toReview": "Tekrar edilecek",
+    "learning": "Öğreniliyor",
+    "known": "Biliniyor",
+    "reviewCount(plural, param=n)": {
+      "one": "{n} ayeti tekrar et",
+      "other": "{n} ayeti tekrar et"
+    },
+    "nothingDue": "Bugün tekrar edilecek bir şey yok.",
+    "nextOn": "Sonraki tekrar: {date}.",
+    "tomorrow": "yarın",
+    "reminder": "Tekrar hatırlatması",
+    "reminderAt": "Hatırlatma saati",
+    "myVerses": "Ayetlerim",
+    "howToAdd": "Eklemek için: Kutsal Kitap'ta bir ayete dokun, sonra çubuktaki beyine dokun.",
+    "empty": "Henüz ezberlenecek ayet yok.",
+    "openBible": "Kutsal Kitap'ı aç",
+    "late": "Geciken",
+    "today": "Bugün",
+    "dueIn(plural, param=n)": {
+      "one": "{n} gün sonra",
+      "other": "{n} gün sonra"
+    },
+    "stages(map)": {
+      "fresh": "Yeni",
+      "learning": "Öğreniliyor",
+      "known": "Biliniyor"
+    },
+    "stats": "{stage} · {lapses} kez unutuldu",
+    "reviewNow": "Şimdi tekrar et",
+    "remove": "Kaldır",
+    "removeTitle": "Bu ayet kaldırılsın mı?",
+    "removeText": "İlerlemesi silinecek.",
+    "removed": "Ayet kaldırıldı",
+    "progress": "{done} / {total}",
+    "show": "Ayeti göster",
+    "hints(map)": {
+      "full": "Metin",
+      "gaps": "Boşluklar",
+      "initials": "Baş harfler",
+      "none": "Yok"
+    },
+    "recite": "Ayeti oku, sonra kontrol et.",
+    "grades(map)": {
+      "again": "Tekrar",
+      "hard": "Zor",
+      "good": "İyi",
+      "easy": "Kolay"
+    },
+    "now": "Hemen",
+    "later(plural, param=n)": {
+      "one": "{n} gün",
+      "other": "{n} gün"
+    },
+    "doneTitle": "Tekrarlar tamam!",
+    "doneText(plural, param=n)": {
+      "one": "{n} ayeti tekrar ettin. Söz sende bol bol yaşasın!",
+      "other": "{n} ayeti tekrar ettin. Söz sende bol bol yaşasın!"
+    },
+    "back": "Geri",
+    "reminderTitle": "Tekrar edilecek ayetlerin",
+    "reminderBody(plural, param=n)": {
+      "one": "Bugün seni {n} ayet bekliyor.",
+      "other": "Bugün seni {n} ayet bekliyor."
+    },
+    "reminderChannel": "Ezber",
+    "homeTitle": "Tekrar edilecek ayetler",
+    "homeText(plural, param=n)": {
+      "one": "{n} ayet bekliyor",
+      "other": "{n} ayet bekliyor"
+    },
+    "menu": "Ayet ezberle",
+    "memorize": "Ezberle",
+    "added": "Ezberlenecek ayetlerine eklendi",
+    "already": "Bu bölüm zaten ayetlerinde"
+  },
+  "souls": {
+    "title": "Can takibi",
+    "subtitle": "\"Can kazanan bilgedir.\" Süleyman'ın Özdeyişleri 11:30",
+    "search": "Kişi ara…",
+    "people": "Kişiler",
+    "received": "İsa'yı kabul etti",
+    "toContact": "Görüşülecek",
+    "all": "Tümü",
+    "stages(map)": {
+      "met": "Tanışıldı",
+      "interested": "İlgili",
+      "received": "İsa'yı kabul etti",
+      "followUp": "Temellendiriliyor",
+      "church": "Kiliseye geliyor",
+      "baptized": "Vaftiz oldu"
+    },
+    "contactSection": "Tekrar görüşülecek",
+    "everyone": "Herkes",
+    "contactToday": "Bugün görüş",
+    "contactLate(plural, param=n)": {
+      "one": "{n} gün gecikti",
+      "other": "{n} gün gecikti"
+    },
+    "contactOn": "Sonraki görüşme: {date}",
+    "empty": "Müjdeyi paylaştığın kişileri buraya not et: onlar için dua et ve kiliseye gelmelerini takip et.",
+    "none": "Eşleşen kimse yok.",
+    "add": "Ekle",
+    "addTitle": "Yeni kişi",
+    "editTitle": "Düzenle",
+    "name": "Ad",
+    "nameRequired": "Adını yaz.",
+    "phone": "Telefon",
+    "place": "Tanıştığın yer",
+    "metOn": "Tanışma tarihi",
+    "stage": "Bu kişi hangi aşamada?",
+    "firstNote": "Bir not (isteğe bağlı)",
+    "noteHint": "Neler konuşuldu, dua istekleri…",
+    "save": "Kaydet",
+    "saved": "Kaydedildi",
+    "call": "Ara",
+    "whatsApp": "WhatsApp",
+    "sms": "SMS",
+    "edit": "Düzenle",
+    "delete": "Sil",
+    "deleteTitle": "{name} silinsin mi?",
+    "deleteText": "Notları silinecek.",
+    "deleted": "Silindi",
+    "nextContact": "Sonraki görüşme",
+    "plan": "Hatırlatma planla",
+    "change": "Tarihi değiştir",
+    "clear": "Hatırlatmayı kaldır",
+    "noContact": "Planlanmış hatırlatma yok",
+    "metAt": "{date} tarihinde tanışıldı",
+    "notes": "Notlar",
+    "addNote": "Notu ekle",
+    "noNotes": "Henüz not yok.",
+    "deleteNote": "Notu sil",
+    "export": "Dışa aktar (elektronik tablo)",
+    "csv": {
+      "name": "Ad",
+      "phone": "Telefon",
+      "place": "Yer",
+      "metOn": "Tanışma tarihi",
+      "stage": "Aşama",
+      "next": "Sonraki görüşme",
+      "notes": "Notlar"
+    },
+    "lock": "{method} ile kilitle",
+    "lockedTitle": "Can takibin kilitli",
+    "unlock": "Kilidi aç",
+    "unlockReason": "Can takibini aç",
+    "privacy": "Bu bilgiler hesabında yalnızca senin için saklanır: ruhsal önderlerin dahil kimse görmez.",
+    "reminderTitle": "Can takibi",
+    "reminderBody(plural, param=n)": {
+      "one": "Bugün görüşülecek {n} kişi var.",
+      "other": "Bugün görüşülecek {n} kişi var."
+    },
+    "reminderChannel": "Can takibi",
+    "moreSubtitle": "Müjdeyi paylaştığın kişiler",
+    "prayToday": "Bugün şu kişi için dua et",
+    "prayerReminder": "Her sabah hatırlat",
+    "prayerReminderAt": "Dua hatırlatma saati",
+    "prayerTitle": "Bir can için dua et",
+    "prayerBody": "Bugünün kişisi için dua etmek üzere bir an ayır.",
+    "prayerChannel": "Canlar için dua"
+  },
+  "finances": {
+    "reminderTitle": "Finansal değerlendirmen",
+    "reminderBody": "Ay bitiyor: Tanrı'nın önünde onu gözden geçirmek için iki dakika ayır.",
+    "reminderChannel": "Aylık finansal değerlendirme",
+    "title": "Finanslarım",
+    "moreSubtitle": "Ondalık, bütçe, birikim ve borçlar",
+    "stepOf": "Adım {n} / {total}",
+    "next": "İleri",
+    "commit": "Söz veriyorum",
+    "committed": "Taahhütlerin kaydedildi. Tanrı seni güçlendirsin!",
+    "stepGive": "Tanrı'ya vermek",
+    "giveIntro": "Tüm gelirimden, Tanrı'ya O'na ait olanı geri veriyorum.",
+    "tithe": "Ondalığımı veriyorum",
+    "titheHint": "Tüm gelirimin %10'u",
+    "offering": "Bir bağış ekliyorum",
+    "offeringHint": "Ondalığın ötesinde, Tanrı yüreğime koyduğu gibi",
+    "verseGive": "“Ondalıkların tümünü ambara getirin… Bu konuda beni sınayın, diyor Her Şeye Egemen RAB.”",
+    "verseGiveRef": "Malaki 3:10",
+    "stepSave": "Birikim",
+    "saveIntro": "Her gelirden bir pay ayırıyorum.",
+    "hasSavings": "Zaten birikimim var",
+    "savingsStart": "Bugün biriktirilen tutar",
+    "savingsTarget": "Gelirimden biriktirilecek pay",
+    "noTarget": "Henüz değil",
+    "verseSave": "“Bilgenin evinde değerli hazine ve yağ bulunur, akılsız kişi ise varını yoğunu tüketir.”",
+    "verseSaveRef": "Süleyman'ın Özdeyişleri 21:20",
+    "stepDebts": "Borçlar",
+    "debtsIntro": "Borçtan çıkıyorum, birbiri ardına, önce en küçüğü.",
+    "inDebt": "Şu anda borçlarım var",
+    "verseDebts": "“Birbirinizi sevmek dışında kimseye borçlu kalmayın.”",
+    "verseDebtsRef": "Romalılar 13:8",
+    "stepBudget": "Bütçe ve para birimi",
+    "budgetIntro": "Her ay, harcayacaklarımı zarf zarf planlıyorum.",
+    "budget": "Her ay bütçe tutuyorum",
+    "currency": "Para birimi",
+    "currencyHint": "İlk tutarların kaydedildikten sonra artık değiştirilemez.",
+    "invalidAmount": "Geçerli bir tutar gir.",
+    "envelopes": {
+      "housing": "Konut",
+      "food": "Gıda",
+      "transport": "Ulaşım",
+      "health": "Sağlık",
+      "family": "Aile",
+      "education": "Eğitim",
+      "other": "Diğer",
+      "utilities": "Faturalar",
+      "leisure": "Gezmeler"
+    },
+    "percent": "%{n}",
+    "income": "Gelir",
+    "titheDue": "Bu ay verilecek ondalık",
+    "titheAhead": "Ondalık: öndesin",
+    "titheGiven": "Verilen ondalık",
+    "offeringGiven": "Bağış",
+    "faithful": "Ondalıkta sadık",
+    "left": "{amount} kaldı",
+    "over": "{amount} aşıldı",
+    "plannedTitle": "“{name}” için planlanan",
+    "plannedLabel": "Bu ay planlanan tutar",
+    "addEnvelope": "Zarf ekle",
+    "envelopeName": "Zarfın adı",
+    "savingsTitle": "Birikim",
+    "savedThisMonth": "Bu ay gelirinin {percent} kadarı",
+    "savingsGoal": "Hedef: {percent}",
+    "savingsBalance": "Toplam birikim",
+    "entriesTitle": "Kayıtlar",
+    "noEntries": "Bu ay kayıt yok. Bir gelir, ondalık ya da harcama kaydetmek için + simgesine dokun.",
+    "addEntry": "Kayıt ekle",
+    "editEntry": "Kaydı düzenle",
+    "amount": "Tutar",
+    "day": "Gün",
+    "envelope": "Zarf",
+    "note": "Not (isteğe bağlı)",
+    "deleteEntry": "Sil",
+    "deleteConfirm": "Bu kayıt silinsin mi?",
+    "deleted": "Kayıt silindi",
+    "added": "Kaydedildi!",
+    "hide": "Tutarları gizle",
+    "show": "Tutarları göster",
+    "lock": "{method} ile kilitle",
+    "lockedTitle": "Finansların kilitli",
+    "unlock": "Kilidi aç",
+    "unlockReason": "Finanslarını aç",
+    "reminder": "Ay sonu değerlendirme hatırlatıcısı",
+    "commitments": "Taahhütlerim",
+    "previousMonth": "Önceki ay",
+    "nextMonth": "Sonraki ay",
+    "noEnvelope": "Önce bir zarf ekle.",
+    "kinds": {
+      "income": "Gelir",
+      "tithe": "Ondalık",
+      "offering": "Bağış",
+      "expense": "Harcama",
+      "saving": "Birikim",
+      "withdrawal": "Çekim"
+    },
+    "debtsTitle": "Borçlar",
+    "debtsLeft": "Ödenecek kalan",
+    "nextDebt": "Sıradaki ödenecek: {name}",
+    "noDebts": "Kayıtlı borç yok. Tanrı seni özgür tutsun!",
+    "addDebt": "Borç ekle",
+    "editDebt": "Borcu düzenle",
+    "creditor": "Alacaklı",
+    "debtAmount": "Borç alınan tutar",
+    "startedOn": "Başlangıç",
+    "dueOn": "Son ödeme tarihi",
+    "noDueOn": "Tarih yok",
+    "debtNote": "Not (isteğe bağlı)",
+    "deleteDebt": "Borcu sil",
+    "deleteDebtConfirm": "Bu borç ve ödemeleri silinsin mi?",
+    "debtSaved": "Borç kaydedildi",
+    "pay": "Ödeme kaydet",
+    "payTitle": "{name} için ödeme",
+    "payLabel": "Ödenen tutar",
+    "paid": "{amount} borcun {paid} kadarı ödendi",
+    "debtLeft": "{amount} kaldı",
+    "dueBy": "{date} tarihinden önce",
+    "closedDebts": "Kapananlar ({n})",
+    "debtClosed": "Borç kapandı! Tanrı'ya yücelik olsun 🎉",
+    "tooLarge": "Bu, ödenecek kalan tutardan fazla.",
+    "stepsTitle": "Borçtan çıkmanın 6 adımı",
+    "stepsDone(plural, param=n)": {
+      "one": "6 adımın {n} tanesi",
+      "other": "6 adımın {n} tanesi"
+    },
+    "debtSteps": {
+      "list": "Tüm borçlarımı listele",
+      "pray": "Her biri için dua et",
+      "repent": "Beni buraya getiren şeyden tövbe et",
+      "means": "Ödeme imkânı için dua et",
+      "plan": "Ödemeleri planla",
+      "repay": "Borçları birbiri ardına öde"
+    },
+    "flowTitle": "Giren ve çıkan para",
+    "flowIn": "Giren",
+    "flowOut": "Çıkan",
+    "flowGiven": "Tanrı'ya verilen",
+    "flowSpent": "Harcanan",
+    "flowSaved": "Kenara ayrılan",
+    "flowBalance": "Bu ay kalan",
+    "flowOver": "Bu ay girenden fazlası çıktı.",
+    "flowPlanned": "planlanan {amount} tutarından",
+    "flowPlanHint": "Planın tutarları ayırır ama hiçbir şey kaydetmez: verdiğini, harcadığını ya da biriktirdiğini kaydetmek için “Ayın planım” bölümünde bir satıra dokun.",
+    "flowTrend": "Son aylar",
+    "flowColumn": "{month}: giren {incoming}, çıkan {outgoing}",
+    "titheDoneTitle": "Ondalığın tamamı verildi!",
+    "amen": "Amin",
+    "report": {
+      "title": "{month} özeti",
+      "textTitle": "Finans özetim · {month}",
+      "line": "{label}: {value}",
+      "given": "Tanrı'ya verilen",
+      "faithful": "Ondalıkta sadık",
+      "offering": "Bağış",
+      "savings": "Birikim",
+      "debts": "Borçlar",
+      "budget": "Bütçeye uyuldu",
+      "yes": "evet",
+      "no": "hayır",
+      "noIncome": "gelir yok",
+      "noBudget": "bütçe yok",
+      "savedYes": "evet ({percent})",
+      "debtsDown": "azalıyor",
+      "debtsSame": "bu ay ödeme yok",
+      "noDebt": "borç yok",
+      "income": "Gelir",
+      "tithe": "Ondalık",
+      "saved": "Biriktirilen",
+      "withAmounts": "Tutarları ekle",
+      "withAmountsHint": "Kapalıyken yalnızca yüzdeler ve evet ya da hayır paylaşılır.",
+      "share": "Paylaş",
+      "asImage": "Görsel olarak",
+      "asText": "Metin olarak",
+      "brand": "CMFI Connect · Finanslarım",
+      "closed(plural, param=n)": {
+        "one": "{n} kapandı",
+        "other": "{n} kapandı"
+      }
+    },
+    "seeReport": "Ayın özetini gör",
+    "wisdom": {
+      "title": "Finansal bilgelik",
+      "intro": "Kutsal Kitap'tan ve büyük yazarlardan alınmış, kendini kanıtlamış ilkeler, kendi sözlerimizle: sadakatle vermek, biriktirmek, borçtan çıkmak ve iyi yönetmek için.",
+      "today": "Günün ilkesi",
+      "todayLine": "Bugün: {title}",
+      "themes": {
+        "all": "Tümü",
+        "heart": "Yürek",
+        "give": "Vermek",
+        "save": "Biriktirmek",
+        "spend": "Harcamak",
+        "debt": "Borçlar"
+      },
+      "inspiredBy": "{author} esinlenmesiyle",
+      "inApp": "Uygulamada",
+      "source": "Ayetler: Kutsal Kitap, Yeni Çeviri",
+      "titles": [
+        "Her şey Tanrı'nındır",
+        "Önce Tanrı",
+        "Sevinçle ver",
+        "Tanrı'dan hemen sonra kenara ayır",
+        "Beklenmedik durumlar için yastık",
+        "Küçük tutarlar birikir",
+        "Her kuruşa bir görev ver",
+        "İmkânlarının altında yaşa",
+        "Yeni borç yok",
+        "Kartopu",
+        "Kanaat",
+        "Kazan, biriktir, ver"
+      ],
+      "texts": [
+        "Paran senin malın değil; sen onun kâhyasısın. Kazandığın şey sana Tanrı tarafından emanet edilmiştir ve her harcama O'nun adına verilmiş bir karardır. Onu özenle yönetmek zaten tapınmadır.",
+        "Gelirin geldiği gün, kiradan önce, alışverişten önce ilk iş ondalığı ayır. İlk verdiğimiz, kime güvendiğimizi gösterir; artandan verdiğimiz ise çoğu zaman eksik kalır.",
+        "Tanrı tutardan çok yüreğe bakar. Amerikalı sanayici R. G. LeTourneau sonunda gelirinin %90'ını verir oldu; Tanrı'nın küreğinin kendisininkinden büyük olduğunu söylemeyi severdi. Tohum eker gibi, cömertçe ver.",
+        "The Richest Man in Babylon kitabının ilk sırrı: kazandığın her şeyin bir kısmı sende kalmalı. Tanrı'dan sonra, harcamadan önce her gelirin sabit bir payını ayır. Kalan harcanır; ayrılan büyür.",
+        "Bir arıza, bir hastalık, bir cenaze: beklenmedik olan her zaman gelir. Azar azar, bir aylık harcamayı, sonra üç aylığı kenara koy. Bu yastıkla beklenmedik durumlar artık borca dönüşmez.",
+        "“Küçük harcamalara dikkat et; küçük bir sızıntı büyük bir gemiyi batırır,” diye yazdı Benjamin Franklin. Her gün bir kahve, gereksiz bir abonelik… ve tersine, her hafta kenara konan küçük bir tutar. İkisi de birikir.",
+        "Ay başlamadan önce her kuruşa bir görev ver: ondalık, birikim, konut, gıda… amaçsız hiçbir şey kalmayana dek. Bütçe bir hapishane değildir: önceden, sakin bir kafayla verilmiş bir karardır.",
+        "Varlıklı insanların çoğu sandığından daha sade yaşar: uzun süre boyunca kazandıklarından azını harcarlar, kimseyi etkilemeye çalışmadan. Yaşam tarzını başkalarınınkine göre değil, aldığın şeye göre belirle.",
+        "Borç alan, borç verenin kölesidir. Önce borç eklemeyerek başla: yeni kredi yok, sonra ödenecek alışveriş yok. Bir çukurdan daha derin kazarak çıkılmaz.",
+        "Borçlarını en küçüğünden en büyüğüne doğru listele. Hepsine asgari ödemeyi yap, geri kalan her şeyi en küçüğüne ver. O bitince, ona verdiğini bir sonrakine ekle: kartopu büyür ve her zafer bir sonrakini cesaretlendirir.",
+        "Kanaat her şeye sahip olmak değil, Tanrı'nın bugün verdikleriyle huzur içinde olmaktır. Jeremiah Burroughs ona “nadir bir mücevher” derdi: seni mutluluk vaat eden alışverişlerden özgür kılar ve mutluluğu çalan borçlardan korur.",
+        "John Wesley paranın kullanımını üç kurala özetledi: dürüstçe kazanabildiğin kadar kazan; israf etmeden biriktirebildiğin kadar biriktir; verebildiğin kadar ver. Çalışkanlık diğer ikisini besler."
+      ],
+      "practices": [
+        "Her kaydı yaz: bu senin kâhyalık raporundur.",
+        "Bir gelir kaydedilir kaydedilmez verilecek ondalık görünür: onu her şeyden önce ver.",
+        "Bağışlarını da kaydet: ay özetinde sayılırlar.",
+        "Birikim hedefini “Taahhütlerim” bölümünde belirle ve kenara konan her tutarı “Birikim” olarak kaydet.",
+        "Bu yastığı ilk birikimin yap ve ona yalnızca gerçek bir acil durumda dokun (“Çekim”).",
+        "“Giren ve çıkan para” bölümünde “Harcanan”a bak: küçük satırlar büyük toplamları oluşturur.",
+        "Ayın başında her zarfa bir tutar ver; sonraki ay bunları devralır.",
+        "“Bu ay kalan” tutarını sıfırın üzerinde tut.",
+        "“Borçlar” bölümünde 6 adımın ilkini işaretle: “Tüm borçlarımı listele”.",
+        "“Borçlar” bölümünde en küçüğü önce gelir: her ödemeni kaydet.",
+        "Hiçbir zarfa girmeyen bir alışverişten önce bir gün bekle ve dua et.",
+        "Her ay özetini aç: vermek, biriktirmek ve harcamak aynı sayfada."
+      ],
+      "verses": [
+        "“Dünya ve içindeki her şey, Yeryüzü ve orada yaşayanlar RAB'bindir.”",
+        "“Servetinle ve bütün ürününün turfandasıyla RAB'bi onurlandır…”",
+        "“Herkes yüreğinde niyet ettiği gibi versin; isteksizce ya da zorunlulukla değil. Çünkü Tanrı sevinçle vereni sever.”",
+        "“Bilgenin evinde değerli hazine ve yağ bulunur, akılsız kişi ise varını yoğunu tüketir.”",
+        "“Karıncalar güçsüz yaratıklardır, ama yiyeceklerini yazın toplarlar…”",
+        "“Kolay yoldan kazanılan para tükenir, azar azar biriktirense çoğalır.”",
+        "“Aranızda kim bir kule yapmak ister de, bitirmeye yetecek parası olup olmadığını anlamak için önce oturup hesap etmez?”",
+        "“Onlara, ‘Dikkatli olun!’ dedi. ‘Her türlü açgözlülükten sakının. Çünkü insanın yaşamı, malının çokluğuna bağlı değildir.’”",
+        "“Zengin yoksulu yönetir, borç alan borç verene kul olur.”",
+        "“Kötü kişi borç alır, geri ödemez, doğru kişi cömertçe verir.”",
+        "“Elbette Tanrı yolunda yaşamak, kanaatle birlikte büyük kazançtır.”",
+        "“Tembel eller insanı yoksul kılar, çalışkan eller zengin eder.”"
+      ],
+      "refs": [
+        "Mezmur 24:1",
+        "Süleyman'ın Özdeyişleri 3:9",
+        "2 Korintliler 9:7",
+        "Süleyman'ın Özdeyişleri 21:20",
+        "Süleyman'ın Özdeyişleri 30:25",
+        "Süleyman'ın Özdeyişleri 13:11",
+        "Luka 14:28",
+        "Luka 12:15",
+        "Süleyman'ın Özdeyişleri 22:7",
+        "Mezmur 37:21",
+        "1 Timoteos 6:6",
+        "Süleyman'ın Özdeyişleri 10:4"
+      ]
+    },
+    "categories": {
+      "housing": "Konut",
+      "food": "Gıda",
+      "transport": "Ulaşım",
+      "utilities": "Faturalar",
+      "health": "Sağlık",
+      "education": "Eğitim ve çocuklar",
+      "family": "Aile ve destek",
+      "clothing": "Giyim",
+      "leisure": "Gezme ve eğlence",
+      "other": "Diğer"
+    },
+    "plan": {
+      "title": "Ayın planım",
+      "noIncome": "Gelirini kaydet: planın kendiliğinden dolar.",
+      "fixed": "sabit",
+      "toGive": "Verilecek: {amount}",
+      "given": "Verildi",
+      "carried": "{amount} kadarı devredildi",
+      "toSave": "Kenara ayrılacak: {amount}",
+      "saved": "Kenara ayrıldı",
+      "choosePercent": "Bir yüzde seç",
+      "nothingPlanned": "Bu ay planlanan bir şey yok",
+      "paid": "Ödendi",
+      "unassigned": "Atanmamış",
+      "overIncome": "Gelirinden {amount} fazla planlıyorsun.",
+      "advised": "Önerilen plan",
+      "aboveBenchmark": "Ölçütün üzerinde",
+      "titheToGive": "Bu ay verilecek",
+      "planned": "Planlanan",
+      "spent": "Harcanan",
+      "left": "Kalan",
+      "note": "{amount} kaydet",
+      "noteAmount": "Tutar kaydet",
+      "editEnvelope": "Zarfı düzenle",
+      "changePercent": "Yüzdeyi değiştir",
+      "changeMonth": "Bu ayın tutarını değiştir",
+      "backToAuto": "Otomatik tutara dön",
+      "adjustedHint": "Tutar yalnızca bu ay için değiştirildi",
+      "autoHint": "Ayın gelirinin {percent} kadarı",
+      "fixedHint": "Her ay sabit tutar",
+      "manualHint": "Elle, ay ay planlanır",
+      "titheHint": "Her zaman gelirinin onda biri",
+      "offeringTitle": "Bağışın",
+      "savingTitle": "Birikimin",
+      "percentLabel": "Gelirinin yüzdesi",
+      "percentWorth": "yani bu ay {amount}",
+      "percentFromGoal": "Rapordaki “Bağışlar” hedefinden önerildi",
+      "percentInvalid": "0 ile 100 arasında.",
+      "percentSaved": "Yüzde kaydedildi",
+      "monthSaved": "Ayın tutarı kaydedildi"
+    },
+    "envelopeForm": {
+      "menu": "“{name}” seçenekleri",
+      "edit": "Düzenle",
+      "remove": "Sil",
+      "addTitle": "Yeni zarf",
+      "editTitle": "Zarfı düzenle",
+      "nameRequired": "Zarfa bir ad ver.",
+      "category": "Kategori",
+      "suggested": "Addan önerildi",
+      "share": "Her ay planlanan",
+      "sharePercent": "Gelirin %'si",
+      "shareFixed": "Sabit tutar",
+      "shareManual": "Elle",
+      "percentInvalid": "1 ile 100 arasında.",
+      "amountLabel": "Her ayki tutar",
+      "manualHint": "Planlanan tutarı ay ay kendin yazarsın.",
+      "noIncomeWorth": "Tutar her ay gelirini izleyecek.",
+      "archive": "Zarfı sil",
+      "archiveConfirm": "“{name}” silinsin mi?",
+      "archiveText": "Önceden kaydedilen harcamalar kendi aylarında kalır. Artık önerilmeyecek.",
+      "archived": "Zarf silindi",
+      "saved": "Zarf kaydedildi",
+      "pastHint": "Geçmiş aylar planladıklarını korur."
+    },
+    "advice": {
+      "benchmarkMax": "Ölçüt: gelirinin en fazla {percent} kadarı.",
+      "benchmarkRange": "Ölçüt: gelirinin {low} ile {high} arası.",
+      "benchmarkWants": "Ölçüt: tüm isteklerin (gezme, giyim) için en fazla {percent}.",
+      "benchmarkFood": "Çoğu zaman gelirin %10 ile %15'i; gelir küçükse daha fazla.",
+      "sourceRamsey": "Kaynak: Ramsey Solutions.",
+      "sourceHousing": "Kaynak: Ramsey Solutions. %30'un üzerinde bir hane “maliyet yükü altında” sayılır (HUD standardı, Amerika Birleşik Devletleri).",
+      "sourceWants": "Kaynak: E. Warren ve A. Warren Tyagi'nin 50/30/20 kuralı, “All Your Worth” (2005).",
+      "sourceFood": "Yaygın bir ölçüt, tek bir kaynağı yok.",
+      "disclaimer": "Bunlar çoğunlukla Kuzey Amerikalı yazarlardan alınan ölçütlerdir: kendi gerçekliğine uyarla.",
+      "give": "Ver",
+      "save": "Biriktir",
+      "live": "Yaşa",
+      "benchmark": "ölçüt {percent}",
+      "needsWants": "Yaşamak için: ihtiyaçlara {needs}, isteklere (gezme, giyim) {wants}.",
+      "rule503020": "50/30/20 ölçütü: ihtiyaçlara %50, isteklere %30, birikime %20.",
+      "rule101080": "10 · 10 · 80 ölçütü: %10 ver, %10 biriktir, %80 ile yaşa.",
+      "saveMore": "{percent} altında biriktirmeyi planlıyorsun: küçük bir adım daha bile sayılır.",
+      "understand": "Bu ölçütleri anla",
+      "offerTitle": "Gelirine göre önerilen bir plan?",
+      "offerText": "Gelirin, tanınmış ölçütlere göre zarfların arasında paylaştırılır. Uygulamadan önce istediğini değiştirirsin.",
+      "offerSee": "Önerilen planı gör",
+      "offerLater": "Sonra",
+      "advisedIntro": "Ayın tüm gelirini paylaştırmanın bir yolu. İstediğini değiştir, sonra uygula.",
+      "total": "Toplam",
+      "over100": "Toplam %100'ün üzerinde: {percent} düş.",
+      "apply": "Uygula",
+      "applied": "Plan uygulandı",
+      "needIncome": "Önerilen plan ayın gelirini paylaştırır: önce gelirini kaydet.",
+      "noteIncome": "Gelirimi kaydet",
+      "fixedKept": "Sabit tutar korundu: {amount}",
+      "percentFor": "Yüzde: {name}"
+    },
+    "categoryWords": {
+      "housing": [
+        "kira",
+        "ev",
+        "konut",
+        "daire",
+        "aidat",
+        "kredi",
+        "emlak"
+      ],
+      "food": [
+        "gıda",
+        "yemek",
+        "market",
+        "pazar",
+        "mutfak",
+        "bakkal"
+      ],
+      "transport": [
+        "ulaşım",
+        "taksi",
+        "yakıt",
+        "benzin",
+        "mazot",
+        "otobüs",
+        "araba",
+        "dolmuş"
+      ],
+      "utilities": [
+        "fatura",
+        "elektrik",
+        "su",
+        "telefon",
+        "internet",
+        "doğalgaz",
+        "gaz",
+        "kontör"
+      ],
+      "health": [
+        "sağlık",
+        "ilaç",
+        "hastane",
+        "eczane",
+        "doktor",
+        "tedavi"
+      ],
+      "education": [
+        "okul",
+        "eğitim",
+        "harç",
+        "çocuk",
+        "çocuklar",
+        "kitap",
+        "kurs",
+        "ders"
+      ],
+      "family": [
+        "aile",
+        "anne",
+        "baba",
+        "akraba",
+        "destek"
+      ],
+      "clothing": [
+        "giyim",
+        "kıyafet",
+        "elbise",
+        "ayakkabı"
+      ],
+      "leisure": [
+        "gezme",
+        "eğlence",
+        "restoran",
+        "sinema",
+        "tatil",
+        "kafe",
+        "hobi",
+        "oyun"
+      ]
+    },
+    "export": {
+      "title": "PDF olarak dışa aktar",
+      "tileText": "Hafta, ay veya yıl",
+      "screenTitle": "Bilançomu dışa aktar",
+      "week": "Hafta",
+      "month": "Ay",
+      "year": "Yıl",
+      "previous": "Önceki dönem",
+      "next": "Sonraki dönem",
+      "amountsHint": "PDF her zaman tutarlarını içerir: o senin belgendir.",
+      "missing": "Bu dönemin bir ayı okunamadı. Bağlantın olduğunda tekrar dene.",
+      "empty": "Bu dönemde kayıt yok.",
+      "entriesCount(plural, param=n)": {
+        "one": "{n} kayıt",
+        "other": "{n} kayıt"
+      },
+      "doc": {
+        "title": "Finansal bilanço",
+        "summary": "Özet",
+        "ztf": "ZTF formu · Finanslar",
+        "plan": "Plan ve gerçekleşen",
+        "byEnvelope": "Zarflara göre harcama",
+        "savingsDebts": "Birikim ve borçlar",
+        "debtsRepaid": "Dönem içinde ödenen",
+        "byMonth": "Ay ay",
+        "monthColumn": "Ay",
+        "total": "Toplam",
+        "kind": "Tür",
+        "detail": "Ayrıntı"
+      }
+    }
+  },
+  "fasts": {
+    "title": "Oruçlarım",
+    "intro": "Kendini Tanrı için ayır: orucunu ve ne için oruç tuttuğunu seç. Tutulan her gün raporunda sayılır.",
+    "moreSubtitle": "Tam ya da kısmi oruç, her gün sayılır",
+    "kind": "Orucun",
+    "kinds(map)": {
+      "full": "Tam oruç",
+      "partial": "Kısmi oruç"
+    },
+    "kindTexts(map)": {
+      "full": "Gece gündüz, günde 24 saat, şimdiden itibaren.",
+      "partial": "Her gün seçtiğin saate kadar, sonra orucu açarsın."
+    },
+    "length": "Süre",
+    "days(plural, param=n)": {
+      "one": "{n} gün",
+      "other": "{n} gün"
+    },
+    "endEachDay": "Her gün orucun bitişi",
+    "topics": "Şunun için oruç tutuyorum",
+    "topicHint": "Bir dua isteği…",
+    "addTopic": "İsteği ekle",
+    "removeTopic": "İsteği kaldır",
+    "history": "Son oruçlarım",
+    "kept": "{kept}/{days} gün",
+    "start": "Orucu başlat",
+    "until": "{date} tarihine kadar",
+    "hoursLeft": "{h} sa {m} dk",
+    "minutesLeft": "{m} dk",
+    "dayOf": "{total} günün {day}. günü",
+    "dayEnds": "Bu gün saat {time}'de biter",
+    "stop": "Orucu boz",
+    "stopTitle": "Orucun bozulsun mu?",
+    "stopText": "Önceden tutulan günler sayılmış kalır. Devam eden gün sayılmaz.",
+    "counted(plural, param=n)": {
+      "one": "Raporunda {n} gün oruç sayıldı",
+      "other": "Raporunda {n} gün oruç sayıldı"
+    },
+    "reportNote": "Tutulan her gün raporundaki \"{item}\" öğesine 1 ekler.",
+    "items(map)": {
+      "full": "Tam oruç",
+      "partial": "Kısmi oruç"
+    },
+    "dayTitle": "Orucun {day}. günü tamam",
+    "dayBody": "Raporunda sayılır. Cesur ol, devam et!",
+    "endTitle": "Orucun bitti",
+    "endBody": "Rab dualarına yanıt versin.",
+    "channel": "Oruçlarım",
+    "homeTitle": "Oruç · {total} günün {day}. günü",
+    "homeText": "Bu gün saat {time}'de biter"
+  },
+  "received": {
+    "title": "Alınan raporlar",
+    "subtitle": "Müritlerinin uygulamada gönderdikleri",
+    "unreadCount(plural, param=n)": {
+      "one": "{n} yeni",
+      "other": "{n} yeni"
+    },
+    "empty": "Henüz alınan rapor yok. Bir mürit sana raporunu uygulamada gönderdiğinde buraya gelir.",
+    "day": "{date} tarihinde",
+    "period": "{from} – {to}",
+    "unread": "Yeni",
+    "yourReply": "Yanıtın: “{text}”",
+    "open": "Gör",
+    "encourage": "Cesaretlendir",
+    "editReply": "Düzenle",
+    "encourageTitle": "{name} için bir söz",
+    "suggestions": [
+      "Gerçekten sadıksın, devam et!",
+      "Senin için dua ediyorum.",
+      "Tanrı seni güçlendirsin!",
+      "Sebat ettiğin için aferin."
+    ],
+    "hint": "Cesaretlendirme sözünü yaz…",
+    "send": "Gönder",
+    "sent": "{name} sözünü aldı"
+  },
+  "update": {
+    "requiredTitle": "Güncelleme gerekli",
+    "requiredText": "Uygulamanın bu sürümü artık desteklenmiyor. Devam etmek için yeni sürümü yükle.",
+    "availableTitle": "Yeni sürüm var",
+    "availableText": "{version} sürümü iyileştirmeler ve düzeltmelerle hazır.",
+    "update": "Güncelle",
+    "later": "Sonra",
+    "versions": "Sürümün: {installed} · Yeni: {target}",
+    "downloading": "Güncelleme indiriliyor…",
+    "readyTitle": "Güncelleme hazır",
+    "readyText": "Yüklemek için uygulamayı yeniden başlat. Yoksa uygulamadan çıktığında yüklenecek.",
+    "restart": "Yeniden başlat",
+    "failed": "Mağaza açılamadı. Daha sonra tekrar dene.",
+    "moreButton": "{version} sürümüne güncelle"
+  },
+  "journey": {
+    "title": "Adımlarım",
+    "subtitle": "Yolun adımları, yalnızca senin için",
+    "count": "{total} adımın {n} tanesi",
+    "reachedOn": "{date} tarihinde ulaşıldı",
+    "toReach": "Ulaşılacak",
+    "newStep": "Yeni adım",
+    "see": "Adımlarımı gör",
+    "go": "Devam",
+    "groups": {
+      "faithfulness": "Sadakat",
+      "prayer": "Dua",
+      "word": "Söz",
+      "souls": "Canlar",
+      "together": "Birlikte"
+    },
+    "steps": {
+      "firstReport": {
+        "title": "İlk adım",
+        "text": "İlk raporunu kaydet."
+      },
+      "streak7": {
+        "title": "Sadık bir hafta",
+        "text": "Üst üste 7 gün rapor."
+      },
+      "streak30": {
+        "title": "Tanrı ile bir ay",
+        "text": "Üst üste 30 gün rapor."
+      },
+      "streak100": {
+        "title": "Yüz gün",
+        "text": "Üst üste 100 gün rapor."
+      },
+      "streak365": {
+        "title": "Koca bir yıl",
+        "text": "Üst üste 365 gün rapor."
+      },
+      "fullDay": {
+        "title": "Dört adım",
+        "text": "Günün 4 adımını tamamla."
+      },
+      "sevenFullDays": {
+        "title": "Yedi tam gün",
+        "text": "Günün 4 adımını yedi kez tamamla."
+      },
+      "fourRetreats": {
+        "title": "Bir dua günü",
+        "text": "4 inziva zamanını aynı gün yap."
+      },
+      "planDone": {
+        "title": "Plan tamamlandı",
+        "text": "Bir Kutsal Kitap okuma planını bitir."
+      },
+      "lyricsShared": {
+        "title": "Paylaşılan bir ilahi",
+        "text": "Bir ilahinin sözlerini paylaş."
+      },
+      "firstSoul": {
+        "title": "Tohum eken",
+        "text": "İlk canını takip et."
+      },
+      "tenSouls": {
+        "title": "On can takip edildi",
+        "text": "Can takibinde 10 kişiyi takip et."
+      },
+      "soulBaptized": {
+        "title": "Vaftiz olan bir can",
+        "text": "Takip ettiğin biri vaftize ulaşır."
+      },
+      "firstSending": {
+        "title": "Hesap veren",
+        "text": "Raporunu uygulamada bir önderine gönder."
+      },
+      "firstEncouragement": {
+        "title": "Cesaretlendiren",
+        "text": "Bir müride cesaretlendirme sözü gönder."
+      }
+    },
+    "daily": {
+      "title": "Günün 4 adımı",
+      "progress": "4 adımın {n} tanesi",
+      "report": "Raporumu doldur",
+      "prayer": "Bir dua inzivası yap",
+      "word": "Kutsal Kitap'tan bir bölüm oku",
+      "wordPlan": "Planın bölümlerini oku",
+      "meditation": "Söz üzerinde tefekkür et",
+      "allDone": "Dört adım da tamam. Tanrı ile güzel bir gün geçir!",
+      "done": "Tamam"
+    },
+    "grace": {
+      "day": "Lütuf günü",
+      "used": "Lütuf günü {day}: serin devam ediyor.",
+      "title": "Bir lütuf günü",
+      "text": "{day} gününü doldurmadın ama serin devam ediyor: her hafta bir lütuf günü onu korur. Yarın yeni bir başlangıç.",
+      "ok": "Teşekkürler!"
+    }
+  },
+  "gamification": {
+    "tabs": {
+      "path": "Yol",
+      "cards": "Kartlarım"
+    },
+    "next": {
+      "title": "Sıradaki dönüm noktan",
+      "eyebrow": "Sıradaki dönüm noktası",
+      "family": "{total} içinden {done}",
+      "allReached": "Sana açık tüm dönüm noktalarına ulaştın. Yol gün be gün sürüyor.",
+      "cardsCount(plural, param=n)": {
+        "one": "{total} kartın {n} tanesi",
+        "other": "{total} kartın {n} tanesi"
+      },
+      "remainingReports(plural, param=n)": {
+        "one": "{n} rapor kaldı",
+        "other": "{n} rapor kaldı"
+      },
+      "remainingActions(plural, param=n)": {
+        "one": "{n} adım kaldı",
+        "other": "{n} adım kaldı"
+      },
+      "remainingDays(plural, param=n)": {
+        "one": "{n} gün kaldı",
+        "other": "{n} gün kaldı"
+      },
+      "remainingFullDays(plural, param=n)": {
+        "one": "{n} tam gün kaldı",
+        "other": "{n} tam gün kaldı"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "one": "{n} inziva kaldı",
+        "other": "{n} inziva kaldı"
+      },
+      "remainingChapters(plural, param=n)": {
+        "one": "{n} bölüm kaldı",
+        "other": "{n} bölüm kaldı"
+      },
+      "remainingSouls(plural, param=n)": {
+        "one": "{n} can kaldı",
+        "other": "{n} can kaldı"
+      }
+    },
+    "cap": {
+      "title": "Bu haftanın hedefi",
+      "intro": "Hafta için bir hedef seç. Hedef senin; hafta bitince biter, hiçbir şey elinden alınmaz.",
+      "none": "Bu hafta hedef yok.",
+      "noneText": "Bu da olur: istediğin zaman bir tane seçebilirsin.",
+      "choose": "Hedef seç",
+      "change": "Değiştir",
+      "progress": "{target} içinden {done}",
+      "kept": "Hedefe ulaşıldı. Aferin!",
+      "missed": "{target} içinden {done}: hedef burada bitiyor, ceza yok.",
+      "sheetTitle": "Haftalık hedefin",
+      "sheetText": "Yalnızca tek bir taahhüt, senin seçtiğin. Değiştirebilir ya da bırakabilirsin: sana karşı hiçbir şey kullanılmaz.",
+      "skip": "Bu hafta değil",
+      "remainingReports(plural, param=n)": {
+        "one": "{n} rapor günü kaldı",
+        "other": "{n} rapor günü kaldı"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "one": "{n} inziva kaldı",
+        "other": "{n} inziva kaldı"
+      },
+      "remainingChapters(plural, param=n)": {
+        "one": "{n} bölüm kaldı",
+        "other": "{n} bölüm kaldı"
+      },
+      "suggestReports(plural, param=n)": {
+        "one": "{n} rapor günü",
+        "other": "{n} rapor günü"
+      },
+      "suggestRetreats(plural, param=n)": {
+        "one": "{n} inziva",
+        "other": "{n} inziva"
+      },
+      "suggestChapters(plural, param=n)": {
+        "one": "{n} bölüm",
+        "other": "{n} bölüm"
+      }
+    },
+    "cards": {
+      "subtitle": "Ulaştığın adımların kartları; saklaman ya da paylaşman için.",
+      "empty": "İlk kartın seni bekliyor: ilk raporunla birlikte gelir.",
+      "locked": "Ulaşılacak",
+      "lockedTitle": "Bu kart seni bekliyor",
+      "lockedText": "Almak için “{name}” adımına ulaş.",
+      "pageTitle": "Kartın",
+      "share": "Kartı paylaş",
+      "shareSubject": "CMFI Connect'te “{name}” adımım"
+    },
+    "collective": {
+      "title": "Grubun yürüyüşü",
+      "sharedThisWeek(plural, param=n)": {
+        "one": "{total} müritten {n} tanesi bu hafta rapor paylaştı",
+        "other": "{total} müritten {n} tanesi bu hafta rapor paylaştı"
+      },
+      "empty": "Bu hafta henüz kimse paylaşmadı. Herkes kendi hızında yürür.",
+      "reports(plural, param=n)": {
+        "one": "Bu hafta {n} rapor alındı",
+        "other": "Bu hafta {n} rapor alındı"
+      },
+      "noDisciples": "Yol birlikte de yürünür: müritlere eşlik ettiğinde haftalık yürüyüşleri burada, isimsiz olarak görünür.",
+      "anonymous": "Grup için bir toplam; isimsiz ve sıralamasız."
+    }
+  },
+  "menu": {
+    "open": "Menüyü aç",
+    "discover": "Keşfet",
+    "seeProfile": "Profilimi gör"
+  },
+  "me": {
+    "title": "Profilim",
+    "firstDay": "İlk raporunu doldur: serin bugün başlıyor.",
+    "edit": "Profilimi düzenle",
+    "journey": "Yolculuğum",
+    "streak": "Seri",
+    "steps": "Adımlar",
+    "timeMonth": "Bu ay Tanrı ile",
+    "nextStep": "sıradaki: {name}",
+    "soulsDue": "{n} kişi tekrar görüşülecek",
+    "souls(plural, param=n)": {
+      "one": "{n} kişi",
+      "other": "{n} kişi"
+    }
+  },
+  "invite": {
+    "menuTitle": "Arkadaşlarını davet et",
+    "menuSubtitle": "İlk haftalarından sonra her birinize 1 ay Premium",
+    "renameWarning": "Bunu değiştirirsen, daha önce gönderdiğin davet bağlantıları artık çalışmaz.",
+    "screen": {
+      "title": "Arkadaşlarını davet et",
+      "discipleTitle": "Bir mürit davet et",
+      "headline": "Kardeşlerini getir",
+      "reward": "İlk aylarında 7 rapor doldurduklarında sana ve onlara 1 ay Premium. Yılda 12 aya kadar hediye.",
+      "discipleHeadline": "Yeni bir mürit ile yürü",
+      "discipleText": "Gelecekteki müridin bu bağlantıyla kaydolur: sana bir mürit yetiştiren isteği gönderir, sen de tek dokunuşla kabul edersin. İlk haftasından sonra her birinize bir ay Premium.",
+      "toDisciple": "Biriyle mi yürüyorsun? Mürit yetiştiren bağlantını gönder",
+      "shareButton": "Bağlantımı paylaş",
+      "share": "Seni CMFI Connect'e davet ediyorum; Tanrı ile yürüyüşünü her gün kaydetmen için cemaatin uygulaması. Bağlantımla kaydol: {link}",
+      "discipleShare": "Tanrı ile yürüyüşünde sana eşlik edebilmem için seni CMFI Connect'e davet ediyorum. Bu bağlantıyla kaydol ve beni mürit yetiştirenin olarak seç: {link}",
+      "invited(plural, param=n)": {
+        "one": "{n} kişi davet edildi",
+        "other": "{n} kişi davet edildi"
+      },
+      "active(plural, param=n)": {
+        "one": "{n} kişi ilk haftasını tamamladı",
+        "other": "{n} kişi ilk haftasını tamamladı"
+      },
+      "months(plural, param=n)": {
+        "one": "Bu yıl {max} ayın {n} tanesi alındı",
+        "other": "Bu yıl {max} ayın {n} tanesi alındı"
+      }
+    },
+    "field": {
+      "label": "Seni kim davet etti?",
+      "hint": "kullanıcı adı, örneğin paul.ngono",
+      "found": "{name} tarafından davet edildin",
+      "unknown": "Kullanıcı adı bulunamadı",
+      "disciple": "{name} mürit yetiştirenim olur · raporlarımı görecek",
+      "request": "{name} isteğini alacak."
+    },
+    "alreadyMember": "Zaten bir hesabın var: bu davet yeni üyeler içindir."
+  },
+  "settings": {
+    "analytics": "Uygulamayı geliştirmeye yardım et",
+    "analyticsText": "Adın, numaran ya da yazdıkların olmadan kullanım istatistikleri",
+    "title": "Ayarlar",
+    "practice": "Uygulamam",
+    "help": "Yardım",
+    "contact": "Bize ulaş",
+    "privacy": "Gizlilik",
+    "terms": "Kullanım koşulları",
+    "storage": "Depolama",
+    "bibleAudio": "İndirilen sesli Kutsal Kitap"
+  },
+  "reading": {
+    "title": "Okumam",
+    "moreSubtitle": "Okuduğun kitaplar, sayfa sayfa",
+    "moreCount(plural, param=n)": {
+      "one": "{n} kitap sürüyor",
+      "other": "{n} kitap sürüyor"
+    },
+    "add": "Kitap ekle",
+    "reading": "Devam eden",
+    "finished": "Bitenler",
+    "setAside": "Kenara konanlar",
+    "empty": "Henüz kitap yok",
+    "emptyText": "Okuduğun kitabı ekle: raporundaki sayfalar onu ilerletecek.",
+    "page": "{total} sayfanın {page}. sayfası",
+    "finishedOn": "{date} tarihinde bitti",
+    "monthBooks(plural, param=n)": {
+      "one": "{month} ayında kitap",
+      "other": "{month} ayında kitap"
+    },
+    "inYear": "{year} yılında",
+    "pagesRead": "sayfa okundu",
+    "chart": "{year} yılının her ayında biten kitaplar",
+    "chartMonth(plural, param=n)": {
+      "one": "{month}: {n} kitap",
+      "other": "{month}: {n} kitap"
+    },
+    "pick": "Hangi kitabı okuyorsun?",
+    "mine": "Devam eden kitaplarım",
+    "choose": "Okunan kitabı seç",
+    "change": "Değiştir",
+    "current": "Şimdiki kitap",
+    "readUpTo": "{page}. sayfaya kadar okundu",
+    "willReach": "{total} sayfanın {page}. sayfasına ulaşırsın",
+    "searchHint": "Başlık ya da yazar",
+    "searchUnavailable": "Arama şu anda yanıt vermiyor. Kitabı elle yaz.",
+    "noResult": "Kitap bulunamadı. Elle yaz.",
+    "manual": "Bulunamadı mı? Başlığı, yazarı ve sayfa sayısını yaz",
+    "fieldTitle": "Başlık",
+    "fieldAuthor": "Yazar",
+    "fieldPages": "Sayfa sayısı",
+    "titleRequired": "Başlığı gir.",
+    "pagesRequired": "Sayfa sayısını gir (1 ile 20.000 arası).",
+    "pages(plural, param=n)": {
+      "one": "{n} sayfa",
+      "other": "{n} sayfa"
+    },
+    "pagesUnknown": "girilecek sayfa",
+    "added": "“{title}” okumana eklendi",
+    "finishedQuestion": "Bu kitabı bitirdin mi?",
+    "finishedText": "{total} sayfanın {page}. sayfasına ulaştın.",
+    "finishedYes": "Evet, bitirdim",
+    "finishedNo": "Henüz değil, devam ediyorum",
+    "finishedToast": "Aferin, kitap bitti!",
+    "monthCount(plural, param=n)": {
+      "one": "{month} ayının ilk kitabı",
+      "other": "{month} ayının {n}. kitabı"
+    },
+    "markFinished": "Bitti olarak işaretle",
+    "readAgain": "Yeniden oku",
+    "putAside": "Kenara koy",
+    "remove": "Okumamdan çıkar",
+    "removeTitle": "Bu kitap çıkarılsın mı?",
+    "removeText": "“{title}” okumandan çıkar. Raporlarındaki sayfalar kalır.",
+    "booksFinished(plural, param=n)": {
+      "zero": "Bu dönemde biten kitap yok",
+      "one": "Bu dönemde {n} kitap bitti",
+      "other": "Bu dönemde {n} kitap bitti"
+    },
+    "bookOf": "Kitap: {title}",
+    "edit": "Düzenle",
+    "editTitle": "Kitabı düzenle",
+    "save": "Kaydet",
+    "saved": "Kitap güncellendi."
+  },
+  "games": {
+    "soonTitle": "Oyunlar yakında geliyor",
+    "soonText": "Sözü oynayarak öğren: seviyeler, puanlar ve üyeler arasında bir sıralama. Biraz daha sabır!",
+    "start": "Başla",
+    "replay": "Tekrar oyna",
+    "check": "Kontrol et",
+    "next": "Devam",
+    "locked": "Önce ondan önceki dersi bitir.",
+    "right": "Aferin!",
+    "wrong": "Pek değil",
+    "rightAnswer": "Doğru yanıt: {answer}",
+    "retry": "Bir daha görelim",
+    "quit": "Dersten çık",
+    "quitTitle": "Dersten çıkılsın mı?",
+    "quitText": "Bu dersteki yanıtların saklanmayacak.",
+    "quitConfirm": "Çık",
+    "done": "Ders tamam!",
+    "perfect": "Hiç hata yok!",
+    "replayDone": "Ders tekrar edildi!",
+    "points": "Puan",
+    "firstTry": "İlk denemede",
+    "stars": "Yıldız",
+    "streak(plural, param=n)": {
+      "one": "Üst üste {n} gün",
+      "other": "Üst üste {n} gün"
+    },
+    "levelUp": "{n}. seviyeye ulaşıldı!",
+    "level": "Seviye {n}",
+    "levelOf": "Seviye {n} · {total} içinden {done}",
+    "goal": "{goal} içinden {done}",
+    "goalLabel": "Günün hedefi: {goal} puandan {done}",
+    "pointsLabel": "{n} puan",
+    "streakLabel": "Oyun serisi",
+    "sending": "Dersin gönderiliyor…",
+    "sendFailed": "Dersin gönderilemedi. Kaybolmadı: bağlantı gelince tekrar dene.",
+    "sendRetry": "Tekrar dene",
+    "lessonDone": "Ders tamam",
+    "lessonLocked": "Ders kilitli",
+    "leaderboard": "Sıralama",
+    "week": "Bu hafta",
+    "ever": "Tüm zamanlar",
+    "scopeAll": "Herkes",
+    "scopeCircle": "Çevrem",
+    "joinTitle": "Sıralamada görünmek ister misin?",
+    "joinText": "Diğer üyeler kullanıcı adını, fotoğrafını ve oyun puanlarını görecek. İstediğin zaman fikrini değiştirebilirsin.",
+    "joinYes": "Evet, katılıyorum",
+    "joinNo": "Hayır, teşekkürler",
+    "appear": "Sıralamada görün",
+    "boardEmpty": "Bu hafta henüz kimse oynamadı. İlk sen ol.",
+    "boardEmptyCircle": "Çevrendeki kimsenin burada henüz puanı yok.",
+    "notInBoard": "Sıralamada görünmüyorsun.",
+    "you": "Sen",
+    "dailyTitle": "Günün meydan okuması",
+    "dailyText": "5 soru · +15 puan",
+    "dailyDone": "Günün meydan okuması tamam. Yarın görüşürüz!",
+    "dailyEnd": "Meydan okuma tamam!",
+    "seeBoard": "Sıralamayı gör",
+    "rank": "{n}. sıra",
+    "sendLater": "Çıkabilirsin: bağlantı gelir gelmez kendiliğinden gönderilecek.",
+    "readIn": "“{place}” bölümünde oku",
+    "levelStars": "Yıldız: {total} içinden {stars}",
+    "combo(plural, param=n)": {
+      "one": "Üst üste {n}!",
+      "other": "Üst üste {n}!"
+    },
+    "letters": "ABCD",
+    "orderHint": "Öğelere doğru sırayla dokun. Bir yeri boşaltmak için ona dokun.",
+    "matchHint": "Soldaki bir öğeye, sonra sağdaki eşine dokun.",
+    "offlineTitle": "Çevrimdışı oyna",
+    "offlineText(plural, param=n)": {
+      "one": "Bu kursun dersini indir",
+      "other": "Bu kursun {n} dersini indir"
+    },
+    "offlineKept": "Kurs telefonunda saklanıyor",
+    "offlineLoading": "İndiriliyor…",
+    "offlineUpdate": "Güncelle",
+    "offlineRemove": "Telefondan kaldır",
+    "offlineDone": "Kurs saklandı: ağ olmadan oynayabilirsin.",
+    "offlineBanner": "Çevrimdışı: derslerin ağ gelir gelmez gönderilecek.",
+    "flightShort": "Bonus",
+    "offlineKeptShort": "Saklandı",
+    "offlineShort(plural, param=n)": {
+      "one": "{n} ders",
+      "other": "{n} ders"
+    },
+    "flightTitle": "Uçan ayet",
+    "flightText": "Bonus: bir ayetin sözcüklerini sırayla yakala",
+    "flightHint": "Zoé'yi uçurmak için üstüne ya da altına dokun ve sözcükleri sırayla yakala.",
+    "flightWon": "Ayet öğrenildi!",
+    "flightLost": "Zoé kalplerini kaybetti",
+    "flightLostText": "Önemli değil: ayet seni bekliyor. Tekrar dene!",
+    "flightAgain": "Tekrar dene",
+    "flightNext": "Başka bir ayet",
+    "flightDone": "Tamam",
+    "journey": {
+      "title": "Kenan'ın Fethi",
+      "subtitle": "Mısır'dan Kenan'a, her aşamada bir ayet",
+      "stage": "Aşama {n} / {total}",
+      "places": [
+        "Mısır",
+        "Mısır'dan çıkış yolu",
+        "Kızıldeniz",
+        "Elim",
+        "Refidim",
+        "Sinay",
+        "Buluşma Çadırı",
+        "Kadeş",
+        "Moav ovaları",
+        "Şeria Irmağı",
+        "Eriha",
+        "Kenan"
+      ],
+      "stories": [
+        "Mısır'da köle olan İsrail feryat eder ve Tanrı işitir.",
+        "Fısıh gecesinde RAB halkını çıkarır.",
+        "Deniz açılır: İsrail kuru toprakta yürüyerek geçer.",
+        "Susuzluktan sonra on iki pınar ve yetmiş hurma ağacı.",
+        "Amalek saldırır; Musa ellerini havada tutar.",
+        "Dağın eteğinde Tanrı yasasını verir.",
+        "RAB'bin görkemi çadırı doldurur.",
+        "On casus korkar; Yeşu ile Kaleb iman eder.",
+        "İçeri girmeden önce Musa, İsrail'e Tanrı'yı sevmeyi hatırlatır.",
+        "Nehir, antlaşma sandığının önünde durur.",
+        "Yedi gün yürüyüş ve surlar yıkılır.",
+        "Vaat edilen diyar: Tanrı bütün sözlerini tuttu."
+      ],
+      "won": "Aşama geçildi!",
+      "finished": "Kenan'a girdin!",
+      "finishedText": "Mısır'dan Kenan'a: yolculuğun on iki ayetini sakladın.",
+      "next": "Sonraki aşama",
+      "map": "Haritayı gör",
+      "play": "Oyna",
+      "free": "Serbest uçuş",
+      "freeText": "Sırf zevkine rastgele bir ayet",
+      "locked": "{place}, aşama kapalı",
+      "open": "{place}, oynanacak aşama",
+      "done": "{place}, aşama geçildi",
+      "kept": "{total} içinden {n}"
+    },
+    "flightHearts(plural, param=n)": {
+      "one": "{n} kalp",
+      "other": "{n} kalp"
+    }
+  },
+  "sheetImport": {
+    "title": "Excel'den içe aktar",
+    "intro": "Geçmiş günlerini bir seferde doldur: bir Excel dosyası, her gün için bir satır. Raporu zaten olan bir günün üzerine asla yazılmaz.",
+    "dateColumn": "Tarih",
+    "modelName": "rapor_sablonu",
+    "modelTitle": "Şablonu al",
+    "modelText": "Öğelerin sütun olarak yer aldığı bir Excel dosyası. Her gün için bir satır yaz: tarih (2026-11-03 ya da 03/11/2026), sonra rakamların. Süreler dakika cinsindendir.",
+    "modelButton": "Şablonu indir",
+    "fileTitle": "Doldurduğun dosyayı seç",
+    "fileText": "Şablonun biçiminde bir .xlsx dosyası. Sen onaylamadan hiçbir şey kaydedilmez.",
+    "fileButton": "Bir Excel dosyası seç",
+    "notExcel": "Bu dosya okunabilir bir Excel dosyası (.xlsx) değil.",
+    "toFill(plural, param=n)": {
+      "one": "İçe aktarılacak {n} gün",
+      "other": "İçe aktarılacak {n} gün"
+    },
+    "nothing": "Bu dosyada içe aktarılacak gün yok.",
+    "alreadyFilled(plural, param=n)": {
+      "one": "{n} gün zaten dolu, olduğu gibi bırakıldı",
+      "other": "{n} gün zaten dolu, olduğu gibi bırakıldı"
+    },
+    "future(plural, param=n)": {
+      "one": "Gelecekte {n} satır, yok sayıldı",
+      "other": "Gelecekte {n} satır, yok sayıldı"
+    },
+    "badRows(plural, param=n)": {
+      "one": "{n} okunamayan satır (satır {rows}): düzeltilecek bir tarih ya da sayı",
+      "other": "{n} okunamayan satır (satırlar {rows}): düzeltilecek bir tarih ya da sayı"
+    },
+    "unknownColumns": "Tanınmayan sütunlar: {columns}",
+    "run(plural, param=n)": {
+      "one": "{n} günü içe aktar",
+      "other": "{n} günü içe aktar"
+    },
+    "progress": "{total} içinden {done}…",
+    "saved(plural, param=n)": {
+      "one": "{n} gün içe aktarıldı.",
+      "other": "{n} gün içe aktarıldı."
+    },
+    "failed(plural, param=n)": {
+      "one": "{n} gün kaydedilemedi.",
+      "other": "{n} gün kaydedilemedi."
+    },
+    "exportTile": "Dışa aktar",
+    "exportHint": "PDF, elektronik tablo, WhatsApp",
+    "importTile": "İçe aktar",
+    "importHint": "Excel'den"
+  },
+  "donation": {
+    "title": "Bağış yap",
+    "menuHint": "Bu uygulamaya seçtiğin tutarla destek ol",
+    "intro": "Bu uygulamaya seçtiğin tutarda bir bağışla destek ol. Mobile Money ya da kartla, güvenli biçimde ödersin.",
+    "amount": "Tutar",
+    "other": "Başka tutar",
+    "bounds": "{min} ile {max} arasında.",
+    "give": "{amount} bağışla",
+    "giveCard": "{amount} kartla bağışla",
+    "unavailable": "Ödeme şimdilik kullanılamıyor. Daha sonra tekrar dene.",
+    "waitingSlow": "Hâlâ bekleniyor. Bu sayfayı kapatsan bile ödeme gelir gelmez bağışın kaydedilecek.",
+    "waitingCard": "Kart bilgilerini güvenli ödeme sayfasına gir. Ödeme alınır alınmaz bağışın burada onaylanır.",
+    "thanksTitle": "Bağışın için teşekkürler!",
+    "thanksText": "{amount} tutarındaki bağışın alındı. Rab sana yüz katıyla karşılık versin.",
+    "verse": "“Tanrı sevinçle vereni sever.” (2. Korintliler 9:7)",
+    "done": "Tamam"
+  },
+  "tour": {
+    "skip": "Geç",
+    "next": "İleri",
+    "done": "Anladım",
+    "stepOf": "{n}/{total}",
+    "replay": "Alan turlarını yeniden göster",
+    "replayText": "Her alan kendini yeniden tanıtır",
+    "replayed": "Tamam: her alan bir sonraki ziyaretinde kendini yeniden tanıtacak.",
+    "spaces": {
+      "home": "Ana sayfa",
+      "reports": "Rapor",
+      "games": "Oyunlar",
+      "bible": "Kutsal Kitap",
+      "you": "Sen",
+      "prayer": "Dua",
+      "hymns": "İlahiler",
+      "teachings": "Öğretiler",
+      "ministry": "Hizmetimiz",
+      "events": "Etkinlikler",
+      "donate": "Bağış yap",
+      "premium": "Premium",
+      "documents": "Belgelerimiz",
+      "notifications": "Bildirimler"
+    },
+    "steps": {
+      "homeDay": {
+        "title": "Bir bakışta günün",
+        "text": "Altın halka günlük raporunla dolar. Yanında: hedeflerin, inziva zamanların, serin ve haftanın günleri."
+      },
+      "homeReport": {
+        "title": "Bugünün raporu",
+        "text": "Buradan başla ya da kaldığın yerden devam et. Bağlantı olmasa bile kaydedilir."
+      },
+      "homeShortcuts": {
+        "title": "İlahiler ve dua",
+        "text": "Cemaatin ilahi kitapları ve 15 dakikalık inziva zamanların bir dokunuş uzakta."
+      },
+      "homeBell": {
+        "title": "Duyurular",
+        "text": "Zil sana önderlerinden haberler getirir; yeni bir şey olduğunda bir rozet seni haberdar eder."
+      },
+      "reportsViews": {
+        "title": "Bugün, Geçmiş, Özet",
+        "text": "Gününü doldur, geçmiş günlere bak, sonra haftalık, aylık ya da yıllık yolunu gör."
+      },
+      "reportsDay": {
+        "title": "Başka bir gün",
+        "text": "Dünü doldurmayı mı unuttun? Günü takvimden seç."
+      },
+      "reportsStopwatch": {
+        "title": "Kronometre",
+        "text": "Duanı ya da okumanı zamanla: dakikalar raporuna kendiliğinden eklenir."
+      },
+      "reportsItems": {
+        "title": "Öğelerin ve hedeflerin",
+        "text": "Kendi öğelerini ekle ve her biri için kendi hızında bir hedef koy."
+      },
+      "reportsExport": {
+        "title": "Raporlarını dışa aktar",
+        "text": "Seçtiğin dönem için yazdırmak ya da göndermek üzere PDF, Excel için elektronik tablo ya da WhatsApp için mesaj olarak. Bu bir Premium özelliğidir."
+      },
+      "gamesStats": {
+        "title": "İlerlemen",
+        "text": "Serin, puanların ve bugünün hedefi; daha aşağıda ders yolun. Puanlar oyun içindir, asla imanının ölçüsü değildir."
+      },
+      "gamesExtras": {
+        "title": "Sıralama, uçuş ve çevrimdışı",
+        "text": "İstersen sıralamaya katıl, \"Uçan ayet\" ile Kenan'a uç ve bağlantı olmadan oynamak için bir kursu sakla."
+      },
+      "biblePassage": {
+        "title": "Kitap ve bölüm",
+        "text": "Bir bölüm seçmek için buraya dokun ya da bölümü değiştirmek için kaydır. Vurgulamak, kaydetmek veya paylaşmak için bir ayete dokun."
+      },
+      "bibleVersion": {
+        "title": "Çeviri",
+        "text": "Çeviriler arasında geçiş yap ve bağlantı olmadan okumak ve aramak için birini indir."
+      },
+      "bibleListen": {
+        "title": "Sözü dinle",
+        "text": "Telefonunun sesi sana bölümü ayet ayet okur."
+      },
+      "bibleMore": {
+        "title": "Daha da fazlası",
+        "text": "Okuma planın, ezber, Ayetlerim, konkordans ve yer imi burada."
+      },
+      "youCard": {
+        "title": "Kartın",
+        "text": "Fotoğrafın, adın ve kullanıcı adın: kardeşlerin seni kullanıcı adınla bulur."
+      },
+      "youNumbers": {
+        "title": "Yürüyüşün",
+        "text": "Serin, adımların ve bu ay Tanrı ile geçirdiğin süre. Bunlar senin: neyi paylaşacağını sen seçersin."
+      },
+      "youDiscover": {
+        "title": "Keşfet",
+        "text": "Etkinlikler, hizmetimiz, sesli öğretiler ve cemaatin belgeleri."
+      },
+      "youSettings": {
+        "title": "Ayarlar",
+        "text": "Hatırlatmalar, görünüm, dil… ve bu turları istediğin zaman yeniden görmenin bir yolu."
+      },
+      "prayerToday": {
+        "title": "Bugünün duası",
+        "text": "Bu hafta dua ettiğin günler, dua sürein ve şimdi başlatılacak inziva."
+      },
+      "prayerReminders": {
+        "title": "Hatırlatmaların",
+        "text": "Her inziva için bir saat seç: sabah, öğlen, akşam ve gece."
+      },
+      "prayerRoutine": {
+        "title": "Günlük düzenin",
+        "text": "Madde madde yönlendirilen dört adet 15 dakikalık inziva. Her biri süresini raporuna ekler."
+      },
+      "prayerTogether": {
+        "title": "Birlikte dua et",
+        "text": "Bir ısrarlı dua konusu oluştur ve kardeşlerini onu seninle taşımaya davet et."
+      },
+      "hymnsBook": {
+        "title": "İlahi kitabı",
+        "text": "İlahi kitabını değiştirmek için kapağı kaydır ya da adına dokun. Her şey çevrimdışı çalışır."
+      },
+      "hymnsNumber": {
+        "title": "Numaraya git",
+        "text": "Ayinde duyurulan numarayı yaz, ilahi açılır."
+      },
+      "hymnsSearch": {
+        "title": "Ara",
+        "text": "Bir ilahiyi başlığından ya da sözlerinden birkaç sözcükle bul."
+      },
+      "hymnsViews": {
+        "title": "Favoriler ve son açılanlar",
+        "text": "Saklamak için bir ilahinin yıldızına dokun; son söylediklerin seni burada bekler."
+      },
+      "teachingsSearch": {
+        "title": "Bir mesaj bul",
+        "text": "Başlığından, konuşmacısından ya da açıklamasındaki bir sözcükten."
+      },
+      "teachingsFilters": {
+        "title": "Süz",
+        "text": "Bir konuşmacı, bir yıl ya da bir etkinlik yılı seç."
+      },
+      "teachingsCategories": {
+        "title": "Konular",
+        "text": "Bir konudan diğerine geç; \"İndirilenler\" mesajlarını çevrimdışı dinlemen için saklar."
+      },
+      "ministryNations": {
+        "title": "Uluslar",
+        "text": "Hizmetin var olduğu ulusların küresini çevir ve her biri için dua et."
+      },
+      "ministryLives": {
+        "title": "Kurucumuz ve önderimiz",
+        "text": "Hayatları, önemli tarihleri ve Tanrı'nın onlar aracılığıyla yaptıkları."
+      },
+      "ministryMenu": {
+        "title": "Amacımız, misyonerlerimiz ve kahramanlarımız",
+        "text": "Hizmetin üç hedefi ve ona hizmet edenlerin hayatları."
+      },
+      "eventsNext": {
+        "title": "Cemaat etkinlikleri",
+        "text": "Bir sonraki burada görünür: programını görmek, kaydolmak, hatırlatma almak ya da takvimine eklemek için ona dokun."
+      },
+      "donateAmounts": {
+        "title": "Bağışın",
+        "text": "Bir tutar seç ya da kendi tutarını gir. Desteğin uygulamanın tüm cemaat için sürmesini sağlar."
+      },
+      "donateMethod": {
+        "title": "Ödeme yöntemin",
+        "text": "Mobile Money ya da kart, ülkenin para biriminde."
+      },
+      "donateGive": {
+        "title": "Bağışla",
+        "text": "Ödeme güvenli bir sayfadan geçer. \"Tanrı sevinçle vereni sever\" (2. Korintliler 9:7)."
+      },
+      "premiumBenefits": {
+        "title": "Premium'un kattıkları",
+        "text": "Çevrimdışı öğretiler, Tanrı ile yılın ya da widget gibi ek kolaylıklar. Uygulamanın özü ücretsiz kalır."
+      },
+      "premiumPlans": {
+        "title": "Planlar",
+        "text": "Sana uyan süreyi seç: aylık, altı aylık, yıllık ya da ömür boyu."
+      },
+      "documentsSearch": {
+        "title": "Bir belge bul",
+        "text": "Başlığından, açıklamasından ya da kategorisinden. Açmak için bir belgeye, saklamak için oka dokun."
+      },
+      "documentsCategories": {
+        "title": "Kategoriler",
+        "text": "Kitaplığa konu konu göz at."
+      },
+      "notificationsInbox": {
+        "title": "Duyurular",
+        "text": "Önderlerinden haberler resimleri ve PDF'leriyle buraya gelir."
+      }
+    }
+  }
+}

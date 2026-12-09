@@ -35,6 +35,6 @@ Future<VerseWidgetData> verseWidget(Ref ref) async {
     },
     source: calendar.source,
     title: locale.buildSync().verses.title,
-    rightToLeft: locale.languageCode == 'ar',
+    rightToLeft: const {'ar', 'he'}.contains(locale.languageCode),
   );
 }

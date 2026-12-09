@@ -1,0 +1,4168 @@
+{
+  "app": {
+    "name": "CMFI Connect",
+    "tagline": "매일 함께 자라 가요.",
+    "languageName": "한국어",
+    "shareInvite": "CMFI Connect 앱을 내려받으세요",
+    "shareOnApp": "CMFI Connect의 {what}",
+    "shareStores": "Android: {android}\niPhone: {ios}"
+  },
+  "common": {
+    "retry": "다시 시도",
+    "cancel": "취소",
+    "save": "저장",
+    "close": "닫기",
+    "back": "뒤로",
+    "soon": "곧 만나요",
+    "optional": "(선택)",
+    "and": "및",
+    "loading": "불러오는 중…",
+    "done": "완료",
+    "rangeStart": "시작",
+    "rangeEnd": "끝"
+  },
+  "errors": {
+    "network": "인터넷에 연결되어 있지 않아요. 네트워크를 확인하고 다시 시도해 주세요.",
+    "unauthorized": "로그인이 만료되었어요. 다시 로그인해 주세요.",
+    "invalidCredentials": "전화번호나 비밀번호가 맞지 않아요.",
+    "badRequest": "올바르지 않은 정보가 있어요.",
+    "conflict": "이미 있는 항목이에요.",
+    "notFound": "항목을 찾을 수 없어요.",
+    "server": "서버에 문제가 생겼어요. 잠시 후에 다시 시도해 주세요.",
+    "unknown": "문제가 생겼어요. 다시 시도해 주세요.",
+    "forbidden": "이 작업은 할 수 없어요.",
+    "eventFull": "이 행사는 남은 자리가 없어요.",
+    "registrationClosed": "이 행사의 등록이 마감되었어요.",
+    "mediaTooLarge": "이미지가 너무 커요(최대 8MB).",
+    "mediaUnsupported": "JPEG 또는 PNG 이미지를 선택해 주세요.",
+    "notParticipant": "선포를 세려면 먼저 이 주제에 참여해 주세요.",
+    "importunityClosed": "이 주제는 마감되어 더 이상 선포를 세지 않아요.",
+    "usernameNotFound": "이 사용자 이름을 쓰는 사람이 없어요. 철자를 확인해 주세요.",
+    "ownerCannotLeave": "직접 만든 주제예요. 나가지 말고 삭제해 주세요.",
+    "tooManyPeople": "목록이 가득 찼어요(최대 500명).",
+    "avatarInvalid": "이 사진은 사용할 수 없어요. 다른 사진을 선택해 주세요.",
+    "reportsNotShared": "이 멤버는 더 이상 보고서를 공유하지 않아요.",
+    "invalidPhone": "인식할 수 없는 번호예요. 국가 번호(+237…)를 추가해 주세요.",
+    "providerUnavailable": "이 통신사는 지금 이 결제를 받지 않아요.",
+    "amountOutOfBounds": "통신사가 받을 수 있는 금액을 벗어났어요.",
+    "alreadyPaid": "등록비를 이미 결제했어요.",
+    "paymentsDisabled": "모바일 머니 결제는 아직 사용할 수 없어요.",
+    "paymentRequired": "유료 행사예요. 모바일 머니로 등록비를 결제해 주세요.",
+    "paidRegistration": "결제가 끝난 등록이에요. 취소하려면 주최 측에 문의해 주세요.",
+    "eventHasPayments": "멤버들이 결제했어요. 먼저 관리자 사이트에서 결제를 환불해 주세요.",
+    "peoplePaid": "결제가 끝난 등록은 인원수를 바꿀 수 없어요.",
+    "cardsDisabled": "카드 결제는 지금 사용할 수 없어요.",
+    "cardMinimum": "카드로 결제하기에는 금액이 너무 적어요. 모바일 머니로 결제해 주세요."
+  },
+  "validation": {
+    "required": "필수 항목이에요",
+    "phoneRequired": "번호를 입력해 주세요",
+    "passwordRequired": "비밀번호를 입력해 주세요",
+    "passwordTooShort": "6자 이상",
+    "invalidPhone": "올바르지 않은 전화번호예요",
+    "invalidEmail": "올바르지 않은 이메일 주소예요",
+    "invalidCode": "공백 없이 영문자와 숫자만"
+  },
+  "welcome": {
+    "seek": {
+      "before": "매일 ",
+      "marked": "하나님",
+      "after": "을 먼저 구해요",
+      "text": "말씀 읽기, 기도, 금식을 몇 초 만에 기록하고, 주마다 자라는 모습을 확인해 보세요."
+    },
+    "worship": {
+      "before": "어디서나 ",
+      "marked": "기도",
+      "after": "하고 찬양해요",
+      "text": "공동체의 찬송가를 찾고, 매일 형제자매와 함께 기도 제목을 품어 보세요."
+    },
+    "community": {
+      "before": "내 ",
+      "marked": "공동체",
+      "after": "와 가까이 지내요",
+      "text": "우리 회중의 행사와 공지를 한곳에서 보고, 아무것도 놓치지 마세요."
+    },
+    "step": "{total}개 중 {current}번째 화면",
+    "sample": {
+      "name": "은혜",
+      "withGod": "오늘 하나님과 1시간 15분",
+      "streakDays": "24일",
+      "bibleReading": "말씀 읽기",
+      "chapters": "10장",
+      "hymnNumber": "1장",
+      "hymnTitle": "Donnons-Lui la gloire",
+      "hymnBook": "Chants d'édification, volume 1",
+      "hymnLines": "Alléluia, louez notre Dieu,\nLe Tout-Puissant qui a pris Son règne.",
+      "hymnChorus": "Donnons-Lui la gloire (2x)",
+      "praying": "12명이 기도하고 있어요",
+      "retreat": "청년 수양회",
+      "place": "야운데 · 3일",
+      "register": "등록",
+      "announcement": "공지",
+      "notice": "주일 예배는 오전 9시에 시작해요."
+    },
+    "next": "계속",
+    "skip": "건너뛰기",
+    "createAccount": "계정 만들기",
+    "haveAccount": "이미 계정이 있어요"
+  },
+  "auth": {
+    "phone": "전화번호",
+    "dialCode": "국가 번호: {code}",
+    "password": "비밀번호",
+    "showPassword": "비밀번호 보기",
+    "hidePassword": "비밀번호 숨기기",
+    "login": {
+      "title": "다시 만나서 반가워요",
+      "subtitle": "로그인하고 하나님과의 동행과 공동체를 이어 가세요.",
+      "welcomeBack": "와 주셔서 기뻐요!",
+      "submit": "로그인",
+      "noAccount": "아직 계정이 없나요?",
+      "createAccount": "계정 만들기"
+    },
+    "register": {
+      "step": "{current} / {total}",
+      "title": "계정 만들기",
+      "subtitle": "전화번호로 로그인하게 돼요.",
+      "firstName": "이름",
+      "lastName": "성",
+      "passwordHelp": "6자 이상",
+      "email": "이메일",
+      "submit": "계속",
+      "haveAccount": "이미 계정이 있나요?",
+      "login": "로그인",
+      "alreadyUsed": "이 전화번호나 이메일로 만든 계정이 이미 있어요. 로그인해 주세요.",
+      "emailHint": "you@example.com"
+    },
+    "church": {
+      "title": "나의 교회",
+      "subtitle": "리더들이 나를 찾는 데 도움이 돼요. 나중에 바꿀 수 있어요.",
+      "editTitle": "내 프로필",
+      "editSubtitle": "이름, 교회, 회중 정보를 수정하세요.",
+      "country": "국가",
+      "countryHint": "국가를 선택하세요",
+      "city": "도시",
+      "cityHint": "야운데",
+      "church": "교회",
+      "churchHint": "교회 이름",
+      "assembly": "회중",
+      "assemblyHint": "회중 이름",
+      "info": "이사했거나 회중이 바뀌었나요? 프로필에서 모두 수정할 수 있어요.",
+      "submit": "마치기",
+      "skip": "이 단계 건너뛰기",
+      "saved": "프로필을 저장했어요"
+    },
+    "forgot": {
+      "link": "비밀번호를 잊으셨나요?",
+      "title": "비밀번호 찾기",
+      "phoneText": "번호를 입력하면 새 비밀번호를 정할 수 있는 코드를 문자로 보내 드려요.",
+      "sendCode": "코드 받기",
+      "codeTitle": "코드 입력",
+      "codeText": "{phone}(으)로 6자리 코드를 보냈어요.",
+      "code": "문자로 받은 코드",
+      "codeInvalid": "코드는 6자리예요",
+      "verify": "확인",
+      "resend": "코드 다시 보내기",
+      "resendIn": "{seconds}초 후에 다시 보내기",
+      "changeNumber": "번호 바꾸기",
+      "passwordTitle": "새 비밀번호",
+      "passwordText": "계정의 새 비밀번호를 정해 주세요.",
+      "submit": "저장하고 로그인",
+      "done": "비밀번호를 바꿨어요. 다시 만나서 반가워요!",
+      "remembered": "기억나셨나요?",
+      "invalidCode": "코드가 맞지 않아요.",
+      "expired": "코드가 만료되었어요. 새 코드를 요청해 주세요.",
+      "tooManyRequests": "시도 횟수가 너무 많아요. 잠시 후에 다시 시도해 주세요.",
+      "unavailable": "지금은 비밀번호를 재설정할 수 없어요.",
+      "noAccount": "이 번호를 쓰는 계정이 없어요.",
+      "adminText": "회중 리더나 CMFI Connect 팀에게 임시 비밀번호를 요청해 주세요.",
+      "adminNext": "번호와 임시 비밀번호로 로그인하세요. 앱이 바로 새 비밀번호를 정하라고 안내해 드려요.",
+      "writeTeam": "팀에 문의하기",
+      "mailSubject": "비밀번호 분실"
+    },
+    "biometric": {
+      "faceId": "Face ID",
+      "touchId": "Touch ID",
+      "fingerprint": "지문",
+      "face": "얼굴",
+      "signIn": "{method}(으)로 로그인",
+      "askTitle": "{method}(으)로 로그인할까요?",
+      "askText": "다음부터는 비밀번호를 입력하지 않아도 돼요. 비밀번호는 휴대폰의 보안 저장소에 안전하게 보관돼요.",
+      "enable": "켜기",
+      "later": "나중에",
+      "reason": "CMFI Connect에 로그인",
+      "enableReason": "CMFI Connect 빠른 로그인 켜기",
+      "changed": "비밀번호가 바뀌었어요. 비밀번호로 로그인한 뒤 {method}을(를) 다시 켜 주세요.",
+      "settings": "{method}(으)로 로그인",
+      "settingsText": "비밀번호 입력 없이",
+      "passwordTitle": "내 비밀번호",
+      "passwordLabel": "비밀번호",
+      "confirm": "확인",
+      "enabled": "{method} 로그인을 켰어요"
+    },
+    "social": {
+      "or": "또는",
+      "orWith": "또는 다음으로 계속",
+      "continueWith": "{provider}(으)로 계속",
+      "unavailable": "지금은 Google이나 Apple로 로그인할 수 없어요.",
+      "failed": "로그인이 완료되지 않았어요. 다시 시도해 주세요.",
+      "expired": "로그인이 만료되었어요. Google이나 Apple로 처음부터 다시 시작해 주세요.",
+      "completeTitle": "마지막 단계예요",
+      "completeText": "{provider} 계정이 확인되었어요. 이름을 알려 주세요. 번호는 선택이에요.",
+      "create": "계정 만들기",
+      "phoneTakenTitle": "이 번호로 만든 계정이 이미 있어요",
+      "phoneTakenText": "비밀번호를 입력해 연결하세요. 그러면 {provider} 또는 비밀번호로 로그인할 수 있어요.",
+      "link": "연결하고 로그인",
+      "identityTaken": "이 {provider} 계정은 이미 다른 CMFI Connect 계정에 연결되어 있어요."
+    },
+    "change": {
+      "title": "비밀번호",
+      "text": "계정의 새 비밀번호를 정해 주세요.",
+      "setTitle": "비밀번호 만들기",
+      "setText": "이 계정은 Google이나 Apple로 로그인해요. 비밀번호를 만들면 번호로도 로그인할 수 있어요.",
+      "forcedTitle": "비밀번호를 정해 주세요",
+      "forcedText": "임시 비밀번호로 로그인했어요. 계속하려면 나만 아는 새 비밀번호를 정해 주세요.",
+      "current": "현재 비밀번호",
+      "newPassword": "새 비밀번호",
+      "again": "새 비밀번호 확인",
+      "mismatch": "두 비밀번호가 일치하지 않아요.",
+      "same": "현재 비밀번호와 다른 비밀번호를 정해 주세요.",
+      "submit": "저장",
+      "done": "비밀번호를 저장했어요.",
+      "wrongCurrent": "현재 비밀번호가 맞지 않아요."
+    }
+  },
+  "countries": {
+    "dialCodeTitle": "국가 번호",
+    "title": "내 국가",
+    "search": "국가나 번호 검색",
+    "none": "일치하는 국가가 없어요",
+    "change": "국가 바꾸기"
+  },
+  "nav": {
+    "home": "홈",
+    "reports": "보고서",
+    "hymns": "찬송가",
+    "prayer": "기도",
+    "bible": "성경",
+    "games": "게임",
+    "menu": "나"
+  },
+  "globalSearch": {
+    "open": "검색",
+    "hint": "찬송가, 성경 구절, 말씀 가르침…",
+    "tip": "앱 전체에서 찾아보세요: 찬송가, 성경, 말씀 가르침, 문서, 행사, 기도 제목과 페이지까지.",
+    "recent": "최근 검색",
+    "clearRecent": "모두 지우기",
+    "removeRecent": "“{query}” 삭제",
+    "all": "전체",
+    "kinds": {
+      "pages": "페이지",
+      "bible": "성경",
+      "hymns": "찬송가",
+      "teachings": "말씀 가르침",
+      "documents": "문서",
+      "events": "행사",
+      "prayer": "기도 제목"
+    },
+    "seeAll": "모두 보기",
+    "none": "“{query}”에 대한 결과가 없어요.",
+    "offline": "오프라인: 네트워크가 연결되면 이 부분이 다시 나타나요.",
+    "offlineKept": "오프라인: 내려받은 말씀만 보여요."
+  },
+  "home": {
+    "greeting": "{name}님, 안녕하세요",
+    "greetingNoName": "안녕하세요",
+    "progress": "{total}개 중 {filled}개",
+    "progressLabel": "항목 작성함",
+    "goals": "목표",
+    "weekTitle": "이번 주",
+    "community": "지금 CMFI에서",
+    "eventsTitle": "행사",
+    "hymnsTitle": "찬송가",
+    "hymnsOpen": "찬송가 열기",
+    "continueMyReport": "보고서 이어 쓰기",
+    "startMyReport": "보고서 시작하기",
+    "items": "항목",
+    "goalsTitle": "목표",
+    "retreatsTitle": "수양회",
+    "retreatsValue": "4개 중 {n}개",
+    "streakTitle": "연속 기록",
+    "resume": "하던 곳에서 이어서",
+    "hymnNumber": "찬송가 {number}장",
+    "seeAll": "모두 보기",
+    "retreatsDone": "오늘의 수양회 4개를 모두 마쳤어요",
+    "days(plural, param=n)": {
+      "other": "{n}일"
+    },
+    "hideNumbers": "내 숫자 숨기기",
+    "showNumbers": "내 숫자 보기",
+    "numbersHidden": "숨김",
+    "daysShort": "{n}일",
+    "prayTogether": "함께 기도해요",
+    "invitedBy": "{name}님이 함께 기도하자고 초대했어요",
+    "soulsTitle": "다시 연락할 영혼들",
+    "listenTitle": "말씀 가르침",
+    "soulsText(plural, param=n)": {
+      "other": "오늘 {n}명"
+    },
+    "timeToday": "오늘 하나님과 {time}",
+    "timeTodayNone": "오늘은 하나님과 보낸 시간을 아직 기록하지 않았어요",
+    "timeSpoken": "하나님과 보낸 시간: {time}"
+  },
+  "reports": {
+    "title": "일일 보고서",
+    "myItems": "내 항목",
+    "tabs": {
+      "today": "오늘",
+      "history": "기록",
+      "summary": "요약"
+    },
+    "pickDay": "날짜 선택",
+    "filled": "{total}개 중 {filled}개 작성함",
+    "statusSaved": "저장됨",
+    "statusModified": "저장 안 됨",
+    "standard": "기본",
+    "personal": "내 항목",
+    "createItem": "항목 만들기",
+    "add": "{label} 추가",
+    "note": "오늘의 메모",
+    "noteHint": "말씀 한 구절, 감사한 일…",
+    "save": "오늘 저장",
+    "saved": "오늘을 저장했어요",
+    "measure": {
+      "quantity": "{unit}",
+      "duration": "시간",
+      "both": "{unit} 및 시간",
+      "quantityNoUnit": "수량",
+      "bothNoUnit": "수량 및 시간"
+    },
+    "times(plural, param=n)": {
+      "other": "{n}번"
+    },
+    "sheet": {
+      "quantity": "수량",
+      "duration": "시간",
+      "minus1": "− 1분",
+      "plus1": "+ 1분",
+      "removeMinute": "1분 빼기",
+      "addMinute": "1분 더하기",
+      "holdToRepeat": "누르고 있으면 더 빨라져요",
+      "decrease": "줄이기",
+      "increase": "늘리기",
+      "clear": "지우기",
+      "validate": "완료"
+    },
+    "history": {
+      "daysFilled": "{total}일 중 {filled}일 작성함",
+      "legendFilled": "작성함",
+      "legendMissing": "보고서 없음",
+      "none": "보고서 없음",
+      "fill": "작성하기",
+      "inProgress": "진행 중",
+      "previousMonth": "이전 달",
+      "nextMonth": "다음 달",
+      "today": "오늘"
+    },
+    "summary": {
+      "week": "주",
+      "month": "월",
+      "year": "연",
+      "range": "{from}부터 {to}까지",
+      "regularity": "꾸준함",
+      "daysFilled": "일 작성함",
+      "missingDays(plural, param=n)": {
+        "other": "보고서가 없는 날 {n}일: {days}"
+      },
+      "missingCount(plural, param=n)": {
+        "other": "보고서가 없는 날 {n}일"
+      },
+      "noMissing": "빠진 날이 없어요. 잘했어요!",
+      "perDay": "작성한 날 하루 평균 {value}",
+      "days(plural, param=n)": {
+        "other": "{n}일"
+      },
+      "notFilled": "아직 작성하지 않았어요",
+      "barsCaption": "하루 기준 · 가장 높은 막대: {max}",
+      "barsCaptionMonthly": "한 달 기준 · 가장 높은 막대: {max}",
+      "empty": "이 기간에는 보고서가 없어요.",
+      "goalDays(plural, param=n)": {
+        "other": "{total}일 중 {n}일 목표 달성"
+      },
+      "share": "이 요약 공유하기",
+      "goals": "목표",
+      "goalsAverage": "목표 평균 달성률",
+      "goalsHint": "비어 있는 날도 모두 포함돼요. 오늘은 작성한 뒤에 포함돼요.",
+      "evolution": "목표 진행 상황",
+      "evolutionHint": "최근 12주 동안 주별로.",
+      "premiumYear": "연간 요약과 목표 진행 상황은 Premium에서 볼 수 있어요.",
+      "time": {
+        "title": "하나님과 보낸 시간",
+        "perDay": "하루 평균 {time}이에요",
+        "none": "이 기간에는 기록한 시간이 없어요."
+      }
+    },
+    "noItems": "아직 작성할 항목이 없어요.",
+    "statusPending": "아직 전송 안 됨",
+    "savedOffline": "네트워크가 없어요. 오늘 기록은 휴대폰에 보관했다가 가능한 때 바로 보낼게요.",
+    "pendingBanner(plural, param=n)": {
+      "other": "{n}일치 기록이 네트워크를 기다리며 전송 대기 중이에요"
+    },
+    "export": "보고서 내보내기",
+    "goal": "목표: {value}",
+    "goalReached": "목표 달성",
+    "dayGoals": "오늘의 목표",
+    "goalsReached": "달성: {total}개 중 {reached}개",
+    "standardItems": {
+      "lb": "성경 읽기",
+      "ps": "개인 기도",
+      "rdqad": "묵상",
+      "pg": "그룹 기도",
+      "llc": "신앙 서적 읽기",
+      "jc": "완전 금식",
+      "jp": "부분 금식",
+      "dimes": "십일조",
+      "off": "헌금"
+    },
+    "units": {
+      "chapters": {
+        "name": "장 수",
+        "label": "장",
+        "symbol": "장",
+        "count(plural, param=n)": {
+          "other": "{value}장"
+        }
+      },
+      "times": {
+        "name": "횟수",
+        "label": "번",
+        "symbol": "번",
+        "count(plural, param=n)": {
+          "other": "{value}번"
+        }
+      },
+      "pages": {
+        "name": "쪽 수",
+        "label": "쪽",
+        "symbol": "쪽",
+        "count(plural, param=n)": {
+          "other": "{value}쪽"
+        }
+      },
+      "percent": {
+        "name": "백분율",
+        "label": "백분율",
+        "symbol": "%",
+        "count": "{value}%"
+      }
+    },
+    "timer": {
+      "start": "스톱워치 시작",
+      "running": "스톱워치 작동 중",
+      "startEnd": "시작 – 종료",
+      "from": "시작 시간",
+      "to": "종료 시간",
+      "span": "{from}부터 {to}까지",
+      "pause": "일시정지",
+      "resume": "다시 시작",
+      "finish": "마치기",
+      "discard": "스톱워치 취소",
+      "paused": "일시정지됨",
+      "added": "\"{item}\"에 {time}을 추가했어요",
+      "noItem": "스톱워치가 멈췄지만, 이 항목은 더 이상 보고서에 없어요.",
+      "replaceTitle": "스톱워치를 바꿀까요?",
+      "replaceText": "\"{item}\"의 스톱워치가 이미 작동 중이에요. 그 시간은 기록되지 않고 멈춰요.",
+      "replace": "바꾸기",
+      "channel": "작동 중인 스톱워치",
+      "ongoingBody": "눌러서 일시정지하거나 마치세요",
+      "pickButton": "스톱워치 시작",
+      "pickTitle": "무엇의 시간을 잴까요?",
+      "pickHint": "마치면 분 단위 시간이 오늘 보고서에 자동으로 더해져요.",
+      "pickEmpty": "보고서 항목 중 시간으로 기록하는 항목이 없어요.",
+      "todayMinutes": "오늘 {time}",
+      "notYet": "오늘은 아직 없어요"
+    }
+  },
+  "reminder": {
+    "comeback": {
+      "channel": "부드러운 알림",
+      "day3Title": "주님이 기다리고 계세요",
+      "day3Body": "오늘 하루를 기록해 볼까요? 한 항목만으로도 충분해요.",
+      "day7Title": "벌써 일주일이 지났어요",
+      "day7Body": "언제 어디서든 편할 때 다시 시작하세요.",
+      "day21Title": "당신의 자리는 그대로예요",
+      "day21Body": "보고서가 기다리고 있어요. 밀린 것은 하나도 없어요.",
+      "setting": "며칠 쉬면 알려 주기",
+      "settingText": "짧은 메시지는 최대 3번, 그 뒤로는 보내지 않아요"
+    },
+    "title": "오늘의 보고서",
+    "body": "하루가 끝나기 전에 읽은 말씀, 기도 등을 잠시 기록해 보세요.",
+    "channel": "보고서 알림",
+    "settings": "저녁 알림",
+    "off": "끔",
+    "switchLabel": "하루 기록하라고 알려 주기",
+    "switchHint": "그날 기록을 아직 안 했을 때만 알려요.",
+    "time": "알림 시간",
+    "offerTitle": "매일 저녁 알려 드릴까요?",
+    "offerText": "그날 기록을 아직 안 했다면 정한 시간에 앱이 알려 드려요. 이미 했다면 알리지 않아요.",
+    "offerAccept": "알림 켜기",
+    "offerLater": "나중에",
+    "enabled": "{time}에 알림을 설정했어요",
+    "denied": "CMFI Connect 알림이 차단되어 있어요. 휴대폰 설정에서 허용해 주세요."
+  },
+  "export": {
+    "title": "내보내기",
+    "period": "기간",
+    "thisWeek": "이번 주",
+    "lastWeek": "지난주",
+    "thisMonth": "이번 달",
+    "lastMonth": "지난달",
+    "thisYear": "올해",
+    "custom": "다른 날짜",
+    "customPick": "날짜 선택",
+    "format": "형식",
+    "pdf": "PDF",
+    "pdfHint": "보내거나 인쇄할 수 있는 문서",
+    "csv": "스프레드시트",
+    "csvHint": "Excel이나 Google Sheets용 CSV 파일",
+    "text": "메시지",
+    "textHint": "WhatsApp에 붙여 넣을 요약",
+    "button": "내보내기",
+    "shareButton": "공유",
+    "preview(plural, param=filled)": {
+      "other": "{total}일 중 {filled}일 작성 · {items}"
+    },
+    "previewItems(plural, param=n)": {
+      "other": "항목 {n}개"
+    },
+    "empty": "이 기간에는 보고서가 없어요.",
+    "tooLong": "최대 366일까지 선택할 수 있어요.",
+    "fileName": "daily-report",
+    "subject": "나의 일일 보고서, {period}",
+    "doc": {
+      "title": "일일 보고서",
+      "regularity": "꾸준함",
+      "daysFilled(plural, param=filled)": {
+        "other": "{total}일 중 {filled}일 작성"
+      },
+      "totals": "기간 합계",
+      "item": "항목",
+      "total": "합계",
+      "days": "일수",
+      "average": "평균 / 작성한 날",
+      "goal": "목표 달성",
+      "detail": "날짜별",
+      "date": "날짜",
+      "values": "작성 내용",
+      "note": "메모",
+      "noReport": "보고서 없음",
+      "generated": "{date}에 CMFI Connect로 만들었어요",
+      "page": "{n} / {total}쪽",
+      "filledColumn": "보고서",
+      "yes": "예",
+      "no": "아니요",
+      "sentFrom": "CMFI Connect에서 보냄"
+    }
+  },
+  "items": {
+    "title": "내 항목",
+    "standardSection": "기본 · 모두에게",
+    "personalSection": "내 개인 항목",
+    "emptyPersonal": "아직 개인 항목이 없어요.",
+    "archive": "보관",
+    "archiveTitle": "{code}을(를) 보관할까요?",
+    "archiveText": "보고서에 더 이상 나타나지 않아요. 지금까지의 수치는 기록에 남아요.",
+    "archived": "{code}을(를) 보관했어요",
+    "create": "항목 만들기",
+    "footnote": "보관한 항목은 보고서에 더 이상 나타나지 않지만, 수치는 기록에 남아요.",
+    "measure": {
+      "quantity": "수량 · {unit}",
+      "quantityNoUnit": "수량",
+      "duration": "시간",
+      "both": "수량({unit})과 시간",
+      "bothNoUnit": "수량과 시간"
+    },
+    "goalAdd": "목표 추가",
+    "goal": "목표: 하루 {value}",
+    "goalTitle": "하루 목표",
+    "goalHint": "매일 이루고 싶은 목표예요. 휴대폰에만 저장돼요.",
+    "goalRemove": "삭제",
+    "goalSaved": "목표를 저장했어요",
+    "goalRemoved": "목표를 삭제했어요",
+    "edit": "{code} 수정",
+    "limit": {
+      "title": "Premium으로 더 많은 항목을",
+      "text(plural, param=n)": {
+        "other": "Premium이 없으면 개인 항목을 최대 {n}개까지 만들 수 있어요. 이미 만든 항목은 모두 그대로 유지되고, 항목을 보관하면 자리가 하나 생겨요. Premium에서는 하나님과의 동행에서 중요한 모든 것을 기록할 수 있도록 원하는 만큼 만들 수 있어요."
+      },
+      "discover": "Premium 알아보기",
+      "later": "나중에",
+      "count": "{limit}개 중 {used}개",
+      "countLabel": "개인 항목: {limit}개 중 {used}개"
+    }
+  },
+  "newItem": {
+    "title": "새 항목",
+    "code": "코드",
+    "label": "이름",
+    "help": "영문자와 숫자, 최대 20자. 기본 항목의 코드(LB, PS…)는 사용할 수 없어요.",
+    "measures": "측정할 것",
+    "quantity": "수량",
+    "quantityHint": "장, 쪽, 사람 수…",
+    "unit": "숫자 뒤에 표시할 단위",
+    "unitHint": "명",
+    "duration": "시간",
+    "durationHint": "시간과 분 단위",
+    "noMeasure": "수량, 시간 또는 둘 다, 하나 이상 선택해 주세요.",
+    "preview": "보고서에서 보이는 모습",
+    "previewCode": "CODE",
+    "previewLabel": "항목 이름",
+    "submit": "항목 만들기",
+    "created": "{code}을(를) 만들었어요.",
+    "codeTaken": "이 코드는 이미 쓰고 있어요. 기본 항목이나 내 항목(보관한 것 포함)에서 쓰고 있어요.",
+    "codeHint": "EVG",
+    "labelHint": "전도",
+    "editTitle": "항목 수정",
+    "save": "저장",
+    "saved": "{code}을(를) 수정했어요.",
+    "measuresKept": "측정 대상은 바꿀 수 없어요. 이미 작성한 날들의 기록이 그대로 유지돼요."
+  },
+  "more": {
+    "title": "더 보기",
+    "editProfile": "내 프로필 수정",
+    "community": "공동체",
+    "events": "행사",
+    "reports": "일일 보고서",
+    "myItems": "내 항목",
+    "app": "앱",
+    "language": "언어",
+    "appearance": "화면 모드",
+    "themeSystem": "자동",
+    "themeSystemHint": "자동은 휴대폰의 밝은 모드/어두운 모드 설정을 따라요.",
+    "themeLight": "밝게",
+    "themeDark": "어둡게",
+    "logout": "로그아웃",
+    "account": "계정",
+    "languageTitle": "앱 언어",
+    "completeProfile": "이름 추가하기",
+    "accompaniment": "동행 양육",
+    "exportReport": "보고서 내보내기",
+    "logoutPendingTitle": "아직 전송 안 된 기록",
+    "logoutPendingText(plural, param=n)": {
+      "other": "네트워크 없이 저장한 {n}일치 기록을 아직 보내지 못했어요. 지금 로그아웃하면 사라져요."
+    },
+    "logoutAnyway": "로그아웃",
+    "logoutSyncTitle": "아직 계정에 저장되지 않았어요",
+    "logoutSyncText(plural, param=n)": {
+      "other": "변경 사항 {n}개(성경, 묵상…)가 아직 계정에 저장되지 않았어요. 다음에 이 휴대폰에서 로그인할 때 전송돼요."
+    },
+    "admin": "관리",
+    "staff": "팀과 역할",
+    "manageEvents": "행사 관리",
+    "manageDocuments": "문서 관리",
+    "disciples": "내 제자들",
+    "version": "버전 {version}",
+    "copyright": "© {year} Christian Missionary Fellowship International. All rights reserved."
+  },
+  "authorities": {
+    "title": "나의 영적 리더",
+    "intro": "믿음의 길을 함께 걷는 사람들이에요. 나의 제자 삼아 주는 분과 다른 리더들이 있어요.",
+    "discipleMaker": "제자 삼는 분",
+    "discipleMakerOf": "제자 삼는 분: {name}",
+    "noDiscipleMaker": "아직 제자 삼는 분이 없어요",
+    "others": "다른 리더",
+    "empty": "아직 아무도 추가하지 않았어요.",
+    "add": "리더 추가",
+    "remove": "삭제",
+    "removeTitle": "{name}님을 삭제할까요?",
+    "removeText": "{name}님이 영적 리더 목록에서 사라져요.",
+    "removed": "{name}님을 목록에서 삭제했어요.",
+    "count(plural, param=n)": {
+      "zero": "아직 아무도 없어요",
+      "other": "{n}명"
+    },
+    "form": {
+      "title": "새 리더",
+      "emailHint": "name@example.com",
+      "isDiscipleMaker": "나를 제자 삼아 주는 분이에요",
+      "isDiscipleMakerHelp": "개인적으로 나를 양육해 주는 분이에요. 한 분만 지정할 수 있어요.",
+      "discipleMakerTaken": "{name}님이 이미 제자 삼는 분이에요. 다른 분을 고르려면 먼저 목록에서 삭제해 주세요.",
+      "submit": "추가",
+      "added": "{name}님이 이제 나의 리더예요.",
+      "searchLabel": "사용자 이름",
+      "searchHint": "사용자 이름",
+      "search": "검색",
+      "searchHelp": "CMFI Connect를 쓰고 있다면 사용자 이름으로 찾을 수 있어요. 요청이 전달되고, 수락하면 연락처가 보여요.",
+      "notFound": "@{username} 사용자 이름을 쓰는 사람이 없어요.",
+      "invite": "CMFI Connect에 초대하기",
+      "inviteText": "안녕하세요! 저는 CMFI Connect로 하나님과의 동행을 기록하고 있는데, 저와 함께해 주셨으면 해요. 앱을 설치하고 계정을 만든 뒤 사용자 이름을 알려 주시면 제가 추가할게요.",
+      "inviteMine": "내 사용자 이름: @{username}",
+      "manual": "앱을 쓰지 않나요? 직접 정보 입력",
+      "backToSearch": "사용자 이름으로 검색하기",
+      "request": "요청 보내기",
+      "requested": "{name}님에게 요청을 보냈어요.",
+      "alreadyAdded": "이미 내 리더로 등록된 분이에요.",
+      "makerExists": "이미 제자 삼는 분이 있어요.",
+      "yourself": "내 사용자 이름이에요.",
+      "sharingHelp": "{name}님은 내 보고서에서 작성한 항목, 꾸준함, 백분율을 볼 수 있어요. 메모는 볼 수 없어요. 상대방 카드에서 언제든 중단할 수 있어요."
+    },
+    "statusPending": "대기 중",
+    "statusDeclined": "거절됨",
+    "pendingHelp": "{name}님이 수락하면 연락처가 보여요.",
+    "requests": "요청",
+    "requestDiscipleMaker": "나를 제자 삼아 달라고 요청했어요",
+    "requestAuthority": "함께 동행해 달라고 요청했어요",
+    "accept": "수락",
+    "decline": "거절",
+    "acceptedRequest": "이제 {name}님과 동행해요.",
+    "declinedRequest": "{name}님의 요청을 거절했어요.",
+    "requestsCount(plural, param=n)": {
+      "other": "확인할 요청 {n}개"
+    },
+    "sharing": {
+      "title": "내 보고서 공유",
+      "help": "{name}님은 내 보고서에서 작성한 항목, 꾸준함, 백분율을 볼 수 있어요. 메모는 볼 수 없어요.",
+      "on": "{name}님과 내 보고서를 공유하고 있어요.",
+      "off": "{name}님은 더 이상 내 보고서를 볼 수 없어요."
+    },
+    "makeMaker": "제자 삼는 분으로 지정",
+    "makeMakerTitle": "{name}님을 제자 삼는 분으로 지정할까요?",
+    "makeMakerText": "{name}님에게 알려 드려요.",
+    "makeMakerTextFormer": "{name}님에게 알려 드려요. {former}님은 계속 내 리더로 남아요.",
+    "madeMaker": "{name}님이 이제 제자 삼는 분이에요.",
+    "financeSharing": {
+      "title": "내 재정 요약 공유",
+      "help": "{name}님은 이번 달 요약을 퍼센트와 예/아니요로만 봐요. 금액, 지출, 채권자는 절대 보이지 않아요.",
+      "on": "{name}님과 재정 요약을 공유하고 있어요.",
+      "off": "{name}님은 더 이상 재정 요약을 볼 수 없어요."
+    }
+  },
+  "members": {
+    "username": "사용자 이름",
+    "usernameHint": "이름.성",
+    "usernameHelp": "다른 멤버들이 나를 찾을 때 쓰는 이름이에요.",
+    "usernameChecking": "확인 중…",
+    "usernameFree": "@{username}은(는) 사용할 수 있어요",
+    "usernameCurrent": "현재 사용자 이름이에요",
+    "usernameTaken": "이미 사용 중인 사용자 이름이에요.",
+    "usernameInvalid": "3~30자: 영문자, 숫자, \".\", \"_\"만 쓸 수 있고, 기호로 시작하거나 끝날 수 없어요.",
+    "usernameReserved": "사용할 수 없는 사용자 이름이에요.",
+    "usernameSaved": "사용자 이름을 저장했어요: @{username}",
+    "deleteAccount": {
+      "button": "계정 삭제",
+      "title": "계정 삭제",
+      "intro": "삭제하면 되돌릴 수 없어요. 계정과 연결된 모든 것이 지워져요:",
+      "itemProfile": "프로필, 사진, 사용자 이름, 비밀번호",
+      "itemReports": "모든 보고서, 항목, 목표",
+      "itemAuthorities": "영적 리더와 받은 요청",
+      "itemEvents": "행사 등록 내역",
+      "itemPrayer": "기도 목록, 수양회, 끈질긴 기도 주제",
+      "kept": "관리자로서 올린 행사, 소식, 사진, 기도 주제는 이름 없이 공동체에 남아요.",
+      "passwordHelp": "본인이 맞는지 확인하기 위해서예요.",
+      "confirm": "완전히 삭제",
+      "done": "계정을 삭제했어요. 하나님의 복을 빌어요!",
+      "wrongPassword": "비밀번호가 맞지 않아요.",
+      "lastSuperadmin": "유일한 최고 관리자예요. 계정을 삭제하기 전에 이 역할을 다른 사람에게 넘겨 주세요.",
+      "socialHelp": "이 계정은 Google이나 Apple로 로그인해요. 비밀번호 없이 그 계정으로 삭제를 확인해요.",
+      "socialMissing": "Google이나 Apple로 다시 로그인한 뒤 시도해 주세요."
+    }
+  },
+  "admin": {
+    "title": "팀과 역할",
+    "intro": "관리자는 공동체가 함께 쓰는 내용을 관리해요. 역할은 최고 관리자만 주거나 거둘 수 있어요.",
+    "roleUser": "멤버",
+    "roleAdmin": "관리자",
+    "roleSuperadmin": "최고 관리자",
+    "giveRole": "역할 부여",
+    "you": "나",
+    "roleFor": "@{username}의 역할",
+    "roleChanged": "@{username}: {role}",
+    "memberUsername": "멤버의 사용자 이름",
+    "empty": "아직 관리자가 없어요."
+  },
+  "hymns": {
+    "searchHint": "번호, 제목 또는 가사",
+    "openNumber": "번호로 이동",
+    "tabs": {
+      "all": "전체",
+      "favorites": "즐겨찾기",
+      "recent": "최근"
+    },
+    "chooseBook": "찬송가집 선택",
+    "count(plural, param=n)": {
+      "other": "찬송가 {n}곡"
+    },
+    "number": "{number}장",
+    "emptyFavorites": "찬송가의 별을 누르면 여기에 모여요.",
+    "emptyRecent": "열어 본 찬송가가 여기에 나타나요.",
+    "noResult": "“{query}”와(과) 일치하는 찬송가가 없어요.",
+    "otherBooks": "다른 찬송가집에서",
+    "upToDate": "찬송가집이 최신 상태예요.",
+    "updated": "찬송가집을 업데이트했어요.",
+    "chorus": "후렴",
+    "chorusNumber": "후렴 {label}",
+    "verse": "{label}절",
+    "times": "×{n}",
+    "loadFailed": "찬송가집을 열 수 없었어요.",
+    "reader": {
+      "smaller": "글자 작게",
+      "larger": "글자 크게",
+      "display": "화면 설정",
+      "textSize": "글자 크기",
+      "typeface": "글꼴",
+      "typefaceAuto": "자동",
+      "typefaceSans": "현대체",
+      "typefaceSerif": "고전체",
+      "typefaceAutoHelp": "글자가 크면 고전체",
+      "background": "배경",
+      "themeAuto": "자동",
+      "themeLight": "밝게",
+      "themeSepia": "세피아",
+      "themeDark": "어둡게",
+      "repeatChorus": "각 절 뒤에 후렴 반복",
+      "keepScreenOn": "화면 켜 두기",
+      "addFavorite": "즐겨찾기에 추가",
+      "removeFavorite": "즐겨찾기에서 삭제",
+      "favoriteAdded": "즐겨찾기에 추가했어요",
+      "favoriteRemoved": "즐겨찾기에서 삭제했어요",
+      "more": "더 보기",
+      "copy": "가사 복사",
+      "copied": "가사를 복사했어요",
+      "project": "프로젝션 모드",
+      "pinchHint": "화면을 두 손가락으로 벌리거나 오므려 글자 크기를 바꿀 수 있어요.",
+      "notFound": "이 찬송가는 더 이상 찬송가집에 없어요.",
+      "share": "가사 공유",
+      "shareLines": "일부 구절 공유",
+      "themeBook": "책",
+      "previous": "이전 찬송가",
+      "next": "다음 찬송가"
+    },
+    "projection": {
+      "exit": "프로젝션 모드 나가기",
+      "previous": "이전 절",
+      "next": "다음 절",
+      "position": "{current} / {total}",
+      "hint": "오른쪽을 누르면 다음으로, 왼쪽을 누르면 이전으로 가요."
+    },
+    "pad": {
+      "title": "찬송가로 이동",
+      "open": "열기",
+      "erase": "지우기",
+      "notFound": "이 찬송가집에는 {number}장이 없어요",
+      "placeholder": "번호 입력"
+    },
+    "changeBook": "찬송가집 바꾸기",
+    "random": "무작위",
+    "lyrics": {
+      "hint": "구절을 눌러 추가하세요",
+      "chosen(plural, param=n)": {
+        "other": "{n}줄 선택함"
+      },
+      "share": "공유",
+      "clear": "선택 해제",
+      "image": "이미지",
+      "text": "텍스트",
+      "color": "카드 색상",
+      "save": "저장",
+      "saved": "이미지를 사진에 저장했어요",
+      "saveDenied": "이미지를 저장하려면 사진 접근을 허용해 주세요.",
+      "saveFailed": "이미지를 저장하지 못했어요.",
+      "shareImage": "이미지 공유",
+      "shareText": "텍스트 공유",
+      "copy": "복사",
+      "reference": "— 찬송가 {number}장, {title}"
+    },
+    "audio": {
+      "listen": "이 찬송가 듣기",
+      "pause": "일시정지",
+      "resume": "이어 듣기",
+      "stop": "듣기 중지",
+      "offline": "이 찬송가는 아직 네트워크 없이 들을 수 없어요. 한 번 들으면 휴대폰에 저장돼요.",
+      "hasAudio": "들을 수 있음",
+      "nowPlaying": "재생 중"
+    }
+  },
+  "comingSoon": {
+    "badge": "곧 만나요",
+    "backHome": "홈으로"
+  },
+  "events": {
+    "title": "행사",
+    "featured": "추천",
+    "upcoming": "다가오는 행사",
+    "past": "지난 행사",
+    "emptyTitle": "예정된 행사가 없어요",
+    "emptyText": "공동체 전체의 대회와 모임이 프로그램과 함께 여기에 나타나요.",
+    "manage": "행사 관리",
+    "next": "다음 행사",
+    "seeAll": "모든 행사",
+    "homeText": "공동체의 모임, 프로그램, 소식.",
+    "today": "오늘",
+    "tomorrow": "내일",
+    "inDays(plural, param=n)": {
+      "other": "{n}일 후"
+    },
+    "daysLeft(plural, param=n)": {
+      "other": "{n}일"
+    },
+    "onNow": "진행 중",
+    "over": "종료",
+    "cancelled": "취소됨",
+    "draft": "초안",
+    "registered": "등록함",
+    "stateOpen": "등록 중",
+    "stateClosed": "등록 마감",
+    "stateFull": "정원 마감",
+    "registrations(plural, param=n)": {
+      "zero": "첫 번째로 등록해 보세요",
+      "other": "{count}명 등록"
+    },
+    "people(plural, param=n)": {
+      "other": "{count}명"
+    },
+    "placesLeft(plural, param=n)": {
+      "zero": "남은 자리 없음",
+      "other": "{count}자리 남음"
+    },
+    "oneDay": "{start}부터 {end}까지",
+    "severalDays": "{startDay} {start}에 시작, {endDay} {end}에 종료",
+    "venueTime": "{place} 현지 시간",
+    "addToCalendar": "캘린더에 추가",
+    "share": "공유",
+    "directions": "길 찾기",
+    "viewPoster": "포스터 보기",
+    "tabs": {
+      "program": "프로그램",
+      "news": "소식",
+      "info": "정보",
+      "photos": "사진"
+    },
+    "noProgram": "프로그램은 곧 공개돼요.",
+    "noNews": "이 행사의 소식이 아직 없어요.",
+    "pinned": "고정됨",
+    "now": "지금 진행 중",
+    "hymn": "찬송가 {number}장",
+    "about": "소개",
+    "fees": "참가비",
+    "deadline": "{date}까지 등록",
+    "contact": "연락처",
+    "call": "{name}님에게 전화",
+    "otherEditions": "다른 회차",
+    "cancelledBanner": "이 행사는 취소되었어요.",
+    "calendarFailed": "휴대폰 캘린더를 열 수 없었어요.",
+    "linkFailed": "이 링크를 열 수 없었어요.",
+    "shareText": "{title}\n{dates} · {place}\nCMFI Connect 앱에서 등록하세요.",
+    "full": "이 행사는 남은 자리가 없어요.",
+    "closed": "이 행사의 등록이 마감되었어요.",
+    "register": {
+      "cta": "참석할게요",
+      "title": "참석할게요",
+      "people": "몇 분이 오시나요?",
+      "peopleHint": "나를 포함해 가족이나 그룹 전체 인원이에요.",
+      "less": "한 명 줄이기",
+      "more": "한 명 늘리기",
+      "lodging": "숙소가 필요해요",
+      "lodgingHint": "주최 측이 잠자리를 준비해요.",
+      "departure": "출발 도시",
+      "departureHint": "예: 두알라",
+      "confirm": "등록 확인",
+      "update": "수정",
+      "cancel": "등록 취소",
+      "done": "등록되었어요! 하루 전에 알려 드릴게요.",
+      "updated": "등록 내용을 수정했어요.",
+      "cancelled": "등록을 취소했어요.",
+      "edit": "변경",
+      "youAre": "등록되었어요",
+      "cancelTitle": "등록을 취소할까요?",
+      "cancelText": "내 자리는 다른 사람에게 돌아가요.",
+      "keep": "내 자리 유지",
+      "lodgingShort": "숙소",
+      "youAreHint": "기다리고 있을게요!"
+    },
+    "reminder": {
+      "channel": "행사 알림",
+      "tomorrow": "내일: {title}",
+      "soon": "1시간 후: {title}"
+    },
+    "admin": {
+      "title": "행사 관리",
+      "create": "행사 만들기",
+      "edit": "행사 수정",
+      "empty": "아직 행사가 없어요. 첫 행사를 만들어 보세요!",
+      "poster": "포스터",
+      "posterAdd": "포스터 선택",
+      "posterChange": "포스터 바꾸기",
+      "posterRemove": "포스터 삭제",
+      "posterHint": "세로 4:5 권장(1080 × 1350), JPEG 또는 PNG.",
+      "uploading": "이미지를 보내는 중…",
+      "general": "행사 정보",
+      "titleField": "제목",
+      "titleHint": "예: 2026 연례 대회",
+      "titleRequired": "행사 제목을 입력해 주세요.",
+      "theme": "주제",
+      "themeHint": "예: 성령 안에서 행하라",
+      "verse": "주제 말씀",
+      "description": "소개",
+      "when": "일정",
+      "starts": "시작",
+      "ends": "종료",
+      "endsBeforeStart": "종료는 시작보다 늦어야 해요.",
+      "timeZone": "행사장 현지 시간({zone}) 기준이에요.",
+      "where": "장소",
+      "venue": "행사장",
+      "venueHint": "예: 음볼리에 컨퍼런스 센터",
+      "address": "주소",
+      "city": "도시",
+      "country": "국가",
+      "mapsUrl": "Google Maps 링크",
+      "registration": "등록",
+      "registrationOpen": "등록 받는 중",
+      "deadline": "마감일",
+      "noDeadline": "마감 없음",
+      "capacity": "정원",
+      "capacityHint": "비워 두면 제한 없음",
+      "asksLodging": "숙소가 필요한 사람 묻기",
+      "asksDeparture": "출발 도시 묻기",
+      "fees": "참가비",
+      "feesHint": "예: 입장 무료. 식사: 하루 2,000 FCFA.",
+      "contact": "연락처",
+      "contactName": "담당자 이름",
+      "contactPhone": "담당자 전화번호",
+      "visibility": "공개 설정",
+      "statusDraft": "초안",
+      "statusDraftHint": "관리자만 볼 수 있어요",
+      "statusPublished": "게시됨",
+      "statusPublishedHint": "공동체 모두가 볼 수 있어요",
+      "statusCancelled": "취소됨",
+      "statusCancelledHint": "취소된 행사로 표시되고 등록할 수 없어요",
+      "saved": "행사를 저장했어요.",
+      "menu": "관리",
+      "program": "프로그램",
+      "registrants": "등록자",
+      "post": "소식 올리기",
+      "photos": "사진 추가",
+      "nextEdition": "다음 회차 준비",
+      "delete": "행사 삭제",
+      "deleteTitle": "이 행사를 삭제할까요?",
+      "deleteText": "등록 내역, 소식, 사진도 함께 삭제돼요.",
+      "deleteConfirm": "삭제",
+      "deleted": "행사를 삭제했어요.",
+      "nextEditionTitle": "다음 회차를 준비할까요?",
+      "nextEditionText": "같은 행사장과 프로그램으로 1년 뒤 초안이 만들어져요. 게시하기 전에 모두 수정할 수 있어요.",
+      "nextEditionConfirm": "준비",
+      "nextEditionDone": "다음 회차가 초안으로 준비되었어요.",
+      "programEmpty": "환영, 예배, 말씀 강의, 철야기도 등 행사의 순서를 추가해 보세요…",
+      "addSession": "순서 추가",
+      "editSession": "이 순서 수정",
+      "sessionTitle": "제목",
+      "sessionTitleHint": "예: 개회 예배",
+      "speaker": "강사",
+      "place": "장소(홀)",
+      "day": "날짜",
+      "from": "시작",
+      "to": "끝",
+      "hymns": "찬송가",
+      "hymnsHint": "번호, 예: 12, 45",
+      "removeSession": "삭제",
+      "saveProgram": "프로그램 저장",
+      "programSaved": "프로그램을 저장했어요.",
+      "registrantsEmpty": "아직 등록한 사람이 없어요.",
+      "totalRegistrations": "등록",
+      "totalPeople": "인원",
+      "totalLodging": "숙소 필요",
+      "byCity": "출발 도시별",
+      "list": "목록",
+      "exportCsv": "목록 내보내기(CSV)",
+      "csvHeader": "이름,사용자 이름,전화번호,교회,회중,인원,숙소,출발 도시,등록일",
+      "yes": "예",
+      "no": "아니요",
+      "postBody": "메시지",
+      "postBodyHint": "예: 등록이 시작되었어요!",
+      "postImage": "이미지 추가",
+      "postPinned": "맨 위에 고정",
+      "postSend": "올리기",
+      "postDone": "소식을 올렸어요.",
+      "postDelete": "이 소식 삭제",
+      "postDeleted": "소식을 삭제했어요.",
+      "photosAdded(plural, param=n)": {
+        "other": "사진 {n}장을 추가했어요."
+      },
+      "photosSending": "사진을 보내는 중({done}/{total})…",
+      "photoDelete": "이 사진 삭제",
+      "photoDeleted": "사진을 삭제했어요.",
+      "confirmDelete": "삭제",
+      "price": "1인당 금액(FCFA)",
+      "priceHint": "비워 두면 무료. 등록할 때 모바일 머니로 결제해요."
+    },
+    "upcomingCount(plural, param=n)": {
+      "other": "예정된 행사 {n}개"
+    },
+    "slide": "{total}개 중 {current}번째 행사",
+    "pay": {
+      "title": "모바일 머니 결제",
+      "perPerson": "1인당 {price}",
+      "total": "결제할 총액",
+      "phone": "모바일 머니 번호",
+      "phoneHint": "+237 6 70 00 00 00",
+      "phoneHelp": "국가 번호를 포함해 주세요. 이 휴대폰으로 결제 요청이 가요.",
+      "operator": "통신사",
+      "pay": "{amount} 결제",
+      "waitingTitle": "휴대폰에서 확인해 주세요",
+      "waitingText": "{amount} 결제 요청이 휴대폰으로 가고 있어요. 모바일 머니 PIN을 입력해 승인해 주세요.",
+      "waitingSlow": "아직 기다리는 중이에요. 이 창을 닫아도 결제가 완료되면 바로 등록이 확정돼요.",
+      "close": "닫기",
+      "retry": "다시 시도",
+      "done": "결제가 완료되어 등록되었어요!",
+      "failedTitle": "결제가 완료되지 않았어요",
+      "paidNote": "등록비를 결제했어요. 취소하려면 주최 측에 문의해 주세요. 환불해 드려요.",
+      "peopleLocked": "결제한 인원수는 더 이상 바꿀 수 없어요.",
+      "failures": {
+        "insufficientBalance": "이 모바일 머니 계정의 잔액이 부족해요.",
+        "payerNotFound": "이 번호는 이 통신사의 모바일 머니 계정이 없어요.",
+        "limitReached": "이 모바일 머니 계정이 한도에 도달했어요.",
+        "notApproved": "결제가 승인되지 않았어요. PIN을 입력하지 않았거나 거절되었어요.",
+        "unavailable": "지금은 통신사를 이용할 수 없어요. 나중에 다시 시도해 주세요.",
+        "generic": "결제에 실패했어요. 다시 시도하거나 다른 번호를 사용해 주세요.",
+        "sandbox": "테스트 모드에서는 테스트 번호만 쓸 수 있어요. 예를 들어 6 53 45 67 89를 사용하세요."
+      },
+      "later": "나중에 결제할게요",
+      "toPay": "결제할 금액: {amount}",
+      "payNow": "결제",
+      "unavailable": "모바일 머니 결제는 아직 사용할 수 없어요. 지금 등록하고 나중에 결제하세요.",
+      "laterDone": "등록되었어요! 행사 전에 {amount}을(를) 결제하는 것을 잊지 마세요.",
+      "paidShort": "결제 완료",
+      "how": "어떻게 결제할까요?",
+      "methodMobile": "모바일 머니",
+      "methodCard": "카드",
+      "cardNote": "안전한 결제 페이지에서 결제해요(Visa, Mastercard).",
+      "payCard": "카드로 {amount} 결제",
+      "waitingCardTitle": "안전한 페이지에서 결제를 마쳐 주세요",
+      "waitingCardText": "안전한 결제 페이지에서 카드 정보를 입력해 주세요. 결제가 완료되면 이곳에서 바로 등록이 확정돼요.",
+      "reopen": "결제 페이지 다시 열기"
+    }
+  },
+  "notifications": {
+    "title": "알림",
+    "channel": "공동체 공지",
+    "empty": "아직 알림이 없어요",
+    "emptyHint": "공동체의 공지가 여기에 도착해요.",
+    "unreadLabel": "읽지 않음: {title}",
+    "documents(plural, param=n)": {
+      "other": "PDF 문서 {n}개"
+    },
+    "unread(plural, param=n)": {
+      "other": "읽지 않음 {n}개"
+    },
+    "image": "이미지 {n}",
+    "document": "PDF 문서",
+    "documentSize": "{kb} KB"
+  },
+  "premium": {
+    "name": "CMFI Connect Premium",
+    "pill": "Premium",
+    "subtitle": "하나님과의 동행을 더 깊이 이어 가고, 사역을 함께 후원해 주세요.",
+    "widgetTitle": "홈 화면 위젯",
+    "widgetText": "앱을 열지 않아도 홈 화면에서 오늘의 보고서와 목표를 볼 수 있어요.",
+    "statsTitle": "한 해의 목표",
+    "statsText": "한 해를 돌아보고, 주마다 목표가 어떻게 자라는지 확인하세요.",
+    "itemsTitle": "항목 무제한",
+    "itemsText": "보고서에 원하는 만큼 개인 항목을 만들 수 있어요.",
+    "supportTitle": "사역을 후원해요",
+    "supportText": "여러분의 후원으로 앱과 새로운 기능이 공동체 모두를 위해 계속 이어져요.",
+    "annual": "연간",
+    "lifetime": "평생",
+    "monthly": "월간",
+    "perYear": "{price} / 년",
+    "once": "{price} 한 번",
+    "perMonth": "{price} / 월",
+    "annualPerMonth": "한 달에 {price}꼴이에요",
+    "best": "가장 알뜰해요",
+    "trialDays(plural, param=n)": {
+      "other": "{n}일 무료 체험"
+    },
+    "trialMonths(plural, param=n)": {
+      "other": "{n}개월 무료 체험"
+    },
+    "subscribe": "구독하기",
+    "startTrial": "무료 체험 시작",
+    "restore": "구매 복원",
+    "restored": "이 휴대폰에서 Premium을 다시 사용할 수 있어요",
+    "nothingToRestore": "이 계정에는 Premium 구매 내역이 없어요",
+    "thanks": "감사합니다! Premium이 켜졌어요.",
+    "failed": "구매가 완료되지 않았어요. 잠시 후에 다시 시도해 주세요.",
+    "pending": "구매가 승인을 기다리고 있어요. 승인되는 즉시 Premium이 열려요.",
+    "renews": "구독은 자동으로 갱신돼요. {store} 계정 설정에서 언제든 취소할 수 있어요.",
+    "terms": "이용 약관",
+    "trialThen": "{trial}, 이후 {price}",
+    "savePercent": "−{percent}",
+    "choose": "요금제 선택",
+    "cancelAnytime": "약정 없이 언제든 취소",
+    "restoreShort": "복원",
+    "semiannual": "6개월",
+    "perSemester": "{price} / 6개월",
+    "buyLifetime": "평생 이용권 구매",
+    "lifetimeNote": "평생 이용권: 한 번만 결제하며, 구독이 아니고 갱신되지 않아요.",
+    "manage": "구독 관리",
+    "manageFailed": "구독 관리를 열 수 없어요. 나중에 다시 시도해 주세요.",
+    "unavailable": "지금은 이용할 수 있는 상품이 없어요.",
+    "privacy": "개인정보 처리방침",
+    "activeTitle": "Premium 이용 중이에요",
+    "activeText": "CMFI Connect를 후원해 주셔서 감사해요! 위젯, 한 해 돌아보기, 오프라인 말씀, 항목 무제한을 모두 쓸 수 있어요.",
+    "staffText": "CMFI Connect 팀원으로서 Premium을 제공해 드려요.",
+    "moreSubtitle": "위젯, 한 해 돌아보기, 오프라인 말씀, 항목 무제한",
+    "become": "Premium 시작하기",
+    "moreActive": "이용 중",
+    "unlock": "Premium으로 열기",
+    "termsShort": "약관",
+    "crown": "Premium 회원",
+    "offlineTitle": "오프라인 말씀",
+    "offlineText": "메시지를 내려받아 연결 없이도 어디서나 들을 수 있어요.",
+    "yearTitle": "“하나님과 함께한 한 해”",
+    "yearText": "한 해의 이야기를 간직하고 나눠 보세요. 꾸준함, 기도 시간, 소중한 순간들이 담겨 있어요.",
+    "freeForAll": "성경, 기도, 수양회, 보고서, 찬송가는 모두에게 계속 무료예요.",
+    "includes": "Premium에서는",
+    "end": {
+      "channel": "Premium 종료",
+      "weekTitle": "Premium이 곧 끝나요",
+      "weekBody": "{date}까지 7일 남았어요. 연장하면 한 해 돌아보기와 위젯을 계속 쓸 수 있어요.",
+      "dayTitle": "Premium이 내일 끝나요",
+      "dayBody": "지금 연장하면 손해 없이 이어져요. 새 기간은 끝나는 날부터 더해져요.",
+      "renewTitle": "Premium이 곧 갱신돼요",
+      "renewBody": "{date}에 휴대폰으로 결제 요청이 가요. PIN으로 승인하면 계속 이용할 수 있어요."
+    },
+    "nudge": {
+      "title": "동행의 발자취를 기록해 보세요",
+      "text": "하나님과 함께한 한 해, 목표 진행 상황, 홈 화면 위젯을 만나 보세요.",
+      "action": "Premium 알아보기",
+      "close": "숨기기"
+    },
+    "preview": "Premium에서 보는 목표 미리보기",
+    "renewal": {
+      "line": "자동 갱신: 다음 결제 요청은 {date}에 {phone}(으)로 가요.",
+      "stop": "갱신 중단",
+      "stopTitle": "갱신을 중단할까요?",
+      "stopText": "더 이상 결제 요청을 보내지 않아요. Premium은 현재 기간이 끝날 때까지 이어져요.",
+      "stopConfirm": "중단",
+      "stopped": "자동 갱신을 중단했어요."
+    },
+    "devCancel": "구독 취소(개발용)",
+    "devCancelTitle": "구독 취소",
+    "devCancelText": "스토어(Test Store)에서 구매한 Premium을 이 휴대폰에서 지워 새 구매를 시험해 볼 수 있어요. 웹사이트에서 구매했거나 팀에 제공된 Premium은 바뀌지 않아요.",
+    "devCancelDone": "구독을 취소했어요(개발용)",
+    "exportTitle": "보고서 내보내기와 가져오기",
+    "exportText": "주별 또는 월별로, PDF나 Excel로.",
+    "welcome": {
+      "titleBefore": "하나님과의 ",
+      "titleMarked": "동행",
+      "titleAfter": "을 더 깊이",
+      "freeMonths(plural, param=n)": {
+        "other": "처음 {n}개월은 무료예요"
+      },
+      "freeDays(plural, param=n)": {
+        "other": "처음 {n}일은 무료예요"
+      },
+      "monthsTag(plural, param=n)": {
+        "other": "{n}개월 무료"
+      },
+      "daysTag(plural, param=n)": {
+        "other": "{n}일 무료"
+      },
+      "monthlyLine": "월 {price}, 약정 없음",
+      "annualLine": "연 {price}, 한 달에 {perMonth}꼴",
+      "subscribeAt": "구독 · {price}",
+      "later": "나중에 할게요",
+      "yearText": "꾸준함과 소중한 순간들을 간직하세요.",
+      "statsText": "주마다 어떻게 자라는지 확인하세요.",
+      "offlineText": "어디서나 메시지를 들어요.",
+      "supportText": "앱이 모든 교제를 위해 살아 있고 자라 가요."
+    }
+  },
+  "homeWidget": {
+    "title": "오늘",
+    "done": "완료",
+    "todo": "작성할 것",
+    "open": "작성하기",
+    "locked": "Premium으로 위젯 켜기",
+    "signedOut": "앱에 로그인하세요"
+  },
+  "ministry": {
+    "title": "우리의 사역",
+    "tagline": "땅끝까지",
+    "count(plural, param=n)": {
+      "other": "{n}개 나라"
+    },
+    "fromYaounde": "야운데에서 복음이 나라에서 나라로 퍼져 가요.",
+    "dragHint": "손가락으로 지구본을 돌리고 나라를 눌러 보세요.",
+    "globeLabel(plural, param=n)": {
+      "other": "지구본: 사역이 있는 {n}개 나라. 아래 목록에서 모두 볼 수 있어요."
+    },
+    "voyage": "여정",
+    "pause": "일시정지",
+    "previous": "이전 나라",
+    "next": "다음 나라",
+    "number": "{n}번째 나라",
+    "since": "{year}년부터",
+    "pray": "기도하기",
+    "prayTitle": "{country}을(를) 위한 기도",
+    "prayThanks": "{country}에서 일하시는 하나님께 감사해요.",
+    "prayAssemblies": "{country}의 회중들과 그 리더들을 위해 기도해요.",
+    "prayUnreached": "{country}에서 아직 믿지 않는 사람들이 예수님을 만나도록 기도해요.",
+    "purpose": "우리의 목적",
+    "nations": "열방",
+    "search": "나라 검색",
+    "none": "일치하는 나라가 없어요",
+    "homeText(plural, param=n)": {
+      "other": "{n}개 나라에서 사역 중"
+    },
+    "nationsSubtitle": "지구본과 나라에서 나라로 이어지는 여정",
+    "purposeSubtitle": "우리의 세 가지 목표",
+    "missionaries": "우리의 선교사들",
+    "missionariesSubtitle": "주님이 열방에 보내신 분들",
+    "heroes": "우리의 믿음의 영웅들",
+    "heroesSubtitle": "믿음으로 우리에게 도전을 주는 분들",
+    "founder": "우리의 설립자",
+    "founderSubtitle": "자카리아스 타니 포뭄 교수",
+    "leader": "우리의 지도자",
+    "leaderSubtitle": "테오도르 안도세",
+    "missionariesEmpty": "선교사들의 초상은 곧 만날 수 있어요.",
+    "heroesEmpty": "믿음의 영웅들의 초상은 곧 만날 수 있어요.",
+    "personGone": "이 초상은 더 이상 볼 수 없어요.",
+    "photoOf": "{name}님의 사진",
+    "keyDates": "주요 연도",
+    "life": "그분의 생애",
+    "story": "그분들의 이야기",
+    "goalOf": "우리의 목표 · {n}/{total}",
+    "previousGoal": "이전 목표",
+    "nextGoal": "다음 목표",
+    "media(map)": {
+      "books": "도서",
+      "tracts": "전도지",
+      "magazines": "잡지",
+      "cds": "CD",
+      "dvds": "DVD",
+      "radio": "라디오",
+      "tv": "텔레비전",
+      "internet": "인터넷"
+    },
+    "goals": {
+      "crusade": {
+        "title": "모든 피조물에게 복음을 전하는 대전도 운동",
+        "text": "우리 세대에 살아갈 모든 사람에게 복음을 전해, 100억 명이 성령의 능력으로 전해지는 복음을 듣게 하는 것입니다. 우리의 책, 전도지, 잡지, CD, DVD, 라디오, 텔레비전, 인터넷 등 모든 소통 수단을 가장 시급한 방식으로 사용합니다.",
+        "reached": "복음을 들은 사람"
+      },
+      "disciples": {
+        "title": "제자 삼기",
+        "text": "250개 나라에서 10억 명이 예수 그리스도를 주님과 구주로 알게 하고, 모든 일에 그분께 순종하는 제자로 세우며, 2065년까지 2,500만 개의 가정교회로 모이도록 세우는 것입니다.",
+        "people": "제자",
+        "nations": "나라",
+        "churches": "가정교회",
+        "by": "{year}년까지"
+      },
+      "revival": {
+        "title": "세계 부흥을 앞당기기",
+        "text": "금식과 중보기도로 하나님과 함께 일하여, 하늘을 가르고 땅을 흔들며 우리 세대에 그리스도께 영광을 돌리는 세계적 부흥을 구합니다. 그리하여 준비된 신부를 맞으러 오실 우리 주 예수 그리스도의 임박한 재림을 앞당깁니다.",
+        "fasting": "금식",
+        "intercession": "중보기도",
+        "pray": "지금 기도하기"
+      }
+    },
+    "lives": {
+      "founder": {
+        "name": "자카리아스 타니 포뭄 교수",
+        "line": "1945 – 2009 · CMFI 설립자",
+        "facts": [
+          "CMFI 설립",
+          "저서",
+          "방문한 나라"
+        ],
+        "dates": [
+          "6월 20일, 카메룬의 장로교 가정에서 태어나다.",
+          "6월 13일, 한 장의 전도지를 통해 예수 그리스도께 생명을 드리다.",
+          "10월 1일, 시에라리온에서 자신을 주님께 온전히 드리다.",
+          "10월 24일, 7일간의 기도 끝에 성령 충만을 받다.",
+          "5월 12일, 야운데에서 CMFI를 설립하다.",
+          "더럼 대학교에서 이학박사 학위를 받다.",
+          "3월 14일, 주님 품에 안기다."
+        ],
+        "story": [
+          "자카리아스 타니 포뭄은 1945년 6월 20일, 카메룬 북서부 바티보 출신의 장로교 가정에서 태어났습니다. 학생 시절이던 1956년 6월 13일, 「누군가 당신을 위해 죽었습니다」라는 전도지를 통해 예수 그리스도께 생명을 드렸습니다.",
+          "시에라리온의 푸라 베이 대학에 다니던 1966년 10월 1일, 그는 자신을 아무런 조건 없이 주님과 주님의 일에 드렸습니다. 1970년 10월 24일, 7일간의 기도와 금식 끝에 성령 충만을 받았습니다. 그날 이후 기도가 그의 삶의 중심이 되었습니다.",
+          "우간다 마케레레 대학교에서 유기화학 박사 학위를 받은 뒤 야운데 대학교에서 가르쳐 교수가 되었습니다. 약 100편의 논문을 지도했고, 2005년에는 영국 더럼 대학교가 그의 전체 업적을 인정해 이학박사 학위를 수여했습니다.",
+          "1975년 5월 12일, 야운데에서 Christian Missionary Fellowship International을 세웠습니다. 영혼을 얻고, 제자를 삼고, 교회를 세우고, 선교사를 파송하는 운동입니다. 카메룬에서 700회 넘게, 6대륙 70여 개 나라에서 500회 넘게 선교 여행을 했습니다.",
+          "그는 날마다 오랜 시간 홀로 하나님과 함께했고, 많은 기도 대전도와 포위 기도와 기도 행진을 이끌었으며, 자주 금식했습니다. 기도, 금식, 거룩함, 제자도, 선교를 다룬 150권이 넘는 책을 썼고, 여러 언어로 읽히고 있습니다.",
+          "아내 프리스카 제이 포뭄은 어린이 사역자였고, 두 사람 사이에 일곱 자녀가 있으며 모두 복음 사역에 참여하고 있습니다. 부부는 수입의 대부분을 복음을 위해 드리려고 검소하게 살았습니다.",
+          "그는 2009년 3월 14일 주님 품에 안겼고, 3월 21일 야운데에 안장되었습니다. 그가 세운 사역은 열방 가운데 계속되고 있습니다."
+        ]
+      },
+      "leader": {
+        "name": "테오도르 안도세",
+        "line": "2009년부터 CMFI 지도자",
+        "facts": [
+          "개척한 교회",
+          "나이지리아 사역 햇수",
+          "CMFI 이끈 햇수"
+        ],
+        "dates": [
+          "포뭄 교수의 설교를 듣고 예수 그리스도께 생명을 드리다.",
+          "야운데에서 감독으로 안수받다.",
+          "아내 아델라와 함께 나이지리아 선교사로 파송되다.",
+          "CMFI의 지도자 직을 맡다.",
+          "93개 나라의 회원들에게 제3차 세계 대회의 메시지를 전하다."
+        ],
+        "story": [
+          "테오도르 안도세는 1978년 자카리아스 타니 포뭄 교수의 설교를 듣고 예수 그리스도께 생명을 드렸습니다. 포뭄 교수는 그의 영적 아버지가 되어 그를 제자로 훈련했습니다.",
+          "처음에는 그의 곁에서 섬겼습니다. 야운데 대학교 실험실 조교로, 이어 개인 비서이자 사무 비서로 일했습니다. 그 시절 첫 부흥 전도지 「하나님은 들으려는 사람에게 말씀하십니다」를 펴냈고, 야운데에서 첫 기도 사슬을 시작했습니다.",
+          "국내 선교사로서 카메룬에 50개가 넘는 교회를 개척했습니다. 1989년 야운데에서 감독으로 안수받았습니다.",
+          "1994년 아내 아델라와 함께 나이지리아 선교사로 떠나 14년 동안 그곳에서 섬겼습니다.",
+          "2009년 포뭄 교수가 주님 품에 안긴 뒤로 CMFI를 이끌며 열방 가운데 사역하고 있습니다. 2019년 12월 베르투아 근처 쿠메에서 93개 나라의 회원들에게 제3차 세계 대회의 메시지를 전했습니다. 하나님을 섬기고 교회를 세우는 일에 관한 여러 책의 저자이기도 합니다."
+        ]
+      }
+    }
+  },
+  "prayer": {
+    "presence": {
+      "anyToday(plural, param=n)": {
+        "other": "오늘 {n}명의 형제자매가 이미 기도했어요"
+      },
+      "today(plural, param=n)": {
+        "other": "오늘 이 수양회에서 {n}명의 형제자매가 이미 기도했어요"
+      },
+      "reminder(plural, param=n)": {
+        "other": "매일 약 {n}명의 형제자매가 {when} 기도해요."
+      },
+      "when(map)": {
+        "morning": "아침에",
+        "noon": "정오에",
+        "evening": "저녁에",
+        "night": "밤에"
+      }
+    },
+    "moments(map)": {
+      "morning": "아침",
+      "noon": "정오",
+      "evening": "저녁",
+      "night": "밤"
+    },
+    "retreatOf(map)": {
+      "morning": "아침 수양회",
+      "noon": "정오 수양회",
+      "evening": "저녁 수양회",
+      "night": "밤 수양회"
+    },
+    "hero": {
+      "now": "{retreat} · 지금",
+      "title": "주님과 함께\n15분",
+      "preview(map)": {
+        "morning": "감사드리고, 하루와 일과 가정을 주님께 드려요…",
+        "noon": "회중, 리더들, 목록의 5명, 열방을 위해…",
+        "evening": "기도 생활, 사역, 동역자들을 위해…",
+        "night": "아픈 사람들, 열방에 전해지는 복음, 밤의 보호를 위해…"
+      },
+      "meta": "15가지 제목 · 각 1분",
+      "start": "시작",
+      "allDone": "오늘의 수양회 4개를 모두 마쳤어요. 하나님이 응답하시기를!",
+      "doneNow": "{retreat} 완료. 다음: {next}"
+    },
+    "today": {
+      "toPray": "기도할 것",
+      "week(plural, param=n)": {
+        "zero": "이번 주에는 수양회가 없어요",
+        "other": "이번 주 수양회 {n}번"
+      }
+    },
+    "routine": {
+      "title": "나의 매일 루틴",
+      "count": "4개 중 {done}개",
+      "days(plural, param=n)": {
+        "other": "7일 중 {n}일"
+      },
+      "week": "이번 주 {time}",
+      "done": "완료 · 15분",
+      "now": "지금 · 15분",
+      "next": "다음 · 15분",
+      "reminder": "{time}에 알림",
+      "later(map)": {
+        "morning": "아침 · 15분",
+        "noon": "정오 · 15분",
+        "evening": "저녁 · 15분",
+        "night": "밤 · 15분"
+      }
+    },
+    "together": "함께 기도하는 중",
+    "reminders": {
+      "title": "수양회 알림",
+      "intro": "각 수양회 시간에 알려 드려요. 아직 하지 않았을 때만 알려요.",
+      "off": "끔",
+      "channel": "기도 수양회",
+      "body": "주님과 함께하는 15분."
+    },
+    "retreat": {
+      "title": "15분 수양회",
+      "hours(map)": {
+        "morning": "일어났을 때",
+        "noon": "낮 12시~2시",
+        "evening": "늦은 오후",
+        "night": "잠들기 전"
+      },
+      "reminderAt": "{time}에 알림",
+      "intro": "15가지 제목, 각 1분씩. 원하면 잔잔한 음악과 함께해요.",
+      "done": "오늘 완료",
+      "start": "시작 · 15분",
+      "selfPaced": "타이머 없이 내 속도로 읽기",
+      "hints": {
+        "assembly": "나의 회중: {name}",
+        "assemblyMissing": "프로필에 회중을 추가해 주세요",
+        "authorities": "나의 영적 리더: {names}",
+        "authoritiesMissing": "더 보기에서 영적 리더를 추가해 주세요",
+        "list": "내 목록 · {list}",
+        "listEmpty": "\"{list}\" 목록이 비어 있어요. 이름을 추가해 주세요",
+        "nation": "오늘: {name}",
+        "myCountry": "내 나라: {name}",
+        "hymn": "찬송가 열기"
+      }
+    },
+    "session": {
+      "point": "15개 중 {n}번째 제목",
+      "remaining": "남음",
+      "paused": "일시정지",
+      "inYourList": "내 목록 · {list}",
+      "tomorrow": "내일은 다음 제목들로.",
+      "footer": "화면 켜짐 · 제목당 1분",
+      "previous": "이전 제목",
+      "next": "다음 제목",
+      "pause": "일시정지",
+      "resume": "계속",
+      "finish": "수양회 마치기",
+      "quitTitle": "수양회를 그만할까요?",
+      "quitText": "오늘 기록에 포함되지 않아요.",
+      "quit": "그만두기",
+      "keepPraying": "계속 기도하기",
+      "voiceOff": "소리 내어 읽기",
+      "voiceOn": "소리 내어 읽는 중",
+      "musicOff": "배경 음악",
+      "musicOn": "배경 음악 켜짐"
+    },
+    "done": {
+      "title": "{retreat} 마침",
+      "text": "주님과 함께한 15분.\n주님이 당신의 모든 기도를 들으셨어요.",
+      "report": "보고서에 추가했어요",
+      "reportDetail": "개인 기도: +{added}분 · 오늘 {total}분",
+      "undo": "되돌리기",
+      "undone": "오늘 기록에서 수양회를 뺐어요.",
+      "today": "오늘",
+      "count(plural, param=n)": {
+        "other": "수양회 4개 중 {n}개"
+      },
+      "verse": "“쉬지 말고 기도하라”",
+      "reference": "데살로니가전서 5:17",
+      "finish": "마치기",
+      "hymn": "찬송 부르기"
+    },
+    "topics": {
+      "title": "공동체 기도 제목",
+      "all": "모두 보기",
+      "empty": "지금은 기도 제목이 없어요. 리더들이 다음 제목을 여기에 올려 줄 거예요.",
+      "categories(map)": {
+        "church": "교회",
+        "nations": "열방",
+        "sick": "아픈 사람들",
+        "event": "행사",
+        "fasting": "금식",
+        "other": "기도 제목"
+      },
+      "until": "{date}까지",
+      "archive": "지난 기도 제목",
+      "archiveEmpty": "지난 기도 제목이 없어요.",
+      "current": "현재",
+      "documentSize": "{kb} KB",
+      "download": "PDF 내려받기",
+      "noDocument": "PDF 없음",
+      "openDocument": "PDF 열기"
+    },
+    "lists": {
+      "title": "나의 기도 목록",
+      "private": "나만 볼 수 있어요",
+      "names(map)": {
+        "unbelievers": "아직 믿지 않는 사람",
+        "believers": "믿는 사람",
+        "backsliders": "신앙에서 멀어진 사람",
+        "coworkers": "동역자"
+      },
+      "uses(map)": {
+        "unbelievers": "정오 수양회에서 이 목록의 10명(5명 + 5명)을 위해 매일 차례로 기도해요.",
+        "believers": "정오 수양회에서 이 목록의 5명을 위해 매일 차례로 기도해요.",
+        "backsliders": "정오 수양회에서 이 목록의 5명을 위해 매일 차례로 기도해요.",
+        "coworkers": "저녁 수양회에서 동역자 10명(5명 + 5명)을 위해 매일 차례로 기도해요."
+      },
+      "privateNote": "나만 볼 수 있어요.",
+      "count(plural, param=n)": {
+        "zero": "아무도 없어요",
+        "other": "{n}명"
+      },
+      "empty": "아직 아무도 없어요. 기도하는 사람들을 추가해 보세요.",
+      "add": "사람 추가",
+      "prayedToday": "오늘",
+      "next": "다음 차례",
+      "answeredTitle(map)": {
+        "unbelievers": "주님을 믿게 됨",
+        "believers": "응답받은 기도",
+        "backsliders": "주님께 돌아옴",
+        "coworkers": "응답받은 기도"
+      },
+      "answeredOn": {
+        "unbelievers": "{date}에 주님을 믿게 되었어요",
+        "believers": "{date}에 응답받았어요",
+        "backsliders": "{date}에 돌아왔어요",
+        "coworkers": "{date}에 응답받았어요"
+      },
+      "markAnswered(map)": {
+        "unbelievers": "주님을 믿게 되었어요!",
+        "believers": "기도가 응답되었어요",
+        "backsliders": "주님께 돌아왔어요!",
+        "coworkers": "기도가 응답되었어요"
+      },
+      "answeredToast": "하나님께 영광!",
+      "putBack": "목록에 다시 넣기",
+      "answeredBanner(plural, param=n)": {
+        "other": "이번 달 응답받은 기도 {n}개"
+      },
+      "lastAnswered": "{name}: {what}",
+      "sheet": {
+        "addTitle": "사람 추가",
+        "editTitle": "수정",
+        "name": "이름",
+        "namePlaceholder": "김바울",
+        "note": "메모",
+        "notePlaceholder": "직장 동료, 이웃, 사촌…",
+        "list": "목록",
+        "save": "저장",
+        "remove": "목록에서 삭제",
+        "removeTitle": "{name}님을 삭제할까요?",
+        "removeText": "수양회에서 이 사람을 위해 더 이상 기도하지 않게 돼요."
+      },
+      "addShort": "추가"
+    },
+    "importunity": {
+      "title": "끈질긴 기도 주제",
+      "newTopic": "새 주제",
+      "intro": "응답이 올 때까지 낙심하지 않고 주님께 올려 드리는 기도 주제예요. 선포 횟수 목표를 정하고 형제자매를 초대해 함께 기도해 보세요.",
+      "invitedBy": "{name}님이 함께 기도하자고 초대했어요",
+      "join": "함께 기도할게요",
+      "decline": "지금은 괜찮아요",
+      "joined": "이제 이 주제로 함께 기도해요.",
+      "progress": "{goal} 중 {total}",
+      "total(plural, param=n)": {
+        "other": "선포 {count}회"
+      },
+      "reached": "목표 달성!",
+      "closed": "마감",
+      "participants(plural, param=n)": {
+        "other": "{n}명이 기도해요"
+      },
+      "mine": "나: {n}",
+      "tapHint": "선포할 때마다 눌러 주세요",
+      "addMany": "직접 입력",
+      "addManyTitle": "선포를 몇 번 했나요?",
+      "addManyLabel": "나의 선포",
+      "add": "추가",
+      "pending(plural, param=n)": {
+        "other": "전송 대기 {n}건"
+      },
+      "invite": "초대",
+      "members": "기도하는 사람들",
+      "waiting(plural, param=n)": {
+        "other": "대기 중인 초대 {n}건"
+      },
+      "edit": "수정",
+      "close": "주제 마감",
+      "reopen": "주제 다시 열기",
+      "delete": "주제 삭제",
+      "deleteTitle": "이 주제를 삭제할까요?",
+      "deleteText": "함께 기도하는 모든 사람에게서 사라져요.",
+      "leave": "이 주제에서 나가기",
+      "leaveTitle": "이 주제에서 나갈까요?",
+      "leaveText": "내 선포 횟수는 전체 합계에 그대로 남아요.",
+      "form": {
+        "newTitle": "새 끈질긴 기도 주제",
+        "editTitle": "주제 수정",
+        "subject": "주제",
+        "subjectPlaceholder": "주님, 바울을 구원해 주세요",
+        "description": "자세한 내용",
+        "descriptionPlaceholder": "누구를 위해, 왜…",
+        "goal": "목표",
+        "goalHint": "함께 채울 선포 횟수예요. 비워 두면 목표 없이 세어요.",
+        "goalPlaceholder": "10,000",
+        "create": "만들기",
+        "save": "저장"
+      },
+      "inviteSheet": {
+        "title": "함께 기도하자고 초대",
+        "family": "나의 영적 가족",
+        "familyText(plural, param=n)": {
+          "other": "{name}님과 그 제자들: {n}명"
+        },
+        "familyMissing": "영적 가족을 초대하려면 나의 영적 리더에서 제자 삼는 분을 연결해 주세요.",
+        "byUsername": "사용자 이름으로",
+        "usernameLabel": "사용자 이름",
+        "addUsername": "추가",
+        "send": "초대 보내기",
+        "sent(plural, param=n)": {
+          "zero": "이미 초대한 사람들이에요.",
+          "other": "초대 {n}건을 보냈어요"
+        }
+      },
+      "eyebrow": "끈질긴 기도 주제",
+      "proclaim": "선포하기",
+      "timer": "기도 시간 재기",
+      "timeLabel": "이 주제의 기도 시간",
+      "mineTime": "나: {n} · 기도 {time}",
+      "timerNote": "시간은 보고서의 \"개인 기도\"에 더해져요.",
+      "minusOne": "선포 1회 빼기",
+      "set": "저장"
+    },
+    "free": {
+      "title": "개인 기도",
+      "text": "수양회 없이도 기도한 시간이 \"개인 기도\"에 기록돼요.",
+      "start": "시간 재기",
+      "running": "개인 기도 진행 중"
+    }
+  },
+  "sending": {
+    "title": "나의 영적 리더에게 보내기",
+    "moreOff": "끔",
+    "intro": "정한 시간에 CMFI Connect가 그 기간의 보고서를 준비해 드려요. 영적 리더에게 보내기만 하면 돼요.",
+    "enabled": "정기적으로 준비해 주세요",
+    "rhythm": "주기",
+    "weekly": "매주",
+    "biweekly": "2주마다",
+    "monthly": "매월",
+    "day": "요일",
+    "monthlyDay": "매월 1일, 방금 끝난 달 기준",
+    "time": "시간",
+    "recipients": "받는 사람",
+    "noAuthorities": "먼저 영적 리더를 추가해 주세요.",
+    "addAuthorities": "영적 리더 추가",
+    "viaWhatsApp": "WhatsApp으로",
+    "viaEmail": "이메일로",
+    "viaBoth": "WhatsApp 또는 이메일로",
+    "viaShare": "공유로",
+    "next": "다음: {date}",
+    "prepareNow": "지금 준비",
+    "history": "최근 보낸 내역",
+    "notificationTitle": "보고서가 준비되었어요",
+    "notificationBody": "한 번의 탭으로 영적 리더에게 보내세요.",
+    "channel": "보고서 보내기",
+    "readyTitle": "보고서가 준비되었어요",
+    "preview": "메시지 미리보기",
+    "greeting": "{name}님, 안녕하세요,",
+    "whatsApp": "WhatsApp",
+    "email": "이메일",
+    "sharePdf": "PDF 공유",
+    "shareText": "텍스트 공유",
+    "sent": "보냄",
+    "shared": "공유함",
+    "noRecipients": "설정에서 받는 사람을 고르거나 PDF를 공유해 주세요.",
+    "settings": "설정",
+    "permissionDenied": "알맞은 때에 알림을 받으려면 알림을 허용해 주세요.",
+    "inApp": "앱에서 보내기",
+    "viaApp": "앱에서",
+    "inAppSent": "{name}님에게 앱에서 보냈어요",
+    "inAppUnavailable": "{name}님은 지금 앱에서 받을 수 없어요.",
+    "inAppHistory": "앱에서 보냄",
+    "replied": "답장함",
+    "seen": "읽음",
+    "formerAuthority": "이전 리더",
+    "theirReply": "“{text}”"
+  },
+  "streak": {
+    "title(plural, param=n)": {
+      "other": "{n}일 연속!"
+    },
+    "cardDays(plural, param=n)": {
+      "other": "하나님과 함께한 날"
+    },
+    "lines": {
+      "week": "일주일 내내 날마다 주님과 함께했어요. 잘했어요, 계속 가요!",
+      "month": "한 달 동안의 신실함이에요! 날마다 뿌린 것이 열매를 맺을 거예요.",
+      "hundred": "하나님과 함께한 100일! 당신의 인내는 아름다운 간증이에요.",
+      "year": "하나님과 함께한 꼬박 1년! 당신의 신실함에 하나님께 영광을 돌려요."
+    },
+    "share": "공유",
+    "close": "계속"
+  },
+  "shortcuts": {
+    "today": "보고서 작성",
+    "hymns": "찬송가",
+    "retreat": "지금 수양회"
+  },
+  "blocking": {
+    "report": "신고",
+    "block": "{name}님 차단",
+    "blockTitle": "{name}님을 차단할까요?",
+    "blockText": "더 이상 {name}님의 초대를 받지 않아요. 이 초대는 삭제돼요.",
+    "blockAction": "차단",
+    "blocked": "{name}님은 더 이상 초대할 수 없어요.",
+    "reportTitle": "이 초대 신고",
+    "reportText": "무엇이 문제인지 알려 주세요. 공동체 리더들이 살펴볼 거예요.",
+    "reasons": {
+      "spam": "원하지 않는 초대",
+      "offensive": "충격적이거나 불쾌한 내용",
+      "other": "기타"
+    },
+    "comment": "의견",
+    "commentHint": "리더들이 알아야 할 내용",
+    "send": "신고 보내기",
+    "reported": "감사합니다. 리더들이 살펴볼게요.",
+    "listTitle": "차단한 멤버",
+    "intro": "이분들의 기도 초대는 더 이상 도착하지 않아요.",
+    "empty": "차단한 사람이 없어요.",
+    "unblock": "차단 해제",
+    "unblocked": "{name}님이 다시 초대할 수 있어요."
+  },
+  "verses": {
+    "title": "오늘의 말씀",
+    "share": "말씀 공유",
+    "shareImage": "이미지 공유",
+    "shareText": "텍스트 공유",
+    "background": "배경",
+    "photos": "이미지",
+    "colors": "색상",
+    "photoN": "이미지 {n}",
+    "colorN": "색상 {n}",
+    "ownPhoto": "내 사진",
+    "youversionImages": "YouVersion 이미지",
+    "youversionImage": "YouVersion 이미지",
+    "youversionImageN": "YouVersion 이미지 {n}",
+    "style": "스타일",
+    "styleQuote": "인용",
+    "styleCard": "카드"
+  },
+  "bibleStudy": {
+    "study": "연구",
+    "studyOf": "연구 · {passage}",
+    "dictionary": "사전",
+    "original": "헬라어와 히브리어",
+    "dictionaryTitle": "성경 사전",
+    "dictionaryHint": "인물, 장소, 단어…",
+    "dictionaryTip": "성경의 인물, 장소, 단어를 찾아보세요: 아브라함, 예루살렘, 은혜…",
+    "dictionaryNone": "사전에 “{query}”에 대한 항목이 없어요.",
+    "dictionaryOf": "성경 사전: “{word}”",
+    "noEntries": "이 구절들에 대한 사전 항목이 없어요.",
+    "inEnglish": "지금은 항목이 영어로만 제공돼요.",
+    "dictionarySource": "Easton's Bible Dictionary (1897, 퍼블릭 도메인), Theographic Bible Metadata 제공 (CC BY-SA 4.0)",
+    "hebrew": "히브리어",
+    "greek": "헬라어",
+    "verseIn": "{n}절 · {language}",
+    "noOriginal": "이 구절에는 원문이 없어요.",
+    "tapWord": "단어를 누르면 뜻이 나와요.",
+    "glossesInEnglish": "직역과 뜻풀이는 영어로 제공돼요.",
+    "originalSource": "원문과 문법 분석: Berean Interlinear Bible (퍼블릭 도메인)",
+    "strong": "Strong {number}",
+    "lexiconMissing": "사전에 이 단어에 대한 항목이 없어요.",
+    "lexiconSource": "사전: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)"
+  },
+  "bible": {
+    "title": "성경",
+    "books": "성경 목록",
+    "oldTestament": "구약",
+    "newTestament": "신약",
+    "chapters(plural, param=n)": {
+      "other": "{n}장"
+    },
+    "chapter": "{n}장",
+    "version": "번역본",
+    "versions": "성경 번역본",
+    "search": "성경 검색",
+    "searchHint": "단어 또는 \"요한복음 3:16\"",
+    "searchTip": "단어(\"사랑\")를 검색하거나 구절(\"시편 23\", \"요한복음 3:16\")로 바로 이동해 보세요.",
+    "searchNone": "이 단어가 들어간 구절이 없어요.",
+    "searchCount(plural, param=n)": {
+      "other": "{n}구절"
+    },
+    "searchLimit": "처음 {n}구절",
+    "searchNeedsDownload": "성경 전체에서 단어를 검색하려면 먼저 내려받아 주세요. 구절은 지금도 입력할 수 있어요: \"요한복음 3:16\".",
+    "searchThemes": "이 주제에 관해",
+    "searchWords": "이 단어가 들어간 구절",
+    "searchThemesAll": "모두 보기",
+    "open": "{reference} 열기",
+    "previous": "이전 장",
+    "next": "다음 장",
+    "markRead": "이 장을 읽었어요",
+    "markedRead": "오늘 읽음",
+    "markReadHint": "보고서의 \"성경 읽기\"에 1장이 더해져요.",
+    "addedToReport(plural, param=n)": {
+      "other": "보고서: 오늘 {n}장 읽음"
+    },
+    "removedFromReport": "보고서에서 뺐어요",
+    "noReadingItem": "보고서에 \"성경 읽기\" 항목이 없어요.",
+    "download": "이 성경 내려받기",
+    "downloadHelp": "약 {size}MB, 네트워크 없이 읽고 검색할 수 있어요.",
+    "downloading": "내려받는 중… {percent}%",
+    "downloaded": "휴대폰에 저장됨",
+    "downloadDone": "{version}을(를) 휴대폰에 저장했어요",
+    "removeDownload": "휴대폰에서 삭제",
+    "removeDownloadTitle": "휴대폰에서 {version}을(를) 삭제할까요?",
+    "removeDownloadText": "이미 읽은 장은 오프라인에서도 계속 볼 수 있어요.",
+    "offline": "이 장은 아직 휴대폰에 없어요. 다시 온라인에 연결하거나, 이 성경을 내려받아 네트워크 없이 읽어 보세요.",
+    "notInVersion": "이 구절은 이 번역본에 없어요.",
+    "marks": "내 구절",
+    "favorites": "저장함",
+    "highlights": "형광펜",
+    "noFavorites": "구절을 누르고 \"내 구절에 저장\"을 선택하면 여기서 볼 수 있어요.",
+    "noHighlights": "구절을 누르고 색상을 선택하면 형광펜으로 표시돼요.",
+    "tapHint": "구절을 눌러 형광펜 표시, 저장, 복사, 공유를 할 수 있어요.",
+    "highlight": "{color}으로 표시",
+    "colors": {
+      "yellow": "노란색",
+      "green": "초록색",
+      "blue": "파란색",
+      "pink": "분홍색"
+    },
+    "removeHighlight": "색상 지우기",
+    "addFavorite": "내 구절에 저장",
+    "removeFavorite": "내 구절에서 삭제",
+    "favoriteAdded": "내 구절에 저장했어요",
+    "favoriteRemoved": "내 구절에서 삭제했어요",
+    "copy": "복사",
+    "copied": "복사했어요",
+    "share": "공유",
+    "closeSelection": "선택 닫기",
+    "markChapter": "이 장에 책갈피 꽂기",
+    "unmarkChapter": "책갈피 빼기",
+    "bookmarkSet": "{place}에 책갈피를 꽂았어요",
+    "bookmarkRemoved": "책갈피를 뺐어요",
+    "bookmark": "책갈피",
+    "backToBookmark": "{place}(으)로 돌아가기",
+    "display": "화면 설정",
+    "jesusInRed": "예수님의 말씀을 붉은색으로",
+    "jesusInRedHelp": "표시가 있는 번역본에서만",
+    "remove": "삭제",
+    "readInBible": "성경에서 읽기",
+    "concordance": "성구 사전",
+    "concordanceOf": "“{word}” 성구 사전",
+    "concordanceHint": "성경 속 단어",
+    "concordanceTip": "단어를 입력하면 그 단어가 나오는 모든 구절을 책별로 보여 줘요.",
+    "concordanceNeedsDownload": "성구 사전은 성경 전체를 훑어봐요. 먼저 성경을 내려받아 주세요.",
+    "concordanceNone": "이 단어는 이 성경에 없어요.",
+    "exactWord": "이 단어",
+    "startsWith": "~(으)로 시작…",
+    "occurrences(plural, param=n)": {
+      "other": "회 등장"
+    },
+    "inVerses(plural, param=n)": {
+      "other": "{n}구절에"
+    },
+    "spread": "이 단어가 나오는 곳",
+    "forms": "찾은 형태",
+    "bookCount": "{book}: {n}",
+    "allBooks": "모든 책",
+    "pickWord": "단어 선택",
+    "pickWordHelp": "성구 사전은 그 단어가 나오는 모든 구절을 보여 줘요.",
+    "more": "더 보기",
+    "crossReferences": "관련 구절",
+    "crossReferencesOf": "관련 구절 · {passage}",
+    "noCrossReferences": "이 구절의 관련 구절이 없어요.",
+    "crossReferencesSource": "출처: OpenBible.info (CC-BY)",
+    "readOn": "{site}에서 읽기(저작권 보호 본문)",
+    "listen": {
+      "chapter": "이 장 듣기",
+      "families": {
+        "pentateuch": "모세오경",
+        "historical": "역사서",
+        "poetic": "시가서",
+        "prophets": "선지서",
+        "gospels": "복음서",
+        "apostolic": "사도행전과 서신서",
+        "revelation": "요한계시록"
+      },
+      "back15": "15초 뒤로",
+      "forward15": "15초 앞으로",
+      "previousChapter": "이전 장",
+      "nextChapter": "다음 장",
+      "play": "재생",
+      "pause": "일시정지",
+      "creditHint": "Trésorsonore 웹사이트 열기",
+      "progress": "장 진행 상황",
+      "progressValue": "{duration} 중 {position}",
+      "minutes": "{m}분 {s}초",
+      "hours": "{h}시간 {m}분 {s}초",
+      "cover": "{book} {chapter}",
+      "collapse": "접기",
+      "more": "더 보기",
+      "share": "공유",
+      "shared": "{reference} · Trésorsonore",
+      "choose": "책과 장 선택",
+      "source": "LSG · Trésorsonore",
+      "sourceVoice": "LSG · 음성만",
+      "variants": "녹음",
+      "variantMain": "기본 버전",
+      "variantVoice": "음성만",
+      "read": "읽기",
+      "voiceChip": "Trésorsonore",
+      "voiceInfo": "Trésorsonore의 목소리가 루이 스공 1910(프랑스어 성경)을 읽어 줘요.",
+      "music": "배경 음악",
+      "noMusic": "음악 없음",
+      "musicLow": "낮게",
+      "musicMedium": "중간",
+      "musicHigh": "높게",
+      "previousMusic": "이전 음악",
+      "nextMusic": "다음 음악",
+      "musicLevel": "음악 볼륨",
+      "speedShort": "×{speed}",
+      "speed": "속도 ×{speed}",
+      "repeat": "장 반복",
+      "sleepTimer": "수면 타이머",
+      "sleepIn(plural, param=n)": {
+        "other": "{n}분 후"
+      },
+      "sleepAtEnd": "장이 끝나면",
+      "sleepOff": "취소",
+      "sleepUntil": "{time}에 멈춰요",
+      "sleepAfterThis": "이 장이 끝나면 멈춰요",
+      "offline": "네트워크 없음",
+      "offlineText": "이 장은 아직 휴대폰에 없어요.",
+      "phoneVoice": "휴대폰 음성으로 듣기",
+      "fromStart": "Trésorsonore가 장을 처음부터 읽어 줘요.",
+      "fromChapter": "장 듣기",
+      "stopMusic": "음악 끄기",
+      "open": "플레이어 열기",
+      "pill": "듣기와 장",
+      "titleShort": "{place} · {version}",
+      "downloadBook": "책 내려받기",
+      "downloadAsk": "{book}({size})을(를) 내려받을까요?",
+      "downloadText": "네트워크 없이 들을 수 있어요. 설정 › 저장 공간에서 삭제할 수 있어요.",
+      "download": "내려받기",
+      "downloading": "책 내려받는 중 · {percent}",
+      "cancelDownload": "내려받기 취소",
+      "downloaded": "{book}을(를) 휴대폰에 저장했어요.",
+      "downloadStopped": "내려받기가 중단되었어요. 완료된 장은 휴대폰에 남아 있고, 이어서 받을 수 있어요.",
+      "sizeMb": "{n}MB",
+      "storage": {
+        "title": "내려받은 오디오 성경",
+        "empty": "내려받은 책이 없어요",
+        "emptyText": "듣기 화면(⋯)에서 책을 내려받으면 네트워크 없이 들을 수 있어요.",
+        "total": "합계: {size}",
+        "row": "{book} · {size}",
+        "options": "{book} 옵션",
+        "delete": "삭제",
+        "deleteAsk": "{book}을(를) 삭제할까요?",
+        "deleteText": "다시 내려받을 수 있어요.",
+        "resume": "이어받기",
+        "partial": "다 내려받지 못했어요"
+      }
+    },
+    "listeningAt": "{place} · {verse}절",
+    "stopListening": "읽기 멈추기",
+    "note": "메모",
+    "noteOpen": "메모 보기",
+    "studyHome": {
+      "title": "말씀 공부",
+      "eyebrow": "성경 · {version}",
+      "edit": "편집",
+      "done": "완료",
+      "editHint": "눈 모양을 눌러 항목을 숨기거나 다시 보이게 하세요.",
+      "hidden": "숨긴 항목: {n}개",
+      "hide": "“{section}” 숨기기",
+      "show": "“{section}” 보이기",
+      "back": "말씀 공부로 돌아가기",
+      "resume": "읽던 곳에서 이어서",
+      "read": "읽기",
+      "listen": "듣기",
+      "library": "내 서재",
+      "highlights": "형광펜",
+      "favorites": "즐겨찾기",
+      "tags": "태그",
+      "toReview": "복습할 것",
+      "plan": "내 계획",
+      "planStart": "성경 읽기 계획 시작",
+      "planStartText": "내 속도로 날마다 성경을.",
+      "planToday": "오늘: {reading}",
+      "planDone": "오늘 읽기를 마쳤어요",
+      "explore": "더 깊이",
+      "search": "검색",
+      "searchText": "구절 또는 단어",
+      "concordance": "성구 사전",
+      "concordanceText": "성경 전체에서 찾는 단어",
+      "meditation": "묵상",
+      "meditationText": "오늘의 말씀 묵상",
+      "versions": "번역본",
+      "versionsText": "내 성경 선택",
+      "offline": "오프라인",
+      "offlineText": "이 성경 보관하기",
+      "offlineDone": "이 성경을 보관했어요",
+      "listenTitle": "성경 듣기",
+      "listenChapter": "{place} 듣기",
+      "listenText": "장을 소리 내어 읽어 주고 이어서 다음 장으로",
+      "memory": "암송",
+      "memoryDue": "오늘 복습할 것: {n}개",
+      "memoryUpToDate": "모든 구절을 복습했어요.",
+      "review": "복습",
+      "memoryOpen": "내 구절 보기"
+    },
+    "v2": {
+      "annotate": "표시",
+      "study": "공부",
+      "share": "공유",
+      "note": "메모",
+      "tag": "태그",
+      "favorite": "즐겨찾기",
+      "unfavorite": "즐겨찾기에서 삭제",
+      "memorize": "암송",
+      "copy": "복사",
+      "around": "앞뒤 구절",
+      "compare": "비교",
+      "references": "관련 구절",
+      "concordance": "성구 사전",
+      "image": "이미지",
+      "text": "텍스트",
+      "link": "링크",
+      "listenFrom": "여기서부터 듣기",
+      "seeNote": "메모 보기",
+      "seeTags": "태그 보기",
+      "tabs": "이 구절들로 할 수 있는 일",
+      "editor": {
+        "title": "내 메모",
+        "hint": "이 말씀이 나에게 말씀하시는 것을 적어 보세요…",
+        "saved": "메모를 저장했어요",
+        "deleted": "메모를 삭제했어요",
+        "saveFailed": "메모를 저장하지 못했어요. 다시 시도해 주세요.",
+        "delete": "메모 삭제",
+        "deleteTitle": "이 메모를 삭제할까요?",
+        "deleteText": "휴대폰에서 지워져요.",
+        "draftTitle": "초안을 보관할까요?",
+        "saveDraft": "저장",
+        "discard": "저장하지 않고 나가기",
+        "keepWriting": "계속 쓰기",
+        "more": "더 보기",
+        "quoteOffline": "이 구절의 본문은 오프라인에서 볼 수 없어요.",
+        "invalidLink": "이 링크는 어떤 구절로도 연결되지 않아요.",
+        "deleteFailed": "메모를 삭제하지 못했어요. 다시 시도해 주세요."
+      },
+      "compareSheet": {
+        "title": "비교 · {passage}",
+        "choose": "번역본 선택",
+        "chooseTitle": "비교할 번역본",
+        "textOf": "{version} 본문",
+        "download": "내려받기",
+        "downloadTip": "{version} 내려받기",
+        "offline": "아직 휴대폰에 없어요.",
+        "error": "이 본문을 불러오지 못했어요.",
+        "retry": "다시 시도",
+        "none": "비교할 번역본을 선택하세요.",
+        "empty": "이 구절은 이 번역본에 없어요.",
+        "open": "{version}으로 읽기"
+      },
+      "tags": {
+        "title": "태그",
+        "newTag": "새 태그",
+        "add": "추가",
+        "empty": "아직 태그가 없어요. 구절을 누르고 태그를 선택하세요.",
+        "noVerses": "이 태그가 달린 구절이 없어요.",
+        "rename": "이름 바꾸기",
+        "renameTitle": "태그 이름 바꾸기",
+        "delete": "삭제",
+        "deleteTitle": "이 태그를 삭제할까요?",
+        "deleteText": "구절에서 태그만 사라져요.",
+        "more": "{name} 태그 옵션",
+        "mergeTitle": "두 태그를 합칠까요?",
+        "mergeText": "\"{name}\" 태그가 이미 있어요. 두 태그의 구절이 하나로 합쳐져요.",
+        "merge": "합치기",
+        "offline": "오프라인에서는 본문을 볼 수 없어요"
+      },
+      "aroundPage": {
+        "title": "{passage} 앞뒤",
+        "readWhole": "장 전체 읽기",
+        "versions": "다른 번역본에서",
+        "noteHintVerse": "이 구절이 나에게 말씀하시는 것을 적어 보세요…",
+        "noteHintPassage": "이 말씀이 나에게 말씀하시는 것을 적어 보세요…",
+        "tags": "내 태그",
+        "seeAll(plural, param=n)": {
+          "other": "관련 구절 {n}개 모두 보기"
+        },
+        "review": "복습",
+        "learn": "외우기"
+      }
+    }
+  },
+  "profilePhoto": {
+    "title": "프로필 사진",
+    "add": "프로필 사진 추가",
+    "change": "프로필 사진 바꾸기",
+    "seenBy": "다른 멤버들에게 내 이름이 나오는 모든 곳에 보여요.",
+    "camera": "사진 찍기",
+    "gallery": "갤러리에서 선택",
+    "remove": "사진 삭제",
+    "cropTitle": "사진 자르기",
+    "cropHint": "손가락으로 사진을 옮기고 확대해 보세요.",
+    "use": "이 사진 사용",
+    "unreadable": "이 이미지를 열 수 없어요. 다른 이미지를 선택해 주세요.",
+    "saved": "프로필 사진을 저장했어요.",
+    "removed": "프로필 사진을 삭제했어요."
+  },
+  "disciples": {
+    "title": "내 제자들",
+    "empty": "아직 제자가 없어요",
+    "emptyText": "멤버가 나를 제자 삼는 분이나 영적 리더로 선택하고 내가 요청을 수락하면 여기에 나타나요.",
+    "count(plural, param=n)": {
+      "other": "제자 {n}명"
+    },
+    "notShared": "보고서를 공유하지 않아요",
+    "roleMaker": "내가 제자 삼는 분이에요",
+    "roleAuthority": "내가 영적 리더 중 한 명이에요",
+    "dayGoals": "목표 {percent}%",
+    "dayItems": "{total}개 중 {filled}개 항목 · {percent}%",
+    "older": "이전 30일 보기",
+    "noReports": "이 기간에는 보고서가 없어요.",
+    "searchHint": "이름 또는 사용자 이름",
+    "noMatch": "“{search}”와(과) 일치하는 제자가 없어요.",
+    "filter": "날짜로 거르기",
+    "filterPick": "기간 선택",
+    "filterTooLong": "최대 92일까지 선택할 수 있어요.",
+    "filterClear": "필터 지우기",
+    "overdueTitle": "알려 줄 사람 · {n}",
+    "upToDateTitle": "모두 꾸준히 기록 중이에요",
+    "upToDate": "모든 제자가 최근에 보고서를 작성했어요.",
+    "daysShort": "{n}일",
+    "never": "아직 보고서가 없어요",
+    "since": "{days} 동안 기록 없음",
+    "remind": "알리기",
+    "reminded": "알림 보냄",
+    "remindAll": "모두에게 알리기",
+    "remindSent": "보낸 알림: {n}건",
+    "remindNone": "오늘은 이미 알렸어요.",
+    "showAll": "나머지 {n}명 보기",
+    "showLess": "접기",
+    "overdueHidden": "{n}명은 보고서를 공유하지 않아서 상황을 알 수 없어요.",
+    "toSee": "살펴볼 사람",
+    "lastToday": "오늘 보고서를 작성했어요",
+    "lastYesterday": "어제 보고서를 작성했어요",
+    "lastAgo(plural, param=n)": {
+      "other": "마지막 보고서는 {n}일 전"
+    },
+    "presence(plural, param=n)": {
+      "zero": "최근 14일 동안 작성한 날이 없어요",
+      "other": "최근 14일 중 {n}일 작성"
+    },
+    "threshold": "보고서 없음 기간",
+    "thresholdLabel": "{days} 동안 보고서 없음",
+    "thresholdDays(plural, param=n)": {
+      "other": "{n}일"
+    },
+    "monthTitle": "최근 30일",
+    "filledOf30(plural, param=n)": {
+      "zero": "30일 중 작성한 날이 없어요",
+      "other": "30일 중 {n}일 작성"
+    },
+    "streakDays(plural, param=n)": {
+      "other": "{n}일 연속"
+    },
+    "withGoals": "{items} · 목표 {percent}%",
+    "noReportDay": "{date} · 보고서 없음",
+    "noReportDays(plural, param=n)": {
+      "other": "보고서 없는 날 {n}일"
+    },
+    "finances": {
+      "title": "이번 달 재정",
+      "commitments": "다짐: {list}",
+      "budget": "예산",
+      "tithe": "십일조",
+      "offering": "헌금",
+      "separator": ", "
+    }
+  },
+  "weekStory": {
+    "title": "하나님과 함께한 한 주",
+    "range": "{from} ~ {to}",
+    "intro": "이번 주 주님과 함께한 시간을 돌아보세요.",
+    "tapHint": "오른쪽을 누르면 다음으로, 왼쪽을 누르면 이전으로 가요.",
+    "faithfulLead": "신실하게 지냈어요",
+    "emptyLead": "새로운 한 주가 기다리고 있어요",
+    "days(plural, param=n)": {
+      "other": "{total}일 중\n{n}일"
+    },
+    "streak(plural, param=n)": {
+      "other": "{n}일 연속"
+    },
+    "streakRecord(plural, param=n)": {
+      "other": "{n}일 연속: 최고 기록이에요!"
+    },
+    "emptyText": "날마다 보고서를 작성해 보세요. 다음 주의 이야기가 여기에 기록돼요.",
+    "prayerLead": "기도했어요",
+    "retreats(plural, param=n)": {
+      "other": "수양회 {n}번"
+    },
+    "retreatsTime": "15분씩 · 주님과 {time}",
+    "faithfulMoment(plural, param=n)": {
+      "other": "가장 신실했던 시간: {moment} ({n}번)"
+    },
+    "noRetreat": "이번 주에는 수양회가 없어요",
+    "noRetreatText": "정오 수양회가 기다리고 있어요. 주님과 함께하는 15분.",
+    "goalsLead": "나의 목표",
+    "goalsReached": "평균 달성",
+    "bestDay": "가장 좋았던 날: {day} · {percent}",
+    "summaryTitle": "하나님과 함께한 나의 한 주",
+    "statDays": "일 작성함",
+    "statStreak(plural, param=n)": {
+      "other": "일 연속"
+    },
+    "statRetreats(plural, param=n)": {
+      "other": "수양회"
+    },
+    "statGoals": "목표 달성",
+    "share": "내 한 주 공유",
+    "homeText": "이번 주의 신실함, 기도, 목표.",
+    "open": "내 한 주 보기",
+    "notificationTitle": "하나님과 함께한 한 주가 준비되었어요",
+    "notificationBody": "이번 주의 신실함을 돌아보고 나눠 보세요.",
+    "channel": "하나님과 함께한 한 주",
+    "thisWeek": "이번 주",
+    "pastWeeks": "지난 주들",
+    "weekOf": "{date} 주",
+    "page": "{total}개 중 {current}번째"
+  },
+  "yearStory": {
+    "title": "하나님과 함께한 한 해",
+    "since": "{date}부터",
+    "intro": "올해 주님과 함께한 모든 시간을 돌아보세요.",
+    "tapHint": "오른쪽을 누르면 다음으로, 왼쪽을 누르면 이전으로 가요.",
+    "page": "{total}개 중 {current}번째",
+    "faithfulLead": "신실하게 지냈어요",
+    "days(plural, param=n)": {
+      "other": "{total}일 중\n{n}일"
+    },
+    "bestStreak(plural, param=n)": {
+      "other": "가장 긴 연속 기록: {n}일"
+    },
+    "faithfulMonth(plural, param=n)": {
+      "other": "가장 신실했던 달: {month} ({n}일)"
+    },
+    "prayerLead": "기도했어요",
+    "retreats(plural, param=n)": {
+      "other": "수양회 {n}번"
+    },
+    "retreatsTime": "15분씩 · 주님과 {time}",
+    "prayerAlone": "개인 기도 {time}",
+    "prayerAloneText": "주님과 함께한 개인 기도",
+    "faithfulMoment(plural, param=n)": {
+      "other": "가장 신실했던 시간: {moment} ({n}번)"
+    },
+    "wordLead": "말씀을 읽었어요",
+    "memoryLead": "말씀을 마음에 새겼어요",
+    "chapters(plural, param=n)": {
+      "other": "{n}장"
+    },
+    "bibleShare": "성경의 {percent}",
+    "wholeBible": "성경 전체만큼이에요!",
+    "versesKnown(plural, param=n)": {
+      "other": "구절 암송 완료"
+    },
+    "versesLearning(plural, param=n)": {
+      "other": "구절 암송 중"
+    },
+    "fastLead": "금식했어요",
+    "fastDays(plural, param=n)": {
+      "other": "{n}일"
+    },
+    "fastText": "주님 앞에서 금식",
+    "fullFasts(plural, param=n)": {
+      "other": "일 완전 금식"
+    },
+    "partialFasts(plural, param=n)": {
+      "other": "일 부분 금식"
+    },
+    "goalsLead": "나의 목표",
+    "goalsReached": "평균 달성",
+    "bestMonth": "가장 좋았던 달: {month} · {percent}",
+    "yearWordLead": "올해의 단어",
+    "yearWords": {
+      "faithfulness": "신실함",
+      "prayer": "기도",
+      "word": "말씀",
+      "consecration": "헌신",
+      "perseverance": "인내",
+      "beginning": "새로운 시작"
+    },
+    "yearWordGoals": "목표의 {percent} 달성",
+    "summaryTitle": "하나님과 함께한 나의 한 해",
+    "statDays": "일 작성함",
+    "statStreak(plural, param=n)": {
+      "other": "일 연속, 최고 기록"
+    },
+    "statRetreats(plural, param=n)": {
+      "other": "수양회"
+    },
+    "statPrayer": "개인 기도",
+    "statChapters(plural, param=n)": {
+      "other": "장 읽음"
+    },
+    "statFasts(plural, param=n)": {
+      "other": "일 금식"
+    },
+    "statGoals": "목표 달성",
+    "emptyText": "날마다 보고서를 작성해 보세요. 한 해의 이야기가 여기에 기록돼요.",
+    "share": "내 한 해 공유",
+    "homeText": "신실함, 기도, 말씀. {year}년에 하나님과 함께한 모든 시간을 돌아보세요.",
+    "open": "내 한 해 보기",
+    "notificationTitle": "하나님과 함께한 한 해가 준비되었어요",
+    "notificationBody": "{year}년에 주님과 함께한 모든 시간을 돌아보고 나눠 보세요.",
+    "channel": "하나님과 함께한 한 해",
+    "moreTitle": "하나님과 함께한 나의 한 해",
+    "moreSoFar": "{year}년 지금까지",
+    "moreDone": "{year}년 전체"
+  },
+  "seekFirst": {
+    "title": "하나님을 먼저 구해요",
+    "verse": "그의 나라와 그의 의를 먼저 구하라 그리하면 이 모든 것을 너희에게 더하시리라",
+    "verseRef": "마태복음 6:33",
+    "intro": "매일 보고서를 저장할 때까지 고른 앱들이 닫혀 있어요. 하나님과 함께 하루를 시작하세요. 나머지는 따라와요.",
+    "enable": "켜기",
+    "apps": "닫아 둘 앱",
+    "appsNone": "선택한 앱이 없어요",
+    "appCount(plural, param=n)": {
+      "other": "앱 {n}개"
+    },
+    "categoryCount(plural, param=n)": {
+      "other": "카테고리 {n}개"
+    },
+    "siteCount(plural, param=n)": {
+      "other": "사이트 {n}개"
+    },
+    "start": "닫는 시간",
+    "pauses": "5분 휴식",
+    "pausesText": "긴급할 때를 위해 하루 3번",
+    "pausesLeft(plural, param=n)": {
+      "zero": "오늘 남은 휴식이 없어요",
+      "other": "오늘 남은 휴식 {n}번"
+    },
+    "todayOpen": "오늘 앱이 열려 있어요. 하나님을 먼저 구했어요.",
+    "todayLocked": "오늘 보고서를 작성할 때까지 앱이 닫혀 있어요.",
+    "todayBefore": "보고서를 아직 저장하지 않았다면 {time}에 앱이 닫혀요.",
+    "fillReport": "보고서 작성",
+    "denied": "스크린 타임 권한이 없으면 CMFI Connect가 앱을 닫을 수 없어요. 설정 › 스크린 타임에서 허용할 수 있어요.",
+    "noApps": "닫아 둘 앱을 하나 이상 선택해 주세요.",
+    "unsupported": "이 휴대폰에서는 곧 사용할 수 있어요.",
+    "moreOn": "{time}부터 보고서를 쓸 때까지",
+    "moreOff": "보고서를 쓸 때까지 앱 닫아 두기",
+    "privacy": "CMFI Connect는 선택한 앱을 알 수 없어요. iPhone이 직접 보관해요.",
+    "shield": {
+      "title": "하나님을 먼저 구해요",
+      "subtitle": "오늘 보고서를 쓸 때까지 {app}이(가) 닫혀 있어요.",
+      "thisApp": "이 앱",
+      "fill": "보고서 작성",
+      "pause": "5분 휴식 ({n}/3)",
+      "notificationTitle": "하나님을 먼저 구해요",
+      "notificationBody": "여기를 눌러 보고서를 작성하세요.",
+      "serviceBody": "보고서를 쓸 때까지 매일 앱이 닫혀요."
+    },
+    "permissionsAndroid": "앱을 닫으려면 CMFI Connect에 두 가지 권한이 필요해요. 열리는 설정에서 \"사용 정보 접근\"(어떤 앱이 열려 있는지 확인)과 \"다른 앱 위에 표시\"(하나님을 먼저 구해요 화면 표시)를 켜 주세요. 어떤 정보도 휴대폰 밖으로 나가지 않아요.",
+    "permissionsContinue": "계속",
+    "deniedAndroid": "이 두 권한이 없으면 CMFI Connect가 앱을 닫을 수 없어요. 설정 › 앱 › 특별 접근에서 켤 수 있어요.",
+    "privacyAndroid": "선택한 앱은 휴대폰에만 남아요. CMFI Connect가 보내지 않아요."
+  },
+  "documents": {
+    "title": "우리의 문서",
+    "subtitle": "말씀 가르침, 규정, 양식…",
+    "moreSubtitle": "공동체의 자료실",
+    "search": "문서 검색",
+    "all": "전체",
+    "empty": "아직 문서가 없어요. 공동체가 올린 문서가 여기에 나타나요.",
+    "none": "검색과 일치하는 문서가 없어요.",
+    "sizeKb": "{n} KB",
+    "sizeMb": "{n} MB",
+    "pdf": "PDF",
+    "word": "Word",
+    "open": "문서 열기",
+    "download": "내려받기",
+    "share": "공유",
+    "count(plural, param=n)": {
+      "other": "문서 {n}개"
+    },
+    "more": "더 보기",
+    "admin": {
+      "title": "문서 관리",
+      "manage": "문서 관리",
+      "create": "새 문서",
+      "edit": "문서 수정",
+      "empty": "아직 문서가 없어요. \"새 문서\"를 눌러 올려 보세요.",
+      "file": "파일",
+      "pickFile": "PDF 또는 Word 파일 선택",
+      "fileHint": "파일 앱 또는 휴대폰에서 · 최대 10MB",
+      "replace": "바꾸기",
+      "uploading": "파일을 보내는 중…",
+      "tooLarge": "파일이 너무 커요(최대 10MB).",
+      "fileRequired": "문서 파일을 선택해 주세요.",
+      "general": "문서 정보",
+      "titleField": "제목",
+      "titleHint": "예: 내부 규정",
+      "titleRequired": "문서 제목을 입력해 주세요.",
+      "description": "설명(선택)",
+      "category": "분류",
+      "noCategory": "없음",
+      "newCategory": "새 분류",
+      "newCategoryHint": "분류 이름",
+      "visibility": "게시",
+      "published": "지금 게시",
+      "publishedHint": "멤버들이 우리의 문서에서 볼 수 있어요.",
+      "notify": "멤버들에게 알리기",
+      "notifyHint": "처음 게시할 때 알림을 보내요.",
+      "draft": "초안",
+      "saved": "문서를 저장했어요",
+      "deleted": "문서를 삭제했어요",
+      "delete": "삭제",
+      "deleteTitle": "이 문서를 삭제할까요?",
+      "deleteText": "모든 멤버에게서 사라져요. 되돌릴 수 없어요."
+    }
+  },
+  "biblePlan": {
+    "title": "성경 읽기 계획",
+    "duration": "기간",
+    "months3": "3개월",
+    "months6": "6개월",
+    "year": "1년",
+    "custom": "직접 설정",
+    "unitMonths(plural, param=n)": {
+      "other": "개월"
+    },
+    "unitYear": "년",
+    "days(plural, param=n)": {
+      "other": "{n}일"
+    },
+    "scope": "읽을 범위",
+    "scopes(map)": {
+      "bible": "성경 전체",
+      "newTestament": "신약",
+      "oldTestament": "구약",
+      "psalmsProverbs": "시편과 잠언"
+    },
+    "chaptersShort(plural, param=n)": {
+      "other": "{n}장"
+    },
+    "oldTestament": "구약",
+    "newTestament": "신약",
+    "order": "순서",
+    "orders(map)": {
+      "canonical": "책 순서대로",
+      "parallel": "매일 구약 + 신약"
+    },
+    "reminder": "매일 알림",
+    "reminderAt": "알림 시간",
+    "summary": "{days}일 동안 {chapters}장, 하루 약 {perDay}",
+    "chapterCount(plural, param=n)": {
+      "other": "{n}장"
+    },
+    "inDays": "{days} 동안",
+    "perDayAbout": "하루 약 {perDay}",
+    "customDays": "일수",
+    "customDaysHint": "1일에서 730일까지",
+    "endsOn": "{date}에 끝나요",
+    "startsOn": "계획은 {date}에 시작해요.",
+    "start": "계획 시작",
+    "dayOf": "{total}일 중 {day}일째",
+    "today": "오늘의 읽기",
+    "todayDone": "오늘의 읽기를 마쳤어요. 잘했어요!",
+    "read": "읽기",
+    "behind(plural, param=n)": {
+      "other": "{n}일 밀림"
+    },
+    "catchUp": "여기를 눌러 밀린 장을 확인하세요.",
+    "catchUpShort": "밀린 분량",
+    "chaptersRead": "{total}장 중 {read}장",
+    "late": "밀림",
+    "upcoming": "다가오는 읽기",
+    "dayNumber": "{n}일째",
+    "finished": "계획을 마쳤어요! 끝까지 다 읽었어요.",
+    "stop": "계획 중단",
+    "stopTitle": "이 계획을 중단할까요?",
+    "stopText": "이 계획의 진행 상황이 지워져요. 보고서에 이미 기록된 장은 그대로 남아요.",
+    "reminderTitle": "오늘의 읽기",
+    "reminderChannel": "성경 읽기 계획",
+    "homeTitle": "오늘의 읽기",
+    "check": "{chapter}을(를) 읽음으로 표시",
+    "uncheck": "{chapter}: 읽음",
+    "listen": "오늘의 읽기 듣기"
+  },
+  "teachings": {
+    "title": "말씀 가르침",
+    "subtitle": "어디서나 말씀을 들어요",
+    "search": "말씀이나 강사 검색…",
+    "all": "전체",
+    "downloadedChip": "내려받음",
+    "count(plural, param=n)": {
+      "other": "말씀 {n}편"
+    },
+    "empty": "아직 말씀 가르침이 없어요.",
+    "none": "일치하는 말씀이 없어요.",
+    "noneDownloaded": "내려받은 말씀이 없어요. 말씀의 구름 아이콘을 눌러 네트워크 없이 들어 보세요.",
+    "more": "더 보기",
+    "offline": "네트워크가 없어요. 휴대폰에 저장된 말씀이에요.",
+    "play": "듣기",
+    "pause": "일시정지",
+    "heard": "들음",
+    "download": "오프라인으로 듣기 위해 내려받기",
+    "downloaded": "휴대폰에 저장됨",
+    "removed": "휴대폰에서 삭제했어요",
+    "cancelDownload": "내려받기 중단",
+    "removeDownload": "휴대폰에서 삭제",
+    "share": "공유",
+    "back15": "15초 뒤로",
+    "forward15": "15초 앞으로",
+    "speed": "속도 {speed}",
+    "recordedOn": "{date}의 말씀",
+    "moreSubtitle": "들을 수 있는 설교와 가르침",
+    "closePlayer": "플레이어 닫기",
+    "downloadPremium": "Premium으로 내려받기",
+    "filters": "필터",
+    "filtersTitle": "목록 좁히기",
+    "speakerLabel": "강사",
+    "allSpeakers": "모든 강사",
+    "yearLabel": "연도",
+    "allYears": "모든 연도",
+    "editionLabel": "회차",
+    "allEditions": "모든 회차",
+    "dayLabel": "일차",
+    "allDays": "모든 일차",
+    "dayChip(n)": "{n}일차",
+    "clearFilters": "모두 지우기",
+    "showResults": "보기",
+    "dayMessage": "{day}일차, {n}번째 말씀",
+    "minutes": "{n}분",
+    "hoursMinutes": "{h}시간 {m}분",
+    "left": "{time} 남음",
+    "fresh": "새 말씀",
+    "nowPlaying": "재생 중",
+    "resume": "이어 듣기",
+    "editions": "회차",
+    "allOfCategory": "모든 말씀",
+    "backToShelves": "{name}의 분류로 돌아가기",
+    "shelvesCount(plural, param=n)": {
+      "other": "{n}개 섹션"
+    },
+    "editionsCount(plural, param=n)": {
+      "other": "회차 {n}개"
+    },
+    "allOfShelves(plural, param=n)": {
+      "other": "{name}의 말씀 {n}편 모두 보기"
+    },
+    "outsideEdition(plural, param=n)": {
+      "other": "이 회차 밖의 말씀 {n}편 더 있어요"
+    },
+    "batchDownload(plural, param=n)": {
+      "other": "말씀 {n}편 내려받기"
+    },
+    "batchRest(plural, param=n)": {
+      "other": "없는 말씀 {n}편 내려받기"
+    },
+    "batchTitle": "휴대폰에 저장할까요?",
+    "batchText(plural, param=n)": {
+      "other": "말씀 {n}편, {size}. 네트워크 없이 들을 수 있어요. Wi-Fi가 더 좋아요. 하나씩 차례로 내려받아요."
+    },
+    "batchConfirm": "내려받기",
+    "batchProgress(plural, param=total)": {
+      "other": "내려받는 중: {total}편 중 {done}편"
+    },
+    "batchStop": "중단",
+    "batchKept(plural, param=n)": {
+      "other": "말씀 {n}편이 휴대폰에 있어요"
+    },
+    "batchRemove": "삭제",
+    "batchShort": "내려받기",
+    "batchShortProgress": "{done} / {total}",
+    "batchOffline": "오프라인",
+    "batchBusy": "다른 내려받기가 진행 중이에요",
+    "batchRemoveTitle": "휴대폰에서 이 말씀들을 삭제할까요?",
+    "batchRemoveText(plural, param=n)": {
+      "other": "말씀 {n}편을 네트워크 없이 더 이상 들을 수 없어요. 다시 내려받을 수 있어요."
+    },
+    "sizeMb": "{n}MB",
+    "sizeGb": "{n}GB",
+    "daysCount(plural, param=n)": {
+      "other": "{n}일"
+    },
+    "andOthers(plural, param=n)": {
+      "other": "{name} 외 {n}명"
+    },
+    "showCount(plural, param=n)": {
+      "other": "말씀 {n}편 보기"
+    },
+    "searchOpen": "검색",
+    "searchClose": "검색 닫기",
+    "dayAll": "전체",
+    "previousMessage": "이전 말씀",
+    "nextMessage": "다음 말씀",
+    "upNext": "다음 순서",
+    "continuous": "연속 재생",
+    "sleepTimer": "수면 타이머",
+    "sleepIn": "{n}분 후",
+    "sleepInHour": "1시간 후",
+    "sleepAtEnd": "이 말씀이 끝나면",
+    "sleepOff": "타이머 끄기",
+    "sleepUntil": "{time}에 멈춰요",
+    "sleepAfterThis": "이 말씀이 끝나면 멈춰요",
+    "nextUnavailable": "네트워크가 없으면 다음 말씀을 들을 수 없어요."
+  },
+  "meditation": {
+    "title": "오늘의 묵상",
+    "history": "내 묵상",
+    "questions": [
+      "이 말씀이 하나님에 대해 무엇을 알려 주나요?",
+      "약속, 명령, 버려야 할 죄가 있나요?",
+      "오늘 마음에 간직할 것"
+    ],
+    "answerHint": "나의 답(선택)",
+    "finish": "묵상 마치기",
+    "done": "묵상 완료 · {time}",
+    "doneShort": "완료",
+    "undo": "되돌리기",
+    "counted": "보고서에 추가했어요",
+    "kept": "묵상을 저장했어요",
+    "undone": "보고서에서 뺐어요",
+    "empty": "묵상 기록이 여기에 나타나요.",
+    "openInBible": "성경에서 열기"
+  },
+  "memorize": {
+    "title": "말씀 암송",
+    "subtitle": "말씀을 마음에 새겨요",
+    "toReview": "복습할 것",
+    "learning": "외우는 중",
+    "known": "외움",
+    "reviewCount(plural, param=n)": {
+      "other": "{n}구절 복습"
+    },
+    "nothingDue": "오늘 복습할 것이 없어요.",
+    "nextOn": "다음 복습: {date}.",
+    "tomorrow": "내일",
+    "reminder": "복습 알림",
+    "reminderAt": "알림 시간",
+    "myVerses": "내 구절",
+    "howToAdd": "추가하려면 성경에서 구절을 누른 뒤 막대의 뇌 아이콘을 누르세요.",
+    "empty": "암송할 구절이 아직 없어요.",
+    "openBible": "성경 열기",
+    "late": "밀림",
+    "today": "오늘",
+    "dueIn(plural, param=n)": {
+      "other": "{n}일 후"
+    },
+    "stages(map)": {
+      "fresh": "새 구절",
+      "learning": "외우는 중",
+      "known": "외움"
+    },
+    "stats": "{stage} · {lapses}번 잊음",
+    "reviewNow": "지금 복습",
+    "remove": "삭제",
+    "removeTitle": "이 구절을 삭제할까요?",
+    "removeText": "진행 상황이 지워져요.",
+    "removed": "구절을 삭제했어요",
+    "progress": "{done} / {total}",
+    "show": "구절 보기",
+    "hints(map)": {
+      "full": "본문",
+      "gaps": "빈칸",
+      "initials": "초성",
+      "none": "없음"
+    },
+    "recite": "구절을 암송한 뒤 확인하세요.",
+    "grades(map)": {
+      "again": "다시",
+      "hard": "어려움",
+      "good": "좋음",
+      "easy": "쉬움"
+    },
+    "now": "바로",
+    "later(plural, param=n)": {
+      "other": "{n}일"
+    },
+    "doneTitle": "복습 완료!",
+    "doneText(plural, param=n)": {
+      "other": "{n}구절을 복습했어요. 말씀이 내 안에 풍성히 거하기를!"
+    },
+    "back": "뒤로",
+    "reminderTitle": "복습할 구절이 있어요",
+    "reminderBody(plural, param=n)": {
+      "other": "오늘 {n}구절이 기다리고 있어요."
+    },
+    "reminderChannel": "말씀 암송",
+    "homeTitle": "복습할 구절",
+    "homeText(plural, param=n)": {
+      "other": "{n}구절 대기 중"
+    },
+    "menu": "구절 암송",
+    "memorize": "암송",
+    "added": "암송할 구절에 추가했어요",
+    "already": "이미 내 구절에 있는 말씀이에요"
+  },
+  "souls": {
+    "title": "영혼 돌봄",
+    "subtitle": "\"영혼을 얻는 자는 지혜로우니라\" 잠언 11:30",
+    "search": "사람 검색…",
+    "people": "사람들",
+    "received": "예수님을 영접함",
+    "toContact": "연락할 사람",
+    "all": "전체",
+    "stages(map)": {
+      "met": "만남",
+      "interested": "관심 있음",
+      "received": "예수님 영접",
+      "followUp": "양육 중",
+      "church": "교회 출석",
+      "baptized": "세례받음"
+    },
+    "contactSection": "다시 연락할 사람",
+    "everyone": "모두",
+    "contactToday": "오늘 연락하기",
+    "contactLate(plural, param=n)": {
+      "other": "{n}일 늦음"
+    },
+    "contactOn": "다음 연락: {date}",
+    "empty": "복음을 전한 사람들을 여기에 적어 두세요. 그들을 위해 기도하고 교회까지 함께 걸어 주세요.",
+    "none": "일치하는 사람이 없어요.",
+    "add": "추가",
+    "addTitle": "새로운 사람",
+    "editTitle": "수정",
+    "name": "이름",
+    "nameRequired": "이름을 입력해 주세요.",
+    "phone": "전화번호",
+    "place": "만난 장소",
+    "metOn": "만난 날",
+    "stage": "지금 어떤 단계인가요?",
+    "firstNote": "메모(선택)",
+    "noteHint": "나눈 이야기, 기도 제목…",
+    "save": "저장",
+    "saved": "저장했어요",
+    "call": "전화",
+    "whatsApp": "WhatsApp",
+    "sms": "문자",
+    "edit": "수정",
+    "delete": "삭제",
+    "deleteTitle": "{name}님을 삭제할까요?",
+    "deleteText": "남긴 메모도 지워져요.",
+    "deleted": "삭제했어요",
+    "nextContact": "다음 연락",
+    "plan": "알림 설정",
+    "change": "날짜 바꾸기",
+    "clear": "알림 삭제",
+    "noContact": "예정된 알림이 없어요",
+    "metAt": "{date}에 만남",
+    "notes": "메모",
+    "addNote": "메모 추가",
+    "noNotes": "아직 메모가 없어요.",
+    "deleteNote": "메모 삭제",
+    "export": "내보내기(스프레드시트)",
+    "csv": {
+      "name": "이름",
+      "phone": "전화번호",
+      "place": "장소",
+      "metOn": "만난 날",
+      "stage": "단계",
+      "next": "다음 연락",
+      "notes": "메모"
+    },
+    "lock": "{method}(으)로 잠그기",
+    "lockedTitle": "영혼 돌봄이 잠겨 있어요",
+    "unlock": "잠금 해제",
+    "unlockReason": "영혼 돌봄 열기",
+    "privacy": "이 정보는 내 계정에만 보관돼요. 영적 리더를 포함해 다른 누구도 볼 수 없어요.",
+    "reminderTitle": "영혼 돌봄",
+    "reminderBody(plural, param=n)": {
+      "other": "오늘 연락할 사람 {n}명."
+    },
+    "reminderChannel": "영혼 돌봄",
+    "moreSubtitle": "복음을 전하는 사람들",
+    "prayToday": "오늘 기도할 사람",
+    "prayerReminder": "매일 아침 알려 주기",
+    "prayerReminderAt": "기도 알림 시간",
+    "prayerTitle": "한 영혼을 위해 기도해요",
+    "prayerBody": "오늘 기도할 사람을 위해 잠시 기도해 보세요.",
+    "prayerChannel": "영혼을 위한 기도"
+  },
+  "finances": {
+    "reminderTitle": "재정 점검",
+    "reminderBody": "한 달이 끝나가요. 2분만 내어 하나님 앞에서 이번 달을 돌아보세요.",
+    "reminderChannel": "월간 재정 점검",
+    "title": "내 재정",
+    "moreSubtitle": "십일조, 예산, 저축, 빚",
+    "stepOf": "{total}단계 중 {n}단계",
+    "next": "다음",
+    "commit": "다짐해요",
+    "committed": "다짐이 저장되었어요. 하나님께서 힘 주시기를!",
+    "stepGive": "하나님께 드리기",
+    "giveIntro": "나의 모든 수입에서 하나님의 것을 하나님께 돌려드려요.",
+    "tithe": "십일조를 드려요",
+    "titheHint": "모든 수입의 10%",
+    "offering": "헌금을 더 드려요",
+    "offeringHint": "십일조 외에, 하나님께서 마음에 주시는 대로",
+    "verseGive": "“너희의 온전한 십일조를 창고에 들여… 그것으로 나를 시험하여 … 만군의 여호와가 이르노라”",
+    "verseGiveRef": "말라기 3:10",
+    "stepSave": "저축",
+    "saveIntro": "수입이 생길 때마다 일부를 따로 떼어 두어요.",
+    "hasSavings": "이미 저축이 있어요",
+    "savingsStart": "현재 저축액",
+    "savingsTarget": "저축할 수입 비율",
+    "noTarget": "아직 없음",
+    "verseSave": "“지혜 있는 자의 집에는 귀한 보배와 기름이 있으나 미련한 자는 이것을 다 삼켜 버리느니라”",
+    "verseSaveRef": "잠언 21:20",
+    "stepDebts": "빚",
+    "debtsIntro": "가장 작은 빚부터 하나씩 갚아 빚에서 벗어나요.",
+    "inDebt": "지금 빚이 있어요",
+    "verseDebts": "“피차 사랑의 빚 외에는 아무에게든지 아무 빚도 지지 말라”",
+    "verseDebtsRef": "로마서 13:8",
+    "stepBudget": "예산과 통화",
+    "budgetIntro": "매달 쓸 돈을 봉투별로 미리 계획해요.",
+    "budget": "매달 예산을 세워요",
+    "currency": "통화",
+    "currencyHint": "첫 금액을 기록하고 나면 더 이상 바꿀 수 없어요.",
+    "invalidAmount": "올바른 금액을 입력하세요.",
+    "envelopes": {
+      "housing": "주거",
+      "food": "식비",
+      "transport": "교통",
+      "health": "건강",
+      "family": "가족",
+      "education": "교육",
+      "other": "기타",
+      "utilities": "공과금",
+      "leisure": "외출"
+    },
+    "percent": "{n}%",
+    "income": "수입",
+    "titheDue": "이번 달 드릴 십일조",
+    "titheAhead": "십일조: 미리 드림",
+    "titheGiven": "드린 십일조",
+    "offeringGiven": "헌금",
+    "faithful": "십일조에 신실함",
+    "left": "{amount} 남음",
+    "over": "{amount} 초과",
+    "plannedTitle": "“{name}” 계획",
+    "plannedLabel": "이번 달 계획 금액",
+    "addEnvelope": "봉투 추가",
+    "envelopeName": "봉투 이름",
+    "savingsTitle": "저축",
+    "savedThisMonth": "이번 달 수입의 {percent}",
+    "savingsGoal": "목표: {percent}",
+    "savingsBalance": "총 저축액",
+    "entriesTitle": "기록",
+    "noEntries": "이번 달 기록이 없어요. +를 눌러 수입, 십일조, 지출을 기록하세요.",
+    "addEntry": "기록하기",
+    "editEntry": "기록 수정",
+    "amount": "금액",
+    "day": "날짜",
+    "envelope": "봉투",
+    "note": "메모 (선택)",
+    "deleteEntry": "삭제",
+    "deleteConfirm": "이 기록을 삭제할까요?",
+    "deleted": "기록을 삭제했어요",
+    "added": "기록했어요!",
+    "hide": "금액 숨기기",
+    "show": "금액 보기",
+    "lock": "{method}(으)로 잠그기",
+    "lockedTitle": "재정이 잠겨 있어요",
+    "unlock": "잠금 해제",
+    "unlockReason": "내 재정 열기",
+    "reminder": "월말 점검 알림",
+    "commitments": "나의 다짐",
+    "previousMonth": "이전 달",
+    "nextMonth": "다음 달",
+    "noEnvelope": "먼저 봉투를 추가하세요.",
+    "kinds": {
+      "income": "수입",
+      "tithe": "십일조",
+      "offering": "헌금",
+      "expense": "지출",
+      "saving": "저축",
+      "withdrawal": "인출"
+    },
+    "debtsTitle": "빚",
+    "debtsLeft": "남은 상환액",
+    "nextDebt": "다음 상환: {name}",
+    "noDebts": "기록된 빚이 없어요. 하나님께서 자유롭게 지켜 주시기를!",
+    "addDebt": "빚 추가",
+    "editDebt": "빚 수정",
+    "creditor": "빌려준 사람",
+    "debtAmount": "빌린 금액",
+    "startedOn": "시작일",
+    "dueOn": "상환 기한",
+    "noDueOn": "기한 없음",
+    "debtNote": "메모 (선택)",
+    "deleteDebt": "빚 삭제",
+    "deleteDebtConfirm": "이 빚과 상환 기록을 삭제할까요?",
+    "debtSaved": "빚을 저장했어요",
+    "pay": "상환 기록하기",
+    "payTitle": "{name}님께 상환",
+    "payLabel": "상환 금액",
+    "paid": "{amount} 중 {paid} 상환",
+    "debtLeft": "{amount} 남음",
+    "dueBy": "{date}까지",
+    "closedDebts": "완납 ({n})",
+    "debtClosed": "빚을 다 갚았어요! 하나님께 영광 🎉",
+    "tooLarge": "남은 상환액보다 많아요.",
+    "stepsTitle": "빚에서 벗어나는 6단계",
+    "stepsDone(plural, param=n)": {
+      "other": "6단계 중 {n}단계"
+    },
+    "debtSteps": {
+      "list": "모든 빚을 목록으로 적기",
+      "pray": "빚 하나하나를 놓고 기도하기",
+      "repent": "빚지게 된 원인을 회개하기",
+      "means": "갚을 방법을 위해 기도하기",
+      "plan": "상환 계획 세우기",
+      "repay": "빚을 하나씩 갚기"
+    },
+    "flowTitle": "들어온 돈과 나간 돈",
+    "flowIn": "들어온 돈",
+    "flowOut": "나간 돈",
+    "flowGiven": "하나님께 드림",
+    "flowSpent": "지출",
+    "flowSaved": "따로 떼어 둠",
+    "flowBalance": "이번 달 남은 돈",
+    "flowOver": "이번 달은 들어온 돈보다 나간 돈이 많아요.",
+    "flowPlanned": "계획 {amount} 중",
+    "flowPlanHint": "계획은 금액을 떼어 둘 뿐 아무것도 기록하지 않아요. “이번 달 계획”의 항목을 눌러 드린 돈, 쓴 돈, 저축한 돈을 기록하세요.",
+    "flowTrend": "최근 몇 달",
+    "flowColumn": "{month}: 들어온 돈 {incoming}, 나간 돈 {outgoing}",
+    "titheDoneTitle": "십일조를 모두 드렸어요!",
+    "amen": "아멘",
+    "report": {
+      "title": "{month} 요약",
+      "textTitle": "내 재정 요약 · {month}",
+      "line": "{label}: {value}",
+      "given": "하나님께 드림",
+      "faithful": "십일조에 신실함",
+      "offering": "헌금",
+      "savings": "저축",
+      "debts": "빚",
+      "budget": "예산 지킴",
+      "yes": "예",
+      "no": "아니요",
+      "noIncome": "수입 없음",
+      "noBudget": "예산 없음",
+      "savedYes": "예 ({percent})",
+      "debtsDown": "줄어드는 중",
+      "debtsSame": "이번 달 상환 없음",
+      "noDebt": "빚 없음",
+      "income": "수입",
+      "tithe": "십일조",
+      "saved": "저축",
+      "withAmounts": "금액 포함",
+      "withAmountsHint": "끄면 퍼센트와 예/아니요만 공유돼요.",
+      "share": "공유",
+      "asImage": "이미지로",
+      "asText": "텍스트로",
+      "brand": "CMFI Connect · 내 재정",
+      "closed(plural, param=n)": {
+        "other": "{n}건 완납"
+      }
+    },
+    "seeReport": "이번 달 요약 보기",
+    "wisdom": {
+      "title": "재정의 지혜",
+      "intro": "성경과 훌륭한 저자들에게서 얻은 검증된 원칙을 우리말로 정리했어요. 신실하게 드리고, 저축하고, 빚에서 벗어나고, 잘 관리하기 위해서요.",
+      "today": "오늘의 원칙",
+      "todayLine": "오늘: {title}",
+      "themes": {
+        "all": "전체",
+        "heart": "마음",
+        "give": "드리기",
+        "save": "저축하기",
+        "spend": "쓰기",
+        "debt": "빚"
+      },
+      "inspiredBy": "{author}에게서 영감을 받음",
+      "inApp": "앱에서",
+      "source": "성경 구절: 개역한글",
+      "titles": [
+        "모든 것은 하나님의 것",
+        "하나님이 먼저",
+        "기쁨으로 드리기",
+        "하나님 다음엔 저축",
+        "뜻밖의 일을 위한 비상금",
+        "작은 돈이 쌓여요",
+        "모든 돈에 할 일을 주기",
+        "형편보다 낮게 살기",
+        "새 빚은 그만",
+        "눈덩이 방식",
+        "자족",
+        "벌고, 저축하고, 드리기"
+      ],
+      "texts": [
+        "당신의 돈은 당신의 소유가 아니라 맡아 관리하는 것이에요. 버는 것은 하나님께서 맡기신 것이고, 모든 지출은 그분의 이름으로 내리는 결정이에요. 정성껏 관리하는 것 자체가 이미 예배예요.",
+        "수입이 들어오는 날, 월세나 장보기보다 먼저 십일조를 떼어 두세요. 먼저 드리는 것은 누구를 신뢰하는지 보여 주고, 남은 것에서 드리려 하면 결국 모자라기 쉬워요.",
+        "하나님은 금액보다 마음을 보세요. 미국의 기업가 R. G. 르투르노는 결국 수입의 90%를 드렸고, 하나님의 삽이 자기 삽보다 더 크다고 즐겨 말했어요. 씨를 뿌리듯 아낌없이 드리세요.",
+        "『바빌론 부자들의 돈 버는 지혜』의 첫 번째 비밀: 버는 모든 것의 일부는 내 곁에 남아야 해요. 하나님께 드린 다음, 쓰기 전에 모든 수입의 일정 비율을 떼어 두세요. 남은 것은 쓰이고, 떼어 둔 것은 자라요.",
+        "고장, 질병, 장례… 뜻밖의 일은 반드시 찾아와요. 조금씩 한 달 치 생활비를, 그다음엔 석 달 치를 모아 두세요. 이 비상금이 있으면 뜻밖의 일이 더는 빚으로 이어지지 않아요.",
+        "“작은 지출을 조심하라. 작은 구멍 하나가 큰 배를 가라앉힌다”라고 벤저민 프랭클린은 썼어요. 매일 마시는 커피, 쓸모없는 구독… 반대로 매주 따로 떼어 두는 작은 돈도 있어요. 둘 다 쌓여요.",
+        "한 달이 시작되기 전에 모든 돈에 할 일을 정해 주세요. 십일조, 저축, 주거, 식비… 목적 없는 돈이 하나도 남지 않을 때까지요. 예산은 감옥이 아니라, 맑은 정신으로 미리 내린 결정이에요.",
+        "형편이 넉넉한 사람들 대부분은 생각보다 소박하게 살아요. 오랫동안 버는 것보다 적게 쓰고, 남에게 보이려 하지 않아요. 생활 수준을 다른 사람에게 맞추지 말고, 받은 것에 맞추세요.",
+        "빌린 사람은 빌려준 사람을 위해 일해요. 먼저 빚을 더 늘리지 마세요. 새 대출도, 나중에 갚는 구매도 하지 마세요. 구덩이에서 나오려면 더 파지 말아야 해요.",
+        "빚을 가장 작은 것부터 가장 큰 것까지 적어 보세요. 모든 빚에 최소 금액을 내고, 나머지는 모두 가장 작은 빚에 넣으세요. 그 빚을 다 갚으면, 거기에 내던 금액을 다음 빚에 더하세요. 눈덩이가 커지고, 하나의 승리가 다음 승리를 북돋아요.",
+        "자족은 모든 것을 가지는 것이 아니라, 하나님께서 오늘 주신 것으로 평안한 것이에요. 제러마이아 버로스는 이를 “희귀한 보석”이라 불렀어요. 행복을 약속하는 구매에서 자유롭게 하고, 행복을 빼앗는 빚에서 지켜 줘요.",
+        "존 웨슬리는 돈 사용법을 세 가지 규칙으로 정리했어요. 정직하게 할 수 있는 만큼 벌고, 낭비 없이 할 수 있는 만큼 저축하고, 할 수 있는 만큼 드리라. 부지런한 일이 나머지 둘을 먹여 살려요."
+      ],
+      "practices": [
+        "모든 기록을 남기세요. 그것이 청지기의 보고서예요.",
+        "수입을 기록하면 드릴 십일조가 표시돼요. 무엇보다 먼저 드리세요.",
+        "헌금도 기록하세요. 이번 달 요약에 포함돼요.",
+        "“나의 다짐”에서 저축 목표를 정하고, 떼어 둔 금액은 “저축”으로 기록하세요.",
+        "이 비상금을 첫 저축으로 삼고, 정말 급한 일에만 꺼내 쓰세요(“인출”).",
+        "“들어온 돈과 나간 돈”에서 “지출”을 보세요. 작은 항목이 큰 금액을 만들어요.",
+        "월초에 봉투마다 금액을 정하세요. 다음 달에도 그대로 이어져요.",
+        "“이번 달 남은 돈”을 0보다 크게 유지하세요.",
+        "“빚”에서 6단계 중 첫 단계 “모든 빚을 목록으로 적기”에 체크하세요.",
+        "“빚”에서는 가장 작은 빚이 먼저 나와요. 상환할 때마다 기록하세요.",
+        "어느 봉투에도 없는 물건을 사기 전에, 하루 기다리며 기도하세요.",
+        "매달 요약을 열어 보세요. 드린 것, 저축한 것, 쓴 것이 한 페이지에 있어요."
+      ],
+      "verses": [
+        "“땅과 거기 충만한 것과 세계와 그 중에 거하는 자는 다 여호와의 것이로다”",
+        "“네 재물과 네 소산물의 처음 익은 열매로 여호와를 공경하라…”",
+        "“각각 그 마음에 정한 대로 할 것이요 인색함으로나 억지로 하지 말지니 하나님은 즐겨 내는 자를 사랑하시느니라”",
+        "“지혜 있는 자의 집에는 귀한 보배와 기름이 있으나 미련한 자는 이것을 다 삼켜 버리느니라”",
+        "“곧 힘이 없는 종류로되 먹을 것을 여름에 예비하는 개미와…”",
+        "“망령되이 얻은 재물은 줄어가고 손으로 모은 것은 늘어가느니라”",
+        "“너희 중에 누가 망대를 세우고자 할진대 자기의 가진 것이 준공하기까지에 족할는지 먼저 앉아 그 비용을 예산하지 아니하겠느냐”",
+        "“그들에게 이르시되 삼가 모든 탐심을 물리치라 사람의 생명이 그 소유의 넉넉한 데 있지 아니하니라”",
+        "“부자는 가난한 자를 주관하고 빚진 자는 채주의 종이 되느니라”",
+        "“악인은 꾸고 갚지 아니하나 의인은 은혜를 베풀고 주는도다”",
+        "“그러나 자족하는 마음이 있으면 경건이 큰 이익이 되느니라”",
+        "“손을 게으르게 놀리는 자는 가난하게 되고 손이 부지런한 자는 부하게 되느니라”"
+      ],
+      "refs": [
+        "시편 24:1",
+        "잠언 3:9",
+        "고린도후서 9:7",
+        "잠언 21:20",
+        "잠언 30:25",
+        "잠언 13:11",
+        "누가복음 14:28",
+        "누가복음 12:15",
+        "잠언 22:7",
+        "시편 37:21",
+        "디모데전서 6:6",
+        "잠언 10:4"
+      ]
+    },
+    "categories": {
+      "housing": "주거",
+      "food": "식비",
+      "transport": "교통",
+      "utilities": "공과금",
+      "health": "건강",
+      "education": "교육과 자녀",
+      "family": "가족과 부양",
+      "clothing": "의류",
+      "leisure": "외출과 여가",
+      "other": "기타"
+    },
+    "plan": {
+      "title": "이번 달 계획",
+      "noIncome": "수입을 기록하면 계획이 저절로 채워져요.",
+      "fixed": "고정",
+      "toGive": "드릴 금액: {amount}",
+      "given": "드림",
+      "carried": "그중 {amount} 이월",
+      "toSave": "떼어 둘 금액: {amount}",
+      "saved": "떼어 둠",
+      "choosePercent": "비율 선택",
+      "nothingPlanned": "이번 달 계획 없음",
+      "paid": "지불함",
+      "unassigned": "미배정",
+      "overIncome": "수입보다 {amount} 더 많이 계획했어요.",
+      "advised": "추천 계획",
+      "aboveBenchmark": "기준보다 높음",
+      "titheToGive": "이번 달 드릴 금액",
+      "planned": "계획",
+      "spent": "지출",
+      "left": "남음",
+      "note": "{amount} 기록",
+      "noteAmount": "금액 기록",
+      "editEnvelope": "봉투 수정",
+      "changePercent": "비율 변경",
+      "changeMonth": "이번 달 금액 변경",
+      "backToAuto": "자동 금액으로 되돌리기",
+      "adjustedHint": "이번 달에만 금액을 변경했어요",
+      "autoHint": "이번 달 수입의 {percent}",
+      "fixedHint": "매달 고정 금액",
+      "manualHint": "매달 직접 계획",
+      "titheHint": "항상 수입의 10분의 1",
+      "offeringTitle": "나의 헌금",
+      "savingTitle": "나의 저축",
+      "percentLabel": "수입 대비 비율",
+      "percentWorth": "이번 달 {amount}",
+      "percentFromGoal": "요약의 “헌금” 목표를 바탕으로 추천",
+      "percentInvalid": "0에서 100 사이로 입력하세요.",
+      "percentSaved": "비율을 저장했어요",
+      "monthSaved": "이번 달 금액을 저장했어요"
+    },
+    "envelopeForm": {
+      "menu": "“{name}” 옵션",
+      "edit": "수정",
+      "remove": "삭제",
+      "addTitle": "새 봉투",
+      "editTitle": "봉투 수정",
+      "nameRequired": "봉투 이름을 정해 주세요.",
+      "category": "카테고리",
+      "suggested": "이름을 바탕으로 추천",
+      "share": "매달 계획",
+      "sharePercent": "수입의 %",
+      "shareFixed": "고정 금액",
+      "shareManual": "직접 입력",
+      "percentInvalid": "1에서 100 사이로 입력하세요.",
+      "amountLabel": "매달 금액",
+      "manualHint": "계획 금액을 매달 직접 입력해요.",
+      "noIncomeWorth": "금액이 매달 수입에 따라 달라져요.",
+      "archive": "봉투 삭제",
+      "archiveConfirm": "“{name}”을(를) 삭제할까요?",
+      "archiveText": "이미 기록한 지출은 해당 달에 그대로 남아요. 이 봉투는 더 이상 제안되지 않아요.",
+      "archived": "봉투를 삭제했어요",
+      "saved": "봉투를 저장했어요",
+      "pastHint": "지난 달들은 계획했던 금액을 그대로 유지해요."
+    },
+    "advice": {
+      "benchmarkMax": "기준: 수입의 최대 {percent}.",
+      "benchmarkRange": "기준: 수입의 {low}~{high}.",
+      "benchmarkWants": "기준: 원하는 것 전체(외출, 의류)에 최대 {percent}.",
+      "benchmarkFood": "보통 수입의 10~15%이고, 수입이 적으면 더 많아요.",
+      "sourceRamsey": "출처: Ramsey Solutions.",
+      "sourceHousing": "출처: Ramsey Solutions. 30%를 넘으면 “주거비 과부담” 가구로 봐요(미국 HUD 기준).",
+      "sourceWants": "출처: E. 워런과 A. 워런 티아기의 50/30/20 규칙, “All Your Worth”(2005).",
+      "sourceFood": "흔히 쓰는 기준이며, 하나의 출처는 없어요.",
+      "disclaimer": "주로 북미 저자들의 기준이에요. 자신의 상황에 맞게 조정하세요.",
+      "give": "드리기",
+      "save": "저축",
+      "live": "생활",
+      "benchmark": "기준 {percent}",
+      "needsWants": "생활비: 필요한 것에 {needs}, 원하는 것(외출, 의류)에 {wants}.",
+      "rule503020": "50/30/20 기준: 필요한 것 50%, 원하는 것 30%, 저축 20%.",
+      "rule101080": "10 · 10 · 80 기준: 10% 드리고, 10% 저축하고, 80%로 생활하기.",
+      "saveMore": "저축 계획이 {percent}보다 적어요. 조금만 더 늘려도 의미가 있어요.",
+      "understand": "이 기준 이해하기",
+      "offerTitle": "수입에 맞는 추천 계획을 볼까요?",
+      "offerText": "인정받는 기준에 따라 수입을 봉투별로 나눠 드려요. 적용하기 전에 원하는 대로 바꿀 수 있어요.",
+      "offerSee": "추천 계획 보기",
+      "offerLater": "나중에",
+      "advisedIntro": "이번 달 수입 전체를 나누는 한 가지 방법이에요. 원하는 대로 바꾼 다음 적용하세요.",
+      "total": "합계",
+      "over100": "합계가 100%를 넘어요. {percent}를 줄이세요.",
+      "apply": "적용",
+      "applied": "계획을 적용했어요",
+      "needIncome": "추천 계획은 이번 달 수입을 나눠요. 먼저 수입을 기록하세요.",
+      "noteIncome": "수입 기록하기",
+      "fixedKept": "고정 금액 유지: {amount}",
+      "percentFor": "비율: {name}"
+    },
+    "categoryWords": {
+      "housing": [
+        "월세",
+        "집",
+        "주거",
+        "전세",
+        "관리비",
+        "아파트",
+        "주택",
+        "대출"
+      ],
+      "food": [
+        "식비",
+        "음식",
+        "장보기",
+        "식료품",
+        "식사",
+        "시장",
+        "마트"
+      ],
+      "transport": [
+        "교통",
+        "택시",
+        "주유",
+        "기름",
+        "버스",
+        "지하철",
+        "차",
+        "자동차"
+      ],
+      "utilities": [
+        "공과금",
+        "전기",
+        "수도",
+        "가스",
+        "휴대폰",
+        "전화",
+        "인터넷",
+        "통신비"
+      ],
+      "health": [
+        "건강",
+        "약",
+        "병원",
+        "약국",
+        "의사",
+        "의료"
+      ],
+      "education": [
+        "학교",
+        "학비",
+        "교육",
+        "아이",
+        "자녀",
+        "책",
+        "학원",
+        "공부"
+      ],
+      "family": [
+        "가족",
+        "부모",
+        "부모님",
+        "친척",
+        "부양",
+        "용돈"
+      ],
+      "clothing": [
+        "옷",
+        "의류",
+        "신발",
+        "의복"
+      ],
+      "leisure": [
+        "외출",
+        "여가",
+        "외식",
+        "식당",
+        "영화",
+        "휴가",
+        "여행",
+        "취미"
+      ]
+    },
+    "export": {
+      "title": "PDF로 내보내기",
+      "tileText": "주, 월, 연",
+      "screenTitle": "내 결산 내보내기",
+      "week": "주",
+      "month": "월",
+      "year": "연",
+      "previous": "이전 기간",
+      "next": "다음 기간",
+      "amountsHint": "PDF에는 항상 금액이 포함돼요. 나만의 문서니까요.",
+      "missing": "이 기간 중 한 달을 읽지 못했어요. 연결되면 다시 시도하세요.",
+      "empty": "이 기간에는 기록이 없어요.",
+      "entriesCount(plural, param=n)": {
+        "other": "기록 {n}건"
+      },
+      "doc": {
+        "title": "재정 결산",
+        "summary": "요약",
+        "ztf": "ZTF 시트 · 재정",
+        "plan": "계획과 실제",
+        "byEnvelope": "봉투별 지출",
+        "savingsDebts": "저축과 빚",
+        "debtsRepaid": "기간 중 상환액",
+        "byMonth": "월별",
+        "monthColumn": "월",
+        "total": "합계",
+        "kind": "종류",
+        "detail": "내용"
+      }
+    }
+  },
+  "fasts": {
+    "title": "나의 금식",
+    "intro": "하나님을 위해 자신을 구별해요. 금식의 종류와 금식하는 이유를 정해 보세요. 지킨 날마다 보고서에 기록돼요.",
+    "moreSubtitle": "완전 금식 또는 부분 금식, 날마다 기록",
+    "kind": "나의 금식",
+    "kinds(map)": {
+      "full": "완전 금식",
+      "partial": "부분 금식"
+    },
+    "kindTexts(map)": {
+      "full": "지금부터 밤낮으로, 하루 24시간.",
+      "partial": "매일 정한 시간까지 금식하고 그 뒤에 금식을 마쳐요."
+    },
+    "length": "기간",
+    "days(plural, param=n)": {
+      "other": "{n}일"
+    },
+    "endEachDay": "매일 금식 끝나는 시간",
+    "topics": "금식 기도 제목",
+    "topicHint": "기도 제목…",
+    "addTopic": "기도 제목 추가",
+    "removeTopic": "기도 제목 삭제",
+    "history": "최근 금식",
+    "kept": "{days}일 중 {kept}일",
+    "start": "금식 시작",
+    "until": "{date}까지",
+    "hoursLeft": "{h}시간 {m}분",
+    "minutesLeft": "{m}분",
+    "dayOf": "{total}일 중 {day}일째",
+    "dayEnds": "오늘은 {time}에 끝나요",
+    "stop": "금식 마치기",
+    "stopTitle": "금식을 마칠까요?",
+    "stopText": "이미 지킨 날은 그대로 기록돼요. 진행 중인 오늘은 기록되지 않아요.",
+    "counted(plural, param=n)": {
+      "other": "금식 {n}일이 보고서에 기록되었어요"
+    },
+    "reportNote": "지킨 날마다 보고서의 \"{item}\"에 1이 더해져요.",
+    "items(map)": {
+      "full": "완전 금식",
+      "partial": "부분 금식"
+    },
+    "dayTitle": "금식 {day}일째를 마쳤어요",
+    "dayBody": "보고서에 기록돼요. 힘을 내서 계속 가요!",
+    "endTitle": "금식이 끝났어요",
+    "endBody": "주님이 기도에 응답해 주시기를.",
+    "channel": "나의 금식",
+    "homeTitle": "금식 · {total}일 중 {day}일째",
+    "homeText": "오늘은 {time}에 끝나요"
+  },
+  "received": {
+    "title": "받은 보고서",
+    "subtitle": "제자들이 앱에서 보낸 보고서",
+    "unreadCount(plural, param=n)": {
+      "other": "새 보고서 {n}개"
+    },
+    "empty": "아직 받은 보고서가 없어요. 제자가 앱에서 보고서를 보내면 여기에 도착해요.",
+    "day": "{date}",
+    "period": "{from} ~ {to}",
+    "unread": "새로움",
+    "yourReply": "내 답장: “{text}”",
+    "open": "보기",
+    "encourage": "격려하기",
+    "editReply": "수정",
+    "encourageTitle": "{name}님에게 한마디",
+    "suggestions": [
+      "정말 신실하네요, 계속 가요!",
+      "당신을 위해 기도하고 있어요.",
+      "하나님이 당신을 강하게 하시기를!",
+      "끝까지 지켜 내서 잘했어요."
+    ],
+    "hint": "격려의 말을 적어 주세요…",
+    "send": "보내기",
+    "sent": "{name}님이 내 말을 받았어요"
+  },
+  "update": {
+    "requiredTitle": "업데이트가 필요해요",
+    "requiredText": "이 앱 버전은 더 이상 지원되지 않아요. 계속하려면 새 버전을 설치해 주세요.",
+    "availableTitle": "새 버전이 나왔어요",
+    "availableText": "개선 사항과 수정 사항이 담긴 {version} 버전이 준비되었어요.",
+    "update": "업데이트",
+    "later": "나중에",
+    "versions": "내 버전: {installed} · 새 버전: {target}",
+    "downloading": "업데이트를 내려받는 중…",
+    "readyTitle": "업데이트가 준비되었어요",
+    "readyText": "앱을 다시 시작하면 설치돼요. 그렇지 않으면 앱을 나갈 때 설치돼요.",
+    "restart": "다시 시작",
+    "failed": "스토어를 열 수 없었어요. 나중에 다시 시도해 주세요.",
+    "moreButton": "{version} 버전으로 업데이트"
+  },
+  "journey": {
+    "title": "나의 발자취",
+    "subtitle": "길 위의 발걸음, 나만 볼 수 있어요",
+    "count": "{total}개 중 {n}개",
+    "reachedOn": "{date}에 달성",
+    "toReach": "달성할 것",
+    "newStep": "새 발걸음",
+    "see": "내 발자취 보기",
+    "go": "계속",
+    "groups": {
+      "faithfulness": "신실함",
+      "prayer": "기도",
+      "word": "말씀",
+      "souls": "영혼",
+      "together": "함께"
+    },
+    "steps": {
+      "firstReport": {
+        "title": "첫걸음",
+        "text": "첫 보고서를 저장하세요."
+      },
+      "streak7": {
+        "title": "신실한 한 주",
+        "text": "7일 연속 보고서 작성."
+      },
+      "streak30": {
+        "title": "하나님과 함께한 한 달",
+        "text": "30일 연속 보고서 작성."
+      },
+      "streak100": {
+        "title": "백 일",
+        "text": "100일 연속 보고서 작성."
+      },
+      "streak365": {
+        "title": "꼬박 1년",
+        "text": "365일 연속 보고서 작성."
+      },
+      "fullDay": {
+        "title": "네 걸음",
+        "text": "하루의 4단계를 모두 마치세요."
+      },
+      "sevenFullDays": {
+        "title": "온전한 7일",
+        "text": "하루의 4단계를 7번 마치세요."
+      },
+      "fourRetreats": {
+        "title": "기도의 하루",
+        "text": "같은 날 수양회 4개를 모두 하세요."
+      },
+      "planDone": {
+        "title": "계획 완주",
+        "text": "성경 읽기 계획을 마치세요."
+      },
+      "lyricsShared": {
+        "title": "나눈 찬양",
+        "text": "찬송가 가사를 공유하세요."
+      },
+      "firstSoul": {
+        "title": "씨 뿌리는 사람",
+        "text": "첫 영혼을 돌보세요."
+      },
+      "tenSouls": {
+        "title": "열 영혼 돌봄",
+        "text": "영혼 돌봄에서 10명을 돌보세요."
+      },
+      "soulBaptized": {
+        "title": "세례받은 영혼",
+        "text": "돌보는 사람이 세례에 이르렀어요."
+      },
+      "firstSending": {
+        "title": "책임 있는 동행",
+        "text": "앱에서 영적 리더에게 보고서를 보내세요."
+      },
+      "firstEncouragement": {
+        "title": "격려자",
+        "text": "제자에게 격려의 말을 보내세요."
+      }
+    },
+    "daily": {
+      "title": "오늘의 4단계",
+      "progress": "4개 중 {n}개",
+      "report": "보고서 작성",
+      "prayer": "기도 수양회 하기",
+      "word": "성경 한 장 읽기",
+      "wordPlan": "계획된 장 읽기",
+      "meditation": "말씀 묵상하기",
+      "allDone": "4단계를 모두 마쳤어요. 하나님과 함께 좋은 하루 보내세요!",
+      "done": "완료"
+    },
+    "grace": {
+      "day": "은혜의 날",
+      "used": "은혜의 날 {day}: 연속 기록이 이어져요.",
+      "title": "은혜의 날",
+      "text": "{day}에는 보고서를 쓰지 못했지만 연속 기록은 이어져요. 매주 은혜의 날이 연속 기록을 지켜 줘요. 내일은 새로운 시작이에요.",
+      "ok": "감사해요!"
+    }
+  },
+  "gamification": {
+    "tabs": {
+      "path": "여정",
+      "cards": "내 카드"
+    },
+    "next": {
+      "title": "다음 이정표",
+      "eyebrow": "다음 이정표",
+      "family": "{total}개 중 {done}개",
+      "allReached": "열려 있는 모든 이정표에 도달했어요. 길은 날마다 계속돼요.",
+      "cardsCount(plural, param=n)": {
+        "other": "카드 {total}장 중 {n}장"
+      },
+      "remainingReports(plural, param=n)": {
+        "other": "보고서 {n}개 남음"
+      },
+      "remainingActions(plural, param=n)": {
+        "other": "{n}단계 남음"
+      },
+      "remainingDays(plural, param=n)": {
+        "other": "{n}일 남음"
+      },
+      "remainingFullDays(plural, param=n)": {
+        "other": "온전한 하루 {n}번 남음"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "other": "수양회 {n}번 남음"
+      },
+      "remainingChapters(plural, param=n)": {
+        "other": "{n}장 남음"
+      },
+      "remainingSouls(plural, param=n)": {
+        "other": "영혼 {n}명 남음"
+      }
+    },
+    "cap": {
+      "title": "이번 주 목표",
+      "intro": "이번 주의 목표를 골라 보세요. 나만의 목표이고, 한 주가 끝나면 함께 끝나며 아무것도 빼앗지 않아요.",
+      "none": "이번 주 목표가 없어요.",
+      "noneText": "그것도 괜찮아요. 언제든 원할 때 고르면 돼요.",
+      "choose": "목표 고르기",
+      "change": "바꾸기",
+      "progress": "{target} 중 {done}",
+      "kept": "목표를 지켰어요. 잘했어요!",
+      "missed": "{target} 중 {done}: 목표는 여기서 끝나요. 불이익은 없어요.",
+      "sheetTitle": "이번 주 나의 목표",
+      "sheetText": "내가 고른 한 가지 다짐이에요. 바꾸거나 내려놓아도 돼요. 불이익은 없어요.",
+      "skip": "이번 주는 건너뛰기",
+      "remainingReports(plural, param=n)": {
+        "other": "보고서 작성 {n}일 남음"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "other": "수양회 {n}번 남음"
+      },
+      "remainingChapters(plural, param=n)": {
+        "other": "{n}장 남음"
+      },
+      "suggestReports(plural, param=n)": {
+        "other": "보고서 작성 {n}일"
+      },
+      "suggestRetreats(plural, param=n)": {
+        "other": "수양회 {n}번"
+      },
+      "suggestChapters(plural, param=n)": {
+        "other": "{n}장"
+      }
+    },
+    "cards": {
+      "subtitle": "달성한 단계의 카드예요. 간직하거나 나눠 보세요.",
+      "empty": "첫 카드가 기다리고 있어요. 첫 보고서와 함께 받게 돼요.",
+      "locked": "달성할 것",
+      "lockedTitle": "이 카드가 기다리고 있어요",
+      "lockedText": "“{name}”에 도달하면 받을 수 있어요.",
+      "pageTitle": "나의 카드",
+      "share": "카드 공유",
+      "shareSubject": "CMFI Connect에서 달성한 나의 단계 “{name}”"
+    },
+    "collective": {
+      "title": "그룹의 동행",
+      "sharedThisWeek(plural, param=n)": {
+        "other": "이번 주에 제자 {total}명 중 {n}명이 보고서를 공유했어요"
+      },
+      "empty": "이번 주에는 아직 공유한 사람이 없어요. 각자 자기 속도로 걸어요.",
+      "reports(plural, param=n)": {
+        "other": "이번 주에 받은 보고서 {n}개"
+      },
+      "noDisciples": "이 길은 함께 걷는 길이기도 해요. 제자들과 동행하면 이번 주의 걸음이 이름 없이 여기에 나타나요.",
+      "anonymous": "이름도 순위도 없는 그룹 전체의 합계예요."
+    }
+  },
+  "menu": {
+    "open": "메뉴 열기",
+    "discover": "둘러보기",
+    "seeProfile": "내 프로필 보기"
+  },
+  "me": {
+    "title": "내 프로필",
+    "firstDay": "첫 보고서를 작성해 보세요. 오늘부터 연속 기록이 시작돼요.",
+    "edit": "내 프로필 수정",
+    "journey": "나의 여정",
+    "streak": "연속 기록",
+    "steps": "발자취",
+    "timeMonth": "이번 달 하나님과 함께",
+    "nextStep": "다음: {name}",
+    "soulsDue": "다시 연락할 사람 {n}명",
+    "souls(plural, param=n)": {
+      "other": "{n}명"
+    }
+  },
+  "invite": {
+    "menuTitle": "친구 초대",
+    "menuSubtitle": "첫 주를 마치면 서로 Premium 1개월",
+    "renameWarning": "바꾸면 이미 보낸 초대 링크가 더 이상 작동하지 않아요.",
+    "screen": {
+      "title": "친구 초대",
+      "discipleTitle": "제자 초대",
+      "headline": "형제자매를 데려오세요",
+      "reward": "초대받은 사람이 첫 달에 보고서를 7번 작성하면, 나와 그 사람 모두 Premium 1개월을 받아요. 1년에 최대 12개월까지 받을 수 있어요.",
+      "discipleHeadline": "새 제자와 함께 걸어요",
+      "discipleText": "미래의 제자가 이 링크로 가입하면 나에게 제자 삼는 분 요청을 보내요. 한 번 눌러 수락하면 돼요. 첫 주가 지나면 서로 Premium 1개월을 받아요.",
+      "toDisciple": "누군가와 동행하고 있나요? 제자 삼는 분 링크를 보내세요",
+      "shareButton": "내 링크 공유",
+      "share": "CMFI Connect에 초대할게요. 매일 하나님과 동행한 기록을 남기는 공동체 앱이에요. 내 링크로 가입하세요: {link}",
+      "discipleShare": "하나님과 동행하는 길을 함께 걷고 싶어서 CMFI Connect에 초대할게요. 이 링크로 가입하고 나를 제자 삼는 분으로 선택해 주세요: {link}",
+      "invited(plural, param=n)": {
+        "other": "{n}명 초대함"
+      },
+      "active(plural, param=n)": {
+        "other": "{n}명이 첫 주를 마침"
+      },
+      "months(plural, param=n)": {
+        "other": "올해 {max}개월 중 {n}개월 받음"
+      }
+    },
+    "field": {
+      "label": "누가 초대했나요?",
+      "hint": "사용자 이름, 예: paul.ngono",
+      "found": "{name}님이 초대함",
+      "unknown": "사용자 이름을 찾을 수 없어요",
+      "disciple": "{name}님이 나의 제자 삼는 분이 돼요 · 내 보고서를 보게 돼요",
+      "request": "{name}님이 요청을 받게 돼요."
+    },
+    "alreadyMember": "이미 계정이 있어요. 이 초대는 새 회원을 위한 거예요."
+  },
+  "settings": {
+    "analytics": "앱 개선에 도움 주기",
+    "analyticsText": "이름, 번호, 작성 내용 없이 이용 통계만 수집해요",
+    "title": "설정",
+    "practice": "나의 신앙 습관",
+    "help": "도움말",
+    "contact": "문의하기",
+    "privacy": "개인정보 처리방침",
+    "terms": "이용 약관",
+    "storage": "저장 공간",
+    "bibleAudio": "내려받은 오디오 성경"
+  },
+  "reading": {
+    "title": "나의 독서",
+    "moreSubtitle": "한 쪽 한 쪽 읽어 가는 책들",
+    "moreCount(plural, param=n)": {
+      "other": "읽는 중인 책 {n}권"
+    },
+    "add": "책 추가",
+    "reading": "읽는 중",
+    "finished": "완독",
+    "setAside": "보류",
+    "empty": "아직 책이 없어요",
+    "emptyText": "읽고 있는 책을 추가하세요. 보고서에 적은 쪽수가 읽은 쪽을 앞으로 옮겨 줘요.",
+    "page": "{total}쪽 중 {page}쪽",
+    "finishedOn": "{date}에 완독",
+    "monthBooks(plural, param=n)": {
+      "other": "{month} 완독 도서"
+    },
+    "inYear": "{year}년",
+    "pagesRead": "읽은 쪽수",
+    "chart": "{year}년 월별 완독 도서",
+    "chartMonth(plural, param=n)": {
+      "other": "{month}: {n}권"
+    },
+    "pick": "어떤 책을 읽고 있나요?",
+    "mine": "읽는 중인 내 책",
+    "choose": "읽은 책 선택",
+    "change": "바꾸기",
+    "current": "지금 읽는 책",
+    "readUpTo": "{page}쪽까지 읽었어요",
+    "willReach": "{total}쪽 중 {page}쪽에 도달해요",
+    "searchHint": "제목 또는 저자",
+    "searchUnavailable": "지금은 검색이 응답하지 않아요. 책 정보를 직접 입력해 주세요.",
+    "noResult": "찾은 책이 없어요. 직접 입력해 주세요.",
+    "manual": "찾을 수 없나요? 제목, 저자, 쪽수를 직접 입력하세요",
+    "fieldTitle": "제목",
+    "fieldAuthor": "저자",
+    "fieldPages": "쪽수",
+    "titleRequired": "제목을 입력해 주세요.",
+    "pagesRequired": "쪽수를 입력해 주세요(1~20,000).",
+    "pages(plural, param=n)": {
+      "other": "{n}쪽"
+    },
+    "pagesUnknown": "쪽수를 입력해 주세요",
+    "added": "“{title}”을(를) 독서 목록에 추가했어요",
+    "finishedQuestion": "이 책을 다 읽었나요?",
+    "finishedText": "{total}쪽 중 {page}쪽에 도달했어요.",
+    "finishedYes": "네, 다 읽었어요",
+    "finishedNo": "아직이에요, 계속 읽을게요",
+    "finishedToast": "잘했어요, 책을 다 읽었어요!",
+    "monthCount(plural, param=n)": {
+      "other": "{month}의 {n}번째 책"
+    },
+    "markFinished": "완독으로 표시",
+    "readAgain": "다시 읽기",
+    "putAside": "보류하기",
+    "remove": "독서 목록에서 삭제",
+    "removeTitle": "이 책을 삭제할까요?",
+    "removeText": "“{title}”이(가) 독서 목록에서 빠져요. 보고서에 적은 쪽수는 그대로 남아요.",
+    "booksFinished(plural, param=n)": {
+      "zero": "이 기간에 완독한 책이 없어요",
+      "other": "이 기간에 완독한 책 {n}권"
+    },
+    "bookOf": "책: {title}",
+    "edit": "수정",
+    "editTitle": "책 수정",
+    "save": "저장",
+    "saved": "책 정보를 수정했어요."
+  },
+  "games": {
+    "soonTitle": "게임이 곧 나와요",
+    "soonText": "게임하며 말씀을 배워요. 레벨, 점수, 멤버들 사이의 순위표가 있어요. 조금만 더 기다려 주세요!",
+    "start": "시작",
+    "replay": "다시 하기",
+    "check": "확인",
+    "next": "계속",
+    "locked": "그 앞의 레슨을 먼저 마치세요.",
+    "right": "잘했어요!",
+    "wrong": "아쉬워요",
+    "rightAnswer": "정답: {answer}",
+    "retry": "다시 볼까요",
+    "quit": "레슨 나가기",
+    "quitTitle": "레슨을 나갈까요?",
+    "quitText": "이 레슨에서 한 답은 저장되지 않아요.",
+    "quitConfirm": "나가기",
+    "done": "레슨 완료!",
+    "perfect": "하나도 안 틀렸어요!",
+    "replayDone": "레슨 복습 완료!",
+    "points": "점수",
+    "firstTry": "첫 시도",
+    "stars": "별",
+    "streak(plural, param=n)": {
+      "other": "{n}일 연속"
+    },
+    "levelUp": "{n}레벨 달성!",
+    "level": "{n}레벨",
+    "levelOf": "{n}레벨 · {total}개 중 {done}개",
+    "goal": "{goal} 중 {done}",
+    "goalLabel": "오늘의 목표: {goal}점 중 {done}점",
+    "pointsLabel": "{n}점",
+    "streakLabel": "게임 연속 기록",
+    "sending": "레슨을 보내는 중…",
+    "sendFailed": "레슨을 보내지 못했어요. 사라지지 않았으니 연결이 돌아오면 다시 시도해 주세요.",
+    "sendRetry": "다시 시도",
+    "lessonDone": "레슨 완료",
+    "lessonLocked": "잠긴 레슨",
+    "leaderboard": "순위표",
+    "week": "이번 주",
+    "ever": "전체 기간",
+    "scopeAll": "모두",
+    "scopeCircle": "내 모임",
+    "joinTitle": "순위표에 나올까요?",
+    "joinText": "다른 멤버들에게 내 사용자 이름, 사진, 게임 점수가 보여요. 언제든 마음을 바꿀 수 있어요.",
+    "joinYes": "네, 참여할게요",
+    "joinNo": "괜찮아요",
+    "appear": "순위표에 나오기",
+    "boardEmpty": "이번 주에는 아직 아무도 게임을 하지 않았어요. 첫 번째가 되어 보세요.",
+    "boardEmptyCircle": "내 모임에는 아직 점수가 있는 사람이 없어요.",
+    "notInBoard": "순위표에 나오지 않아요.",
+    "you": "나",
+    "dailyTitle": "오늘의 도전",
+    "dailyText": "5문제 · +15점",
+    "dailyDone": "오늘의 도전을 마쳤어요. 내일 만나요!",
+    "dailyEnd": "도전 완료!",
+    "seeBoard": "순위표 보기",
+    "rank": "{n}위",
+    "sendLater": "나가도 괜찮아요. 연결이 돌아오면 자동으로 보내져요.",
+    "readIn": "“{place}”에서 읽기",
+    "levelStars": "별: {total}개 중 {stars}개",
+    "combo(plural, param=n)": {
+      "other": "{n}연속!"
+    },
+    "letters": "ABCD",
+    "orderHint": "알맞은 순서대로 항목을 누르세요. 칸을 누르면 비워져요.",
+    "matchHint": "왼쪽 항목을 누른 뒤, 오른쪽에서 짝이 되는 항목을 누르세요.",
+    "offlineTitle": "오프라인으로 하기",
+    "offlineText(plural, param=n)": {
+      "other": "이 과정의 레슨 {n}개 내려받기"
+    },
+    "offlineKept": "과정을 휴대폰에 보관했어요",
+    "offlineLoading": "내려받는 중…",
+    "offlineUpdate": "업데이트",
+    "offlineRemove": "휴대폰에서 삭제",
+    "offlineDone": "과정을 보관했어요. 네트워크 없이도 할 수 있어요.",
+    "offlineBanner": "오프라인: 네트워크가 돌아오면 레슨이 바로 전송돼요.",
+    "flightShort": "보너스",
+    "offlineKeptShort": "보관함",
+    "offlineShort(plural, param=n)": {
+      "other": "레슨 {n}개"
+    },
+    "flightTitle": "날아가는 말씀",
+    "flightText": "보너스: 말씀의 단어를 순서대로 잡아요",
+    "flightHint": "조에의 위나 아래를 눌러 날게 하고, 단어를 순서대로 잡아 보세요.",
+    "flightWon": "말씀을 외웠어요!",
+    "flightLost": "조에가 하트를 모두 잃었어요",
+    "flightLostText": "괜찮아요. 말씀이 기다리고 있어요. 다시 해 봐요!",
+    "flightAgain": "다시 하기",
+    "flightNext": "다른 말씀",
+    "flightDone": "완료",
+    "journey": {
+      "title": "가나안 정복",
+      "subtitle": "애굽에서 가나안까지, 한 단계에 한 구절",
+      "stage": "{total}단계 중 {n}단계",
+      "places": [
+        "애굽",
+        "애굽에서 나오는 길",
+        "홍해",
+        "엘림",
+        "르비딤",
+        "시내산",
+        "성막",
+        "가데스",
+        "모압 평지",
+        "요단강",
+        "여리고",
+        "가나안"
+      ],
+      "stories": [
+        "애굽에서 종살이하던 이스라엘이 부르짖자 하나님이 들으셨어요.",
+        "유월절 밤에 여호와께서 자기 백성을 이끌어 내셨어요.",
+        "바다가 갈라지고 이스라엘이 마른 땅으로 건넜어요.",
+        "목마름 끝에 열두 샘과 칠십 그루 종려나무를 만났어요.",
+        "아말렉이 공격할 때 모세는 손을 들고 있었어요.",
+        "산 아래에서 하나님이 율법을 주셨어요.",
+        "여호와의 영광이 장막에 가득했어요.",
+        "정탐꾼 열 명은 두려워했지만 여호수아와 갈렙은 믿었어요.",
+        "들어가기 전에 모세가 이스라엘에게 하나님을 사랑하라고 일깨웠어요.",
+        "언약궤 앞에서 강물이 멈췄어요.",
+        "이레 동안 행진하자 성벽이 무너졌어요.",
+        "약속의 땅. 하나님이 하신 모든 말씀을 지키셨어요."
+      ],
+      "won": "단계 통과!",
+      "finished": "가나안에 들어갔어요!",
+      "finishedText": "애굽에서 가나안까지, 여정의 열두 구절을 모두 간직했어요.",
+      "next": "다음 단계",
+      "map": "지도 보기",
+      "play": "시작",
+      "free": "자유 비행",
+      "freeText": "즐거움을 위해 무작위 말씀 한 구절",
+      "locked": "{place}, 잠긴 단계",
+      "open": "{place}, 할 수 있는 단계",
+      "done": "{place}, 통과한 단계",
+      "kept": "{total}개 중 {n}개"
+    },
+    "flightHearts(plural, param=n)": {
+      "other": "하트 {n}개"
+    }
+  },
+  "sheetImport": {
+    "title": "Excel에서 가져오기",
+    "intro": "지난 날들을 한꺼번에 채워요. Excel 파일에 하루를 한 줄씩 적어 주세요. 이미 보고서가 있는 날은 절대 덮어쓰지 않아요.",
+    "dateColumn": "날짜",
+    "modelName": "report_template",
+    "modelTitle": "양식 받기",
+    "modelText": "내 항목이 열로 되어 있는 Excel 파일이에요. 하루를 한 줄씩 적어 주세요. 날짜(2026-11-03 또는 03/11/2026)와 숫자를 적고, 시간은 분 단위예요.",
+    "modelButton": "양식 내려받기",
+    "fileTitle": "작성한 파일 선택",
+    "fileText": "양식과 같은 형식의 .xlsx 파일이에요. 확인하기 전에는 아무것도 저장되지 않아요.",
+    "fileButton": "Excel 파일 선택",
+    "notExcel": "읽을 수 있는 Excel 파일(.xlsx)이 아니에요.",
+    "toFill(plural, param=n)": {
+      "other": "가져올 날 {n}일"
+    },
+    "nothing": "이 파일에는 가져올 날이 없어요.",
+    "alreadyFilled(plural, param=n)": {
+      "other": "이미 작성된 날 {n}일은 그대로 둬요"
+    },
+    "future(plural, param=n)": {
+      "other": "미래 날짜 {n}줄은 무시해요"
+    },
+    "badRows(plural, param=n)": {
+      "other": "읽을 수 없는 줄 {n}개({rows}번째 줄): 날짜나 숫자를 고쳐 주세요"
+    },
+    "unknownColumns": "알 수 없는 열: {columns}",
+    "run(plural, param=n)": {
+      "other": "{n}일 가져오기"
+    },
+    "progress": "{total}개 중 {done}개…",
+    "saved(plural, param=n)": {
+      "other": "{n}일을 가져왔어요."
+    },
+    "failed(plural, param=n)": {
+      "other": "{n}일을 저장하지 못했어요."
+    },
+    "exportTile": "내보내기",
+    "exportHint": "PDF, 스프레드시트, WhatsApp",
+    "importTile": "가져오기",
+    "importHint": "Excel에서"
+  },
+  "donation": {
+    "title": "헌금",
+    "menuHint": "원하는 금액으로 이 앱을 후원해요",
+    "intro": "원하는 금액을 드려 이 앱을 후원해 주세요. 모바일 머니나 카드로 안전하게 결제해요.",
+    "amount": "금액",
+    "other": "다른 금액",
+    "bounds": "{min}에서 {max} 사이로 입력해 주세요.",
+    "give": "{amount} 드리기",
+    "giveCard": "카드로 {amount} 드리기",
+    "unavailable": "지금은 결제를 사용할 수 없어요. 나중에 다시 시도해 주세요.",
+    "waitingSlow": "아직 기다리는 중이에요. 이 화면을 닫아도 결제가 완료되면 바로 헌금이 기록돼요.",
+    "waitingCard": "안전한 결제 페이지에서 카드 정보를 입력해 주세요. 결제가 완료되면 이곳에서 바로 헌금이 확인돼요.",
+    "thanksTitle": "헌금해 주셔서 감사해요!",
+    "thanksText": "{amount} 헌금을 받았어요. 주님이 백배로 갚아 주시기를 기도해요.",
+    "verse": "“하나님은 즐겨 내는 자를 사랑하시느니라” (고린도후서 9:7)",
+    "done": "완료"
+  },
+  "tour": {
+    "skip": "건너뛰기",
+    "next": "다음",
+    "done": "알겠어요",
+    "stepOf": "{n}/{total}",
+    "replay": "화면 안내 다시 보기",
+    "replayText": "각 화면이 다시 소개돼요",
+    "replayed": "완료했어요. 다음에 방문하면 각 화면이 다시 소개돼요.",
+    "spaces": {
+      "home": "홈",
+      "reports": "보고서",
+      "games": "게임",
+      "bible": "성경",
+      "you": "나",
+      "prayer": "기도",
+      "hymns": "찬송가",
+      "teachings": "말씀 가르침",
+      "ministry": "우리의 사역",
+      "events": "행사",
+      "donate": "헌금",
+      "premium": "Premium",
+      "documents": "우리의 문서",
+      "notifications": "알림"
+    },
+    "steps": {
+      "homeDay": {
+        "title": "하루를 한눈에",
+        "text": "금빛 고리가 일일 보고서와 함께 채워져요. 옆에는 목표, 수양회, 연속 기록, 이번 주의 날들이 있어요."
+      },
+      "homeReport": {
+        "title": "오늘의 보고서",
+        "text": "여기서 시작하거나 하던 곳에서 이어서 쓰세요. 연결이 없어도 저장돼요."
+      },
+      "homeShortcuts": {
+        "title": "찬송가와 기도",
+        "text": "공동체의 찬송가집과 15분 수양회가 한 번의 탭으로 열려요."
+      },
+      "homeBell": {
+        "title": "공지",
+        "text": "종 아이콘에서 리더들의 소식을 볼 수 있어요. 새 소식이 있으면 배지로 알려 줘요."
+      },
+      "reportsViews": {
+        "title": "오늘, 기록, 요약",
+        "text": "오늘을 작성하고, 지난 날을 돌아보고, 한 주, 한 달, 한 해의 걸음을 확인하세요."
+      },
+      "reportsDay": {
+        "title": "다른 날",
+        "text": "어제 쓰는 것을 잊었나요? 달력에서 날짜를 고르세요."
+      },
+      "reportsStopwatch": {
+        "title": "스톱워치",
+        "text": "기도나 독서 시간을 재 보세요. 분 단위 시간이 보고서에 자동으로 더해져요."
+      },
+      "reportsItems": {
+        "title": "내 항목과 목표",
+        "text": "나만의 항목을 추가하고 항목마다 내 속도에 맞는 목표를 정해 보세요."
+      },
+      "reportsExport": {
+        "title": "보고서 내보내기",
+        "text": "원하는 기간의 보고서를 인쇄하거나 보낼 PDF, Excel용 스프레드시트, WhatsApp용 메시지로 내보낼 수 있어요. Premium 기능이에요."
+      },
+      "gamesStats": {
+        "title": "나의 진행 상황",
+        "text": "연속 기록, 점수, 오늘의 목표가 보이고 그 아래에 레슨 길이 이어져요. 점수는 게임을 위한 것이지 믿음의 척도가 아니에요."
+      },
+      "gamesExtras": {
+        "title": "순위표, 비행, 오프라인",
+        "text": "원하면 순위표에 참여하고, \"날아가는 말씀\"으로 가나안까지 날아가고, 과정을 보관해 연결 없이도 해 보세요."
+      },
+      "biblePassage": {
+        "title": "책과 장",
+        "text": "여기를 눌러 구절을 고르거나 밀어서 장을 넘기세요. 구절을 누르면 형광펜 표시, 저장, 공유를 할 수 있어요."
+      },
+      "bibleVersion": {
+        "title": "번역본",
+        "text": "번역본을 바꾸고, 내려받아 연결 없이도 읽고 검색해 보세요."
+      },
+      "bibleListen": {
+        "title": "말씀 듣기",
+        "text": "휴대폰 음성이 장을 한 절 한 절 읽어 줘요."
+      },
+      "bibleMore": {
+        "title": "더 많은 기능",
+        "text": "읽기 계획, 암송, 내 구절, 성구 사전, 책갈피가 여기에 있어요."
+      },
+      "youCard": {
+        "title": "내 카드",
+        "text": "사진, 이름, 사용자 이름이 보여요. 형제자매들은 사용자 이름으로 나를 찾아요."
+      },
+      "youNumbers": {
+        "title": "나의 동행",
+        "text": "연속 기록, 발자취, 이번 달 하나님과 함께한 시간이에요. 모두 나의 것이고, 무엇을 나눌지는 내가 정해요."
+      },
+      "youDiscover": {
+        "title": "둘러보기",
+        "text": "행사, 우리의 사역, 오디오 말씀 가르침, 공동체의 문서가 있어요."
+      },
+      "youSettings": {
+        "title": "설정",
+        "text": "알림, 화면 모드, 언어 등을 바꾸고, 이 안내를 언제든 다시 볼 수 있어요."
+      },
+      "prayerToday": {
+        "title": "오늘의 기도",
+        "text": "이번 주에 기도한 날, 기도 시간, 지금 시작할 수양회를 볼 수 있어요."
+      },
+      "prayerReminders": {
+        "title": "나의 알림",
+        "text": "아침, 정오, 저녁, 밤 수양회마다 알림 시간을 정하세요."
+      },
+      "prayerRoutine": {
+        "title": "나의 매일 루틴",
+        "text": "제목별로 안내되는 15분 수양회 4개예요. 수양회마다 보고서에 시간이 더해져요."
+      },
+      "prayerTogether": {
+        "title": "함께 기도해요",
+        "text": "끈질긴 기도 주제를 만들고 형제자매를 초대해 함께 품어 보세요."
+      },
+      "hymnsBook": {
+        "title": "찬송가집",
+        "text": "표지를 밀거나 이름을 눌러 찬송가집을 바꾸세요. 모두 오프라인에서 작동해요."
+      },
+      "hymnsNumber": {
+        "title": "번호로 이동",
+        "text": "예배에서 알려 준 번호를 입력하면 찬송가가 열려요."
+      },
+      "hymnsSearch": {
+        "title": "검색",
+        "text": "제목이나 가사 몇 단어로 찬송가를 찾아보세요."
+      },
+      "hymnsViews": {
+        "title": "즐겨찾기와 최근",
+        "text": "찬송가의 별을 눌러 보관하세요. 최근에 부른 찬송가는 여기에서 기다려요."
+      },
+      "teachingsSearch": {
+        "title": "말씀 찾기",
+        "text": "제목, 강사, 설명 속 단어로 찾아보세요."
+      },
+      "teachingsFilters": {
+        "title": "필터",
+        "text": "강사, 연도, 회차를 고르세요."
+      },
+      "teachingsCategories": {
+        "title": "주제",
+        "text": "주제를 옮겨 다니며 보세요. \"내려받음\"에는 오프라인으로 들을 말씀이 모여 있어요."
+      },
+      "ministryNations": {
+        "title": "열방",
+        "text": "사역이 있는 나라들의 지구본을 돌리고 나라마다 기도해 보세요."
+      },
+      "ministryLives": {
+        "title": "우리의 설립자와 지도자",
+        "text": "그분들의 삶, 주요 연도, 그분들을 통해 하나님이 하신 일이에요."
+      },
+      "ministryMenu": {
+        "title": "우리의 목적, 선교사, 믿음의 영웅",
+        "text": "사역의 세 가지 목표와 사역에 헌신한 분들의 삶이에요."
+      },
+      "eventsNext": {
+        "title": "공동체 행사",
+        "text": "다음 행사가 여기에 나와요. 눌러서 프로그램을 보고, 등록하고, 알림을 받거나 캘린더에 추가해 보세요."
+      },
+      "donateAmounts": {
+        "title": "나의 헌금",
+        "text": "금액을 고르거나 직접 입력하세요. 여러분의 후원으로 앱이 공동체 모두를 위해 계속 이어져요."
+      },
+      "donateMethod": {
+        "title": "결제 수단",
+        "text": "모바일 머니 또는 카드, 내 나라의 통화로 결제해요."
+      },
+      "donateGive": {
+        "title": "헌금하기",
+        "text": "결제는 안전한 페이지에서 진행돼요. \"하나님은 즐겨 내는 자를 사랑하시느니라\"(고린도후서 9:7)."
+      },
+      "premiumBenefits": {
+        "title": "Premium이 더해 주는 것",
+        "text": "오프라인 말씀, 하나님과 함께한 한 해, 위젯 같은 편의 기능이에요. 앱의 핵심은 계속 무료예요."
+      },
+      "premiumPlans": {
+        "title": "요금제",
+        "text": "월간, 6개월, 연간, 평생 중 나에게 맞는 기간을 고르세요."
+      },
+      "documentsSearch": {
+        "title": "문서 찾기",
+        "text": "제목, 설명, 분류로 찾아보세요. 문서를 누르면 열리고, 화살표를 누르면 보관돼요."
+      },
+      "documentsCategories": {
+        "title": "분류",
+        "text": "주제별로 자료실을 둘러보세요."
+      },
+      "notificationsInbox": {
+        "title": "공지",
+        "text": "리더들의 소식이 사진과 PDF와 함께 여기에 도착해요."
+      }
+    }
+  }
+}

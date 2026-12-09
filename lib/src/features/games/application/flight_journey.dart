@@ -11,7 +11,7 @@ part 'flight_journey.g.dart';
 
 /// The languages the verses of the journey are written in; another one
 /// flies with the English verses.
-const _languages = {'fr', 'en', 'es', 'de', 'zh', 'ar', 'hi'};
+const _languages = {'fr', 'en', 'es', 'de', 'zh', 'ar', 'hi', 'pt', 'sw', 'ru'};
 
 /// The verses of « La conquête de Canaan » in [language], one per stage, in
 /// the order of [canaanStages], and the Bible they come from (shown with

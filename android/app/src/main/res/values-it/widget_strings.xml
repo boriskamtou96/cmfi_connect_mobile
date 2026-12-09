@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home-screen widget in the launcher's list (TodayWidgetProvider) -->
+<resources>
+    <string name="today_widget_name">Rapporto di oggi</string>
+    <string name="today_widget_description">Il tuo rapporto del giorno e i tuoi obiettivi.</string>
+    <string name="today_widget_title">Oggi</string>
+    <string name="today_widget_todo">Da compilare</string>
+    <!-- the "Verset du jour" widget (VerseWidgetProvider) -->
+    <string name="verse_widget_name">Versetto del giorno</string>
+    <string name="verse_widget_description">Un versetto biblico ogni giorno.</string>
+    <string name="verse_widget_title">Versetto del giorno</string>
+    <string name="verse_widget_empty">Apri l\'app per ricevere il versetto del giorno.</string>
+    <string name="verse_widget_sample">Perché Dio ha tanto amato il mondo, che ha dato il suo unigenito Figlio.</string>
+    <string name="verse_widget_sample_reference">Giovanni 3:16</string>
+</resources>

@@ -25,7 +25,7 @@ class BibleApi {
     return [
       for (final book in response.data!['books'] as List<dynamic>)
         BibleBook.fromJson(book as Map<String, dynamic>),
-    ];
+    ].where((book) => book.canonical).toList();
   });
 
   /// A chapter as the API writes it ({number, content}), to keep and read.

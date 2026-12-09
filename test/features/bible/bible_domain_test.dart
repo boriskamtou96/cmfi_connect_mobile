@@ -151,11 +151,33 @@ void main() {
   });
 
   test('each language of the app has its Bible, the same as its verses', () {
-    for (final language in ['fr', 'en', 'de', 'es', 'ar', 'zh', 'hi']) {
+    for (final language in [
+      'fr', 'en', 'de', 'es', 'ar', 'zh', 'hi', 'pt', 'sw', 'ru', //
+    ]) {
       expect(defaultBibleVersion(language).language, language);
     }
     expect(defaultBibleVersion('fr').id, 'fra_lsg');
-    expect(defaultBibleVersion('pt').id, 'ENGWEBP');
+    expect(defaultBibleVersion('pt').id, 'por_blj');
+    expect(defaultBibleVersion('ru').id, 'rus_syn');
+    expect(defaultBibleVersion('it').id, 'ENGWEBP');
     expect(bibleVersionOf('arb_vdv')!.rtl, isTrue);
+  });
+
+  test('the deuterocanonical books of a Bible are left out', () {
+    final complete = sampleCompleteBible();
+    final books = [...complete['books'] as List<dynamic>];
+    books.add({
+      ...(books.first as Map<String, dynamic>),
+      'id': 'TOB',
+      'commonName': 'Tobias',
+      'order': 67,
+    });
+    final text = BibleText.fromJson({...complete, 'books': books});
+    expect(text.books.map((book) => book.id), isNot(contains('TOB')));
+    expect(text.chapters.containsKey('TOB'), isFalse);
+    expect(
+      BibleBook.fromJson(books.last as Map<String, dynamic>).canonical,
+      isFalse,
+    );
   });
 }

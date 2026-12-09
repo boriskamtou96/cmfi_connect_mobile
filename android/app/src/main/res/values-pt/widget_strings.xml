@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home-screen widget in the launcher's list (TodayWidgetProvider) -->
+<resources>
+    <string name="today_widget_name">Relatório do dia</string>
+    <string name="today_widget_description">O teu relatório do dia e os teus objetivos.</string>
+    <string name="today_widget_title">Hoje</string>
+    <string name="today_widget_todo">Por preencher</string>
+    <!-- the "Verset du jour" widget (VerseWidgetProvider) -->
+    <string name="verse_widget_name">Versículo do dia</string>
+    <string name="verse_widget_description">Um versículo da Bíblia todos os dias.</string>
+    <string name="verse_widget_title">Versículo do dia</string>
+    <string name="verse_widget_empty">Abre a app para receber o versículo do dia.</string>
+    <string name="verse_widget_sample">Porque Deus amou ao mundo de tal maneira, que deu o seu Filho unigênito.</string>
+    <string name="verse_widget_sample_reference">João 3:16</string>
+</resources>

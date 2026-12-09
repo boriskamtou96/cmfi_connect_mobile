@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home-screen widget in the launcher's list (TodayWidgetProvider) -->
+<resources>
+    <string name="today_widget_name">Η αναφορά της ημέρας</string>
+    <string name="today_widget_description">Η αναφορά της ημέρας και οι στόχοι σου.</string>
+    <string name="today_widget_title">Σήμερα</string>
+    <string name="today_widget_todo">Προς συμπλήρωση</string>
+    <!-- the "Verset du jour" widget (VerseWidgetProvider) -->
+    <string name="verse_widget_name">Στίχος της ημέρας</string>
+    <string name="verse_widget_description">Ένας στίχος της Βίβλου κάθε ημέρα.</string>
+    <string name="verse_widget_title">Στίχος της ημέρας</string>
+    <string name="verse_widget_empty">Άνοιξε την εφαρμογή για να δεις τον στίχο της ημέρας.</string>
+    <string name="verse_widget_sample">Γιατί τόσο πολύ αγάπησε ο Θεός τον κόσμο, ώστε έδωσε τον μονογενή του Υιό.</string>
+    <string name="verse_widget_sample_reference">Ιωάννης 3:16</string>
+</resources>

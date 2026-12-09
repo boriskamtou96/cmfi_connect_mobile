@@ -10,7 +10,7 @@ Ce qui reste à fournir est entre [crochets] et regroupé dans la liste de contr
 
 ---
 
-> **App Store, dans les 7 langues :** `fastlane/metadata/<langue>/` (description, sous-titre, mots-clés, texte promotionnel, URLs), plus `copyright.txt` et les catégories ; envoyé par `make ios-metadata`. Les textes français et anglais ci-dessous en sont la source : après une modification ici, la reporter dans `fastlane/metadata`.
+> **App Store, dans 9 langues (le swahili n'existe pas sur l'App Store) :** `fastlane/metadata/<langue>/` (description, sous-titre, mots-clés, texte promotionnel, URLs), plus `copyright.txt` et les catégories ; envoyé par `make ios-metadata`. Les textes français et anglais ci-dessous en sont la source : après une modification ici, la reporter dans `fastlane/metadata`.
 
 ## 1. Identité de la fiche
 
@@ -100,7 +100,7 @@ LA VIE DE LA CMCI
 • Notre ministère : un globe interactif des 154 nations où l'œuvre est présente, un voyage de nation en nation pour prier, et notre vision.
 
 PENSÉE POUR TOI
-• En 7 langues : français, anglais, allemand, espagnol, arabe, chinois et hindi.
+• En 10 langues : français, anglais, allemand, espagnol, portugais, russe, swahili, arabe, chinois et hindi.
 • Thème clair ou sombre, et Zoé, notre petite colombe, pour t'encourager.
 • Ton compte rendu n'est visible que par toi. Aucune publicité.
 
@@ -148,7 +148,7 @@ THE LIFE OF THE CMFI
 • Our ministry: an interactive globe of the 154 nations where the work is present, a journey from nation to nation to pray, and our vision.
 
 MADE FOR YOU
-• In 7 languages: English, French, German, Spanish, Arabic, Chinese and Hindi.
+• In 10 languages: English, French, German, Spanish, Portuguese, Russian, Swahili, Arabic, Chinese and Hindi.
 • Light or dark theme, and Zoé, our little dove, to cheer you on.
 • Only you can see your report. No ads.
 

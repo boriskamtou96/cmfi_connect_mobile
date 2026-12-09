@@ -335,7 +335,7 @@ class SettingsScreen extends ConsumerWidget {
       return;
     }
     await LocaleSettings.setLocale(picked);
-    await ref.read(savedLanguageProvider.notifier).save(picked.languageCode);
+    await ref.read(savedLanguageProvider.notifier).save(picked.languageTag);
   }
 
   /// The languages as radio buttons, on Android.

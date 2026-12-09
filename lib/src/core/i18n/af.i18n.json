@@ -1,0 +1,4331 @@
+{
+  "app": {
+    "name": "CMFI Connect",
+    "tagline": "Saam groei, elke dag.",
+    "languageName": "Afrikaans",
+    "shareInvite": "Laai die CMFI Connect-toep af",
+    "shareOnApp": "{what} op CMFI Connect",
+    "shareStores": "Android: {android}\niPhone: {ios}"
+  },
+  "common": {
+    "retry": "Probeer weer",
+    "cancel": "Kanselleer",
+    "save": "Stoor",
+    "close": "Maak toe",
+    "back": "Terug",
+    "soon": "Binnekort",
+    "optional": "(opsioneel)",
+    "and": "en",
+    "loading": "Laai tans…",
+    "done": "Klaar",
+    "rangeStart": "Van",
+    "rangeEnd": "Tot"
+  },
+  "errors": {
+    "network": "Geen internetverbinding nie. Kontroleer jou netwerk en probeer weer.",
+    "unauthorized": "Jou sessie het verval. Teken asseblief weer in.",
+    "invalidCredentials": "Verkeerde foonnommer of wagwoord.",
+    "badRequest": "Sommige inligting is ongeldig.",
+    "conflict": "Hierdie item bestaan reeds.",
+    "notFound": "Item nie gevind nie.",
+    "server": "Die bediener het 'n probleem ondervind. Probeer oor 'n oomblik weer.",
+    "unknown": "Iets het skeefgeloop. Probeer weer.",
+    "forbidden": "Jy mag dit nie doen nie.",
+    "eventFull": "Daar is geen plek meer vir hierdie geleentheid nie.",
+    "registrationClosed": "Inskrywing vir hierdie geleentheid is gesluit.",
+    "mediaTooLarge": "Hierdie beeld is te groot (hoogstens 8 MB).",
+    "mediaUnsupported": "Kies 'n JPEG- of PNG-beeld.",
+    "notParticipant": "Sluit eers by hierdie onderwerp aan om jou verkondigings te tel.",
+    "importunityClosed": "Hierdie onderwerp is gesluit: dit tel nie meer verkondigings nie.",
+    "usernameNotFound": "Niemand het hierdie gebruikersnaam nie. Kontroleer die spelling.",
+    "ownerCannotLeave": "Jy het hierdie onderwerp geskep: vee dit liewer uit as om dit te verlaat.",
+    "tooManyPeople": "Jou lyste is vol (hoogstens 500 mense).",
+    "avatarInvalid": "Hierdie foto kan nie gebruik word nie. Kies 'n ander een.",
+    "reportsNotShared": "Hierdie lid deel nie meer sy verslae nie.",
+    "invalidPhone": "Hierdie nommer word nie herken nie. Voeg die landkode by (+237…).",
+    "providerUnavailable": "Hierdie operateur aanvaar nie nou hierdie betaling nie.",
+    "amountOutOfBounds": "Hierdie bedrag lê buite wat die operateur aanvaar.",
+    "alreadyPaid": "Jou inskrywing is reeds betaal.",
+    "paymentsDisabled": "Mobiele geld-betaling is nog nie beskikbaar nie.",
+    "paymentRequired": "Hierdie geleentheid is betaald: betaal jou inskrywing met mobiele geld.",
+    "paidRegistration": "Betaalde inskrywing: kontak die organiseerders om dit te kanselleer.",
+    "eventHasPayments": "Lede het betaal: betaal eers hul betalings terug vanaf die administrasiewebwerf.",
+    "peoplePaid": "Die aantal mense van 'n betaalde inskrywing kan nie meer verander nie.",
+    "cardsDisabled": "Kaartbetaling is nou nie beskikbaar nie.",
+    "cardMinimum": "Hierdie bedrag is te klein vir 'n kaart: betaal met mobiele geld."
+  },
+  "validation": {
+    "required": "Hierdie veld is verpligtend",
+    "phoneRequired": "Voer jou nommer in",
+    "passwordRequired": "Voer jou wagwoord in",
+    "passwordTooShort": "Minstens 6 karakters",
+    "invalidPhone": "Ongeldige foonnommer",
+    "invalidEmail": "Ongeldige e-posadres",
+    "invalidCode": "Net letters en syfers, geen spasies nie"
+  },
+  "welcome": {
+    "seek": {
+      "before": "Soek ",
+      "marked": "God",
+      "after": " eerste, elke dag",
+      "text": "Teken jou Bybellees, gebed en vas in sekondes aan… en sien jou vordering week na week."
+    },
+    "worship": {
+      "before": "Sing en ",
+      "marked": "bid",
+      "after": ", waar jy ook al is",
+      "text": "Vind die gemeenskap se liedere en dra elke dag saam met jou broers en susters die gebedsonderwerpe."
+    },
+    "community": {
+      "before": "Bly naby jou ",
+      "marked": "gemeenskap",
+      "after": "",
+      "text": "Jou gemeente se geleenthede en aankondigings, alles op een plek, sodat jy niks misloop nie."
+    },
+    "step": "Skerm {current} van {total}",
+    "sample": {
+      "name": "Grace",
+      "withGod": "1 u 15 met God vandag",
+      "streakDays": "24 d",
+      "bibleReading": "Bybellees",
+      "chapters": "10 hfst.",
+      "hymnNumber": "Nr. 1",
+      "hymnTitle": "Donnons-Lui la gloire",
+      "hymnBook": "Chants d'édification, volume 1",
+      "hymnLines": "Alléluia, louez notre Dieu,\nLe Tout-Puissant qui a pris Son règne.",
+      "hymnChorus": "Donnons-Lui la gloire (2x)",
+      "praying": "12 mense bid",
+      "retreat": "Jeugkamp",
+      "place": "Yaoundé · 3 dae",
+      "register": "Skryf in",
+      "announcement": "Aankondiging",
+      "notice": "Die Sondagdiens begin om 9 vm."
+    },
+    "next": "Gaan voort",
+    "skip": "Slaan oor",
+    "createAccount": "Skep my rekening",
+    "haveAccount": "Ek het reeds 'n rekening"
+  },
+  "auth": {
+    "phone": "Foon",
+    "dialCode": "Landkode: {code}",
+    "password": "Wagwoord",
+    "showPassword": "Wys wagwoord",
+    "hidePassword": "Versteek wagwoord",
+    "login": {
+      "title": "Welkom terug",
+      "subtitle": "Teken in om jou wandel met God en jou gemeenskap te hervat.",
+      "welcomeBack": "Bly jy is hier!",
+      "submit": "Teken in",
+      "noAccount": "Nog nie 'n rekening nie?",
+      "createAccount": "Skep 'n rekening"
+    },
+    "register": {
+      "step": "{current} / {total}",
+      "title": "Skep jou rekening",
+      "subtitle": "Jy sal met jou foonnommer inteken.",
+      "firstName": "Voornaam",
+      "lastName": "Van",
+      "passwordHelp": "Minstens 6 karakters",
+      "email": "E-pos",
+      "submit": "Gaan voort",
+      "haveAccount": "Het jy reeds 'n rekening?",
+      "login": "Teken in",
+      "alreadyUsed": "Hierdie foonnommer of e-pos het reeds 'n rekening. Teken liewer in.",
+      "emailHint": "jy@voorbeeld.com"
+    },
+    "church": {
+      "title": "Jou kerk",
+      "subtitle": "Dit help jou leiers om jou te vind. Jy kan dit later verander.",
+      "editTitle": "My profiel",
+      "editSubtitle": "Werk jou naam, jou kerk en jou gemeente by.",
+      "country": "Land",
+      "countryHint": "Kies jou land",
+      "city": "Stad",
+      "cityHint": "Yaoundé",
+      "church": "Kerk",
+      "churchHint": "Jou kerk se naam",
+      "assembly": "Gemeente",
+      "assemblyHint": "Jou gemeente se naam",
+      "info": "Getrek of van gemeente verander? Jy kan alles in jou profiel bywerk.",
+      "submit": "Voltooi",
+      "skip": "Slaan hierdie stap oor",
+      "saved": "Profiel gestoor"
+    },
+    "forgot": {
+      "link": "Wagwoord vergeet?",
+      "title": "Wagwoord vergeet",
+      "phoneText": "Voer jou nommer in: ons sms vir jou 'n kode om 'n nuwe wagwoord te kies.",
+      "sendCode": "Kry die kode",
+      "codeTitle": "Voer die kode in",
+      "codeText": "Ons het 'n 6-syfer-kode na {phone} gestuur.",
+      "code": "Kode per sms ontvang",
+      "codeInvalid": "Die kode het 6 syfers",
+      "verify": "Verifieer",
+      "resend": "Stuur die kode weer",
+      "resendIn": "Stuur weer oor {seconds} s",
+      "changeNumber": "Verander nommer",
+      "passwordTitle": "Nuwe wagwoord",
+      "passwordText": "Kies 'n nuwe wagwoord vir jou rekening.",
+      "submit": "Stoor en teken in",
+      "done": "Wagwoord verander. Welkom terug!",
+      "remembered": "Onthou jy dit?",
+      "invalidCode": "Daardie kode is nie reg nie.",
+      "expired": "Die kode het verval. Vra 'n nuwe een.",
+      "tooManyRequests": "Te veel pogings. Probeer oor 'n rukkie weer.",
+      "unavailable": "Wagwoordherstel is nou nie beskikbaar nie.",
+      "noAccount": "Geen rekening gebruik hierdie nommer nie.",
+      "adminText": "Vra 'n leier van jou gemeente of die CMFI Connect-span om vir jou 'n tydelike wagwoord te gee.",
+      "adminNext": "Teken in met jou nommer en daardie wagwoord: die toep sal jou dadelik vra om 'n nuwe een te kies.",
+      "writeTeam": "Skryf aan die span",
+      "mailSubject": "Vergete wagwoord"
+    },
+    "biometric": {
+      "faceId": "Face ID",
+      "touchId": "Touch ID",
+      "fingerprint": "jou vingerafdruk",
+      "face": "jou gesig",
+      "signIn": "Teken in met {method}",
+      "askTitle": "Teken in met {method}?",
+      "askText": "Volgende keer hoef jy nie jou wagwoord te tik nie: dit bly in jou foon se veilige kluis.",
+      "enable": "Skakel aan",
+      "later": "Later",
+      "reason": "Teken in by CMFI Connect",
+      "enableReason": "Skakel vinnige aanmelding by CMFI Connect aan",
+      "changed": "Jou wagwoord het verander: teken in met jou wagwoord en skakel dan {method} weer aan.",
+      "settings": "Teken in met {method}",
+      "settingsText": "Sonder om jou wagwoord te tik",
+      "passwordTitle": "Jou wagwoord",
+      "passwordLabel": "Wagwoord",
+      "confirm": "Bevestig",
+      "enabled": "Aanmelding met {method} is aan"
+    },
+    "social": {
+      "or": "of",
+      "orWith": "of gaan voort met",
+      "continueWith": "Gaan voort met {provider}",
+      "unavailable": "Aanmelding met Google of Apple is nou nie beskikbaar nie.",
+      "failed": "Die aanmelding het nie deurgegaan nie. Probeer weer.",
+      "expired": "Die aanmelding het verval. Begin weer met Google of Apple.",
+      "completeTitle": "Nog een laaste stap",
+      "completeText": "Jou {provider}-rekening is geverifieer. Gee jou naam; jou nommer is opsioneel.",
+      "create": "Skep my rekening",
+      "phoneTakenTitle": "Hierdie nommer het reeds 'n rekening",
+      "phoneTakenText": "Voer sy wagwoord in om dit te koppel: jy kan dan met {provider} of met jou wagwoord inteken.",
+      "link": "Koppel en teken in",
+      "identityTaken": "Hierdie {provider}-rekening is reeds aan 'n ander CMFI Connect-rekening gekoppel."
+    },
+    "change": {
+      "title": "Wagwoord",
+      "text": "Kies 'n nuwe wagwoord vir jou rekening.",
+      "setTitle": "Skep 'n wagwoord",
+      "setText": "Jou rekening teken met Google of Apple in. 'n Wagwoord laat jou ook toe om met jou nommer in te teken.",
+      "forcedTitle": "Kies jou wagwoord",
+      "forcedText": "Jy het met 'n tydelike wagwoord ingeteken. Kies 'n nuwe een wat net jy ken om voort te gaan.",
+      "current": "Huidige wagwoord",
+      "newPassword": "Nuwe wagwoord",
+      "again": "Bevestig die nuwe wagwoord",
+      "mismatch": "Die twee wagwoorde stem nie ooreen nie.",
+      "same": "Kies 'n wagwoord wat verskil van die huidige een.",
+      "submit": "Stoor",
+      "done": "Wagwoord gestoor.",
+      "wrongCurrent": "Die huidige wagwoord is nie die regte een nie."
+    }
+  },
+  "countries": {
+    "dialCodeTitle": "Landkode",
+    "title": "Jou land",
+    "search": "Soek 'n land of 'n kode",
+    "none": "Geen land stem ooreen nie",
+    "change": "Verander land"
+  },
+  "nav": {
+    "home": "Tuis",
+    "reports": "Verslag",
+    "hymns": "Liedere",
+    "prayer": "Gebed",
+    "bible": "Bybel",
+    "games": "Speletjies",
+    "menu": "Jy"
+  },
+  "globalSearch": {
+    "open": "Soek",
+    "hint": "Lied, vers, lering…",
+    "tip": "Soek in die hele toep: liedere, Bybel, leringe, dokumente, geleenthede, gebedsonderwerpe en bladsye.",
+    "recent": "Onlangse soektogte",
+    "clearRecent": "Vee alles uit",
+    "removeRecent": "Verwyder “{query}”",
+    "all": "Almal",
+    "kinds": {
+      "pages": "Bladsye",
+      "bible": "Bybel",
+      "hymns": "Liedere",
+      "teachings": "Leringe",
+      "documents": "Dokumente",
+      "events": "Geleenthede",
+      "prayer": "Gebedsonderwerpe"
+    },
+    "seeAll": "Sien alles",
+    "none": "Niks gevind vir “{query}” nie.",
+    "offline": "Geen netwerk nie: hierdie deel kom terug saam met die netwerk.",
+    "offlineKept": "Geen netwerk nie: slegs afgelaaide boodskappe."
+  },
+  "home": {
+    "greeting": "Hallo {name}",
+    "greetingNoName": "Hallo",
+    "progress": "{filled} van {total}",
+    "progressLabel": "items ingevul",
+    "goals": "doelwitte",
+    "weekTitle": "Jou week",
+    "community": "Tans by CMFI",
+    "eventsTitle": "Geleenthede",
+    "hymnsTitle": "Liedere",
+    "hymnsOpen": "Maak die liedereboek oop",
+    "continueMyReport": "Gaan voort met my verslag",
+    "startMyReport": "Begin my verslag",
+    "items": "items",
+    "goalsTitle": "Doelwitte",
+    "retreatsTitle": "Retraites",
+    "retreatsValue": "{n} van 4",
+    "streakTitle": "Reeks",
+    "resume": "Gaan voort waar jy gestop het",
+    "hymnNumber": "Lied nr. {number}",
+    "seeAll": "Sien alles",
+    "retreatsDone": "Die 4 retraites van die dag is klaar",
+    "days(plural, param=n)": {
+      "one": "{n} dag",
+      "other": "{n} dae"
+    },
+    "hideNumbers": "Versteek my syfers",
+    "showNumbers": "Wys my syfers",
+    "numbersHidden": "versteek",
+    "daysShort": "{n} d",
+    "prayTogether": "Bid saam",
+    "invitedBy": "{name} nooi jou om te bid",
+    "soulsTitle": "Siele om weer te kontak",
+    "listenTitle": "Lering",
+    "soulsText(plural, param=n)": {
+      "one": "{n} persoon vandag",
+      "other": "{n} mense vandag"
+    },
+    "timeToday": "{time} met God vandag",
+    "timeTodayNone": "Nog geen tyd met God vandag aangeteken nie",
+    "timeSpoken": "Tyd met God: {time}"
+  },
+  "reports": {
+    "title": "Daaglikse verslag",
+    "myItems": "My items",
+    "tabs": {
+      "today": "Vandag",
+      "history": "Geskiedenis",
+      "summary": "Opsomming"
+    },
+    "pickDay": "Kies die dag",
+    "filled": "{filled} van {total} ingevul",
+    "statusSaved": "Gestoor",
+    "statusModified": "Nie gestoor nie",
+    "standard": "Standaard",
+    "personal": "My items",
+    "createItem": "Skep 'n item",
+    "add": "Voeg {label} by",
+    "note": "Nota van die dag",
+    "noteHint": "'n Vers, iets waarvoor jy dankbaar is…",
+    "save": "Stoor die dag",
+    "saved": "Dag gestoor",
+    "measure": {
+      "quantity": "{unit}",
+      "duration": "duur",
+      "both": "{unit} en duur",
+      "quantityNoUnit": "hoeveelheid",
+      "bothNoUnit": "hoeveelheid en duur"
+    },
+    "times(plural, param=n)": {
+      "one": "{n} keer",
+      "other": "{n} keer"
+    },
+    "sheet": {
+      "quantity": "Hoeveelheid",
+      "duration": "Duur",
+      "minus1": "− 1 min",
+      "plus1": "+ 1 min",
+      "removeMinute": "Verwyder een minuut",
+      "addMinute": "Voeg een minuut by",
+      "holdToRepeat": "Hou ingedruk om vinniger te gaan",
+      "decrease": "Verminder",
+      "increase": "Vermeerder",
+      "clear": "Maak skoon",
+      "validate": "Klaar"
+    },
+    "history": {
+      "daysFilled": "{filled} dae ingevul uit {total}",
+      "legendFilled": "Ingevul",
+      "legendMissing": "Geen verslag",
+      "none": "Geen verslag",
+      "fill": "Vul in",
+      "inProgress": "Aan die gang",
+      "previousMonth": "Vorige maand",
+      "nextMonth": "Volgende maand",
+      "today": "vandag"
+    },
+    "summary": {
+      "week": "Week",
+      "month": "Maand",
+      "year": "Jaar",
+      "range": "Van {from} tot {to}",
+      "regularity": "Gereeldheid",
+      "daysFilled": "dae ingevul",
+      "missingDays(plural, param=n)": {
+        "one": "{n} dag sonder verslag: die {days}",
+        "other": "{n} dae sonder verslag: die {days}"
+      },
+      "missingCount(plural, param=n)": {
+        "one": "{n} dag sonder verslag",
+        "other": "{n} dae sonder verslag"
+      },
+      "noMissing": "Geen dag gemis nie, mooi so!",
+      "perDay": "{value} per dag ingevul",
+      "days(plural, param=n)": {
+        "one": "{n} dag",
+        "other": "{n} dae"
+      },
+      "notFilled": "Nog nie ingevul nie",
+      "barsCaption": "Per dag · hoogste staaf: {max}",
+      "barsCaptionMonthly": "Per maand · hoogste staaf: {max}",
+      "empty": "Geen verslag vir hierdie tydperk nie.",
+      "goalDays(plural, param=n)": {
+        "one": "Doelwit bereik op {n} dag uit {total}",
+        "other": "Doelwit bereik op {n} dae uit {total}"
+      },
+      "share": "Deel hierdie opsomming",
+      "goals": "Doelwitte",
+      "goalsAverage": "Gemiddelde voltooiing van jou doelwitte",
+      "goalsHint": "Elke dag tel, selfs 'n leë een. Vandag tel sodra dit ingevul is.",
+      "evolution": "Hoe jou doelwitte vorder",
+      "evolutionHint": "Week na week, oor die laaste 12.",
+      "premiumYear": "Die jaar en die vordering van jou doelwitte kom met Premium.",
+      "time": {
+        "title": "Tyd met God",
+        "perDay": "dit is gemiddeld {time} per dag",
+        "none": "Geen tyd in hierdie tydperk aangeteken nie."
+      }
+    },
+    "noItems": "Nog niks om in te vul nie.",
+    "statusPending": "Nog nie gestuur nie",
+    "savedOffline": "Geen netwerk nie: die dag word op jou foon bewaar en so gou moontlik gestuur.",
+    "pendingBanner(plural, param=n)": {
+      "one": "{n} dag wag vir die netwerk om gestuur te word",
+      "other": "{n} dae wag vir die netwerk om gestuur te word"
+    },
+    "export": "Voer my verslag uit",
+    "goal": "Doelwit: {value}",
+    "goalReached": "Doelwit bereik",
+    "dayGoals": "Doelwitte van die dag",
+    "goalsReached": "Bereik: {reached} van {total}",
+    "standardItems": {
+      "lb": "Bybellees",
+      "ps": "Persoonlike gebed",
+      "rdqad": "Meditasie",
+      "pg": "Groepgebed",
+      "llc": "Christelike literatuur lees",
+      "jc": "Volle vas",
+      "jp": "Gedeeltelike vas",
+      "dimes": "Tiendes",
+      "off": "Offergawes"
+    },
+    "units": {
+      "chapters": {
+        "name": "Aantal hoofstukke",
+        "label": "hoofstukke",
+        "symbol": "hoofstukke",
+        "count(plural, param=n)": {
+          "one": "{value} hoofstuk",
+          "other": "{value} hoofstukke"
+        }
+      },
+      "times": {
+        "name": "Aantal kere",
+        "label": "keer",
+        "symbol": "keer",
+        "count(plural, param=n)": {
+          "one": "{value} keer",
+          "other": "{value} keer"
+        }
+      },
+      "pages": {
+        "name": "Aantal bladsye",
+        "label": "bladsye",
+        "symbol": "bladsye",
+        "count(plural, param=n)": {
+          "one": "{value} bladsy",
+          "other": "{value} bladsye"
+        }
+      },
+      "percent": {
+        "name": "Persentasie",
+        "label": "persentasie",
+        "symbol": "%",
+        "count": "{value}%"
+      }
+    },
+    "timer": {
+      "start": "Begin die stophorlosie",
+      "running": "Stophorlosie loop",
+      "startEnd": "Begin – einde",
+      "from": "Begintyd",
+      "to": "Eindtyd",
+      "span": "Van {from} tot {to}",
+      "pause": "Onderbreek",
+      "resume": "Hervat",
+      "finish": "Voltooi",
+      "discard": "Kanselleer die stophorlosie",
+      "paused": "Onderbreek",
+      "added": "{time} bygevoeg by \"{item}\"",
+      "noItem": "Die stophorlosie het gestop, maar hierdie item is nie meer in jou verslag nie.",
+      "replaceTitle": "Vervang die stophorlosie?",
+      "replaceText": "'n Stophorlosie loop reeds vir \"{item}\". Dit sal stop sonder om getel te word.",
+      "replace": "Vervang",
+      "channel": "Stophorlosie loop",
+      "ongoingBody": "Tik om te onderbreek of te voltooi",
+      "pickButton": "Begin 'n stophorlosie",
+      "pickTitle": "Wat wil jy tyd?",
+      "pickHint": "Wanneer jy klaar is, word die minute vanself by vandag se verslag gevoeg.",
+      "pickEmpty": "Nie een van die items in jou verslag word in tyd getel nie.",
+      "todayMinutes": "{time} vandag",
+      "notYet": "Nog nie vandag nie"
+    }
+  },
+  "reminder": {
+    "comeback": {
+      "channel": "Sagte herinnerings",
+      "day3Title": "Die Here wag vir jou",
+      "day3Body": "'n Woord oor jou dag? Selfs een item is genoeg.",
+      "day7Title": "Dit is 'n week",
+      "day7Body": "Gaan voort wanneer jy wil, waar jy ook al is.",
+      "day21Title": "Jou plek is nog hier",
+      "day21Body": "Jou verslag wag, met niks om in te haal nie.",
+      "setting": "Herinner my as ek vir 'n paar dae ophou",
+      "settingText": "Hoogstens 3 kort boodskappe, daarna niks meer nie"
+    },
+    "title": "Jou daaglikse verslag",
+    "body": "Neem 'n minuut om jou lees, jou gebed… aan te teken voordat die dag eindig.",
+    "channel": "Verslagherinnering",
+    "settings": "Aandherinnering",
+    "off": "Af",
+    "switchLabel": "Herinner my om my dag in te vul",
+    "switchHint": "Net as die dag nog nie ingevul is nie.",
+    "time": "Herinneringstyd",
+    "offerTitle": "'n Herinnering elke aand?",
+    "offerText": "As jou dag nog nie ingevul is nie, herinner die toep jou op die tyd wat jy kies. Niks as dit reeds gedoen is nie.",
+    "offerAccept": "Skakel die herinnering aan",
+    "offerLater": "Later",
+    "enabled": "Herinnering gestel vir {time}",
+    "denied": "Kennisgewings is vir CMFI Connect geblokkeer. Laat dit toe in die foon se instellings."
+  },
+  "export": {
+    "title": "Uitvoer",
+    "period": "Tydperk",
+    "thisWeek": "Hierdie week",
+    "lastWeek": "Verlede week",
+    "thisMonth": "Hierdie maand",
+    "lastMonth": "Verlede maand",
+    "thisYear": "Hierdie jaar",
+    "custom": "Ander datums",
+    "customPick": "Kies die datums",
+    "format": "Formaat",
+    "pdf": "PDF",
+    "pdfHint": "'n Dokument om te stuur of te druk",
+    "csv": "Sigblad",
+    "csvHint": "'n CSV-lêer vir Excel of Google Sheets",
+    "text": "Boodskap",
+    "textHint": "'n Opsomming om in WhatsApp te plak",
+    "button": "Voer uit",
+    "shareButton": "Deel",
+    "preview(plural, param=filled)": {
+      "one": "{filled} dag ingevul uit {total} · {items}",
+      "other": "{filled} dae ingevul uit {total} · {items}"
+    },
+    "previewItems(plural, param=n)": {
+      "one": "{n} item",
+      "other": "{n} items"
+    },
+    "empty": "Geen verslag in hierdie tydperk nie.",
+    "tooLong": "Kies hoogstens 366 dae.",
+    "fileName": "daaglikse-verslag",
+    "subject": "My daaglikse verslag, {period}",
+    "doc": {
+      "title": "Daaglikse verslag",
+      "regularity": "Gereeldheid",
+      "daysFilled(plural, param=filled)": {
+        "one": "{filled} dag ingevul uit {total}",
+        "other": "{filled} dae ingevul uit {total}"
+      },
+      "totals": "Oor die tydperk",
+      "item": "Item",
+      "total": "Totaal",
+      "days": "Dae",
+      "average": "Gemiddeld / dag ingevul",
+      "goal": "Doelwit bereik",
+      "detail": "Dag vir dag",
+      "date": "Datum",
+      "values": "Ingevul",
+      "note": "Nota",
+      "noReport": "Geen verslag",
+      "generated": "Gemaak op {date} met CMFI Connect",
+      "page": "Bladsy {n} / {total}",
+      "filledColumn": "Verslag",
+      "yes": "ja",
+      "no": "nee",
+      "sentFrom": "Gestuur vanaf CMFI Connect"
+    }
+  },
+  "items": {
+    "title": "My items",
+    "standardSection": "Standaard · vir almal",
+    "personalSection": "My persoonlike items",
+    "emptyPersonal": "Jy het nog geen persoonlike item nie.",
+    "archive": "Argiveer",
+    "archiveTitle": "Argiveer {code}?",
+    "archiveText": "Dit sal nie meer in jou verslag aangebied word nie. Sy syfers bly in jou geskiedenis.",
+    "archived": "{code} geargiveer",
+    "create": "Skep 'n item",
+    "footnote": "'n Geargiveerde item word nie meer in jou verslag aangebied nie, maar sy syfers bly in jou geskiedenis.",
+    "measure": {
+      "quantity": "Hoeveelheid · {unit}",
+      "quantityNoUnit": "Hoeveelheid",
+      "duration": "Duur",
+      "both": "Hoeveelheid ({unit}) en duur",
+      "bothNoUnit": "Hoeveelheid en duur"
+    },
+    "goalAdd": "Voeg 'n doelwit by",
+    "goal": "Doelwit: {value} per dag",
+    "goalTitle": "Daaglikse doelwit",
+    "goalHint": "Waarna jy elke dag mik. Dit bly op jou foon.",
+    "goalRemove": "Verwyder",
+    "goalSaved": "Doelwit gestoor",
+    "goalRemoved": "Doelwit verwyder",
+    "edit": "Wysig {code}",
+    "limit": {
+      "title": "Meer items met Premium",
+      "text(plural, param=n)": {
+        "one": "Sonder Premium kan jy tot {n} persoonlike item skep. Die wat jy het, bly almal joune, en as jy 'n item argiveer, kry jy 'n plek terug. Met Premium skep jy soveel as jy wil om alles te volg wat saak maak in jou wandel met God.",
+        "other": "Sonder Premium kan jy tot {n} persoonlike items skep. Die wat jy het, bly almal joune, en as jy 'n item argiveer, kry jy 'n plek terug. Met Premium skep jy soveel as jy wil om alles te volg wat saak maak in jou wandel met God."
+      },
+      "discover": "Ontdek Premium",
+      "later": "Nie nou nie",
+      "count": "{used} van {limit}",
+      "countLabel": "Persoonlike items: {used} van {limit}"
+    }
+  },
+  "newItem": {
+    "title": "Nuwe item",
+    "code": "Kode",
+    "label": "Naam",
+    "help": "Letters en syfers, hoogstens 20. Die kode van 'n standaarditem (LB, PS…) is nie beskikbaar nie.",
+    "measures": "Wat jy meet",
+    "quantity": "'n Hoeveelheid",
+    "quantityHint": "Hoofstukke, bladsye, mense…",
+    "unit": "Eenheid wat na die getal gewys word",
+    "unitHint": "mense",
+    "duration": "'n Duur",
+    "durationHint": "In ure en minute",
+    "noMeasure": "Kies minstens een maatstaf: 'n hoeveelheid, 'n duur of albei.",
+    "preview": "Voorskou in jou verslag",
+    "previewCode": "KODE",
+    "previewLabel": "Itemnaam",
+    "submit": "Skep die item",
+    "created": "{code} geskep.",
+    "codeTaken": "Hierdie kode word reeds gebruik, deur 'n standaarditem of een van jou items (selfs geargiveer).",
+    "codeHint": "EVG",
+    "labelHint": "Evangelisasie",
+    "editTitle": "Wysig die item",
+    "save": "Stoor",
+    "saved": "{code} is bygewerk.",
+    "measuresKept": "Wat dit meet, verander nie: die dae wat reeds ingevul is, behou dit."
+  },
+  "more": {
+    "title": "Meer",
+    "editProfile": "Wysig my profiel",
+    "community": "Gemeenskap",
+    "events": "Geleenthede",
+    "reports": "Daaglikse verslag",
+    "myItems": "My items",
+    "app": "Toep",
+    "language": "Taal",
+    "appearance": "Voorkoms",
+    "themeSystem": "Outomaties",
+    "themeSystemHint": "Outomaties volg jou foon se lig- of donkerinstelling.",
+    "themeLight": "Lig",
+    "themeDark": "Donker",
+    "logout": "Teken uit",
+    "account": "Rekening",
+    "languageTitle": "Taal van die toep",
+    "completeProfile": "Voeg jou naam by",
+    "accompaniment": "Mentorskap",
+    "exportReport": "Voer my verslag uit",
+    "logoutPendingTitle": "Dae nog nie gestuur nie",
+    "logoutPendingText(plural, param=n)": {
+      "one": "{n} dag wat sonder netwerk gestoor is, is nog nie gestuur nie. As jy nou uitteken, sal dit verlore gaan.",
+      "other": "{n} dae wat sonder netwerk gestoor is, is nog nie gestuur nie. As jy nou uitteken, sal hulle verlore gaan."
+    },
+    "logoutAnyway": "Teken uit",
+    "logoutSyncTitle": "Nog nie op jou rekening nie",
+    "logoutSyncText(plural, param=n)": {
+      "one": "{n} verandering (Bybel, meditasies…) is nog nie op jou rekening gestoor nie. Dit sal gestuur word die volgende keer dat jy op hierdie foon aanteken.",
+      "other": "{n} veranderinge (Bybel, meditasies…) is nog nie op jou rekening gestoor nie. Hulle sal gestuur word die volgende keer dat jy op hierdie foon aanteken."
+    },
+    "admin": "Administrasie",
+    "staff": "Span en rolle",
+    "manageEvents": "Bestuur geleenthede",
+    "manageDocuments": "Bestuur dokumente",
+    "disciples": "My dissipels",
+    "version": "Weergawe {version}",
+    "copyright": "© {year} Christian Missionary Fellowship International. Alle regte voorbehou."
+  },
+  "authorities": {
+    "title": "My geestelike leiers",
+    "intro": "Die mense wat saam met jou in jou geloof loop: jou dissipelmaker en jou ander leiers.",
+    "discipleMaker": "Dissipelmaker",
+    "discipleMakerOf": "Dissipelmaker: {name}",
+    "noDiscipleMaker": "Nog geen dissipelmaker nie",
+    "others": "Ander leiers",
+    "empty": "Jy het nog niemand bygevoeg nie.",
+    "add": "Voeg 'n leier by",
+    "remove": "Verwyder",
+    "removeTitle": "Verwyder {name}?",
+    "removeText": "{name} sal nie meer in jou lys van geestelike leiers wees nie.",
+    "removed": "{name} is nie meer in jou lys nie.",
+    "count(plural, param=n)": {
+      "zero": "Nog niemand",
+      "one": "{n} persoon",
+      "other": "{n} mense"
+    },
+    "form": {
+      "title": "Nuwe leier",
+      "emailHint": "naam@voorbeeld.com",
+      "isDiscipleMaker": "Dit is my dissipelmaker",
+      "isDiscipleMakerHelp": "Die persoon wat jou persoonlik mentor. Jy het net een.",
+      "discipleMakerTaken": "{name} is reeds jou dissipelmaker. Verwyder hom of haar uit die lys om iemand anders te kies.",
+      "submit": "Voeg by",
+      "added": "{name} is nou een van jou leiers.",
+      "searchLabel": "Hul gebruikersnaam",
+      "searchHint": "gebruikersnaam",
+      "search": "Soek",
+      "searchHelp": "As hulle CMFI Connect gebruik, vind hulle met hul gebruikersnaam. Hulle sal jou versoek kry, en hul kontakbesonderhede sal wys sodra hulle aanvaar.",
+      "notFound": "Niemand het die gebruikersnaam @{username} nie.",
+      "invite": "Nooi hulle om by CMFI Connect aan te sluit",
+      "inviteText": "Hallo! Ek gebruik CMFI Connect om my wandel met God by te hou, en ek wil graag hê jy moet my vergesel. Installeer die toep, skep jou rekening, en stuur my dan jou gebruikersnaam sodat ek jou kan byvoeg.",
+      "inviteMine": "My gebruikersnaam: @{username}",
+      "manual": "Nie op die toep nie? Voer hul besonderhede in",
+      "backToSearch": "Soek eerder met gebruikersnaam",
+      "request": "Stuur die versoek",
+      "requested": "Versoek aan {name} gestuur.",
+      "alreadyAdded": "Hierdie persoon is reeds een van jou owerhede.",
+      "makerExists": "Jy het reeds 'n dissipelmaker.",
+      "yourself": "Dit is jou eie gebruikersnaam.",
+      "sharingHelp": "{name} sal jou verslae sien: die items wat ingevul is, jou gereeldheid en jou persentasies, nooit jou nota nie. Jy kan dit stop op hul kaart."
+    },
+    "statusPending": "Hangend",
+    "statusDeclined": "Van die hand gewys",
+    "pendingHelp": "Hul kontakbesonderhede sal wys sodra {name} aanvaar.",
+    "requests": "Versoeke",
+    "requestDiscipleMaker": "Vra jou om hul dissipelmaker te wees",
+    "requestAuthority": "Vra jou om hulle te vergesel",
+    "accept": "Aanvaar",
+    "decline": "Wys van die hand",
+    "acceptedRequest": "Jy vergesel nou {name}.",
+    "declinedRequest": "Versoek van {name} van die hand gewys.",
+    "requestsCount(plural, param=n)": {
+      "one": "{n} versoek om te sien",
+      "other": "{n} versoeke om te sien"
+    },
+    "sharing": {
+      "title": "Deel my verslae",
+      "help": "{name} sien jou verslae: die items wat ingevul is, jou gereeldheid en jou persentasies, nooit jou nota nie.",
+      "on": "Jou verslae word met {name} gedeel.",
+      "off": "{name} sien nie meer jou verslae nie."
+    },
+    "makeMaker": "Maak my dissipelmaker",
+    "makeMakerTitle": "Maak {name} jou dissipelmaker?",
+    "makeMakerText": "{name} sal ingelig word.",
+    "makeMakerTextFormer": "{name} sal ingelig word. {former} bly onder jou owerhede.",
+    "madeMaker": "{name} is nou jou dissipelmaker.",
+    "financeSharing": {
+      "title": "Deel my finansiële opsomming",
+      "help": "{name} sien jou maand se opsomming in persentasies en ja of nee: nooit 'n bedrag, 'n uitgawe of 'n skuldeiser nie.",
+      "on": "Jou finansiële opsomming word met {name} gedeel.",
+      "off": "{name} sien nie meer jou finansiële opsomming nie."
+    }
+  },
+  "members": {
+    "username": "Gebruikersnaam",
+    "usernameHint": "voornaam.van",
+    "usernameHelp": "So sal ander lede jou vind.",
+    "usernameChecking": "Kontroleer tans…",
+    "usernameFree": "@{username} is beskikbaar",
+    "usernameCurrent": "Dit is jou huidige gebruikersnaam",
+    "usernameTaken": "Hierdie gebruikersnaam is reeds in gebruik.",
+    "usernameInvalid": "3 tot 30 karakters: letters, syfers, \".\" en \"_\", nie met 'n teken aan die begin of einde nie.",
+    "usernameReserved": "Hierdie gebruikersnaam is gereserveer.",
+    "usernameSaved": "Gebruikersnaam gestoor: @{username}",
+    "deleteAccount": {
+      "button": "Vee my rekening uit",
+      "title": "Vee my rekening uit",
+      "intro": "Dit is permanent. Jou rekening en alles wat daaraan gekoppel is, sal uitgevee word:",
+      "itemProfile": "jou profiel, foto, gebruikersnaam en wagwoord",
+      "itemReports": "al jou verslae, items en doelwitte",
+      "itemAuthorities": "jou geestelike owerhede en die versoeke wat jy ontvang het",
+      "itemEvents": "jou geleentheidinskrywings",
+      "itemPrayer": "jou gebedslyste, retraites en onderwerpe vir aanhoudende gebed",
+      "kept": "Geleenthede, nuus, foto's en gebedsonderwerpe wat jy as admin gepubliseer het, bly vir die gemeenskap, sonder jou naam.",
+      "passwordHelp": "Om te bevestig dat dit regtig jy is.",
+      "confirm": "Vee vir goed uit",
+      "done": "Jou rekening is uitgevee. God seën jou!",
+      "wrongPassword": "Verkeerde wagwoord.",
+      "lastSuperadmin": "Jy is die enigste superadmin: gee hierdie rol aan iemand anders voordat jy jou rekening uitvee.",
+      "socialHelp": "Jou rekening teken met Google of Apple in: dit bevestig die uitvee, sonder 'n wagwoord.",
+      "socialMissing": "Teken weer in met Google of Apple en probeer dan weer."
+    }
+  },
+  "admin": {
+    "title": "Span en rolle",
+    "intro": "Admins bestuur wat die hele gemeenskap deel. Net 'n superadmin gee 'n rol of neem dit terug.",
+    "roleUser": "Lid",
+    "roleAdmin": "Admin",
+    "roleSuperadmin": "Superadmin",
+    "giveRole": "Gee 'n rol",
+    "you": "jy",
+    "roleFor": "Rol van @{username}",
+    "roleChanged": "@{username}: {role}",
+    "memberUsername": "Lid se gebruikersnaam",
+    "empty": "Nog geen admin nie."
+  },
+  "hymns": {
+    "searchHint": "Nommer, titel of woorde",
+    "openNumber": "Gaan na 'n nommer",
+    "tabs": {
+      "all": "Almal",
+      "favorites": "Gunstelinge",
+      "recent": "Onlangs"
+    },
+    "chooseBook": "Kies die liedereboek",
+    "count(plural, param=n)": {
+      "one": "{n} lied",
+      "other": "{n} liedere"
+    },
+    "number": "Nr. {number}",
+    "emptyFavorites": "Tik op die ster van 'n lied om dit hier te vind.",
+    "emptyRecent": "Die liedere wat jy oopmaak, sal hier verskyn.",
+    "noResult": "Geen lied stem ooreen met “{query}” nie.",
+    "otherBooks": "In die ander liedereboeke",
+    "upToDate": "Die liedereboeke is op datum.",
+    "updated": "Die liedereboeke is bygewerk.",
+    "chorus": "Koor",
+    "chorusNumber": "Koor {label}",
+    "verse": "Vers {label}",
+    "times": "×{n}",
+    "loadFailed": "Die liedereboeke kon nie oopgemaak word nie.",
+    "reader": {
+      "smaller": "Kleiner teks",
+      "larger": "Groter teks",
+      "display": "Vertoon",
+      "textSize": "Teksgrootte",
+      "typeface": "Lettertipe",
+      "typefaceAuto": "Outo",
+      "typefaceSans": "Modern",
+      "typefaceSerif": "Klassiek",
+      "typefaceAutoHelp": "Klassiek wanneer die teks groot is",
+      "background": "Agtergrond",
+      "themeAuto": "Outo",
+      "themeLight": "Lig",
+      "themeSepia": "Sepia",
+      "themeDark": "Donker",
+      "repeatChorus": "Herhaal die koor na elke vers",
+      "keepScreenOn": "Hou die skerm aan",
+      "addFavorite": "Voeg by gunstelinge",
+      "removeFavorite": "Verwyder uit gunstelinge",
+      "favoriteAdded": "By gunstelinge gevoeg",
+      "favoriteRemoved": "Uit gunstelinge verwyder",
+      "more": "Meer opsies",
+      "copy": "Kopieer die woorde",
+      "copied": "Woorde gekopieer",
+      "project": "Projeksiemodus",
+      "pinchHint": "Knyp die skerm om die teks groter of kleiner te maak.",
+      "notFound": "Hierdie lied is nie meer in die boek nie.",
+      "share": "Deel die lirieke",
+      "shareLines": "Deel 'n uittreksel",
+      "themeBook": "Boek",
+      "previous": "Vorige lied",
+      "next": "Volgende lied"
+    },
+    "projection": {
+      "exit": "Verlaat projeksiemodus",
+      "previous": "Vorige strofe",
+      "next": "Volgende strofe",
+      "position": "{current} / {total}",
+      "hint": "Tik regs om aan te gaan, links om terug te gaan."
+    },
+    "pad": {
+      "title": "Gaan na lied",
+      "open": "Maak oop",
+      "erase": "Vee uit",
+      "notFound": "Geen lied nr. {number} in hierdie boek nie",
+      "placeholder": "Tik 'n nommer"
+    },
+    "changeBook": "Verander liedereboek",
+    "random": "Lukraak",
+    "lyrics": {
+      "hint": "Tik op 'n reël om dit by te voeg",
+      "chosen(plural, param=n)": {
+        "one": "{n} reël gekies",
+        "other": "{n} reëls gekies"
+      },
+      "share": "Deel",
+      "clear": "Maak die keuse skoon",
+      "image": "Beeld",
+      "text": "Teks",
+      "color": "Kaartkleur",
+      "save": "Stoor",
+      "saved": "Beeld in jou foto's gestoor",
+      "saveDenied": "Laat toegang tot jou foto's toe om die beeld te stoor.",
+      "saveFailed": "Die beeld kon nie gestoor word nie.",
+      "shareImage": "Deel beeld",
+      "shareText": "Deel teks",
+      "copy": "Kopieer",
+      "reference": "— Lied {number}, {title}"
+    },
+    "audio": {
+      "listen": "Luister na hierdie lied",
+      "pause": "Onderbreek",
+      "resume": "Gaan voort",
+      "stop": "Hou op luister",
+      "offline": "Hierdie lied kan nog nie sonder netwerk gehoor word nie. Sodra jy daarna geluister het, bly dit op jou foon.",
+      "hasAudio": "Kan gehoor word",
+      "nowPlaying": "Speel tans"
+    }
+  },
+  "comingSoon": {
+    "badge": "Binnekort",
+    "backHome": "Terug na tuis"
+  },
+  "events": {
+    "title": "Geleenthede",
+    "featured": "Uitgelig",
+    "upcoming": "Binnekort",
+    "past": "Vorige uitgawes",
+    "emptyTitle": "Geen komende geleentheid nie",
+    "emptyText": "Konferensies en byeenkomste van die hele gemeenskap sal hier wys, met hul program.",
+    "manage": "Bestuur geleenthede",
+    "next": "Volgende geleentheid",
+    "seeAll": "Alle geleenthede",
+    "homeText": "Die gemeenskap se byeenkomste, hul program en nuus.",
+    "today": "Vandag",
+    "tomorrow": "Môre",
+    "inDays(plural, param=n)": {
+      "one": "Oor {n} dag",
+      "other": "Oor {n} dae"
+    },
+    "daysLeft(plural, param=n)": {
+      "one": "{n} dag",
+      "other": "{n} dae"
+    },
+    "onNow": "Nou aan die gang",
+    "over": "Verby",
+    "cancelled": "Gekanselleer",
+    "draft": "Konsep",
+    "registered": "Ingeskryf",
+    "stateOpen": "Inskrywing oop",
+    "stateClosed": "Inskrywing gesluit",
+    "stateFull": "Vol",
+    "registrations(plural, param=n)": {
+      "zero": "Wees die eerste om in te skryf",
+      "one": "{count} ingeskryf",
+      "other": "{count} ingeskryf"
+    },
+    "people(plural, param=n)": {
+      "one": "{count} persoon",
+      "other": "{count} mense"
+    },
+    "placesLeft(plural, param=n)": {
+      "zero": "geen plek meer nie",
+      "one": "{count} plek oor",
+      "other": "{count} plekke oor"
+    },
+    "oneDay": "Van {start} tot {end}",
+    "severalDays": "Begin op {startDay} om {start}, eindig op {endDay} om {end}",
+    "venueTime": "Tyd by {place}",
+    "addToCalendar": "Voeg by kalender",
+    "share": "Deel",
+    "directions": "Aanwysings",
+    "viewPoster": "Sien die plakkaat",
+    "tabs": {
+      "program": "Program",
+      "news": "Nuus",
+      "info": "Inligting",
+      "photos": "Foto's"
+    },
+    "noProgram": "Die program sal binnekort gepubliseer word.",
+    "noNews": "Nog geen nuus vir hierdie geleentheid nie.",
+    "pinned": "Vasgespeld",
+    "now": "Gebeur nou",
+    "hymn": "Lied {number}",
+    "about": "Oor",
+    "fees": "Fooie",
+    "deadline": "Inskrywing tot {date}",
+    "contact": "Kontak",
+    "call": "Bel {name}",
+    "otherEditions": "Ander uitgawes",
+    "cancelledBanner": "Hierdie geleentheid is gekanselleer.",
+    "calendarFailed": "Kon nie die foon se kalender oopmaak nie.",
+    "linkFailed": "Kon nie hierdie skakel oopmaak nie.",
+    "shareText": "{title}\n{dates} · {place}\nSkryf in in die CMFI Connect-toep.",
+    "full": "Daar is geen plek meer vir hierdie geleentheid nie.",
+    "closed": "Inskrywing vir hierdie geleentheid is gesluit.",
+    "register": {
+      "cta": "Ek kom",
+      "title": "Ek kom",
+      "people": "Hoeveel van julle?",
+      "peopleHint": "Jy ingesluit, met jou gesin of groep.",
+      "less": "Een persoon minder",
+      "more": "Een persoon meer",
+      "lodging": "Ek het verblyf nodig",
+      "lodgingHint": "Die organiseerders beplan die beddens.",
+      "departure": "Vertrekstad",
+      "departureHint": "Bv. Douala",
+      "confirm": "Bevestig my inskrywing",
+      "update": "Werk by",
+      "cancel": "Kanselleer my inskrywing",
+      "done": "Klaar, jy is ingeskryf! Ons herinner jou die dag vooraf.",
+      "updated": "Jou inskrywing is op datum.",
+      "cancelled": "Jou inskrywing is gekanselleer.",
+      "edit": "Verander",
+      "youAre": "Jy is ingeskryf",
+      "cancelTitle": "Kanselleer jou inskrywing?",
+      "cancelText": "Jou plek sal na iemand anders gaan.",
+      "keep": "Behou my plek",
+      "lodgingShort": "verblyf",
+      "youAreHint": "Ons verwag jou!"
+    },
+    "reminder": {
+      "channel": "Geleentheidherinnerings",
+      "tomorrow": "Môre: {title}",
+      "soon": "Oor 1 u: {title}"
+    },
+    "admin": {
+      "title": "Bestuur geleenthede",
+      "create": "Skep 'n geleentheid",
+      "edit": "Wysig die geleentheid",
+      "empty": "Nog geen geleentheid nie. Skep die eerste een!",
+      "poster": "Plakkaat",
+      "posterAdd": "Kies 'n plakkaat",
+      "posterChange": "Verander die plakkaat",
+      "posterRemove": "Verwyder die plakkaat",
+      "posterHint": "Portret 4:5 aanbeveel (1080 × 1350), JPEG of PNG.",
+      "uploading": "Stuur tans die beeld…",
+      "general": "Die geleentheid",
+      "titleField": "Titel",
+      "titleHint": "Bv. Jaarlikse konferensie 2026",
+      "titleRequired": "Gee die geleentheid 'n titel.",
+      "theme": "Tema",
+      "themeHint": "Bv. Wandel in die Gees",
+      "verse": "Temavers",
+      "description": "Aanbieding",
+      "when": "Datums",
+      "starts": "Begin",
+      "ends": "Einde",
+      "endsBeforeStart": "Die einde moet na die begin wees.",
+      "timeZone": "Tye van die plek ({zone}).",
+      "where": "Plek",
+      "venue": "Plek",
+      "venueHint": "Bv. Mvolyé-konferensiesentrum",
+      "address": "Adres",
+      "city": "Stad",
+      "country": "Land",
+      "mapsUrl": "Google Maps-skakel",
+      "registration": "Inskrywing",
+      "registrationOpen": "Inskrywing oop",
+      "deadline": "Sperdatum",
+      "noDeadline": "Geen sperdatum",
+      "capacity": "Plekke",
+      "capacityHint": "Leeg: geen beperking",
+      "asksLodging": "Vra wie verblyf nodig het",
+      "asksDeparture": "Vra die vertrekstad",
+      "fees": "Fooie",
+      "feesHint": "Bv. Gratis toegang. Etes: 2 000 FCFA per dag.",
+      "contact": "Kontak",
+      "contactName": "Kontaknaam",
+      "contactPhone": "Kontakfoon",
+      "visibility": "Sigbaarheid",
+      "statusDraft": "Konsep",
+      "statusDraftHint": "Net die admins sien dit",
+      "statusPublished": "Gepubliseer",
+      "statusPublishedHint": "Die hele gemeenskap sien dit",
+      "statusCancelled": "Gekanselleer",
+      "statusCancelledHint": "Word as gekanselleer gewys, geen inskrywing",
+      "saved": "Geleentheid gestoor.",
+      "menu": "Bestuur",
+      "program": "Program",
+      "registrants": "Ingeskryf",
+      "post": "Plaas nuus",
+      "photos": "Voeg foto's by",
+      "nextEdition": "Berei die volgende uitgawe voor",
+      "delete": "Vee die geleentheid uit",
+      "deleteTitle": "Vee hierdie geleentheid uit?",
+      "deleteText": "Sy inskrywings, nuus en foto's sal ook uitgevee word.",
+      "deleteConfirm": "Vee uit",
+      "deleted": "Geleentheid uitgevee.",
+      "nextEditionTitle": "Berei die volgende uitgawe voor?",
+      "nextEditionText": "'n Konsep word 'n jaar later geskep, met dieselfde plek en program. Jy kan alles aanpas voordat jy dit publiseer.",
+      "nextEditionConfirm": "Berei voor",
+      "nextEditionDone": "Die volgende uitgawe is gereed as 'n konsep.",
+      "programEmpty": "Voeg die oomblikke van die geleentheid by: verwelkoming, dienste, lering, gebedsnag…",
+      "addSession": "Voeg 'n oomblik by",
+      "editSession": "Wysig hierdie oomblik",
+      "sessionTitle": "Titel",
+      "sessionTitleHint": "Bv. Openingsdiens",
+      "speaker": "Spreker",
+      "place": "Saal",
+      "day": "Dag",
+      "from": "Van",
+      "to": "Tot",
+      "hymns": "Liedere",
+      "hymnsHint": "Nommers, bv. 12, 45",
+      "removeSession": "Verwyder",
+      "saveProgram": "Stoor die program",
+      "programSaved": "Program gestoor.",
+      "registrantsEmpty": "Niemand het nog ingeskryf nie.",
+      "totalRegistrations": "Inskrywings",
+      "totalPeople": "Mense",
+      "totalLodging": "Om te huisves",
+      "byCity": "Volgens vertrekstad",
+      "list": "Lys",
+      "exportCsv": "Voer die lys uit (CSV)",
+      "csvHeader": "Naam,Gebruikersnaam,Foon,Kerk,Gemeente,Mense,Verblyf,Vertrekstad,Ingeskryf op",
+      "yes": "ja",
+      "no": "nee",
+      "postBody": "Boodskap",
+      "postBodyHint": "Bv. Inskrywing is oop!",
+      "postImage": "Voeg 'n beeld by",
+      "postPinned": "Speld bo vas",
+      "postSend": "Plaas",
+      "postDone": "Nuus geplaas.",
+      "postDelete": "Vee hierdie nuus uit",
+      "postDeleted": "Nuus uitgevee.",
+      "photosAdded(plural, param=n)": {
+        "one": "{n} foto bygevoeg.",
+        "other": "{n} foto's bygevoeg."
+      },
+      "photosSending": "Stuur tans die foto's ({done}/{total})…",
+      "photoDelete": "Vee hierdie foto uit",
+      "photoDeleted": "Foto uitgevee.",
+      "confirmDelete": "Vee uit",
+      "price": "Prys per persoon (FCFA)",
+      "priceHint": "Leeg: gratis. Betaal met mobiele geld by inskrywing."
+    },
+    "upcomingCount(plural, param=n)": {
+      "one": "{n} komende geleentheid",
+      "other": "{n} komende geleenthede"
+    },
+    "slide": "Geleentheid {current} van {total}",
+    "pay": {
+      "title": "Mobiele geld-betaling",
+      "perPerson": "{price} per persoon",
+      "total": "Totaal om te betaal",
+      "phone": "Mobiele geld-nommer",
+      "phoneHint": "+237 6 70 00 00 00",
+      "phoneHelp": "Met die landkode. Die betalingsversoek kom op hierdie foon aan.",
+      "operator": "Operateur",
+      "pay": "Betaal {amount}",
+      "waitingTitle": "Bevestig op jou foon",
+      "waitingText": "'n Versoek vir {amount} kom op jou foon aan. Voer jou mobiele geld-PIN in om dit goed te keur.",
+      "waitingSlow": "Wag nog. Jou inskrywing sal bevestig word sodra die betaling aankom, selfs as jy hierdie venster toemaak.",
+      "close": "Maak toe",
+      "retry": "Probeer weer",
+      "done": "Betaling ontvang: jy is ingeskryf!",
+      "failedTitle": "Die betaling het nie deurgegaan nie",
+      "paidNote": "Inskrywing betaal. Om dit te kanselleer, kontak die organiseerders: hulle sal jou terugbetaal.",
+      "peopleLocked": "Die aantal mense waarvoor betaal is, kan nie meer verander nie.",
+      "failures": {
+        "insufficientBalance": "Hierdie mobiele geld-rekening het nie genoeg saldo nie.",
+        "payerNotFound": "Hierdie nommer het geen mobiele geld-rekening by hierdie operateur nie.",
+        "limitReached": "Hierdie mobiele geld-rekening het sy perk bereik.",
+        "notApproved": "Die betaling is nie goedgekeur nie: PIN nie ingevoer nie of geweier.",
+        "unavailable": "Die operateur is nou nie beskikbaar nie. Probeer later weer.",
+        "generic": "Die betaling het misluk. Probeer weer, of gebruik 'n ander nommer.",
+        "sandbox": "In toetsmodus word net toetsnommers aanvaar: gebruik byvoorbeeld 6 53 45 67 89."
+      },
+      "later": "Ek betaal later",
+      "toPay": "Om te betaal: {amount}",
+      "payNow": "Betaal",
+      "unavailable": "Mobiele geld-betaling is nog nie beskikbaar nie: skryf nou in, jy kan later betaal.",
+      "laterDone": "Jy is ingeskryf! Onthou om {amount} voor die geleentheid te betaal.",
+      "paidShort": "betaal",
+      "how": "Hoe wil jy betaal?",
+      "methodMobile": "Mobiele geld",
+      "methodCard": "Bankkaart",
+      "cardNote": "Jy betaal op 'n veilige betaalbladsy (Visa, Mastercard).",
+      "payCard": "Betaal {amount} met kaart",
+      "waitingCardTitle": "Voltooi die betaling op die veilige bladsy",
+      "waitingCardText": "Voer jou kaart in op die veilige betaalbladsy. Jou inskrywing word hier bevestig sodra die betaling aankom.",
+      "reopen": "Maak die betaalbladsy weer oop"
+    }
+  },
+  "notifications": {
+    "title": "Kennisgewings",
+    "channel": "Gemeenskapsaankondigings",
+    "empty": "Nog geen kennisgewings nie",
+    "emptyHint": "Die gemeenskap se aankondigings sal hier aankom.",
+    "unreadLabel": "Ongelees: {title}",
+    "documents(plural, param=n)": {
+      "one": "{n} PDF-dokument",
+      "other": "{n} PDF-dokumente"
+    },
+    "unread(plural, param=n)": {
+      "one": "{n} ongelees",
+      "other": "{n} ongelees"
+    },
+    "image": "Beeld {n}",
+    "document": "PDF-dokument",
+    "documentSize": "{kb} KB"
+  },
+  "premium": {
+    "name": "CMFI Connect Premium",
+    "pill": "Premium",
+    "subtitle": "Gaan verder in jou wandel met God, en ondersteun die werk.",
+    "widgetTitle": "Die tuisskerm-legstuk",
+    "widgetText": "Vandag se verslag en jou doelwitte op jou tuisskerm, sonder om die toep oop te maak.",
+    "statsTitle": "Jou doelwitte oor die jaar",
+    "statsText": "Jou jaar in oorsig en hoe jou doelwitte groei, week na week.",
+    "itemsTitle": "Onbeperkte items",
+    "itemsText": "Skep soveel persoonlike items in jou verslag as wat jy wil.",
+    "supportTitle": "Jy ondersteun die werk",
+    "supportText": "Jou ondersteuning hou die toep en sy nuwe funksies aan die gang vir die hele gemeenskap.",
+    "annual": "Jaarliks",
+    "lifetime": "Lewenslank",
+    "monthly": "Maandeliks",
+    "perYear": "{price} / jaar",
+    "once": "{price} eenmalig",
+    "perMonth": "{price} / maand",
+    "annualPerMonth": "dit is {price} per maand",
+    "best": "Beste waarde",
+    "trialDays(plural, param=n)": {
+      "one": "{n}-dag gratis proeftydperk",
+      "other": "{n}-dae gratis proeftydperk"
+    },
+    "trialMonths(plural, param=n)": {
+      "one": "{n}-maand gratis proeftydperk",
+      "other": "{n}-maande gratis proeftydperk"
+    },
+    "subscribe": "Teken in",
+    "startTrial": "Begin die gratis proeftydperk",
+    "restore": "Herstel aankope",
+    "restored": "Premium is terug op hierdie foon",
+    "nothingToRestore": "Geen Premium-aankoop vir hierdie rekening nie",
+    "thanks": "Dankie! Premium is aan.",
+    "failed": "Die aankoop het nie deurgegaan nie. Probeer oor 'n oomblik weer.",
+    "pending": "Jou aankoop wag vir goedkeuring. Premium sal oopgaan sodra dit aanvaar word.",
+    "renews": "Die intekening hernu outomaties. Jy kan dit enige tyd kanselleer in jou {store}-rekeninginstellings.",
+    "terms": "Gebruiksvoorwaardes",
+    "trialThen": "{trial}, dan {price}",
+    "savePercent": "−{percent}",
+    "choose": "Kies jou plan",
+    "cancelAnytime": "Geen verbintenis, kanselleer enige tyd",
+    "restoreShort": "Herstel",
+    "semiannual": "6 maande",
+    "perSemester": "{price} / 6 maande",
+    "buyLifetime": "Koop vir lewenslank",
+    "lifetimeNote": "Lewenslank: een betaling, geen intekening nie, niks hernu nie.",
+    "manage": "Bestuur my intekening",
+    "manageFailed": "Intekeningbestuur maak nie oop nie. Probeer later weer.",
+    "unavailable": "Die aanbiedinge is nou nie beskikbaar nie.",
+    "privacy": "Privaatheid",
+    "activeTitle": "Jy het Premium",
+    "activeText": "Dankie dat jy CMFI Connect ondersteun! Die legstuk, jou jaar, jou oorsig, leringe sonder internet en onbeperkte items is oop.",
+    "staffText": "Premium word aan jou aangebied as lid van die CMFI Connect-span.",
+    "moreSubtitle": "Legstuk, jou jaar, leringe sonder internet, onbeperkte items",
+    "become": "Kry Premium",
+    "moreActive": "Aktief",
+    "unlock": "Ontsluit met Premium",
+    "termsShort": "Voorwaardes",
+    "crown": "Premium-lid",
+    "offlineTitle": "Leringe sonder internet",
+    "offlineText": "Laai die boodskappe af en luister oral, selfs sonder verbinding.",
+    "yearTitle": "“Jou jaar met God”",
+    "yearText": "Die storie van jou jaar: jou getrouheid, jou gebedstyd, jou hoogtepunte, om te bewaar en te deel.",
+    "freeForAll": "Die Bybel, gebed, retraites, die verslag en die liedere bly gratis vir almal.",
+    "includes": "Met Premium",
+    "end": {
+      "channel": "Einde van Premium",
+      "weekTitle": "Jou Premium eindig binnekort",
+      "weekBody": "Nog 7 dae, tot {date}. Verleng dit om jou jaar en jou legstuk te behou.",
+      "dayTitle": "Jou Premium eindig môre",
+      "dayBody": "Verleng dit nou sodat jy niks verloor nie: die nuwe tydperk word aan die einde bygevoeg.",
+      "renewTitle": "Jou Premium hernu binnekort",
+      "renewBody": "Op {date} sal 'n betalingsversoek op jou foon kom: keur dit met jou PIN goed om voort te gaan."
+    },
+    "nudge": {
+      "title": "Hou jou wandel dop",
+      "text": "Jou jaar met God, hoe jou doelwitte vorder en die tuisskerm-legstuk.",
+      "action": "Ontdek Premium",
+      "close": "Versteek"
+    },
+    "preview": "Voorskou van jou doelwitte met Premium",
+    "renewal": {
+      "line": "Outomatiese hernuwing: volgende betalingsversoek op {date}, na {phone}.",
+      "stop": "Stop hernuwing",
+      "stopTitle": "Stop hernuwing?",
+      "stopText": "Geen betalingsversoeke sal meer gestuur word nie. Premium gaan voort tot die einde van die tydperk.",
+      "stopConfirm": "Stop",
+      "stopped": "Outomatiese hernuwing gestop."
+    },
+    "devCancel": "Kanselleer die intekening (dev)",
+    "devCancelTitle": "Kanselleer die intekening",
+    "devCancelText": "Premium wat in die winkel (Test Store) gekoop is, word op hierdie foon vergeet, om 'n nuwe aankoop te toets. Premium van die webwerf of aan die span aangebied, verander nie.",
+    "devCancelDone": "Intekening gekanselleer (dev)",
+    "exportTitle": "Voer jou verslag uit en in",
+    "exportText": "Per week of per maand, as PDF of Excel.",
+    "welcome": {
+      "titleBefore": "Gaan verder in jou ",
+      "titleMarked": "wandel",
+      "titleAfter": " met God",
+      "freeMonths(plural, param=n)": {
+        "one": "Jou eerste maand is gratis",
+        "other": "Jou eerste {n} maande is gratis"
+      },
+      "freeDays(plural, param=n)": {
+        "one": "Jou eerste dag is gratis",
+        "other": "Jou eerste {n} dae is gratis"
+      },
+      "monthsTag(plural, param=n)": {
+        "one": "{n} maand gratis",
+        "other": "{n} maande gratis"
+      },
+      "daysTag(plural, param=n)": {
+        "one": "{n} dag gratis",
+        "other": "{n} dae gratis"
+      },
+      "monthlyLine": "{price} per maand, geen verbintenis",
+      "annualLine": "{price} per jaar, net {perMonth} per maand",
+      "subscribeAt": "Teken in · {price}",
+      "later": "Miskien later",
+      "yearText": "Jou getrouheid en hoogtepunte, om te bewaar.",
+      "statsText": "Hoe hulle groei, week na week.",
+      "offlineText": "Luister oral na die boodskappe.",
+      "supportText": "Die toep leef en groei vir die hele gemeenskap."
+    }
+  },
+  "homeWidget": {
+    "title": "Vandag",
+    "done": "Klaar",
+    "todo": "Om in te vul",
+    "open": "Vul in",
+    "locked": "Skakel die legstuk aan met Premium",
+    "signedOut": "Teken in by die toep"
+  },
+  "ministry": {
+    "title": "Ons bediening",
+    "tagline": "Tot die uiterste van die aarde",
+    "count(plural, param=n)": {
+      "one": "{n} nasie",
+      "other": "{n} nasies"
+    },
+    "fromYaounde": "Van Yaoundé af gaan die Evangelie van nasie tot nasie.",
+    "dragHint": "Draai die aardbol met jou vinger, raak aan 'n nasie.",
+    "globeLabel(plural, param=n)": {
+      "one": "Aardbol: {n} nasie waar die werk teenwoordig is. Die lys hieronder gee dit.",
+      "other": "Aardbol: {n} nasies waar die werk teenwoordig is. Die lys hieronder gee hulle almal."
+    },
+    "voyage": "Reis",
+    "pause": "Onderbreek",
+    "previous": "Vorige nasie",
+    "next": "Volgende nasie",
+    "number": "Nasie nr. {n}",
+    "since": "Sedert {year}",
+    "pray": "Bid",
+    "prayTitle": "Bid vir {country}",
+    "prayThanks": "Dank God vir sy werk in {country}.",
+    "prayAssemblies": "Bid vir die gemeentes van {country} en hul leiers.",
+    "prayUnreached": "Bid dat die mense in {country} wat nog nie geglo het nie, Jesus ontmoet.",
+    "purpose": "Ons doel",
+    "nations": "Die nasies",
+    "search": "Soek 'n nasie",
+    "none": "Geen nasie stem ooreen nie",
+    "homeText(plural, param=n)": {
+      "one": "Teenwoordig in {n} nasie",
+      "other": "Teenwoordig in {n} nasies"
+    },
+    "nationsSubtitle": "Die aardbol en die reis van nasie tot nasie",
+    "purposeSubtitle": "Ons drie doelwitte",
+    "missionaries": "Ons sendelinge",
+    "missionariesSubtitle": "Hulle wat die Here na die nasies stuur",
+    "heroes": "Ons helde",
+    "heroesSubtitle": "Hulle wie se geloof ons inspireer",
+    "founder": "Ons stigter",
+    "founderSubtitle": "Prof. Zacharias Tanee Fomum",
+    "leader": "Ons leier",
+    "leaderSubtitle": "Theodore Andoseh",
+    "missionariesEmpty": "Portrette van ons sendelinge kom binnekort.",
+    "heroesEmpty": "Portrette van ons helde kom binnekort.",
+    "personGone": "Hierdie portret is nie meer beskikbaar nie.",
+    "photoOf": "Foto van {name}",
+    "keyDates": "Belangrike datums",
+    "life": "Sy lewe",
+    "story": "Hul storie",
+    "goalOf": "ONS DOELWIT · {n}/{total}",
+    "previousGoal": "Vorige doelwit",
+    "nextGoal": "Volgende doelwit",
+    "media(map)": {
+      "books": "Boeke",
+      "tracts": "Traktate",
+      "magazines": "Tydskrifte",
+      "cds": "CD's",
+      "dvds": "DVD's",
+      "radio": "Radio",
+      "tv": "Televisie",
+      "internet": "Internet"
+    },
+    "goals": {
+      "crusade": {
+        "title": "Die Evangelie-veldtog vir elke skepsel",
+        "text": "Om die evangelie te preek aan almal wat in ons generasie sal lewe, sodat 10 miljard mense bereik word met die evangelie wat in die krag van die Heilige Gees verkondig word, deur elke kommunikasiemiddel te gebruik (ons boeke, traktate, tydskrifte, CD's, DVD's, radio, televisie en die Internet) op die dringendste moontlike manier.",
+        "reached": "mense met die evangelie bereik"
+      },
+      "disciples": {
+        "title": "Dissipels maak",
+        "text": "Om 1 miljard mense in 250 nasies te lei om Jesus Christus as Here en Verlosser te ken, om hulle dissipels te maak wat Hom in alles gehoorsaam, en om hulle te organiseer om teen die jaar 2065 in 25 miljoen huiskerke bymekaar te kom.",
+        "people": "dissipels",
+        "nations": "nasies",
+        "churches": "huiskerke",
+        "by": "teen {year}"
+      },
+      "revival": {
+        "title": "Die wêreldwye herlewing verhaas",
+        "text": "Om met God saam te werk deur vas en voorbidding vir die wêreldwye herlewing wat die hemele sal skeur, die aarde sal skud en Christus in ons generasie sal verheerlik, om die naderende wederkoms van ons Here Jesus Christus uit die hemel te verhaas om sy toebereide Bruid te ontmoet.",
+        "fasting": "Vas",
+        "intercession": "Voorbidding",
+        "pray": "Bid nou"
+      }
+    },
+    "lives": {
+      "founder": {
+        "name": "Prof. Zacharias Tanee Fomum",
+        "line": "1945 – 2009 · Stigter van CMFI",
+        "facts": [
+          "CMFI gestig",
+          "boeke geskryf",
+          "nasies besoek"
+        ],
+        "dates": [
+          "Gebore op 20 Junie in Kameroen, in 'n Presbiteriaanse gesin.",
+          "Gee sy lewe aan Jesus Christus op 13 Junie, deur 'n traktaat.",
+          "Oorgee homself heeltemal aan die Here op 1 Oktober, in Sierra Leone.",
+          "Vervul met die Heilige Gees op 24 Oktober, ná sewe dae van gebed.",
+          "Stig CMFI in Yaoundé op 12 Mei.",
+          "Ontvang 'n Doktor in die Wetenskap van die Universiteit van Durham.",
+          "Gaan om by die Here te wees op 14 Maart."
+        ],
+        "story": [
+          "Zacharias Tanee Fomum is op 20 Junie 1945 in Kameroen gebore, in 'n Presbiteriaanse gesin uit Batibo, in die Noordweste. Nog as skoolseun het hy op 13 Junie 1956 sy lewe aan Jesus Christus gegee, deur 'n traktaat getiteld “Iemand het vir jou gesterf”.",
+          "As student by Fourah Bay College in Sierra Leone het hy homself op 1 Oktober 1966 sonder voorbehoud aan die Here en sy diens oorgegee. Op 24 Oktober 1970, aan die einde van sewe dae van gebed en vas, is hy met die Heilige Gees vervul. Van toe af was gebed die middelpunt van sy lewe.",
+          "Met 'n doktorsgraad in organiese chemie van Makerere-universiteit in Uganda, het hy aan die Universiteit van Yaoundé klasgegee, waar hy 'n professor geword het. Hy het ongeveer honderd tesisse en verhandelings begelei, en in 2005 het die Universiteit van Durham in Groot-Brittanje hom 'n Doktor in die Wetenskap toegeken vir sy hele lewenswerk.",
+          "Op 12 Mei 1975, in Yaoundé, het hy Christian Missionary Fellowship International gestig: 'n beweging om siele te wen, dissipels te maak, kerke te plant en sendelinge uit te stuur. Hy het meer as 700 sendingreise in Kameroen en meer as 500 na meer as 70 nasies, op ses vastelande, onderneem.",
+          "Elke dag het hy lang ure alleen met God deurgebring, baie gebedsveldtogte, beleërings en wandelinge gelei, en dikwels gevas. Hy het meer as 150 boeke oor gebed, vas, heiligheid, dissipelskap en sending geskryf, wat in baie tale gelees word.",
+          "Saam met sy vrou, Prisca Zei Fomum, 'n bedienaar onder kinders, het hy sewe kinders gehad, almal betrokke by die werk van die Evangelie. Saam het hulle eenvoudig geleef, om die grootste deel van hul inkomste aan die Evangelie te gee.",
+          "Hy het op 14 Maart 2009 om by die Here te wees gegaan en is op 21 Maart in Yaoundé begrawe. Die werk wat hy gestig het, gaan voort onder die nasies."
+        ]
+      },
+      "leader": {
+        "name": "Theodore Andoseh",
+        "line": "Leier van CMFI sedert 2009",
+        "facts": [
+          "kerke geplant",
+          "jaar in Nigerië",
+          "aan die hoof van CMFI"
+        ],
+        "dates": [
+          "Gee sy lewe aan Jesus Christus onder die prediking van Prof. Fomum.",
+          "Ingewy as biskop in Yaoundé.",
+          "As sendeling na Nigerië gestuur met sy vrou, Adela.",
+          "Neem die leiding van CMFI oor.",
+          "Bring die boodskappe van die 3de Wêreldkonvensie aan lede uit 93 nasies."
+        ],
+        "story": [
+          "Theodore Andoseh het in 1978 sy lewe aan Jesus Christus gegee toe hy na die prediking van Prof. Zacharias Tanee Fomum geluister het, wat sy geestelike vader geword het en hom as dissipel opgelei het.",
+          "Hy het eers aan sy sy gedien: as laboratoriumassistent by die Universiteit van Yaoundé, daarna as sy persoonlike assistent en private sekretaris. In daardie jare het hy die eerste herlewingstraktaat, “God praat met die man wat wil hoor”, gepubliseer en die eerste gebedsketting in Yaoundé begin.",
+          "As nasionale sendeling het hy meer as vyftig kerke in Kameroen geplant. Hy is in 1989 in Yaoundé as biskop ingewy.",
+          "In 1994 het hy as sendeling saam met sy vrou, Adela, na Nigerië vertrek. Hulle het daar veertien jaar gedien.",
+          "Sedert 2009, toe Prof. Fomum om by die Here te wees gegaan het, het hy CMFI onder die nasies gelei. In Desember 2019, by Koume naby Bertoua, het hy die boodskappe van die derde Wêreldkonvensie aan lede uit 93 nasies gebring. Hy is ook die skrywer van verskeie boeke oor diens aan God en die opbou van die Kerk."
+        ]
+      }
+    }
+  },
+  "prayer": {
+    "presence": {
+      "anyToday(plural, param=n)": {
+        "one": "{n} broer of suster het vandag reeds gebid",
+        "other": "{n} broers en susters het vandag reeds gebid"
+      },
+      "today(plural, param=n)": {
+        "one": "{n} broer of suster het vandag reeds hierdie retraite gebid",
+        "other": "{n} broers en susters het vandag reeds hierdie retraite gebid"
+      },
+      "reminder(plural, param=n)": {
+        "one": "Elke dag bid ongeveer {n} broer of suster {when}.",
+        "other": "Elke dag bid ongeveer {n} broers en susters {when}."
+      },
+      "when(map)": {
+        "morning": "in die oggend",
+        "noon": "middag",
+        "evening": "in die aand",
+        "night": "snags"
+      }
+    },
+    "moments(map)": {
+      "morning": "Oggend",
+      "noon": "Middag",
+      "evening": "Aand",
+      "night": "Nag"
+    },
+    "retreatOf(map)": {
+      "morning": "Oggendretraite",
+      "noon": "Middagretraite",
+      "evening": "Aandretraite",
+      "night": "Nagretraite"
+    },
+    "hero": {
+      "now": "{retreat} · nou",
+      "title": "15 minute\nmet die Here",
+      "preview(map)": {
+        "morning": "Dank, wy jou dag, jou werk, jou gesin toe…",
+        "noon": "Jou gemeente, jou leiers, 5 mense van jou lys, die nasies…",
+        "evening": "Jou gebedslewe, jou bediening, jou medewerkers…",
+        "night": "Die siekes, die Evangelie onder die nasies, beskerming vir die nag…"
+      },
+      "meta": "15 punte · 1 min elk",
+      "start": "Begin",
+      "allDone": "Al 4 retraites van die dag is klaar. Mag God antwoord!",
+      "doneNow": "{retreat} klaar. Volgende: {next}"
+    },
+    "today": {
+      "toPray": "Om te bid",
+      "week(plural, param=n)": {
+        "zero": "Geen retraite hierdie week nie",
+        "one": "{n} retraite hierdie week",
+        "other": "{n} retraites hierdie week"
+      }
+    },
+    "routine": {
+      "title": "Jou daaglikse roetine",
+      "count": "{done} van 4",
+      "days(plural, param=n)": {
+        "one": "{n} dag uit 7",
+        "other": "{n} dae uit 7"
+      },
+      "week": "{time} hierdie week",
+      "done": "Klaar · 15 min",
+      "now": "Nou · 15 min",
+      "next": "Volgende · 15 min",
+      "reminder": "Herinnering om {time}",
+      "later(map)": {
+        "morning": "In die oggend · 15 min",
+        "noon": "Middag · 15 min",
+        "evening": "In die aand · 15 min",
+        "night": "Snags · 15 min"
+      }
+    },
+    "together": "Bid saam",
+    "reminders": {
+      "title": "Retraiteherinnerings",
+      "intro": "'n Herinnering op die tyd van elke retraite, net as dit nog nie gedoen is nie.",
+      "off": "Af",
+      "channel": "Gebedsretraites",
+      "body": "15 minute met die Here."
+    },
+    "retreat": {
+      "title": "Retraites van 15 minute",
+      "hours(map)": {
+        "morning": "Wanneer jy wakker word",
+        "noon": "Tussen 12 en 2 nm",
+        "evening": "Laatmiddag",
+        "night": "Voor jy slaap"
+      },
+      "reminderAt": "herinnering om {time}",
+      "intro": "15 punte, een minuut elk, met sagte musiek as jy wil.",
+      "done": "Vandag klaar",
+      "start": "Begin · 15 min",
+      "selfPaced": "Lees teen my eie pas, geen tydhouer nie",
+      "hints": {
+        "assembly": "Jou gemeente: {name}",
+        "assemblyMissing": "Voeg jou gemeente by jou profiel",
+        "authorities": "Jou owerhede: {names}",
+        "authoritiesMissing": "Voeg jou geestelike owerhede by in Meer",
+        "list": "My lyste · {list}",
+        "listEmpty": "Jou \"{list}\"-lys is leeg: voeg name by",
+        "nation": "Vandag: {name}",
+        "myCountry": "Jou land: {name}",
+        "hymn": "Maak die liedere oop"
+      }
+    },
+    "session": {
+      "point": "Punt {n} van 15",
+      "remaining": "oor",
+      "paused": "onderbreek",
+      "inYourList": "In jou lys · {list}",
+      "tomorrow": "Môre, die volgende.",
+      "footer": "Skerm bly aan · een minuut per punt",
+      "previous": "Vorige punt",
+      "next": "Volgende punt",
+      "pause": "Onderbreek",
+      "resume": "Hervat",
+      "finish": "Voltooi die retraite",
+      "quitTitle": "Stop die retraite?",
+      "quitText": "Dit sal nie in jou dag getel word nie.",
+      "quit": "Stop",
+      "keepPraying": "Bid voort",
+      "voiceOff": "Lees hardop",
+      "voiceOn": "Lees hardop aan",
+      "musicOff": "Agtergrondmusiek",
+      "musicOn": "Agtergrondmusiek aan"
+    },
+    "done": {
+      "title": "{retreat} voltooi",
+      "text": "15 minute met die Here.\nHy het elkeen van jou gebede gehoor.",
+      "report": "By jou verslag gevoeg",
+      "reportDetail": "Persoonlike gebed: +{added} min · {total} min vandag",
+      "undo": "Maak ongedaan",
+      "undone": "Retraite uit jou dag verwyder.",
+      "today": "Vandag",
+      "count(plural, param=n)": {
+        "one": "{n} retraite van 4",
+        "other": "{n} retraites van 4"
+      },
+      "verse": "“Bid sonder ophou.”",
+      "reference": "1 Tessalonisense 5:17",
+      "finish": "Voltooi",
+      "hymn": "Sing 'n lied"
+    },
+    "topics": {
+      "title": "Gemeenskapsonderwerpe",
+      "all": "Sien alles",
+      "empty": "Op die oomblik geen onderwerp nie. Die leiers sal die volgende hier publiseer.",
+      "categories(map)": {
+        "church": "Kerk",
+        "nations": "Nasies",
+        "sick": "Die siekes",
+        "event": "Geleentheid",
+        "fasting": "Vas",
+        "other": "Onderwerp"
+      },
+      "until": "tot {date}",
+      "archive": "Vorige onderwerpe",
+      "archiveEmpty": "Geen vorige onderwerp nie.",
+      "current": "Op die oomblik",
+      "documentSize": "{kb} KB",
+      "download": "Laai die PDF af",
+      "noDocument": "Geen PDF nie",
+      "openDocument": "Maak die PDF oop"
+    },
+    "lists": {
+      "title": "My gebedslyste",
+      "private": "Net vir jou",
+      "names(map)": {
+        "unbelievers": "Nog nie gelowig nie",
+        "believers": "Gelowiges",
+        "backsliders": "Terugvallers",
+        "coworkers": "Medewerkers"
+      },
+      "uses(map)": {
+        "unbelievers": "Die middagretraite bid elke dag vir 10 mense van hierdie lys (5 + 5), om die beurt.",
+        "believers": "Die middagretraite bid elke dag vir 5 mense van hierdie lys, om die beurt.",
+        "backsliders": "Die middagretraite bid elke dag vir 5 mense van hierdie lys, om die beurt.",
+        "coworkers": "Die aandretraite bid elke dag vir 10 van jou medewerkers (5 + 5), om die beurt."
+      },
+      "privateNote": "Net jy kan dit sien.",
+      "count(plural, param=n)": {
+        "zero": "Niemand",
+        "one": "{n} persoon",
+        "other": "{n} mense"
+      },
+      "empty": "Nog niemand. Voeg die mense by vir wie jy bid.",
+      "add": "Voeg 'n persoon by",
+      "prayedToday": "Vandag",
+      "next": "Volgende",
+      "answeredTitle(map)": {
+        "unbelievers": "In die Here geglo",
+        "believers": "Gebede verhoor",
+        "backsliders": "Terug by die Here",
+        "coworkers": "Gebede verhoor"
+      },
+      "answeredOn": {
+        "unbelievers": "In die Here geglo op {date}",
+        "believers": "Verhoor op {date}",
+        "backsliders": "Teruggekeer op {date}",
+        "coworkers": "Verhoor op {date}"
+      },
+      "markAnswered(map)": {
+        "unbelievers": "In die Here geglo!",
+        "believers": "Gebed verhoor",
+        "backsliders": "Terug by die Here!",
+        "coworkers": "Gebed verhoor"
+      },
+      "answeredToast": "Eer aan God!",
+      "putBack": "Sit terug in die lys",
+      "answeredBanner(plural, param=n)": {
+        "one": "{n} gebed hierdie maand verhoor",
+        "other": "{n} gebede hierdie maand verhoor"
+      },
+      "lastAnswered": "{name}: {what}",
+      "sheet": {
+        "addTitle": "Voeg 'n persoon by",
+        "editTitle": "Wysig",
+        "name": "Naam",
+        "namePlaceholder": "Paul M.",
+        "note": "Nota",
+        "notePlaceholder": "Kollega, buurman, niggie…",
+        "list": "Lys",
+        "save": "Stoor",
+        "remove": "Verwyder uit die lys",
+        "removeTitle": "Verwyder {name}?",
+        "removeText": "Jy sal nie meer in jou retraites vir hierdie persoon bid nie."
+      },
+      "addShort": "Voeg by"
+    },
+    "importunity": {
+      "title": "Aanhoudende gebed",
+      "newTopic": "Nuwe onderwerp",
+      "intro": "'n Onderwerp wat jy sonder om moeg te word voor die Here bring, totdat die antwoord kom. Stel 'n aantal verkondigings en nooi jou broers en susters om saam met jou te bid.",
+      "invitedBy": "{name} nooi jou om te bid",
+      "join": "Ek sal saam met julle bid",
+      "decline": "Nie nou nie",
+      "joined": "Jy bid nou vir hierdie onderwerp.",
+      "progress": "{total} van {goal}",
+      "total(plural, param=n)": {
+        "one": "{count} verkondiging",
+        "other": "{count} verkondigings"
+      },
+      "reached": "Doelwit bereik!",
+      "closed": "Gesluit",
+      "participants(plural, param=n)": {
+        "one": "{n} bid",
+        "other": "{n} bid"
+      },
+      "mine": "Jy: {n}",
+      "tapHint": "Tik by elke verkondiging",
+      "addMany": "Stel self",
+      "addManyTitle": "Hoeveel verkondigings het jy gedoen?",
+      "addManyLabel": "My verkondigings",
+      "add": "Voeg by",
+      "pending(plural, param=n)": {
+        "one": "{n} wag om gestuur te word",
+        "other": "{n} wag om gestuur te word"
+      },
+      "invite": "Nooi",
+      "members": "Bid saam",
+      "waiting(plural, param=n)": {
+        "one": "{n} uitnodiging wag",
+        "other": "{n} uitnodigings wag"
+      },
+      "edit": "Wysig",
+      "close": "Sluit die onderwerp",
+      "reopen": "Heropen die onderwerp",
+      "delete": "Vee die onderwerp uit",
+      "deleteTitle": "Vee hierdie onderwerp uit?",
+      "deleteText": "Dit verdwyn vir almal wat saam met jou bid.",
+      "leave": "Verlaat hierdie onderwerp",
+      "leaveTitle": "Verlaat hierdie onderwerp?",
+      "leaveText": "Jou verkondigings bly in die totaal.",
+      "form": {
+        "newTitle": "Nuwe aanhoudende-gebed-onderwerp",
+        "editTitle": "Wysig die onderwerp",
+        "subject": "Onderwerp",
+        "subjectPlaceholder": "Here, red Paul",
+        "description": "Besonderhede",
+        "descriptionPlaceholder": "Vir wie, hoekom…",
+        "goal": "Doelwit",
+        "goalHint": "Die aantal verkondigings om saam te bereik. Los leeg om sonder doelwit te tel.",
+        "goalPlaceholder": "10 000",
+        "create": "Skep",
+        "save": "Stoor"
+      },
+      "inviteSheet": {
+        "title": "Nooi om te bid",
+        "family": "My geestelike gesin",
+        "familyText(plural, param=n)": {
+          "one": "{name} en sy of haar dissipels: {n} persoon",
+          "other": "{name} en sy of haar dissipels: {n} mense"
+        },
+        "familyMissing": "Koppel jou dissipelmaker in My geestelike owerhede om jou geestelike gesin te nooi.",
+        "byUsername": "Met gebruikersnaam",
+        "usernameLabel": "Gebruikersnaam",
+        "addUsername": "Voeg by",
+        "send": "Stuur die uitnodigings",
+        "sent(plural, param=n)": {
+          "zero": "Hulle is reeds genooi.",
+          "one": "{n} uitnodiging gestuur",
+          "other": "{n} uitnodigings gestuur"
+        }
+      },
+      "eyebrow": "Aanhoudende-gebed-onderwerp",
+      "proclaim": "Verkondig",
+      "timer": "Tyd my gebed",
+      "timeLabel": "Gebedstyd vir hierdie onderwerp",
+      "mineTime": "Jy: {n} · {time} gebed",
+      "timerNote": "Die tyd word by \"Persoonlike gebed\" in jou verslag gevoeg.",
+      "minusOne": "Haal een verkondiging af",
+      "set": "Stoor"
+    },
+    "free": {
+      "title": "Persoonlike gebed",
+      "text": "Geen retraite nie: jou tyd tel by “Persoonlike gebed”.",
+      "start": "Tyd dit",
+      "running": "Persoonlike gebed aan die gang"
+    }
+  },
+  "sending": {
+    "title": "Stuur aan my owerhede",
+    "moreOff": "Af",
+    "intro": "Op die gekose tyd berei CMFI Connect jou verslag vir die tydperk voor. Jy hoef dit net aan jou geestelike owerhede te stuur.",
+    "enabled": "Berei dit gereeld vir my voor",
+    "rhythm": "Ritme",
+    "weekly": "Elke week",
+    "biweekly": "Elke 2 weke",
+    "monthly": "Elke maand",
+    "day": "Dag",
+    "monthlyDay": "Op die 1ste van elke maand, vir die maand wat pas geëindig het",
+    "time": "Tyd",
+    "recipients": "Ontvangers",
+    "noAuthorities": "Voeg eers jou geestelike owerhede by.",
+    "addAuthorities": "Voeg my owerhede by",
+    "viaWhatsApp": "Per WhatsApp",
+    "viaEmail": "Per e-pos",
+    "viaBoth": "Per WhatsApp of e-pos",
+    "viaShare": "Deur te deel",
+    "next": "Volgende: {date}",
+    "prepareNow": "Berei nou voor",
+    "history": "Laas gestuur",
+    "notificationTitle": "Jou verslag is gereed",
+    "notificationBody": "Stuur dit met een tik aan jou owerhede.",
+    "channel": "Verslagversending",
+    "readyTitle": "Jou verslag is gereed",
+    "preview": "Voorskou van die boodskap",
+    "greeting": "Hallo {name},",
+    "whatsApp": "WhatsApp",
+    "email": "E-pos",
+    "sharePdf": "Deel die PDF",
+    "shareText": "Deel die teks",
+    "sent": "Gestuur",
+    "shared": "Gedeel",
+    "noRecipients": "Kies jou ontvangers in die instellings, of deel die PDF.",
+    "settings": "Instellings",
+    "permissionDenied": "Laat kennisgewings toe om betyds ingelig te word.",
+    "inApp": "Stuur in die toep",
+    "viaApp": "In die toep",
+    "inAppSent": "In die toep aan {name} gestuur",
+    "inAppUnavailable": "{name} kan dit nou nie in die toep ontvang nie.",
+    "inAppHistory": "In die toep gestuur",
+    "replied": "Beantwoord",
+    "seen": "Gelees",
+    "formerAuthority": "Voormalige leier",
+    "theirReply": "“{text}”"
+  },
+  "streak": {
+    "title(plural, param=n)": {
+      "one": "{n} dag aaneen!",
+      "other": "{n} dae aaneen!"
+    },
+    "cardDays(plural, param=n)": {
+      "one": "dag met God",
+      "other": "dae met God"
+    },
+    "lines": {
+      "week": "'n Hele week met die Here, dag na dag. Goed gedaan, hou so aan!",
+      "month": "'n Maand van getrouheid! Wat jy elke dag saai, dra vrug.",
+      "hundred": "Honderd dae met God! Jou volharding is 'n pragtige getuienis.",
+      "year": "'n Hele jaar met God! Eer aan Hom vir jou getrouheid."
+    },
+    "share": "Deel",
+    "close": "Gaan voort"
+  },
+  "shortcuts": {
+    "today": "Vul my verslag in",
+    "hymns": "Liedere",
+    "retreat": "Retraite van die oomblik"
+  },
+  "blocking": {
+    "report": "Rapporteer",
+    "block": "Blokkeer {name}",
+    "blockTitle": "Blokkeer {name}?",
+    "blockText": "Jy sal nie meer uitnodigings van {name} ontvang nie. Hierdie uitnodiging word verwyder.",
+    "blockAction": "Blokkeer",
+    "blocked": "{name} kan jou nie meer nooi nie.",
+    "reportTitle": "Rapporteer hierdie uitnodiging",
+    "reportText": "Sê vir ons wat fout is: die leiers van die gemeenskap sal dit ondersoek.",
+    "reasons": {
+      "spam": "Ongewens",
+      "offensive": "Skokkende of aanstootlike inhoud",
+      "other": "Ander"
+    },
+    "comment": "Opmerking",
+    "commentHint": "Wat die leiers moet weet",
+    "send": "Stuur die verslag",
+    "reported": "Dankie, die leiers sal dit ondersoek.",
+    "listTitle": "Geblokkeerde lede",
+    "intro": "Hul uitnodigings om te bid bereik jou nie meer nie.",
+    "empty": "Jy het niemand geblokkeer nie.",
+    "unblock": "Deblokkeer",
+    "unblocked": "{name} kan jou weer nooi."
+  },
+  "verses": {
+    "title": "Vers van die dag",
+    "share": "Deel die vers",
+    "shareImage": "Deel die beeld",
+    "shareText": "Deel die teks",
+    "background": "Agtergrond",
+    "photos": "Beelde",
+    "colors": "Kleure",
+    "photoN": "Beeld {n}",
+    "colorN": "Kleur {n}",
+    "ownPhoto": "Jou foto",
+    "youversionImages": "YouVersion-beelde",
+    "youversionImage": "YouVersion-beeld",
+    "youversionImageN": "YouVersion-beeld {n}",
+    "style": "Styl",
+    "styleQuote": "Aanhaling",
+    "styleCard": "Kaart"
+  },
+  "bibleStudy": {
+    "study": "Studie",
+    "studyOf": "Studie · {passage}",
+    "dictionary": "Woordeboek",
+    "original": "Grieks en Hebreeus",
+    "dictionaryTitle": "Bybelwoordeboek",
+    "dictionaryHint": "'n Persoon, 'n plek, 'n woord…",
+    "dictionaryTip": "Soek 'n persoon, 'n plek of 'n woord uit die Bybel: Abraham, Jerusalem, genade…",
+    "dictionaryNone": "Niks in die woordeboek vir “{query}” nie.",
+    "dictionaryOf": "Bybelwoordeboek: “{word}”",
+    "noEntries": "Die woordeboek het geen artikel oor hierdie verse nie.",
+    "inEnglish": "Die artikels is vir eers in Engels.",
+    "dictionarySource": "Easton's Bible Dictionary (1897, publieke domein), via Theographic Bible Metadata (CC BY-SA 4.0)",
+    "hebrew": "Hebreeus",
+    "greek": "Grieks",
+    "verseIn": "Vers {n} · {language}",
+    "noOriginal": "Geen oorspronklike teks vir hierdie vers nie.",
+    "tapWord": "Tik op 'n woord vir sy betekenis.",
+    "glossesInEnglish": "Die woord-vir-woord en die betekenisse is in Engels.",
+    "originalSource": "Oorspronklike teks en ontleding: Berean Interlinear Bible (publieke domein)",
+    "strong": "Strong {number}",
+    "lexiconMissing": "Die leksikon het geen artikel vir hierdie woord nie.",
+    "lexiconSource": "Leksikon: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)"
+  },
+  "bible": {
+    "title": "Bybel",
+    "books": "Boeke",
+    "oldTestament": "Ou Testament",
+    "newTestament": "Nuwe Testament",
+    "chapters(plural, param=n)": {
+      "one": "{n} hoofstuk",
+      "other": "{n} hoofstukke"
+    },
+    "chapter": "Hoofstuk {n}",
+    "version": "Vertaling",
+    "versions": "Bybelvertaling",
+    "search": "Soek in die Bybel",
+    "searchHint": "'n Woord, of \"Johannes 3:16\"",
+    "searchTip": "Soek 'n woord (\"liefde\") of gaan reguit na 'n gedeelte (\"Psalm 23\", \"Johannes 3:16\").",
+    "searchNone": "Geen vers bevat hierdie woorde nie.",
+    "searchCount(plural, param=n)": {
+      "one": "{n} vers",
+      "other": "{n} verse"
+    },
+    "searchLimit": "Die eerste {n} verse",
+    "searchNeedsDownload": "Om na woorde in die hele Bybel te soek, laai dit af. Jy kan reeds 'n gedeelte tik: \"Johannes 3:16\".",
+    "searchThemes": "Oor hierdie tema",
+    "searchWords": "Met hierdie woorde",
+    "searchThemesAll": "Sien alles",
+    "open": "Maak {reference} oop",
+    "previous": "Vorige hoofstuk",
+    "next": "Volgende hoofstuk",
+    "markRead": "Ek het hierdie hoofstuk gelees",
+    "markedRead": "Vandag gelees",
+    "markReadHint": "Voeg 1 hoofstuk by \"Bybellees\" in jou verslag.",
+    "addedToReport(plural, param=n)": {
+      "one": "Verslag: {n} hoofstuk vandag gelees",
+      "other": "Verslag: {n} hoofstukke vandag gelees"
+    },
+    "removedFromReport": "Uit jou verslag verwyder",
+    "noReadingItem": "Jou verslag het nie 'n \"Bybellees\"-item nie.",
+    "download": "Laai hierdie Bybel af",
+    "downloadHelp": "Ongeveer {size} MB, om sonder netwerk te lees en te soek.",
+    "downloading": "Laai tans af… {percent}%",
+    "downloaded": "Op jou foon",
+    "downloadDone": "{version} is op jou foon",
+    "removeDownload": "Verwyder van foon",
+    "removeDownloadTitle": "Verwyder {version} van jou foon?",
+    "removeDownloadText": "Die hoofstukke wat jy reeds gelees het, bly sonder internet beskikbaar.",
+    "offline": "Hierdie hoofstuk is nog nie op jou foon nie. Gaan weer aanlyn, of laai hierdie Bybel af om dit sonder netwerk te lees.",
+    "notInVersion": "Hierdie gedeelte is nie in hierdie vertaling nie.",
+    "marks": "My verse",
+    "favorites": "Gestoor",
+    "highlights": "Gemerk",
+    "noFavorites": "Tik op 'n vers, dan “Stoor in My verse”, om dit hier te vind.",
+    "noHighlights": "Tik op 'n vers, dan 'n kleur, om dit te merk.",
+    "tapHint": "Tik op 'n vers om dit te merk, te stoor, te kopieer of te deel.",
+    "highlight": "Merk in {color}",
+    "colors": {
+      "yellow": "geel",
+      "green": "groen",
+      "blue": "blou",
+      "pink": "pienk"
+    },
+    "removeHighlight": "Verwyder die kleur",
+    "addFavorite": "Stoor in My verse",
+    "removeFavorite": "Verwyder uit My verse",
+    "favoriteAdded": "In My verse gestoor",
+    "favoriteRemoved": "Uit My verse verwyder",
+    "copy": "Kopieer",
+    "copied": "Gekopieer",
+    "share": "Deel",
+    "closeSelection": "Maak die keuse toe",
+    "markChapter": "Plaas 'n boekmerk by hierdie hoofstuk",
+    "unmarkChapter": "Verwyder die boekmerk",
+    "bookmarkSet": "Boekmerk geplaas by {place}",
+    "bookmarkRemoved": "Boekmerk verwyder",
+    "bookmark": "Boekmerk",
+    "backToBookmark": "Terug na {place}",
+    "display": "Vertoon",
+    "jesusInRed": "Woorde van Jesus in rooi",
+    "jesusInRedHelp": "In die vertalings wat dit aandui",
+    "remove": "Verwyder",
+    "readInBible": "Lees in die Bybel",
+    "concordance": "Konkordansie",
+    "concordanceOf": "Konkordansie van “{word}”",
+    "concordanceHint": "'n Woord uit die Bybel",
+    "concordanceTip": "Tik 'n woord: die konkordansie wys elke vers waar dit voorkom, boek vir boek.",
+    "concordanceNeedsDownload": "Die konkordansie gaan deur die hele Bybel: laai dit eers af.",
+    "concordanceNone": "Hierdie woord is nie in hierdie Bybel nie.",
+    "exactWord": "Hierdie woord",
+    "startsWith": "Begin met…",
+    "occurrences(plural, param=n)": {
+      "one": "voorkoms",
+      "other": "voorkomste"
+    },
+    "inVerses(plural, param=n)": {
+      "one": "in {n} vers",
+      "other": "in {n} verse"
+    },
+    "spread": "Waar hierdie woord voorkom",
+    "forms": "Gevonde vorme",
+    "bookCount": "{book}: {n}",
+    "allBooks": "Alle boeke",
+    "pickWord": "Kies 'n woord",
+    "pickWordHelp": "Die konkordansie wys elke vers waar dit voorkom.",
+    "more": "Meer opsies",
+    "crossReferences": "Kruisverwysings",
+    "crossReferencesOf": "Kruisverwysings · {passage}",
+    "noCrossReferences": "Geen kruisverwysing vir hierdie gedeelte nie.",
+    "crossReferencesSource": "Bron: OpenBible.info (CC-BY)",
+    "readOn": "Lees op {site} (teks met kopiereg)",
+    "listen": {
+      "chapter": "Luister na hierdie hoofstuk",
+      "families": {
+        "pentateuch": "Pentateug",
+        "historical": "Geskiedenisboeke",
+        "poetic": "Poëtiese boeke",
+        "prophets": "Profete",
+        "gospels": "Evangelies",
+        "apostolic": "Handelinge en Briewe",
+        "revelation": "Openbaring"
+      },
+      "back15": "15 sekondes terug",
+      "forward15": "15 sekondes vorentoe",
+      "previousChapter": "Vorige hoofstuk",
+      "nextChapter": "Volgende hoofstuk",
+      "play": "Speel",
+      "pause": "Onderbreek",
+      "creditHint": "Maak die Trésorsonore-webwerf oop",
+      "progress": "Vordering van die hoofstuk",
+      "progressValue": "{position} van {duration}",
+      "minutes": "{m} min {s} s",
+      "hours": "{h} u {m} min {s} s",
+      "cover": "{book} {chapter}",
+      "collapse": "Vou toe",
+      "more": "Meer opsies",
+      "share": "Deel",
+      "shared": "{reference} · Trésorsonore",
+      "choose": "Kies die boek en hoofstuk",
+      "source": "LSG · Trésorsonore",
+      "sourceVoice": "LSG · Slegs stem",
+      "variants": "Opname",
+      "variantMain": "Hoofweergawe",
+      "variantVoice": "Slegs stem",
+      "read": "Lees",
+      "voiceChip": "Trésorsonore",
+      "voiceInfo": "Die Trésorsonore-stem lees die Louis Segond 1910.",
+      "music": "Agtergrondmusiek",
+      "noMusic": "Geen musiek",
+      "musicLow": "Sag",
+      "musicMedium": "Medium",
+      "musicHigh": "Hard",
+      "previousMusic": "Vorige musiek",
+      "nextMusic": "Volgende musiek",
+      "musicLevel": "Musiekvolume",
+      "speedShort": "×{speed}",
+      "speed": "Spoed ×{speed}",
+      "repeat": "Herhaal die hoofstuk",
+      "sleepTimer": "Slaaptydhouer",
+      "sleepIn(plural, param=n)": {
+        "one": "Oor {n} min",
+        "other": "Oor {n} min"
+      },
+      "sleepAtEnd": "Einde van die hoofstuk",
+      "sleepOff": "Kanselleer",
+      "sleepUntil": "Stop om {time}",
+      "sleepAfterThis": "Stop aan die einde van die hoofstuk",
+      "offline": "Geen netwerk nie",
+      "offlineText": "Hierdie hoofstuk is nog nie op jou foon nie.",
+      "phoneVoice": "Luister met die foon se stem",
+      "fromStart": "Trésorsonore lees die hoofstuk van die begin af.",
+      "fromChapter": "Luister na die hoofstuk",
+      "stopMusic": "Stop die musiek",
+      "open": "Maak die speler oop",
+      "pill": "Luister en hoofstukke",
+      "titleShort": "{place} · {version}",
+      "downloadBook": "Laai die boek af",
+      "downloadAsk": "Laai {book} ({size}) af?",
+      "downloadText": "Om sonder netwerk te luister. Jy kan dit verwyder in Instellings › Berging.",
+      "download": "Laai af",
+      "downloading": "Laai tans die boek af · {percent}",
+      "cancelDownload": "Kanselleer die aflaai",
+      "downloaded": "{book} is op jou foon.",
+      "downloadStopped": "Aflaai gestop. Die voltooide hoofstukke bly op jou foon; jy kan hervat.",
+      "sizeMb": "{n} MB",
+      "storage": {
+        "title": "Afgelaaide oudio-Bybel",
+        "empty": "Geen boek afgelaai nie",
+        "emptyText": "Laai 'n boek af vanaf die luisterskerm (⋯) om dit sonder netwerk te hoor.",
+        "total": "Totaal: {size}",
+        "row": "{book} · {size}",
+        "options": "Opsies vir {book}",
+        "delete": "Vee uit",
+        "deleteAsk": "Vee {book} uit?",
+        "deleteText": "Jy kan dit weer aflaai.",
+        "resume": "Hervat",
+        "partial": "Nie heeltemal afgelaai nie"
+      }
+    },
+    "listeningAt": "{place} · vers {verse}",
+    "stopListening": "Stop lees",
+    "note": "Nota",
+    "noteOpen": "Wys die nota",
+    "studyHome": {
+      "title": "Studie",
+      "eyebrow": "Bybel · {version}",
+      "edit": "Wysig",
+      "done": "Klaar",
+      "editHint": "Tik op die oog om 'n afdeling te versteek of terug te bring.",
+      "hidden": "Versteekte afdelings: {n}",
+      "hide": "Versteek “{section}”",
+      "show": "Wys “{section}”",
+      "back": "Terug na Studie",
+      "resume": "Gaan voort met jou lees",
+      "read": "Lees",
+      "listen": "Luister",
+      "library": "My biblioteek",
+      "highlights": "Gemerkte verse",
+      "favorites": "Gunstelinge",
+      "tags": "Etikette",
+      "toReview": "Om te hersien",
+      "plan": "My plan",
+      "planStart": "Begin 'n leesplan",
+      "planStartText": "Die Bybel teen jou pas, elke dag.",
+      "planToday": "Vandag: {reading}",
+      "planDone": "Vandag se lees gedoen",
+      "explore": "Gaan dieper",
+      "search": "Soek",
+      "searchText": "'n Gedeelte of woorde",
+      "concordance": "Konkordansie",
+      "concordanceText": "'n Woord deur die hele Bybel",
+      "meditation": "Meditasie",
+      "meditationText": "Vandag se vers, oordink",
+      "versions": "Vertalings",
+      "versionsText": "Kies jou Bybel",
+      "offline": "Sonder internet",
+      "offlineText": "Bewaar hierdie Bybel",
+      "offlineDone": "Hierdie Bybel is bewaar",
+      "listenTitle": "Luister na die Bybel",
+      "listenChapter": "Luister na {place}",
+      "listenText": "Die hoofstuk hardop gelees, dan wat volg",
+      "memory": "Memoriseer",
+      "memoryDue": "Om vandag te hersien: {n}",
+      "memoryUpToDate": "Al jou verse is hersien.",
+      "review": "Hersien",
+      "memoryOpen": "Sien my verse"
+    },
+    "v2": {
+      "annotate": "Annoteer",
+      "study": "Bestudeer",
+      "share": "Deel",
+      "note": "Nota",
+      "tag": "Etiket",
+      "favorite": "Gunsteling",
+      "unfavorite": "Verwyder uit gunstelinge",
+      "memorize": "Memoriseer",
+      "copy": "Kopieer",
+      "around": "Rondom die vers",
+      "compare": "Vergelyk",
+      "references": "Verwysings",
+      "concordance": "Konkordansie",
+      "image": "Beeld",
+      "text": "Teks",
+      "link": "Skakel",
+      "listenFrom": "Luister van hier af",
+      "seeNote": "Sien die nota",
+      "seeTags": "Sien die etikette",
+      "tabs": "Wat jy met hierdie verse doen",
+      "editor": {
+        "title": "My nota",
+        "hint": "Skryf wat hierdie gedeelte vir jou sê…",
+        "saved": "Nota gestoor",
+        "deleted": "Nota uitgevee",
+        "saveFailed": "Die nota kon nie gestoor word nie. Probeer weer.",
+        "delete": "Vee nota uit",
+        "deleteTitle": "Vee hierdie nota uit?",
+        "deleteText": "Dit sal van jou foon uitgevee word.",
+        "draftTitle": "Behou die konsep?",
+        "saveDraft": "Stoor",
+        "discard": "Verlaat sonder om te stoor",
+        "keepWriting": "Skryf voort",
+        "more": "Meer opsies",
+        "quoteOffline": "Die teks van die gedeelte is nie sonder internet beskikbaar nie.",
+        "invalidLink": "Hierdie skakel lei na geen gedeelte nie.",
+        "deleteFailed": "Die nota kon nie uitgevee word nie. Probeer weer."
+      },
+      "compareSheet": {
+        "title": "Vergelyk · {passage}",
+        "choose": "Kies vertalings",
+        "chooseTitle": "Vertalings om te vergelyk",
+        "textOf": "Teks van {version}",
+        "download": "Laai af",
+        "downloadTip": "Laai {version} af",
+        "offline": "Nog nie op jou foon nie.",
+        "error": "Hierdie teks kon nie gelaai word nie.",
+        "retry": "Probeer weer",
+        "none": "Kies vertalings om te vergelyk.",
+        "empty": "Hierdie gedeelte is nie in hierdie vertaling nie.",
+        "open": "Lees in {version}"
+      },
+      "tags": {
+        "title": "Etikette",
+        "newTag": "Nuwe etiket",
+        "add": "Voeg by",
+        "empty": "Nog geen etikette nie. Tik op 'n vers, dan Etiket.",
+        "noVerses": "Geen verse met hierdie etiket nie.",
+        "rename": "Hernoem",
+        "renameTitle": "Hernoem die etiket",
+        "delete": "Vee uit",
+        "deleteTitle": "Vee hierdie etiket uit?",
+        "deleteText": "Die verse verloor net die etiket.",
+        "more": "Opsies vir etiket {name}",
+        "mergeTitle": "Voeg twee etikette saam?",
+        "mergeText": "\"{name}\" bestaan reeds. Die verse van albei etikette sal saamgevoeg word.",
+        "merge": "Voeg saam",
+        "offline": "Teks nie sonder internet beskikbaar nie"
+      },
+      "aroundPage": {
+        "title": "Rondom {passage}",
+        "readWhole": "Lees die hele hoofstuk",
+        "versions": "In ander vertalings",
+        "noteHintVerse": "Skryf wat hierdie vers vir jou sê…",
+        "noteHintPassage": "Skryf wat hierdie gedeelte vir jou sê…",
+        "tags": "My etikette",
+        "seeAll(plural, param=n)": {
+          "one": "Sien {n} verwysing",
+          "other": "Sien al {n} verwysings"
+        },
+        "review": "Hersien",
+        "learn": "Leer uit jou kop"
+      }
+    }
+  },
+  "profilePhoto": {
+    "title": "Profielfoto",
+    "add": "Voeg 'n profielfoto by",
+    "change": "Verander die profielfoto",
+    "seenBy": "Ander lede sien dit waar jou naam ook al verskyn.",
+    "camera": "Neem 'n foto",
+    "gallery": "Kies uit die galery",
+    "remove": "Verwyder die foto",
+    "cropTitle": "Sny jou foto uit",
+    "cropHint": "Skuif en vergroot die foto met jou vingers.",
+    "use": "Gebruik hierdie foto",
+    "unreadable": "Hierdie beeld kan nie oopgemaak word nie. Kies 'n ander een.",
+    "saved": "Jou profielfoto is gestoor.",
+    "removed": "Jou profielfoto is verwyder."
+  },
+  "disciples": {
+    "title": "My dissipels",
+    "empty": "Nog geen dissipel nie",
+    "emptyText": "Wanneer 'n lid jou as hul dissipelmaker of as 'n owerheid kies en jy die versoek aanvaar, verskyn hulle hier.",
+    "count(plural, param=n)": {
+      "one": "{n} dissipel",
+      "other": "{n} dissipels"
+    },
+    "notShared": "Deel nie hul verslae nie",
+    "roleMaker": "Jy is hul dissipelmaker",
+    "roleAuthority": "Jy is een van hul owerhede",
+    "dayGoals": "Doelwitte {percent} %",
+    "dayItems": "{filled} van {total} items · {percent} %",
+    "older": "Sien die vorige 30 dae",
+    "noReports": "Geen verslag in hierdie tydperk nie.",
+    "searchHint": "Naam of gebruikersnaam",
+    "noMatch": "Geen dissipel stem ooreen met “{search}” nie.",
+    "filter": "Filtreer volgens datum",
+    "filterPick": "Kies 'n tydperk",
+    "filterTooLong": "Kies hoogstens 92 dae.",
+    "filterClear": "Maak die filter skoon",
+    "overdueTitle": "Om te herinner · {n}",
+    "upToDateTitle": "Almal is op datum",
+    "upToDate": "Al jou dissipels het onlangs hul verslag ingevul.",
+    "daysShort": "{n} d",
+    "never": "Nog geen verslag nie",
+    "since": "Niks vir {days}",
+    "remind": "Herinner",
+    "reminded": "Herinner",
+    "remindAll": "Herinner almal",
+    "remindSent": "Herinnerings gestuur: {n}",
+    "remindNone": "Vandag reeds herinner.",
+    "showAll": "Sien die ander {n}",
+    "showLess": "Sien minder",
+    "overdueHidden": "{n} deel nie hul verslae nie: niks is van hulle bekend nie.",
+    "toSee": "Om na te kyk",
+    "lastToday": "Verslag vandag ingevul",
+    "lastYesterday": "Verslag gister ingevul",
+    "lastAgo(plural, param=n)": {
+      "one": "Laaste verslag {n} dag gelede",
+      "other": "Laaste verslag {n} dae gelede"
+    },
+    "presence(plural, param=n)": {
+      "zero": "Geen dag ingevul in die laaste 14 nie",
+      "one": "{n} dag ingevul in die laaste 14",
+      "other": "{n} dae ingevul in die laaste 14"
+    },
+    "threshold": "Geen verslag vir",
+    "thresholdLabel": "Geen verslag vir {days}",
+    "thresholdDays(plural, param=n)": {
+      "one": "{n} dag",
+      "other": "{n} dae"
+    },
+    "monthTitle": "Laaste 30 dae",
+    "filledOf30(plural, param=n)": {
+      "zero": "Geen dag ingevul uit 30 nie",
+      "one": "{n} dag ingevul uit 30",
+      "other": "{n} dae ingevul uit 30"
+    },
+    "streakDays(plural, param=n)": {
+      "one": "{n}-dag-reeks",
+      "other": "{n}-dae-reeks"
+    },
+    "withGoals": "{items} · doelwitte {percent} %",
+    "noReportDay": "{date} · geen verslag",
+    "noReportDays(plural, param=n)": {
+      "one": "{n} dag sonder verslag",
+      "other": "{n} dae sonder verslag"
+    },
+    "finances": {
+      "title": "Finansies van die maand",
+      "commitments": "Verbintenisse: {list}",
+      "budget": "begroting",
+      "tithe": "tiende",
+      "offering": "offergawe",
+      "separator": ", "
+    }
+  },
+  "weekStory": {
+    "title": "Jou week met God",
+    "range": "{from} tot {to}",
+    "intro": "Kyk terug op wat jy hierdie week saam met die Here beleef het.",
+    "tapHint": "Tik regs om aan te gaan, links om terug te gaan.",
+    "faithfulLead": "Jy was getrou",
+    "emptyLead": "'n Nuwe week wag vir jou",
+    "days(plural, param=n)": {
+      "one": "{n} dag\nuit {total}",
+      "other": "{n} dae\nuit {total}"
+    },
+    "streak(plural, param=n)": {
+      "one": "{n} dag aaneen",
+      "other": "{n} dae aaneen"
+    },
+    "streakRecord(plural, param=n)": {
+      "one": "{n} dag aaneen: jou rekord!",
+      "other": "{n} dae aaneen: jou rekord!"
+    },
+    "emptyText": "Vul elke dag jou verslag in: jou volgende week sal hier geskryf word.",
+    "prayerLead": "Jy het gebid",
+    "retreats(plural, param=n)": {
+      "one": "{n} retraite",
+      "other": "{n} retraites"
+    },
+    "retreatsTime": "van 15 minute · {time} met die Here",
+    "faithfulMoment(plural, param=n)": {
+      "one": "Jou getrouste tyd: {moment} ({n} keer)",
+      "other": "Jou getrouste tyd: {moment} ({n} keer)"
+    },
+    "noRetreat": "Geen retraite hierdie week nie",
+    "noRetreatText": "Die middagretraite wag vir jou: 15 minute met die Here.",
+    "goalsLead": "Jou doelwitte",
+    "goalsReached": "gemiddeld bereik",
+    "bestDay": "Jou beste dag: {day} · {percent}",
+    "summaryTitle": "My week met God",
+    "statDays": "dae ingevul",
+    "statStreak(plural, param=n)": {
+      "one": "dag aaneen",
+      "other": "dae aaneen"
+    },
+    "statRetreats(plural, param=n)": {
+      "one": "retraite",
+      "other": "retraites"
+    },
+    "statGoals": "van doelwitte",
+    "share": "Deel my week",
+    "homeText": "Jou getrouheid, jou gebed en jou doelwitte hierdie week.",
+    "open": "Sien my week",
+    "notificationTitle": "Jou week met God is gereed",
+    "notificationBody": "Kyk terug op jou getrouheid hierdie week en deel dit.",
+    "channel": "Jou week met God",
+    "thisWeek": "Hierdie week",
+    "pastWeeks": "Vorige weke",
+    "weekOf": "Week van {date}",
+    "page": "{current} van {total}"
+  },
+  "yearStory": {
+    "title": "Jou jaar met God",
+    "since": "Sedert {date}",
+    "intro": "Kyk terug op alles wat jy hierdie jaar saam met die Here beleef het.",
+    "tapHint": "Tik regs om aan te gaan, links om terug te gaan.",
+    "page": "{current} van {total}",
+    "faithfulLead": "Jy was getrou",
+    "days(plural, param=n)": {
+      "one": "{n} dag\nuit {total}",
+      "other": "{n} dae\nuit {total}"
+    },
+    "bestStreak(plural, param=n)": {
+      "one": "Jou langste reeks: {n} dag",
+      "other": "Jou langste reeks: {n} dae aaneen"
+    },
+    "faithfulMonth(plural, param=n)": {
+      "one": "Jou getrouste maand: {month} ({n} dag)",
+      "other": "Jou getrouste maand: {month} ({n} dae)"
+    },
+    "prayerLead": "Jy het gebid",
+    "retreats(plural, param=n)": {
+      "one": "{n} retraite",
+      "other": "{n} retraites"
+    },
+    "retreatsTime": "van 15 minute · {time} met die Here",
+    "prayerAlone": "{time} persoonlike gebed",
+    "prayerAloneText": "persoonlike gebed saam met die Here",
+    "faithfulMoment(plural, param=n)": {
+      "one": "Jou getrouste tyd: {moment} ({n} keer)",
+      "other": "Jou getrouste tyd: {moment} ({n} keer)"
+    },
+    "wordLead": "Jy het die Woord gelees",
+    "memoryLead": "Jy het die Woord in jou hart weggebêre",
+    "chapters(plural, param=n)": {
+      "one": "{n} hoofstuk",
+      "other": "{n} hoofstukke"
+    },
+    "bibleShare": "{percent} van die Bybel",
+    "wholeBible": "So veel as die hele Bybel!",
+    "versesKnown(plural, param=n)": {
+      "one": "vers uit jou kop geleer",
+      "other": "verse uit jou kop geleer"
+    },
+    "versesLearning(plural, param=n)": {
+      "one": "vers word gememoriseer",
+      "other": "verse word gememoriseer"
+    },
+    "fastLead": "Jy het gevas",
+    "fastDays(plural, param=n)": {
+      "one": "{n} dag",
+      "other": "{n} dae"
+    },
+    "fastText": "van vas voor die Here",
+    "fullFasts(plural, param=n)": {
+      "one": "dag van volle vas",
+      "other": "dae van volle vas"
+    },
+    "partialFasts(plural, param=n)": {
+      "one": "dag van gedeeltelike vas",
+      "other": "dae van gedeeltelike vas"
+    },
+    "goalsLead": "Jou doelwitte",
+    "goalsReached": "gemiddeld bereik",
+    "bestMonth": "Jou beste maand: {month} · {percent}",
+    "yearWordLead": "Jou woord van die jaar",
+    "yearWords": {
+      "faithfulness": "Getrouheid",
+      "prayer": "Gebed",
+      "word": "Die Woord",
+      "consecration": "Toewyding",
+      "perseverance": "Volharding",
+      "beginning": "'n Nuwe begin"
+    },
+    "yearWordGoals": "{percent} van jou doelwitte bereik",
+    "summaryTitle": "My jaar met God",
+    "statDays": "dae ingevul",
+    "statStreak(plural, param=n)": {
+      "one": "dag aaneen, jou rekord",
+      "other": "dae aaneen, jou rekord"
+    },
+    "statRetreats(plural, param=n)": {
+      "one": "retraite",
+      "other": "retraites"
+    },
+    "statPrayer": "persoonlike gebed",
+    "statChapters(plural, param=n)": {
+      "one": "hoofstuk gelees",
+      "other": "hoofstukke gelees"
+    },
+    "statFasts(plural, param=n)": {
+      "one": "dag van vas",
+      "other": "dae van vas"
+    },
+    "statGoals": "van doelwitte",
+    "emptyText": "Vul elke dag jou verslag in: jou jaar sal hier geskryf word.",
+    "share": "Deel my jaar",
+    "homeText": "Jou getrouheid, jou gebed, die Woord: kyk terug op alles wat jy in {year} saam met God beleef het.",
+    "open": "Sien my jaar",
+    "notificationTitle": "Jou jaar met God is gereed",
+    "notificationBody": "Kyk terug op alles wat jy in {year} saam met die Here beleef het, en deel dit.",
+    "channel": "Jou jaar met God",
+    "moreTitle": "My jaar met God",
+    "moreSoFar": "{year} tot dusver",
+    "moreDone": "Die hele {year}"
+  },
+  "seekFirst": {
+    "title": "Soek God eerste",
+    "verse": "Maar soek eers die koninkryk van God en sy geregtigheid, en al hierdie dinge sal vir julle bygevoeg word.",
+    "verseRef": "Matteus 6:33",
+    "intro": "Elke dag bly die toepe wat jy kies toe totdat jou daaglikse verslag gestoor is. Begin jou dag met God; die res volg.",
+    "enable": "Skakel aan",
+    "apps": "Toepe om toe te hou",
+    "appsNone": "Geen toep gekies nie",
+    "appCount(plural, param=n)": {
+      "one": "{n} toep",
+      "other": "{n} toepe"
+    },
+    "categoryCount(plural, param=n)": {
+      "one": "{n} kategorie",
+      "other": "{n} kategorieë"
+    },
+    "siteCount(plural, param=n)": {
+      "one": "{n} webwerf",
+      "other": "{n} webwerwe"
+    },
+    "start": "Toe vanaf",
+    "pauses": "Pouses van 5 minute",
+    "pausesText": "3 per dag, vir 'n noodgeval",
+    "pausesLeft(plural, param=n)": {
+      "zero": "Geen pouse meer vandag nie",
+      "one": "{n} pouse oor vandag",
+      "other": "{n} pouses oor vandag"
+    },
+    "todayOpen": "Vandag is jou toepe oop: jy het God eerste gesoek.",
+    "todayLocked": "Jou toepe bly toe tot vandag se verslag.",
+    "todayBefore": "Jou toepe sal om {time} toemaak as jou verslag nog nie gestoor is nie.",
+    "fillReport": "Vul my verslag in",
+    "denied": "Sonder toegang tot Skermtyd kan CMFI Connect nie toepe toemaak nie. Jy kan dit toelaat in Instellings › Skermtyd.",
+    "noApps": "Kies minstens een toep om toe te hou.",
+    "unsupported": "Binnekort op hierdie foon.",
+    "moreOn": "Vanaf {time}, tot jou verslag",
+    "moreOff": "Maak toepe toe totdat jou verslag klaar is",
+    "privacy": "CMFI Connect sien nooit die toepe wat jy kies nie: jou iPhone hou dit vir homself.",
+    "shield": {
+      "title": "Soek God eerste",
+      "subtitle": "{app} bly toe tot vandag se verslag.",
+      "thisApp": "Hierdie toep",
+      "fill": "Vul my verslag in",
+      "pause": "5-min pouse ({n}/3)",
+      "notificationTitle": "Soek God eerste",
+      "notificationBody": "Tik hier om jou verslag in te vul.",
+      "serviceBody": "Jou toepe maak elke dag toe tot jou verslag."
+    },
+    "permissionsAndroid": "Om jou toepe toe te maak, het CMFI Connect twee toestemmings nodig, wat jy aanskakel in die instellings wat oopgaan: \"Gebruikstoegang\" (om te weet watter toep oop is) en \"Wys bo-oor ander toepe\" (om die Soek God eerste-skerm te wys). Niks verlaat jou foon nie.",
+    "permissionsContinue": "Gaan voort",
+    "deniedAndroid": "Sonder hierdie twee toestemmings kan CMFI Connect nie toepe toemaak nie. Jy kan dit aanskakel in Instellings › Toepe › Spesiale toegang.",
+    "privacyAndroid": "Die toepe wat jy kies, bly op jou foon: CMFI Connect stuur dit nooit nie."
+  },
+  "documents": {
+    "title": "Ons dokumente",
+    "subtitle": "Leringe, reëls, vorms…",
+    "moreSubtitle": "Die gemeenskap se biblioteek",
+    "search": "Soek 'n dokument",
+    "all": "Almal",
+    "empty": "Nog geen dokument nie. Die dokumente wat die gemeenskap publiseer, sal hier wys.",
+    "none": "Geen dokument stem met jou soektog ooreen nie.",
+    "sizeKb": "{n} KB",
+    "sizeMb": "{n} MB",
+    "pdf": "PDF",
+    "word": "Word",
+    "open": "Maak die dokument oop",
+    "download": "Laai af",
+    "share": "Deel",
+    "count(plural, param=n)": {
+      "one": "{n} dokument",
+      "other": "{n} dokumente"
+    },
+    "more": "Wys meer",
+    "admin": {
+      "title": "Bestuur dokumente",
+      "manage": "Bestuur dokumente",
+      "create": "Nuwe dokument",
+      "edit": "Wysig dokument",
+      "empty": "Nog geen dokument nie. Tik « Nuwe dokument » om een te publiseer.",
+      "file": "Lêer",
+      "pickFile": "Kies 'n PDF of 'n Word-lêer",
+      "fileHint": "Vanaf Lêers of jou foon · hoogstens 10 MB",
+      "replace": "Vervang",
+      "uploading": "Stuur tans die lêer…",
+      "tooLarge": "Hierdie lêer is te groot (hoogstens 10 MB).",
+      "fileRequired": "Kies die dokument se lêer.",
+      "general": "Die dokument",
+      "titleField": "Titel",
+      "titleHint": "Bv.: Interne reëls",
+      "titleRequired": "Gee die dokument 'n titel.",
+      "description": "Beskrywing (opsioneel)",
+      "category": "Kategorie",
+      "noCategory": "Geen",
+      "newCategory": "Nuwe kategorie",
+      "newCategoryHint": "Kategorienaam",
+      "visibility": "Publikasie",
+      "published": "Publiseer nou",
+      "publishedHint": "Lede sien dit in Ons dokumente.",
+      "notify": "Lig die lede in",
+      "notifyHint": "'n Kennisgewing wanneer dit die eerste keer gepubliseer word.",
+      "draft": "Konsep",
+      "saved": "Dokument gestoor",
+      "deleted": "Dokument uitgevee",
+      "delete": "Vee uit",
+      "deleteTitle": "Vee hierdie dokument uit?",
+      "deleteText": "Dit verdwyn vir elke lid. Dit kan nie ongedaan gemaak word nie."
+    }
+  },
+  "biblePlan": {
+    "title": "Leesplan",
+    "duration": "Lengte",
+    "months3": "3 maande",
+    "months6": "6 maande",
+    "year": "1 jaar",
+    "custom": "Ander",
+    "unitMonths(plural, param=n)": {
+      "one": "maand",
+      "other": "maande"
+    },
+    "unitYear": "jaar",
+    "days(plural, param=n)": {
+      "one": "{n} dag",
+      "other": "{n} dae"
+    },
+    "scope": "Wat jy lees",
+    "scopes(map)": {
+      "bible": "Die hele Bybel",
+      "newTestament": "Die Nuwe Testament",
+      "oldTestament": "Die Ou Testament",
+      "psalmsProverbs": "Psalms en Spreuke"
+    },
+    "chaptersShort(plural, param=n)": {
+      "one": "{n} hfst.",
+      "other": "{n} hfst."
+    },
+    "oldTestament": "Ou Testament",
+    "newTestament": "Nuwe Testament",
+    "order": "Volgorde",
+    "orders(map)": {
+      "canonical": "Boek vir boek",
+      "parallel": "OT + NT elke dag"
+    },
+    "reminder": "Daaglikse herinnering",
+    "reminderAt": "Herinneringstyd",
+    "summary": "{chapters} hoofstukke in {days} dae, ongeveer {perDay} per dag",
+    "chapterCount(plural, param=n)": {
+      "one": "{n} hoofstuk",
+      "other": "{n} hoofstukke"
+    },
+    "inDays": "in {days}",
+    "perDayAbout": "ongeveer {perDay} per dag",
+    "customDays": "Aantal dae",
+    "customDaysHint": "Van 1 tot 730 dae",
+    "endsOn": "Eindig op {date}",
+    "startsOn": "Die plan begin op {date}.",
+    "start": "Begin die plan",
+    "dayOf": "Dag {day} van {total}",
+    "today": "Vandag se lees",
+    "todayDone": "Vandag se lees is gedoen. Goed gedaan!",
+    "read": "Lees",
+    "behind(plural, param=n)": {
+      "one": "{n} dag agter",
+      "other": "{n} dae agter"
+    },
+    "catchUp": "Tik hier om die hoofstukke te sien wat jy moet inhaal.",
+    "catchUpShort": "haal in",
+    "chaptersRead": "{read} van {total} hoofstukke",
+    "late": "Agter",
+    "upcoming": "Binnekort",
+    "dayNumber": "Dag {n}",
+    "finished": "Plan voltooi! Jy het alles gelees.",
+    "stop": "Stop die plan",
+    "stopTitle": "Stop hierdie plan?",
+    "stopText": "Jou vordering in hierdie plan sal uitgevee word. Die hoofstukke wat in jou verslae getel is, bly daar.",
+    "reminderTitle": "Vandag se lees",
+    "reminderChannel": "Leesplan",
+    "homeTitle": "Vandag se lees",
+    "check": "Merk {chapter} as gelees",
+    "uncheck": "{chapter}: gelees",
+    "listen": "Luister na vandag se lees"
+  },
+  "teachings": {
+    "title": "Leringe",
+    "subtitle": "Hoor die Woord waar jy ook al is",
+    "search": "Soek 'n boodskap, 'n spreker…",
+    "all": "Almal",
+    "downloadedChip": "Afgelaai",
+    "count(plural, param=n)": {
+      "one": "{n} boodskap",
+      "other": "{n} boodskappe"
+    },
+    "empty": "Nog geen leringe nie.",
+    "none": "Geen lering stem ooreen nie.",
+    "noneDownloaded": "Geen boodskap afgelaai nie. Tik op 'n boodskap se wolk om sonder netwerk te luister.",
+    "more": "Sien meer",
+    "offline": "Geen netwerk nie: hier is die boodskappe wat op jou foon bewaar word.",
+    "play": "Luister",
+    "pause": "Onderbreek",
+    "heard": "Gehoor",
+    "download": "Laai af om sonder internet te luister",
+    "downloaded": "Op jou foon bewaar",
+    "removed": "Van die foon verwyder",
+    "cancelDownload": "Stop die aflaai",
+    "removeDownload": "Verwyder van die foon",
+    "share": "Deel",
+    "back15": "15 sekondes terug",
+    "forward15": "15 sekondes vorentoe",
+    "speed": "Spoed {speed}",
+    "recordedOn": "Boodskap van {date}",
+    "moreSubtitle": "Preke en leringe om na te luister",
+    "closePlayer": "Maak die speler toe",
+    "downloadPremium": "Laai af met Premium",
+    "filters": "Filters",
+    "filtersTitle": "Beperk die lys",
+    "speakerLabel": "Spreker",
+    "allSpeakers": "Alle sprekers",
+    "yearLabel": "Jaar",
+    "allYears": "Alle jare",
+    "editionLabel": "Uitgawe",
+    "allEditions": "Alle uitgawes",
+    "dayLabel": "Dag",
+    "allDays": "Alle dae",
+    "dayChip(n)": "Dag {n}",
+    "clearFilters": "Maak alles skoon",
+    "showResults": "Wys",
+    "dayMessage": "Dag {day}, boodskap {n}",
+    "minutes": "{n} min",
+    "hoursMinutes": "{h} u {m}",
+    "left": "{time} oor",
+    "fresh": "Nuut",
+    "nowPlaying": "Speel tans",
+    "resume": "Hervat",
+    "editions": "Uitgawes",
+    "allOfCategory": "Alle boodskappe",
+    "backToShelves": "Terug na die afdelings van {name}",
+    "shelvesCount(plural, param=n)": {
+      "one": "{n} afdeling",
+      "other": "{n} afdelings"
+    },
+    "editionsCount(plural, param=n)": {
+      "one": "{n} uitgawe",
+      "other": "{n} uitgawes"
+    },
+    "allOfShelves(plural, param=n)": {
+      "one": "Sien die boodskap van {name}",
+      "other": "Sien al {n} boodskappe van {name}"
+    },
+    "outsideEdition(plural, param=n)": {
+      "one": "1 boodskap meer, buite hierdie uitgawe",
+      "other": "{n} boodskappe meer, buite hierdie uitgawe"
+    },
+    "batchDownload(plural, param=n)": {
+      "one": "Laai hierdie boodskap af",
+      "other": "Laai die {n} boodskappe af"
+    },
+    "batchRest(plural, param=n)": {
+      "one": "Laai die ontbrekende boodskap af",
+      "other": "Laai die {n} ontbrekende boodskappe af"
+    },
+    "batchTitle": "Op jou foon bewaar?",
+    "batchText(plural, param=n)": {
+      "one": "1 boodskap, {size}, om sonder netwerk na te luister. Wi-Fi is beter.",
+      "other": "{n} boodskappe, {size}, om sonder netwerk na te luister. Wi-Fi is beter: hulle word een na die ander afgelaai."
+    },
+    "batchConfirm": "Laai af",
+    "batchProgress(plural, param=total)": {
+      "one": "Laai tans af: {done} van {total}",
+      "other": "Laai tans af: {done} van {total}"
+    },
+    "batchStop": "Stop",
+    "batchKept(plural, param=n)": {
+      "one": "Hierdie boodskap is op jou foon",
+      "other": "Die {n} boodskappe is op jou foon"
+    },
+    "batchRemove": "Verwyder",
+    "batchShort": "Laai af",
+    "batchShortProgress": "{done} / {total}",
+    "batchOffline": "Geen netwerk",
+    "batchBusy": "'n Ander aflaai is aan die gang",
+    "batchRemoveTitle": "Verwyder hierdie boodskappe van jou foon?",
+    "batchRemoveText(plural, param=n)": {
+      "one": "Dit sal nie meer sonder netwerk speel nie. Jy kan dit weer aflaai.",
+      "other": "Die {n} boodskappe sal nie meer sonder netwerk speel nie. Jy kan hulle weer aflaai."
+    },
+    "sizeMb": "{n} MB",
+    "sizeGb": "{n} GB",
+    "daysCount(plural, param=n)": {
+      "one": "{n} dag",
+      "other": "{n} dae"
+    },
+    "andOthers(plural, param=n)": {
+      "one": "{name} en 1 ander",
+      "other": "{name} en {n} ander"
+    },
+    "showCount(plural, param=n)": {
+      "one": "Wys {n} boodskap",
+      "other": "Wys {n} boodskappe"
+    },
+    "searchOpen": "Soek",
+    "searchClose": "Maak die soektog toe",
+    "dayAll": "Almal",
+    "previousMessage": "Vorige boodskap",
+    "nextMessage": "Volgende boodskap",
+    "upNext": "Volgende",
+    "continuous": "Deurlopende speel",
+    "sleepTimer": "Slaaptydhouer",
+    "sleepIn": "Oor {n} min",
+    "sleepInHour": "Oor 1 uur",
+    "sleepAtEnd": "Aan die einde van hierdie boodskap",
+    "sleepOff": "Skakel die tydhouer af",
+    "sleepUntil": "Stop om {time}",
+    "sleepAfterThis": "Stop aan die einde van die boodskap",
+    "nextUnavailable": "Sonder netwerk is wat volg nie beskikbaar nie."
+  },
+  "meditation": {
+    "title": "Vandag se meditasie",
+    "history": "My meditasies",
+    "questions": [
+      "Wat sê hierdie teks vir my oor God?",
+      "'n Belofte, 'n bevel, 'n sonde om te laat staan?",
+      "Wat ek vir vandag bewaar"
+    ],
+    "answerHint": "Jou antwoord (opsioneel)",
+    "finish": "Voltooi my meditasie",
+    "done": "Meditasie gedoen · {time}",
+    "doneShort": "Klaar",
+    "undo": "Maak ongedaan",
+    "counted": "By jou verslag gevoeg",
+    "kept": "Meditasie bewaar",
+    "undone": "Uit jou verslag verwyder",
+    "empty": "Jou meditasies sal hier verskyn.",
+    "openInBible": "Maak oop in die Bybel"
+  },
+  "memorize": {
+    "title": "Memorisering",
+    "subtitle": "Bêre die Woord in jou hart",
+    "toReview": "Om te hersien",
+    "learning": "Besig om te leer",
+    "known": "Geken",
+    "reviewCount(plural, param=n)": {
+      "one": "Hersien {n} vers",
+      "other": "Hersien {n} verse"
+    },
+    "nothingDue": "Niks om vandag te hersien nie.",
+    "nextOn": "Volgende hersiening: {date}.",
+    "tomorrow": "môre",
+    "reminder": "Hersieningsherinnering",
+    "reminderAt": "Herinneringstyd",
+    "myVerses": "My verse",
+    "howToAdd": "Om een by te voeg: tik in die Bybel op 'n vers, dan op die brein in die balk.",
+    "empty": "Nog geen vers om te memoriseer nie.",
+    "openBible": "Maak die Bybel oop",
+    "late": "Agter",
+    "today": "Vandag",
+    "dueIn(plural, param=n)": {
+      "one": "Oor {n} dag",
+      "other": "Oor {n} dae"
+    },
+    "stages(map)": {
+      "fresh": "Nuut",
+      "learning": "Besig om te leer",
+      "known": "Geken"
+    },
+    "stats": "{stage} · {lapses} keer vergeet",
+    "reviewNow": "Hersien nou",
+    "remove": "Verwyder",
+    "removeTitle": "Verwyder hierdie vers?",
+    "removeText": "Sy vordering sal uitgevee word.",
+    "removed": "Vers verwyder",
+    "progress": "{done} / {total}",
+    "show": "Wys die vers",
+    "hints(map)": {
+      "full": "Teks",
+      "gaps": "Gapings",
+      "initials": "Beginletters",
+      "none": "Geen"
+    },
+    "recite": "Sê die vers op, kontroleer dan.",
+    "grades(map)": {
+      "again": "Weer",
+      "hard": "Moeilik",
+      "good": "Goed",
+      "easy": "Maklik"
+    },
+    "now": "Dadelik",
+    "later(plural, param=n)": {
+      "one": "{n} dag",
+      "other": "{n} dae"
+    },
+    "doneTitle": "Hersienings klaar!",
+    "doneText(plural, param=n)": {
+      "one": "Jy het {n} vers hersien. Mag die Woord in jou woon!",
+      "other": "Jy het {n} verse hersien. Mag die Woord in jou woon!"
+    },
+    "back": "Terug",
+    "reminderTitle": "Jou verse om te hersien",
+    "reminderBody(plural, param=n)": {
+      "one": "{n} vers wag vandag vir jou.",
+      "other": "{n} verse wag vandag vir jou."
+    },
+    "reminderChannel": "Memorisering",
+    "homeTitle": "Verse om te hersien",
+    "homeText(plural, param=n)": {
+      "one": "{n} vers wag",
+      "other": "{n} verse wag"
+    },
+    "menu": "Memoriseer verse",
+    "memorize": "Memoriseer",
+    "added": "By jou verse om te memoriseer gevoeg",
+    "already": "Hierdie gedeelte is reeds in jou verse"
+  },
+  "souls": {
+    "title": "Siele-opvolg",
+    "subtitle": "\"Hy wat siele wen, is wys.\" Spreuke 11:30",
+    "search": "Soek 'n persoon…",
+    "people": "Mense",
+    "received": "Het Jesus aangeneem",
+    "toContact": "Om te kontak",
+    "all": "Almal",
+    "stages(map)": {
+      "met": "Ontmoet",
+      "interested": "Belangstellend",
+      "received": "Het Jesus aangeneem",
+      "followUp": "Word gevestig",
+      "church": "Kom kerk toe",
+      "baptized": "Gedoop"
+    },
+    "contactSection": "Om weer te kontak",
+    "everyone": "Almal",
+    "contactToday": "Kontak vandag",
+    "contactLate(plural, param=n)": {
+      "one": "{n} dag agter",
+      "other": "{n} dae agter"
+    },
+    "contactOn": "Volgende kontak op {date}",
+    "empty": "Teken hier die mense aan met wie jy die Evangelie deel: bid vir hulle en volg hulle na die kerk.",
+    "none": "Niemand stem ooreen nie.",
+    "add": "Voeg by",
+    "addTitle": "Nuwe persoon",
+    "editTitle": "Wysig",
+    "name": "Naam",
+    "nameRequired": "Skryf hul naam.",
+    "phone": "Foon",
+    "place": "Waar jy hulle ontmoet het",
+    "metOn": "Ontmoet op",
+    "stage": "Waar is hierdie persoon?",
+    "firstNote": "'n Nota (opsioneel)",
+    "noteHint": "Wat gesê is, gebedsversoeke…",
+    "save": "Stoor",
+    "saved": "Gestoor",
+    "call": "Bel",
+    "whatsApp": "WhatsApp",
+    "sms": "Sms",
+    "edit": "Wysig",
+    "delete": "Vee uit",
+    "deleteTitle": "Vee {name} uit?",
+    "deleteText": "Hul notas sal uitgevee word.",
+    "deleted": "Uitgevee",
+    "nextContact": "Volgende kontak",
+    "plan": "Beplan 'n herinnering",
+    "change": "Verander die datum",
+    "clear": "Verwyder die herinnering",
+    "noContact": "Geen herinnering beplan nie",
+    "metAt": "Ontmoet op {date}",
+    "notes": "Notas",
+    "addNote": "Voeg die nota by",
+    "noNotes": "Nog geen notas nie.",
+    "deleteNote": "Vee die nota uit",
+    "export": "Voer uit (sigblad)",
+    "csv": {
+      "name": "Naam",
+      "phone": "Foon",
+      "place": "Plek",
+      "metOn": "Ontmoet op",
+      "stage": "Stadium",
+      "next": "Volgende kontak",
+      "notes": "Notas"
+    },
+    "lock": "Sluit met {method}",
+    "lockedTitle": "Jou siele-opvolg is gesluit",
+    "unlock": "Ontsluit",
+    "unlockReason": "Maak jou siele-opvolg oop",
+    "privacy": "Hierdie inligting word in jou rekening bewaar, net vir jou: niemand anders sien dit nie, ook nie jou geestelike leiers nie.",
+    "reminderTitle": "Siele-opvolg",
+    "reminderBody(plural, param=n)": {
+      "one": "{n} persoon om vandag te kontak.",
+      "other": "{n} mense om vandag te kontak."
+    },
+    "reminderChannel": "Siele-opvolg",
+    "moreSubtitle": "Die mense met wie jy die Evangelie deel",
+    "prayToday": "Bid vandag vir",
+    "prayerReminder": "Herinner my elke oggend",
+    "prayerReminderAt": "Gebedsherinneringstyd",
+    "prayerTitle": "Bid vir 'n siel",
+    "prayerBody": "Neem 'n oomblik om vir vandag se persoon te bid.",
+    "prayerChannel": "Gebed vir siele"
+  },
+  "finances": {
+    "reminderTitle": "Jou finansiële oorsig",
+    "reminderBody": "Die maand loop ten einde: neem twee minute om dit voor God te hersien.",
+    "reminderChannel": "Maandelikse finansiële oorsig",
+    "title": "My finansies",
+    "moreSubtitle": "Tiende, begroting, spaargeld en skuld",
+    "stepOf": "Stap {n} van {total}",
+    "next": "Volgende",
+    "commit": "Ek verbind my",
+    "committed": "Jou verbintenisse is gestoor. Mag God jou versterk!",
+    "stepGive": "Gee aan God",
+    "giveIntro": "Ek gee aan God terug wat aan Hom behoort, uit al my inkomste.",
+    "tithe": "Ek gee die tiende",
+    "titheHint": "10% van al my inkomste",
+    "offering": "Ek voeg 'n offergawe by",
+    "offeringHint": "Bo en behalwe die tiende, soos God dit op my hart lê",
+    "verseGive": "“Bring die hele tiende na die skathuis… en beproef My tog hierin, sê die HERE van die leërskare.”",
+    "verseGiveRef": "Maleagi 3:10",
+    "stepSave": "Spaargeld",
+    "saveIntro": "Ek sit 'n deel van elke inkomste opsy.",
+    "hasSavings": "Ek het reeds spaargeld",
+    "savingsStart": "Bedrag vandag gespaar",
+    "savingsTarget": "Deel van my inkomste om te spaar",
+    "noTarget": "Nog nie",
+    "verseSave": "“'n Kosbare skat en olie is in die woning van die wyse, maar 'n dwase mens verkwis dit.”",
+    "verseSaveRef": "Spreuke 21:20",
+    "stepDebts": "Skuld",
+    "debtsIntro": "Ek kom uit die skuld, een na die ander, die kleinste eerste.",
+    "inDebt": "Ek het tans skuld",
+    "verseDebts": "“Wees niemand iets skuldig nie, behalwe om mekaar lief te hê.”",
+    "verseDebtsRef": "Romeine 13:8",
+    "stepBudget": "Begroting en geldeenheid",
+    "budgetIntro": "Elke maand beplan ek wat ek gaan uitgee, koevert vir koevert.",
+    "budget": "Ek hou elke maand 'n begroting",
+    "currency": "Geldeenheid",
+    "currencyHint": "Dit kan nie meer verander sodra jou eerste bedrae aangeteken is nie.",
+    "invalidAmount": "Voer 'n geldige bedrag in.",
+    "envelopes": {
+      "housing": "Behuising",
+      "food": "Kos",
+      "transport": "Vervoer",
+      "health": "Gesondheid",
+      "family": "Gesin",
+      "education": "Onderwys",
+      "other": "Ander",
+      "utilities": "Rekeninge",
+      "leisure": "Uitstappies"
+    },
+    "percent": "{n}%",
+    "income": "Inkomste",
+    "titheDue": "Tiende verskuldig hierdie maand",
+    "titheAhead": "Tiende: vooruit",
+    "titheGiven": "Tiende gegee",
+    "offeringGiven": "Offergawe",
+    "faithful": "Getrou in die tiende",
+    "left": "{amount} oor",
+    "over": "{amount} oor die perk",
+    "plannedTitle": "Beplan vir “{name}”",
+    "plannedLabel": "Bedrag beplan hierdie maand",
+    "addEnvelope": "Voeg 'n koevert by",
+    "envelopeName": "Naam van die koevert",
+    "savingsTitle": "Spaargeld",
+    "savedThisMonth": "{percent} van jou inkomste hierdie maand",
+    "savingsGoal": "Doelwit: {percent}",
+    "savingsBalance": "Totaal gespaar",
+    "entriesTitle": "Inskrywings",
+    "noEntries": "Geen inskrywings hierdie maand nie. Tik op + om 'n inkomste, 'n tiende of 'n uitgawe aan te teken.",
+    "addEntry": "Teken 'n inskrywing aan",
+    "editEntry": "Wysig die inskrywing",
+    "amount": "Bedrag",
+    "day": "Dag",
+    "envelope": "Koevert",
+    "note": "Nota (opsioneel)",
+    "deleteEntry": "Vee uit",
+    "deleteConfirm": "Vee hierdie inskrywing uit?",
+    "deleted": "Inskrywing uitgevee",
+    "added": "Aangeteken!",
+    "hide": "Versteek bedrae",
+    "show": "Wys bedrae",
+    "lock": "Sluit met {method}",
+    "lockedTitle": "Jou finansies is gesluit",
+    "unlock": "Ontsluit",
+    "unlockReason": "Maak jou finansies oop",
+    "reminder": "Herinnering vir die maandeinde-oorsig",
+    "commitments": "My verbintenisse",
+    "previousMonth": "Vorige maand",
+    "nextMonth": "Volgende maand",
+    "noEnvelope": "Voeg eers 'n koevert by.",
+    "kinds": {
+      "income": "Inkomste",
+      "tithe": "Tiende",
+      "offering": "Offergawe",
+      "expense": "Uitgawe",
+      "saving": "Spaargeld",
+      "withdrawal": "Onttrekking"
+    },
+    "debtsTitle": "Skuld",
+    "debtsLeft": "Nog terug te betaal",
+    "nextDebt": "Volgende om terug te betaal: {name}",
+    "noDebts": "Geen skuld aangeteken nie. Mag God jou vry hou!",
+    "addDebt": "Voeg 'n skuld by",
+    "editDebt": "Wysig die skuld",
+    "creditor": "Verskuldig aan",
+    "debtAmount": "Bedrag geleen",
+    "startedOn": "Sedert",
+    "dueOn": "Terugbetaal voor",
+    "noDueOn": "Geen datum",
+    "debtNote": "Nota (opsioneel)",
+    "deleteDebt": "Vee die skuld uit",
+    "deleteDebtConfirm": "Vee hierdie skuld en sy terugbetalings uit?",
+    "debtSaved": "Skuld gestoor",
+    "pay": "Teken 'n terugbetaling aan",
+    "payTitle": "Terugbetaling aan {name}",
+    "payLabel": "Bedrag terugbetaal",
+    "paid": "{paid} van {amount} terugbetaal",
+    "debtLeft": "{amount} oor",
+    "dueBy": "Voor {date}",
+    "closedDebts": "Afbetaal ({n})",
+    "debtClosed": "Skuld afbetaal! Eer aan God 🎉",
+    "tooLarge": "Dit is meer as wat nog terugbetaal moet word.",
+    "stepsTitle": "Die 6 stappe uit die skuld",
+    "stepsDone(plural, param=n)": {
+      "one": "{n} van 6 stappe",
+      "other": "{n} van 6 stappe"
+    },
+    "debtSteps": {
+      "list": "Lys al my skuld",
+      "pray": "Bid oor elkeen",
+      "repent": "Bekeer my van wat my daar gebring het",
+      "means": "Bid vir die middele om terug te betaal",
+      "plan": "Beplan die terugbetalings",
+      "repay": "Betaal een skuld na die ander terug"
+    },
+    "flowTitle": "Geld in en uit",
+    "flowIn": "In",
+    "flowOut": "Uit",
+    "flowGiven": "Aan God gegee",
+    "flowSpent": "Uitgegee",
+    "flowSaved": "Opsy gesit",
+    "flowBalance": "Oor hierdie maand",
+    "flowOver": "Meer het uitgegaan as wat ingekom het hierdie maand.",
+    "flowPlanned": "van {amount} beplan",
+    "flowPlanHint": "Jou plan sit bedrae opsy maar teken niks aan nie: tik op 'n reël van “My plan vir die maand” om aan te teken wat jy gegee, uitgegee of opsy gesit het.",
+    "flowTrend": "Onlangse maande",
+    "flowColumn": "{month}: in {incoming}, uit {outgoing}",
+    "titheDoneTitle": "Hele tiende gegee!",
+    "amen": "Amen",
+    "report": {
+      "title": "Opsomming van {month}",
+      "textTitle": "My finansiële opsomming · {month}",
+      "line": "{label}: {value}",
+      "given": "Aan God gegee",
+      "faithful": "Getrou in die tiende",
+      "offering": "Offergawe",
+      "savings": "Spaargeld",
+      "debts": "Skuld",
+      "budget": "Begroting gehou",
+      "yes": "ja",
+      "no": "nee",
+      "noIncome": "geen inkomste",
+      "noBudget": "geen begroting",
+      "savedYes": "ja ({percent})",
+      "debtsDown": "besig om te daal",
+      "debtsSame": "geen terugbetaling hierdie maand",
+      "noDebt": "geen skuld",
+      "income": "Inkomste",
+      "tithe": "Tiende",
+      "saved": "Gespaar",
+      "withAmounts": "Sluit die bedrae in",
+      "withAmountsHint": "Afgeskakel word slegs persentasies en ja of nee gedeel.",
+      "share": "Deel",
+      "asImage": "As 'n beeld",
+      "asText": "As teks",
+      "brand": "CMFI Connect · My finansies",
+      "closed(plural, param=n)": {
+        "one": "{n} afbetaal",
+        "other": "{n} afbetaal"
+      }
+    },
+    "seeReport": "Sien die maand se opsomming",
+    "wisdom": {
+      "title": "Finansiële wysheid",
+      "intro": "Beproefde beginsels uit die Bybel en van groot skrywers, in ons eie woorde: om getrou te gee, te spaar, uit die skuld te kom en goed te bestuur.",
+      "today": "Beginsel van die dag",
+      "todayLine": "Vandag: {title}",
+      "themes": {
+        "all": "Almal",
+        "heart": "Die hart",
+        "give": "Gee",
+        "save": "Spaar",
+        "spend": "Spandeer",
+        "debt": "Skuld"
+      },
+      "inspiredBy": "Geïnspireer deur {author}",
+      "inApp": "In die toep",
+      "source": "Verse: vrye vertaling",
+      "titles": [
+        "Alles behoort aan God",
+        "God eerste",
+        "Gee met blydskap",
+        "Sit opsy net ná God",
+        "'n Kussing vir die onverwagte",
+        "Klein bedrae tel op",
+        "Gee elke muntstuk 'n taak",
+        "Leef onder jou vermoë",
+        "Geen nuwe skuld nie",
+        "Die sneeubal",
+        "Tevredenheid",
+        "Verdien, spaar, gee"
+      ],
+      "texts": [
+        "Jou geld is nie joune nie; jy bestuur dit. Wat jy verdien, is deur God aan jou toevertrou, en elke uitgawe is 'n besluit wat in sy naam geneem word. Om dit sorgvuldig te bestuur, is reeds aanbidding.",
+        "Die dag wanneer die inkomste inkom, sit eers die tiende opsy, voor die huur, voor die inkopies. Wat ons eerste gee, wys op wie ons vertrou; wat ons uit die oorskiet gee, ontbreek dikwels uiteindelik.",
+        "God kyk meer na die hart as na die bedrag. R. G. LeTourneau, 'n Amerikaanse nyweraar, het uiteindelik 90% van sy inkomste gegee; hy het graag gesê dat God se graaf groter is as syne. Gee vrylik, soos jy saai.",
+        "Die eerste geheim van The Richest Man in Babylon: 'n deel van alles wat jy verdien, moet by jou bly. Ná God, sit 'n vaste deel van elke inkomste opsy voordat jy spandeer. Wat oorbly, word uitgegee; wat opsy gesit word, groei.",
+        "'n Onklaar motor, 'n siekte, 'n begrafnis: die onverwagte kom altyd. Sit stadig maar seker een maand se uitgawes opsy, dan drie. Met hierdie kussing word die onverwagte nie meer skuld nie.",
+        "“Pasop vir klein uitgawes; 'n klein lek sal 'n groot skip laat sink,” het Benjamin Franklin geskryf. Elke dag 'n koffie, 'n nuttelose intekening… en andersom, 'n klein bedraggie wat elke week opsy gesit word. Albei tel op.",
+        "Voordat die maand begin, gee elke muntstuk 'n taak: die tiende, spaargeld, behuising, kos… totdat niks sonder 'n doel oorbly nie. 'n Begroting is nie 'n tronk nie: dit is 'n besluit wat vooraf, met 'n helder kop, geneem word.",
+        "Die meeste welgestelde mense leef eenvoudiger as wat jy sou dink: hulle spandeer minder as wat hulle verdien, vir 'n lang tyd, sonder om te probeer beïndruk. Stel jou lewenstyl nie volgens ander s'n nie, maar volgens wat jy ontvang het.",
+        "Die lener werk vir die uitlener. Begin deur geen skuld meer by te voeg nie: geen nuwe lening nie, geen aankoop om later te betaal nie. Jy kom nie uit 'n gat deur dieper te grawe nie.",
+        "Lys jou skuld van die kleinste tot die grootste. Betaal die minimum op almal, en alles anders op die kleinste. Sodra dit afbetaal is, voeg wat jy daarop betaal het by die volgende: die sneeubal groei, en elke oorwinning moedig die volgende aan.",
+        "Tevredenheid is nie om alles te hê nie, maar om in vrede te wees met wat God vandag gee. Jeremiah Burroughs het dit 'n “seldsame juweel” genoem: dit bevry jou van aankope wat geluk belowe en beskerm jou teen skuld wat dit steel.",
+        "John Wesley het die gebruik van geld in drie reëls opgesom: verdien soveel as wat jy kan, eerlik; spaar soveel as wat jy kan, sonder vermorsing; gee soveel as wat jy kan. Ywerige werk voed die ander twee."
+      ],
+      "practices": [
+        "Teken elke inskrywing aan: dit is jou verslag as rentmeester.",
+        "Sodra 'n inkomste aangeteken is, verskyn die verskuldigde tiende: gee dit voor enigiets anders.",
+        "Teken jou offergawes ook aan: hulle tel in jou maand se opsomming.",
+        "Stel jou spaardoelwit in “My verbintenisse”, en teken elke bedrag wat opsy gesit word as “Spaargeld” aan.",
+        "Maak hierdie kussing jou eerste spaargeld, en raak dit net aan vir 'n ware noodgeval (“Onttrekking”).",
+        "Kyk na “Uitgegee” in “Geld in en uit”: die klein reëls maak die groot somme.",
+        "Gee aan die begin van die maand elke koevert 'n bedrag; die volgende maand neem dit oor.",
+        "Hou “Oor hierdie maand” bo nul.",
+        "Merk in “Skuld” die eerste van die 6 stappe af: “Lys al my skuld”.",
+        "In “Skuld” kom die kleinste eerste: teken elkeen van jou terugbetalings aan.",
+        "Voor 'n aankoop wat in geen koevert is nie, wag 'n dag en bid.",
+        "Maak elke maand jou opsomming oop: gee, spaar en spandeer is op dieselfde bladsy."
+      ],
+      "verses": [
+        "“Aan die HERE behoort die aarde en wat daarin is, die wêreld en die wat daarin woon.”",
+        "“Eer die HERE met jou besitting en met die eerstelinge van al jou inkomste…”",
+        "“Elkeen moet gee soos hy in sy hart besluit het, nie met teësin of uit dwang nie; want God het 'n blymoedige gewer lief.”",
+        "“'n Kosbare skat en olie is in die woning van die wyse, maar 'n dwase mens verkwis dit.”",
+        "“Die miere is 'n volk sonder krag, en tog berei hulle in die somer hul voedsel…”",
+        "“Rykdom wat vinnig verkry is, word minder; maar wie geleidelik versamel, vermeerder dit.”",
+        "“Want wie van julle wat 'n toring wil bou, gaan nie eers sit en die koste bereken of hy genoeg het om dit klaar te maak nie?”",
+        "“En Hy sê vir hulle: Pas op en wees op julle hoede vir hebsug, want iemand se lewe bestaan nie in die oorvloed van sy besittings nie.”",
+        "“Die ryke heers oor die armes, en die een wat leen, is die slaaf van die een wat uitleen.”",
+        "“Die goddelose leen en betaal nie terug nie, maar die regverdige is barmhartig en gee.”",
+        "“Maar die godsvrug met tevredenheid is 'n groot gewin.”",
+        "“Wie met 'n lui hand werk, word arm, maar die hand van die vlytiges maak ryk.”"
+      ],
+      "refs": [
+        "Psalm 24:1",
+        "Spreuke 3:9",
+        "2 Korintiërs 9:7",
+        "Spreuke 21:20",
+        "Spreuke 30:25",
+        "Spreuke 13:11",
+        "Lukas 14:28",
+        "Lukas 12:15",
+        "Spreuke 22:7",
+        "Psalm 37:21",
+        "1 Timoteus 6:6",
+        "Spreuke 10:4"
+      ]
+    },
+    "categories": {
+      "housing": "Behuising",
+      "food": "Kos",
+      "transport": "Vervoer",
+      "utilities": "Rekeninge",
+      "health": "Gesondheid",
+      "education": "Onderwys en kinders",
+      "family": "Gesin en ondersteuning",
+      "clothing": "Klere",
+      "leisure": "Uitstappies en ontspanning",
+      "other": "Ander"
+    },
+    "plan": {
+      "title": "My plan vir die maand",
+      "noIncome": "Teken jou inkomste aan: jou plan vul homself in.",
+      "fixed": "vas",
+      "toGive": "Om te gee: {amount}",
+      "given": "Gegee",
+      "carried": "{amount} daarvan oorgedra",
+      "toSave": "Om opsy te sit: {amount}",
+      "saved": "Opsy gesit",
+      "choosePercent": "Kies 'n persentasie",
+      "nothingPlanned": "Niks beplan hierdie maand nie",
+      "paid": "Betaal",
+      "unassigned": "Nie toegewys nie",
+      "overIncome": "Jy beplan {amount} meer as jou inkomste.",
+      "advised": "Aanbevole plan",
+      "aboveBenchmark": "Bo die maatstaf",
+      "titheToGive": "Om hierdie maand te gee",
+      "planned": "Beplan",
+      "spent": "Uitgegee",
+      "left": "Oor",
+      "note": "Teken {amount} aan",
+      "noteAmount": "Teken 'n bedrag aan",
+      "editEnvelope": "Wysig die koevert",
+      "changePercent": "Verander die persentasie",
+      "changeMonth": "Verander hierdie maand se bedrag",
+      "backToAuto": "Terug na die outomatiese bedrag",
+      "adjustedHint": "Bedrag slegs vir hierdie maand verander",
+      "autoHint": "{percent} van jou maand se inkomste",
+      "fixedHint": "Vaste bedrag elke maand",
+      "manualHint": "Met die hand beplan, maand vir maand",
+      "titheHint": "Altyd 'n tiende van jou inkomste",
+      "offeringTitle": "Jou offergawe",
+      "savingTitle": "Jou spaargeld",
+      "percentLabel": "Persentasie van jou inkomste",
+      "percentWorth": "dit is {amount} hierdie maand",
+      "percentFromGoal": "Voorgestel uit jou “Offergawes”-doelwit in die verslag",
+      "percentInvalid": "Tussen 0 en 100.",
+      "percentSaved": "Persentasie gestoor",
+      "monthSaved": "Maand se bedrag gestoor"
+    },
+    "envelopeForm": {
+      "menu": "Opsies vir “{name}”",
+      "edit": "Wysig",
+      "remove": "Vee uit",
+      "addTitle": "Nuwe koevert",
+      "editTitle": "Wysig die koevert",
+      "nameRequired": "Gee die koevert 'n naam.",
+      "category": "Kategorie",
+      "suggested": "Voorgestel uit die naam",
+      "share": "Elke maand beplan",
+      "sharePercent": "% van inkomste",
+      "shareFixed": "Vaste bedrag",
+      "shareManual": "Met die hand",
+      "percentInvalid": "Tussen 1 en 100.",
+      "amountLabel": "Bedrag elke maand",
+      "manualHint": "Jy skryf self die beplande bedrag, maand vir maand.",
+      "noIncomeWorth": "Die bedrag sal elke maand jou inkomste volg.",
+      "archive": "Vee die koevert uit",
+      "archiveConfirm": "Vee “{name}” uit?",
+      "archiveText": "Uitgawes wat reeds aangeteken is, bly in hul maande. Dit sal nie meer aangebied word nie.",
+      "archived": "Koevert uitgevee",
+      "saved": "Koevert gestoor",
+      "pastHint": "Vorige maande behou wat hulle beplan het."
+    },
+    "advice": {
+      "benchmarkMax": "Maatstaf: hoogstens {percent} van jou inkomste.",
+      "benchmarkRange": "Maatstaf: {low} tot {high} van jou inkomste.",
+      "benchmarkWants": "Maatstaf: hoogstens {percent} vir al jou begeertes (uitstappies, klere).",
+      "benchmarkFood": "Dikwels 10 tot 15% van die inkomste; meer wanneer die inkomste klein is.",
+      "sourceRamsey": "Bron: Ramsey Solutions.",
+      "sourceHousing": "Bron: Ramsey Solutions. Bo 30% word 'n huishouding as “cost-burdened” beskou (HUD-standaard, Verenigde State).",
+      "sourceWants": "Bron: die 50/30/20-reël van E. Warren en A. Warren Tyagi, “All Your Worth” (2005).",
+      "sourceFood": "'n Algemene maatstaf, sonder 'n enkele bron.",
+      "disclaimer": "Dit is maatstawwe van skrywers, meestal Noord-Amerikaans: pas dit by jou werklikheid aan.",
+      "give": "Gee",
+      "save": "Spaar",
+      "live": "Leef",
+      "benchmark": "maatstaf {percent}",
+      "needsWants": "Om van te leef: {needs} vir behoeftes, {wants} vir begeertes (uitstappies, klere).",
+      "rule503020": "50/30/20-maatstaf: 50% vir behoeftes, 30% vir begeertes, 20% vir spaargeld.",
+      "rule101080": "10 · 10 · 80-maatstaf: gee 10%, spaar 10%, leef van 80%.",
+      "saveMore": "Jy beplan om minder as {percent} te spaar: selfs een klein treetjie meer tel.",
+      "understand": "Verstaan hierdie maatstawwe",
+      "offerTitle": "'n Aanbevole plan vir jou inkomste?",
+      "offerText": "Jou inkomste verdeel tussen jou koeverte, volgens erkende maatstawwe. Jy verander wat jy wil voordat jy dit toepas.",
+      "offerSee": "Sien die aanbevole plan",
+      "offerLater": "Later",
+      "advisedIntro": "Een manier om die hele inkomste van die maand te verdeel. Verander wat jy wil, en pas dan toe.",
+      "total": "Totaal",
+      "over100": "Die totaal is meer as 100%: haal {percent} af.",
+      "apply": "Pas toe",
+      "applied": "Plan toegepas",
+      "needIncome": "Die aanbevole plan verdeel die inkomste van die maand: teken eers joune aan.",
+      "noteIncome": "Teken my inkomste aan",
+      "fixedKept": "Vaste bedrag behou: {amount}",
+      "percentFor": "Persentasie: {name}"
+    },
+    "categoryWords": {
+      "housing": [
+        "huur",
+        "huis",
+        "behuising",
+        "woonstel",
+        "verband",
+        "huislening",
+        "tuiste"
+      ],
+      "food": [
+        "kos",
+        "kruideniers",
+        "inkopies",
+        "ete",
+        "mark",
+        "voedsel"
+      ],
+      "transport": [
+        "vervoer",
+        "taxi",
+        "brandstof",
+        "petrol",
+        "diesel",
+        "bus",
+        "voertuig",
+        "motor"
+      ],
+      "utilities": [
+        "rekening",
+        "elektrisiteit",
+        "krag",
+        "water",
+        "foon",
+        "internet",
+        "lugtyd",
+        "data"
+      ],
+      "health": [
+        "gesondheid",
+        "medisyne",
+        "hospitaal",
+        "apteek",
+        "dokter",
+        "mediese"
+      ],
+      "education": [
+        "skool",
+        "skoolgeld",
+        "onderwys",
+        "kind",
+        "kinders",
+        "boeke",
+        "opleiding",
+        "studie"
+      ],
+      "family": [
+        "gesin",
+        "familie",
+        "ouers",
+        "ondersteuning"
+      ],
+      "clothing": [
+        "klere",
+        "kleding",
+        "skoene",
+        "uitrusting"
+      ],
+      "leisure": [
+        "uitstappie",
+        "ontspanning",
+        "restaurant",
+        "fliek",
+        "bioskoop",
+        "vakansie",
+        "verlof",
+        "vermaak"
+      ]
+    },
+    "export": {
+      "title": "Voer uit as PDF",
+      "tileText": "Week, maand of jaar",
+      "screenTitle": "Voer my balans uit",
+      "week": "Week",
+      "month": "Maand",
+      "year": "Jaar",
+      "previous": "Vorige tydperk",
+      "next": "Volgende tydperk",
+      "amountsHint": "Die PDF bevat altyd jou bedrae: dit is jou dokument.",
+      "missing": "'n Maand van hierdie tydperk kon nie gelees word nie. Probeer weer wanneer jy 'n verbinding het.",
+      "empty": "Geen inskrywing oor hierdie tydperk nie.",
+      "entriesCount(plural, param=n)": {
+        "one": "{n} inskrywing",
+        "other": "{n} inskrywings"
+      },
+      "doc": {
+        "title": "Finansiële balans",
+        "summary": "Opsomming",
+        "ztf": "ZTF-blad · Finansies",
+        "plan": "Die plan teenoor die werklikheid",
+        "byEnvelope": "Uitgegee per koevert",
+        "savingsDebts": "Spaargeld en skuld",
+        "debtsRepaid": "Terugbetaal oor die tydperk",
+        "byMonth": "Maand vir maand",
+        "monthColumn": "Maand",
+        "total": "Totaal",
+        "kind": "Soort",
+        "detail": "Besonderhede"
+      }
+    }
+  },
+  "fasts": {
+    "title": "My vasdae",
+    "intro": "Sonder jou af vir God: kies jou vas en waarvoor jy vas. Elke dag wat jy hou, tel in jou verslag.",
+    "moreSubtitle": "Volle of gedeeltelike vas, elke dag getel",
+    "kind": "Jou vas",
+    "kinds(map)": {
+      "full": "Volle vas",
+      "partial": "Gedeeltelike vas"
+    },
+    "kindTexts(map)": {
+      "full": "Dag en nag, 24 uur per dag, van nou af.",
+      "partial": "Elke dag tot die tyd wat jy kies, dan breek jy die vas."
+    },
+    "length": "Lengte",
+    "days(plural, param=n)": {
+      "one": "{n} dag",
+      "other": "{n} dae"
+    },
+    "endEachDay": "Einde van die vas elke dag",
+    "topics": "Ek vas vir",
+    "topicHint": "'n Gebedsversoek…",
+    "addTopic": "Voeg die versoek by",
+    "removeTopic": "Verwyder die versoek",
+    "history": "My laaste vasdae",
+    "kept": "{kept}/{days} dae",
+    "start": "Begin die vas",
+    "until": "Tot {date}",
+    "hoursLeft": "{h} u {m}",
+    "minutesLeft": "{m} min",
+    "dayOf": "Dag {day} van {total}",
+    "dayEnds": "Hierdie dag eindig om {time}",
+    "stop": "Breek die vas",
+    "stopTitle": "Breek jou vas?",
+    "stopText": "Die dae wat reeds gehou is, bly getel. Die dag wat aan die gang is, nie.",
+    "counted(plural, param=n)": {
+      "one": "{n} dag van vas in jou verslag getel",
+      "other": "{n} dae van vas in jou verslag getel"
+    },
+    "reportNote": "Elke dag wat jy hou, voeg 1 by \"{item}\" in jou verslag.",
+    "items(map)": {
+      "full": "Volle vas",
+      "partial": "Gedeeltelike vas"
+    },
+    "dayTitle": "Dag {day} van vas gedoen",
+    "dayBody": "Dit tel in jou verslag. Hou moed, gaan voort!",
+    "endTitle": "Jou vas is verby",
+    "endBody": "Mag die Here jou gebede verhoor.",
+    "channel": "My vasdae",
+    "homeTitle": "Vas · dag {day} van {total}",
+    "homeText": "Hierdie dag eindig om {time}"
+  },
+  "received": {
+    "title": "Ontvangde verslae",
+    "subtitle": "Deur jou dissipels in die toep gestuur",
+    "unreadCount(plural, param=n)": {
+      "one": "{n} nuut",
+      "other": "{n} nuut"
+    },
+    "empty": "Nog geen verslag ontvang nie. Wanneer 'n dissipel hul s'n in die toep aan jou stuur, kom dit hier aan.",
+    "day": "Op {date}",
+    "period": "{from} tot {to}",
+    "unread": "Nuut",
+    "yourReply": "Jou antwoord: “{text}”",
+    "open": "Bekyk",
+    "encourage": "Moedig aan",
+    "editReply": "Wysig",
+    "encourageTitle": "'n Woord vir {name}",
+    "suggestions": [
+      "Inderdaad getrou, hou so aan!",
+      "Ek bid vir jou.",
+      "Mag God jou versterk!",
+      "Goed gedaan dat jy volhard."
+    ],
+    "hint": "Skryf jou aanmoediging…",
+    "send": "Stuur",
+    "sent": "{name} het jou woord ontvang"
+  },
+  "update": {
+    "requiredTitle": "Opdatering vereis",
+    "requiredText": "Hierdie weergawe van die toep word nie meer ondersteun nie. Installeer die nuwe weergawe om voort te gaan.",
+    "availableTitle": "Nuwe weergawe beskikbaar",
+    "availableText": "Weergawe {version} is gereed, met verbeterings en regstellings.",
+    "update": "Werk by",
+    "later": "Later",
+    "versions": "Jou weergawe: {installed} · Nuut: {target}",
+    "downloading": "Laai tans die opdatering af…",
+    "readyTitle": "Die opdatering is gereed",
+    "readyText": "Herbegin die toep om dit te installeer. Anders word dit geïnstalleer wanneer jy die toep verlaat.",
+    "restart": "Herbegin",
+    "failed": "Die winkel kon nie oopgemaak word nie. Probeer later weer.",
+    "moreButton": "Werk by na weergawe {version}"
+  },
+  "journey": {
+    "title": "My stappe",
+    "subtitle": "Die stappe van die pad, net vir jou",
+    "count": "{n} van {total}",
+    "reachedOn": "Bereik op {date}",
+    "toReach": "Om te bereik",
+    "newStep": "Nuwe stap",
+    "see": "Sien my stappe",
+    "go": "Gaan voort",
+    "groups": {
+      "faithfulness": "Getrouheid",
+      "prayer": "Gebed",
+      "word": "Woord",
+      "souls": "Siele",
+      "together": "Saam"
+    },
+    "steps": {
+      "firstReport": {
+        "title": "Eerste stap",
+        "text": "Stoor jou eerste verslag."
+      },
+      "streak7": {
+        "title": "'n Getroue week",
+        "text": "7 dae aaneen met 'n verslag."
+      },
+      "streak30": {
+        "title": "'n Maand met God",
+        "text": "30 dae aaneen met 'n verslag."
+      },
+      "streak100": {
+        "title": "Honderd dae",
+        "text": "100 dae aaneen met 'n verslag."
+      },
+      "streak365": {
+        "title": "'n Hele jaar",
+        "text": "365 dae aaneen met 'n verslag."
+      },
+      "fullDay": {
+        "title": "Vier stappe",
+        "text": "Doen die 4 stappe van die dag."
+      },
+      "sevenFullDays": {
+        "title": "Sewe volle dae",
+        "text": "Doen die 4 stappe van die dag sewe keer."
+      },
+      "fourRetreats": {
+        "title": "'n Dag van gebed",
+        "text": "Doen die 4 retraites op dieselfde dag."
+      },
+      "planDone": {
+        "title": "Plan voltooi",
+        "text": "Voltooi 'n Bybelleesplan."
+      },
+      "lyricsShared": {
+        "title": "'n Lied gedeel",
+        "text": "Deel die woorde van 'n lied."
+      },
+      "firstSoul": {
+        "title": "Saaier",
+        "text": "Volg jou eerste siel op."
+      },
+      "tenSouls": {
+        "title": "Tien siele opgevolg",
+        "text": "Volg 10 mense op in siele-opvolg."
+      },
+      "soulBaptized": {
+        "title": "'n Siel gedoop",
+        "text": "Iemand wat jy opvolg, word gedoop."
+      },
+      "firstSending": {
+        "title": "Verantwoordbaar",
+        "text": "Stuur jou verslag aan 'n owerheid in die toep."
+      },
+      "firstEncouragement": {
+        "title": "Aanmoediger",
+        "text": "Stuur 'n woord van aanmoediging aan 'n dissipel."
+      }
+    },
+    "daily": {
+      "title": "Jou 4 stappe van die dag",
+      "progress": "{n} van 4",
+      "report": "Vul my verslag in",
+      "prayer": "Doen 'n gebedsretraite",
+      "word": "Lees 'n hoofstuk van die Bybel",
+      "wordPlan": "Lees die hoofstukke van die plan",
+      "meditation": "Mediteer oor die Woord",
+      "allDone": "Al vier stappe is gedoen. Geniet jou dag met God!",
+      "done": "Klaar"
+    },
+    "grace": {
+      "day": "Dag van genade",
+      "used": "Genadedag {day}: jou reeks gaan voort.",
+      "title": "'n Genadedag",
+      "text": "Jy het nie {day} ingevul nie, maar jou reeks gaan voort: elke week beskerm 'n genadedag dit. Môre is 'n nuwe begin.",
+      "ok": "Dankie!"
+    }
+  },
+  "gamification": {
+    "tabs": {
+      "path": "Die pad",
+      "cards": "My kaarte"
+    },
+    "next": {
+      "title": "Jou volgende mylpaal",
+      "eyebrow": "Volgende mylpaal",
+      "family": "{done} van {total}",
+      "allReached": "Jy het elke mylpaal bereik wat vir jou oop is. Die pad gaan voort, dag na dag.",
+      "cardsCount(plural, param=n)": {
+        "one": "{n} kaart van {total}",
+        "other": "{n} kaarte van {total}"
+      },
+      "remainingReports(plural, param=n)": {
+        "one": "nog {n} verslag",
+        "other": "nog {n} verslae"
+      },
+      "remainingActions(plural, param=n)": {
+        "one": "nog {n} stap",
+        "other": "nog {n} stappe"
+      },
+      "remainingDays(plural, param=n)": {
+        "one": "nog {n} dag",
+        "other": "nog {n} dae"
+      },
+      "remainingFullDays(plural, param=n)": {
+        "one": "nog {n} volle dag",
+        "other": "nog {n} volle dae"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "one": "nog {n} retraite",
+        "other": "nog {n} retraites"
+      },
+      "remainingChapters(plural, param=n)": {
+        "one": "nog {n} hoofstuk",
+        "other": "nog {n} hoofstukke"
+      },
+      "remainingSouls(plural, param=n)": {
+        "one": "nog {n} siel",
+        "other": "nog {n} siele"
+      }
+    },
+    "cap": {
+      "title": "Hierdie week se doelwit",
+      "intro": "Kies 'n doelwit vir die week. Dit is joune, en dit eindig met die week, sonder om iets weg te neem.",
+      "none": "Geen doelwit hierdie week nie.",
+      "noneText": "Dit is ook reg: jy kan een kies wanneer jy wil.",
+      "choose": "Kies 'n doelwit",
+      "change": "Verander",
+      "progress": "{done} van {target}",
+      "kept": "Doelwit gehou. Goed gedaan!",
+      "missed": "{done} van {target}: die doelwit eindig hier, sonder straf.",
+      "sheetTitle": "Jou doelwit vir die week",
+      "sheetText": "Net een verbintenis, deur jou gekies. Jy kan dit verander of laat vaar: niks word teen jou gehou nie.",
+      "skip": "Nie hierdie week nie",
+      "remainingReports(plural, param=n)": {
+        "one": "nog {n} verslagdag",
+        "other": "nog {n} verslagdae"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "one": "nog {n} retraite",
+        "other": "nog {n} retraites"
+      },
+      "remainingChapters(plural, param=n)": {
+        "one": "nog {n} hoofstuk",
+        "other": "nog {n} hoofstukke"
+      },
+      "suggestReports(plural, param=n)": {
+        "one": "{n} verslagdag",
+        "other": "{n} verslagdae"
+      },
+      "suggestRetreats(plural, param=n)": {
+        "one": "{n} retraite",
+        "other": "{n} retraites"
+      },
+      "suggestChapters(plural, param=n)": {
+        "one": "{n} hoofstuk",
+        "other": "{n} hoofstukke"
+      }
+    },
+    "cards": {
+      "subtitle": "Die kaarte van die stappe wat jy bereik het, om te bewaar of te deel.",
+      "empty": "Jou eerste kaart wag: dit kom met jou eerste verslag.",
+      "locked": "Om te bereik",
+      "lockedTitle": "Hierdie kaart wag vir jou",
+      "lockedText": "Bereik “{name}” om dit te ontvang.",
+      "pageTitle": "Jou kaart",
+      "share": "Deel die kaart",
+      "shareSubject": "My stap “{name}” op CMFI Connect"
+    },
+    "collective": {
+      "title": "Die groep se wandel",
+      "sharedThisWeek(plural, param=n)": {
+        "one": "{n} dissipel van {total} het hierdie week 'n verslag gedeel",
+        "other": "{n} dissipels van {total} het hierdie week 'n verslag gedeel"
+      },
+      "empty": "Niemand het hierdie week nog gedeel nie. Elkeen loop teen sy eie pas.",
+      "reports(plural, param=n)": {
+        "one": "{n} verslag hierdie week ontvang",
+        "other": "{n} verslae hierdie week ontvang"
+      },
+      "noDisciples": "Die pad word ook saam geloop: wanneer jy dissipels vergesel, sal hul wandel van die week hier verskyn, sonder name.",
+      "anonymous": "'n Totaal vir die groep, sonder name en sonder 'n rangorde."
+    }
+  },
+  "menu": {
+    "open": "Maak die kieslys oop",
+    "discover": "Ontdek",
+    "seeProfile": "Sien my profiel"
+  },
+  "me": {
+    "title": "My profiel",
+    "firstDay": "Vul jou eerste verslag in: jou reeks begin vandag.",
+    "edit": "Wysig my profiel",
+    "journey": "My reis",
+    "streak": "Reeks",
+    "steps": "Stappe",
+    "timeMonth": "Met God hierdie maand",
+    "nextStep": "volgende: {name}",
+    "soulsDue": "{n} om weer te kontak",
+    "souls(plural, param=n)": {
+      "one": "{n} persoon",
+      "other": "{n} mense"
+    }
+  },
+  "invite": {
+    "menuTitle": "Nooi vriende",
+    "menuSubtitle": "1 maand Premium elk ná hul eerste week",
+    "renameWarning": "As jy dit verander, sal die uitnodigingskakels wat jy reeds gestuur het, ophou werk.",
+    "screen": {
+      "title": "Nooi vriende",
+      "discipleTitle": "Nooi 'n dissipel",
+      "headline": "Bring jou broers en susters",
+      "reward": "1 maand Premium vir jou en vir hulle, sodra hulle 7 verslae in hul eerste maand ingevul het. Tot 12 maande gratis per jaar.",
+      "discipleHeadline": "Loop saam met 'n nuwe dissipel",
+      "discipleText": "Jou toekomstige dissipel teken aan met hierdie skakel: hulle stuur vir jou 'n dissipelmaker-versoek, wat jy met een tik aanvaar. Ná hul eerste week, 'n maand Premium vir elkeen van julle.",
+      "toDisciple": "Loop jy saam met iemand? Stuur jou dissipelmaker-skakel",
+      "shareButton": "Deel my skakel",
+      "share": "Ek nooi jou na CMFI Connect, die gemeenskap se toep om elke dag jou wandel met God aan te teken. Teken aan met my skakel: {link}",
+      "discipleShare": "Ek nooi jou na CMFI Connect sodat ek saam met jou in jou wandel met God kan loop. Teken aan met hierdie skakel en kies my as jou dissipelmaker: {link}",
+      "invited(plural, param=n)": {
+        "one": "{n} persoon genooi",
+        "other": "{n} mense genooi"
+      },
+      "active(plural, param=n)": {
+        "one": "{n} het hul eerste week voltooi",
+        "other": "{n} het hul eerste week voltooi"
+      },
+      "months(plural, param=n)": {
+        "one": "{n} maand hierdie jaar ontvang uit {max}",
+        "other": "{n} maande hierdie jaar ontvang uit {max}"
+      }
+    },
+    "field": {
+      "label": "Wie het jou genooi?",
+      "hint": "hul gebruikersnaam, bv. paul.ngono",
+      "found": "Genooi deur {name}",
+      "unknown": "Gebruikersnaam nie gevind nie",
+      "disciple": "{name} word my dissipelmaker · hulle sal my verslae sien",
+      "request": "{name} sal jou versoek ontvang."
+    },
+    "alreadyMember": "Jy het reeds 'n rekening: hierdie uitnodiging is vir nuwe lede."
+  },
+  "settings": {
+    "analytics": "Help om die toep te verbeter",
+    "analyticsText": "Gebruiksstatistiek, sonder jou naam, jou nommer of wat jy skryf",
+    "title": "Instellings",
+    "practice": "My geestelike gewoontes",
+    "help": "Hulp",
+    "contact": "Kontak ons",
+    "privacy": "Privaatheid",
+    "terms": "Gebruiksvoorwaardes",
+    "storage": "Berging",
+    "bibleAudio": "Afgelaaide oudio-Bybel"
+  },
+  "reading": {
+    "title": "My lees",
+    "moreSubtitle": "Die boeke wat jy lees, bladsy na bladsy",
+    "moreCount(plural, param=n)": {
+      "one": "{n} boek aan die gang",
+      "other": "{n} boeke aan die gang"
+    },
+    "add": "Voeg 'n boek by",
+    "reading": "Aan die gang",
+    "finished": "Voltooi",
+    "setAside": "Eenkant gesit",
+    "empty": "Nog geen boek nie",
+    "emptyText": "Voeg die boek by wat jy lees: die bladsye van jou verslag sal dit vorentoe laat beweeg.",
+    "page": "Bladsy {page} van {total}",
+    "finishedOn": "Voltooi op {date}",
+    "monthBooks(plural, param=n)": {
+      "one": "boek in {month}",
+      "other": "boeke in {month}"
+    },
+    "inYear": "in {year}",
+    "pagesRead": "bladsye gelees",
+    "chart": "Boeke wat elke maand van {year} voltooi is",
+    "chartMonth(plural, param=n)": {
+      "one": "{month}: {n} boek",
+      "other": "{month}: {n} boeke"
+    },
+    "pick": "Watter boek lees jy?",
+    "mine": "My boeke aan die gang",
+    "choose": "Kies die boek wat gelees is",
+    "change": "Verander",
+    "current": "Huidige boek",
+    "readUpTo": "Reeds gelees tot bladsy {page}",
+    "willReach": "Jy bereik bladsy {page} van {total}",
+    "searchHint": "Titel of skrywer",
+    "searchUnavailable": "Die soektog antwoord nou nie. Tik die boek in.",
+    "noResult": "Geen boek gevind nie. Tik dit in.",
+    "manual": "Nie gevind nie? Tik titel, skrywer en bladsye",
+    "fieldTitle": "Titel",
+    "fieldAuthor": "Skrywer",
+    "fieldPages": "Aantal bladsye",
+    "titleRequired": "Voer die titel in.",
+    "pagesRequired": "Voer die aantal bladsye in (1 tot 20 000).",
+    "pages(plural, param=n)": {
+      "one": "{n} bladsy",
+      "other": "{n} bladsye"
+    },
+    "pagesUnknown": "bladsye om in te voer",
+    "added": "“{title}” by jou lees gevoeg",
+    "finishedQuestion": "Het jy hierdie boek klaargemaak?",
+    "finishedText": "Jy het bladsy {page} van {total} bereik.",
+    "finishedYes": "Ja, ek is klaar",
+    "finishedNo": "Nog nie, ek gaan voort",
+    "finishedToast": "Goed gedaan, boek voltooi!",
+    "monthCount(plural, param=n)": {
+      "one": "Jou eerste boek van {month}",
+      "other": "Boek nommer {n} van {month}"
+    },
+    "markFinished": "Merk as voltooi",
+    "readAgain": "Lees dit weer",
+    "putAside": "Sit dit eenkant",
+    "remove": "Verwyder uit my lees",
+    "removeTitle": "Verwyder hierdie boek?",
+    "removeText": "“{title}” verlaat jou lees. Die bladsye van jou verslae bly.",
+    "booksFinished(plural, param=n)": {
+      "zero": "Geen boek in die tydperk voltooi nie",
+      "one": "{n} boek in die tydperk voltooi",
+      "other": "{n} boeke in die tydperk voltooi"
+    },
+    "bookOf": "Boek: {title}",
+    "edit": "Wysig",
+    "editTitle": "Wysig die boek",
+    "save": "Stoor",
+    "saved": "Boek bygewerk."
+  },
+  "games": {
+    "soonTitle": "Speletjies kom binnekort",
+    "soonText": "Leer die Woord terwyl jy speel: vlakke, punte en 'n ranglys onder lede. Net 'n bietjie meer geduld!",
+    "start": "Begin",
+    "replay": "Speel weer",
+    "check": "Kontroleer",
+    "next": "Gaan voort",
+    "locked": "Voltooi eers die les voor dit.",
+    "right": "Goed gedaan!",
+    "wrong": "Nie heeltemal nie",
+    "rightAnswer": "Die regte antwoord: {answer}",
+    "retry": "Kom ons kyk weer",
+    "quit": "Verlaat die les",
+    "quitTitle": "Verlaat die les?",
+    "quitText": "Jou antwoorde in hierdie les sal nie bewaar word nie.",
+    "quitConfirm": "Verlaat",
+    "done": "Les voltooi!",
+    "perfect": "Geen foute nie!",
+    "replayDone": "Les hersien!",
+    "points": "Punte",
+    "firstTry": "Eerste poging",
+    "stars": "Sterre",
+    "streak(plural, param=n)": {
+      "one": "{n} dag aaneen",
+      "other": "{n} dae aaneen"
+    },
+    "levelUp": "Vlak {n} bereik!",
+    "level": "Vlak {n}",
+    "levelOf": "Vlak {n} · {done} van {total}",
+    "goal": "{done} van {goal}",
+    "goalLabel": "Doelwit van die dag: {done} punte uit {goal}",
+    "pointsLabel": "{n} punte",
+    "streakLabel": "Speletjiereeks",
+    "sending": "Stuur tans jou les…",
+    "sendFailed": "Jou les kon nie gestuur word nie. Dit is nie verlore nie: probeer weer wanneer die verbinding terug is.",
+    "sendRetry": "Probeer weer",
+    "lessonDone": "Les gedoen",
+    "lessonLocked": "Les gesluit",
+    "leaderboard": "Ranglys",
+    "week": "Hierdie week",
+    "ever": "Van alle tye",
+    "scopeAll": "Almal",
+    "scopeCircle": "My kring",
+    "joinTitle": "In die ranglys verskyn?",
+    "joinText": "Ander lede sal jou gebruikersnaam, jou foto en jou speletjiepunte sien. Jy kan enige tyd van gedagte verander.",
+    "joinYes": "Ja, ek is in",
+    "joinNo": "Nee dankie",
+    "appear": "Verskyn in die ranglys",
+    "boardEmpty": "Niemand het hierdie week nog gespeel nie. Wees die eerste.",
+    "boardEmptyCircle": "Niemand in jou kring het nog punte hier nie.",
+    "notInBoard": "Jy verskyn nie in die ranglys nie.",
+    "you": "Jy",
+    "dailyTitle": "Uitdaging van die dag",
+    "dailyText": "5 vrae · +15 punte",
+    "dailyDone": "Uitdaging van die dag gedoen. Sien jou môre!",
+    "dailyEnd": "Uitdaging gedoen!",
+    "seeBoard": "Sien die ranglys",
+    "rank": "Posisie {n}",
+    "sendLater": "Jy kan weggaan: dit sal vanself gestuur word sodra die verbinding terug is.",
+    "readIn": "Lees in “{place}”",
+    "levelStars": "Sterre: {stars} van {total}",
+    "combo(plural, param=n)": {
+      "one": "{n} aaneen!",
+      "other": "{n} aaneen!"
+    },
+    "letters": "ABCD",
+    "orderHint": "Tik die items in die regte volgorde. Tik op 'n plek om dit leeg te maak.",
+    "matchHint": "Tik 'n item links, dan die een wat daarby pas regs.",
+    "offlineTitle": "Speel sonder internet",
+    "offlineText(plural, param=n)": {
+      "one": "Laai die les van hierdie kursus af",
+      "other": "Laai die {n} lesse van hierdie kursus af"
+    },
+    "offlineKept": "Kursus op jou foon bewaar",
+    "offlineLoading": "Laai tans af…",
+    "offlineUpdate": "Werk by",
+    "offlineRemove": "Verwyder van die foon",
+    "offlineDone": "Kursus bewaar: jy kan sonder netwerk speel.",
+    "offlineBanner": "Aflyn: jou lesse sal gestuur word sodra die netwerk terug is.",
+    "flightShort": "Bonus",
+    "offlineKeptShort": "Bewaar",
+    "offlineShort(plural, param=n)": {
+      "one": "{n} les",
+      "other": "{n} lesse"
+    },
+    "flightTitle": "Vers in vlug",
+    "flightText": "Bonus: vang die woorde van 'n vers in volgorde",
+    "flightHint": "Tik bo of onder Zoé om haar te laat vlieg, en vang die woorde in volgorde.",
+    "flightWon": "Vers geleer!",
+    "flightLost": "Zoé het haar harte verloor",
+    "flightLostText": "Maak nie saak nie: die vers wag. Probeer weer!",
+    "flightAgain": "Probeer weer",
+    "flightNext": "Nog 'n vers",
+    "flightDone": "Klaar",
+    "journey": {
+      "title": "Die verowering van Kanaän",
+      "subtitle": "Van Egipte na Kanaän, een vers per stadium",
+      "stage": "Stadium {n} van {total}",
+      "places": [
+        "Egipte",
+        "Die uittog uit Egipte",
+        "Die Rooisee",
+        "Elim",
+        "Refidim",
+        "Sinai",
+        "Die tabernakel",
+        "Kades",
+        "Die vlaktes van Moab",
+        "Die Jordaan",
+        "Jérigo",
+        "Kanaän"
+      ],
+      "stories": [
+        "'n Slaaf in Egipte, Israel roep uit, en God hoor.",
+        "Op die nag van die Pasga lei die HERE sy volk uit.",
+        "Die see maak oop: Israel stap deur op droë grond.",
+        "Ná die dors, twaalf fonteine en sewentig palmbome.",
+        "Amalek val aan; Moses hou sy hande omhoog.",
+        "Aan die voet van die berg gee God sy wet.",
+        "Die heerlikheid van die HERE vul die tent.",
+        "Tien spioene is bang; Josua en Kaleb glo.",
+        "Voordat hulle ingaan, herinner Moses vir Israel om God lief te hê.",
+        "Die rivier hou op voor die verbondsark.",
+        "Sewe dae van marsjeer, en die mure val.",
+        "Die beloofde land: God het al sy woorde gehou."
+      ],
+      "won": "Stadium voltooi!",
+      "finished": "Jy het Kanaän binnegegaan!",
+      "finishedText": "Van Egipte na Kanaän: jy het die twaalf verse van die reis behou.",
+      "next": "Volgende stadium",
+      "map": "Sien die kaart",
+      "play": "Speel",
+      "free": "Vrye vlug",
+      "freeText": "'n Vers lukraak, net vir die pret",
+      "locked": "{place}, stadium gesluit",
+      "open": "{place}, stadium om te speel",
+      "done": "{place}, stadium voltooi",
+      "kept": "{n} van {total}"
+    },
+    "flightHearts(plural, param=n)": {
+      "one": "{n} hart",
+      "other": "{n} harte"
+    }
+  },
+  "sheetImport": {
+    "title": "Voer in vanaf Excel",
+    "intro": "Vul jou vorige dae in een slag in: 'n Excel-lêer, een ry per dag. 'n Dag wat reeds 'n verslag het, word nooit vervang nie.",
+    "dateColumn": "Datum",
+    "modelName": "verslag_sjabloon",
+    "modelTitle": "Kry die sjabloon",
+    "modelText": "'n Excel-lêer met jou items as kolomme. Skryf een ry per dag: die datum (2026-11-03 of 03/11/2026), dan jou getalle. Tydsduur is in minute.",
+    "modelButton": "Laai die sjabloon af",
+    "fileTitle": "Kies jou ingevulde lêer",
+    "fileText": "'n .xlsx-lêer in die formaat van die sjabloon. Niks word gestoor voordat jy bevestig nie.",
+    "fileButton": "Kies 'n Excel-lêer",
+    "notExcel": "Hierdie lêer is nie 'n leesbare Excel-lêer (.xlsx) nie.",
+    "toFill(plural, param=n)": {
+      "one": "{n} dag om in te voer",
+      "other": "{n} dae om in te voer"
+    },
+    "nothing": "Geen dag om in te voer in hierdie lêer nie.",
+    "alreadyFilled(plural, param=n)": {
+      "one": "{n} dag reeds ingevul, soos dit is gelaat",
+      "other": "{n} dae reeds ingevul, soos dit is gelaat"
+    },
+    "future(plural, param=n)": {
+      "one": "{n} ry in die toekoms, geïgnoreer",
+      "other": "{n} rye in die toekoms, geïgnoreer"
+    },
+    "badRows(plural, param=n)": {
+      "one": "{n} onleesbare ry (ry {rows}): 'n datum of 'n getal om reg te maak",
+      "other": "{n} onleesbare rye (rye {rows}): 'n datum of 'n getal om reg te maak"
+    },
+    "unknownColumns": "Kolomme nie herken nie: {columns}",
+    "run(plural, param=n)": {
+      "one": "Voer {n} dag in",
+      "other": "Voer {n} dae in"
+    },
+    "progress": "{done} van {total}…",
+    "saved(plural, param=n)": {
+      "one": "{n} dag ingevoer.",
+      "other": "{n} dae ingevoer."
+    },
+    "failed(plural, param=n)": {
+      "one": "{n} dag kon nie gestoor word nie.",
+      "other": "{n} dae kon nie gestoor word nie."
+    },
+    "exportTile": "Voer uit",
+    "exportHint": "PDF, sigblad, WhatsApp",
+    "importTile": "Voer in",
+    "importHint": "Vanaf Excel"
+  },
+  "donation": {
+    "title": "Gee",
+    "menuHint": "Ondersteun hierdie toep, met die bedrag wat jy kies",
+    "intro": "Ondersteun hierdie toep met 'n gawe van die bedrag wat jy kies. Jy betaal veilig met Mobile Money of kaart.",
+    "amount": "Bedrag",
+    "other": "Ander bedrag",
+    "bounds": "Tussen {min} en {max}.",
+    "give": "Gee {amount}",
+    "giveCard": "Gee {amount} met kaart",
+    "unavailable": "Betaling is nou nie beskikbaar nie. Probeer later weer.",
+    "waitingSlow": "Wag nog. Jou gawe sal aangeteken word sodra die betaling aankom, selfs as jy hierdie bladsy toemaak.",
+    "waitingCard": "Voer jou kaart in op die veilige betaalbladsy. Jou gawe word hier bevestig sodra die betaling ontvang is.",
+    "thanksTitle": "Dankie vir jou gawe!",
+    "thanksText": "Jou gawe van {amount} is ontvang. Mag die Here jou honderdvoudig vergoed.",
+    "verse": "“God het 'n blymoedige gewer lief.” (2 Korintiërs 9:7)",
+    "done": "Klaar"
+  },
+  "tour": {
+    "skip": "Slaan oor",
+    "next": "Volgende",
+    "done": "Verstaan",
+    "stepOf": "{n}/{total}",
+    "replay": "Wys die kennismakingstoere weer",
+    "replayText": "Elke afdeling stel homself weer voor",
+    "replayed": "Klaar: elke afdeling sal homself weer voorstel met jou volgende besoek.",
+    "spaces": {
+      "home": "Tuis",
+      "reports": "Verslag",
+      "games": "Speletjies",
+      "bible": "Bybel",
+      "you": "Jy",
+      "prayer": "Gebed",
+      "hymns": "Liedere",
+      "teachings": "Leringe",
+      "ministry": "Ons bediening",
+      "events": "Geleenthede",
+      "donate": "Gee",
+      "premium": "Premium",
+      "documents": "Ons dokumente",
+      "notifications": "Kennisgewings"
+    },
+    "steps": {
+      "homeDay": {
+        "title": "Jou dag in 'n oogopslag",
+        "text": "Die goue ring vul op met jou daaglikse verslag. Langsaan: jou doelwitte, jou retraites, jou reeks en die dae van jou week."
+      },
+      "homeReport": {
+        "title": "Vandag se verslag",
+        "text": "Begin dit hier, of gaan voort waar jy gestop het. Dit stoor selfs sonder verbinding."
+      },
+      "homeShortcuts": {
+        "title": "Liedere en gebed",
+        "text": "Die gemeenskap se liedereboeke en jou 15-minuut-retraites is een tik weg."
+      },
+      "homeBell": {
+        "title": "Aankondigings",
+        "text": "Die klokkie bring jou nuus van jou leiers; 'n kentekentjie sê vir jou wanneer daar iets nuuts is."
+      },
+      "reportsViews": {
+        "title": "Vandag, Geskiedenis, Opsomming",
+        "text": "Vul jou dag in, kyk terug na vorige dae, en sien dan jou pad oor die week, die maand of die jaar."
+      },
+      "reportsDay": {
+        "title": "'n Ander dag",
+        "text": "Vergeet om gister in te vul? Kies die dag in die kalender."
+      },
+      "reportsStopwatch": {
+        "title": "Die stophorlosie",
+        "text": "Tyd jou gebed of jou lees: die minute word vanself by jou verslag gevoeg."
+      },
+      "reportsItems": {
+        "title": "Jou items en doelwitte",
+        "text": "Voeg jou eie items by en stel vir elkeen 'n doelwit, teen jou eie pas."
+      },
+      "reportsExport": {
+        "title": "Voer jou verslae uit",
+        "text": "As 'n PDF om te druk of te stuur, 'n sigblad vir Excel, of 'n boodskap vir WhatsApp, oor die tydperk wat jy kies. Dit is 'n Premium-funksie."
+      },
+      "gamesStats": {
+        "title": "Jou vordering",
+        "text": "Jou reeks, jou punte en vandag se doelwit; verder af, jou pad van lesse. Punte is vir die speletjie, nooit 'n maatstaf van jou geloof nie."
+      },
+      "gamesExtras": {
+        "title": "Ranglys, vlug en aflyn",
+        "text": "Sluit by die ranglys aan as jy wil, vlieg na Kanaän met \"Vers in vlug\", en bewaar 'n kursus om sonder verbinding te speel."
+      },
+      "biblePassage": {
+        "title": "Boek en hoofstuk",
+        "text": "Tik hier om 'n gedeelte te kies, of swiep om van hoofstuk te verander. Tik op 'n vers om dit te merk, te stoor of te deel."
+      },
+      "bibleVersion": {
+        "title": "Die vertaling",
+        "text": "Wissel tussen vertalings, en laai een af om sonder verbinding te lees en te soek."
+      },
+      "bibleListen": {
+        "title": "Luister na die Woord",
+        "text": "Jou foon se stem lees die hoofstuk vir jou, vers vir vers."
+      },
+      "bibleMore": {
+        "title": "Nog meer",
+        "text": "Jou leesplan, memorisering, My verse, die konkordansie en die boekmerk is hier."
+      },
+      "youCard": {
+        "title": "Jou kaart",
+        "text": "Jou foto, jou naam en jou gebruikersnaam: jou broers en susters vind jou met jou gebruikersnaam."
+      },
+      "youNumbers": {
+        "title": "Jou wandel",
+        "text": "Jou reeks, jou stappe en jou tyd met God hierdie maand. Hulle is joune: jy kies wat jy deel."
+      },
+      "youDiscover": {
+        "title": "Ontdek",
+        "text": "Geleenthede, ons bediening, oudioleringe en die gemeenskap se dokumente."
+      },
+      "youSettings": {
+        "title": "Instellings",
+        "text": "Herinnerings, voorkoms, taal… en 'n manier om hierdie toere weer te sien wanneer jy wil."
+      },
+      "prayerToday": {
+        "title": "Vandag se gebed",
+        "text": "Die dae wat jy hierdie week gebid het, jou gebedstyd, en die retraite om nou te begin."
+      },
+      "prayerReminders": {
+        "title": "Jou herinnerings",
+        "text": "Kies 'n tyd vir elke retraite: oggend, middag, aand en nag."
+      },
+      "prayerRoutine": {
+        "title": "Jou daaglikse roetine",
+        "text": "Vier retraites van 15 minute, punt vir punt gelei. Elkeen voeg sy tyd by jou verslag."
+      },
+      "prayerTogether": {
+        "title": "Bid saam",
+        "text": "Skep 'n onderwerp vir aanhoudende gebed en nooi broers en susters om dit saam met jou te dra."
+      },
+      "hymnsBook": {
+        "title": "Die liedereboek",
+        "text": "Swiep die omslag of tik op sy naam om van liedereboek te verander. Alles werk sonder internet."
+      },
+      "hymnsNumber": {
+        "title": "Gaan na nommer",
+        "text": "Tik die nommer wat by die diens aangekondig is, en die lied maak oop."
+      },
+      "hymnsSearch": {
+        "title": "Soek",
+        "text": "Vind 'n lied met sy titel of 'n paar woorde van sy lirieke."
+      },
+      "hymnsViews": {
+        "title": "Gunstelinge en onlangse",
+        "text": "Tik op 'n lied se ster om dit te bewaar; die laaste wat jy gesing het, wag hier vir jou."
+      },
+      "teachingsSearch": {
+        "title": "Vind 'n boodskap",
+        "text": "Met sy titel, die spreker of 'n woord uit sy beskrywing."
+      },
+      "teachingsFilters": {
+        "title": "Filtreer",
+        "text": "Kies 'n spreker, 'n jaar of 'n uitgawe."
+      },
+      "teachingsCategories": {
+        "title": "Onderwerpe",
+        "text": "Beweeg van een onderwerp na 'n ander; \"Afgelaai\" bewaar jou boodskappe om aflyn na te luister."
+      },
+      "ministryNations": {
+        "title": "Die nasies",
+        "text": "Draai die aardbol van die nasies waar die werk teenwoordig is, en bid vir elkeen."
+      },
+      "ministryLives": {
+        "title": "Ons stigter en ons leier",
+        "text": "Hul lewens, hul belangrike datums en wat God deur hulle gedoen het."
+      },
+      "ministryMenu": {
+        "title": "Ons doel, sendelinge en helde",
+        "text": "Die drie doelwitte van die bediening, en die lewens van diegene wat dit gedien het."
+      },
+      "eventsNext": {
+        "title": "Gemeenskapsgeleenthede",
+        "text": "Die volgende een wys hier: tik daarop om sy program te sien, in te skryf, 'n herinnering te kry of dit by jou kalender te voeg."
+      },
+      "donateAmounts": {
+        "title": "Jou gawe",
+        "text": "Kies 'n bedrag of voer jou eie in. Jou ondersteuning hou die toep aan die gang vir die hele gemeenskap."
+      },
+      "donateMethod": {
+        "title": "Jou betaalmetode",
+        "text": "Mobile Money of kaart, in jou land se geldeenheid."
+      },
+      "donateGive": {
+        "title": "Gee",
+        "text": "Betaling gaan deur 'n veilige bladsy. \"God het 'n blymoedige gewer lief\" (2 Korintiërs 9:7)."
+      },
+      "premiumBenefits": {
+        "title": "Wat Premium byvoeg",
+        "text": "Ekstra gerief, soos leringe sonder internet, jou jaar met God of die legstuk. Die hart van die toep bly gratis."
+      },
+      "premiumPlans": {
+        "title": "Die planne",
+        "text": "Kies die tydsduur wat by jou pas: maandeliks, ses maande, jaarliks of lewenslank."
+      },
+      "documentsSearch": {
+        "title": "Vind 'n dokument",
+        "text": "Met sy titel, beskrywing of kategorie. Tik op 'n dokument om dit oop te maak, die pyltjie om dit te bewaar."
+      },
+      "documentsCategories": {
+        "title": "Kategorieë",
+        "text": "Blaai deur die biblioteek, onderwerp vir onderwerp."
+      },
+      "notificationsInbox": {
+        "title": "Aankondigings",
+        "text": "Nuus van jou leiers kom hier aan, met hul prente en PDF'e."
+      }
+    }
+  }
+}

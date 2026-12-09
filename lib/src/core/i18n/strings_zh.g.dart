@@ -39,71 +39,71 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	TranslationsZh $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsZh(meta: meta ?? this.$meta);
 
 	// Translations
-	@override late final _Translations$app$zh app = _Translations$app$zh._(_root);
-	@override late final _Translations$common$zh common = _Translations$common$zh._(_root);
-	@override late final _Translations$errors$zh errors = _Translations$errors$zh._(_root);
-	@override late final _Translations$validation$zh validation = _Translations$validation$zh._(_root);
-	@override late final _Translations$welcome$zh welcome = _Translations$welcome$zh._(_root);
-	@override late final _Translations$auth$zh auth = _Translations$auth$zh._(_root);
-	@override late final _Translations$countries$zh countries = _Translations$countries$zh._(_root);
-	@override late final _Translations$nav$zh nav = _Translations$nav$zh._(_root);
-	@override late final _Translations$globalSearch$zh globalSearch = _Translations$globalSearch$zh._(_root);
-	@override late final _Translations$home$zh home = _Translations$home$zh._(_root);
-	@override late final _Translations$reports$zh reports = _Translations$reports$zh._(_root);
-	@override late final _Translations$reminder$zh reminder = _Translations$reminder$zh._(_root);
-	@override late final _Translations$export$zh export = _Translations$export$zh._(_root);
-	@override late final _Translations$items$zh items = _Translations$items$zh._(_root);
-	@override late final _Translations$newItem$zh newItem = _Translations$newItem$zh._(_root);
-	@override late final _Translations$more$zh more = _Translations$more$zh._(_root);
-	@override late final _Translations$authorities$zh authorities = _Translations$authorities$zh._(_root);
-	@override late final _Translations$members$zh members = _Translations$members$zh._(_root);
-	@override late final _Translations$admin$zh admin = _Translations$admin$zh._(_root);
-	@override late final _Translations$hymns$zh hymns = _Translations$hymns$zh._(_root);
-	@override late final _Translations$comingSoon$zh comingSoon = _Translations$comingSoon$zh._(_root);
-	@override late final _Translations$events$zh events = _Translations$events$zh._(_root);
-	@override late final _Translations$notifications$zh notifications = _Translations$notifications$zh._(_root);
-	@override late final _Translations$premium$zh premium = _Translations$premium$zh._(_root);
-	@override late final _Translations$homeWidget$zh homeWidget = _Translations$homeWidget$zh._(_root);
-	@override late final _Translations$ministry$zh ministry = _Translations$ministry$zh._(_root);
-	@override late final _Translations$prayer$zh prayer = _Translations$prayer$zh._(_root);
-	@override late final _Translations$sending$zh sending = _Translations$sending$zh._(_root);
-	@override late final _Translations$streak$zh streak = _Translations$streak$zh._(_root);
-	@override late final _Translations$shortcuts$zh shortcuts = _Translations$shortcuts$zh._(_root);
-	@override late final _Translations$blocking$zh blocking = _Translations$blocking$zh._(_root);
-	@override late final _Translations$verses$zh verses = _Translations$verses$zh._(_root);
-	@override late final _Translations$bibleStudy$zh bibleStudy = _Translations$bibleStudy$zh._(_root);
-	@override late final _Translations$bible$zh bible = _Translations$bible$zh._(_root);
-	@override late final _Translations$profilePhoto$zh profilePhoto = _Translations$profilePhoto$zh._(_root);
-	@override late final _Translations$disciples$zh disciples = _Translations$disciples$zh._(_root);
-	@override late final _Translations$weekStory$zh weekStory = _Translations$weekStory$zh._(_root);
-	@override late final _Translations$yearStory$zh yearStory = _Translations$yearStory$zh._(_root);
-	@override late final _Translations$seekFirst$zh seekFirst = _Translations$seekFirst$zh._(_root);
-	@override late final _Translations$documents$zh documents = _Translations$documents$zh._(_root);
-	@override late final _Translations$biblePlan$zh biblePlan = _Translations$biblePlan$zh._(_root);
-	@override late final _Translations$teachings$zh teachings = _Translations$teachings$zh._(_root);
-	@override late final _Translations$meditation$zh meditation = _Translations$meditation$zh._(_root);
-	@override late final _Translations$memorize$zh memorize = _Translations$memorize$zh._(_root);
-	@override late final _Translations$souls$zh souls = _Translations$souls$zh._(_root);
-	@override late final _Translations$finances$zh finances = _Translations$finances$zh._(_root);
-	@override late final _Translations$fasts$zh fasts = _Translations$fasts$zh._(_root);
-	@override late final _Translations$received$zh received = _Translations$received$zh._(_root);
-	@override late final _Translations$update$zh update = _Translations$update$zh._(_root);
-	@override late final _Translations$journey$zh journey = _Translations$journey$zh._(_root);
-	@override late final _Translations$gamification$zh gamification = _Translations$gamification$zh._(_root);
-	@override late final _Translations$menu$zh menu = _Translations$menu$zh._(_root);
-	@override late final _Translations$me$zh me = _Translations$me$zh._(_root);
-	@override late final _Translations$invite$zh invite = _Translations$invite$zh._(_root);
-	@override late final _Translations$settings$zh settings = _Translations$settings$zh._(_root);
-	@override late final _Translations$reading$zh reading = _Translations$reading$zh._(_root);
-	@override late final _Translations$games$zh games = _Translations$games$zh._(_root);
-	@override late final _Translations$sheetImport$zh sheetImport = _Translations$sheetImport$zh._(_root);
-	@override late final _Translations$donation$zh donation = _Translations$donation$zh._(_root);
-	@override late final _Translations$tour$zh tour = _Translations$tour$zh._(_root);
+	@override late final Translations$app$zh app = Translations$app$zh.internal(_root);
+	@override late final Translations$common$zh common = Translations$common$zh.internal(_root);
+	@override late final Translations$errors$zh errors = Translations$errors$zh.internal(_root);
+	@override late final Translations$validation$zh validation = Translations$validation$zh.internal(_root);
+	@override late final Translations$welcome$zh welcome = Translations$welcome$zh.internal(_root);
+	@override late final Translations$auth$zh auth = Translations$auth$zh.internal(_root);
+	@override late final Translations$countries$zh countries = Translations$countries$zh.internal(_root);
+	@override late final Translations$nav$zh nav = Translations$nav$zh.internal(_root);
+	@override late final Translations$globalSearch$zh globalSearch = Translations$globalSearch$zh.internal(_root);
+	@override late final Translations$home$zh home = Translations$home$zh.internal(_root);
+	@override late final Translations$reports$zh reports = Translations$reports$zh.internal(_root);
+	@override late final Translations$reminder$zh reminder = Translations$reminder$zh.internal(_root);
+	@override late final Translations$export$zh export = Translations$export$zh.internal(_root);
+	@override late final Translations$items$zh items = Translations$items$zh.internal(_root);
+	@override late final Translations$newItem$zh newItem = Translations$newItem$zh.internal(_root);
+	@override late final Translations$more$zh more = Translations$more$zh.internal(_root);
+	@override late final Translations$authorities$zh authorities = Translations$authorities$zh.internal(_root);
+	@override late final Translations$members$zh members = Translations$members$zh.internal(_root);
+	@override late final Translations$admin$zh admin = Translations$admin$zh.internal(_root);
+	@override late final Translations$hymns$zh hymns = Translations$hymns$zh.internal(_root);
+	@override late final Translations$comingSoon$zh comingSoon = Translations$comingSoon$zh.internal(_root);
+	@override late final Translations$events$zh events = Translations$events$zh.internal(_root);
+	@override late final Translations$notifications$zh notifications = Translations$notifications$zh.internal(_root);
+	@override late final Translations$premium$zh premium = Translations$premium$zh.internal(_root);
+	@override late final Translations$homeWidget$zh homeWidget = Translations$homeWidget$zh.internal(_root);
+	@override late final Translations$ministry$zh ministry = Translations$ministry$zh.internal(_root);
+	@override late final Translations$prayer$zh prayer = Translations$prayer$zh.internal(_root);
+	@override late final Translations$sending$zh sending = Translations$sending$zh.internal(_root);
+	@override late final Translations$streak$zh streak = Translations$streak$zh.internal(_root);
+	@override late final Translations$shortcuts$zh shortcuts = Translations$shortcuts$zh.internal(_root);
+	@override late final Translations$blocking$zh blocking = Translations$blocking$zh.internal(_root);
+	@override late final Translations$verses$zh verses = Translations$verses$zh.internal(_root);
+	@override late final Translations$bibleStudy$zh bibleStudy = Translations$bibleStudy$zh.internal(_root);
+	@override late final Translations$bible$zh bible = Translations$bible$zh.internal(_root);
+	@override late final Translations$profilePhoto$zh profilePhoto = Translations$profilePhoto$zh.internal(_root);
+	@override late final Translations$disciples$zh disciples = Translations$disciples$zh.internal(_root);
+	@override late final Translations$weekStory$zh weekStory = Translations$weekStory$zh.internal(_root);
+	@override late final Translations$yearStory$zh yearStory = Translations$yearStory$zh.internal(_root);
+	@override late final Translations$seekFirst$zh seekFirst = Translations$seekFirst$zh.internal(_root);
+	@override late final Translations$documents$zh documents = Translations$documents$zh.internal(_root);
+	@override late final Translations$biblePlan$zh biblePlan = Translations$biblePlan$zh.internal(_root);
+	@override late final Translations$teachings$zh teachings = Translations$teachings$zh.internal(_root);
+	@override late final Translations$meditation$zh meditation = Translations$meditation$zh.internal(_root);
+	@override late final Translations$memorize$zh memorize = Translations$memorize$zh.internal(_root);
+	@override late final Translations$souls$zh souls = Translations$souls$zh.internal(_root);
+	@override late final Translations$finances$zh finances = Translations$finances$zh.internal(_root);
+	@override late final Translations$fasts$zh fasts = Translations$fasts$zh.internal(_root);
+	@override late final Translations$received$zh received = Translations$received$zh.internal(_root);
+	@override late final Translations$update$zh update = Translations$update$zh.internal(_root);
+	@override late final Translations$journey$zh journey = Translations$journey$zh.internal(_root);
+	@override late final Translations$gamification$zh gamification = Translations$gamification$zh.internal(_root);
+	@override late final Translations$menu$zh menu = Translations$menu$zh.internal(_root);
+	@override late final Translations$me$zh me = Translations$me$zh.internal(_root);
+	@override late final Translations$invite$zh invite = Translations$invite$zh.internal(_root);
+	@override late final Translations$settings$zh settings = Translations$settings$zh.internal(_root);
+	@override late final Translations$reading$zh reading = Translations$reading$zh.internal(_root);
+	@override late final Translations$games$zh games = Translations$games$zh.internal(_root);
+	@override late final Translations$sheetImport$zh sheetImport = Translations$sheetImport$zh.internal(_root);
+	@override late final Translations$donation$zh donation = Translations$donation$zh.internal(_root);
+	@override late final Translations$tour$zh tour = Translations$tour$zh.internal(_root);
 }
 
 // Path: app
-class _Translations$app$zh extends Translations$app$fr {
-	_Translations$app$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$app$zh extends Translations$app$fr {
+	Translations$app$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -117,8 +117,8 @@ class _Translations$app$zh extends Translations$app$fr {
 }
 
 // Path: common
-class _Translations$common$zh extends Translations$common$fr {
-	_Translations$common$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$common$zh extends Translations$common$fr {
+	Translations$common$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -138,8 +138,8 @@ class _Translations$common$zh extends Translations$common$fr {
 }
 
 // Path: errors
-class _Translations$errors$zh extends Translations$errors$fr {
-	_Translations$errors$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$errors$zh extends Translations$errors$fr {
+	Translations$errors$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -178,8 +178,8 @@ class _Translations$errors$zh extends Translations$errors$fr {
 }
 
 // Path: validation
-class _Translations$validation$zh extends Translations$validation$fr {
-	_Translations$validation$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$validation$zh extends Translations$validation$fr {
+	Translations$validation$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -194,17 +194,17 @@ class _Translations$validation$zh extends Translations$validation$fr {
 }
 
 // Path: welcome
-class _Translations$welcome$zh extends Translations$welcome$fr {
-	_Translations$welcome$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$welcome$zh extends Translations$welcome$fr {
+	Translations$welcome$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override late final _Translations$welcome$seek$zh seek = _Translations$welcome$seek$zh._(_root);
-	@override late final _Translations$welcome$worship$zh worship = _Translations$welcome$worship$zh._(_root);
-	@override late final _Translations$welcome$community$zh community = _Translations$welcome$community$zh._(_root);
+	@override late final Translations$welcome$seek$zh seek = Translations$welcome$seek$zh.internal(_root);
+	@override late final Translations$welcome$worship$zh worship = Translations$welcome$worship$zh.internal(_root);
+	@override late final Translations$welcome$community$zh community = Translations$welcome$community$zh.internal(_root);
 	@override String step({required Object current, required Object total}) => '第 ${current} 页，共 ${total} 页';
-	@override late final _Translations$welcome$sample$zh sample = _Translations$welcome$sample$zh._(_root);
+	@override late final Translations$welcome$sample$zh sample = Translations$welcome$sample$zh.internal(_root);
 	@override String get next => '继续';
 	@override String get skip => '跳过';
 	@override String get createAccount => '创建账号';
@@ -212,8 +212,8 @@ class _Translations$welcome$zh extends Translations$welcome$fr {
 }
 
 // Path: auth
-class _Translations$auth$zh extends Translations$auth$fr {
-	_Translations$auth$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$auth$zh extends Translations$auth$fr {
+	Translations$auth$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -223,18 +223,18 @@ class _Translations$auth$zh extends Translations$auth$fr {
 	@override String get password => '密码';
 	@override String get showPassword => '显示密码';
 	@override String get hidePassword => '隐藏密码';
-	@override late final _Translations$auth$login$zh login = _Translations$auth$login$zh._(_root);
-	@override late final _Translations$auth$register$zh register = _Translations$auth$register$zh._(_root);
-	@override late final _Translations$auth$church$zh church = _Translations$auth$church$zh._(_root);
-	@override late final _Translations$auth$forgot$zh forgot = _Translations$auth$forgot$zh._(_root);
-	@override late final _Translations$auth$biometric$zh biometric = _Translations$auth$biometric$zh._(_root);
-	@override late final _Translations$auth$social$zh social = _Translations$auth$social$zh._(_root);
-	@override late final _Translations$auth$change$zh change = _Translations$auth$change$zh._(_root);
+	@override late final Translations$auth$login$zh login = Translations$auth$login$zh.internal(_root);
+	@override late final Translations$auth$register$zh register = Translations$auth$register$zh.internal(_root);
+	@override late final Translations$auth$church$zh church = Translations$auth$church$zh.internal(_root);
+	@override late final Translations$auth$forgot$zh forgot = Translations$auth$forgot$zh.internal(_root);
+	@override late final Translations$auth$biometric$zh biometric = Translations$auth$biometric$zh.internal(_root);
+	@override late final Translations$auth$social$zh social = Translations$auth$social$zh.internal(_root);
+	@override late final Translations$auth$change$zh change = Translations$auth$change$zh.internal(_root);
 }
 
 // Path: countries
-class _Translations$countries$zh extends Translations$countries$fr {
-	_Translations$countries$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$countries$zh extends Translations$countries$fr {
+	Translations$countries$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -247,8 +247,8 @@ class _Translations$countries$zh extends Translations$countries$fr {
 }
 
 // Path: nav
-class _Translations$nav$zh extends Translations$nav$fr {
-	_Translations$nav$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$nav$zh extends Translations$nav$fr {
+	Translations$nav$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -263,8 +263,8 @@ class _Translations$nav$zh extends Translations$nav$fr {
 }
 
 // Path: globalSearch
-class _Translations$globalSearch$zh extends Translations$globalSearch$fr {
-	_Translations$globalSearch$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$globalSearch$zh extends Translations$globalSearch$fr {
+	Translations$globalSearch$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -276,7 +276,7 @@ class _Translations$globalSearch$zh extends Translations$globalSearch$fr {
 	@override String get clearRecent => '全部清除';
 	@override String removeRecent({required Object query}) => '移除“${query}”';
 	@override String get all => '全部';
-	@override late final _Translations$globalSearch$kinds$zh kinds = _Translations$globalSearch$kinds$zh._(_root);
+	@override late final Translations$globalSearch$kinds$zh kinds = Translations$globalSearch$kinds$zh.internal(_root);
 	@override String get seeAll => '查看全部';
 	@override String none({required Object query}) => '没有找到“${query}”的结果。';
 	@override String get offline => '未联网：联网后这部分会回来。';
@@ -284,8 +284,8 @@ class _Translations$globalSearch$zh extends Translations$globalSearch$fr {
 }
 
 // Path: home
-class _Translations$home$zh extends Translations$home$fr {
-	_Translations$home$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$home$zh extends Translations$home$fr {
+	Translations$home$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -331,15 +331,15 @@ class _Translations$home$zh extends Translations$home$fr {
 }
 
 // Path: reports
-class _Translations$reports$zh extends Translations$reports$fr {
-	_Translations$reports$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$reports$zh extends Translations$reports$fr {
+	Translations$reports$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => '每日汇报';
 	@override String get myItems => '我的项目';
-	@override late final _Translations$reports$tabs$zh tabs = _Translations$reports$tabs$zh._(_root);
+	@override late final Translations$reports$tabs$zh tabs = Translations$reports$tabs$zh.internal(_root);
 	@override String get pickDay => '选择日期';
 	@override String filled({required Object filled, required Object total}) => '已填写 ${filled}/${total} 项';
 	@override String get statusSaved => '已保存';
@@ -352,13 +352,13 @@ class _Translations$reports$zh extends Translations$reports$fr {
 	@override String get noteHint => '一节经文、一件感恩的事……';
 	@override String get save => '保存当天汇报';
 	@override String get saved => '当天汇报已保存';
-	@override late final _Translations$reports$measure$zh measure = _Translations$reports$measure$zh._(_root);
+	@override late final Translations$reports$measure$zh measure = Translations$reports$measure$zh.internal(_root);
 	@override String times({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '${n} 次',
 	);
-	@override late final _Translations$reports$sheet$zh sheet = _Translations$reports$sheet$zh._(_root);
-	@override late final _Translations$reports$history$zh history = _Translations$reports$history$zh._(_root);
-	@override late final _Translations$reports$summary$zh summary = _Translations$reports$summary$zh._(_root);
+	@override late final Translations$reports$sheet$zh sheet = Translations$reports$sheet$zh.internal(_root);
+	@override late final Translations$reports$history$zh history = Translations$reports$history$zh.internal(_root);
+	@override late final Translations$reports$summary$zh summary = Translations$reports$summary$zh.internal(_root);
 	@override String get noItems => '暂时没有需要填写的项目。';
 	@override String get statusPending => '尚未发送';
 	@override String get savedOffline => '没有网络：当天汇报已保存在手机上，联网后会尽快发送。';
@@ -370,19 +370,19 @@ class _Translations$reports$zh extends Translations$reports$fr {
 	@override String get goalReached => '已达成目标';
 	@override String get dayGoals => '当天目标';
 	@override String goalsReached({required Object reached, required Object total}) => '已达成：${reached}/${total}';
-	@override late final _Translations$reports$standardItems$zh standardItems = _Translations$reports$standardItems$zh._(_root);
-	@override late final _Translations$reports$units$zh units = _Translations$reports$units$zh._(_root);
-	@override late final _Translations$reports$timer$zh timer = _Translations$reports$timer$zh._(_root);
+	@override late final Translations$reports$standardItems$zh standardItems = Translations$reports$standardItems$zh.internal(_root);
+	@override late final Translations$reports$units$zh units = Translations$reports$units$zh.internal(_root);
+	@override late final Translations$reports$timer$zh timer = Translations$reports$timer$zh.internal(_root);
 }
 
 // Path: reminder
-class _Translations$reminder$zh extends Translations$reminder$fr {
-	_Translations$reminder$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$reminder$zh extends Translations$reminder$fr {
+	Translations$reminder$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override late final _Translations$reminder$comeback$zh comeback = _Translations$reminder$comeback$zh._(_root);
+	@override late final Translations$reminder$comeback$zh comeback = Translations$reminder$comeback$zh.internal(_root);
 	@override String get title => '你的今日汇报';
 	@override String get body => '在今天结束前，花一分钟记下你的读经、祷告……';
 	@override String get channel => '汇报提醒';
@@ -400,8 +400,8 @@ class _Translations$reminder$zh extends Translations$reminder$fr {
 }
 
 // Path: export
-class _Translations$export$zh extends Translations$export$fr {
-	_Translations$export$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$export$zh extends Translations$export$fr {
+	Translations$export$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -434,12 +434,12 @@ class _Translations$export$zh extends Translations$export$fr {
 	@override String get tooLong => '最多选择 366 天。';
 	@override String get fileName => '每日汇报';
 	@override String subject({required Object period}) => '我的每日汇报：${period}';
-	@override late final _Translations$export$doc$zh doc = _Translations$export$doc$zh._(_root);
+	@override late final Translations$export$doc$zh doc = Translations$export$doc$zh.internal(_root);
 }
 
 // Path: items
-class _Translations$items$zh extends Translations$items$fr {
-	_Translations$items$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$items$zh extends Translations$items$fr {
+	Translations$items$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -454,7 +454,7 @@ class _Translations$items$zh extends Translations$items$fr {
 	@override String archived({required Object code}) => '${code} 已归档';
 	@override String get create => '创建项目';
 	@override String get footnote => '已归档的项目不再出现在你的汇报中，但数据仍会保留在历史记录里。';
-	@override late final _Translations$items$measure$zh measure = _Translations$items$measure$zh._(_root);
+	@override late final Translations$items$measure$zh measure = Translations$items$measure$zh.internal(_root);
 	@override String get goalAdd => '添加目标';
 	@override String goal({required Object value}) => '目标：每天 ${value}';
 	@override String get goalTitle => '每日目标';
@@ -463,12 +463,12 @@ class _Translations$items$zh extends Translations$items$fr {
 	@override String get goalSaved => '目标已保存';
 	@override String get goalRemoved => '目标已移除';
 	@override String edit({required Object code}) => '编辑 ${code}';
-	@override late final _Translations$items$limit$zh limit = _Translations$items$limit$zh._(_root);
+	@override late final Translations$items$limit$zh limit = Translations$items$limit$zh.internal(_root);
 }
 
 // Path: newItem
-class _Translations$newItem$zh extends Translations$newItem$fr {
-	_Translations$newItem$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$newItem$zh extends Translations$newItem$fr {
+	Translations$newItem$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -500,8 +500,8 @@ class _Translations$newItem$zh extends Translations$newItem$fr {
 }
 
 // Path: more
-class _Translations$more$zh extends Translations$more$fr {
-	_Translations$more$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$more$zh extends Translations$more$fr {
+	Translations$more$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -544,8 +544,8 @@ class _Translations$more$zh extends Translations$more$fr {
 }
 
 // Path: authorities
-class _Translations$authorities$zh extends Translations$authorities$fr {
-	_Translations$authorities$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$authorities$zh extends Translations$authorities$fr {
+	Translations$authorities$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -566,7 +566,7 @@ class _Translations$authorities$zh extends Translations$authorities$fr {
 		zero: '暂时还没有',
 		other: '${n} 人',
 	);
-	@override late final _Translations$authorities$form$zh form = _Translations$authorities$form$zh._(_root);
+	@override late final Translations$authorities$form$zh form = Translations$authorities$form$zh.internal(_root);
 	@override String get statusPending => '等待中';
 	@override String get statusDeclined => '已拒绝';
 	@override String pendingHelp({required Object name}) => '${name} 接受后，你就能看到其联系方式。';
@@ -580,18 +580,18 @@ class _Translations$authorities$zh extends Translations$authorities$fr {
 	@override String requestsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '${n} 个请求待查看',
 	);
-	@override late final _Translations$authorities$sharing$zh sharing = _Translations$authorities$sharing$zh._(_root);
+	@override late final Translations$authorities$sharing$zh sharing = Translations$authorities$sharing$zh.internal(_root);
 	@override String get makeMaker => '设为我的门训者';
 	@override String makeMakerTitle({required Object name}) => '将 ${name} 设为你的门训者？';
 	@override String makeMakerText({required Object name}) => '${name} 会收到通知。';
 	@override String makeMakerTextFormer({required Object name, required Object former}) => '${name} 会收到通知。${former} 仍是你的属灵权柄之一。';
 	@override String madeMaker({required Object name}) => '${name} 现在是你的门训者。';
-	@override late final _Translations$authorities$financeSharing$zh financeSharing = _Translations$authorities$financeSharing$zh._(_root);
+	@override late final Translations$authorities$financeSharing$zh financeSharing = Translations$authorities$financeSharing$zh.internal(_root);
 }
 
 // Path: members
-class _Translations$members$zh extends Translations$members$fr {
-	_Translations$members$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$members$zh extends Translations$members$fr {
+	Translations$members$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -606,12 +606,12 @@ class _Translations$members$zh extends Translations$members$fr {
 	@override String get usernameInvalid => '3–30 个字符：字母、数字、「.」和「_」，不能以符号开头或结尾。';
 	@override String get usernameReserved => '该用户名已被保留。';
 	@override String usernameSaved({required Object username}) => '用户名已保存：@${username}';
-	@override late final _Translations$members$deleteAccount$zh deleteAccount = _Translations$members$deleteAccount$zh._(_root);
+	@override late final Translations$members$deleteAccount$zh deleteAccount = Translations$members$deleteAccount$zh.internal(_root);
 }
 
 // Path: admin
-class _Translations$admin$zh extends Translations$admin$fr {
-	_Translations$admin$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$admin$zh extends Translations$admin$fr {
+	Translations$admin$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -630,15 +630,15 @@ class _Translations$admin$zh extends Translations$admin$fr {
 }
 
 // Path: hymns
-class _Translations$hymns$zh extends Translations$hymns$fr {
-	_Translations$hymns$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$hymns$zh extends Translations$hymns$fr {
+	Translations$hymns$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get searchHint => '编号、标题或歌词';
 	@override String get openNumber => '按编号查找';
-	@override late final _Translations$hymns$tabs$zh tabs = _Translations$hymns$tabs$zh._(_root);
+	@override late final Translations$hymns$tabs$zh tabs = Translations$hymns$tabs$zh.internal(_root);
 	@override String get chooseBook => '选择诗歌本';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '${n} 首诗歌',
@@ -655,18 +655,18 @@ class _Translations$hymns$zh extends Translations$hymns$fr {
 	@override String verse({required Object label}) => '第 ${label} 节';
 	@override String times({required Object n}) => '×${n}';
 	@override String get loadFailed => '无法打开诗歌本。';
-	@override late final _Translations$hymns$reader$zh reader = _Translations$hymns$reader$zh._(_root);
-	@override late final _Translations$hymns$projection$zh projection = _Translations$hymns$projection$zh._(_root);
-	@override late final _Translations$hymns$pad$zh pad = _Translations$hymns$pad$zh._(_root);
+	@override late final Translations$hymns$reader$zh reader = Translations$hymns$reader$zh.internal(_root);
+	@override late final Translations$hymns$projection$zh projection = Translations$hymns$projection$zh.internal(_root);
+	@override late final Translations$hymns$pad$zh pad = Translations$hymns$pad$zh.internal(_root);
 	@override String get changeBook => '切换诗歌本';
 	@override String get random => '随机';
-	@override late final _Translations$hymns$lyrics$zh lyrics = _Translations$hymns$lyrics$zh._(_root);
-	@override late final _Translations$hymns$audio$zh audio = _Translations$hymns$audio$zh._(_root);
+	@override late final Translations$hymns$lyrics$zh lyrics = Translations$hymns$lyrics$zh.internal(_root);
+	@override late final Translations$hymns$audio$zh audio = Translations$hymns$audio$zh.internal(_root);
 }
 
 // Path: comingSoon
-class _Translations$comingSoon$zh extends Translations$comingSoon$fr {
-	_Translations$comingSoon$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$comingSoon$zh extends Translations$comingSoon$fr {
+	Translations$comingSoon$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -676,8 +676,8 @@ class _Translations$comingSoon$zh extends Translations$comingSoon$fr {
 }
 
 // Path: events
-class _Translations$events$zh extends Translations$events$fr {
-	_Translations$events$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$events$zh extends Translations$events$fr {
+	Translations$events$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -726,7 +726,7 @@ class _Translations$events$zh extends Translations$events$fr {
 	@override String get share => '分享';
 	@override String get directions => '路线';
 	@override String get viewPoster => '查看海报';
-	@override late final _Translations$events$tabs$zh tabs = _Translations$events$tabs$zh._(_root);
+	@override late final Translations$events$tabs$zh tabs = Translations$events$tabs$zh.internal(_root);
 	@override String get noProgram => '日程即将公布。';
 	@override String get noNews => '此活动暂无动态。';
 	@override String get pinned => '置顶';
@@ -744,19 +744,19 @@ class _Translations$events$zh extends Translations$events$fr {
 	@override String shareText({required Object title, required Object dates, required Object place}) => '${title}\n${dates} · ${place}\n在 CMFI Connect 应用中报名。';
 	@override String get full => '此活动已没有名额。';
 	@override String get closed => '此活动的报名已截止。';
-	@override late final _Translations$events$register$zh register = _Translations$events$register$zh._(_root);
-	@override late final _Translations$events$reminder$zh reminder = _Translations$events$reminder$zh._(_root);
-	@override late final _Translations$events$admin$zh admin = _Translations$events$admin$zh._(_root);
+	@override late final Translations$events$register$zh register = Translations$events$register$zh.internal(_root);
+	@override late final Translations$events$reminder$zh reminder = Translations$events$reminder$zh.internal(_root);
+	@override late final Translations$events$admin$zh admin = Translations$events$admin$zh.internal(_root);
 	@override String upcomingCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '${n} 个即将举行的活动',
 	);
 	@override String slide({required Object current, required Object total}) => '第 ${current} 个活动，共 ${total} 个';
-	@override late final _Translations$events$pay$zh pay = _Translations$events$pay$zh._(_root);
+	@override late final Translations$events$pay$zh pay = Translations$events$pay$zh.internal(_root);
 }
 
 // Path: notifications
-class _Translations$notifications$zh extends Translations$notifications$fr {
-	_Translations$notifications$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$notifications$zh extends Translations$notifications$fr {
+	Translations$notifications$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -778,8 +778,8 @@ class _Translations$notifications$zh extends Translations$notifications$fr {
 }
 
 // Path: premium
-class _Translations$premium$zh extends Translations$premium$fr {
-	_Translations$premium$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$premium$zh extends Translations$premium$fr {
+	Translations$premium$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -847,22 +847,22 @@ class _Translations$premium$zh extends Translations$premium$fr {
 	@override String get yearText => '你一年的故事：你的忠心、祷告时间、精彩时刻，可保存也可分享。';
 	@override String get freeForAll => '圣经、祷告、退修、报告和诗歌对所有人始终免费。';
 	@override String get includes => 'Premium 包含';
-	@override late final _Translations$premium$end$zh end = _Translations$premium$end$zh._(_root);
-	@override late final _Translations$premium$nudge$zh nudge = _Translations$premium$nudge$zh._(_root);
+	@override late final Translations$premium$end$zh end = Translations$premium$end$zh.internal(_root);
+	@override late final Translations$premium$nudge$zh nudge = Translations$premium$nudge$zh.internal(_root);
 	@override String get preview => 'Premium 中你的目标预览';
-	@override late final _Translations$premium$renewal$zh renewal = _Translations$premium$renewal$zh._(_root);
+	@override late final Translations$premium$renewal$zh renewal = Translations$premium$renewal$zh.internal(_root);
 	@override String get devCancel => '取消订阅 (dev)';
 	@override String get devCancelTitle => '取消订阅';
 	@override String get devCancelText => '在此手机上忘记商店（Test Store）中购买的 Premium，以便测试新的购买。网站上的 Premium 或赠送给团队的 Premium 不变。';
 	@override String get devCancelDone => '订阅已取消 (dev)';
 	@override String get exportTitle => '导出和导入你的报告';
 	@override String get exportText => '按周或按月，PDF 或 Excel 格式。';
-	@override late final _Translations$premium$welcome$zh welcome = _Translations$premium$welcome$zh._(_root);
+	@override late final Translations$premium$welcome$zh welcome = Translations$premium$welcome$zh.internal(_root);
 }
 
 // Path: homeWidget
-class _Translations$homeWidget$zh extends Translations$homeWidget$fr {
-	_Translations$homeWidget$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$homeWidget$zh extends Translations$homeWidget$fr {
+	Translations$homeWidget$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -876,8 +876,8 @@ class _Translations$homeWidget$zh extends Translations$homeWidget$fr {
 }
 
 // Path: ministry
-class _Translations$ministry$zh extends Translations$ministry$fr {
-	_Translations$ministry$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$ministry$zh extends Translations$ministry$fr {
+	Translations$ministry$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -940,18 +940,18 @@ class _Translations$ministry$zh extends Translations$ministry$fr {
 		'tv': '电视',
 		'internet': '互联网',
 	};
-	@override late final _Translations$ministry$goals$zh goals = _Translations$ministry$goals$zh._(_root);
-	@override late final _Translations$ministry$lives$zh lives = _Translations$ministry$lives$zh._(_root);
+	@override late final Translations$ministry$goals$zh goals = Translations$ministry$goals$zh.internal(_root);
+	@override late final Translations$ministry$lives$zh lives = Translations$ministry$lives$zh.internal(_root);
 }
 
 // Path: prayer
-class _Translations$prayer$zh extends Translations$prayer$fr {
-	_Translations$prayer$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$prayer$zh extends Translations$prayer$fr {
+	Translations$prayer$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override late final _Translations$prayer$presence$zh presence = _Translations$prayer$presence$zh._(_root);
+	@override late final Translations$prayer$presence$zh presence = Translations$prayer$presence$zh.internal(_root);
 	@override Map<String, String> get moments => {
 		'morning': '早晨',
 		'noon': '中午',
@@ -964,23 +964,23 @@ class _Translations$prayer$zh extends Translations$prayer$fr {
 		'evening': '傍晚祷告',
 		'night': '夜晚祷告',
 	};
-	@override late final _Translations$prayer$hero$zh hero = _Translations$prayer$hero$zh._(_root);
-	@override late final _Translations$prayer$today$zh today = _Translations$prayer$today$zh._(_root);
-	@override late final _Translations$prayer$routine$zh routine = _Translations$prayer$routine$zh._(_root);
+	@override late final Translations$prayer$hero$zh hero = Translations$prayer$hero$zh.internal(_root);
+	@override late final Translations$prayer$today$zh today = Translations$prayer$today$zh.internal(_root);
+	@override late final Translations$prayer$routine$zh routine = Translations$prayer$routine$zh.internal(_root);
 	@override String get together => '一起祷告';
-	@override late final _Translations$prayer$reminders$zh reminders = _Translations$prayer$reminders$zh._(_root);
-	@override late final _Translations$prayer$retreat$zh retreat = _Translations$prayer$retreat$zh._(_root);
-	@override late final _Translations$prayer$session$zh session = _Translations$prayer$session$zh._(_root);
-	@override late final _Translations$prayer$done$zh done = _Translations$prayer$done$zh._(_root);
-	@override late final _Translations$prayer$topics$zh topics = _Translations$prayer$topics$zh._(_root);
-	@override late final _Translations$prayer$lists$zh lists = _Translations$prayer$lists$zh._(_root);
-	@override late final _Translations$prayer$importunity$zh importunity = _Translations$prayer$importunity$zh._(_root);
-	@override late final _Translations$prayer$free$zh free = _Translations$prayer$free$zh._(_root);
+	@override late final Translations$prayer$reminders$zh reminders = Translations$prayer$reminders$zh.internal(_root);
+	@override late final Translations$prayer$retreat$zh retreat = Translations$prayer$retreat$zh.internal(_root);
+	@override late final Translations$prayer$session$zh session = Translations$prayer$session$zh.internal(_root);
+	@override late final Translations$prayer$done$zh done = Translations$prayer$done$zh.internal(_root);
+	@override late final Translations$prayer$topics$zh topics = Translations$prayer$topics$zh.internal(_root);
+	@override late final Translations$prayer$lists$zh lists = Translations$prayer$lists$zh.internal(_root);
+	@override late final Translations$prayer$importunity$zh importunity = Translations$prayer$importunity$zh.internal(_root);
+	@override late final Translations$prayer$free$zh free = Translations$prayer$free$zh.internal(_root);
 }
 
 // Path: sending
-class _Translations$sending$zh extends Translations$sending$fr {
-	_Translations$sending$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$sending$zh extends Translations$sending$fr {
+	Translations$sending$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1033,8 +1033,8 @@ class _Translations$sending$zh extends Translations$sending$fr {
 }
 
 // Path: streak
-class _Translations$streak$zh extends Translations$streak$fr {
-	_Translations$streak$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$streak$zh extends Translations$streak$fr {
+	Translations$streak$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1045,14 +1045,14 @@ class _Translations$streak$zh extends Translations$streak$fr {
 	@override String cardDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '天，与神同在',
 	);
-	@override late final _Translations$streak$lines$zh lines = _Translations$streak$lines$zh._(_root);
+	@override late final Translations$streak$lines$zh lines = Translations$streak$lines$zh.internal(_root);
 	@override String get share => '分享';
 	@override String get close => '继续';
 }
 
 // Path: shortcuts
-class _Translations$shortcuts$zh extends Translations$shortcuts$fr {
-	_Translations$shortcuts$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$shortcuts$zh extends Translations$shortcuts$fr {
+	Translations$shortcuts$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1063,8 +1063,8 @@ class _Translations$shortcuts$zh extends Translations$shortcuts$fr {
 }
 
 // Path: blocking
-class _Translations$blocking$zh extends Translations$blocking$fr {
-	_Translations$blocking$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$blocking$zh extends Translations$blocking$fr {
+	Translations$blocking$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1077,7 +1077,7 @@ class _Translations$blocking$zh extends Translations$blocking$fr {
 	@override String blocked({required Object name}) => '${name}将无法再邀请你。';
 	@override String get reportTitle => '举报这条邀请';
 	@override String get reportText => '告诉我们哪里不对：团契的负责人会查看。';
-	@override late final _Translations$blocking$reasons$zh reasons = _Translations$blocking$reasons$zh._(_root);
+	@override late final Translations$blocking$reasons$zh reasons = Translations$blocking$reasons$zh.internal(_root);
 	@override String get comment => '备注';
 	@override String get commentHint => '负责人需要了解的情况';
 	@override String get send => '提交举报';
@@ -1090,8 +1090,8 @@ class _Translations$blocking$zh extends Translations$blocking$fr {
 }
 
 // Path: verses
-class _Translations$verses$zh extends Translations$verses$fr {
-	_Translations$verses$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$verses$zh extends Translations$verses$fr {
+	Translations$verses$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1115,8 +1115,8 @@ class _Translations$verses$zh extends Translations$verses$fr {
 }
 
 // Path: bibleStudy
-class _Translations$bibleStudy$zh extends Translations$bibleStudy$fr {
-	_Translations$bibleStudy$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$bibleStudy$zh extends Translations$bibleStudy$fr {
+	Translations$bibleStudy$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1146,8 +1146,8 @@ class _Translations$bibleStudy$zh extends Translations$bibleStudy$fr {
 }
 
 // Path: bible
-class _Translations$bible$zh extends Translations$bible$fr {
-	_Translations$bible$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$bible$zh extends Translations$bible$fr {
+	Translations$bible$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1202,7 +1202,7 @@ class _Translations$bible$zh extends Translations$bible$fr {
 	@override String get noHighlights => '点一节经文，再选一种颜色来标记它。';
 	@override String get tapHint => '点一节经文，即可标记、收藏、复制或分享。';
 	@override String highlight({required Object color}) => '用${color}标记';
-	@override late final _Translations$bible$colors$zh colors = _Translations$bible$colors$zh._(_root);
+	@override late final Translations$bible$colors$zh colors = Translations$bible$colors$zh.internal(_root);
 	@override String get removeHighlight => '移除颜色';
 	@override String get addFavorite => '收藏到我的经文';
 	@override String get removeFavorite => '从我的经文中移除';
@@ -1249,18 +1249,18 @@ class _Translations$bible$zh extends Translations$bible$fr {
 	@override String get noCrossReferences => '此段经文没有串珠。';
 	@override String get crossReferencesSource => '来源：OpenBible.info（CC-BY）';
 	@override String readOn({required Object site}) => '在 ${site} 上阅读（受版权保护）';
-	@override late final _Translations$bible$listen$zh listen = _Translations$bible$listen$zh._(_root);
+	@override late final Translations$bible$listen$zh listen = Translations$bible$listen$zh.internal(_root);
 	@override String listeningAt({required Object place, required Object verse}) => '${place} · 第 ${verse} 节';
 	@override String get stopListening => '停止朗读';
 	@override String get note => '注释';
 	@override String get noteOpen => '查看注释';
-	@override late final _Translations$bible$studyHome$zh studyHome = _Translations$bible$studyHome$zh._(_root);
-	@override late final _Translations$bible$v2$zh v2 = _Translations$bible$v2$zh._(_root);
+	@override late final Translations$bible$studyHome$zh studyHome = Translations$bible$studyHome$zh.internal(_root);
+	@override late final Translations$bible$v2$zh v2 = Translations$bible$v2$zh.internal(_root);
 }
 
 // Path: profilePhoto
-class _Translations$profilePhoto$zh extends Translations$profilePhoto$fr {
-	_Translations$profilePhoto$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$profilePhoto$zh extends Translations$profilePhoto$fr {
+	Translations$profilePhoto$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1281,8 +1281,8 @@ class _Translations$profilePhoto$zh extends Translations$profilePhoto$fr {
 }
 
 // Path: disciples
-class _Translations$disciples$zh extends Translations$disciples$fr {
-	_Translations$disciples$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$disciples$zh extends Translations$disciples$fr {
+	Translations$disciples$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1346,12 +1346,12 @@ class _Translations$disciples$zh extends Translations$disciples$fr {
 	@override String noReportDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '${n} 天没有报告',
 	);
-	@override late final _Translations$disciples$finances$zh finances = _Translations$disciples$finances$zh._(_root);
+	@override late final Translations$disciples$finances$zh finances = Translations$disciples$finances$zh.internal(_root);
 }
 
 // Path: weekStory
-class _Translations$weekStory$zh extends Translations$weekStory$fr {
-	_Translations$weekStory$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$weekStory$zh extends Translations$weekStory$fr {
+	Translations$weekStory$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1407,8 +1407,8 @@ class _Translations$weekStory$zh extends Translations$weekStory$fr {
 }
 
 // Path: yearStory
-class _Translations$yearStory$zh extends Translations$yearStory$fr {
-	_Translations$yearStory$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$yearStory$zh extends Translations$yearStory$fr {
+	Translations$yearStory$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1466,7 +1466,7 @@ class _Translations$yearStory$zh extends Translations$yearStory$fr {
 	@override String get goalsReached => '平均达成';
 	@override String bestMonth({required Object month, required Object percent}) => '你最好的月份：${month} · ${percent}';
 	@override String get yearWordLead => '你的年度关键词';
-	@override late final _Translations$yearStory$yearWords$zh yearWords = _Translations$yearStory$yearWords$zh._(_root);
+	@override late final Translations$yearStory$yearWords$zh yearWords = Translations$yearStory$yearWords$zh.internal(_root);
 	@override String yearWordGoals({required Object percent}) => '达成了 ${percent} 的目标';
 	@override String get summaryTitle => '我与神同在的一年';
 	@override String get statDays => '天已填写';
@@ -1497,8 +1497,8 @@ class _Translations$yearStory$zh extends Translations$yearStory$fr {
 }
 
 // Path: seekFirst
-class _Translations$seekFirst$zh extends Translations$seekFirst$fr {
-	_Translations$seekFirst$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$seekFirst$zh extends Translations$seekFirst$fr {
+	Translations$seekFirst$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1536,7 +1536,7 @@ class _Translations$seekFirst$zh extends Translations$seekFirst$fr {
 	@override String moreOn({required Object time}) => '从 ${time} 起，直到你的汇报';
 	@override String get moreOff => '在完成汇报前关闭应用';
 	@override String get privacy => 'CMFI Connect 永远看不到你选择了哪些应用：它们只保存在你的 iPhone 上。';
-	@override late final _Translations$seekFirst$shield$zh shield = _Translations$seekFirst$shield$zh._(_root);
+	@override late final Translations$seekFirst$shield$zh shield = Translations$seekFirst$shield$zh.internal(_root);
 	@override String get permissionsAndroid => '为了关闭你的应用，CMFI Connect 需要在即将打开的设置中开启两项权限：“使用情况访问权限”（知道哪个应用在前台）和“显示在其他应用上层”（显示“先求神”页面）。任何数据都不会离开你的手机。';
 	@override String get permissionsContinue => '继续';
 	@override String get deniedAndroid => '没有这两项权限，CMFI Connect 无法关闭应用。你可以在“设置 › 应用 › 特殊访问权限”中开启。';
@@ -1544,8 +1544,8 @@ class _Translations$seekFirst$zh extends Translations$seekFirst$fr {
 }
 
 // Path: documents
-class _Translations$documents$zh extends Translations$documents$fr {
-	_Translations$documents$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$documents$zh extends Translations$documents$fr {
+	Translations$documents$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1568,12 +1568,12 @@ class _Translations$documents$zh extends Translations$documents$fr {
 		other: '${n} 个文件',
 	);
 	@override String get more => '查看更多';
-	@override late final _Translations$documents$admin$zh admin = _Translations$documents$admin$zh._(_root);
+	@override late final Translations$documents$admin$zh admin = Translations$documents$admin$zh.internal(_root);
 }
 
 // Path: biblePlan
-class _Translations$biblePlan$zh extends Translations$biblePlan$fr {
-	_Translations$biblePlan$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$biblePlan$zh extends Translations$biblePlan$fr {
+	Translations$biblePlan$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1647,8 +1647,8 @@ class _Translations$biblePlan$zh extends Translations$biblePlan$fr {
 }
 
 // Path: teachings
-class _Translations$teachings$zh extends Translations$teachings$fr {
-	_Translations$teachings$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$teachings$zh extends Translations$teachings$fr {
+	Translations$teachings$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1778,8 +1778,8 @@ class _Translations$teachings$zh extends Translations$teachings$fr {
 }
 
 // Path: meditation
-class _Translations$meditation$zh extends Translations$meditation$fr {
-	_Translations$meditation$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$meditation$zh extends Translations$meditation$fr {
+	Translations$meditation$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1804,8 +1804,8 @@ class _Translations$meditation$zh extends Translations$meditation$fr {
 }
 
 // Path: memorize
-class _Translations$memorize$zh extends Translations$memorize$fr {
-	_Translations$memorize$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$memorize$zh extends Translations$memorize$fr {
+	Translations$memorize$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1889,8 +1889,8 @@ class _Translations$memorize$zh extends Translations$memorize$fr {
 }
 
 // Path: souls
-class _Translations$souls$zh extends Translations$souls$fr {
-	_Translations$souls$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$souls$zh extends Translations$souls$fr {
+	Translations$souls$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -1952,7 +1952,7 @@ class _Translations$souls$zh extends Translations$souls$fr {
 	@override String get noNotes => '还没有备注。';
 	@override String get deleteNote => '删除备注';
 	@override String get export => '导出（表格）';
-	@override late final _Translations$souls$csv$zh csv = _Translations$souls$csv$zh._(_root);
+	@override late final Translations$souls$csv$zh csv = Translations$souls$csv$zh.internal(_root);
 	@override String lock({required Object method}) => '使用${method}锁定';
 	@override String get lockedTitle => '灵魂跟进已锁定';
 	@override String get unlock => '解锁';
@@ -1974,8 +1974,8 @@ class _Translations$souls$zh extends Translations$souls$fr {
 }
 
 // Path: finances
-class _Translations$finances$zh extends Translations$finances$fr {
-	_Translations$finances$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$finances$zh extends Translations$finances$fr {
+	Translations$finances$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2016,7 +2016,7 @@ class _Translations$finances$zh extends Translations$finances$fr {
 	@override String get currency => '货币';
 	@override String get currencyHint => '记下第一笔金额后就不能再更改。';
 	@override String get invalidAmount => '请输入有效的金额。';
-	@override late final _Translations$finances$envelopes$zh envelopes = _Translations$finances$envelopes$zh._(_root);
+	@override late final Translations$finances$envelopes$zh envelopes = Translations$finances$envelopes$zh.internal(_root);
 	@override String percent({required Object n}) => '${n}%';
 	@override String get income => '收入';
 	@override String get titheDue => '本月应缴十一';
@@ -2057,7 +2057,7 @@ class _Translations$finances$zh extends Translations$finances$fr {
 	@override String get previousMonth => '上个月';
 	@override String get nextMonth => '下个月';
 	@override String get noEnvelope => '请先添加一个信封。';
-	@override late final _Translations$finances$kinds$zh kinds = _Translations$finances$kinds$zh._(_root);
+	@override late final Translations$finances$kinds$zh kinds = Translations$finances$kinds$zh.internal(_root);
 	@override String get debtsTitle => '债务';
 	@override String get debtsLeft => '待还金额';
 	@override String nextDebt({required Object name}) => '下一笔要还：${name}';
@@ -2086,7 +2086,7 @@ class _Translations$finances$zh extends Translations$finances$fr {
 	@override String stepsDone({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '第 ${n} / 6 步',
 	);
-	@override late final _Translations$finances$debtSteps$zh debtSteps = _Translations$finances$debtSteps$zh._(_root);
+	@override late final Translations$finances$debtSteps$zh debtSteps = Translations$finances$debtSteps$zh.internal(_root);
 	@override String get flowTitle => '收入与支出';
 	@override String get flowIn => '收入';
 	@override String get flowOut => '支出';
@@ -2101,20 +2101,20 @@ class _Translations$finances$zh extends Translations$finances$fr {
 	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}：收入 ${incoming}，支出 ${outgoing}';
 	@override String get titheDoneTitle => '什一奉献已全部献上！';
 	@override String get amen => '阿们';
-	@override late final _Translations$finances$report$zh report = _Translations$finances$report$zh._(_root);
+	@override late final Translations$finances$report$zh report = Translations$finances$report$zh.internal(_root);
 	@override String get seeReport => '查看本月总结';
-	@override late final _Translations$finances$wisdom$zh wisdom = _Translations$finances$wisdom$zh._(_root);
-	@override late final _Translations$finances$categories$zh categories = _Translations$finances$categories$zh._(_root);
-	@override late final _Translations$finances$plan$zh plan = _Translations$finances$plan$zh._(_root);
-	@override late final _Translations$finances$envelopeForm$zh envelopeForm = _Translations$finances$envelopeForm$zh._(_root);
-	@override late final _Translations$finances$advice$zh advice = _Translations$finances$advice$zh._(_root);
-	@override late final _Translations$finances$categoryWords$zh categoryWords = _Translations$finances$categoryWords$zh._(_root);
-	@override late final _Translations$finances$export$zh export = _Translations$finances$export$zh._(_root);
+	@override late final Translations$finances$wisdom$zh wisdom = Translations$finances$wisdom$zh.internal(_root);
+	@override late final Translations$finances$categories$zh categories = Translations$finances$categories$zh.internal(_root);
+	@override late final Translations$finances$plan$zh plan = Translations$finances$plan$zh.internal(_root);
+	@override late final Translations$finances$envelopeForm$zh envelopeForm = Translations$finances$envelopeForm$zh.internal(_root);
+	@override late final Translations$finances$advice$zh advice = Translations$finances$advice$zh.internal(_root);
+	@override late final Translations$finances$categoryWords$zh categoryWords = Translations$finances$categoryWords$zh.internal(_root);
+	@override late final Translations$finances$export$zh export = Translations$finances$export$zh.internal(_root);
 }
 
 // Path: fasts
-class _Translations$fasts$zh extends Translations$fasts$fr {
-	_Translations$fasts$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$fasts$zh extends Translations$fasts$fr {
+	Translations$fasts$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2171,8 +2171,8 @@ class _Translations$fasts$zh extends Translations$fasts$fr {
 }
 
 // Path: received
-class _Translations$received$zh extends Translations$received$fr {
-	_Translations$received$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$received$zh extends Translations$received$fr {
+	Translations$received$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2203,8 +2203,8 @@ class _Translations$received$zh extends Translations$received$fr {
 }
 
 // Path: update
-class _Translations$update$zh extends Translations$update$fr {
-	_Translations$update$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$update$zh extends Translations$update$fr {
+	Translations$update$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2225,8 +2225,8 @@ class _Translations$update$zh extends Translations$update$fr {
 }
 
 // Path: journey
-class _Translations$journey$zh extends Translations$journey$fr {
-	_Translations$journey$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$journey$zh extends Translations$journey$fr {
+	Translations$journey$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2239,29 +2239,29 @@ class _Translations$journey$zh extends Translations$journey$fr {
 	@override String get newStep => '新的里程';
 	@override String get see => '查看我的里程';
 	@override String get go => '继续';
-	@override late final _Translations$journey$groups$zh groups = _Translations$journey$groups$zh._(_root);
-	@override late final _Translations$journey$steps$zh steps = _Translations$journey$steps$zh._(_root);
-	@override late final _Translations$journey$daily$zh daily = _Translations$journey$daily$zh._(_root);
-	@override late final _Translations$journey$grace$zh grace = _Translations$journey$grace$zh._(_root);
+	@override late final Translations$journey$groups$zh groups = Translations$journey$groups$zh.internal(_root);
+	@override late final Translations$journey$steps$zh steps = Translations$journey$steps$zh.internal(_root);
+	@override late final Translations$journey$daily$zh daily = Translations$journey$daily$zh.internal(_root);
+	@override late final Translations$journey$grace$zh grace = Translations$journey$grace$zh.internal(_root);
 }
 
 // Path: gamification
-class _Translations$gamification$zh extends Translations$gamification$fr {
-	_Translations$gamification$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$gamification$zh extends Translations$gamification$fr {
+	Translations$gamification$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override late final _Translations$gamification$tabs$zh tabs = _Translations$gamification$tabs$zh._(_root);
-	@override late final _Translations$gamification$next$zh next = _Translations$gamification$next$zh._(_root);
-	@override late final _Translations$gamification$cap$zh cap = _Translations$gamification$cap$zh._(_root);
-	@override late final _Translations$gamification$cards$zh cards = _Translations$gamification$cards$zh._(_root);
-	@override late final _Translations$gamification$collective$zh collective = _Translations$gamification$collective$zh._(_root);
+	@override late final Translations$gamification$tabs$zh tabs = Translations$gamification$tabs$zh.internal(_root);
+	@override late final Translations$gamification$next$zh next = Translations$gamification$next$zh.internal(_root);
+	@override late final Translations$gamification$cap$zh cap = Translations$gamification$cap$zh.internal(_root);
+	@override late final Translations$gamification$cards$zh cards = Translations$gamification$cards$zh.internal(_root);
+	@override late final Translations$gamification$collective$zh collective = Translations$gamification$collective$zh.internal(_root);
 }
 
 // Path: menu
-class _Translations$menu$zh extends Translations$menu$fr {
-	_Translations$menu$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$menu$zh extends Translations$menu$fr {
+	Translations$menu$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2272,8 +2272,8 @@ class _Translations$menu$zh extends Translations$menu$fr {
 }
 
 // Path: me
-class _Translations$me$zh extends Translations$me$fr {
-	_Translations$me$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$me$zh extends Translations$me$fr {
+	Translations$me$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2294,8 +2294,8 @@ class _Translations$me$zh extends Translations$me$fr {
 }
 
 // Path: invite
-class _Translations$invite$zh extends Translations$invite$fr {
-	_Translations$invite$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$invite$zh extends Translations$invite$fr {
+	Translations$invite$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2303,14 +2303,14 @@ class _Translations$invite$zh extends Translations$invite$fr {
 	@override String get menuTitle => '邀请朋友';
 	@override String get menuSubtitle => '对方完成第一周后，各得 1 个月 Premium';
 	@override String get renameWarning => '如果你更改昵称，已经发出的邀请链接将失效。';
-	@override late final _Translations$invite$screen$zh screen = _Translations$invite$screen$zh._(_root);
-	@override late final _Translations$invite$field$zh field = _Translations$invite$field$zh._(_root);
+	@override late final Translations$invite$screen$zh screen = Translations$invite$screen$zh.internal(_root);
+	@override late final Translations$invite$field$zh field = Translations$invite$field$zh.internal(_root);
 	@override String get alreadyMember => '你已经有账户了：这个邀请是给新成员的。';
 }
 
 // Path: settings
-class _Translations$settings$zh extends Translations$settings$fr {
-	_Translations$settings$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$settings$zh extends Translations$settings$fr {
+	Translations$settings$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2328,8 +2328,8 @@ class _Translations$settings$zh extends Translations$settings$fr {
 }
 
 // Path: reading
-class _Translations$reading$zh extends Translations$reading$fr {
-	_Translations$reading$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$reading$zh extends Translations$reading$fr {
+	Translations$reading$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2402,8 +2402,8 @@ class _Translations$reading$zh extends Translations$reading$fr {
 }
 
 // Path: games
-class _Translations$games$zh extends Translations$games$fr {
-	_Translations$games$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$games$zh extends Translations$games$fr {
+	Translations$games$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2497,15 +2497,15 @@ class _Translations$games$zh extends Translations$games$fr {
 	@override String get flightAgain => '再试一次';
 	@override String get flightNext => '换一节经文';
 	@override String get flightDone => '完成';
-	@override late final _Translations$games$journey$zh journey = _Translations$games$journey$zh._(_root);
+	@override late final Translations$games$journey$zh journey = Translations$games$journey$zh.internal(_root);
 	@override String flightHearts({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '${n} 颗心',
 	);
 }
 
 // Path: sheetImport
-class _Translations$sheetImport$zh extends Translations$sheetImport$fr {
-	_Translations$sheetImport$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$sheetImport$zh extends Translations$sheetImport$fr {
+	Translations$sheetImport$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2552,8 +2552,8 @@ class _Translations$sheetImport$zh extends Translations$sheetImport$fr {
 }
 
 // Path: donation
-class _Translations$donation$zh extends Translations$donation$fr {
-	_Translations$donation$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$donation$zh extends Translations$donation$fr {
+	Translations$donation$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2576,8 +2576,8 @@ class _Translations$donation$zh extends Translations$donation$fr {
 }
 
 // Path: tour
-class _Translations$tour$zh extends Translations$tour$fr {
-	_Translations$tour$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$zh extends Translations$tour$fr {
+	Translations$tour$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2589,13 +2589,13 @@ class _Translations$tour$zh extends Translations$tour$fr {
 	@override String get replay => '重新查看各板块介绍';
 	@override String get replayText => '每个板块将再次介绍自己';
 	@override String get replayed => '好的：下次打开时，每个板块都会再次介绍自己。';
-	@override late final _Translations$tour$spaces$zh spaces = _Translations$tour$spaces$zh._(_root);
-	@override late final _Translations$tour$steps$zh steps = _Translations$tour$steps$zh._(_root);
+	@override late final Translations$tour$spaces$zh spaces = Translations$tour$spaces$zh.internal(_root);
+	@override late final Translations$tour$steps$zh steps = Translations$tour$steps$zh.internal(_root);
 }
 
 // Path: welcome.seek
-class _Translations$welcome$seek$zh extends Translations$welcome$seek$fr {
-	_Translations$welcome$seek$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$welcome$seek$zh extends Translations$welcome$seek$fr {
+	Translations$welcome$seek$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2607,8 +2607,8 @@ class _Translations$welcome$seek$zh extends Translations$welcome$seek$fr {
 }
 
 // Path: welcome.worship
-class _Translations$welcome$worship$zh extends Translations$welcome$worship$fr {
-	_Translations$welcome$worship$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$welcome$worship$zh extends Translations$welcome$worship$fr {
+	Translations$welcome$worship$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2620,8 +2620,8 @@ class _Translations$welcome$worship$zh extends Translations$welcome$worship$fr {
 }
 
 // Path: welcome.community
-class _Translations$welcome$community$zh extends Translations$welcome$community$fr {
-	_Translations$welcome$community$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$welcome$community$zh extends Translations$welcome$community$fr {
+	Translations$welcome$community$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2633,8 +2633,8 @@ class _Translations$welcome$community$zh extends Translations$welcome$community$
 }
 
 // Path: welcome.sample
-class _Translations$welcome$sample$zh extends Translations$welcome$sample$fr {
-	_Translations$welcome$sample$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$welcome$sample$zh extends Translations$welcome$sample$fr {
+	Translations$welcome$sample$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2658,8 +2658,8 @@ class _Translations$welcome$sample$zh extends Translations$welcome$sample$fr {
 }
 
 // Path: auth.login
-class _Translations$auth$login$zh extends Translations$auth$login$fr {
-	_Translations$auth$login$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$auth$login$zh extends Translations$auth$login$fr {
+	Translations$auth$login$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2673,8 +2673,8 @@ class _Translations$auth$login$zh extends Translations$auth$login$fr {
 }
 
 // Path: auth.register
-class _Translations$auth$register$zh extends Translations$auth$register$fr {
-	_Translations$auth$register$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$auth$register$zh extends Translations$auth$register$fr {
+	Translations$auth$register$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2694,8 +2694,8 @@ class _Translations$auth$register$zh extends Translations$auth$register$fr {
 }
 
 // Path: auth.church
-class _Translations$auth$church$zh extends Translations$auth$church$fr {
-	_Translations$auth$church$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$auth$church$zh extends Translations$auth$church$fr {
+	Translations$auth$church$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2719,8 +2719,8 @@ class _Translations$auth$church$zh extends Translations$auth$church$fr {
 }
 
 // Path: auth.forgot
-class _Translations$auth$forgot$zh extends Translations$auth$forgot$fr {
-	_Translations$auth$forgot$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$auth$forgot$zh extends Translations$auth$forgot$fr {
+	Translations$auth$forgot$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2754,8 +2754,8 @@ class _Translations$auth$forgot$zh extends Translations$auth$forgot$fr {
 }
 
 // Path: auth.biometric
-class _Translations$auth$biometric$zh extends Translations$auth$biometric$fr {
-	_Translations$auth$biometric$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$auth$biometric$zh extends Translations$auth$biometric$fr {
+	Translations$auth$biometric$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2781,8 +2781,8 @@ class _Translations$auth$biometric$zh extends Translations$auth$biometric$fr {
 }
 
 // Path: auth.social
-class _Translations$auth$social$zh extends Translations$auth$social$fr {
-	_Translations$auth$social$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$auth$social$zh extends Translations$auth$social$fr {
+	Translations$auth$social$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2803,8 +2803,8 @@ class _Translations$auth$social$zh extends Translations$auth$social$fr {
 }
 
 // Path: auth.change
-class _Translations$auth$change$zh extends Translations$auth$change$fr {
-	_Translations$auth$change$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$auth$change$zh extends Translations$auth$change$fr {
+	Translations$auth$change$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2826,8 +2826,8 @@ class _Translations$auth$change$zh extends Translations$auth$change$fr {
 }
 
 // Path: globalSearch.kinds
-class _Translations$globalSearch$kinds$zh extends Translations$globalSearch$kinds$fr {
-	_Translations$globalSearch$kinds$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$globalSearch$kinds$zh extends Translations$globalSearch$kinds$fr {
+	Translations$globalSearch$kinds$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2842,8 +2842,8 @@ class _Translations$globalSearch$kinds$zh extends Translations$globalSearch$kind
 }
 
 // Path: reports.tabs
-class _Translations$reports$tabs$zh extends Translations$reports$tabs$fr {
-	_Translations$reports$tabs$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$reports$tabs$zh extends Translations$reports$tabs$fr {
+	Translations$reports$tabs$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2854,8 +2854,8 @@ class _Translations$reports$tabs$zh extends Translations$reports$tabs$fr {
 }
 
 // Path: reports.measure
-class _Translations$reports$measure$zh extends Translations$reports$measure$fr {
-	_Translations$reports$measure$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$reports$measure$zh extends Translations$reports$measure$fr {
+	Translations$reports$measure$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2868,8 +2868,8 @@ class _Translations$reports$measure$zh extends Translations$reports$measure$fr {
 }
 
 // Path: reports.sheet
-class _Translations$reports$sheet$zh extends Translations$reports$sheet$fr {
-	_Translations$reports$sheet$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$reports$sheet$zh extends Translations$reports$sheet$fr {
+	Translations$reports$sheet$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2888,8 +2888,8 @@ class _Translations$reports$sheet$zh extends Translations$reports$sheet$fr {
 }
 
 // Path: reports.history
-class _Translations$reports$history$zh extends Translations$reports$history$fr {
-	_Translations$reports$history$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$reports$history$zh extends Translations$reports$history$fr {
+	Translations$reports$history$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2906,8 +2906,8 @@ class _Translations$reports$history$zh extends Translations$reports$history$fr {
 }
 
 // Path: reports.summary
-class _Translations$reports$summary$zh extends Translations$reports$summary$fr {
-	_Translations$reports$summary$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$reports$summary$zh extends Translations$reports$summary$fr {
+	Translations$reports$summary$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2943,12 +2943,12 @@ class _Translations$reports$summary$zh extends Translations$reports$summary$fr {
 	@override String get evolution => '目标的进展';
 	@override String get evolutionHint => '最近 12 周，一周接一周。';
 	@override String get premiumYear => '年度视图和目标进展随 Premium 提供。';
-	@override late final _Translations$reports$summary$time$zh time = _Translations$reports$summary$time$zh._(_root);
+	@override late final Translations$reports$summary$time$zh time = Translations$reports$summary$time$zh.internal(_root);
 }
 
 // Path: reports.standardItems
-class _Translations$reports$standardItems$zh extends Translations$reports$standardItems$fr {
-	_Translations$reports$standardItems$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$reports$standardItems$zh extends Translations$reports$standardItems$fr {
+	Translations$reports$standardItems$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -2965,21 +2965,21 @@ class _Translations$reports$standardItems$zh extends Translations$reports$standa
 }
 
 // Path: reports.units
-class _Translations$reports$units$zh extends Translations$reports$units$fr {
-	_Translations$reports$units$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$reports$units$zh extends Translations$reports$units$fr {
+	Translations$reports$units$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override late final _Translations$reports$units$chapters$zh chapters = _Translations$reports$units$chapters$zh._(_root);
-	@override late final _Translations$reports$units$times$zh times = _Translations$reports$units$times$zh._(_root);
-	@override late final _Translations$reports$units$pages$zh pages = _Translations$reports$units$pages$zh._(_root);
-	@override late final _Translations$reports$units$percent$zh percent = _Translations$reports$units$percent$zh._(_root);
+	@override late final Translations$reports$units$chapters$zh chapters = Translations$reports$units$chapters$zh.internal(_root);
+	@override late final Translations$reports$units$times$zh times = Translations$reports$units$times$zh.internal(_root);
+	@override late final Translations$reports$units$pages$zh pages = Translations$reports$units$pages$zh.internal(_root);
+	@override late final Translations$reports$units$percent$zh percent = Translations$reports$units$percent$zh.internal(_root);
 }
 
 // Path: reports.timer
-class _Translations$reports$timer$zh extends Translations$reports$timer$fr {
-	_Translations$reports$timer$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$reports$timer$zh extends Translations$reports$timer$fr {
+	Translations$reports$timer$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3011,8 +3011,8 @@ class _Translations$reports$timer$zh extends Translations$reports$timer$fr {
 }
 
 // Path: reminder.comeback
-class _Translations$reminder$comeback$zh extends Translations$reminder$comeback$fr {
-	_Translations$reminder$comeback$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$reminder$comeback$zh extends Translations$reminder$comeback$fr {
+	Translations$reminder$comeback$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3029,8 +3029,8 @@ class _Translations$reminder$comeback$zh extends Translations$reminder$comeback$
 }
 
 // Path: export.doc
-class _Translations$export$doc$zh extends Translations$export$doc$fr {
-	_Translations$export$doc$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$export$doc$zh extends Translations$export$doc$fr {
+	Translations$export$doc$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3060,8 +3060,8 @@ class _Translations$export$doc$zh extends Translations$export$doc$fr {
 }
 
 // Path: items.measure
-class _Translations$items$measure$zh extends Translations$items$measure$fr {
-	_Translations$items$measure$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$items$measure$zh extends Translations$items$measure$fr {
+	Translations$items$measure$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3074,8 +3074,8 @@ class _Translations$items$measure$zh extends Translations$items$measure$fr {
 }
 
 // Path: items.limit
-class _Translations$items$limit$zh extends Translations$items$limit$fr {
-	_Translations$items$limit$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$items$limit$zh extends Translations$items$limit$fr {
+	Translations$items$limit$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3091,8 +3091,8 @@ class _Translations$items$limit$zh extends Translations$items$limit$fr {
 }
 
 // Path: authorities.form
-class _Translations$authorities$form$zh extends Translations$authorities$form$fr {
-	_Translations$authorities$form$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$authorities$form$zh extends Translations$authorities$form$fr {
+	Translations$authorities$form$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3123,8 +3123,8 @@ class _Translations$authorities$form$zh extends Translations$authorities$form$fr
 }
 
 // Path: authorities.sharing
-class _Translations$authorities$sharing$zh extends Translations$authorities$sharing$fr {
-	_Translations$authorities$sharing$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$authorities$sharing$zh extends Translations$authorities$sharing$fr {
+	Translations$authorities$sharing$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3136,8 +3136,8 @@ class _Translations$authorities$sharing$zh extends Translations$authorities$shar
 }
 
 // Path: authorities.financeSharing
-class _Translations$authorities$financeSharing$zh extends Translations$authorities$financeSharing$fr {
-	_Translations$authorities$financeSharing$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$authorities$financeSharing$zh extends Translations$authorities$financeSharing$fr {
+	Translations$authorities$financeSharing$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3149,8 +3149,8 @@ class _Translations$authorities$financeSharing$zh extends Translations$authoriti
 }
 
 // Path: members.deleteAccount
-class _Translations$members$deleteAccount$zh extends Translations$members$deleteAccount$fr {
-	_Translations$members$deleteAccount$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$members$deleteAccount$zh extends Translations$members$deleteAccount$fr {
+	Translations$members$deleteAccount$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3174,8 +3174,8 @@ class _Translations$members$deleteAccount$zh extends Translations$members$delete
 }
 
 // Path: hymns.tabs
-class _Translations$hymns$tabs$zh extends Translations$hymns$tabs$fr {
-	_Translations$hymns$tabs$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$hymns$tabs$zh extends Translations$hymns$tabs$fr {
+	Translations$hymns$tabs$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3186,8 +3186,8 @@ class _Translations$hymns$tabs$zh extends Translations$hymns$tabs$fr {
 }
 
 // Path: hymns.reader
-class _Translations$hymns$reader$zh extends Translations$hymns$reader$fr {
-	_Translations$hymns$reader$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$hymns$reader$zh extends Translations$hymns$reader$fr {
+	Translations$hymns$reader$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3226,8 +3226,8 @@ class _Translations$hymns$reader$zh extends Translations$hymns$reader$fr {
 }
 
 // Path: hymns.projection
-class _Translations$hymns$projection$zh extends Translations$hymns$projection$fr {
-	_Translations$hymns$projection$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$hymns$projection$zh extends Translations$hymns$projection$fr {
+	Translations$hymns$projection$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3240,8 +3240,8 @@ class _Translations$hymns$projection$zh extends Translations$hymns$projection$fr
 }
 
 // Path: hymns.pad
-class _Translations$hymns$pad$zh extends Translations$hymns$pad$fr {
-	_Translations$hymns$pad$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$hymns$pad$zh extends Translations$hymns$pad$fr {
+	Translations$hymns$pad$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3254,8 +3254,8 @@ class _Translations$hymns$pad$zh extends Translations$hymns$pad$fr {
 }
 
 // Path: hymns.lyrics
-class _Translations$hymns$lyrics$zh extends Translations$hymns$lyrics$fr {
-	_Translations$hymns$lyrics$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$hymns$lyrics$zh extends Translations$hymns$lyrics$fr {
+	Translations$hymns$lyrics$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3281,8 +3281,8 @@ class _Translations$hymns$lyrics$zh extends Translations$hymns$lyrics$fr {
 }
 
 // Path: hymns.audio
-class _Translations$hymns$audio$zh extends Translations$hymns$audio$fr {
-	_Translations$hymns$audio$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$hymns$audio$zh extends Translations$hymns$audio$fr {
+	Translations$hymns$audio$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3297,8 +3297,8 @@ class _Translations$hymns$audio$zh extends Translations$hymns$audio$fr {
 }
 
 // Path: events.tabs
-class _Translations$events$tabs$zh extends Translations$events$tabs$fr {
-	_Translations$events$tabs$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$events$tabs$zh extends Translations$events$tabs$fr {
+	Translations$events$tabs$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3310,8 +3310,8 @@ class _Translations$events$tabs$zh extends Translations$events$tabs$fr {
 }
 
 // Path: events.register
-class _Translations$events$register$zh extends Translations$events$register$fr {
-	_Translations$events$register$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$events$register$zh extends Translations$events$register$fr {
+	Translations$events$register$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3342,8 +3342,8 @@ class _Translations$events$register$zh extends Translations$events$register$fr {
 }
 
 // Path: events.reminder
-class _Translations$events$reminder$zh extends Translations$events$reminder$fr {
-	_Translations$events$reminder$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$events$reminder$zh extends Translations$events$reminder$fr {
+	Translations$events$reminder$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3354,8 +3354,8 @@ class _Translations$events$reminder$zh extends Translations$events$reminder$fr {
 }
 
 // Path: events.admin
-class _Translations$events$admin$zh extends Translations$events$admin$fr {
-	_Translations$events$admin$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$events$admin$zh extends Translations$events$admin$fr {
+	Translations$events$admin$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3471,8 +3471,8 @@ class _Translations$events$admin$zh extends Translations$events$admin$fr {
 }
 
 // Path: events.pay
-class _Translations$events$pay$zh extends Translations$events$pay$fr {
-	_Translations$events$pay$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$events$pay$zh extends Translations$events$pay$fr {
+	Translations$events$pay$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3494,7 +3494,7 @@ class _Translations$events$pay$zh extends Translations$events$pay$fr {
 	@override String get failedTitle => '付款未成功';
 	@override String get paidNote => '报名已付款。如需取消，请联系组织者，他们会为你退款。';
 	@override String get peopleLocked => '已付款的人数不能再更改。';
-	@override late final _Translations$events$pay$failures$zh failures = _Translations$events$pay$failures$zh._(_root);
+	@override late final Translations$events$pay$failures$zh failures = Translations$events$pay$failures$zh.internal(_root);
 	@override String get later => '稍后付款';
 	@override String toPay({required Object amount}) => '待付：${amount}';
 	@override String get payNow => '付款';
@@ -3512,8 +3512,8 @@ class _Translations$events$pay$zh extends Translations$events$pay$fr {
 }
 
 // Path: premium.end
-class _Translations$premium$end$zh extends Translations$premium$end$fr {
-	_Translations$premium$end$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$premium$end$zh extends Translations$premium$end$fr {
+	Translations$premium$end$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3528,8 +3528,8 @@ class _Translations$premium$end$zh extends Translations$premium$end$fr {
 }
 
 // Path: premium.nudge
-class _Translations$premium$nudge$zh extends Translations$premium$nudge$fr {
-	_Translations$premium$nudge$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$premium$nudge$zh extends Translations$premium$nudge$fr {
+	Translations$premium$nudge$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3541,8 +3541,8 @@ class _Translations$premium$nudge$zh extends Translations$premium$nudge$fr {
 }
 
 // Path: premium.renewal
-class _Translations$premium$renewal$zh extends Translations$premium$renewal$fr {
-	_Translations$premium$renewal$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$premium$renewal$zh extends Translations$premium$renewal$fr {
+	Translations$premium$renewal$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3556,8 +3556,8 @@ class _Translations$premium$renewal$zh extends Translations$premium$renewal$fr {
 }
 
 // Path: premium.welcome
-class _Translations$premium$welcome$zh extends Translations$premium$welcome$fr {
-	_Translations$premium$welcome$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$premium$welcome$zh extends Translations$premium$welcome$fr {
+	Translations$premium$welcome$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3588,31 +3588,31 @@ class _Translations$premium$welcome$zh extends Translations$premium$welcome$fr {
 }
 
 // Path: ministry.goals
-class _Translations$ministry$goals$zh extends Translations$ministry$goals$fr {
-	_Translations$ministry$goals$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$ministry$goals$zh extends Translations$ministry$goals$fr {
+	Translations$ministry$goals$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override late final _Translations$ministry$goals$crusade$zh crusade = _Translations$ministry$goals$crusade$zh._(_root);
-	@override late final _Translations$ministry$goals$disciples$zh disciples = _Translations$ministry$goals$disciples$zh._(_root);
-	@override late final _Translations$ministry$goals$revival$zh revival = _Translations$ministry$goals$revival$zh._(_root);
+	@override late final Translations$ministry$goals$crusade$zh crusade = Translations$ministry$goals$crusade$zh.internal(_root);
+	@override late final Translations$ministry$goals$disciples$zh disciples = Translations$ministry$goals$disciples$zh.internal(_root);
+	@override late final Translations$ministry$goals$revival$zh revival = Translations$ministry$goals$revival$zh.internal(_root);
 }
 
 // Path: ministry.lives
-class _Translations$ministry$lives$zh extends Translations$ministry$lives$fr {
-	_Translations$ministry$lives$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$ministry$lives$zh extends Translations$ministry$lives$fr {
+	Translations$ministry$lives$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override late final _Translations$ministry$lives$founder$zh founder = _Translations$ministry$lives$founder$zh._(_root);
-	@override late final _Translations$ministry$lives$leader$zh leader = _Translations$ministry$lives$leader$zh._(_root);
+	@override late final Translations$ministry$lives$founder$zh founder = Translations$ministry$lives$founder$zh.internal(_root);
+	@override late final Translations$ministry$lives$leader$zh leader = Translations$ministry$lives$leader$zh.internal(_root);
 }
 
 // Path: prayer.presence
-class _Translations$prayer$presence$zh extends Translations$prayer$presence$fr {
-	_Translations$prayer$presence$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$prayer$presence$zh extends Translations$prayer$presence$fr {
+	Translations$prayer$presence$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3635,8 +3635,8 @@ class _Translations$prayer$presence$zh extends Translations$prayer$presence$fr {
 }
 
 // Path: prayer.hero
-class _Translations$prayer$hero$zh extends Translations$prayer$hero$fr {
-	_Translations$prayer$hero$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$prayer$hero$zh extends Translations$prayer$hero$fr {
+	Translations$prayer$hero$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3656,8 +3656,8 @@ class _Translations$prayer$hero$zh extends Translations$prayer$hero$fr {
 }
 
 // Path: prayer.today
-class _Translations$prayer$today$zh extends Translations$prayer$today$fr {
-	_Translations$prayer$today$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$prayer$today$zh extends Translations$prayer$today$fr {
+	Translations$prayer$today$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3670,8 +3670,8 @@ class _Translations$prayer$today$zh extends Translations$prayer$today$fr {
 }
 
 // Path: prayer.routine
-class _Translations$prayer$routine$zh extends Translations$prayer$routine$fr {
-	_Translations$prayer$routine$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$prayer$routine$zh extends Translations$prayer$routine$fr {
+	Translations$prayer$routine$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3695,8 +3695,8 @@ class _Translations$prayer$routine$zh extends Translations$prayer$routine$fr {
 }
 
 // Path: prayer.reminders
-class _Translations$prayer$reminders$zh extends Translations$prayer$reminders$fr {
-	_Translations$prayer$reminders$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$prayer$reminders$zh extends Translations$prayer$reminders$fr {
+	Translations$prayer$reminders$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3709,8 +3709,8 @@ class _Translations$prayer$reminders$zh extends Translations$prayer$reminders$fr
 }
 
 // Path: prayer.retreat
-class _Translations$prayer$retreat$zh extends Translations$prayer$retreat$fr {
-	_Translations$prayer$retreat$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$prayer$retreat$zh extends Translations$prayer$retreat$fr {
+	Translations$prayer$retreat$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3727,12 +3727,12 @@ class _Translations$prayer$retreat$zh extends Translations$prayer$retreat$fr {
 	@override String get done => '今天已完成';
 	@override String get start => '开始 · 15 分钟';
 	@override String get selfPaced => '按自己的节奏阅读，不计时';
-	@override late final _Translations$prayer$retreat$hints$zh hints = _Translations$prayer$retreat$hints$zh._(_root);
+	@override late final Translations$prayer$retreat$hints$zh hints = Translations$prayer$retreat$hints$zh.internal(_root);
 }
 
 // Path: prayer.session
-class _Translations$prayer$session$zh extends Translations$prayer$session$fr {
-	_Translations$prayer$session$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$prayer$session$zh extends Translations$prayer$session$fr {
+	Translations$prayer$session$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3759,8 +3759,8 @@ class _Translations$prayer$session$zh extends Translations$prayer$session$fr {
 }
 
 // Path: prayer.done
-class _Translations$prayer$done$zh extends Translations$prayer$done$fr {
-	_Translations$prayer$done$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$prayer$done$zh extends Translations$prayer$done$fr {
+	Translations$prayer$done$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3782,8 +3782,8 @@ class _Translations$prayer$done$zh extends Translations$prayer$done$fr {
 }
 
 // Path: prayer.topics
-class _Translations$prayer$topics$zh extends Translations$prayer$topics$fr {
-	_Translations$prayer$topics$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$prayer$topics$zh extends Translations$prayer$topics$fr {
+	Translations$prayer$topics$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3810,8 +3810,8 @@ class _Translations$prayer$topics$zh extends Translations$prayer$topics$fr {
 }
 
 // Path: prayer.lists
-class _Translations$prayer$lists$zh extends Translations$prayer$lists$fr {
-	_Translations$prayer$lists$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$prayer$lists$zh extends Translations$prayer$lists$fr {
+	Translations$prayer$lists$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3845,7 +3845,7 @@ class _Translations$prayer$lists$zh extends Translations$prayer$lists$fr {
 		'backsliders': '已回到主面前',
 		'coworkers': '蒙应允的祷告',
 	};
-	@override late final _Translations$prayer$lists$answeredOn$zh answeredOn = _Translations$prayer$lists$answeredOn$zh._(_root);
+	@override late final Translations$prayer$lists$answeredOn$zh answeredOn = Translations$prayer$lists$answeredOn$zh.internal(_root);
 	@override Map<String, String> get markAnswered => {
 		'unbelievers': '已信主！',
 		'believers': '祷告蒙应允',
@@ -3858,13 +3858,13 @@ class _Translations$prayer$lists$zh extends Translations$prayer$lists$fr {
 		other: '本月有 ${n} 个祷告蒙应允',
 	);
 	@override String lastAnswered({required Object name, required Object what}) => '${name}：${what}';
-	@override late final _Translations$prayer$lists$sheet$zh sheet = _Translations$prayer$lists$sheet$zh._(_root);
+	@override late final Translations$prayer$lists$sheet$zh sheet = Translations$prayer$lists$sheet$zh.internal(_root);
 	@override String get addShort => '添加';
 }
 
 // Path: prayer.importunity
-class _Translations$prayer$importunity$zh extends Translations$prayer$importunity$fr {
-	_Translations$prayer$importunity$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$prayer$importunity$zh extends Translations$prayer$importunity$fr {
+	Translations$prayer$importunity$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3908,8 +3908,8 @@ class _Translations$prayer$importunity$zh extends Translations$prayer$importunit
 	@override String get leave => '退出这个事项';
 	@override String get leaveTitle => '退出这个事项？';
 	@override String get leaveText => '你的宣告次数仍会计入总数。';
-	@override late final _Translations$prayer$importunity$form$zh form = _Translations$prayer$importunity$form$zh._(_root);
-	@override late final _Translations$prayer$importunity$inviteSheet$zh inviteSheet = _Translations$prayer$importunity$inviteSheet$zh._(_root);
+	@override late final Translations$prayer$importunity$form$zh form = Translations$prayer$importunity$form$zh.internal(_root);
+	@override late final Translations$prayer$importunity$inviteSheet$zh inviteSheet = Translations$prayer$importunity$inviteSheet$zh.internal(_root);
 	@override String get eyebrow => '恒切祷告事项';
 	@override String get proclaim => '宣告';
 	@override String get timer => '为祷告计时';
@@ -3921,8 +3921,8 @@ class _Translations$prayer$importunity$zh extends Translations$prayer$importunit
 }
 
 // Path: prayer.free
-class _Translations$prayer$free$zh extends Translations$prayer$free$fr {
-	_Translations$prayer$free$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$prayer$free$zh extends Translations$prayer$free$fr {
+	Translations$prayer$free$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3934,8 +3934,8 @@ class _Translations$prayer$free$zh extends Translations$prayer$free$fr {
 }
 
 // Path: streak.lines
-class _Translations$streak$lines$zh extends Translations$streak$lines$fr {
-	_Translations$streak$lines$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$streak$lines$zh extends Translations$streak$lines$fr {
+	Translations$streak$lines$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3947,8 +3947,8 @@ class _Translations$streak$lines$zh extends Translations$streak$lines$fr {
 }
 
 // Path: blocking.reasons
-class _Translations$blocking$reasons$zh extends Translations$blocking$reasons$fr {
-	_Translations$blocking$reasons$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$blocking$reasons$zh extends Translations$blocking$reasons$fr {
+	Translations$blocking$reasons$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3959,8 +3959,8 @@ class _Translations$blocking$reasons$zh extends Translations$blocking$reasons$fr
 }
 
 // Path: bible.colors
-class _Translations$bible$colors$zh extends Translations$bible$colors$fr {
-	_Translations$bible$colors$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$bible$colors$zh extends Translations$bible$colors$fr {
+	Translations$bible$colors$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -3972,14 +3972,14 @@ class _Translations$bible$colors$zh extends Translations$bible$colors$fr {
 }
 
 // Path: bible.listen
-class _Translations$bible$listen$zh extends Translations$bible$listen$fr {
-	_Translations$bible$listen$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$bible$listen$zh extends Translations$bible$listen$fr {
+	Translations$bible$listen$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
 	@override String get chapter => '收听本章';
-	@override late final _Translations$bible$listen$families$zh families = _Translations$bible$listen$families$zh._(_root);
+	@override late final Translations$bible$listen$families$zh families = Translations$bible$listen$families$zh.internal(_root);
 	@override String get back15 => '后退 15 秒';
 	@override String get forward15 => '前进 15 秒';
 	@override String get previousChapter => '上一章';
@@ -4042,12 +4042,12 @@ class _Translations$bible$listen$zh extends Translations$bible$listen$fr {
 	@override String downloaded({required Object book}) => '${book}已在你的手机上。';
 	@override String get downloadStopped => '下载已中断。已完成的章节保留在手机上，你可以继续。';
 	@override String sizeMb({required Object n}) => '${n} MB';
-	@override late final _Translations$bible$listen$storage$zh storage = _Translations$bible$listen$storage$zh._(_root);
+	@override late final Translations$bible$listen$storage$zh storage = Translations$bible$listen$storage$zh.internal(_root);
 }
 
 // Path: bible.studyHome
-class _Translations$bible$studyHome$zh extends Translations$bible$studyHome$fr {
-	_Translations$bible$studyHome$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$bible$studyHome$zh extends Translations$bible$studyHome$fr {
+	Translations$bible$studyHome$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4097,8 +4097,8 @@ class _Translations$bible$studyHome$zh extends Translations$bible$studyHome$fr {
 }
 
 // Path: bible.v2
-class _Translations$bible$v2$zh extends Translations$bible$v2$fr {
-	_Translations$bible$v2$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$bible$v2$zh extends Translations$bible$v2$fr {
+	Translations$bible$v2$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4123,15 +4123,15 @@ class _Translations$bible$v2$zh extends Translations$bible$v2$fr {
 	@override String get seeNote => '查看笔记';
 	@override String get seeTags => '查看标签';
 	@override String get tabs => '你对这些经文要做的事';
-	@override late final _Translations$bible$v2$editor$zh editor = _Translations$bible$v2$editor$zh._(_root);
-	@override late final _Translations$bible$v2$compareSheet$zh compareSheet = _Translations$bible$v2$compareSheet$zh._(_root);
-	@override late final _Translations$bible$v2$tags$zh tags = _Translations$bible$v2$tags$zh._(_root);
-	@override late final _Translations$bible$v2$aroundPage$zh aroundPage = _Translations$bible$v2$aroundPage$zh._(_root);
+	@override late final Translations$bible$v2$editor$zh editor = Translations$bible$v2$editor$zh.internal(_root);
+	@override late final Translations$bible$v2$compareSheet$zh compareSheet = Translations$bible$v2$compareSheet$zh.internal(_root);
+	@override late final Translations$bible$v2$tags$zh tags = Translations$bible$v2$tags$zh.internal(_root);
+	@override late final Translations$bible$v2$aroundPage$zh aroundPage = Translations$bible$v2$aroundPage$zh.internal(_root);
 }
 
 // Path: disciples.finances
-class _Translations$disciples$finances$zh extends Translations$disciples$finances$fr {
-	_Translations$disciples$finances$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$disciples$finances$zh extends Translations$disciples$finances$fr {
+	Translations$disciples$finances$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4145,8 +4145,8 @@ class _Translations$disciples$finances$zh extends Translations$disciples$finance
 }
 
 // Path: yearStory.yearWords
-class _Translations$yearStory$yearWords$zh extends Translations$yearStory$yearWords$fr {
-	_Translations$yearStory$yearWords$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$yearStory$yearWords$zh extends Translations$yearStory$yearWords$fr {
+	Translations$yearStory$yearWords$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4160,8 +4160,8 @@ class _Translations$yearStory$yearWords$zh extends Translations$yearStory$yearWo
 }
 
 // Path: seekFirst.shield
-class _Translations$seekFirst$shield$zh extends Translations$seekFirst$shield$fr {
-	_Translations$seekFirst$shield$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$seekFirst$shield$zh extends Translations$seekFirst$shield$fr {
+	Translations$seekFirst$shield$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4177,8 +4177,8 @@ class _Translations$seekFirst$shield$zh extends Translations$seekFirst$shield$fr
 }
 
 // Path: documents.admin
-class _Translations$documents$admin$zh extends Translations$documents$admin$fr {
-	_Translations$documents$admin$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$documents$admin$zh extends Translations$documents$admin$fr {
+	Translations$documents$admin$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4218,8 +4218,8 @@ class _Translations$documents$admin$zh extends Translations$documents$admin$fr {
 }
 
 // Path: souls.csv
-class _Translations$souls$csv$zh extends Translations$souls$csv$fr {
-	_Translations$souls$csv$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$souls$csv$zh extends Translations$souls$csv$fr {
+	Translations$souls$csv$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4234,8 +4234,8 @@ class _Translations$souls$csv$zh extends Translations$souls$csv$fr {
 }
 
 // Path: finances.envelopes
-class _Translations$finances$envelopes$zh extends Translations$finances$envelopes$fr {
-	_Translations$finances$envelopes$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$finances$envelopes$zh extends Translations$finances$envelopes$fr {
+	Translations$finances$envelopes$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4252,8 +4252,8 @@ class _Translations$finances$envelopes$zh extends Translations$finances$envelope
 }
 
 // Path: finances.kinds
-class _Translations$finances$kinds$zh extends Translations$finances$kinds$fr {
-	_Translations$finances$kinds$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$finances$kinds$zh extends Translations$finances$kinds$fr {
+	Translations$finances$kinds$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4267,8 +4267,8 @@ class _Translations$finances$kinds$zh extends Translations$finances$kinds$fr {
 }
 
 // Path: finances.debtSteps
-class _Translations$finances$debtSteps$zh extends Translations$finances$debtSteps$fr {
-	_Translations$finances$debtSteps$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$finances$debtSteps$zh extends Translations$finances$debtSteps$fr {
+	Translations$finances$debtSteps$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4282,8 +4282,8 @@ class _Translations$finances$debtSteps$zh extends Translations$finances$debtStep
 }
 
 // Path: finances.report
-class _Translations$finances$report$zh extends Translations$finances$report$fr {
-	_Translations$finances$report$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$finances$report$zh extends Translations$finances$report$fr {
+	Translations$finances$report$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4320,8 +4320,8 @@ class _Translations$finances$report$zh extends Translations$finances$report$fr {
 }
 
 // Path: finances.wisdom
-class _Translations$finances$wisdom$zh extends Translations$finances$wisdom$fr {
-	_Translations$finances$wisdom$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$finances$wisdom$zh extends Translations$finances$wisdom$fr {
+	Translations$finances$wisdom$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4330,7 +4330,7 @@ class _Translations$finances$wisdom$zh extends Translations$finances$wisdom$fr {
 	@override String get intro => '来自圣经和伟大作者、经过验证的原则，用我们自己的话说出：忠心奉献、储蓄、走出债务、好好管理。';
 	@override String get today => '今日原则';
 	@override String todayLine({required Object title}) => '今天：${title}';
-	@override late final _Translations$finances$wisdom$themes$zh themes = _Translations$finances$wisdom$themes$zh._(_root);
+	@override late final Translations$finances$wisdom$themes$zh themes = Translations$finances$wisdom$themes$zh.internal(_root);
 	@override String inspiredBy({required Object author}) => '启发自 ${author}';
 	@override String get inApp => '在应用中';
 	@override String get source => '经文：新标点和合本';
@@ -4407,8 +4407,8 @@ class _Translations$finances$wisdom$zh extends Translations$finances$wisdom$fr {
 }
 
 // Path: finances.categories
-class _Translations$finances$categories$zh extends Translations$finances$categories$fr {
-	_Translations$finances$categories$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$finances$categories$zh extends Translations$finances$categories$fr {
+	Translations$finances$categories$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4426,8 +4426,8 @@ class _Translations$finances$categories$zh extends Translations$finances$categor
 }
 
 // Path: finances.plan
-class _Translations$finances$plan$zh extends Translations$finances$plan$fr {
-	_Translations$finances$plan$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$finances$plan$zh extends Translations$finances$plan$fr {
+	Translations$finances$plan$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4473,8 +4473,8 @@ class _Translations$finances$plan$zh extends Translations$finances$plan$fr {
 }
 
 // Path: finances.envelopeForm
-class _Translations$finances$envelopeForm$zh extends Translations$finances$envelopeForm$fr {
-	_Translations$finances$envelopeForm$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$finances$envelopeForm$zh extends Translations$finances$envelopeForm$fr {
+	Translations$finances$envelopeForm$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4504,8 +4504,8 @@ class _Translations$finances$envelopeForm$zh extends Translations$finances$envel
 }
 
 // Path: finances.advice
-class _Translations$finances$advice$zh extends Translations$finances$advice$fr {
-	_Translations$finances$advice$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$finances$advice$zh extends Translations$finances$advice$fr {
+	Translations$finances$advice$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4544,8 +4544,8 @@ class _Translations$finances$advice$zh extends Translations$finances$advice$fr {
 }
 
 // Path: finances.categoryWords
-class _Translations$finances$categoryWords$zh extends Translations$finances$categoryWords$fr {
-	_Translations$finances$categoryWords$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$finances$categoryWords$zh extends Translations$finances$categoryWords$fr {
+	Translations$finances$categoryWords$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4627,8 +4627,8 @@ class _Translations$finances$categoryWords$zh extends Translations$finances$cate
 }
 
 // Path: finances.export
-class _Translations$finances$export$zh extends Translations$finances$export$fr {
-	_Translations$finances$export$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$finances$export$zh extends Translations$finances$export$fr {
+	Translations$finances$export$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4647,12 +4647,12 @@ class _Translations$finances$export$zh extends Translations$finances$export$fr {
 	@override String entriesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '${n} 条记录',
 	);
-	@override late final _Translations$finances$export$doc$zh doc = _Translations$finances$export$doc$zh._(_root);
+	@override late final Translations$finances$export$doc$zh doc = Translations$finances$export$doc$zh.internal(_root);
 }
 
 // Path: journey.groups
-class _Translations$journey$groups$zh extends Translations$journey$groups$fr {
-	_Translations$journey$groups$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$journey$groups$zh extends Translations$journey$groups$fr {
+	Translations$journey$groups$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4665,32 +4665,32 @@ class _Translations$journey$groups$zh extends Translations$journey$groups$fr {
 }
 
 // Path: journey.steps
-class _Translations$journey$steps$zh extends Translations$journey$steps$fr {
-	_Translations$journey$steps$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$journey$steps$zh extends Translations$journey$steps$fr {
+	Translations$journey$steps$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override late final _Translations$journey$steps$firstReport$zh firstReport = _Translations$journey$steps$firstReport$zh._(_root);
-	@override late final _Translations$journey$steps$streak7$zh streak7 = _Translations$journey$steps$streak7$zh._(_root);
-	@override late final _Translations$journey$steps$streak30$zh streak30 = _Translations$journey$steps$streak30$zh._(_root);
-	@override late final _Translations$journey$steps$streak100$zh streak100 = _Translations$journey$steps$streak100$zh._(_root);
-	@override late final _Translations$journey$steps$streak365$zh streak365 = _Translations$journey$steps$streak365$zh._(_root);
-	@override late final _Translations$journey$steps$fullDay$zh fullDay = _Translations$journey$steps$fullDay$zh._(_root);
-	@override late final _Translations$journey$steps$sevenFullDays$zh sevenFullDays = _Translations$journey$steps$sevenFullDays$zh._(_root);
-	@override late final _Translations$journey$steps$fourRetreats$zh fourRetreats = _Translations$journey$steps$fourRetreats$zh._(_root);
-	@override late final _Translations$journey$steps$planDone$zh planDone = _Translations$journey$steps$planDone$zh._(_root);
-	@override late final _Translations$journey$steps$lyricsShared$zh lyricsShared = _Translations$journey$steps$lyricsShared$zh._(_root);
-	@override late final _Translations$journey$steps$firstSoul$zh firstSoul = _Translations$journey$steps$firstSoul$zh._(_root);
-	@override late final _Translations$journey$steps$tenSouls$zh tenSouls = _Translations$journey$steps$tenSouls$zh._(_root);
-	@override late final _Translations$journey$steps$soulBaptized$zh soulBaptized = _Translations$journey$steps$soulBaptized$zh._(_root);
-	@override late final _Translations$journey$steps$firstSending$zh firstSending = _Translations$journey$steps$firstSending$zh._(_root);
-	@override late final _Translations$journey$steps$firstEncouragement$zh firstEncouragement = _Translations$journey$steps$firstEncouragement$zh._(_root);
+	@override late final Translations$journey$steps$firstReport$zh firstReport = Translations$journey$steps$firstReport$zh.internal(_root);
+	@override late final Translations$journey$steps$streak7$zh streak7 = Translations$journey$steps$streak7$zh.internal(_root);
+	@override late final Translations$journey$steps$streak30$zh streak30 = Translations$journey$steps$streak30$zh.internal(_root);
+	@override late final Translations$journey$steps$streak100$zh streak100 = Translations$journey$steps$streak100$zh.internal(_root);
+	@override late final Translations$journey$steps$streak365$zh streak365 = Translations$journey$steps$streak365$zh.internal(_root);
+	@override late final Translations$journey$steps$fullDay$zh fullDay = Translations$journey$steps$fullDay$zh.internal(_root);
+	@override late final Translations$journey$steps$sevenFullDays$zh sevenFullDays = Translations$journey$steps$sevenFullDays$zh.internal(_root);
+	@override late final Translations$journey$steps$fourRetreats$zh fourRetreats = Translations$journey$steps$fourRetreats$zh.internal(_root);
+	@override late final Translations$journey$steps$planDone$zh planDone = Translations$journey$steps$planDone$zh.internal(_root);
+	@override late final Translations$journey$steps$lyricsShared$zh lyricsShared = Translations$journey$steps$lyricsShared$zh.internal(_root);
+	@override late final Translations$journey$steps$firstSoul$zh firstSoul = Translations$journey$steps$firstSoul$zh.internal(_root);
+	@override late final Translations$journey$steps$tenSouls$zh tenSouls = Translations$journey$steps$tenSouls$zh.internal(_root);
+	@override late final Translations$journey$steps$soulBaptized$zh soulBaptized = Translations$journey$steps$soulBaptized$zh.internal(_root);
+	@override late final Translations$journey$steps$firstSending$zh firstSending = Translations$journey$steps$firstSending$zh.internal(_root);
+	@override late final Translations$journey$steps$firstEncouragement$zh firstEncouragement = Translations$journey$steps$firstEncouragement$zh.internal(_root);
 }
 
 // Path: journey.daily
-class _Translations$journey$daily$zh extends Translations$journey$daily$fr {
-	_Translations$journey$daily$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$journey$daily$zh extends Translations$journey$daily$fr {
+	Translations$journey$daily$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4707,8 +4707,8 @@ class _Translations$journey$daily$zh extends Translations$journey$daily$fr {
 }
 
 // Path: journey.grace
-class _Translations$journey$grace$zh extends Translations$journey$grace$fr {
-	_Translations$journey$grace$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$journey$grace$zh extends Translations$journey$grace$fr {
+	Translations$journey$grace$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4721,8 +4721,8 @@ class _Translations$journey$grace$zh extends Translations$journey$grace$fr {
 }
 
 // Path: gamification.tabs
-class _Translations$gamification$tabs$zh extends Translations$gamification$tabs$fr {
-	_Translations$gamification$tabs$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$gamification$tabs$zh extends Translations$gamification$tabs$fr {
+	Translations$gamification$tabs$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4732,8 +4732,8 @@ class _Translations$gamification$tabs$zh extends Translations$gamification$tabs$
 }
 
 // Path: gamification.next
-class _Translations$gamification$next$zh extends Translations$gamification$next$fr {
-	_Translations$gamification$next$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$gamification$next$zh extends Translations$gamification$next$fr {
+	Translations$gamification$next$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4769,8 +4769,8 @@ class _Translations$gamification$next$zh extends Translations$gamification$next$
 }
 
 // Path: gamification.cap
-class _Translations$gamification$cap$zh extends Translations$gamification$cap$fr {
-	_Translations$gamification$cap$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$gamification$cap$zh extends Translations$gamification$cap$fr {
+	Translations$gamification$cap$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4808,8 +4808,8 @@ class _Translations$gamification$cap$zh extends Translations$gamification$cap$fr
 }
 
 // Path: gamification.cards
-class _Translations$gamification$cards$zh extends Translations$gamification$cards$fr {
-	_Translations$gamification$cards$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$gamification$cards$zh extends Translations$gamification$cards$fr {
+	Translations$gamification$cards$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4825,8 +4825,8 @@ class _Translations$gamification$cards$zh extends Translations$gamification$card
 }
 
 // Path: gamification.collective
-class _Translations$gamification$collective$zh extends Translations$gamification$collective$fr {
-	_Translations$gamification$collective$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$gamification$collective$zh extends Translations$gamification$collective$fr {
+	Translations$gamification$collective$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4844,8 +4844,8 @@ class _Translations$gamification$collective$zh extends Translations$gamification
 }
 
 // Path: invite.screen
-class _Translations$invite$screen$zh extends Translations$invite$screen$fr {
-	_Translations$invite$screen$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$invite$screen$zh extends Translations$invite$screen$fr {
+	Translations$invite$screen$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4872,8 +4872,8 @@ class _Translations$invite$screen$zh extends Translations$invite$screen$fr {
 }
 
 // Path: invite.field
-class _Translations$invite$field$zh extends Translations$invite$field$fr {
-	_Translations$invite$field$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$invite$field$zh extends Translations$invite$field$fr {
+	Translations$invite$field$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4887,8 +4887,8 @@ class _Translations$invite$field$zh extends Translations$invite$field$fr {
 }
 
 // Path: games.journey
-class _Translations$games$journey$zh extends Translations$games$journey$fr {
-	_Translations$games$journey$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$games$journey$zh extends Translations$games$journey$fr {
+	Translations$games$journey$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4939,8 +4939,8 @@ class _Translations$games$journey$zh extends Translations$games$journey$fr {
 }
 
 // Path: tour.spaces
-class _Translations$tour$spaces$zh extends Translations$tour$spaces$fr {
-	_Translations$tour$spaces$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$spaces$zh extends Translations$tour$spaces$fr {
+	Translations$tour$spaces$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -4962,59 +4962,59 @@ class _Translations$tour$spaces$zh extends Translations$tour$spaces$fr {
 }
 
 // Path: tour.steps
-class _Translations$tour$steps$zh extends Translations$tour$steps$fr {
-	_Translations$tour$steps$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$zh extends Translations$tour$steps$fr {
+	Translations$tour$steps$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override late final _Translations$tour$steps$homeDay$zh homeDay = _Translations$tour$steps$homeDay$zh._(_root);
-	@override late final _Translations$tour$steps$homeReport$zh homeReport = _Translations$tour$steps$homeReport$zh._(_root);
-	@override late final _Translations$tour$steps$homeShortcuts$zh homeShortcuts = _Translations$tour$steps$homeShortcuts$zh._(_root);
-	@override late final _Translations$tour$steps$homeBell$zh homeBell = _Translations$tour$steps$homeBell$zh._(_root);
-	@override late final _Translations$tour$steps$reportsViews$zh reportsViews = _Translations$tour$steps$reportsViews$zh._(_root);
-	@override late final _Translations$tour$steps$reportsDay$zh reportsDay = _Translations$tour$steps$reportsDay$zh._(_root);
-	@override late final _Translations$tour$steps$reportsStopwatch$zh reportsStopwatch = _Translations$tour$steps$reportsStopwatch$zh._(_root);
-	@override late final _Translations$tour$steps$reportsItems$zh reportsItems = _Translations$tour$steps$reportsItems$zh._(_root);
-	@override late final _Translations$tour$steps$reportsExport$zh reportsExport = _Translations$tour$steps$reportsExport$zh._(_root);
-	@override late final _Translations$tour$steps$gamesStats$zh gamesStats = _Translations$tour$steps$gamesStats$zh._(_root);
-	@override late final _Translations$tour$steps$gamesExtras$zh gamesExtras = _Translations$tour$steps$gamesExtras$zh._(_root);
-	@override late final _Translations$tour$steps$biblePassage$zh biblePassage = _Translations$tour$steps$biblePassage$zh._(_root);
-	@override late final _Translations$tour$steps$bibleVersion$zh bibleVersion = _Translations$tour$steps$bibleVersion$zh._(_root);
-	@override late final _Translations$tour$steps$bibleListen$zh bibleListen = _Translations$tour$steps$bibleListen$zh._(_root);
-	@override late final _Translations$tour$steps$bibleMore$zh bibleMore = _Translations$tour$steps$bibleMore$zh._(_root);
-	@override late final _Translations$tour$steps$youCard$zh youCard = _Translations$tour$steps$youCard$zh._(_root);
-	@override late final _Translations$tour$steps$youNumbers$zh youNumbers = _Translations$tour$steps$youNumbers$zh._(_root);
-	@override late final _Translations$tour$steps$youDiscover$zh youDiscover = _Translations$tour$steps$youDiscover$zh._(_root);
-	@override late final _Translations$tour$steps$youSettings$zh youSettings = _Translations$tour$steps$youSettings$zh._(_root);
-	@override late final _Translations$tour$steps$prayerToday$zh prayerToday = _Translations$tour$steps$prayerToday$zh._(_root);
-	@override late final _Translations$tour$steps$prayerReminders$zh prayerReminders = _Translations$tour$steps$prayerReminders$zh._(_root);
-	@override late final _Translations$tour$steps$prayerRoutine$zh prayerRoutine = _Translations$tour$steps$prayerRoutine$zh._(_root);
-	@override late final _Translations$tour$steps$prayerTogether$zh prayerTogether = _Translations$tour$steps$prayerTogether$zh._(_root);
-	@override late final _Translations$tour$steps$hymnsBook$zh hymnsBook = _Translations$tour$steps$hymnsBook$zh._(_root);
-	@override late final _Translations$tour$steps$hymnsNumber$zh hymnsNumber = _Translations$tour$steps$hymnsNumber$zh._(_root);
-	@override late final _Translations$tour$steps$hymnsSearch$zh hymnsSearch = _Translations$tour$steps$hymnsSearch$zh._(_root);
-	@override late final _Translations$tour$steps$hymnsViews$zh hymnsViews = _Translations$tour$steps$hymnsViews$zh._(_root);
-	@override late final _Translations$tour$steps$teachingsSearch$zh teachingsSearch = _Translations$tour$steps$teachingsSearch$zh._(_root);
-	@override late final _Translations$tour$steps$teachingsFilters$zh teachingsFilters = _Translations$tour$steps$teachingsFilters$zh._(_root);
-	@override late final _Translations$tour$steps$teachingsCategories$zh teachingsCategories = _Translations$tour$steps$teachingsCategories$zh._(_root);
-	@override late final _Translations$tour$steps$ministryNations$zh ministryNations = _Translations$tour$steps$ministryNations$zh._(_root);
-	@override late final _Translations$tour$steps$ministryLives$zh ministryLives = _Translations$tour$steps$ministryLives$zh._(_root);
-	@override late final _Translations$tour$steps$ministryMenu$zh ministryMenu = _Translations$tour$steps$ministryMenu$zh._(_root);
-	@override late final _Translations$tour$steps$eventsNext$zh eventsNext = _Translations$tour$steps$eventsNext$zh._(_root);
-	@override late final _Translations$tour$steps$donateAmounts$zh donateAmounts = _Translations$tour$steps$donateAmounts$zh._(_root);
-	@override late final _Translations$tour$steps$donateMethod$zh donateMethod = _Translations$tour$steps$donateMethod$zh._(_root);
-	@override late final _Translations$tour$steps$donateGive$zh donateGive = _Translations$tour$steps$donateGive$zh._(_root);
-	@override late final _Translations$tour$steps$premiumBenefits$zh premiumBenefits = _Translations$tour$steps$premiumBenefits$zh._(_root);
-	@override late final _Translations$tour$steps$premiumPlans$zh premiumPlans = _Translations$tour$steps$premiumPlans$zh._(_root);
-	@override late final _Translations$tour$steps$documentsSearch$zh documentsSearch = _Translations$tour$steps$documentsSearch$zh._(_root);
-	@override late final _Translations$tour$steps$documentsCategories$zh documentsCategories = _Translations$tour$steps$documentsCategories$zh._(_root);
-	@override late final _Translations$tour$steps$notificationsInbox$zh notificationsInbox = _Translations$tour$steps$notificationsInbox$zh._(_root);
+	@override late final Translations$tour$steps$homeDay$zh homeDay = Translations$tour$steps$homeDay$zh.internal(_root);
+	@override late final Translations$tour$steps$homeReport$zh homeReport = Translations$tour$steps$homeReport$zh.internal(_root);
+	@override late final Translations$tour$steps$homeShortcuts$zh homeShortcuts = Translations$tour$steps$homeShortcuts$zh.internal(_root);
+	@override late final Translations$tour$steps$homeBell$zh homeBell = Translations$tour$steps$homeBell$zh.internal(_root);
+	@override late final Translations$tour$steps$reportsViews$zh reportsViews = Translations$tour$steps$reportsViews$zh.internal(_root);
+	@override late final Translations$tour$steps$reportsDay$zh reportsDay = Translations$tour$steps$reportsDay$zh.internal(_root);
+	@override late final Translations$tour$steps$reportsStopwatch$zh reportsStopwatch = Translations$tour$steps$reportsStopwatch$zh.internal(_root);
+	@override late final Translations$tour$steps$reportsItems$zh reportsItems = Translations$tour$steps$reportsItems$zh.internal(_root);
+	@override late final Translations$tour$steps$reportsExport$zh reportsExport = Translations$tour$steps$reportsExport$zh.internal(_root);
+	@override late final Translations$tour$steps$gamesStats$zh gamesStats = Translations$tour$steps$gamesStats$zh.internal(_root);
+	@override late final Translations$tour$steps$gamesExtras$zh gamesExtras = Translations$tour$steps$gamesExtras$zh.internal(_root);
+	@override late final Translations$tour$steps$biblePassage$zh biblePassage = Translations$tour$steps$biblePassage$zh.internal(_root);
+	@override late final Translations$tour$steps$bibleVersion$zh bibleVersion = Translations$tour$steps$bibleVersion$zh.internal(_root);
+	@override late final Translations$tour$steps$bibleListen$zh bibleListen = Translations$tour$steps$bibleListen$zh.internal(_root);
+	@override late final Translations$tour$steps$bibleMore$zh bibleMore = Translations$tour$steps$bibleMore$zh.internal(_root);
+	@override late final Translations$tour$steps$youCard$zh youCard = Translations$tour$steps$youCard$zh.internal(_root);
+	@override late final Translations$tour$steps$youNumbers$zh youNumbers = Translations$tour$steps$youNumbers$zh.internal(_root);
+	@override late final Translations$tour$steps$youDiscover$zh youDiscover = Translations$tour$steps$youDiscover$zh.internal(_root);
+	@override late final Translations$tour$steps$youSettings$zh youSettings = Translations$tour$steps$youSettings$zh.internal(_root);
+	@override late final Translations$tour$steps$prayerToday$zh prayerToday = Translations$tour$steps$prayerToday$zh.internal(_root);
+	@override late final Translations$tour$steps$prayerReminders$zh prayerReminders = Translations$tour$steps$prayerReminders$zh.internal(_root);
+	@override late final Translations$tour$steps$prayerRoutine$zh prayerRoutine = Translations$tour$steps$prayerRoutine$zh.internal(_root);
+	@override late final Translations$tour$steps$prayerTogether$zh prayerTogether = Translations$tour$steps$prayerTogether$zh.internal(_root);
+	@override late final Translations$tour$steps$hymnsBook$zh hymnsBook = Translations$tour$steps$hymnsBook$zh.internal(_root);
+	@override late final Translations$tour$steps$hymnsNumber$zh hymnsNumber = Translations$tour$steps$hymnsNumber$zh.internal(_root);
+	@override late final Translations$tour$steps$hymnsSearch$zh hymnsSearch = Translations$tour$steps$hymnsSearch$zh.internal(_root);
+	@override late final Translations$tour$steps$hymnsViews$zh hymnsViews = Translations$tour$steps$hymnsViews$zh.internal(_root);
+	@override late final Translations$tour$steps$teachingsSearch$zh teachingsSearch = Translations$tour$steps$teachingsSearch$zh.internal(_root);
+	@override late final Translations$tour$steps$teachingsFilters$zh teachingsFilters = Translations$tour$steps$teachingsFilters$zh.internal(_root);
+	@override late final Translations$tour$steps$teachingsCategories$zh teachingsCategories = Translations$tour$steps$teachingsCategories$zh.internal(_root);
+	@override late final Translations$tour$steps$ministryNations$zh ministryNations = Translations$tour$steps$ministryNations$zh.internal(_root);
+	@override late final Translations$tour$steps$ministryLives$zh ministryLives = Translations$tour$steps$ministryLives$zh.internal(_root);
+	@override late final Translations$tour$steps$ministryMenu$zh ministryMenu = Translations$tour$steps$ministryMenu$zh.internal(_root);
+	@override late final Translations$tour$steps$eventsNext$zh eventsNext = Translations$tour$steps$eventsNext$zh.internal(_root);
+	@override late final Translations$tour$steps$donateAmounts$zh donateAmounts = Translations$tour$steps$donateAmounts$zh.internal(_root);
+	@override late final Translations$tour$steps$donateMethod$zh donateMethod = Translations$tour$steps$donateMethod$zh.internal(_root);
+	@override late final Translations$tour$steps$donateGive$zh donateGive = Translations$tour$steps$donateGive$zh.internal(_root);
+	@override late final Translations$tour$steps$premiumBenefits$zh premiumBenefits = Translations$tour$steps$premiumBenefits$zh.internal(_root);
+	@override late final Translations$tour$steps$premiumPlans$zh premiumPlans = Translations$tour$steps$premiumPlans$zh.internal(_root);
+	@override late final Translations$tour$steps$documentsSearch$zh documentsSearch = Translations$tour$steps$documentsSearch$zh.internal(_root);
+	@override late final Translations$tour$steps$documentsCategories$zh documentsCategories = Translations$tour$steps$documentsCategories$zh.internal(_root);
+	@override late final Translations$tour$steps$notificationsInbox$zh notificationsInbox = Translations$tour$steps$notificationsInbox$zh.internal(_root);
 }
 
 // Path: reports.summary.time
-class _Translations$reports$summary$time$zh extends Translations$reports$summary$time$fr {
-	_Translations$reports$summary$time$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$reports$summary$time$zh extends Translations$reports$summary$time$fr {
+	Translations$reports$summary$time$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5025,8 +5025,8 @@ class _Translations$reports$summary$time$zh extends Translations$reports$summary
 }
 
 // Path: reports.units.chapters
-class _Translations$reports$units$chapters$zh extends Translations$reports$units$chapters$fr {
-	_Translations$reports$units$chapters$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$reports$units$chapters$zh extends Translations$reports$units$chapters$fr {
+	Translations$reports$units$chapters$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5040,8 +5040,8 @@ class _Translations$reports$units$chapters$zh extends Translations$reports$units
 }
 
 // Path: reports.units.times
-class _Translations$reports$units$times$zh extends Translations$reports$units$times$fr {
-	_Translations$reports$units$times$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$reports$units$times$zh extends Translations$reports$units$times$fr {
+	Translations$reports$units$times$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5055,8 +5055,8 @@ class _Translations$reports$units$times$zh extends Translations$reports$units$ti
 }
 
 // Path: reports.units.pages
-class _Translations$reports$units$pages$zh extends Translations$reports$units$pages$fr {
-	_Translations$reports$units$pages$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$reports$units$pages$zh extends Translations$reports$units$pages$fr {
+	Translations$reports$units$pages$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5070,8 +5070,8 @@ class _Translations$reports$units$pages$zh extends Translations$reports$units$pa
 }
 
 // Path: reports.units.percent
-class _Translations$reports$units$percent$zh extends Translations$reports$units$percent$fr {
-	_Translations$reports$units$percent$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$reports$units$percent$zh extends Translations$reports$units$percent$fr {
+	Translations$reports$units$percent$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5083,8 +5083,8 @@ class _Translations$reports$units$percent$zh extends Translations$reports$units$
 }
 
 // Path: events.pay.failures
-class _Translations$events$pay$failures$zh extends Translations$events$pay$failures$fr {
-	_Translations$events$pay$failures$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$events$pay$failures$zh extends Translations$events$pay$failures$fr {
+	Translations$events$pay$failures$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5099,8 +5099,8 @@ class _Translations$events$pay$failures$zh extends Translations$events$pay$failu
 }
 
 // Path: ministry.goals.crusade
-class _Translations$ministry$goals$crusade$zh extends Translations$ministry$goals$crusade$fr {
-	_Translations$ministry$goals$crusade$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$ministry$goals$crusade$zh extends Translations$ministry$goals$crusade$fr {
+	Translations$ministry$goals$crusade$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5111,8 +5111,8 @@ class _Translations$ministry$goals$crusade$zh extends Translations$ministry$goal
 }
 
 // Path: ministry.goals.disciples
-class _Translations$ministry$goals$disciples$zh extends Translations$ministry$goals$disciples$fr {
-	_Translations$ministry$goals$disciples$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$ministry$goals$disciples$zh extends Translations$ministry$goals$disciples$fr {
+	Translations$ministry$goals$disciples$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5126,8 +5126,8 @@ class _Translations$ministry$goals$disciples$zh extends Translations$ministry$go
 }
 
 // Path: ministry.goals.revival
-class _Translations$ministry$goals$revival$zh extends Translations$ministry$goals$revival$fr {
-	_Translations$ministry$goals$revival$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$ministry$goals$revival$zh extends Translations$ministry$goals$revival$fr {
+	Translations$ministry$goals$revival$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5140,8 +5140,8 @@ class _Translations$ministry$goals$revival$zh extends Translations$ministry$goal
 }
 
 // Path: ministry.lives.founder
-class _Translations$ministry$lives$founder$zh extends Translations$ministry$lives$founder$fr {
-	_Translations$ministry$lives$founder$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$ministry$lives$founder$zh extends Translations$ministry$lives$founder$fr {
+	Translations$ministry$lives$founder$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5174,8 +5174,8 @@ class _Translations$ministry$lives$founder$zh extends Translations$ministry$live
 }
 
 // Path: ministry.lives.leader
-class _Translations$ministry$lives$leader$zh extends Translations$ministry$lives$leader$fr {
-	_Translations$ministry$lives$leader$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$ministry$lives$leader$zh extends Translations$ministry$lives$leader$fr {
+	Translations$ministry$lives$leader$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5204,8 +5204,8 @@ class _Translations$ministry$lives$leader$zh extends Translations$ministry$lives
 }
 
 // Path: prayer.retreat.hints
-class _Translations$prayer$retreat$hints$zh extends Translations$prayer$retreat$hints$fr {
-	_Translations$prayer$retreat$hints$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$prayer$retreat$hints$zh extends Translations$prayer$retreat$hints$fr {
+	Translations$prayer$retreat$hints$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5222,8 +5222,8 @@ class _Translations$prayer$retreat$hints$zh extends Translations$prayer$retreat$
 }
 
 // Path: prayer.lists.answeredOn
-class _Translations$prayer$lists$answeredOn$zh extends Translations$prayer$lists$answeredOn$fr {
-	_Translations$prayer$lists$answeredOn$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$prayer$lists$answeredOn$zh extends Translations$prayer$lists$answeredOn$fr {
+	Translations$prayer$lists$answeredOn$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5235,8 +5235,8 @@ class _Translations$prayer$lists$answeredOn$zh extends Translations$prayer$lists
 }
 
 // Path: prayer.lists.sheet
-class _Translations$prayer$lists$sheet$zh extends Translations$prayer$lists$sheet$fr {
-	_Translations$prayer$lists$sheet$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$prayer$lists$sheet$zh extends Translations$prayer$lists$sheet$fr {
+	Translations$prayer$lists$sheet$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5255,8 +5255,8 @@ class _Translations$prayer$lists$sheet$zh extends Translations$prayer$lists$shee
 }
 
 // Path: prayer.importunity.form
-class _Translations$prayer$importunity$form$zh extends Translations$prayer$importunity$form$fr {
-	_Translations$prayer$importunity$form$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$prayer$importunity$form$zh extends Translations$prayer$importunity$form$fr {
+	Translations$prayer$importunity$form$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5275,8 +5275,8 @@ class _Translations$prayer$importunity$form$zh extends Translations$prayer$impor
 }
 
 // Path: prayer.importunity.inviteSheet
-class _Translations$prayer$importunity$inviteSheet$zh extends Translations$prayer$importunity$inviteSheet$fr {
-	_Translations$prayer$importunity$inviteSheet$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$prayer$importunity$inviteSheet$zh extends Translations$prayer$importunity$inviteSheet$fr {
+	Translations$prayer$importunity$inviteSheet$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5298,8 +5298,8 @@ class _Translations$prayer$importunity$inviteSheet$zh extends Translations$praye
 }
 
 // Path: bible.listen.families
-class _Translations$bible$listen$families$zh extends Translations$bible$listen$families$fr {
-	_Translations$bible$listen$families$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$bible$listen$families$zh extends Translations$bible$listen$families$fr {
+	Translations$bible$listen$families$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5314,8 +5314,8 @@ class _Translations$bible$listen$families$zh extends Translations$bible$listen$f
 }
 
 // Path: bible.listen.storage
-class _Translations$bible$listen$storage$zh extends Translations$bible$listen$storage$fr {
-	_Translations$bible$listen$storage$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$bible$listen$storage$zh extends Translations$bible$listen$storage$fr {
+	Translations$bible$listen$storage$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5334,8 +5334,8 @@ class _Translations$bible$listen$storage$zh extends Translations$bible$listen$st
 }
 
 // Path: bible.v2.editor
-class _Translations$bible$v2$editor$zh extends Translations$bible$v2$editor$fr {
-	_Translations$bible$v2$editor$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$bible$v2$editor$zh extends Translations$bible$v2$editor$fr {
+	Translations$bible$v2$editor$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5359,8 +5359,8 @@ class _Translations$bible$v2$editor$zh extends Translations$bible$v2$editor$fr {
 }
 
 // Path: bible.v2.compareSheet
-class _Translations$bible$v2$compareSheet$zh extends Translations$bible$v2$compareSheet$fr {
-	_Translations$bible$v2$compareSheet$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$bible$v2$compareSheet$zh extends Translations$bible$v2$compareSheet$fr {
+	Translations$bible$v2$compareSheet$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5380,8 +5380,8 @@ class _Translations$bible$v2$compareSheet$zh extends Translations$bible$v2$compa
 }
 
 // Path: bible.v2.tags
-class _Translations$bible$v2$tags$zh extends Translations$bible$v2$tags$fr {
-	_Translations$bible$v2$tags$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$bible$v2$tags$zh extends Translations$bible$v2$tags$fr {
+	Translations$bible$v2$tags$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5404,8 +5404,8 @@ class _Translations$bible$v2$tags$zh extends Translations$bible$v2$tags$fr {
 }
 
 // Path: bible.v2.aroundPage
-class _Translations$bible$v2$aroundPage$zh extends Translations$bible$v2$aroundPage$fr {
-	_Translations$bible$v2$aroundPage$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$bible$v2$aroundPage$zh extends Translations$bible$v2$aroundPage$fr {
+	Translations$bible$v2$aroundPage$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5424,8 +5424,8 @@ class _Translations$bible$v2$aroundPage$zh extends Translations$bible$v2$aroundP
 }
 
 // Path: finances.wisdom.themes
-class _Translations$finances$wisdom$themes$zh extends Translations$finances$wisdom$themes$fr {
-	_Translations$finances$wisdom$themes$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$finances$wisdom$themes$zh extends Translations$finances$wisdom$themes$fr {
+	Translations$finances$wisdom$themes$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5439,8 +5439,8 @@ class _Translations$finances$wisdom$themes$zh extends Translations$finances$wisd
 }
 
 // Path: finances.export.doc
-class _Translations$finances$export$doc$zh extends Translations$finances$export$doc$fr {
-	_Translations$finances$export$doc$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$finances$export$doc$zh extends Translations$finances$export$doc$fr {
+	Translations$finances$export$doc$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5460,8 +5460,8 @@ class _Translations$finances$export$doc$zh extends Translations$finances$export$
 }
 
 // Path: journey.steps.firstReport
-class _Translations$journey$steps$firstReport$zh extends Translations$journey$steps$firstReport$fr {
-	_Translations$journey$steps$firstReport$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$journey$steps$firstReport$zh extends Translations$journey$steps$firstReport$fr {
+	Translations$journey$steps$firstReport$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5471,8 +5471,8 @@ class _Translations$journey$steps$firstReport$zh extends Translations$journey$st
 }
 
 // Path: journey.steps.streak7
-class _Translations$journey$steps$streak7$zh extends Translations$journey$steps$streak7$fr {
-	_Translations$journey$steps$streak7$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$journey$steps$streak7$zh extends Translations$journey$steps$streak7$fr {
+	Translations$journey$steps$streak7$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5482,8 +5482,8 @@ class _Translations$journey$steps$streak7$zh extends Translations$journey$steps$
 }
 
 // Path: journey.steps.streak30
-class _Translations$journey$steps$streak30$zh extends Translations$journey$steps$streak30$fr {
-	_Translations$journey$steps$streak30$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$journey$steps$streak30$zh extends Translations$journey$steps$streak30$fr {
+	Translations$journey$steps$streak30$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5493,8 +5493,8 @@ class _Translations$journey$steps$streak30$zh extends Translations$journey$steps
 }
 
 // Path: journey.steps.streak100
-class _Translations$journey$steps$streak100$zh extends Translations$journey$steps$streak100$fr {
-	_Translations$journey$steps$streak100$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$journey$steps$streak100$zh extends Translations$journey$steps$streak100$fr {
+	Translations$journey$steps$streak100$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5504,8 +5504,8 @@ class _Translations$journey$steps$streak100$zh extends Translations$journey$step
 }
 
 // Path: journey.steps.streak365
-class _Translations$journey$steps$streak365$zh extends Translations$journey$steps$streak365$fr {
-	_Translations$journey$steps$streak365$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$journey$steps$streak365$zh extends Translations$journey$steps$streak365$fr {
+	Translations$journey$steps$streak365$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5515,8 +5515,8 @@ class _Translations$journey$steps$streak365$zh extends Translations$journey$step
 }
 
 // Path: journey.steps.fullDay
-class _Translations$journey$steps$fullDay$zh extends Translations$journey$steps$fullDay$fr {
-	_Translations$journey$steps$fullDay$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$journey$steps$fullDay$zh extends Translations$journey$steps$fullDay$fr {
+	Translations$journey$steps$fullDay$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5526,8 +5526,8 @@ class _Translations$journey$steps$fullDay$zh extends Translations$journey$steps$
 }
 
 // Path: journey.steps.sevenFullDays
-class _Translations$journey$steps$sevenFullDays$zh extends Translations$journey$steps$sevenFullDays$fr {
-	_Translations$journey$steps$sevenFullDays$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$journey$steps$sevenFullDays$zh extends Translations$journey$steps$sevenFullDays$fr {
+	Translations$journey$steps$sevenFullDays$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5537,8 +5537,8 @@ class _Translations$journey$steps$sevenFullDays$zh extends Translations$journey$
 }
 
 // Path: journey.steps.fourRetreats
-class _Translations$journey$steps$fourRetreats$zh extends Translations$journey$steps$fourRetreats$fr {
-	_Translations$journey$steps$fourRetreats$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$journey$steps$fourRetreats$zh extends Translations$journey$steps$fourRetreats$fr {
+	Translations$journey$steps$fourRetreats$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5548,8 +5548,8 @@ class _Translations$journey$steps$fourRetreats$zh extends Translations$journey$s
 }
 
 // Path: journey.steps.planDone
-class _Translations$journey$steps$planDone$zh extends Translations$journey$steps$planDone$fr {
-	_Translations$journey$steps$planDone$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$journey$steps$planDone$zh extends Translations$journey$steps$planDone$fr {
+	Translations$journey$steps$planDone$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5559,8 +5559,8 @@ class _Translations$journey$steps$planDone$zh extends Translations$journey$steps
 }
 
 // Path: journey.steps.lyricsShared
-class _Translations$journey$steps$lyricsShared$zh extends Translations$journey$steps$lyricsShared$fr {
-	_Translations$journey$steps$lyricsShared$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$journey$steps$lyricsShared$zh extends Translations$journey$steps$lyricsShared$fr {
+	Translations$journey$steps$lyricsShared$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5570,8 +5570,8 @@ class _Translations$journey$steps$lyricsShared$zh extends Translations$journey$s
 }
 
 // Path: journey.steps.firstSoul
-class _Translations$journey$steps$firstSoul$zh extends Translations$journey$steps$firstSoul$fr {
-	_Translations$journey$steps$firstSoul$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$journey$steps$firstSoul$zh extends Translations$journey$steps$firstSoul$fr {
+	Translations$journey$steps$firstSoul$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5581,8 +5581,8 @@ class _Translations$journey$steps$firstSoul$zh extends Translations$journey$step
 }
 
 // Path: journey.steps.tenSouls
-class _Translations$journey$steps$tenSouls$zh extends Translations$journey$steps$tenSouls$fr {
-	_Translations$journey$steps$tenSouls$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$journey$steps$tenSouls$zh extends Translations$journey$steps$tenSouls$fr {
+	Translations$journey$steps$tenSouls$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5592,8 +5592,8 @@ class _Translations$journey$steps$tenSouls$zh extends Translations$journey$steps
 }
 
 // Path: journey.steps.soulBaptized
-class _Translations$journey$steps$soulBaptized$zh extends Translations$journey$steps$soulBaptized$fr {
-	_Translations$journey$steps$soulBaptized$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$journey$steps$soulBaptized$zh extends Translations$journey$steps$soulBaptized$fr {
+	Translations$journey$steps$soulBaptized$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5603,8 +5603,8 @@ class _Translations$journey$steps$soulBaptized$zh extends Translations$journey$s
 }
 
 // Path: journey.steps.firstSending
-class _Translations$journey$steps$firstSending$zh extends Translations$journey$steps$firstSending$fr {
-	_Translations$journey$steps$firstSending$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$journey$steps$firstSending$zh extends Translations$journey$steps$firstSending$fr {
+	Translations$journey$steps$firstSending$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5614,8 +5614,8 @@ class _Translations$journey$steps$firstSending$zh extends Translations$journey$s
 }
 
 // Path: journey.steps.firstEncouragement
-class _Translations$journey$steps$firstEncouragement$zh extends Translations$journey$steps$firstEncouragement$fr {
-	_Translations$journey$steps$firstEncouragement$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$journey$steps$firstEncouragement$zh extends Translations$journey$steps$firstEncouragement$fr {
+	Translations$journey$steps$firstEncouragement$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5625,8 +5625,8 @@ class _Translations$journey$steps$firstEncouragement$zh extends Translations$jou
 }
 
 // Path: tour.steps.homeDay
-class _Translations$tour$steps$homeDay$zh extends Translations$tour$steps$homeDay$fr {
-	_Translations$tour$steps$homeDay$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$homeDay$zh extends Translations$tour$steps$homeDay$fr {
+	Translations$tour$steps$homeDay$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5636,8 +5636,8 @@ class _Translations$tour$steps$homeDay$zh extends Translations$tour$steps$homeDa
 }
 
 // Path: tour.steps.homeReport
-class _Translations$tour$steps$homeReport$zh extends Translations$tour$steps$homeReport$fr {
-	_Translations$tour$steps$homeReport$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$homeReport$zh extends Translations$tour$steps$homeReport$fr {
+	Translations$tour$steps$homeReport$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5647,8 +5647,8 @@ class _Translations$tour$steps$homeReport$zh extends Translations$tour$steps$hom
 }
 
 // Path: tour.steps.homeShortcuts
-class _Translations$tour$steps$homeShortcuts$zh extends Translations$tour$steps$homeShortcuts$fr {
-	_Translations$tour$steps$homeShortcuts$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$homeShortcuts$zh extends Translations$tour$steps$homeShortcuts$fr {
+	Translations$tour$steps$homeShortcuts$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5658,8 +5658,8 @@ class _Translations$tour$steps$homeShortcuts$zh extends Translations$tour$steps$
 }
 
 // Path: tour.steps.homeBell
-class _Translations$tour$steps$homeBell$zh extends Translations$tour$steps$homeBell$fr {
-	_Translations$tour$steps$homeBell$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$homeBell$zh extends Translations$tour$steps$homeBell$fr {
+	Translations$tour$steps$homeBell$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5669,8 +5669,8 @@ class _Translations$tour$steps$homeBell$zh extends Translations$tour$steps$homeB
 }
 
 // Path: tour.steps.reportsViews
-class _Translations$tour$steps$reportsViews$zh extends Translations$tour$steps$reportsViews$fr {
-	_Translations$tour$steps$reportsViews$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$reportsViews$zh extends Translations$tour$steps$reportsViews$fr {
+	Translations$tour$steps$reportsViews$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5680,8 +5680,8 @@ class _Translations$tour$steps$reportsViews$zh extends Translations$tour$steps$r
 }
 
 // Path: tour.steps.reportsDay
-class _Translations$tour$steps$reportsDay$zh extends Translations$tour$steps$reportsDay$fr {
-	_Translations$tour$steps$reportsDay$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$reportsDay$zh extends Translations$tour$steps$reportsDay$fr {
+	Translations$tour$steps$reportsDay$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5691,8 +5691,8 @@ class _Translations$tour$steps$reportsDay$zh extends Translations$tour$steps$rep
 }
 
 // Path: tour.steps.reportsStopwatch
-class _Translations$tour$steps$reportsStopwatch$zh extends Translations$tour$steps$reportsStopwatch$fr {
-	_Translations$tour$steps$reportsStopwatch$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$reportsStopwatch$zh extends Translations$tour$steps$reportsStopwatch$fr {
+	Translations$tour$steps$reportsStopwatch$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5702,8 +5702,8 @@ class _Translations$tour$steps$reportsStopwatch$zh extends Translations$tour$ste
 }
 
 // Path: tour.steps.reportsItems
-class _Translations$tour$steps$reportsItems$zh extends Translations$tour$steps$reportsItems$fr {
-	_Translations$tour$steps$reportsItems$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$reportsItems$zh extends Translations$tour$steps$reportsItems$fr {
+	Translations$tour$steps$reportsItems$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5713,8 +5713,8 @@ class _Translations$tour$steps$reportsItems$zh extends Translations$tour$steps$r
 }
 
 // Path: tour.steps.reportsExport
-class _Translations$tour$steps$reportsExport$zh extends Translations$tour$steps$reportsExport$fr {
-	_Translations$tour$steps$reportsExport$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$reportsExport$zh extends Translations$tour$steps$reportsExport$fr {
+	Translations$tour$steps$reportsExport$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5724,8 +5724,8 @@ class _Translations$tour$steps$reportsExport$zh extends Translations$tour$steps$
 }
 
 // Path: tour.steps.gamesStats
-class _Translations$tour$steps$gamesStats$zh extends Translations$tour$steps$gamesStats$fr {
-	_Translations$tour$steps$gamesStats$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$gamesStats$zh extends Translations$tour$steps$gamesStats$fr {
+	Translations$tour$steps$gamesStats$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5735,8 +5735,8 @@ class _Translations$tour$steps$gamesStats$zh extends Translations$tour$steps$gam
 }
 
 // Path: tour.steps.gamesExtras
-class _Translations$tour$steps$gamesExtras$zh extends Translations$tour$steps$gamesExtras$fr {
-	_Translations$tour$steps$gamesExtras$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$gamesExtras$zh extends Translations$tour$steps$gamesExtras$fr {
+	Translations$tour$steps$gamesExtras$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5746,8 +5746,8 @@ class _Translations$tour$steps$gamesExtras$zh extends Translations$tour$steps$ga
 }
 
 // Path: tour.steps.biblePassage
-class _Translations$tour$steps$biblePassage$zh extends Translations$tour$steps$biblePassage$fr {
-	_Translations$tour$steps$biblePassage$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$biblePassage$zh extends Translations$tour$steps$biblePassage$fr {
+	Translations$tour$steps$biblePassage$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5757,8 +5757,8 @@ class _Translations$tour$steps$biblePassage$zh extends Translations$tour$steps$b
 }
 
 // Path: tour.steps.bibleVersion
-class _Translations$tour$steps$bibleVersion$zh extends Translations$tour$steps$bibleVersion$fr {
-	_Translations$tour$steps$bibleVersion$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$bibleVersion$zh extends Translations$tour$steps$bibleVersion$fr {
+	Translations$tour$steps$bibleVersion$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5768,8 +5768,8 @@ class _Translations$tour$steps$bibleVersion$zh extends Translations$tour$steps$b
 }
 
 // Path: tour.steps.bibleListen
-class _Translations$tour$steps$bibleListen$zh extends Translations$tour$steps$bibleListen$fr {
-	_Translations$tour$steps$bibleListen$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$bibleListen$zh extends Translations$tour$steps$bibleListen$fr {
+	Translations$tour$steps$bibleListen$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5779,8 +5779,8 @@ class _Translations$tour$steps$bibleListen$zh extends Translations$tour$steps$bi
 }
 
 // Path: tour.steps.bibleMore
-class _Translations$tour$steps$bibleMore$zh extends Translations$tour$steps$bibleMore$fr {
-	_Translations$tour$steps$bibleMore$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$bibleMore$zh extends Translations$tour$steps$bibleMore$fr {
+	Translations$tour$steps$bibleMore$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5790,8 +5790,8 @@ class _Translations$tour$steps$bibleMore$zh extends Translations$tour$steps$bibl
 }
 
 // Path: tour.steps.youCard
-class _Translations$tour$steps$youCard$zh extends Translations$tour$steps$youCard$fr {
-	_Translations$tour$steps$youCard$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$youCard$zh extends Translations$tour$steps$youCard$fr {
+	Translations$tour$steps$youCard$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5801,8 +5801,8 @@ class _Translations$tour$steps$youCard$zh extends Translations$tour$steps$youCar
 }
 
 // Path: tour.steps.youNumbers
-class _Translations$tour$steps$youNumbers$zh extends Translations$tour$steps$youNumbers$fr {
-	_Translations$tour$steps$youNumbers$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$youNumbers$zh extends Translations$tour$steps$youNumbers$fr {
+	Translations$tour$steps$youNumbers$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5812,8 +5812,8 @@ class _Translations$tour$steps$youNumbers$zh extends Translations$tour$steps$you
 }
 
 // Path: tour.steps.youDiscover
-class _Translations$tour$steps$youDiscover$zh extends Translations$tour$steps$youDiscover$fr {
-	_Translations$tour$steps$youDiscover$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$youDiscover$zh extends Translations$tour$steps$youDiscover$fr {
+	Translations$tour$steps$youDiscover$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5823,8 +5823,8 @@ class _Translations$tour$steps$youDiscover$zh extends Translations$tour$steps$yo
 }
 
 // Path: tour.steps.youSettings
-class _Translations$tour$steps$youSettings$zh extends Translations$tour$steps$youSettings$fr {
-	_Translations$tour$steps$youSettings$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$youSettings$zh extends Translations$tour$steps$youSettings$fr {
+	Translations$tour$steps$youSettings$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5834,8 +5834,8 @@ class _Translations$tour$steps$youSettings$zh extends Translations$tour$steps$yo
 }
 
 // Path: tour.steps.prayerToday
-class _Translations$tour$steps$prayerToday$zh extends Translations$tour$steps$prayerToday$fr {
-	_Translations$tour$steps$prayerToday$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$prayerToday$zh extends Translations$tour$steps$prayerToday$fr {
+	Translations$tour$steps$prayerToday$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5845,8 +5845,8 @@ class _Translations$tour$steps$prayerToday$zh extends Translations$tour$steps$pr
 }
 
 // Path: tour.steps.prayerReminders
-class _Translations$tour$steps$prayerReminders$zh extends Translations$tour$steps$prayerReminders$fr {
-	_Translations$tour$steps$prayerReminders$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$prayerReminders$zh extends Translations$tour$steps$prayerReminders$fr {
+	Translations$tour$steps$prayerReminders$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5856,8 +5856,8 @@ class _Translations$tour$steps$prayerReminders$zh extends Translations$tour$step
 }
 
 // Path: tour.steps.prayerRoutine
-class _Translations$tour$steps$prayerRoutine$zh extends Translations$tour$steps$prayerRoutine$fr {
-	_Translations$tour$steps$prayerRoutine$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$prayerRoutine$zh extends Translations$tour$steps$prayerRoutine$fr {
+	Translations$tour$steps$prayerRoutine$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5867,8 +5867,8 @@ class _Translations$tour$steps$prayerRoutine$zh extends Translations$tour$steps$
 }
 
 // Path: tour.steps.prayerTogether
-class _Translations$tour$steps$prayerTogether$zh extends Translations$tour$steps$prayerTogether$fr {
-	_Translations$tour$steps$prayerTogether$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$prayerTogether$zh extends Translations$tour$steps$prayerTogether$fr {
+	Translations$tour$steps$prayerTogether$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5878,8 +5878,8 @@ class _Translations$tour$steps$prayerTogether$zh extends Translations$tour$steps
 }
 
 // Path: tour.steps.hymnsBook
-class _Translations$tour$steps$hymnsBook$zh extends Translations$tour$steps$hymnsBook$fr {
-	_Translations$tour$steps$hymnsBook$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$hymnsBook$zh extends Translations$tour$steps$hymnsBook$fr {
+	Translations$tour$steps$hymnsBook$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5889,8 +5889,8 @@ class _Translations$tour$steps$hymnsBook$zh extends Translations$tour$steps$hymn
 }
 
 // Path: tour.steps.hymnsNumber
-class _Translations$tour$steps$hymnsNumber$zh extends Translations$tour$steps$hymnsNumber$fr {
-	_Translations$tour$steps$hymnsNumber$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$hymnsNumber$zh extends Translations$tour$steps$hymnsNumber$fr {
+	Translations$tour$steps$hymnsNumber$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5900,8 +5900,8 @@ class _Translations$tour$steps$hymnsNumber$zh extends Translations$tour$steps$hy
 }
 
 // Path: tour.steps.hymnsSearch
-class _Translations$tour$steps$hymnsSearch$zh extends Translations$tour$steps$hymnsSearch$fr {
-	_Translations$tour$steps$hymnsSearch$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$hymnsSearch$zh extends Translations$tour$steps$hymnsSearch$fr {
+	Translations$tour$steps$hymnsSearch$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5911,8 +5911,8 @@ class _Translations$tour$steps$hymnsSearch$zh extends Translations$tour$steps$hy
 }
 
 // Path: tour.steps.hymnsViews
-class _Translations$tour$steps$hymnsViews$zh extends Translations$tour$steps$hymnsViews$fr {
-	_Translations$tour$steps$hymnsViews$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$hymnsViews$zh extends Translations$tour$steps$hymnsViews$fr {
+	Translations$tour$steps$hymnsViews$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5922,8 +5922,8 @@ class _Translations$tour$steps$hymnsViews$zh extends Translations$tour$steps$hym
 }
 
 // Path: tour.steps.teachingsSearch
-class _Translations$tour$steps$teachingsSearch$zh extends Translations$tour$steps$teachingsSearch$fr {
-	_Translations$tour$steps$teachingsSearch$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$teachingsSearch$zh extends Translations$tour$steps$teachingsSearch$fr {
+	Translations$tour$steps$teachingsSearch$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5933,8 +5933,8 @@ class _Translations$tour$steps$teachingsSearch$zh extends Translations$tour$step
 }
 
 // Path: tour.steps.teachingsFilters
-class _Translations$tour$steps$teachingsFilters$zh extends Translations$tour$steps$teachingsFilters$fr {
-	_Translations$tour$steps$teachingsFilters$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$teachingsFilters$zh extends Translations$tour$steps$teachingsFilters$fr {
+	Translations$tour$steps$teachingsFilters$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5944,8 +5944,8 @@ class _Translations$tour$steps$teachingsFilters$zh extends Translations$tour$ste
 }
 
 // Path: tour.steps.teachingsCategories
-class _Translations$tour$steps$teachingsCategories$zh extends Translations$tour$steps$teachingsCategories$fr {
-	_Translations$tour$steps$teachingsCategories$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$teachingsCategories$zh extends Translations$tour$steps$teachingsCategories$fr {
+	Translations$tour$steps$teachingsCategories$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5955,8 +5955,8 @@ class _Translations$tour$steps$teachingsCategories$zh extends Translations$tour$
 }
 
 // Path: tour.steps.ministryNations
-class _Translations$tour$steps$ministryNations$zh extends Translations$tour$steps$ministryNations$fr {
-	_Translations$tour$steps$ministryNations$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$ministryNations$zh extends Translations$tour$steps$ministryNations$fr {
+	Translations$tour$steps$ministryNations$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5966,8 +5966,8 @@ class _Translations$tour$steps$ministryNations$zh extends Translations$tour$step
 }
 
 // Path: tour.steps.ministryLives
-class _Translations$tour$steps$ministryLives$zh extends Translations$tour$steps$ministryLives$fr {
-	_Translations$tour$steps$ministryLives$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$ministryLives$zh extends Translations$tour$steps$ministryLives$fr {
+	Translations$tour$steps$ministryLives$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5977,8 +5977,8 @@ class _Translations$tour$steps$ministryLives$zh extends Translations$tour$steps$
 }
 
 // Path: tour.steps.ministryMenu
-class _Translations$tour$steps$ministryMenu$zh extends Translations$tour$steps$ministryMenu$fr {
-	_Translations$tour$steps$ministryMenu$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$ministryMenu$zh extends Translations$tour$steps$ministryMenu$fr {
+	Translations$tour$steps$ministryMenu$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5988,8 +5988,8 @@ class _Translations$tour$steps$ministryMenu$zh extends Translations$tour$steps$m
 }
 
 // Path: tour.steps.eventsNext
-class _Translations$tour$steps$eventsNext$zh extends Translations$tour$steps$eventsNext$fr {
-	_Translations$tour$steps$eventsNext$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$eventsNext$zh extends Translations$tour$steps$eventsNext$fr {
+	Translations$tour$steps$eventsNext$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -5999,8 +5999,8 @@ class _Translations$tour$steps$eventsNext$zh extends Translations$tour$steps$eve
 }
 
 // Path: tour.steps.donateAmounts
-class _Translations$tour$steps$donateAmounts$zh extends Translations$tour$steps$donateAmounts$fr {
-	_Translations$tour$steps$donateAmounts$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$donateAmounts$zh extends Translations$tour$steps$donateAmounts$fr {
+	Translations$tour$steps$donateAmounts$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -6010,8 +6010,8 @@ class _Translations$tour$steps$donateAmounts$zh extends Translations$tour$steps$
 }
 
 // Path: tour.steps.donateMethod
-class _Translations$tour$steps$donateMethod$zh extends Translations$tour$steps$donateMethod$fr {
-	_Translations$tour$steps$donateMethod$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$donateMethod$zh extends Translations$tour$steps$donateMethod$fr {
+	Translations$tour$steps$donateMethod$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -6021,8 +6021,8 @@ class _Translations$tour$steps$donateMethod$zh extends Translations$tour$steps$d
 }
 
 // Path: tour.steps.donateGive
-class _Translations$tour$steps$donateGive$zh extends Translations$tour$steps$donateGive$fr {
-	_Translations$tour$steps$donateGive$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$donateGive$zh extends Translations$tour$steps$donateGive$fr {
+	Translations$tour$steps$donateGive$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -6032,8 +6032,8 @@ class _Translations$tour$steps$donateGive$zh extends Translations$tour$steps$don
 }
 
 // Path: tour.steps.premiumBenefits
-class _Translations$tour$steps$premiumBenefits$zh extends Translations$tour$steps$premiumBenefits$fr {
-	_Translations$tour$steps$premiumBenefits$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$premiumBenefits$zh extends Translations$tour$steps$premiumBenefits$fr {
+	Translations$tour$steps$premiumBenefits$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -6043,8 +6043,8 @@ class _Translations$tour$steps$premiumBenefits$zh extends Translations$tour$step
 }
 
 // Path: tour.steps.premiumPlans
-class _Translations$tour$steps$premiumPlans$zh extends Translations$tour$steps$premiumPlans$fr {
-	_Translations$tour$steps$premiumPlans$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$premiumPlans$zh extends Translations$tour$steps$premiumPlans$fr {
+	Translations$tour$steps$premiumPlans$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -6054,8 +6054,8 @@ class _Translations$tour$steps$premiumPlans$zh extends Translations$tour$steps$p
 }
 
 // Path: tour.steps.documentsSearch
-class _Translations$tour$steps$documentsSearch$zh extends Translations$tour$steps$documentsSearch$fr {
-	_Translations$tour$steps$documentsSearch$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$documentsSearch$zh extends Translations$tour$steps$documentsSearch$fr {
+	Translations$tour$steps$documentsSearch$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -6065,8 +6065,8 @@ class _Translations$tour$steps$documentsSearch$zh extends Translations$tour$step
 }
 
 // Path: tour.steps.documentsCategories
-class _Translations$tour$steps$documentsCategories$zh extends Translations$tour$steps$documentsCategories$fr {
-	_Translations$tour$steps$documentsCategories$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$documentsCategories$zh extends Translations$tour$steps$documentsCategories$fr {
+	Translations$tour$steps$documentsCategories$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
@@ -6076,8 +6076,8 @@ class _Translations$tour$steps$documentsCategories$zh extends Translations$tour$
 }
 
 // Path: tour.steps.notificationsInbox
-class _Translations$tour$steps$notificationsInbox$zh extends Translations$tour$steps$notificationsInbox$fr {
-	_Translations$tour$steps$notificationsInbox$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+class Translations$tour$steps$notificationsInbox$zh extends Translations$tour$steps$notificationsInbox$fr {
+	Translations$tour$steps$notificationsInbox$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 

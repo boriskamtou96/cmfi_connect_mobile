@@ -1,0 +1,4331 @@
+{
+  "app": {
+    "name": "CMFI Connect",
+    "tagline": "Tukue pamoja, kila siku.",
+    "languageName": "Kiswahili",
+    "shareInvite": "Pakua programu ya CMFI Connect",
+    "shareOnApp": "{what} kwenye CMFI Connect",
+    "shareStores": "Android: {android}\niPhone: {ios}"
+  },
+  "common": {
+    "retry": "Jaribu tena",
+    "cancel": "Ghairi",
+    "save": "Hifadhi",
+    "close": "Funga",
+    "back": "Rudi",
+    "soon": "Hivi karibuni",
+    "optional": "(si lazima)",
+    "and": "na",
+    "loading": "Inapakia…",
+    "done": "Sawa",
+    "rangeStart": "Kuanzia",
+    "rangeEnd": "Hadi"
+  },
+  "errors": {
+    "network": "Hakuna muunganisho wa intaneti. Kagua mtandao wako kisha ujaribu tena.",
+    "unauthorized": "Muda wa kipindi chako umeisha. Ingia tena.",
+    "invalidCredentials": "Namba ya simu au nenosiri si sahihi.",
+    "badRequest": "Baadhi ya taarifa si sahihi.",
+    "conflict": "Kipengele hiki tayari kipo.",
+    "notFound": "Kipengele hakijapatikana.",
+    "server": "Seva imepata tatizo. Jaribu tena baada ya muda mfupi.",
+    "unknown": "Hitilafu imetokea. Jaribu tena.",
+    "forbidden": "Huna ruhusa ya kufanya hivi.",
+    "eventFull": "Hakuna nafasi tena kwa tukio hili.",
+    "registrationClosed": "Usajili wa tukio hili umefungwa.",
+    "mediaTooLarge": "Picha hii ni kubwa mno (MB 8 kwa juu kabisa).",
+    "mediaUnsupported": "Chagua picha ya JPEG au PNG.",
+    "notParticipant": "Jiunge kwanza na hoja hii ili matamko yako yahesabiwe.",
+    "importunityClosed": "Hoja hii imefungwa: haihesabu matamko tena.",
+    "usernameNotFound": "Hakuna mtu mwenye jina hili la mtumiaji. Kagua tahajia.",
+    "ownerCannotLeave": "Wewe ndiye uliyeunda hoja hii: ifute badala ya kuiacha.",
+    "tooManyPeople": "Orodha zako zimejaa (watu 500 kwa juu kabisa).",
+    "avatarInvalid": "Picha hii haiwezi kutumika. Chagua nyingine.",
+    "reportsNotShared": "Mshirika huyu hashiriki tena ripoti zake.",
+    "invalidPhone": "Namba hii haitambuliki. Weka msimbo wa nchi (+237…).",
+    "providerUnavailable": "Mtoa huduma huyu hakubali malipo haya kwa sasa.",
+    "amountOutOfBounds": "Kiasi hiki kinazidi kile ambacho mtoa huduma anakubali.",
+    "alreadyPaid": "Usajili wako tayari umelipiwa.",
+    "paymentsDisabled": "Malipo kwa Mobile Money bado hayapatikani.",
+    "paymentRequired": "Tukio hili linalipiwa: lipia usajili wako kwa Mobile Money.",
+    "paidRegistration": "Usajili umelipiwa: wasiliana na waandaaji ili kuughairi.",
+    "eventHasPayments": "Baadhi ya washirika wamelipa: kwanza rudisha malipo yao kupitia tovuti ya usimamizi.",
+    "peoplePaid": "Idadi ya watu wa usajili uliolipiwa haiwezi kubadilishwa tena.",
+    "cardsDisabled": "Malipo kwa kadi hayapatikani kwa sasa.",
+    "cardMinimum": "Kiasi hiki ni kidogo mno kwa kadi: lipa kwa Mobile Money."
+  },
+  "validation": {
+    "required": "Sehemu hii ni lazima",
+    "phoneRequired": "Weka namba yako",
+    "passwordRequired": "Weka nenosiri lako",
+    "passwordTooShort": "Angalau herufi 6",
+    "invalidPhone": "Namba ya simu si sahihi",
+    "invalidEmail": "Anwani ya barua pepe si sahihi",
+    "invalidCode": "Herufi na tarakimu tu, bila nafasi"
+  },
+  "welcome": {
+    "seek": {
+      "before": "Utafute kwanza ",
+      "marked": "Mungu",
+      "after": ", kila siku",
+      "text": "Andika kwa sekunde chache usomaji wako wa Biblia, maombi yako, mifungo yako… na uone maendeleo yako wiki baada ya wiki."
+    },
+    "worship": {
+      "before": "Imba na ",
+      "marked": "uombe",
+      "after": ", popote ulipo",
+      "text": "Pata nyimbo za jumuiya na ubebe kila siku hoja za maombi pamoja na kaka na dada zako."
+    },
+    "community": {
+      "before": "Endelea kuunganika na ",
+      "marked": "jumuiya",
+      "after": " yako",
+      "text": "Matukio na matangazo ya kusanyiko lako, mahali pamoja, ili usikose chochote."
+    },
+    "step": "Skrini {current} kati ya {total}",
+    "sample": {
+      "name": "Neema",
+      "withGod": "Saa 1 dakika 15 na Mungu leo",
+      "streakDays": "siku 24",
+      "bibleReading": "Usomaji wa Biblia",
+      "chapters": "sura 10",
+      "hymnNumber": "Na. 1",
+      "hymnTitle": "Donnons-Lui la gloire",
+      "hymnBook": "Chants d'édification, volume 1",
+      "hymnLines": "Alléluia, louez notre Dieu,\nLe Tout-Puissant qui a pris Son règne.",
+      "hymnChorus": "Donnons-Lui la gloire (2x)",
+      "praying": "Watu 12 wanaomba",
+      "retreat": "Mafungo ya vijana",
+      "place": "Yaoundé · siku 3",
+      "register": "Jiandikishe",
+      "announcement": "Tangazo",
+      "notice": "Ibada ya Jumapili inaanza saa 3 asubuhi."
+    },
+    "next": "Endelea",
+    "skip": "Ruka",
+    "createAccount": "Fungua akaunti yangu",
+    "haveAccount": "Tayari nina akaunti"
+  },
+  "auth": {
+    "phone": "Simu",
+    "dialCode": "Msimbo wa nchi: {code}",
+    "password": "Nenosiri",
+    "showPassword": "Onyesha nenosiri",
+    "hidePassword": "Ficha nenosiri",
+    "login": {
+      "title": "Karibu tena",
+      "subtitle": "Ingia ili uendelee na safari yako pamoja na Mungu na jumuiya yako.",
+      "welcomeBack": "Karibu tena!",
+      "submit": "Ingia",
+      "noAccount": "Bado huna akaunti?",
+      "createAccount": "Fungua akaunti"
+    },
+    "register": {
+      "step": "{current} / {total}",
+      "title": "Fungua akaunti yako",
+      "subtitle": "Namba yako ya simu itakusaidia kuingia.",
+      "firstName": "Jina la kwanza",
+      "lastName": "Jina la ukoo",
+      "passwordHelp": "Angalau herufi 6",
+      "email": "Barua pepe",
+      "submit": "Endelea",
+      "haveAccount": "Tayari una akaunti?",
+      "login": "Ingia",
+      "alreadyUsed": "Namba hii au barua pepe hii tayari ina akaunti. Ingia.",
+      "emailHint": "wewe@mfano.com"
+    },
+    "church": {
+      "title": "Kanisa lako",
+      "subtitle": "Taarifa hizi zinawasaidia viongozi wako kukupata. Utaweza kuzihariri baadaye.",
+      "editTitle": "Wasifu wangu",
+      "editSubtitle": "Sasisha jina lako, kanisa lako na kusanyiko lako.",
+      "country": "Nchi",
+      "countryHint": "Chagua nchi yako",
+      "city": "Mji",
+      "cityHint": "Yaoundé",
+      "church": "Kanisa",
+      "churchHint": "Jina la kanisa lako",
+      "assembly": "Kusanyiko",
+      "assemblyHint": "Jina la kusanyiko lako",
+      "info": "Umehama au umebadilisha kusanyiko? Utaweza kusasisha kila kitu kwenye wasifu wako.",
+      "submit": "Maliza",
+      "skip": "Ruka hatua hii",
+      "saved": "Wasifu umehifadhiwa"
+    },
+    "forgot": {
+      "link": "Umesahau nenosiri?",
+      "title": "Umesahau nenosiri",
+      "phoneText": "Weka namba yako: tutakutumia msimbo kwa SMS ili uchague nenosiri jipya.",
+      "sendCode": "Pokea msimbo",
+      "codeTitle": "Weka msimbo",
+      "codeText": "Tumetuma msimbo wa tarakimu 6 kwa {phone}.",
+      "code": "Msimbo uliopokea kwa SMS",
+      "codeInvalid": "Msimbo una tarakimu 6",
+      "verify": "Thibitisha",
+      "resend": "Tuma msimbo tena",
+      "resendIn": "Tuma msimbo tena baada ya sekunde {seconds}",
+      "changeNumber": "Badilisha namba",
+      "passwordTitle": "Nenosiri jipya",
+      "passwordText": "Chagua nenosiri jipya kwa akaunti yako.",
+      "submit": "Hifadhi na uingie",
+      "done": "Nenosiri limebadilishwa. Karibu tena!",
+      "remembered": "Umelikumbuka?",
+      "invalidCode": "Msimbo huu si sahihi.",
+      "expired": "Muda wa msimbo umeisha. Omba mwingine.",
+      "tooManyRequests": "Majaribio mengi mno. Jaribu tena baada ya muda.",
+      "unavailable": "Kuweka upya nenosiri hakupatikani kwa sasa.",
+      "noAccount": "Hakuna akaunti inayotumia namba hii.",
+      "adminText": "Mwombe kiongozi wa kusanyiko lako au timu ya CMFI Connect akupe nenosiri la muda.",
+      "adminNext": "Ingia kwa namba yako na nenosiri hilo: programu itakuomba mara moja uchague jipya.",
+      "writeTeam": "Iandikie timu",
+      "mailSubject": "Nimesahau nenosiri"
+    },
+    "biometric": {
+      "faceId": "Face ID",
+      "touchId": "Touch ID",
+      "fingerprint": "alama ya kidole chako",
+      "face": "uso wako",
+      "signIn": "Ingia kwa {method}",
+      "askTitle": "Uingie kwa {method}?",
+      "askText": "Wakati ujao, hutahitaji tena kuandika nenosiri lako: linabaki kwenye hifadhi salama ya simu yako.",
+      "enable": "Washa",
+      "later": "Baadaye",
+      "reason": "Ingia kwenye CMFI Connect",
+      "enableReason": "Washa kuingia haraka kwenye CMFI Connect",
+      "changed": "Nenosiri lako limebadilika: ingia kwa nenosiri lako, kisha uwashe tena {method}.",
+      "settings": "Kuingia kwa {method}",
+      "settingsText": "Bila kuandika nenosiri lako",
+      "passwordTitle": "Nenosiri lako",
+      "passwordLabel": "Nenosiri",
+      "confirm": "Thibitisha",
+      "enabled": "Kuingia kwa {method} kumewashwa"
+    },
+    "social": {
+      "or": "au",
+      "orWith": "au endelea kwa",
+      "continueWith": "Endelea kwa {provider}",
+      "unavailable": "Kuingia kwa Google au Apple hakupatikani kwa sasa.",
+      "failed": "Kuingia hakukufaulu. Jaribu tena.",
+      "expired": "Muda wa kuingia umeisha. Anza tena kwa Google au Apple.",
+      "completeTitle": "Imebaki hatua moja tu",
+      "completeText": "Akaunti yako ya {provider} imethibitishwa. Weka jina lako; namba yako si lazima.",
+      "create": "Fungua akaunti yangu",
+      "phoneTakenTitle": "Namba hii tayari ina akaunti",
+      "phoneTakenText": "Weka nenosiri lake ili kuziunganisha: kisha utaweza kuingia kwa {provider} au kwa nenosiri lako.",
+      "link": "Unganisha na uingie",
+      "identityTaken": "Akaunti hii ya {provider} tayari imeunganishwa na akaunti nyingine ya CMFI Connect."
+    },
+    "change": {
+      "title": "Nenosiri",
+      "text": "Chagua nenosiri jipya kwa akaunti yako.",
+      "setTitle": "Weka nenosiri",
+      "setText": "Akaunti yako inaingia kwa Google au Apple. Nenosiri litakuwezesha pia kuingia kwa namba yako.",
+      "forcedTitle": "Chagua nenosiri lako",
+      "forcedText": "Umeingia kwa nenosiri la muda. Chagua jipya, unalolijua wewe peke yako, ili uendelee.",
+      "current": "Nenosiri la sasa",
+      "newPassword": "Nenosiri jipya",
+      "again": "Thibitisha nenosiri jipya",
+      "mismatch": "Manenosiri hayo mawili hayafanani.",
+      "same": "Chagua nenosiri tofauti na la sasa.",
+      "submit": "Hifadhi",
+      "done": "Nenosiri limehifadhiwa.",
+      "wrongCurrent": "Nenosiri la sasa si sahihi."
+    }
+  },
+  "countries": {
+    "dialCodeTitle": "Msimbo wa nchi",
+    "title": "Nchi yako",
+    "search": "Tafuta nchi au msimbo",
+    "none": "Hakuna nchi inayolingana",
+    "change": "Badilisha nchi"
+  },
+  "nav": {
+    "home": "Mwanzo",
+    "reports": "Ripoti",
+    "hymns": "Nyimbo",
+    "prayer": "Maombi",
+    "bible": "Biblia",
+    "games": "Michezo",
+    "menu": "Wewe"
+  },
+  "globalSearch": {
+    "open": "Tafuta",
+    "hint": "Wimbo, mstari, fundisho…",
+    "tip": "Tafuta katika programu nzima: nyimbo, Biblia, mafundisho, nyaraka, matukio, hoja za maombi na kurasa.",
+    "recent": "Utafutaji wa hivi karibuni",
+    "clearRecent": "Futa yote",
+    "removeRecent": "Ondoa “{query}”",
+    "all": "Yote",
+    "kinds": {
+      "pages": "Kurasa",
+      "bible": "Biblia",
+      "hymns": "Nyimbo",
+      "teachings": "Mafundisho",
+      "documents": "Nyaraka",
+      "events": "Matukio",
+      "prayer": "Hoja za maombi"
+    },
+    "seeAll": "Ona yote",
+    "none": "Hakuna kilichopatikana kwa “{query}”.",
+    "offline": "Bila mtandao: sehemu hii itarudi mtandao ukirudi.",
+    "offlineKept": "Bila mtandao: jumbe zilizopakuliwa pekee."
+  },
+  "home": {
+    "greeting": "Habari {name}",
+    "greetingNoName": "Habari",
+    "progress": "{filled} kati ya {total}",
+    "progressLabel": "vipengele vimejazwa",
+    "goals": "malengo",
+    "weekTitle": "Wiki yako",
+    "community": "Sasa hivi katika CMFI",
+    "eventsTitle": "Matukio",
+    "hymnsTitle": "Nyimbo",
+    "hymnsOpen": "Fungua kitabu cha nyimbo",
+    "continueMyReport": "Endelea na ripoti yangu",
+    "startMyReport": "Anza ripoti yangu",
+    "items": "vipengele",
+    "goalsTitle": "Malengo",
+    "retreatsTitle": "Mafungo",
+    "retreatsValue": "{n} kati ya 4",
+    "streakTitle": "Mfululizo",
+    "resume": "Za kuendelea",
+    "hymnNumber": "Wimbo Na. {number}",
+    "seeAll": "Ona yote",
+    "retreatsDone": "Mafungo yote 4 ya leo yamefanyika",
+    "days(plural, param=n)": {
+      "one": "siku {n}",
+      "other": "siku {n}"
+    },
+    "hideNumbers": "Ficha takwimu zangu",
+    "showNumbers": "Onyesha takwimu zangu",
+    "numbersHidden": "imefichwa",
+    "daysShort": "siku {n}",
+    "prayTogether": "Tuombe pamoja",
+    "invitedBy": "{name} anakualika kuomba",
+    "soulsTitle": "Roho za kuwasiliana nazo tena",
+    "listenTitle": "Mafundisho",
+    "soulsText(plural, param=n)": {
+      "one": "mtu {n} leo",
+      "other": "watu {n} leo"
+    },
+    "timeToday": "{time} na Mungu leo",
+    "timeTodayNone": "Bado hujaandika muda na Mungu leo",
+    "timeSpoken": "Muda na Mungu: {time}"
+  },
+  "reports": {
+    "title": "Ripoti",
+    "myItems": "Vipengele vyangu",
+    "tabs": {
+      "today": "Leo",
+      "history": "Historia",
+      "summary": "Muhtasari"
+    },
+    "pickDay": "Chagua siku",
+    "filled": "{filled} kati ya {total} vimejazwa",
+    "statusSaved": "Imehifadhiwa",
+    "statusModified": "Haijahifadhiwa",
+    "standard": "Vya kawaida",
+    "personal": "Vipengele vyangu",
+    "createItem": "Unda kipengele",
+    "add": "Ongeza {label}",
+    "note": "Dokezo la siku",
+    "noteHint": "Mstari, jambo la kushukuru…",
+    "save": "Hifadhi siku",
+    "saved": "Siku imehifadhiwa",
+    "measure": {
+      "quantity": "{unit}",
+      "duration": "muda",
+      "both": "{unit} na muda",
+      "quantityNoUnit": "idadi",
+      "bothNoUnit": "idadi na muda"
+    },
+    "times(plural, param=n)": {
+      "one": "mara {n}",
+      "other": "mara {n}"
+    },
+    "sheet": {
+      "quantity": "Idadi",
+      "duration": "Muda",
+      "minus1": "− dak 1",
+      "plus1": "+ dak 1",
+      "removeMinute": "Ondoa dakika moja",
+      "addMinute": "Ongeza dakika moja",
+      "holdToRepeat": "Shikilia ili uende haraka zaidi",
+      "decrease": "Punguza",
+      "increase": "Ongeza",
+      "clear": "Futa",
+      "validate": "Thibitisha"
+    },
+    "history": {
+      "daysFilled": "Siku {filled} zimejazwa kati ya {total}",
+      "legendFilled": "Imejazwa",
+      "legendMissing": "Hakuna ripoti",
+      "none": "Hakuna ripoti",
+      "fill": "Jaza",
+      "inProgress": "Inaendelea",
+      "previousMonth": "Mwezi uliopita",
+      "nextMonth": "Mwezi ujao",
+      "today": "leo"
+    },
+    "summary": {
+      "week": "Wiki",
+      "month": "Mwezi",
+      "year": "Mwaka",
+      "range": "Kuanzia {from} hadi {to}",
+      "regularity": "Uthabiti",
+      "daysFilled": "siku zilizojazwa",
+      "missingDays(plural, param=n)": {
+        "one": "Siku {n} bila ripoti: tarehe {days}",
+        "other": "Siku {n} bila ripoti: tarehe {days}"
+      },
+      "missingCount(plural, param=n)": {
+        "one": "Siku {n} bila ripoti",
+        "other": "Siku {n} bila ripoti"
+      },
+      "noMissing": "Hakuna siku uliyokosa, hongera!",
+      "perDay": "{value} kwa kila siku iliyojazwa",
+      "days(plural, param=n)": {
+        "one": "siku {n}",
+        "other": "siku {n}"
+      },
+      "notFilled": "Bado havijajazwa",
+      "barsCaption": "Kwa siku · upau mrefu zaidi: {max}",
+      "barsCaptionMonthly": "Kwa mwezi · upau mrefu zaidi: {max}",
+      "empty": "Hakuna ripoti katika kipindi hiki.",
+      "goalDays(plural, param=n)": {
+        "one": "Lengo limefikiwa siku {n} kati ya {total}",
+        "other": "Lengo limefikiwa siku {n} kati ya {total}"
+      },
+      "share": "Shiriki muhtasari huu",
+      "goals": "Malengo",
+      "goalsAverage": "Wastani wa kufikia malengo yako",
+      "goalsHint": "Kila siku inahesabiwa, hata ikiwa tupu. Leo inahesabiwa ikishajazwa.",
+      "evolution": "Maendeleo ya malengo yako",
+      "evolutionHint": "Wiki baada ya wiki, katika wiki 12 zilizopita.",
+      "premiumYear": "Mwaka na maendeleo ya malengo yako yanapatikana kwa Premium.",
+      "time": {
+        "title": "Muda na Mungu",
+        "perDay": "yaani {time} kwa siku kwa wastani",
+        "none": "Hakuna muda ulioandikwa katika kipindi hiki."
+      }
+    },
+    "noItems": "Hakuna kipengele cha kujaza kwa sasa.",
+    "statusPending": "Bado haijatumwa",
+    "savedOffline": "Hakuna mtandao: siku imehifadhiwa kwenye simu na itatumwa mara itakapowezekana.",
+    "pendingBanner(plural, param=n)": {
+      "one": "Siku {n} inasubiri mtandao ili itumwe",
+      "other": "Siku {n} zinasubiri mtandao ili zitumwe"
+    },
+    "export": "Hamisha ripoti yangu",
+    "goal": "Lengo: {value}",
+    "goalReached": "Lengo limefikiwa",
+    "dayGoals": "Malengo ya siku",
+    "goalsReached": "Yamefikiwa: {reached} kati ya {total}",
+    "standardItems": {
+      "lb": "Usomaji wa Biblia",
+      "ps": "Maombi binafsi",
+      "rdqad": "Tafakari",
+      "pg": "Maombi ya kikundi",
+      "llc": "Usomaji wa vitabu vya Kikristo",
+      "jc": "Mfungo kamili",
+      "jp": "Mfungo wa sehemu",
+      "dimes": "Zaka",
+      "off": "Sadaka"
+    },
+    "units": {
+      "chapters": {
+        "name": "Idadi ya sura",
+        "label": "sura",
+        "symbol": "sura",
+        "count(plural, param=n)": {
+          "one": "sura {value}",
+          "other": "sura {value}"
+        }
+      },
+      "times": {
+        "name": "Idadi ya mara",
+        "label": "mara",
+        "symbol": "mara",
+        "count(plural, param=n)": {
+          "one": "mara {value}",
+          "other": "mara {value}"
+        }
+      },
+      "pages": {
+        "name": "Idadi ya kurasa",
+        "label": "kurasa",
+        "symbol": "kurasa",
+        "count(plural, param=n)": {
+          "one": "ukurasa {value}",
+          "other": "kurasa {value}"
+        }
+      },
+      "percent": {
+        "name": "Asilimia",
+        "label": "asilimia",
+        "symbol": "%",
+        "count": "{value} %"
+      }
+    },
+    "timer": {
+      "start": "Anzisha kipima muda",
+      "running": "Kipima muda kinaendelea",
+      "startEnd": "Mwanzo – mwisho",
+      "from": "Saa ya kuanza",
+      "to": "Saa ya kumaliza",
+      "span": "Kuanzia {from} hadi {to}",
+      "pause": "Sitisha kwa muda",
+      "resume": "Endelea",
+      "finish": "Maliza",
+      "discard": "Ghairi kipima muda",
+      "paused": "Imesitishwa",
+      "added": "{time} zimeongezwa kwenye « {item} »",
+      "noItem": "Kipima muda kimesimama, lakini kipengele hiki hakipo tena kwenye ripoti yako.",
+      "replaceTitle": "Ubadilishe kipima muda?",
+      "replaceText": "Kipima muda tayari kinaendelea kwa « {item} ». Kitasimama bila kuhesabiwa.",
+      "replace": "Badilisha",
+      "channel": "Kipima muda kinaendelea",
+      "ongoingBody": "Gusa ili kusitisha au kumaliza",
+      "pickButton": "Anzisha kipima muda",
+      "pickTitle": "Unataka kupima muda wa nini?",
+      "pickHint": "Ukimaliza, dakika zinaongezwa zenyewe kwenye ripoti ya leo.",
+      "pickEmpty": "Hakuna kipengele cha ripoti yako kinachohesabiwa kwa muda.",
+      "todayMinutes": "{time} leo",
+      "notYet": "Bado leo"
+    }
+  },
+  "reminder": {
+    "comeback": {
+      "channel": "Vikumbusho vya kurudi",
+      "day3Title": "Bwana anakusubiri",
+      "day3Body": "Neno moja kuhusu siku yako? Hata kipengele kimoja kinatosha.",
+      "day7Title": "Imepita wiki moja",
+      "day7Body": "Endelea wakati wowote unaotaka, pale ulipofikia.",
+      "day21Title": "Nafasi yako bado ipo",
+      "day21Body": "Ripoti yako inakusubiri, bila chochote cha kufidia.",
+      "setting": "Unikumbushe nikisimama kwa siku chache",
+      "settingText": "Ujumbe mfupi 3 kwa juu kabisa, kisha hakuna tena"
+    },
+    "title": "Ripoti yako ya leo",
+    "body": "Chukua dakika moja kuandika usomaji wako, maombi yako… kabla siku haijaisha.",
+    "channel": "Kikumbusho cha ripoti",
+    "settings": "Kikumbusho cha jioni",
+    "off": "Kimezimwa",
+    "switchLabel": "Unikumbushe kujaza siku yangu",
+    "switchHint": "Ikiwa tu siku bado haijajazwa.",
+    "time": "Saa ya kikumbusho",
+    "offerTitle": "Kikumbusho kila jioni?",
+    "offerText": "Ikiwa siku yako bado haijajazwa, programu itakukumbusha kwa saa uliyochagua. Hakuna kitu ikiwa tayari umeshajaza.",
+    "offerAccept": "Washa kikumbusho",
+    "offerLater": "Baadaye",
+    "enabled": "Kikumbusho kimewashwa saa {time}",
+    "denied": "Arifa zimezuiwa kwa CMFI Connect. Ziruhusu kwenye mipangilio ya simu."
+  },
+  "export": {
+    "title": "Hamisha",
+    "period": "Kipindi",
+    "thisWeek": "Wiki hii",
+    "lastWeek": "Wiki iliyopita",
+    "thisMonth": "Mwezi huu",
+    "lastMonth": "Mwezi uliopita",
+    "thisYear": "Mwaka huu",
+    "custom": "Tarehe nyingine",
+    "customPick": "Chagua tarehe",
+    "format": "Muundo",
+    "pdf": "PDF",
+    "pdfHint": "Hati ya kutuma au kuchapisha",
+    "csv": "Jedwali",
+    "csvHint": "Faili ya CSV kwa Excel au Google Sheets",
+    "text": "Ujumbe",
+    "textHint": "Muhtasari wa kubandika kwenye WhatsApp",
+    "button": "Hamisha",
+    "shareButton": "Shiriki",
+    "preview(plural, param=filled)": {
+      "one": "Siku {filled} imejazwa kati ya {total} · {items}",
+      "other": "Siku {filled} zimejazwa kati ya {total} · {items}"
+    },
+    "previewItems(plural, param=n)": {
+      "one": "Kipengele {n}",
+      "other": "Vipengele {n}"
+    },
+    "empty": "Hakuna ripoti katika kipindi hiki.",
+    "tooLong": "Chagua siku 366 au chache zaidi.",
+    "fileName": "ripoti",
+    "subject": "Ripoti yangu, {period}",
+    "doc": {
+      "title": "Ripoti",
+      "regularity": "Uaminifu wa kujaza",
+      "daysFilled(plural, param=filled)": {
+        "one": "Siku {filled} imejazwa kati ya {total}",
+        "other": "Siku {filled} zimejazwa kati ya {total}"
+      },
+      "totals": "Katika kipindi",
+      "item": "Kipengele",
+      "total": "Jumla",
+      "days": "Siku",
+      "average": "Wastani / siku iliyojazwa",
+      "goal": "Lengo limefikiwa",
+      "detail": "Siku kwa siku",
+      "date": "Tarehe",
+      "values": "Imejazwa",
+      "note": "Dokezo",
+      "noReport": "Hakuna ripoti",
+      "generated": "Imetengenezwa tarehe {date} kwa CMFI Connect",
+      "page": "Ukurasa {n} / {total}",
+      "filledColumn": "Ripoti",
+      "yes": "ndiyo",
+      "no": "hapana",
+      "sentFrom": "Imetumwa kutoka CMFI Connect"
+    }
+  },
+  "items": {
+    "title": "Vipengele vyangu",
+    "standardSection": "Vya kawaida · kwa wote",
+    "personalSection": "Vipengele vyangu binafsi",
+    "emptyPersonal": "Bado huna kipengele binafsi.",
+    "archive": "Hifadhi kwenye kumbukumbu",
+    "archiveTitle": "Hifadhi {code} kwenye kumbukumbu?",
+    "archiveText": "Hakitaonekana tena kwenye ripoti yako. Takwimu zake zinabaki kwenye historia yako.",
+    "archived": "{code} kimehifadhiwa kwenye kumbukumbu",
+    "create": "Unda kipengele",
+    "footnote": "Kipengele kilichohifadhiwa kwenye kumbukumbu hakionekani tena kwenye ripoti yako, lakini takwimu zake zinabaki kwenye historia yako.",
+    "measure": {
+      "quantity": "Idadi · {unit}",
+      "quantityNoUnit": "Idadi",
+      "duration": "Muda",
+      "both": "Idadi ({unit}) na muda",
+      "bothNoUnit": "Idadi na muda"
+    },
+    "goalAdd": "Ongeza lengo",
+    "goal": "Lengo: {value} kwa siku",
+    "goalTitle": "Lengo kwa siku",
+    "goalHint": "Unacholenga kila siku. Linabaki kwenye simu yako.",
+    "goalRemove": "Ondoa",
+    "goalSaved": "Lengo limehifadhiwa",
+    "goalRemoved": "Lengo limeondolewa",
+    "edit": "Hariri {code}",
+    "limit": {
+      "title": "Vipengele zaidi ukiwa na Premium",
+      "text(plural, param=n)": {
+        "one": "Bila Premium, unaweza kuunda hadi kipengele {n} binafsi. Vile ulivyo navyo vinabaki vyako vyote, na kuhifadhi kipengele kwenye kumbukumbu kunaachia nafasi. Ukiwa na Premium, unda vingi kadiri unavyotaka ili kufuatilia yote yenye maana katika safari yako na Mungu.",
+        "other": "Bila Premium, unaweza kuunda hadi vipengele {n} binafsi. Vile ulivyo navyo vinabaki vyako vyote, na kuhifadhi kipengele kwenye kumbukumbu kunaachia nafasi. Ukiwa na Premium, unda vingi kadiri unavyotaka ili kufuatilia yote yenye maana katika safari yako na Mungu."
+      },
+      "discover": "Gundua Premium",
+      "later": "Baadaye",
+      "count": "{used} kati ya {limit}",
+      "countLabel": "Vipengele binafsi: {used} kati ya {limit}"
+    }
+  },
+  "newItem": {
+    "title": "Kipengele kipya",
+    "code": "Msimbo",
+    "label": "Jina",
+    "help": "Herufi na tarakimu, 20 au chache zaidi. Msimbo wa kipengele cha kawaida (LB, PS…) haupatikani.",
+    "measures": "Unachopima",
+    "quantity": "Idadi",
+    "quantityHint": "Sura, kurasa, watu…",
+    "unit": "Kipimo kinachoonyeshwa baada ya namba",
+    "unitHint": "watu",
+    "duration": "Muda",
+    "durationHint": "Kwa saa na dakika",
+    "noMeasure": "Chagua angalau kipimo kimoja: idadi, muda au vyote viwili.",
+    "preview": "Muonekano katika ripoti yako",
+    "previewCode": "MSIMBO",
+    "previewLabel": "Jina la kipengele",
+    "submit": "Unda kipengele",
+    "created": "{code} kimeundwa.",
+    "codeTaken": "Msimbo huu tayari unatumika, na kipengele cha kawaida au na mojawapo ya vipengele vyako (hata kilichohifadhiwa kwenye kumbukumbu).",
+    "codeHint": "EVG",
+    "labelHint": "Uinjilisti",
+    "editTitle": "Hariri kipengele",
+    "save": "Hifadhi",
+    "saved": "{code} kimehaririwa.",
+    "measuresKept": "Kile kinachopima hakibadiliki: siku zilizokwisha jazwa zinabaki nacho kama kilivyo."
+  },
+  "more": {
+    "title": "Zaidi",
+    "editProfile": "Hariri wasifu wangu",
+    "community": "Jumuiya",
+    "events": "Matukio",
+    "reports": "Ripoti",
+    "myItems": "Vipengele vyangu",
+    "app": "Programu",
+    "language": "Lugha",
+    "appearance": "Mwonekano",
+    "themeSystem": "Kiotomatiki",
+    "themeSystemHint": "Ikiwa kiotomatiki, programu inafuata mpangilio wa mwanga au giza wa simu.",
+    "themeLight": "Mwanga",
+    "themeDark": "Giza",
+    "logout": "Toka",
+    "account": "Akaunti",
+    "languageTitle": "Lugha ya programu",
+    "completeProfile": "Ongeza jina lako",
+    "accompaniment": "Usindikizaji",
+    "exportReport": "Hamisha ripoti yangu",
+    "logoutPendingTitle": "Siku ambazo bado hazijatumwa",
+    "logoutPendingText(plural, param=n)": {
+      "one": "Siku {n} iliyohifadhiwa bila mtandao bado haijatumwa. Ukitoka sasa, itapotea.",
+      "other": "Siku {n} zilizohifadhiwa bila mtandao bado hazijatumwa. Ukitoka sasa, zitapotea."
+    },
+    "logoutAnyway": "Toka hata hivyo",
+    "logoutSyncTitle": "Bado haipo kwenye akaunti yako",
+    "logoutSyncText(plural, param=n)": {
+      "one": "Badiliko {n} (Biblia, tafakari…) bado halijahifadhiwa kwenye akaunti yako. Litatumwa utakapoingia tena kwenye simu hii.",
+      "other": "Mabadiliko {n} (Biblia, tafakari…) bado hayajahifadhiwa kwenye akaunti yako. Yatatumwa utakapoingia tena kwenye simu hii."
+    },
+    "admin": "Utawala",
+    "staff": "Timu na majukumu",
+    "manageEvents": "Simamia matukio",
+    "manageDocuments": "Simamia hati",
+    "disciples": "Wanafunzi wangu",
+    "version": "Toleo {version}",
+    "copyright": "© {year} Christian Missionary Fellowship International. Haki zote zimehifadhiwa."
+  },
+  "authorities": {
+    "title": "Viongozi wangu wa kiroho",
+    "intro": "Watu wanaokusindikiza katika safari yako na Mungu: mfanya wanafunzi wako na viongozi wako wengine.",
+    "discipleMaker": "Mfanya wanafunzi",
+    "discipleMakerOf": "Mfanya wanafunzi: {name}",
+    "noDiscipleMaker": "Bado hakuna mfanya wanafunzi",
+    "others": "Viongozi wengine",
+    "empty": "Bado hujaongeza mtu yeyote.",
+    "add": "Ongeza kiongozi",
+    "remove": "Ondoa",
+    "removeTitle": "Ondoa {name}?",
+    "removeText": "{name} hatakuwa tena mmoja wa viongozi wako wa kiroho.",
+    "removed": "{name} si mmoja wa viongozi wako tena.",
+    "count(plural, param=n)": {
+      "zero": "Hakuna mtu kwa sasa",
+      "one": "Mtu {n}",
+      "other": "Watu {n}"
+    },
+    "form": {
+      "title": "Kiongozi mpya",
+      "emailHint": "jina@mfano.com",
+      "isDiscipleMaker": "Huyu ni mfanya wanafunzi wangu",
+      "isDiscipleMakerHelp": "Mtu anayekusindikiza binafsi. Unaye mmoja tu.",
+      "discipleMakerTaken": "{name} tayari ni mfanya wanafunzi wako. Mwondoe kwenye orodha ili umteue mwingine.",
+      "submit": "Ongeza",
+      "added": "{name} sasa ni mmoja wa viongozi wako.",
+      "searchLabel": "Jina lake la mtumiaji",
+      "searchHint": "jina la mtumiaji",
+      "search": "Tafuta",
+      "searchHelp": "Ikiwa mtu huyo anatumia CMFI Connect, mtafute kwa jina lake la mtumiaji. Atapokea ombi lako, na maelezo yake ya mawasiliano yataonekana atakapolikubali.",
+      "notFound": "Hakuna mtu mwenye jina la mtumiaji @{username}.",
+      "invite": "Mwalike ajiunge na CMFI Connect",
+      "inviteText": "Habari! Ninatumia CMFI Connect kuandika safari yangu na Mungu, na ningependa unisindikize. Sakinisha programu, fungua akaunti yako, kisha nitumie jina lako la mtumiaji ili nikuongeze.",
+      "inviteMine": "Jina langu la mtumiaji: @{username}",
+      "manual": "Hana programu? Weka maelezo yake ya mawasiliano",
+      "backToSearch": "Tafuta kwa jina la mtumiaji badala yake",
+      "request": "Tuma ombi",
+      "requested": "Ombi limetumwa kwa {name}.",
+      "alreadyAdded": "Mtu huyu tayari ni mmoja wa viongozi wako.",
+      "makerExists": "Tayari una mfanya wanafunzi.",
+      "yourself": "Hili ni jina lako mwenyewe la mtumiaji.",
+      "sharingHelp": "{name} ataona ripoti zako: vipengele vilivyojazwa, uaminifu wako wa kujaza na asilimia zako, kamwe si dokezo lako. Unaweza kusimamisha hili kwenye ukurasa wake."
+    },
+    "statusPending": "Inasubiri",
+    "statusDeclined": "Imekataliwa",
+    "pendingHelp": "Maelezo yake ya mawasiliano yataonekana {name} atakapokubali.",
+    "requests": "Maombi yaliyopokelewa",
+    "requestDiscipleMaker": "Anakuomba uwe mfanya wanafunzi wake",
+    "requestAuthority": "Anakuomba umsindikize",
+    "accept": "Kubali",
+    "decline": "Kataa",
+    "acceptedRequest": "Sasa unamsindikiza {name}.",
+    "declinedRequest": "Ombi la {name} limekataliwa.",
+    "requestsCount(plural, param=n)": {
+      "one": "Ombi {n} la kuangalia",
+      "other": "Maombi {n} ya kuangalia"
+    },
+    "sharing": {
+      "title": "Shiriki ripoti zangu",
+      "help": "{name} anaona ripoti zako: vipengele vilivyojazwa, uaminifu wako wa kujaza na asilimia zako, kamwe si dokezo lako.",
+      "on": "Ripoti zako zinashirikiwa na {name}.",
+      "off": "{name} haoni tena ripoti zako."
+    },
+    "makeMaker": "Mfanye mfanya wanafunzi wangu",
+    "makeMakerTitle": "Umfanye {name} kuwa mfanya wanafunzi wako?",
+    "makeMakerText": "{name} atajulishwa.",
+    "makeMakerTextFormer": "{name} atajulishwa. {former} anabaki miongoni mwa viongozi wako.",
+    "madeMaker": "{name} sasa ni mfanya wanafunzi wako.",
+    "financeSharing": {
+      "title": "Shiriki muhtasari wa fedha zangu",
+      "help": "{name} anaona muhtasari wa mwezi wako kwa asilimia na ndiyo au hapana: kamwe si kiasi, matumizi au mdai.",
+      "on": "Muhtasari wa fedha zako unashirikiwa na {name}.",
+      "off": "{name} haoni tena muhtasari wa fedha zako."
+    }
+  },
+  "members": {
+    "username": "Jina la mtumiaji",
+    "usernameHint": "jina.ukoo",
+    "usernameHelp": "Hivi ndivyo washirika wengine watakavyokupata.",
+    "usernameChecking": "Inakagua…",
+    "usernameFree": "@{username} linapatikana",
+    "usernameCurrent": "Hili ndilo jina lako la mtumiaji la sasa",
+    "usernameTaken": "Jina hili la mtumiaji tayari limechukuliwa.",
+    "usernameInvalid": "Herufi 3 hadi 30: herufi, tarakimu, « . » na « _ », bila kuanza wala kumaliza kwa alama.",
+    "usernameReserved": "Jina hili la mtumiaji limehifadhiwa.",
+    "usernameSaved": "Jina la mtumiaji limehifadhiwa: @{username}",
+    "deleteAccount": {
+      "button": "Futa akaunti yangu",
+      "title": "Futa akaunti yangu",
+      "intro": "Hili ni la kudumu. Akaunti yako na kila kitu kinachohusiana nayo vitafutwa:",
+      "itemProfile": "wasifu wako, picha yako, jina lako la mtumiaji na nenosiri lako",
+      "itemReports": "ripoti zako zote, vipengele vyako na malengo yako",
+      "itemAuthorities": "viongozi wako wa kiroho na maombi uliyopokea",
+      "itemEvents": "usajili wako kwenye matukio",
+      "itemPrayer": "orodha zako za maombi, mafungo yako na hoja zako za maombi ya kusihi",
+      "kept": "Matukio, habari, picha na hoja za maombi ulizochapisha kama admin zinabaki kwa ajili ya jumuiya, bila jina lako.",
+      "passwordHelp": "Ili kuthibitisha kwamba ni wewe kweli.",
+      "confirm": "Futa kabisa",
+      "done": "Akaunti yako imefutwa. Mungu akubariki!",
+      "wrongPassword": "Nenosiri si sahihi.",
+      "lastSuperadmin": "Wewe ndiye superadmin pekee: mpe mtu mwingine jukumu hili kabla ya kufuta akaunti yako.",
+      "socialHelp": "Akaunti yako inaingia kwa Google au Apple: hiyo inathibitisha kufuta, bila nenosiri.",
+      "socialMissing": "Ingia tena kwa Google au Apple, kisha ujaribu tena."
+    }
+  },
+  "admin": {
+    "title": "Timu na majukumu",
+    "intro": "Ma-admin husimamia kile ambacho jumuiya nzima inashiriki. Superadmin pekee ndiye anayetoa au kuondoa jukumu.",
+    "roleUser": "Mshirika",
+    "roleAdmin": "Admin",
+    "roleSuperadmin": "Superadmin",
+    "giveRole": "Toa jukumu",
+    "you": "wewe",
+    "roleFor": "Jukumu la @{username}",
+    "roleChanged": "@{username}: {role}",
+    "memberUsername": "Jina la mtumiaji la mshirika",
+    "empty": "Hakuna admin kwa sasa."
+  },
+  "hymns": {
+    "searchHint": "Namba, kichwa au maneno",
+    "openNumber": "Nenda kwenye namba",
+    "tabs": {
+      "all": "Zote",
+      "favorites": "Vipendwa",
+      "recent": "Za karibuni"
+    },
+    "chooseBook": "Chagua kitabu cha nyimbo",
+    "count(plural, param=n)": {
+      "one": "Wimbo {n}",
+      "other": "Nyimbo {n}"
+    },
+    "number": "Na. {number}",
+    "emptyFavorites": "Gusa nyota ya wimbo ili uupate hapa.",
+    "emptyRecent": "Nyimbo unazofungua zitaonekana hapa.",
+    "noResult": "Hakuna wimbo unaolingana na « {query} ».",
+    "otherBooks": "Katika vitabu vingine vya nyimbo",
+    "upToDate": "Vitabu vya nyimbo viko vya kisasa.",
+    "updated": "Vitabu vya nyimbo vimesasishwa.",
+    "chorus": "Kiitikio",
+    "chorusNumber": "Kiitikio {label}",
+    "verse": "Ubeti {label}",
+    "times": "×{n}",
+    "loadFailed": "Imeshindikana kufungua vitabu vya nyimbo.",
+    "reader": {
+      "smaller": "Punguza maandishi",
+      "larger": "Kuza maandishi",
+      "display": "Muonekano",
+      "textSize": "Ukubwa wa maandishi",
+      "typeface": "Fonti",
+      "typefaceAuto": "Auto",
+      "typefaceSans": "Kisasa",
+      "typefaceSerif": "Kawaida",
+      "typefaceAutoHelp": "Kawaida maandishi yanapokuwa makubwa",
+      "background": "Mandharinyuma",
+      "themeAuto": "Auto",
+      "themeLight": "Mwanga",
+      "themeSepia": "Sepia",
+      "themeDark": "Giza",
+      "repeatChorus": "Rudia kiitikio baada ya kila ubeti",
+      "keepScreenOn": "Acha skrini iwake",
+      "addFavorite": "Ongeza kwenye vipendwa",
+      "removeFavorite": "Ondoa kwenye vipendwa",
+      "favoriteAdded": "Imeongezwa kwenye vipendwa",
+      "favoriteRemoved": "Imeondolewa kwenye vipendwa",
+      "more": "Chaguo zaidi",
+      "copy": "Nakili maneno",
+      "copied": "Maneno yamenakiliwa",
+      "project": "Hali ya kuonyesha kwenye projekta",
+      "pinchHint": "Bana skrini ili kukuza au kupunguza maandishi.",
+      "notFound": "Wimbo huu haupo tena kwenye kitabu cha nyimbo.",
+      "share": "Shiriki maneno",
+      "shareLines": "Shiriki sehemu",
+      "themeBook": "Kitabu cha nyimbo",
+      "previous": "Wimbo uliotangulia",
+      "next": "Wimbo unaofuata"
+    },
+    "projection": {
+      "exit": "Toka kwenye hali ya projekta",
+      "previous": "Ubeti uliotangulia",
+      "next": "Ubeti unaofuata",
+      "position": "{current} / {total}",
+      "hint": "Gusa upande wa kulia kusonga mbele, kushoto kurudi nyuma."
+    },
+    "pad": {
+      "title": "Nenda kwenye wimbo",
+      "open": "Fungua",
+      "erase": "Futa",
+      "notFound": "Hakuna wimbo Na. {number} katika kitabu hiki cha nyimbo",
+      "placeholder": "Andika namba"
+    },
+    "changeBook": "Badilisha kitabu cha nyimbo",
+    "random": "Bila mpangilio",
+    "lyrics": {
+      "hint": "Gusa mstari ili kuuongeza",
+      "chosen(plural, param=n)": {
+        "one": "Mstari {n} umechaguliwa",
+        "other": "Mistari {n} imechaguliwa"
+      },
+      "share": "Shiriki",
+      "clear": "Ghairi uteuzi",
+      "image": "Picha",
+      "text": "Maandishi",
+      "color": "Rangi ya kadi",
+      "save": "Hifadhi",
+      "saved": "Picha imehifadhiwa kwenye picha zako",
+      "saveDenied": "Ruhusu ufikiaji wa picha ili kuhifadhi picha hii.",
+      "saveFailed": "Imeshindikana kuhifadhi picha.",
+      "shareImage": "Shiriki picha",
+      "shareText": "Shiriki maandishi",
+      "copy": "Nakili",
+      "reference": "— Wimbo {number}, {title}"
+    },
+    "audio": {
+      "listen": "Sikiliza wimbo huu",
+      "pause": "Sitisha",
+      "resume": "Endelea",
+      "stop": "Acha kusikiliza",
+      "offline": "Wimbo huu bado hauwezi kusikilizwa bila mtandao. Ukishausikiliza, unabaki kwenye simu yako.",
+      "hasAudio": "Unaweza kusikilizwa",
+      "nowPlaying": "Unaocheza sasa"
+    }
+  },
+  "comingSoon": {
+    "badge": "Inapatikana hivi karibuni",
+    "backHome": "Rudi mwanzo"
+  },
+  "events": {
+    "title": "Matukio",
+    "featured": "Yaliyoangaziwa",
+    "upcoming": "Yajayo",
+    "past": "Matoleo yaliyopita",
+    "emptyTitle": "Hakuna tukio lijalo",
+    "emptyText": "Makongamano na mikutano ya jumuiya nzima yataonekana hapa, pamoja na ratiba zake.",
+    "manage": "Simamia matukio",
+    "next": "Tukio lijalo",
+    "seeAll": "Matukio yote",
+    "homeText": "Mikutano ya jumuiya, ratiba zake na habari zake.",
+    "today": "Leo",
+    "tomorrow": "Kesho",
+    "inDays(plural, param=n)": {
+      "one": "Baada ya siku {n}",
+      "other": "Baada ya siku {n}"
+    },
+    "daysLeft(plural, param=n)": {
+      "one": "Siku {n}",
+      "other": "Siku {n}"
+    },
+    "onNow": "Linaendelea",
+    "over": "Limekwisha",
+    "cancelled": "Limeghairiwa",
+    "draft": "Rasimu",
+    "registered": "Umejiandikisha",
+    "stateOpen": "Usajili uko wazi",
+    "stateClosed": "Usajili umefungwa",
+    "stateFull": "Imejaa",
+    "registrations(plural, param=n)": {
+      "zero": "Kuwa wa kwanza kujiandikisha",
+      "one": "Mtu {count} amejiandikisha",
+      "other": "Watu {count} wamejiandikisha"
+    },
+    "people(plural, param=n)": {
+      "one": "Mtu {count}",
+      "other": "Watu {count}"
+    },
+    "placesLeft(plural, param=n)": {
+      "zero": "hakuna nafasi tena",
+      "one": "nafasi {count} imebaki",
+      "other": "nafasi {count} zimebaki"
+    },
+    "oneDay": "Kuanzia {start} hadi {end}",
+    "severalDays": "Ufunguzi {startDay} saa {start}, kufungwa {endDay} saa {end}",
+    "venueTime": "saa za {place}",
+    "addToCalendar": "Ongeza kwenye kalenda",
+    "share": "Shiriki",
+    "directions": "Maelekezo ya njia",
+    "viewPoster": "Tazama bango",
+    "tabs": {
+      "program": "Ratiba",
+      "news": "Habari",
+      "info": "Maelezo",
+      "photos": "Picha"
+    },
+    "noProgram": "Ratiba itachapishwa hivi karibuni.",
+    "noNews": "Bado hakuna habari kwa tukio hili.",
+    "pinned": "Imebandikwa",
+    "now": "Sasa hivi",
+    "hymn": "Wimbo {number}",
+    "about": "Kuhusu",
+    "fees": "Mchango",
+    "deadline": "Usajili hadi {date}",
+    "contact": "Mawasiliano",
+    "call": "Mpigie {name}",
+    "otherEditions": "Matoleo mengine",
+    "cancelledBanner": "Tukio hili limeghairiwa.",
+    "calendarFailed": "Imeshindikana kufungua kalenda ya simu.",
+    "linkFailed": "Imeshindikana kufungua kiungo hiki.",
+    "shareText": "{title}\n{dates} · {place}\nJiandikishe kwenye programu ya CMFI Connect.",
+    "full": "Hakuna nafasi tena kwa tukio hili.",
+    "closed": "Usajili wa tukio hili umefungwa.",
+    "register": {
+      "cta": "Nitashiriki",
+      "title": "Nitashiriki",
+      "people": "Mtakuwa wangapi?",
+      "peopleHint": "Pamoja na wewe, familia yako au kikundi chako.",
+      "less": "Mtu mmoja pungufu",
+      "more": "Mtu mmoja zaidi",
+      "lodging": "Ninahitaji malazi",
+      "lodgingHint": "Waandaaji wanapanga nafasi.",
+      "departure": "Mji wa kuondokea",
+      "departureHint": "Mf. Douala",
+      "confirm": "Thibitisha usajili wangu",
+      "update": "Sasisha",
+      "cancel": "Ghairi usajili wangu",
+      "done": "Imeandikwa, umejiandikisha! Tutakukumbusha siku moja kabla.",
+      "updated": "Usajili wako umesasishwa.",
+      "cancelled": "Usajili wako umeghairiwa.",
+      "edit": "Hariri",
+      "youAre": "Umejiandikisha",
+      "cancelTitle": "Ghairi usajili wako?",
+      "cancelText": "Nafasi yako itaachiwa mtu mwingine.",
+      "keep": "Baki na nafasi yangu",
+      "lodgingShort": "malazi",
+      "youAreHint": "Tunakusubiri!"
+    },
+    "reminder": {
+      "channel": "Vikumbusho vya matukio",
+      "tomorrow": "Kesho: {title}",
+      "soon": "Baada ya saa 1: {title}"
+    },
+    "admin": {
+      "title": "Simamia matukio",
+      "create": "Unda tukio",
+      "edit": "Hariri tukio",
+      "empty": "Hakuna tukio kwa sasa. Unda la kwanza!",
+      "poster": "Bango",
+      "posterAdd": "Chagua bango",
+      "posterChange": "Badilisha bango",
+      "posterRemove": "Ondoa bango",
+      "posterHint": "Inashauriwa umbo la wima 4:5 (1080 × 1350), JPEG au PNG.",
+      "uploading": "Inatuma picha…",
+      "general": "Tukio",
+      "titleField": "Kichwa",
+      "titleHint": "Mf. Kongamano la mwaka 2026",
+      "titleRequired": "Lipe tukio kichwa.",
+      "theme": "Kaulimbiu",
+      "themeHint": "Mf. Kuenenda kwa Roho",
+      "verse": "Mstari wa kaulimbiu",
+      "description": "Maelezo",
+      "when": "Tarehe",
+      "starts": "Mwanzo",
+      "ends": "Mwisho",
+      "endsBeforeStart": "Mwisho lazima uwe baada ya mwanzo.",
+      "timeZone": "Saa za mahali ({zone}).",
+      "where": "Mahali",
+      "venue": "Mahali",
+      "venueHint": "Mf. Kituo cha mikutano cha Mvolyé",
+      "address": "Anwani",
+      "city": "Mji",
+      "country": "Nchi",
+      "mapsUrl": "Kiungo cha Google Maps",
+      "registration": "Usajili",
+      "registrationOpen": "Usajili uko wazi",
+      "deadline": "Tarehe ya mwisho",
+      "noDeadline": "Hakuna tarehe ya mwisho",
+      "capacity": "Idadi ya nafasi",
+      "capacityHint": "Tupu: bila kikomo",
+      "asksLodging": "Uliza nani anahitaji malazi",
+      "asksDeparture": "Uliza mji wa kuondokea",
+      "fees": "Mchango",
+      "feesHint": "Mf. Kuingia bure. Chakula: FCFA 2 000 kwa siku.",
+      "contact": "Mawasiliano",
+      "contactName": "Jina la mhusika",
+      "contactPhone": "Simu ya mhusika",
+      "visibility": "Uonekanaji",
+      "statusDraft": "Rasimu",
+      "statusDraftHint": "Inaonekana kwa ma-admin pekee",
+      "statusPublished": "Limechapishwa",
+      "statusPublishedHint": "Linaonekana kwa jumuiya nzima",
+      "statusCancelled": "Limeghairiwa",
+      "statusCancelledHint": "Linaonyeshwa kama limeghairiwa, bila usajili",
+      "saved": "Tukio limehifadhiwa.",
+      "menu": "Simamia",
+      "program": "Ratiba",
+      "registrants": "Waliojiandikisha",
+      "post": "Chapisha habari",
+      "photos": "Ongeza picha",
+      "nextEdition": "Andaa toleo linalofuata",
+      "delete": "Futa tukio",
+      "deleteTitle": "Futa tukio hili?",
+      "deleteText": "Usajili, habari na picha zitafutwa pia.",
+      "deleteConfirm": "Futa",
+      "deleted": "Tukio limefutwa.",
+      "nextEditionTitle": "Andaa toleo linalofuata?",
+      "nextEditionText": "Rasimu inaundwa mwaka mmoja baadaye, ikiwa na mahali na ratiba ileile. Utaweza kurekebisha kila kitu kabla ya kuichapisha.",
+      "nextEditionConfirm": "Andaa",
+      "nextEditionDone": "Toleo linalofuata liko tayari kama rasimu.",
+      "programEmpty": "Ongeza vipindi vya tukio: mapokezi, ibada, mafundisho, mkesha…",
+      "addSession": "Ongeza kipindi",
+      "editSession": "Hariri kipindi hiki",
+      "sessionTitle": "Kichwa",
+      "sessionTitleHint": "Mf. Ibada ya ufunguzi",
+      "speaker": "Mnenaji",
+      "place": "Ukumbi",
+      "day": "Siku",
+      "from": "Kuanzia",
+      "to": "Hadi",
+      "hymns": "Nyimbo",
+      "hymnsHint": "Namba, mf. 12, 45",
+      "removeSession": "Ondoa",
+      "saveProgram": "Hifadhi ratiba",
+      "programSaved": "Ratiba imehifadhiwa.",
+      "registrantsEmpty": "Bado hakuna aliyejiandikisha.",
+      "totalRegistrations": "Usajili",
+      "totalPeople": "Watu",
+      "totalLodging": "Wa kupewa malazi",
+      "byCity": "Kwa mji wa kuondokea",
+      "list": "Orodha",
+      "exportCsv": "Hamisha orodha (CSV)",
+      "csvHeader": "Jina;Jina la mtumiaji;Simu;Kanisa;Kusanyiko;Watu;Malazi;Mji wa kuondokea;Alijiandikisha tarehe",
+      "yes": "ndiyo",
+      "no": "hapana",
+      "postBody": "Ujumbe",
+      "postBodyHint": "Mf. Usajili uko wazi!",
+      "postImage": "Ongeza picha",
+      "postPinned": "Bandika juu",
+      "postSend": "Chapisha",
+      "postDone": "Habari imechapishwa.",
+      "postDelete": "Futa habari hii",
+      "postDeleted": "Habari imefutwa.",
+      "photosAdded(plural, param=n)": {
+        "one": "Picha {n} imeongezwa.",
+        "other": "Picha {n} zimeongezwa."
+      },
+      "photosSending": "Inatuma picha ({done}/{total})…",
+      "photoDelete": "Futa picha hii",
+      "photoDeleted": "Picha imefutwa.",
+      "confirmDelete": "Futa",
+      "price": "Bei kwa kila mtu (FCFA)",
+      "priceHint": "Tupu: bure. Hulipwa kwa Mobile Money wakati wa kujiandikisha."
+    },
+    "upcomingCount(plural, param=n)": {
+      "one": "Tukio {n} lijalo",
+      "other": "Matukio {n} yajayo"
+    },
+    "slide": "Tukio {current} kati ya {total}",
+    "pay": {
+      "title": "Malipo kwa Mobile Money",
+      "perPerson": "{price} kwa kila mtu",
+      "total": "Jumla ya kulipa",
+      "phone": "Namba ya Mobile Money",
+      "phoneHint": "+237 6 70 00 00 00",
+      "phoneHelp": "Pamoja na msimbo wa nchi. Ombi la malipo litafika kwenye simu hii.",
+      "operator": "Mtoa huduma",
+      "pay": "Lipa {amount}",
+      "waitingTitle": "Thibitisha kwenye simu yako",
+      "waitingText": "Ombi la {amount} linafika kwenye simu yako. Weka PIN yako ya Mobile Money ili kuthibitisha.",
+      "waitingSlow": "Bado inasubiri. Usajili wako utathibitishwa mara malipo yatakapofika, hata ukifunga dirisha hili.",
+      "close": "Funga",
+      "retry": "Jaribu tena",
+      "done": "Malipo yamepokelewa: umejiandikisha!",
+      "failedTitle": "Malipo hayakufanikiwa",
+      "paidNote": "Usajili umelipiwa. Ili kuughairi, wasiliana na waandaaji: watakurudishia pesa.",
+      "peopleLocked": "Idadi ya watu waliolipiwa haibadiliki tena.",
+      "failures": {
+        "insufficientBalance": "Salio la akaunti hii ya Mobile Money halitoshi.",
+        "payerNotFound": "Namba hii haina akaunti ya Mobile Money kwa mtoa huduma huyu.",
+        "limitReached": "Kikomo cha akaunti hii ya Mobile Money kimefikiwa.",
+        "notApproved": "Malipo hayakuthibitishwa: PIN haikuwekwa au ilikataliwa.",
+        "unavailable": "Mtoa huduma hapatikani kwa sasa. Jaribu tena baadaye.",
+        "generic": "Malipo yameshindikana. Jaribu tena, au tumia namba nyingine.",
+        "sandbox": "Katika hali ya majaribio, namba za majaribio pekee ndizo zinakubaliwa: tumia kwa mfano 6 53 45 67 89."
+      },
+      "later": "Nitalipa baadaye",
+      "toPay": "Ya kulipa: {amount}",
+      "payNow": "Lipa",
+      "unavailable": "Malipo kwa Mobile Money bado hayapatikani: jiandikishe, utaweza kulipa baadaye.",
+      "laterDone": "Umejiandikisha! Kumbuka kulipa {amount} kabla ya tukio.",
+      "paidShort": "imelipwa",
+      "how": "Unataka kulipa vipi?",
+      "methodMobile": "Mobile Money",
+      "methodCard": "Kadi ya benki",
+      "cardNote": "Unalipa kwenye ukurasa salama wa malipo (Visa, Mastercard).",
+      "payCard": "Lipa {amount} kwa kadi",
+      "waitingCardTitle": "Kamilisha malipo kwenye ukurasa salama",
+      "waitingCardText": "Weka kadi yako kwenye ukurasa salama wa malipo. Usajili wako unathibitishwa hapa mara malipo yanapopokelewa.",
+      "reopen": "Fungua tena ukurasa wa malipo"
+    }
+  },
+  "notifications": {
+    "title": "Arifa",
+    "channel": "Matangazo ya jumuiya",
+    "empty": "Hakuna arifa kwa sasa",
+    "emptyHint": "Matangazo ya jumuiya yatafika hapa.",
+    "unreadLabel": "Haijasomwa: {title}",
+    "documents(plural, param=n)": {
+      "one": "Hati {n} ya PDF",
+      "other": "Hati {n} za PDF"
+    },
+    "unread(plural, param=n)": {
+      "one": "{n} haijasomwa",
+      "other": "{n} hazijasomwa"
+    },
+    "image": "Picha {n}",
+    "document": "Hati ya PDF",
+    "documentSize": "KB {kb}"
+  },
+  "premium": {
+    "name": "CMFI Connect Premium",
+    "pill": "Premium",
+    "subtitle": "Songa mbele zaidi katika mwenendo wako na Mungu, na uitegemeze kazi.",
+    "widgetTitle": "Wijeti ya skrini ya mwanzo",
+    "widgetText": "Ripoti yako ya leo na malengo yako kwenye skrini ya mwanzo, bila kufungua programu.",
+    "statsTitle": "Malengo yako kwa mwaka",
+    "statsText": "Muhtasari wa mwaka wako na maendeleo ya malengo yako, wiki baada ya wiki.",
+    "itemsTitle": "Vipengele bila kikomo",
+    "itemsText": "Unda vipengele binafsi vingi kadiri unavyotaka katika ripoti yako.",
+    "supportTitle": "Unaitegemeza kazi",
+    "supportText": "Msaada wako unaiwezesha programu na mambo yake mapya kwa jumuiya nzima.",
+    "annual": "Kila mwaka",
+    "lifetime": "Maisha yote",
+    "monthly": "Kila mwezi",
+    "perYear": "{price} / mwaka",
+    "once": "{price} mara moja",
+    "perMonth": "{price} / mwezi",
+    "annualPerMonth": "yaani {price} kwa mwezi",
+    "best": "Yenye faida zaidi",
+    "trialDays(plural, param=n)": {
+      "one": "Siku {n} ya jaribio la bure",
+      "other": "Siku {n} za jaribio la bure"
+    },
+    "trialMonths(plural, param=n)": {
+      "one": "Mwezi {n} wa jaribio la bure",
+      "other": "Miezi {n} ya jaribio la bure"
+    },
+    "subscribe": "Jisajili",
+    "startTrial": "Anza jaribio la bure",
+    "restore": "Rejesha ununuzi wangu",
+    "restored": "Premium imerudi kwenye simu hii",
+    "nothingToRestore": "Hakuna ununuzi wa Premium kwa akaunti hii",
+    "thanks": "Asante! Premium imewashwa.",
+    "failed": "Ununuzi haukufanikiwa. Jaribu tena baada ya muda mfupi.",
+    "pending": "Ununuzi wako unasubiri kuthibitishwa. Premium itafunguka mara tu utakapokubaliwa.",
+    "renews": "Usajili hujisasisha wenyewe. Unaweza kuughairi wakati wowote katika mipangilio ya akaunti yako ya {store}.",
+    "terms": "Masharti ya matumizi",
+    "trialThen": "{trial}, kisha {price}",
+    "savePercent": "−{percent}",
+    "choose": "Chagua kifurushi chako",
+    "cancelAnytime": "Bila mkataba, unaweza kughairi wakati wowote",
+    "restoreShort": "Rejesha",
+    "semiannual": "Kila miezi 6",
+    "perSemester": "{price} / miezi 6",
+    "buyLifetime": "Nunua kwa maisha yote",
+    "lifetimeNote": "Maisha yote: malipo moja tu, bila usajili wala kujisasisha.",
+    "manage": "Simamia usajili wangu",
+    "manageFailed": "Usimamizi wa usajili haufunguki. Jaribu tena baadaye.",
+    "unavailable": "Vifurushi havipatikani kwa sasa.",
+    "privacy": "Faragha",
+    "activeTitle": "Una Premium",
+    "activeText": "Asante kwa kuitegemeza CMFI Connect! Wijeti, mwaka wako, muhtasari wako, mafundisho nje ya mtandao na vipengele bila kikomo vimefunguliwa.",
+    "staffText": "Umepewa Premium bure kwa sababu wewe ni sehemu ya timu ya CMFI Connect.",
+    "moreSubtitle": "Wijeti, mwaka, mafundisho nje ya mtandao, vipengele bila kikomo",
+    "become": "Pata Premium",
+    "moreActive": "Imewashwa",
+    "unlock": "Fungua kwa Premium",
+    "termsShort": "Masharti",
+    "crown": "Mshirika wa Premium",
+    "offlineTitle": "Mafundisho nje ya mtandao",
+    "offlineText": "Pakua jumbe na uzisikilize popote, hata bila intaneti.",
+    "yearTitle": "« Mwaka wako na Mungu »",
+    "yearText": "Simulizi ya mwaka wako: uaminifu wako, nyakati zako za maombi, matukio yako makuu, ya kuhifadhi na kushiriki.",
+    "freeForAll": "Biblia, maombi, mafungo, ripoti na nyimbo zinabaki bure kwa wote.",
+    "includes": "Ukiwa na Premium",
+    "end": {
+      "channel": "Mwisho wa Premium",
+      "weekTitle": "Premium yako inaisha hivi karibuni",
+      "weekBody": "Zimebaki siku 7, hadi {date}. Iongeze ili uhifadhi mwaka wako na wijeti yako.",
+      "dayTitle": "Premium yako inaisha kesho",
+      "dayBody": "Iongeze sasa ili usipoteze chochote: kipindi kipya kinaongezwa mwishoni.",
+      "renewTitle": "Premium yako itajisasisha hivi karibuni",
+      "renewBody": "Tarehe {date}, ombi la malipo litafika kwenye simu yako: lithibitishe kwa PIN yako ili kuendelea."
+    },
+    "nudge": {
+      "title": "Hifadhi kumbukumbu ya mwenendo wako",
+      "text": "Mwaka wako na Mungu, maendeleo ya malengo yako na wijeti ya skrini ya mwanzo.",
+      "action": "Gundua Premium",
+      "close": "Ficha"
+    },
+    "preview": "Muonekano wa malengo yako ukiwa na Premium",
+    "renewal": {
+      "line": "Kujisasisha kiotomatiki: ombi lijalo la malipo tarehe {date}, kwa namba {phone}.",
+      "stop": "Sitisha kujisasisha",
+      "stopTitle": "Sitisha kujisasisha?",
+      "stopText": "Hakuna ombi la malipo litakalotumwa tena. Premium inaendelea hadi mwisho wa kipindi.",
+      "stopConfirm": "Sitisha",
+      "stopped": "Kujisasisha kiotomatiki kumesitishwa."
+    },
+    "devCancel": "Ghairi usajili (dev)",
+    "devCancelTitle": "Ghairi usajili",
+    "devCancelText": "Premium iliyonunuliwa dukani (Test Store) inasahaulika kwenye simu hii, ili kujaribu ununuzi mpya. Premium ya tovuti au iliyotolewa kwa timu haibadiliki.",
+    "devCancelDone": "Usajili umeghairiwa (dev)",
+    "exportTitle": "Hamisha na leta ripoti yako",
+    "exportText": "Kwa wiki au kwa mwezi, katika PDF au Excel.",
+    "welcome": {
+      "titleBefore": "Songa mbele zaidi katika ",
+      "titleMarked": "mwenendo",
+      "titleAfter": " wako na Mungu",
+      "freeMonths(plural, param=n)": {
+        "one": "Mwezi wako wa kwanza ni bure",
+        "other": "Miezi yako {n} ya kwanza ni bure"
+      },
+      "freeDays(plural, param=n)": {
+        "one": "Siku yako ya kwanza ni bure",
+        "other": "Siku zako {n} za kwanza ni bure"
+      },
+      "monthsTag(plural, param=n)": {
+        "one": "Mwezi {n} bure",
+        "other": "Miezi {n} bure"
+      },
+      "daysTag(plural, param=n)": {
+        "one": "Siku {n} bure",
+        "other": "Siku {n} bure"
+      },
+      "monthlyLine": "{price} kwa mwezi, bila mkataba",
+      "annualLine": "{price} kwa mwaka, yaani {perMonth} kwa mwezi",
+      "subscribeAt": "Jisajili · {price}",
+      "later": "Baadaye",
+      "yearText": "Uaminifu wako na matukio yako makuu, ya kuhifadhi.",
+      "statsText": "Maendeleo ya malengo yako, wiki baada ya wiki.",
+      "offlineText": "Sikiliza jumbe popote.",
+      "supportText": "Programu inaishi na kukua kwa ajili ya jumuiya nzima."
+    }
+  },
+  "homeWidget": {
+    "title": "Leo",
+    "done": "Imefanyika",
+    "todo": "Ya kujaza",
+    "open": "Jaza",
+    "locked": "Washa wijeti kwa Premium",
+    "signedOut": "Ingia kwenye programu"
+  },
+  "ministry": {
+    "title": "Huduma yetu",
+    "tagline": "Hadi miisho ya dunia",
+    "count(plural, param=n)": {
+      "one": "Taifa {n}",
+      "other": "Mataifa {n}"
+    },
+    "fromYaounde": "Kutoka Yaoundé, Injili inaenda taifa hadi taifa.",
+    "dragHint": "Zungusha dunia kwa kidole, gusa taifa.",
+    "globeLabel(plural, param=n)": {
+      "one": "Dunia: taifa {n} ambamo kazi ipo. Orodha iliyo hapa chini inalitaja.",
+      "other": "Dunia: mataifa {n} ambamo kazi ipo. Orodha iliyo hapa chini inayataja yote."
+    },
+    "voyage": "Safari",
+    "pause": "Sitisha",
+    "previous": "Taifa lililotangulia",
+    "next": "Taifa linalofuata",
+    "number": "Taifa Na. {n}",
+    "since": "Tangu {year}",
+    "pray": "Omba",
+    "prayTitle": "Omba kwa ajili ya {country}",
+    "prayThanks": "Mshukuru Mungu kwa kazi yake huko {country}.",
+    "prayAssemblies": "Omba kwa ajili ya makanisa ya {country} na viongozi wao.",
+    "prayUnreached": "Omba ili wale ambao bado hawajaamini huko {country} wakutane na Yesu.",
+    "purpose": "Kusudi letu",
+    "nations": "Mataifa",
+    "search": "Tafuta taifa",
+    "none": "Hakuna taifa linalolingana",
+    "homeText(plural, param=n)": {
+      "one": "Ipo katika taifa {n}",
+      "other": "Ipo katika mataifa {n}"
+    },
+    "nationsSubtitle": "Dunia na safari kutoka taifa hadi taifa",
+    "purposeSubtitle": "Makusudi yetu matatu",
+    "missionaries": "Wamisionari wetu",
+    "missionariesSubtitle": "Wale ambao Bwana anawatuma kwa mataifa",
+    "heroes": "Mashujaa wetu",
+    "heroesSubtitle": "Wale ambao imani yao inatutia moyo",
+    "founder": "Mwanzilishi wetu",
+    "founderSubtitle": "Prof. Zacharias Tanee Fomum",
+    "leader": "Kiongozi wetu",
+    "leaderSubtitle": "Théodore Andoseh",
+    "missionariesEmpty": "Wasifu wa wamisionari wetu utapatikana hivi karibuni.",
+    "heroesEmpty": "Wasifu wa mashujaa wetu utapatikana hivi karibuni.",
+    "personGone": "Wasifu huu haupatikani tena.",
+    "photoOf": "Picha ya {name}",
+    "keyDates": "Tarehe muhimu",
+    "life": "Maisha yake",
+    "story": "Historia yake",
+    "goalOf": "KUSUDI LETU · {n}/{total}",
+    "previousGoal": "Kusudi lililotangulia",
+    "nextGoal": "Kusudi linalofuata",
+    "media(map)": {
+      "books": "Vitabu",
+      "tracts": "Trakti",
+      "magazines": "Majarida",
+      "cds": "CD",
+      "dvds": "DVD",
+      "radio": "Redio",
+      "tv": "Televisheni",
+      "internet": "Intaneti"
+    },
+    "goals": {
+      "crusade": {
+        "title": "Mkutano wa Injili kwa kila kiumbe",
+        "text": "Kuhubiri Injili kwa kila mmoja wa wale watakaoishi katika kizazi chetu, ili watu bilioni 10 wafikiwe na Injili inayohubiriwa katika nguvu za Roho Mtakatifu, kwa kutumia njia zote za mawasiliano (vitabu vyetu, trakti zetu, majarida yetu, CD zetu, DVD zetu, redio yetu, televisheni yetu na intaneti) kwa haraka iwezekanavyo.",
+        "reached": "watu waliofikiwa na Injili"
+      },
+      "disciples": {
+        "title": "Kuwafanya wanafunzi",
+        "text": "Kuwaleta watu bilioni 1 katika mataifa 250 kumjua Yesu Kristo kama Bwana na Mwokozi, na wafanywe wanafunzi wa kumtii katika mambo yote, na wapangwe kukutana katika makanisa ya nyumbani milioni 25 kufikia mwaka 2065.",
+        "people": "wanafunzi",
+        "nations": "mataifa",
+        "churches": "makanisa ya nyumbani",
+        "by": "kufikia {year}"
+      },
+      "revival": {
+        "title": "Kuharakisha uamsho wa ulimwengu",
+        "text": "Kushirikiana na Mungu kwa kufunga na maombezi kwa ajili ya uamsho wa ulimwengu utakaozipasua mbingu, kuitikisa dunia, kumtukuza Kristo katika kizazi chetu ili kuharakisha kurudi kwa karibu kwa Bwana wetu Yesu Kristo kutoka mbinguni kwa ajili ya kukutana na Bibi-arusi wake aliyewekwa tayari.",
+        "fasting": "Mfungo",
+        "intercession": "Maombezi",
+        "pray": "Omba sasa"
+      }
+    },
+    "lives": {
+      "founder": {
+        "name": "Prof. Zacharias Tanee Fomum",
+        "line": "1945 – 2009 · Mwanzilishi wa CMFI",
+        "facts": [
+          "kuanzishwa kwa CMFI",
+          "vitabu alivyoandika",
+          "mataifa aliyotembelea"
+        ],
+        "dates": [
+          "Anazaliwa tarehe 20 Juni nchini Kamerun, katika familia ya Kipresbiteri.",
+          "Anayatoa maisha yake kwa Yesu Kristo tarehe 13 Juni, akisoma trakti.",
+          "Anajitoa kabisa kwa Bwana tarehe 1 Oktoba, nchini Sierra Leone.",
+          "Anajazwa Roho Mtakatifu tarehe 24 Oktoba, baada ya siku saba za maombi.",
+          "Anaanzisha CMFI huko Yaoundé tarehe 12 Mei.",
+          "Anapokea shahada ya udaktari wa sayansi (DSc) kutoka Chuo Kikuu cha Durham.",
+          "Anaenda kwa Bwana tarehe 14 Machi."
+        ],
+        "story": [
+          "Zacharias Tanee Fomum alizaliwa tarehe 20 Juni 1945 nchini Kamerun, katika familia ya Kipresbiteri yenye asili ya Batibo, Kaskazini-Magharibi. Akiwa bado mwanafunzi wa shule, aliyatoa maisha yake kwa Yesu Kristo tarehe 13 Juni 1956, akisoma trakti iitwayo « Mtu fulani alikufa kwa ajili yako ».",
+          "Akiwa mwanafunzi katika Fourah Bay College, nchini Sierra Leone, alijitoa bila kujibakiza kwa Bwana na kwa huduma yake tarehe 1 Oktoba 1966. Tarehe 24 Oktoba 1970, baada ya siku saba za maombi na kufunga, alijazwa Roho Mtakatifu. Tangu hapo, maombi yakawa kiini cha maisha yake.",
+          "Akiwa daktari wa kemia ya kikaboni kutoka Chuo Kikuu cha Makerere, nchini Uganda, alifundisha katika Chuo Kikuu cha Yaoundé, ambako alikuwa profesa. Alisimamia tasnifu na tafiti zipatazo mia moja, na Chuo Kikuu cha Durham, nchini Uingereza, kilimtunukia mwaka 2005 shahada ya udaktari wa sayansi (DSc) kwa jumla ya kazi zake.",
+          "Tarehe 12 Mei 1975, huko Yaoundé, alianzisha Christian Missionary Fellowship International (CMFI): vuguvugu la kuvuta roho za watu, kuwafanya wanafunzi, kupanda makanisa na kutuma wamisionari. Alifanya safari za kimisionari zaidi ya 700 nchini Kamerun na zaidi ya 500 katika mataifa zaidi ya 70, katika mabara sita.",
+          "Kila siku alikaa saa nyingi peke yake na Mungu, aliongoza mikutano mingi ya injili, mazingiwa na matembezi ya maombi, na mara nyingi alifunga. Aliandika vitabu zaidi ya 150 kuhusu maombi, kufunga, utakatifu, kuwafanya wanafunzi na utume, vinavyosomwa katika lugha nyingi.",
+          "Pamoja na mkewe, Prisca Zei Fomum, mtumishi wa Mungu miongoni mwa watoto, alipata watoto saba, wote wakijitoa katika kazi ya Injili. Pamoja, waliishi kwa kiasi ili kuipa Injili sehemu kubwa zaidi ya mapato yao.",
+          "Aliingia katika uwepo wa Bwana tarehe 14 Machi 2009 na akazikwa huko Yaoundé tarehe 21 Machi. Kazi aliyoianzisha inaendelea katika mataifa."
+        ]
+      },
+      "leader": {
+        "name": "Théodore Andoseh",
+        "line": "Kiongozi wa CMFI tangu 2009",
+        "facts": [
+          "makanisa aliyopanda",
+          "miaka nchini Nigeria",
+          "akiongoza CMFI"
+        ],
+        "dates": [
+          "Anayatoa maisha yake kwa Yesu Kristo kupitia mahubiri ya Prof. Fomum.",
+          "Anawekwa wakfu kuwa askofu huko Yaoundé.",
+          "Anaenda kama mmisionari nchini Nigeria pamoja na mkewe, Adela.",
+          "Anachukua uongozi wa CMFI.",
+          "Analeta jumbe za kongamano la 3 la dunia kwa washirika kutoka mataifa 93."
+        ],
+        "story": [
+          "Théodore Andoseh aliyatoa maisha yake kwa Yesu Kristo mwaka 1978, akimsikiliza Prof. Zacharias Tanee Fomum akihubiri, ambaye alikuwa baba yake wa kiroho na akamfundisha kama mwanafunzi.",
+          "Kwanza alihudumu pembeni yake: msaidizi wa maabara katika Chuo Kikuu cha Yaoundé, kisha msaidizi wake binafsi na katibu wake maalumu. Katika miaka hiyo, alichapisha trakti ya kwanza ya uamsho, « Mungu anasema na mtu anayetaka kusikia », na akaanzisha mnyororo wa kwanza wa maombi wa Yaoundé.",
+          "Akiwa mmisionari wa kitaifa, alipanda makanisa zaidi ya hamsini nchini Kamerun. Aliwekwa wakfu kuwa askofu huko Yaoundé mwaka 1989.",
+          "Mwaka 1994, alienda kama mmisionari nchini Nigeria pamoja na mkewe, Adela. Walihudumu huko miaka kumi na minne.",
+          "Tangu 2009, Prof. Fomum alipoingia katika uwepo wa Bwana, anaiongoza CMFI katika mataifa. Mwezi Desemba 2019, huko Koumé, karibu na Bertoua, alileta jumbe za kongamano la tatu la dunia kwa washirika waliotoka mataifa 93. Yeye pia ni mwandishi wa vitabu kadhaa kuhusu huduma kwa Mungu na kujengwa kwa Kanisa."
+        ]
+      }
+    }
+  },
+  "prayer": {
+    "presence": {
+      "anyToday(plural, param=n)": {
+        "one": "Ndugu {n} ameshaomba leo",
+        "other": "Ndugu {n} wameshaomba leo"
+      },
+      "today(plural, param=n)": {
+        "one": "Ndugu {n} ameshaiomba leo",
+        "other": "Ndugu {n} wameshaiomba leo"
+      },
+      "reminder(plural, param=n)": {
+        "one": "Kila siku, takriban ndugu {n} anaomba {when}.",
+        "other": "Kila siku, takriban ndugu {n} wanaomba {when}."
+      },
+      "when(map)": {
+        "morning": "asubuhi",
+        "noon": "mchana",
+        "evening": "jioni",
+        "night": "usiku"
+      }
+    },
+    "moments(map)": {
+      "morning": "Asubuhi",
+      "noon": "Mchana",
+      "evening": "Jioni",
+      "night": "Usiku"
+    },
+    "retreatOf(map)": {
+      "morning": "Mafungo ya asubuhi",
+      "noon": "Mafungo ya mchana",
+      "evening": "Mafungo ya jioni",
+      "night": "Mafungo ya usiku"
+    },
+    "hero": {
+      "now": "{retreat} · sasa",
+      "title": "Dakika 15\npamoja na Bwana",
+      "preview(map)": {
+        "morning": "Shukuru, weka wakfu siku yako, kazi yako, familia yako…",
+        "noon": "Kanisa lako, viongozi wako, watu 5 wa orodha yako, mataifa…",
+        "evening": "Maisha yako ya maombi, huduma yako, watendakazi wenzako…",
+        "night": "Wagonjwa, Injili katika mataifa, ulinzi wa usiku…"
+      },
+      "meta": "Hoja 15 · dakika 1 kila moja",
+      "start": "Anza",
+      "allDone": "Mafungo 4 ya leo yamekamilika. Mungu ajibu!",
+      "doneNow": "{retreat} imekamilika. Yanayofuata: {next}"
+    },
+    "today": {
+      "toPray": "Ya kuomba",
+      "week(plural, param=n)": {
+        "zero": "Hakuna mafungo wiki hii",
+        "one": "Mafungo {n} wiki hii",
+        "other": "Mafungo {n} wiki hii"
+      }
+    },
+    "routine": {
+      "title": "Ratiba yako ya leo",
+      "count": "{done} kati ya 4",
+      "days(plural, param=n)": {
+        "one": "Siku {n} kati ya 7",
+        "other": "Siku {n} kati ya 7"
+      },
+      "week": "{time} wiki hii",
+      "done": "Imekamilika · dak 15",
+      "now": "Sasa · dak 15",
+      "next": "Yanayofuata · dak 15",
+      "reminder": "Kikumbusho saa {time}",
+      "later(map)": {
+        "morning": "Asubuhi · dak 15",
+        "noon": "Mchana · dak 15",
+        "evening": "Jioni · dak 15",
+        "night": "Usiku · dak 15"
+      }
+    },
+    "together": "Omba pamoja",
+    "reminders": {
+      "title": "Vikumbusho vya mafungo",
+      "intro": "Kikumbusho wakati wa kila mafungo, iwapo tu bado hayajafanyika.",
+      "off": "Imezimwa",
+      "channel": "Mafungo ya maombi",
+      "body": "Dakika 15 pamoja na Bwana."
+    },
+    "retreat": {
+      "title": "Mafungo ya dakika 15",
+      "hours(map)": {
+        "morning": "Unapoamka",
+        "noon": "Kati ya 12:00 na 14:00",
+        "evening": "Mwishoni mwa alasiri",
+        "night": "Kabla ya kulala"
+      },
+      "reminderAt": "kikumbusho saa {time}",
+      "intro": "Hoja 15, dakika moja kila moja, pamoja na muziki laini ukitaka.",
+      "done": "Yamefanyika leo",
+      "start": "Anza · dak 15",
+      "selfPaced": "Soma kwa mwendo wangu, bila kipima muda",
+      "hints": {
+        "assembly": "Kanisa lako: {name}",
+        "assemblyMissing": "Ongeza kanisa lako kwenye wasifu wako",
+        "authorities": "Viongozi wako: {names}",
+        "authoritiesMissing": "Ongeza viongozi wako wa kiroho katika Zaidi",
+        "list": "Orodha zangu · {list}",
+        "listEmpty": "Orodha yako « {list} » ni tupu: ongeza majina",
+        "nation": "Leo: {name}",
+        "myCountry": "Nchi yako: {name}",
+        "hymn": "Fungua nyimbo"
+      }
+    },
+    "session": {
+      "point": "Hoja {n} kati ya 15",
+      "remaining": "zimebaki",
+      "paused": "imesitishwa",
+      "inYourList": "Katika orodha yako · {list}",
+      "tomorrow": "Kesho, wanaofuata.",
+      "footer": "Skrini imewashwa · dakika moja kwa kila hoja",
+      "previous": "Hoja iliyotangulia",
+      "next": "Hoja inayofuata",
+      "pause": "Sitisha",
+      "resume": "Endelea",
+      "finish": "Maliza mafungo",
+      "quitTitle": "Acha mafungo?",
+      "quitText": "Hayatahesabiwa katika siku yako.",
+      "quit": "Acha",
+      "keepPraying": "Endelea",
+      "voiceOff": "Soma kwa sauti",
+      "voiceOn": "Kusoma kwa sauti kumewashwa",
+      "musicOff": "Muziki wa nyuma",
+      "musicOn": "Muziki wa nyuma umewashwa"
+    },
+    "done": {
+      "title": "{retreat} yamekamilika",
+      "text": "Dakika 15 pamoja na Bwana.\nAmesikia kila moja ya maombi yako.",
+      "report": "Imeongezwa kwenye ripoti yako",
+      "reportDetail": "Maombi binafsi: +dak {added} · dak {total} leo",
+      "undo": "Tendua",
+      "undone": "Mafungo yameondolewa katika siku yako.",
+      "today": "Leo",
+      "count(plural, param=n)": {
+        "one": "Mafungo {n} kati ya 4",
+        "other": "Mafungo {n} kati ya 4"
+      },
+      "verse": "« Ombeni bila kukoma. »",
+      "reference": "1 Wathesalonike 5:17",
+      "finish": "Maliza",
+      "hymn": "Imba wimbo"
+    },
+    "topics": {
+      "title": "Hoja za jumuiya",
+      "all": "Ona zote",
+      "empty": "Hakuna hoja kwa sasa. Viongozi watachapisha zinazofuata hapa.",
+      "categories(map)": {
+        "church": "Kanisa",
+        "nations": "Mataifa",
+        "sick": "Wagonjwa",
+        "event": "Tukio",
+        "fasting": "Mfungo",
+        "other": "Hoja"
+      },
+      "until": "hadi {date}",
+      "archive": "Hoja zilizopita",
+      "archiveEmpty": "Hakuna hoja zilizopita.",
+      "current": "Kwa sasa",
+      "documentSize": "KB {kb}",
+      "download": "Pakua PDF",
+      "noDocument": "Hakuna PDF",
+      "openDocument": "Fungua PDF"
+    },
+    "lists": {
+      "title": "Orodha zangu za maombi",
+      "private": "Kwa ajili yako tu",
+      "names(map)": {
+        "unbelievers": "Bado hawajaamini",
+        "believers": "Waamini",
+        "backsliders": "Walioasi",
+        "coworkers": "Watendakazi wenzako"
+      },
+      "uses(map)": {
+        "unbelievers": "Mafungo ya mchana yanaombea kila siku watu 10 wa orodha hii (5 + 5), kwa zamu.",
+        "believers": "Mafungo ya mchana yanaombea kila siku watu 5 wa orodha hii, kwa zamu.",
+        "backsliders": "Mafungo ya mchana yanaombea kila siku watu 5 wa orodha hii, kwa zamu.",
+        "coworkers": "Mafungo ya jioni yanaombea kila siku watendakazi wenzako 10 (5 + 5), kwa zamu."
+      },
+      "privateNote": "Inaonekana kwako tu.",
+      "count(plural, param=n)": {
+        "zero": "Hakuna mtu",
+        "one": "Mtu {n}",
+        "other": "Watu {n}"
+      },
+      "empty": "Hakuna mtu kwa sasa. Ongeza wale unaowaombea.",
+      "add": "Ongeza mtu",
+      "prayedToday": "Leo",
+      "next": "Hivi karibuni",
+      "answeredTitle(map)": {
+        "unbelievers": "Wamemwamini Bwana",
+        "believers": "Maombi yaliyojibiwa",
+        "backsliders": "Wamemrudia Bwana",
+        "coworkers": "Maombi yaliyojibiwa"
+      },
+      "answeredOn": {
+        "unbelievers": "Alimwamini Bwana tarehe {date}",
+        "believers": "Yalijibiwa tarehe {date}",
+        "backsliders": "Alirudi tarehe {date}",
+        "coworkers": "Yalijibiwa tarehe {date}"
+      },
+      "markAnswered(map)": {
+        "unbelievers": "Amemwamini Bwana!",
+        "believers": "Maombi yamejibiwa",
+        "backsliders": "Amemrudia Bwana!",
+        "coworkers": "Maombi yamejibiwa"
+      },
+      "answeredToast": "Utukufu kwa Mungu!",
+      "putBack": "Rudisha kwenye orodha",
+      "answeredBanner(plural, param=n)": {
+        "one": "Ombi {n} limejibiwa mwezi huu",
+        "other": "Maombi {n} yamejibiwa mwezi huu"
+      },
+      "lastAnswered": "{name}: {what}",
+      "sheet": {
+        "addTitle": "Ongeza mtu",
+        "editTitle": "Hariri",
+        "name": "Jina",
+        "namePlaceholder": "Paul M.",
+        "note": "Maelezo",
+        "notePlaceholder": "Mfanyakazi mwenzako, jirani, binamu…",
+        "list": "Orodha",
+        "save": "Hifadhi",
+        "remove": "Ondoa kwenye orodha",
+        "removeTitle": "Ondoa {name}?",
+        "removeText": "Hutamwombea tena mtu huyu katika mafungo yako."
+      },
+      "addShort": "Ongeza"
+    },
+    "importunity": {
+      "title": "Hoja za kusihi",
+      "newTopic": "Hoja mpya",
+      "intro": "Hoja inayowasilishwa kwa Bwana bila kuchoka, hadi jibu lifike. Weka idadi ya matamko na uwaalike ndugu zako waombe pamoja nawe.",
+      "invitedBy": "{name} anakualika uombe",
+      "join": "Ninaomba pamoja nanyi",
+      "decline": "Si sasa",
+      "joined": "Sasa unaombea hoja hii.",
+      "progress": "{total} kati ya {goal}",
+      "total(plural, param=n)": {
+        "one": "Tamko {count}",
+        "other": "Matamko {count}"
+      },
+      "reached": "Lengo limefikiwa!",
+      "closed": "Imefungwa",
+      "participants(plural, param=n)": {
+        "one": "{n} anaomba",
+        "other": "{n} wanaomba"
+      },
+      "mine": "Wewe: {n}",
+      "tapHint": "Gusa kwa kila tamko",
+      "addMany": "Weka idadi mwenyewe",
+      "addManyTitle": "Umefanya matamko mangapi?",
+      "addManyLabel": "Matamko yangu",
+      "add": "Ongeza",
+      "pending(plural, param=n)": {
+        "one": "{n} linasubiri kutumwa",
+        "other": "{n} yanasubiri kutumwa"
+      },
+      "invite": "Alika",
+      "members": "Wanaoomba",
+      "waiting(plural, param=n)": {
+        "one": "Mwaliko {n} unasubiri",
+        "other": "Mialiko {n} inasubiri"
+      },
+      "edit": "Hariri",
+      "close": "Funga hoja",
+      "reopen": "Fungua hoja tena",
+      "delete": "Futa hoja",
+      "deleteTitle": "Futa hoja hii?",
+      "deleteText": "Itatoweka kwa wote wanaoomba pamoja nawe.",
+      "leave": "Ondoka kwenye hoja hii",
+      "leaveTitle": "Ondoka kwenye hoja hii?",
+      "leaveText": "Matamko yako yanabaki katika jumla.",
+      "form": {
+        "newTitle": "Hoja mpya ya kusihi",
+        "editTitle": "Hariri hoja",
+        "subject": "Hoja",
+        "subjectPlaceholder": "Bwana, mwokoe Paulo",
+        "description": "Maelezo",
+        "descriptionPlaceholder": "Kwa ajili ya nani, kwa nini…",
+        "goal": "Lengo",
+        "goalHint": "Idadi ya matamko ya kufikia pamoja. Acha wazi ili kuhesabu bila lengo.",
+        "goalPlaceholder": "10 000",
+        "create": "Unda",
+        "save": "Hifadhi"
+      },
+      "inviteSheet": {
+        "title": "Alika kuomba",
+        "family": "Familia yangu ya kiroho",
+        "familyText(plural, param=n)": {
+          "one": "{name} na wanafunzi wake: mtu {n}",
+          "other": "{name} na wanafunzi wake: watu {n}"
+        },
+        "familyMissing": "Unganisha mfanya wanafunzi wako (FD) katika Viongozi wangu wa kiroho ili kualika familia yako ya kiroho.",
+        "byUsername": "Kwa jina la mtumiaji",
+        "usernameLabel": "Jina la mtumiaji",
+        "addUsername": "Ongeza",
+        "send": "Tuma mialiko",
+        "sent(plural, param=n)": {
+          "zero": "Walikuwa wameshaalikwa.",
+          "one": "Mwaliko {n} umetumwa",
+          "other": "Mialiko {n} imetumwa"
+        }
+      },
+      "eyebrow": "Hoja ya kusihi",
+      "proclaim": "Tamka",
+      "timer": "Pima muda wa maombi yangu",
+      "timeLabel": "Muda wa maombi kwa hoja hii",
+      "mineTime": "Wewe: {n} · {time} ya maombi",
+      "timerNote": "Muda unaongezwa kwenye « Maombi binafsi » katika ripoti yako.",
+      "minusOne": "Ondoa tamko moja",
+      "set": "Hifadhi"
+    },
+    "free": {
+      "title": "Maombi binafsi",
+      "text": "Bila mafungo: muda wako unahesabiwa katika « Maombi binafsi ».",
+      "start": "Pima muda",
+      "running": "Maombi binafsi yanaendelea"
+    }
+  },
+  "sending": {
+    "title": "Kutuma kwa viongozi wangu",
+    "moreOff": "Imezimwa",
+    "intro": "Kwa wakati uliouchagua, CMFI Connect inaandaa ripoti yako ya kipindi hicho. Unachobaki kufanya ni kuituma kwa viongozi wako wa kiroho.",
+    "enabled": "Niandalie mara kwa mara",
+    "rhythm": "Mzunguko",
+    "weekly": "Kila wiki",
+    "biweekly": "Kila wiki 2",
+    "monthly": "Kila mwezi",
+    "day": "Siku",
+    "monthlyDay": "Tarehe 1 ya kila mwezi, kwa mwezi uliopita",
+    "time": "Saa",
+    "recipients": "Wapokeaji",
+    "noAuthorities": "Kwanza ongeza viongozi wako wa kiroho.",
+    "addAuthorities": "Ongeza viongozi wangu",
+    "viaWhatsApp": "Kwa WhatsApp",
+    "viaEmail": "Kwa barua pepe",
+    "viaBoth": "Kwa WhatsApp au barua pepe",
+    "viaShare": "Kwa kushiriki",
+    "next": "Inayofuata: {date}",
+    "prepareNow": "Andaa sasa",
+    "history": "Zilizotumwa hivi karibuni",
+    "notificationTitle": "Ripoti yako iko tayari",
+    "notificationBody": "Ituma kwa viongozi wako kwa mguso mmoja.",
+    "channel": "Kutuma ripoti",
+    "readyTitle": "Ripoti yako iko tayari",
+    "preview": "Hakiki ya ujumbe",
+    "greeting": "Habari {name},",
+    "whatsApp": "WhatsApp",
+    "email": "Barua pepe",
+    "sharePdf": "Shiriki PDF",
+    "shareText": "Shiriki maandishi",
+    "sent": "Imetumwa",
+    "shared": "Imeshirikiwa",
+    "noRecipients": "Chagua wapokeaji wako kwenye mipangilio, au shiriki PDF.",
+    "settings": "Mipangilio",
+    "permissionDenied": "Ruhusu arifa ili ujulishwe kwa wakati unaofaa.",
+    "inApp": "Tuma ndani ya programu",
+    "viaApp": "Ndani ya programu",
+    "inAppSent": "Imetumwa kwa {name} ndani ya programu",
+    "inAppUnavailable": "{name} hawezi kuipokea ndani ya programu kwa sasa.",
+    "inAppHistory": "Zilizotumwa ndani ya programu",
+    "replied": "Amejibu",
+    "seen": "Imesomwa",
+    "formerAuthority": "Kiongozi wa zamani",
+    "theirReply": "« {text} »"
+  },
+  "streak": {
+    "title(plural, param=n)": {
+      "one": "Siku {n} mfululizo!",
+      "other": "Siku {n} mfululizo!"
+    },
+    "cardDays(plural, param=n)": {
+      "one": "siku pamoja na Mungu",
+      "other": "siku pamoja na Mungu"
+    },
+    "lines": {
+      "week": "Wiki nzima pamoja na Bwana, siku baada ya siku. Hongera, endelea!",
+      "month": "Mwezi mzima wa uaminifu! Unachopanda kila siku kinazaa matunda.",
+      "hundred": "Siku mia moja pamoja na Mungu! Uvumilivu wako ni ushuhuda mzuri.",
+      "year": "Mwaka mzima pamoja na Mungu! Utukufu ni kwake kwa uaminifu wako."
+    },
+    "share": "Shiriki",
+    "close": "Endelea"
+  },
+  "shortcuts": {
+    "today": "Jaza ripoti yangu",
+    "hymns": "Nyimbo",
+    "retreat": "Mafungo ya sasa"
+  },
+  "blocking": {
+    "report": "Ripoti tatizo",
+    "block": "Zuia {name}",
+    "blockTitle": "Zuia {name}?",
+    "blockText": "Hutapokea tena mialiko kutoka kwa {name}. Mwaliko huu umeondolewa.",
+    "blockAction": "Zuia",
+    "blocked": "{name} hataweza kukualika tena.",
+    "reportTitle": "Ripoti mwaliko huu",
+    "reportText": "Tuambie kuna tatizo gani: viongozi wa jumuiya wataliangalia.",
+    "reasons": {
+      "spam": "Barua taka",
+      "offensive": "Maudhui ya kushtua au ya kuudhi",
+      "other": "Nyingine"
+    },
+    "comment": "Maoni",
+    "commentHint": "Kile ambacho viongozi wanapaswa kujua",
+    "send": "Tuma ripoti",
+    "reported": "Asante, viongozi wataliangalia.",
+    "listTitle": "Washirika waliozuiwa",
+    "intro": "Mialiko yao ya kuomba haikufikii tena.",
+    "empty": "Hujamzuia mtu yeyote.",
+    "unblock": "Ondoa kizuizi",
+    "unblocked": "{name} anaweza kukualika tena."
+  },
+  "verses": {
+    "title": "Mstari wa siku",
+    "share": "Shiriki mstari",
+    "shareImage": "Shiriki picha",
+    "shareText": "Shiriki maandishi",
+    "background": "Mandharinyuma",
+    "photos": "Picha",
+    "colors": "Rangi",
+    "photoN": "Picha {n}",
+    "colorN": "Rangi {n}",
+    "ownPhoto": "Picha yako",
+    "youversionImages": "Picha za YouVersion",
+    "youversionImage": "Picha ya YouVersion",
+    "youversionImageN": "Picha ya YouVersion {n}",
+    "style": "Mtindo",
+    "styleQuote": "Nukuu",
+    "styleCard": "Kadi"
+  },
+  "bibleStudy": {
+    "study": "Jifunze",
+    "studyOf": "Kujifunza · {passage}",
+    "dictionary": "Kamusi",
+    "original": "Kigiriki na Kiebrania",
+    "dictionaryTitle": "Kamusi ya Biblia",
+    "dictionaryHint": "Mtu, mahali, neno…",
+    "dictionaryTip": "Tafuta mtu, mahali au neno la Biblia: Abrahamu, Yerusalemu, neema…",
+    "dictionaryNone": "Hakuna kitu kwenye kamusi kwa “{query}”.",
+    "dictionaryOf": "Kamusi ya Biblia: “{word}”",
+    "noEntries": "Kamusi haina makala kuhusu mistari hii.",
+    "inEnglish": "Makala kwa sasa ziko kwa Kiingereza.",
+    "dictionarySource": "Easton's Bible Dictionary (1897, mali ya umma), kupitia Theographic Bible Metadata (CC BY-SA 4.0)",
+    "hebrew": "Kiebrania",
+    "greek": "Kigiriki",
+    "verseIn": "Mstari {n} · {language}",
+    "noOriginal": "Hakuna maandishi asilia kwa mstari huu.",
+    "tapWord": "Gusa neno ili kuona maana yake.",
+    "glossesInEnglish": "Tafsiri ya neno kwa neno na maana ziko kwa Kiingereza.",
+    "originalSource": "Maandishi asilia na uchambuzi: Berean Interlinear Bible (mali ya umma)",
+    "strong": "Strong {number}",
+    "lexiconMissing": "Kamusi ya lugha asilia haina makala kwa neno hili.",
+    "lexiconSource": "Kamusi: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)"
+  },
+  "bible": {
+    "title": "Biblia",
+    "books": "Vitabu",
+    "oldTestament": "Agano la Kale",
+    "newTestament": "Agano Jipya",
+    "chapters(plural, param=n)": {
+      "one": "sura {n}",
+      "other": "sura {n}"
+    },
+    "chapter": "Sura {n}",
+    "version": "Toleo",
+    "versions": "Toleo la Biblia",
+    "search": "Tafuta katika Biblia",
+    "searchHint": "Neno, au « Yohana 3:16 »",
+    "searchTip": "Tafuta neno (« upendo ») au nenda moja kwa moja kwenye kifungu (« Zaburi 23 », « Yohana 3:16 »).",
+    "searchNone": "Hakuna mstari wenye maneno haya.",
+    "searchCount(plural, param=n)": {
+      "one": "mstari {n}",
+      "other": "mistari {n}"
+    },
+    "searchLimit": "Mistari {n} ya kwanza",
+    "searchNeedsDownload": "Ili kutafuta maneno katika Biblia nzima, ipakue. Tayari unaweza kuandika kifungu: « Yohana 3:16 ».",
+    "searchThemes": "Kuhusu mada hii",
+    "searchWords": "Yenye maneno haya",
+    "searchThemesAll": "Ona yote",
+    "open": "Fungua {reference}",
+    "previous": "Sura iliyotangulia",
+    "next": "Sura inayofuata",
+    "markRead": "Nimesoma sura hii",
+    "markedRead": "Imesomwa leo",
+    "markReadHint": "Huongeza sura 1 kwenye « Kusoma Biblia » katika ripoti yako.",
+    "addedToReport(plural, param=n)": {
+      "one": "Ripoti: sura {n} imesomwa leo",
+      "other": "Ripoti: sura {n} zimesomwa leo"
+    },
+    "removedFromReport": "Imeondolewa kwenye ripoti yako",
+    "noReadingItem": "Ripoti yako haina kipengele « Kusoma Biblia ».",
+    "download": "Pakua Biblia hii",
+    "downloadHelp": "Takriban MB {size}, ili kusoma na kutafuta bila mtandao.",
+    "downloading": "Inapakua… {percent} %",
+    "downloaded": "Iko kwenye simu yako",
+    "downloadDone": "{version} iko kwenye simu yako",
+    "removeDownload": "Ondoa kwenye simu",
+    "removeDownloadTitle": "Ondoa {version} kwenye simu?",
+    "removeDownloadText": "Sura ulizokwisha kusoma zinabaki kupatikana bila mtandao.",
+    "offline": "Sura hii bado haiko kwenye simu yako. Unganisha tena, au pakua Biblia hii ili uisome bila mtandao.",
+    "notInVersion": "Kifungu hiki hakimo katika toleo hili.",
+    "marks": "Mistari yangu",
+    "favorites": "Vipendwa",
+    "highlights": "Iliyoangaziwa",
+    "noFavorites": "Gusa mstari, kisha « Ongeza kwenye Mistari yangu », ili uupate hapa.",
+    "noHighlights": "Gusa mstari, kisha rangi, ili uuangazie.",
+    "tapHint": "Gusa mstari ili uuangazie, uuhifadhi, unakili au uushiriki.",
+    "highlight": "Angazia kwa {color}",
+    "colors": {
+      "yellow": "manjano",
+      "green": "kijani",
+      "blue": "buluu",
+      "pink": "waridi"
+    },
+    "removeHighlight": "Ondoa rangi",
+    "addFavorite": "Ongeza kwenye Mistari yangu",
+    "removeFavorite": "Ondoa kwenye Mistari yangu",
+    "favoriteAdded": "Imeongezwa kwenye Mistari yangu",
+    "favoriteRemoved": "Imeondolewa kwenye Mistari yangu",
+    "copy": "Nakili",
+    "copied": "Imenakiliwa",
+    "share": "Shiriki",
+    "closeSelection": "Funga uteuzi",
+    "markChapter": "Weka alama kwenye sura hii",
+    "unmarkChapter": "Ondoa alamisho",
+    "bookmarkSet": "Alamisho imewekwa kwenye {place}",
+    "bookmarkRemoved": "Alamisho imeondolewa",
+    "bookmark": "Alamisho",
+    "backToBookmark": "Rudi kwenye {place}",
+    "display": "Mwonekano",
+    "jesusInRed": "Maneno ya Yesu kwa rangi nyekundu",
+    "jesusInRedHelp": "Katika matoleo yanayoyaonyesha",
+    "remove": "Ondoa",
+    "readInBible": "Soma katika Biblia",
+    "concordance": "Itifaki",
+    "concordanceOf": "Itifaki ya « {word} »",
+    "concordanceHint": "Neno la Biblia",
+    "concordanceTip": "Andika neno: itifaki inaonyesha mistari yote linamoonekana, kitabu kwa kitabu.",
+    "concordanceNeedsDownload": "Itifaki inapitia Biblia nzima: ipakue kwanza.",
+    "concordanceNone": "Neno hili halimo katika Biblia hii.",
+    "exactWord": "Neno hili",
+    "startsWith": "Linaanza na…",
+    "occurrences(plural, param=n)": {
+      "one": "mara",
+      "other": "mara"
+    },
+    "inVerses(plural, param=n)": {
+      "one": "katika mstari {n}",
+      "other": "katika mistari {n}"
+    },
+    "spread": "Mahali neno hili linapoonekana",
+    "forms": "Maumbo yaliyopatikana",
+    "bookCount": "{book}: {n}",
+    "allBooks": "Vitabu vyote",
+    "pickWord": "Chagua neno",
+    "pickWordHelp": "Itifaki inaonyesha mistari yote linamoonekana.",
+    "more": "Chaguo zaidi",
+    "crossReferences": "Marejeo mtambuka",
+    "crossReferencesOf": "Marejeo mtambuka · {passage}",
+    "noCrossReferences": "Hakuna marejeo mtambuka kwa kifungu hiki.",
+    "crossReferencesSource": "Chanzo: OpenBible.info (CC-BY)",
+    "readOn": "Husomwa kwenye {site} (maandishi yaliyolindwa)",
+    "listen": {
+      "chapter": "Sikiliza sura hii",
+      "families": {
+        "pentateuch": "Torati",
+        "historical": "Vitabu vya historia",
+        "poetic": "Vitabu vya mashairi",
+        "prophets": "Manabii",
+        "gospels": "Injili",
+        "apostolic": "Matendo na Nyaraka",
+        "revelation": "Ufunuo"
+      },
+      "back15": "Rudi nyuma sekunde 15",
+      "forward15": "Songa mbele sekunde 15",
+      "previousChapter": "Sura iliyotangulia",
+      "nextChapter": "Sura inayofuata",
+      "play": "Sikiliza",
+      "pause": "Sitisha",
+      "creditHint": "Fungua tovuti ya Trésorsonore",
+      "progress": "Maendeleo ya sura",
+      "progressValue": "{position} kati ya {duration}",
+      "minutes": "dak {m} sek {s}",
+      "hours": "saa {h} dak {m} sek {s}",
+      "cover": "{book} {chapter}",
+      "collapse": "Punguza",
+      "more": "Chaguo zaidi",
+      "share": "Shiriki",
+      "shared": "{reference} · Trésorsonore",
+      "choose": "Chagua kitabu na sura",
+      "source": "LSG · Trésorsonore",
+      "sourceVoice": "LSG · Sauti pekee",
+      "variants": "Rekodi",
+      "variantMain": "Toleo kuu",
+      "variantVoice": "Sauti pekee",
+      "read": "Soma",
+      "voiceChip": "Trésorsonore",
+      "voiceInfo": "Sauti ya Trésorsonore inasoma Louis Segond 1910.",
+      "music": "Muziki wa nyuma",
+      "noMusic": "Bila muziki",
+      "musicLow": "Chini",
+      "musicMedium": "Wastani",
+      "musicHigh": "Juu",
+      "previousMusic": "Muziki uliotangulia",
+      "nextMusic": "Muziki unaofuata",
+      "musicLevel": "Sauti ya muziki",
+      "speedShort": "×{speed}",
+      "speed": "Kasi ×{speed}",
+      "repeat": "Rudia sura",
+      "sleepTimer": "Kipima muda",
+      "sleepIn(plural, param=n)": {
+        "one": "Baada ya dakika {n}",
+        "other": "Baada ya dakika {n}"
+      },
+      "sleepAtEnd": "Mwisho wa sura",
+      "sleepOff": "Ghairi",
+      "sleepUntil": "Itasimama saa {time}",
+      "sleepAfterThis": "Itasimama mwisho wa sura",
+      "offline": "Hakuna mtandao",
+      "offlineText": "Sura hii bado haiko kwenye simu yako.",
+      "phoneVoice": "Sikiliza kwa sauti ya simu",
+      "fromStart": "Trésorsonore inasoma sura tangu mwanzo.",
+      "fromChapter": "Sikiliza sura",
+      "stopMusic": "Simamisha muziki",
+      "open": "Fungua usikilizaji",
+      "pill": "Usikilizaji na sura",
+      "titleShort": "{place} · {version}",
+      "downloadBook": "Pakua kitabu",
+      "downloadAsk": "Pakua {book} ({size})?",
+      "downloadText": "Ili ukisikilize bila mtandao. Utaweza kukifuta katika Mipangilio › Hifadhi.",
+      "download": "Pakua",
+      "downloading": "Inapakua kitabu · {percent}",
+      "cancelDownload": "Ghairi upakuaji",
+      "downloaded": "{book} kiko kwenye simu yako.",
+      "downloadStopped": "Upakuaji umekatizwa. Sura zilizokamilika zinabaki kwenye simu yako; unaweza kuendelea.",
+      "sizeMb": "MB {n}",
+      "storage": {
+        "title": "Biblia ya sauti iliyopakuliwa",
+        "empty": "Hakuna kitabu kilichopakuliwa",
+        "emptyText": "Pakua kitabu kutoka kwenye usikilizaji (⋯) ili ukisikilize bila mtandao.",
+        "total": "Jumla: {size}",
+        "row": "{book} · {size}",
+        "options": "Chaguo za {book}",
+        "delete": "Futa",
+        "deleteAsk": "Futa {book}?",
+        "deleteText": "Utaweza kukipakua tena.",
+        "resume": "Endelea",
+        "partial": "Hakijapakuliwa kikamilifu"
+      }
+    },
+    "listeningAt": "{place} · mstari {verse}",
+    "stopListening": "Simamisha usomaji",
+    "note": "Dokezo",
+    "noteOpen": "Tazama dokezo",
+    "studyHome": {
+      "title": "Jifunze",
+      "eyebrow": "Biblia · {version}",
+      "edit": "Hariri",
+      "done": "Sawa",
+      "editHint": "Gusa jicho ili kuficha au kurudisha sehemu.",
+      "hidden": "Sehemu zilizofichwa: {n}",
+      "hide": "Ficha « {section} »",
+      "show": "Onyesha « {section} »",
+      "back": "Rudi kwenye Jifunze",
+      "resume": "Endelea na usomaji wako",
+      "read": "Soma",
+      "listen": "Sikiliza",
+      "library": "Maktaba yangu",
+      "highlights": "Iliyoangaziwa",
+      "favorites": "Vipendwa",
+      "tags": "Lebo",
+      "toReview": "Ya kurudia",
+      "plan": "Mpango wangu",
+      "planStart": "Anza mpango wa kusoma",
+      "planStartText": "Biblia kwa kasi yako, kila siku.",
+      "planToday": "Leo: {reading}",
+      "planDone": "Usomaji wa leo umekamilika",
+      "explore": "Chunguza zaidi",
+      "search": "Utafutaji",
+      "searchText": "Kifungu au maneno",
+      "concordance": "Itifaki",
+      "concordanceText": "Neno katika Biblia nzima",
+      "meditation": "Tafakari",
+      "meditationText": "Mstari wa siku, uliotafakariwa",
+      "versions": "Matoleo",
+      "versionsText": "Chagua Biblia yako",
+      "offline": "Nje ya mtandao",
+      "offlineText": "Hifadhi Biblia hii",
+      "offlineDone": "Biblia hii imehifadhiwa",
+      "listenTitle": "Sikiliza Biblia",
+      "listenChapter": "Sikiliza {place}",
+      "listenText": "Sura inasomwa kwa sauti, kisha inayofuata",
+      "memory": "Kukariri",
+      "memoryDue": "Ya kurudia leo: {n}",
+      "memoryUpToDate": "Mistari yako yote imerudiwa.",
+      "review": "Rudia",
+      "memoryOpen": "Tazama mistari yangu"
+    },
+    "v2": {
+      "annotate": "Andika dokezo",
+      "study": "Jifunze",
+      "share": "Shiriki",
+      "note": "Dokezo",
+      "tag": "Lebo",
+      "favorite": "Kipendwa",
+      "unfavorite": "Ondoa kwenye vipendwa",
+      "memorize": "Kariri",
+      "copy": "Nakili",
+      "around": "Kuzunguka mstari",
+      "compare": "Linganisha",
+      "references": "Marejeo",
+      "concordance": "Itifaki",
+      "image": "Picha",
+      "text": "Maandishi",
+      "link": "Kiungo",
+      "listenFrom": "Sikiliza kuanzia hapa",
+      "seeNote": "Tazama dokezo",
+      "seeTags": "Tazama lebo",
+      "tabs": "Unachofanya na mistari hii",
+      "editor": {
+        "title": "Dokezo langu",
+        "hint": "Andika kile kifungu hiki kinakuambia…",
+        "saved": "Dokezo limehifadhiwa",
+        "deleted": "Dokezo limefutwa",
+        "saveFailed": "Dokezo halikuweza kuhifadhiwa. Jaribu tena.",
+        "delete": "Futa dokezo",
+        "deleteTitle": "Futa dokezo hili?",
+        "deleteText": "Litafutwa kwenye simu yako.",
+        "draftTitle": "Hifadhi rasimu?",
+        "saveDraft": "Hifadhi",
+        "discard": "Toka bila kuhifadhi",
+        "keepWriting": "Endelea kuandika",
+        "more": "Chaguo zaidi",
+        "quoteOffline": "Maandishi ya kifungu hayapatikani bila mtandao.",
+        "invalidLink": "Kiungo hiki hakielekei kifungu chochote.",
+        "deleteFailed": "Dokezo halikuweza kufutwa. Jaribu tena."
+      },
+      "compareSheet": {
+        "title": "Linganisha · {passage}",
+        "choose": "Chagua matoleo",
+        "chooseTitle": "Matoleo ya kulinganisha",
+        "textOf": "Maandishi ya {version}",
+        "download": "Pakua",
+        "downloadTip": "Pakua {version}",
+        "offline": "Bado haiko kwenye simu yako.",
+        "error": "Maandishi haya hayakuweza kupakiwa.",
+        "retry": "Jaribu tena",
+        "none": "Chagua matoleo ya kulinganisha.",
+        "empty": "Kifungu hiki hakipo katika toleo hili.",
+        "open": "Soma katika {version}"
+      },
+      "tags": {
+        "title": "Lebo",
+        "newTag": "Lebo mpya",
+        "add": "Ongeza",
+        "empty": "Bado hakuna lebo. Gusa mstari, kisha Lebo.",
+        "noVerses": "Hakuna mstari wenye lebo hii.",
+        "rename": "Badilisha jina",
+        "renameTitle": "Badilisha jina la lebo",
+        "delete": "Futa",
+        "deleteTitle": "Futa lebo hii?",
+        "deleteText": "Mistari itapoteza lebo pekee.",
+        "more": "Chaguo za lebo {name}",
+        "mergeTitle": "Unganisha lebo mbili?",
+        "mergeText": "« {name} » tayari ipo. Mistari ya lebo zote mbili itaunganishwa.",
+        "merge": "Unganisha",
+        "offline": "Maandishi hayapatikani bila mtandao"
+      },
+      "aroundPage": {
+        "title": "Kuzunguka {passage}",
+        "readWhole": "Soma sura nzima",
+        "versions": "Katika matoleo mengine",
+        "noteHintVerse": "Andika kile mstari huu unakuambia…",
+        "noteHintPassage": "Andika kile kifungu hiki kinakuambia…",
+        "tags": "Lebo zangu",
+        "seeAll(plural, param=n)": {
+          "one": "Tazama rejeo {n}",
+          "other": "Tazama marejeo yote {n}"
+        },
+        "review": "Rudia",
+        "learn": "Kariri kwa moyo"
+      }
+    }
+  },
+  "profilePhoto": {
+    "title": "Picha ya wasifu",
+    "add": "Ongeza picha ya wasifu",
+    "change": "Badilisha picha ya wasifu",
+    "seenBy": "Washirika wengine wanaiona mahali jina lako linapoonekana.",
+    "camera": "Piga picha",
+    "gallery": "Chagua kwenye matunzio",
+    "remove": "Ondoa picha",
+    "cropTitle": "Punguza picha yako",
+    "cropHint": "Sogeza na ukuze picha kwa vidole vyako.",
+    "use": "Tumia picha hii",
+    "unreadable": "Imeshindikana kufungua picha hii. Chagua nyingine.",
+    "saved": "Picha yako ya wasifu imehifadhiwa.",
+    "removed": "Picha yako ya wasifu imeondolewa."
+  },
+  "disciples": {
+    "title": "Wanafunzi wangu",
+    "empty": "Bado hakuna mwanafunzi",
+    "emptyText": "Mshirika anapokuchagua kama mfanya wanafunzi au kama kiongozi na ukakubali ombi lake, anaonekana hapa.",
+    "count(plural, param=n)": {
+      "one": "mwanafunzi {n}",
+      "other": "wanafunzi {n}"
+    },
+    "notShared": "Hashiriki ripoti zake",
+    "roleMaker": "Wewe ni mfanya wanafunzi wake",
+    "roleAuthority": "Wewe ni mmoja wa viongozi wake",
+    "dayGoals": "Malengo {percent} %",
+    "dayItems": "Vipengele {filled} kati ya {total} · {percent} %",
+    "older": "Tazama siku 30 zilizotangulia",
+    "noReports": "Hakuna ripoti katika kipindi hiki.",
+    "searchHint": "Jina au jina la mtumiaji",
+    "noMatch": "Hakuna mwanafunzi anayelingana na « {search} ».",
+    "filter": "Chuja kwa tarehe",
+    "filterPick": "Chagua kipindi",
+    "filterTooLong": "Chagua siku 92 zisizozidi.",
+    "filterClear": "Ondoa kichujio",
+    "overdueTitle": "Wa kukumbushwa · {n}",
+    "upToDateTitle": "Kila mtu yuko sawa",
+    "upToDate": "Wanafunzi wako wote wamejaza ripoti zao hivi karibuni.",
+    "daysShort": "siku {n}",
+    "never": "Hakuna ripoti",
+    "since": "Hakuna kitu kwa {days}",
+    "remind": "Kumbusha",
+    "reminded": "Amekumbushwa",
+    "remindAll": "Kumbusha wote",
+    "remindSent": "Vikumbusho vilivyotumwa: {n}",
+    "remindNone": "Tayari wamekumbushwa leo.",
+    "showAll": "Tazama wengine {n}",
+    "showLess": "Tazama wachache",
+    "overdueHidden": "{n} hawashiriki ripoti zao: haiwezekani kujua.",
+    "toSee": "Wa kuangalia",
+    "lastToday": "Ripoti imejazwa leo",
+    "lastYesterday": "Ripoti imejazwa jana",
+    "lastAgo(plural, param=n)": {
+      "one": "Ripoti ya mwisho siku {n} iliyopita",
+      "other": "Ripoti ya mwisho siku {n} zilizopita"
+    },
+    "presence(plural, param=n)": {
+      "zero": "Hakuna siku iliyojazwa kati ya 14 zilizopita",
+      "one": "Siku {n} imejazwa kati ya 14 zilizopita",
+      "other": "Siku {n} zimejazwa kati ya 14 zilizopita"
+    },
+    "threshold": "Bila ripoti kwa",
+    "thresholdLabel": "Bila ripoti kwa {days}",
+    "thresholdDays(plural, param=n)": {
+      "one": "siku {n}",
+      "other": "siku {n}"
+    },
+    "monthTitle": "Siku 30 zilizopita",
+    "filledOf30(plural, param=n)": {
+      "zero": "Hakuna siku iliyojazwa kati ya 30",
+      "one": "Siku {n} imejazwa kati ya 30",
+      "other": "Siku {n} zimejazwa kati ya 30"
+    },
+    "streakDays(plural, param=n)": {
+      "one": "mfululizo wa siku {n}",
+      "other": "mfululizo wa siku {n}"
+    },
+    "withGoals": "{items} · malengo {percent} %",
+    "noReportDay": "{date} · hakuna ripoti",
+    "noReportDays(plural, param=n)": {
+      "one": "Siku {n} bila ripoti",
+      "other": "Siku {n} bila ripoti"
+    },
+    "finances": {
+      "title": "Fedha za mwezi",
+      "commitments": "Ahadi: {list}",
+      "budget": "bajeti",
+      "tithe": "zaka",
+      "offering": "sadaka",
+      "separator": ", "
+    }
+  },
+  "weekStory": {
+    "title": "Wiki yako na Mungu",
+    "range": "Kuanzia {from} hadi {to}",
+    "intro": "Tazama tena yale uliyoishi pamoja na Bwana wiki hii.",
+    "tapHint": "Gusa upande wa kulia kuendelea, kushoto kurudi.",
+    "faithfulLead": "Umekuwa mwaminifu",
+    "emptyLead": "Wiki mpya inakusubiri",
+    "days(plural, param=n)": {
+      "one": "siku {n}\nkati ya {total}",
+      "other": "siku {n}\nkati ya {total}"
+    },
+    "streak(plural, param=n)": {
+      "one": "siku {n} mfululizo",
+      "other": "siku {n} mfululizo"
+    },
+    "streakRecord(plural, param=n)": {
+      "one": "siku {n} mfululizo: rekodi yako!",
+      "other": "siku {n} mfululizo: rekodi yako!"
+    },
+    "emptyText": "Jaza ripoti yako kila siku: wiki yako ijayo itaandikwa hapa.",
+    "prayerLead": "Umeomba",
+    "retreats(plural, param=n)": {
+      "one": "mafungo {n}",
+      "other": "mafungo {n}"
+    },
+    "retreatsTime": "ya dakika 15 · {time} pamoja na Bwana",
+    "faithfulMoment(plural, param=n)": {
+      "one": "Wakati wako wa uaminifu zaidi: {moment} (mara {n})",
+      "other": "Wakati wako wa uaminifu zaidi: {moment} (mara {n})"
+    },
+    "noRetreat": "Hakuna mafungo wiki hii",
+    "noRetreatText": "Mafungo ya mchana yanakusubiri: dakika 15 pamoja na Bwana.",
+    "goalsLead": "Malengo yako",
+    "goalsReached": "yamefikiwa kwa wastani",
+    "bestDay": "Siku yako bora: {day} · {percent}",
+    "summaryTitle": "Wiki yangu na Mungu",
+    "statDays": "siku zilizojazwa",
+    "statStreak(plural, param=n)": {
+      "one": "siku mfululizo",
+      "other": "siku mfululizo"
+    },
+    "statRetreats(plural, param=n)": {
+      "one": "mafungo",
+      "other": "mafungo"
+    },
+    "statGoals": "ya malengo",
+    "share": "Shiriki wiki yangu",
+    "homeText": "Uaminifu wako, maombi yako na malengo yako ya wiki.",
+    "open": "Tazama wiki yangu",
+    "notificationTitle": "Wiki yako na Mungu iko tayari",
+    "notificationBody": "Tazama tena uaminifu wako wa wiki hii na uushiriki.",
+    "channel": "Wiki yako na Mungu",
+    "thisWeek": "Wiki hii",
+    "pastWeeks": "Wiki zilizopita",
+    "weekOf": "Wiki ya {date}",
+    "page": "{current} kati ya {total}"
+  },
+  "yearStory": {
+    "title": "Mwaka wako na Mungu",
+    "since": "Tangu {date}",
+    "intro": "Tazama tena yote uliyoishi pamoja na Bwana mwaka huu.",
+    "tapHint": "Gusa upande wa kulia kuendelea, kushoto kurudi.",
+    "page": "{current} kati ya {total}",
+    "faithfulLead": "Umekuwa mwaminifu",
+    "days(plural, param=n)": {
+      "one": "siku {n}\nkati ya {total}",
+      "other": "siku {n}\nkati ya {total}"
+    },
+    "bestStreak(plural, param=n)": {
+      "one": "Mfululizo wako mrefu zaidi: siku {n}",
+      "other": "Mfululizo wako mrefu zaidi: siku {n} mfululizo"
+    },
+    "faithfulMonth(plural, param=n)": {
+      "one": "Mwezi wako wa uaminifu zaidi: {month} (siku {n})",
+      "other": "Mwezi wako wa uaminifu zaidi: {month} (siku {n})"
+    },
+    "prayerLead": "Umeomba",
+    "retreats(plural, param=n)": {
+      "one": "mafungo {n}",
+      "other": "mafungo {n}"
+    },
+    "retreatsTime": "ya dakika 15 · {time} pamoja na Bwana",
+    "prayerAlone": "{time} za maombi ya faragha",
+    "prayerAloneText": "za maombi ya faragha pamoja na Bwana",
+    "faithfulMoment(plural, param=n)": {
+      "one": "Wakati wako wa uaminifu zaidi: {moment} (mara {n})",
+      "other": "Wakati wako wa uaminifu zaidi: {moment} (mara {n})"
+    },
+    "wordLead": "Umesoma Neno",
+    "memoryLead": "Umeliweka Neno moyoni mwako",
+    "chapters(plural, param=n)": {
+      "one": "sura {n}",
+      "other": "sura {n}"
+    },
+    "bibleShare": "{percent} ya Biblia",
+    "wholeBible": "Sawa na Biblia nzima!",
+    "versesKnown(plural, param=n)": {
+      "one": "mstari uliokaririwa",
+      "other": "mistari iliyokaririwa"
+    },
+    "versesLearning(plural, param=n)": {
+      "one": "mstari unaokaririwa sasa",
+      "other": "mistari inayokaririwa sasa"
+    },
+    "fastLead": "Umefunga",
+    "fastDays(plural, param=n)": {
+      "one": "siku {n}",
+      "other": "siku {n}"
+    },
+    "fastText": "za mfungo mbele za Bwana",
+    "fullFasts(plural, param=n)": {
+      "one": "siku ya mfungo kamili",
+      "other": "siku za mfungo kamili"
+    },
+    "partialFasts(plural, param=n)": {
+      "one": "siku ya mfungo wa sehemu",
+      "other": "siku za mfungo wa sehemu"
+    },
+    "goalsLead": "Malengo yako",
+    "goalsReached": "yamefikiwa kwa wastani",
+    "bestMonth": "Mwezi wako bora: {month} · {percent}",
+    "yearWordLead": "Neno lako la mwaka",
+    "yearWords": {
+      "faithfulness": "Uaminifu",
+      "prayer": "Maombi",
+      "word": "Neno",
+      "consecration": "Kujitoa wakfu",
+      "perseverance": "Uvumilivu",
+      "beginning": "Mwanzo mpya"
+    },
+    "yearWordGoals": "{percent} ya malengo yako yamefikiwa",
+    "summaryTitle": "Mwaka wangu na Mungu",
+    "statDays": "siku zilizojazwa",
+    "statStreak(plural, param=n)": {
+      "one": "siku mfululizo, rekodi yako",
+      "other": "siku mfululizo, rekodi yako"
+    },
+    "statRetreats(plural, param=n)": {
+      "one": "mafungo",
+      "other": "mafungo"
+    },
+    "statPrayer": "za maombi ya faragha",
+    "statChapters(plural, param=n)": {
+      "one": "sura iliyosomwa",
+      "other": "sura zilizosomwa"
+    },
+    "statFasts(plural, param=n)": {
+      "one": "siku ya mfungo",
+      "other": "siku za mfungo"
+    },
+    "statGoals": "ya malengo",
+    "emptyText": "Jaza ripoti yako kila siku: mwaka wako utaandikwa hapa.",
+    "share": "Shiriki mwaka wangu",
+    "homeText": "Uaminifu wako, maombi yako, Neno: tazama tena yote uliyoishi pamoja na Mungu mwaka {year}.",
+    "open": "Tazama mwaka wangu",
+    "notificationTitle": "Mwaka wako na Mungu uko tayari",
+    "notificationBody": "Tazama tena yote uliyoishi pamoja na Bwana mwaka {year}, na uyashiriki.",
+    "channel": "Mwaka wako na Mungu",
+    "moreTitle": "Mwaka wangu na Mungu",
+    "moreSoFar": "{year} hadi sasa",
+    "moreDone": "Mwaka mzima wa {year}"
+  },
+  "seekFirst": {
+    "title": "Mtafute Mungu kwanza",
+    "verse": "Bali utafuteni kwanza ufalme wake, na haki yake; na hayo yote mtaongezewa.",
+    "verseRef": "Mathayo 6:33",
+    "intro": "Kila siku, programu unazochagua zinabaki zimefungwa hadi ripoti yako ihifadhiwe. Anza siku yako na Mungu, mengine yatafuata.",
+    "enable": "Washa",
+    "apps": "Programu za kubaki zimefungwa",
+    "appsNone": "Hakuna programu iliyochaguliwa",
+    "appCount(plural, param=n)": {
+      "one": "programu {n}",
+      "other": "programu {n}"
+    },
+    "categoryCount(plural, param=n)": {
+      "one": "aina {n}",
+      "other": "aina {n}"
+    },
+    "siteCount(plural, param=n)": {
+      "one": "tovuti {n}",
+      "other": "tovuti {n}"
+    },
+    "start": "Zimefungwa kuanzia",
+    "pauses": "Mapumziko ya dakika 5",
+    "pausesText": "Mara 3 kwa siku, kwa dharura",
+    "pausesLeft(plural, param=n)": {
+      "zero": "Hakuna pumziko tena leo",
+      "one": "Pumziko {n} limebaki leo",
+      "other": "Mapumziko {n} yamebaki leo"
+    },
+    "todayOpen": "Leo, programu zako ziko wazi: umemtafuta Mungu kwanza.",
+    "todayLocked": "Programu zako zinabaki zimefungwa hadi ripoti yako ya leo.",
+    "todayBefore": "Programu zako zitafungwa saa {time} kama ripoti yako bado haijahifadhiwa.",
+    "fillReport": "Jaza ripoti yangu",
+    "denied": "Bila ruhusa ya Muda wa Skrini, CMFI Connect haiwezi kufunga programu. Unaweza kuiruhusu katika Mipangilio › Muda wa Skrini.",
+    "noApps": "Chagua angalau programu moja ya kubaki imefungwa.",
+    "unsupported": "Hivi karibuni kwenye simu hii.",
+    "moreOn": "Kuanzia {time}, hadi ripoti yako",
+    "moreOff": "Funga programu hadi ripoti yako ijazwe",
+    "privacy": "CMFI Connect haioni kamwe programu unazochagua: iPhone yako inazitunza yenyewe.",
+    "shield": {
+      "title": "Mtafute Mungu kwanza",
+      "subtitle": "{app} inabaki imefungwa hadi ripoti yako ya leo.",
+      "thisApp": "Programu hii",
+      "fill": "Jaza ripoti yangu",
+      "pause": "Pumziko la dakika 5 ({n}/3)",
+      "notificationTitle": "Mtafute Mungu kwanza",
+      "notificationBody": "Gusa hapa ili kujaza ripoti yako.",
+      "serviceBody": "Programu zako zinafungwa kila siku hadi ripoti yako."
+    },
+    "permissionsAndroid": "Ili kufunga programu zako, CMFI Connect inahitaji ruhusa mbili, za kuwasha katika mipangilio itakayofunguka: « Ufikiaji wa data ya matumizi » (kujua programu iliyo wazi) na « Onyesha juu ya programu zingine » (kuonyesha skrini ya Mtafute Mungu kwanza). Hakuna kinachotoka kwenye simu yako.",
+    "permissionsContinue": "Endelea",
+    "deniedAndroid": "Bila ruhusa hizi mbili, CMFI Connect haiwezi kufunga programu. Unaweza kuziwasha katika Mipangilio › Programu › Ufikiaji maalum.",
+    "privacyAndroid": "Programu unazochagua zinabaki kwenye simu yako: CMFI Connect haizitumi kamwe."
+  },
+  "documents": {
+    "title": "Hati zetu",
+    "subtitle": "Mafundisho, kanuni, fomu…",
+    "moreSubtitle": "Maktaba ya jumuiya",
+    "search": "Tafuta hati",
+    "all": "Zote",
+    "empty": "Bado hakuna hati. Hati zitakazochapishwa na jumuiya zitaonekana hapa.",
+    "none": "Hakuna hati inayolingana na utafutaji wako.",
+    "sizeKb": "KB {n}",
+    "sizeMb": "MB {n}",
+    "pdf": "PDF",
+    "word": "Word",
+    "open": "Fungua hati",
+    "download": "Pakua",
+    "share": "Shiriki",
+    "count(plural, param=n)": {
+      "one": "hati {n}",
+      "other": "hati {n}"
+    },
+    "more": "Ona zaidi",
+    "admin": {
+      "title": "Simamia hati",
+      "manage": "Simamia hati",
+      "create": "Hati mpya",
+      "edit": "Hariri hati",
+      "empty": "Bado hakuna hati. Gusa « Hati mpya » ili kuchapisha moja.",
+      "file": "Faili",
+      "pickFile": "Chagua PDF au Word",
+      "fileHint": "Kutoka Faili au simu yako · MB 10 zaidi",
+      "replace": "Badilisha",
+      "uploading": "Inatuma faili…",
+      "tooLarge": "Faili hili ni kubwa mno (MB 10 zaidi).",
+      "fileRequired": "Chagua faili la hati.",
+      "general": "Hati",
+      "titleField": "Kichwa",
+      "titleHint": "Mf.: Kanuni za ndani",
+      "titleRequired": "Ipe hati kichwa.",
+      "description": "Maelezo (si lazima)",
+      "category": "Aina",
+      "noCategory": "Hakuna",
+      "newCategory": "Aina mpya",
+      "newCategoryHint": "Jina la aina",
+      "visibility": "Uchapishaji",
+      "published": "Chapisha sasa",
+      "publishedHint": "Washirika wanaiona katika Hati zetu.",
+      "notify": "Wajulishe washirika",
+      "notifyHint": "Arifa moja wakati wa uchapishaji wa kwanza.",
+      "draft": "Rasimu",
+      "saved": "Hati imehifadhiwa",
+      "deleted": "Hati imefutwa",
+      "delete": "Futa",
+      "deleteTitle": "Futa hati hii?",
+      "deleteText": "Itatoweka kwa washirika wote. Kitendo hiki ni cha kudumu."
+    }
+  },
+  "biblePlan": {
+    "title": "Mpango wa kusoma",
+    "duration": "Muda",
+    "months3": "Miezi 3",
+    "months6": "Miezi 6",
+    "year": "Mwaka 1",
+    "custom": "Mwingine",
+    "unitMonths(plural, param=n)": {
+      "one": "mwezi",
+      "other": "miezi"
+    },
+    "unitYear": "mwaka",
+    "days(plural, param=n)": {
+      "one": "siku {n}",
+      "other": "siku {n}"
+    },
+    "scope": "Unachosoma",
+    "scopes(map)": {
+      "bible": "Biblia nzima",
+      "newTestament": "Agano Jipya",
+      "oldTestament": "Agano la Kale",
+      "psalmsProverbs": "Zaburi na Mithali"
+    },
+    "chaptersShort(plural, param=n)": {
+      "one": "sura {n}",
+      "other": "sura {n}"
+    },
+    "oldTestament": "Agano la Kale",
+    "newTestament": "Agano Jipya",
+    "order": "Mpangilio",
+    "orders(map)": {
+      "canonical": "Kitabu baada ya kitabu",
+      "parallel": "AK + AJ kila siku"
+    },
+    "reminder": "Kikumbusho kila siku",
+    "reminderAt": "Saa ya kikumbusho",
+    "summary": "Sura {chapters} kwa siku {days}, takriban {perDay} kwa siku",
+    "chapterCount(plural, param=n)": {
+      "one": "sura {n}",
+      "other": "sura {n}"
+    },
+    "inDays": "kwa {days}",
+    "perDayAbout": "takriban {perDay} kwa siku",
+    "customDays": "Idadi ya siku",
+    "customDaysHint": "Kuanzia siku 1 hadi 730",
+    "endsOn": "Unaisha {date}",
+    "startsOn": "Mpango unaanza {date}.",
+    "start": "Anza mpango",
+    "dayOf": "Siku {day} kati ya {total}",
+    "today": "Somo la leo",
+    "todayDone": "Somo la leo limekamilika. Hongera!",
+    "read": "Soma",
+    "behind(plural, param=n)": {
+      "one": "Umechelewa siku {n}",
+      "other": "Umechelewa siku {n}"
+    },
+    "catchUp": "Gusa hapa kuona sura za kufidia.",
+    "catchUpShort": "fidia",
+    "chaptersRead": "Sura {read} kati ya {total}",
+    "late": "Zimechelewa",
+    "upcoming": "Zijazo",
+    "dayNumber": "Siku {n}",
+    "finished": "Mpango umekamilika! Umesoma yote.",
+    "stop": "Simamisha mpango",
+    "stopTitle": "Simamisha mpango huu?",
+    "stopText": "Maendeleo yako katika mpango huu yatafutwa. Sura zilizohesabiwa katika ripoti zako zinabaki humo.",
+    "reminderTitle": "Somo lako la leo",
+    "reminderChannel": "Mpango wa kusoma",
+    "homeTitle": "Somo la leo",
+    "check": "Weka alama {chapter} kuwa imesomwa",
+    "uncheck": "{chapter}: imesomwa",
+    "listen": "Sikiliza somo la leo"
+  },
+  "teachings": {
+    "title": "Mafundisho",
+    "subtitle": "Sikiliza Neno, popote ulipo",
+    "search": "Tafuta ujumbe, mhubiri…",
+    "all": "Yote",
+    "downloadedChip": "Zilizopakuliwa",
+    "count(plural, param=n)": {
+      "one": "ujumbe {n}",
+      "other": "jumbe {n}"
+    },
+    "empty": "Bado hakuna mafundisho.",
+    "none": "Hakuna fundisho linalolingana.",
+    "noneDownloaded": "Hakuna ujumbe uliopakuliwa. Gusa wingu la ujumbe ili kuusikiliza bila mtandao.",
+    "more": "Ona zaidi",
+    "offline": "Bila mtandao: hizi ndizo jumbe zilizohifadhiwa kwenye simu yako.",
+    "play": "Sikiliza",
+    "pause": "Sitisha",
+    "heard": "Umesikiliza",
+    "download": "Pakua ili kusikiliza bila mtandao",
+    "downloaded": "Umehifadhiwa kwenye simu yako",
+    "removed": "Umeondolewa kwenye simu",
+    "cancelDownload": "Simamisha upakuaji",
+    "removeDownload": "Ondoa kwenye simu",
+    "share": "Shiriki",
+    "back15": "Rudi nyuma sekunde 15",
+    "forward15": "Songa mbele sekunde 15",
+    "speed": "Kasi {speed}",
+    "recordedOn": "Ujumbe wa {date}",
+    "moreSubtitle": "Mahubiri na mafundisho ya kusikiliza",
+    "closePlayer": "Funga kicheza sauti",
+    "downloadPremium": "Pakua ukiwa na Premium",
+    "filters": "Vichujio",
+    "filtersTitle": "Chuja orodha",
+    "speakerLabel": "Mhubiri",
+    "allSpeakers": "Wahubiri wote",
+    "yearLabel": "Mwaka",
+    "allYears": "Miaka yote",
+    "editionLabel": "Toleo",
+    "allEditions": "Matoleo yote",
+    "dayLabel": "Siku",
+    "allDays": "Siku zote",
+    "dayChip(n)": "Siku {n}",
+    "clearFilters": "Futa vyote",
+    "showResults": "Onyesha",
+    "dayMessage": "Siku {day}, ujumbe {n}",
+    "minutes": "dak {n}",
+    "hoursMinutes": "saa {h} dak {m}",
+    "left": "Imebaki {time}",
+    "fresh": "Mpya",
+    "nowPlaying": "Inachezwa",
+    "resume": "Endelea",
+    "editions": "Matoleo",
+    "allOfCategory": "Jumbe zote",
+    "backToShelves": "Rudi kwenye sehemu za {name}",
+    "shelvesCount(plural, param=n)": {
+      "one": "sehemu {n}",
+      "other": "sehemu {n}"
+    },
+    "editionsCount(plural, param=n)": {
+      "one": "toleo {n}",
+      "other": "matoleo {n}"
+    },
+    "allOfShelves(plural, param=n)": {
+      "one": "Tazama ujumbe wa {name}",
+      "other": "Tazama jumbe {n} za {name}"
+    },
+    "outsideEdition(plural, param=n)": {
+      "one": "Ujumbe 1 mwingine, nje ya toleo hili",
+      "other": "Jumbe {n} zingine, nje ya toleo hili"
+    },
+    "batchDownload(plural, param=n)": {
+      "one": "Pakua ujumbe huu",
+      "other": "Pakua jumbe {n}"
+    },
+    "batchRest(plural, param=n)": {
+      "one": "Pakua ujumbe uliokosekana",
+      "other": "Pakua jumbe {n} zilizokosekana"
+    },
+    "batchTitle": "Hifadhi kwenye simu yako?",
+    "batchText(plural, param=n)": {
+      "one": "Ujumbe 1, {size}, wa kusikiliza bila mtandao. Ni bora kutumia Wi-Fi.",
+      "other": "Jumbe {n}, {size}, za kusikiliza bila mtandao. Ni bora kutumia Wi-Fi: zinapakuliwa moja baada ya nyingine."
+    },
+    "batchConfirm": "Pakua",
+    "batchProgress(plural, param=total)": {
+      "one": "Inapakua: {done} kati ya {total}",
+      "other": "Inapakua: {done} kati ya {total}"
+    },
+    "batchStop": "Simamisha",
+    "batchKept(plural, param=n)": {
+      "one": "Ujumbe huu uko kwenye simu yako",
+      "other": "Jumbe {n} ziko kwenye simu yako"
+    },
+    "batchRemove": "Ondoa",
+    "batchShort": "Pakua",
+    "batchShortProgress": "{done} / {total}",
+    "batchOffline": "Bila mtandao",
+    "batchBusy": "Upakuaji mwingine unaendelea",
+    "batchRemoveTitle": "Ondoa jumbe hizi kwenye simu?",
+    "batchRemoveText(plural, param=n)": {
+      "one": "Hautasikilizwa tena bila mtandao. Utaweza kuupakua tena.",
+      "other": "Jumbe {n} hazitasikilizwa tena bila mtandao. Utaweza kuzipakua tena."
+    },
+    "sizeMb": "MB {n}",
+    "sizeGb": "GB {n}",
+    "daysCount(plural, param=n)": {
+      "one": "siku {n}",
+      "other": "siku {n}"
+    },
+    "andOthers(plural, param=n)": {
+      "one": "{name} na mwingine 1",
+      "other": "{name} na wengine {n}"
+    },
+    "showCount(plural, param=n)": {
+      "one": "Onyesha ujumbe {n}",
+      "other": "Onyesha jumbe {n}"
+    },
+    "searchOpen": "Tafuta",
+    "searchClose": "Funga utafutaji",
+    "dayAll": "Zote",
+    "previousMessage": "Ujumbe uliotangulia",
+    "nextMessage": "Ujumbe unaofuata",
+    "upNext": "Unaofuata",
+    "continuous": "Usikilizaji mfululizo",
+    "sleepTimer": "Kipima muda cha kulala",
+    "sleepIn": "Baada ya dak {n}",
+    "sleepInHour": "Baada ya saa 1",
+    "sleepAtEnd": "Mwishoni mwa ujumbe huu",
+    "sleepOff": "Zima kipima muda",
+    "sleepUntil": "Itasimama saa {time}",
+    "sleepAfterThis": "Itasimama mwishoni mwa ujumbe",
+    "nextUnavailable": "Bila mtandao, unaofuata haupatikani."
+  },
+  "meditation": {
+    "title": "Tafakari ya leo",
+    "history": "Tafakari zangu",
+    "questions": [
+      "Andiko hili linaniambia nini kuhusu Mungu?",
+      "Ahadi, amri, dhambi ya kuacha?",
+      "Ninachoshika kwa ajili ya leo"
+    ],
+    "answerHint": "Jibu lako (si lazima)",
+    "finish": "Maliza tafakari yangu",
+    "done": "Tafakari imefanyika · {time}",
+    "doneShort": "Imefanyika",
+    "undo": "Tendua",
+    "counted": "Imeongezwa kwenye ripoti yako",
+    "kept": "Tafakari imehifadhiwa",
+    "undone": "Imeondolewa kwenye ripoti yako",
+    "empty": "Tafakari zako zitaonekana hapa.",
+    "openInBible": "Fungua kwenye Biblia"
+  },
+  "memorize": {
+    "title": "Kukariri",
+    "subtitle": "Lificha Neno moyoni mwako",
+    "toReview": "Za kurudia",
+    "learning": "Inaendelea",
+    "known": "Inajulikana",
+    "reviewCount(plural, param=n)": {
+      "one": "Rudia mstari {n}",
+      "other": "Rudia mistari {n}"
+    },
+    "nothingDue": "Hakuna cha kurudia leo.",
+    "nextOn": "Marudio yajayo: {date}.",
+    "tomorrow": "kesho",
+    "reminder": "Kikumbusho cha marudio",
+    "reminderAt": "Saa ya kikumbusho",
+    "myVerses": "Mistari yangu",
+    "howToAdd": "Ili kuongeza mmoja: katika Biblia, gusa mstari kisha ubongo kwenye upau.",
+    "empty": "Bado hakuna mstari wa kukariri.",
+    "openBible": "Fungua Biblia",
+    "late": "Imechelewa",
+    "today": "Leo",
+    "dueIn(plural, param=n)": {
+      "one": "Baada ya siku {n}",
+      "other": "Baada ya siku {n}"
+    },
+    "stages(map)": {
+      "fresh": "Mpya",
+      "learning": "Inaendelea",
+      "known": "Inajulikana"
+    },
+    "stats": "{stage} · umesahaulika mara {lapses}",
+    "reviewNow": "Rudia sasa",
+    "remove": "Ondoa",
+    "removeTitle": "Ondoa mstari huu?",
+    "removeText": "Maendeleo yake yatafutwa.",
+    "removed": "Mstari umeondolewa",
+    "progress": "{done} / {total}",
+    "show": "Ona mstari",
+    "hints(map)": {
+      "full": "Maandishi",
+      "gaps": "Mapengo",
+      "initials": "Herufi za kwanza",
+      "none": "Hakuna"
+    },
+    "recite": "Kariri mstari kwa sauti, kisha hakiki.",
+    "grades(map)": {
+      "again": "Tena",
+      "hard": "Ngumu",
+      "good": "Vizuri",
+      "easy": "Rahisi"
+    },
+    "now": "Sasa hivi",
+    "later(plural, param=n)": {
+      "one": "siku {n}",
+      "other": "siku {n}"
+    },
+    "doneTitle": "Marudio yamekamilika!",
+    "doneText(plural, param=n)": {
+      "one": "Umerudia mstari {n}. Neno na likae ndani yako!",
+      "other": "Umerudia mistari {n}. Neno na likae ndani yako!"
+    },
+    "back": "Rudi",
+    "reminderTitle": "Mistari yako ya kurudia",
+    "reminderBody(plural, param=n)": {
+      "one": "Mstari {n} unakusubiri leo.",
+      "other": "Mistari {n} inakusubiri leo."
+    },
+    "reminderChannel": "Kukariri",
+    "homeTitle": "Mistari ya kurudia",
+    "homeText(plural, param=n)": {
+      "one": "Mstari {n} unakusubiri",
+      "other": "Mistari {n} inakusubiri"
+    },
+    "menu": "Kariri mistari",
+    "memorize": "Kariri",
+    "added": "Umeongezwa kwenye mistari yako ya kukariri",
+    "already": "Kifungu hiki tayari kiko kwenye mistari yako"
+  },
+  "souls": {
+    "title": "Ufuatiliaji wa roho",
+    "subtitle": "« Mwenye hekima huvuta roho za watu. » Mithali 11:30",
+    "search": "Tafuta mtu…",
+    "people": "Watu",
+    "received": "Wamempokea Yesu",
+    "toContact": "Wa kuwasiliana tena",
+    "all": "Wote",
+    "stages(map)": {
+      "met": "Amekutana naye",
+      "interested": "Ana hamu",
+      "received": "Amempokea Yesu",
+      "followUp": "Anaimarishwa",
+      "church": "Anakuja kanisani",
+      "baptized": "Amebatizwa"
+    },
+    "contactSection": "Wa kuwasiliana tena",
+    "everyone": "Watu wote",
+    "contactToday": "Wa kuwasiliana tena leo",
+    "contactLate(plural, param=n)": {
+      "one": "Amechelewa siku {n}",
+      "other": "Amechelewa siku {n}"
+    },
+    "contactOn": "Mawasiliano yajayo tarehe {date}",
+    "empty": "Andika hapa watu unaowahubiria Injili: waombee na uwafuatilie hadi kanisani.",
+    "none": "Hakuna anayelingana.",
+    "add": "Ongeza",
+    "addTitle": "Mtu mpya",
+    "editTitle": "Hariri",
+    "name": "Jina",
+    "nameRequired": "Andika jina lake.",
+    "phone": "Simu",
+    "place": "Mahali mlipokutana",
+    "metOn": "Mlikutana tarehe",
+    "stage": "Mtu huyu yuko hatua gani?",
+    "firstNote": "Dokezo (si lazima)",
+    "noteHint": "Yaliyosemwa, hoja zake za maombi…",
+    "save": "Hifadhi",
+    "saved": "Imehifadhiwa",
+    "call": "Piga simu",
+    "whatsApp": "WhatsApp",
+    "sms": "SMS",
+    "edit": "Hariri",
+    "delete": "Futa",
+    "deleteTitle": "Ungependa kumfuta {name}?",
+    "deleteText": "Madokezo yake yatafutwa.",
+    "deleted": "Imefutwa",
+    "nextContact": "Mawasiliano yajayo",
+    "plan": "Weka kikumbusho",
+    "change": "Badilisha tarehe",
+    "clear": "Ondoa kikumbusho",
+    "noContact": "Hakuna kikumbusho kilichowekwa",
+    "metAt": "Mlikutana tarehe {date}",
+    "notes": "Madokezo",
+    "addNote": "Ongeza dokezo",
+    "noNotes": "Bado hakuna dokezo.",
+    "deleteNote": "Futa dokezo",
+    "export": "Hamisha (jedwali)",
+    "csv": {
+      "name": "Jina",
+      "phone": "Simu",
+      "place": "Mahali",
+      "metOn": "Tarehe ya kukutana",
+      "stage": "Hatua",
+      "next": "Mawasiliano yajayo",
+      "notes": "Madokezo"
+    },
+    "lock": "Funga kwa {method}",
+    "lockedTitle": "Ufuatiliaji wako wa roho umefungwa",
+    "unlock": "Fungua",
+    "unlockReason": "Fungua ufuatiliaji wako wa roho",
+    "privacy": "Taarifa hizi zinahifadhiwa kwenye akaunti yako, kwa ajili yako peke yako: hakuna mtu mwingine anayeziona, hata viongozi wako wa kiroho.",
+    "reminderTitle": "Ufuatiliaji wa roho",
+    "reminderBody(plural, param=n)": {
+      "one": "Mtu {n} wa kuwasiliana naye tena leo.",
+      "other": "Watu {n} wa kuwasiliana nao tena leo."
+    },
+    "reminderChannel": "Ufuatiliaji wa roho",
+    "moreSubtitle": "Watu unaowahubiria Injili",
+    "prayToday": "Leo, mwombee",
+    "prayerReminder": "Nikumbushe kila asubuhi",
+    "prayerReminderAt": "Saa ya kikumbusho cha maombi",
+    "prayerTitle": "Iombee roho moja",
+    "prayerBody": "Chukua muda kumwombea mtu wa leo.",
+    "prayerChannel": "Maombi kwa ajili ya roho za watu"
+  },
+  "finances": {
+    "reminderTitle": "Tathmini yako ya fedha",
+    "reminderBody": "Mwezi unaisha: chukua dakika mbili kuutathmini mbele za Mungu.",
+    "reminderChannel": "Tathmini ya fedha ya kila mwezi",
+    "title": "Fedha zangu",
+    "moreSubtitle": "Zaka, bajeti, akiba na madeni",
+    "stepOf": "Hatua {n} kati ya {total}",
+    "next": "Endelea",
+    "commit": "Najitoa",
+    "committed": "Ahadi zako zimehifadhiwa. Mungu akutie nguvu!",
+    "stepGive": "Kumtolea Mungu",
+    "giveIntro": "Ninamrudishia Mungu kilicho chake, kutoka kwa mapato yangu yote.",
+    "tithe": "Natoa zaka",
+    "titheHint": "10% ya mapato yangu yote",
+    "offering": "Naongeza sadaka",
+    "offeringHint": "Zaidi ya zaka, kama Mungu anavyoniwekea moyoni",
+    "verseGive": "“Leteni zaka kamili ghalani… mkanijaribu kwa njia hiyo, asema BWANA wa majeshi.”",
+    "verseGiveRef": "Malaki 3:10",
+    "stepSave": "Akiba",
+    "saveIntro": "Ninaweka kando sehemu ya kila pato.",
+    "hasSavings": "Tayari nina akiba",
+    "savingsStart": "Kiasi kilichowekwa akiba leo",
+    "savingsTarget": "Sehemu ya mapato yangu ya kuweka akiba",
+    "noTarget": "Bado",
+    "verseSave": "“Kuna akiba ya thamani na mafuta katika makao ya mwenye hekima; bali mpumbavu huvitumia vyote.”",
+    "verseSaveRef": "Mithali 21:20",
+    "stepDebts": "Madeni",
+    "debtsIntro": "Ninatoka kwenye madeni, moja baada ya jingine, dogo kwanza.",
+    "inDebt": "Nina madeni sasa hivi",
+    "verseDebts": "“Msiwiwe na mtu cho chote, isipokuwa kupendana.”",
+    "verseDebtsRef": "Warumi 13:8",
+    "stepBudget": "Bajeti na sarafu",
+    "budgetIntro": "Kila mwezi, napanga nitakachotumia, bahasha kwa bahasha.",
+    "budget": "Ninaweka bajeti kila mwezi",
+    "currency": "Sarafu",
+    "currencyHint": "Haiwezi kubadilishwa tena ukishaandika kiasi chako cha kwanza.",
+    "invalidAmount": "Weka kiasi sahihi.",
+    "envelopes": {
+      "housing": "Makazi",
+      "food": "Chakula",
+      "transport": "Usafiri",
+      "health": "Afya",
+      "family": "Familia",
+      "education": "Elimu",
+      "other": "Mengineyo",
+      "utilities": "Bili",
+      "leisure": "Matembezi"
+    },
+    "percent": "{n}%",
+    "income": "Mapato",
+    "titheDue": "Zaka ya kutoa mwezi huu",
+    "titheAhead": "Zaka: umetangulia",
+    "titheGiven": "Zaka iliyotolewa",
+    "offeringGiven": "Sadaka",
+    "faithful": "Mwaminifu katika zaka",
+    "left": "Imebaki {amount}",
+    "over": "Umezidi kwa {amount}",
+    "plannedTitle": "Kilichopangwa kwa “{name}”",
+    "plannedLabel": "Kiasi kilichopangwa mwezi huu",
+    "addEnvelope": "Ongeza bahasha",
+    "envelopeName": "Jina la bahasha",
+    "savingsTitle": "Akiba",
+    "savedThisMonth": "{percent} ya mapato yako mwezi huu",
+    "savingsGoal": "Lengo: {percent}",
+    "savingsBalance": "Jumla ya akiba",
+    "entriesTitle": "Maingizo",
+    "noEntries": "Hakuna maingizo mwezi huu. Gusa + kuandika pato, zaka au matumizi.",
+    "addEntry": "Andika ingizo",
+    "editEntry": "Hariri ingizo",
+    "amount": "Kiasi",
+    "day": "Siku",
+    "envelope": "Bahasha",
+    "note": "Maelezo (si lazima)",
+    "deleteEntry": "Futa",
+    "deleteConfirm": "Futa ingizo hili?",
+    "deleted": "Ingizo limefutwa",
+    "added": "Limeandikwa!",
+    "hide": "Ficha viasi",
+    "show": "Onyesha viasi",
+    "lock": "Funga kwa {method}",
+    "lockedTitle": "Fedha zako zimefungwa",
+    "unlock": "Fungua",
+    "unlockReason": "Fungua fedha zako",
+    "reminder": "Kikumbusho cha tathmini ya mwisho wa mwezi",
+    "commitments": "Ahadi zangu",
+    "previousMonth": "Mwezi uliopita",
+    "nextMonth": "Mwezi ujao",
+    "noEnvelope": "Ongeza bahasha kwanza.",
+    "kinds": {
+      "income": "Pato",
+      "tithe": "Zaka",
+      "offering": "Sadaka",
+      "expense": "Matumizi",
+      "saving": "Akiba",
+      "withdrawal": "Kutoa akiba"
+    },
+    "debtsTitle": "Madeni",
+    "debtsLeft": "Kiasi kilichobaki kulipa",
+    "nextDebt": "Unaofuata kulipa: {name}",
+    "noDebts": "Hakuna deni lililoandikwa. Mungu akulinde huru!",
+    "addDebt": "Ongeza deni",
+    "editDebt": "Hariri deni",
+    "creditor": "Unadaiwa na",
+    "debtAmount": "Kiasi kilichokopwa",
+    "startedOn": "Tangu",
+    "dueOn": "Lipa kabla ya",
+    "noDueOn": "Hakuna tarehe",
+    "debtNote": "Maelezo (si lazima)",
+    "deleteDebt": "Futa deni",
+    "deleteDebtConfirm": "Futa deni hili na malipo yake?",
+    "debtSaved": "Deni limehifadhiwa",
+    "pay": "Andika malipo",
+    "payTitle": "Malipo kwa {name}",
+    "payLabel": "Kiasi kilicholipwa",
+    "paid": "{paid} kimelipwa kati ya {amount}",
+    "debtLeft": "Imebaki {amount}",
+    "dueBy": "Kabla ya {date}",
+    "closedDebts": "Yaliyolipwa ({n})",
+    "debtClosed": "Deni limelipwa! Utukufu kwa Mungu 🎉",
+    "tooLarge": "Hiyo ni zaidi ya kilichobaki kulipa.",
+    "stepsTitle": "Hatua 6 za kutoka kwenye madeni",
+    "stepsDone(plural, param=n)": {
+      "one": "Hatua {n} kati ya 6",
+      "other": "Hatua {n} kati ya 6"
+    },
+    "debtSteps": {
+      "list": "Orodhesha madeni yangu yote",
+      "pray": "Omba juu ya kila moja",
+      "repent": "Tubu kwa kilichonifikisha hapo",
+      "means": "Omba njia za kulipa",
+      "plan": "Panga malipo",
+      "repay": "Lipa deni moja baada ya jingine"
+    },
+    "flowTitle": "Pesa zinazoingia na kutoka",
+    "flowIn": "Zinazoingia",
+    "flowOut": "Zinazotoka",
+    "flowGiven": "Zilizotolewa kwa Mungu",
+    "flowSpent": "Zilizotumika",
+    "flowSaved": "Zilizowekwa kando",
+    "flowBalance": "Zilizobaki mwezi huu",
+    "flowOver": "Zimetoka zaidi ya zilizoingia mwezi huu.",
+    "flowPlanned": "kati ya {amount} zilizopangwa",
+    "flowPlanHint": "Mpango wako unatenga viasi lakini haurekodi chochote: gusa mstari wa “Mpango wangu wa mwezi” ili kuandika ulichotoa, ulichotumia au ulichoweka akiba.",
+    "flowTrend": "Miezi ya karibuni",
+    "flowColumn": "{month}: zilizoingia {incoming}, zilizotoka {outgoing}",
+    "titheDoneTitle": "Zaka yote imetolewa!",
+    "amen": "Amina",
+    "report": {
+      "title": "Muhtasari wa {month}",
+      "textTitle": "Muhtasari wa fedha zangu · {month}",
+      "line": "{label}: {value}",
+      "given": "Zilizotolewa kwa Mungu",
+      "faithful": "Mwaminifu katika zaka",
+      "offering": "Sadaka",
+      "savings": "Akiba",
+      "debts": "Madeni",
+      "budget": "Bajeti imefuatwa",
+      "yes": "ndiyo",
+      "no": "hapana",
+      "noIncome": "hakuna pato",
+      "noBudget": "hakuna bajeti",
+      "savedYes": "ndiyo ({percent})",
+      "debtsDown": "yanapungua",
+      "debtsSame": "hakuna malipo mwezi huu",
+      "noDebt": "hakuna deni",
+      "income": "Mapato",
+      "tithe": "Zaka",
+      "saved": "Akiba",
+      "withAmounts": "Jumuisha viasi",
+      "withAmountsHint": "Ikizimwa, asilimia na ndiyo au hapana pekee ndizo zinashirikiwa.",
+      "share": "Shiriki",
+      "asImage": "Kama picha",
+      "asText": "Kama maandishi",
+      "brand": "CMFI Connect · Fedha zangu",
+      "closed(plural, param=n)": {
+        "one": "{n} limelipwa",
+        "other": "{n} yamelipwa"
+      }
+    },
+    "seeReport": "Ona muhtasari wa mwezi",
+    "wisdom": {
+      "title": "Hekima ya kifedha",
+      "intro": "Kanuni zilizothibitishwa, kutoka kwenye Biblia na waandishi mashuhuri, kwa maneno yetu wenyewe: kutoa kwa uaminifu, kuweka akiba, kutoka kwenye madeni na kusimamia vizuri.",
+      "today": "Kanuni ya siku",
+      "todayLine": "Leo: {title}",
+      "themes": {
+        "all": "Zote",
+        "heart": "Moyo",
+        "give": "Kutoa",
+        "save": "Akiba",
+        "spend": "Matumizi",
+        "debt": "Madeni"
+      },
+      "inspiredBy": "Imetokana na {author}",
+      "inApp": "Kwenye programu",
+      "source": "Mistari: Swahili Union Version",
+      "titles": [
+        "Kila kitu ni cha Mungu",
+        "Mungu kwanza",
+        "Toa kwa furaha",
+        "Weka kando mara baada ya Mungu",
+        "Akiba ya dharura",
+        "Vidogo huongezeka",
+        "Kila shilingi na kazi yake",
+        "Ishi chini ya uwezo wako",
+        "Hakuna deni jipya",
+        "Mpira wa theluji",
+        "Kuridhika",
+        "Pata, weka akiba, toa"
+      ],
+      "texts": [
+        "Pesa zako si mali yako; wewe ni msimamizi wake. Unachopata umekabidhiwa na Mungu, na kila matumizi ni uamuzi unaofanywa kwa jina lake. Kuzisimamia kwa uangalifu tayari ni ibada.",
+        "Siku pato linapoingia, weka zaka kando kwanza, kabla ya kodi ya nyumba, kabla ya manunuzi. Tunachotoa kwanza kinaonyesha tunayemtumaini; tunachotoa kutoka kwenye mabaki mara nyingi huishia kukosekana.",
+        "Mungu anatazama moyo kuliko kiasi. R. G. LeTourneau, mwenye viwanda Mmarekani, aliishia kutoa 90% ya mapato yake; alipenda kusema kwamba sepetu ya Mungu ni kubwa kuliko yake. Toa kwa ukarimu, kama unavyopanda mbegu.",
+        "Siri ya kwanza ya kitabu The Richest Man in Babylon: sehemu ya kila unachopata lazima ibaki kwako. Baada ya Mungu, weka kando sehemu maalum ya kila pato kabla ya kutumia. Kilichobaki hutumika; kilichowekwa kando hukua.",
+        "Gari kuharibika, ugonjwa, msiba: yasiyotarajiwa huja kila mara. Kidogo kidogo, weka kando matumizi ya mwezi mmoja, kisha ya miezi mitatu. Ukiwa na akiba hii, yasiyotarajiwa hayageuki tena kuwa deni.",
+        "“Jihadhari na matumizi madogo; tundu dogo huzamisha meli kubwa,” aliandika Benjamin Franklin. Kahawa kila siku, usajili usio na faida… na, kinyume chake, kiasi kidogo kinachowekwa kando kila wiki. Vyote viwili huongezeka.",
+        "Kabla mwezi haujaanza, ipe kila shilingi kazi yake: zaka, akiba, makazi, chakula… mpaka hakuna kinachobaki bila kusudi. Bajeti si gereza: ni uamuzi unaofanywa mapema, kwa akili tulivu.",
+        "Watu wengi wenye uwezo wanaishi kwa urahisi kuliko unavyodhani: wanatumia chini ya wanachopata, kwa muda mrefu, bila kujaribu kuwavutia wengine. Panga maisha yako si kwa kuangalia ya wengine, bali kwa kile ulichopokea.",
+        "Akopaye ni mtumishi wa akopeshaye. Anza kwa kutoongeza deni: hakuna mkopo mpya, hakuna kununua kwa kulipa baadaye. Hutoki shimoni kwa kuchimba zaidi.",
+        "Orodhesha madeni yako kuanzia dogo hadi kubwa. Lipa kiwango cha chini kwa yote, na kilichobaki chote kwa dogo zaidi. Likishalipwa, ongeza ulichokuwa ukilipa kwenye linalofuata: mpira wa theluji unakua, na kila ushindi unatia moyo unaofuata.",
+        "Kuridhika si kuwa na kila kitu, bali kuwa na amani na kile Mungu anachotoa leo. Jeremiah Burroughs alikuita “johari adimu”: kunakuweka huru mbali na manunuzi yanayoahidi furaha na kunakulinda na madeni yanayoiiba.",
+        "John Wesley alifupisha matumizi ya pesa kwa kanuni tatu: pata kadiri uwezavyo, kwa uaminifu; weka akiba kadiri uwezavyo, bila ubadhirifu; toa kadiri uwezavyo. Kazi ya bidii inalisha hizo nyingine mbili."
+      ],
+      "practices": [
+        "Andika kila ingizo: ni ripoti yako ya msimamizi.",
+        "Mara pato linapoandikwa, zaka ya kutoa inaonekana: itoe kabla ya kitu kingine chochote.",
+        "Andika pia sadaka zako: zinahesabiwa kwenye muhtasari wa mwezi wako.",
+        "Weka lengo lako la akiba katika “Ahadi zangu”, na andika kila kiasi kilichowekwa kando kama “Akiba”.",
+        "Fanya akiba hii ya dharura kuwa akiba yako ya kwanza, na uiguse tu kwa dharura halisi (“Kutoa akiba”).",
+        "Angalia “Zilizotumika” katika “Pesa zinazoingia na kutoka”: mistari midogo hufanya jumla kubwa.",
+        "Mwanzoni mwa mwezi, ipe kila bahasha kiasi; mwezi unaofuata unaviendeleza.",
+        "Hakikisha “Zilizobaki mwezi huu” ziko juu ya sifuri.",
+        "Katika “Madeni”, weka alama kwenye hatua ya kwanza kati ya 6: “Orodhesha madeni yangu yote”.",
+        "Katika “Madeni”, dogo zaidi linakuja kwanza: andika kila malipo yako.",
+        "Kabla ya kununua kitu kisicho katika bahasha yoyote, subiri siku moja na uombe.",
+        "Kila mwezi, fungua muhtasari wako: kutoa, kuweka akiba na kutumia viko kwenye ukurasa mmoja."
+      ],
+      "verses": [
+        "“Dunia na vyote viijazavyo ni mali ya BWANA, Ulimwengu nao wanaokaa ndani yake.”",
+        "“Mheshimu BWANA kwa mali yako, Na kwa malimbuko ya mazao yako yote…”",
+        "“Kila mtu na atoe kama alivyokusudia moyoni mwake; si kwa huzuni, wala si kwa lazima; maana Mungu humpenda yeye atoaye kwa moyo wa ukunjufu.”",
+        "“Kuna akiba ya thamani na mafuta katika makao ya mwenye hekima; bali mpumbavu huvitumia vyote.”",
+        "“Chungu ni watu wasio na nguvu, lakini hujiwekea akiba ya chakula wakati wa hari…”",
+        "“Mali iliyopatikana kwa ubatili itapunguka; bali yeye akusanyaye kwa kazi atazidishiwa.”",
+        "“Maana ni nani katika ninyi, akitaka kujenga mnara, asiyeketi kwanza na kuhesabu gharama, kwamba anavyo vya kuumalizia?”",
+        "“Akawaambia, Angalieni, jilindeni na choyo; maana uzima wa mtu haumo katika wingi wa vitu alivyo navyo.”",
+        "“Tajiri humtawala maskini; Naye akopaye ni mtumwa wa akopeshaye.”",
+        "“Mtu mwovu hukopa wala halipi; Bali mwenye haki hufadhili, hukirimu.”",
+        "“Lakini utauwa pamoja na kuridhika ni faida kubwa.”",
+        "“Atendaye kwa mkono mlegevu huwa maskini; Bali mkono wa mwenye bidii hutajirisha.”"
+      ],
+      "refs": [
+        "Zaburi 24:1",
+        "Mithali 3:9",
+        "2 Wakorintho 9:7",
+        "Mithali 21:20",
+        "Mithali 30:25",
+        "Mithali 13:11",
+        "Luka 14:28",
+        "Luka 12:15",
+        "Mithali 22:7",
+        "Zaburi 37:21",
+        "1 Timotheo 6:6",
+        "Mithali 10:4"
+      ]
+    },
+    "categories": {
+      "housing": "Makazi",
+      "food": "Chakula",
+      "transport": "Usafiri",
+      "utilities": "Bili",
+      "health": "Afya",
+      "education": "Elimu na watoto",
+      "family": "Familia na msaada",
+      "clothing": "Mavazi",
+      "leisure": "Matembezi na burudani",
+      "other": "Mengineyo"
+    },
+    "plan": {
+      "title": "Mpango wangu wa mwezi",
+      "noIncome": "Andika mapato yako: mpango wako utajijaza wenyewe.",
+      "fixed": "kiasi maalum",
+      "toGive": "Ya kutoa: {amount}",
+      "given": "Imetolewa",
+      "carried": "{amount} kati yake kimehamishwa",
+      "toSave": "Ya kuweka kando: {amount}",
+      "saved": "Imewekwa kando",
+      "choosePercent": "Chagua asilimia",
+      "nothingPlanned": "Hakuna kilichopangwa mwezi huu",
+      "paid": "Imelipwa",
+      "unassigned": "Bila mgao",
+      "overIncome": "Umepanga {amount} zaidi ya mapato yako.",
+      "advised": "Mpango unaoshauriwa",
+      "aboveBenchmark": "Juu ya kipimo",
+      "titheToGive": "Ya kutoa mwezi huu",
+      "planned": "Iliyopangwa",
+      "spent": "Iliyotumika",
+      "left": "Iliyobaki",
+      "note": "Andika {amount}",
+      "noteAmount": "Andika kiasi",
+      "editEnvelope": "Hariri bahasha",
+      "changePercent": "Badilisha asilimia",
+      "changeMonth": "Badilisha kiasi cha mwezi huu",
+      "backToAuto": "Rudi kwenye kiasi cha kiotomatiki",
+      "adjustedHint": "Kiasi kimebadilishwa kwa mwezi huu pekee",
+      "autoHint": "{percent} ya mapato ya mwezi wako",
+      "fixedHint": "Kiasi maalum kila mwezi",
+      "manualHint": "Kinapangwa kwa mkono, mwezi kwa mwezi",
+      "titheHint": "Daima sehemu ya kumi ya mapato yako",
+      "offeringTitle": "Sadaka yako",
+      "savingTitle": "Akiba yako",
+      "percentLabel": "Asilimia ya mapato yako",
+      "percentWorth": "yaani {amount} mwezi huu",
+      "percentFromGoal": "Imependekezwa kutoka kwenye lengo lako la “Sadaka” katika ripoti",
+      "percentInvalid": "Kati ya 0 na 100.",
+      "percentSaved": "Asilimia imehifadhiwa",
+      "monthSaved": "Kiasi cha mwezi kimehifadhiwa"
+    },
+    "envelopeForm": {
+      "menu": "Chaguo za “{name}”",
+      "edit": "Hariri",
+      "remove": "Futa",
+      "addTitle": "Bahasha mpya",
+      "editTitle": "Hariri bahasha",
+      "nameRequired": "Ipe bahasha jina.",
+      "category": "Kundi",
+      "suggested": "Limependekezwa kutokana na jina",
+      "share": "Kinachopangwa kila mwezi",
+      "sharePercent": "% ya mapato",
+      "shareFixed": "Kiasi maalum",
+      "shareManual": "Kwa mkono",
+      "percentInvalid": "Kati ya 1 na 100.",
+      "amountLabel": "Kiasi kila mwezi",
+      "manualHint": "Unaandika mwenyewe kiasi kilichopangwa, mwezi kwa mwezi.",
+      "noIncomeWorth": "Kiasi kitafuata mapato yako kila mwezi.",
+      "archive": "Futa bahasha",
+      "archiveConfirm": "Futa “{name}”?",
+      "archiveText": "Matumizi yaliyokwisha andikwa yanabaki katika miezi yake. Haitapendekezwa tena.",
+      "archived": "Bahasha imefutwa",
+      "saved": "Bahasha imehifadhiwa",
+      "pastHint": "Miezi iliyopita inabaki na kile ilichopanga."
+    },
+    "advice": {
+      "benchmarkMax": "Kipimo: {percent} ya mapato yako kwa juu kabisa.",
+      "benchmarkRange": "Kipimo: {low} hadi {high} ya mapato yako.",
+      "benchmarkWants": "Kipimo: {percent} kwa juu kabisa kwa mahitaji yako yote ya anasa (matembezi, mavazi).",
+      "benchmarkFood": "Mara nyingi 10 hadi 15% ya mapato; zaidi mapato yakiwa madogo.",
+      "sourceRamsey": "Chanzo: Ramsey Solutions.",
+      "sourceHousing": "Chanzo: Ramsey Solutions. Zaidi ya 30%, kaya inaitwa “yenye mzigo wa gharama” (kiwango cha HUD, Marekani).",
+      "sourceWants": "Chanzo: kanuni ya 50/30/20 ya E. Warren na A. Warren Tyagi, “All Your Worth” (2005).",
+      "sourceFood": "Kipimo kinachotumika sana, bila chanzo kimoja.",
+      "disclaimer": "Hivi ni vipimo vya waandishi, wengi wao wa Amerika Kaskazini: vibadilishe kulingana na hali yako.",
+      "give": "Kutoa",
+      "save": "Akiba",
+      "live": "Kuishi",
+      "benchmark": "kipimo {percent}",
+      "needsWants": "Kwa kuishi: {needs} kwa mahitaji, {wants} kwa anasa (matembezi, mavazi).",
+      "rule503020": "Kipimo 50/30/20: 50% kwa mahitaji, 30% kwa anasa, 20% kwa akiba.",
+      "rule101080": "Kipimo 10 · 10 · 80: toa 10%, weka akiba 10%, ishi kwa 80%.",
+      "saveMore": "Umepanga kuweka akiba chini ya {percent}: hata hatua ndogo zaidi ina maana.",
+      "understand": "Elewa vipimo hivi",
+      "offerTitle": "Mpango unaoshauriwa kwa mapato yako?",
+      "offerText": "Mapato yako yamegawanywa kati ya bahasha zako, kufuata vipimo vinavyotambulika. Unabadilisha unachotaka kabla ya kutumia.",
+      "offerSee": "Ona mpango unaoshauriwa",
+      "offerLater": "Baadaye",
+      "advisedIntro": "Njia moja ya kugawa mapato yote ya mwezi. Badilisha unachotaka, kisha tumia.",
+      "total": "Jumla",
+      "over100": "Jumla ni zaidi ya 100%: punguza {percent}.",
+      "apply": "Tumia",
+      "applied": "Mpango umetumika",
+      "needIncome": "Mpango unaoshauriwa unagawa mapato ya mwezi: andika yako kwanza.",
+      "noteIncome": "Andika mapato yangu",
+      "fixedKept": "Kiasi maalum kimebaki: {amount}",
+      "percentFor": "Asilimia: {name}"
+    },
+    "categoryWords": {
+      "housing": [
+        "kodi",
+        "nyumba",
+        "makazi",
+        "pango",
+        "chumba",
+        "rent",
+        "house"
+      ],
+      "food": [
+        "chakula",
+        "vyakula",
+        "sokoni",
+        "soko",
+        "mlo",
+        "food"
+      ],
+      "transport": [
+        "usafiri",
+        "nauli",
+        "teksi",
+        "bodaboda",
+        "daladala",
+        "mafuta",
+        "petroli",
+        "gari"
+      ],
+      "utilities": [
+        "bili",
+        "umeme",
+        "maji",
+        "simu",
+        "intaneti",
+        "vocha",
+        "luku",
+        "bando"
+      ],
+      "health": [
+        "afya",
+        "dawa",
+        "hospitali",
+        "zahanati",
+        "daktari",
+        "matibabu"
+      ],
+      "education": [
+        "shule",
+        "ada",
+        "elimu",
+        "watoto",
+        "mtoto",
+        "vitabu",
+        "masomo",
+        "mafunzo"
+      ],
+      "family": [
+        "familia",
+        "wazazi",
+        "ndugu",
+        "msaada"
+      ],
+      "clothing": [
+        "nguo",
+        "mavazi",
+        "viatu",
+        "mtindo"
+      ],
+      "leisure": [
+        "matembezi",
+        "burudani",
+        "mgahawa",
+        "sinema",
+        "likizo",
+        "starehe",
+        "michezo",
+        "safari"
+      ]
+    },
+    "export": {
+      "title": "Hamisha kama PDF",
+      "tileText": "Wiki, mwezi au mwaka",
+      "screenTitle": "Hamisha taarifa yangu",
+      "week": "Wiki",
+      "month": "Mwezi",
+      "year": "Mwaka",
+      "previous": "Kipindi kilichopita",
+      "next": "Kipindi kijacho",
+      "amountsHint": "PDF huonyesha viasi vyako kila wakati: ni hati yako.",
+      "missing": "Mwezi mmoja wa kipindi hiki haukuweza kusomwa. Jaribu tena ukiwa na mtandao.",
+      "empty": "Hakuna ingizo katika kipindi hiki.",
+      "entriesCount(plural, param=n)": {
+        "one": "ingizo {n}",
+        "other": "maingizo {n}"
+      },
+      "doc": {
+        "title": "Taarifa ya fedha",
+        "summary": "Muhtasari",
+        "ztf": "Karatasi ya ZTF · Fedha",
+        "plan": "Mpango ukilinganishwa na kilichotokea",
+        "byEnvelope": "Matumizi kwa bahasha",
+        "savingsDebts": "Akiba na madeni",
+        "debtsRepaid": "Kilicholipwa katika kipindi",
+        "byMonth": "Mwezi kwa mwezi",
+        "monthColumn": "Mwezi",
+        "total": "Jumla",
+        "kind": "Aina",
+        "detail": "Maelezo"
+      }
+    }
+  },
+  "fasts": {
+    "title": "Mifungo yangu",
+    "intro": "Jitenge kwa ajili ya Mungu: chagua mfungo wako na sababu ya kufunga. Kila siku unayoikamilisha inahesabiwa kwenye ripoti yako.",
+    "moreSubtitle": "Mfungo kamili au wa sehemu, unahesabiwa kila siku",
+    "kind": "Mfungo wako",
+    "kinds(map)": {
+      "full": "Mfungo kamili",
+      "partial": "Mfungo wa sehemu"
+    },
+    "kindTexts(map)": {
+      "full": "Mchana na usiku, saa 24 kwa siku, kuanzia sasa.",
+      "partial": "Kila siku hadi saa uliyochagua, kisha unafungua mfungo."
+    },
+    "length": "Muda",
+    "days(plural, param=n)": {
+      "one": "Siku {n}",
+      "other": "Siku {n}"
+    },
+    "endEachDay": "Mwisho wa mfungo kila siku",
+    "topics": "Ninafunga kwa ajili ya",
+    "topicHint": "Hoja ya maombi…",
+    "addTopic": "Ongeza hoja",
+    "removeTopic": "Ondoa hoja",
+    "history": "Mifungo yangu ya hivi karibuni",
+    "kept": "Siku {kept}/{days}",
+    "start": "Anza mfungo",
+    "until": "Hadi tarehe {date}",
+    "hoursLeft": "Saa {h} dk {m}",
+    "minutesLeft": "Dakika {m}",
+    "dayOf": "Siku {day} kati ya {total}",
+    "dayEnds": "Siku hii inaisha saa {time}",
+    "stop": "Fungua mfungo",
+    "stopTitle": "Ungependa kufungua mfungo wako?",
+    "stopText": "Siku ulizokwisha kukamilisha zinabaki kuhesabiwa. Siku ya leo haitahesabiwa.",
+    "counted(plural, param=n)": {
+      "one": "Siku {n} ya mfungo imehesabiwa kwenye ripoti yako",
+      "other": "Siku {n} za mfungo zimehesabiwa kwenye ripoti yako"
+    },
+    "reportNote": "Kila siku unayoikamilisha inaongeza 1 kwenye « {item} » katika ripoti yako.",
+    "items(map)": {
+      "full": "Mfungo kamili",
+      "partial": "Mfungo wa sehemu"
+    },
+    "dayTitle": "Siku {day} ya mfungo imekamilika",
+    "dayBody": "Inahesabiwa kwenye ripoti yako. Jipe moyo, endelea!",
+    "endTitle": "Mfungo wako umekwisha",
+    "endBody": "Bwana ajibu maombi yako.",
+    "channel": "Mifungo yangu",
+    "homeTitle": "Mfungo · siku {day} kati ya {total}",
+    "homeText": "Siku hii inaisha saa {time}"
+  },
+  "received": {
+    "title": "Ripoti zilizopokelewa",
+    "subtitle": "Zimetumwa na wanafunzi wako kupitia programu",
+    "unreadCount(plural, param=n)": {
+      "one": "{n} mpya",
+      "other": "{n} mpya"
+    },
+    "empty": "Bado hakuna ripoti iliyopokelewa. Mwanafunzi akikutumia ripoti yake kupitia programu, itafika hapa.",
+    "day": "Tarehe {date}",
+    "period": "Kuanzia {from} hadi {to}",
+    "unread": "Mpya",
+    "yourReply": "Jibu lako: « {text} »",
+    "open": "Tazama",
+    "encourage": "Tia moyo",
+    "editReply": "Hariri",
+    "encourageTitle": "Neno kwa {name}",
+    "suggestions": [
+      "Uaminifu mzuri, endelea!",
+      "Ninakuombea.",
+      "Mungu akutie nguvu!",
+      "Hongera kwa kuvumilia kwako."
+    ],
+    "hint": "Andika neno lako la kutia moyo…",
+    "send": "Tuma",
+    "sent": "{name} amepokea neno lako"
+  },
+  "update": {
+    "requiredTitle": "Sasisho linahitajika",
+    "requiredText": "Toleo hili la programu halitumiki tena. Sakinisha toleo jipya ili kuendelea.",
+    "availableTitle": "Toleo jipya linapatikana",
+    "availableText": "Toleo {version} liko tayari, likiwa na maboresho na marekebisho.",
+    "update": "Sasisha",
+    "later": "Baadaye",
+    "versions": "Toleo lako: {installed} · Jipya: {target}",
+    "downloading": "Inapakua sasisho…",
+    "readyTitle": "Sasisho liko tayari",
+    "readyText": "Anzisha upya programu ili kulisakinisha. La sivyo, litasakinishwa utakapoifunga.",
+    "restart": "Anzisha upya",
+    "failed": "Imeshindikana kufungua duka la programu. Jaribu tena baadaye.",
+    "moreButton": "Sasisha hadi toleo {version}"
+  },
+  "journey": {
+    "title": "Hatua zangu",
+    "subtitle": "Hatua za safari, kwa ajili yako peke yako",
+    "count": "{n} kati ya {total}",
+    "reachedOn": "Imefikiwa tarehe {date}",
+    "toReach": "Ya kufikia",
+    "newStep": "Hatua mpya",
+    "see": "Tazama hatua zangu",
+    "go": "Endelea",
+    "groups": {
+      "faithfulness": "Uaminifu",
+      "prayer": "Maombi",
+      "word": "Neno",
+      "souls": "Roho za watu",
+      "together": "Pamoja"
+    },
+    "steps": {
+      "firstReport": {
+        "title": "Hatua ya kwanza",
+        "text": "Hifadhi ripoti yako ya kwanza."
+      },
+      "streak7": {
+        "title": "Wiki ya uaminifu",
+        "text": "Siku 7 mfululizo ukiwa na ripoti."
+      },
+      "streak30": {
+        "title": "Mwezi mmoja na Mungu",
+        "text": "Siku 30 mfululizo ukiwa na ripoti."
+      },
+      "streak100": {
+        "title": "Siku mia moja",
+        "text": "Siku 100 mfululizo ukiwa na ripoti."
+      },
+      "streak365": {
+        "title": "Mwaka mzima",
+        "text": "Siku 365 mfululizo ukiwa na ripoti."
+      },
+      "fullDay": {
+        "title": "Hatua nne",
+        "text": "Kamilisha hatua 4 za siku."
+      },
+      "sevenFullDays": {
+        "title": "Siku saba kamili",
+        "text": "Kamilisha hatua 4 za siku mara saba."
+      },
+      "fourRetreats": {
+        "title": "Siku ya maombi",
+        "text": "Fanya mafungo 4 ya maombi katika siku moja."
+      },
+      "planDone": {
+        "title": "Mpango umekamilika",
+        "text": "Maliza mpango wa kusoma Biblia."
+      },
+      "lyricsShared": {
+        "title": "Wimbo ulioshirikiwa",
+        "text": "Shiriki maneno ya wimbo."
+      },
+      "firstSoul": {
+        "title": "Mpanzi",
+        "text": "Fuatilia roho yako ya kwanza."
+      },
+      "tenSouls": {
+        "title": "Roho kumi zinazofuatiliwa",
+        "text": "Fuatilia watu 10 katika ufuatiliaji wa roho."
+      },
+      "soulBaptized": {
+        "title": "Roho iliyobatizwa",
+        "text": "Mtu unayemfuatilia anafikia ubatizo."
+      },
+      "firstSending": {
+        "title": "Mwajibikaji",
+        "text": "Tuma ripoti yako kwa kiongozi kupitia programu."
+      },
+      "firstEncouragement": {
+        "title": "Mtia moyo",
+        "text": "Tuma neno la kutia moyo kwa mwanafunzi."
+      }
+    },
+    "daily": {
+      "title": "Hatua zako 4 za leo",
+      "progress": "{n} kati ya 4",
+      "report": "Jaza ripoti yangu",
+      "prayer": "Fanya mafungo ya maombi ya dakika 15",
+      "word": "Soma sura moja ya Biblia",
+      "wordPlan": "Soma sura za mpango",
+      "meditation": "Tafakari Neno",
+      "allDone": "Hatua zote nne zimekamilika. Siku njema pamoja na Mungu!",
+      "done": "Imefanyika"
+    },
+    "grace": {
+      "day": "Siku ya neema",
+      "used": "Siku ya neema {day}: mfululizo wako unaendelea.",
+      "title": "Siku ya neema",
+      "text": "Hukujaza ripoti ya {day}, lakini mfululizo wako unaendelea: kila wiki, siku moja ya neema inaulinda. Kesho ni mwanzo mpya.",
+      "ok": "Asante!"
+    }
+  },
+  "gamification": {
+    "tabs": {
+      "path": "Njia",
+      "cards": "Kadi zangu"
+    },
+    "next": {
+      "title": "Hatua yako muhimu inayofuata",
+      "eyebrow": "Hatua muhimu inayofuata",
+      "family": "{done} kati ya {total}",
+      "allReached": "Umefikia hatua zote muhimu zilizo wazi. Njia inaendelea, siku baada ya siku.",
+      "cardsCount(plural, param=n)": {
+        "one": "Kadi {n} kati ya {total}",
+        "other": "Kadi {n} kati ya {total}"
+      },
+      "remainingReports(plural, param=n)": {
+        "one": "Bado ripoti {n}",
+        "other": "Bado ripoti {n}"
+      },
+      "remainingActions(plural, param=n)": {
+        "one": "Bado hatua {n}",
+        "other": "Bado hatua {n}"
+      },
+      "remainingDays(plural, param=n)": {
+        "one": "Bado siku {n}",
+        "other": "Bado siku {n}"
+      },
+      "remainingFullDays(plural, param=n)": {
+        "one": "Bado siku {n} kamili",
+        "other": "Bado siku {n} kamili"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "one": "Bado mafungo {n} ya maombi",
+        "other": "Bado mafungo {n} ya maombi"
+      },
+      "remainingChapters(plural, param=n)": {
+        "one": "Bado sura {n}",
+        "other": "Bado sura {n}"
+      },
+      "remainingSouls(plural, param=n)": {
+        "one": "Bado roho {n}",
+        "other": "Bado roho {n}"
+      }
+    },
+    "cap": {
+      "title": "Lengo la wiki",
+      "intro": "Chagua lengo la wiki hii. Ni lako, na linaisha pamoja na wiki, bila kukunyang'anya chochote.",
+      "none": "Hakuna lengo wiki hii.",
+      "noneText": "Hilo pia ni sawa kabisa: unaweza kuchagua moja wakati wowote.",
+      "choose": "Chagua lengo",
+      "change": "Badilisha",
+      "progress": "{done} kati ya {target}",
+      "kept": "Lengo limetimizwa. Hongera!",
+      "missed": "{done} kati ya {target}: lengo linaishia hapo, bila adhabu.",
+      "sheetTitle": "Lengo lako la wiki",
+      "sheetText": "Ahadi moja tu, uliyochagua wewe mwenyewe. Unaweza kuibadilisha, au kuiacha ipite: hutalaumiwa kwa lolote.",
+      "skip": "Si wiki hii",
+      "remainingReports(plural, param=n)": {
+        "one": "Bado siku {n} ya ripoti",
+        "other": "Bado siku {n} za ripoti"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "one": "Bado mafungo {n} ya maombi",
+        "other": "Bado mafungo {n} ya maombi"
+      },
+      "remainingChapters(plural, param=n)": {
+        "one": "Bado sura {n}",
+        "other": "Bado sura {n}"
+      },
+      "suggestReports(plural, param=n)": {
+        "one": "Siku {n} ya ripoti",
+        "other": "Siku {n} za ripoti"
+      },
+      "suggestRetreats(plural, param=n)": {
+        "one": "Mafungo {n} ya maombi",
+        "other": "Mafungo {n} ya maombi"
+      },
+      "suggestChapters(plural, param=n)": {
+        "one": "Sura {n}",
+        "other": "Sura {n}"
+      }
+    },
+    "cards": {
+      "subtitle": "Kadi za hatua ulizofikia, za kuhifadhi au kushiriki.",
+      "empty": "Kadi yako ya kwanza inakusubiri: inakuja pamoja na ripoti yako ya kwanza.",
+      "locked": "Ya kufikia",
+      "lockedTitle": "Kadi hii inakusubiri",
+      "lockedText": "Fikia « {name} » ili uipokee.",
+      "pageTitle": "Kadi yako",
+      "share": "Shiriki kadi",
+      "shareSubject": "Hatua yangu « {name} » kwenye CMFI Connect"
+    },
+    "collective": {
+      "title": "Mwendo wa kikundi",
+      "sharedThisWeek(plural, param=n)": {
+        "one": "Mwanafunzi {n} kati ya {total} ameshiriki ripoti wiki hii",
+        "other": "Wanafunzi {n} kati ya {total} wameshiriki ripoti wiki hii"
+      },
+      "empty": "Bado hakuna aliyeshiriki wiki hii. Kila mmoja anasonga kwa mwendo wake.",
+      "reports(plural, param=n)": {
+        "one": "Ripoti {n} imepokelewa wiki hii",
+        "other": "Ripoti {n} zimepokelewa wiki hii"
+      },
+      "noDisciples": "Njia hii pia hutembewa pamoja: unapoongozana na wanafunzi, mwendo wao wa wiki utaonekana hapa, bila majina.",
+      "anonymous": "Jumla ya kikundi, bila majina na bila kupanga nafasi."
+    }
+  },
+  "menu": {
+    "open": "Fungua menyu",
+    "discover": "Gundua",
+    "seeProfile": "Tazama wasifu wangu"
+  },
+  "me": {
+    "title": "Wasifu wangu",
+    "firstDay": "Jaza ripoti yako ya kwanza: mfululizo wako unaanza leo.",
+    "edit": "Hariri wasifu wangu",
+    "journey": "Safari yangu",
+    "streak": "Mfululizo",
+    "steps": "Hatua",
+    "timeMonth": "Na Mungu mwezi huu",
+    "nextStep": "inayofuata: {name}",
+    "soulsDue": "{n} wa kuwasiliana tena",
+    "souls(plural, param=n)": {
+      "one": "Mtu {n}",
+      "other": "Watu {n}"
+    }
+  },
+  "invite": {
+    "menuTitle": "Alika marafiki",
+    "menuSubtitle": "Mwezi 1 wa Premium kwa kila mmoja baada ya wiki yao ya kwanza",
+    "renameWarning": "Ukilibadilisha, viungo vya mwaliko ulivyokwisha tuma havitafanya kazi tena.",
+    "screen": {
+      "title": "Alika marafiki",
+      "discipleTitle": "Alika mwanafunzi",
+      "headline": "Waalike kaka na dada zako",
+      "reward": "Mwezi 1 wa Premium kwako na kwao, mara watakapojaza ripoti 7 katika mwezi wao wa kwanza. Hadi miezi 12 bure kwa mwaka.",
+      "discipleHeadline": "Tembea na mwanafunzi mpya",
+      "discipleText": "Mwanafunzi wako wa baadaye anajisajili kwa kiungo hiki: anakutumia ombi la mfanya wanafunzi, unalikubali kwa mguso mmoja. Baada ya wiki yao ya kwanza, mwezi wa Premium kwa kila mmoja wenu.",
+      "toDisciple": "Unatembea na mtu? Tuma kiungo chako cha mfanya wanafunzi",
+      "shareButton": "Shiriki kiungo changu",
+      "share": "Nakualika kwenye CMFI Connect, programu ya jumuiya ya kuandika safari yako na Mungu kila siku. Jisajili kwa kiungo changu: {link}",
+      "discipleShare": "Nakualika kwenye CMFI Connect ili nitembee nawe pamoja na Mungu. Jisajili kwa kiungo hiki na unichague kama mfanya wanafunzi wako: {link}",
+      "invited(plural, param=n)": {
+        "one": "Mtu {n} amealikwa",
+        "other": "Watu {n} wamealikwa"
+      },
+      "active(plural, param=n)": {
+        "one": "{n} amekamilisha wiki yake ya kwanza",
+        "other": "{n} wamekamilisha wiki yao ya kwanza"
+      },
+      "months(plural, param=n)": {
+        "one": "Mwezi {n} umepokelewa mwaka huu kati ya {max}",
+        "other": "Miezi {n} imepokelewa mwaka huu kati ya {max}"
+      }
+    },
+    "field": {
+      "label": "Nani amekualika?",
+      "hint": "jina lake la mtumiaji, mfano paul.ngono",
+      "found": "Umealikwa na {name}",
+      "unknown": "Jina la mtumiaji halijapatikana",
+      "disciple": "{name} anakuwa mfanya wanafunzi wangu · ataona ripoti zangu",
+      "request": "{name} atapokea ombi lako."
+    },
+    "alreadyMember": "Tayari una akaunti: mwaliko huu ni kwa washirika wapya."
+  },
+  "settings": {
+    "analytics": "Saidia kuboresha programu",
+    "analyticsText": "Takwimu za matumizi, bila jina lako, namba yako wala unachoandika",
+    "title": "Mipangilio",
+    "practice": "Mazoea yangu",
+    "help": "Msaada",
+    "contact": "Wasiliana nasi",
+    "privacy": "Faragha",
+    "terms": "Masharti ya matumizi",
+    "storage": "Hifadhi",
+    "bibleAudio": "Biblia ya sauti iliyopakuliwa"
+  },
+  "reading": {
+    "title": "Usomaji wangu",
+    "moreSubtitle": "Vitabu unavyosoma, ukurasa baada ya ukurasa",
+    "moreCount(plural, param=n)": {
+      "one": "Kitabu {n} kinachosomwa",
+      "other": "Vitabu {n} vinavyosomwa"
+    },
+    "add": "Ongeza kitabu",
+    "reading": "Vinavyosomwa",
+    "finished": "Vilivyomalizika",
+    "setAside": "Vilivyowekwa kando",
+    "empty": "Bado hakuna kitabu",
+    "emptyText": "Ongeza kitabu unachosoma: kurasa za ripoti yako zitakisogeza mbele.",
+    "page": "Ukurasa {page} kati ya {total}",
+    "finishedOn": "Kilimalizika tarehe {date}",
+    "monthBooks(plural, param=n)": {
+      "one": "kitabu mwezi wa {month}",
+      "other": "vitabu mwezi wa {month}"
+    },
+    "inYear": "mwaka {year}",
+    "pagesRead": "kurasa zilizosomwa",
+    "chart": "Vitabu vilivyomalizika kila mwezi wa {year}",
+    "chartMonth(plural, param=n)": {
+      "one": "{month}: kitabu {n}",
+      "other": "{month}: vitabu {n}"
+    },
+    "pick": "Unasoma kitabu gani?",
+    "mine": "Vitabu ninavyosoma",
+    "choose": "Chagua kitabu ulichosoma",
+    "change": "Badilisha",
+    "current": "Kitabu kinachosomwa",
+    "readUpTo": "Umeshasoma hadi ukurasa {page}",
+    "willReach": "Unafika ukurasa {page} kati ya {total}",
+    "searchHint": "Kichwa au mwandishi",
+    "searchUnavailable": "Utafutaji haujibu kwa sasa. Andika kitabu wewe mwenyewe.",
+    "noResult": "Hakuna kitabu kilichopatikana. Kiandike wewe mwenyewe.",
+    "manual": "Hukupata? Andika kichwa, mwandishi na kurasa",
+    "fieldTitle": "Kichwa",
+    "fieldAuthor": "Mwandishi",
+    "fieldPages": "Idadi ya kurasa",
+    "titleRequired": "Andika kichwa.",
+    "pagesRequired": "Andika idadi ya kurasa (1 hadi 20 000).",
+    "pages(plural, param=n)": {
+      "one": "Ukurasa {n}",
+      "other": "Kurasa {n}"
+    },
+    "pagesUnknown": "kurasa hazijaandikwa",
+    "added": "« {title} » kimeongezwa kwenye usomaji wako",
+    "finishedQuestion": "Umemaliza kitabu hiki?",
+    "finishedText": "Umefika ukurasa {page} kati ya {total}.",
+    "finishedYes": "Ndiyo, nimekimaliza",
+    "finishedNo": "Bado, ninaendelea",
+    "finishedToast": "Hongera, kitabu kimemalizika!",
+    "monthCount(plural, param=n)": {
+      "one": "Kitabu chako cha kwanza cha {month}",
+      "other": "Kitabu chako cha {n} cha {month}"
+    },
+    "markFinished": "Weka alama kuwa kimemalizika",
+    "readAgain": "Kisome tena",
+    "putAside": "Weka kando",
+    "remove": "Ondoa kwenye usomaji wangu",
+    "removeTitle": "Ungependa kuondoa kitabu hiki?",
+    "removeText": "« {title} » kinaondoka kwenye usomaji wako. Kurasa za ripoti zako zinabaki.",
+    "booksFinished(plural, param=n)": {
+      "zero": "Hakuna kitabu kilichomalizika katika kipindi hiki",
+      "one": "Kitabu {n} kimemalizika katika kipindi hiki",
+      "other": "Vitabu {n} vimemalizika katika kipindi hiki"
+    },
+    "bookOf": "Kitabu: {title}",
+    "edit": "Hariri",
+    "editTitle": "Hariri kitabu",
+    "save": "Hifadhi",
+    "saved": "Kitabu kimehaririwa."
+  },
+  "games": {
+    "soonTitle": "Michezo inakuja hivi karibuni",
+    "soonText": "Jifunze Neno kwa kucheza: viwango, pointi na msimamo kati ya washirika. Subiri kidogo tu!",
+    "start": "Anza",
+    "replay": "Cheza tena",
+    "check": "Hakiki",
+    "next": "Endelea",
+    "locked": "Kwanza maliza somo lililotangulia.",
+    "right": "Umefanya vizuri!",
+    "wrong": "Si sahihi kabisa",
+    "rightAnswer": "Jibu sahihi: {answer}",
+    "retry": "Tutalirudia",
+    "quit": "Acha somo",
+    "quitTitle": "Ungependa kuacha somo?",
+    "quitText": "Majibu yako ya somo hili hayatahifadhiwa.",
+    "quitConfirm": "Acha",
+    "done": "Somo limekamilika!",
+    "perfect": "Bila kosa lolote!",
+    "replayDone": "Somo limerudiwa!",
+    "points": "Pointi",
+    "firstTry": "Kwa jaribio la kwanza",
+    "stars": "Nyota",
+    "streak(plural, param=n)": {
+      "one": "Siku {n} mfululizo",
+      "other": "Siku {n} mfululizo"
+    },
+    "levelUp": "Umefikia kiwango {n}!",
+    "level": "Kiwango {n}",
+    "levelOf": "Kiwango {n} · {done} kati ya {total}",
+    "goal": "{done} kati ya {goal}",
+    "goalLabel": "Lengo la leo: pointi {done} kati ya {goal}",
+    "pointsLabel": "Pointi {n}",
+    "streakLabel": "Mfululizo wa mchezo",
+    "sending": "Inatuma somo lako…",
+    "sendFailed": "Somo lako halikuweza kutumwa. Halijapotea: jaribu tena mtandao ukirudi.",
+    "sendRetry": "Jaribu tena",
+    "lessonDone": "Somo limekamilika",
+    "lessonLocked": "Somo limefungwa",
+    "leaderboard": "Msimamo",
+    "week": "Wiki hii",
+    "ever": "Tangu mwanzo",
+    "scopeAll": "Wote",
+    "scopeCircle": "Mduara wangu",
+    "joinTitle": "Ungependa kuonekana kwenye msimamo?",
+    "joinText": "Washirika wengine wataona jina lako la mtumiaji, picha yako na pointi zako za mchezo. Unaweza kubadili uamuzi wakati wowote.",
+    "joinYes": "Ndiyo, ninaingia",
+    "joinNo": "Hapana, asante",
+    "appear": "Onekana kwenye msimamo",
+    "boardEmpty": "Bado hakuna aliyecheza wiki hii. Ni zamu yako kuongoza.",
+    "boardEmptyCircle": "Bado hakuna mtu wa mduara wako mwenye pointi hapa.",
+    "notInBoard": "Huonekani kwenye msimamo.",
+    "you": "Wewe",
+    "dailyTitle": "Changamoto ya leo",
+    "dailyText": "Maswali 5 · pointi +15",
+    "dailyDone": "Changamoto ya leo imekamilika. Tuonane kesho!",
+    "dailyEnd": "Changamoto imekamilika!",
+    "seeBoard": "Tazama msimamo",
+    "rank": "Nafasi ya {n}",
+    "sendLater": "Unaweza kuondoka: litatumwa lenyewe mtandao utakaporudi.",
+    "readIn": "Soma katika « {place} »",
+    "levelStars": "Nyota: {stars} kati ya {total}",
+    "combo(plural, param=n)": {
+      "one": "{n} mfululizo!",
+      "other": "{n} mfululizo!"
+    },
+    "letters": "ABCD",
+    "orderHint": "Gusa vipengele kwa mpangilio sahihi. Gusa nafasi ili kuiacha wazi.",
+    "matchHint": "Gusa kipengele upande wa kushoto, kisha kile kinachoendana nacho upande wa kulia.",
+    "offlineTitle": "Cheza nje ya mtandao",
+    "offlineText(plural, param=n)": {
+      "one": "Pakua somo la njia hii",
+      "other": "Pakua masomo {n} ya njia hii"
+    },
+    "offlineKept": "Njia imehifadhiwa kwenye simu yako",
+    "offlineLoading": "Inapakua…",
+    "offlineUpdate": "Sasisha",
+    "offlineRemove": "Ondoa kwenye simu",
+    "offlineDone": "Njia imehifadhiwa: unaweza kucheza bila mtandao.",
+    "offlineBanner": "Nje ya mtandao: masomo yako yatatumwa mtandao utakaporudi.",
+    "flightShort": "Ziada",
+    "offlineKeptShort": "Imehifadhiwa",
+    "offlineShort(plural, param=n)": {
+      "one": "Somo {n}",
+      "other": "Masomo {n}"
+    },
+    "flightTitle": "Mstari angani",
+    "flightText": "Ziada: kamata maneno ya mstari kwa mpangilio",
+    "flightHint": "Gusa juu au chini ya Zoé ili aruke, na ukamate maneno kwa mpangilio.",
+    "flightWon": "Mstari umekaririwa!",
+    "flightLost": "Zoé amepoteza mioyo yake",
+    "flightLostText": "Si neno: mstari unakusubiri. Anza tena!",
+    "flightAgain": "Anza tena",
+    "flightNext": "Mstari mwingine",
+    "flightDone": "Maliza",
+    "journey": {
+      "title": "Kuitwaa Kanaani",
+      "subtitle": "Kutoka Misri hadi Kanaani, mstari mmoja kwa kila hatua",
+      "stage": "Hatua {n} kati ya {total}",
+      "places": [
+        "Misri",
+        "Kutoka Misri",
+        "Bahari ya Shamu",
+        "Elimu",
+        "Refidimu",
+        "Sinai",
+        "Maskani",
+        "Kadeshi",
+        "Nchi tambarare za Moabu",
+        "Yordani",
+        "Yeriko",
+        "Kanaani"
+      ],
+      "stories": [
+        "Wakiwa watumwa Misri, Israeli wanalia, na Mungu anawasikia.",
+        "Usiku wa Pasaka, BWANA anawatoa watu wake.",
+        "Bahari inagawanyika: Israeli wanavuka mahali pakavu.",
+        "Baada ya kiu, chemchemi kumi na mbili na mitende sabini.",
+        "Amaleki wanashambulia; Musa anaendelea kuinua mikono yake.",
+        "Chini ya mlima, Mungu anatoa sheria yake.",
+        "Utukufu wa BWANA unaijaza hema.",
+        "Wapelelezi kumi wanaogopa; Yoshua na Kalebu wanaamini.",
+        "Kabla ya kuingia, Musa anawakumbusha Israeli kumpenda Mungu.",
+        "Mto unasimama mbele ya sanduku la agano.",
+        "Siku saba za kuzunguka, na kuta zinaanguka.",
+        "Nchi ya ahadi: Mungu ametimiza maneno yake yote."
+      ],
+      "won": "Hatua imevukwa!",
+      "finished": "Umeingia Kanaani!",
+      "finishedText": "Kutoka Misri hadi Kanaani: umekariri mistari kumi na miwili ya safari.",
+      "next": "Hatua inayofuata",
+      "map": "Tazama ramani",
+      "play": "Cheza",
+      "free": "Kuruka huru",
+      "freeText": "Mstari wa nasibu, kwa kujifurahisha",
+      "locked": "{place}, hatua imefungwa",
+      "open": "{place}, hatua ya kucheza",
+      "done": "{place}, hatua imevukwa",
+      "kept": "{n} kati ya {total}"
+    },
+    "flightHearts(plural, param=n)": {
+      "one": "Moyo {n}",
+      "other": "Mioyo {n}"
+    }
+  },
+  "sheetImport": {
+    "title": "Leta kutoka Excel",
+    "intro": "Jaza siku zako zilizopita kwa mara moja: faili la Excel, mstari mmoja kwa kila siku. Siku ambayo tayari ina ripoti haibadilishwi kamwe.",
+    "dateColumn": "Tarehe",
+    "modelName": "kiolezo_cha_ripoti",
+    "modelTitle": "Pata kiolezo",
+    "modelText": "Faili la Excel lenye vipengele vyako kama safu. Andika mstari mmoja kwa kila siku: tarehe (2026-11-03 au 03/11/2026), kisha namba zako. Muda umeandikwa kwa dakika.",
+    "modelButton": "Pakua kiolezo",
+    "fileTitle": "Chagua faili lako ulilojaza",
+    "fileText": "Faili la .xlsx kwa muundo wa kiolezo. Hakuna kinachohifadhiwa kabla hujathibitisha.",
+    "fileButton": "Chagua faili la Excel",
+    "notExcel": "Faili hili si faili la Excel (.xlsx) linaloweza kusomeka.",
+    "toFill(plural, param=n)": {
+      "one": "Siku {n} ya kuleta",
+      "other": "Siku {n} za kuleta"
+    },
+    "nothing": "Hakuna siku ya kuleta katika faili hili.",
+    "alreadyFilled(plural, param=n)": {
+      "one": "Siku {n} tayari imejazwa, imeachwa kama ilivyo",
+      "other": "Siku {n} tayari zimejazwa, zimeachwa kama zilivyo"
+    },
+    "future(plural, param=n)": {
+      "one": "Mstari {n} wa siku zijazo, umepuuzwa",
+      "other": "Mistari {n} ya siku zijazo, imepuuzwa"
+    },
+    "badRows(plural, param=n)": {
+      "one": "Mstari {n} usiosomeka (mstari {rows}): tarehe au namba ya kurekebisha",
+      "other": "Mistari {n} isiyosomeka (mistari {rows}): tarehe au namba za kurekebisha"
+    },
+    "unknownColumns": "Safu zisizotambulika: {columns}",
+    "run(plural, param=n)": {
+      "one": "Leta siku {n}",
+      "other": "Leta siku {n}"
+    },
+    "progress": "{done} kati ya {total}…",
+    "saved(plural, param=n)": {
+      "one": "Siku {n} imeletwa.",
+      "other": "Siku {n} zimeletwa."
+    },
+    "failed(plural, param=n)": {
+      "one": "Siku {n} haikuweza kuhifadhiwa.",
+      "other": "Siku {n} hazikuweza kuhifadhiwa."
+    },
+    "exportTile": "Hamisha",
+    "exportHint": "PDF, jedwali, WhatsApp",
+    "importTile": "Leta",
+    "importHint": "Kutoka Excel"
+  },
+  "donation": {
+    "title": "Toa mchango",
+    "menuHint": "Saidia programu hii, kwa kiasi unachochagua",
+    "intro": "Saidia programu hii kwa mchango wa kiasi unachochagua. Unalipa kwa Mobile Money au kwa kadi, kwa usalama kamili.",
+    "amount": "Kiasi",
+    "other": "Kiasi kingine",
+    "bounds": "Kati ya {min} na {max}.",
+    "give": "Toa {amount}",
+    "giveCard": "Toa {amount} kwa kadi",
+    "unavailable": "Malipo hayapatikani kwa sasa. Jaribu tena baadaye.",
+    "waitingSlow": "Bado inasubiri. Mchango wako utarekodiwa mara tu malipo yatakapofika, hata ukifunga ukurasa huu.",
+    "waitingCard": "Weka kadi yako kwenye ukurasa salama wa malipo. Mchango wako unathibitishwa hapa mara tu malipo yanapopokelewa.",
+    "thanksTitle": "Asante kwa mchango wako!",
+    "thanksText": "Mchango wako wa {amount} umepokelewa. Bwana akulipe mara mia.",
+    "verse": "« Mungu humpenda yeye atoaye kwa moyo wa ukunjufu. » (2 Wakorintho 9:7)",
+    "done": "Maliza"
+  },
+  "tour": {
+    "skip": "Ruka",
+    "next": "Inayofuata",
+    "done": "Nimeelewa",
+    "stepOf": "{n}/{total}",
+    "replay": "Onyesha tena utambulisho wa sehemu",
+    "replayText": "Kila sehemu itajitambulisha tena",
+    "replayed": "Sawa: kila sehemu itajitambulisha tena utakapoitembelea wakati ujao.",
+    "spaces": {
+      "home": "Mwanzo",
+      "reports": "Ripoti",
+      "games": "Michezo",
+      "bible": "Biblia",
+      "you": "Wewe",
+      "prayer": "Maombi",
+      "hymns": "Nyimbo",
+      "teachings": "Mafundisho",
+      "ministry": "Huduma yetu",
+      "events": "Matukio",
+      "donate": "Toa mchango",
+      "premium": "Premium",
+      "documents": "Nyaraka zetu",
+      "notifications": "Arifa"
+    },
+    "steps": {
+      "homeDay": {
+        "title": "Siku yako kwa mtazamo mmoja",
+        "text": "Pete ya dhahabu hujaa kadiri unavyojaza ripoti yako. Kando yake: malengo yako, mafungo yako, mfululizo wako na siku za wiki yako."
+      },
+      "homeReport": {
+        "title": "Ripoti yako ya leo",
+        "text": "Ianze hapa, au iendeleze pale ulipoiachia. Inahifadhiwa hata bila mtandao."
+      },
+      "homeShortcuts": {
+        "title": "Nyimbo na maombi",
+        "text": "Vitabu vya nyimbo vya jumuiya na mafungo yako ya dakika 15 yako umbali wa mguso mmoja."
+      },
+      "homeBell": {
+        "title": "Matangazo",
+        "text": "Kengele inakuletea habari kutoka kwa viongozi wako; alama ndogo inakuambia kuna mapya."
+      },
+      "reportsViews": {
+        "title": "Leo, Historia, Muhtasari",
+        "text": "Jaza siku yako, tazama siku zilizopita, kisha uone safari yako katika wiki, mwezi au mwaka."
+      },
+      "reportsDay": {
+        "title": "Siku nyingine",
+        "text": "Umesahau kujaza jana? Chagua siku kwenye kalenda."
+      },
+      "reportsStopwatch": {
+        "title": "Saa ya kupima muda",
+        "text": "Pima muda wa maombi yako au usomaji wako: dakika zinaongezwa kwenye ripoti yako zenyewe."
+      },
+      "reportsItems": {
+        "title": "Vipengele na malengo yako",
+        "text": "Ongeza vipengele vyako mwenyewe na ujiwekee lengo kwa kila kimoja, kwa kasi yako."
+      },
+      "reportsExport": {
+        "title": "Hamisha ripoti zako",
+        "text": "Kama PDF ya kuchapisha au kutuma, jedwali kwa Excel, au ujumbe kwa WhatsApp, kwa kipindi unachochagua. Ni faida ya Premium."
+      },
+      "gamesStats": {
+        "title": "Maendeleo yako",
+        "text": "Mfululizo wako, pointi zako na lengo lako la leo; chini zaidi, njia yako ya masomo. Pointi ni za mchezo, kamwe si kipimo cha imani yako."
+      },
+      "gamesExtras": {
+        "title": "Orodha ya washindi, kuruka na nje ya mtandao",
+        "text": "Jiunge na orodha ya washindi ukipenda, ruka kuelekea Kanaani na « Mstari angani », na uhifadhi njia ya kucheza bila mtandao."
+      },
+      "biblePassage": {
+        "title": "Kitabu na sura",
+        "text": "Gusa hapa kuchagua kifungu, au telezesha kubadilisha sura. Gusa mstari ili kuuwekea alama, kuuhifadhi au kuushiriki."
+      },
+      "bibleVersion": {
+        "title": "Toleo",
+        "text": "Badilisha tafsiri, na uipakue ili kusoma na kutafuta bila mtandao."
+      },
+      "bibleListen": {
+        "title": "Sikiliza Neno",
+        "text": "Sauti ya simu yako inakusomea sura, mstari kwa mstari."
+      },
+      "bibleMore": {
+        "title": "Zaidi tena",
+        "text": "Mpango wako wa kusoma, kukariri, Mistari yangu, faharasa ya maneno na alamisho viko hapa."
+      },
+      "youCard": {
+        "title": "Kadi yako",
+        "text": "Picha yako, jina lako na jina lako la mtumiaji: ndugu zako wanakupata kwa jina lako la mtumiaji."
+      },
+      "youNumbers": {
+        "title": "Safari yako",
+        "text": "Mfululizo wako, hatua zako na muda wako na Mungu mwezi huu. Ni vyako: wewe unachagua unachoshiriki."
+      },
+      "youDiscover": {
+        "title": "Gundua",
+        "text": "Matukio, huduma yetu, mafundisho ya sauti na nyaraka za jumuiya."
+      },
+      "youSettings": {
+        "title": "Mipangilio",
+        "text": "Vikumbusho, mwonekano, lugha… na njia ya kuona tena utambulisho huu wakati wowote unapotaka."
+      },
+      "prayerToday": {
+        "title": "Maombi yako ya leo",
+        "text": "Siku ulizoomba wiki hii, muda wako wa maombi, na mafungo ya wakati huu ya kuanza."
+      },
+      "prayerReminders": {
+        "title": "Vikumbusho vyako",
+        "text": "Chagua saa ya kila mafungo: asubuhi, mchana, jioni na usiku."
+      },
+      "prayerRoutine": {
+        "title": "Ratiba yako ya kila siku",
+        "text": "Mafungo manne ya dakika 15, yakiongozwa hatua kwa hatua. Kila moja huongeza muda wake kwenye ripoti yako."
+      },
+      "prayerTogether": {
+        "title": "Kuomba pamoja",
+        "text": "Unda hoja ya maombi ya kusihi na uwaalike ndugu waibebe pamoja nawe."
+      },
+      "hymnsBook": {
+        "title": "Kitabu cha nyimbo",
+        "text": "Telezesha jalada au gusa jina lake kubadilisha kitabu cha nyimbo. Kila kitu kinasomeka bila mtandao."
+      },
+      "hymnsNumber": {
+        "title": "Nenda kwenye namba",
+        "text": "Andika namba iliyotangazwa ibadani, na wimbo unafunguka."
+      },
+      "hymnsSearch": {
+        "title": "Tafuta",
+        "text": "Pata wimbo kwa kichwa chake au maneno machache ya beti zake."
+      },
+      "hymnsViews": {
+        "title": "Vipendwa na vya karibuni",
+        "text": "Gusa nyota ya wimbo ili kuuhifadhi; nyimbo ulizoimba mwisho zinakusubiri hapa."
+      },
+      "teachingsSearch": {
+        "title": "Tafuta ujumbe",
+        "text": "Kwa kichwa chake, mhubiri au neno kutoka maelezo yake."
+      },
+      "teachingsFilters": {
+        "title": "Chuja",
+        "text": "Chagua mhubiri, mwaka au toleo."
+      },
+      "teachingsCategories": {
+        "title": "Mada",
+        "text": "Hama kutoka mada moja hadi nyingine; « Zilizopakuliwa » huhifadhi jumbe zako ili uzisikilize bila mtandao."
+      },
+      "ministryNations": {
+        "title": "Mataifa",
+        "text": "Zungusha dunia ya mataifa ambako kazi ipo, na uombee kila moja."
+      },
+      "ministryLives": {
+        "title": "Mwanzilishi wetu na kiongozi wetu",
+        "text": "Maisha yao, tarehe zao muhimu na yale Mungu amefanya kupitia wao."
+      },
+      "ministryMenu": {
+        "title": "Lengo letu, wamisionari wetu, mashujaa wetu",
+        "text": "Malengo matatu ya huduma, na maisha ya wale walioitumikia."
+      },
+      "eventsNext": {
+        "title": "Matukio ya jumuiya",
+        "text": "Tukio lijalo linaonekana hapa: liguse kuona ratiba yake, kujiandikisha, kupokea kikumbusho au kuliongeza kwenye kalenda yako."
+      },
+      "donateAmounts": {
+        "title": "Mchango wako",
+        "text": "Chagua kiasi au andika chako. Msaada wako unaiwezesha programu kuendelea kwa ajili ya jumuiya nzima."
+      },
+      "donateMethod": {
+        "title": "Njia yako ya malipo",
+        "text": "Mobile Money au kadi, kwa sarafu ya nchi yako."
+      },
+      "donateGive": {
+        "title": "Toa",
+        "text": "Malipo yanapitia ukurasa salama. « Mungu humpenda yeye atoaye kwa moyo wa ukunjufu » (2 Wakorintho 9:7)."
+      },
+      "premiumBenefits": {
+        "title": "Kile Premium inaongeza",
+        "text": "Faraja za ziada, kama mafundisho bila mtandao, mwaka wako na Mungu au wijeti. Sehemu kuu ya programu inabaki bure."
+      },
+      "premiumPlans": {
+        "title": "Vifurushi",
+        "text": "Chagua muda unaokufaa: kwa mwezi, kwa miezi sita, kwa mwaka au maisha yote."
+      },
+      "documentsSearch": {
+        "title": "Tafuta hati",
+        "text": "Kwa kichwa chake, maelezo yake au kundi lake. Gusa hati kuifungua, mshale kuihifadhi."
+      },
+      "documentsCategories": {
+        "title": "Makundi",
+        "text": "Pitia maktaba mada kwa mada."
+      },
+      "notificationsInbox": {
+        "title": "Matangazo",
+        "text": "Habari kutoka kwa viongozi wako zinafika hapa, pamoja na picha zao na PDF zao."
+      }
+    }
+  }
+}

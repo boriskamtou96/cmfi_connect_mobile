@@ -47,6 +47,7 @@ class TranslationsSr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$sr auth = _Translations$auth$sr._(_root);
 	@override late final _Translations$countries$sr countries = _Translations$countries$sr._(_root);
 	@override late final _Translations$nav$sr nav = _Translations$nav$sr._(_root);
+	@override late final _Translations$miniPlayer$sr miniPlayer = _Translations$miniPlayer$sr._(_root);
 	@override late final _Translations$globalSearch$sr globalSearch = _Translations$globalSearch$sr._(_root);
 	@override late final _Translations$home$sr home = _Translations$home$sr._(_root);
 	@override late final _Translations$reports$sr reports = _Translations$reports$sr._(_root);
@@ -260,6 +261,20 @@ class _Translations$nav$sr extends Translations$nav$fr {
 	@override String get bible => 'Библија';
 	@override String get games => 'Игре';
 	@override String get menu => 'Ти';
+}
+
+// Path: miniPlayer
+class _Translations$miniPlayer$sr extends Translations$miniPlayer$fr {
+	_Translations$miniPlayer$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Сада се пушта';
+	@override String get open => 'Отвори плејер';
+	@override String get resume => 'Настави';
+	@override String get pause => 'Паузирај';
+	@override String get close => 'Затвори плејер';
 }
 
 // Path: globalSearch
@@ -6629,6 +6644,11 @@ extension on TranslationsSr {
 			'nav.bible' => 'Библија',
 			'nav.games' => 'Игре',
 			'nav.menu' => 'Ти',
+			'miniPlayer.label' => 'Сада се пушта',
+			'miniPlayer.open' => 'Отвори плејер',
+			'miniPlayer.resume' => 'Настави',
+			'miniPlayer.pause' => 'Паузирај',
+			'miniPlayer.close' => 'Затвори плејер',
 			'globalSearch.open' => 'Претрага',
 			'globalSearch.hint' => 'Песма, стих, поука…',
 			'globalSearch.tip' => 'Претражи целу апликацију: песме, Библију, поуке, документе, догађаје, молитвене теме и странице.',
@@ -6925,13 +6945,13 @@ extension on TranslationsSr {
 			'newItem.codeHint' => 'ЈЕВ',
 			'newItem.labelHint' => 'Сведочење',
 			'newItem.editTitle' => 'Измени ставку',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.save' => 'Сачувај',
 			'newItem.saved' => ({required Object code}) => '${code} је ажурирано.',
 			'newItem.measuresKept' => 'Оно што се мери се не мења: већ попуњени дани то задржавају.',
 			'more.title' => 'Више',
 			'more.editProfile' => 'Измени мој профил',
-			_ => null,
-		} ?? switch (path) {
 			'more.community' => 'Заједница',
 			'more.events' => 'Догађаји',
 			'more.reports' => 'Дневни извештај',
@@ -7439,13 +7459,13 @@ extension on TranslationsSr {
 			'premium.freeForAll' => 'Библија, молитва, ретрити, извештај и песме остају бесплатни за све.',
 			'premium.includes' => 'Уз Premium',
 			'premium.end.channel' => 'Крај Premium-а',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.weekTitle' => 'Твој Premium ускоро истиче',
 			'premium.end.weekBody' => ({required Object date}) => 'Остало је 7 дана, до ${date}. Продужи га да задржиш своју годину и свој виџет.',
 			'premium.end.dayTitle' => 'Твој Premium истиче сутра',
 			'premium.end.dayBody' => 'Продужи га сада да ништа не изгубиш: нови период се додаје на крај.',
 			'premium.end.renewTitle' => 'Твој Premium се ускоро обнавља',
-			_ => null,
-		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => 'На дан ${date} на твој телефон стиже захтев за плаћање: одобри га својим PIN-ом да наставиш.',
 			'premium.nudge.title' => 'Прати свој ход',
 			'premium.nudge.text' => 'Твоја година с Богом, напредак твојих циљева и виџет на почетном екрану.',
@@ -7953,13 +7973,13 @@ extension on TranslationsSr {
 			'bible.removeDownloadText' => 'Поглавља која си већ прочитао/ла остају доступна без интернета.',
 			'bible.offline' => 'Ово поглавље још није на твом телефону. Поново се повежи или преузми ову Библију да је читаш без мреже.',
 			'bible.notInVersion' => 'Овај одломак није у овом преводу.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.marks' => 'Моји стихови',
 			'bible.favorites' => 'Сачувано',
 			'bible.highlights' => 'Истакнуто',
 			'bible.noFavorites' => 'Додирни стих, па „Сачувај у Моје стихове“, да га нађеш овде.',
 			'bible.noHighlights' => 'Додирни стих, па боју, да га истакнеш.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.tapHint' => 'Додирни стих да га истакнеш, сачуваш, копираш или поделиш.',
 			'bible.highlight' => ({required Object color}) => 'Истакни бојом: ${color}',
 			'bible.colors.yellow' => 'жуто',
@@ -8467,13 +8487,13 @@ extension on TranslationsSr {
 			'biblePlan.reminderAt' => 'Време подсетника',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} поглавља за ${days} дана, око ${perDay} дневно',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} поглавље', few: '${n} поглавља', other: '${n} поглавља', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'за ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'око ${perDay} дневно',
 			'biblePlan.customDays' => 'Број дана',
 			'biblePlan.customDaysHint' => 'Од 1 до 730 дана',
 			'biblePlan.endsOn' => ({required Object date}) => 'Завршава се ${date}',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'План почиње ${date}.',
 			'biblePlan.start' => 'Почни план',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => 'Дан ${day} од ${total}',
@@ -8981,13 +9001,13 @@ extension on TranslationsSr {
 			'finances.plan.toGive' => ({required Object amount}) => 'За давање: ${amount}',
 			'finances.plan.given' => 'Дато',
 			'finances.plan.carried' => ({required Object amount}) => 'од тога ${amount} пренето',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'За одвајање: ${amount}',
 			'finances.plan.saved' => 'Одвојено',
 			'finances.plan.choosePercent' => 'Изабери проценат',
 			'finances.plan.nothingPlanned' => 'Ништа није планирано овог месеца',
 			'finances.plan.paid' => 'Плаћено',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.unassigned' => 'Нераспоређено',
 			'finances.plan.overIncome' => ({required Object amount}) => 'Планираш ${amount} више од својих прихода.',
 			'finances.plan.advised' => 'Препоручени план',
@@ -9495,13 +9515,13 @@ extension on TranslationsSr {
 			'games.flightShort' => 'Бонус',
 			'games.offlineKeptShort' => 'Сачувано',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} лекција', few: '${n} лекције', other: '${n} лекција', ), 
+			_ => null,
+		} ?? switch (path) {
 			'games.flightTitle' => 'Стих у лету',
 			'games.flightText' => 'Бонус: ухвати речи стиха редом',
 			'games.flightHint' => 'Додирни изнад или испод Зое да би полетела и хватај речи редом.',
 			'games.flightWon' => 'Стих је научен!',
 			'games.flightLost' => 'Зое је изгубила срца',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightLostText' => 'Нема везе: стих те чека. Покушај поново!',
 			'games.flightAgain' => 'Покушај поново',
 			'games.flightNext' => 'Други стих',

@@ -248,6 +248,13 @@
     "games": "Játékok",
     "menu": "Te"
   },
+  "miniPlayer": {
+    "label": "Most szól",
+    "open": "Lejátszó megnyitása",
+    "resume": "Folytatás",
+    "pause": "Szüneteltetés",
+    "close": "Lejátszó bezárása"
+  },
   "globalSearch": {
     "open": "Keresés",
     "hint": "Ének, ige, tanítás…",

@@ -47,6 +47,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$hu auth = _Translations$auth$hu._(_root);
 	@override late final _Translations$countries$hu countries = _Translations$countries$hu._(_root);
 	@override late final _Translations$nav$hu nav = _Translations$nav$hu._(_root);
+	@override late final _Translations$miniPlayer$hu miniPlayer = _Translations$miniPlayer$hu._(_root);
 	@override late final _Translations$globalSearch$hu globalSearch = _Translations$globalSearch$hu._(_root);
 	@override late final _Translations$home$hu home = _Translations$home$hu._(_root);
 	@override late final _Translations$reports$hu reports = _Translations$reports$hu._(_root);
@@ -260,6 +261,20 @@ class _Translations$nav$hu extends Translations$nav$fr {
 	@override String get bible => 'Biblia';
 	@override String get games => 'Játékok';
 	@override String get menu => 'Te';
+}
+
+// Path: miniPlayer
+class _Translations$miniPlayer$hu extends Translations$miniPlayer$fr {
+	_Translations$miniPlayer$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Most szól';
+	@override String get open => 'Lejátszó megnyitása';
+	@override String get resume => 'Folytatás';
+	@override String get pause => 'Szüneteltetés';
+	@override String get close => 'Lejátszó bezárása';
 }
 
 // Path: globalSearch
@@ -6463,6 +6478,11 @@ extension on TranslationsHu {
 			'nav.bible' => 'Biblia',
 			'nav.games' => 'Játékok',
 			'nav.menu' => 'Te',
+			'miniPlayer.label' => 'Most szól',
+			'miniPlayer.open' => 'Lejátszó megnyitása',
+			'miniPlayer.resume' => 'Folytatás',
+			'miniPlayer.pause' => 'Szüneteltetés',
+			'miniPlayer.close' => 'Lejátszó bezárása',
 			'globalSearch.open' => 'Keresés',
 			'globalSearch.hint' => 'Ének, ige, tanítás…',
 			'globalSearch.tip' => 'Keress az egész alkalmazásban: énekek, Biblia, tanítások, dokumentumok, események, imatémák és oldalak.',
@@ -6759,13 +6779,13 @@ extension on TranslationsHu {
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evangelizáció',
 			'newItem.editTitle' => 'Elem szerkesztése',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.save' => 'Mentés',
 			'newItem.saved' => ({required Object code}) => '${code} frissítve.',
 			'newItem.measuresKept' => 'Az, hogy mit mér, nem változik: a már kitöltött napok megtartják.',
 			'more.title' => 'Továbbiak',
 			'more.editProfile' => 'Profilom szerkesztése',
-			_ => null,
-		} ?? switch (path) {
 			'more.community' => 'Közösség',
 			'more.events' => 'Események',
 			'more.reports' => 'Napi jelentés',
@@ -7273,13 +7293,13 @@ extension on TranslationsHu {
 			'premium.freeForAll' => 'A Biblia, az ima, a lelkigyakorlatok, a jelentés és az énekek mindenki számára ingyenesek maradnak.',
 			'premium.includes' => 'A Premiummal',
 			'premium.end.channel' => 'A Premium vége',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.weekTitle' => 'A Premiumod hamarosan lejár',
 			'premium.end.weekBody' => ({required Object date}) => 'Még 7 nap van hátra, eddig: ${date}. Hosszabbítsd meg, hogy megtartsd az évedet és a widgetedet.',
 			'premium.end.dayTitle' => 'A Premiumod holnap lejár',
 			'premium.end.dayBody' => 'Hosszabbítsd meg most, hogy semmit se veszíts el: az új időszak a végéhez adódik.',
 			'premium.end.renewTitle' => 'A Premiumod hamarosan megújul',
-			_ => null,
-		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => '${date} napján fizetési kérés érkezik a telefonodra: hagyd jóvá a PIN-kóddal, hogy folytathasd.',
 			'premium.nudge.title' => 'Kövesd nyomon az utadat',
 			'premium.nudge.text' => 'Az éved Istennel, a céljaid fejlődése és a kezdőképernyő-widget.',
@@ -7787,13 +7807,13 @@ extension on TranslationsHu {
 			'bible.removeDownloadText' => 'A már elolvasott fejezetek offline is elérhetők maradnak.',
 			'bible.offline' => 'Ez a fejezet még nincs a telefonodon. Kapcsolódj újra az internethez, vagy töltsd le ezt a Bibliát, hogy hálózat nélkül olvashasd.',
 			'bible.notInVersion' => 'Ez az igeszakasz nincs ebben a fordításban.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.marks' => 'Verseim',
 			'bible.favorites' => 'Mentett',
 			'bible.highlights' => 'Kiemelt',
 			'bible.noFavorites' => 'Koppints egy versre, majd a „Mentés a Verseimbe” gombra, hogy itt megtaláld.',
 			'bible.noHighlights' => 'Koppints egy versre, majd egy színre a kiemeléshez.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.tapHint' => 'Koppints egy versre a kiemeléshez, mentéshez, másoláshoz vagy megosztáshoz.',
 			'bible.highlight' => ({required Object color}) => 'Kiemelés (${color})',
 			'bible.colors.yellow' => 'sárga',
@@ -8301,13 +8321,13 @@ extension on TranslationsHu {
 			'biblePlan.reminderAt' => 'Emlékeztető ideje',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} fejezet ${days} nap alatt, naponta kb. ${perDay}',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} fejezet', other: '${n} fejezet', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => '${days} alatt',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'naponta kb. ${perDay}',
 			'biblePlan.customDays' => 'Napok száma',
 			'biblePlan.customDaysHint' => '1-től 730 napig',
 			'biblePlan.endsOn' => ({required Object date}) => 'Vége: ${date}',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'A terv kezdete: ${date}.',
 			'biblePlan.start' => 'Terv indítása',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => '${day}. nap a ${total}-ból',
@@ -8815,13 +8835,13 @@ extension on TranslationsHu {
 			'finances.plan.toGive' => ({required Object amount}) => 'Adandó: ${amount}',
 			'finances.plan.given' => 'Megadva',
 			'finances.plan.carried' => ({required Object amount}) => 'ebből ${amount} áthozva',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'Félreteendő: ${amount}',
 			'finances.plan.saved' => 'Félretéve',
 			'finances.plan.choosePercent' => 'Válassz százalékot',
 			'finances.plan.nothingPlanned' => 'Ebben a hónapban nincs semmi tervezve',
 			'finances.plan.paid' => 'Kifizetve',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.unassigned' => 'Nincs elosztva',
 			'finances.plan.overIncome' => ({required Object amount}) => 'A jövedelmednél ${amount} összeggel többet tervezel.',
 			'finances.plan.advised' => 'Javasolt terv',
@@ -9329,13 +9349,13 @@ extension on TranslationsHu {
 			'games.offlineBanner' => 'Offline: a leckéid elküldődnek, amint visszatér a hálózat.',
 			'games.flightShort' => 'Bónusz',
 			'games.offlineKeptShort' => 'Letöltve',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} lecke', other: '${n} lecke', ), 
 			'games.flightTitle' => 'Repülő vers',
 			'games.flightText' => 'Bónusz: kapd el egy vers szavait sorrendben',
 			'games.flightHint' => 'Koppints Zoé fölé vagy alá, hogy repüljön, és kapd el a szavakat sorrendben.',
 			'games.flightWon' => 'A vers megtanulva!',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightLost' => 'Zoé elvesztette a szíveit',
 			'games.flightLostText' => 'Nem baj: a vers vár. Próbáld újra!',
 			'games.flightAgain' => 'Újra',

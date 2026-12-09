@@ -248,6 +248,13 @@
     "games": "Trò chơi",
     "menu": "Bạn"
   },
+  "miniPlayer": {
+    "label": "Đang phát",
+    "open": "Mở trình phát",
+    "resume": "Tiếp tục",
+    "pause": "Tạm dừng",
+    "close": "Đóng trình phát"
+  },
   "globalSearch": {
     "open": "Tìm kiếm",
     "hint": "Thánh ca, câu Kinh Thánh, bài giảng…",

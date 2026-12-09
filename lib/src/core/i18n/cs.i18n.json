@@ -248,6 +248,13 @@
     "games": "Hry",
     "menu": "Ty"
   },
+  "miniPlayer": {
+    "label": "Právě hraje",
+    "open": "Otevřít přehrávač",
+    "resume": "Pokračovat",
+    "pause": "Pozastavit",
+    "close": "Zavřít přehrávač"
+  },
   "globalSearch": {
     "open": "Hledat",
     "hint": "Píseň, verš, vyučování…",

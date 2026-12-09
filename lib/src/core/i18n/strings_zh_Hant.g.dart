@@ -48,6 +48,7 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	@override late final _Translations$auth$zh_Hant auth = _Translations$auth$zh_Hant._(_root);
 	@override late final _Translations$countries$zh_Hant countries = _Translations$countries$zh_Hant._(_root);
 	@override late final _Translations$nav$zh_Hant nav = _Translations$nav$zh_Hant._(_root);
+	@override late final _Translations$miniPlayer$zh_Hant miniPlayer = _Translations$miniPlayer$zh_Hant._(_root);
 	@override late final _Translations$globalSearch$zh_Hant globalSearch = _Translations$globalSearch$zh_Hant._(_root);
 	@override late final _Translations$home$zh_Hant home = _Translations$home$zh_Hant._(_root);
 	@override late final _Translations$reports$zh_Hant reports = _Translations$reports$zh_Hant._(_root);
@@ -261,6 +262,20 @@ class _Translations$nav$zh_Hant extends Translations$nav$zh {
 	@override String get bible => '聖經';
 	@override String get games => '遊戲';
 	@override String get menu => '我';
+}
+
+// Path: miniPlayer
+class _Translations$miniPlayer$zh_Hant extends Translations$miniPlayer$zh {
+	_Translations$miniPlayer$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => '正在播放';
+	@override String get open => '打開播放器';
+	@override String get resume => '繼續播放';
+	@override String get pause => '暫停';
+	@override String get close => '關閉播放器';
 }
 
 // Path: globalSearch
@@ -6296,6 +6311,11 @@ extension on TranslationsZhHant {
 			'nav.bible' => '聖經',
 			'nav.games' => '遊戲',
 			'nav.menu' => '我',
+			'miniPlayer.label' => '正在播放',
+			'miniPlayer.open' => '打開播放器',
+			'miniPlayer.resume' => '繼續播放',
+			'miniPlayer.pause' => '暫停',
+			'miniPlayer.close' => '關閉播放器',
 			'globalSearch.open' => '搜尋',
 			'globalSearch.hint' => '詩歌、經文、教導……',
 			'globalSearch.tip' => '搜尋整個應用程式：詩歌、聖經、教導、文件、活動、禱告事項和頁面。',
@@ -6592,13 +6612,13 @@ extension on TranslationsZhHant {
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => '傳福音',
 			'newItem.editTitle' => '編輯項目',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.save' => '儲存',
 			'newItem.saved' => ({required Object code}) => '${code} 已更新。',
 			'newItem.measuresKept' => '衡量的內容不能更改：已填寫的日子會保留原樣。',
 			'more.title' => '更多',
 			'more.editProfile' => '編輯我的個人資料',
-			_ => null,
-		} ?? switch (path) {
 			'more.community' => '團契',
 			'more.events' => '活動',
 			'more.reports' => '每日報告',
@@ -7106,13 +7126,13 @@ extension on TranslationsZhHant {
 			'premium.freeForAll' => '聖經、禱告、退修、報告和詩歌，人人都能免費使用。',
 			'premium.includes' => 'Premium 包含',
 			'premium.end.channel' => 'Premium 到期',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.weekTitle' => '你的 Premium 即將到期',
 			'premium.end.weekBody' => ({required Object date}) => '剩下 7 天，到 ${date} 為止。請延長，以保留你的年度回顧和小工具。',
 			'premium.end.dayTitle' => '你的 Premium 明天到期',
 			'premium.end.dayBody' => '現在就延長，什麼都不會流失：新的期間會接在後面。',
 			'premium.end.renewTitle' => '你的 Premium 即將續訂',
-			_ => null,
-		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => '${date} 會有一筆付款請求傳到你的手機：請輸入密碼核准，就能繼續使用。',
 			'premium.nudge.title' => '記錄你的屬靈旅程',
 			'premium.nudge.text' => '你與神同在的一年、目標的進展，還有主畫面小工具。',
@@ -7620,13 +7640,13 @@ extension on TranslationsZhHant {
 			'bible.removeDownloadText' => '你已經讀過的章節仍可離線閱讀。',
 			'bible.offline' => '這一章還沒有在你的手機上。請重新連上網路，或下載這本聖經，沒有網路也能閱讀。',
 			'bible.notInVersion' => '這個譯本中沒有這段經文。',
+			_ => null,
+		} ?? switch (path) {
 			'bible.marks' => '我的經文',
 			'bible.favorites' => '已收藏',
 			'bible.highlights' => '已標記',
 			'bible.noFavorites' => '點一節經文，再點「收藏到我的經文」，就能在這裡找到它。',
 			'bible.noHighlights' => '點一節經文，再選一種顏色，就能標記它。',
-			_ => null,
-		} ?? switch (path) {
 			'bible.tapHint' => '點一節經文，即可標記、收藏、複製或分享。',
 			'bible.highlight' => ({required Object color}) => '標記為${color}',
 			'bible.colors.yellow' => '黃色',
@@ -8134,13 +8154,13 @@ extension on TranslationsZhHant {
 			'biblePlan.reminderAt' => '提醒時間',
 			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} 天讀 ${chapters} 章，每天約 ${perDay}',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 章', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => '${days}內',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => '每天約 ${perDay}',
 			'biblePlan.customDays' => '天數',
 			'biblePlan.customDaysHint' => '1 到 730 天',
 			'biblePlan.endsOn' => ({required Object date}) => '結束於 ${date}',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => '計畫從 ${date} 開始。',
 			'biblePlan.start' => '開始計畫',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => '第 ${day} 天，共 ${total} 天',
@@ -8648,13 +8668,13 @@ extension on TranslationsZhHant {
 			'finances.plan.toGive' => ({required Object amount}) => '應奉獻：${amount}',
 			'finances.plan.given' => '已奉獻',
 			'finances.plan.carried' => ({required Object amount}) => '其中 ${amount} 從上月轉入',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => '應存下：${amount}',
 			'finances.plan.saved' => '已存下',
 			'finances.plan.choosePercent' => '選擇百分比',
 			'finances.plan.nothingPlanned' => '本月沒有任何規劃',
 			'finances.plan.paid' => '已支付',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.unassigned' => '未分配',
 			'finances.plan.overIncome' => ({required Object amount}) => '你的規劃比收入多出 ${amount}。',
 			'finances.plan.advised' => '建議計畫',
@@ -9162,13 +9182,13 @@ extension on TranslationsZhHant {
 			'games.flightShort' => '加分關卡',
 			'games.offlineKeptShort' => '已保存',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 堂課', ), 
+			_ => null,
+		} ?? switch (path) {
 			'games.flightTitle' => '飛行中的經文',
 			'games.flightText' => '加分關卡：依順序接住一節經文的字詞',
 			'games.flightHint' => '點 Zoé 的上方或下方讓她飛起來，並依順序接住字詞。',
 			'games.flightWon' => '經文背熟了！',
 			'games.flightLost' => 'Zoé 的愛心用完了',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightLostText' => '沒關係：經文還在等你。再試一次！',
 			'games.flightAgain' => '再試一次',
 			'games.flightNext' => '換一節經文',

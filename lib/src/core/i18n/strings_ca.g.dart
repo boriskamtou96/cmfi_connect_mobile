@@ -47,6 +47,7 @@ class TranslationsCa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$ca auth = _Translations$auth$ca._(_root);
 	@override late final _Translations$countries$ca countries = _Translations$countries$ca._(_root);
 	@override late final _Translations$nav$ca nav = _Translations$nav$ca._(_root);
+	@override late final _Translations$miniPlayer$ca miniPlayer = _Translations$miniPlayer$ca._(_root);
 	@override late final _Translations$globalSearch$ca globalSearch = _Translations$globalSearch$ca._(_root);
 	@override late final _Translations$home$ca home = _Translations$home$ca._(_root);
 	@override late final _Translations$reports$ca reports = _Translations$reports$ca._(_root);
@@ -260,6 +261,20 @@ class _Translations$nav$ca extends Translations$nav$fr {
 	@override String get bible => 'Bíblia';
 	@override String get games => 'Jocs';
 	@override String get menu => 'Tu';
+}
+
+// Path: miniPlayer
+class _Translations$miniPlayer$ca extends Translations$miniPlayer$fr {
+	_Translations$miniPlayer$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'S\'està reproduint';
+	@override String get open => 'Obre el reproductor';
+	@override String get resume => 'Reprèn';
+	@override String get pause => 'Posa en pausa';
+	@override String get close => 'Tanca el reproductor';
 }
 
 // Path: globalSearch
@@ -6461,6 +6476,11 @@ extension on TranslationsCa {
 			'nav.bible' => 'Bíblia',
 			'nav.games' => 'Jocs',
 			'nav.menu' => 'Tu',
+			'miniPlayer.label' => 'S\'està reproduint',
+			'miniPlayer.open' => 'Obre el reproductor',
+			'miniPlayer.resume' => 'Reprèn',
+			'miniPlayer.pause' => 'Posa en pausa',
+			'miniPlayer.close' => 'Tanca el reproductor',
 			'globalSearch.open' => 'Cerca',
 			'globalSearch.hint' => 'Cant, vers, ensenyament…',
 			'globalSearch.tip' => 'Cerca a tota l\'app: cants, Bíblia, ensenyaments, documents, esdeveniments, motius de pregària i pàgines.',
@@ -6757,13 +6777,13 @@ extension on TranslationsCa {
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evangelització',
 			'newItem.editTitle' => 'Edita l\'element',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.save' => 'Desa',
 			'newItem.saved' => ({required Object code}) => '${code} actualitzat.',
 			'newItem.measuresKept' => 'El que mesura no canvia: els dies ja omplerts el mantenen.',
 			'more.title' => 'Més',
 			'more.editProfile' => 'Edita el meu perfil',
-			_ => null,
-		} ?? switch (path) {
 			'more.community' => 'Comunitat',
 			'more.events' => 'Esdeveniments',
 			'more.reports' => 'Informe diari',
@@ -7271,13 +7291,13 @@ extension on TranslationsCa {
 			'premium.freeForAll' => 'La Bíblia, l\'oració, els retirs, l\'informe i els cants continuen sent gratuïts per a tothom.',
 			'premium.includes' => 'Amb Premium',
 			'premium.end.channel' => 'Final de Premium',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.weekTitle' => 'El teu Premium s\'acaba aviat',
 			'premium.end.weekBody' => ({required Object date}) => 'Queden 7 dies, fins al ${date}. Allarga\'l per conservar el teu any i el teu widget.',
 			'premium.end.dayTitle' => 'El teu Premium s\'acaba demà',
 			'premium.end.dayBody' => 'Allarga\'l ara per no perdre res: el període nou s\'afegeix al final.',
 			'premium.end.renewTitle' => 'El teu Premium es renova aviat',
-			_ => null,
-		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => 'El ${date}, rebràs una sol·licitud de pagament al telèfon: aprova-la amb el teu PIN per continuar.',
 			'premium.nudge.title' => 'Segueix el teu camí',
 			'premium.nudge.text' => 'El teu any amb Déu, com avancen els teus objectius i el widget de la pantalla d\'inici.',
@@ -7785,13 +7805,13 @@ extension on TranslationsCa {
 			'bible.removeDownloadText' => 'Els capítols que ja has llegit continuaran disponibles sense connexió.',
 			'bible.offline' => 'Aquest capítol encara no és al teu telèfon. Torna a connectar-te o descarrega aquesta Bíblia per llegir-la sense xarxa.',
 			'bible.notInVersion' => 'Aquest passatge no és en aquesta versió.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.marks' => 'Els meus versos',
 			'bible.favorites' => 'Desats',
 			'bible.highlights' => 'Ressaltats',
 			'bible.noFavorites' => 'Toca un vers i després «Desa a Els meus versos» per trobar-lo aquí.',
 			'bible.noHighlights' => 'Toca un vers i després un color per ressaltar-lo.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.tapHint' => 'Toca un vers per ressaltar-lo, desar-lo, copiar-lo o compartir-lo.',
 			'bible.highlight' => ({required Object color}) => 'Ressalta en ${color}',
 			'bible.colors.yellow' => 'groc',
@@ -8299,13 +8319,13 @@ extension on TranslationsCa {
 			'biblePlan.reminderAt' => 'Hora del recordatori',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} capítols en ${days} dies, uns ${perDay} al dia',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} capítol', other: '${n} capítols', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'en ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'uns ${perDay} al dia',
 			'biblePlan.customDays' => 'Nombre de dies',
 			'biblePlan.customDaysHint' => 'De 1 a 730 dies',
 			'biblePlan.endsOn' => ({required Object date}) => 'Acaba el ${date}',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'El pla comença el ${date}.',
 			'biblePlan.start' => 'Comença el pla',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => 'Dia ${day} de ${total}',
@@ -8813,13 +8833,13 @@ extension on TranslationsCa {
 			'finances.plan.toGive' => ({required Object amount}) => 'A donar: ${amount}',
 			'finances.plan.given' => 'Donat',
 			'finances.plan.carried' => ({required Object amount}) => 'dels quals ${amount} traspassats',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'A apartar: ${amount}',
 			'finances.plan.saved' => 'Apartat',
 			'finances.plan.choosePercent' => 'Tria un percentatge',
 			'finances.plan.nothingPlanned' => 'Res previst aquest mes',
 			'finances.plan.paid' => 'Pagat',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.unassigned' => 'Sense assignar',
 			'finances.plan.overIncome' => ({required Object amount}) => 'Preveus ${amount} més que els teus ingressos.',
 			'finances.plan.advised' => 'Pla aconsellat',
@@ -9327,13 +9347,13 @@ extension on TranslationsCa {
 			'games.offlineKeptShort' => 'Guardat',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} lliçó', other: '${n} lliçons', ), 
 			'games.flightTitle' => 'Vers en vol',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightText' => 'Bonus: atrapa en ordre les paraules d\'un vers',
 			'games.flightHint' => 'Toca a sobre o a sota de la Zoé perquè voli, i atrapa les paraules en ordre.',
 			'games.flightWon' => 'Vers après!',
 			'games.flightLost' => 'La Zoé ha perdut els cors',
 			'games.flightLostText' => 'No passa res: el vers t\'espera. Torna-ho a provar!',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightAgain' => 'Torna-ho a provar',
 			'games.flightNext' => 'Un altre vers',
 			'games.flightDone' => 'Fet',

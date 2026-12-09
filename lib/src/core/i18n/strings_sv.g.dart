@@ -47,6 +47,7 @@ class TranslationsSv extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$sv auth = _Translations$auth$sv._(_root);
 	@override late final _Translations$countries$sv countries = _Translations$countries$sv._(_root);
 	@override late final _Translations$nav$sv nav = _Translations$nav$sv._(_root);
+	@override late final _Translations$miniPlayer$sv miniPlayer = _Translations$miniPlayer$sv._(_root);
 	@override late final _Translations$globalSearch$sv globalSearch = _Translations$globalSearch$sv._(_root);
 	@override late final _Translations$home$sv home = _Translations$home$sv._(_root);
 	@override late final _Translations$reports$sv reports = _Translations$reports$sv._(_root);
@@ -260,6 +261,20 @@ class _Translations$nav$sv extends Translations$nav$fr {
 	@override String get bible => 'Bibel';
 	@override String get games => 'Spel';
 	@override String get menu => 'Du';
+}
+
+// Path: miniPlayer
+class _Translations$miniPlayer$sv extends Translations$miniPlayer$fr {
+	_Translations$miniPlayer$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Spelas nu';
+	@override String get open => 'Öppna spelaren';
+	@override String get resume => 'Återuppta';
+	@override String get pause => 'Pausa';
+	@override String get close => 'Stäng spelaren';
 }
 
 // Path: globalSearch
@@ -6461,6 +6476,11 @@ extension on TranslationsSv {
 			'nav.bible' => 'Bibel',
 			'nav.games' => 'Spel',
 			'nav.menu' => 'Du',
+			'miniPlayer.label' => 'Spelas nu',
+			'miniPlayer.open' => 'Öppna spelaren',
+			'miniPlayer.resume' => 'Återuppta',
+			'miniPlayer.pause' => 'Pausa',
+			'miniPlayer.close' => 'Stäng spelaren',
 			'globalSearch.open' => 'Sök',
 			'globalSearch.hint' => 'Psalm, bibelvers, undervisning…',
 			'globalSearch.tip' => 'Sök i hela appen: psalmer, Bibeln, undervisning, dokument, evenemang, bönämnen och sidor.',
@@ -6757,13 +6777,13 @@ extension on TranslationsSv {
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evangelisation',
 			'newItem.editTitle' => 'Redigera punkten',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.save' => 'Spara',
 			'newItem.saved' => ({required Object code}) => '${code} har uppdaterats.',
 			'newItem.measuresKept' => 'Det den mäter ändras inte: de dagar som redan är ifyllda behåller det.',
 			'more.title' => 'Mer',
 			'more.editProfile' => 'Redigera min profil',
-			_ => null,
-		} ?? switch (path) {
 			'more.community' => 'Gemenskap',
 			'more.events' => 'Evenemang',
 			'more.reports' => 'Dagsrapport',
@@ -7271,13 +7291,13 @@ extension on TranslationsSv {
 			'premium.freeForAll' => 'Bibeln, bönen, retreaterna, rapporten och psalmerna förblir gratis för alla.',
 			'premium.includes' => 'Med Premium',
 			'premium.end.channel' => 'Slut på Premium',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.weekTitle' => 'Ditt Premium tar snart slut',
 			'premium.end.weekBody' => ({required Object date}) => '7 dagar kvar, till och med ${date}. Förläng det för att behålla ditt år och din widget.',
 			'premium.end.dayTitle' => 'Ditt Premium tar slut imorgon',
 			'premium.end.dayBody' => 'Förläng det nu så att du inte förlorar något: den nya perioden läggs till i slutet.',
 			'premium.end.renewTitle' => 'Ditt Premium förnyas snart',
-			_ => null,
-		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => 'Den ${date} kommer en betalningsförfrågan till din telefon: godkänn den med din PIN-kod för att fortsätta.',
 			'premium.nudge.title' => 'Håll koll på din vandring',
 			'premium.nudge.text' => 'Ditt år med Gud, hur dina mål utvecklas och widgeten för startskärmen.',
@@ -7785,13 +7805,13 @@ extension on TranslationsSv {
 			'bible.removeDownloadText' => 'De kapitel du redan har läst finns kvar offline.',
 			'bible.offline' => 'Det här kapitlet finns inte på din telefon ännu. Gå online igen, eller ladda ner den här Bibeln för att läsa den utan nätverk.',
 			'bible.notInVersion' => 'Det här textstället finns inte i den här översättningen.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.marks' => 'Mina verser',
 			'bible.favorites' => 'Sparade',
 			'bible.highlights' => 'Markerade',
 			'bible.noFavorites' => 'Tryck på en vers och sedan på ”Spara i Mina verser” för att hitta den här.',
 			'bible.noHighlights' => 'Tryck på en vers och sedan på en färg för att markera den.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.tapHint' => 'Tryck på en vers för att markera, spara, kopiera eller dela den.',
 			'bible.highlight' => ({required Object color}) => 'Markera med ${color}',
 			'bible.colors.yellow' => 'gult',
@@ -8299,13 +8319,13 @@ extension on TranslationsSv {
 			'biblePlan.reminderAt' => 'Tid för påminnelsen',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} kapitel på ${days} dagar, ungefär ${perDay} per dag',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} kapitel', other: '${n} kapitel', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'på ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'ungefär ${perDay} per dag',
 			'biblePlan.customDays' => 'Antal dagar',
 			'biblePlan.customDaysHint' => 'Från 1 till 730 dagar',
 			'biblePlan.endsOn' => ({required Object date}) => 'Slutar den ${date}',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'Planen börjar den ${date}.',
 			'biblePlan.start' => 'Starta planen',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => 'Dag ${day} av ${total}',
@@ -8813,13 +8833,13 @@ extension on TranslationsSv {
 			'finances.plan.toGive' => ({required Object amount}) => 'Att ge: ${amount}',
 			'finances.plan.given' => 'Givet',
 			'finances.plan.carried' => ({required Object amount}) => 'varav ${amount} överfört',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'Att lägga undan: ${amount}',
 			'finances.plan.saved' => 'Undanlagt',
 			'finances.plan.choosePercent' => 'Välj en procentsats',
 			'finances.plan.nothingPlanned' => 'Inget planerat den här månaden',
 			'finances.plan.paid' => 'Betalt',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.unassigned' => 'Ej fördelat',
 			'finances.plan.overIncome' => ({required Object amount}) => 'Du planerar ${amount} mer än dina inkomster.',
 			'finances.plan.advised' => 'Rekommenderad plan',
@@ -9327,13 +9347,13 @@ extension on TranslationsSv {
 			'games.offlineKeptShort' => 'Sparad',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} lektion', other: '${n} lektioner', ), 
 			'games.flightTitle' => 'Vers i flykt',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightText' => 'Bonus: fånga orden i en vers i rätt ordning',
 			'games.flightHint' => 'Tryck ovanför eller under Zoé för att få henne att flyga, och fånga orden i ordning.',
 			'games.flightWon' => 'Versen är inlärd!',
 			'games.flightLost' => 'Zoé förlorade sina hjärtan',
 			'games.flightLostText' => 'Ingen fara: versen väntar. Försök igen!',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightAgain' => 'Försök igen',
 			'games.flightNext' => 'En annan vers',
 			'games.flightDone' => 'Klar',

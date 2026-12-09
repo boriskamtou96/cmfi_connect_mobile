@@ -248,6 +248,13 @@
     "games": "Pelit",
     "menu": "Sinä"
   },
+  "miniPlayer": {
+    "label": "Nyt soi",
+    "open": "Avaa soitin",
+    "resume": "Jatka",
+    "pause": "Keskeytä",
+    "close": "Sulje soitin"
+  },
   "globalSearch": {
     "open": "Haku",
     "hint": "Virsi, jae, opetus…",

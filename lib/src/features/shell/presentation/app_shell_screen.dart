@@ -4,6 +4,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../core/services/audio_playback.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/app_tones.dart';
@@ -12,11 +13,13 @@ import '../../../routing/app_router.dart';
 import '../../reports/application/report_timer.dart';
 import '../../reports/presentation/widgets/timer_banner.dart';
 import 'app_tab_bar.dart';
+import 'listening_bar.dart';
 import 'signed_in_tasks.dart';
 
 /// The signed-in app: five tabs (12/11/2026: the games in the middle, the
 /// menu last under the photo of the member; the hymns and the prayer open
-/// from the menu), a stopwatch running above them. Each module lights its
+/// from the menu), the teaching heard ([ListeningBar]) and a stopwatch
+/// running above them. Each module lights its
 /// tab in its own color. The bar of the tabs ([AppTabBar], adaptive) goes
 /// away while the member scrolls down and comes back as soon as they scroll
 /// up (08/12/2026).
@@ -144,9 +147,13 @@ class _Tabs extends HookConsumerWidget {
       return false;
     }
 
-    // the stopwatch stays when the tabs go: it takes their place, above the
-    // home indicator
+    // the teaching heard and the stopwatch stay when the tabs go: they take
+    // their place, above the home indicator
     final timing = ref.watch(reportTimerProvider.select((t) => t != null));
+    final listening = ref.watch(
+      playerNowProvider.select(ListeningBar.showsFor),
+    );
+    final floating = timing || listening;
     final bottomInset = MediaQuery.paddingOf(context).bottom;
 
     return Scaffold(
@@ -162,13 +169,17 @@ class _Tabs extends HookConsumerWidget {
         children: [
           AnimatedBuilder(
             animation: shownness,
-            builder: (context, banner) => Padding(
+            builder: (context, bars) => Padding(
               padding: EdgeInsets.only(
-                bottom: timing ? bottomInset * (1 - shownness.value) : 0,
+                bottom: floating ? bottomInset * (1 - shownness.value) : 0,
               ),
-              child: banner,
+              child: bars,
             ),
-            child: const TimerBanner(),
+            // the teaching above the stopwatch, both above the tabs
+            child: const Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [ListeningBar(), TimerBanner()],
+            ),
           ),
           // slides down under the edge of the screen, its top last
           SizeTransition(

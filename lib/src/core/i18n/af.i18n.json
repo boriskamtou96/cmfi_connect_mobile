@@ -248,6 +248,13 @@
     "games": "Speletjies",
     "menu": "Jy"
   },
+  "miniPlayer": {
+    "label": "Speel nou",
+    "open": "Maak die speler oop",
+    "resume": "Hervat",
+    "pause": "Onderbreek",
+    "close": "Maak die speler toe"
+  },
   "globalSearch": {
     "open": "Soek",
     "hint": "Lied, vers, lering…",

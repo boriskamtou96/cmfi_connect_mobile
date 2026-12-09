@@ -47,6 +47,7 @@ class TranslationsAf extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$af auth = _Translations$auth$af._(_root);
 	@override late final _Translations$countries$af countries = _Translations$countries$af._(_root);
 	@override late final _Translations$nav$af nav = _Translations$nav$af._(_root);
+	@override late final _Translations$miniPlayer$af miniPlayer = _Translations$miniPlayer$af._(_root);
 	@override late final _Translations$globalSearch$af globalSearch = _Translations$globalSearch$af._(_root);
 	@override late final _Translations$home$af home = _Translations$home$af._(_root);
 	@override late final _Translations$reports$af reports = _Translations$reports$af._(_root);
@@ -260,6 +261,20 @@ class _Translations$nav$af extends Translations$nav$fr {
 	@override String get bible => 'Bybel';
 	@override String get games => 'Speletjies';
 	@override String get menu => 'Jy';
+}
+
+// Path: miniPlayer
+class _Translations$miniPlayer$af extends Translations$miniPlayer$fr {
+	_Translations$miniPlayer$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Speel nou';
+	@override String get open => 'Maak die speler oop';
+	@override String get resume => 'Hervat';
+	@override String get pause => 'Onderbreek';
+	@override String get close => 'Maak die speler toe';
 }
 
 // Path: globalSearch
@@ -6461,6 +6476,11 @@ extension on TranslationsAf {
 			'nav.bible' => 'Bybel',
 			'nav.games' => 'Speletjies',
 			'nav.menu' => 'Jy',
+			'miniPlayer.label' => 'Speel nou',
+			'miniPlayer.open' => 'Maak die speler oop',
+			'miniPlayer.resume' => 'Hervat',
+			'miniPlayer.pause' => 'Onderbreek',
+			'miniPlayer.close' => 'Maak die speler toe',
 			'globalSearch.open' => 'Soek',
 			'globalSearch.hint' => 'Lied, vers, lering…',
 			'globalSearch.tip' => 'Soek in die hele toep: liedere, Bybel, leringe, dokumente, geleenthede, gebedsonderwerpe en bladsye.',
@@ -6757,13 +6777,13 @@ extension on TranslationsAf {
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evangelisasie',
 			'newItem.editTitle' => 'Wysig die item',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.save' => 'Stoor',
 			'newItem.saved' => ({required Object code}) => '${code} is bygewerk.',
 			'newItem.measuresKept' => 'Wat dit meet, verander nie: die dae wat reeds ingevul is, behou dit.',
 			'more.title' => 'Meer',
 			'more.editProfile' => 'Wysig my profiel',
-			_ => null,
-		} ?? switch (path) {
 			'more.community' => 'Gemeenskap',
 			'more.events' => 'Geleenthede',
 			'more.reports' => 'Daaglikse verslag',
@@ -7271,13 +7291,13 @@ extension on TranslationsAf {
 			'premium.freeForAll' => 'Die Bybel, gebed, retraites, die verslag en die liedere bly gratis vir almal.',
 			'premium.includes' => 'Met Premium',
 			'premium.end.channel' => 'Einde van Premium',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.weekTitle' => 'Jou Premium eindig binnekort',
 			'premium.end.weekBody' => ({required Object date}) => 'Nog 7 dae, tot ${date}. Verleng dit om jou jaar en jou legstuk te behou.',
 			'premium.end.dayTitle' => 'Jou Premium eindig môre',
 			'premium.end.dayBody' => 'Verleng dit nou sodat jy niks verloor nie: die nuwe tydperk word aan die einde bygevoeg.',
 			'premium.end.renewTitle' => 'Jou Premium hernu binnekort',
-			_ => null,
-		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => 'Op ${date} sal \'n betalingsversoek op jou foon kom: keur dit met jou PIN goed om voort te gaan.',
 			'premium.nudge.title' => 'Hou jou wandel dop',
 			'premium.nudge.text' => 'Jou jaar met God, hoe jou doelwitte vorder en die tuisskerm-legstuk.',
@@ -7785,13 +7805,13 @@ extension on TranslationsAf {
 			'bible.removeDownloadText' => 'Die hoofstukke wat jy reeds gelees het, bly sonder internet beskikbaar.',
 			'bible.offline' => 'Hierdie hoofstuk is nog nie op jou foon nie. Gaan weer aanlyn, of laai hierdie Bybel af om dit sonder netwerk te lees.',
 			'bible.notInVersion' => 'Hierdie gedeelte is nie in hierdie vertaling nie.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.marks' => 'My verse',
 			'bible.favorites' => 'Gestoor',
 			'bible.highlights' => 'Gemerk',
 			'bible.noFavorites' => 'Tik op \'n vers, dan “Stoor in My verse”, om dit hier te vind.',
 			'bible.noHighlights' => 'Tik op \'n vers, dan \'n kleur, om dit te merk.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.tapHint' => 'Tik op \'n vers om dit te merk, te stoor, te kopieer of te deel.',
 			'bible.highlight' => ({required Object color}) => 'Merk in ${color}',
 			'bible.colors.yellow' => 'geel',
@@ -8299,13 +8319,13 @@ extension on TranslationsAf {
 			'biblePlan.reminderAt' => 'Herinneringstyd',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} hoofstukke in ${days} dae, ongeveer ${perDay} per dag',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} hoofstuk', other: '${n} hoofstukke', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'in ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'ongeveer ${perDay} per dag',
 			'biblePlan.customDays' => 'Aantal dae',
 			'biblePlan.customDaysHint' => 'Van 1 tot 730 dae',
 			'biblePlan.endsOn' => ({required Object date}) => 'Eindig op ${date}',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'Die plan begin op ${date}.',
 			'biblePlan.start' => 'Begin die plan',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => 'Dag ${day} van ${total}',
@@ -8813,13 +8833,13 @@ extension on TranslationsAf {
 			'finances.plan.toGive' => ({required Object amount}) => 'Om te gee: ${amount}',
 			'finances.plan.given' => 'Gegee',
 			'finances.plan.carried' => ({required Object amount}) => '${amount} daarvan oorgedra',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'Om opsy te sit: ${amount}',
 			'finances.plan.saved' => 'Opsy gesit',
 			'finances.plan.choosePercent' => 'Kies \'n persentasie',
 			'finances.plan.nothingPlanned' => 'Niks beplan hierdie maand nie',
 			'finances.plan.paid' => 'Betaal',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.unassigned' => 'Nie toegewys nie',
 			'finances.plan.overIncome' => ({required Object amount}) => 'Jy beplan ${amount} meer as jou inkomste.',
 			'finances.plan.advised' => 'Aanbevole plan',
@@ -9327,13 +9347,13 @@ extension on TranslationsAf {
 			'games.offlineKeptShort' => 'Bewaar',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} les', other: '${n} lesse', ), 
 			'games.flightTitle' => 'Vers in vlug',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightText' => 'Bonus: vang die woorde van \'n vers in volgorde',
 			'games.flightHint' => 'Tik bo of onder Zoé om haar te laat vlieg, en vang die woorde in volgorde.',
 			'games.flightWon' => 'Vers geleer!',
 			'games.flightLost' => 'Zoé het haar harte verloor',
 			'games.flightLostText' => 'Maak nie saak nie: die vers wag. Probeer weer!',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightAgain' => 'Probeer weer',
 			'games.flightNext' => 'Nog \'n vers',
 			'games.flightDone' => 'Klaar',

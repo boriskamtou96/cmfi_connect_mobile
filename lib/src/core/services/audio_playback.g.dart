@@ -49,3 +49,69 @@ final class AudioPlaybackProvider
 }
 
 String _$audioPlaybackHash() => r'fad3e9de5b5cebccf88f1a835ba6ffd7f3146ce1';
+
+/// What the shared player does now, for the screens that only show it and
+/// play or pause it (the mini player above the tabs), whoever opened the
+/// item. The features keep their own state of what they opened.
+
+@ProviderFor(PlayerNow)
+final playerNowProvider = PlayerNowProvider._();
+
+/// What the shared player does now, for the screens that only show it and
+/// play or pause it (the mini player above the tabs), whoever opened the
+/// item. The features keep their own state of what they opened.
+final class PlayerNowProvider
+    extends $NotifierProvider<PlayerNow, PlayerSnapshot> {
+  /// What the shared player does now, for the screens that only show it and
+  /// play or pause it (the mini player above the tabs), whoever opened the
+  /// item. The features keep their own state of what they opened.
+  PlayerNowProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'playerNowProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$playerNowHash();
+
+  @$internal
+  @override
+  PlayerNow create() => PlayerNow();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(PlayerSnapshot value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<PlayerSnapshot>(value),
+    );
+  }
+}
+
+String _$playerNowHash() => r'039f64f01d3605ae7fb2d5116a874da0183574de';
+
+/// What the shared player does now, for the screens that only show it and
+/// play or pause it (the mini player above the tabs), whoever opened the
+/// item. The features keep their own state of what they opened.
+
+abstract class _$PlayerNow extends $Notifier<PlayerSnapshot> {
+  PlayerSnapshot build();
+  @$mustCallSuper
+  @override
+  void runBuild() {
+    final ref = this.ref as $Ref<PlayerSnapshot, PlayerSnapshot>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<PlayerSnapshot, PlayerSnapshot>,
+              PlayerSnapshot,
+              Object?,
+              Object?
+            >;
+    element.handleCreate(ref, build);
+  }
+}

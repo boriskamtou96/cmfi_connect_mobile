@@ -248,6 +248,13 @@
     "games": "Spil",
     "menu": "Dig"
   },
+  "miniPlayer": {
+    "label": "Afspilles nu",
+    "open": "Åbn afspilleren",
+    "resume": "Genoptag",
+    "pause": "Sæt på pause",
+    "close": "Luk afspilleren"
+  },
   "globalSearch": {
     "open": "Søg",
     "hint": "Salme, vers, undervisning…",

@@ -248,6 +248,13 @@
     "games": "游戏",
     "menu": "你"
   },
+  "miniPlayer": {
+    "label": "正在播放",
+    "open": "打开播放器",
+    "resume": "继续播放",
+    "pause": "暂停",
+    "close": "关闭播放器"
+  },
   "globalSearch": {
     "open": "搜索",
     "hint": "诗歌、经文、教导…",

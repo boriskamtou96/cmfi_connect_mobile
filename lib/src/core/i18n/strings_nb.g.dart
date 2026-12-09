@@ -47,6 +47,7 @@ class TranslationsNb extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$nb auth = _Translations$auth$nb._(_root);
 	@override late final _Translations$countries$nb countries = _Translations$countries$nb._(_root);
 	@override late final _Translations$nav$nb nav = _Translations$nav$nb._(_root);
+	@override late final _Translations$miniPlayer$nb miniPlayer = _Translations$miniPlayer$nb._(_root);
 	@override late final _Translations$globalSearch$nb globalSearch = _Translations$globalSearch$nb._(_root);
 	@override late final _Translations$home$nb home = _Translations$home$nb._(_root);
 	@override late final _Translations$reports$nb reports = _Translations$reports$nb._(_root);
@@ -260,6 +261,20 @@ class _Translations$nav$nb extends Translations$nav$fr {
 	@override String get bible => 'Bibel';
 	@override String get games => 'Spill';
 	@override String get menu => 'Deg';
+}
+
+// Path: miniPlayer
+class _Translations$miniPlayer$nb extends Translations$miniPlayer$fr {
+	_Translations$miniPlayer$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Spilles nå';
+	@override String get open => 'Åpne spilleren';
+	@override String get resume => 'Fortsett';
+	@override String get pause => 'Sett på pause';
+	@override String get close => 'Lukk spilleren';
 }
 
 // Path: globalSearch
@@ -6458,6 +6473,11 @@ extension on TranslationsNb {
 			'nav.bible' => 'Bibel',
 			'nav.games' => 'Spill',
 			'nav.menu' => 'Deg',
+			'miniPlayer.label' => 'Spilles nå',
+			'miniPlayer.open' => 'Åpne spilleren',
+			'miniPlayer.resume' => 'Fortsett',
+			'miniPlayer.pause' => 'Sett på pause',
+			'miniPlayer.close' => 'Lukk spilleren',
 			'globalSearch.open' => 'Søk',
 			'globalSearch.hint' => 'Salme, vers, undervisning …',
 			'globalSearch.tip' => 'Søk i hele appen: salmer, Bibelen, undervisning, dokumenter, arrangementer, bønneemner og sider.',
@@ -6754,13 +6774,13 @@ extension on TranslationsNb {
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evangelisering',
 			'newItem.editTitle' => 'Rediger punktet',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.save' => 'Lagre',
 			'newItem.saved' => ({required Object code}) => '${code} er oppdatert.',
 			'newItem.measuresKept' => 'Det punktet måler, endres ikke: dagene som allerede er fylt ut, beholder det.',
 			'more.title' => 'Mer',
 			'more.editProfile' => 'Rediger profilen min',
-			_ => null,
-		} ?? switch (path) {
 			'more.community' => 'Fellesskap',
 			'more.events' => 'Arrangementer',
 			'more.reports' => 'Daglig rapport',
@@ -7268,13 +7288,13 @@ extension on TranslationsNb {
 			'premium.freeForAll' => 'Bibelen, bønn, retretter, rapporten og salmene forblir gratis for alle.',
 			'premium.includes' => 'Med Premium',
 			'premium.end.channel' => 'Slutten på Premium',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.weekTitle' => 'Premium utløper snart',
 			'premium.end.weekBody' => ({required Object date}) => '7 dager igjen, til ${date}. Forleng det for å beholde året ditt og widgeten din.',
 			'premium.end.dayTitle' => 'Premium utløper i morgen',
 			'premium.end.dayBody' => 'Forleng det nå, så mister du ingenting: den nye perioden legges til på slutten.',
 			'premium.end.renewTitle' => 'Premium fornyes snart',
-			_ => null,
-		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => 'Den ${date} kommer en betalingsforespørsel til telefonen din: godkjenn den med PIN-koden din for å fortsette.',
 			'premium.nudge.title' => 'Hold oversikt over vandringen din',
 			'premium.nudge.text' => 'Året ditt med Gud, hvordan målene dine utvikler seg og widgeten på startskjermen.',
@@ -7782,13 +7802,13 @@ extension on TranslationsNb {
 			'bible.removeDownloadText' => 'Kapitlene du allerede har lest, forblir tilgjengelige uten nett.',
 			'bible.offline' => 'Dette kapitlet ligger ikke på telefonen din ennå. Gå på nett igjen, eller last ned denne Bibelen for å lese den uten nett.',
 			'bible.notInVersion' => 'Denne teksten finnes ikke i denne oversettelsen.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.marks' => 'Mine vers',
 			'bible.favorites' => 'Lagret',
 			'bible.highlights' => 'Markert',
 			'bible.noFavorites' => 'Trykk på et vers, deretter «Lagre i Mine vers», for å finne det her.',
 			'bible.noHighlights' => 'Trykk på et vers, deretter en farge, for å markere det.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.tapHint' => 'Trykk på et vers for å markere, lagre, kopiere eller dele det.',
 			'bible.highlight' => ({required Object color}) => 'Marker med ${color}',
 			'bible.colors.yellow' => 'gult',
@@ -8296,13 +8316,13 @@ extension on TranslationsNb {
 			'biblePlan.reminderAt' => 'Tidspunkt for påminnelsen',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} kapitler på ${days} dager, omtrent ${perDay} om dagen',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} kapittel', other: '${n} kapitler', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'på ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'omtrent ${perDay} om dagen',
 			'biblePlan.customDays' => 'Antall dager',
 			'biblePlan.customDaysHint' => 'Fra 1 til 730 dager',
 			'biblePlan.endsOn' => ({required Object date}) => 'Slutter ${date}',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'Planen starter ${date}.',
 			'biblePlan.start' => 'Start planen',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => 'Dag ${day} av ${total}',
@@ -8810,13 +8830,13 @@ extension on TranslationsNb {
 			'finances.plan.toGive' => ({required Object amount}) => 'Å gi: ${amount}',
 			'finances.plan.given' => 'Gitt',
 			'finances.plan.carried' => ({required Object amount}) => '${amount} av det overført',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'Å sette av: ${amount}',
 			'finances.plan.saved' => 'Satt av',
 			'finances.plan.choosePercent' => 'Velg en prosent',
 			'finances.plan.nothingPlanned' => 'Ingenting planlagt denne måneden',
 			'finances.plan.paid' => 'Betalt',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.unassigned' => 'Ikke fordelt',
 			'finances.plan.overIncome' => ({required Object amount}) => 'Du planlegger ${amount} mer enn inntekten din.',
 			'finances.plan.advised' => 'Anbefalt plan',
@@ -9324,13 +9344,13 @@ extension on TranslationsNb {
 			'games.flightText' => 'Bonus: fang ordene i et vers i riktig rekkefølge',
 			'games.flightHint' => 'Trykk over eller under Zoé for å få henne til å fly, og fang ordene i rekkefølge.',
 			'games.flightWon' => 'Verset er lært!',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightLost' => 'Zoé mistet hjertene sine',
 			'games.flightLostText' => 'Ingen fare: verset venter. Prøv igjen!',
 			'games.flightAgain' => 'Prøv igjen',
 			'games.flightNext' => 'Et annet vers',
 			'games.flightDone' => 'Ferdig',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.title' => 'Erobringen av Kanaan',
 			'games.journey.subtitle' => 'Fra Egypt til Kanaan, ett vers per etappe',
 			'games.journey.stage' => ({required Object n, required Object total}) => 'Etappe ${n} av ${total}',

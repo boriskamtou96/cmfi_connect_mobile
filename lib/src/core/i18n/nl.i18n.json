@@ -248,6 +248,13 @@
     "games": "Spelletjes",
     "menu": "Jij"
   },
+  "miniPlayer": {
+    "label": "Nu aan het afspelen",
+    "open": "De speler openen",
+    "resume": "Hervatten",
+    "pause": "Pauzeren",
+    "close": "De speler sluiten"
+  },
   "globalSearch": {
     "open": "Zoeken",
     "hint": "Lied, vers, onderwijs…",

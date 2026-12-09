@@ -248,6 +248,13 @@
     "games": "Jocs",
     "menu": "Tu"
   },
+  "miniPlayer": {
+    "label": "S'està reproduint",
+    "open": "Obre el reproductor",
+    "resume": "Reprèn",
+    "pause": "Posa en pausa",
+    "close": "Tanca el reproductor"
+  },
   "globalSearch": {
     "open": "Cerca",
     "hint": "Cant, vers, ensenyament…",

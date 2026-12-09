@@ -248,6 +248,13 @@
     "games": "ゲーム",
     "menu": "マイページ"
   },
+  "miniPlayer": {
+    "label": "再生中",
+    "open": "プレーヤーを開く",
+    "resume": "再開",
+    "pause": "一時停止",
+    "close": "プレーヤーを閉じる"
+  },
   "globalSearch": {
     "open": "検索",
     "hint": "賛美歌、聖句、教え…",

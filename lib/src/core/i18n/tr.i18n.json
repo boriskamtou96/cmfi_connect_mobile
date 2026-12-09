@@ -248,6 +248,13 @@
     "games": "Oyunlar",
     "menu": "Sen"
   },
+  "miniPlayer": {
+    "label": "Şimdi çalıyor",
+    "open": "Oynatıcıyı aç",
+    "resume": "Devam et",
+    "pause": "Duraklat",
+    "close": "Oynatıcıyı kapat"
+  },
   "globalSearch": {
     "open": "Ara",
     "hint": "İlahi, ayet, öğreti…",

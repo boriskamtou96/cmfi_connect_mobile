@@ -47,6 +47,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$auth$zh auth = Translations$auth$zh.internal(_root);
 	@override late final Translations$countries$zh countries = Translations$countries$zh.internal(_root);
 	@override late final Translations$nav$zh nav = Translations$nav$zh.internal(_root);
+	@override late final Translations$miniPlayer$zh miniPlayer = Translations$miniPlayer$zh.internal(_root);
 	@override late final Translations$globalSearch$zh globalSearch = Translations$globalSearch$zh.internal(_root);
 	@override late final Translations$home$zh home = Translations$home$zh.internal(_root);
 	@override late final Translations$reports$zh reports = Translations$reports$zh.internal(_root);
@@ -260,6 +261,20 @@ class Translations$nav$zh extends Translations$nav$fr {
 	@override String get bible => '圣经';
 	@override String get games => '游戏';
 	@override String get menu => '你';
+}
+
+// Path: miniPlayer
+class Translations$miniPlayer$zh extends Translations$miniPlayer$fr {
+	Translations$miniPlayer$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => '正在播放';
+	@override String get open => '打开播放器';
+	@override String get resume => '继续播放';
+	@override String get pause => '暂停';
+	@override String get close => '关闭播放器';
 }
 
 // Path: globalSearch
@@ -6305,6 +6320,11 @@ extension on TranslationsZh {
 			'nav.bible' => '圣经',
 			'nav.games' => '游戏',
 			'nav.menu' => '你',
+			'miniPlayer.label' => '正在播放',
+			'miniPlayer.open' => '打开播放器',
+			'miniPlayer.resume' => '继续播放',
+			'miniPlayer.pause' => '暂停',
+			'miniPlayer.close' => '关闭播放器',
 			'globalSearch.open' => '搜索',
 			'globalSearch.hint' => '诗歌、经文、教导…',
 			'globalSearch.tip' => '在整个应用中搜索：诗歌、圣经、教导、文件、活动、代祷事项和页面。',
@@ -6601,13 +6621,13 @@ extension on TranslationsZh {
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => '传福音',
 			'newItem.editTitle' => '编辑项目',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.save' => '保存',
 			'newItem.saved' => ({required Object code}) => '${code} 已更新',
 			'newItem.measuresKept' => '记录方式不会改变：已填写的日子会保留它。',
 			'more.title' => '更多',
 			'more.editProfile' => '编辑我的资料',
-			_ => null,
-		} ?? switch (path) {
 			'more.community' => '团契',
 			'more.events' => '活动',
 			'more.reports' => '每日汇报',
@@ -7115,13 +7135,13 @@ extension on TranslationsZh {
 			'premium.freeForAll' => '圣经、祷告、退修、报告和诗歌对所有人始终免费。',
 			'premium.includes' => 'Premium 包含',
 			'premium.end.channel' => 'Premium 到期',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.weekTitle' => '你的 Premium 即将到期',
 			'premium.end.weekBody' => ({required Object date}) => '还剩 7 天，到 ${date} 为止。续期即可保留你的年度回顾和小组件。',
 			'premium.end.dayTitle' => '你的 Premium 明天到期',
 			'premium.end.dayBody' => '现在续期，什么都不会丢失：新的时段会接在后面。',
 			'premium.end.renewTitle' => '你的 Premium 即将续订',
-			_ => null,
-		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => '${date}，一笔付款请求将发到你的手机：用 PIN 码确认即可继续。',
 			'premium.nudge.title' => '记录你的属灵历程',
 			'premium.nudge.text' => '你与神同行的一年、目标的进展，以及主屏幕小组件。',
@@ -7629,13 +7649,13 @@ extension on TranslationsZh {
 			'bible.removeDownloadText' => '你已读过的章节仍可离线阅读。',
 			'bible.offline' => '这一章还不在你的手机上。请重新联网，或下载这本圣经以便离线阅读。',
 			'bible.notInVersion' => '这个译本中没有这段经文。',
+			_ => null,
+		} ?? switch (path) {
 			'bible.marks' => '我的经文',
 			'bible.favorites' => '收藏',
 			'bible.highlights' => '标记',
 			'bible.noFavorites' => '点一节经文，再点“收藏到我的经文”，就能在这里找到它。',
 			'bible.noHighlights' => '点一节经文，再选一种颜色来标记它。',
-			_ => null,
-		} ?? switch (path) {
 			'bible.tapHint' => '点一节经文，即可标记、收藏、复制或分享。',
 			'bible.highlight' => ({required Object color}) => '用${color}标记',
 			'bible.colors.yellow' => '黄色',
@@ -8143,13 +8163,13 @@ extension on TranslationsZh {
 			'biblePlan.reminderAt' => '提醒时间',
 			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} 天读 ${chapters} 章，每天约 ${perDay} 章',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 章', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => '${days}读完',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => '每天约 ${perDay} 章',
 			'biblePlan.customDays' => '天数',
 			'biblePlan.customDaysHint' => '1 到 730 天',
 			'biblePlan.endsOn' => ({required Object date}) => '${date} 结束',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => '计划将于 ${date} 开始。',
 			'biblePlan.start' => '开始计划',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => '第 ${day} 天，共 ${total} 天',
@@ -8657,13 +8677,13 @@ extension on TranslationsZh {
 			'finances.plan.toGive' => ({required Object amount}) => '待奉献：${amount}',
 			'finances.plan.given' => '已奉献',
 			'finances.plan.carried' => ({required Object amount}) => '其中 ${amount} 为结转',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => '待存入：${amount}',
 			'finances.plan.saved' => '已存入',
 			'finances.plan.choosePercent' => '选择百分比',
 			'finances.plan.nothingPlanned' => '本月没有计划',
 			'finances.plan.paid' => '已付清',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.unassigned' => '未分配',
 			'finances.plan.overIncome' => ({required Object amount}) => '你的计划比收入多 ${amount}。',
 			'finances.plan.advised' => '建议计划',
@@ -9171,13 +9191,13 @@ extension on TranslationsZh {
 			'games.flightText' => '额外游戏：按顺序接住经文的词语',
 			'games.flightHint' => '点击佐伊上方或下方让她飞起来，按顺序接住词语。',
 			'games.flightWon' => '经文记住了！',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightLost' => '佐伊失去了所有的心',
 			'games.flightLostText' => '没关系：经文在等你。再试一次！',
 			'games.flightAgain' => '再试一次',
 			'games.flightNext' => '换一节经文',
 			'games.flightDone' => '完成',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.title' => '征服迦南',
 			'games.journey.subtitle' => '从埃及到迦南，每一站一节经文',
 			'games.journey.stage' => ({required Object n, required Object total}) => '第 ${n} 站，共 ${total} 站',

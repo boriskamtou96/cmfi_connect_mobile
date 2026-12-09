@@ -248,6 +248,13 @@
     "games": "Spel",
     "menu": "Du"
   },
+  "miniPlayer": {
+    "label": "Spelas nu",
+    "open": "Öppna spelaren",
+    "resume": "Återuppta",
+    "pause": "Pausa",
+    "close": "Stäng spelaren"
+  },
   "globalSearch": {
     "open": "Sök",
     "hint": "Psalm, bibelvers, undervisning…",

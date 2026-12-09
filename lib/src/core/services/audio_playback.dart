@@ -124,3 +124,19 @@ AudioPlayback audioPlayback(Ref ref) {
   ref.onDispose(player.dispose);
   return player;
 }
+
+/// What the shared player does now, for the screens that only show it and
+/// play or pause it (the mini player above the tabs), whoever opened the
+/// item. The features keep their own state of what they opened.
+@Riverpod(keepAlive: true)
+class PlayerNow extends _$PlayerNow {
+  @override
+  PlayerSnapshot build() {
+    final player = ref.watch(audioPlaybackProvider);
+    final subscription = player.snapshots.listen((snapshot) {
+      state = snapshot;
+    });
+    ref.onDispose(subscription.cancel);
+    return player.snapshot;
+  }
+}

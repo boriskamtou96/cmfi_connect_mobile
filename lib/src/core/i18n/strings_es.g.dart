@@ -47,6 +47,7 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$es auth = _Translations$auth$es._(_root);
 	@override late final _Translations$countries$es countries = _Translations$countries$es._(_root);
 	@override late final _Translations$nav$es nav = _Translations$nav$es._(_root);
+	@override late final _Translations$miniPlayer$es miniPlayer = _Translations$miniPlayer$es._(_root);
 	@override late final _Translations$globalSearch$es globalSearch = _Translations$globalSearch$es._(_root);
 	@override late final _Translations$home$es home = _Translations$home$es._(_root);
 	@override late final _Translations$reports$es reports = _Translations$reports$es._(_root);
@@ -260,6 +261,20 @@ class _Translations$nav$es extends Translations$nav$fr {
 	@override String get bible => 'Biblia';
 	@override String get games => 'Juegos';
 	@override String get menu => 'Tú';
+}
+
+// Path: miniPlayer
+class _Translations$miniPlayer$es extends Translations$miniPlayer$fr {
+	_Translations$miniPlayer$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Reproduciendo';
+	@override String get open => 'Abrir el reproductor';
+	@override String get resume => 'Reanudar';
+	@override String get pause => 'Pausar';
+	@override String get close => 'Cerrar el reproductor';
 }
 
 // Path: globalSearch
@@ -6456,6 +6471,11 @@ extension on TranslationsEs {
 			'nav.bible' => 'Biblia',
 			'nav.games' => 'Juegos',
 			'nav.menu' => 'Tú',
+			'miniPlayer.label' => 'Reproduciendo',
+			'miniPlayer.open' => 'Abrir el reproductor',
+			'miniPlayer.resume' => 'Reanudar',
+			'miniPlayer.pause' => 'Pausar',
+			'miniPlayer.close' => 'Cerrar el reproductor',
 			'globalSearch.open' => 'Buscar',
 			'globalSearch.hint' => 'Himno, versículo, enseñanza…',
 			'globalSearch.tip' => 'Busca en toda la app: himnos, Biblia, enseñanzas, documentos, eventos, motivos de oración y páginas.',
@@ -6752,13 +6772,13 @@ extension on TranslationsEs {
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evangelización',
 			'newItem.editTitle' => 'Modificar el elemento',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.save' => 'Guardar',
 			'newItem.saved' => ({required Object code}) => '${code} modificado',
 			'newItem.measuresKept' => 'Lo que mide no cambia: los días ya completados lo conservan.',
 			'more.title' => 'Más',
 			'more.editProfile' => 'Editar mi perfil',
-			_ => null,
-		} ?? switch (path) {
 			'more.community' => 'Comunidad',
 			'more.events' => 'Eventos',
 			'more.reports' => 'Informe diario',
@@ -7266,13 +7286,13 @@ extension on TranslationsEs {
 			'premium.freeForAll' => 'La Biblia, la oración, los retiros, el informe y los cantos siguen siendo gratis para todos.',
 			'premium.includes' => 'Con Premium',
 			'premium.end.channel' => 'Fin de Premium',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.weekTitle' => 'Tu Premium termina pronto',
 			'premium.end.weekBody' => ({required Object date}) => 'Quedan 7 días, hasta el ${date}. Prolóngalo para conservar tu año y tu widget.',
 			'premium.end.dayTitle' => 'Tu Premium termina mañana',
 			'premium.end.dayBody' => 'Prolóngalo ahora para no perder nada: el nuevo período se suma al final.',
 			'premium.end.renewTitle' => 'Tu Premium se renueva pronto',
-			_ => null,
-		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => 'El ${date}, llegará una solicitud de pago a tu teléfono: valídala con tu PIN para continuar.',
 			'premium.nudge.title' => 'Guarda el rastro de tu camino',
 			'premium.nudge.text' => 'Tu año con Dios, la evolución de tus objetivos y el widget de la pantalla de inicio.',
@@ -7780,13 +7800,13 @@ extension on TranslationsEs {
 			'bible.removeDownloadText' => 'Los capítulos que ya leíste siguen disponibles sin conexión.',
 			'bible.offline' => 'Este capítulo aún no está en tu teléfono. Vuelve a conectarte, o descarga esta Biblia para leerla sin conexión.',
 			'bible.notInVersion' => 'Este pasaje no está en esta versión.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.marks' => 'Mis versículos',
 			'bible.favorites' => 'Guardados',
 			'bible.highlights' => 'Resaltados',
 			'bible.noFavorites' => 'Toca un versículo y luego «Guardar en Mis versículos» para encontrarlo aquí.',
 			'bible.noHighlights' => 'Toca un versículo y luego un color para resaltarlo.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.tapHint' => 'Toca un versículo para resaltarlo, guardarlo, copiarlo o compartirlo.',
 			'bible.highlight' => ({required Object color}) => 'Resaltar en ${color}',
 			'bible.colors.yellow' => 'amarillo',
@@ -8294,13 +8314,13 @@ extension on TranslationsEs {
 			'biblePlan.reminderAt' => 'Hora del recordatorio',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} capítulos en ${days} días, unos ${perDay} al día',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} capítulo', other: '${n} capítulos', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'en ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'unos ${perDay} al día',
 			'biblePlan.customDays' => 'Número de días',
 			'biblePlan.customDaysHint' => 'De 1 a 730 días',
 			'biblePlan.endsOn' => ({required Object date}) => 'Termina el ${date}',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'El plan empieza el ${date}.',
 			'biblePlan.start' => 'Empezar el plan',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => 'Día ${day} de ${total}',
@@ -8808,13 +8828,13 @@ extension on TranslationsEs {
 			'finances.plan.toGive' => ({required Object amount}) => 'Por dar: ${amount}',
 			'finances.plan.given' => 'Dado',
 			'finances.plan.carried' => ({required Object amount}) => 'de ello ${amount} pendientes',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'Por apartar: ${amount}',
 			'finances.plan.saved' => 'Apartado',
 			'finances.plan.choosePercent' => 'Elegir un porcentaje',
 			'finances.plan.nothingPlanned' => 'Nada previsto este mes',
 			'finances.plan.paid' => 'Pagado',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.unassigned' => 'Sin repartir',
 			'finances.plan.overIncome' => ({required Object amount}) => 'Prevés ${amount} más que tu ingreso.',
 			'finances.plan.advised' => 'Plan aconsejado',
@@ -9322,13 +9342,13 @@ extension on TranslationsEs {
 			'games.flightHint' => 'Toca encima o debajo de Zoé para hacerla volar y atrapa las palabras en orden.',
 			'games.flightWon' => '¡Versículo grabado!',
 			'games.flightLost' => 'Zoé perdió sus corazones',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightLostText' => 'No pasa nada: el versículo te espera. ¡Inténtalo otra vez!',
 			'games.flightAgain' => 'Reintentar',
 			'games.flightNext' => 'Otro versículo',
 			'games.flightDone' => 'Terminar',
 			'games.journey.title' => 'La conquista de Canaán',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.subtitle' => 'De Egipto a Canaán, un versículo por etapa',
 			'games.journey.stage' => ({required Object n, required Object total}) => 'Etapa ${n} de ${total}',
 			'games.journey.places.0' => 'Egipto',

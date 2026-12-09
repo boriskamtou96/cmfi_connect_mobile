@@ -12,7 +12,10 @@ import 'audio_playback.dart';
 /// time something is played, not at launch; the only `AudioService.init`
 /// of the app.
 class AudioServicePlayer implements AudioPlayback {
-  final _player = AudioPlayer();
+  // made at the first sound, not when a screen only looks (the mini player
+  // of the tabs, at launch)
+  AudioPlayer? _made;
+  AudioPlayer get _player => _made ??= AudioPlayer();
   final _snapshots = StreamController<PlayerSnapshot>.broadcast();
   final _subscriptions = <StreamSubscription<Object?>>[];
   final _skips = _Skips();
@@ -181,7 +184,7 @@ class AudioServicePlayer implements AudioPlayback {
     for (final subscription in _subscriptions) {
       await subscription.cancel();
     }
-    await _player.dispose();
+    await _made?.dispose();
     await _snapshots.close();
   }
 }

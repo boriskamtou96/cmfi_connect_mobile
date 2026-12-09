@@ -87,8 +87,8 @@ void main() {
             activityTypeId: 2,
             code: 'PS',
             label: 'Prière seule',
-            startedAt: now.subtract(const Duration(minutes: 45)),
-            pausedAt: now,
+            startedAt: sameDay(now, 45),
+            pausedAt: sameDay(now, 45).add(const Duration(minutes: 45)),
           ).toJson(),
         ),
       },
@@ -150,7 +150,8 @@ void main() {
     );
   });
 
-  /// A stopwatch on [code] started [minutes] ago, paused now.
+  /// A stopwatch on [code] started [minutes] ago, paused now (just after
+  /// midnight: started at midnight, so it still counts for today).
   Map<String, Object> pausedTimer(
     int id,
     String code,
@@ -164,8 +165,8 @@ void main() {
           activityTypeId: id,
           code: code,
           label: label,
-          startedAt: now.subtract(Duration(minutes: minutes)),
-          pausedAt: now,
+          startedAt: sameDay(now, minutes),
+          pausedAt: sameDay(now, minutes).add(Duration(minutes: minutes)),
         ).toJson(),
       ),
     };
@@ -254,4 +255,13 @@ void main() {
     expect(entry.quantity, 3);
     expect(entry.durationMinutes, 10);
   });
+}
+
+/// [minutes] before [now], but not before midnight: the minutes of a
+/// stopwatch go to the day it started on, and a test run just after
+/// midnight would otherwise look for them in today's report.
+DateTime sameDay(DateTime now, int minutes) {
+  final start = now.subtract(Duration(minutes: minutes));
+  final midnight = DateTime(now.year, now.month, now.day);
+  return start.isBefore(midnight) ? midnight : start;
 }

@@ -30,9 +30,32 @@ abstract class Hymn with _$Hymn {
     String? author,
     @Default('') String firstLine,
     required List<HymnPart> parts,
+
+    /// The recording of the hymn, when the book has one.
+    HymnAudio? audio,
   }) = _Hymn;
 
   factory Hymn.fromJson(Map<String, dynamic> json) => _$HymnFromJson(json);
+}
+
+/// A hymn's recording: [url] like the other media (the CDN's address, or
+/// relative to the API host), [durationSeconds] and [sizeBytes] known before
+/// it is heard.
+@freezed
+abstract class HymnAudio with _$HymnAudio {
+  const factory HymnAudio({
+    required String url,
+    @Default(0) int durationSeconds,
+    @Default(0) int sizeBytes,
+  }) = _HymnAudio;
+
+  const HymnAudio._();
+
+  factory HymnAudio.fromJson(Map<String, dynamic> json) =>
+      _$HymnAudioFromJson(json);
+
+  Duration? get duration =>
+      durationSeconds > 0 ? Duration(seconds: durationSeconds) : null;
 }
 
 /// A whole hymn book, as returned by GET /v1/hymns/books/:code and kept on the phone.

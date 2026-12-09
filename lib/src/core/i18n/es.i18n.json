@@ -857,6 +857,15 @@
       "shareText": "Compartir el texto",
       "copy": "Copiar",
       "reference": "— Himno {number}, {title}"
+    },
+    "audio": {
+      "listen": "Escuchar este canto",
+      "pause": "Pausa",
+      "resume": "Reanudar",
+      "stop": "Dejar de escuchar",
+      "offline": "Sin red, este canto aún no se puede escuchar. Una vez escuchado, se queda en tu teléfono.",
+      "hasAudio": "Para escuchar",
+      "nowPlaying": "Escuchando"
     }
   },
   "comingSoon": {

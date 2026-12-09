@@ -639,6 +639,7 @@ class _Translations$hymns$hi extends Translations$hymns$fr {
 	@override String get changeBook => 'भजन-पुस्तक बदलो';
 	@override String get random => 'कोई भी';
 	@override late final _Translations$hymns$lyrics$hi lyrics = _Translations$hymns$lyrics$hi._(_root);
+	@override late final _Translations$hymns$audio$hi audio = _Translations$hymns$audio$hi._(_root);
 }
 
 // Path: comingSoon
@@ -3113,6 +3114,22 @@ class _Translations$hymns$lyrics$hi extends Translations$hymns$lyrics$fr {
 	@override String get shareText => 'पाठ साझा करो';
 	@override String get copy => 'कॉपी करो';
 	@override String reference({required Object number, required Object title}) => '— भजन ${number}, ${title}';
+}
+
+// Path: hymns.audio
+class _Translations$hymns$audio$hi extends Translations$hymns$audio$fr {
+	_Translations$hymns$audio$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get listen => 'यह भजन सुनो';
+	@override String get pause => 'रोको';
+	@override String get resume => 'फिर से चलाओ';
+	@override String get stop => 'सुनना बंद करो';
+	@override String get offline => 'नेटवर्क के बिना यह भजन अभी नहीं सुना जा सकता। एक बार सुनने के बाद यह तुम्हारे फ़ोन पर रहता है।';
+	@override String get hasAudio => 'सुनने के लिए उपलब्ध';
+	@override String get nowPlaying => 'अभी सुन रहे हो';
 }
 
 // Path: events.tabs
@@ -6118,6 +6135,13 @@ extension on TranslationsHi {
 			'hymns.lyrics.shareText' => 'पाठ साझा करो',
 			'hymns.lyrics.copy' => 'कॉपी करो',
 			'hymns.lyrics.reference' => ({required Object number, required Object title}) => '— भजन ${number}, ${title}',
+			'hymns.audio.listen' => 'यह भजन सुनो',
+			'hymns.audio.pause' => 'रोको',
+			'hymns.audio.resume' => 'फिर से चलाओ',
+			'hymns.audio.stop' => 'सुनना बंद करो',
+			'hymns.audio.offline' => 'नेटवर्क के बिना यह भजन अभी नहीं सुना जा सकता। एक बार सुनने के बाद यह तुम्हारे फ़ोन पर रहता है।',
+			'hymns.audio.hasAudio' => 'सुनने के लिए उपलब्ध',
+			'hymns.audio.nowPlaying' => 'अभी सुन रहे हो',
 			'comingSoon.badge' => 'जल्द आ रहा है',
 			'comingSoon.backHome' => 'होम पर वापस जाओ',
 			'events.title' => 'कार्यक्रम',
@@ -6446,6 +6470,8 @@ extension on TranslationsHi {
 			'premium.welcome.monthsTag' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} महीना मुफ़्त', other: '${n} महीने मुफ़्त', ), 
 			'premium.welcome.daysTag' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दिन मुफ़्त', other: '${n} दिन मुफ़्त', ), 
 			'premium.welcome.monthlyLine' => ({required Object price}) => '${price} प्रति माह, कोई बंधन नहीं',
+			_ => null,
+		} ?? switch (path) {
 			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '${price} प्रति वर्ष, यानी ${perMonth} प्रति माह',
 			'premium.welcome.subscribeAt' => ({required Object price}) => 'सदस्यता लो · ${price}',
 			'premium.welcome.later' => 'बाद में',
@@ -6453,8 +6479,6 @@ extension on TranslationsHi {
 			'premium.welcome.statsText' => 'हफ़्ते दर हफ़्ते उनकी प्रगति।',
 			'premium.welcome.offlineText' => 'संदेश कहीं भी सुनो।',
 			'premium.welcome.supportText' => 'ऐप पूरी संगति के लिए चलता और बढ़ता है।',
-			_ => null,
-		} ?? switch (path) {
 			'homeWidget.title' => 'आज',
 			'homeWidget.done' => 'हो गया',
 			'homeWidget.todo' => 'भरना बाकी',
@@ -6960,6 +6984,8 @@ extension on TranslationsHi {
 			'bible.listen.families.poetic' => 'काव्य पुस्तकें',
 			'bible.listen.families.prophets' => 'भविष्यद्वक्ता',
 			'bible.listen.families.gospels' => 'सुसमाचार',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.families.apostolic' => 'प्रेरितों के काम और पत्रियाँ',
 			'bible.listen.families.revelation' => 'प्रकाशितवाक्य',
 			'bible.listen.back15' => '15 सेकंड पीछे',
@@ -6967,8 +6993,6 @@ extension on TranslationsHi {
 			'bible.listen.previousChapter' => 'पिछला अध्याय',
 			'bible.listen.nextChapter' => 'अगला अध्याय',
 			'bible.listen.play' => 'सुनें',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.pause' => 'रोकें',
 			'bible.listen.creditHint' => 'Trésorsonore की वेबसाइट खोलें',
 			'bible.listen.progress' => 'अध्याय की प्रगति',
@@ -7474,6 +7498,8 @@ extension on TranslationsHi {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} घंटे ${m}',
 			'teachings.left' => ({required Object time}) => '${time} बाकी',
 			'teachings.nowPlaying' => 'चल रहा है',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.resume' => 'फिर से शुरू करें',
 			'teachings.editions' => 'संस्करण',
 			'teachings.allOfCategory' => 'सभी संदेश',
@@ -7481,8 +7507,6 @@ extension on TranslationsHi {
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} संस्करण', other: '${n} संस्करण', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${name} का संदेश देखें', other: '${name} के सभी ${n} संदेश देखें', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'इस संस्करण के बाहर ${n} और संदेश', other: 'इस संस्करण के बाहर ${n} और संदेश', ), 
-			_ => null,
-		} ?? switch (path) {
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'यह संदेश डाउनलोड करें', other: 'सभी ${n} संदेश डाउनलोड करें', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'बचा हुआ संदेश डाउनलोड करें', other: 'बचे हुए ${n} संदेश डाउनलोड करें', ), 
 			'teachings.batchTitle' => 'अपने फ़ोन पर रखें?',
@@ -7988,6 +8012,8 @@ extension on TranslationsHi {
 			'games.journey.stage' => ({required Object total, required Object n}) => '${total} में से पड़ाव ${n}',
 			'games.journey.places.0' => 'मिस्र',
 			'games.journey.places.1' => 'मिस्र से निकलना',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.places.2' => 'लाल समुद्र',
 			'games.journey.places.3' => 'एलीम',
 			'games.journey.places.4' => 'रपीदीम',
@@ -7995,8 +8021,6 @@ extension on TranslationsHi {
 			'games.journey.places.6' => 'मिलापवाला तम्बू',
 			'games.journey.places.7' => 'कादेश',
 			'games.journey.places.8' => 'मोआब के अराबा',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.9' => 'यरदन',
 			'games.journey.places.10' => 'यरीहो',
 			'games.journey.places.11' => 'कनान',

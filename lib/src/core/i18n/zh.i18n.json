@@ -838,6 +838,15 @@
       "shareText": "分享文字",
       "copy": "复制",
       "reference": "— 第 {number} 首，{title}"
+    },
+    "audio": {
+      "listen": "收听这首诗歌",
+      "pause": "暂停",
+      "resume": "继续",
+      "stop": "停止收听",
+      "offline": "没有网络时还不能收听这首诗歌。听过一次后，它会保存在你的手机上。",
+      "hasAudio": "可收听",
+      "nowPlaying": "正在收听"
     }
   },
   "comingSoon": {

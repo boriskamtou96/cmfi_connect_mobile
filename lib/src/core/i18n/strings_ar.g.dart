@@ -678,6 +678,7 @@ class _Translations$hymns$ar extends Translations$hymns$fr {
 	@override String get changeBook => 'تغيير كتاب الترانيم';
 	@override String get random => 'عشوائيًا';
 	@override late final _Translations$hymns$lyrics$ar lyrics = _Translations$hymns$lyrics$ar._(_root);
+	@override late final _Translations$hymns$audio$ar audio = _Translations$hymns$audio$ar._(_root);
 }
 
 // Path: comingSoon
@@ -3494,6 +3495,22 @@ class _Translations$hymns$lyrics$ar extends Translations$hymns$lyrics$fr {
 	@override String get shareText => 'مشاركة النص';
 	@override String get copy => 'نسخ';
 	@override String reference({required Object number, required Object title}) => '— الترنيمة ${number}، ${title}';
+}
+
+// Path: hymns.audio
+class _Translations$hymns$audio$ar extends Translations$hymns$audio$fr {
+	_Translations$hymns$audio$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get listen => 'استمع إلى هذه الترنيمة';
+	@override String get pause => 'إيقاف مؤقت';
+	@override String get resume => 'متابعة';
+	@override String get stop => 'إيقاف الاستماع';
+	@override String get offline => 'لا يمكنك الاستماع إلى هذه الترنيمة دون شبكة بعد. بعد أن تستمع إليها، تبقى على هاتفك.';
+	@override String get hasAudio => 'متاحة للاستماع';
+	@override String get nowPlaying => 'قيد الاستماع';
 }
 
 // Path: events.tabs
@@ -6652,6 +6669,13 @@ extension on TranslationsAr {
 			'hymns.lyrics.shareText' => 'مشاركة النص',
 			'hymns.lyrics.copy' => 'نسخ',
 			'hymns.lyrics.reference' => ({required Object number, required Object title}) => '— الترنيمة ${number}، ${title}',
+			'hymns.audio.listen' => 'استمع إلى هذه الترنيمة',
+			'hymns.audio.pause' => 'إيقاف مؤقت',
+			'hymns.audio.resume' => 'متابعة',
+			'hymns.audio.stop' => 'إيقاف الاستماع',
+			'hymns.audio.offline' => 'لا يمكنك الاستماع إلى هذه الترنيمة دون شبكة بعد. بعد أن تستمع إليها، تبقى على هاتفك.',
+			'hymns.audio.hasAudio' => 'متاحة للاستماع',
+			'hymns.audio.nowPlaying' => 'قيد الاستماع',
 			'comingSoon.badge' => 'قريبًا',
 			'comingSoon.backHome' => 'العودة إلى الرئيسية',
 			'events.title' => 'الفعاليات',
@@ -6980,6 +7004,8 @@ extension on TranslationsAr {
 			'premium.welcome.monthsTag' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'مجانًا', one: 'شهر مجاني', two: 'شهران مجانًا', few: '${n} أشهر مجانًا', many: '${n} شهرًا مجانًا', other: '${n} شهر مجانًا', ), 
 			'premium.welcome.daysTag' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'مجانًا', one: 'يوم مجاني', two: 'يومان مجانًا', few: '${n} أيام مجانًا', many: '${n} يومًا مجانًا', other: '${n} يوم مجانًا', ), 
 			'premium.welcome.monthlyLine' => ({required Object price}) => '${price} شهريًا، دون التزام',
+			_ => null,
+		} ?? switch (path) {
 			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '${price} سنويًا، أي ${perMonth} شهريًا',
 			'premium.welcome.subscribeAt' => ({required Object price}) => 'اشترك · ${price}',
 			'premium.welcome.later' => 'لاحقًا',
@@ -6987,8 +7013,6 @@ extension on TranslationsAr {
 			'premium.welcome.statsText' => 'تطوّرها أسبوعًا بعد أسبوع.',
 			'premium.welcome.offlineText' => 'استمع إلى الرسائل في كل مكان.',
 			'premium.welcome.supportText' => 'التطبيق يحيا وينمو من أجل الجماعة كلها.',
-			_ => null,
-		} ?? switch (path) {
 			'homeWidget.title' => 'اليوم',
 			'homeWidget.done' => 'تم',
 			'homeWidget.todo' => 'للتعبئة',
@@ -7494,6 +7518,8 @@ extension on TranslationsAr {
 			'bible.listen.families.poetic' => 'الأسفار الشعرية',
 			'bible.listen.families.prophets' => 'الأنبياء',
 			'bible.listen.families.gospels' => 'الأناجيل',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.families.apostolic' => 'أعمال الرسل والرسائل',
 			'bible.listen.families.revelation' => 'سفر الرؤيا',
 			'bible.listen.back15' => 'الرجوع 15 ثانية',
@@ -7501,8 +7527,6 @@ extension on TranslationsAr {
 			'bible.listen.previousChapter' => 'الأصحاح السابق',
 			'bible.listen.nextChapter' => 'الأصحاح التالي',
 			'bible.listen.play' => 'استمع',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.pause' => 'إيقاف مؤقت',
 			'bible.listen.creditHint' => 'فتح موقع Trésorsonore',
 			'bible.listen.progress' => 'التقدّم في الأصحاح',
@@ -8008,6 +8032,8 @@ extension on TranslationsAr {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} س ${m}',
 			'teachings.left' => ({required Object time}) => 'متبقٍ ${time}',
 			'teachings.nowPlaying' => 'قيد التشغيل',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.resume' => 'متابعة',
 			'teachings.editions' => 'الدورات',
 			'teachings.allOfCategory' => 'كل الرسائل',
@@ -8015,8 +8041,6 @@ extension on TranslationsAr {
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا دورات', one: 'دورة واحدة', two: 'دورتان', few: '${n} دورات', many: '${n} دورة', other: '${n} دورة', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا رسائل في ${name}', one: 'اعرض رسالة ${name}', two: 'اعرض رسالتَي ${name}', few: 'اعرض رسائل ${name} الـ${n}', many: 'اعرض رسائل ${name} الـ${n}', other: 'اعرض رسائل ${name} الـ${n}', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'رسالة أخرى خارج هذه الدورة', other: '${n} رسائل أخرى خارج هذه الدورة', ), 
-			_ => null,
-		} ?? switch (path) {
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'تنزيل هذه الرسالة', other: 'تنزيل الرسائل الـ ${n}', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'تنزيل الرسالة الناقصة', other: 'تنزيل الرسائل الناقصة (${n})', ), 
 			'teachings.batchTitle' => 'الاحتفاظ بها على هاتفك؟',
@@ -8522,6 +8546,8 @@ extension on TranslationsAr {
 			'games.journey.stage' => ({required Object n, required Object total}) => 'المرحلة ${n} من ${total}',
 			'games.journey.places.0' => 'مصر',
 			'games.journey.places.1' => 'الخروج من مصر',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.places.2' => 'البحر الأحمر',
 			'games.journey.places.3' => 'إيليم',
 			'games.journey.places.4' => 'رفيديم',
@@ -8529,8 +8555,6 @@ extension on TranslationsAr {
 			'games.journey.places.6' => 'خيمة الاجتماع',
 			'games.journey.places.7' => 'قادش',
 			'games.journey.places.8' => 'عربات موآب',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.9' => 'الأردن',
 			'games.journey.places.10' => 'أريحا',
 			'games.journey.places.11' => 'كنعان',

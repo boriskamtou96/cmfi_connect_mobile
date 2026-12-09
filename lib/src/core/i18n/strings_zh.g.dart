@@ -629,6 +629,7 @@ class _Translations$hymns$zh extends Translations$hymns$fr {
 	@override String get changeBook => '切换诗歌本';
 	@override String get random => '随机';
 	@override late final _Translations$hymns$lyrics$zh lyrics = _Translations$hymns$lyrics$zh._(_root);
+	@override late final _Translations$hymns$audio$zh audio = _Translations$hymns$audio$zh._(_root);
 }
 
 // Path: comingSoon
@@ -3012,6 +3013,22 @@ class _Translations$hymns$lyrics$zh extends Translations$hymns$lyrics$fr {
 	@override String get shareText => '分享文字';
 	@override String get copy => '复制';
 	@override String reference({required Object number, required Object title}) => '— 第 ${number} 首，${title}';
+}
+
+// Path: hymns.audio
+class _Translations$hymns$audio$zh extends Translations$hymns$audio$fr {
+	_Translations$hymns$audio$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get listen => '收听这首诗歌';
+	@override String get pause => '暂停';
+	@override String get resume => '继续';
+	@override String get stop => '停止收听';
+	@override String get offline => '没有网络时还不能收听这首诗歌。听过一次后，它会保存在你的手机上。';
+	@override String get hasAudio => '可收听';
+	@override String get nowPlaying => '正在收听';
 }
 
 // Path: events.tabs
@@ -5977,6 +5994,13 @@ extension on TranslationsZh {
 			'hymns.lyrics.shareText' => '分享文字',
 			'hymns.lyrics.copy' => '复制',
 			'hymns.lyrics.reference' => ({required Object number, required Object title}) => '— 第 ${number} 首，${title}',
+			'hymns.audio.listen' => '收听这首诗歌',
+			'hymns.audio.pause' => '暂停',
+			'hymns.audio.resume' => '继续',
+			'hymns.audio.stop' => '停止收听',
+			'hymns.audio.offline' => '没有网络时还不能收听这首诗歌。听过一次后，它会保存在你的手机上。',
+			'hymns.audio.hasAudio' => '可收听',
+			'hymns.audio.nowPlaying' => '正在收听',
 			'comingSoon.badge' => '即将推出',
 			'comingSoon.backHome' => '返回首页',
 			'events.title' => '活动',
@@ -6305,6 +6329,8 @@ extension on TranslationsZh {
 			'premium.welcome.monthsTag' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '免费 ${n} 个月', ), 
 			'premium.welcome.daysTag' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '免费 ${n} 天', ), 
 			'premium.welcome.monthlyLine' => ({required Object price}) => '每月 ${price}，随时可取消',
+			_ => null,
+		} ?? switch (path) {
 			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '每年 ${price}，相当于每月 ${perMonth}',
 			'premium.welcome.subscribeAt' => ({required Object price}) => '订阅 · ${price}',
 			'premium.welcome.later' => '以后再说',
@@ -6312,8 +6338,6 @@ extension on TranslationsZh {
 			'premium.welcome.statsText' => '一周又一周的进步。',
 			'premium.welcome.offlineText' => '随时随地收听信息。',
 			'premium.welcome.supportText' => '让应用为整个团契持续成长。',
-			_ => null,
-		} ?? switch (path) {
 			'homeWidget.title' => '今天',
 			'homeWidget.done' => '已完成',
 			'homeWidget.todo' => '待填写',
@@ -6819,6 +6843,8 @@ extension on TranslationsZh {
 			'bible.listen.families.poetic' => '诗歌智慧书',
 			'bible.listen.families.prophets' => '先知书',
 			'bible.listen.families.gospels' => '福音书',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.families.apostolic' => '使徒行传与书信',
 			'bible.listen.families.revelation' => '启示录',
 			'bible.listen.back15' => '后退 15 秒',
@@ -6826,8 +6852,6 @@ extension on TranslationsZh {
 			'bible.listen.previousChapter' => '上一章',
 			'bible.listen.nextChapter' => '下一章',
 			'bible.listen.play' => '收听',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.pause' => '暂停',
 			'bible.listen.creditHint' => '打开 Trésorsonore 网站',
 			'bible.listen.progress' => '本章进度',
@@ -7333,6 +7357,8 @@ extension on TranslationsZh {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} 小时 ${m} 分',
 			'teachings.left' => ({required Object time}) => '剩余 ${time}',
 			'teachings.nowPlaying' => '正在播放',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.resume' => '继续收听',
 			'teachings.editions' => '届次',
 			'teachings.allOfCategory' => '全部信息',
@@ -7340,8 +7366,6 @@ extension on TranslationsZh {
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 届', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '查看${name}的全部 ${n} 篇信息', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '另有 ${n} 篇信息不在本届', other: '另有 ${n} 篇信息不在本届', ), 
-			_ => null,
-		} ?? switch (path) {
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '下载这 ${n} 篇信息', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '下载缺少的 ${n} 篇信息', ), 
 			'teachings.batchTitle' => '保存到手机？',
@@ -7847,6 +7871,8 @@ extension on TranslationsZh {
 			'games.journey.stage' => ({required Object n, required Object total}) => '第 ${n} 站，共 ${total} 站',
 			'games.journey.places.0' => '埃及',
 			'games.journey.places.1' => '出埃及',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.places.2' => '红海',
 			'games.journey.places.3' => '以琳',
 			'games.journey.places.4' => '利非订',
@@ -7854,8 +7880,6 @@ extension on TranslationsZh {
 			'games.journey.places.6' => '会幕',
 			'games.journey.places.7' => '加低斯',
 			'games.journey.places.8' => '摩押平原',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.9' => '约旦河',
 			'games.journey.places.10' => '耶利哥',
 			'games.journey.places.11' => '迦南',

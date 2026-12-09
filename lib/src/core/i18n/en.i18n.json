@@ -857,6 +857,15 @@
       "shareText": "Share text",
       "copy": "Copy",
       "reference": "— Hymn {number}, {title}"
+    },
+    "audio": {
+      "listen": "Listen to this hymn",
+      "pause": "Pause",
+      "resume": "Resume",
+      "stop": "Stop listening",
+      "offline": "This hymn can't be heard without a network yet. Once you've listened to it, it stays on your phone.",
+      "hasAudio": "Can be heard",
+      "nowPlaying": "Now playing"
     }
   },
   "comingSoon": {

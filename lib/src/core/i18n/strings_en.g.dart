@@ -639,6 +639,7 @@ class _Translations$hymns$en extends Translations$hymns$fr {
 	@override String get changeBook => 'Change hymn book';
 	@override String get random => 'Random';
 	@override late final _Translations$hymns$lyrics$en lyrics = _Translations$hymns$lyrics$en._(_root);
+	@override late final _Translations$hymns$audio$en audio = _Translations$hymns$audio$en._(_root);
 }
 
 // Path: comingSoon
@@ -3117,6 +3118,22 @@ class _Translations$hymns$lyrics$en extends Translations$hymns$lyrics$fr {
 	@override String get shareText => 'Share text';
 	@override String get copy => 'Copy';
 	@override String reference({required Object number, required Object title}) => '— Hymn ${number}, ${title}';
+}
+
+// Path: hymns.audio
+class _Translations$hymns$audio$en extends Translations$hymns$audio$fr {
+	_Translations$hymns$audio$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get listen => 'Listen to this hymn';
+	@override String get pause => 'Pause';
+	@override String get resume => 'Resume';
+	@override String get stop => 'Stop listening';
+	@override String get offline => 'This hymn can\'t be heard without a network yet. Once you\'ve listened to it, it stays on your phone.';
+	@override String get hasAudio => 'Can be heard';
+	@override String get nowPlaying => 'Now playing';
 }
 
 // Path: events.tabs
@@ -6122,6 +6139,13 @@ extension on TranslationsEn {
 			'hymns.lyrics.shareText' => 'Share text',
 			'hymns.lyrics.copy' => 'Copy',
 			'hymns.lyrics.reference' => ({required Object number, required Object title}) => '— Hymn ${number}, ${title}',
+			'hymns.audio.listen' => 'Listen to this hymn',
+			'hymns.audio.pause' => 'Pause',
+			'hymns.audio.resume' => 'Resume',
+			'hymns.audio.stop' => 'Stop listening',
+			'hymns.audio.offline' => 'This hymn can\'t be heard without a network yet. Once you\'ve listened to it, it stays on your phone.',
+			'hymns.audio.hasAudio' => 'Can be heard',
+			'hymns.audio.nowPlaying' => 'Now playing',
 			'comingSoon.badge' => 'Coming soon',
 			'comingSoon.backHome' => 'Back to home',
 			'events.title' => 'Events',
@@ -6450,6 +6474,8 @@ extension on TranslationsEn {
 			'premium.welcome.monthsTag' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} month free', other: '${n} months free', ), 
 			'premium.welcome.daysTag' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} day free', other: '${n} days free', ), 
 			'premium.welcome.monthlyLine' => ({required Object price}) => '${price} a month, no commitment',
+			_ => null,
+		} ?? switch (path) {
 			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '${price} a year, just ${perMonth} a month',
 			'premium.welcome.subscribeAt' => ({required Object price}) => 'Subscribe · ${price}',
 			'premium.welcome.later' => 'Maybe later',
@@ -6457,8 +6483,6 @@ extension on TranslationsEn {
 			'premium.welcome.statsText' => 'How they grow, week after week.',
 			'premium.welcome.offlineText' => 'Listen to the messages anywhere.',
 			'premium.welcome.supportText' => 'The app lives and grows for the whole fellowship.',
-			_ => null,
-		} ?? switch (path) {
 			'homeWidget.title' => 'Today',
 			'homeWidget.done' => 'Done',
 			'homeWidget.todo' => 'To fill in',
@@ -6964,6 +6988,8 @@ extension on TranslationsEn {
 			'bible.listen.families.poetic' => 'Poetic books',
 			'bible.listen.families.prophets' => 'Prophets',
 			'bible.listen.families.gospels' => 'Gospels',
+			_ => null,
+		} ?? switch (path) {
 			'bible.listen.families.apostolic' => 'Acts and Epistles',
 			'bible.listen.families.revelation' => 'Revelation',
 			'bible.listen.back15' => 'Back 15 seconds',
@@ -6971,8 +6997,6 @@ extension on TranslationsEn {
 			'bible.listen.previousChapter' => 'Previous chapter',
 			'bible.listen.nextChapter' => 'Next chapter',
 			'bible.listen.play' => 'Play',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.pause' => 'Pause',
 			'bible.listen.creditHint' => 'Open the Trésorsonore website',
 			'bible.listen.progress' => 'Chapter progress',
@@ -7478,6 +7502,8 @@ extension on TranslationsEn {
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} h ${m}',
 			'teachings.left' => ({required Object time}) => '${time} left',
 			'teachings.nowPlaying' => 'Playing',
+			_ => null,
+		} ?? switch (path) {
 			'teachings.resume' => 'Resume',
 			'teachings.editions' => 'Editions',
 			'teachings.allOfCategory' => 'All messages',
@@ -7485,8 +7511,6 @@ extension on TranslationsEn {
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} edition', other: '${n} editions', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'See the message of ${name}', other: 'See all ${n} messages of ${name}', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 more message, outside this edition', other: '${n} more messages, outside this edition', ), 
-			_ => null,
-		} ?? switch (path) {
 			'teachings.batchDownload' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Download this message', other: 'Download the ${n} messages', ), 
 			'teachings.batchRest' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Download the missing message', other: 'Download the ${n} missing messages', ), 
 			'teachings.batchTitle' => 'Keep on your phone?',
@@ -7992,6 +8016,8 @@ extension on TranslationsEn {
 			'games.journey.stage' => ({required Object n, required Object total}) => 'Stage ${n} of ${total}',
 			'games.journey.places.0' => 'Egypt',
 			'games.journey.places.1' => 'The way out of Egypt',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.places.2' => 'The Red Sea',
 			'games.journey.places.3' => 'Elim',
 			'games.journey.places.4' => 'Rephidim',
@@ -7999,8 +8025,6 @@ extension on TranslationsEn {
 			'games.journey.places.6' => 'The tabernacle',
 			'games.journey.places.7' => 'Kadesh',
 			'games.journey.places.8' => 'The plains of Moab',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.9' => 'The Jordan',
 			'games.journey.places.10' => 'Jericho',
 			'games.journey.places.11' => 'Canaan',

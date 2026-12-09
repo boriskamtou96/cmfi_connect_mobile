@@ -31,26 +31,31 @@ void main() {
   });
   tearDown(() => LocaleSettings.setLocale(AppLocale.fr));
 
-  test('the app speaks seven languages', () {
+  test('the app speaks thirty-two languages', () {
     expect(
-      AppLocale.values.map((locale) => locale.languageCode),
-      unorderedEquals(['fr', 'en', 'de', 'es', 'ar', 'zh', 'hi']),
+      AppLocale.values.map((locale) => locale.languageTag),
+      unorderedEquals([
+        'fr', 'en', 'de', 'es', 'ar', 'zh', 'hi', 'pt', 'sw', 'ru', //
+        'af', 'ca', 'zh-Hant', 'cs', 'da', 'nl', 'fi', 'el', 'he', 'hu', //
+        'it', 'ja', 'ko', 'nb', 'pl', 'pt-BR', 'ro', 'sr', 'sv', 'tr', //
+        'uk', 'vi', //
+      ]),
     );
   });
 
   test('every language has every text of the French one, and no other', () {
     final french = keysOf(read('fr'));
     for (final locale in AppLocale.values) {
-      final keys = keysOf(read(locale.languageCode));
+      final keys = keysOf(read(locale.languageTag));
       expect(
         french.difference(keys),
         isEmpty,
-        reason: '${locale.languageCode}: missing',
+        reason: '${locale.languageTag}: missing',
       );
       expect(
         keys.difference(french),
         isEmpty,
-        reason: '${locale.languageCode}: unknown',
+        reason: '${locale.languageTag}: unknown',
       );
     }
   });
@@ -83,6 +88,35 @@ void main() {
     expect(hindi.events.inDays(n: 1), hindi.events.inDays(n: 1));
     expect(AppLocale.zh.buildSync().events.daysLeft(n: 3), contains('3'));
     expect(AppLocale.fr.buildSync().events.inDays(n: 1), 'Dans 1 jour');
+  });
+
+  test('Romanian and Serbian have their « few » form', () {
+    String expected(String language, String form, int n) =>
+        ((read(language)['events']
+                    as Map<String, dynamic>)['daysLeft(plural, param=n)']
+                as Map<String, dynamic>)[form]!
+            .toString()
+            .replaceAll('{n}', '$n');
+    // the rules registered by setUpLanguages are those of the active locale
+    LocaleSettings.setLocaleSync(AppLocale.ro);
+    final ro = t.events;
+    expect(ro.daysLeft(n: 1), expected('ro', 'one', 1));
+    expect(ro.daysLeft(n: 5), expected('ro', 'few', 5));
+    expect(ro.daysLeft(n: 101), expected('ro', 'few', 101));
+    expect(ro.daysLeft(n: 20), expected('ro', 'other', 20));
+    LocaleSettings.setLocaleSync(AppLocale.sr);
+    final sr = t.events;
+    expect(sr.daysLeft(n: 21), expected('sr', 'one', 21));
+    expect(sr.daysLeft(n: 3), expected('sr', 'few', 3));
+    expect(sr.daysLeft(n: 13), expected('sr', 'other', 13));
+  });
+
+  test('each language has its own name, all different', () {
+    final names = [
+      for (final locale in AppLocale.values)
+        locale.buildSync().app.languageName,
+    ];
+    expect(names.toSet(), hasLength(names.length));
   });
 
   test('Arabic dates are written with 0-9 digits, like the rest', () {

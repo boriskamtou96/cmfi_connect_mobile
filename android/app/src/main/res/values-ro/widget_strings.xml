@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home-screen widget in the launcher's list (TodayWidgetProvider) -->
+<resources>
+    <string name="today_widget_name">Raportul de azi</string>
+    <string name="today_widget_description">Raportul tău de azi și obiectivele tale.</string>
+    <string name="today_widget_title">Azi</string>
+    <string name="today_widget_todo">De completat</string>
+    <!-- the "Verset du jour" widget (VerseWidgetProvider) -->
+    <string name="verse_widget_name">Versetul zilei</string>
+    <string name="verse_widget_description">Un verset biblic în fiecare zi.</string>
+    <string name="verse_widget_title">Versetul zilei</string>
+    <string name="verse_widget_empty">Deschide aplicația ca să primești versetul zilei.</string>
+    <string name="verse_widget_sample">Fiindcă atât de mult a iubit Dumnezeu lumea, că a dat pe singurul Lui Fiu.</string>
+    <string name="verse_widget_sample_reference">Ioan 3:16</string>
+</resources>

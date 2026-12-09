@@ -1,0 +1,3704 @@
+{
+  "app": {
+    "name": "CMFI Connect",
+    "tagline": "Kasvamme yhdessä, joka päivä.",
+    "languageName": "Suomi",
+    "shareInvite": "Lataa CMFI Connect -sovellus: {url}"
+  },
+  "common": {
+    "retry": "Yritä uudelleen",
+    "cancel": "Peruuta",
+    "save": "Tallenna",
+    "close": "Sulje",
+    "back": "Takaisin",
+    "soon": "Pian",
+    "optional": "(valinnainen)",
+    "and": "ja",
+    "loading": "Ladataan…",
+    "done": "Valmis",
+    "rangeStart": "Alkaen",
+    "rangeEnd": "Asti"
+  },
+  "errors": {
+    "network": "Ei internetyhteyttä. Tarkista verkkoyhteys ja yritä uudelleen.",
+    "unauthorized": "Istuntosi on vanhentunut. Kirjaudu sisään uudelleen.",
+    "invalidCredentials": "Puhelinnumero tai salasana on väärin.",
+    "badRequest": "Jotkin tiedot eivät kelpaa.",
+    "conflict": "Tämä kohde on jo olemassa.",
+    "notFound": "Kohdetta ei löytynyt.",
+    "server": "Palvelimella tapahtui virhe. Yritä hetken kuluttua uudelleen.",
+    "unknown": "Jokin meni pieleen. Yritä uudelleen.",
+    "forbidden": "Sinulla ei ole lupaa tähän.",
+    "eventFull": "Tapahtumassa ei ole enää vapaita paikkoja.",
+    "registrationClosed": "Ilmoittautuminen tähän tapahtumaan on päättynyt.",
+    "mediaTooLarge": "Kuva on liian suuri (enintään 8 Mt).",
+    "mediaUnsupported": "Valitse JPEG- tai PNG-kuva.",
+    "notParticipant": "Liity ensin tähän aiheeseen, jotta voit laskea julistuksesi.",
+    "importunityClosed": "Tämä aihe on suljettu: julistuksia ei enää lasketa.",
+    "usernameNotFound": "Tällä käyttäjänimellä ei löydy ketään. Tarkista kirjoitusasu.",
+    "ownerCannotLeave": "Loit tämän aiheen: poista se sen sijaan, että poistuisit siitä.",
+    "tooManyPeople": "Listasi ovat täynnä (enintään 500 henkilöä).",
+    "avatarInvalid": "Tätä kuvaa ei voi käyttää. Valitse toinen.",
+    "reportsNotShared": "Tämä jäsen ei enää jaa raporttejaan.",
+    "invalidPhone": "Numeroa ei tunnisteta. Lisää maatunnus (+237…).",
+    "providerUnavailable": "Tämä operaattori ei hyväksy maksua juuri nyt.",
+    "amountOutOfBounds": "Summa ylittää operaattorin hyväksymän rajan.",
+    "alreadyPaid": "Ilmoittautumisesi on jo maksettu.",
+    "paymentsDisabled": "Mobiilirahamaksu ei ole vielä käytettävissä.",
+    "paymentRequired": "Tämä tapahtuma on maksullinen: maksa ilmoittautumisesi mobiilirahalla.",
+    "paidRegistration": "Maksettu ilmoittautuminen: ota yhteys järjestäjiin peruaksesi sen.",
+    "eventHasPayments": "Jäsenet ovat maksaneet: palauta ensin heidän maksunsa ylläpitosivustolla.",
+    "peoplePaid": "Maksetun ilmoittautumisen henkilömäärää ei voi enää muuttaa.",
+    "cardsDisabled": "Korttimaksu ei ole käytettävissä juuri nyt.",
+    "cardMinimum": "Summa on liian pieni korttimaksuun: maksa mobiilirahalla."
+  },
+  "validation": {
+    "required": "Tämä kenttä on pakollinen",
+    "phoneRequired": "Kirjoita numerosi",
+    "passwordRequired": "Kirjoita salasanasi",
+    "passwordTooShort": "Vähintään 6 merkkiä",
+    "invalidPhone": "Virheellinen puhelinnumero",
+    "invalidEmail": "Virheellinen sähköpostiosoite",
+    "invalidCode": "Vain kirjaimia ja numeroita, ei välilyöntejä"
+  },
+  "welcome": {
+    "seek": {
+      "before": "Etsi ",
+      "marked": "Jumalaa",
+      "after": " ensin, joka päivä",
+      "text": "Kirjaa Raamatun lukusi, rukouksesi ja paastosi sekunneissa… ja seuraa edistymistäsi viikko viikolta."
+    },
+    "worship": {
+      "before": "Laula ja ",
+      "marked": "rukoile",
+      "after": ", missä tahansa olet",
+      "text": "Löydä yhteisön virret ja kanna rukousaiheita veljiesi ja sisartesi kanssa joka päivä."
+    },
+    "community": {
+      "before": "Pysy lähellä ",
+      "marked": "yhteisöäsi",
+      "after": "",
+      "text": "Seurakuntasi tapahtumat ja tiedotteet yhdessä paikassa, jotta et jää mistään paitsi."
+    },
+    "step": "Näyttö {current}/{total}",
+    "sample": {
+      "name": "Grace",
+      "withGod": "1 h 15 Jumalan kanssa tänään",
+      "streakDays": "24 pv",
+      "bibleReading": "Raamatun luku",
+      "chapters": "10 lukua",
+      "hymnNumber": "Nro 1",
+      "hymnTitle": "Donnons-Lui la gloire",
+      "hymnBook": "Chants d'édification, volume 1",
+      "hymnLines": "Alléluia, louez notre Dieu,\nLe Tout-Puissant qui a pris Son règne.",
+      "hymnChorus": "Donnons-Lui la gloire (2x)",
+      "praying": "12 ihmistä rukoilee",
+      "retreat": "Nuorten retriitti",
+      "place": "Yaoundé · 3 päivää",
+      "register": "Ilmoittaudu",
+      "announcement": "Tiedote",
+      "notice": "Sunnuntain jumalanpalvelus alkaa kello 9."
+    },
+    "next": "Jatka",
+    "skip": "Ohita",
+    "createAccount": "Luo tili",
+    "haveAccount": "Minulla on jo tili"
+  },
+  "auth": {
+    "phone": "Puhelin",
+    "dialCode": "Maatunnus: {code}",
+    "password": "Salasana",
+    "showPassword": "Näytä salasana",
+    "hidePassword": "Piilota salasana",
+    "login": {
+      "title": "Tervetuloa takaisin",
+      "subtitle": "Kirjaudu sisään jatkaaksesi vaellustasi Jumalan ja yhteisösi kanssa.",
+      "welcomeBack": "Mukava nähdä sinut!",
+      "submit": "Kirjaudu sisään",
+      "noAccount": "Ei vielä tiliä?",
+      "createAccount": "Luo tili"
+    },
+    "register": {
+      "step": "{current} / {total}",
+      "title": "Luo tilisi",
+      "subtitle": "Kirjaudut sisään puhelinnumerollasi.",
+      "firstName": "Etunimi",
+      "lastName": "Sukunimi",
+      "passwordHelp": "Vähintään 6 merkkiä",
+      "email": "Sähköposti",
+      "submit": "Jatka",
+      "haveAccount": "Onko sinulla jo tili?",
+      "login": "Kirjaudu sisään",
+      "alreadyUsed": "Tällä puhelinnumerolla tai sähköpostiosoitteella on jo tili. Kirjaudu sisään.",
+      "emailHint": "sinä@esimerkki.fi"
+    },
+    "church": {
+      "title": "Seurakuntasi",
+      "subtitle": "Tämä auttaa johtajiasi löytämään sinut. Voit muuttaa sen myöhemmin.",
+      "editTitle": "Profiilini",
+      "editSubtitle": "Päivitä nimesi, seurakuntasi ja kokoontumisesi.",
+      "country": "Maa",
+      "countryHint": "Valitse maasi",
+      "city": "Kaupunki",
+      "cityHint": "Yaoundé",
+      "church": "Seurakunta",
+      "churchHint": "Seurakuntasi nimi",
+      "assembly": "Kokoontuminen",
+      "assemblyHint": "Kokoontumisesi nimi",
+      "info": "Oletko muuttanut tai vaihtanut kokoontumista? Voit päivittää kaiken profiilistasi.",
+      "submit": "Valmis",
+      "skip": "Ohita tämä vaihe",
+      "saved": "Profiili tallennettu"
+    },
+    "forgot": {
+      "link": "Unohditko salasanasi?",
+      "title": "Unohtunut salasana",
+      "phoneText": "Kirjoita numerosi: lähetämme sinulle tekstiviestillä koodin uuden salasanan valitsemista varten.",
+      "sendCode": "Hae koodi",
+      "codeTitle": "Kirjoita koodi",
+      "codeText": "Lähetimme 6-numeroisen koodin numeroon {phone}.",
+      "code": "Tekstiviestillä saatu koodi",
+      "codeInvalid": "Koodissa on 6 numeroa",
+      "verify": "Vahvista",
+      "resend": "Lähetä koodi uudelleen",
+      "resendIn": "Lähetä uudelleen {seconds} s kuluttua",
+      "changeNumber": "Vaihda numero",
+      "passwordTitle": "Uusi salasana",
+      "passwordText": "Valitse tilillesi uusi salasana.",
+      "submit": "Tallenna ja kirjaudu sisään",
+      "done": "Salasana vaihdettu. Tervetuloa takaisin!",
+      "remembered": "Muistitko sen?",
+      "invalidCode": "Koodi ei ole oikein.",
+      "expired": "Koodi on vanhentunut. Pyydä uusi.",
+      "tooManyRequests": "Liian monta yritystä. Yritä hetken kuluttua uudelleen.",
+      "unavailable": "Salasanan nollaus ei ole käytettävissä juuri nyt.",
+      "noAccount": "Tällä numerolla ei ole tiliä.",
+      "adminText": "Pyydä kokoontumisesi johtajaa tai CMFI Connect -tiimiä antamaan sinulle tilapäinen salasana.",
+      "adminNext": "Kirjaudu sisään numerollasi ja tuolla salasanalla: sovellus pyytää sinua heti valitsemaan uuden.",
+      "writeTeam": "Kirjoita tiimille",
+      "mailSubject": "Unohtunut salasana"
+    },
+    "biometric": {
+      "faceId": "Face ID",
+      "touchId": "Touch ID",
+      "fingerprint": "sormenjälkesi",
+      "face": "kasvosi",
+      "signIn": "Kirjaudu sisään: {method}",
+      "askTitle": "Kirjaudutaanko sisään: {method}?",
+      "askText": "Ensi kerralla sinun ei tarvitse kirjoittaa salasanaasi: se säilyy puhelimesi suojatussa holvissa.",
+      "enable": "Ota käyttöön",
+      "later": "Myöhemmin",
+      "reason": "Kirjaudu sisään CMFI Connectiin",
+      "enableReason": "Ota pikakirjautuminen käyttöön CMFI Connectissa",
+      "changed": "Salasanasi on vaihtunut: kirjaudu sisään salasanallasi ja ota sitten {method} uudelleen käyttöön.",
+      "settings": "Kirjaudu sisään: {method}",
+      "settingsText": "Ilman salasanan kirjoittamista",
+      "passwordTitle": "Salasanasi",
+      "passwordLabel": "Salasana",
+      "confirm": "Vahvista",
+      "enabled": "Kirjautuminen ({method}) on käytössä"
+    },
+    "social": {
+      "or": "tai",
+      "orWith": "tai jatka tällä:",
+      "continueWith": "Jatka: {provider}",
+      "unavailable": "Googlella tai Applella kirjautuminen ei ole käytettävissä juuri nyt.",
+      "failed": "Kirjautuminen ei onnistunut. Yritä uudelleen.",
+      "expired": "Kirjautuminen vanheni. Aloita alusta Googlella tai Applella.",
+      "completeTitle": "Vielä yksi vaihe",
+      "completeText": "{provider}-tilisi on vahvistettu. Kerro nimesi; numerosi on valinnainen.",
+      "create": "Luo tili",
+      "phoneTakenTitle": "Tällä numerolla on jo tili",
+      "phoneTakenText": "Kirjoita sen salasana liittääksesi tilit: voit sen jälkeen kirjautua sisään {provider}-tilillä tai salasanallasi.",
+      "link": "Liitä ja kirjaudu sisään",
+      "identityTaken": "Tämä {provider}-tili on jo liitetty toiseen CMFI Connect -tiliin."
+    },
+    "change": {
+      "title": "Salasana",
+      "text": "Valitse tilillesi uusi salasana.",
+      "setTitle": "Luo salasana",
+      "setText": "Tilisi kirjautuu sisään Googlella tai Applella. Salasanalla voit kirjautua sisään myös numerollasi.",
+      "forcedTitle": "Valitse salasanasi",
+      "forcedText": "Kirjauduit sisään tilapäisellä salasanalla. Jatkaaksesi valitse uusi, jonka vain sinä tiedät.",
+      "current": "Nykyinen salasana",
+      "newPassword": "Uusi salasana",
+      "again": "Vahvista uusi salasana",
+      "mismatch": "Salasanat eivät täsmää.",
+      "same": "Valitse salasana, joka eroaa nykyisestä.",
+      "submit": "Tallenna",
+      "done": "Salasana tallennettu.",
+      "wrongCurrent": "Nykyinen salasana ei ole oikea."
+    }
+  },
+  "countries": {
+    "dialCodeTitle": "Maatunnus",
+    "title": "Maasi",
+    "search": "Hae maata tai tunnusta",
+    "none": "Ei hakua vastaavaa maata",
+    "change": "Vaihda maata"
+  },
+  "nav": {
+    "home": "Koti",
+    "reports": "Raportti",
+    "hymns": "Virret",
+    "prayer": "Rukous",
+    "bible": "Raamattu",
+    "games": "Pelit",
+    "menu": "Sinä"
+  },
+  "home": {
+    "greeting": "Hei {name}",
+    "greetingNoName": "Hei",
+    "progress": "{filled}/{total}",
+    "progressLabel": "kohtaa täytetty",
+    "goals": "tavoitteet",
+    "weekTitle": "Viikkosi",
+    "community": "Tällä hetkellä CMFI:ssä",
+    "eventsTitle": "Tapahtumat",
+    "hymnsTitle": "Virret",
+    "hymnsOpen": "Avaa virsikirja",
+    "continueMyReport": "Jatka raporttiani",
+    "startMyReport": "Aloita raporttini",
+    "items": "kohtaa",
+    "goalsTitle": "Tavoitteet",
+    "retreatsTitle": "Retriitit",
+    "retreatsValue": "{n}/4",
+    "streakTitle": "Putki",
+    "resume": "Jatka siitä, mihin jäit",
+    "hymnNumber": "Virsi {number}",
+    "seeAll": "Näytä kaikki",
+    "retreatsDone": "Päivän 4 retriittiä on tehty",
+    "days(plural, param=n)": {
+      "one": "{n} päivä",
+      "other": "{n} päivää"
+    },
+    "hideNumbers": "Piilota lukuni",
+    "showNumbers": "Näytä lukuni",
+    "numbersHidden": "piilotettu",
+    "daysShort": "{n} pv",
+    "prayTogether": "Rukoilkaamme yhdessä",
+    "invitedBy": "{name} kutsuu sinut rukoilemaan",
+    "soulsTitle": "Sielut, joihin otetaan uudelleen yhteyttä",
+    "listenTitle": "Opetukset",
+    "soulsText(plural, param=n)": {
+      "one": "{n} henkilö tänään",
+      "other": "{n} henkilöä tänään"
+    },
+    "timeToday": "{time} Jumalan kanssa tänään",
+    "timeTodayNone": "Tänään ei ole vielä kirjattu aikaa Jumalan kanssa",
+    "timeSpoken": "Aika Jumalan kanssa: {time}"
+  },
+  "reports": {
+    "title": "Päiväraportti",
+    "myItems": "Omat kohdat",
+    "tabs": {
+      "today": "Tänään",
+      "history": "Historia",
+      "summary": "Yhteenveto"
+    },
+    "pickDay": "Valitse päivä",
+    "filled": "{filled}/{total} täytetty",
+    "statusSaved": "Tallennettu",
+    "statusModified": "Ei tallennettu",
+    "standard": "Vakio",
+    "personal": "Omat kohdat",
+    "createItem": "Luo kohta",
+    "add": "Lisää {label}",
+    "note": "Päivän muistiinpano",
+    "noteHint": "Jae, jostakin kiitollinen asia…",
+    "save": "Tallenna päivä",
+    "saved": "Päivä tallennettu",
+    "measure": {
+      "quantity": "{unit}",
+      "duration": "kesto",
+      "both": "{unit} ja kesto",
+      "quantityNoUnit": "määrä",
+      "bothNoUnit": "määrä ja kesto"
+    },
+    "times(plural, param=n)": {
+      "one": "{n} kerta",
+      "other": "{n} kertaa"
+    },
+    "sheet": {
+      "quantity": "Määrä",
+      "duration": "Kesto",
+      "minus1": "− 1 min",
+      "plus1": "+ 1 min",
+      "removeMinute": "Poista yksi minuutti",
+      "addMinute": "Lisää yksi minuutti",
+      "holdToRepeat": "Pidä painettuna mennäksesi nopeammin",
+      "decrease": "Vähennä",
+      "increase": "Lisää",
+      "clear": "Tyhjennä",
+      "validate": "Valmis"
+    },
+    "history": {
+      "daysFilled": "{filled} päivää täytetty {total} päivästä",
+      "legendFilled": "Täytetty",
+      "legendMissing": "Ei raporttia",
+      "none": "Ei raporttia",
+      "fill": "Täytä",
+      "inProgress": "Kesken",
+      "previousMonth": "Edellinen kuukausi",
+      "nextMonth": "Seuraava kuukausi",
+      "today": "tänään"
+    },
+    "summary": {
+      "week": "Viikko",
+      "month": "Kuukausi",
+      "year": "Vuosi",
+      "range": "{from} – {to}",
+      "regularity": "Säännöllisyys",
+      "daysFilled": "päivää täytetty",
+      "missingDays(plural, param=n)": {
+        "one": "{n} päivä ilman raporttia: {days}",
+        "other": "{n} päivää ilman raporttia: {days}"
+      },
+      "missingCount(plural, param=n)": {
+        "one": "{n} päivä ilman raporttia",
+        "other": "{n} päivää ilman raporttia"
+      },
+      "noMissing": "Yhtään päivää ei jäänyt väliin, hyvin tehty!",
+      "perDay": "{value} täytettyä päivää kohden",
+      "days(plural, param=n)": {
+        "one": "{n} päivä",
+        "other": "{n} päivää"
+      },
+      "notFilled": "Ei vielä täytetty",
+      "barsCaption": "Päivää kohden · korkein palkki: {max}",
+      "barsCaptionMonthly": "Kuukautta kohden · korkein palkki: {max}",
+      "empty": "Ei raporttia tältä jaksolta.",
+      "goalDays(plural, param=n)": {
+        "one": "Tavoite saavutettu {n} päivänä {total} päivästä",
+        "other": "Tavoite saavutettu {n} päivänä {total} päivästä"
+      },
+      "share": "Jaa tämä yhteenveto",
+      "goals": "Tavoitteet",
+      "goalsAverage": "Tavoitteidesi keskimääräinen toteutuminen",
+      "goalsHint": "Jokainen päivä lasketaan, myös tyhjä. Tämä päivä lasketaan, kun se on täytetty.",
+      "evolution": "Tavoitteidesi edistyminen",
+      "evolutionHint": "Viikko viikolta, viimeisten 12 ajalta.",
+      "premiumYear": "Vuosi ja tavoitteidesi edistyminen kuuluvat Premiumiin.",
+      "time": {
+        "title": "Aika Jumalan kanssa",
+        "perDay": "eli keskimäärin {time} päivässä",
+        "none": "Ei kirjattua aikaa tältä jaksolta."
+      }
+    },
+    "noItems": "Ei vielä mitään täytettävää.",
+    "statusPending": "Ei vielä lähetetty",
+    "savedOffline": "Ei verkkoyhteyttä: päivä säilyy puhelimessasi ja lähetetään heti kun mahdollista.",
+    "pendingBanner(plural, param=n)": {
+      "one": "{n} päivä odottaa verkkoyhteyttä lähetystä varten",
+      "other": "{n} päivää odottaa verkkoyhteyttä lähetystä varten"
+    },
+    "export": "Vie raporttini",
+    "goal": "Tavoite: {value}",
+    "goalReached": "Tavoite saavutettu",
+    "dayGoals": "Päivän tavoitteet",
+    "goalsReached": "Saavutettu: {reached}/{total}",
+    "standardItems": {
+      "lb": "Raamatun luku",
+      "ps": "Henkilökohtainen rukous",
+      "rdqad": "Mietiskely",
+      "pg": "Ryhmärukous",
+      "llc": "Kristillisen kirjallisuuden luku",
+      "jc": "Täydellinen paasto",
+      "jp": "Osittainen paasto",
+      "dimes": "Kymmenykset",
+      "off": "Uhrilahjat"
+    },
+    "units": {
+      "chapters": {
+        "name": "Lukujen määrä",
+        "label": "lukua",
+        "symbol": "lukua",
+        "count(plural, param=n)": {
+          "one": "{value} luku",
+          "other": "{value} lukua"
+        }
+      },
+      "times": {
+        "name": "Kertojen määrä",
+        "label": "kertaa",
+        "symbol": "kertaa",
+        "count(plural, param=n)": {
+          "one": "{value} kerta",
+          "other": "{value} kertaa"
+        }
+      },
+      "pages": {
+        "name": "Sivujen määrä",
+        "label": "sivua",
+        "symbol": "sivua",
+        "count(plural, param=n)": {
+          "one": "{value} sivu",
+          "other": "{value} sivua"
+        }
+      },
+      "percent": {
+        "name": "Prosenttiosuus",
+        "label": "prosenttiosuus",
+        "symbol": "%",
+        "count": "{value} %"
+      }
+    },
+    "timer": {
+      "start": "Käynnistä ajastin",
+      "running": "Ajastin käynnissä",
+      "startEnd": "Alku – loppu",
+      "from": "Alkamisaika",
+      "to": "Päättymisaika",
+      "span": "{from} – {to}",
+      "pause": "Tauko",
+      "resume": "Jatka",
+      "finish": "Lopeta",
+      "discard": "Peruuta ajastin",
+      "paused": "Tauolla",
+      "added": "{time} lisätty kohtaan \"{item}\"",
+      "noItem": "Ajastin pysähtyi, mutta tätä kohtaa ei enää ole raportissasi.",
+      "replaceTitle": "Korvataanko ajastin?",
+      "replaceText": "Kohdalle \"{item}\" on jo käynnissä ajastin. Se pysähtyy eikä sitä lasketa.",
+      "replace": "Korvaa",
+      "channel": "Käynnissä oleva ajastin",
+      "ongoingBody": "Napauta keskeyttääksesi tai lopettaaksesi",
+      "pickButton": "Käynnistä ajastin",
+      "pickTitle": "Mitä haluat ajastaa?",
+      "pickHint": "Kun lopetat, minuutit lisätään itsestään tämän päivän raporttiin.",
+      "pickEmpty": "Mitään raporttisi kohtaa ei lasketa ajalla.",
+      "todayMinutes": "{time} tänään",
+      "notYet": "Ei vielä tänään"
+    }
+  },
+  "reminder": {
+    "comeback": {
+      "channel": "Lempeät muistutukset",
+      "day3Title": "Herra odottaa sinua",
+      "day3Body": "Sana päivästäsi? Yksikin kohta riittää.",
+      "day7Title": "Viikko on kulunut",
+      "day7Body": "Jatka milloin haluat, missä tahansa olet.",
+      "day21Title": "Paikkasi on yhä tallella",
+      "day21Body": "Raporttisi odottaa, eikä sinulla ole mitään kirittävää.",
+      "setting": "Muistuta minua, jos pidän tauon muutaman päivän",
+      "settingText": "Enintään 3 lyhyttä viestiä, sitten ei enää mitään"
+    },
+    "title": "Päiväraporttisi",
+    "body": "Käytä hetki Raamatun lukusi, rukouksesi ja muun kirjaamiseen… ennen kuin päivä päättyy.",
+    "channel": "Raportin muistutus",
+    "settings": "Iltamuistutus",
+    "off": "Pois",
+    "switchLabel": "Muistuta minua täyttämään päiväni",
+    "switchHint": "Vain jos päivää ei ole vielä täytetty.",
+    "time": "Muistutuksen aika",
+    "offerTitle": "Muistutus joka ilta?",
+    "offerText": "Jos päiväsi ei ole vielä täytetty, sovellus muistuttaa sinua valitsemaasi aikaan. Ei mitään, jos se on jo tehty.",
+    "offerAccept": "Ota muistutus käyttöön",
+    "offerLater": "Myöhemmin",
+    "enabled": "Muistutus asetettu kello {time}",
+    "denied": "Ilmoitukset on estetty CMFI Connectilta. Salli ne puhelimen asetuksissa."
+  },
+  "export": {
+    "title": "Vienti",
+    "period": "Jakso",
+    "thisWeek": "Tämä viikko",
+    "lastWeek": "Viime viikko",
+    "thisMonth": "Tämä kuukausi",
+    "lastMonth": "Viime kuukausi",
+    "thisYear": "Tämä vuosi",
+    "custom": "Muut päivämäärät",
+    "customPick": "Valitse päivämäärät",
+    "format": "Muoto",
+    "pdf": "PDF",
+    "pdfHint": "Asiakirja lähetettäväksi tai tulostettavaksi",
+    "csv": "Taulukko",
+    "csvHint": "CSV-tiedosto Exceliä tai Google Sheetsiä varten",
+    "text": "Viesti",
+    "textHint": "Yhteenveto liitettäväksi WhatsAppiin",
+    "button": "Vie",
+    "shareButton": "Jaa",
+    "preview(plural, param=filled)": {
+      "one": "{filled} päivä täytetty {total} päivästä · {items}",
+      "other": "{filled} päivää täytetty {total} päivästä · {items}"
+    },
+    "previewItems(plural, param=n)": {
+      "one": "{n} kohta",
+      "other": "{n} kohtaa"
+    },
+    "empty": "Ei raporttia tältä jaksolta.",
+    "tooLong": "Valitse enintään 366 päivää.",
+    "fileName": "paivaraportti",
+    "subject": "Päiväraporttini, {period}",
+    "doc": {
+      "title": "Päiväraportti",
+      "regularity": "Säännöllisyys",
+      "daysFilled(plural, param=filled)": {
+        "one": "{filled} päivä täytetty {total} päivästä",
+        "other": "{filled} päivää täytetty {total} päivästä"
+      },
+      "totals": "Jakson aikana",
+      "item": "Kohta",
+      "total": "Yhteensä",
+      "days": "Päiviä",
+      "average": "Keskiarvo / täytetty päivä",
+      "goal": "Tavoite saavutettu",
+      "detail": "Päivä päivältä",
+      "date": "Päivämäärä",
+      "values": "Täytetty",
+      "note": "Muistiinpano",
+      "noReport": "Ei raporttia",
+      "generated": "Tehty {date} CMFI Connectilla",
+      "page": "Sivu {n} / {total}",
+      "filledColumn": "Raportti",
+      "yes": "kyllä",
+      "no": "ei",
+      "sentFrom": "Lähetetty CMFI Connectista"
+    }
+  },
+  "items": {
+    "title": "Omat kohdat",
+    "standardSection": "Vakio · kaikille",
+    "personalSection": "Omat henkilökohtaiset kohdat",
+    "emptyPersonal": "Sinulla ei ole vielä yhtään henkilökohtaista kohtaa.",
+    "archive": "Arkistoi",
+    "archiveTitle": "Arkistoidaanko {code}?",
+    "archiveText": "Sitä ei enää tarjota raportissasi. Sen luvut säilyvät historiassasi.",
+    "archived": "{code} arkistoitu",
+    "create": "Luo kohta",
+    "footnote": "Arkistoitua kohtaa ei enää tarjota raportissasi, mutta sen luvut säilyvät historiassasi.",
+    "measure": {
+      "quantity": "Määrä · {unit}",
+      "quantityNoUnit": "Määrä",
+      "duration": "Kesto",
+      "both": "Määrä ({unit}) ja kesto",
+      "bothNoUnit": "Määrä ja kesto"
+    },
+    "goalAdd": "Lisää tavoite",
+    "goal": "Tavoite: {value} päivässä",
+    "goalTitle": "Päivätavoite",
+    "goalHint": "Mihin tähtäät joka päivä. Se säilyy puhelimessasi.",
+    "goalRemove": "Poista",
+    "goalSaved": "Tavoite tallennettu",
+    "goalRemoved": "Tavoite poistettu",
+    "edit": "Muokkaa {code}",
+    "limit": {
+      "title": "Lisää kohtia Premiumilla",
+      "text(plural, param=n)": {
+        "one": "Ilman Premiumia voit luoda enintään {n} henkilökohtaisen kohdan. Jo luomasi kohdat pysyvät ominasi, ja kohdan arkistointi vapauttaa paikan. Premiumilla voit luoda niin monta kuin haluat ja seurata kaikkea, mikä on tärkeää vaelluksessasi Jumalan kanssa.",
+        "other": "Ilman Premiumia voit luoda enintään {n} henkilökohtaista kohtaa. Jo luomasi kohdat pysyvät ominasi, ja kohdan arkistointi vapauttaa paikan. Premiumilla voit luoda niin monta kuin haluat ja seurata kaikkea, mikä on tärkeää vaelluksessasi Jumalan kanssa."
+      },
+      "discover": "Tutustu Premiumiin",
+      "later": "Ei nyt",
+      "count": "{used}/{limit}",
+      "countLabel": "Henkilökohtaiset kohdat: {used}/{limit}"
+    }
+  },
+  "newItem": {
+    "title": "Uusi kohta",
+    "code": "Koodi",
+    "label": "Nimi",
+    "help": "Kirjaimia ja numeroita, enintään 20. Vakiokohdan koodi (LB, PS…) ei ole käytettävissä.",
+    "measures": "Mitä mittaat",
+    "quantity": "Määrä",
+    "quantityHint": "Lukuja, sivuja, ihmisiä…",
+    "unit": "Luvun jälkeen näytettävä yksikkö",
+    "unitHint": "ihmistä",
+    "duration": "Kesto",
+    "durationHint": "Tunteina ja minuutteina",
+    "noMeasure": "Valitse vähintään yksi mittari: määrä, kesto tai molemmat.",
+    "preview": "Esikatselu raportissasi",
+    "previewCode": "KOODI",
+    "previewLabel": "Kohdan nimi",
+    "submit": "Luo kohta",
+    "created": "{code} luotu.",
+    "codeTaken": "Tämä koodi on jo käytössä vakiokohdalla tai jollakin omista kohdistasi (myös arkistoidulla).",
+    "codeHint": "EVG",
+    "labelHint": "Evankeliointi",
+    "editTitle": "Muokkaa kohtaa",
+    "save": "Tallenna",
+    "saved": "{code} päivitetty.",
+    "measuresKept": "Mitattava asia ei muutu: jo täytetyt päivät säilyttävät sen."
+  },
+  "more": {
+    "title": "Lisää",
+    "editProfile": "Muokkaa profiiliani",
+    "community": "Yhteisö",
+    "events": "Tapahtumat",
+    "reports": "Päiväraportti",
+    "myItems": "Omat kohdat",
+    "app": "Sovellus",
+    "language": "Kieli",
+    "appearance": "Ulkoasu",
+    "themeSystem": "Automaattinen",
+    "themeSystemHint": "Automaattinen seuraa puhelimesi vaaleaa tai tummaa tilaa.",
+    "themeLight": "Vaalea",
+    "themeDark": "Tumma",
+    "logout": "Kirjaudu ulos",
+    "account": "Tili",
+    "languageTitle": "Sovelluksen kieli",
+    "completeProfile": "Lisää nimesi",
+    "accompaniment": "Ohjaus",
+    "exportReport": "Vie raporttini",
+    "logoutPendingTitle": "Lähettämättömiä päiviä",
+    "logoutPendingText(plural, param=n)": {
+      "one": "{n} ilman verkkoyhteyttä tallennettua päivää ei ole vielä lähetetty. Jos kirjaudut nyt ulos, se katoaa.",
+      "other": "{n} ilman verkkoyhteyttä tallennettua päivää ei ole vielä lähetetty. Jos kirjaudut nyt ulos, ne katoavat."
+    },
+    "logoutAnyway": "Kirjaudu ulos",
+    "admin": "Ylläpito",
+    "staff": "Tiimi ja roolit",
+    "manageEvents": "Hallitse tapahtumia",
+    "manageDocuments": "Hallitse asiakirjoja",
+    "disciples": "Opetuslapseni",
+    "version": "Versio {version}",
+    "copyright": "© {year} Christian Missionary Fellowship International. Kaikki oikeudet pidätetään."
+  },
+  "authorities": {
+    "title": "Hengelliset johtajani",
+    "intro": "Ihmiset, jotka kulkevat rinnallasi uskossa: opetuslapseuttajasi ja muut johtajasi.",
+    "discipleMaker": "Opetuslapseuttaja",
+    "discipleMakerOf": "Opetuslapseuttaja: {name}",
+    "noDiscipleMaker": "Ei vielä opetuslapseuttajaa",
+    "others": "Muut johtajat",
+    "empty": "Et ole vielä lisännyt ketään.",
+    "add": "Lisää johtaja",
+    "remove": "Poista",
+    "removeTitle": "Poistetaanko {name}?",
+    "removeText": "{name} ei enää kuulu hengellisten johtajiesi luetteloon.",
+    "removed": "{name} ei enää ole luettelossasi.",
+    "count(plural, param=n)": {
+      "zero": "Ei vielä ketään",
+      "one": "{n} henkilö",
+      "other": "{n} henkilöä"
+    },
+    "form": {
+      "title": "Uusi johtaja",
+      "emailHint": "nimi@esimerkki.fi",
+      "isDiscipleMaker": "Tämä on opetuslapseuttajani",
+      "isDiscipleMakerHelp": "Henkilö, joka ohjaa sinua henkilökohtaisesti. Sinulla on vain yksi.",
+      "discipleMakerTaken": "{name} on jo opetuslapseuttajasi. Poista hänet luettelosta valitaksesi jonkun toisen.",
+      "submit": "Lisää",
+      "added": "{name} on nyt yksi johtajistasi.",
+      "searchLabel": "Käyttäjänimi",
+      "searchHint": "käyttäjänimi",
+      "search": "Hae",
+      "searchHelp": "Jos hän käyttää CMFI Connectia, löydät hänet käyttäjänimellä. Hän saa pyyntösi, ja hänen yhteystietonsa näkyvät, kun hän hyväksyy sen.",
+      "notFound": "Käyttäjänimeä @{username} ei löydy.",
+      "invite": "Kutsu hänet liittymään CMFI Connectiin",
+      "inviteText": "Hei! Käytän CMFI Connectia seuratakseni vaellustani Jumalan kanssa, ja haluaisin sinun kulkevan rinnallani. Asenna sovellus, luo tili ja lähetä minulle käyttäjänimesi, niin lisään sinut.",
+      "inviteMine": "Käyttäjänimeni: @{username}",
+      "manual": "Ei sovelluksessa? Kirjoita hänen tietonsa",
+      "backToSearch": "Hae käyttäjänimellä",
+      "request": "Lähetä pyyntö",
+      "requested": "Pyyntö lähetetty: {name}.",
+      "alreadyAdded": "Tämä henkilö on jo yksi johtajistasi.",
+      "makerExists": "Sinulla on jo opetuslapseuttaja.",
+      "yourself": "Tämä on oma käyttäjänimesi.",
+      "sharingHelp": "{name} näkee raporttisi: täytetyt kohdat, säännöllisyytesi ja prosenttisi, ei koskaan muistiinpanoasi. Voit lopettaa sen hänen korttinsa kautta."
+    },
+    "statusPending": "Odottaa",
+    "statusDeclined": "Hylätty",
+    "pendingHelp": "Hänen yhteystietonsa näkyvät, kun {name} hyväksyy pyynnön.",
+    "requests": "Pyynnöt",
+    "requestDiscipleMaker": "Pyytää sinua opetuslapseuttajakseen",
+    "requestAuthority": "Pyytää sinua kulkemaan rinnallaan",
+    "accept": "Hyväksy",
+    "decline": "Hylkää",
+    "acceptedRequest": "Kuljet nyt rinnalla: {name}.",
+    "declinedRequest": "Henkilön {name} pyyntö hylätty.",
+    "requestsCount(plural, param=n)": {
+      "one": "{n} pyyntö nähtävänä",
+      "other": "{n} pyyntöä nähtävänä"
+    },
+    "sharing": {
+      "title": "Jaa raporttini",
+      "help": "{name} näkee raporttisi: täytetyt kohdat, säännöllisyytesi ja prosenttisi, ei koskaan muistiinpanoasi.",
+      "on": "Raporttisi on jaettu henkilölle {name}.",
+      "off": "{name} ei enää näe raporttejasi."
+    },
+    "makeMaker": "Tee opetuslapseuttajakseni",
+    "makeMakerTitle": "Tehdäänkö {name} opetuslapseuttajaksesi?",
+    "makeMakerText": "{name} saa tiedon asiasta.",
+    "makeMakerTextFormer": "{name} saa tiedon asiasta. {former} pysyy johtajiesi joukossa.",
+    "madeMaker": "{name} on nyt opetuslapseuttajasi."
+  },
+  "members": {
+    "username": "Käyttäjänimi",
+    "usernameHint": "etunimi.sukunimi",
+    "usernameHelp": "Näin muut jäsenet löytävät sinut.",
+    "usernameChecking": "Tarkistetaan…",
+    "usernameFree": "@{username} on vapaana",
+    "usernameCurrent": "Tämä on nykyinen käyttäjänimesi",
+    "usernameTaken": "Tämä käyttäjänimi on jo varattu.",
+    "usernameInvalid": "3–30 merkkiä: kirjaimia, numeroita, \".\" ja \"_\", ei merkillä alkavaa tai päättyvää.",
+    "usernameReserved": "Tämä käyttäjänimi on varattu.",
+    "usernameSaved": "Käyttäjänimi tallennettu: @{username}",
+    "deleteAccount": {
+      "button": "Poista tilini",
+      "title": "Poista tilini",
+      "intro": "Tämä on pysyvää. Tilisi ja kaikki siihen liittyvä poistetaan:",
+      "itemProfile": "profiilisi, kuvasi, käyttäjänimesi ja salasanasi",
+      "itemReports": "kaikki raporttisi, kohtasi ja tavoitteesi",
+      "itemAuthorities": "hengelliset johtajasi ja saamasi pyynnöt",
+      "itemEvents": "tapahtumailmoittautumisesi",
+      "itemPrayer": "rukouslistasi, retriittisi ja sinnikkään rukouksen aiheesi",
+      "kept": "Ylläpitäjänä julkaisemasi tapahtumat, uutiset, kuvat ja rukousaiheet jäävät yhteisön käyttöön ilman nimeäsi.",
+      "passwordHelp": "Varmistaaksemme, että se olet sinä.",
+      "confirm": "Poista lopullisesti",
+      "done": "Tilisi on poistettu. Jumala siunatkoon sinua!",
+      "wrongPassword": "Väärä salasana.",
+      "lastSuperadmin": "Olet ainoa pääylläpitäjä: anna tämä rooli jollekulle toiselle ennen tilisi poistamista.",
+      "socialHelp": "Tilisi kirjautuu sisään Googlella tai Applella: se vahvistaa poiston ilman salasanaa.",
+      "socialMissing": "Kirjaudu sisään uudelleen Googlella tai Applella ja yritä sitten uudelleen."
+    }
+  },
+  "admin": {
+    "title": "Tiimi ja roolit",
+    "intro": "Ylläpitäjät hallitsevat sitä, mitä koko yhteisö jakaa. Vain pääylläpitäjä antaa tai ottaa pois roolin.",
+    "roleUser": "Jäsen",
+    "roleAdmin": "Ylläpitäjä",
+    "roleSuperadmin": "Pääylläpitäjä",
+    "giveRole": "Anna rooli",
+    "you": "sinä",
+    "roleFor": "Käyttäjän @{username} rooli",
+    "roleChanged": "@{username}: {role}",
+    "memberUsername": "Jäsenen käyttäjänimi",
+    "empty": "Ei vielä ylläpitäjiä."
+  },
+  "hymns": {
+    "searchHint": "Numero, nimi tai sanat",
+    "openNumber": "Siirry numeroon",
+    "tabs": {
+      "all": "Kaikki",
+      "favorites": "Suosikit",
+      "recent": "Viimeisimmät"
+    },
+    "chooseBook": "Valitse virsikirja",
+    "count(plural, param=n)": {
+      "one": "{n} virsi",
+      "other": "{n} virttä"
+    },
+    "number": "Nro {number}",
+    "emptyFavorites": "Napauta virren tähteä, niin löydät sen täältä.",
+    "emptyRecent": "Avaamasi virret näkyvät täällä.",
+    "noResult": "Haulla “{query}” ei löydy virttä.",
+    "otherBooks": "Muissa virsikirjoissa",
+    "upToDate": "Virsikirjat ovat ajan tasalla.",
+    "updated": "Virsikirjat on päivitetty.",
+    "chorus": "Kertosäe",
+    "chorusNumber": "Kertosäe {label}",
+    "verse": "Säkeistö {label}",
+    "times": "×{n}",
+    "loadFailed": "Virsikirjoja ei voitu avata.",
+    "reader": {
+      "smaller": "Pienempi teksti",
+      "larger": "Suurempi teksti",
+      "display": "Näyttö",
+      "textSize": "Tekstin koko",
+      "typeface": "Fontti",
+      "typefaceAuto": "Auto",
+      "typefaceSans": "Moderni",
+      "typefaceSerif": "Klassinen",
+      "typefaceAutoHelp": "Klassinen, kun teksti on suuri",
+      "background": "Tausta",
+      "themeAuto": "Auto",
+      "themeLight": "Vaalea",
+      "themeSepia": "Seepia",
+      "themeDark": "Tumma",
+      "repeatChorus": "Toista kertosäe jokaisen säkeistön jälkeen",
+      "keepScreenOn": "Pidä näyttö päällä",
+      "addFavorite": "Lisää suosikkeihin",
+      "removeFavorite": "Poista suosikeista",
+      "favoriteAdded": "Lisätty suosikkeihin",
+      "favoriteRemoved": "Poistettu suosikeista",
+      "more": "Lisää vaihtoehtoja",
+      "copy": "Kopioi sanat",
+      "copied": "Sanat kopioitu",
+      "project": "Esitystila",
+      "pinchHint": "Nipistä näyttöä suurentaaksesi tai pienentääksesi tekstiä.",
+      "notFound": "Tämä virsi ei ole enää kirjassa.",
+      "share": "Jaa sanat",
+      "shareLines": "Jaa katkelma",
+      "themeBook": "Kirja",
+      "previous": "Edellinen virsi",
+      "next": "Seuraava virsi"
+    },
+    "projection": {
+      "exit": "Poistu esitystilasta",
+      "previous": "Edellinen säkeistö",
+      "next": "Seuraava säkeistö",
+      "position": "{current} / {total}",
+      "hint": "Napauta oikealta jatkaaksesi, vasemmalta palataksesi."
+    },
+    "pad": {
+      "title": "Siirry virteen",
+      "open": "Avaa",
+      "erase": "Pyyhi",
+      "notFound": "Tässä kirjassa ei ole virttä nro {number}",
+      "placeholder": "Kirjoita numero"
+    },
+    "changeBook": "Vaihda virsikirja",
+    "random": "Satunnainen",
+    "lyrics": {
+      "hint": "Napauta riviä lisätäksesi sen",
+      "chosen(plural, param=n)": {
+        "one": "{n} rivi valittu",
+        "other": "{n} riviä valittu"
+      },
+      "share": "Jaa",
+      "clear": "Tyhjennä valinta",
+      "image": "Kuva",
+      "text": "Teksti",
+      "color": "Kortin väri",
+      "save": "Tallenna",
+      "saved": "Kuva tallennettu kuviisi",
+      "saveDenied": "Salli pääsy kuviisi tallentaaksesi kuvan.",
+      "saveFailed": "Kuvaa ei voitu tallentaa.",
+      "shareImage": "Jaa kuva",
+      "shareText": "Jaa teksti",
+      "copy": "Kopioi",
+      "reference": "— Virsi {number}, {title}"
+    }
+  },
+  "comingSoon": {
+    "badge": "Tulossa pian",
+    "backHome": "Takaisin etusivulle"
+  },
+  "events": {
+    "title": "Tapahtumat",
+    "featured": "Esillä",
+    "upcoming": "Tulossa",
+    "past": "Aiemmat tapahtumat",
+    "emptyTitle": "Ei tulevia tapahtumia",
+    "emptyText": "Koko yhteisön konferenssit ja kokoontumiset näkyvät täällä ohjelmineen.",
+    "manage": "Hallitse tapahtumia",
+    "next": "Seuraava tapahtuma",
+    "seeAll": "Kaikki tapahtumat",
+    "homeText": "Yhteisön kokoontumiset, niiden ohjelma ja uutiset.",
+    "today": "Tänään",
+    "tomorrow": "Huomenna",
+    "inDays(plural, param=n)": {
+      "one": "{n} päivän päästä",
+      "other": "{n} päivän päästä"
+    },
+    "daysLeft(plural, param=n)": {
+      "one": "{n} päivä",
+      "other": "{n} päivää"
+    },
+    "onNow": "Käynnissä",
+    "over": "Päättynyt",
+    "cancelled": "Peruttu",
+    "draft": "Luonnos",
+    "registered": "Ilmoittautunut",
+    "stateOpen": "Ilmoittautuminen auki",
+    "stateClosed": "Ilmoittautuminen suljettu",
+    "stateFull": "Täynnä",
+    "registrations(plural, param=n)": {
+      "zero": "Ole ensimmäinen ilmoittautuja",
+      "one": "{count} ilmoittautunut",
+      "other": "{count} ilmoittautunutta"
+    },
+    "people(plural, param=n)": {
+      "one": "{count} henkilö",
+      "other": "{count} henkilöä"
+    },
+    "placesLeft(plural, param=n)": {
+      "zero": "ei vapaita paikkoja",
+      "one": "{count} paikka jäljellä",
+      "other": "{count} paikkaa jäljellä"
+    },
+    "oneDay": "{start} – {end}",
+    "severalDays": "Alkaa {startDay} kello {start}, päättyy {endDay} kello {end}",
+    "venueTime": "Aika paikan mukaan: {place}",
+    "addToCalendar": "Lisää kalenteriin",
+    "share": "Jaa",
+    "directions": "Reittiohjeet",
+    "viewPoster": "Näytä juliste",
+    "tabs": {
+      "program": "Ohjelma",
+      "news": "Uutiset",
+      "info": "Tiedot",
+      "photos": "Kuvat"
+    },
+    "noProgram": "Ohjelma julkaistaan pian.",
+    "noNews": "Tästä tapahtumasta ei ole vielä uutisia.",
+    "pinned": "Kiinnitetty",
+    "now": "Käynnissä nyt",
+    "hymn": "Virsi {number}",
+    "about": "Tietoa",
+    "fees": "Maksut",
+    "deadline": "Ilmoittautuminen {date} asti",
+    "contact": "Yhteystieto",
+    "call": "Soita: {name}",
+    "otherEditions": "Muut vuodet",
+    "cancelledBanner": "Tämä tapahtuma on peruttu.",
+    "calendarFailed": "Puhelimen kalenteria ei voitu avata.",
+    "linkFailed": "Tätä linkkiä ei voitu avata.",
+    "shareText": "{title}\n{dates} · {place}\nIlmoittaudu CMFI Connect -sovelluksessa.",
+    "full": "Tapahtumassa ei ole enää vapaita paikkoja.",
+    "closed": "Ilmoittautuminen tähän tapahtumaan on päättynyt.",
+    "register": {
+      "cta": "Tulen mukaan",
+      "title": "Tulen mukaan",
+      "people": "Montako teitä on?",
+      "peopleHint": "Sinä mukaan lukien, perheesi tai ryhmäsi kanssa.",
+      "less": "Yksi henkilö vähemmän",
+      "more": "Yksi henkilö lisää",
+      "lodging": "Tarvitsen majoituksen",
+      "lodgingHint": "Järjestäjät suunnittelevat vuoteet.",
+      "departure": "Lähtökaupunki",
+      "departureHint": "Esim. Douala",
+      "confirm": "Vahvista ilmoittautumiseni",
+      "update": "Päivitä",
+      "cancel": "Peru ilmoittautumiseni",
+      "done": "Valmis, olet ilmoittautunut! Muistutamme sinua edellisenä päivänä.",
+      "updated": "Ilmoittautumisesi on ajan tasalla.",
+      "cancelled": "Ilmoittautumisesi on peruttu.",
+      "edit": "Muuta",
+      "youAre": "Olet ilmoittautunut",
+      "cancelTitle": "Perutaanko ilmoittautumisesi?",
+      "cancelText": "Paikkasi menee jollekulle toiselle.",
+      "keep": "Säilytä paikkani",
+      "lodgingShort": "majoitus",
+      "youAreHint": "Odotamme sinua!"
+    },
+    "reminder": {
+      "channel": "Tapahtumamuistutukset",
+      "tomorrow": "Huomenna: {title}",
+      "soon": "1 tunnin päästä: {title}"
+    },
+    "admin": {
+      "title": "Hallitse tapahtumia",
+      "create": "Luo tapahtuma",
+      "edit": "Muokkaa tapahtumaa",
+      "empty": "Ei vielä tapahtumia. Luo ensimmäinen!",
+      "poster": "Juliste",
+      "posterAdd": "Valitse juliste",
+      "posterChange": "Vaihda juliste",
+      "posterRemove": "Poista juliste",
+      "posterHint": "Suositus: pystykuva 4:5 (1080 × 1350), JPEG tai PNG.",
+      "uploading": "Lähetetään kuvaa…",
+      "general": "Tapahtuma",
+      "titleField": "Otsikko",
+      "titleHint": "Esim. Vuosikonferenssi 2026",
+      "titleRequired": "Anna tapahtumalle otsikko.",
+      "theme": "Teema",
+      "themeHint": "Esim. Vaeltakaamme Hengessä",
+      "verse": "Teemajae",
+      "description": "Esittely",
+      "when": "Päivämäärät",
+      "starts": "Alkaa",
+      "ends": "Päättyy",
+      "endsBeforeStart": "Lopun on oltava alun jälkeen.",
+      "timeZone": "Paikan mukaiset ajat ({zone}).",
+      "where": "Paikka",
+      "venue": "Paikka",
+      "venueHint": "Esim. Mvolyén konferenssikeskus",
+      "address": "Osoite",
+      "city": "Kaupunki",
+      "country": "Maa",
+      "mapsUrl": "Google Maps -linkki",
+      "registration": "Ilmoittautuminen",
+      "registrationOpen": "Ilmoittautuminen auki",
+      "deadline": "Määräaika",
+      "noDeadline": "Ei määräaikaa",
+      "capacity": "Paikat",
+      "capacityHint": "Tyhjä: ei rajaa",
+      "asksLodging": "Kysy, ketkä tarvitsevat majoitusta",
+      "asksDeparture": "Kysy lähtökaupunki",
+      "fees": "Maksut",
+      "feesHint": "Esim. Vapaa pääsy. Ateriat: 2 000 FCFA päivässä.",
+      "contact": "Yhteystieto",
+      "contactName": "Yhteyshenkilön nimi",
+      "contactPhone": "Yhteyshenkilön puhelin",
+      "visibility": "Näkyvyys",
+      "statusDraft": "Luonnos",
+      "statusDraftHint": "Vain ylläpitäjät näkevät sen",
+      "statusPublished": "Julkaistu",
+      "statusPublishedHint": "Koko yhteisö näkee sen",
+      "statusCancelled": "Peruttu",
+      "statusCancelledHint": "Näytetään peruttuna, ei ilmoittautumista",
+      "saved": "Tapahtuma tallennettu.",
+      "menu": "Hallitse",
+      "program": "Ohjelma",
+      "registrants": "Ilmoittautuneet",
+      "post": "Julkaise uutinen",
+      "photos": "Lisää kuvia",
+      "nextEdition": "Valmistele seuraava tapahtuma",
+      "delete": "Poista tapahtuma",
+      "deleteTitle": "Poistetaanko tämä tapahtuma?",
+      "deleteText": "Myös sen ilmoittautumiset, uutiset ja kuvat poistetaan.",
+      "deleteConfirm": "Poista",
+      "deleted": "Tapahtuma poistettu.",
+      "nextEditionTitle": "Valmistellaanko seuraava tapahtuma?",
+      "nextEditionText": "Luonnos luodaan vuoden päähän samalla paikalla ja ohjelmalla. Voit muokata kaiken ennen julkaisua.",
+      "nextEditionConfirm": "Valmistele",
+      "nextEditionDone": "Seuraava tapahtuma on valmiina luonnoksena.",
+      "programEmpty": "Lisää tapahtuman ohjelmanumerot: tervetulotoivotus, jumalanpalvelukset, opetukset, rukousyö…",
+      "addSession": "Lisää ohjelmanumero",
+      "editSession": "Muokkaa tätä ohjelmanumeroa",
+      "sessionTitle": "Otsikko",
+      "sessionTitleHint": "Esim. Avajaisjumalanpalvelus",
+      "speaker": "Puhuja",
+      "place": "Sali",
+      "day": "Päivä",
+      "from": "Alkaen",
+      "to": "Asti",
+      "hymns": "Virret",
+      "hymnsHint": "Numerot, esim. 12, 45",
+      "removeSession": "Poista",
+      "saveProgram": "Tallenna ohjelma",
+      "programSaved": "Ohjelma tallennettu.",
+      "registrantsEmpty": "Kukaan ei ole vielä ilmoittautunut.",
+      "totalRegistrations": "Ilmoittautumiset",
+      "totalPeople": "Henkilöt",
+      "totalLodging": "Majoitettavat",
+      "byCity": "Lähtökaupungin mukaan",
+      "list": "Luettelo",
+      "exportCsv": "Vie luettelo (CSV)",
+      "csvHeader": "Nimi,Käyttäjänimi,Puhelin,Seurakunta,Kokoontuminen,Henkilöt,Majoitus,Lähtökaupunki,Ilmoittautumispäivä",
+      "yes": "kyllä",
+      "no": "ei",
+      "postBody": "Viesti",
+      "postBodyHint": "Esim. Ilmoittautuminen on auki!",
+      "postImage": "Lisää kuva",
+      "postPinned": "Kiinnitä ylös",
+      "postSend": "Julkaise",
+      "postDone": "Uutinen julkaistu.",
+      "postDelete": "Poista tämä uutinen",
+      "postDeleted": "Uutinen poistettu.",
+      "photosAdded(plural, param=n)": {
+        "one": "{n} kuva lisätty.",
+        "other": "{n} kuvaa lisätty."
+      },
+      "photosSending": "Lähetetään kuvia ({done}/{total})…",
+      "photoDelete": "Poista tämä kuva",
+      "photoDeleted": "Kuva poistettu.",
+      "confirmDelete": "Poista",
+      "price": "Hinta henkilöltä (FCFA)",
+      "priceHint": "Tyhjä: ilmainen. Maksetaan mobiilirahalla ilmoittautuessa."
+    },
+    "upcomingCount(plural, param=n)": {
+      "one": "{n} tuleva tapahtuma",
+      "other": "{n} tulevaa tapahtumaa"
+    },
+    "slide": "Tapahtuma {current}/{total}",
+    "pay": {
+      "title": "Mobiilirahamaksu",
+      "perPerson": "{price} henkilöltä",
+      "total": "Maksettava yhteensä",
+      "phone": "Mobiilirahanumero",
+      "phoneHint": "+237 6 70 00 00 00",
+      "phoneHelp": "Maatunnuksen kanssa. Maksupyyntö saapuu tähän puhelimeen.",
+      "operator": "Operaattori",
+      "pay": "Maksa {amount}",
+      "waitingTitle": "Vahvista puhelimellasi",
+      "waitingText": "Puhelimeesi saapuu pyyntö summasta {amount}. Hyväksy se kirjoittamalla mobiilirahan PIN-koodisi.",
+      "waitingSlow": "Odotetaan yhä. Ilmoittautumisesi vahvistetaan heti kun maksu saapuu, vaikka sulkisit tämän ikkunan.",
+      "close": "Sulje",
+      "retry": "Yritä uudelleen",
+      "done": "Maksu vastaanotettu: olet ilmoittautunut!",
+      "failedTitle": "Maksu ei onnistunut",
+      "paidNote": "Ilmoittautuminen maksettu. Peruaksesi sen ota yhteys järjestäjiin: he palauttavat maksusi.",
+      "peopleLocked": "Maksettujen henkilöiden määrää ei voi enää muuttaa.",
+      "failures": {
+        "insufficientBalance": "Tämän mobiilirahatilin saldo ei riitä.",
+        "payerNotFound": "Tällä numerolla ei ole mobiilirahatiliä tällä operaattorilla.",
+        "limitReached": "Tämä mobiilirahatili on saavuttanut rajansa.",
+        "notApproved": "Maksua ei hyväksytty: PIN-koodia ei kirjoitettu tai se hylättiin.",
+        "unavailable": "Operaattori ei ole käytettävissä juuri nyt. Yritä myöhemmin uudelleen.",
+        "generic": "Maksu epäonnistui. Yritä uudelleen tai käytä toista numeroa.",
+        "sandbox": "Testitilassa hyväksytään vain testinumeroita: käytä esimerkiksi numeroa 6 53 45 67 89."
+      },
+      "later": "Maksan myöhemmin",
+      "toPay": "Maksettava: {amount}",
+      "payNow": "Maksa",
+      "unavailable": "Mobiilirahamaksu ei ole vielä käytettävissä: ilmoittaudu nyt, voit maksaa myöhemmin.",
+      "laterDone": "Olet ilmoittautunut! Muista maksaa {amount} ennen tapahtumaa.",
+      "paidShort": "maksettu",
+      "how": "Miten haluat maksaa?",
+      "methodMobile": "Mobile Money",
+      "methodCard": "Pankkikortti",
+      "cardNote": "Maksat suojatulla maksusivulla (Visa, Mastercard).",
+      "payCard": "Maksa {amount} kortilla",
+      "waitingCardTitle": "Viimeistele maksu suojatulla sivulla",
+      "waitingCardText": "Kirjoita korttisi tiedot suojatulle maksusivulle. Ilmoittautumisesi vahvistetaan täällä heti kun maksu saapuu.",
+      "reopen": "Avaa maksusivu uudelleen"
+    }
+  },
+  "notifications": {
+    "title": "Ilmoitukset",
+    "channel": "Yhteisön tiedotteet",
+    "empty": "Ei vielä ilmoituksia",
+    "emptyHint": "Yhteisön tiedotteet saapuvat tänne.",
+    "unreadLabel": "Lukematon: {title}",
+    "documents(plural, param=n)": {
+      "one": "{n} PDF-asiakirja",
+      "other": "{n} PDF-asiakirjaa"
+    },
+    "unread(plural, param=n)": {
+      "one": "{n} lukematon",
+      "other": "{n} lukematonta"
+    },
+    "image": "Kuva {n}",
+    "document": "PDF-asiakirja",
+    "documentSize": "{kb} kt"
+  },
+  "premium": {
+    "name": "CMFI Connect Premium",
+    "pill": "Premium",
+    "subtitle": "Mene pidemmälle vaelluksessasi Jumalan kanssa ja tue työtä.",
+    "widgetTitle": "Aloitusnäytön widget",
+    "widgetText": "Päivän raportti ja tavoitteesi aloitusnäytöllä avaamatta sovellusta.",
+    "statsTitle": "Tavoitteesi vuoden aikana",
+    "statsText": "Vuotesi katsaus ja tavoitteidesi kasvu viikko viikolta.",
+    "itemsTitle": "Rajattomasti kohtia",
+    "itemsText": "Luo raporttiisi niin monta henkilökohtaista kohtaa kuin haluat.",
+    "supportTitle": "Tuet työtä",
+    "supportText": "Tukesi pitää sovelluksen ja sen uudet ominaisuudet käynnissä koko yhteisölle.",
+    "annual": "Vuosi",
+    "lifetime": "Elinikäinen",
+    "monthly": "Kuukausi",
+    "perYear": "{price} / vuosi",
+    "once": "{price} kerran",
+    "perMonth": "{price} / kk",
+    "annualPerMonth": "eli {price} kuukaudessa",
+    "best": "Paras hinta",
+    "trialDays(plural, param=n)": {
+      "one": "{n} päivän ilmainen kokeilu",
+      "other": "{n} päivän ilmainen kokeilu"
+    },
+    "trialMonths(plural, param=n)": {
+      "one": "{n} kuukauden ilmainen kokeilu",
+      "other": "{n} kuukauden ilmainen kokeilu"
+    },
+    "subscribe": "Tilaa",
+    "startTrial": "Aloita ilmainen kokeilu",
+    "restore": "Palauta ostokset",
+    "restored": "Premium on palautettu tähän puhelimeen",
+    "nothingToRestore": "Tälle tilille ei löydy Premium-ostoa",
+    "thanks": "Kiitos! Premium on käytössä.",
+    "failed": "Osto ei onnistunut. Yritä hetken kuluttua uudelleen.",
+    "pending": "Ostosi odottaa hyväksyntää. Premium aukeaa heti kun se on hyväksytty.",
+    "renews": "Tilaus uusiutuu automaattisesti. Voit perua sen milloin tahansa {store}-tilisi asetuksista.",
+    "terms": "Käyttöehdot",
+    "trialThen": "{trial}, sen jälkeen {price}",
+    "savePercent": "−{percent}",
+    "choose": "Valitse pakettisi",
+    "cancelAnytime": "Ei sitoumuksia, peru milloin tahansa",
+    "restoreShort": "Palauta",
+    "semiannual": "6 kuukautta",
+    "perSemester": "{price} / 6 kk",
+    "buyLifetime": "Osta elinikäinen",
+    "lifetimeNote": "Elinikäinen: kertamaksu, ei tilausta, mikään ei uusiudu.",
+    "manage": "Hallitse tilaustani",
+    "manageFailed": "Tilauksen hallinta ei aukea. Yritä myöhemmin uudelleen.",
+    "unavailable": "Tarjoukset eivät ole käytettävissä juuri nyt.",
+    "privacy": "Tietosuoja",
+    "activeTitle": "Sinulla on Premium",
+    "activeText": "Kiitos, että tuet CMFI Connectia! Widget, vuotesi, katsauksesi, offline-opetukset ja rajattomat kohdat ovat käytössäsi.",
+    "staffText": "Premium on tarjolla sinulle CMFI Connect -tiimin jäsenenä.",
+    "moreSubtitle": "Widget, vuotesi, offline-opetukset, rajattomat kohdat",
+    "become": "Hanki Premium",
+    "moreActive": "Aktiivinen",
+    "unlock": "Avaa Premiumilla",
+    "termsShort": "Ehdot",
+    "crown": "Premium-jäsen",
+    "offlineTitle": "Opetukset offline-tilassa",
+    "offlineText": "Lataa viestit ja kuuntele missä tahansa, myös ilman yhteyttä.",
+    "yearTitle": "“Vuotesi Jumalan kanssa”",
+    "yearText": "Vuotesi tarina: uskollisuutesi, rukousaikasi ja kohokohtasi, talteen ja jaettavaksi.",
+    "freeForAll": "Raamattu, rukous, retriitit, raportti ja virret pysyvät ilmaisina kaikille.",
+    "includes": "Premiumin mukana",
+    "end": {
+      "channel": "Premiumin päättyminen",
+      "weekTitle": "Premiumisi päättyy pian",
+      "weekBody": "7 päivää jäljellä, {date} asti. Jatka sitä säilyttääksesi vuotesi ja widgetisi.",
+      "dayTitle": "Premiumisi päättyy huomenna",
+      "dayBody": "Jatka sitä nyt, niin et menetä mitään: uusi jakso lisätään loppuun.",
+      "renewTitle": "Premiumisi uusiutuu pian",
+      "renewBody": "{date} puhelimeesi tulee maksupyyntö: hyväksy se PIN-koodillasi jatkaaksesi."
+    },
+    "nudge": {
+      "title": "Seuraa vaellustasi",
+      "text": "Vuotesi Jumalan kanssa, tavoitteidesi edistyminen ja aloitusnäytön widget.",
+      "action": "Tutustu Premiumiin",
+      "close": "Piilota"
+    },
+    "preview": "Esikatselu tavoitteistasi Premiumilla",
+    "renewal": {
+      "line": "Automaattinen uusiutuminen: seuraava maksupyyntö {date}, numeroon {phone}.",
+      "stop": "Lopeta uusiutuminen",
+      "stopTitle": "Lopetetaanko uusiutuminen?",
+      "stopText": "Maksupyyntöjä ei enää lähetetä. Premium jatkuu jakson loppuun asti.",
+      "stopConfirm": "Lopeta",
+      "stopped": "Automaattinen uusiutuminen lopetettu."
+    },
+    "devCancel": "Peru tilaus (dev)",
+    "devCancelTitle": "Peru tilaus",
+    "devCancelText": "Kaupasta (Test Store) ostettu Premium unohdetaan tässä puhelimessa uuden oston testaamiseksi. Verkkosivustolta hankittu tai tiimille tarjottu Premium ei muutu.",
+    "devCancelDone": "Tilaus peruttu (dev)",
+    "exportTitle": "Vie ja tuo raporttisi",
+    "exportText": "Viikoittain tai kuukausittain, PDF- tai Excel-muodossa.",
+    "welcome": {
+      "titleBefore": "Mene pidemmälle ",
+      "titleMarked": "vaelluksessasi",
+      "titleAfter": " Jumalan kanssa",
+      "freeMonths(plural, param=n)": {
+        "one": "Ensimmäinen kuukautesi on ilmainen",
+        "other": "Ensimmäiset {n} kuukauttasi ovat ilmaisia"
+      },
+      "freeDays(plural, param=n)": {
+        "one": "Ensimmäinen päiväsi on ilmainen",
+        "other": "Ensimmäiset {n} päivääsi ovat ilmaisia"
+      },
+      "monthsTag(plural, param=n)": {
+        "one": "{n} kuukausi ilmaiseksi",
+        "other": "{n} kuukautta ilmaiseksi"
+      },
+      "daysTag(plural, param=n)": {
+        "one": "{n} päivä ilmaiseksi",
+        "other": "{n} päivää ilmaiseksi"
+      },
+      "monthlyLine": "{price} kuukaudessa, ei sitoumuksia",
+      "annualLine": "{price} vuodessa, vain {perMonth} kuukaudessa",
+      "subscribeAt": "Tilaa · {price}",
+      "later": "Ehkä myöhemmin",
+      "yearText": "Uskollisuutesi ja kohokohtasi talteen.",
+      "statsText": "Miten ne kasvavat viikko viikolta.",
+      "offlineText": "Kuuntele viestejä missä tahansa.",
+      "supportText": "Sovellus elää ja kasvaa koko yhteisön hyväksi."
+    }
+  },
+  "homeWidget": {
+    "title": "Tänään",
+    "done": "Valmis",
+    "todo": "Täytettävä",
+    "open": "Täytä",
+    "locked": "Ota widget käyttöön Premiumilla",
+    "signedOut": "Kirjaudu sovellukseen"
+  },
+  "ministry": {
+    "title": "Palvelutyömme",
+    "tagline": "Maan ääriin asti",
+    "count(plural, param=n)": {
+      "one": "{n} kansakunta",
+      "other": "{n} kansakuntaa"
+    },
+    "fromYaounde": "Yaoundésta evankeliumi kulkee kansakunnasta toiseen.",
+    "dragHint": "Käännä maapalloa sormellasi, kosketa kansakuntaa.",
+    "globeLabel(plural, param=n)": {
+      "one": "Maapallo: {n} kansakunta, jossa työ on läsnä. Alla oleva luettelo kertoo sen.",
+      "other": "Maapallo: {n} kansakuntaa, joissa työ on läsnä. Alla oleva luettelo kertoo ne kaikki."
+    },
+    "voyage": "Matka",
+    "pause": "Tauko",
+    "previous": "Edellinen kansakunta",
+    "next": "Seuraava kansakunta",
+    "number": "Kansakunta nro {n}",
+    "since": "Vuodesta {year}",
+    "pray": "Rukoile",
+    "prayTitle": "Rukoile maan puolesta: {country}",
+    "prayThanks": "Kiitä Jumalaa hänen työstään maassa {country}.",
+    "prayAssemblies": "Rukoile maan {country} seurakuntien ja niiden johtajien puolesta.",
+    "prayUnreached": "Rukoile, että ne, jotka eivät vielä usko maassa {country}, kohtaisivat Jeesuksen.",
+    "purpose": "Tarkoituksemme",
+    "nations": "Kansakunnat",
+    "search": "Hae kansakuntaa",
+    "none": "Ei hakua vastaavaa kansakuntaa",
+    "homeText(plural, param=n)": {
+      "one": "Läsnä {n} kansakunnassa",
+      "other": "Läsnä {n} kansakunnassa"
+    },
+    "nationsSubtitle": "Maapallo ja matka kansakunnasta toiseen",
+    "purposeSubtitle": "Kolme tavoitettamme",
+    "missionaries": "Lähetystyöntekijämme",
+    "missionariesSubtitle": "Ne, jotka Herra lähettää kansakuntiin",
+    "heroes": "Sankarimme",
+    "heroesSubtitle": "Ne, joiden usko innoittaa meitä",
+    "founder": "Perustajamme",
+    "founderSubtitle": "Prof. Zacharias Tanee Fomum",
+    "leader": "Johtajamme",
+    "leaderSubtitle": "Theodore Andoseh",
+    "missionariesEmpty": "Lähetystyöntekijöidemme muotokuvat tulevat pian.",
+    "heroesEmpty": "Sankareidemme muotokuvat tulevat pian.",
+    "personGone": "Tämä muotokuva ei ole enää saatavilla.",
+    "photoOf": "Kuva: {name}",
+    "keyDates": "Tärkeät vuosiluvut",
+    "life": "Hänen elämänsä",
+    "story": "Heidän tarinansa",
+    "goalOf": "TAVOITTEEMME · {n}/{total}",
+    "previousGoal": "Edellinen tavoite",
+    "nextGoal": "Seuraava tavoite",
+    "media(map)": {
+      "books": "Kirjat",
+      "tracts": "Traktaatit",
+      "magazines": "Lehdet",
+      "cds": "CD-levyt",
+      "dvds": "DVD-levyt",
+      "radio": "Radio",
+      "tv": "Televisio",
+      "internet": "Internet"
+    },
+    "goals": {
+      "crusade": {
+        "title": "Evankeliumikampanja jokaiselle luodulle",
+        "text": "Saarnata evankeliumia jokaiselle, joka elää sukupolvessamme, niin että 10 miljardia ihmistä tavoitetaan Pyhän Hengen voimassa saarnatulla evankeliumilla käyttäen kaikkia viestintävälineitä (kirjojamme, traktaatteja, lehtiä, CD-levyjä, DVD-levyjä, radiota, televisiota ja Internetiä) mahdollisimman kiireellisesti.",
+        "reached": "evankeliumilla tavoitettua ihmistä"
+      },
+      "disciples": {
+        "title": "Opetuslasten tekeminen",
+        "text": "Johdattaa 1 miljardi ihmistä 250 kansakunnassa tuntemaan Jeesus Kristus Herrana ja Vapahtajana, tehdä heistä opetuslapsia, jotka tottelevat häntä kaikessa, ja järjestää heidät kokoontumaan 25 miljoonassa kotiseurakunnassa vuoteen 2065 mennessä.",
+        "people": "opetuslasta",
+        "nations": "kansakuntaa",
+        "churches": "kotiseurakuntaa",
+        "by": "vuoteen {year} mennessä"
+      },
+      "revival": {
+        "title": "Maailmanlaajuisen herätyksen kiirehtiminen",
+        "text": "Tehdä yhteistyötä Jumalan kanssa paaston ja esirukouksen kautta sen maailmanlaajuisen herätyksen puolesta, joka repäisee taivaat, panee maan järkkymään ja kirkastaa Kristuksen sukupolvessamme, kiirehtiäksemme Herramme Jeesuksen Kristuksen välitöntä paluuta taivaasta tapaamaan valmistettua morsiantaan.",
+        "fasting": "Paasto",
+        "intercession": "Esirukous",
+        "pray": "Rukoile nyt"
+      }
+    },
+    "lives": {
+      "founder": {
+        "name": "Prof. Zacharias Tanee Fomum",
+        "line": "1945 – 2009 · CMFI:n perustaja",
+        "facts": [
+          "CMFI perustettu",
+          "kirjaa kirjoitettu",
+          "kansakuntaa vierailtu"
+        ],
+        "dates": [
+          "Syntyy 20. kesäkuuta Kamerunissa presbyteeriperheeseen.",
+          "Antaa elämänsä Jeesukselle Kristukselle 13. kesäkuuta traktaatin kautta.",
+          "Antautuu kokonaan Herralle 1. lokakuuta Sierra Leonessa.",
+          "Täyttyy Pyhällä Hengellä 24. lokakuuta seitsemän rukouspäivän jälkeen.",
+          "Perustaa CMFI:n Yaoundéssa 12. toukokuuta.",
+          "Durhamin yliopisto myöntää hänelle luonnontieteiden tohtorin arvon.",
+          "Menee Herransa luo 14. maaliskuuta."
+        ],
+        "story": [
+          "Zacharias Tanee Fomum syntyi 20. kesäkuuta 1945 Kamerunissa Batibosta, Luoteisalueelta, kotoisin olevaan presbyteeriperheeseen. Vielä koulupoikana hän antoi elämänsä Jeesukselle Kristukselle 13. kesäkuuta 1956 traktaatin “Joku kuoli puolestasi” kautta.",
+          "Sierra Leonen Fourah Bay Collegen opiskelijana hän antautui varauksetta Herralle ja hänen palvelukseensa 1. lokakuuta 1966. 24. lokakuuta 1970, seitsemän rukous- ja paastopäivän päätteeksi, hän täyttyi Pyhällä Hengellä. Siitä lähtien rukous oli hänen elämänsä keskus.",
+          "Ugandan Makererein yliopistosta orgaanisen kemian tohtoriksi väitelleenä hän opetti Yaoundén yliopistossa, jossa hänestä tuli professori. Hän ohjasi noin sata opinnäytetyötä, ja vuonna 2005 Ison-Britannian Durhamin yliopisto myönsi hänelle luonnontieteiden tohtorin arvon koko tuotannostaan.",
+          "12. toukokuuta 1975 hän perusti Yaoundéssa Christian Missionary Fellowship Internationalin: liikkeen, joka voittaa sieluja, tekee opetuslapsia, perustaa seurakuntia ja lähettää lähetystyöntekijöitä. Hän teki yli 700 lähetysmatkaa Kamerunissa ja yli 500 matkaa yli 70 kansakuntaan kuudella mantereella.",
+          "Hän vietti joka päivä pitkiä hetkiä yksin Jumalan kanssa, johti monia rukouskampanjoita, piirityksiä ja rukouskävelyjä ja paastosi usein. Hän kirjoitti yli 150 kirjaa rukouksesta, paastosta, pyhityksestä, opetuslapseudesta ja lähetystyöstä, joita luetaan monilla kielillä.",
+          "Vaimonsa Prisca Zei Fomumin, lasten parissa palvelevan, kanssa hänellä oli seitsemän lasta, jotka kaikki ovat mukana evankeliumin työssä. Yhdessä he elivät yksinkertaisesti voidakseen antaa suurimman osan tuloistaan evankeliumille.",
+          "Hän meni Herransa luo 14. maaliskuuta 2009, ja hänet haudattiin Yaoundéssa 21. maaliskuuta. Hänen perustamansa työ jatkuu kansakuntien keskuudessa."
+        ]
+      },
+      "leader": {
+        "name": "Theodore Andoseh",
+        "line": "CMFI:n johtaja vuodesta 2009",
+        "facts": [
+          "perustettua seurakuntaa",
+          "vuotta Nigeriassa",
+          "CMFI:n johtajana"
+        ],
+        "dates": [
+          "Antaa elämänsä Jeesukselle Kristukselle prof. Fomumin saarnan kautta.",
+          "Vihitään piispaksi Yaoundéssa.",
+          "Lähetetään lähetystyöntekijänä Nigeriaan vaimonsa Adelan kanssa.",
+          "Ottaa CMFI:n johtajuuden vastuulleen.",
+          "Tuo kolmannen maailmankonventin viestit jäsenille 93 kansakunnasta."
+        ],
+        "story": [
+          "Theodore Andoseh antoi elämänsä Jeesukselle Kristukselle vuonna 1978 kuunnellessaan prof. Zacharias Tanee Fomumin saarnaa. Fomumista tuli hänen hengellinen isänsä, joka koulutti hänet opetuslapseksi.",
+          "Hän palveli ensin hänen rinnallaan: laboratorioapulaisena Yaoundén yliopistossa, sitten hänen henkilökohtaisena avustajanaan ja yksityissihteerinään. Noina vuosina hän julkaisi ensimmäisen herätystraktaatin “Jumala puhuu miehelle, joka haluaa kuulla”, ja aloitti ensimmäisen rukousketjun Yaoundéssa.",
+          "Kansallisena lähetystyöntekijänä hän perusti yli viisikymmentä seurakuntaa Kamerunissa. Hänet vihittiin piispaksi Yaoundéssa vuonna 1989.",
+          "Vuonna 1994 hän lähti lähetystyöntekijänä Nigeriaan vaimonsa Adelan kanssa. He palvelivat siellä neljätoista vuotta.",
+          "Vuodesta 2009, jolloin prof. Fomum meni Herransa luo, hän on johtanut CMFI:tä kansakuntien keskuudessa. Joulukuussa 2019 Bertouan lähellä sijaitsevassa Koumessa hän toi kolmannen maailmankonventin viestit jäsenille 93 kansakunnasta. Hän on myös useiden Jumalan palvelemista ja kirkon rakentamista käsittelevien kirjojen kirjoittaja."
+        ]
+      }
+    }
+  },
+  "prayer": {
+    "presence": {
+      "anyToday(plural, param=n)": {
+        "one": "{n} veli tai sisar on jo rukoillut tänään",
+        "other": "{n} veljeä ja sisarta on jo rukoillut tänään"
+      },
+      "today(plural, param=n)": {
+        "one": "{n} veli tai sisar on jo rukoillut tämän päivän retriitin",
+        "other": "{n} veljeä ja sisarta on jo rukoillut tämän päivän retriitin"
+      },
+      "reminder(plural, param=n)": {
+        "one": "Joka päivä noin {n} veli tai sisar rukoilee {when}.",
+        "other": "Joka päivä noin {n} veljeä ja sisarta rukoilee {when}."
+      },
+      "when(map)": {
+        "morning": "aamulla",
+        "noon": "keskipäivällä",
+        "evening": "illalla",
+        "night": "yöllä"
+      }
+    },
+    "moments(map)": {
+      "morning": "Aamu",
+      "noon": "Keskipäivä",
+      "evening": "Ilta",
+      "night": "Yö"
+    },
+    "retreatOf(map)": {
+      "morning": "Aamuretriitti",
+      "noon": "Keskipäivän retriitti",
+      "evening": "Iltaretriitti",
+      "night": "Yöretriitti"
+    },
+    "hero": {
+      "now": "{retreat} · nyt",
+      "title": "15 minuuttia\nHerran kanssa",
+      "preview(map)": {
+        "morning": "Kiitä, pyhitä päiväsi, työsi, perheesi…",
+        "noon": "Seurakuntasi, johtajasi, 5 henkilöä listaltasi, kansakunnat…",
+        "evening": "Rukouselämäsi, palvelutyösi, työtoverisi…",
+        "night": "Sairaat, evankeliumi kansakuntien keskuudessa, suojelus yöksi…"
+      },
+      "meta": "15 aihetta · 1 min kukin",
+      "start": "Aloita",
+      "allDone": "Päivän kaikki 4 retriittiä on tehty. Jumala vastatkoon!",
+      "doneNow": "{retreat} tehty. Seuraava: {next}"
+    },
+    "today": {
+      "toPray": "Rukoiltavaa",
+      "week(plural, param=n)": {
+        "zero": "Ei retriittejä tällä viikolla",
+        "one": "{n} retriitti tällä viikolla",
+        "other": "{n} retriittiä tällä viikolla"
+      }
+    },
+    "routine": {
+      "title": "Päivittäinen rutiinisi",
+      "count": "{done}/4",
+      "days(plural, param=n)": {
+        "one": "{n} päivä 7:stä",
+        "other": "{n} päivää 7:stä"
+      },
+      "week": "{time} tällä viikolla",
+      "done": "Tehty · 15 min",
+      "now": "Nyt · 15 min",
+      "next": "Seuraavaksi · 15 min",
+      "reminder": "Muistutus kello {time}",
+      "later(map)": {
+        "morning": "Aamulla · 15 min",
+        "noon": "Keskipäivällä · 15 min",
+        "evening": "Illalla · 15 min",
+        "night": "Yöllä · 15 min"
+      }
+    },
+    "together": "Rukoilemme yhdessä",
+    "reminders": {
+      "title": "Retriittien muistutukset",
+      "intro": "Muistutus jokaisen retriitin ajankohtana, vain jos sitä ei ole vielä tehty.",
+      "off": "Pois",
+      "channel": "Rukousretriitit",
+      "body": "15 minuuttia Herran kanssa."
+    },
+    "retreat": {
+      "title": "15 minuutin retriitit",
+      "hours(map)": {
+        "morning": "Herätessäsi",
+        "noon": "Kello 12–14",
+        "evening": "Iltapäivän lopulla",
+        "night": "Ennen nukkumaanmenoa"
+      },
+      "reminderAt": "muistutus kello {time}",
+      "intro": "15 aihetta, minuutti kutakin, halutessasi pehmeän musiikin kanssa.",
+      "done": "Tehty tänään",
+      "start": "Aloita · 15 min",
+      "selfPaced": "Lue omaan tahtiin, ilman ajastinta",
+      "hints": {
+        "assembly": "Kokoontumisesi: {name}",
+        "assemblyMissing": "Lisää kokoontumisesi profiiliisi",
+        "authorities": "Hengelliset johtajasi: {names}",
+        "authoritiesMissing": "Lisää hengelliset johtajasi kohdassa Lisää",
+        "list": "Listani · {list}",
+        "listEmpty": "Listasi \"{list}\" on tyhjä: lisää nimiä",
+        "nation": "Tänään: {name}",
+        "myCountry": "Maasi: {name}",
+        "hymn": "Avaa virret"
+      }
+    },
+    "session": {
+      "point": "Aihe {n}/15",
+      "remaining": "jäljellä",
+      "paused": "tauolla",
+      "inYourList": "Listallasi · {list}",
+      "tomorrow": "Huomenna seuraavat.",
+      "footer": "Näyttö pysyy päällä · minuutti aihetta kohden",
+      "previous": "Edellinen aihe",
+      "next": "Seuraava aihe",
+      "pause": "Tauko",
+      "resume": "Jatka",
+      "finish": "Päätä retriitti",
+      "quitTitle": "Lopetetaanko retriitti?",
+      "quitText": "Sitä ei lasketa päiväsi hyväksi.",
+      "quit": "Lopeta",
+      "keepPraying": "Jatka rukoilemista",
+      "voiceOff": "Lue ääneen",
+      "voiceOn": "Luetaan ääneen",
+      "musicOff": "Taustamusiikki",
+      "musicOn": "Taustamusiikki päällä"
+    },
+    "done": {
+      "title": "{retreat} päättynyt",
+      "text": "15 minuuttia Herran kanssa.\nHän kuuli jokaisen rukouksesi.",
+      "report": "Lisätty raporttiisi",
+      "reportDetail": "Pelkkä rukous: +{added} min · {total} min tänään",
+      "undo": "Kumoa",
+      "undone": "Retriitti poistettu päivästäsi.",
+      "today": "Tänään",
+      "count(plural, param=n)": {
+        "one": "{n} retriitti 4:stä",
+        "other": "{n} retriittiä 4:stä"
+      },
+      "verse": "“Rukoilkaa lakkaamatta.”",
+      "reference": "1. Tessalonikalaiskirje 5:17",
+      "finish": "Valmis",
+      "hymn": "Laula virsi"
+    },
+    "topics": {
+      "title": "Yhteisön aiheet",
+      "all": "Näytä kaikki",
+      "empty": "Ei aiheita tällä hetkellä. Johtajat julkaisevat seuraavat tänne.",
+      "categories(map)": {
+        "church": "Seurakunta",
+        "nations": "Kansakunnat",
+        "sick": "Sairaat",
+        "event": "Tapahtuma",
+        "fasting": "Paasto",
+        "other": "Aihe"
+      },
+      "until": "{date} asti",
+      "archive": "Aiemmat aiheet",
+      "archiveEmpty": "Ei aiempia aiheita.",
+      "current": "Tällä hetkellä",
+      "documentSize": "{kb} kt",
+      "download": "Lataa PDF",
+      "noDocument": "Ei PDF:ää",
+      "openDocument": "Avaa PDF"
+    },
+    "lists": {
+      "title": "Rukouslistani",
+      "private": "Vain sinulle",
+      "names(map)": {
+        "unbelievers": "Vielä uskomattomat",
+        "believers": "Uskovat",
+        "backsliders": "Etääntyneet",
+        "coworkers": "Työtoverit"
+      },
+      "uses(map)": {
+        "unbelievers": "Keskipäivän retriitti rukoilee joka päivä 10 tämän listan henkilön puolesta (5 + 5), vuorotellen.",
+        "believers": "Keskipäivän retriitti rukoilee joka päivä 5 tämän listan henkilön puolesta, vuorotellen.",
+        "backsliders": "Keskipäivän retriitti rukoilee joka päivä 5 tämän listan henkilön puolesta, vuorotellen.",
+        "coworkers": "Iltaretriitti rukoilee joka päivä 10 työtoverisi puolesta (5 + 5), vuorotellen."
+      },
+      "privateNote": "Vain sinä näet sen.",
+      "count(plural, param=n)": {
+        "zero": "Ei ketään",
+        "one": "{n} henkilö",
+        "other": "{n} henkilöä"
+      },
+      "empty": "Ei vielä ketään. Lisää ihmiset, joiden puolesta rukoilet.",
+      "add": "Lisää henkilö",
+      "prayedToday": "Tänään",
+      "next": "Seuraavaksi",
+      "answeredTitle(map)": {
+        "unbelievers": "Uskoon tulleet",
+        "believers": "Kuullut rukoukset",
+        "backsliders": "Takaisin Herran luo palanneet",
+        "coworkers": "Kuullut rukoukset"
+      },
+      "answeredOn": {
+        "unbelievers": "Tuli uskoon {date}",
+        "believers": "Kuultu {date}",
+        "backsliders": "Palasi {date}",
+        "coworkers": "Kuultu {date}"
+      },
+      "markAnswered(map)": {
+        "unbelievers": "Tuli uskoon Herraan!",
+        "believers": "Rukous kuultu",
+        "backsliders": "Palasi Herran luo!",
+        "coworkers": "Rukous kuultu"
+      },
+      "answeredToast": "Kunnia Jumalalle!",
+      "putBack": "Palauta listalle",
+      "answeredBanner(plural, param=n)": {
+        "one": "{n} rukous kuultu tässä kuussa",
+        "other": "{n} rukousta kuultu tässä kuussa"
+      },
+      "lastAnswered": "{name}: {what}",
+      "sheet": {
+        "addTitle": "Lisää henkilö",
+        "editTitle": "Muokkaa",
+        "name": "Nimi",
+        "namePlaceholder": "Paavo M.",
+        "note": "Muistiinpano",
+        "notePlaceholder": "Työkaveri, naapuri, serkku…",
+        "list": "Lista",
+        "save": "Tallenna",
+        "remove": "Poista listalta",
+        "removeTitle": "Poistetaanko {name}?",
+        "removeText": "Et enää rukoile tämän henkilön puolesta retriiteissäsi."
+      },
+      "addShort": "Lisää"
+    },
+    "importunity": {
+      "title": "Sinnikkään rukouksen aiheet",
+      "newTopic": "Uusi aihe",
+      "intro": "Aihe, jonka tuot Herran eteen väsymättä, kunnes vastaus tulee. Aseta julistusten määrä ja kutsu veljesi ja sisaresi rukoilemaan kanssasi.",
+      "invitedBy": "{name} kutsuu sinut rukoilemaan",
+      "join": "Rukoilen kanssasi",
+      "decline": "Ei nyt",
+      "joined": "Rukoilet nyt tämän aiheen puolesta.",
+      "progress": "{total}/{goal}",
+      "total(plural, param=n)": {
+        "one": "{count} julistus",
+        "other": "{count} julistusta"
+      },
+      "reached": "Tavoite saavutettu!",
+      "closed": "Suljettu",
+      "participants(plural, param=n)": {
+        "one": "{n} rukoilee",
+        "other": "{n} rukoilee"
+      },
+      "mine": "Sinä: {n}",
+      "tapHint": "Napauta jokaisen julistuksen kohdalla",
+      "addMany": "Aseta käsin",
+      "addManyTitle": "Montako julistusta olet tehnyt?",
+      "addManyLabel": "Julistukseni",
+      "add": "Lisää",
+      "pending(plural, param=n)": {
+        "one": "{n} odottaa lähetystä",
+        "other": "{n} odottaa lähetystä"
+      },
+      "invite": "Kutsu",
+      "members": "Rukoilevat",
+      "waiting(plural, param=n)": {
+        "one": "{n} kutsu odottaa",
+        "other": "{n} kutsua odottaa"
+      },
+      "edit": "Muokkaa",
+      "close": "Sulje aihe",
+      "reopen": "Avaa aihe uudelleen",
+      "delete": "Poista aihe",
+      "deleteTitle": "Poistetaanko tämä aihe?",
+      "deleteText": "Se katoaa kaikilta, jotka rukoilevat kanssasi.",
+      "leave": "Poistu tästä aiheesta",
+      "leaveTitle": "Poistutaanko tästä aiheesta?",
+      "leaveText": "Julistuksesi pysyvät kokonaismäärässä.",
+      "form": {
+        "newTitle": "Uusi sinnikkään rukouksen aihe",
+        "editTitle": "Muokkaa aihetta",
+        "subject": "Aihe",
+        "subjectPlaceholder": "Herra, pelasta Paavo",
+        "description": "Lisätiedot",
+        "descriptionPlaceholder": "Kenen puolesta, miksi…",
+        "goal": "Tavoite",
+        "goalHint": "Julistusten määrä, joka saavutetaan yhdessä. Jätä tyhjäksi laskeaksesi ilman tavoitetta.",
+        "goalPlaceholder": "10 000",
+        "create": "Luo",
+        "save": "Tallenna"
+      },
+      "inviteSheet": {
+        "title": "Kutsu rukoilemaan",
+        "family": "Hengellinen perheeni",
+        "familyText(plural, param=n)": {
+          "one": "{name} ja hänen opetuslapsensa: {n} henkilö",
+          "other": "{name} ja hänen opetuslapsensa: {n} henkilöä"
+        },
+        "familyMissing": "Liitä opetuslapseuttajasi kohdassa Hengelliset johtajani kutsuaksesi hengellisen perheesi.",
+        "byUsername": "Käyttäjänimellä",
+        "usernameLabel": "Käyttäjänimi",
+        "addUsername": "Lisää",
+        "send": "Lähetä kutsut",
+        "sent(plural, param=n)": {
+          "zero": "Heidät oli jo kutsuttu.",
+          "one": "{n} kutsu lähetetty",
+          "other": "{n} kutsua lähetetty"
+        }
+      },
+      "eyebrow": "Sinnikkään rukouksen aihe",
+      "proclaim": "Julista",
+      "timer": "Ajasta rukoukseni",
+      "timeLabel": "Rukousaika tälle aiheelle",
+      "mineTime": "Sinä: {n} · {time} rukousta",
+      "timerNote": "Aika lisätään raporttisi kohtaan \"Henkilökohtainen rukous\".",
+      "minusOne": "Vähennä yksi julistus",
+      "set": "Tallenna"
+    },
+    "free": {
+      "title": "Henkilökohtainen rukous",
+      "text": "Ei retriittiä: aikasi lasketaan kohtaan “Henkilökohtainen rukous”.",
+      "start": "Ajasta",
+      "running": "Henkilökohtainen rukous käynnissä"
+    }
+  },
+  "sending": {
+    "title": "Lähetä johtajilleni",
+    "moreOff": "Pois",
+    "intro": "Valittuna ajankohtana CMFI Connect valmistelee raporttisi jaksolta. Sinun tarvitsee vain lähettää se hengellisille johtajillesi.",
+    "enabled": "Valmistele se minulle säännöllisesti",
+    "rhythm": "Tahti",
+    "weekly": "Joka viikko",
+    "biweekly": "Joka toinen viikko",
+    "monthly": "Joka kuukausi",
+    "day": "Päivä",
+    "monthlyDay": "Kunkin kuun 1. päivänä, juuri päättyneeltä kuukaudelta",
+    "time": "Kellonaika",
+    "recipients": "Vastaanottajat",
+    "noAuthorities": "Lisää ensin hengelliset johtajasi.",
+    "addAuthorities": "Lisää johtajani",
+    "viaWhatsApp": "WhatsAppilla",
+    "viaEmail": "Sähköpostilla",
+    "viaBoth": "WhatsAppilla tai sähköpostilla",
+    "viaShare": "Jakamalla",
+    "next": "Seuraava: {date}",
+    "prepareNow": "Valmistele nyt",
+    "history": "Viimeksi lähetetty",
+    "notificationTitle": "Raporttisi on valmis",
+    "notificationBody": "Lähetä se johtajillesi yhdellä napautuksella.",
+    "channel": "Raportin lähetys",
+    "readyTitle": "Raporttisi on valmis",
+    "preview": "Viestin esikatselu",
+    "greeting": "Hei {name},",
+    "whatsApp": "WhatsApp",
+    "email": "Sähköposti",
+    "sharePdf": "Jaa PDF",
+    "shareText": "Jaa teksti",
+    "sent": "Lähetetty",
+    "shared": "Jaettu",
+    "noRecipients": "Valitse vastaanottajat asetuksista tai jaa PDF.",
+    "settings": "Asetukset",
+    "permissionDenied": "Salli ilmoitukset, niin saat tiedon oikeaan aikaan.",
+    "inApp": "Lähetä sovelluksessa",
+    "viaApp": "Sovelluksessa",
+    "inAppSent": "Lähetetty sovelluksessa: {name}",
+    "inAppUnavailable": "{name} ei voi vastaanottaa sitä sovelluksessa toistaiseksi.",
+    "inAppHistory": "Lähetetty sovelluksessa",
+    "replied": "Vastattu",
+    "seen": "Luettu",
+    "formerAuthority": "Entinen johtaja",
+    "theirReply": "“{text}”"
+  },
+  "streak": {
+    "title(plural, param=n)": {
+      "one": "{n} päivä peräkkäin!",
+      "other": "{n} päivää peräkkäin!"
+    },
+    "cardDays(plural, param=n)": {
+      "one": "päivä Jumalan kanssa",
+      "other": "päivää Jumalan kanssa"
+    },
+    "lines": {
+      "week": "Kokonainen viikko Herran kanssa, päivästä toiseen. Hyvin tehty, jatka samaan malliin!",
+      "month": "Kuukausi uskollisuutta! Se, minkä kylvät joka päivä, kantaa hedelmää.",
+      "hundred": "Sata päivää Jumalan kanssa! Sinnikkyytesi on kaunis todistus.",
+      "year": "Kokonainen vuosi Jumalan kanssa! Kunnia hänelle uskollisuudestasi."
+    },
+    "share": "Jaa",
+    "close": "Jatka"
+  },
+  "shortcuts": {
+    "today": "Täytä raporttini",
+    "hymns": "Virret",
+    "retreat": "Hetken retriitti"
+  },
+  "blocking": {
+    "report": "Ilmianna",
+    "block": "Estä {name}",
+    "blockTitle": "Estetäänkö {name}?",
+    "blockText": "Et enää saa kutsuja henkilöltä {name}. Tämä kutsu poistetaan.",
+    "blockAction": "Estä",
+    "blocked": "{name} ei enää voi kutsua sinua.",
+    "reportTitle": "Ilmianna tämä kutsu",
+    "reportText": "Kerro meille, mikä on vialla: yhteisön johtajat tutkivat asian.",
+    "reasons": {
+      "spam": "Ei toivottu",
+      "offensive": "Järkyttävää tai loukkaavaa sisältöä",
+      "other": "Muu"
+    },
+    "comment": "Kommentti",
+    "commentHint": "Mitä johtajien tulisi tietää",
+    "send": "Lähetä ilmoitus",
+    "reported": "Kiitos, johtajat tutkivat asian.",
+    "listTitle": "Estetyt jäsenet",
+    "intro": "Heidän rukouskutsunsa eivät enää tavoita sinua.",
+    "empty": "Et ole estänyt ketään.",
+    "unblock": "Poista esto",
+    "unblocked": "{name} voi taas kutsua sinua."
+  },
+  "verses": {
+    "title": "Päivän jae",
+    "share": "Jaa jae",
+    "shareImage": "Jaa kuva",
+    "shareText": "Jaa teksti",
+    "background": "Tausta",
+    "photos": "Kuvat",
+    "colors": "Värit",
+    "photoN": "Kuva {n}",
+    "colorN": "Väri {n}",
+    "ownPhoto": "Oma kuvasi",
+    "style": "Tyyli",
+    "styleQuote": "Lainaus",
+    "styleCard": "Kortti"
+  },
+  "bible": {
+    "title": "Raamattu",
+    "books": "Kirjat",
+    "oldTestament": "Vanha testamentti",
+    "newTestament": "Uusi testamentti",
+    "chapters(plural, param=n)": {
+      "one": "{n} luku",
+      "other": "{n} lukua"
+    },
+    "chapter": "Luku {n}",
+    "version": "Käännös",
+    "versions": "Raamatunkäännös",
+    "search": "Hae Raamatusta",
+    "searchHint": "Sana tai \"Johannes 3:16\"",
+    "searchTip": "Hae sanaa (\"rakkaus\") tai siirry suoraan kohtaan (\"Psalmi 23\", \"Johannes 3:16\").",
+    "searchNone": "Yksikään jae ei sisällä näitä sanoja.",
+    "searchCount(plural, param=n)": {
+      "one": "{n} jae",
+      "other": "{n} jaetta"
+    },
+    "searchLimit": "Ensimmäiset {n} jaetta",
+    "searchNeedsDownload": "Hakeaksesi sanoja koko Raamatusta lataa se. Voit jo kirjoittaa kohdan: \"Johannes 3:16\".",
+    "open": "Avaa {reference}",
+    "previous": "Edellinen luku",
+    "next": "Seuraava luku",
+    "markRead": "Luin tämän luvun",
+    "markedRead": "Luettu tänään",
+    "markReadHint": "Lisää 1 luvun raporttisi kohtaan \"Raamatun luku\".",
+    "addedToReport(plural, param=n)": {
+      "one": "Raportti: {n} luku luettu tänään",
+      "other": "Raportti: {n} lukua luettu tänään"
+    },
+    "removedFromReport": "Poistettu raportistasi",
+    "noReadingItem": "Raportissasi ei ole kohtaa \"Raamatun luku\".",
+    "download": "Lataa tämä Raamattu",
+    "downloadHelp": "Noin {size} Mt, luettavaksi ja haettavaksi ilman verkkoyhteyttä.",
+    "downloading": "Ladataan… {percent} %",
+    "downloaded": "Puhelimessasi",
+    "downloadDone": "{version} on puhelimessasi",
+    "removeDownload": "Poista puhelimesta",
+    "removeDownloadTitle": "Poistetaanko {version} puhelimestasi?",
+    "removeDownloadText": "Jo lukemasi luvut pysyvät käytettävissä offline-tilassa.",
+    "offline": "Tämä luku ei ole vielä puhelimessasi. Palaa verkkoon tai lataa tämä Raamattu lukeaksesi sen ilman verkkoyhteyttä.",
+    "notInVersion": "Tätä kohtaa ei ole tässä käännöksessä.",
+    "marks": "Jakeeni",
+    "favorites": "Tallennetut",
+    "highlights": "Korostetut",
+    "noFavorites": "Napauta jaetta ja sitten “Tallenna jakeisiini”, niin löydät sen täältä.",
+    "noHighlights": "Napauta jaetta ja sitten väriä korostaaksesi sen.",
+    "tapHint": "Napauta jaetta korostaaksesi, tallentaaksesi, kopioidaksesi tai jakaaksesi sen.",
+    "highlight": "Korosta: {color}",
+    "colors": {
+      "yellow": "keltainen",
+      "green": "vihreä",
+      "blue": "sininen",
+      "pink": "vaaleanpunainen"
+    },
+    "removeHighlight": "Poista väri",
+    "addFavorite": "Tallenna jakeisiini",
+    "removeFavorite": "Poista jakeistani",
+    "favoriteAdded": "Tallennettu jakeisiisi",
+    "favoriteRemoved": "Poistettu jakeistasi",
+    "copy": "Kopioi",
+    "copied": "Kopioitu",
+    "share": "Jaa",
+    "closeSelection": "Sulje valinta",
+    "markChapter": "Lisää tähän lukuun kirjanmerkki",
+    "unmarkChapter": "Poista kirjanmerkki",
+    "bookmarkSet": "Kirjanmerkki lisätty kohtaan {place}",
+    "bookmarkRemoved": "Kirjanmerkki poistettu",
+    "bookmark": "Kirjanmerkki",
+    "backToBookmark": "Takaisin kohtaan {place}",
+    "display": "Näyttö",
+    "jesusInRed": "Jeesuksen sanat punaisella",
+    "jesusInRedHelp": "Käännöksissä, jotka merkitsevät ne",
+    "remove": "Poista",
+    "readInBible": "Lue Raamatusta",
+    "concordance": "Konkordanssi",
+    "concordanceOf": "Sanan “{word}” konkordanssi",
+    "concordanceHint": "Raamatun sana",
+    "concordanceTip": "Kirjoita sana: konkordanssi näyttää jokaisen jakeen, jossa se esiintyy, kirja kirjalta.",
+    "concordanceNeedsDownload": "Konkordanssi käy läpi koko Raamatun: lataa se ensin.",
+    "concordanceNone": "Tätä sanaa ei ole tässä Raamatussa.",
+    "exactWord": "Tämä sana",
+    "startsWith": "Alkaa…",
+    "occurrences(plural, param=n)": {
+      "one": "esiintymä",
+      "other": "esiintymää"
+    },
+    "inVerses(plural, param=n)": {
+      "one": "{n} jakeessa",
+      "other": "{n} jakeessa"
+    },
+    "spread": "Missä tämä sana esiintyy",
+    "forms": "Löydetyt muodot",
+    "bookCount": "{book}: {n}",
+    "allBooks": "Kaikki kirjat",
+    "pickWord": "Valitse sana",
+    "pickWordHelp": "Konkordanssi näyttää jokaisen jakeen, jossa se esiintyy.",
+    "more": "Lisää vaihtoehtoja",
+    "crossReferences": "Rinnakkaiskohdat",
+    "crossReferencesOf": "Rinnakkaiskohdat · {passage}",
+    "noCrossReferences": "Tälle kohdalle ei ole rinnakkaiskohtia.",
+    "crossReferencesSource": "Lähde: OpenBible.info (CC-BY)",
+    "readOn": "Lue sivustolla {site} (tekijänoikeuksin suojattu teksti)",
+    "listen": {
+      "chapter": "Kuuntele tämä luku",
+      "families": {
+        "pentateuch": "Mooseksen kirjat",
+        "historical": "Historiakirjat",
+        "poetic": "Runokirjat",
+        "prophets": "Profeetat",
+        "gospels": "Evankeliumit",
+        "apostolic": "Apostolien teot ja kirjeet",
+        "revelation": "Ilmestyskirja"
+      },
+      "back15": "Taaksepäin 15 sekuntia",
+      "forward15": "Eteenpäin 15 sekuntia",
+      "previousChapter": "Edellinen luku",
+      "nextChapter": "Seuraava luku",
+      "play": "Toista",
+      "pause": "Tauko",
+      "creditHint": "Avaa Trésorsonoren verkkosivusto",
+      "progress": "Luvun edistyminen",
+      "progressValue": "{position} / {duration}",
+      "minutes": "{m} min {s} s",
+      "hours": "{h} h {m} min {s} s",
+      "cover": "{book} {chapter}",
+      "collapse": "Pienennä",
+      "more": "Lisää vaihtoehtoja",
+      "share": "Jaa",
+      "shared": "{reference} · Trésorsonore",
+      "choose": "Valitse kirja ja luku",
+      "source": "LSG · Trésorsonore",
+      "sourceVoice": "LSG · Vain ääni",
+      "variants": "Äänite",
+      "variantMain": "Pääversio",
+      "variantVoice": "Vain ääni",
+      "read": "Lue",
+      "voiceChip": "Trésorsonore",
+      "voiceInfo": "Trésorsonoren ääni lukee Louis Segondin vuoden 1910 käännöstä.",
+      "music": "Taustamusiikki",
+      "noMusic": "Ei musiikkia",
+      "musicLow": "Hiljainen",
+      "musicMedium": "Keskitaso",
+      "musicHigh": "Kova",
+      "previousMusic": "Edellinen musiikki",
+      "nextMusic": "Seuraava musiikki",
+      "musicLevel": "Musiikin äänenvoimakkuus",
+      "speedShort": "×{speed}",
+      "speed": "Nopeus ×{speed}",
+      "repeat": "Toista luku",
+      "sleepTimer": "Uniajastin",
+      "sleepIn(plural, param=n)": {
+        "one": "{n} min kuluttua",
+        "other": "{n} min kuluttua"
+      },
+      "sleepAtEnd": "Luvun lopussa",
+      "sleepOff": "Peruuta",
+      "sleepUntil": "Pysähtyy kello {time}",
+      "sleepAfterThis": "Pysähtyy luvun lopussa",
+      "offline": "Ei verkkoyhteyttä",
+      "offlineText": "Tämä luku ei ole vielä puhelimessasi.",
+      "phoneVoice": "Kuuntele puhelimen äänellä",
+      "fromStart": "Trésorsonore lukee luvun alusta.",
+      "fromChapter": "Kuuntele luku",
+      "stopMusic": "Pysäytä musiikki",
+      "open": "Avaa soitin",
+      "pill": "Kuuntelu ja luvut",
+      "titleShort": "{place} · {version}",
+      "downloadBook": "Lataa kirja",
+      "downloadAsk": "Ladataanko {book} ({size})?",
+      "downloadText": "Kuunneltavaksi ilman verkkoyhteyttä. Voit poistaa sen kohdasta Asetukset › Tallennustila.",
+      "download": "Lataa",
+      "downloading": "Ladataan kirjaa · {percent}",
+      "cancelDownload": "Peruuta lataus",
+      "downloaded": "{book} on puhelimessasi.",
+      "downloadStopped": "Lataus pysähtyi. Valmiit luvut pysyvät puhelimessasi; voit jatkaa latausta.",
+      "sizeMb": "{n} Mt",
+      "storage": {
+        "title": "Ladattu äänite-Raamattu",
+        "empty": "Ei ladattuja kirjoja",
+        "emptyText": "Lataa kirja kuunteluruudulta (⋯) kuullaksesi sen ilman verkkoyhteyttä.",
+        "total": "Yhteensä: {size}",
+        "row": "{book} · {size}",
+        "options": "Vaihtoehdot: {book}",
+        "delete": "Poista",
+        "deleteAsk": "Poistetaanko {book}?",
+        "deleteText": "Voit ladata sen uudelleen.",
+        "resume": "Jatka",
+        "partial": "Ei ladattu kokonaan"
+      }
+    },
+    "listeningAt": "{place} · jae {verse}",
+    "stopListening": "Lopeta lukeminen",
+    "note": "Muistiinpano",
+    "noteOpen": "Näytä muistiinpano",
+    "studyHome": {
+      "title": "Tutkiminen",
+      "eyebrow": "Raamattu · {version}",
+      "edit": "Muokkaa",
+      "done": "Valmis",
+      "editHint": "Napauta silmää piilottaaksesi tai tuodaksesi osion takaisin.",
+      "hidden": "Piilotetut osiot: {n}",
+      "hide": "Piilota “{section}”",
+      "show": "Näytä “{section}”",
+      "back": "Takaisin Tutkimiseen",
+      "resume": "Jatka lukemistasi",
+      "read": "Lue",
+      "listen": "Kuuntele",
+      "library": "Kirjastoni",
+      "highlights": "Korostukset",
+      "favorites": "Suosikit",
+      "tags": "Tunnisteet",
+      "toReview": "Kerrattavat",
+      "plan": "Suunnitelmani",
+      "planStart": "Aloita lukusuunnitelma",
+      "planStartText": "Raamattu omaan tahtiisi, joka päivä.",
+      "planToday": "Tänään: {reading}",
+      "planDone": "Päivän luku tehty",
+      "explore": "Syvenny",
+      "search": "Haku",
+      "searchText": "Kohta tai sanoja",
+      "concordance": "Konkordanssi",
+      "concordanceText": "Sana koko Raamatussa",
+      "meditation": "Mietiskely",
+      "meditationText": "Päivän jae, mietiskelty",
+      "versions": "Käännökset",
+      "versionsText": "Valitse Raamattusi",
+      "offline": "Offline",
+      "offlineText": "Säilytä tämä Raamattu",
+      "offlineDone": "Tämä Raamattu on tallessa",
+      "listenTitle": "Kuuntele Raamattua",
+      "listenChapter": "Kuuntele: {place}",
+      "listenText": "Luku ääneen luettuna ja sen jälkeen seuraavat",
+      "memory": "Ulkoa opettelu",
+      "memoryDue": "Kerrattavia tänään: {n}",
+      "memoryUpToDate": "Kaikki jakeesi on kerrattu.",
+      "review": "Kertaa",
+      "memoryOpen": "Näytä jakeeni"
+    },
+    "v2": {
+      "annotate": "Merkitse",
+      "study": "Tutki",
+      "share": "Jaa",
+      "note": "Muistiinpano",
+      "tag": "Tunniste",
+      "favorite": "Suosikki",
+      "unfavorite": "Poista suosikeista",
+      "memorize": "Opettele ulkoa",
+      "copy": "Kopioi",
+      "around": "Jakeen ympärillä",
+      "compare": "Vertaa",
+      "references": "Viittaukset",
+      "concordance": "Konkordanssi",
+      "image": "Kuva",
+      "text": "Teksti",
+      "link": "Linkki",
+      "listenFrom": "Kuuntele tästä alkaen",
+      "seeNote": "Näytä muistiinpano",
+      "seeTags": "Näytä tunnisteet",
+      "tabs": "Mitä teet näillä jakeilla",
+      "editor": {
+        "title": "Muistiinpanoni",
+        "hint": "Kirjoita, mitä tämä kohta sanoo sinulle…",
+        "saved": "Muistiinpano tallennettu",
+        "deleted": "Muistiinpano poistettu",
+        "saveFailed": "Muistiinpanoa ei voitu tallentaa. Yritä uudelleen.",
+        "delete": "Poista muistiinpano",
+        "deleteTitle": "Poistetaanko tämä muistiinpano?",
+        "deleteText": "Se pyyhitään puhelimestasi.",
+        "draftTitle": "Säilytetäänkö luonnos?",
+        "saveDraft": "Tallenna",
+        "discard": "Poistu tallentamatta",
+        "keepWriting": "Jatka kirjoittamista",
+        "more": "Lisää vaihtoehtoja",
+        "quoteOffline": "Kohdan tekstiä ei ole saatavilla offline-tilassa.",
+        "invalidLink": "Tämä linkki ei johda mihinkään kohtaan.",
+        "deleteFailed": "Muistiinpanoa ei voitu poistaa. Yritä uudelleen."
+      },
+      "compareSheet": {
+        "title": "Vertaa · {passage}",
+        "choose": "Valitse käännökset",
+        "chooseTitle": "Vertailtavat käännökset",
+        "textOf": "Käännös: {version}",
+        "download": "Lataa",
+        "downloadTip": "Lataa {version}",
+        "offline": "Ei vielä puhelimessasi.",
+        "error": "Tätä tekstiä ei voitu ladata.",
+        "retry": "Yritä uudelleen",
+        "none": "Valitse vertailtavat käännökset.",
+        "empty": "Tätä kohtaa ei ole tässä käännöksessä.",
+        "open": "Lue käännöksellä {version}"
+      },
+      "tags": {
+        "title": "Tunnisteet",
+        "newTag": "Uusi tunniste",
+        "add": "Lisää",
+        "empty": "Ei vielä tunnisteita. Napauta jaetta ja sitten Tunniste.",
+        "noVerses": "Ei jakeita tällä tunnisteella.",
+        "rename": "Nimeä uudelleen",
+        "renameTitle": "Nimeä tunniste uudelleen",
+        "delete": "Poista",
+        "deleteTitle": "Poistetaanko tämä tunniste?",
+        "deleteText": "Jakeet menettävät vain tunnisteen.",
+        "more": "Tunnisteen {name} vaihtoehdot",
+        "mergeTitle": "Yhdistetäänkö kaksi tunnistetta?",
+        "mergeText": "\"{name}\" on jo olemassa. Molempien tunnisteiden jakeet yhdistetään.",
+        "merge": "Yhdistä",
+        "offline": "Teksti ei ole saatavilla offline-tilassa"
+      },
+      "aroundPage": {
+        "title": "Kohdan {passage} ympärillä",
+        "readWhole": "Lue koko luku",
+        "versions": "Muissa käännöksissä",
+        "noteHintVerse": "Kirjoita, mitä tämä jae sanoo sinulle…",
+        "noteHintPassage": "Kirjoita, mitä tämä kohta sanoo sinulle…",
+        "tags": "Tunnisteeni",
+        "seeAll(plural, param=n)": {
+          "one": "Näytä {n} viittaus",
+          "other": "Näytä kaikki {n} viittausta"
+        },
+        "review": "Kertaa",
+        "learn": "Opettele ulkoa"
+      }
+    }
+  },
+  "profilePhoto": {
+    "title": "Profiilikuva",
+    "add": "Lisää profiilikuva",
+    "change": "Vaihda profiilikuva",
+    "seenBy": "Muut jäsenet näkevät sen kaikkialla, missä nimesi näkyy.",
+    "camera": "Ota kuva",
+    "gallery": "Valitse galleriasta",
+    "remove": "Poista kuva",
+    "cropTitle": "Rajaa kuvasi",
+    "cropHint": "Siirrä ja suurenna kuvaa sormillasi.",
+    "use": "Käytä tätä kuvaa",
+    "unreadable": "Tätä kuvaa ei voi avata. Valitse toinen.",
+    "saved": "Profiilikuvasi on tallennettu.",
+    "removed": "Profiilikuvasi on poistettu."
+  },
+  "disciples": {
+    "title": "Opetuslapseni",
+    "empty": "Ei vielä opetuslapsia",
+    "emptyText": "Kun jäsen valitsee sinut opetuslapseuttajakseen tai hengelliseksi johtajakseen ja hyväksyt pyynnön, hän ilmestyy tänne.",
+    "count(plural, param=n)": {
+      "one": "{n} opetuslapsi",
+      "other": "{n} opetuslasta"
+    },
+    "notShared": "Ei jaa raporttejaan",
+    "roleMaker": "Olet hänen opetuslapseuttajansa",
+    "roleAuthority": "Olet yksi hänen hengellisistä johtajistaan",
+    "dayGoals": "Tavoitteet {percent} %",
+    "dayItems": "{filled}/{total} kohtaa · {percent} %",
+    "older": "Näytä edelliset 30 päivää",
+    "noReports": "Ei raporttia tältä jaksolta.",
+    "searchHint": "Nimi tai käyttäjänimi",
+    "noMatch": "Haulla “{search}” ei löydy opetuslasta.",
+    "filter": "Suodata päivämäärän mukaan",
+    "filterPick": "Valitse jakso",
+    "filterTooLong": "Valitse enintään 92 päivää.",
+    "filterClear": "Tyhjennä suodatin",
+    "overdueTitle": "Muistutettavat · {n}",
+    "upToDateTitle": "Kaikki ovat ajan tasalla",
+    "upToDate": "Kaikki opetuslapsesi ovat täyttäneet raporttinsa äskettäin.",
+    "daysShort": "{n} pv",
+    "never": "Ei vielä raporttia",
+    "since": "Ei mitään {days} ajalta",
+    "remind": "Muistuta",
+    "reminded": "Muistutettu",
+    "remindAll": "Muistuta kaikkia",
+    "remindSent": "Muistutuksia lähetetty: {n}",
+    "remindNone": "Jo muistutettu tänään.",
+    "showAll": "Näytä muut {n}",
+    "showLess": "Näytä vähemmän",
+    "overdueHidden": "{n} ei jaa raporttejaan: heistä ei tiedetä mitään.",
+    "toSee": "Katsottavat",
+    "lastToday": "Raportti täytetty tänään",
+    "lastYesterday": "Raportti täytetty eilen",
+    "lastAgo(plural, param=n)": {
+      "one": "Viimeisin raportti {n} päivä sitten",
+      "other": "Viimeisin raportti {n} päivää sitten"
+    },
+    "presence(plural, param=n)": {
+      "zero": "Ei yhtään täytettyä päivää viimeisten 14 aikana",
+      "one": "{n} päivä täytetty viimeisten 14 aikana",
+      "other": "{n} päivää täytetty viimeisten 14 aikana"
+    },
+    "threshold": "Ei raporttia",
+    "thresholdLabel": "Ei raporttia {days} ajalta",
+    "thresholdDays(plural, param=n)": {
+      "one": "{n} päivä",
+      "other": "{n} päivää"
+    },
+    "monthTitle": "Viimeiset 30 päivää",
+    "filledOf30(plural, param=n)": {
+      "zero": "Ei yhtään täytettyä päivää 30:stä",
+      "one": "{n} päivä täytetty 30:stä",
+      "other": "{n} päivää täytetty 30:stä"
+    },
+    "streakDays(plural, param=n)": {
+      "one": "{n} päivän putki",
+      "other": "{n} päivän putki"
+    },
+    "withGoals": "{items} · tavoitteet {percent} %",
+    "noReportDay": "{date} · ei raporttia",
+    "noReportDays(plural, param=n)": {
+      "one": "{n} päivä ilman raporttia",
+      "other": "{n} päivää ilman raporttia"
+    }
+  },
+  "weekStory": {
+    "title": "Viikkosi Jumalan kanssa",
+    "range": "{from} – {to}",
+    "intro": "Katso taaksepäin, mitä koit Herran kanssa tällä viikolla.",
+    "tapHint": "Napauta oikealta jatkaaksesi, vasemmalta palataksesi.",
+    "faithfulLead": "Olit uskollinen",
+    "emptyLead": "Uusi viikko odottaa sinua",
+    "days(plural, param=n)": {
+      "one": "{n} päivä\n{total}:stä",
+      "other": "{n} päivää\n{total}:stä"
+    },
+    "streak(plural, param=n)": {
+      "one": "{n} päivä peräkkäin",
+      "other": "{n} päivää peräkkäin"
+    },
+    "streakRecord(plural, param=n)": {
+      "one": "{n} päivä peräkkäin: ennätyksesi!",
+      "other": "{n} päivää peräkkäin: ennätyksesi!"
+    },
+    "emptyText": "Täytä raporttisi joka päivä: seuraava viikkosi kirjoitetaan tänne.",
+    "prayerLead": "Rukoilit",
+    "retreats(plural, param=n)": {
+      "one": "{n} retriitti",
+      "other": "{n} retriittiä"
+    },
+    "retreatsTime": "15 minuuttia kukin · {time} Herran kanssa",
+    "faithfulMoment(plural, param=n)": {
+      "one": "Uskollisin ajankohtasi: {moment} ({n} kerta)",
+      "other": "Uskollisin ajankohtasi: {moment} ({n} kertaa)"
+    },
+    "noRetreat": "Ei retriittiä tällä viikolla",
+    "noRetreatText": "Keskipäivän retriitti odottaa sinua: 15 minuuttia Herran kanssa.",
+    "goalsLead": "Tavoitteesi",
+    "goalsReached": "saavutettu keskimäärin",
+    "bestDay": "Paras päiväsi: {day} · {percent}",
+    "summaryTitle": "Viikkoni Jumalan kanssa",
+    "statDays": "päivää täytetty",
+    "statStreak(plural, param=n)": {
+      "one": "päivä peräkkäin",
+      "other": "päivää peräkkäin"
+    },
+    "statRetreats(plural, param=n)": {
+      "one": "retriitti",
+      "other": "retriittiä"
+    },
+    "statGoals": "tavoitteista",
+    "share": "Jaa viikkoni",
+    "homeText": "Uskollisuutesi, rukouksesi ja tavoitteesi tällä viikolla.",
+    "open": "Katso viikkoni",
+    "notificationTitle": "Viikkosi Jumalan kanssa on valmis",
+    "notificationBody": "Katso taaksepäin uskollisuuttasi tällä viikolla ja jaa se.",
+    "channel": "Viikkosi Jumalan kanssa",
+    "thisWeek": "Tämä viikko",
+    "pastWeeks": "Aiemmat viikot",
+    "weekOf": "Viikko {date}",
+    "page": "{current}/{total}"
+  },
+  "yearStory": {
+    "title": "Vuotesi Jumalan kanssa",
+    "since": "Alkaen {date}",
+    "intro": "Katso taaksepäin kaikkea, mitä koit Herran kanssa tänä vuonna.",
+    "tapHint": "Napauta oikealta jatkaaksesi, vasemmalta palataksesi.",
+    "page": "{current}/{total}",
+    "faithfulLead": "Olit uskollinen",
+    "days(plural, param=n)": {
+      "one": "{n} päivä\n{total}:stä",
+      "other": "{n} päivää\n{total}:stä"
+    },
+    "bestStreak(plural, param=n)": {
+      "one": "Pisin putkesi: {n} päivä",
+      "other": "Pisin putkesi: {n} päivää peräkkäin"
+    },
+    "faithfulMonth(plural, param=n)": {
+      "one": "Uskollisin kuukautesi: {month} ({n} päivä)",
+      "other": "Uskollisin kuukautesi: {month} ({n} päivää)"
+    },
+    "prayerLead": "Rukoilit",
+    "retreats(plural, param=n)": {
+      "one": "{n} retriitti",
+      "other": "{n} retriittiä"
+    },
+    "retreatsTime": "15 minuuttia kukin · {time} Herran kanssa",
+    "prayerAlone": "{time} henkilökohtaista rukousta",
+    "prayerAloneText": "henkilökohtaista rukousta Herran kanssa",
+    "faithfulMoment(plural, param=n)": {
+      "one": "Uskollisin ajankohtasi: {moment} ({n} kerta)",
+      "other": "Uskollisin ajankohtasi: {moment} ({n} kertaa)"
+    },
+    "wordLead": "Luit Sanaa",
+    "memoryLead": "Kätkit Sanan sydämeesi",
+    "chapters(plural, param=n)": {
+      "one": "{n} luku",
+      "other": "{n} lukua"
+    },
+    "bibleShare": "{percent} Raamatusta",
+    "wholeBible": "Yhtä paljon kuin koko Raamattu!",
+    "versesKnown(plural, param=n)": {
+      "one": "ulkoa opeteltu jae",
+      "other": "ulkoa opeteltua jaetta"
+    },
+    "versesLearning(plural, param=n)": {
+      "one": "jae opeteltavana",
+      "other": "jaetta opeteltavana"
+    },
+    "fastLead": "Paastosit",
+    "fastDays(plural, param=n)": {
+      "one": "{n} päivä",
+      "other": "{n} päivää"
+    },
+    "fastText": "paastoa Herran edessä",
+    "fullFasts(plural, param=n)": {
+      "one": "täydellisen paaston päivä",
+      "other": "täydellisen paaston päivää"
+    },
+    "partialFasts(plural, param=n)": {
+      "one": "osittaisen paaston päivä",
+      "other": "osittaisen paaston päivää"
+    },
+    "goalsLead": "Tavoitteesi",
+    "goalsReached": "saavutettu keskimäärin",
+    "bestMonth": "Paras kuukautesi: {month} · {percent}",
+    "summaryTitle": "Vuoteni Jumalan kanssa",
+    "statDays": "päivää täytetty",
+    "statStreak(plural, param=n)": {
+      "one": "päivä peräkkäin, ennätyksesi",
+      "other": "päivää peräkkäin, ennätyksesi"
+    },
+    "statRetreats(plural, param=n)": {
+      "one": "retriitti",
+      "other": "retriittiä"
+    },
+    "statPrayer": "henkilökohtaista rukousta",
+    "statChapters(plural, param=n)": {
+      "one": "luettu luku",
+      "other": "luettua lukua"
+    },
+    "statFasts(plural, param=n)": {
+      "one": "paastopäivä",
+      "other": "paastopäivää"
+    },
+    "statGoals": "tavoitteista",
+    "emptyText": "Täytä raporttisi joka päivä: vuotesi kirjoitetaan tänne.",
+    "share": "Jaa vuoteni",
+    "homeText": "Uskollisuutesi, rukouksesi, Sana: katso taaksepäin kaikkea, mitä koit Jumalan kanssa vuonna {year}.",
+    "open": "Katso vuoteni",
+    "notificationTitle": "Vuotesi Jumalan kanssa on valmis",
+    "notificationBody": "Katso taaksepäin kaikkea, mitä koit Herran kanssa vuonna {year}, ja jaa se.",
+    "channel": "Vuotesi Jumalan kanssa",
+    "moreTitle": "Vuoteni Jumalan kanssa",
+    "moreSoFar": "{year} tähän mennessä",
+    "moreDone": "Koko {year}"
+  },
+  "seekFirst": {
+    "title": "Etsi Jumalaa ensin",
+    "verse": "Etsikää ensin Jumalan valtakuntaa ja hänen vanhurskauttaan, niin teille annetaan kaikki tämän lisäksi.",
+    "verseRef": "Matteus 6:33",
+    "intro": "Joka päivä valitsemasi sovellukset pysyvät suljettuina, kunnes päiväraporttisi on tallennettu. Aloita päiväsi Jumalan kanssa; muu seuraa perässä.",
+    "enable": "Ota käyttöön",
+    "apps": "Suljettavat sovellukset",
+    "appsNone": "Ei valittuja sovelluksia",
+    "appCount(plural, param=n)": {
+      "one": "{n} sovellus",
+      "other": "{n} sovellusta"
+    },
+    "categoryCount(plural, param=n)": {
+      "one": "{n} luokka",
+      "other": "{n} luokkaa"
+    },
+    "siteCount(plural, param=n)": {
+      "one": "{n} sivusto",
+      "other": "{n} sivustoa"
+    },
+    "start": "Suljettu alkaen",
+    "pauses": "5 minuutin tauot",
+    "pausesText": "3 päivässä, hätätilanteita varten",
+    "pausesLeft(plural, param=n)": {
+      "zero": "Ei taukoja jäljellä tänään",
+      "one": "{n} tauko jäljellä tänään",
+      "other": "{n} taukoa jäljellä tänään"
+    },
+    "todayOpen": "Tänään sovelluksesi ovat auki: etsit Jumalaa ensin.",
+    "todayLocked": "Sovelluksesi pysyvät suljettuina, kunnes tämän päivän raportti on tehty.",
+    "todayBefore": "Sovelluksesi sulkeutuvat kello {time}, jos raporttiasi ei ole vielä tallennettu.",
+    "fillReport": "Täytä raporttini",
+    "denied": "Ilman Ruutuajan käyttöoikeutta CMFI Connect ei voi sulkea sovelluksia. Voit sallia sen kohdassa Asetukset › Ruutuaika.",
+    "noApps": "Valitse vähintään yksi suljettava sovellus.",
+    "unsupported": "Tulossa pian tähän puhelimeen.",
+    "moreOn": "Kello {time} alkaen, kunnes raporttisi on tehty",
+    "moreOff": "Sulje sovellukset, kunnes raporttisi on tehty",
+    "privacy": "CMFI Connect ei koskaan näe valitsemiasi sovelluksia: iPhonesi pitää ne omana tietonaan.",
+    "shield": {
+      "title": "Etsi Jumalaa ensin",
+      "subtitle": "{app} pysyy suljettuna, kunnes tämän päivän raportti on tehty.",
+      "thisApp": "Tämä sovellus",
+      "fill": "Täytä raporttini",
+      "pause": "5 min tauko ({n}/3)",
+      "notificationTitle": "Etsi Jumalaa ensin",
+      "notificationBody": "Napauta tästä täyttääksesi raporttisi.",
+      "serviceBody": "Sovelluksesi sulkeutuvat joka päivä, kunnes raporttisi on tehty."
+    },
+    "permissionsAndroid": "Sovellusten sulkemiseen CMFI Connect tarvitsee kaksi lupaa, jotka otetaan käyttöön avautuvissa asetuksissa: \"Käyttötietojen käyttö\" (jotta tiedetään, mikä sovellus on auki) ja \"Näyttö muiden sovellusten päällä\" (Etsi Jumalaa ensin -näytön näyttämiseen). Mikään ei poistu puhelimestasi.",
+    "permissionsContinue": "Jatka",
+    "deniedAndroid": "Ilman näitä kahta lupaa CMFI Connect ei voi sulkea sovelluksia. Voit ottaa ne käyttöön kohdassa Asetukset › Sovellukset › Erikoiskäyttöoikeudet.",
+    "privacyAndroid": "Valitsemasi sovellukset pysyvät puhelimessasi: CMFI Connect ei koskaan lähetä niitä."
+  },
+  "documents": {
+    "title": "Asiakirjamme",
+    "subtitle": "Opetuksia, sääntöjä, lomakkeita…",
+    "moreSubtitle": "Yhteisön kirjasto",
+    "search": "Hae asiakirjaa",
+    "all": "Kaikki",
+    "empty": "Ei vielä asiakirjoja. Yhteisön julkaisemat asiakirjat näkyvät täällä.",
+    "none": "Hakuasi vastaavaa asiakirjaa ei löydy.",
+    "sizeKb": "{n} kt",
+    "sizeMb": "{n} Mt",
+    "pdf": "PDF",
+    "word": "Word",
+    "open": "Avaa asiakirja",
+    "download": "Lataa",
+    "share": "Jaa",
+    "count(plural, param=n)": {
+      "one": "{n} asiakirja",
+      "other": "{n} asiakirjaa"
+    },
+    "more": "Näytä lisää",
+    "admin": {
+      "title": "Hallitse asiakirjoja",
+      "manage": "Hallitse asiakirjoja",
+      "create": "Uusi asiakirja",
+      "edit": "Muokkaa asiakirjaa",
+      "empty": "Ei vielä asiakirjoja. Napauta « Uusi asiakirja » julkaistaksesi yhden.",
+      "file": "Tiedosto",
+      "pickFile": "Valitse PDF- tai Word-tiedosto",
+      "fileHint": "Tiedostoista tai puhelimestasi · enintään 10 Mt",
+      "replace": "Korvaa",
+      "uploading": "Lähetetään tiedostoa…",
+      "tooLarge": "Tiedosto on liian suuri (enintään 10 Mt).",
+      "fileRequired": "Valitse asiakirjan tiedosto.",
+      "general": "Asiakirja",
+      "titleField": "Otsikko",
+      "titleHint": "Esim. Sisäiset säännöt",
+      "titleRequired": "Anna asiakirjalle otsikko.",
+      "description": "Kuvaus (valinnainen)",
+      "category": "Luokka",
+      "noCategory": "Ei mitään",
+      "newCategory": "Uusi luokka",
+      "newCategoryHint": "Luokan nimi",
+      "visibility": "Julkaisu",
+      "published": "Julkaise nyt",
+      "publishedHint": "Jäsenet näkevät sen kohdassa Asiakirjamme.",
+      "notify": "Ilmoita jäsenille",
+      "notifyHint": "Ilmoitus, kun se julkaistaan ensimmäisen kerran.",
+      "draft": "Luonnos",
+      "saved": "Asiakirja tallennettu",
+      "deleted": "Asiakirja poistettu",
+      "delete": "Poista",
+      "deleteTitle": "Poistetaanko tämä asiakirja?",
+      "deleteText": "Se katoaa kaikilta jäseniltä. Tätä ei voi perua."
+    }
+  },
+  "biblePlan": {
+    "title": "Lukusuunnitelma",
+    "duration": "Kesto",
+    "months3": "3 kuukautta",
+    "months6": "6 kuukautta",
+    "year": "1 vuosi",
+    "custom": "Muu",
+    "unitMonths(plural, param=n)": {
+      "one": "kuukausi",
+      "other": "kuukautta"
+    },
+    "unitYear": "vuosi",
+    "days(plural, param=n)": {
+      "one": "{n} päivä",
+      "other": "{n} päivää"
+    },
+    "scope": "Mitä luet",
+    "scopes(map)": {
+      "bible": "Koko Raamattu",
+      "newTestament": "Uusi testamentti",
+      "oldTestament": "Vanha testamentti",
+      "psalmsProverbs": "Psalmit ja Sananlaskut"
+    },
+    "chaptersShort(plural, param=n)": {
+      "one": "{n} luku",
+      "other": "{n} lukua"
+    },
+    "oldTestament": "Vanha testamentti",
+    "newTestament": "Uusi testamentti",
+    "order": "Järjestys",
+    "orders(map)": {
+      "canonical": "Kirja kirjalta",
+      "parallel": "VT + UT joka päivä"
+    },
+    "reminder": "Päivittäinen muistutus",
+    "reminderAt": "Muistutuksen aika",
+    "summary": "{chapters} lukua {days} päivässä, noin {perDay} päivässä",
+    "chapterCount(plural, param=n)": {
+      "one": "{n} luku",
+      "other": "{n} lukua"
+    },
+    "inDays": "{days} aikana",
+    "perDayAbout": "noin {perDay} päivässä",
+    "customDays": "Päivien määrä",
+    "customDaysHint": "1–730 päivää",
+    "endsOn": "Päättyy {date}",
+    "startsOn": "Suunnitelma alkaa {date}.",
+    "start": "Aloita suunnitelma",
+    "dayOf": "Päivä {day}/{total}",
+    "today": "Päivän luku",
+    "todayDone": "Päivän luku on tehty. Hyvin tehty!",
+    "read": "Lue",
+    "behind(plural, param=n)": {
+      "one": "{n} päivä jäljessä",
+      "other": "{n} päivää jäljessä"
+    },
+    "catchUp": "Napauta tästä nähdäksesi kiritettävät luvut.",
+    "catchUpShort": "kirittävä",
+    "chaptersRead": "{read}/{total} lukua",
+    "late": "Myöhässä",
+    "upcoming": "Tulossa",
+    "dayNumber": "Päivä {n}",
+    "finished": "Suunnitelma valmis! Luit sen kokonaan.",
+    "stop": "Lopeta suunnitelma",
+    "stopTitle": "Lopetetaanko tämä suunnitelma?",
+    "stopText": "Edistymisesi tässä suunnitelmassa pyyhitään. Raporteissasi lasketut luvut säilyvät.",
+    "reminderTitle": "Päivän luku",
+    "reminderChannel": "Lukusuunnitelma",
+    "homeTitle": "Päivän luku",
+    "check": "Merkitse luetuksi: {chapter}",
+    "uncheck": "{chapter}: luettu",
+    "listen": "Kuuntele päivän luku"
+  },
+  "teachings": {
+    "title": "Opetukset",
+    "subtitle": "Kuule Sanaa missä tahansa olet",
+    "search": "Hae opetusta, puhujaa…",
+    "all": "Kaikki",
+    "downloadedChip": "Ladatut",
+    "count(plural, param=n)": {
+      "one": "{n} opetus",
+      "other": "{n} opetusta"
+    },
+    "empty": "Ei vielä opetuksia.",
+    "none": "Mikään opetus ei vastaa hakua.",
+    "noneDownloaded": "Ei ladattuja opetuksia. Napauta opetuksen pilveä kuunnellaksesi ilman verkkoyhteyttä.",
+    "more": "Näytä lisää",
+    "offline": "Ei verkkoyhteyttä: tässä ovat puhelimeesi tallennetut opetukset.",
+    "play": "Kuuntele",
+    "pause": "Tauko",
+    "heard": "Kuultu",
+    "download": "Lataa kuunneltavaksi offline-tilassa",
+    "downloaded": "Tallennettu puhelimeesi",
+    "removed": "Poistettu puhelimesta",
+    "cancelDownload": "Pysäytä lataus",
+    "removeDownload": "Poista puhelimesta",
+    "share": "Jaa",
+    "back15": "Taaksepäin 15 sekuntia",
+    "forward15": "Eteenpäin 15 sekuntia",
+    "speed": "Nopeus {speed}",
+    "recordedOn": "Opetus {date}",
+    "moreSubtitle": "Saarnoja ja opetuksia kuunneltavaksi",
+    "closePlayer": "Sulje soitin",
+    "downloadPremium": "Lataa Premiumilla",
+    "filters": "Suodattimet",
+    "filtersTitle": "Rajaa luetteloa",
+    "speakerLabel": "Puhuja",
+    "allSpeakers": "Kaikki puhujat",
+    "yearLabel": "Vuosi",
+    "allYears": "Kaikki vuodet",
+    "editionLabel": "Tapahtuma",
+    "allEditions": "Kaikki tapahtumat",
+    "dayLabel": "Päivä",
+    "allDays": "Kaikki päivät",
+    "dayChip(n)": "Päivä {n}",
+    "clearFilters": "Tyhjennä kaikki",
+    "showResults": "Näytä",
+    "dayMessage": "Päivä {day}, opetus {n}",
+    "minutes": "{n} min",
+    "hoursMinutes": "{h} h {m}",
+    "left": "{time} jäljellä",
+    "nowPlaying": "Soi nyt",
+    "resume": "Jatka",
+    "editions": "Tapahtumat",
+    "allOfCategory": "Kaikki opetukset",
+    "backToShelves": "Takaisin osioihin: {name}",
+    "editionsCount(plural, param=n)": {
+      "one": "{n} tapahtuma",
+      "other": "{n} tapahtumaa"
+    },
+    "allOfShelves(plural, param=n)": {
+      "one": "Näytä opetus: {name}",
+      "other": "Näytä kaikki {n} opetusta: {name}"
+    },
+    "outsideEdition(plural, param=n)": {
+      "one": "1 opetus lisää, tämän tapahtuman ulkopuolella",
+      "other": "{n} opetusta lisää, tämän tapahtuman ulkopuolella"
+    },
+    "batchDownload(plural, param=n)": {
+      "one": "Lataa tämä opetus",
+      "other": "Lataa {n} opetusta"
+    },
+    "batchRest(plural, param=n)": {
+      "one": "Lataa puuttuva opetus",
+      "other": "Lataa {n} puuttuvaa opetusta"
+    },
+    "batchTitle": "Tallennetaanko puhelimeesi?",
+    "batchText(plural, param=n)": {
+      "one": "1 opetus, {size}, kuunneltavaksi ilman verkkoyhteyttä. Wi-Fi on parempi.",
+      "other": "{n} opetusta, {size}, kuunneltavaksi ilman verkkoyhteyttä. Wi-Fi on parempi: ne latautuvat yksi kerrallaan."
+    },
+    "batchConfirm": "Lataa",
+    "batchProgress(plural, param=total)": {
+      "one": "Ladataan: {done}/{total}",
+      "other": "Ladataan: {done}/{total}"
+    },
+    "batchStop": "Pysäytä",
+    "batchKept(plural, param=n)": {
+      "one": "Tämä opetus on puhelimessasi",
+      "other": "Kaikki {n} opetusta ovat puhelimessasi"
+    },
+    "batchRemove": "Poista",
+    "batchRemoveTitle": "Poistetaanko nämä opetukset puhelimestasi?",
+    "batchRemoveText(plural, param=n)": {
+      "one": "Se ei enää toistu ilman verkkoyhteyttä. Voit ladata sen uudelleen.",
+      "other": "Kaikki {n} opetusta eivät enää toistu ilman verkkoyhteyttä. Voit ladata ne uudelleen."
+    },
+    "sizeMb": "{n} Mt",
+    "sizeGb": "{n} Gt",
+    "daysCount(plural, param=n)": {
+      "one": "{n} päivä",
+      "other": "{n} päivää"
+    },
+    "andOthers(plural, param=n)": {
+      "one": "{name} ja 1 muu",
+      "other": "{name} ja {n} muuta"
+    },
+    "showCount(plural, param=n)": {
+      "one": "Näytä {n} opetus",
+      "other": "Näytä {n} opetusta"
+    },
+    "searchOpen": "Haku",
+    "searchClose": "Sulje haku",
+    "dayAll": "Kaikki",
+    "previousMessage": "Edellinen opetus",
+    "nextMessage": "Seuraava opetus",
+    "upNext": "Seuraavaksi",
+    "continuous": "Jatkuva toisto",
+    "sleepTimer": "Uniajastin",
+    "sleepIn": "{n} min kuluttua",
+    "sleepInHour": "1 tunnin kuluttua",
+    "sleepAtEnd": "Tämän opetuksen lopussa",
+    "sleepOff": "Sammuta ajastin",
+    "sleepUntil": "Pysähtyy kello {time}",
+    "sleepAfterThis": "Pysähtyy opetuksen lopussa",
+    "nextUnavailable": "Ilman verkkoyhteyttä seuraavia ei voi toistaa."
+  },
+  "meditation": {
+    "title": "Päivän mietiskely",
+    "history": "Mietiskelyni",
+    "questions": [
+      "Mitä tämä teksti kertoo minulle Jumalasta?",
+      "Lupaus, käsky, synti josta luopua?",
+      "Mitä pidän mielessäni tälle päivälle"
+    ],
+    "answerHint": "Vastauksesi (valinnainen)",
+    "finish": "Päätä mietiskelyni",
+    "done": "Mietiskely tehty · {time}",
+    "doneShort": "Tehty",
+    "undo": "Kumoa",
+    "counted": "Lisätty raporttiisi",
+    "kept": "Mietiskely tallennettu",
+    "undone": "Poistettu raportistasi",
+    "empty": "Mietiskelysi näkyvät täällä."
+  },
+  "memorize": {
+    "title": "Ulkoa opettelu",
+    "subtitle": "Kätke Sana sydämeesi",
+    "toReview": "Kerrattavat",
+    "learning": "Opeteltavat",
+    "known": "Osatut",
+    "reviewCount(plural, param=n)": {
+      "one": "Kertaa {n} jae",
+      "other": "Kertaa {n} jaetta"
+    },
+    "nothingDue": "Ei kerrattavaa tänään.",
+    "nextOn": "Seuraava kertaus: {date}.",
+    "tomorrow": "huomenna",
+    "reminder": "Kertauksen muistutus",
+    "reminderAt": "Muistutuksen aika",
+    "myVerses": "Jakeeni",
+    "howToAdd": "Lisätäksesi jakeen: napauta Raamatussa jaetta ja sitten aivoja palkissa.",
+    "empty": "Ei vielä ulkoa opeteltavia jakeita.",
+    "openBible": "Avaa Raamattu",
+    "late": "Myöhässä",
+    "today": "Tänään",
+    "dueIn(plural, param=n)": {
+      "one": "{n} päivän päästä",
+      "other": "{n} päivän päästä"
+    },
+    "stages(map)": {
+      "fresh": "Uusi",
+      "learning": "Opeteltava",
+      "known": "Osattu"
+    },
+    "stats": "{stage} · unohdettu {lapses} kertaa",
+    "reviewNow": "Kertaa nyt",
+    "remove": "Poista",
+    "removeTitle": "Poistetaanko tämä jae?",
+    "removeText": "Sen edistyminen pyyhitään.",
+    "removed": "Jae poistettu",
+    "progress": "{done} / {total}",
+    "show": "Näytä jae",
+    "hints(map)": {
+      "full": "Teksti",
+      "gaps": "Aukot",
+      "initials": "Alkukirjaimet",
+      "none": "Ei mitään"
+    },
+    "recite": "Lausu jae ja tarkista.",
+    "grades(map)": {
+      "again": "Uudelleen",
+      "hard": "Vaikea",
+      "good": "Hyvä",
+      "easy": "Helppo"
+    },
+    "now": "Heti",
+    "later(plural, param=n)": {
+      "one": "{n} päivä",
+      "other": "{n} päivää"
+    },
+    "doneTitle": "Kertaukset tehty!",
+    "doneText(plural, param=n)": {
+      "one": "Kertasit {n} jakeen. Asukoon Sana sinussa!",
+      "other": "Kertasit {n} jaetta. Asukoon Sana sinussa!"
+    },
+    "back": "Takaisin",
+    "reminderTitle": "Kerrattavat jakeesi",
+    "reminderBody(plural, param=n)": {
+      "one": "{n} jae odottaa sinua tänään.",
+      "other": "{n} jaetta odottaa sinua tänään."
+    },
+    "reminderChannel": "Ulkoa opettelu",
+    "homeTitle": "Kerrattavat jakeet",
+    "homeText(plural, param=n)": {
+      "one": "{n} jae odottaa",
+      "other": "{n} jaetta odottaa"
+    },
+    "menu": "Opettele jakeita ulkoa",
+    "memorize": "Opettele ulkoa",
+    "added": "Lisätty ulkoa opeteltaviin jakeisiisi",
+    "already": "Tämä kohta on jo jakeissasi"
+  },
+  "souls": {
+    "title": "Sielujen seuranta",
+    "subtitle": "\"Viisas voittaa sielut.\" Sananlaskut 11:30",
+    "search": "Hae henkilöä…",
+    "people": "Ihmiset",
+    "received": "Ottivat Jeesuksen vastaan",
+    "toContact": "Otettavat yhteyttä",
+    "all": "Kaikki",
+    "stages(map)": {
+      "met": "Tavattu",
+      "interested": "Kiinnostunut",
+      "received": "Otti Jeesuksen vastaan",
+      "followUp": "Vahvistetaan uskossa",
+      "church": "Tulee seurakuntaan",
+      "baptized": "Kastettu"
+    },
+    "contactSection": "Otettava uudelleen yhteyttä",
+    "everyone": "Kaikki",
+    "contactToday": "Ota yhteyttä tänään",
+    "contactLate(plural, param=n)": {
+      "one": "{n} päivä myöhässä",
+      "other": "{n} päivää myöhässä"
+    },
+    "contactOn": "Seuraava yhteydenotto {date}",
+    "empty": "Kirjaa tänne ihmiset, joille jaat evankeliumia: rukoile heidän puolestaan ja seuraa heitä seurakuntaan asti.",
+    "none": "Ketään ei löydy.",
+    "add": "Lisää",
+    "addTitle": "Uusi henkilö",
+    "editTitle": "Muokkaa",
+    "name": "Nimi",
+    "nameRequired": "Kirjoita hänen nimensä.",
+    "phone": "Puhelin",
+    "place": "Missä tapasit",
+    "metOn": "Tavattu",
+    "stage": "Missä vaiheessa tämä henkilö on?",
+    "firstNote": "Muistiinpano (valinnainen)",
+    "noteHint": "Mitä sanottiin, rukouspyynnöt…",
+    "save": "Tallenna",
+    "saved": "Tallennettu",
+    "call": "Soita",
+    "whatsApp": "WhatsApp",
+    "sms": "Tekstiviesti",
+    "edit": "Muokkaa",
+    "delete": "Poista",
+    "deleteTitle": "Poistetaanko {name}?",
+    "deleteText": "Hänen muistiinpanonsa pyyhitään.",
+    "deleted": "Poistettu",
+    "nextContact": "Seuraava yhteydenotto",
+    "plan": "Ajasta muistutus",
+    "change": "Vaihda päivämäärä",
+    "clear": "Poista muistutus",
+    "noContact": "Ei ajastettua muistutusta",
+    "metAt": "Tavattu {date}",
+    "notes": "Muistiinpanot",
+    "addNote": "Lisää muistiinpano",
+    "noNotes": "Ei vielä muistiinpanoja.",
+    "deleteNote": "Poista muistiinpano",
+    "export": "Vie (taulukko)",
+    "csv": {
+      "name": "Nimi",
+      "phone": "Puhelin",
+      "place": "Paikka",
+      "metOn": "Tavattu",
+      "stage": "Vaihe",
+      "next": "Seuraava yhteydenotto",
+      "notes": "Muistiinpanot"
+    },
+    "lock": "Lukitse: {method}",
+    "lockedTitle": "Sielujen seurantasi on lukittu",
+    "unlock": "Avaa lukitus",
+    "unlockReason": "Avaa sielujen seurantasi",
+    "privacy": "Nämä tiedot säilytetään tililläsi vain sinua varten: kukaan muu ei näe niitä, ei edes hengelliset johtajasi.",
+    "reminderTitle": "Sielujen seuranta",
+    "reminderBody(plural, param=n)": {
+      "one": "{n} henkilö, johon ottaa yhteyttä tänään.",
+      "other": "{n} henkilöä, joihin ottaa yhteyttä tänään."
+    },
+    "reminderChannel": "Sielujen seuranta",
+    "moreSubtitle": "Ihmiset, joille jaat evankeliumia",
+    "prayToday": "Rukoile tänään",
+    "prayerReminder": "Muistuta minua joka aamu",
+    "prayerReminderAt": "Rukousmuistutuksen aika",
+    "prayerTitle": "Rukoile sielun puolesta",
+    "prayerBody": "Käytä hetki rukoillaksesi tämän päivän henkilön puolesta.",
+    "prayerChannel": "Rukous sielujen puolesta"
+  },
+  "fasts": {
+    "title": "Paastoni",
+    "intro": "Erota itsesi Jumalalle: valitse paastosi ja se, minkä puolesta paastoat. Jokainen pidetty päivä lasketaan raportissasi.",
+    "moreSubtitle": "Täydellinen tai osittainen paasto, lasketaan päivittäin",
+    "kind": "Paastosi",
+    "kinds(map)": {
+      "full": "Täydellinen paasto",
+      "partial": "Osittainen paasto"
+    },
+    "kindTexts(map)": {
+      "full": "Yötä päivää, 24 tuntia vuorokaudessa, nyt alkaen.",
+      "partial": "Joka päivä valitsemaasi kellonaikaan asti, sitten lopetat paaston."
+    },
+    "length": "Kesto",
+    "days(plural, param=n)": {
+      "one": "{n} päivä",
+      "other": "{n} päivää"
+    },
+    "endEachDay": "Paaston päättyminen joka päivä",
+    "topics": "Paastoan tämän puolesta",
+    "topicHint": "Rukouspyyntö…",
+    "addTopic": "Lisää pyyntö",
+    "removeTopic": "Poista pyyntö",
+    "history": "Viimeisimmät paastoni",
+    "kept": "{kept}/{days} päivää",
+    "start": "Aloita paasto",
+    "until": "{date} asti",
+    "hoursLeft": "{h} h {m}",
+    "minutesLeft": "{m} min",
+    "dayOf": "Päivä {day}/{total}",
+    "dayEnds": "Tämä päivä päättyy kello {time}",
+    "stop": "Lopeta paasto",
+    "stopTitle": "Lopetetaanko paastosi?",
+    "stopText": "Jo pidetyt päivät pysyvät laskettuina. Käynnissä olevaa päivää ei lasketa.",
+    "counted(plural, param=n)": {
+      "one": "{n} paastopäivä laskettu raporttiisi",
+      "other": "{n} paastopäivää laskettu raporttiisi"
+    },
+    "reportNote": "Jokainen pidetty päivä lisää 1 raporttisi kohtaan \"{item}\".",
+    "items(map)": {
+      "full": "Täydellinen paasto",
+      "partial": "Osittainen paasto"
+    },
+    "dayTitle": "Paastopäivä {day} suoritettu",
+    "dayBody": "Se lasketaan raportissasi. Rohkaise mielesi, jatka!",
+    "endTitle": "Paastosi on päättynyt",
+    "endBody": "Vastatkoon Herra rukouksiisi.",
+    "channel": "Paastoni",
+    "homeTitle": "Paasto · päivä {day}/{total}",
+    "homeText": "Tämä päivä päättyy kello {time}"
+  },
+  "received": {
+    "title": "Vastaanotetut raportit",
+    "subtitle": "Opetuslastesi sovelluksessa lähettämät",
+    "unreadCount(plural, param=n)": {
+      "one": "{n} uusi",
+      "other": "{n} uutta"
+    },
+    "empty": "Ei vielä vastaanotettuja raportteja. Kun opetuslapsi lähettää sinulle omansa sovelluksessa, se saapuu tänne.",
+    "day": "{date}",
+    "period": "{from} – {to}",
+    "unread": "Uusi",
+    "yourReply": "Vastauksesi: “{text}”",
+    "open": "Näytä",
+    "encourage": "Rohkaise",
+    "editReply": "Muokkaa",
+    "encourageTitle": "Sana henkilölle {name}",
+    "suggestions": [
+      "Todella uskollinen, jatka samaan malliin!",
+      "Rukoilen puolestasi.",
+      "Vahvistakoon Jumala sinua!",
+      "Hyvin tehty, kun sinnittelet."
+    ],
+    "hint": "Kirjoita rohkaisusi…",
+    "send": "Lähetä",
+    "sent": "{name} sai sanasi"
+  },
+  "update": {
+    "requiredTitle": "Päivitys vaaditaan",
+    "requiredText": "Tätä sovelluksen versiota ei enää tueta. Asenna uusi versio jatkaaksesi.",
+    "availableTitle": "Uusi versio saatavilla",
+    "availableText": "Versio {version} on valmis, parannuksineen ja korjauksineen.",
+    "update": "Päivitä",
+    "later": "Myöhemmin",
+    "versions": "Versiosi: {installed} · Uusi: {target}",
+    "downloading": "Ladataan päivitystä…",
+    "readyTitle": "Päivitys on valmis",
+    "readyText": "Käynnistä sovellus uudelleen asentaaksesi sen. Muuten se asentuu, kun poistut sovelluksesta.",
+    "restart": "Käynnistä uudelleen",
+    "failed": "Kauppaa ei voitu avata. Yritä myöhemmin uudelleen.",
+    "moreButton": "Päivitä versioon {version}"
+  },
+  "journey": {
+    "title": "Askeleeni",
+    "subtitle": "Matkan etapit, vain sinua varten",
+    "count": "{n}/{total}",
+    "reachedOn": "Saavutettu {date}",
+    "toReach": "Saavutettavana",
+    "newStep": "Uusi askel",
+    "see": "Katso askeleeni",
+    "go": "Jatka",
+    "groups": {
+      "faithfulness": "Uskollisuus",
+      "prayer": "Rukous",
+      "word": "Sana",
+      "souls": "Sielut",
+      "together": "Yhdessä"
+    },
+    "steps": {
+      "firstReport": {
+        "title": "Ensimmäinen askel",
+        "text": "Tallenna ensimmäinen raporttisi."
+      },
+      "streak7": {
+        "title": "Uskollinen viikko",
+        "text": "7 päivää peräkkäin raportin kanssa."
+      },
+      "streak30": {
+        "title": "Kuukausi Jumalan kanssa",
+        "text": "30 päivää peräkkäin raportin kanssa."
+      },
+      "streak100": {
+        "title": "Sata päivää",
+        "text": "100 päivää peräkkäin raportin kanssa."
+      },
+      "streak365": {
+        "title": "Kokonainen vuosi",
+        "text": "365 päivää peräkkäin raportin kanssa."
+      },
+      "fullDay": {
+        "title": "Neljä askelta",
+        "text": "Tee päivän 4 askelta."
+      },
+      "sevenFullDays": {
+        "title": "Seitsemän täyttä päivää",
+        "text": "Tee päivän 4 askelta seitsemän kertaa."
+      },
+      "fourRetreats": {
+        "title": "Rukouspäivä",
+        "text": "Tee 4 retriittiä samana päivänä."
+      },
+      "planDone": {
+        "title": "Suunnitelma suoritettu",
+        "text": "Suorita Raamatun lukusuunnitelma loppuun."
+      },
+      "lyricsShared": {
+        "title": "Jaettu laulu",
+        "text": "Jaa virren sanat."
+      },
+      "firstSoul": {
+        "title": "Kylväjä",
+        "text": "Seuraa ensimmäistä sieluasi."
+      },
+      "tenSouls": {
+        "title": "Kymmenen seurattua sielua",
+        "text": "Seuraa 10 ihmistä sielujen seurannassa."
+      },
+      "soulBaptized": {
+        "title": "Kastettu sielu",
+        "text": "Joku, jota seuraat, tulee kasteelle."
+      },
+      "firstSending": {
+        "title": "Tilivelvollinen",
+        "text": "Lähetä raporttisi hengelliselle johtajalle sovelluksessa."
+      },
+      "firstEncouragement": {
+        "title": "Rohkaisija",
+        "text": "Lähetä rohkaiseva sana opetuslapselle."
+      }
+    },
+    "daily": {
+      "title": "Päivän 4 askeltasi",
+      "progress": "{n}/4",
+      "report": "Täytä raporttini",
+      "prayer": "Tee rukousretriitti",
+      "word": "Lue Raamatun luku",
+      "wordPlan": "Lue suunnitelman luvut",
+      "meditation": "Mietiskele Sanaa",
+      "allDone": "Kaikki neljä askelta on tehty. Hyvää päivää Jumalan kanssa!",
+      "done": "Tehty"
+    },
+    "grace": {
+      "day": "Armon päivä",
+      "used": "Armon päivä {day}: putkesi jatkuu.",
+      "title": "Armon päivä",
+      "text": "Et täyttänyt päivää {day}, mutta putkesi jatkuu: joka viikko armon päivä suojaa sitä. Huomenna on uusi alku.",
+      "ok": "Kiitos!"
+    }
+  },
+  "gamification": {
+    "tabs": {
+      "path": "Polku",
+      "cards": "Korttini"
+    },
+    "next": {
+      "title": "Seuraava etappisi",
+      "eyebrow": "Seuraava etappi",
+      "family": "{done}/{total}",
+      "allReached": "Olet saavuttanut kaikki sinulle avoimet etapit. Polku jatkuu päivä päivältä.",
+      "cardsCount(plural, param=n)": {
+        "one": "{n} kortti {total}:sta",
+        "other": "{n} korttia {total}:sta"
+      },
+      "remainingReports(plural, param=n)": {
+        "one": "{n} raportti jäljellä",
+        "other": "{n} raporttia jäljellä"
+      },
+      "remainingActions(plural, param=n)": {
+        "one": "{n} askel jäljellä",
+        "other": "{n} askelta jäljellä"
+      },
+      "remainingDays(plural, param=n)": {
+        "one": "{n} päivä jäljellä",
+        "other": "{n} päivää jäljellä"
+      },
+      "remainingFullDays(plural, param=n)": {
+        "one": "{n} täysi päivä jäljellä",
+        "other": "{n} täyttä päivää jäljellä"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "one": "{n} retriitti jäljellä",
+        "other": "{n} retriittiä jäljellä"
+      },
+      "remainingChapters(plural, param=n)": {
+        "one": "{n} luku jäljellä",
+        "other": "{n} lukua jäljellä"
+      },
+      "remainingSouls(plural, param=n)": {
+        "one": "{n} sielu jäljellä",
+        "other": "{n} sielua jäljellä"
+      }
+    },
+    "cap": {
+      "title": "Tämän viikon tavoite",
+      "intro": "Valitse viikon tavoite. Se on sinun, ja se päättyy viikon mukana viemättä sinulta mitään.",
+      "none": "Ei tavoitetta tällä viikolla.",
+      "noneText": "Sekin on hyvä: voit valita sellaisen milloin haluat.",
+      "choose": "Valitse tavoite",
+      "change": "Muuta",
+      "progress": "{done}/{target}",
+      "kept": "Tavoite täytetty. Hyvin tehty!",
+      "missed": "{done}/{target}: tavoite päättyy tähän, ilman rangaistusta.",
+      "sheetTitle": "Viikon tavoitteesi",
+      "sheetText": "Vain yksi sitoumus, jonka itse valitset. Voit muuttaa sitä tai päästää irti: mitään ei lasketa sinua vastaan.",
+      "skip": "Ei tällä viikolla",
+      "remainingReports(plural, param=n)": {
+        "one": "{n} raporttipäivä jäljellä",
+        "other": "{n} raporttipäivää jäljellä"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "one": "{n} retriitti jäljellä",
+        "other": "{n} retriittiä jäljellä"
+      },
+      "remainingChapters(plural, param=n)": {
+        "one": "{n} luku jäljellä",
+        "other": "{n} lukua jäljellä"
+      },
+      "suggestReports(plural, param=n)": {
+        "one": "{n} raporttipäivä",
+        "other": "{n} raporttipäivää"
+      },
+      "suggestRetreats(plural, param=n)": {
+        "one": "{n} retriitti",
+        "other": "{n} retriittiä"
+      },
+      "suggestChapters(plural, param=n)": {
+        "one": "{n} luku",
+        "other": "{n} lukua"
+      }
+    },
+    "cards": {
+      "subtitle": "Saavuttamiesi etappien kortit, säilytettäväksi tai jaettavaksi.",
+      "empty": "Ensimmäinen korttisi odottaa: se tulee ensimmäisen raporttisi mukana.",
+      "locked": "Saavutettavana",
+      "lockedTitle": "Tämä kortti odottaa sinua",
+      "lockedText": "Saavuta “{name}” saadaksesi sen.",
+      "pageTitle": "Korttisi",
+      "share": "Jaa kortti",
+      "shareSubject": "Askeleeni “{name}” CMFI Connectissa"
+    },
+    "collective": {
+      "title": "Ryhmän vaellus",
+      "sharedThisWeek(plural, param=n)": {
+        "one": "{n} opetuslapsi {total}:sta jakoi raportin tällä viikolla",
+        "other": "{n} opetuslasta {total}:sta jakoi raportin tällä viikolla"
+      },
+      "empty": "Kukaan ei ole vielä jakanut tällä viikolla. Jokainen kulkee omaan tahtiinsa.",
+      "reports(plural, param=n)": {
+        "one": "{n} raportti vastaanotettu tällä viikolla",
+        "other": "{n} raporttia vastaanotettu tällä viikolla"
+      },
+      "noDisciples": "Polkua kuljetaan myös yhdessä: kun kuljet opetuslasten rinnalla, heidän viikon vaelluksensa näkyy täällä ilman nimiä.",
+      "anonymous": "Ryhmän yhteissumma, ilman nimiä ja ilman sijoituksia."
+    }
+  },
+  "menu": {
+    "open": "Avaa valikko",
+    "discover": "Tutustu",
+    "seeProfile": "Katso profiilini"
+  },
+  "me": {
+    "title": "Profiilini",
+    "firstDay": "Täytä ensimmäinen raporttisi: putkesi alkaa tänään.",
+    "edit": "Muokkaa profiiliani",
+    "journey": "Matkani",
+    "streak": "Putki",
+    "steps": "Askeleet",
+    "timeMonth": "Jumalan kanssa tässä kuussa",
+    "nextStep": "seuraava: {name}",
+    "soulsDue": "{n} otettava uudelleen yhteyttä",
+    "souls(plural, param=n)": {
+      "one": "{n} henkilö",
+      "other": "{n} henkilöä"
+    }
+  },
+  "settings": {
+    "analytics": "Auta parantamaan sovellusta",
+    "analyticsText": "Käyttötilastoja ilman nimeäsi, numeroasi tai kirjoittamaasi",
+    "title": "Asetukset",
+    "practice": "Harjoitukseni",
+    "help": "Ohje",
+    "contact": "Ota yhteyttä",
+    "privacy": "Tietosuoja",
+    "terms": "Käyttöehdot",
+    "storage": "Tallennustila",
+    "bibleAudio": "Ladattu äänite-Raamattu"
+  },
+  "reading": {
+    "title": "Lukemiseni",
+    "moreSubtitle": "Lukemasi kirjat, sivu sivulta",
+    "moreCount(plural, param=n)": {
+      "one": "{n} kirja kesken",
+      "other": "{n} kirjaa kesken"
+    },
+    "add": "Lisää kirja",
+    "reading": "Kesken",
+    "finished": "Luettu loppuun",
+    "setAside": "Sivuun jätetyt",
+    "empty": "Ei vielä kirjoja",
+    "emptyText": "Lisää lukemasi kirja: raporttisi sivut vievät sitä eteenpäin.",
+    "page": "Sivu {page}/{total}",
+    "finishedOn": "Luettu loppuun {date}",
+    "monthBooks(plural, param=n)": {
+      "one": "kirja · {month}",
+      "other": "kirjaa · {month}"
+    },
+    "inYear": "vuonna {year}",
+    "pagesRead": "sivua luettu",
+    "chart": "Joka kuukausi loppuun luetut kirjat vuonna {year}",
+    "chartMonth(plural, param=n)": {
+      "one": "{month}: {n} kirja",
+      "other": "{month}: {n} kirjaa"
+    },
+    "pick": "Mitä kirjaa luet?",
+    "mine": "Keskeneräiset kirjani",
+    "choose": "Valitse luettava kirja",
+    "change": "Vaihda",
+    "current": "Nykyinen kirja",
+    "readUpTo": "Luettu jo sivulle {page} asti",
+    "willReach": "Pääset sivulle {page}/{total}",
+    "searchHint": "Nimeke tai kirjoittaja",
+    "searchUnavailable": "Haku ei vastaa juuri nyt. Kirjoita kirja itse.",
+    "noResult": "Kirjaa ei löytynyt. Kirjoita se itse.",
+    "manual": "Ei löydy? Kirjoita nimeke, kirjoittaja ja sivumäärä",
+    "fieldTitle": "Nimeke",
+    "fieldAuthor": "Kirjoittaja",
+    "fieldPages": "Sivumäärä",
+    "titleRequired": "Kirjoita nimeke.",
+    "pagesRequired": "Kirjoita sivumäärä (1–20 000).",
+    "pages(plural, param=n)": {
+      "one": "{n} sivu",
+      "other": "{n} sivua"
+    },
+    "pagesUnknown": "sivumäärä puuttuu",
+    "added": "“{title}” lisätty lukemiseesi",
+    "finishedQuestion": "Luitko tämän kirjan loppuun?",
+    "finishedText": "Pääsit sivulle {page}/{total}.",
+    "finishedYes": "Kyllä, luin sen loppuun",
+    "finishedNo": "En vielä, jatkan",
+    "finishedToast": "Hyvin tehty, kirja luettu loppuun!",
+    "monthCount(plural, param=n)": {
+      "one": "Ensimmäinen kirjasi: {month}",
+      "other": "Kirja nro {n}: {month}"
+    },
+    "markFinished": "Merkitse luetuksi",
+    "readAgain": "Lue se uudelleen",
+    "putAside": "Jätä sivuun",
+    "remove": "Poista lukemisistani",
+    "removeTitle": "Poistetaanko tämä kirja?",
+    "removeText": "“{title}” poistuu lukemisistasi. Raporttiesi sivut säilyvät.",
+    "booksFinished(plural, param=n)": {
+      "zero": "Ei loppuun luettuja kirjoja jaksolla",
+      "one": "{n} kirja luettu loppuun jaksolla",
+      "other": "{n} kirjaa luettu loppuun jaksolla"
+    },
+    "bookOf": "Kirja: {title}",
+    "edit": "Muokkaa",
+    "editTitle": "Muokkaa kirjaa",
+    "save": "Tallenna",
+    "saved": "Kirja päivitetty."
+  },
+  "games": {
+    "soonTitle": "Pelit tulevat pian",
+    "soonText": "Opi Sanaa pelaten: tasoja, pisteitä ja jäsenten kesken tulostaulu. Vielä vähän kärsivällisyyttä!",
+    "start": "Aloita",
+    "replay": "Pelaa uudelleen",
+    "check": "Tarkista",
+    "next": "Jatka",
+    "locked": "Suorita ensin sitä edeltävä oppitunti.",
+    "right": "Hyvin tehty!",
+    "wrong": "Ei ihan",
+    "rightAnswer": "Oikea vastaus: {answer}",
+    "retry": "Katsotaan se uudelleen",
+    "quit": "Poistu oppitunnilta",
+    "quitTitle": "Poistutaanko oppitunnilta?",
+    "quitText": "Tämän oppitunnin vastauksiasi ei säilytetä.",
+    "quitConfirm": "Poistu",
+    "done": "Oppitunti suoritettu!",
+    "perfect": "Ei virheitä!",
+    "replayDone": "Oppitunti kerrattu!",
+    "points": "Pisteet",
+    "firstTry": "Ensimmäisellä yrityksellä",
+    "stars": "Tähdet",
+    "streak(plural, param=n)": {
+      "one": "{n} päivä peräkkäin",
+      "other": "{n} päivää peräkkäin"
+    },
+    "levelUp": "Taso {n} saavutettu!",
+    "level": "Taso {n}",
+    "levelOf": "Taso {n} · {done}/{total}",
+    "goal": "{done}/{goal}",
+    "goalLabel": "Päivän tavoite: {done} pistettä {goal}:sta",
+    "pointsLabel": "{n} pistettä",
+    "streakLabel": "Pelaamisen putki",
+    "sending": "Lähetetään oppituntiasi…",
+    "sendFailed": "Oppituntiasi ei voitu lähettää. Se ei ole kadonnut: yritä uudelleen, kun yhteys on palannut.",
+    "sendRetry": "Yritä uudelleen",
+    "lessonDone": "Oppitunti suoritettu",
+    "lessonLocked": "Oppitunti lukittu",
+    "leaderboard": "Tulostaulu",
+    "week": "Tämä viikko",
+    "ever": "Kaikkina aikoina",
+    "scopeAll": "Kaikki",
+    "scopeCircle": "Piirini",
+    "joinTitle": "Näytetäänkö sinut tulostaulussa?",
+    "joinText": "Muut jäsenet näkevät käyttäjänimesi, kuvasi ja pelipisteesi. Voit muuttaa mielesi milloin tahansa.",
+    "joinYes": "Kyllä, mukaan",
+    "joinNo": "Ei kiitos",
+    "appear": "Näy tulostaulussa",
+    "boardEmpty": "Kukaan ei ole vielä pelannut tällä viikolla. Ole ensimmäinen.",
+    "boardEmptyCircle": "Kenelläkään piirissäsi ei ole vielä pisteitä täällä.",
+    "notInBoard": "Et näy tulostaulussa.",
+    "you": "Sinä",
+    "dailyTitle": "Päivän haaste",
+    "dailyText": "5 kysymystä · +15 pistettä",
+    "dailyDone": "Päivän haaste tehty. Nähdään huomenna!",
+    "dailyEnd": "Haaste suoritettu!",
+    "seeBoard": "Katso tulostaulu",
+    "rank": "Sija {n}",
+    "sendLater": "Voit poistua: se lähetetään itsestään heti kun yhteys on palannut.",
+    "readIn": "Lue kohdassa “{place}”",
+    "levelStars": "Tähdet: {stars}/{total}",
+    "combo(plural, param=n)": {
+      "one": "{n} peräkkäin!",
+      "other": "{n} peräkkäin!"
+    },
+    "letters": "ABCD",
+    "orderHint": "Napauta kohdat oikeaan järjestykseen. Napauta paikkaa tyhjentääksesi sen.",
+    "matchHint": "Napauta kohtaa vasemmalta ja sitten siihen sopivaa oikealta.",
+    "offlineTitle": "Pelaa offline-tilassa",
+    "offlineText(plural, param=n)": {
+      "one": "Lataa tämän kurssin oppitunti",
+      "other": "Lataa tämän kurssin {n} oppituntia"
+    },
+    "offlineKept": "Kurssi tallennettu puhelimeesi",
+    "offlineLoading": "Ladataan…",
+    "offlineUpdate": "Päivitä",
+    "offlineRemove": "Poista puhelimesta",
+    "offlineDone": "Kurssi tallennettu: voit pelata ilman verkkoyhteyttä.",
+    "offlineBanner": "Offline: oppituntisi lähetetään heti kun verkkoyhteys palaa.",
+    "flightShort": "Bonus",
+    "offlineKeptShort": "Tallennettu",
+    "offlineShort(plural, param=n)": {
+      "one": "{n} oppitunti",
+      "other": "{n} oppituntia"
+    },
+    "flightTitle": "Jae lennossa",
+    "flightText": "Bonus: napsi jakeen sanat oikeassa järjestyksessä",
+    "flightHint": "Napauta Zoén ylä- tai alapuolelta saadaksesi hänet lentämään ja napsi sanat oikeassa järjestyksessä.",
+    "flightWon": "Jae opittu!",
+    "flightLost": "Zoé menetti sydämensä",
+    "flightLostText": "Ei haittaa: jae odottaa. Yritä uudelleen!",
+    "flightAgain": "Yritä uudelleen",
+    "flightNext": "Toinen jae",
+    "flightDone": "Valmis",
+    "journey": {
+      "title": "Kanaanin valtaus",
+      "subtitle": "Egyptistä Kanaaniin, yksi jae kullakin etapilla",
+      "stage": "Etappi {n}/{total}",
+      "places": [
+        "Egypti",
+        "Tie pois Egyptistä",
+        "Punainenmeri",
+        "Elim",
+        "Refidim",
+        "Siinai",
+        "Ilmestysmaja",
+        "Kaades",
+        "Mooabin arot",
+        "Jordan",
+        "Jeriko",
+        "Kanaan"
+      ],
+      "stories": [
+        "Egyptissä orjana Israel huutaa, ja Jumala kuulee.",
+        "Pääsiäisyönä HERRA johdattaa kansansa ulos.",
+        "Meri aukeaa: Israel kulkee kuivaa maata pitkin.",
+        "Janon jälkeen kaksitoista lähdettä ja seitsemänkymmentä palmua.",
+        "Amalek hyökkää; Mooses pitää kätensä koholla.",
+        "Vuoren juurella Jumala antaa lakinsa.",
+        "HERRAN kirkkaus täyttää asumuksen.",
+        "Kymmenen vakoojaa pelkää; Joosua ja Kaaleb uskovat.",
+        "Ennen sisälle menoa Mooses muistuttaa Israelia rakastamaan Jumalaa.",
+        "Joki pysähtyy liitonarkun edessä.",
+        "Seitsemän päivää marssia, ja muurit sortuvat.",
+        "Luvattu maa: Jumala on pitänyt kaikki sanansa."
+      ],
+      "won": "Etappi suoritettu!",
+      "finished": "Olet astunut Kanaaniin!",
+      "finishedText": "Egyptistä Kanaaniin: olet säilyttänyt matkan kaksitoista jaetta.",
+      "next": "Seuraava etappi",
+      "map": "Katso kartta",
+      "play": "Pelaa",
+      "free": "Vapaa lento",
+      "freeText": "Satunnainen jae, pelkästä ilosta",
+      "locked": "{place}, etappi suljettu",
+      "open": "{place}, pelattava etappi",
+      "done": "{place}, etappi suoritettu",
+      "kept": "{n}/{total}"
+    },
+    "flightHearts(plural, param=n)": {
+      "one": "{n} sydän",
+      "other": "{n} sydäntä"
+    }
+  },
+  "sheetImport": {
+    "title": "Tuo Excelistä",
+    "intro": "Täytä menneet päiväsi kerralla: Excel-tiedosto, yksi rivi päivää kohden. Päivää, jolla on jo raportti, ei koskaan korvata.",
+    "dateColumn": "Päivämäärä",
+    "modelName": "raporttipohja",
+    "modelTitle": "Hae pohja",
+    "modelText": "Excel-tiedosto, jonka sarakkeina ovat kohtasi. Kirjoita yksi rivi päivää kohden: päivämäärä (2026-11-03 tai 03/11/2026) ja sitten lukusi. Kestot ovat minuutteina.",
+    "modelButton": "Lataa pohja",
+    "fileTitle": "Valitse täyttämäsi tiedosto",
+    "fileText": "Pohjan muotoinen .xlsx-tiedosto. Mitään ei tallenneta ennen kuin vahvistat.",
+    "fileButton": "Valitse Excel-tiedosto",
+    "notExcel": "Tämä tiedosto ei ole luettavissa oleva Excel-tiedosto (.xlsx).",
+    "toFill(plural, param=n)": {
+      "one": "{n} päivä tuotavana",
+      "other": "{n} päivää tuotavana"
+    },
+    "nothing": "Tässä tiedostossa ei ole tuotavia päiviä.",
+    "alreadyFilled(plural, param=n)": {
+      "one": "{n} päivä jo täytetty, jätetty ennalleen",
+      "other": "{n} päivää jo täytetty, jätetty ennalleen"
+    },
+    "future(plural, param=n)": {
+      "one": "{n} rivi tulevaisuudessa, ohitettu",
+      "other": "{n} riviä tulevaisuudessa, ohitettu"
+    },
+    "badRows(plural, param=n)": {
+      "one": "{n} lukukelvoton rivi (rivi {rows}): korjattava päivämäärä tai luku",
+      "other": "{n} lukukelvotonta riviä (rivit {rows}): korjattava päivämääriä tai lukuja"
+    },
+    "unknownColumns": "Tunnistamattomat sarakkeet: {columns}",
+    "run(plural, param=n)": {
+      "one": "Tuo {n} päivä",
+      "other": "Tuo {n} päivää"
+    },
+    "progress": "{done}/{total}…",
+    "saved(plural, param=n)": {
+      "one": "{n} päivä tuotu.",
+      "other": "{n} päivää tuotu."
+    },
+    "failed(plural, param=n)": {
+      "one": "Tallennus epäonnistui: {n} päivä.",
+      "other": "Tallennus epäonnistui: {n} päivää."
+    },
+    "exportTile": "Vie",
+    "exportHint": "PDF, taulukko, WhatsApp",
+    "importTile": "Tuo",
+    "importHint": "Excelistä"
+  },
+  "donation": {
+    "title": "Anna",
+    "menuHint": "Tue tätä sovellusta valitsemallasi summalla",
+    "intro": "Tue tätä sovellusta valitsemasi suuruisella lahjalla. Maksat Mobile Moneylla tai kortilla, turvallisesti.",
+    "amount": "Summa",
+    "other": "Muu summa",
+    "bounds": "{min}–{max}.",
+    "give": "Anna {amount}",
+    "giveCard": "Anna {amount} kortilla",
+    "unavailable": "Maksu ei ole toistaiseksi käytettävissä. Yritä myöhemmin uudelleen.",
+    "waitingSlow": "Odotetaan yhä. Lahjasi kirjataan heti kun maksu saapuu, vaikka sulkisit tämän sivun.",
+    "waitingCard": "Kirjoita korttisi tiedot suojatulle maksusivulle. Lahjasi vahvistetaan täällä heti kun maksu on vastaanotettu.",
+    "thanksTitle": "Kiitos lahjastasi!",
+    "thanksText": "Lahjasi {amount} on vastaanotettu. Maksakoon Herra sen sinulle satakertaisesti takaisin.",
+    "verse": "“Iloista antajaa Jumala rakastaa.” (2. Korinttolaiskirje 9:7)",
+    "done": "Valmis"
+  },
+  "tour": {
+    "skip": "Ohita",
+    "next": "Seuraava",
+    "done": "Selvä",
+    "stepOf": "{n}/{total}",
+    "replay": "Näytä osioiden esittelyt uudelleen",
+    "replayText": "Jokainen osio esittelee itsensä uudelleen",
+    "replayed": "Valmis: jokainen osio esittelee itsensä uudelleen seuraavalla käyntikerralla.",
+    "spaces": {
+      "home": "Koti",
+      "reports": "Raportti",
+      "games": "Pelit",
+      "bible": "Raamattu",
+      "you": "Sinä",
+      "prayer": "Rukous",
+      "hymns": "Virret",
+      "teachings": "Opetukset",
+      "ministry": "Palvelutyömme",
+      "events": "Tapahtumat",
+      "donate": "Anna",
+      "premium": "Premium",
+      "documents": "Asiakirjamme",
+      "notifications": "Ilmoitukset"
+    },
+    "steps": {
+      "homeDay": {
+        "title": "Päiväsi yhdellä silmäyksellä",
+        "text": "Kultainen rengas täyttyy päiväraportistasi. Sen vieressä: tavoitteesi, retriittisi, putkesi ja viikkosi päivät."
+      },
+      "homeReport": {
+        "title": "Päivän raportti",
+        "text": "Aloita se tästä tai jatka siitä, mihin jäit. Se tallentuu ilman verkkoyhteyttäkin."
+      },
+      "homeShortcuts": {
+        "title": "Virret ja rukous",
+        "text": "Yhteisön virsikirjat ja 15 minuutin retriittisi ovat yhden napautuksen päässä."
+      },
+      "homeBell": {
+        "title": "Tiedotteet",
+        "text": "Kello tuo sinulle johtajiesi uutiset; merkki kertoo, kun jotain uutta on tullut."
+      },
+      "reportsViews": {
+        "title": "Tänään, Historia, Yhteenveto",
+        "text": "Täytä päiväsi, katso taaksepäin menneitä päiviä ja tarkastele sitten polkuasi viikon, kuukauden tai vuoden ajalta."
+      },
+      "reportsDay": {
+        "title": "Toinen päivä",
+        "text": "Unohditko täyttää eilisen? Valitse päivä kalenterista."
+      },
+      "reportsStopwatch": {
+        "title": "Ajastin",
+        "text": "Ajasta rukouksesi tai lukemisesi: minuutit lisätään raporttiisi itsestään."
+      },
+      "reportsItems": {
+        "title": "Kohtasi ja tavoitteesi",
+        "text": "Lisää omia kohtia ja aseta kullekin tavoite omaan tahtiisi."
+      },
+      "reportsExport": {
+        "title": "Vie raporttisi",
+        "text": "PDF-tiedostona tulostettavaksi tai lähetettäväksi, taulukkona Exceliä varten tai viestinä WhatsAppiin, valitsemaltasi jaksolta. Tämä on Premium-ominaisuus."
+      },
+      "gamesStats": {
+        "title": "Edistymisesi",
+        "text": "Putkesi, pisteesi ja päivän tavoite; alempana oppituntien polkusi. Pisteet ovat peliä varten, eivät koskaan uskosi mittari."
+      },
+      "gamesExtras": {
+        "title": "Tulostaulu, lento ja offline",
+        "text": "Liity tulostauluun, jos haluat, lennä Kanaaniin \"Jae lennossa\" -pelillä ja säilytä kurssi pelataksesi ilman yhteyttä."
+      },
+      "biblePassage": {
+        "title": "Kirja ja luku",
+        "text": "Napauta tästä valitaksesi kohdan tai pyyhkäise vaihtaaksesi lukua. Napauta jaetta korostaaksesi, tallentaaksesi tai jakaaksesi sen."
+      },
+      "bibleVersion": {
+        "title": "Käännös",
+        "text": "Vaihda käännöstä ja lataa yksi luettavaksi ja haettavaksi ilman yhteyttä."
+      },
+      "bibleListen": {
+        "title": "Kuuntele Sanaa",
+        "text": "Puhelimesi ääni lukee sinulle luvun jae jakeelta."
+      },
+      "bibleMore": {
+        "title": "Vielä enemmän",
+        "text": "Lukusuunnitelmasi, ulkoa opettelu, Jakeeni, konkordanssi ja kirjanmerkki ovat täällä."
+      },
+      "youCard": {
+        "title": "Korttisi",
+        "text": "Kuvasi, nimesi ja käyttäjänimesi: veljesi ja sisaresi löytävät sinut käyttäjänimelläsi."
+      },
+      "youNumbers": {
+        "title": "Vaelluksesi",
+        "text": "Putkesi, askeleesi ja aikasi Jumalan kanssa tässä kuussa. Ne ovat sinun: sinä valitset, mitä jaat."
+      },
+      "youDiscover": {
+        "title": "Tutustu",
+        "text": "Tapahtumat, palvelutyömme, äänitetyt opetukset ja yhteisön asiakirjat."
+      },
+      "youSettings": {
+        "title": "Asetukset",
+        "text": "Muistutukset, ulkoasu, kieli… ja tapa nähdä nämä esittelyt uudelleen milloin tahansa."
+      },
+      "prayerToday": {
+        "title": "Päivän rukous",
+        "text": "Tällä viikolla rukoilemasi päivät, rukousaikasi ja nyt aloitettava retriitti."
+      },
+      "prayerReminders": {
+        "title": "Muistutuksesi",
+        "text": "Valitse aika jokaiselle retriitille: aamu, keskipäivä, ilta ja yö."
+      },
+      "prayerRoutine": {
+        "title": "Päivittäinen rutiinisi",
+        "text": "Neljä 15 minuutin retriittiä, ohjattuina aihe kerrallaan. Jokainen lisää aikansa raporttiisi."
+      },
+      "prayerTogether": {
+        "title": "Rukoilkaa yhdessä",
+        "text": "Luo sinnikkään rukouksen aihe ja kutsu veljiä ja sisaria kantamaan sitä kanssasi."
+      },
+      "hymnsBook": {
+        "title": "Virsikirja",
+        "text": "Pyyhkäise kantta tai napauta sen nimeä vaihtaaksesi virsikirjaa. Kaikki toimii offline-tilassa."
+      },
+      "hymnsNumber": {
+        "title": "Siirry numeroon",
+        "text": "Kirjoita jumalanpalveluksessa ilmoitettu numero, niin virsi aukeaa."
+      },
+      "hymnsSearch": {
+        "title": "Haku",
+        "text": "Löydä virsi nimen tai muutaman sanan perusteella."
+      },
+      "hymnsViews": {
+        "title": "Suosikit ja viimeisimmät",
+        "text": "Napauta virren tähteä säilyttääksesi sen; viimeksi laulamasi odottavat täällä."
+      },
+      "teachingsSearch": {
+        "title": "Etsi opetus",
+        "text": "Otsikon, puhujan tai kuvauksen sanan perusteella."
+      },
+      "teachingsFilters": {
+        "title": "Suodata",
+        "text": "Valitse puhuja, vuosi tai tapahtuma."
+      },
+      "teachingsCategories": {
+        "title": "Aiheet",
+        "text": "Siirry aiheesta toiseen; \"Ladatut\" säilyttää opetuksesi kuunneltavaksi offline-tilassa."
+      },
+      "ministryNations": {
+        "title": "Kansakunnat",
+        "text": "Pyöritä maapalloa, jonka kansakunnissa työ on läsnä, ja rukoile jokaisen puolesta."
+      },
+      "ministryLives": {
+        "title": "Perustajamme ja johtajamme",
+        "text": "Heidän elämänsä, tärkeät vuosilukunsa ja se, mitä Jumala on tehnyt heidän kauttaan."
+      },
+      "ministryMenu": {
+        "title": "Tarkoituksemme, lähetystyöntekijät ja sankarit",
+        "text": "Palvelutyön kolme tavoitetta ja niiden elämät, jotka ovat sitä palvelleet."
+      },
+      "eventsNext": {
+        "title": "Yhteisön tapahtumat",
+        "text": "Seuraava näkyy tässä: napauta sitä nähdäksesi ohjelman, ilmoittautuaksesi, saadaksesi muistutuksen tai lisätäksesi sen kalenteriisi."
+      },
+      "donateAmounts": {
+        "title": "Lahjasi",
+        "text": "Valitse summa tai kirjoita oma. Tukesi pitää sovelluksen käynnissä koko yhteisölle."
+      },
+      "donateMethod": {
+        "title": "Maksutapasi",
+        "text": "Mobile Money tai kortti, maasi valuutalla."
+      },
+      "donateGive": {
+        "title": "Anna",
+        "text": "Maksu kulkee suojatun sivun kautta. \"Iloista antajaa Jumala rakastaa\" (2. Korinttolaiskirje 9:7)."
+      },
+      "premiumBenefits": {
+        "title": "Mitä Premium tuo lisää",
+        "text": "Lisämukavuuksia, kuten offline-opetukset, vuotesi Jumalan kanssa tai widget. Sovelluksen ydin pysyy ilmaisena."
+      },
+      "premiumPlans": {
+        "title": "Paketit",
+        "text": "Valitse sinulle sopiva kesto: kuukausi, kuusi kuukautta, vuosi tai elinikäinen."
+      },
+      "documentsSearch": {
+        "title": "Etsi asiakirja",
+        "text": "Otsikon, kuvauksen tai luokan perusteella. Napauta asiakirjaa avataksesi sen, nuolta säilyttääksesi sen."
+      },
+      "documentsCategories": {
+        "title": "Luokat",
+        "text": "Selaa kirjastoa aihe kerrallaan."
+      },
+      "notificationsInbox": {
+        "title": "Tiedotteet",
+        "text": "Johtajiesi uutiset saapuvat tänne kuvineen ja PDF-tiedostoineen."
+      }
+    }
+  }
+}

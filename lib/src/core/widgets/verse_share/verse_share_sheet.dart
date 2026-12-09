@@ -668,7 +668,11 @@ class _QuoteImage extends StatelessWidget {
     // the marks of the app's language
     final quoted = switch (Localizations.localeOf(context).languageCode) {
       'fr' => '«\u00a0${share.text}\u00a0»',
-      'de' => '„${share.text}“',
+      'pt' || 'ru' || 'uk' || 'nb' || 'el' || 'ca' => '«${share.text}»',
+      'de' || 'cs' || 'da' => '„${share.text}“',
+      'pl' || 'ro' || 'hu' || 'nl' => '„${share.text}”',
+      'sv' || 'fi' => '”${share.text}”',
+      'ja' => '「${share.text}」',
       _ => '“${share.text}”',
     };
     const glow = [Shadow(color: Color(0x73000000), blurRadius: 10)];

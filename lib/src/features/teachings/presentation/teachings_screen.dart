@@ -2416,7 +2416,7 @@ class _FiltersSheet extends HookConsumerWidget {
             child: SafeArea(
               top: false,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(
+                padding: const EdgeInsetsDirectional.fromSTEB(
                   AppSpacing.lg,
                   AppSpacing.md,
                   AppSpacing.xl,

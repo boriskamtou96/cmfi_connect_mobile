@@ -400,7 +400,7 @@ class _NationCard extends StatelessWidget {
     final name = nationName(nation, language);
 
     return Container(
-      padding: const EdgeInsets.fromLTRB(
+      padding: const EdgeInsetsDirectional.fromSTEB(
         AppSpacing.lg,
         AppSpacing.md,
         AppSpacing.sm,

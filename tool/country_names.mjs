@@ -1,5 +1,5 @@
 // Writes lib/src/core/i18n/country_names.dart: the name of each country in
-// the 7 languages of the app, and the countries sorted by name in each one.
+// the languages of the app, and the countries sorted by name in each one.
 // The names come from the Unicode CLDR data built into Node (Intl), the
 // countries from phone_numbers_parser (every country that has phone numbers).
 //
@@ -13,7 +13,14 @@ import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const languages = ['fr', 'en', 'de', 'es', 'ar', 'zh', 'hi'];
+const languages = [
+  'fr', 'en', 'de', 'es', 'ar', 'zh', 'hi', 'pt', 'sw', 'ru',
+  'af', 'ca', 'cs', 'da', 'nl', 'fi', 'el', 'he', 'hu', 'it', 'ja', 'ko',
+  'nb', 'pl', 'ro', 'sr', 'sv', 'tr', 'uk', 'vi',
+];
+// the CLDR locale of a language, when it is not the language itself: the
+// Portuguese of Portugal and Africa (« Irão », « Quénia »), not of Brazil
+const cldr = { pt: 'pt-PT', sr: 'sr-Cyrl' };
 
 const packages = JSON.parse(
   readFileSync(join(root, '.dart_tool/package_config.json'), 'utf8'),
@@ -36,9 +43,9 @@ const quote = (s) => `'${s.replaceAll('\\', '\\\\').replaceAll("'", "\\'")}'`;
 const names = {};
 const sorted = {};
 for (const language of languages) {
-  const display = new Intl.DisplayNames([language], { type: 'region' });
+  const display = new Intl.DisplayNames([cldr[language] ?? language], { type: 'region' });
   names[language] = Object.fromEntries(codes.map((c) => [c, display.of(c)]));
-  const collator = new Intl.Collator(language);
+  const collator = new Intl.Collator(cldr[language] ?? language);
   sorted[language] = [...codes].sort((a, b) =>
     collator.compare(names[language][a], names[language][b]),
   );

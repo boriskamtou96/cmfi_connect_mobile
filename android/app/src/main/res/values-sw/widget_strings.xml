@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home-screen widget in the launcher's list (TodayWidgetProvider) -->
+<resources>
+    <string name="today_widget_name">Ripoti ya leo</string>
+    <string name="today_widget_description">Ripoti yako ya leo na malengo yako.</string>
+    <string name="today_widget_title">Leo</string>
+    <string name="today_widget_todo">Ya kujaza</string>
+    <!-- the "Verset du jour" widget (VerseWidgetProvider) -->
+    <string name="verse_widget_name">Mstari wa siku</string>
+    <string name="verse_widget_description">Mstari wa Biblia kila siku.</string>
+    <string name="verse_widget_title">Mstari wa siku</string>
+    <string name="verse_widget_empty">Fungua programu ili upokee mstari wa siku.</string>
+    <string name="verse_widget_sample">Kwa maana Mungu aliupenda ulimwengu kiasi kwamba akamtoa Mwanawe pekee.</string>
+    <string name="verse_widget_sample_reference">Yohana 3:16</string>
+</resources>

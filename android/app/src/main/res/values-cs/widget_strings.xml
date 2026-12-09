@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home-screen widget in the launcher's list (TodayWidgetProvider) -->
+<resources>
+    <string name="today_widget_name">Dnešní hlášení</string>
+    <string name="today_widget_description">Tvé hlášení dne a tvé cíle.</string>
+    <string name="today_widget_title">Dnes</string>
+    <string name="today_widget_todo">K vyplnění</string>
+    <!-- the "Verset du jour" widget (VerseWidgetProvider) -->
+    <string name="verse_widget_name">Verš dne</string>
+    <string name="verse_widget_description">Každý den jeden biblický verš.</string>
+    <string name="verse_widget_title">Verš dne</string>
+    <string name="verse_widget_empty">Otevři aplikaci a získej verš dne.</string>
+    <string name="verse_widget_sample">Neboť Bůh tak miloval svět, že dal svého jediného Syna.</string>
+    <string name="verse_widget_sample_reference">Jan 3,16</string>
+</resources>

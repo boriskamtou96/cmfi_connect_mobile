@@ -1,0 +1,3704 @@
+{
+  "app": {
+    "name": "CMFI Connect",
+    "tagline": "Vi vokser sammen, hver dag.",
+    "languageName": "Norsk bokmål",
+    "shareInvite": "Last ned CMFI Connect-appen: {url}"
+  },
+  "common": {
+    "retry": "Prøv igjen",
+    "cancel": "Avbryt",
+    "save": "Lagre",
+    "close": "Lukk",
+    "back": "Tilbake",
+    "soon": "Snart",
+    "optional": "(valgfritt)",
+    "and": "og",
+    "loading": "Laster…",
+    "done": "Ferdig",
+    "rangeStart": "Fra",
+    "rangeEnd": "Til"
+  },
+  "errors": {
+    "network": "Ingen internettforbindelse. Sjekk nettverket og prøv igjen.",
+    "unauthorized": "Økten din er utløpt. Logg inn på nytt.",
+    "invalidCredentials": "Feil telefonnummer eller passord.",
+    "badRequest": "Noe av informasjonen er ugyldig.",
+    "conflict": "Dette finnes allerede.",
+    "notFound": "Fant ikke elementet.",
+    "server": "Det oppstod et problem på serveren. Prøv igjen om litt.",
+    "unknown": "Noe gikk galt. Prøv igjen.",
+    "forbidden": "Du har ikke lov til å gjøre dette.",
+    "eventFull": "Det er ingen plasser igjen på dette arrangementet.",
+    "registrationClosed": "Påmeldingen til dette arrangementet er stengt.",
+    "mediaTooLarge": "Dette bildet er for stort (maks. 8 MB).",
+    "mediaUnsupported": "Velg et JPEG- eller PNG-bilde.",
+    "notParticipant": "Bli med i dette emnet først for å telle utropene dine.",
+    "importunityClosed": "Dette emnet er lukket: det teller ikke utrop lenger.",
+    "usernameNotFound": "Ingen har dette brukernavnet. Sjekk stavemåten.",
+    "ownerCannotLeave": "Du opprettet dette emnet: slett det i stedet for å forlate det.",
+    "tooManyPeople": "Listene dine er fulle (maks. 500 personer).",
+    "avatarInvalid": "Dette bildet kan ikke brukes. Velg et annet.",
+    "reportsNotShared": "Dette medlemmet deler ikke rapportene sine lenger.",
+    "invalidPhone": "Dette nummeret gjenkjennes ikke. Legg til landskoden (+237…).",
+    "providerUnavailable": "Denne operatøren godtar ikke denne betalingen akkurat nå.",
+    "amountOutOfBounds": "Dette beløpet ligger utenfor det operatøren godtar.",
+    "alreadyPaid": "Påmeldingen din er allerede betalt.",
+    "paymentsDisabled": "Betaling med mobilpenger er ikke tilgjengelig ennå.",
+    "paymentRequired": "Dette arrangementet er betalt: betal påmeldingen din med mobilpenger.",
+    "paidRegistration": "Betalt påmelding: kontakt arrangørene for å avmelde deg.",
+    "eventHasPayments": "Medlemmer har betalt: refunder betalingene deres først fra administrasjonssiden.",
+    "peoplePaid": "Antall personer i en betalt påmelding kan ikke lenger endres.",
+    "cardsDisabled": "Kortbetaling er ikke tilgjengelig akkurat nå.",
+    "cardMinimum": "Dette beløpet er for lavt for kort: betal med mobilpenger."
+  },
+  "validation": {
+    "required": "Dette feltet er påkrevd",
+    "phoneRequired": "Skriv inn nummeret ditt",
+    "passwordRequired": "Skriv inn passordet ditt",
+    "passwordTooShort": "Minst 6 tegn",
+    "invalidPhone": "Ugyldig telefonnummer",
+    "invalidEmail": "Ugyldig e-postadresse",
+    "invalidCode": "Bare bokstaver og tall, ingen mellomrom"
+  },
+  "welcome": {
+    "seek": {
+      "before": "Søk ",
+      "marked": "Gud",
+      "after": " først, hver dag",
+      "text": "Før inn bibellesning, bønn og faste på noen sekunder … og se framgangen din uke etter uke."
+    },
+    "worship": {
+      "before": "Syng og ",
+      "marked": "be",
+      "after": ", uansett hvor du er",
+      "text": "Finn fellesskapets salmer og bær bønneemnene sammen med brødrene og søstrene dine hver dag."
+    },
+    "community": {
+      "before": "Hold deg nær ",
+      "marked": "fellesskapet",
+      "after": "",
+      "text": "Arrangementer og kunngjøringer fra menigheten din, samlet på ett sted, så du aldri går glipp av noe."
+    },
+    "step": "Skjerm {current} av {total}",
+    "sample": {
+      "name": "Grace",
+      "withGod": "1 t 15 med Gud i dag",
+      "streakDays": "24 d",
+      "bibleReading": "Bibellesning",
+      "chapters": "10 kap.",
+      "hymnNumber": "Nr. 1",
+      "hymnTitle": "Donnons-Lui la gloire",
+      "hymnBook": "Chants d'édification, volume 1",
+      "hymnLines": "Alléluia, louez notre Dieu,\nLe Tout-Puissant qui a pris Son règne.",
+      "hymnChorus": "Donnons-Lui la gloire (2x)",
+      "praying": "12 personer ber",
+      "retreat": "Ungdomsretrett",
+      "place": "Yaoundé · 3 dager",
+      "register": "Meld deg på",
+      "announcement": "Kunngjøring",
+      "notice": "Gudstjenesten på søndag begynner kl. 9."
+    },
+    "next": "Fortsett",
+    "skip": "Hopp over",
+    "createAccount": "Opprett kontoen min",
+    "haveAccount": "Jeg har allerede en konto"
+  },
+  "auth": {
+    "phone": "Telefon",
+    "dialCode": "Landskode: {code}",
+    "password": "Passord",
+    "showPassword": "Vis passord",
+    "hidePassword": "Skjul passord",
+    "login": {
+      "title": "Velkommen tilbake",
+      "subtitle": "Logg inn for å fortsette vandringen med Gud og fellesskapet ditt.",
+      "welcomeBack": "Så godt å se deg!",
+      "submit": "Logg inn",
+      "noAccount": "Har du ingen konto ennå?",
+      "createAccount": "Opprett en konto"
+    },
+    "register": {
+      "step": "{current} / {total}",
+      "title": "Opprett kontoen din",
+      "subtitle": "Du logger inn med telefonnummeret ditt.",
+      "firstName": "Fornavn",
+      "lastName": "Etternavn",
+      "passwordHelp": "Minst 6 tegn",
+      "email": "E-post",
+      "submit": "Fortsett",
+      "haveAccount": "Har du allerede en konto?",
+      "login": "Logg inn",
+      "alreadyUsed": "Dette telefonnummeret eller denne e-postadressen har allerede en konto. Logg inn i stedet.",
+      "emailHint": "deg@eksempel.no"
+    },
+    "church": {
+      "title": "Din kirke",
+      "subtitle": "Dette hjelper lederne dine med å finne deg. Du kan endre det senere.",
+      "editTitle": "Min profil",
+      "editSubtitle": "Oppdater navnet ditt, kirken din og menigheten din.",
+      "country": "Land",
+      "countryHint": "Velg landet ditt",
+      "city": "By",
+      "cityHint": "Yaoundé",
+      "church": "Kirke",
+      "churchHint": "Navnet på kirken din",
+      "assembly": "Menighet",
+      "assemblyHint": "Navnet på menigheten din",
+      "info": "Har du flyttet eller byttet menighet? Du kan oppdatere alt fra profilen din.",
+      "submit": "Fullfør",
+      "skip": "Hopp over dette trinnet",
+      "saved": "Profilen er lagret"
+    },
+    "forgot": {
+      "link": "Glemt passordet?",
+      "title": "Glemt passord",
+      "phoneText": "Skriv inn nummeret ditt: vi sender deg en kode på SMS slik at du kan velge et nytt passord.",
+      "sendCode": "Få koden",
+      "codeTitle": "Skriv inn koden",
+      "codeText": "Vi har sendt en kode på 6 sifre til {phone}.",
+      "code": "Kode mottatt på SMS",
+      "codeInvalid": "Koden har 6 sifre",
+      "verify": "Bekreft",
+      "resend": "Send koden på nytt",
+      "resendIn": "Send på nytt om {seconds} s",
+      "changeNumber": "Endre nummer",
+      "passwordTitle": "Nytt passord",
+      "passwordText": "Velg et nytt passord for kontoen din.",
+      "submit": "Lagre og logg inn",
+      "done": "Passordet er endret. Velkommen tilbake!",
+      "remembered": "Husker du det?",
+      "invalidCode": "Koden stemmer ikke.",
+      "expired": "Koden er utløpt. Be om en ny.",
+      "tooManyRequests": "For mange forsøk. Prøv igjen om en stund.",
+      "unavailable": "Tilbakestilling av passord er ikke tilgjengelig akkurat nå.",
+      "noAccount": "Ingen konto bruker dette nummeret.",
+      "adminText": "Be en leder i menigheten din eller CMFI Connect-teamet om å gi deg et midlertidig passord.",
+      "adminNext": "Logg inn med nummeret ditt og dette passordet: appen ber deg med en gang velge et nytt.",
+      "writeTeam": "Skriv til teamet",
+      "mailSubject": "Glemt passord"
+    },
+    "biometric": {
+      "faceId": "Face ID",
+      "touchId": "Touch ID",
+      "fingerprint": "fingeravtrykket ditt",
+      "face": "ansiktet ditt",
+      "signIn": "Logg inn med {method}",
+      "askTitle": "Logge inn med {method}?",
+      "askText": "Neste gang slipper du å skrive passordet: det ligger trygt i telefonens sikre hvelv.",
+      "enable": "Slå på",
+      "later": "Senere",
+      "reason": "Logg inn på CMFI Connect",
+      "enableReason": "Slå på hurtiginnlogging til CMFI Connect",
+      "changed": "Passordet ditt er endret: logg inn med passordet, og slå så på {method} igjen.",
+      "settings": "Logg inn med {method}",
+      "settingsText": "Uten å skrive passordet",
+      "passwordTitle": "Passordet ditt",
+      "passwordLabel": "Passord",
+      "confirm": "Bekreft",
+      "enabled": "Innlogging med {method} er slått på"
+    },
+    "social": {
+      "or": "eller",
+      "orWith": "eller fortsett med",
+      "continueWith": "Fortsett med {provider}",
+      "unavailable": "Innlogging med Google eller Apple er ikke tilgjengelig akkurat nå.",
+      "failed": "Innloggingen gikk ikke gjennom. Prøv igjen.",
+      "expired": "Innloggingen er utløpt. Start på nytt med Google eller Apple.",
+      "completeTitle": "Ett siste trinn",
+      "completeText": "{provider}-kontoen din er bekreftet. Skriv inn navnet ditt; nummeret er valgfritt.",
+      "create": "Opprett kontoen min",
+      "phoneTakenTitle": "Dette nummeret har allerede en konto",
+      "phoneTakenText": "Skriv inn passordet for å koble dem: du kan da logge inn med {provider} eller med passordet ditt.",
+      "link": "Koble og logg inn",
+      "identityTaken": "Denne {provider}-kontoen er allerede koblet til en annen CMFI Connect-konto."
+    },
+    "change": {
+      "title": "Passord",
+      "text": "Velg et nytt passord for kontoen din.",
+      "setTitle": "Opprett et passord",
+      "setText": "Kontoen din logger inn med Google eller Apple. Et passord lar deg også logge inn med nummeret ditt.",
+      "forcedTitle": "Velg passordet ditt",
+      "forcedText": "Du logget inn med et midlertidig passord. Velg et nytt som bare du kjenner, for å gå videre.",
+      "current": "Nåværende passord",
+      "newPassword": "Nytt passord",
+      "again": "Bekreft det nye passordet",
+      "mismatch": "De to passordene er ikke like.",
+      "same": "Velg et annet passord enn det nåværende.",
+      "submit": "Lagre",
+      "done": "Passordet er lagret.",
+      "wrongCurrent": "Det nåværende passordet er feil."
+    }
+  },
+  "countries": {
+    "dialCodeTitle": "Landskode",
+    "title": "Landet ditt",
+    "search": "Søk etter et land eller en kode",
+    "none": "Ingen land samsvarer",
+    "change": "Endre land"
+  },
+  "nav": {
+    "home": "Hjem",
+    "reports": "Rapport",
+    "hymns": "Salmer",
+    "prayer": "Bønn",
+    "bible": "Bibel",
+    "games": "Spill",
+    "menu": "Deg"
+  },
+  "home": {
+    "greeting": "Hei {name}",
+    "greetingNoName": "Hei",
+    "progress": "{filled} av {total}",
+    "progressLabel": "punkter fylt ut",
+    "goals": "mål",
+    "weekTitle": "Uken din",
+    "community": "Akkurat nå i CMFI",
+    "eventsTitle": "Arrangementer",
+    "hymnsTitle": "Salmer",
+    "hymnsOpen": "Åpne salmeboken",
+    "continueMyReport": "Fortsett rapporten min",
+    "startMyReport": "Start rapporten min",
+    "items": "punkter",
+    "goalsTitle": "Mål",
+    "retreatsTitle": "Retretter",
+    "retreatsValue": "{n} av 4",
+    "streakTitle": "Rekke",
+    "resume": "Fortsett der du slapp",
+    "hymnNumber": "Salme nr. {number}",
+    "seeAll": "Se alle",
+    "retreatsDone": "De 4 retrettene i dag er gjennomført",
+    "days(plural, param=n)": {
+      "one": "{n} dag",
+      "other": "{n} dager"
+    },
+    "hideNumbers": "Skjul tallene mine",
+    "showNumbers": "Vis tallene mine",
+    "numbersHidden": "skjult",
+    "daysShort": "{n} d",
+    "prayTogether": "Be sammen",
+    "invitedBy": "{name} inviterer deg til å be",
+    "soulsTitle": "Sjeler å kontakte igjen",
+    "listenTitle": "Undervisning",
+    "soulsText(plural, param=n)": {
+      "one": "{n} person i dag",
+      "other": "{n} personer i dag"
+    },
+    "timeToday": "{time} med Gud i dag",
+    "timeTodayNone": "Ingen tid med Gud er notert i dag ennå",
+    "timeSpoken": "Tid med Gud: {time}"
+  },
+  "reports": {
+    "title": "Daglig rapport",
+    "myItems": "Mine punkter",
+    "tabs": {
+      "today": "I dag",
+      "history": "Historikk",
+      "summary": "Oversikt"
+    },
+    "pickDay": "Velg dag",
+    "filled": "{filled} av {total} fylt ut",
+    "statusSaved": "Lagret",
+    "statusModified": "Ikke lagret",
+    "standard": "Standard",
+    "personal": "Mine punkter",
+    "createItem": "Opprett et punkt",
+    "add": "Legg til {label}",
+    "note": "Dagens notat",
+    "noteHint": "Et bibelvers, noe du er takknemlig for …",
+    "save": "Lagre dagen",
+    "saved": "Dagen er lagret",
+    "measure": {
+      "quantity": "{unit}",
+      "duration": "varighet",
+      "both": "{unit} og varighet",
+      "quantityNoUnit": "antall",
+      "bothNoUnit": "antall og varighet"
+    },
+    "times(plural, param=n)": {
+      "one": "{n} gang",
+      "other": "{n} ganger"
+    },
+    "sheet": {
+      "quantity": "Antall",
+      "duration": "Varighet",
+      "minus1": "− 1 min",
+      "plus1": "+ 1 min",
+      "removeMinute": "Fjern ett minutt",
+      "addMinute": "Legg til ett minutt",
+      "holdToRepeat": "Hold inne for å gå raskere",
+      "decrease": "Reduser",
+      "increase": "Øk",
+      "clear": "Tøm",
+      "validate": "Ferdig"
+    },
+    "history": {
+      "daysFilled": "{filled} dager fylt ut av {total}",
+      "legendFilled": "Fylt ut",
+      "legendMissing": "Ingen rapport",
+      "none": "Ingen rapport",
+      "fill": "Fyll ut",
+      "inProgress": "Pågår",
+      "previousMonth": "Forrige måned",
+      "nextMonth": "Neste måned",
+      "today": "i dag"
+    },
+    "summary": {
+      "week": "Uke",
+      "month": "Måned",
+      "year": "År",
+      "range": "Fra {from} til {to}",
+      "regularity": "Regelmessighet",
+      "daysFilled": "dager fylt ut",
+      "missingDays(plural, param=n)": {
+        "one": "{n} dag uten rapport: {days}",
+        "other": "{n} dager uten rapport: {days}"
+      },
+      "missingCount(plural, param=n)": {
+        "one": "{n} dag uten rapport",
+        "other": "{n} dager uten rapport"
+      },
+      "noMissing": "Ingen dag glemt, bra jobbet!",
+      "perDay": "{value} per utfylt dag",
+      "days(plural, param=n)": {
+        "one": "{n} dag",
+        "other": "{n} dager"
+      },
+      "notFilled": "Ikke fylt ut ennå",
+      "barsCaption": "Per dag · høyeste søyle: {max}",
+      "barsCaptionMonthly": "Per måned · høyeste søyle: {max}",
+      "empty": "Ingen rapport for denne perioden.",
+      "goalDays(plural, param=n)": {
+        "one": "Målet nådd {n} dag av {total}",
+        "other": "Målet nådd {n} dager av {total}"
+      },
+      "share": "Del denne oversikten",
+      "goals": "Mål",
+      "goalsAverage": "Gjennomsnittlig oppnåelse av målene dine",
+      "goalsHint": "Hver dag teller, selv en tom en. I dag teller når den er fylt ut.",
+      "evolution": "Slik utvikler målene dine seg",
+      "evolutionHint": "Uke for uke, de siste 12.",
+      "premiumYear": "Året og utviklingen av målene dine følger med Premium.",
+      "time": {
+        "title": "Tid med Gud",
+        "perDay": "det vil si {time} om dagen i gjennomsnitt",
+        "none": "Ingen tid notert i denne perioden."
+      }
+    },
+    "noItems": "Ingenting å fylle ut ennå.",
+    "statusPending": "Ikke sendt ennå",
+    "savedOffline": "Ingen nettverk: dagen ligger på telefonen din og sendes så snart som mulig.",
+    "pendingBanner(plural, param=n)": {
+      "one": "{n} dag venter på nettverk for å bli sendt",
+      "other": "{n} dager venter på nettverk for å bli sendt"
+    },
+    "export": "Eksporter rapporten min",
+    "goal": "Mål: {value}",
+    "goalReached": "Målet er nådd",
+    "dayGoals": "Dagens mål",
+    "goalsReached": "Nådd: {reached} av {total}",
+    "standardItems": {
+      "lb": "Bibellesning",
+      "ps": "Personlig bønn",
+      "rdqad": "Meditasjon",
+      "pg": "Gruppebønn",
+      "llc": "Lesing av kristen litteratur",
+      "jc": "Full faste",
+      "jp": "Delvis faste",
+      "dimes": "Tiende",
+      "off": "Offer"
+    },
+    "units": {
+      "chapters": {
+        "name": "Antall kapitler",
+        "label": "kapitler",
+        "symbol": "kapitler",
+        "count(plural, param=n)": {
+          "one": "{value} kapittel",
+          "other": "{value} kapitler"
+        }
+      },
+      "times": {
+        "name": "Antall ganger",
+        "label": "ganger",
+        "symbol": "ganger",
+        "count(plural, param=n)": {
+          "one": "{value} gang",
+          "other": "{value} ganger"
+        }
+      },
+      "pages": {
+        "name": "Antall sider",
+        "label": "sider",
+        "symbol": "sider",
+        "count(plural, param=n)": {
+          "one": "{value} side",
+          "other": "{value} sider"
+        }
+      },
+      "percent": {
+        "name": "Prosent",
+        "label": "prosent",
+        "symbol": "%",
+        "count": "{value} %"
+      }
+    },
+    "timer": {
+      "start": "Start stoppeklokken",
+      "running": "Stoppeklokken går",
+      "startEnd": "Start – slutt",
+      "from": "Starttid",
+      "to": "Sluttid",
+      "span": "Fra {from} til {to}",
+      "pause": "Pause",
+      "resume": "Fortsett",
+      "finish": "Avslutt",
+      "discard": "Avbryt stoppeklokken",
+      "paused": "På pause",
+      "added": "{time} lagt til i «{item}»",
+      "noItem": "Stoppeklokken stoppet, men dette punktet er ikke lenger i rapporten din.",
+      "replaceTitle": "Erstatte stoppeklokken?",
+      "replaceText": "En stoppeklokke går allerede for «{item}». Den stopper uten å bli regnet med.",
+      "replace": "Erstatt",
+      "channel": "Stoppeklokke som går",
+      "ongoingBody": "Trykk for å pause eller avslutte",
+      "pickButton": "Start en stoppeklokke",
+      "pickTitle": "Hva vil du ta tiden på?",
+      "pickHint": "Når du er ferdig, legges minuttene automatisk til dagens rapport.",
+      "pickEmpty": "Ingen av punktene i rapporten din regnes i tid.",
+      "todayMinutes": "{time} i dag",
+      "notYet": "Ikke ennå i dag"
+    }
+  },
+  "reminder": {
+    "comeback": {
+      "channel": "Milde påminnelser",
+      "day3Title": "Herren venter på deg",
+      "day3Body": "Noen ord om dagen din? Ett punkt er nok.",
+      "day7Title": "Det er en uke siden",
+      "day7Body": "Fortsett når du vil, hvor du enn er.",
+      "day21Title": "Plassen din er fortsatt her",
+      "day21Body": "Rapporten din venter, og du har ingenting å ta igjen.",
+      "setting": "Påminn meg hvis jeg stopper noen dager",
+      "settingText": "Maks. 3 korte meldinger, deretter ikke mer"
+    },
+    "title": "Din daglige rapport",
+    "body": "Ta et minutt til å notere lesingen din, bønnen din … før dagen er over.",
+    "channel": "Rapportpåminnelse",
+    "settings": "Kveldspåminnelse",
+    "off": "Av",
+    "switchLabel": "Påminn meg om å fylle ut dagen",
+    "switchHint": "Bare når dagen ikke er fylt ut ennå.",
+    "time": "Tidspunkt for påminnelsen",
+    "offerTitle": "En påminnelse hver kveld?",
+    "offerText": "Hvis dagen din ikke er fylt ut ennå, minner appen deg på det til tiden du velger. Ingenting hvis det allerede er gjort.",
+    "offerAccept": "Slå på påminnelsen",
+    "offerLater": "Senere",
+    "enabled": "Påminnelse satt til {time}",
+    "denied": "Varsler er blokkert for CMFI Connect. Tillat dem i telefoninnstillingene."
+  },
+  "export": {
+    "title": "Eksporter",
+    "period": "Periode",
+    "thisWeek": "Denne uken",
+    "lastWeek": "Forrige uke",
+    "thisMonth": "Denne måneden",
+    "lastMonth": "Forrige måned",
+    "thisYear": "I år",
+    "custom": "Andre datoer",
+    "customPick": "Velg datoer",
+    "format": "Format",
+    "pdf": "PDF",
+    "pdfHint": "Et dokument du kan sende eller skrive ut",
+    "csv": "Regneark",
+    "csvHint": "En CSV-fil for Excel eller Google Sheets",
+    "text": "Melding",
+    "textHint": "Et sammendrag du kan lime inn i WhatsApp",
+    "button": "Eksporter",
+    "shareButton": "Del",
+    "preview(plural, param=filled)": {
+      "one": "{filled} dag fylt ut av {total} · {items}",
+      "other": "{filled} dager fylt ut av {total} · {items}"
+    },
+    "previewItems(plural, param=n)": {
+      "one": "{n} punkt",
+      "other": "{n} punkter"
+    },
+    "empty": "Ingen rapport i denne perioden.",
+    "tooLong": "Velg maks. 366 dager.",
+    "fileName": "daglig-rapport",
+    "subject": "Min daglige rapport, {period}",
+    "doc": {
+      "title": "Daglig rapport",
+      "regularity": "Regelmessighet",
+      "daysFilled(plural, param=filled)": {
+        "one": "{filled} dag fylt ut av {total}",
+        "other": "{filled} dager fylt ut av {total}"
+      },
+      "totals": "I perioden",
+      "item": "Punkt",
+      "total": "Totalt",
+      "days": "Dager",
+      "average": "Snitt / utfylt dag",
+      "goal": "Målet nådd",
+      "detail": "Dag for dag",
+      "date": "Dato",
+      "values": "Utfylt",
+      "note": "Notat",
+      "noReport": "Ingen rapport",
+      "generated": "Laget {date} med CMFI Connect",
+      "page": "Side {n} / {total}",
+      "filledColumn": "Rapport",
+      "yes": "ja",
+      "no": "nei",
+      "sentFrom": "Sendt fra CMFI Connect"
+    }
+  },
+  "items": {
+    "title": "Mine punkter",
+    "standardSection": "Standard · for alle",
+    "personalSection": "Mine personlige punkter",
+    "emptyPersonal": "Du har ingen personlige punkter ennå.",
+    "archive": "Arkiver",
+    "archiveTitle": "Arkivere {code}?",
+    "archiveText": "Det vises ikke lenger i rapporten din. Tallene beholdes i historikken din.",
+    "archived": "{code} er arkivert",
+    "create": "Opprett et punkt",
+    "footnote": "Et arkivert punkt vises ikke lenger i rapporten din, men tallene beholdes i historikken din.",
+    "measure": {
+      "quantity": "Antall · {unit}",
+      "quantityNoUnit": "Antall",
+      "duration": "Varighet",
+      "both": "Antall ({unit}) og varighet",
+      "bothNoUnit": "Antall og varighet"
+    },
+    "goalAdd": "Legg til et mål",
+    "goal": "Mål: {value} om dagen",
+    "goalTitle": "Dagsmål",
+    "goalHint": "Det du sikter mot hver dag. Det blir værende på telefonen din.",
+    "goalRemove": "Fjern",
+    "goalSaved": "Målet er lagret",
+    "goalRemoved": "Målet er fjernet",
+    "edit": "Rediger {code}",
+    "limit": {
+      "title": "Flere punkter med Premium",
+      "text(plural, param=n)": {
+        "one": "Uten Premium kan du opprette opptil {n} personlig punkt. De du allerede har, forblir dine, og å arkivere et punkt frigjør en plass. Med Premium kan du opprette så mange du vil for å følge alt som betyr noe i vandringen din med Gud.",
+        "other": "Uten Premium kan du opprette opptil {n} personlige punkter. De du allerede har, forblir dine, og å arkivere et punkt frigjør en plass. Med Premium kan du opprette så mange du vil for å følge alt som betyr noe i vandringen din med Gud."
+      },
+      "discover": "Oppdag Premium",
+      "later": "Ikke nå",
+      "count": "{used} av {limit}",
+      "countLabel": "Personlige punkter: {used} av {limit}"
+    }
+  },
+  "newItem": {
+    "title": "Nytt punkt",
+    "code": "Kode",
+    "label": "Navn",
+    "help": "Bokstaver og tall, maks. 20. Koden til et standardpunkt (LB, PS …) er ikke tilgjengelig.",
+    "measures": "Hva du måler",
+    "quantity": "Et antall",
+    "quantityHint": "Kapitler, sider, personer …",
+    "unit": "Enhet som vises etter tallet",
+    "unitHint": "personer",
+    "duration": "En varighet",
+    "durationHint": "I timer og minutter",
+    "noMeasure": "Velg minst ett mål: et antall, en varighet eller begge deler.",
+    "preview": "Forhåndsvisning i rapporten din",
+    "previewCode": "KODE",
+    "previewLabel": "Navn på punktet",
+    "submit": "Opprett punktet",
+    "created": "{code} er opprettet.",
+    "codeTaken": "Denne koden er allerede i bruk, av et standardpunkt eller av et av punktene dine (selv arkiverte).",
+    "codeHint": "EVG",
+    "labelHint": "Evangelisering",
+    "editTitle": "Rediger punktet",
+    "save": "Lagre",
+    "saved": "{code} er oppdatert.",
+    "measuresKept": "Det punktet måler, endres ikke: dagene som allerede er fylt ut, beholder det."
+  },
+  "more": {
+    "title": "Mer",
+    "editProfile": "Rediger profilen min",
+    "community": "Fellesskap",
+    "events": "Arrangementer",
+    "reports": "Daglig rapport",
+    "myItems": "Mine punkter",
+    "app": "App",
+    "language": "Språk",
+    "appearance": "Utseende",
+    "themeSystem": "Automatisk",
+    "themeSystemHint": "Automatisk følger telefonens lyse eller mørke innstilling.",
+    "themeLight": "Lys",
+    "themeDark": "Mørk",
+    "logout": "Logg ut",
+    "account": "Konto",
+    "languageTitle": "Appens språk",
+    "completeProfile": "Legg til navnet ditt",
+    "accompaniment": "Oppfølging",
+    "exportReport": "Eksporter rapporten min",
+    "logoutPendingTitle": "Dager som ikke er sendt ennå",
+    "logoutPendingText(plural, param=n)": {
+      "one": "{n} dag som ble lagret uten nettverk, er ikke sendt ennå. Hvis du logger ut nå, går den tapt.",
+      "other": "{n} dager som ble lagret uten nettverk, er ikke sendt ennå. Hvis du logger ut nå, går de tapt."
+    },
+    "logoutAnyway": "Logg ut",
+    "admin": "Administrasjon",
+    "staff": "Team og roller",
+    "manageEvents": "Administrer arrangementer",
+    "manageDocuments": "Administrer dokumenter",
+    "disciples": "Disiplene mine",
+    "version": "Versjon {version}",
+    "copyright": "© {year} Christian Missionary Fellowship International. Alle rettigheter forbeholdt."
+  },
+  "authorities": {
+    "title": "Mine åndelige ledere",
+    "intro": "Menneskene som går sammen med deg i troen: disippelgiveren din og de andre lederne dine.",
+    "discipleMaker": "Disippelgiver",
+    "discipleMakerOf": "Disippelgiver: {name}",
+    "noDiscipleMaker": "Ingen disippelgiver ennå",
+    "others": "Andre ledere",
+    "empty": "Du har ikke lagt til noen ennå.",
+    "add": "Legg til en leder",
+    "remove": "Fjern",
+    "removeTitle": "Fjerne {name}?",
+    "removeText": "{name} vil ikke lenger stå på listen over dine åndelige ledere.",
+    "removed": "{name} står ikke lenger på listen din.",
+    "count(plural, param=n)": {
+      "zero": "Ingen ennå",
+      "one": "{n} person",
+      "other": "{n} personer"
+    },
+    "form": {
+      "title": "Ny leder",
+      "emailHint": "navn@eksempel.no",
+      "isDiscipleMaker": "Dette er disippelgiveren min",
+      "isDiscipleMakerHelp": "Personen som følger deg opp personlig. Du har bare én.",
+      "discipleMakerTaken": "{name} er allerede disippelgiveren din. Fjern vedkommende fra listen for å velge en annen.",
+      "submit": "Legg til",
+      "added": "{name} er nå en av lederne dine.",
+      "searchLabel": "Brukernavnet deres",
+      "searchHint": "brukernavn",
+      "search": "Søk",
+      "searchHelp": "Hvis de bruker CMFI Connect, finn dem med brukernavnet. De får forespørselen din, og kontaktinformasjonen deres vises når de godtar.",
+      "notFound": "Ingen har brukernavnet @{username}.",
+      "invite": "Inviter dem til CMFI Connect",
+      "inviteText": "Hei! Jeg bruker CMFI Connect for å holde oversikt over vandringen min med Gud, og jeg vil gjerne at du følger meg opp. Installer appen, opprett kontoen din og send meg brukernavnet ditt, så kan jeg legge deg til.",
+      "inviteMine": "Brukernavnet mitt: @{username}",
+      "manual": "Ikke på appen? Skriv inn opplysningene deres",
+      "backToSearch": "Søk med brukernavn i stedet",
+      "request": "Send forespørselen",
+      "requested": "Forespørsel sendt til {name}.",
+      "alreadyAdded": "Denne personen er allerede en av dine ledere.",
+      "makerExists": "Du har allerede en disippelgiver.",
+      "yourself": "Dette er ditt eget brukernavn.",
+      "sharingHelp": "{name} vil se rapportene dine: punktene du fyller ut, regelmessigheten din og prosentene dine, aldri notatet ditt. Du kan stoppe det på kortet deres."
+    },
+    "statusPending": "Venter",
+    "statusDeclined": "Avslått",
+    "pendingHelp": "Kontaktinformasjonen deres vises når {name} godtar.",
+    "requests": "Forespørsler",
+    "requestDiscipleMaker": "Ber deg om å bli disippelgiveren deres",
+    "requestAuthority": "Ber deg om å følge dem opp",
+    "accept": "Godta",
+    "decline": "Avslå",
+    "acceptedRequest": "Du følger nå opp {name}.",
+    "declinedRequest": "Forespørselen fra {name} er avslått.",
+    "requestsCount(plural, param=n)": {
+      "one": "{n} forespørsel å se på",
+      "other": "{n} forespørsler å se på"
+    },
+    "sharing": {
+      "title": "Del rapportene mine",
+      "help": "{name} ser rapportene dine: punktene du fyller ut, regelmessigheten din og prosentene dine, aldri notatet ditt.",
+      "on": "Rapportene dine deles med {name}.",
+      "off": "{name} ser ikke rapportene dine lenger."
+    },
+    "makeMaker": "Gjør til min disippelgiver",
+    "makeMakerTitle": "Gjøre {name} til din disippelgiver?",
+    "makeMakerText": "{name} får beskjed.",
+    "makeMakerTextFormer": "{name} får beskjed. {former} forblir blant lederne dine.",
+    "madeMaker": "{name} er nå disippelgiveren din."
+  },
+  "members": {
+    "username": "Brukernavn",
+    "usernameHint": "fornavn.etternavn",
+    "usernameHelp": "Slik finner andre medlemmer deg.",
+    "usernameChecking": "Sjekker …",
+    "usernameFree": "@{username} er ledig",
+    "usernameCurrent": "Dette er det nåværende brukernavnet ditt",
+    "usernameTaken": "Dette brukernavnet er allerede tatt.",
+    "usernameInvalid": "3 til 30 tegn: bokstaver, tall, «.» og «_», uten tegn først eller sist.",
+    "usernameReserved": "Dette brukernavnet er reservert.",
+    "usernameSaved": "Brukernavn lagret: @{username}",
+    "deleteAccount": {
+      "button": "Slett kontoen min",
+      "title": "Slett kontoen min",
+      "intro": "Dette er permanent. Kontoen din og alt som hører til den, blir slettet:",
+      "itemProfile": "profilen, bildet, brukernavnet og passordet ditt",
+      "itemReports": "alle rapportene, punktene og målene dine",
+      "itemAuthorities": "dine åndelige ledere og forespørslene du har mottatt",
+      "itemEvents": "påmeldingene dine til arrangementer",
+      "itemPrayer": "bønnelistene, retrettene og emnene dine for iherdig bønn",
+      "kept": "Arrangementer, nyheter, bilder og bønneemner du publiserte som administrator, blir værende for fellesskapet, uten navnet ditt.",
+      "passwordHelp": "For å bekrefte at det virkelig er deg.",
+      "confirm": "Slett for godt",
+      "done": "Kontoen din er slettet. Gud velsigne deg!",
+      "wrongPassword": "Feil passord.",
+      "lastSuperadmin": "Du er den eneste superadministratoren: gi denne rollen til noen andre før du sletter kontoen din.",
+      "socialHelp": "Kontoen din logger inn med Google eller Apple: det bekrefter slettingen, uten passord.",
+      "socialMissing": "Logg inn på nytt med Google eller Apple, og prøv igjen."
+    }
+  },
+  "admin": {
+    "title": "Team og roller",
+    "intro": "Administratorer styrer det hele fellesskapet deler. Bare en superadministrator gir eller tar tilbake en rolle.",
+    "roleUser": "Medlem",
+    "roleAdmin": "Administrator",
+    "roleSuperadmin": "Superadministrator",
+    "giveRole": "Gi en rolle",
+    "you": "deg",
+    "roleFor": "Rolle for @{username}",
+    "roleChanged": "@{username}: {role}",
+    "memberUsername": "Medlemmets brukernavn",
+    "empty": "Ingen administratorer ennå."
+  },
+  "hymns": {
+    "searchHint": "Nummer, tittel eller ord",
+    "openNumber": "Gå til et nummer",
+    "tabs": {
+      "all": "Alle",
+      "favorites": "Favoritter",
+      "recent": "Nylige"
+    },
+    "chooseBook": "Velg salmeboken",
+    "count(plural, param=n)": {
+      "one": "{n} salme",
+      "other": "{n} salmer"
+    },
+    "number": "Nr. {number}",
+    "emptyFavorites": "Trykk på stjernen på en salme for å finne den her.",
+    "emptyRecent": "Salmene du åpner, vises her.",
+    "noResult": "Ingen salme samsvarer med «{query}».",
+    "otherBooks": "I de andre salmebøkene",
+    "upToDate": "Salmebøkene er oppdatert.",
+    "updated": "Salmebøkene er oppdatert.",
+    "chorus": "Refreng",
+    "chorusNumber": "Refreng {label}",
+    "verse": "Vers {label}",
+    "times": "×{n}",
+    "loadFailed": "Salmebøkene kunne ikke åpnes.",
+    "reader": {
+      "smaller": "Mindre tekst",
+      "larger": "Større tekst",
+      "display": "Visning",
+      "textSize": "Tekststørrelse",
+      "typeface": "Skrift",
+      "typefaceAuto": "Auto",
+      "typefaceSans": "Moderne",
+      "typefaceSerif": "Klassisk",
+      "typefaceAutoHelp": "Klassisk når teksten er stor",
+      "background": "Bakgrunn",
+      "themeAuto": "Auto",
+      "themeLight": "Lys",
+      "themeSepia": "Sepia",
+      "themeDark": "Mørk",
+      "repeatChorus": "Gjenta refrenget etter hvert vers",
+      "keepScreenOn": "Hold skjermen på",
+      "addFavorite": "Legg til i favoritter",
+      "removeFavorite": "Fjern fra favoritter",
+      "favoriteAdded": "Lagt til i favoritter",
+      "favoriteRemoved": "Fjernet fra favoritter",
+      "more": "Flere valg",
+      "copy": "Kopier teksten",
+      "copied": "Teksten er kopiert",
+      "project": "Projeksjonsmodus",
+      "pinchHint": "Knip på skjermen for å gjøre teksten større eller mindre.",
+      "notFound": "Denne salmen er ikke lenger i boken.",
+      "share": "Del teksten",
+      "shareLines": "Del et utdrag",
+      "themeBook": "Bok",
+      "previous": "Forrige salme",
+      "next": "Neste salme"
+    },
+    "projection": {
+      "exit": "Forlat projeksjonsmodus",
+      "previous": "Forrige strofe",
+      "next": "Neste strofe",
+      "position": "{current} / {total}",
+      "hint": "Trykk til høyre for å gå videre, til venstre for å gå tilbake."
+    },
+    "pad": {
+      "title": "Gå til salme",
+      "open": "Åpne",
+      "erase": "Slett",
+      "notFound": "Ingen salme nr. {number} i denne boken",
+      "placeholder": "Skriv inn et nummer"
+    },
+    "changeBook": "Bytt salmebok",
+    "random": "Tilfeldig",
+    "lyrics": {
+      "hint": "Trykk på en linje for å legge den til",
+      "chosen(plural, param=n)": {
+        "one": "{n} linje valgt",
+        "other": "{n} linjer valgt"
+      },
+      "share": "Del",
+      "clear": "Fjern utvalget",
+      "image": "Bilde",
+      "text": "Tekst",
+      "color": "Kortfarge",
+      "save": "Lagre",
+      "saved": "Bildet er lagret i bildene dine",
+      "saveDenied": "Gi tilgang til bildene dine for å lagre bildet.",
+      "saveFailed": "Bildet kunne ikke lagres.",
+      "shareImage": "Del bilde",
+      "shareText": "Del tekst",
+      "copy": "Kopier",
+      "reference": "— Salme {number}, {title}"
+    }
+  },
+  "comingSoon": {
+    "badge": "Kommer snart",
+    "backHome": "Tilbake til hjem"
+  },
+  "events": {
+    "title": "Arrangementer",
+    "featured": "Utvalgt",
+    "upcoming": "Kommende",
+    "past": "Tidligere utgaver",
+    "emptyTitle": "Ingen kommende arrangement",
+    "emptyText": "Konferanser og samlinger for hele fellesskapet vises her, med programmet.",
+    "manage": "Administrer arrangementer",
+    "next": "Neste arrangement",
+    "seeAll": "Alle arrangementer",
+    "homeText": "Fellesskapets samlinger, programmet deres og nyheter.",
+    "today": "I dag",
+    "tomorrow": "I morgen",
+    "inDays(plural, param=n)": {
+      "one": "Om {n} dag",
+      "other": "Om {n} dager"
+    },
+    "daysLeft(plural, param=n)": {
+      "one": "{n} dag",
+      "other": "{n} dager"
+    },
+    "onNow": "Pågår nå",
+    "over": "Avsluttet",
+    "cancelled": "Avlyst",
+    "draft": "Utkast",
+    "registered": "Påmeldt",
+    "stateOpen": "Påmelding åpen",
+    "stateClosed": "Påmelding stengt",
+    "stateFull": "Fullt",
+    "registrations(plural, param=n)": {
+      "zero": "Bli den første som melder seg på",
+      "one": "{count} påmeldt",
+      "other": "{count} påmeldte"
+    },
+    "people(plural, param=n)": {
+      "one": "{count} person",
+      "other": "{count} personer"
+    },
+    "placesLeft(plural, param=n)": {
+      "zero": "ingen plasser igjen",
+      "one": "{count} plass igjen",
+      "other": "{count} plasser igjen"
+    },
+    "oneDay": "Fra {start} til {end}",
+    "severalDays": "Åpner {startDay} kl. {start}, stenger {endDay} kl. {end}",
+    "venueTime": "Tid i {place}",
+    "addToCalendar": "Legg til i kalenderen",
+    "share": "Del",
+    "directions": "Veibeskrivelse",
+    "viewPoster": "Se plakaten",
+    "tabs": {
+      "program": "Program",
+      "news": "Nyheter",
+      "info": "Info",
+      "photos": "Bilder"
+    },
+    "noProgram": "Programmet publiseres snart.",
+    "noNews": "Ingen nyheter om dette arrangementet ennå.",
+    "pinned": "Festet",
+    "now": "Pågår nå",
+    "hymn": "Salme {number}",
+    "about": "Om",
+    "fees": "Pris",
+    "deadline": "Påmelding til {date}",
+    "contact": "Kontakt",
+    "call": "Ring {name}",
+    "otherEditions": "Andre utgaver",
+    "cancelledBanner": "Dette arrangementet er avlyst.",
+    "calendarFailed": "Kunne ikke åpne telefonens kalender.",
+    "linkFailed": "Kunne ikke åpne denne lenken.",
+    "shareText": "{title}\n{dates} · {place}\nMeld deg på i CMFI Connect-appen.",
+    "full": "Det er ingen plasser igjen på dette arrangementet.",
+    "closed": "Påmeldingen til dette arrangementet er stengt.",
+    "register": {
+      "cta": "Jeg kommer",
+      "title": "Jeg kommer",
+      "people": "Hvor mange er dere?",
+      "peopleHint": "Deg selv medregnet, med familien eller gruppen din.",
+      "less": "En person mindre",
+      "more": "En person mer",
+      "lodging": "Jeg trenger overnatting",
+      "lodgingHint": "Arrangørene planlegger sengene.",
+      "departure": "Avreiseby",
+      "departureHint": "F.eks. Douala",
+      "confirm": "Bekreft påmeldingen min",
+      "update": "Oppdater",
+      "cancel": "Avmeld meg",
+      "done": "Ferdig, du er påmeldt! Vi minner deg på det dagen før.",
+      "updated": "Påmeldingen din er oppdatert.",
+      "cancelled": "Påmeldingen din er avbestilt.",
+      "edit": "Endre",
+      "youAre": "Du er påmeldt",
+      "cancelTitle": "Avmelde deg?",
+      "cancelText": "Plassen din går til noen andre.",
+      "keep": "Behold plassen min",
+      "lodgingShort": "overnatting",
+      "youAreHint": "Vi venter deg!"
+    },
+    "reminder": {
+      "channel": "Arrangementspåminnelser",
+      "tomorrow": "I morgen: {title}",
+      "soon": "Om 1 time: {title}"
+    },
+    "admin": {
+      "title": "Administrer arrangementer",
+      "create": "Opprett et arrangement",
+      "edit": "Rediger arrangementet",
+      "empty": "Ingen arrangementer ennå. Opprett det første!",
+      "poster": "Plakat",
+      "posterAdd": "Velg en plakat",
+      "posterChange": "Bytt plakat",
+      "posterRemove": "Fjern plakaten",
+      "posterHint": "Stående 4:5 anbefales (1080 × 1350), JPEG eller PNG.",
+      "uploading": "Sender bildet …",
+      "general": "Arrangementet",
+      "titleField": "Tittel",
+      "titleHint": "F.eks. Årskonferansen 2026",
+      "titleRequired": "Gi arrangementet en tittel.",
+      "theme": "Tema",
+      "themeHint": "F.eks. Å vandre i Ånden",
+      "verse": "Temavers",
+      "description": "Presentasjon",
+      "when": "Datoer",
+      "starts": "Start",
+      "ends": "Slutt",
+      "endsBeforeStart": "Slutten må komme etter starten.",
+      "timeZone": "Tidspunktene gjelder stedet ({zone}).",
+      "where": "Sted",
+      "venue": "Sted",
+      "venueHint": "F.eks. Konferansesenteret i Mvolyé",
+      "address": "Adresse",
+      "city": "By",
+      "country": "Land",
+      "mapsUrl": "Google Maps-lenke",
+      "registration": "Påmelding",
+      "registrationOpen": "Påmelding åpen",
+      "deadline": "Frist",
+      "noDeadline": "Ingen frist",
+      "capacity": "Plasser",
+      "capacityHint": "Tomt: ingen grense",
+      "asksLodging": "Spør hvem som trenger overnatting",
+      "asksDeparture": "Spør om avreiseby",
+      "fees": "Pris",
+      "feesHint": "F.eks. Gratis inngang. Måltider: 2 000 FCFA per dag.",
+      "contact": "Kontakt",
+      "contactName": "Navn på kontaktperson",
+      "contactPhone": "Telefon til kontaktperson",
+      "visibility": "Synlighet",
+      "statusDraft": "Utkast",
+      "statusDraftHint": "Bare administratorene ser det",
+      "statusPublished": "Publisert",
+      "statusPublishedHint": "Hele fellesskapet ser det",
+      "statusCancelled": "Avlyst",
+      "statusCancelledHint": "Vises som avlyst, ingen påmelding",
+      "saved": "Arrangementet er lagret.",
+      "menu": "Administrer",
+      "program": "Program",
+      "registrants": "Påmeldte",
+      "post": "Publiser nyhet",
+      "photos": "Legg til bilder",
+      "nextEdition": "Forbered neste utgave",
+      "delete": "Slett arrangementet",
+      "deleteTitle": "Slette dette arrangementet?",
+      "deleteText": "Påmeldingene, nyhetene og bildene slettes også.",
+      "deleteConfirm": "Slett",
+      "deleted": "Arrangementet er slettet.",
+      "nextEditionTitle": "Forberede neste utgave?",
+      "nextEditionText": "Et utkast opprettes ett år senere, med samme sted og program. Du kan justere alt før du publiserer det.",
+      "nextEditionConfirm": "Forbered",
+      "nextEditionDone": "Neste utgave er klar som utkast.",
+      "programEmpty": "Legg til øyeblikkene i arrangementet: velkomst, gudstjenester, undervisning, bønnenatt …",
+      "addSession": "Legg til et øyeblikk",
+      "editSession": "Rediger dette øyeblikket",
+      "sessionTitle": "Tittel",
+      "sessionTitleHint": "F.eks. Åpningsgudstjeneste",
+      "speaker": "Taler",
+      "place": "Rom",
+      "day": "Dag",
+      "from": "Fra",
+      "to": "Til",
+      "hymns": "Salmer",
+      "hymnsHint": "Numre, f.eks. 12, 45",
+      "removeSession": "Fjern",
+      "saveProgram": "Lagre programmet",
+      "programSaved": "Programmet er lagret.",
+      "registrantsEmpty": "Ingen har meldt seg på ennå.",
+      "totalRegistrations": "Påmeldinger",
+      "totalPeople": "Personer",
+      "totalLodging": "Å innkvartere",
+      "byCity": "Etter avreiseby",
+      "list": "Liste",
+      "exportCsv": "Eksporter listen (CSV)",
+      "csvHeader": "Navn,Brukernavn,Telefon,Kirke,Menighet,Personer,Overnatting,Avreiseby,Påmeldt den",
+      "yes": "ja",
+      "no": "nei",
+      "postBody": "Melding",
+      "postBodyHint": "F.eks. Påmeldingen er åpen!",
+      "postImage": "Legg til et bilde",
+      "postPinned": "Fest øverst",
+      "postSend": "Publiser",
+      "postDone": "Nyheten er publisert.",
+      "postDelete": "Slett denne nyheten",
+      "postDeleted": "Nyheten er slettet.",
+      "photosAdded(plural, param=n)": {
+        "one": "{n} bilde lagt til.",
+        "other": "{n} bilder lagt til."
+      },
+      "photosSending": "Sender bildene ({done}/{total}) …",
+      "photoDelete": "Slett dette bildet",
+      "photoDeleted": "Bildet er slettet.",
+      "confirmDelete": "Slett",
+      "price": "Pris per person (FCFA)",
+      "priceHint": "Tomt: gratis. Betales med mobilpenger ved påmelding."
+    },
+    "upcomingCount(plural, param=n)": {
+      "one": "{n} kommende arrangement",
+      "other": "{n} kommende arrangementer"
+    },
+    "slide": "Arrangement {current} av {total}",
+    "pay": {
+      "title": "Betaling med mobilpenger",
+      "perPerson": "{price} per person",
+      "total": "Totalt å betale",
+      "phone": "Mobilpengenummer",
+      "phoneHint": "+237 6 70 00 00 00",
+      "phoneHelp": "Med landskode. Betalingsforespørselen kommer til denne telefonen.",
+      "operator": "Operatør",
+      "pay": "Betal {amount}",
+      "waitingTitle": "Bekreft på telefonen din",
+      "waitingText": "En forespørsel på {amount} kommer til telefonen din. Skriv inn PIN-koden for mobilpenger for å godkjenne den.",
+      "waitingSlow": "Venter fortsatt. Påmeldingen din bekreftes så snart betalingen kommer inn, selv om du lukker dette vinduet.",
+      "close": "Lukk",
+      "retry": "Prøv igjen",
+      "done": "Betalingen er mottatt: du er påmeldt!",
+      "failedTitle": "Betalingen gikk ikke gjennom",
+      "paidNote": "Påmeldingen er betalt. Kontakt arrangørene for å avmelde deg: de refunderer deg.",
+      "peopleLocked": "Antall personer det er betalt for, kan ikke lenger endres.",
+      "failures": {
+        "insufficientBalance": "Denne mobilpengekontoen har ikke nok saldo.",
+        "payerNotFound": "Dette nummeret har ingen mobilpengekonto hos denne operatøren.",
+        "limitReached": "Denne mobilpengekontoen har nådd grensen sin.",
+        "notApproved": "Betalingen ble ikke godkjent: PIN-koden ble ikke skrevet inn eller ble avvist.",
+        "unavailable": "Operatøren er utilgjengelig akkurat nå. Prøv igjen senere.",
+        "generic": "Betalingen mislyktes. Prøv igjen, eller bruk et annet nummer.",
+        "sandbox": "I testmodus godtas bare testnumre: bruk for eksempel 6 53 45 67 89."
+      },
+      "later": "Jeg betaler senere",
+      "toPay": "Å betale: {amount}",
+      "payNow": "Betal",
+      "unavailable": "Betaling med mobilpenger er ikke tilgjengelig ennå: meld deg på nå, du kan betale senere.",
+      "laterDone": "Du er påmeldt! Husk å betale {amount} før arrangementet.",
+      "paidShort": "betalt",
+      "how": "Hvordan vil du betale?",
+      "methodMobile": "Mobilpenger",
+      "methodCard": "Bankkort",
+      "cardNote": "Du betaler på en sikker betalingsside (Visa, Mastercard).",
+      "payCard": "Betal {amount} med kort",
+      "waitingCardTitle": "Fullfør betalingen på den sikre siden",
+      "waitingCardText": "Skriv inn kortet ditt på den sikre betalingssiden. Påmeldingen din bekreftes her så snart betalingen kommer inn.",
+      "reopen": "Åpne betalingssiden igjen"
+    }
+  },
+  "notifications": {
+    "title": "Varsler",
+    "channel": "Kunngjøringer fra fellesskapet",
+    "empty": "Ingen varsler ennå",
+    "emptyHint": "Kunngjøringer fra fellesskapet kommer hit.",
+    "unreadLabel": "Ulest: {title}",
+    "documents(plural, param=n)": {
+      "one": "{n} PDF-dokument",
+      "other": "{n} PDF-dokumenter"
+    },
+    "unread(plural, param=n)": {
+      "one": "{n} ulest",
+      "other": "{n} uleste"
+    },
+    "image": "Bilde {n}",
+    "document": "PDF-dokument",
+    "documentSize": "{kb} KB"
+  },
+  "premium": {
+    "name": "CMFI Connect Premium",
+    "pill": "Premium",
+    "subtitle": "Gå lenger i vandringen din med Gud, og støtt arbeidet.",
+    "widgetTitle": "Widgeten på startskjermen",
+    "widgetText": "Dagens rapport og målene dine på startskjermen, uten å åpne appen.",
+    "statsTitle": "Målene dine gjennom året",
+    "statsText": "Året ditt i tilbakeblikk og hvordan målene dine vokser, uke etter uke.",
+    "itemsTitle": "Ubegrenset antall punkter",
+    "itemsText": "Opprett så mange personlige punkter du vil i rapporten din.",
+    "supportTitle": "Du støtter arbeidet",
+    "supportText": "Støtten din holder appen og de nye funksjonene i gang for hele fellesskapet.",
+    "annual": "Årlig",
+    "lifetime": "For livet",
+    "monthly": "Månedlig",
+    "perYear": "{price} / år",
+    "once": "{price} én gang",
+    "perMonth": "{price} / måned",
+    "annualPerMonth": "det vil si {price} i måneden",
+    "best": "Best verdi",
+    "trialDays(plural, param=n)": {
+      "one": "{n} dags gratis prøveperiode",
+      "other": "{n} dagers gratis prøveperiode"
+    },
+    "trialMonths(plural, param=n)": {
+      "one": "{n} måneds gratis prøveperiode",
+      "other": "{n} måneders gratis prøveperiode"
+    },
+    "subscribe": "Abonner",
+    "startTrial": "Start den gratis prøveperioden",
+    "restore": "Gjenopprett kjøp",
+    "restored": "Premium er tilbake på denne telefonen",
+    "nothingToRestore": "Ingen Premium-kjøp for denne kontoen",
+    "thanks": "Takk! Premium er slått på.",
+    "failed": "Kjøpet gikk ikke gjennom. Prøv igjen om litt.",
+    "pending": "Kjøpet ditt venter på godkjenning. Premium åpnes så snart det er godtatt.",
+    "renews": "Abonnementet fornyes automatisk. Du kan si det opp når som helst i innstillingene for {store}-kontoen din.",
+    "terms": "Vilkår for bruk",
+    "trialThen": "{trial}, deretter {price}",
+    "savePercent": "−{percent}",
+    "choose": "Velg abonnementet ditt",
+    "cancelAnytime": "Ingen binding, si opp når som helst",
+    "restoreShort": "Gjenopprett",
+    "semiannual": "6 måneder",
+    "perSemester": "{price} / 6 måneder",
+    "buyLifetime": "Kjøp for livet",
+    "lifetimeNote": "For livet: én enkelt betaling, intet abonnement, ingenting fornyes.",
+    "manage": "Administrer abonnementet mitt",
+    "manageFailed": "Administrasjon av abonnementet åpnes ikke. Prøv igjen senere.",
+    "unavailable": "Tilbudene er ikke tilgjengelige akkurat nå.",
+    "privacy": "Personvern",
+    "activeTitle": "Du har Premium",
+    "activeText": "Takk for at du støtter CMFI Connect! Widgeten, året ditt, tilbakeblikket, undervisning uten nett og ubegrenset antall punkter er åpnet.",
+    "staffText": "Premium er gitt deg som medlem av CMFI Connect-teamet.",
+    "moreSubtitle": "Widget, året ditt, undervisning uten nett, ubegrenset antall punkter",
+    "become": "Bli Premium",
+    "moreActive": "Aktiv",
+    "unlock": "Lås opp med Premium",
+    "termsShort": "Vilkår",
+    "crown": "Premium-medlem",
+    "offlineTitle": "Undervisning uten nett",
+    "offlineText": "Last ned budskapene og lytt hvor som helst, selv uten forbindelse.",
+    "yearTitle": "«Året ditt med Gud»",
+    "yearText": "Historien om året ditt: trofastheten din, bønnetiden din, høydepunktene dine, til å ta vare på og dele.",
+    "freeForAll": "Bibelen, bønn, retretter, rapporten og salmene forblir gratis for alle.",
+    "includes": "Med Premium",
+    "end": {
+      "channel": "Slutten på Premium",
+      "weekTitle": "Premium utløper snart",
+      "weekBody": "7 dager igjen, til {date}. Forleng det for å beholde året ditt og widgeten din.",
+      "dayTitle": "Premium utløper i morgen",
+      "dayBody": "Forleng det nå, så mister du ingenting: den nye perioden legges til på slutten.",
+      "renewTitle": "Premium fornyes snart",
+      "renewBody": "Den {date} kommer en betalingsforespørsel til telefonen din: godkjenn den med PIN-koden din for å fortsette."
+    },
+    "nudge": {
+      "title": "Hold oversikt over vandringen din",
+      "text": "Året ditt med Gud, hvordan målene dine utvikler seg og widgeten på startskjermen.",
+      "action": "Oppdag Premium",
+      "close": "Skjul"
+    },
+    "preview": "Forhåndsvisning av målene dine med Premium",
+    "renewal": {
+      "line": "Automatisk fornyelse: neste betalingsforespørsel {date}, til {phone}.",
+      "stop": "Stopp fornyelsen",
+      "stopTitle": "Stoppe fornyelsen?",
+      "stopText": "Det sendes ikke flere betalingsforespørsler. Premium fortsetter til perioden er over.",
+      "stopConfirm": "Stopp",
+      "stopped": "Automatisk fornyelse er stoppet."
+    },
+    "devCancel": "Avbryt abonnementet (dev)",
+    "devCancelTitle": "Avbryt abonnementet",
+    "devCancelText": "Premium kjøpt i butikken (Test Store) glemmes på denne telefonen, for å teste et nytt kjøp. Premium fra nettstedet eller gitt til teamet endres ikke.",
+    "devCancelDone": "Abonnementet er avbrutt (dev)",
+    "exportTitle": "Eksporter og importer rapporten din",
+    "exportText": "Per uke eller per måned, som PDF eller Excel.",
+    "welcome": {
+      "titleBefore": "Gå lenger i ",
+      "titleMarked": "vandringen",
+      "titleAfter": " din med Gud",
+      "freeMonths(plural, param=n)": {
+        "one": "Den første måneden er gratis",
+        "other": "De første {n} månedene er gratis"
+      },
+      "freeDays(plural, param=n)": {
+        "one": "Den første dagen er gratis",
+        "other": "De første {n} dagene er gratis"
+      },
+      "monthsTag(plural, param=n)": {
+        "one": "{n} måned gratis",
+        "other": "{n} måneder gratis"
+      },
+      "daysTag(plural, param=n)": {
+        "one": "{n} dag gratis",
+        "other": "{n} dager gratis"
+      },
+      "monthlyLine": "{price} i måneden, ingen binding",
+      "annualLine": "{price} i året, bare {perMonth} i måneden",
+      "subscribeAt": "Abonner · {price}",
+      "later": "Kanskje senere",
+      "yearText": "Trofastheten og høydepunktene dine, til å ta vare på.",
+      "statsText": "Hvordan de vokser, uke etter uke.",
+      "offlineText": "Lytt til budskapene hvor som helst.",
+      "supportText": "Appen lever og vokser for hele fellesskapet."
+    }
+  },
+  "homeWidget": {
+    "title": "I dag",
+    "done": "Ferdig",
+    "todo": "Å fylle ut",
+    "open": "Fyll ut",
+    "locked": "Slå på widgeten med Premium",
+    "signedOut": "Logg inn i appen"
+  },
+  "ministry": {
+    "title": "Vår tjeneste",
+    "tagline": "Til jordens ender",
+    "count(plural, param=n)": {
+      "one": "{n} nasjon",
+      "other": "{n} nasjoner"
+    },
+    "fromYaounde": "Fra Yaoundé går evangeliet fra nasjon til nasjon.",
+    "dragHint": "Drei globusen med fingeren, trykk på en nasjon.",
+    "globeLabel(plural, param=n)": {
+      "one": "Globus: {n} nasjon der arbeidet er til stede. Listen under viser den.",
+      "other": "Globus: {n} nasjoner der arbeidet er til stede. Listen under viser dem alle."
+    },
+    "voyage": "Reise",
+    "pause": "Pause",
+    "previous": "Forrige nasjon",
+    "next": "Neste nasjon",
+    "number": "Nasjon nr. {n}",
+    "since": "Siden {year}",
+    "pray": "Be",
+    "prayTitle": "Be for {country}",
+    "prayThanks": "Takk Gud for hans verk i {country}.",
+    "prayAssemblies": "Be for menighetene i {country} og lederne deres.",
+    "prayUnreached": "Be om at de som ennå ikke har kommet til tro i {country}, møter Jesus.",
+    "purpose": "Vårt formål",
+    "nations": "Nasjonene",
+    "search": "Søk etter en nasjon",
+    "none": "Ingen nasjon samsvarer",
+    "homeText(plural, param=n)": {
+      "one": "Til stede i {n} nasjon",
+      "other": "Til stede i {n} nasjoner"
+    },
+    "nationsSubtitle": "Globusen og reisen fra nasjon til nasjon",
+    "purposeSubtitle": "Våre tre mål",
+    "missionaries": "Våre misjonærer",
+    "missionariesSubtitle": "De Herren sender til nasjonene",
+    "heroes": "Våre helter",
+    "heroesSubtitle": "De hvis tro inspirerer oss",
+    "founder": "Vår grunnlegger",
+    "founderSubtitle": "Prof. Zacharias Tanee Fomum",
+    "leader": "Vår leder",
+    "leaderSubtitle": "Theodore Andoseh",
+    "missionariesEmpty": "Portretter av misjonærene våre kommer snart.",
+    "heroesEmpty": "Portretter av heltene våre kommer snart.",
+    "personGone": "Dette portrettet er ikke lenger tilgjengelig.",
+    "photoOf": "Bilde av {name}",
+    "keyDates": "Viktige datoer",
+    "life": "Hans liv",
+    "story": "Deres historie",
+    "goalOf": "VÅRT MÅL · {n}/{total}",
+    "previousGoal": "Forrige mål",
+    "nextGoal": "Neste mål",
+    "media(map)": {
+      "books": "Bøker",
+      "tracts": "Traktater",
+      "magazines": "Blader",
+      "cds": "CD-er",
+      "dvds": "DVD-er",
+      "radio": "Radio",
+      "tv": "TV",
+      "internet": "Internett"
+    },
+    "goals": {
+      "crusade": {
+        "title": "Evangelisk korstog for hver skapning",
+        "text": "Å forkynne evangeliet for alle som kommer til å leve i vår generasjon, slik at 10 milliarder mennesker nås med evangeliet forkynt i Den hellige ånds kraft, ved hjelp av alle kommunikasjonsmidler (bøkene, traktatene, bladene, CD-ene, DVD-ene, radioen, TV-en og Internett vårt) på den mest hastende måten som er mulig.",
+        "reached": "mennesker nådd med evangeliet"
+      },
+      "disciples": {
+        "title": "Å gjøre disipler",
+        "text": "Å føre 1 milliard mennesker i 250 nasjoner til å kjenne Jesus Kristus som Herre og frelser, gjøre dem til disipler som lyder ham i alle ting, og organisere dem i 25 millioner husmenigheter innen år 2065.",
+        "people": "disipler",
+        "nations": "nasjoner",
+        "churches": "husmenigheter",
+        "by": "innen {year}"
+      },
+      "revival": {
+        "title": "Å fremskynde vekkelsen over hele verden",
+        "text": "Å samarbeide med Gud gjennom faste og forbønn for den verdensomspennende vekkelsen som skal rive i stykker himmelen, ryste jorden og herliggjøre Kristus i vår generasjon, for å fremskynde vår Herre Jesu Kristi nært forestående gjenkomst fra himmelen for å møte sin ferdig forberedte brud.",
+        "fasting": "Faste",
+        "intercession": "Forbønn",
+        "pray": "Be nå"
+      }
+    },
+    "lives": {
+      "founder": {
+        "name": "Prof. Zacharias Tanee Fomum",
+        "line": "1945 – 2009 · Grunnlegger av CMFI",
+        "facts": [
+          "CMFI grunnlagt",
+          "bøker skrevet",
+          "nasjoner besøkt"
+        ],
+        "dates": [
+          "Født 20. juni i Kamerun, i en presbyteriansk familie.",
+          "Gir livet sitt til Jesus Kristus 13. juni, gjennom en traktat.",
+          "Overgir seg helt til Herren 1. oktober, i Sierra Leone.",
+          "Fylt av Den hellige ånd 24. oktober, etter sju dager med bønn.",
+          "Grunnlegger CMFI i Yaoundé 12. mai.",
+          "Tildelt doktorgraden Doctor of Science av Durham University.",
+          "Går hjem til Herren 14. mars."
+        ],
+        "story": [
+          "Zacharias Tanee Fomum ble født 20. juni 1945 i Kamerun, i en presbyteriansk familie fra Batibo, i nordvest. Allerede som skolegutt ga han livet sitt til Jesus Kristus 13. juni 1956, gjennom en traktat med tittelen «Noen døde for deg».",
+          "Som student ved Fourah Bay College i Sierra Leone overgav han seg uforbeholdent til Herren og hans tjeneste 1. oktober 1966. 24. oktober 1970, etter sju dager med bønn og faste, ble han fylt av Den hellige ånd. Fra da av var bønnen sentrum i livet hans.",
+          "Med doktorgrad i organisk kjemi fra Makerere University i Uganda underviste han ved Universitetet i Yaoundé, der han ble professor. Han veiledet rundt hundre avhandlinger, og i 2005 tildelte Durham University i Storbritannia ham Doctor of Science for hele hans samlede arbeid.",
+          "12. mai 1975 grunnla han i Yaoundé Christian Missionary Fellowship International: en bevegelse for å vinne sjeler, gjøre disipler, plante menigheter og sende ut misjonærer. Han foretok mer enn 700 misjonsreiser i Kamerun og mer enn 500 til over 70 nasjoner, på seks kontinenter.",
+          "Han brukte lange timer alene med Gud hver dag, ledet mange bønnekorstog, beleiringer og vandringer, og fastet ofte. Han skrev mer enn 150 bøker om bønn, faste, helliggjørelse, disippelgjøring og misjon, lest på mange språk.",
+          "Sammen med kona, Prisca Zei Fomum, som tjente blant barn, fikk han sju barn, som alle er engasjert i evangeliets arbeid. Sammen levde de enkelt, for å gi den største delen av inntekten sin til evangeliet.",
+          "Han gikk hjem til Herren 14. mars 2009 og ble gravlagt i Yaoundé 21. mars. Arbeidet han grunnla, fortsetter blant nasjonene."
+        ]
+      },
+      "leader": {
+        "name": "Theodore Andoseh",
+        "line": "Leder av CMFI siden 2009",
+        "facts": [
+          "menigheter plantet",
+          "år i Nigeria",
+          "som leder av CMFI"
+        ],
+        "dates": [
+          "Gir livet sitt til Jesus Kristus under prof. Fomums forkynnelse.",
+          "Innviet som biskop i Yaoundé.",
+          "Sendt som misjonær til Nigeria sammen med kona, Adela.",
+          "Overtar ledelsen av CMFI.",
+          "Bringer budskapene fra den tredje verdenskonvensjonen til medlemmer fra 93 nasjoner."
+        ],
+        "story": [
+          "Theodore Andoseh ga livet sitt til Jesus Kristus i 1978 mens han lyttet til forkynnelsen til prof. Zacharias Tanee Fomum, som ble hans åndelige far og opplærte ham som disippel.",
+          "Først tjente han ved hans side: som laboratorieassistent ved Universitetet i Yaoundé, deretter som hans personlige assistent og privatsekretær. I de årene ga han ut den første vekkelsestraktaten, «Gud taler til mannen som vil høre», og startet den første bønnekjeden i Yaoundé.",
+          "Som nasjonal misjonær plantet han mer enn femti menigheter i Kamerun. Han ble innviet som biskop i Yaoundé i 1989.",
+          "I 1994 reiste han som misjonær til Nigeria sammen med kona, Adela. De tjente der i fjorten år.",
+          "Siden 2009, da prof. Fomum gikk hjem til Herren, har han ledet CMFI blant nasjonene. I desember 2019, i Koume nær Bertoua, brakte han budskapene fra den tredje verdenskonvensjonen til medlemmer fra 93 nasjoner. Han er også forfatter av flere bøker om å tjene Gud og bygge opp kirken."
+        ]
+      }
+    }
+  },
+  "prayer": {
+    "presence": {
+      "anyToday(plural, param=n)": {
+        "one": "{n} bror eller søster har allerede bedt i dag",
+        "other": "{n} brødre og søstre har allerede bedt i dag"
+      },
+      "today(plural, param=n)": {
+        "one": "{n} bror eller søster har allerede bedt denne retretten i dag",
+        "other": "{n} brødre og søstre har allerede bedt denne retretten i dag"
+      },
+      "reminder(plural, param=n)": {
+        "one": "Hver dag ber omtrent {n} bror eller søster {when}.",
+        "other": "Hver dag ber omtrent {n} brødre og søstre {when}."
+      },
+      "when(map)": {
+        "morning": "om morgenen",
+        "noon": "ved middagstid",
+        "evening": "om kvelden",
+        "night": "om natten"
+      }
+    },
+    "moments(map)": {
+      "morning": "Morgen",
+      "noon": "Middag",
+      "evening": "Kveld",
+      "night": "Natt"
+    },
+    "retreatOf(map)": {
+      "morning": "Morgenretrett",
+      "noon": "Middagsretrett",
+      "evening": "Kveldsretrett",
+      "night": "Nattretrett"
+    },
+    "hero": {
+      "now": "{retreat} · nå",
+      "title": "15 minutter\nmed Herren",
+      "preview(map)": {
+        "morning": "Takk Gud, vigsle dagen din, arbeidet ditt, familien din …",
+        "noon": "Menigheten din, lederne dine, 5 personer fra listen din, nasjonene …",
+        "evening": "Bønnelivet ditt, tjenesten din, medarbeiderne dine …",
+        "night": "De syke, evangeliet blant nasjonene, beskyttelse for natten …"
+      },
+      "meta": "15 punkter · 1 min hver",
+      "start": "Start",
+      "allDone": "Alle 4 retrettene i dag er gjennomført. Måtte Gud svare!",
+      "doneNow": "{retreat} gjennomført. Neste: {next}"
+    },
+    "today": {
+      "toPray": "Å be for",
+      "week(plural, param=n)": {
+        "zero": "Ingen retrett denne uken",
+        "one": "{n} retrett denne uken",
+        "other": "{n} retretter denne uken"
+      }
+    },
+    "routine": {
+      "title": "Din daglige rutine",
+      "count": "{done} av 4",
+      "days(plural, param=n)": {
+        "one": "{n} dag av 7",
+        "other": "{n} dager av 7"
+      },
+      "week": "{time} denne uken",
+      "done": "Ferdig · 15 min",
+      "now": "Nå · 15 min",
+      "next": "Neste · 15 min",
+      "reminder": "Påminnelse kl. {time}",
+      "later(map)": {
+        "morning": "Om morgenen · 15 min",
+        "noon": "Ved middagstid · 15 min",
+        "evening": "Om kvelden · 15 min",
+        "night": "Om natten · 15 min"
+      }
+    },
+    "together": "Ber sammen",
+    "reminders": {
+      "title": "Retrettpåminnelser",
+      "intro": "En påminnelse ved tidspunktet for hver retrett, bare hvis den ikke er gjennomført ennå.",
+      "off": "Av",
+      "channel": "Bønneretretter",
+      "body": "15 minutter med Herren."
+    },
+    "retreat": {
+      "title": "Retretter på 15 minutter",
+      "hours(map)": {
+        "morning": "Når du våkner",
+        "noon": "Mellom kl. 12 og 14",
+        "evening": "Seint på ettermiddagen",
+        "night": "Før du legger deg"
+      },
+      "reminderAt": "påminnelse kl. {time}",
+      "intro": "15 punkter, ett minutt hver, med myk musikk hvis du vil.",
+      "done": "Gjennomført i dag",
+      "start": "Start · 15 min",
+      "selfPaced": "Les i mitt eget tempo, uten tidtaker",
+      "hints": {
+        "assembly": "Menigheten din: {name}",
+        "assemblyMissing": "Legg til menigheten din i profilen din",
+        "authorities": "Dine ledere: {names}",
+        "authoritiesMissing": "Legg til dine åndelige ledere under Mer",
+        "list": "Mine lister · {list}",
+        "listEmpty": "Listen din «{list}» er tom: legg til navn",
+        "nation": "I dag: {name}",
+        "myCountry": "Landet ditt: {name}",
+        "hymn": "Åpne salmene"
+      }
+    },
+    "session": {
+      "point": "Punkt {n} av 15",
+      "remaining": "igjen",
+      "paused": "på pause",
+      "inYourList": "I listen din · {list}",
+      "tomorrow": "I morgen kommer de neste.",
+      "footer": "Skjermen forblir på · ett minutt per punkt",
+      "previous": "Forrige punkt",
+      "next": "Neste punkt",
+      "pause": "Pause",
+      "resume": "Fortsett",
+      "finish": "Avslutt retretten",
+      "quitTitle": "Avbryte retretten?",
+      "quitText": "Den teller ikke med i dagen din.",
+      "quit": "Avbryt",
+      "keepPraying": "Fortsett å be",
+      "voiceOff": "Les opp",
+      "voiceOn": "Leser opp",
+      "musicOff": "Bakgrunnsmusikk",
+      "musicOn": "Bakgrunnsmusikk på"
+    },
+    "done": {
+      "title": "{retreat} fullført",
+      "text": "15 minutter med Herren.\nHan hørte hver eneste bønn fra deg.",
+      "report": "Lagt til i rapporten din",
+      "reportDetail": "Personlig bønn: +{added} min · {total} min i dag",
+      "undo": "Angre",
+      "undone": "Retretten er fjernet fra dagen din.",
+      "today": "I dag",
+      "count(plural, param=n)": {
+        "one": "{n} retrett av 4",
+        "other": "{n} retretter av 4"
+      },
+      "verse": "«Be uten stans.»",
+      "reference": "1 Tessaloniker 5,17",
+      "finish": "Ferdig",
+      "hymn": "Syng en salme"
+    },
+    "topics": {
+      "title": "Emner fra fellesskapet",
+      "all": "Se alle",
+      "empty": "Ingen emner for øyeblikket. Lederne publiserer de neste her.",
+      "categories(map)": {
+        "church": "Kirken",
+        "nations": "Nasjoner",
+        "sick": "De syke",
+        "event": "Arrangement",
+        "fasting": "Faste",
+        "other": "Emne"
+      },
+      "until": "til {date}",
+      "archive": "Tidligere emner",
+      "archiveEmpty": "Ingen tidligere emner.",
+      "current": "For øyeblikket",
+      "documentSize": "{kb} KB",
+      "download": "Last ned PDF-en",
+      "noDocument": "Ingen PDF",
+      "openDocument": "Åpne PDF-en"
+    },
+    "lists": {
+      "title": "Mine bønnelister",
+      "private": "Bare for deg",
+      "names(map)": {
+        "unbelievers": "Ikke kommet til tro ennå",
+        "believers": "Troende",
+        "backsliders": "Frafalne",
+        "coworkers": "Medarbeidere"
+      },
+      "uses(map)": {
+        "unbelievers": "Middagsretretten ber hver dag for 10 personer fra denne listen (5 + 5), etter tur.",
+        "believers": "Middagsretretten ber hver dag for 5 personer fra denne listen, etter tur.",
+        "backsliders": "Middagsretretten ber hver dag for 5 personer fra denne listen, etter tur.",
+        "coworkers": "Kveldsretretten ber hver dag for 10 av medarbeiderne dine (5 + 5), etter tur."
+      },
+      "privateNote": "Bare du kan se den.",
+      "count(plural, param=n)": {
+        "zero": "Ingen",
+        "one": "{n} person",
+        "other": "{n} personer"
+      },
+      "empty": "Ingen ennå. Legg til menneskene du ber for.",
+      "add": "Legg til en person",
+      "prayedToday": "I dag",
+      "next": "Neste",
+      "answeredTitle(map)": {
+        "unbelievers": "Kom til tro på Herren",
+        "believers": "Bønnesvar",
+        "backsliders": "Vendte tilbake til Herren",
+        "coworkers": "Bønnesvar"
+      },
+      "answeredOn": {
+        "unbelievers": "Kom til tro på Herren {date}",
+        "believers": "Besvart {date}",
+        "backsliders": "Vendte tilbake {date}",
+        "coworkers": "Besvart {date}"
+      },
+      "markAnswered(map)": {
+        "unbelievers": "Kom til tro på Herren!",
+        "believers": "Bønnen er besvart",
+        "backsliders": "Vendte tilbake til Herren!",
+        "coworkers": "Bønnen er besvart"
+      },
+      "answeredToast": "Ære være Gud!",
+      "putBack": "Sett tilbake i listen",
+      "answeredBanner(plural, param=n)": {
+        "one": "{n} bønn besvart denne måneden",
+        "other": "{n} bønner besvart denne måneden"
+      },
+      "lastAnswered": "{name}: {what}",
+      "sheet": {
+        "addTitle": "Legg til en person",
+        "editTitle": "Rediger",
+        "name": "Navn",
+        "namePlaceholder": "Paul M.",
+        "note": "Notat",
+        "notePlaceholder": "Kollega, nabo, fetter …",
+        "list": "Liste",
+        "save": "Lagre",
+        "remove": "Fjern fra listen",
+        "removeTitle": "Fjerne {name}?",
+        "removeText": "Du ber ikke lenger for denne personen i retrettene dine."
+      },
+      "addShort": "Legg til"
+    },
+    "importunity": {
+      "title": "Emner for iherdig bønn",
+      "newTopic": "Nytt emne",
+      "intro": "Et emne du bærer fram for Herren uten å gi opp, helt til svaret kommer. Sett et antall utrop og inviter brødrene og søstrene dine til å be sammen med deg.",
+      "invitedBy": "{name} inviterer deg til å be",
+      "join": "Jeg ber med dere",
+      "decline": "Ikke nå",
+      "joined": "Du ber nå for dette emnet.",
+      "progress": "{total} av {goal}",
+      "total(plural, param=n)": {
+        "one": "{count} utrop",
+        "other": "{count} utrop"
+      },
+      "reached": "Målet er nådd!",
+      "closed": "Lukket",
+      "participants(plural, param=n)": {
+        "one": "{n} ber",
+        "other": "{n} ber"
+      },
+      "mine": "Du: {n}",
+      "tapHint": "Trykk for hvert utrop",
+      "addMany": "Angi manuelt",
+      "addManyTitle": "Hvor mange utrop har du gjort?",
+      "addManyLabel": "Mine utrop",
+      "add": "Legg til",
+      "pending(plural, param=n)": {
+        "one": "{n} venter på å bli sendt",
+        "other": "{n} venter på å bli sendt"
+      },
+      "invite": "Inviter",
+      "members": "Ber",
+      "waiting(plural, param=n)": {
+        "one": "{n} invitasjon venter",
+        "other": "{n} invitasjoner venter"
+      },
+      "edit": "Rediger",
+      "close": "Lukk emnet",
+      "reopen": "Åpne emnet igjen",
+      "delete": "Slett emnet",
+      "deleteTitle": "Slette dette emnet?",
+      "deleteText": "Det forsvinner for alle som ber sammen med deg.",
+      "leave": "Forlat dette emnet",
+      "leaveTitle": "Forlate dette emnet?",
+      "leaveText": "Utropene dine blir værende i totalen.",
+      "form": {
+        "newTitle": "Nytt emne for iherdig bønn",
+        "editTitle": "Rediger emnet",
+        "subject": "Emne",
+        "subjectPlaceholder": "Herre, frels Paul",
+        "description": "Detaljer",
+        "descriptionPlaceholder": "For hvem, hvorfor …",
+        "goal": "Mål",
+        "goalHint": "Antall utrop som skal nås sammen. La stå tomt for å telle uten mål.",
+        "goalPlaceholder": "10 000",
+        "create": "Opprett",
+        "save": "Lagre"
+      },
+      "inviteSheet": {
+        "title": "Inviter til å be",
+        "family": "Min åndelige familie",
+        "familyText(plural, param=n)": {
+          "one": "{name} og disiplene deres: {n} person",
+          "other": "{name} og disiplene deres: {n} personer"
+        },
+        "familyMissing": "Koble til disippelgiveren din under Mine åndelige ledere for å invitere den åndelige familien din.",
+        "byUsername": "Med brukernavn",
+        "usernameLabel": "Brukernavn",
+        "addUsername": "Legg til",
+        "send": "Send invitasjonene",
+        "sent(plural, param=n)": {
+          "zero": "De var allerede invitert.",
+          "one": "{n} invitasjon sendt",
+          "other": "{n} invitasjoner sendt"
+        }
+      },
+      "eyebrow": "Emne for iherdig bønn",
+      "proclaim": "Rop ut",
+      "timer": "Ta tiden på bønnen min",
+      "timeLabel": "Bønnetid for dette emnet",
+      "mineTime": "Du: {n} · {time} bønn",
+      "timerNote": "Tiden legges til «Personlig bønn» i rapporten din.",
+      "minusOne": "Ta bort ett utrop",
+      "set": "Lagre"
+    },
+    "free": {
+      "title": "Personlig bønn",
+      "text": "Ingen retrett: tiden din teller under «Personlig bønn».",
+      "start": "Ta tiden",
+      "running": "Personlig bønn pågår"
+    }
+  },
+  "sending": {
+    "title": "Send til lederne mine",
+    "moreOff": "Av",
+    "intro": "Til det valgte tidspunktet forbereder CMFI Connect rapporten din for perioden. Du trenger bare å sende den til dine åndelige ledere.",
+    "enabled": "Forbered den for meg jevnlig",
+    "rhythm": "Rytme",
+    "weekly": "Hver uke",
+    "biweekly": "Annenhver uke",
+    "monthly": "Hver måned",
+    "day": "Dag",
+    "monthlyDay": "Den 1. i hver måned, for måneden som nettopp er over",
+    "time": "Tidspunkt",
+    "recipients": "Mottakere",
+    "noAuthorities": "Legg først til dine åndelige ledere.",
+    "addAuthorities": "Legg til lederne mine",
+    "viaWhatsApp": "Via WhatsApp",
+    "viaEmail": "Via e-post",
+    "viaBoth": "Via WhatsApp eller e-post",
+    "viaShare": "Via deling",
+    "next": "Neste: {date}",
+    "prepareNow": "Forbered nå",
+    "history": "Sist sendt",
+    "notificationTitle": "Rapporten din er klar",
+    "notificationBody": "Send den til lederne dine med ett trykk.",
+    "channel": "Sending av rapport",
+    "readyTitle": "Rapporten din er klar",
+    "preview": "Forhåndsvisning av meldingen",
+    "greeting": "Hei {name},",
+    "whatsApp": "WhatsApp",
+    "email": "E-post",
+    "sharePdf": "Del PDF-en",
+    "shareText": "Del teksten",
+    "sent": "Sendt",
+    "shared": "Delt",
+    "noRecipients": "Velg mottakerne dine i innstillingene, eller del PDF-en.",
+    "settings": "Innstillinger",
+    "permissionDenied": "Tillat varsler for å få beskjed til rett tid.",
+    "inApp": "Send i appen",
+    "viaApp": "I appen",
+    "inAppSent": "Sendt til {name} i appen",
+    "inAppUnavailable": "{name} kan ikke motta den i appen for øyeblikket.",
+    "inAppHistory": "Sendt i appen",
+    "replied": "Besvart",
+    "seen": "Lest",
+    "formerAuthority": "Tidligere leder",
+    "theirReply": "«{text}»"
+  },
+  "streak": {
+    "title(plural, param=n)": {
+      "one": "{n} dag på rad!",
+      "other": "{n} dager på rad!"
+    },
+    "cardDays(plural, param=n)": {
+      "one": "dag med Gud",
+      "other": "dager med Gud"
+    },
+    "lines": {
+      "week": "En hel uke med Herren, dag etter dag. Bra jobbet, fortsett!",
+      "month": "En måned med trofasthet! Det du sår hver dag, bærer frukt.",
+      "hundred": "Hundre dager med Gud! Utholdenheten din er et vakkert vitnesbyrd.",
+      "year": "Et helt år med Gud! Ære være ham for trofastheten din."
+    },
+    "share": "Del",
+    "close": "Fortsett"
+  },
+  "shortcuts": {
+    "today": "Fyll ut rapporten min",
+    "hymns": "Salmer",
+    "retreat": "Retretten akkurat nå"
+  },
+  "blocking": {
+    "report": "Rapporter",
+    "block": "Blokker {name}",
+    "blockTitle": "Blokkere {name}?",
+    "blockText": "Du mottar ikke lenger invitasjoner fra {name}. Denne invitasjonen fjernes.",
+    "blockAction": "Blokker",
+    "blocked": "{name} kan ikke lenger invitere deg.",
+    "reportTitle": "Rapporter denne invitasjonen",
+    "reportText": "Fortell oss hva som er galt: lederne i fellesskapet ser på saken.",
+    "reasons": {
+      "spam": "Uønsket",
+      "offensive": "Støtende eller sjokkerende innhold",
+      "other": "Annet"
+    },
+    "comment": "Kommentar",
+    "commentHint": "Det lederne bør vite",
+    "send": "Send rapporten",
+    "reported": "Takk, lederne ser på saken.",
+    "listTitle": "Blokkerte medlemmer",
+    "intro": "Bønneinvitasjonene deres når deg ikke lenger.",
+    "empty": "Du har ikke blokkert noen.",
+    "unblock": "Opphev blokkering",
+    "unblocked": "{name} kan invitere deg igjen."
+  },
+  "verses": {
+    "title": "Dagens vers",
+    "share": "Del verset",
+    "shareImage": "Del bildet",
+    "shareText": "Del teksten",
+    "background": "Bakgrunn",
+    "photos": "Bilder",
+    "colors": "Farger",
+    "photoN": "Bilde {n}",
+    "colorN": "Farge {n}",
+    "ownPhoto": "Ditt eget bilde",
+    "style": "Stil",
+    "styleQuote": "Sitat",
+    "styleCard": "Kort"
+  },
+  "bible": {
+    "title": "Bibel",
+    "books": "Bøker",
+    "oldTestament": "Det gamle testamente",
+    "newTestament": "Det nye testamente",
+    "chapters(plural, param=n)": {
+      "one": "{n} kapittel",
+      "other": "{n} kapitler"
+    },
+    "chapter": "Kapittel {n}",
+    "version": "Oversettelse",
+    "versions": "Bibeloversettelse",
+    "search": "Søk i Bibelen",
+    "searchHint": "Et ord, eller «Johannes 3,16»",
+    "searchTip": "Søk etter et ord («kjærlighet») eller gå rett til en tekst («Salme 23», «Johannes 3,16»).",
+    "searchNone": "Ingen vers inneholder disse ordene.",
+    "searchCount(plural, param=n)": {
+      "one": "{n} vers",
+      "other": "{n} vers"
+    },
+    "searchLimit": "De første {n} versene",
+    "searchNeedsDownload": "For å søke etter ord i hele Bibelen må du laste den ned. Du kan allerede skrive inn en tekst: «Johannes 3,16».",
+    "open": "Åpne {reference}",
+    "previous": "Forrige kapittel",
+    "next": "Neste kapittel",
+    "markRead": "Jeg har lest dette kapitlet",
+    "markedRead": "Lest i dag",
+    "markReadHint": "Legger til 1 kapittel i «Bibellesning» i rapporten din.",
+    "addedToReport(plural, param=n)": {
+      "one": "Rapport: {n} kapittel lest i dag",
+      "other": "Rapport: {n} kapitler lest i dag"
+    },
+    "removedFromReport": "Fjernet fra rapporten din",
+    "noReadingItem": "Rapporten din har ikke noe punkt «Bibellesning».",
+    "download": "Last ned denne Bibelen",
+    "downloadHelp": "Omtrent {size} MB, for å lese og søke uten nett.",
+    "downloading": "Laster ned … {percent} %",
+    "downloaded": "På telefonen din",
+    "downloadDone": "{version} ligger på telefonen din",
+    "removeDownload": "Fjern fra telefonen",
+    "removeDownloadTitle": "Fjerne {version} fra telefonen din?",
+    "removeDownloadText": "Kapitlene du allerede har lest, forblir tilgjengelige uten nett.",
+    "offline": "Dette kapitlet ligger ikke på telefonen din ennå. Gå på nett igjen, eller last ned denne Bibelen for å lese den uten nett.",
+    "notInVersion": "Denne teksten finnes ikke i denne oversettelsen.",
+    "marks": "Mine vers",
+    "favorites": "Lagret",
+    "highlights": "Markert",
+    "noFavorites": "Trykk på et vers, deretter «Lagre i Mine vers», for å finne det her.",
+    "noHighlights": "Trykk på et vers, deretter en farge, for å markere det.",
+    "tapHint": "Trykk på et vers for å markere, lagre, kopiere eller dele det.",
+    "highlight": "Marker med {color}",
+    "colors": {
+      "yellow": "gult",
+      "green": "grønt",
+      "blue": "blått",
+      "pink": "rosa"
+    },
+    "removeHighlight": "Fjern fargen",
+    "addFavorite": "Lagre i Mine vers",
+    "removeFavorite": "Fjern fra Mine vers",
+    "favoriteAdded": "Lagret i Mine vers",
+    "favoriteRemoved": "Fjernet fra Mine vers",
+    "copy": "Kopier",
+    "copied": "Kopiert",
+    "share": "Del",
+    "closeSelection": "Lukk utvalget",
+    "markChapter": "Sett bokmerke i dette kapitlet",
+    "unmarkChapter": "Fjern bokmerket",
+    "bookmarkSet": "Bokmerke satt i {place}",
+    "bookmarkRemoved": "Bokmerket er fjernet",
+    "bookmark": "Bokmerke",
+    "backToBookmark": "Tilbake til {place}",
+    "display": "Visning",
+    "jesusInRed": "Jesu ord i rødt",
+    "jesusInRedHelp": "I oversettelsene som markerer dem",
+    "remove": "Fjern",
+    "readInBible": "Les i Bibelen",
+    "concordance": "Konkordans",
+    "concordanceOf": "Konkordans for «{word}»",
+    "concordanceHint": "Et ord fra Bibelen",
+    "concordanceTip": "Skriv inn et ord: konkordansen viser hvert vers der det forekommer, bok for bok.",
+    "concordanceNeedsDownload": "Konkordansen går gjennom hele Bibelen: last den ned først.",
+    "concordanceNone": "Dette ordet finnes ikke i denne Bibelen.",
+    "exactWord": "Dette ordet",
+    "startsWith": "Begynner med …",
+    "occurrences(plural, param=n)": {
+      "one": "forekomst",
+      "other": "forekomster"
+    },
+    "inVerses(plural, param=n)": {
+      "one": "i {n} vers",
+      "other": "i {n} vers"
+    },
+    "spread": "Hvor dette ordet forekommer",
+    "forms": "Former funnet",
+    "bookCount": "{book}: {n}",
+    "allBooks": "Alle bøker",
+    "pickWord": "Velg et ord",
+    "pickWordHelp": "Konkordansen viser hvert vers der det forekommer.",
+    "more": "Flere valg",
+    "crossReferences": "Henvisninger",
+    "crossReferencesOf": "Henvisninger · {passage}",
+    "noCrossReferences": "Ingen henvisninger for denne teksten.",
+    "crossReferencesSource": "Kilde: OpenBible.info (CC-BY)",
+    "readOn": "Les på {site} (opphavsrettsbeskyttet tekst)",
+    "listen": {
+      "chapter": "Lytt til dette kapitlet",
+      "families": {
+        "pentateuch": "Mosebøkene",
+        "historical": "Historiske bøker",
+        "poetic": "Poetiske bøker",
+        "prophets": "Profetene",
+        "gospels": "Evangeliene",
+        "apostolic": "Apostlenes gjerninger og brevene",
+        "revelation": "Åpenbaringen"
+      },
+      "back15": "Tilbake 15 sekunder",
+      "forward15": "Frem 15 sekunder",
+      "previousChapter": "Forrige kapittel",
+      "nextChapter": "Neste kapittel",
+      "play": "Spill av",
+      "pause": "Pause",
+      "creditHint": "Åpne nettstedet til Trésorsonore",
+      "progress": "Framdrift i kapitlet",
+      "progressValue": "{position} av {duration}",
+      "minutes": "{m} min {s} s",
+      "hours": "{h} t {m} min {s} s",
+      "cover": "{book} {chapter}",
+      "collapse": "Skjul",
+      "more": "Flere valg",
+      "share": "Del",
+      "shared": "{reference} · Trésorsonore",
+      "choose": "Velg bok og kapittel",
+      "source": "LSG · Trésorsonore",
+      "sourceVoice": "LSG · Bare stemme",
+      "variants": "Opptak",
+      "variantMain": "Hovedversjon",
+      "variantVoice": "Bare stemme",
+      "read": "Les",
+      "voiceChip": "Trésorsonore",
+      "voiceInfo": "Stemmen til Trésorsonore leser Louis Segond 1910.",
+      "music": "Bakgrunnsmusikk",
+      "noMusic": "Ingen musikk",
+      "musicLow": "Lav",
+      "musicMedium": "Middels",
+      "musicHigh": "Høy",
+      "previousMusic": "Forrige musikk",
+      "nextMusic": "Neste musikk",
+      "musicLevel": "Musikkvolum",
+      "speedShort": "×{speed}",
+      "speed": "Hastighet ×{speed}",
+      "repeat": "Gjenta kapitlet",
+      "sleepTimer": "Søvntimer",
+      "sleepIn(plural, param=n)": {
+        "one": "Om {n} min",
+        "other": "Om {n} min"
+      },
+      "sleepAtEnd": "Slutten av kapitlet",
+      "sleepOff": "Avbryt",
+      "sleepUntil": "Stopper kl. {time}",
+      "sleepAfterThis": "Stopper ved slutten av kapitlet",
+      "offline": "Ingen nettverk",
+      "offlineText": "Dette kapitlet ligger ikke på telefonen din ennå.",
+      "phoneVoice": "Lytt med telefonens stemme",
+      "fromStart": "Trésorsonore leser kapitlet fra begynnelsen.",
+      "fromChapter": "Lytt til kapitlet",
+      "stopMusic": "Stopp musikken",
+      "open": "Åpne spilleren",
+      "pill": "Lytting og kapitler",
+      "titleShort": "{place} · {version}",
+      "downloadBook": "Last ned boken",
+      "downloadAsk": "Laste ned {book} ({size})?",
+      "downloadText": "For å lytte uten nett. Du kan fjerne den under Innstillinger › Lagring.",
+      "download": "Last ned",
+      "downloading": "Laster ned boken · {percent}",
+      "cancelDownload": "Avbryt nedlastingen",
+      "downloaded": "{book} ligger på telefonen din.",
+      "downloadStopped": "Nedlastingen er stoppet. De ferdige kapitlene blir på telefonen din; du kan fortsette.",
+      "sizeMb": "{n} MB",
+      "storage": {
+        "title": "Nedlastet lydbibel",
+        "empty": "Ingen bok er lastet ned",
+        "emptyText": "Last ned en bok fra lyttevisningen (⋯) for å høre den uten nett.",
+        "total": "Totalt: {size}",
+        "row": "{book} · {size}",
+        "options": "Valg for {book}",
+        "delete": "Slett",
+        "deleteAsk": "Slette {book}?",
+        "deleteText": "Du kan laste den ned igjen.",
+        "resume": "Fortsett",
+        "partial": "Ikke helt nedlastet"
+      }
+    },
+    "listeningAt": "{place} · vers {verse}",
+    "stopListening": "Stopp opplesingen",
+    "note": "Notat",
+    "noteOpen": "Vis notatet",
+    "studyHome": {
+      "title": "Studium",
+      "eyebrow": "Bibel · {version}",
+      "edit": "Rediger",
+      "done": "Ferdig",
+      "editHint": "Trykk på øyet for å skjule eller vise en seksjon.",
+      "hidden": "Skjulte seksjoner: {n}",
+      "hide": "Skjul «{section}»",
+      "show": "Vis «{section}»",
+      "back": "Tilbake til Studium",
+      "resume": "Fortsett lesingen din",
+      "read": "Les",
+      "listen": "Lytt",
+      "library": "Mitt bibliotek",
+      "highlights": "Markeringer",
+      "favorites": "Favoritter",
+      "tags": "Etiketter",
+      "toReview": "Til repetisjon",
+      "plan": "Min plan",
+      "planStart": "Start en leseplan",
+      "planStartText": "Bibelen i ditt tempo, hver dag.",
+      "planToday": "I dag: {reading}",
+      "planDone": "Dagens lesning er gjort",
+      "explore": "Gå dypere",
+      "search": "Søk",
+      "searchText": "En tekst eller ord",
+      "concordance": "Konkordans",
+      "concordanceText": "Et ord gjennom hele Bibelen",
+      "meditation": "Meditasjon",
+      "meditationText": "Dagens vers, meditert over",
+      "versions": "Oversettelser",
+      "versionsText": "Velg Bibelen din",
+      "offline": "Uten nett",
+      "offlineText": "Ta vare på denne Bibelen",
+      "offlineDone": "Denne Bibelen er lagret",
+      "listenTitle": "Lytt til Bibelen",
+      "listenChapter": "Lytt til {place}",
+      "listenText": "Kapitlet lest opp, deretter det som følger",
+      "memory": "Memorer",
+      "memoryDue": "Til repetisjon i dag: {n}",
+      "memoryUpToDate": "Alle versene dine er repetert.",
+      "review": "Repeter",
+      "memoryOpen": "Se versene mine"
+    },
+    "v2": {
+      "annotate": "Kommenter",
+      "study": "Studer",
+      "share": "Del",
+      "note": "Notat",
+      "tag": "Etikett",
+      "favorite": "Favoritt",
+      "unfavorite": "Fjern fra favoritter",
+      "memorize": "Memorer",
+      "copy": "Kopier",
+      "around": "Rundt verset",
+      "compare": "Sammenlign",
+      "references": "Henvisninger",
+      "concordance": "Konkordans",
+      "image": "Bilde",
+      "text": "Tekst",
+      "link": "Lenke",
+      "listenFrom": "Lytt herfra",
+      "seeNote": "Se notatet",
+      "seeTags": "Se etikettene",
+      "tabs": "Hva du gjør med disse versene",
+      "editor": {
+        "title": "Mitt notat",
+        "hint": "Skriv hva denne teksten sier deg …",
+        "saved": "Notatet er lagret",
+        "deleted": "Notatet er slettet",
+        "saveFailed": "Notatet kunne ikke lagres. Prøv igjen.",
+        "delete": "Slett notatet",
+        "deleteTitle": "Slette dette notatet?",
+        "deleteText": "Det slettes fra telefonen din.",
+        "draftTitle": "Beholde utkastet?",
+        "saveDraft": "Lagre",
+        "discard": "Forlat uten å lagre",
+        "keepWriting": "Fortsett å skrive",
+        "more": "Flere valg",
+        "quoteOffline": "Teksten er ikke tilgjengelig uten nett.",
+        "invalidLink": "Denne lenken fører ikke til noen tekst.",
+        "deleteFailed": "Notatet kunne ikke slettes. Prøv igjen."
+      },
+      "compareSheet": {
+        "title": "Sammenlign · {passage}",
+        "choose": "Velg oversettelser",
+        "chooseTitle": "Oversettelser å sammenligne",
+        "textOf": "Tekst i {version}",
+        "download": "Last ned",
+        "downloadTip": "Last ned {version}",
+        "offline": "Ligger ikke på telefonen din ennå.",
+        "error": "Denne teksten kunne ikke lastes.",
+        "retry": "Prøv igjen",
+        "none": "Velg oversettelser å sammenligne.",
+        "empty": "Denne teksten finnes ikke i denne oversettelsen.",
+        "open": "Les i {version}"
+      },
+      "tags": {
+        "title": "Etiketter",
+        "newTag": "Ny etikett",
+        "add": "Legg til",
+        "empty": "Ingen etiketter ennå. Trykk på et vers, deretter Etikett.",
+        "noVerses": "Ingen vers med denne etiketten.",
+        "rename": "Gi nytt navn",
+        "renameTitle": "Gi etiketten nytt navn",
+        "delete": "Slett",
+        "deleteTitle": "Slette denne etiketten?",
+        "deleteText": "Versene mister bare etiketten.",
+        "more": "Valg for etiketten {name}",
+        "mergeTitle": "Slå sammen to etiketter?",
+        "mergeText": "«{name}» finnes allerede. Versene fra begge etikettene slås sammen.",
+        "merge": "Slå sammen",
+        "offline": "Teksten er ikke tilgjengelig uten nett"
+      },
+      "aroundPage": {
+        "title": "Rundt {passage}",
+        "readWhole": "Les hele kapitlet",
+        "versions": "I andre oversettelser",
+        "noteHintVerse": "Skriv hva dette verset sier deg …",
+        "noteHintPassage": "Skriv hva denne teksten sier deg …",
+        "tags": "Mine etiketter",
+        "seeAll(plural, param=n)": {
+          "one": "Se {n} henvisning",
+          "other": "Se alle {n} henvisninger"
+        },
+        "review": "Repeter",
+        "learn": "Lær utenat"
+      }
+    }
+  },
+  "profilePhoto": {
+    "title": "Profilbilde",
+    "add": "Legg til et profilbilde",
+    "change": "Bytt profilbilde",
+    "seenBy": "Andre medlemmer ser det overalt der navnet ditt vises.",
+    "camera": "Ta et bilde",
+    "gallery": "Velg fra galleriet",
+    "remove": "Fjern bildet",
+    "cropTitle": "Beskjær bildet ditt",
+    "cropHint": "Flytt og forstørr bildet med fingrene.",
+    "use": "Bruk dette bildet",
+    "unreadable": "Dette bildet kan ikke åpnes. Velg et annet.",
+    "saved": "Profilbildet ditt er lagret.",
+    "removed": "Profilbildet ditt er fjernet."
+  },
+  "disciples": {
+    "title": "Disiplene mine",
+    "empty": "Ingen disipler ennå",
+    "emptyText": "Når et medlem velger deg som disippelgiver eller som leder, og du godtar forespørselen, vises de her.",
+    "count(plural, param=n)": {
+      "one": "{n} disippel",
+      "other": "{n} disipler"
+    },
+    "notShared": "Deler ikke rapportene sine",
+    "roleMaker": "Du er deres disippelgiver",
+    "roleAuthority": "Du er en av lederne deres",
+    "dayGoals": "Mål {percent} %",
+    "dayItems": "{filled} av {total} punkter · {percent} %",
+    "older": "Se de forrige 30 dagene",
+    "noReports": "Ingen rapport i denne perioden.",
+    "searchHint": "Navn eller brukernavn",
+    "noMatch": "Ingen disippel samsvarer med «{search}».",
+    "filter": "Filtrer etter dato",
+    "filterPick": "Velg en periode",
+    "filterTooLong": "Velg maks. 92 dager.",
+    "filterClear": "Fjern filteret",
+    "overdueTitle": "Å minne på · {n}",
+    "upToDateTitle": "Alle er à jour",
+    "upToDate": "Alle disiplene dine har nylig fylt ut rapporten sin.",
+    "daysShort": "{n} d",
+    "never": "Ingen rapport ennå",
+    "since": "Ingenting på {days}",
+    "remind": "Minn på",
+    "reminded": "Påminnet",
+    "remindAll": "Minn alle på",
+    "remindSent": "Påminnelser sendt: {n}",
+    "remindNone": "Allerede påminnet i dag.",
+    "showAll": "Se de {n} andre",
+    "showLess": "Se færre",
+    "overdueHidden": "{n} deler ikke rapportene sine: vi vet ingenting om dem.",
+    "toSee": "Å se på",
+    "lastToday": "Rapport utfylt i dag",
+    "lastYesterday": "Rapport utfylt i går",
+    "lastAgo(plural, param=n)": {
+      "one": "Siste rapport for {n} dag siden",
+      "other": "Siste rapport for {n} dager siden"
+    },
+    "presence(plural, param=n)": {
+      "zero": "Ingen dager utfylt de siste 14",
+      "one": "{n} dag utfylt de siste 14",
+      "other": "{n} dager utfylt de siste 14"
+    },
+    "threshold": "Ingen rapport på",
+    "thresholdLabel": "Ingen rapport på {days}",
+    "thresholdDays(plural, param=n)": {
+      "one": "{n} dag",
+      "other": "{n} dager"
+    },
+    "monthTitle": "De siste 30 dagene",
+    "filledOf30(plural, param=n)": {
+      "zero": "Ingen dager utfylt av 30",
+      "one": "{n} dag utfylt av 30",
+      "other": "{n} dager utfylt av 30"
+    },
+    "streakDays(plural, param=n)": {
+      "one": "{n} dag på rad",
+      "other": "{n} dager på rad"
+    },
+    "withGoals": "{items} · mål {percent} %",
+    "noReportDay": "{date} · ingen rapport",
+    "noReportDays(plural, param=n)": {
+      "one": "{n} dag uten rapport",
+      "other": "{n} dager uten rapport"
+    }
+  },
+  "weekStory": {
+    "title": "Uken din med Gud",
+    "range": "{from} til {to}",
+    "intro": "Se tilbake på det du opplevde med Herren denne uken.",
+    "tapHint": "Trykk til høyre for å gå videre, til venstre for å gå tilbake.",
+    "faithfulLead": "Du var trofast",
+    "emptyLead": "En ny uke venter på deg",
+    "days(plural, param=n)": {
+      "one": "{n} dag\nav {total}",
+      "other": "{n} dager\nav {total}"
+    },
+    "streak(plural, param=n)": {
+      "one": "{n} dag på rad",
+      "other": "{n} dager på rad"
+    },
+    "streakRecord(plural, param=n)": {
+      "one": "{n} dag på rad: rekorden din!",
+      "other": "{n} dager på rad: rekorden din!"
+    },
+    "emptyText": "Fyll ut rapporten din hver dag: den neste uken din blir skrevet her.",
+    "prayerLead": "Du ba",
+    "retreats(plural, param=n)": {
+      "one": "{n} retrett",
+      "other": "{n} retretter"
+    },
+    "retreatsTime": "på 15 minutter · {time} med Herren",
+    "faithfulMoment(plural, param=n)": {
+      "one": "Tidspunktet du var mest trofast: {moment} ({n} gang)",
+      "other": "Tidspunktet du var mest trofast: {moment} ({n} ganger)"
+    },
+    "noRetreat": "Ingen retrett denne uken",
+    "noRetreatText": "Middagsretretten venter på deg: 15 minutter med Herren.",
+    "goalsLead": "Målene dine",
+    "goalsReached": "nådd i gjennomsnitt",
+    "bestDay": "Din beste dag: {day} · {percent}",
+    "summaryTitle": "Uken min med Gud",
+    "statDays": "dager utfylt",
+    "statStreak(plural, param=n)": {
+      "one": "dag på rad",
+      "other": "dager på rad"
+    },
+    "statRetreats(plural, param=n)": {
+      "one": "retrett",
+      "other": "retretter"
+    },
+    "statGoals": "av målene",
+    "share": "Del uken min",
+    "homeText": "Trofastheten din, bønnen din og målene dine denne uken.",
+    "open": "Se uken min",
+    "notificationTitle": "Uken din med Gud er klar",
+    "notificationBody": "Se tilbake på trofastheten din denne uken og del den.",
+    "channel": "Uken din med Gud",
+    "thisWeek": "Denne uken",
+    "pastWeeks": "Tidligere uker",
+    "weekOf": "Uken fra {date}",
+    "page": "{current} av {total}"
+  },
+  "yearStory": {
+    "title": "Året ditt med Gud",
+    "since": "Siden {date}",
+    "intro": "Se tilbake på alt du opplevde med Herren dette året.",
+    "tapHint": "Trykk til høyre for å gå videre, til venstre for å gå tilbake.",
+    "page": "{current} av {total}",
+    "faithfulLead": "Du var trofast",
+    "days(plural, param=n)": {
+      "one": "{n} dag\nav {total}",
+      "other": "{n} dager\nav {total}"
+    },
+    "bestStreak(plural, param=n)": {
+      "one": "Din lengste rekke: {n} dag",
+      "other": "Din lengste rekke: {n} dager på rad"
+    },
+    "faithfulMonth(plural, param=n)": {
+      "one": "Måneden du var mest trofast: {month} ({n} dag)",
+      "other": "Måneden du var mest trofast: {month} ({n} dager)"
+    },
+    "prayerLead": "Du ba",
+    "retreats(plural, param=n)": {
+      "one": "{n} retrett",
+      "other": "{n} retretter"
+    },
+    "retreatsTime": "på 15 minutter · {time} med Herren",
+    "prayerAlone": "{time} personlig bønn",
+    "prayerAloneText": "personlig bønn med Herren",
+    "faithfulMoment(plural, param=n)": {
+      "one": "Tidspunktet du var mest trofast: {moment} ({n} gang)",
+      "other": "Tidspunktet du var mest trofast: {moment} ({n} ganger)"
+    },
+    "wordLead": "Du leste Ordet",
+    "memoryLead": "Du gjemte Ordet i hjertet ditt",
+    "chapters(plural, param=n)": {
+      "one": "{n} kapittel",
+      "other": "{n} kapitler"
+    },
+    "bibleShare": "{percent} av Bibelen",
+    "wholeBible": "Like mye som hele Bibelen!",
+    "versesKnown(plural, param=n)": {
+      "one": "vers lært utenat",
+      "other": "vers lært utenat"
+    },
+    "versesLearning(plural, param=n)": {
+      "one": "vers under memorering",
+      "other": "vers under memorering"
+    },
+    "fastLead": "Du fastet",
+    "fastDays(plural, param=n)": {
+      "one": "{n} dag",
+      "other": "{n} dager"
+    },
+    "fastText": "med faste for Herren",
+    "fullFasts(plural, param=n)": {
+      "one": "dag med full faste",
+      "other": "dager med full faste"
+    },
+    "partialFasts(plural, param=n)": {
+      "one": "dag med delvis faste",
+      "other": "dager med delvis faste"
+    },
+    "goalsLead": "Målene dine",
+    "goalsReached": "nådd i gjennomsnitt",
+    "bestMonth": "Din beste måned: {month} · {percent}",
+    "summaryTitle": "Året mitt med Gud",
+    "statDays": "dager utfylt",
+    "statStreak(plural, param=n)": {
+      "one": "dag på rad, rekorden din",
+      "other": "dager på rad, rekorden din"
+    },
+    "statRetreats(plural, param=n)": {
+      "one": "retrett",
+      "other": "retretter"
+    },
+    "statPrayer": "personlig bønn",
+    "statChapters(plural, param=n)": {
+      "one": "kapittel lest",
+      "other": "kapitler lest"
+    },
+    "statFasts(plural, param=n)": {
+      "one": "dag med faste",
+      "other": "dager med faste"
+    },
+    "statGoals": "av målene",
+    "emptyText": "Fyll ut rapporten din hver dag: året ditt blir skrevet her.",
+    "share": "Del året mitt",
+    "homeText": "Trofastheten din, bønnen din, Ordet: se tilbake på alt du opplevde med Gud i {year}.",
+    "open": "Se året mitt",
+    "notificationTitle": "Året ditt med Gud er klart",
+    "notificationBody": "Se tilbake på alt du opplevde med Herren i {year}, og del det.",
+    "channel": "Året ditt med Gud",
+    "moreTitle": "Året mitt med Gud",
+    "moreSoFar": "{year} så langt",
+    "moreDone": "Hele {year}"
+  },
+  "seekFirst": {
+    "title": "Søk Gud først",
+    "verse": "Søk først Guds rike og hans rettferdighet, så skal dere få alt det andre i tillegg.",
+    "verseRef": "Matteus 6,33",
+    "intro": "Hver dag forblir appene du velger, stengt til den daglige rapporten din er lagret. Start dagen med Gud; resten følger.",
+    "enable": "Slå på",
+    "apps": "Apper som skal holdes stengt",
+    "appsNone": "Ingen app valgt",
+    "appCount(plural, param=n)": {
+      "one": "{n} app",
+      "other": "{n} apper"
+    },
+    "categoryCount(plural, param=n)": {
+      "one": "{n} kategori",
+      "other": "{n} kategorier"
+    },
+    "siteCount(plural, param=n)": {
+      "one": "{n} nettsted",
+      "other": "{n} nettsteder"
+    },
+    "start": "Stengt fra",
+    "pauses": "Pauser på 5 minutter",
+    "pausesText": "3 om dagen, for en nødsituasjon",
+    "pausesLeft(plural, param=n)": {
+      "zero": "Ingen pauser igjen i dag",
+      "one": "{n} pause igjen i dag",
+      "other": "{n} pauser igjen i dag"
+    },
+    "todayOpen": "I dag er appene dine åpne: du søkte Gud først.",
+    "todayLocked": "Appene dine forblir stengt til dagens rapport er fylt ut.",
+    "todayBefore": "Appene dine stenges kl. {time} hvis rapporten din ikke er lagret ennå.",
+    "fillReport": "Fyll ut rapporten min",
+    "denied": "Uten tilgang til Skjermtid kan ikke CMFI Connect stenge apper. Du kan tillate det under Innstillinger › Skjermtid.",
+    "noApps": "Velg minst én app som skal holdes stengt.",
+    "unsupported": "Kommer snart til denne telefonen.",
+    "moreOn": "Fra kl. {time}, til rapporten din er fylt ut",
+    "moreOff": "Steng apper til rapporten din er gjort",
+    "privacy": "CMFI Connect ser aldri hvilke apper du velger: iPhonen din holder dem for seg selv.",
+    "shield": {
+      "title": "Søk Gud først",
+      "subtitle": "{app} forblir stengt til dagens rapport er fylt ut.",
+      "thisApp": "Denne appen",
+      "fill": "Fyll ut rapporten min",
+      "pause": "Pause på 5 min ({n}/3)",
+      "notificationTitle": "Søk Gud først",
+      "notificationBody": "Trykk her for å fylle ut rapporten din.",
+      "serviceBody": "Appene dine stenges hver dag til rapporten din er fylt ut."
+    },
+    "permissionsAndroid": "For å stenge appene dine trenger CMFI Connect to tillatelser, som du slår på i innstillingene som åpnes: «Brukstilgang» (for å vite hvilken app som er åpen) og «Vis over andre apper» (for å vise Søk Gud først-skjermen). Ingenting forlater telefonen din.",
+    "permissionsContinue": "Fortsett",
+    "deniedAndroid": "Uten disse to tillatelsene kan ikke CMFI Connect stenge apper. Du kan slå dem på under Innstillinger › Apper › Spesiell tilgang.",
+    "privacyAndroid": "Appene du velger, blir på telefonen din: CMFI Connect sender dem aldri."
+  },
+  "documents": {
+    "title": "Våre dokumenter",
+    "subtitle": "Undervisning, regler, skjemaer …",
+    "moreSubtitle": "Fellesskapets bibliotek",
+    "search": "Søk etter et dokument",
+    "all": "Alle",
+    "empty": "Ingen dokumenter ennå. Dokumentene fellesskapet publiserer, vises her.",
+    "none": "Ingen dokumenter samsvarer med søket ditt.",
+    "sizeKb": "{n} KB",
+    "sizeMb": "{n} MB",
+    "pdf": "PDF",
+    "word": "Word",
+    "open": "Åpne dokumentet",
+    "download": "Last ned",
+    "share": "Del",
+    "count(plural, param=n)": {
+      "one": "{n} dokument",
+      "other": "{n} dokumenter"
+    },
+    "more": "Vis flere",
+    "admin": {
+      "title": "Administrer dokumenter",
+      "manage": "Administrer dokumenter",
+      "create": "Nytt dokument",
+      "edit": "Rediger dokument",
+      "empty": "Ingen dokumenter ennå. Trykk på «Nytt dokument» for å publisere ett.",
+      "file": "Fil",
+      "pickFile": "Velg en PDF- eller Word-fil",
+      "fileHint": "Fra Filer eller telefonen din · maks. 10 MB",
+      "replace": "Erstatt",
+      "uploading": "Sender filen …",
+      "tooLarge": "Denne filen er for stor (maks. 10 MB).",
+      "fileRequired": "Velg filen til dokumentet.",
+      "general": "Dokumentet",
+      "titleField": "Tittel",
+      "titleHint": "F.eks.: Interne regler",
+      "titleRequired": "Gi dokumentet en tittel.",
+      "description": "Beskrivelse (valgfritt)",
+      "category": "Kategori",
+      "noCategory": "Ingen",
+      "newCategory": "Ny kategori",
+      "newCategoryHint": "Navn på kategorien",
+      "visibility": "Publisering",
+      "published": "Publiser nå",
+      "publishedHint": "Medlemmene ser det under Våre dokumenter.",
+      "notify": "Varsle medlemmene",
+      "notifyHint": "Et varsel når det publiseres for første gang.",
+      "draft": "Utkast",
+      "saved": "Dokumentet er lagret",
+      "deleted": "Dokumentet er slettet",
+      "delete": "Slett",
+      "deleteTitle": "Slette dette dokumentet?",
+      "deleteText": "Det forsvinner for alle medlemmer. Dette kan ikke angres."
+    }
+  },
+  "biblePlan": {
+    "title": "Leseplan",
+    "duration": "Lengde",
+    "months3": "3 måneder",
+    "months6": "6 måneder",
+    "year": "1 år",
+    "custom": "Annet",
+    "unitMonths(plural, param=n)": {
+      "one": "måned",
+      "other": "måneder"
+    },
+    "unitYear": "år",
+    "days(plural, param=n)": {
+      "one": "{n} dag",
+      "other": "{n} dager"
+    },
+    "scope": "Hva du leser",
+    "scopes(map)": {
+      "bible": "Hele Bibelen",
+      "newTestament": "Det nye testamente",
+      "oldTestament": "Det gamle testamente",
+      "psalmsProverbs": "Salmene og Ordspråkene"
+    },
+    "chaptersShort(plural, param=n)": {
+      "one": "{n} kap.",
+      "other": "{n} kap."
+    },
+    "oldTestament": "Det gamle testamente",
+    "newTestament": "Det nye testamente",
+    "order": "Rekkefølge",
+    "orders(map)": {
+      "canonical": "Bok for bok",
+      "parallel": "GT + NT hver dag"
+    },
+    "reminder": "Daglig påminnelse",
+    "reminderAt": "Tidspunkt for påminnelsen",
+    "summary": "{chapters} kapitler på {days} dager, omtrent {perDay} om dagen",
+    "chapterCount(plural, param=n)": {
+      "one": "{n} kapittel",
+      "other": "{n} kapitler"
+    },
+    "inDays": "på {days}",
+    "perDayAbout": "omtrent {perDay} om dagen",
+    "customDays": "Antall dager",
+    "customDaysHint": "Fra 1 til 730 dager",
+    "endsOn": "Slutter {date}",
+    "startsOn": "Planen starter {date}.",
+    "start": "Start planen",
+    "dayOf": "Dag {day} av {total}",
+    "today": "Dagens lesning",
+    "todayDone": "Dagens lesning er gjort. Bra jobbet!",
+    "read": "Les",
+    "behind(plural, param=n)": {
+      "one": "{n} dag på etterskudd",
+      "other": "{n} dager på etterskudd"
+    },
+    "catchUp": "Trykk her for å se kapitlene du må ta igjen.",
+    "catchUpShort": "ta igjen",
+    "chaptersRead": "{read} av {total} kapitler",
+    "late": "Forsinket",
+    "upcoming": "Kommende",
+    "dayNumber": "Dag {n}",
+    "finished": "Planen er fullført! Du har lest alt.",
+    "stop": "Stopp planen",
+    "stopTitle": "Stoppe denne planen?",
+    "stopText": "Framdriften din i denne planen slettes. Kapitlene som er telt i rapportene dine, blir stående.",
+    "reminderTitle": "Dagens lesning",
+    "reminderChannel": "Leseplan",
+    "homeTitle": "Dagens lesning",
+    "check": "Merk {chapter} som lest",
+    "uncheck": "{chapter}: lest",
+    "listen": "Lytt til dagens lesning"
+  },
+  "teachings": {
+    "title": "Undervisning",
+    "subtitle": "Hør Ordet uansett hvor du er",
+    "search": "Søk etter et budskap, en taler …",
+    "all": "Alle",
+    "downloadedChip": "Nedlastet",
+    "count(plural, param=n)": {
+      "one": "{n} budskap",
+      "other": "{n} budskap"
+    },
+    "empty": "Ingen undervisning ennå.",
+    "none": "Ingen undervisning samsvarer.",
+    "noneDownloaded": "Ingen budskap er lastet ned. Trykk på skyen ved et budskap for å lytte uten nett.",
+    "more": "Se mer",
+    "offline": "Ingen nettverk: her er budskapene som ligger på telefonen din.",
+    "play": "Lytt",
+    "pause": "Pause",
+    "heard": "Hørt",
+    "download": "Last ned for å lytte uten nett",
+    "downloaded": "Lagret på telefonen din",
+    "removed": "Fjernet fra telefonen",
+    "cancelDownload": "Stopp nedlastingen",
+    "removeDownload": "Fjern fra telefonen",
+    "share": "Del",
+    "back15": "Tilbake 15 sekunder",
+    "forward15": "Frem 15 sekunder",
+    "speed": "Hastighet {speed}",
+    "recordedOn": "Budskap fra {date}",
+    "moreSubtitle": "Prekener og undervisning å lytte til",
+    "closePlayer": "Lukk spilleren",
+    "downloadPremium": "Last ned med Premium",
+    "filters": "Filtre",
+    "filtersTitle": "Avgrens listen",
+    "speakerLabel": "Taler",
+    "allSpeakers": "Alle talere",
+    "yearLabel": "År",
+    "allYears": "Alle år",
+    "editionLabel": "Utgave",
+    "allEditions": "Alle utgaver",
+    "dayLabel": "Dag",
+    "allDays": "Alle dager",
+    "dayChip(n)": "Dag {n}",
+    "clearFilters": "Fjern alle",
+    "showResults": "Vis",
+    "dayMessage": "Dag {day}, budskap {n}",
+    "minutes": "{n} min",
+    "hoursMinutes": "{h} t {m}",
+    "left": "{time} igjen",
+    "nowPlaying": "Spilles av",
+    "resume": "Fortsett",
+    "editions": "Utgaver",
+    "allOfCategory": "Alle budskap",
+    "backToShelves": "Tilbake til seksjonene til {name}",
+    "editionsCount(plural, param=n)": {
+      "one": "{n} utgave",
+      "other": "{n} utgaver"
+    },
+    "allOfShelves(plural, param=n)": {
+      "one": "Se budskapet fra {name}",
+      "other": "Se alle {n} budskapene fra {name}"
+    },
+    "outsideEdition(plural, param=n)": {
+      "one": "1 budskap til, utenfor denne utgaven",
+      "other": "{n} budskap til, utenfor denne utgaven"
+    },
+    "batchDownload(plural, param=n)": {
+      "one": "Last ned dette budskapet",
+      "other": "Last ned de {n} budskapene"
+    },
+    "batchRest(plural, param=n)": {
+      "one": "Last ned budskapet som mangler",
+      "other": "Last ned de {n} budskapene som mangler"
+    },
+    "batchTitle": "Lagre på telefonen din?",
+    "batchText(plural, param=n)": {
+      "one": "1 budskap, {size}, å lytte til uten nett. Wi-Fi er best.",
+      "other": "{n} budskap, {size}, å lytte til uten nett. Wi-Fi er best: de lastes ned ett etter ett."
+    },
+    "batchConfirm": "Last ned",
+    "batchProgress(plural, param=total)": {
+      "one": "Laster ned: {done} av {total}",
+      "other": "Laster ned: {done} av {total}"
+    },
+    "batchStop": "Stopp",
+    "batchKept(plural, param=n)": {
+      "one": "Dette budskapet ligger på telefonen din",
+      "other": "De {n} budskapene ligger på telefonen din"
+    },
+    "batchRemove": "Fjern",
+    "batchRemoveTitle": "Fjerne disse budskapene fra telefonen din?",
+    "batchRemoveText(plural, param=n)": {
+      "one": "Det spilles ikke lenger av uten nett. Du kan laste det ned igjen.",
+      "other": "De {n} budskapene spilles ikke lenger av uten nett. Du kan laste dem ned igjen."
+    },
+    "sizeMb": "{n} MB",
+    "sizeGb": "{n} GB",
+    "daysCount(plural, param=n)": {
+      "one": "{n} dag",
+      "other": "{n} dager"
+    },
+    "andOthers(plural, param=n)": {
+      "one": "{name} og 1 til",
+      "other": "{name} og {n} til"
+    },
+    "showCount(plural, param=n)": {
+      "one": "Vis {n} budskap",
+      "other": "Vis {n} budskap"
+    },
+    "searchOpen": "Søk",
+    "searchClose": "Lukk søket",
+    "dayAll": "Alle",
+    "previousMessage": "Forrige budskap",
+    "nextMessage": "Neste budskap",
+    "upNext": "Neste",
+    "continuous": "Kontinuerlig avspilling",
+    "sleepTimer": "Søvntimer",
+    "sleepIn": "Om {n} min",
+    "sleepInHour": "Om 1 time",
+    "sleepAtEnd": "Ved slutten av dette budskapet",
+    "sleepOff": "Slå av timeren",
+    "sleepUntil": "Stopper kl. {time}",
+    "sleepAfterThis": "Stopper ved slutten av budskapet",
+    "nextUnavailable": "Uten nett er det som kommer etterpå, ikke tilgjengelig."
+  },
+  "meditation": {
+    "title": "Dagens meditasjon",
+    "history": "Mine meditasjoner",
+    "questions": [
+      "Hva sier denne teksten meg om Gud?",
+      "Et løfte, en befaling, en synd jeg skal forlate?",
+      "Det jeg tar med meg i dag"
+    ],
+    "answerHint": "Svaret ditt (valgfritt)",
+    "finish": "Avslutt meditasjonen min",
+    "done": "Meditasjon gjennomført · {time}",
+    "doneShort": "Ferdig",
+    "undo": "Angre",
+    "counted": "Lagt til i rapporten din",
+    "kept": "Meditasjonen er lagret",
+    "undone": "Fjernet fra rapporten din",
+    "empty": "Meditasjonene dine vises her."
+  },
+  "memorize": {
+    "title": "Memorering",
+    "subtitle": "Gjem Ordet i hjertet ditt",
+    "toReview": "Til repetisjon",
+    "learning": "Under læring",
+    "known": "Kan",
+    "reviewCount(plural, param=n)": {
+      "one": "Repeter {n} vers",
+      "other": "Repeter {n} vers"
+    },
+    "nothingDue": "Ingenting å repetere i dag.",
+    "nextOn": "Neste repetisjon: {date}.",
+    "tomorrow": "i morgen",
+    "reminder": "Repetisjonspåminnelse",
+    "reminderAt": "Tidspunkt for påminnelsen",
+    "myVerses": "Mine vers",
+    "howToAdd": "For å legge til ett: trykk på et vers i Bibelen, deretter på hjernen i linjen.",
+    "empty": "Ingen vers å memorere ennå.",
+    "openBible": "Åpne Bibelen",
+    "late": "Forsinket",
+    "today": "I dag",
+    "dueIn(plural, param=n)": {
+      "one": "Om {n} dag",
+      "other": "Om {n} dager"
+    },
+    "stages(map)": {
+      "fresh": "Nytt",
+      "learning": "Under læring",
+      "known": "Kan"
+    },
+    "stats": "{stage} · glemt {lapses} ganger",
+    "reviewNow": "Repeter nå",
+    "remove": "Fjern",
+    "removeTitle": "Fjerne dette verset?",
+    "removeText": "Framgangen for det slettes.",
+    "removed": "Verset er fjernet",
+    "progress": "{done} / {total}",
+    "show": "Vis verset",
+    "hints(map)": {
+      "full": "Tekst",
+      "gaps": "Hull",
+      "initials": "Forbokstaver",
+      "none": "Ingen"
+    },
+    "recite": "Si verset, og sjekk deretter.",
+    "grades(map)": {
+      "again": "Igjen",
+      "hard": "Vanskelig",
+      "good": "Bra",
+      "easy": "Lett"
+    },
+    "now": "Med en gang",
+    "later(plural, param=n)": {
+      "one": "{n} dag",
+      "other": "{n} dager"
+    },
+    "doneTitle": "Repetisjonene er gjort!",
+    "doneText(plural, param=n)": {
+      "one": "Du repeterte {n} vers. Måtte Ordet bo i deg!",
+      "other": "Du repeterte {n} vers. Måtte Ordet bo i deg!"
+    },
+    "back": "Tilbake",
+    "reminderTitle": "Versene dine til repetisjon",
+    "reminderBody(plural, param=n)": {
+      "one": "{n} vers venter på deg i dag.",
+      "other": "{n} vers venter på deg i dag."
+    },
+    "reminderChannel": "Memorering",
+    "homeTitle": "Vers til repetisjon",
+    "homeText(plural, param=n)": {
+      "one": "{n} vers venter",
+      "other": "{n} vers venter"
+    },
+    "menu": "Memorer vers",
+    "memorize": "Memorer",
+    "added": "Lagt til i versene du skal memorere",
+    "already": "Denne teksten er allerede blant versene dine"
+  },
+  "souls": {
+    "title": "Oppfølging av sjeler",
+    "subtitle": "«Den som er vis, vinner sjeler.» Ordspråkene 11,30",
+    "search": "Søk etter en person …",
+    "people": "Personer",
+    "received": "Tok imot Jesus",
+    "toContact": "Å kontakte",
+    "all": "Alle",
+    "stages(map)": {
+      "met": "Møtt",
+      "interested": "Interessert",
+      "received": "Tok imot Jesus",
+      "followUp": "Blir grunnfestet",
+      "church": "Kommer i kirken",
+      "baptized": "Døpt"
+    },
+    "contactSection": "Å kontakte igjen",
+    "everyone": "Alle",
+    "contactToday": "Kontakt i dag",
+    "contactLate(plural, param=n)": {
+      "one": "{n} dag forsinket",
+      "other": "{n} dager forsinket"
+    },
+    "contactOn": "Neste kontakt {date}",
+    "empty": "Noter her menneskene du deler evangeliet med: be for dem og følg dem til kirken.",
+    "none": "Ingen samsvarer.",
+    "add": "Legg til",
+    "addTitle": "Ny person",
+    "editTitle": "Rediger",
+    "name": "Navn",
+    "nameRequired": "Skriv navnet deres.",
+    "phone": "Telefon",
+    "place": "Hvor dere møttes",
+    "metOn": "Møttes",
+    "stage": "Hvor er denne personen?",
+    "firstNote": "Et notat (valgfritt)",
+    "noteHint": "Hva som ble sagt, bønneemner …",
+    "save": "Lagre",
+    "saved": "Lagret",
+    "call": "Ring",
+    "whatsApp": "WhatsApp",
+    "sms": "SMS",
+    "edit": "Rediger",
+    "delete": "Slett",
+    "deleteTitle": "Slette {name}?",
+    "deleteText": "Notatene deres slettes.",
+    "deleted": "Slettet",
+    "nextContact": "Neste kontakt",
+    "plan": "Planlegg en påminnelse",
+    "change": "Endre datoen",
+    "clear": "Fjern påminnelsen",
+    "noContact": "Ingen påminnelse planlagt",
+    "metAt": "Møttes {date}",
+    "notes": "Notater",
+    "addNote": "Legg til notatet",
+    "noNotes": "Ingen notater ennå.",
+    "deleteNote": "Slett notatet",
+    "export": "Eksporter (regneark)",
+    "csv": {
+      "name": "Navn",
+      "phone": "Telefon",
+      "place": "Sted",
+      "metOn": "Møttes",
+      "stage": "Trinn",
+      "next": "Neste kontakt",
+      "notes": "Notater"
+    },
+    "lock": "Lås med {method}",
+    "lockedTitle": "Oppfølgingen av sjeler er låst",
+    "unlock": "Lås opp",
+    "unlockReason": "Åpne oppfølgingen av sjeler",
+    "privacy": "Denne informasjonen oppbevares i kontoen din, bare for deg: ingen andre ser den, ikke engang de åndelige lederne dine.",
+    "reminderTitle": "Oppfølging av sjeler",
+    "reminderBody(plural, param=n)": {
+      "one": "{n} person å kontakte i dag.",
+      "other": "{n} personer å kontakte i dag."
+    },
+    "reminderChannel": "Oppfølging av sjeler",
+    "moreSubtitle": "Menneskene du deler evangeliet med",
+    "prayToday": "I dag, be for",
+    "prayerReminder": "Minn meg på det hver morgen",
+    "prayerReminderAt": "Tidspunkt for bønnepåminnelsen",
+    "prayerTitle": "Be for en sjel",
+    "prayerBody": "Ta et øyeblikk til å be for dagens person.",
+    "prayerChannel": "Bønn for sjeler"
+  },
+  "fasts": {
+    "title": "Mine faster",
+    "intro": "Sett deg selv til side for Gud: velg fasten din og hva du faster for. Hver dag du holder ut, teller i rapporten din.",
+    "moreSubtitle": "Full eller delvis faste, regnet dag for dag",
+    "kind": "Fasten din",
+    "kinds(map)": {
+      "full": "Full faste",
+      "partial": "Delvis faste"
+    },
+    "kindTexts(map)": {
+      "full": "Dag og natt, 24 timer i døgnet, fra nå av.",
+      "partial": "Hver dag til tidspunktet du velger, så bryter du fasten."
+    },
+    "length": "Lengde",
+    "days(plural, param=n)": {
+      "one": "{n} dag",
+      "other": "{n} dager"
+    },
+    "endEachDay": "Slutten på fasten hver dag",
+    "topics": "Jeg faster for",
+    "topicHint": "Et bønneemne …",
+    "addTopic": "Legg til emnet",
+    "removeTopic": "Fjern emnet",
+    "history": "Mine siste faster",
+    "kept": "{kept}/{days} dager",
+    "start": "Start fasten",
+    "until": "Til {date}",
+    "hoursLeft": "{h} t {m}",
+    "minutesLeft": "{m} min",
+    "dayOf": "Dag {day} av {total}",
+    "dayEnds": "Denne dagen slutter kl. {time}",
+    "stop": "Bryt fasten",
+    "stopTitle": "Bryte fasten din?",
+    "stopText": "Dagene du allerede har holdt ut, forblir regnet med. Dagen som pågår, blir det ikke.",
+    "counted(plural, param=n)": {
+      "one": "{n} dag med faste regnet i rapporten din",
+      "other": "{n} dager med faste regnet i rapporten din"
+    },
+    "reportNote": "Hver dag du holder ut, legger til 1 i «{item}» i rapporten din.",
+    "items(map)": {
+      "full": "Full faste",
+      "partial": "Delvis faste"
+    },
+    "dayTitle": "Dag {day} med faste er gjennomført",
+    "dayBody": "Den teller i rapporten din. Ta mot til deg, fortsett!",
+    "endTitle": "Fasten din er over",
+    "endBody": "Måtte Herren svare på bønnene dine.",
+    "channel": "Mine faster",
+    "homeTitle": "Faste · dag {day} av {total}",
+    "homeText": "Denne dagen slutter kl. {time}"
+  },
+  "received": {
+    "title": "Mottatte rapporter",
+    "subtitle": "Sendt av disiplene dine i appen",
+    "unreadCount(plural, param=n)": {
+      "one": "{n} ny",
+      "other": "{n} nye"
+    },
+    "empty": "Ingen rapport mottatt ennå. Når en disippel sender deg sin i appen, kommer den hit.",
+    "day": "Den {date}",
+    "period": "{from} til {to}",
+    "unread": "Ny",
+    "yourReply": "Svaret ditt: «{text}»",
+    "open": "Se",
+    "encourage": "Oppmuntre",
+    "editReply": "Rediger",
+    "encourageTitle": "Et ord til {name}",
+    "suggestions": [
+      "Så trofast, fortsett slik!",
+      "Jeg ber for deg.",
+      "Måtte Gud styrke deg!",
+      "Bra at du holder ut."
+    ],
+    "hint": "Skriv oppmuntringen din …",
+    "send": "Send",
+    "sent": "{name} fikk ordet ditt"
+  },
+  "update": {
+    "requiredTitle": "Oppdatering påkrevd",
+    "requiredText": "Denne versjonen av appen støttes ikke lenger. Installer den nye versjonen for å fortsette.",
+    "availableTitle": "Ny versjon tilgjengelig",
+    "availableText": "Versjon {version} er klar, med forbedringer og rettelser.",
+    "update": "Oppdater",
+    "later": "Senere",
+    "versions": "Din versjon: {installed} · Ny: {target}",
+    "downloading": "Laster ned oppdateringen …",
+    "readyTitle": "Oppdateringen er klar",
+    "readyText": "Start appen på nytt for å installere den. Ellers installeres den når du forlater appen.",
+    "restart": "Start på nytt",
+    "failed": "Butikken kunne ikke åpnes. Prøv igjen senere.",
+    "moreButton": "Oppdater til versjon {version}"
+  },
+  "journey": {
+    "title": "Mine trinn",
+    "subtitle": "Trinnene på veien, bare for deg",
+    "count": "{n} av {total}",
+    "reachedOn": "Nådd {date}",
+    "toReach": "Å nå",
+    "newStep": "Nytt trinn",
+    "see": "Se trinnene mine",
+    "go": "Fortsett",
+    "groups": {
+      "faithfulness": "Trofasthet",
+      "prayer": "Bønn",
+      "word": "Ordet",
+      "souls": "Sjeler",
+      "together": "Sammen"
+    },
+    "steps": {
+      "firstReport": {
+        "title": "Første trinn",
+        "text": "Lagre din første rapport."
+      },
+      "streak7": {
+        "title": "En trofast uke",
+        "text": "7 dager på rad med rapport."
+      },
+      "streak30": {
+        "title": "En måned med Gud",
+        "text": "30 dager på rad med rapport."
+      },
+      "streak100": {
+        "title": "Hundre dager",
+        "text": "100 dager på rad med rapport."
+      },
+      "streak365": {
+        "title": "Et helt år",
+        "text": "365 dager på rad med rapport."
+      },
+      "fullDay": {
+        "title": "Fire trinn",
+        "text": "Gjør dagens 4 trinn."
+      },
+      "sevenFullDays": {
+        "title": "Sju hele dager",
+        "text": "Gjør dagens 4 trinn sju ganger."
+      },
+      "fourRetreats": {
+        "title": "En bønnedag",
+        "text": "Gjør de 4 retrettene samme dag."
+      },
+      "planDone": {
+        "title": "Plan fullført",
+        "text": "Fullfør en bibelleseplan."
+      },
+      "lyricsShared": {
+        "title": "En sang delt",
+        "text": "Del teksten til en salme."
+      },
+      "firstSoul": {
+        "title": "Sædemann",
+        "text": "Følg opp din første sjel."
+      },
+      "tenSouls": {
+        "title": "Ti sjeler fulgt opp",
+        "text": "Følg opp 10 personer i oppfølgingen av sjeler."
+      },
+      "soulBaptized": {
+        "title": "En sjel døpt",
+        "text": "Noen du følger opp, blir døpt."
+      },
+      "firstSending": {
+        "title": "Ansvarlig",
+        "text": "Send rapporten din til en leder i appen."
+      },
+      "firstEncouragement": {
+        "title": "Oppmuntrer",
+        "text": "Send et oppmuntrende ord til en disippel."
+      }
+    },
+    "daily": {
+      "title": "Dine 4 trinn i dag",
+      "progress": "{n} av 4",
+      "report": "Fyll ut rapporten min",
+      "prayer": "Gjennomfør en bønneretrett",
+      "word": "Les et kapittel i Bibelen",
+      "wordPlan": "Les kapitlene i planen",
+      "meditation": "Mediter over Ordet",
+      "allDone": "Alle fire trinnene er gjort. Ha en god dag med Gud!",
+      "done": "Ferdig"
+    },
+    "grace": {
+      "day": "Nådedag",
+      "used": "Nådedag {day}: rekka di fortsetter.",
+      "title": "En nådedag",
+      "text": "Du fylte ikke ut {day}, men rekka di fortsetter: hver uke beskytter en nådedag den. I morgen er en ny start.",
+      "ok": "Takk!"
+    }
+  },
+  "gamification": {
+    "tabs": {
+      "path": "Veien",
+      "cards": "Mine kort"
+    },
+    "next": {
+      "title": "Ditt neste delmål",
+      "eyebrow": "Neste delmål",
+      "family": "{done} av {total}",
+      "allReached": "Du har nådd alle delmålene som er åpne for deg. Veien fortsetter, dag etter dag.",
+      "cardsCount(plural, param=n)": {
+        "one": "{n} kort av {total}",
+        "other": "{n} kort av {total}"
+      },
+      "remainingReports(plural, param=n)": {
+        "one": "{n} rapport igjen",
+        "other": "{n} rapporter igjen"
+      },
+      "remainingActions(plural, param=n)": {
+        "one": "{n} trinn igjen",
+        "other": "{n} trinn igjen"
+      },
+      "remainingDays(plural, param=n)": {
+        "one": "{n} dag igjen",
+        "other": "{n} dager igjen"
+      },
+      "remainingFullDays(plural, param=n)": {
+        "one": "{n} hel dag igjen",
+        "other": "{n} hele dager igjen"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "one": "{n} retrett igjen",
+        "other": "{n} retretter igjen"
+      },
+      "remainingChapters(plural, param=n)": {
+        "one": "{n} kapittel igjen",
+        "other": "{n} kapitler igjen"
+      },
+      "remainingSouls(plural, param=n)": {
+        "one": "{n} sjel igjen",
+        "other": "{n} sjeler igjen"
+      }
+    },
+    "cap": {
+      "title": "Ukens mål",
+      "intro": "Velg et mål for uken. Det er ditt, og det tar slutt med uken, uten å ta noe fra deg.",
+      "none": "Ikke noe mål denne uken.",
+      "noneText": "Det er også greit: du kan velge ett når du vil.",
+      "choose": "Velg et mål",
+      "change": "Endre",
+      "progress": "{done} av {target}",
+      "kept": "Målet er holdt. Bra jobbet!",
+      "missed": "{done} av {target}: målet slutter her, uten straff.",
+      "sheetTitle": "Ditt mål for uken",
+      "sheetText": "Bare én forpliktelse, valgt av deg. Du kan endre den eller slippe den: ingenting holdes mot deg.",
+      "skip": "Ikke denne uken",
+      "remainingReports(plural, param=n)": {
+        "one": "{n} rapportdag igjen",
+        "other": "{n} rapportdager igjen"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "one": "{n} retrett igjen",
+        "other": "{n} retretter igjen"
+      },
+      "remainingChapters(plural, param=n)": {
+        "one": "{n} kapittel igjen",
+        "other": "{n} kapitler igjen"
+      },
+      "suggestReports(plural, param=n)": {
+        "one": "{n} rapportdag",
+        "other": "{n} rapportdager"
+      },
+      "suggestRetreats(plural, param=n)": {
+        "one": "{n} retrett",
+        "other": "{n} retretter"
+      },
+      "suggestChapters(plural, param=n)": {
+        "one": "{n} kapittel",
+        "other": "{n} kapitler"
+      }
+    },
+    "cards": {
+      "subtitle": "Kortene for trinnene du har nådd, til å ta vare på eller dele.",
+      "empty": "Ditt første kort venter: det kommer med din første rapport.",
+      "locked": "Å nå",
+      "lockedTitle": "Dette kortet venter på deg",
+      "lockedText": "Nå «{name}» for å få det.",
+      "pageTitle": "Kortet ditt",
+      "share": "Del kortet",
+      "shareSubject": "Mitt trinn «{name}» i CMFI Connect"
+    },
+    "collective": {
+      "title": "Gruppens vandring",
+      "sharedThisWeek(plural, param=n)": {
+        "one": "{n} disippel av {total} delte en rapport denne uken",
+        "other": "{n} disipler av {total} delte en rapport denne uken"
+      },
+      "empty": "Ingen har delt ennå denne uken. Hver og en går i sitt eget tempo.",
+      "reports(plural, param=n)": {
+        "one": "{n} rapport mottatt denne uken",
+        "other": "{n} rapporter mottatt denne uken"
+      },
+      "noDisciples": "Veien går man også sammen: når du følger opp disipler, vises ukens vandring deres her, uten navn.",
+      "anonymous": "Et totalt tall for gruppen, uten navn og uten rangering."
+    }
+  },
+  "menu": {
+    "open": "Åpne menyen",
+    "discover": "Oppdag",
+    "seeProfile": "Se profilen min"
+  },
+  "me": {
+    "title": "Min profil",
+    "firstDay": "Fyll ut din første rapport: rekka di starter i dag.",
+    "edit": "Rediger profilen min",
+    "journey": "Min vei",
+    "streak": "Rekke",
+    "steps": "Trinn",
+    "timeMonth": "Med Gud denne måneden",
+    "nextStep": "neste: {name}",
+    "soulsDue": "{n} å kontakte igjen",
+    "souls(plural, param=n)": {
+      "one": "{n} person",
+      "other": "{n} personer"
+    }
+  },
+  "settings": {
+    "analytics": "Hjelp til med å forbedre appen",
+    "analyticsText": "Bruksstatistikk, uten navnet ditt, nummeret ditt eller det du skriver",
+    "title": "Innstillinger",
+    "practice": "Min praksis",
+    "help": "Hjelp",
+    "contact": "Kontakt oss",
+    "privacy": "Personvern",
+    "terms": "Vilkår for bruk",
+    "storage": "Lagring",
+    "bibleAudio": "Nedlastet lydbibel"
+  },
+  "reading": {
+    "title": "Min lesing",
+    "moreSubtitle": "Bøkene du leser, side for side",
+    "moreCount(plural, param=n)": {
+      "one": "{n} bok under lesing",
+      "other": "{n} bøker under lesing"
+    },
+    "add": "Legg til en bok",
+    "reading": "Under lesing",
+    "finished": "Ferdig lest",
+    "setAside": "Lagt til side",
+    "empty": "Ingen bok ennå",
+    "emptyText": "Legg til boken du leser: sidene i rapporten din flytter den framover.",
+    "page": "Side {page} av {total}",
+    "finishedOn": "Ferdig lest {date}",
+    "monthBooks(plural, param=n)": {
+      "one": "bok i {month}",
+      "other": "bøker i {month}"
+    },
+    "inYear": "i {year}",
+    "pagesRead": "sider lest",
+    "chart": "Bøker lest ferdig hver måned i {year}",
+    "chartMonth(plural, param=n)": {
+      "one": "{month}: {n} bok",
+      "other": "{month}: {n} bøker"
+    },
+    "pick": "Hvilken bok leser du?",
+    "mine": "Mine bøker under lesing",
+    "choose": "Velg boken som er lest",
+    "change": "Endre",
+    "current": "Nåværende bok",
+    "readUpTo": "Allerede lest til side {page}",
+    "willReach": "Du kommer til side {page} av {total}",
+    "searchHint": "Tittel eller forfatter",
+    "searchUnavailable": "Søket svarer ikke akkurat nå. Skriv inn boken selv.",
+    "noResult": "Fant ingen bok. Skriv den inn selv.",
+    "manual": "Fant du den ikke? Skriv inn tittel, forfatter og sider",
+    "fieldTitle": "Tittel",
+    "fieldAuthor": "Forfatter",
+    "fieldPages": "Antall sider",
+    "titleRequired": "Skriv inn tittelen.",
+    "pagesRequired": "Skriv inn antall sider (1 til 20 000).",
+    "pages(plural, param=n)": {
+      "one": "{n} side",
+      "other": "{n} sider"
+    },
+    "pagesUnknown": "sider som skal skrives inn",
+    "added": "«{title}» er lagt til i lesingen din",
+    "finishedQuestion": "Er du ferdig med denne boken?",
+    "finishedText": "Du kom til side {page} av {total}.",
+    "finishedYes": "Ja, jeg er ferdig",
+    "finishedNo": "Ikke ennå, jeg leser videre",
+    "finishedToast": "Bra jobbet, boken er lest ferdig!",
+    "monthCount(plural, param=n)": {
+      "one": "Din første bok i {month}",
+      "other": "Bok nummer {n} i {month}"
+    },
+    "markFinished": "Merk som ferdig lest",
+    "readAgain": "Les den igjen",
+    "putAside": "Legg den til side",
+    "remove": "Fjern fra lesingen min",
+    "removeTitle": "Fjerne denne boken?",
+    "removeText": "«{title}» forsvinner fra lesingen din. Sidene i rapportene dine blir stående.",
+    "booksFinished(plural, param=n)": {
+      "zero": "Ingen bok lest ferdig i perioden",
+      "one": "{n} bok lest ferdig i perioden",
+      "other": "{n} bøker lest ferdig i perioden"
+    },
+    "bookOf": "Bok: {title}",
+    "edit": "Rediger",
+    "editTitle": "Rediger boken",
+    "save": "Lagre",
+    "saved": "Boken er oppdatert."
+  },
+  "games": {
+    "soonTitle": "Spillene kommer snart",
+    "soonText": "Lær Ordet mens du spiller: nivåer, poeng og en toppliste blant medlemmene. Bare litt mer tålmodighet!",
+    "start": "Start",
+    "replay": "Spill igjen",
+    "check": "Sjekk",
+    "next": "Fortsett",
+    "locked": "Fullfør leksjonen foran først.",
+    "right": "Bra jobbet!",
+    "wrong": "Ikke helt",
+    "rightAnswer": "Riktig svar: {answer}",
+    "retry": "La oss se den igjen",
+    "quit": "Forlat leksjonen",
+    "quitTitle": "Forlate leksjonen?",
+    "quitText": "Svarene dine i denne leksjonen blir ikke lagret.",
+    "quitConfirm": "Forlat",
+    "done": "Leksjonen er fullført!",
+    "perfect": "Ingen feil!",
+    "replayDone": "Leksjonen er repetert!",
+    "points": "Poeng",
+    "firstTry": "Første forsøk",
+    "stars": "Stjerner",
+    "streak(plural, param=n)": {
+      "one": "{n} dag på rad",
+      "other": "{n} dager på rad"
+    },
+    "levelUp": "Nivå {n} nådd!",
+    "level": "Nivå {n}",
+    "levelOf": "Nivå {n} · {done} av {total}",
+    "goal": "{done} av {goal}",
+    "goalLabel": "Dagens mål: {done} poeng av {goal}",
+    "pointsLabel": "{n} poeng",
+    "streakLabel": "Spillrekke",
+    "sending": "Sender leksjonen din …",
+    "sendFailed": "Leksjonen din kunne ikke sendes. Den er ikke tapt: prøv igjen når forbindelsen er tilbake.",
+    "sendRetry": "Prøv igjen",
+    "lessonDone": "Leksjon gjennomført",
+    "lessonLocked": "Leksjon låst",
+    "leaderboard": "Toppliste",
+    "week": "Denne uken",
+    "ever": "Gjennom tidene",
+    "scopeAll": "Alle",
+    "scopeCircle": "Min krets",
+    "joinTitle": "Vises på topplisten?",
+    "joinText": "Andre medlemmer ser brukernavnet ditt, bildet ditt og spillpoengene dine. Du kan ombestemme deg når som helst.",
+    "joinYes": "Ja, jeg vil være med",
+    "joinNo": "Nei takk",
+    "appear": "Vis meg på topplisten",
+    "boardEmpty": "Ingen har spilt denne uken ennå. Bli den første.",
+    "boardEmptyCircle": "Ingen i kretsen din har poeng her ennå.",
+    "notInBoard": "Du vises ikke på topplisten.",
+    "you": "Du",
+    "dailyTitle": "Dagens utfordring",
+    "dailyText": "5 spørsmål · +15 poeng",
+    "dailyDone": "Dagens utfordring er gjort. Vi sees i morgen!",
+    "dailyEnd": "Utfordringen er gjort!",
+    "seeBoard": "Se topplisten",
+    "rank": "Plass {n}",
+    "sendLater": "Du kan gå: den sendes av seg selv så snart forbindelsen er tilbake.",
+    "readIn": "Les i «{place}»",
+    "levelStars": "Stjerner: {stars} av {total}",
+    "combo(plural, param=n)": {
+      "one": "{n} på rad!",
+      "other": "{n} på rad!"
+    },
+    "letters": "ABCD",
+    "orderHint": "Trykk på elementene i riktig rekkefølge. Trykk på en plass for å tømme den.",
+    "matchHint": "Trykk på et element til venstre, deretter på det som hører sammen med det til høyre.",
+    "offlineTitle": "Spill uten nett",
+    "offlineText(plural, param=n)": {
+      "one": "Last ned leksjonen i dette kurset",
+      "other": "Last ned de {n} leksjonene i dette kurset"
+    },
+    "offlineKept": "Kurset ligger på telefonen din",
+    "offlineLoading": "Laster ned …",
+    "offlineUpdate": "Oppdater",
+    "offlineRemove": "Fjern fra telefonen",
+    "offlineDone": "Kurset er lagret: du kan spille uten nett.",
+    "offlineBanner": "Uten nett: leksjonene dine sendes så snart nettverket er tilbake.",
+    "flightShort": "Bonus",
+    "offlineKeptShort": "Lagret",
+    "offlineShort(plural, param=n)": {
+      "one": "{n} leksjon",
+      "other": "{n} leksjoner"
+    },
+    "flightTitle": "Vers på flukt",
+    "flightText": "Bonus: fang ordene i et vers i riktig rekkefølge",
+    "flightHint": "Trykk over eller under Zoé for å få henne til å fly, og fang ordene i rekkefølge.",
+    "flightWon": "Verset er lært!",
+    "flightLost": "Zoé mistet hjertene sine",
+    "flightLostText": "Ingen fare: verset venter. Prøv igjen!",
+    "flightAgain": "Prøv igjen",
+    "flightNext": "Et annet vers",
+    "flightDone": "Ferdig",
+    "journey": {
+      "title": "Erobringen av Kanaan",
+      "subtitle": "Fra Egypt til Kanaan, ett vers per etappe",
+      "stage": "Etappe {n} av {total}",
+      "places": [
+        "Egypt",
+        "Veien ut av Egypt",
+        "Rødehavet",
+        "Elim",
+        "Refidim",
+        "Sinai",
+        "Tabernaklet",
+        "Kadesj",
+        "Moabs sletter",
+        "Jordan",
+        "Jeriko",
+        "Kanaan"
+      ],
+      "stories": [
+        "Som slave i Egypt roper Israel, og Gud hører.",
+        "Påskenatten fører Herren folket sitt ut.",
+        "Havet åpner seg: Israel går over på tørr grunn.",
+        "Etter tørsten kommer tolv kilder og sytti palmer.",
+        "Amalek angriper; Moses holder hendene løftet.",
+        "Ved foten av fjellet gir Gud sin lov.",
+        "Herrens herlighet fyller teltet.",
+        "Ti speidere er redde; Josva og Kaleb tror.",
+        "Før de går inn, minner Moses Israel om å elske Gud.",
+        "Elven stanser foran paktens ark.",
+        "Sju dager med marsj, og murene faller.",
+        "Det lovede landet: Gud har holdt alle sine ord."
+      ],
+      "won": "Etappen er fullført!",
+      "finished": "Du har kommet inn i Kanaan!",
+      "finishedText": "Fra Egypt til Kanaan: du har tatt vare på de tolv versene på reisen.",
+      "next": "Neste etappe",
+      "map": "Se kartet",
+      "play": "Spill",
+      "free": "Fri flukt",
+      "freeText": "Et tilfeldig vers, bare for gleden skyld",
+      "locked": "{place}, etappe stengt",
+      "open": "{place}, etappe å spille",
+      "done": "{place}, etappe fullført",
+      "kept": "{n} av {total}"
+    },
+    "flightHearts(plural, param=n)": {
+      "one": "{n} hjerte",
+      "other": "{n} hjerter"
+    }
+  },
+  "sheetImport": {
+    "title": "Importer fra Excel",
+    "intro": "Fyll ut de tidligere dagene dine på én gang: en Excel-fil, én rad per dag. En dag som allerede har en rapport, blir aldri erstattet.",
+    "dateColumn": "Dato",
+    "modelName": "rapportmal",
+    "modelTitle": "Hent malen",
+    "modelText": "En Excel-fil med punktene dine som kolonner. Skriv én rad per dag: datoen (2026-11-03 eller 03.11.2026), deretter tallene dine. Varigheter oppgis i minutter.",
+    "modelButton": "Last ned malen",
+    "fileTitle": "Velg den utfylte filen din",
+    "fileText": "En .xlsx-fil i malens format. Ingenting lagres før du bekrefter.",
+    "fileButton": "Velg en Excel-fil",
+    "notExcel": "Denne filen er ikke en lesbar Excel-fil (.xlsx).",
+    "toFill(plural, param=n)": {
+      "one": "{n} dag å importere",
+      "other": "{n} dager å importere"
+    },
+    "nothing": "Ingen dager å importere i denne filen.",
+    "alreadyFilled(plural, param=n)": {
+      "one": "{n} dag er allerede utfylt, latt være som den er",
+      "other": "{n} dager er allerede utfylt, latt være som de er"
+    },
+    "future(plural, param=n)": {
+      "one": "{n} rad i fremtiden, ignorert",
+      "other": "{n} rader i fremtiden, ignorert"
+    },
+    "badRows(plural, param=n)": {
+      "one": "{n} uleselig rad (rad {rows}): en dato eller et tall som må rettes",
+      "other": "{n} uleselige rader (rader {rows}): en dato eller et tall som må rettes"
+    },
+    "unknownColumns": "Kolonner som ikke gjenkjennes: {columns}",
+    "run(plural, param=n)": {
+      "one": "Importer {n} dag",
+      "other": "Importer {n} dager"
+    },
+    "progress": "{done} av {total} …",
+    "saved(plural, param=n)": {
+      "one": "{n} dag importert.",
+      "other": "{n} dager importert."
+    },
+    "failed(plural, param=n)": {
+      "one": "{n} dag kunne ikke lagres.",
+      "other": "{n} dager kunne ikke lagres."
+    },
+    "exportTile": "Eksporter",
+    "exportHint": "PDF, regneark, WhatsApp",
+    "importTile": "Importer",
+    "importHint": "Fra Excel"
+  },
+  "donation": {
+    "title": "Gi",
+    "menuHint": "Støtt denne appen, med beløpet du velger",
+    "intro": "Støtt denne appen med en gave på beløpet du velger. Du betaler trygt med mobilpenger eller kort.",
+    "amount": "Beløp",
+    "other": "Annet beløp",
+    "bounds": "Mellom {min} og {max}.",
+    "give": "Gi {amount}",
+    "giveCard": "Gi {amount} med kort",
+    "unavailable": "Betaling er ikke tilgjengelig for øyeblikket. Prøv igjen senere.",
+    "waitingSlow": "Venter fortsatt. Gaven din blir registrert så snart betalingen kommer inn, selv om du lukker denne siden.",
+    "waitingCard": "Skriv inn kortet ditt på den sikre betalingssiden. Gaven din bekreftes her så snart betalingen er mottatt.",
+    "thanksTitle": "Takk for gaven din!",
+    "thanksText": "Gaven din på {amount} er mottatt. Måtte Herren gi deg hundrefold tilbake.",
+    "verse": "«Gud elsker en glad giver.» (2 Korinter 9,7)",
+    "done": "Ferdig"
+  },
+  "tour": {
+    "skip": "Hopp over",
+    "next": "Neste",
+    "done": "Forstått",
+    "stepOf": "{n}/{total}",
+    "replay": "Vis omvisningene i områdene igjen",
+    "replayText": "Hvert område presenterer seg på nytt",
+    "replayed": "Ferdig: hvert område presenterer seg på nytt ved neste besøk.",
+    "spaces": {
+      "home": "Hjem",
+      "reports": "Rapport",
+      "games": "Spill",
+      "bible": "Bibel",
+      "you": "Deg",
+      "prayer": "Bønn",
+      "hymns": "Salmer",
+      "teachings": "Undervisning",
+      "ministry": "Vår tjeneste",
+      "events": "Arrangementer",
+      "donate": "Gi",
+      "premium": "Premium",
+      "documents": "Våre dokumenter",
+      "notifications": "Varsler"
+    },
+    "steps": {
+      "homeDay": {
+        "title": "Dagen din på et øyeblikk",
+        "text": "Den gylne ringen fylles opp med den daglige rapporten din. Ved siden av: målene dine, retrettene dine, rekka di og dagene i uken din."
+      },
+      "homeReport": {
+        "title": "Dagens rapport",
+        "text": "Start den her, eller fortsett der du slapp. Den lagres selv uten forbindelse."
+      },
+      "homeShortcuts": {
+        "title": "Salmer og bønn",
+        "text": "Fellesskapets salmebøker og retrettene dine på 15 minutter er ett trykk unna."
+      },
+      "homeBell": {
+        "title": "Kunngjøringer",
+        "text": "Bjellen gir deg nyheter fra lederne dine; et merke forteller deg når det er noe nytt."
+      },
+      "reportsViews": {
+        "title": "I dag, Historikk, Oversikt",
+        "text": "Fyll ut dagen din, se tilbake på tidligere dager, og se deretter veien din over uken, måneden eller året."
+      },
+      "reportsDay": {
+        "title": "En annen dag",
+        "text": "Glemte du å fylle ut i går? Velg dagen i kalenderen."
+      },
+      "reportsStopwatch": {
+        "title": "Stoppeklokken",
+        "text": "Ta tiden på bønnen eller lesingen din: minuttene legges til rapporten din av seg selv."
+      },
+      "reportsItems": {
+        "title": "Punktene og målene dine",
+        "text": "Legg til dine egne punkter og sett et mål for hvert av dem, i ditt eget tempo."
+      },
+      "reportsExport": {
+        "title": "Eksporter rapportene dine",
+        "text": "Som PDF til å skrive ut eller sende, et regneark for Excel eller en melding for WhatsApp, for perioden du velger. Det er en Premium-funksjon."
+      },
+      "gamesStats": {
+        "title": "Din framgang",
+        "text": "Rekka di, poengene dine og dagens mål; lenger ned, leksjonsveien din. Poeng er til spillet, aldri et mål på troen din."
+      },
+      "gamesExtras": {
+        "title": "Toppliste, flukt og uten nett",
+        "text": "Bli med på topplisten hvis du vil, flyg til Kanaan med «Vers på flukt», og lagre et kurs for å spille uten forbindelse."
+      },
+      "biblePassage": {
+        "title": "Bok og kapittel",
+        "text": "Trykk her for å velge en tekst, eller sveip for å bytte kapittel. Trykk på et vers for å markere, lagre eller dele det."
+      },
+      "bibleVersion": {
+        "title": "Oversettelsen",
+        "text": "Bytt oversettelse, og last ned en for å lese og søke uten forbindelse."
+      },
+      "bibleListen": {
+        "title": "Lytt til Ordet",
+        "text": "Telefonens stemme leser kapitlet for deg, vers for vers."
+      },
+      "bibleMore": {
+        "title": "Enda mer",
+        "text": "Leseplanen din, memorering, Mine vers, konkordansen og bokmerket finner du her."
+      },
+      "youCard": {
+        "title": "Kortet ditt",
+        "text": "Bildet ditt, navnet ditt og brukernavnet ditt: brødrene og søstrene dine finner deg med brukernavnet."
+      },
+      "youNumbers": {
+        "title": "Din vandring",
+        "text": "Rekka di, trinnene dine og tiden din med Gud denne måneden. De er dine: du bestemmer hva du deler."
+      },
+      "youDiscover": {
+        "title": "Oppdag",
+        "text": "Arrangementer, vår tjeneste, lydundervisning og fellesskapets dokumenter."
+      },
+      "youSettings": {
+        "title": "Innstillinger",
+        "text": "Påminnelser, utseende, språk … og en måte å se disse omvisningene igjen når du vil."
+      },
+      "prayerToday": {
+        "title": "Dagens bønn",
+        "text": "Dagene du ba denne uken, bønnetiden din og retretten du kan starte nå."
+      },
+      "prayerReminders": {
+        "title": "Påminnelsene dine",
+        "text": "Velg et tidspunkt for hver retrett: morgen, middag, kveld og natt."
+      },
+      "prayerRoutine": {
+        "title": "Din daglige rutine",
+        "text": "Fire retretter på 15 minutter, veiledet punkt for punkt. Hver av dem legger tiden sin til rapporten din."
+      },
+      "prayerTogether": {
+        "title": "Be sammen",
+        "text": "Opprett et emne for iherdig bønn og inviter brødre og søstre til å bære det sammen med deg."
+      },
+      "hymnsBook": {
+        "title": "Salmeboken",
+        "text": "Sveip på omslaget eller trykk på navnet for å bytte salmebok. Alt fungerer uten nett."
+      },
+      "hymnsNumber": {
+        "title": "Gå til nummer",
+        "text": "Skriv inn nummeret som ble kunngjort i gudstjenesten, så åpnes salmen."
+      },
+      "hymnsSearch": {
+        "title": "Søk",
+        "text": "Finn en salme med tittelen eller noen ord fra teksten."
+      },
+      "hymnsViews": {
+        "title": "Favoritter og nylige",
+        "text": "Trykk på stjernen på en salme for å ta vare på den; de siste du sang, venter på deg her."
+      },
+      "teachingsSearch": {
+        "title": "Finn et budskap",
+        "text": "Med tittelen, taleren eller et ord fra beskrivelsen."
+      },
+      "teachingsFilters": {
+        "title": "Filtrer",
+        "text": "Velg en taler, et år eller en utgave."
+      },
+      "teachingsCategories": {
+        "title": "Emner",
+        "text": "Gå fra ett emne til et annet; «Nedlastet» samler budskapene dine til å lytte til uten nett."
+      },
+      "ministryNations": {
+        "title": "Nasjonene",
+        "text": "Drei globusen over nasjonene der arbeidet er til stede, og be for hver av dem."
+      },
+      "ministryLives": {
+        "title": "Vår grunnlegger og vår leder",
+        "text": "Livene deres, de viktige datoene deres og det Gud har gjort gjennom dem."
+      },
+      "ministryMenu": {
+        "title": "Vårt formål, misjonærer og helter",
+        "text": "Tjenestens tre mål, og livene til dem som har tjent den."
+      },
+      "eventsNext": {
+        "title": "Arrangementer i fellesskapet",
+        "text": "Det neste vises her: trykk på det for å se programmet, melde deg på, få en påminnelse eller legge det til i kalenderen."
+      },
+      "donateAmounts": {
+        "title": "Gaven din",
+        "text": "Velg et beløp eller skriv inn ditt eget. Støtten din holder appen i gang for hele fellesskapet."
+      },
+      "donateMethod": {
+        "title": "Betalingsmåten din",
+        "text": "Mobilpenger eller kort, i valutaen til landet ditt."
+      },
+      "donateGive": {
+        "title": "Gi",
+        "text": "Betalingen går via en sikker side. «Gud elsker en glad giver» (2 Korinter 9,7)."
+      },
+      "premiumBenefits": {
+        "title": "Hva Premium gir i tillegg",
+        "text": "Ekstra bekvemmeligheter, som undervisning uten nett, året ditt med Gud eller widgeten. Kjernen i appen forblir gratis."
+      },
+      "premiumPlans": {
+        "title": "Abonnementene",
+        "text": "Velg lengden som passer deg: månedlig, seks måneder, årlig eller for livet."
+      },
+      "documentsSearch": {
+        "title": "Finn et dokument",
+        "text": "Med tittelen, beskrivelsen eller kategorien. Trykk på et dokument for å åpne det, på pilen for å ta vare på det."
+      },
+      "documentsCategories": {
+        "title": "Kategorier",
+        "text": "Bla gjennom biblioteket emne for emne."
+      },
+      "notificationsInbox": {
+        "title": "Kunngjøringer",
+        "text": "Nyheter fra lederne dine kommer hit, med bildene og PDF-ene deres."
+      }
+    }
+  }
+}

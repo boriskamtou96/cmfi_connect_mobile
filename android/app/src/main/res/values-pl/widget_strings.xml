@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home-screen widget in the launcher's list (TodayWidgetProvider) -->
+<resources>
+    <string name="today_widget_name">Dzisiejszy raport</string>
+    <string name="today_widget_description">Twój raport dnia i twoje cele.</string>
+    <string name="today_widget_title">Dziś</string>
+    <string name="today_widget_todo">Do wypełnienia</string>
+    <!-- the "Verset du jour" widget (VerseWidgetProvider) -->
+    <string name="verse_widget_name">Werset dnia</string>
+    <string name="verse_widget_description">Werset z Biblii każdego dnia.</string>
+    <string name="verse_widget_title">Werset dnia</string>
+    <string name="verse_widget_empty">Otwórz aplikację, aby zobaczyć werset dnia.</string>
+    <string name="verse_widget_sample">Tak bowiem Bóg umiłował świat, że Syna swego jednorodzonego dał.</string>
+    <string name="verse_widget_sample_reference">Jana 3:16</string>
+</resources>

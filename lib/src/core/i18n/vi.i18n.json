@@ -1,0 +1,3545 @@
+{
+  "app": {
+    "name": "CMFI Connect",
+    "tagline": "Cùng nhau lớn lên mỗi ngày.",
+    "languageName": "Tiếng Việt",
+    "shareInvite": "Tải ứng dụng CMFI Connect nhé: {url}"
+  },
+  "common": {
+    "retry": "Thử lại",
+    "cancel": "Hủy",
+    "save": "Lưu",
+    "close": "Đóng",
+    "back": "Quay lại",
+    "soon": "Sắp có",
+    "optional": "(không bắt buộc)",
+    "and": "và",
+    "loading": "Đang tải…",
+    "done": "Xong",
+    "rangeStart": "Từ",
+    "rangeEnd": "Đến"
+  },
+  "errors": {
+    "network": "Không có kết nối mạng. Bạn kiểm tra lại mạng rồi thử lại nhé.",
+    "unauthorized": "Phiên đăng nhập của bạn đã hết hạn. Vui lòng đăng nhập lại.",
+    "invalidCredentials": "Số điện thoại hoặc mật khẩu không đúng.",
+    "badRequest": "Có thông tin chưa hợp lệ.",
+    "conflict": "Mục này đã tồn tại.",
+    "notFound": "Không tìm thấy mục này.",
+    "server": "Máy chủ đang gặp sự cố. Bạn thử lại sau ít phút nhé.",
+    "unknown": "Đã có lỗi xảy ra. Bạn thử lại nhé.",
+    "forbidden": "Bạn không được phép thực hiện thao tác này.",
+    "eventFull": "Sự kiện này đã hết chỗ.",
+    "registrationClosed": "Việc đăng ký sự kiện này đã đóng.",
+    "mediaTooLarge": "Ảnh này quá lớn (tối đa 8 MB).",
+    "mediaUnsupported": "Hãy chọn ảnh JPEG hoặc PNG.",
+    "notParticipant": "Hãy tham gia chủ đề này trước để tính số lần tuyên bố của bạn.",
+    "importunityClosed": "Chủ đề này đã đóng: không còn tính số lần tuyên bố nữa.",
+    "usernameNotFound": "Không có ai dùng tên người dùng này. Bạn kiểm tra lại chính tả nhé.",
+    "ownerCannotLeave": "Bạn là người tạo chủ đề này: hãy xóa chủ đề thay vì rời khỏi.",
+    "tooManyPeople": "Danh sách của bạn đã đầy (tối đa 500 người).",
+    "avatarInvalid": "Không dùng được ảnh này. Bạn chọn ảnh khác nhé.",
+    "reportsNotShared": "Thành viên này không còn chia sẻ báo cáo của mình.",
+    "invalidPhone": "Số này không được nhận diện. Hãy thêm mã quốc gia (+237…).",
+    "providerUnavailable": "Nhà mạng này hiện không nhận thanh toán này.",
+    "amountOutOfBounds": "Số tiền này vượt quá mức nhà mạng chấp nhận.",
+    "alreadyPaid": "Bạn đã thanh toán đăng ký này rồi.",
+    "paymentsDisabled": "Thanh toán bằng ví điện thoại hiện chưa khả dụng.",
+    "paymentRequired": "Sự kiện này thu phí: hãy thanh toán đăng ký bằng ví điện thoại (mobile money).",
+    "paidRegistration": "Đăng ký đã thanh toán: hãy liên hệ ban tổ chức để hủy.",
+    "eventHasPayments": "Đã có thành viên thanh toán: hãy hoàn tiền cho họ trước từ trang quản trị.",
+    "peoplePaid": "Không thể thay đổi số người của một đăng ký đã thanh toán.",
+    "cardsDisabled": "Thanh toán bằng thẻ hiện chưa khả dụng.",
+    "cardMinimum": "Số tiền này quá nhỏ để thanh toán bằng thẻ: hãy thanh toán bằng ví điện thoại (mobile money)."
+  },
+  "validation": {
+    "required": "Vui lòng điền mục này",
+    "phoneRequired": "Nhập số điện thoại của bạn",
+    "passwordRequired": "Nhập mật khẩu của bạn",
+    "passwordTooShort": "Ít nhất 6 ký tự",
+    "invalidPhone": "Số điện thoại không hợp lệ",
+    "invalidEmail": "Địa chỉ email không hợp lệ",
+    "invalidCode": "Chỉ dùng chữ cái và chữ số, không có khoảng trắng"
+  },
+  "welcome": {
+    "seek": {
+      "before": "Mỗi ngày, hãy tìm kiếm ",
+      "marked": "Đức Chúa Trời",
+      "after": " trước hết",
+      "text": "Ghi lại việc đọc Kinh Thánh, cầu nguyện và kiêng ăn chỉ trong vài giây… rồi xem bạn tiến bộ từng tuần."
+    },
+    "worship": {
+      "before": "Hát và ",
+      "marked": "cầu nguyện",
+      "after": ", dù bạn ở đâu",
+      "text": "Tìm các bài thánh ca của cộng đồng và cùng anh chị em mang các đề tài cầu nguyện mỗi ngày."
+    },
+    "community": {
+      "before": "Luôn gần gũi ",
+      "marked": "cộng đồng",
+      "after": " của bạn",
+      "text": "Các sự kiện và thông báo của hội thánh bạn, gói gọn một nơi, để bạn không bỏ lỡ điều gì."
+    },
+    "step": "Màn hình {current}/{total}",
+    "sample": {
+      "name": "Ân",
+      "withGod": "1 giờ 15 với Đức Chúa Trời hôm nay",
+      "streakDays": "24 ngày",
+      "bibleReading": "Đọc Kinh Thánh",
+      "chapters": "10 chương",
+      "hymnNumber": "Số 1",
+      "hymnTitle": "Donnons-Lui la gloire",
+      "hymnBook": "Chants d'édification, volume 1",
+      "hymnLines": "Alléluia, louez notre Dieu,\nLe Tout-Puissant qui a pris Son règne.",
+      "hymnChorus": "Donnons-Lui la gloire (2x)",
+      "praying": "12 người đang cầu nguyện",
+      "retreat": "Trại tĩnh nguyện thanh niên",
+      "place": "Yaoundé · 3 ngày",
+      "register": "Đăng ký",
+      "announcement": "Thông báo",
+      "notice": "Buổi thờ phượng Chúa nhật bắt đầu lúc 9 giờ sáng."
+    },
+    "next": "Tiếp tục",
+    "skip": "Bỏ qua",
+    "createAccount": "Tạo tài khoản",
+    "haveAccount": "Tôi đã có tài khoản"
+  },
+  "auth": {
+    "phone": "Số điện thoại",
+    "dialCode": "Mã quốc gia: {code}",
+    "password": "Mật khẩu",
+    "showPassword": "Hiện mật khẩu",
+    "hidePassword": "Ẩn mật khẩu",
+    "login": {
+      "title": "Chào mừng bạn trở lại",
+      "subtitle": "Đăng nhập để tiếp tục hành trình đi với Đức Chúa Trời và cộng đồng của bạn.",
+      "welcomeBack": "Vui vì có bạn ở đây!",
+      "submit": "Đăng nhập",
+      "noAccount": "Chưa có tài khoản?",
+      "createAccount": "Tạo tài khoản"
+    },
+    "register": {
+      "step": "{current} / {total}",
+      "title": "Tạo tài khoản của bạn",
+      "subtitle": "Bạn sẽ đăng nhập bằng số điện thoại.",
+      "firstName": "Tên",
+      "lastName": "Họ",
+      "passwordHelp": "Ít nhất 6 ký tự",
+      "email": "Email",
+      "submit": "Tiếp tục",
+      "haveAccount": "Đã có tài khoản?",
+      "login": "Đăng nhập",
+      "alreadyUsed": "Số điện thoại hoặc email này đã có tài khoản. Hãy đăng nhập nhé.",
+      "emailHint": "ban@example.com"
+    },
+    "church": {
+      "title": "Hội thánh của bạn",
+      "subtitle": "Thông tin này giúp các lãnh đạo tìm thấy bạn. Bạn có thể đổi sau.",
+      "editTitle": "Hồ sơ của tôi",
+      "editSubtitle": "Cập nhật tên, hội thánh và hội chúng của bạn.",
+      "country": "Quốc gia",
+      "countryHint": "Chọn quốc gia của bạn",
+      "city": "Thành phố",
+      "cityHint": "Yaoundé",
+      "church": "Hội thánh",
+      "churchHint": "Tên hội thánh của bạn",
+      "assembly": "Hội chúng",
+      "assemblyHint": "Tên hội chúng của bạn",
+      "info": "Bạn đã chuyển nơi ở hoặc đổi hội chúng? Bạn có thể cập nhật mọi thứ trong hồ sơ.",
+      "submit": "Hoàn tất",
+      "skip": "Bỏ qua bước này",
+      "saved": "Đã lưu hồ sơ"
+    },
+    "forgot": {
+      "link": "Quên mật khẩu?",
+      "title": "Quên mật khẩu",
+      "phoneText": "Nhập số điện thoại của bạn: chúng tôi sẽ nhắn một mã để bạn chọn mật khẩu mới.",
+      "sendCode": "Nhận mã",
+      "codeTitle": "Nhập mã",
+      "codeText": "Chúng tôi đã gửi mã gồm 6 chữ số đến {phone}.",
+      "code": "Mã nhận qua tin nhắn",
+      "codeInvalid": "Mã gồm 6 chữ số",
+      "verify": "Xác nhận",
+      "resend": "Gửi lại mã",
+      "resendIn": "Gửi lại sau {seconds} giây",
+      "changeNumber": "Đổi số",
+      "passwordTitle": "Mật khẩu mới",
+      "passwordText": "Chọn mật khẩu mới cho tài khoản của bạn.",
+      "submit": "Lưu và đăng nhập",
+      "done": "Đã đổi mật khẩu. Chào mừng bạn trở lại!",
+      "remembered": "Nhớ ra rồi?",
+      "invalidCode": "Mã này không đúng.",
+      "expired": "Mã đã hết hạn. Hãy yêu cầu mã mới.",
+      "tooManyRequests": "Bạn đã thử quá nhiều lần. Hãy thử lại sau ít phút.",
+      "unavailable": "Hiện chưa thể đặt lại mật khẩu.",
+      "noAccount": "Không có tài khoản nào dùng số này.",
+      "adminText": "Hãy nhờ một lãnh đạo trong hội chúng của bạn hoặc đội ngũ CMFI Connect cấp cho bạn một mật khẩu tạm thời.",
+      "adminNext": "Đăng nhập bằng số điện thoại và mật khẩu đó: ứng dụng sẽ yêu cầu bạn chọn mật khẩu mới ngay.",
+      "writeTeam": "Nhắn cho đội ngũ",
+      "mailSubject": "Quên mật khẩu"
+    },
+    "biometric": {
+      "faceId": "Face ID",
+      "touchId": "Touch ID",
+      "fingerprint": "vân tay của bạn",
+      "face": "khuôn mặt của bạn",
+      "signIn": "Đăng nhập bằng {method}",
+      "askTitle": "Đăng nhập bằng {method}?",
+      "askText": "Lần sau bạn không cần gõ mật khẩu: mật khẩu được giữ trong kho bảo mật của điện thoại.",
+      "enable": "Bật",
+      "later": "Để sau",
+      "reason": "Đăng nhập vào CMFI Connect",
+      "enableReason": "Bật đăng nhập nhanh vào CMFI Connect",
+      "changed": "Mật khẩu của bạn đã thay đổi: hãy đăng nhập bằng mật khẩu, rồi bật lại {method}.",
+      "settings": "Đăng nhập bằng {method}",
+      "settingsText": "Không cần gõ mật khẩu",
+      "passwordTitle": "Mật khẩu của bạn",
+      "passwordLabel": "Mật khẩu",
+      "confirm": "Xác nhận",
+      "enabled": "Đã bật đăng nhập bằng {method}"
+    },
+    "social": {
+      "or": "hoặc",
+      "orWith": "hoặc tiếp tục với",
+      "continueWith": "Tiếp tục với {provider}",
+      "unavailable": "Hiện chưa thể đăng nhập bằng Google hoặc Apple.",
+      "failed": "Đăng nhập chưa thành công. Bạn thử lại nhé.",
+      "expired": "Phiên đăng nhập đã hết hạn. Hãy bắt đầu lại với Google hoặc Apple.",
+      "completeTitle": "Còn một bước nữa",
+      "completeText": "Tài khoản {provider} của bạn đã được xác minh. Hãy cho biết tên của bạn; số điện thoại không bắt buộc.",
+      "create": "Tạo tài khoản",
+      "phoneTakenTitle": "Số này đã có tài khoản",
+      "phoneTakenText": "Nhập mật khẩu của tài khoản đó để liên kết: sau đó bạn có thể đăng nhập bằng {provider} hoặc bằng mật khẩu.",
+      "link": "Liên kết và đăng nhập",
+      "identityTaken": "Tài khoản {provider} này đã được liên kết với một tài khoản CMFI Connect khác."
+    },
+    "change": {
+      "title": "Mật khẩu",
+      "text": "Chọn mật khẩu mới cho tài khoản của bạn.",
+      "setTitle": "Tạo mật khẩu",
+      "setText": "Tài khoản của bạn đăng nhập bằng Google hoặc Apple. Có mật khẩu, bạn cũng có thể đăng nhập bằng số điện thoại.",
+      "forcedTitle": "Chọn mật khẩu của bạn",
+      "forcedText": "Bạn đã đăng nhập bằng mật khẩu tạm thời. Hãy chọn một mật khẩu mới chỉ mình bạn biết để tiếp tục.",
+      "current": "Mật khẩu hiện tại",
+      "newPassword": "Mật khẩu mới",
+      "again": "Nhập lại mật khẩu mới",
+      "mismatch": "Hai mật khẩu không khớp nhau.",
+      "same": "Hãy chọn mật khẩu khác với mật khẩu hiện tại.",
+      "submit": "Lưu",
+      "done": "Đã lưu mật khẩu.",
+      "wrongCurrent": "Mật khẩu hiện tại không đúng."
+    }
+  },
+  "countries": {
+    "dialCodeTitle": "Mã quốc gia",
+    "title": "Quốc gia của bạn",
+    "search": "Tìm quốc gia hoặc mã",
+    "none": "Không có quốc gia nào phù hợp",
+    "change": "Đổi quốc gia"
+  },
+  "nav": {
+    "home": "Trang chủ",
+    "reports": "Báo cáo",
+    "hymns": "Thánh ca",
+    "prayer": "Cầu nguyện",
+    "bible": "Kinh Thánh",
+    "games": "Trò chơi",
+    "menu": "Bạn"
+  },
+  "home": {
+    "greeting": "Xin chào {name}",
+    "greetingNoName": "Xin chào",
+    "progress": "{filled}/{total}",
+    "progressLabel": "mục đã điền",
+    "goals": "mục tiêu",
+    "weekTitle": "Tuần của bạn",
+    "community": "Đang diễn ra tại CMFI",
+    "eventsTitle": "Sự kiện",
+    "hymnsTitle": "Thánh ca",
+    "hymnsOpen": "Mở sách thánh ca",
+    "continueMyReport": "Tiếp tục báo cáo của tôi",
+    "startMyReport": "Bắt đầu báo cáo của tôi",
+    "items": "mục",
+    "goalsTitle": "Mục tiêu",
+    "retreatsTitle": "Giờ tĩnh nguyện",
+    "retreatsValue": "{n}/4",
+    "streakTitle": "Chuỗi ngày",
+    "resume": "Tiếp tục từ chỗ bạn đã dừng",
+    "hymnNumber": "Thánh ca số {number}",
+    "seeAll": "Xem tất cả",
+    "retreatsDone": "Đã xong 4 giờ tĩnh nguyện trong ngày",
+    "days(plural, param=n)": {
+      "other": "{n} ngày"
+    },
+    "hideNumbers": "Ẩn số liệu của tôi",
+    "showNumbers": "Hiện số liệu của tôi",
+    "numbersHidden": "đã ẩn",
+    "daysShort": "{n} ngày",
+    "prayTogether": "Cùng cầu nguyện",
+    "invitedBy": "{name} mời bạn cầu nguyện",
+    "soulsTitle": "Linh hồn cần liên lạc lại",
+    "listenTitle": "Bài giảng",
+    "soulsText(plural, param=n)": {
+      "other": "{n} người hôm nay"
+    },
+    "timeToday": "{time} với Đức Chúa Trời hôm nay",
+    "timeTodayNone": "Hôm nay chưa ghi thời gian với Đức Chúa Trời",
+    "timeSpoken": "Thời gian với Đức Chúa Trời: {time}"
+  },
+  "reports": {
+    "title": "Báo cáo hằng ngày",
+    "myItems": "Các mục của tôi",
+    "tabs": {
+      "today": "Hôm nay",
+      "history": "Lịch sử",
+      "summary": "Tổng kết"
+    },
+    "pickDay": "Chọn ngày",
+    "filled": "Đã điền {filled}/{total}",
+    "statusSaved": "Đã lưu",
+    "statusModified": "Chưa lưu",
+    "standard": "Mặc định",
+    "personal": "Các mục của tôi",
+    "createItem": "Tạo một mục",
+    "add": "Thêm {label}",
+    "note": "Ghi chú trong ngày",
+    "noteHint": "Một câu Kinh Thánh, điều bạn biết ơn…",
+    "save": "Lưu ngày này",
+    "saved": "Đã lưu ngày này",
+    "measure": {
+      "quantity": "{unit}",
+      "duration": "thời lượng",
+      "both": "{unit} và thời lượng",
+      "quantityNoUnit": "số lượng",
+      "bothNoUnit": "số lượng và thời lượng"
+    },
+    "times(plural, param=n)": {
+      "other": "{n} lần"
+    },
+    "sheet": {
+      "quantity": "Số lượng",
+      "duration": "Thời lượng",
+      "minus1": "− 1 phút",
+      "plus1": "+ 1 phút",
+      "removeMinute": "Bớt một phút",
+      "addMinute": "Thêm một phút",
+      "holdToRepeat": "Giữ để tăng nhanh hơn",
+      "decrease": "Giảm",
+      "increase": "Tăng",
+      "clear": "Xóa",
+      "validate": "Xong"
+    },
+    "history": {
+      "daysFilled": "Đã điền {filled}/{total} ngày",
+      "legendFilled": "Đã điền",
+      "legendMissing": "Chưa có báo cáo",
+      "none": "Chưa có báo cáo",
+      "fill": "Điền",
+      "inProgress": "Đang thực hiện",
+      "previousMonth": "Tháng trước",
+      "nextMonth": "Tháng sau",
+      "today": "hôm nay"
+    },
+    "summary": {
+      "week": "Tuần",
+      "month": "Tháng",
+      "year": "Năm",
+      "range": "Từ {from} đến {to}",
+      "regularity": "Mức đều đặn",
+      "daysFilled": "ngày đã điền",
+      "missingDays(plural, param=n)": {
+        "other": "{n} ngày chưa có báo cáo: {days}"
+      },
+      "missingCount(plural, param=n)": {
+        "other": "{n} ngày chưa có báo cáo"
+      },
+      "noMissing": "Không bỏ ngày nào, bạn giỏi lắm!",
+      "perDay": "{value} mỗi ngày đã điền",
+      "days(plural, param=n)": {
+        "other": "{n} ngày"
+      },
+      "notFilled": "Chưa điền",
+      "barsCaption": "Theo ngày · cột cao nhất: {max}",
+      "barsCaptionMonthly": "Theo tháng · cột cao nhất: {max}",
+      "empty": "Chưa có báo cáo nào trong giai đoạn này.",
+      "goalDays(plural, param=n)": {
+        "other": "Đạt mục tiêu {n}/{total} ngày"
+      },
+      "share": "Chia sẻ bản tổng kết này",
+      "goals": "Mục tiêu",
+      "goalsAverage": "Mức hoàn thành trung bình các mục tiêu của bạn",
+      "goalsHint": "Ngày nào cũng được tính, kể cả ngày để trống. Hôm nay được tính khi bạn đã điền.",
+      "evolution": "Các mục tiêu của bạn tiến triển thế nào",
+      "evolutionHint": "Từng tuần, trong 12 tuần gần nhất.",
+      "premiumYear": "Tổng kết theo năm và tiến triển các mục tiêu có trong gói Premium.",
+      "time": {
+        "title": "Thời gian với Đức Chúa Trời",
+        "perDay": "trung bình {time} mỗi ngày",
+        "none": "Chưa ghi thời gian nào trong giai đoạn này."
+      }
+    },
+    "noItems": "Chưa có gì để điền.",
+    "statusPending": "Chưa gửi",
+    "savedOffline": "Không có mạng: ngày này được giữ trong điện thoại và sẽ được gửi sớm nhất có thể.",
+    "pendingBanner(plural, param=n)": {
+      "other": "{n} ngày đang chờ có mạng để gửi"
+    },
+    "export": "Xuất báo cáo của tôi",
+    "goal": "Mục tiêu: {value}",
+    "goalReached": "Đã đạt mục tiêu",
+    "dayGoals": "Mục tiêu trong ngày",
+    "goalsReached": "Đã đạt: {reached}/{total}",
+    "standardItems": {
+      "lb": "Đọc Kinh Thánh",
+      "ps": "Cầu nguyện riêng",
+      "rdqad": "Suy ngẫm",
+      "pg": "Cầu nguyện nhóm",
+      "llc": "Đọc sách Cơ Đốc",
+      "jc": "Kiêng ăn hoàn toàn",
+      "jp": "Kiêng ăn một phần",
+      "dimes": "Một phần mười",
+      "off": "Của dâng"
+    },
+    "units": {
+      "chapters": {
+        "name": "Số chương",
+        "label": "chương",
+        "symbol": "chương",
+        "count(plural, param=n)": {
+          "other": "{value} chương"
+        }
+      },
+      "times": {
+        "name": "Số lần",
+        "label": "lần",
+        "symbol": "lần",
+        "count(plural, param=n)": {
+          "other": "{value} lần"
+        }
+      },
+      "pages": {
+        "name": "Số trang",
+        "label": "trang",
+        "symbol": "trang",
+        "count(plural, param=n)": {
+          "other": "{value} trang"
+        }
+      },
+      "percent": {
+        "name": "Tỷ lệ phần trăm",
+        "label": "phần trăm",
+        "symbol": "%",
+        "count": "{value}%"
+      }
+    },
+    "timer": {
+      "start": "Bắt đầu bấm giờ",
+      "running": "Đang bấm giờ",
+      "startEnd": "Bắt đầu – kết thúc",
+      "from": "Giờ bắt đầu",
+      "to": "Giờ kết thúc",
+      "span": "Từ {from} đến {to}",
+      "pause": "Tạm dừng",
+      "resume": "Tiếp tục",
+      "finish": "Kết thúc",
+      "discard": "Hủy bấm giờ",
+      "paused": "Đã tạm dừng",
+      "added": "Đã thêm {time} vào “{item}”",
+      "noItem": "Đồng hồ đã dừng, nhưng mục này không còn trong báo cáo của bạn.",
+      "replaceTitle": "Thay thế đồng hồ bấm giờ?",
+      "replaceText": "Đang có một đồng hồ chạy cho “{item}”. Đồng hồ đó sẽ dừng và không được tính.",
+      "replace": "Thay thế",
+      "channel": "Đồng hồ đang chạy",
+      "ongoingBody": "Chạm để tạm dừng hoặc kết thúc",
+      "pickButton": "Bắt đầu bấm giờ",
+      "pickTitle": "Bạn muốn bấm giờ cho mục nào?",
+      "pickHint": "Khi kết thúc, số phút sẽ tự động được cộng vào báo cáo hôm nay.",
+      "pickEmpty": "Không có mục nào trong báo cáo của bạn được tính theo thời gian.",
+      "todayMinutes": "{time} hôm nay",
+      "notYet": "Hôm nay chưa có"
+    }
+  },
+  "reminder": {
+    "comeback": {
+      "channel": "Nhắc nhở nhẹ nhàng",
+      "day3Title": "Chúa đang chờ bạn",
+      "day3Body": "Đôi dòng về ngày của bạn nhé? Chỉ một mục cũng đủ.",
+      "day7Title": "Đã một tuần rồi",
+      "day7Body": "Bạn cứ tiếp tục bất cứ lúc nào, ở bất cứ nơi đâu.",
+      "day21Title": "Chỗ của bạn vẫn còn đây",
+      "day21Body": "Báo cáo của bạn đang chờ, không có gì phải bù cả.",
+      "setting": "Nhắc tôi nếu tôi nghỉ vài ngày",
+      "settingText": "Tối đa 3 tin nhắn ngắn, rồi thôi"
+    },
+    "title": "Báo cáo hằng ngày của bạn",
+    "body": "Dành một phút ghi lại việc đọc Kinh Thánh, cầu nguyện… trước khi hết ngày.",
+    "channel": "Nhắc báo cáo",
+    "settings": "Nhắc nhở buổi tối",
+    "off": "Tắt",
+    "switchLabel": "Nhắc tôi điền báo cáo trong ngày",
+    "switchHint": "Chỉ khi ngày đó chưa được điền.",
+    "time": "Giờ nhắc",
+    "offerTitle": "Nhắc nhở mỗi buổi tối?",
+    "offerText": "Nếu ngày của bạn chưa được điền, ứng dụng sẽ nhắc bạn vào giờ bạn chọn. Nếu đã xong thì không nhắc.",
+    "offerAccept": "Bật nhắc nhở",
+    "offerLater": "Để sau",
+    "enabled": "Đã đặt nhắc lúc {time}",
+    "denied": "Thông báo của CMFI Connect đang bị chặn. Hãy cho phép trong phần cài đặt của điện thoại."
+  },
+  "export": {
+    "title": "Xuất",
+    "period": "Giai đoạn",
+    "thisWeek": "Tuần này",
+    "lastWeek": "Tuần trước",
+    "thisMonth": "Tháng này",
+    "lastMonth": "Tháng trước",
+    "thisYear": "Năm nay",
+    "custom": "Ngày khác",
+    "customPick": "Chọn ngày",
+    "format": "Định dạng",
+    "pdf": "PDF",
+    "pdfHint": "Tài liệu để gửi hoặc in",
+    "csv": "Bảng tính",
+    "csvHint": "Tệp CSV cho Excel hoặc Google Sheets",
+    "text": "Tin nhắn",
+    "textHint": "Bản tóm tắt để dán vào WhatsApp",
+    "button": "Xuất",
+    "shareButton": "Chia sẻ",
+    "preview(plural, param=filled)": {
+      "other": "Đã điền {filled}/{total} ngày · {items}"
+    },
+    "previewItems(plural, param=n)": {
+      "other": "{n} mục"
+    },
+    "empty": "Chưa có báo cáo nào trong giai đoạn này.",
+    "tooLong": "Chọn tối đa 366 ngày.",
+    "fileName": "bao-cao-hang-ngay",
+    "subject": "Báo cáo hằng ngày của tôi, {period}",
+    "doc": {
+      "title": "Báo cáo hằng ngày",
+      "regularity": "Mức đều đặn",
+      "daysFilled(plural, param=filled)": {
+        "other": "Đã điền {filled}/{total} ngày"
+      },
+      "totals": "Trong giai đoạn này",
+      "item": "Mục",
+      "total": "Tổng",
+      "days": "Ngày",
+      "average": "Trung bình / ngày đã điền",
+      "goal": "Đạt mục tiêu",
+      "detail": "Từng ngày",
+      "date": "Ngày",
+      "values": "Đã điền",
+      "note": "Ghi chú",
+      "noReport": "Chưa có báo cáo",
+      "generated": "Lập ngày {date} bằng CMFI Connect",
+      "page": "Trang {n} / {total}",
+      "filledColumn": "Báo cáo",
+      "yes": "có",
+      "no": "không",
+      "sentFrom": "Gửi từ CMFI Connect"
+    }
+  },
+  "items": {
+    "title": "Các mục của tôi",
+    "standardSection": "Mặc định · cho mọi người",
+    "personalSection": "Các mục cá nhân của tôi",
+    "emptyPersonal": "Bạn chưa có mục cá nhân nào.",
+    "archive": "Lưu trữ",
+    "archiveTitle": "Lưu trữ {code}?",
+    "archiveText": "Mục này sẽ không còn hiện trong báo cáo của bạn nữa. Số liệu của nó vẫn được giữ trong lịch sử.",
+    "archived": "Đã lưu trữ {code}",
+    "create": "Tạo một mục",
+    "footnote": "Mục đã lưu trữ không còn hiện trong báo cáo của bạn, nhưng số liệu của nó vẫn được giữ trong lịch sử.",
+    "measure": {
+      "quantity": "Số lượng · {unit}",
+      "quantityNoUnit": "Số lượng",
+      "duration": "Thời lượng",
+      "both": "Số lượng ({unit}) và thời lượng",
+      "bothNoUnit": "Số lượng và thời lượng"
+    },
+    "goalAdd": "Thêm mục tiêu",
+    "goal": "Mục tiêu: {value} mỗi ngày",
+    "goalTitle": "Mục tiêu hằng ngày",
+    "goalHint": "Điều bạn hướng tới mỗi ngày. Mục tiêu chỉ lưu trong điện thoại của bạn.",
+    "goalRemove": "Xóa",
+    "goalSaved": "Đã lưu mục tiêu",
+    "goalRemoved": "Đã xóa mục tiêu",
+    "edit": "Sửa {code}",
+    "limit": {
+      "title": "Thêm nhiều mục hơn với Premium",
+      "text(plural, param=n)": {
+        "other": "Không có Premium, bạn có thể tạo tối đa {n} mục cá nhân. Các mục bạn đang có vẫn luôn là của bạn, và lưu trữ một mục sẽ giải phóng một chỗ. Với Premium, bạn tạo bao nhiêu tùy thích để theo dõi mọi điều quan trọng trong hành trình đi với Đức Chúa Trời."
+      },
+      "discover": "Khám phá Premium",
+      "later": "Để sau",
+      "count": "{used}/{limit}",
+      "countLabel": "Mục cá nhân: {used}/{limit}"
+    }
+  },
+  "newItem": {
+    "title": "Mục mới",
+    "code": "Mã",
+    "label": "Tên",
+    "help": "Chữ cái và chữ số, tối đa 20 ký tự. Không dùng được mã của mục mặc định (LB, PS…).",
+    "measures": "Bạn đo điều gì",
+    "quantity": "Một số lượng",
+    "quantityHint": "Chương, trang, người…",
+    "unit": "Đơn vị hiển thị sau con số",
+    "unitHint": "người",
+    "duration": "Một thời lượng",
+    "durationHint": "Tính bằng giờ và phút",
+    "noMeasure": "Hãy chọn ít nhất một cách đo: số lượng, thời lượng hoặc cả hai.",
+    "preview": "Xem trước trong báo cáo của bạn",
+    "previewCode": "MÃ",
+    "previewLabel": "Tên mục",
+    "submit": "Tạo mục",
+    "created": "Đã tạo {code}.",
+    "codeTaken": "Mã này đã được dùng, bởi một mục mặc định hoặc một mục của bạn (kể cả mục đã lưu trữ).",
+    "codeHint": "EVG",
+    "labelHint": "Truyền giảng",
+    "editTitle": "Sửa mục",
+    "save": "Lưu",
+    "saved": "Đã cập nhật {code}.",
+    "measuresKept": "Cách đo không thay đổi: những ngày đã điền vẫn giữ nguyên."
+  },
+  "more": {
+    "title": "Thêm",
+    "editProfile": "Sửa hồ sơ của tôi",
+    "community": "Cộng đồng",
+    "events": "Sự kiện",
+    "reports": "Báo cáo hằng ngày",
+    "myItems": "Các mục của tôi",
+    "app": "Ứng dụng",
+    "language": "Ngôn ngữ",
+    "appearance": "Giao diện",
+    "themeSystem": "Tự động",
+    "themeSystemHint": "Chế độ tự động theo cài đặt sáng hoặc tối của điện thoại bạn.",
+    "themeLight": "Sáng",
+    "themeDark": "Tối",
+    "logout": "Đăng xuất",
+    "account": "Tài khoản",
+    "languageTitle": "Ngôn ngữ ứng dụng",
+    "completeProfile": "Thêm tên của bạn",
+    "accompaniment": "Đồng hành thuộc linh",
+    "exportReport": "Xuất báo cáo của tôi",
+    "logoutPendingTitle": "Có ngày chưa được gửi",
+    "logoutPendingText(plural, param=n)": {
+      "other": "{n} ngày được lưu khi không có mạng vẫn chưa được gửi. Nếu bạn đăng xuất bây giờ, những ngày này sẽ bị mất."
+    },
+    "logoutAnyway": "Đăng xuất",
+    "admin": "Quản trị",
+    "staff": "Đội ngũ và vai trò",
+    "manageEvents": "Quản lý sự kiện",
+    "manageDocuments": "Quản lý tài liệu",
+    "disciples": "Các môn đồ của tôi",
+    "version": "Phiên bản {version}",
+    "copyright": "© {year} Christian Missionary Fellowship International. Bảo lưu mọi quyền."
+  },
+  "authorities": {
+    "title": "Những người dẫn dắt thuộc linh của tôi",
+    "intro": "Những người đồng hành với bạn trong đức tin: người đào tạo môn đồ cho bạn và các người dẫn dắt khác.",
+    "discipleMaker": "Người đào tạo môn đồ",
+    "discipleMakerOf": "Người đào tạo môn đồ: {name}",
+    "noDiscipleMaker": "Chưa có người đào tạo môn đồ",
+    "others": "Những người dẫn dắt khác",
+    "empty": "Bạn chưa thêm ai.",
+    "add": "Thêm một người dẫn dắt",
+    "remove": "Xóa",
+    "removeTitle": "Xóa {name}?",
+    "removeText": "{name} sẽ không còn trong danh sách những người dẫn dắt thuộc linh của bạn.",
+    "removed": "{name} không còn trong danh sách của bạn.",
+    "count(plural, param=n)": {
+      "zero": "Chưa có ai",
+      "other": "{n} người"
+    },
+    "form": {
+      "title": "Người dẫn dắt mới",
+      "emailHint": "ten@example.com",
+      "isDiscipleMaker": "Đây là người đào tạo môn đồ của tôi",
+      "isDiscipleMakerHelp": "Người trực tiếp kèm cặp bạn. Bạn chỉ có một người.",
+      "discipleMakerTaken": "{name} đã là người đào tạo môn đồ của bạn. Hãy xóa người này khỏi danh sách để chọn người khác.",
+      "submit": "Thêm",
+      "added": "{name} giờ là một trong những người dẫn dắt của bạn.",
+      "searchLabel": "Tên người dùng của họ",
+      "searchHint": "tên người dùng",
+      "search": "Tìm",
+      "searchHelp": "Nếu họ dùng CMFI Connect, hãy tìm họ bằng tên người dùng. Họ sẽ nhận được lời mời của bạn, và thông tin liên hệ của họ sẽ hiện ra khi họ chấp nhận.",
+      "notFound": "Không có ai dùng tên @{username}.",
+      "invite": "Mời họ tham gia CMFI Connect",
+      "inviteText": "Chào bạn! Mình dùng CMFI Connect để theo dõi hành trình đi với Đức Chúa Trời, và mình muốn bạn đồng hành cùng mình. Bạn cài ứng dụng, tạo tài khoản, rồi gửi cho mình tên người dùng của bạn để mình thêm nhé.",
+      "inviteMine": "Tên người dùng của mình: @{username}",
+      "manual": "Chưa dùng ứng dụng? Nhập thông tin của họ",
+      "backToSearch": "Tìm bằng tên người dùng",
+      "request": "Gửi lời mời",
+      "requested": "Đã gửi lời mời đến {name}.",
+      "alreadyAdded": "Người này đã là một trong những người dẫn dắt của bạn.",
+      "makerExists": "Bạn đã có người đào tạo môn đồ.",
+      "yourself": "Đây là tên người dùng của chính bạn.",
+      "sharingHelp": "{name} sẽ xem được báo cáo của bạn: các mục đã điền, mức đều đặn và tỷ lệ phần trăm, không bao giờ thấy ghi chú của bạn. Bạn có thể dừng chia sẻ trên thẻ của họ."
+    },
+    "statusPending": "Đang chờ",
+    "statusDeclined": "Đã từ chối",
+    "pendingHelp": "Thông tin liên hệ của họ sẽ hiện ra khi {name} chấp nhận.",
+    "requests": "Lời mời",
+    "requestDiscipleMaker": "Mời bạn làm người đào tạo môn đồ của họ",
+    "requestAuthority": "Mời bạn đồng hành với họ",
+    "accept": "Chấp nhận",
+    "decline": "Từ chối",
+    "acceptedRequest": "Bạn giờ đang đồng hành với {name}.",
+    "declinedRequest": "Đã từ chối lời mời của {name}.",
+    "requestsCount(plural, param=n)": {
+      "other": "{n} yêu cầu xem báo cáo"
+    },
+    "sharing": {
+      "title": "Chia sẻ báo cáo của tôi",
+      "help": "{name} xem được báo cáo của bạn: các mục đã điền, mức đều đặn và tỷ lệ phần trăm, không bao giờ thấy ghi chú của bạn.",
+      "on": "Báo cáo của bạn đang được chia sẻ với {name}.",
+      "off": "{name} không còn xem được báo cáo của bạn."
+    },
+    "makeMaker": "Chọn làm người đào tạo môn đồ của tôi",
+    "makeMakerTitle": "Chọn {name} làm người đào tạo môn đồ của bạn?",
+    "makeMakerText": "{name} sẽ được thông báo.",
+    "makeMakerTextFormer": "{name} sẽ được thông báo. {former} vẫn ở trong danh sách những người dẫn dắt của bạn.",
+    "madeMaker": "{name} giờ là người đào tạo môn đồ của bạn."
+  },
+  "members": {
+    "username": "Tên người dùng",
+    "usernameHint": "ten.ho",
+    "usernameHelp": "Các thành viên khác sẽ tìm bạn bằng tên này.",
+    "usernameChecking": "Đang kiểm tra…",
+    "usernameFree": "@{username} dùng được",
+    "usernameCurrent": "Đây là tên người dùng hiện tại của bạn",
+    "usernameTaken": "Tên người dùng này đã có người dùng.",
+    "usernameInvalid": "Từ 3 đến 30 ký tự: chữ cái, chữ số, “.” và “_”, không bắt đầu hoặc kết thúc bằng dấu.",
+    "usernameReserved": "Tên người dùng này đã được giữ trước.",
+    "usernameSaved": "Đã lưu tên người dùng: @{username}",
+    "deleteAccount": {
+      "button": "Xóa tài khoản của tôi",
+      "title": "Xóa tài khoản của tôi",
+      "intro": "Việc này là vĩnh viễn. Tài khoản của bạn và mọi thứ liên quan sẽ bị xóa:",
+      "itemProfile": "hồ sơ, ảnh, tên người dùng và mật khẩu của bạn",
+      "itemReports": "toàn bộ báo cáo, các mục và mục tiêu của bạn",
+      "itemAuthorities": "những người dẫn dắt thuộc linh của bạn và các lời mời bạn đã nhận",
+      "itemEvents": "các đăng ký sự kiện của bạn",
+      "itemPrayer": "danh sách cầu nguyện, giờ tĩnh nguyện và các đề tài nài xin của bạn",
+      "kept": "Các sự kiện, tin tức, ảnh và đề tài cầu nguyện bạn đã đăng với tư cách quản trị viên vẫn được giữ lại cho cộng đồng, không kèm tên bạn.",
+      "passwordHelp": "Để xác nhận đúng là bạn.",
+      "confirm": "Xóa vĩnh viễn",
+      "done": "Tài khoản của bạn đã được xóa. Cầu xin Đức Chúa Trời ban phước cho bạn!",
+      "wrongPassword": "Mật khẩu không đúng.",
+      "lastSuperadmin": "Bạn là siêu quản trị viên duy nhất: hãy giao vai trò này cho người khác trước khi xóa tài khoản.",
+      "socialHelp": "Tài khoản của bạn đăng nhập bằng Google hoặc Apple: chính việc đó xác nhận việc xóa, không cần mật khẩu.",
+      "socialMissing": "Hãy đăng nhập lại bằng Google hoặc Apple, rồi thử lại."
+    }
+  },
+  "admin": {
+    "title": "Đội ngũ và vai trò",
+    "intro": "Quản trị viên quản lý những gì cả cộng đồng cùng chia sẻ. Chỉ siêu quản trị viên mới cấp hoặc thu hồi vai trò.",
+    "roleUser": "Thành viên",
+    "roleAdmin": "Quản trị viên",
+    "roleSuperadmin": "Siêu quản trị viên",
+    "giveRole": "Cấp vai trò",
+    "you": "bạn",
+    "roleFor": "Vai trò của @{username}",
+    "roleChanged": "@{username}: {role}",
+    "memberUsername": "Tên người dùng của thành viên",
+    "empty": "Chưa có quản trị viên nào."
+  },
+  "hymns": {
+    "searchHint": "Số, tựa đề hoặc lời bài hát",
+    "openNumber": "Đến một số",
+    "tabs": {
+      "all": "Tất cả",
+      "favorites": "Yêu thích",
+      "recent": "Gần đây"
+    },
+    "chooseBook": "Chọn sách thánh ca",
+    "count(plural, param=n)": {
+      "other": "{n} bài thánh ca"
+    },
+    "number": "Số {number}",
+    "emptyFavorites": "Chạm vào ngôi sao của một bài thánh ca để tìm lại nó ở đây.",
+    "emptyRecent": "Những bài thánh ca bạn mở sẽ hiện ở đây.",
+    "noResult": "Không có bài thánh ca nào khớp với “{query}”.",
+    "otherBooks": "Trong các sách thánh ca khác",
+    "upToDate": "Các sách thánh ca đã được cập nhật mới nhất.",
+    "updated": "Các sách thánh ca đã được cập nhật.",
+    "chorus": "Điệp khúc",
+    "chorusNumber": "Điệp khúc {label}",
+    "verse": "Câu {label}",
+    "times": "×{n}",
+    "loadFailed": "Không mở được các sách thánh ca.",
+    "reader": {
+      "smaller": "Chữ nhỏ hơn",
+      "larger": "Chữ lớn hơn",
+      "display": "Hiển thị",
+      "textSize": "Cỡ chữ",
+      "typeface": "Phông chữ",
+      "typefaceAuto": "Tự động",
+      "typefaceSans": "Hiện đại",
+      "typefaceSerif": "Cổ điển",
+      "typefaceAutoHelp": "Cổ điển khi chữ lớn",
+      "background": "Nền",
+      "themeAuto": "Tự động",
+      "themeLight": "Sáng",
+      "themeSepia": "Nâu sepia",
+      "themeDark": "Tối",
+      "repeatChorus": "Lặp lại điệp khúc sau mỗi câu",
+      "keepScreenOn": "Giữ màn hình luôn sáng",
+      "addFavorite": "Thêm vào yêu thích",
+      "removeFavorite": "Bỏ khỏi yêu thích",
+      "favoriteAdded": "Đã thêm vào yêu thích",
+      "favoriteRemoved": "Đã bỏ khỏi yêu thích",
+      "more": "Thêm tùy chọn",
+      "copy": "Sao chép lời bài hát",
+      "copied": "Đã sao chép lời bài hát",
+      "project": "Chế độ trình chiếu",
+      "pinchHint": "Chụm hoặc mở hai ngón tay trên màn hình để phóng to hoặc thu nhỏ chữ.",
+      "notFound": "Bài thánh ca này không còn trong sách.",
+      "share": "Chia sẻ lời bài hát",
+      "shareLines": "Chia sẻ một đoạn",
+      "themeBook": "Sách",
+      "previous": "Bài thánh ca trước",
+      "next": "Bài thánh ca sau"
+    },
+    "projection": {
+      "exit": "Thoát chế độ trình chiếu",
+      "previous": "Đoạn trước",
+      "next": "Đoạn sau",
+      "position": "{current} / {total}",
+      "hint": "Chạm bên phải để đi tiếp, bên trái để quay lại."
+    },
+    "pad": {
+      "title": "Đến bài thánh ca",
+      "open": "Mở",
+      "erase": "Xóa",
+      "notFound": "Không có bài thánh ca số {number} trong sách này",
+      "placeholder": "Nhập một số"
+    },
+    "changeBook": "Đổi sách thánh ca",
+    "random": "Ngẫu nhiên",
+    "lyrics": {
+      "hint": "Chạm vào một dòng để thêm",
+      "chosen(plural, param=n)": {
+        "other": "Đã chọn {n} dòng"
+      },
+      "share": "Chia sẻ",
+      "clear": "Bỏ chọn",
+      "image": "Hình ảnh",
+      "text": "Văn bản",
+      "color": "Màu thẻ",
+      "save": "Lưu",
+      "saved": "Đã lưu ảnh vào thư viện ảnh của bạn",
+      "saveDenied": "Hãy cho phép truy cập ảnh để lưu hình.",
+      "saveFailed": "Không lưu được ảnh.",
+      "shareImage": "Chia sẻ hình ảnh",
+      "shareText": "Chia sẻ văn bản",
+      "copy": "Sao chép",
+      "reference": "— Thánh ca số {number}, {title}"
+    }
+  },
+  "comingSoon": {
+    "badge": "Sắp ra mắt",
+    "backHome": "Về trang chủ"
+  },
+  "events": {
+    "title": "Sự kiện",
+    "featured": "Nổi bật",
+    "upcoming": "Sắp diễn ra",
+    "past": "Các kỳ trước",
+    "emptyTitle": "Chưa có sự kiện sắp tới",
+    "emptyText": "Các hội nghị và buổi nhóm họp của cả cộng đồng sẽ hiện ở đây, kèm chương trình.",
+    "manage": "Quản lý sự kiện",
+    "next": "Sự kiện kế tiếp",
+    "seeAll": "Tất cả sự kiện",
+    "homeText": "Các buổi nhóm họp của cộng đồng, chương trình và tin tức.",
+    "today": "Hôm nay",
+    "tomorrow": "Ngày mai",
+    "inDays(plural, param=n)": {
+      "other": "Còn {n} ngày"
+    },
+    "daysLeft(plural, param=n)": {
+      "other": "{n} ngày"
+    },
+    "onNow": "Đang diễn ra",
+    "over": "Đã kết thúc",
+    "cancelled": "Đã hủy",
+    "draft": "Bản nháp",
+    "registered": "Đã đăng ký",
+    "stateOpen": "Đang mở đăng ký",
+    "stateClosed": "Đã đóng đăng ký",
+    "stateFull": "Đã đủ chỗ",
+    "registrations(plural, param=n)": {
+      "zero": "Hãy là người đầu tiên đăng ký",
+      "other": "{count} người đã đăng ký"
+    },
+    "people(plural, param=n)": {
+      "other": "{count} người"
+    },
+    "placesLeft(plural, param=n)": {
+      "zero": "hết chỗ",
+      "other": "còn {count} chỗ"
+    },
+    "oneDay": "Từ {start} đến {end}",
+    "severalDays": "Khai mạc ngày {startDay} lúc {start}, bế mạc ngày {endDay} lúc {end}",
+    "venueTime": "Giờ tại {place}",
+    "addToCalendar": "Thêm vào lịch",
+    "share": "Chia sẻ",
+    "directions": "Chỉ đường",
+    "viewPoster": "Xem áp phích",
+    "tabs": {
+      "program": "Chương trình",
+      "news": "Tin tức",
+      "info": "Thông tin",
+      "photos": "Ảnh"
+    },
+    "noProgram": "Chương trình sẽ sớm được đăng.",
+    "noNews": "Sự kiện này chưa có tin tức.",
+    "pinned": "Đã ghim",
+    "now": "Đang diễn ra",
+    "hymn": "Thánh ca số {number}",
+    "about": "Giới thiệu",
+    "fees": "Chi phí",
+    "deadline": "Đăng ký đến {date}",
+    "contact": "Liên hệ",
+    "call": "Gọi {name}",
+    "otherEditions": "Các kỳ khác",
+    "cancelledBanner": "Sự kiện này đã bị hủy.",
+    "calendarFailed": "Không mở được lịch của điện thoại.",
+    "linkFailed": "Không mở được liên kết này.",
+    "shareText": "{title}\n{dates} · {place}\nĐăng ký trong ứng dụng CMFI Connect.",
+    "full": "Sự kiện này đã hết chỗ.",
+    "closed": "Việc đăng ký sự kiện này đã đóng.",
+    "register": {
+      "cta": "Tôi sẽ đến",
+      "title": "Tôi sẽ đến",
+      "people": "Các bạn đi mấy người?",
+      "peopleHint": "Tính cả bạn, cùng gia đình hoặc nhóm của bạn.",
+      "less": "Bớt một người",
+      "more": "Thêm một người",
+      "lodging": "Tôi cần chỗ ở",
+      "lodgingHint": "Ban tổ chức sẽ sắp xếp chỗ nghỉ.",
+      "departure": "Thành phố khởi hành",
+      "departureHint": "Ví dụ: Douala",
+      "confirm": "Xác nhận đăng ký",
+      "update": "Cập nhật",
+      "cancel": "Hủy đăng ký của tôi",
+      "done": "Xong rồi, bạn đã đăng ký! Chúng tôi sẽ nhắc bạn vào ngày hôm trước.",
+      "updated": "Đăng ký của bạn đã được cập nhật.",
+      "cancelled": "Đăng ký của bạn đã bị hủy.",
+      "edit": "Thay đổi",
+      "youAre": "Bạn đã đăng ký",
+      "cancelTitle": "Hủy đăng ký của bạn?",
+      "cancelText": "Chỗ của bạn sẽ dành cho người khác.",
+      "keep": "Giữ chỗ của tôi",
+      "lodgingShort": "chỗ ở",
+      "youAreHint": "Chúng tôi đang chờ bạn!"
+    },
+    "reminder": {
+      "channel": "Nhắc nhở sự kiện",
+      "tomorrow": "Ngày mai: {title}",
+      "soon": "Còn 1 giờ: {title}"
+    },
+    "admin": {
+      "title": "Quản lý sự kiện",
+      "create": "Tạo sự kiện",
+      "edit": "Sửa sự kiện",
+      "empty": "Chưa có sự kiện nào. Hãy tạo sự kiện đầu tiên!",
+      "poster": "Áp phích",
+      "posterAdd": "Chọn áp phích",
+      "posterChange": "Đổi áp phích",
+      "posterRemove": "Xóa áp phích",
+      "posterHint": "Nên dùng ảnh dọc tỷ lệ 4:5 (1080 × 1350), JPEG hoặc PNG.",
+      "uploading": "Đang gửi hình ảnh…",
+      "general": "Sự kiện",
+      "titleField": "Tiêu đề",
+      "titleHint": "Ví dụ: Hội nghị thường niên 2026",
+      "titleRequired": "Hãy đặt tiêu đề cho sự kiện.",
+      "theme": "Chủ đề",
+      "themeHint": "Ví dụ: Bước đi trong Thánh Linh",
+      "verse": "Câu Kinh Thánh chủ đề",
+      "description": "Giới thiệu",
+      "when": "Thời gian",
+      "starts": "Bắt đầu",
+      "ends": "Kết thúc",
+      "endsBeforeStart": "Thời điểm kết thúc phải sau thời điểm bắt đầu.",
+      "timeZone": "Giờ tại địa điểm tổ chức ({zone}).",
+      "where": "Địa điểm",
+      "venue": "Địa điểm",
+      "venueHint": "Ví dụ: Trung tâm hội nghị Mvolyé",
+      "address": "Địa chỉ",
+      "city": "Thành phố",
+      "country": "Quốc gia",
+      "mapsUrl": "Liên kết Google Maps",
+      "registration": "Đăng ký",
+      "registrationOpen": "Đang mở đăng ký",
+      "deadline": "Hạn chót",
+      "noDeadline": "Không có hạn chót",
+      "capacity": "Số chỗ",
+      "capacityHint": "Để trống: không giới hạn",
+      "asksLodging": "Hỏi ai cần chỗ ở",
+      "asksDeparture": "Hỏi thành phố khởi hành",
+      "fees": "Chi phí",
+      "feesHint": "Ví dụ: Vào cửa miễn phí. Bữa ăn: 2.000 FCFA mỗi ngày.",
+      "contact": "Liên hệ",
+      "contactName": "Tên người liên hệ",
+      "contactPhone": "Số điện thoại liên hệ",
+      "visibility": "Chế độ hiển thị",
+      "statusDraft": "Bản nháp",
+      "statusDraftHint": "Chỉ quản trị viên thấy",
+      "statusPublished": "Đã đăng",
+      "statusPublishedHint": "Cả cộng đồng đều thấy",
+      "statusCancelled": "Đã hủy",
+      "statusCancelledHint": "Hiện là đã hủy, không nhận đăng ký",
+      "saved": "Đã lưu sự kiện.",
+      "menu": "Quản lý",
+      "program": "Chương trình",
+      "registrants": "Người đã đăng ký",
+      "post": "Đăng tin",
+      "photos": "Thêm ảnh",
+      "nextEdition": "Chuẩn bị kỳ kế tiếp",
+      "delete": "Xóa sự kiện",
+      "deleteTitle": "Xóa sự kiện này?",
+      "deleteText": "Các đăng ký, tin tức và ảnh của sự kiện cũng sẽ bị xóa.",
+      "deleteConfirm": "Xóa",
+      "deleted": "Đã xóa sự kiện.",
+      "nextEditionTitle": "Chuẩn bị kỳ kế tiếp?",
+      "nextEditionText": "Một bản nháp sẽ được tạo cho một năm sau, với cùng địa điểm và chương trình. Bạn có thể chỉnh mọi thứ trước khi đăng.",
+      "nextEditionConfirm": "Chuẩn bị",
+      "nextEditionDone": "Kỳ kế tiếp đã sẵn sàng dưới dạng bản nháp.",
+      "programEmpty": "Hãy thêm các phần của sự kiện: đón tiếp, buổi thờ phượng, bài giảng, đêm cầu nguyện…",
+      "addSession": "Thêm một phần",
+      "editSession": "Sửa phần này",
+      "sessionTitle": "Tiêu đề",
+      "sessionTitleHint": "Ví dụ: Buổi thờ phượng khai mạc",
+      "speaker": "Diễn giả",
+      "place": "Phòng",
+      "day": "Ngày",
+      "from": "Từ",
+      "to": "Đến",
+      "hymns": "Thánh ca",
+      "hymnsHint": "Các số, ví dụ: 12, 45",
+      "removeSession": "Xóa",
+      "saveProgram": "Lưu chương trình",
+      "programSaved": "Đã lưu chương trình.",
+      "registrantsEmpty": "Chưa có ai đăng ký.",
+      "totalRegistrations": "Lượt đăng ký",
+      "totalPeople": "Số người",
+      "totalLodging": "Cần bố trí chỗ ở",
+      "byCity": "Theo thành phố khởi hành",
+      "list": "Danh sách",
+      "exportCsv": "Xuất danh sách (CSV)",
+      "csvHeader": "Tên,Tên người dùng,Điện thoại,Hội thánh,Hội chúng,Số người,Chỗ ở,Thành phố khởi hành,Ngày đăng ký",
+      "yes": "có",
+      "no": "không",
+      "postBody": "Nội dung",
+      "postBodyHint": "Ví dụ: Đã mở đăng ký!",
+      "postImage": "Thêm hình ảnh",
+      "postPinned": "Ghim lên đầu",
+      "postSend": "Đăng",
+      "postDone": "Đã đăng tin.",
+      "postDelete": "Xóa tin này",
+      "postDeleted": "Đã xóa tin.",
+      "photosAdded(plural, param=n)": {
+        "other": "Đã thêm {n} ảnh."
+      },
+      "photosSending": "Đang gửi ảnh ({done}/{total})…",
+      "photoDelete": "Xóa ảnh này",
+      "photoDeleted": "Đã xóa ảnh.",
+      "confirmDelete": "Xóa",
+      "price": "Giá mỗi người (FCFA)",
+      "priceHint": "Để trống: miễn phí. Thanh toán bằng mobile money khi đăng ký."
+    },
+    "upcomingCount(plural, param=n)": {
+      "other": "{n} sự kiện sắp tới"
+    },
+    "slide": "Sự kiện {current}/{total}",
+    "pay": {
+      "title": "Thanh toán bằng mobile money",
+      "perPerson": "{price} mỗi người",
+      "total": "Tổng số tiền cần thanh toán",
+      "phone": "Số mobile money",
+      "phoneHint": "+237 6 70 00 00 00",
+      "phoneHelp": "Kèm mã quốc gia. Yêu cầu thanh toán sẽ đến điện thoại này.",
+      "operator": "Nhà mạng",
+      "pay": "Thanh toán {amount}",
+      "waitingTitle": "Xác nhận trên điện thoại của bạn",
+      "waitingText": "Một yêu cầu thanh toán {amount} đang đến điện thoại của bạn. Hãy nhập mã PIN mobile money để chấp thuận.",
+      "waitingSlow": "Vẫn đang chờ. Đăng ký của bạn sẽ được xác nhận ngay khi nhận được tiền, dù bạn đóng cửa sổ này.",
+      "close": "Đóng",
+      "retry": "Thử lại",
+      "done": "Đã nhận thanh toán: bạn đã đăng ký xong!",
+      "failedTitle": "Thanh toán chưa thành công",
+      "paidNote": "Đăng ký đã thanh toán. Muốn hủy, hãy liên hệ ban tổ chức: họ sẽ hoàn tiền cho bạn.",
+      "peopleLocked": "Không thể thay đổi số người đã thanh toán.",
+      "failures": {
+        "insufficientBalance": "Tài khoản mobile money này không đủ số dư.",
+        "payerNotFound": "Số này không có tài khoản mobile money với nhà mạng này.",
+        "limitReached": "Tài khoản mobile money này đã đạt hạn mức.",
+        "notApproved": "Thanh toán chưa được chấp thuận: chưa nhập mã PIN hoặc bị từ chối.",
+        "unavailable": "Nhà mạng hiện không khả dụng. Bạn thử lại sau nhé.",
+        "generic": "Thanh toán không thành công. Bạn thử lại, hoặc dùng số khác nhé.",
+        "sandbox": "Ở chế độ thử nghiệm, chỉ nhận các số thử nghiệm: ví dụ hãy dùng 6 53 45 67 89."
+      },
+      "later": "Tôi sẽ thanh toán sau",
+      "toPay": "Cần thanh toán: {amount}",
+      "payNow": "Thanh toán",
+      "unavailable": "Thanh toán bằng mobile money hiện chưa khả dụng: bạn cứ đăng ký ngay, thanh toán sau cũng được.",
+      "laterDone": "Bạn đã đăng ký! Nhớ thanh toán {amount} trước khi sự kiện diễn ra nhé.",
+      "paidShort": "đã thanh toán",
+      "how": "Bạn muốn thanh toán bằng cách nào?",
+      "methodMobile": "Mobile Money",
+      "methodCard": "Thẻ ngân hàng",
+      "cardNote": "Bạn thanh toán trên một trang thanh toán bảo mật (Visa, Mastercard).",
+      "payCard": "Thanh toán {amount} bằng thẻ",
+      "waitingCardTitle": "Hoàn tất thanh toán trên trang bảo mật",
+      "waitingCardText": "Hãy nhập thông tin thẻ trên trang thanh toán bảo mật. Đăng ký của bạn sẽ được xác nhận tại đây ngay khi nhận được tiền.",
+      "reopen": "Mở lại trang thanh toán"
+    }
+  },
+  "notifications": {
+    "title": "Thông báo",
+    "channel": "Thông báo của cộng đồng",
+    "empty": "Chưa có thông báo nào",
+    "emptyHint": "Các thông báo của cộng đồng sẽ đến ở đây.",
+    "unreadLabel": "Chưa đọc: {title}",
+    "documents(plural, param=n)": {
+      "other": "{n} tài liệu PDF"
+    },
+    "unread(plural, param=n)": {
+      "other": "{n} chưa đọc"
+    },
+    "image": "Hình {n}",
+    "document": "Tài liệu PDF",
+    "documentSize": "{kb} KB"
+  },
+  "premium": {
+    "name": "CMFI Connect Premium",
+    "pill": "Premium",
+    "subtitle": "Tiến xa hơn trong hành trình đi với Đức Chúa Trời, và đồng hành cùng công việc của Ngài.",
+    "widgetTitle": "Tiện ích trên màn hình chính",
+    "widgetText": "Báo cáo hôm nay và các mục tiêu của bạn ngay trên màn hình chính, không cần mở ứng dụng.",
+    "statsTitle": "Mục tiêu của bạn trong cả năm",
+    "statsText": "Nhìn lại cả năm và xem các mục tiêu của bạn phát triển từng tuần.",
+    "itemsTitle": "Không giới hạn số mục",
+    "itemsText": "Tạo bao nhiêu mục cá nhân tùy thích trong báo cáo của bạn.",
+    "supportTitle": "Bạn đồng hành cùng công việc",
+    "supportText": "Sự ủng hộ của bạn giúp ứng dụng và các tính năng mới tiếp tục phục vụ cả cộng đồng.",
+    "annual": "Theo năm",
+    "lifetime": "Trọn đời",
+    "monthly": "Theo tháng",
+    "perYear": "{price} / năm",
+    "once": "{price} một lần",
+    "perMonth": "{price} / tháng",
+    "annualPerMonth": "tức {price} mỗi tháng",
+    "best": "Tiết kiệm nhất",
+    "trialDays(plural, param=n)": {
+      "other": "Dùng thử miễn phí {n} ngày"
+    },
+    "trialMonths(plural, param=n)": {
+      "other": "Dùng thử miễn phí {n} tháng"
+    },
+    "subscribe": "Đăng ký",
+    "startTrial": "Bắt đầu dùng thử miễn phí",
+    "restore": "Khôi phục giao dịch mua",
+    "restored": "Premium đã trở lại trên điện thoại này",
+    "nothingToRestore": "Tài khoản này không có giao dịch mua Premium nào",
+    "thanks": "Cảm ơn bạn! Premium đã được bật.",
+    "failed": "Giao dịch mua chưa thành công. Bạn thử lại sau ít phút nhé.",
+    "pending": "Giao dịch mua của bạn đang chờ phê duyệt. Premium sẽ mở ngay khi được chấp nhận.",
+    "renews": "Gói đăng ký tự động gia hạn. Bạn có thể hủy bất cứ lúc nào trong phần cài đặt tài khoản {store} của bạn.",
+    "terms": "Điều khoản sử dụng",
+    "trialThen": "{trial}, sau đó {price}",
+    "savePercent": "−{percent}",
+    "choose": "Chọn gói của bạn",
+    "cancelAnytime": "Không ràng buộc, hủy bất cứ lúc nào",
+    "restoreShort": "Khôi phục",
+    "semiannual": "6 tháng",
+    "perSemester": "{price} / 6 tháng",
+    "buyLifetime": "Mua trọn đời",
+    "lifetimeNote": "Trọn đời: chỉ thanh toán một lần, không đăng ký, không gia hạn.",
+    "manage": "Quản lý gói đăng ký của tôi",
+    "manageFailed": "Không mở được phần quản lý gói đăng ký. Bạn thử lại sau nhé.",
+    "unavailable": "Hiện chưa có các gói ưu đãi.",
+    "privacy": "Quyền riêng tư",
+    "activeTitle": "Bạn đang dùng Premium",
+    "activeText": "Cảm ơn bạn đã đồng hành cùng CMFI Connect! Tiện ích, bản tổng kết năm, bản nhìn lại, bài giảng ngoại tuyến và số mục không giới hạn đều đã mở.",
+    "staffText": "Premium được tặng cho bạn với tư cách thành viên đội ngũ CMFI Connect.",
+    "moreSubtitle": "Tiện ích, năm của bạn, bài giảng ngoại tuyến, không giới hạn số mục",
+    "become": "Nâng cấp Premium",
+    "moreActive": "Đang bật",
+    "unlock": "Mở khóa với Premium",
+    "termsShort": "Điều khoản",
+    "crown": "Thành viên Premium",
+    "offlineTitle": "Bài giảng ngoại tuyến",
+    "offlineText": "Tải các bài giảng về và nghe ở bất cứ đâu, ngay cả khi không có mạng.",
+    "yearTitle": "“Năm của bạn với Đức Chúa Trời”",
+    "yearText": "Câu chuyện về năm của bạn: sự thành tín, thời gian cầu nguyện, những điểm nổi bật, để lưu giữ và chia sẻ.",
+    "freeForAll": "Kinh Thánh, cầu nguyện, giờ tĩnh nguyện, báo cáo và thánh ca vẫn miễn phí cho mọi người.",
+    "includes": "Với Premium",
+    "end": {
+      "channel": "Premium sắp hết hạn",
+      "weekTitle": "Premium của bạn sắp hết hạn",
+      "weekBody": "Còn 7 ngày, đến {date}. Hãy gia hạn để giữ năm của bạn và tiện ích.",
+      "dayTitle": "Premium của bạn hết hạn vào ngày mai",
+      "dayBody": "Hãy gia hạn ngay để không mất gì: thời gian mới sẽ được cộng vào cuối kỳ.",
+      "renewTitle": "Premium của bạn sắp gia hạn",
+      "renewBody": "Vào ngày {date}, một yêu cầu thanh toán sẽ gửi đến điện thoại của bạn: hãy chấp thuận bằng mã PIN để tiếp tục."
+    },
+    "nudge": {
+      "title": "Theo dõi hành trình của bạn",
+      "text": "Năm của bạn với Đức Chúa Trời, các mục tiêu tiến triển ra sao và tiện ích trên màn hình chính.",
+      "action": "Khám phá Premium",
+      "close": "Ẩn"
+    },
+    "preview": "Xem trước các mục tiêu của bạn với Premium",
+    "renewal": {
+      "line": "Tự động gia hạn: yêu cầu thanh toán kế tiếp vào ngày {date}, gửi đến {phone}.",
+      "stop": "Dừng gia hạn",
+      "stopTitle": "Dừng gia hạn?",
+      "stopText": "Sẽ không còn yêu cầu thanh toán nào được gửi nữa. Premium vẫn tiếp tục đến hết kỳ hiện tại.",
+      "stopConfirm": "Dừng",
+      "stopped": "Đã dừng tự động gia hạn."
+    },
+    "devCancel": "Hủy gói đăng ký (dev)",
+    "devCancelTitle": "Hủy gói đăng ký",
+    "devCancelText": "Premium mua trên cửa hàng (Test Store) sẽ bị xóa khỏi điện thoại này, để thử một giao dịch mua mới. Premium từ trang web hoặc được tặng cho đội ngũ sẽ không thay đổi.",
+    "devCancelDone": "Đã hủy gói đăng ký (dev)",
+    "exportTitle": "Xuất và nhập báo cáo của bạn",
+    "exportText": "Theo tuần hoặc theo tháng, dưới dạng PDF hoặc Excel.",
+    "welcome": {
+      "titleBefore": "Tiến xa hơn trong ",
+      "titleMarked": "hành trình",
+      "titleAfter": " đi với Đức Chúa Trời",
+      "freeMonths(plural, param=n)": {
+        "other": "{n} tháng đầu tiên của bạn miễn phí"
+      },
+      "freeDays(plural, param=n)": {
+        "other": "{n} ngày đầu tiên của bạn miễn phí"
+      },
+      "monthsTag(plural, param=n)": {
+        "other": "Miễn phí {n} tháng"
+      },
+      "daysTag(plural, param=n)": {
+        "other": "Miễn phí {n} ngày"
+      },
+      "monthlyLine": "{price} mỗi tháng, không ràng buộc",
+      "annualLine": "{price} mỗi năm, chỉ {perMonth} mỗi tháng",
+      "subscribeAt": "Đăng ký · {price}",
+      "later": "Để sau",
+      "yearText": "Sự thành tín và những điểm nổi bật của bạn, để lưu giữ.",
+      "statsText": "Xem chúng phát triển từng tuần.",
+      "offlineText": "Nghe các bài giảng ở bất cứ đâu.",
+      "supportText": "Ứng dụng được duy trì và phát triển cho cả cộng đồng."
+    }
+  },
+  "homeWidget": {
+    "title": "Hôm nay",
+    "done": "Xong",
+    "todo": "Cần điền",
+    "open": "Điền",
+    "locked": "Bật tiện ích với Premium",
+    "signedOut": "Đăng nhập vào ứng dụng"
+  },
+  "ministry": {
+    "title": "Chức vụ của chúng tôi",
+    "tagline": "Cho đến tận cùng trái đất",
+    "count(plural, param=n)": {
+      "other": "{n} quốc gia"
+    },
+    "fromYaounde": "Từ Yaoundé, Tin Lành đi từ quốc gia này đến quốc gia khác.",
+    "dragHint": "Xoay quả địa cầu bằng ngón tay, chạm vào một quốc gia.",
+    "globeLabel(plural, param=n)": {
+      "other": "Quả địa cầu: {n} quốc gia có công việc hiện diện. Danh sách bên dưới liệt kê tất cả."
+    },
+    "voyage": "Hành trình",
+    "pause": "Tạm dừng",
+    "previous": "Quốc gia trước",
+    "next": "Quốc gia sau",
+    "number": "Quốc gia số {n}",
+    "since": "Từ năm {year}",
+    "pray": "Cầu nguyện",
+    "prayTitle": "Cầu nguyện cho {country}",
+    "prayThanks": "Tạ ơn Đức Chúa Trời về công việc của Ngài tại {country}.",
+    "prayAssemblies": "Cầu nguyện cho các hội chúng ở {country} và các lãnh đạo của họ.",
+    "prayUnreached": "Cầu nguyện cho những người chưa tin ở {country} được gặp Chúa Giê-xu.",
+    "purpose": "Mục đích của chúng tôi",
+    "nations": "Các quốc gia",
+    "search": "Tìm một quốc gia",
+    "none": "Không có quốc gia nào phù hợp",
+    "homeText(plural, param=n)": {
+      "other": "Có mặt tại {n} quốc gia"
+    },
+    "nationsSubtitle": "Quả địa cầu và hành trình đi qua các quốc gia",
+    "purposeSubtitle": "Ba mục tiêu của chúng tôi",
+    "missionaries": "Các giáo sĩ của chúng tôi",
+    "missionariesSubtitle": "Những người Chúa sai đến các quốc gia",
+    "heroes": "Các anh hùng đức tin của chúng tôi",
+    "heroesSubtitle": "Những người có đức tin truyền cảm hứng cho chúng tôi",
+    "founder": "Người sáng lập của chúng tôi",
+    "founderSubtitle": "Giáo sư Zacharias Tanee Fomum",
+    "leader": "Người lãnh đạo của chúng tôi",
+    "leaderSubtitle": "Theodore Andoseh",
+    "missionariesEmpty": "Chân dung các giáo sĩ của chúng tôi sắp có.",
+    "heroesEmpty": "Chân dung các anh hùng đức tin của chúng tôi sắp có.",
+    "personGone": "Chân dung này không còn nữa.",
+    "photoOf": "Ảnh của {name}",
+    "keyDates": "Các mốc quan trọng",
+    "life": "Cuộc đời của ông",
+    "story": "Câu chuyện của họ",
+    "goalOf": "MỤC TIÊU CỦA CHÚNG TÔI · {n}/{total}",
+    "previousGoal": "Mục tiêu trước",
+    "nextGoal": "Mục tiêu sau",
+    "media(map)": {
+      "books": "Sách",
+      "tracts": "Tờ giảng",
+      "magazines": "Tạp chí",
+      "cds": "CD",
+      "dvds": "DVD",
+      "radio": "Radio",
+      "tv": "Truyền hình",
+      "internet": "Internet"
+    },
+    "goals": {
+      "crusade": {
+        "title": "Chiến dịch Tin Lành đến mọi loài thọ tạo",
+        "text": "Rao giảng Tin Lành cho mọi người sẽ sống trong thế hệ chúng ta, để 10 tỷ người được tiếp cận với Tin Lành được giảng ra trong quyền năng của Đức Thánh Linh, bằng mọi phương tiện truyền thông (sách, tờ giảng, tạp chí, CD, DVD, radio, truyền hình và Internet của chúng tôi) một cách khẩn trương nhất có thể.",
+        "reached": "người được tiếp cận với Tin Lành"
+      },
+      "disciples": {
+        "title": "Đào tạo môn đồ",
+        "text": "Đưa 1 tỷ người ở 250 quốc gia biết Đấng Christ Giê-xu là Chúa và Cứu Chúa, đào tạo họ thành những môn đồ vâng phục Ngài trong mọi sự, và tổ chức họ nhóm họp trong 25 triệu hội thánh tại gia vào năm 2065.",
+        "people": "môn đồ",
+        "nations": "quốc gia",
+        "churches": "hội thánh tại gia",
+        "by": "vào năm {year}"
+      },
+      "revival": {
+        "title": "Thúc đẩy sự phục hưng toàn cầu",
+        "text": "Hiệp tác với Đức Chúa Trời bằng sự kiêng ăn và cầu thay cho cuộc phục hưng toàn thế giới, cuộc phục hưng sẽ xé rách các tầng trời, rúng động đất, và làm vinh hiển Đấng Christ trong thế hệ chúng ta, để thúc đẩy sự tái lâm sắp đến của Chúa Giê-xu Christ từ trời đón Cô Dâu của Ngài đã sẵn sàng.",
+        "fasting": "Kiêng ăn",
+        "intercession": "Cầu thay",
+        "pray": "Cầu nguyện ngay"
+      }
+    },
+    "lives": {
+      "founder": {
+        "name": "Giáo sư Zacharias Tanee Fomum",
+        "line": "1945 – 2009 · Người sáng lập CMFI",
+        "facts": [
+          "CMFI được thành lập",
+          "cuốn sách đã viết",
+          "quốc gia đã đến"
+        ],
+        "dates": [
+          "Sinh ngày 20 tháng 6 tại Cameroon, trong một gia đình Trưởng Lão.",
+          "Dâng đời mình cho Chúa Giê-xu Christ ngày 13 tháng 6, qua một tờ giảng.",
+          "Hoàn toàn dâng mình cho Chúa ngày 1 tháng 10, tại Sierra Leone.",
+          "Được đầy dẫy Đức Thánh Linh ngày 24 tháng 10, sau bảy ngày cầu nguyện.",
+          "Thành lập CMFI tại Yaoundé ngày 12 tháng 5.",
+          "Được Đại học Durham trao bằng Tiến sĩ Khoa học.",
+          "Về với Chúa ngày 14 tháng 3."
+        ],
+        "story": [
+          "Zacharias Tanee Fomum sinh ngày 20 tháng 6 năm 1945 tại Cameroon, trong một gia đình Trưởng Lão ở Batibo, miền Tây Bắc. Khi còn là học sinh, ông đã dâng đời mình cho Chúa Giê-xu Christ vào ngày 13 tháng 6 năm 1956, qua một tờ giảng có tựa đề “Có Người đã chết thay cho bạn”.",
+          "Là sinh viên tại Đại học Fourah Bay ở Sierra Leone, ông đã hoàn toàn dâng mình cho Chúa và cho công việc phục vụ Ngài vào ngày 1 tháng 10 năm 1966. Ngày 24 tháng 10 năm 1970, sau bảy ngày cầu nguyện và kiêng ăn, ông được đầy dẫy Đức Thánh Linh. Từ đó, sự cầu nguyện trở thành trung tâm đời sống của ông.",
+          "Với bằng tiến sĩ hóa học hữu cơ của Đại học Makerere ở Uganda, ông giảng dạy tại Đại học Yaoundé, nơi ông trở thành giáo sư. Ông hướng dẫn khoảng một trăm luận văn và luận án, và năm 2005 Đại học Durham ở Anh đã trao cho ông bằng Tiến sĩ Khoa học để ghi nhận toàn bộ sự nghiệp của ông.",
+          "Ngày 12 tháng 5 năm 1975, tại Yaoundé, ông thành lập Christian Missionary Fellowship International: một phong trào cứu linh hồn, đào tạo môn đồ, lập hội thánh và sai phái giáo sĩ. Ông đã thực hiện hơn 700 chuyến truyền giáo ở Cameroon và hơn 500 chuyến đến hơn 70 quốc gia, trên sáu châu lục.",
+          "Mỗi ngày ông dành nhiều giờ một mình với Đức Chúa Trời, dẫn dắt nhiều chiến dịch cầu nguyện, những cuộc vây thành và những cuộc đi bộ cầu nguyện, và thường xuyên kiêng ăn. Ông đã viết hơn 150 cuốn sách về cầu nguyện, kiêng ăn, sự thánh khiết, đào tạo môn đồ và truyền giáo, được đọc bằng nhiều ngôn ngữ.",
+          "Cùng vợ là bà Prisca Zei Fomum, một người phục vụ thiếu nhi, ông có bảy người con, tất cả đều dấn thân trong công việc Tin Lành. Họ cùng nhau sống giản dị, để dành phần lớn thu nhập cho Tin Lành.",
+          "Ông về với Chúa ngày 14 tháng 3 năm 2009 và được an táng tại Yaoundé ngày 21 tháng 3. Công việc ông sáng lập vẫn tiếp tục giữa các quốc gia."
+        ]
+      },
+      "leader": {
+        "name": "Theodore Andoseh",
+        "line": "Lãnh đạo CMFI từ năm 2009",
+        "facts": [
+          "hội thánh đã lập",
+          "năm tại Nigeria",
+          "năm lãnh đạo CMFI"
+        ],
+        "dates": [
+          "Dâng đời mình cho Chúa Giê-xu Christ qua sự rao giảng của Giáo sư Fomum.",
+          "Được tấn phong làm giám mục tại Yaoundé.",
+          "Được sai đi làm giáo sĩ đến Nigeria cùng vợ là bà Adela.",
+          "Đảm nhận vai trò lãnh đạo CMFI.",
+          "Mang các sứ điệp của Đại hội Thế giới lần thứ 3 đến các thành viên từ 93 quốc gia."
+        ],
+        "story": [
+          "Theodore Andoseh dâng đời mình cho Chúa Giê-xu Christ năm 1978, khi nghe sự rao giảng của Giáo sư Zacharias Tanee Fomum, người đã trở thành cha thuộc linh và đào tạo ông thành môn đồ.",
+          "Ban đầu ông phục vụ bên cạnh thầy: là trợ lý phòng thí nghiệm tại Đại học Yaoundé, rồi là trợ lý riêng và thư ký riêng của thầy. Trong những năm đó, ông đã xuất bản tờ giảng phục hưng đầu tiên, “Đức Chúa Trời phán với người muốn nghe”, và khởi xướng chuỗi cầu nguyện đầu tiên ở Yaoundé.",
+          "Là giáo sĩ trong nước, ông đã lập hơn năm mươi hội thánh ở Cameroon. Ông được tấn phong làm giám mục tại Yaoundé năm 1989.",
+          "Năm 1994, ông lên đường làm giáo sĩ đến Nigeria cùng vợ là bà Adela. Họ phục vụ ở đó mười bốn năm.",
+          "Từ năm 2009, khi Giáo sư Fomum về với Chúa, ông dẫn dắt CMFI giữa các quốc gia. Tháng 12 năm 2019, tại Koume gần Bertoua, ông đã mang các sứ điệp của Đại hội Thế giới lần thứ ba đến các thành viên từ 93 quốc gia. Ông cũng là tác giả của nhiều cuốn sách về việc phục vụ Đức Chúa Trời và xây dựng Hội Thánh."
+        ]
+      }
+    }
+  },
+  "prayer": {
+    "presence": {
+      "anyToday(plural, param=n)": {
+        "other": "Hôm nay đã có {n} anh chị em cầu nguyện"
+      },
+      "today(plural, param=n)": {
+        "other": "Hôm nay đã có {n} anh chị em cầu nguyện giờ tĩnh nguyện này"
+      },
+      "reminder(plural, param=n)": {
+        "other": "Mỗi ngày, khoảng {n} anh chị em cầu nguyện {when}."
+      },
+      "when(map)": {
+        "morning": "vào buổi sáng",
+        "noon": "vào buổi trưa",
+        "evening": "vào buổi tối",
+        "night": "vào ban đêm"
+      }
+    },
+    "moments(map)": {
+      "morning": "Sáng",
+      "noon": "Trưa",
+      "evening": "Tối",
+      "night": "Đêm"
+    },
+    "retreatOf(map)": {
+      "morning": "Giờ tĩnh nguyện buổi sáng",
+      "noon": "Giờ tĩnh nguyện buổi trưa",
+      "evening": "Giờ tĩnh nguyện buổi tối",
+      "night": "Giờ tĩnh nguyện ban đêm"
+    },
+    "hero": {
+      "now": "{retreat} · bây giờ",
+      "title": "15 phút\nvới Chúa",
+      "preview(map)": {
+        "morning": "Tạ ơn, dâng ngày mới, công việc và gia đình của bạn…",
+        "noon": "Hội chúng, các lãnh đạo, 5 người trong danh sách của bạn, các quốc gia…",
+        "evening": "Đời sống cầu nguyện, chức vụ, các đồng công của bạn…",
+        "night": "Người bệnh, Tin Lành giữa các quốc gia, sự bảo vệ trong đêm…"
+      },
+      "meta": "15 điều · mỗi điều 1 phút",
+      "start": "Bắt đầu",
+      "allDone": "Đã xong cả 4 giờ tĩnh nguyện trong ngày. Nguyện Đức Chúa Trời nhậm lời!",
+      "doneNow": "Đã xong {retreat}. Kế tiếp: {next}"
+    },
+    "today": {
+      "toPray": "Cần cầu nguyện",
+      "week(plural, param=n)": {
+        "zero": "Tuần này chưa có giờ tĩnh nguyện nào",
+        "other": "{n} giờ tĩnh nguyện trong tuần này"
+      }
+    },
+    "routine": {
+      "title": "Thói quen hằng ngày của bạn",
+      "count": "{done}/4",
+      "days(plural, param=n)": {
+        "other": "{n} ngày trong 7 ngày"
+      },
+      "week": "{time} trong tuần này",
+      "done": "Đã xong · 15 phút",
+      "now": "Bây giờ · 15 phút",
+      "next": "Kế tiếp · 15 phút",
+      "reminder": "Nhắc lúc {time}",
+      "later(map)": {
+        "morning": "Vào buổi sáng · 15 phút",
+        "noon": "Vào buổi trưa · 15 phút",
+        "evening": "Vào buổi tối · 15 phút",
+        "night": "Vào ban đêm · 15 phút"
+      }
+    },
+    "together": "Cùng nhau cầu nguyện",
+    "reminders": {
+      "title": "Nhắc giờ tĩnh nguyện",
+      "intro": "Một lời nhắc vào giờ của mỗi giờ tĩnh nguyện, chỉ khi bạn chưa làm.",
+      "off": "Tắt",
+      "channel": "Giờ tĩnh nguyện cầu nguyện",
+      "body": "15 phút với Chúa."
+    },
+    "retreat": {
+      "title": "Giờ tĩnh nguyện 15 phút",
+      "hours(map)": {
+        "morning": "Khi bạn thức dậy",
+        "noon": "Từ 12 đến 2 giờ chiều",
+        "evening": "Cuối buổi chiều",
+        "night": "Trước khi bạn ngủ"
+      },
+      "reminderAt": "nhắc lúc {time}",
+      "intro": "15 điều, mỗi điều một phút, kèm nhạc nhẹ nếu bạn muốn.",
+      "done": "Đã xong hôm nay",
+      "start": "Bắt đầu · 15 phút",
+      "selfPaced": "Đọc theo nhịp của tôi, không đồng hồ",
+      "hints": {
+        "assembly": "Hội chúng của bạn: {name}",
+        "assemblyMissing": "Hãy thêm hội chúng vào hồ sơ của bạn",
+        "authorities": "Những người dẫn dắt của bạn: {names}",
+        "authoritiesMissing": "Hãy thêm những người dẫn dắt thuộc linh của bạn trong mục Thêm",
+        "list": "Danh sách của tôi · {list}",
+        "listEmpty": "Danh sách “{list}” của bạn còn trống: hãy thêm tên",
+        "nation": "Hôm nay: {name}",
+        "myCountry": "Quốc gia của bạn: {name}",
+        "hymn": "Mở thánh ca"
+      }
+    },
+    "session": {
+      "point": "Điều {n}/15",
+      "remaining": "còn lại",
+      "paused": "đã tạm dừng",
+      "inYourList": "Trong danh sách của bạn · {list}",
+      "tomorrow": "Ngày mai, những người kế tiếp.",
+      "footer": "Màn hình luôn sáng · một phút cho mỗi điều",
+      "previous": "Điều trước",
+      "next": "Điều sau",
+      "pause": "Tạm dừng",
+      "resume": "Tiếp tục",
+      "finish": "Kết thúc giờ tĩnh nguyện",
+      "quitTitle": "Dừng giờ tĩnh nguyện?",
+      "quitText": "Giờ này sẽ không được tính vào ngày của bạn.",
+      "quit": "Dừng",
+      "keepPraying": "Tiếp tục cầu nguyện",
+      "voiceOff": "Đọc to",
+      "voiceOn": "Đang đọc to",
+      "musicOff": "Nhạc nền",
+      "musicOn": "Đã bật nhạc nền"
+    },
+    "done": {
+      "title": "Đã xong {retreat}",
+      "text": "15 phút với Chúa.\nNgài đã nghe từng lời cầu nguyện của bạn.",
+      "report": "Đã thêm vào báo cáo của bạn",
+      "reportDetail": "Cầu nguyện riêng: +{added} phút · {total} phút hôm nay",
+      "undo": "Hoàn tác",
+      "undone": "Đã bỏ giờ tĩnh nguyện khỏi ngày của bạn.",
+      "today": "Hôm nay",
+      "count(plural, param=n)": {
+        "other": "{n}/4 giờ tĩnh nguyện"
+      },
+      "verse": "“Hãy cầu nguyện không ngừng.”",
+      "reference": "1 Tê-sa-lô-ni-ca 5:17",
+      "finish": "Hoàn tất",
+      "hymn": "Hát một bài thánh ca"
+    },
+    "topics": {
+      "title": "Đề tài của cộng đồng",
+      "all": "Xem tất cả",
+      "empty": "Hiện chưa có đề tài nào. Các lãnh đạo sẽ đăng đề tài tiếp theo tại đây.",
+      "categories(map)": {
+        "church": "Hội thánh",
+        "nations": "Các quốc gia",
+        "sick": "Người bệnh",
+        "event": "Sự kiện",
+        "fasting": "Kiêng ăn",
+        "other": "Đề tài"
+      },
+      "until": "đến {date}",
+      "archive": "Các đề tài đã qua",
+      "archiveEmpty": "Chưa có đề tài nào đã qua.",
+      "current": "Hiện tại",
+      "documentSize": "{kb} KB",
+      "download": "Tải PDF",
+      "noDocument": "Không có PDF",
+      "openDocument": "Mở PDF"
+    },
+    "lists": {
+      "title": "Danh sách cầu nguyện của tôi",
+      "private": "Chỉ mình bạn",
+      "names(map)": {
+        "unbelievers": "Chưa tin Chúa",
+        "believers": "Tín hữu",
+        "backsliders": "Người đã xa cách Chúa",
+        "coworkers": "Đồng công"
+      },
+      "uses(map)": {
+        "unbelievers": "Giờ tĩnh nguyện buổi trưa mỗi ngày cầu nguyện cho 10 người trong danh sách này (5 + 5), lần lượt theo vòng.",
+        "believers": "Giờ tĩnh nguyện buổi trưa mỗi ngày cầu nguyện cho 5 người trong danh sách này, lần lượt theo vòng.",
+        "backsliders": "Giờ tĩnh nguyện buổi trưa mỗi ngày cầu nguyện cho 5 người trong danh sách này, lần lượt theo vòng.",
+        "coworkers": "Giờ tĩnh nguyện buổi tối mỗi ngày cầu nguyện cho 10 đồng công của bạn (5 + 5), lần lượt theo vòng."
+      },
+      "privateNote": "Chỉ mình bạn thấy được.",
+      "count(plural, param=n)": {
+        "zero": "Chưa có ai",
+        "other": "{n} người"
+      },
+      "empty": "Chưa có ai. Hãy thêm những người bạn cầu nguyện cho.",
+      "add": "Thêm một người",
+      "prayedToday": "Hôm nay",
+      "next": "Sắp tới",
+      "answeredTitle(map)": {
+        "unbelievers": "Đã tin Chúa",
+        "believers": "Lời cầu nguyện được nhậm",
+        "backsliders": "Đã trở lại cùng Chúa",
+        "coworkers": "Lời cầu nguyện được nhậm"
+      },
+      "answeredOn": {
+        "unbelievers": "Đã tin Chúa ngày {date}",
+        "believers": "Được nhậm lời ngày {date}",
+        "backsliders": "Đã trở lại ngày {date}",
+        "coworkers": "Được nhậm lời ngày {date}"
+      },
+      "markAnswered(map)": {
+        "unbelievers": "Đã tin Chúa!",
+        "believers": "Lời cầu nguyện được nhậm",
+        "backsliders": "Đã trở lại cùng Chúa!",
+        "coworkers": "Lời cầu nguyện được nhậm"
+      },
+      "answeredToast": "Vinh hiển thuộc về Đức Chúa Trời!",
+      "putBack": "Đưa lại vào danh sách",
+      "answeredBanner(plural, param=n)": {
+        "other": "{n} lời cầu nguyện được nhậm trong tháng này"
+      },
+      "lastAnswered": "{name}: {what}",
+      "sheet": {
+        "addTitle": "Thêm một người",
+        "editTitle": "Sửa",
+        "name": "Tên",
+        "namePlaceholder": "Anh Phao-lô M.",
+        "note": "Ghi chú",
+        "notePlaceholder": "Đồng nghiệp, hàng xóm, anh em họ…",
+        "list": "Danh sách",
+        "save": "Lưu",
+        "remove": "Xóa khỏi danh sách",
+        "removeTitle": "Xóa {name}?",
+        "removeText": "Bạn sẽ không còn cầu nguyện cho người này trong các giờ tĩnh nguyện nữa."
+      },
+      "addShort": "Thêm"
+    },
+    "importunity": {
+      "title": "Đề tài nài xin",
+      "newTopic": "Đề tài mới",
+      "intro": "Một đề tài bạn dâng lên Chúa không mệt mỏi, cho đến khi có câu trả lời. Hãy đặt số lần tuyên bố và mời anh chị em cùng cầu nguyện với bạn.",
+      "invitedBy": "{name} mời bạn cầu nguyện",
+      "join": "Tôi sẽ cùng cầu nguyện",
+      "decline": "Để sau",
+      "joined": "Bạn đang cầu nguyện cho đề tài này.",
+      "progress": "{total}/{goal}",
+      "total(plural, param=n)": {
+        "other": "{count} lần tuyên bố"
+      },
+      "reached": "Đã đạt mục tiêu!",
+      "closed": "Đã đóng",
+      "participants(plural, param=n)": {
+        "other": "{n} người đang cầu nguyện"
+      },
+      "mine": "Bạn: {n}",
+      "tapHint": "Chạm mỗi lần bạn tuyên bố",
+      "addMany": "Nhập thủ công",
+      "addManyTitle": "Bạn đã tuyên bố bao nhiêu lần?",
+      "addManyLabel": "Số lần tuyên bố của tôi",
+      "add": "Thêm",
+      "pending(plural, param=n)": {
+        "other": "{n} đang chờ gửi"
+      },
+      "invite": "Mời",
+      "members": "Đang cầu nguyện",
+      "waiting(plural, param=n)": {
+        "other": "{n} lời mời đang chờ"
+      },
+      "edit": "Sửa",
+      "close": "Đóng đề tài",
+      "reopen": "Mở lại đề tài",
+      "delete": "Xóa đề tài",
+      "deleteTitle": "Xóa đề tài này?",
+      "deleteText": "Đề tài sẽ biến mất với tất cả những người đang cầu nguyện cùng bạn.",
+      "leave": "Rời khỏi đề tài này",
+      "leaveTitle": "Rời khỏi đề tài này?",
+      "leaveText": "Các lần tuyên bố của bạn vẫn được giữ trong tổng số.",
+      "form": {
+        "newTitle": "Đề tài nài xin mới",
+        "editTitle": "Sửa đề tài",
+        "subject": "Đề tài",
+        "subjectPlaceholder": "Lạy Chúa, xin cứu anh Phao-lô",
+        "description": "Chi tiết",
+        "descriptionPlaceholder": "Cho ai, vì sao…",
+        "goal": "Mục tiêu",
+        "goalHint": "Số lần tuyên bố cùng nhau đạt tới. Để trống nếu chỉ đếm mà không đặt mục tiêu.",
+        "goalPlaceholder": "10.000",
+        "create": "Tạo",
+        "save": "Lưu"
+      },
+      "inviteSheet": {
+        "title": "Mời cùng cầu nguyện",
+        "family": "Gia đình thuộc linh của tôi",
+        "familyText(plural, param=n)": {
+          "other": "{name} và các môn đồ của họ: {n} người"
+        },
+        "familyMissing": "Hãy liên kết người đào tạo môn đồ của bạn trong mục Những người dẫn dắt thuộc linh của tôi để mời gia đình thuộc linh.",
+        "byUsername": "Theo tên người dùng",
+        "usernameLabel": "Tên người dùng",
+        "addUsername": "Thêm",
+        "send": "Gửi lời mời",
+        "sent(plural, param=n)": {
+          "zero": "Họ đã được mời từ trước.",
+          "other": "Đã gửi {n} lời mời"
+        }
+      },
+      "eyebrow": "Đề tài nài xin",
+      "proclaim": "Tuyên bố",
+      "timer": "Bấm giờ cầu nguyện",
+      "timeLabel": "Thời gian cầu nguyện cho đề tài này",
+      "mineTime": "Bạn: {n} · {time} cầu nguyện",
+      "timerNote": "Thời gian này được cộng vào mục “Cầu nguyện riêng” trong báo cáo của bạn.",
+      "minusOne": "Bớt một lần tuyên bố",
+      "set": "Lưu"
+    },
+    "free": {
+      "title": "Cầu nguyện riêng",
+      "text": "Không theo giờ tĩnh nguyện: thời gian của bạn được tính vào mục “Cầu nguyện riêng”.",
+      "start": "Bấm giờ",
+      "running": "Đang cầu nguyện riêng"
+    }
+  },
+  "sending": {
+    "title": "Gửi cho những người dẫn dắt của tôi",
+    "moreOff": "Tắt",
+    "intro": "Vào giờ đã chọn, CMFI Connect chuẩn bị báo cáo của bạn trong giai đoạn đó. Bạn chỉ cần gửi cho những người dẫn dắt thuộc linh của mình.",
+    "enabled": "Chuẩn bị giúp tôi định kỳ",
+    "rhythm": "Nhịp độ",
+    "weekly": "Mỗi tuần",
+    "biweekly": "Mỗi 2 tuần",
+    "monthly": "Mỗi tháng",
+    "day": "Ngày",
+    "monthlyDay": "Vào ngày 1 mỗi tháng, cho tháng vừa qua",
+    "time": "Giờ",
+    "recipients": "Người nhận",
+    "noAuthorities": "Trước hết hãy thêm những người dẫn dắt thuộc linh của bạn.",
+    "addAuthorities": "Thêm những người dẫn dắt của tôi",
+    "viaWhatsApp": "Qua WhatsApp",
+    "viaEmail": "Qua email",
+    "viaBoth": "Qua WhatsApp hoặc email",
+    "viaShare": "Qua chia sẻ",
+    "next": "Kế tiếp: {date}",
+    "prepareNow": "Chuẩn bị ngay",
+    "history": "Đã gửi gần đây",
+    "notificationTitle": "Báo cáo của bạn đã sẵn sàng",
+    "notificationBody": "Gửi cho những người dẫn dắt của bạn chỉ với một lần chạm.",
+    "channel": "Gửi báo cáo",
+    "readyTitle": "Báo cáo của bạn đã sẵn sàng",
+    "preview": "Xem trước tin nhắn",
+    "greeting": "Chào {name},",
+    "whatsApp": "WhatsApp",
+    "email": "Email",
+    "sharePdf": "Chia sẻ PDF",
+    "shareText": "Chia sẻ văn bản",
+    "sent": "Đã gửi",
+    "shared": "Đã chia sẻ",
+    "noRecipients": "Hãy chọn người nhận trong phần cài đặt, hoặc chia sẻ PDF.",
+    "settings": "Cài đặt",
+    "permissionDenied": "Hãy cho phép thông báo để được nhắc đúng lúc.",
+    "inApp": "Gửi trong ứng dụng",
+    "viaApp": "Trong ứng dụng",
+    "inAppSent": "Đã gửi cho {name} trong ứng dụng",
+    "inAppUnavailable": "Hiện {name} chưa nhận được trong ứng dụng.",
+    "inAppHistory": "Đã gửi trong ứng dụng",
+    "replied": "Đã phản hồi",
+    "seen": "Đã đọc",
+    "formerAuthority": "Người dẫn dắt trước đây",
+    "theirReply": "“{text}”"
+  },
+  "streak": {
+    "title(plural, param=n)": {
+      "other": "{n} ngày liên tiếp!"
+    },
+    "cardDays(plural, param=n)": {
+      "other": "ngày với Đức Chúa Trời"
+    },
+    "lines": {
+      "week": "Trọn một tuần với Chúa, ngày này qua ngày khác. Giỏi lắm, hãy tiếp tục nhé!",
+      "month": "Một tháng thành tín! Những gì bạn gieo mỗi ngày sẽ kết quả.",
+      "hundred": "Một trăm ngày với Đức Chúa Trời! Sự kiên trì của bạn là một chứng nhân đẹp đẽ.",
+      "year": "Trọn một năm với Đức Chúa Trời! Vinh hiển thuộc về Ngài vì sự thành tín của bạn."
+    },
+    "share": "Chia sẻ",
+    "close": "Tiếp tục"
+  },
+  "shortcuts": {
+    "today": "Điền báo cáo của tôi",
+    "hymns": "Thánh ca",
+    "retreat": "Giờ tĩnh nguyện lúc này"
+  },
+  "blocking": {
+    "report": "Báo cáo vi phạm",
+    "block": "Chặn {name}",
+    "blockTitle": "Chặn {name}?",
+    "blockText": "Bạn sẽ không nhận lời mời từ {name} nữa. Lời mời này sẽ bị xóa.",
+    "blockAction": "Chặn",
+    "blocked": "{name} không còn mời bạn được nữa.",
+    "reportTitle": "Báo cáo lời mời này",
+    "reportText": "Hãy cho chúng tôi biết có vấn đề gì: các lãnh đạo của cộng đồng sẽ xem xét.",
+    "reasons": {
+      "spam": "Không mong muốn",
+      "offensive": "Nội dung gây sốc hoặc xúc phạm",
+      "other": "Khác"
+    },
+    "comment": "Nhận xét",
+    "commentHint": "Điều các lãnh đạo nên biết",
+    "send": "Gửi báo cáo",
+    "reported": "Cảm ơn bạn, các lãnh đạo sẽ xem xét.",
+    "listTitle": "Các thành viên đã chặn",
+    "intro": "Lời mời cầu nguyện của họ không còn đến với bạn.",
+    "empty": "Bạn chưa chặn ai.",
+    "unblock": "Bỏ chặn",
+    "unblocked": "{name} lại có thể mời bạn."
+  },
+  "verses": {
+    "title": "Câu Kinh Thánh trong ngày",
+    "share": "Chia sẻ câu Kinh Thánh",
+    "shareImage": "Chia sẻ hình ảnh",
+    "shareText": "Chia sẻ văn bản",
+    "background": "Nền",
+    "photos": "Hình ảnh",
+    "colors": "Màu sắc",
+    "photoN": "Hình {n}",
+    "colorN": "Màu {n}",
+    "ownPhoto": "Ảnh của bạn",
+    "style": "Kiểu",
+    "styleQuote": "Trích dẫn",
+    "styleCard": "Thẻ"
+  },
+  "bible": {
+    "title": "Kinh Thánh",
+    "books": "Các sách",
+    "oldTestament": "Cựu Ước",
+    "newTestament": "Tân Ước",
+    "chapters(plural, param=n)": {
+      "other": "{n} chương"
+    },
+    "chapter": "Chương {n}",
+    "version": "Bản dịch",
+    "versions": "Bản dịch Kinh Thánh",
+    "search": "Tìm trong Kinh Thánh",
+    "searchHint": "Một từ, hoặc “Giăng 3:16”",
+    "searchTip": "Tìm một từ (“yêu thương”) hoặc đến thẳng một đoạn (“Thi Thiên 23”, “Giăng 3:16”).",
+    "searchNone": "Không có câu nào chứa những từ này.",
+    "searchCount(plural, param=n)": {
+      "other": "{n} câu"
+    },
+    "searchLimit": "{n} câu đầu tiên",
+    "searchNeedsDownload": "Để tìm từ trong cả Kinh Thánh, hãy tải về. Bạn vẫn có thể gõ một đoạn: “Giăng 3:16”.",
+    "open": "Mở {reference}",
+    "previous": "Chương trước",
+    "next": "Chương sau",
+    "markRead": "Tôi đã đọc chương này",
+    "markedRead": "Đã đọc hôm nay",
+    "markReadHint": "Thêm 1 chương vào mục “Đọc Kinh Thánh” trong báo cáo của bạn.",
+    "addedToReport(plural, param=n)": {
+      "other": "Báo cáo: hôm nay đã đọc {n} chương"
+    },
+    "removedFromReport": "Đã bỏ khỏi báo cáo của bạn",
+    "noReadingItem": "Báo cáo của bạn không có mục “Đọc Kinh Thánh”.",
+    "download": "Tải bản Kinh Thánh này",
+    "downloadHelp": "Khoảng {size} MB, để đọc và tìm kiếm khi không có mạng.",
+    "downloading": "Đang tải… {percent}%",
+    "downloaded": "Có trên điện thoại",
+    "downloadDone": "{version} đã có trên điện thoại của bạn",
+    "removeDownload": "Xóa khỏi điện thoại",
+    "removeDownloadTitle": "Xóa {version} khỏi điện thoại?",
+    "removeDownloadText": "Những chương bạn đã đọc vẫn dùng được khi ngoại tuyến.",
+    "offline": "Chương này chưa có trên điện thoại của bạn. Hãy kết nối lại mạng, hoặc tải bản Kinh Thánh này về để đọc khi không có mạng.",
+    "notInVersion": "Đoạn này không có trong bản dịch này.",
+    "marks": "Các câu của tôi",
+    "favorites": "Đã lưu",
+    "highlights": "Đã tô màu",
+    "noFavorites": "Chạm vào một câu, rồi “Lưu vào Các câu của tôi”, để tìm lại ở đây.",
+    "noHighlights": "Chạm vào một câu, rồi chọn một màu để tô.",
+    "tapHint": "Chạm vào một câu để tô màu, lưu, sao chép hoặc chia sẻ.",
+    "highlight": "Tô màu {color}",
+    "colors": {
+      "yellow": "vàng",
+      "green": "xanh lá",
+      "blue": "xanh dương",
+      "pink": "hồng"
+    },
+    "removeHighlight": "Bỏ màu",
+    "addFavorite": "Lưu vào Các câu của tôi",
+    "removeFavorite": "Bỏ khỏi Các câu của tôi",
+    "favoriteAdded": "Đã lưu vào Các câu của tôi",
+    "favoriteRemoved": "Đã bỏ khỏi Các câu của tôi",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "share": "Chia sẻ",
+    "closeSelection": "Đóng phần chọn",
+    "markChapter": "Đánh dấu chương này",
+    "unmarkChapter": "Bỏ dấu trang",
+    "bookmarkSet": "Đã đặt dấu trang tại {place}",
+    "bookmarkRemoved": "Đã bỏ dấu trang",
+    "bookmark": "Dấu trang",
+    "backToBookmark": "Quay lại {place}",
+    "display": "Hiển thị",
+    "jesusInRed": "Lời Chúa Giê-xu in màu đỏ",
+    "jesusInRedHelp": "Trong những bản dịch có đánh dấu",
+    "remove": "Xóa",
+    "readInBible": "Đọc trong Kinh Thánh",
+    "concordance": "Bảng tra cứu từ",
+    "concordanceOf": "Bảng tra cứu từ “{word}”",
+    "concordanceHint": "Một từ trong Kinh Thánh",
+    "concordanceTip": "Gõ một từ: bảng tra cứu cho thấy mọi câu có từ đó, theo từng sách.",
+    "concordanceNeedsDownload": "Bảng tra cứu từ quét qua cả Kinh Thánh: hãy tải về trước.",
+    "concordanceNone": "Từ này không có trong bản Kinh Thánh này.",
+    "exactWord": "Đúng từ này",
+    "startsWith": "Bắt đầu bằng…",
+    "occurrences(plural, param=n)": {
+      "other": "lần xuất hiện"
+    },
+    "inVerses(plural, param=n)": {
+      "other": "trong {n} câu"
+    },
+    "spread": "Nơi từ này xuất hiện",
+    "forms": "Các dạng tìm thấy",
+    "bookCount": "{book}: {n}",
+    "allBooks": "Tất cả các sách",
+    "pickWord": "Chọn một từ",
+    "pickWordHelp": "Bảng tra cứu cho thấy mọi câu có từ đó.",
+    "more": "Thêm tùy chọn",
+    "crossReferences": "Tham chiếu chéo",
+    "crossReferencesOf": "Tham chiếu chéo · {passage}",
+    "noCrossReferences": "Đoạn này không có tham chiếu chéo.",
+    "crossReferencesSource": "Nguồn: OpenBible.info (CC-BY)",
+    "readOn": "Đọc trên {site} (văn bản có bản quyền)",
+    "listen": {
+      "chapter": "Nghe chương này",
+      "families": {
+        "pentateuch": "Ngũ Kinh",
+        "historical": "Các sách lịch sử",
+        "poetic": "Các sách thi ca",
+        "prophets": "Các sách tiên tri",
+        "gospels": "Các sách Phúc Âm",
+        "apostolic": "Công Vụ và các Thư tín",
+        "revelation": "Khải Huyền"
+      },
+      "back15": "Lùi 15 giây",
+      "forward15": "Tiến 15 giây",
+      "previousChapter": "Chương trước",
+      "nextChapter": "Chương sau",
+      "play": "Phát",
+      "pause": "Tạm dừng",
+      "creditHint": "Mở trang web Trésorsonore",
+      "progress": "Tiến độ chương",
+      "progressValue": "{position} / {duration}",
+      "minutes": "{m} phút {s} giây",
+      "hours": "{h} giờ {m} phút {s} giây",
+      "cover": "{book} {chapter}",
+      "collapse": "Thu gọn",
+      "more": "Thêm tùy chọn",
+      "share": "Chia sẻ",
+      "shared": "{reference} · Trésorsonore",
+      "choose": "Chọn sách và chương",
+      "source": "LSG · Trésorsonore",
+      "sourceVoice": "LSG · Chỉ giọng đọc",
+      "variants": "Bản ghi âm",
+      "variantMain": "Bản chính",
+      "variantVoice": "Chỉ giọng đọc",
+      "read": "Đọc",
+      "voiceChip": "Trésorsonore",
+      "voiceInfo": "Giọng đọc của Trésorsonore đọc bản Louis Segond 1910.",
+      "music": "Nhạc nền",
+      "noMusic": "Không nhạc",
+      "musicLow": "Nhỏ",
+      "musicMedium": "Vừa",
+      "musicHigh": "Lớn",
+      "previousMusic": "Nhạc trước",
+      "nextMusic": "Nhạc sau",
+      "musicLevel": "Âm lượng nhạc",
+      "speedShort": "×{speed}",
+      "speed": "Tốc độ ×{speed}",
+      "repeat": "Lặp lại chương",
+      "sleepTimer": "Hẹn giờ tắt",
+      "sleepIn(plural, param=n)": {
+        "other": "Sau {n} phút"
+      },
+      "sleepAtEnd": "Hết chương",
+      "sleepOff": "Hủy",
+      "sleepUntil": "Dừng lúc {time}",
+      "sleepAfterThis": "Dừng khi hết chương",
+      "offline": "Không có mạng",
+      "offlineText": "Chương này chưa có trên điện thoại của bạn.",
+      "phoneVoice": "Nghe bằng giọng của điện thoại",
+      "fromStart": "Trésorsonore đọc chương từ đầu.",
+      "fromChapter": "Nghe chương này",
+      "stopMusic": "Tắt nhạc",
+      "open": "Mở trình phát",
+      "pill": "Nghe và các chương",
+      "titleShort": "{place} · {version}",
+      "downloadBook": "Tải sách này",
+      "downloadAsk": "Tải {book} ({size})?",
+      "downloadText": "Để nghe khi không có mạng. Bạn có thể xóa trong Cài đặt › Bộ nhớ.",
+      "download": "Tải về",
+      "downloading": "Đang tải sách · {percent}",
+      "cancelDownload": "Hủy tải về",
+      "downloaded": "{book} đã có trên điện thoại của bạn.",
+      "downloadStopped": "Đã dừng tải. Các chương tải xong vẫn ở trên điện thoại; bạn có thể tải tiếp.",
+      "sizeMb": "{n} MB",
+      "storage": {
+        "title": "Kinh Thánh nói đã tải",
+        "empty": "Chưa tải sách nào",
+        "emptyText": "Hãy tải một sách từ màn hình nghe (⋯) để nghe khi không có mạng.",
+        "total": "Tổng cộng: {size}",
+        "row": "{book} · {size}",
+        "options": "Tùy chọn cho {book}",
+        "delete": "Xóa",
+        "deleteAsk": "Xóa {book}?",
+        "deleteText": "Bạn có thể tải lại sau.",
+        "resume": "Tiếp tục",
+        "partial": "Chưa tải xong"
+      }
+    },
+    "listeningAt": "{place} · câu {verse}",
+    "stopListening": "Dừng đọc",
+    "note": "Ghi chú",
+    "noteOpen": "Xem ghi chú",
+    "studyHome": {
+      "title": "Học Kinh Thánh",
+      "eyebrow": "Kinh Thánh · {version}",
+      "edit": "Sửa",
+      "done": "Xong",
+      "editHint": "Chạm vào biểu tượng con mắt để ẩn hoặc hiện lại một phần.",
+      "hidden": "Phần đã ẩn: {n}",
+      "hide": "Ẩn “{section}”",
+      "show": "Hiện “{section}”",
+      "back": "Quay lại Học Kinh Thánh",
+      "resume": "Tiếp tục việc đọc của bạn",
+      "read": "Đọc",
+      "listen": "Nghe",
+      "library": "Thư viện của tôi",
+      "highlights": "Đã tô màu",
+      "favorites": "Yêu thích",
+      "tags": "Thẻ",
+      "toReview": "Cần ôn lại",
+      "plan": "Kế hoạch của tôi",
+      "planStart": "Bắt đầu một kế hoạch đọc Kinh Thánh",
+      "planStartText": "Đọc Kinh Thánh theo nhịp của bạn, mỗi ngày.",
+      "planToday": "Hôm nay: {reading}",
+      "planDone": "Đã đọc xong phần hôm nay",
+      "explore": "Đi sâu hơn",
+      "search": "Tìm kiếm",
+      "searchText": "Một đoạn hoặc các từ",
+      "concordance": "Bảng tra cứu từ",
+      "concordanceText": "Một từ trong cả Kinh Thánh",
+      "meditation": "Suy ngẫm",
+      "meditationText": "Câu Kinh Thánh hôm nay, để suy ngẫm",
+      "versions": "Bản dịch",
+      "versionsText": "Chọn bản Kinh Thánh của bạn",
+      "offline": "Ngoại tuyến",
+      "offlineText": "Lưu bản Kinh Thánh này",
+      "offlineDone": "Bản Kinh Thánh này đã được lưu",
+      "listenTitle": "Nghe Kinh Thánh",
+      "listenChapter": "Nghe {place}",
+      "listenText": "Chương được đọc thành tiếng, rồi đến phần tiếp theo",
+      "memory": "Học thuộc lòng",
+      "memoryDue": "Cần ôn hôm nay: {n}",
+      "memoryUpToDate": "Tất cả các câu của bạn đã được ôn.",
+      "review": "Ôn lại",
+      "memoryOpen": "Xem các câu của tôi"
+    },
+    "v2": {
+      "annotate": "Ghi chú",
+      "study": "Học",
+      "share": "Chia sẻ",
+      "note": "Ghi chú",
+      "tag": "Gắn thẻ",
+      "favorite": "Yêu thích",
+      "unfavorite": "Bỏ khỏi yêu thích",
+      "memorize": "Học thuộc",
+      "copy": "Sao chép",
+      "around": "Quanh câu này",
+      "compare": "So sánh",
+      "references": "Tham chiếu",
+      "concordance": "Bảng tra cứu từ",
+      "image": "Hình ảnh",
+      "text": "Văn bản",
+      "link": "Liên kết",
+      "listenFrom": "Nghe từ đây",
+      "seeNote": "Xem ghi chú",
+      "seeTags": "Xem các thẻ",
+      "tabs": "Việc bạn làm với những câu này",
+      "editor": {
+        "title": "Ghi chú của tôi",
+        "hint": "Viết điều đoạn này nói với bạn…",
+        "saved": "Đã lưu ghi chú",
+        "deleted": "Đã xóa ghi chú",
+        "saveFailed": "Không lưu được ghi chú. Bạn thử lại nhé.",
+        "delete": "Xóa ghi chú",
+        "deleteTitle": "Xóa ghi chú này?",
+        "deleteText": "Ghi chú sẽ bị xóa khỏi điện thoại của bạn.",
+        "draftTitle": "Giữ bản nháp?",
+        "saveDraft": "Lưu",
+        "discard": "Thoát không lưu",
+        "keepWriting": "Viết tiếp",
+        "more": "Thêm tùy chọn",
+        "quoteOffline": "Nội dung đoạn này không có sẵn khi ngoại tuyến.",
+        "invalidLink": "Liên kết này không dẫn đến đoạn nào.",
+        "deleteFailed": "Không xóa được ghi chú. Bạn thử lại nhé."
+      },
+      "compareSheet": {
+        "title": "So sánh · {passage}",
+        "choose": "Chọn bản dịch",
+        "chooseTitle": "Các bản dịch để so sánh",
+        "textOf": "Văn bản của {version}",
+        "download": "Tải về",
+        "downloadTip": "Tải {version}",
+        "offline": "Chưa có trên điện thoại của bạn.",
+        "error": "Không tải được văn bản này.",
+        "retry": "Thử lại",
+        "none": "Hãy chọn các bản dịch để so sánh.",
+        "empty": "Đoạn này không có trong bản dịch này.",
+        "open": "Đọc trong {version}"
+      },
+      "tags": {
+        "title": "Thẻ",
+        "newTag": "Thẻ mới",
+        "add": "Thêm",
+        "empty": "Chưa có thẻ nào. Chạm vào một câu, rồi chọn Gắn thẻ.",
+        "noVerses": "Không có câu nào có thẻ này.",
+        "rename": "Đổi tên",
+        "renameTitle": "Đổi tên thẻ",
+        "delete": "Xóa",
+        "deleteTitle": "Xóa thẻ này?",
+        "deleteText": "Các câu chỉ mất thẻ này thôi.",
+        "more": "Tùy chọn cho thẻ {name}",
+        "mergeTitle": "Gộp hai thẻ?",
+        "mergeText": "“{name}” đã tồn tại. Các câu của cả hai thẻ sẽ được gộp lại.",
+        "merge": "Gộp",
+        "offline": "Không có văn bản khi ngoại tuyến"
+      },
+      "aroundPage": {
+        "title": "Quanh {passage}",
+        "readWhole": "Đọc cả chương",
+        "versions": "Trong các bản dịch khác",
+        "noteHintVerse": "Viết điều câu này nói với bạn…",
+        "noteHintPassage": "Viết điều đoạn này nói với bạn…",
+        "tags": "Các thẻ của tôi",
+        "seeAll(plural, param=n)": {
+          "other": "Xem tất cả {n} tham chiếu"
+        },
+        "review": "Ôn lại",
+        "learn": "Học thuộc lòng"
+      }
+    }
+  },
+  "profilePhoto": {
+    "title": "Ảnh đại diện",
+    "add": "Thêm ảnh đại diện",
+    "change": "Đổi ảnh đại diện",
+    "seenBy": "Các thành viên khác thấy ảnh này ở mọi nơi có tên bạn.",
+    "camera": "Chụp ảnh",
+    "gallery": "Chọn từ thư viện",
+    "remove": "Xóa ảnh",
+    "cropTitle": "Cắt ảnh của bạn",
+    "cropHint": "Di chuyển và phóng to ảnh bằng ngón tay.",
+    "use": "Dùng ảnh này",
+    "unreadable": "Không mở được hình này. Bạn chọn hình khác nhé.",
+    "saved": "Đã lưu ảnh đại diện của bạn.",
+    "removed": "Đã xóa ảnh đại diện của bạn."
+  },
+  "disciples": {
+    "title": "Các môn đồ của tôi",
+    "empty": "Chưa có môn đồ nào",
+    "emptyText": "Khi một thành viên chọn bạn làm người đào tạo môn đồ hoặc người dẫn dắt và bạn chấp nhận lời mời, họ sẽ hiện ở đây.",
+    "count(plural, param=n)": {
+      "other": "{n} môn đồ"
+    },
+    "notShared": "Không chia sẻ báo cáo của họ",
+    "roleMaker": "Bạn là người đào tạo môn đồ của họ",
+    "roleAuthority": "Bạn là một trong những người dẫn dắt của họ",
+    "dayGoals": "Mục tiêu {percent} %",
+    "dayItems": "{filled}/{total} mục · {percent} %",
+    "older": "Xem 30 ngày trước đó",
+    "noReports": "Không có báo cáo nào trong giai đoạn này.",
+    "searchHint": "Tên hoặc tên người dùng",
+    "noMatch": "Không có môn đồ nào khớp với “{search}”.",
+    "filter": "Lọc theo ngày",
+    "filterPick": "Chọn một giai đoạn",
+    "filterTooLong": "Chọn tối đa 92 ngày.",
+    "filterClear": "Xóa bộ lọc",
+    "overdueTitle": "Cần nhắc · {n}",
+    "upToDateTitle": "Mọi người đều đã cập nhật",
+    "upToDate": "Tất cả môn đồ của bạn đều đã điền báo cáo gần đây.",
+    "daysShort": "{n} ngày",
+    "never": "Chưa có báo cáo nào",
+    "since": "Chưa có gì trong {days}",
+    "remind": "Nhắc",
+    "reminded": "Đã nhắc",
+    "remindAll": "Nhắc tất cả",
+    "remindSent": "Đã gửi lời nhắc: {n}",
+    "remindNone": "Hôm nay đã nhắc rồi.",
+    "showAll": "Xem {n} người còn lại",
+    "showLess": "Thu gọn",
+    "overdueHidden": "{n} người không chia sẻ báo cáo: không biết gì về họ.",
+    "toSee": "Cần để ý",
+    "lastToday": "Đã điền báo cáo hôm nay",
+    "lastYesterday": "Đã điền báo cáo hôm qua",
+    "lastAgo(plural, param=n)": {
+      "other": "Báo cáo gần nhất cách đây {n} ngày"
+    },
+    "presence(plural, param=n)": {
+      "zero": "Không có ngày nào được điền trong 14 ngày qua",
+      "other": "Đã điền {n} ngày trong 14 ngày qua"
+    },
+    "threshold": "Không có báo cáo trong",
+    "thresholdLabel": "Không có báo cáo trong {days}",
+    "thresholdDays(plural, param=n)": {
+      "other": "{n} ngày"
+    },
+    "monthTitle": "30 ngày qua",
+    "filledOf30(plural, param=n)": {
+      "zero": "Không có ngày nào được điền trong 30 ngày",
+      "other": "Đã điền {n} ngày trong 30 ngày"
+    },
+    "streakDays(plural, param=n)": {
+      "other": "Chuỗi {n} ngày"
+    },
+    "withGoals": "{items} · mục tiêu {percent} %",
+    "noReportDay": "{date} · chưa có báo cáo",
+    "noReportDays(plural, param=n)": {
+      "other": "{n} ngày chưa có báo cáo"
+    }
+  },
+  "weekStory": {
+    "title": "Tuần của bạn với Đức Chúa Trời",
+    "range": "{from} đến {to}",
+    "intro": "Nhìn lại những gì bạn đã sống với Chúa trong tuần này.",
+    "tapHint": "Chạm bên phải để đi tiếp, bên trái để quay lại.",
+    "faithfulLead": "Bạn đã thành tín",
+    "emptyLead": "Một tuần mới đang chờ bạn",
+    "days(plural, param=n)": {
+      "other": "{n} ngày\ntrong {total}"
+    },
+    "streak(plural, param=n)": {
+      "other": "{n} ngày liên tiếp"
+    },
+    "streakRecord(plural, param=n)": {
+      "other": "{n} ngày liên tiếp: kỷ lục của bạn!"
+    },
+    "emptyText": "Hãy điền báo cáo mỗi ngày: tuần tiếp theo của bạn sẽ được viết ở đây.",
+    "prayerLead": "Bạn đã cầu nguyện",
+    "retreats(plural, param=n)": {
+      "other": "{n} giờ tĩnh nguyện"
+    },
+    "retreatsTime": "mỗi giờ 15 phút · {time} với Chúa",
+    "faithfulMoment(plural, param=n)": {
+      "other": "Thời điểm bạn thành tín nhất: {moment} ({n} lần)"
+    },
+    "noRetreat": "Tuần này chưa có giờ tĩnh nguyện nào",
+    "noRetreatText": "Giờ tĩnh nguyện buổi trưa đang chờ bạn: 15 phút với Chúa.",
+    "goalsLead": "Các mục tiêu của bạn",
+    "goalsReached": "đạt được trung bình",
+    "bestDay": "Ngày tốt nhất của bạn: {day} · {percent}",
+    "summaryTitle": "Tuần của tôi với Đức Chúa Trời",
+    "statDays": "ngày đã điền",
+    "statStreak(plural, param=n)": {
+      "other": "ngày liên tiếp"
+    },
+    "statRetreats(plural, param=n)": {
+      "other": "giờ tĩnh nguyện"
+    },
+    "statGoals": "mục tiêu",
+    "share": "Chia sẻ tuần của tôi",
+    "homeText": "Sự thành tín, sự cầu nguyện và các mục tiêu của bạn trong tuần này.",
+    "open": "Xem tuần của tôi",
+    "notificationTitle": "Tuần của bạn với Đức Chúa Trời đã sẵn sàng",
+    "notificationBody": "Nhìn lại sự thành tín của bạn trong tuần này và chia sẻ nhé.",
+    "channel": "Tuần của bạn với Đức Chúa Trời",
+    "thisWeek": "Tuần này",
+    "pastWeeks": "Các tuần trước",
+    "weekOf": "Tuần của ngày {date}",
+    "page": "{current}/{total}"
+  },
+  "yearStory": {
+    "title": "Năm của bạn với Đức Chúa Trời",
+    "since": "Từ {date}",
+    "intro": "Nhìn lại tất cả những gì bạn đã sống với Chúa trong năm nay.",
+    "tapHint": "Chạm bên phải để đi tiếp, bên trái để quay lại.",
+    "page": "{current}/{total}",
+    "faithfulLead": "Bạn đã thành tín",
+    "days(plural, param=n)": {
+      "other": "{n} ngày\ntrong {total}"
+    },
+    "bestStreak(plural, param=n)": {
+      "other": "Chuỗi dài nhất của bạn: {n} ngày liên tiếp"
+    },
+    "faithfulMonth(plural, param=n)": {
+      "other": "Tháng bạn thành tín nhất: {month} ({n} ngày)"
+    },
+    "prayerLead": "Bạn đã cầu nguyện",
+    "retreats(plural, param=n)": {
+      "other": "{n} giờ tĩnh nguyện"
+    },
+    "retreatsTime": "mỗi giờ 15 phút · {time} với Chúa",
+    "prayerAlone": "{time} cầu nguyện riêng",
+    "prayerAloneText": "cầu nguyện riêng với Chúa",
+    "faithfulMoment(plural, param=n)": {
+      "other": "Thời điểm bạn thành tín nhất: {moment} ({n} lần)"
+    },
+    "wordLead": "Bạn đã đọc Lời Chúa",
+    "memoryLead": "Bạn đã giấu Lời Chúa trong lòng",
+    "chapters(plural, param=n)": {
+      "other": "{n} chương"
+    },
+    "bibleShare": "{percent} Kinh Thánh",
+    "wholeBible": "Bằng cả một bộ Kinh Thánh!",
+    "versesKnown(plural, param=n)": {
+      "other": "câu đã thuộc lòng"
+    },
+    "versesLearning(plural, param=n)": {
+      "other": "câu đang học thuộc"
+    },
+    "fastLead": "Bạn đã kiêng ăn",
+    "fastDays(plural, param=n)": {
+      "other": "{n} ngày"
+    },
+    "fastText": "kiêng ăn trước mặt Chúa",
+    "fullFasts(plural, param=n)": {
+      "other": "ngày kiêng ăn hoàn toàn"
+    },
+    "partialFasts(plural, param=n)": {
+      "other": "ngày kiêng ăn một phần"
+    },
+    "goalsLead": "Các mục tiêu của bạn",
+    "goalsReached": "đạt được trung bình",
+    "bestMonth": "Tháng tốt nhất của bạn: {month} · {percent}",
+    "summaryTitle": "Năm của tôi với Đức Chúa Trời",
+    "statDays": "ngày đã điền",
+    "statStreak(plural, param=n)": {
+      "other": "ngày liên tiếp, kỷ lục của bạn"
+    },
+    "statRetreats(plural, param=n)": {
+      "other": "giờ tĩnh nguyện"
+    },
+    "statPrayer": "cầu nguyện riêng",
+    "statChapters(plural, param=n)": {
+      "other": "chương đã đọc"
+    },
+    "statFasts(plural, param=n)": {
+      "other": "ngày kiêng ăn"
+    },
+    "statGoals": "mục tiêu",
+    "emptyText": "Hãy điền báo cáo mỗi ngày: năm của bạn sẽ được viết ở đây.",
+    "share": "Chia sẻ năm của tôi",
+    "homeText": "Sự thành tín, sự cầu nguyện, Lời Chúa: nhìn lại tất cả những gì bạn đã sống với Đức Chúa Trời năm {year}.",
+    "open": "Xem năm của tôi",
+    "notificationTitle": "Năm của bạn với Đức Chúa Trời đã sẵn sàng",
+    "notificationBody": "Nhìn lại tất cả những gì bạn đã sống với Chúa năm {year}, và chia sẻ nhé.",
+    "channel": "Năm của bạn với Đức Chúa Trời",
+    "moreTitle": "Năm của tôi với Đức Chúa Trời",
+    "moreSoFar": "Năm {year} đến nay",
+    "moreDone": "Trọn năm {year}"
+  },
+  "seekFirst": {
+    "title": "Tìm kiếm Đức Chúa Trời trước hết",
+    "verse": "Nhưng trước hết hãy tìm kiếm nước Đức Chúa Trời và sự công bình của Ngài, thì Ngài sẽ cho thêm các ngươi mọi điều ấy.",
+    "verseRef": "Ma-thi-ơ 6:33",
+    "intro": "Mỗi ngày, các ứng dụng bạn chọn sẽ được khóa cho đến khi báo cáo hằng ngày của bạn được lưu. Hãy bắt đầu ngày mới với Đức Chúa Trời; mọi điều khác sẽ theo sau.",
+    "enable": "Bật",
+    "apps": "Các ứng dụng cần khóa",
+    "appsNone": "Chưa chọn ứng dụng nào",
+    "appCount(plural, param=n)": {
+      "other": "{n} ứng dụng"
+    },
+    "categoryCount(plural, param=n)": {
+      "other": "{n} danh mục"
+    },
+    "siteCount(plural, param=n)": {
+      "other": "{n} trang web"
+    },
+    "start": "Khóa từ",
+    "pauses": "Nghỉ 5 phút",
+    "pausesText": "3 lần mỗi ngày, cho trường hợp khẩn cấp",
+    "pausesLeft(plural, param=n)": {
+      "zero": "Hôm nay hết lượt nghỉ",
+      "other": "Hôm nay còn {n} lượt nghỉ"
+    },
+    "todayOpen": "Hôm nay các ứng dụng của bạn đã mở: bạn đã tìm kiếm Đức Chúa Trời trước hết.",
+    "todayLocked": "Các ứng dụng của bạn vẫn khóa cho đến khi bạn điền báo cáo hôm nay.",
+    "todayBefore": "Các ứng dụng của bạn sẽ khóa lúc {time} nếu báo cáo chưa được lưu.",
+    "fillReport": "Điền báo cáo của tôi",
+    "denied": "Không có quyền truy cập Thời gian sử dụng, CMFI Connect không thể khóa ứng dụng. Bạn có thể cho phép trong Cài đặt › Thời gian sử dụng.",
+    "noApps": "Hãy chọn ít nhất một ứng dụng để khóa.",
+    "unsupported": "Sắp có trên điện thoại này.",
+    "moreOn": "Từ {time}, cho đến khi bạn điền báo cáo",
+    "moreOff": "Khóa ứng dụng cho đến khi báo cáo xong",
+    "privacy": "CMFI Connect không bao giờ thấy các ứng dụng bạn chọn: iPhone của bạn giữ kín thông tin này.",
+    "shield": {
+      "title": "Tìm kiếm Đức Chúa Trời trước hết",
+      "subtitle": "{app} vẫn khóa cho đến khi bạn điền báo cáo hôm nay.",
+      "thisApp": "Ứng dụng này",
+      "fill": "Điền báo cáo của tôi",
+      "pause": "Nghỉ 5 phút ({n}/3)",
+      "notificationTitle": "Tìm kiếm Đức Chúa Trời trước hết",
+      "notificationBody": "Chạm vào đây để điền báo cáo của bạn.",
+      "serviceBody": "Các ứng dụng của bạn khóa mỗi ngày cho đến khi bạn điền báo cáo."
+    },
+    "permissionsAndroid": "Để khóa các ứng dụng của bạn, CMFI Connect cần hai quyền, hãy bật trong phần cài đặt sắp mở ra: “Quyền truy cập dữ liệu sử dụng” (để biết ứng dụng nào đang mở) và “Hiển thị trên các ứng dụng khác” (để hiện màn hình Tìm kiếm Đức Chúa Trời trước hết). Không có gì rời khỏi điện thoại của bạn.",
+    "permissionsContinue": "Tiếp tục",
+    "deniedAndroid": "Không có hai quyền này, CMFI Connect không thể khóa ứng dụng. Bạn có thể bật trong Cài đặt › Ứng dụng › Quyền truy cập đặc biệt.",
+    "privacyAndroid": "Các ứng dụng bạn chọn chỉ ở trên điện thoại của bạn: CMFI Connect không bao giờ gửi đi."
+  },
+  "documents": {
+    "title": "Tài liệu của chúng tôi",
+    "subtitle": "Bài giảng, quy định, biểu mẫu…",
+    "moreSubtitle": "Thư viện của cộng đồng",
+    "search": "Tìm một tài liệu",
+    "all": "Tất cả",
+    "empty": "Chưa có tài liệu nào. Các tài liệu cộng đồng đăng sẽ hiện ở đây.",
+    "none": "Không có tài liệu nào khớp với tìm kiếm của bạn.",
+    "sizeKb": "{n} KB",
+    "sizeMb": "{n} MB",
+    "pdf": "PDF",
+    "word": "Word",
+    "open": "Mở tài liệu",
+    "download": "Tải về",
+    "share": "Chia sẻ",
+    "count(plural, param=n)": {
+      "other": "{n} tài liệu"
+    },
+    "more": "Xem thêm",
+    "admin": {
+      "title": "Quản lý tài liệu",
+      "manage": "Quản lý tài liệu",
+      "create": "Tài liệu mới",
+      "edit": "Sửa tài liệu",
+      "empty": "Chưa có tài liệu nào. Chạm vào « Tài liệu mới » để đăng một tài liệu.",
+      "file": "Tệp",
+      "pickFile": "Chọn tệp PDF hoặc Word",
+      "fileHint": "Từ Tệp hoặc điện thoại của bạn · tối đa 10 MB",
+      "replace": "Thay thế",
+      "uploading": "Đang gửi tệp…",
+      "tooLarge": "Tệp này quá lớn (tối đa 10 MB).",
+      "fileRequired": "Hãy chọn tệp của tài liệu.",
+      "general": "Tài liệu",
+      "titleField": "Tiêu đề",
+      "titleHint": "Ví dụ: Nội quy",
+      "titleRequired": "Hãy đặt tiêu đề cho tài liệu.",
+      "description": "Mô tả (không bắt buộc)",
+      "category": "Danh mục",
+      "noCategory": "Không có",
+      "newCategory": "Danh mục mới",
+      "newCategoryHint": "Tên danh mục",
+      "visibility": "Đăng tải",
+      "published": "Đăng ngay",
+      "publishedHint": "Các thành viên thấy trong Tài liệu của chúng tôi.",
+      "notify": "Thông báo cho các thành viên",
+      "notifyHint": "Một thông báo khi tài liệu được đăng lần đầu.",
+      "draft": "Bản nháp",
+      "saved": "Đã lưu tài liệu",
+      "deleted": "Đã xóa tài liệu",
+      "delete": "Xóa",
+      "deleteTitle": "Xóa tài liệu này?",
+      "deleteText": "Tài liệu sẽ biến mất với mọi thành viên. Không thể hoàn tác."
+    }
+  },
+  "biblePlan": {
+    "title": "Kế hoạch đọc Kinh Thánh",
+    "duration": "Thời gian",
+    "months3": "3 tháng",
+    "months6": "6 tháng",
+    "year": "1 năm",
+    "custom": "Khác",
+    "unitMonths(plural, param=n)": {
+      "other": "tháng"
+    },
+    "unitYear": "năm",
+    "days(plural, param=n)": {
+      "other": "{n} ngày"
+    },
+    "scope": "Bạn đọc gì",
+    "scopes(map)": {
+      "bible": "Cả Kinh Thánh",
+      "newTestament": "Tân Ước",
+      "oldTestament": "Cựu Ước",
+      "psalmsProverbs": "Thi Thiên và Châm Ngôn"
+    },
+    "chaptersShort(plural, param=n)": {
+      "other": "{n} chương"
+    },
+    "oldTestament": "Cựu Ước",
+    "newTestament": "Tân Ước",
+    "order": "Thứ tự",
+    "orders(map)": {
+      "canonical": "Từng sách một",
+      "parallel": "Cựu Ước + Tân Ước mỗi ngày"
+    },
+    "reminder": "Nhắc nhở hằng ngày",
+    "reminderAt": "Giờ nhắc",
+    "summary": "{chapters} chương trong {days} ngày, khoảng {perDay} mỗi ngày",
+    "chapterCount(plural, param=n)": {
+      "other": "{n} chương"
+    },
+    "inDays": "trong {days}",
+    "perDayAbout": "khoảng {perDay} mỗi ngày",
+    "customDays": "Số ngày",
+    "customDaysHint": "Từ 1 đến 730 ngày",
+    "endsOn": "Kết thúc ngày {date}",
+    "startsOn": "Kế hoạch bắt đầu ngày {date}.",
+    "start": "Bắt đầu kế hoạch",
+    "dayOf": "Ngày {day}/{total}",
+    "today": "Phần đọc hôm nay",
+    "todayDone": "Đã đọc xong phần hôm nay. Giỏi lắm!",
+    "read": "Đọc",
+    "behind(plural, param=n)": {
+      "other": "Chậm {n} ngày"
+    },
+    "catchUp": "Chạm vào đây để xem các chương cần đọc bù.",
+    "catchUpShort": "đọc bù",
+    "chaptersRead": "{read}/{total} chương",
+    "late": "Trễ",
+    "upcoming": "Sắp tới",
+    "dayNumber": "Ngày {n}",
+    "finished": "Đã hoàn thành kế hoạch! Bạn đã đọc hết.",
+    "stop": "Dừng kế hoạch",
+    "stopTitle": "Dừng kế hoạch này?",
+    "stopText": "Tiến độ của bạn trong kế hoạch này sẽ bị xóa. Các chương đã được tính trong báo cáo của bạn vẫn giữ nguyên.",
+    "reminderTitle": "Phần đọc hôm nay",
+    "reminderChannel": "Kế hoạch đọc Kinh Thánh",
+    "homeTitle": "Phần đọc hôm nay",
+    "check": "Đánh dấu {chapter} đã đọc",
+    "uncheck": "{chapter}: đã đọc",
+    "listen": "Nghe phần đọc hôm nay"
+  },
+  "teachings": {
+    "title": "Bài giảng",
+    "subtitle": "Nghe Lời Chúa ở bất cứ đâu",
+    "search": "Tìm một sứ điệp, một diễn giả…",
+    "all": "Tất cả",
+    "downloadedChip": "Đã tải",
+    "count(plural, param=n)": {
+      "other": "{n} sứ điệp"
+    },
+    "empty": "Chưa có bài giảng nào.",
+    "none": "Không có bài giảng nào phù hợp.",
+    "noneDownloaded": "Chưa tải sứ điệp nào. Chạm vào biểu tượng đám mây của một sứ điệp để nghe khi không có mạng.",
+    "more": "Xem thêm",
+    "offline": "Không có mạng: đây là các sứ điệp được lưu trên điện thoại của bạn.",
+    "play": "Nghe",
+    "pause": "Tạm dừng",
+    "heard": "Đã nghe",
+    "download": "Tải về để nghe ngoại tuyến",
+    "downloaded": "Đã lưu trên điện thoại",
+    "removed": "Đã xóa khỏi điện thoại",
+    "cancelDownload": "Dừng tải",
+    "removeDownload": "Xóa khỏi điện thoại",
+    "share": "Chia sẻ",
+    "back15": "Lùi 15 giây",
+    "forward15": "Tiến 15 giây",
+    "speed": "Tốc độ {speed}",
+    "recordedOn": "Sứ điệp ngày {date}",
+    "moreSubtitle": "Các bài giảng và sứ điệp để nghe",
+    "closePlayer": "Đóng trình phát",
+    "downloadPremium": "Tải về với Premium",
+    "filters": "Bộ lọc",
+    "filtersTitle": "Thu hẹp danh sách",
+    "speakerLabel": "Diễn giả",
+    "allSpeakers": "Tất cả diễn giả",
+    "yearLabel": "Năm",
+    "allYears": "Tất cả các năm",
+    "editionLabel": "Kỳ",
+    "allEditions": "Tất cả các kỳ",
+    "dayLabel": "Ngày",
+    "allDays": "Tất cả các ngày",
+    "dayChip(n)": "Ngày {n}",
+    "clearFilters": "Xóa tất cả",
+    "showResults": "Hiển thị",
+    "dayMessage": "Ngày {day}, sứ điệp {n}",
+    "minutes": "{n} phút",
+    "hoursMinutes": "{h} giờ {m}",
+    "left": "Còn {time}",
+    "nowPlaying": "Đang phát",
+    "resume": "Tiếp tục",
+    "editions": "Các kỳ",
+    "allOfCategory": "Tất cả sứ điệp",
+    "backToShelves": "Quay lại các mục của {name}",
+    "editionsCount(plural, param=n)": {
+      "other": "{n} kỳ"
+    },
+    "allOfShelves(plural, param=n)": {
+      "other": "Xem tất cả {n} sứ điệp của {name}"
+    },
+    "outsideEdition(plural, param=n)": {
+      "other": "Còn {n} sứ điệp nữa, ngoài kỳ này"
+    },
+    "batchDownload(plural, param=n)": {
+      "other": "Tải {n} sứ điệp"
+    },
+    "batchRest(plural, param=n)": {
+      "other": "Tải {n} sứ điệp còn thiếu"
+    },
+    "batchTitle": "Lưu trên điện thoại?",
+    "batchText(plural, param=n)": {
+      "other": "{n} sứ điệp, {size}, để nghe khi không có mạng. Nên dùng Wi-Fi: các sứ điệp được tải lần lượt từng cái một."
+    },
+    "batchConfirm": "Tải về",
+    "batchProgress(plural, param=total)": {
+      "other": "Đang tải: {done}/{total}"
+    },
+    "batchStop": "Dừng",
+    "batchKept(plural, param=n)": {
+      "other": "{n} sứ điệp đã có trên điện thoại của bạn"
+    },
+    "batchRemove": "Xóa",
+    "batchRemoveTitle": "Xóa các sứ điệp này khỏi điện thoại?",
+    "batchRemoveText(plural, param=n)": {
+      "other": "{n} sứ điệp sẽ không phát được khi không có mạng nữa. Bạn có thể tải lại sau."
+    },
+    "sizeMb": "{n} MB",
+    "sizeGb": "{n} GB",
+    "daysCount(plural, param=n)": {
+      "other": "{n} ngày"
+    },
+    "andOthers(plural, param=n)": {
+      "other": "{name} và {n} người khác"
+    },
+    "showCount(plural, param=n)": {
+      "other": "Hiển thị {n} sứ điệp"
+    },
+    "searchOpen": "Tìm kiếm",
+    "searchClose": "Đóng tìm kiếm",
+    "dayAll": "Tất cả",
+    "previousMessage": "Sứ điệp trước",
+    "nextMessage": "Sứ điệp sau",
+    "upNext": "Tiếp theo",
+    "continuous": "Phát liên tục",
+    "sleepTimer": "Hẹn giờ tắt",
+    "sleepIn": "Sau {n} phút",
+    "sleepInHour": "Sau 1 giờ",
+    "sleepAtEnd": "Khi hết sứ điệp này",
+    "sleepOff": "Tắt hẹn giờ",
+    "sleepUntil": "Dừng lúc {time}",
+    "sleepAfterThis": "Dừng khi hết sứ điệp",
+    "nextUnavailable": "Không có mạng, phần tiếp theo không khả dụng."
+  },
+  "meditation": {
+    "title": "Suy ngẫm hôm nay",
+    "history": "Các lần suy ngẫm của tôi",
+    "questions": [
+      "Đoạn Kinh Thánh này cho tôi biết điều gì về Đức Chúa Trời?",
+      "Một lời hứa, một mạng lệnh, một tội cần từ bỏ?",
+      "Điều tôi giữ lại cho hôm nay"
+    ],
+    "answerHint": "Câu trả lời của bạn (không bắt buộc)",
+    "finish": "Hoàn tất suy ngẫm",
+    "done": "Đã suy ngẫm · {time}",
+    "doneShort": "Xong",
+    "undo": "Hoàn tác",
+    "counted": "Đã thêm vào báo cáo của bạn",
+    "kept": "Đã lưu phần suy ngẫm",
+    "undone": "Đã bỏ khỏi báo cáo của bạn",
+    "empty": "Các lần suy ngẫm của bạn sẽ hiện ở đây."
+  },
+  "memorize": {
+    "title": "Học thuộc lòng",
+    "subtitle": "Giấu Lời Chúa trong lòng",
+    "toReview": "Cần ôn lại",
+    "learning": "Đang học",
+    "known": "Đã thuộc",
+    "reviewCount(plural, param=n)": {
+      "other": "Ôn lại {n} câu"
+    },
+    "nothingDue": "Hôm nay không có gì cần ôn.",
+    "nextOn": "Lần ôn kế tiếp: {date}.",
+    "tomorrow": "ngày mai",
+    "reminder": "Nhắc ôn lại",
+    "reminderAt": "Giờ nhắc",
+    "myVerses": "Các câu của tôi",
+    "howToAdd": "Để thêm một câu: trong Kinh Thánh, chạm vào một câu, rồi chạm vào biểu tượng bộ não trên thanh công cụ.",
+    "empty": "Chưa có câu nào để học thuộc.",
+    "openBible": "Mở Kinh Thánh",
+    "late": "Trễ",
+    "today": "Hôm nay",
+    "dueIn(plural, param=n)": {
+      "other": "Sau {n} ngày"
+    },
+    "stages(map)": {
+      "fresh": "Mới",
+      "learning": "Đang học",
+      "known": "Đã thuộc"
+    },
+    "stats": "{stage} · đã quên {lapses} lần",
+    "reviewNow": "Ôn ngay",
+    "remove": "Xóa",
+    "removeTitle": "Xóa câu này?",
+    "removeText": "Tiến độ của câu này sẽ bị xóa.",
+    "removed": "Đã xóa câu",
+    "progress": "{done} / {total}",
+    "show": "Hiện câu",
+    "hints(map)": {
+      "full": "Văn bản",
+      "gaps": "Chỗ trống",
+      "initials": "Chữ cái đầu",
+      "none": "Không"
+    },
+    "recite": "Hãy đọc thuộc câu này, rồi kiểm tra.",
+    "grades(map)": {
+      "again": "Lại",
+      "hard": "Khó",
+      "good": "Tốt",
+      "easy": "Dễ"
+    },
+    "now": "Ngay",
+    "later(plural, param=n)": {
+      "other": "{n} ngày"
+    },
+    "doneTitle": "Đã ôn xong!",
+    "doneText(plural, param=n)": {
+      "other": "Bạn đã ôn {n} câu. Nguyện Lời Chúa ở trong bạn!"
+    },
+    "back": "Quay lại",
+    "reminderTitle": "Các câu cần ôn của bạn",
+    "reminderBody(plural, param=n)": {
+      "other": "Hôm nay có {n} câu đang chờ bạn."
+    },
+    "reminderChannel": "Học thuộc lòng",
+    "homeTitle": "Các câu cần ôn",
+    "homeText(plural, param=n)": {
+      "other": "{n} câu đang chờ"
+    },
+    "menu": "Học thuộc các câu Kinh Thánh",
+    "memorize": "Học thuộc",
+    "added": "Đã thêm vào các câu cần học thuộc",
+    "already": "Đoạn này đã có trong các câu của bạn"
+  },
+  "souls": {
+    "title": "Theo dõi linh hồn",
+    "subtitle": "“Người được linh hồn là khôn ngoan.” Châm Ngôn 11:30",
+    "search": "Tìm một người…",
+    "people": "Người",
+    "received": "Đã tiếp nhận Chúa Giê-xu",
+    "toContact": "Cần liên lạc",
+    "all": "Tất cả",
+    "stages(map)": {
+      "met": "Đã gặp",
+      "interested": "Quan tâm",
+      "received": "Đã tiếp nhận Chúa Giê-xu",
+      "followUp": "Đang được vững lập",
+      "church": "Đến nhà thờ",
+      "baptized": "Đã báp-têm"
+    },
+    "contactSection": "Cần liên lạc lại",
+    "everyone": "Mọi người",
+    "contactToday": "Liên lạc hôm nay",
+    "contactLate(plural, param=n)": {
+      "other": "Trễ {n} ngày"
+    },
+    "contactOn": "Liên lạc kế tiếp ngày {date}",
+    "empty": "Hãy ghi ở đây những người bạn chia sẻ Tin Lành: cầu nguyện cho họ và đồng hành để họ đến nhà thờ.",
+    "none": "Không có ai phù hợp.",
+    "add": "Thêm",
+    "addTitle": "Người mới",
+    "editTitle": "Sửa",
+    "name": "Tên",
+    "nameRequired": "Hãy ghi tên của họ.",
+    "phone": "Số điện thoại",
+    "place": "Nơi bạn gặp",
+    "metOn": "Gặp ngày",
+    "stage": "Người này đang ở giai đoạn nào?",
+    "firstNote": "Ghi chú (không bắt buộc)",
+    "noteHint": "Điều đã nói, các nhu cầu cầu nguyện…",
+    "save": "Lưu",
+    "saved": "Đã lưu",
+    "call": "Gọi",
+    "whatsApp": "WhatsApp",
+    "sms": "Nhắn tin",
+    "edit": "Sửa",
+    "delete": "Xóa",
+    "deleteTitle": "Xóa {name}?",
+    "deleteText": "Các ghi chú của họ sẽ bị xóa.",
+    "deleted": "Đã xóa",
+    "nextContact": "Liên lạc kế tiếp",
+    "plan": "Đặt lời nhắc",
+    "change": "Đổi ngày",
+    "clear": "Xóa lời nhắc",
+    "noContact": "Chưa đặt lời nhắc",
+    "metAt": "Gặp ngày {date}",
+    "notes": "Ghi chú",
+    "addNote": "Thêm ghi chú",
+    "noNotes": "Chưa có ghi chú nào.",
+    "deleteNote": "Xóa ghi chú",
+    "export": "Xuất (bảng tính)",
+    "csv": {
+      "name": "Tên",
+      "phone": "Số điện thoại",
+      "place": "Nơi gặp",
+      "metOn": "Gặp ngày",
+      "stage": "Giai đoạn",
+      "next": "Liên lạc kế tiếp",
+      "notes": "Ghi chú"
+    },
+    "lock": "Khóa bằng {method}",
+    "lockedTitle": "Mục theo dõi linh hồn của bạn đã bị khóa",
+    "unlock": "Mở khóa",
+    "unlockReason": "Mở mục theo dõi linh hồn của bạn",
+    "privacy": "Thông tin này được lưu trong tài khoản của bạn, chỉ dành riêng cho bạn: không ai khác thấy được, kể cả các người dẫn dắt thuộc linh của bạn.",
+    "reminderTitle": "Theo dõi linh hồn",
+    "reminderBody(plural, param=n)": {
+      "other": "Hôm nay có {n} người cần liên lạc."
+    },
+    "reminderChannel": "Theo dõi linh hồn",
+    "moreSubtitle": "Những người bạn chia sẻ Tin Lành",
+    "prayToday": "Hôm nay, hãy cầu nguyện cho",
+    "prayerReminder": "Nhắc tôi mỗi sáng",
+    "prayerReminderAt": "Giờ nhắc cầu nguyện",
+    "prayerTitle": "Cầu nguyện cho một linh hồn",
+    "prayerBody": "Hãy dành một chút thời gian cầu nguyện cho người của ngày hôm nay.",
+    "prayerChannel": "Cầu nguyện cho các linh hồn"
+  },
+  "fasts": {
+    "title": "Các kỳ kiêng ăn của tôi",
+    "intro": "Hãy biệt riêng mình cho Đức Chúa Trời: chọn cách kiêng ăn và điều bạn kiêng ăn vì. Mỗi ngày giữ được đều được tính vào báo cáo của bạn.",
+    "moreSubtitle": "Kiêng ăn hoàn toàn hoặc một phần, tính theo từng ngày",
+    "kind": "Cách kiêng ăn của bạn",
+    "kinds(map)": {
+      "full": "Kiêng ăn hoàn toàn",
+      "partial": "Kiêng ăn một phần"
+    },
+    "kindTexts(map)": {
+      "full": "Cả ngày lẫn đêm, 24 giờ mỗi ngày, kể từ bây giờ.",
+      "partial": "Mỗi ngày cho đến giờ bạn chọn, rồi bạn kết thúc kỳ kiêng ăn."
+    },
+    "length": "Thời gian",
+    "days(plural, param=n)": {
+      "other": "{n} ngày"
+    },
+    "endEachDay": "Giờ kết thúc kiêng ăn mỗi ngày",
+    "topics": "Tôi kiêng ăn vì",
+    "topicHint": "Một nhu cầu cầu nguyện…",
+    "addTopic": "Thêm nhu cầu",
+    "removeTopic": "Xóa nhu cầu",
+    "history": "Các kỳ kiêng ăn gần đây",
+    "kept": "{kept}/{days} ngày",
+    "start": "Bắt đầu kiêng ăn",
+    "until": "Đến {date}",
+    "hoursLeft": "{h} giờ {m}",
+    "minutesLeft": "{m} phút",
+    "dayOf": "Ngày {day}/{total}",
+    "dayEnds": "Ngày này kết thúc lúc {time}",
+    "stop": "Kết thúc kiêng ăn",
+    "stopTitle": "Kết thúc kỳ kiêng ăn?",
+    "stopText": "Những ngày đã giữ vẫn được tính. Ngày đang diễn ra sẽ không được tính.",
+    "counted(plural, param=n)": {
+      "other": "{n} ngày kiêng ăn đã được tính vào báo cáo của bạn"
+    },
+    "reportNote": "Mỗi ngày giữ được sẽ cộng 1 vào “{item}” trong báo cáo của bạn.",
+    "items(map)": {
+      "full": "Kiêng ăn hoàn toàn",
+      "partial": "Kiêng ăn một phần"
+    },
+    "dayTitle": "Đã xong ngày kiêng ăn thứ {day}",
+    "dayBody": "Ngày này được tính vào báo cáo của bạn. Hãy vững lòng, tiếp tục nhé!",
+    "endTitle": "Kỳ kiêng ăn của bạn đã kết thúc",
+    "endBody": "Nguyện Chúa nhậm lời cầu nguyện của bạn.",
+    "channel": "Các kỳ kiêng ăn của tôi",
+    "homeTitle": "Kiêng ăn · ngày {day}/{total}",
+    "homeText": "Ngày này kết thúc lúc {time}"
+  },
+  "received": {
+    "title": "Báo cáo đã nhận",
+    "subtitle": "Do các môn đồ của bạn gửi trong ứng dụng",
+    "unreadCount(plural, param=n)": {
+      "other": "{n} mới"
+    },
+    "empty": "Chưa nhận báo cáo nào. Khi một môn đồ gửi báo cáo của họ cho bạn trong ứng dụng, báo cáo sẽ đến đây.",
+    "day": "Ngày {date}",
+    "period": "{from} đến {to}",
+    "unread": "Mới",
+    "yourReply": "Lời đáp của bạn: “{text}”",
+    "open": "Xem",
+    "encourage": "Khích lệ",
+    "editReply": "Sửa",
+    "encourageTitle": "Một lời cho {name}",
+    "suggestions": [
+      "Thật thành tín, hãy tiếp tục nhé!",
+      "Tôi đang cầu nguyện cho bạn.",
+      "Nguyện Đức Chúa Trời thêm sức cho bạn!",
+      "Chúc mừng bạn đã kiên trì."
+    ],
+    "hint": "Viết lời khích lệ của bạn…",
+    "send": "Gửi",
+    "sent": "{name} đã nhận được lời của bạn"
+  },
+  "update": {
+    "requiredTitle": "Cần cập nhật",
+    "requiredText": "Phiên bản này của ứng dụng không còn được hỗ trợ. Hãy cài phiên bản mới để tiếp tục.",
+    "availableTitle": "Có phiên bản mới",
+    "availableText": "Phiên bản {version} đã sẵn sàng, với nhiều cải tiến và bản sửa lỗi.",
+    "update": "Cập nhật",
+    "later": "Để sau",
+    "versions": "Phiên bản của bạn: {installed} · Mới: {target}",
+    "downloading": "Đang tải bản cập nhật…",
+    "readyTitle": "Bản cập nhật đã sẵn sàng",
+    "readyText": "Hãy khởi động lại ứng dụng để cài đặt. Nếu không, bản cập nhật sẽ được cài khi bạn thoát ứng dụng.",
+    "restart": "Khởi động lại",
+    "failed": "Không mở được cửa hàng ứng dụng. Bạn thử lại sau nhé.",
+    "moreButton": "Cập nhật lên phiên bản {version}"
+  },
+  "journey": {
+    "title": "Các chặng của tôi",
+    "subtitle": "Các chặng trên con đường, chỉ dành riêng cho bạn",
+    "count": "{n}/{total}",
+    "reachedOn": "Đạt được ngày {date}",
+    "toReach": "Cần đạt",
+    "newStep": "Chặng mới",
+    "see": "Xem các chặng của tôi",
+    "go": "Tiếp tục",
+    "groups": {
+      "faithfulness": "Sự thành tín",
+      "prayer": "Cầu nguyện",
+      "word": "Lời Chúa",
+      "souls": "Linh hồn",
+      "together": "Cùng nhau"
+    },
+    "steps": {
+      "firstReport": {
+        "title": "Bước đầu tiên",
+        "text": "Lưu báo cáo đầu tiên của bạn."
+      },
+      "streak7": {
+        "title": "Một tuần thành tín",
+        "text": "7 ngày liên tiếp có báo cáo."
+      },
+      "streak30": {
+        "title": "Một tháng với Đức Chúa Trời",
+        "text": "30 ngày liên tiếp có báo cáo."
+      },
+      "streak100": {
+        "title": "Một trăm ngày",
+        "text": "100 ngày liên tiếp có báo cáo."
+      },
+      "streak365": {
+        "title": "Trọn một năm",
+        "text": "365 ngày liên tiếp có báo cáo."
+      },
+      "fullDay": {
+        "title": "Bốn bước",
+        "text": "Hoàn thành 4 bước trong ngày."
+      },
+      "sevenFullDays": {
+        "title": "Bảy ngày trọn vẹn",
+        "text": "Hoàn thành 4 bước trong ngày bảy lần."
+      },
+      "fourRetreats": {
+        "title": "Một ngày cầu nguyện",
+        "text": "Thực hiện 4 giờ tĩnh nguyện trong cùng một ngày."
+      },
+      "planDone": {
+        "title": "Hoàn thành kế hoạch",
+        "text": "Đọc xong một kế hoạch đọc Kinh Thánh."
+      },
+      "lyricsShared": {
+        "title": "Một bài hát được chia sẻ",
+        "text": "Chia sẻ lời của một bài thánh ca."
+      },
+      "firstSoul": {
+        "title": "Người gieo giống",
+        "text": "Theo dõi linh hồn đầu tiên của bạn."
+      },
+      "tenSouls": {
+        "title": "Mười linh hồn được theo dõi",
+        "text": "Theo dõi 10 người trong mục theo dõi linh hồn."
+      },
+      "soulBaptized": {
+        "title": "Một linh hồn được báp-têm",
+        "text": "Một người bạn theo dõi đã chịu báp-têm."
+      },
+      "firstSending": {
+        "title": "Có trách nhiệm",
+        "text": "Gửi báo cáo của bạn cho một người dẫn dắt trong ứng dụng."
+      },
+      "firstEncouragement": {
+        "title": "Người khích lệ",
+        "text": "Gửi một lời khích lệ cho một môn đồ."
+      }
+    },
+    "daily": {
+      "title": "4 bước trong ngày của bạn",
+      "progress": "{n}/4",
+      "report": "Điền báo cáo của tôi",
+      "prayer": "Thực hiện một giờ tĩnh nguyện",
+      "word": "Đọc một chương Kinh Thánh",
+      "wordPlan": "Đọc các chương trong kế hoạch",
+      "meditation": "Suy ngẫm Lời Chúa",
+      "allDone": "Cả bốn bước đã xong. Chúc bạn một ngày tốt lành với Đức Chúa Trời!",
+      "done": "Xong"
+    },
+    "grace": {
+      "day": "Ngày ân điển",
+      "used": "Ngày ân điển {day}: chuỗi ngày của bạn vẫn tiếp tục.",
+      "title": "Một ngày ân điển",
+      "text": "Bạn đã không điền báo cáo {day}, nhưng chuỗi ngày của bạn vẫn tiếp tục: mỗi tuần có một ngày ân điển để bảo vệ chuỗi ngày ấy. Ngày mai là một khởi đầu mới.",
+      "ok": "Cảm ơn!"
+    }
+  },
+  "gamification": {
+    "tabs": {
+      "path": "Con đường",
+      "cards": "Thẻ của tôi"
+    },
+    "next": {
+      "title": "Cột mốc kế tiếp của bạn",
+      "eyebrow": "Cột mốc kế tiếp",
+      "family": "{done}/{total}",
+      "allReached": "Bạn đã đạt mọi cột mốc dành cho bạn. Con đường vẫn tiếp tục, từng ngày một.",
+      "cardsCount(plural, param=n)": {
+        "other": "{n}/{total} thẻ"
+      },
+      "remainingReports(plural, param=n)": {
+        "other": "Còn {n} báo cáo nữa"
+      },
+      "remainingActions(plural, param=n)": {
+        "other": "Còn {n} bước nữa"
+      },
+      "remainingDays(plural, param=n)": {
+        "other": "Còn {n} ngày nữa"
+      },
+      "remainingFullDays(plural, param=n)": {
+        "other": "Còn {n} ngày trọn vẹn nữa"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "other": "Còn {n} giờ tĩnh nguyện nữa"
+      },
+      "remainingChapters(plural, param=n)": {
+        "other": "Còn {n} chương nữa"
+      },
+      "remainingSouls(plural, param=n)": {
+        "other": "Còn {n} linh hồn nữa"
+      }
+    },
+    "cap": {
+      "title": "Mục tiêu của tuần này",
+      "intro": "Hãy chọn một mục tiêu cho tuần này. Mục tiêu là của bạn, và kết thúc cùng với tuần, không lấy đi điều gì của bạn.",
+      "none": "Tuần này chưa có mục tiêu.",
+      "noneText": "Cũng không sao: bạn có thể chọn bất cứ lúc nào.",
+      "choose": "Chọn một mục tiêu",
+      "change": "Thay đổi",
+      "progress": "{done}/{target}",
+      "kept": "Đã giữ được mục tiêu. Giỏi lắm!",
+      "missed": "{done}/{target}: mục tiêu kết thúc ở đây, không có hình phạt nào.",
+      "sheetTitle": "Mục tiêu của bạn cho tuần này",
+      "sheetText": "Chỉ một cam kết duy nhất, do bạn chọn. Bạn có thể thay đổi hoặc bỏ qua: không ai trách bạn điều gì.",
+      "skip": "Không phải tuần này",
+      "remainingReports(plural, param=n)": {
+        "other": "Còn {n} ngày báo cáo nữa"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "other": "Còn {n} giờ tĩnh nguyện nữa"
+      },
+      "remainingChapters(plural, param=n)": {
+        "other": "Còn {n} chương nữa"
+      },
+      "suggestReports(plural, param=n)": {
+        "other": "{n} ngày báo cáo"
+      },
+      "suggestRetreats(plural, param=n)": {
+        "other": "{n} giờ tĩnh nguyện"
+      },
+      "suggestChapters(plural, param=n)": {
+        "other": "{n} chương"
+      }
+    },
+    "cards": {
+      "subtitle": "Các thẻ của những chặng bạn đã đạt, để lưu giữ hoặc chia sẻ.",
+      "empty": "Tấm thẻ đầu tiên của bạn đang chờ: bạn sẽ nhận được cùng với báo cáo đầu tiên.",
+      "locked": "Cần đạt",
+      "lockedTitle": "Tấm thẻ này đang chờ bạn",
+      "lockedText": "Hãy đạt “{name}” để nhận thẻ này.",
+      "pageTitle": "Thẻ của bạn",
+      "share": "Chia sẻ thẻ",
+      "shareSubject": "Chặng “{name}” của tôi trên CMFI Connect"
+    },
+    "collective": {
+      "title": "Hành trình của nhóm",
+      "sharedThisWeek(plural, param=n)": {
+        "other": "{n}/{total} môn đồ đã chia sẻ báo cáo tuần này"
+      },
+      "empty": "Tuần này chưa có ai chia sẻ. Mỗi người đi theo nhịp riêng của mình.",
+      "reports(plural, param=n)": {
+        "other": "Tuần này đã nhận {n} báo cáo"
+      },
+      "noDisciples": "Con đường cũng được đi cùng nhau: khi bạn đồng hành với các môn đồ, hành trình trong tuần của họ sẽ hiện ở đây, không kèm tên.",
+      "anonymous": "Một con số tổng cho cả nhóm, không có tên và không xếp hạng."
+    }
+  },
+  "menu": {
+    "open": "Mở menu",
+    "discover": "Khám phá",
+    "seeProfile": "Xem hồ sơ của tôi"
+  },
+  "me": {
+    "title": "Hồ sơ của tôi",
+    "firstDay": "Hãy điền báo cáo đầu tiên: chuỗi ngày của bạn bắt đầu từ hôm nay.",
+    "edit": "Sửa hồ sơ của tôi",
+    "journey": "Hành trình của tôi",
+    "streak": "Chuỗi ngày",
+    "steps": "Các chặng",
+    "timeMonth": "Với Đức Chúa Trời trong tháng này",
+    "nextStep": "kế tiếp: {name}",
+    "soulsDue": "{n} người cần liên lạc lại",
+    "souls(plural, param=n)": {
+      "other": "{n} người"
+    }
+  },
+  "settings": {
+    "analytics": "Giúp cải thiện ứng dụng",
+    "analyticsText": "Thống kê sử dụng, không kèm tên, số điện thoại hay nội dung bạn viết",
+    "title": "Cài đặt",
+    "practice": "Việc thực hành của tôi",
+    "help": "Trợ giúp",
+    "contact": "Liên hệ với chúng tôi",
+    "privacy": "Quyền riêng tư",
+    "terms": "Điều khoản sử dụng",
+    "storage": "Bộ nhớ",
+    "bibleAudio": "Kinh Thánh nói đã tải"
+  },
+  "reading": {
+    "title": "Việc đọc sách của tôi",
+    "moreSubtitle": "Những cuốn sách bạn đọc, từng trang một",
+    "moreCount(plural, param=n)": {
+      "other": "{n} cuốn sách đang đọc"
+    },
+    "add": "Thêm một cuốn sách",
+    "reading": "Đang đọc",
+    "finished": "Đã đọc xong",
+    "setAside": "Để sang một bên",
+    "empty": "Chưa có cuốn sách nào",
+    "emptyText": "Hãy thêm cuốn sách bạn đang đọc: số trang trong báo cáo của bạn sẽ giúp nó tiến lên.",
+    "page": "Trang {page}/{total}",
+    "finishedOn": "Đọc xong ngày {date}",
+    "monthBooks(plural, param=n)": {
+      "other": "cuốn sách trong {month}"
+    },
+    "inYear": "trong năm {year}",
+    "pagesRead": "trang đã đọc",
+    "chart": "Số sách đọc xong mỗi tháng trong năm {year}",
+    "chartMonth(plural, param=n)": {
+      "other": "{month}: {n} cuốn sách"
+    },
+    "pick": "Bạn đang đọc cuốn sách nào?",
+    "mine": "Các cuốn sách tôi đang đọc",
+    "choose": "Chọn cuốn sách đang đọc",
+    "change": "Thay đổi",
+    "current": "Cuốn sách hiện tại",
+    "readUpTo": "Đã đọc đến trang {page}",
+    "willReach": "Bạn sẽ đến trang {page}/{total}",
+    "searchHint": "Tựa sách hoặc tác giả",
+    "searchUnavailable": "Chức năng tìm kiếm hiện không phản hồi. Hãy nhập tên sách.",
+    "noResult": "Không tìm thấy sách. Hãy nhập tên sách.",
+    "manual": "Không tìm thấy? Hãy nhập tựa sách, tác giả và số trang",
+    "fieldTitle": "Tựa sách",
+    "fieldAuthor": "Tác giả",
+    "fieldPages": "Số trang",
+    "titleRequired": "Hãy nhập tựa sách.",
+    "pagesRequired": "Hãy nhập số trang (từ 1 đến 20.000).",
+    "pages(plural, param=n)": {
+      "other": "{n} trang"
+    },
+    "pagesUnknown": "cần nhập số trang",
+    "added": "Đã thêm “{title}” vào việc đọc của bạn",
+    "finishedQuestion": "Bạn đã đọc xong cuốn sách này chưa?",
+    "finishedText": "Bạn đã đến trang {page}/{total}.",
+    "finishedYes": "Rồi, tôi đã đọc xong",
+    "finishedNo": "Chưa, tôi đọc tiếp",
+    "finishedToast": "Giỏi lắm, đã đọc xong cuốn sách!",
+    "monthCount(plural, param=n)": {
+      "other": "Cuốn sách thứ {n} của {month}"
+    },
+    "markFinished": "Đánh dấu đã đọc xong",
+    "readAgain": "Đọc lại",
+    "putAside": "Để sang một bên",
+    "remove": "Xóa khỏi việc đọc của tôi",
+    "removeTitle": "Xóa cuốn sách này?",
+    "removeText": "“{title}” sẽ rời khỏi việc đọc của bạn. Số trang trong các báo cáo của bạn vẫn được giữ.",
+    "booksFinished(plural, param=n)": {
+      "zero": "Không có cuốn nào đọc xong trong giai đoạn này",
+      "other": "Đã đọc xong {n} cuốn sách trong giai đoạn này"
+    },
+    "bookOf": "Sách: {title}",
+    "edit": "Sửa",
+    "editTitle": "Sửa thông tin sách",
+    "save": "Lưu",
+    "saved": "Đã cập nhật sách."
+  },
+  "games": {
+    "soonTitle": "Trò chơi sắp ra mắt",
+    "soonText": "Học Lời Chúa trong lúc chơi: các cấp độ, điểm số và bảng xếp hạng giữa các thành viên. Chỉ cần kiên nhẫn thêm một chút!",
+    "start": "Bắt đầu",
+    "replay": "Chơi lại",
+    "check": "Kiểm tra",
+    "next": "Tiếp tục",
+    "locked": "Hãy hoàn thành bài học trước nó.",
+    "right": "Giỏi lắm!",
+    "wrong": "Chưa đúng",
+    "rightAnswer": "Đáp án đúng: {answer}",
+    "retry": "Xem lại nhé",
+    "quit": "Thoát bài học",
+    "quitTitle": "Thoát bài học?",
+    "quitText": "Các câu trả lời của bạn trong bài học này sẽ không được giữ lại.",
+    "quitConfirm": "Thoát",
+    "done": "Đã hoàn thành bài học!",
+    "perfect": "Không sai câu nào!",
+    "replayDone": "Đã ôn xong bài học!",
+    "points": "Điểm",
+    "firstTry": "Đúng ngay lần đầu",
+    "stars": "Sao",
+    "streak(plural, param=n)": {
+      "other": "{n} ngày liên tiếp"
+    },
+    "levelUp": "Đã đạt cấp độ {n}!",
+    "level": "Cấp độ {n}",
+    "levelOf": "Cấp độ {n} · {done}/{total}",
+    "goal": "{done}/{goal}",
+    "goalLabel": "Mục tiêu hôm nay: {done}/{goal} điểm",
+    "pointsLabel": "{n} điểm",
+    "streakLabel": "Chuỗi ngày chơi",
+    "sending": "Đang gửi bài học của bạn…",
+    "sendFailed": "Không gửi được bài học của bạn. Bài học không bị mất: hãy thử lại khi có mạng.",
+    "sendRetry": "Thử lại",
+    "lessonDone": "Đã xong bài học",
+    "lessonLocked": "Bài học bị khóa",
+    "leaderboard": "Bảng xếp hạng",
+    "week": "Tuần này",
+    "ever": "Mọi thời điểm",
+    "scopeAll": "Mọi người",
+    "scopeCircle": "Nhóm của tôi",
+    "joinTitle": "Hiện trong bảng xếp hạng?",
+    "joinText": "Các thành viên khác sẽ thấy tên người dùng, ảnh và điểm trò chơi của bạn. Bạn có thể đổi ý bất cứ lúc nào.",
+    "joinYes": "Có, tôi tham gia",
+    "joinNo": "Không, cảm ơn",
+    "appear": "Hiện trong bảng xếp hạng",
+    "boardEmpty": "Tuần này chưa có ai chơi. Hãy là người đầu tiên.",
+    "boardEmptyCircle": "Chưa có ai trong nhóm của bạn có điểm ở đây.",
+    "notInBoard": "Bạn không hiện trong bảng xếp hạng.",
+    "you": "Bạn",
+    "dailyTitle": "Thử thách trong ngày",
+    "dailyText": "5 câu hỏi · +15 điểm",
+    "dailyDone": "Đã xong thử thách trong ngày. Hẹn gặp bạn ngày mai!",
+    "dailyEnd": "Đã xong thử thách!",
+    "seeBoard": "Xem bảng xếp hạng",
+    "rank": "Hạng {n}",
+    "sendLater": "Bạn có thể thoát: bài sẽ tự được gửi ngay khi có mạng trở lại.",
+    "readIn": "Đọc trong “{place}”",
+    "levelStars": "Sao: {stars}/{total}",
+    "combo(plural, param=n)": {
+      "other": "{n} liên tiếp!"
+    },
+    "letters": "ABCD",
+    "orderHint": "Chạm vào các mục theo đúng thứ tự. Chạm vào một ô để làm trống.",
+    "matchHint": "Chạm vào một mục bên trái, rồi chạm vào mục ghép với nó bên phải.",
+    "offlineTitle": "Chơi ngoại tuyến",
+    "offlineText(plural, param=n)": {
+      "other": "Tải {n} bài học của khóa này"
+    },
+    "offlineKept": "Khóa học đã được lưu trên điện thoại của bạn",
+    "offlineLoading": "Đang tải…",
+    "offlineUpdate": "Cập nhật",
+    "offlineRemove": "Xóa khỏi điện thoại",
+    "offlineDone": "Đã lưu khóa học: bạn có thể chơi khi không có mạng.",
+    "offlineBanner": "Ngoại tuyến: các bài học của bạn sẽ được gửi ngay khi có mạng trở lại.",
+    "flightShort": "Thưởng",
+    "offlineKeptShort": "Đã lưu",
+    "offlineShort(plural, param=n)": {
+      "other": "{n} bài học"
+    },
+    "flightTitle": "Câu Kinh Thánh bay",
+    "flightText": "Phần thưởng: bắt các từ của một câu Kinh Thánh theo đúng thứ tự",
+    "flightHint": "Chạm phía trên hoặc phía dưới Zoé để bạn ấy bay, và bắt các từ theo thứ tự.",
+    "flightWon": "Đã học xong câu Kinh Thánh!",
+    "flightLost": "Zoé hết tim",
+    "flightLostText": "Không sao đâu: câu Kinh Thánh vẫn đang chờ. Thử lại nhé!",
+    "flightAgain": "Thử lại",
+    "flightNext": "Một câu khác",
+    "flightDone": "Xong",
+    "journey": {
+      "title": "Cuộc chinh phục Ca-na-an",
+      "subtitle": "Từ Ai Cập đến Ca-na-an, mỗi chặng một câu Kinh Thánh",
+      "stage": "Chặng {n}/{total}",
+      "places": [
+        "Ai Cập",
+        "Con đường ra khỏi Ai Cập",
+        "Biển Đỏ",
+        "Ê-lim",
+        "Rê-phi-đim",
+        "Si-nai",
+        "Đền tạm",
+        "Ca-đe",
+        "Đồng bằng Mô-áp",
+        "Sông Giô-đanh",
+        "Giê-ri-cô",
+        "Ca-na-an"
+      ],
+      "stories": [
+        "Làm nô lệ ở Ai Cập, dân Y-sơ-ra-ên kêu cầu, và Đức Chúa Trời nghe thấy.",
+        "Vào đêm Lễ Vượt Qua, Đức Giê-hô-va đem dân Ngài ra khỏi Ai Cập.",
+        "Biển rẽ ra: dân Y-sơ-ra-ên đi qua trên đất khô.",
+        "Sau cơn khát, có mười hai suối nước và bảy mươi cây chà là.",
+        "A-ma-léc tấn công; Môi-se giơ tay lên.",
+        "Dưới chân núi, Đức Chúa Trời ban luật pháp của Ngài.",
+        "Vinh quang của Đức Giê-hô-va đầy dẫy trong đền tạm.",
+        "Mười người thám tử sợ hãi; Giô-suê và Ca-lép tin.",
+        "Trước khi vào xứ, Môi-se nhắc dân Y-sơ-ra-ên yêu mến Đức Chúa Trời.",
+        "Dòng sông ngừng chảy trước hòm giao ước.",
+        "Bảy ngày đi vòng quanh, và tường thành sụp đổ.",
+        "Xứ hứa: Đức Chúa Trời đã giữ trọn mọi lời Ngài."
+      ],
+      "won": "Đã vượt qua chặng!",
+      "finished": "Bạn đã vào Ca-na-an!",
+      "finishedText": "Từ Ai Cập đến Ca-na-an: bạn đã giữ trọn mười hai câu Kinh Thánh của hành trình.",
+      "next": "Chặng kế tiếp",
+      "map": "Xem bản đồ",
+      "play": "Chơi",
+      "free": "Bay tự do",
+      "freeText": "Một câu Kinh Thánh ngẫu nhiên, chỉ để vui",
+      "locked": "{place}, chặng đang khóa",
+      "open": "{place}, chặng có thể chơi",
+      "done": "{place}, chặng đã vượt qua",
+      "kept": "{n}/{total}"
+    },
+    "flightHearts(plural, param=n)": {
+      "other": "{n} tim"
+    }
+  },
+  "sheetImport": {
+    "title": "Nhập từ Excel",
+    "intro": "Điền các ngày đã qua cùng một lúc: một tệp Excel, mỗi ngày một dòng. Ngày nào đã có báo cáo thì không bao giờ bị thay thế.",
+    "dateColumn": "Ngày",
+    "modelName": "mau_bao_cao",
+    "modelTitle": "Lấy tệp mẫu",
+    "modelText": "Một tệp Excel với các mục của bạn làm cột. Viết mỗi ngày một dòng: ngày (2026-11-03 hoặc 03/11/2026), rồi các con số của bạn. Thời lượng tính bằng phút.",
+    "modelButton": "Tải tệp mẫu",
+    "fileTitle": "Chọn tệp bạn đã điền",
+    "fileText": "Một tệp .xlsx theo định dạng của tệp mẫu. Chưa có gì được lưu trước khi bạn xác nhận.",
+    "fileButton": "Chọn một tệp Excel",
+    "notExcel": "Tệp này không phải là tệp Excel (.xlsx) đọc được.",
+    "toFill(plural, param=n)": {
+      "other": "{n} ngày cần nhập"
+    },
+    "nothing": "Không có ngày nào để nhập trong tệp này.",
+    "alreadyFilled(plural, param=n)": {
+      "other": "{n} ngày đã điền, giữ nguyên"
+    },
+    "future(plural, param=n)": {
+      "other": "{n} dòng ở tương lai, bị bỏ qua"
+    },
+    "badRows(plural, param=n)": {
+      "other": "{n} dòng không đọc được (dòng {rows}): cần sửa ngày hoặc con số"
+    },
+    "unknownColumns": "Các cột không nhận diện được: {columns}",
+    "run(plural, param=n)": {
+      "other": "Nhập {n} ngày"
+    },
+    "progress": "{done}/{total}…",
+    "saved(plural, param=n)": {
+      "other": "Đã nhập {n} ngày."
+    },
+    "failed(plural, param=n)": {
+      "other": "Không lưu được {n} ngày."
+    },
+    "exportTile": "Xuất",
+    "exportHint": "PDF, bảng tính, WhatsApp",
+    "importTile": "Nhập",
+    "importHint": "Từ Excel"
+  },
+  "donation": {
+    "title": "Dâng hiến",
+    "menuHint": "Ủng hộ ứng dụng này, với số tiền bạn chọn",
+    "intro": "Hãy ủng hộ ứng dụng này bằng một món quà với số tiền bạn chọn. Bạn thanh toán bằng Mobile Money hoặc thẻ, an toàn.",
+    "amount": "Số tiền",
+    "other": "Số tiền khác",
+    "bounds": "Từ {min} đến {max}.",
+    "give": "Dâng {amount}",
+    "giveCard": "Dâng {amount} bằng thẻ",
+    "unavailable": "Hiện chưa thể thanh toán. Bạn thử lại sau nhé.",
+    "waitingSlow": "Vẫn đang chờ. Món quà của bạn sẽ được ghi nhận ngay khi nhận được tiền, dù bạn đóng trang này.",
+    "waitingCard": "Hãy nhập thông tin thẻ trên trang thanh toán bảo mật. Món quà của bạn được xác nhận tại đây ngay khi nhận được tiền.",
+    "thanksTitle": "Cảm ơn bạn đã dâng hiến!",
+    "thanksText": "Chúng tôi đã nhận món quà {amount} của bạn. Nguyện Chúa báo đáp bạn gấp trăm lần.",
+    "verse": "“Đức Chúa Trời yêu người dâng hiến cách vui lòng.” (2 Cô-rinh-tô 9:7)",
+    "done": "Xong"
+  },
+  "tour": {
+    "skip": "Bỏ qua",
+    "next": "Tiếp",
+    "done": "Đã hiểu",
+    "stepOf": "{n}/{total}",
+    "replay": "Xem lại các phần hướng dẫn",
+    "replayText": "Mỗi phần sẽ tự giới thiệu lại",
+    "replayed": "Xong rồi: mỗi phần sẽ tự giới thiệu lại trong lần ghé tiếp theo của bạn.",
+    "spaces": {
+      "home": "Trang chủ",
+      "reports": "Báo cáo",
+      "games": "Trò chơi",
+      "bible": "Kinh Thánh",
+      "you": "Bạn",
+      "prayer": "Cầu nguyện",
+      "hymns": "Thánh ca",
+      "teachings": "Bài giảng",
+      "ministry": "Chức vụ của chúng tôi",
+      "events": "Sự kiện",
+      "donate": "Dâng hiến",
+      "premium": "Premium",
+      "documents": "Tài liệu của chúng tôi",
+      "notifications": "Thông báo"
+    },
+    "steps": {
+      "homeDay": {
+        "title": "Ngày của bạn trong nháy mắt",
+        "text": "Vòng tròn vàng đầy dần theo báo cáo hằng ngày của bạn. Bên cạnh là các mục tiêu, giờ tĩnh nguyện, chuỗi ngày và các ngày trong tuần của bạn."
+      },
+      "homeReport": {
+        "title": "Báo cáo hôm nay",
+        "text": "Hãy bắt đầu từ đây, hoặc tiếp tục từ chỗ bạn đã dừng. Báo cáo vẫn được lưu kể cả khi không có mạng."
+      },
+      "homeShortcuts": {
+        "title": "Thánh ca và cầu nguyện",
+        "text": "Các sách thánh ca của cộng đồng và giờ tĩnh nguyện 15 phút của bạn chỉ cách một lần chạm."
+      },
+      "homeBell": {
+        "title": "Thông báo",
+        "text": "Chiếc chuông mang đến tin tức từ các lãnh đạo của bạn; một huy hiệu cho bạn biết khi có điều mới."
+      },
+      "reportsViews": {
+        "title": "Hôm nay, Lịch sử, Tổng kết",
+        "text": "Điền ngày của bạn, nhìn lại những ngày đã qua, rồi xem hành trình của bạn theo tuần, tháng hoặc năm."
+      },
+      "reportsDay": {
+        "title": "Một ngày khác",
+        "text": "Quên điền hôm qua? Hãy chọn ngày trong lịch."
+      },
+      "reportsStopwatch": {
+        "title": "Đồng hồ bấm giờ",
+        "text": "Bấm giờ khi cầu nguyện hoặc đọc sách: số phút sẽ tự được cộng vào báo cáo của bạn."
+      },
+      "reportsItems": {
+        "title": "Các mục và mục tiêu của bạn",
+        "text": "Thêm các mục riêng của bạn và đặt một mục tiêu cho từng mục, theo nhịp của bạn."
+      },
+      "reportsExport": {
+        "title": "Xuất báo cáo của bạn",
+        "text": "Dưới dạng PDF để in hoặc gửi, bảng tính cho Excel, hoặc tin nhắn cho WhatsApp, trong giai đoạn bạn chọn. Đây là tính năng Premium."
+      },
+      "gamesStats": {
+        "title": "Tiến độ của bạn",
+        "text": "Chuỗi ngày, điểm số và mục tiêu hôm nay; phía dưới là con đường các bài học của bạn. Điểm số chỉ để chơi, không bao giờ là thước đo đức tin của bạn."
+      },
+      "gamesExtras": {
+        "title": "Bảng xếp hạng, bay và ngoại tuyến",
+        "text": "Tham gia bảng xếp hạng nếu bạn muốn, bay đến Ca-na-an với “Câu Kinh Thánh bay”, và lưu một khóa học để chơi khi không có mạng."
+      },
+      "biblePassage": {
+        "title": "Sách và chương",
+        "text": "Chạm vào đây để chọn một đoạn, hoặc vuốt để đổi chương. Chạm vào một câu để tô màu, lưu hoặc chia sẻ."
+      },
+      "bibleVersion": {
+        "title": "Bản dịch",
+        "text": "Đổi bản dịch, và tải một bản về để đọc và tìm kiếm khi không có mạng."
+      },
+      "bibleListen": {
+        "title": "Nghe Lời Chúa",
+        "text": "Giọng đọc của điện thoại đọc chương cho bạn, từng câu một."
+      },
+      "bibleMore": {
+        "title": "Còn nhiều hơn nữa",
+        "text": "Kế hoạch đọc, học thuộc lòng, Các câu của tôi, bảng tra cứu từ và dấu trang đều ở đây."
+      },
+      "youCard": {
+        "title": "Thẻ của bạn",
+        "text": "Ảnh, tên và tên người dùng của bạn: anh chị em tìm thấy bạn bằng tên người dùng."
+      },
+      "youNumbers": {
+        "title": "Hành trình của bạn",
+        "text": "Chuỗi ngày, các chặng và thời gian với Đức Chúa Trời trong tháng này. Chúng là của bạn: bạn chọn điều mình chia sẻ."
+      },
+      "youDiscover": {
+        "title": "Khám phá",
+        "text": "Sự kiện, chức vụ của chúng tôi, bài giảng âm thanh và tài liệu của cộng đồng."
+      },
+      "youSettings": {
+        "title": "Cài đặt",
+        "text": "Nhắc nhở, giao diện, ngôn ngữ… và cách xem lại các phần hướng dẫn này bất cứ lúc nào."
+      },
+      "prayerToday": {
+        "title": "Cầu nguyện hôm nay",
+        "text": "Những ngày bạn đã cầu nguyện trong tuần, thời gian cầu nguyện, và giờ tĩnh nguyện nên bắt đầu ngay bây giờ."
+      },
+      "prayerReminders": {
+        "title": "Các lời nhắc của bạn",
+        "text": "Chọn một giờ cho mỗi giờ tĩnh nguyện: sáng, trưa, tối và đêm."
+      },
+      "prayerRoutine": {
+        "title": "Thói quen hằng ngày của bạn",
+        "text": "Bốn giờ tĩnh nguyện 15 phút, được dẫn dắt từng điều một. Mỗi giờ cộng thời gian của nó vào báo cáo của bạn."
+      },
+      "prayerTogether": {
+        "title": "Cùng nhau cầu nguyện",
+        "text": "Hãy tạo một đề tài nài xin và mời anh chị em cùng gánh vác với bạn."
+      },
+      "hymnsBook": {
+        "title": "Sách thánh ca",
+        "text": "Vuốt bìa sách hoặc chạm vào tên sách để đổi sách thánh ca. Mọi thứ đều dùng được khi ngoại tuyến."
+      },
+      "hymnsNumber": {
+        "title": "Đến một số",
+        "text": "Gõ số được thông báo trong buổi nhóm họp, và bài thánh ca sẽ mở ra."
+      },
+      "hymnsSearch": {
+        "title": "Tìm kiếm",
+        "text": "Tìm một bài thánh ca theo tựa đề hoặc vài từ trong lời bài hát."
+      },
+      "hymnsViews": {
+        "title": "Yêu thích và gần đây",
+        "text": "Chạm vào ngôi sao của một bài thánh ca để giữ lại; những bài bạn hát gần đây đang chờ bạn ở đây."
+      },
+      "teachingsSearch": {
+        "title": "Tìm một sứ điệp",
+        "text": "Theo tiêu đề, diễn giả hoặc một từ trong phần mô tả."
+      },
+      "teachingsFilters": {
+        "title": "Lọc",
+        "text": "Chọn một diễn giả, một năm hoặc một kỳ."
+      },
+      "teachingsCategories": {
+        "title": "Chủ đề",
+        "text": "Chuyển từ chủ đề này sang chủ đề khác; “Đã tải” giữ các sứ điệp của bạn để nghe ngoại tuyến."
+      },
+      "ministryNations": {
+        "title": "Các quốc gia",
+        "text": "Xoay quả địa cầu các quốc gia nơi công việc hiện diện, và cầu nguyện cho từng nơi."
+      },
+      "ministryLives": {
+        "title": "Người sáng lập và người lãnh đạo của chúng tôi",
+        "text": "Cuộc đời của họ, các mốc quan trọng và những gì Đức Chúa Trời đã làm qua họ."
+      },
+      "ministryMenu": {
+        "title": "Mục đích, các giáo sĩ và các anh hùng đức tin của chúng tôi",
+        "text": "Ba mục tiêu của chức vụ, và cuộc đời của những người đã phục vụ trong đó."
+      },
+      "eventsNext": {
+        "title": "Sự kiện của cộng đồng",
+        "text": "Sự kiện kế tiếp hiện ở đây: chạm vào để xem chương trình, đăng ký, nhận lời nhắc hoặc thêm vào lịch của bạn."
+      },
+      "donateAmounts": {
+        "title": "Món quà của bạn",
+        "text": "Chọn một số tiền hoặc nhập số tiền của riêng bạn. Sự ủng hộ của bạn giúp ứng dụng tiếp tục phục vụ cả cộng đồng."
+      },
+      "donateMethod": {
+        "title": "Phương thức thanh toán",
+        "text": "Mobile Money hoặc thẻ, bằng đơn vị tiền tệ của nước bạn."
+      },
+      "donateGive": {
+        "title": "Dâng hiến",
+        "text": "Việc thanh toán diễn ra trên một trang bảo mật. “Đức Chúa Trời yêu người dâng hiến cách vui lòng” (2 Cô-rinh-tô 9:7)."
+      },
+      "premiumBenefits": {
+        "title": "Premium bổ sung gì",
+        "text": "Thêm những tiện ích, như bài giảng ngoại tuyến, năm của bạn với Đức Chúa Trời hoặc tiện ích màn hình chính. Phần cốt lõi của ứng dụng vẫn miễn phí."
+      },
+      "premiumPlans": {
+        "title": "Các gói",
+        "text": "Chọn thời hạn phù hợp với bạn: theo tháng, sáu tháng, theo năm hoặc trọn đời."
+      },
+      "documentsSearch": {
+        "title": "Tìm một tài liệu",
+        "text": "Theo tiêu đề, mô tả hoặc danh mục. Chạm vào một tài liệu để mở, chạm vào mũi tên để lưu."
+      },
+      "documentsCategories": {
+        "title": "Danh mục",
+        "text": "Duyệt thư viện theo từng chủ đề."
+      },
+      "notificationsInbox": {
+        "title": "Thông báo",
+        "text": "Tin tức từ các lãnh đạo của bạn đến ở đây, kèm hình ảnh và tệp PDF."
+      }
+    }
+  }
+}

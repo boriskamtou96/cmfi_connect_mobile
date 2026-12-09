@@ -1,0 +1,3863 @@
+{
+  "app": {
+    "name": "CMFI Connect",
+    "tagline": "צומחים יחד, יום אחר יום.",
+    "languageName": "עברית",
+    "shareInvite": "הורד/י את אפליקציית CMFI Connect: {url}"
+  },
+  "common": {
+    "retry": "נסה שוב",
+    "cancel": "ביטול",
+    "save": "שמור",
+    "close": "סגור",
+    "back": "חזרה",
+    "soon": "בקרוב",
+    "optional": "(אופציונלי)",
+    "and": "ו",
+    "loading": "טוען…",
+    "done": "סיום",
+    "rangeStart": "מ",
+    "rangeEnd": "עד"
+  },
+  "errors": {
+    "network": "אין חיבור לאינטרנט. בדוק את הרשת ונסה שוב.",
+    "unauthorized": "פג תוקף ההתחברות שלך. התחבר שוב.",
+    "invalidCredentials": "מספר הטלפון או הסיסמה שגויים.",
+    "badRequest": "חלק מהפרטים אינם תקינים.",
+    "conflict": "הפריט הזה כבר קיים.",
+    "notFound": "הפריט לא נמצא.",
+    "server": "אירעה תקלה בשרת. נסה שוב בעוד רגע.",
+    "unknown": "משהו השתבש. נסה שוב.",
+    "forbidden": "אין לך הרשאה לעשות זאת.",
+    "eventFull": "אין עוד מקומות פנויים לאירוע הזה.",
+    "registrationClosed": "ההרשמה לאירוע הזה נסגרה.",
+    "mediaTooLarge": "התמונה גדולה מדי (8 MB לכל היותר).",
+    "mediaUnsupported": "בחר תמונה בפורמט JPEG או PNG.",
+    "notParticipant": "הצטרף קודם לנושא הזה כדי לספור את ההכרזות שלך.",
+    "importunityClosed": "הנושא הזה סגור: הוא כבר לא סופר הכרזות.",
+    "usernameNotFound": "אין אף אחד עם שם המשתמש הזה. בדוק את האיות.",
+    "ownerCannotLeave": "יצרת את הנושא הזה: מחק אותו במקום לעזוב.",
+    "tooManyPeople": "הרשימות שלך מלאות (500 אנשים לכל היותר).",
+    "avatarInvalid": "אי אפשר להשתמש בתמונה הזו. בחר תמונה אחרת.",
+    "reportsNotShared": "החבר הזה כבר לא משתף את הדוחות שלו.",
+    "invalidPhone": "המספר הזה לא זוהה. הוסף את קידומת המדינה (+237…).",
+    "providerUnavailable": "המפעיל הזה לא מקבל כרגע את התשלום הזה.",
+    "amountOutOfBounds": "הסכום הזה חורג ממה שהמפעיל מקבל.",
+    "alreadyPaid": "ההרשמה שלך כבר שולמה.",
+    "paymentsDisabled": "התשלום בכסף נייד עדיין לא זמין.",
+    "paymentRequired": "האירוע הזה בתשלום: שלם את ההרשמה שלך בכסף נייד.",
+    "paidRegistration": "הרשמה בתשלום: פנה למארגנים כדי לבטל אותה.",
+    "eventHasPayments": "חברים שילמו: החזר קודם את התשלומים שלהם מאתר הניהול.",
+    "peoplePaid": "אי אפשר עוד לשנות את מספר האנשים בהרשמה בתשלום.",
+    "cardsDisabled": "התשלום בכרטיס אינו זמין כרגע.",
+    "cardMinimum": "הסכום הזה קטן מדי לכרטיס: שלם בכסף נייד."
+  },
+  "validation": {
+    "required": "שדה חובה",
+    "phoneRequired": "הזן את המספר שלך",
+    "passwordRequired": "הזן את הסיסמה שלך",
+    "passwordTooShort": "לפחות 6 תווים",
+    "invalidPhone": "מספר טלפון לא תקין",
+    "invalidEmail": "כתובת אימייל לא תקינה",
+    "invalidCode": "אותיות וספרות בלבד, בלי רווחים"
+  },
+  "welcome": {
+    "seek": {
+      "before": "חפש את ",
+      "marked": "אלוהים",
+      "after": " תחילה, בכל יום",
+      "text": "רשום את קריאת המקרא, התפילה והצום שלך בכמה שניות… וראה את ההתקדמות שלך משבוע לשבוע."
+    },
+    "worship": {
+      "before": "שיר ו",
+      "marked": "התפלל",
+      "after": ", בכל מקום שבו אתה נמצא",
+      "text": "מצא את שירי הקהילה ונשא את נושאי התפילה יחד עם אחיך ואחיותיך בכל יום."
+    },
+    "community": {
+      "before": "הישאר קרוב ל",
+      "marked": "קהילה",
+      "after": " שלך",
+      "text": "האירועים וההודעות של הקהילה שלך, הכול במקום אחד, כדי שלא תפספס דבר."
+    },
+    "step": "מסך {current} מתוך {total}",
+    "sample": {
+      "name": "גרייס",
+      "withGod": "שעה ו-15 דקות עם אלוהים היום",
+      "streakDays": "24 י׳",
+      "bibleReading": "קריאת המקרא",
+      "chapters": "10 פרק׳",
+      "hymnNumber": "מס׳ 1",
+      "hymnTitle": "נָתְנָה לוֹ כָּבוֹד",
+      "hymnBook": "שירי בנייה, כרך 1",
+      "hymnLines": "הללויה, הללו את אלוהינו,\nהכול יכול אשר מלך.",
+      "hymnChorus": "ניתן לו כבוד (פעמיים)",
+      "praying": "12 אנשים מתפללים",
+      "retreat": "ריטריט לצעירים",
+      "place": "יאונדה · 3 ימים",
+      "register": "הרשמה",
+      "announcement": "הודעה",
+      "notice": "שירות יום ראשון מתחיל ב-9 בבוקר."
+    },
+    "next": "המשך",
+    "skip": "דלג",
+    "createAccount": "צור את החשבון שלי",
+    "haveAccount": "כבר יש לי חשבון"
+  },
+  "auth": {
+    "phone": "טלפון",
+    "dialCode": "קידומת מדינה: {code}",
+    "password": "סיסמה",
+    "showPassword": "הצג סיסמה",
+    "hidePassword": "הסתר סיסמה",
+    "login": {
+      "title": "ברוך שובך",
+      "subtitle": "התחבר כדי להמשיך את ההליכה שלך עם אלוהים ועם הקהילה שלך.",
+      "welcomeBack": "שמחים שאתה כאן!",
+      "submit": "התחברות",
+      "noAccount": "אין לך חשבון עדיין?",
+      "createAccount": "צור חשבון"
+    },
+    "register": {
+      "step": "{current} / {total}",
+      "title": "צור את החשבון שלך",
+      "subtitle": "תתחבר עם מספר הטלפון שלך.",
+      "firstName": "שם פרטי",
+      "lastName": "שם משפחה",
+      "passwordHelp": "לפחות 6 תווים",
+      "email": "אימייל",
+      "submit": "המשך",
+      "haveAccount": "כבר יש לך חשבון?",
+      "login": "התחברות",
+      "alreadyUsed": "למספר הטלפון או לאימייל הזה כבר יש חשבון. התחבר במקום זאת.",
+      "emailHint": "you@example.com"
+    },
+    "church": {
+      "title": "הכנסייה שלך",
+      "subtitle": "זה עוזר למנהיגים שלך למצוא אותך. אפשר לשנות מאוחר יותר.",
+      "editTitle": "הפרופיל שלי",
+      "editSubtitle": "עדכן את שמך, את הכנסייה ואת הקהילה שלך.",
+      "country": "מדינה",
+      "countryHint": "בחר את המדינה שלך",
+      "city": "עיר",
+      "cityHint": "יאונדה",
+      "church": "כנסייה",
+      "churchHint": "שם הכנסייה שלך",
+      "assembly": "קהילה",
+      "assemblyHint": "שם הקהילה שלך",
+      "info": "עברת דירה או החלפת קהילה? אפשר לעדכן הכול מהפרופיל שלך.",
+      "submit": "סיום",
+      "skip": "דלג על השלב הזה",
+      "saved": "הפרופיל נשמר"
+    },
+    "forgot": {
+      "link": "שכחת את הסיסמה?",
+      "title": "שכחתי סיסמה",
+      "phoneText": "הזן את המספר שלך: נשלח לך קוד בהודעה לבחירת סיסמה חדשה.",
+      "sendCode": "קבל את הקוד",
+      "codeTitle": "הזן את הקוד",
+      "codeText": "שלחנו קוד בן 6 ספרות אל {phone}.",
+      "code": "הקוד שהתקבל בהודעה",
+      "codeInvalid": "הקוד מכיל 6 ספרות",
+      "verify": "אימות",
+      "resend": "שלח את הקוד שוב",
+      "resendIn": "שלח שוב בעוד {seconds} שנ׳",
+      "changeNumber": "החלף מספר",
+      "passwordTitle": "סיסמה חדשה",
+      "passwordText": "בחר סיסמה חדשה לחשבון שלך.",
+      "submit": "שמור והתחבר",
+      "done": "הסיסמה שונתה. ברוך שובך!",
+      "remembered": "נזכרת בה?",
+      "invalidCode": "הקוד הזה אינו נכון.",
+      "expired": "תוקף הקוד פג. בקש קוד חדש.",
+      "tooManyRequests": "יותר מדי ניסיונות. נסה שוב בעוד זמן מה.",
+      "unavailable": "איפוס הסיסמה אינו זמין כרגע.",
+      "noAccount": "אין חשבון שמשתמש במספר הזה.",
+      "adminText": "בקש ממנהיג בקהילה שלך או מצוות CMFI Connect לתת לך סיסמה זמנית.",
+      "adminNext": "התחבר עם המספר שלך ועם הסיסמה הזו: האפליקציה תבקש ממך מיד לבחור סיסמה חדשה.",
+      "writeTeam": "כתוב לצוות",
+      "mailSubject": "סיסמה שנשכחה"
+    },
+    "biometric": {
+      "faceId": "Face ID",
+      "touchId": "Touch ID",
+      "fingerprint": "טביעת האצבע שלך",
+      "face": "הפנים שלך",
+      "signIn": "התחבר באמצעות {method}",
+      "askTitle": "להתחבר באמצעות {method}?",
+      "askText": "בפעם הבאה לא תצטרך להקליד את הסיסמה: היא נשמרת בכספת המאובטחת של הטלפון שלך.",
+      "enable": "הפעל",
+      "later": "מאוחר יותר",
+      "reason": "התחבר ל-CMFI Connect",
+      "enableReason": "הפעל התחברות מהירה ל-CMFI Connect",
+      "changed": "הסיסמה שלך השתנתה: התחבר עם הסיסמה, ואז הפעל שוב את {method}.",
+      "settings": "התחברות באמצעות {method}",
+      "settingsText": "בלי להקליד את הסיסמה",
+      "passwordTitle": "הסיסמה שלך",
+      "passwordLabel": "סיסמה",
+      "confirm": "אישור",
+      "enabled": "ההתחברות באמצעות {method} פעילה"
+    },
+    "social": {
+      "or": "או",
+      "orWith": "או המשך עם",
+      "continueWith": "המשך עם {provider}",
+      "unavailable": "ההתחברות עם Google או Apple אינה זמינה כרגע.",
+      "failed": "ההתחברות לא הצליחה. נסה שוב.",
+      "expired": "תוקף ההתחברות פג. התחל שוב עם Google או Apple.",
+      "completeTitle": "עוד שלב אחד",
+      "completeText": "חשבון ה-{provider} שלך אומת. כתוב את שמך; המספר שלך אופציונלי.",
+      "create": "צור את החשבון שלי",
+      "phoneTakenTitle": "למספר הזה כבר יש חשבון",
+      "phoneTakenText": "הזן את הסיסמה שלו כדי לקשר אותו: אחר כך תוכל להתחבר עם {provider} או עם הסיסמה שלך.",
+      "link": "קשר והתחבר",
+      "identityTaken": "חשבון ה-{provider} הזה כבר מקושר לחשבון CMFI Connect אחר."
+    },
+    "change": {
+      "title": "סיסמה",
+      "text": "בחר סיסמה חדשה לחשבון שלך.",
+      "setTitle": "צור סיסמה",
+      "setText": "החשבון שלך מתחבר עם Google או Apple. סיסמה תאפשר לך להתחבר גם עם המספר שלך.",
+      "forcedTitle": "בחר את הסיסמה שלך",
+      "forcedText": "התחברת עם סיסמה זמנית. כדי להמשיך, בחר סיסמה חדשה שרק אתה מכיר.",
+      "current": "הסיסמה הנוכחית",
+      "newPassword": "סיסמה חדשה",
+      "again": "אשר את הסיסמה החדשה",
+      "mismatch": "שתי הסיסמאות אינן תואמות.",
+      "same": "בחר סיסמה שונה מהנוכחית.",
+      "submit": "שמור",
+      "done": "הסיסמה נשמרה.",
+      "wrongCurrent": "הסיסמה הנוכחית אינה נכונה."
+    }
+  },
+  "countries": {
+    "dialCodeTitle": "קידומת מדינה",
+    "title": "המדינה שלך",
+    "search": "חפש מדינה או קידומת",
+    "none": "אין מדינה תואמת",
+    "change": "החלף מדינה"
+  },
+  "nav": {
+    "home": "בית",
+    "reports": "דוח",
+    "hymns": "שירים",
+    "prayer": "תפילה",
+    "bible": "מקרא",
+    "games": "משחקים",
+    "menu": "אני"
+  },
+  "home": {
+    "greeting": "שלום {name}",
+    "greetingNoName": "שלום",
+    "progress": "{filled} מתוך {total}",
+    "progressLabel": "פריטים מולאו",
+    "goals": "יעדים",
+    "weekTitle": "השבוע שלך",
+    "community": "כרגע ב-CMFI",
+    "eventsTitle": "אירועים",
+    "hymnsTitle": "שירים",
+    "hymnsOpen": "פתח את שירון הקהילה",
+    "continueMyReport": "המשך את הדוח שלי",
+    "startMyReport": "התחל את הדוח שלי",
+    "items": "פריטים",
+    "goalsTitle": "יעדים",
+    "retreatsTitle": "ריטריטים",
+    "retreatsValue": "{n} מתוך 4",
+    "streakTitle": "רצף",
+    "resume": "המשך מאיפה שהפסקת",
+    "hymnNumber": "שיר מס׳ {number}",
+    "seeAll": "הצג הכול",
+    "retreatsDone": "4 הריטריטים של היום הושלמו",
+    "days(plural, param=n)": {
+      "one": "יום אחד",
+      "two": "יומיים",
+      "other": "{n} ימים"
+    },
+    "hideNumbers": "הסתר את המספרים שלי",
+    "showNumbers": "הצג את המספרים שלי",
+    "numbersHidden": "מוסתר",
+    "daysShort": "{n} י׳",
+    "prayTogether": "מתפללים יחד",
+    "invitedBy": "{name} מזמין אותך להתפלל",
+    "soulsTitle": "נפשות ליצור קשר איתן שוב",
+    "listenTitle": "הוראות",
+    "soulsText(plural, param=n)": {
+      "one": "אדם אחד היום",
+      "two": "שני אנשים היום",
+      "other": "{n} אנשים היום"
+    },
+    "timeToday": "{time} עם אלוהים היום",
+    "timeTodayNone": "עדיין לא נרשם זמן עם אלוהים היום",
+    "timeSpoken": "זמן עם אלוהים: {time}"
+  },
+  "reports": {
+    "title": "דוח יומי",
+    "myItems": "הפריטים שלי",
+    "tabs": {
+      "today": "היום",
+      "history": "היסטוריה",
+      "summary": "סיכום"
+    },
+    "pickDay": "בחר את היום",
+    "filled": "{filled} מתוך {total} מולאו",
+    "statusSaved": "נשמר",
+    "statusModified": "לא נשמר",
+    "standard": "סטנדרטי",
+    "personal": "הפריטים שלי",
+    "createItem": "צור פריט",
+    "add": "הוסף {label}",
+    "note": "הערה ליום",
+    "noteHint": "פסוק, משהו שאתה אסיר תודה עליו…",
+    "save": "שמור את היום",
+    "saved": "היום נשמר",
+    "measure": {
+      "quantity": "{unit}",
+      "duration": "משך",
+      "both": "{unit} ומשך",
+      "quantityNoUnit": "כמות",
+      "bothNoUnit": "כמות ומשך"
+    },
+    "times(plural, param=n)": {
+      "one": "פעם אחת",
+      "two": "פעמיים",
+      "other": "{n} פעמים"
+    },
+    "sheet": {
+      "quantity": "כמות",
+      "duration": "משך",
+      "minus1": "− דקה",
+      "plus1": "+ דקה",
+      "removeMinute": "הורד דקה אחת",
+      "addMinute": "הוסף דקה אחת",
+      "holdToRepeat": "החזק כדי להאיץ",
+      "decrease": "הפחת",
+      "increase": "הגדל",
+      "clear": "נקה",
+      "validate": "סיום"
+    },
+    "history": {
+      "daysFilled": "{filled} ימים מולאו מתוך {total}",
+      "legendFilled": "מולא",
+      "legendMissing": "אין דוח",
+      "none": "אין דוח",
+      "fill": "מלא",
+      "inProgress": "בתהליך",
+      "previousMonth": "החודש הקודם",
+      "nextMonth": "החודש הבא",
+      "today": "היום"
+    },
+    "summary": {
+      "week": "שבוע",
+      "month": "חודש",
+      "year": "שנה",
+      "range": "מ-{from} עד {to}",
+      "regularity": "עקביות",
+      "daysFilled": "ימים מולאו",
+      "missingDays(plural, param=n)": {
+        "one": "יום אחד בלי דוח: {days}",
+        "two": "יומיים בלי דוח: {days}",
+        "other": "{n} ימים בלי דוח: {days}"
+      },
+      "missingCount(plural, param=n)": {
+        "one": "יום אחד בלי דוח",
+        "two": "יומיים בלי דוח",
+        "other": "{n} ימים בלי דוח"
+      },
+      "noMissing": "לא החמצת אף יום, כל הכבוד!",
+      "perDay": "{value} ליום שמולא",
+      "days(plural, param=n)": {
+        "one": "יום אחד",
+        "two": "יומיים",
+        "other": "{n} ימים"
+      },
+      "notFilled": "עדיין לא מולא",
+      "barsCaption": "לפי יום · העמודה הגבוהה ביותר: {max}",
+      "barsCaptionMonthly": "לפי חודש · העמודה הגבוהה ביותר: {max}",
+      "empty": "אין דוח לתקופה הזו.",
+      "goalDays(plural, param=n)": {
+        "one": "היעד הושג ביום אחד מתוך {total}",
+        "two": "היעד הושג ביומיים מתוך {total}",
+        "other": "היעד הושג ב-{n} ימים מתוך {total}"
+      },
+      "share": "שתף את הסיכום הזה",
+      "goals": "יעדים",
+      "goalsAverage": "ממוצע השגת היעדים שלך",
+      "goalsHint": "כל יום נחשב, גם יום ריק. היום נספר כשהוא מולא.",
+      "evolution": "איך היעדים שלך מתקדמים",
+      "evolutionHint": "משבוע לשבוע, ב-12 האחרונים.",
+      "premiumYear": "השנה והתקדמות היעדים שלך כלולות ב-Premium.",
+      "time": {
+        "title": "זמן עם אלוהים",
+        "perDay": "זה {time} ביום בממוצע",
+        "none": "לא נרשם זמן בתקופה הזו."
+      }
+    },
+    "noItems": "אין עדיין מה למלא.",
+    "statusPending": "טרם נשלח",
+    "savedOffline": "אין רשת: היום נשמר בטלפון שלך וישלח בהקדם האפשרי.",
+    "pendingBanner(plural, param=n)": {
+      "one": "יום אחד ממתין לרשת כדי להישלח",
+      "two": "יומיים ממתינים לרשת כדי להישלח",
+      "other": "{n} ימים ממתינים לרשת כדי להישלח"
+    },
+    "export": "ייצא את הדוח שלי",
+    "goal": "יעד: {value}",
+    "goalReached": "היעד הושג",
+    "dayGoals": "יעדי היום",
+    "goalsReached": "הושגו: {reached} מתוך {total}",
+    "standardItems": {
+      "lb": "קריאת המקרא",
+      "ps": "תפילה אישית",
+      "rdqad": "הגות",
+      "pg": "תפילה בקבוצה",
+      "llc": "קריאת ספרות נוצרית",
+      "jc": "צום מלא",
+      "jp": "צום חלקי",
+      "dimes": "מעשרות",
+      "off": "נדבות"
+    },
+    "units": {
+      "chapters": {
+        "name": "מספר פרקים",
+        "label": "פרקים",
+        "symbol": "פרקים",
+        "count(plural, param=n)": {
+          "one": "פרק {value}",
+          "two": "{value} פרקים",
+          "other": "{value} פרקים"
+        }
+      },
+      "times": {
+        "name": "מספר פעמים",
+        "label": "פעמים",
+        "symbol": "פעמים",
+        "count(plural, param=n)": {
+          "one": "פעם {value}",
+          "two": "{value} פעמים",
+          "other": "{value} פעמים"
+        }
+      },
+      "pages": {
+        "name": "מספר עמודים",
+        "label": "עמודים",
+        "symbol": "עמודים",
+        "count(plural, param=n)": {
+          "one": "עמוד {value}",
+          "two": "{value} עמודים",
+          "other": "{value} עמודים"
+        }
+      },
+      "percent": {
+        "name": "אחוז",
+        "label": "אחוז",
+        "symbol": "%",
+        "count": "{value}%"
+      }
+    },
+    "timer": {
+      "start": "הפעל שעון עצר",
+      "running": "שעון העצר פועל",
+      "startEnd": "התחלה – סיום",
+      "from": "שעת התחלה",
+      "to": "שעת סיום",
+      "span": "מ-{from} עד {to}",
+      "pause": "השהה",
+      "resume": "המשך",
+      "finish": "סיים",
+      "discard": "בטל את שעון העצר",
+      "paused": "מושהה",
+      "added": "{time} נוספו ל\"{item}\"",
+      "noItem": "שעון העצר נעצר, אבל הפריט הזה כבר לא בדוח שלך.",
+      "replaceTitle": "להחליף את שעון העצר?",
+      "replaceText": "כבר פועל שעון עצר עבור \"{item}\". הוא ייעצר בלי להיספר.",
+      "replace": "החלף",
+      "channel": "שעון עצר פועל",
+      "ongoingBody": "הקש כדי להשהות או לסיים",
+      "pickButton": "הפעל שעון עצר",
+      "pickTitle": "מה ברצונך למדוד?",
+      "pickHint": "כשתסיים, הדקות יתווספו לדוח של היום מעצמן.",
+      "pickEmpty": "אף פריט בדוח שלך אינו נמדד בזמן.",
+      "todayMinutes": "{time} היום",
+      "notYet": "עדיין לא היום"
+    }
+  },
+  "reminder": {
+    "comeback": {
+      "channel": "תזכורות עדינות",
+      "day3Title": "האדון מחכה לך",
+      "day3Body": "מילה על היום שלך? אפילו פריט אחד מספיק.",
+      "day7Title": "עבר שבוע",
+      "day7Body": "המשך מתי שתרצה, בכל מקום שתהיה.",
+      "day21Title": "המקום שלך עדיין כאן",
+      "day21Body": "הדוח שלך מחכה, בלי שום דבר להשלים.",
+      "setting": "הזכר לי אם אני מפסיק לכמה ימים",
+      "settingText": "3 הודעות קצרות לכל היותר, ואחר כך כלום"
+    },
+    "title": "הדוח היומי שלך",
+    "body": "הקדש דקה כדי לרשום את הקריאה, התפילה שלך… לפני שהיום נגמר.",
+    "channel": "תזכורת לדוח",
+    "settings": "תזכורת ערב",
+    "off": "כבוי",
+    "switchLabel": "הזכר לי למלא את היום שלי",
+    "switchHint": "רק כשהיום עדיין לא מולא.",
+    "time": "שעת התזכורת",
+    "offerTitle": "תזכורת בכל ערב?",
+    "offerText": "אם היום שלך עדיין לא מולא, האפליקציה תזכיר לך בשעה שתבחר. כלום אם כבר מילאת.",
+    "offerAccept": "הפעל את התזכורת",
+    "offerLater": "מאוחר יותר",
+    "enabled": "התזכורת נקבעה ל-{time}",
+    "denied": "ההתראות חסומות עבור CMFI Connect. אפשר אותן בהגדרות הטלפון."
+  },
+  "export": {
+    "title": "ייצוא",
+    "period": "תקופה",
+    "thisWeek": "השבוע",
+    "lastWeek": "שבוע שעבר",
+    "thisMonth": "החודש",
+    "lastMonth": "חודש שעבר",
+    "thisYear": "השנה",
+    "custom": "תאריכים אחרים",
+    "customPick": "בחר את התאריכים",
+    "format": "פורמט",
+    "pdf": "PDF",
+    "pdfHint": "מסמך לשליחה או להדפסה",
+    "csv": "גיליון אלקטרוני",
+    "csvHint": "קובץ CSV ל-Excel או ל-Google Sheets",
+    "text": "הודעה",
+    "textHint": "סיכום להדבקה ב-WhatsApp",
+    "button": "ייצא",
+    "shareButton": "שתף",
+    "preview(plural, param=filled)": {
+      "one": "יום אחד מולא מתוך {total} · {items}",
+      "two": "יומיים מולאו מתוך {total} · {items}",
+      "other": "{filled} ימים מולאו מתוך {total} · {items}"
+    },
+    "previewItems(plural, param=n)": {
+      "one": "פריט אחד",
+      "two": "שני פריטים",
+      "other": "{n} פריטים"
+    },
+    "empty": "אין דוח בתקופה הזו.",
+    "tooLong": "בחר 366 ימים לכל היותר.",
+    "fileName": "דוח-יומי",
+    "subject": "הדוח היומי שלי, {period}",
+    "doc": {
+      "title": "דוח יומי",
+      "regularity": "עקביות",
+      "daysFilled(plural, param=filled)": {
+        "one": "יום אחד מולא מתוך {total}",
+        "two": "יומיים מולאו מתוך {total}",
+        "other": "{filled} ימים מולאו מתוך {total}"
+      },
+      "totals": "בתקופה",
+      "item": "פריט",
+      "total": "סה״כ",
+      "days": "ימים",
+      "average": "ממוצע / יום שמולא",
+      "goal": "היעד הושג",
+      "detail": "יום אחר יום",
+      "date": "תאריך",
+      "values": "מולא",
+      "note": "הערה",
+      "noReport": "אין דוח",
+      "generated": "נוצר ב-{date} עם CMFI Connect",
+      "page": "עמוד {n} / {total}",
+      "filledColumn": "דוח",
+      "yes": "כן",
+      "no": "לא",
+      "sentFrom": "נשלח מ-CMFI Connect"
+    }
+  },
+  "items": {
+    "title": "הפריטים שלי",
+    "standardSection": "סטנדרטיים · לכולם",
+    "personalSection": "הפריטים האישיים שלי",
+    "emptyPersonal": "עדיין אין לך פריטים אישיים.",
+    "archive": "העבר לארכיון",
+    "archiveTitle": "להעביר את {code} לארכיון?",
+    "archiveText": "הוא לא יוצע עוד בדוח שלך. הנתונים שלו נשארים בהיסטוריה שלך.",
+    "archived": "{code} הועבר לארכיון",
+    "create": "צור פריט",
+    "footnote": "פריט שהועבר לארכיון כבר לא מוצע בדוח שלך, אבל הנתונים שלו נשארים בהיסטוריה שלך.",
+    "measure": {
+      "quantity": "כמות · {unit}",
+      "quantityNoUnit": "כמות",
+      "duration": "משך",
+      "both": "כמות ({unit}) ומשך",
+      "bothNoUnit": "כמות ומשך"
+    },
+    "goalAdd": "הוסף יעד",
+    "goal": "יעד: {value} ליום",
+    "goalTitle": "יעד יומי",
+    "goalHint": "מה שאתה מכוון אליו בכל יום. הוא נשאר בטלפון שלך.",
+    "goalRemove": "הסר",
+    "goalSaved": "היעד נשמר",
+    "goalRemoved": "היעד הוסר",
+    "edit": "ערוך את {code}",
+    "limit": {
+      "title": "עוד פריטים עם Premium",
+      "text(plural, param=n)": {
+        "one": "בלי Premium אפשר ליצור פריט אישי אחד לכל היותר. הפריטים שיש לך נשארים שלך, והעברת פריט לארכיון מפנה מקום. עם Premium אפשר ליצור כמה שרוצים כדי לעקוב אחרי כל מה שחשוב בהליכה שלך עם אלוהים.",
+        "two": "בלי Premium אפשר ליצור עד {n} פריטים אישיים. הפריטים שיש לך נשארים שלך, והעברת פריט לארכיון מפנה מקום. עם Premium אפשר ליצור כמה שרוצים כדי לעקוב אחרי כל מה שחשוב בהליכה שלך עם אלוהים.",
+        "other": "בלי Premium אפשר ליצור עד {n} פריטים אישיים. הפריטים שיש לך נשארים שלך, והעברת פריט לארכיון מפנה מקום. עם Premium אפשר ליצור כמה שרוצים כדי לעקוב אחרי כל מה שחשוב בהליכה שלך עם אלוהים."
+      },
+      "discover": "גלה את Premium",
+      "later": "לא עכשיו",
+      "count": "{used} מתוך {limit}",
+      "countLabel": "פריטים אישיים: {used} מתוך {limit}"
+    }
+  },
+  "newItem": {
+    "title": "פריט חדש",
+    "code": "קוד",
+    "label": "שם",
+    "help": "אותיות וספרות, 20 לכל היותר. הקוד של פריט סטנדרטי (LB, PS…) אינו זמין.",
+    "measures": "מה אתה מודד",
+    "quantity": "כמות",
+    "quantityHint": "פרקים, עמודים, אנשים…",
+    "unit": "יחידה שתוצג אחרי המספר",
+    "unitHint": "אנשים",
+    "duration": "משך",
+    "durationHint": "בשעות ובדקות",
+    "noMeasure": "בחר לפחות מדד אחד: כמות, משך או שניהם.",
+    "preview": "תצוגה מקדימה בדוח שלך",
+    "previewCode": "CODE",
+    "previewLabel": "שם הפריט",
+    "submit": "צור את הפריט",
+    "created": "{code} נוצר.",
+    "codeTaken": "הקוד הזה כבר בשימוש, על ידי פריט סטנדרטי או על ידי אחד הפריטים שלך (גם בארכיון).",
+    "codeHint": "EVG",
+    "labelHint": "בשורה",
+    "editTitle": "ערוך את הפריט",
+    "save": "שמור",
+    "saved": "{code} עודכן.",
+    "measuresKept": "מה שהוא מודד אינו משתנה: הימים שכבר מולאו שומרים עליו."
+  },
+  "more": {
+    "title": "עוד",
+    "editProfile": "ערוך את הפרופיל שלי",
+    "community": "קהילה",
+    "events": "אירועים",
+    "reports": "דוח יומי",
+    "myItems": "הפריטים שלי",
+    "app": "אפליקציה",
+    "language": "שפה",
+    "appearance": "מראה",
+    "themeSystem": "אוטומטי",
+    "themeSystemHint": "אוטומטי עוקב אחרי ההגדרה הבהירה או הכהה של הטלפון שלך.",
+    "themeLight": "בהיר",
+    "themeDark": "כהה",
+    "logout": "התנתקות",
+    "account": "חשבון",
+    "languageTitle": "שפת האפליקציה",
+    "completeProfile": "הוסף את שמך",
+    "accompaniment": "ליווי",
+    "exportReport": "ייצא את הדוח שלי",
+    "logoutPendingTitle": "ימים שטרם נשלחו",
+    "logoutPendingText(plural, param=n)": {
+      "one": "יום אחד שנשמר ללא רשת טרם נשלח. אם תתנתק עכשיו, הוא יאבד.",
+      "two": "יומיים שנשמרו ללא רשת טרם נשלחו. אם תתנתק עכשיו, הם יאבדו.",
+      "other": "{n} ימים שנשמרו ללא רשת טרם נשלחו. אם תתנתק עכשיו, הם יאבדו."
+    },
+    "logoutAnyway": "התנתק",
+    "admin": "ניהול",
+    "staff": "צוות ותפקידים",
+    "manageEvents": "נהל אירועים",
+    "manageDocuments": "נהל מסמכים",
+    "disciples": "התלמידים שלי",
+    "version": "גרסה {version}",
+    "copyright": "© {year} Christian Missionary Fellowship International. כל הזכויות שמורות."
+  },
+  "authorities": {
+    "title": "המנהיגים הרוחניים שלי",
+    "intro": "האנשים שהולכים איתך באמונה שלך: עושה התלמידים שלך ומנהיגים נוספים.",
+    "discipleMaker": "עושה תלמידים",
+    "discipleMakerOf": "עושה תלמידים: {name}",
+    "noDiscipleMaker": "עדיין אין עושה תלמידים",
+    "others": "מנהיגים נוספים",
+    "empty": "עדיין לא הוספת אף אחד.",
+    "add": "הוסף מנהיג",
+    "remove": "הסר",
+    "removeTitle": "להסיר את {name}?",
+    "removeText": "{name} לא יופיע עוד ברשימת המנהיגים הרוחניים שלך.",
+    "removed": "{name} כבר לא ברשימה שלך.",
+    "count(plural, param=n)": {
+      "zero": "עדיין אף אחד",
+      "one": "אדם אחד",
+      "two": "שני אנשים",
+      "other": "{n} אנשים"
+    },
+    "form": {
+      "title": "מנהיג חדש",
+      "emailHint": "name@example.com",
+      "isDiscipleMaker": "זה עושה התלמידים שלי",
+      "isDiscipleMakerHelp": "האדם שמלווה אותך באופן אישי. יש לך רק אחד.",
+      "discipleMakerTaken": "{name} כבר עושה התלמידים שלך. הסר אותו מהרשימה כדי לבחור מישהו אחר.",
+      "submit": "הוסף",
+      "added": "{name} הוא עכשיו אחד המנהיגים שלך.",
+      "searchLabel": "שם המשתמש שלו",
+      "searchHint": "שם משתמש",
+      "search": "חפש",
+      "searchHelp": "אם הוא משתמש ב-CMFI Connect, מצא אותו לפי שם המשתמש. הוא יקבל את הבקשה שלך, ופרטי הקשר שלו יוצגו אחרי שיאשר.",
+      "notFound": "אין אף אחד עם שם המשתמש @{username}.",
+      "invite": "הזמן אותו להצטרף ל-CMFI Connect",
+      "inviteText": "שלום! אני משתמש ב-CMFI Connect כדי לעקוב אחרי ההליכה שלי עם אלוהים, ואשמח שתלווה אותי. התקן את האפליקציה, צור חשבון, ואז שלח לי את שם המשתמש שלך כדי שאוכל להוסיף אותך.",
+      "inviteMine": "שם המשתמש שלי: @{username}",
+      "manual": "לא באפליקציה? הזן את הפרטים שלו",
+      "backToSearch": "חפש לפי שם משתמש במקום זאת",
+      "request": "שלח את הבקשה",
+      "requested": "הבקשה נשלחה אל {name}.",
+      "alreadyAdded": "האדם הזה כבר נמנה עם המנהיגים שלך.",
+      "makerExists": "כבר יש לך עושה תלמידים.",
+      "yourself": "זה שם המשתמש שלך.",
+      "sharingHelp": "{name} יראה את הדוחות שלך: הפריטים שמולאו, העקביות והאחוזים שלך, אף פעם לא את ההערה שלך. אפשר להפסיק זאת בכרטיס שלו."
+    },
+    "statusPending": "ממתין",
+    "statusDeclined": "נדחה",
+    "pendingHelp": "פרטי הקשר שלו יוצגו אחרי ש-{name} יאשר.",
+    "requests": "בקשות",
+    "requestDiscipleMaker": "מבקש ממך להיות עושה התלמידים שלו",
+    "requestAuthority": "מבקש ממך ללוות אותו",
+    "accept": "אשר",
+    "decline": "דחה",
+    "acceptedRequest": "אתה מלווה עכשיו את {name}.",
+    "declinedRequest": "הבקשה של {name} נדחתה.",
+    "requestsCount(plural, param=n)": {
+      "one": "בקשה אחת לצפייה",
+      "two": "שתי בקשות לצפייה",
+      "other": "{n} בקשות לצפייה"
+    },
+    "sharing": {
+      "title": "שתף את הדוחות שלי",
+      "help": "{name} רואה את הדוחות שלך: הפריטים שמולאו, העקביות והאחוזים שלך, אף פעם לא את ההערה שלך.",
+      "on": "הדוחות שלך משותפים עם {name}.",
+      "off": "{name} כבר לא רואה את הדוחות שלך."
+    },
+    "makeMaker": "הפוך לעושה התלמידים שלי",
+    "makeMakerTitle": "להפוך את {name} לעושה התלמידים שלך?",
+    "makeMakerText": "{name} יקבל הודעה.",
+    "makeMakerTextFormer": "{name} יקבל הודעה. {former} נשאר בין המנהיגים שלך.",
+    "madeMaker": "{name} הוא עכשיו עושה התלמידים שלך."
+  },
+  "members": {
+    "username": "שם משתמש",
+    "usernameHint": "שם.משפחה",
+    "usernameHelp": "כך חברים אחרים ימצאו אותך.",
+    "usernameChecking": "בודק…",
+    "usernameFree": "@{username} פנוי",
+    "usernameCurrent": "זה שם המשתמש הנוכחי שלך",
+    "usernameTaken": "שם המשתמש הזה כבר תפוס.",
+    "usernameInvalid": "3 עד 30 תווים: אותיות, ספרות, \".\" ו-\"_\", בלי להתחיל או לסיים בסימן.",
+    "usernameReserved": "שם המשתמש הזה שמור.",
+    "usernameSaved": "שם המשתמש נשמר: @{username}",
+    "deleteAccount": {
+      "button": "מחק את החשבון שלי",
+      "title": "מחק את החשבון שלי",
+      "intro": "הפעולה היא סופית. החשבון שלך וכל מה שקשור אליו יימחקו:",
+      "itemProfile": "הפרופיל, התמונה, שם המשתמש והסיסמה שלך",
+      "itemReports": "כל הדוחות, הפריטים והיעדים שלך",
+      "itemAuthorities": "המנהיגים הרוחניים שלך והבקשות שקיבלת",
+      "itemEvents": "ההרשמות שלך לאירועים",
+      "itemPrayer": "רשימות התפילה, הריטריטים ונושאי התחינה שלך",
+      "kept": "אירועים, חדשות, תמונות ונושאי תפילה שפרסמת כמנהל נשארים לקהילה, בלי שמך.",
+      "passwordHelp": "כדי לאשר שזה באמת אתה.",
+      "confirm": "מחק לצמיתות",
+      "done": "החשבון שלך נמחק. אלוהים יברך אותך!",
+      "wrongPassword": "סיסמה שגויה.",
+      "lastSuperadmin": "אתה המנהל הראשי היחיד: העבר את התפקיד הזה למישהו אחר לפני שתמחק את החשבון.",
+      "socialHelp": "החשבון שלך מתחבר עם Google או Apple: הוא מאשר את המחיקה, בלי סיסמה.",
+      "socialMissing": "התחבר שוב עם Google או Apple, ואז נסה שוב."
+    }
+  },
+  "admin": {
+    "title": "צוות ותפקידים",
+    "intro": "מנהלים אחראים על מה שכל הקהילה משתפת. רק מנהל ראשי נותן תפקיד או לוקח אותו בחזרה.",
+    "roleUser": "חבר",
+    "roleAdmin": "מנהל",
+    "roleSuperadmin": "מנהל ראשי",
+    "giveRole": "תן תפקיד",
+    "you": "אתה",
+    "roleFor": "תפקיד של @{username}",
+    "roleChanged": "@{username}: {role}",
+    "memberUsername": "שם המשתמש של החבר",
+    "empty": "עדיין אין מנהל."
+  },
+  "hymns": {
+    "searchHint": "מספר, כותרת או מילים",
+    "openNumber": "עבור למספר",
+    "tabs": {
+      "all": "הכול",
+      "favorites": "מועדפים",
+      "recent": "אחרונים"
+    },
+    "chooseBook": "בחר את השירון",
+    "count(plural, param=n)": {
+      "one": "שיר אחד",
+      "two": "שני שירים",
+      "other": "{n} שירים"
+    },
+    "number": "מס׳ {number}",
+    "emptyFavorites": "הקש על הכוכב של שיר כדי למצוא אותו כאן.",
+    "emptyRecent": "השירים שתפתח יופיעו כאן.",
+    "noResult": "אין שיר שמתאים ל-“{query}”.",
+    "otherBooks": "בשירונים האחרים",
+    "upToDate": "השירונים מעודכנים.",
+    "updated": "השירונים עודכנו.",
+    "chorus": "פזמון",
+    "chorusNumber": "פזמון {label}",
+    "verse": "בית {label}",
+    "times": "×{n}",
+    "loadFailed": "לא ניתן היה לפתוח את השירונים.",
+    "reader": {
+      "smaller": "טקסט קטן יותר",
+      "larger": "טקסט גדול יותר",
+      "display": "תצוגה",
+      "textSize": "גודל הטקסט",
+      "typeface": "גופן",
+      "typefaceAuto": "אוטומטי",
+      "typefaceSans": "מודרני",
+      "typefaceSerif": "קלאסי",
+      "typefaceAutoHelp": "קלאסי כשהטקסט גדול",
+      "background": "רקע",
+      "themeAuto": "אוטומטי",
+      "themeLight": "בהיר",
+      "themeSepia": "ספיה",
+      "themeDark": "כהה",
+      "repeatChorus": "חזור על הפזמון אחרי כל בית",
+      "keepScreenOn": "השאר את המסך דולק",
+      "addFavorite": "הוסף למועדפים",
+      "removeFavorite": "הסר מהמועדפים",
+      "favoriteAdded": "נוסף למועדפים",
+      "favoriteRemoved": "הוסר מהמועדפים",
+      "more": "אפשרויות נוספות",
+      "copy": "העתק את המילים",
+      "copied": "המילים הועתקו",
+      "project": "מצב הקרנה",
+      "pinchHint": "צבוט את המסך כדי להגדיל או להקטין את הטקסט.",
+      "notFound": "השיר הזה כבר לא נמצא בשירון.",
+      "share": "שתף את המילים",
+      "shareLines": "שתף קטע",
+      "themeBook": "ספר",
+      "previous": "השיר הקודם",
+      "next": "השיר הבא"
+    },
+    "projection": {
+      "exit": "צא ממצב הקרנה",
+      "previous": "הבית הקודם",
+      "next": "הבית הבא",
+      "position": "{current} / {total}",
+      "hint": "הקש מימין כדי להמשיך, משמאל כדי לחזור."
+    },
+    "pad": {
+      "title": "עבור לשיר",
+      "open": "פתח",
+      "erase": "מחק",
+      "notFound": "אין שיר מס׳ {number} בשירון הזה",
+      "placeholder": "הקלד מספר"
+    },
+    "changeBook": "החלף שירון",
+    "random": "אקראי",
+    "lyrics": {
+      "hint": "הקש על שורה כדי להוסיף אותה",
+      "chosen(plural, param=n)": {
+        "one": "שורה אחת נבחרה",
+        "two": "שתי שורות נבחרו",
+        "other": "{n} שורות נבחרו"
+      },
+      "share": "שתף",
+      "clear": "נקה את הבחירה",
+      "image": "תמונה",
+      "text": "טקסט",
+      "color": "צבע הכרטיס",
+      "save": "שמור",
+      "saved": "התמונה נשמרה בתמונות שלך",
+      "saveDenied": "אפשר גישה לתמונות שלך כדי לשמור את התמונה.",
+      "saveFailed": "לא ניתן היה לשמור את התמונה.",
+      "shareImage": "שתף תמונה",
+      "shareText": "שתף טקסט",
+      "copy": "העתק",
+      "reference": "— שיר {number}, {title}"
+    }
+  },
+  "comingSoon": {
+    "badge": "בקרוב",
+    "backHome": "חזרה לדף הבית"
+  },
+  "events": {
+    "title": "אירועים",
+    "featured": "מומלצים",
+    "upcoming": "בקרוב",
+    "past": "מהדורות קודמות",
+    "emptyTitle": "אין אירוע קרוב",
+    "emptyText": "כנסים ומפגשים של כל הקהילה יופיעו כאן, עם התוכנית שלהם.",
+    "manage": "נהל אירועים",
+    "next": "האירוע הבא",
+    "seeAll": "כל האירועים",
+    "homeText": "המפגשים של הקהילה, התוכנית שלהם והחדשות.",
+    "today": "היום",
+    "tomorrow": "מחר",
+    "inDays(plural, param=n)": {
+      "one": "בעוד יום",
+      "two": "בעוד יומיים",
+      "other": "בעוד {n} ימים"
+    },
+    "daysLeft(plural, param=n)": {
+      "one": "יום אחד",
+      "two": "יומיים",
+      "other": "{n} ימים"
+    },
+    "onNow": "מתקיים עכשיו",
+    "over": "הסתיים",
+    "cancelled": "בוטל",
+    "draft": "טיוטה",
+    "registered": "רשום",
+    "stateOpen": "ההרשמה פתוחה",
+    "stateClosed": "ההרשמה סגורה",
+    "stateFull": "מלא",
+    "registrations(plural, param=n)": {
+      "zero": "היה הראשון להירשם",
+      "one": "{count} רשום",
+      "two": "{count} רשומים",
+      "other": "{count} רשומים"
+    },
+    "people(plural, param=n)": {
+      "one": "אדם אחד",
+      "two": "שני אנשים",
+      "other": "{count} אנשים"
+    },
+    "placesLeft(plural, param=n)": {
+      "zero": "לא נשארו מקומות",
+      "one": "נשאר מקום אחד",
+      "two": "נשארו שני מקומות",
+      "other": "נשארו {count} מקומות"
+    },
+    "oneDay": "מ-{start} עד {end}",
+    "severalDays": "נפתח ב-{startDay} בשעה {start}, נסגר ב-{endDay} בשעה {end}",
+    "venueTime": "שעון {place}",
+    "addToCalendar": "הוסף ליומן",
+    "share": "שתף",
+    "directions": "הוראות הגעה",
+    "viewPoster": "הצג את הכרזה",
+    "tabs": {
+      "program": "תוכנית",
+      "news": "חדשות",
+      "info": "מידע",
+      "photos": "תמונות"
+    },
+    "noProgram": "התוכנית תפורסם בקרוב.",
+    "noNews": "עדיין אין חדשות על האירוע הזה.",
+    "pinned": "מוצמד",
+    "now": "מתרחש עכשיו",
+    "hymn": "שיר {number}",
+    "about": "אודות",
+    "fees": "עלות",
+    "deadline": "הרשמה עד {date}",
+    "contact": "יצירת קשר",
+    "call": "התקשר אל {name}",
+    "otherEditions": "מהדורות נוספות",
+    "cancelledBanner": "האירוע הזה בוטל.",
+    "calendarFailed": "לא ניתן היה לפתוח את יומן הטלפון.",
+    "linkFailed": "לא ניתן היה לפתוח את הקישור הזה.",
+    "shareText": "{title}\n{dates} · {place}\nהירשם באפליקציית CMFI Connect.",
+    "full": "אין עוד מקומות פנויים לאירוע הזה.",
+    "closed": "ההרשמה לאירוע הזה נסגרה.",
+    "register": {
+      "cta": "אני בא",
+      "title": "אני בא",
+      "people": "כמה אתם?",
+      "peopleHint": "כולל אותך, עם המשפחה או הקבוצה שלך.",
+      "less": "אדם אחד פחות",
+      "more": "אדם אחד נוסף",
+      "lodging": "אני צריך לינה",
+      "lodgingHint": "המארגנים מתכננים את המיטות.",
+      "departure": "עיר יציאה",
+      "departureHint": "לדוגמה: דואלה",
+      "confirm": "אשר את ההרשמה שלי",
+      "update": "עדכן",
+      "cancel": "בטל את ההרשמה שלי",
+      "done": "בוצע, אתה רשום! נזכיר לך יום לפני.",
+      "updated": "ההרשמה שלך מעודכנת.",
+      "cancelled": "ההרשמה שלך בוטלה.",
+      "edit": "שנה",
+      "youAre": "אתה רשום",
+      "cancelTitle": "לבטל את ההרשמה שלך?",
+      "cancelText": "המקום שלך יעבור למישהו אחר.",
+      "keep": "השאר את המקום שלי",
+      "lodgingShort": "לינה",
+      "youAreHint": "אנחנו מחכים לך!"
+    },
+    "reminder": {
+      "channel": "תזכורות לאירועים",
+      "tomorrow": "מחר: {title}",
+      "soon": "בעוד שעה: {title}"
+    },
+    "admin": {
+      "title": "נהל אירועים",
+      "create": "צור אירוע",
+      "edit": "ערוך את האירוע",
+      "empty": "עדיין אין אירוע. צור את הראשון!",
+      "poster": "כרזה",
+      "posterAdd": "בחר כרזה",
+      "posterChange": "החלף את הכרזה",
+      "posterRemove": "הסר את הכרזה",
+      "posterHint": "מומלץ לאורך 4:5 (1080 × 1350), JPEG או PNG.",
+      "uploading": "שולח את התמונה…",
+      "general": "האירוע",
+      "titleField": "כותרת",
+      "titleHint": "לדוגמה: כנס שנתי 2026",
+      "titleRequired": "תן כותרת לאירוע.",
+      "theme": "נושא",
+      "themeHint": "לדוגמה: הולכים ברוח",
+      "verse": "פסוק הנושא",
+      "description": "הצגה",
+      "when": "תאריכים",
+      "starts": "התחלה",
+      "ends": "סיום",
+      "endsBeforeStart": "הסיום חייב לבוא אחרי ההתחלה.",
+      "timeZone": "שעות המקום ({zone}).",
+      "where": "מקום",
+      "venue": "מקום",
+      "venueHint": "לדוגמה: מרכז הכנסים מבולייה",
+      "address": "כתובת",
+      "city": "עיר",
+      "country": "מדינה",
+      "mapsUrl": "קישור ל-Google Maps",
+      "registration": "הרשמה",
+      "registrationOpen": "ההרשמה פתוחה",
+      "deadline": "מועד אחרון",
+      "noDeadline": "בלי מועד אחרון",
+      "capacity": "מקומות",
+      "capacityHint": "ריק: ללא הגבלה",
+      "asksLodging": "שאל מי צריך לינה",
+      "asksDeparture": "שאל את עיר היציאה",
+      "fees": "עלות",
+      "feesHint": "לדוגמה: כניסה חופשית. ארוחות: 2,000 FCFA ליום.",
+      "contact": "איש קשר",
+      "contactName": "שם איש הקשר",
+      "contactPhone": "טלפון איש הקשר",
+      "visibility": "חשיפה",
+      "statusDraft": "טיוטה",
+      "statusDraftHint": "רק המנהלים רואים אותו",
+      "statusPublished": "פורסם",
+      "statusPublishedHint": "כל הקהילה רואה אותו",
+      "statusCancelled": "בוטל",
+      "statusCancelledHint": "מוצג כמבוטל, בלי הרשמה",
+      "saved": "האירוע נשמר.",
+      "menu": "ניהול",
+      "program": "תוכנית",
+      "registrants": "רשומים",
+      "post": "פרסם חדשות",
+      "photos": "הוסף תמונות",
+      "nextEdition": "הכן את המהדורה הבאה",
+      "delete": "מחק את האירוע",
+      "deleteTitle": "למחוק את האירוע הזה?",
+      "deleteText": "גם ההרשמות, החדשות והתמונות שלו יימחקו.",
+      "deleteConfirm": "מחק",
+      "deleted": "האירוע נמחק.",
+      "nextEditionTitle": "להכין את המהדורה הבאה?",
+      "nextEditionText": "נוצרת טיוטה שנה אחרי, עם אותו מקום ואותה תוכנית. אפשר לשנות הכול לפני הפרסום.",
+      "nextEditionConfirm": "הכן",
+      "nextEditionDone": "המהדורה הבאה מוכנה כטיוטה.",
+      "programEmpty": "הוסף את רגעי האירוע: קבלת פנים, שירותים, הוראות, ליל תפילה…",
+      "addSession": "הוסף רגע",
+      "editSession": "ערוך את הרגע הזה",
+      "sessionTitle": "כותרת",
+      "sessionTitleHint": "לדוגמה: שירות פתיחה",
+      "speaker": "דובר",
+      "place": "אולם",
+      "day": "יום",
+      "from": "מ",
+      "to": "עד",
+      "hymns": "שירים",
+      "hymnsHint": "מספרים, לדוגמה: 12, 45",
+      "removeSession": "הסר",
+      "saveProgram": "שמור את התוכנית",
+      "programSaved": "התוכנית נשמרה.",
+      "registrantsEmpty": "עדיין אף אחד לא נרשם.",
+      "totalRegistrations": "הרשמות",
+      "totalPeople": "אנשים",
+      "totalLodging": "לאכסן",
+      "byCity": "לפי עיר יציאה",
+      "list": "רשימה",
+      "exportCsv": "ייצא את הרשימה (CSV)",
+      "csvHeader": "שם,שם משתמש,טלפון,כנסייה,קהילה,אנשים,לינה,עיר יציאה,נרשם ב",
+      "yes": "כן",
+      "no": "לא",
+      "postBody": "הודעה",
+      "postBodyHint": "לדוגמה: ההרשמה נפתחה!",
+      "postImage": "הוסף תמונה",
+      "postPinned": "הצמד לראש",
+      "postSend": "פרסם",
+      "postDone": "החדשות פורסמו.",
+      "postDelete": "מחק את החדשות האלה",
+      "postDeleted": "החדשות נמחקו.",
+      "photosAdded(plural, param=n)": {
+        "one": "תמונה אחת נוספה.",
+        "two": "שתי תמונות נוספו.",
+        "other": "{n} תמונות נוספו."
+      },
+      "photosSending": "שולח את התמונות ({done}/{total})…",
+      "photoDelete": "מחק את התמונה הזו",
+      "photoDeleted": "התמונה נמחקה.",
+      "confirmDelete": "מחק",
+      "price": "מחיר לאדם (FCFA)",
+      "priceHint": "ריק: חינם. משולם בכסף נייד בעת ההרשמה."
+    },
+    "upcomingCount(plural, param=n)": {
+      "one": "אירוע קרוב אחד",
+      "two": "שני אירועים קרובים",
+      "other": "{n} אירועים קרובים"
+    },
+    "slide": "אירוע {current} מתוך {total}",
+    "pay": {
+      "title": "תשלום בכסף נייד",
+      "perPerson": "{price} לאדם",
+      "total": "סך הכול לתשלום",
+      "phone": "מספר כסף נייד",
+      "phoneHint": "+237 6 70 00 00 00",
+      "phoneHelp": "עם קידומת המדינה. בקשת התשלום תגיע לטלפון הזה.",
+      "operator": "מפעיל",
+      "pay": "שלם {amount}",
+      "waitingTitle": "אשר בטלפון שלך",
+      "waitingText": "בקשה על סך {amount} מגיעה לטלפון שלך. הזן את קוד ה-PIN של הכסף הנייד כדי לאשר אותה.",
+      "waitingSlow": "עדיין ממתינים. ההרשמה שלך תאושר ברגע שהתשלום יגיע, גם אם תסגור את החלון הזה.",
+      "close": "סגור",
+      "retry": "נסה שוב",
+      "done": "התשלום התקבל: אתה רשום!",
+      "failedTitle": "התשלום לא עבר",
+      "paidNote": "ההרשמה שולמה. כדי לבטל אותה, פנה למארגנים: הם יחזירו לך את הכסף.",
+      "peopleLocked": "אי אפשר עוד לשנות את מספר האנשים ששולם עבורם.",
+      "failures": {
+        "insufficientBalance": "אין מספיק יתרה בחשבון הכסף הנייד הזה.",
+        "payerNotFound": "למספר הזה אין חשבון כסף נייד אצל המפעיל הזה.",
+        "limitReached": "חשבון הכסף הנייד הזה הגיע למגבלה שלו.",
+        "notApproved": "התשלום לא אושר: קוד ה-PIN לא הוזן או נדחה.",
+        "unavailable": "המפעיל אינו זמין כרגע. נסה שוב מאוחר יותר.",
+        "generic": "התשלום נכשל. נסה שוב, או השתמש במספר אחר.",
+        "sandbox": "במצב בדיקה מתקבלים רק מספרי בדיקה: השתמש למשל ב-6 53 45 67 89."
+      },
+      "later": "אשלם מאוחר יותר",
+      "toPay": "לתשלום: {amount}",
+      "payNow": "שלם",
+      "unavailable": "התשלום בכסף נייד עדיין לא זמין: הירשם עכשיו, אפשר לשלם מאוחר יותר.",
+      "laterDone": "אתה רשום! זכור לשלם {amount} לפני האירוע.",
+      "paidShort": "שולם",
+      "how": "איך תרצה לשלם?",
+      "methodMobile": "Mobile Money",
+      "methodCard": "כרטיס אשראי",
+      "cardNote": "התשלום מתבצע בדף תשלום מאובטח (Visa, Mastercard).",
+      "payCard": "שלם {amount} בכרטיס",
+      "waitingCardTitle": "סיים את התשלום בדף המאובטח",
+      "waitingCardText": "הזן את פרטי הכרטיס בדף התשלום המאובטח. ההרשמה שלך תאושר כאן ברגע שהתשלום יגיע.",
+      "reopen": "פתח שוב את דף התשלום"
+    }
+  },
+  "notifications": {
+    "title": "התראות",
+    "channel": "הודעות הקהילה",
+    "empty": "עדיין אין התראות",
+    "emptyHint": "הודעות הקהילה יגיעו לכאן.",
+    "unreadLabel": "לא נקרא: {title}",
+    "documents(plural, param=n)": {
+      "one": "מסמך PDF אחד",
+      "two": "שני מסמכי PDF",
+      "other": "{n} מסמכי PDF"
+    },
+    "unread(plural, param=n)": {
+      "one": "אחת לא נקראה",
+      "two": "שתיים לא נקראו",
+      "other": "{n} לא נקראו"
+    },
+    "image": "תמונה {n}",
+    "document": "מסמך PDF",
+    "documentSize": "{kb} KB"
+  },
+  "premium": {
+    "name": "CMFI Connect Premium",
+    "pill": "Premium",
+    "subtitle": "התקדם עוד בהליכה שלך עם אלוהים, ותמוך בעבודה.",
+    "widgetTitle": "הווידג׳ט במסך הבית",
+    "widgetText": "הדוח של היום והיעדים שלך במסך הבית, בלי לפתוח את האפליקציה.",
+    "statsTitle": "היעדים שלך לאורך השנה",
+    "statsText": "סיכום השנה שלך ואיך היעדים שלך גדלים, משבוע לשבוע.",
+    "itemsTitle": "פריטים ללא הגבלה",
+    "itemsText": "צור כמה פריטים אישיים שתרצה בדוח שלך.",
+    "supportTitle": "אתה תומך בעבודה",
+    "supportText": "התמיכה שלך מקיימת את האפליקציה ואת התכונות החדשות שלה עבור כל הקהילה.",
+    "annual": "שנתי",
+    "lifetime": "לכל החיים",
+    "monthly": "חודשי",
+    "perYear": "{price} / שנה",
+    "once": "{price} חד-פעמי",
+    "perMonth": "{price} / חודש",
+    "annualPerMonth": "זה {price} לחודש",
+    "best": "הכי משתלם",
+    "trialDays(plural, param=n)": {
+      "one": "ניסיון חינם ליום אחד",
+      "two": "ניסיון חינם ליומיים",
+      "other": "ניסיון חינם ל-{n} ימים"
+    },
+    "trialMonths(plural, param=n)": {
+      "one": "ניסיון חינם לחודש אחד",
+      "two": "ניסיון חינם לחודשיים",
+      "other": "ניסיון חינם ל-{n} חודשים"
+    },
+    "subscribe": "הירשם למנוי",
+    "startTrial": "התחל את הניסיון החינמי",
+    "restore": "שחזר רכישות",
+    "restored": "Premium חזר בטלפון הזה",
+    "nothingToRestore": "אין רכישת Premium לחשבון הזה",
+    "thanks": "תודה! Premium פעיל.",
+    "failed": "הרכישה לא עברה. נסה שוב בעוד רגע.",
+    "pending": "הרכישה שלך ממתינה לאישור. Premium ייפתח ברגע שתאושר.",
+    "renews": "המנוי מתחדש אוטומטית. אפשר לבטל אותו בכל עת בהגדרות החשבון שלך ב-{store}.",
+    "terms": "תנאי שימוש",
+    "trialThen": "{trial}, ואז {price}",
+    "savePercent": "−{percent}",
+    "choose": "בחר את התוכנית שלך",
+    "cancelAnytime": "בלי התחייבות, אפשר לבטל בכל עת",
+    "restoreShort": "שחזר",
+    "semiannual": "6 חודשים",
+    "perSemester": "{price} / 6 חודשים",
+    "buyLifetime": "קנה לכל החיים",
+    "lifetimeNote": "לכל החיים: תשלום אחד, בלי מנוי, שום דבר לא מתחדש.",
+    "manage": "נהל את המנוי שלי",
+    "manageFailed": "ניהול המנוי אינו נפתח. נסה שוב מאוחר יותר.",
+    "unavailable": "ההצעות אינן זמינות כרגע.",
+    "privacy": "פרטיות",
+    "activeTitle": "יש לך Premium",
+    "activeText": "תודה שאתה תומך ב-CMFI Connect! הווידג׳ט, השנה שלך, הסיכום שלך, ההוראות במצב לא מקוון והפריטים ללא הגבלה פתוחים לפניך.",
+    "staffText": "Premium ניתן לך כחבר בצוות CMFI Connect.",
+    "moreSubtitle": "וידג׳ט, השנה שלך, הוראות במצב לא מקוון, פריטים ללא הגבלה",
+    "become": "עבור ל-Premium",
+    "moreActive": "פעיל",
+    "unlock": "פתח עם Premium",
+    "termsShort": "תנאים",
+    "crown": "חבר Premium",
+    "offlineTitle": "הוראות במצב לא מקוון",
+    "offlineText": "הורד את המסרים והאזן בכל מקום, גם בלי חיבור.",
+    "yearTitle": "“השנה שלך עם אלוהים”",
+    "yearText": "סיפור השנה שלך: הנאמנות שלך, זמן התפילה שלך, רגעי השיא שלך, לשמירה ולשיתוף.",
+    "freeForAll": "המקרא, התפילה, הריטריטים, הדוח והשירים נשארים חינם לכולם.",
+    "includes": "עם Premium",
+    "end": {
+      "channel": "סיום Premium",
+      "weekTitle": "ה-Premium שלך מסתיים בקרוב",
+      "weekBody": "נותרו 7 ימים, עד {date}. הארך אותו כדי לשמור על השנה ועל הווידג׳ט שלך.",
+      "dayTitle": "ה-Premium שלך מסתיים מחר",
+      "dayBody": "הארך אותו עכשיו כדי לא לאבד דבר: התקופה החדשה מתווספת בסוף.",
+      "renewTitle": "ה-Premium שלך מתחדש בקרוב",
+      "renewBody": "ב-{date} תגיע לטלפון שלך בקשת תשלום: אשר אותה עם קוד ה-PIN כדי להמשיך."
+    },
+    "nudge": {
+      "title": "עקוב אחרי ההליכה שלך",
+      "text": "השנה שלך עם אלוהים, איך היעדים שלך מתקדמים והווידג׳ט במסך הבית.",
+      "action": "גלה את Premium",
+      "close": "הסתר"
+    },
+    "preview": "תצוגה מקדימה של היעדים שלך עם Premium",
+    "renewal": {
+      "line": "חידוש אוטומטי: בקשת התשלום הבאה ב-{date}, אל {phone}.",
+      "stop": "הפסק חידוש",
+      "stopTitle": "להפסיק את החידוש?",
+      "stopText": "לא יישלחו עוד בקשות תשלום. Premium נמשך עד סוף התקופה.",
+      "stopConfirm": "הפסק",
+      "stopped": "החידוש האוטומטי הופסק."
+    },
+    "devCancel": "בטל את המנוי (פיתוח)",
+    "devCancelTitle": "בטל את המנוי",
+    "devCancelText": "Premium שנרכש בחנות (Test Store) נשכח בטלפון הזה, כדי לבדוק רכישה חדשה. Premium מהאתר או שניתן לצוות אינו משתנה.",
+    "devCancelDone": "המנוי בוטל (פיתוח)",
+    "exportTitle": "ייצא וייבא את הדוח שלך",
+    "exportText": "לפי שבוע או לפי חודש, כ-PDF או כ-Excel.",
+    "welcome": {
+      "titleBefore": "התקדם עוד ב",
+      "titleMarked": "הליכה",
+      "titleAfter": " שלך עם אלוהים",
+      "freeMonths(plural, param=n)": {
+        "one": "החודש הראשון שלך חינם",
+        "two": "שני החודשים הראשונים שלך חינם",
+        "other": "{n} החודשים הראשונים שלך חינם"
+      },
+      "freeDays(plural, param=n)": {
+        "one": "היום הראשון שלך חינם",
+        "two": "היומיים הראשונים שלך חינם",
+        "other": "{n} הימים הראשונים שלך חינם"
+      },
+      "monthsTag(plural, param=n)": {
+        "one": "חודש חינם",
+        "two": "חודשיים חינם",
+        "other": "{n} חודשים חינם"
+      },
+      "daysTag(plural, param=n)": {
+        "one": "יום חינם",
+        "two": "יומיים חינם",
+        "other": "{n} ימים חינם"
+      },
+      "monthlyLine": "{price} לחודש, בלי התחייבות",
+      "annualLine": "{price} לשנה, רק {perMonth} לחודש",
+      "subscribeAt": "הירשם למנוי · {price}",
+      "later": "אולי מאוחר יותר",
+      "yearText": "הנאמנות ורגעי השיא שלך, לשמירה.",
+      "statsText": "איך הם גדלים, משבוע לשבוע.",
+      "offlineText": "האזן למסרים בכל מקום.",
+      "supportText": "האפליקציה חיה וגדלה עבור כל האחווה."
+    }
+  },
+  "homeWidget": {
+    "title": "היום",
+    "done": "הושלם",
+    "todo": "למילוי",
+    "open": "מלא",
+    "locked": "הפעל את הווידג׳ט עם Premium",
+    "signedOut": "התחבר לאפליקציה"
+  },
+  "ministry": {
+    "title": "השירות שלנו",
+    "tagline": "עד קצה הארץ",
+    "count(plural, param=n)": {
+      "one": "אומה אחת",
+      "two": "שתי אומות",
+      "other": "{n} אומות"
+    },
+    "fromYaounde": "מיאונדה, הבשורה עוברת מאומה לאומה.",
+    "dragHint": "סובב את הגלובוס באצבע, געת באומה.",
+    "globeLabel(plural, param=n)": {
+      "one": "גלובוס: אומה אחת שבה העבודה נוכחת. הרשימה למטה מציגה אותה.",
+      "two": "גלובוס: שתי אומות שבהן העבודה נוכחת. הרשימה למטה מציגה אותן.",
+      "other": "גלובוס: {n} אומות שבהן העבודה נוכחת. הרשימה למטה מציגה את כולן."
+    },
+    "voyage": "מסע",
+    "pause": "השהה",
+    "previous": "האומה הקודמת",
+    "next": "האומה הבאה",
+    "number": "אומה מס׳ {n}",
+    "since": "מאז {year}",
+    "pray": "התפלל",
+    "prayTitle": "התפלל עבור {country}",
+    "prayThanks": "תן תודה לאלוהים על מעשיו ב{country}.",
+    "prayAssemblies": "התפלל עבור הקהילות של {country} ועבור מנהיגיהן.",
+    "prayUnreached": "התפלל שאלה שעדיין לא האמינו ב{country} יפגשו את ישוע.",
+    "purpose": "המטרה שלנו",
+    "nations": "האומות",
+    "search": "חפש אומה",
+    "none": "אין אומה תואמת",
+    "homeText(plural, param=n)": {
+      "one": "נוכחים באומה אחת",
+      "two": "נוכחים בשתי אומות",
+      "other": "נוכחים ב-{n} אומות"
+    },
+    "nationsSubtitle": "הגלובוס והמסע מאומה לאומה",
+    "purposeSubtitle": "שלוש המטרות שלנו",
+    "missionaries": "המיסיונרים שלנו",
+    "missionariesSubtitle": "אלה שהאדון שולח אל האומות",
+    "heroes": "גיבורי האמונה שלנו",
+    "heroesSubtitle": "אלה שהאמונה שלהם מעוררת בנו השראה",
+    "founder": "המייסד שלנו",
+    "founderSubtitle": "פרופ׳ זכריה תאני פומום",
+    "leader": "המנהיג שלנו",
+    "leaderSubtitle": "תאודור אנדוסה",
+    "missionariesEmpty": "דיוקנאות המיסיונרים שלנו יגיעו בקרוב.",
+    "heroesEmpty": "דיוקנאות גיבורי האמונה שלנו יגיעו בקרוב.",
+    "personGone": "הדיוקן הזה אינו זמין עוד.",
+    "photoOf": "תמונה של {name}",
+    "keyDates": "תאריכים חשובים",
+    "life": "חייו",
+    "story": "הסיפור שלהם",
+    "goalOf": "המטרה שלנו · {n}/{total}",
+    "previousGoal": "המטרה הקודמת",
+    "nextGoal": "המטרה הבאה",
+    "media(map)": {
+      "books": "ספרים",
+      "tracts": "עלונים",
+      "magazines": "מגזינים",
+      "cds": "תקליטורי CD",
+      "dvds": "תקליטורי DVD",
+      "radio": "רדיו",
+      "tv": "טלוויזיה",
+      "internet": "אינטרנט"
+    },
+    "goals": {
+      "crusade": {
+        "title": "מסע הבשורה לכל יצור",
+        "text": "להטיף את הבשורה לכל מי שיחיה בדור שלנו, כדי ש-10 מיליארד אנשים יושגו בבשורה המוכרזת בכוח רוח הקודש, בכל אמצעי תקשורת (הספרים, העלונים, המגזינים, תקליטורי ה-CD וה-DVD, הרדיו, הטלוויזיה והאינטרנט שלנו) בדחיפות המרבית.",
+        "reached": "אנשים שהושגו בבשורה"
+      },
+      "disciples": {
+        "title": "עשיית תלמידים",
+        "text": "להביא מיליארד אנשים ב-250 אומות להכיר את ישוע המשיח כאדון וכמושיע, לעשות אותם תלמידים הממלאים אחריו בכול, ולארגן אותם להתכנס ב-25 מיליון קהילות בית עד שנת 2065.",
+        "people": "תלמידים",
+        "nations": "אומות",
+        "churches": "קהילות בית",
+        "by": "עד {year}"
+      },
+      "revival": {
+        "title": "הבאת ההתעוררות העולמית",
+        "text": "לשתף פעולה עם אלוהים באמצעות צום ותפילת השתדלות למען ההתעוררות העולמית שתקרע את השמיים, תרעיד את הארץ ותפאר את המשיח בדורנו, כדי להחיש את שובו הקרוב של אדוננו ישוע המשיח מן השמיים לפגוש את כלתו המוכנה.",
+        "fasting": "צום",
+        "intercession": "תפילת השתדלות",
+        "pray": "התפלל עכשיו"
+      }
+    },
+    "lives": {
+      "founder": {
+        "name": "פרופ׳ זכריה תאני פומום",
+        "line": "1945 – 2009 · מייסד CMFI",
+        "facts": [
+          "הקמת CMFI",
+          "ספרים שנכתבו",
+          "אומות שביקר בהן"
+        ],
+        "dates": [
+          "נולד ב-20 ביוני בקמרון, למשפחה פרסביטריאנית.",
+          "נותן את חייו לישוע המשיח ב-13 ביוני, באמצעות עלון.",
+          "מוסר את עצמו כליל לאדון ב-1 באוקטובר, בסיירה לאונה.",
+          "מתמלא ברוח הקודש ב-24 באוקטובר, אחרי שבעה ימי תפילה.",
+          "מייסד את CMFI ביאונדה ב-12 במאי.",
+          "מקבל תואר דוקטור למדעים מאוניברסיטת דרהאם.",
+          "הולך להיות עם האדון ב-14 במרץ."
+        ],
+        "story": [
+          "זכריה תאני פומום נולד ב-20 ביוני 1945 בקמרון, למשפחה פרסביטריאנית מבאטיבו שבצפון-מערב. עוד כנער בבית הספר הוא נתן את חייו לישוע המשיח ב-13 ביוני 1956, באמצעות עלון בשם “מישהו מת בשבילך”.",
+          "כסטודנט במכללת פוראה ביי בסיירה לאונה, הוא מסר את עצמו ללא סייג לאדון ולעבודתו ב-1 באוקטובר 1966. ב-24 באוקטובר 1970, בתום שבעה ימי תפילה וצום, הוא התמלא ברוח הקודש. מאז, התפילה הייתה מרכז חייו.",
+          "בעל דוקטורט בכימיה אורגנית מאוניברסיטת מקרר באוגנדה, הוא לימד באוניברסיטת יאונדה, שם הפך לפרופסור. הוא הנחה כמאה עבודות גמר ודוקטורט, ובשנת 2005 אוניברסיטת דרהאם שבבריטניה העניקה לו תואר דוקטור למדעים על מכלול עבודתו.",
+          "ב-12 במאי 1975, ביאונדה, הוא ייסד את Christian Missionary Fellowship International: תנועה לזכות נפשות, לעשות תלמידים, לייסד קהילות ולשלוח מיסיונרים. הוא ערך יותר מ-700 מסעות מיסיונריים בקמרון ויותר מ-500 ביותר מ-70 אומות, בששת היבשות.",
+          "הוא בילה שעות ארוכות לבד עם אלוהים בכל יום, הוביל מסעות תפילה רבים, מצורים והליכות, וצם לעתים קרובות. הוא כתב יותר מ-150 ספרים על תפילה, צום, קדושה, עשיית תלמידים ומיסיון, הנקראים בשפות רבות.",
+          "עם אשתו, פריסקה זאי פומום, משרתת בקרב ילדים, נולדו להם שבעה ילדים, כולם מעורבים בעבודת הבשורה. יחד חיו בפשטות, כדי לתת את החלק הגדול ביותר מהכנסתם לבשורה.",
+          "הוא הלך להיות עם האדון ב-14 במרץ 2009 ונקבר ביאונדה ב-21 במרץ. העבודה שייסד נמשכת בקרב האומות."
+        ]
+      },
+      "leader": {
+        "name": "תאודור אנדוסה",
+        "line": "מנהיג CMFI מאז 2009",
+        "facts": [
+          "קהילות שנוסדו",
+          "שנים בניגריה",
+          "בהנהגת CMFI"
+        ],
+        "dates": [
+          "נותן את חייו לישוע המשיח בהשפעת הכרזתו של פרופ׳ פומום.",
+          "מוסמך לבישוף ביאונדה.",
+          "נשלח כמיסיונר לניגריה עם אשתו, אדלה.",
+          "נוטל את הנהגת CMFI.",
+          "מביא את מסרי הוועידה העולמית השלישית לחברים מ-93 אומות."
+        ],
+        "story": [
+          "תאודור אנדוסה נתן את חייו לישוע המשיח ב-1978, בהאזנה להכרזתו של פרופ׳ זכריה תאני פומום, שהפך לאביו הרוחני והכשיר אותו כתלמיד.",
+          "תחילה שירת לצדו: כעוזר מעבדה באוניברסיטת יאונדה, ואחר כך כעוזרו האישי ומזכירו הפרטי. באותן שנים פרסם את עלון ההתעוררות הראשון, “אלוהים מדבר אל האדם שרוצה לשמוע”, והחל את שרשרת התפילה הראשונה ביאונדה.",
+          "כמיסיונר לאומי הוא ייסד יותר מחמישים קהילות בקמרון. הוא הוסמך לבישוף ביאונדה ב-1989.",
+          "ב-1994 יצא כמיסיונר לניגריה עם אשתו, אדלה. הם שירתו שם ארבע עשרה שנים.",
+          "מאז 2009, כשפרופ׳ פומום הלך להיות עם האדון, הוא מוביל את CMFI בקרב האומות. בדצמבר 2019, בקומה ליד ברטואה, הוא הביא את מסרי הוועידה העולמית השלישית לחברים מ-93 אומות. הוא גם מחברם של כמה ספרים על שירות אלוהים ובניין הקהילה."
+        ]
+      }
+    }
+  },
+  "prayer": {
+    "presence": {
+      "anyToday(plural, param=n)": {
+        "one": "אח או אחות אחד כבר התפללו היום",
+        "two": "שני אחים ואחיות כבר התפללו היום",
+        "other": "{n} אחים ואחיות כבר התפללו היום"
+      },
+      "today(plural, param=n)": {
+        "one": "אח או אחות אחד כבר התפללו בריטריט הזה היום",
+        "two": "שני אחים ואחיות כבר התפללו בריטריט הזה היום",
+        "other": "{n} אחים ואחיות כבר התפללו בריטריט הזה היום"
+      },
+      "reminder(plural, param=n)": {
+        "one": "בכל יום, אח או אחות אחד מתפללים {when}.",
+        "two": "בכל יום, בערך שני אחים ואחיות מתפללים {when}.",
+        "other": "בכל יום, בערך {n} אחים ואחיות מתפללים {when}."
+      },
+      "when(map)": {
+        "morning": "בבוקר",
+        "noon": "בצהריים",
+        "evening": "בערב",
+        "night": "בלילה"
+      }
+    },
+    "moments(map)": {
+      "morning": "בוקר",
+      "noon": "צהריים",
+      "evening": "ערב",
+      "night": "לילה"
+    },
+    "retreatOf(map)": {
+      "morning": "ריטריט בוקר",
+      "noon": "ריטריט צהריים",
+      "evening": "ריטריט ערב",
+      "night": "ריטריט לילה"
+    },
+    "hero": {
+      "now": "{retreat} · עכשיו",
+      "title": "15 דקות\nעם האדון",
+      "preview(map)": {
+        "morning": "תן תודה, קדש את היום שלך, את עבודתך, את משפחתך…",
+        "noon": "הקהילה שלך, המנהיגים שלך, 5 אנשים מהרשימה שלך, האומות…",
+        "evening": "חיי התפילה שלך, השירות שלך, העובדים איתך…",
+        "night": "החולים, הבשורה בקרב האומות, הגנה לילה…"
+      },
+      "meta": "15 נקודות · דקה לכל אחת",
+      "start": "התחל",
+      "allDone": "כל 4 הריטריטים של היום הושלמו. שאלוהים יענה!",
+      "doneNow": "{retreat} הושלם. הבא: {next}"
+    },
+    "today": {
+      "toPray": "להתפלל",
+      "week(plural, param=n)": {
+        "zero": "אין ריטריט השבוע",
+        "one": "ריטריט אחד השבוע",
+        "two": "שני ריטריטים השבוע",
+        "other": "{n} ריטריטים השבוע"
+      }
+    },
+    "routine": {
+      "title": "הסדר היומי שלך",
+      "count": "{done} מתוך 4",
+      "days(plural, param=n)": {
+        "one": "יום אחד מתוך 7",
+        "two": "יומיים מתוך 7",
+        "other": "{n} ימים מתוך 7"
+      },
+      "week": "{time} השבוע",
+      "done": "הושלם · 15 דק׳",
+      "now": "עכשיו · 15 דק׳",
+      "next": "הבא · 15 דק׳",
+      "reminder": "תזכורת ב-{time}",
+      "later(map)": {
+        "morning": "בבוקר · 15 דק׳",
+        "noon": "בצהריים · 15 דק׳",
+        "evening": "בערב · 15 דק׳",
+        "night": "בלילה · 15 דק׳"
+      }
+    },
+    "together": "מתפללים יחד",
+    "reminders": {
+      "title": "תזכורות לריטריטים",
+      "intro": "תזכורת בשעת כל ריטריט, רק אם הוא עדיין לא הושלם.",
+      "off": "כבוי",
+      "channel": "ריטריטי תפילה",
+      "body": "15 דקות עם האדון."
+    },
+    "retreat": {
+      "title": "ריטריטים של 15 דקות",
+      "hours(map)": {
+        "morning": "כשאתה מתעורר",
+        "noon": "בין 12 ל-2 אחר הצהריים",
+        "evening": "בשעות אחר הצהריים המאוחרות",
+        "night": "לפני השינה"
+      },
+      "reminderAt": "תזכורת ב-{time}",
+      "intro": "15 נקודות, דקה לכל אחת, עם מוזיקה שקטה אם תרצה.",
+      "done": "הושלם היום",
+      "start": "התחל · 15 דק׳",
+      "selfPaced": "קרא בקצב שלי, בלי טיימר",
+      "hints": {
+        "assembly": "הקהילה שלך: {name}",
+        "assemblyMissing": "הוסף את הקהילה שלך לפרופיל",
+        "authorities": "המנהיגים שלך: {names}",
+        "authoritiesMissing": "הוסף את המנהיגים הרוחניים שלך בעוד",
+        "list": "הרשימות שלי · {list}",
+        "listEmpty": "הרשימה \"{list}\" שלך ריקה: הוסף שמות",
+        "nation": "היום: {name}",
+        "myCountry": "המדינה שלך: {name}",
+        "hymn": "פתח את השירים"
+      }
+    },
+    "session": {
+      "point": "נקודה {n} מתוך 15",
+      "remaining": "נותרו",
+      "paused": "מושהה",
+      "inYourList": "ברשימה שלך · {list}",
+      "tomorrow": "מחר, הבאים אחריהם.",
+      "footer": "המסך נשאר דולק · דקה לכל נקודה",
+      "previous": "הנקודה הקודמת",
+      "next": "הנקודה הבאה",
+      "pause": "השהה",
+      "resume": "המשך",
+      "finish": "סיים את הריטריט",
+      "quitTitle": "להפסיק את הריטריט?",
+      "quitText": "הוא לא ייספר ביום שלך.",
+      "quit": "הפסק",
+      "keepPraying": "המשך להתפלל",
+      "voiceOff": "הקראה בקול",
+      "voiceOn": "מקריא בקול",
+      "musicOff": "מוזיקת רקע",
+      "musicOn": "מוזיקת רקע פועלת"
+    },
+    "done": {
+      "title": "{retreat} הסתיים",
+      "text": "15 דקות עם האדון.\nהוא שמע כל אחת מתפילותיך.",
+      "report": "נוסף לדוח שלך",
+      "reportDetail": "תפילה לבד: +{added} דק׳ · {total} דק׳ היום",
+      "undo": "בטל",
+      "undone": "הריטריט הוסר מהיום שלך.",
+      "today": "היום",
+      "count(plural, param=n)": {
+        "one": "ריטריט אחד מתוך 4",
+        "two": "שני ריטריטים מתוך 4",
+        "other": "{n} ריטריטים מתוך 4"
+      },
+      "verse": "“התפללו בלי הפסק.”",
+      "reference": "אל התסלוניקים א׳ ה׳ 17",
+      "finish": "סיום",
+      "hymn": "לשיר שיר הלל"
+    },
+    "topics": {
+      "title": "נושאי הקהילה",
+      "all": "הצג הכול",
+      "empty": "אין נושא כרגע. המנהיגים יפרסמו כאן את הבאים.",
+      "categories(map)": {
+        "church": "קהילה",
+        "nations": "אומות",
+        "sick": "החולים",
+        "event": "אירוע",
+        "fasting": "צום",
+        "other": "נושא"
+      },
+      "until": "עד {date}",
+      "archive": "נושאים קודמים",
+      "archiveEmpty": "אין נושאים קודמים.",
+      "current": "כרגע",
+      "documentSize": "{kb} KB",
+      "download": "הורד את ה-PDF",
+      "noDocument": "אין PDF",
+      "openDocument": "פתח את ה-PDF"
+    },
+    "lists": {
+      "title": "רשימות התפילה שלי",
+      "private": "רק בשבילך",
+      "names(map)": {
+        "unbelievers": "שעדיין לא האמינו",
+        "believers": "מאמינים",
+        "backsliders": "נסוגים",
+        "coworkers": "עובדים איתי"
+      },
+      "uses(map)": {
+        "unbelievers": "ריטריט הצהריים מתפלל בכל יום עבור 10 אנשים מהרשימה הזו (5 + 5), לפי התור.",
+        "believers": "ריטריט הצהריים מתפלל בכל יום עבור 5 אנשים מהרשימה הזו, לפי התור.",
+        "backsliders": "ריטריט הצהריים מתפלל בכל יום עבור 5 אנשים מהרשימה הזו, לפי התור.",
+        "coworkers": "ריטריט הערב מתפלל בכל יום עבור 10 מהעובדים איתך (5 + 5), לפי התור."
+      },
+      "privateNote": "רק אתה יכול לראות אותה.",
+      "count(plural, param=n)": {
+        "zero": "אף אחד",
+        "one": "אדם אחד",
+        "two": "שני אנשים",
+        "other": "{n} אנשים"
+      },
+      "empty": "עדיין אף אחד. הוסף את האנשים שאתה מתפלל עבורם.",
+      "add": "הוסף אדם",
+      "prayedToday": "היום",
+      "next": "הבאים",
+      "answeredTitle(map)": {
+        "unbelievers": "האמינו באדון",
+        "believers": "תפילות שנענו",
+        "backsliders": "חזרו אל האדון",
+        "coworkers": "תפילות שנענו"
+      },
+      "answeredOn": {
+        "unbelievers": "האמין באדון ב-{date}",
+        "believers": "נענה ב-{date}",
+        "backsliders": "חזר ב-{date}",
+        "coworkers": "נענה ב-{date}"
+      },
+      "markAnswered(map)": {
+        "unbelievers": "האמין באדון!",
+        "believers": "התפילה נענתה",
+        "backsliders": "חזר אל האדון!",
+        "coworkers": "התפילה נענתה"
+      },
+      "answeredToast": "תהילה לאלוהים!",
+      "putBack": "החזר לרשימה",
+      "answeredBanner(plural, param=n)": {
+        "one": "תפילה אחת נענתה החודש",
+        "two": "שתי תפילות נענו החודש",
+        "other": "{n} תפילות נענו החודש"
+      },
+      "lastAnswered": "{name}: {what}",
+      "sheet": {
+        "addTitle": "הוסף אדם",
+        "editTitle": "עריכה",
+        "name": "שם",
+        "namePlaceholder": "פולוס מ׳",
+        "note": "הערה",
+        "notePlaceholder": "עמית לעבודה, שכן, בן דוד…",
+        "list": "רשימה",
+        "save": "שמור",
+        "remove": "הסר מהרשימה",
+        "removeTitle": "להסיר את {name}?",
+        "removeText": "לא תתפלל עוד עבור האדם הזה בריטריטים שלך."
+      },
+      "addShort": "הוסף"
+    },
+    "importunity": {
+      "title": "נושאי תחינה",
+      "newTopic": "נושא חדש",
+      "intro": "נושא שאתה מביא לפני האדון בלי לחדול, עד שתגיע התשובה. קבע מספר הכרזות והזמן את אחיך ואחיותיך להתפלל איתך.",
+      "invitedBy": "{name} מזמין אותך להתפלל",
+      "join": "אתפלל איתכם",
+      "decline": "לא עכשיו",
+      "joined": "אתה מתפלל עכשיו על הנושא הזה.",
+      "progress": "{total} מתוך {goal}",
+      "total(plural, param=n)": {
+        "one": "הכרזה אחת",
+        "two": "שתי הכרזות",
+        "other": "{count} הכרזות"
+      },
+      "reached": "היעד הושג!",
+      "closed": "סגור",
+      "participants(plural, param=n)": {
+        "one": "אחד מתפלל",
+        "two": "שניים מתפללים",
+        "other": "{n} מתפללים"
+      },
+      "mine": "אתה: {n}",
+      "tapHint": "הקש בכל הכרזה",
+      "addMany": "קבע ידנית",
+      "addManyTitle": "כמה הכרזות עשית?",
+      "addManyLabel": "ההכרזות שלי",
+      "add": "הוסף",
+      "pending(plural, param=n)": {
+        "one": "אחת ממתינה להישלח",
+        "two": "שתיים ממתינות להישלח",
+        "other": "{n} ממתינות להישלח"
+      },
+      "invite": "הזמן",
+      "members": "מתפללים",
+      "waiting(plural, param=n)": {
+        "one": "הזמנה אחת ממתינה",
+        "two": "שתי הזמנות ממתינות",
+        "other": "{n} הזמנות ממתינות"
+      },
+      "edit": "ערוך",
+      "close": "סגור את הנושא",
+      "reopen": "פתח שוב את הנושא",
+      "delete": "מחק את הנושא",
+      "deleteTitle": "למחוק את הנושא הזה?",
+      "deleteText": "הוא ייעלם עבור כל המתפללים איתך.",
+      "leave": "עזוב את הנושא הזה",
+      "leaveTitle": "לעזוב את הנושא הזה?",
+      "leaveText": "ההכרזות שלך נשארות בסך הכול.",
+      "form": {
+        "newTitle": "נושא תחינה חדש",
+        "editTitle": "ערוך את הנושא",
+        "subject": "נושא",
+        "subjectPlaceholder": "אדון, הושע את פולוס",
+        "description": "פרטים",
+        "descriptionPlaceholder": "עבור מי, למה…",
+        "goal": "יעד",
+        "goalHint": "מספר ההכרזות שיש להגיע אליו יחד. השאר ריק כדי לספור בלי יעד.",
+        "goalPlaceholder": "10,000",
+        "create": "צור",
+        "save": "שמור"
+      },
+      "inviteSheet": {
+        "title": "הזמן להתפלל",
+        "family": "המשפחה הרוחנית שלי",
+        "familyText(plural, param=n)": {
+          "one": "{name} והתלמידים שלו: אדם אחד",
+          "two": "{name} והתלמידים שלו: שני אנשים",
+          "other": "{name} והתלמידים שלו: {n} אנשים"
+        },
+        "familyMissing": "קשר את עושה התלמידים שלך ב״המנהיגים הרוחניים שלי״ כדי להזמין את המשפחה הרוחנית שלך.",
+        "byUsername": "לפי שם משתמש",
+        "usernameLabel": "שם משתמש",
+        "addUsername": "הוסף",
+        "send": "שלח את ההזמנות",
+        "sent(plural, param=n)": {
+          "zero": "הם כבר הוזמנו.",
+          "one": "הזמנה אחת נשלחה",
+          "two": "שתי הזמנות נשלחו",
+          "other": "{n} הזמנות נשלחו"
+        }
+      },
+      "eyebrow": "נושא תחינה",
+      "proclaim": "הכרז",
+      "timer": "מדוד את התפילה שלי",
+      "timeLabel": "זמן תפילה לנושא הזה",
+      "mineTime": "אתה: {n} · {time} של תפילה",
+      "timerNote": "הזמן מתווסף ל״תפילה אישית״ בדוח שלך.",
+      "minusOne": "הורד הכרזה אחת",
+      "set": "שמור"
+    },
+    "free": {
+      "title": "תפילה אישית",
+      "text": "בלי ריטריט: הזמן שלך נספר ב״תפילה אישית״.",
+      "start": "מדוד זמן",
+      "running": "תפילה אישית פועלת"
+    }
+  },
+  "sending": {
+    "title": "שלח למנהיגים שלי",
+    "moreOff": "כבוי",
+    "intro": "בשעה שנבחרה, CMFI Connect מכין את הדוח שלך לתקופה. נשאר לך רק לשלוח אותו למנהיגים הרוחניים שלך.",
+    "enabled": "הכן אותו עבורי באופן קבוע",
+    "rhythm": "קצב",
+    "weekly": "כל שבוע",
+    "biweekly": "כל שבועיים",
+    "monthly": "כל חודש",
+    "day": "יום",
+    "monthlyDay": "ב-1 בכל חודש, עבור החודש שהסתיים",
+    "time": "שעה",
+    "recipients": "נמענים",
+    "noAuthorities": "הוסף קודם את המנהיגים הרוחניים שלך.",
+    "addAuthorities": "הוסף את המנהיגים שלי",
+    "viaWhatsApp": "ב-WhatsApp",
+    "viaEmail": "באימייל",
+    "viaBoth": "ב-WhatsApp או באימייל",
+    "viaShare": "בשיתוף",
+    "next": "הבא: {date}",
+    "prepareNow": "הכן עכשיו",
+    "history": "נשלח לאחרונה",
+    "notificationTitle": "הדוח שלך מוכן",
+    "notificationBody": "שלח אותו למנהיגים שלך בהקשה אחת.",
+    "channel": "שליחת דוח",
+    "readyTitle": "הדוח שלך מוכן",
+    "preview": "תצוגה מקדימה של ההודעה",
+    "greeting": "שלום {name},",
+    "whatsApp": "WhatsApp",
+    "email": "אימייל",
+    "sharePdf": "שתף את ה-PDF",
+    "shareText": "שתף את הטקסט",
+    "sent": "נשלח",
+    "shared": "שותף",
+    "noRecipients": "בחר את הנמענים בהגדרות, או שתף את ה-PDF.",
+    "settings": "הגדרות",
+    "permissionDenied": "אפשר התראות כדי לקבל הודעה בזמן הנכון.",
+    "inApp": "שלח באפליקציה",
+    "viaApp": "באפליקציה",
+    "inAppSent": "נשלח אל {name} באפליקציה",
+    "inAppUnavailable": "{name} לא יכול לקבל זאת באפליקציה כרגע.",
+    "inAppHistory": "נשלח באפליקציה",
+    "replied": "נענה",
+    "seen": "נקרא",
+    "formerAuthority": "מנהיג לשעבר",
+    "theirReply": "“{text}”"
+  },
+  "streak": {
+    "title(plural, param=n)": {
+      "one": "יום אחד ברצף!",
+      "two": "יומיים ברצף!",
+      "other": "{n} ימים ברצף!"
+    },
+    "cardDays(plural, param=n)": {
+      "one": "יום עם אלוהים",
+      "two": "ימים עם אלוהים",
+      "other": "ימים עם אלוהים"
+    },
+    "lines": {
+      "week": "שבוע שלם עם האדון, יום אחר יום. כל הכבוד, המשך כך!",
+      "month": "חודש של נאמנות! מה שאתה זורע בכל יום נושא פרי.",
+      "hundred": "מאה ימים עם אלוהים! ההתמדה שלך היא עדות יפה.",
+      "year": "שנה שלמה עם אלוהים! תהילה לו על נאמנותך."
+    },
+    "share": "שתף",
+    "close": "המשך"
+  },
+  "shortcuts": {
+    "today": "מלא את הדוח שלי",
+    "hymns": "שירים",
+    "retreat": "ריטריט הרגע"
+  },
+  "blocking": {
+    "report": "דווח",
+    "block": "חסום את {name}",
+    "blockTitle": "לחסום את {name}?",
+    "blockText": "לא תקבל עוד הזמנות מ-{name}. ההזמנה הזו תוסר.",
+    "blockAction": "חסום",
+    "blocked": "{name} כבר לא יכול להזמין אותך.",
+    "reportTitle": "דווח על ההזמנה הזו",
+    "reportText": "ספר לנו מה לא בסדר: מנהיגי הקהילה יבדקו את העניין.",
+    "reasons": {
+      "spam": "לא רצוי",
+      "offensive": "תוכן מזעזע או פוגעני",
+      "other": "אחר"
+    },
+    "comment": "הערה",
+    "commentHint": "מה שהמנהיגים צריכים לדעת",
+    "send": "שלח את הדיווח",
+    "reported": "תודה, המנהיגים יבדקו את העניין.",
+    "listTitle": "חברים חסומים",
+    "intro": "הזמנות התפילה שלהם כבר לא מגיעות אליך.",
+    "empty": "לא חסמת אף אחד.",
+    "unblock": "בטל חסימה",
+    "unblocked": "{name} יכול להזמין אותך שוב."
+  },
+  "verses": {
+    "title": "פסוק היום",
+    "share": "שתף את הפסוק",
+    "shareImage": "שתף את התמונה",
+    "shareText": "שתף את הטקסט",
+    "background": "רקע",
+    "photos": "תמונות",
+    "colors": "צבעים",
+    "photoN": "תמונה {n}",
+    "colorN": "צבע {n}",
+    "ownPhoto": "התמונה שלך",
+    "style": "סגנון",
+    "styleQuote": "ציטוט",
+    "styleCard": "כרטיס"
+  },
+  "bible": {
+    "title": "מקרא",
+    "books": "ספרים",
+    "oldTestament": "הברית הישנה",
+    "newTestament": "הברית החדשה",
+    "chapters(plural, param=n)": {
+      "one": "פרק אחד",
+      "two": "שני פרקים",
+      "other": "{n} פרקים"
+    },
+    "chapter": "פרק {n}",
+    "version": "תרגום",
+    "versions": "תרגום המקרא",
+    "search": "חפש במקרא",
+    "searchHint": "מילה, או \"יוחנן ג׳ 16\"",
+    "searchTip": "חפש מילה (\"אהבה\") או עבור ישר לקטע (\"תהלים כ״ג\", \"יוחנן ג׳ 16\").",
+    "searchNone": "אין פסוק שמכיל את המילים האלה.",
+    "searchCount(plural, param=n)": {
+      "one": "פסוק אחד",
+      "two": "שני פסוקים",
+      "other": "{n} פסוקים"
+    },
+    "searchLimit": "{n} הפסוקים הראשונים",
+    "searchNeedsDownload": "כדי לחפש מילים בכל המקרא, הורד אותו. אפשר כבר להקליד קטע: \"יוחנן ג׳ 16\".",
+    "open": "פתח את {reference}",
+    "previous": "הפרק הקודם",
+    "next": "הפרק הבא",
+    "markRead": "קראתי את הפרק הזה",
+    "markedRead": "נקרא היום",
+    "markReadHint": "מוסיף פרק אחד ל\"קריאת המקרא\" בדוח שלך.",
+    "addedToReport(plural, param=n)": {
+      "one": "דוח: פרק אחד נקרא היום",
+      "two": "דוח: שני פרקים נקראו היום",
+      "other": "דוח: {n} פרקים נקראו היום"
+    },
+    "removedFromReport": "הוסר מהדוח שלך",
+    "noReadingItem": "בדוח שלך אין פריט \"קריאת המקרא\".",
+    "download": "הורד את המקרא הזה",
+    "downloadHelp": "כ-{size} MB, לקריאה ולחיפוש בלי רשת.",
+    "downloading": "מוריד… {percent}%",
+    "downloaded": "בטלפון שלך",
+    "downloadDone": "{version} נמצא בטלפון שלך",
+    "removeDownload": "הסר מהטלפון",
+    "removeDownloadTitle": "להסיר את {version} מהטלפון שלך?",
+    "removeDownloadText": "הפרקים שכבר קראת נשארים זמינים במצב לא מקוון.",
+    "offline": "הפרק הזה עדיין לא בטלפון שלך. התחבר שוב לרשת, או הורד את המקרא הזה כדי לקרוא אותו בלי רשת.",
+    "notInVersion": "הקטע הזה אינו בתרגום הזה.",
+    "marks": "הפסוקים שלי",
+    "favorites": "שמורים",
+    "highlights": "מסומנים",
+    "noFavorites": "הקש על פסוק, ואז על “שמור בפסוקים שלי”, כדי למצוא אותו כאן.",
+    "noHighlights": "הקש על פסוק, ואז על צבע, כדי לסמן אותו.",
+    "tapHint": "הקש על פסוק כדי לסמן, לשמור, להעתיק או לשתף אותו.",
+    "highlight": "סמן ב{color}",
+    "colors": {
+      "yellow": "צהוב",
+      "green": "ירוק",
+      "blue": "כחול",
+      "pink": "ורוד"
+    },
+    "removeHighlight": "הסר את הצבע",
+    "addFavorite": "שמור בפסוקים שלי",
+    "removeFavorite": "הסר מהפסוקים שלי",
+    "favoriteAdded": "נשמר בפסוקים שלי",
+    "favoriteRemoved": "הוסר מהפסוקים שלי",
+    "copy": "העתק",
+    "copied": "הועתק",
+    "share": "שתף",
+    "closeSelection": "סגור את הבחירה",
+    "markChapter": "סמן סימנייה בפרק הזה",
+    "unmarkChapter": "הסר את הסימנייה",
+    "bookmarkSet": "הסימנייה הוצבה ב{place}",
+    "bookmarkRemoved": "הסימנייה הוסרה",
+    "bookmark": "סימנייה",
+    "backToBookmark": "חזרה ל{place}",
+    "display": "תצוגה",
+    "jesusInRed": "דברי ישוע באדום",
+    "jesusInRedHelp": "בתרגומים שמסמנים אותם",
+    "remove": "הסר",
+    "readInBible": "קרא במקרא",
+    "concordance": "מפתח מילים",
+    "concordanceOf": "מפתח המילים של “{word}”",
+    "concordanceHint": "מילה מהמקרא",
+    "concordanceTip": "הקלד מילה: מפתח המילים מציג כל פסוק שבו היא מופיעה, ספר אחר ספר.",
+    "concordanceNeedsDownload": "מפתח המילים עובר על כל המקרא: הורד אותו קודם.",
+    "concordanceNone": "המילה הזו אינה במקרא הזה.",
+    "exactWord": "המילה הזו",
+    "startsWith": "מתחיל ב…",
+    "occurrences(plural, param=n)": {
+      "one": "הופעה",
+      "two": "הופעות",
+      "other": "הופעות"
+    },
+    "inVerses(plural, param=n)": {
+      "one": "בפסוק אחד",
+      "two": "בשני פסוקים",
+      "other": "ב-{n} פסוקים"
+    },
+    "spread": "איפה המילה הזו מופיעה",
+    "forms": "צורות שנמצאו",
+    "bookCount": "{book}: {n}",
+    "allBooks": "כל הספרים",
+    "pickWord": "בחר מילה",
+    "pickWordHelp": "מפתח המילים מציג כל פסוק שבו היא מופיעה.",
+    "more": "אפשרויות נוספות",
+    "crossReferences": "הפניות צולבות",
+    "crossReferencesOf": "הפניות צולבות · {passage}",
+    "noCrossReferences": "אין הפניה צולבת לקטע הזה.",
+    "crossReferencesSource": "מקור: OpenBible.info (CC-BY)",
+    "readOn": "קרא ב-{site} (טקסט מוגן בזכויות יוצרים)",
+    "listen": {
+      "chapter": "האזן לפרק הזה",
+      "families": {
+        "pentateuch": "התורה",
+        "historical": "ספרי היסטוריה",
+        "poetic": "ספרי שירה",
+        "prophets": "נביאים",
+        "gospels": "הבשורות",
+        "apostolic": "מעשי השליחים והאיגרות",
+        "revelation": "ההתגלות"
+      },
+      "back15": "אחורה 15 שניות",
+      "forward15": "קדימה 15 שניות",
+      "previousChapter": "הפרק הקודם",
+      "nextChapter": "הפרק הבא",
+      "play": "נגן",
+      "pause": "השהה",
+      "creditHint": "פתח את אתר Trésorsonore",
+      "progress": "התקדמות הפרק",
+      "progressValue": "{position} מתוך {duration}",
+      "minutes": "{m} דק׳ {s} שנ׳",
+      "hours": "{h} שע׳ {m} דק׳ {s} שנ׳",
+      "cover": "{book} {chapter}",
+      "collapse": "כווץ",
+      "more": "אפשרויות נוספות",
+      "share": "שתף",
+      "shared": "{reference} · Trésorsonore",
+      "choose": "בחר את הספר והפרק",
+      "source": "LSG · Trésorsonore",
+      "sourceVoice": "LSG · קול בלבד",
+      "variants": "הקלטה",
+      "variantMain": "הגרסה הראשית",
+      "variantVoice": "קול בלבד",
+      "read": "קרא",
+      "voiceChip": "Trésorsonore",
+      "voiceInfo": "הקול של Trésorsonore מקריא את תרגום לואי סגון 1910.",
+      "music": "מוזיקת רקע",
+      "noMusic": "בלי מוזיקה",
+      "musicLow": "נמוכה",
+      "musicMedium": "בינונית",
+      "musicHigh": "גבוהה",
+      "previousMusic": "המוזיקה הקודמת",
+      "nextMusic": "המוזיקה הבאה",
+      "musicLevel": "עוצמת המוזיקה",
+      "speedShort": "×{speed}",
+      "speed": "מהירות ×{speed}",
+      "repeat": "חזור על הפרק",
+      "sleepTimer": "טיימר שינה",
+      "sleepIn(plural, param=n)": {
+        "one": "בעוד {n} דק׳",
+        "two": "בעוד {n} דק׳",
+        "other": "בעוד {n} דק׳"
+      },
+      "sleepAtEnd": "סוף הפרק",
+      "sleepOff": "בטל",
+      "sleepUntil": "נעצר ב-{time}",
+      "sleepAfterThis": "נעצר בסוף הפרק",
+      "offline": "אין רשת",
+      "offlineText": "הפרק הזה עדיין לא בטלפון שלך.",
+      "phoneVoice": "האזן בקול של הטלפון",
+      "fromStart": "Trésorsonore מקריא את הפרק מההתחלה.",
+      "fromChapter": "האזן לפרק",
+      "stopMusic": "עצור את המוזיקה",
+      "open": "פתח את הנגן",
+      "pill": "האזנה ופרקים",
+      "titleShort": "{place} · {version}",
+      "downloadBook": "הורד את הספר",
+      "downloadAsk": "להוריד את {book} ({size})?",
+      "downloadText": "כדי להאזין בלי רשת. אפשר להסיר אותו ב\"הגדרות › אחסון\".",
+      "download": "הורד",
+      "downloading": "מוריד את הספר · {percent}",
+      "cancelDownload": "בטל את ההורדה",
+      "downloaded": "{book} נמצא בטלפון שלך.",
+      "downloadStopped": "ההורדה נעצרה. הפרקים שהושלמו נשארים בטלפון שלך; אפשר להמשיך.",
+      "sizeMb": "{n} MB",
+      "storage": {
+        "title": "מקרא קולי שהורד",
+        "empty": "לא הורד אף ספר",
+        "emptyText": "הורד ספר ממסך ההאזנה (⋯) כדי לשמוע אותו בלי רשת.",
+        "total": "סך הכול: {size}",
+        "row": "{book} · {size}",
+        "options": "אפשרויות עבור {book}",
+        "delete": "מחק",
+        "deleteAsk": "למחוק את {book}?",
+        "deleteText": "אפשר להוריד אותו שוב.",
+        "resume": "המשך",
+        "partial": "לא הורד במלואו"
+      }
+    },
+    "listeningAt": "{place} · פסוק {verse}",
+    "stopListening": "הפסק את הקריאה",
+    "note": "הערה",
+    "noteOpen": "הצג את ההערה",
+    "studyHome": {
+      "title": "לימוד",
+      "eyebrow": "מקרא · {version}",
+      "edit": "ערוך",
+      "done": "סיום",
+      "editHint": "הקש על העין כדי להסתיר או להחזיר חלק.",
+      "hidden": "חלקים מוסתרים: {n}",
+      "hide": "הסתר את “{section}”",
+      "show": "הצג את “{section}”",
+      "back": "חזרה ללימוד",
+      "resume": "המשך את הקריאה שלך",
+      "read": "קרא",
+      "listen": "האזן",
+      "library": "הספרייה שלי",
+      "highlights": "סימונים",
+      "favorites": "מועדפים",
+      "tags": "תגיות",
+      "toReview": "לחזרה",
+      "plan": "התוכנית שלי",
+      "planStart": "התחל תוכנית קריאה",
+      "planStartText": "המקרא בקצב שלך, בכל יום.",
+      "planToday": "היום: {reading}",
+      "planDone": "הקריאה של היום הושלמה",
+      "explore": "העמק",
+      "search": "חיפוש",
+      "searchText": "קטע או מילים",
+      "concordance": "מפתח מילים",
+      "concordanceText": "מילה בכל המקרא",
+      "meditation": "הגות",
+      "meditationText": "פסוק היום, בהגות",
+      "versions": "תרגומים",
+      "versionsText": "בחר את המקרא שלך",
+      "offline": "לא מקוון",
+      "offlineText": "שמור את המקרא הזה",
+      "offlineDone": "המקרא הזה שמור",
+      "listenTitle": "האזן למקרא",
+      "listenChapter": "האזן ל{place}",
+      "listenText": "הפרק מוקרא בקול, ואחריו מה שבא אחריו",
+      "memory": "שינון",
+      "memoryDue": "לחזרה היום: {n}",
+      "memoryUpToDate": "כל הפסוקים שלך נחזרו.",
+      "review": "חזרה",
+      "memoryOpen": "הצג את הפסוקים שלי"
+    },
+    "v2": {
+      "annotate": "הוסף הערות",
+      "study": "לימוד",
+      "share": "שתף",
+      "note": "הערה",
+      "tag": "תגית",
+      "favorite": "מועדף",
+      "unfavorite": "הסר מהמועדפים",
+      "memorize": "שנן",
+      "copy": "העתק",
+      "around": "סביב הפסוק",
+      "compare": "השווה",
+      "references": "הפניות",
+      "concordance": "מפתח מילים",
+      "image": "תמונה",
+      "text": "טקסט",
+      "link": "קישור",
+      "listenFrom": "האזן מכאן",
+      "seeNote": "הצג את ההערה",
+      "seeTags": "הצג את התגיות",
+      "tabs": "מה עושים עם הפסוקים האלה",
+      "editor": {
+        "title": "ההערה שלי",
+        "hint": "כתוב מה הקטע הזה אומר לך…",
+        "saved": "ההערה נשמרה",
+        "deleted": "ההערה נמחקה",
+        "saveFailed": "לא ניתן היה לשמור את ההערה. נסה שוב.",
+        "delete": "מחק הערה",
+        "deleteTitle": "למחוק את ההערה הזו?",
+        "deleteText": "היא תימחק מהטלפון שלך.",
+        "draftTitle": "לשמור את הטיוטה?",
+        "saveDraft": "שמור",
+        "discard": "צא בלי לשמור",
+        "keepWriting": "המשך לכתוב",
+        "more": "אפשרויות נוספות",
+        "quoteOffline": "טקסט הקטע אינו זמין במצב לא מקוון.",
+        "invalidLink": "הקישור הזה אינו מוביל לאף קטע.",
+        "deleteFailed": "לא ניתן היה למחוק את ההערה. נסה שוב."
+      },
+      "compareSheet": {
+        "title": "השוואה · {passage}",
+        "choose": "בחר תרגומים",
+        "chooseTitle": "תרגומים להשוואה",
+        "textOf": "הטקסט של {version}",
+        "download": "הורד",
+        "downloadTip": "הורד את {version}",
+        "offline": "עדיין לא בטלפון שלך.",
+        "error": "לא ניתן היה לטעון את הטקסט הזה.",
+        "retry": "נסה שוב",
+        "none": "בחר תרגומים להשוואה.",
+        "empty": "הקטע הזה אינו בתרגום הזה.",
+        "open": "קרא ב{version}"
+      },
+      "tags": {
+        "title": "תגיות",
+        "newTag": "תגית חדשה",
+        "add": "הוסף",
+        "empty": "עדיין אין תגיות. הקש על פסוק, ואז על תגית.",
+        "noVerses": "אין פסוקים עם התגית הזו.",
+        "rename": "שנה שם",
+        "renameTitle": "שנה את שם התגית",
+        "delete": "מחק",
+        "deleteTitle": "למחוק את התגית הזו?",
+        "deleteText": "הפסוקים רק מאבדים את התגית.",
+        "more": "אפשרויות עבור התגית {name}",
+        "mergeTitle": "למזג שתי תגיות?",
+        "mergeText": "\"{name}\" כבר קיימת. הפסוקים של שתי התגיות ימוזגו.",
+        "merge": "מזג",
+        "offline": "הטקסט אינו זמין במצב לא מקוון"
+      },
+      "aroundPage": {
+        "title": "סביב {passage}",
+        "readWhole": "קרא את כל הפרק",
+        "versions": "בתרגומים אחרים",
+        "noteHintVerse": "כתוב מה הפסוק הזה אומר לך…",
+        "noteHintPassage": "כתוב מה הקטע הזה אומר לך…",
+        "tags": "התגיות שלי",
+        "seeAll(plural, param=n)": {
+          "one": "הצג הפניה אחת",
+          "two": "הצג את שתי ההפניות",
+          "other": "הצג את כל {n} ההפניות"
+        },
+        "review": "חזרה",
+        "learn": "למד בעל פה"
+      }
+    }
+  },
+  "profilePhoto": {
+    "title": "תמונת פרופיל",
+    "add": "הוסף תמונת פרופיל",
+    "change": "החלף את תמונת הפרופיל",
+    "seenBy": "חברים אחרים רואים אותה בכל מקום שבו שמך מופיע.",
+    "camera": "צלם תמונה",
+    "gallery": "בחר מהגלריה",
+    "remove": "הסר את התמונה",
+    "cropTitle": "חתוך את התמונה שלך",
+    "cropHint": "הזז והגדל את התמונה באצבעותיך.",
+    "use": "השתמש בתמונה הזו",
+    "unreadable": "אי אפשר לפתוח את התמונה הזו. בחר תמונה אחרת.",
+    "saved": "תמונת הפרופיל שלך נשמרה.",
+    "removed": "תמונת הפרופיל שלך הוסרה."
+  },
+  "disciples": {
+    "title": "התלמידים שלי",
+    "empty": "עדיין אין תלמיד",
+    "emptyText": "כשחבר בוחר בך כעושה התלמידים שלו או כמנהיג, ואתה מאשר את הבקשה, הוא מופיע כאן.",
+    "count(plural, param=n)": {
+      "one": "תלמיד אחד",
+      "two": "שני תלמידים",
+      "other": "{n} תלמידים"
+    },
+    "notShared": "לא משתף את הדוחות שלו",
+    "roleMaker": "אתה עושה התלמידים שלו",
+    "roleAuthority": "אתה אחד המנהיגים שלו",
+    "dayGoals": "יעדים {percent} %",
+    "dayItems": "{filled} מתוך {total} פריטים · {percent} %",
+    "older": "הצג את 30 הימים הקודמים",
+    "noReports": "אין דוח בתקופה הזו.",
+    "searchHint": "שם או שם משתמש",
+    "noMatch": "אין תלמיד שמתאים ל-“{search}”.",
+    "filter": "סנן לפי תאריך",
+    "filterPick": "בחר תקופה",
+    "filterTooLong": "בחר 92 ימים לכל היותר.",
+    "filterClear": "נקה את הסינון",
+    "overdueTitle": "להזכיר · {n}",
+    "upToDateTitle": "כולם מעודכנים",
+    "upToDate": "כל התלמידים שלך מילאו את הדוח שלהם לאחרונה.",
+    "daysShort": "{n} י׳",
+    "never": "עדיין אין דוח",
+    "since": "שום דבר כבר {days}",
+    "remind": "הזכר",
+    "reminded": "הוזכר",
+    "remindAll": "הזכר לכולם",
+    "remindSent": "תזכורות שנשלחו: {n}",
+    "remindNone": "כבר הוזכרו היום.",
+    "showAll": "הצג את {n} האחרים",
+    "showLess": "הצג פחות",
+    "overdueHidden": "{n} לא משתפים את הדוחות שלהם: לא ידוע עליהם דבר.",
+    "toSee": "לעיון",
+    "lastToday": "הדוח מולא היום",
+    "lastYesterday": "הדוח מולא אתמול",
+    "lastAgo(plural, param=n)": {
+      "one": "הדוח האחרון לפני יום אחד",
+      "two": "הדוח האחרון לפני יומיים",
+      "other": "הדוח האחרון לפני {n} ימים"
+    },
+    "presence(plural, param=n)": {
+      "zero": "אף יום לא מולא ב-14 האחרונים",
+      "one": "יום אחד מולא ב-14 האחרונים",
+      "two": "יומיים מולאו ב-14 האחרונים",
+      "other": "{n} ימים מולאו ב-14 האחרונים"
+    },
+    "threshold": "בלי דוח במשך",
+    "thresholdLabel": "בלי דוח במשך {days}",
+    "thresholdDays(plural, param=n)": {
+      "one": "יום אחד",
+      "two": "יומיים",
+      "other": "{n} ימים"
+    },
+    "monthTitle": "30 הימים האחרונים",
+    "filledOf30(plural, param=n)": {
+      "zero": "אף יום לא מולא מתוך 30",
+      "one": "יום אחד מולא מתוך 30",
+      "two": "יומיים מולאו מתוך 30",
+      "other": "{n} ימים מולאו מתוך 30"
+    },
+    "streakDays(plural, param=n)": {
+      "one": "רצף של יום אחד",
+      "two": "רצף של יומיים",
+      "other": "רצף של {n} ימים"
+    },
+    "withGoals": "{items} · יעדים {percent} %",
+    "noReportDay": "{date} · אין דוח",
+    "noReportDays(plural, param=n)": {
+      "one": "יום אחד בלי דוח",
+      "two": "יומיים בלי דוח",
+      "other": "{n} ימים בלי דוח"
+    }
+  },
+  "weekStory": {
+    "title": "השבוע שלך עם אלוהים",
+    "range": "{from} עד {to}",
+    "intro": "הבט לאחור על מה שחווית עם האדון השבוע.",
+    "tapHint": "הקש מימין כדי להמשיך, משמאל כדי לחזור.",
+    "faithfulLead": "היית נאמן",
+    "emptyLead": "שבוע חדש מחכה לך",
+    "days(plural, param=n)": {
+      "one": "יום אחד\nמתוך {total}",
+      "two": "יומיים\nמתוך {total}",
+      "other": "{n} ימים\nמתוך {total}"
+    },
+    "streak(plural, param=n)": {
+      "one": "יום אחד ברצף",
+      "two": "יומיים ברצף",
+      "other": "{n} ימים ברצף"
+    },
+    "streakRecord(plural, param=n)": {
+      "one": "יום אחד ברצף: השיא שלך!",
+      "two": "יומיים ברצף: השיא שלך!",
+      "other": "{n} ימים ברצף: השיא שלך!"
+    },
+    "emptyText": "מלא את הדוח שלך בכל יום: השבוע הבא שלך ייכתב כאן.",
+    "prayerLead": "התפללת",
+    "retreats(plural, param=n)": {
+      "one": "ריטריט אחד",
+      "two": "שני ריטריטים",
+      "other": "{n} ריטריטים"
+    },
+    "retreatsTime": "של 15 דקות · {time} עם האדון",
+    "faithfulMoment(plural, param=n)": {
+      "one": "הזמן הנאמן ביותר שלך: {moment} (פעם אחת)",
+      "two": "הזמן הנאמן ביותר שלך: {moment} (פעמיים)",
+      "other": "הזמן הנאמן ביותר שלך: {moment} ({n} פעמים)"
+    },
+    "noRetreat": "אין ריטריט השבוע",
+    "noRetreatText": "ריטריט הצהריים מחכה לך: 15 דקות עם האדון.",
+    "goalsLead": "היעדים שלך",
+    "goalsReached": "הושגו בממוצע",
+    "bestDay": "היום הטוב ביותר שלך: {day} · {percent}",
+    "summaryTitle": "השבוע שלי עם אלוהים",
+    "statDays": "ימים מולאו",
+    "statStreak(plural, param=n)": {
+      "one": "יום ברצף",
+      "two": "ימים ברצף",
+      "other": "ימים ברצף"
+    },
+    "statRetreats(plural, param=n)": {
+      "one": "ריטריט",
+      "two": "ריטריטים",
+      "other": "ריטריטים"
+    },
+    "statGoals": "מהיעדים",
+    "share": "שתף את השבוע שלי",
+    "homeText": "הנאמנות, התפילה והיעדים שלך השבוע.",
+    "open": "הצג את השבוע שלי",
+    "notificationTitle": "השבוע שלך עם אלוהים מוכן",
+    "notificationBody": "הבט לאחור על נאמנותך השבוע ושתף אותה.",
+    "channel": "השבוע שלך עם אלוהים",
+    "thisWeek": "השבוע",
+    "pastWeeks": "שבועות קודמים",
+    "weekOf": "שבוע של {date}",
+    "page": "{current} מתוך {total}"
+  },
+  "yearStory": {
+    "title": "השנה שלך עם אלוהים",
+    "since": "מאז {date}",
+    "intro": "הבט לאחור על כל מה שחווית עם האדון השנה.",
+    "tapHint": "הקש מימין כדי להמשיך, משמאל כדי לחזור.",
+    "page": "{current} מתוך {total}",
+    "faithfulLead": "היית נאמן",
+    "days(plural, param=n)": {
+      "one": "יום אחד\nמתוך {total}",
+      "two": "יומיים\nמתוך {total}",
+      "other": "{n} ימים\nמתוך {total}"
+    },
+    "bestStreak(plural, param=n)": {
+      "one": "הרצף הארוך ביותר שלך: יום אחד",
+      "two": "הרצף הארוך ביותר שלך: יומיים ברצף",
+      "other": "הרצף הארוך ביותר שלך: {n} ימים ברצף"
+    },
+    "faithfulMonth(plural, param=n)": {
+      "one": "החודש הנאמן ביותר שלך: {month} (יום אחד)",
+      "two": "החודש הנאמן ביותר שלך: {month} (יומיים)",
+      "other": "החודש הנאמן ביותר שלך: {month} ({n} ימים)"
+    },
+    "prayerLead": "התפללת",
+    "retreats(plural, param=n)": {
+      "one": "ריטריט אחד",
+      "two": "שני ריטריטים",
+      "other": "{n} ריטריטים"
+    },
+    "retreatsTime": "של 15 דקות · {time} עם האדון",
+    "prayerAlone": "{time} של תפילה אישית",
+    "prayerAloneText": "של תפילה אישית עם האדון",
+    "faithfulMoment(plural, param=n)": {
+      "one": "הזמן הנאמן ביותר שלך: {moment} (פעם אחת)",
+      "two": "הזמן הנאמן ביותר שלך: {moment} (פעמיים)",
+      "other": "הזמן הנאמן ביותר שלך: {moment} ({n} פעמים)"
+    },
+    "wordLead": "קראת את הדבר",
+    "memoryLead": "צפנת את הדבר בלבך",
+    "chapters(plural, param=n)": {
+      "one": "פרק אחד",
+      "two": "שני פרקים",
+      "other": "{n} פרקים"
+    },
+    "bibleShare": "{percent} מהמקרא",
+    "wholeBible": "כמו כל המקרא!",
+    "versesKnown(plural, param=n)": {
+      "one": "פסוק שנלמד בעל פה",
+      "two": "פסוקים שנלמדו בעל פה",
+      "other": "פסוקים שנלמדו בעל פה"
+    },
+    "versesLearning(plural, param=n)": {
+      "one": "פסוק בשינון",
+      "two": "פסוקים בשינון",
+      "other": "פסוקים בשינון"
+    },
+    "fastLead": "צמת",
+    "fastDays(plural, param=n)": {
+      "one": "יום אחד",
+      "two": "יומיים",
+      "other": "{n} ימים"
+    },
+    "fastText": "של צום לפני האדון",
+    "fullFasts(plural, param=n)": {
+      "one": "יום של צום מלא",
+      "two": "ימים של צום מלא",
+      "other": "ימים של צום מלא"
+    },
+    "partialFasts(plural, param=n)": {
+      "one": "יום של צום חלקי",
+      "two": "ימים של צום חלקי",
+      "other": "ימים של צום חלקי"
+    },
+    "goalsLead": "היעדים שלך",
+    "goalsReached": "הושגו בממוצע",
+    "bestMonth": "החודש הטוב ביותר שלך: {month} · {percent}",
+    "summaryTitle": "השנה שלי עם אלוהים",
+    "statDays": "ימים מולאו",
+    "statStreak(plural, param=n)": {
+      "one": "יום ברצף, השיא שלך",
+      "two": "ימים ברצף, השיא שלך",
+      "other": "ימים ברצף, השיא שלך"
+    },
+    "statRetreats(plural, param=n)": {
+      "one": "ריטריט",
+      "two": "ריטריטים",
+      "other": "ריטריטים"
+    },
+    "statPrayer": "של תפילה אישית",
+    "statChapters(plural, param=n)": {
+      "one": "פרק שנקרא",
+      "two": "פרקים שנקראו",
+      "other": "פרקים שנקראו"
+    },
+    "statFasts(plural, param=n)": {
+      "one": "יום של צום",
+      "two": "ימים של צום",
+      "other": "ימים של צום"
+    },
+    "statGoals": "מהיעדים",
+    "emptyText": "מלא את הדוח שלך בכל יום: השנה שלך תיכתב כאן.",
+    "share": "שתף את השנה שלי",
+    "homeText": "הנאמנות שלך, התפילה שלך, הדבר: הבט לאחור על כל מה שחווית עם אלוהים ב-{year}.",
+    "open": "הצג את השנה שלי",
+    "notificationTitle": "השנה שלך עם אלוהים מוכנה",
+    "notificationBody": "הבט לאחור על כל מה שחווית עם האדון ב-{year}, ושתף זאת.",
+    "channel": "השנה שלך עם אלוהים",
+    "moreTitle": "השנה שלי עם אלוהים",
+    "moreSoFar": "{year} עד כה",
+    "moreDone": "כל {year}"
+  },
+  "seekFirst": {
+    "title": "חפש את אלוהים תחילה",
+    "verse": "אך בקשו תחילה את מלכות אלוהים ואת צדקתו, וכל אלה יתווספו לכם.",
+    "verseRef": "מתי ו׳ 33",
+    "intro": "בכל יום, האפליקציות שתבחר נשארות סגורות עד שהדוח היומי שלך נשמר. התחל את יומך עם אלוהים; השאר יבוא בעקבותיו.",
+    "enable": "הפעל",
+    "apps": "אפליקציות שיישארו סגורות",
+    "appsNone": "לא נבחרה אפליקציה",
+    "appCount(plural, param=n)": {
+      "one": "אפליקציה אחת",
+      "two": "שתי אפליקציות",
+      "other": "{n} אפליקציות"
+    },
+    "categoryCount(plural, param=n)": {
+      "one": "קטגוריה אחת",
+      "two": "שתי קטגוריות",
+      "other": "{n} קטגוריות"
+    },
+    "siteCount(plural, param=n)": {
+      "one": "אתר אחד",
+      "two": "שני אתרים",
+      "other": "{n} אתרים"
+    },
+    "start": "סגור מ-",
+    "pauses": "הפסקות של 5 דקות",
+    "pausesText": "3 ביום, למקרה חירום",
+    "pausesLeft(plural, param=n)": {
+      "zero": "לא נותרה הפסקה היום",
+      "one": "נותרה הפסקה אחת היום",
+      "two": "נותרו שתי הפסקות היום",
+      "other": "נותרו {n} הפסקות היום"
+    },
+    "todayOpen": "היום האפליקציות שלך פתוחות: חיפשת את אלוהים תחילה.",
+    "todayLocked": "האפליקציות שלך נשארות סגורות עד לדוח של היום.",
+    "todayBefore": "האפליקציות שלך ייסגרו ב-{time} אם הדוח שלך עדיין לא נשמר.",
+    "fillReport": "מלא את הדוח שלי",
+    "denied": "בלי גישה ל-Screen Time, CMFI Connect לא יכול לסגור אפליקציות. אפשר לאפשר זאת ב\"הגדרות › Screen Time\".",
+    "noApps": "בחר לפחות אפליקציה אחת שתישאר סגורה.",
+    "unsupported": "בקרוב בטלפון הזה.",
+    "moreOn": "מ-{time}, עד לדוח שלך",
+    "moreOff": "סגור אפליקציות עד שהדוח שלי יושלם",
+    "privacy": "CMFI Connect אף פעם לא רואה את האפליקציות שבחרת: ה-iPhone שלך שומר אותן לעצמו.",
+    "shield": {
+      "title": "חפש את אלוהים תחילה",
+      "subtitle": "{app} נשארת סגורה עד לדוח של היום.",
+      "thisApp": "האפליקציה הזו",
+      "fill": "מלא את הדוח שלי",
+      "pause": "הפסקה של 5 דק׳ ({n}/3)",
+      "notificationTitle": "חפש את אלוהים תחילה",
+      "notificationBody": "הקש כאן כדי למלא את הדוח שלך.",
+      "serviceBody": "האפליקציות שלך נסגרות בכל יום עד לדוח שלך."
+    },
+    "permissionsAndroid": "כדי לסגור את האפליקציות שלך, CMFI Connect צריך שתי הרשאות, שיש להפעיל בהגדרות שייפתחו: \"גישה לשימוש\" (כדי לדעת איזו אפליקציה פתוחה) ו\"הצגה מעל אפליקציות אחרות\" (כדי להציג את המסך \"חפש את אלוהים תחילה\"). שום דבר לא עוזב את הטלפון שלך.",
+    "permissionsContinue": "המשך",
+    "deniedAndroid": "בלי שתי ההרשאות האלה, CMFI Connect לא יכול לסגור אפליקציות. אפשר להפעיל אותן ב\"הגדרות › אפליקציות › גישה מיוחדת\".",
+    "privacyAndroid": "האפליקציות שבחרת נשארות בטלפון שלך: CMFI Connect אף פעם לא שולח אותן."
+  },
+  "documents": {
+    "title": "המסמכים שלנו",
+    "subtitle": "הוראות, כללים, טפסים…",
+    "moreSubtitle": "הספרייה של הקהילה",
+    "search": "חפש מסמך",
+    "all": "הכול",
+    "empty": "עדיין אין מסמך. המסמכים שהקהילה מפרסמת יופיעו כאן.",
+    "none": "אין מסמך שמתאים לחיפוש שלך.",
+    "sizeKb": "{n} KB",
+    "sizeMb": "{n} MB",
+    "pdf": "PDF",
+    "word": "Word",
+    "open": "פתח את המסמך",
+    "download": "הורד",
+    "share": "שתף",
+    "count(plural, param=n)": {
+      "one": "מסמך אחד",
+      "two": "שני מסמכים",
+      "other": "{n} מסמכים"
+    },
+    "more": "הצג עוד",
+    "admin": {
+      "title": "נהל מסמכים",
+      "manage": "נהל מסמכים",
+      "create": "מסמך חדש",
+      "edit": "ערוך מסמך",
+      "empty": "עדיין אין מסמך. הקש על «מסמך חדש» כדי לפרסם אחד.",
+      "file": "קובץ",
+      "pickFile": "בחר קובץ PDF או Word",
+      "fileHint": "מ\"קבצים\" או מהטלפון שלך · 10 MB לכל היותר",
+      "replace": "החלף",
+      "uploading": "שולח את הקובץ…",
+      "tooLarge": "הקובץ הזה גדול מדי (10 MB לכל היותר).",
+      "fileRequired": "בחר את קובץ המסמך.",
+      "general": "המסמך",
+      "titleField": "כותרת",
+      "titleHint": "לדוגמה: תקנון פנימי",
+      "titleRequired": "תן כותרת למסמך.",
+      "description": "תיאור (אופציונלי)",
+      "category": "קטגוריה",
+      "noCategory": "ללא",
+      "newCategory": "קטגוריה חדשה",
+      "newCategoryHint": "שם הקטגוריה",
+      "visibility": "פרסום",
+      "published": "פרסם עכשיו",
+      "publishedHint": "החברים רואים אותו ב\"המסמכים שלנו\".",
+      "notify": "הודע לחברים",
+      "notifyHint": "התראה בעת הפרסום הראשון.",
+      "draft": "טיוטה",
+      "saved": "המסמך נשמר",
+      "deleted": "המסמך נמחק",
+      "delete": "מחק",
+      "deleteTitle": "למחוק את המסמך הזה?",
+      "deleteText": "הוא ייעלם עבור כל החברים. אי אפשר לבטל זאת."
+    }
+  },
+  "biblePlan": {
+    "title": "תוכנית קריאה",
+    "duration": "משך",
+    "months3": "3 חודשים",
+    "months6": "6 חודשים",
+    "year": "שנה",
+    "custom": "אחר",
+    "unitMonths(plural, param=n)": {
+      "one": "חודש",
+      "two": "חודשיים",
+      "other": "חודשים"
+    },
+    "unitYear": "שנה",
+    "days(plural, param=n)": {
+      "one": "יום אחד",
+      "two": "יומיים",
+      "other": "{n} ימים"
+    },
+    "scope": "מה אתה קורא",
+    "scopes(map)": {
+      "bible": "כל המקרא",
+      "newTestament": "הברית החדשה",
+      "oldTestament": "הברית הישנה",
+      "psalmsProverbs": "תהלים ומשלי"
+    },
+    "chaptersShort(plural, param=n)": {
+      "one": "{n} פרק׳",
+      "two": "{n} פרק׳",
+      "other": "{n} פרק׳"
+    },
+    "oldTestament": "הברית הישנה",
+    "newTestament": "הברית החדשה",
+    "order": "סדר",
+    "orders(map)": {
+      "canonical": "ספר אחר ספר",
+      "parallel": "ישנה + חדשה בכל יום"
+    },
+    "reminder": "תזכורת יומית",
+    "reminderAt": "שעת התזכורת",
+    "summary": "{chapters} פרקים ב-{days} ימים, בערך {perDay} ביום",
+    "chapterCount(plural, param=n)": {
+      "one": "פרק אחד",
+      "two": "שני פרקים",
+      "other": "{n} פרקים"
+    },
+    "inDays": "ב-{days}",
+    "perDayAbout": "בערך {perDay} ביום",
+    "customDays": "מספר ימים",
+    "customDaysHint": "מיום אחד עד 730 ימים",
+    "endsOn": "מסתיים ב-{date}",
+    "startsOn": "התוכנית מתחילה ב-{date}.",
+    "start": "התחל את התוכנית",
+    "dayOf": "יום {day} מתוך {total}",
+    "today": "הקריאה של היום",
+    "todayDone": "הקריאה של היום הושלמה. כל הכבוד!",
+    "read": "קרא",
+    "behind(plural, param=n)": {
+      "one": "יום אחד באיחור",
+      "two": "יומיים באיחור",
+      "other": "{n} ימים באיחור"
+    },
+    "catchUp": "הקש כאן כדי לראות את הפרקים להשלמה.",
+    "catchUpShort": "להשלים",
+    "chaptersRead": "{read} מתוך {total} פרקים",
+    "late": "באיחור",
+    "upcoming": "בקרוב",
+    "dayNumber": "יום {n}",
+    "finished": "התוכנית הסתיימה! קראת הכול.",
+    "stop": "עצור את התוכנית",
+    "stopTitle": "לעצור את התוכנית הזו?",
+    "stopText": "ההתקדמות שלך בתוכנית הזו תימחק. הפרקים שנספרו בדוחות שלך נשארים שם.",
+    "reminderTitle": "הקריאה של היום",
+    "reminderChannel": "תוכנית קריאה",
+    "homeTitle": "הקריאה של היום",
+    "check": "סמן את {chapter} כנקרא",
+    "uncheck": "{chapter}: נקרא",
+    "listen": "האזן לקריאה של היום"
+  },
+  "teachings": {
+    "title": "הוראות",
+    "subtitle": "שמע את הדבר בכל מקום שאתה נמצא",
+    "search": "חפש מסר, דובר…",
+    "all": "הכול",
+    "downloadedChip": "הורדו",
+    "count(plural, param=n)": {
+      "one": "מסר אחד",
+      "two": "שני מסרים",
+      "other": "{n} מסרים"
+    },
+    "empty": "עדיין אין הוראות.",
+    "none": "אין הוראה שמתאימה.",
+    "noneDownloaded": "לא הורד אף מסר. הקש על הענן של מסר כדי להאזין בלי רשת.",
+    "more": "הצג עוד",
+    "offline": "אין רשת: אלה המסרים השמורים בטלפון שלך.",
+    "play": "האזן",
+    "pause": "השהה",
+    "heard": "נשמע",
+    "download": "הורד כדי להאזין במצב לא מקוון",
+    "downloaded": "שמור בטלפון שלך",
+    "removed": "הוסר מהטלפון",
+    "cancelDownload": "עצור את ההורדה",
+    "removeDownload": "הסר מהטלפון",
+    "share": "שתף",
+    "back15": "אחורה 15 שניות",
+    "forward15": "קדימה 15 שניות",
+    "speed": "מהירות {speed}",
+    "recordedOn": "מסר מ-{date}",
+    "moreSubtitle": "דרשות והוראות להאזנה",
+    "closePlayer": "סגור את הנגן",
+    "downloadPremium": "הורד עם Premium",
+    "filters": "מסננים",
+    "filtersTitle": "צמצם את הרשימה",
+    "speakerLabel": "דובר",
+    "allSpeakers": "כל הדוברים",
+    "yearLabel": "שנה",
+    "allYears": "כל השנים",
+    "editionLabel": "מהדורה",
+    "allEditions": "כל המהדורות",
+    "dayLabel": "יום",
+    "allDays": "כל הימים",
+    "dayChip(n)": "יום {n}",
+    "clearFilters": "נקה הכול",
+    "showResults": "הצג",
+    "dayMessage": "יום {day}, מסר {n}",
+    "minutes": "{n} דק׳",
+    "hoursMinutes": "{h} שע׳ {m}",
+    "left": "נותרו {time}",
+    "nowPlaying": "מתנגן",
+    "resume": "המשך",
+    "editions": "מהדורות",
+    "allOfCategory": "כל המסרים",
+    "backToShelves": "חזרה לחלקים של {name}",
+    "editionsCount(plural, param=n)": {
+      "one": "מהדורה אחת",
+      "two": "שתי מהדורות",
+      "other": "{n} מהדורות"
+    },
+    "allOfShelves(plural, param=n)": {
+      "one": "הצג את המסר של {name}",
+      "two": "הצג את שני המסרים של {name}",
+      "other": "הצג את כל {n} המסרים של {name}"
+    },
+    "outsideEdition(plural, param=n)": {
+      "one": "עוד מסר אחד, מחוץ למהדורה הזו",
+      "two": "עוד שני מסרים, מחוץ למהדורה הזו",
+      "other": "עוד {n} מסרים, מחוץ למהדורה הזו"
+    },
+    "batchDownload(plural, param=n)": {
+      "one": "הורד את המסר הזה",
+      "two": "הורד את שני המסרים",
+      "other": "הורד את {n} המסרים"
+    },
+    "batchRest(plural, param=n)": {
+      "one": "הורד את המסר החסר",
+      "two": "הורד את שני המסרים החסרים",
+      "other": "הורד את {n} המסרים החסרים"
+    },
+    "batchTitle": "לשמור בטלפון שלך?",
+    "batchText(plural, param=n)": {
+      "one": "מסר אחד, {size}, להאזנה בלי רשת. עדיף ב-Wi-Fi.",
+      "two": "{n} מסרים, {size}, להאזנה בלי רשת. עדיף ב-Wi-Fi: הם יורדים בזה אחר זה.",
+      "other": "{n} מסרים, {size}, להאזנה בלי רשת. עדיף ב-Wi-Fi: הם יורדים בזה אחר זה."
+    },
+    "batchConfirm": "הורד",
+    "batchProgress(plural, param=total)": {
+      "one": "מוריד: {done} מתוך {total}",
+      "two": "מוריד: {done} מתוך {total}",
+      "other": "מוריד: {done} מתוך {total}"
+    },
+    "batchStop": "עצור",
+    "batchKept(plural, param=n)": {
+      "one": "המסר הזה נמצא בטלפון שלך",
+      "two": "שני המסרים נמצאים בטלפון שלך",
+      "other": "{n} המסרים נמצאים בטלפון שלך"
+    },
+    "batchRemove": "הסר",
+    "batchRemoveTitle": "להסיר את המסרים האלה מהטלפון שלך?",
+    "batchRemoveText(plural, param=n)": {
+      "one": "הוא לא יתנגן עוד בלי רשת. אפשר להוריד אותו שוב.",
+      "two": "שני המסרים לא יתנגנו עוד בלי רשת. אפשר להוריד אותם שוב.",
+      "other": "{n} המסרים לא יתנגנו עוד בלי רשת. אפשר להוריד אותם שוב."
+    },
+    "sizeMb": "{n} MB",
+    "sizeGb": "{n} GB",
+    "daysCount(plural, param=n)": {
+      "one": "יום אחד",
+      "two": "יומיים",
+      "other": "{n} ימים"
+    },
+    "andOthers(plural, param=n)": {
+      "one": "{name} ועוד אחד",
+      "two": "{name} ועוד שניים",
+      "other": "{name} ועוד {n}"
+    },
+    "showCount(plural, param=n)": {
+      "one": "הצג מסר אחד",
+      "two": "הצג שני מסרים",
+      "other": "הצג {n} מסרים"
+    },
+    "searchOpen": "חיפוש",
+    "searchClose": "סגור את החיפוש",
+    "dayAll": "הכול",
+    "previousMessage": "המסר הקודם",
+    "nextMessage": "המסר הבא",
+    "upNext": "הבא בתור",
+    "continuous": "ניגון רציף",
+    "sleepTimer": "טיימר שינה",
+    "sleepIn": "בעוד {n} דק׳",
+    "sleepInHour": "בעוד שעה",
+    "sleepAtEnd": "בסוף המסר הזה",
+    "sleepOff": "כבה את הטיימר",
+    "sleepUntil": "נעצר ב-{time}",
+    "sleepAfterThis": "נעצר בסוף המסר",
+    "nextUnavailable": "בלי רשת, מה שבא אחר כך אינו זמין."
+  },
+  "meditation": {
+    "title": "ההגות של היום",
+    "history": "ההגיגים שלי",
+    "questions": [
+      "מה הטקסט הזה אומר לי על אלוהים?",
+      "הבטחה, ציווי, חטא שיש לנטוש?",
+      "מה שאני שומר להיום"
+    ],
+    "answerHint": "התשובה שלך (אופציונלי)",
+    "finish": "סיים את ההגות שלי",
+    "done": "ההגות הושלמה · {time}",
+    "doneShort": "הושלם",
+    "undo": "בטל",
+    "counted": "נוסף לדוח שלך",
+    "kept": "ההגות נשמרה",
+    "undone": "הוסר מהדוח שלך",
+    "empty": "ההגיגים שלך יופיעו כאן."
+  },
+  "memorize": {
+    "title": "שינון",
+    "subtitle": "צפן את הדבר בלבך",
+    "toReview": "לחזרה",
+    "learning": "בלימוד",
+    "known": "ידועים",
+    "reviewCount(plural, param=n)": {
+      "one": "חזור על פסוק אחד",
+      "two": "חזור על שני פסוקים",
+      "other": "חזור על {n} פסוקים"
+    },
+    "nothingDue": "אין מה לחזור עליו היום.",
+    "nextOn": "החזרה הבאה: {date}.",
+    "tomorrow": "מחר",
+    "reminder": "תזכורת לחזרה",
+    "reminderAt": "שעת התזכורת",
+    "myVerses": "הפסוקים שלי",
+    "howToAdd": "כדי להוסיף פסוק: במקרא, הקש על פסוק, ואז על המוח בסרגל.",
+    "empty": "עדיין אין פסוק לשינון.",
+    "openBible": "פתח את המקרא",
+    "late": "באיחור",
+    "today": "היום",
+    "dueIn(plural, param=n)": {
+      "one": "בעוד יום",
+      "two": "בעוד יומיים",
+      "other": "בעוד {n} ימים"
+    },
+    "stages(map)": {
+      "fresh": "חדש",
+      "learning": "בלימוד",
+      "known": "ידוע"
+    },
+    "stats": "{stage} · נשכח {lapses} פעמים",
+    "reviewNow": "חזור עכשיו",
+    "remove": "הסר",
+    "removeTitle": "להסיר את הפסוק הזה?",
+    "removeText": "ההתקדמות שלו תימחק.",
+    "removed": "הפסוק הוסר",
+    "progress": "{done} / {total}",
+    "show": "הצג את הפסוק",
+    "hints(map)": {
+      "full": "טקסט",
+      "gaps": "חסרים",
+      "initials": "ראשי תיבות",
+      "none": "ללא"
+    },
+    "recite": "דקלם את הפסוק, ואז בדוק.",
+    "grades(map)": {
+      "again": "שוב",
+      "hard": "קשה",
+      "good": "טוב",
+      "easy": "קל"
+    },
+    "now": "מיד",
+    "later(plural, param=n)": {
+      "one": "יום אחד",
+      "two": "יומיים",
+      "other": "{n} ימים"
+    },
+    "doneTitle": "החזרות הושלמו!",
+    "doneText(plural, param=n)": {
+      "one": "חזרת על פסוק אחד. שהדבר ישכון בך!",
+      "two": "חזרת על שני פסוקים. שהדבר ישכון בך!",
+      "other": "חזרת על {n} פסוקים. שהדבר ישכון בך!"
+    },
+    "back": "חזרה",
+    "reminderTitle": "הפסוקים שלך לחזרה",
+    "reminderBody(plural, param=n)": {
+      "one": "פסוק אחד מחכה לך היום.",
+      "two": "שני פסוקים מחכים לך היום.",
+      "other": "{n} פסוקים מחכים לך היום."
+    },
+    "reminderChannel": "שינון",
+    "homeTitle": "פסוקים לחזרה",
+    "homeText(plural, param=n)": {
+      "one": "פסוק אחד ממתין",
+      "two": "שני פסוקים ממתינים",
+      "other": "{n} פסוקים ממתינים"
+    },
+    "menu": "שנן פסוקים",
+    "memorize": "שנן",
+    "added": "נוסף לפסוקים שלך לשינון",
+    "already": "הקטע הזה כבר נמצא בפסוקים שלך"
+  },
+  "souls": {
+    "title": "מעקב נפשות",
+    "subtitle": "\"ולוקח נפשות חכם.\" משלי י״א 30",
+    "search": "חפש אדם…",
+    "people": "אנשים",
+    "received": "קיבלו את ישוע",
+    "toContact": "ליצירת קשר",
+    "all": "הכול",
+    "stages(map)": {
+      "met": "נפגש",
+      "interested": "מתעניין",
+      "received": "קיבל את ישוע",
+      "followUp": "מתבסס באמונה",
+      "church": "בא לכנסייה",
+      "baptized": "הוטבל"
+    },
+    "contactSection": "ליצירת קשר חוזרת",
+    "everyone": "כולם",
+    "contactToday": "צור קשר היום",
+    "contactLate(plural, param=n)": {
+      "one": "יום אחד באיחור",
+      "two": "יומיים באיחור",
+      "other": "{n} ימים באיחור"
+    },
+    "contactOn": "קשר הבא ב-{date}",
+    "empty": "רשום כאן את האנשים שאתה משתף איתם את הבשורה: התפלל עבורם וליווה אותם לכנסייה.",
+    "none": "אף אחד לא מתאים.",
+    "add": "הוסף",
+    "addTitle": "אדם חדש",
+    "editTitle": "עריכה",
+    "name": "שם",
+    "nameRequired": "כתוב את שמו.",
+    "phone": "טלפון",
+    "place": "איפה נפגשתם",
+    "metOn": "נפגשתם ב",
+    "stage": "איפה האדם הזה עומד?",
+    "firstNote": "הערה (אופציונלי)",
+    "noteHint": "מה נאמר, בקשות תפילה…",
+    "save": "שמור",
+    "saved": "נשמר",
+    "call": "התקשר",
+    "whatsApp": "WhatsApp",
+    "sms": "הודעה",
+    "edit": "ערוך",
+    "delete": "מחק",
+    "deleteTitle": "למחוק את {name}?",
+    "deleteText": "ההערות שלו יימחקו.",
+    "deleted": "נמחק",
+    "nextContact": "הקשר הבא",
+    "plan": "קבע תזכורת",
+    "change": "שנה את התאריך",
+    "clear": "הסר את התזכורת",
+    "noContact": "לא נקבעה תזכורת",
+    "metAt": "נפגשתם ב-{date}",
+    "notes": "הערות",
+    "addNote": "הוסף את ההערה",
+    "noNotes": "עדיין אין הערות.",
+    "deleteNote": "מחק את ההערה",
+    "export": "ייצוא (גיליון אלקטרוני)",
+    "csv": {
+      "name": "שם",
+      "phone": "טלפון",
+      "place": "מקום",
+      "metOn": "נפגשתם ב",
+      "stage": "שלב",
+      "next": "קשר הבא",
+      "notes": "הערות"
+    },
+    "lock": "נעל עם {method}",
+    "lockedTitle": "מעקב הנפשות שלך נעול",
+    "unlock": "פתח נעילה",
+    "unlockReason": "פתח את מעקב הנפשות שלך",
+    "privacy": "המידע הזה נשמר בחשבון שלך, רק בשבילך: אף אחד אחר לא רואה אותו, גם לא המנהיגים הרוחניים שלך.",
+    "reminderTitle": "מעקב נפשות",
+    "reminderBody(plural, param=n)": {
+      "one": "אדם אחד ליצירת קשר היום.",
+      "two": "שני אנשים ליצירת קשר היום.",
+      "other": "{n} אנשים ליצירת קשר היום."
+    },
+    "reminderChannel": "מעקב נפשות",
+    "moreSubtitle": "האנשים שאתה משתף איתם את הבשורה",
+    "prayToday": "היום, התפלל עבור",
+    "prayerReminder": "הזכר לי בכל בוקר",
+    "prayerReminderAt": "שעת תזכורת התפילה",
+    "prayerTitle": "התפלל עבור נפש",
+    "prayerBody": "הקדש רגע להתפלל עבור האדם של היום.",
+    "prayerChannel": "תפילה עבור נפשות"
+  },
+  "fasts": {
+    "title": "הצומות שלי",
+    "intro": "הבדל את עצמך לאלוהים: בחר את הצום שלך ואת מה שאתה צם עבורו. כל יום שנשמר נספר בדוח שלך.",
+    "moreSubtitle": "צום מלא או חלקי, נספר בכל יום",
+    "kind": "הצום שלך",
+    "kinds(map)": {
+      "full": "צום מלא",
+      "partial": "צום חלקי"
+    },
+    "kindTexts(map)": {
+      "full": "יום ולילה, 24 שעות ביממה, מעכשיו.",
+      "partial": "בכל יום עד השעה שתבחר, ואז אתה מפסיק את הצום."
+    },
+    "length": "משך",
+    "days(plural, param=n)": {
+      "one": "יום אחד",
+      "two": "יומיים",
+      "other": "{n} ימים"
+    },
+    "endEachDay": "סיום הצום בכל יום",
+    "topics": "אני צם עבור",
+    "topicHint": "בקשת תפילה…",
+    "addTopic": "הוסף את הבקשה",
+    "removeTopic": "הסר את הבקשה",
+    "history": "הצומות האחרונים שלי",
+    "kept": "{kept}/{days} ימים",
+    "start": "התחל את הצום",
+    "until": "עד {date}",
+    "hoursLeft": "{h} שע׳ {m}",
+    "minutesLeft": "{m} דק׳",
+    "dayOf": "יום {day} מתוך {total}",
+    "dayEnds": "היום הזה מסתיים ב-{time}",
+    "stop": "הפסק את הצום",
+    "stopTitle": "להפסיק את הצום שלך?",
+    "stopText": "הימים ששמרת כבר נשארים בספירה. היום המתנהל לא ייספר.",
+    "counted(plural, param=n)": {
+      "one": "יום צום אחד נספר בדוח שלך",
+      "two": "יומיים של צום נספרו בדוח שלך",
+      "other": "{n} ימי צום נספרו בדוח שלך"
+    },
+    "reportNote": "כל יום שנשמר מוסיף 1 ל\"{item}\" בדוח שלך.",
+    "items(map)": {
+      "full": "צום מלא",
+      "partial": "צום חלקי"
+    },
+    "dayTitle": "יום צום {day} הושלם",
+    "dayBody": "הוא נספר בדוח שלך. התחזק, המשך!",
+    "endTitle": "הצום שלך הסתיים",
+    "endBody": "שהאדון יענה לתפילותיך.",
+    "channel": "הצומות שלי",
+    "homeTitle": "צום · יום {day} מתוך {total}",
+    "homeText": "היום הזה מסתיים ב-{time}"
+  },
+  "received": {
+    "title": "דוחות שהתקבלו",
+    "subtitle": "נשלחו על ידי התלמידים שלך באפליקציה",
+    "unreadCount(plural, param=n)": {
+      "one": "{n} חדש",
+      "two": "{n} חדשים",
+      "other": "{n} חדשים"
+    },
+    "empty": "עדיין לא התקבל דוח. כשתלמיד שולח לך את שלו באפליקציה, הוא מגיע לכאן.",
+    "day": "ב-{date}",
+    "period": "{from} עד {to}",
+    "unread": "חדש",
+    "yourReply": "התשובה שלך: “{text}”",
+    "open": "הצג",
+    "encourage": "עודד",
+    "editReply": "ערוך",
+    "encourageTitle": "מילה עבור {name}",
+    "suggestions": [
+      "נאמן באמת, המשך כך!",
+      "אני מתפלל עבורך.",
+      "שאלוהים יחזק אותך!",
+      "כל הכבוד על ההתמדה."
+    ],
+    "hint": "כתוב את דברי העידוד שלך…",
+    "send": "שלח",
+    "sent": "{name} קיבל את דבריך"
+  },
+  "update": {
+    "requiredTitle": "נדרש עדכון",
+    "requiredText": "הגרסה הזו של האפליקציה אינה נתמכת עוד. התקן את הגרסה החדשה כדי להמשיך.",
+    "availableTitle": "גרסה חדשה זמינה",
+    "availableText": "גרסה {version} מוכנה, עם שיפורים ותיקונים.",
+    "update": "עדכן",
+    "later": "מאוחר יותר",
+    "versions": "הגרסה שלך: {installed} · החדשה: {target}",
+    "downloading": "מוריד את העדכון…",
+    "readyTitle": "העדכון מוכן",
+    "readyText": "הפעל מחדש את האפליקציה כדי להתקין אותו. אחרת הוא יותקן כשתצא מהאפליקציה.",
+    "restart": "הפעל מחדש",
+    "failed": "לא ניתן היה לפתוח את החנות. נסה שוב מאוחר יותר.",
+    "moreButton": "עדכן לגרסה {version}"
+  },
+  "journey": {
+    "title": "הצעדים שלי",
+    "subtitle": "צעדי הדרך, רק בשבילך",
+    "count": "{n} מתוך {total}",
+    "reachedOn": "הושג ב-{date}",
+    "toReach": "להשגה",
+    "newStep": "צעד חדש",
+    "see": "הצג את הצעדים שלי",
+    "go": "המשך",
+    "groups": {
+      "faithfulness": "נאמנות",
+      "prayer": "תפילה",
+      "word": "הדבר",
+      "souls": "נפשות",
+      "together": "יחד"
+    },
+    "steps": {
+      "firstReport": {
+        "title": "הצעד הראשון",
+        "text": "שמור את הדוח הראשון שלך."
+      },
+      "streak7": {
+        "title": "שבוע של נאמנות",
+        "text": "7 ימים ברצף עם דוח."
+      },
+      "streak30": {
+        "title": "חודש עם אלוהים",
+        "text": "30 ימים ברצף עם דוח."
+      },
+      "streak100": {
+        "title": "מאה ימים",
+        "text": "100 ימים ברצף עם דוח."
+      },
+      "streak365": {
+        "title": "שנה שלמה",
+        "text": "365 ימים ברצף עם דוח."
+      },
+      "fullDay": {
+        "title": "ארבעה צעדים",
+        "text": "בצע את 4 צעדי היום."
+      },
+      "sevenFullDays": {
+        "title": "שבעה ימים מלאים",
+        "text": "בצע את 4 צעדי היום שבע פעמים."
+      },
+      "fourRetreats": {
+        "title": "יום של תפילה",
+        "text": "בצע את 4 הריטריטים באותו יום."
+      },
+      "planDone": {
+        "title": "התוכנית הושלמה",
+        "text": "סיים תוכנית קריאה במקרא."
+      },
+      "lyricsShared": {
+        "title": "שיר ששותף",
+        "text": "שתף את המילים של שיר."
+      },
+      "firstSoul": {
+        "title": "זורע",
+        "text": "עקוב אחרי הנפש הראשונה שלך."
+      },
+      "tenSouls": {
+        "title": "עשר נפשות במעקב",
+        "text": "עקוב אחרי 10 אנשים במעקב נפשות."
+      },
+      "soulBaptized": {
+        "title": "נפש שהוטבלה",
+        "text": "מישהו שאתה מלווה מגיע לטבילה."
+      },
+      "firstSending": {
+        "title": "אחראי",
+        "text": "שלח את הדוח שלך למנהיג באפליקציה."
+      },
+      "firstEncouragement": {
+        "title": "מעודד",
+        "text": "שלח דברי עידוד לתלמיד."
+      }
+    },
+    "daily": {
+      "title": "4 צעדי היום שלך",
+      "progress": "{n} מתוך 4",
+      "report": "מלא את הדוח שלי",
+      "prayer": "בצע ריטריט תפילה",
+      "word": "קרא פרק מהמקרא",
+      "wordPlan": "קרא את הפרקים של התוכנית",
+      "meditation": "הגה בדבר",
+      "allDone": "כל ארבעת הצעדים הושלמו. שיהיה לך יום טוב עם אלוהים!",
+      "done": "הושלם"
+    },
+    "grace": {
+      "day": "יום חסד",
+      "used": "יום חסד {day}: הרצף שלך נמשך.",
+      "title": "יום של חסד",
+      "text": "לא מילאת את {day}, אבל הרצף שלך נמשך: בכל שבוע, יום חסד מגן עליו. מחר הוא התחלה חדשה.",
+      "ok": "תודה!"
+    }
+  },
+  "gamification": {
+    "tabs": {
+      "path": "הדרך",
+      "cards": "הכרטיסים שלי"
+    },
+    "next": {
+      "title": "אבן הדרך הבאה שלך",
+      "eyebrow": "אבן הדרך הבאה",
+      "family": "{done} מתוך {total}",
+      "allReached": "הגעת לכל אבני הדרך הפתוחות לפניך. הדרך נמשכת, יום אחר יום.",
+      "cardsCount(plural, param=n)": {
+        "one": "כרטיס אחד מתוך {total}",
+        "two": "שני כרטיסים מתוך {total}",
+        "other": "{n} כרטיסים מתוך {total}"
+      },
+      "remainingReports(plural, param=n)": {
+        "one": "נותר דוח אחד",
+        "two": "נותרו שני דוחות",
+        "other": "נותרו {n} דוחות"
+      },
+      "remainingActions(plural, param=n)": {
+        "one": "נותר צעד אחד",
+        "two": "נותרו שני צעדים",
+        "other": "נותרו {n} צעדים"
+      },
+      "remainingDays(plural, param=n)": {
+        "one": "נותר יום אחד",
+        "two": "נותרו יומיים",
+        "other": "נותרו {n} ימים"
+      },
+      "remainingFullDays(plural, param=n)": {
+        "one": "נותר יום מלא אחד",
+        "two": "נותרו שני ימים מלאים",
+        "other": "נותרו {n} ימים מלאים"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "one": "נותר ריטריט אחד",
+        "two": "נותרו שני ריטריטים",
+        "other": "נותרו {n} ריטריטים"
+      },
+      "remainingChapters(plural, param=n)": {
+        "one": "נותר פרק אחד",
+        "two": "נותרו שני פרקים",
+        "other": "נותרו {n} פרקים"
+      },
+      "remainingSouls(plural, param=n)": {
+        "one": "נותרה נפש אחת",
+        "two": "נותרו שתי נפשות",
+        "other": "נותרו {n} נפשות"
+      }
+    },
+    "cap": {
+      "title": "היעד של השבוע",
+      "intro": "בחר יעד לשבוע. הוא שלך, והוא מסתיים עם השבוע, בלי לקחת ממך דבר.",
+      "none": "אין יעד השבוע.",
+      "noneText": "גם זה בסדר: אפשר לבחור יעד מתי שתרצה.",
+      "choose": "בחר יעד",
+      "change": "שנה",
+      "progress": "{done} מתוך {target}",
+      "kept": "היעד נשמר. כל הכבוד!",
+      "missed": "{done} מתוך {target}: היעד מסתיים כאן, בלי עונש.",
+      "sheetTitle": "היעד שלך לשבוע",
+      "sheetText": "מחויבות אחת בלבד, שנבחרה על ידך. אפשר לשנות אותה או לוותר: שום דבר לא נזקף לחובתך.",
+      "skip": "לא השבוע",
+      "remainingReports(plural, param=n)": {
+        "one": "נותר יום דוח אחד",
+        "two": "נותרו שני ימי דוח",
+        "other": "נותרו {n} ימי דוח"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "one": "נותר ריטריט אחד",
+        "two": "נותרו שני ריטריטים",
+        "other": "נותרו {n} ריטריטים"
+      },
+      "remainingChapters(plural, param=n)": {
+        "one": "נותר פרק אחד",
+        "two": "נותרו שני פרקים",
+        "other": "נותרו {n} פרקים"
+      },
+      "suggestReports(plural, param=n)": {
+        "one": "יום דוח אחד",
+        "two": "שני ימי דוח",
+        "other": "{n} ימי דוח"
+      },
+      "suggestRetreats(plural, param=n)": {
+        "one": "ריטריט אחד",
+        "two": "שני ריטריטים",
+        "other": "{n} ריטריטים"
+      },
+      "suggestChapters(plural, param=n)": {
+        "one": "פרק אחד",
+        "two": "שני פרקים",
+        "other": "{n} פרקים"
+      }
+    },
+    "cards": {
+      "subtitle": "הכרטיסים של הצעדים שהשגת, לשמירה או לשיתוף.",
+      "empty": "הכרטיס הראשון שלך מחכה: הוא מגיע עם הדוח הראשון שלך.",
+      "locked": "להשגה",
+      "lockedTitle": "הכרטיס הזה מחכה לך",
+      "lockedText": "הגע אל “{name}” כדי לקבל אותו.",
+      "pageTitle": "הכרטיס שלך",
+      "share": "שתף את הכרטיס",
+      "shareSubject": "הצעד שלי “{name}” ב-CMFI Connect"
+    },
+    "collective": {
+      "title": "ההליכה של הקבוצה",
+      "sharedThisWeek(plural, param=n)": {
+        "one": "תלמיד אחד מתוך {total} שיתף דוח השבוע",
+        "two": "שני תלמידים מתוך {total} שיתפו דוח השבוע",
+        "other": "{n} תלמידים מתוך {total} שיתפו דוח השבוע"
+      },
+      "empty": "אף אחד עדיין לא שיתף השבוע. כל אחד הולך בקצב שלו.",
+      "reports(plural, param=n)": {
+        "one": "דוח אחד התקבל השבוע",
+        "two": "שני דוחות התקבלו השבוע",
+        "other": "{n} דוחות התקבלו השבוע"
+      },
+      "noDisciples": "הדרך נעשית גם יחד: כשאתה מלווה תלמידים, ההליכה שלהם בשבוע תופיע כאן, בלי שמות.",
+      "anonymous": "סיכום של הקבוצה, בלי שמות ובלי דירוג."
+    }
+  },
+  "menu": {
+    "open": "פתח את התפריט",
+    "discover": "גלה",
+    "seeProfile": "הצג את הפרופיל שלי"
+  },
+  "me": {
+    "title": "הפרופיל שלי",
+    "firstDay": "מלא את הדוח הראשון שלך: הרצף שלך מתחיל היום.",
+    "edit": "ערוך את הפרופיל שלי",
+    "journey": "המסע שלי",
+    "streak": "רצף",
+    "steps": "צעדים",
+    "timeMonth": "עם אלוהים החודש",
+    "nextStep": "הבא: {name}",
+    "soulsDue": "{n} ליצירת קשר חוזרת",
+    "souls(plural, param=n)": {
+      "one": "אדם אחד",
+      "two": "שני אנשים",
+      "other": "{n} אנשים"
+    }
+  },
+  "settings": {
+    "analytics": "עזור לשפר את האפליקציה",
+    "analyticsText": "סטטיסטיקות שימוש, בלי שמך, מספרך או מה שאתה כותב",
+    "title": "הגדרות",
+    "practice": "הנוהג שלי",
+    "help": "עזרה",
+    "contact": "צור קשר",
+    "privacy": "פרטיות",
+    "terms": "תנאי שימוש",
+    "storage": "אחסון",
+    "bibleAudio": "מקרא קולי שהורד"
+  },
+  "reading": {
+    "title": "הקריאה שלי",
+    "moreSubtitle": "הספרים שאתה קורא, עמוד אחר עמוד",
+    "moreCount(plural, param=n)": {
+      "one": "ספר אחד בקריאה",
+      "two": "שני ספרים בקריאה",
+      "other": "{n} ספרים בקריאה"
+    },
+    "add": "הוסף ספר",
+    "reading": "בקריאה",
+    "finished": "הסתיימו",
+    "setAside": "הונחו בצד",
+    "empty": "עדיין אין ספר",
+    "emptyText": "הוסף את הספר שאתה קורא: העמודים בדוח שלך יקדמו אותו.",
+    "page": "עמוד {page} מתוך {total}",
+    "finishedOn": "הסתיים ב-{date}",
+    "monthBooks(plural, param=n)": {
+      "one": "ספר ב{month}",
+      "two": "ספרים ב{month}",
+      "other": "ספרים ב{month}"
+    },
+    "inYear": "ב-{year}",
+    "pagesRead": "עמודים שנקראו",
+    "chart": "ספרים שהסתיימו בכל חודש של {year}",
+    "chartMonth(plural, param=n)": {
+      "one": "{month}: ספר אחד",
+      "two": "{month}: שני ספרים",
+      "other": "{month}: {n} ספרים"
+    },
+    "pick": "איזה ספר אתה קורא?",
+    "mine": "הספרים שלי בקריאה",
+    "choose": "בחר את הספר הנקרא",
+    "change": "שנה",
+    "current": "הספר הנוכחי",
+    "readUpTo": "כבר נקרא עד עמוד {page}",
+    "willReach": "תגיע לעמוד {page} מתוך {total}",
+    "searchHint": "כותרת או מחבר",
+    "searchUnavailable": "החיפוש אינו מגיב כרגע. הקלד את הספר.",
+    "noResult": "לא נמצא ספר. הקלד אותו.",
+    "manual": "לא נמצא? הקלד כותרת, מחבר ועמודים",
+    "fieldTitle": "כותרת",
+    "fieldAuthor": "מחבר",
+    "fieldPages": "מספר עמודים",
+    "titleRequired": "הזן את הכותרת.",
+    "pagesRequired": "הזן את מספר העמודים (1 עד 20,000).",
+    "pages(plural, param=n)": {
+      "one": "עמוד אחד",
+      "two": "שני עמודים",
+      "other": "{n} עמודים"
+    },
+    "pagesUnknown": "עמודים להזנה",
+    "added": "“{title}” נוסף לקריאה שלך",
+    "finishedQuestion": "סיימת את הספר הזה?",
+    "finishedText": "הגעת לעמוד {page} מתוך {total}.",
+    "finishedYes": "כן, סיימתי אותו",
+    "finishedNo": "עדיין לא, אני ממשיך",
+    "finishedToast": "כל הכבוד, הספר הסתיים!",
+    "monthCount(plural, param=n)": {
+      "one": "הספר הראשון שלך ב{month}",
+      "two": "ספר מספר {n} ב{month}",
+      "other": "ספר מספר {n} ב{month}"
+    },
+    "markFinished": "סמן כמסתיים",
+    "readAgain": "קרא אותו שוב",
+    "putAside": "הנח אותו בצד",
+    "remove": "הסר מהקריאה שלי",
+    "removeTitle": "להסיר את הספר הזה?",
+    "removeText": "“{title}” עוזב את הקריאה שלך. העמודים בדוחות שלך נשארים.",
+    "booksFinished(plural, param=n)": {
+      "zero": "אף ספר לא הסתיים בתקופה",
+      "one": "ספר אחד הסתיים בתקופה",
+      "two": "שני ספרים הסתיימו בתקופה",
+      "other": "{n} ספרים הסתיימו בתקופה"
+    },
+    "bookOf": "ספר: {title}",
+    "edit": "ערוך",
+    "editTitle": "ערוך את הספר",
+    "save": "שמור",
+    "saved": "הספר עודכן."
+  },
+  "games": {
+    "soonTitle": "משחקים בקרוב",
+    "soonText": "למד את הדבר תוך כדי משחק: שלבים, נקודות ולוח מובילים בין החברים. עוד קצת סבלנות!",
+    "start": "התחל",
+    "replay": "שחק שוב",
+    "check": "בדוק",
+    "next": "המשך",
+    "locked": "סיים קודם את השיעור שלפניו.",
+    "right": "כל הכבוד!",
+    "wrong": "לא בדיוק",
+    "rightAnswer": "התשובה הנכונה: {answer}",
+    "retry": "בוא נראה שוב",
+    "quit": "צא מהשיעור",
+    "quitTitle": "לצאת מהשיעור?",
+    "quitText": "התשובות שלך בשיעור הזה לא יישמרו.",
+    "quitConfirm": "צא",
+    "done": "השיעור הושלם!",
+    "perfect": "בלי טעויות!",
+    "replayDone": "השיעור נחזר!",
+    "points": "נקודות",
+    "firstTry": "בניסיון הראשון",
+    "stars": "כוכבים",
+    "streak(plural, param=n)": {
+      "one": "יום אחד ברצף",
+      "two": "יומיים ברצף",
+      "other": "{n} ימים ברצף"
+    },
+    "levelUp": "הגעת לשלב {n}!",
+    "level": "שלב {n}",
+    "levelOf": "שלב {n} · {done} מתוך {total}",
+    "goal": "{done} מתוך {goal}",
+    "goalLabel": "יעד היום: {done} נקודות מתוך {goal}",
+    "pointsLabel": "{n} נקודות",
+    "streakLabel": "רצף משחק",
+    "sending": "שולח את השיעור שלך…",
+    "sendFailed": "לא ניתן היה לשלוח את השיעור שלך. הוא לא אבד: נסה שוב כשהחיבור יחזור.",
+    "sendRetry": "נסה שוב",
+    "lessonDone": "השיעור הושלם",
+    "lessonLocked": "השיעור נעול",
+    "leaderboard": "לוח מובילים",
+    "week": "השבוע",
+    "ever": "כל הזמנים",
+    "scopeAll": "כולם",
+    "scopeCircle": "המעגל שלי",
+    "joinTitle": "להופיע בלוח המובילים?",
+    "joinText": "חברים אחרים יראו את שם המשתמש, את התמונה ואת נקודות המשחק שלך. אפשר לשנות את דעתך בכל עת.",
+    "joinYes": "כן, אני בפנים",
+    "joinNo": "לא, תודה",
+    "appear": "הופע בלוח המובילים",
+    "boardEmpty": "אף אחד עדיין לא שיחק השבוע. היה הראשון.",
+    "boardEmptyCircle": "לאף אחד במעגל שלך אין עדיין נקודות כאן.",
+    "notInBoard": "אינך מופיע בלוח המובילים.",
+    "you": "אתה",
+    "dailyTitle": "האתגר של היום",
+    "dailyText": "5 שאלות · +15 נקודות",
+    "dailyDone": "אתגר היום הושלם. נתראה מחר!",
+    "dailyEnd": "האתגר הושלם!",
+    "seeBoard": "הצג את לוח המובילים",
+    "rank": "מקום {n}",
+    "sendLater": "אפשר לצאת: השיעור יישלח מעצמו ברגע שהחיבור יחזור.",
+    "readIn": "קרא ב“{place}”",
+    "levelStars": "כוכבים: {stars} מתוך {total}",
+    "combo(plural, param=n)": {
+      "one": "{n} ברצף!",
+      "two": "{n} ברצף!",
+      "other": "{n} ברצף!"
+    },
+    "letters": "אבגד",
+    "orderHint": "הקש על הפריטים בסדר הנכון. הקש על מקום כדי לרוקן אותו.",
+    "matchHint": "הקש על פריט בצד אחד, ואז על הפריט שמתאים לו בצד השני.",
+    "offlineTitle": "שחק במצב לא מקוון",
+    "offlineText(plural, param=n)": {
+      "one": "הורד את השיעור של הקורס הזה",
+      "two": "הורד את שני השיעורים של הקורס הזה",
+      "other": "הורד את {n} השיעורים של הקורס הזה"
+    },
+    "offlineKept": "הקורס שמור בטלפון שלך",
+    "offlineLoading": "מוריד…",
+    "offlineUpdate": "עדכן",
+    "offlineRemove": "הסר מהטלפון",
+    "offlineDone": "הקורס נשמר: אפשר לשחק בלי רשת.",
+    "offlineBanner": "לא מקוון: השיעורים שלך יישלחו ברגע שהרשת תחזור.",
+    "flightShort": "בונוס",
+    "offlineKeptShort": "שמור",
+    "offlineShort(plural, param=n)": {
+      "one": "שיעור אחד",
+      "two": "שני שיעורים",
+      "other": "{n} שיעורים"
+    },
+    "flightTitle": "פסוק בטיסה",
+    "flightText": "בונוס: תפוס את מילות הפסוק לפי הסדר",
+    "flightHint": "הקש מעל או מתחת לזואי כדי להטיס אותה, ותפוס את המילים לפי הסדר.",
+    "flightWon": "הפסוק נלמד!",
+    "flightLost": "זואי איבדה את הלבבות שלה",
+    "flightLostText": "לא נורא: הפסוק מחכה. נסה שוב!",
+    "flightAgain": "נסה שוב",
+    "flightNext": "פסוק אחר",
+    "flightDone": "סיום",
+    "journey": {
+      "title": "כיבוש כנען",
+      "subtitle": "ממצרים לכנען, פסוק אחד בכל שלב",
+      "stage": "שלב {n} מתוך {total}",
+      "places": [
+        "מצרים",
+        "הדרך החוצה ממצרים",
+        "ים סוף",
+        "אילים",
+        "רפידים",
+        "סיני",
+        "המשכן",
+        "קדש",
+        "ערבות מואב",
+        "הירדן",
+        "יריחו",
+        "כנען"
+      ],
+      "stories": [
+        "עבד במצרים, ישראל זועק, ואלוהים שומע.",
+        "בליל הפסח, יהוה מוציא את עמו.",
+        "הים נבקע: ישראל עובר ביבשה.",
+        "אחרי הצמא, שתים עשרה עינות ושבעים תמרים.",
+        "עמלק מתקיף; משה מחזיק את ידיו מורמות.",
+        "למרגלות ההר, אלוהים נותן את תורתו.",
+        "כבוד יהוה ממלא את האוהל.",
+        "עשרה מרגלים מפחדים; יהושע וכלב מאמינים.",
+        "לפני שייכנסו, משה מזכיר לישראל לאהוב את אלוהים.",
+        "הנהר נעצר לפני ארון הברית.",
+        "שבעה ימי צעידה, והחומות נופלות.",
+        "ארץ המובטחת: אלוהים קיים את כל דבריו."
+      ],
+      "won": "השלב הושלם!",
+      "finished": "נכנסת לכנען!",
+      "finishedText": "ממצרים לכנען: שמרת את שנים עשר הפסוקים של המסע.",
+      "next": "השלב הבא",
+      "map": "הצג את המפה",
+      "play": "שחק",
+      "free": "טיסה חופשית",
+      "freeText": "פסוק אקראי, רק בשביל הכיף",
+      "locked": "{place}, שלב נעול",
+      "open": "{place}, שלב למשחק",
+      "done": "{place}, שלב שהושלם",
+      "kept": "{n} מתוך {total}"
+    },
+    "flightHearts(plural, param=n)": {
+      "one": "לב אחד",
+      "two": "שני לבבות",
+      "other": "{n} לבבות"
+    }
+  },
+  "sheetImport": {
+    "title": "ייבוא מ-Excel",
+    "intro": "מלא את הימים הקודמים שלך בבת אחת: קובץ Excel, שורה אחת לכל יום. יום שכבר יש לו דוח לא יוחלף לעולם.",
+    "dateColumn": "תאריך",
+    "modelName": "תבנית-דוח",
+    "modelTitle": "קבל את התבנית",
+    "modelText": "קובץ Excel עם הפריטים שלך כעמודות. כתוב שורה אחת לכל יום: התאריך (2026-11-03 או 03/11/2026), ואחר כך המספרים שלך. משכים נרשמים בדקות.",
+    "modelButton": "הורד את התבנית",
+    "fileTitle": "בחר את הקובץ שמילאת",
+    "fileText": "קובץ xlsx. בפורמט של התבנית. שום דבר לא נשמר לפני שתאשר.",
+    "fileButton": "בחר קובץ Excel",
+    "notExcel": "הקובץ הזה אינו קובץ Excel קריא (xlsx.).",
+    "toFill(plural, param=n)": {
+      "one": "יום אחד לייבוא",
+      "two": "יומיים לייבוא",
+      "other": "{n} ימים לייבוא"
+    },
+    "nothing": "אין יום לייבוא בקובץ הזה.",
+    "alreadyFilled(plural, param=n)": {
+      "one": "יום אחד כבר מולא, נשאר כמות שהוא",
+      "two": "יומיים כבר מולאו, נשארים כמות שהם",
+      "other": "{n} ימים כבר מולאו, נשארים כמות שהם"
+    },
+    "future(plural, param=n)": {
+      "one": "שורה אחת בעתיד, התעלמות",
+      "two": "שתי שורות בעתיד, התעלמות",
+      "other": "{n} שורות בעתיד, התעלמות"
+    },
+    "badRows(plural, param=n)": {
+      "one": "שורה אחת לא קריאה (שורה {rows}): תאריך או מספר לתיקון",
+      "two": "שתי שורות לא קריאות (שורות {rows}): תאריך או מספר לתיקון",
+      "other": "{n} שורות לא קריאות (שורות {rows}): תאריך או מספר לתיקון"
+    },
+    "unknownColumns": "עמודות שלא זוהו: {columns}",
+    "run(plural, param=n)": {
+      "one": "ייבא יום אחד",
+      "two": "ייבא יומיים",
+      "other": "ייבא {n} ימים"
+    },
+    "progress": "{done} מתוך {total}…",
+    "saved(plural, param=n)": {
+      "one": "יום אחד יובא.",
+      "two": "יומיים יובאו.",
+      "other": "{n} ימים יובאו."
+    },
+    "failed(plural, param=n)": {
+      "one": "לא ניתן היה לשמור יום אחד.",
+      "two": "לא ניתן היה לשמור יומיים.",
+      "other": "לא ניתן היה לשמור {n} ימים."
+    },
+    "exportTile": "ייצוא",
+    "exportHint": "PDF, גיליון אלקטרוני, WhatsApp",
+    "importTile": "ייבוא",
+    "importHint": "מ-Excel"
+  },
+  "donation": {
+    "title": "תרומה",
+    "menuHint": "תמוך באפליקציה הזו, בסכום שתבחר",
+    "intro": "תמוך באפליקציה הזו בתרומה בסכום שתבחר. התשלום ב-Mobile Money או בכרטיס, באופן מאובטח.",
+    "amount": "סכום",
+    "other": "סכום אחר",
+    "bounds": "בין {min} ל-{max}.",
+    "give": "תרום {amount}",
+    "giveCard": "תרום {amount} בכרטיס",
+    "unavailable": "התשלום אינו זמין כרגע. נסה שוב מאוחר יותר.",
+    "waitingSlow": "עדיין ממתינים. התרומה שלך תירשם ברגע שהתשלום יגיע, גם אם תסגור את הדף הזה.",
+    "waitingCard": "הזן את פרטי הכרטיס בדף התשלום המאובטח. התרומה שלך תאושר כאן ברגע שהתשלום יתקבל.",
+    "thanksTitle": "תודה על תרומתך!",
+    "thanksText": "התרומה שלך בסך {amount} התקבלה. שהאדון ישלם לך פי מאה.",
+    "verse": "“את הנותן בשמחה אוהב אלוהים.” (קורינתים ב׳ ט׳ 7)",
+    "done": "סיום"
+  },
+  "tour": {
+    "skip": "דלג",
+    "next": "הבא",
+    "done": "הבנתי",
+    "stepOf": "{n}/{total}",
+    "replay": "הצג שוב את הסיורים במרחבים",
+    "replayText": "כל מרחב יציג את עצמו שוב",
+    "replayed": "בוצע: כל מרחב יציג את עצמו שוב בביקור הבא שלך.",
+    "spaces": {
+      "home": "בית",
+      "reports": "דוח",
+      "games": "משחקים",
+      "bible": "מקרא",
+      "you": "אני",
+      "prayer": "תפילה",
+      "hymns": "שירים",
+      "teachings": "הוראות",
+      "ministry": "השירות שלנו",
+      "events": "אירועים",
+      "donate": "תרומה",
+      "premium": "Premium",
+      "documents": "המסמכים שלנו",
+      "notifications": "התראות"
+    },
+    "steps": {
+      "homeDay": {
+        "title": "היום שלך במבט אחד",
+        "text": "הטבעת הזהובה מתמלאת עם הדוח היומי שלך. לצדה: היעדים שלך, הריטריטים, הרצף וימי השבוע שלך."
+      },
+      "homeReport": {
+        "title": "הדוח של היום",
+        "text": "התחל אותו כאן, או המשך מאיפה שהפסקת. הוא נשמר גם בלי חיבור."
+      },
+      "homeShortcuts": {
+        "title": "שירים ותפילה",
+        "text": "שירוני הקהילה והריטריטים שלך של 15 דקות במרחק הקשה אחת."
+      },
+      "homeBell": {
+        "title": "הודעות",
+        "text": "הפעמון מביא לך חדשות מהמנהיגים שלך; תג מודיע לך כשיש משהו חדש."
+      },
+      "reportsViews": {
+        "title": "היום, היסטוריה, סיכום",
+        "text": "מלא את היום שלך, הבט לאחור על ימים קודמים, ואז ראה את הדרך שלך לאורך השבוע, החודש או השנה."
+      },
+      "reportsDay": {
+        "title": "יום אחר",
+        "text": "שכחת למלא אתמול? בחר את היום בלוח השנה."
+      },
+      "reportsStopwatch": {
+        "title": "שעון העצר",
+        "text": "מדוד את זמן התפילה או הקריאה שלך: הדקות מתווספות לדוח מעצמן."
+      },
+      "reportsItems": {
+        "title": "הפריטים והיעדים שלך",
+        "text": "הוסף פריטים משלך וקבע יעד לכל אחד, בקצב שלך."
+      },
+      "reportsExport": {
+        "title": "ייצא את הדוחות שלך",
+        "text": "כ-PDF להדפסה או לשליחה, כגיליון אלקטרוני ל-Excel, או כהודעה ל-WhatsApp, לתקופה שתבחר. זו תכונה של Premium."
+      },
+      "gamesStats": {
+        "title": "ההתקדמות שלך",
+        "text": "הרצף שלך, הנקודות שלך ויעד היום; למטה, מסלול השיעורים שלך. הנקודות הן למשחק, לעולם לא מדד לאמונתך."
+      },
+      "gamesExtras": {
+        "title": "לוח מובילים, טיסה ומצב לא מקוון",
+        "text": "הצטרף ללוח המובילים אם תרצה, טוס לכנען עם \"פסוק בטיסה\", ושמור קורס כדי לשחק בלי חיבור."
+      },
+      "biblePassage": {
+        "title": "ספר ופרק",
+        "text": "הקש כאן כדי לבחור קטע, או החלק כדי להחליף פרק. הקש על פסוק כדי לסמן, לשמור או לשתף אותו."
+      },
+      "bibleVersion": {
+        "title": "התרגום",
+        "text": "החלף תרגומים, והורד אחד כדי לקרוא ולחפש בלי חיבור."
+      },
+      "bibleListen": {
+        "title": "האזן לדבר",
+        "text": "הקול של הטלפון שלך מקריא לך את הפרק, פסוק אחר פסוק."
+      },
+      "bibleMore": {
+        "title": "עוד ועוד",
+        "text": "תוכנית הקריאה שלך, השינון, הפסוקים שלי, מפתח המילים והסימנייה נמצאים כאן."
+      },
+      "youCard": {
+        "title": "הכרטיס שלך",
+        "text": "התמונה שלך, שמך ושם המשתמש שלך: אחיך ואחיותיך מוצאים אותך לפי שם המשתמש."
+      },
+      "youNumbers": {
+        "title": "ההליכה שלך",
+        "text": "הרצף שלך, הצעדים שלך והזמן שלך עם אלוהים החודש. הם שלך: אתה בוחר מה לשתף."
+      },
+      "youDiscover": {
+        "title": "גלה",
+        "text": "אירועים, השירות שלנו, הוראות קוליות ומסמכי הקהילה."
+      },
+      "youSettings": {
+        "title": "הגדרות",
+        "text": "תזכורות, מראה, שפה… ודרך לראות את הסיורים האלה שוב מתי שתרצה."
+      },
+      "prayerToday": {
+        "title": "התפילה של היום",
+        "text": "הימים שהתפללת השבוע, זמן התפילה שלך, והריטריט שיש להתחיל עכשיו."
+      },
+      "prayerReminders": {
+        "title": "התזכורות שלך",
+        "text": "בחר שעה לכל ריטריט: בוקר, צהריים, ערב ולילה."
+      },
+      "prayerRoutine": {
+        "title": "הסדר היומי שלך",
+        "text": "ארבעה ריטריטים של 15 דקות, מונחים נקודה אחר נקודה. כל אחד מוסיף את זמנו לדוח שלך."
+      },
+      "prayerTogether": {
+        "title": "התפללו יחד",
+        "text": "צור נושא תחינה והזמן אחים ואחיות לשאת אותו איתך."
+      },
+      "hymnsBook": {
+        "title": "השירון",
+        "text": "החלק את הכריכה או הקש על שמה כדי להחליף שירון. הכול עובד במצב לא מקוון."
+      },
+      "hymnsNumber": {
+        "title": "עבור למספר",
+        "text": "הקלד את המספר שהוכרז בשירות, והשיר נפתח."
+      },
+      "hymnsSearch": {
+        "title": "חיפוש",
+        "text": "מצא שיר לפי הכותרת או כמה מילים מהמילים שלו."
+      },
+      "hymnsViews": {
+        "title": "מועדפים ואחרונים",
+        "text": "הקש על הכוכב של שיר כדי לשמור אותו; השירים האחרונים ששרת מחכים לך כאן."
+      },
+      "teachingsSearch": {
+        "title": "מצא מסר",
+        "text": "לפי הכותרת, הדובר או מילה מהתיאור."
+      },
+      "teachingsFilters": {
+        "title": "סינון",
+        "text": "בחר דובר, שנה או מהדורה."
+      },
+      "teachingsCategories": {
+        "title": "נושאים",
+        "text": "עבור מנושא לנושא; \"הורדו\" שומר את המסרים שלך להאזנה במצב לא מקוון."
+      },
+      "ministryNations": {
+        "title": "האומות",
+        "text": "סובב את גלובוס האומות שבהן העבודה נוכחת, והתפלל עבור כל אחת."
+      },
+      "ministryLives": {
+        "title": "המייסד והמנהיג שלנו",
+        "text": "חייהם, התאריכים החשובים שלהם ומה שאלוהים עשה דרכם."
+      },
+      "ministryMenu": {
+        "title": "המטרה, המיסיונרים וגיבורי האמונה שלנו",
+        "text": "שלוש מטרות השירות, וחייהם של אלה ששירתו בו."
+      },
+      "eventsNext": {
+        "title": "אירועי הקהילה",
+        "text": "הבא בתור מופיע כאן: הקש עליו כדי לראות את התוכנית, להירשם, לקבל תזכורת או להוסיף אותו ליומן."
+      },
+      "donateAmounts": {
+        "title": "התרומה שלך",
+        "text": "בחר סכום או הזן סכום משלך. התמיכה שלך מקיימת את האפליקציה עבור כל הקהילה."
+      },
+      "donateMethod": {
+        "title": "אמצעי התשלום שלך",
+        "text": "Mobile Money או כרטיס, במטבע של המדינה שלך."
+      },
+      "donateGive": {
+        "title": "תרום",
+        "text": "התשלום עובר דרך דף מאובטח. \"את הנותן בשמחה אוהב אלוהים\" (קורינתים ב׳ ט׳ 7)."
+      },
+      "premiumBenefits": {
+        "title": "מה Premium מוסיף",
+        "text": "נוחות נוספת, כמו הוראות במצב לא מקוון, השנה שלך עם אלוהים או הווידג׳ט. ליבת האפליקציה נשארת חינם."
+      },
+      "premiumPlans": {
+        "title": "התוכניות",
+        "text": "בחר את המשך שמתאים לך: חודשי, חצי שנתי, שנתי או לכל החיים."
+      },
+      "documentsSearch": {
+        "title": "מצא מסמך",
+        "text": "לפי הכותרת, התיאור או הקטגוריה. הקש על מסמך כדי לפתוח אותו, על החץ כדי לשמור אותו."
+      },
+      "documentsCategories": {
+        "title": "קטגוריות",
+        "text": "עיין בספרייה נושא אחר נושא."
+      },
+      "notificationsInbox": {
+        "title": "הודעות",
+        "text": "חדשות מהמנהיגים שלך מגיעות לכאן, עם התמונות וקובצי ה-PDF שלהם."
+      }
+    }
+  }
+}

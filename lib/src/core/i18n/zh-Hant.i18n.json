@@ -1,0 +1,3545 @@
+{
+  "app": {
+    "name": "CMFI Connect",
+    "tagline": "每天一起成長。",
+    "languageName": "繁體中文",
+    "shareInvite": "下載 CMFI Connect 應用程式：{url}"
+  },
+  "common": {
+    "retry": "再試一次",
+    "cancel": "取消",
+    "save": "儲存",
+    "close": "關閉",
+    "back": "返回",
+    "soon": "即將推出",
+    "optional": "（選填）",
+    "and": "和",
+    "loading": "載入中…",
+    "done": "完成",
+    "rangeStart": "從",
+    "rangeEnd": "到"
+  },
+  "errors": {
+    "network": "沒有網路連線，請檢查網路後再試一次。",
+    "unauthorized": "你的登入已過期，請重新登入。",
+    "invalidCredentials": "手機號碼或密碼錯誤。",
+    "badRequest": "有些資料不正確。",
+    "conflict": "這個項目已經存在。",
+    "notFound": "找不到這個項目。",
+    "server": "伺服器發生問題，請稍後再試。",
+    "unknown": "發生了一點問題，請再試一次。",
+    "forbidden": "你沒有權限執行這個動作。",
+    "eventFull": "這個活動已經沒有名額了。",
+    "registrationClosed": "這個活動已截止報名。",
+    "mediaTooLarge": "這張圖片太大了（最大 8 MB）。",
+    "mediaUnsupported": "請選擇 JPEG 或 PNG 圖片。",
+    "notParticipant": "請先加入這個主題，才能計算你的宣告次數。",
+    "importunityClosed": "這個主題已關閉，不再計算宣告次數。",
+    "usernameNotFound": "沒有人使用這個使用者名稱，請檢查拼寫。",
+    "ownerCannotLeave": "這個主題是你建立的，請刪除它，而不是離開。",
+    "tooManyPeople": "你的名單已滿（最多 500 人）。",
+    "avatarInvalid": "這張照片無法使用，請選擇另一張。",
+    "reportsNotShared": "這位成員已不再分享他的報告。",
+    "invalidPhone": "無法辨識這個號碼，請加上國碼（+237…）。",
+    "providerUnavailable": "這家電信業者目前不接受這筆付款。",
+    "amountOutOfBounds": "這個金額超出業者可接受的範圍。",
+    "alreadyPaid": "你的報名已經付款了。",
+    "paymentsDisabled": "行動支付（Mobile Money）目前尚未開放。",
+    "paymentRequired": "這是收費活動：請用行動支付（Mobile Money）繳交報名費。",
+    "paidRegistration": "已付費的報名：請聯絡主辦單位以取消。",
+    "eventHasPayments": "已有成員付款：請先從管理網站退還他們的款項。",
+    "peoplePaid": "已付費報名的人數無法再更改。",
+    "cardsDisabled": "信用卡付款目前無法使用。",
+    "cardMinimum": "這個金額太小，無法刷卡：請用行動支付（Mobile Money）付款。"
+  },
+  "validation": {
+    "required": "此欄位必填",
+    "phoneRequired": "請輸入你的號碼",
+    "passwordRequired": "請輸入你的密碼",
+    "passwordTooShort": "至少 6 個字元",
+    "invalidPhone": "手機號碼無效",
+    "invalidEmail": "電子郵件地址無效",
+    "invalidCode": "只能使用字母和數字，不可有空格"
+  },
+  "welcome": {
+    "seek": {
+      "before": "先尋求",
+      "marked": "神",
+      "after": "，每一天",
+      "text": "幾秒鐘就能記下你的讀經、禱告和禁食……並看著你的進步週復一週。"
+    },
+    "worship": {
+      "before": "歌唱和",
+      "marked": "禱告",
+      "after": "，隨時隨地",
+      "text": "找到團契的詩歌，每天與弟兄姊妹一起承擔禱告事項。"
+    },
+    "community": {
+      "before": "親近你的",
+      "marked": "團契",
+      "after": "",
+      "text": "你所屬聚會的活動和公告都在同一個地方，不再錯過任何消息。"
+    },
+    "step": "第 {current} 頁，共 {total} 頁",
+    "sample": {
+      "name": "恩惠",
+      "withGod": "今天與神同在 1 小時 15 分",
+      "streakDays": "24 天",
+      "bibleReading": "讀經",
+      "chapters": "10 章",
+      "hymnNumber": "第 1 首",
+      "hymnTitle": "Donnons-Lui la gloire",
+      "hymnBook": "Chants d'édification, volume 1",
+      "hymnLines": "Alléluia, louez notre Dieu,\nLe Tout-Puissant qui a pris Son règne.",
+      "hymnChorus": "Donnons-Lui la gloire (2x)",
+      "praying": "12 人正在禱告",
+      "retreat": "青年退修會",
+      "place": "雅溫得 · 3 天",
+      "register": "報名",
+      "announcement": "公告",
+      "notice": "主日崇拜早上 9 點開始。"
+    },
+    "next": "繼續",
+    "skip": "略過",
+    "createAccount": "建立我的帳號",
+    "haveAccount": "我已經有帳號"
+  },
+  "auth": {
+    "phone": "手機號碼",
+    "dialCode": "國碼：{code}",
+    "password": "密碼",
+    "showPassword": "顯示密碼",
+    "hidePassword": "隱藏密碼",
+    "login": {
+      "title": "歡迎回來",
+      "subtitle": "登入後，繼續你與神和團契同行的旅程。",
+      "welcomeBack": "很高興見到你！",
+      "submit": "登入",
+      "noAccount": "還沒有帳號嗎？",
+      "createAccount": "建立帳號"
+    },
+    "register": {
+      "step": "{current} / {total}",
+      "title": "建立你的帳號",
+      "subtitle": "你將用手機號碼登入。",
+      "firstName": "名字",
+      "lastName": "姓氏",
+      "passwordHelp": "至少 6 個字元",
+      "email": "電子郵件",
+      "submit": "繼續",
+      "haveAccount": "已經有帳號了嗎？",
+      "login": "登入",
+      "alreadyUsed": "這個手機號碼或電子郵件已經有帳號了，請直接登入。",
+      "emailHint": "you@example.com"
+    },
+    "church": {
+      "title": "你的教會",
+      "subtitle": "這能幫助你的帶領人找到你，之後也可以更改。",
+      "editTitle": "我的個人資料",
+      "editSubtitle": "更新你的姓名、教會和聚會點。",
+      "country": "國家",
+      "countryHint": "選擇你的國家",
+      "city": "城市",
+      "cityHint": "雅溫得",
+      "church": "教會",
+      "churchHint": "你的教會名稱",
+      "assembly": "聚會點",
+      "assemblyHint": "你的聚會點名稱",
+      "info": "搬家了或換了聚會點嗎？你可以在個人資料中更新所有資料。",
+      "submit": "完成",
+      "skip": "略過這一步",
+      "saved": "個人資料已儲存"
+    },
+    "forgot": {
+      "link": "忘記密碼了嗎？",
+      "title": "忘記密碼",
+      "phoneText": "輸入你的號碼，我們會傳簡訊給你驗證碼，讓你設定新密碼。",
+      "sendCode": "取得驗證碼",
+      "codeTitle": "輸入驗證碼",
+      "codeText": "我們已傳送 6 位數驗證碼到 {phone}。",
+      "code": "簡訊收到的驗證碼",
+      "codeInvalid": "驗證碼是 6 位數",
+      "verify": "驗證",
+      "resend": "重新傳送驗證碼",
+      "resendIn": "{seconds} 秒後可重新傳送",
+      "changeNumber": "更換號碼",
+      "passwordTitle": "新密碼",
+      "passwordText": "為你的帳號設定新密碼。",
+      "submit": "儲存並登入",
+      "done": "密碼已更改，歡迎回來！",
+      "remembered": "想起來了嗎？",
+      "invalidCode": "驗證碼不正確。",
+      "expired": "驗證碼已過期，請重新取得。",
+      "tooManyRequests": "嘗試次數太多，請稍後再試。",
+      "unavailable": "目前無法重設密碼。",
+      "noAccount": "沒有帳號使用這個號碼。",
+      "adminText": "請向你所屬聚會的帶領人或 CMFI Connect 團隊索取臨時密碼。",
+      "adminNext": "用你的號碼和這個密碼登入：應用程式會馬上請你設定新密碼。",
+      "writeTeam": "寫信給團隊",
+      "mailSubject": "忘記密碼"
+    },
+    "biometric": {
+      "faceId": "Face ID",
+      "touchId": "Touch ID",
+      "fingerprint": "你的指紋",
+      "face": "你的臉部",
+      "signIn": "使用{method}登入",
+      "askTitle": "要使用{method}登入嗎？",
+      "askText": "下次不用再輸入密碼：密碼會安全地保存在你手機的保險庫中。",
+      "enable": "開啟",
+      "later": "稍後",
+      "reason": "登入 CMFI Connect",
+      "enableReason": "開啟 CMFI Connect 快速登入",
+      "changed": "你的密碼已更改：請用密碼登入，然後再次開啟{method}。",
+      "settings": "使用{method}登入",
+      "settingsText": "不用輸入密碼",
+      "passwordTitle": "你的密碼",
+      "passwordLabel": "密碼",
+      "confirm": "確認",
+      "enabled": "已開啟使用{method}登入"
+    },
+    "social": {
+      "or": "或",
+      "orWith": "或使用以下方式繼續",
+      "continueWith": "使用 {provider} 繼續",
+      "unavailable": "目前無法使用 Google 或 Apple 登入。",
+      "failed": "登入沒有成功，請再試一次。",
+      "expired": "登入已逾時，請重新用 Google 或 Apple 開始。",
+      "completeTitle": "最後一步",
+      "completeText": "你的 {provider} 帳號已驗證。請填寫你的姓名，號碼為選填。",
+      "create": "建立我的帳號",
+      "phoneTakenTitle": "這個號碼已經有帳號了",
+      "phoneTakenText": "輸入它的密碼來連結：之後你就能用 {provider} 或密碼登入。",
+      "link": "連結並登入",
+      "identityTaken": "這個 {provider} 帳號已連結到另一個 CMFI Connect 帳號。"
+    },
+    "change": {
+      "title": "密碼",
+      "text": "為你的帳號設定新密碼。",
+      "setTitle": "建立密碼",
+      "setText": "你的帳號是用 Google 或 Apple 登入。設定密碼後，也能用號碼登入。",
+      "forcedTitle": "設定你的密碼",
+      "forcedText": "你是用臨時密碼登入的。請設定只有你知道的新密碼，才能繼續。",
+      "current": "目前的密碼",
+      "newPassword": "新密碼",
+      "again": "再次輸入新密碼",
+      "mismatch": "兩次輸入的密碼不一致。",
+      "same": "請設定與目前不同的密碼。",
+      "submit": "儲存",
+      "done": "密碼已儲存。",
+      "wrongCurrent": "目前的密碼不正確。"
+    }
+  },
+  "countries": {
+    "dialCodeTitle": "國碼",
+    "title": "你的國家",
+    "search": "搜尋國家或國碼",
+    "none": "沒有符合的國家",
+    "change": "更改國家"
+  },
+  "nav": {
+    "home": "首頁",
+    "reports": "報告",
+    "hymns": "詩歌",
+    "prayer": "禱告",
+    "bible": "聖經",
+    "games": "遊戲",
+    "menu": "我"
+  },
+  "home": {
+    "greeting": "{name}，你好",
+    "greetingNoName": "你好",
+    "progress": "{filled} / {total}",
+    "progressLabel": "個項目已填寫",
+    "goals": "個目標",
+    "weekTitle": "你的一週",
+    "community": "現在在 CMFI",
+    "eventsTitle": "活動",
+    "hymnsTitle": "詩歌",
+    "hymnsOpen": "打開詩歌本",
+    "continueMyReport": "繼續填寫我的報告",
+    "startMyReport": "開始填寫我的報告",
+    "items": "個項目",
+    "goalsTitle": "目標",
+    "retreatsTitle": "退修",
+    "retreatsValue": "{n} / 4",
+    "streakTitle": "連續天數",
+    "resume": "從上次中斷的地方繼續",
+    "hymnNumber": "詩歌第 {number} 首",
+    "seeAll": "查看全部",
+    "retreatsDone": "今天的 4 次退修都完成了",
+    "days(plural, param=n)": {
+      "other": "{n} 天"
+    },
+    "hideNumbers": "隱藏我的數字",
+    "showNumbers": "顯示我的數字",
+    "numbersHidden": "已隱藏",
+    "daysShort": "{n} 天",
+    "prayTogether": "一起禱告",
+    "invitedBy": "{name} 邀請你一起禱告",
+    "soulsTitle": "需要再次聯絡的靈魂",
+    "listenTitle": "教導",
+    "soulsText(plural, param=n)": {
+      "other": "今天 {n} 人"
+    },
+    "timeToday": "今天與神同在 {time}",
+    "timeTodayNone": "今天還沒有記錄與神同在的時間",
+    "timeSpoken": "與神同在：{time}"
+  },
+  "reports": {
+    "title": "每日報告",
+    "myItems": "我的項目",
+    "tabs": {
+      "today": "今天",
+      "history": "紀錄",
+      "summary": "總覽"
+    },
+    "pickDay": "選擇日期",
+    "filled": "已填寫 {filled} / {total}",
+    "statusSaved": "已儲存",
+    "statusModified": "尚未儲存",
+    "standard": "標準項目",
+    "personal": "我的項目",
+    "createItem": "建立項目",
+    "add": "新增{label}",
+    "note": "今日筆記",
+    "noteHint": "一節經文、一件讓你感恩的事……",
+    "save": "儲存今天",
+    "saved": "今天已儲存",
+    "measure": {
+      "quantity": "{unit}",
+      "duration": "時間長度",
+      "both": "{unit}和時間長度",
+      "quantityNoUnit": "數量",
+      "bothNoUnit": "數量和時間長度"
+    },
+    "times(plural, param=n)": {
+      "other": "{n} 次"
+    },
+    "sheet": {
+      "quantity": "數量",
+      "duration": "時間長度",
+      "minus1": "− 1 分鐘",
+      "plus1": "+ 1 分鐘",
+      "removeMinute": "減少一分鐘",
+      "addMinute": "增加一分鐘",
+      "holdToRepeat": "按住可加速",
+      "decrease": "減少",
+      "increase": "增加",
+      "clear": "清除",
+      "validate": "完成"
+    },
+    "history": {
+      "daysFilled": "{total} 天中填寫了 {filled} 天",
+      "legendFilled": "已填寫",
+      "legendMissing": "沒有報告",
+      "none": "沒有報告",
+      "fill": "填寫",
+      "inProgress": "進行中",
+      "previousMonth": "上個月",
+      "nextMonth": "下個月",
+      "today": "今天"
+    },
+    "summary": {
+      "week": "週",
+      "month": "月",
+      "year": "年",
+      "range": "從 {from} 到 {to}",
+      "regularity": "規律度",
+      "daysFilled": "天已填寫",
+      "missingDays(plural, param=n)": {
+        "other": "{n} 天沒有報告：{days}"
+      },
+      "missingCount(plural, param=n)": {
+        "other": "{n} 天沒有報告"
+      },
+      "noMissing": "沒有漏掉任何一天，太棒了！",
+      "perDay": "每個填寫的日子 {value}",
+      "days(plural, param=n)": {
+        "other": "{n} 天"
+      },
+      "notFilled": "尚未填寫",
+      "barsCaption": "每日 · 最高值：{max}",
+      "barsCaptionMonthly": "每月 · 最高值：{max}",
+      "empty": "這段期間沒有報告。",
+      "goalDays(plural, param=n)": {
+        "other": "{total} 天中有 {n} 天達成目標"
+      },
+      "share": "分享這份總覽",
+      "goals": "目標",
+      "goalsAverage": "你的目標平均完成度",
+      "goalsHint": "每一天都算，空白的日子也算。今天填寫後才會計入。",
+      "evolution": "你的目標進展",
+      "evolutionHint": "最近 12 週，週復一週。",
+      "premiumYear": "年度總覽和目標進展屬於 Premium 功能。",
+      "time": {
+        "title": "與神同在的時間",
+        "perDay": "平均每天 {time}",
+        "none": "這段期間沒有記錄時間。"
+      }
+    },
+    "noItems": "目前沒有可填寫的項目。",
+    "statusPending": "尚未送出",
+    "savedOffline": "沒有網路：今天的內容已保存在你的手機上，會盡快送出。",
+    "pendingBanner(plural, param=n)": {
+      "other": "{n} 天的報告正等待網路連線以送出"
+    },
+    "export": "匯出我的報告",
+    "goal": "目標：{value}",
+    "goalReached": "已達成目標",
+    "dayGoals": "今日目標",
+    "goalsReached": "已達成：{reached} / {total}",
+    "standardItems": {
+      "lb": "讀經",
+      "ps": "個人禱告",
+      "rdqad": "默想",
+      "pg": "團體禱告",
+      "llc": "閱讀基督教書籍",
+      "jc": "完全禁食",
+      "jp": "部分禁食",
+      "dimes": "十一奉獻",
+      "off": "奉獻"
+    },
+    "units": {
+      "chapters": {
+        "name": "章數",
+        "label": "章",
+        "symbol": "章",
+        "count(plural, param=n)": {
+          "other": "{value} 章"
+        }
+      },
+      "times": {
+        "name": "次數",
+        "label": "次",
+        "symbol": "次",
+        "count(plural, param=n)": {
+          "other": "{value} 次"
+        }
+      },
+      "pages": {
+        "name": "頁數",
+        "label": "頁",
+        "symbol": "頁",
+        "count(plural, param=n)": {
+          "other": "{value} 頁"
+        }
+      },
+      "percent": {
+        "name": "百分比",
+        "label": "百分比",
+        "symbol": "%",
+        "count": "{value}%"
+      }
+    },
+    "timer": {
+      "start": "開始計時",
+      "running": "計時中",
+      "startEnd": "開始 – 結束",
+      "from": "開始時間",
+      "to": "結束時間",
+      "span": "從 {from} 到 {to}",
+      "pause": "暫停",
+      "resume": "繼續",
+      "finish": "結束",
+      "discard": "取消計時",
+      "paused": "已暫停",
+      "added": "已將 {time} 加入「{item}」",
+      "noItem": "計時已停止，但這個項目已不在你的報告中。",
+      "replaceTitle": "要取代目前的計時嗎？",
+      "replaceText": "「{item}」已有一個計時正在進行，它將停止且不會被計入。",
+      "replace": "取代",
+      "channel": "進行中的計時",
+      "ongoingBody": "點一下即可暫停或結束",
+      "pickButton": "開始計時",
+      "pickTitle": "你想計算哪個項目的時間？",
+      "pickHint": "結束時，分鐘數會自動加到今天的報告中。",
+      "pickEmpty": "你的報告中沒有以時間計算的項目。",
+      "todayMinutes": "今天 {time}",
+      "notYet": "今天還沒有"
+    }
+  },
+  "reminder": {
+    "comeback": {
+      "channel": "溫和提醒",
+      "day3Title": "主在等你",
+      "day3Body": "說說你今天的情況好嗎？只填一個項目也可以。",
+      "day7Title": "已經一週了",
+      "day7Body": "想回來就回來，隨時隨地都可以。",
+      "day21Title": "你的位置還在這裡",
+      "day21Body": "你的報告在等你，不需要補任何東西。",
+      "setting": "如果我停了幾天，請提醒我",
+      "settingText": "最多 3 則簡短訊息，之後就不再打擾"
+    },
+    "title": "你的每日報告",
+    "body": "花一分鐘，在一天結束前記下你的讀經、禱告……",
+    "channel": "報告提醒",
+    "settings": "晚間提醒",
+    "off": "關閉",
+    "switchLabel": "提醒我填寫今天的報告",
+    "switchHint": "只在當天尚未填寫時提醒。",
+    "time": "提醒時間",
+    "offerTitle": "每天晚上提醒你嗎？",
+    "offerText": "如果你還沒填寫今天的報告，應用程式會在你選擇的時間提醒你；已經填寫就不會打擾。",
+    "offerAccept": "開啟提醒",
+    "offerLater": "稍後",
+    "enabled": "已設定在 {time} 提醒",
+    "denied": "CMFI Connect 的通知已被封鎖，請到手機設定中允許。"
+  },
+  "export": {
+    "title": "匯出",
+    "period": "期間",
+    "thisWeek": "本週",
+    "lastWeek": "上週",
+    "thisMonth": "本月",
+    "lastMonth": "上個月",
+    "thisYear": "今年",
+    "custom": "其他日期",
+    "customPick": "選擇日期",
+    "format": "格式",
+    "pdf": "PDF",
+    "pdfHint": "可傳送或列印的文件",
+    "csv": "試算表",
+    "csvHint": "可用於 Excel 或 Google 試算表的 CSV 檔案",
+    "text": "訊息",
+    "textHint": "可貼到 WhatsApp 的摘要",
+    "button": "匯出",
+    "shareButton": "分享",
+    "preview(plural, param=filled)": {
+      "other": "{total} 天中填寫了 {filled} 天 · {items}"
+    },
+    "previewItems(plural, param=n)": {
+      "other": "{n} 個項目"
+    },
+    "empty": "這段期間沒有報告。",
+    "tooLong": "最多只能選擇 366 天。",
+    "fileName": "每日報告",
+    "subject": "我的每日報告，{period}",
+    "doc": {
+      "title": "每日報告",
+      "regularity": "規律度",
+      "daysFilled(plural, param=filled)": {
+        "other": "{total} 天中填寫了 {filled} 天"
+      },
+      "totals": "期間總計",
+      "item": "項目",
+      "total": "總計",
+      "days": "天數",
+      "average": "平均 / 填寫日",
+      "goal": "已達成目標",
+      "detail": "逐日明細",
+      "date": "日期",
+      "values": "填寫內容",
+      "note": "筆記",
+      "noReport": "沒有報告",
+      "generated": "於 {date} 由 CMFI Connect 產生",
+      "page": "第 {n} 頁 / 共 {total} 頁",
+      "filledColumn": "報告",
+      "yes": "是",
+      "no": "否",
+      "sentFrom": "由 CMFI Connect 傳送"
+    }
+  },
+  "items": {
+    "title": "我的項目",
+    "standardSection": "標準項目 · 人人適用",
+    "personalSection": "我的個人項目",
+    "emptyPersonal": "你還沒有任何個人項目。",
+    "archive": "封存",
+    "archiveTitle": "要封存 {code} 嗎？",
+    "archiveText": "它不會再出現在你的報告中，但數據仍會保留在你的紀錄裡。",
+    "archived": "{code} 已封存",
+    "create": "建立項目",
+    "footnote": "已封存的項目不會再出現在你的報告中，但數據仍會保留在你的紀錄裡。",
+    "measure": {
+      "quantity": "數量 · {unit}",
+      "quantityNoUnit": "數量",
+      "duration": "時間長度",
+      "both": "數量（{unit}）和時間長度",
+      "bothNoUnit": "數量和時間長度"
+    },
+    "goalAdd": "新增目標",
+    "goal": "目標：每天 {value}",
+    "goalTitle": "每日目標",
+    "goalHint": "你每天想達到的目標。它只保存在你的手機上。",
+    "goalRemove": "移除",
+    "goalSaved": "目標已儲存",
+    "goalRemoved": "目標已移除",
+    "edit": "編輯 {code}",
+    "limit": {
+      "title": "升級 Premium 可建立更多項目",
+      "text(plural, param=n)": {
+        "other": "沒有 Premium 時，你最多可建立 {n} 個個人項目。你現有的項目都會保留，封存一個項目就能空出一個名額。升級 Premium 後，可以無限建立，追蹤你與神同行中每一件重要的事。"
+      },
+      "discover": "認識 Premium",
+      "later": "現在不要",
+      "count": "{used} / {limit}",
+      "countLabel": "個人項目：{used} / {limit}"
+    }
+  },
+  "newItem": {
+    "title": "新項目",
+    "code": "代碼",
+    "label": "名稱",
+    "help": "只能用字母和數字，最多 20 個字元。標準項目的代碼（LB、PS……）不能使用。",
+    "measures": "你要衡量什麼",
+    "quantity": "數量",
+    "quantityHint": "章數、頁數、人數……",
+    "unit": "顯示在數字後面的單位",
+    "unitHint": "人",
+    "duration": "時間長度",
+    "durationHint": "以小時和分鐘計算",
+    "noMeasure": "請至少選擇一種衡量方式：數量、時間長度，或兩者皆選。",
+    "preview": "在你的報告中的預覽",
+    "previewCode": "代碼",
+    "previewLabel": "項目名稱",
+    "submit": "建立項目",
+    "created": "{code} 已建立。",
+    "codeTaken": "這個代碼已被使用，可能是標準項目或你的其他項目（包括已封存的）。",
+    "codeHint": "EVG",
+    "labelHint": "傳福音",
+    "editTitle": "編輯項目",
+    "save": "儲存",
+    "saved": "{code} 已更新。",
+    "measuresKept": "衡量的內容不能更改：已填寫的日子會保留原樣。"
+  },
+  "more": {
+    "title": "更多",
+    "editProfile": "編輯我的個人資料",
+    "community": "團契",
+    "events": "活動",
+    "reports": "每日報告",
+    "myItems": "我的項目",
+    "app": "應用程式",
+    "language": "語言",
+    "appearance": "外觀",
+    "themeSystem": "自動",
+    "themeSystemHint": "自動模式會跟隨你手機的淺色或深色設定。",
+    "themeLight": "淺色",
+    "themeDark": "深色",
+    "logout": "登出",
+    "account": "帳號",
+    "languageTitle": "應用程式語言",
+    "completeProfile": "新增你的姓名",
+    "accompaniment": "屬靈陪伴",
+    "exportReport": "匯出我的報告",
+    "logoutPendingTitle": "尚未送出的日子",
+    "logoutPendingText(plural, param=n)": {
+      "other": "有 {n} 天在沒有網路時儲存的內容還沒有送出。如果現在登出，這些內容將會遺失。"
+    },
+    "logoutAnyway": "登出",
+    "admin": "管理",
+    "staff": "團隊與角色",
+    "manageEvents": "管理活動",
+    "manageDocuments": "管理文件",
+    "disciples": "我的門徒",
+    "version": "版本 {version}",
+    "copyright": "© {year} Christian Missionary Fellowship International。保留所有權利。"
+  },
+  "authorities": {
+    "title": "我的屬靈領袖",
+    "intro": "在信仰上與你同行的人：你的門徒訓練導師和其他領袖。",
+    "discipleMaker": "門徒訓練導師",
+    "discipleMakerOf": "門徒訓練導師：{name}",
+    "noDiscipleMaker": "還沒有門徒訓練導師",
+    "others": "其他領袖",
+    "empty": "你還沒有新增任何人。",
+    "add": "新增領袖",
+    "remove": "移除",
+    "removeTitle": "要移除 {name} 嗎？",
+    "removeText": "{name} 將不再出現在你的屬靈領袖名單中。",
+    "removed": "{name} 已不在你的名單中。",
+    "count(plural, param=n)": {
+      "zero": "還沒有人",
+      "other": "{n} 人"
+    },
+    "form": {
+      "title": "新領袖",
+      "emailHint": "name@example.com",
+      "isDiscipleMaker": "這是我的門徒訓練導師",
+      "isDiscipleMakerHelp": "親自指導你的人，你只能有一位。",
+      "discipleMakerTaken": "{name} 已經是你的門徒訓練導師。若要選擇別人，請先將他從名單中移除。",
+      "submit": "新增",
+      "added": "{name} 現在是你的領袖之一。",
+      "searchLabel": "對方的使用者名稱",
+      "searchHint": "使用者名稱",
+      "search": "搜尋",
+      "searchHelp": "如果對方有使用 CMFI Connect，可用使用者名稱找到他。他會收到你的邀請，接受後就會顯示他的聯絡資料。",
+      "notFound": "沒有人使用 @{username} 這個使用者名稱。",
+      "invite": "邀請他加入 CMFI Connect",
+      "inviteText": "你好！我用 CMFI Connect 記錄我與神同行的歷程，希望你能陪伴我。請安裝這個應用程式、建立帳號，然後把你的使用者名稱傳給我，我就可以新增你。",
+      "inviteMine": "我的使用者名稱：@{username}",
+      "manual": "不在應用程式上嗎？手動輸入他的資料",
+      "backToSearch": "改用使用者名稱搜尋",
+      "request": "送出邀請",
+      "requested": "已向 {name} 送出邀請。",
+      "alreadyAdded": "這個人已經是你的屬靈領袖了。",
+      "makerExists": "你已經有門徒訓練導師了。",
+      "yourself": "這是你自己的使用者名稱。",
+      "sharingHelp": "{name} 將能看到你的報告：已填寫的項目、你的規律度和百分比，但看不到你的筆記。你可以在他的卡片上停止分享。"
+    },
+    "statusPending": "等待中",
+    "statusDeclined": "已婉拒",
+    "pendingHelp": "{name} 接受後，就會顯示他的聯絡資料。",
+    "requests": "邀請",
+    "requestDiscipleMaker": "請你當他的門徒訓練導師",
+    "requestAuthority": "請你陪伴他",
+    "accept": "接受",
+    "decline": "婉拒",
+    "acceptedRequest": "你現在陪伴著 {name}。",
+    "declinedRequest": "已婉拒 {name} 的邀請。",
+    "requestsCount(plural, param=n)": {
+      "other": "{n} 個待查看的邀請"
+    },
+    "sharing": {
+      "title": "分享我的報告",
+      "help": "{name} 能看到你的報告：已填寫的項目、你的規律度和百分比，但看不到你的筆記。",
+      "on": "你的報告已與 {name} 分享。",
+      "off": "{name} 已看不到你的報告。"
+    },
+    "makeMaker": "設為我的門徒訓練導師",
+    "makeMakerTitle": "要把 {name} 設為你的門徒訓練導師嗎？",
+    "makeMakerText": "{name} 會收到通知。",
+    "makeMakerTextFormer": "{name} 會收到通知。{former} 仍會留在你的屬靈領袖中。",
+    "madeMaker": "{name} 現在是你的門徒訓練導師。"
+  },
+  "members": {
+    "username": "使用者名稱",
+    "usernameHint": "名.姓",
+    "usernameHelp": "其他成員會用它來找到你。",
+    "usernameChecking": "檢查中…",
+    "usernameFree": "@{username} 可以使用",
+    "usernameCurrent": "這是你目前的使用者名稱",
+    "usernameTaken": "這個使用者名稱已被使用。",
+    "usernameInvalid": "3 到 30 個字元：可用字母、數字、「.」和「_」，開頭和結尾不能是符號。",
+    "usernameReserved": "這個使用者名稱已被保留。",
+    "usernameSaved": "使用者名稱已儲存：@{username}",
+    "deleteAccount": {
+      "button": "刪除我的帳號",
+      "title": "刪除我的帳號",
+      "intro": "此操作無法復原。你的帳號和所有相關資料都將被刪除：",
+      "itemProfile": "你的個人資料、照片、使用者名稱和密碼",
+      "itemReports": "你所有的報告、項目和目標",
+      "itemAuthorities": "你的屬靈領袖和你收到的邀請",
+      "itemEvents": "你的活動報名",
+      "itemPrayer": "你的禱告名單、退修和迫切禱告主題",
+      "kept": "你以管理員身分發佈的活動、消息、照片和禱告主題會繼續留給團契，但不會顯示你的名字。",
+      "passwordHelp": "用來確認是你本人。",
+      "confirm": "永久刪除",
+      "done": "你的帳號已刪除。願神祝福你！",
+      "wrongPassword": "密碼錯誤。",
+      "lastSuperadmin": "你是唯一的超級管理員：刪除帳號前，請先把這個角色交給別人。",
+      "socialHelp": "你的帳號是用 Google 或 Apple 登入：由它確認刪除，不需要密碼。",
+      "socialMissing": "請重新用 Google 或 Apple 登入，然後再試一次。"
+    }
+  },
+  "admin": {
+    "title": "團隊與角色",
+    "intro": "管理員負責管理整個團契共用的內容。只有超級管理員可以授予或收回角色。",
+    "roleUser": "成員",
+    "roleAdmin": "管理員",
+    "roleSuperadmin": "超級管理員",
+    "giveRole": "授予角色",
+    "you": "你",
+    "roleFor": "@{username} 的角色",
+    "roleChanged": "@{username}：{role}",
+    "memberUsername": "成員的使用者名稱",
+    "empty": "還沒有管理員。"
+  },
+  "hymns": {
+    "searchHint": "編號、標題或歌詞",
+    "openNumber": "前往編號",
+    "tabs": {
+      "all": "全部",
+      "favorites": "我的最愛",
+      "recent": "最近"
+    },
+    "chooseBook": "選擇詩歌本",
+    "count(plural, param=n)": {
+      "other": "{n} 首詩歌"
+    },
+    "number": "第 {number} 首",
+    "emptyFavorites": "點詩歌上的星星，就能在這裡找到它。",
+    "emptyRecent": "你打開過的詩歌會顯示在這裡。",
+    "noResult": "沒有符合「{query}」的詩歌。",
+    "otherBooks": "在其他詩歌本中",
+    "upToDate": "詩歌本已是最新版本。",
+    "updated": "詩歌本已更新。",
+    "chorus": "副歌",
+    "chorusNumber": "副歌 {label}",
+    "verse": "第 {label} 節",
+    "times": "×{n}",
+    "loadFailed": "無法打開詩歌本。",
+    "reader": {
+      "smaller": "縮小文字",
+      "larger": "放大文字",
+      "display": "顯示",
+      "textSize": "文字大小",
+      "typeface": "字體",
+      "typefaceAuto": "自動",
+      "typefaceSans": "現代",
+      "typefaceSerif": "經典",
+      "typefaceAutoHelp": "文字較大時使用經典字體",
+      "background": "背景",
+      "themeAuto": "自動",
+      "themeLight": "淺色",
+      "themeSepia": "懷舊褐",
+      "themeDark": "深色",
+      "repeatChorus": "每一節後重複副歌",
+      "keepScreenOn": "保持螢幕開啟",
+      "addFavorite": "加入我的最愛",
+      "removeFavorite": "從我的最愛移除",
+      "favoriteAdded": "已加入我的最愛",
+      "favoriteRemoved": "已從我的最愛移除",
+      "more": "更多選項",
+      "copy": "複製歌詞",
+      "copied": "歌詞已複製",
+      "project": "投影模式",
+      "pinchHint": "用兩指在螢幕上縮放，可放大或縮小文字。",
+      "notFound": "詩歌本中已沒有這首詩歌。",
+      "share": "分享歌詞",
+      "shareLines": "分享節錄",
+      "themeBook": "書本",
+      "previous": "上一首詩歌",
+      "next": "下一首詩歌"
+    },
+    "projection": {
+      "exit": "離開投影模式",
+      "previous": "上一段",
+      "next": "下一段",
+      "position": "{current} / {total}",
+      "hint": "點右側前進，點左側返回。"
+    },
+    "pad": {
+      "title": "前往詩歌",
+      "open": "打開",
+      "erase": "刪除",
+      "notFound": "這本詩歌本中沒有第 {number} 首",
+      "placeholder": "輸入編號"
+    },
+    "changeBook": "更換詩歌本",
+    "random": "隨機",
+    "lyrics": {
+      "hint": "點一行歌詞即可加入",
+      "chosen(plural, param=n)": {
+        "other": "已選 {n} 行"
+      },
+      "share": "分享",
+      "clear": "清除選取",
+      "image": "圖片",
+      "text": "文字",
+      "color": "卡片顏色",
+      "save": "儲存",
+      "saved": "圖片已儲存到你的相簿",
+      "saveDenied": "請允許存取你的相簿，才能儲存圖片。",
+      "saveFailed": "無法儲存圖片。",
+      "shareImage": "分享圖片",
+      "shareText": "分享文字",
+      "copy": "複製",
+      "reference": "— 詩歌第 {number} 首，{title}"
+    }
+  },
+  "comingSoon": {
+    "badge": "即將推出",
+    "backHome": "回到首頁"
+  },
+  "events": {
+    "title": "活動",
+    "featured": "精選",
+    "upcoming": "即將舉行",
+    "past": "過往活動",
+    "emptyTitle": "目前沒有即將舉行的活動",
+    "emptyText": "整個團契的大會和聚會會顯示在這裡，並附上程序表。",
+    "manage": "管理活動",
+    "next": "下一個活動",
+    "seeAll": "所有活動",
+    "homeText": "團契的聚會、程序表和最新消息。",
+    "today": "今天",
+    "tomorrow": "明天",
+    "inDays(plural, param=n)": {
+      "other": "{n} 天後"
+    },
+    "daysLeft(plural, param=n)": {
+      "other": "{n} 天"
+    },
+    "onNow": "進行中",
+    "over": "已結束",
+    "cancelled": "已取消",
+    "draft": "草稿",
+    "registered": "已報名",
+    "stateOpen": "報名中",
+    "stateClosed": "已截止報名",
+    "stateFull": "已額滿",
+    "registrations(plural, param=n)": {
+      "zero": "成為第一位報名的人",
+      "other": "已有 {count} 人報名"
+    },
+    "people(plural, param=n)": {
+      "other": "{count} 人"
+    },
+    "placesLeft(plural, param=n)": {
+      "zero": "已無名額",
+      "other": "剩 {count} 個名額"
+    },
+    "oneDay": "從 {start} 到 {end}",
+    "severalDays": "{startDay} {start} 開始，{endDay} {end} 結束",
+    "venueTime": "{place}當地時間",
+    "addToCalendar": "加入行事曆",
+    "share": "分享",
+    "directions": "路線",
+    "viewPoster": "查看海報",
+    "tabs": {
+      "program": "程序表",
+      "news": "消息",
+      "info": "資訊",
+      "photos": "照片"
+    },
+    "noProgram": "程序表即將公布。",
+    "noNews": "這個活動還沒有消息。",
+    "pinned": "已置頂",
+    "now": "正在進行",
+    "hymn": "詩歌第 {number} 首",
+    "about": "簡介",
+    "fees": "費用",
+    "deadline": "報名至 {date}",
+    "contact": "聯絡人",
+    "call": "打電話給 {name}",
+    "otherEditions": "其他屆次",
+    "cancelledBanner": "這個活動已取消。",
+    "calendarFailed": "無法打開手機的行事曆。",
+    "linkFailed": "無法打開這個連結。",
+    "shareText": "{title}\n{dates} · {place}\n請在 CMFI Connect 應用程式中報名。",
+    "full": "這個活動已經沒有名額了。",
+    "closed": "這個活動已截止報名。",
+    "register": {
+      "cta": "我要參加",
+      "title": "我要參加",
+      "people": "你們一共幾位？",
+      "peopleHint": "包括你自己，以及你的家人或團體。",
+      "less": "減少一人",
+      "more": "增加一人",
+      "lodging": "我需要住宿",
+      "lodgingHint": "主辦單位會安排床位。",
+      "departure": "出發城市",
+      "departureHint": "例如：杜阿拉",
+      "confirm": "確認我的報名",
+      "update": "更新",
+      "cancel": "取消我的報名",
+      "done": "完成，你已報名！我們會在前一天提醒你。",
+      "updated": "你的報名資料已是最新。",
+      "cancelled": "你的報名已取消。",
+      "edit": "修改",
+      "youAre": "你已報名",
+      "cancelTitle": "要取消你的報名嗎？",
+      "cancelText": "你的名額會讓給別人。",
+      "keep": "保留我的名額",
+      "lodgingShort": "住宿",
+      "youAreHint": "我們等著你！"
+    },
+    "reminder": {
+      "channel": "活動提醒",
+      "tomorrow": "明天：{title}",
+      "soon": "1 小時後：{title}"
+    },
+    "admin": {
+      "title": "管理活動",
+      "create": "建立活動",
+      "edit": "編輯活動",
+      "empty": "還沒有活動，建立第一個吧！",
+      "poster": "海報",
+      "posterAdd": "選擇海報",
+      "posterChange": "更換海報",
+      "posterRemove": "移除海報",
+      "posterHint": "建議使用直式 4:5（1080 × 1350），JPEG 或 PNG。",
+      "uploading": "正在傳送圖片…",
+      "general": "活動",
+      "titleField": "標題",
+      "titleHint": "例如：2026 年度大會",
+      "titleRequired": "請為活動填寫標題。",
+      "theme": "主題",
+      "themeHint": "例如：靠聖靈行事",
+      "verse": "主題經文",
+      "description": "簡介",
+      "when": "日期",
+      "starts": "開始",
+      "ends": "結束",
+      "endsBeforeStart": "結束時間必須晚於開始時間。",
+      "timeZone": "場地當地時間（{zone}）。",
+      "where": "地點",
+      "venue": "場地",
+      "venueHint": "例如：姆沃利耶會議中心",
+      "address": "地址",
+      "city": "城市",
+      "country": "國家",
+      "mapsUrl": "Google 地圖連結",
+      "registration": "報名",
+      "registrationOpen": "開放報名",
+      "deadline": "截止日期",
+      "noDeadline": "沒有截止日期",
+      "capacity": "名額",
+      "capacityHint": "留空：不限名額",
+      "asksLodging": "詢問誰需要住宿",
+      "asksDeparture": "詢問出發城市",
+      "fees": "費用",
+      "feesHint": "例如：免費入場。餐費：每天 2,000 FCFA。",
+      "contact": "聯絡人",
+      "contactName": "聯絡人姓名",
+      "contactPhone": "聯絡人電話",
+      "visibility": "可見範圍",
+      "statusDraft": "草稿",
+      "statusDraftHint": "只有管理員看得到",
+      "statusPublished": "已發佈",
+      "statusPublishedHint": "整個團契都看得到",
+      "statusCancelled": "已取消",
+      "statusCancelledHint": "顯示為已取消，不開放報名",
+      "saved": "活動已儲存。",
+      "menu": "管理",
+      "program": "程序表",
+      "registrants": "已報名者",
+      "post": "發佈消息",
+      "photos": "新增照片",
+      "nextEdition": "準備下一屆",
+      "delete": "刪除活動",
+      "deleteTitle": "要刪除這個活動嗎？",
+      "deleteText": "它的報名資料、消息和照片也會一併刪除。",
+      "deleteConfirm": "刪除",
+      "deleted": "活動已刪除。",
+      "nextEditionTitle": "要準備下一屆嗎？",
+      "nextEditionText": "系統會建立一年後的草稿，沿用相同的場地和程序表。發佈之前你可以調整所有內容。",
+      "nextEditionConfirm": "準備",
+      "nextEditionDone": "下一屆已準備好，目前是草稿。",
+      "programEmpty": "新增活動中的各個環節：歡迎、聚會、教導、禱告之夜……",
+      "addSession": "新增環節",
+      "editSession": "編輯這個環節",
+      "sessionTitle": "標題",
+      "sessionTitleHint": "例如：開幕聚會",
+      "speaker": "講員",
+      "place": "場地",
+      "day": "日期",
+      "from": "從",
+      "to": "到",
+      "hymns": "詩歌",
+      "hymnsHint": "編號，例如：12, 45",
+      "removeSession": "移除",
+      "saveProgram": "儲存程序表",
+      "programSaved": "程序表已儲存。",
+      "registrantsEmpty": "還沒有人報名。",
+      "totalRegistrations": "報名數",
+      "totalPeople": "人數",
+      "totalLodging": "需安排住宿",
+      "byCity": "依出發城市",
+      "list": "名單",
+      "exportCsv": "匯出名單（CSV）",
+      "csvHeader": "姓名,使用者名稱,電話,教會,聚會點,人數,住宿,出發城市,報名日期",
+      "yes": "是",
+      "no": "否",
+      "postBody": "訊息",
+      "postBodyHint": "例如：開放報名了！",
+      "postImage": "新增圖片",
+      "postPinned": "置頂",
+      "postSend": "發佈",
+      "postDone": "消息已發佈。",
+      "postDelete": "刪除這則消息",
+      "postDeleted": "消息已刪除。",
+      "photosAdded(plural, param=n)": {
+        "other": "已新增 {n} 張照片。"
+      },
+      "photosSending": "正在傳送照片（{done}/{total}）…",
+      "photoDelete": "刪除這張照片",
+      "photoDeleted": "照片已刪除。",
+      "confirmDelete": "刪除",
+      "price": "每人費用（FCFA）",
+      "priceHint": "留空：免費。報名時以行動支付（Mobile Money）付款。"
+    },
+    "upcomingCount(plural, param=n)": {
+      "other": "{n} 個即將舉行的活動"
+    },
+    "slide": "第 {current} 個活動，共 {total} 個",
+    "pay": {
+      "title": "行動支付（Mobile Money）",
+      "perPerson": "每人 {price}",
+      "total": "應付總額",
+      "phone": "行動支付（Mobile Money）號碼",
+      "phoneHint": "+237 6 70 00 00 00",
+      "phoneHelp": "請加上國碼。付款請求會傳到這支手機。",
+      "operator": "電信業者",
+      "pay": "支付 {amount}",
+      "waitingTitle": "請在手機上確認",
+      "waitingText": "一筆 {amount} 的付款請求正傳到你的手機。請輸入行動支付（Mobile Money）密碼以核准。",
+      "waitingSlow": "還在等待中。即使你關閉這個視窗，付款一到就會確認你的報名。",
+      "close": "關閉",
+      "retry": "再試一次",
+      "done": "已收到付款：你已完成報名！",
+      "failedTitle": "付款沒有成功",
+      "paidNote": "報名費已付。若要取消，請聯絡主辦單位，他們會退款給你。",
+      "peopleLocked": "已付款的人數無法再更改。",
+      "failures": {
+        "insufficientBalance": "這個行動支付（Mobile Money）帳戶的餘額不足。",
+        "payerNotFound": "這個號碼在這家電信業者沒有行動支付（Mobile Money）帳戶。",
+        "limitReached": "這個行動支付（Mobile Money）帳戶已達限額。",
+        "notApproved": "付款未獲核准：未輸入密碼或被拒絕。",
+        "unavailable": "電信業者目前無法使用，請稍後再試。",
+        "generic": "付款失敗。請再試一次，或換一個號碼。",
+        "sandbox": "測試模式下只接受測試號碼，例如：6 53 45 67 89。"
+      },
+      "later": "我稍後再付款",
+      "toPay": "應付：{amount}",
+      "payNow": "付款",
+      "unavailable": "行動支付（Mobile Money）目前尚未開放：你可以先報名，之後再付款。",
+      "laterDone": "你已報名！請記得在活動前支付 {amount}。",
+      "paidShort": "已付款",
+      "how": "你想怎麼付款？",
+      "methodMobile": "Mobile Money",
+      "methodCard": "銀行卡",
+      "cardNote": "你將在安全的付款頁面付款（Visa、Mastercard）。",
+      "payCard": "刷卡支付 {amount}",
+      "waitingCardTitle": "請在安全頁面完成付款",
+      "waitingCardText": "請在安全的付款頁面輸入你的卡片資料。付款一到，你的報名就會在這裡確認。",
+      "reopen": "重新打開付款頁面"
+    }
+  },
+  "notifications": {
+    "title": "通知",
+    "channel": "團契公告",
+    "empty": "還沒有通知",
+    "emptyHint": "團契的公告會顯示在這裡。",
+    "unreadLabel": "未讀：{title}",
+    "documents(plural, param=n)": {
+      "other": "{n} 份 PDF 文件"
+    },
+    "unread(plural, param=n)": {
+      "other": "{n} 則未讀"
+    },
+    "image": "圖片 {n}",
+    "document": "PDF 文件",
+    "documentSize": "{kb} KB"
+  },
+  "premium": {
+    "name": "CMFI Connect Premium",
+    "pill": "Premium",
+    "subtitle": "在與神同行的路上走得更遠，也一同支持這項事工。",
+    "widgetTitle": "主畫面小工具",
+    "widgetText": "不用打開應用程式，今天的報告和你的目標就在主畫面上。",
+    "statsTitle": "你一整年的目標",
+    "statsText": "回顧你的一年，並看到你的目標週復一週的成長。",
+    "itemsTitle": "無限項目",
+    "itemsText": "在你的報告中建立任意多個個人項目。",
+    "supportTitle": "你在支持這項事工",
+    "supportText": "你的支持讓應用程式和新功能能持續為整個團契服務。",
+    "annual": "年繳",
+    "lifetime": "終身",
+    "monthly": "月繳",
+    "perYear": "{price} / 年",
+    "once": "一次 {price}",
+    "perMonth": "{price} / 月",
+    "annualPerMonth": "相當於每月 {price}",
+    "best": "最划算",
+    "trialDays(plural, param=n)": {
+      "other": "{n} 天免費試用"
+    },
+    "trialMonths(plural, param=n)": {
+      "other": "{n} 個月免費試用"
+    },
+    "subscribe": "訂閱",
+    "startTrial": "開始免費試用",
+    "restore": "恢復購買",
+    "restored": "這支手機已恢復 Premium",
+    "nothingToRestore": "這個帳號沒有 Premium 購買紀錄",
+    "thanks": "謝謝你！Premium 已開通。",
+    "failed": "購買沒有成功，請稍後再試。",
+    "pending": "你的購買正在等待核准，核准後會立即開通 Premium。",
+    "renews": "訂閱會自動續訂。你隨時可以在 {store} 的帳號設定中取消。",
+    "terms": "使用條款",
+    "trialThen": "{trial}，之後 {price}",
+    "savePercent": "−{percent}",
+    "choose": "選擇你的方案",
+    "cancelAnytime": "沒有綁約，隨時可取消",
+    "restoreShort": "恢復",
+    "semiannual": "6 個月",
+    "perSemester": "{price} / 6 個月",
+    "buyLifetime": "買斷終身",
+    "lifetimeNote": "終身方案：一次付清，不是訂閱，不會續費。",
+    "manage": "管理我的訂閱",
+    "manageFailed": "無法打開訂閱管理，請稍後再試。",
+    "unavailable": "目前無法提供這些方案。",
+    "privacy": "隱私權",
+    "activeTitle": "你已是 Premium 會員",
+    "activeText": "謝謝你支持 CMFI Connect！小工具、你的年度回顧、離線教導和無限項目都已開通。",
+    "staffText": "身為 CMFI Connect 團隊的一員，Premium 免費提供給你。",
+    "moreSubtitle": "小工具、你的一年、離線教導、無限項目",
+    "become": "升級 Premium",
+    "moreActive": "已啟用",
+    "unlock": "升級 Premium 解鎖",
+    "termsShort": "條款",
+    "crown": "Premium 會員",
+    "offlineTitle": "離線教導",
+    "offlineText": "下載信息，隨處都能聆聽，沒有網路也可以。",
+    "yearTitle": "「你與神同在的一年」",
+    "yearText": "你這一年的故事：你的忠心、禱告時間和亮點，可以留念也可以分享。",
+    "freeForAll": "聖經、禱告、退修、報告和詩歌，人人都能免費使用。",
+    "includes": "Premium 包含",
+    "end": {
+      "channel": "Premium 到期",
+      "weekTitle": "你的 Premium 即將到期",
+      "weekBody": "剩下 7 天，到 {date} 為止。請延長，以保留你的年度回顧和小工具。",
+      "dayTitle": "你的 Premium 明天到期",
+      "dayBody": "現在就延長，什麼都不會流失：新的期間會接在後面。",
+      "renewTitle": "你的 Premium 即將續訂",
+      "renewBody": "{date} 會有一筆付款請求傳到你的手機：請輸入密碼核准，就能繼續使用。"
+    },
+    "nudge": {
+      "title": "記錄你的屬靈旅程",
+      "text": "你與神同在的一年、目標的進展，還有主畫面小工具。",
+      "action": "認識 Premium",
+      "close": "隱藏"
+    },
+    "preview": "Premium 目標預覽",
+    "renewal": {
+      "line": "自動續訂：下次付款請求在 {date}，將傳到 {phone}。",
+      "stop": "停止續訂",
+      "stopTitle": "要停止續訂嗎？",
+      "stopText": "不會再傳送付款請求。Premium 會持續到本期結束。",
+      "stopConfirm": "停止",
+      "stopped": "已停止自動續訂。"
+    },
+    "devCancel": "取消訂閱（開發）",
+    "devCancelTitle": "取消訂閱",
+    "devCancelText": "在商店（Test Store）購買的 Premium 會從這支手機上清除，以便測試新的購買。從網站購買或提供給團隊的 Premium 不受影響。",
+    "devCancelDone": "訂閱已取消（開發）",
+    "exportTitle": "匯出和匯入你的報告",
+    "exportText": "依週或依月，可用 PDF 或 Excel。",
+    "welcome": {
+      "titleBefore": "在",
+      "titleMarked": "與神同行",
+      "titleAfter": "的路上走得更遠",
+      "freeMonths(plural, param=n)": {
+        "other": "前 {n} 個月免費"
+      },
+      "freeDays(plural, param=n)": {
+        "other": "前 {n} 天免費"
+      },
+      "monthsTag(plural, param=n)": {
+        "other": "免費 {n} 個月"
+      },
+      "daysTag(plural, param=n)": {
+        "other": "免費 {n} 天"
+      },
+      "monthlyLine": "每月 {price}，沒有綁約",
+      "annualLine": "每年 {price}，相當於每月 {perMonth}",
+      "subscribeAt": "訂閱 · {price}",
+      "later": "之後再說",
+      "yearText": "你的忠心和亮點，留作紀念。",
+      "statsText": "看它們週復一週的成長。",
+      "offlineText": "隨處聆聽信息。",
+      "supportText": "應用程式為整個團契而存在、成長。"
+    }
+  },
+  "homeWidget": {
+    "title": "今天",
+    "done": "已完成",
+    "todo": "待填寫",
+    "open": "填寫",
+    "locked": "升級 Premium 開啟小工具",
+    "signedOut": "請登入應用程式"
+  },
+  "ministry": {
+    "title": "我們的事工",
+    "tagline": "直到地極",
+    "count(plural, param=n)": {
+      "other": "{n} 個國家"
+    },
+    "fromYaounde": "福音從雅溫得出發，傳到一個又一個國家。",
+    "dragHint": "用手指轉動地球，點選一個國家。",
+    "globeLabel(plural, param=n)": {
+      "other": "地球：事工所在的 {n} 個國家。下方的列表列出全部國家。"
+    },
+    "voyage": "旅程",
+    "pause": "暫停",
+    "previous": "上一個國家",
+    "next": "下一個國家",
+    "number": "第 {n} 個國家",
+    "since": "自 {year} 年起",
+    "pray": "禱告",
+    "prayTitle": "為{country}禱告",
+    "prayThanks": "為神在{country}的工作感謝祂。",
+    "prayAssemblies": "為{country}的各聚會點和他們的領袖禱告。",
+    "prayUnreached": "求神讓{country}還沒有信主的人遇見耶穌。",
+    "purpose": "我們的使命",
+    "nations": "萬國",
+    "search": "搜尋國家",
+    "none": "沒有符合的國家",
+    "homeText(plural, param=n)": {
+      "other": "已進入 {n} 個國家"
+    },
+    "nationsSubtitle": "地球，以及從一國到另一國的旅程",
+    "purposeSubtitle": "我們的三大目標",
+    "missionaries": "我們的宣教士",
+    "missionariesSubtitle": "主差派到萬國去的人",
+    "heroes": "我們的信心英雄",
+    "heroesSubtitle": "他們的信心激勵著我們",
+    "founder": "我們的創辦人",
+    "founderSubtitle": "撒迦利亞·塔尼·豐姆教授",
+    "leader": "我們的領袖",
+    "leaderSubtitle": "西奧多·安多塞",
+    "missionariesEmpty": "宣教士的人物介紹即將推出。",
+    "heroesEmpty": "信心英雄的人物介紹即將推出。",
+    "personGone": "這份人物介紹已不存在。",
+    "photoOf": "{name} 的照片",
+    "keyDates": "重要年代",
+    "life": "他的一生",
+    "story": "他們的故事",
+    "goalOf": "我們的目標 · {n}/{total}",
+    "previousGoal": "上一個目標",
+    "nextGoal": "下一個目標",
+    "media(map)": {
+      "books": "書籍",
+      "tracts": "福音單張",
+      "magazines": "雜誌",
+      "cds": "CD",
+      "dvds": "DVD",
+      "radio": "廣播",
+      "tv": "電視",
+      "internet": "網路"
+    },
+    "goals": {
+      "crusade": {
+        "title": "萬民福音運動",
+        "text": "向我們這一代所有活著的人傳福音，使 100 億人藉著聖靈的大能聽見所傳的福音，並以最迫切的方式，運用一切傳播媒介（我們的書籍、福音單張、雜誌、CD、DVD、廣播、電視和網路）。",
+        "reached": "人已聽見福音"
+      },
+      "disciples": {
+        "title": "使人作門徒",
+        "text": "使 250 個國家中的 10 億人認識耶穌基督為主、為救主，使他們成為凡事順服祂的門徒，並在 2065 年之前，組織他們聚集成 2,500 萬個家庭教會。",
+        "people": "位門徒",
+        "nations": "個國家",
+        "churches": "個家庭教會",
+        "by": "到 {year} 年"
+      },
+      "revival": {
+        "title": "催促全球復興",
+        "text": "藉著禁食和代禱與神同工，盼望那將裂開諸天、震動大地的全球復興，使基督在我們這一代得著榮耀，催促我們的主耶穌基督快快從天上回來，迎接預備好的新婦。",
+        "fasting": "禁食",
+        "intercession": "代禱",
+        "pray": "現在就禱告"
+      }
+    },
+    "lives": {
+      "founder": {
+        "name": "撒迦利亞·塔尼·豐姆教授",
+        "line": "1945 – 2009 · CMFI 創辦人",
+        "facts": [
+          "創立 CMFI",
+          "撰寫的書籍",
+          "造訪的國家"
+        ],
+        "dates": [
+          "6 月 20 日生於喀麥隆，出身長老會家庭。",
+          "6 月 13 日藉著一張福音單張，把生命獻給耶穌基督。",
+          "10 月 1 日在獅子山，完全向主降服。",
+          "10 月 24 日，經過七天禱告後，被聖靈充滿。",
+          "5 月 12 日在雅溫得創立 CMFI。",
+          "獲英國杜倫大學頒授理學博士學位。",
+          "3 月 14 日安息主懷。"
+        ],
+        "story": [
+          "撒迦利亞·塔尼·豐姆於 1945 年 6 月 20 日生於喀麥隆，出身自西北部巴蒂博的長老會家庭。還是學生的時候，他在 1956 年 6 月 13 日，藉著一張名為「有一位為你死了」的福音單張，把生命獻給耶穌基督。",
+          "在獅子山富拉灣學院求學期間，他於 1966 年 10 月 1 日毫無保留地向主、向祂的事奉降服。1970 年 10 月 24 日，在七天的禱告禁食結束時，他被聖靈充滿。從那時起，禱告成為他生命的中心。",
+          "他在烏干達馬凱雷雷大學取得有機化學博士學位，之後在雅溫得大學任教，並成為教授。他指導過約一百篇論文，2005 年，英國杜倫大學因他全部的學術貢獻，頒授理學博士學位給他。",
+          "1975 年 5 月 12 日，他在雅溫得創立了 Christian Missionary Fellowship International：一個贏取靈魂、造就門徒、建立教會、差派宣教士的運動。他在喀麥隆進行了 700 多次宣教旅程，並前往六大洲 70 多個國家，旅程超過 500 次。",
+          "他每天花很長的時間獨自與神同在，帶領許多禱告運動、禱告圍城與禱告行動，也常常禁食。他寫了 150 多本書，主題包括禱告、禁食、聖潔、門徒訓練和宣教，被翻譯成多種語言。",
+          "他與妻子普里斯卡·澤伊·豐姆（兒童事工的服事者）育有七個孩子，每個孩子都投身於福音事工。他們夫妻過著簡樸的生活，好把大部分的收入奉獻給福音。",
+          "他於 2009 年 3 月 14 日安息主懷，3 月 21 日安葬於雅溫得。他所創立的事工在萬國中持續向前。"
+        ]
+      },
+      "leader": {
+        "name": "西奧多·安多塞",
+        "line": "2009 年起擔任 CMFI 領袖",
+        "facts": [
+          "建立的教會",
+          "在奈及利亞的年數",
+          "帶領 CMFI"
+        ],
+        "dates": [
+          "在豐姆教授的講道下，把生命獻給耶穌基督。",
+          "在雅溫得被按立為主教。",
+          "與妻子阿德拉一同被差派到奈及利亞作宣教士。",
+          "接下 CMFI 的領導職分。",
+          "把第三屆世界大會的信息傳給來自 93 個國家的成員。"
+        ],
+        "story": [
+          "西奧多·安多塞於 1978 年聽了撒迦利亞·塔尼·豐姆教授的講道，把生命獻給耶穌基督。豐姆教授成為他的屬靈父親，並把他訓練成門徒。",
+          "他起初在豐姆教授身邊服事：先是在雅溫得大學擔任實驗室助理，後來成為他的私人助理和祕書。那些年間，他出版了第一份復興福音單張《神對願意聽的人說話》，並在雅溫得開始了第一條禱告鏈。",
+          "身為本地宣教士，他在喀麥隆建立了五十多間教會。1989 年，他在雅溫得被按立為主教。",
+          "1994 年，他與妻子阿德拉前往奈及利亞作宣教士，在那裡服事了十四年。",
+          "自 2009 年豐姆教授安息主懷以來，他一直帶領 CMFI 走在萬國之中。2019 年 12 月，在貝爾圖阿附近的庫梅，他把第三屆世界大會的信息傳給來自 93 個國家的成員。他也是數本關於事奉神和建造教會的書籍的作者。"
+        ]
+      }
+    }
+  },
+  "prayer": {
+    "presence": {
+      "anyToday(plural, param=n)": {
+        "other": "今天已有 {n} 位弟兄姊妹禱告過了"
+      },
+      "today(plural, param=n)": {
+        "other": "今天這個時段已有 {n} 位弟兄姊妹禱告過了"
+      },
+      "reminder(plural, param=n)": {
+        "other": "每天大約有 {n} 位弟兄姊妹在{when}禱告。"
+      },
+      "when(map)": {
+        "morning": "早晨",
+        "noon": "中午",
+        "evening": "傍晚",
+        "night": "夜裡"
+      }
+    },
+    "moments(map)": {
+      "morning": "早晨",
+      "noon": "中午",
+      "evening": "傍晚",
+      "night": "夜晚"
+    },
+    "retreatOf(map)": {
+      "morning": "早晨退修",
+      "noon": "中午退修",
+      "evening": "傍晚退修",
+      "night": "夜晚退修"
+    },
+    "hero": {
+      "now": "{retreat} · 現在",
+      "title": "與主同在\n15 分鐘",
+      "preview(map)": {
+        "morning": "感謝、將你的一天、工作和家人奉獻給主……",
+        "noon": "你的聚會點、你的領袖、名單中的 5 個人、萬國……",
+        "evening": "你的禱告生活、你的事奉、你的同工……",
+        "night": "病人、福音傳遍萬國、夜間的保守……"
+      },
+      "meta": "15 個禱告點 · 每點 1 分鐘",
+      "start": "開始",
+      "allDone": "今天的 4 次退修都完成了。願神垂聽！",
+      "doneNow": "{retreat}已完成。下一個：{next}"
+    },
+    "today": {
+      "toPray": "待禱告",
+      "week(plural, param=n)": {
+        "zero": "本週沒有退修",
+        "other": "本週 {n} 次退修"
+      }
+    },
+    "routine": {
+      "title": "你的每日作息",
+      "count": "{done} / 4",
+      "days(plural, param=n)": {
+        "other": "7 天中的 {n} 天"
+      },
+      "week": "本週 {time}",
+      "done": "已完成 · 15 分鐘",
+      "now": "現在 · 15 分鐘",
+      "next": "下一個 · 15 分鐘",
+      "reminder": "{time} 提醒",
+      "later(map)": {
+        "morning": "早晨 · 15 分鐘",
+        "noon": "中午 · 15 分鐘",
+        "evening": "傍晚 · 15 分鐘",
+        "night": "夜晚 · 15 分鐘"
+      }
+    },
+    "together": "一起禱告",
+    "reminders": {
+      "title": "退修提醒",
+      "intro": "在每次退修的時間提醒你，只有尚未完成時才會提醒。",
+      "off": "關閉",
+      "channel": "禱告退修",
+      "body": "與主同在 15 分鐘。"
+    },
+    "retreat": {
+      "title": "15 分鐘退修",
+      "hours(map)": {
+        "morning": "起床的時候",
+        "noon": "中午 12 點到 2 點之間",
+        "evening": "傍晚時分",
+        "night": "睡覺之前"
+      },
+      "reminderAt": "{time} 提醒",
+      "intro": "15 個禱告點，每點一分鐘，也可以搭配輕柔的音樂。",
+      "done": "今天已完成",
+      "start": "開始 · 15 分鐘",
+      "selfPaced": "依自己的步調閱讀，不計時",
+      "hints": {
+        "assembly": "你的聚會點：{name}",
+        "assemblyMissing": "請在個人資料中新增你的聚會點",
+        "authorities": "你的屬靈領袖：{names}",
+        "authoritiesMissing": "請在「更多」中新增你的屬靈領袖",
+        "list": "我的名單 · {list}",
+        "listEmpty": "你的「{list}」名單是空的：請新增名字",
+        "nation": "今天：{name}",
+        "myCountry": "你的國家：{name}",
+        "hymn": "打開詩歌"
+      }
+    },
+    "session": {
+      "point": "第 {n} 點，共 15 點",
+      "remaining": "剩餘",
+      "paused": "已暫停",
+      "inYourList": "在你的名單中 · {list}",
+      "tomorrow": "明天再禱告接下來的。",
+      "footer": "螢幕保持開啟 · 每點一分鐘",
+      "previous": "上一點",
+      "next": "下一點",
+      "pause": "暫停",
+      "resume": "繼續",
+      "finish": "結束退修",
+      "quitTitle": "要中止退修嗎？",
+      "quitText": "這次不會計入你今天的紀錄。",
+      "quit": "中止",
+      "keepPraying": "繼續禱告",
+      "voiceOff": "朗讀",
+      "voiceOn": "朗讀中",
+      "musicOff": "背景音樂",
+      "musicOn": "背景音樂已開啟"
+    },
+    "done": {
+      "title": "{retreat}結束",
+      "text": "與主同在 15 分鐘。\n祂聽見了你每一個禱告。",
+      "report": "已加入你的報告",
+      "reportDetail": "僅個人禱告：+{added} 分鐘 · 今天共 {total} 分鐘",
+      "undo": "復原",
+      "undone": "已從你今天的紀錄中移除這次退修。",
+      "today": "今天",
+      "count(plural, param=n)": {
+        "other": "4 次退修中的 {n} 次"
+      },
+      "verse": "「不住地禱告。」",
+      "reference": "帖撒羅尼迦前書 5:17",
+      "finish": "完成",
+      "hymn": "唱一首詩歌"
+    },
+    "topics": {
+      "title": "團契禱告事項",
+      "all": "查看全部",
+      "empty": "目前沒有禱告事項。領袖們會在這裡發佈下一批。",
+      "categories(map)": {
+        "church": "教會",
+        "nations": "萬國",
+        "sick": "病人",
+        "event": "活動",
+        "fasting": "禁食",
+        "other": "事項"
+      },
+      "until": "到 {date} 為止",
+      "archive": "過往事項",
+      "archiveEmpty": "沒有過往事項。",
+      "current": "目前",
+      "documentSize": "{kb} KB",
+      "download": "下載 PDF",
+      "noDocument": "沒有 PDF",
+      "openDocument": "打開 PDF"
+    },
+    "lists": {
+      "title": "我的禱告名單",
+      "private": "只有你看得到",
+      "names(map)": {
+        "unbelievers": "尚未信主的人",
+        "believers": "信徒",
+        "backsliders": "靈命退後的人",
+        "coworkers": "同工"
+      },
+      "uses(map)": {
+        "unbelievers": "中午的退修每天會輪流為這份名單中的 10 個人禱告（5 + 5）。",
+        "believers": "中午的退修每天會輪流為這份名單中的 5 個人禱告。",
+        "backsliders": "中午的退修每天會輪流為這份名單中的 5 個人禱告。",
+        "coworkers": "傍晚的退修每天會輪流為你的 10 位同工禱告（5 + 5）。"
+      },
+      "privateNote": "只有你看得到。",
+      "count(plural, param=n)": {
+        "zero": "還沒有人",
+        "other": "{n} 人"
+      },
+      "empty": "還沒有人。請新增你要為他禱告的人。",
+      "add": "新增一個人",
+      "prayedToday": "今天",
+      "next": "接下來",
+      "answeredTitle(map)": {
+        "unbelievers": "已信主",
+        "believers": "蒙應允的禱告",
+        "backsliders": "已回轉歸向主",
+        "coworkers": "蒙應允的禱告"
+      },
+      "answeredOn": {
+        "unbelievers": "{date} 信主",
+        "believers": "{date} 蒙應允",
+        "backsliders": "{date} 回轉",
+        "coworkers": "{date} 蒙應允"
+      },
+      "markAnswered(map)": {
+        "unbelievers": "信主了！",
+        "believers": "禱告蒙應允",
+        "backsliders": "回轉歸向主了！",
+        "coworkers": "禱告蒙應允"
+      },
+      "answeredToast": "榮耀歸給神！",
+      "putBack": "放回名單",
+      "answeredBanner(plural, param=n)": {
+        "other": "本月有 {n} 個禱告蒙應允"
+      },
+      "lastAnswered": "{name}：{what}",
+      "sheet": {
+        "addTitle": "新增一個人",
+        "editTitle": "編輯",
+        "name": "姓名",
+        "namePlaceholder": "保羅 M.",
+        "note": "備註",
+        "notePlaceholder": "同事、鄰居、表親……",
+        "list": "名單",
+        "save": "儲存",
+        "remove": "從名單中移除",
+        "removeTitle": "要移除 {name} 嗎？",
+        "removeText": "你在退修中將不再為這個人禱告。"
+      },
+      "addShort": "新增"
+    },
+    "importunity": {
+      "title": "迫切禱告事項",
+      "newTopic": "新事項",
+      "intro": "一件你不灰心、持續帶到主面前，直到得著回應的事。設定宣告的次數，並邀請弟兄姊妹與你一同禱告。",
+      "invitedBy": "{name} 邀請你一起禱告",
+      "join": "我來一起禱告",
+      "decline": "現在不要",
+      "joined": "你現在為這個事項禱告了。",
+      "progress": "{total} / {goal}",
+      "total(plural, param=n)": {
+        "other": "{count} 次宣告"
+      },
+      "reached": "目標達成！",
+      "closed": "已關閉",
+      "participants(plural, param=n)": {
+        "other": "{n} 人在禱告"
+      },
+      "mine": "你：{n}",
+      "tapHint": "每宣告一次就點一下",
+      "addMany": "手動設定",
+      "addManyTitle": "你宣告了幾次？",
+      "addManyLabel": "我的宣告次數",
+      "add": "新增",
+      "pending(plural, param=n)": {
+        "other": "{n} 筆等待送出"
+      },
+      "invite": "邀請",
+      "members": "禱告的人",
+      "waiting(plural, param=n)": {
+        "other": "{n} 個邀請等待回應"
+      },
+      "edit": "編輯",
+      "close": "關閉事項",
+      "reopen": "重新開啟事項",
+      "delete": "刪除事項",
+      "deleteTitle": "要刪除這個事項嗎？",
+      "deleteText": "與你一起禱告的人也會看不到它。",
+      "leave": "離開這個事項",
+      "leaveTitle": "要離開這個事項嗎？",
+      "leaveText": "你的宣告次數仍會留在總數中。",
+      "form": {
+        "newTitle": "新的迫切禱告事項",
+        "editTitle": "編輯事項",
+        "subject": "事項",
+        "subjectPlaceholder": "主啊，求你拯救保羅",
+        "description": "詳細說明",
+        "descriptionPlaceholder": "為了誰、為什麼……",
+        "goal": "目標",
+        "goalHint": "大家一起要達成的宣告次數。留空則只計數，不設目標。",
+        "goalPlaceholder": "10,000",
+        "create": "建立",
+        "save": "儲存"
+      },
+      "inviteSheet": {
+        "title": "邀請一起禱告",
+        "family": "我的屬靈家人",
+        "familyText(plural, param=n)": {
+          "other": "{name} 和他的門徒：{n} 人"
+        },
+        "familyMissing": "請在「我的屬靈領袖」中連結你的門徒訓練導師，才能邀請你的屬靈家人。",
+        "byUsername": "用使用者名稱",
+        "usernameLabel": "使用者名稱",
+        "addUsername": "新增",
+        "send": "送出邀請",
+        "sent(plural, param=n)": {
+          "zero": "他們早已受邀了。",
+          "other": "已送出 {n} 個邀請"
+        }
+      },
+      "eyebrow": "迫切禱告事項",
+      "proclaim": "宣告",
+      "timer": "計算我的禱告時間",
+      "timeLabel": "為這個事項禱告的時間",
+      "mineTime": "你：{n} · 禱告 {time}",
+      "timerNote": "這段時間會加到你報告中的「個人禱告」。",
+      "minusOne": "減少一次宣告",
+      "set": "儲存"
+    },
+    "free": {
+      "title": "個人禱告",
+      "text": "不用退修：你的時間會計入「個人禱告」。",
+      "start": "開始計時",
+      "running": "個人禱告進行中"
+    }
+  },
+  "sending": {
+    "title": "傳送給我的屬靈領袖",
+    "moreOff": "關閉",
+    "intro": "到了你選定的時間，CMFI Connect 會為你準備好這段期間的報告，你只需要把它傳給你的屬靈領袖。",
+    "enabled": "定期為我準備",
+    "rhythm": "頻率",
+    "weekly": "每週",
+    "biweekly": "每兩週",
+    "monthly": "每月",
+    "day": "日",
+    "monthlyDay": "每月 1 日，內容為剛結束的那個月",
+    "time": "時間",
+    "recipients": "收件人",
+    "noAuthorities": "請先新增你的屬靈領袖。",
+    "addAuthorities": "新增我的屬靈領袖",
+    "viaWhatsApp": "透過 WhatsApp",
+    "viaEmail": "透過電子郵件",
+    "viaBoth": "透過 WhatsApp 或電子郵件",
+    "viaShare": "透過分享",
+    "next": "下次：{date}",
+    "prepareNow": "現在準備",
+    "history": "最近傳送",
+    "notificationTitle": "你的報告準備好了",
+    "notificationBody": "點一下就能傳給你的屬靈領袖。",
+    "channel": "報告傳送",
+    "readyTitle": "你的報告準備好了",
+    "preview": "訊息預覽",
+    "greeting": "{name}，你好，",
+    "whatsApp": "WhatsApp",
+    "email": "電子郵件",
+    "sharePdf": "分享 PDF",
+    "shareText": "分享文字",
+    "sent": "已傳送",
+    "shared": "已分享",
+    "noRecipients": "請在設定中選擇收件人，或直接分享 PDF。",
+    "settings": "設定",
+    "permissionDenied": "請允許通知，才能在適當的時間收到提醒。",
+    "inApp": "在應用程式中傳送",
+    "viaApp": "在應用程式中",
+    "inAppSent": "已在應用程式中傳送給 {name}",
+    "inAppUnavailable": "{name} 目前無法在應用程式中收到。",
+    "inAppHistory": "已在應用程式中傳送",
+    "replied": "已回覆",
+    "seen": "已讀",
+    "formerAuthority": "前任領袖",
+    "theirReply": "「{text}」"
+  },
+  "streak": {
+    "title(plural, param=n)": {
+      "other": "連續 {n} 天！"
+    },
+    "cardDays(plural, param=n)": {
+      "other": "天與神同在"
+    },
+    "lines": {
+      "week": "整整一週與主同在，一天接著一天。做得好，繼續加油！",
+      "month": "一個月的忠心！你每天所撒的種子必結果子。",
+      "hundred": "與神同在一百天！你的恆心是美好的見證。",
+      "year": "整整一年與神同在！你的忠心，榮耀歸給祂。"
+    },
+    "share": "分享",
+    "close": "繼續"
+  },
+  "shortcuts": {
+    "today": "填寫我的報告",
+    "hymns": "詩歌",
+    "retreat": "此刻的退修"
+  },
+  "blocking": {
+    "report": "檢舉",
+    "block": "封鎖 {name}",
+    "blockTitle": "要封鎖 {name} 嗎？",
+    "blockText": "你將不再收到 {name} 的邀請，這個邀請也會被移除。",
+    "blockAction": "封鎖",
+    "blocked": "{name} 無法再邀請你。",
+    "reportTitle": "檢舉這個邀請",
+    "reportText": "請告訴我們有什麼問題：團契的領袖們會處理。",
+    "reasons": {
+      "spam": "不想要的內容",
+      "offensive": "令人震驚或冒犯的內容",
+      "other": "其他"
+    },
+    "comment": "備註",
+    "commentHint": "領袖們需要知道的事",
+    "send": "送出檢舉",
+    "reported": "謝謝你，領袖們會處理。",
+    "listTitle": "已封鎖的成員",
+    "intro": "他們的禱告邀請不會再傳給你。",
+    "empty": "你沒有封鎖任何人。",
+    "unblock": "解除封鎖",
+    "unblocked": "{name} 可以再邀請你了。"
+  },
+  "verses": {
+    "title": "每日經文",
+    "share": "分享經文",
+    "shareImage": "分享圖片",
+    "shareText": "分享文字",
+    "background": "背景",
+    "photos": "圖片",
+    "colors": "顏色",
+    "photoN": "圖片 {n}",
+    "colorN": "顏色 {n}",
+    "ownPhoto": "你的照片",
+    "style": "樣式",
+    "styleQuote": "引文",
+    "styleCard": "卡片"
+  },
+  "bible": {
+    "title": "聖經",
+    "books": "書卷",
+    "oldTestament": "舊約",
+    "newTestament": "新約",
+    "chapters(plural, param=n)": {
+      "other": "{n} 章"
+    },
+    "chapter": "第 {n} 章",
+    "version": "譯本",
+    "versions": "聖經譯本",
+    "search": "搜尋聖經",
+    "searchHint": "一個詞，或「約翰福音 3:16」",
+    "searchTip": "搜尋一個詞（「愛」），或直接前往某段經文（「詩篇 23」、「約翰福音 3:16」）。",
+    "searchNone": "沒有經節包含這些詞。",
+    "searchCount(plural, param=n)": {
+      "other": "{n} 節經文"
+    },
+    "searchLimit": "前 {n} 節經文",
+    "searchNeedsDownload": "若要在整本聖經中搜尋詞語，請先下載。你現在就可以輸入經文出處：「約翰福音 3:16」。",
+    "open": "打開 {reference}",
+    "previous": "上一章",
+    "next": "下一章",
+    "markRead": "我讀了這一章",
+    "markedRead": "今天已讀",
+    "markReadHint": "會在你報告的「讀經」中加 1 章。",
+    "addedToReport(plural, param=n)": {
+      "other": "報告：今天讀了 {n} 章"
+    },
+    "removedFromReport": "已從你的報告中移除",
+    "noReadingItem": "你的報告中沒有「讀經」項目。",
+    "download": "下載這本聖經",
+    "downloadHelp": "約 {size} MB，下載後沒有網路也能閱讀和搜尋。",
+    "downloading": "下載中… {percent}%",
+    "downloaded": "已在你的手機上",
+    "downloadDone": "{version} 已在你的手機上",
+    "removeDownload": "從手機移除",
+    "removeDownloadTitle": "要從手機移除 {version} 嗎？",
+    "removeDownloadText": "你已經讀過的章節仍可離線閱讀。",
+    "offline": "這一章還沒有在你的手機上。請重新連上網路，或下載這本聖經，沒有網路也能閱讀。",
+    "notInVersion": "這個譯本中沒有這段經文。",
+    "marks": "我的經文",
+    "favorites": "已收藏",
+    "highlights": "已標記",
+    "noFavorites": "點一節經文，再點「收藏到我的經文」，就能在這裡找到它。",
+    "noHighlights": "點一節經文，再選一種顏色，就能標記它。",
+    "tapHint": "點一節經文，即可標記、收藏、複製或分享。",
+    "highlight": "標記為{color}",
+    "colors": {
+      "yellow": "黃色",
+      "green": "綠色",
+      "blue": "藍色",
+      "pink": "粉紅色"
+    },
+    "removeHighlight": "移除顏色",
+    "addFavorite": "收藏到我的經文",
+    "removeFavorite": "從我的經文移除",
+    "favoriteAdded": "已收藏到我的經文",
+    "favoriteRemoved": "已從我的經文移除",
+    "copy": "複製",
+    "copied": "已複製",
+    "share": "分享",
+    "closeSelection": "關閉選取",
+    "markChapter": "為這一章加上書籤",
+    "unmarkChapter": "移除書籤",
+    "bookmarkSet": "已在 {place} 放上書籤",
+    "bookmarkRemoved": "書籤已移除",
+    "bookmark": "書籤",
+    "backToBookmark": "回到 {place}",
+    "display": "顯示",
+    "jesusInRed": "耶穌的話用紅字",
+    "jesusInRedHelp": "僅限有標示的譯本",
+    "remove": "移除",
+    "readInBible": "在聖經中閱讀",
+    "concordance": "詞彙索引",
+    "concordanceOf": "「{word}」的詞彙索引",
+    "concordanceHint": "聖經中的一個詞",
+    "concordanceTip": "輸入一個詞：詞彙索引會依書卷列出所有出現這個詞的經節。",
+    "concordanceNeedsDownload": "詞彙索引會查遍整本聖經：請先下載。",
+    "concordanceNone": "這本聖經中沒有這個詞。",
+    "exactWord": "完全符合",
+    "startsWith": "開頭是…",
+    "occurrences(plural, param=n)": {
+      "other": "次出現"
+    },
+    "inVerses(plural, param=n)": {
+      "other": "出現在 {n} 節經文中"
+    },
+    "spread": "這個詞出現的地方",
+    "forms": "找到的詞形",
+    "bookCount": "{book}：{n}",
+    "allBooks": "所有書卷",
+    "pickWord": "選擇一個詞",
+    "pickWordHelp": "詞彙索引會列出所有出現這個詞的經節。",
+    "more": "更多選項",
+    "crossReferences": "串珠經文",
+    "crossReferencesOf": "串珠經文 · {passage}",
+    "noCrossReferences": "這段經文沒有串珠經文。",
+    "crossReferencesSource": "來源：OpenBible.info (CC-BY)",
+    "readOn": "在 {site} 閱讀（有版權的經文）",
+    "listen": {
+      "chapter": "聆聽這一章",
+      "families": {
+        "pentateuch": "摩西五經",
+        "historical": "歷史書",
+        "poetic": "詩歌智慧書",
+        "prophets": "先知書",
+        "gospels": "福音書",
+        "apostolic": "使徒行傳與書信",
+        "revelation": "啟示錄"
+      },
+      "back15": "倒退 15 秒",
+      "forward15": "快轉 15 秒",
+      "previousChapter": "上一章",
+      "nextChapter": "下一章",
+      "play": "播放",
+      "pause": "暫停",
+      "creditHint": "打開 Trésorsonore 網站",
+      "progress": "本章進度",
+      "progressValue": "{position} / {duration}",
+      "minutes": "{m} 分 {s} 秒",
+      "hours": "{h} 小時 {m} 分 {s} 秒",
+      "cover": "{book} {chapter}",
+      "collapse": "收合",
+      "more": "更多選項",
+      "share": "分享",
+      "shared": "{reference} · Trésorsonore",
+      "choose": "選擇書卷和章",
+      "source": "LSG · Trésorsonore",
+      "sourceVoice": "LSG · 僅人聲",
+      "variants": "錄音版本",
+      "variantMain": "主要版本",
+      "variantVoice": "僅人聲",
+      "read": "閱讀",
+      "voiceChip": "Trésorsonore",
+      "voiceInfo": "Trésorsonore 的聲音朗讀的是 Louis Segond 1910 譯本。",
+      "music": "背景音樂",
+      "noMusic": "無音樂",
+      "musicLow": "小聲",
+      "musicMedium": "中等",
+      "musicHigh": "大聲",
+      "previousMusic": "上一首音樂",
+      "nextMusic": "下一首音樂",
+      "musicLevel": "音樂音量",
+      "speedShort": "×{speed}",
+      "speed": "速度 ×{speed}",
+      "repeat": "重複這一章",
+      "sleepTimer": "睡眠計時器",
+      "sleepIn(plural, param=n)": {
+        "other": "{n} 分鐘後"
+      },
+      "sleepAtEnd": "本章結束時",
+      "sleepOff": "取消",
+      "sleepUntil": "將在 {time} 停止",
+      "sleepAfterThis": "將在本章結束時停止",
+      "offline": "沒有網路",
+      "offlineText": "這一章還沒有在你的手機上。",
+      "phoneVoice": "用手機的語音聆聽",
+      "fromStart": "Trésorsonore 會從頭朗讀這一章。",
+      "fromChapter": "聆聽這一章",
+      "stopMusic": "停止音樂",
+      "open": "打開播放器",
+      "pill": "聆聽與章節",
+      "titleShort": "{place} · {version}",
+      "downloadBook": "下載這卷書",
+      "downloadAsk": "要下載 {book}（{size}）嗎？",
+      "downloadText": "下載後沒有網路也能聆聽。你可以在「設定 › 儲存空間」中移除。",
+      "download": "下載",
+      "downloading": "正在下載這卷書 · {percent}",
+      "cancelDownload": "取消下載",
+      "downloaded": "{book} 已在你的手機上。",
+      "downloadStopped": "下載已停止。已完成的章節會留在你的手機上，你可以繼續下載。",
+      "sizeMb": "{n} MB",
+      "storage": {
+        "title": "已下載的有聲聖經",
+        "empty": "沒有已下載的書卷",
+        "emptyText": "在聆聽畫面（⋯）下載一卷書，就能在沒有網路時聆聽。",
+        "total": "總計：{size}",
+        "row": "{book} · {size}",
+        "options": "{book} 的選項",
+        "delete": "刪除",
+        "deleteAsk": "要刪除 {book} 嗎？",
+        "deleteText": "你可以再次下載。",
+        "resume": "繼續下載",
+        "partial": "尚未完整下載"
+      }
+    },
+    "listeningAt": "{place} · 第 {verse} 節",
+    "stopListening": "停止朗讀",
+    "note": "筆記",
+    "noteOpen": "顯示筆記",
+    "studyHome": {
+      "title": "研讀",
+      "eyebrow": "聖經 · {version}",
+      "edit": "編輯",
+      "done": "完成",
+      "editHint": "點眼睛圖示即可隱藏或重新顯示某個區塊。",
+      "hidden": "已隱藏的區塊：{n}",
+      "hide": "隱藏「{section}」",
+      "show": "顯示「{section}」",
+      "back": "回到研讀",
+      "resume": "繼續你的閱讀",
+      "read": "閱讀",
+      "listen": "聆聽",
+      "library": "我的資料庫",
+      "highlights": "標記",
+      "favorites": "收藏",
+      "tags": "標籤",
+      "toReview": "待複習",
+      "plan": "我的計畫",
+      "planStart": "開始讀經計畫",
+      "planStartText": "依你的步調，每天讀聖經。",
+      "planToday": "今天：{reading}",
+      "planDone": "今天的進度已完成",
+      "explore": "深入研讀",
+      "search": "搜尋",
+      "searchText": "一段經文或幾個詞",
+      "concordance": "詞彙索引",
+      "concordanceText": "一個詞在整本聖經中的出現處",
+      "meditation": "默想",
+      "meditationText": "默想今天的經文",
+      "versions": "譯本",
+      "versionsText": "選擇你的聖經",
+      "offline": "離線",
+      "offlineText": "保存這本聖經",
+      "offlineDone": "這本聖經已保存",
+      "listenTitle": "聆聽聖經",
+      "listenChapter": "聆聽 {place}",
+      "listenText": "朗讀這一章，然後接著往下",
+      "memory": "背誦",
+      "memoryDue": "今天待複習：{n}",
+      "memoryUpToDate": "你所有的經文都複習過了。",
+      "review": "複習",
+      "memoryOpen": "查看我的經文"
+    },
+    "v2": {
+      "annotate": "註記",
+      "study": "研讀",
+      "share": "分享",
+      "note": "筆記",
+      "tag": "標籤",
+      "favorite": "收藏",
+      "unfavorite": "取消收藏",
+      "memorize": "背誦",
+      "copy": "複製",
+      "around": "上下文",
+      "compare": "比較",
+      "references": "串珠",
+      "concordance": "詞彙索引",
+      "image": "圖片",
+      "text": "文字",
+      "link": "連結",
+      "listenFrom": "從這裡開始聆聽",
+      "seeNote": "查看筆記",
+      "seeTags": "查看標籤",
+      "tabs": "你可以對這些經文做的事",
+      "editor": {
+        "title": "我的筆記",
+        "hint": "寫下這段經文對你說的話……",
+        "saved": "筆記已儲存",
+        "deleted": "筆記已刪除",
+        "saveFailed": "無法儲存筆記，請再試一次。",
+        "delete": "刪除筆記",
+        "deleteTitle": "要刪除這則筆記嗎？",
+        "deleteText": "它會從你的手機上清除。",
+        "draftTitle": "要保留草稿嗎？",
+        "saveDraft": "儲存",
+        "discard": "不儲存就離開",
+        "keepWriting": "繼續寫",
+        "more": "更多選項",
+        "quoteOffline": "這段經文的文字無法離線使用。",
+        "invalidLink": "這個連結沒有指向任何經文。",
+        "deleteFailed": "無法刪除筆記，請再試一次。"
+      },
+      "compareSheet": {
+        "title": "比較 · {passage}",
+        "choose": "選擇譯本",
+        "chooseTitle": "要比較的譯本",
+        "textOf": "{version} 的經文",
+        "download": "下載",
+        "downloadTip": "下載 {version}",
+        "offline": "還沒有在你的手機上。",
+        "error": "無法載入這段經文。",
+        "retry": "再試一次",
+        "none": "請選擇要比較的譯本。",
+        "empty": "這個譯本中沒有這段經文。",
+        "open": "用 {version} 閱讀"
+      },
+      "tags": {
+        "title": "標籤",
+        "newTag": "新標籤",
+        "add": "新增",
+        "empty": "還沒有標籤。點一節經文，再點「標籤」。",
+        "noVerses": "沒有經文使用這個標籤。",
+        "rename": "重新命名",
+        "renameTitle": "重新命名標籤",
+        "delete": "刪除",
+        "deleteTitle": "要刪除這個標籤嗎？",
+        "deleteText": "經文只會失去這個標籤。",
+        "more": "標籤 {name} 的選項",
+        "mergeTitle": "要合併兩個標籤嗎？",
+        "mergeText": "「{name}」已經存在。兩個標籤的經文會合併在一起。",
+        "merge": "合併",
+        "offline": "離線時無法顯示經文"
+      },
+      "aroundPage": {
+        "title": "{passage} 的上下文",
+        "readWhole": "閱讀整章",
+        "versions": "其他譯本",
+        "noteHintVerse": "寫下這節經文對你說的話……",
+        "noteHintPassage": "寫下這段經文對你說的話……",
+        "tags": "我的標籤",
+        "seeAll(plural, param=n)": {
+          "other": "查看全部 {n} 處串珠"
+        },
+        "review": "複習",
+        "learn": "背下來"
+      }
+    }
+  },
+  "profilePhoto": {
+    "title": "大頭照",
+    "add": "新增大頭照",
+    "change": "更換大頭照",
+    "seenBy": "其他成員會在你的名字出現的地方看到它。",
+    "camera": "拍照",
+    "gallery": "從相簿選擇",
+    "remove": "移除照片",
+    "cropTitle": "裁切你的照片",
+    "cropHint": "用手指移動和放大照片。",
+    "use": "使用這張照片",
+    "unreadable": "無法打開這張圖片，請選擇另一張。",
+    "saved": "你的大頭照已儲存。",
+    "removed": "你的大頭照已移除。"
+  },
+  "disciples": {
+    "title": "我的門徒",
+    "empty": "還沒有門徒",
+    "emptyText": "當有成員選你當他的門徒訓練導師或屬靈領袖，而你接受了邀請，他們就會出現在這裡。",
+    "count(plural, param=n)": {
+      "other": "{n} 位門徒"
+    },
+    "notShared": "沒有分享他的報告",
+    "roleMaker": "你是他的門徒訓練導師",
+    "roleAuthority": "你是他的屬靈領袖之一",
+    "dayGoals": "目標 {percent} %",
+    "dayItems": "{total} 個項目中填了 {filled} 個 · {percent} %",
+    "older": "查看前 30 天",
+    "noReports": "這段期間沒有報告。",
+    "searchHint": "姓名或使用者名稱",
+    "noMatch": "沒有符合「{search}」的門徒。",
+    "filter": "依日期篩選",
+    "filterPick": "選擇期間",
+    "filterTooLong": "最多只能選 92 天。",
+    "filterClear": "清除篩選",
+    "overdueTitle": "需要提醒 · {n}",
+    "upToDateTitle": "大家都跟上了",
+    "upToDate": "你所有的門徒最近都有填寫報告。",
+    "daysShort": "{n} 天",
+    "never": "還沒有報告",
+    "since": "已 {days} 沒有紀錄",
+    "remind": "提醒",
+    "reminded": "已提醒",
+    "remindAll": "全部提醒",
+    "remindSent": "已傳送提醒：{n}",
+    "remindNone": "今天已經提醒過了。",
+    "showAll": "查看其他 {n} 位",
+    "showLess": "收起",
+    "overdueHidden": "有 {n} 位沒有分享他們的報告：無從得知他們的情況。",
+    "toSee": "需要關心",
+    "lastToday": "今天已填寫報告",
+    "lastYesterday": "昨天已填寫報告",
+    "lastAgo(plural, param=n)": {
+      "other": "上次報告在 {n} 天前"
+    },
+    "presence(plural, param=n)": {
+      "zero": "最近 14 天沒有填寫任何一天",
+      "other": "最近 14 天填寫了 {n} 天"
+    },
+    "threshold": "沒有報告已達",
+    "thresholdLabel": "已 {days} 沒有報告",
+    "thresholdDays(plural, param=n)": {
+      "other": "{n} 天"
+    },
+    "monthTitle": "最近 30 天",
+    "filledOf30(plural, param=n)": {
+      "zero": "30 天中沒有填寫任何一天",
+      "other": "30 天中填寫了 {n} 天"
+    },
+    "streakDays(plural, param=n)": {
+      "other": "連續 {n} 天"
+    },
+    "withGoals": "{items} · 目標 {percent} %",
+    "noReportDay": "{date} · 沒有報告",
+    "noReportDays(plural, param=n)": {
+      "other": "{n} 天沒有報告"
+    }
+  },
+  "weekStory": {
+    "title": "你與神同在的一週",
+    "range": "{from} 到 {to}",
+    "intro": "回顧你這週與主同行的點點滴滴。",
+    "tapHint": "點右側前進，點左側返回。",
+    "faithfulLead": "你很忠心",
+    "emptyLead": "新的一週在等著你",
+    "days(plural, param=n)": {
+      "other": "{n} 天\n共 {total} 天"
+    },
+    "streak(plural, param=n)": {
+      "other": "連續 {n} 天"
+    },
+    "streakRecord(plural, param=n)": {
+      "other": "連續 {n} 天：你的紀錄！"
+    },
+    "emptyText": "每天填寫你的報告：你的下一週會寫在這裡。",
+    "prayerLead": "你禱告了",
+    "retreats(plural, param=n)": {
+      "other": "{n} 次退修"
+    },
+    "retreatsTime": "每次 15 分鐘 · 與主同在 {time}",
+    "faithfulMoment(plural, param=n)": {
+      "other": "你最忠心的時段：{moment}（{n} 次）"
+    },
+    "noRetreat": "本週沒有退修",
+    "noRetreatText": "中午的退修在等著你：與主同在 15 分鐘。",
+    "goalsLead": "你的目標",
+    "goalsReached": "平均達成",
+    "bestDay": "你最棒的一天：{day} · {percent}",
+    "summaryTitle": "我與神同在的一週",
+    "statDays": "天已填寫",
+    "statStreak(plural, param=n)": {
+      "other": "天連續"
+    },
+    "statRetreats(plural, param=n)": {
+      "other": "次退修"
+    },
+    "statGoals": "目標達成",
+    "share": "分享我的一週",
+    "homeText": "你這週的忠心、禱告和目標。",
+    "open": "查看我的一週",
+    "notificationTitle": "你與神同在的一週準備好了",
+    "notificationBody": "回顧你這週的忠心，並與人分享。",
+    "channel": "你與神同在的一週",
+    "thisWeek": "本週",
+    "pastWeeks": "過往的週",
+    "weekOf": "{date} 那一週",
+    "page": "{current} / {total}"
+  },
+  "yearStory": {
+    "title": "你與神同在的一年",
+    "since": "自 {date} 起",
+    "intro": "回顧你這一年與主同行的一切。",
+    "tapHint": "點右側前進，點左側返回。",
+    "page": "{current} / {total}",
+    "faithfulLead": "你很忠心",
+    "days(plural, param=n)": {
+      "other": "{n} 天\n共 {total} 天"
+    },
+    "bestStreak(plural, param=n)": {
+      "other": "你最長的連續紀錄：連續 {n} 天"
+    },
+    "faithfulMonth(plural, param=n)": {
+      "other": "你最忠心的月份：{month}（{n} 天）"
+    },
+    "prayerLead": "你禱告了",
+    "retreats(plural, param=n)": {
+      "other": "{n} 次退修"
+    },
+    "retreatsTime": "每次 15 分鐘 · 與主同在 {time}",
+    "prayerAlone": "個人禱告 {time}",
+    "prayerAloneText": "與主一同的個人禱告",
+    "faithfulMoment(plural, param=n)": {
+      "other": "你最忠心的時段：{moment}（{n} 次）"
+    },
+    "wordLead": "你讀了神的話語",
+    "memoryLead": "你把神的話藏在心裡",
+    "chapters(plural, param=n)": {
+      "other": "{n} 章"
+    },
+    "bibleShare": "佔整本聖經的 {percent}",
+    "wholeBible": "相當於整本聖經的份量！",
+    "versesKnown(plural, param=n)": {
+      "other": "節經文已背熟"
+    },
+    "versesLearning(plural, param=n)": {
+      "other": "節經文背誦中"
+    },
+    "fastLead": "你禁食了",
+    "fastDays(plural, param=n)": {
+      "other": "{n} 天"
+    },
+    "fastText": "在主面前禁食",
+    "fullFasts(plural, param=n)": {
+      "other": "天完全禁食"
+    },
+    "partialFasts(plural, param=n)": {
+      "other": "天部分禁食"
+    },
+    "goalsLead": "你的目標",
+    "goalsReached": "平均達成",
+    "bestMonth": "你最棒的月份：{month} · {percent}",
+    "summaryTitle": "我與神同在的一年",
+    "statDays": "天已填寫",
+    "statStreak(plural, param=n)": {
+      "other": "天連續，你的紀錄"
+    },
+    "statRetreats(plural, param=n)": {
+      "other": "次退修"
+    },
+    "statPrayer": "個人禱告",
+    "statChapters(plural, param=n)": {
+      "other": "章已讀"
+    },
+    "statFasts(plural, param=n)": {
+      "other": "天禁食"
+    },
+    "statGoals": "目標達成",
+    "emptyText": "每天填寫你的報告：你的一年會寫在這裡。",
+    "share": "分享我的一年",
+    "homeText": "你的忠心、你的禱告、神的話語：回顧你在 {year} 年與神同行的一切。",
+    "open": "查看我的一年",
+    "notificationTitle": "你與神同在的一年準備好了",
+    "notificationBody": "回顧你在 {year} 年與主同行的一切，並與人分享。",
+    "channel": "你與神同在的一年",
+    "moreTitle": "我與神同在的一年",
+    "moreSoFar": "{year} 年至今",
+    "moreDone": "整個 {year} 年"
+  },
+  "seekFirst": {
+    "title": "先求神",
+    "verse": "你們要先求他的國和他的義，這些東西都要加給你們了。",
+    "verseRef": "馬太福音 6:33",
+    "intro": "每天，你選擇的應用程式會保持關閉，直到你儲存今天的報告。用神開始你的一天，其餘的自然會跟上。",
+    "enable": "開啟",
+    "apps": "要保持關閉的應用程式",
+    "appsNone": "尚未選擇應用程式",
+    "appCount(plural, param=n)": {
+      "other": "{n} 個應用程式"
+    },
+    "categoryCount(plural, param=n)": {
+      "other": "{n} 個類別"
+    },
+    "siteCount(plural, param=n)": {
+      "other": "{n} 個網站"
+    },
+    "start": "從幾點開始關閉",
+    "pauses": "5 分鐘休息",
+    "pausesText": "每天 3 次，供緊急時使用",
+    "pausesLeft(plural, param=n)": {
+      "zero": "今天沒有休息次數了",
+      "other": "今天還剩 {n} 次休息"
+    },
+    "todayOpen": "今天你的應用程式已開啟：你先尋求了神。",
+    "todayLocked": "你的應用程式會保持關閉，直到今天的報告完成。",
+    "todayBefore": "如果你還沒儲存報告，你的應用程式會在 {time} 關閉。",
+    "fillReport": "填寫我的報告",
+    "denied": "沒有「螢幕使用時間」的權限，CMFI Connect 就無法關閉應用程式。你可以在「設定 › 螢幕使用時間」中允許。",
+    "noApps": "請至少選擇一個要保持關閉的應用程式。",
+    "unsupported": "這支手機即將支援。",
+    "moreOn": "從 {time} 起，直到完成報告",
+    "moreOff": "在完成報告前關閉應用程式",
+    "privacy": "CMFI Connect 看不到你選擇了哪些應用程式：你的 iPhone 會自己保管。",
+    "shield": {
+      "title": "先求神",
+      "subtitle": "{app} 會保持關閉，直到今天的報告完成。",
+      "thisApp": "這個應用程式",
+      "fill": "填寫我的報告",
+      "pause": "休息 5 分鐘（{n}/3）",
+      "notificationTitle": "先求神",
+      "notificationBody": "點這裡填寫你的報告。",
+      "serviceBody": "你的應用程式每天都會關閉，直到你完成報告。"
+    },
+    "permissionsAndroid": "為了關閉你的應用程式，CMFI Connect 需要兩項權限，請在即將打開的設定中開啟：「使用情況存取權」（用來得知哪個應用程式正在開啟）和「顯示在其他應用程式上層」（用來顯示「先求神」畫面）。所有資料都不會離開你的手機。",
+    "permissionsContinue": "繼續",
+    "deniedAndroid": "沒有這兩項權限，CMFI Connect 就無法關閉應用程式。你可以在「設定 › 應用程式 › 特殊存取權」中開啟。",
+    "privacyAndroid": "你選擇的應用程式只會留在你的手機上：CMFI Connect 絕不會傳送它們。"
+  },
+  "documents": {
+    "title": "我們的文件",
+    "subtitle": "教導、規章、表格……",
+    "moreSubtitle": "團契的資料庫",
+    "search": "搜尋文件",
+    "all": "全部",
+    "empty": "還沒有文件。團契發佈的文件會顯示在這裡。",
+    "none": "沒有符合你搜尋的文件。",
+    "sizeKb": "{n} KB",
+    "sizeMb": "{n} MB",
+    "pdf": "PDF",
+    "word": "Word",
+    "open": "打開文件",
+    "download": "下載",
+    "share": "分享",
+    "count(plural, param=n)": {
+      "other": "{n} 份文件"
+    },
+    "more": "顯示更多",
+    "admin": {
+      "title": "管理文件",
+      "manage": "管理文件",
+      "create": "新增文件",
+      "edit": "編輯文件",
+      "empty": "還沒有文件。點「新增文件」來發佈第一份。",
+      "file": "檔案",
+      "pickFile": "選擇 PDF 或 Word 檔案",
+      "fileHint": "從「檔案」或你的手機選取 · 最大 10 MB",
+      "replace": "更換",
+      "uploading": "正在傳送檔案…",
+      "tooLarge": "這個檔案太大了（最大 10 MB）。",
+      "fileRequired": "請選擇文件的檔案。",
+      "general": "文件",
+      "titleField": "標題",
+      "titleHint": "例如：內部規章",
+      "titleRequired": "請為文件填寫標題。",
+      "description": "說明（選填）",
+      "category": "類別",
+      "noCategory": "無",
+      "newCategory": "新類別",
+      "newCategoryHint": "類別名稱",
+      "visibility": "發佈",
+      "published": "立即發佈",
+      "publishedHint": "成員會在「我們的文件」中看到它。",
+      "notify": "通知成員",
+      "notifyHint": "首次發佈時傳送通知。",
+      "draft": "草稿",
+      "saved": "文件已儲存",
+      "deleted": "文件已刪除",
+      "delete": "刪除",
+      "deleteTitle": "要刪除這份文件嗎？",
+      "deleteText": "所有成員都將看不到它，且無法復原。"
+    }
+  },
+  "biblePlan": {
+    "title": "讀經計畫",
+    "duration": "期程",
+    "months3": "3 個月",
+    "months6": "6 個月",
+    "year": "1 年",
+    "custom": "其他",
+    "unitMonths(plural, param=n)": {
+      "other": "個月"
+    },
+    "unitYear": "年",
+    "days(plural, param=n)": {
+      "other": "{n} 天"
+    },
+    "scope": "閱讀範圍",
+    "scopes(map)": {
+      "bible": "整本聖經",
+      "newTestament": "新約",
+      "oldTestament": "舊約",
+      "psalmsProverbs": "詩篇和箴言"
+    },
+    "chaptersShort(plural, param=n)": {
+      "other": "{n} 章"
+    },
+    "oldTestament": "舊約",
+    "newTestament": "新約",
+    "order": "順序",
+    "orders(map)": {
+      "canonical": "按書卷順序",
+      "parallel": "每天新舊約並讀"
+    },
+    "reminder": "每日提醒",
+    "reminderAt": "提醒時間",
+    "summary": "{days} 天讀 {chapters} 章，每天約 {perDay}",
+    "chapterCount(plural, param=n)": {
+      "other": "{n} 章"
+    },
+    "inDays": "{days}內",
+    "perDayAbout": "每天約 {perDay}",
+    "customDays": "天數",
+    "customDaysHint": "1 到 730 天",
+    "endsOn": "結束於 {date}",
+    "startsOn": "計畫從 {date} 開始。",
+    "start": "開始計畫",
+    "dayOf": "第 {day} 天，共 {total} 天",
+    "today": "今天的進度",
+    "todayDone": "今天的進度完成了。做得好！",
+    "read": "閱讀",
+    "behind(plural, param=n)": {
+      "other": "落後 {n} 天"
+    },
+    "catchUp": "點這裡查看需要補讀的章節。",
+    "catchUpShort": "補讀",
+    "chaptersRead": "{total} 章中已讀 {read} 章",
+    "late": "落後",
+    "upcoming": "接下來",
+    "dayNumber": "第 {n} 天",
+    "finished": "計畫完成了！你全部讀完了。",
+    "stop": "停止計畫",
+    "stopTitle": "要停止這個計畫嗎？",
+    "stopText": "你在這個計畫中的進度會被清除。已計入你報告的章數仍會保留。",
+    "reminderTitle": "今天的讀經",
+    "reminderChannel": "讀經計畫",
+    "homeTitle": "今天的讀經",
+    "check": "將 {chapter} 標為已讀",
+    "uncheck": "{chapter}：已讀",
+    "listen": "聆聽今天的讀經"
+  },
+  "teachings": {
+    "title": "教導",
+    "subtitle": "隨時隨地聆聽神的話語",
+    "search": "搜尋信息、講員……",
+    "all": "全部",
+    "downloadedChip": "已下載",
+    "count(plural, param=n)": {
+      "other": "{n} 篇信息"
+    },
+    "empty": "還沒有教導。",
+    "none": "沒有符合的教導。",
+    "noneDownloaded": "沒有已下載的信息。點信息上的雲朵圖示，就能在沒有網路時聆聽。",
+    "more": "查看更多",
+    "offline": "沒有網路：以下是保存在你手機上的信息。",
+    "play": "聆聽",
+    "pause": "暫停",
+    "heard": "已聽過",
+    "download": "下載以離線聆聽",
+    "downloaded": "已保存在你的手機上",
+    "removed": "已從手機移除",
+    "cancelDownload": "停止下載",
+    "removeDownload": "從手機移除",
+    "share": "分享",
+    "back15": "倒退 15 秒",
+    "forward15": "快轉 15 秒",
+    "speed": "速度 {speed}",
+    "recordedOn": "{date} 的信息",
+    "moreSubtitle": "可聆聽的講道和教導",
+    "closePlayer": "關閉播放器",
+    "downloadPremium": "升級 Premium 才能下載",
+    "filters": "篩選",
+    "filtersTitle": "縮小清單範圍",
+    "speakerLabel": "講員",
+    "allSpeakers": "所有講員",
+    "yearLabel": "年份",
+    "allYears": "所有年份",
+    "editionLabel": "屆次",
+    "allEditions": "所有屆次",
+    "dayLabel": "日",
+    "allDays": "所有日期",
+    "dayChip(n)": "第 {n} 天",
+    "clearFilters": "全部清除",
+    "showResults": "顯示",
+    "dayMessage": "第 {day} 天，第 {n} 篇信息",
+    "minutes": "{n} 分鐘",
+    "hoursMinutes": "{h} 小時 {m} 分",
+    "left": "剩 {time}",
+    "nowPlaying": "播放中",
+    "resume": "繼續",
+    "editions": "屆次",
+    "allOfCategory": "所有信息",
+    "backToShelves": "回到 {name} 的各個分類",
+    "editionsCount(plural, param=n)": {
+      "other": "{n} 屆"
+    },
+    "allOfShelves(plural, param=n)": {
+      "other": "查看 {name} 的全部 {n} 篇信息"
+    },
+    "outsideEdition(plural, param=n)": {
+      "other": "另外還有 {n} 篇信息，不在這一屆"
+    },
+    "batchDownload(plural, param=n)": {
+      "other": "下載這 {n} 篇信息"
+    },
+    "batchRest(plural, param=n)": {
+      "other": "下載缺少的 {n} 篇信息"
+    },
+    "batchTitle": "要保存到手機嗎？",
+    "batchText(plural, param=n)": {
+      "other": "{n} 篇信息，共 {size}，可在沒有網路時聆聽。建議使用 Wi-Fi：它們會一篇接著一篇下載。"
+    },
+    "batchConfirm": "下載",
+    "batchProgress(plural, param=total)": {
+      "other": "下載中：{done} / {total}"
+    },
+    "batchStop": "停止",
+    "batchKept(plural, param=n)": {
+      "other": "這 {n} 篇信息已在你的手機上"
+    },
+    "batchRemove": "移除",
+    "batchRemoveTitle": "要從手機移除這些信息嗎？",
+    "batchRemoveText(plural, param=n)": {
+      "other": "這 {n} 篇信息將無法在沒有網路時播放。你可以再次下載。"
+    },
+    "sizeMb": "{n} MB",
+    "sizeGb": "{n} GB",
+    "daysCount(plural, param=n)": {
+      "other": "{n} 天"
+    },
+    "andOthers(plural, param=n)": {
+      "other": "{name} 等 {n} 位其他人"
+    },
+    "showCount(plural, param=n)": {
+      "other": "顯示 {n} 篇信息"
+    },
+    "searchOpen": "搜尋",
+    "searchClose": "關閉搜尋",
+    "dayAll": "全部",
+    "previousMessage": "上一篇信息",
+    "nextMessage": "下一篇信息",
+    "upNext": "接下來",
+    "continuous": "連續播放",
+    "sleepTimer": "睡眠計時器",
+    "sleepIn": "{n} 分鐘後",
+    "sleepInHour": "1 小時後",
+    "sleepAtEnd": "這篇信息結束時",
+    "sleepOff": "關閉計時器",
+    "sleepUntil": "將在 {time} 停止",
+    "sleepAfterThis": "將在這篇信息結束時停止",
+    "nextUnavailable": "沒有網路時，無法播放接下來的內容。"
+  },
+  "meditation": {
+    "title": "今日默想",
+    "history": "我的默想",
+    "questions": [
+      "這段經文告訴我神是怎樣的神？",
+      "有沒有應許、命令，或需要離棄的罪？",
+      "今天我要帶著的是什麼"
+    ],
+    "answerHint": "你的回答（選填）",
+    "finish": "完成我的默想",
+    "done": "默想完成 · {time}",
+    "doneShort": "完成",
+    "undo": "復原",
+    "counted": "已加入你的報告",
+    "kept": "默想已保存",
+    "undone": "已從你的報告中移除",
+    "empty": "你的默想會顯示在這裡。"
+  },
+  "memorize": {
+    "title": "背誦經文",
+    "subtitle": "把神的話藏在心裡",
+    "toReview": "待複習",
+    "learning": "背誦中",
+    "known": "已熟記",
+    "reviewCount(plural, param=n)": {
+      "other": "複習 {n} 節經文"
+    },
+    "nothingDue": "今天沒有要複習的。",
+    "nextOn": "下次複習：{date}。",
+    "tomorrow": "明天",
+    "reminder": "複習提醒",
+    "reminderAt": "提醒時間",
+    "myVerses": "我的經文",
+    "howToAdd": "要新增經文：在聖經中點一節經文，再點工具列上的大腦圖示。",
+    "empty": "還沒有要背誦的經文。",
+    "openBible": "打開聖經",
+    "late": "逾期",
+    "today": "今天",
+    "dueIn(plural, param=n)": {
+      "other": "{n} 天後"
+    },
+    "stages(map)": {
+      "fresh": "新的",
+      "learning": "背誦中",
+      "known": "已熟記"
+    },
+    "stats": "{stage} · 忘記 {lapses} 次",
+    "reviewNow": "現在複習",
+    "remove": "移除",
+    "removeTitle": "要移除這節經文嗎？",
+    "removeText": "它的進度會被清除。",
+    "removed": "經文已移除",
+    "progress": "{done} / {total}",
+    "show": "顯示經文",
+    "hints(map)": {
+      "full": "全文",
+      "gaps": "挖空",
+      "initials": "首字",
+      "none": "無"
+    },
+    "recite": "先背誦這節經文，再檢查。",
+    "grades(map)": {
+      "again": "重來",
+      "hard": "困難",
+      "good": "良好",
+      "easy": "簡單"
+    },
+    "now": "馬上",
+    "later(plural, param=n)": {
+      "other": "{n} 天"
+    },
+    "doneTitle": "複習完成！",
+    "doneText(plural, param=n)": {
+      "other": "你複習了 {n} 節經文。願神的話充充滿滿地住在你心裡！"
+    },
+    "back": "返回",
+    "reminderTitle": "你要複習的經文",
+    "reminderBody(plural, param=n)": {
+      "other": "今天有 {n} 節經文在等你。"
+    },
+    "reminderChannel": "背誦經文",
+    "homeTitle": "待複習的經文",
+    "homeText(plural, param=n)": {
+      "other": "{n} 節經文在等你"
+    },
+    "menu": "背誦經文",
+    "memorize": "背誦",
+    "added": "已加入你要背誦的經文",
+    "already": "這段經文已經在你的經文中"
+  },
+  "souls": {
+    "title": "靈魂跟進",
+    "subtitle": "「得人的是有智慧的。」箴言 11:30",
+    "search": "搜尋一個人…",
+    "people": "人數",
+    "received": "已接受耶穌",
+    "toContact": "待聯絡",
+    "all": "全部",
+    "stages(map)": {
+      "met": "已認識",
+      "interested": "有興趣",
+      "received": "已接受耶穌",
+      "followUp": "栽培中",
+      "church": "來教會",
+      "baptized": "已受洗"
+    },
+    "contactSection": "需要再次聯絡",
+    "everyone": "所有人",
+    "contactToday": "今天聯絡",
+    "contactLate(plural, param=n)": {
+      "other": "已逾期 {n} 天"
+    },
+    "contactOn": "下次聯絡：{date}",
+    "empty": "在這裡記下你傳福音的對象：為他們禱告，並帶他們來教會。",
+    "none": "沒有符合的人。",
+    "add": "新增",
+    "addTitle": "新增一個人",
+    "editTitle": "編輯",
+    "name": "姓名",
+    "nameRequired": "請填寫姓名。",
+    "phone": "電話",
+    "place": "認識的地點",
+    "metOn": "認識的日期",
+    "stage": "這個人目前在哪個階段？",
+    "firstNote": "備註（選填）",
+    "noteHint": "談了什麼、禱告事項……",
+    "save": "儲存",
+    "saved": "已儲存",
+    "call": "撥打電話",
+    "whatsApp": "WhatsApp",
+    "sms": "簡訊",
+    "edit": "編輯",
+    "delete": "刪除",
+    "deleteTitle": "要刪除 {name} 嗎？",
+    "deleteText": "他的備註會一併清除。",
+    "deleted": "已刪除",
+    "nextContact": "下次聯絡",
+    "plan": "設定提醒",
+    "change": "更改日期",
+    "clear": "移除提醒",
+    "noContact": "沒有設定提醒",
+    "metAt": "{date} 認識",
+    "notes": "備註",
+    "addNote": "新增備註",
+    "noNotes": "還沒有備註。",
+    "deleteNote": "刪除備註",
+    "export": "匯出（試算表）",
+    "csv": {
+      "name": "姓名",
+      "phone": "電話",
+      "place": "地點",
+      "metOn": "認識日期",
+      "stage": "階段",
+      "next": "下次聯絡",
+      "notes": "備註"
+    },
+    "lock": "用{method}鎖定",
+    "lockedTitle": "你的靈魂跟進已鎖定",
+    "unlock": "解鎖",
+    "unlockReason": "打開你的靈魂跟進",
+    "privacy": "這些資料保存在你的帳號中，只有你自己看得到：其他人看不到，連你的屬靈領袖也不行。",
+    "reminderTitle": "靈魂跟進",
+    "reminderBody(plural, param=n)": {
+      "other": "今天有 {n} 個人要聯絡。"
+    },
+    "reminderChannel": "靈魂跟進",
+    "moreSubtitle": "你傳福音的對象",
+    "prayToday": "今天，為這些人禱告",
+    "prayerReminder": "每天早上提醒我",
+    "prayerReminderAt": "禱告提醒時間",
+    "prayerTitle": "為一個靈魂禱告",
+    "prayerBody": "花一點時間，為今天的這個人禱告。",
+    "prayerChannel": "為靈魂禱告"
+  },
+  "fasts": {
+    "title": "我的禁食",
+    "intro": "為神分別出來：選擇你的禁食方式和禁食的目的。每守住一天，都會計入你的報告。",
+    "moreSubtitle": "完全禁食或部分禁食，每天計算",
+    "kind": "你的禁食",
+    "kinds(map)": {
+      "full": "完全禁食",
+      "partial": "部分禁食"
+    },
+    "kindTexts(map)": {
+      "full": "從現在起，日夜 24 小時不間斷。",
+      "partial": "每天禁食到你選擇的時間，然後開齋。"
+    },
+    "length": "期程",
+    "days(plural, param=n)": {
+      "other": "{n} 天"
+    },
+    "endEachDay": "每天禁食結束的時間",
+    "topics": "我為這些事禁食",
+    "topicHint": "一個禱告事項…",
+    "addTopic": "新增事項",
+    "removeTopic": "移除事項",
+    "history": "我最近的禁食",
+    "kept": "{days} 天中守住 {kept} 天",
+    "start": "開始禁食",
+    "until": "到 {date}",
+    "hoursLeft": "{h} 小時 {m} 分",
+    "minutesLeft": "{m} 分鐘",
+    "dayOf": "第 {day} 天，共 {total} 天",
+    "dayEnds": "今天在 {time} 結束",
+    "stop": "結束禁食",
+    "stopTitle": "要結束你的禁食嗎？",
+    "stopText": "已守住的日子仍會計入。進行中的這一天則不計入。",
+    "counted(plural, param=n)": {
+      "other": "你的報告已計入 {n} 天禁食"
+    },
+    "reportNote": "每守住一天，會在你報告的「{item}」加 1。",
+    "items(map)": {
+      "full": "完全禁食",
+      "partial": "部分禁食"
+    },
+    "dayTitle": "第 {day} 天禁食完成",
+    "dayBody": "已計入你的報告。要堅強，繼續加油！",
+    "endTitle": "你的禁食結束了",
+    "endBody": "願主垂聽你的禱告。",
+    "channel": "我的禁食",
+    "homeTitle": "禁食 · 第 {day} 天，共 {total} 天",
+    "homeText": "今天在 {time} 結束"
+  },
+  "received": {
+    "title": "收到的報告",
+    "subtitle": "你的門徒在應用程式中傳來的報告",
+    "unreadCount(plural, param=n)": {
+      "other": "{n} 則新的"
+    },
+    "empty": "還沒有收到報告。當門徒在應用程式中把報告傳給你，就會出現在這裡。",
+    "day": "{date}",
+    "period": "{from} 到 {to}",
+    "unread": "新",
+    "yourReply": "你的回覆：「{text}」",
+    "open": "查看",
+    "encourage": "鼓勵",
+    "editReply": "編輯",
+    "encourageTitle": "給 {name} 的一句話",
+    "suggestions": [
+      "真是忠心，繼續加油！",
+      "我在為你禱告。",
+      "願神加添你力量！",
+      "你的堅持很棒。"
+    ],
+    "hint": "寫下你的鼓勵…",
+    "send": "傳送",
+    "sent": "{name} 收到你的話了"
+  },
+  "update": {
+    "requiredTitle": "需要更新",
+    "requiredText": "這個版本的應用程式已不再支援。請安裝新版本才能繼續使用。",
+    "availableTitle": "有新版本",
+    "availableText": "{version} 版已準備好，包含改進和修正。",
+    "update": "更新",
+    "later": "稍後",
+    "versions": "你的版本：{installed} · 新版本：{target}",
+    "downloading": "正在下載更新…",
+    "readyTitle": "更新已準備好",
+    "readyText": "請重新啟動應用程式以安裝；否則會在你離開應用程式時安裝。",
+    "restart": "重新啟動",
+    "failed": "無法打開應用程式商店，請稍後再試。",
+    "moreButton": "更新到 {version} 版"
+  },
+  "journey": {
+    "title": "我的腳蹤",
+    "subtitle": "這條路上的每一步，只有你看得到",
+    "count": "{total} 個中達成 {n} 個",
+    "reachedOn": "{date} 達成",
+    "toReach": "待達成",
+    "newStep": "新的一步",
+    "see": "查看我的腳蹤",
+    "go": "繼續",
+    "groups": {
+      "faithfulness": "忠心",
+      "prayer": "禱告",
+      "word": "話語",
+      "souls": "靈魂",
+      "together": "同行"
+    },
+    "steps": {
+      "firstReport": {
+        "title": "第一步",
+        "text": "儲存你的第一份報告。"
+      },
+      "streak7": {
+        "title": "忠心的一週",
+        "text": "連續 7 天都有報告。"
+      },
+      "streak30": {
+        "title": "與神同在的一個月",
+        "text": "連續 30 天都有報告。"
+      },
+      "streak100": {
+        "title": "一百天",
+        "text": "連續 100 天都有報告。"
+      },
+      "streak365": {
+        "title": "整整一年",
+        "text": "連續 365 天都有報告。"
+      },
+      "fullDay": {
+        "title": "四個步驟",
+        "text": "完成一天的 4 個步驟。"
+      },
+      "sevenFullDays": {
+        "title": "七個完整的日子",
+        "text": "完成一天的 4 個步驟，共七次。"
+      },
+      "fourRetreats": {
+        "title": "禱告的一天",
+        "text": "在同一天完成 4 次退修。"
+      },
+      "planDone": {
+        "title": "計畫完成",
+        "text": "完成一個讀經計畫。"
+      },
+      "lyricsShared": {
+        "title": "分享一首詩歌",
+        "text": "分享一首詩歌的歌詞。"
+      },
+      "firstSoul": {
+        "title": "撒種的人",
+        "text": "開始跟進你的第一個靈魂。"
+      },
+      "tenSouls": {
+        "title": "跟進十個靈魂",
+        "text": "在靈魂跟進中跟進 10 個人。"
+      },
+      "soulBaptized": {
+        "title": "一個靈魂受洗",
+        "text": "你跟進的人受洗了。"
+      },
+      "firstSending": {
+        "title": "彼此交代",
+        "text": "在應用程式中把你的報告傳給一位屬靈領袖。"
+      },
+      "firstEncouragement": {
+        "title": "鼓勵者",
+        "text": "傳一句鼓勵的話給一位門徒。"
+      }
+    },
+    "daily": {
+      "title": "你今天的 4 個步驟",
+      "progress": "{n} / 4",
+      "report": "填寫我的報告",
+      "prayer": "完成一次禱告退修",
+      "word": "讀一章聖經",
+      "wordPlan": "讀計畫中的章節",
+      "meditation": "默想神的話語",
+      "allDone": "四個步驟都完成了。願你與神同在，度過美好的一天！",
+      "done": "完成"
+    },
+    "grace": {
+      "day": "恩典日",
+      "used": "恩典日 {day}：你的連續紀錄繼續保持。",
+      "title": "恩典日",
+      "text": "你在 {day} 沒有填寫報告，但你的連續紀錄仍然繼續：每週有一個恩典日保護它。明天是新的開始。",
+      "ok": "謝謝！"
+    }
+  },
+  "gamification": {
+    "tabs": {
+      "path": "旅程",
+      "cards": "我的卡片"
+    },
+    "next": {
+      "title": "你的下一個里程碑",
+      "eyebrow": "下一個里程碑",
+      "family": "{total} 個中完成 {done} 個",
+      "allReached": "你已經達成所有開放的里程碑。這條路還會繼續，一天接著一天。",
+      "cardsCount(plural, param=n)": {
+        "other": "{total} 張中有 {n} 張卡片"
+      },
+      "remainingReports(plural, param=n)": {
+        "other": "還差 {n} 份報告"
+      },
+      "remainingActions(plural, param=n)": {
+        "other": "還差 {n} 步"
+      },
+      "remainingDays(plural, param=n)": {
+        "other": "還差 {n} 天"
+      },
+      "remainingFullDays(plural, param=n)": {
+        "other": "還差 {n} 個完整的日子"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "other": "還差 {n} 次退修"
+      },
+      "remainingChapters(plural, param=n)": {
+        "other": "還差 {n} 章"
+      },
+      "remainingSouls(plural, param=n)": {
+        "other": "還差 {n} 個靈魂"
+      }
+    },
+    "cap": {
+      "title": "本週目標",
+      "intro": "為這一週選一個目標。它屬於你，會隨著這一週結束，也不會拿走你任何東西。",
+      "none": "本週沒有目標。",
+      "noneText": "這樣也很好：你隨時都可以選一個。",
+      "choose": "選擇目標",
+      "change": "更改",
+      "progress": "{target} 中完成 {done}",
+      "kept": "目標達成。做得好！",
+      "missed": "{target} 中完成 {done}：目標到此結束，沒有任何懲罰。",
+      "sheetTitle": "你這一週的目標",
+      "sheetText": "只要一個承諾，由你自己選擇。你可以更改或放下它：不會有任何責備。",
+      "skip": "這週不要",
+      "remainingReports(plural, param=n)": {
+        "other": "還差 {n} 天有報告"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "other": "還差 {n} 次退修"
+      },
+      "remainingChapters(plural, param=n)": {
+        "other": "還差 {n} 章"
+      },
+      "suggestReports(plural, param=n)": {
+        "other": "{n} 天有報告"
+      },
+      "suggestRetreats(plural, param=n)": {
+        "other": "{n} 次退修"
+      },
+      "suggestChapters(plural, param=n)": {
+        "other": "{n} 章"
+      }
+    },
+    "cards": {
+      "subtitle": "你所達成的里程碑卡片，可以收藏，也可以分享。",
+      "empty": "你的第一張卡片在等著你：它會隨著你的第一份報告而來。",
+      "locked": "待達成",
+      "lockedTitle": "這張卡片在等著你",
+      "lockedText": "達成「{name}」就能獲得。",
+      "pageTitle": "你的卡片",
+      "share": "分享卡片",
+      "shareSubject": "我在 CMFI Connect 上達成了「{name}」"
+    },
+    "collective": {
+      "title": "團體的旅程",
+      "sharedThisWeek(plural, param=n)": {
+        "other": "{total} 位門徒中有 {n} 位本週分享了報告"
+      },
+      "empty": "本週還沒有人分享。每個人都按自己的步調前行。",
+      "reports(plural, param=n)": {
+        "other": "本週收到 {n} 份報告"
+      },
+      "noDisciples": "這條路也是一起走的：當你陪伴門徒時，他們本週的旅程會顯示在這裡，不會顯示姓名。",
+      "anonymous": "這是整個團體的總數，沒有姓名，也沒有排名。"
+    }
+  },
+  "menu": {
+    "open": "打開選單",
+    "discover": "探索",
+    "seeProfile": "查看我的個人資料"
+  },
+  "me": {
+    "title": "我的個人資料",
+    "firstDay": "填寫你的第一份報告：你的連續紀錄從今天開始。",
+    "edit": "編輯我的個人資料",
+    "journey": "我的旅程",
+    "streak": "連續天數",
+    "steps": "腳蹤",
+    "timeMonth": "本月與神同在",
+    "nextStep": "下一個：{name}",
+    "soulsDue": "{n} 位需要再次聯絡",
+    "souls(plural, param=n)": {
+      "other": "{n} 人"
+    }
+  },
+  "settings": {
+    "analytics": "協助改善應用程式",
+    "analyticsText": "使用統計資料，不包含你的姓名、號碼或你寫的內容",
+    "title": "設定",
+    "practice": "我的操練",
+    "help": "說明",
+    "contact": "聯絡我們",
+    "privacy": "隱私權",
+    "terms": "使用條款",
+    "storage": "儲存空間",
+    "bibleAudio": "已下載的有聲聖經"
+  },
+  "reading": {
+    "title": "我的閱讀",
+    "moreSubtitle": "你正在讀的書，一頁一頁讀下去",
+    "moreCount(plural, param=n)": {
+      "other": "{n} 本書閱讀中"
+    },
+    "add": "新增一本書",
+    "reading": "閱讀中",
+    "finished": "已讀完",
+    "setAside": "擱置",
+    "empty": "還沒有書",
+    "emptyText": "新增你正在讀的書：你報告中填寫的頁數會推進它的進度。",
+    "page": "第 {page} 頁，共 {total} 頁",
+    "finishedOn": "{date} 讀完",
+    "monthBooks(plural, param=n)": {
+      "other": "{month}讀完的書"
+    },
+    "inYear": "{year} 年",
+    "pagesRead": "已讀頁數",
+    "chart": "{year} 年每個月讀完的書",
+    "chartMonth(plural, param=n)": {
+      "other": "{month}：{n} 本書"
+    },
+    "pick": "你正在讀哪一本書？",
+    "mine": "我閱讀中的書",
+    "choose": "選擇所讀的書",
+    "change": "更換",
+    "current": "目前的書",
+    "readUpTo": "已讀到第 {page} 頁",
+    "willReach": "你會讀到第 {page} 頁，共 {total} 頁",
+    "searchHint": "書名或作者",
+    "searchUnavailable": "目前無法搜尋，請手動輸入這本書。",
+    "noResult": "找不到這本書，請手動輸入。",
+    "manual": "找不到嗎？手動輸入書名、作者和頁數",
+    "fieldTitle": "書名",
+    "fieldAuthor": "作者",
+    "fieldPages": "頁數",
+    "titleRequired": "請輸入書名。",
+    "pagesRequired": "請輸入頁數（1 到 20,000）。",
+    "pages(plural, param=n)": {
+      "other": "{n} 頁"
+    },
+    "pagesUnknown": "待輸入頁數",
+    "added": "「{title}」已加入你的閱讀",
+    "finishedQuestion": "你讀完這本書了嗎？",
+    "finishedText": "你讀到第 {page} 頁，共 {total} 頁。",
+    "finishedYes": "是的，我讀完了",
+    "finishedNo": "還沒有，我繼續讀",
+    "finishedToast": "做得好，讀完一本書了！",
+    "monthCount(plural, param=n)": {
+      "other": "{month}的第 {n} 本書"
+    },
+    "markFinished": "標為已讀完",
+    "readAgain": "再讀一次",
+    "putAside": "擱置",
+    "remove": "從我的閱讀中移除",
+    "removeTitle": "要移除這本書嗎？",
+    "removeText": "「{title}」會從你的閱讀中移除。你報告中的頁數仍會保留。",
+    "booksFinished(plural, param=n)": {
+      "zero": "這段期間沒有讀完任何一本書",
+      "other": "這段期間讀完了 {n} 本書"
+    },
+    "bookOf": "書：{title}",
+    "edit": "編輯",
+    "editTitle": "編輯這本書",
+    "save": "儲存",
+    "saved": "書籍資料已更新。"
+  },
+  "games": {
+    "soonTitle": "遊戲即將推出",
+    "soonText": "邊玩邊學神的話語：關卡、積分，還有成員之間的排行榜。再耐心等一下！",
+    "start": "開始",
+    "replay": "再玩一次",
+    "check": "檢查",
+    "next": "繼續",
+    "locked": "請先完成它前面的課程。",
+    "right": "答對了！",
+    "wrong": "不太對",
+    "rightAnswer": "正確答案：{answer}",
+    "retry": "再看一次",
+    "quit": "離開課程",
+    "quitTitle": "要離開課程嗎？",
+    "quitText": "這堂課中你的答案不會被保存。",
+    "quitConfirm": "離開",
+    "done": "課程完成！",
+    "perfect": "全部答對！",
+    "replayDone": "課程複習完成！",
+    "points": "積分",
+    "firstTry": "一次答對",
+    "stars": "星星",
+    "streak(plural, param=n)": {
+      "other": "連續 {n} 天"
+    },
+    "levelUp": "達到第 {n} 級！",
+    "level": "第 {n} 級",
+    "levelOf": "第 {n} 級 · {total} 個中完成 {done} 個",
+    "goal": "{goal} 中完成 {done}",
+    "goalLabel": "今日目標：{goal} 分中已得 {done} 分",
+    "pointsLabel": "{n} 分",
+    "streakLabel": "遊戲連續天數",
+    "sending": "正在傳送你的課程…",
+    "sendFailed": "無法傳送你的課程。它不會遺失：等網路恢復後再試一次。",
+    "sendRetry": "再試一次",
+    "lessonDone": "課程已完成",
+    "lessonLocked": "課程未解鎖",
+    "leaderboard": "排行榜",
+    "week": "本週",
+    "ever": "歷來",
+    "scopeAll": "所有人",
+    "scopeCircle": "我的圈子",
+    "joinTitle": "要出現在排行榜上嗎？",
+    "joinText": "其他成員會看到你的使用者名稱、照片和遊戲積分。你隨時可以改變主意。",
+    "joinYes": "好，我要參加",
+    "joinNo": "不用了，謝謝",
+    "appear": "出現在排行榜上",
+    "boardEmpty": "本週還沒有人玩。來當第一個吧。",
+    "boardEmptyCircle": "你的圈子裡還沒有人在這裡得分。",
+    "notInBoard": "你沒有出現在排行榜上。",
+    "you": "你",
+    "dailyTitle": "今日挑戰",
+    "dailyText": "5 道題目 · +15 分",
+    "dailyDone": "今日挑戰完成了。明天見！",
+    "dailyEnd": "挑戰完成！",
+    "seeBoard": "查看排行榜",
+    "rank": "第 {n} 名",
+    "sendLater": "你可以離開：等網路恢復後，它會自動傳送。",
+    "readIn": "在「{place}」閱讀",
+    "levelStars": "星星：{total} 顆中有 {stars} 顆",
+    "combo(plural, param=n)": {
+      "other": "連續答對 {n} 題！"
+    },
+    "letters": "ABCD",
+    "orderHint": "依正確的順序點選項目。點一個位置可以清空它。",
+    "matchHint": "先點左邊的一個項目，再點右邊與它配對的項目。",
+    "offlineTitle": "離線遊玩",
+    "offlineText(plural, param=n)": {
+      "other": "下載這個課程的 {n} 堂課"
+    },
+    "offlineKept": "課程已保存在你的手機上",
+    "offlineLoading": "下載中…",
+    "offlineUpdate": "更新",
+    "offlineRemove": "從手機移除",
+    "offlineDone": "課程已保存：沒有網路也能玩。",
+    "offlineBanner": "離線中：等網路恢復後，你的課程會馬上傳送。",
+    "flightShort": "加分關卡",
+    "offlineKeptShort": "已保存",
+    "offlineShort(plural, param=n)": {
+      "other": "{n} 堂課"
+    },
+    "flightTitle": "飛行中的經文",
+    "flightText": "加分關卡：依順序接住一節經文的字詞",
+    "flightHint": "點 Zoé 的上方或下方讓她飛起來，並依順序接住字詞。",
+    "flightWon": "經文背熟了！",
+    "flightLost": "Zoé 的愛心用完了",
+    "flightLostText": "沒關係：經文還在等你。再試一次！",
+    "flightAgain": "再試一次",
+    "flightNext": "換一節經文",
+    "flightDone": "完成",
+    "journey": {
+      "title": "征服迦南",
+      "subtitle": "從埃及到迦南，每一站一節經文",
+      "stage": "第 {n} 站，共 {total} 站",
+      "places": [
+        "埃及",
+        "出埃及的路",
+        "紅海",
+        "以琳",
+        "利非訂",
+        "西奈",
+        "會幕",
+        "加低斯",
+        "摩押平原",
+        "約旦河",
+        "耶利哥",
+        "迦南"
+      ],
+      "stories": [
+        "以色列人在埃及為奴，向神哀求，神垂聽了。",
+        "逾越節的夜晚，耶和華領祂的百姓出來。",
+        "海分開了：以色列人走過乾地。",
+        "經過乾渴之後，來到十二股水泉和七十棵棕樹之處。",
+        "亞瑪力人來攻擊；摩西一直舉起他的手。",
+        "在山腳下，神頒布祂的律法。",
+        "耶和華的榮光充滿了帳幕。",
+        "十個探子心裡懼怕；約書亞和迦勒卻相信。",
+        "進入應許之地前，摩西提醒以色列人要愛神。",
+        "約旦河在約櫃面前停住了。",
+        "繞城七日，城牆就倒塌了。",
+        "應許之地：神應驗了祂所有的話。"
+      ],
+      "won": "通過這一站！",
+      "finished": "你進入迦南了！",
+      "finishedText": "從埃及到迦南：你已把旅程中的十二節經文存在心裡。",
+      "next": "下一站",
+      "map": "查看地圖",
+      "play": "開始",
+      "free": "自由飛行",
+      "freeText": "隨機一節經文，純粹享受樂趣",
+      "locked": "{place}，這一站尚未開放",
+      "open": "{place}，可以挑戰的站",
+      "done": "{place}，已通過的站",
+      "kept": "{total} 中完成 {n}"
+    },
+    "flightHearts(plural, param=n)": {
+      "other": "{n} 顆愛心"
+    }
+  },
+  "sheetImport": {
+    "title": "從 Excel 匯入",
+    "intro": "一次補填你過去的日子：一個 Excel 檔案，每天一列。已經有報告的日子不會被取代。",
+    "dateColumn": "日期",
+    "modelName": "report_template",
+    "modelTitle": "取得範本",
+    "modelText": "一個 Excel 檔案，你的項目是各個欄位。每天寫一列：日期（2026-11-03 或 03/11/2026），然後是你的數字。時間長度以分鐘計算。",
+    "modelButton": "下載範本",
+    "fileTitle": "選擇你填好的檔案",
+    "fileText": "與範本格式相同的 .xlsx 檔案。在你確認之前，不會儲存任何內容。",
+    "fileButton": "選擇 Excel 檔案",
+    "notExcel": "這個檔案不是可讀取的 Excel 檔案（.xlsx）。",
+    "toFill(plural, param=n)": {
+      "other": "{n} 天待匯入"
+    },
+    "nothing": "這個檔案中沒有可匯入的日子。",
+    "alreadyFilled(plural, param=n)": {
+      "other": "{n} 天已經填寫過，保持原樣"
+    },
+    "future(plural, param=n)": {
+      "other": "{n} 列是未來的日期，已忽略"
+    },
+    "badRows(plural, param=n)": {
+      "other": "{n} 列無法讀取（第 {rows} 列）：日期或數字需要修正"
+    },
+    "unknownColumns": "無法辨識的欄位：{columns}",
+    "run(plural, param=n)": {
+      "other": "匯入 {n} 天"
+    },
+    "progress": "{total} 中的 {done}…",
+    "saved(plural, param=n)": {
+      "other": "已匯入 {n} 天。"
+    },
+    "failed(plural, param=n)": {
+      "other": "{n} 天無法儲存。"
+    },
+    "exportTile": "匯出",
+    "exportHint": "PDF、試算表、WhatsApp",
+    "importTile": "匯入",
+    "importHint": "從 Excel"
+  },
+  "donation": {
+    "title": "奉獻",
+    "menuHint": "以你選擇的金額支持這個應用程式",
+    "intro": "以你選擇的金額奉獻來支持這個應用程式。你可以用 Mobile Money 或信用卡安全地付款。",
+    "amount": "金額",
+    "other": "其他金額",
+    "bounds": "介於 {min} 和 {max} 之間。",
+    "give": "奉獻 {amount}",
+    "giveCard": "刷卡奉獻 {amount}",
+    "unavailable": "目前無法付款，請稍後再試。",
+    "waitingSlow": "還在等待中。即使你關閉這個頁面，付款一到就會記錄你的奉獻。",
+    "waitingCard": "請在安全的付款頁面輸入你的卡片資料。一收到付款，你的奉獻就會在這裡確認。",
+    "thanksTitle": "謝謝你的奉獻！",
+    "thanksText": "你 {amount} 的奉獻已經收到。願主百倍報答你。",
+    "verse": "「捐得樂意的人是神所喜愛的。」（哥林多後書 9:7）",
+    "done": "完成"
+  },
+  "tour": {
+    "skip": "略過",
+    "next": "下一步",
+    "done": "知道了",
+    "stepOf": "{n}/{total}",
+    "replay": "再次顯示各區導覽",
+    "replayText": "每個區域會重新介紹自己",
+    "replayed": "完成：下次你進入時，每個區域會重新介紹自己。",
+    "spaces": {
+      "home": "首頁",
+      "reports": "報告",
+      "games": "遊戲",
+      "bible": "聖經",
+      "you": "我",
+      "prayer": "禱告",
+      "hymns": "詩歌",
+      "teachings": "教導",
+      "ministry": "我們的事工",
+      "events": "活動",
+      "donate": "奉獻",
+      "premium": "Premium",
+      "documents": "我們的文件",
+      "notifications": "通知"
+    },
+    "steps": {
+      "homeDay": {
+        "title": "一眼看完你的一天",
+        "text": "金色圓環會隨著你的每日報告填滿。旁邊是：你的目標、你的退修、你的連續天數，以及你這一週的每一天。"
+      },
+      "homeReport": {
+        "title": "今天的報告",
+        "text": "從這裡開始，或從上次中斷的地方繼續。沒有網路也能儲存。"
+      },
+      "homeShortcuts": {
+        "title": "詩歌和禱告",
+        "text": "團契的詩歌本和你的 15 分鐘退修，一點就到。"
+      },
+      "homeBell": {
+        "title": "公告",
+        "text": "鈴鐺會帶來你的領袖傳來的消息；有新消息時會顯示紅點提醒你。"
+      },
+      "reportsViews": {
+        "title": "今天、紀錄、總覽",
+        "text": "填寫你的一天、回顧過去的日子，再看看你這一週、這個月或這一年的旅程。"
+      },
+      "reportsDay": {
+        "title": "選另一天",
+        "text": "昨天忘了填嗎？在日曆中選那一天。"
+      },
+      "reportsStopwatch": {
+        "title": "計時器",
+        "text": "為你的禱告或閱讀計時：分鐘數會自動加到你的報告中。"
+      },
+      "reportsItems": {
+        "title": "你的項目和目標",
+        "text": "新增你自己的項目，並依你的步調為每個項目設定目標。"
+      },
+      "reportsExport": {
+        "title": "匯出你的報告",
+        "text": "可匯出為可列印或傳送的 PDF、可用於 Excel 的試算表，或可貼到 WhatsApp 的訊息，期間由你選擇。這是 Premium 功能。"
+      },
+      "gamesStats": {
+        "title": "你的進度",
+        "text": "你的連續天數、積分和今日目標；往下是你的課程路線。積分只是遊戲的一部分，絕不是衡量你信心的標準。"
+      },
+      "gamesExtras": {
+        "title": "排行榜、飛行和離線",
+        "text": "你可以選擇加入排行榜、用「飛行中的經文」飛往迦南，也可以保存一門課程，在沒有網路時遊玩。"
+      },
+      "biblePassage": {
+        "title": "書卷和章",
+        "text": "點這裡選擇經文出處，或滑動切換章節。點一節經文即可標記、收藏或分享。"
+      },
+      "bibleVersion": {
+        "title": "譯本",
+        "text": "切換聖經譯本，並下載一個譯本，沒有網路也能閱讀和搜尋。"
+      },
+      "bibleListen": {
+        "title": "聆聽神的話語",
+        "text": "你手機的語音會一節一節為你朗讀這一章。"
+      },
+      "bibleMore": {
+        "title": "還有更多",
+        "text": "你的讀經計畫、背誦經文、我的經文、詞彙索引和書籤都在這裡。"
+      },
+      "youCard": {
+        "title": "你的名片",
+        "text": "你的照片、姓名和使用者名稱：弟兄姊妹會用你的使用者名稱找到你。"
+      },
+      "youNumbers": {
+        "title": "你的旅程",
+        "text": "你的連續天數、腳蹤，以及你本月與神同在的時間。這些屬於你：要分享什麼由你決定。"
+      },
+      "youDiscover": {
+        "title": "探索",
+        "text": "活動、我們的事工、有聲教導，以及團契的文件。"
+      },
+      "youSettings": {
+        "title": "設定",
+        "text": "提醒、外觀、語言……還有隨時可以再看一次這些導覽的方式。"
+      },
+      "prayerToday": {
+        "title": "今天的禱告",
+        "text": "你本週禱告的日子、你的禱告時間，以及現在可以開始的退修。"
+      },
+      "prayerReminders": {
+        "title": "你的提醒",
+        "text": "為每次退修選一個時間：早晨、中午、傍晚和夜晚。"
+      },
+      "prayerRoutine": {
+        "title": "你的每日作息",
+        "text": "四次 15 分鐘的退修，逐點引導。每一次都會把時間加到你的報告中。"
+      },
+      "prayerTogether": {
+        "title": "一起禱告",
+        "text": "建立一個迫切禱告事項，邀請弟兄姊妹與你一同承擔。"
+      },
+      "hymnsBook": {
+        "title": "詩歌本",
+        "text": "滑動封面或點它的名稱，即可更換詩歌本。一切都能離線使用。"
+      },
+      "hymnsNumber": {
+        "title": "前往編號",
+        "text": "輸入聚會中報的編號，詩歌就會打開。"
+      },
+      "hymnsSearch": {
+        "title": "搜尋",
+        "text": "用標題或幾個歌詞字詞找到一首詩歌。"
+      },
+      "hymnsViews": {
+        "title": "我的最愛和最近",
+        "text": "點詩歌上的星星就能收藏；你最近唱過的詩歌在這裡等你。"
+      },
+      "teachingsSearch": {
+        "title": "找一篇信息",
+        "text": "用標題、講員，或簡介中的一個詞來找。"
+      },
+      "teachingsFilters": {
+        "title": "篩選",
+        "text": "選擇講員、年份或屆次。"
+      },
+      "teachingsCategories": {
+        "title": "主題",
+        "text": "在不同主題之間切換；「已下載」會保存你可離線聆聽的信息。"
+      },
+      "ministryNations": {
+        "title": "萬國",
+        "text": "轉動地球，看事工所在的國家，並為每個國家禱告。"
+      },
+      "ministryLives": {
+        "title": "我們的創辦人和領袖",
+        "text": "他們的生平、重要年代，以及神藉著他們所成就的事。"
+      },
+      "ministryMenu": {
+        "title": "我們的使命、宣教士和信心英雄",
+        "text": "事工的三大目標，以及那些為這事工付出的人的生平。"
+      },
+      "eventsNext": {
+        "title": "團契活動",
+        "text": "下一個活動會顯示在這裡：點它就能查看程序表、報名、收到提醒，或加入你的行事曆。"
+      },
+      "donateAmounts": {
+        "title": "你的奉獻",
+        "text": "選擇一個金額，或輸入你自己的金額。你的支持讓應用程式能持續為整個團契服務。"
+      },
+      "donateMethod": {
+        "title": "你的付款方式",
+        "text": "Mobile Money 或信用卡，以你所在國家的貨幣計算。"
+      },
+      "donateGive": {
+        "title": "奉獻",
+        "text": "付款會在安全的頁面完成。「捐得樂意的人是神所喜愛的」（哥林多後書 9:7）。"
+      },
+      "premiumBenefits": {
+        "title": "Premium 增加了什麼",
+        "text": "更多便利，例如離線教導、你與神同在的一年，或小工具。應用程式的核心功能依然免費。"
+      },
+      "premiumPlans": {
+        "title": "方案",
+        "text": "選擇適合你的期間：月繳、六個月、年繳或終身。"
+      },
+      "documentsSearch": {
+        "title": "找一份文件",
+        "text": "用標題、說明或類別來找。點一份文件即可打開，點箭頭即可保存。"
+      },
+      "documentsCategories": {
+        "title": "類別",
+        "text": "依主題逐一瀏覽資料庫。"
+      },
+      "notificationsInbox": {
+        "title": "公告",
+        "text": "你的領袖傳來的消息會出現在這裡，並附上圖片和 PDF。"
+      }
+    }
+  }
+}

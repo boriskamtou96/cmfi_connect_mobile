@@ -1,0 +1,3863 @@
+{
+  "app": {
+    "name": "CMFI Connect",
+    "tagline": "Společně rosteme, každý den.",
+    "languageName": "Čeština",
+    "shareInvite": "Stáhni si aplikaci CMFI Connect: {url}"
+  },
+  "common": {
+    "retry": "Zkusit znovu",
+    "cancel": "Zrušit",
+    "save": "Uložit",
+    "close": "Zavřít",
+    "back": "Zpět",
+    "soon": "Brzy",
+    "optional": "(nepovinné)",
+    "and": "a",
+    "loading": "Načítání…",
+    "done": "Hotovo",
+    "rangeStart": "Od",
+    "rangeEnd": "Do"
+  },
+  "errors": {
+    "network": "Nejsi připojen k internetu. Zkontroluj připojení a zkus to znovu.",
+    "unauthorized": "Platnost přihlášení vypršela. Přihlas se prosím znovu.",
+    "invalidCredentials": "Špatné telefonní číslo nebo heslo.",
+    "badRequest": "Některé údaje nejsou platné.",
+    "conflict": "Tato položka už existuje.",
+    "notFound": "Položka nebyla nalezena.",
+    "server": "Na serveru nastala chyba. Zkus to za chvíli znovu.",
+    "unknown": "Něco se nepovedlo. Zkus to znovu.",
+    "forbidden": "Na tohle nemáš oprávnění.",
+    "eventFull": "Na tuto událost už není volné místo.",
+    "registrationClosed": "Registrace na tuto událost je uzavřena.",
+    "mediaTooLarge": "Tento obrázek je příliš velký (nejvýše 8 MB).",
+    "mediaUnsupported": "Vyber obrázek ve formátu JPEG nebo PNG.",
+    "notParticipant": "Nejdřív se připoj k tomuto tématu, abys mohl počítat své provolávání.",
+    "importunityClosed": "Toto téma je uzavřeno: provolávání se už nepočítá.",
+    "usernameNotFound": "Toto uživatelské jméno nikdo nemá. Zkontroluj, jak je napsané.",
+    "ownerCannotLeave": "Toto téma jsi založil ty: místo odchodu ho smaž.",
+    "tooManyPeople": "Tvé seznamy jsou plné (nejvýše 500 lidí).",
+    "avatarInvalid": "Tuto fotku nelze použít. Vyber jinou.",
+    "reportsNotShared": "Tento člen už své hlášení nesdílí.",
+    "invalidPhone": "Toto číslo nebylo rozpoznáno. Přidej předvolbu země (+237…).",
+    "providerUnavailable": "Tento operátor teď tuto platbu nepřijímá.",
+    "amountOutOfBounds": "Tato částka je mimo rozsah, který operátor přijímá.",
+    "alreadyPaid": "Tvá registrace je už zaplacena.",
+    "paymentsDisabled": "Platba přes mobilní peníze zatím není dostupná.",
+    "paymentRequired": "Tato událost je placená: zaplať registraci přes mobilní peníze.",
+    "paidRegistration": "Placená registrace: pro její zrušení kontaktuj organizátory.",
+    "eventHasPayments": "Členové zaplatili: nejdřív jim vrať platby v administraci na webu.",
+    "peoplePaid": "Počet osob u placené registrace už nelze změnit.",
+    "cardsDisabled": "Platba kartou teď není dostupná.",
+    "cardMinimum": "Tato částka je na platbu kartou příliš malá: zaplať přes mobilní peníze."
+  },
+  "validation": {
+    "required": "Toto pole je povinné",
+    "phoneRequired": "Zadej své číslo",
+    "passwordRequired": "Zadej své heslo",
+    "passwordTooShort": "Alespoň 6 znaků",
+    "invalidPhone": "Neplatné telefonní číslo",
+    "invalidEmail": "Neplatná e-mailová adresa",
+    "invalidCode": "Pouze písmena a číslice, bez mezer"
+  },
+  "welcome": {
+    "seek": {
+      "before": "Hledej ",
+      "marked": "Boha",
+      "after": " na prvním místě, každý den",
+      "text": "Zapiš si čtení Bible, modlitbu a půst během pár vteřin… a sleduj svůj pokrok týden za týdnem."
+    },
+    "worship": {
+      "before": "Zpívej a ",
+      "marked": "modli se",
+      "after": ", ať jsi kdekoli",
+      "text": "Najdi písně společenství a nes každý den modlitební předměty spolu se svými bratry a sestrami."
+    },
+    "community": {
+      "before": "Zůstaň blízko svému ",
+      "marked": "společenství",
+      "after": "",
+      "text": "Události a oznámení tvého shromáždění na jednom místě, abys nic nezmeškal."
+    },
+    "step": "Obrazovka {current} z {total}",
+    "sample": {
+      "name": "Grace",
+      "withGod": "Dnes 1 h 15 s Bohem",
+      "streakDays": "24 d",
+      "bibleReading": "Čtení Bible",
+      "chapters": "10 kap.",
+      "hymnNumber": "č. 1",
+      "hymnTitle": "Donnons-Lui la gloire",
+      "hymnBook": "Chants d'édification, volume 1",
+      "hymnLines": "Alléluia, louez notre Dieu,\nLe Tout-Puissant qui a pris Son règne.",
+      "hymnChorus": "Donnons-Lui la gloire (2x)",
+      "praying": "12 lidí se modlí",
+      "retreat": "Setkání mládeže",
+      "place": "Yaoundé · 3 dny",
+      "register": "Přihlásit se",
+      "announcement": "Oznámení",
+      "notice": "Nedělní shromáždění začíná v 9 hodin."
+    },
+    "next": "Pokračovat",
+    "skip": "Přeskočit",
+    "createAccount": "Vytvořit účet",
+    "haveAccount": "Už mám účet"
+  },
+  "auth": {
+    "phone": "Telefon",
+    "dialCode": "Předvolba země: {code}",
+    "password": "Heslo",
+    "showPassword": "Zobrazit heslo",
+    "hidePassword": "Skrýt heslo",
+    "login": {
+      "title": "Vítej zpět",
+      "subtitle": "Přihlas se a pokračuj ve své cestě s Bohem a se svým společenstvím.",
+      "welcomeBack": "Jsme rádi, že jsi tady!",
+      "submit": "Přihlásit se",
+      "noAccount": "Ještě nemáš účet?",
+      "createAccount": "Vytvořit účet"
+    },
+    "register": {
+      "step": "{current} / {total}",
+      "title": "Vytvoř si účet",
+      "subtitle": "Přihlašovat se budeš telefonním číslem.",
+      "firstName": "Jméno",
+      "lastName": "Příjmení",
+      "passwordHelp": "Alespoň 6 znaků",
+      "email": "E-mail",
+      "submit": "Pokračovat",
+      "haveAccount": "Už máš účet?",
+      "login": "Přihlásit se",
+      "alreadyUsed": "Toto telefonní číslo nebo e-mail už má účet. Raději se přihlas.",
+      "emailHint": "ty@example.com"
+    },
+    "church": {
+      "title": "Tvá církev",
+      "subtitle": "Pomůže to tvým vedoucím, aby tě našli. Můžeš to později změnit.",
+      "editTitle": "Můj profil",
+      "editSubtitle": "Uprav své jméno, církev a shromáždění.",
+      "country": "Země",
+      "countryHint": "Vyber svou zemi",
+      "city": "Město",
+      "cityHint": "Yaoundé",
+      "church": "Církev",
+      "churchHint": "Název tvé církve",
+      "assembly": "Shromáždění",
+      "assemblyHint": "Název tvého shromáždění",
+      "info": "Přestěhoval ses nebo změnil shromáždění? Vše můžeš upravit ve svém profilu.",
+      "submit": "Dokončit",
+      "skip": "Přeskočit tento krok",
+      "saved": "Profil uložen"
+    },
+    "forgot": {
+      "link": "Zapomněl jsi heslo?",
+      "title": "Zapomenuté heslo",
+      "phoneText": "Zadej své číslo: pošleme ti SMS s kódem pro nastavení nového hesla.",
+      "sendCode": "Získat kód",
+      "codeTitle": "Zadej kód",
+      "codeText": "Poslali jsme 6místný kód na číslo {phone}.",
+      "code": "Kód přijatý SMS",
+      "codeInvalid": "Kód má 6 číslic",
+      "verify": "Ověřit",
+      "resend": "Poslat kód znovu",
+      "resendIn": "Poslat znovu za {seconds} s",
+      "changeNumber": "Změnit číslo",
+      "passwordTitle": "Nové heslo",
+      "passwordText": "Vyber si nové heslo ke svému účtu.",
+      "submit": "Uložit a přihlásit se",
+      "done": "Heslo bylo změněno. Vítej zpět!",
+      "remembered": "Vzpomněl sis?",
+      "invalidCode": "Tento kód není správný.",
+      "expired": "Platnost kódu vypršela. Požádej o nový.",
+      "tooManyRequests": "Příliš mnoho pokusů. Zkus to za chvíli.",
+      "unavailable": "Obnovení hesla teď není dostupné.",
+      "noAccount": "Toto číslo nemá žádný účet.",
+      "adminText": "Požádej vedoucího svého shromáždění nebo tým CMFI Connect, aby ti dal dočasné heslo.",
+      "adminNext": "Přihlas se svým číslem a tímto heslem: aplikace tě hned požádá o nastavení nového.",
+      "writeTeam": "Napsat týmu",
+      "mailSubject": "Zapomenuté heslo"
+    },
+    "biometric": {
+      "faceId": "Face ID",
+      "touchId": "Touch ID",
+      "fingerprint": "otisk prstu",
+      "face": "obličej",
+      "signIn": "Přihlásit se pomocí: {method}",
+      "askTitle": "Přihlašovat se pomocí: {method}?",
+      "askText": "Příště nebudeš muset psát heslo: zůstane uloženo v zabezpečeném úložišti tvého telefonu.",
+      "enable": "Zapnout",
+      "later": "Později",
+      "reason": "Přihlášení do CMFI Connect",
+      "enableReason": "Zapnutí rychlého přihlášení do CMFI Connect",
+      "changed": "Tvé heslo se změnilo: přihlas se heslem a pak znovu zapni přihlášení pomocí: {method}.",
+      "settings": "Přihlásit se pomocí: {method}",
+      "settingsText": "Bez psaní hesla",
+      "passwordTitle": "Tvé heslo",
+      "passwordLabel": "Heslo",
+      "confirm": "Potvrdit",
+      "enabled": "Přihlášení pomocí ({method}) je zapnuto"
+    },
+    "social": {
+      "or": "nebo",
+      "orWith": "nebo pokračuj přes",
+      "continueWith": "Pokračovat přes {provider}",
+      "unavailable": "Přihlášení přes Google nebo Apple teď není dostupné.",
+      "failed": "Přihlášení se nepovedlo. Zkus to znovu.",
+      "expired": "Platnost přihlášení vypršela. Začni znovu přes Google nebo Apple.",
+      "completeTitle": "Poslední krok",
+      "completeText": "Tvůj účet {provider} je ověřen. Doplň své jméno; číslo je nepovinné.",
+      "create": "Vytvořit účet",
+      "phoneTakenTitle": "Toto číslo už má účet",
+      "phoneTakenText": "Zadej jeho heslo, aby se účty propojily: pak se budeš moci přihlašovat přes {provider} nebo heslem.",
+      "link": "Propojit a přihlásit se",
+      "identityTaken": "Tento účet {provider} je už propojen s jiným účtem CMFI Connect."
+    },
+    "change": {
+      "title": "Heslo",
+      "text": "Vyber si nové heslo ke svému účtu.",
+      "setTitle": "Vytvoř si heslo",
+      "setText": "Tvůj účet se přihlašuje přes Google nebo Apple. Heslo ti umožní přihlásit se i telefonním číslem.",
+      "forcedTitle": "Vyber si heslo",
+      "forcedText": "Přihlásil ses dočasným heslem. Pro pokračování si vyber nové, které znáš jen ty.",
+      "current": "Současné heslo",
+      "newPassword": "Nové heslo",
+      "again": "Potvrď nové heslo",
+      "mismatch": "Obě hesla se neshodují.",
+      "same": "Vyber heslo, které se liší od současného.",
+      "submit": "Uložit",
+      "done": "Heslo uloženo.",
+      "wrongCurrent": "Současné heslo není správné."
+    }
+  },
+  "countries": {
+    "dialCodeTitle": "Předvolba země",
+    "title": "Tvá země",
+    "search": "Hledat zemi nebo předvolbu",
+    "none": "Žádná země neodpovídá",
+    "change": "Změnit zemi"
+  },
+  "nav": {
+    "home": "Domů",
+    "reports": "Hlášení",
+    "hymns": "Písně",
+    "prayer": "Modlitba",
+    "bible": "Bible",
+    "games": "Hry",
+    "menu": "Ty"
+  },
+  "home": {
+    "greeting": "Ahoj, {name}",
+    "greetingNoName": "Ahoj",
+    "progress": "{filled} z {total}",
+    "progressLabel": "vyplněných položek",
+    "goals": "cíle",
+    "weekTitle": "Tvůj týden",
+    "community": "Právě v CMFI",
+    "eventsTitle": "Události",
+    "hymnsTitle": "Písně",
+    "hymnsOpen": "Otevřít zpěvník",
+    "continueMyReport": "Pokračovat v hlášení",
+    "startMyReport": "Začít hlášení",
+    "items": "položky",
+    "goalsTitle": "Cíle",
+    "retreatsTitle": "Chvíle modlitby",
+    "retreatsValue": "{n} ze 4",
+    "streakTitle": "Série",
+    "resume": "Pokračuj tam, kde jsi skončil",
+    "hymnNumber": "Píseň č. {number}",
+    "seeAll": "Zobrazit vše",
+    "retreatsDone": "Všechny 4 chvíle modlitby dne jsou hotové",
+    "days(plural, param=n)": {
+      "one": "{n} den",
+      "few": "{n} dny",
+      "other": "{n} dní"
+    },
+    "hideNumbers": "Skrýt moje čísla",
+    "showNumbers": "Zobrazit moje čísla",
+    "numbersHidden": "skryto",
+    "daysShort": "{n} d",
+    "prayTogether": "Modlit se společně",
+    "invitedBy": "{name} tě zve k modlitbě",
+    "soulsTitle": "Duše, které znovu kontaktovat",
+    "listenTitle": "Vyučování",
+    "soulsText(plural, param=n)": {
+      "one": "{n} osoba dnes",
+      "few": "{n} osoby dnes",
+      "other": "{n} osob dnes"
+    },
+    "timeToday": "Dnes {time} s Bohem",
+    "timeTodayNone": "Dnes zatím není zapsán žádný čas s Bohem",
+    "timeSpoken": "Čas s Bohem: {time}"
+  },
+  "reports": {
+    "title": "Denní hlášení",
+    "myItems": "Moje položky",
+    "tabs": {
+      "today": "Dnes",
+      "history": "Historie",
+      "summary": "Přehled"
+    },
+    "pickDay": "Vyber den",
+    "filled": "{filled} z {total} vyplněno",
+    "statusSaved": "Uloženo",
+    "statusModified": "Neuloženo",
+    "standard": "Standardní",
+    "personal": "Moje položky",
+    "createItem": "Vytvořit položku",
+    "add": "Přidat {label}",
+    "note": "Poznámka dne",
+    "noteHint": "Verš, něco, za co jsi vděčný…",
+    "save": "Uložit den",
+    "saved": "Den uložen",
+    "measure": {
+      "quantity": "{unit}",
+      "duration": "doba",
+      "both": "{unit} a doba",
+      "quantityNoUnit": "množství",
+      "bothNoUnit": "množství a doba"
+    },
+    "times(plural, param=n)": {
+      "one": "{n} krát",
+      "few": "{n} krát",
+      "other": "{n} krát"
+    },
+    "sheet": {
+      "quantity": "Množství",
+      "duration": "Doba",
+      "minus1": "− 1 min",
+      "plus1": "+ 1 min",
+      "removeMinute": "Ubrat jednu minutu",
+      "addMinute": "Přidat jednu minutu",
+      "holdToRepeat": "Podrž pro rychlejší změnu",
+      "decrease": "Snížit",
+      "increase": "Zvýšit",
+      "clear": "Vymazat",
+      "validate": "Hotovo"
+    },
+    "history": {
+      "daysFilled": "{filled} vyplněných dnů z {total}",
+      "legendFilled": "Vyplněno",
+      "legendMissing": "Bez hlášení",
+      "none": "Bez hlášení",
+      "fill": "Vyplnit",
+      "inProgress": "Probíhá",
+      "previousMonth": "Předchozí měsíc",
+      "nextMonth": "Další měsíc",
+      "today": "dnes"
+    },
+    "summary": {
+      "week": "Týden",
+      "month": "Měsíc",
+      "year": "Rok",
+      "range": "Od {from} do {to}",
+      "regularity": "Pravidelnost",
+      "daysFilled": "vyplněných dnů",
+      "missingDays(plural, param=n)": {
+        "one": "{n} den bez hlášení: {days}",
+        "few": "{n} dny bez hlášení: {days}",
+        "other": "{n} dní bez hlášení: {days}"
+      },
+      "missingCount(plural, param=n)": {
+        "one": "{n} den bez hlášení",
+        "few": "{n} dny bez hlášení",
+        "other": "{n} dní bez hlášení"
+      },
+      "noMissing": "Žádný zameškaný den, výborně!",
+      "perDay": "{value} za vyplněný den",
+      "days(plural, param=n)": {
+        "one": "{n} den",
+        "few": "{n} dny",
+        "other": "{n} dní"
+      },
+      "notFilled": "Zatím nevyplněno",
+      "barsCaption": "Za den · nejvyšší sloupec: {max}",
+      "barsCaptionMonthly": "Za měsíc · nejvyšší sloupec: {max}",
+      "empty": "Za toto období žádné hlášení.",
+      "goalDays(plural, param=n)": {
+        "one": "Cíl dosažen {n} den z {total}",
+        "few": "Cíl dosažen {n} dny z {total}",
+        "other": "Cíl dosažen {n} dní z {total}"
+      },
+      "share": "Sdílet tento přehled",
+      "goals": "Cíle",
+      "goalsAverage": "Průměrné plnění tvých cílů",
+      "goalsHint": "Počítá se každý den, i prázdný. Dnešek se počítá, až když je vyplněný.",
+      "evolution": "Jak se vyvíjejí tvé cíle",
+      "evolutionHint": "Týden za týdnem, za posledních 12.",
+      "premiumYear": "Rok a vývoj tvých cílů jsou součástí Premium.",
+      "time": {
+        "title": "Čas s Bohem",
+        "perDay": "to je v průměru {time} denně",
+        "none": "Za toto období není zapsán žádný čas."
+      }
+    },
+    "noItems": "Zatím není co vyplňovat.",
+    "statusPending": "Zatím neodesláno",
+    "savedOffline": "Bez připojení: den je uložen v telefonu a odešle se, jakmile to půjde.",
+    "pendingBanner(plural, param=n)": {
+      "one": "{n} den čeká na odeslání, až bude připojení",
+      "few": "{n} dny čekají na odeslání, až bude připojení",
+      "other": "{n} dní čeká na odeslání, až bude připojení"
+    },
+    "export": "Exportovat hlášení",
+    "goal": "Cíl: {value}",
+    "goalReached": "Cíl dosažen",
+    "dayGoals": "Cíle dne",
+    "goalsReached": "Dosaženo: {reached} z {total}",
+    "standardItems": {
+      "lb": "Čtení Bible",
+      "ps": "Osobní modlitba",
+      "rdqad": "Rozjímání",
+      "pg": "Skupinová modlitba",
+      "llc": "Čtení křesťanské literatury",
+      "jc": "Úplný půst",
+      "jp": "Částečný půst",
+      "dimes": "Desátky",
+      "off": "Dary"
+    },
+    "units": {
+      "chapters": {
+        "name": "Počet kapitol",
+        "label": "kapitol",
+        "symbol": "kap.",
+        "count(plural, param=n)": {
+          "one": "{value} kapitola",
+          "few": "{value} kapitoly",
+          "other": "{value} kapitol"
+        }
+      },
+      "times": {
+        "name": "Počet opakování",
+        "label": "krát",
+        "symbol": "krát",
+        "count(plural, param=n)": {
+          "one": "{value} krát",
+          "few": "{value} krát",
+          "other": "{value} krát"
+        }
+      },
+      "pages": {
+        "name": "Počet stran",
+        "label": "stran",
+        "symbol": "str.",
+        "count(plural, param=n)": {
+          "one": "{value} strana",
+          "few": "{value} strany",
+          "other": "{value} stran"
+        }
+      },
+      "percent": {
+        "name": "Procento",
+        "label": "procento",
+        "symbol": "%",
+        "count": "{value} %"
+      }
+    },
+    "timer": {
+      "start": "Spustit stopky",
+      "running": "Stopky běží",
+      "startEnd": "Začátek – konec",
+      "from": "Čas začátku",
+      "to": "Čas konce",
+      "span": "Od {from} do {to}",
+      "pause": "Pozastavit",
+      "resume": "Pokračovat",
+      "finish": "Ukončit",
+      "discard": "Zrušit stopky",
+      "paused": "Pozastaveno",
+      "added": "{time} přidáno k položce „{item}“",
+      "noItem": "Stopky se zastavily, ale tato položka už není ve tvém hlášení.",
+      "replaceTitle": "Nahradit stopky?",
+      "replaceText": "Pro položku „{item}“ už stopky běží. Zastaví se a nebudou se počítat.",
+      "replace": "Nahradit",
+      "channel": "Běžící stopky",
+      "ongoingBody": "Klepnutím pozastavíš nebo ukončíš",
+      "pickButton": "Spustit stopky",
+      "pickTitle": "Co chceš měřit?",
+      "pickHint": "Po skončení se minuty samy přičtou k dnešnímu hlášení.",
+      "pickEmpty": "Žádná položka tvého hlášení se neměří časem.",
+      "todayMinutes": "Dnes {time}",
+      "notYet": "Dnes ještě ne"
+    }
+  },
+  "reminder": {
+    "comeback": {
+      "channel": "Jemné připomínky",
+      "day3Title": "Pán na tebe čeká",
+      "day3Body": "Pár slov o tvém dni? Stačí i jedna položka.",
+      "day7Title": "Je to týden",
+      "day7Body": "Navaž, kdykoli budeš chtít, kdekoli jsi.",
+      "day21Title": "Tvé místo tu stále je",
+      "day21Body": "Tvé hlášení na tebe čeká, nic nemusíš dohánět.",
+      "setting": "Připomenout mi, když na pár dní přestanu",
+      "settingText": "Nejvýše 3 krátké zprávy, pak už nic"
+    },
+    "title": "Tvé denní hlášení",
+    "body": "Udělej si minutu a zapiš své čtení, modlitbu… než den skončí.",
+    "channel": "Připomínka hlášení",
+    "settings": "Večerní připomínka",
+    "off": "Vypnuto",
+    "switchLabel": "Připomenout mi vyplnění dne",
+    "switchHint": "Jen když den ještě není vyplněný.",
+    "time": "Čas připomínky",
+    "offerTitle": "Připomínka každý večer?",
+    "offerText": "Pokud den ještě není vyplněný, aplikace ti v zvolený čas připomene. Pokud už je hotový, nic.",
+    "offerAccept": "Zapnout připomínku",
+    "offerLater": "Později",
+    "enabled": "Připomínka nastavena na {time}",
+    "denied": "Oznámení jsou pro CMFI Connect zablokována. Povol je v nastavení telefonu."
+  },
+  "export": {
+    "title": "Export",
+    "period": "Období",
+    "thisWeek": "Tento týden",
+    "lastWeek": "Minulý týden",
+    "thisMonth": "Tento měsíc",
+    "lastMonth": "Minulý měsíc",
+    "thisYear": "Tento rok",
+    "custom": "Jiná data",
+    "customPick": "Vyber data",
+    "format": "Formát",
+    "pdf": "PDF",
+    "pdfHint": "Dokument k odeslání nebo vytištění",
+    "csv": "Tabulka",
+    "csvHint": "Soubor CSV pro Excel nebo Google Sheets",
+    "text": "Zpráva",
+    "textHint": "Shrnutí k vložení do WhatsAppu",
+    "button": "Exportovat",
+    "shareButton": "Sdílet",
+    "preview(plural, param=filled)": {
+      "one": "{filled} vyplněný den z {total} · {items}",
+      "few": "{filled} vyplněné dny z {total} · {items}",
+      "other": "{filled} vyplněných dnů z {total} · {items}"
+    },
+    "previewItems(plural, param=n)": {
+      "one": "{n} položka",
+      "few": "{n} položky",
+      "other": "{n} položek"
+    },
+    "empty": "V tomto období žádné hlášení.",
+    "tooLong": "Vyber nejvýše 366 dnů.",
+    "fileName": "denni-hlaseni",
+    "subject": "Mé denní hlášení, {period}",
+    "doc": {
+      "title": "Denní hlášení",
+      "regularity": "Pravidelnost",
+      "daysFilled(plural, param=filled)": {
+        "one": "{filled} vyplněný den z {total}",
+        "few": "{filled} vyplněné dny z {total}",
+        "other": "{filled} vyplněných dnů z {total}"
+      },
+      "totals": "Za období",
+      "item": "Položka",
+      "total": "Celkem",
+      "days": "Dny",
+      "average": "Průměr / vyplněný den",
+      "goal": "Cíl dosažen",
+      "detail": "Den po dni",
+      "date": "Datum",
+      "values": "Vyplněno",
+      "note": "Poznámka",
+      "noReport": "Bez hlášení",
+      "generated": "Vytvořeno {date} v CMFI Connect",
+      "page": "Strana {n} / {total}",
+      "filledColumn": "Hlášení",
+      "yes": "ano",
+      "no": "ne",
+      "sentFrom": "Odesláno z CMFI Connect"
+    }
+  },
+  "items": {
+    "title": "Moje položky",
+    "standardSection": "Standardní · pro všechny",
+    "personalSection": "Mé osobní položky",
+    "emptyPersonal": "Zatím nemáš žádnou osobní položku.",
+    "archive": "Archivovat",
+    "archiveTitle": "Archivovat {code}?",
+    "archiveText": "Už se ti nebude nabízet v hlášení. Její čísla zůstanou v historii.",
+    "archived": "{code} archivováno",
+    "create": "Vytvořit položku",
+    "footnote": "Archivovaná položka se už v hlášení nenabízí, ale její čísla zůstanou v historii.",
+    "measure": {
+      "quantity": "Množství · {unit}",
+      "quantityNoUnit": "Množství",
+      "duration": "Doba",
+      "both": "Množství ({unit}) a doba",
+      "bothNoUnit": "Množství a doba"
+    },
+    "goalAdd": "Přidat cíl",
+    "goal": "Cíl: {value} denně",
+    "goalTitle": "Denní cíl",
+    "goalHint": "Čeho chceš dosáhnout každý den. Zůstává ve tvém telefonu.",
+    "goalRemove": "Odstranit",
+    "goalSaved": "Cíl uložen",
+    "goalRemoved": "Cíl odstraněn",
+    "edit": "Upravit {code}",
+    "limit": {
+      "title": "Více položek s Premium",
+      "text(plural, param=n)": {
+        "one": "Bez Premium můžeš vytvořit až {n} osobní položku. Ty, které máš, ti zůstanou všechny, a archivací položky se uvolní místo. S Premium si vytvoříš, kolik chceš, a můžeš sledovat všechno, na čem ve tvé cestě s Bohem záleží.",
+        "few": "Bez Premium můžeš vytvořit až {n} osobní položky. Ty, které máš, ti zůstanou všechny, a archivací položky se uvolní místo. S Premium si vytvoříš, kolik chceš, a můžeš sledovat všechno, na čem ve tvé cestě s Bohem záleží.",
+        "other": "Bez Premium můžeš vytvořit až {n} osobních položek. Ty, které máš, ti zůstanou všechny, a archivací položky se uvolní místo. S Premium si vytvoříš, kolik chceš, a můžeš sledovat všechno, na čem ve tvé cestě s Bohem záleží."
+      },
+      "discover": "Objevit Premium",
+      "later": "Teď ne",
+      "count": "{used} z {limit}",
+      "countLabel": "Osobní položky: {used} z {limit}"
+    }
+  },
+  "newItem": {
+    "title": "Nová položka",
+    "code": "Kód",
+    "label": "Název",
+    "help": "Písmena a číslice, nejvýše 20. Kód standardní položky (LB, PS…) není k dispozici.",
+    "measures": "Co měříš",
+    "quantity": "Množství",
+    "quantityHint": "Kapitoly, strany, lidé…",
+    "unit": "Jednotka zobrazená za číslem",
+    "unitHint": "lidí",
+    "duration": "Dobu",
+    "durationHint": "V hodinách a minutách",
+    "noMeasure": "Vyber alespoň jednu míru: množství, dobu, nebo obojí.",
+    "preview": "Náhled ve tvém hlášení",
+    "previewCode": "KÓD",
+    "previewLabel": "Název položky",
+    "submit": "Vytvořit položku",
+    "created": "{code} vytvořeno.",
+    "codeTaken": "Tento kód už používá standardní položka nebo jedna z tvých položek (i archivovaná).",
+    "codeHint": "EVG",
+    "labelHint": "Evangelizace",
+    "editTitle": "Upravit položku",
+    "save": "Uložit",
+    "saved": "{code} je upraveno.",
+    "measuresKept": "Co se měří, se nemění: už vyplněné dny si to zachovají."
+  },
+  "more": {
+    "title": "Více",
+    "editProfile": "Upravit profil",
+    "community": "Společenství",
+    "events": "Události",
+    "reports": "Denní hlášení",
+    "myItems": "Moje položky",
+    "app": "Aplikace",
+    "language": "Jazyk",
+    "appearance": "Vzhled",
+    "themeSystem": "Automaticky",
+    "themeSystemHint": "Automaticky se řídí světlým nebo tmavým režimem telefonu.",
+    "themeLight": "Světlý",
+    "themeDark": "Tmavý",
+    "logout": "Odhlásit se",
+    "account": "Účet",
+    "languageTitle": "Jazyk aplikace",
+    "completeProfile": "Doplň své jméno",
+    "accompaniment": "Doprovázení",
+    "exportReport": "Exportovat hlášení",
+    "logoutPendingTitle": "Dosud neodeslané dny",
+    "logoutPendingText(plural, param=n)": {
+      "one": "{n} den uložený bez připojení ještě nebyl odeslán. Pokud se teď odhlásíš, ztratí se.",
+      "few": "{n} dny uložené bez připojení ještě nebyly odeslány. Pokud se teď odhlásíš, ztratí se.",
+      "other": "{n} dní uložených bez připojení ještě nebylo odesláno. Pokud se teď odhlásíš, ztratí se."
+    },
+    "logoutAnyway": "Odhlásit se",
+    "admin": "Správa",
+    "staff": "Tým a role",
+    "manageEvents": "Spravovat události",
+    "manageDocuments": "Spravovat dokumenty",
+    "disciples": "Moji učedníci",
+    "version": "Verze {version}",
+    "copyright": "© {year} Christian Missionary Fellowship International. Všechna práva vyhrazena."
+  },
+  "authorities": {
+    "title": "Moji duchovní vedoucí",
+    "intro": "Lidé, kteří tě provázejí ve víře: tvůj mentor a tvoji další vedoucí.",
+    "discipleMaker": "Mentor",
+    "discipleMakerOf": "Mentor: {name}",
+    "noDiscipleMaker": "Zatím žádný mentor",
+    "others": "Další vedoucí",
+    "empty": "Zatím jsi nikoho nepřidal.",
+    "add": "Přidat vedoucího",
+    "remove": "Odebrat",
+    "removeTitle": "Odebrat {name}?",
+    "removeText": "{name} už nebude v seznamu tvých duchovních vedoucích.",
+    "removed": "{name} už není ve tvém seznamu.",
+    "count(plural, param=n)": {
+      "zero": "Zatím nikdo",
+      "one": "{n} osoba",
+      "few": "{n} osoby",
+      "other": "{n} osob"
+    },
+    "form": {
+      "title": "Nový vedoucí",
+      "emailHint": "jmeno@example.com",
+      "isDiscipleMaker": "Je to můj mentor",
+      "isDiscipleMakerHelp": "Ten, kdo tě osobně vede. Můžeš mít jen jednoho.",
+      "discipleMakerTaken": "{name} je už tvůj mentor. Odeber ho ze seznamu, abys mohl vybrat někoho jiného.",
+      "submit": "Přidat",
+      "added": "{name} je nyní jedním z tvých vedoucích.",
+      "searchLabel": "Jeho uživatelské jméno",
+      "searchHint": "uzivatelske.jmeno",
+      "search": "Hledat",
+      "searchHelp": "Pokud používá CMFI Connect, najdi ho podle uživatelského jména. Dostane tvou žádost a jeho kontakt se zobrazí, až ji přijme.",
+      "notFound": "Uživatelské jméno @{username} nikdo nemá.",
+      "invite": "Pozvat ho do CMFI Connect",
+      "inviteText": "Ahoj! Používám CMFI Connect, abych sledoval svou cestu s Bohem, a chtěl bych, abys mě provázel. Nainstaluj si aplikaci, vytvoř si účet a pošli mi své uživatelské jméno, ať tě můžu přidat.",
+      "inviteMine": "Moje uživatelské jméno: @{username}",
+      "manual": "Není v aplikaci? Zadej jeho údaje",
+      "backToSearch": "Raději hledat podle uživatelského jména",
+      "request": "Odeslat žádost",
+      "requested": "Žádost odeslána uživateli {name}.",
+      "alreadyAdded": "Tato osoba je už jedním z tvých vedoucích.",
+      "makerExists": "Mentora už máš.",
+      "yourself": "To je tvé vlastní uživatelské jméno.",
+      "sharingHelp": "{name} uvidí tvá hlášení: vyplněné položky, tvou pravidelnost a procenta, nikdy tvou poznámku. Můžeš to zastavit na jeho kartě."
+    },
+    "statusPending": "Čeká se",
+    "statusDeclined": "Odmítnuto",
+    "pendingHelp": "Jeho kontakt se zobrazí, až {name} žádost přijme.",
+    "requests": "Žádosti",
+    "requestDiscipleMaker": "Žádá tě, abys byl jeho mentorem",
+    "requestAuthority": "Žádá tě, abys ho provázel",
+    "accept": "Přijmout",
+    "decline": "Odmítnout",
+    "acceptedRequest": "Nyní provázíš uživatele {name}.",
+    "declinedRequest": "Žádost od {name} odmítnuta.",
+    "requestsCount(plural, param=n)": {
+      "one": "{n} žádost o zobrazení",
+      "few": "{n} žádosti o zobrazení",
+      "other": "{n} žádostí o zobrazení"
+    },
+    "sharing": {
+      "title": "Sdílet má hlášení",
+      "help": "{name} vidí tvá hlášení: vyplněné položky, tvou pravidelnost a procenta, nikdy tvou poznámku.",
+      "on": "Tvá hlášení jsou sdílena s uživatelem {name}.",
+      "off": "{name} už tvá hlášení nevidí."
+    },
+    "makeMaker": "Udělat z něj mého mentora",
+    "makeMakerTitle": "Udělat z uživatele {name} svého mentora?",
+    "makeMakerText": "{name} to bude oznámeno.",
+    "makeMakerTextFormer": "{name} to bude oznámeno. {former} zůstane mezi tvými vedoucími.",
+    "madeMaker": "{name} je nyní tvůj mentor."
+  },
+  "members": {
+    "username": "Uživatelské jméno",
+    "usernameHint": "jmeno.prijmeni",
+    "usernameHelp": "Podle něj tě najdou ostatní členové.",
+    "usernameChecking": "Kontroluji…",
+    "usernameFree": "@{username} je volné",
+    "usernameCurrent": "To je tvé současné uživatelské jméno",
+    "usernameTaken": "Toto uživatelské jméno je už obsazené.",
+    "usernameInvalid": "3 až 30 znaků: písmena, číslice, „.“ a „_“, nesmí začínat ani končit znakem.",
+    "usernameReserved": "Toto uživatelské jméno je rezervované.",
+    "usernameSaved": "Uživatelské jméno uloženo: @{username}",
+    "deleteAccount": {
+      "button": "Smazat můj účet",
+      "title": "Smazat můj účet",
+      "intro": "Je to nevratné. Tvůj účet a vše, co s ním souvisí, bude vymazáno:",
+      "itemProfile": "tvůj profil, fotka, uživatelské jméno a heslo",
+      "itemReports": "všechna tvá hlášení, položky a cíle",
+      "itemAuthorities": "tvoji duchovní vedoucí a žádosti, které jsi dostal",
+      "itemEvents": "tvé registrace na události",
+      "itemPrayer": "tvé modlitební seznamy, chvíle modlitby a témata naléhavé modlitby",
+      "kept": "Události, novinky, fotky a modlitební témata, které jsi zveřejnil jako admin, zůstanou pro společenství, bez tvého jména.",
+      "passwordHelp": "Pro potvrzení, že jsi to opravdu ty.",
+      "confirm": "Smazat navždy",
+      "done": "Tvůj účet byl smazán. Pán Bůh ti žehnej!",
+      "wrongPassword": "Špatné heslo.",
+      "lastSuperadmin": "Jsi jediný superadmin: než svůj účet smažeš, předej tuto roli někomu jinému.",
+      "socialHelp": "Tvůj účet se přihlašuje přes Google nebo Apple: smazání potvrdí ono, bez hesla.",
+      "socialMissing": "Přihlas se znovu přes Google nebo Apple a zkus to znovu."
+    }
+  },
+  "admin": {
+    "title": "Tým a role",
+    "intro": "Admini spravují to, co sdílí celé společenství. Roli může dát nebo odebrat jen superadmin.",
+    "roleUser": "Člen",
+    "roleAdmin": "Admin",
+    "roleSuperadmin": "Superadmin",
+    "giveRole": "Přidělit roli",
+    "you": "ty",
+    "roleFor": "Role uživatele @{username}",
+    "roleChanged": "@{username}: {role}",
+    "memberUsername": "Uživatelské jméno člena",
+    "empty": "Zatím žádný admin."
+  },
+  "hymns": {
+    "searchHint": "Číslo, název nebo slova",
+    "openNumber": "Přejít na číslo",
+    "tabs": {
+      "all": "Všechny",
+      "favorites": "Oblíbené",
+      "recent": "Nedávné"
+    },
+    "chooseBook": "Vyber zpěvník",
+    "count(plural, param=n)": {
+      "one": "{n} píseň",
+      "few": "{n} písně",
+      "other": "{n} písní"
+    },
+    "number": "č. {number}",
+    "emptyFavorites": "Klepni na hvězdičku u písně a najdeš ji tady.",
+    "emptyRecent": "Písně, které otevřeš, se zobrazí tady.",
+    "noResult": "Žádná píseň neodpovídá hledání „{query}“.",
+    "otherBooks": "V ostatních zpěvnících",
+    "upToDate": "Zpěvníky jsou aktuální.",
+    "updated": "Zpěvníky byly aktualizovány.",
+    "chorus": "Refrén",
+    "chorusNumber": "Refrén {label}",
+    "verse": "Sloka {label}",
+    "times": "×{n}",
+    "loadFailed": "Zpěvníky se nepodařilo otevřít.",
+    "reader": {
+      "smaller": "Menší text",
+      "larger": "Větší text",
+      "display": "Zobrazení",
+      "textSize": "Velikost textu",
+      "typeface": "Písmo",
+      "typefaceAuto": "Auto",
+      "typefaceSans": "Moderní",
+      "typefaceSerif": "Klasické",
+      "typefaceAutoHelp": "Klasické u velkého textu",
+      "background": "Pozadí",
+      "themeAuto": "Auto",
+      "themeLight": "Světlé",
+      "themeSepia": "Sépie",
+      "themeDark": "Tmavé",
+      "repeatChorus": "Opakovat refrén po každé sloce",
+      "keepScreenOn": "Nechat displej zapnutý",
+      "addFavorite": "Přidat do oblíbených",
+      "removeFavorite": "Odebrat z oblíbených",
+      "favoriteAdded": "Přidáno do oblíbených",
+      "favoriteRemoved": "Odebráno z oblíbených",
+      "more": "Další možnosti",
+      "copy": "Kopírovat text písně",
+      "copied": "Text zkopírován",
+      "project": "Režim promítání",
+      "pinchHint": "Roztažením nebo stažením prstů zvětšíš nebo zmenšíš text.",
+      "notFound": "Tato píseň už ve zpěvníku není.",
+      "share": "Sdílet text písně",
+      "shareLines": "Sdílet úryvek",
+      "themeBook": "Kniha",
+      "previous": "Předchozí píseň",
+      "next": "Další píseň"
+    },
+    "projection": {
+      "exit": "Ukončit režim promítání",
+      "previous": "Předchozí sloka",
+      "next": "Další sloka",
+      "position": "{current} / {total}",
+      "hint": "Klepnutím vpravo pokračuješ, vlevo se vrátíš."
+    },
+    "pad": {
+      "title": "Přejít na píseň",
+      "open": "Otevřít",
+      "erase": "Smazat",
+      "notFound": "V tomto zpěvníku není píseň č. {number}",
+      "placeholder": "Zadej číslo"
+    },
+    "changeBook": "Změnit zpěvník",
+    "random": "Náhodná",
+    "lyrics": {
+      "hint": "Klepnutím na řádek ho přidáš",
+      "chosen(plural, param=n)": {
+        "one": "Vybrán {n} řádek",
+        "few": "Vybrány {n} řádky",
+        "other": "Vybráno {n} řádků"
+      },
+      "share": "Sdílet",
+      "clear": "Zrušit výběr",
+      "image": "Obrázek",
+      "text": "Text",
+      "color": "Barva karty",
+      "save": "Uložit",
+      "saved": "Obrázek uložen do tvých fotek",
+      "saveDenied": "Povol přístup k fotkám, aby se obrázek mohl uložit.",
+      "saveFailed": "Obrázek se nepodařilo uložit.",
+      "shareImage": "Sdílet obrázek",
+      "shareText": "Sdílet text",
+      "copy": "Kopírovat",
+      "reference": "— Píseň č. {number}, {title}"
+    }
+  },
+  "comingSoon": {
+    "badge": "Již brzy",
+    "backHome": "Zpět na úvod"
+  },
+  "events": {
+    "title": "Události",
+    "featured": "Doporučené",
+    "upcoming": "Připravované",
+    "past": "Minulé ročníky",
+    "emptyTitle": "Žádná připravovaná událost",
+    "emptyText": "Konference a setkání celého společenství se zobrazí tady, včetně programu.",
+    "manage": "Spravovat události",
+    "next": "Další událost",
+    "seeAll": "Všechny události",
+    "homeText": "Setkání společenství, jejich program a novinky.",
+    "today": "Dnes",
+    "tomorrow": "Zítra",
+    "inDays(plural, param=n)": {
+      "one": "Za {n} den",
+      "few": "Za {n} dny",
+      "other": "Za {n} dní"
+    },
+    "daysLeft(plural, param=n)": {
+      "one": "{n} den",
+      "few": "{n} dny",
+      "other": "{n} dní"
+    },
+    "onNow": "Probíhá",
+    "over": "Skončilo",
+    "cancelled": "Zrušeno",
+    "draft": "Koncept",
+    "registered": "Přihlášen",
+    "stateOpen": "Registrace otevřena",
+    "stateClosed": "Registrace uzavřena",
+    "stateFull": "Obsazeno",
+    "registrations(plural, param=n)": {
+      "zero": "Buď první, kdo se přihlásí",
+      "one": "{count} přihlášený",
+      "few": "{count} přihlášení",
+      "other": "{count} přihlášených"
+    },
+    "people(plural, param=n)": {
+      "one": "{count} osoba",
+      "few": "{count} osoby",
+      "other": "{count} osob"
+    },
+    "placesLeft(plural, param=n)": {
+      "zero": "žádné volné místo",
+      "one": "{count} volné místo",
+      "few": "{count} volná místa",
+      "other": "{count} volných míst"
+    },
+    "oneDay": "Od {start} do {end}",
+    "severalDays": "Začíná {startDay} v {start}, končí {endDay} v {end}",
+    "venueTime": "Čas v místě: {place}",
+    "addToCalendar": "Přidat do kalendáře",
+    "share": "Sdílet",
+    "directions": "Navigovat",
+    "viewPoster": "Zobrazit plakát",
+    "tabs": {
+      "program": "Program",
+      "news": "Novinky",
+      "info": "Info",
+      "photos": "Fotky"
+    },
+    "noProgram": "Program bude brzy zveřejněn.",
+    "noNews": "K této události zatím nejsou žádné novinky.",
+    "pinned": "Připnuto",
+    "now": "Právě probíhá",
+    "hymn": "Píseň č. {number}",
+    "about": "O události",
+    "fees": "Poplatky",
+    "deadline": "Registrace do {date}",
+    "contact": "Kontakt",
+    "call": "Zavolat: {name}",
+    "otherEditions": "Další ročníky",
+    "cancelledBanner": "Tato událost je zrušena.",
+    "calendarFailed": "Kalendář telefonu se nepodařilo otevřít.",
+    "linkFailed": "Tento odkaz se nepodařilo otevřít.",
+    "shareText": "{title}\n{dates} · {place}\nPřihlas se v aplikaci CMFI Connect.",
+    "full": "Na tuto událost už není volné místo.",
+    "closed": "Registrace na tuto událost je uzavřena.",
+    "register": {
+      "cta": "Přijdu",
+      "title": "Přijdu",
+      "people": "Kolik vás přijde?",
+      "peopleHint": "Včetně tebe, s rodinou nebo skupinou.",
+      "less": "O jednu osobu méně",
+      "more": "O jednu osobu více",
+      "lodging": "Potřebuji ubytování",
+      "lodgingHint": "Organizátoři plánují lůžka.",
+      "departure": "Město odjezdu",
+      "departureHint": "Např. Douala",
+      "confirm": "Potvrdit registraci",
+      "update": "Upravit",
+      "cancel": "Zrušit registraci",
+      "done": "Hotovo, jsi přihlášen! Den předem ti to připomeneme.",
+      "updated": "Tvá registrace je aktuální.",
+      "cancelled": "Tvá registrace byla zrušena.",
+      "edit": "Změnit",
+      "youAre": "Jsi přihlášen",
+      "cancelTitle": "Zrušit registraci?",
+      "cancelText": "Tvé místo připadne někomu jinému.",
+      "keep": "Ponechat mé místo",
+      "lodgingShort": "ubytování",
+      "youAreHint": "Očekáváme tě!"
+    },
+    "reminder": {
+      "channel": "Připomínky událostí",
+      "tomorrow": "Zítra: {title}",
+      "soon": "Za 1 h: {title}"
+    },
+    "admin": {
+      "title": "Spravovat události",
+      "create": "Vytvořit událost",
+      "edit": "Upravit událost",
+      "empty": "Zatím žádná událost. Vytvoř první!",
+      "poster": "Plakát",
+      "posterAdd": "Vybrat plakát",
+      "posterChange": "Změnit plakát",
+      "posterRemove": "Odstranit plakát",
+      "posterHint": "Doporučujeme formát na výšku 4:5 (1080 × 1350), JPEG nebo PNG.",
+      "uploading": "Odesílání obrázku…",
+      "general": "Událost",
+      "titleField": "Název",
+      "titleHint": "Např. Výroční konference 2026",
+      "titleRequired": "Zadej události název.",
+      "theme": "Téma",
+      "themeHint": "Např. Chodit v Duchu",
+      "verse": "Verš tématu",
+      "description": "Představení",
+      "when": "Termín",
+      "starts": "Začátek",
+      "ends": "Konec",
+      "endsBeforeStart": "Konec musí být po začátku.",
+      "timeZone": "Časy v místě konání ({zone}).",
+      "where": "Místo",
+      "venue": "Místo konání",
+      "venueHint": "Např. konferenční centrum Mvolyé",
+      "address": "Adresa",
+      "city": "Město",
+      "country": "Země",
+      "mapsUrl": "Odkaz na Google Maps",
+      "registration": "Registrace",
+      "registrationOpen": "Registrace otevřena",
+      "deadline": "Uzávěrka",
+      "noDeadline": "Bez uzávěrky",
+      "capacity": "Míst",
+      "capacityHint": "Prázdné: bez omezení",
+      "asksLodging": "Zjišťovat, kdo potřebuje ubytování",
+      "asksDeparture": "Zjišťovat město odjezdu",
+      "fees": "Poplatky",
+      "feesHint": "Např. Vstup zdarma. Jídlo: 2 000 FCFA denně.",
+      "contact": "Kontakt",
+      "contactName": "Jméno kontaktu",
+      "contactPhone": "Telefon kontaktu",
+      "visibility": "Viditelnost",
+      "statusDraft": "Koncept",
+      "statusDraftHint": "Vidí ho jen admini",
+      "statusPublished": "Zveřejněno",
+      "statusPublishedHint": "Vidí ho celé společenství",
+      "statusCancelled": "Zrušeno",
+      "statusCancelledHint": "Zobrazí se jako zrušené, bez registrace",
+      "saved": "Událost uložena.",
+      "menu": "Spravovat",
+      "program": "Program",
+      "registrants": "Přihlášení",
+      "post": "Zveřejnit novinku",
+      "photos": "Přidat fotky",
+      "nextEdition": "Připravit další ročník",
+      "delete": "Smazat událost",
+      "deleteTitle": "Smazat tuto událost?",
+      "deleteText": "Smažou se i její registrace, novinky a fotky.",
+      "deleteConfirm": "Smazat",
+      "deleted": "Událost smazána.",
+      "nextEditionTitle": "Připravit další ročník?",
+      "nextEditionText": "Vytvoří se koncept o rok později, se stejným místem a programem. Před zveřejněním můžeš všechno upravit.",
+      "nextEditionConfirm": "Připravit",
+      "nextEditionDone": "Další ročník je připraven jako koncept.",
+      "programEmpty": "Přidej body události: uvítání, shromáždění, vyučování, noc modliteb…",
+      "addSession": "Přidat bod programu",
+      "editSession": "Upravit tento bod",
+      "sessionTitle": "Název",
+      "sessionTitleHint": "Např. Zahajovací shromáždění",
+      "speaker": "Řečník",
+      "place": "Místnost",
+      "day": "Den",
+      "from": "Od",
+      "to": "Do",
+      "hymns": "Písně",
+      "hymnsHint": "Čísla, např. 12, 45",
+      "removeSession": "Odstranit",
+      "saveProgram": "Uložit program",
+      "programSaved": "Program uložen.",
+      "registrantsEmpty": "Zatím se nikdo nepřihlásil.",
+      "totalRegistrations": "Registrace",
+      "totalPeople": "Osoby",
+      "totalLodging": "K ubytování",
+      "byCity": "Podle města odjezdu",
+      "list": "Seznam",
+      "exportCsv": "Exportovat seznam (CSV)",
+      "csvHeader": "Jméno,Uživatelské jméno,Telefon,Církev,Shromáždění,Osoby,Ubytování,Město odjezdu,Přihlášen dne",
+      "yes": "ano",
+      "no": "ne",
+      "postBody": "Zpráva",
+      "postBodyHint": "Např. Registrace je otevřena!",
+      "postImage": "Přidat obrázek",
+      "postPinned": "Připnout nahoru",
+      "postSend": "Zveřejnit",
+      "postDone": "Novinka zveřejněna.",
+      "postDelete": "Smazat tuto novinku",
+      "postDeleted": "Novinka smazána.",
+      "photosAdded(plural, param=n)": {
+        "one": "Přidána {n} fotka.",
+        "few": "Přidány {n} fotky.",
+        "other": "Přidáno {n} fotek."
+      },
+      "photosSending": "Odesílání fotek ({done}/{total})…",
+      "photoDelete": "Smazat tuto fotku",
+      "photoDeleted": "Fotka smazána.",
+      "confirmDelete": "Smazat",
+      "price": "Cena za osobu (FCFA)",
+      "priceHint": "Prázdné: zdarma. Při registraci se platí přes mobilní peníze."
+    },
+    "upcomingCount(plural, param=n)": {
+      "one": "{n} připravovaná událost",
+      "few": "{n} připravované události",
+      "other": "{n} připravovaných událostí"
+    },
+    "slide": "Událost {current} z {total}",
+    "pay": {
+      "title": "Platba přes mobilní peníze",
+      "perPerson": "{price} za osobu",
+      "total": "Celkem k zaplacení",
+      "phone": "Číslo mobilních peněz",
+      "phoneHint": "+237 6 70 00 00 00",
+      "phoneHelp": "S předvolbou země. Žádost o platbu přijde na tento telefon.",
+      "operator": "Operátor",
+      "pay": "Zaplatit {amount}",
+      "waitingTitle": "Potvrď na telefonu",
+      "waitingText": "Na tvůj telefon právě přichází žádost o {amount}. Zadej PIN k mobilním penězům a schval ji.",
+      "waitingSlow": "Stále čekáme. Tvá registrace se potvrdí, jakmile platba dorazí, i když toto okno zavřeš.",
+      "close": "Zavřít",
+      "retry": "Zkusit znovu",
+      "done": "Platba přijata: jsi přihlášen!",
+      "failedTitle": "Platba neproběhla",
+      "paidNote": "Registrace zaplacena. Pro její zrušení kontaktuj organizátory: vrátí ti peníze.",
+      "peopleLocked": "Počet zaplacených osob už nelze změnit.",
+      "failures": {
+        "insufficientBalance": "Tento účet mobilních peněz nemá dostatečný zůstatek.",
+        "payerNotFound": "K tomuto číslu u tohoto operátora neexistuje účet mobilních peněz.",
+        "limitReached": "Tento účet mobilních peněz dosáhl svého limitu.",
+        "notApproved": "Platba nebyla schválena: PIN nebyl zadán nebo byl odmítnut.",
+        "unavailable": "Operátor je teď nedostupný. Zkus to později.",
+        "generic": "Platba selhala. Zkus to znovu, nebo použij jiné číslo.",
+        "sandbox": "V testovacím režimu se přijímají jen testovací čísla: použij například 6 53 45 67 89."
+      },
+      "later": "Zaplatím později",
+      "toPay": "K zaplacení: {amount}",
+      "payNow": "Zaplatit",
+      "unavailable": "Platba přes mobilní peníze zatím není dostupná: přihlas se teď, zaplatit můžeš později.",
+      "laterDone": "Jsi přihlášen! Nezapomeň před událostí zaplatit {amount}.",
+      "paidShort": "zaplaceno",
+      "how": "Jak chceš platit?",
+      "methodMobile": "Mobile Money",
+      "methodCard": "Platební karta",
+      "cardNote": "Platíš na zabezpečené platební stránce (Visa, Mastercard).",
+      "payCard": "Zaplatit {amount} kartou",
+      "waitingCardTitle": "Dokonči platbu na zabezpečené stránce",
+      "waitingCardText": "Zadej údaje karty na zabezpečené platební stránce. Tvá registrace se tady potvrdí, jakmile platba dorazí.",
+      "reopen": "Znovu otevřít platební stránku"
+    }
+  },
+  "notifications": {
+    "title": "Oznámení",
+    "channel": "Oznámení společenství",
+    "empty": "Zatím žádná oznámení",
+    "emptyHint": "Oznámení společenství budou chodit sem.",
+    "unreadLabel": "Nepřečtené: {title}",
+    "documents(plural, param=n)": {
+      "one": "{n} dokument PDF",
+      "few": "{n} dokumenty PDF",
+      "other": "{n} dokumentů PDF"
+    },
+    "unread(plural, param=n)": {
+      "one": "{n} nepřečtené",
+      "few": "{n} nepřečtená",
+      "other": "{n} nepřečtených"
+    },
+    "image": "Obrázek {n}",
+    "document": "Dokument PDF",
+    "documentSize": "{kb} KB"
+  },
+  "premium": {
+    "name": "CMFI Connect Premium",
+    "pill": "Premium",
+    "subtitle": "Pokroč dál na své cestě s Bohem a podpoř dílo.",
+    "widgetTitle": "Widget na úvodní obrazovce",
+    "widgetText": "Dnešní hlášení a tvé cíle na úvodní obrazovce, bez otevření aplikace.",
+    "statsTitle": "Tvé cíle během roku",
+    "statsText": "Přehled tvého roku a vývoj tvých cílů, týden za týdnem.",
+    "itemsTitle": "Neomezené položky",
+    "itemsText": "Vytvoř si ve svém hlášení tolik osobních položek, kolik chceš.",
+    "supportTitle": "Podporuješ dílo",
+    "supportText": "Tvá podpora udržuje aplikaci a její nové funkce pro celé společenství.",
+    "annual": "Roční",
+    "lifetime": "Doživotní",
+    "monthly": "Měsíční",
+    "perYear": "{price} / rok",
+    "once": "{price} jednorázově",
+    "perMonth": "{price} / měsíc",
+    "annualPerMonth": "to je {price} měsíčně",
+    "best": "Nejvýhodnější",
+    "trialDays(plural, param=n)": {
+      "one": "{n} den zdarma na zkoušku",
+      "few": "{n} dny zdarma na zkoušku",
+      "other": "{n} dní zdarma na zkoušku"
+    },
+    "trialMonths(plural, param=n)": {
+      "one": "{n} měsíc zdarma na zkoušku",
+      "few": "{n} měsíce zdarma na zkoušku",
+      "other": "{n} měsíců zdarma na zkoušku"
+    },
+    "subscribe": "Předplatit",
+    "startTrial": "Začít zkušební dobu zdarma",
+    "restore": "Obnovit nákupy",
+    "restored": "Premium je na tomto telefonu zpět",
+    "nothingToRestore": "Pro tento účet není žádný nákup Premium",
+    "thanks": "Děkujeme! Premium je zapnuto.",
+    "failed": "Nákup se nepovedl. Zkus to za chvíli znovu.",
+    "pending": "Tvůj nákup čeká na schválení. Premium se otevře, jakmile bude přijat.",
+    "renews": "Předplatné se obnovuje automaticky. Můžeš ho kdykoli zrušit v nastavení svého účtu {store}.",
+    "terms": "Podmínky použití",
+    "trialThen": "{trial}, poté {price}",
+    "savePercent": "−{percent}",
+    "choose": "Vyber si tarif",
+    "cancelAnytime": "Bez závazků, zrušit můžeš kdykoli",
+    "restoreShort": "Obnovit",
+    "semiannual": "6 měsíců",
+    "perSemester": "{price} / 6 měsíců",
+    "buyLifetime": "Koupit doživotně",
+    "lifetimeNote": "Doživotní: jediná platba, žádné předplatné, nic se neobnovuje.",
+    "manage": "Spravovat předplatné",
+    "manageFailed": "Správu předplatného se nepodařilo otevřít. Zkus to později.",
+    "unavailable": "Nabídky teď nejsou dostupné.",
+    "privacy": "Ochrana soukromí",
+    "activeTitle": "Máš Premium",
+    "activeText": "Děkujeme, že podporuješ CMFI Connect! Widget, tvůj rok, tvůj přehled, vyučování offline a neomezené položky jsou otevřeny.",
+    "staffText": "Premium dostáváš jako člen týmu CMFI Connect.",
+    "moreSubtitle": "Widget, tvůj rok, vyučování offline, neomezené položky",
+    "become": "Přejít na Premium",
+    "moreActive": "Aktivní",
+    "unlock": "Odemknout s Premium",
+    "termsShort": "Podmínky",
+    "crown": "Člen Premium",
+    "offlineTitle": "Vyučování offline",
+    "offlineText": "Stáhni si poselství a poslouchej kdekoli, i bez připojení.",
+    "yearTitle": "„Tvůj rok s Bohem“",
+    "yearText": "Příběh tvého roku: tvá věrnost, tvůj čas modlitby, tvé nejlepší okamžiky, které si uchováš a podělíš se o ně.",
+    "freeForAll": "Bible, modlitba, chvíle modlitby, hlášení a písně zůstávají zdarma pro všechny.",
+    "includes": "S Premium",
+    "end": {
+      "channel": "Konec Premium",
+      "weekTitle": "Tvé Premium brzy skončí",
+      "weekBody": "Zbývá 7 dní, do {date}. Prodluž ho, abys zachoval svůj rok a widget.",
+      "dayTitle": "Tvé Premium zítra končí",
+      "dayBody": "Prodluž ho hned, ať o nic nepřijdeš: nové období se přidá na konec.",
+      "renewTitle": "Tvé Premium se brzy obnoví",
+      "renewBody": "Dne {date} ti na telefon přijde žádost o platbu: schval ji svým PINem, abys mohl pokračovat."
+    },
+    "nudge": {
+      "title": "Měj svou cestu přehledně",
+      "text": "Tvůj rok s Bohem, vývoj tvých cílů a widget na úvodní obrazovce.",
+      "action": "Objevit Premium",
+      "close": "Skrýt"
+    },
+    "preview": "Náhled tvých cílů s Premium",
+    "renewal": {
+      "line": "Automatické obnovení: další žádost o platbu {date}, na číslo {phone}.",
+      "stop": "Zastavit obnovování",
+      "stopTitle": "Zastavit obnovování?",
+      "stopText": "Žádné další žádosti o platbu se už nebudou posílat. Premium trvá do konce období.",
+      "stopConfirm": "Zastavit",
+      "stopped": "Automatické obnovování zastaveno."
+    },
+    "devCancel": "Zrušit předplatné (dev)",
+    "devCancelTitle": "Zrušit předplatné",
+    "devCancelText": "Premium zakoupené v obchodě (Test Store) se na tomto telefonu zapomene, aby šel vyzkoušet nový nákup. Premium z webu nebo nabídnuté týmu se nemění.",
+    "devCancelDone": "Předplatné zrušeno (dev)",
+    "exportTitle": "Export a import hlášení",
+    "exportText": "Po týdnech nebo měsících, jako PDF nebo Excel.",
+    "welcome": {
+      "titleBefore": "Pokroč dál na své ",
+      "titleMarked": "cestě",
+      "titleAfter": " s Bohem",
+      "freeMonths(plural, param=n)": {
+        "one": "Tvůj první měsíc je zdarma",
+        "few": "Tvé první {n} měsíce jsou zdarma",
+        "other": "Tvých prvních {n} měsíců je zdarma"
+      },
+      "freeDays(plural, param=n)": {
+        "one": "Tvůj první den je zdarma",
+        "few": "Tvé první {n} dny jsou zdarma",
+        "other": "Tvých prvních {n} dní je zdarma"
+      },
+      "monthsTag(plural, param=n)": {
+        "one": "{n} měsíc zdarma",
+        "few": "{n} měsíce zdarma",
+        "other": "{n} měsíců zdarma"
+      },
+      "daysTag(plural, param=n)": {
+        "one": "{n} den zdarma",
+        "few": "{n} dny zdarma",
+        "other": "{n} dní zdarma"
+      },
+      "monthlyLine": "{price} měsíčně, bez závazků",
+      "annualLine": "{price} ročně, jen {perMonth} měsíčně",
+      "subscribeAt": "Předplatit · {price}",
+      "later": "Možná později",
+      "yearText": "Tvá věrnost a nejlepší okamžiky, které si uchováš.",
+      "statsText": "Jak rostou, týden za týdnem.",
+      "offlineText": "Poslouchej poselství kdekoli.",
+      "supportText": "Aplikace žije a roste pro celé společenství."
+    }
+  },
+  "homeWidget": {
+    "title": "Dnes",
+    "done": "Hotovo",
+    "todo": "K vyplnění",
+    "open": "Vyplnit",
+    "locked": "Zapni widget s Premium",
+    "signedOut": "Přihlas se v aplikaci"
+  },
+  "ministry": {
+    "title": "Naše služba",
+    "tagline": "Až na kraj země",
+    "count(plural, param=n)": {
+      "one": "{n} národ",
+      "few": "{n} národy",
+      "other": "{n} národů"
+    },
+    "fromYaounde": "Z Yaoundé jde evangelium od národa k národu.",
+    "dragHint": "Otáčej glóbusem prstem a dotkni se národa.",
+    "globeLabel(plural, param=n)": {
+      "one": "Glóbus: {n} národ, kde dílo působí. Seznam níže ho uvádí.",
+      "few": "Glóbus: {n} národy, kde dílo působí. Seznam níže je uvádí všechny.",
+      "other": "Glóbus: {n} národů, kde dílo působí. Seznam níže je uvádí všechny."
+    },
+    "voyage": "Cesta",
+    "pause": "Pozastavit",
+    "previous": "Předchozí národ",
+    "next": "Další národ",
+    "number": "Národ č. {n}",
+    "since": "Od roku {year}",
+    "pray": "Modlit se",
+    "prayTitle": "Modli se za {country}",
+    "prayThanks": "Děkuj Bohu za jeho dílo v zemi {country}.",
+    "prayAssemblies": "Modli se za shromáždění v zemi {country} a jejich vedoucí.",
+    "prayUnreached": "Modli se, aby ti, kdo v zemi {country} ještě neuvěřili, potkali Ježíše.",
+    "purpose": "Náš cíl",
+    "nations": "Národy",
+    "search": "Hledat národ",
+    "none": "Žádný národ neodpovídá",
+    "homeText(plural, param=n)": {
+      "one": "Působíme v {n} národě",
+      "few": "Působíme v {n} národech",
+      "other": "Působíme v {n} národech"
+    },
+    "nationsSubtitle": "Glóbus a cesta od národa k národu",
+    "purposeSubtitle": "Naše tři cíle",
+    "missionaries": "Naši misionáři",
+    "missionariesSubtitle": "Ti, které Pán posílá k národům",
+    "heroes": "Naše vzory víry",
+    "heroesSubtitle": "Ti, jejichž víra nás inspiruje",
+    "founder": "Náš zakladatel",
+    "founderSubtitle": "Prof. Zacharias Tanee Fomum",
+    "leader": "Náš vedoucí",
+    "leaderSubtitle": "Theodore Andoseh",
+    "missionariesEmpty": "Portréty našich misionářů brzy přibudou.",
+    "heroesEmpty": "Portréty našich vzorů víry brzy přibudou.",
+    "personGone": "Tento portrét už není k dispozici.",
+    "photoOf": "Fotka: {name}",
+    "keyDates": "Klíčová data",
+    "life": "Jeho život",
+    "story": "Jejich příběh",
+    "goalOf": "NÁŠ CÍL · {n}/{total}",
+    "previousGoal": "Předchozí cíl",
+    "nextGoal": "Další cíl",
+    "media(map)": {
+      "books": "Knihy",
+      "tracts": "Traktáty",
+      "magazines": "Časopisy",
+      "cds": "CD",
+      "dvds": "DVD",
+      "radio": "Rádio",
+      "tv": "Televize",
+      "internet": "Internet"
+    },
+    "goals": {
+      "crusade": {
+        "title": "Tažení evangelia ke každému stvoření",
+        "text": "Kázat evangelium každému, kdo bude žít v naší generaci, aby se k 10 miliardám lidí dostalo evangelium zvěstované v moci Ducha svatého, všemi prostředky komunikace (naše knihy, traktáty, časopisy, CD, DVD, rádio, televize a internet) co nejnaléhavěji.",
+        "reached": "lidí zasažených evangeliem"
+      },
+      "disciples": {
+        "title": "Vychovávání učedníků",
+        "text": "Přivést 1 miliardu lidí ve 250 národech k poznání Ježíše Krista jako Pána a Spasitele, učinit z nich učedníky, kteří ho ve všem poslouchají, a uspořádat je do 25 milionů domácích církví do roku 2065.",
+        "people": "učedníků",
+        "nations": "národů",
+        "churches": "domácích církví",
+        "by": "do roku {year}"
+      },
+      "revival": {
+        "title": "Urychlení celosvětového probuzení",
+        "text": "Spolupracovat s Bohem v půstu a přímluvě za celosvětové probuzení, které roztrhne nebesa, otřese zemí a oslaví Krista v naší generaci, a urychlit blížící se návrat našeho Pána Ježíše Krista z nebe pro jeho připravenou Nevěstu.",
+        "fasting": "Půst",
+        "intercession": "Přímluva",
+        "pray": "Modlit se hned"
+      }
+    },
+    "lives": {
+      "founder": {
+        "name": "Prof. Zacharias Tanee Fomum",
+        "line": "1945 – 2009 · Zakladatel CMFI",
+        "facts": [
+          "založení CMFI",
+          "napsaných knih",
+          "navštívených národů"
+        ],
+        "dates": [
+          "Narodil se 20. června v Kamerunu v presbyteriánské rodině.",
+          "Odevzdal svůj život Ježíši Kristu 13. června skrze traktát.",
+          "Zcela se odevzdal Pánu 1. října v Sierře Leone.",
+          "Naplněn Duchem svatým 24. října po sedmi dnech modliteb.",
+          "Zakládá CMFI v Yaoundé 12. května.",
+          "Univerzita v Durhamu mu uděluje titul Doctor of Science.",
+          "Odchází k Pánu 14. března."
+        ],
+        "story": [
+          "Zacharias Tanee Fomum se narodil 20. června 1945 v Kamerunu v presbyteriánské rodině z Batiba na severozápadě. Ještě jako školák odevzdal 13. června 1956 svůj život Ježíši Kristu skrze traktát nazvaný „Někdo za tebe zemřel“.",
+          "Jako student na Fourah Bay College v Sierře Leone se 1. října 1966 bez výhrad odevzdal Pánu a jeho službě. Dne 24. října 1970, na konci sedmi dnů modlitby a půstu, byl naplněn Duchem svatým. Od té doby byla modlitba středem jeho života.",
+          "S doktorátem z organické chemie na univerzitě Makerere v Ugandě vyučoval na univerzitě v Yaoundé, kde se stal profesorem. Vedl asi sto diplomových a doktorských prací a v roce 2005 mu za celé dílo udělila britská univerzita v Durhamu titul Doctor of Science.",
+          "Dne 12. května 1975 založil v Yaoundé Christian Missionary Fellowship International: hnutí k získávání duší, vychovávání učedníků, zakládání církví a vysílání misionářů. Podnikl přes 700 misijních cest po Kamerunu a více než 500 cest do více než 70 národů na šesti kontinentech.",
+          "Každý den trávil dlouhé hodiny o samotě s Bohem, vedl mnoho modlitebních tažení, obléhání a pochodů a často se postil. Napsal více než 150 knih o modlitbě, půstu, svatosti, učednictví a misii, které se čtou v mnoha jazycích.",
+          "S manželkou Priscou Zei Fomum, která sloužila dětem, měl sedm dětí, všechny zapojené do díla evangelia. Společně žili skromně, aby největší část svých příjmů věnovali evangeliu.",
+          "Dne 14. března 2009 odešel k Pánu a 21. března byl pochován v Yaoundé. Dílo, které založil, pokračuje mezi národy."
+        ]
+      },
+      "leader": {
+        "name": "Theodore Andoseh",
+        "line": "Vedoucí CMFI od roku 2009",
+        "facts": [
+          "založených církví",
+          "let v Nigérii",
+          "ve vedení CMFI"
+        ],
+        "dates": [
+          "Odevzdává svůj život Ježíši Kristu při kázání prof. Fomuma.",
+          "Vysvěcen na biskupa v Yaoundé.",
+          "Vyslán jako misionář do Nigérie se svou manželkou Adelou.",
+          "Přebírá vedení CMFI.",
+          "Přináší poselství 3. světového sjezdu členům z 93 národů."
+        ],
+        "story": [
+          "Theodore Andoseh odevzdal svůj život Ježíši Kristu v roce 1978 při poslechu kázání prof. Zachariase Taneeho Fomuma, který se stal jeho duchovním otcem a vychoval ho jako učedníka.",
+          "Nejdříve sloužil po jeho boku: jako laboratorní asistent na univerzitě v Yaoundé, poté jako jeho osobní asistent a soukromý tajemník. V těch letech vydal první traktát o probuzení „Bůh mluví k člověku, který chce slyšet“ a založil první modlitební řetěz v Yaoundé.",
+          "Jako národní misionář založil v Kamerunu více než padesát církví. V roce 1989 byl v Yaoundé vysvěcen na biskupa.",
+          "V roce 1994 odjel se svou manželkou Adelou jako misionář do Nigérie. Sloužili tam čtrnáct let.",
+          "Od roku 2009, kdy prof. Fomum odešel k Pánu, vede CMFI mezi národy. V prosinci 2019 v Koume poblíž Bertoua přinesl poselství třetího světového sjezdu členům z 93 národů. Je také autorem několika knih o službě Bohu a budování Církve."
+        ]
+      }
+    }
+  },
+  "prayer": {
+    "presence": {
+      "anyToday(plural, param=n)": {
+        "one": "{n} bratr nebo sestra se dnes už modlil(a)",
+        "few": "{n} bratři nebo sestry se dnes už modlili",
+        "other": "{n} bratří a sester se dnes už modlilo"
+      },
+      "today(plural, param=n)": {
+        "one": "{n} bratr nebo sestra se dnes už modlil(a) v této chvíli modlitby",
+        "few": "{n} bratři nebo sestry se dnes už modlili v této chvíli modlitby",
+        "other": "{n} bratří a sester se dnes už modlilo v této chvíli modlitby"
+      },
+      "reminder(plural, param=n)": {
+        "one": "Každý den se asi {n} bratr nebo sestra modlí {when}.",
+        "few": "Každý den se asi {n} bratři nebo sestry modlí {when}.",
+        "other": "Každý den se asi {n} bratří a sester modlí {when}."
+      },
+      "when(map)": {
+        "morning": "ráno",
+        "noon": "v poledne",
+        "evening": "večer",
+        "night": "v noci"
+      }
+    },
+    "moments(map)": {
+      "morning": "Ráno",
+      "noon": "Poledne",
+      "evening": "Večer",
+      "night": "Noc"
+    },
+    "retreatOf(map)": {
+      "morning": "Ranní chvíle modlitby",
+      "noon": "Polední chvíle modlitby",
+      "evening": "Večerní chvíle modlitby",
+      "night": "Noční chvíle modlitby"
+    },
+    "hero": {
+      "now": "{retreat} · teď",
+      "title": "15 minut\ns Pánem",
+      "preview(map)": {
+        "morning": "Děkuj, zasvěť svůj den, svou práci, svou rodinu…",
+        "noon": "Tvé shromáždění, tví vedoucí, 5 lidí z tvého seznamu, národy…",
+        "evening": "Tvůj modlitební život, tvá služba, tví spolupracovníci…",
+        "night": "Nemocní, evangelium mezi národy, ochrana na noc…"
+      },
+      "meta": "15 bodů · po 1 minutě",
+      "start": "Začít",
+      "allDone": "Všechny 4 chvíle modlitby dne jsou hotové. Kéž Bůh vyslyší!",
+      "doneNow": "{retreat} hotová. Další: {next}"
+    },
+    "today": {
+      "toPray": "K modlitbě",
+      "week(plural, param=n)": {
+        "zero": "Tento týden žádná chvíle modlitby",
+        "one": "{n} chvíle modlitby tento týden",
+        "few": "{n} chvíle modlitby tento týden",
+        "other": "{n} chvílí modlitby tento týden"
+      }
+    },
+    "routine": {
+      "title": "Tvůj denní rytmus",
+      "count": "{done} ze 4",
+      "days(plural, param=n)": {
+        "one": "{n} den ze 7",
+        "few": "{n} dny ze 7",
+        "other": "{n} dní ze 7"
+      },
+      "week": "{time} tento týden",
+      "done": "Hotovo · 15 min",
+      "now": "Teď · 15 min",
+      "next": "Další · 15 min",
+      "reminder": "Připomínka v {time}",
+      "later(map)": {
+        "morning": "Ráno · 15 min",
+        "noon": "V poledne · 15 min",
+        "evening": "Večer · 15 min",
+        "night": "V noci · 15 min"
+      }
+    },
+    "together": "Modlíme se společně",
+    "reminders": {
+      "title": "Připomínky chvil modlitby",
+      "intro": "Připomínka v čase každé chvíle modlitby, jen pokud ještě není hotová.",
+      "off": "Vypnuto",
+      "channel": "Chvíle modlitby",
+      "body": "15 minut s Pánem."
+    },
+    "retreat": {
+      "title": "15minutové chvíle modlitby",
+      "hours(map)": {
+        "morning": "Když se probudíš",
+        "noon": "Mezi 12. a 14. hodinou",
+        "evening": "Pozdě odpoledne",
+        "night": "Před spaním"
+      },
+      "reminderAt": "připomínka v {time}",
+      "intro": "15 bodů, každý po jedné minutě, s tichou hudbou, pokud chceš.",
+      "done": "Dnes hotovo",
+      "start": "Začít · 15 min",
+      "selfPaced": "Číst vlastním tempem, bez časovače",
+      "hints": {
+        "assembly": "Tvé shromáždění: {name}",
+        "assemblyMissing": "Doplň své shromáždění do profilu",
+        "authorities": "Tvoji vedoucí: {names}",
+        "authoritiesMissing": "Přidej své duchovní vedoucí v části Více",
+        "list": "Moje seznamy · {list}",
+        "listEmpty": "Tvůj seznam „{list}“ je prázdný: přidej jména",
+        "nation": "Dnes: {name}",
+        "myCountry": "Tvá země: {name}",
+        "hymn": "Otevřít písně"
+      }
+    },
+    "session": {
+      "point": "Bod {n} z 15",
+      "remaining": "zbývá",
+      "paused": "pozastaveno",
+      "inYourList": "Na tvém seznamu · {list}",
+      "tomorrow": "Zítra další.",
+      "footer": "Displej zůstává zapnutý · jedna minuta na bod",
+      "previous": "Předchozí bod",
+      "next": "Další bod",
+      "pause": "Pozastavit",
+      "resume": "Pokračovat",
+      "finish": "Ukončit chvíli modlitby",
+      "quitTitle": "Přerušit chvíli modlitby?",
+      "quitText": "Nezapočítá se do tvého dne.",
+      "quit": "Přerušit",
+      "keepPraying": "Modlit se dál",
+      "voiceOff": "Číst nahlas",
+      "voiceOn": "Čte se nahlas",
+      "musicOff": "Hudba na pozadí",
+      "musicOn": "Hudba na pozadí zapnuta"
+    },
+    "done": {
+      "title": "{retreat} dokončena",
+      "text": "15 minut s Pánem.\nVyslyšel každou tvou modlitbu.",
+      "report": "Přidáno do tvého hlášení",
+      "reportDetail": "Samotná modlitba: +{added} min · dnes {total} min",
+      "undo": "Vrátit zpět",
+      "undone": "Chvíle modlitby byla z tvého dne odebrána.",
+      "today": "Dnes",
+      "count(plural, param=n)": {
+        "one": "{n} chvíle modlitby ze 4",
+        "few": "{n} chvíle modlitby ze 4",
+        "other": "{n} chvílí modlitby ze 4"
+      },
+      "verse": "„Bez přestání se modlete.“",
+      "reference": "1. Tesalonickým 5,17",
+      "finish": "Dokončit",
+      "hymn": "Zazpívat píseň"
+    },
+    "topics": {
+      "title": "Témata společenství",
+      "all": "Zobrazit vše",
+      "empty": "Zatím žádné téma. Vedoucí tady zveřejní další.",
+      "categories(map)": {
+        "church": "Církev",
+        "nations": "Národy",
+        "sick": "Nemocní",
+        "event": "Událost",
+        "fasting": "Půst",
+        "other": "Téma"
+      },
+      "until": "do {date}",
+      "archive": "Minulá témata",
+      "archiveEmpty": "Žádné minulé téma.",
+      "current": "Právě teď",
+      "documentSize": "{kb} KB",
+      "download": "Stáhnout PDF",
+      "noDocument": "Bez PDF",
+      "openDocument": "Otevřít PDF"
+    },
+    "lists": {
+      "title": "Moje modlitební seznamy",
+      "private": "Jen pro tebe",
+      "names(map)": {
+        "unbelievers": "Ještě neuvěřili",
+        "believers": "Věřící",
+        "backsliders": "Odpadlí",
+        "coworkers": "Spolupracovníci"
+      },
+      "uses(map)": {
+        "unbelievers": "Polední chvíle modlitby se každý den modlí za 10 lidí z tohoto seznamu (5 + 5), postupně.",
+        "believers": "Polední chvíle modlitby se každý den modlí za 5 lidí z tohoto seznamu, postupně.",
+        "backsliders": "Polední chvíle modlitby se každý den modlí za 5 lidí z tohoto seznamu, postupně.",
+        "coworkers": "Večerní chvíle modlitby se každý den modlí za 10 tvých spolupracovníků (5 + 5), postupně."
+      },
+      "privateNote": "Vidíš to jen ty.",
+      "count(plural, param=n)": {
+        "zero": "Nikdo",
+        "one": "{n} osoba",
+        "few": "{n} osoby",
+        "other": "{n} osob"
+      },
+      "empty": "Zatím nikdo. Přidej lidi, za které se modlíš.",
+      "add": "Přidat osobu",
+      "prayedToday": "Dnes",
+      "next": "Na řadě",
+      "answeredTitle(map)": {
+        "unbelievers": "Uvěřili v Pána",
+        "believers": "Vyslyšené modlitby",
+        "backsliders": "Vrátili se k Pánu",
+        "coworkers": "Vyslyšené modlitby"
+      },
+      "answeredOn": {
+        "unbelievers": "Uvěřil(a) v Pána dne {date}",
+        "believers": "Vyslyšeno dne {date}",
+        "backsliders": "Vrátil(a) se dne {date}",
+        "coworkers": "Vyslyšeno dne {date}"
+      },
+      "markAnswered(map)": {
+        "unbelievers": "Uvěřil(a) v Pána!",
+        "believers": "Modlitba vyslyšena",
+        "backsliders": "Vrátil(a) se k Pánu!",
+        "coworkers": "Modlitba vyslyšena"
+      },
+      "answeredToast": "Sláva Bohu!",
+      "putBack": "Vrátit na seznam",
+      "answeredBanner(plural, param=n)": {
+        "one": "{n} modlitba vyslyšena tento měsíc",
+        "few": "{n} modlitby vyslyšeny tento měsíc",
+        "other": "{n} modliteb vyslyšeno tento měsíc"
+      },
+      "lastAnswered": "{name}: {what}",
+      "sheet": {
+        "addTitle": "Přidat osobu",
+        "editTitle": "Upravit",
+        "name": "Jméno",
+        "namePlaceholder": "Pavel M.",
+        "note": "Poznámka",
+        "notePlaceholder": "Kolega, soused, bratranec…",
+        "list": "Seznam",
+        "save": "Uložit",
+        "remove": "Odebrat ze seznamu",
+        "removeTitle": "Odebrat {name}?",
+        "removeText": "Za tuto osobu se už ve svých chvílích modlitby nebudeš modlit."
+      },
+      "addShort": "Přidat"
+    },
+    "importunity": {
+      "title": "Témata naléhavé modlitby",
+      "newTopic": "Nové téma",
+      "intro": "Téma, které přinášíš před Pána, aniž bys ochaboval, dokud nepřijde odpověď. Stanov počet provolání a pozvi své bratry a sestry, aby se modlili s tebou.",
+      "invitedBy": "{name} tě zve k modlitbě",
+      "join": "Budu se modlit s vámi",
+      "decline": "Teď ne",
+      "joined": "Nyní se za toto téma modlíš.",
+      "progress": "{total} z {goal}",
+      "total(plural, param=n)": {
+        "one": "{count} provolání",
+        "few": "{count} provolání",
+        "other": "{count} provolání"
+      },
+      "reached": "Cíl dosažen!",
+      "closed": "Uzavřeno",
+      "participants(plural, param=n)": {
+        "one": "{n} člověk se modlí",
+        "few": "{n} lidé se modlí",
+        "other": "{n} lidí se modlí"
+      },
+      "mine": "Ty: {n}",
+      "tapHint": "Klepni při každém provolání",
+      "addMany": "Nastavit ručně",
+      "addManyTitle": "Kolik provolání jsi vyslovil?",
+      "addManyLabel": "Má provolání",
+      "add": "Přidat",
+      "pending(plural, param=n)": {
+        "one": "{n} čeká na odeslání",
+        "few": "{n} čekají na odeslání",
+        "other": "{n} čeká na odeslání"
+      },
+      "invite": "Pozvat",
+      "members": "Modlí se",
+      "waiting(plural, param=n)": {
+        "one": "{n} pozvánka čeká",
+        "few": "{n} pozvánky čekají",
+        "other": "{n} pozvánek čeká"
+      },
+      "edit": "Upravit",
+      "close": "Uzavřít téma",
+      "reopen": "Znovu otevřít téma",
+      "delete": "Smazat téma",
+      "deleteTitle": "Smazat toto téma?",
+      "deleteText": "Zmizí všem, kdo se s tebou modlí.",
+      "leave": "Opustit toto téma",
+      "leaveTitle": "Opustit toto téma?",
+      "leaveText": "Tvá provolání zůstanou v celkovém součtu.",
+      "form": {
+        "newTitle": "Nové téma naléhavé modlitby",
+        "editTitle": "Upravit téma",
+        "subject": "Téma",
+        "subjectPlaceholder": "Pane, zachraň Pavla",
+        "description": "Podrobnosti",
+        "descriptionPlaceholder": "Za koho, proč…",
+        "goal": "Cíl",
+        "goalHint": "Počet provolání, kterého chcete dosáhnout společně. Nech prázdné, pokud chceš počítat bez cíle.",
+        "goalPlaceholder": "10 000",
+        "create": "Vytvořit",
+        "save": "Uložit"
+      },
+      "inviteSheet": {
+        "title": "Pozvat k modlitbě",
+        "family": "Má duchovní rodina",
+        "familyText(plural, param=n)": {
+          "one": "{name} a jeho učedníci: {n} osoba",
+          "few": "{name} a jeho učedníci: {n} osoby",
+          "other": "{name} a jeho učedníci: {n} osob"
+        },
+        "familyMissing": "Propoj svého mentora v části Moji duchovní vedoucí, abys mohl pozvat svou duchovní rodinu.",
+        "byUsername": "Podle uživatelského jména",
+        "usernameLabel": "Uživatelské jméno",
+        "addUsername": "Přidat",
+        "send": "Odeslat pozvánky",
+        "sent(plural, param=n)": {
+          "zero": "Už byli pozváni.",
+          "one": "{n} pozvánka odeslána",
+          "few": "{n} pozvánky odeslány",
+          "other": "{n} pozvánek odesláno"
+        }
+      },
+      "eyebrow": "Téma naléhavé modlitby",
+      "proclaim": "Provolat",
+      "timer": "Měřit čas modlitby",
+      "timeLabel": "Čas modlitby za toto téma",
+      "mineTime": "Ty: {n} · {time} modlitby",
+      "timerNote": "Čas se přičte k „Osobní modlitbě“ ve tvém hlášení.",
+      "minusOne": "Ubrat jedno provolání",
+      "set": "Uložit"
+    },
+    "free": {
+      "title": "Osobní modlitba",
+      "text": "Bez chvíle modlitby: tvůj čas se počítá do „Osobní modlitby“.",
+      "start": "Měřit čas",
+      "running": "Osobní modlitba probíhá"
+    }
+  },
+  "sending": {
+    "title": "Odeslat mým vedoucím",
+    "moreOff": "Vypnuto",
+    "intro": "Ve zvolený čas CMFI Connect připraví tvé hlášení za dané období. Stačí ho jen poslat svým duchovním vedoucím.",
+    "enabled": "Připravovat mi ho pravidelně",
+    "rhythm": "Rytmus",
+    "weekly": "Každý týden",
+    "biweekly": "Každé 2 týdny",
+    "monthly": "Každý měsíc",
+    "day": "Den",
+    "monthlyDay": "Prvního v měsíci, za právě skončený měsíc",
+    "time": "Čas",
+    "recipients": "Příjemci",
+    "noAuthorities": "Nejdřív přidej své duchovní vedoucí.",
+    "addAuthorities": "Přidat mé vedoucí",
+    "viaWhatsApp": "Přes WhatsApp",
+    "viaEmail": "E-mailem",
+    "viaBoth": "Přes WhatsApp nebo e-mailem",
+    "viaShare": "Sdílením",
+    "next": "Další: {date}",
+    "prepareNow": "Připravit hned",
+    "history": "Naposledy odesláno",
+    "notificationTitle": "Tvé hlášení je připraveno",
+    "notificationBody": "Pošli ho svým vedoucím jedním klepnutím.",
+    "channel": "Odesílání hlášení",
+    "readyTitle": "Tvé hlášení je připraveno",
+    "preview": "Náhled zprávy",
+    "greeting": "Ahoj {name},",
+    "whatsApp": "WhatsApp",
+    "email": "E-mail",
+    "sharePdf": "Sdílet PDF",
+    "shareText": "Sdílet text",
+    "sent": "Odesláno",
+    "shared": "Sdíleno",
+    "noRecipients": "Vyber příjemce v nastavení, nebo sdílej PDF.",
+    "settings": "Nastavení",
+    "permissionDenied": "Povol oznámení, abychom ti dali vědět ve správný čas.",
+    "inApp": "Odeslat v aplikaci",
+    "viaApp": "V aplikaci",
+    "inAppSent": "Odesláno uživateli {name} v aplikaci",
+    "inAppUnavailable": "{name} to zatím v aplikaci nemůže přijmout.",
+    "inAppHistory": "Odesláno v aplikaci",
+    "replied": "Odpovězeno",
+    "seen": "Přečteno",
+    "formerAuthority": "Bývalý vedoucí",
+    "theirReply": "„{text}“"
+  },
+  "streak": {
+    "title(plural, param=n)": {
+      "one": "{n} den v řadě!",
+      "few": "{n} dny v řadě!",
+      "other": "{n} dní v řadě!"
+    },
+    "cardDays(plural, param=n)": {
+      "one": "den s Bohem",
+      "few": "dny s Bohem",
+      "other": "dní s Bohem"
+    },
+    "lines": {
+      "week": "Celý týden s Pánem, den za dnem. Výborně, pokračuj!",
+      "month": "Měsíc věrnosti! Co rozséváš každý den, přináší ovoce.",
+      "hundred": "Sto dní s Bohem! Tvá vytrvalost je krásné svědectví.",
+      "year": "Celý rok s Bohem! Sláva Jemu za tvou věrnost."
+    },
+    "share": "Sdílet",
+    "close": "Pokračovat"
+  },
+  "shortcuts": {
+    "today": "Vyplnit hlášení",
+    "hymns": "Písně",
+    "retreat": "Chvíle modlitby tohoto okamžiku"
+  },
+  "blocking": {
+    "report": "Nahlásit",
+    "block": "Zablokovat uživatele {name}",
+    "blockTitle": "Zablokovat uživatele {name}?",
+    "blockText": "Už nebudeš dostávat pozvánky od uživatele {name}. Tato pozvánka se odstraní.",
+    "blockAction": "Zablokovat",
+    "blocked": "{name} tě už nemůže zvát.",
+    "reportTitle": "Nahlásit tuto pozvánku",
+    "reportText": "Napiš nám, co je špatně: vedoucí společenství se tím budou zabývat.",
+    "reasons": {
+      "spam": "Nevyžádané",
+      "offensive": "Šokující nebo urážlivý obsah",
+      "other": "Jiné"
+    },
+    "comment": "Komentář",
+    "commentHint": "Co by měli vedoucí vědět",
+    "send": "Odeslat hlášení",
+    "reported": "Děkujeme, vedoucí se tím budou zabývat.",
+    "listTitle": "Zablokovaní členové",
+    "intro": "Jejich pozvánky k modlitbě se k tobě už nedostanou.",
+    "empty": "Nikoho jsi nezablokoval.",
+    "unblock": "Odblokovat",
+    "unblocked": "{name} tě může znovu zvát."
+  },
+  "verses": {
+    "title": "Verš dne",
+    "share": "Sdílet verš",
+    "shareImage": "Sdílet obrázek",
+    "shareText": "Sdílet text",
+    "background": "Pozadí",
+    "photos": "Obrázky",
+    "colors": "Barvy",
+    "photoN": "Obrázek {n}",
+    "colorN": "Barva {n}",
+    "ownPhoto": "Tvá fotka",
+    "style": "Styl",
+    "styleQuote": "Citát",
+    "styleCard": "Karta"
+  },
+  "bible": {
+    "title": "Bible",
+    "books": "Knihy",
+    "oldTestament": "Starý zákon",
+    "newTestament": "Nový zákon",
+    "chapters(plural, param=n)": {
+      "one": "{n} kapitola",
+      "few": "{n} kapitoly",
+      "other": "{n} kapitol"
+    },
+    "chapter": "Kapitola {n}",
+    "version": "Překlad",
+    "versions": "Překlad Bible",
+    "search": "Hledat v Bibli",
+    "searchHint": "Slovo nebo „Jan 3,16“",
+    "searchTip": "Hledej slovo („láska“) nebo přejdi rovnou na místo („Žalm 23“, „Jan 3,16“).",
+    "searchNone": "Žádný verš tato slova neobsahuje.",
+    "searchCount(plural, param=n)": {
+      "one": "{n} verš",
+      "few": "{n} verše",
+      "other": "{n} veršů"
+    },
+    "searchLimit": "Prvních {n} veršů",
+    "searchNeedsDownload": "Chceš-li hledat slova v celé Bibli, stáhni si ji. Místo už zadat můžeš: „Jan 3,16“.",
+    "open": "Otevřít {reference}",
+    "previous": "Předchozí kapitola",
+    "next": "Další kapitola",
+    "markRead": "Tuto kapitolu jsem přečetl",
+    "markedRead": "Dnes přečteno",
+    "markReadHint": "Přidá 1 kapitolu k položce „Čtení Bible“ ve tvém hlášení.",
+    "addedToReport(plural, param=n)": {
+      "one": "Hlášení: dnes přečtena {n} kapitola",
+      "few": "Hlášení: dnes přečteny {n} kapitoly",
+      "other": "Hlášení: dnes přečteno {n} kapitol"
+    },
+    "removedFromReport": "Odebráno z tvého hlášení",
+    "noReadingItem": "Tvé hlášení nemá položku „Čtení Bible“.",
+    "download": "Stáhnout tuto Bibli",
+    "downloadHelp": "Asi {size} MB, pro čtení a hledání bez připojení.",
+    "downloading": "Stahování… {percent} %",
+    "downloaded": "V tvém telefonu",
+    "downloadDone": "{version} je v tvém telefonu",
+    "removeDownload": "Odebrat z telefonu",
+    "removeDownloadTitle": "Odebrat {version} z telefonu?",
+    "removeDownloadText": "Kapitoly, které jsi už četl, zůstanou k dispozici offline.",
+    "offline": "Tato kapitola ještě není v tvém telefonu. Připoj se znovu, nebo si tuto Bibli stáhni, abys ji mohl číst bez připojení.",
+    "notInVersion": "Toto místo v tomto překladu není.",
+    "marks": "Mé verše",
+    "favorites": "Uložené",
+    "highlights": "Zvýrazněné",
+    "noFavorites": "Klepni na verš a pak na „Uložit do Mých veršů“, aby se zobrazil tady.",
+    "noHighlights": "Klepni na verš a pak na barvu, abys ho zvýraznil.",
+    "tapHint": "Klepnutím na verš ho můžeš zvýraznit, uložit, zkopírovat nebo sdílet.",
+    "highlight": "Zvýraznit barvou: {color}",
+    "colors": {
+      "yellow": "žlutá",
+      "green": "zelená",
+      "blue": "modrá",
+      "pink": "růžová"
+    },
+    "removeHighlight": "Odebrat barvu",
+    "addFavorite": "Uložit do Mých veršů",
+    "removeFavorite": "Odebrat z Mých veršů",
+    "favoriteAdded": "Uloženo do Mých veršů",
+    "favoriteRemoved": "Odebráno z Mých veršů",
+    "copy": "Kopírovat",
+    "copied": "Zkopírováno",
+    "share": "Sdílet",
+    "closeSelection": "Zavřít výběr",
+    "markChapter": "Přidat záložku k této kapitole",
+    "unmarkChapter": "Odebrat záložku",
+    "bookmarkSet": "Záložka vložena: {place}",
+    "bookmarkRemoved": "Záložka odebrána",
+    "bookmark": "Záložka",
+    "backToBookmark": "Zpět na {place}",
+    "display": "Zobrazení",
+    "jesusInRed": "Slova Ježíše červeně",
+    "jesusInRedHelp": "V překladech, které je označují",
+    "remove": "Odebrat",
+    "readInBible": "Číst v Bibli",
+    "concordance": "Konkordance",
+    "concordanceOf": "Konkordance slova „{word}“",
+    "concordanceHint": "Slovo z Bible",
+    "concordanceTip": "Napiš slovo: konkordance ukáže každý verš, kde se vyskytuje, kniha po knize.",
+    "concordanceNeedsDownload": "Konkordance prochází celou Bibli: nejdřív si ji stáhni.",
+    "concordanceNone": "Toto slovo v této Bibli není.",
+    "exactWord": "Toto slovo",
+    "startsWith": "Začíná na…",
+    "occurrences(plural, param=n)": {
+      "one": "výskyt",
+      "few": "výskyty",
+      "other": "výskytů"
+    },
+    "inVerses(plural, param=n)": {
+      "one": "v {n} verši",
+      "few": "v {n} verších",
+      "other": "v {n} verších"
+    },
+    "spread": "Kde se toto slovo vyskytuje",
+    "forms": "Nalezené tvary",
+    "bookCount": "{book}: {n}",
+    "allBooks": "Všechny knihy",
+    "pickWord": "Vyber slovo",
+    "pickWordHelp": "Konkordance ukáže každý verš, kde se vyskytuje.",
+    "more": "Další možnosti",
+    "crossReferences": "Odkazy na paralelní místa",
+    "crossReferencesOf": "Odkazy na paralelní místa · {passage}",
+    "noCrossReferences": "K tomuto místu nejsou žádné odkazy.",
+    "crossReferencesSource": "Zdroj: OpenBible.info (CC-BY)",
+    "readOn": "Číst na {site} (text chráněný autorským právem)",
+    "listen": {
+      "chapter": "Poslechnout si tuto kapitolu",
+      "families": {
+        "pentateuch": "Pět knih Mojžíšových",
+        "historical": "Historické knihy",
+        "poetic": "Poetické knihy",
+        "prophets": "Proroci",
+        "gospels": "Evangelia",
+        "apostolic": "Skutky a listy",
+        "revelation": "Zjevení"
+      },
+      "back15": "Zpět o 15 sekund",
+      "forward15": "Vpřed o 15 sekund",
+      "previousChapter": "Předchozí kapitola",
+      "nextChapter": "Další kapitola",
+      "play": "Přehrát",
+      "pause": "Pozastavit",
+      "creditHint": "Otevřít web Trésorsonore",
+      "progress": "Průběh kapitoly",
+      "progressValue": "{position} z {duration}",
+      "minutes": "{m} min {s} s",
+      "hours": "{h} h {m} min {s} s",
+      "cover": "{book} {chapter}",
+      "collapse": "Sbalit",
+      "more": "Další možnosti",
+      "share": "Sdílet",
+      "shared": "{reference} · Trésorsonore",
+      "choose": "Vyber knihu a kapitolu",
+      "source": "LSG · Trésorsonore",
+      "sourceVoice": "LSG · Jen hlas",
+      "variants": "Nahrávka",
+      "variantMain": "Hlavní verze",
+      "variantVoice": "Jen hlas",
+      "read": "Číst",
+      "voiceChip": "Trésorsonore",
+      "voiceInfo": "Hlas Trésorsonore čte překlad Louis Segond 1910.",
+      "music": "Hudba na pozadí",
+      "noMusic": "Bez hudby",
+      "musicLow": "Tichá",
+      "musicMedium": "Střední",
+      "musicHigh": "Hlasitá",
+      "previousMusic": "Předchozí hudba",
+      "nextMusic": "Další hudba",
+      "musicLevel": "Hlasitost hudby",
+      "speedShort": "×{speed}",
+      "speed": "Rychlost ×{speed}",
+      "repeat": "Opakovat kapitolu",
+      "sleepTimer": "Časovač vypnutí",
+      "sleepIn(plural, param=n)": {
+        "one": "Za {n} min",
+        "few": "Za {n} min",
+        "other": "Za {n} min"
+      },
+      "sleepAtEnd": "Konec kapitoly",
+      "sleepOff": "Zrušit",
+      "sleepUntil": "Zastaví se v {time}",
+      "sleepAfterThis": "Zastaví se na konci kapitoly",
+      "offline": "Bez připojení",
+      "offlineText": "Tato kapitola ještě není v tvém telefonu.",
+      "phoneVoice": "Poslouchat hlasem telefonu",
+      "fromStart": "Trésorsonore čte kapitolu od začátku.",
+      "fromChapter": "Poslechnout si kapitolu",
+      "stopMusic": "Zastavit hudbu",
+      "open": "Otevřít přehrávač",
+      "pill": "Poslech a kapitoly",
+      "titleShort": "{place} · {version}",
+      "downloadBook": "Stáhnout knihu",
+      "downloadAsk": "Stáhnout {book} ({size})?",
+      "downloadText": "Pro poslech bez připojení. Můžeš ji odebrat v Nastavení › Úložiště.",
+      "download": "Stáhnout",
+      "downloading": "Stahování knihy · {percent}",
+      "cancelDownload": "Zrušit stahování",
+      "downloaded": "{book} je v tvém telefonu.",
+      "downloadStopped": "Stahování se zastavilo. Dokončené kapitoly zůstanou v telefonu; můžeš pokračovat.",
+      "sizeMb": "{n} MB",
+      "storage": {
+        "title": "Stažená audio Bible",
+        "empty": "Žádná stažená kniha",
+        "emptyText": "Stáhni si knihu na obrazovce poslechu (⋯), abys ji slyšel bez připojení.",
+        "total": "Celkem: {size}",
+        "row": "{book} · {size}",
+        "options": "Možnosti pro {book}",
+        "delete": "Smazat",
+        "deleteAsk": "Smazat {book}?",
+        "deleteText": "Můžeš ji stáhnout znovu.",
+        "resume": "Pokračovat",
+        "partial": "Není stažena celá"
+      }
+    },
+    "listeningAt": "{place} · verš {verse}",
+    "stopListening": "Přestat číst",
+    "note": "Poznámka",
+    "noteOpen": "Zobrazit poznámku",
+    "studyHome": {
+      "title": "Studium",
+      "eyebrow": "Bible · {version}",
+      "edit": "Upravit",
+      "done": "Hotovo",
+      "editHint": "Klepnutím na oko skryješ nebo vrátíš sekci.",
+      "hidden": "Skryté sekce: {n}",
+      "hide": "Skrýt „{section}“",
+      "show": "Zobrazit „{section}“",
+      "back": "Zpět na Studium",
+      "resume": "Pokračuj ve čtení",
+      "read": "Číst",
+      "listen": "Poslouchat",
+      "library": "Má knihovna",
+      "highlights": "Zvýraznění",
+      "favorites": "Oblíbené",
+      "tags": "Štítky",
+      "toReview": "K opakování",
+      "plan": "Můj plán",
+      "planStart": "Začít plán čtení",
+      "planStartText": "Bible vlastním tempem, každý den.",
+      "planToday": "Dnes: {reading}",
+      "planDone": "Dnešní čtení hotovo",
+      "explore": "Jít do hloubky",
+      "search": "Hledat",
+      "searchText": "Místo nebo slova",
+      "concordance": "Konkordance",
+      "concordanceText": "Slovo napříč celou Biblí",
+      "meditation": "Rozjímání",
+      "meditationText": "Dnešní verš, rozjímaný",
+      "versions": "Překlady",
+      "versionsText": "Vyber si svou Bibli",
+      "offline": "Offline",
+      "offlineText": "Uchovat tuto Bibli",
+      "offlineDone": "Tato Bible je uchována",
+      "listenTitle": "Poslouchat Bibli",
+      "listenChapter": "Poslechnout si {place}",
+      "listenText": "Kapitola čtená nahlas, potom další",
+      "memory": "Učit se zpaměti",
+      "memoryDue": "K opakování dnes: {n}",
+      "memoryUpToDate": "Všechny tvé verše jsou zopakované.",
+      "review": "Opakování",
+      "memoryOpen": "Zobrazit mé verše"
+    },
+    "v2": {
+      "annotate": "Poznamenat",
+      "study": "Studovat",
+      "share": "Sdílet",
+      "note": "Poznámka",
+      "tag": "Štítek",
+      "favorite": "Oblíbené",
+      "unfavorite": "Odebrat z oblíbených",
+      "memorize": "Učit se zpaměti",
+      "copy": "Kopírovat",
+      "around": "Okolí verše",
+      "compare": "Porovnat",
+      "references": "Odkazy",
+      "concordance": "Konkordance",
+      "image": "Obrázek",
+      "text": "Text",
+      "link": "Odkaz",
+      "listenFrom": "Poslouchat odtud",
+      "seeNote": "Zobrazit poznámku",
+      "seeTags": "Zobrazit štítky",
+      "tabs": "Co s těmito verši děláš",
+      "editor": {
+        "title": "Moje poznámka",
+        "hint": "Napiš, co ti toto místo říká…",
+        "saved": "Poznámka uložena",
+        "deleted": "Poznámka smazána",
+        "saveFailed": "Poznámku se nepodařilo uložit. Zkus to znovu.",
+        "delete": "Smazat poznámku",
+        "deleteTitle": "Smazat tuto poznámku?",
+        "deleteText": "Bude vymazána z tvého telefonu.",
+        "draftTitle": "Ponechat koncept?",
+        "saveDraft": "Uložit",
+        "discard": "Odejít bez uložení",
+        "keepWriting": "Psát dál",
+        "more": "Další možnosti",
+        "quoteOffline": "Text tohoto místa není offline k dispozici.",
+        "invalidLink": "Tento odkaz nevede na žádné místo v Bibli.",
+        "deleteFailed": "Poznámku se nepodařilo smazat. Zkus to znovu."
+      },
+      "compareSheet": {
+        "title": "Porovnání · {passage}",
+        "choose": "Vybrat překlady",
+        "chooseTitle": "Překlady k porovnání",
+        "textOf": "Text překladu {version}",
+        "download": "Stáhnout",
+        "downloadTip": "Stáhnout {version}",
+        "offline": "Zatím není v tvém telefonu.",
+        "error": "Tento text se nepodařilo načíst.",
+        "retry": "Zkusit znovu",
+        "none": "Vyber překlady k porovnání.",
+        "empty": "Toto místo v tomto překladu není.",
+        "open": "Číst v překladu {version}"
+      },
+      "tags": {
+        "title": "Štítky",
+        "newTag": "Nový štítek",
+        "add": "Přidat",
+        "empty": "Zatím žádné štítky. Klepni na verš a pak na Štítek.",
+        "noVerses": "Žádné verše s tímto štítkem.",
+        "rename": "Přejmenovat",
+        "renameTitle": "Přejmenovat štítek",
+        "delete": "Smazat",
+        "deleteTitle": "Smazat tento štítek?",
+        "deleteText": "Verše přijdou jen o štítek.",
+        "more": "Možnosti štítku {name}",
+        "mergeTitle": "Sloučit dva štítky?",
+        "mergeText": "Štítek „{name}“ už existuje. Verše obou štítků se sloučí.",
+        "merge": "Sloučit",
+        "offline": "Text offline není k dispozici"
+      },
+      "aroundPage": {
+        "title": "Okolí: {passage}",
+        "readWhole": "Číst celou kapitolu",
+        "versions": "V jiných překladech",
+        "noteHintVerse": "Napiš, co ti tento verš říká…",
+        "noteHintPassage": "Napiš, co ti toto místo říká…",
+        "tags": "Mé štítky",
+        "seeAll(plural, param=n)": {
+          "one": "Zobrazit {n} odkaz",
+          "few": "Zobrazit všechny {n} odkazy",
+          "other": "Zobrazit všech {n} odkazů"
+        },
+        "review": "Opakovat",
+        "learn": "Naučit se zpaměti"
+      }
+    }
+  },
+  "profilePhoto": {
+    "title": "Profilová fotka",
+    "add": "Přidat profilovou fotku",
+    "change": "Změnit profilovou fotku",
+    "seenBy": "Ostatní členové ji uvidí všude, kde se objeví tvé jméno.",
+    "camera": "Vyfotit",
+    "gallery": "Vybrat z galerie",
+    "remove": "Odstranit fotku",
+    "cropTitle": "Ořízni svou fotku",
+    "cropHint": "Posouvej a zvětšuj fotku prsty.",
+    "use": "Použít tuto fotku",
+    "unreadable": "Tento obrázek nelze otevřít. Vyber jiný.",
+    "saved": "Tvá profilová fotka je uložena.",
+    "removed": "Tvá profilová fotka byla odstraněna."
+  },
+  "disciples": {
+    "title": "Moji učedníci",
+    "empty": "Zatím žádný učedník",
+    "emptyText": "Když si tě člen vybere jako svého mentora nebo vedoucího a ty žádost přijmeš, objeví se tady.",
+    "count(plural, param=n)": {
+      "one": "{n} učedník",
+      "few": "{n} učedníci",
+      "other": "{n} učedníků"
+    },
+    "notShared": "Nesdílí svá hlášení",
+    "roleMaker": "Jsi jeho mentor",
+    "roleAuthority": "Jsi jedním z jeho vedoucích",
+    "dayGoals": "Cíle {percent} %",
+    "dayItems": "{filled} z {total} položek · {percent} %",
+    "older": "Zobrazit předchozích 30 dní",
+    "noReports": "Za toto období žádné hlášení.",
+    "searchHint": "Jméno nebo uživatelské jméno",
+    "noMatch": "Žádný učedník neodpovídá hledání „{search}“.",
+    "filter": "Filtrovat podle data",
+    "filterPick": "Vyber období",
+    "filterTooLong": "Vyber nejvýše 92 dnů.",
+    "filterClear": "Zrušit filtr",
+    "overdueTitle": "K připomenutí · {n}",
+    "upToDateTitle": "Všichni jsou v pořádku",
+    "upToDate": "Všichni tvoji učedníci v poslední době vyplnili své hlášení.",
+    "daysShort": "{n} d",
+    "never": "Zatím žádné hlášení",
+    "since": "Nic už {days}",
+    "remind": "Připomenout",
+    "reminded": "Připomenuto",
+    "remindAll": "Připomenout všem",
+    "remindSent": "Odeslaných připomínek: {n}",
+    "remindNone": "Dnes už připomenuto.",
+    "showAll": "Zobrazit dalších {n}",
+    "showLess": "Zobrazit méně",
+    "overdueHidden": "{n} nesdílí svá hlášení: nic se o nich neví.",
+    "toSee": "K prohlédnutí",
+    "lastToday": "Hlášení dnes vyplněno",
+    "lastYesterday": "Hlášení včera vyplněno",
+    "lastAgo(plural, param=n)": {
+      "one": "Poslední hlášení před {n} dnem",
+      "few": "Poslední hlášení před {n} dny",
+      "other": "Poslední hlášení před {n} dny"
+    },
+    "presence(plural, param=n)": {
+      "zero": "Za posledních 14 dní žádný vyplněný den",
+      "one": "{n} vyplněný den za posledních 14",
+      "few": "{n} vyplněné dny za posledních 14",
+      "other": "{n} vyplněných dnů za posledních 14"
+    },
+    "threshold": "Bez hlášení",
+    "thresholdLabel": "Bez hlášení {days}",
+    "thresholdDays(plural, param=n)": {
+      "one": "{n} den",
+      "few": "{n} dny",
+      "other": "{n} dní"
+    },
+    "monthTitle": "Posledních 30 dní",
+    "filledOf30(plural, param=n)": {
+      "zero": "Ze 30 dní žádný vyplněný",
+      "one": "{n} vyplněný den z 30",
+      "few": "{n} vyplněné dny z 30",
+      "other": "{n} vyplněných dnů z 30"
+    },
+    "streakDays(plural, param=n)": {
+      "one": "Série {n} den",
+      "few": "Série {n} dny",
+      "other": "Série {n} dní"
+    },
+    "withGoals": "{items} · cíle {percent} %",
+    "noReportDay": "{date} · bez hlášení",
+    "noReportDays(plural, param=n)": {
+      "one": "{n} den bez hlášení",
+      "few": "{n} dny bez hlášení",
+      "other": "{n} dní bez hlášení"
+    }
+  },
+  "weekStory": {
+    "title": "Tvůj týden s Bohem",
+    "range": "{from} až {to}",
+    "intro": "Ohlédni se za tím, co jsi tento týden prožil s Pánem.",
+    "tapHint": "Klepnutím vpravo pokračuješ, vlevo se vrátíš.",
+    "faithfulLead": "Byl jsi věrný",
+    "emptyLead": "Čeká na tebe nový týden",
+    "days(plural, param=n)": {
+      "one": "{n} den\nz {total}",
+      "few": "{n} dny\nz {total}",
+      "other": "{n} dní\nz {total}"
+    },
+    "streak(plural, param=n)": {
+      "one": "{n} den v řadě",
+      "few": "{n} dny v řadě",
+      "other": "{n} dní v řadě"
+    },
+    "streakRecord(plural, param=n)": {
+      "one": "{n} den v řadě: tvůj rekord!",
+      "few": "{n} dny v řadě: tvůj rekord!",
+      "other": "{n} dní v řadě: tvůj rekord!"
+    },
+    "emptyText": "Vyplňuj své hlášení každý den: tvůj příští týden se zapíše sem.",
+    "prayerLead": "Modlil ses",
+    "retreats(plural, param=n)": {
+      "one": "{n} chvíle modlitby",
+      "few": "{n} chvíle modlitby",
+      "other": "{n} chvílí modlitby"
+    },
+    "retreatsTime": "po 15 minutách · {time} s Pánem",
+    "faithfulMoment(plural, param=n)": {
+      "one": "Tvá nejvěrnější část dne: {moment} ({n}×)",
+      "few": "Tvá nejvěrnější část dne: {moment} ({n}×)",
+      "other": "Tvá nejvěrnější část dne: {moment} ({n}×)"
+    },
+    "noRetreat": "Tento týden žádná chvíle modlitby",
+    "noRetreatText": "Čeká na tebe polední chvíle modlitby: 15 minut s Pánem.",
+    "goalsLead": "Tvé cíle",
+    "goalsReached": "dosaženo v průměru",
+    "bestDay": "Tvůj nejlepší den: {day} · {percent}",
+    "summaryTitle": "Můj týden s Bohem",
+    "statDays": "vyplněných dnů",
+    "statStreak(plural, param=n)": {
+      "one": "den v řadě",
+      "few": "dny v řadě",
+      "other": "dní v řadě"
+    },
+    "statRetreats(plural, param=n)": {
+      "one": "chvíle modlitby",
+      "few": "chvíle modlitby",
+      "other": "chvílí modlitby"
+    },
+    "statGoals": "cílů",
+    "share": "Sdílet můj týden",
+    "homeText": "Tvá věrnost, tvá modlitba a tvé cíle tento týden.",
+    "open": "Zobrazit můj týden",
+    "notificationTitle": "Tvůj týden s Bohem je připraven",
+    "notificationBody": "Ohlédni se za svou věrností tento týden a sdílej ji.",
+    "channel": "Tvůj týden s Bohem",
+    "thisWeek": "Tento týden",
+    "pastWeeks": "Minulé týdny",
+    "weekOf": "Týden od {date}",
+    "page": "{current} z {total}"
+  },
+  "yearStory": {
+    "title": "Tvůj rok s Bohem",
+    "since": "Od {date}",
+    "intro": "Ohlédni se za vším, co jsi letos prožil s Pánem.",
+    "tapHint": "Klepnutím vpravo pokračuješ, vlevo se vrátíš.",
+    "page": "{current} z {total}",
+    "faithfulLead": "Byl jsi věrný",
+    "days(plural, param=n)": {
+      "one": "{n} den\nz {total}",
+      "few": "{n} dny\nz {total}",
+      "other": "{n} dní\nz {total}"
+    },
+    "bestStreak(plural, param=n)": {
+      "one": "Tvá nejdelší série: {n} den",
+      "few": "Tvá nejdelší série: {n} dny v řadě",
+      "other": "Tvá nejdelší série: {n} dní v řadě"
+    },
+    "faithfulMonth(plural, param=n)": {
+      "one": "Tvůj nejvěrnější měsíc: {month} ({n} den)",
+      "few": "Tvůj nejvěrnější měsíc: {month} ({n} dny)",
+      "other": "Tvůj nejvěrnější měsíc: {month} ({n} dní)"
+    },
+    "prayerLead": "Modlil ses",
+    "retreats(plural, param=n)": {
+      "one": "{n} chvíle modlitby",
+      "few": "{n} chvíle modlitby",
+      "other": "{n} chvílí modlitby"
+    },
+    "retreatsTime": "po 15 minutách · {time} s Pánem",
+    "prayerAlone": "{time} osobní modlitby",
+    "prayerAloneText": "osobní modlitby s Pánem",
+    "faithfulMoment(plural, param=n)": {
+      "one": "Tvá nejvěrnější část dne: {moment} ({n}×)",
+      "few": "Tvá nejvěrnější část dne: {moment} ({n}×)",
+      "other": "Tvá nejvěrnější část dne: {moment} ({n}×)"
+    },
+    "wordLead": "Četl jsi Slovo",
+    "memoryLead": "Ukrýval jsi Slovo ve svém srdci",
+    "chapters(plural, param=n)": {
+      "one": "{n} kapitola",
+      "few": "{n} kapitoly",
+      "other": "{n} kapitol"
+    },
+    "bibleShare": "{percent} Bible",
+    "wholeBible": "Tolik jako celá Bible!",
+    "versesKnown(plural, param=n)": {
+      "one": "verš naučený zpaměti",
+      "few": "verše naučené zpaměti",
+      "other": "veršů naučených zpaměti"
+    },
+    "versesLearning(plural, param=n)": {
+      "one": "verš, který se učíš",
+      "few": "verše, které se učíš",
+      "other": "veršů, které se učíš"
+    },
+    "fastLead": "Postil ses",
+    "fastDays(plural, param=n)": {
+      "one": "{n} den",
+      "few": "{n} dny",
+      "other": "{n} dní"
+    },
+    "fastText": "půstu před Pánem",
+    "fullFasts(plural, param=n)": {
+      "one": "den úplného půstu",
+      "few": "dny úplného půstu",
+      "other": "dní úplného půstu"
+    },
+    "partialFasts(plural, param=n)": {
+      "one": "den částečného půstu",
+      "few": "dny částečného půstu",
+      "other": "dní částečného půstu"
+    },
+    "goalsLead": "Tvé cíle",
+    "goalsReached": "dosaženo v průměru",
+    "bestMonth": "Tvůj nejlepší měsíc: {month} · {percent}",
+    "summaryTitle": "Můj rok s Bohem",
+    "statDays": "vyplněných dnů",
+    "statStreak(plural, param=n)": {
+      "one": "den v řadě, tvůj rekord",
+      "few": "dny v řadě, tvůj rekord",
+      "other": "dní v řadě, tvůj rekord"
+    },
+    "statRetreats(plural, param=n)": {
+      "one": "chvíle modlitby",
+      "few": "chvíle modlitby",
+      "other": "chvílí modlitby"
+    },
+    "statPrayer": "osobní modlitby",
+    "statChapters(plural, param=n)": {
+      "one": "přečtená kapitola",
+      "few": "přečtené kapitoly",
+      "other": "přečtených kapitol"
+    },
+    "statFasts(plural, param=n)": {
+      "one": "den půstu",
+      "few": "dny půstu",
+      "other": "dní půstu"
+    },
+    "statGoals": "cílů",
+    "emptyText": "Vyplňuj své hlášení každý den: tvůj rok se zapíše sem.",
+    "share": "Sdílet můj rok",
+    "homeText": "Tvá věrnost, tvá modlitba, Slovo: ohlédni se za vším, co jsi v roce {year} prožil s Bohem.",
+    "open": "Zobrazit můj rok",
+    "notificationTitle": "Tvůj rok s Bohem je připraven",
+    "notificationBody": "Ohlédni se za vším, co jsi v roce {year} prožil s Pánem, a sdílej to.",
+    "channel": "Tvůj rok s Bohem",
+    "moreTitle": "Můj rok s Bohem",
+    "moreSoFar": "Rok {year} zatím",
+    "moreDone": "Celý rok {year}"
+  },
+  "seekFirst": {
+    "title": "Hledej nejprve Boha",
+    "verse": "Hledejte nejprve Boží království a jeho spravedlnost, a všechno ostatní vám bude přidáno.",
+    "verseRef": "Matouš 6,33",
+    "intro": "Každý den zůstanou aplikace, které vybereš, zavřené, dokud neuložíš své denní hlášení. Začni den s Bohem; ostatní přijde samo.",
+    "enable": "Zapnout",
+    "apps": "Aplikace, které zůstanou zavřené",
+    "appsNone": "Není vybrána žádná aplikace",
+    "appCount(plural, param=n)": {
+      "one": "{n} aplikace",
+      "few": "{n} aplikace",
+      "other": "{n} aplikací"
+    },
+    "categoryCount(plural, param=n)": {
+      "one": "{n} kategorie",
+      "few": "{n} kategorie",
+      "other": "{n} kategorií"
+    },
+    "siteCount(plural, param=n)": {
+      "one": "{n} web",
+      "few": "{n} weby",
+      "other": "{n} webů"
+    },
+    "start": "Zavřeno od",
+    "pauses": "Pauzy po 5 minutách",
+    "pausesText": "3 denně, pro naléhavé případy",
+    "pausesLeft(plural, param=n)": {
+      "zero": "Dnes už nezbývá žádná pauza",
+      "one": "Dnes zbývá {n} pauza",
+      "few": "Dnes zbývají {n} pauzy",
+      "other": "Dnes zbývá {n} pauz"
+    },
+    "todayOpen": "Dnes jsou tvé aplikace otevřené: hledal jsi nejprve Boha.",
+    "todayLocked": "Tvé aplikace zůstanou zavřené do dnešního hlášení.",
+    "todayBefore": "Tvé aplikace se zavřou v {time}, pokud hlášení ještě nebude uloženo.",
+    "fillReport": "Vyplnit hlášení",
+    "denied": "Bez přístupu k funkci Čas u obrazovky nemůže CMFI Connect zavírat aplikace. Můžeš ho povolit v Nastavení › Čas u obrazovky.",
+    "noApps": "Vyber alespoň jednu aplikaci, která zůstane zavřená.",
+    "unsupported": "Na tomto telefonu již brzy.",
+    "moreOn": "Od {time}, do hlášení",
+    "moreOff": "Zavřít aplikace, dokud nebude hotové hlášení",
+    "privacy": "CMFI Connect nikdy nevidí aplikace, které vybereš: tvůj iPhone si je nechává pro sebe.",
+    "shield": {
+      "title": "Hledej nejprve Boha",
+      "subtitle": "{app} zůstává zavřená do dnešního hlášení.",
+      "thisApp": "Tato aplikace",
+      "fill": "Vyplnit hlášení",
+      "pause": "Pauza 5 min ({n}/3)",
+      "notificationTitle": "Hledej nejprve Boha",
+      "notificationBody": "Klepni sem a vyplň své hlášení.",
+      "serviceBody": "Tvé aplikace se každý den zavírají do doby, než vyplníš hlášení."
+    },
+    "permissionsAndroid": "Aby mohla zavírat tvé aplikace, potřebuje CMFI Connect dvě oprávnění, která zapneš v nastavení, jež se otevře: „Přístup k využití“ (aby poznala, která aplikace je otevřená) a „Zobrazení přes jiné aplikace“ (aby ukázala obrazovku Hledej nejprve Boha). Nic neopouští tvůj telefon.",
+    "permissionsContinue": "Pokračovat",
+    "deniedAndroid": "Bez těchto dvou oprávnění nemůže CMFI Connect zavírat aplikace. Můžeš je zapnout v Nastavení › Aplikace › Speciální přístup.",
+    "privacyAndroid": "Aplikace, které vybereš, zůstávají v tvém telefonu: CMFI Connect je nikdy neposílá."
+  },
+  "documents": {
+    "title": "Naše dokumenty",
+    "subtitle": "Vyučování, řády, formuláře…",
+    "moreSubtitle": "Knihovna společenství",
+    "search": "Hledat dokument",
+    "all": "Všechny",
+    "empty": "Zatím žádný dokument. Dokumenty, které společenství zveřejní, se zobrazí tady.",
+    "none": "Žádný dokument neodpovídá hledání.",
+    "sizeKb": "{n} KB",
+    "sizeMb": "{n} MB",
+    "pdf": "PDF",
+    "word": "Word",
+    "open": "Otevřít dokument",
+    "download": "Stáhnout",
+    "share": "Sdílet",
+    "count(plural, param=n)": {
+      "one": "{n} dokument",
+      "few": "{n} dokumenty",
+      "other": "{n} dokumentů"
+    },
+    "more": "Zobrazit více",
+    "admin": {
+      "title": "Spravovat dokumenty",
+      "manage": "Spravovat dokumenty",
+      "create": "Nový dokument",
+      "edit": "Upravit dokument",
+      "empty": "Zatím žádný dokument. Klepni na „Nový dokument“ a zveřejni ho.",
+      "file": "Soubor",
+      "pickFile": "Vyber soubor PDF nebo Word",
+      "fileHint": "Ze Souborů nebo z telefonu · nejvýše 10 MB",
+      "replace": "Nahradit",
+      "uploading": "Odesílání souboru…",
+      "tooLarge": "Tento soubor je příliš velký (nejvýše 10 MB).",
+      "fileRequired": "Vyber soubor dokumentu.",
+      "general": "Dokument",
+      "titleField": "Název",
+      "titleHint": "Např.: Vnitřní řád",
+      "titleRequired": "Zadej dokumentu název.",
+      "description": "Popis (nepovinné)",
+      "category": "Kategorie",
+      "noCategory": "Žádná",
+      "newCategory": "Nová kategorie",
+      "newCategoryHint": "Název kategorie",
+      "visibility": "Zveřejnění",
+      "published": "Zveřejnit hned",
+      "publishedHint": "Členové ho uvidí v Našich dokumentech.",
+      "notify": "Upozornit členy",
+      "notifyHint": "Oznámení při prvním zveřejnění.",
+      "draft": "Koncept",
+      "saved": "Dokument uložen",
+      "deleted": "Dokument smazán",
+      "delete": "Smazat",
+      "deleteTitle": "Smazat tento dokument?",
+      "deleteText": "Zmizí všem členům. Nelze to vrátit zpět."
+    }
+  },
+  "biblePlan": {
+    "title": "Plán čtení",
+    "duration": "Délka",
+    "months3": "3 měsíce",
+    "months6": "6 měsíců",
+    "year": "1 rok",
+    "custom": "Jiná",
+    "unitMonths(plural, param=n)": {
+      "one": "měsíc",
+      "few": "měsíce",
+      "other": "měsíců"
+    },
+    "unitYear": "rok",
+    "days(plural, param=n)": {
+      "one": "{n} den",
+      "few": "{n} dny",
+      "other": "{n} dní"
+    },
+    "scope": "Co čteš",
+    "scopes(map)": {
+      "bible": "Celou Bibli",
+      "newTestament": "Nový zákon",
+      "oldTestament": "Starý zákon",
+      "psalmsProverbs": "Žalmy a Přísloví"
+    },
+    "chaptersShort(plural, param=n)": {
+      "one": "{n} kap.",
+      "few": "{n} kap.",
+      "other": "{n} kap."
+    },
+    "oldTestament": "Starý zákon",
+    "newTestament": "Nový zákon",
+    "order": "Pořadí",
+    "orders(map)": {
+      "canonical": "Kniha po knize",
+      "parallel": "SZ + NZ každý den"
+    },
+    "reminder": "Denní připomínka",
+    "reminderAt": "Čas připomínky",
+    "summary": "{chapters} kapitol za {days} dní, asi {perDay} denně",
+    "chapterCount(plural, param=n)": {
+      "one": "{n} kapitola",
+      "few": "{n} kapitoly",
+      "other": "{n} kapitol"
+    },
+    "inDays": "za {days}",
+    "perDayAbout": "asi {perDay} denně",
+    "customDays": "Počet dnů",
+    "customDaysHint": "Od 1 do 730 dnů",
+    "endsOn": "Končí {date}",
+    "startsOn": "Plán začíná {date}.",
+    "start": "Začít plán",
+    "dayOf": "Den {day} z {total}",
+    "today": "Dnešní čtení",
+    "todayDone": "Dnešní čtení je hotové. Výborně!",
+    "read": "Číst",
+    "behind(plural, param=n)": {
+      "one": "{n} den pozadu",
+      "few": "{n} dny pozadu",
+      "other": "{n} dní pozadu"
+    },
+    "catchUp": "Klepni sem a uvidíš kapitoly k dohnání.",
+    "catchUpShort": "dohnat",
+    "chaptersRead": "{read} z {total} kapitol",
+    "late": "Zpožděné",
+    "upcoming": "Následující",
+    "dayNumber": "Den {n}",
+    "finished": "Plán dokončen! Přečetl jsi všechno.",
+    "stop": "Ukončit plán",
+    "stopTitle": "Ukončit tento plán?",
+    "stopText": "Tvůj postup v tomto plánu bude vymazán. Kapitoly započítané ve tvých hlášeních zůstanou.",
+    "reminderTitle": "Dnešní čtení",
+    "reminderChannel": "Plán čtení",
+    "homeTitle": "Dnešní čtení",
+    "check": "Označit {chapter} jako přečtené",
+    "uncheck": "{chapter}: přečteno",
+    "listen": "Poslechnout si dnešní čtení"
+  },
+  "teachings": {
+    "title": "Vyučování",
+    "subtitle": "Poslouchej Slovo, kdekoli jsi",
+    "search": "Hledat poselství, řečníka…",
+    "all": "Vše",
+    "downloadedChip": "Stažené",
+    "count(plural, param=n)": {
+      "one": "{n} poselství",
+      "few": "{n} poselství",
+      "other": "{n} poselství"
+    },
+    "empty": "Zatím žádné vyučování.",
+    "none": "Žádné vyučování neodpovídá.",
+    "noneDownloaded": "Žádné poselství není staženo. Klepni na obláček u poselství a poslouchej bez připojení.",
+    "more": "Zobrazit více",
+    "offline": "Bez připojení: tady jsou poselství uložená v tvém telefonu.",
+    "play": "Poslouchat",
+    "pause": "Pozastavit",
+    "heard": "Vyslechnuto",
+    "download": "Stáhnout pro poslech offline",
+    "downloaded": "Uloženo v tvém telefonu",
+    "removed": "Odebráno z telefonu",
+    "cancelDownload": "Zastavit stahování",
+    "removeDownload": "Odebrat z telefonu",
+    "share": "Sdílet",
+    "back15": "Zpět o 15 sekund",
+    "forward15": "Vpřed o 15 sekund",
+    "speed": "Rychlost {speed}",
+    "recordedOn": "Poselství z {date}",
+    "moreSubtitle": "Kázání a vyučování k poslechu",
+    "closePlayer": "Zavřít přehrávač",
+    "downloadPremium": "Stáhnout s Premium",
+    "filters": "Filtry",
+    "filtersTitle": "Zúžit seznam",
+    "speakerLabel": "Řečník",
+    "allSpeakers": "Všichni řečníci",
+    "yearLabel": "Rok",
+    "allYears": "Všechny roky",
+    "editionLabel": "Vydání",
+    "allEditions": "Všechna vydání",
+    "dayLabel": "Den",
+    "allDays": "Všechny dny",
+    "dayChip(n)": "Den {n}",
+    "clearFilters": "Zrušit vše",
+    "showResults": "Zobrazit",
+    "dayMessage": "Den {day}, poselství {n}",
+    "minutes": "{n} min",
+    "hoursMinutes": "{h} h {m}",
+    "left": "Zbývá {time}",
+    "nowPlaying": "Přehrává se",
+    "resume": "Pokračovat",
+    "editions": "Vydání",
+    "allOfCategory": "Všechna poselství",
+    "backToShelves": "Zpět na sekce: {name}",
+    "editionsCount(plural, param=n)": {
+      "one": "{n} vydání",
+      "few": "{n} vydání",
+      "other": "{n} vydání"
+    },
+    "allOfShelves(plural, param=n)": {
+      "one": "Zobrazit poselství: {name}",
+      "few": "Zobrazit všechna {n} poselství: {name}",
+      "other": "Zobrazit všech {n} poselství: {name}"
+    },
+    "outsideEdition(plural, param=n)": {
+      "one": "1 další poselství mimo toto vydání",
+      "few": "{n} další poselství mimo toto vydání",
+      "other": "{n} dalších poselství mimo toto vydání"
+    },
+    "batchDownload(plural, param=n)": {
+      "one": "Stáhnout toto poselství",
+      "few": "Stáhnout {n} poselství",
+      "other": "Stáhnout {n} poselství"
+    },
+    "batchRest(plural, param=n)": {
+      "one": "Stáhnout chybějící poselství",
+      "few": "Stáhnout {n} chybějící poselství",
+      "other": "Stáhnout {n} chybějících poselství"
+    },
+    "batchTitle": "Uložit do telefonu?",
+    "batchText(plural, param=n)": {
+      "one": "1 poselství, {size}, k poslechu bez připojení. Lepší je Wi-Fi.",
+      "few": "{n} poselství, {size}, k poslechu bez připojení. Lepší je Wi-Fi: stahují se jedno po druhém.",
+      "other": "{n} poselství, {size}, k poslechu bez připojení. Lepší je Wi-Fi: stahují se jedno po druhém."
+    },
+    "batchConfirm": "Stáhnout",
+    "batchProgress(plural, param=total)": {
+      "one": "Stahování: {done} z {total}",
+      "few": "Stahování: {done} z {total}",
+      "other": "Stahování: {done} z {total}"
+    },
+    "batchStop": "Zastavit",
+    "batchKept(plural, param=n)": {
+      "one": "Toto poselství je v tvém telefonu",
+      "few": "Poselství v tvém telefonu: {n}",
+      "other": "Poselství v tvém telefonu: {n}"
+    },
+    "batchRemove": "Odebrat",
+    "batchRemoveTitle": "Odebrat tato poselství z telefonu?",
+    "batchRemoveText(plural, param=n)": {
+      "one": "Už se nebude přehrávat bez připojení. Můžeš si ho stáhnout znovu.",
+      "few": "Těchto {n} poselství už nepůjde přehrát bez připojení. Můžeš si je stáhnout znovu.",
+      "other": "Těchto {n} poselství už nepůjde přehrát bez připojení. Můžeš si je stáhnout znovu."
+    },
+    "sizeMb": "{n} MB",
+    "sizeGb": "{n} GB",
+    "daysCount(plural, param=n)": {
+      "one": "{n} den",
+      "few": "{n} dny",
+      "other": "{n} dní"
+    },
+    "andOthers(plural, param=n)": {
+      "one": "{name} a 1 další",
+      "few": "{name} a {n} další",
+      "other": "{name} a {n} dalších"
+    },
+    "showCount(plural, param=n)": {
+      "one": "Zobrazit {n} poselství",
+      "few": "Zobrazit {n} poselství",
+      "other": "Zobrazit {n} poselství"
+    },
+    "searchOpen": "Hledat",
+    "searchClose": "Zavřít hledání",
+    "dayAll": "Vše",
+    "previousMessage": "Předchozí poselství",
+    "nextMessage": "Další poselství",
+    "upNext": "Následuje",
+    "continuous": "Nepřetržité přehrávání",
+    "sleepTimer": "Časovač vypnutí",
+    "sleepIn": "Za {n} min",
+    "sleepInHour": "Za 1 hodinu",
+    "sleepAtEnd": "Na konci tohoto poselství",
+    "sleepOff": "Vypnout časovač",
+    "sleepUntil": "Zastaví se v {time}",
+    "sleepAfterThis": "Zastaví se na konci poselství",
+    "nextUnavailable": "Bez připojení není to, co následuje, k dispozici."
+  },
+  "meditation": {
+    "title": "Dnešní rozjímání",
+    "history": "Má rozjímání",
+    "questions": [
+      "Co mi tento text říká o Bohu?",
+      "Zaslíbení, příkaz, hřích, kterého se mám vzdát?",
+      "Co si nechávám pro dnešek"
+    ],
+    "answerHint": "Tvá odpověď (nepovinné)",
+    "finish": "Dokončit rozjímání",
+    "done": "Rozjímání hotovo · {time}",
+    "doneShort": "Hotovo",
+    "undo": "Vrátit zpět",
+    "counted": "Přidáno do tvého hlášení",
+    "kept": "Rozjímání uloženo",
+    "undone": "Odebráno z tvého hlášení",
+    "empty": "Tvá rozjímání se zobrazí tady."
+  },
+  "memorize": {
+    "title": "Učení zpaměti",
+    "subtitle": "Ukryj Slovo ve svém srdci",
+    "toReview": "K opakování",
+    "learning": "Učím se",
+    "known": "Umím",
+    "reviewCount(plural, param=n)": {
+      "one": "Zopakovat {n} verš",
+      "few": "Zopakovat {n} verše",
+      "other": "Zopakovat {n} veršů"
+    },
+    "nothingDue": "Dnes není co opakovat.",
+    "nextOn": "Další opakování: {date}.",
+    "tomorrow": "zítra",
+    "reminder": "Připomínka opakování",
+    "reminderAt": "Čas připomínky",
+    "myVerses": "Mé verše",
+    "howToAdd": "Přidáš ho tak, že v Bibli klepneš na verš a pak na mozek v liště.",
+    "empty": "Zatím žádný verš k učení zpaměti.",
+    "openBible": "Otevřít Bibli",
+    "late": "Zpožděné",
+    "today": "Dnes",
+    "dueIn(plural, param=n)": {
+      "one": "Za {n} den",
+      "few": "Za {n} dny",
+      "other": "Za {n} dní"
+    },
+    "stages(map)": {
+      "fresh": "Nový",
+      "learning": "Učím se",
+      "known": "Umím"
+    },
+    "stats": "{stage} · zapomenuto {lapses}×",
+    "reviewNow": "Zopakovat hned",
+    "remove": "Odebrat",
+    "removeTitle": "Odebrat tento verš?",
+    "removeText": "Jeho postup bude vymazán.",
+    "removed": "Verš odebrán",
+    "progress": "{done} / {total}",
+    "show": "Zobrazit verš",
+    "hints(map)": {
+      "full": "Text",
+      "gaps": "Mezery",
+      "initials": "Iniciály",
+      "none": "Nic"
+    },
+    "recite": "Řekni verš nahlas a pak zkontroluj.",
+    "grades(map)": {
+      "again": "Znovu",
+      "hard": "Těžké",
+      "good": "Dobré",
+      "easy": "Snadné"
+    },
+    "now": "Hned",
+    "later(plural, param=n)": {
+      "one": "{n} den",
+      "few": "{n} dny",
+      "other": "{n} dní"
+    },
+    "doneTitle": "Opakování hotovo!",
+    "doneText(plural, param=n)": {
+      "one": "Zopakoval jsi {n} verš. Kéž Slovo přebývá v tobě!",
+      "few": "Zopakoval jsi {n} verše. Kéž Slovo přebývá v tobě!",
+      "other": "Zopakoval jsi {n} veršů. Kéž Slovo přebývá v tobě!"
+    },
+    "back": "Zpět",
+    "reminderTitle": "Tvé verše k opakování",
+    "reminderBody(plural, param=n)": {
+      "one": "Dnes na tebe čeká {n} verš.",
+      "few": "Dnes na tebe čekají {n} verše.",
+      "other": "Dnes na tebe čeká {n} veršů."
+    },
+    "reminderChannel": "Učení zpaměti",
+    "homeTitle": "Verše k opakování",
+    "homeText(plural, param=n)": {
+      "one": "{n} verš čeká",
+      "few": "{n} verše čekají",
+      "other": "{n} veršů čeká"
+    },
+    "menu": "Učit se verše zpaměti",
+    "memorize": "Učit se zpaměti",
+    "added": "Přidáno k tvým veršům k učení",
+    "already": "Toto místo už je mezi tvými verši"
+  },
+  "souls": {
+    "title": "Péče o duše",
+    "subtitle": "„Moudrý získává duše.“ Přísloví 11,30",
+    "search": "Hledat osobu…",
+    "people": "Lidé",
+    "received": "Přijali Ježíše",
+    "toContact": "Ke kontaktování",
+    "all": "Všichni",
+    "stages(map)": {
+      "met": "Potkán(a)",
+      "interested": "Má zájem",
+      "received": "Přijal(a) Ježíše",
+      "followUp": "Upevňuje se ve víře",
+      "church": "Chodí do církve",
+      "baptized": "Pokřtěn(a)"
+    },
+    "contactSection": "Znovu kontaktovat",
+    "everyone": "Všichni",
+    "contactToday": "Kontaktovat dnes",
+    "contactLate(plural, param=n)": {
+      "one": "{n} den po termínu",
+      "few": "{n} dny po termínu",
+      "other": "{n} dní po termínu"
+    },
+    "contactOn": "Další kontakt: {date}",
+    "empty": "Zapisuj sem lidi, kterým sdílíš evangelium: modli se za ně a doprovázej je do církve.",
+    "none": "Nikdo neodpovídá.",
+    "add": "Přidat",
+    "addTitle": "Nová osoba",
+    "editTitle": "Upravit",
+    "name": "Jméno",
+    "nameRequired": "Napiš její jméno.",
+    "phone": "Telefon",
+    "place": "Kde jste se potkali",
+    "metOn": "Potkáni dne",
+    "stage": "Kde tato osoba je?",
+    "firstNote": "Poznámka (nepovinné)",
+    "noteHint": "Co bylo řečeno, prosby o modlitbu…",
+    "save": "Uložit",
+    "saved": "Uloženo",
+    "call": "Zavolat",
+    "whatsApp": "WhatsApp",
+    "sms": "SMS",
+    "edit": "Upravit",
+    "delete": "Smazat",
+    "deleteTitle": "Smazat {name}?",
+    "deleteText": "Její poznámky budou vymazány.",
+    "deleted": "Smazáno",
+    "nextContact": "Další kontakt",
+    "plan": "Naplánovat připomínku",
+    "change": "Změnit datum",
+    "clear": "Zrušit připomínku",
+    "noContact": "Žádná naplánovaná připomínka",
+    "metAt": "Potkáni dne {date}",
+    "notes": "Poznámky",
+    "addNote": "Přidat poznámku",
+    "noNotes": "Zatím žádné poznámky.",
+    "deleteNote": "Smazat poznámku",
+    "export": "Exportovat (tabulka)",
+    "csv": {
+      "name": "Jméno",
+      "phone": "Telefon",
+      "place": "Místo",
+      "metOn": "Potkáni dne",
+      "stage": "Fáze",
+      "next": "Další kontakt",
+      "notes": "Poznámky"
+    },
+    "lock": "Zamknout pomocí: {method}",
+    "lockedTitle": "Tvá péče o duše je zamčená",
+    "unlock": "Odemknout",
+    "unlockReason": "Otevřít péči o duše",
+    "privacy": "Tyto údaje jsou uloženy ve tvém účtu, jen pro tebe: nikdo jiný je nevidí, ani tví duchovní vedoucí.",
+    "reminderTitle": "Péče o duše",
+    "reminderBody(plural, param=n)": {
+      "one": "Dnes kontaktuj {n} osobu.",
+      "few": "Dnes kontaktuj {n} osoby.",
+      "other": "Dnes kontaktuj {n} osob."
+    },
+    "reminderChannel": "Péče o duše",
+    "moreSubtitle": "Lidé, kterým sdílíš evangelium",
+    "prayToday": "Dnes se modli za",
+    "prayerReminder": "Připomínat mi každé ráno",
+    "prayerReminderAt": "Čas připomínky modlitby",
+    "prayerTitle": "Modli se za duši",
+    "prayerBody": "Udělej si chvíli a pomodli se za dnešní osobu.",
+    "prayerChannel": "Modlitba za duše"
+  },
+  "fasts": {
+    "title": "Mé posty",
+    "intro": "Oddělte se pro Boha: vyber si svůj půst a za co se postíš. Každý dodržený den se počítá do tvého hlášení.",
+    "moreSubtitle": "Úplný nebo částečný půst, počítaný po dnech",
+    "kind": "Tvůj půst",
+    "kinds(map)": {
+      "full": "Úplný půst",
+      "partial": "Částečný půst"
+    },
+    "kindTexts(map)": {
+      "full": "Dnem i nocí, 24 hodin denně, od teď.",
+      "partial": "Každý den do času, který si zvolíš, pak půst přerušíš."
+    },
+    "length": "Délka",
+    "days(plural, param=n)": {
+      "one": "{n} den",
+      "few": "{n} dny",
+      "other": "{n} dní"
+    },
+    "endEachDay": "Konec půstu každý den",
+    "topics": "Postím se za",
+    "topicHint": "Modlitební předmět…",
+    "addTopic": "Přidat předmět",
+    "removeTopic": "Odebrat předmět",
+    "history": "Mé poslední posty",
+    "kept": "{kept}/{days} dní",
+    "start": "Začít půst",
+    "until": "Do {date}",
+    "hoursLeft": "{h} h {m}",
+    "minutesLeft": "{m} min",
+    "dayOf": "Den {day} z {total}",
+    "dayEnds": "Tento den končí v {time}",
+    "stop": "Přerušit půst",
+    "stopTitle": "Přerušit půst?",
+    "stopText": "Už dodržené dny zůstanou započítány. Probíhající den se nezapočítá.",
+    "counted(plural, param=n)": {
+      "one": "{n} den půstu započítán do tvého hlášení",
+      "few": "{n} dny půstu započítány do tvého hlášení",
+      "other": "{n} dní půstu započítáno do tvého hlášení"
+    },
+    "reportNote": "Každý dodržený den přidá 1 k položce „{item}“ ve tvém hlášení.",
+    "items(map)": {
+      "full": "Úplný půst",
+      "partial": "Částečný půst"
+    },
+    "dayTitle": "Den půstu č. {day} je za tebou",
+    "dayBody": "Počítá se do tvého hlášení. Vzchop se, vytrvej!",
+    "endTitle": "Tvůj půst skončil",
+    "endBody": "Kéž Pán vyslyší tvé modlitby.",
+    "channel": "Mé posty",
+    "homeTitle": "Půst · den {day} z {total}",
+    "homeText": "Tento den končí v {time}"
+  },
+  "received": {
+    "title": "Přijatá hlášení",
+    "subtitle": "Poslaná tvými učedníky v aplikaci",
+    "unreadCount(plural, param=n)": {
+      "one": "{n} nové",
+      "few": "{n} nová",
+      "other": "{n} nových"
+    },
+    "empty": "Zatím žádné přijaté hlášení. Až ti učedník pošle své v aplikaci, dorazí sem.",
+    "day": "Dne {date}",
+    "period": "{from} až {to}",
+    "unread": "Nové",
+    "yourReply": "Tvá odpověď: „{text}“",
+    "open": "Zobrazit",
+    "encourage": "Povzbudit",
+    "editReply": "Upravit",
+    "encourageTitle": "Slovo pro {name}",
+    "suggestions": [
+      "Opravdu věrný, jen tak dál!",
+      "Modlím se za tebe.",
+      "Kéž tě Bůh posílí!",
+      "Dobrá práce, že vytrváváš."
+    ],
+    "hint": "Napiš své povzbuzení…",
+    "send": "Odeslat",
+    "sent": "{name} dostal(a) tvé slovo"
+  },
+  "update": {
+    "requiredTitle": "Je nutná aktualizace",
+    "requiredText": "Tato verze aplikace už není podporována. Pro pokračování nainstaluj novou verzi.",
+    "availableTitle": "Dostupná nová verze",
+    "availableText": "Verze {version} je připravena, s vylepšeními a opravami.",
+    "update": "Aktualizovat",
+    "later": "Později",
+    "versions": "Tvá verze: {installed} · Nová: {target}",
+    "downloading": "Stahování aktualizace…",
+    "readyTitle": "Aktualizace je připravena",
+    "readyText": "Restartuj aplikaci a nainstaluje se. Jinak se nainstaluje, až aplikaci opustíš.",
+    "restart": "Restartovat",
+    "failed": "Obchod se nepodařilo otevřít. Zkus to později.",
+    "moreButton": "Aktualizovat na verzi {version}"
+  },
+  "journey": {
+    "title": "Mé kroky",
+    "subtitle": "Kroky na cestě, jen pro tebe",
+    "count": "{n} z {total}",
+    "reachedOn": "Dosaženo dne {date}",
+    "toReach": "K dosažení",
+    "newStep": "Nový krok",
+    "see": "Zobrazit mé kroky",
+    "go": "Pokračovat",
+    "groups": {
+      "faithfulness": "Věrnost",
+      "prayer": "Modlitba",
+      "word": "Slovo",
+      "souls": "Duše",
+      "together": "Společně"
+    },
+    "steps": {
+      "firstReport": {
+        "title": "První krok",
+        "text": "Ulož své první hlášení."
+      },
+      "streak7": {
+        "title": "Věrný týden",
+        "text": "7 dní v řadě s hlášením."
+      },
+      "streak30": {
+        "title": "Měsíc s Bohem",
+        "text": "30 dní v řadě s hlášením."
+      },
+      "streak100": {
+        "title": "Sto dní",
+        "text": "100 dní v řadě s hlášením."
+      },
+      "streak365": {
+        "title": "Celý rok",
+        "text": "365 dní v řadě s hlášením."
+      },
+      "fullDay": {
+        "title": "Čtyři kroky",
+        "text": "Splň 4 kroky dne."
+      },
+      "sevenFullDays": {
+        "title": "Sedm plných dnů",
+        "text": "Splň 4 kroky dne sedmkrát."
+      },
+      "fourRetreats": {
+        "title": "Den modlitby",
+        "text": "Projdi všechny 4 chvíle modlitby v jeden den."
+      },
+      "planDone": {
+        "title": "Plán dokončen",
+        "text": "Dokonči plán čtení Bible."
+      },
+      "lyricsShared": {
+        "title": "Sdílená píseň",
+        "text": "Sdílej text písně."
+      },
+      "firstSoul": {
+        "title": "Rozsévač",
+        "text": "Začni pečovat o svou první duši."
+      },
+      "tenSouls": {
+        "title": "Deset duší v péči",
+        "text": "Pečuj o 10 lidí v péči o duše."
+      },
+      "soulBaptized": {
+        "title": "Pokřtěná duše",
+        "text": "Někdo, o koho pečuješ, přijme křest."
+      },
+      "firstSending": {
+        "title": "Zodpovědný",
+        "text": "Pošli své hlášení vedoucímu v aplikaci."
+      },
+      "firstEncouragement": {
+        "title": "Povzbuzovatel",
+        "text": "Pošli povzbuzující slovo učedníkovi."
+      }
+    },
+    "daily": {
+      "title": "Tvé 4 kroky dne",
+      "progress": "{n} ze 4",
+      "report": "Vyplnit hlášení",
+      "prayer": "Projít chvíli modlitby",
+      "word": "Přečíst kapitolu z Bible",
+      "wordPlan": "Přečíst kapitoly z plánu",
+      "meditation": "Rozjímat nad Slovem",
+      "allDone": "Všechny čtyři kroky jsou hotové. Měj dobrý den s Bohem!",
+      "done": "Hotovo"
+    },
+    "grace": {
+      "day": "Den milosti",
+      "used": "Den milosti {day}: tvá série pokračuje.",
+      "title": "Den milosti",
+      "text": "{day} jsi nevyplnil, ale tvá série pokračuje: každý týden ji chrání jeden den milosti. Zítra je nový začátek.",
+      "ok": "Děkuji!"
+    }
+  },
+  "gamification": {
+    "tabs": {
+      "path": "Cesta",
+      "cards": "Mé karty"
+    },
+    "next": {
+      "title": "Tvůj další milník",
+      "eyebrow": "Další milník",
+      "family": "{done} z {total}",
+      "allReached": "Dosáhl jsi všech milníků, které jsou ti otevřeny. Cesta pokračuje, den za dnem.",
+      "cardsCount(plural, param=n)": {
+        "one": "{n} karta z {total}",
+        "few": "{n} karty z {total}",
+        "other": "{n} karet z {total}"
+      },
+      "remainingReports(plural, param=n)": {
+        "one": "Zbývá {n} hlášení",
+        "few": "Zbývají {n} hlášení",
+        "other": "Zbývá {n} hlášení"
+      },
+      "remainingActions(plural, param=n)": {
+        "one": "Zbývá {n} krok",
+        "few": "Zbývají {n} kroky",
+        "other": "Zbývá {n} kroků"
+      },
+      "remainingDays(plural, param=n)": {
+        "one": "Zbývá {n} den",
+        "few": "Zbývají {n} dny",
+        "other": "Zbývá {n} dní"
+      },
+      "remainingFullDays(plural, param=n)": {
+        "one": "Zbývá {n} celý den",
+        "few": "Zbývají {n} celé dny",
+        "other": "Zbývá {n} celých dnů"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "one": "Zbývá {n} chvíle modlitby",
+        "few": "Zbývají {n} chvíle modlitby",
+        "other": "Zbývá {n} chvílí modlitby"
+      },
+      "remainingChapters(plural, param=n)": {
+        "one": "Zbývá {n} kapitola",
+        "few": "Zbývají {n} kapitoly",
+        "other": "Zbývá {n} kapitol"
+      },
+      "remainingSouls(plural, param=n)": {
+        "one": "Zbývá {n} duše",
+        "few": "Zbývají {n} duše",
+        "other": "Zbývá {n} duší"
+      }
+    },
+    "cap": {
+      "title": "Cíl tohoto týdne",
+      "intro": "Vyber si cíl na týden. Je tvůj a s týdnem končí, aniž by ti cokoli ubral.",
+      "none": "Tento týden žádný cíl.",
+      "noneText": "Taky dobře: můžeš si ho vybrat, kdy budeš chtít.",
+      "choose": "Vybrat cíl",
+      "change": "Změnit",
+      "progress": "{done} z {target}",
+      "kept": "Cíl splněn. Výborně!",
+      "missed": "{done} z {target}: cíl tady končí, bez jakéhokoli trestu.",
+      "sheetTitle": "Tvůj cíl na týden",
+      "sheetText": "Jediný závazek, který sis vybral sám. Můžeš ho změnit nebo ho pustit: nic se ti nezapočítává k tíži.",
+      "skip": "Ne tento týden",
+      "remainingReports(plural, param=n)": {
+        "one": "Zbývá {n} den s hlášením",
+        "few": "Zbývají {n} dny s hlášením",
+        "other": "Zbývá {n} dní s hlášením"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "one": "Zbývá {n} chvíle modlitby",
+        "few": "Zbývají {n} chvíle modlitby",
+        "other": "Zbývá {n} chvílí modlitby"
+      },
+      "remainingChapters(plural, param=n)": {
+        "one": "Zbývá {n} kapitola",
+        "few": "Zbývají {n} kapitoly",
+        "other": "Zbývá {n} kapitol"
+      },
+      "suggestReports(plural, param=n)": {
+        "one": "{n} den s hlášením",
+        "few": "{n} dny s hlášením",
+        "other": "{n} dní s hlášením"
+      },
+      "suggestRetreats(plural, param=n)": {
+        "one": "{n} chvíle modlitby",
+        "few": "{n} chvíle modlitby",
+        "other": "{n} chvílí modlitby"
+      },
+      "suggestChapters(plural, param=n)": {
+        "one": "{n} kapitola",
+        "few": "{n} kapitoly",
+        "other": "{n} kapitol"
+      }
+    },
+    "cards": {
+      "subtitle": "Karty kroků, kterých jsi dosáhl, k uchování nebo sdílení.",
+      "empty": "Tvá první karta na tebe čeká: přijde s prvním hlášením.",
+      "locked": "K dosažení",
+      "lockedTitle": "Tato karta na tebe čeká",
+      "lockedText": "Dosáhni kroku „{name}“ a získáš ji.",
+      "pageTitle": "Tvá karta",
+      "share": "Sdílet kartu",
+      "shareSubject": "Můj krok „{name}“ v CMFI Connect"
+    },
+    "collective": {
+      "title": "Cesta skupiny",
+      "sharedThisWeek(plural, param=n)": {
+        "one": "{n} učedník z {total} tento týden sdílel hlášení",
+        "few": "{n} učedníci z {total} tento týden sdíleli hlášení",
+        "other": "{n} učedníků z {total} tento týden sdílelo hlášení"
+      },
+      "empty": "Tento týden zatím nikdo nesdílel. Každý jde svým tempem.",
+      "reports(plural, param=n)": {
+        "one": "Tento týden přijato {n} hlášení",
+        "few": "Tento týden přijato {n} hlášení",
+        "other": "Tento týden přijato {n} hlášení"
+      },
+      "noDisciples": "Cestou se jde i společně: když doprovázíš učedníky, jejich týdenní cesta se zobrazí tady, bez jmen.",
+      "anonymous": "Součet za skupinu, bez jmen a bez pořadí."
+    }
+  },
+  "menu": {
+    "open": "Otevřít nabídku",
+    "discover": "Objevovat",
+    "seeProfile": "Zobrazit můj profil"
+  },
+  "me": {
+    "title": "Můj profil",
+    "firstDay": "Vyplň své první hlášení: tvá série začíná dnes.",
+    "edit": "Upravit profil",
+    "journey": "Má cesta",
+    "streak": "Série",
+    "steps": "Kroky",
+    "timeMonth": "S Bohem tento měsíc",
+    "nextStep": "další: {name}",
+    "soulsDue": "{n} k opětovnému kontaktu",
+    "souls(plural, param=n)": {
+      "one": "{n} osoba",
+      "few": "{n} osoby",
+      "other": "{n} osob"
+    }
+  },
+  "settings": {
+    "analytics": "Pomoci vylepšit aplikaci",
+    "analyticsText": "Statistiky používání, bez tvého jména, čísla nebo toho, co píšeš",
+    "title": "Nastavení",
+    "practice": "Má praxe",
+    "help": "Nápověda",
+    "contact": "Kontaktovat nás",
+    "privacy": "Ochrana soukromí",
+    "terms": "Podmínky použití",
+    "storage": "Úložiště",
+    "bibleAudio": "Stažená audio Bible"
+  },
+  "reading": {
+    "title": "Mé čtení",
+    "moreSubtitle": "Knihy, které čteš, stránku po stránce",
+    "moreCount(plural, param=n)": {
+      "one": "{n} rozečtená kniha",
+      "few": "{n} rozečtené knihy",
+      "other": "{n} rozečtených knih"
+    },
+    "add": "Přidat knihu",
+    "reading": "Rozečtené",
+    "finished": "Dočtené",
+    "setAside": "Odložené",
+    "empty": "Zatím žádná kniha",
+    "emptyText": "Přidej knihu, kterou čteš: strany z tvého hlášení ji posunou dál.",
+    "page": "Strana {page} z {total}",
+    "finishedOn": "Dočteno {date}",
+    "monthBooks(plural, param=n)": {
+      "one": "kniha · {month}",
+      "few": "knihy · {month}",
+      "other": "knih · {month}"
+    },
+    "inYear": "v roce {year}",
+    "pagesRead": "přečtených stran",
+    "chart": "Dočtené knihy v jednotlivých měsících roku {year}",
+    "chartMonth(plural, param=n)": {
+      "one": "{month}: {n} kniha",
+      "few": "{month}: {n} knihy",
+      "other": "{month}: {n} knih"
+    },
+    "pick": "Kterou knihu čteš?",
+    "mine": "Mé rozečtené knihy",
+    "choose": "Vyber čtenou knihu",
+    "change": "Změnit",
+    "current": "Aktuální kniha",
+    "readUpTo": "Už přečteno do strany {page}",
+    "willReach": "Dostaneš se na stranu {page} z {total}",
+    "searchHint": "Název nebo autor",
+    "searchUnavailable": "Hledání teď neodpovídá. Zadej knihu ručně.",
+    "noResult": "Žádná kniha nenalezena. Zadej ji ručně.",
+    "manual": "Nenalezeno? Zadej název, autora a počet stran",
+    "fieldTitle": "Název",
+    "fieldAuthor": "Autor",
+    "fieldPages": "Počet stran",
+    "titleRequired": "Zadej název.",
+    "pagesRequired": "Zadej počet stran (1 až 20 000).",
+    "pages(plural, param=n)": {
+      "one": "{n} strana",
+      "few": "{n} strany",
+      "other": "{n} stran"
+    },
+    "pagesUnknown": "počet stran k doplnění",
+    "added": "„{title}“ přidáno do tvého čtení",
+    "finishedQuestion": "Dočetl jsi tuto knihu?",
+    "finishedText": "Dostal ses na stranu {page} z {total}.",
+    "finishedYes": "Ano, dočetl jsem ji",
+    "finishedNo": "Ještě ne, pokračuji",
+    "finishedToast": "Výborně, kniha dočtena!",
+    "monthCount(plural, param=n)": {
+      "one": "Tvá první kniha: {month}",
+      "few": "Kniha č. {n}: {month}",
+      "other": "Kniha č. {n}: {month}"
+    },
+    "markFinished": "Označit jako dočtenou",
+    "readAgain": "Číst znovu",
+    "putAside": "Odložit",
+    "remove": "Odebrat z mého čtení",
+    "removeTitle": "Odebrat tuto knihu?",
+    "removeText": "„{title}“ opustí tvé čtení. Strany z tvých hlášení zůstanou.",
+    "booksFinished(plural, param=n)": {
+      "zero": "Za období žádná dočtená kniha",
+      "one": "{n} dočtená kniha za období",
+      "few": "{n} dočtené knihy za období",
+      "other": "{n} dočtených knih za období"
+    },
+    "bookOf": "Kniha: {title}",
+    "edit": "Upravit",
+    "editTitle": "Upravit knihu",
+    "save": "Uložit",
+    "saved": "Kniha upravena."
+  },
+  "games": {
+    "soonTitle": "Hry už brzy",
+    "soonText": "Uč se Slovo při hře: úrovně, body a žebříček mezi členy. Ještě chvilku strpení!",
+    "start": "Začít",
+    "replay": "Hrát znovu",
+    "check": "Zkontrolovat",
+    "next": "Pokračovat",
+    "locked": "Nejdřív dokonči předchozí lekci.",
+    "right": "Výborně!",
+    "wrong": "Ne tak úplně",
+    "rightAnswer": "Správná odpověď: {answer}",
+    "retry": "Podíváme se na to znovu",
+    "quit": "Opustit lekci",
+    "quitTitle": "Opustit lekci?",
+    "quitText": "Tvé odpovědi v této lekci se neuloží.",
+    "quitConfirm": "Opustit",
+    "done": "Lekce dokončena!",
+    "perfect": "Bez chyby!",
+    "replayDone": "Lekce zopakována!",
+    "points": "Body",
+    "firstTry": "Na první pokus",
+    "stars": "Hvězdy",
+    "streak(plural, param=n)": {
+      "one": "{n} den v řadě",
+      "few": "{n} dny v řadě",
+      "other": "{n} dní v řadě"
+    },
+    "levelUp": "Dosažena úroveň {n}!",
+    "level": "Úroveň {n}",
+    "levelOf": "Úroveň {n} · {done} z {total}",
+    "goal": "{done} z {goal}",
+    "goalLabel": "Cíl dne: {done} bodů z {goal}",
+    "pointsLabel": "{n} bodů",
+    "streakLabel": "Série ve hře",
+    "sending": "Odesílání tvé lekce…",
+    "sendFailed": "Tvou lekci se nepodařilo odeslat. Nepřijdeš o ni: zkus to znovu, až se vrátí připojení.",
+    "sendRetry": "Zkusit znovu",
+    "lessonDone": "Lekce hotová",
+    "lessonLocked": "Lekce zamčená",
+    "leaderboard": "Žebříček",
+    "week": "Tento týden",
+    "ever": "Za celou dobu",
+    "scopeAll": "Všichni",
+    "scopeCircle": "Můj okruh",
+    "joinTitle": "Zobrazovat se v žebříčku?",
+    "joinText": "Ostatní členové uvidí tvé uživatelské jméno, fotku a body ze hry. Svůj názor můžeš kdykoli změnit.",
+    "joinYes": "Ano, chci",
+    "joinNo": "Ne, děkuji",
+    "appear": "Zobrazovat se v žebříčku",
+    "boardEmpty": "Tento týden ještě nikdo nehrál. Buď první.",
+    "boardEmptyCircle": "Nikdo z tvého okruhu tu ještě nemá body.",
+    "notInBoard": "V žebříčku se nezobrazuješ.",
+    "you": "Ty",
+    "dailyTitle": "Výzva dne",
+    "dailyText": "5 otázek · +15 bodů",
+    "dailyDone": "Výzva dne splněna. Uvidíme se zítra!",
+    "dailyEnd": "Výzva splněna!",
+    "seeBoard": "Zobrazit žebříček",
+    "rank": "Pořadí {n}",
+    "sendLater": "Můžeš odejít: odešle se samo, jakmile se vrátí připojení.",
+    "readIn": "Číst v: „{place}“",
+    "levelStars": "Hvězdy: {stars} z {total}",
+    "combo(plural, param=n)": {
+      "one": "{n} v řadě!",
+      "few": "{n} v řadě!",
+      "other": "{n} v řadě!"
+    },
+    "letters": "ABCD",
+    "orderHint": "Klepej na položky ve správném pořadí. Klepnutím na místo ho vyprázdníš.",
+    "matchHint": "Klepni na položku vlevo a pak na tu, která k ní patří, vpravo.",
+    "offlineTitle": "Hrát offline",
+    "offlineText(plural, param=n)": {
+      "one": "Stáhnout lekci tohoto kurzu",
+      "few": "Stáhnout {n} lekce tohoto kurzu",
+      "other": "Stáhnout {n} lekcí tohoto kurzu"
+    },
+    "offlineKept": "Kurz uložen v tvém telefonu",
+    "offlineLoading": "Stahování…",
+    "offlineUpdate": "Aktualizovat",
+    "offlineRemove": "Odebrat z telefonu",
+    "offlineDone": "Kurz uložen: můžeš hrát bez připojení.",
+    "offlineBanner": "Offline: tvé lekce se odešlou, jakmile se vrátí připojení.",
+    "flightShort": "Bonus",
+    "offlineKeptShort": "Uloženo",
+    "offlineShort(plural, param=n)": {
+      "one": "{n} lekce",
+      "few": "{n} lekce",
+      "other": "{n} lekcí"
+    },
+    "flightTitle": "Verš za letu",
+    "flightText": "Bonus: chytej slova verše ve správném pořadí",
+    "flightHint": "Klepni nad Zoé nebo pod ní, aby letěla, a chytej slova v pořadí.",
+    "flightWon": "Verš se naučen!",
+    "flightLost": "Zoé přišla o srdce",
+    "flightLostText": "Nevadí: verš na tebe čeká. Zkus to znovu!",
+    "flightAgain": "Zkusit znovu",
+    "flightNext": "Další verš",
+    "flightDone": "Hotovo",
+    "journey": {
+      "title": "Dobytí Kanaánu",
+      "subtitle": "Z Egypta do Kanaánu, jeden verš na každou etapu",
+      "stage": "Etapa {n} z {total}",
+      "places": [
+        "Egypt",
+        "Cesta z Egypta",
+        "Rudé moře",
+        "Élim",
+        "Refidim",
+        "Sinaj",
+        "Svatostánek",
+        "Kádeš",
+        "Moábské pláně",
+        "Jordán",
+        "Jericho",
+        "Kanaán"
+      ],
+      "stories": [
+        "Izrael je otrokem v Egyptě, volá o pomoc a Bůh slyší.",
+        "V noc pesachu vyvádí Hospodin svůj lid.",
+        "Moře se otevírá: Izrael jím prochází po suchu.",
+        "Po žízni dvanáct pramenů a sedmdesát palem.",
+        "Amalek útočí; Mojžíš drží ruce pozvednuté.",
+        "U úpatí hory dává Bůh svůj zákon.",
+        "Sláva Hospodinova naplňuje stan.",
+        "Deset zvědů se bojí; Jozue a Kaleb věří.",
+        "Před vstupem připomíná Mojžíš Izraeli, aby miloval Boha.",
+        "Řeka se zastavuje před truhlou smlouvy.",
+        "Sedm dní pochodu a hradby padají.",
+        "Zaslíbená země: Bůh dodržel všechna svá slova."
+      ],
+      "won": "Etapa zdolána!",
+      "finished": "Vstoupil jsi do Kanaánu!",
+      "finishedText": "Z Egypta do Kanaánu: zachoval sis všech dvanáct veršů cesty.",
+      "next": "Další etapa",
+      "map": "Zobrazit mapu",
+      "play": "Hrát",
+      "free": "Volný let",
+      "freeText": "Náhodný verš, jen pro radost",
+      "locked": "{place}, etapa zamčená",
+      "open": "{place}, etapa k odehrání",
+      "done": "{place}, etapa zdolána",
+      "kept": "{n} z {total}"
+    },
+    "flightHearts(plural, param=n)": {
+      "one": "{n} srdce",
+      "few": "{n} srdce",
+      "other": "{n} srdcí"
+    }
+  },
+  "sheetImport": {
+    "title": "Import z Excelu",
+    "intro": "Vyplň své minulé dny najednou: soubor Excel, jeden řádek na den. Den, který už má hlášení, se nikdy nepřepíše.",
+    "dateColumn": "Datum",
+    "modelName": "sablona_hlaseni",
+    "modelTitle": "Získat šablonu",
+    "modelText": "Soubor Excel s tvými položkami jako sloupci. Napiš jeden řádek na den: datum (2026-11-03 nebo 03.11.2026) a pak svá čísla. Doby jsou v minutách.",
+    "modelButton": "Stáhnout šablonu",
+    "fileTitle": "Vyber svůj vyplněný soubor",
+    "fileText": "Soubor .xlsx ve formátu šablony. Nic se neuloží, dokud nepotvrdíš.",
+    "fileButton": "Vybrat soubor Excel",
+    "notExcel": "Tento soubor není čitelný soubor Excel (.xlsx).",
+    "toFill(plural, param=n)": {
+      "one": "{n} den k importu",
+      "few": "{n} dny k importu",
+      "other": "{n} dní k importu"
+    },
+    "nothing": "V tomto souboru není žádný den k importu.",
+    "alreadyFilled(plural, param=n)": {
+      "one": "{n} den už vyplněn, ponechán beze změny",
+      "few": "{n} dny už vyplněny, ponechány beze změny",
+      "other": "{n} dní už vyplněno, ponecháno beze změny"
+    },
+    "future(plural, param=n)": {
+      "one": "{n} řádek v budoucnosti, ignorován",
+      "few": "{n} řádky v budoucnosti, ignorovány",
+      "other": "{n} řádků v budoucnosti, ignorováno"
+    },
+    "badRows(plural, param=n)": {
+      "one": "{n} nečitelný řádek (řádek {rows}): oprav datum nebo číslo",
+      "few": "{n} nečitelné řádky (řádky {rows}): oprav datum nebo číslo",
+      "other": "{n} nečitelných řádků (řádky {rows}): oprav datum nebo číslo"
+    },
+    "unknownColumns": "Nerozpoznané sloupce: {columns}",
+    "run(plural, param=n)": {
+      "one": "Importovat {n} den",
+      "few": "Importovat {n} dny",
+      "other": "Importovat {n} dní"
+    },
+    "progress": "{done} z {total}…",
+    "saved(plural, param=n)": {
+      "one": "Naimportován {n} den.",
+      "few": "Naimportovány {n} dny.",
+      "other": "Naimportováno {n} dní."
+    },
+    "failed(plural, param=n)": {
+      "one": "{n} den se nepodařilo uložit.",
+      "few": "{n} dny se nepodařilo uložit.",
+      "other": "{n} dní se nepodařilo uložit."
+    },
+    "exportTile": "Export",
+    "exportHint": "PDF, tabulka, WhatsApp",
+    "importTile": "Import",
+    "importHint": "Z Excelu"
+  },
+  "donation": {
+    "title": "Darovat",
+    "menuHint": "Podpoř tuto aplikaci částkou, kterou si vybereš",
+    "intro": "Podpoř tuto aplikaci darem v částce, kterou si vybereš. Platíš bezpečně přes Mobile Money nebo kartou.",
+    "amount": "Částka",
+    "other": "Jiná částka",
+    "bounds": "Mezi {min} a {max}.",
+    "give": "Darovat {amount}",
+    "giveCard": "Darovat {amount} kartou",
+    "unavailable": "Platba teď není dostupná. Zkus to později.",
+    "waitingSlow": "Stále čekáme. Tvůj dar se zaznamená, jakmile platba dorazí, i když tuto stránku zavřeš.",
+    "waitingCard": "Zadej údaje karty na zabezpečené platební stránce. Tvůj dar se tady potvrdí, jakmile bude platba přijata.",
+    "thanksTitle": "Děkujeme za tvůj dar!",
+    "thanksText": "Tvůj dar {amount} byl přijat. Kéž ti Pán odplatí stonásobně.",
+    "verse": "„Radostného dárce miluje Bůh.“ (2. Korintským 9,7)",
+    "done": "Hotovo"
+  },
+  "tour": {
+    "skip": "Přeskočit",
+    "next": "Další",
+    "done": "Rozumím",
+    "stepOf": "{n}/{total}",
+    "replay": "Znovu zobrazit prohlídky sekcí",
+    "replayText": "Každá sekce se představí znovu",
+    "replayed": "Hotovo: každá sekce se při tvé příští návštěvě představí znovu.",
+    "spaces": {
+      "home": "Domů",
+      "reports": "Hlášení",
+      "games": "Hry",
+      "bible": "Bible",
+      "you": "Ty",
+      "prayer": "Modlitba",
+      "hymns": "Písně",
+      "teachings": "Vyučování",
+      "ministry": "Naše služba",
+      "events": "Události",
+      "donate": "Darovat",
+      "premium": "Premium",
+      "documents": "Naše dokumenty",
+      "notifications": "Oznámení"
+    },
+    "steps": {
+      "homeDay": {
+        "title": "Tvůj den na první pohled",
+        "text": "Zlatý kruh se plní podle tvého denního hlášení. Vedle něj: tvé cíle, chvíle modlitby, série a dny tvého týdne."
+      },
+      "homeReport": {
+        "title": "Dnešní hlášení",
+        "text": "Začni ho tady, nebo pokračuj tam, kde jsi skončil. Ukládá se i bez připojení."
+      },
+      "homeShortcuts": {
+        "title": "Písně a modlitba",
+        "text": "Zpěvníky společenství a tvé 15minutové chvíle modlitby jsou na jedno klepnutí."
+      },
+      "homeBell": {
+        "title": "Oznámení",
+        "text": "Zvoneček ti přináší novinky od tvých vedoucích; odznak ti ukáže, když je něco nového."
+      },
+      "reportsViews": {
+        "title": "Dnes, Historie, Přehled",
+        "text": "Vyplň svůj den, ohlédni se za minulými dny a pak si prohlédni svou cestu za týden, měsíc nebo rok."
+      },
+      "reportsDay": {
+        "title": "Jiný den",
+        "text": "Zapomněl jsi vyplnit včerejšek? Vyber den v kalendáři."
+      },
+      "reportsStopwatch": {
+        "title": "Stopky",
+        "text": "Měř čas své modlitby nebo čtení: minuty se k tvému hlášení přičtou samy."
+      },
+      "reportsItems": {
+        "title": "Tvé položky a cíle",
+        "text": "Přidej si vlastní položky a nastav pro každou cíl, svým tempem."
+      },
+      "reportsExport": {
+        "title": "Export hlášení",
+        "text": "Jako PDF k vytištění nebo odeslání, tabulka pro Excel nebo zpráva pro WhatsApp, za zvolené období. Je to funkce Premium."
+      },
+      "gamesStats": {
+        "title": "Tvůj pokrok",
+        "text": "Tvá série, body a dnešní cíl; níže tvá cesta lekcí. Body jsou pro hru, nikdy ne měřítkem tvé víry."
+      },
+      "gamesExtras": {
+        "title": "Žebříček, let a offline",
+        "text": "Připoj se k žebříčku, pokud chceš, leť do Kanaánu s hrou „Verš za letu“ a uchovej si kurz, abys mohl hrát bez připojení."
+      },
+      "biblePassage": {
+        "title": "Kniha a kapitola",
+        "text": "Klepni sem a vyber místo, nebo přejeď prstem a změň kapitolu. Klepnutím na verš ho zvýrazníš, uložíš nebo sdílíš."
+      },
+      "bibleVersion": {
+        "title": "Překlad",
+        "text": "Přepínej mezi překlady a stáhni si některý, abys mohl číst a hledat bez připojení."
+      },
+      "bibleListen": {
+        "title": "Poslouchej Slovo",
+        "text": "Hlas tvého telefonu ti čte kapitolu verš po verši."
+      },
+      "bibleMore": {
+        "title": "A ještě víc",
+        "text": "Tvůj plán čtení, učení zpaměti, Mé verše, konkordance a záložka jsou tady."
+      },
+      "youCard": {
+        "title": "Tvá karta",
+        "text": "Tvá fotka, jméno a uživatelské jméno: tví bratři a sestry tě najdou podle uživatelského jména."
+      },
+      "youNumbers": {
+        "title": "Tvá cesta",
+        "text": "Tvá série, kroky a čas s Bohem tento měsíc. Jsou tvé: sám si vybíráš, co sdílíš."
+      },
+      "youDiscover": {
+        "title": "Objevovat",
+        "text": "Události, naše služba, zvuková vyučování a dokumenty společenství."
+      },
+      "youSettings": {
+        "title": "Nastavení",
+        "text": "Připomínky, vzhled, jazyk… a možnost kdykoli znovu zobrazit tyto prohlídky."
+      },
+      "prayerToday": {
+        "title": "Dnešní modlitba",
+        "text": "Dny, kdy ses tento týden modlil, tvůj čas modlitby a chvíle modlitby, kterou můžeš začít hned."
+      },
+      "prayerReminders": {
+        "title": "Tvé připomínky",
+        "text": "Vyber čas pro každou chvíli modlitby: ráno, v poledne, večer a v noci."
+      },
+      "prayerRoutine": {
+        "title": "Tvůj denní rytmus",
+        "text": "Čtyři 15minutové chvíle modlitby, vedené bod po bodu. Každá přidá svůj čas do tvého hlášení."
+      },
+      "prayerTogether": {
+        "title": "Modlit se společně",
+        "text": "Vytvoř téma naléhavé modlitby a pozvi bratry a sestry, aby ho nesli s tebou."
+      },
+      "hymnsBook": {
+        "title": "Zpěvník",
+        "text": "Přejetím prstem po obálce nebo klepnutím na její název změníš zpěvník. Všechno funguje offline."
+      },
+      "hymnsNumber": {
+        "title": "Přejít na číslo",
+        "text": "Zadej číslo oznámené na shromáždění a píseň se otevře."
+      },
+      "hymnsSearch": {
+        "title": "Hledání",
+        "text": "Najdi píseň podle názvu nebo několika slov z textu."
+      },
+      "hymnsViews": {
+        "title": "Oblíbené a nedávné",
+        "text": "Klepnutím na hvězdičku písně si ji uchováš; poslední zpívané na tebe čekají tady."
+      },
+      "teachingsSearch": {
+        "title": "Najít poselství",
+        "text": "Podle názvu, řečníka nebo slova z popisu."
+      },
+      "teachingsFilters": {
+        "title": "Filtrovat",
+        "text": "Vyber řečníka, rok nebo vydání."
+      },
+      "teachingsCategories": {
+        "title": "Témata",
+        "text": "Přecházej od jednoho tématu k druhému; „Stažené“ uchovává tvá poselství pro poslech offline."
+      },
+      "ministryNations": {
+        "title": "Národy",
+        "text": "Otáčej glóbusem národů, kde dílo působí, a modli se za každý z nich."
+      },
+      "ministryLives": {
+        "title": "Náš zakladatel a náš vedoucí",
+        "text": "Jejich životy, klíčová data a to, co Bůh skrze ně vykonal."
+      },
+      "ministryMenu": {
+        "title": "Náš cíl, misionáři a vzory víry",
+        "text": "Tři cíle služby a životy těch, kdo jí sloužili."
+      },
+      "eventsNext": {
+        "title": "Události společenství",
+        "text": "Nejbližší se zobrazí tady: klepnutím uvidíš jeho program, přihlásíš se, dostaneš připomínku nebo si ho přidáš do kalendáře."
+      },
+      "donateAmounts": {
+        "title": "Tvůj dar",
+        "text": "Vyber částku nebo zadej vlastní. Tvá podpora udržuje aplikaci pro celé společenství."
+      },
+      "donateMethod": {
+        "title": "Způsob platby",
+        "text": "Mobile Money nebo karta, v měně tvé země."
+      },
+      "donateGive": {
+        "title": "Darovat",
+        "text": "Platba probíhá přes zabezpečenou stránku. „Radostného dárce miluje Bůh“ (2. Korintským 9,7)."
+      },
+      "premiumBenefits": {
+        "title": "Co Premium přidává",
+        "text": "Další pohodlí, jako vyučování offline, tvůj rok s Bohem nebo widget. Jádro aplikace zůstává zdarma."
+      },
+      "premiumPlans": {
+        "title": "Tarify",
+        "text": "Vyber délku, která ti vyhovuje: měsíční, půlroční, roční nebo doživotní."
+      },
+      "documentsSearch": {
+        "title": "Najít dokument",
+        "text": "Podle názvu, popisu nebo kategorie. Klepnutím na dokument ho otevřeš, šipkou si ho uchováš."
+      },
+      "documentsCategories": {
+        "title": "Kategorie",
+        "text": "Procházej knihovnu téma po tématu."
+      },
+      "notificationsInbox": {
+        "title": "Oznámení",
+        "text": "Novinky od tvých vedoucích přicházejí sem, s jejich obrázky a soubory PDF."
+      }
+    }
+  }
+}

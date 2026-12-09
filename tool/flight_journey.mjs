@@ -1,6 +1,6 @@
 // The verses of « La conquête de Canaan », the journey of « Verset en vol »
 // (features/games, domain/flight_journey.dart): one verse per stage, from
-// Egypt to Canaan, in the seven languages of the app. Written to
+// Egypt to Canaan, in the languages of the app. Written to
 // assets/games/journey_canaan.json.
 //
 //   node tool/flight_journey.mjs
@@ -13,6 +13,9 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import { chapter, textOf, tidy } from './bible_text.mjs';
+import { synodal } from './verses_of_the_day.mjs';
 
 const stages = [
   'EXO.2.24', // Egypt: God hears
@@ -75,6 +78,26 @@ const languages = {
     books: { EXO: 'निर्गमन', NUM: 'गिनती', DEU: 'व्यवस्थाविवरण', JOS: 'यहोशू' },
     separator: ':',
   },
+  pt: {
+    bible: 'por_blj',
+    source: 'Bíblia Livre, © 2018 Diego Santos, Mario Sérgio e Marco Teles, CC BY 3.0',
+    books: { EXO: 'Êxodo', NUM: 'Números', DEU: 'Deuteronômio', JOS: 'Josué' },
+    separator: ':',
+  },
+  sw: {
+    bible: 'swh_onmm',
+    source: 'Neno: Maandiko Matakatifu, © 2018, 2024 Biblica, Inc., CC BY-SA 4.0',
+    books: { EXO: 'Kutoka', NUM: 'Hesabu', DEU: 'Kumbukumbu La Torati', JOS: 'Yoshua' },
+    separator: ':',
+  },
+  ru: {
+    bible: 'rus_syn',
+    source: 'Синодальный перевод',
+    books: { EXO: 'Исход', NUM: 'Числа', DEU: 'Второзаконие', JOS: 'Иисус Навин' },
+    separator: ':',
+    // the Synodal Bible's own numbering (its Joshua 5 has one more verse)
+    synodal: { 'JOS.6.2': 'JOS.6.1' },
+  },
 };
 
 // a typing mistake of the digital text, put right: « wird », not « wir »
@@ -82,73 +105,13 @@ const corrections = {
   'de:JOS.3.5': [['morgen wir der HERR', 'morgen wird der HERR']],
 };
 
-const chapters = new Map();
-
-async function chapter(bible, book, number) {
-  const key = `${bible}/${book}/${number}`;
-  if (!chapters.has(key)) {
-    const response = await fetch(`https://bible.helloao.org/api/${key}.json`);
-    if (!response.ok) {
-      throw new Error(`${key}: ${response.status}`);
-    }
-    chapters.set(key, await response.json());
-  }
-  return chapters.get(key);
-}
-
-/// The pairs of quotation marks: one left alone (the verse is a piece of a
-/// longer speech) is taken away.
-const quotes = [
-  ['“', '”'],
-  ['«', '»'],
-  ['「', '」'],
-  ['『', '』'],
-];
-
-function tidy(text, language) {
-  let clean = text.replace(/\s+/g, ' ').trim();
-  // the cross-references of the Hindi Bible: « (मत्ती 22:37, लूका 10:27) »
-  clean = clean.replace(/\s*\([^()]*\d[^()]*\)\s*$/u, '').trim();
-  clean = clean.replace(/\s*।;$/u, '।');
-  for (const [open, close] of quotes) {
-    const opened = clean.split(open).length - 1;
-    const closed = clean.split(close).length - 1;
-    if (opened !== closed) {
-      clean = clean.replaceAll(open, '').replaceAll(close, '');
-    }
-  }
-  // an opening single quote alone (the closing one is also the apostrophe)
-  clean = clean
-    .replace(/^[‘『]/u, '')
-    .replace(/\s+([.,;:!?。，’”»」』])/gu, '$1');
-  if (language !== 'fr') {
-    // a verse that stops in the middle of a sentence ends with a full stop
-    const stop = { zh: '。', hi: '।' }[language] ?? '.';
-    clean = clean.replace(/[;:,，；：]$/u, stop);
-  }
-  return clean.replace(/\s+/g, ' ').trim();
-}
-
-function textOf(content, language) {
-  const parts = [];
-  for (const piece of content) {
-    if (typeof piece === 'string') {
-      parts.push(piece);
-    } else if (piece && typeof piece.text === 'string') {
-      parts.push(piece.text);
-    }
-  }
-  return parts
-    .map((part) => part.trim())
-    .filter((part) => part)
-    .join(language === 'zh' ? '' : ' ');
-}
-
 const out = {};
 for (const [language, config] of Object.entries(languages)) {
   const verses = [];
   for (const osis of stages) {
-    const [book, number, verse] = osis.split('.');
+    const [book, number, verse] = config.synodal
+      ? await synodal(...osis.split('.').map((part, i) => (i ? Number(part) : part)), config.synodal)
+      : osis.split('.');
     const data = await chapter(config.bible, book, number);
     const found = data.chapter.content.find(
       (item) => item.type === 'verse' && item.number === Number(verse),
@@ -164,6 +127,7 @@ for (const [language, config] of Object.entries(languages)) {
       text = text.replace(wrong, right);
     }
     verses.push({
+      // the key of the stage (canaanStages), whatever the Bible's numbering
       osis,
       ref: `${config.books[book]} ${number}${config.separator}${verse}`,
       text,

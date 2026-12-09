@@ -1,0 +1,3704 @@
+{
+  "app": {
+    "name": "CMFI Connect",
+    "tagline": "Créixer junts, cada dia.",
+    "languageName": "Català",
+    "shareInvite": "Descarrega l'app CMFI Connect: {url}"
+  },
+  "common": {
+    "retry": "Torna-ho a provar",
+    "cancel": "Cancel·la",
+    "save": "Desa",
+    "close": "Tanca",
+    "back": "Enrere",
+    "soon": "Aviat",
+    "optional": "(opcional)",
+    "and": "i",
+    "loading": "Carregant…",
+    "done": "Fet",
+    "rangeStart": "Des del",
+    "rangeEnd": "Fins al"
+  },
+  "errors": {
+    "network": "No tens connexió a internet. Comprova la xarxa i torna-ho a provar.",
+    "unauthorized": "La teva sessió ha caducat. Torna a iniciar sessió.",
+    "invalidCredentials": "El número de telèfon o la contrasenya no són correctes.",
+    "badRequest": "Algunes dades no són vàlides.",
+    "conflict": "Aquest element ja existeix.",
+    "notFound": "No s'ha trobat l'element.",
+    "server": "El servidor ha tingut un problema. Torna-ho a provar d'aquí a una estona.",
+    "unknown": "Alguna cosa ha anat malament. Torna-ho a provar.",
+    "forbidden": "No tens permís per fer això.",
+    "eventFull": "Ja no queda cap plaça per a aquest esdeveniment.",
+    "registrationClosed": "Les inscripcions a aquest esdeveniment estan tancades.",
+    "mediaTooLarge": "Aquesta imatge és massa gran (8 MB com a màxim).",
+    "mediaUnsupported": "Tria una imatge JPEG o PNG.",
+    "notParticipant": "Uneix-te primer a aquest tema per comptar les teves proclamacions.",
+    "importunityClosed": "Aquest tema està tancat: ja no compta proclamacions.",
+    "usernameNotFound": "Ningú té aquest nom d'usuari. Comprova com s'escriu.",
+    "ownerCannotLeave": "Has creat tu aquest tema: elimina'l en comptes de sortir-ne.",
+    "tooManyPeople": "Les teves llistes estan plenes (500 persones com a màxim).",
+    "avatarInvalid": "Aquesta foto no es pot fer servir. Tria'n una altra.",
+    "reportsNotShared": "Aquest membre ja no comparteix els seus informes.",
+    "invalidPhone": "Aquest número no es reconeix. Afegeix el prefix del país (+237…).",
+    "providerUnavailable": "Aquest operador no accepta aquest pagament ara mateix.",
+    "amountOutOfBounds": "Aquest import supera el que accepta l'operador.",
+    "alreadyPaid": "La teva inscripció ja està pagada.",
+    "paymentsDisabled": "El pagament amb mobile money encara no està disponible.",
+    "paymentRequired": "Aquest esdeveniment és de pagament: paga la teva inscripció amb mobile money.",
+    "paidRegistration": "Inscripció de pagament: contacta amb els organitzadors per cancel·lar-la.",
+    "eventHasPayments": "Alguns membres han pagat: reemborsa'ls primer els pagaments des del web d'administració.",
+    "peoplePaid": "El nombre de persones d'una inscripció pagada ja no es pot canviar.",
+    "cardsDisabled": "El pagament amb targeta no està disponible ara mateix.",
+    "cardMinimum": "Aquest import és massa petit per a una targeta: paga amb mobile money."
+  },
+  "validation": {
+    "required": "Aquest camp és obligatori",
+    "phoneRequired": "Introdueix el teu número",
+    "passwordRequired": "Introdueix la teva contrasenya",
+    "passwordTooShort": "Com a mínim 6 caràcters",
+    "invalidPhone": "Número de telèfon no vàlid",
+    "invalidEmail": "Adreça electrònica no vàlida",
+    "invalidCode": "Només lletres i xifres, sense espais"
+  },
+  "welcome": {
+    "seek": {
+      "before": "Busca ",
+      "marked": "Déu",
+      "after": " primer, cada dia",
+      "text": "Registra la teva lectura de la Bíblia, l'oració i el dejuni en pocs segons… i veges com avances setmana rere setmana."
+    },
+    "worship": {
+      "before": "Canta i ",
+      "marked": "prega",
+      "after": ", allà on siguis",
+      "text": "Troba els cants de la comunitat i porta cada dia els motius d'oració amb els teus germans i germanes."
+    },
+    "community": {
+      "before": "Queda't a prop de la teva ",
+      "marked": "comunitat",
+      "after": "",
+      "text": "Els esdeveniments i els anuncis de la teva assemblea, tot en un sol lloc, perquè no et perdis res."
+    },
+    "step": "Pantalla {current} de {total}",
+    "sample": {
+      "name": "Grace",
+      "withGod": "1 h 15 amb Déu avui",
+      "streakDays": "24 d",
+      "bibleReading": "Lectura de la Bíblia",
+      "chapters": "10 cap.",
+      "hymnNumber": "Núm. 1",
+      "hymnTitle": "Donnons-Lui la gloire",
+      "hymnBook": "Chants d'édification, volume 1",
+      "hymnLines": "Alléluia, louez notre Dieu,\nLe Tout-Puissant qui a pris Son règne.",
+      "hymnChorus": "Donnons-Lui la gloire (2x)",
+      "praying": "12 persones preguen",
+      "retreat": "Retir de joves",
+      "place": "Yaoundé · 3 dies",
+      "register": "Inscriu-te",
+      "announcement": "Anunci",
+      "notice": "El culte de diumenge comença a les 9 h."
+    },
+    "next": "Continua",
+    "skip": "Omet",
+    "createAccount": "Crea el meu compte",
+    "haveAccount": "Ja tinc un compte"
+  },
+  "auth": {
+    "phone": "Telèfon",
+    "dialCode": "Prefix del país: {code}",
+    "password": "Contrasenya",
+    "showPassword": "Mostra la contrasenya",
+    "hidePassword": "Amaga la contrasenya",
+    "login": {
+      "title": "Et donem la benvinguda",
+      "subtitle": "Inicia sessió per continuar el teu camí amb Déu i la teva comunitat.",
+      "welcomeBack": "Quina alegria que siguis aquí!",
+      "submit": "Inicia sessió",
+      "noAccount": "Encara no tens compte?",
+      "createAccount": "Crea un compte"
+    },
+    "register": {
+      "step": "{current} / {total}",
+      "title": "Crea el teu compte",
+      "subtitle": "Iniciaràs sessió amb el teu número de telèfon.",
+      "firstName": "Nom",
+      "lastName": "Cognoms",
+      "passwordHelp": "Com a mínim 6 caràcters",
+      "email": "Correu electrònic",
+      "submit": "Continua",
+      "haveAccount": "Ja tens un compte?",
+      "login": "Inicia sessió",
+      "alreadyUsed": "Aquest número de telèfon o correu electrònic ja té un compte. Inicia sessió.",
+      "emailHint": "tu@exemple.com"
+    },
+    "church": {
+      "title": "La teva església",
+      "subtitle": "Això ajuda els teus responsables a trobar-te. Ho pots canviar més tard.",
+      "editTitle": "El meu perfil",
+      "editSubtitle": "Actualitza el teu nom, la teva església i la teva assemblea.",
+      "country": "País",
+      "countryHint": "Tria el teu país",
+      "city": "Ciutat",
+      "cityHint": "Yaoundé",
+      "church": "Església",
+      "churchHint": "El nom de la teva església",
+      "assembly": "Assemblea",
+      "assemblyHint": "El nom de la teva assemblea",
+      "info": "T'has mudat o has canviat d'assemblea? Ho pots actualitzar tot des del teu perfil.",
+      "submit": "Acaba",
+      "skip": "Omet aquest pas",
+      "saved": "Perfil desat"
+    },
+    "forgot": {
+      "link": "Has oblidat la contrasenya?",
+      "title": "Contrasenya oblidada",
+      "phoneText": "Introdueix el teu número: t'enviarem un codi per SMS per triar una contrasenya nova.",
+      "sendCode": "Rep el codi",
+      "codeTitle": "Introdueix el codi",
+      "codeText": "Hem enviat un codi de 6 xifres al {phone}.",
+      "code": "Codi rebut per SMS",
+      "codeInvalid": "El codi té 6 xifres",
+      "verify": "Verifica",
+      "resend": "Torna a enviar el codi",
+      "resendIn": "Torna a enviar-lo d'aquí a {seconds} s",
+      "changeNumber": "Canvia el número",
+      "passwordTitle": "Contrasenya nova",
+      "passwordText": "Tria una contrasenya nova per al teu compte.",
+      "submit": "Desa i inicia sessió",
+      "done": "Contrasenya canviada. Et donem la benvinguda de nou!",
+      "remembered": "Te'n recordes?",
+      "invalidCode": "Aquest codi no és correcte.",
+      "expired": "El codi ha caducat. Demana'n un de nou.",
+      "tooManyRequests": "Massa intents. Torna-ho a provar d'aquí a una estona.",
+      "unavailable": "Ara mateix no es pot restablir la contrasenya.",
+      "noAccount": "Cap compte fa servir aquest número.",
+      "adminText": "Demana a un responsable de la teva assemblea o a l'equip de CMFI Connect que et doni una contrasenya temporal.",
+      "adminNext": "Inicia sessió amb el teu número i aquesta contrasenya: l'app et demanarà de seguida que en triïs una de nova.",
+      "writeTeam": "Escriu a l'equip",
+      "mailSubject": "Contrasenya oblidada"
+    },
+    "biometric": {
+      "faceId": "Face ID",
+      "touchId": "Touch ID",
+      "fingerprint": "la teva empremta digital",
+      "face": "la teva cara",
+      "signIn": "Inicia sessió amb {method}",
+      "askTitle": "Vols iniciar sessió amb {method}?",
+      "askText": "La propera vegada no caldrà escriure la contrasenya: es queda al cofre segur del teu telèfon.",
+      "enable": "Activa",
+      "later": "Més tard",
+      "reason": "Inicia sessió a CMFI Connect",
+      "enableReason": "Activa l'inici de sessió ràpid a CMFI Connect",
+      "changed": "La teva contrasenya ha canviat: inicia sessió amb la contrasenya i torna a activar {method}.",
+      "settings": "Inicia sessió amb {method}",
+      "settingsText": "Sense escriure la contrasenya",
+      "passwordTitle": "La teva contrasenya",
+      "passwordLabel": "Contrasenya",
+      "confirm": "Confirma",
+      "enabled": "L'inici de sessió amb {method} està activat"
+    },
+    "social": {
+      "or": "o",
+      "orWith": "o continua amb",
+      "continueWith": "Continua amb {provider}",
+      "unavailable": "Ara mateix no es pot iniciar sessió amb Google o Apple.",
+      "failed": "No s'ha pogut iniciar la sessió. Torna-ho a provar.",
+      "expired": "La sessió ha caducat. Torna a començar amb Google o Apple.",
+      "completeTitle": "Un últim pas",
+      "completeText": "El teu compte de {provider} està verificat. Digues-nos el teu nom; el número és opcional.",
+      "create": "Crea el meu compte",
+      "phoneTakenTitle": "Aquest número ja té un compte",
+      "phoneTakenText": "Introdueix-ne la contrasenya per vincular-lo: després podràs iniciar sessió amb {provider} o amb la contrasenya.",
+      "link": "Vincula i inicia sessió",
+      "identityTaken": "Aquest compte de {provider} ja està vinculat a un altre compte de CMFI Connect."
+    },
+    "change": {
+      "title": "Contrasenya",
+      "text": "Tria una contrasenya nova per al teu compte.",
+      "setTitle": "Crea una contrasenya",
+      "setText": "El teu compte inicia sessió amb Google o Apple. Amb una contrasenya també podràs iniciar sessió amb el teu número.",
+      "forcedTitle": "Tria la teva contrasenya",
+      "forcedText": "Has iniciat sessió amb una contrasenya temporal. Tria'n una de nova que només coneguis tu per continuar.",
+      "current": "Contrasenya actual",
+      "newPassword": "Contrasenya nova",
+      "again": "Confirma la contrasenya nova",
+      "mismatch": "Les dues contrasenyes no coincideixen.",
+      "same": "Tria una contrasenya diferent de l'actual.",
+      "submit": "Desa",
+      "done": "Contrasenya desada.",
+      "wrongCurrent": "La contrasenya actual no és la correcta."
+    }
+  },
+  "countries": {
+    "dialCodeTitle": "Prefix del país",
+    "title": "El teu país",
+    "search": "Cerca un país o un prefix",
+    "none": "Cap país coincideix",
+    "change": "Canvia el país"
+  },
+  "nav": {
+    "home": "Inici",
+    "reports": "Informe",
+    "hymns": "Cants",
+    "prayer": "Oració",
+    "bible": "Bíblia",
+    "games": "Jocs",
+    "menu": "Tu"
+  },
+  "home": {
+    "greeting": "Hola, {name}",
+    "greetingNoName": "Hola",
+    "progress": "{filled} de {total}",
+    "progressLabel": "elements omplerts",
+    "goals": "objectius",
+    "weekTitle": "La teva setmana",
+    "community": "Ara mateix a CMFI",
+    "eventsTitle": "Esdeveniments",
+    "hymnsTitle": "Cants",
+    "hymnsOpen": "Obre el cançoner",
+    "continueMyReport": "Continua el meu informe",
+    "startMyReport": "Comença el meu informe",
+    "items": "elements",
+    "goalsTitle": "Objectius",
+    "retreatsTitle": "Retirs",
+    "retreatsValue": "{n} de 4",
+    "streakTitle": "Ratxa",
+    "resume": "Continua on ho havies deixat",
+    "hymnNumber": "Cant núm. {number}",
+    "seeAll": "Mostra-ho tot",
+    "retreatsDone": "Els 4 retirs del dia estan fets",
+    "days(plural, param=n)": {
+      "one": "{n} dia",
+      "other": "{n} dies"
+    },
+    "hideNumbers": "Amaga les meves xifres",
+    "showNumbers": "Mostra les meves xifres",
+    "numbersHidden": "amagat",
+    "daysShort": "{n} d",
+    "prayTogether": "Preguem junts",
+    "invitedBy": "{name} et convida a pregar",
+    "soulsTitle": "Ànimes a tornar a contactar",
+    "listenTitle": "Ensenyaments",
+    "soulsText(plural, param=n)": {
+      "one": "{n} persona avui",
+      "other": "{n} persones avui"
+    },
+    "timeToday": "{time} amb Déu avui",
+    "timeTodayNone": "Encara no has anotat temps amb Déu avui",
+    "timeSpoken": "Temps amb Déu: {time}"
+  },
+  "reports": {
+    "title": "Informe diari",
+    "myItems": "Els meus elements",
+    "tabs": {
+      "today": "Avui",
+      "history": "Historial",
+      "summary": "Resum"
+    },
+    "pickDay": "Tria el dia",
+    "filled": "{filled} de {total} omplerts",
+    "statusSaved": "Desat",
+    "statusModified": "No desat",
+    "standard": "Estàndard",
+    "personal": "Els meus elements",
+    "createItem": "Crea un element",
+    "add": "Afegeix {label}",
+    "note": "Nota del dia",
+    "noteHint": "Un vers, alguna cosa que agraeixes…",
+    "save": "Desa el dia",
+    "saved": "Dia desat",
+    "measure": {
+      "quantity": "{unit}",
+      "duration": "durada",
+      "both": "{unit} i durada",
+      "quantityNoUnit": "quantitat",
+      "bothNoUnit": "quantitat i durada"
+    },
+    "times(plural, param=n)": {
+      "one": "{n} vegada",
+      "other": "{n} vegades"
+    },
+    "sheet": {
+      "quantity": "Quantitat",
+      "duration": "Durada",
+      "minus1": "− 1 min",
+      "plus1": "+ 1 min",
+      "removeMinute": "Treu un minut",
+      "addMinute": "Afegeix un minut",
+      "holdToRepeat": "Mantén premut per anar més ràpid",
+      "decrease": "Disminueix",
+      "increase": "Augmenta",
+      "clear": "Esborra",
+      "validate": "Fet"
+    },
+    "history": {
+      "daysFilled": "{filled} dies omplerts de {total}",
+      "legendFilled": "Omplert",
+      "legendMissing": "Sense informe",
+      "none": "Sense informe",
+      "fill": "Omple",
+      "inProgress": "En curs",
+      "previousMonth": "Mes anterior",
+      "nextMonth": "Mes següent",
+      "today": "avui"
+    },
+    "summary": {
+      "week": "Setmana",
+      "month": "Mes",
+      "year": "Any",
+      "range": "Del {from} al {to}",
+      "regularity": "Regularitat",
+      "daysFilled": "dies omplerts",
+      "missingDays(plural, param=n)": {
+        "one": "{n} dia sense informe: el {days}",
+        "other": "{n} dies sense informe: el {days}"
+      },
+      "missingCount(plural, param=n)": {
+        "one": "{n} dia sense informe",
+        "other": "{n} dies sense informe"
+      },
+      "noMissing": "Cap dia sense omplir, molt bé!",
+      "perDay": "{value} per dia omplert",
+      "days(plural, param=n)": {
+        "one": "{n} dia",
+        "other": "{n} dies"
+      },
+      "notFilled": "Encara no omplert",
+      "barsCaption": "Per dia · barra més alta: {max}",
+      "barsCaptionMonthly": "Per mes · barra més alta: {max}",
+      "empty": "Cap informe en aquest període.",
+      "goalDays(plural, param=n)": {
+        "one": "Objectiu assolit {n} dia de {total}",
+        "other": "Objectiu assolit {n} dies de {total}"
+      },
+      "share": "Comparteix aquest resum",
+      "goals": "Objectius",
+      "goalsAverage": "Compliment mitjà dels teus objectius",
+      "goalsHint": "Cada dia compta, fins i tot un de buit. Avui compta un cop omplert.",
+      "evolution": "Com avancen els teus objectius",
+      "evolutionHint": "Setmana rere setmana, durant les últimes 12.",
+      "premiumYear": "L'any i el progrés dels teus objectius vénen amb Premium.",
+      "time": {
+        "title": "Temps amb Déu",
+        "perDay": "és a dir, {time} al dia de mitjana",
+        "none": "Cap temps anotat en aquest període."
+      }
+    },
+    "noItems": "Encara no hi ha res per omplir.",
+    "statusPending": "Encara no enviat",
+    "savedOffline": "Sense xarxa: el dia es guarda al teu telèfon i s'enviarà tan aviat com sigui possible.",
+    "pendingBanner(plural, param=n)": {
+      "one": "{n} dia espera xarxa per ser enviat",
+      "other": "{n} dies esperen xarxa per ser enviats"
+    },
+    "export": "Exporta el meu informe",
+    "goal": "Objectiu: {value}",
+    "goalReached": "Objectiu assolit",
+    "dayGoals": "Objectius del dia",
+    "goalsReached": "Assolits: {reached} de {total}",
+    "standardItems": {
+      "lb": "Lectura de la Bíblia",
+      "ps": "Oració personal",
+      "rdqad": "Meditació",
+      "pg": "Oració en grup",
+      "llc": "Lectura de literatura cristiana",
+      "jc": "Dejuni complet",
+      "jp": "Dejuni parcial",
+      "dimes": "Delmes",
+      "off": "Ofrenes"
+    },
+    "units": {
+      "chapters": {
+        "name": "Nombre de capítols",
+        "label": "capítols",
+        "symbol": "capítols",
+        "count(plural, param=n)": {
+          "one": "{value} capítol",
+          "other": "{value} capítols"
+        }
+      },
+      "times": {
+        "name": "Nombre de vegades",
+        "label": "vegades",
+        "symbol": "vegades",
+        "count(plural, param=n)": {
+          "one": "{value} vegada",
+          "other": "{value} vegades"
+        }
+      },
+      "pages": {
+        "name": "Nombre de pàgines",
+        "label": "pàgines",
+        "symbol": "pàgines",
+        "count(plural, param=n)": {
+          "one": "{value} pàgina",
+          "other": "{value} pàgines"
+        }
+      },
+      "percent": {
+        "name": "Percentatge",
+        "label": "percentatge",
+        "symbol": "%",
+        "count": "{value}%"
+      }
+    },
+    "timer": {
+      "start": "Inicia el cronòmetre",
+      "running": "Cronòmetre en marxa",
+      "startEnd": "Inici – final",
+      "from": "Hora d'inici",
+      "to": "Hora de final",
+      "span": "De {from} a {to}",
+      "pause": "Pausa",
+      "resume": "Reprèn",
+      "finish": "Acaba",
+      "discard": "Cancel·la el cronòmetre",
+      "paused": "En pausa",
+      "added": "S'ha afegit {time} a «{item}»",
+      "noItem": "El cronòmetre s'ha aturat, però aquest element ja no és al teu informe.",
+      "replaceTitle": "Vols substituir el cronòmetre?",
+      "replaceText": "Ja hi ha un cronòmetre en marxa per a «{item}». S'aturarà sense comptar-se.",
+      "replace": "Substitueix",
+      "channel": "Cronòmetre en marxa",
+      "ongoingBody": "Toca per fer pausa o acabar",
+      "pickButton": "Inicia un cronòmetre",
+      "pickTitle": "Què vols cronometrar?",
+      "pickHint": "Quan acabis, els minuts s'afegeixen sols a l'informe d'avui.",
+      "pickEmpty": "Cap dels elements del teu informe es compta en temps.",
+      "todayMinutes": "{time} avui",
+      "notYet": "Encara no avui"
+    }
+  },
+  "reminder": {
+    "comeback": {
+      "channel": "Recordatoris suaus",
+      "day3Title": "El Senyor t'espera",
+      "day3Body": "Unes paraules sobre el teu dia? Un sol element ja n'hi ha prou.",
+      "day7Title": "Ja fa una setmana",
+      "day7Body": "Torna quan vulguis, allà on siguis.",
+      "day21Title": "El teu lloc encara és aquí",
+      "day21Body": "El teu informe t'espera, sense res a posar al dia.",
+      "setting": "Recorda-m'ho si paro uns dies",
+      "settingText": "3 missatges curts com a màxim, i res més"
+    },
+    "title": "El teu informe diari",
+    "body": "Pren-te un minut per anotar la teva lectura, la teva oració… abans que s'acabi el dia.",
+    "channel": "Recordatori de l'informe",
+    "settings": "Recordatori del vespre",
+    "off": "Desactivat",
+    "switchLabel": "Recorda'm d'omplir el meu dia",
+    "switchHint": "Només quan el dia encara no està omplert.",
+    "time": "Hora del recordatori",
+    "offerTitle": "Un recordatori cada vespre?",
+    "offerText": "Si el teu dia encara no està omplert, l'app t'ho recorda a l'hora que triïs. Res si ja ho has fet.",
+    "offerAccept": "Activa el recordatori",
+    "offerLater": "Més tard",
+    "enabled": "Recordatori programat a les {time}",
+    "denied": "Les notificacions estan bloquejades per a CMFI Connect. Permet-les a la configuració del telèfon."
+  },
+  "export": {
+    "title": "Exporta",
+    "period": "Període",
+    "thisWeek": "Aquesta setmana",
+    "lastWeek": "La setmana passada",
+    "thisMonth": "Aquest mes",
+    "lastMonth": "El mes passat",
+    "thisYear": "Aquest any",
+    "custom": "Altres dates",
+    "customPick": "Tria les dates",
+    "format": "Format",
+    "pdf": "PDF",
+    "pdfHint": "Un document per enviar o imprimir",
+    "csv": "Full de càlcul",
+    "csvHint": "Un fitxer CSV per a Excel o Google Sheets",
+    "text": "Missatge",
+    "textHint": "Un resum per enganxar a WhatsApp",
+    "button": "Exporta",
+    "shareButton": "Comparteix",
+    "preview(plural, param=filled)": {
+      "one": "{filled} dia omplert de {total} · {items}",
+      "other": "{filled} dies omplerts de {total} · {items}"
+    },
+    "previewItems(plural, param=n)": {
+      "one": "{n} element",
+      "other": "{n} elements"
+    },
+    "empty": "Cap informe en aquest període.",
+    "tooLong": "Tria 366 dies com a màxim.",
+    "fileName": "informe-diari",
+    "subject": "El meu informe diari, {period}",
+    "doc": {
+      "title": "Informe diari",
+      "regularity": "Regularitat",
+      "daysFilled(plural, param=filled)": {
+        "one": "{filled} dia omplert de {total}",
+        "other": "{filled} dies omplerts de {total}"
+      },
+      "totals": "Durant el període",
+      "item": "Element",
+      "total": "Total",
+      "days": "Dies",
+      "average": "Mitjana / dia omplert",
+      "goal": "Objectiu assolit",
+      "detail": "Dia a dia",
+      "date": "Data",
+      "values": "Omplert",
+      "note": "Nota",
+      "noReport": "Sense informe",
+      "generated": "Fet el {date} amb CMFI Connect",
+      "page": "Pàgina {n} / {total}",
+      "filledColumn": "Informe",
+      "yes": "sí",
+      "no": "no",
+      "sentFrom": "Enviat des de CMFI Connect"
+    }
+  },
+  "items": {
+    "title": "Els meus elements",
+    "standardSection": "Estàndard · per a tothom",
+    "personalSection": "Els meus elements personals",
+    "emptyPersonal": "Encara no tens cap element personal.",
+    "archive": "Arxiva",
+    "archiveTitle": "Vols arxivar {code}?",
+    "archiveText": "Ja no es mostrarà al teu informe. Les seves xifres es mantenen a l'historial.",
+    "archived": "{code} arxivat",
+    "create": "Crea un element",
+    "footnote": "Un element arxivat ja no es mostra al teu informe, però les seves xifres es mantenen a l'historial.",
+    "measure": {
+      "quantity": "Quantitat · {unit}",
+      "quantityNoUnit": "Quantitat",
+      "duration": "Durada",
+      "both": "Quantitat ({unit}) i durada",
+      "bothNoUnit": "Quantitat i durada"
+    },
+    "goalAdd": "Afegeix un objectiu",
+    "goal": "Objectiu: {value} al dia",
+    "goalTitle": "Objectiu diari",
+    "goalHint": "El que et proposes cada dia. Es queda al teu telèfon.",
+    "goalRemove": "Elimina",
+    "goalSaved": "Objectiu desat",
+    "goalRemoved": "Objectiu eliminat",
+    "edit": "Edita {code}",
+    "limit": {
+      "title": "Més elements amb Premium",
+      "text(plural, param=n)": {
+        "one": "Sense Premium, pots crear fins a {n} element personal. Els que ja tens continuen sent teus, i arxivar un element allibera una plaça. Amb Premium, en pots crear tants com vulguis per seguir tot el que importa en el teu camí amb Déu.",
+        "other": "Sense Premium, pots crear fins a {n} elements personals. Els que ja tens continuen sent teus, i arxivar un element allibera una plaça. Amb Premium, en pots crear tants com vulguis per seguir tot el que importa en el teu camí amb Déu."
+      },
+      "discover": "Descobreix Premium",
+      "later": "Ara no",
+      "count": "{used} de {limit}",
+      "countLabel": "Elements personals: {used} de {limit}"
+    }
+  },
+  "newItem": {
+    "title": "Element nou",
+    "code": "Codi",
+    "label": "Nom",
+    "help": "Lletres i xifres, 20 com a màxim. El codi d'un element estàndard (LB, PS…) no està disponible.",
+    "measures": "Què mesures",
+    "quantity": "Una quantitat",
+    "quantityHint": "Capítols, pàgines, persones…",
+    "unit": "Unitat que es mostra després del número",
+    "unitHint": "persones",
+    "duration": "Una durada",
+    "durationHint": "En hores i minuts",
+    "noMeasure": "Tria almenys una mesura: una quantitat, una durada o totes dues.",
+    "preview": "Previsualització al teu informe",
+    "previewCode": "CODI",
+    "previewLabel": "Nom de l'element",
+    "submit": "Crea l'element",
+    "created": "{code} creat.",
+    "codeTaken": "Aquest codi ja s'utilitza, en un element estàndard o en un dels teus elements (fins i tot arxivat).",
+    "codeHint": "EVG",
+    "labelHint": "Evangelització",
+    "editTitle": "Edita l'element",
+    "save": "Desa",
+    "saved": "{code} actualitzat.",
+    "measuresKept": "El que mesura no canvia: els dies ja omplerts el mantenen."
+  },
+  "more": {
+    "title": "Més",
+    "editProfile": "Edita el meu perfil",
+    "community": "Comunitat",
+    "events": "Esdeveniments",
+    "reports": "Informe diari",
+    "myItems": "Els meus elements",
+    "app": "App",
+    "language": "Idioma",
+    "appearance": "Aparença",
+    "themeSystem": "Automàtic",
+    "themeSystemHint": "L'automàtic segueix el mode clar o fosc del teu telèfon.",
+    "themeLight": "Clar",
+    "themeDark": "Fosc",
+    "logout": "Tanca la sessió",
+    "account": "Compte",
+    "languageTitle": "Idioma de l'app",
+    "completeProfile": "Afegeix el teu nom",
+    "accompaniment": "Acompanyament",
+    "exportReport": "Exporta el meu informe",
+    "logoutPendingTitle": "Dies encara no enviats",
+    "logoutPendingText(plural, param=n)": {
+      "one": "{n} dia desat sense xarxa encara no s'ha enviat. Si tanques la sessió ara, es perdrà.",
+      "other": "{n} dies desats sense xarxa encara no s'han enviat. Si tanques la sessió ara, es perdran."
+    },
+    "logoutAnyway": "Tanca la sessió",
+    "admin": "Administració",
+    "staff": "Equip i rols",
+    "manageEvents": "Gestiona els esdeveniments",
+    "manageDocuments": "Gestiona els documents",
+    "disciples": "Els meus deixebles",
+    "version": "Versió {version}",
+    "copyright": "© {year} Christian Missionary Fellowship International. Tots els drets reservats."
+  },
+  "authorities": {
+    "title": "Els meus guies espirituals",
+    "intro": "Les persones que caminen amb tu en la fe: qui et fa de mentor en el discipulat i els teus altres guies.",
+    "discipleMaker": "Mentor de discipulat",
+    "discipleMakerOf": "Mentor de discipulat: {name}",
+    "noDiscipleMaker": "Encara no tens mentor de discipulat",
+    "others": "Altres guies",
+    "empty": "Encara no has afegit ningú.",
+    "add": "Afegeix un guia",
+    "remove": "Elimina",
+    "removeTitle": "Vols eliminar {name}?",
+    "removeText": "{name} ja no serà a la teva llista de guies espirituals.",
+    "removed": "{name} ja no és a la teva llista.",
+    "count(plural, param=n)": {
+      "zero": "Ningú encara",
+      "one": "{n} persona",
+      "other": "{n} persones"
+    },
+    "form": {
+      "title": "Guia nou",
+      "emailHint": "nom@exemple.com",
+      "isDiscipleMaker": "Aquesta persona és el meu mentor de discipulat",
+      "isDiscipleMakerHelp": "La persona que t'acompanya personalment. Només en pots tenir una.",
+      "discipleMakerTaken": "{name} ja és el teu mentor de discipulat. Elimina'l de la llista per triar algú altre.",
+      "submit": "Afegeix",
+      "added": "{name} ja és un dels teus guies.",
+      "searchLabel": "El seu nom d'usuari",
+      "searchHint": "nom d'usuari",
+      "search": "Cerca",
+      "searchHelp": "Si fa servir CMFI Connect, troba'l pel seu nom d'usuari. Rebrà la teva sol·licitud i les seves dades de contacte es mostraran quan l'accepti.",
+      "notFound": "Ningú té el nom d'usuari @{username}.",
+      "invite": "Convida'l a unir-se a CMFI Connect",
+      "inviteText": "Hola! Faig servir CMFI Connect per seguir el meu camí amb Déu i voldria que m'acompanyessis. Instal·la l'app, crea el teu compte i envia'm el teu nom d'usuari perquè et pugui afegir.",
+      "inviteMine": "El meu nom d'usuari: @{username}",
+      "manual": "No és a l'app? Introdueix-ne les dades",
+      "backToSearch": "Cerca millor per nom d'usuari",
+      "request": "Envia la sol·licitud",
+      "requested": "Sol·licitud enviada a {name}.",
+      "alreadyAdded": "Aquesta persona ja és un dels teus guies.",
+      "makerExists": "Ja tens un mentor de discipulat.",
+      "yourself": "Aquest és el teu propi nom d'usuari.",
+      "sharingHelp": "{name} veurà els teus informes: els elements omplerts, la teva regularitat i els teus percentatges, mai la teva nota. Ho pots aturar a la seva fitxa."
+    },
+    "statusPending": "Pendent",
+    "statusDeclined": "Rebutjada",
+    "pendingHelp": "Les seves dades de contacte es mostraran quan {name} accepti.",
+    "requests": "Sol·licituds",
+    "requestDiscipleMaker": "Et demana que siguis el seu mentor de discipulat",
+    "requestAuthority": "Et demana que l'acompanyis",
+    "accept": "Accepta",
+    "decline": "Rebutja",
+    "acceptedRequest": "Ara acompanyes {name}.",
+    "declinedRequest": "Sol·licitud de {name} rebutjada.",
+    "requestsCount(plural, param=n)": {
+      "one": "{n} sol·licitud per veure",
+      "other": "{n} sol·licituds per veure"
+    },
+    "sharing": {
+      "title": "Comparteix els meus informes",
+      "help": "{name} veu els teus informes: els elements omplerts, la teva regularitat i els teus percentatges, mai la teva nota.",
+      "on": "Els teus informes es comparteixen amb {name}.",
+      "off": "{name} ja no veu els teus informes."
+    },
+    "makeMaker": "Fes-lo el meu mentor de discipulat",
+    "makeMakerTitle": "Vols que {name} sigui el teu mentor de discipulat?",
+    "makeMakerText": "S'avisarà {name}.",
+    "makeMakerTextFormer": "S'avisarà {name}. {former} continua entre els teus guies.",
+    "madeMaker": "{name} ja és el teu mentor de discipulat."
+  },
+  "members": {
+    "username": "Nom d'usuari",
+    "usernameHint": "nom.cognom",
+    "usernameHelp": "Així et trobaran els altres membres.",
+    "usernameChecking": "Comprovant…",
+    "usernameFree": "@{username} està disponible",
+    "usernameCurrent": "Aquest és el teu nom d'usuari actual",
+    "usernameTaken": "Aquest nom d'usuari ja està agafat.",
+    "usernameInvalid": "De 3 a 30 caràcters: lletres, xifres, «.» i «_», sense començar ni acabar amb un signe.",
+    "usernameReserved": "Aquest nom d'usuari està reservat.",
+    "usernameSaved": "Nom d'usuari desat: @{username}",
+    "deleteAccount": {
+      "button": "Elimina el meu compte",
+      "title": "Elimina el meu compte",
+      "intro": "Això és definitiu. S'esborrarà el teu compte i tot el que hi està lligat:",
+      "itemProfile": "el teu perfil, la foto, el nom d'usuari i la contrasenya",
+      "itemReports": "tots els teus informes, elements i objectius",
+      "itemAuthorities": "els teus guies espirituals i les sol·licituds que has rebut",
+      "itemEvents": "les teves inscripcions a esdeveniments",
+      "itemPrayer": "les teves llistes d'oració, retirs i temes d'importunitat",
+      "kept": "Els esdeveniments, notícies, fotos i temes d'oració que has publicat com a administrador es queden per a la comunitat, sense el teu nom.",
+      "passwordHelp": "Per confirmar que ets tu.",
+      "confirm": "Elimina definitivament",
+      "done": "El teu compte s'ha eliminat. Que Déu et beneeixi!",
+      "wrongPassword": "Contrasenya incorrecta.",
+      "lastSuperadmin": "Ets l'únic superadministrador: dona aquest rol a algú altre abans d'eliminar el teu compte.",
+      "socialHelp": "El teu compte inicia sessió amb Google o Apple: això confirma l'eliminació, sense contrasenya.",
+      "socialMissing": "Torna a iniciar sessió amb Google o Apple i torna-ho a provar."
+    }
+  },
+  "admin": {
+    "title": "Equip i rols",
+    "intro": "Els administradors gestionen el que comparteix tota la comunitat. Només un superadministrador dona o retira un rol.",
+    "roleUser": "Membre",
+    "roleAdmin": "Administrador",
+    "roleSuperadmin": "Superadministrador",
+    "giveRole": "Dona un rol",
+    "you": "tu",
+    "roleFor": "Rol de @{username}",
+    "roleChanged": "@{username}: {role}",
+    "memberUsername": "Nom d'usuari del membre",
+    "empty": "Encara no hi ha cap administrador."
+  },
+  "hymns": {
+    "searchHint": "Número, títol o paraules",
+    "openNumber": "Ves a un número",
+    "tabs": {
+      "all": "Tots",
+      "favorites": "Preferits",
+      "recent": "Recents"
+    },
+    "chooseBook": "Tria el cançoner",
+    "count(plural, param=n)": {
+      "one": "{n} cant",
+      "other": "{n} cants"
+    },
+    "number": "Núm. {number}",
+    "emptyFavorites": "Toca l'estrella d'un cant per trobar-lo aquí.",
+    "emptyRecent": "Els cants que obris apareixeran aquí.",
+    "noResult": "Cap cant coincideix amb «{query}».",
+    "otherBooks": "En els altres cançoners",
+    "upToDate": "Els cançoners estan al dia.",
+    "updated": "Els cançoners s'han actualitzat.",
+    "chorus": "Tornada",
+    "chorusNumber": "Tornada {label}",
+    "verse": "Estrofa {label}",
+    "times": "×{n}",
+    "loadFailed": "No s'han pogut obrir els cançoners.",
+    "reader": {
+      "smaller": "Text més petit",
+      "larger": "Text més gran",
+      "display": "Visualització",
+      "textSize": "Mida del text",
+      "typeface": "Tipus de lletra",
+      "typefaceAuto": "Auto",
+      "typefaceSans": "Moderna",
+      "typefaceSerif": "Clàssica",
+      "typefaceAutoHelp": "Clàssica quan el text és gran",
+      "background": "Fons",
+      "themeAuto": "Auto",
+      "themeLight": "Clar",
+      "themeSepia": "Sèpia",
+      "themeDark": "Fosc",
+      "repeatChorus": "Repeteix la tornada després de cada estrofa",
+      "keepScreenOn": "Mantén la pantalla encesa",
+      "addFavorite": "Afegeix als preferits",
+      "removeFavorite": "Treu dels preferits",
+      "favoriteAdded": "Afegit als preferits",
+      "favoriteRemoved": "Tret dels preferits",
+      "more": "Més opcions",
+      "copy": "Copia la lletra",
+      "copied": "Lletra copiada",
+      "project": "Mode de projecció",
+      "pinchHint": "Pessiga la pantalla per fer el text més gran o més petit.",
+      "notFound": "Aquest cant ja no és al cançoner.",
+      "share": "Comparteix la lletra",
+      "shareLines": "Comparteix un fragment",
+      "themeBook": "Llibre",
+      "previous": "Cant anterior",
+      "next": "Cant següent"
+    },
+    "projection": {
+      "exit": "Surt del mode de projecció",
+      "previous": "Estrofa anterior",
+      "next": "Estrofa següent",
+      "position": "{current} / {total}",
+      "hint": "Toca a la dreta per continuar, a l'esquerra per tornar enrere."
+    },
+    "pad": {
+      "title": "Ves al cant",
+      "open": "Obre",
+      "erase": "Esborra",
+      "notFound": "No hi ha cap cant núm. {number} en aquest cançoner",
+      "placeholder": "Escriu un número"
+    },
+    "changeBook": "Canvia de cançoner",
+    "random": "A l'atzar",
+    "lyrics": {
+      "hint": "Toca una línia per afegir-la",
+      "chosen(plural, param=n)": {
+        "one": "{n} línia triada",
+        "other": "{n} línies triades"
+      },
+      "share": "Comparteix",
+      "clear": "Esborra la selecció",
+      "image": "Imatge",
+      "text": "Text",
+      "color": "Color de la targeta",
+      "save": "Desa",
+      "saved": "Imatge desada a les teves fotos",
+      "saveDenied": "Permet l'accés a les teves fotos per desar la imatge.",
+      "saveFailed": "No s'ha pogut desar la imatge.",
+      "shareImage": "Comparteix la imatge",
+      "shareText": "Comparteix el text",
+      "copy": "Copia",
+      "reference": "— Cant {number}, {title}"
+    }
+  },
+  "comingSoon": {
+    "badge": "Aviat",
+    "backHome": "Torna a l'inici"
+  },
+  "events": {
+    "title": "Esdeveniments",
+    "featured": "Destacat",
+    "upcoming": "Propers",
+    "past": "Edicions passades",
+    "emptyTitle": "Cap esdeveniment proper",
+    "emptyText": "Les conferències i trobades de tota la comunitat apareixeran aquí, amb el seu programa.",
+    "manage": "Gestiona els esdeveniments",
+    "next": "Proper esdeveniment",
+    "seeAll": "Tots els esdeveniments",
+    "homeText": "Les trobades de la comunitat, el seu programa i les notícies.",
+    "today": "Avui",
+    "tomorrow": "Demà",
+    "inDays(plural, param=n)": {
+      "one": "D'aquí a {n} dia",
+      "other": "D'aquí a {n} dies"
+    },
+    "daysLeft(plural, param=n)": {
+      "one": "{n} dia",
+      "other": "{n} dies"
+    },
+    "onNow": "En curs",
+    "over": "Acabat",
+    "cancelled": "Cancel·lat",
+    "draft": "Esborrany",
+    "registered": "Inscrit",
+    "stateOpen": "Inscripcions obertes",
+    "stateClosed": "Inscripcions tancades",
+    "stateFull": "Complet",
+    "registrations(plural, param=n)": {
+      "zero": "Sigues el primer a inscriure't",
+      "one": "{count} inscrit",
+      "other": "{count} inscrits"
+    },
+    "people(plural, param=n)": {
+      "one": "{count} persona",
+      "other": "{count} persones"
+    },
+    "placesLeft(plural, param=n)": {
+      "zero": "cap plaça lliure",
+      "one": "{count} plaça lliure",
+      "other": "{count} places lliures"
+    },
+    "oneDay": "Del {start} al {end}",
+    "severalDays": "Comença el {startDay} a les {start}, acaba el {endDay} a les {end}",
+    "venueTime": "Hora de {place}",
+    "addToCalendar": "Afegeix al calendari",
+    "share": "Comparteix",
+    "directions": "Com arribar-hi",
+    "viewPoster": "Mostra el cartell",
+    "tabs": {
+      "program": "Programa",
+      "news": "Notícies",
+      "info": "Informació",
+      "photos": "Fotos"
+    },
+    "noProgram": "El programa es publicarà aviat.",
+    "noNews": "Encara no hi ha notícies d'aquest esdeveniment.",
+    "pinned": "Fixat",
+    "now": "Ara mateix",
+    "hymn": "Cant {number}",
+    "about": "Presentació",
+    "fees": "Preus",
+    "deadline": "Inscripcions fins al {date}",
+    "contact": "Contacte",
+    "call": "Truca a {name}",
+    "otherEditions": "Altres edicions",
+    "cancelledBanner": "Aquest esdeveniment s'ha cancel·lat.",
+    "calendarFailed": "No s'ha pogut obrir el calendari del telèfon.",
+    "linkFailed": "No s'ha pogut obrir aquest enllaç.",
+    "shareText": "{title}\n{dates} · {place}\nInscriu-te a l'app CMFI Connect.",
+    "full": "Ja no queda cap plaça per a aquest esdeveniment.",
+    "closed": "Les inscripcions a aquest esdeveniment estan tancades.",
+    "register": {
+      "cta": "Hi vinc",
+      "title": "Hi vinc",
+      "people": "Quants sereu?",
+      "peopleHint": "Tu inclòs, amb la teva família o grup.",
+      "less": "Una persona menys",
+      "more": "Una persona més",
+      "lodging": "Necessito allotjament",
+      "lodgingHint": "Els organitzadors preparen els llits.",
+      "departure": "Ciutat de sortida",
+      "departureHint": "Ex. Douala",
+      "confirm": "Confirma la meva inscripció",
+      "update": "Actualitza",
+      "cancel": "Cancel·la la meva inscripció",
+      "done": "Fet, ja estàs inscrit! Te'ho recordarem el dia abans.",
+      "updated": "La teva inscripció està al dia.",
+      "cancelled": "La teva inscripció s'ha cancel·lat.",
+      "edit": "Canvia",
+      "youAre": "Estàs inscrit",
+      "cancelTitle": "Vols cancel·lar la teva inscripció?",
+      "cancelText": "La teva plaça passarà a una altra persona.",
+      "keep": "Mantén la meva plaça",
+      "lodgingShort": "allotjament",
+      "youAreHint": "T'esperem!"
+    },
+    "reminder": {
+      "channel": "Recordatoris d'esdeveniments",
+      "tomorrow": "Demà: {title}",
+      "soon": "D'aquí a 1 h: {title}"
+    },
+    "admin": {
+      "title": "Gestiona els esdeveniments",
+      "create": "Crea un esdeveniment",
+      "edit": "Edita l'esdeveniment",
+      "empty": "Encara no hi ha cap esdeveniment. Crea'n el primer!",
+      "poster": "Cartell",
+      "posterAdd": "Tria un cartell",
+      "posterChange": "Canvia el cartell",
+      "posterRemove": "Treu el cartell",
+      "posterHint": "Es recomana vertical 4:5 (1080 × 1350), JPEG o PNG.",
+      "uploading": "Enviant la imatge…",
+      "general": "L'esdeveniment",
+      "titleField": "Títol",
+      "titleHint": "Ex. Conferència anual 2026",
+      "titleRequired": "Posa un títol a l'esdeveniment.",
+      "theme": "Tema",
+      "themeHint": "Ex. Caminar en l'Esperit",
+      "verse": "Vers del tema",
+      "description": "Presentació",
+      "when": "Dates",
+      "starts": "Inici",
+      "ends": "Final",
+      "endsBeforeStart": "El final ha de ser posterior a l'inici.",
+      "timeZone": "Hores del lloc ({zone}).",
+      "where": "Lloc",
+      "venue": "Lloc",
+      "venueHint": "Ex. Centre de conferències de Mvolyé",
+      "address": "Adreça",
+      "city": "Ciutat",
+      "country": "País",
+      "mapsUrl": "Enllaç de Google Maps",
+      "registration": "Inscripció",
+      "registrationOpen": "Inscripcions obertes",
+      "deadline": "Data límit",
+      "noDeadline": "Sense data límit",
+      "capacity": "Places",
+      "capacityHint": "Buit: sense límit",
+      "asksLodging": "Pregunta qui necessita allotjament",
+      "asksDeparture": "Pregunta la ciutat de sortida",
+      "fees": "Preus",
+      "feesHint": "Ex. Entrada gratuïta. Àpats: 2.000 FCFA al dia.",
+      "contact": "Contacte",
+      "contactName": "Nom del contacte",
+      "contactPhone": "Telèfon del contacte",
+      "visibility": "Visibilitat",
+      "statusDraft": "Esborrany",
+      "statusDraftHint": "Només els administradors el veuen",
+      "statusPublished": "Publicat",
+      "statusPublishedHint": "Tota la comunitat el veu",
+      "statusCancelled": "Cancel·lat",
+      "statusCancelledHint": "Es mostra com a cancel·lat, sense inscripcions",
+      "saved": "Esdeveniment desat.",
+      "menu": "Gestiona",
+      "program": "Programa",
+      "registrants": "Inscrits",
+      "post": "Publica una notícia",
+      "photos": "Afegeix fotos",
+      "nextEdition": "Prepara la propera edició",
+      "delete": "Elimina l'esdeveniment",
+      "deleteTitle": "Vols eliminar aquest esdeveniment?",
+      "deleteText": "També se n'eliminaran les inscripcions, les notícies i les fotos.",
+      "deleteConfirm": "Elimina",
+      "deleted": "Esdeveniment eliminat.",
+      "nextEditionTitle": "Vols preparar la propera edició?",
+      "nextEditionText": "Es crea un esborrany un any més tard, amb el mateix lloc i programa. Ho podràs ajustar tot abans de publicar-lo.",
+      "nextEditionConfirm": "Prepara",
+      "nextEditionDone": "La propera edició està preparada com a esborrany.",
+      "programEmpty": "Afegeix els moments de l'esdeveniment: acollida, cultes, ensenyaments, nit d'oració…",
+      "addSession": "Afegeix un moment",
+      "editSession": "Edita aquest moment",
+      "sessionTitle": "Títol",
+      "sessionTitleHint": "Ex. Culte d'obertura",
+      "speaker": "Ponent",
+      "place": "Sala",
+      "day": "Dia",
+      "from": "Des de",
+      "to": "Fins a",
+      "hymns": "Cants",
+      "hymnsHint": "Números, ex. 12, 45",
+      "removeSession": "Elimina",
+      "saveProgram": "Desa el programa",
+      "programSaved": "Programa desat.",
+      "registrantsEmpty": "Encara no s'ha inscrit ningú.",
+      "totalRegistrations": "Inscripcions",
+      "totalPeople": "Persones",
+      "totalLodging": "A allotjar",
+      "byCity": "Per ciutat de sortida",
+      "list": "Llista",
+      "exportCsv": "Exporta la llista (CSV)",
+      "csvHeader": "Nom,Nom d'usuari,Telèfon,Església,Assemblea,Persones,Allotjament,Ciutat de sortida,Inscrit el",
+      "yes": "sí",
+      "no": "no",
+      "postBody": "Missatge",
+      "postBodyHint": "Ex. Les inscripcions són obertes!",
+      "postImage": "Afegeix una imatge",
+      "postPinned": "Fixa a dalt",
+      "postSend": "Publica",
+      "postDone": "Notícia publicada.",
+      "postDelete": "Elimina aquesta notícia",
+      "postDeleted": "Notícia eliminada.",
+      "photosAdded(plural, param=n)": {
+        "one": "{n} foto afegida.",
+        "other": "{n} fotos afegides."
+      },
+      "photosSending": "Enviant les fotos ({done}/{total})…",
+      "photoDelete": "Elimina aquesta foto",
+      "photoDeleted": "Foto eliminada.",
+      "confirmDelete": "Elimina",
+      "price": "Preu per persona (FCFA)",
+      "priceHint": "Buit: gratuït. Es paga amb mobile money en inscriure's."
+    },
+    "upcomingCount(plural, param=n)": {
+      "one": "{n} esdeveniment proper",
+      "other": "{n} esdeveniments propers"
+    },
+    "slide": "Esdeveniment {current} de {total}",
+    "pay": {
+      "title": "Pagament amb mobile money",
+      "perPerson": "{price} per persona",
+      "total": "Total a pagar",
+      "phone": "Número de mobile money",
+      "phoneHint": "+237 6 70 00 00 00",
+      "phoneHelp": "Amb el prefix del país. La sol·licitud de pagament arriba a aquest telèfon.",
+      "operator": "Operador",
+      "pay": "Paga {amount}",
+      "waitingTitle": "Confirma al teu telèfon",
+      "waitingText": "Una sol·licitud de {amount} arriba al teu telèfon. Introdueix el PIN de mobile money per aprovar-la.",
+      "waitingSlow": "Encara esperant. La teva inscripció es confirmarà tan bon punt arribi el pagament, encara que tanquis aquesta finestra.",
+      "close": "Tanca",
+      "retry": "Torna-ho a provar",
+      "done": "Pagament rebut: ja estàs inscrit!",
+      "failedTitle": "El pagament no s'ha pogut fer",
+      "paidNote": "Inscripció pagada. Per cancel·lar-la, contacta amb els organitzadors: et reemborsaran.",
+      "peopleLocked": "El nombre de persones pagades ja no es pot canviar.",
+      "failures": {
+        "insufficientBalance": "Aquest compte de mobile money no té prou saldo.",
+        "payerNotFound": "Aquest número no té cap compte de mobile money amb aquest operador.",
+        "limitReached": "Aquest compte de mobile money ha arribat al seu límit.",
+        "notApproved": "El pagament no s'ha aprovat: PIN no introduït o rebutjat.",
+        "unavailable": "L'operador no està disponible ara mateix. Torna-ho a provar més tard.",
+        "generic": "El pagament ha fallat. Torna-ho a provar o fes servir un altre número.",
+        "sandbox": "En mode de prova només s'accepten números de prova: fes servir 6 53 45 67 89, per exemple."
+      },
+      "later": "Pagaré més tard",
+      "toPay": "A pagar: {amount}",
+      "payNow": "Paga",
+      "unavailable": "El pagament amb mobile money encara no està disponible: inscriu-te ara, pots pagar més tard.",
+      "laterDone": "Ja estàs inscrit! Recorda pagar {amount} abans de l'esdeveniment.",
+      "paidShort": "pagat",
+      "how": "Com vols pagar?",
+      "methodMobile": "Mobile Money",
+      "methodCard": "Targeta bancària",
+      "cardNote": "Pagues en una pàgina de pagament segura (Visa, Mastercard).",
+      "payCard": "Paga {amount} amb targeta",
+      "waitingCardTitle": "Acaba el pagament a la pàgina segura",
+      "waitingCardText": "Introdueix la teva targeta a la pàgina de pagament segura. La teva inscripció es confirma aquí tan bon punt arribi el pagament.",
+      "reopen": "Torna a obrir la pàgina de pagament"
+    }
+  },
+  "notifications": {
+    "title": "Notificacions",
+    "channel": "Anuncis de la comunitat",
+    "empty": "Encara no hi ha notificacions",
+    "emptyHint": "Els anuncis de la comunitat arribaran aquí.",
+    "unreadLabel": "No llegit: {title}",
+    "documents(plural, param=n)": {
+      "one": "{n} document PDF",
+      "other": "{n} documents PDF"
+    },
+    "unread(plural, param=n)": {
+      "one": "{n} no llegit",
+      "other": "{n} no llegits"
+    },
+    "image": "Imatge {n}",
+    "document": "Document PDF",
+    "documentSize": "{kb} KB"
+  },
+  "premium": {
+    "name": "CMFI Connect Premium",
+    "pill": "Premium",
+    "subtitle": "Ves més enllà en el teu camí amb Déu i dona suport a l'obra.",
+    "widgetTitle": "El widget de la pantalla d'inici",
+    "widgetText": "L'informe d'avui i els teus objectius a la pantalla d'inici, sense obrir l'app.",
+    "statsTitle": "Els teus objectius durant l'any",
+    "statsText": "El balanç del teu any i com creixen els teus objectius, setmana rere setmana.",
+    "itemsTitle": "Elements il·limitats",
+    "itemsText": "Crea tants elements personals com vulguis al teu informe.",
+    "supportTitle": "Dónes suport a l'obra",
+    "supportText": "El teu suport fa viure l'app i les seves novetats per a tota la comunitat.",
+    "annual": "Anual",
+    "lifetime": "Per a tota la vida",
+    "monthly": "Mensual",
+    "perYear": "{price} / any",
+    "once": "{price} un sol cop",
+    "perMonth": "{price} / mes",
+    "annualPerMonth": "és a dir, {price} al mes",
+    "best": "Millor preu",
+    "trialDays(plural, param=n)": {
+      "one": "Prova gratuïta de {n} dia",
+      "other": "Prova gratuïta de {n} dies"
+    },
+    "trialMonths(plural, param=n)": {
+      "one": "Prova gratuïta de {n} mes",
+      "other": "Prova gratuïta de {n} mesos"
+    },
+    "subscribe": "Subscriu-te",
+    "startTrial": "Comença la prova gratuïta",
+    "restore": "Restaura les compres",
+    "restored": "Premium ha tornat en aquest telèfon",
+    "nothingToRestore": "Cap compra Premium per a aquest compte",
+    "thanks": "Gràcies! Premium està activat.",
+    "failed": "La compra no s'ha pogut fer. Torna-ho a provar d'aquí a una estona.",
+    "pending": "La teva compra està pendent d'aprovació. Premium s'activarà tan bon punt s'accepti.",
+    "renews": "La subscripció es renova automàticament. La pots cancel·lar en qualsevol moment a la configuració del teu compte de {store}.",
+    "terms": "Condicions d'ús",
+    "trialThen": "{trial}, després {price}",
+    "savePercent": "−{percent}",
+    "choose": "Tria el teu pla",
+    "cancelAnytime": "Sense compromís, cancel·la quan vulguis",
+    "restoreShort": "Restaura",
+    "semiannual": "6 mesos",
+    "perSemester": "{price} / 6 mesos",
+    "buyLifetime": "Compra per a tota la vida",
+    "lifetimeNote": "Per a tota la vida: un sol pagament, sense subscripció, res no es renova.",
+    "manage": "Gestiona la meva subscripció",
+    "manageFailed": "No es pot obrir la gestió de la subscripció. Torna-ho a provar més tard.",
+    "unavailable": "Les ofertes no estan disponibles ara mateix.",
+    "privacy": "Privadesa",
+    "activeTitle": "Tens Premium",
+    "activeText": "Gràcies per donar suport a CMFI Connect! El widget, el teu any, el teu balanç, els ensenyaments sense connexió i els elements il·limitats estan oberts.",
+    "staffText": "Premium t'és ofert com a membre de l'equip de CMFI Connect.",
+    "moreSubtitle": "Widget, el teu any, ensenyaments sense connexió, elements il·limitats",
+    "become": "Passa a Premium",
+    "moreActive": "Actiu",
+    "unlock": "Desbloqueja amb Premium",
+    "termsShort": "Condicions",
+    "crown": "Membre Premium",
+    "offlineTitle": "Ensenyaments sense connexió",
+    "offlineText": "Descarrega els missatges i escolta'ls on sigui, fins i tot sense connexió.",
+    "yearTitle": "«El teu any amb Déu»",
+    "yearText": "La història del teu any: la teva fidelitat, el teu temps d'oració, els teus moments destacats, per guardar i compartir.",
+    "freeForAll": "La Bíblia, l'oració, els retirs, l'informe i els cants continuen sent gratuïts per a tothom.",
+    "includes": "Amb Premium",
+    "end": {
+      "channel": "Final de Premium",
+      "weekTitle": "El teu Premium s'acaba aviat",
+      "weekBody": "Queden 7 dies, fins al {date}. Allarga'l per conservar el teu any i el teu widget.",
+      "dayTitle": "El teu Premium s'acaba demà",
+      "dayBody": "Allarga'l ara per no perdre res: el període nou s'afegeix al final.",
+      "renewTitle": "El teu Premium es renova aviat",
+      "renewBody": "El {date}, rebràs una sol·licitud de pagament al telèfon: aprova-la amb el teu PIN per continuar."
+    },
+    "nudge": {
+      "title": "Segueix el teu camí",
+      "text": "El teu any amb Déu, com avancen els teus objectius i el widget de la pantalla d'inici.",
+      "action": "Descobreix Premium",
+      "close": "Amaga"
+    },
+    "preview": "Previsualització dels teus objectius amb Premium",
+    "renewal": {
+      "line": "Renovació automàtica: propera sol·licitud de pagament el {date}, al {phone}.",
+      "stop": "Atura la renovació",
+      "stopTitle": "Vols aturar la renovació?",
+      "stopText": "Ja no s'enviaran més sol·licituds de pagament. Premium continua fins al final del període.",
+      "stopConfirm": "Atura",
+      "stopped": "Renovació automàtica aturada."
+    },
+    "devCancel": "Cancel·la la subscripció (dev)",
+    "devCancelTitle": "Cancel·la la subscripció",
+    "devCancelText": "El Premium comprat a la botiga (Test Store) s'oblida en aquest telèfon, per provar una compra nova. El Premium del web o ofert a l'equip no canvia.",
+    "devCancelDone": "Subscripció cancel·lada (dev)",
+    "exportTitle": "Exporta i importa el teu informe",
+    "exportText": "Per setmana o per mes, en PDF o Excel.",
+    "welcome": {
+      "titleBefore": "Ves més enllà en el teu ",
+      "titleMarked": "camí",
+      "titleAfter": " amb Déu",
+      "freeMonths(plural, param=n)": {
+        "one": "El teu primer mes és gratuït",
+        "other": "Els teus primers {n} mesos són gratuïts"
+      },
+      "freeDays(plural, param=n)": {
+        "one": "El teu primer dia és gratuït",
+        "other": "Els teus primers {n} dies són gratuïts"
+      },
+      "monthsTag(plural, param=n)": {
+        "one": "{n} mes gratuït",
+        "other": "{n} mesos gratuïts"
+      },
+      "daysTag(plural, param=n)": {
+        "one": "{n} dia gratuït",
+        "other": "{n} dies gratuïts"
+      },
+      "monthlyLine": "{price} al mes, sense compromís",
+      "annualLine": "{price} a l'any, només {perMonth} al mes",
+      "subscribeAt": "Subscriu-te · {price}",
+      "later": "Potser més tard",
+      "yearText": "La teva fidelitat i els teus moments destacats, per guardar.",
+      "statsText": "Com creixen, setmana rere setmana.",
+      "offlineText": "Escolta els missatges on sigui.",
+      "supportText": "L'app viu i creix per a tota la comunitat."
+    }
+  },
+  "homeWidget": {
+    "title": "Avui",
+    "done": "Fet",
+    "todo": "Per omplir",
+    "open": "Omple",
+    "locked": "Activa el widget amb Premium",
+    "signedOut": "Inicia sessió a l'app"
+  },
+  "ministry": {
+    "title": "El nostre ministeri",
+    "tagline": "Fins als confins de la terra",
+    "count(plural, param=n)": {
+      "one": "{n} nació",
+      "other": "{n} nacions"
+    },
+    "fromYaounde": "Des de Yaoundé, l'Evangeli va de nació en nació.",
+    "dragHint": "Gira el globus amb el dit, toca una nació.",
+    "globeLabel(plural, param=n)": {
+      "one": "Globus: {n} nació on l'obra és present. La llista de sota la mostra.",
+      "other": "Globus: {n} nacions on l'obra és present. La llista de sota les mostra totes."
+    },
+    "voyage": "Viatge",
+    "pause": "Pausa",
+    "previous": "Nació anterior",
+    "next": "Nació següent",
+    "number": "Nació núm. {n}",
+    "since": "Des de {year}",
+    "pray": "Prega",
+    "prayTitle": "Prega per {country}",
+    "prayThanks": "Dona gràcies per l'obra de Déu a {country}.",
+    "prayAssemblies": "Prega per les assemblees de {country} i els seus responsables.",
+    "prayUnreached": "Prega perquè els qui encara no han cregut a {country} trobin Jesús.",
+    "purpose": "El nostre propòsit",
+    "nations": "Les nacions",
+    "search": "Cerca una nació",
+    "none": "Cap nació coincideix",
+    "homeText(plural, param=n)": {
+      "one": "Present en {n} nació",
+      "other": "Present en {n} nacions"
+    },
+    "nationsSubtitle": "El globus i el viatge de nació en nació",
+    "purposeSubtitle": "Els nostres tres objectius",
+    "missionaries": "Els nostres missioners",
+    "missionariesSubtitle": "Els qui el Senyor envia a les nacions",
+    "heroes": "Els nostres herois",
+    "heroesSubtitle": "Els qui amb la seva fe ens inspiren",
+    "founder": "El nostre fundador",
+    "founderSubtitle": "Prof. Zacharias Tanee Fomum",
+    "leader": "El nostre responsable",
+    "leaderSubtitle": "Theodore Andoseh",
+    "missionariesEmpty": "Aviat hi haurà els retrats dels nostres missioners.",
+    "heroesEmpty": "Aviat hi haurà els retrats dels nostres herois.",
+    "personGone": "Aquest retrat ja no està disponible.",
+    "photoOf": "Foto de {name}",
+    "keyDates": "Dates clau",
+    "life": "La seva vida",
+    "story": "La seva història",
+    "goalOf": "EL NOSTRE OBJECTIU · {n}/{total}",
+    "previousGoal": "Objectiu anterior",
+    "nextGoal": "Objectiu següent",
+    "media(map)": {
+      "books": "Llibres",
+      "tracts": "Fulletons",
+      "magazines": "Revistes",
+      "cds": "CD",
+      "dvds": "DVD",
+      "radio": "Ràdio",
+      "tv": "Televisió",
+      "internet": "Internet"
+    },
+    "goals": {
+      "crusade": {
+        "title": "La Croada de l'Evangeli a Cada Criatura",
+        "text": "Predicar l'evangeli a tots els qui viuran en la nostra generació, perquè 10.000 milions de persones sentin l'evangeli predicat en el poder de l'Esperit Sant, fent servir tots els mitjans de comunicació (els nostres llibres, fulletons, revistes, CD, DVD, ràdio, televisió i Internet) de la manera més urgent possible.",
+        "reached": "persones que han sentit l'evangeli"
+      },
+      "disciples": {
+        "title": "Fer deixebles",
+        "text": "Portar 1.000 milions de persones de 250 nacions a conèixer Jesucrist com a Senyor i Salvador, fer-ne deixebles que l'obeeixin en tot, i organitzar-los perquè es reuneixin en 25 milions d'esglésies domèstiques l'any 2065.",
+        "people": "deixebles",
+        "nations": "nacions",
+        "churches": "esglésies domèstiques",
+        "by": "l'any {year}"
+      },
+      "revival": {
+        "title": "Apressar el despertar mundial",
+        "text": "Cooperar amb Déu mitjançant el dejuni i la intercessió pel despertar mundial que esquinçarà els cels, sacsejarà la terra i glorificarà Crist en la nostra generació, per apressar el retorn imminent del nostre Senyor Jesucrist des del cel per trobar la seva Núvia preparada.",
+        "fasting": "Dejuni",
+        "intercession": "Intercessió",
+        "pray": "Prega ara"
+      }
+    },
+    "lives": {
+      "founder": {
+        "name": "Prof. Zacharias Tanee Fomum",
+        "line": "1945 – 2009 · Fundador de CMFI",
+        "facts": [
+          "CMFI fundada",
+          "llibres escrits",
+          "nacions visitades"
+        ],
+        "dates": [
+          "Neix el 20 de juny al Camerun, en una família presbiteriana.",
+          "Entrega la seva vida a Jesucrist el 13 de juny, a través d'un fulletó.",
+          "Es rendeix del tot al Senyor l'1 d'octubre, a Sierra Leone.",
+          "Ple de l'Esperit Sant el 24 d'octubre, després de set dies d'oració.",
+          "Funda CMFI a Yaoundé el 12 de maig.",
+          "La Universitat de Durham li atorga un doctorat en ciències.",
+          "Se'n va amb el Senyor el 14 de març."
+        ],
+        "story": [
+          "Zacharias Tanee Fomum va néixer el 20 de juny de 1945 al Camerun, en una família presbiteriana de Batibo, al nord-oest. Quan encara era escolar, va entregar la seva vida a Jesucrist el 13 de juny de 1956, a través d'un fulletó titulat «Algú va morir per tu».",
+          "Estudiant al Fourah Bay College, a Sierra Leone, es va rendir sense reserves al Senyor i al seu servei l'1 d'octubre de 1966. El 24 d'octubre de 1970, al final de set dies d'oració i dejuni, va ser ple de l'Esperit Sant. Des d'aleshores, l'oració va ser el centre de la seva vida.",
+          "Doctor en química orgànica per la Universitat de Makerere, a Uganda, va ensenyar a la Universitat de Yaoundé, on va arribar a ser catedràtic. Va dirigir un centenar de tesis i memòries, i el 2005 la Universitat de Durham, a la Gran Bretanya, li va atorgar un doctorat en ciències per tota la seva obra.",
+          "El 12 de maig de 1975, a Yaoundé, va fundar Christian Missionary Fellowship International: un moviment per guanyar ànimes, fer deixebles, plantar esglésies i enviar missioners. Va fer més de 700 viatges missioners al Camerun i més de 500 a més de 70 nacions, en sis continents.",
+          "Passava llargues hores sol amb Déu cada dia, va dirigir moltes croades, setges i caminades d'oració, i dejunava sovint. Va escriure més de 150 llibres sobre l'oració, el dejuni, la santedat, el discipulat i la missió, llegits en moltes llengües.",
+          "Amb la seva esposa, Prisca Zei Fomum, ministra dels infants, va tenir set fills, tots implicats en l'obra de l'Evangeli. Junts van viure amb senzillesa, per donar la major part dels seus ingressos a l'Evangeli.",
+          "Se'n va anar amb el Senyor el 14 de març de 2009 i va ser enterrat a Yaoundé el 21 de març. L'obra que va fundar continua entre les nacions."
+        ]
+      },
+      "leader": {
+        "name": "Theodore Andoseh",
+        "line": "Responsable de CMFI des del 2009",
+        "facts": [
+          "esglésies plantades",
+          "anys a Nigèria",
+          "dirigint CMFI"
+        ],
+        "dates": [
+          "Entrega la seva vida a Jesucrist amb la predicació del Prof. Fomum.",
+          "Consagrat bisbe a Yaoundé.",
+          "Enviat com a missioner a Nigèria amb la seva esposa, Adela.",
+          "Assumeix la direcció de CMFI.",
+          "Porta els missatges de la 3a Convenció Mundial als membres de 93 nacions."
+        ],
+        "story": [
+          "Theodore Andoseh va entregar la seva vida a Jesucrist el 1978, escoltant la predicació del Prof. Zacharias Tanee Fomum, que es va convertir en el seu pare espiritual i el va formar com a deixeble.",
+          "Primer va servir al seu costat: com a ajudant de laboratori a la Universitat de Yaoundé, després com a ajudant personal i secretari privat. En aquells anys va publicar el primer fulletó de despertar, «Déu parla a l'home que vol escoltar», i va iniciar la primera cadena d'oració a Yaoundé.",
+          "Com a missioner nacional, va plantar més de cinquanta esglésies al Camerun. Va ser consagrat bisbe a Yaoundé el 1989.",
+          "El 1994 va partir com a missioner a Nigèria amb la seva esposa, Adela. Hi van servir durant catorze anys.",
+          "Des del 2009, quan el Prof. Fomum se'n va anar amb el Senyor, dirigeix CMFI entre les nacions. El desembre de 2019, a Koume, prop de Bertoua, va portar els missatges de la tercera Convenció Mundial als membres de 93 nacions. També és autor de diversos llibres sobre el servei a Déu i l'edificació de l'Església."
+        ]
+      }
+    }
+  },
+  "prayer": {
+    "presence": {
+      "anyToday(plural, param=n)": {
+        "one": "{n} germà o germana ja ha pregat avui",
+        "other": "{n} germans i germanes ja han pregat avui"
+      },
+      "today(plural, param=n)": {
+        "one": "{n} germà o germana ja ha pregat aquest retir avui",
+        "other": "{n} germans i germanes ja han pregat aquest retir avui"
+      },
+      "reminder(plural, param=n)": {
+        "one": "Cada dia, uns {n} germà o germana preguen {when}.",
+        "other": "Cada dia, uns {n} germans i germanes preguen {when}."
+      },
+      "when(map)": {
+        "morning": "al matí",
+        "noon": "al migdia",
+        "evening": "al vespre",
+        "night": "a la nit"
+      }
+    },
+    "moments(map)": {
+      "morning": "Matí",
+      "noon": "Migdia",
+      "evening": "Vespre",
+      "night": "Nit"
+    },
+    "retreatOf(map)": {
+      "morning": "Retir del matí",
+      "noon": "Retir del migdia",
+      "evening": "Retir del vespre",
+      "night": "Retir de la nit"
+    },
+    "hero": {
+      "now": "{retreat} · ara",
+      "title": "15 minuts\namb el Senyor",
+      "preview(map)": {
+        "morning": "Dona gràcies, consagra el teu dia, la teva feina, la teva família…",
+        "noon": "La teva assemblea, els teus responsables, 5 persones de la teva llista, les nacions…",
+        "evening": "La teva vida d'oració, el teu ministeri, els teus col·laboradors…",
+        "night": "Els malalts, l'Evangeli entre les nacions, protecció per a la nit…"
+      },
+      "meta": "15 punts · 1 min cadascun",
+      "start": "Comença",
+      "allDone": "Els 4 retirs del dia estan fets. Que Déu respongui!",
+      "doneNow": "{retreat} fet. Següent: {next}"
+    },
+    "today": {
+      "toPray": "Per pregar",
+      "week(plural, param=n)": {
+        "zero": "Cap retir aquesta setmana",
+        "one": "{n} retir aquesta setmana",
+        "other": "{n} retirs aquesta setmana"
+      }
+    },
+    "routine": {
+      "title": "La teva rutina diària",
+      "count": "{done} de 4",
+      "days(plural, param=n)": {
+        "one": "{n} dia de 7",
+        "other": "{n} dies de 7"
+      },
+      "week": "{time} aquesta setmana",
+      "done": "Fet · 15 min",
+      "now": "Ara · 15 min",
+      "next": "Després · 15 min",
+      "reminder": "Recordatori a les {time}",
+      "later(map)": {
+        "morning": "Al matí · 15 min",
+        "noon": "Al migdia · 15 min",
+        "evening": "Al vespre · 15 min",
+        "night": "A la nit · 15 min"
+      }
+    },
+    "together": "Preguem junts",
+    "reminders": {
+      "title": "Recordatoris dels retirs",
+      "intro": "Un recordatori a l'hora de cada retir, només si encara no està fet.",
+      "off": "Desactivat",
+      "channel": "Retirs d'oració",
+      "body": "15 minuts amb el Senyor."
+    },
+    "retreat": {
+      "title": "Retirs de 15 minuts",
+      "hours(map)": {
+        "morning": "Quan et lleves",
+        "noon": "Entre les 12 i les 14 h",
+        "evening": "A la tarda",
+        "night": "Abans d'anar a dormir"
+      },
+      "reminderAt": "recordatori a les {time}",
+      "intro": "15 punts, un minut cadascun, amb música suau si vols.",
+      "done": "Fet avui",
+      "start": "Comença · 15 min",
+      "selfPaced": "Llegeix al meu ritme, sense cronòmetre",
+      "hints": {
+        "assembly": "La teva assemblea: {name}",
+        "assemblyMissing": "Afegeix la teva assemblea al teu perfil",
+        "authorities": "Els teus guies: {names}",
+        "authoritiesMissing": "Afegeix els teus guies espirituals a Més",
+        "list": "Les meves llistes · {list}",
+        "listEmpty": "La teva llista «{list}» està buida: afegeix-hi noms",
+        "nation": "Avui: {name}",
+        "myCountry": "El teu país: {name}",
+        "hymn": "Obre els cants"
+      }
+    },
+    "session": {
+      "point": "Punt {n} de 15",
+      "remaining": "restants",
+      "paused": "en pausa",
+      "inYourList": "A la teva llista · {list}",
+      "tomorrow": "Demà, els següents.",
+      "footer": "La pantalla es queda encesa · un minut per punt",
+      "previous": "Punt anterior",
+      "next": "Punt següent",
+      "pause": "Pausa",
+      "resume": "Reprèn",
+      "finish": "Acaba el retir",
+      "quitTitle": "Vols aturar el retir?",
+      "quitText": "No es comptarà al teu dia.",
+      "quit": "Atura",
+      "keepPraying": "Continua pregant",
+      "voiceOff": "Llegeix en veu alta",
+      "voiceOn": "Lectura en veu alta",
+      "musicOff": "Música de fons",
+      "musicOn": "Música de fons activada"
+    },
+    "done": {
+      "title": "{retreat} acabat",
+      "text": "15 minuts amb el Senyor.\nEll ha escoltat cadascuna de les teves oracions.",
+      "report": "Afegit al teu informe",
+      "reportDetail": "Només oració: +{added} min · {total} min avui",
+      "undo": "Desfés",
+      "undone": "Retir tret del teu dia.",
+      "today": "Avui",
+      "count(plural, param=n)": {
+        "one": "{n} retir de 4",
+        "other": "{n} retirs de 4"
+      },
+      "verse": "«Pregueu sense parar.»",
+      "reference": "1 Tessalonicencs 5:17",
+      "finish": "Acaba",
+      "hymn": "Canta un cant"
+    },
+    "topics": {
+      "title": "Temes de la comunitat",
+      "all": "Mostra-ho tot",
+      "empty": "Cap tema de moment. Els responsables publicaran aquí els propers.",
+      "categories(map)": {
+        "church": "Església",
+        "nations": "Nacions",
+        "sick": "Els malalts",
+        "event": "Esdeveniment",
+        "fasting": "Dejuni",
+        "other": "Tema"
+      },
+      "until": "fins al {date}",
+      "archive": "Temes passats",
+      "archiveEmpty": "Cap tema passat.",
+      "current": "De moment",
+      "documentSize": "{kb} KB",
+      "download": "Descarrega el PDF",
+      "noDocument": "Sense PDF",
+      "openDocument": "Obre el PDF"
+    },
+    "lists": {
+      "title": "Les meves llistes d'oració",
+      "private": "Només per a tu",
+      "names(map)": {
+        "unbelievers": "Encara sense creure",
+        "believers": "Creients",
+        "backsliders": "Allunyats",
+        "coworkers": "Col·laboradors"
+      },
+      "uses(map)": {
+        "unbelievers": "El retir del migdia prega cada dia per 10 persones d'aquesta llista (5 + 5), per torns.",
+        "believers": "El retir del migdia prega cada dia per 5 persones d'aquesta llista, per torns.",
+        "backsliders": "El retir del migdia prega cada dia per 5 persones d'aquesta llista, per torns.",
+        "coworkers": "El retir del vespre prega cada dia per 10 dels teus col·laboradors (5 + 5), per torns."
+      },
+      "privateNote": "Només tu la pots veure.",
+      "count(plural, param=n)": {
+        "zero": "Ningú",
+        "one": "{n} persona",
+        "other": "{n} persones"
+      },
+      "empty": "Encara ningú. Afegeix les persones per qui pregues.",
+      "add": "Afegeix una persona",
+      "prayedToday": "Avui",
+      "next": "Properament",
+      "answeredTitle(map)": {
+        "unbelievers": "Han cregut en el Senyor",
+        "believers": "Oracions respostes",
+        "backsliders": "Han tornat al Senyor",
+        "coworkers": "Oracions respostes"
+      },
+      "answeredOn": {
+        "unbelievers": "Va creure en el Senyor el {date}",
+        "believers": "Resposta el {date}",
+        "backsliders": "Va tornar el {date}",
+        "coworkers": "Resposta el {date}"
+      },
+      "markAnswered(map)": {
+        "unbelievers": "Ha cregut en el Senyor!",
+        "believers": "Oració resposta",
+        "backsliders": "Ha tornat al Senyor!",
+        "coworkers": "Oració resposta"
+      },
+      "answeredToast": "Glòria a Déu!",
+      "putBack": "Torna a la llista",
+      "answeredBanner(plural, param=n)": {
+        "one": "{n} oració resposta aquest mes",
+        "other": "{n} oracions respostes aquest mes"
+      },
+      "lastAnswered": "{name}: {what}",
+      "sheet": {
+        "addTitle": "Afegeix una persona",
+        "editTitle": "Edita",
+        "name": "Nom",
+        "namePlaceholder": "Pau M.",
+        "note": "Nota",
+        "notePlaceholder": "Company de feina, veí, cosí…",
+        "list": "Llista",
+        "save": "Desa",
+        "remove": "Treu de la llista",
+        "removeTitle": "Vols treure {name}?",
+        "removeText": "Ja no pregaràs per aquesta persona en els teus retirs."
+      },
+      "addShort": "Afegeix"
+    },
+    "importunity": {
+      "title": "Temes d'importunitat",
+      "newTopic": "Tema nou",
+      "intro": "Un tema que portes davant el Senyor sense cansar-te, fins que arribi la resposta. Fixa un nombre de proclamacions i convida els teus germans i germanes a pregar amb tu.",
+      "invitedBy": "{name} et convida a pregar",
+      "join": "Pregaré amb vosaltres",
+      "decline": "Ara no",
+      "joined": "Ara pregues per aquest tema.",
+      "progress": "{total} de {goal}",
+      "total(plural, param=n)": {
+        "one": "{count} proclamació",
+        "other": "{count} proclamacions"
+      },
+      "reached": "Objectiu assolit!",
+      "closed": "Tancat",
+      "participants(plural, param=n)": {
+        "one": "{n} prega",
+        "other": "{n} preguen"
+      },
+      "mine": "Tu: {n}",
+      "tapHint": "Toca a cada proclamació",
+      "addMany": "Fixa-ho manualment",
+      "addManyTitle": "Quantes proclamacions has fet?",
+      "addManyLabel": "Les meves proclamacions",
+      "add": "Afegeix",
+      "pending(plural, param=n)": {
+        "one": "{n} pendent d'enviar",
+        "other": "{n} pendents d'enviar"
+      },
+      "invite": "Convida",
+      "members": "Pregant",
+      "waiting(plural, param=n)": {
+        "one": "{n} invitació pendent",
+        "other": "{n} invitacions pendents"
+      },
+      "edit": "Edita",
+      "close": "Tanca el tema",
+      "reopen": "Reobre el tema",
+      "delete": "Elimina el tema",
+      "deleteTitle": "Vols eliminar aquest tema?",
+      "deleteText": "Desapareix per a tots els qui preguen amb tu.",
+      "leave": "Surt d'aquest tema",
+      "leaveTitle": "Vols sortir d'aquest tema?",
+      "leaveText": "Les teves proclamacions es queden al total.",
+      "form": {
+        "newTitle": "Nou tema d'importunitat",
+        "editTitle": "Edita el tema",
+        "subject": "Tema",
+        "subjectPlaceholder": "Senyor, salva en Pau",
+        "description": "Detalls",
+        "descriptionPlaceholder": "Per a qui, per què…",
+        "goal": "Objectiu",
+        "goalHint": "El nombre de proclamacions que voleu assolir junts. Deixa-ho buit per comptar sense objectiu.",
+        "goalPlaceholder": "10.000",
+        "create": "Crea",
+        "save": "Desa"
+      },
+      "inviteSheet": {
+        "title": "Convida a pregar",
+        "family": "La meva família espiritual",
+        "familyText(plural, param=n)": {
+          "one": "{name} i els seus deixebles: {n} persona",
+          "other": "{name} i els seus deixebles: {n} persones"
+        },
+        "familyMissing": "Vincula el teu mentor de discipulat a Els meus guies espirituals per convidar la teva família espiritual.",
+        "byUsername": "Per nom d'usuari",
+        "usernameLabel": "Nom d'usuari",
+        "addUsername": "Afegeix",
+        "send": "Envia les invitacions",
+        "sent(plural, param=n)": {
+          "zero": "Ja havien estat convidats.",
+          "one": "{n} invitació enviada",
+          "other": "{n} invitacions enviades"
+        }
+      },
+      "eyebrow": "Tema d'importunitat",
+      "proclaim": "Proclama",
+      "timer": "Cronometra la meva oració",
+      "timeLabel": "Temps d'oració per a aquest tema",
+      "mineTime": "Tu: {n} · {time} d'oració",
+      "timerNote": "El temps s'afegeix a «Oració personal» al teu informe.",
+      "minusOne": "Treu una proclamació",
+      "set": "Desa"
+    },
+    "free": {
+      "title": "Oració personal",
+      "text": "Sense retir: el teu temps compta a «Oració personal».",
+      "start": "Cronometra",
+      "running": "Oració personal en curs"
+    }
+  },
+  "sending": {
+    "title": "Envia als meus guies",
+    "moreOff": "Desactivat",
+    "intro": "A l'hora triada, CMFI Connect et prepara l'informe del període. Només l'has d'enviar als teus guies espirituals.",
+    "enabled": "Prepara-me'l regularment",
+    "rhythm": "Ritme",
+    "weekly": "Cada setmana",
+    "biweekly": "Cada 2 setmanes",
+    "monthly": "Cada mes",
+    "day": "Dia",
+    "monthlyDay": "L'1 de cada mes, pel mes que acaba d'acabar",
+    "time": "Hora",
+    "recipients": "Destinataris",
+    "noAuthorities": "Primer afegeix els teus guies espirituals.",
+    "addAuthorities": "Afegeix els meus guies",
+    "viaWhatsApp": "Per WhatsApp",
+    "viaEmail": "Per correu electrònic",
+    "viaBoth": "Per WhatsApp o correu electrònic",
+    "viaShare": "Compartint",
+    "next": "Proper: {date}",
+    "prepareNow": "Prepara ara",
+    "history": "Últims enviats",
+    "notificationTitle": "El teu informe està a punt",
+    "notificationBody": "Envia'l als teus guies amb un sol toc.",
+    "channel": "Enviament de l'informe",
+    "readyTitle": "El teu informe està a punt",
+    "preview": "Previsualització del missatge",
+    "greeting": "Hola, {name},",
+    "whatsApp": "WhatsApp",
+    "email": "Correu electrònic",
+    "sharePdf": "Comparteix el PDF",
+    "shareText": "Comparteix el text",
+    "sent": "Enviat",
+    "shared": "Compartit",
+    "noRecipients": "Tria els destinataris a la configuració o comparteix el PDF.",
+    "settings": "Configuració",
+    "permissionDenied": "Permet les notificacions per rebre l'avís a l'hora justa.",
+    "inApp": "Envia a l'app",
+    "viaApp": "A l'app",
+    "inAppSent": "Enviat a {name} a l'app",
+    "inAppUnavailable": "{name} no el pot rebre a l'app per ara.",
+    "inAppHistory": "Enviat a l'app",
+    "replied": "Respost",
+    "seen": "Llegit",
+    "formerAuthority": "Antic guia",
+    "theirReply": "«{text}»"
+  },
+  "streak": {
+    "title(plural, param=n)": {
+      "one": "{n} dia seguit!",
+      "other": "{n} dies seguits!"
+    },
+    "cardDays(plural, param=n)": {
+      "one": "dia amb Déu",
+      "other": "dies amb Déu"
+    },
+    "lines": {
+      "week": "Una setmana sencera amb el Senyor, dia rere dia. Molt bé, continua!",
+      "month": "Un mes de fidelitat! El que sembres cada dia dona fruit.",
+      "hundred": "Cent dies amb Déu! La teva perseverança és un bell testimoni.",
+      "year": "Un any sencer amb Déu! Glòria a Ell per la teva fidelitat."
+    },
+    "share": "Comparteix",
+    "close": "Continua"
+  },
+  "shortcuts": {
+    "today": "Omple el meu informe",
+    "hymns": "Cants",
+    "retreat": "Retir del moment"
+  },
+  "blocking": {
+    "report": "Denuncia",
+    "block": "Bloqueja {name}",
+    "blockTitle": "Vols bloquejar {name}?",
+    "blockText": "Ja no rebràs invitacions de {name}. Aquesta invitació s'elimina.",
+    "blockAction": "Bloqueja",
+    "blocked": "{name} ja no et pot convidar.",
+    "reportTitle": "Denuncia aquesta invitació",
+    "reportText": "Digues-nos què passa: els responsables de la comunitat ho miraran.",
+    "reasons": {
+      "spam": "No desitjat",
+      "offensive": "Contingut impactant o ofensiu",
+      "other": "Altres"
+    },
+    "comment": "Comentari",
+    "commentHint": "El que han de saber els responsables",
+    "send": "Envia la denúncia",
+    "reported": "Gràcies, els responsables ho miraran.",
+    "listTitle": "Membres bloquejats",
+    "intro": "Les seves invitacions a pregar ja no t'arriben.",
+    "empty": "No has bloquejat ningú.",
+    "unblock": "Desbloqueja",
+    "unblocked": "{name} et pot tornar a convidar."
+  },
+  "verses": {
+    "title": "Vers del dia",
+    "share": "Comparteix el vers",
+    "shareImage": "Comparteix la imatge",
+    "shareText": "Comparteix el text",
+    "background": "Fons",
+    "photos": "Imatges",
+    "colors": "Colors",
+    "photoN": "Imatge {n}",
+    "colorN": "Color {n}",
+    "ownPhoto": "La teva foto",
+    "style": "Estil",
+    "styleQuote": "Cita",
+    "styleCard": "Targeta"
+  },
+  "bible": {
+    "title": "Bíblia",
+    "books": "Llibres",
+    "oldTestament": "Antic Testament",
+    "newTestament": "Nou Testament",
+    "chapters(plural, param=n)": {
+      "one": "{n} capítol",
+      "other": "{n} capítols"
+    },
+    "chapter": "Capítol {n}",
+    "version": "Versió",
+    "versions": "Versió de la Bíblia",
+    "search": "Cerca a la Bíblia",
+    "searchHint": "Una paraula, o «Joan 3:16»",
+    "searchTip": "Cerca una paraula («amor») o ves directament a un passatge («Salm 23», «Joan 3:16»).",
+    "searchNone": "Cap vers conté aquestes paraules.",
+    "searchCount(plural, param=n)": {
+      "one": "{n} vers",
+      "other": "{n} versos"
+    },
+    "searchLimit": "Els primers {n} versos",
+    "searchNeedsDownload": "Per cercar paraules a tota la Bíblia, descarrega-la. Ja pots escriure un passatge: «Joan 3:16».",
+    "open": "Obre {reference}",
+    "previous": "Capítol anterior",
+    "next": "Capítol següent",
+    "markRead": "He llegit aquest capítol",
+    "markedRead": "Llegit avui",
+    "markReadHint": "Afegeix 1 capítol a «Lectura de la Bíblia» al teu informe.",
+    "addedToReport(plural, param=n)": {
+      "one": "Informe: {n} capítol llegit avui",
+      "other": "Informe: {n} capítols llegits avui"
+    },
+    "removedFromReport": "Tret del teu informe",
+    "noReadingItem": "El teu informe no té l'element «Lectura de la Bíblia».",
+    "download": "Descarrega aquesta Bíblia",
+    "downloadHelp": "Uns {size} MB, per llegir i cercar sense xarxa.",
+    "downloading": "Descarregant… {percent}%",
+    "downloaded": "Al teu telèfon",
+    "downloadDone": "{version} és al teu telèfon",
+    "removeDownload": "Treu del telèfon",
+    "removeDownloadTitle": "Vols treure {version} del teu telèfon?",
+    "removeDownloadText": "Els capítols que ja has llegit continuaran disponibles sense connexió.",
+    "offline": "Aquest capítol encara no és al teu telèfon. Torna a connectar-te o descarrega aquesta Bíblia per llegir-la sense xarxa.",
+    "notInVersion": "Aquest passatge no és en aquesta versió.",
+    "marks": "Els meus versos",
+    "favorites": "Desats",
+    "highlights": "Ressaltats",
+    "noFavorites": "Toca un vers i després «Desa a Els meus versos» per trobar-lo aquí.",
+    "noHighlights": "Toca un vers i després un color per ressaltar-lo.",
+    "tapHint": "Toca un vers per ressaltar-lo, desar-lo, copiar-lo o compartir-lo.",
+    "highlight": "Ressalta en {color}",
+    "colors": {
+      "yellow": "groc",
+      "green": "verd",
+      "blue": "blau",
+      "pink": "rosa"
+    },
+    "removeHighlight": "Treu el color",
+    "addFavorite": "Desa a Els meus versos",
+    "removeFavorite": "Treu de Els meus versos",
+    "favoriteAdded": "Desat a Els meus versos",
+    "favoriteRemoved": "Tret de Els meus versos",
+    "copy": "Copia",
+    "copied": "Copiat",
+    "share": "Comparteix",
+    "closeSelection": "Tanca la selecció",
+    "markChapter": "Posa un punt de llibre en aquest capítol",
+    "unmarkChapter": "Treu el punt de llibre",
+    "bookmarkSet": "Punt de llibre posat a {place}",
+    "bookmarkRemoved": "Punt de llibre tret",
+    "bookmark": "Punt de llibre",
+    "backToBookmark": "Torna a {place}",
+    "display": "Visualització",
+    "jesusInRed": "Paraules de Jesús en vermell",
+    "jesusInRedHelp": "En les versions que les marquen",
+    "remove": "Treu",
+    "readInBible": "Llegeix a la Bíblia",
+    "concordance": "Concordança",
+    "concordanceOf": "Concordança de «{word}»",
+    "concordanceHint": "Una paraula de la Bíblia",
+    "concordanceTip": "Escriu una paraula: la concordança mostra tots els versos on apareix, llibre per llibre.",
+    "concordanceNeedsDownload": "La concordança recorre tota la Bíblia: descarrega-la primer.",
+    "concordanceNone": "Aquesta paraula no és en aquesta Bíblia.",
+    "exactWord": "Aquesta paraula",
+    "startsWith": "Comença per…",
+    "occurrences(plural, param=n)": {
+      "one": "ocurrència",
+      "other": "ocurrències"
+    },
+    "inVerses(plural, param=n)": {
+      "one": "en {n} vers",
+      "other": "en {n} versos"
+    },
+    "spread": "On apareix aquesta paraula",
+    "forms": "Formes trobades",
+    "bookCount": "{book}: {n}",
+    "allBooks": "Tots els llibres",
+    "pickWord": "Tria una paraula",
+    "pickWordHelp": "La concordança mostra tots els versos on apareix.",
+    "more": "Més opcions",
+    "crossReferences": "Referències creuades",
+    "crossReferencesOf": "Referències creuades · {passage}",
+    "noCrossReferences": "Cap referència creuada per a aquest passatge.",
+    "crossReferencesSource": "Font: OpenBible.info (CC-BY)",
+    "readOn": "Llegeix a {site} (text amb drets d'autor)",
+    "listen": {
+      "chapter": "Escolta aquest capítol",
+      "families": {
+        "pentateuch": "Pentateuc",
+        "historical": "Llibres històrics",
+        "poetic": "Llibres poètics",
+        "prophets": "Profetes",
+        "gospels": "Evangelis",
+        "apostolic": "Fets i Epístoles",
+        "revelation": "Apocalipsi"
+      },
+      "back15": "Enrere 15 segons",
+      "forward15": "Endavant 15 segons",
+      "previousChapter": "Capítol anterior",
+      "nextChapter": "Capítol següent",
+      "play": "Reprodueix",
+      "pause": "Pausa",
+      "creditHint": "Obre el web de Trésorsonore",
+      "progress": "Progrés del capítol",
+      "progressValue": "{position} de {duration}",
+      "minutes": "{m} min {s} s",
+      "hours": "{h} h {m} min {s} s",
+      "cover": "{book} {chapter}",
+      "collapse": "Replega",
+      "more": "Més opcions",
+      "share": "Comparteix",
+      "shared": "{reference} · Trésorsonore",
+      "choose": "Tria el llibre i el capítol",
+      "source": "LSG · Trésorsonore",
+      "sourceVoice": "LSG · Només veu",
+      "variants": "Enregistrament",
+      "variantMain": "Versió principal",
+      "variantVoice": "Només veu",
+      "read": "Llegeix",
+      "voiceChip": "Trésorsonore",
+      "voiceInfo": "La veu de Trésorsonore llegeix la Louis Segond 1910.",
+      "music": "Música de fons",
+      "noMusic": "Sense música",
+      "musicLow": "Baix",
+      "musicMedium": "Mitjà",
+      "musicHigh": "Alt",
+      "previousMusic": "Música anterior",
+      "nextMusic": "Música següent",
+      "musicLevel": "Volum de la música",
+      "speedShort": "×{speed}",
+      "speed": "Velocitat ×{speed}",
+      "repeat": "Repeteix el capítol",
+      "sleepTimer": "Temporitzador de son",
+      "sleepIn(plural, param=n)": {
+        "one": "D'aquí a {n} min",
+        "other": "D'aquí a {n} min"
+      },
+      "sleepAtEnd": "Al final del capítol",
+      "sleepOff": "Cancel·la",
+      "sleepUntil": "S'atura a les {time}",
+      "sleepAfterThis": "S'atura al final del capítol",
+      "offline": "Sense xarxa",
+      "offlineText": "Aquest capítol encara no és al teu telèfon.",
+      "phoneVoice": "Escolta amb la veu del telèfon",
+      "fromStart": "Trésorsonore llegeix el capítol des del principi.",
+      "fromChapter": "Escolta el capítol",
+      "stopMusic": "Atura la música",
+      "open": "Obre el reproductor",
+      "pill": "Escolta i capítols",
+      "titleShort": "{place} · {version}",
+      "downloadBook": "Descarrega el llibre",
+      "downloadAsk": "Vols descarregar {book} ({size})?",
+      "downloadText": "Per escoltar sense xarxa. El pots treure a Configuració › Emmagatzematge.",
+      "download": "Descarrega",
+      "downloading": "Descarregant el llibre · {percent}",
+      "cancelDownload": "Cancel·la la descàrrega",
+      "downloaded": "{book} és al teu telèfon.",
+      "downloadStopped": "Descàrrega aturada. Els capítols acabats es queden al telèfon; pots reprendre-la.",
+      "sizeMb": "{n} MB",
+      "storage": {
+        "title": "Bíblia en àudio descarregada",
+        "empty": "Cap llibre descarregat",
+        "emptyText": "Descarrega un llibre des de la pantalla d'escolta (⋯) per sentir-lo sense xarxa.",
+        "total": "Total: {size}",
+        "row": "{book} · {size}",
+        "options": "Opcions per a {book}",
+        "delete": "Elimina",
+        "deleteAsk": "Vols eliminar {book}?",
+        "deleteText": "El podràs tornar a descarregar.",
+        "resume": "Reprèn",
+        "partial": "No descarregat del tot"
+      }
+    },
+    "listeningAt": "{place} · vers {verse}",
+    "stopListening": "Atura la lectura",
+    "note": "Nota",
+    "noteOpen": "Mostra la nota",
+    "studyHome": {
+      "title": "Estudi",
+      "eyebrow": "Bíblia · {version}",
+      "edit": "Edita",
+      "done": "Fet",
+      "editHint": "Toca l'ull per amagar o tornar a mostrar una secció.",
+      "hidden": "Seccions amagades: {n}",
+      "hide": "Amaga «{section}»",
+      "show": "Mostra «{section}»",
+      "back": "Torna a Estudi",
+      "resume": "Continua la teva lectura",
+      "read": "Llegeix",
+      "listen": "Escolta",
+      "library": "La meva biblioteca",
+      "highlights": "Ressaltats",
+      "favorites": "Preferits",
+      "tags": "Etiquetes",
+      "toReview": "Per repassar",
+      "plan": "El meu pla",
+      "planStart": "Comença un pla de lectura",
+      "planStartText": "La Bíblia al teu ritme, cada dia.",
+      "planToday": "Avui: {reading}",
+      "planDone": "Lectura d'avui feta",
+      "explore": "Aprofundeix",
+      "search": "Cerca",
+      "searchText": "Un passatge o paraules",
+      "concordance": "Concordança",
+      "concordanceText": "Una paraula en tota la Bíblia",
+      "meditation": "Meditació",
+      "meditationText": "El vers d'avui, meditat",
+      "versions": "Versions",
+      "versionsText": "Tria la teva Bíblia",
+      "offline": "Sense connexió",
+      "offlineText": "Guarda aquesta Bíblia",
+      "offlineDone": "Aquesta Bíblia està guardada",
+      "listenTitle": "Escolta la Bíblia",
+      "listenChapter": "Escolta {place}",
+      "listenText": "El capítol llegit en veu alta, i després el que segueix",
+      "memory": "Memoritza",
+      "memoryDue": "Per repassar avui: {n}",
+      "memoryUpToDate": "Tots els teus versos estan repassats.",
+      "review": "Repassa",
+      "memoryOpen": "Mostra els meus versos"
+    },
+    "v2": {
+      "annotate": "Anota",
+      "study": "Estudia",
+      "share": "Comparteix",
+      "note": "Nota",
+      "tag": "Etiqueta",
+      "favorite": "Preferit",
+      "unfavorite": "Treu dels preferits",
+      "memorize": "Memoritza",
+      "copy": "Copia",
+      "around": "Al voltant del vers",
+      "compare": "Compara",
+      "references": "Referències",
+      "concordance": "Concordança",
+      "image": "Imatge",
+      "text": "Text",
+      "link": "Enllaç",
+      "listenFrom": "Escolta des d'aquí",
+      "seeNote": "Mostra la nota",
+      "seeTags": "Mostra les etiquetes",
+      "tabs": "Què fas amb aquests versos",
+      "editor": {
+        "title": "La meva nota",
+        "hint": "Escriu què et diu aquest passatge…",
+        "saved": "Nota desada",
+        "deleted": "Nota eliminada",
+        "saveFailed": "No s'ha pogut desar la nota. Torna-ho a provar.",
+        "delete": "Elimina la nota",
+        "deleteTitle": "Vols eliminar aquesta nota?",
+        "deleteText": "S'esborrarà del teu telèfon.",
+        "draftTitle": "Vols guardar l'esborrany?",
+        "saveDraft": "Desa",
+        "discard": "Surt sense desar",
+        "keepWriting": "Continua escrivint",
+        "more": "Més opcions",
+        "quoteOffline": "El text del passatge no està disponible sense connexió.",
+        "invalidLink": "Aquest enllaç no porta a cap passatge.",
+        "deleteFailed": "No s'ha pogut eliminar la nota. Torna-ho a provar."
+      },
+      "compareSheet": {
+        "title": "Compara · {passage}",
+        "choose": "Tria versions",
+        "chooseTitle": "Versions a comparar",
+        "textOf": "Text de {version}",
+        "download": "Descarrega",
+        "downloadTip": "Descarrega {version}",
+        "offline": "Encara no és al teu telèfon.",
+        "error": "No s'ha pogut carregar aquest text.",
+        "retry": "Torna-ho a provar",
+        "none": "Tria versions per comparar.",
+        "empty": "Aquest passatge no és en aquesta versió.",
+        "open": "Llegeix en {version}"
+      },
+      "tags": {
+        "title": "Etiquetes",
+        "newTag": "Etiqueta nova",
+        "add": "Afegeix",
+        "empty": "Encara no hi ha etiquetes. Toca un vers i després Etiqueta.",
+        "noVerses": "Cap vers amb aquesta etiqueta.",
+        "rename": "Canvia el nom",
+        "renameTitle": "Canvia el nom de l'etiqueta",
+        "delete": "Elimina",
+        "deleteTitle": "Vols eliminar aquesta etiqueta?",
+        "deleteText": "Els versos només perden l'etiqueta.",
+        "more": "Opcions de l'etiqueta {name}",
+        "mergeTitle": "Vols fusionar dues etiquetes?",
+        "mergeText": "«{name}» ja existeix. Es fusionaran els versos de totes dues etiquetes.",
+        "merge": "Fusiona",
+        "offline": "Text no disponible sense connexió"
+      },
+      "aroundPage": {
+        "title": "Al voltant de {passage}",
+        "readWhole": "Llegeix tot el capítol",
+        "versions": "En altres versions",
+        "noteHintVerse": "Escriu què et diu aquest vers…",
+        "noteHintPassage": "Escriu què et diu aquest passatge…",
+        "tags": "Les meves etiquetes",
+        "seeAll(plural, param=n)": {
+          "one": "Mostra {n} referència",
+          "other": "Mostra les {n} referències"
+        },
+        "review": "Repassa",
+        "learn": "Aprèn de memòria"
+      }
+    }
+  },
+  "profilePhoto": {
+    "title": "Foto de perfil",
+    "add": "Afegeix una foto de perfil",
+    "change": "Canvia la foto de perfil",
+    "seenBy": "Els altres membres la veuen allà on apareix el teu nom.",
+    "camera": "Fes una foto",
+    "gallery": "Tria de la galeria",
+    "remove": "Treu la foto",
+    "cropTitle": "Retalla la teva foto",
+    "cropHint": "Mou i amplia la foto amb els dits.",
+    "use": "Fes servir aquesta foto",
+    "unreadable": "Aquesta imatge no es pot obrir. Tria'n una altra.",
+    "saved": "S'ha desat la teva foto de perfil.",
+    "removed": "S'ha tret la teva foto de perfil."
+  },
+  "disciples": {
+    "title": "Els meus deixebles",
+    "empty": "Encara cap deixeble",
+    "emptyText": "Quan un membre et tria com a mentor de discipulat o com a guia i acceptes la sol·licitud, apareix aquí.",
+    "count(plural, param=n)": {
+      "one": "{n} deixeble",
+      "other": "{n} deixebles"
+    },
+    "notShared": "No comparteix els seus informes",
+    "roleMaker": "Ets el seu mentor de discipulat",
+    "roleAuthority": "Ets un dels seus guies",
+    "dayGoals": "Objectius {percent} %",
+    "dayItems": "{filled} de {total} elements · {percent} %",
+    "older": "Mostra els 30 dies anteriors",
+    "noReports": "Cap informe en aquest període.",
+    "searchHint": "Nom o nom d'usuari",
+    "noMatch": "Cap deixeble coincideix amb «{search}».",
+    "filter": "Filtra per data",
+    "filterPick": "Tria un període",
+    "filterTooLong": "Tria 92 dies com a màxim.",
+    "filterClear": "Esborra el filtre",
+    "overdueTitle": "A recordar · {n}",
+    "upToDateTitle": "Tothom està al dia",
+    "upToDate": "Tots els teus deixebles han omplert l'informe recentment.",
+    "daysShort": "{n} d",
+    "never": "Encara cap informe",
+    "since": "Res des de fa {days}",
+    "remind": "Recorda",
+    "reminded": "Recordat",
+    "remindAll": "Recorda-ho a tots",
+    "remindSent": "Recordatoris enviats: {n}",
+    "remindNone": "Ja recordat avui.",
+    "showAll": "Mostra els altres {n}",
+    "showLess": "Mostra'n menys",
+    "overdueHidden": "{n} no comparteixen els seus informes: no se'n sap res.",
+    "toSee": "Per revisar",
+    "lastToday": "Informe omplert avui",
+    "lastYesterday": "Informe omplert ahir",
+    "lastAgo(plural, param=n)": {
+      "one": "Últim informe fa {n} dia",
+      "other": "Últim informe fa {n} dies"
+    },
+    "presence(plural, param=n)": {
+      "zero": "Cap dia omplert en els últims 14",
+      "one": "{n} dia omplert en els últims 14",
+      "other": "{n} dies omplerts en els últims 14"
+    },
+    "threshold": "Sense informe des de fa",
+    "thresholdLabel": "Sense informe des de fa {days}",
+    "thresholdDays(plural, param=n)": {
+      "one": "{n} dia",
+      "other": "{n} dies"
+    },
+    "monthTitle": "Últims 30 dies",
+    "filledOf30(plural, param=n)": {
+      "zero": "Cap dia omplert de 30",
+      "one": "{n} dia omplert de 30",
+      "other": "{n} dies omplerts de 30"
+    },
+    "streakDays(plural, param=n)": {
+      "one": "Ratxa de {n} dia",
+      "other": "Ratxa de {n} dies"
+    },
+    "withGoals": "{items} · objectius {percent} %",
+    "noReportDay": "{date} · sense informe",
+    "noReportDays(plural, param=n)": {
+      "one": "{n} dia sense informe",
+      "other": "{n} dies sense informe"
+    }
+  },
+  "weekStory": {
+    "title": "La teva setmana amb Déu",
+    "range": "Del {from} al {to}",
+    "intro": "Repassa el que has viscut amb el Senyor aquesta setmana.",
+    "tapHint": "Toca a la dreta per continuar, a l'esquerra per tornar enrere.",
+    "faithfulLead": "Has estat fidel",
+    "emptyLead": "Una setmana nova t'espera",
+    "days(plural, param=n)": {
+      "one": "{n} dia\\nde {total}",
+      "other": "{n} dies\\nde {total}"
+    },
+    "streak(plural, param=n)": {
+      "one": "{n} dia seguit",
+      "other": "{n} dies seguits"
+    },
+    "streakRecord(plural, param=n)": {
+      "one": "{n} dia seguit: el teu rècord!",
+      "other": "{n} dies seguits: el teu rècord!"
+    },
+    "emptyText": "Omple el teu informe cada dia: aquí s'escriurà la teva propera setmana.",
+    "prayerLead": "Has pregat",
+    "retreats(plural, param=n)": {
+      "one": "{n} retir",
+      "other": "{n} retirs"
+    },
+    "retreatsTime": "de 15 minuts · {time} amb el Senyor",
+    "faithfulMoment(plural, param=n)": {
+      "one": "El teu moment més fidel: {moment} ({n} vegada)",
+      "other": "El teu moment més fidel: {moment} ({n} vegades)"
+    },
+    "noRetreat": "Cap retir aquesta setmana",
+    "noRetreatText": "El retir del migdia t'espera: 15 minuts amb el Senyor.",
+    "goalsLead": "Els teus objectius",
+    "goalsReached": "assolits de mitjana",
+    "bestDay": "El teu millor dia: {day} · {percent}",
+    "summaryTitle": "La meva setmana amb Déu",
+    "statDays": "dies omplerts",
+    "statStreak(plural, param=n)": {
+      "one": "dia seguit",
+      "other": "dies seguits"
+    },
+    "statRetreats(plural, param=n)": {
+      "one": "retir",
+      "other": "retirs"
+    },
+    "statGoals": "d'objectius",
+    "share": "Comparteix la meva setmana",
+    "homeText": "La teva fidelitat, la teva oració i els teus objectius aquesta setmana.",
+    "open": "Mostra la meva setmana",
+    "notificationTitle": "La teva setmana amb Déu està a punt",
+    "notificationBody": "Repassa la teva fidelitat aquesta setmana i comparteix-la.",
+    "channel": "La teva setmana amb Déu",
+    "thisWeek": "Aquesta setmana",
+    "pastWeeks": "Setmanes passades",
+    "weekOf": "Setmana del {date}",
+    "page": "{current} de {total}"
+  },
+  "yearStory": {
+    "title": "El teu any amb Déu",
+    "since": "Des del {date}",
+    "intro": "Repassa tot el que has viscut amb el Senyor aquest any.",
+    "tapHint": "Toca a la dreta per continuar, a l'esquerra per tornar enrere.",
+    "page": "{current} de {total}",
+    "faithfulLead": "Has estat fidel",
+    "days(plural, param=n)": {
+      "one": "{n} dia\\nde {total}",
+      "other": "{n} dies\\nde {total}"
+    },
+    "bestStreak(plural, param=n)": {
+      "one": "La teva ratxa més llarga: {n} dia",
+      "other": "La teva ratxa més llarga: {n} dies seguits"
+    },
+    "faithfulMonth(plural, param=n)": {
+      "one": "El teu mes més fidel: {month} ({n} dia)",
+      "other": "El teu mes més fidel: {month} ({n} dies)"
+    },
+    "prayerLead": "Has pregat",
+    "retreats(plural, param=n)": {
+      "one": "{n} retir",
+      "other": "{n} retirs"
+    },
+    "retreatsTime": "de 15 minuts · {time} amb el Senyor",
+    "prayerAlone": "{time} d'oració personal",
+    "prayerAloneText": "d'oració personal amb el Senyor",
+    "faithfulMoment(plural, param=n)": {
+      "one": "El teu moment més fidel: {moment} ({n} vegada)",
+      "other": "El teu moment més fidel: {moment} ({n} vegades)"
+    },
+    "wordLead": "Has llegit la Paraula",
+    "memoryLead": "Has guardat la Paraula al cor",
+    "chapters(plural, param=n)": {
+      "one": "{n} capítol",
+      "other": "{n} capítols"
+    },
+    "bibleShare": "{percent} de la Bíblia",
+    "wholeBible": "Tant com tota la Bíblia!",
+    "versesKnown(plural, param=n)": {
+      "one": "vers après de memòria",
+      "other": "versos apresos de memòria"
+    },
+    "versesLearning(plural, param=n)": {
+      "one": "vers que memoritzes",
+      "other": "versos que memoritzes"
+    },
+    "fastLead": "Has dejunat",
+    "fastDays(plural, param=n)": {
+      "one": "{n} dia",
+      "other": "{n} dies"
+    },
+    "fastText": "de dejuni davant el Senyor",
+    "fullFasts(plural, param=n)": {
+      "one": "dia de dejuni complet",
+      "other": "dies de dejuni complet"
+    },
+    "partialFasts(plural, param=n)": {
+      "one": "dia de dejuni parcial",
+      "other": "dies de dejuni parcial"
+    },
+    "goalsLead": "Els teus objectius",
+    "goalsReached": "assolits de mitjana",
+    "bestMonth": "El teu millor mes: {month} · {percent}",
+    "summaryTitle": "El meu any amb Déu",
+    "statDays": "dies omplerts",
+    "statStreak(plural, param=n)": {
+      "one": "dia seguit, el teu rècord",
+      "other": "dies seguits, el teu rècord"
+    },
+    "statRetreats(plural, param=n)": {
+      "one": "retir",
+      "other": "retirs"
+    },
+    "statPrayer": "d'oració personal",
+    "statChapters(plural, param=n)": {
+      "one": "capítol llegit",
+      "other": "capítols llegits"
+    },
+    "statFasts(plural, param=n)": {
+      "one": "dia de dejuni",
+      "other": "dies de dejuni"
+    },
+    "statGoals": "d'objectius",
+    "emptyText": "Omple el teu informe cada dia: aquí s'escriurà el teu any.",
+    "share": "Comparteix el meu any",
+    "homeText": "La teva fidelitat, la teva oració, la Paraula: repassa tot el que has viscut amb Déu el {year}.",
+    "open": "Mostra el meu any",
+    "notificationTitle": "El teu any amb Déu està a punt",
+    "notificationBody": "Repassa tot el que has viscut amb el Senyor el {year} i comparteix-ho.",
+    "channel": "El teu any amb Déu",
+    "moreTitle": "El meu any amb Déu",
+    "moreSoFar": "{year} fins ara",
+    "moreDone": "Tot el {year}"
+  },
+  "seekFirst": {
+    "title": "Busca Déu primer",
+    "verse": "Busqueu primer el Regne de Déu i la seva justícia, i tota la resta se us donarà de més a més.",
+    "verseRef": "Mateu 6:33",
+    "intro": "Cada dia, les apps que triïs es queden tancades fins que s'hagi desat el teu informe diari. Comença el dia amb Déu; la resta ve sola.",
+    "enable": "Activa",
+    "apps": "Apps que es mantenen tancades",
+    "appsNone": "Cap app triada",
+    "appCount(plural, param=n)": {
+      "one": "{n} app",
+      "other": "{n} apps"
+    },
+    "categoryCount(plural, param=n)": {
+      "one": "{n} categoria",
+      "other": "{n} categories"
+    },
+    "siteCount(plural, param=n)": {
+      "one": "{n} web",
+      "other": "{n} webs"
+    },
+    "start": "Tancades des de les",
+    "pauses": "Pauses de 5 minuts",
+    "pausesText": "3 al dia, per a una urgència",
+    "pausesLeft(plural, param=n)": {
+      "zero": "Cap pausa avui",
+      "one": "Queda {n} pausa avui",
+      "other": "Queden {n} pauses avui"
+    },
+    "todayOpen": "Avui les teves apps estan obertes: has buscat Déu primer.",
+    "todayLocked": "Les teves apps es queden tancades fins a l'informe d'avui.",
+    "todayBefore": "Les teves apps es tancaran a les {time} si encara no has desat l'informe.",
+    "fillReport": "Omple el meu informe",
+    "denied": "Sense accés a Temps d'ús, CMFI Connect no pot tancar apps. El pots permetre a Configuració › Temps d'ús.",
+    "noApps": "Tria almenys una app per mantenir tancada.",
+    "unsupported": "Aviat en aquest telèfon.",
+    "moreOn": "Des de les {time}, fins a l'informe",
+    "moreOff": "Tanca les apps fins que facis l'informe",
+    "privacy": "CMFI Connect no veu mai les apps que tries: el teu iPhone se les guarda per a ell.",
+    "shield": {
+      "title": "Busca Déu primer",
+      "subtitle": "{app} es queda tancada fins a l'informe d'avui.",
+      "thisApp": "Aquesta app",
+      "fill": "Omple el meu informe",
+      "pause": "Pausa de 5 min ({n}/3)",
+      "notificationTitle": "Busca Déu primer",
+      "notificationBody": "Toca aquí per omplir el teu informe.",
+      "serviceBody": "Les teves apps es tanquen cada dia fins a l'informe."
+    },
+    "permissionsAndroid": "Per tancar les teves apps, CMFI Connect necessita dos permisos, que has d'activar a la configuració que s'obrirà: «Accés a l'ús» (per saber quina app està oberta) i «Mostra sobre altres apps» (per mostrar la pantalla Busca Déu primer). Res no surt del teu telèfon.",
+    "permissionsContinue": "Continua",
+    "deniedAndroid": "Sense aquests dos permisos, CMFI Connect no pot tancar apps. Els pots activar a Configuració › Apps › Accés especial.",
+    "privacyAndroid": "Les apps que tries es queden al teu telèfon: CMFI Connect no les envia mai."
+  },
+  "documents": {
+    "title": "Els nostres documents",
+    "subtitle": "Ensenyaments, reglaments, formularis…",
+    "moreSubtitle": "La biblioteca de la comunitat",
+    "search": "Cerca un document",
+    "all": "Tots",
+    "empty": "Encara no hi ha cap document. Els documents que publiqui la comunitat apareixeran aquí.",
+    "none": "Cap document coincideix amb la teva cerca.",
+    "sizeKb": "{n} KB",
+    "sizeMb": "{n} MB",
+    "pdf": "PDF",
+    "word": "Word",
+    "open": "Obre el document",
+    "download": "Descarrega",
+    "share": "Comparteix",
+    "count(plural, param=n)": {
+      "one": "{n} document",
+      "other": "{n} documents"
+    },
+    "more": "Mostra'n més",
+    "admin": {
+      "title": "Gestiona els documents",
+      "manage": "Gestiona els documents",
+      "create": "Document nou",
+      "edit": "Edita el document",
+      "empty": "Encara no hi ha cap document. Toca «Document nou» per publicar-ne un.",
+      "file": "Fitxer",
+      "pickFile": "Tria un fitxer PDF o Word",
+      "fileHint": "Des de Fitxers o el telèfon · 10 MB com a màxim",
+      "replace": "Substitueix",
+      "uploading": "Enviant el fitxer…",
+      "tooLarge": "Aquest fitxer és massa gran (10 MB com a màxim).",
+      "fileRequired": "Tria el fitxer del document.",
+      "general": "El document",
+      "titleField": "Títol",
+      "titleHint": "Ex.: Reglament intern",
+      "titleRequired": "Posa un títol al document.",
+      "description": "Descripció (opcional)",
+      "category": "Categoria",
+      "noCategory": "Cap",
+      "newCategory": "Categoria nova",
+      "newCategoryHint": "Nom de la categoria",
+      "visibility": "Publicació",
+      "published": "Publica ara",
+      "publishedHint": "Els membres el veuen a Els nostres documents.",
+      "notify": "Avisa els membres",
+      "notifyHint": "Una notificació la primera vegada que es publica.",
+      "draft": "Esborrany",
+      "saved": "Document desat",
+      "deleted": "Document eliminat",
+      "delete": "Elimina",
+      "deleteTitle": "Vols eliminar aquest document?",
+      "deleteText": "Desapareix per a tots els membres. Això no es pot desfer."
+    }
+  },
+  "biblePlan": {
+    "title": "Pla de lectura",
+    "duration": "Durada",
+    "months3": "3 mesos",
+    "months6": "6 mesos",
+    "year": "1 any",
+    "custom": "Altra",
+    "unitMonths(plural, param=n)": {
+      "one": "mes",
+      "other": "mesos"
+    },
+    "unitYear": "any",
+    "days(plural, param=n)": {
+      "one": "{n} dia",
+      "other": "{n} dies"
+    },
+    "scope": "Què llegeixes",
+    "scopes(map)": {
+      "bible": "Tota la Bíblia",
+      "newTestament": "El Nou Testament",
+      "oldTestament": "L'Antic Testament",
+      "psalmsProverbs": "Salms i Proverbis"
+    },
+    "chaptersShort(plural, param=n)": {
+      "one": "{n} cap.",
+      "other": "{n} cap."
+    },
+    "oldTestament": "Antic Testament",
+    "newTestament": "Nou Testament",
+    "order": "Ordre",
+    "orders(map)": {
+      "canonical": "Llibre per llibre",
+      "parallel": "AT + NT cada dia"
+    },
+    "reminder": "Recordatori diari",
+    "reminderAt": "Hora del recordatori",
+    "summary": "{chapters} capítols en {days} dies, uns {perDay} al dia",
+    "chapterCount(plural, param=n)": {
+      "one": "{n} capítol",
+      "other": "{n} capítols"
+    },
+    "inDays": "en {days}",
+    "perDayAbout": "uns {perDay} al dia",
+    "customDays": "Nombre de dies",
+    "customDaysHint": "De 1 a 730 dies",
+    "endsOn": "Acaba el {date}",
+    "startsOn": "El pla comença el {date}.",
+    "start": "Comença el pla",
+    "dayOf": "Dia {day} de {total}",
+    "today": "Lectura d'avui",
+    "todayDone": "La lectura d'avui està feta. Molt bé!",
+    "read": "Llegeix",
+    "behind(plural, param=n)": {
+      "one": "{n} dia de retard",
+      "other": "{n} dies de retard"
+    },
+    "catchUp": "Toca aquí per veure els capítols a posar al dia.",
+    "catchUpShort": "posar al dia",
+    "chaptersRead": "{read} de {total} capítols",
+    "late": "Endarrerit",
+    "upcoming": "Properament",
+    "dayNumber": "Dia {n}",
+    "finished": "Pla acabat! L'has llegit tot.",
+    "stop": "Atura el pla",
+    "stopTitle": "Vols aturar aquest pla?",
+    "stopText": "El teu progrés en aquest pla s'esborrarà. Els capítols comptats als teus informes es mantenen.",
+    "reminderTitle": "Lectura d'avui",
+    "reminderChannel": "Pla de lectura",
+    "homeTitle": "Lectura d'avui",
+    "check": "Marca {chapter} com a llegit",
+    "uncheck": "{chapter}: llegit",
+    "listen": "Escolta la lectura d'avui"
+  },
+  "teachings": {
+    "title": "Ensenyaments",
+    "subtitle": "Escolta la Paraula allà on siguis",
+    "search": "Cerca un missatge, un ponent…",
+    "all": "Tots",
+    "downloadedChip": "Descarregats",
+    "count(plural, param=n)": {
+      "one": "{n} missatge",
+      "other": "{n} missatges"
+    },
+    "empty": "Encara no hi ha ensenyaments.",
+    "none": "Cap ensenyament coincideix.",
+    "noneDownloaded": "Cap missatge descarregat. Toca el núvol d'un missatge per escoltar-lo sense xarxa.",
+    "more": "Mostra'n més",
+    "offline": "Sense xarxa: aquí tens els missatges guardats al telèfon.",
+    "play": "Escolta",
+    "pause": "Pausa",
+    "heard": "Escoltat",
+    "download": "Descarrega per escoltar sense connexió",
+    "downloaded": "Guardat al telèfon",
+    "removed": "Tret del telèfon",
+    "cancelDownload": "Atura la descàrrega",
+    "removeDownload": "Treu del telèfon",
+    "share": "Comparteix",
+    "back15": "Enrere 15 segons",
+    "forward15": "Endavant 15 segons",
+    "speed": "Velocitat {speed}",
+    "recordedOn": "Missatge del {date}",
+    "moreSubtitle": "Sermons i ensenyaments per escoltar",
+    "closePlayer": "Tanca el reproductor",
+    "downloadPremium": "Descarrega amb Premium",
+    "filters": "Filtres",
+    "filtersTitle": "Redueix la llista",
+    "speakerLabel": "Ponent",
+    "allSpeakers": "Tots els ponents",
+    "yearLabel": "Any",
+    "allYears": "Tots els anys",
+    "editionLabel": "Edició",
+    "allEditions": "Totes les edicions",
+    "dayLabel": "Dia",
+    "allDays": "Tots els dies",
+    "dayChip(n)": "Dia {n}",
+    "clearFilters": "Esborra-ho tot",
+    "showResults": "Mostra",
+    "dayMessage": "Dia {day}, missatge {n}",
+    "minutes": "{n} min",
+    "hoursMinutes": "{h} h {m}",
+    "left": "Queden {time}",
+    "nowPlaying": "En reproducció",
+    "resume": "Reprèn",
+    "editions": "Edicions",
+    "allOfCategory": "Tots els missatges",
+    "backToShelves": "Torna a les seccions de {name}",
+    "editionsCount(plural, param=n)": {
+      "one": "{n} edició",
+      "other": "{n} edicions"
+    },
+    "allOfShelves(plural, param=n)": {
+      "one": "Mostra el missatge de {name}",
+      "other": "Mostra els {n} missatges de {name}"
+    },
+    "outsideEdition(plural, param=n)": {
+      "one": "1 missatge més, fora d'aquesta edició",
+      "other": "{n} missatges més, fora d'aquesta edició"
+    },
+    "batchDownload(plural, param=n)": {
+      "one": "Descarrega aquest missatge",
+      "other": "Descarrega els {n} missatges"
+    },
+    "batchRest(plural, param=n)": {
+      "one": "Descarrega el missatge que falta",
+      "other": "Descarrega els {n} missatges que falten"
+    },
+    "batchTitle": "Vols guardar-ho al telèfon?",
+    "batchText(plural, param=n)": {
+      "one": "1 missatge, {size}, per escoltar sense xarxa. Millor amb Wi-Fi.",
+      "other": "{n} missatges, {size}, per escoltar sense xarxa. Millor amb Wi-Fi: es descarreguen un darrere l'altre."
+    },
+    "batchConfirm": "Descarrega",
+    "batchProgress(plural, param=total)": {
+      "one": "Descarregant: {done} de {total}",
+      "other": "Descarregant: {done} de {total}"
+    },
+    "batchStop": "Atura",
+    "batchKept(plural, param=n)": {
+      "one": "Aquest missatge és al teu telèfon",
+      "other": "Els {n} missatges són al teu telèfon"
+    },
+    "batchRemove": "Treu",
+    "batchRemoveTitle": "Vols treure aquests missatges del telèfon?",
+    "batchRemoveText(plural, param=n)": {
+      "one": "Ja no es reproduirà sense xarxa. El pots tornar a descarregar.",
+      "other": "Els {n} missatges ja no es reproduiran sense xarxa. Els pots tornar a descarregar."
+    },
+    "sizeMb": "{n} MB",
+    "sizeGb": "{n} GB",
+    "daysCount(plural, param=n)": {
+      "one": "{n} dia",
+      "other": "{n} dies"
+    },
+    "andOthers(plural, param=n)": {
+      "one": "{name} i 1 més",
+      "other": "{name} i {n} més"
+    },
+    "showCount(plural, param=n)": {
+      "one": "Mostra {n} missatge",
+      "other": "Mostra {n} missatges"
+    },
+    "searchOpen": "Cerca",
+    "searchClose": "Tanca la cerca",
+    "dayAll": "Tots",
+    "previousMessage": "Missatge anterior",
+    "nextMessage": "Missatge següent",
+    "upNext": "A continuació",
+    "continuous": "Reproducció contínua",
+    "sleepTimer": "Temporitzador de son",
+    "sleepIn": "D'aquí a {n} min",
+    "sleepInHour": "D'aquí a 1 hora",
+    "sleepAtEnd": "Al final d'aquest missatge",
+    "sleepOff": "Desactiva el temporitzador",
+    "sleepUntil": "S'atura a les {time}",
+    "sleepAfterThis": "S'atura al final del missatge",
+    "nextUnavailable": "Sense xarxa, el que segueix no està disponible."
+  },
+  "meditation": {
+    "title": "Meditació d'avui",
+    "history": "Les meves meditacions",
+    "questions": [
+      "Què em diu aquest text sobre Déu?",
+      "Una promesa, un manament, un pecat a deixar?",
+      "El que em quedo per a avui"
+    ],
+    "answerHint": "La teva resposta (opcional)",
+    "finish": "Acaba la meva meditació",
+    "done": "Meditació feta · {time}",
+    "doneShort": "Fet",
+    "undo": "Desfés",
+    "counted": "Afegit al teu informe",
+    "kept": "Meditació guardada",
+    "undone": "Tret del teu informe",
+    "empty": "Les teves meditacions apareixeran aquí."
+  },
+  "memorize": {
+    "title": "Memorització",
+    "subtitle": "Guarda la Paraula al cor",
+    "toReview": "Per repassar",
+    "learning": "En aprenentatge",
+    "known": "Apresos",
+    "reviewCount(plural, param=n)": {
+      "one": "Repassa {n} vers",
+      "other": "Repassa {n} versos"
+    },
+    "nothingDue": "Res per repassar avui.",
+    "nextOn": "Proper repàs: {date}.",
+    "tomorrow": "demà",
+    "reminder": "Recordatori de repàs",
+    "reminderAt": "Hora del recordatori",
+    "myVerses": "Els meus versos",
+    "howToAdd": "Per afegir-ne un: a la Bíblia, toca un vers i després el cervell de la barra.",
+    "empty": "Encara cap vers per memoritzar.",
+    "openBible": "Obre la Bíblia",
+    "late": "Endarrerit",
+    "today": "Avui",
+    "dueIn(plural, param=n)": {
+      "one": "D'aquí a {n} dia",
+      "other": "D'aquí a {n} dies"
+    },
+    "stages(map)": {
+      "fresh": "Nou",
+      "learning": "En aprenentatge",
+      "known": "Après"
+    },
+    "stats": "{stage} · oblidat {lapses} vegades",
+    "reviewNow": "Repassa ara",
+    "remove": "Treu",
+    "removeTitle": "Vols treure aquest vers?",
+    "removeText": "El seu progrés s'esborrarà.",
+    "removed": "Vers tret",
+    "progress": "{done} / {total}",
+    "show": "Mostra el vers",
+    "hints(map)": {
+      "full": "Text",
+      "gaps": "Buits",
+      "initials": "Inicials",
+      "none": "Cap"
+    },
+    "recite": "Recita el vers i després comprova.",
+    "grades(map)": {
+      "again": "Un altre cop",
+      "hard": "Difícil",
+      "good": "Bé",
+      "easy": "Fàcil"
+    },
+    "now": "De seguida",
+    "later(plural, param=n)": {
+      "one": "{n} dia",
+      "other": "{n} dies"
+    },
+    "doneTitle": "Repassos fets!",
+    "doneText(plural, param=n)": {
+      "one": "Has repassat {n} vers. Que la Paraula habiti en tu!",
+      "other": "Has repassat {n} versos. Que la Paraula habiti en tu!"
+    },
+    "back": "Enrere",
+    "reminderTitle": "Els teus versos per repassar",
+    "reminderBody(plural, param=n)": {
+      "one": "Avui t'espera {n} vers.",
+      "other": "Avui t'esperen {n} versos."
+    },
+    "reminderChannel": "Memorització",
+    "homeTitle": "Versos per repassar",
+    "homeText(plural, param=n)": {
+      "one": "{n} vers en espera",
+      "other": "{n} versos en espera"
+    },
+    "menu": "Memoritza versos",
+    "memorize": "Memoritza",
+    "added": "Afegit als teus versos per memoritzar",
+    "already": "Aquest passatge ja és als teus versos"
+  },
+  "souls": {
+    "title": "Seguiment d'ànimes",
+    "subtitle": "«Qui guanya ànimes és savi.» Proverbis 11:30",
+    "search": "Cerca una persona…",
+    "people": "Persones",
+    "received": "Han rebut Jesús",
+    "toContact": "Per contactar",
+    "all": "Totes",
+    "stages(map)": {
+      "met": "Conegut",
+      "interested": "Interessat",
+      "received": "Ha rebut Jesús",
+      "followUp": "En fonamentació",
+      "church": "Ve a l'església",
+      "baptized": "Batejat"
+    },
+    "contactSection": "A tornar a contactar",
+    "everyone": "Tothom",
+    "contactToday": "Contacta avui",
+    "contactLate(plural, param=n)": {
+      "one": "{n} dia de retard",
+      "other": "{n} dies de retard"
+    },
+    "contactOn": "Proper contacte el {date}",
+    "empty": "Anota aquí les persones a qui anuncies l'Evangeli: prega per elles i acompanya-les cap a l'església.",
+    "none": "Ningú coincideix.",
+    "add": "Afegeix",
+    "addTitle": "Persona nova",
+    "editTitle": "Edita",
+    "name": "Nom",
+    "nameRequired": "Escriu-ne el nom.",
+    "phone": "Telèfon",
+    "place": "On us vau conèixer",
+    "metOn": "Conegut el",
+    "stage": "On és aquesta persona?",
+    "firstNote": "Una nota (opcional)",
+    "noteHint": "El que es va dir, peticions d'oració…",
+    "save": "Desa",
+    "saved": "Desat",
+    "call": "Truca",
+    "whatsApp": "WhatsApp",
+    "sms": "SMS",
+    "edit": "Edita",
+    "delete": "Elimina",
+    "deleteTitle": "Vols eliminar {name}?",
+    "deleteText": "Se n'esborraran les notes.",
+    "deleted": "Eliminat",
+    "nextContact": "Proper contacte",
+    "plan": "Programa un recordatori",
+    "change": "Canvia la data",
+    "clear": "Treu el recordatori",
+    "noContact": "Cap recordatori programat",
+    "metAt": "Conegut el {date}",
+    "notes": "Notes",
+    "addNote": "Afegeix la nota",
+    "noNotes": "Encara no hi ha notes.",
+    "deleteNote": "Elimina la nota",
+    "export": "Exporta (full de càlcul)",
+    "csv": {
+      "name": "Nom",
+      "phone": "Telèfon",
+      "place": "Lloc",
+      "metOn": "Conegut el",
+      "stage": "Etapa",
+      "next": "Proper contacte",
+      "notes": "Notes"
+    },
+    "lock": "Bloqueja amb {method}",
+    "lockedTitle": "El teu seguiment d'ànimes està bloquejat",
+    "unlock": "Desbloqueja",
+    "unlockReason": "Obre el teu seguiment d'ànimes",
+    "privacy": "Aquesta informació es guarda al teu compte, només per a tu: ningú més la veu, ni tan sols els teus guies espirituals.",
+    "reminderTitle": "Seguiment d'ànimes",
+    "reminderBody(plural, param=n)": {
+      "one": "{n} persona per contactar avui.",
+      "other": "{n} persones per contactar avui."
+    },
+    "reminderChannel": "Seguiment d'ànimes",
+    "moreSubtitle": "Les persones a qui anuncies l'Evangeli",
+    "prayToday": "Avui, prega per",
+    "prayerReminder": "Recorda-m'ho cada matí",
+    "prayerReminderAt": "Hora del recordatori d'oració",
+    "prayerTitle": "Prega per una ànima",
+    "prayerBody": "Pren-te un moment per pregar per la persona d'avui.",
+    "prayerChannel": "Oració per les ànimes"
+  },
+  "fasts": {
+    "title": "Els meus dejunis",
+    "intro": "Aparta't per a Déu: tria el teu dejuni i per què dejunes. Cada dia complert compta al teu informe.",
+    "moreSubtitle": "Dejuni complet o parcial, comptat cada dia",
+    "kind": "El teu dejuni",
+    "kinds(map)": {
+      "full": "Dejuni complet",
+      "partial": "Dejuni parcial"
+    },
+    "kindTexts(map)": {
+      "full": "De dia i de nit, les 24 hores, a partir d'ara.",
+      "partial": "Cada dia fins a l'hora que triïs, i després trenques el dejuni."
+    },
+    "length": "Durada",
+    "days(plural, param=n)": {
+      "one": "{n} dia",
+      "other": "{n} dies"
+    },
+    "endEachDay": "Final del dejuni cada dia",
+    "topics": "Dejuno per",
+    "topicHint": "Una petició d'oració…",
+    "addTopic": "Afegeix la petició",
+    "removeTopic": "Treu la petició",
+    "history": "Els meus últims dejunis",
+    "kept": "{kept}/{days} dies",
+    "start": "Comença el dejuni",
+    "until": "Fins al {date}",
+    "hoursLeft": "{h} h {m}",
+    "minutesLeft": "{m} min",
+    "dayOf": "Dia {day} de {total}",
+    "dayEnds": "Aquest dia acaba a les {time}",
+    "stop": "Trenca el dejuni",
+    "stopTitle": "Vols trencar el teu dejuni?",
+    "stopText": "Els dies ja complerts continuen comptats. El dia en curs no.",
+    "counted(plural, param=n)": {
+      "one": "{n} dia de dejuni comptat al teu informe",
+      "other": "{n} dies de dejuni comptats al teu informe"
+    },
+    "reportNote": "Cada dia complert suma 1 a «{item}» al teu informe.",
+    "items(map)": {
+      "full": "Dejuni complet",
+      "partial": "Dejuni parcial"
+    },
+    "dayTitle": "Dia {day} de dejuni fet",
+    "dayBody": "Compta al teu informe. Anima't, continua!",
+    "endTitle": "El teu dejuni ha acabat",
+    "endBody": "Que el Senyor respongui les teves oracions.",
+    "channel": "Els meus dejunis",
+    "homeTitle": "Dejuni · dia {day} de {total}",
+    "homeText": "Aquest dia acaba a les {time}"
+  },
+  "received": {
+    "title": "Informes rebuts",
+    "subtitle": "Enviats pels teus deixebles a l'app",
+    "unreadCount(plural, param=n)": {
+      "one": "{n} nou",
+      "other": "{n} nous"
+    },
+    "empty": "Encara no has rebut cap informe. Quan un deixeble t'enviï el seu a l'app, arribarà aquí.",
+    "day": "El {date}",
+    "period": "Del {from} al {to}",
+    "unread": "Nou",
+    "yourReply": "La teva resposta: «{text}»",
+    "open": "Mostra",
+    "encourage": "Anima",
+    "editReply": "Edita",
+    "encourageTitle": "Unes paraules per a {name}",
+    "suggestions": [
+      "Fidel de debò, continua!",
+      "Prego per tu.",
+      "Que Déu et fortifiqui!",
+      "Molt bé per perseverar."
+    ],
+    "hint": "Escriu el teu ànim…",
+    "send": "Envia",
+    "sent": "{name} ha rebut les teves paraules"
+  },
+  "update": {
+    "requiredTitle": "Actualització necessària",
+    "requiredText": "Aquesta versió de l'app ja no és compatible. Instal·la la versió nova per continuar.",
+    "availableTitle": "Versió nova disponible",
+    "availableText": "La versió {version} està a punt, amb millores i correccions.",
+    "update": "Actualitza",
+    "later": "Més tard",
+    "versions": "La teva versió: {installed} · Nova: {target}",
+    "downloading": "Descarregant l'actualització…",
+    "readyTitle": "L'actualització està a punt",
+    "readyText": "Reinicia l'app per instal·lar-la. Si no, s'instal·larà quan surtis de l'app.",
+    "restart": "Reinicia",
+    "failed": "No s'ha pogut obrir la botiga. Torna-ho a provar més tard.",
+    "moreButton": "Actualitza a la versió {version}"
+  },
+  "journey": {
+    "title": "Els meus passos",
+    "subtitle": "Els passos del camí, només per a tu",
+    "count": "{n} de {total}",
+    "reachedOn": "Assolit el {date}",
+    "toReach": "Per assolir",
+    "newStep": "Pas nou",
+    "see": "Mostra els meus passos",
+    "go": "Continua",
+    "groups": {
+      "faithfulness": "Fidelitat",
+      "prayer": "Oració",
+      "word": "Paraula",
+      "souls": "Ànimes",
+      "together": "Junts"
+    },
+    "steps": {
+      "firstReport": {
+        "title": "Primer pas",
+        "text": "Desa el teu primer informe."
+      },
+      "streak7": {
+        "title": "Una setmana fidel",
+        "text": "7 dies seguits amb informe."
+      },
+      "streak30": {
+        "title": "Un mes amb Déu",
+        "text": "30 dies seguits amb informe."
+      },
+      "streak100": {
+        "title": "Cent dies",
+        "text": "100 dies seguits amb informe."
+      },
+      "streak365": {
+        "title": "Un any sencer",
+        "text": "365 dies seguits amb informe."
+      },
+      "fullDay": {
+        "title": "Quatre passos",
+        "text": "Fes els 4 passos del dia."
+      },
+      "sevenFullDays": {
+        "title": "Set dies complets",
+        "text": "Fes els 4 passos del dia set vegades."
+      },
+      "fourRetreats": {
+        "title": "Un dia d'oració",
+        "text": "Fes els 4 retirs el mateix dia."
+      },
+      "planDone": {
+        "title": "Pla completat",
+        "text": "Acaba un pla de lectura de la Bíblia."
+      },
+      "lyricsShared": {
+        "title": "Un cant compartit",
+        "text": "Comparteix la lletra d'un cant."
+      },
+      "firstSoul": {
+        "title": "Sembrador",
+        "text": "Segueix la teva primera ànima."
+      },
+      "tenSouls": {
+        "title": "Deu ànimes seguides",
+        "text": "Segueix 10 persones al seguiment d'ànimes."
+      },
+      "soulBaptized": {
+        "title": "Una ànima batejada",
+        "text": "Algú que segueixes arriba al baptisme."
+      },
+      "firstSending": {
+        "title": "Responsable",
+        "text": "Envia el teu informe a un guia a l'app."
+      },
+      "firstEncouragement": {
+        "title": "Animador",
+        "text": "Envia unes paraules d'ànim a un deixeble."
+      }
+    },
+    "daily": {
+      "title": "Els teus 4 passos del dia",
+      "progress": "{n} de 4",
+      "report": "Omple el meu informe",
+      "prayer": "Fes un retir d'oració",
+      "word": "Llegeix un capítol de la Bíblia",
+      "wordPlan": "Llegeix els capítols del pla",
+      "meditation": "Medita la Paraula",
+      "allDone": "Els quatre passos estan fets. Bon dia amb Déu!",
+      "done": "Fet"
+    },
+    "grace": {
+      "day": "Dia de gràcia",
+      "used": "Dia de gràcia {day}: la teva ratxa continua.",
+      "title": "Un dia de gràcia",
+      "text": "No vas omplir {day}, però la teva ratxa continua: cada setmana, un dia de gràcia la protegeix. Demà és un nou començament.",
+      "ok": "Gràcies!"
+    }
+  },
+  "gamification": {
+    "tabs": {
+      "path": "El camí",
+      "cards": "Les meves targetes"
+    },
+    "next": {
+      "title": "La teva propera fita",
+      "eyebrow": "Propera fita",
+      "family": "{done} de {total}",
+      "allReached": "Has assolit totes les fites que tens obertes. El camí continua, dia rere dia.",
+      "cardsCount(plural, param=n)": {
+        "one": "{n} targeta de {total}",
+        "other": "{n} targetes de {total}"
+      },
+      "remainingReports(plural, param=n)": {
+        "one": "Falta {n} informe",
+        "other": "Falten {n} informes"
+      },
+      "remainingActions(plural, param=n)": {
+        "one": "Falta {n} pas",
+        "other": "Falten {n} passos"
+      },
+      "remainingDays(plural, param=n)": {
+        "one": "Falta {n} dia",
+        "other": "Falten {n} dies"
+      },
+      "remainingFullDays(plural, param=n)": {
+        "one": "Falta {n} dia complet",
+        "other": "Falten {n} dies complets"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "one": "Falta {n} retir",
+        "other": "Falten {n} retirs"
+      },
+      "remainingChapters(plural, param=n)": {
+        "one": "Falta {n} capítol",
+        "other": "Falten {n} capítols"
+      },
+      "remainingSouls(plural, param=n)": {
+        "one": "Falta {n} ànima",
+        "other": "Falten {n} ànimes"
+      }
+    },
+    "cap": {
+      "title": "L'objectiu d'aquesta setmana",
+      "intro": "Tria un objectiu per a la setmana. És teu, i s'acaba amb la setmana, sense treure't res.",
+      "none": "Cap objectiu aquesta setmana.",
+      "noneText": "També està bé: en pots triar un quan vulguis.",
+      "choose": "Tria un objectiu",
+      "change": "Canvia",
+      "progress": "{done} de {target}",
+      "kept": "Objectiu complert. Molt bé!",
+      "missed": "{done} de {target}: l'objectiu acaba aquí, sense cap penalització.",
+      "sheetTitle": "El teu objectiu per a la setmana",
+      "sheetText": "Un sol compromís, triat per tu. El pots canviar o deixar anar: res no se't retreu.",
+      "skip": "Aquesta setmana no",
+      "remainingReports(plural, param=n)": {
+        "one": "Falta {n} dia d'informe",
+        "other": "Falten {n} dies d'informe"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "one": "Falta {n} retir",
+        "other": "Falten {n} retirs"
+      },
+      "remainingChapters(plural, param=n)": {
+        "one": "Falta {n} capítol",
+        "other": "Falten {n} capítols"
+      },
+      "suggestReports(plural, param=n)": {
+        "one": "{n} dia d'informe",
+        "other": "{n} dies d'informe"
+      },
+      "suggestRetreats(plural, param=n)": {
+        "one": "{n} retir",
+        "other": "{n} retirs"
+      },
+      "suggestChapters(plural, param=n)": {
+        "one": "{n} capítol",
+        "other": "{n} capítols"
+      }
+    },
+    "cards": {
+      "subtitle": "Les targetes dels passos que has assolit, per guardar o compartir.",
+      "empty": "La teva primera targeta t'espera: arriba amb el teu primer informe.",
+      "locked": "Per assolir",
+      "lockedTitle": "Aquesta targeta t'espera",
+      "lockedText": "Assoleix «{name}» per rebre-la.",
+      "pageTitle": "La teva targeta",
+      "share": "Comparteix la targeta",
+      "shareSubject": "El meu pas «{name}» a CMFI Connect"
+    },
+    "collective": {
+      "title": "El camí del grup",
+      "sharedThisWeek(plural, param=n)": {
+        "one": "{n} deixeble de {total} ha compartit un informe aquesta setmana",
+        "other": "{n} deixebles de {total} han compartit un informe aquesta setmana"
+      },
+      "empty": "Encara ningú ha compartit res aquesta setmana. Cadascú camina al seu ritme.",
+      "reports(plural, param=n)": {
+        "one": "{n} informe rebut aquesta setmana",
+        "other": "{n} informes rebuts aquesta setmana"
+      },
+      "noDisciples": "El camí també es fa junts: quan acompanyis deixebles, el seu camí de la setmana apareixerà aquí, sense noms.",
+      "anonymous": "Un total per al grup, sense noms i sense classificació."
+    }
+  },
+  "menu": {
+    "open": "Obre el menú",
+    "discover": "Descobreix",
+    "seeProfile": "Mostra el meu perfil"
+  },
+  "me": {
+    "title": "El meu perfil",
+    "firstDay": "Omple el teu primer informe: la teva ratxa comença avui.",
+    "edit": "Edita el meu perfil",
+    "journey": "El meu camí",
+    "streak": "Ratxa",
+    "steps": "Passos",
+    "timeMonth": "Amb Déu aquest mes",
+    "nextStep": "següent: {name}",
+    "soulsDue": "{n} per tornar a contactar",
+    "souls(plural, param=n)": {
+      "one": "{n} persona",
+      "other": "{n} persones"
+    }
+  },
+  "settings": {
+    "analytics": "Ajuda a millorar l'app",
+    "analyticsText": "Estadístiques d'ús, sense el teu nom, el teu número ni el que escrius",
+    "title": "Configuració",
+    "practice": "La meva pràctica",
+    "help": "Ajuda",
+    "contact": "Contacta amb nosaltres",
+    "privacy": "Privadesa",
+    "terms": "Condicions d'ús",
+    "storage": "Emmagatzematge",
+    "bibleAudio": "Bíblia en àudio descarregada"
+  },
+  "reading": {
+    "title": "La meva lectura",
+    "moreSubtitle": "Els llibres que llegeixes, pàgina a pàgina",
+    "moreCount(plural, param=n)": {
+      "one": "{n} llibre en curs",
+      "other": "{n} llibres en curs"
+    },
+    "add": "Afegeix un llibre",
+    "reading": "En curs",
+    "finished": "Acabats",
+    "setAside": "Deixats de banda",
+    "empty": "Encara cap llibre",
+    "emptyText": "Afegeix el llibre que llegeixes: les pàgines del teu informe el faran avançar.",
+    "page": "Pàgina {page} de {total}",
+    "finishedOn": "Acabat el {date}",
+    "monthBooks(plural, param=n)": {
+      "one": "llibre el {month}",
+      "other": "llibres el {month}"
+    },
+    "inYear": "el {year}",
+    "pagesRead": "pàgines llegides",
+    "chart": "Llibres acabats cada mes del {year}",
+    "chartMonth(plural, param=n)": {
+      "one": "{month}: {n} llibre",
+      "other": "{month}: {n} llibres"
+    },
+    "pick": "Quin llibre estàs llegint?",
+    "mine": "Els meus llibres en curs",
+    "choose": "Tria el llibre llegit",
+    "change": "Canvia",
+    "current": "Llibre actual",
+    "readUpTo": "Ja llegit fins a la pàgina {page}",
+    "willReach": "Arribes a la pàgina {page} de {total}",
+    "searchHint": "Títol o autor",
+    "searchUnavailable": "La cerca no respon ara mateix. Escriu el llibre a mà.",
+    "noResult": "No s'ha trobat cap llibre. Escriu-lo a mà.",
+    "manual": "No el trobes? Escriu el títol, l'autor i les pàgines",
+    "fieldTitle": "Títol",
+    "fieldAuthor": "Autor",
+    "fieldPages": "Nombre de pàgines",
+    "titleRequired": "Escriu el títol.",
+    "pagesRequired": "Escriu el nombre de pàgines (d'1 a 20.000).",
+    "pages(plural, param=n)": {
+      "one": "{n} pàgina",
+      "other": "{n} pàgines"
+    },
+    "pagesUnknown": "pàgines per escriure",
+    "added": "«{title}» afegit a la teva lectura",
+    "finishedQuestion": "Has acabat aquest llibre?",
+    "finishedText": "Has arribat a la pàgina {page} de {total}.",
+    "finishedYes": "Sí, l'he acabat",
+    "finishedNo": "Encara no, continuo",
+    "finishedToast": "Molt bé, llibre acabat!",
+    "monthCount(plural, param=n)": {
+      "one": "El teu primer llibre del {month}",
+      "other": "Llibre número {n} del {month}"
+    },
+    "markFinished": "Marca com a acabat",
+    "readAgain": "Torna'l a llegir",
+    "putAside": "Deixa'l de banda",
+    "remove": "Treu de la meva lectura",
+    "removeTitle": "Vols treure aquest llibre?",
+    "removeText": "«{title}» surt de la teva lectura. Les pàgines dels teus informes es mantenen.",
+    "booksFinished(plural, param=n)": {
+      "zero": "Cap llibre acabat en el període",
+      "one": "{n} llibre acabat en el període",
+      "other": "{n} llibres acabats en el període"
+    },
+    "bookOf": "Llibre: {title}",
+    "edit": "Edita",
+    "editTitle": "Edita el llibre",
+    "save": "Desa",
+    "saved": "Llibre actualitzat."
+  },
+  "games": {
+    "soonTitle": "Els jocs arriben aviat",
+    "soonText": "Aprèn la Paraula jugant: nivells, punts i una classificació entre els membres. Només una mica més de paciència!",
+    "start": "Comença",
+    "replay": "Torna a jugar",
+    "check": "Comprova",
+    "next": "Continua",
+    "locked": "Acaba primer la lliçó anterior.",
+    "right": "Molt bé!",
+    "wrong": "No del tot",
+    "rightAnswer": "La resposta correcta: {answer}",
+    "retry": "Tornem-hi",
+    "quit": "Surt de la lliçó",
+    "quitTitle": "Vols sortir de la lliçó?",
+    "quitText": "Les teves respostes d'aquesta lliçó no es guardaran.",
+    "quitConfirm": "Surt",
+    "done": "Lliçó acabada!",
+    "perfect": "Sense cap error!",
+    "replayDone": "Lliçó repassada!",
+    "points": "Punts",
+    "firstTry": "Al primer intent",
+    "stars": "Estrelles",
+    "streak(plural, param=n)": {
+      "one": "{n} dia seguit",
+      "other": "{n} dies seguits"
+    },
+    "levelUp": "Has arribat al nivell {n}!",
+    "level": "Nivell {n}",
+    "levelOf": "Nivell {n} · {done} de {total}",
+    "goal": "{done} de {goal}",
+    "goalLabel": "Objectiu del dia: {done} punts de {goal}",
+    "pointsLabel": "{n} punts",
+    "streakLabel": "Ratxa de jocs",
+    "sending": "Enviant la teva lliçó…",
+    "sendFailed": "No s'ha pogut enviar la teva lliçó. No s'ha perdut: torna-ho a provar quan hi hagi connexió.",
+    "sendRetry": "Torna-ho a provar",
+    "lessonDone": "Lliçó feta",
+    "lessonLocked": "Lliçó bloquejada",
+    "leaderboard": "Classificació",
+    "week": "Aquesta setmana",
+    "ever": "De sempre",
+    "scopeAll": "Tothom",
+    "scopeCircle": "El meu cercle",
+    "joinTitle": "Vols aparèixer a la classificació?",
+    "joinText": "Els altres membres veuran el teu nom d'usuari, la teva foto i els teus punts de joc. Pots canviar d'opinió en qualsevol moment.",
+    "joinYes": "Sí, hi participo",
+    "joinNo": "No, gràcies",
+    "appear": "Apareix a la classificació",
+    "boardEmpty": "Encara ningú ha jugat aquesta setmana. Sigues el primer.",
+    "boardEmptyCircle": "Ningú del teu cercle té punts aquí encara.",
+    "notInBoard": "No apareixes a la classificació.",
+    "you": "Tu",
+    "dailyTitle": "Repte del dia",
+    "dailyText": "5 preguntes · +15 punts",
+    "dailyDone": "Repte del dia fet. Fins demà!",
+    "dailyEnd": "Repte fet!",
+    "seeBoard": "Mostra la classificació",
+    "rank": "Lloc {n}",
+    "sendLater": "Pots marxar: s'enviarà sol tan bon punt hi hagi connexió.",
+    "readIn": "Llegeix a «{place}»",
+    "levelStars": "Estrelles: {stars} de {total}",
+    "combo(plural, param=n)": {
+      "one": "{n} seguits!",
+      "other": "{n} seguits!"
+    },
+    "letters": "ABCD",
+    "orderHint": "Toca els elements en l'ordre correcte. Toca una casella per buidar-la.",
+    "matchHint": "Toca un element de l'esquerra i després el que li correspon a la dreta.",
+    "offlineTitle": "Juga sense connexió",
+    "offlineText(plural, param=n)": {
+      "one": "Descarrega la lliçó d'aquest curs",
+      "other": "Descarrega les {n} lliçons d'aquest curs"
+    },
+    "offlineKept": "Curs guardat al teu telèfon",
+    "offlineLoading": "Descarregant…",
+    "offlineUpdate": "Actualitza",
+    "offlineRemove": "Treu del telèfon",
+    "offlineDone": "Curs guardat: pots jugar sense xarxa.",
+    "offlineBanner": "Sense connexió: les teves lliçons s'enviaran tan bon punt torni la xarxa.",
+    "flightShort": "Bonus",
+    "offlineKeptShort": "Guardat",
+    "offlineShort(plural, param=n)": {
+      "one": "{n} lliçó",
+      "other": "{n} lliçons"
+    },
+    "flightTitle": "Vers en vol",
+    "flightText": "Bonus: atrapa en ordre les paraules d'un vers",
+    "flightHint": "Toca a sobre o a sota de la Zoé perquè voli, i atrapa les paraules en ordre.",
+    "flightWon": "Vers après!",
+    "flightLost": "La Zoé ha perdut els cors",
+    "flightLostText": "No passa res: el vers t'espera. Torna-ho a provar!",
+    "flightAgain": "Torna-ho a provar",
+    "flightNext": "Un altre vers",
+    "flightDone": "Fet",
+    "journey": {
+      "title": "La conquesta de Canaan",
+      "subtitle": "D'Egipte a Canaan, un vers per etapa",
+      "stage": "Etapa {n} de {total}",
+      "places": [
+        "Egipte",
+        "El camí de sortida d'Egipte",
+        "La mar Roja",
+        "Elim",
+        "Rafidim",
+        "El Sinaí",
+        "El tabernacle",
+        "Cadesh",
+        "Les planes de Moab",
+        "El Jordà",
+        "Jericó",
+        "Canaan"
+      ],
+      "stories": [
+        "Esclau a Egipte, Israel clama, i Déu l'escolta.",
+        "La nit de la Pasqua, el SENYOR treu el seu poble.",
+        "El mar s'obre: Israel hi passa a peu eixut.",
+        "Després de la set, dotze fonts i setanta palmeres.",
+        "Amalec ataca; Moisès manté les mans alçades.",
+        "Al peu de la muntanya, Déu dona la seva llei.",
+        "La glòria del SENYOR omple la tenda.",
+        "Deu espies tenen por; Josuè i Caleb creuen.",
+        "Abans d'entrar-hi, Moisès recorda a Israel que estimi Déu.",
+        "El riu s'atura davant l'arca de l'aliança.",
+        "Set dies de marxa, i les muralles cauen.",
+        "La terra promesa: Déu ha mantingut totes les seves paraules."
+      ],
+      "won": "Etapa superada!",
+      "finished": "Has entrat a Canaan!",
+      "finishedText": "D'Egipte a Canaan: has guardat els dotze versos del viatge.",
+      "next": "Etapa següent",
+      "map": "Mostra el mapa",
+      "play": "Juga",
+      "free": "Vol lliure",
+      "freeText": "Un vers a l'atzar, només per gust",
+      "locked": "{place}, etapa tancada",
+      "open": "{place}, etapa per jugar",
+      "done": "{place}, etapa superada",
+      "kept": "{n} de {total}"
+    },
+    "flightHearts(plural, param=n)": {
+      "one": "{n} cor",
+      "other": "{n} cors"
+    }
+  },
+  "sheetImport": {
+    "title": "Importa des d'Excel",
+    "intro": "Omple els teus dies passats d'un cop: un fitxer Excel, una fila per dia. Un dia que ja té informe no se substitueix mai.",
+    "dateColumn": "Data",
+    "modelName": "plantilla_informe",
+    "modelTitle": "Aconsegueix la plantilla",
+    "modelText": "Un fitxer Excel amb els teus elements com a columnes. Escriu una fila per dia: la data (2026-11-03 o 03/11/2026), i després els teus números. Les durades són en minuts.",
+    "modelButton": "Descarrega la plantilla",
+    "fileTitle": "Tria el teu fitxer omplert",
+    "fileText": "Un fitxer .xlsx amb el format de la plantilla. No es desa res fins que ho confirmis.",
+    "fileButton": "Tria un fitxer Excel",
+    "notExcel": "Aquest fitxer no és un fitxer Excel (.xlsx) llegible.",
+    "toFill(plural, param=n)": {
+      "one": "{n} dia per importar",
+      "other": "{n} dies per importar"
+    },
+    "nothing": "Cap dia per importar en aquest fitxer.",
+    "alreadyFilled(plural, param=n)": {
+      "one": "{n} dia ja omplert, es deixa tal com està",
+      "other": "{n} dies ja omplerts, es deixen tal com estan"
+    },
+    "future(plural, param=n)": {
+      "one": "{n} fila en el futur, ignorada",
+      "other": "{n} files en el futur, ignorades"
+    },
+    "badRows(plural, param=n)": {
+      "one": "{n} fila il·legible (fila {rows}): cal corregir una data o un número",
+      "other": "{n} files il·legibles (files {rows}): cal corregir una data o un número"
+    },
+    "unknownColumns": "Columnes no reconegudes: {columns}",
+    "run(plural, param=n)": {
+      "one": "Importa {n} dia",
+      "other": "Importa {n} dies"
+    },
+    "progress": "{done} de {total}…",
+    "saved(plural, param=n)": {
+      "one": "{n} dia importat.",
+      "other": "{n} dies importats."
+    },
+    "failed(plural, param=n)": {
+      "one": "No s'ha pogut desar {n} dia.",
+      "other": "No s'han pogut desar {n} dies."
+    },
+    "exportTile": "Exporta",
+    "exportHint": "PDF, full de càlcul, WhatsApp",
+    "importTile": "Importa",
+    "importHint": "Des d'Excel"
+  },
+  "donation": {
+    "title": "Dóna",
+    "menuHint": "Dóna suport a aquesta app, amb l'import que triïs",
+    "intro": "Dóna suport a aquesta app amb un donatiu de l'import que triïs. Pagues amb Mobile Money o amb targeta, de manera segura.",
+    "amount": "Import",
+    "other": "Un altre import",
+    "bounds": "Entre {min} i {max}.",
+    "give": "Dóna {amount}",
+    "giveCard": "Dóna {amount} amb targeta",
+    "unavailable": "El pagament no està disponible per ara. Torna-ho a provar més tard.",
+    "waitingSlow": "Encara esperant. El teu donatiu es registrarà tan bon punt arribi el pagament, encara que tanquis aquesta pàgina.",
+    "waitingCard": "Introdueix la teva targeta a la pàgina de pagament segura. El teu donatiu es confirma aquí tan bon punt es rebi el pagament.",
+    "thanksTitle": "Gràcies pel teu donatiu!",
+    "thanksText": "Hem rebut el teu donatiu de {amount}. Que el Senyor et ho torni cent vegades més.",
+    "verse": "«Déu estima el qui dóna de bon grat.» (2 Corintis 9:7)",
+    "done": "Fet"
+  },
+  "tour": {
+    "skip": "Omet",
+    "next": "Següent",
+    "done": "Entès",
+    "stepOf": "{n}/{total}",
+    "replay": "Mostra de nou les visites dels espais",
+    "replayText": "Cada espai es presentarà de nou",
+    "replayed": "Fet: cada espai es tornarà a presentar la propera vegada que hi entris.",
+    "spaces": {
+      "home": "Inici",
+      "reports": "Informe",
+      "games": "Jocs",
+      "bible": "Bíblia",
+      "you": "Tu",
+      "prayer": "Oració",
+      "hymns": "Cants",
+      "teachings": "Ensenyaments",
+      "ministry": "El nostre ministeri",
+      "events": "Esdeveniments",
+      "donate": "Dóna",
+      "premium": "Premium",
+      "documents": "Els nostres documents",
+      "notifications": "Notificacions"
+    },
+    "steps": {
+      "homeDay": {
+        "title": "El teu dia d'un cop d'ull",
+        "text": "L'anell daurat s'omple amb el teu informe diari. Al costat: els teus objectius, els teus retirs, la teva ratxa i els dies de la teva setmana."
+      },
+      "homeReport": {
+        "title": "L'informe d'avui",
+        "text": "Comença'l aquí, o continua on ho havies deixat. Es desa fins i tot sense connexió."
+      },
+      "homeShortcuts": {
+        "title": "Cants i oració",
+        "text": "Els cançoners de la comunitat i els teus retirs de 15 minuts són a un toc."
+      },
+      "homeBell": {
+        "title": "Anuncis",
+        "text": "La campana et porta les notícies dels teus responsables; una insígnia t'avisa quan hi ha alguna cosa nova."
+      },
+      "reportsViews": {
+        "title": "Avui, Historial, Resum",
+        "text": "Omple el teu dia, repassa els dies passats i mira el teu camí durant la setmana, el mes o l'any."
+      },
+      "reportsDay": {
+        "title": "Un altre dia",
+        "text": "T'has oblidat d'omplir ahir? Tria el dia al calendari."
+      },
+      "reportsStopwatch": {
+        "title": "El cronòmetre",
+        "text": "Cronometra la teva oració o la teva lectura: els minuts s'afegeixen sols al teu informe."
+      },
+      "reportsItems": {
+        "title": "Els teus elements i objectius",
+        "text": "Afegeix els teus propis elements i fixa un objectiu per a cadascun, al teu ritme."
+      },
+      "reportsExport": {
+        "title": "Exporta els teus informes",
+        "text": "En PDF per imprimir o enviar, en full de càlcul per a Excel o en missatge per a WhatsApp, del període que triïs. És una funció Premium."
+      },
+      "gamesStats": {
+        "title": "El teu progrés",
+        "text": "La teva ratxa, els teus punts i l'objectiu d'avui; més avall, el teu camí de lliçons. Els punts són per al joc, mai una mesura de la teva fe."
+      },
+      "gamesExtras": {
+        "title": "Classificació, vol i sense connexió",
+        "text": "Uneix-te a la classificació si vols, vola cap a Canaan amb «Vers en vol» i guarda un curs per jugar sense connexió."
+      },
+      "biblePassage": {
+        "title": "Llibre i capítol",
+        "text": "Toca aquí per triar un passatge, o llisca per canviar de capítol. Toca un vers per ressaltar-lo, desar-lo o compartir-lo."
+      },
+      "bibleVersion": {
+        "title": "La versió",
+        "text": "Canvia de traducció i descarrega'n una per llegir i cercar sense connexió."
+      },
+      "bibleListen": {
+        "title": "Escolta la Paraula",
+        "text": "La veu del teu telèfon et llegeix el capítol, vers a vers."
+      },
+      "bibleMore": {
+        "title": "Encara més",
+        "text": "El teu pla de lectura, la memorització, Els meus versos, la concordança i el punt de llibre són aquí."
+      },
+      "youCard": {
+        "title": "La teva targeta",
+        "text": "La teva foto, el teu nom i el teu nom d'usuari: els teus germans i germanes et troben pel nom d'usuari."
+      },
+      "youNumbers": {
+        "title": "El teu camí",
+        "text": "La teva ratxa, els teus passos i el teu temps amb Déu aquest mes. Són teus: tu tries què comparteixes."
+      },
+      "youDiscover": {
+        "title": "Descobreix",
+        "text": "Esdeveniments, el nostre ministeri, ensenyaments en àudio i els documents de la comunitat."
+      },
+      "youSettings": {
+        "title": "Configuració",
+        "text": "Recordatoris, aparença, idioma… i una manera de tornar a veure aquestes visites quan vulguis."
+      },
+      "prayerToday": {
+        "title": "L'oració d'avui",
+        "text": "Els dies que has pregat aquesta setmana, el teu temps d'oració i el retir per començar ara."
+      },
+      "prayerReminders": {
+        "title": "Els teus recordatoris",
+        "text": "Tria una hora per a cada retir: matí, migdia, vespre i nit."
+      },
+      "prayerRoutine": {
+        "title": "La teva rutina diària",
+        "text": "Quatre retirs de 15 minuts, guiats punt per punt. Cadascun afegeix el seu temps al teu informe."
+      },
+      "prayerTogether": {
+        "title": "Preguem junts",
+        "text": "Crea un tema d'importunitat i convida germans i germanes a portar-lo amb tu."
+      },
+      "hymnsBook": {
+        "title": "El cançoner",
+        "text": "Llisca la coberta o toca-ne el nom per canviar de cançoner. Tot funciona sense connexió."
+      },
+      "hymnsNumber": {
+        "title": "Ves al número",
+        "text": "Escriu el número anunciat al culte i el cant s'obre."
+      },
+      "hymnsSearch": {
+        "title": "Cerca",
+        "text": "Troba un cant pel títol o per unes quantes paraules de la lletra."
+      },
+      "hymnsViews": {
+        "title": "Preferits i recents",
+        "text": "Toca l'estrella d'un cant per guardar-lo; els últims que has cantat t'esperen aquí."
+      },
+      "teachingsSearch": {
+        "title": "Troba un missatge",
+        "text": "Pel títol, el ponent o una paraula de la descripció."
+      },
+      "teachingsFilters": {
+        "title": "Filtra",
+        "text": "Tria un ponent, un any o una edició."
+      },
+      "teachingsCategories": {
+        "title": "Temes",
+        "text": "Passa d'un tema a l'altre; «Descarregats» guarda els teus missatges per escoltar sense connexió."
+      },
+      "ministryNations": {
+        "title": "Les nacions",
+        "text": "Fes girar el globus de les nacions on l'obra és present i prega per cadascuna."
+      },
+      "ministryLives": {
+        "title": "El nostre fundador i el nostre responsable",
+        "text": "La seva vida, les seves dates clau i el que Déu ha fet per mitjà d'ells."
+      },
+      "ministryMenu": {
+        "title": "El nostre propòsit, missioners i herois",
+        "text": "Els tres objectius del ministeri i la vida dels qui l'han servit."
+      },
+      "eventsNext": {
+        "title": "Esdeveniments de la comunitat",
+        "text": "El proper es mostra aquí: toca'l per veure'n el programa, inscriure't, rebre un recordatori o afegir-lo al calendari."
+      },
+      "donateAmounts": {
+        "title": "El teu donatiu",
+        "text": "Tria un import o escriu el teu. El teu suport fa viure l'app per a tota la comunitat."
+      },
+      "donateMethod": {
+        "title": "El teu mètode de pagament",
+        "text": "Mobile Money o targeta, en la moneda del teu país."
+      },
+      "donateGive": {
+        "title": "Dóna",
+        "text": "El pagament passa per una pàgina segura. «Déu estima el qui dóna de bon grat» (2 Corintis 9:7)."
+      },
+      "premiumBenefits": {
+        "title": "El que afegeix Premium",
+        "text": "Comoditats addicionals, com els ensenyaments sense connexió, el teu any amb Déu o el widget. El cor de l'app continua sent gratuït."
+      },
+      "premiumPlans": {
+        "title": "Els plans",
+        "text": "Tria la durada que et convingui: mensual, de sis mesos, anual o per a tota la vida."
+      },
+      "documentsSearch": {
+        "title": "Troba un document",
+        "text": "Pel títol, la descripció o la categoria. Toca un document per obrir-lo, la fletxa per guardar-lo."
+      },
+      "documentsCategories": {
+        "title": "Categories",
+        "text": "Recorre la biblioteca tema per tema."
+      },
+      "notificationsInbox": {
+        "title": "Anuncis",
+        "text": "Les notícies dels teus responsables arriben aquí, amb les seves imatges i PDF."
+      }
+    }
+  }
+}

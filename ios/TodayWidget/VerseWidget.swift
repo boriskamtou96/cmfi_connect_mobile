@@ -81,6 +81,27 @@ private enum VerseFallback {
       "sample": "क्योंकि परमेश्वर ने जगत से ऐसा प्रेम रखा कि उसने अपना एकलौता पुत्र दे दिया।",
       "sample_ref": "यूहन्ना 3:16",
     ],
+    "pt": [
+      "name": "Versículo do dia",
+      "description": "Um versículo da Bíblia todos os dias.",
+      "empty": "Abre a app para receber o versículo do dia.",
+      "sample": "Porque Deus amou ao mundo de tal maneira, que deu o seu Filho unigênito.",
+      "sample_ref": "João 3:16",
+    ],
+    "sw": [
+      "name": "Mstari wa siku",
+      "description": "Mstari wa Biblia kila siku.",
+      "empty": "Fungua programu ili upokee mstari wa siku.",
+      "sample": "Kwa maana Mungu aliupenda ulimwengu kiasi kwamba akamtoa Mwanawe pekee.",
+      "sample_ref": "Yohana 3:16",
+    ],
+    "ru": [
+      "name": "Стих дня",
+      "description": "Стих из Библии каждый день.",
+      "empty": "Открой приложение, чтобы получить стих дня.",
+      "sample": "Ибо так возлюбил Бог мир, что отдал Сына Своего Единородного.",
+      "sample_ref": "Иоанна 3:16",
+    ],
   ]
 
   static var language: String {

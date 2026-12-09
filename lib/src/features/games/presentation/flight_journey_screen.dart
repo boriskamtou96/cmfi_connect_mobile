@@ -560,7 +560,7 @@ class _StageLabel extends StatelessWidget {
             children: [
               for (var i = 0; i < JourneyProgress.maxHearts; i++)
                 Padding(
-                  padding: const EdgeInsets.only(right: 2),
+                  padding: const EdgeInsetsDirectional.only(end: 2),
                   child: Icon(
                     AppIcons.heartFilled,
                     size: 14,

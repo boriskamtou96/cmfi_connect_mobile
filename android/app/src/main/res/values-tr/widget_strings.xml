@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home-screen widget in the launcher's list (TodayWidgetProvider) -->
+<resources>
+    <string name="today_widget_name">Bugünün raporu</string>
+    <string name="today_widget_description">Günlük raporun ve hedeflerin.</string>
+    <string name="today_widget_title">Bugün</string>
+    <string name="today_widget_todo">Doldurulacak</string>
+    <!-- the "Verset du jour" widget (VerseWidgetProvider) -->
+    <string name="verse_widget_name">Günün ayeti</string>
+    <string name="verse_widget_description">Her gün bir Kutsal Kitap ayeti.</string>
+    <string name="verse_widget_title">Günün ayeti</string>
+    <string name="verse_widget_empty">Günün ayetini görmek için uygulamayı aç.</string>
+    <string name="verse_widget_sample">Çünkü Tanrı dünyayı o kadar çok sevdi ki, biricik Oğlu\'nu verdi.</string>
+    <string name="verse_widget_sample_reference">Yuhanna 3:16</string>
+</resources>

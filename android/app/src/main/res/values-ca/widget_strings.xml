@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home-screen widget in the launcher's list (TodayWidgetProvider) -->
+<resources>
+    <string name="today_widget_name">Informe d\'avui</string>
+    <string name="today_widget_description">El teu informe del dia i els teus objectius.</string>
+    <string name="today_widget_title">Avui</string>
+    <string name="today_widget_todo">Per omplir</string>
+    <!-- the "Verset du jour" widget (VerseWidgetProvider) -->
+    <string name="verse_widget_name">Vers del dia</string>
+    <string name="verse_widget_description">Un vers de la Bíblia cada dia.</string>
+    <string name="verse_widget_title">Vers del dia</string>
+    <string name="verse_widget_empty">Obre l\'app per veure el vers del dia.</string>
+    <string name="verse_widget_sample">Déu estimà tant el món, que va donar el seu Fill unigènit.</string>
+    <string name="verse_widget_sample_reference">Joan 3:16</string>
+</resources>

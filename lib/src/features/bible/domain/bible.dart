@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'reading_plan.dart';
+
 /// A book of a Bible: its USFM code ("JHN"), its name in that Bible, its
 /// place (1 to 66) and how many chapters it has.
 class BibleBook {
@@ -26,6 +28,10 @@ class BibleBook {
   /// Genesis to Malachi.
   bool get oldTestament => order <= 39;
 
+  /// One of the 66 books of the app ([planBooks]): the deuterocanonical
+  /// books some Bibles of the API add after Revelation are left out.
+  bool get canonical => _canonicalBooks.contains(id);
+
   Map<String, dynamic> toJson() => {
     'id': id,
     'name': name,
@@ -33,6 +39,8 @@ class BibleBook {
     'numberOfChapters': chapters,
   };
 }
+
+final _canonicalBooks = {for (final (id, _) in planBooks) id};
 
 /// Some Bibles write the names in capitals ("JEAN"): shown like a title.
 String _bookName(Map<String, dynamic> json) {
@@ -488,6 +496,9 @@ class BibleText {
     final chapters = <String, List<BibleChapter>>{};
     for (final raw in json['books'] as List<dynamic>) {
       final book = raw as Map<String, dynamic>;
+      if (!_canonicalBooks.contains(book['id'])) {
+        continue;
+      }
       books.add(BibleBook.fromJson(book));
       chapters[book['id'] as String] = [
         for (final chapter in book['chapters'] as List<dynamic>)

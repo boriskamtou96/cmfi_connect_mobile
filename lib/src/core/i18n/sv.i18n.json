@@ -1,0 +1,3704 @@
+{
+  "app": {
+    "name": "CMFI Connect",
+    "tagline": "Växa tillsammans, varje dag.",
+    "languageName": "Svenska",
+    "shareInvite": "Ladda ner appen CMFI Connect: {url}"
+  },
+  "common": {
+    "retry": "Försök igen",
+    "cancel": "Avbryt",
+    "save": "Spara",
+    "close": "Stäng",
+    "back": "Tillbaka",
+    "soon": "Snart",
+    "optional": "(valfritt)",
+    "and": "och",
+    "loading": "Laddar…",
+    "done": "Klart",
+    "rangeStart": "Från",
+    "rangeEnd": "Till"
+  },
+  "errors": {
+    "network": "Ingen internetanslutning. Kontrollera nätverket och försök igen.",
+    "unauthorized": "Din session har gått ut. Logga in igen.",
+    "invalidCredentials": "Fel telefonnummer eller lösenord.",
+    "badRequest": "Någon uppgift är ogiltig.",
+    "conflict": "Det här finns redan.",
+    "notFound": "Hittades inte.",
+    "server": "Servern råkade ut för ett problem. Försök igen om en stund.",
+    "unknown": "Något gick fel. Försök igen.",
+    "forbidden": "Du har inte behörighet att göra det här.",
+    "eventFull": "Det finns inga platser kvar på det här evenemanget.",
+    "registrationClosed": "Anmälan till det här evenemanget är stängd.",
+    "mediaTooLarge": "Bilden är för stor (högst 8 MB).",
+    "mediaUnsupported": "Välj en JPEG- eller PNG-bild.",
+    "notParticipant": "Gå först med i ämnet för att räkna dina förkunnelser.",
+    "importunityClosed": "Det här ämnet är stängt: förkunnelser räknas inte längre.",
+    "usernameNotFound": "Ingen har det här användarnamnet. Kontrollera stavningen.",
+    "ownerCannotLeave": "Du skapade det här ämnet: radera det i stället för att lämna det.",
+    "tooManyPeople": "Dina listor är fulla (högst 500 personer).",
+    "avatarInvalid": "Det här fotot kan inte användas. Välj ett annat.",
+    "reportsNotShared": "Den här medlemmen delar inte längre sina rapporter.",
+    "invalidPhone": "Numret känns inte igen. Lägg till landskoden (+237…).",
+    "providerUnavailable": "Operatören tar inte emot den här betalningen just nu.",
+    "amountOutOfBounds": "Beloppet ligger utanför vad operatören godkänner.",
+    "alreadyPaid": "Din anmälan är redan betald.",
+    "paymentsDisabled": "Betalning med mobila pengar är inte tillgänglig ännu.",
+    "paymentRequired": "Det här evenemanget är avgiftsbelagt: betala din anmälan med mobila pengar.",
+    "paidRegistration": "Betald anmälan: kontakta arrangörerna för att avboka den.",
+    "eventHasPayments": "Medlemmar har betalat: återbetala först deras betalningar från adminwebbplatsen.",
+    "peoplePaid": "Antalet personer i en betald anmälan kan inte längre ändras.",
+    "cardsDisabled": "Kortbetalning är inte tillgänglig just nu.",
+    "cardMinimum": "Beloppet är för litet för kortbetalning: betala med mobila pengar."
+  },
+  "validation": {
+    "required": "Det här fältet är obligatoriskt",
+    "phoneRequired": "Ange ditt nummer",
+    "passwordRequired": "Ange ditt lösenord",
+    "passwordTooShort": "Minst 6 tecken",
+    "invalidPhone": "Ogiltigt telefonnummer",
+    "invalidEmail": "Ogiltig e-postadress",
+    "invalidCode": "Bara bokstäver och siffror, inga mellanslag"
+  },
+  "welcome": {
+    "seek": {
+      "before": "Sök ",
+      "marked": "Gud",
+      "after": " först, varje dag",
+      "text": "Notera din bibelläsning, bön och fasta på några sekunder… och se dina framsteg vecka för vecka."
+    },
+    "worship": {
+      "before": "Sjung och ",
+      "marked": "be",
+      "after": ", var du än är",
+      "text": "Hitta gemenskapens psalmer och bär bönämnena tillsammans med dina bröder och systrar varje dag."
+    },
+    "community": {
+      "before": "Var nära din ",
+      "marked": "gemenskap",
+      "after": "",
+      "text": "Din församlings evenemang och meddelanden på ett och samma ställe, så att du aldrig missar något."
+    },
+    "step": "Skärm {current} av {total}",
+    "sample": {
+      "name": "Grace",
+      "withGod": "1 h 15 med Gud idag",
+      "streakDays": "24 d",
+      "bibleReading": "Bibelläsning",
+      "chapters": "10 kap.",
+      "hymnNumber": "Nr 1",
+      "hymnTitle": "Donnons-Lui la gloire",
+      "hymnBook": "Chants d'édification, volume 1",
+      "hymnLines": "Alléluia, louez notre Dieu,\nLe Tout-Puissant qui a pris Son règne.",
+      "hymnChorus": "Donnons-Lui la gloire (2x)",
+      "praying": "12 personer ber",
+      "retreat": "Ungdomsretreat",
+      "place": "Yaoundé · 3 dagar",
+      "register": "Anmäl dig",
+      "announcement": "Meddelande",
+      "notice": "Söndagsgudstjänsten börjar kl. 9."
+    },
+    "next": "Fortsätt",
+    "skip": "Hoppa över",
+    "createAccount": "Skapa mitt konto",
+    "haveAccount": "Jag har redan ett konto"
+  },
+  "auth": {
+    "phone": "Telefon",
+    "dialCode": "Landskod: {code}",
+    "password": "Lösenord",
+    "showPassword": "Visa lösenord",
+    "hidePassword": "Dölj lösenord",
+    "login": {
+      "title": "Välkommen tillbaka",
+      "subtitle": "Logga in för att fortsätta din vandring med Gud och din gemenskap.",
+      "welcomeBack": "Vad roligt att du är här!",
+      "submit": "Logga in",
+      "noAccount": "Har du inget konto ännu?",
+      "createAccount": "Skapa ett konto"
+    },
+    "register": {
+      "step": "{current} / {total}",
+      "title": "Skapa ditt konto",
+      "subtitle": "Du loggar in med ditt telefonnummer.",
+      "firstName": "Förnamn",
+      "lastName": "Efternamn",
+      "passwordHelp": "Minst 6 tecken",
+      "email": "E-post",
+      "submit": "Fortsätt",
+      "haveAccount": "Har du redan ett konto?",
+      "login": "Logga in",
+      "alreadyUsed": "Det här telefonnumret eller den här e-postadressen har redan ett konto. Logga in i stället.",
+      "emailHint": "du@exempel.se"
+    },
+    "church": {
+      "title": "Din kyrka",
+      "subtitle": "Det hjälper dina ledare att hitta dig. Du kan ändra det senare.",
+      "editTitle": "Min profil",
+      "editSubtitle": "Uppdatera ditt namn, din kyrka och din församling.",
+      "country": "Land",
+      "countryHint": "Välj ditt land",
+      "city": "Stad",
+      "cityHint": "Yaoundé",
+      "church": "Kyrka",
+      "churchHint": "Din kyrkas namn",
+      "assembly": "Församling",
+      "assemblyHint": "Din församlings namn",
+      "info": "Har du flyttat eller bytt församling? Du kan uppdatera allt från din profil.",
+      "submit": "Slutför",
+      "skip": "Hoppa över det här steget",
+      "saved": "Profilen har sparats"
+    },
+    "forgot": {
+      "link": "Har du glömt ditt lösenord?",
+      "title": "Glömt lösenord",
+      "phoneText": "Ange ditt nummer: vi skickar en kod med sms så att du kan välja ett nytt lösenord.",
+      "sendCode": "Få koden",
+      "codeTitle": "Ange koden",
+      "codeText": "Vi har skickat en sexsiffrig kod till {phone}.",
+      "code": "Kod som du fått via sms",
+      "codeInvalid": "Koden har 6 siffror",
+      "verify": "Verifiera",
+      "resend": "Skicka koden igen",
+      "resendIn": "Skicka igen om {seconds} s",
+      "changeNumber": "Byt nummer",
+      "passwordTitle": "Nytt lösenord",
+      "passwordText": "Välj ett nytt lösenord för ditt konto.",
+      "submit": "Spara och logga in",
+      "done": "Lösenordet är ändrat. Välkommen tillbaka!",
+      "remembered": "Kommer du ihåg det?",
+      "invalidCode": "Koden stämmer inte.",
+      "expired": "Koden har gått ut. Be om en ny.",
+      "tooManyRequests": "För många försök. Försök igen om en stund.",
+      "unavailable": "Det går inte att återställa lösenordet just nu.",
+      "noAccount": "Inget konto använder det här numret.",
+      "adminText": "Be en ledare i din församling eller teamet för CMFI Connect att ge dig ett tillfälligt lösenord.",
+      "adminNext": "Logga in med ditt nummer och det lösenordet: appen ber dig välja ett nytt direkt.",
+      "writeTeam": "Skriv till teamet",
+      "mailSubject": "Glömt lösenord"
+    },
+    "biometric": {
+      "faceId": "Face ID",
+      "touchId": "Touch ID",
+      "fingerprint": "ditt fingeravtryck",
+      "face": "ditt ansikte",
+      "signIn": "Logga in med {method}",
+      "askTitle": "Logga in med {method}?",
+      "askText": "Nästa gång behöver du inte skriva ditt lösenord: det ligger kvar i telefonens säkra valv.",
+      "enable": "Aktivera",
+      "later": "Senare",
+      "reason": "Logga in på CMFI Connect",
+      "enableReason": "Aktivera snabb inloggning på CMFI Connect",
+      "changed": "Ditt lösenord har ändrats: logga in med lösenordet och aktivera sedan {method} igen.",
+      "settings": "Logga in med {method}",
+      "settingsText": "Utan att skriva ditt lösenord",
+      "passwordTitle": "Ditt lösenord",
+      "passwordLabel": "Lösenord",
+      "confirm": "Bekräfta",
+      "enabled": "Inloggning med {method} är aktiverad"
+    },
+    "social": {
+      "or": "eller",
+      "orWith": "eller fortsätt med",
+      "continueWith": "Fortsätt med {provider}",
+      "unavailable": "Det går inte att logga in med Google eller Apple just nu.",
+      "failed": "Inloggningen gick inte igenom. Försök igen.",
+      "expired": "Inloggningen har gått ut. Börja om med Google eller Apple.",
+      "completeTitle": "Ett sista steg",
+      "completeText": "Ditt {provider}-konto är verifierat. Ange ditt namn; numret är valfritt.",
+      "create": "Skapa mitt konto",
+      "phoneTakenTitle": "Det här numret har redan ett konto",
+      "phoneTakenText": "Ange dess lösenord för att länka det: sedan kan du logga in med {provider} eller med ditt lösenord.",
+      "link": "Länka och logga in",
+      "identityTaken": "Det här {provider}-kontot är redan länkat till ett annat CMFI Connect-konto."
+    },
+    "change": {
+      "title": "Lösenord",
+      "text": "Välj ett nytt lösenord för ditt konto.",
+      "setTitle": "Skapa ett lösenord",
+      "setText": "Ditt konto loggar in med Google eller Apple. Med ett lösenord kan du också logga in med ditt nummer.",
+      "forcedTitle": "Välj ditt lösenord",
+      "forcedText": "Du loggade in med ett tillfälligt lösenord. Välj ett nytt som bara du känner till för att gå vidare.",
+      "current": "Nuvarande lösenord",
+      "newPassword": "Nytt lösenord",
+      "again": "Bekräfta det nya lösenordet",
+      "mismatch": "De två lösenorden stämmer inte överens.",
+      "same": "Välj ett annat lösenord än det nuvarande.",
+      "submit": "Spara",
+      "done": "Lösenordet har sparats.",
+      "wrongCurrent": "Det nuvarande lösenordet är inte rätt."
+    }
+  },
+  "countries": {
+    "dialCodeTitle": "Landskod",
+    "title": "Ditt land",
+    "search": "Sök efter ett land eller en kod",
+    "none": "Inget land matchar",
+    "change": "Byt land"
+  },
+  "nav": {
+    "home": "Hem",
+    "reports": "Rapport",
+    "hymns": "Psalmer",
+    "prayer": "Bön",
+    "bible": "Bibel",
+    "games": "Spel",
+    "menu": "Du"
+  },
+  "home": {
+    "greeting": "Hej {name}",
+    "greetingNoName": "Hej",
+    "progress": "{filled} av {total}",
+    "progressLabel": "punkter ifyllda",
+    "goals": "mål",
+    "weekTitle": "Din vecka",
+    "community": "Just nu i CMFI",
+    "eventsTitle": "Evenemang",
+    "hymnsTitle": "Psalmer",
+    "hymnsOpen": "Öppna psalmboken",
+    "continueMyReport": "Fortsätt min rapport",
+    "startMyReport": "Börja min rapport",
+    "items": "punkter",
+    "goalsTitle": "Mål",
+    "retreatsTitle": "Retreater",
+    "retreatsValue": "{n} av 4",
+    "streakTitle": "Serie",
+    "resume": "Fortsätt där du slutade",
+    "hymnNumber": "Psalm nr {number}",
+    "seeAll": "Visa alla",
+    "retreatsDone": "Dagens 4 retreater är klara",
+    "days(plural, param=n)": {
+      "one": "{n} dag",
+      "other": "{n} dagar"
+    },
+    "hideNumbers": "Dölj mina siffror",
+    "showNumbers": "Visa mina siffror",
+    "numbersHidden": "dolt",
+    "daysShort": "{n} d",
+    "prayTogether": "Be tillsammans",
+    "invitedBy": "{name} bjuder in dig att be",
+    "soulsTitle": "Själar att kontakta igen",
+    "listenTitle": "Undervisning",
+    "soulsText(plural, param=n)": {
+      "one": "{n} person idag",
+      "other": "{n} personer idag"
+    },
+    "timeToday": "{time} med Gud idag",
+    "timeTodayNone": "Ingen tid med Gud noterad idag än",
+    "timeSpoken": "Tid med Gud: {time}"
+  },
+  "reports": {
+    "title": "Dagsrapport",
+    "myItems": "Mina punkter",
+    "tabs": {
+      "today": "Idag",
+      "history": "Historik",
+      "summary": "Sammanfattning"
+    },
+    "pickDay": "Välj dag",
+    "filled": "{filled} av {total} ifyllda",
+    "statusSaved": "Sparad",
+    "statusModified": "Inte sparad",
+    "standard": "Standard",
+    "personal": "Mina punkter",
+    "createItem": "Skapa en punkt",
+    "add": "Lägg till {label}",
+    "note": "Dagens anteckning",
+    "noteHint": "Ett bibelvers, något du är tacksam för…",
+    "save": "Spara dagen",
+    "saved": "Dagen är sparad",
+    "measure": {
+      "quantity": "{unit}",
+      "duration": "tid",
+      "both": "{unit} och tid",
+      "quantityNoUnit": "antal",
+      "bothNoUnit": "antal och tid"
+    },
+    "times(plural, param=n)": {
+      "one": "{n} gång",
+      "other": "{n} gånger"
+    },
+    "sheet": {
+      "quantity": "Antal",
+      "duration": "Tid",
+      "minus1": "− 1 min",
+      "plus1": "+ 1 min",
+      "removeMinute": "Ta bort en minut",
+      "addMinute": "Lägg till en minut",
+      "holdToRepeat": "Håll nedtryckt för att gå snabbare",
+      "decrease": "Minska",
+      "increase": "Öka",
+      "clear": "Rensa",
+      "validate": "Klart"
+    },
+    "history": {
+      "daysFilled": "{filled} dagar ifyllda av {total}",
+      "legendFilled": "Ifylld",
+      "legendMissing": "Ingen rapport",
+      "none": "Ingen rapport",
+      "fill": "Fyll i",
+      "inProgress": "Pågår",
+      "previousMonth": "Föregående månad",
+      "nextMonth": "Nästa månad",
+      "today": "idag"
+    },
+    "summary": {
+      "week": "Vecka",
+      "month": "Månad",
+      "year": "År",
+      "range": "Från {from} till {to}",
+      "regularity": "Regelbundenhet",
+      "daysFilled": "dagar ifyllda",
+      "missingDays(plural, param=n)": {
+        "one": "{n} dag utan rapport: den {days}",
+        "other": "{n} dagar utan rapport: den {days}"
+      },
+      "missingCount(plural, param=n)": {
+        "one": "{n} dag utan rapport",
+        "other": "{n} dagar utan rapport"
+      },
+      "noMissing": "Ingen dag missad, bra jobbat!",
+      "perDay": "{value} per ifylld dag",
+      "days(plural, param=n)": {
+        "one": "{n} dag",
+        "other": "{n} dagar"
+      },
+      "notFilled": "Inte ifylld ännu",
+      "barsCaption": "Per dag · högsta stapeln: {max}",
+      "barsCaptionMonthly": "Per månad · högsta stapeln: {max}",
+      "empty": "Ingen rapport för den här perioden.",
+      "goalDays(plural, param=n)": {
+        "one": "Målet nåddes {n} dag av {total}",
+        "other": "Målet nåddes {n} dagar av {total}"
+      },
+      "share": "Dela den här sammanfattningen",
+      "goals": "Mål",
+      "goalsAverage": "Genomsnittlig måluppfyllelse",
+      "goalsHint": "Varje dag räknas, även en tom. Idag räknas när den är ifylld.",
+      "evolution": "Hur dina mål utvecklas",
+      "evolutionHint": "Vecka för vecka, över de senaste 12.",
+      "premiumYear": "Året och utvecklingen av dina mål ingår i Premium.",
+      "time": {
+        "title": "Tid med Gud",
+        "perDay": "det blir {time} per dag i genomsnitt",
+        "none": "Ingen tid noterad under den här perioden."
+      }
+    },
+    "noItems": "Inget att fylla i ännu.",
+    "statusPending": "Inte skickad ännu",
+    "savedOffline": "Inget nätverk: dagen sparas på din telefon och skickas så snart som möjligt.",
+    "pendingBanner(plural, param=n)": {
+      "one": "{n} dag väntar på nätverk för att skickas",
+      "other": "{n} dagar väntar på nätverk för att skickas"
+    },
+    "export": "Exportera min rapport",
+    "goal": "Mål: {value}",
+    "goalReached": "Målet är nått",
+    "dayGoals": "Dagens mål",
+    "goalsReached": "Nådda: {reached} av {total}",
+    "standardItems": {
+      "lb": "Bibelläsning",
+      "ps": "Personlig bön",
+      "rdqad": "Meditation",
+      "pg": "Gruppbön",
+      "llc": "Läsning av kristen litteratur",
+      "jc": "Hel fasta",
+      "jp": "Delvis fasta",
+      "dimes": "Tionde",
+      "off": "Offergåvor"
+    },
+    "units": {
+      "chapters": {
+        "name": "Antal kapitel",
+        "label": "kapitel",
+        "symbol": "kapitel",
+        "count(plural, param=n)": {
+          "one": "{value} kapitel",
+          "other": "{value} kapitel"
+        }
+      },
+      "times": {
+        "name": "Antal gånger",
+        "label": "gånger",
+        "symbol": "gånger",
+        "count(plural, param=n)": {
+          "one": "{value} gång",
+          "other": "{value} gånger"
+        }
+      },
+      "pages": {
+        "name": "Antal sidor",
+        "label": "sidor",
+        "symbol": "sidor",
+        "count(plural, param=n)": {
+          "one": "{value} sida",
+          "other": "{value} sidor"
+        }
+      },
+      "percent": {
+        "name": "Procent",
+        "label": "procent",
+        "symbol": "%",
+        "count": "{value} %"
+      }
+    },
+    "timer": {
+      "start": "Starta stoppuret",
+      "running": "Stoppuret går",
+      "startEnd": "Start – slut",
+      "from": "Starttid",
+      "to": "Sluttid",
+      "span": "Från {from} till {to}",
+      "pause": "Pausa",
+      "resume": "Fortsätt",
+      "finish": "Avsluta",
+      "discard": "Avbryt stoppuret",
+      "paused": "Pausad",
+      "added": "{time} har lagts till i \"{item}\"",
+      "noItem": "Stoppuret stoppades, men den här punkten finns inte längre i din rapport.",
+      "replaceTitle": "Ersätta stoppuret?",
+      "replaceText": "Ett stoppur går redan för \"{item}\". Det stoppas utan att räknas.",
+      "replace": "Ersätt",
+      "channel": "Pågående stoppur",
+      "ongoingBody": "Tryck för att pausa eller avsluta",
+      "pickButton": "Starta ett stoppur",
+      "pickTitle": "Vad vill du tidsätta?",
+      "pickHint": "När du är klar läggs minuterna automatiskt till i dagens rapport.",
+      "pickEmpty": "Ingen av punkterna i din rapport räknas i tid.",
+      "todayMinutes": "{time} idag",
+      "notYet": "Inte ännu idag"
+    }
+  },
+  "reminder": {
+    "comeback": {
+      "channel": "Milda påminnelser",
+      "day3Title": "Herren väntar på dig",
+      "day3Body": "Några ord om din dag? Även en enda punkt räcker.",
+      "day7Title": "Det har gått en vecka",
+      "day7Body": "Fortsätt när du vill, var du än är.",
+      "day21Title": "Din plats finns kvar",
+      "day21Body": "Din rapport väntar, utan något att ta igen.",
+      "setting": "Påminn mig om jag slutar några dagar",
+      "settingText": "Högst 3 korta meddelanden, sedan inget mer"
+    },
+    "title": "Din dagsrapport",
+    "body": "Ta en minut och notera din läsning, din bön… innan dagen är slut.",
+    "channel": "Rapportpåminnelse",
+    "settings": "Kvällspåminnelse",
+    "off": "Av",
+    "switchLabel": "Påminn mig att fylla i min dag",
+    "switchHint": "Bara när dagen inte är ifylld ännu.",
+    "time": "Tid för påminnelsen",
+    "offerTitle": "En påminnelse varje kväll?",
+    "offerText": "Om din dag inte är ifylld påminner appen dig vid den tid du väljer. Inget om den redan är klar.",
+    "offerAccept": "Aktivera påminnelsen",
+    "offerLater": "Senare",
+    "enabled": "Påminnelse inställd på {time}",
+    "denied": "Aviseringar är blockerade för CMFI Connect. Tillåt dem i telefonens inställningar."
+  },
+  "export": {
+    "title": "Exportera",
+    "period": "Period",
+    "thisWeek": "Den här veckan",
+    "lastWeek": "Förra veckan",
+    "thisMonth": "Den här månaden",
+    "lastMonth": "Förra månaden",
+    "thisYear": "Det här året",
+    "custom": "Andra datum",
+    "customPick": "Välj datum",
+    "format": "Format",
+    "pdf": "PDF",
+    "pdfHint": "Ett dokument att skicka eller skriva ut",
+    "csv": "Kalkylblad",
+    "csvHint": "En CSV-fil för Excel eller Google Sheets",
+    "text": "Meddelande",
+    "textHint": "En sammanfattning att klistra in i WhatsApp",
+    "button": "Exportera",
+    "shareButton": "Dela",
+    "preview(plural, param=filled)": {
+      "one": "{filled} dag ifylld av {total} · {items}",
+      "other": "{filled} dagar ifyllda av {total} · {items}"
+    },
+    "previewItems(plural, param=n)": {
+      "one": "{n} punkt",
+      "other": "{n} punkter"
+    },
+    "empty": "Ingen rapport under den här perioden.",
+    "tooLong": "Välj högst 366 dagar.",
+    "fileName": "dagsrapport",
+    "subject": "Min dagsrapport, {period}",
+    "doc": {
+      "title": "Dagsrapport",
+      "regularity": "Regelbundenhet",
+      "daysFilled(plural, param=filled)": {
+        "one": "{filled} dag ifylld av {total}",
+        "other": "{filled} dagar ifyllda av {total}"
+      },
+      "totals": "Under perioden",
+      "item": "Punkt",
+      "total": "Totalt",
+      "days": "Dagar",
+      "average": "Snitt / ifylld dag",
+      "goal": "Målet nått",
+      "detail": "Dag för dag",
+      "date": "Datum",
+      "values": "Ifyllt",
+      "note": "Anteckning",
+      "noReport": "Ingen rapport",
+      "generated": "Skapad den {date} med CMFI Connect",
+      "page": "Sida {n} / {total}",
+      "filledColumn": "Rapport",
+      "yes": "ja",
+      "no": "nej",
+      "sentFrom": "Skickat från CMFI Connect"
+    }
+  },
+  "items": {
+    "title": "Mina punkter",
+    "standardSection": "Standard · för alla",
+    "personalSection": "Mina personliga punkter",
+    "emptyPersonal": "Du har ingen personlig punkt ännu.",
+    "archive": "Arkivera",
+    "archiveTitle": "Arkivera {code}?",
+    "archiveText": "Den erbjuds inte längre i din rapport. Dina siffror finns kvar i din historik.",
+    "archived": "{code} arkiverad",
+    "create": "Skapa en punkt",
+    "footnote": "En arkiverad punkt erbjuds inte längre i din rapport, men dina siffror finns kvar i din historik.",
+    "measure": {
+      "quantity": "Antal · {unit}",
+      "quantityNoUnit": "Antal",
+      "duration": "Tid",
+      "both": "Antal ({unit}) och tid",
+      "bothNoUnit": "Antal och tid"
+    },
+    "goalAdd": "Lägg till ett mål",
+    "goal": "Mål: {value} per dag",
+    "goalTitle": "Dagligt mål",
+    "goalHint": "Det du siktar på varje dag. Det stannar på din telefon.",
+    "goalRemove": "Ta bort",
+    "goalSaved": "Målet har sparats",
+    "goalRemoved": "Målet har tagits bort",
+    "edit": "Redigera {code}",
+    "limit": {
+      "title": "Fler punkter med Premium",
+      "text(plural, param=n)": {
+        "one": "Utan Premium kan du skapa upp till {n} personlig punkt. De du har förblir dina, och när du arkiverar en punkt frigörs en plats. Med Premium skapar du så många du vill för att följa allt som är viktigt i din vandring med Gud.",
+        "other": "Utan Premium kan du skapa upp till {n} personliga punkter. De du har förblir dina, och när du arkiverar en punkt frigörs en plats. Med Premium skapar du så många du vill för att följa allt som är viktigt i din vandring med Gud."
+      },
+      "discover": "Upptäck Premium",
+      "later": "Inte nu",
+      "count": "{used} av {limit}",
+      "countLabel": "Personliga punkter: {used} av {limit}"
+    }
+  },
+  "newItem": {
+    "title": "Ny punkt",
+    "code": "Kod",
+    "label": "Namn",
+    "help": "Bokstäver och siffror, högst 20. Koden för en standardpunkt (LB, PS…) är inte tillgänglig.",
+    "measures": "Vad du mäter",
+    "quantity": "Ett antal",
+    "quantityHint": "Kapitel, sidor, personer…",
+    "unit": "Enhet som visas efter siffran",
+    "unitHint": "personer",
+    "duration": "En tid",
+    "durationHint": "I timmar och minuter",
+    "noMeasure": "Välj minst ett mått: ett antal, en tid eller båda.",
+    "preview": "Förhandsvisning i din rapport",
+    "previewCode": "KOD",
+    "previewLabel": "Punktens namn",
+    "submit": "Skapa punkten",
+    "created": "{code} har skapats.",
+    "codeTaken": "Koden används redan, av en standardpunkt eller av en av dina punkter (även arkiverad).",
+    "codeHint": "EVG",
+    "labelHint": "Evangelisation",
+    "editTitle": "Redigera punkten",
+    "save": "Spara",
+    "saved": "{code} har uppdaterats.",
+    "measuresKept": "Det den mäter ändras inte: de dagar som redan är ifyllda behåller det."
+  },
+  "more": {
+    "title": "Mer",
+    "editProfile": "Redigera min profil",
+    "community": "Gemenskap",
+    "events": "Evenemang",
+    "reports": "Dagsrapport",
+    "myItems": "Mina punkter",
+    "app": "App",
+    "language": "Språk",
+    "appearance": "Utseende",
+    "themeSystem": "Automatiskt",
+    "themeSystemHint": "Automatiskt följer telefonens ljusa eller mörka läge.",
+    "themeLight": "Ljust",
+    "themeDark": "Mörkt",
+    "logout": "Logga ut",
+    "account": "Konto",
+    "languageTitle": "Appens språk",
+    "completeProfile": "Lägg till ditt namn",
+    "accompaniment": "Andlig vägledning",
+    "exportReport": "Exportera min rapport",
+    "logoutPendingTitle": "Dagar som inte är skickade ännu",
+    "logoutPendingText(plural, param=n)": {
+      "one": "{n} dag som sparades utan nätverk har inte skickats ännu. Om du loggar ut nu går den förlorad.",
+      "other": "{n} dagar som sparades utan nätverk har inte skickats ännu. Om du loggar ut nu går de förlorade."
+    },
+    "logoutAnyway": "Logga ut",
+    "admin": "Administration",
+    "staff": "Team och roller",
+    "manageEvents": "Hantera evenemang",
+    "manageDocuments": "Hantera dokument",
+    "disciples": "Mina lärjungar",
+    "version": "Version {version}",
+    "copyright": "© {year} Christian Missionary Fellowship International. Alla rättigheter förbehållna."
+  },
+  "authorities": {
+    "title": "Mina andliga ledare",
+    "intro": "De som vandrar vid din sida i tron: din lärjungaledare och dina andra ledare.",
+    "discipleMaker": "Lärjungaledare",
+    "discipleMakerOf": "Lärjungaledare: {name}",
+    "noDiscipleMaker": "Ingen lärjungaledare ännu",
+    "others": "Andra ledare",
+    "empty": "Du har inte lagt till någon ännu.",
+    "add": "Lägg till en ledare",
+    "remove": "Ta bort",
+    "removeTitle": "Ta bort {name}?",
+    "removeText": "{name} finns inte längre i din lista över andliga ledare.",
+    "removed": "{name} finns inte längre i din lista.",
+    "count(plural, param=n)": {
+      "zero": "Ingen ännu",
+      "one": "{n} person",
+      "other": "{n} personer"
+    },
+    "form": {
+      "title": "Ny ledare",
+      "emailHint": "namn@exempel.se",
+      "isDiscipleMaker": "Det här är min lärjungaledare",
+      "isDiscipleMakerHelp": "Den som personligen handleder dig. Du har bara en.",
+      "discipleMakerTaken": "{name} är redan din lärjungaledare. Ta bort personen från listan för att välja någon annan.",
+      "submit": "Lägg till",
+      "added": "{name} är nu en av dina ledare.",
+      "searchLabel": "Användarnamn",
+      "searchHint": "användarnamn",
+      "search": "Sök",
+      "searchHelp": "Om personen använder CMFI Connect hittar du den med användarnamnet. Personen får din förfrågan, och kontaktuppgifterna visas när den har accepterat.",
+      "notFound": "Ingen har användarnamnet @{username}.",
+      "invite": "Bjud in personen till CMFI Connect",
+      "inviteText": "Hej! Jag använder CMFI Connect för att följa min vandring med Gud, och jag skulle vilja att du följer mig. Installera appen, skapa ditt konto och skicka mig sedan ditt användarnamn så att jag kan lägga till dig.",
+      "inviteMine": "Mitt användarnamn: @{username}",
+      "manual": "Inte med i appen? Ange uppgifterna",
+      "backToSearch": "Sök med användarnamn i stället",
+      "request": "Skicka förfrågan",
+      "requested": "Förfrågan har skickats till {name}.",
+      "alreadyAdded": "Den här personen är redan en av dina ledare.",
+      "makerExists": "Du har redan en lärjungaledare.",
+      "yourself": "Det här är ditt eget användarnamn.",
+      "sharingHelp": "{name} ser dina rapporter: de ifyllda punkterna, din regelbundenhet och dina procenttal, aldrig din anteckning. Du kan avbryta det på personens kort."
+    },
+    "statusPending": "Väntar",
+    "statusDeclined": "Avböjd",
+    "pendingHelp": "Kontaktuppgifterna visas när {name} har accepterat.",
+    "requests": "Förfrågningar",
+    "requestDiscipleMaker": "Ber dig vara sin lärjungaledare",
+    "requestAuthority": "Ber dig följa sig",
+    "accept": "Acceptera",
+    "decline": "Avböj",
+    "acceptedRequest": "Du följer nu {name}.",
+    "declinedRequest": "Förfrågan från {name} har avböjts.",
+    "requestsCount(plural, param=n)": {
+      "one": "{n} förfrågan att se",
+      "other": "{n} förfrågningar att se"
+    },
+    "sharing": {
+      "title": "Dela mina rapporter",
+      "help": "{name} ser dina rapporter: de ifyllda punkterna, din regelbundenhet och dina procenttal, aldrig din anteckning.",
+      "on": "Dina rapporter delas med {name}.",
+      "off": "{name} ser inte längre dina rapporter."
+    },
+    "makeMaker": "Gör till min lärjungaledare",
+    "makeMakerTitle": "Göra {name} till din lärjungaledare?",
+    "makeMakerText": "{name} får veta det.",
+    "makeMakerTextFormer": "{name} får veta det. {former} finns kvar bland dina ledare.",
+    "madeMaker": "{name} är nu din lärjungaledare."
+  },
+  "members": {
+    "username": "Användarnamn",
+    "usernameHint": "förnamn.efternamn",
+    "usernameHelp": "Så hittar andra medlemmar dig.",
+    "usernameChecking": "Kontrollerar…",
+    "usernameFree": "@{username} är ledigt",
+    "usernameCurrent": "Det här är ditt nuvarande användarnamn",
+    "usernameTaken": "Det här användarnamnet är redan taget.",
+    "usernameInvalid": "3 till 30 tecken: bokstäver, siffror, \".\" och \"_\", utan tecken i början eller slutet.",
+    "usernameReserved": "Det här användarnamnet är reserverat.",
+    "usernameSaved": "Användarnamnet har sparats: @{username}",
+    "deleteAccount": {
+      "button": "Radera mitt konto",
+      "title": "Radera mitt konto",
+      "intro": "Det här är permanent. Ditt konto och allt som hör till det raderas:",
+      "itemProfile": "din profil, ditt foto, ditt användarnamn och ditt lösenord",
+      "itemReports": "alla dina rapporter, punkter och mål",
+      "itemAuthorities": "dina andliga ledare och förfrågningarna du fått",
+      "itemEvents": "dina anmälningar till evenemang",
+      "itemPrayer": "dina bönelistor, retreater och ämnen för ihärdig bön",
+      "kept": "Evenemang, nyheter, foton och bönämnen som du publicerade som admin finns kvar för gemenskapen, utan ditt namn.",
+      "passwordHelp": "För att bekräfta att det verkligen är du.",
+      "confirm": "Radera för gott",
+      "done": "Ditt konto har raderats. Gud välsigne dig!",
+      "wrongPassword": "Fel lösenord.",
+      "lastSuperadmin": "Du är den enda superadmin: ge den här rollen till någon annan innan du raderar ditt konto.",
+      "socialHelp": "Ditt konto loggar in med Google eller Apple: det bekräftar raderingen, utan lösenord.",
+      "socialMissing": "Logga in igen med Google eller Apple och försök sedan på nytt."
+    }
+  },
+  "admin": {
+    "title": "Team och roller",
+    "intro": "Admins hanterar det som hela gemenskapen delar. Bara en superadmin kan ge eller ta tillbaka en roll.",
+    "roleUser": "Medlem",
+    "roleAdmin": "Admin",
+    "roleSuperadmin": "Superadmin",
+    "giveRole": "Ge en roll",
+    "you": "du",
+    "roleFor": "Roll för @{username}",
+    "roleChanged": "@{username}: {role}",
+    "memberUsername": "Medlemmens användarnamn",
+    "empty": "Ingen admin ännu."
+  },
+  "hymns": {
+    "searchHint": "Nummer, titel eller ord",
+    "openNumber": "Gå till ett nummer",
+    "tabs": {
+      "all": "Alla",
+      "favorites": "Favoriter",
+      "recent": "Senaste"
+    },
+    "chooseBook": "Välj psalmbok",
+    "count(plural, param=n)": {
+      "one": "{n} psalm",
+      "other": "{n} psalmer"
+    },
+    "number": "Nr {number}",
+    "emptyFavorites": "Tryck på stjärnan vid en psalm så hittar du den här.",
+    "emptyRecent": "De psalmer du öppnar visas här.",
+    "noResult": "Ingen psalm matchar ”{query}”.",
+    "otherBooks": "I de andra psalmböckerna",
+    "upToDate": "Psalmböckerna är uppdaterade.",
+    "updated": "Psalmböckerna har uppdaterats.",
+    "chorus": "Refräng",
+    "chorusNumber": "Refräng {label}",
+    "verse": "Vers {label}",
+    "times": "×{n}",
+    "loadFailed": "Psalmböckerna kunde inte öppnas.",
+    "reader": {
+      "smaller": "Mindre text",
+      "larger": "Större text",
+      "display": "Visning",
+      "textSize": "Textstorlek",
+      "typeface": "Typsnitt",
+      "typefaceAuto": "Auto",
+      "typefaceSans": "Modernt",
+      "typefaceSerif": "Klassiskt",
+      "typefaceAutoHelp": "Klassiskt när texten är stor",
+      "background": "Bakgrund",
+      "themeAuto": "Auto",
+      "themeLight": "Ljus",
+      "themeSepia": "Sepia",
+      "themeDark": "Mörk",
+      "repeatChorus": "Upprepa refrängen efter varje vers",
+      "keepScreenOn": "Behåll skärmen tänd",
+      "addFavorite": "Lägg till i favoriter",
+      "removeFavorite": "Ta bort från favoriter",
+      "favoriteAdded": "Tillagd i favoriter",
+      "favoriteRemoved": "Borttagen från favoriter",
+      "more": "Fler alternativ",
+      "copy": "Kopiera texten",
+      "copied": "Texten har kopierats",
+      "project": "Projektionsläge",
+      "pinchHint": "Nyp på skärmen för att göra texten större eller mindre.",
+      "notFound": "Den här psalmen finns inte längre i boken.",
+      "share": "Dela texten",
+      "shareLines": "Dela ett utdrag",
+      "themeBook": "Bok",
+      "previous": "Föregående psalm",
+      "next": "Nästa psalm"
+    },
+    "projection": {
+      "exit": "Lämna projektionsläget",
+      "previous": "Föregående vers",
+      "next": "Nästa vers",
+      "position": "{current} / {total}",
+      "hint": "Tryck till höger för att gå vidare, till vänster för att gå tillbaka."
+    },
+    "pad": {
+      "title": "Gå till psalm",
+      "open": "Öppna",
+      "erase": "Radera",
+      "notFound": "Ingen psalm nr {number} i den här boken",
+      "placeholder": "Skriv ett nummer"
+    },
+    "changeBook": "Byt psalmbok",
+    "random": "Slumpmässig",
+    "lyrics": {
+      "hint": "Tryck på en rad för att lägga till den",
+      "chosen(plural, param=n)": {
+        "one": "{n} rad vald",
+        "other": "{n} rader valda"
+      },
+      "share": "Dela",
+      "clear": "Rensa urvalet",
+      "image": "Bild",
+      "text": "Text",
+      "color": "Kortets färg",
+      "save": "Spara",
+      "saved": "Bilden har sparats bland dina foton",
+      "saveDenied": "Tillåt åtkomst till dina foton för att spara bilden.",
+      "saveFailed": "Bilden kunde inte sparas.",
+      "shareImage": "Dela bild",
+      "shareText": "Dela text",
+      "copy": "Kopiera",
+      "reference": "— Psalm {number}, {title}"
+    }
+  },
+  "comingSoon": {
+    "badge": "Kommer snart",
+    "backHome": "Tillbaka till startsidan"
+  },
+  "events": {
+    "title": "Evenemang",
+    "featured": "Utvalt",
+    "upcoming": "Kommande",
+    "past": "Tidigare upplagor",
+    "emptyTitle": "Inget kommande evenemang",
+    "emptyText": "Konferenser och sammankomster för hela gemenskapen visas här, med sitt program.",
+    "manage": "Hantera evenemang",
+    "next": "Nästa evenemang",
+    "seeAll": "Alla evenemang",
+    "homeText": "Gemenskapens sammankomster, deras program och nyheter.",
+    "today": "Idag",
+    "tomorrow": "Imorgon",
+    "inDays(plural, param=n)": {
+      "one": "Om {n} dag",
+      "other": "Om {n} dagar"
+    },
+    "daysLeft(plural, param=n)": {
+      "one": "{n} dag",
+      "other": "{n} dagar"
+    },
+    "onNow": "Pågår nu",
+    "over": "Avslutat",
+    "cancelled": "Inställt",
+    "draft": "Utkast",
+    "registered": "Anmäld",
+    "stateOpen": "Anmälan öppen",
+    "stateClosed": "Anmälan stängd",
+    "stateFull": "Fullbokat",
+    "registrations(plural, param=n)": {
+      "zero": "Bli den första att anmäla dig",
+      "one": "{count} anmäld",
+      "other": "{count} anmälda"
+    },
+    "people(plural, param=n)": {
+      "one": "{count} person",
+      "other": "{count} personer"
+    },
+    "placesLeft(plural, param=n)": {
+      "zero": "inga platser kvar",
+      "one": "{count} plats kvar",
+      "other": "{count} platser kvar"
+    },
+    "oneDay": "Från {start} till {end}",
+    "severalDays": "Börjar {startDay} kl. {start}, slutar {endDay} kl. {end}",
+    "venueTime": "Tid i {place}",
+    "addToCalendar": "Lägg till i kalendern",
+    "share": "Dela",
+    "directions": "Vägbeskrivning",
+    "viewPoster": "Visa affischen",
+    "tabs": {
+      "program": "Program",
+      "news": "Nyheter",
+      "info": "Info",
+      "photos": "Foton"
+    },
+    "noProgram": "Programmet publiceras snart.",
+    "noNews": "Inga nyheter för det här evenemanget ännu.",
+    "pinned": "Fäst",
+    "now": "Pågår just nu",
+    "hymn": "Psalm {number}",
+    "about": "Om",
+    "fees": "Avgifter",
+    "deadline": "Anmälan till och med {date}",
+    "contact": "Kontakt",
+    "call": "Ring {name}",
+    "otherEditions": "Andra upplagor",
+    "cancelledBanner": "Det här evenemanget är inställt.",
+    "calendarFailed": "Kunde inte öppna telefonens kalender.",
+    "linkFailed": "Kunde inte öppna den här länken.",
+    "shareText": "{title}\n{dates} · {place}\nAnmäl dig i appen CMFI Connect.",
+    "full": "Det finns inga platser kvar på det här evenemanget.",
+    "closed": "Anmälan till det här evenemanget är stängd.",
+    "register": {
+      "cta": "Jag kommer",
+      "title": "Jag kommer",
+      "people": "Hur många är ni?",
+      "peopleHint": "Du inräknad, med din familj eller grupp.",
+      "less": "En person färre",
+      "more": "En person till",
+      "lodging": "Jag behöver logi",
+      "lodgingHint": "Arrangörerna planerar sängplatserna.",
+      "departure": "Avreseort",
+      "departureHint": "T.ex. Douala",
+      "confirm": "Bekräfta min anmälan",
+      "update": "Uppdatera",
+      "cancel": "Avboka min anmälan",
+      "done": "Klart, du är anmäld! Vi påminner dig dagen innan.",
+      "updated": "Din anmälan är uppdaterad.",
+      "cancelled": "Din anmälan är avbokad.",
+      "edit": "Ändra",
+      "youAre": "Du är anmäld",
+      "cancelTitle": "Avboka din anmälan?",
+      "cancelText": "Din plats går till någon annan.",
+      "keep": "Behåll min plats",
+      "lodgingShort": "logi",
+      "youAreHint": "Vi väntar på dig!"
+    },
+    "reminder": {
+      "channel": "Påminnelser om evenemang",
+      "tomorrow": "Imorgon: {title}",
+      "soon": "Om 1 h: {title}"
+    },
+    "admin": {
+      "title": "Hantera evenemang",
+      "create": "Skapa ett evenemang",
+      "edit": "Redigera evenemanget",
+      "empty": "Inget evenemang ännu. Skapa det första!",
+      "poster": "Affisch",
+      "posterAdd": "Välj en affisch",
+      "posterChange": "Byt affisch",
+      "posterRemove": "Ta bort affischen",
+      "posterHint": "Stående 4:5 rekommenderas (1080 × 1350), JPEG eller PNG.",
+      "uploading": "Skickar bilden…",
+      "general": "Evenemanget",
+      "titleField": "Titel",
+      "titleHint": "T.ex. Årskonferens 2026",
+      "titleRequired": "Ge evenemanget en titel.",
+      "theme": "Tema",
+      "themeHint": "T.ex. Att vandra i Anden",
+      "verse": "Temavers",
+      "description": "Presentation",
+      "when": "Datum",
+      "starts": "Start",
+      "ends": "Slut",
+      "endsBeforeStart": "Slutet måste komma efter starten.",
+      "timeZone": "Tider på platsen ({zone}).",
+      "where": "Plats",
+      "venue": "Plats",
+      "venueHint": "T.ex. Mvolyé konferenscenter",
+      "address": "Adress",
+      "city": "Stad",
+      "country": "Land",
+      "mapsUrl": "Länk till Google Maps",
+      "registration": "Anmälan",
+      "registrationOpen": "Anmälan öppen",
+      "deadline": "Sista anmälningsdag",
+      "noDeadline": "Ingen sista dag",
+      "capacity": "Platser",
+      "capacityHint": "Tomt: ingen gräns",
+      "asksLodging": "Fråga vem som behöver logi",
+      "asksDeparture": "Fråga efter avreseort",
+      "fees": "Avgifter",
+      "feesHint": "T.ex. Fritt inträde. Måltider: 2 000 FCFA per dag.",
+      "contact": "Kontakt",
+      "contactName": "Kontaktens namn",
+      "contactPhone": "Kontaktens telefon",
+      "visibility": "Synlighet",
+      "statusDraft": "Utkast",
+      "statusDraftHint": "Bara admins ser det",
+      "statusPublished": "Publicerat",
+      "statusPublishedHint": "Hela gemenskapen ser det",
+      "statusCancelled": "Inställt",
+      "statusCancelledHint": "Visas som inställt, ingen anmälan",
+      "saved": "Evenemanget har sparats.",
+      "menu": "Hantera",
+      "program": "Program",
+      "registrants": "Anmälda",
+      "post": "Publicera en nyhet",
+      "photos": "Lägg till foton",
+      "nextEdition": "Förbered nästa upplaga",
+      "delete": "Radera evenemanget",
+      "deleteTitle": "Radera det här evenemanget?",
+      "deleteText": "Dess anmälningar, nyheter och foton raderas också.",
+      "deleteConfirm": "Radera",
+      "deleted": "Evenemanget har raderats.",
+      "nextEditionTitle": "Förbereda nästa upplaga?",
+      "nextEditionText": "Ett utkast skapas ett år senare, med samma plats och program. Du kan justera allt innan du publicerar det.",
+      "nextEditionConfirm": "Förbered",
+      "nextEditionDone": "Nästa upplaga är klar som utkast.",
+      "programEmpty": "Lägg till evenemangets programpunkter: välkomnande, gudstjänster, undervisning, bönenatt…",
+      "addSession": "Lägg till en programpunkt",
+      "editSession": "Redigera den här programpunkten",
+      "sessionTitle": "Titel",
+      "sessionTitleHint": "T.ex. Öppningsgudstjänst",
+      "speaker": "Talare",
+      "place": "Sal",
+      "day": "Dag",
+      "from": "Från",
+      "to": "Till",
+      "hymns": "Psalmer",
+      "hymnsHint": "Nummer, t.ex. 12, 45",
+      "removeSession": "Ta bort",
+      "saveProgram": "Spara programmet",
+      "programSaved": "Programmet har sparats.",
+      "registrantsEmpty": "Ingen har anmält sig ännu.",
+      "totalRegistrations": "Anmälningar",
+      "totalPeople": "Personer",
+      "totalLodging": "Att inhysa",
+      "byCity": "Efter avreseort",
+      "list": "Lista",
+      "exportCsv": "Exportera listan (CSV)",
+      "csvHeader": "Namn,Användarnamn,Telefon,Kyrka,Församling,Personer,Logi,Avreseort,Anmäld den",
+      "yes": "ja",
+      "no": "nej",
+      "postBody": "Meddelande",
+      "postBodyHint": "T.ex. Anmälan är öppen!",
+      "postImage": "Lägg till en bild",
+      "postPinned": "Fäst högst upp",
+      "postSend": "Publicera",
+      "postDone": "Nyheten har publicerats.",
+      "postDelete": "Radera den här nyheten",
+      "postDeleted": "Nyheten har raderats.",
+      "photosAdded(plural, param=n)": {
+        "one": "{n} foto har lagts till.",
+        "other": "{n} foton har lagts till."
+      },
+      "photosSending": "Skickar fotona ({done}/{total})…",
+      "photoDelete": "Radera det här fotot",
+      "photoDeleted": "Fotot har raderats.",
+      "confirmDelete": "Radera",
+      "price": "Pris per person (FCFA)",
+      "priceHint": "Tomt: gratis. Betalas med mobila pengar vid anmälan."
+    },
+    "upcomingCount(plural, param=n)": {
+      "one": "{n} kommande evenemang",
+      "other": "{n} kommande evenemang"
+    },
+    "slide": "Evenemang {current} av {total}",
+    "pay": {
+      "title": "Betalning med mobila pengar",
+      "perPerson": "{price} per person",
+      "total": "Totalt att betala",
+      "phone": "Nummer för mobila pengar",
+      "phoneHint": "+237 6 70 00 00 00",
+      "phoneHelp": "Med landskod. Betalningsförfrågan kommer till den här telefonen.",
+      "operator": "Operatör",
+      "pay": "Betala {amount}",
+      "waitingTitle": "Bekräfta på din telefon",
+      "waitingText": "En förfrågan på {amount} är på väg till din telefon. Ange din PIN-kod för mobila pengar för att godkänna den.",
+      "waitingSlow": "Väntar fortfarande. Din anmälan bekräftas så snart betalningen kommer fram, även om du stänger det här fönstret.",
+      "close": "Stäng",
+      "retry": "Försök igen",
+      "done": "Betalningen är mottagen: du är anmäld!",
+      "failedTitle": "Betalningen gick inte igenom",
+      "paidNote": "Anmälan är betald. För att avboka den, kontakta arrangörerna: de återbetalar dig.",
+      "peopleLocked": "Antalet betalda personer kan inte längre ändras.",
+      "failures": {
+        "insufficientBalance": "Kontot för mobila pengar har inte tillräckligt saldo.",
+        "payerNotFound": "Det här numret har inget konto för mobila pengar hos den här operatören.",
+        "limitReached": "Kontot för mobila pengar har nått sin gräns.",
+        "notApproved": "Betalningen godkändes inte: PIN-koden angavs inte eller nekades.",
+        "unavailable": "Operatören är inte tillgänglig just nu. Försök igen senare.",
+        "generic": "Betalningen misslyckades. Försök igen, eller använd ett annat nummer.",
+        "sandbox": "I testläge accepteras bara testnummer: använd till exempel 6 53 45 67 89."
+      },
+      "later": "Jag betalar senare",
+      "toPay": "Att betala: {amount}",
+      "payNow": "Betala",
+      "unavailable": "Betalning med mobila pengar är inte tillgänglig ännu: anmäl dig nu, du kan betala senare.",
+      "laterDone": "Du är anmäld! Glöm inte att betala {amount} före evenemanget.",
+      "paidShort": "betald",
+      "how": "Hur vill du betala?",
+      "methodMobile": "Mobile Money",
+      "methodCard": "Bankkort",
+      "cardNote": "Du betalar på en säker betalningssida (Visa, Mastercard).",
+      "payCard": "Betala {amount} med kort",
+      "waitingCardTitle": "Slutför betalningen på den säkra sidan",
+      "waitingCardText": "Ange dina kortuppgifter på den säkra betalningssidan. Din anmälan bekräftas här så snart betalningen kommer fram.",
+      "reopen": "Öppna betalningssidan igen"
+    }
+  },
+  "notifications": {
+    "title": "Aviseringar",
+    "channel": "Meddelanden från gemenskapen",
+    "empty": "Inga aviseringar ännu",
+    "emptyHint": "Gemenskapens meddelanden kommer att visas här.",
+    "unreadLabel": "Oläst: {title}",
+    "documents(plural, param=n)": {
+      "one": "{n} PDF-dokument",
+      "other": "{n} PDF-dokument"
+    },
+    "unread(plural, param=n)": {
+      "one": "{n} oläst",
+      "other": "{n} olästa"
+    },
+    "image": "Bild {n}",
+    "document": "PDF-dokument",
+    "documentSize": "{kb} kB"
+  },
+  "premium": {
+    "name": "CMFI Connect Premium",
+    "pill": "Premium",
+    "subtitle": "Gå längre i din vandring med Gud, och stöd arbetet.",
+    "widgetTitle": "Widgeten för startskärmen",
+    "widgetText": "Dagens rapport och dina mål på startskärmen, utan att öppna appen.",
+    "statsTitle": "Dina mål under året",
+    "statsText": "Ditt år i återblick och hur dina mål växer, vecka för vecka.",
+    "itemsTitle": "Obegränsat antal punkter",
+    "itemsText": "Skapa så många personliga punkter du vill i din rapport.",
+    "supportTitle": "Du stöder arbetet",
+    "supportText": "Ditt stöd håller appen och dess nya funktioner igång för hela gemenskapen.",
+    "annual": "Årsvis",
+    "lifetime": "För livet",
+    "monthly": "Månadsvis",
+    "perYear": "{price} / år",
+    "once": "{price} en gång",
+    "perMonth": "{price} / månad",
+    "annualPerMonth": "det blir {price} i månaden",
+    "best": "Bäst värde",
+    "trialDays(plural, param=n)": {
+      "one": "{n} dags gratis provperiod",
+      "other": "{n} dagars gratis provperiod"
+    },
+    "trialMonths(plural, param=n)": {
+      "one": "{n} månads gratis provperiod",
+      "other": "{n} månaders gratis provperiod"
+    },
+    "subscribe": "Prenumerera",
+    "startTrial": "Starta gratis provperiod",
+    "restore": "Återställ köp",
+    "restored": "Premium är tillbaka på den här telefonen",
+    "nothingToRestore": "Inget Premium-köp för det här kontot",
+    "thanks": "Tack! Premium är aktiverat.",
+    "failed": "Köpet gick inte igenom. Försök igen om en stund.",
+    "pending": "Ditt köp väntar på godkännande. Premium öppnas så snart det har accepterats.",
+    "renews": "Prenumerationen förnyas automatiskt. Du kan avsluta den när som helst i inställningarna för ditt konto hos {store}.",
+    "terms": "Användarvillkor",
+    "trialThen": "{trial}, sedan {price}",
+    "savePercent": "−{percent}",
+    "choose": "Välj din plan",
+    "cancelAnytime": "Ingen bindningstid, avsluta när du vill",
+    "restoreShort": "Återställ",
+    "semiannual": "6 månader",
+    "perSemester": "{price} / 6 månader",
+    "buyLifetime": "Köp för livet",
+    "lifetimeNote": "För livet: en enda betalning, ingen prenumeration, inget förnyas.",
+    "manage": "Hantera min prenumeration",
+    "manageFailed": "Det går inte att öppna prenumerationshanteringen. Försök igen senare.",
+    "unavailable": "Erbjudandena är inte tillgängliga just nu.",
+    "privacy": "Integritet",
+    "activeTitle": "Du har Premium",
+    "activeText": "Tack för att du stöder CMFI Connect! Widgeten, ditt år, din återblick, undervisning offline och obegränsat antal punkter är öppna.",
+    "staffText": "Premium erbjuds dig som medlem i teamet för CMFI Connect.",
+    "moreSubtitle": "Widget, ditt år, undervisning offline, obegränsat antal punkter",
+    "become": "Skaffa Premium",
+    "moreActive": "Aktivt",
+    "unlock": "Lås upp med Premium",
+    "termsShort": "Villkor",
+    "crown": "Premiummedlem",
+    "offlineTitle": "Undervisning offline",
+    "offlineText": "Ladda ner budskapen och lyssna var som helst, även utan uppkoppling.",
+    "yearTitle": "”Ditt år med Gud”",
+    "yearText": "Berättelsen om ditt år: din trofasthet, din bönetid, dina höjdpunkter, att spara och dela.",
+    "freeForAll": "Bibeln, bönen, retreaterna, rapporten och psalmerna förblir gratis för alla.",
+    "includes": "Med Premium",
+    "end": {
+      "channel": "Slut på Premium",
+      "weekTitle": "Ditt Premium tar snart slut",
+      "weekBody": "7 dagar kvar, till och med {date}. Förläng det för att behålla ditt år och din widget.",
+      "dayTitle": "Ditt Premium tar slut imorgon",
+      "dayBody": "Förläng det nu så att du inte förlorar något: den nya perioden läggs till i slutet.",
+      "renewTitle": "Ditt Premium förnyas snart",
+      "renewBody": "Den {date} kommer en betalningsförfrågan till din telefon: godkänn den med din PIN-kod för att fortsätta."
+    },
+    "nudge": {
+      "title": "Håll koll på din vandring",
+      "text": "Ditt år med Gud, hur dina mål utvecklas och widgeten för startskärmen.",
+      "action": "Upptäck Premium",
+      "close": "Dölj"
+    },
+    "preview": "Förhandsvisning av dina mål med Premium",
+    "renewal": {
+      "line": "Automatisk förnyelse: nästa betalningsförfrågan den {date}, till {phone}.",
+      "stop": "Sluta förnya",
+      "stopTitle": "Sluta förnya?",
+      "stopText": "Inga fler betalningsförfrågningar skickas. Premium fortsätter till slutet av perioden.",
+      "stopConfirm": "Sluta",
+      "stopped": "Den automatiska förnyelsen har stoppats."
+    },
+    "devCancel": "Avsluta prenumerationen (dev)",
+    "devCancelTitle": "Avsluta prenumerationen",
+    "devCancelText": "Premium som köpts i butiken (Test Store) glöms på den här telefonen, för att testa ett nytt köp. Premium från webbplatsen eller som erbjudits teamet ändras inte.",
+    "devCancelDone": "Prenumerationen har avslutats (dev)",
+    "exportTitle": "Exportera och importera din rapport",
+    "exportText": "Per vecka eller per månad, som PDF eller Excel.",
+    "welcome": {
+      "titleBefore": "Gå längre i din ",
+      "titleMarked": "vandring",
+      "titleAfter": " med Gud",
+      "freeMonths(plural, param=n)": {
+        "one": "Din första månad är gratis",
+        "other": "Dina första {n} månader är gratis"
+      },
+      "freeDays(plural, param=n)": {
+        "one": "Din första dag är gratis",
+        "other": "Dina första {n} dagar är gratis"
+      },
+      "monthsTag(plural, param=n)": {
+        "one": "{n} månad gratis",
+        "other": "{n} månader gratis"
+      },
+      "daysTag(plural, param=n)": {
+        "one": "{n} dag gratis",
+        "other": "{n} dagar gratis"
+      },
+      "monthlyLine": "{price} i månaden, ingen bindningstid",
+      "annualLine": "{price} om året, bara {perMonth} i månaden",
+      "subscribeAt": "Prenumerera · {price}",
+      "later": "Kanske senare",
+      "yearText": "Din trofasthet och dina höjdpunkter, att spara.",
+      "statsText": "Hur de växer, vecka för vecka.",
+      "offlineText": "Lyssna på budskapen var som helst.",
+      "supportText": "Appen lever och växer för hela gemenskapen."
+    }
+  },
+  "homeWidget": {
+    "title": "Idag",
+    "done": "Klart",
+    "todo": "Att fylla i",
+    "open": "Fyll i",
+    "locked": "Aktivera widgeten med Premium",
+    "signedOut": "Logga in i appen"
+  },
+  "ministry": {
+    "title": "Vår tjänst",
+    "tagline": "Till jordens yttersta gräns",
+    "count(plural, param=n)": {
+      "one": "{n} nation",
+      "other": "{n} nationer"
+    },
+    "fromYaounde": "Från Yaoundé går evangeliet från nation till nation.",
+    "dragHint": "Vrid jordgloben med fingret, tryck på en nation.",
+    "globeLabel(plural, param=n)": {
+      "one": "Jordglob: {n} nation där arbetet finns. Listan nedan visar den.",
+      "other": "Jordglob: {n} nationer där arbetet finns. Listan nedan visar alla."
+    },
+    "voyage": "Resa",
+    "pause": "Pausa",
+    "previous": "Föregående nation",
+    "next": "Nästa nation",
+    "number": "Nation nr {n}",
+    "since": "Sedan {year}",
+    "pray": "Be",
+    "prayTitle": "Be för {country}",
+    "prayThanks": "Tacka för Guds verk i {country}.",
+    "prayAssemblies": "Be för församlingarna i {country} och deras ledare.",
+    "prayUnreached": "Be att de som ännu inte tror i {country} möter Jesus.",
+    "purpose": "Vårt syfte",
+    "nations": "Nationerna",
+    "search": "Sök en nation",
+    "none": "Ingen nation matchar",
+    "homeText(plural, param=n)": {
+      "one": "Närvarande i {n} nation",
+      "other": "Närvarande i {n} nationer"
+    },
+    "nationsSubtitle": "Jordgloben och resan från nation till nation",
+    "purposeSubtitle": "Våra tre mål",
+    "missionaries": "Våra missionärer",
+    "missionariesSubtitle": "De som Herren sänder till nationerna",
+    "heroes": "Våra hjältar",
+    "heroesSubtitle": "De vars tro inspirerar oss",
+    "founder": "Vår grundare",
+    "founderSubtitle": "Prof. Zacharias Tanee Fomum",
+    "leader": "Vår ledare",
+    "leaderSubtitle": "Theodore Andoseh",
+    "missionariesEmpty": "Porträtt av våra missionärer kommer snart.",
+    "heroesEmpty": "Porträtt av våra hjältar kommer snart.",
+    "personGone": "Det här porträttet är inte längre tillgängligt.",
+    "photoOf": "Foto av {name}",
+    "keyDates": "Viktiga årtal",
+    "life": "Hans liv",
+    "story": "Deras berättelse",
+    "goalOf": "VÅRT MÅL · {n}/{total}",
+    "previousGoal": "Föregående mål",
+    "nextGoal": "Nästa mål",
+    "media(map)": {
+      "books": "Böcker",
+      "tracts": "Traktater",
+      "magazines": "Tidskrifter",
+      "cds": "CD-skivor",
+      "dvds": "DVD-skivor",
+      "radio": "Radio",
+      "tv": "Television",
+      "internet": "Internet"
+    },
+    "goals": {
+      "crusade": {
+        "title": "Evangeliekampanjen för varje skapad varelse",
+        "text": "Att predika evangelium för alla som kommer att leva i vår generation, så att 10 miljarder människor nås av evangelium som förkunnas i den heliga Andens kraft, med alla kommunikationsmedel (våra böcker, traktater, tidskrifter, CD-skivor, DVD-skivor, radio, television och Internet) på det mest brådskande sätt som är möjligt.",
+        "reached": "människor nådda med evangelium"
+      },
+      "disciples": {
+        "title": "Att göra lärjungar",
+        "text": "Att leda 1 miljard människor i 250 nationer till att lära känna Jesus Kristus som Herre och Frälsare, göra dem till lärjungar som lyder honom i allt, och organisera dem så att de samlas i 25 miljoner huskyrkor senast år 2065.",
+        "people": "lärjungar",
+        "nations": "nationer",
+        "churches": "huskyrkor",
+        "by": "senast {year}"
+      },
+      "revival": {
+        "title": "Att påskynda den globala väckelsen",
+        "text": "Att samarbeta med Gud genom fasta och förbön för den världsomfattande väckelse som ska rämna himlarna, skaka jorden och förhärliga Kristus i vår generation, för att påskynda vår Herre Jesu Kristi nära återkomst från himlen för att möta sin brud som gjort sig redo.",
+        "fasting": "Fasta",
+        "intercession": "Förbön",
+        "pray": "Be nu"
+      }
+    },
+    "lives": {
+      "founder": {
+        "name": "Prof. Zacharias Tanee Fomum",
+        "line": "1945 – 2009 · Grundare av CMFI",
+        "facts": [
+          "CMFI grundades",
+          "böcker skrivna",
+          "nationer besökta"
+        ],
+        "dates": [
+          "Föds den 20 juni i Kamerun, i en presbyteriansk familj.",
+          "Ger sitt liv åt Jesus Kristus den 13 juni, genom en traktat.",
+          "Överlämnar sig helt åt Herren den 1 oktober, i Sierra Leone.",
+          "Uppfylls av den heliga Anden den 24 oktober, efter sju dagars bön.",
+          "Grundar CMFI i Yaoundé den 12 maj.",
+          "Tilldelas titeln Doctor of Science av Durham University.",
+          "Går hem till Herren den 14 mars."
+        ],
+        "story": [
+          "Zacharias Tanee Fomum föddes den 20 juni 1945 i Kamerun, i en presbyteriansk familj från Batibo i nordväst. Redan som skolpojke gav han sitt liv åt Jesus Kristus den 13 juni 1956, genom en traktat med titeln ”Någon dog för dig”.",
+          "Som student vid Fourah Bay College i Sierra Leone överlämnade han sig utan förbehåll åt Herren och hans tjänst den 1 oktober 1966. Den 24 oktober 1970, efter sju dagars bön och fasta, uppfylldes han av den heliga Anden. Från den stunden var bönen centrum i hans liv.",
+          "Med en doktorsexamen i organisk kemi från Makerere University i Uganda undervisade han vid universitetet i Yaoundé, där han blev professor. Han handledde ett hundratal avhandlingar och uppsatser, och 2005 tilldelade Durham University i Storbritannien honom titeln Doctor of Science för hela hans livsverk.",
+          "Den 12 maj 1975 grundade han i Yaoundé Christian Missionary Fellowship International: en rörelse för att vinna själar, göra lärjungar, plantera kyrkor och sända ut missionärer. Han gjorde över 700 missionsresor i Kamerun och över 500 till mer än 70 nationer, på sex kontinenter.",
+          "Han tillbringade långa stunder ensam med Gud varje dag, ledde många bönekampanjer, belägringar och bönevandringar, och fastade ofta. Han skrev över 150 böcker om bön, fasta, helgelse, lärjungaskap och mission, som läses på många språk.",
+          "Tillsammans med sin hustru, Prisca Zei Fomum, som tjänar barn, fick han sju barn, som alla är engagerade i evangeliets arbete. De levde tillsammans enkelt, för att kunna ge den största delen av sin inkomst till evangelium.",
+          "Han gick hem till Herren den 14 mars 2009 och begravdes i Yaoundé den 21 mars. Det verk han grundade fortsätter bland nationerna."
+        ]
+      },
+      "leader": {
+        "name": "Theodore Andoseh",
+        "line": "Ledare för CMFI sedan 2009",
+        "facts": [
+          "kyrkor planterade",
+          "år i Nigeria",
+          "som ledare för CMFI"
+        ],
+        "dates": [
+          "Ger sitt liv åt Jesus Kristus genom prof. Fomums predikan.",
+          "Vigs till biskop i Yaoundé.",
+          "Sänds som missionär till Nigeria tillsammans med sin hustru Adela.",
+          "Tar över ledarskapet för CMFI.",
+          "Framför budskapen från den tredje världskonventet till medlemmar från 93 nationer."
+        ],
+        "story": [
+          "Theodore Andoseh gav sitt liv åt Jesus Kristus 1978, när han lyssnade till prof. Zacharias Tanee Fomums predikan. Prof. Fomum blev hans andlige fader och utbildade honom som lärjunge.",
+          "Först tjänade han vid hans sida: som laboratorieassistent vid universitetet i Yaoundé, sedan som hans personlige assistent och privatsekreterare. Under de åren gav han ut den första väckelsetraktaten, ”Gud talar till den som vill lyssna”, och startade den första bönekedjan i Yaoundé.",
+          "Som nationell missionär planterade han över femtio kyrkor i Kamerun. Han vigdes till biskop i Yaoundé 1989.",
+          "1994 reste han som missionär till Nigeria tillsammans med sin hustru Adela. De tjänade där i fjorton år.",
+          "Sedan 2009, då prof. Fomum gick hem till Herren, har han lett CMFI bland nationerna. I december 2019, i Koume nära Bertoua, framförde han budskapen från det tredje världskonventet till medlemmar från 93 nationer. Han är också författare till flera böcker om att tjäna Gud och bygga upp kyrkan."
+        ]
+      }
+    }
+  },
+  "prayer": {
+    "presence": {
+      "anyToday(plural, param=n)": {
+        "one": "{n} bror eller syster har redan bett idag",
+        "other": "{n} bröder och systrar har redan bett idag"
+      },
+      "today(plural, param=n)": {
+        "one": "{n} bror eller syster har redan bett den här retreaten idag",
+        "other": "{n} bröder och systrar har redan bett den här retreaten idag"
+      },
+      "reminder(plural, param=n)": {
+        "one": "Varje dag ber ungefär {n} bror eller syster {when}.",
+        "other": "Varje dag ber ungefär {n} bröder och systrar {when}."
+      },
+      "when(map)": {
+        "morning": "på morgonen",
+        "noon": "vid lunchtid",
+        "evening": "på kvällen",
+        "night": "på natten"
+      }
+    },
+    "moments(map)": {
+      "morning": "Morgon",
+      "noon": "Middag",
+      "evening": "Kväll",
+      "night": "Natt"
+    },
+    "retreatOf(map)": {
+      "morning": "Morgonretreat",
+      "noon": "Middagsretreat",
+      "evening": "Kvällsretreat",
+      "night": "Nattretreat"
+    },
+    "hero": {
+      "now": "{retreat} · nu",
+      "title": "15 minuter\nmed Herren",
+      "preview(map)": {
+        "morning": "Tacka, överlämna din dag, ditt arbete, din familj…",
+        "noon": "Din församling, dina ledare, 5 personer från din lista, nationerna…",
+        "evening": "Ditt böneliv, din tjänst, dina medarbetare…",
+        "night": "De sjuka, evangelium bland nationerna, beskydd under natten…"
+      },
+      "meta": "15 punkter · 1 min vardera",
+      "start": "Starta",
+      "allDone": "Dagens alla 4 retreater är klara. Gud svare!",
+      "doneNow": "{retreat} klar. Nästa: {next}"
+    },
+    "today": {
+      "toPray": "Att be för",
+      "week(plural, param=n)": {
+        "zero": "Ingen retreat den här veckan",
+        "one": "{n} retreat den här veckan",
+        "other": "{n} retreater den här veckan"
+      }
+    },
+    "routine": {
+      "title": "Din dagliga rutin",
+      "count": "{done} av 4",
+      "days(plural, param=n)": {
+        "one": "{n} dag av 7",
+        "other": "{n} dagar av 7"
+      },
+      "week": "{time} den här veckan",
+      "done": "Klar · 15 min",
+      "now": "Nu · 15 min",
+      "next": "Nästa · 15 min",
+      "reminder": "Påminnelse kl. {time}",
+      "later(map)": {
+        "morning": "På morgonen · 15 min",
+        "noon": "Vid lunchtid · 15 min",
+        "evening": "På kvällen · 15 min",
+        "night": "På natten · 15 min"
+      }
+    },
+    "together": "Ber tillsammans",
+    "reminders": {
+      "title": "Påminnelser om retreater",
+      "intro": "En påminnelse vid tiden för varje retreat, bara om den inte är klar ännu.",
+      "off": "Av",
+      "channel": "Bönretreater",
+      "body": "15 minuter med Herren."
+    },
+    "retreat": {
+      "title": "Retreater på 15 minuter",
+      "hours(map)": {
+        "morning": "När du vaknar",
+        "noon": "Mellan 12 och 14",
+        "evening": "Sen eftermiddag",
+        "night": "Innan du somnar"
+      },
+      "reminderAt": "påminnelse kl. {time}",
+      "intro": "15 punkter, en minut vardera, med mjuk musik om du vill.",
+      "done": "Klar idag",
+      "start": "Starta · 15 min",
+      "selfPaced": "Läs i min egen takt, utan timer",
+      "hints": {
+        "assembly": "Din församling: {name}",
+        "assemblyMissing": "Lägg till din församling i din profil",
+        "authorities": "Dina ledare: {names}",
+        "authoritiesMissing": "Lägg till dina andliga ledare under Mer",
+        "list": "Mina listor · {list}",
+        "listEmpty": "Din lista ”{list}” är tom: lägg till namn",
+        "nation": "Idag: {name}",
+        "myCountry": "Ditt land: {name}",
+        "hymn": "Öppna psalmerna"
+      }
+    },
+    "session": {
+      "point": "Punkt {n} av 15",
+      "remaining": "kvar",
+      "paused": "pausad",
+      "inYourList": "I din lista · {list}",
+      "tomorrow": "Imorgon, nästa personer.",
+      "footer": "Skärmen förblir tänd · en minut per punkt",
+      "previous": "Föregående punkt",
+      "next": "Nästa punkt",
+      "pause": "Pausa",
+      "resume": "Fortsätt",
+      "finish": "Avsluta retreaten",
+      "quitTitle": "Avbryta retreaten?",
+      "quitText": "Den räknas inte i din dag.",
+      "quit": "Avbryt",
+      "keepPraying": "Fortsätt be",
+      "voiceOff": "Läs upp",
+      "voiceOn": "Läser upp",
+      "musicOff": "Bakgrundsmusik",
+      "musicOn": "Bakgrundsmusik på"
+    },
+    "done": {
+      "title": "{retreat} avslutad",
+      "text": "15 minuter med Herren.\nHan hörde var och en av dina böner.",
+      "report": "Tillagd i din rapport",
+      "reportDetail": "Enbart bön: +{added} min · {total} min idag",
+      "undo": "Ångra",
+      "undone": "Retreaten har tagits bort från din dag.",
+      "today": "Idag",
+      "count(plural, param=n)": {
+        "one": "{n} retreat av 4",
+        "other": "{n} retreater av 4"
+      },
+      "verse": "”Be utan uppehåll.”",
+      "reference": "1 Thessalonikerbrevet 5:17",
+      "finish": "Avsluta",
+      "hymn": "Sjung en psalm"
+    },
+    "topics": {
+      "title": "Gemenskapens ämnen",
+      "all": "Visa alla",
+      "empty": "Inget ämne just nu. Ledarna publicerar nästa här.",
+      "categories(map)": {
+        "church": "Kyrka",
+        "nations": "Nationer",
+        "sick": "De sjuka",
+        "event": "Evenemang",
+        "fasting": "Fasta",
+        "other": "Ämne"
+      },
+      "until": "till och med {date}",
+      "archive": "Tidigare ämnen",
+      "archiveEmpty": "Inget tidigare ämne.",
+      "current": "Just nu",
+      "documentSize": "{kb} kB",
+      "download": "Ladda ner PDF",
+      "noDocument": "Ingen PDF",
+      "openDocument": "Öppna PDF"
+    },
+    "lists": {
+      "title": "Mina bönelistor",
+      "private": "Bara för dig",
+      "names(map)": {
+        "unbelievers": "Ännu inte troende",
+        "believers": "Troende",
+        "backsliders": "Tillbakagångna",
+        "coworkers": "Medarbetare"
+      },
+      "uses(map)": {
+        "unbelievers": "Middagsretreaten ber varje dag för 10 personer i den här listan (5 + 5), i tur och ordning.",
+        "believers": "Middagsretreaten ber varje dag för 5 personer i den här listan, i tur och ordning.",
+        "backsliders": "Middagsretreaten ber varje dag för 5 personer i den här listan, i tur och ordning.",
+        "coworkers": "Kvällsretreaten ber varje dag för 10 av dina medarbetare (5 + 5), i tur och ordning."
+      },
+      "privateNote": "Bara du kan se den.",
+      "count(plural, param=n)": {
+        "zero": "Ingen",
+        "one": "{n} person",
+        "other": "{n} personer"
+      },
+      "empty": "Ingen ännu. Lägg till de personer du ber för.",
+      "add": "Lägg till en person",
+      "prayedToday": "Idag",
+      "next": "Nästa",
+      "answeredTitle(map)": {
+        "unbelievers": "Kom till tro på Herren",
+        "believers": "Bönesvar",
+        "backsliders": "Vände tillbaka till Herren",
+        "coworkers": "Bönesvar"
+      },
+      "answeredOn": {
+        "unbelievers": "Kom till tro på Herren den {date}",
+        "believers": "Bönhörd den {date}",
+        "backsliders": "Vände tillbaka den {date}",
+        "coworkers": "Bönhörd den {date}"
+      },
+      "markAnswered(map)": {
+        "unbelievers": "Kom till tro på Herren!",
+        "believers": "Bönen är besvarad",
+        "backsliders": "Vände tillbaka till Herren!",
+        "coworkers": "Bönen är besvarad"
+      },
+      "answeredToast": "Ära vare Gud!",
+      "putBack": "Lägg tillbaka i listan",
+      "answeredBanner(plural, param=n)": {
+        "one": "{n} bön besvarad den här månaden",
+        "other": "{n} böner besvarade den här månaden"
+      },
+      "lastAnswered": "{name}: {what}",
+      "sheet": {
+        "addTitle": "Lägg till en person",
+        "editTitle": "Redigera",
+        "name": "Namn",
+        "namePlaceholder": "Paul M.",
+        "note": "Anteckning",
+        "notePlaceholder": "Kollega, granne, kusin…",
+        "list": "Lista",
+        "save": "Spara",
+        "remove": "Ta bort från listan",
+        "removeTitle": "Ta bort {name}?",
+        "removeText": "Du kommer inte längre att be för den här personen i dina retreater."
+      },
+      "addShort": "Lägg till"
+    },
+    "importunity": {
+      "title": "Ämnen för ihärdig bön",
+      "newTopic": "Nytt ämne",
+      "intro": "Ett ämne som du bär fram för Herren utan att tröttna, tills svaret kommer. Sätt ett antal förkunnelser och bjud in dina bröder och systrar att be tillsammans med dig.",
+      "invitedBy": "{name} bjuder in dig att be",
+      "join": "Jag ber med dig",
+      "decline": "Inte nu",
+      "joined": "Du ber nu för det här ämnet.",
+      "progress": "{total} av {goal}",
+      "total(plural, param=n)": {
+        "one": "{count} förkunnelse",
+        "other": "{count} förkunnelser"
+      },
+      "reached": "Målet är nått!",
+      "closed": "Stängt",
+      "participants(plural, param=n)": {
+        "one": "{n} ber",
+        "other": "{n} ber"
+      },
+      "mine": "Du: {n}",
+      "tapHint": "Tryck vid varje förkunnelse",
+      "addMany": "Ange manuellt",
+      "addManyTitle": "Hur många förkunnelser har du gjort?",
+      "addManyLabel": "Mina förkunnelser",
+      "add": "Lägg till",
+      "pending(plural, param=n)": {
+        "one": "{n} väntar på att skickas",
+        "other": "{n} väntar på att skickas"
+      },
+      "invite": "Bjud in",
+      "members": "Ber",
+      "waiting(plural, param=n)": {
+        "one": "{n} inbjudan väntar",
+        "other": "{n} inbjudningar väntar"
+      },
+      "edit": "Redigera",
+      "close": "Stäng ämnet",
+      "reopen": "Öppna ämnet igen",
+      "delete": "Radera ämnet",
+      "deleteTitle": "Radera det här ämnet?",
+      "deleteText": "Det försvinner för alla som ber med dig.",
+      "leave": "Lämna det här ämnet",
+      "leaveTitle": "Lämna det här ämnet?",
+      "leaveText": "Dina förkunnelser finns kvar i summan.",
+      "form": {
+        "newTitle": "Nytt ämne för ihärdig bön",
+        "editTitle": "Redigera ämnet",
+        "subject": "Ämne",
+        "subjectPlaceholder": "Herre, frälsa Paul",
+        "description": "Detaljer",
+        "descriptionPlaceholder": "För vem, varför…",
+        "goal": "Mål",
+        "goalHint": "Antalet förkunnelser att nå tillsammans. Lämna tomt för att räkna utan mål.",
+        "goalPlaceholder": "10 000",
+        "create": "Skapa",
+        "save": "Spara"
+      },
+      "inviteSheet": {
+        "title": "Bjud in att be",
+        "family": "Min andliga familj",
+        "familyText(plural, param=n)": {
+          "one": "{name} och hens lärjungar: {n} person",
+          "other": "{name} och hens lärjungar: {n} personer"
+        },
+        "familyMissing": "Länka din lärjungaledare under Mina andliga ledare för att kunna bjuda in din andliga familj.",
+        "byUsername": "Med användarnamn",
+        "usernameLabel": "Användarnamn",
+        "addUsername": "Lägg till",
+        "send": "Skicka inbjudningarna",
+        "sent(plural, param=n)": {
+          "zero": "De var redan inbjudna.",
+          "one": "{n} inbjudan skickad",
+          "other": "{n} inbjudningar skickade"
+        }
+      },
+      "eyebrow": "Ämne för ihärdig bön",
+      "proclaim": "Förkunna",
+      "timer": "Ta tid på min bön",
+      "timeLabel": "Bönetid för det här ämnet",
+      "mineTime": "Du: {n} · {time} bön",
+      "timerNote": "Tiden läggs till i ”Personlig bön” i din rapport.",
+      "minusOne": "Ta bort en förkunnelse",
+      "set": "Spara"
+    },
+    "free": {
+      "title": "Personlig bön",
+      "text": "Ingen retreat: din tid räknas i ”Personlig bön”.",
+      "start": "Ta tid",
+      "running": "Personlig bön pågår"
+    }
+  },
+  "sending": {
+    "title": "Skicka till mina ledare",
+    "moreOff": "Av",
+    "intro": "Vid vald tid förbereder CMFI Connect din rapport för perioden. Du behöver bara skicka den till dina andliga ledare.",
+    "enabled": "Förbered den åt mig regelbundet",
+    "rhythm": "Rytm",
+    "weekly": "Varje vecka",
+    "biweekly": "Varannan vecka",
+    "monthly": "Varje månad",
+    "day": "Dag",
+    "monthlyDay": "Den 1:a i varje månad, för den månad som just avslutats",
+    "time": "Tid",
+    "recipients": "Mottagare",
+    "noAuthorities": "Lägg först till dina andliga ledare.",
+    "addAuthorities": "Lägg till mina ledare",
+    "viaWhatsApp": "Via WhatsApp",
+    "viaEmail": "Via e-post",
+    "viaBoth": "Via WhatsApp eller e-post",
+    "viaShare": "Via delning",
+    "next": "Nästa: {date}",
+    "prepareNow": "Förbered nu",
+    "history": "Senast skickat",
+    "notificationTitle": "Din rapport är klar",
+    "notificationBody": "Skicka den till dina ledare med ett tryck.",
+    "channel": "Utskick av rapport",
+    "readyTitle": "Din rapport är klar",
+    "preview": "Förhandsvisning av meddelandet",
+    "greeting": "Hej {name},",
+    "whatsApp": "WhatsApp",
+    "email": "E-post",
+    "sharePdf": "Dela PDF:en",
+    "shareText": "Dela texten",
+    "sent": "Skickad",
+    "shared": "Delad",
+    "noRecipients": "Välj dina mottagare i inställningarna, eller dela PDF:en.",
+    "settings": "Inställningar",
+    "permissionDenied": "Tillåt aviseringar för att få veta rätt tid.",
+    "inApp": "Skicka i appen",
+    "viaApp": "I appen",
+    "inAppSent": "Skickad till {name} i appen",
+    "inAppUnavailable": "{name} kan inte ta emot den i appen just nu.",
+    "inAppHistory": "Skickat i appen",
+    "replied": "Besvarad",
+    "seen": "Läst",
+    "formerAuthority": "Tidigare ledare",
+    "theirReply": "”{text}”"
+  },
+  "streak": {
+    "title(plural, param=n)": {
+      "one": "{n} dag i rad!",
+      "other": "{n} dagar i rad!"
+    },
+    "cardDays(plural, param=n)": {
+      "one": "dag med Gud",
+      "other": "dagar med Gud"
+    },
+    "lines": {
+      "week": "En hel vecka med Herren, dag efter dag. Bra jobbat, fortsätt så!",
+      "month": "En månad av trofasthet! Det du sår varje dag bär frukt.",
+      "hundred": "Hundra dagar med Gud! Ditt uthållighet är ett vackert vittnesbörd.",
+      "year": "Ett helt år med Gud! Ära vare honom för din trofasthet."
+    },
+    "share": "Dela",
+    "close": "Fortsätt"
+  },
+  "shortcuts": {
+    "today": "Fyll i min rapport",
+    "hymns": "Psalmer",
+    "retreat": "Stundens retreat"
+  },
+  "blocking": {
+    "report": "Rapportera",
+    "block": "Blockera {name}",
+    "blockTitle": "Blockera {name}?",
+    "blockText": "Du får inte längre inbjudningar från {name}. Den här inbjudan tas bort.",
+    "blockAction": "Blockera",
+    "blocked": "{name} kan inte längre bjuda in dig.",
+    "reportTitle": "Rapportera den här inbjudan",
+    "reportText": "Berätta vad som är fel: gemenskapens ledare tittar på det.",
+    "reasons": {
+      "spam": "Oönskad",
+      "offensive": "Chockerande eller stötande innehåll",
+      "other": "Annat"
+    },
+    "comment": "Kommentar",
+    "commentHint": "Det ledarna bör veta",
+    "send": "Skicka rapporten",
+    "reported": "Tack, ledarna tittar på det.",
+    "listTitle": "Blockerade medlemmar",
+    "intro": "Deras inbjudningar att be når dig inte längre.",
+    "empty": "Du har inte blockerat någon.",
+    "unblock": "Avblockera",
+    "unblocked": "{name} kan bjuda in dig igen."
+  },
+  "verses": {
+    "title": "Dagens bibelvers",
+    "share": "Dela bibelversen",
+    "shareImage": "Dela bilden",
+    "shareText": "Dela texten",
+    "background": "Bakgrund",
+    "photos": "Bilder",
+    "colors": "Färger",
+    "photoN": "Bild {n}",
+    "colorN": "Färg {n}",
+    "ownPhoto": "Ditt foto",
+    "style": "Stil",
+    "styleQuote": "Citat",
+    "styleCard": "Kort"
+  },
+  "bible": {
+    "title": "Bibel",
+    "books": "Böcker",
+    "oldTestament": "Gamla testamentet",
+    "newTestament": "Nya testamentet",
+    "chapters(plural, param=n)": {
+      "one": "{n} kapitel",
+      "other": "{n} kapitel"
+    },
+    "chapter": "Kapitel {n}",
+    "version": "Översättning",
+    "versions": "Bibelöversättning",
+    "search": "Sök i Bibeln",
+    "searchHint": "Ett ord, eller ”Joh 3:16”",
+    "searchTip": "Sök efter ett ord (”kärlek”) eller gå direkt till ett textställe (”Psaltaren 23”, ”Joh 3:16”).",
+    "searchNone": "Inget bibelvers innehåller de här orden.",
+    "searchCount(plural, param=n)": {
+      "one": "{n} vers",
+      "other": "{n} verser"
+    },
+    "searchLimit": "De första {n} verserna",
+    "searchNeedsDownload": "För att söka efter ord i hela Bibeln måste du ladda ner den. Du kan redan skriva ett textställe: ”Joh 3:16”.",
+    "open": "Öppna {reference}",
+    "previous": "Föregående kapitel",
+    "next": "Nästa kapitel",
+    "markRead": "Jag har läst det här kapitlet",
+    "markedRead": "Läst idag",
+    "markReadHint": "Lägger till 1 kapitel i ”Bibelläsning” i din rapport.",
+    "addedToReport(plural, param=n)": {
+      "one": "Rapport: {n} kapitel läst idag",
+      "other": "Rapport: {n} kapitel lästa idag"
+    },
+    "removedFromReport": "Borttaget från din rapport",
+    "noReadingItem": "Din rapport har ingen punkt ”Bibelläsning”.",
+    "download": "Ladda ner den här Bibeln",
+    "downloadHelp": "Cirka {size} MB, för att läsa och söka utan nätverk.",
+    "downloading": "Laddar ner… {percent} %",
+    "downloaded": "På din telefon",
+    "downloadDone": "{version} finns nu på din telefon",
+    "removeDownload": "Ta bort från telefonen",
+    "removeDownloadTitle": "Ta bort {version} från din telefon?",
+    "removeDownloadText": "De kapitel du redan har läst finns kvar offline.",
+    "offline": "Det här kapitlet finns inte på din telefon ännu. Gå online igen, eller ladda ner den här Bibeln för att läsa den utan nätverk.",
+    "notInVersion": "Det här textstället finns inte i den här översättningen.",
+    "marks": "Mina verser",
+    "favorites": "Sparade",
+    "highlights": "Markerade",
+    "noFavorites": "Tryck på en vers och sedan på ”Spara i Mina verser” för att hitta den här.",
+    "noHighlights": "Tryck på en vers och sedan på en färg för att markera den.",
+    "tapHint": "Tryck på en vers för att markera, spara, kopiera eller dela den.",
+    "highlight": "Markera med {color}",
+    "colors": {
+      "yellow": "gult",
+      "green": "grönt",
+      "blue": "blått",
+      "pink": "rosa"
+    },
+    "removeHighlight": "Ta bort färgen",
+    "addFavorite": "Spara i Mina verser",
+    "removeFavorite": "Ta bort från Mina verser",
+    "favoriteAdded": "Sparad i Mina verser",
+    "favoriteRemoved": "Borttagen från Mina verser",
+    "copy": "Kopiera",
+    "copied": "Kopierat",
+    "share": "Dela",
+    "closeSelection": "Stäng urvalet",
+    "markChapter": "Sätt bokmärke i det här kapitlet",
+    "unmarkChapter": "Ta bort bokmärket",
+    "bookmarkSet": "Bokmärke satt vid {place}",
+    "bookmarkRemoved": "Bokmärket har tagits bort",
+    "bookmark": "Bokmärke",
+    "backToBookmark": "Tillbaka till {place}",
+    "display": "Visning",
+    "jesusInRed": "Jesu ord i rött",
+    "jesusInRedHelp": "I de översättningar som markerar dem",
+    "remove": "Ta bort",
+    "readInBible": "Läs i Bibeln",
+    "concordance": "Konkordans",
+    "concordanceOf": "Konkordans för ”{word}”",
+    "concordanceHint": "Ett ord i Bibeln",
+    "concordanceTip": "Skriv ett ord: konkordansen visar varje vers där det förekommer, bok för bok.",
+    "concordanceNeedsDownload": "Konkordansen går igenom hela Bibeln: ladda ner den först.",
+    "concordanceNone": "Det här ordet finns inte i den här Bibeln.",
+    "exactWord": "Det här ordet",
+    "startsWith": "Börjar med…",
+    "occurrences(plural, param=n)": {
+      "one": "förekomst",
+      "other": "förekomster"
+    },
+    "inVerses(plural, param=n)": {
+      "one": "i {n} vers",
+      "other": "i {n} verser"
+    },
+    "spread": "Var det här ordet förekommer",
+    "forms": "Former som hittats",
+    "bookCount": "{book}: {n}",
+    "allBooks": "Alla böcker",
+    "pickWord": "Välj ett ord",
+    "pickWordHelp": "Konkordansen visar varje vers där det förekommer.",
+    "more": "Fler alternativ",
+    "crossReferences": "Korshänvisningar",
+    "crossReferencesOf": "Korshänvisningar · {passage}",
+    "noCrossReferences": "Ingen korshänvisning för det här textstället.",
+    "crossReferencesSource": "Källa: OpenBible.info (CC-BY)",
+    "readOn": "Läs på {site} (upphovsrättsskyddad text)",
+    "listen": {
+      "chapter": "Lyssna på det här kapitlet",
+      "families": {
+        "pentateuch": "Moseböckerna",
+        "historical": "Historiska böcker",
+        "poetic": "Poetiska böcker",
+        "prophets": "Profeterna",
+        "gospels": "Evangelierna",
+        "apostolic": "Apostlagärningarna och breven",
+        "revelation": "Uppenbarelseboken"
+      },
+      "back15": "Bakåt 15 sekunder",
+      "forward15": "Framåt 15 sekunder",
+      "previousChapter": "Föregående kapitel",
+      "nextChapter": "Nästa kapitel",
+      "play": "Spela",
+      "pause": "Pausa",
+      "creditHint": "Öppna webbplatsen Trésorsonore",
+      "progress": "Kapitlets förlopp",
+      "progressValue": "{position} av {duration}",
+      "minutes": "{m} min {s} s",
+      "hours": "{h} h {m} min {s} s",
+      "cover": "{book} {chapter}",
+      "collapse": "Fäll ihop",
+      "more": "Fler alternativ",
+      "share": "Dela",
+      "shared": "{reference} · Trésorsonore",
+      "choose": "Välj bok och kapitel",
+      "source": "LSG · Trésorsonore",
+      "sourceVoice": "LSG · Enbart röst",
+      "variants": "Inspelning",
+      "variantMain": "Huvudversion",
+      "variantVoice": "Enbart röst",
+      "read": "Läs",
+      "voiceChip": "Trésorsonore",
+      "voiceInfo": "Rösten från Trésorsonore läser Louis Segond 1910.",
+      "music": "Bakgrundsmusik",
+      "noMusic": "Ingen musik",
+      "musicLow": "Låg",
+      "musicMedium": "Medel",
+      "musicHigh": "Hög",
+      "previousMusic": "Föregående musik",
+      "nextMusic": "Nästa musik",
+      "musicLevel": "Musikens volym",
+      "speedShort": "×{speed}",
+      "speed": "Hastighet ×{speed}",
+      "repeat": "Upprepa kapitlet",
+      "sleepTimer": "Insomningstimer",
+      "sleepIn(plural, param=n)": {
+        "one": "Om {n} min",
+        "other": "Om {n} min"
+      },
+      "sleepAtEnd": "Kapitlets slut",
+      "sleepOff": "Avbryt",
+      "sleepUntil": "Stoppar kl. {time}",
+      "sleepAfterThis": "Stoppar vid kapitlets slut",
+      "offline": "Inget nätverk",
+      "offlineText": "Det här kapitlet finns inte på din telefon ännu.",
+      "phoneVoice": "Lyssna med telefonens röst",
+      "fromStart": "Trésorsonore läser kapitlet från början.",
+      "fromChapter": "Lyssna på kapitlet",
+      "stopMusic": "Stoppa musiken",
+      "open": "Öppna spelaren",
+      "pill": "Lyssna och kapitel",
+      "titleShort": "{place} · {version}",
+      "downloadBook": "Ladda ner boken",
+      "downloadAsk": "Ladda ner {book} ({size})?",
+      "downloadText": "För att lyssna utan nätverk. Du kan ta bort den under Inställningar › Lagring.",
+      "download": "Ladda ner",
+      "downloading": "Laddar ner boken · {percent}",
+      "cancelDownload": "Avbryt nedladdningen",
+      "downloaded": "{book} finns nu på din telefon.",
+      "downloadStopped": "Nedladdningen stoppades. De färdiga kapitlen finns kvar på din telefon; du kan återuppta.",
+      "sizeMb": "{n} MB",
+      "storage": {
+        "title": "Nedladdad ljudbibel",
+        "empty": "Ingen bok nedladdad",
+        "emptyText": "Ladda ner en bok från lyssningsskärmen (⋯) för att höra den utan nätverk.",
+        "total": "Totalt: {size}",
+        "row": "{book} · {size}",
+        "options": "Alternativ för {book}",
+        "delete": "Radera",
+        "deleteAsk": "Radera {book}?",
+        "deleteText": "Du kan ladda ner den igen.",
+        "resume": "Återuppta",
+        "partial": "Inte helt nedladdad"
+      }
+    },
+    "listeningAt": "{place} · vers {verse}",
+    "stopListening": "Sluta läsa",
+    "note": "Anteckning",
+    "noteOpen": "Visa anteckningen",
+    "studyHome": {
+      "title": "Studera",
+      "eyebrow": "Bibel · {version}",
+      "edit": "Redigera",
+      "done": "Klart",
+      "editHint": "Tryck på ögat för att dölja eller visa en avdelning.",
+      "hidden": "Dolda avdelningar: {n}",
+      "hide": "Dölj ”{section}”",
+      "show": "Visa ”{section}”",
+      "back": "Tillbaka till Studera",
+      "resume": "Fortsätt din läsning",
+      "read": "Läs",
+      "listen": "Lyssna",
+      "library": "Mitt bibliotek",
+      "highlights": "Markeringar",
+      "favorites": "Favoriter",
+      "tags": "Taggar",
+      "toReview": "Att repetera",
+      "plan": "Min plan",
+      "planStart": "Starta en läsplan",
+      "planStartText": "Bibeln i din egen takt, varje dag.",
+      "planToday": "Idag: {reading}",
+      "planDone": "Dagens läsning är klar",
+      "explore": "Gå djupare",
+      "search": "Sök",
+      "searchText": "Ett textställe eller ord",
+      "concordance": "Konkordans",
+      "concordanceText": "Ett ord i hela Bibeln",
+      "meditation": "Meditation",
+      "meditationText": "Dagens vers, begrundad",
+      "versions": "Översättningar",
+      "versionsText": "Välj din Bibel",
+      "offline": "Offline",
+      "offlineText": "Behåll den här Bibeln",
+      "offlineDone": "Den här Bibeln är sparad",
+      "listenTitle": "Lyssna på Bibeln",
+      "listenChapter": "Lyssna på {place}",
+      "listenText": "Kapitlet uppläst, sedan det som följer",
+      "memory": "Lär utantill",
+      "memoryDue": "Att repetera idag: {n}",
+      "memoryUpToDate": "Alla dina verser är repeterade.",
+      "review": "Repetera",
+      "memoryOpen": "Se mina verser"
+    },
+    "v2": {
+      "annotate": "Anteckna",
+      "study": "Studera",
+      "share": "Dela",
+      "note": "Anteckning",
+      "tag": "Tagg",
+      "favorite": "Favorit",
+      "unfavorite": "Ta bort från favoriter",
+      "memorize": "Lär utantill",
+      "copy": "Kopiera",
+      "around": "Runt versen",
+      "compare": "Jämför",
+      "references": "Hänvisningar",
+      "concordance": "Konkordans",
+      "image": "Bild",
+      "text": "Text",
+      "link": "Länk",
+      "listenFrom": "Lyssna härifrån",
+      "seeNote": "Se anteckningen",
+      "seeTags": "Se taggarna",
+      "tabs": "Vad du gör med de här verserna",
+      "editor": {
+        "title": "Min anteckning",
+        "hint": "Skriv vad det här textstället säger dig…",
+        "saved": "Anteckningen har sparats",
+        "deleted": "Anteckningen har raderats",
+        "saveFailed": "Anteckningen kunde inte sparas. Försök igen.",
+        "delete": "Radera anteckning",
+        "deleteTitle": "Radera den här anteckningen?",
+        "deleteText": "Den raderas från din telefon.",
+        "draftTitle": "Behålla utkastet?",
+        "saveDraft": "Spara",
+        "discard": "Lämna utan att spara",
+        "keepWriting": "Fortsätt skriva",
+        "more": "Fler alternativ",
+        "quoteOffline": "Textställets text är inte tillgänglig offline.",
+        "invalidLink": "Den här länken leder inte till något textställe.",
+        "deleteFailed": "Anteckningen kunde inte raderas. Försök igen."
+      },
+      "compareSheet": {
+        "title": "Jämför · {passage}",
+        "choose": "Välj översättningar",
+        "chooseTitle": "Översättningar att jämföra",
+        "textOf": "Text i {version}",
+        "download": "Ladda ner",
+        "downloadTip": "Ladda ner {version}",
+        "offline": "Finns inte på din telefon ännu.",
+        "error": "Den här texten kunde inte laddas.",
+        "retry": "Försök igen",
+        "none": "Välj översättningar att jämföra.",
+        "empty": "Det här textstället finns inte i den här översättningen.",
+        "open": "Läs i {version}"
+      },
+      "tags": {
+        "title": "Taggar",
+        "newTag": "Ny tagg",
+        "add": "Lägg till",
+        "empty": "Inga taggar ännu. Tryck på en vers och sedan på Tagg.",
+        "noVerses": "Inga verser med den här taggen.",
+        "rename": "Byt namn",
+        "renameTitle": "Byt namn på taggen",
+        "delete": "Radera",
+        "deleteTitle": "Radera den här taggen?",
+        "deleteText": "Verserna förlorar bara taggen.",
+        "more": "Alternativ för taggen {name}",
+        "mergeTitle": "Slå ihop två taggar?",
+        "mergeText": "\"{name}\" finns redan. Verserna från båda taggarna slås ihop.",
+        "merge": "Slå ihop",
+        "offline": "Texten är inte tillgänglig offline"
+      },
+      "aroundPage": {
+        "title": "Runt {passage}",
+        "readWhole": "Läs hela kapitlet",
+        "versions": "I andra översättningar",
+        "noteHintVerse": "Skriv vad den här versen säger dig…",
+        "noteHintPassage": "Skriv vad det här textstället säger dig…",
+        "tags": "Mina taggar",
+        "seeAll(plural, param=n)": {
+          "one": "Se {n} hänvisning",
+          "other": "Se alla {n} hänvisningar"
+        },
+        "review": "Repetera",
+        "learn": "Lär dig utantill"
+      }
+    }
+  },
+  "profilePhoto": {
+    "title": "Profilfoto",
+    "add": "Lägg till ett profilfoto",
+    "change": "Byt profilfoto",
+    "seenBy": "Andra medlemmar ser det överallt där ditt namn visas.",
+    "camera": "Ta ett foto",
+    "gallery": "Välj från galleriet",
+    "remove": "Ta bort fotot",
+    "cropTitle": "Beskär ditt foto",
+    "cropHint": "Flytta och förstora fotot med fingrarna.",
+    "use": "Använd det här fotot",
+    "unreadable": "Den här bilden kan inte öppnas. Välj en annan.",
+    "saved": "Ditt profilfoto har sparats.",
+    "removed": "Ditt profilfoto har tagits bort."
+  },
+  "disciples": {
+    "title": "Mina lärjungar",
+    "empty": "Ingen lärjunge ännu",
+    "emptyText": "När en medlem väljer dig som sin lärjungaledare eller som ledare och du accepterar förfrågan visas personen här.",
+    "count(plural, param=n)": {
+      "one": "{n} lärjunge",
+      "other": "{n} lärjungar"
+    },
+    "notShared": "Delar inte sina rapporter",
+    "roleMaker": "Du är hens lärjungaledare",
+    "roleAuthority": "Du är en av hens ledare",
+    "dayGoals": "Mål {percent} %",
+    "dayItems": "{filled} av {total} punkter · {percent} %",
+    "older": "Se de föregående 30 dagarna",
+    "noReports": "Ingen rapport under den här perioden.",
+    "searchHint": "Namn eller användarnamn",
+    "noMatch": "Ingen lärjunge matchar ”{search}”.",
+    "filter": "Filtrera efter datum",
+    "filterPick": "Välj en period",
+    "filterTooLong": "Välj högst 92 dagar.",
+    "filterClear": "Rensa filtret",
+    "overdueTitle": "Att påminna · {n}",
+    "upToDateTitle": "Alla är i fas",
+    "upToDate": "Alla dina lärjungar har fyllt i sin rapport nyligen.",
+    "daysShort": "{n} d",
+    "never": "Ingen rapport ännu",
+    "since": "Inget på {days}",
+    "remind": "Påminn",
+    "reminded": "Påmind",
+    "remindAll": "Påminn alla",
+    "remindSent": "Påminnelser skickade: {n}",
+    "remindNone": "Redan påmind idag.",
+    "showAll": "Se de andra {n}",
+    "showLess": "Visa mindre",
+    "overdueHidden": "{n} delar inte sina rapporter: inget är känt om dem.",
+    "toSee": "Att se över",
+    "lastToday": "Rapport ifylld idag",
+    "lastYesterday": "Rapport ifylld igår",
+    "lastAgo(plural, param=n)": {
+      "one": "Senaste rapport för {n} dag sedan",
+      "other": "Senaste rapport för {n} dagar sedan"
+    },
+    "presence(plural, param=n)": {
+      "zero": "Ingen dag ifylld de senaste 14",
+      "one": "{n} dag ifylld de senaste 14",
+      "other": "{n} dagar ifyllda de senaste 14"
+    },
+    "threshold": "Ingen rapport på",
+    "thresholdLabel": "Ingen rapport på {days}",
+    "thresholdDays(plural, param=n)": {
+      "one": "{n} dag",
+      "other": "{n} dagar"
+    },
+    "monthTitle": "Senaste 30 dagarna",
+    "filledOf30(plural, param=n)": {
+      "zero": "Ingen dag ifylld av 30",
+      "one": "{n} dag ifylld av 30",
+      "other": "{n} dagar ifyllda av 30"
+    },
+    "streakDays(plural, param=n)": {
+      "one": "Serie på {n} dag",
+      "other": "Serie på {n} dagar"
+    },
+    "withGoals": "{items} · mål {percent} %",
+    "noReportDay": "{date} · ingen rapport",
+    "noReportDays(plural, param=n)": {
+      "one": "{n} dag utan rapport",
+      "other": "{n} dagar utan rapport"
+    }
+  },
+  "weekStory": {
+    "title": "Din vecka med Gud",
+    "range": "{from} till {to}",
+    "intro": "Se tillbaka på vad du har upplevt med Herren den här veckan.",
+    "tapHint": "Tryck till höger för att gå vidare, till vänster för att gå tillbaka.",
+    "faithfulLead": "Du var trogen",
+    "emptyLead": "En ny vecka väntar på dig",
+    "days(plural, param=n)": {
+      "one": "{n} dag\nav {total}",
+      "other": "{n} dagar\nav {total}"
+    },
+    "streak(plural, param=n)": {
+      "one": "{n} dag i rad",
+      "other": "{n} dagar i rad"
+    },
+    "streakRecord(plural, param=n)": {
+      "one": "{n} dag i rad: ditt rekord!",
+      "other": "{n} dagar i rad: ditt rekord!"
+    },
+    "emptyText": "Fyll i din rapport varje dag: din nästa vecka skrivs här.",
+    "prayerLead": "Du bad",
+    "retreats(plural, param=n)": {
+      "one": "{n} retreat",
+      "other": "{n} retreater"
+    },
+    "retreatsTime": "på 15 minuter · {time} med Herren",
+    "faithfulMoment(plural, param=n)": {
+      "one": "Din trognaste tid: {moment} ({n} gång)",
+      "other": "Din trognaste tid: {moment} ({n} gånger)"
+    },
+    "noRetreat": "Ingen retreat den här veckan",
+    "noRetreatText": "Middagsretreaten väntar på dig: 15 minuter med Herren.",
+    "goalsLead": "Dina mål",
+    "goalsReached": "nådda i genomsnitt",
+    "bestDay": "Din bästa dag: {day} · {percent}",
+    "summaryTitle": "Min vecka med Gud",
+    "statDays": "dagar ifyllda",
+    "statStreak(plural, param=n)": {
+      "one": "dag i rad",
+      "other": "dagar i rad"
+    },
+    "statRetreats(plural, param=n)": {
+      "one": "retreat",
+      "other": "retreater"
+    },
+    "statGoals": "av målen",
+    "share": "Dela min vecka",
+    "homeText": "Din trofasthet, din bön och dina mål den här veckan.",
+    "open": "Se min vecka",
+    "notificationTitle": "Din vecka med Gud är klar",
+    "notificationBody": "Se tillbaka på din trofasthet den här veckan och dela den.",
+    "channel": "Din vecka med Gud",
+    "thisWeek": "Den här veckan",
+    "pastWeeks": "Tidigare veckor",
+    "weekOf": "Veckan den {date}",
+    "page": "{current} av {total}"
+  },
+  "yearStory": {
+    "title": "Ditt år med Gud",
+    "since": "Sedan {date}",
+    "intro": "Se tillbaka på allt du har upplevt med Herren i år.",
+    "tapHint": "Tryck till höger för att gå vidare, till vänster för att gå tillbaka.",
+    "page": "{current} av {total}",
+    "faithfulLead": "Du var trogen",
+    "days(plural, param=n)": {
+      "one": "{n} dag\nav {total}",
+      "other": "{n} dagar\nav {total}"
+    },
+    "bestStreak(plural, param=n)": {
+      "one": "Din längsta serie: {n} dag",
+      "other": "Din längsta serie: {n} dagar i rad"
+    },
+    "faithfulMonth(plural, param=n)": {
+      "one": "Din trognaste månad: {month} ({n} dag)",
+      "other": "Din trognaste månad: {month} ({n} dagar)"
+    },
+    "prayerLead": "Du bad",
+    "retreats(plural, param=n)": {
+      "one": "{n} retreat",
+      "other": "{n} retreater"
+    },
+    "retreatsTime": "på 15 minuter · {time} med Herren",
+    "prayerAlone": "{time} personlig bön",
+    "prayerAloneText": "personlig bön med Herren",
+    "faithfulMoment(plural, param=n)": {
+      "one": "Din trognaste tid: {moment} ({n} gång)",
+      "other": "Din trognaste tid: {moment} ({n} gånger)"
+    },
+    "wordLead": "Du läste Ordet",
+    "memoryLead": "Du gömde Ordet i ditt hjärta",
+    "chapters(plural, param=n)": {
+      "one": "{n} kapitel",
+      "other": "{n} kapitel"
+    },
+    "bibleShare": "{percent} av Bibeln",
+    "wholeBible": "Lika mycket som hela Bibeln!",
+    "versesKnown(plural, param=n)": {
+      "one": "vers kan du utantill",
+      "other": "verser kan du utantill"
+    },
+    "versesLearning(plural, param=n)": {
+      "one": "vers håller du på att lära dig",
+      "other": "verser håller du på att lära dig"
+    },
+    "fastLead": "Du fastade",
+    "fastDays(plural, param=n)": {
+      "one": "{n} dag",
+      "other": "{n} dagar"
+    },
+    "fastText": "av fasta inför Herren",
+    "fullFasts(plural, param=n)": {
+      "one": "dag med hel fasta",
+      "other": "dagar med hel fasta"
+    },
+    "partialFasts(plural, param=n)": {
+      "one": "dag med delvis fasta",
+      "other": "dagar med delvis fasta"
+    },
+    "goalsLead": "Dina mål",
+    "goalsReached": "nådda i genomsnitt",
+    "bestMonth": "Din bästa månad: {month} · {percent}",
+    "summaryTitle": "Mitt år med Gud",
+    "statDays": "dagar ifyllda",
+    "statStreak(plural, param=n)": {
+      "one": "dag i rad, ditt rekord",
+      "other": "dagar i rad, ditt rekord"
+    },
+    "statRetreats(plural, param=n)": {
+      "one": "retreat",
+      "other": "retreater"
+    },
+    "statPrayer": "personlig bön",
+    "statChapters(plural, param=n)": {
+      "one": "kapitel läst",
+      "other": "kapitel lästa"
+    },
+    "statFasts(plural, param=n)": {
+      "one": "dag med fasta",
+      "other": "dagar med fasta"
+    },
+    "statGoals": "av målen",
+    "emptyText": "Fyll i din rapport varje dag: ditt år skrivs här.",
+    "share": "Dela mitt år",
+    "homeText": "Din trofasthet, din bön, Ordet: se tillbaka på allt du upplevde med Gud {year}.",
+    "open": "Se mitt år",
+    "notificationTitle": "Ditt år med Gud är klart",
+    "notificationBody": "Se tillbaka på allt du upplevde med Herren {year} och dela det.",
+    "channel": "Ditt år med Gud",
+    "moreTitle": "Mitt år med Gud",
+    "moreSoFar": "{year} hittills",
+    "moreDone": "Hela {year}"
+  },
+  "seekFirst": {
+    "title": "Sök Gud först",
+    "verse": "Sök först Guds rike och hans rättfärdighet, så ska ni få allt det andra också.",
+    "verseRef": "Matteusevangeliet 6:33",
+    "intro": "Varje dag förblir de appar du väljer stängda tills din dagsrapport är sparad. Börja din dag med Gud; resten följer.",
+    "enable": "Aktivera",
+    "apps": "Appar att hålla stängda",
+    "appsNone": "Ingen app vald",
+    "appCount(plural, param=n)": {
+      "one": "{n} app",
+      "other": "{n} appar"
+    },
+    "categoryCount(plural, param=n)": {
+      "one": "{n} kategori",
+      "other": "{n} kategorier"
+    },
+    "siteCount(plural, param=n)": {
+      "one": "{n} webbplats",
+      "other": "{n} webbplatser"
+    },
+    "start": "Stängda från",
+    "pauses": "Pauser på 5 minuter",
+    "pausesText": "3 per dag, för en nödsituation",
+    "pausesLeft(plural, param=n)": {
+      "zero": "Ingen paus kvar idag",
+      "one": "{n} paus kvar idag",
+      "other": "{n} pauser kvar idag"
+    },
+    "todayOpen": "Idag är dina appar öppna: du sökte Gud först.",
+    "todayLocked": "Dina appar förblir stängda till dagens rapport.",
+    "todayBefore": "Dina appar stängs kl. {time} om din rapport inte är sparad ännu.",
+    "fillReport": "Fyll i min rapport",
+    "denied": "Utan åtkomst till Skärmtid kan CMFI Connect inte stänga appar. Du kan tillåta det under Inställningar › Skärmtid.",
+    "noApps": "Välj minst en app att hålla stängd.",
+    "unsupported": "Kommer snart till den här telefonen.",
+    "moreOn": "Från kl. {time}, till din rapport",
+    "moreOff": "Stäng appar tills din rapport är klar",
+    "privacy": "CMFI Connect ser aldrig vilka appar du väljer: din iPhone behåller dem för sig själv.",
+    "shield": {
+      "title": "Sök Gud först",
+      "subtitle": "{app} förblir stängd till dagens rapport.",
+      "thisApp": "Den här appen",
+      "fill": "Fyll i min rapport",
+      "pause": "5 min paus ({n}/3)",
+      "notificationTitle": "Sök Gud först",
+      "notificationBody": "Tryck här för att fylla i din rapport.",
+      "serviceBody": "Dina appar stängs varje dag tills din rapport är klar."
+    },
+    "permissionsAndroid": "För att stänga dina appar behöver CMFI Connect två behörigheter, som du aktiverar i de inställningar som öppnas: ”Användningsåtkomst” (för att veta vilken app som är öppen) och ”Visa över andra appar” (för att visa skärmen Sök Gud först). Inget lämnar din telefon.",
+    "permissionsContinue": "Fortsätt",
+    "deniedAndroid": "Utan de här två behörigheterna kan CMFI Connect inte stänga appar. Du kan aktivera dem under Inställningar › Appar › Särskild åtkomst.",
+    "privacyAndroid": "De appar du väljer stannar på din telefon: CMFI Connect skickar dem aldrig."
+  },
+  "documents": {
+    "title": "Våra dokument",
+    "subtitle": "Undervisning, regler, formulär…",
+    "moreSubtitle": "Gemenskapens bibliotek",
+    "search": "Sök ett dokument",
+    "all": "Alla",
+    "empty": "Inget dokument ännu. De dokument som gemenskapen publicerar visas här.",
+    "none": "Inget dokument matchar din sökning.",
+    "sizeKb": "{n} kB",
+    "sizeMb": "{n} MB",
+    "pdf": "PDF",
+    "word": "Word",
+    "open": "Öppna dokumentet",
+    "download": "Ladda ner",
+    "share": "Dela",
+    "count(plural, param=n)": {
+      "one": "{n} dokument",
+      "other": "{n} dokument"
+    },
+    "more": "Visa fler",
+    "admin": {
+      "title": "Hantera dokument",
+      "manage": "Hantera dokument",
+      "create": "Nytt dokument",
+      "edit": "Redigera dokument",
+      "empty": "Inget dokument ännu. Tryck på ”Nytt dokument” för att publicera ett.",
+      "file": "Fil",
+      "pickFile": "Välj en PDF- eller Word-fil",
+      "fileHint": "Från Filer eller din telefon · högst 10 MB",
+      "replace": "Ersätt",
+      "uploading": "Skickar filen…",
+      "tooLarge": "Filen är för stor (högst 10 MB).",
+      "fileRequired": "Välj dokumentets fil.",
+      "general": "Dokumentet",
+      "titleField": "Titel",
+      "titleHint": "T.ex.: Interna regler",
+      "titleRequired": "Ge dokumentet en titel.",
+      "description": "Beskrivning (valfritt)",
+      "category": "Kategori",
+      "noCategory": "Ingen",
+      "newCategory": "Ny kategori",
+      "newCategoryHint": "Kategorins namn",
+      "visibility": "Publicering",
+      "published": "Publicera nu",
+      "publishedHint": "Medlemmar ser det i Våra dokument.",
+      "notify": "Meddela medlemmarna",
+      "notifyHint": "En avisering när det publiceras första gången.",
+      "draft": "Utkast",
+      "saved": "Dokumentet har sparats",
+      "deleted": "Dokumentet har raderats",
+      "delete": "Radera",
+      "deleteTitle": "Radera det här dokumentet?",
+      "deleteText": "Det försvinner för alla medlemmar. Det går inte att ångra."
+    }
+  },
+  "biblePlan": {
+    "title": "Läsplan",
+    "duration": "Längd",
+    "months3": "3 månader",
+    "months6": "6 månader",
+    "year": "1 år",
+    "custom": "Annat",
+    "unitMonths(plural, param=n)": {
+      "one": "månad",
+      "other": "månader"
+    },
+    "unitYear": "år",
+    "days(plural, param=n)": {
+      "one": "{n} dag",
+      "other": "{n} dagar"
+    },
+    "scope": "Vad du läser",
+    "scopes(map)": {
+      "bible": "Hela Bibeln",
+      "newTestament": "Nya testamentet",
+      "oldTestament": "Gamla testamentet",
+      "psalmsProverbs": "Psaltaren och Ordspråksboken"
+    },
+    "chaptersShort(plural, param=n)": {
+      "one": "{n} kap.",
+      "other": "{n} kap."
+    },
+    "oldTestament": "Gamla testamentet",
+    "newTestament": "Nya testamentet",
+    "order": "Ordning",
+    "orders(map)": {
+      "canonical": "Bok för bok",
+      "parallel": "GT + NT varje dag"
+    },
+    "reminder": "Daglig påminnelse",
+    "reminderAt": "Tid för påminnelsen",
+    "summary": "{chapters} kapitel på {days} dagar, ungefär {perDay} per dag",
+    "chapterCount(plural, param=n)": {
+      "one": "{n} kapitel",
+      "other": "{n} kapitel"
+    },
+    "inDays": "på {days}",
+    "perDayAbout": "ungefär {perDay} per dag",
+    "customDays": "Antal dagar",
+    "customDaysHint": "Från 1 till 730 dagar",
+    "endsOn": "Slutar den {date}",
+    "startsOn": "Planen börjar den {date}.",
+    "start": "Starta planen",
+    "dayOf": "Dag {day} av {total}",
+    "today": "Dagens läsning",
+    "todayDone": "Dagens läsning är klar. Bra jobbat!",
+    "read": "Läs",
+    "behind(plural, param=n)": {
+      "one": "{n} dag efter",
+      "other": "{n} dagar efter"
+    },
+    "catchUp": "Tryck här för att se kapitlen att ta igen.",
+    "catchUpShort": "ta igen",
+    "chaptersRead": "{read} av {total} kapitel",
+    "late": "Försenad",
+    "upcoming": "Kommande",
+    "dayNumber": "Dag {n}",
+    "finished": "Planen är slutförd! Du har läst allt.",
+    "stop": "Avsluta planen",
+    "stopTitle": "Avsluta den här planen?",
+    "stopText": "Dina framsteg i den här planen raderas. De kapitel som räknats i dina rapporter finns kvar.",
+    "reminderTitle": "Dagens läsning",
+    "reminderChannel": "Läsplan",
+    "homeTitle": "Dagens läsning",
+    "check": "Markera {chapter} som läst",
+    "uncheck": "{chapter}: läst",
+    "listen": "Lyssna på dagens läsning"
+  },
+  "teachings": {
+    "title": "Undervisning",
+    "subtitle": "Hör Ordet var du än är",
+    "search": "Sök ett budskap, en talare…",
+    "all": "Alla",
+    "downloadedChip": "Nedladdade",
+    "count(plural, param=n)": {
+      "one": "{n} budskap",
+      "other": "{n} budskap"
+    },
+    "empty": "Ingen undervisning ännu.",
+    "none": "Ingen undervisning matchar.",
+    "noneDownloaded": "Inget budskap nedladdat. Tryck på molnet vid ett budskap för att lyssna utan nätverk.",
+    "more": "Visa mer",
+    "offline": "Inget nätverk: här är budskapen som finns på din telefon.",
+    "play": "Lyssna",
+    "pause": "Pausa",
+    "heard": "Hörd",
+    "download": "Ladda ner för att lyssna offline",
+    "downloaded": "Sparad på din telefon",
+    "removed": "Borttagen från telefonen",
+    "cancelDownload": "Stoppa nedladdningen",
+    "removeDownload": "Ta bort från telefonen",
+    "share": "Dela",
+    "back15": "Bakåt 15 sekunder",
+    "forward15": "Framåt 15 sekunder",
+    "speed": "Hastighet {speed}",
+    "recordedOn": "Budskap från {date}",
+    "moreSubtitle": "Predikningar och undervisning att lyssna på",
+    "closePlayer": "Stäng spelaren",
+    "downloadPremium": "Ladda ner med Premium",
+    "filters": "Filter",
+    "filtersTitle": "Begränsa listan",
+    "speakerLabel": "Talare",
+    "allSpeakers": "Alla talare",
+    "yearLabel": "År",
+    "allYears": "Alla år",
+    "editionLabel": "Upplaga",
+    "allEditions": "Alla upplagor",
+    "dayLabel": "Dag",
+    "allDays": "Alla dagar",
+    "dayChip(n)": "Dag {n}",
+    "clearFilters": "Rensa allt",
+    "showResults": "Visa",
+    "dayMessage": "Dag {day}, budskap {n}",
+    "minutes": "{n} min",
+    "hoursMinutes": "{h} h {m}",
+    "left": "{time} kvar",
+    "nowPlaying": "Spelas nu",
+    "resume": "Fortsätt",
+    "editions": "Upplagor",
+    "allOfCategory": "Alla budskap",
+    "backToShelves": "Tillbaka till avdelningarna för {name}",
+    "editionsCount(plural, param=n)": {
+      "one": "{n} upplaga",
+      "other": "{n} upplagor"
+    },
+    "allOfShelves(plural, param=n)": {
+      "one": "Se budskapet från {name}",
+      "other": "Se alla {n} budskap från {name}"
+    },
+    "outsideEdition(plural, param=n)": {
+      "one": "1 budskap till, utanför den här upplagan",
+      "other": "{n} budskap till, utanför den här upplagan"
+    },
+    "batchDownload(plural, param=n)": {
+      "one": "Ladda ner det här budskapet",
+      "other": "Ladda ner de {n} budskapen"
+    },
+    "batchRest(plural, param=n)": {
+      "one": "Ladda ner det saknade budskapet",
+      "other": "Ladda ner de {n} saknade budskapen"
+    },
+    "batchTitle": "Spara på din telefon?",
+    "batchText(plural, param=n)": {
+      "one": "1 budskap, {size}, att lyssna på utan nätverk. Wi-Fi är bättre.",
+      "other": "{n} budskap, {size}, att lyssna på utan nätverk. Wi-Fi är bättre: de laddas ner ett i taget."
+    },
+    "batchConfirm": "Ladda ner",
+    "batchProgress(plural, param=total)": {
+      "one": "Laddar ner: {done} av {total}",
+      "other": "Laddar ner: {done} av {total}"
+    },
+    "batchStop": "Stoppa",
+    "batchKept(plural, param=n)": {
+      "one": "Det här budskapet finns på din telefon",
+      "other": "De {n} budskapen finns på din telefon"
+    },
+    "batchRemove": "Ta bort",
+    "batchRemoveTitle": "Ta bort de här budskapen från din telefon?",
+    "batchRemoveText(plural, param=n)": {
+      "one": "Det spelas inte längre utan nätverk. Du kan ladda ner det igen.",
+      "other": "De {n} budskapen spelas inte längre utan nätverk. Du kan ladda ner dem igen."
+    },
+    "sizeMb": "{n} MB",
+    "sizeGb": "{n} GB",
+    "daysCount(plural, param=n)": {
+      "one": "{n} dag",
+      "other": "{n} dagar"
+    },
+    "andOthers(plural, param=n)": {
+      "one": "{name} och 1 till",
+      "other": "{name} och {n} till"
+    },
+    "showCount(plural, param=n)": {
+      "one": "Visa {n} budskap",
+      "other": "Visa {n} budskap"
+    },
+    "searchOpen": "Sök",
+    "searchClose": "Stäng sökningen",
+    "dayAll": "Alla",
+    "previousMessage": "Föregående budskap",
+    "nextMessage": "Nästa budskap",
+    "upNext": "Nästa",
+    "continuous": "Fortlöpande uppspelning",
+    "sleepTimer": "Insomningstimer",
+    "sleepIn": "Om {n} min",
+    "sleepInHour": "Om 1 timme",
+    "sleepAtEnd": "Vid slutet av det här budskapet",
+    "sleepOff": "Stäng av timern",
+    "sleepUntil": "Stoppar kl. {time}",
+    "sleepAfterThis": "Stoppar vid budskapets slut",
+    "nextUnavailable": "Utan nätverk är det som följer inte tillgängligt."
+  },
+  "meditation": {
+    "title": "Dagens meditation",
+    "history": "Mina meditationer",
+    "questions": [
+      "Vad säger den här texten mig om Gud?",
+      "Ett löfte, ett bud, en synd att lämna?",
+      "Det jag tar med mig för idag"
+    ],
+    "answerHint": "Ditt svar (valfritt)",
+    "finish": "Avsluta min meditation",
+    "done": "Meditation klar · {time}",
+    "doneShort": "Klar",
+    "undo": "Ångra",
+    "counted": "Tillagd i din rapport",
+    "kept": "Meditationen är sparad",
+    "undone": "Borttagen från din rapport",
+    "empty": "Dina meditationer visas här."
+  },
+  "memorize": {
+    "title": "Utantillinlärning",
+    "subtitle": "Göm Ordet i ditt hjärta",
+    "toReview": "Att repetera",
+    "learning": "Under inlärning",
+    "known": "Kan",
+    "reviewCount(plural, param=n)": {
+      "one": "Repetera {n} vers",
+      "other": "Repetera {n} verser"
+    },
+    "nothingDue": "Inget att repetera idag.",
+    "nextOn": "Nästa repetition: {date}.",
+    "tomorrow": "imorgon",
+    "reminder": "Påminnelse om repetition",
+    "reminderAt": "Tid för påminnelsen",
+    "myVerses": "Mina verser",
+    "howToAdd": "För att lägga till en: tryck på en vers i Bibeln och sedan på hjärnan i fältet.",
+    "empty": "Ingen vers att lära sig ännu.",
+    "openBible": "Öppna Bibeln",
+    "late": "Försenad",
+    "today": "Idag",
+    "dueIn(plural, param=n)": {
+      "one": "Om {n} dag",
+      "other": "Om {n} dagar"
+    },
+    "stages(map)": {
+      "fresh": "Ny",
+      "learning": "Under inlärning",
+      "known": "Kan"
+    },
+    "stats": "{stage} · glömd {lapses} gånger",
+    "reviewNow": "Repetera nu",
+    "remove": "Ta bort",
+    "removeTitle": "Ta bort den här versen?",
+    "removeText": "Dess framsteg raderas.",
+    "removed": "Versen har tagits bort",
+    "progress": "{done} / {total}",
+    "show": "Visa versen",
+    "hints(map)": {
+      "full": "Text",
+      "gaps": "Luckor",
+      "initials": "Initialer",
+      "none": "Ingen"
+    },
+    "recite": "Säg versen, och kontrollera sedan.",
+    "grades(map)": {
+      "again": "Igen",
+      "hard": "Svårt",
+      "good": "Bra",
+      "easy": "Lätt"
+    },
+    "now": "Med en gång",
+    "later(plural, param=n)": {
+      "one": "{n} dag",
+      "other": "{n} dagar"
+    },
+    "doneTitle": "Repetitionerna är klara!",
+    "doneText(plural, param=n)": {
+      "one": "Du repeterade {n} vers. Må Ordet bo i dig!",
+      "other": "Du repeterade {n} verser. Må Ordet bo i dig!"
+    },
+    "back": "Tillbaka",
+    "reminderTitle": "Dina verser att repetera",
+    "reminderBody(plural, param=n)": {
+      "one": "{n} vers väntar på dig idag.",
+      "other": "{n} verser väntar på dig idag."
+    },
+    "reminderChannel": "Utantillinlärning",
+    "homeTitle": "Verser att repetera",
+    "homeText(plural, param=n)": {
+      "one": "{n} vers väntar",
+      "other": "{n} verser väntar"
+    },
+    "menu": "Lär verser utantill",
+    "memorize": "Lär utantill",
+    "added": "Tillagd i dina verser att lära utantill",
+    "already": "Det här textstället finns redan bland dina verser"
+  },
+  "souls": {
+    "title": "Själavård",
+    "subtitle": "”Den som vinner själar är vis.” Ordspråksboken 11:30",
+    "search": "Sök en person…",
+    "people": "Personer",
+    "received": "Tog emot Jesus",
+    "toContact": "Att kontakta",
+    "all": "Alla",
+    "stages(map)": {
+      "met": "Träffad",
+      "interested": "Intresserad",
+      "received": "Tog emot Jesus",
+      "followUp": "Grundläggs i tron",
+      "church": "Kommer till kyrkan",
+      "baptized": "Döpt"
+    },
+    "contactSection": "Att kontakta igen",
+    "everyone": "Alla",
+    "contactToday": "Kontakta idag",
+    "contactLate(plural, param=n)": {
+      "one": "{n} dag försenad",
+      "other": "{n} dagar försenad"
+    },
+    "contactOn": "Nästa kontakt den {date}",
+    "empty": "Notera här de personer du delar evangelium med: be för dem och följ dem till kyrkan.",
+    "none": "Ingen matchar.",
+    "add": "Lägg till",
+    "addTitle": "Ny person",
+    "editTitle": "Redigera",
+    "name": "Namn",
+    "nameRequired": "Skriv personens namn.",
+    "phone": "Telefon",
+    "place": "Där ni träffades",
+    "metOn": "Träffades den",
+    "stage": "Var befinner sig personen?",
+    "firstNote": "En anteckning (valfritt)",
+    "noteHint": "Vad som sades, bönämnen…",
+    "save": "Spara",
+    "saved": "Sparad",
+    "call": "Ring",
+    "whatsApp": "WhatsApp",
+    "sms": "Sms",
+    "edit": "Redigera",
+    "delete": "Radera",
+    "deleteTitle": "Radera {name}?",
+    "deleteText": "Personens anteckningar raderas.",
+    "deleted": "Raderad",
+    "nextContact": "Nästa kontakt",
+    "plan": "Planera en påminnelse",
+    "change": "Ändra datum",
+    "clear": "Ta bort påminnelsen",
+    "noContact": "Ingen påminnelse planerad",
+    "metAt": "Träffades den {date}",
+    "notes": "Anteckningar",
+    "addNote": "Lägg till anteckningen",
+    "noNotes": "Inga anteckningar ännu.",
+    "deleteNote": "Radera anteckningen",
+    "export": "Exportera (kalkylblad)",
+    "csv": {
+      "name": "Namn",
+      "phone": "Telefon",
+      "place": "Plats",
+      "metOn": "Träffades den",
+      "stage": "Steg",
+      "next": "Nästa kontakt",
+      "notes": "Anteckningar"
+    },
+    "lock": "Lås med {method}",
+    "lockedTitle": "Din själavård är låst",
+    "unlock": "Lås upp",
+    "unlockReason": "Öppna din själavård",
+    "privacy": "Den här informationen sparas i ditt konto, bara för dig: ingen annan ser den, inte ens dina andliga ledare.",
+    "reminderTitle": "Själavård",
+    "reminderBody(plural, param=n)": {
+      "one": "{n} person att kontakta idag.",
+      "other": "{n} personer att kontakta idag."
+    },
+    "reminderChannel": "Själavård",
+    "moreSubtitle": "De personer du delar evangelium med",
+    "prayToday": "Be idag för",
+    "prayerReminder": "Påminn mig varje morgon",
+    "prayerReminderAt": "Tid för bönepåminnelsen",
+    "prayerTitle": "Be för en själ",
+    "prayerBody": "Ta en stund och be för dagens person.",
+    "prayerChannel": "Bön för själar"
+  },
+  "fasts": {
+    "title": "Mina fastor",
+    "intro": "Avskilj dig för Gud: välj din fasta och vad du fastar för. Varje dag du håller räknas i din rapport.",
+    "moreSubtitle": "Hel eller delvis fasta, räknad varje dag",
+    "kind": "Din fasta",
+    "kinds(map)": {
+      "full": "Hel fasta",
+      "partial": "Delvis fasta"
+    },
+    "kindTexts(map)": {
+      "full": "Dag och natt, dygnet runt, från och med nu.",
+      "partial": "Varje dag till den tid du väljer, sedan bryter du fastan."
+    },
+    "length": "Längd",
+    "days(plural, param=n)": {
+      "one": "{n} dag",
+      "other": "{n} dagar"
+    },
+    "endEachDay": "Fastans slut varje dag",
+    "topics": "Jag fastar för",
+    "topicHint": "Ett bönämne…",
+    "addTopic": "Lägg till bönämnet",
+    "removeTopic": "Ta bort bönämnet",
+    "history": "Mina senaste fastor",
+    "kept": "{kept}/{days} dagar",
+    "start": "Starta fastan",
+    "until": "Till och med {date}",
+    "hoursLeft": "{h} h {m}",
+    "minutesLeft": "{m} min",
+    "dayOf": "Dag {day} av {total}",
+    "dayEnds": "Den här dagen slutar kl. {time}",
+    "stop": "Bryt fastan",
+    "stopTitle": "Bryta din fasta?",
+    "stopText": "De dagar du redan hållit förblir räknade. Den pågående dagen räknas inte.",
+    "counted(plural, param=n)": {
+      "one": "{n} fastedag räknad i din rapport",
+      "other": "{n} fastedagar räknade i din rapport"
+    },
+    "reportNote": "Varje dag du håller lägger till 1 i ”{item}” i din rapport.",
+    "items(map)": {
+      "full": "Hel fasta",
+      "partial": "Delvis fasta"
+    },
+    "dayTitle": "Dag {day} av fastan avklarad",
+    "dayBody": "Den räknas i din rapport. Var frimodig, fortsätt!",
+    "endTitle": "Din fasta är slut",
+    "endBody": "Må Herren besvara dina böner.",
+    "channel": "Mina fastor",
+    "homeTitle": "Fasta · dag {day} av {total}",
+    "homeText": "Den här dagen slutar kl. {time}"
+  },
+  "received": {
+    "title": "Mottagna rapporter",
+    "subtitle": "Skickade av dina lärjungar i appen",
+    "unreadCount(plural, param=n)": {
+      "one": "{n} ny",
+      "other": "{n} nya"
+    },
+    "empty": "Ingen rapport mottagen ännu. När en lärjunge skickar dig sin i appen kommer den hit.",
+    "day": "Den {date}",
+    "period": "{from} till {to}",
+    "unread": "Ny",
+    "yourReply": "Ditt svar: ”{text}”",
+    "open": "Visa",
+    "encourage": "Uppmuntra",
+    "editReply": "Redigera",
+    "encourageTitle": "Ett ord till {name}",
+    "suggestions": [
+      "Du är verkligen trogen, fortsätt så!",
+      "Jag ber för dig.",
+      "Gud styrke dig!",
+      "Bra att du håller ut."
+    ],
+    "hint": "Skriv din uppmuntran…",
+    "send": "Skicka",
+    "sent": "{name} fick ditt ord"
+  },
+  "update": {
+    "requiredTitle": "Uppdatering krävs",
+    "requiredText": "Den här versionen av appen stöds inte längre. Installera den nya versionen för att fortsätta.",
+    "availableTitle": "Ny version tillgänglig",
+    "availableText": "Version {version} är klar, med förbättringar och rättningar.",
+    "update": "Uppdatera",
+    "later": "Senare",
+    "versions": "Din version: {installed} · Ny: {target}",
+    "downloading": "Laddar ner uppdateringen…",
+    "readyTitle": "Uppdateringen är klar",
+    "readyText": "Starta om appen för att installera den. Annars installeras den när du lämnar appen.",
+    "restart": "Starta om",
+    "failed": "Det gick inte att öppna butiken. Försök igen senare.",
+    "moreButton": "Uppdatera till version {version}"
+  },
+  "journey": {
+    "title": "Mina steg",
+    "subtitle": "Vägens milstolpar, bara för dig",
+    "count": "{n} av {total}",
+    "reachedOn": "Uppnått den {date}",
+    "toReach": "Att uppnå",
+    "newStep": "Nytt steg",
+    "see": "Se mina steg",
+    "go": "Fortsätt",
+    "groups": {
+      "faithfulness": "Trofasthet",
+      "prayer": "Bön",
+      "word": "Ordet",
+      "souls": "Själar",
+      "together": "Tillsammans"
+    },
+    "steps": {
+      "firstReport": {
+        "title": "Första steget",
+        "text": "Spara din första rapport."
+      },
+      "streak7": {
+        "title": "En trogen vecka",
+        "text": "7 dagar i rad med rapport."
+      },
+      "streak30": {
+        "title": "En månad med Gud",
+        "text": "30 dagar i rad med rapport."
+      },
+      "streak100": {
+        "title": "Hundra dagar",
+        "text": "100 dagar i rad med rapport."
+      },
+      "streak365": {
+        "title": "Ett helt år",
+        "text": "365 dagar i rad med rapport."
+      },
+      "fullDay": {
+        "title": "Fyra steg",
+        "text": "Gör dagens 4 steg."
+      },
+      "sevenFullDays": {
+        "title": "Sju hela dagar",
+        "text": "Gör dagens 4 steg sju gånger."
+      },
+      "fourRetreats": {
+        "title": "En bönedag",
+        "text": "Gör de 4 retreaterna samma dag."
+      },
+      "planDone": {
+        "title": "Plan genomförd",
+        "text": "Slutför en bibelläsningsplan."
+      },
+      "lyricsShared": {
+        "title": "En sång delad",
+        "text": "Dela texten till en psalm."
+      },
+      "firstSoul": {
+        "title": "Sådd",
+        "text": "Följ din första själ."
+      },
+      "tenSouls": {
+        "title": "Tio själar följda",
+        "text": "Följ 10 personer i själavården."
+      },
+      "soulBaptized": {
+        "title": "En själ döpt",
+        "text": "Någon du följer blir döpt."
+      },
+      "firstSending": {
+        "title": "Ansvarig",
+        "text": "Skicka din rapport till en ledare i appen."
+      },
+      "firstEncouragement": {
+        "title": "Uppmuntrare",
+        "text": "Skicka ett uppmuntrande ord till en lärjunge."
+      }
+    },
+    "daily": {
+      "title": "Dina 4 steg för dagen",
+      "progress": "{n} av 4",
+      "report": "Fyll i min rapport",
+      "prayer": "Gör en bönretreat",
+      "word": "Läs ett kapitel i Bibeln",
+      "wordPlan": "Läs kapitlen i planen",
+      "meditation": "Begrunda Ordet",
+      "allDone": "Alla fyra stegen är klara. Ha en god dag med Gud!",
+      "done": "Klar"
+    },
+    "grace": {
+      "day": "Nådedag",
+      "used": "Nådedag {day}: din serie fortsätter.",
+      "title": "En nådedag",
+      "text": "Du fyllde inte i {day}, men din serie fortsätter: varje vecka skyddar en nådedag den. Imorgon är en ny början.",
+      "ok": "Tack!"
+    }
+  },
+  "gamification": {
+    "tabs": {
+      "path": "Vägen",
+      "cards": "Mina kort"
+    },
+    "next": {
+      "title": "Din nästa milstolpe",
+      "eyebrow": "Nästa milstolpe",
+      "family": "{done} av {total}",
+      "allReached": "Du har nått alla milstolpar som står öppna för dig. Vägen fortsätter, dag efter dag.",
+      "cardsCount(plural, param=n)": {
+        "one": "{n} kort av {total}",
+        "other": "{n} kort av {total}"
+      },
+      "remainingReports(plural, param=n)": {
+        "one": "{n} rapport kvar",
+        "other": "{n} rapporter kvar"
+      },
+      "remainingActions(plural, param=n)": {
+        "one": "{n} steg kvar",
+        "other": "{n} steg kvar"
+      },
+      "remainingDays(plural, param=n)": {
+        "one": "{n} dag kvar",
+        "other": "{n} dagar kvar"
+      },
+      "remainingFullDays(plural, param=n)": {
+        "one": "{n} hel dag kvar",
+        "other": "{n} hela dagar kvar"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "one": "{n} retreat kvar",
+        "other": "{n} retreater kvar"
+      },
+      "remainingChapters(plural, param=n)": {
+        "one": "{n} kapitel kvar",
+        "other": "{n} kapitel kvar"
+      },
+      "remainingSouls(plural, param=n)": {
+        "one": "{n} själ kvar",
+        "other": "{n} själar kvar"
+      }
+    },
+    "cap": {
+      "title": "Veckans mål",
+      "intro": "Välj ett mål för veckan. Det är ditt, och det tar slut med veckan, utan att ta något ifrån dig.",
+      "none": "Inget mål den här veckan.",
+      "noneText": "Det är också helt okej: du kan välja ett när du vill.",
+      "choose": "Välj ett mål",
+      "change": "Ändra",
+      "progress": "{done} av {target}",
+      "kept": "Målet hölls. Bra jobbat!",
+      "missed": "{done} av {target}: målet slutar här, utan någon påföljd.",
+      "sheetTitle": "Ditt mål för veckan",
+      "sheetText": "Bara ett åtagande, valt av dig. Du kan ändra det eller släppa det: inget läggs dig till last.",
+      "skip": "Inte den här veckan",
+      "remainingReports(plural, param=n)": {
+        "one": "{n} rapportdag kvar",
+        "other": "{n} rapportdagar kvar"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "one": "{n} retreat kvar",
+        "other": "{n} retreater kvar"
+      },
+      "remainingChapters(plural, param=n)": {
+        "one": "{n} kapitel kvar",
+        "other": "{n} kapitel kvar"
+      },
+      "suggestReports(plural, param=n)": {
+        "one": "{n} rapportdag",
+        "other": "{n} rapportdagar"
+      },
+      "suggestRetreats(plural, param=n)": {
+        "one": "{n} retreat",
+        "other": "{n} retreater"
+      },
+      "suggestChapters(plural, param=n)": {
+        "one": "{n} kapitel",
+        "other": "{n} kapitel"
+      }
+    },
+    "cards": {
+      "subtitle": "Korten för de steg du har nått, att spara eller dela.",
+      "empty": "Ditt första kort väntar: det kommer med din första rapport.",
+      "locked": "Att uppnå",
+      "lockedTitle": "Det här kortet väntar på dig",
+      "lockedText": "Nå ”{name}” för att få det.",
+      "pageTitle": "Ditt kort",
+      "share": "Dela kortet",
+      "shareSubject": "Mitt steg ”{name}” på CMFI Connect"
+    },
+    "collective": {
+      "title": "Gruppens vandring",
+      "sharedThisWeek(plural, param=n)": {
+        "one": "{n} lärjunge av {total} delade en rapport den här veckan",
+        "other": "{n} lärjungar av {total} delade en rapport den här veckan"
+      },
+      "empty": "Ingen har delat något ännu den här veckan. Var och en går i sin egen takt.",
+      "reports(plural, param=n)": {
+        "one": "{n} rapport mottagen den här veckan",
+        "other": "{n} rapporter mottagna den här veckan"
+      },
+      "noDisciples": "Vägen går man också tillsammans: när du följer lärjungar visas deras vecka här, utan namn.",
+      "anonymous": "En summa för gruppen, utan namn och utan rangordning."
+    }
+  },
+  "menu": {
+    "open": "Öppna menyn",
+    "discover": "Upptäck",
+    "seeProfile": "Se min profil"
+  },
+  "me": {
+    "title": "Min profil",
+    "firstDay": "Fyll i din första rapport: din serie börjar idag.",
+    "edit": "Redigera min profil",
+    "journey": "Min resa",
+    "streak": "Serie",
+    "steps": "Steg",
+    "timeMonth": "Med Gud den här månaden",
+    "nextStep": "nästa: {name}",
+    "soulsDue": "{n} att kontakta igen",
+    "souls(plural, param=n)": {
+      "one": "{n} person",
+      "other": "{n} personer"
+    }
+  },
+  "settings": {
+    "analytics": "Hjälp till att förbättra appen",
+    "analyticsText": "Användningsstatistik, utan ditt namn, ditt nummer eller vad du skriver",
+    "title": "Inställningar",
+    "practice": "Min andliga praktik",
+    "help": "Hjälp",
+    "contact": "Kontakta oss",
+    "privacy": "Integritet",
+    "terms": "Användarvillkor",
+    "storage": "Lagring",
+    "bibleAudio": "Nedladdad ljudbibel"
+  },
+  "reading": {
+    "title": "Min läsning",
+    "moreSubtitle": "Böckerna du läser, sida för sida",
+    "moreCount(plural, param=n)": {
+      "one": "{n} bok pågår",
+      "other": "{n} böcker pågår"
+    },
+    "add": "Lägg till en bok",
+    "reading": "Pågår",
+    "finished": "Avslutade",
+    "setAside": "Lagda åt sidan",
+    "empty": "Ingen bok ännu",
+    "emptyText": "Lägg till boken du läser: sidorna i din rapport för den framåt.",
+    "page": "Sida {page} av {total}",
+    "finishedOn": "Avslutad den {date}",
+    "monthBooks(plural, param=n)": {
+      "one": "bok i {month}",
+      "other": "böcker i {month}"
+    },
+    "inYear": "under {year}",
+    "pagesRead": "lästa sidor",
+    "chart": "Avslutade böcker varje månad under {year}",
+    "chartMonth(plural, param=n)": {
+      "one": "{month}: {n} bok",
+      "other": "{month}: {n} böcker"
+    },
+    "pick": "Vilken bok läser du?",
+    "mine": "Mina pågående böcker",
+    "choose": "Välj boken du läst",
+    "change": "Byt",
+    "current": "Aktuell bok",
+    "readUpTo": "Redan läst till sida {page}",
+    "willReach": "Du kommer till sida {page} av {total}",
+    "searchHint": "Titel eller författare",
+    "searchUnavailable": "Sökningen svarar inte just nu. Skriv in boken själv.",
+    "noResult": "Ingen bok hittades. Skriv in den själv.",
+    "manual": "Hittar du den inte? Skriv titel, författare och sidor",
+    "fieldTitle": "Titel",
+    "fieldAuthor": "Författare",
+    "fieldPages": "Antal sidor",
+    "titleRequired": "Ange titeln.",
+    "pagesRequired": "Ange antalet sidor (1 till 20 000).",
+    "pages(plural, param=n)": {
+      "one": "{n} sida",
+      "other": "{n} sidor"
+    },
+    "pagesUnknown": "sidor att ange",
+    "added": "”{title}” har lagts till i din läsning",
+    "finishedQuestion": "Har du läst klart den här boken?",
+    "finishedText": "Du kom till sida {page} av {total}.",
+    "finishedYes": "Ja, jag är klar",
+    "finishedNo": "Inte ännu, jag fortsätter",
+    "finishedToast": "Bra jobbat, boken är utläst!",
+    "monthCount(plural, param=n)": {
+      "one": "Din första bok i {month}",
+      "other": "Bok nummer {n} i {month}"
+    },
+    "markFinished": "Markera som utläst",
+    "readAgain": "Läs den igen",
+    "putAside": "Lägg åt sidan",
+    "remove": "Ta bort från min läsning",
+    "removeTitle": "Ta bort den här boken?",
+    "removeText": "”{title}” försvinner från din läsning. Sidorna i dina rapporter finns kvar.",
+    "booksFinished(plural, param=n)": {
+      "zero": "Ingen bok utläst under perioden",
+      "one": "{n} bok utläst under perioden",
+      "other": "{n} böcker utlästa under perioden"
+    },
+    "bookOf": "Bok: {title}",
+    "edit": "Redigera",
+    "editTitle": "Redigera boken",
+    "save": "Spara",
+    "saved": "Boken har uppdaterats."
+  },
+  "games": {
+    "soonTitle": "Spelen kommer snart",
+    "soonText": "Lär dig Ordet medan du spelar: nivåer, poäng och en topplista bland medlemmarna. Lite mer tålamod!",
+    "start": "Starta",
+    "replay": "Spela igen",
+    "check": "Kontrollera",
+    "next": "Fortsätt",
+    "locked": "Slutför lektionen före den först.",
+    "right": "Bra jobbat!",
+    "wrong": "Inte riktigt",
+    "rightAnswer": "Rätt svar: {answer}",
+    "retry": "Låt oss se det igen",
+    "quit": "Lämna lektionen",
+    "quitTitle": "Lämna lektionen?",
+    "quitText": "Dina svar i den här lektionen sparas inte.",
+    "quitConfirm": "Lämna",
+    "done": "Lektionen är klar!",
+    "perfect": "Inga fel!",
+    "replayDone": "Lektionen är repeterad!",
+    "points": "Poäng",
+    "firstTry": "Första försöket",
+    "stars": "Stjärnor",
+    "streak(plural, param=n)": {
+      "one": "{n} dag i rad",
+      "other": "{n} dagar i rad"
+    },
+    "levelUp": "Nivå {n} nådd!",
+    "level": "Nivå {n}",
+    "levelOf": "Nivå {n} · {done} av {total}",
+    "goal": "{done} av {goal}",
+    "goalLabel": "Dagens mål: {done} poäng av {goal}",
+    "pointsLabel": "{n} poäng",
+    "streakLabel": "Spelserie",
+    "sending": "Skickar din lektion…",
+    "sendFailed": "Din lektion kunde inte skickas. Den är inte förlorad: försök igen när anslutningen är tillbaka.",
+    "sendRetry": "Försök igen",
+    "lessonDone": "Lektion klar",
+    "lessonLocked": "Lektion låst",
+    "leaderboard": "Topplista",
+    "week": "Den här veckan",
+    "ever": "Genom tiderna",
+    "scopeAll": "Alla",
+    "scopeCircle": "Min krets",
+    "joinTitle": "Synas i topplistan?",
+    "joinText": "Andra medlemmar ser ditt användarnamn, ditt foto och dina spelpoäng. Du kan ändra dig när som helst.",
+    "joinYes": "Ja, jag är med",
+    "joinNo": "Nej tack",
+    "appear": "Synas i topplistan",
+    "boardEmpty": "Ingen har spelat den här veckan än. Bli den första.",
+    "boardEmptyCircle": "Ingen i din krets har poäng här ännu.",
+    "notInBoard": "Du syns inte i topplistan.",
+    "you": "Du",
+    "dailyTitle": "Dagens utmaning",
+    "dailyText": "5 frågor · +15 poäng",
+    "dailyDone": "Dagens utmaning är klar. Vi ses imorgon!",
+    "dailyEnd": "Utmaningen är klar!",
+    "seeBoard": "Se topplistan",
+    "rank": "Plats {n}",
+    "sendLater": "Du kan gå härifrån: den skickas av sig själv så snart anslutningen är tillbaka.",
+    "readIn": "Läs i ”{place}”",
+    "levelStars": "Stjärnor: {stars} av {total}",
+    "combo(plural, param=n)": {
+      "one": "{n} i rad!",
+      "other": "{n} i rad!"
+    },
+    "letters": "ABCD",
+    "orderHint": "Tryck på delarna i rätt ordning. Tryck på en plats för att tömma den.",
+    "matchHint": "Tryck på en del till vänster och sedan på den som hör ihop med den till höger.",
+    "offlineTitle": "Spela offline",
+    "offlineText(plural, param=n)": {
+      "one": "Ladda ner lektionen i den här kursen",
+      "other": "Ladda ner de {n} lektionerna i den här kursen"
+    },
+    "offlineKept": "Kursen finns på din telefon",
+    "offlineLoading": "Laddar ner…",
+    "offlineUpdate": "Uppdatera",
+    "offlineRemove": "Ta bort från telefonen",
+    "offlineDone": "Kursen är sparad: du kan spela utan nätverk.",
+    "offlineBanner": "Offline: dina lektioner skickas så snart nätverket är tillbaka.",
+    "flightShort": "Bonus",
+    "offlineKeptShort": "Sparad",
+    "offlineShort(plural, param=n)": {
+      "one": "{n} lektion",
+      "other": "{n} lektioner"
+    },
+    "flightTitle": "Vers i flykt",
+    "flightText": "Bonus: fånga orden i en vers i rätt ordning",
+    "flightHint": "Tryck ovanför eller under Zoé för att få henne att flyga, och fånga orden i ordning.",
+    "flightWon": "Versen är inlärd!",
+    "flightLost": "Zoé förlorade sina hjärtan",
+    "flightLostText": "Ingen fara: versen väntar. Försök igen!",
+    "flightAgain": "Försök igen",
+    "flightNext": "En annan vers",
+    "flightDone": "Klar",
+    "journey": {
+      "title": "Erövringen av Kanaan",
+      "subtitle": "Från Egypten till Kanaan, en vers per etapp",
+      "stage": "Etapp {n} av {total}",
+      "places": [
+        "Egypten",
+        "Vägen ut ur Egypten",
+        "Röda havet",
+        "Elim",
+        "Refidim",
+        "Sinai",
+        "Tabernaklet",
+        "Kades",
+        "Moabs hedar",
+        "Jordan",
+        "Jeriko",
+        "Kanaan"
+      ],
+      "stories": [
+        "Som slav i Egypten ropar Israel, och Gud hör.",
+        "Under påsknatten för HERREN ut sitt folk.",
+        "Havet öppnar sig: Israel går igenom på torr mark.",
+        "Efter törsten kommer tolv källor och sjuttio palmer.",
+        "Amalek anfaller; Mose håller sina händer lyfta.",
+        "Vid foten av berget ger Gud sin lag.",
+        "HERRENS härlighet fyller tältet.",
+        "Tio spejare är rädda; Josua och Kaleb tror.",
+        "Innan de går in påminner Mose Israel om att älska Gud.",
+        "Floden stannar inför förbundsarken.",
+        "Sju dagars marsch, och murarna faller.",
+        "Det utlovade landet: Gud har hållit alla sina ord."
+      ],
+      "won": "Etappen är avklarad!",
+      "finished": "Du har kommit in i Kanaan!",
+      "finishedText": "Från Egypten till Kanaan: du har lärt dig resans tolv verser.",
+      "next": "Nästa etapp",
+      "map": "Se kartan",
+      "play": "Spela",
+      "free": "Fri flygning",
+      "freeText": "En slumpmässig vers, bara för nöjes skull",
+      "locked": "{place}, etapp stängd",
+      "open": "{place}, etapp att spela",
+      "done": "{place}, etapp avklarad",
+      "kept": "{n} av {total}"
+    },
+    "flightHearts(plural, param=n)": {
+      "one": "{n} hjärta",
+      "other": "{n} hjärtan"
+    }
+  },
+  "sheetImport": {
+    "title": "Importera från Excel",
+    "intro": "Fyll i dina tidigare dagar på en gång: en Excel-fil, en rad per dag. En dag som redan har en rapport ersätts aldrig.",
+    "dateColumn": "Datum",
+    "modelName": "rapportmall",
+    "modelTitle": "Hämta mallen",
+    "modelText": "En Excel-fil med dina punkter som kolumner. Skriv en rad per dag: datumet (2026-11-03 eller 03/11/2026), sedan dina siffror. Tider anges i minuter.",
+    "modelButton": "Ladda ner mallen",
+    "fileTitle": "Välj din ifyllda fil",
+    "fileText": "En .xlsx-fil i mallens format. Inget sparas innan du bekräftar.",
+    "fileButton": "Välj en Excel-fil",
+    "notExcel": "Den här filen är inte en läsbar Excel-fil (.xlsx).",
+    "toFill(plural, param=n)": {
+      "one": "{n} dag att importera",
+      "other": "{n} dagar att importera"
+    },
+    "nothing": "Ingen dag att importera i den här filen.",
+    "alreadyFilled(plural, param=n)": {
+      "one": "{n} dag redan ifylld, lämnas som den är",
+      "other": "{n} dagar redan ifyllda, lämnas som de är"
+    },
+    "future(plural, param=n)": {
+      "one": "{n} rad i framtiden, ignoreras",
+      "other": "{n} rader i framtiden, ignoreras"
+    },
+    "badRows(plural, param=n)": {
+      "one": "{n} oläsbar rad (rad {rows}): ett datum eller ett tal att rätta",
+      "other": "{n} oläsbara rader (rader {rows}): ett datum eller ett tal att rätta"
+    },
+    "unknownColumns": "Kolumner som inte känns igen: {columns}",
+    "run(plural, param=n)": {
+      "one": "Importera {n} dag",
+      "other": "Importera {n} dagar"
+    },
+    "progress": "{done} av {total}…",
+    "saved(plural, param=n)": {
+      "one": "{n} dag har importerats.",
+      "other": "{n} dagar har importerats."
+    },
+    "failed(plural, param=n)": {
+      "one": "{n} dag kunde inte sparas.",
+      "other": "{n} dagar kunde inte sparas."
+    },
+    "exportTile": "Exportera",
+    "exportHint": "PDF, kalkylblad, WhatsApp",
+    "importTile": "Importera",
+    "importHint": "Från Excel"
+  },
+  "donation": {
+    "title": "Ge",
+    "menuHint": "Stöd den här appen, med det belopp du väljer",
+    "intro": "Stöd den här appen med en gåva på det belopp du väljer. Du betalar med Mobile Money eller kort, tryggt och säkert.",
+    "amount": "Belopp",
+    "other": "Annat belopp",
+    "bounds": "Mellan {min} och {max}.",
+    "give": "Ge {amount}",
+    "giveCard": "Ge {amount} med kort",
+    "unavailable": "Betalning är inte tillgänglig just nu. Försök igen senare.",
+    "waitingSlow": "Väntar fortfarande. Din gåva registreras så snart betalningen kommer fram, även om du stänger den här sidan.",
+    "waitingCard": "Ange dina kortuppgifter på den säkra betalningssidan. Din gåva bekräftas här så snart betalningen är mottagen.",
+    "thanksTitle": "Tack för din gåva!",
+    "thanksText": "Din gåva på {amount} har tagits emot. Må Herren löna dig hundrafalt.",
+    "verse": "”Gud älskar en glad givare.” (2 Korinthierbrevet 9:7)",
+    "done": "Klart"
+  },
+  "tour": {
+    "skip": "Hoppa över",
+    "next": "Nästa",
+    "done": "Uppfattat",
+    "stepOf": "{n}/{total}",
+    "replay": "Visa rundturerna igen",
+    "replayText": "Varje del presenterar sig igen",
+    "replayed": "Klart: varje del presenterar sig igen vid ditt nästa besök.",
+    "spaces": {
+      "home": "Hem",
+      "reports": "Rapport",
+      "games": "Spel",
+      "bible": "Bibel",
+      "you": "Du",
+      "prayer": "Bön",
+      "hymns": "Psalmer",
+      "teachings": "Undervisning",
+      "ministry": "Vår tjänst",
+      "events": "Evenemang",
+      "donate": "Ge",
+      "premium": "Premium",
+      "documents": "Våra dokument",
+      "notifications": "Aviseringar"
+    },
+    "steps": {
+      "homeDay": {
+        "title": "Din dag med en blick",
+        "text": "Den gyllene ringen fylls på med din dagsrapport. Bredvid: dina mål, dina retreater, din serie och dagarna i din vecka."
+      },
+      "homeReport": {
+        "title": "Dagens rapport",
+        "text": "Börja här, eller fortsätt där du slutade. Den sparas även utan uppkoppling."
+      },
+      "homeShortcuts": {
+        "title": "Psalmer och bön",
+        "text": "Gemenskapens psalmböcker och dina retreater på 15 minuter är ett tryck bort."
+      },
+      "homeBell": {
+        "title": "Meddelanden",
+        "text": "Klockan ger dig nyheter från dina ledare; en märkning visar när det finns något nytt."
+      },
+      "reportsViews": {
+        "title": "Idag, Historik, Sammanfattning",
+        "text": "Fyll i din dag, se tillbaka på tidigare dagar och följ sedan din väg under veckan, månaden eller året."
+      },
+      "reportsDay": {
+        "title": "En annan dag",
+        "text": "Glömde du fylla i igår? Välj dagen i kalendern."
+      },
+      "reportsStopwatch": {
+        "title": "Stoppuret",
+        "text": "Ta tid på din bön eller din läsning: minuterna läggs till i din rapport av sig själva."
+      },
+      "reportsItems": {
+        "title": "Dina punkter och mål",
+        "text": "Lägg till dina egna punkter och sätt ett mål för var och en, i din egen takt."
+      },
+      "reportsExport": {
+        "title": "Exportera dina rapporter",
+        "text": "Som PDF att skriva ut eller skicka, ett kalkylblad för Excel eller ett meddelande för WhatsApp, för den period du väljer. Det är en Premium-funktion."
+      },
+      "gamesStats": {
+        "title": "Dina framsteg",
+        "text": "Din serie, dina poäng och dagens mål; längre ned din väg av lektioner. Poängen är till för spelet, aldrig ett mått på din tro."
+      },
+      "gamesExtras": {
+        "title": "Topplista, flykt och offline",
+        "text": "Gå med i topplistan om du vill, flyg till Kanaan med ”Vers i flykt” och spara en kurs för att spela utan uppkoppling."
+      },
+      "biblePassage": {
+        "title": "Bok och kapitel",
+        "text": "Tryck här för att välja ett textställe, eller svep för att byta kapitel. Tryck på en vers för att markera, spara eller dela den."
+      },
+      "bibleVersion": {
+        "title": "Översättningen",
+        "text": "Byt översättning, och ladda ner en för att läsa och söka utan uppkoppling."
+      },
+      "bibleListen": {
+        "title": "Lyssna på Ordet",
+        "text": "Telefonens röst läser kapitlet för dig, vers för vers."
+      },
+      "bibleMore": {
+        "title": "Ännu mer",
+        "text": "Din läsplan, utantillinlärning, Mina verser, konkordansen och bokmärket finns här."
+      },
+      "youCard": {
+        "title": "Ditt kort",
+        "text": "Ditt foto, ditt namn och ditt användarnamn: dina bröder och systrar hittar dig med ditt användarnamn."
+      },
+      "youNumbers": {
+        "title": "Din vandring",
+        "text": "Din serie, dina steg och din tid med Gud den här månaden. De är dina: du väljer vad du delar."
+      },
+      "youDiscover": {
+        "title": "Upptäck",
+        "text": "Evenemang, vår tjänst, ljudundervisning och gemenskapens dokument."
+      },
+      "youSettings": {
+        "title": "Inställningar",
+        "text": "Påminnelser, utseende, språk… och ett sätt att se de här rundturerna igen när du vill."
+      },
+      "prayerToday": {
+        "title": "Dagens bön",
+        "text": "De dagar du bad den här veckan, din bönetid och den retreat som kan startas nu."
+      },
+      "prayerReminders": {
+        "title": "Dina påminnelser",
+        "text": "Välj en tid för varje retreat: morgon, middag, kväll och natt."
+      },
+      "prayerRoutine": {
+        "title": "Din dagliga rutin",
+        "text": "Fyra retreater på 15 minuter, vägledda punkt för punkt. Var och en lägger sin tid till din rapport."
+      },
+      "prayerTogether": {
+        "title": "Be tillsammans",
+        "text": "Skapa ett ämne för ihärdig bön och bjud in bröder och systrar att bära det tillsammans med dig."
+      },
+      "hymnsBook": {
+        "title": "Psalmboken",
+        "text": "Svep på omslaget eller tryck på dess namn för att byta psalmbok. Allt fungerar offline."
+      },
+      "hymnsNumber": {
+        "title": "Gå till nummer",
+        "text": "Skriv numret som utropades på gudstjänsten, så öppnas psalmen."
+      },
+      "hymnsSearch": {
+        "title": "Sök",
+        "text": "Hitta en psalm med dess titel eller några ord ur texten."
+      },
+      "hymnsViews": {
+        "title": "Favoriter och senaste",
+        "text": "Tryck på stjärnan vid en psalm för att spara den; de senaste du sjöng väntar här."
+      },
+      "teachingsSearch": {
+        "title": "Hitta ett budskap",
+        "text": "Med titeln, talaren eller ett ord ur beskrivningen."
+      },
+      "teachingsFilters": {
+        "title": "Filtrera",
+        "text": "Välj en talare, ett år eller en upplaga."
+      },
+      "teachingsCategories": {
+        "title": "Ämnen",
+        "text": "Gå från ett ämne till ett annat; ”Nedladdade” sparar dina budskap för att lyssna offline."
+      },
+      "ministryNations": {
+        "title": "Nationerna",
+        "text": "Snurra jordgloben med de nationer där arbetet finns, och be för var och en."
+      },
+      "ministryLives": {
+        "title": "Vår grundare och vår ledare",
+        "text": "Deras liv, deras viktiga årtal och vad Gud har gjort genom dem."
+      },
+      "ministryMenu": {
+        "title": "Vårt syfte, missionärer och hjältar",
+        "text": "Tjänstens tre mål, och livet hos de som har tjänat den."
+      },
+      "eventsNext": {
+        "title": "Gemenskapens evenemang",
+        "text": "Nästa visas här: tryck på det för att se programmet, anmäla dig, få en påminnelse eller lägga till det i din kalender."
+      },
+      "donateAmounts": {
+        "title": "Din gåva",
+        "text": "Välj ett belopp eller ange ditt eget. Ditt stöd håller appen igång för hela gemenskapen."
+      },
+      "donateMethod": {
+        "title": "Ditt betalsätt",
+        "text": "Mobile Money eller kort, i ditt lands valuta."
+      },
+      "donateGive": {
+        "title": "Ge",
+        "text": "Betalningen går via en säker sida. ”Gud älskar en glad givare” (2 Korinthierbrevet 9:7)."
+      },
+      "premiumBenefits": {
+        "title": "Vad Premium ger dig",
+        "text": "Extra bekvämligheter, som undervisning offline, ditt år med Gud eller widgeten. Appens kärna förblir gratis."
+      },
+      "premiumPlans": {
+        "title": "Planerna",
+        "text": "Välj den längd som passar dig: månadsvis, sex månader, årsvis eller för livet."
+      },
+      "documentsSearch": {
+        "title": "Hitta ett dokument",
+        "text": "Med titeln, beskrivningen eller kategorin. Tryck på ett dokument för att öppna det, på pilen för att spara det."
+      },
+      "documentsCategories": {
+        "title": "Kategorier",
+        "text": "Bläddra i biblioteket ämne för ämne."
+      },
+      "notificationsInbox": {
+        "title": "Meddelanden",
+        "text": "Nyheter från dina ledare kommer hit, med deras bilder och PDF-filer."
+      }
+    }
+  }
+}

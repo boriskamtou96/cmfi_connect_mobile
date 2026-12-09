@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home-screen widget in the launcher's list (TodayWidgetProvider) -->
+<resources>
+    <string name="today_widget_name">A mai jelentés</string>
+    <string name="today_widget_description">A napi jelentésed és a céljaid.</string>
+    <string name="today_widget_title">Ma</string>
+    <string name="today_widget_todo">Kitöltendő</string>
+    <!-- the "Verset du jour" widget (VerseWidgetProvider) -->
+    <string name="verse_widget_name">A nap igéje</string>
+    <string name="verse_widget_description">Minden nap egy bibliai ige.</string>
+    <string name="verse_widget_title">A nap igéje</string>
+    <string name="verse_widget_empty">Nyisd meg az alkalmazást a nap igéjéért.</string>
+    <string name="verse_widget_sample">Mert úgy szerette Isten e világot, hogy az ő egyszülött Fiát adta.</string>
+    <string name="verse_widget_sample_reference">János 3,16</string>
+</resources>

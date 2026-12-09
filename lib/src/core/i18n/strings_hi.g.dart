@@ -672,6 +672,7 @@ class _Translations$hymns$hi extends Translations$hymns$fr {
 	@override String get changeBook => 'भजन-पुस्तक बदलो';
 	@override String get random => 'कोई भी';
 	@override late final _Translations$hymns$lyrics$hi lyrics = _Translations$hymns$lyrics$hi._(_root);
+	@override late final _Translations$hymns$audio$hi audio = _Translations$hymns$audio$hi._(_root);
 }
 
 // Path: comingSoon
@@ -3381,6 +3382,22 @@ class _Translations$hymns$lyrics$hi extends Translations$hymns$lyrics$fr {
 	@override String get shareText => 'पाठ साझा करो';
 	@override String get copy => 'कॉपी करो';
 	@override String reference({required Object number, required Object title}) => '— भजन ${number}, ${title}';
+}
+
+// Path: hymns.audio
+class _Translations$hymns$audio$hi extends Translations$hymns$audio$fr {
+	_Translations$hymns$audio$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get listen => 'यह भजन सुनो';
+	@override String get pause => 'रोको';
+	@override String get resume => 'फिर से चलाओ';
+	@override String get stop => 'सुनना बंद करो';
+	@override String get offline => 'नेटवर्क के बिना यह भजन अभी नहीं सुना जा सकता। एक बार सुनने के बाद यह तुम्हारे फ़ोन पर रहता है।';
+	@override String get hasAudio => 'सुनने के लिए उपलब्ध';
+	@override String get nowPlaying => 'अभी सुन रहे हो';
 }
 
 // Path: events.tabs
@@ -6936,6 +6953,13 @@ extension on TranslationsHi {
 			'hymns.lyrics.shareText' => 'पाठ साझा करो',
 			'hymns.lyrics.copy' => 'कॉपी करो',
 			'hymns.lyrics.reference' => ({required Object number, required Object title}) => '— भजन ${number}, ${title}',
+			'hymns.audio.listen' => 'यह भजन सुनो',
+			'hymns.audio.pause' => 'रोको',
+			'hymns.audio.resume' => 'फिर से चलाओ',
+			'hymns.audio.stop' => 'सुनना बंद करो',
+			'hymns.audio.offline' => 'नेटवर्क के बिना यह भजन अभी नहीं सुना जा सकता। एक बार सुनने के बाद यह तुम्हारे फ़ोन पर रहता है।',
+			'hymns.audio.hasAudio' => 'सुनने के लिए उपलब्ध',
+			'hymns.audio.nowPlaying' => 'अभी सुन रहे हो',
 			'comingSoon.badge' => 'जल्द आ रहा है',
 			'comingSoon.backHome' => 'होम पर वापस जाओ',
 			'events.title' => 'कार्यक्रम',
@@ -7238,6 +7262,8 @@ extension on TranslationsHi {
 			'premium.end.dayTitle' => 'तुम्हारा Premium कल ख़त्म होगा',
 			'premium.end.dayBody' => 'कुछ भी न खोने के लिए इसे अभी आगे बढ़ाओ: नई अवधि आख़िर में जुड़ जाती है।',
 			'premium.end.renewTitle' => 'आपका Premium जल्द नवीनीकृत होगा',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => '${date} को आपके फ़ोन पर भुगतान अनुरोध आएगा: जारी रखने के लिए इसे अपने PIN से मंज़ूर करें।',
 			'premium.nudge.title' => 'अपनी यात्रा का हिसाब रखो',
 			'premium.nudge.text' => 'परमेश्वर के साथ तुम्हारा साल, तुम्हारे लक्ष्यों की प्रगति और होम स्क्रीन विजेट।',
@@ -7245,8 +7271,6 @@ extension on TranslationsHi {
 			'premium.nudge.close' => 'छिपाओ',
 			'premium.preview' => 'Premium के साथ तुम्हारे लक्ष्यों की झलक',
 			'premium.renewal.line' => ({required Object date, required Object phone}) => 'अपने-आप नवीनीकरण: अगला भुगतान अनुरोध ${date} को, ${phone} पर।',
-			_ => null,
-		} ?? switch (path) {
 			'premium.renewal.stop' => 'नवीनीकरण रोकें',
 			'premium.renewal.stopTitle' => 'नवीनीकरण रोकें?',
 			'premium.renewal.stopText' => 'अब कोई भुगतान अनुरोध नहीं भेजा जाएगा। Premium अवधि के अंत तक जारी रहेगा।',
@@ -7752,6 +7776,8 @@ extension on TranslationsHi {
 			'bible.highlights' => 'हाइलाइट किए गए',
 			'bible.noFavorites' => 'किसी पद को छुएँ, फिर “मेरे पद में सहेजें” को, ताकि वह यहाँ मिले।',
 			'bible.noHighlights' => 'किसी पद को छुएँ, फिर कोई रंग चुनें, उसे हाइलाइट करने के लिए।',
+			_ => null,
+		} ?? switch (path) {
 			'bible.tapHint' => 'किसी पद को हाइलाइट करने, सहेजने, कॉपी करने या साझा करने के लिए उसे छुएँ।',
 			'bible.highlight' => ({required Object color}) => '${color} रंग से हाइलाइट करें',
 			'bible.colors.yellow' => 'पीले',
@@ -7759,8 +7785,6 @@ extension on TranslationsHi {
 			'bible.colors.blue' => 'नीले',
 			'bible.colors.pink' => 'गुलाबी',
 			'bible.removeHighlight' => 'रंग हटाएँ',
-			_ => null,
-		} ?? switch (path) {
 			'bible.addFavorite' => 'मेरे पद में सहेजें',
 			'bible.removeFavorite' => 'मेरे पद से हटाएँ',
 			'bible.favoriteAdded' => 'मेरे पद में सहेजा गया',
@@ -8266,6 +8290,8 @@ extension on TranslationsHi {
 			'biblePlan.customDays' => 'दिनों की संख्या',
 			'biblePlan.customDaysHint' => '1 से 730 दिन',
 			'biblePlan.endsOn' => ({required Object date}) => '${date} को समाप्त',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'योजना ${date} को शुरू होगी।',
 			'biblePlan.start' => 'योजना शुरू करें',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => 'दिन ${day} / ${total}',
@@ -8273,8 +8299,6 @@ extension on TranslationsHi {
 			'biblePlan.todayDone' => 'आज का पठन पूरा हुआ। शाबाश!',
 			'biblePlan.read' => 'पढ़ें',
 			'biblePlan.behind' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दिन पीछे', other: '${n} दिन पीछे', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.catchUp' => 'पीछे छूटे अध्याय देखने के लिए यहाँ छुओ।',
 			'biblePlan.catchUpShort' => 'पूरा करो',
 			'biblePlan.chaptersRead' => ({required Object total, required Object read}) => '${total} में से ${read} अध्याय',
@@ -8780,6 +8804,8 @@ extension on TranslationsHi {
 			'finances.plan.choosePercent' => 'प्रतिशत चुनो',
 			'finances.plan.nothingPlanned' => 'इस महीने कुछ तय नहीं',
 			'finances.plan.paid' => 'चुका दिया',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.unassigned' => 'बिना बाँटा',
 			'finances.plan.overIncome' => ({required Object amount}) => 'तुम अपनी आय से ${amount} ज़्यादा की योजना बना रहे हो।',
 			'finances.plan.advised' => 'सुझाई गई योजना',
@@ -8787,8 +8813,6 @@ extension on TranslationsHi {
 			'finances.plan.titheToGive' => 'इस महीने देना है',
 			'finances.plan.planned' => 'तय',
 			'finances.plan.spent' => 'ख़र्च',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.left' => 'बाक़ी',
 			'finances.plan.note' => ({required Object amount}) => '${amount} लिखो',
 			'finances.plan.noteAmount' => 'एक राशि लिखो',
@@ -9294,6 +9318,8 @@ extension on TranslationsHi {
 			'games.journey.places.1' => 'मिस्र से निकलना',
 			'games.journey.places.2' => 'लाल समुद्र',
 			'games.journey.places.3' => 'एलीम',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.places.4' => 'रपीदीम',
 			'games.journey.places.5' => 'सीनै पर्वत',
 			'games.journey.places.6' => 'मिलापवाला तम्बू',
@@ -9301,8 +9327,6 @@ extension on TranslationsHi {
 			'games.journey.places.8' => 'मोआब के अराबा',
 			'games.journey.places.9' => 'यरदन',
 			'games.journey.places.10' => 'यरीहो',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.11' => 'कनान',
 			'games.journey.stories.0' => 'मिस्र में दास बना इस्राएल पुकारता है, और परमेश्वर सुनता है।',
 			'games.journey.stories.1' => 'फसह की रात यहोवा अपनी प्रजा को निकाल लाता है।',

@@ -79,6 +79,17 @@ Future<void> showVerseShareSheet(
   context: context,
   isScrollControlled: true,
   showDragHandle: true,
+  // with the pictures of YouVersion the sheet grew taller than the screen:
+  // its handle went under the status bar and nothing was left to tap above
+  // it, so it no longer closed. It stays under the status bar, the page
+  // showing above it.
+  useSafeArea: true,
+  constraints: BoxConstraints(
+    maxHeight:
+        MediaQuery.sizeOf(context).height -
+        MediaQuery.paddingOf(context).top -
+        kMinInteractiveDimension,
+  ),
   builder: (context) => _VerseShareSheet(share: share, onShared: onShared),
 );
 
@@ -657,7 +668,11 @@ class _QuoteImage extends StatelessWidget {
     // the marks of the app's language
     final quoted = switch (Localizations.localeOf(context).languageCode) {
       'fr' => '«\u00a0${share.text}\u00a0»',
-      'de' => '„${share.text}“',
+      'pt' || 'ru' || 'uk' || 'nb' || 'el' || 'ca' => '«${share.text}»',
+      'de' || 'cs' || 'da' => '„${share.text}“',
+      'pl' || 'ro' || 'hu' || 'nl' => '„${share.text}”',
+      'sv' || 'fi' => '”${share.text}”',
+      'ja' => '「${share.text}」',
       _ => '“${share.text}”',
     };
     const glow = [Shadow(color: Color(0x73000000), blurRadius: 10)];

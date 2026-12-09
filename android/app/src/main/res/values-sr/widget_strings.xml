@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home-screen widget in the launcher's list (TodayWidgetProvider) -->
+<resources>
+    <string name="today_widget_name">Данашњи извештај</string>
+    <string name="today_widget_description">Твој извештај за данас и твоји циљеви.</string>
+    <string name="today_widget_title">Данас</string>
+    <string name="today_widget_todo">За попуњавање</string>
+    <!-- the "Verset du jour" widget (VerseWidgetProvider) -->
+    <string name="verse_widget_name">Стих дана</string>
+    <string name="verse_widget_description">Библијски стих сваког дана.</string>
+    <string name="verse_widget_title">Стих дана</string>
+    <string name="verse_widget_empty">Отвори апликацију да добијеш стих дана.</string>
+    <string name="verse_widget_sample">Јер Бог тако заволе свијет да Сина свога јединороднога даде.</string>
+    <string name="verse_widget_sample_reference">Јован 3,16</string>
+</resources>

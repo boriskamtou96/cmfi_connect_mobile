@@ -165,7 +165,7 @@ class _Flight extends HookConsumerWidget {
             ),
             SafeArea(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(4, 4, 16, 0),
+                padding: const EdgeInsetsDirectional.fromSTEB(4, 4, 16, 0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [

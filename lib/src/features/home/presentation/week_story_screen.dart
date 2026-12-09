@@ -687,7 +687,7 @@ class _SummaryPage extends ConsumerWidget {
     );
     Widget stat(String value, String label) => Expanded(
       child: Container(
-        padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 10, 12),
         decoration: BoxDecoration(
           color: Colors.white.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(18),

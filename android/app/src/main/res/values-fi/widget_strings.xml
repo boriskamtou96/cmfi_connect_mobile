@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home-screen widget in the launcher's list (TodayWidgetProvider) -->
+<resources>
+    <string name="today_widget_name">Päivän raportti</string>
+    <string name="today_widget_description">Päivän raporttisi ja tavoitteesi.</string>
+    <string name="today_widget_title">Tänään</string>
+    <string name="today_widget_todo">Täytettävä</string>
+    <!-- the "Verset du jour" widget (VerseWidgetProvider) -->
+    <string name="verse_widget_name">Päivän jae</string>
+    <string name="verse_widget_description">Raamatunjae joka päivä.</string>
+    <string name="verse_widget_title">Päivän jae</string>
+    <string name="verse_widget_empty">Avaa sovellus saadaksesi päivän jakeen.</string>
+    <string name="verse_widget_sample">Sillä niin on Jumala maailmaa rakastanut, että hän antoi ainoan Poikansa.</string>
+    <string name="verse_widget_sample_reference">Johannes 3:16</string>
+</resources>

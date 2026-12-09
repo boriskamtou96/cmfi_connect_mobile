@@ -53,4 +53,4 @@ final class VerseWidgetProvider
   }
 }
 
-String _$verseWidgetHash() => r'a316d33351472523e80ac26167faac5300f689ab';
+String _$verseWidgetHash() => r'703e43d73d2c3da9de8317139856e71462f57ef5';

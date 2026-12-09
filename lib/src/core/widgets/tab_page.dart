@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_spacing.dart';
+import 'adaptive.dart';
 
 /// Page of a bottom tab: big title on the left, optional actions on the right.
 class TabPage extends StatelessWidget {
@@ -16,12 +17,15 @@ class TabPage extends StatelessWidget {
   final List<Widget> actions;
   final Widget child;
 
-  /// Pinned under the content (e.g. the save bar of the report).
+  /// Pinned under the content (e.g. the save bar of the report). On iPhone it
+  /// floats above the glass tab bar, the page passing under both.
   final Widget? bottom;
 
   @override
   Widget build(BuildContext context) {
+    final floating = context.isCupertino && bottom != null;
     return Scaffold(
+      extendBody: floating,
       body: SafeArea(
         bottom: false,
         child: Column(
@@ -53,7 +57,15 @@ class TabPage extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: bottom,
+      bottomNavigationBar: floating
+          ? Padding(
+              // the height of the tab bar, under [bottom]
+              padding: EdgeInsets.only(
+                bottom: MediaQuery.paddingOf(context).bottom,
+              ),
+              child: bottom,
+            )
+          : bottom,
     );
   }
 }

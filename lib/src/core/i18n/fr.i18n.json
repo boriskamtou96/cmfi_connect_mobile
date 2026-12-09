@@ -892,6 +892,15 @@
       "shareText": "Partager le texte",
       "copy": "Copier",
       "reference": "— Cantique {number}, {title}"
+    },
+    "audio": {
+      "listen": "Écouter ce chant",
+      "pause": "Pause",
+      "resume": "Reprendre",
+      "stop": "Arrêter l'écoute",
+      "offline": "Sans réseau, ce chant ne s'écoute pas encore. Une fois écouté, il reste sur ton téléphone.",
+      "hasAudio": "À écouter",
+      "nowPlaying": "En écoute"
     }
   },
   "comingSoon": {

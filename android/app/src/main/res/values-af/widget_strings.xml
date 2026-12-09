@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home-screen widget in the launcher's list (TodayWidgetProvider) -->
+<resources>
+    <string name="today_widget_name">Vandag se verslag</string>
+    <string name="today_widget_description">Jou verslag van die dag en jou doelwitte.</string>
+    <string name="today_widget_title">Vandag</string>
+    <string name="today_widget_todo">Om in te vul</string>
+    <!-- the "Verset du jour" widget (VerseWidgetProvider) -->
+    <string name="verse_widget_name">Vers van die dag</string>
+    <string name="verse_widget_description">\'n Bybelvers elke dag.</string>
+    <string name="verse_widget_title">Vers van die dag</string>
+    <string name="verse_widget_empty">Maak die toep oop om die vers van die dag te kry.</string>
+    <string name="verse_widget_sample">Want so lief het God die wêreld gehad dat Hy sy eniggebore Seun gegee het, sodat elkeen wat in Hom glo, nie verlore mag gaan nie, maar die ewige lewe kan hê.</string>
+    <string name="verse_widget_sample_reference">Johannes 3:16</string>
+</resources>

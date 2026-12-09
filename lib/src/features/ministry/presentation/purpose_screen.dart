@@ -590,7 +590,7 @@ class _Timeline extends StatelessWidget {
             Expanded(
               child: LayoutBuilder(
                 builder: (context, constraints) => Stack(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   children: [
                     Container(
                       height: 4,
@@ -607,8 +607,8 @@ class _Timeline extends StatelessWidget {
                         borderRadius: BorderRadius.circular(2),
                       ),
                     ),
-                    Positioned(
-                      left: (constraints.maxWidth - 12) * t,
+                    PositionedDirectional(
+                      start: (constraints.maxWidth - 12) * t,
                       child: Container(
                         width: 12,
                         height: 12,

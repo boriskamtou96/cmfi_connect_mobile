@@ -135,11 +135,11 @@ class SummaryView extends HookConsumerWidget {
         await ref.refresh(summaryProvider.future).then((_) {}, onError: (_) {});
       },
       child: ListView(
-        padding: const EdgeInsetsDirectional.fromSTEB(
+        padding: EdgeInsetsDirectional.fromSTEB(
           AppSpacing.lg,
           AppSpacing.md,
           AppSpacing.lg,
-          AppSpacing.xl,
+          AppSpacing.xl + MediaQuery.paddingOf(context).bottom,
         ),
         children: [
           header,
@@ -359,7 +359,7 @@ class _WeekStories extends StatelessWidget {
             child: InkWell(
               onTap: () => open(monday),
               child: Ink(
-                padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
+                padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 12, 14),
                 decoration: const BoxDecoration(
                   gradient: LinearGradient(
                     colors: [Color(0xFF2F6BFF), Color(0xFF6A2FB8)],

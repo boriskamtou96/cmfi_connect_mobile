@@ -1,0 +1,4169 @@
+{
+  "app": {
+    "name": "CMFI Connect",
+    "tagline": "毎日、いっしょに成長しよう。",
+    "languageName": "日本語",
+    "shareInvite": "CMFI Connectアプリをダウンロードしよう",
+    "shareOnApp": "CMFI Connectの{what}",
+    "shareStores": "Android: {android}\niPhone: {ios}"
+  },
+  "common": {
+    "retry": "もう一度",
+    "cancel": "キャンセル",
+    "save": "保存",
+    "close": "閉じる",
+    "back": "戻る",
+    "soon": "近日公開",
+    "optional": "(任意)",
+    "and": "と",
+    "loading": "読み込み中…",
+    "done": "完了",
+    "rangeStart": "開始",
+    "rangeEnd": "終了"
+  },
+  "errors": {
+    "network": "インターネットに接続されていません。ネットワークを確認して、もう一度試してね。",
+    "unauthorized": "セッションの有効期限が切れました。もう一度ログインしてね。",
+    "invalidCredentials": "電話番号かパスワードが違います。",
+    "badRequest": "正しくない情報があります。",
+    "conflict": "この項目はすでにあります。",
+    "notFound": "項目が見つかりません。",
+    "server": "サーバーで問題が起きました。少し待ってからもう一度試してね。",
+    "unknown": "問題が起きました。もう一度試してね。",
+    "forbidden": "この操作はできません。",
+    "eventFull": "このイベントは満席です。",
+    "registrationClosed": "このイベントの受付は終了しました。",
+    "mediaTooLarge": "画像が大きすぎます(8 MBまで)。",
+    "mediaUnsupported": "JPEGかPNGの画像を選んでね。",
+    "notParticipant": "宣言を数えるには、まずこのトピックに参加してね。",
+    "importunityClosed": "このトピックは終了していて、宣言は数えられません。",
+    "usernameNotFound": "このユーザー名の人はいません。つづりを確認してね。",
+    "ownerCannotLeave": "あなたが作ったトピックです。退出ではなく削除してね。",
+    "tooManyPeople": "リストがいっぱいです(最大500人)。",
+    "avatarInvalid": "この写真は使えません。別の写真を選んでね。",
+    "reportsNotShared": "このメンバーはもう報告を共有していません。",
+    "invalidPhone": "この番号は認識できません。国番号(+237…)を付けてね。",
+    "providerUnavailable": "このキャリアでは今、この支払いができません。",
+    "amountOutOfBounds": "この金額はキャリアが受け付ける範囲を超えています。",
+    "alreadyPaid": "あなたの登録はすでに支払い済みです。",
+    "paymentsDisabled": "モバイルマネーでの支払いはまだ使えません。",
+    "paymentRequired": "このイベントは有料です。モバイルマネーで参加費を支払ってね。",
+    "paidRegistration": "支払い済みの登録です。キャンセルは主催者に連絡してね。",
+    "eventHasPayments": "支払い済みのメンバーがいます。先に管理サイトから返金してね。",
+    "peoplePaid": "支払い済みの登録は、人数を変更できません。",
+    "cardsDisabled": "今、カード払いは使えません。",
+    "cardMinimum": "この金額はカード払いには少なすぎます。モバイルマネーで支払ってね。"
+  },
+  "validation": {
+    "required": "この項目は必須です",
+    "phoneRequired": "番号を入力してね",
+    "passwordRequired": "パスワードを入力してね",
+    "passwordTooShort": "6文字以上",
+    "invalidPhone": "電話番号が正しくありません",
+    "invalidEmail": "メールアドレスが正しくありません",
+    "invalidCode": "英字と数字のみ、スペースなし"
+  },
+  "welcome": {
+    "seek": {
+      "before": "毎日、まず",
+      "marked": "神",
+      "after": "を求めよう",
+      "text": "聖書通読、祈り、断食を数秒で記録。週ごとの歩みが見えてきます。"
+    },
+    "worship": {
+      "before": "歌い、",
+      "marked": "祈ろう",
+      "after": "、どこにいても",
+      "text": "共同体の賛美歌を開いて、毎日、兄弟姉妹といっしょに祈りの課題を担おう。"
+    },
+    "community": {
+      "before": "あなたの",
+      "marked": "共同体",
+      "after": "のそばにいよう",
+      "text": "所属する集会のイベントやお知らせがひとつに。もう見逃しません。"
+    },
+    "step": "{current}/{total}画面",
+    "sample": {
+      "name": "グレース",
+      "withGod": "今日は神と1時間15分",
+      "streakDays": "24日",
+      "bibleReading": "聖書通読",
+      "chapters": "10章",
+      "hymnNumber": "1番",
+      "hymnTitle": "Donnons-Lui la gloire",
+      "hymnBook": "Chants d'édification, volume 1",
+      "hymnLines": "Alléluia, louez notre Dieu,\nLe Tout-Puissant qui a pris Son règne.",
+      "hymnChorus": "Donnons-Lui la gloire (2x)",
+      "praying": "12人が祈っています",
+      "retreat": "青年リトリート",
+      "place": "ヤウンデ · 3日間",
+      "register": "申し込む",
+      "announcement": "お知らせ",
+      "notice": "日曜礼拝は午前9時からです。"
+    },
+    "next": "続ける",
+    "skip": "スキップ",
+    "createAccount": "アカウントを作成",
+    "haveAccount": "アカウントを持っています"
+  },
+  "auth": {
+    "phone": "電話番号",
+    "dialCode": "国番号: {code}",
+    "password": "パスワード",
+    "showPassword": "パスワードを表示",
+    "hidePassword": "パスワードを隠す",
+    "login": {
+      "title": "おかえりなさい",
+      "subtitle": "ログインして、神との歩みと共同体に戻ろう。",
+      "welcomeBack": "会えてうれしいです!",
+      "submit": "ログイン",
+      "noAccount": "まだアカウントがない?",
+      "createAccount": "アカウントを作成"
+    },
+    "register": {
+      "step": "{current} / {total}",
+      "title": "アカウントを作成",
+      "subtitle": "電話番号でログインします。",
+      "firstName": "名",
+      "lastName": "姓",
+      "passwordHelp": "6文字以上",
+      "email": "メールアドレス",
+      "submit": "続ける",
+      "haveAccount": "すでにアカウントがある?",
+      "login": "ログイン",
+      "alreadyUsed": "この電話番号かメールアドレスのアカウントがすでにあります。ログインしてね。",
+      "emailHint": "you@example.com"
+    },
+    "church": {
+      "title": "あなたの教会",
+      "subtitle": "リーダーがあなたを見つけやすくなります。あとで変更できます。",
+      "editTitle": "プロフィール",
+      "editSubtitle": "名前、教会、集会を更新しよう。",
+      "country": "国",
+      "countryHint": "国を選んでね",
+      "city": "市",
+      "cityHint": "ヤウンデ",
+      "church": "教会",
+      "churchHint": "教会の名前",
+      "assembly": "集会",
+      "assemblyHint": "集会の名前",
+      "info": "引っ越しや集会の変更があった? プロフィールからすべて更新できます。",
+      "submit": "完了",
+      "skip": "このステップをスキップ",
+      "saved": "プロフィールを保存しました"
+    },
+    "forgot": {
+      "link": "パスワードを忘れた?",
+      "title": "パスワードを忘れたとき",
+      "phoneText": "番号を入力してね。新しいパスワードを決めるコードをSMSで送ります。",
+      "sendCode": "コードを受け取る",
+      "codeTitle": "コードを入力",
+      "codeText": "{phone}に6桁のコードを送りました。",
+      "code": "SMSで届いたコード",
+      "codeInvalid": "コードは6桁です",
+      "verify": "確認",
+      "resend": "コードを再送",
+      "resendIn": "{seconds}秒後に再送できます",
+      "changeNumber": "番号を変更",
+      "passwordTitle": "新しいパスワード",
+      "passwordText": "アカウントの新しいパスワードを決めてね。",
+      "submit": "保存してログイン",
+      "done": "パスワードを変更しました。おかえりなさい!",
+      "remembered": "思い出した?",
+      "invalidCode": "コードが違います。",
+      "expired": "コードの有効期限が切れました。新しいコードを請求してね。",
+      "tooManyRequests": "試行回数が多すぎます。しばらくしてからもう一度試してね。",
+      "unavailable": "今、パスワードの再設定はできません。",
+      "noAccount": "この番号のアカウントはありません。",
+      "adminText": "集会のリーダーかCMFI Connectのチームに、仮のパスワードをお願いしてね。",
+      "adminNext": "番号とそのパスワードでログインすると、アプリがすぐに新しいパスワードの設定をうながします。",
+      "writeTeam": "チームに連絡",
+      "mailSubject": "パスワードを忘れました"
+    },
+    "biometric": {
+      "faceId": "Face ID",
+      "touchId": "Touch ID",
+      "fingerprint": "指紋",
+      "face": "顔",
+      "signIn": "{method}でログイン",
+      "askTitle": "{method}でログインしますか?",
+      "askText": "次回からパスワードの入力は不要です。パスワードはスマホの安全な場所に保管されます。",
+      "enable": "オンにする",
+      "later": "あとで",
+      "reason": "CMFI Connectにログイン",
+      "enableReason": "CMFI Connectのかんたんログインをオンにする",
+      "changed": "パスワードが変わりました。パスワードでログインしてから、{method}をもう一度オンにしてね。",
+      "settings": "{method}でログイン",
+      "settingsText": "パスワードを入力せずに",
+      "passwordTitle": "パスワード",
+      "passwordLabel": "パスワード",
+      "confirm": "確認",
+      "enabled": "{method}でのログインをオンにしました"
+    },
+    "social": {
+      "or": "または",
+      "orWith": "または次でログイン",
+      "continueWith": "{provider}で続ける",
+      "unavailable": "今、GoogleやAppleでのログインは使えません。",
+      "failed": "ログインできませんでした。もう一度試してね。",
+      "expired": "ログインの有効期限が切れました。GoogleかAppleからやり直してね。",
+      "completeTitle": "あと1ステップ",
+      "completeText": "{provider}アカウントを確認しました。名前を入力してね。電話番号は任意です。",
+      "create": "アカウントを作成",
+      "phoneTakenTitle": "この番号のアカウントはすでにあります",
+      "phoneTakenText": "そのパスワードを入力して連携してね。{provider}でもパスワードでもログインできるようになります。",
+      "link": "連携してログイン",
+      "identityTaken": "この{provider}アカウントは、すでに別のCMFI Connectアカウントと連携されています。"
+    },
+    "change": {
+      "title": "パスワード",
+      "text": "アカウントの新しいパスワードを決めてね。",
+      "setTitle": "パスワードを作成",
+      "setText": "このアカウントはGoogleかAppleでログインしています。パスワードを作ると、電話番号でもログインできます。",
+      "forcedTitle": "パスワードを決めよう",
+      "forcedText": "仮のパスワードでログインしました。先に進むには、あなただけが知る新しいパスワードを決めてね。",
+      "current": "現在のパスワード",
+      "newPassword": "新しいパスワード",
+      "again": "新しいパスワードを再入力",
+      "mismatch": "2つのパスワードが一致しません。",
+      "same": "現在のものとは別のパスワードにしてね。",
+      "submit": "保存",
+      "done": "パスワードを保存しました。",
+      "wrongCurrent": "現在のパスワードが違います。"
+    }
+  },
+  "countries": {
+    "dialCodeTitle": "国番号",
+    "title": "あなたの国",
+    "search": "国名か番号で検索",
+    "none": "該当する国がありません",
+    "change": "国を変更"
+  },
+  "nav": {
+    "home": "ホーム",
+    "reports": "報告",
+    "hymns": "賛美歌",
+    "prayer": "祈り",
+    "bible": "聖書",
+    "games": "ゲーム",
+    "menu": "マイページ"
+  },
+  "globalSearch": {
+    "open": "検索",
+    "hint": "賛美歌、聖句、教え…",
+    "tip": "アプリ全体を検索: 賛美歌、聖書、教え、資料、イベント、祈りの課題、ページ。",
+    "recent": "最近の検索",
+    "clearRecent": "すべて消去",
+    "removeRecent": "「{query}」を削除",
+    "all": "すべて",
+    "kinds": {
+      "pages": "ページ",
+      "bible": "聖書",
+      "hymns": "賛美歌",
+      "teachings": "教え",
+      "documents": "資料",
+      "events": "イベント",
+      "prayer": "祈りの課題"
+    },
+    "seeAll": "すべて見る",
+    "none": "「{query}」は見つかりませんでした。",
+    "offline": "オフライン: この部分はネットワークが戻ると表示されます。",
+    "offlineKept": "オフライン: ダウンロード済みのメッセージのみ。"
+  },
+  "home": {
+    "greeting": "こんにちは、{name}さん",
+    "greetingNoName": "こんにちは",
+    "progress": "{filled}/{total}",
+    "progressLabel": "項目を記入済み",
+    "goals": "目標",
+    "weekTitle": "今週",
+    "community": "いまのCMFI",
+    "eventsTitle": "イベント",
+    "hymnsTitle": "賛美歌",
+    "hymnsOpen": "賛美歌集を開く",
+    "continueMyReport": "報告を続ける",
+    "startMyReport": "報告を始める",
+    "items": "項目",
+    "goalsTitle": "目標",
+    "retreatsTitle": "リトリート",
+    "retreatsValue": "4回中{n}回",
+    "streakTitle": "連続記録",
+    "resume": "続きから",
+    "hymnNumber": "賛美歌 {number}番",
+    "seeAll": "すべて見る",
+    "retreatsDone": "今日の4回のリトリートを終えました",
+    "days(plural, param=n)": {
+      "other": "{n}日"
+    },
+    "hideNumbers": "数字を隠す",
+    "showNumbers": "数字を表示",
+    "numbersHidden": "非表示",
+    "daysShort": "{n}日",
+    "prayTogether": "いっしょに祈る",
+    "invitedBy": "{name}さんが祈りに誘っています",
+    "soulsTitle": "もう一度連絡する魂",
+    "listenTitle": "教え",
+    "soulsText(plural, param=n)": {
+      "other": "今日は{n}人"
+    },
+    "timeToday": "今日は神と{time}",
+    "timeTodayNone": "今日はまだ神との時間の記録がありません",
+    "timeSpoken": "神との時間: {time}"
+  },
+  "reports": {
+    "title": "日々の報告",
+    "myItems": "マイ項目",
+    "tabs": {
+      "today": "今日",
+      "history": "履歴",
+      "summary": "まとめ"
+    },
+    "pickDay": "日を選ぶ",
+    "filled": "{total}項目中{filled}項目を記入済み",
+    "statusSaved": "保存済み",
+    "statusModified": "未保存",
+    "standard": "標準",
+    "personal": "マイ項目",
+    "createItem": "項目を作成",
+    "add": "{label}を追加",
+    "note": "今日のメモ",
+    "noteHint": "御言葉や、感謝していること…",
+    "save": "今日を保存",
+    "saved": "保存しました",
+    "measure": {
+      "quantity": "{unit}",
+      "duration": "時間",
+      "both": "{unit}と時間",
+      "quantityNoUnit": "数量",
+      "bothNoUnit": "数量と時間"
+    },
+    "times(plural, param=n)": {
+      "other": "{n}回"
+    },
+    "sheet": {
+      "quantity": "数量",
+      "duration": "時間",
+      "minus1": "− 1分",
+      "plus1": "+ 1分",
+      "removeMinute": "1分減らす",
+      "addMinute": "1分増やす",
+      "holdToRepeat": "長押しで速く変わります",
+      "decrease": "減らす",
+      "increase": "増やす",
+      "clear": "クリア",
+      "validate": "完了"
+    },
+    "history": {
+      "daysFilled": "{total}日中{filled}日を記入済み",
+      "legendFilled": "記入済み",
+      "legendMissing": "報告なし",
+      "none": "報告なし",
+      "fill": "記入する",
+      "inProgress": "記入中",
+      "previousMonth": "前の月",
+      "nextMonth": "次の月",
+      "today": "今日"
+    },
+    "summary": {
+      "week": "週",
+      "month": "月",
+      "year": "年",
+      "range": "{from}から{to}まで",
+      "regularity": "継続度",
+      "daysFilled": "日記入済み",
+      "missingDays(plural, param=n)": {
+        "other": "報告のない日が{n}日: {days}"
+      },
+      "missingCount(plural, param=n)": {
+        "other": "報告のない日が{n}日"
+      },
+      "noMissing": "1日も欠かしていません。すばらしい!",
+      "perDay": "記入した日あたり{value}",
+      "days(plural, param=n)": {
+        "other": "{n}日"
+      },
+      "notFilled": "まだ記入がありません",
+      "barsCaption": "1日ごと · 最大: {max}",
+      "barsCaptionMonthly": "1か月ごと · 最大: {max}",
+      "empty": "この期間の報告はありません。",
+      "goalDays(plural, param=n)": {
+        "other": "{total}日中{n}日で目標を達成"
+      },
+      "share": "このまとめを共有",
+      "goals": "目標",
+      "goalsAverage": "目標の平均達成率",
+      "goalsHint": "空の日も1日に数えます。今日は記入すると数えられます。",
+      "evolution": "目標の推移",
+      "evolutionHint": "直近12週の週ごとの推移。",
+      "premiumYear": "年のまとめと目標の推移はPremiumで使えます。",
+      "time": {
+        "title": "神との時間",
+        "perDay": "1日平均{time}",
+        "none": "この期間の時間の記録はありません。"
+      }
+    },
+    "noItems": "記入する項目がまだありません。",
+    "statusPending": "未送信",
+    "savedOffline": "ネットワークがありません。今日の記録はスマホに保存され、つながり次第送信されます。",
+    "pendingBanner(plural, param=n)": {
+      "other": "{n}日分が、ネットワークにつながるのを待っています"
+    },
+    "export": "報告をエクスポート",
+    "goal": "目標: {value}",
+    "goalReached": "目標達成",
+    "dayGoals": "今日の目標",
+    "goalsReached": "達成: {total}件中{reached}件",
+    "standardItems": {
+      "lb": "聖書通読",
+      "ps": "個人の祈り",
+      "rdqad": "黙想",
+      "pg": "グループの祈り",
+      "llc": "キリスト教書の読書",
+      "jc": "完全断食",
+      "jp": "部分断食",
+      "dimes": "十分の一献金",
+      "off": "献げ物"
+    },
+    "units": {
+      "chapters": {
+        "name": "章の数",
+        "label": "章",
+        "symbol": "章",
+        "count(plural, param=n)": {
+          "other": "{value}章"
+        }
+      },
+      "times": {
+        "name": "回数",
+        "label": "回",
+        "symbol": "回",
+        "count(plural, param=n)": {
+          "other": "{value}回"
+        }
+      },
+      "pages": {
+        "name": "ページ数",
+        "label": "ページ",
+        "symbol": "ページ",
+        "count(plural, param=n)": {
+          "other": "{value}ページ"
+        }
+      },
+      "percent": {
+        "name": "割合",
+        "label": "割合",
+        "symbol": "%",
+        "count": "{value}%"
+      }
+    },
+    "timer": {
+      "start": "ストップウォッチを始める",
+      "running": "ストップウォッチ作動中",
+      "startEnd": "開始 – 終了",
+      "from": "開始時刻",
+      "to": "終了時刻",
+      "span": "{from}から{to}まで",
+      "pause": "一時停止",
+      "resume": "再開",
+      "finish": "終了",
+      "discard": "ストップウォッチを取り消す",
+      "paused": "一時停止中",
+      "added": "「{item}」に{time}を追加しました",
+      "noItem": "ストップウォッチは止まりましたが、この項目はもう報告にありません。",
+      "replaceTitle": "ストップウォッチを置き換えますか?",
+      "replaceText": "「{item}」のストップウォッチがすでに動いています。計測せずに止まります。",
+      "replace": "置き換える",
+      "channel": "作動中のストップウォッチ",
+      "ongoingBody": "タップして一時停止か終了",
+      "pickButton": "ストップウォッチを始める",
+      "pickTitle": "何の時間を計りますか?",
+      "pickHint": "終わると、その分数が今日の報告に自動で加わります。",
+      "pickEmpty": "報告の項目に、時間で数えるものがありません。",
+      "todayMinutes": "今日は{time}",
+      "notYet": "今日はまだありません"
+    }
+  },
+  "reminder": {
+    "comeback": {
+      "channel": "やさしいリマインダー",
+      "day3Title": "主があなたを待っています",
+      "day3Body": "今日のことを少し書いてみない? 1項目だけでも十分です。",
+      "day7Title": "1週間たちました",
+      "day7Body": "いつでも、どこからでも、また始めよう。",
+      "day21Title": "あなたの場所はここにあります",
+      "day21Body": "報告が待っています。取り戻す必要はありません。",
+      "setting": "数日お休みしたら知らせる",
+      "settingText": "短いメッセージを最大3回、それ以降は送りません"
+    },
+    "title": "今日の報告",
+    "body": "一日が終わる前に、読んだ聖書や祈りを1分で記録しよう。",
+    "channel": "報告のリマインダー",
+    "settings": "夜のリマインダー",
+    "off": "オフ",
+    "switchLabel": "記入をリマインドする",
+    "switchHint": "その日がまだ記入されていないときだけ。",
+    "time": "リマインダーの時刻",
+    "offerTitle": "毎晩リマインドしましょうか?",
+    "offerText": "その日がまだ記入されていなければ、選んだ時刻にお知らせします。記入済みなら何も送りません。",
+    "offerAccept": "リマインダーをオンにする",
+    "offerLater": "あとで",
+    "enabled": "{time}にリマインドします",
+    "denied": "CMFI Connectの通知がブロックされています。スマホの設定で許可してね。"
+  },
+  "export": {
+    "title": "エクスポート",
+    "period": "期間",
+    "thisWeek": "今週",
+    "lastWeek": "先週",
+    "thisMonth": "今月",
+    "lastMonth": "先月",
+    "thisYear": "今年",
+    "custom": "日付を指定",
+    "customPick": "日付を選ぶ",
+    "format": "形式",
+    "pdf": "PDF",
+    "pdfHint": "送ったり印刷したりできる書類",
+    "csv": "スプレッドシート",
+    "csvHint": "ExcelやGoogleスプレッドシート用のCSVファイル",
+    "text": "メッセージ",
+    "textHint": "WhatsAppに貼り付けられるまとめ",
+    "button": "エクスポート",
+    "shareButton": "共有",
+    "preview(plural, param=filled)": {
+      "other": "{total}日中{filled}日を記入 · {items}"
+    },
+    "previewItems(plural, param=n)": {
+      "other": "{n}項目"
+    },
+    "empty": "この期間の報告はありません。",
+    "tooLong": "最大366日までにしてね。",
+    "fileName": "日々の報告",
+    "subject": "私の日々の報告、{period}",
+    "doc": {
+      "title": "日々の報告",
+      "regularity": "継続度",
+      "daysFilled(plural, param=filled)": {
+        "other": "{total}日中{filled}日を記入"
+      },
+      "totals": "期間の合計",
+      "item": "項目",
+      "total": "合計",
+      "days": "日数",
+      "average": "平均 / 記入日",
+      "goal": "目標達成",
+      "detail": "日ごとの記録",
+      "date": "日付",
+      "values": "記入内容",
+      "note": "メモ",
+      "noReport": "報告なし",
+      "generated": "{date}にCMFI Connectで作成",
+      "page": "{n} / {total}ページ",
+      "filledColumn": "報告",
+      "yes": "はい",
+      "no": "いいえ",
+      "sentFrom": "CMFI Connectから送信"
+    }
+  },
+  "items": {
+    "title": "マイ項目",
+    "standardSection": "標準 · みんな共通",
+    "personalSection": "個人の項目",
+    "emptyPersonal": "個人の項目はまだありません。",
+    "archive": "アーカイブ",
+    "archiveTitle": "{code}をアーカイブしますか?",
+    "archiveText": "今後、報告には表示されません。数値は履歴に残ります。",
+    "archived": "{code}をアーカイブしました",
+    "create": "項目を作成",
+    "footnote": "アーカイブした項目は報告に表示されなくなりますが、数値は履歴に残ります。",
+    "measure": {
+      "quantity": "数量 · {unit}",
+      "quantityNoUnit": "数量",
+      "duration": "時間",
+      "both": "数量({unit})と時間",
+      "bothNoUnit": "数量と時間"
+    },
+    "goalAdd": "目標を追加",
+    "goal": "目標: 1日{value}",
+    "goalTitle": "1日の目標",
+    "goalHint": "毎日めざすこと。スマホに保存されます。",
+    "goalRemove": "削除",
+    "goalSaved": "目標を保存しました",
+    "goalRemoved": "目標を削除しました",
+    "edit": "{code}を編集",
+    "limit": {
+      "title": "Premiumでもっと項目を",
+      "text(plural, param=n)": {
+        "other": "Premiumなしで作れる個人の項目は最大{n}個です。すでにある項目はそのままあなたのものです。項目をアーカイブすると1枠空きます。Premiumなら、神との歩みで大切なことをすべて、いくつでも記録できます。"
+      },
+      "discover": "Premiumを見る",
+      "later": "今はしない",
+      "count": "{limit}個中{used}個",
+      "countLabel": "個人の項目: {limit}個中{used}個"
+    }
+  },
+  "newItem": {
+    "title": "新しい項目",
+    "code": "コード",
+    "label": "名前",
+    "help": "英字と数字で最大20文字。標準項目のコード(LB、PS…)は使えません。",
+    "measures": "記録するもの",
+    "quantity": "数量",
+    "quantityHint": "章、ページ、人数…",
+    "unit": "数字のあとに表示する単位",
+    "unitHint": "人",
+    "duration": "時間",
+    "durationHint": "時間と分で",
+    "noMeasure": "数量か時間、またはその両方を1つ以上選んでね。",
+    "preview": "報告での表示",
+    "previewCode": "CODE",
+    "previewLabel": "項目名",
+    "submit": "項目を作成",
+    "created": "{code}を作成しました。",
+    "codeTaken": "このコードはすでに使われています(標準項目か、アーカイブ済みを含むあなたの項目)。",
+    "codeHint": "EVG",
+    "labelHint": "伝道",
+    "editTitle": "項目を編集",
+    "save": "保存",
+    "saved": "{code}を更新しました。",
+    "measuresKept": "記録するものは変更できません。記入済みの日はそのまま残ります。"
+  },
+  "more": {
+    "title": "その他",
+    "editProfile": "プロフィールを編集",
+    "community": "共同体",
+    "events": "イベント",
+    "reports": "日々の報告",
+    "myItems": "マイ項目",
+    "app": "アプリ",
+    "language": "言語",
+    "appearance": "外観",
+    "themeSystem": "自動",
+    "themeSystemHint": "自動では、スマホのライト/ダーク設定に合わせます。",
+    "themeLight": "ライト",
+    "themeDark": "ダーク",
+    "logout": "ログアウト",
+    "account": "アカウント",
+    "languageTitle": "アプリの言語",
+    "completeProfile": "名前を追加",
+    "accompaniment": "同伴",
+    "exportReport": "報告をエクスポート",
+    "logoutPendingTitle": "未送信の日があります",
+    "logoutPendingText(plural, param=n)": {
+      "other": "ネットワークなしで保存した{n}日分がまだ送信されていません。今ログアウトすると失われます。"
+    },
+    "logoutAnyway": "ログアウト",
+    "logoutSyncTitle": "まだアカウントに保存されていません",
+    "logoutSyncText(plural, param=n)": {
+      "other": "{n}件の変更(聖書、黙想…)がまだアカウントに保存されていません。次にこのスマホでログインしたときに送信されます。"
+    },
+    "admin": "管理",
+    "staff": "チームと役割",
+    "manageEvents": "イベントを管理",
+    "manageDocuments": "資料を管理",
+    "disciples": "私の弟子たち",
+    "version": "バージョン {version}",
+    "copyright": "© {year} Christian Missionary Fellowship International. All rights reserved."
+  },
+  "authorities": {
+    "title": "私の霊的リーダー",
+    "intro": "信仰の歩みをともにする人たち。弟子づくりの師と、そのほかのリーダー。",
+    "discipleMaker": "弟子づくりの師",
+    "discipleMakerOf": "弟子づくりの師: {name}",
+    "noDiscipleMaker": "弟子づくりの師はまだいません",
+    "others": "そのほかのリーダー",
+    "empty": "まだだれも追加していません。",
+    "add": "リーダーを追加",
+    "remove": "削除",
+    "removeTitle": "{name}さんを削除しますか?",
+    "removeText": "{name}さんは、あなたの霊的リーダーのリストから外れます。",
+    "removed": "{name}さんをリストから外しました。",
+    "count(plural, param=n)": {
+      "zero": "まだだれもいません",
+      "other": "{n}人"
+    },
+    "form": {
+      "title": "新しいリーダー",
+      "emailHint": "name@example.com",
+      "isDiscipleMaker": "この人は私の弟子づくりの師です",
+      "isDiscipleMakerHelp": "あなたを個人的に導いてくれる人です。1人だけ選べます。",
+      "discipleMakerTaken": "{name}さんはすでにあなたの弟子づくりの師です。別の人を選ぶには、リストから外してね。",
+      "submit": "追加",
+      "added": "{name}さんをリーダーに追加しました。",
+      "searchLabel": "ユーザー名",
+      "searchHint": "ユーザー名",
+      "search": "検索",
+      "searchHelp": "CMFI Connectを使っている人は、ユーザー名で探せます。リクエストが届き、承認されると連絡先が表示されます。",
+      "notFound": "@{username}というユーザー名の人はいません。",
+      "invite": "CMFI Connectに招待する",
+      "inviteText": "こんにちは! 私はCMFI Connectで神との歩みを記録しています。あなたにも同伴してもらいたいです。アプリをインストールしてアカウントを作り、ユーザー名を送ってください。私から追加します。",
+      "inviteMine": "私のユーザー名: @{username}",
+      "manual": "アプリを使っていない? 連絡先を入力",
+      "backToSearch": "ユーザー名で検索に戻る",
+      "request": "リクエストを送る",
+      "requested": "{name}さんにリクエストを送りました。",
+      "alreadyAdded": "この人はすでにあなたの霊的リーダーです。",
+      "makerExists": "すでに弟子づくりの師がいます。",
+      "yourself": "これはあなた自身のユーザー名です。",
+      "sharingHelp": "{name}さんにはあなたの報告が見えます。記入した項目、継続度、達成率が対象で、メモは見えません。相手のカードからいつでも止められます。"
+    },
+    "statusPending": "承認待ち",
+    "statusDeclined": "辞退されました",
+    "pendingHelp": "{name}さんが承認すると、連絡先が表示されます。",
+    "requests": "リクエスト",
+    "requestDiscipleMaker": "あなたに弟子づくりの師をお願いしています",
+    "requestAuthority": "あなたに同伴をお願いしています",
+    "accept": "承認",
+    "decline": "辞退",
+    "acceptedRequest": "{name}さんに同伴するようになりました。",
+    "declinedRequest": "{name}さんのリクエストを辞退しました。",
+    "requestsCount(plural, param=n)": {
+      "other": "確認待ちのリクエスト{n}件"
+    },
+    "sharing": {
+      "title": "報告を共有",
+      "help": "{name}さんにはあなたの報告が見えます。記入した項目、継続度、達成率が対象で、メモは見えません。",
+      "on": "報告を{name}さんと共有しています。",
+      "off": "{name}さんにはもう報告が見えません。"
+    },
+    "makeMaker": "弟子づくりの師にする",
+    "makeMakerTitle": "{name}さんを弟子づくりの師にしますか?",
+    "makeMakerText": "{name}さんに知らせます。",
+    "makeMakerTextFormer": "{name}さんに知らせます。{former}さんはあなたのリーダーに残ります。",
+    "madeMaker": "{name}さんがあなたの弟子づくりの師になりました。",
+    "financeSharing": {
+      "title": "家計のまとめを共有する",
+      "help": "{name}さんには、その月のまとめがパーセントとはい/いいえで表示されます。金額、支出、貸し手は一切表示されません。",
+      "on": "家計のまとめを{name}さんと共有しています。",
+      "off": "{name}さんには家計のまとめが表示されなくなりました。"
+    }
+  },
+  "members": {
+    "username": "ユーザー名",
+    "usernameHint": "名.姓",
+    "usernameHelp": "ほかのメンバーがあなたを探すときに使います。",
+    "usernameChecking": "確認中…",
+    "usernameFree": "@{username}は使えます",
+    "usernameCurrent": "現在のユーザー名です",
+    "usernameTaken": "このユーザー名はすでに使われています。",
+    "usernameInvalid": "3〜30文字。英字、数字、「.」「_」が使えます。記号で始めたり終えたりはできません。",
+    "usernameReserved": "このユーザー名は予約されています。",
+    "usernameSaved": "ユーザー名を保存しました: @{username}",
+    "deleteAccount": {
+      "button": "アカウントを削除",
+      "title": "アカウントを削除",
+      "intro": "元に戻せません。アカウントと、それにひもづくすべてが消去されます:",
+      "itemProfile": "プロフィール、写真、ユーザー名、パスワード",
+      "itemReports": "すべての報告、項目、目標",
+      "itemAuthorities": "霊的リーダーと、受け取ったリクエスト",
+      "itemEvents": "イベントの申し込み",
+      "itemPrayer": "祈りのリスト、リトリート、とりなしのトピック",
+      "kept": "管理者として公開したイベント、ニュース、写真、祈りのトピックは、あなたの名前なしで共同体に残ります。",
+      "passwordHelp": "ご本人確認のためです。",
+      "confirm": "完全に削除する",
+      "done": "アカウントを削除しました。神様の祝福がありますように!",
+      "wrongPassword": "パスワードが違います。",
+      "lastSuperadmin": "あなたは唯一のスーパー管理者です。アカウントを削除する前に、この役割をほかの人に渡してね。",
+      "socialHelp": "このアカウントはGoogleかAppleでログインしています。パスワードなしで、削除を確認します。",
+      "socialMissing": "GoogleかAppleでもう一度ログインして、やり直してね。"
+    }
+  },
+  "admin": {
+    "title": "チームと役割",
+    "intro": "管理者は、共同体全体で共有するものを管理します。役割を与えたり外したりできるのはスーパー管理者だけです。",
+    "roleUser": "メンバー",
+    "roleAdmin": "管理者",
+    "roleSuperadmin": "スーパー管理者",
+    "giveRole": "役割を与える",
+    "you": "あなた",
+    "roleFor": "@{username}の役割",
+    "roleChanged": "@{username}: {role}",
+    "memberUsername": "メンバーのユーザー名",
+    "empty": "管理者はまだいません。"
+  },
+  "hymns": {
+    "searchHint": "番号、タイトル、歌詞",
+    "openNumber": "番号で開く",
+    "tabs": {
+      "all": "すべて",
+      "favorites": "お気に入り",
+      "recent": "最近"
+    },
+    "chooseBook": "賛美歌集を選ぶ",
+    "count(plural, param=n)": {
+      "other": "{n}曲"
+    },
+    "number": "{number}番",
+    "emptyFavorites": "賛美歌の星をタップすると、ここに表示されます。",
+    "emptyRecent": "開いた賛美歌がここに表示されます。",
+    "noResult": "「{query}」に合う賛美歌はありません。",
+    "otherBooks": "ほかの賛美歌集では",
+    "upToDate": "賛美歌集は最新です。",
+    "updated": "賛美歌集を更新しました。",
+    "chorus": "リフレイン",
+    "chorusNumber": "リフレイン {label}",
+    "verse": "{label}番",
+    "times": "×{n}",
+    "loadFailed": "賛美歌集を開けませんでした。",
+    "reader": {
+      "smaller": "文字を小さく",
+      "larger": "文字を大きく",
+      "display": "表示",
+      "textSize": "文字サイズ",
+      "typeface": "フォント",
+      "typefaceAuto": "自動",
+      "typefaceSans": "モダン",
+      "typefaceSerif": "クラシック",
+      "typefaceAutoHelp": "文字が大きいときはクラシック",
+      "background": "背景",
+      "themeAuto": "自動",
+      "themeLight": "ライト",
+      "themeSepia": "セピア",
+      "themeDark": "ダーク",
+      "repeatChorus": "各節のあとにリフレインをくり返す",
+      "keepScreenOn": "画面を点灯したままにする",
+      "addFavorite": "お気に入りに追加",
+      "removeFavorite": "お気に入りから削除",
+      "favoriteAdded": "お気に入りに追加しました",
+      "favoriteRemoved": "お気に入りから削除しました",
+      "more": "その他のオプション",
+      "copy": "歌詞をコピー",
+      "copied": "歌詞をコピーしました",
+      "project": "投影モード",
+      "pinchHint": "画面をピンチすると、文字が大きくなったり小さくなったりします。",
+      "notFound": "この賛美歌は、もう歌集にありません。",
+      "share": "歌詞を共有",
+      "shareLines": "一部を共有",
+      "themeBook": "ブック",
+      "previous": "前の賛美歌",
+      "next": "次の賛美歌"
+    },
+    "projection": {
+      "exit": "投影モードを終了",
+      "previous": "前の節",
+      "next": "次の節",
+      "position": "{current} / {total}",
+      "hint": "右をタップで進み、左をタップで戻ります。"
+    },
+    "pad": {
+      "title": "賛美歌へ移動",
+      "open": "開く",
+      "erase": "消去",
+      "notFound": "この歌集に{number}番の賛美歌はありません",
+      "placeholder": "番号を入力"
+    },
+    "changeBook": "賛美歌集を変更",
+    "random": "ランダム",
+    "lyrics": {
+      "hint": "行をタップして追加",
+      "chosen(plural, param=n)": {
+        "other": "{n}行を選択中"
+      },
+      "share": "共有",
+      "clear": "選択を解除",
+      "image": "画像",
+      "text": "テキスト",
+      "color": "カードの色",
+      "save": "保存",
+      "saved": "画像を写真に保存しました",
+      "saveDenied": "画像を保存するには、写真へのアクセスを許可してね。",
+      "saveFailed": "画像を保存できませんでした。",
+      "shareImage": "画像を共有",
+      "shareText": "テキストを共有",
+      "copy": "コピー",
+      "reference": "— 賛美歌{number}番、{title}"
+    },
+    "audio": {
+      "listen": "この賛美歌を聴く",
+      "pause": "一時停止",
+      "resume": "再開",
+      "stop": "再生を停止",
+      "offline": "この賛美歌はまだネットワークなしでは聴けません。一度聴くと、スマホに保存されます。",
+      "hasAudio": "音声あり",
+      "nowPlaying": "再生中"
+    }
+  },
+  "comingSoon": {
+    "badge": "近日公開",
+    "backHome": "ホームに戻る"
+  },
+  "events": {
+    "title": "イベント",
+    "featured": "注目",
+    "upcoming": "まもなく開催",
+    "past": "過去の開催",
+    "emptyTitle": "予定されているイベントはありません",
+    "emptyText": "共同体全体の大会や集まりが、プログラムとともにここに表示されます。",
+    "manage": "イベントを管理",
+    "next": "次のイベント",
+    "seeAll": "すべてのイベント",
+    "homeText": "共同体の集まり、プログラム、お知らせ。",
+    "today": "今日",
+    "tomorrow": "明日",
+    "inDays(plural, param=n)": {
+      "other": "あと{n}日"
+    },
+    "daysLeft(plural, param=n)": {
+      "other": "{n}日"
+    },
+    "onNow": "開催中",
+    "over": "終了",
+    "cancelled": "中止",
+    "draft": "下書き",
+    "registered": "申し込み済み",
+    "stateOpen": "受付中",
+    "stateClosed": "受付終了",
+    "stateFull": "満席",
+    "registrations(plural, param=n)": {
+      "zero": "最初に申し込もう",
+      "other": "{count}人が申し込み済み"
+    },
+    "people(plural, param=n)": {
+      "other": "{count}人"
+    },
+    "placesLeft(plural, param=n)": {
+      "zero": "満席",
+      "other": "残り{count}席"
+    },
+    "oneDay": "{start}から{end}まで",
+    "severalDays": "{startDay} {start}に始まり、{endDay} {end}に終わります",
+    "venueTime": "{place}の時刻",
+    "addToCalendar": "カレンダーに追加",
+    "share": "共有",
+    "directions": "道順",
+    "viewPoster": "ポスターを見る",
+    "tabs": {
+      "program": "プログラム",
+      "news": "お知らせ",
+      "info": "情報",
+      "photos": "写真"
+    },
+    "noProgram": "プログラムはまもなく公開されます。",
+    "noNews": "このイベントのお知らせはまだありません。",
+    "pinned": "固定",
+    "now": "開催中",
+    "hymn": "賛美歌 {number}番",
+    "about": "概要",
+    "fees": "参加費",
+    "deadline": "受付は{date}まで",
+    "contact": "連絡先",
+    "call": "{name}さんに電話",
+    "otherEditions": "ほかの開催",
+    "cancelledBanner": "このイベントは中止になりました。",
+    "calendarFailed": "スマホのカレンダーを開けませんでした。",
+    "linkFailed": "このリンクを開けませんでした。",
+    "shareText": "{title}\n{dates} · {place}\nCMFI Connectアプリで申し込もう。",
+    "full": "このイベントは満席です。",
+    "closed": "このイベントの受付は終了しました。",
+    "register": {
+      "cta": "参加します",
+      "title": "参加します",
+      "people": "何人で来ますか?",
+      "peopleHint": "家族やグループも含め、あなたを入れた人数です。",
+      "less": "1人減らす",
+      "more": "1人増やす",
+      "lodging": "宿泊が必要です",
+      "lodgingHint": "主催者がベッドを手配します。",
+      "departure": "出発する市",
+      "departureHint": "例: ドゥアラ",
+      "confirm": "申し込みを確定",
+      "update": "更新",
+      "cancel": "申し込みを取り消す",
+      "done": "申し込み完了です! 前日にお知らせします。",
+      "updated": "申し込みを更新しました。",
+      "cancelled": "申し込みを取り消しました。",
+      "edit": "変更",
+      "youAre": "申し込み済みです",
+      "cancelTitle": "申し込みを取り消しますか?",
+      "cancelText": "あなたの席はほかの人に回ります。",
+      "keep": "席を残す",
+      "lodgingShort": "宿泊",
+      "youAreHint": "お待ちしています!"
+    },
+    "reminder": {
+      "channel": "イベントのリマインダー",
+      "tomorrow": "明日: {title}",
+      "soon": "1時間後: {title}"
+    },
+    "admin": {
+      "title": "イベントを管理",
+      "create": "イベントを作成",
+      "edit": "イベントを編集",
+      "empty": "まだイベントがありません。最初のイベントを作ろう!",
+      "poster": "ポスター",
+      "posterAdd": "ポスターを選ぶ",
+      "posterChange": "ポスターを変更",
+      "posterRemove": "ポスターを削除",
+      "posterHint": "縦4:5(1080 × 1350)のJPEGかPNGがおすすめです。",
+      "uploading": "画像を送信中…",
+      "general": "イベント",
+      "titleField": "タイトル",
+      "titleHint": "例: 2026年 年次大会",
+      "titleRequired": "イベントのタイトルを入力してね。",
+      "theme": "テーマ",
+      "themeHint": "例: 御霊によって歩む",
+      "verse": "テーマ聖句",
+      "description": "紹介",
+      "when": "日程",
+      "starts": "開始",
+      "ends": "終了",
+      "endsBeforeStart": "終了は開始より後にしてね。",
+      "timeZone": "会場の現地時刻({zone})。",
+      "where": "会場",
+      "venue": "会場",
+      "venueHint": "例: ムヴォリエ会議センター",
+      "address": "住所",
+      "city": "市",
+      "country": "国",
+      "mapsUrl": "Googleマップのリンク",
+      "registration": "申し込み",
+      "registrationOpen": "受付中",
+      "deadline": "締め切り",
+      "noDeadline": "締め切りなし",
+      "capacity": "席数",
+      "capacityHint": "空欄: 制限なし",
+      "asksLodging": "宿泊が必要な人を確認する",
+      "asksDeparture": "出発する市を確認する",
+      "fees": "参加費",
+      "feesHint": "例: 入場無料。食事は1日2,000 FCFA。",
+      "contact": "連絡先",
+      "contactName": "連絡先の名前",
+      "contactPhone": "連絡先の電話番号",
+      "visibility": "公開設定",
+      "statusDraft": "下書き",
+      "statusDraftHint": "管理者だけに見えます",
+      "statusPublished": "公開",
+      "statusPublishedHint": "共同体のみんなに見えます",
+      "statusCancelled": "中止",
+      "statusCancelledHint": "中止と表示され、申し込みはできません",
+      "saved": "イベントを保存しました。",
+      "menu": "管理",
+      "program": "プログラム",
+      "registrants": "申込者",
+      "post": "お知らせを投稿",
+      "photos": "写真を追加",
+      "nextEdition": "次回の開催を準備",
+      "delete": "イベントを削除",
+      "deleteTitle": "このイベントを削除しますか?",
+      "deleteText": "申し込み、お知らせ、写真もあわせて削除されます。",
+      "deleteConfirm": "削除",
+      "deleted": "イベントを削除しました。",
+      "nextEditionTitle": "次回の開催を準備しますか?",
+      "nextEditionText": "同じ会場とプログラムで、1年後の下書きを作ります。公開前にすべて調整できます。",
+      "nextEditionConfirm": "準備する",
+      "nextEditionDone": "次回の開催を下書きとして用意しました。",
+      "programEmpty": "イベントの時間枠を追加しよう: 受付、礼拝、教え、徹夜祈祷など。",
+      "addSession": "時間枠を追加",
+      "editSession": "この時間枠を編集",
+      "sessionTitle": "タイトル",
+      "sessionTitleHint": "例: 開会礼拝",
+      "speaker": "講師",
+      "place": "会場の部屋",
+      "day": "日",
+      "from": "開始",
+      "to": "終了",
+      "hymns": "賛美歌",
+      "hymnsHint": "番号。例: 12, 45",
+      "removeSession": "削除",
+      "saveProgram": "プログラムを保存",
+      "programSaved": "プログラムを保存しました。",
+      "registrantsEmpty": "まだだれも申し込んでいません。",
+      "totalRegistrations": "申し込み数",
+      "totalPeople": "人数",
+      "totalLodging": "宿泊が必要",
+      "byCity": "出発する市ごと",
+      "list": "リスト",
+      "exportCsv": "リストをエクスポート(CSV)",
+      "csvHeader": "名前,ユーザー名,電話番号,教会,集会,人数,宿泊,出発する市,申し込み日",
+      "yes": "はい",
+      "no": "いいえ",
+      "postBody": "メッセージ",
+      "postBodyHint": "例: 受付を始めました!",
+      "postImage": "画像を追加",
+      "postPinned": "先頭に固定",
+      "postSend": "投稿",
+      "postDone": "お知らせを投稿しました。",
+      "postDelete": "このお知らせを削除",
+      "postDeleted": "お知らせを削除しました。",
+      "photosAdded(plural, param=n)": {
+        "other": "写真を{n}枚追加しました。"
+      },
+      "photosSending": "写真を送信中({done}/{total})…",
+      "photoDelete": "この写真を削除",
+      "photoDeleted": "写真を削除しました。",
+      "confirmDelete": "削除",
+      "price": "1人あたりの料金(FCFA)",
+      "priceHint": "空欄: 無料。申し込み時にモバイルマネーで支払います。"
+    },
+    "upcomingCount(plural, param=n)": {
+      "other": "今後のイベント{n}件"
+    },
+    "slide": "イベント {current}/{total}",
+    "pay": {
+      "title": "モバイルマネーで支払い",
+      "perPerson": "1人あたり{price}",
+      "total": "お支払い合計",
+      "phone": "モバイルマネーの番号",
+      "phoneHint": "+237 6 70 00 00 00",
+      "phoneHelp": "国番号付きで入力してね。この電話に支払いのリクエストが届きます。",
+      "operator": "キャリア",
+      "pay": "{amount}を支払う",
+      "waitingTitle": "スマホで確認してね",
+      "waitingText": "{amount}のリクエストがスマホに届きます。モバイルマネーのPINを入力して承認してね。",
+      "waitingSlow": "まだ待っています。支払いが届き次第、この画面を閉じても申し込みは確定します。",
+      "close": "閉じる",
+      "retry": "もう一度",
+      "done": "支払いを受け付けました。申し込み完了です!",
+      "failedTitle": "支払いができませんでした",
+      "paidNote": "支払い済みの登録です。取り消すには主催者に連絡してね。返金されます。",
+      "peopleLocked": "支払い済みの人数は、もう変更できません。",
+      "failures": {
+        "insufficientBalance": "このモバイルマネーのアカウントは残高が足りません。",
+        "payerNotFound": "この番号は、このキャリアのモバイルマネーアカウントがありません。",
+        "limitReached": "このモバイルマネーのアカウントは上限に達しています。",
+        "notApproved": "支払いが承認されませんでした。PINが未入力か、拒否されました。",
+        "unavailable": "今、キャリアが利用できません。あとでもう一度試してね。",
+        "generic": "支払いができませんでした。もう一度試すか、別の番号を使ってね。",
+        "sandbox": "テストモードでは、テスト用の番号だけ使えます。たとえば6 53 45 67 89を使ってね。"
+      },
+      "later": "あとで支払う",
+      "toPay": "お支払い: {amount}",
+      "payNow": "支払う",
+      "unavailable": "モバイルマネーでの支払いはまだ使えません。先に申し込んで、あとで支払えます。",
+      "laterDone": "申し込み完了です! イベントの前に{amount}を支払うのを忘れずに。",
+      "paidShort": "支払い済み",
+      "how": "支払い方法を選んでね",
+      "methodMobile": "モバイルマネー",
+      "methodCard": "クレジットカード",
+      "cardNote": "安全な支払いページで支払います(Visa、Mastercard)。",
+      "payCard": "カードで{amount}を支払う",
+      "waitingCardTitle": "安全なページで支払いを完了してね",
+      "waitingCardText": "安全な支払いページでカード情報を入力してね。支払いが届き次第、ここで申し込みが確定します。",
+      "reopen": "支払いページをもう一度開く"
+    }
+  },
+  "notifications": {
+    "title": "通知",
+    "channel": "共同体からのお知らせ",
+    "empty": "まだ通知はありません",
+    "emptyHint": "共同体からのお知らせがここに届きます。",
+    "unreadLabel": "未読: {title}",
+    "documents(plural, param=n)": {
+      "other": "PDF資料{n}件"
+    },
+    "unread(plural, param=n)": {
+      "other": "未読{n}件"
+    },
+    "image": "画像 {n}",
+    "document": "PDF資料",
+    "documentSize": "{kb} KB"
+  },
+  "premium": {
+    "name": "CMFI Connect Premium",
+    "pill": "Premium",
+    "subtitle": "神との歩みをさらに深めて、この働きを支えよう。",
+    "widgetTitle": "ホーム画面ウィジェット",
+    "widgetText": "アプリを開かずに、今日の報告と目標をホーム画面で。",
+    "statsTitle": "1年間の目標",
+    "statsText": "1年の振り返りと、目標の週ごとの推移。",
+    "itemsTitle": "項目が無制限",
+    "itemsText": "報告に、個人の項目をいくつでも作れます。",
+    "supportTitle": "働きを支える",
+    "supportText": "あなたの支援が、共同体みんなのためにアプリと新機能を続けていく力になります。",
+    "annual": "年額",
+    "lifetime": "買い切り",
+    "monthly": "月額",
+    "perYear": "{price} / 年",
+    "once": "{price} 1回払い",
+    "perMonth": "{price} / 月",
+    "annualPerMonth": "月あたり{price}",
+    "best": "いちばんお得",
+    "trialDays(plural, param=n)": {
+      "other": "{n}日間の無料体験"
+    },
+    "trialMonths(plural, param=n)": {
+      "other": "{n}か月の無料体験"
+    },
+    "subscribe": "登録する",
+    "startTrial": "無料体験を始める",
+    "restore": "購入を復元",
+    "restored": "このスマホでPremiumが復活しました",
+    "nothingToRestore": "このアカウントにPremiumの購入はありません",
+    "thanks": "ありがとうございます! Premiumが有効になりました。",
+    "failed": "購入できませんでした。しばらくしてからもう一度試してね。",
+    "pending": "購入は承認待ちです。承認されるとすぐにPremiumが使えます。",
+    "renews": "登録は自動で更新されます。{store}のアカウント設定からいつでも解約できます。",
+    "terms": "利用規約",
+    "trialThen": "{trial}、その後{price}",
+    "savePercent": "−{percent}",
+    "choose": "プランを選ぶ",
+    "cancelAnytime": "縛りなし、いつでも解約OK",
+    "restoreShort": "復元",
+    "semiannual": "6か月",
+    "perSemester": "{price} / 6か月",
+    "buyLifetime": "買い切りで購入",
+    "lifetimeNote": "買い切り: 1回の支払いのみ。登録ではなく、更新もありません。",
+    "manage": "登録を管理",
+    "manageFailed": "登録の管理を開けません。あとでもう一度試してね。",
+    "unavailable": "今、プランをご利用いただけません。",
+    "privacy": "プライバシー",
+    "activeTitle": "Premiumをご利用中です",
+    "activeText": "CMFI Connectを支えてくれてありがとう! ウィジェット、1年の振り返り、オフラインの教え、無制限の項目が使えます。",
+    "staffText": "CMFI Connectチームのメンバーとして、Premiumを提供しています。",
+    "moreSubtitle": "ウィジェット、1年の振り返り、オフラインの教え、無制限の項目",
+    "become": "Premiumにする",
+    "moreActive": "有効",
+    "unlock": "Premiumで使えるようになります",
+    "termsShort": "規約",
+    "crown": "Premiumメンバー",
+    "offlineTitle": "オフラインの教え",
+    "offlineText": "メッセージをダウンロードして、接続がなくてもどこでも聴けます。",
+    "yearTitle": "「神とともに歩んだ1年」",
+    "yearText": "あなたの1年の物語。忠実さ、祈りの時間、ハイライトを、残して分かち合えます。",
+    "freeForAll": "聖書、祈り、リトリート、報告、賛美歌は、これからもみんな無料です。",
+    "includes": "Premiumの内容",
+    "end": {
+      "channel": "Premiumの終了",
+      "weekTitle": "まもなくPremiumが終了します",
+      "weekBody": "{date}まで、あと7日です。1年の振り返りとウィジェットを使い続けるには延長してね。",
+      "dayTitle": "Premiumは明日終了します",
+      "dayBody": "何も失わないよう、今のうちに延長してね。新しい期間は終了日のあとに加わります。",
+      "renewTitle": "まもなくPremiumが更新されます",
+      "renewBody": "{date}に、スマホへ支払いのリクエストが届きます。PINで承認すると続けられます。"
+    },
+    "nudge": {
+      "title": "歩みを記録に残そう",
+      "text": "神とともに歩んだ1年、目標の推移、ホーム画面ウィジェット。",
+      "action": "Premiumを見る",
+      "close": "隠す"
+    },
+    "preview": "Premiumでの目標のプレビュー",
+    "renewal": {
+      "line": "自動更新: 次回の支払いリクエストは{date}に{phone}へ届きます。",
+      "stop": "更新を止める",
+      "stopTitle": "更新を止めますか?",
+      "stopText": "支払いのリクエストは届かなくなります。Premiumは期間の終わりまで続きます。",
+      "stopConfirm": "止める",
+      "stopped": "自動更新を止めました。"
+    },
+    "devCancel": "登録を解除(開発用)",
+    "devCancelTitle": "登録を解除",
+    "devCancelText": "ストア(テストストア)で購入したPremiumをこのスマホで忘れ、新しい購入をテストできます。ウェブサイト経由やチームに提供されたPremiumは変わりません。",
+    "devCancelDone": "登録を解除しました(開発用)",
+    "exportTitle": "報告のエクスポートとインポート",
+    "exportText": "週ごと、月ごとに、PDFやExcelで。",
+    "welcome": {
+      "titleBefore": "神との",
+      "titleMarked": "歩み",
+      "titleAfter": "を、さらに深めよう",
+      "freeMonths(plural, param=n)": {
+        "other": "最初の{n}か月は無料"
+      },
+      "freeDays(plural, param=n)": {
+        "other": "最初の{n}日間は無料"
+      },
+      "monthsTag(plural, param=n)": {
+        "other": "{n}か月無料"
+      },
+      "daysTag(plural, param=n)": {
+        "other": "{n}日間無料"
+      },
+      "monthlyLine": "月額{price}、縛りなし",
+      "annualLine": "年額{price}、月あたりわずか{perMonth}",
+      "subscribeAt": "登録 · {price}",
+      "later": "あとで",
+      "yearText": "忠実さとハイライトを残せます。",
+      "statsText": "週ごとの成長を見よう。",
+      "offlineText": "メッセージをどこでも聴けます。",
+      "supportText": "交わり全体のために、アプリが生き、育ちます。"
+    }
+  },
+  "homeWidget": {
+    "title": "今日",
+    "done": "完了",
+    "todo": "未記入",
+    "open": "記入する",
+    "locked": "Premiumでウィジェットをオンにする",
+    "signedOut": "アプリにログインしてね"
+  },
+  "ministry": {
+    "title": "私たちの働き",
+    "tagline": "地の果てまで",
+    "count(plural, param=n)": {
+      "other": "{n}か国"
+    },
+    "fromYaounde": "ヤウンデから、福音は国から国へ広がっています。",
+    "dragHint": "地球儀を指で回して、国をタップしてね。",
+    "globeLabel(plural, param=n)": {
+      "other": "地球儀: 働きのある{n}か国。下のリストにすべて載っています。"
+    },
+    "voyage": "旅",
+    "pause": "一時停止",
+    "previous": "前の国",
+    "next": "次の国",
+    "number": "国 {n}番",
+    "since": "{year}年から",
+    "pray": "祈る",
+    "prayTitle": "{country}のために祈る",
+    "prayThanks": "{country}での神の働きを感謝しよう。",
+    "prayAssemblies": "{country}の集会とそのリーダーのために祈ろう。",
+    "prayUnreached": "{country}でまだ信じていない人たちが、イエスに出会えるように祈ろう。",
+    "purpose": "私たちの目的",
+    "nations": "国々",
+    "search": "国を検索",
+    "none": "該当する国がありません",
+    "homeText(plural, param=n)": {
+      "other": "{n}か国で活動中"
+    },
+    "nationsSubtitle": "地球儀と、国から国への旅",
+    "purposeSubtitle": "3つの目標",
+    "missionaries": "宣教師たち",
+    "missionariesSubtitle": "主が国々へ遣わした人たち",
+    "heroes": "信仰の先達",
+    "heroesSubtitle": "その信仰が私たちを励ます人たち",
+    "founder": "創設者",
+    "founderSubtitle": "ザカリアス・タニー・フォム教授",
+    "leader": "指導者",
+    "leaderSubtitle": "テオドア・アンドセ",
+    "missionariesEmpty": "宣教師たちの紹介は近日公開です。",
+    "heroesEmpty": "信仰の先達の紹介は近日公開です。",
+    "personGone": "この紹介は、もう見られません。",
+    "photoOf": "{name}さんの写真",
+    "keyDates": "主な出来事",
+    "life": "その生涯",
+    "story": "その歩み",
+    "goalOf": "私たちの目標 · {n}/{total}",
+    "previousGoal": "前の目標",
+    "nextGoal": "次の目標",
+    "media(map)": {
+      "books": "書籍",
+      "tracts": "トラクト",
+      "magazines": "雑誌",
+      "cds": "CD",
+      "dvds": "DVD",
+      "radio": "ラジオ",
+      "tv": "テレビ",
+      "internet": "インターネット"
+    },
+    "goals": {
+      "crusade": {
+        "title": "全被造物への福音大聖会",
+        "text": "私たちの世代に生きるすべての人に福音を宣べ伝え、聖霊の力によって語られる福音を100億人に届けること。書籍、トラクト、雑誌、CD、DVD、ラジオ、テレビ、インターネットなど、あらゆる伝達手段を用い、できる限り急いで行います。",
+        "reached": "福音が届いた人々"
+      },
+      "disciples": {
+        "title": "弟子づくり",
+        "text": "250の国々で10億人が、イエス・キリストを主、救い主として知り、あらゆることにおいて主に従う弟子となり、2065年までに2500万の家の教会に集うようになること。",
+        "people": "弟子",
+        "nations": "か国",
+        "churches": "家の教会",
+        "by": "{year}年まで"
+      },
+      "revival": {
+        "title": "世界的なリバイバルを早める",
+        "text": "断食ととりなしによって神と協力し、天を裂き、地を揺るがし、私たちの世代にキリストの栄光をあらわす世界的リバイバルのために祈ること。そして、整えられた花嫁を迎えに、天から主イエス・キリストが間もなく来られるのを早めること。",
+        "fasting": "断食",
+        "intercession": "とりなし",
+        "pray": "今すぐ祈る"
+      }
+    },
+    "lives": {
+      "founder": {
+        "name": "ザカリアス・タニー・フォム教授",
+        "line": "1945 – 2009 · CMFIの創設者",
+        "facts": [
+          "CMFI創設",
+          "執筆した書籍",
+          "訪れた国々"
+        ],
+        "dates": [
+          "6月20日、カメルーンの長老派の家庭に生まれる。",
+          "6月13日、1枚のトラクトを通してイエス・キリストに人生をささげる。",
+          "10月1日、シエラレオネで主に自分のすべてをゆだねる。",
+          "10月24日、7日間の祈りののち、聖霊に満たされる。",
+          "5月12日、ヤウンデでCMFIを創設する。",
+          "ダラム大学から理学博士号を授与される。",
+          "3月14日、主のみもとに召される。"
+        ],
+        "story": [
+          "ザカリアス・タニー・フォムは1945年6月20日、カメルーン北西部のバティボ出身の長老派の家庭に生まれました。まだ学生だった1956年6月13日、「あなたのために死んだ方がいます」というトラクトを通して、イエス・キリストに人生をささげました。",
+          "シエラレオネのフォーラベイ・カレッジの学生だった1966年10月1日、主とその奉仕に自分を余すところなくささげました。1970年10月24日、7日間の祈りと断食の終わりに、聖霊に満たされました。それ以来、祈りが彼の生活の中心になりました。",
+          "ウガンダのマケレレ大学で有機化学の博士号を取得し、ヤウンデ大学で教え、教授になりました。約100の論文を指導し、2005年にはイギリスのダラム大学から、その業績全体に対して理学博士号を授与されました。",
+          "1975年5月12日、ヤウンデでクリスチャン・ミッショナリー・フェローシップ・インターナショナルを創設しました。魂を勝ち取り、弟子をつくり、教会を開拓し、宣教師を遣わす運動です。カメルーン国内で700回以上、6大陸70か国以上へ500回以上の宣教旅行をしました。",
+          "毎日、神とともに長い時間をひとりで過ごし、多くの祈りの大会、包囲、行進を導き、たびたび断食しました。祈り、断食、聖さ、弟子訓練、宣教について150冊以上の書籍を著し、多くの言語で読まれています。",
+          "子どもたちへの奉仕者である妻プリスカ・ゼイ・フォムとの間に7人の子が与えられ、みな福音の働きに携わっています。ふたりは質素に暮らし、収入の大半を福音のためにささげました。",
+          "2009年3月14日に主のみもとに召され、3月21日にヤウンデに葬られました。彼が始めた働きは、いまも国々のなかで続いています。"
+        ]
+      },
+      "leader": {
+        "name": "テオドア・アンドセ",
+        "line": "2009年からCMFIの指導者",
+        "facts": [
+          "開拓した教会",
+          "ナイジェリアでの年数",
+          "CMFIを導いた年数"
+        ],
+        "dates": [
+          "フォム教授の説教を聞いて、イエス・キリストに人生をささげる。",
+          "ヤウンデで主教に聖別される。",
+          "妻アデラとともに、宣教師としてナイジェリアへ遣わされる。",
+          "CMFIの指導を引き継ぐ。",
+          "93か国のメンバーに、第3回世界大会のメッセージを届ける。"
+        ],
+        "story": [
+          "テオドア・アンドセは1978年、ザカリアス・タニー・フォム教授の説教を聞いてイエス・キリストに人生をささげました。教授は彼の霊的な父となり、弟子として育てました。",
+          "最初は教授のそばで仕えました。ヤウンデ大学の実験助手として、のちには個人助手、私設秘書として。そのころ最初のリバイバルのトラクト「神は聞きたいと願う人に語られる」を出版し、ヤウンデで最初の祈りの鎖を始めました。",
+          "国内宣教師として、カメルーンで50以上の教会を開拓しました。1989年、ヤウンデで主教に聖別されました。",
+          "1994年、妻アデラとともに宣教師としてナイジェリアへ旅立ち、14年間そこで仕えました。",
+          "フォム教授が主のみもとに召された2009年から、国々のなかでCMFIを導いています。2019年12月、ベルトゥア近郊のクメで、93か国のメンバーに第3回世界大会のメッセージを届けました。神に仕えることと教会を建て上げることについて、数冊の著書もあります。"
+        ]
+      }
+    }
+  },
+  "prayer": {
+    "presence": {
+      "anyToday(plural, param=n)": {
+        "other": "今日すでに{n}人の兄弟姉妹が祈りました"
+      },
+      "today(plural, param=n)": {
+        "other": "今日このリトリートをすでに{n}人の兄弟姉妹が祈りました"
+      },
+      "reminder(plural, param=n)": {
+        "other": "毎日、約{n}人の兄弟姉妹が{when}祈っています。"
+      },
+      "when(map)": {
+        "morning": "朝に",
+        "noon": "昼に",
+        "evening": "夕方に",
+        "night": "夜に"
+      }
+    },
+    "moments(map)": {
+      "morning": "朝",
+      "noon": "昼",
+      "evening": "夕方",
+      "night": "夜"
+    },
+    "retreatOf(map)": {
+      "morning": "朝のリトリート",
+      "noon": "昼のリトリート",
+      "evening": "夕方のリトリート",
+      "night": "夜のリトリート"
+    },
+    "hero": {
+      "now": "{retreat} · 今",
+      "title": "主とともに\n15分",
+      "preview(map)": {
+        "morning": "感謝し、一日、仕事、家族をささげよう…",
+        "noon": "集会、リーダー、リストの5人、国々のために…",
+        "evening": "祈りの生活、奉仕、同労者のために…",
+        "night": "病む人、国々への福音、夜の守りのために…"
+      },
+      "meta": "15項目 · 各1分",
+      "start": "始める",
+      "allDone": "今日の4回のリトリートを終えました。神が答えてくださいますように!",
+      "doneNow": "{retreat}を終えました。次は{next}"
+    },
+    "today": {
+      "toPray": "祈る",
+      "week(plural, param=n)": {
+        "zero": "今週はまだリトリートがありません",
+        "other": "今週は{n}回"
+      }
+    },
+    "routine": {
+      "title": "毎日の習慣",
+      "count": "4回中{done}回",
+      "days(plural, param=n)": {
+        "other": "7日中{n}日"
+      },
+      "week": "今週{time}",
+      "done": "完了 · 15分",
+      "now": "いま · 15分",
+      "next": "次 · 15分",
+      "reminder": "{time}にリマインド",
+      "later(map)": {
+        "morning": "朝 · 15分",
+        "noon": "昼 · 15分",
+        "evening": "夕方 · 15分",
+        "night": "夜 · 15分"
+      }
+    },
+    "together": "いっしょに祈っています",
+    "reminders": {
+      "title": "リトリートのリマインダー",
+      "intro": "各リトリートの時刻にお知らせします。まだ終えていないときだけ。",
+      "off": "オフ",
+      "channel": "祈りのリトリート",
+      "body": "主とともに15分。"
+    },
+    "retreat": {
+      "title": "15分のリトリート",
+      "hours(map)": {
+        "morning": "目が覚めたとき",
+        "noon": "12時から14時の間",
+        "evening": "夕方",
+        "night": "眠る前"
+      },
+      "reminderAt": "{time}にリマインド",
+      "intro": "15項目、各1分。お好みでやさしい音楽つき。",
+      "done": "今日は完了",
+      "start": "始める · 15分",
+      "selfPaced": "自分のペースで読む(タイマーなし)",
+      "hints": {
+        "assembly": "あなたの集会: {name}",
+        "assemblyMissing": "プロフィールに集会を追加してね",
+        "authorities": "あなたのリーダー: {names}",
+        "authoritiesMissing": "「その他」で霊的リーダーを追加してね",
+        "list": "マイリスト · {list}",
+        "listEmpty": "「{list}」のリストが空です。名前を追加してね",
+        "nation": "今日: {name}",
+        "myCountry": "あなたの国: {name}",
+        "hymn": "賛美歌を開く"
+      }
+    },
+    "session": {
+      "point": "15項目中{n}項目目",
+      "remaining": "残り",
+      "paused": "一時停止中",
+      "inYourList": "あなたのリスト · {list}",
+      "tomorrow": "続きは明日。",
+      "footer": "画面は点灯したまま · 1項目1分",
+      "previous": "前の項目",
+      "next": "次の項目",
+      "pause": "一時停止",
+      "resume": "再開",
+      "finish": "リトリートを終える",
+      "quitTitle": "リトリートをやめますか?",
+      "quitText": "今日の記録には数えられません。",
+      "quit": "やめる",
+      "keepPraying": "祈り続ける",
+      "voiceOff": "読み上げ",
+      "voiceOn": "読み上げ中",
+      "musicOff": "BGM",
+      "musicOn": "BGMオン"
+    },
+    "done": {
+      "title": "{retreat}を終えました",
+      "text": "主とともに15分。\n主は、あなたの祈りをひとつひとつ聞いておられます。",
+      "report": "報告に追加しました",
+      "reportDetail": "個人の祈りのみ: +{added}分 · 今日は合計{total}分",
+      "undo": "元に戻す",
+      "undone": "今日の記録からリトリートを外しました。",
+      "today": "今日",
+      "count(plural, param=n)": {
+        "other": "4回中{n}回"
+      },
+      "verse": "「絶えず祈りなさい。」",
+      "reference": "テサロニケの信徒への手紙一 5:17",
+      "finish": "完了",
+      "hymn": "賛美歌を歌う"
+    },
+    "topics": {
+      "title": "共同体の祈りの課題",
+      "all": "すべて見る",
+      "empty": "いまは課題がありません。次の課題はリーダーがここで公開します。",
+      "categories(map)": {
+        "church": "教会",
+        "nations": "国々",
+        "sick": "病む人",
+        "event": "イベント",
+        "fasting": "断食",
+        "other": "課題"
+      },
+      "until": "{date}まで",
+      "archive": "過去の課題",
+      "archiveEmpty": "過去の課題はありません。",
+      "current": "いまの課題",
+      "documentSize": "{kb} KB",
+      "download": "PDFをダウンロード",
+      "noDocument": "PDFなし",
+      "openDocument": "PDFを開く"
+    },
+    "lists": {
+      "title": "マイ祈りリスト",
+      "private": "あなただけに",
+      "names(map)": {
+        "unbelievers": "まだ信じていない人",
+        "believers": "信徒",
+        "backsliders": "信仰から離れた人",
+        "coworkers": "同労者"
+      },
+      "uses(map)": {
+        "unbelievers": "昼のリトリートでは、毎日このリストから10人(5人+5人)を順番に祈ります。",
+        "believers": "昼のリトリートでは、毎日このリストから5人を順番に祈ります。",
+        "backsliders": "昼のリトリートでは、毎日このリストから5人を順番に祈ります。",
+        "coworkers": "夕方のリトリートでは、毎日あなたの同労者10人(5人+5人)を順番に祈ります。"
+      },
+      "privateNote": "あなただけに見えます。",
+      "count(plural, param=n)": {
+        "zero": "だれもいません",
+        "other": "{n}人"
+      },
+      "empty": "まだだれもいません。祈っている人を追加してね。",
+      "add": "人を追加",
+      "prayedToday": "今日",
+      "next": "次の順番",
+      "answeredTitle(map)": {
+        "unbelievers": "主を信じた",
+        "believers": "答えられた祈り",
+        "backsliders": "主のもとに帰った",
+        "coworkers": "答えられた祈り"
+      },
+      "answeredOn": {
+        "unbelievers": "{date}に主を信じました",
+        "believers": "{date}に答えられました",
+        "backsliders": "{date}に帰ってきました",
+        "coworkers": "{date}に答えられました"
+      },
+      "markAnswered(map)": {
+        "unbelievers": "主を信じました!",
+        "believers": "祈りが答えられた",
+        "backsliders": "主のもとに帰りました!",
+        "coworkers": "祈りが答えられた"
+      },
+      "answeredToast": "神に栄光あれ!",
+      "putBack": "リストに戻す",
+      "answeredBanner(plural, param=n)": {
+        "other": "今月、{n}件の祈りが答えられました"
+      },
+      "lastAnswered": "{name}: {what}",
+      "sheet": {
+        "addTitle": "人を追加",
+        "editTitle": "編集",
+        "name": "名前",
+        "namePlaceholder": "ポール M.",
+        "note": "メモ",
+        "notePlaceholder": "同僚、隣人、いとこ…",
+        "list": "リスト",
+        "save": "保存",
+        "remove": "リストから外す",
+        "removeTitle": "{name}さんを外しますか?",
+        "removeText": "リトリートで、この人のために祈らなくなります。"
+      },
+      "addShort": "追加"
+    },
+    "importunity": {
+      "title": "しつような祈りの課題",
+      "newTopic": "新しい課題",
+      "intro": "答えが来るまで、あきらめずに主の前に持ち出す課題。宣言の回数を決めて、兄弟姉妹をいっしょに祈りに招こう。",
+      "invitedBy": "{name}さんが祈りに誘っています",
+      "join": "いっしょに祈ります",
+      "decline": "今はしない",
+      "joined": "この課題のために祈り始めました。",
+      "progress": "{goal}中{total}",
+      "total(plural, param=n)": {
+        "other": "宣言{count}回"
+      },
+      "reached": "目標達成!",
+      "closed": "終了",
+      "participants(plural, param=n)": {
+        "other": "{n}人が祈っています"
+      },
+      "mine": "あなた: {n}",
+      "tapHint": "宣言のたびにタップ",
+      "addMany": "手動で設定",
+      "addManyTitle": "何回宣言しましたか?",
+      "addManyLabel": "私の宣言の回数",
+      "add": "追加",
+      "pending(plural, param=n)": {
+        "other": "{n}件が送信待ち"
+      },
+      "invite": "招待",
+      "members": "祈っている人",
+      "waiting(plural, param=n)": {
+        "other": "招待{n}件が返事待ち"
+      },
+      "edit": "編集",
+      "close": "課題を終了する",
+      "reopen": "課題を再開する",
+      "delete": "課題を削除",
+      "deleteTitle": "この課題を削除しますか?",
+      "deleteText": "いっしょに祈っているみんなからも消えます。",
+      "leave": "この課題から退出",
+      "leaveTitle": "この課題から退出しますか?",
+      "leaveText": "あなたの宣言は合計に残ります。",
+      "form": {
+        "newTitle": "新しいしつような祈りの課題",
+        "editTitle": "課題を編集",
+        "subject": "課題",
+        "subjectPlaceholder": "主よ、ポールを救ってください",
+        "description": "詳細",
+        "descriptionPlaceholder": "だれのために、なぜ…",
+        "goal": "目標",
+        "goalHint": "みんなで達成する宣言の回数。空欄なら目標なしで数えます。",
+        "goalPlaceholder": "10,000",
+        "create": "作成",
+        "save": "保存"
+      },
+      "inviteSheet": {
+        "title": "祈りに招待",
+        "family": "私の霊的家族",
+        "familyText(plural, param=n)": {
+          "other": "{name}さんとその弟子たち: {n}人"
+        },
+        "familyMissing": "霊的家族を招待するには、「私の霊的リーダー」で弟子づくりの師をひもづけてね。",
+        "byUsername": "ユーザー名で",
+        "usernameLabel": "ユーザー名",
+        "addUsername": "追加",
+        "send": "招待を送る",
+        "sent(plural, param=n)": {
+          "zero": "すでに招待済みです。",
+          "other": "招待を{n}件送りました"
+        }
+      },
+      "eyebrow": "しつような祈りの課題",
+      "proclaim": "宣言する",
+      "timer": "祈りの時間を計る",
+      "timeLabel": "この課題の祈りの時間",
+      "mineTime": "あなた: {n} · 祈り{time}",
+      "timerNote": "この時間は、報告の「個人の祈り」に加わります。",
+      "minusOne": "宣言を1回減らす",
+      "set": "保存"
+    },
+    "free": {
+      "title": "個人の祈り",
+      "text": "リトリートなし: この時間は「個人の祈り」に数えられます。",
+      "start": "計る",
+      "running": "個人の祈りを計測中"
+    }
+  },
+  "sending": {
+    "title": "リーダーに送る",
+    "moreOff": "オフ",
+    "intro": "選んだ時刻に、CMFI Connectが期間の報告を用意します。あとは霊的リーダーに送るだけです。",
+    "enabled": "定期的に用意する",
+    "rhythm": "頻度",
+    "weekly": "毎週",
+    "biweekly": "2週間ごと",
+    "monthly": "毎月",
+    "day": "曜日",
+    "monthlyDay": "毎月1日に、終わったばかりの月の分を",
+    "time": "時刻",
+    "recipients": "宛先",
+    "noAuthorities": "まず霊的リーダーを追加してね。",
+    "addAuthorities": "リーダーを追加",
+    "viaWhatsApp": "WhatsAppで",
+    "viaEmail": "メールで",
+    "viaBoth": "WhatsAppかメールで",
+    "viaShare": "共有で",
+    "next": "次回: {date}",
+    "prepareNow": "今すぐ用意する",
+    "history": "最後に送った日",
+    "notificationTitle": "報告の準備ができました",
+    "notificationBody": "ワンタップでリーダーに送れます。",
+    "channel": "報告の送信",
+    "readyTitle": "報告の準備ができました",
+    "preview": "メッセージのプレビュー",
+    "greeting": "{name}さん、こんにちは。",
+    "whatsApp": "WhatsApp",
+    "email": "メール",
+    "sharePdf": "PDFを共有",
+    "shareText": "テキストを共有",
+    "sent": "送信済み",
+    "shared": "共有済み",
+    "noRecipients": "設定で宛先を選ぶか、PDFを共有してね。",
+    "settings": "設定",
+    "permissionDenied": "ちょうどよい時に知らせるため、通知を許可してね。",
+    "inApp": "アプリで送る",
+    "viaApp": "アプリで",
+    "inAppSent": "{name}さんにアプリで送りました",
+    "inAppUnavailable": "{name}さんは、いまアプリで受け取れません。",
+    "inAppHistory": "アプリで送信済み",
+    "replied": "返信あり",
+    "seen": "既読",
+    "formerAuthority": "以前のリーダー",
+    "theirReply": "「{text}」"
+  },
+  "streak": {
+    "title(plural, param=n)": {
+      "other": "{n}日連続!"
+    },
+    "cardDays(plural, param=n)": {
+      "other": "神とともに過ごした日"
+    },
+    "lines": {
+      "week": "まる1週間、主とともに歩みました。よくがんばったね、その調子!",
+      "month": "1か月の忠実さ! 毎日まいたものが、実を結びます。",
+      "hundred": "神とともに100日! あなたの粘り強さは、すばらしい証しです。",
+      "year": "まる1年、神とともに! あなたの忠実さに、神に栄光を。"
+    },
+    "share": "共有",
+    "close": "続ける"
+  },
+  "shortcuts": {
+    "today": "報告を記入する",
+    "hymns": "賛美歌",
+    "retreat": "いまのリトリート"
+  },
+  "blocking": {
+    "report": "通報",
+    "block": "{name}さんをブロック",
+    "blockTitle": "{name}さんをブロックしますか?",
+    "blockText": "{name}さんからの招待は届かなくなります。この招待も削除されます。",
+    "blockAction": "ブロック",
+    "blocked": "{name}さんは、もうあなたを招待できません。",
+    "reportTitle": "この招待を通報",
+    "reportText": "何が問題か教えてね。共同体のリーダーが確認します。",
+    "reasons": {
+      "spam": "迷惑な内容",
+      "offensive": "衝撃的、または不快な内容",
+      "other": "その他"
+    },
+    "comment": "コメント",
+    "commentHint": "リーダーに知っておいてほしいこと",
+    "send": "通報を送る",
+    "reported": "ありがとうございます。リーダーが確認します。",
+    "listTitle": "ブロックしたメンバー",
+    "intro": "この人たちからの祈りの招待は届きません。",
+    "empty": "ブロックしている人はいません。",
+    "unblock": "ブロックを解除",
+    "unblocked": "{name}さんはまたあなたを招待できます。"
+  },
+  "verses": {
+    "title": "今日の御言葉",
+    "share": "御言葉を共有",
+    "shareImage": "画像を共有",
+    "shareText": "テキストを共有",
+    "background": "背景",
+    "photos": "画像",
+    "colors": "色",
+    "photoN": "画像 {n}",
+    "colorN": "色 {n}",
+    "ownPhoto": "あなたの写真",
+    "youversionImages": "YouVersionの画像",
+    "youversionImage": "YouVersionの画像",
+    "youversionImageN": "YouVersionの画像 {n}",
+    "style": "スタイル",
+    "styleQuote": "引用",
+    "styleCard": "カード"
+  },
+  "bibleStudy": {
+    "study": "学ぶ",
+    "studyOf": "学び · {passage}",
+    "dictionary": "辞典",
+    "original": "ギリシャ語とヘブライ語",
+    "dictionaryTitle": "聖書辞典",
+    "dictionaryHint": "人物、場所、言葉…",
+    "dictionaryTip": "聖書の人物、場所、言葉を調べよう: アブラハム、エルサレム、恵み…",
+    "dictionaryNone": "辞典に「{query}」は見つかりませんでした。",
+    "dictionaryOf": "聖書辞典: 「{word}」",
+    "noEntries": "これらの聖句についての項目は辞典にありません。",
+    "inEnglish": "項目は今のところ英語です。",
+    "dictionarySource": "Easton's Bible Dictionary(1897年、パブリックドメイン)、Theographic Bible Metadata経由(CC BY-SA 4.0)",
+    "hebrew": "ヘブライ語",
+    "greek": "ギリシャ語",
+    "verseIn": "{n}節 · {language}",
+    "noOriginal": "この節の原文はありません。",
+    "tapWord": "単語をタップすると意味が表示されます。",
+    "glossesInEnglish": "逐語訳と定義は英語です。",
+    "originalSource": "原文と文法解析: Berean Interlinear Bible(パブリックドメイン)",
+    "strong": "ストロング番号 {number}",
+    "lexiconMissing": "この単語の項目は辞書にありません。",
+    "lexiconSource": "辞書: STEPBible.org / Tyndale House, Cambridge(CC BY 4.0)"
+  },
+  "bible": {
+    "title": "聖書",
+    "books": "書名",
+    "oldTestament": "旧約聖書",
+    "newTestament": "新約聖書",
+    "chapters(plural, param=n)": {
+      "other": "{n}章"
+    },
+    "chapter": "第{n}章",
+    "version": "訳",
+    "versions": "聖書の訳",
+    "search": "聖書を検索",
+    "searchHint": "言葉、または「ヨハネ 3:16」",
+    "searchTip": "言葉(「愛」)で探すか、箇所(「詩編 23」「ヨハネ 3:16」)へ直接移動できます。",
+    "searchNone": "この言葉を含む節はありません。",
+    "searchCount(plural, param=n)": {
+      "other": "{n}節"
+    },
+    "searchLimit": "最初の{n}節",
+    "searchNeedsDownload": "聖書全体から言葉を検索するには、ダウンロードしてね。「ヨハネ 3:16」のように箇所は入力できます。",
+    "searchThemes": "このテーマについて",
+    "searchWords": "これらの言葉を含む",
+    "searchThemesAll": "すべて見る",
+    "open": "{reference}を開く",
+    "previous": "前の章",
+    "next": "次の章",
+    "markRead": "この章を読んだ",
+    "markedRead": "今日読みました",
+    "markReadHint": "報告の「聖書通読」に1章を加えます。",
+    "addedToReport(plural, param=n)": {
+      "other": "報告: 今日{n}章読みました"
+    },
+    "removedFromReport": "報告から外しました",
+    "noReadingItem": "報告に「聖書通読」の項目がありません。",
+    "download": "この聖書をダウンロード",
+    "downloadHelp": "約{size} MB。ネットワークなしで読んだり検索したりできます。",
+    "downloading": "ダウンロード中… {percent}%",
+    "downloaded": "スマホに保存済み",
+    "downloadDone": "{version}をスマホに保存しました",
+    "removeDownload": "スマホから削除",
+    "removeDownloadTitle": "{version}をスマホから削除しますか?",
+    "removeDownloadText": "すでに読んだ章は、オフラインでも読めます。",
+    "offline": "この章はまだスマホにありません。オンラインに戻るか、この聖書をダウンロードしてネットワークなしで読んでね。",
+    "notInVersion": "この箇所は、この訳にはありません。",
+    "marks": "私の御言葉",
+    "favorites": "保存した節",
+    "highlights": "ハイライト",
+    "noFavorites": "節をタップして「私の御言葉に保存」を選ぶと、ここに表示されます。",
+    "noHighlights": "節をタップして色を選ぶと、ハイライトできます。",
+    "tapHint": "節をタップすると、ハイライト、保存、コピー、共有ができます。",
+    "highlight": "{color}でハイライト",
+    "colors": {
+      "yellow": "黄色",
+      "green": "緑",
+      "blue": "青",
+      "pink": "ピンク"
+    },
+    "removeHighlight": "色を消す",
+    "addFavorite": "私の御言葉に保存",
+    "removeFavorite": "私の御言葉から削除",
+    "favoriteAdded": "私の御言葉に保存しました",
+    "favoriteRemoved": "私の御言葉から削除しました",
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "share": "共有",
+    "closeSelection": "選択を閉じる",
+    "markChapter": "この章にしおりを挟む",
+    "unmarkChapter": "しおりを外す",
+    "bookmarkSet": "{place}にしおりを挟みました",
+    "bookmarkRemoved": "しおりを外しました",
+    "bookmark": "しおり",
+    "backToBookmark": "{place}に戻る",
+    "display": "表示",
+    "jesusInRed": "イエスの言葉を赤で表示",
+    "jesusInRedHelp": "対応している訳のみ",
+    "remove": "削除",
+    "readInBible": "聖書で読む",
+    "concordance": "コンコーダンス",
+    "concordanceOf": "「{word}」のコンコーダンス",
+    "concordanceHint": "聖書の言葉",
+    "concordanceTip": "言葉を入力すると、それが出てくるすべての節を、書ごとに表示します。",
+    "concordanceNeedsDownload": "コンコーダンスは聖書全体を調べます。先にダウンロードしてね。",
+    "concordanceNone": "この言葉は、この聖書にはありません。",
+    "exactWord": "この言葉",
+    "startsWith": "〜で始まる",
+    "occurrences(plural, param=n)": {
+      "other": "回出現"
+    },
+    "inVerses(plural, param=n)": {
+      "other": "{n}節に"
+    },
+    "spread": "この言葉が出てくる場所",
+    "forms": "見つかった形",
+    "bookCount": "{book}: {n}",
+    "allBooks": "すべての書",
+    "pickWord": "言葉を選ぶ",
+    "pickWordHelp": "コンコーダンスは、その言葉が出てくるすべての節を表示します。",
+    "more": "その他のオプション",
+    "crossReferences": "参照箇所",
+    "crossReferencesOf": "参照箇所 · {passage}",
+    "noCrossReferences": "この箇所の参照箇所はありません。",
+    "crossReferencesSource": "出典: OpenBible.info (CC-BY)",
+    "readOn": "{site}で読む(著作権のある本文)",
+    "listen": {
+      "chapter": "この章を聴く",
+      "families": {
+        "pentateuch": "モーセ五書",
+        "historical": "歴史書",
+        "poetic": "詩歌書",
+        "prophets": "預言書",
+        "gospels": "福音書",
+        "apostolic": "使徒言行録と手紙",
+        "revelation": "黙示録"
+      },
+      "back15": "15秒戻る",
+      "forward15": "15秒進む",
+      "previousChapter": "前の章",
+      "nextChapter": "次の章",
+      "play": "再生",
+      "pause": "一時停止",
+      "creditHint": "Trésorsonoreのウェブサイトを開く",
+      "progress": "章の進み具合",
+      "progressValue": "{duration}中{position}",
+      "minutes": "{m}分{s}秒",
+      "hours": "{h}時間{m}分{s}秒",
+      "cover": "{book} {chapter}",
+      "collapse": "閉じる",
+      "more": "その他のオプション",
+      "share": "共有",
+      "shared": "{reference} · Trésorsonore",
+      "choose": "書と章を選ぶ",
+      "source": "LSG · Trésorsonore",
+      "sourceVoice": "LSG · 声のみ",
+      "variants": "録音",
+      "variantMain": "標準版",
+      "variantVoice": "声のみ",
+      "read": "読む",
+      "voiceChip": "Trésorsonore",
+      "voiceInfo": "Trésorsonoreの声が、ルイ・セゴン訳1910年版を朗読します。",
+      "music": "BGM",
+      "noMusic": "音楽なし",
+      "musicLow": "小",
+      "musicMedium": "中",
+      "musicHigh": "大",
+      "previousMusic": "前の曲",
+      "nextMusic": "次の曲",
+      "musicLevel": "音楽の音量",
+      "speedShort": "×{speed}",
+      "speed": "速度 ×{speed}",
+      "repeat": "章をくり返す",
+      "sleepTimer": "スリープタイマー",
+      "sleepIn(plural, param=n)": {
+        "other": "{n}分後"
+      },
+      "sleepAtEnd": "章の終わり",
+      "sleepOff": "取り消す",
+      "sleepUntil": "{time}に停止",
+      "sleepAfterThis": "章の終わりで停止",
+      "offline": "ネットワークなし",
+      "offlineText": "この章はまだスマホにありません。",
+      "phoneVoice": "スマホの音声で聴く",
+      "fromStart": "Trésorsonoreが章を最初から朗読します。",
+      "fromChapter": "章を聴く",
+      "stopMusic": "音楽を止める",
+      "open": "プレーヤーを開く",
+      "pill": "朗読と章",
+      "titleShort": "{place} · {version}",
+      "downloadBook": "書をダウンロード",
+      "downloadAsk": "{book}({size})をダウンロードしますか?",
+      "downloadText": "ネットワークなしで聴くためです。設定 › ストレージから削除できます。",
+      "download": "ダウンロード",
+      "downloading": "書をダウンロード中 · {percent}",
+      "cancelDownload": "ダウンロードをやめる",
+      "downloaded": "{book}をスマホに保存しました。",
+      "downloadStopped": "ダウンロードを止めました。終わった章はスマホに残り、あとで再開できます。",
+      "sizeMb": "{n} MB",
+      "storage": {
+        "title": "ダウンロードした音声聖書",
+        "empty": "ダウンロードした書はありません",
+        "emptyText": "聴く画面(⋯)から書をダウンロードすると、ネットワークなしで聴けます。",
+        "total": "合計: {size}",
+        "row": "{book} · {size}",
+        "options": "{book}のオプション",
+        "delete": "削除",
+        "deleteAsk": "{book}を削除しますか?",
+        "deleteText": "もう一度ダウンロードできます。",
+        "resume": "再開",
+        "partial": "ダウンロードが未完了"
+      }
+    },
+    "listeningAt": "{place} · {verse}節",
+    "stopListening": "朗読を止める",
+    "note": "メモ",
+    "noteOpen": "メモを表示",
+    "studyHome": {
+      "title": "学び",
+      "eyebrow": "聖書 · {version}",
+      "edit": "編集",
+      "done": "完了",
+      "editHint": "目のアイコンをタップして、セクションを隠したり戻したりできます。",
+      "hidden": "隠したセクション: {n}",
+      "hide": "「{section}」を隠す",
+      "show": "「{section}」を表示",
+      "back": "学びに戻る",
+      "resume": "続きから読む",
+      "read": "読む",
+      "listen": "聴く",
+      "library": "マイライブラリ",
+      "highlights": "ハイライト",
+      "favorites": "お気に入り",
+      "tags": "タグ",
+      "toReview": "復習する",
+      "plan": "マイプラン",
+      "planStart": "通読プランを始める",
+      "planStartText": "毎日、あなたのペースで聖書を。",
+      "planToday": "今日: {reading}",
+      "planDone": "今日の通読は完了",
+      "explore": "さらに深く",
+      "search": "検索",
+      "searchText": "箇所や言葉で",
+      "concordance": "コンコーダンス",
+      "concordanceText": "聖書全体で言葉を探す",
+      "meditation": "黙想",
+      "meditationText": "今日の御言葉を黙想する",
+      "versions": "訳",
+      "versionsText": "聖書を選ぶ",
+      "offline": "オフライン",
+      "offlineText": "この聖書を保存する",
+      "offlineDone": "この聖書は保存されています",
+      "listenTitle": "聖書を聴く",
+      "listenChapter": "{place}を聴く",
+      "listenText": "章の朗読と、そのつづき",
+      "memory": "暗唱",
+      "memoryDue": "今日の復習: {n}",
+      "memoryUpToDate": "すべての節を復習しました。",
+      "review": "復習",
+      "memoryOpen": "私の節を見る"
+    },
+    "v2": {
+      "annotate": "書き込む",
+      "study": "学ぶ",
+      "share": "共有",
+      "note": "メモ",
+      "tag": "タグ",
+      "favorite": "お気に入り",
+      "unfavorite": "お気に入りから削除",
+      "memorize": "暗唱",
+      "copy": "コピー",
+      "around": "前後の節",
+      "compare": "比較",
+      "references": "参照箇所",
+      "concordance": "コンコーダンス",
+      "image": "画像",
+      "text": "テキスト",
+      "link": "リンク",
+      "listenFrom": "ここから聴く",
+      "seeNote": "メモを見る",
+      "seeTags": "タグを見る",
+      "tabs": "これらの節でできること",
+      "editor": {
+        "title": "私のメモ",
+        "hint": "この箇所があなたに語ることを書いてみよう…",
+        "saved": "メモを保存しました",
+        "deleted": "メモを削除しました",
+        "saveFailed": "メモを保存できませんでした。もう一度試してね。",
+        "delete": "メモを削除",
+        "deleteTitle": "このメモを削除しますか?",
+        "deleteText": "スマホから消去されます。",
+        "draftTitle": "下書きを残しますか?",
+        "saveDraft": "保存",
+        "discard": "保存せずに閉じる",
+        "keepWriting": "書き続ける",
+        "more": "その他のオプション",
+        "quoteOffline": "この箇所の本文は、オフラインでは使えません。",
+        "invalidLink": "このリンクは、どの箇所にもつながっていません。",
+        "deleteFailed": "メモを削除できませんでした。もう一度試してね。"
+      },
+      "compareSheet": {
+        "title": "比較 · {passage}",
+        "choose": "訳を選ぶ",
+        "chooseTitle": "比較する訳",
+        "textOf": "{version}の本文",
+        "download": "ダウンロード",
+        "downloadTip": "{version}をダウンロード",
+        "offline": "まだスマホにありません。",
+        "error": "この本文を読み込めませんでした。",
+        "retry": "もう一度",
+        "none": "比較する訳を選んでね。",
+        "empty": "この箇所は、この訳にはありません。",
+        "open": "{version}で読む"
+      },
+      "tags": {
+        "title": "タグ",
+        "newTag": "新しいタグ",
+        "add": "追加",
+        "empty": "まだタグがありません。節をタップして、タグを選んでね。",
+        "noVerses": "このタグの節はありません。",
+        "rename": "名前を変更",
+        "renameTitle": "タグの名前を変更",
+        "delete": "削除",
+        "deleteTitle": "このタグを削除しますか?",
+        "deleteText": "節からタグが外れるだけです。",
+        "more": "タグ「{name}」のオプション",
+        "mergeTitle": "2つのタグを統合しますか?",
+        "mergeText": "「{name}」はすでにあります。両方のタグの節をひとつにまとめます。",
+        "merge": "統合",
+        "offline": "本文はオフラインでは使えません"
+      },
+      "aroundPage": {
+        "title": "{passage}の前後",
+        "readWhole": "章全体を読む",
+        "versions": "ほかの訳では",
+        "noteHintVerse": "この節があなたに語ることを書いてみよう…",
+        "noteHintPassage": "この箇所があなたに語ることを書いてみよう…",
+        "tags": "私のタグ",
+        "seeAll(plural, param=n)": {
+          "other": "参照箇所{n}件をすべて見る"
+        },
+        "review": "復習",
+        "learn": "暗記する"
+      }
+    }
+  },
+  "profilePhoto": {
+    "title": "プロフィール写真",
+    "add": "プロフィール写真を追加",
+    "change": "プロフィール写真を変更",
+    "seenBy": "あなたの名前が表示される場所で、ほかのメンバーにも見えます。",
+    "camera": "写真を撮る",
+    "gallery": "ギャラリーから選ぶ",
+    "remove": "写真を削除",
+    "cropTitle": "写真をトリミング",
+    "cropHint": "指で写真を動かしたり拡大したりしてね。",
+    "use": "この写真を使う",
+    "unreadable": "この画像は開けません。別の画像を選んでね。",
+    "saved": "プロフィール写真を保存しました。",
+    "removed": "プロフィール写真を削除しました。"
+  },
+  "disciples": {
+    "title": "私の弟子たち",
+    "empty": "まだ弟子はいません",
+    "emptyText": "メンバーがあなたを弟子づくりの師やリーダーに選び、あなたがリクエストを承認すると、ここに表示されます。",
+    "count(plural, param=n)": {
+      "other": "弟子{n}人"
+    },
+    "notShared": "報告を共有していません",
+    "roleMaker": "あなたはその人の弟子づくりの師です",
+    "roleAuthority": "あなたはその人のリーダーのひとりです",
+    "dayGoals": "目標 {percent}%",
+    "dayItems": "{total}項目中{filled}項目 · {percent}%",
+    "older": "前の30日間を見る",
+    "noReports": "この期間の報告はありません。",
+    "searchHint": "名前かユーザー名",
+    "noMatch": "「{search}」に合う弟子はいません。",
+    "filter": "日付で絞り込む",
+    "filterPick": "期間を選ぶ",
+    "filterTooLong": "最大92日までにしてね。",
+    "filterClear": "絞り込みを解除",
+    "overdueTitle": "声をかける人 · {n}",
+    "upToDateTitle": "みんな最新です",
+    "upToDate": "すべての弟子が、最近報告を記入しています。",
+    "daysShort": "{n}日",
+    "never": "報告はまだありません",
+    "since": "{days}なし",
+    "remind": "リマインド",
+    "reminded": "リマインド済み",
+    "remindAll": "全員にリマインド",
+    "remindSent": "リマインドを送った人数: {n}",
+    "remindNone": "今日はすでにリマインド済みです。",
+    "showAll": "ほかの{n}人を見る",
+    "showLess": "少なく表示",
+    "overdueHidden": "{n}人は報告を共有していないため、様子がわかりません。",
+    "toSee": "見ておきたい人",
+    "lastToday": "今日、報告を記入しました",
+    "lastYesterday": "昨日、報告を記入しました",
+    "lastAgo(plural, param=n)": {
+      "other": "最後の報告は{n}日前"
+    },
+    "presence(plural, param=n)": {
+      "zero": "直近14日で記入した日はありません",
+      "other": "直近14日で{n}日記入"
+    },
+    "threshold": "報告がない期間",
+    "thresholdLabel": "{days}報告なし",
+    "thresholdDays(plural, param=n)": {
+      "other": "{n}日"
+    },
+    "monthTitle": "直近30日間",
+    "filledOf30(plural, param=n)": {
+      "zero": "30日中、記入した日はありません",
+      "other": "30日中{n}日記入"
+    },
+    "streakDays(plural, param=n)": {
+      "other": "{n}日連続"
+    },
+    "withGoals": "{items} · 目標 {percent}%",
+    "noReportDay": "{date} · 報告なし",
+    "noReportDays(plural, param=n)": {
+      "other": "報告のない日が{n}日"
+    },
+    "finances": {
+      "title": "今月の家計",
+      "commitments": "決心: {list}",
+      "budget": "予算",
+      "tithe": "十分の一献金",
+      "offering": "献金",
+      "separator": "、"
+    }
+  },
+  "weekStory": {
+    "title": "神とともに過ごした今週",
+    "range": "{from}から{to}まで",
+    "intro": "今週、主とともに過ごしたことを振り返ろう。",
+    "tapHint": "右をタップで進み、左をタップで戻ります。",
+    "faithfulLead": "あなたは忠実でした",
+    "emptyLead": "新しい一週間があなたを待っています",
+    "days(plural, param=n)": {
+      "other": "{n}日\n{total}日中"
+    },
+    "streak(plural, param=n)": {
+      "other": "{n}日連続"
+    },
+    "streakRecord(plural, param=n)": {
+      "other": "{n}日連続: 自己ベスト!"
+    },
+    "emptyText": "毎日報告を記入しよう。次の一週間が、ここに綴られます。",
+    "prayerLead": "あなたは祈りました",
+    "retreats(plural, param=n)": {
+      "other": "リトリート{n}回"
+    },
+    "retreatsTime": "各15分 · 主とともに{time}",
+    "faithfulMoment(plural, param=n)": {
+      "other": "いちばん忠実だった時間帯: {moment}({n}回)"
+    },
+    "noRetreat": "今週はリトリートがありません",
+    "noRetreatText": "昼のリトリートが待っています。主とともに15分。",
+    "goalsLead": "あなたの目標",
+    "goalsReached": "平均達成率",
+    "bestDay": "いちばん良かった日: {day} · {percent}",
+    "summaryTitle": "神とともに過ごした私の一週間",
+    "statDays": "日記入",
+    "statStreak(plural, param=n)": {
+      "other": "日連続"
+    },
+    "statRetreats(plural, param=n)": {
+      "other": "回のリトリート"
+    },
+    "statGoals": "目標達成",
+    "share": "今週を共有",
+    "homeText": "今週の忠実さ、祈り、目標。",
+    "open": "今週を見る",
+    "notificationTitle": "神とともに過ごした今週の準備ができました",
+    "notificationBody": "今週の忠実さを振り返って、分かち合おう。",
+    "channel": "神とともに過ごした今週",
+    "thisWeek": "今週",
+    "pastWeeks": "過去の週",
+    "weekOf": "{date}の週",
+    "page": "{total}中{current}"
+  },
+  "yearStory": {
+    "title": "神とともに過ごした1年",
+    "since": "{date}から",
+    "intro": "この1年、主とともに過ごしたすべてを振り返ろう。",
+    "tapHint": "右をタップで進み、左をタップで戻ります。",
+    "page": "{total}中{current}",
+    "faithfulLead": "あなたは忠実でした",
+    "days(plural, param=n)": {
+      "other": "{n}日\n{total}日中"
+    },
+    "bestStreak(plural, param=n)": {
+      "other": "いちばん長い連続記録: {n}日"
+    },
+    "faithfulMonth(plural, param=n)": {
+      "other": "いちばん忠実だった月: {month}({n}日)"
+    },
+    "prayerLead": "あなたは祈りました",
+    "retreats(plural, param=n)": {
+      "other": "リトリート{n}回"
+    },
+    "retreatsTime": "各15分 · 主とともに{time}",
+    "prayerAlone": "個人の祈り{time}",
+    "prayerAloneText": "主とともにささげた個人の祈り",
+    "faithfulMoment(plural, param=n)": {
+      "other": "いちばん忠実だった時間帯: {moment}({n}回)"
+    },
+    "wordLead": "あなたは御言葉を読みました",
+    "memoryLead": "御言葉を心にたくわえました",
+    "chapters(plural, param=n)": {
+      "other": "{n}章"
+    },
+    "bibleShare": "聖書の{percent}",
+    "wholeBible": "聖書全体と同じだけ!",
+    "versesKnown(plural, param=n)": {
+      "other": "節を暗記"
+    },
+    "versesLearning(plural, param=n)": {
+      "other": "節を暗唱中"
+    },
+    "fastLead": "あなたは断食しました",
+    "fastDays(plural, param=n)": {
+      "other": "{n}日"
+    },
+    "fastText": "主の前での断食",
+    "fullFasts(plural, param=n)": {
+      "other": "日の完全断食"
+    },
+    "partialFasts(plural, param=n)": {
+      "other": "日の部分断食"
+    },
+    "goalsLead": "あなたの目標",
+    "goalsReached": "平均達成率",
+    "bestMonth": "いちばん良かった月: {month} · {percent}",
+    "yearWordLead": "あなたの今年の言葉",
+    "yearWords": {
+      "faithfulness": "忠実",
+      "prayer": "祈り",
+      "word": "みことば",
+      "consecration": "献身",
+      "perseverance": "忍耐",
+      "beginning": "新しい始まり"
+    },
+    "yearWordGoals": "目標の{percent}を達成",
+    "summaryTitle": "神とともに過ごした私の1年",
+    "statDays": "日記入",
+    "statStreak(plural, param=n)": {
+      "other": "日連続(自己ベスト)"
+    },
+    "statRetreats(plural, param=n)": {
+      "other": "回のリトリート"
+    },
+    "statPrayer": "個人の祈り",
+    "statChapters(plural, param=n)": {
+      "other": "章を通読"
+    },
+    "statFasts(plural, param=n)": {
+      "other": "日の断食"
+    },
+    "statGoals": "目標達成",
+    "emptyText": "毎日報告を記入しよう。あなたの1年が、ここに綴られます。",
+    "share": "今年を共有",
+    "homeText": "忠実さ、祈り、御言葉。{year}年に神とともに過ごしたすべてを振り返ろう。",
+    "open": "今年を見る",
+    "notificationTitle": "神とともに過ごした1年の準備ができました",
+    "notificationBody": "{year}年に主とともに過ごしたすべてを振り返って、分かち合おう。",
+    "channel": "神とともに過ごした1年",
+    "moreTitle": "神とともに過ごした私の1年",
+    "moreSoFar": "{year}年のこれまで",
+    "moreDone": "{year}年のすべて"
+  },
+  "seekFirst": {
+    "title": "まず神を求める",
+    "verse": "何よりもまず、神の国と神の義を求めなさい。そうすれば、これらのものはみな加えて与えられる。",
+    "verseRef": "マタイによる福音書 6:33",
+    "intro": "毎日、選んだアプリは、日々の報告を保存するまで開けません。一日を神とともに始めよう。そのほかのことは、あとからついてきます。",
+    "enable": "オンにする",
+    "apps": "閉じておくアプリ",
+    "appsNone": "選んだアプリはありません",
+    "appCount(plural, param=n)": {
+      "other": "アプリ{n}個"
+    },
+    "categoryCount(plural, param=n)": {
+      "other": "カテゴリ{n}個"
+    },
+    "siteCount(plural, param=n)": {
+      "other": "サイト{n}個"
+    },
+    "start": "閉じる時刻",
+    "pauses": "5分の休憩",
+    "pausesText": "1日3回、緊急用",
+    "pausesLeft(plural, param=n)": {
+      "zero": "今日はもう休憩できません",
+      "other": "今日はあと{n}回休憩できます"
+    },
+    "todayOpen": "今日はアプリが開いています。まず神を求めました。",
+    "todayLocked": "今日の報告を書くまで、アプリは閉じたままです。",
+    "todayBefore": "報告をまだ保存していなければ、{time}にアプリが閉じます。",
+    "fillReport": "報告を記入する",
+    "denied": "スクリーンタイムへのアクセスがないと、CMFI Connectはアプリを閉じられません。設定 › スクリーンタイムで許可できます。",
+    "noApps": "閉じておくアプリを1つ以上選んでね。",
+    "unsupported": "このスマホには近日対応予定です。",
+    "moreOn": "{time}から報告まで",
+    "moreOff": "報告が終わるまでアプリを閉じる",
+    "privacy": "CMFI Connectは、あなたが選んだアプリを見ません。iPhoneが内部だけで管理します。",
+    "shield": {
+      "title": "まず神を求める",
+      "subtitle": "今日の報告を書くまで、{app}は閉じたままです。",
+      "thisApp": "このアプリ",
+      "fill": "報告を記入する",
+      "pause": "5分休憩({n}/3)",
+      "notificationTitle": "まず神を求める",
+      "notificationBody": "ここをタップして報告を記入しよう。",
+      "serviceBody": "報告を書くまで、アプリは毎日閉じます。"
+    },
+    "permissionsAndroid": "アプリを閉じるには、CMFI Connectに2つの許可が必要です。開く設定画面でオンにしてね。「使用状況へのアクセス」(どのアプリが開いているかを知るため)と「他のアプリの上に重ねて表示」(「まず神を求める」画面を表示するため)です。情報がスマホの外に出ることはありません。",
+    "permissionsContinue": "続ける",
+    "deniedAndroid": "この2つの許可がないと、CMFI Connectはアプリを閉じられません。設定 › アプリ › 特別なアプリアクセスでオンにできます。",
+    "privacyAndroid": "選んだアプリはスマホの中だけに残り、CMFI Connectが送信することはありません。"
+  },
+  "documents": {
+    "title": "資料",
+    "subtitle": "教え、規則、書式など",
+    "moreSubtitle": "共同体のライブラリ",
+    "search": "資料を検索",
+    "all": "すべて",
+    "empty": "まだ資料がありません。共同体が公開する資料がここに表示されます。",
+    "none": "検索に合う資料はありません。",
+    "sizeKb": "{n} KB",
+    "sizeMb": "{n} MB",
+    "pdf": "PDF",
+    "word": "Word",
+    "open": "資料を開く",
+    "download": "ダウンロード",
+    "share": "共有",
+    "count(plural, param=n)": {
+      "other": "資料{n}件"
+    },
+    "more": "もっと見る",
+    "admin": {
+      "title": "資料を管理",
+      "manage": "資料を管理",
+      "create": "新しい資料",
+      "edit": "資料を編集",
+      "empty": "まだ資料がありません。「新しい資料」をタップして公開しよう。",
+      "file": "ファイル",
+      "pickFile": "PDFかWordのファイルを選ぶ",
+      "fileHint": "「ファイル」かスマホから · 最大10 MB",
+      "replace": "差し替える",
+      "uploading": "ファイルを送信中…",
+      "tooLarge": "このファイルは大きすぎます(最大10 MB)。",
+      "fileRequired": "資料のファイルを選んでね。",
+      "general": "資料",
+      "titleField": "タイトル",
+      "titleHint": "例: 内部規則",
+      "titleRequired": "資料のタイトルを入力してね。",
+      "description": "説明(任意)",
+      "category": "カテゴリ",
+      "noCategory": "なし",
+      "newCategory": "新しいカテゴリ",
+      "newCategoryHint": "カテゴリ名",
+      "visibility": "公開",
+      "published": "今すぐ公開",
+      "publishedHint": "メンバーは「資料」で見られます。",
+      "notify": "メンバーに知らせる",
+      "notifyHint": "最初に公開されたときに通知します。",
+      "draft": "下書き",
+      "saved": "資料を保存しました",
+      "deleted": "資料を削除しました",
+      "delete": "削除",
+      "deleteTitle": "この資料を削除しますか?",
+      "deleteText": "すべてのメンバーから消えます。元に戻せません。"
+    }
+  },
+  "biblePlan": {
+    "title": "通読プラン",
+    "duration": "期間",
+    "months3": "3か月",
+    "months6": "6か月",
+    "year": "1年",
+    "custom": "その他",
+    "unitMonths(plural, param=n)": {
+      "other": "か月"
+    },
+    "unitYear": "年",
+    "days(plural, param=n)": {
+      "other": "{n}日"
+    },
+    "scope": "読む範囲",
+    "scopes(map)": {
+      "bible": "聖書全体",
+      "newTestament": "新約聖書",
+      "oldTestament": "旧約聖書",
+      "psalmsProverbs": "詩編と箴言"
+    },
+    "chaptersShort(plural, param=n)": {
+      "other": "{n}章"
+    },
+    "oldTestament": "旧約聖書",
+    "newTestament": "新約聖書",
+    "order": "順番",
+    "orders(map)": {
+      "canonical": "書の順に",
+      "parallel": "毎日 旧約+新約"
+    },
+    "reminder": "毎日のリマインダー",
+    "reminderAt": "リマインダーの時刻",
+    "summary": "{days}日で{chapters}章、1日あたり約{perDay}",
+    "chapterCount(plural, param=n)": {
+      "other": "{n}章"
+    },
+    "inDays": "{days}で",
+    "perDayAbout": "1日あたり約{perDay}",
+    "customDays": "日数",
+    "customDaysHint": "1日から730日まで",
+    "endsOn": "{date}に終了",
+    "startsOn": "プランは{date}に始まります。",
+    "start": "プランを始める",
+    "dayOf": "{total}日中{day}日目",
+    "today": "今日の通読",
+    "todayDone": "今日の通読は完了です。よくできました!",
+    "read": "読む",
+    "behind(plural, param=n)": {
+      "other": "{n}日遅れ"
+    },
+    "catchUp": "ここをタップして、遅れた章を確認しよう。",
+    "catchUpShort": "追いつく",
+    "chaptersRead": "{total}章中{read}章",
+    "late": "遅れ",
+    "upcoming": "これから",
+    "dayNumber": "{n}日目",
+    "finished": "プラン完了! すべて読み終えました。",
+    "stop": "プランをやめる",
+    "stopTitle": "このプランをやめますか?",
+    "stopText": "このプランの進み具合は消去されます。報告に数えた章はそのまま残ります。",
+    "reminderTitle": "今日の通読",
+    "reminderChannel": "通読プラン",
+    "homeTitle": "今日の通読",
+    "check": "{chapter}を読んだにする",
+    "uncheck": "{chapter}: 読みました",
+    "listen": "今日の通読を聴く"
+  },
+  "teachings": {
+    "title": "教え",
+    "subtitle": "どこにいても御言葉を聴こう",
+    "search": "メッセージや講師を検索…",
+    "all": "すべて",
+    "downloadedChip": "ダウンロード済み",
+    "count(plural, param=n)": {
+      "other": "メッセージ{n}件"
+    },
+    "empty": "まだ教えがありません。",
+    "none": "該当する教えはありません。",
+    "noneDownloaded": "ダウンロードしたメッセージはありません。メッセージの雲のアイコンをタップすると、ネットワークなしで聴けます。",
+    "more": "もっと見る",
+    "offline": "ネットワークがありません。スマホに保存したメッセージを表示しています。",
+    "play": "聴く",
+    "pause": "一時停止",
+    "heard": "聴取済み",
+    "download": "ダウンロードしてオフラインで聴く",
+    "downloaded": "スマホに保存済み",
+    "removed": "スマホから削除しました",
+    "cancelDownload": "ダウンロードを止める",
+    "removeDownload": "スマホから削除",
+    "share": "共有",
+    "back15": "15秒戻る",
+    "forward15": "15秒進む",
+    "speed": "速度 {speed}",
+    "recordedOn": "{date}のメッセージ",
+    "moreSubtitle": "聴ける説教と教え",
+    "closePlayer": "プレーヤーを閉じる",
+    "downloadPremium": "Premiumでダウンロード",
+    "filters": "絞り込み",
+    "filtersTitle": "リストを絞り込む",
+    "speakerLabel": "講師",
+    "allSpeakers": "すべての講師",
+    "yearLabel": "年",
+    "allYears": "すべての年",
+    "editionLabel": "開催回",
+    "allEditions": "すべての開催回",
+    "dayLabel": "日",
+    "allDays": "すべての日",
+    "dayChip(n)": "{n}日目",
+    "clearFilters": "すべて解除",
+    "showResults": "表示",
+    "dayMessage": "{day}日目、メッセージ{n}",
+    "minutes": "{n}分",
+    "hoursMinutes": "{h}時間{m}分",
+    "left": "残り{time}",
+    "fresh": "新着",
+    "nowPlaying": "再生中",
+    "resume": "再開",
+    "editions": "開催回",
+    "allOfCategory": "すべてのメッセージ",
+    "backToShelves": "{name}のセクションに戻る",
+    "shelvesCount(plural, param=n)": {
+      "other": "{n}セクション"
+    },
+    "editionsCount(plural, param=n)": {
+      "other": "{n}回の開催"
+    },
+    "allOfShelves(plural, param=n)": {
+      "other": "{name}のメッセージ{n}件をすべて見る"
+    },
+    "outsideEdition(plural, param=n)": {
+      "other": "この開催回以外に、あと{n}件のメッセージ"
+    },
+    "batchDownload(plural, param=n)": {
+      "other": "{n}件のメッセージをダウンロード"
+    },
+    "batchRest(plural, param=n)": {
+      "other": "未保存の{n}件のメッセージをダウンロード"
+    },
+    "batchTitle": "スマホに保存しますか?",
+    "batchText(plural, param=n)": {
+      "other": "{n}件のメッセージ、{size}。ネットワークなしで聴けます。Wi-Fiがおすすめです。順番にダウンロードされます。"
+    },
+    "batchConfirm": "ダウンロード",
+    "batchProgress(plural, param=total)": {
+      "other": "ダウンロード中: {total}件中{done}件"
+    },
+    "batchStop": "止める",
+    "batchKept(plural, param=n)": {
+      "other": "{n}件のメッセージがスマホにあります"
+    },
+    "batchRemove": "削除",
+    "batchShort": "ダウンロード",
+    "batchShortProgress": "{done} / {total}",
+    "batchOffline": "オフライン",
+    "batchBusy": "別のダウンロードが進行中です",
+    "batchRemoveTitle": "これらのメッセージをスマホから削除しますか?",
+    "batchRemoveText(plural, param=n)": {
+      "other": "{n}件のメッセージは、ネットワークなしでは再生できなくなります。もう一度ダウンロードできます。"
+    },
+    "sizeMb": "{n} MB",
+    "sizeGb": "{n} GB",
+    "daysCount(plural, param=n)": {
+      "other": "{n}日"
+    },
+    "andOthers(plural, param=n)": {
+      "other": "{name}ほか{n}人"
+    },
+    "showCount(plural, param=n)": {
+      "other": "メッセージ{n}件を表示"
+    },
+    "searchOpen": "検索",
+    "searchClose": "検索を閉じる",
+    "dayAll": "すべて",
+    "previousMessage": "前のメッセージ",
+    "nextMessage": "次のメッセージ",
+    "upNext": "次に再生",
+    "continuous": "連続再生",
+    "sleepTimer": "スリープタイマー",
+    "sleepIn": "{n}分後",
+    "sleepInHour": "1時間後",
+    "sleepAtEnd": "このメッセージの終わり",
+    "sleepOff": "タイマーをオフにする",
+    "sleepUntil": "{time}に停止",
+    "sleepAfterThis": "メッセージの終わりで停止",
+    "nextUnavailable": "ネットワークがないと、続きは再生できません。"
+  },
+  "meditation": {
+    "title": "今日の黙想",
+    "history": "私の黙想",
+    "questions": [
+      "この箇所は、神について何を語っているだろう?",
+      "約束、命令、離れるべき罪はある?",
+      "今日、心にとどめること"
+    ],
+    "answerHint": "あなたの答え(任意)",
+    "finish": "黙想を終える",
+    "done": "黙想完了 · {time}",
+    "doneShort": "完了",
+    "undo": "元に戻す",
+    "counted": "報告に追加しました",
+    "kept": "黙想を保存しました",
+    "undone": "報告から外しました",
+    "empty": "あなたの黙想がここに表示されます。",
+    "openInBible": "聖書で開く"
+  },
+  "memorize": {
+    "title": "暗唱",
+    "subtitle": "御言葉を心にたくわえよう",
+    "toReview": "復習する",
+    "learning": "学習中",
+    "known": "暗記済み",
+    "reviewCount(plural, param=n)": {
+      "other": "{n}節を復習する"
+    },
+    "nothingDue": "今日復習するものはありません。",
+    "nextOn": "次の復習: {date}。",
+    "tomorrow": "明日",
+    "reminder": "復習のリマインダー",
+    "reminderAt": "リマインダーの時刻",
+    "myVerses": "私の節",
+    "howToAdd": "追加するには、聖書で節をタップして、バーの脳のアイコンをタップしてね。",
+    "empty": "暗唱する節がまだありません。",
+    "openBible": "聖書を開く",
+    "late": "遅れ",
+    "today": "今日",
+    "dueIn(plural, param=n)": {
+      "other": "{n}日後"
+    },
+    "stages(map)": {
+      "fresh": "新規",
+      "learning": "学習中",
+      "known": "暗記済み"
+    },
+    "stats": "{stage} · {lapses}回忘れた",
+    "reviewNow": "今すぐ復習",
+    "remove": "削除",
+    "removeTitle": "この節を削除しますか?",
+    "removeText": "進み具合は消去されます。",
+    "removed": "節を削除しました",
+    "progress": "{done} / {total}",
+    "show": "節を表示",
+    "hints(map)": {
+      "full": "本文",
+      "gaps": "穴埋め",
+      "initials": "頭文字",
+      "none": "なし"
+    },
+    "recite": "節を唱えてから、確認しよう。",
+    "grades(map)": {
+      "again": "もう一度",
+      "hard": "難しい",
+      "good": "できた",
+      "easy": "簡単"
+    },
+    "now": "すぐに",
+    "later(plural, param=n)": {
+      "other": "{n}日"
+    },
+    "doneTitle": "復習完了!",
+    "doneText(plural, param=n)": {
+      "other": "{n}節を復習しました。御言葉があなたのうちに豊かに宿りますように!"
+    },
+    "back": "戻る",
+    "reminderTitle": "復習する節があります",
+    "reminderBody(plural, param=n)": {
+      "other": "今日は{n}節があなたを待っています。"
+    },
+    "reminderChannel": "暗唱",
+    "homeTitle": "復習する節",
+    "homeText(plural, param=n)": {
+      "other": "{n}節が待っています"
+    },
+    "menu": "節を暗唱する",
+    "memorize": "暗唱",
+    "added": "暗唱する節に追加しました",
+    "already": "この箇所はすでにあなたの節にあります"
+  },
+  "souls": {
+    "title": "魂のフォロー",
+    "subtitle": "「たましいを勝ち取る者は知恵がある。」箴言 11:30",
+    "search": "人を検索…",
+    "people": "人",
+    "received": "イエスを受け入れた",
+    "toContact": "連絡する人",
+    "all": "すべて",
+    "stages(map)": {
+      "met": "出会った",
+      "interested": "関心がある",
+      "received": "イエスを受け入れた",
+      "followUp": "育成中",
+      "church": "教会に来ている",
+      "baptized": "洗礼を受けた"
+    },
+    "contactSection": "もう一度連絡する人",
+    "everyone": "みんな",
+    "contactToday": "今日連絡する",
+    "contactLate(plural, param=n)": {
+      "other": "{n}日遅れ"
+    },
+    "contactOn": "次の連絡: {date}",
+    "empty": "福音を伝えた人をここに書き留めよう。その人のために祈り、教会に来るまで寄り添おう。",
+    "none": "該当する人はいません。",
+    "add": "追加",
+    "addTitle": "新しい人",
+    "editTitle": "編集",
+    "name": "名前",
+    "nameRequired": "名前を入力してね。",
+    "phone": "電話番号",
+    "place": "出会った場所",
+    "metOn": "出会った日",
+    "stage": "いまの状態は?",
+    "firstNote": "メモ(任意)",
+    "noteHint": "話したこと、祈りの課題…",
+    "save": "保存",
+    "saved": "保存しました",
+    "call": "電話",
+    "whatsApp": "WhatsApp",
+    "sms": "SMS",
+    "edit": "編集",
+    "delete": "削除",
+    "deleteTitle": "{name}さんを削除しますか?",
+    "deleteText": "メモも消去されます。",
+    "deleted": "削除しました",
+    "nextContact": "次の連絡",
+    "plan": "リマインダーを設定",
+    "change": "日付を変更",
+    "clear": "リマインダーを削除",
+    "noContact": "リマインダーは設定されていません",
+    "metAt": "{date}に出会った",
+    "notes": "メモ",
+    "addNote": "メモを追加",
+    "noNotes": "まだメモがありません。",
+    "deleteNote": "メモを削除",
+    "export": "エクスポート(スプレッドシート)",
+    "csv": {
+      "name": "名前",
+      "phone": "電話番号",
+      "place": "場所",
+      "metOn": "出会った日",
+      "stage": "状態",
+      "next": "次の連絡",
+      "notes": "メモ"
+    },
+    "lock": "{method}でロック",
+    "lockedTitle": "魂のフォローはロックされています",
+    "unlock": "ロック解除",
+    "unlockReason": "魂のフォローを開く",
+    "privacy": "この情報はあなたのアカウントに、あなただけのために保管されます。霊的リーダーも含め、だれにも見えません。",
+    "reminderTitle": "魂のフォロー",
+    "reminderBody(plural, param=n)": {
+      "other": "今日連絡する人が{n}人います。"
+    },
+    "reminderChannel": "魂のフォロー",
+    "moreSubtitle": "福音を伝えている人たち",
+    "prayToday": "今日祈る人",
+    "prayerReminder": "毎朝リマインドする",
+    "prayerReminderAt": "祈りのリマインダーの時刻",
+    "prayerTitle": "ひとりの魂のために祈る",
+    "prayerBody": "今日の人のために、少し祈る時間を持とう。",
+    "prayerChannel": "魂のための祈り"
+  },
+  "finances": {
+    "reminderTitle": "家計のふり返り",
+    "reminderBody": "月末です。2分だけ取って、神の前で今月をふり返ろう。",
+    "reminderChannel": "毎月の家計ふり返り",
+    "title": "わたしの家計",
+    "moreSubtitle": "十分の一献金、予算、貯金、借金",
+    "stepOf": "ステップ {n} / {total}",
+    "next": "次へ",
+    "commit": "決心する",
+    "committed": "決心を保存しました。神があなたを強めてくださいますように!",
+    "stepGive": "神にささげる",
+    "giveIntro": "すべての収入から、神のものを神にお返しします。",
+    "tithe": "十分の一献金をささげる",
+    "titheHint": "すべての収入の10%",
+    "offering": "献金も加える",
+    "offeringHint": "十分の一献金に加えて、神が心に示されるとおりに",
+    "verseGive": "「十分の一全部をわたしの倉に携えてきなさい。……これをもってわたしを試みなさいと、万軍の主は言われる。」",
+    "verseGiveRef": "マラキ書 3:10",
+    "stepSave": "貯金",
+    "saveIntro": "収入のたびに、その一部を取り分けます。",
+    "hasSavings": "すでに貯金がある",
+    "savingsStart": "現在の貯金額",
+    "savingsTarget": "収入のうち貯金する割合",
+    "noTarget": "まだ決めない",
+    "verseSave": "「知恵ある者の住まいには尊い宝があり、愚かな者はこれを飲みつくす。」",
+    "verseSaveRef": "箴言 21:20",
+    "stepDebts": "借金",
+    "debtsIntro": "借金から抜け出します。一つずつ、小さいものから。",
+    "inDebt": "今、借金がある",
+    "verseDebts": "「互に愛し合うことの外は、何人にも借りがあってはならない。」",
+    "verseDebtsRef": "ローマ人への手紙 13:8",
+    "stepBudget": "予算と通貨",
+    "budgetIntro": "毎月、使う予定を封筒ごとに計画します。",
+    "budget": "毎月予算を立てる",
+    "currency": "通貨",
+    "currencyHint": "最初の金額を記録すると、もう変更できません。",
+    "invalidAmount": "正しい金額を入力してね。",
+    "envelopes": {
+      "housing": "住居",
+      "food": "食費",
+      "transport": "交通",
+      "health": "健康",
+      "family": "家族",
+      "education": "教育",
+      "other": "その他",
+      "utilities": "公共料金",
+      "leisure": "お出かけ"
+    },
+    "percent": "{n}%",
+    "income": "収入",
+    "titheDue": "今月の十分の一献金",
+    "titheAhead": "十分の一献金: 先払い済み",
+    "titheGiven": "ささげた十分の一献金",
+    "offeringGiven": "献金",
+    "faithful": "十分の一献金に忠実",
+    "left": "残り {amount}",
+    "over": "{amount} 超過",
+    "plannedTitle": "「{name}」の予定",
+    "plannedLabel": "今月の予定額",
+    "addEnvelope": "封筒を追加",
+    "envelopeName": "封筒の名前",
+    "savingsTitle": "貯金",
+    "savedThisMonth": "今月の収入の{percent}",
+    "savingsGoal": "目標: {percent}",
+    "savingsBalance": "貯金の合計",
+    "entriesTitle": "記録",
+    "noEntries": "今月の記録はありません。+ をタップして、収入、十分の一献金、支出を記録しよう。",
+    "addEntry": "記録する",
+    "editEntry": "記録を編集",
+    "amount": "金額",
+    "day": "日",
+    "envelope": "封筒",
+    "note": "メモ(任意)",
+    "deleteEntry": "削除",
+    "deleteConfirm": "この記録を削除しますか?",
+    "deleted": "記録を削除しました",
+    "added": "記録しました!",
+    "hide": "金額を隠す",
+    "show": "金額を表示",
+    "lock": "{method}でロック",
+    "lockedTitle": "家計はロックされています",
+    "unlock": "ロック解除",
+    "unlockReason": "家計を開く",
+    "reminder": "月末ふり返りのリマインダー",
+    "commitments": "わたしの決心",
+    "previousMonth": "前の月",
+    "nextMonth": "次の月",
+    "noEnvelope": "まず封筒を追加してね。",
+    "kinds": {
+      "income": "収入",
+      "tithe": "十分の一献金",
+      "offering": "献金",
+      "expense": "支出",
+      "saving": "貯金",
+      "withdrawal": "引き出し"
+    },
+    "debtsTitle": "借金",
+    "debtsLeft": "返済残高",
+    "nextDebt": "次に返すもの: {name}",
+    "noDebts": "借金の記録はありません。神があなたを自由に守ってくださいますように!",
+    "addDebt": "借金を追加",
+    "editDebt": "借金を編集",
+    "creditor": "借りた相手",
+    "debtAmount": "借りた金額",
+    "startedOn": "開始日",
+    "dueOn": "返済期限",
+    "noDueOn": "期限なし",
+    "debtNote": "メモ(任意)",
+    "deleteDebt": "借金を削除",
+    "deleteDebtConfirm": "この借金と返済記録を削除しますか?",
+    "debtSaved": "借金を保存しました",
+    "pay": "返済を記録",
+    "payTitle": "{name}への返済",
+    "payLabel": "返済額",
+    "paid": "{amount}のうち{paid}を返済",
+    "debtLeft": "残り {amount}",
+    "dueBy": "{date}まで",
+    "closedDebts": "完済({n})",
+    "debtClosed": "完済しました!神に栄光 🎉",
+    "tooLarge": "返済残高より多い金額です。",
+    "stepsTitle": "借金から抜け出す6つのステップ",
+    "stepsDone(plural, param=n)": {
+      "other": "6ステップ中{n}"
+    },
+    "debtSteps": {
+      "list": "すべての借金を書き出す",
+      "pray": "一つひとつのために祈る",
+      "repent": "そこに至った原因を悔い改める",
+      "means": "返済の手段のために祈る",
+      "plan": "返済の計画を立てる",
+      "repay": "借金を一つずつ返す"
+    },
+    "flowTitle": "お金の出入り",
+    "flowIn": "入",
+    "flowOut": "出",
+    "flowGiven": "神にささげた",
+    "flowSpent": "使った",
+    "flowSaved": "取り分けた",
+    "flowBalance": "今月の残り",
+    "flowOver": "今月は入ったより出たほうが多くなりました。",
+    "flowPlanned": "予定 {amount} のうち",
+    "flowPlanHint": "計画は金額を取り分けますが、何も記録しません。「今月のわたしの計画」の行をタップして、ささげた、使った、貯めた金額を記録しよう。",
+    "flowTrend": "最近の月",
+    "flowColumn": "{month}: 入 {incoming}、出 {outgoing}",
+    "titheDoneTitle": "十分の一献金をすべてささげました!",
+    "amen": "アーメン",
+    "report": {
+      "title": "{month}のまとめ",
+      "textTitle": "わたしの家計のまとめ · {month}",
+      "line": "{label}: {value}",
+      "given": "神にささげた",
+      "faithful": "十分の一献金に忠実",
+      "offering": "献金",
+      "savings": "貯金",
+      "debts": "借金",
+      "budget": "予算を守った",
+      "yes": "はい",
+      "no": "いいえ",
+      "noIncome": "収入なし",
+      "noBudget": "予算なし",
+      "savedYes": "はい({percent})",
+      "debtsDown": "減っている",
+      "debtsSame": "今月は返済なし",
+      "noDebt": "借金なし",
+      "income": "収入",
+      "tithe": "十分の一献金",
+      "saved": "貯金",
+      "withAmounts": "金額を含める",
+      "withAmountsHint": "オフのときは、パーセントとはい/いいえだけが共有されます。",
+      "share": "共有",
+      "asImage": "画像で",
+      "asText": "テキストで",
+      "brand": "CMFI Connect · わたしの家計",
+      "closed(plural, param=n)": {
+        "other": "{n}件完済"
+      }
+    },
+    "seeReport": "今月のまとめを見る",
+    "wisdom": {
+      "title": "お金の知恵",
+      "intro": "聖書と偉大な著者たちから学んだ確かな原則を、わたしたちの言葉で。忠実にささげ、貯め、借金から抜け出し、よく管理するために。",
+      "today": "今日の原則",
+      "todayLine": "今日: {title}",
+      "themes": {
+        "all": "すべて",
+        "heart": "心",
+        "give": "ささげる",
+        "save": "貯める",
+        "spend": "使う",
+        "debt": "借金"
+      },
+      "inspiredBy": "{author}にならって",
+      "inApp": "アプリでは",
+      "source": "聖句: 口語訳聖書",
+      "titles": [
+        "すべては神のもの",
+        "まず神",
+        "喜んでささげる",
+        "神の次にすぐ取り分ける",
+        "思わぬ出費へのクッション",
+        "小さな金額が積み重なる",
+        "すべてのお金に役割を",
+        "収入より低い生活を",
+        "新しい借金をしない",
+        "雪だるま式",
+        "満ち足りる心",
+        "稼ぎ、貯め、ささげる"
+      ],
+      "texts": [
+        "お金はあなたのものではなく、あなたが管理するものです。得たものは神から託されたもので、一つひとつの支出は神の名によってなされる決断です。心を込めて管理すること自体が、すでに礼拝です。",
+        "収入が入った日には、家賃や買い物より先に、まず十分の一献金を取り分けよう。最初にささげるものは、だれに信頼しているかを表します。残りからささげようとすると、たいてい足りなくなります。",
+        "神は金額より心をご覧になります。アメリカの実業家R・G・ルトゥルノーは、ついに収入の90%をささげるようになりました。神のシャベルは自分のものより大きい、と好んで言っていたそうです。種をまくように、惜しみなくささげよう。",
+        "『バビロンの大富豪』の第一の秘訣は、稼いだものの一部を自分のもとに残すこと。神の次に、使う前に、毎回の収入から決まった割合を取り分けよう。残ったものは使われ、取り分けたものは増えていきます。",
+        "故障、病気、葬儀。思わぬ出来事は必ずやって来ます。少しずつ、1か月分の生活費、そして3か月分を取り分けよう。このクッションがあれば、思わぬ出来事が借金に変わることはもうありません。",
+        "「小さな出費に用心せよ。小さな水漏れが大きな船を沈める」とベンジャミン・フランクリンは書きました。毎日のコーヒー、使っていないサブスク… 逆に、毎週取り分ける小さな額。どちらも積み重なります。",
+        "月が始まる前に、すべてのお金に役割を与えよう。十分の一献金、貯金、住居、食費… 目的のないお金がなくなるまで。予算は牢獄ではなく、冷静な頭で前もって下す決断です。",
+        "裕福な人の多くは、思ったより質素に暮らしています。長い間、稼ぐより少なく使い、人に見せようとしません。生活水準を他人に合わせず、自分が受けたものに合わせよう。",
+        "借りる者は貸す者のために働きます。まずは借金を増やさないことから。新しいローンも、後払いの買い物もなし。穴から出るのに、さらに深く掘る人はいません。",
+        "借金を小さい順に書き出そう。すべてに最低額を払い、残りは全部いちばん小さいものに。それを完済したら、払っていた額を次の借金に加えよう。雪だるまは大きくなり、一つの勝利が次の勝利を励まします。",
+        "満ち足りるとは、すべてを持つことではなく、神が今日くださるものに平安を持つことです。ジェレマイア・バローズはそれを「まれな宝石」と呼びました。幸せを約束する買い物から解放し、幸せを奪う借金から守ってくれます。",
+        "ジョン・ウェスレーはお金の使い方を三つのルールにまとめました。正直に、できるだけ稼ぎなさい。無駄なく、できるだけ貯めなさい。できるだけ与えなさい。勤勉な働きが、ほかの二つを支えます。"
+      ],
+      "practices": [
+        "すべての出入りを記録しよう。それが管理人としてのあなたの報告です。",
+        "収入を記録するとすぐに、十分の一献金の額が表示されます。何よりも先にささげよう。",
+        "献金も記録しよう。月のまとめに反映されます。",
+        "「わたしの決心」で貯金の目標を決め、取り分けた額は「貯金」として記録しよう。",
+        "このクッションを最初の貯金にして、本当の緊急時だけ使おう(「引き出し」)。",
+        "「お金の出入り」の「使った」を見てみよう。小さな行が大きな額になります。",
+        "月の初めに、各封筒に金額を決めよう。翌月もそれが引き継がれます。",
+        "「今月の残り」をゼロより上に保とう。",
+        "「借金」で、6つのステップの最初「すべての借金を書き出す」にチェックを入れよう。",
+        "「借金」ではいちばん小さいものが先。返済のたびに記録しよう。",
+        "どの封筒にも入らない買い物の前は、一日待って祈ろう。",
+        "毎月まとめを開こう。ささげる、貯める、使うが一つのページで見られます。"
+      ],
+      "verses": [
+        "「地と、それに満ちるもの、世界と、そのうちに住む者とは主のものである。」",
+        "「あなたの財産と、すべての産物の初物とをもって主をあがめよ。……」",
+        "「各自は惜しむ心からでなく、また、しいられてでもなく、自ら心で決めたとおりにすべきである。神は喜んで施す人を愛して下さるのである。」",
+        "「知恵ある者の住まいには尊い宝があり、愚かな者はこれを飲みつくす。」",
+        "「ありは力のない種類だが、その食物を夏のうちに備える。……」",
+        "「急いで得た富は減る、少しずつたくわえる者はそれを増すことができる。」",
+        "「あなたがたのうちで、だれかが邸宅を建てようと思うなら、それを仕上げるのに足りるだけの金を持っているかどうかを見るために、まず、すわってその費用を計算しないだろうか。」",
+        "「それから人々にむかって言われた、『あらゆる貪欲に対してよくよく警戒しなさい。たといたくさんの物を持っていても、人のいのちは、持ち物にはよらないのである』。」",
+        "「富める者は貧しい者を治め、借りる者は貸す人の奴隷となる。」",
+        "「悪しき者は物を借りて返さない、しかし正しい者は寛大であって施す。」",
+        "「しかし、信心があって足ることを知るのは、大きな利得である。」",
+        "「手を動かすことを怠る者は貧しくなり、勤め働く者の手は富を得る。」"
+      ],
+      "refs": [
+        "詩篇 24:1",
+        "箴言 3:9",
+        "コリント人への第二の手紙 9:7",
+        "箴言 21:20",
+        "箴言 30:25",
+        "箴言 13:11",
+        "ルカによる福音書 14:28",
+        "ルカによる福音書 12:15",
+        "箴言 22:7",
+        "詩篇 37:21",
+        "テモテへの第一の手紙 6:6",
+        "箴言 10:4"
+      ]
+    },
+    "categories": {
+      "housing": "住居",
+      "food": "食費",
+      "transport": "交通",
+      "utilities": "公共料金",
+      "health": "健康",
+      "education": "教育と子ども",
+      "family": "家族と支援",
+      "clothing": "衣服",
+      "leisure": "お出かけと娯楽",
+      "other": "その他"
+    },
+    "plan": {
+      "title": "今月のわたしの計画",
+      "noIncome": "収入を記録しよう。計画が自動で埋まります。",
+      "fixed": "固定",
+      "toGive": "ささげる額: {amount}",
+      "given": "ささげた",
+      "carried": "うち {amount} は繰り越し",
+      "toSave": "取り分ける額: {amount}",
+      "saved": "取り分けた",
+      "choosePercent": "割合を選ぶ",
+      "nothingPlanned": "今月の予定はありません",
+      "paid": "支払済み",
+      "unassigned": "未配分",
+      "overIncome": "収入より{amount}多く計画しています。",
+      "advised": "おすすめの計画",
+      "aboveBenchmark": "目安を超えています",
+      "titheToGive": "今月ささげる額",
+      "planned": "予定",
+      "spent": "使った",
+      "left": "残り",
+      "note": "{amount}を記録",
+      "noteAmount": "金額を記録",
+      "editEnvelope": "封筒を編集",
+      "changePercent": "割合を変更",
+      "changeMonth": "今月の金額を変更",
+      "backToAuto": "自動の金額に戻す",
+      "adjustedHint": "今月だけ金額を変更しました",
+      "autoHint": "今月の収入の{percent}",
+      "fixedHint": "毎月決まった金額",
+      "manualHint": "毎月、手動で計画",
+      "titheHint": "いつも収入の10分の1",
+      "offeringTitle": "あなたの献金",
+      "savingTitle": "あなたの貯金",
+      "percentLabel": "収入に対する割合",
+      "percentWorth": "今月は{amount}",
+      "percentFromGoal": "報告の「献金」の目標からの提案",
+      "percentInvalid": "0から100の間。",
+      "percentSaved": "割合を保存しました",
+      "monthSaved": "今月の金額を保存しました"
+    },
+    "envelopeForm": {
+      "menu": "「{name}」のオプション",
+      "edit": "編集",
+      "remove": "削除",
+      "addTitle": "新しい封筒",
+      "editTitle": "封筒を編集",
+      "nameRequired": "封筒に名前をつけてね。",
+      "category": "カテゴリー",
+      "suggested": "名前からの提案",
+      "share": "毎月の予定",
+      "sharePercent": "収入の%",
+      "shareFixed": "固定額",
+      "shareManual": "手動",
+      "percentInvalid": "1から100の間。",
+      "amountLabel": "毎月の金額",
+      "manualHint": "予定額は毎月自分で入力します。",
+      "noIncomeWorth": "金額は毎月の収入に合わせて変わります。",
+      "archive": "封筒を削除",
+      "archiveConfirm": "「{name}」を削除しますか?",
+      "archiveText": "すでに記録した支出はそれぞれの月に残ります。今後は表示されません。",
+      "archived": "封筒を削除しました",
+      "saved": "封筒を保存しました",
+      "pastHint": "過去の月は、その月の計画をそのまま残します。"
+    },
+    "advice": {
+      "benchmarkMax": "目安: 収入の{percent}まで。",
+      "benchmarkRange": "目安: 収入の{low}〜{high}。",
+      "benchmarkWants": "目安: 欲しいもの全体(お出かけ、衣服)で{percent}まで。",
+      "benchmarkFood": "収入の10〜15%が多く、収入が少ないともっと多くなります。",
+      "sourceRamsey": "出典: Ramsey Solutions。",
+      "sourceHousing": "出典: Ramsey Solutions。30%を超えると、その世帯は「住居費負担過重」とされます(HUD基準、アメリカ)。",
+      "sourceWants": "出典: E・ウォーレンとA・ウォーレン・ティアギの50/30/20ルール、『All Your Worth』(2005年)。",
+      "sourceFood": "一般的な目安で、特定の出典はありません。",
+      "disclaimer": "これらは主に北米の著者による目安です。あなたの状況に合わせて調整しよう。",
+      "give": "ささげる",
+      "save": "貯める",
+      "live": "暮らす",
+      "benchmark": "目安 {percent}",
+      "needsWants": "暮らしに: 必要なものに{needs}、欲しいもの(お出かけ、衣服)に{wants}。",
+      "rule503020": "50/30/20の目安: 必要なものに50%、欲しいものに30%、貯金に20%。",
+      "rule101080": "10 · 10 · 80の目安: 10%をささげ、10%を貯め、80%で暮らす。",
+      "saveMore": "貯金の計画が{percent}未満です。小さな一歩でも意味があります。",
+      "understand": "目安について知る",
+      "offerTitle": "あなたの収入に合ったおすすめの計画は?",
+      "offerText": "定評ある目安に沿って、収入を封筒に振り分けます。適用する前に好きなように変更できます。",
+      "offerSee": "おすすめの計画を見る",
+      "offerLater": "あとで",
+      "advisedIntro": "今月の収入全体を振り分ける一つの方法です。好きなように変更してから適用しよう。",
+      "total": "合計",
+      "over100": "合計が100%を超えています。{percent}減らしてね。",
+      "apply": "適用",
+      "applied": "計画を適用しました",
+      "needIncome": "おすすめの計画は今月の収入を振り分けます。まず収入を記録してね。",
+      "noteIncome": "収入を記録",
+      "fixedKept": "固定額を維持: {amount}",
+      "percentFor": "割合: {name}"
+    },
+    "categoryWords": {
+      "housing": [
+        "家賃",
+        "家",
+        "住居",
+        "住宅",
+        "賃貸",
+        "アパート",
+        "マンション",
+        "ローン"
+      ],
+      "food": [
+        "食費",
+        "食料",
+        "食品",
+        "買い物",
+        "食事",
+        "スーパー",
+        "市場"
+      ],
+      "transport": [
+        "交通",
+        "タクシー",
+        "燃料",
+        "ガソリン",
+        "運賃",
+        "車",
+        "電車",
+        "バス",
+        "通勤"
+      ],
+      "utilities": [
+        "料金",
+        "請求",
+        "電気",
+        "水道",
+        "電話",
+        "携帯",
+        "インターネット",
+        "ガス",
+        "光熱費"
+      ],
+      "health": [
+        "健康",
+        "薬",
+        "病院",
+        "薬局",
+        "医者",
+        "医療"
+      ],
+      "education": [
+        "学校",
+        "学費",
+        "教育",
+        "子ども",
+        "子供",
+        "本",
+        "研修",
+        "勉強"
+      ],
+      "family": [
+        "家族",
+        "両親",
+        "親戚",
+        "仕送り",
+        "支援"
+      ],
+      "clothing": [
+        "服",
+        "衣服",
+        "衣類",
+        "靴"
+      ],
+      "leisure": [
+        "お出かけ",
+        "娯楽",
+        "レジャー",
+        "外食",
+        "レストラン",
+        "映画",
+        "旅行",
+        "休暇"
+      ]
+    },
+    "export": {
+      "title": "PDFで書き出す",
+      "tileText": "週、月、年",
+      "screenTitle": "収支を書き出す",
+      "week": "週",
+      "month": "月",
+      "year": "年",
+      "previous": "前の期間",
+      "next": "次の期間",
+      "amountsHint": "PDFには常に金額が含まれます。あなた自身の書類だからです。",
+      "missing": "この期間のうち1か月分を読み込めませんでした。接続があるときにもう一度試してね。",
+      "empty": "この期間の記録はありません。",
+      "entriesCount(plural, param=n)": {
+        "other": "{n}件"
+      },
+      "doc": {
+        "title": "収支報告",
+        "summary": "まとめ",
+        "ztf": "ZTFシート · 家計",
+        "plan": "計画と実際",
+        "byEnvelope": "封筒ごとの支出",
+        "savingsDebts": "貯金と借金",
+        "debtsRepaid": "期間中の返済額",
+        "byMonth": "月ごと",
+        "monthColumn": "月",
+        "total": "合計",
+        "kind": "種類",
+        "detail": "詳細"
+      }
+    }
+  },
+  "fasts": {
+    "title": "私の断食",
+    "intro": "神のために自分を聖別しよう。断食の種類と、何のために断食するかを選んでね。守った日は報告に数えられます。",
+    "moreSubtitle": "完全断食か部分断食、毎日数えます",
+    "kind": "あなたの断食",
+    "kinds(map)": {
+      "full": "完全断食",
+      "partial": "部分断食"
+    },
+    "kindTexts(map)": {
+      "full": "いまから、昼も夜も24時間。",
+      "partial": "毎日、選んだ時刻まで。そのあと断食を終えます。"
+    },
+    "length": "期間",
+    "days(plural, param=n)": {
+      "other": "{n}日"
+    },
+    "endEachDay": "毎日の断食の終了時刻",
+    "topics": "断食する目的",
+    "topicHint": "祈りの課題…",
+    "addTopic": "課題を追加",
+    "removeTopic": "課題を削除",
+    "history": "最近の断食",
+    "kept": "{days}日中{kept}日",
+    "start": "断食を始める",
+    "until": "{date}まで",
+    "hoursLeft": "{h}時間{m}分",
+    "minutesLeft": "{m}分",
+    "dayOf": "{total}日中{day}日目",
+    "dayEnds": "この日は{time}に終わります",
+    "stop": "断食を終える",
+    "stopTitle": "断食を終えますか?",
+    "stopText": "すでに守った日はそのまま数えられます。途中の日は数えられません。",
+    "counted(plural, param=n)": {
+      "other": "報告に断食{n}日分を数えました"
+    },
+    "reportNote": "守った日ごとに、報告の「{item}」に1が加わります。",
+    "items(map)": {
+      "full": "完全断食",
+      "partial": "部分断食"
+    },
+    "dayTitle": "断食{day}日目を終えました",
+    "dayBody": "報告に数えられます。がんばって、続けよう!",
+    "endTitle": "断食が終わりました",
+    "endBody": "主があなたの祈りに答えてくださいますように。",
+    "channel": "私の断食",
+    "homeTitle": "断食 · {total}日中{day}日目",
+    "homeText": "この日は{time}に終わります"
+  },
+  "received": {
+    "title": "受け取った報告",
+    "subtitle": "弟子たちがアプリで送ってきたもの",
+    "unreadCount(plural, param=n)": {
+      "other": "新着{n}件"
+    },
+    "empty": "まだ受け取った報告はありません。弟子がアプリで送ると、ここに届きます。",
+    "day": "{date}",
+    "period": "{from}から{to}まで",
+    "unread": "新着",
+    "yourReply": "あなたの返信: 「{text}」",
+    "open": "見る",
+    "encourage": "励ます",
+    "editReply": "編集",
+    "encourageTitle": "{name}さんへのひとこと",
+    "suggestions": [
+      "忠実だね、その調子で!",
+      "あなたのために祈っています。",
+      "神があなたを強めてくださいますように!",
+      "よく続けているね。"
+    ],
+    "hint": "励ましの言葉を書いてね…",
+    "send": "送る",
+    "sent": "{name}さんにあなたの言葉が届きました"
+  },
+  "update": {
+    "requiredTitle": "アップデートが必要です",
+    "requiredText": "このバージョンのアプリは、もうサポートされていません。続けるには新しいバージョンをインストールしてね。",
+    "availableTitle": "新しいバージョンがあります",
+    "availableText": "バージョン{version}の準備ができました。改善と修正が入っています。",
+    "update": "アップデート",
+    "later": "あとで",
+    "versions": "現在: {installed} · 新: {target}",
+    "downloading": "アップデートをダウンロード中…",
+    "readyTitle": "アップデートの準備ができました",
+    "readyText": "アプリを再起動してインストールしてね。そのままでも、アプリを閉じたときにインストールされます。",
+    "restart": "再起動",
+    "failed": "ストアを開けませんでした。あとでもう一度試してね。",
+    "moreButton": "バージョン{version}にアップデート"
+  },
+  "journey": {
+    "title": "私の歩み",
+    "subtitle": "歩みの節目。あなただけに見えます",
+    "count": "{n}/{total}",
+    "reachedOn": "{date}に達成",
+    "toReach": "これから",
+    "newStep": "新しい節目",
+    "see": "歩みを見る",
+    "go": "続ける",
+    "groups": {
+      "faithfulness": "忠実さ",
+      "prayer": "祈り",
+      "word": "御言葉",
+      "souls": "魂",
+      "together": "ともに"
+    },
+    "steps": {
+      "firstReport": {
+        "title": "最初の一歩",
+        "text": "最初の報告を保存しよう。"
+      },
+      "streak7": {
+        "title": "忠実な1週間",
+        "text": "7日連続で報告を書く。"
+      },
+      "streak30": {
+        "title": "神とともに1か月",
+        "text": "30日連続で報告を書く。"
+      },
+      "streak100": {
+        "title": "100日",
+        "text": "100日連続で報告を書く。"
+      },
+      "streak365": {
+        "title": "まる1年",
+        "text": "365日連続で報告を書く。"
+      },
+      "fullDay": {
+        "title": "4つのステップ",
+        "text": "その日の4つのステップをすべて行う。"
+      },
+      "sevenFullDays": {
+        "title": "完全な7日間",
+        "text": "その日の4つのステップを7回行う。"
+      },
+      "fourRetreats": {
+        "title": "祈りの一日",
+        "text": "同じ日に4回のリトリートを行う。"
+      },
+      "planDone": {
+        "title": "プラン完了",
+        "text": "聖書通読プランを終える。"
+      },
+      "lyricsShared": {
+        "title": "分かち合った歌",
+        "text": "賛美歌の歌詞を共有する。"
+      },
+      "firstSoul": {
+        "title": "種をまく人",
+        "text": "最初の魂をフォローする。"
+      },
+      "tenSouls": {
+        "title": "10人の魂をフォロー",
+        "text": "魂のフォローで10人に寄り添う。"
+      },
+      "soulBaptized": {
+        "title": "洗礼を受けた魂",
+        "text": "フォローしている人が洗礼に至る。"
+      },
+      "firstSending": {
+        "title": "報告する人",
+        "text": "アプリでリーダーに報告を送る。"
+      },
+      "firstEncouragement": {
+        "title": "励ます人",
+        "text": "弟子に励ましの言葉を送る。"
+      }
+    },
+    "daily": {
+      "title": "今日の4つのステップ",
+      "progress": "4つ中{n}つ",
+      "report": "報告を記入する",
+      "prayer": "祈りのリトリートを行う",
+      "word": "聖書を1章読む",
+      "wordPlan": "プランの章を読む",
+      "meditation": "御言葉を黙想する",
+      "allDone": "4つのステップをすべて終えました。神とともに、よい一日を!",
+      "done": "完了"
+    },
+    "grace": {
+      "day": "恵みの日",
+      "used": "恵みの日 {day}: 連続記録は続いています。",
+      "title": "恵みの日",
+      "text": "{day}は記入しませんでしたが、連続記録は続きます。毎週1日の恵みの日が、記録を守ってくれます。明日は新しいスタートです。",
+      "ok": "ありがとう!"
+    }
+  },
+  "gamification": {
+    "tabs": {
+      "path": "歩みの道",
+      "cards": "マイカード"
+    },
+    "next": {
+      "title": "次の節目",
+      "eyebrow": "次の節目",
+      "family": "{total}中{done}",
+      "allReached": "あなたが挑戦できる節目をすべて達成しました。道は、日々続いていきます。",
+      "cardsCount(plural, param=n)": {
+        "other": "カード{total}枚中{n}枚"
+      },
+      "remainingReports(plural, param=n)": {
+        "other": "あと報告{n}回"
+      },
+      "remainingActions(plural, param=n)": {
+        "other": "あと{n}ステップ"
+      },
+      "remainingDays(plural, param=n)": {
+        "other": "あと{n}日"
+      },
+      "remainingFullDays(plural, param=n)": {
+        "other": "あと完全な日{n}日"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "other": "あとリトリート{n}回"
+      },
+      "remainingChapters(plural, param=n)": {
+        "other": "あと{n}章"
+      },
+      "remainingSouls(plural, param=n)": {
+        "other": "あと魂{n}人"
+      }
+    },
+    "cap": {
+      "title": "今週の目標",
+      "intro": "今週の目標を選ぼう。目標はあなたのもので、週の終わりに終了し、何も取り上げられません。",
+      "none": "今週の目標はありません。",
+      "noneText": "それもだいじょうぶ。いつでも好きなときに選べます。",
+      "choose": "目標を選ぶ",
+      "change": "変更",
+      "progress": "{target}中{done}",
+      "kept": "目標を守りました。よくできました!",
+      "missed": "{target}中{done}: 目標はここで終わりです。ペナルティはありません。",
+      "sheetTitle": "今週のあなたの目標",
+      "sheetText": "自分で選ぶ約束はひとつだけ。変更しても、手放してもだいじょうぶ。何も責められません。",
+      "skip": "今週はしない",
+      "remainingReports(plural, param=n)": {
+        "other": "あと報告{n}日分"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "other": "あとリトリート{n}回"
+      },
+      "remainingChapters(plural, param=n)": {
+        "other": "あと{n}章"
+      },
+      "suggestReports(plural, param=n)": {
+        "other": "報告{n}日分"
+      },
+      "suggestRetreats(plural, param=n)": {
+        "other": "リトリート{n}回"
+      },
+      "suggestChapters(plural, param=n)": {
+        "other": "{n}章"
+      }
+    },
+    "cards": {
+      "subtitle": "達成した節目のカード。残したり分かち合ったりできます。",
+      "empty": "最初のカードが待っています。最初の報告でもらえます。",
+      "locked": "これから",
+      "lockedTitle": "このカードがあなたを待っています",
+      "lockedText": "「{name}」を達成すると受け取れます。",
+      "pageTitle": "あなたのカード",
+      "share": "カードを共有",
+      "shareSubject": "CMFI Connectでの私の節目「{name}」"
+    },
+    "collective": {
+      "title": "グループの歩み",
+      "sharedThisWeek(plural, param=n)": {
+        "other": "今週、弟子{total}人中{n}人が報告を共有しました"
+      },
+      "empty": "今週はまだだれも共有していません。それぞれが自分のペースで歩んでいます。",
+      "reports(plural, param=n)": {
+        "other": "今週受け取った報告は{n}件"
+      },
+      "noDisciples": "道はともに歩くものです。弟子に同伴すると、今週の歩みが名前なしでここに表示されます。",
+      "anonymous": "グループの合計です。名前も順位もありません。"
+    }
+  },
+  "menu": {
+    "open": "メニューを開く",
+    "discover": "発見",
+    "seeProfile": "プロフィールを見る"
+  },
+  "me": {
+    "title": "マイプロフィール",
+    "firstDay": "最初の報告を記入しよう。連続記録は今日から始まります。",
+    "edit": "プロフィールを編集",
+    "journey": "私の歩み",
+    "streak": "連続記録",
+    "steps": "節目",
+    "timeMonth": "今月の神との時間",
+    "nextStep": "次: {name}",
+    "soulsDue": "もう一度連絡する人: {n}人",
+    "souls(plural, param=n)": {
+      "other": "{n}人"
+    }
+  },
+  "invite": {
+    "menuTitle": "友だちを招待",
+    "menuSubtitle": "最初の1週間のあと、それぞれにPremium 1か月",
+    "renameWarning": "変更すると、すでに送った招待リンクは使えなくなります。",
+    "screen": {
+      "title": "友だちを招待",
+      "discipleTitle": "弟子を招待",
+      "headline": "兄弟姉妹を誘おう",
+      "reward": "相手が最初の1か月で報告を7回記入したら、あなたと相手にPremium 1か月。年に最大12か月までもらえます。",
+      "discipleHeadline": "新しい弟子とともに歩もう",
+      "discipleText": "未来の弟子がこのリンクで登録すると、あなたに弟子づくりの師のリクエストが届きます。ワンタップで承認できます。相手の最初の1週間のあと、お二人それぞれにPremium 1か月。",
+      "toDisciple": "だれかとともに歩んでいる? 弟子づくりの師のリンクを送ろう",
+      "shareButton": "リンクを共有",
+      "share": "CMFI Connectに招待します。神との歩みを毎日記録できる、共同体のアプリです。わたしのリンクから登録してね: {link}",
+      "discipleShare": "CMFI Connectに招待します。神とともに、あなたと一緒に歩むためです。このリンクから登録して、わたしを弟子づくりの師に選んでね: {link}",
+      "invited(plural, param=n)": {
+        "other": "{n}人を招待"
+      },
+      "active(plural, param=n)": {
+        "other": "{n}人が最初の1週間を達成"
+      },
+      "months(plural, param=n)": {
+        "other": "今年もらった月数: {n} / {max}か月"
+      }
+    },
+    "field": {
+      "label": "だれに招待されましたか?",
+      "hint": "相手のユーザー名(例: paul.ngono)",
+      "found": "{name}さんからの招待",
+      "unknown": "ユーザー名が見つかりません",
+      "disciple": "{name}さんがわたしの弟子づくりの師になります · わたしの報告を見られます",
+      "request": "{name}さんにリクエストが届きます。"
+    },
+    "alreadyMember": "すでにアカウントがあります。この招待は新しいメンバー向けです。"
+  },
+  "settings": {
+    "analytics": "アプリの改善に協力する",
+    "analyticsText": "利用統計のみ。名前、電話番号、書いた内容は含みません",
+    "title": "設定",
+    "practice": "私の実践",
+    "help": "ヘルプ",
+    "contact": "お問い合わせ",
+    "privacy": "プライバシー",
+    "terms": "利用規約",
+    "storage": "ストレージ",
+    "bibleAudio": "ダウンロードした音声聖書"
+  },
+  "reading": {
+    "title": "私の読書",
+    "moreSubtitle": "1ページずつ読み進める本",
+    "moreCount(plural, param=n)": {
+      "other": "読書中の本{n}冊"
+    },
+    "add": "本を追加",
+    "reading": "読書中",
+    "finished": "読了",
+    "setAside": "保留",
+    "empty": "まだ本がありません",
+    "emptyText": "読んでいる本を追加しよう。報告のページ数が読書を進めます。",
+    "page": "{total}ページ中{page}ページ",
+    "finishedOn": "{date}に読了",
+    "monthBooks(plural, param=n)": {
+      "other": "{month}に読んだ本"
+    },
+    "inYear": "{year}年",
+    "pagesRead": "読んだページ",
+    "chart": "{year}年、月ごとの読了冊数",
+    "chartMonth(plural, param=n)": {
+      "other": "{month}: {n}冊"
+    },
+    "pick": "どの本を読んでいますか?",
+    "mine": "読書中の本",
+    "choose": "読んだ本を選ぶ",
+    "change": "変更",
+    "current": "いま読んでいる本",
+    "readUpTo": "{page}ページまで読みました",
+    "willReach": "{total}ページ中{page}ページに到達します",
+    "searchHint": "タイトルか著者",
+    "searchUnavailable": "検索がいま応答していません。本を手入力してね。",
+    "noResult": "本が見つかりません。手入力してね。",
+    "manual": "見つからない? タイトル、著者、ページ数を入力",
+    "fieldTitle": "タイトル",
+    "fieldAuthor": "著者",
+    "fieldPages": "ページ数",
+    "titleRequired": "タイトルを入力してね。",
+    "pagesRequired": "ページ数を入力してね(1〜20,000)。",
+    "pages(plural, param=n)": {
+      "other": "{n}ページ"
+    },
+    "pagesUnknown": "ページ数を入力",
+    "added": "「{title}」を読書に追加しました",
+    "finishedQuestion": "この本を読み終えましたか?",
+    "finishedText": "{total}ページ中{page}ページに到達しました。",
+    "finishedYes": "はい、読み終えました",
+    "finishedNo": "まだです、続けます",
+    "finishedToast": "よくできました、読了です!",
+    "monthCount(plural, param=n)": {
+      "other": "{month}の{n}冊目"
+    },
+    "markFinished": "読了にする",
+    "readAgain": "もう一度読む",
+    "putAside": "保留にする",
+    "remove": "読書から削除",
+    "removeTitle": "この本を削除しますか?",
+    "removeText": "「{title}」は読書から外れます。報告のページ数は残ります。",
+    "booksFinished(plural, param=n)": {
+      "zero": "この期間に読了した本はありません",
+      "other": "この期間の読了: {n}冊"
+    },
+    "bookOf": "本: {title}",
+    "edit": "編集",
+    "editTitle": "本を編集",
+    "save": "保存",
+    "saved": "本を更新しました。"
+  },
+  "games": {
+    "soonTitle": "ゲームは近日公開",
+    "soonText": "遊びながら御言葉を学ぼう。レベル、ポイント、メンバー同士のランキング。もう少しだけお待ちください!",
+    "start": "始める",
+    "replay": "もう一度遊ぶ",
+    "check": "確認",
+    "next": "続ける",
+    "locked": "先に、前のレッスンを終えてね。",
+    "right": "よくできました!",
+    "wrong": "おしい",
+    "rightAnswer": "正解: {answer}",
+    "retry": "もう一度見てみよう",
+    "quit": "レッスンをやめる",
+    "quitTitle": "レッスンをやめますか?",
+    "quitText": "このレッスンの答えは保存されません。",
+    "quitConfirm": "やめる",
+    "done": "レッスン完了!",
+    "perfect": "ミスなし!",
+    "replayDone": "レッスンを復習しました!",
+    "points": "ポイント",
+    "firstTry": "一発正解",
+    "stars": "スター",
+    "streak(plural, param=n)": {
+      "other": "{n}日連続"
+    },
+    "levelUp": "レベル{n}に到達!",
+    "level": "レベル {n}",
+    "levelOf": "レベル {n} · {total}中{done}",
+    "goal": "{goal}中{done}",
+    "goalLabel": "今日の目標: {goal}ポイント中{done}ポイント",
+    "pointsLabel": "{n}ポイント",
+    "streakLabel": "ゲームの連続記録",
+    "sending": "レッスンを送信中…",
+    "sendFailed": "レッスンを送信できませんでした。失われてはいません。接続が戻ったらもう一度試してね。",
+    "sendRetry": "もう一度",
+    "lessonDone": "レッスン完了",
+    "lessonLocked": "レッスンはロック中",
+    "leaderboard": "ランキング",
+    "week": "今週",
+    "ever": "通算",
+    "scopeAll": "みんな",
+    "scopeCircle": "私の仲間",
+    "joinTitle": "ランキングに表示しますか?",
+    "joinText": "ほかのメンバーに、あなたのユーザー名、写真、ゲームのポイントが見えます。いつでも変更できます。",
+    "joinYes": "はい、参加します",
+    "joinNo": "いいえ",
+    "appear": "ランキングに表示する",
+    "boardEmpty": "今週はまだだれも遊んでいません。最初のひとりになろう。",
+    "boardEmptyCircle": "仲間のだれも、まだここにポイントがありません。",
+    "notInBoard": "あなたはランキングに表示されていません。",
+    "you": "あなた",
+    "dailyTitle": "今日のチャレンジ",
+    "dailyText": "5問 · +15ポイント",
+    "dailyDone": "今日のチャレンジは完了です。また明日!",
+    "dailyEnd": "チャレンジ完了!",
+    "seeBoard": "ランキングを見る",
+    "rank": "{n}位",
+    "sendLater": "閉じてもだいじょうぶ。接続が戻り次第、自動で送信されます。",
+    "readIn": "「{place}」で読む",
+    "levelStars": "スター: {total}個中{stars}個",
+    "combo(plural, param=n)": {
+      "other": "{n}連続!"
+    },
+    "letters": "ABCD",
+    "orderHint": "正しい順にタップしてね。場所をタップすると空になります。",
+    "matchHint": "左の項目をタップして、対応する右の項目をタップしてね。",
+    "offlineTitle": "オフラインで遊ぶ",
+    "offlineText(plural, param=n)": {
+      "other": "このコースの{n}つのレッスンをダウンロード"
+    },
+    "offlineKept": "コースをスマホに保存済み",
+    "offlineLoading": "ダウンロード中…",
+    "offlineUpdate": "更新",
+    "offlineRemove": "スマホから削除",
+    "offlineDone": "コースを保存しました。ネットワークなしで遊べます。",
+    "offlineBanner": "オフラインです。レッスンは、ネットワークが戻り次第送信されます。",
+    "flightShort": "ボーナス",
+    "offlineKeptShort": "保存済み",
+    "offlineShort(plural, param=n)": {
+      "other": "{n}レッスン"
+    },
+    "flightTitle": "空飛ぶ御言葉",
+    "flightText": "ボーナス: 御言葉の言葉を順番につかまえよう",
+    "flightHint": "ゾエの上か下をタップして飛ばし、言葉を順番につかまえてね。",
+    "flightWon": "御言葉を覚えました!",
+    "flightLost": "ゾエのハートがなくなりました",
+    "flightLostText": "だいじょうぶ。御言葉が待っています。もう一度挑戦しよう!",
+    "flightAgain": "もう一度",
+    "flightNext": "別の御言葉",
+    "flightDone": "完了",
+    "journey": {
+      "title": "カナン征服",
+      "subtitle": "エジプトからカナンまで、1ステージにつき1節",
+      "stage": "ステージ {n}/{total}",
+      "places": [
+        "エジプト",
+        "エジプトからの脱出",
+        "葦の海",
+        "エリム",
+        "レフィディム",
+        "シナイ",
+        "幕屋",
+        "カデシュ",
+        "モアブの平野",
+        "ヨルダン川",
+        "エリコ",
+        "カナン"
+      ],
+      "stories": [
+        "奴隷となっていたイスラエルが叫び、神は聞かれた。",
+        "過越の夜、主はご自分の民を導き出される。",
+        "海が開き、イスラエルは乾いた地を渡る。",
+        "渇きののち、12の泉と70本のなつめやし。",
+        "アマレクが攻めてくる。モーセは手を上げ続ける。",
+        "山のふもとで、神は律法を与えられる。",
+        "主の栄光が幕屋に満ちる。",
+        "10人の斥候は恐れ、ヨシュアとカレブは信じた。",
+        "入る前に、モーセはイスラエルに神を愛するよう語る。",
+        "契約の箱の前で、川の流れが止まる。",
+        "7日間の行進ののち、城壁が崩れる。",
+        "約束の地。神はすべての約束を果たされた。"
+      ],
+      "won": "ステージクリア!",
+      "finished": "カナンに入りました!",
+      "finishedText": "エジプトからカナンまで。旅の12の御言葉を、あなたは守り抜きました。",
+      "next": "次のステージ",
+      "map": "地図を見る",
+      "play": "遊ぶ",
+      "free": "フリーフライト",
+      "freeText": "ランダムな御言葉を、楽しみのために",
+      "locked": "{place}、ステージはロック中",
+      "open": "{place}、遊べるステージ",
+      "done": "{place}、クリア済みのステージ",
+      "kept": "{total}中{n}"
+    },
+    "flightHearts(plural, param=n)": {
+      "other": "ハート{n}個"
+    }
+  },
+  "sheetImport": {
+    "title": "Excelから取り込む",
+    "intro": "過去の日をまとめて記入しよう。Excelファイルで、1日1行。すでに報告がある日は、上書きされません。",
+    "dateColumn": "日付",
+    "modelName": "報告テンプレート",
+    "modelTitle": "テンプレートを入手",
+    "modelText": "あなたの項目が列になったExcelファイルです。1日1行で、日付(2026-11-03 または 03/11/2026)と数字を入力してね。時間は分で書きます。",
+    "modelButton": "テンプレートをダウンロード",
+    "fileTitle": "記入したファイルを選ぶ",
+    "fileText": "テンプレートの形式の.xlsxファイル。確認するまで何も保存されません。",
+    "fileButton": "Excelファイルを選ぶ",
+    "notExcel": "このファイルは読み取れるExcelファイル(.xlsx)ではありません。",
+    "toFill(plural, param=n)": {
+      "other": "取り込む日: {n}日"
+    },
+    "nothing": "このファイルに取り込む日はありません。",
+    "alreadyFilled(plural, param=n)": {
+      "other": "すでに記入済みの{n}日分は、そのままにします"
+    },
+    "future(plural, param=n)": {
+      "other": "未来の日付の{n}行は無視します"
+    },
+    "badRows(plural, param=n)": {
+      "other": "読み取れない行が{n}行({rows}行目): 日付か数字を直してね"
+    },
+    "unknownColumns": "認識できない列: {columns}",
+    "run(plural, param=n)": {
+      "other": "{n}日分を取り込む"
+    },
+    "progress": "{total}中{done}…",
+    "saved(plural, param=n)": {
+      "other": "{n}日分を取り込みました。"
+    },
+    "failed(plural, param=n)": {
+      "other": "{n}日分を保存できませんでした。"
+    },
+    "exportTile": "エクスポート",
+    "exportHint": "PDF、スプレッドシート、WhatsApp",
+    "importTile": "インポート",
+    "importHint": "Excelから"
+  },
+  "donation": {
+    "title": "献金",
+    "menuHint": "選んだ金額で、このアプリを支える",
+    "intro": "選んだ金額の献金で、このアプリを支えてください。モバイルマネーかカードで、安全に支払えます。",
+    "amount": "金額",
+    "other": "別の金額",
+    "bounds": "{min}から{max}まで。",
+    "give": "{amount}を献金する",
+    "giveCard": "カードで{amount}を献金する",
+    "unavailable": "いま支払いはご利用いただけません。あとでもう一度試してね。",
+    "waitingSlow": "まだ待っています。支払いが届き次第、このページを閉じても献金は記録されます。",
+    "waitingCard": "安全な支払いページでカード情報を入力してね。支払いが届き次第、ここで献金が確認されます。",
+    "thanksTitle": "献金をありがとうございます!",
+    "thanksText": "{amount}の献金を受け取りました。主が百倍にして報いてくださいますように。",
+    "verse": "「神は喜んで与える人を愛してくださる。」(コリントの信徒への手紙二 9:7)",
+    "done": "完了"
+  },
+  "tour": {
+    "skip": "スキップ",
+    "next": "次へ",
+    "done": "わかった",
+    "stepOf": "{n}/{total}",
+    "replay": "各画面の案内をもう一度見る",
+    "replayText": "各画面が、もう一度自己紹介します",
+    "replayed": "完了しました。次に開いたとき、各画面がまた案内します。",
+    "spaces": {
+      "home": "ホーム",
+      "reports": "報告",
+      "games": "ゲーム",
+      "bible": "聖書",
+      "you": "マイページ",
+      "prayer": "祈り",
+      "hymns": "賛美歌",
+      "teachings": "教え",
+      "ministry": "私たちの働き",
+      "events": "イベント",
+      "donate": "献金",
+      "premium": "Premium",
+      "documents": "資料",
+      "notifications": "通知"
+    },
+    "steps": {
+      "homeDay": {
+        "title": "今日をひと目で",
+        "text": "金色のリングが、日々の報告で満ちていきます。そのとなりに、目標、リトリート、連続記録、今週の日々が並びます。"
+      },
+      "homeReport": {
+        "title": "今日の報告",
+        "text": "ここから始めたり、続きから再開したりできます。接続がなくても保存されます。"
+      },
+      "homeShortcuts": {
+        "title": "賛美歌と祈り",
+        "text": "共同体の賛美歌集と、15分のリトリートは、ワンタップで開けます。"
+      },
+      "homeBell": {
+        "title": "お知らせ",
+        "text": "ベルのアイコンから、リーダーたちのお知らせが届きます。新着があるとバッジでわかります。"
+      },
+      "reportsViews": {
+        "title": "今日、履歴、まとめ",
+        "text": "今日を記入し、過去の日を振り返り、週、月、年ごとの歩みを見よう。"
+      },
+      "reportsDay": {
+        "title": "ほかの日",
+        "text": "昨日の記入を忘れた? カレンダーから日を選んでね。"
+      },
+      "reportsStopwatch": {
+        "title": "ストップウォッチ",
+        "text": "祈りや読書の時間を計ろう。その分数が、報告に自動で加わります。"
+      },
+      "reportsItems": {
+        "title": "項目と目標",
+        "text": "自分の項目を追加して、それぞれに自分のペースで目標を決めよう。"
+      },
+      "reportsExport": {
+        "title": "報告をエクスポート",
+        "text": "選んだ期間を、印刷や送信ができるPDF、Excel用のスプレッドシート、WhatsApp用のメッセージにできます。Premiumの機能です。"
+      },
+      "gamesStats": {
+        "title": "あなたの進み具合",
+        "text": "連続記録、ポイント、今日の目標。その下にレッスンの道があります。ポイントはゲームのためのもので、信仰の尺度ではありません。"
+      },
+      "gamesExtras": {
+        "title": "ランキング、フライト、オフライン",
+        "text": "希望すればランキングに参加し、「空飛ぶ御言葉」でカナンへ飛び、コースを保存して接続なしで遊べます。"
+      },
+      "biblePassage": {
+        "title": "書と章",
+        "text": "ここをタップして箇所を選ぶか、スワイプして章を移動できます。節をタップすると、ハイライト、保存、共有ができます。"
+      },
+      "bibleVersion": {
+        "title": "訳",
+        "text": "訳を切り替えたり、ダウンロードして接続なしで読んだり検索したりできます。"
+      },
+      "bibleListen": {
+        "title": "御言葉を聴く",
+        "text": "スマホの音声が、章を一節ずつ読み上げます。"
+      },
+      "bibleMore": {
+        "title": "さらに",
+        "text": "通読プラン、暗唱、私の御言葉、コンコーダンス、しおりは、ここにあります。"
+      },
+      "youCard": {
+        "title": "あなたのカード",
+        "text": "写真、名前、ユーザー名。兄弟姉妹は、ユーザー名であなたを見つけます。"
+      },
+      "youNumbers": {
+        "title": "あなたの歩み",
+        "text": "連続記録、節目、今月の神との時間。これはあなたのもので、何を共有するかは自分で選べます。"
+      },
+      "youDiscover": {
+        "title": "発見",
+        "text": "イベント、私たちの働き、音声の教え、共同体の資料。"
+      },
+      "youSettings": {
+        "title": "設定",
+        "text": "リマインダー、外観、言語など。そして、この案内をいつでももう一度見る方法も。"
+      },
+      "prayerToday": {
+        "title": "今日の祈り",
+        "text": "今週祈った日、祈りの時間、いま始めるリトリート。"
+      },
+      "prayerReminders": {
+        "title": "リマインダー",
+        "text": "朝、昼、夕方、夜、それぞれのリトリートの時刻を決めよう。"
+      },
+      "prayerRoutine": {
+        "title": "毎日の習慣",
+        "text": "15分のリトリートを1日4回、項目ごとに導かれて祈ります。それぞれの時間が報告に加わります。"
+      },
+      "prayerTogether": {
+        "title": "いっしょに祈る",
+        "text": "しつような祈りの課題を作り、兄弟姉妹を招いていっしょに担おう。"
+      },
+      "hymnsBook": {
+        "title": "賛美歌集",
+        "text": "表紙をスワイプするか、名前をタップして歌集を変えられます。すべてオフラインで使えます。"
+      },
+      "hymnsNumber": {
+        "title": "番号で開く",
+        "text": "礼拝で告げられた番号を入力すると、賛美歌が開きます。"
+      },
+      "hymnsSearch": {
+        "title": "検索",
+        "text": "タイトルや歌詞の一部から賛美歌を探せます。"
+      },
+      "hymnsViews": {
+        "title": "お気に入りと最近",
+        "text": "賛美歌の星をタップして残そう。最近歌ったものも、ここで待っています。"
+      },
+      "teachingsSearch": {
+        "title": "メッセージを探す",
+        "text": "タイトル、講師、説明の中の言葉で探せます。"
+      },
+      "teachingsFilters": {
+        "title": "絞り込み",
+        "text": "講師、年、開催回を選べます。"
+      },
+      "teachingsCategories": {
+        "title": "テーマ",
+        "text": "テーマを行き来できます。「ダウンロード済み」には、オフラインで聴けるメッセージがあります。"
+      },
+      "ministryNations": {
+        "title": "国々",
+        "text": "働きのある国々の地球儀を回して、ひとつひとつの国のために祈ろう。"
+      },
+      "ministryLives": {
+        "title": "創設者と指導者",
+        "text": "ふたりの生涯、主な出来事、神がふたりを通してなされたこと。"
+      },
+      "ministryMenu": {
+        "title": "目的、宣教師、信仰の先達",
+        "text": "働きの3つの目標と、それに仕えた人たちの生涯。"
+      },
+      "eventsNext": {
+        "title": "共同体のイベント",
+        "text": "次のイベントがここに表示されます。タップすると、プログラムを見たり、申し込んだり、リマインドを受けたり、カレンダーに追加したりできます。"
+      },
+      "donateAmounts": {
+        "title": "あなたの献金",
+        "text": "金額を選ぶか、好きな金額を入力してね。あなたの支援が、共同体みんなのためにアプリを続ける力になります。"
+      },
+      "donateMethod": {
+        "title": "支払い方法",
+        "text": "モバイルマネーかカード。あなたの国の通貨で。"
+      },
+      "donateGive": {
+        "title": "献金する",
+        "text": "支払いは安全なページで行います。「神は喜んで与える人を愛してくださる」(コリントの信徒への手紙二 9:7)。"
+      },
+      "premiumBenefits": {
+        "title": "Premiumで加わるもの",
+        "text": "オフラインの教え、神とともに過ごした1年、ウィジェットなどの便利さ。アプリの中心部分は、これからも無料です。"
+      },
+      "premiumPlans": {
+        "title": "プラン",
+        "text": "月額、6か月、年額、買い切りから、合う期間を選んでね。"
+      },
+      "documentsSearch": {
+        "title": "資料を探す",
+        "text": "タイトル、説明、カテゴリで探せます。資料をタップして開き、矢印で保存します。"
+      },
+      "documentsCategories": {
+        "title": "カテゴリ",
+        "text": "テーマごとにライブラリを見て回れます。"
+      },
+      "notificationsInbox": {
+        "title": "お知らせ",
+        "text": "リーダーたちのお知らせが、画像やPDFとともにここに届きます。"
+      }
+    }
+  }
+}

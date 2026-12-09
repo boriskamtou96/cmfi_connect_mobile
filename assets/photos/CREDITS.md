@@ -11,16 +11,16 @@ l'accord des personnes) quand le service communication en fournira.
 
 | Fichier | Page Unsplash | Photographe | Utilisée pour |
 |---|---|---|---|
-| man_bench_book.jpg | https://unsplash.com/photos/eR0dgeG1wqY | Gift Habeshaw | Verset du jour (accueil), retraite du matin, présentation (page 1) |
-| pray_window.jpg | https://unsplash.com/photos/rAH3UcA3ruU | Jametlene Reskp | Onglet Prière (en-tête) |
-| worship_hands.jpg | https://unsplash.com/photos/hmaapLhkY-4 | Ufoma Ojo | Retraite de midi, présentation (page 2) |
-| woman_scarf.jpg | https://unsplash.com/photos/AdJeLvD3K4E | Prince Kwembe | Retraite du soir |
-| pray_hands.jpg | https://unsplash.com/photos/I-wzDSsc3SQ | Skytech Aviation | Retraite de la nuit |
-| family_grass.jpg | https://unsplash.com/photos/1YEsM_v9t4c | Osarugue Igbinoba | Présentation (page 3) |
-| man_smile2.jpg | https://unsplash.com/photos/d-MsvR4MzUc | Kolapo Oladapo | Visage décoratif (connexion) |
-| woman_ebony2.jpg | https://unsplash.com/photos/3dqSZidOkvs | Eye for Ebony | Visage décoratif (connexion) |
-| woman_ebony.jpg | https://unsplash.com/photos/aZzXKGcyWqk | Eye for Ebony | Visage décoratif (connexion) |
-| man_beard_nappy.jpg | https://unsplash.com/photos/6zg37ia-q5E | Nappy | Visage décoratif (connexion) |
+| man_bench_book.webp | https://unsplash.com/photos/eR0dgeG1wqY | Gift Habeshaw | Verset du jour (accueil), retraite du matin, présentation (page 1) |
+| pray_window.webp | https://unsplash.com/photos/rAH3UcA3ruU | Jametlene Reskp | Onglet Prière (en-tête) |
+| worship_hands.webp | https://unsplash.com/photos/hmaapLhkY-4 | Ufoma Ojo | Retraite de midi, présentation (page 2) |
+| woman_scarf.webp | https://unsplash.com/photos/AdJeLvD3K4E | Prince Kwembe | Retraite du soir |
+| pray_hands.webp | https://unsplash.com/photos/I-wzDSsc3SQ | Skytech Aviation | Retraite de la nuit |
+| family_grass.webp | https://unsplash.com/photos/1YEsM_v9t4c | Osarugue Igbinoba | Présentation (page 3) |
+| man_smile2.webp | https://unsplash.com/photos/d-MsvR4MzUc | Kolapo Oladapo | Visage décoratif (connexion) |
+| woman_ebony2.webp | https://unsplash.com/photos/3dqSZidOkvs | Eye for Ebony | Visage décoratif (connexion) |
+| woman_ebony.webp | https://unsplash.com/photos/aZzXKGcyWqk | Eye for Ebony | Visage décoratif (connexion) |
+| man_beard_nappy.webp | https://unsplash.com/photos/6zg37ia-q5E | Nappy | Visage décoratif (connexion) |
 
 ## Fonds du verset partagé (14/11/2026)
 
@@ -30,11 +30,11 @@ Utilisées pour : les fonds de l'image du verset du jour (`verseBackgrounds`, `f
 
 | Fichier | Page Unsplash | Photographe |
 |---|---|---|
-| dawn_ridge.jpg | https://unsplash.com/photos/dQejX2ucPBs | Ivana Cajina |
-| dawn_rays.jpg | https://unsplash.com/photos/VWxiaKn-lVc | Tadej Skofic |
-| dawn_valley.jpg | https://unsplash.com/photos/hNv5s6NEYig | Ravi Sharma |
-| dawn_peaks.jpg | https://unsplash.com/photos/ssYgIMFt-x0 | Ahmet Yüksek |
-| dawn_haze.jpg | https://unsplash.com/photos/IwDesG0f76c | Marco J Haenssgen |
-| dawn_sea.jpg | https://unsplash.com/photos/-IMlv9Jlb24 | Sebastien Gabriel |
-| dawn_clouds.jpg | https://unsplash.com/photos/WzazSaQF1F8 | Nic Y-C |
-| dawn_field.jpg | https://unsplash.com/photos/-G3rw6Y02D0 | Dawid Zawiła |
+| dawn_ridge.webp | https://unsplash.com/photos/dQejX2ucPBs | Ivana Cajina |
+| dawn_rays.webp | https://unsplash.com/photos/VWxiaKn-lVc | Tadej Skofic |
+| dawn_valley.webp | https://unsplash.com/photos/hNv5s6NEYig | Ravi Sharma |
+| dawn_peaks.webp | https://unsplash.com/photos/ssYgIMFt-x0 | Ahmet Yüksek |
+| dawn_haze.webp | https://unsplash.com/photos/IwDesG0f76c | Marco J Haenssgen |
+| dawn_sea.webp | https://unsplash.com/photos/-IMlv9Jlb24 | Sebastien Gabriel |
+| dawn_clouds.webp | https://unsplash.com/photos/WzazSaQF1F8 | Nic Y-C |
+| dawn_field.webp | https://unsplash.com/photos/-G3rw6Y02D0 | Dawid Zawiła |

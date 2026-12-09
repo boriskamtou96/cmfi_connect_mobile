@@ -15,6 +15,11 @@
 #   MATCH_GIT_URL               the private repository of match
 #   MATCH_PASSWORD              the passphrase of match
 #   MATCH_GIT_BASIC_AUTHORIZATION   base64 of "user:token" to read that repository
+#   FIREBASE_SERVICE_ACCOUNT    optional: the JSON key of a service account of the
+#                               Firebase projects (role « Firebase Crashlytics Admin »).
+#                               With it the Dart code is obfuscated and its symbols
+#                               sent to Crashlytics (a lighter app); without it the
+#                               build stays as before.
 #
 # iOS signs every target of fastlane's IOS_TARGETS (the app and its
 # extensions, NotificationService included) with its profile from match,
@@ -95,6 +100,14 @@ jobs:
       - run: bundle exec fastlane android beta
         env:
           PLAY_JSON_KEY: ${{ secrets.PLAY_JSON_KEY }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      # the Dart symbols, also sent to Crashlytics: kept in case of need
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dart-symbols-android
+          path: build/symbols/android
+          if-no-files-found: ignore
+          retention-days: 90
 
   ios:
     needs: test
@@ -145,3 +158,10 @@ jobs:
           MATCH_GIT_URL: ${{ secrets.MATCH_GIT_URL }}
           MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
           MATCH_GIT_BASIC_AUTHORIZATION: ${{ secrets.MATCH_GIT_BASIC_AUTHORIZATION }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dart-symbols-ios
+          path: build/symbols/ios
+          if-no-files-found: ignore
+          retention-days: 90

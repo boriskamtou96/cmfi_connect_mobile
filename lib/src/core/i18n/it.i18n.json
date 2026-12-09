@@ -1,0 +1,4331 @@
+{
+  "app": {
+    "name": "CMFI Connect",
+    "tagline": "Crescere insieme, ogni giorno.",
+    "languageName": "Italiano",
+    "shareInvite": "Scarica l'app CMFI Connect",
+    "shareOnApp": "{what} su CMFI Connect",
+    "shareStores": "Android: {android}\niPhone: {ios}"
+  },
+  "common": {
+    "retry": "Riprova",
+    "cancel": "Annulla",
+    "save": "Salva",
+    "close": "Chiudi",
+    "back": "Indietro",
+    "soon": "Presto",
+    "optional": "(facoltativo)",
+    "and": "e",
+    "loading": "Caricamento…",
+    "done": "Fatto",
+    "rangeStart": "Dal",
+    "rangeEnd": "Al"
+  },
+  "errors": {
+    "network": "Nessuna connessione a internet. Controlla la rete e riprova.",
+    "unauthorized": "La tua sessione è scaduta. Accedi di nuovo.",
+    "invalidCredentials": "Numero di telefono o password errati.",
+    "badRequest": "Alcune informazioni non sono valide.",
+    "conflict": "Questo elemento esiste già.",
+    "notFound": "Elemento non trovato.",
+    "server": "Il server ha avuto un problema. Riprova tra un momento.",
+    "unknown": "Qualcosa è andato storto. Riprova.",
+    "forbidden": "Non hai il permesso di farlo.",
+    "eventFull": "Non ci sono più posti per questo evento.",
+    "registrationClosed": "Le iscrizioni a questo evento sono chiuse.",
+    "mediaTooLarge": "Questa immagine è troppo grande (massimo 8 MB).",
+    "mediaUnsupported": "Scegli un'immagine JPEG o PNG.",
+    "notParticipant": "Partecipa prima a questo argomento per contare le tue proclamazioni.",
+    "importunityClosed": "Questo argomento è chiuso: non conta più le proclamazioni.",
+    "usernameNotFound": "Nessuno ha questo nome utente. Controlla come l'hai scritto.",
+    "ownerCannotLeave": "Hai creato tu questo argomento: eliminalo invece di abbandonarlo.",
+    "tooManyPeople": "Le tue liste sono piene (massimo 500 persone).",
+    "avatarInvalid": "Questa foto non può essere usata. Scegline un'altra.",
+    "reportsNotShared": "Questo membro non condivide più i suoi rapporti.",
+    "invalidPhone": "Questo numero non è riconosciuto. Aggiungi il prefisso internazionale (+237…).",
+    "providerUnavailable": "Questo operatore non accetta questo pagamento al momento.",
+    "amountOutOfBounds": "Questo importo supera quello accettato dall'operatore.",
+    "alreadyPaid": "La tua iscrizione è già stata pagata.",
+    "paymentsDisabled": "Il pagamento con mobile money non è ancora disponibile.",
+    "paymentRequired": "Questo evento è a pagamento: paga la tua iscrizione con mobile money.",
+    "paidRegistration": "Iscrizione a pagamento: contatta gli organizzatori per annullarla.",
+    "eventHasPayments": "Alcuni membri hanno pagato: rimborsa prima i loro pagamenti dal sito di amministrazione.",
+    "peoplePaid": "Il numero di persone di un'iscrizione pagata non può più cambiare.",
+    "cardsDisabled": "Il pagamento con carta non è disponibile al momento.",
+    "cardMinimum": "Questo importo è troppo basso per una carta: paga con mobile money."
+  },
+  "validation": {
+    "required": "Questo campo è obbligatorio",
+    "phoneRequired": "Inserisci il tuo numero",
+    "passwordRequired": "Inserisci la tua password",
+    "passwordTooShort": "Almeno 6 caratteri",
+    "invalidPhone": "Numero di telefono non valido",
+    "invalidEmail": "Indirizzo email non valido",
+    "invalidCode": "Solo lettere e numeri, senza spazi"
+  },
+  "welcome": {
+    "seek": {
+      "before": "Cerca ",
+      "marked": "Dio",
+      "after": " per prima cosa, ogni giorno",
+      "text": "Segna la tua lettura biblica, la preghiera e il digiuno in pochi secondi… e guarda i tuoi progressi settimana dopo settimana."
+    },
+    "worship": {
+      "before": "Canta e ",
+      "marked": "prega",
+      "after": ", ovunque tu sia",
+      "text": "Trova gli inni della comunità e porta ogni giorno i motivi di preghiera insieme ai tuoi fratelli e alle tue sorelle."
+    },
+    "community": {
+      "before": "Resta vicino alla tua ",
+      "marked": "comunità",
+      "after": "",
+      "text": "Gli eventi e gli annunci della tua assemblea, tutti in un unico posto, così non perdi nulla."
+    },
+    "step": "Schermata {current} di {total}",
+    "sample": {
+      "name": "Grace",
+      "withGod": "1 h 15 con Dio oggi",
+      "streakDays": "24 g",
+      "bibleReading": "Lettura biblica",
+      "chapters": "10 cap.",
+      "hymnNumber": "N. 1",
+      "hymnTitle": "Donnons-Lui la gloire",
+      "hymnBook": "Chants d'édification, volume 1",
+      "hymnLines": "Alléluia, louez notre Dieu,\nLe Tout-Puissant qui a pris Son règne.",
+      "hymnChorus": "Donnons-Lui la gloire (2x)",
+      "praying": "12 persone stanno pregando",
+      "retreat": "Ritiro dei giovani",
+      "place": "Yaoundé · 3 giorni",
+      "register": "Iscriviti",
+      "announcement": "Annuncio",
+      "notice": "Il culto della domenica inizia alle 9."
+    },
+    "next": "Continua",
+    "skip": "Salta",
+    "createAccount": "Crea il mio account",
+    "haveAccount": "Ho già un account"
+  },
+  "auth": {
+    "phone": "Telefono",
+    "dialCode": "Prefisso internazionale: {code}",
+    "password": "Password",
+    "showPassword": "Mostra la password",
+    "hidePassword": "Nascondi la password",
+    "login": {
+      "title": "Bentornato",
+      "subtitle": "Accedi per riprendere il tuo cammino con Dio e la tua comunità.",
+      "welcomeBack": "Che bello averti qui!",
+      "submit": "Accedi",
+      "noAccount": "Non hai ancora un account?",
+      "createAccount": "Crea un account"
+    },
+    "register": {
+      "step": "{current} / {total}",
+      "title": "Crea il tuo account",
+      "subtitle": "Accederai con il tuo numero di telefono.",
+      "firstName": "Nome",
+      "lastName": "Cognome",
+      "passwordHelp": "Almeno 6 caratteri",
+      "email": "Email",
+      "submit": "Continua",
+      "haveAccount": "Hai già un account?",
+      "login": "Accedi",
+      "alreadyUsed": "Questo numero di telefono o questa email hanno già un account. Accedi invece.",
+      "emailHint": "tu@esempio.com"
+    },
+    "church": {
+      "title": "La tua chiesa",
+      "subtitle": "Questo aiuta i tuoi responsabili a trovarti. Puoi cambiarlo più tardi.",
+      "editTitle": "Il mio profilo",
+      "editSubtitle": "Aggiorna il tuo nome, la tua chiesa e la tua assemblea.",
+      "country": "Paese",
+      "countryHint": "Scegli il tuo paese",
+      "city": "Città",
+      "cityHint": "Yaoundé",
+      "church": "Chiesa",
+      "churchHint": "Il nome della tua chiesa",
+      "assembly": "Assemblea",
+      "assemblyHint": "Il nome della tua assemblea",
+      "info": "Ti sei trasferito o hai cambiato assemblea? Puoi aggiornare tutto dal tuo profilo.",
+      "submit": "Fine",
+      "skip": "Salta questo passaggio",
+      "saved": "Profilo salvato"
+    },
+    "forgot": {
+      "link": "Hai dimenticato la password?",
+      "title": "Password dimenticata",
+      "phoneText": "Inserisci il tuo numero: ti invieremo un codice via SMS per scegliere una nuova password.",
+      "sendCode": "Ricevi il codice",
+      "codeTitle": "Inserisci il codice",
+      "codeText": "Abbiamo inviato un codice di 6 cifre al {phone}.",
+      "code": "Codice ricevuto via SMS",
+      "codeInvalid": "Il codice ha 6 cifre",
+      "verify": "Verifica",
+      "resend": "Invia di nuovo il codice",
+      "resendIn": "Invia di nuovo tra {seconds} s",
+      "changeNumber": "Cambia numero",
+      "passwordTitle": "Nuova password",
+      "passwordText": "Scegli una nuova password per il tuo account.",
+      "submit": "Salva e accedi",
+      "done": "Password cambiata. Bentornato!",
+      "remembered": "Te la sei ricordata?",
+      "invalidCode": "Il codice non è corretto.",
+      "expired": "Il codice è scaduto. Richiedine uno nuovo.",
+      "tooManyRequests": "Troppi tentativi. Riprova tra un po'.",
+      "unavailable": "Il ripristino della password non è disponibile al momento.",
+      "noAccount": "Nessun account usa questo numero.",
+      "adminText": "Chiedi a un responsabile della tua assemblea o al team di CMFI Connect di darti una password temporanea.",
+      "adminNext": "Accedi con il tuo numero e quella password: l'app ti chiederà subito di sceglierne una nuova.",
+      "writeTeam": "Scrivi al team",
+      "mailSubject": "Password dimenticata"
+    },
+    "biometric": {
+      "faceId": "Face ID",
+      "touchId": "Touch ID",
+      "fingerprint": "la tua impronta digitale",
+      "face": "il tuo volto",
+      "signIn": "Accedi con {method}",
+      "askTitle": "Accedere con {method}?",
+      "askText": "La prossima volta non dovrai digitare la password: resta nella cassaforte sicura del tuo telefono.",
+      "enable": "Attiva",
+      "later": "Più tardi",
+      "reason": "Accedi a CMFI Connect",
+      "enableReason": "Attiva l'accesso rapido a CMFI Connect",
+      "changed": "La tua password è cambiata: accedi con la password, poi riattiva {method}.",
+      "settings": "Accedi con {method}",
+      "settingsText": "Senza digitare la password",
+      "passwordTitle": "La tua password",
+      "passwordLabel": "Password",
+      "confirm": "Conferma",
+      "enabled": "L'accesso con {method} è attivo"
+    },
+    "social": {
+      "or": "oppure",
+      "orWith": "oppure continua con",
+      "continueWith": "Continua con {provider}",
+      "unavailable": "L'accesso con Google o Apple non è disponibile al momento.",
+      "failed": "L'accesso non è andato a buon fine. Riprova.",
+      "expired": "L'accesso è scaduto. Ricomincia con Google o Apple.",
+      "completeTitle": "Un ultimo passo",
+      "completeText": "Il tuo account {provider} è verificato. Indica il tuo nome; il numero è facoltativo.",
+      "create": "Crea il mio account",
+      "phoneTakenTitle": "Questo numero ha già un account",
+      "phoneTakenText": "Inserisci la sua password per collegarlo: potrai poi accedere con {provider} o con la tua password.",
+      "link": "Collega e accedi",
+      "identityTaken": "Questo account {provider} è già collegato a un altro account CMFI Connect."
+    },
+    "change": {
+      "title": "Password",
+      "text": "Scegli una nuova password per il tuo account.",
+      "setTitle": "Crea una password",
+      "setText": "Il tuo account accede con Google o Apple. Una password ti permette di accedere anche con il tuo numero.",
+      "forcedTitle": "Scegli la tua password",
+      "forcedText": "Hai effettuato l'accesso con una password temporanea. Scegline una nuova, che conosci solo tu, per continuare.",
+      "current": "Password attuale",
+      "newPassword": "Nuova password",
+      "again": "Conferma la nuova password",
+      "mismatch": "Le due password non coincidono.",
+      "same": "Scegli una password diversa da quella attuale.",
+      "submit": "Salva",
+      "done": "Password salvata.",
+      "wrongCurrent": "La password attuale non è corretta."
+    }
+  },
+  "countries": {
+    "dialCodeTitle": "Prefisso internazionale",
+    "title": "Il tuo paese",
+    "search": "Cerca un paese o un prefisso",
+    "none": "Nessun paese corrisponde",
+    "change": "Cambia paese"
+  },
+  "nav": {
+    "home": "Home",
+    "reports": "Rapporto",
+    "hymns": "Inni",
+    "prayer": "Preghiera",
+    "bible": "Bibbia",
+    "games": "Giochi",
+    "menu": "Tu"
+  },
+  "globalSearch": {
+    "open": "Cerca",
+    "hint": "Inno, versetto, insegnamento…",
+    "tip": "Cerca in tutta l'app: inni, Bibbia, insegnamenti, documenti, eventi, motivi di preghiera e pagine.",
+    "recent": "Ricerche recenti",
+    "clearRecent": "Cancella tutto",
+    "removeRecent": "Rimuovi «{query}»",
+    "all": "Tutto",
+    "kinds": {
+      "pages": "Pagine",
+      "bible": "Bibbia",
+      "hymns": "Inni",
+      "teachings": "Insegnamenti",
+      "documents": "Documenti",
+      "events": "Eventi",
+      "prayer": "Motivi di preghiera"
+    },
+    "seeAll": "Vedi tutto",
+    "none": "Nessun risultato per «{query}».",
+    "offline": "Offline: questa parte tornerà con la rete.",
+    "offlineKept": "Offline: solo i messaggi scaricati."
+  },
+  "home": {
+    "greeting": "Ciao {name}",
+    "greetingNoName": "Ciao",
+    "progress": "{filled} su {total}",
+    "progressLabel": "voci compilate",
+    "goals": "obiettivi",
+    "weekTitle": "La tua settimana",
+    "community": "In questo momento alla CMFI",
+    "eventsTitle": "Eventi",
+    "hymnsTitle": "Inni",
+    "hymnsOpen": "Apri l'innario",
+    "continueMyReport": "Continua il mio rapporto",
+    "startMyReport": "Inizia il mio rapporto",
+    "items": "voci",
+    "goalsTitle": "Obiettivi",
+    "retreatsTitle": "Ritiri",
+    "retreatsValue": "{n} su 4",
+    "streakTitle": "Serie",
+    "resume": "Riprendi da dove eri rimasto",
+    "hymnNumber": "Inno n. {number}",
+    "seeAll": "Vedi tutto",
+    "retreatsDone": "I 4 ritiri del giorno sono fatti",
+    "days(plural, param=n)": {
+      "one": "{n} giorno",
+      "other": "{n} giorni"
+    },
+    "hideNumbers": "Nascondi i miei numeri",
+    "showNumbers": "Mostra i miei numeri",
+    "numbersHidden": "nascosti",
+    "daysShort": "{n} g",
+    "prayTogether": "Preghiamo insieme",
+    "invitedBy": "{name} ti invita a pregare",
+    "soulsTitle": "Anime da ricontattare",
+    "listenTitle": "Insegnamenti",
+    "soulsText(plural, param=n)": {
+      "one": "{n} persona oggi",
+      "other": "{n} persone oggi"
+    },
+    "timeToday": "{time} con Dio oggi",
+    "timeTodayNone": "Nessun tempo con Dio segnato oggi",
+    "timeSpoken": "Tempo con Dio: {time}"
+  },
+  "reports": {
+    "title": "Rapporto giornaliero",
+    "myItems": "Le mie voci",
+    "tabs": {
+      "today": "Oggi",
+      "history": "Storico",
+      "summary": "Riepilogo"
+    },
+    "pickDay": "Scegli il giorno",
+    "filled": "{filled} su {total} compilate",
+    "statusSaved": "Salvato",
+    "statusModified": "Non salvato",
+    "standard": "Standard",
+    "personal": "Le mie voci",
+    "createItem": "Crea una voce",
+    "add": "Aggiungi {label}",
+    "note": "Nota del giorno",
+    "noteHint": "Un versetto, qualcosa per cui sei grato…",
+    "save": "Salva il giorno",
+    "saved": "Giorno salvato",
+    "measure": {
+      "quantity": "{unit}",
+      "duration": "durata",
+      "both": "{unit} e durata",
+      "quantityNoUnit": "quantità",
+      "bothNoUnit": "quantità e durata"
+    },
+    "times(plural, param=n)": {
+      "one": "{n} volta",
+      "other": "{n} volte"
+    },
+    "sheet": {
+      "quantity": "Quantità",
+      "duration": "Durata",
+      "minus1": "− 1 min",
+      "plus1": "+ 1 min",
+      "removeMinute": "Togli un minuto",
+      "addMinute": "Aggiungi un minuto",
+      "holdToRepeat": "Tieni premuto per andare più veloce",
+      "decrease": "Diminuisci",
+      "increase": "Aumenta",
+      "clear": "Azzera",
+      "validate": "Fatto"
+    },
+    "history": {
+      "daysFilled": "{filled} giorni compilati su {total}",
+      "legendFilled": "Compilato",
+      "legendMissing": "Nessun rapporto",
+      "none": "Nessun rapporto",
+      "fill": "Compila",
+      "inProgress": "In corso",
+      "previousMonth": "Mese precedente",
+      "nextMonth": "Mese successivo",
+      "today": "oggi"
+    },
+    "summary": {
+      "week": "Settimana",
+      "month": "Mese",
+      "year": "Anno",
+      "range": "Dal {from} al {to}",
+      "regularity": "Regolarità",
+      "daysFilled": "giorni compilati",
+      "missingDays(plural, param=n)": {
+        "one": "{n} giorno senza rapporto: il {days}",
+        "other": "{n} giorni senza rapporto: il {days}"
+      },
+      "missingCount(plural, param=n)": {
+        "one": "{n} giorno senza rapporto",
+        "other": "{n} giorni senza rapporto"
+      },
+      "noMissing": "Nessun giorno saltato, bravo!",
+      "perDay": "{value} per giorno compilato",
+      "days(plural, param=n)": {
+        "one": "{n} giorno",
+        "other": "{n} giorni"
+      },
+      "notFilled": "Non ancora compilato",
+      "barsCaption": "Per giorno · barra più alta: {max}",
+      "barsCaptionMonthly": "Per mese · barra più alta: {max}",
+      "empty": "Nessun rapporto per questo periodo.",
+      "goalDays(plural, param=n)": {
+        "one": "Obiettivo raggiunto in {n} giorno su {total}",
+        "other": "Obiettivo raggiunto in {n} giorni su {total}"
+      },
+      "share": "Condividi questo riepilogo",
+      "goals": "Obiettivi",
+      "goalsAverage": "Completamento medio dei tuoi obiettivi",
+      "goalsHint": "Ogni giorno conta, anche quello vuoto. Oggi conta una volta compilato.",
+      "evolution": "Come progrediscono i tuoi obiettivi",
+      "evolutionHint": "Settimana dopo settimana, nelle ultime 12.",
+      "premiumYear": "L'anno e i progressi dei tuoi obiettivi sono inclusi in Premium.",
+      "time": {
+        "title": "Tempo con Dio",
+        "perDay": "cioè {time} al giorno in media",
+        "none": "Nessun tempo segnato in questo periodo."
+      }
+    },
+    "noItems": "Ancora niente da compilare.",
+    "statusPending": "Non ancora inviato",
+    "savedOffline": "Nessuna rete: il giorno resta sul tuo telefono e sarà inviato appena possibile.",
+    "pendingBanner(plural, param=n)": {
+      "one": "{n} giorno è in attesa della rete per essere inviato",
+      "other": "{n} giorni sono in attesa della rete per essere inviati"
+    },
+    "export": "Esporta il mio rapporto",
+    "goal": "Obiettivo: {value}",
+    "goalReached": "Obiettivo raggiunto",
+    "dayGoals": "Obiettivi del giorno",
+    "goalsReached": "Raggiunti: {reached} su {total}",
+    "standardItems": {
+      "lb": "Lettura biblica",
+      "ps": "Preghiera personale",
+      "rdqad": "Meditazione",
+      "pg": "Preghiera di gruppo",
+      "llc": "Lettura di letteratura cristiana",
+      "jc": "Digiuno completo",
+      "jp": "Digiuno parziale",
+      "dimes": "Decime",
+      "off": "Offerte"
+    },
+    "units": {
+      "chapters": {
+        "name": "Numero di capitoli",
+        "label": "capitoli",
+        "symbol": "capitoli",
+        "count(plural, param=n)": {
+          "one": "{value} capitolo",
+          "other": "{value} capitoli"
+        }
+      },
+      "times": {
+        "name": "Numero di volte",
+        "label": "volte",
+        "symbol": "volte",
+        "count(plural, param=n)": {
+          "one": "{value} volta",
+          "other": "{value} volte"
+        }
+      },
+      "pages": {
+        "name": "Numero di pagine",
+        "label": "pagine",
+        "symbol": "pagine",
+        "count(plural, param=n)": {
+          "one": "{value} pagina",
+          "other": "{value} pagine"
+        }
+      },
+      "percent": {
+        "name": "Percentuale",
+        "label": "percentuale",
+        "symbol": "%",
+        "count": "{value}%"
+      }
+    },
+    "timer": {
+      "start": "Avvia il cronometro",
+      "running": "Cronometro in corso",
+      "startEnd": "Inizio – fine",
+      "from": "Ora di inizio",
+      "to": "Ora di fine",
+      "span": "Dalle {from} alle {to}",
+      "pause": "Pausa",
+      "resume": "Riprendi",
+      "finish": "Termina",
+      "discard": "Annulla il cronometro",
+      "paused": "In pausa",
+      "added": "{time} aggiunti a \"{item}\"",
+      "noItem": "Il cronometro si è fermato, ma questa voce non è più nel tuo rapporto.",
+      "replaceTitle": "Sostituire il cronometro?",
+      "replaceText": "Un cronometro è già in corso per \"{item}\". Si fermerà senza essere conteggiato.",
+      "replace": "Sostituisci",
+      "channel": "Cronometro in corso",
+      "ongoingBody": "Tocca per mettere in pausa o terminare",
+      "pickButton": "Avvia un cronometro",
+      "pickTitle": "Cosa vuoi cronometrare?",
+      "pickHint": "Quando finisci, i minuti vengono aggiunti da soli al rapporto di oggi.",
+      "pickEmpty": "Nessuna voce del tuo rapporto è contata a tempo.",
+      "todayMinutes": "{time} oggi",
+      "notYet": "Non ancora oggi"
+    }
+  },
+  "reminder": {
+    "comeback": {
+      "channel": "Promemoria discreti",
+      "day3Title": "Il Signore ti aspetta",
+      "day3Body": "Una parola sulla tua giornata? Basta anche una sola voce.",
+      "day7Title": "È passata una settimana",
+      "day7Body": "Riprendi quando vuoi, ovunque tu sia.",
+      "day21Title": "Il tuo posto è sempre qui",
+      "day21Body": "Il tuo rapporto ti aspetta, senza niente da recuperare.",
+      "setting": "Ricordamelo se mi fermo per qualche giorno",
+      "settingText": "Al massimo 3 brevi messaggi, poi più nulla"
+    },
+    "title": "Il tuo rapporto giornaliero",
+    "body": "Prenditi un minuto per segnare la tua lettura, la tua preghiera… prima che la giornata finisca.",
+    "channel": "Promemoria del rapporto",
+    "settings": "Promemoria serale",
+    "off": "Disattivato",
+    "switchLabel": "Ricordami di compilare la mia giornata",
+    "switchHint": "Solo quando la giornata non è ancora compilata.",
+    "time": "Ora del promemoria",
+    "offerTitle": "Un promemoria ogni sera?",
+    "offerText": "Se la tua giornata non è ancora compilata, l'app te lo ricorda all'ora che scegli. Niente se è già fatto.",
+    "offerAccept": "Attiva il promemoria",
+    "offerLater": "Più tardi",
+    "enabled": "Promemoria impostato alle {time}",
+    "denied": "Le notifiche sono bloccate per CMFI Connect. Consentile nelle impostazioni del telefono."
+  },
+  "export": {
+    "title": "Esporta",
+    "period": "Periodo",
+    "thisWeek": "Questa settimana",
+    "lastWeek": "Settimana scorsa",
+    "thisMonth": "Questo mese",
+    "lastMonth": "Mese scorso",
+    "thisYear": "Quest'anno",
+    "custom": "Altre date",
+    "customPick": "Scegli le date",
+    "format": "Formato",
+    "pdf": "PDF",
+    "pdfHint": "Un documento da inviare o stampare",
+    "csv": "Foglio di calcolo",
+    "csvHint": "Un file CSV per Excel o Google Sheets",
+    "text": "Messaggio",
+    "textHint": "Un riepilogo da incollare su WhatsApp",
+    "button": "Esporta",
+    "shareButton": "Condividi",
+    "preview(plural, param=filled)": {
+      "one": "{filled} giorno compilato su {total} · {items}",
+      "other": "{filled} giorni compilati su {total} · {items}"
+    },
+    "previewItems(plural, param=n)": {
+      "one": "{n} voce",
+      "other": "{n} voci"
+    },
+    "empty": "Nessun rapporto in questo periodo.",
+    "tooLong": "Scegli al massimo 366 giorni.",
+    "fileName": "rapporto-giornaliero",
+    "subject": "Il mio rapporto giornaliero, {period}",
+    "doc": {
+      "title": "Rapporto giornaliero",
+      "regularity": "Regolarità",
+      "daysFilled(plural, param=filled)": {
+        "one": "{filled} giorno compilato su {total}",
+        "other": "{filled} giorni compilati su {total}"
+      },
+      "totals": "Nel periodo",
+      "item": "Voce",
+      "total": "Totale",
+      "days": "Giorni",
+      "average": "Media / giorno compilato",
+      "goal": "Obiettivo raggiunto",
+      "detail": "Giorno per giorno",
+      "date": "Data",
+      "values": "Compilato",
+      "note": "Nota",
+      "noReport": "Nessun rapporto",
+      "generated": "Creato il {date} con CMFI Connect",
+      "page": "Pagina {n} / {total}",
+      "filledColumn": "Rapporto",
+      "yes": "sì",
+      "no": "no",
+      "sentFrom": "Inviato da CMFI Connect"
+    }
+  },
+  "items": {
+    "title": "Le mie voci",
+    "standardSection": "Standard · per tutti",
+    "personalSection": "Le mie voci personali",
+    "emptyPersonal": "Non hai ancora nessuna voce personale.",
+    "archive": "Archivia",
+    "archiveTitle": "Archiviare {code}?",
+    "archiveText": "Non ti verrà più proposta nel rapporto. I suoi dati restano nello storico.",
+    "archived": "{code} archiviata",
+    "create": "Crea una voce",
+    "footnote": "Una voce archiviata non ti viene più proposta nel rapporto, ma i suoi dati restano nello storico.",
+    "measure": {
+      "quantity": "Quantità · {unit}",
+      "quantityNoUnit": "Quantità",
+      "duration": "Durata",
+      "both": "Quantità ({unit}) e durata",
+      "bothNoUnit": "Quantità e durata"
+    },
+    "goalAdd": "Aggiungi un obiettivo",
+    "goal": "Obiettivo: {value} al giorno",
+    "goalTitle": "Obiettivo giornaliero",
+    "goalHint": "Ciò a cui punti ogni giorno. Resta sul tuo telefono.",
+    "goalRemove": "Rimuovi",
+    "goalSaved": "Obiettivo salvato",
+    "goalRemoved": "Obiettivo rimosso",
+    "edit": "Modifica {code}",
+    "limit": {
+      "title": "Più voci con Premium",
+      "text(plural, param=n)": {
+        "one": "Senza Premium puoi creare fino a {n} voce personale. Quelle che hai restano tutte tue, e archiviare una voce libera un posto. Con Premium crea quante ne vuoi per seguire tutto ciò che conta nel tuo cammino con Dio.",
+        "other": "Senza Premium puoi creare fino a {n} voci personali. Quelle che hai restano tutte tue, e archiviare una voce libera un posto. Con Premium crea quante ne vuoi per seguire tutto ciò che conta nel tuo cammino con Dio."
+      },
+      "discover": "Scopri Premium",
+      "later": "Non ora",
+      "count": "{used} su {limit}",
+      "countLabel": "Voci personali: {used} su {limit}"
+    }
+  },
+  "newItem": {
+    "title": "Nuova voce",
+    "code": "Codice",
+    "label": "Nome",
+    "help": "Lettere e numeri, massimo 20. Il codice di una voce standard (LB, PS…) non è disponibile.",
+    "measures": "Cosa misuri",
+    "quantity": "Una quantità",
+    "quantityHint": "Capitoli, pagine, persone…",
+    "unit": "Unità mostrata dopo il numero",
+    "unitHint": "persone",
+    "duration": "Una durata",
+    "durationHint": "In ore e minuti",
+    "noMeasure": "Scegli almeno una misura: una quantità, una durata o entrambe.",
+    "preview": "Anteprima nel tuo rapporto",
+    "previewCode": "CODICE",
+    "previewLabel": "Nome della voce",
+    "submit": "Crea la voce",
+    "created": "{code} creata.",
+    "codeTaken": "Questo codice è già usato, da una voce standard o da una delle tue voci (anche archiviata).",
+    "codeHint": "EVG",
+    "labelHint": "Evangelizzazione",
+    "editTitle": "Modifica la voce",
+    "save": "Salva",
+    "saved": "{code} è aggiornata.",
+    "measuresKept": "Ciò che misura non cambia: i giorni già compilati lo mantengono."
+  },
+  "more": {
+    "title": "Altro",
+    "editProfile": "Modifica il mio profilo",
+    "community": "Comunità",
+    "events": "Eventi",
+    "reports": "Rapporto giornaliero",
+    "myItems": "Le mie voci",
+    "app": "App",
+    "language": "Lingua",
+    "appearance": "Aspetto",
+    "themeSystem": "Automatico",
+    "themeSystemHint": "Automatico segue l'impostazione chiara o scura del tuo telefono.",
+    "themeLight": "Chiaro",
+    "themeDark": "Scuro",
+    "logout": "Esci",
+    "account": "Account",
+    "languageTitle": "Lingua dell'app",
+    "completeProfile": "Aggiungi il tuo nome",
+    "accompaniment": "Accompagnamento",
+    "exportReport": "Esporta il mio rapporto",
+    "logoutPendingTitle": "Giorni non ancora inviati",
+    "logoutPendingText(plural, param=n)": {
+      "one": "{n} giorno salvato senza rete non è ancora stato inviato. Se esci ora, andrà perso.",
+      "other": "{n} giorni salvati senza rete non sono ancora stati inviati. Se esci ora, andranno persi."
+    },
+    "logoutAnyway": "Esci",
+    "logoutSyncTitle": "Non ancora sul tuo account",
+    "logoutSyncText(plural, param=n)": {
+      "one": "{n} modifica (Bibbia, meditazioni…) non è ancora salvata sul tuo account. Verrà inviata la prossima volta che accederai da questo telefono.",
+      "other": "{n} modifiche (Bibbia, meditazioni…) non sono ancora salvate sul tuo account. Verranno inviate la prossima volta che accederai da questo telefono."
+    },
+    "admin": "Amministrazione",
+    "staff": "Team e ruoli",
+    "manageEvents": "Gestisci gli eventi",
+    "manageDocuments": "Gestisci i documenti",
+    "disciples": "I miei discepoli",
+    "version": "Versione {version}",
+    "copyright": "© {year} Christian Missionary Fellowship International. Tutti i diritti riservati."
+  },
+  "authorities": {
+    "title": "Le mie guide spirituali",
+    "intro": "Le persone che camminano con te nella fede: il tuo discepolatore e le tue altre guide.",
+    "discipleMaker": "Discepolatore",
+    "discipleMakerOf": "Discepolatore: {name}",
+    "noDiscipleMaker": "Ancora nessun discepolatore",
+    "others": "Altre guide",
+    "empty": "Non hai ancora aggiunto nessuno.",
+    "add": "Aggiungi una guida",
+    "remove": "Rimuovi",
+    "removeTitle": "Rimuovere {name}?",
+    "removeText": "{name} non sarà più nella tua lista di guide spirituali.",
+    "removed": "{name} non è più nella tua lista.",
+    "count(plural, param=n)": {
+      "zero": "Ancora nessuno",
+      "one": "{n} persona",
+      "other": "{n} persone"
+    },
+    "form": {
+      "title": "Nuova guida",
+      "emailHint": "nome@esempio.com",
+      "isDiscipleMaker": "È il mio discepolatore",
+      "isDiscipleMakerHelp": "La persona che ti segue personalmente. Ne hai uno solo.",
+      "discipleMakerTaken": "{name} è già il tuo discepolatore. Toglilo dalla lista per sceglierne un altro.",
+      "submit": "Aggiungi",
+      "added": "{name} è ora una delle tue guide.",
+      "searchLabel": "Il suo nome utente",
+      "searchHint": "nome utente",
+      "search": "Cerca",
+      "searchHelp": "Se usa CMFI Connect, trovalo con il suo nome utente. Riceverà la tua richiesta e i suoi contatti compariranno quando accetterà.",
+      "notFound": "Nessuno ha il nome utente @{username}.",
+      "invite": "Invitalo a unirsi a CMFI Connect",
+      "inviteText": "Ciao! Uso CMFI Connect per seguire il mio cammino con Dio e vorrei che mi accompagnassi. Installa l'app, crea il tuo account, poi mandami il tuo nome utente così ti aggiungo.",
+      "inviteMine": "Il mio nome utente: @{username}",
+      "manual": "Non è sull'app? Inserisci i suoi dati",
+      "backToSearch": "Cerca invece per nome utente",
+      "request": "Invia la richiesta",
+      "requested": "Richiesta inviata a {name}.",
+      "alreadyAdded": "Questa persona è già una delle tue guide.",
+      "makerExists": "Hai già un discepolatore.",
+      "yourself": "È il tuo stesso nome utente.",
+      "sharingHelp": "{name} vedrà i tuoi rapporti: le voci compilate, la tua regolarità e le tue percentuali, mai la tua nota. Puoi interrompere dalla sua scheda."
+    },
+    "statusPending": "In attesa",
+    "statusDeclined": "Rifiutata",
+    "pendingHelp": "I suoi contatti compariranno quando {name} accetterà.",
+    "requests": "Richieste",
+    "requestDiscipleMaker": "Ti chiede di essere il suo discepolatore",
+    "requestAuthority": "Ti chiede di accompagnarlo",
+    "accept": "Accetta",
+    "decline": "Rifiuta",
+    "acceptedRequest": "Ora accompagni {name}.",
+    "declinedRequest": "Richiesta di {name} rifiutata.",
+    "requestsCount(plural, param=n)": {
+      "one": "{n} richiesta da vedere",
+      "other": "{n} richieste da vedere"
+    },
+    "sharing": {
+      "title": "Condividi i miei rapporti",
+      "help": "{name} vede i tuoi rapporti: le voci compilate, la tua regolarità e le tue percentuali, mai la tua nota.",
+      "on": "I tuoi rapporti sono condivisi con {name}.",
+      "off": "{name} non vede più i tuoi rapporti."
+    },
+    "makeMaker": "Rendi il mio discepolatore",
+    "makeMakerTitle": "Rendere {name} il tuo discepolatore?",
+    "makeMakerText": "{name} sarà avvisato.",
+    "makeMakerTextFormer": "{name} sarà avvisato. {former} resta tra le tue guide.",
+    "madeMaker": "{name} è ora il tuo discepolatore.",
+    "financeSharing": {
+      "title": "Condividi il mio riepilogo finanziario",
+      "help": "{name} vede il riepilogo del tuo mese in percentuali e sì o no: mai un importo, una spesa o un creditore.",
+      "on": "Il tuo riepilogo finanziario è condiviso con {name}.",
+      "off": "{name} non vede più il tuo riepilogo finanziario."
+    }
+  },
+  "members": {
+    "username": "Nome utente",
+    "usernameHint": "nome.cognome",
+    "usernameHelp": "È così che gli altri membri ti troveranno.",
+    "usernameChecking": "Verifica in corso…",
+    "usernameFree": "@{username} è disponibile",
+    "usernameCurrent": "Questo è il tuo nome utente attuale",
+    "usernameTaken": "Questo nome utente è già preso.",
+    "usernameInvalid": "Da 3 a 30 caratteri: lettere, numeri, \".\" e \"_\", senza iniziare o finire con un segno.",
+    "usernameReserved": "Questo nome utente è riservato.",
+    "usernameSaved": "Nome utente salvato: @{username}",
+    "deleteAccount": {
+      "button": "Elimina il mio account",
+      "title": "Elimina il mio account",
+      "intro": "È definitivo. Il tuo account e tutto ciò che vi è collegato saranno cancellati:",
+      "itemProfile": "il tuo profilo, la foto, il nome utente e la password",
+      "itemReports": "tutti i tuoi rapporti, voci e obiettivi",
+      "itemAuthorities": "le tue guide spirituali e le richieste ricevute",
+      "itemEvents": "le tue iscrizioni agli eventi",
+      "itemPrayer": "le tue liste di preghiera, i ritiri e gli argomenti di insistenza",
+      "kept": "Gli eventi, le notizie, le foto e gli argomenti di preghiera che hai pubblicato come amministratore restano per la comunità, senza il tuo nome.",
+      "passwordHelp": "Per confermare che sei proprio tu.",
+      "confirm": "Elimina per sempre",
+      "done": "Il tuo account è stato eliminato. Dio ti benedica!",
+      "wrongPassword": "Password errata.",
+      "lastSuperadmin": "Sei l'unico superamministratore: dai questo ruolo a qualcun altro prima di eliminare il tuo account.",
+      "socialHelp": "Il tuo account accede con Google o Apple: è lui a confermare l'eliminazione, senza password.",
+      "socialMissing": "Accedi di nuovo con Google o Apple, poi riprova."
+    }
+  },
+  "admin": {
+    "title": "Team e ruoli",
+    "intro": "Gli amministratori gestiscono ciò che l'intera comunità condivide. Solo un superamministratore assegna o toglie un ruolo.",
+    "roleUser": "Membro",
+    "roleAdmin": "Amministratore",
+    "roleSuperadmin": "Superamministratore",
+    "giveRole": "Assegna un ruolo",
+    "you": "tu",
+    "roleFor": "Ruolo di @{username}",
+    "roleChanged": "@{username}: {role}",
+    "memberUsername": "Nome utente del membro",
+    "empty": "Ancora nessun amministratore."
+  },
+  "hymns": {
+    "searchHint": "Numero, titolo o parole",
+    "openNumber": "Vai a un numero",
+    "tabs": {
+      "all": "Tutti",
+      "favorites": "Preferiti",
+      "recent": "Recenti"
+    },
+    "chooseBook": "Scegli l'innario",
+    "count(plural, param=n)": {
+      "one": "{n} inno",
+      "other": "{n} inni"
+    },
+    "number": "N. {number}",
+    "emptyFavorites": "Tocca la stella di un inno per ritrovarlo qui.",
+    "emptyRecent": "Gli inni che apri compariranno qui.",
+    "noResult": "Nessun inno corrisponde a “{query}”.",
+    "otherBooks": "Negli altri innari",
+    "upToDate": "Gli innari sono aggiornati.",
+    "updated": "Gli innari sono stati aggiornati.",
+    "chorus": "Ritornello",
+    "chorusNumber": "Ritornello {label}",
+    "verse": "Strofa {label}",
+    "times": "×{n}",
+    "loadFailed": "Non è stato possibile aprire gli innari.",
+    "reader": {
+      "smaller": "Testo più piccolo",
+      "larger": "Testo più grande",
+      "display": "Visualizzazione",
+      "textSize": "Dimensione del testo",
+      "typeface": "Carattere",
+      "typefaceAuto": "Auto",
+      "typefaceSans": "Moderno",
+      "typefaceSerif": "Classico",
+      "typefaceAutoHelp": "Classico quando il testo è grande",
+      "background": "Sfondo",
+      "themeAuto": "Auto",
+      "themeLight": "Chiaro",
+      "themeSepia": "Seppia",
+      "themeDark": "Scuro",
+      "repeatChorus": "Ripeti il ritornello dopo ogni strofa",
+      "keepScreenOn": "Mantieni lo schermo acceso",
+      "addFavorite": "Aggiungi ai preferiti",
+      "removeFavorite": "Rimuovi dai preferiti",
+      "favoriteAdded": "Aggiunto ai preferiti",
+      "favoriteRemoved": "Rimosso dai preferiti",
+      "more": "Altre opzioni",
+      "copy": "Copia il testo",
+      "copied": "Testo copiato",
+      "project": "Modalità proiezione",
+      "pinchHint": "Pizzica lo schermo per ingrandire o rimpicciolire il testo.",
+      "notFound": "Questo inno non è più nell'innario.",
+      "share": "Condividi il testo",
+      "shareLines": "Condividi un estratto",
+      "themeBook": "Libro",
+      "previous": "Inno precedente",
+      "next": "Inno successivo"
+    },
+    "projection": {
+      "exit": "Esci dalla modalità proiezione",
+      "previous": "Strofa precedente",
+      "next": "Strofa successiva",
+      "position": "{current} / {total}",
+      "hint": "Tocca a destra per andare avanti, a sinistra per tornare indietro."
+    },
+    "pad": {
+      "title": "Vai all'inno",
+      "open": "Apri",
+      "erase": "Cancella",
+      "notFound": "Nessun inno n. {number} in questo innario",
+      "placeholder": "Digita un numero"
+    },
+    "changeBook": "Cambia innario",
+    "random": "Casuale",
+    "lyrics": {
+      "hint": "Tocca una riga per aggiungerla",
+      "chosen(plural, param=n)": {
+        "one": "{n} riga scelta",
+        "other": "{n} righe scelte"
+      },
+      "share": "Condividi",
+      "clear": "Cancella la selezione",
+      "image": "Immagine",
+      "text": "Testo",
+      "color": "Colore della scheda",
+      "save": "Salva",
+      "saved": "Immagine salvata nelle tue foto",
+      "saveDenied": "Consenti l'accesso alle tue foto per salvare l'immagine.",
+      "saveFailed": "Non è stato possibile salvare l'immagine.",
+      "shareImage": "Condividi l'immagine",
+      "shareText": "Condividi il testo",
+      "copy": "Copia",
+      "reference": "— Inno {number}, {title}"
+    },
+    "audio": {
+      "listen": "Ascolta questo inno",
+      "pause": "Pausa",
+      "resume": "Riprendi",
+      "stop": "Interrompi l'ascolto",
+      "offline": "Questo inno non si può ancora ascoltare senza rete. Dopo averlo ascoltato una volta, resta sul tuo telefono.",
+      "hasAudio": "Da ascoltare",
+      "nowPlaying": "In ascolto"
+    }
+  },
+  "comingSoon": {
+    "badge": "Prossimamente",
+    "backHome": "Torna alla home"
+  },
+  "events": {
+    "title": "Eventi",
+    "featured": "In evidenza",
+    "upcoming": "In arrivo",
+    "past": "Edizioni passate",
+    "emptyTitle": "Nessun evento in arrivo",
+    "emptyText": "Le conferenze e gli incontri di tutta la comunità compariranno qui, con il loro programma.",
+    "manage": "Gestisci gli eventi",
+    "next": "Prossimo evento",
+    "seeAll": "Tutti gli eventi",
+    "homeText": "Gli incontri della comunità, il loro programma e le novità.",
+    "today": "Oggi",
+    "tomorrow": "Domani",
+    "inDays(plural, param=n)": {
+      "one": "Tra {n} giorno",
+      "other": "Tra {n} giorni"
+    },
+    "daysLeft(plural, param=n)": {
+      "one": "{n} giorno",
+      "other": "{n} giorni"
+    },
+    "onNow": "In corso",
+    "over": "Concluso",
+    "cancelled": "Annullato",
+    "draft": "Bozza",
+    "registered": "Iscritto",
+    "stateOpen": "Iscrizioni aperte",
+    "stateClosed": "Iscrizioni chiuse",
+    "stateFull": "Al completo",
+    "registrations(plural, param=n)": {
+      "zero": "Sii il primo a iscriverti",
+      "one": "{count} iscritto",
+      "other": "{count} iscritti"
+    },
+    "people(plural, param=n)": {
+      "one": "{count} persona",
+      "other": "{count} persone"
+    },
+    "placesLeft(plural, param=n)": {
+      "zero": "nessun posto rimasto",
+      "one": "{count} posto rimasto",
+      "other": "{count} posti rimasti"
+    },
+    "oneDay": "Dal {start} al {end}",
+    "severalDays": "Inizia il {startDay} alle {start}, finisce il {endDay} alle {end}",
+    "venueTime": "Ora di {place}",
+    "addToCalendar": "Aggiungi al calendario",
+    "share": "Condividi",
+    "directions": "Indicazioni",
+    "viewPoster": "Vedi la locandina",
+    "tabs": {
+      "program": "Programma",
+      "news": "Novità",
+      "info": "Info",
+      "photos": "Foto"
+    },
+    "noProgram": "Il programma sarà pubblicato presto.",
+    "noNews": "Ancora nessuna novità per questo evento.",
+    "pinned": "In primo piano",
+    "now": "In corso adesso",
+    "hymn": "Inno {number}",
+    "about": "Informazioni",
+    "fees": "Quota",
+    "deadline": "Iscrizioni fino al {date}",
+    "contact": "Contatto",
+    "call": "Chiama {name}",
+    "otherEditions": "Altre edizioni",
+    "cancelledBanner": "Questo evento è annullato.",
+    "calendarFailed": "Non è stato possibile aprire il calendario del telefono.",
+    "linkFailed": "Non è stato possibile aprire questo link.",
+    "shareText": "{title}\n{dates} · {place}\nIscriviti nell'app CMFI Connect.",
+    "full": "Non ci sono più posti per questo evento.",
+    "closed": "Le iscrizioni a questo evento sono chiuse.",
+    "register": {
+      "cta": "Ci sarò",
+      "title": "Ci sarò",
+      "people": "Quanti siete?",
+      "peopleHint": "Tu incluso, con la tua famiglia o il tuo gruppo.",
+      "less": "Una persona in meno",
+      "more": "Una persona in più",
+      "lodging": "Ho bisogno di un alloggio",
+      "lodgingHint": "Gli organizzatori pianificano i posti letto.",
+      "departure": "Città di partenza",
+      "departureHint": "Es. Douala",
+      "confirm": "Conferma la mia iscrizione",
+      "update": "Aggiorna",
+      "cancel": "Annulla la mia iscrizione",
+      "done": "Fatto, sei iscritto! Te lo ricorderemo il giorno prima.",
+      "updated": "La tua iscrizione è aggiornata.",
+      "cancelled": "La tua iscrizione è annullata.",
+      "edit": "Modifica",
+      "youAre": "Sei iscritto",
+      "cancelTitle": "Annullare la tua iscrizione?",
+      "cancelText": "Il tuo posto andrà a qualcun altro.",
+      "keep": "Tieni il mio posto",
+      "lodgingShort": "alloggio",
+      "youAreHint": "Ti aspettiamo!"
+    },
+    "reminder": {
+      "channel": "Promemoria degli eventi",
+      "tomorrow": "Domani: {title}",
+      "soon": "Tra 1 ora: {title}"
+    },
+    "admin": {
+      "title": "Gestisci gli eventi",
+      "create": "Crea un evento",
+      "edit": "Modifica l'evento",
+      "empty": "Ancora nessun evento. Crea il primo!",
+      "poster": "Locandina",
+      "posterAdd": "Scegli una locandina",
+      "posterChange": "Cambia la locandina",
+      "posterRemove": "Rimuovi la locandina",
+      "posterHint": "Consigliato verticale 4:5 (1080 × 1350), JPEG o PNG.",
+      "uploading": "Invio dell'immagine…",
+      "general": "L'evento",
+      "titleField": "Titolo",
+      "titleHint": "Es. Conferenza annuale 2026",
+      "titleRequired": "Dai un titolo all'evento.",
+      "theme": "Tema",
+      "themeHint": "Es. Camminare nello Spirito",
+      "verse": "Versetto del tema",
+      "description": "Presentazione",
+      "when": "Date",
+      "starts": "Inizio",
+      "ends": "Fine",
+      "endsBeforeStart": "La fine deve essere dopo l'inizio.",
+      "timeZone": "Orari del luogo ({zone}).",
+      "where": "Luogo",
+      "venue": "Luogo",
+      "venueHint": "Es. Centro conferenze di Mvolyé",
+      "address": "Indirizzo",
+      "city": "Città",
+      "country": "Paese",
+      "mapsUrl": "Link di Google Maps",
+      "registration": "Iscrizione",
+      "registrationOpen": "Iscrizioni aperte",
+      "deadline": "Scadenza",
+      "noDeadline": "Nessuna scadenza",
+      "capacity": "Posti",
+      "capacityHint": "Vuoto: nessun limite",
+      "asksLodging": "Chiedi chi ha bisogno di un alloggio",
+      "asksDeparture": "Chiedi la città di partenza",
+      "fees": "Quota",
+      "feesHint": "Es. Ingresso gratuito. Pasti: 2.000 FCFA al giorno.",
+      "contact": "Contatto",
+      "contactName": "Nome del contatto",
+      "contactPhone": "Telefono del contatto",
+      "visibility": "Visibilità",
+      "statusDraft": "Bozza",
+      "statusDraftHint": "Solo gli amministratori lo vedono",
+      "statusPublished": "Pubblicato",
+      "statusPublishedHint": "Tutta la comunità lo vede",
+      "statusCancelled": "Annullato",
+      "statusCancelledHint": "Mostrato come annullato, senza iscrizioni",
+      "saved": "Evento salvato.",
+      "menu": "Gestisci",
+      "program": "Programma",
+      "registrants": "Iscritti",
+      "post": "Pubblica una novità",
+      "photos": "Aggiungi foto",
+      "nextEdition": "Prepara la prossima edizione",
+      "delete": "Elimina l'evento",
+      "deleteTitle": "Eliminare questo evento?",
+      "deleteText": "Saranno eliminate anche le sue iscrizioni, novità e foto.",
+      "deleteConfirm": "Elimina",
+      "deleted": "Evento eliminato.",
+      "nextEditionTitle": "Preparare la prossima edizione?",
+      "nextEditionText": "Viene creata una bozza un anno dopo, con lo stesso luogo e programma. Puoi modificare tutto prima di pubblicarla.",
+      "nextEditionConfirm": "Prepara",
+      "nextEditionDone": "La prossima edizione è pronta come bozza.",
+      "programEmpty": "Aggiungi i momenti dell'evento: accoglienza, culti, insegnamenti, notte di preghiera…",
+      "addSession": "Aggiungi un momento",
+      "editSession": "Modifica questo momento",
+      "sessionTitle": "Titolo",
+      "sessionTitleHint": "Es. Culto di apertura",
+      "speaker": "Relatore",
+      "place": "Sala",
+      "day": "Giorno",
+      "from": "Dalle",
+      "to": "Alle",
+      "hymns": "Inni",
+      "hymnsHint": "Numeri, es. 12, 45",
+      "removeSession": "Rimuovi",
+      "saveProgram": "Salva il programma",
+      "programSaved": "Programma salvato.",
+      "registrantsEmpty": "Nessuno si è ancora iscritto.",
+      "totalRegistrations": "Iscrizioni",
+      "totalPeople": "Persone",
+      "totalLodging": "Da alloggiare",
+      "byCity": "Per città di partenza",
+      "list": "Elenco",
+      "exportCsv": "Esporta l'elenco (CSV)",
+      "csvHeader": "Nome,Nome utente,Telefono,Chiesa,Assemblea,Persone,Alloggio,Città di partenza,Iscritto il",
+      "yes": "sì",
+      "no": "no",
+      "postBody": "Messaggio",
+      "postBodyHint": "Es. Le iscrizioni sono aperte!",
+      "postImage": "Aggiungi un'immagine",
+      "postPinned": "Fissa in alto",
+      "postSend": "Pubblica",
+      "postDone": "Novità pubblicata.",
+      "postDelete": "Elimina questa novità",
+      "postDeleted": "Novità eliminata.",
+      "photosAdded(plural, param=n)": {
+        "one": "{n} foto aggiunta.",
+        "other": "{n} foto aggiunte."
+      },
+      "photosSending": "Invio delle foto ({done}/{total})…",
+      "photoDelete": "Elimina questa foto",
+      "photoDeleted": "Foto eliminata.",
+      "confirmDelete": "Elimina",
+      "price": "Prezzo a persona (FCFA)",
+      "priceHint": "Vuoto: gratuito. Pagato con mobile money all'iscrizione."
+    },
+    "upcomingCount(plural, param=n)": {
+      "one": "{n} evento in arrivo",
+      "other": "{n} eventi in arrivo"
+    },
+    "slide": "Evento {current} di {total}",
+    "pay": {
+      "title": "Pagamento con mobile money",
+      "perPerson": "{price} a persona",
+      "total": "Totale da pagare",
+      "phone": "Numero mobile money",
+      "phoneHint": "+237 6 70 00 00 00",
+      "phoneHelp": "Con il prefisso internazionale. La richiesta di pagamento arriva su questo telefono.",
+      "operator": "Operatore",
+      "pay": "Paga {amount}",
+      "waitingTitle": "Conferma sul tuo telefono",
+      "waitingText": "Una richiesta di {amount} sta arrivando sul tuo telefono. Inserisci il PIN mobile money per approvarla.",
+      "waitingSlow": "Siamo ancora in attesa. La tua iscrizione sarà confermata appena arriva il pagamento, anche se chiudi questa finestra.",
+      "close": "Chiudi",
+      "retry": "Riprova",
+      "done": "Pagamento ricevuto: sei iscritto!",
+      "failedTitle": "Il pagamento non è andato a buon fine",
+      "paidNote": "Iscrizione pagata. Per annullarla, contatta gli organizzatori: ti rimborseranno.",
+      "peopleLocked": "Il numero di persone pagate non può più cambiare.",
+      "failures": {
+        "insufficientBalance": "Questo conto mobile money non ha saldo sufficiente.",
+        "payerNotFound": "Questo numero non ha un conto mobile money con questo operatore.",
+        "limitReached": "Questo conto mobile money ha raggiunto il suo limite.",
+        "notApproved": "Il pagamento non è stato approvato: PIN non inserito o rifiutato.",
+        "unavailable": "L'operatore non è disponibile al momento. Riprova più tardi.",
+        "generic": "Il pagamento non è riuscito. Riprova, o usa un altro numero.",
+        "sandbox": "In modalità test sono accettati solo numeri di prova: usa ad esempio 6 53 45 67 89."
+      },
+      "later": "Pagherò più tardi",
+      "toPay": "Da pagare: {amount}",
+      "payNow": "Paga",
+      "unavailable": "Il pagamento con mobile money non è ancora disponibile: iscriviti ora, potrai pagare più tardi.",
+      "laterDone": "Sei iscritto! Ricordati di pagare {amount} prima dell'evento.",
+      "paidShort": "pagato",
+      "how": "Come vuoi pagare?",
+      "methodMobile": "Mobile Money",
+      "methodCard": "Carta bancaria",
+      "cardNote": "Paghi su una pagina di pagamento sicura (Visa, Mastercard).",
+      "payCard": "Paga {amount} con carta",
+      "waitingCardTitle": "Completa il pagamento sulla pagina sicura",
+      "waitingCardText": "Inserisci la tua carta sulla pagina di pagamento sicura. La tua iscrizione viene confermata qui appena arriva il pagamento.",
+      "reopen": "Riapri la pagina di pagamento"
+    }
+  },
+  "notifications": {
+    "title": "Notifiche",
+    "channel": "Annunci della comunità",
+    "empty": "Ancora nessuna notifica",
+    "emptyHint": "Gli annunci della comunità arriveranno qui.",
+    "unreadLabel": "Non letto: {title}",
+    "documents(plural, param=n)": {
+      "one": "{n} documento PDF",
+      "other": "{n} documenti PDF"
+    },
+    "unread(plural, param=n)": {
+      "one": "{n} non letto",
+      "other": "{n} non letti"
+    },
+    "image": "Immagine {n}",
+    "document": "Documento PDF",
+    "documentSize": "{kb} KB"
+  },
+  "premium": {
+    "name": "CMFI Connect Premium",
+    "pill": "Premium",
+    "subtitle": "Vai più a fondo nel tuo cammino con Dio e sostieni l'opera.",
+    "widgetTitle": "Il widget nella schermata home",
+    "widgetText": "Il rapporto di oggi e i tuoi obiettivi sulla schermata home, senza aprire l'app.",
+    "statsTitle": "I tuoi obiettivi nell'anno",
+    "statsText": "Il bilancio del tuo anno e come crescono i tuoi obiettivi, settimana dopo settimana.",
+    "itemsTitle": "Voci illimitate",
+    "itemsText": "Crea tutte le voci personali che vuoi nel tuo rapporto.",
+    "supportTitle": "Sostieni l'opera",
+    "supportText": "Il tuo sostegno mantiene in vita l'app e le sue novità per tutta la comunità.",
+    "annual": "Annuale",
+    "lifetime": "A vita",
+    "monthly": "Mensile",
+    "perYear": "{price} / anno",
+    "once": "{price} una tantum",
+    "perMonth": "{price} / mese",
+    "annualPerMonth": "cioè {price} al mese",
+    "best": "Più conveniente",
+    "trialDays(plural, param=n)": {
+      "one": "Prova gratuita di {n} giorno",
+      "other": "Prova gratuita di {n} giorni"
+    },
+    "trialMonths(plural, param=n)": {
+      "one": "Prova gratuita di {n} mese",
+      "other": "Prova gratuita di {n} mesi"
+    },
+    "subscribe": "Abbonati",
+    "startTrial": "Inizia la prova gratuita",
+    "restore": "Ripristina gli acquisti",
+    "restored": "Premium è tornato su questo telefono",
+    "nothingToRestore": "Nessun acquisto Premium per questo account",
+    "thanks": "Grazie! Premium è attivo.",
+    "failed": "L'acquisto non è andato a buon fine. Riprova tra un momento.",
+    "pending": "Il tuo acquisto è in attesa di approvazione. Premium si attiverà appena sarà accettato.",
+    "renews": "L'abbonamento si rinnova automaticamente. Puoi annullarlo in qualsiasi momento nelle impostazioni del tuo account {store}.",
+    "terms": "Condizioni d'uso",
+    "trialThen": "{trial}, poi {price}",
+    "savePercent": "−{percent}",
+    "choose": "Scegli il tuo piano",
+    "cancelAnytime": "Nessun vincolo, annulli quando vuoi",
+    "restoreShort": "Ripristina",
+    "semiannual": "6 mesi",
+    "perSemester": "{price} / 6 mesi",
+    "buyLifetime": "Acquista a vita",
+    "lifetimeNote": "A vita: un solo pagamento, nessun abbonamento, niente si rinnova.",
+    "manage": "Gestisci il mio abbonamento",
+    "manageFailed": "La gestione dell'abbonamento non si apre. Riprova più tardi.",
+    "unavailable": "Le offerte non sono disponibili al momento.",
+    "privacy": "Privacy",
+    "activeTitle": "Hai Premium",
+    "activeText": "Grazie per il tuo sostegno a CMFI Connect! Il widget, il tuo anno, il tuo bilancio, gli insegnamenti offline e le voci illimitate sono sbloccati.",
+    "staffText": "Premium ti è offerto in quanto membro del team di CMFI Connect.",
+    "moreSubtitle": "Widget, il tuo anno, insegnamenti offline, voci illimitate",
+    "become": "Passa a Premium",
+    "moreActive": "Attivo",
+    "unlock": "Sblocca con Premium",
+    "termsShort": "Condizioni",
+    "crown": "Membro Premium",
+    "offlineTitle": "Insegnamenti offline",
+    "offlineText": "Scarica i messaggi e ascoltali ovunque, anche senza connessione.",
+    "yearTitle": "“Il tuo anno con Dio”",
+    "yearText": "La storia del tuo anno: la tua fedeltà, il tuo tempo di preghiera, i tuoi momenti forti, da conservare e condividere.",
+    "freeForAll": "La Bibbia, la preghiera, i ritiri, il rapporto e gli inni restano gratuiti per tutti.",
+    "includes": "Con Premium",
+    "end": {
+      "channel": "Fine di Premium",
+      "weekTitle": "Il tuo Premium sta per finire",
+      "weekBody": "Mancano 7 giorni, fino al {date}. Rinnovalo per conservare il tuo anno e il tuo widget.",
+      "dayTitle": "Il tuo Premium finisce domani",
+      "dayBody": "Rinnovalo ora per non perdere nulla: il nuovo periodo si aggiunge alla fine.",
+      "renewTitle": "Il tuo Premium si rinnova presto",
+      "renewBody": "Il {date} arriverà una richiesta di pagamento sul tuo telefono: approvala con il tuo PIN per continuare."
+    },
+    "nudge": {
+      "title": "Tieni traccia del tuo cammino",
+      "text": "Il tuo anno con Dio, come progrediscono i tuoi obiettivi e il widget nella schermata home.",
+      "action": "Scopri Premium",
+      "close": "Nascondi"
+    },
+    "preview": "Anteprima dei tuoi obiettivi con Premium",
+    "renewal": {
+      "line": "Rinnovo automatico: prossima richiesta di pagamento il {date}, al {phone}.",
+      "stop": "Interrompi il rinnovo",
+      "stopTitle": "Interrompere il rinnovo?",
+      "stopText": "Non verranno più inviate richieste di pagamento. Premium continua fino alla fine del periodo.",
+      "stopConfirm": "Interrompi",
+      "stopped": "Rinnovo automatico interrotto."
+    },
+    "devCancel": "Annulla l'abbonamento (dev)",
+    "devCancelTitle": "Annulla l'abbonamento",
+    "devCancelText": "Il Premium acquistato nello store (Test Store) viene dimenticato su questo telefono, per provare un nuovo acquisto. Il Premium dal sito web o offerto al team non cambia.",
+    "devCancelDone": "Abbonamento annullato (dev)",
+    "exportTitle": "Esporta e importa il tuo rapporto",
+    "exportText": "Per settimana o per mese, in PDF o Excel.",
+    "welcome": {
+      "titleBefore": "Vai più a fondo nel tuo ",
+      "titleMarked": "cammino",
+      "titleAfter": " con Dio",
+      "freeMonths(plural, param=n)": {
+        "one": "Il tuo primo mese è gratuito",
+        "other": "I tuoi primi {n} mesi sono gratuiti"
+      },
+      "freeDays(plural, param=n)": {
+        "one": "Il tuo primo giorno è gratuito",
+        "other": "I tuoi primi {n} giorni sono gratuiti"
+      },
+      "monthsTag(plural, param=n)": {
+        "one": "{n} mese gratis",
+        "other": "{n} mesi gratis"
+      },
+      "daysTag(plural, param=n)": {
+        "one": "{n} giorno gratis",
+        "other": "{n} giorni gratis"
+      },
+      "monthlyLine": "{price} al mese, senza vincoli",
+      "annualLine": "{price} all'anno, solo {perMonth} al mese",
+      "subscribeAt": "Abbonati · {price}",
+      "later": "Forse più tardi",
+      "yearText": "La tua fedeltà e i tuoi momenti forti, da conservare.",
+      "statsText": "Come crescono, settimana dopo settimana.",
+      "offlineText": "Ascolta i messaggi ovunque.",
+      "supportText": "L'app vive e cresce per tutta la comunione."
+    }
+  },
+  "homeWidget": {
+    "title": "Oggi",
+    "done": "Fatto",
+    "todo": "Da compilare",
+    "open": "Compila",
+    "locked": "Attiva il widget con Premium",
+    "signedOut": "Accedi all'app"
+  },
+  "ministry": {
+    "title": "Il nostro ministero",
+    "tagline": "Fino agli estremi confini della terra",
+    "count(plural, param=n)": {
+      "one": "{n} nazione",
+      "other": "{n} nazioni"
+    },
+    "fromYaounde": "Da Yaoundé, il Vangelo va di nazione in nazione.",
+    "dragHint": "Fai ruotare il globo con il dito, tocca una nazione.",
+    "globeLabel(plural, param=n)": {
+      "one": "Globo: {n} nazione dove l'opera è presente. L'elenco qui sotto la indica.",
+      "other": "Globo: {n} nazioni dove l'opera è presente. L'elenco qui sotto le indica tutte."
+    },
+    "voyage": "Viaggio",
+    "pause": "Pausa",
+    "previous": "Nazione precedente",
+    "next": "Nazione successiva",
+    "number": "Nazione n. {n}",
+    "since": "Dal {year}",
+    "pray": "Prega",
+    "prayTitle": "Prega per {country}",
+    "prayThanks": "Ringrazia per l'opera di Dio in {country}.",
+    "prayAssemblies": "Prega per le assemblee di {country} e per i loro responsabili.",
+    "prayUnreached": "Prega perché quelli che non hanno ancora creduto in {country} incontrino Gesù.",
+    "purpose": "Il nostro scopo",
+    "nations": "Le nazioni",
+    "search": "Cerca una nazione",
+    "none": "Nessuna nazione corrisponde",
+    "homeText(plural, param=n)": {
+      "one": "Presenti in {n} nazione",
+      "other": "Presenti in {n} nazioni"
+    },
+    "nationsSubtitle": "Il globo e il viaggio di nazione in nazione",
+    "purposeSubtitle": "I nostri tre obiettivi",
+    "missionaries": "I nostri missionari",
+    "missionariesSubtitle": "Quelli che il Signore manda alle nazioni",
+    "heroes": "I nostri eroi",
+    "heroesSubtitle": "Quelli la cui fede ci ispira",
+    "founder": "Il nostro fondatore",
+    "founderSubtitle": "Prof. Zacharias Tanee Fomum",
+    "leader": "Il nostro responsabile",
+    "leaderSubtitle": "Theodore Andoseh",
+    "missionariesEmpty": "I ritratti dei nostri missionari arriveranno presto.",
+    "heroesEmpty": "I ritratti dei nostri eroi arriveranno presto.",
+    "personGone": "Questo ritratto non è più disponibile.",
+    "photoOf": "Foto di {name}",
+    "keyDates": "Date chiave",
+    "life": "La sua vita",
+    "story": "La loro storia",
+    "goalOf": "IL NOSTRO OBIETTIVO · {n}/{total}",
+    "previousGoal": "Obiettivo precedente",
+    "nextGoal": "Obiettivo successivo",
+    "media(map)": {
+      "books": "Libri",
+      "tracts": "Opuscoli",
+      "magazines": "Riviste",
+      "cds": "CD",
+      "dvds": "DVD",
+      "radio": "Radio",
+      "tv": "Televisione",
+      "internet": "Internet"
+    },
+    "goals": {
+      "crusade": {
+        "title": "La Crociata del Vangelo a ogni creatura",
+        "text": "Predicare il Vangelo a ogni persona che vivrà nella nostra generazione, in modo che 10 miliardi di persone siano raggiunte dal Vangelo predicato nella potenza dello Spirito Santo, usando ogni mezzo di comunicazione (i nostri libri, opuscoli, riviste, CD, DVD, radio, televisione e Internet) nel modo più urgente possibile.",
+        "reached": "persone raggiunte dal Vangelo"
+      },
+      "disciples": {
+        "title": "Fare discepoli",
+        "text": "Portare 1 miliardo di persone in 250 nazioni a conoscere Gesù Cristo come Signore e Salvatore, farne dei discepoli che gli ubbidiscono in ogni cosa e organizzarli perché si riuniscano in 25 milioni di chiese nelle case entro l'anno 2065.",
+        "people": "discepoli",
+        "nations": "nazioni",
+        "churches": "chiese nelle case",
+        "by": "entro il {year}"
+      },
+      "revival": {
+        "title": "Affrettare il risveglio mondiale",
+        "text": "Cooperare con Dio, mediante il digiuno e l'intercessione, per il risveglio mondiale che squarcerà i cieli, scuoterà la terra e glorificherà Cristo nella nostra generazione, per affrettare l'imminente ritorno dal cielo del nostro Signore Gesù Cristo, che viene incontro alla sua Sposa preparata.",
+        "fasting": "Digiuno",
+        "intercession": "Intercessione",
+        "pray": "Prega ora"
+      }
+    },
+    "lives": {
+      "founder": {
+        "name": "Prof. Zacharias Tanee Fomum",
+        "line": "1945 – 2009 · Fondatore della CMFI",
+        "facts": [
+          "CMFI fondata",
+          "libri scritti",
+          "nazioni visitate"
+        ],
+        "dates": [
+          "Nasce il 20 giugno in Camerun, in una famiglia presbiteriana.",
+          "Dà la sua vita a Gesù Cristo il 13 giugno, tramite un opuscolo.",
+          "Si consacra interamente al Signore il 1º ottobre, in Sierra Leone.",
+          "Riempito di Spirito Santo il 24 ottobre, dopo sette giorni di preghiera.",
+          "Fonda la CMFI a Yaoundé il 12 maggio.",
+          "Riceve il titolo di Doctor of Science dall'Università di Durham.",
+          "Va a stare con il Signore il 14 marzo."
+        ],
+        "story": [
+          "Zacharias Tanee Fomum nacque il 20 giugno 1945 in Camerun, in una famiglia presbiteriana originaria di Batibo, nel Nord-Ovest. Ancora scolaro, diede la sua vita a Gesù Cristo il 13 giugno 1956, tramite un opuscolo intitolato «Qualcuno è morto per te».",
+          "Studente al Fourah Bay College in Sierra Leone, si consacrò senza riserve al Signore e al Suo servizio il 1º ottobre 1966. Il 24 ottobre 1970, al termine di sette giorni di preghiera e digiuno, fu riempito di Spirito Santo. Da allora la preghiera fu il centro della sua vita.",
+          "Dottore in chimica organica presso la Makerere University in Uganda, insegnò all'Università di Yaoundé, dove divenne professore. Seguì un centinaio di tesi e dissertazioni e, nel 2005, l'Università di Durham, in Gran Bretagna, gli conferì il titolo di Doctor of Science per l'insieme della sua opera.",
+          "Il 12 maggio 1975, a Yaoundé, fondò la Christian Missionary Fellowship International: un movimento per guadagnare anime, fare discepoli, piantare chiese e mandare missionari. Compì più di 700 viaggi missionari in Camerun e più di 500 in oltre 70 nazioni, su sei continenti.",
+          "Ogni giorno trascorreva lunghe ore da solo con Dio, guidò molte crociate, assedi e marce di preghiera, e digiunò spesso. Scrisse più di 150 libri sulla preghiera, il digiuno, la santità, il discepolato e la missione, letti in molte lingue.",
+          "Con sua moglie, Prisca Zei Fomum, ministra tra i bambini, ebbe sette figli, tutti impegnati nell'opera del Vangelo. Insieme vissero con semplicità, per dare la parte più grande del loro reddito al Vangelo.",
+          "Andò a stare con il Signore il 14 marzo 2009 e fu sepolto a Yaoundé il 21 marzo. L'opera da lui fondata continua tra le nazioni."
+        ]
+      },
+      "leader": {
+        "name": "Theodore Andoseh",
+        "line": "Responsabile della CMFI dal 2009",
+        "facts": [
+          "chiese piantate",
+          "anni in Nigeria",
+          "alla guida della CMFI"
+        ],
+        "dates": [
+          "Dà la sua vita a Gesù Cristo ascoltando la predicazione del Prof. Fomum.",
+          "Consacrato vescovo a Yaoundé.",
+          "Inviato come missionario in Nigeria con sua moglie, Adela.",
+          "Assume la guida della CMFI.",
+          "Porta i messaggi della 3ª Convenzione mondiale ai membri di 93 nazioni."
+        ],
+        "story": [
+          "Theodore Andoseh diede la sua vita a Gesù Cristo nel 1978, ascoltando la predicazione del Prof. Zacharias Tanee Fomum, che divenne suo padre spirituale e lo formò come discepolo.",
+          "Servì dapprima al suo fianco: come assistente di laboratorio all'Università di Yaoundé, poi come suo assistente personale e segretario privato. In quegli anni pubblicò il primo opuscolo sul risveglio, «Dio parla all'uomo che vuole ascoltare», e avviò la prima catena di preghiera a Yaoundé.",
+          "Come missionario nazionale, piantò più di cinquanta chiese in Camerun. Fu consacrato vescovo a Yaoundé nel 1989.",
+          "Nel 1994 partì come missionario per la Nigeria con sua moglie, Adela. Vi servirono per quattordici anni.",
+          "Dal 2009, quando il Prof. Fomum è andato a stare con il Signore, guida la CMFI tra le nazioni. Nel dicembre 2019, a Koume, vicino a Bertoua, ha portato i messaggi della terza Convenzione mondiale ai membri di 93 nazioni. È anche autore di diversi libri sul servire Dio e sull'edificazione della Chiesa."
+        ]
+      }
+    }
+  },
+  "prayer": {
+    "presence": {
+      "anyToday(plural, param=n)": {
+        "one": "{n} fratello o sorella ha già pregato oggi",
+        "other": "{n} fratelli e sorelle hanno già pregato oggi"
+      },
+      "today(plural, param=n)": {
+        "one": "{n} fratello o sorella ha già pregato questo ritiro oggi",
+        "other": "{n} fratelli e sorelle hanno già pregato questo ritiro oggi"
+      },
+      "reminder(plural, param=n)": {
+        "one": "Ogni giorno circa {n} fratello o sorella prega {when}.",
+        "other": "Ogni giorno circa {n} fratelli e sorelle pregano {when}."
+      },
+      "when(map)": {
+        "morning": "al mattino",
+        "noon": "a mezzogiorno",
+        "evening": "alla sera",
+        "night": "di notte"
+      }
+    },
+    "moments(map)": {
+      "morning": "Mattina",
+      "noon": "Mezzogiorno",
+      "evening": "Sera",
+      "night": "Notte"
+    },
+    "retreatOf(map)": {
+      "morning": "Ritiro del mattino",
+      "noon": "Ritiro di mezzogiorno",
+      "evening": "Ritiro della sera",
+      "night": "Ritiro della notte"
+    },
+    "hero": {
+      "now": "{retreat} · adesso",
+      "title": "15 minuti\ncon il Signore",
+      "preview(map)": {
+        "morning": "Ringrazia, consacra la tua giornata, il tuo lavoro, la tua famiglia…",
+        "noon": "La tua assemblea, i tuoi responsabili, 5 persone della tua lista, le nazioni…",
+        "evening": "La tua vita di preghiera, il tuo ministero, i tuoi collaboratori…",
+        "night": "I malati, il Vangelo tra le nazioni, protezione per la notte…"
+      },
+      "meta": "15 punti · 1 min ciascuno",
+      "start": "Inizia",
+      "allDone": "Tutti e 4 i ritiri del giorno sono fatti. Dio ti risponda!",
+      "doneNow": "{retreat} fatto. Prossimo: {next}"
+    },
+    "today": {
+      "toPray": "Da pregare",
+      "week(plural, param=n)": {
+        "zero": "Nessun ritiro questa settimana",
+        "one": "{n} ritiro questa settimana",
+        "other": "{n} ritiri questa settimana"
+      }
+    },
+    "routine": {
+      "title": "La tua routine quotidiana",
+      "count": "{done} su 4",
+      "days(plural, param=n)": {
+        "one": "{n} giorno su 7",
+        "other": "{n} giorni su 7"
+      },
+      "week": "{time} questa settimana",
+      "done": "Fatto · 15 min",
+      "now": "Adesso · 15 min",
+      "next": "Prossimo · 15 min",
+      "reminder": "Promemoria alle {time}",
+      "later(map)": {
+        "morning": "Al mattino · 15 min",
+        "noon": "A mezzogiorno · 15 min",
+        "evening": "Alla sera · 15 min",
+        "night": "Di notte · 15 min"
+      }
+    },
+    "together": "Preghiamo insieme",
+    "reminders": {
+      "title": "Promemoria dei ritiri",
+      "intro": "Un promemoria all'ora di ogni ritiro, solo se non è ancora fatto.",
+      "off": "Disattivato",
+      "channel": "Ritiri di preghiera",
+      "body": "15 minuti con il Signore."
+    },
+    "retreat": {
+      "title": "Ritiri di 15 minuti",
+      "hours(map)": {
+        "morning": "Quando ti svegli",
+        "noon": "Tra le 12 e le 14",
+        "evening": "Nel tardo pomeriggio",
+        "night": "Prima di dormire"
+      },
+      "reminderAt": "promemoria alle {time}",
+      "intro": "15 punti, un minuto ciascuno, con una musica soffusa se vuoi.",
+      "done": "Fatto oggi",
+      "start": "Inizia · 15 min",
+      "selfPaced": "Leggi con i tuoi tempi, senza timer",
+      "hints": {
+        "assembly": "La tua assemblea: {name}",
+        "assemblyMissing": "Aggiungi la tua assemblea al profilo",
+        "authorities": "Le tue guide: {names}",
+        "authoritiesMissing": "Aggiungi le tue guide spirituali in Altro",
+        "list": "Le mie liste · {list}",
+        "listEmpty": "La tua lista \"{list}\" è vuota: aggiungi dei nomi",
+        "nation": "Oggi: {name}",
+        "myCountry": "Il tuo paese: {name}",
+        "hymn": "Apri gli inni"
+      }
+    },
+    "session": {
+      "point": "Punto {n} di 15",
+      "remaining": "rimasti",
+      "paused": "in pausa",
+      "inYourList": "Nella tua lista · {list}",
+      "tomorrow": "Domani, i prossimi.",
+      "footer": "Lo schermo resta acceso · un minuto per punto",
+      "previous": "Punto precedente",
+      "next": "Punto successivo",
+      "pause": "Pausa",
+      "resume": "Riprendi",
+      "finish": "Termina il ritiro",
+      "quitTitle": "Interrompere il ritiro?",
+      "quitText": "Non sarà contato nella tua giornata.",
+      "quit": "Interrompi",
+      "keepPraying": "Continua a pregare",
+      "voiceOff": "Lettura ad alta voce",
+      "voiceOn": "Lettura ad alta voce attiva",
+      "musicOff": "Musica di sottofondo",
+      "musicOn": "Musica di sottofondo attiva"
+    },
+    "done": {
+      "title": "{retreat} terminato",
+      "text": "15 minuti con il Signore.\nHa ascoltato ognuna delle tue preghiere.",
+      "report": "Aggiunto al tuo rapporto",
+      "reportDetail": "Solo preghiera: +{added} min · {total} min oggi",
+      "undo": "Annulla",
+      "undone": "Ritiro tolto dalla tua giornata.",
+      "today": "Oggi",
+      "count(plural, param=n)": {
+        "one": "{n} ritiro su 4",
+        "other": "{n} ritiri su 4"
+      },
+      "verse": "«Non cessate mai di pregare.»",
+      "reference": "1 Tessalonicesi 5:17",
+      "finish": "Fine",
+      "hymn": "Canta un inno"
+    },
+    "topics": {
+      "title": "Argomenti della comunità",
+      "all": "Vedi tutto",
+      "empty": "Nessun argomento al momento. I responsabili pubblicheranno qui i prossimi.",
+      "categories(map)": {
+        "church": "Chiesa",
+        "nations": "Nazioni",
+        "sick": "I malati",
+        "event": "Evento",
+        "fasting": "Digiuno",
+        "other": "Argomento"
+      },
+      "until": "fino al {date}",
+      "archive": "Argomenti passati",
+      "archiveEmpty": "Nessun argomento passato.",
+      "current": "Al momento",
+      "documentSize": "{kb} KB",
+      "download": "Scarica il PDF",
+      "noDocument": "Nessun PDF",
+      "openDocument": "Apri il PDF"
+    },
+    "lists": {
+      "title": "Le mie liste di preghiera",
+      "private": "Solo per te",
+      "names(map)": {
+        "unbelievers": "Non ancora credenti",
+        "believers": "Credenti",
+        "backsliders": "Allontanati",
+        "coworkers": "Collaboratori"
+      },
+      "uses(map)": {
+        "unbelievers": "Il ritiro di mezzogiorno prega ogni giorno per 10 persone di questa lista (5 + 5), a turno.",
+        "believers": "Il ritiro di mezzogiorno prega ogni giorno per 5 persone di questa lista, a turno.",
+        "backsliders": "Il ritiro di mezzogiorno prega ogni giorno per 5 persone di questa lista, a turno.",
+        "coworkers": "Il ritiro della sera prega ogni giorno per 10 dei tuoi collaboratori (5 + 5), a turno."
+      },
+      "privateNote": "Solo tu puoi vederla.",
+      "count(plural, param=n)": {
+        "zero": "Nessuno",
+        "one": "{n} persona",
+        "other": "{n} persone"
+      },
+      "empty": "Ancora nessuno. Aggiungi le persone per cui preghi.",
+      "add": "Aggiungi una persona",
+      "prayedToday": "Oggi",
+      "next": "Prossimi",
+      "answeredTitle(map)": {
+        "unbelievers": "Hanno creduto nel Signore",
+        "believers": "Preghiere esaudite",
+        "backsliders": "Tornati al Signore",
+        "coworkers": "Preghiere esaudite"
+      },
+      "answeredOn": {
+        "unbelievers": "Ha creduto nel Signore il {date}",
+        "believers": "Esaudita il {date}",
+        "backsliders": "Tornato il {date}",
+        "coworkers": "Esaudita il {date}"
+      },
+      "markAnswered(map)": {
+        "unbelievers": "Ha creduto nel Signore!",
+        "believers": "Preghiera esaudita",
+        "backsliders": "Tornato al Signore!",
+        "coworkers": "Preghiera esaudita"
+      },
+      "answeredToast": "Gloria a Dio!",
+      "putBack": "Rimetti nella lista",
+      "answeredBanner(plural, param=n)": {
+        "one": "{n} preghiera esaudita questo mese",
+        "other": "{n} preghiere esaudite questo mese"
+      },
+      "lastAnswered": "{name}: {what}",
+      "sheet": {
+        "addTitle": "Aggiungi una persona",
+        "editTitle": "Modifica",
+        "name": "Nome",
+        "namePlaceholder": "Paolo M.",
+        "note": "Nota",
+        "notePlaceholder": "Collega, vicino, cugino…",
+        "list": "Lista",
+        "save": "Salva",
+        "remove": "Rimuovi dalla lista",
+        "removeTitle": "Rimuovere {name}?",
+        "removeText": "Non pregherai più per questa persona nei tuoi ritiri."
+      },
+      "addShort": "Aggiungi"
+    },
+    "importunity": {
+      "title": "Argomenti di insistenza",
+      "newTopic": "Nuovo argomento",
+      "intro": "Un argomento che porti davanti al Signore senza stancarti, finché arriva la risposta. Stabilisci un numero di proclamazioni e invita i tuoi fratelli e le tue sorelle a pregare con te.",
+      "invitedBy": "{name} ti invita a pregare",
+      "join": "Prego con voi",
+      "decline": "Non ora",
+      "joined": "Ora preghi per questo argomento.",
+      "progress": "{total} su {goal}",
+      "total(plural, param=n)": {
+        "one": "{count} proclamazione",
+        "other": "{count} proclamazioni"
+      },
+      "reached": "Obiettivo raggiunto!",
+      "closed": "Chiuso",
+      "participants(plural, param=n)": {
+        "one": "{n} prega",
+        "other": "{n} pregano"
+      },
+      "mine": "Tu: {n}",
+      "tapHint": "Tocca a ogni proclamazione",
+      "addMany": "Imposta a mano",
+      "addManyTitle": "Quante proclamazioni hai fatto?",
+      "addManyLabel": "Le mie proclamazioni",
+      "add": "Aggiungi",
+      "pending(plural, param=n)": {
+        "one": "{n} in attesa di invio",
+        "other": "{n} in attesa di invio"
+      },
+      "invite": "Invita",
+      "members": "Chi prega",
+      "waiting(plural, param=n)": {
+        "one": "{n} invito in attesa",
+        "other": "{n} inviti in attesa"
+      },
+      "edit": "Modifica",
+      "close": "Chiudi l'argomento",
+      "reopen": "Riapri l'argomento",
+      "delete": "Elimina l'argomento",
+      "deleteTitle": "Eliminare questo argomento?",
+      "deleteText": "Scompare per tutti quelli che pregano con te.",
+      "leave": "Abbandona questo argomento",
+      "leaveTitle": "Abbandonare questo argomento?",
+      "leaveText": "Le tue proclamazioni restano nel totale.",
+      "form": {
+        "newTitle": "Nuovo argomento di insistenza",
+        "editTitle": "Modifica l'argomento",
+        "subject": "Argomento",
+        "subjectPlaceholder": "Signore, salva Paolo",
+        "description": "Dettagli",
+        "descriptionPlaceholder": "Per chi, perché…",
+        "goal": "Obiettivo",
+        "goalHint": "Il numero di proclamazioni da raggiungere insieme. Lascia vuoto per contare senza un obiettivo.",
+        "goalPlaceholder": "10.000",
+        "create": "Crea",
+        "save": "Salva"
+      },
+      "inviteSheet": {
+        "title": "Invita a pregare",
+        "family": "La mia famiglia spirituale",
+        "familyText(plural, param=n)": {
+          "one": "{name} e i suoi discepoli: {n} persona",
+          "other": "{name} e i suoi discepoli: {n} persone"
+        },
+        "familyMissing": "Collega il tuo discepolatore in Le mie guide spirituali per invitare la tua famiglia spirituale.",
+        "byUsername": "Per nome utente",
+        "usernameLabel": "Nome utente",
+        "addUsername": "Aggiungi",
+        "send": "Invia gli inviti",
+        "sent(plural, param=n)": {
+          "zero": "Erano già stati invitati.",
+          "one": "{n} invito inviato",
+          "other": "{n} inviti inviati"
+        }
+      },
+      "eyebrow": "Argomento di insistenza",
+      "proclaim": "Proclama",
+      "timer": "Cronometra la mia preghiera",
+      "timeLabel": "Tempo di preghiera per questo argomento",
+      "mineTime": "Tu: {n} · {time} di preghiera",
+      "timerNote": "Il tempo viene aggiunto a \"Preghiera personale\" nel tuo rapporto.",
+      "minusOne": "Togli una proclamazione",
+      "set": "Salva"
+    },
+    "free": {
+      "title": "Preghiera personale",
+      "text": "Nessun ritiro: il tuo tempo conta in «Preghiera personale».",
+      "start": "Cronometra",
+      "running": "Preghiera personale in corso"
+    }
+  },
+  "sending": {
+    "title": "Invia alle mie guide",
+    "moreOff": "Disattivato",
+    "intro": "All'ora scelta, CMFI Connect prepara il tuo rapporto per il periodo. Devi solo inviarlo alle tue guide spirituali.",
+    "enabled": "Preparalo per me regolarmente",
+    "rhythm": "Frequenza",
+    "weekly": "Ogni settimana",
+    "biweekly": "Ogni 2 settimane",
+    "monthly": "Ogni mese",
+    "day": "Giorno",
+    "monthlyDay": "Il 1º di ogni mese, per il mese appena concluso",
+    "time": "Ora",
+    "recipients": "Destinatari",
+    "noAuthorities": "Prima aggiungi le tue guide spirituali.",
+    "addAuthorities": "Aggiungi le mie guide",
+    "viaWhatsApp": "Via WhatsApp",
+    "viaEmail": "Via email",
+    "viaBoth": "Via WhatsApp o email",
+    "viaShare": "Condividendo",
+    "next": "Prossimo: {date}",
+    "prepareNow": "Prepara ora",
+    "history": "Ultimi invii",
+    "notificationTitle": "Il tuo rapporto è pronto",
+    "notificationBody": "Invialo alle tue guide con un tocco.",
+    "channel": "Invio del rapporto",
+    "readyTitle": "Il tuo rapporto è pronto",
+    "preview": "Anteprima del messaggio",
+    "greeting": "Ciao {name},",
+    "whatsApp": "WhatsApp",
+    "email": "Email",
+    "sharePdf": "Condividi il PDF",
+    "shareText": "Condividi il testo",
+    "sent": "Inviato",
+    "shared": "Condiviso",
+    "noRecipients": "Scegli i destinatari nelle impostazioni, oppure condividi il PDF.",
+    "settings": "Impostazioni",
+    "permissionDenied": "Consenti le notifiche per essere avvisato al momento giusto.",
+    "inApp": "Invia nell'app",
+    "viaApp": "Nell'app",
+    "inAppSent": "Inviato a {name} nell'app",
+    "inAppUnavailable": "{name} non può riceverlo nell'app per ora.",
+    "inAppHistory": "Inviato nell'app",
+    "replied": "Risposto",
+    "seen": "Letto",
+    "formerAuthority": "Ex guida",
+    "theirReply": "«{text}»"
+  },
+  "streak": {
+    "title(plural, param=n)": {
+      "one": "{n} giorno di fila!",
+      "other": "{n} giorni di fila!"
+    },
+    "cardDays(plural, param=n)": {
+      "one": "giorno con Dio",
+      "other": "giorni con Dio"
+    },
+    "lines": {
+      "week": "Una settimana intera con il Signore, giorno dopo giorno. Bravo, continua così!",
+      "month": "Un mese di fedeltà! Ciò che semini ogni giorno porta frutto.",
+      "hundred": "Cento giorni con Dio! La tua perseveranza è una bella testimonianza.",
+      "year": "Un anno intero con Dio! Gloria a Lui per la tua fedeltà."
+    },
+    "share": "Condividi",
+    "close": "Continua"
+  },
+  "shortcuts": {
+    "today": "Compila il mio rapporto",
+    "hymns": "Inni",
+    "retreat": "Ritiro del momento"
+  },
+  "blocking": {
+    "report": "Segnala",
+    "block": "Blocca {name}",
+    "blockTitle": "Bloccare {name}?",
+    "blockText": "Non riceverai più inviti da {name}. Questo invito viene rimosso.",
+    "blockAction": "Blocca",
+    "blocked": "{name} non può più invitarti.",
+    "reportTitle": "Segnala questo invito",
+    "reportText": "Dicci cosa non va: i responsabili della comunità lo esamineranno.",
+    "reasons": {
+      "spam": "Indesiderato",
+      "offensive": "Contenuto scioccante o offensivo",
+      "other": "Altro"
+    },
+    "comment": "Commento",
+    "commentHint": "Ciò che i responsabili devono sapere",
+    "send": "Invia la segnalazione",
+    "reported": "Grazie, i responsabili la esamineranno.",
+    "listTitle": "Membri bloccati",
+    "intro": "I loro inviti a pregare non ti raggiungono più.",
+    "empty": "Non hai bloccato nessuno.",
+    "unblock": "Sblocca",
+    "unblocked": "{name} può invitarti di nuovo."
+  },
+  "verses": {
+    "title": "Versetto del giorno",
+    "share": "Condividi il versetto",
+    "shareImage": "Condividi l'immagine",
+    "shareText": "Condividi il testo",
+    "background": "Sfondo",
+    "photos": "Immagini",
+    "colors": "Colori",
+    "photoN": "Immagine {n}",
+    "colorN": "Colore {n}",
+    "ownPhoto": "La tua foto",
+    "youversionImages": "Immagini YouVersion",
+    "youversionImage": "Immagine YouVersion",
+    "youversionImageN": "Immagine YouVersion {n}",
+    "style": "Stile",
+    "styleQuote": "Citazione",
+    "styleCard": "Scheda"
+  },
+  "bibleStudy": {
+    "study": "Studia",
+    "studyOf": "Studio · {passage}",
+    "dictionary": "Dizionario",
+    "original": "Greco ed ebraico",
+    "dictionaryTitle": "Dizionario biblico",
+    "dictionaryHint": "Una persona, un luogo, una parola…",
+    "dictionaryTip": "Cerca una persona, un luogo o una parola della Bibbia: Abramo, Gerusalemme, grazia…",
+    "dictionaryNone": "Nessun risultato nel dizionario per «{query}».",
+    "dictionaryOf": "Dizionario biblico: «{word}»",
+    "noEntries": "Il dizionario non ha articoli su questi versetti.",
+    "inEnglish": "Per ora gli articoli sono in inglese.",
+    "dictionarySource": "Easton's Bible Dictionary (1897, pubblico dominio), tramite Theographic Bible Metadata (CC BY-SA 4.0)",
+    "hebrew": "Ebraico",
+    "greek": "Greco",
+    "verseIn": "Versetto {n} · {language}",
+    "noOriginal": "Nessun testo originale per questo versetto.",
+    "tapWord": "Tocca una parola per la sua definizione.",
+    "glossesInEnglish": "La traduzione parola per parola e le definizioni sono in inglese.",
+    "originalSource": "Testo originale e analisi: Berean Interlinear Bible (pubblico dominio)",
+    "strong": "Strong {number}",
+    "lexiconMissing": "Il lessico non ha articoli per questa parola.",
+    "lexiconSource": "Lessico: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)"
+  },
+  "bible": {
+    "title": "Bibbia",
+    "books": "Libri",
+    "oldTestament": "Antico Testamento",
+    "newTestament": "Nuovo Testamento",
+    "chapters(plural, param=n)": {
+      "one": "{n} capitolo",
+      "other": "{n} capitoli"
+    },
+    "chapter": "Capitolo {n}",
+    "version": "Versione",
+    "versions": "Versione della Bibbia",
+    "search": "Cerca nella Bibbia",
+    "searchHint": "Una parola, o \"Giovanni 3:16\"",
+    "searchTip": "Cerca una parola (\"amore\") o vai direttamente a un passo (\"Salmo 23\", \"Giovanni 3:16\").",
+    "searchNone": "Nessun versetto contiene queste parole.",
+    "searchCount(plural, param=n)": {
+      "one": "{n} versetto",
+      "other": "{n} versetti"
+    },
+    "searchLimit": "I primi {n} versetti",
+    "searchNeedsDownload": "Per cercare parole in tutta la Bibbia, scaricala. Puoi già digitare un passo: \"Giovanni 3:16\".",
+    "searchThemes": "Su questo tema",
+    "searchWords": "Con queste parole",
+    "searchThemesAll": "Vedi tutto",
+    "open": "Apri {reference}",
+    "previous": "Capitolo precedente",
+    "next": "Capitolo successivo",
+    "markRead": "Ho letto questo capitolo",
+    "markedRead": "Letto oggi",
+    "markReadHint": "Aggiunge 1 capitolo a \"Lettura biblica\" nel tuo rapporto.",
+    "addedToReport(plural, param=n)": {
+      "one": "Rapporto: {n} capitolo letto oggi",
+      "other": "Rapporto: {n} capitoli letti oggi"
+    },
+    "removedFromReport": "Tolto dal tuo rapporto",
+    "noReadingItem": "Il tuo rapporto non ha la voce \"Lettura biblica\".",
+    "download": "Scarica questa Bibbia",
+    "downloadHelp": "Circa {size} MB, per leggere e cercare senza rete.",
+    "downloading": "Download in corso… {percent}%",
+    "downloaded": "Sul tuo telefono",
+    "downloadDone": "{version} è sul tuo telefono",
+    "removeDownload": "Rimuovi dal telefono",
+    "removeDownloadTitle": "Rimuovere {version} dal tuo telefono?",
+    "removeDownloadText": "I capitoli che hai già letto restano disponibili offline.",
+    "offline": "Questo capitolo non è ancora sul tuo telefono. Torna online, oppure scarica questa Bibbia per leggerla senza rete.",
+    "notInVersion": "Questo passo non è in questa versione.",
+    "marks": "I miei versetti",
+    "favorites": "Salvati",
+    "highlights": "Evidenziati",
+    "noFavorites": "Tocca un versetto, poi “Salva nei miei versetti”, per ritrovarlo qui.",
+    "noHighlights": "Tocca un versetto, poi un colore, per evidenziarlo.",
+    "tapHint": "Tocca un versetto per evidenziarlo, salvarlo, copiarlo o condividerlo.",
+    "highlight": "Evidenzia in {color}",
+    "colors": {
+      "yellow": "giallo",
+      "green": "verde",
+      "blue": "blu",
+      "pink": "rosa"
+    },
+    "removeHighlight": "Rimuovi il colore",
+    "addFavorite": "Salva nei miei versetti",
+    "removeFavorite": "Rimuovi dai miei versetti",
+    "favoriteAdded": "Salvato nei miei versetti",
+    "favoriteRemoved": "Rimosso dai miei versetti",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "share": "Condividi",
+    "closeSelection": "Chiudi la selezione",
+    "markChapter": "Metti un segnalibro su questo capitolo",
+    "unmarkChapter": "Rimuovi il segnalibro",
+    "bookmarkSet": "Segnalibro messo su {place}",
+    "bookmarkRemoved": "Segnalibro rimosso",
+    "bookmark": "Segnalibro",
+    "backToBookmark": "Torna a {place}",
+    "display": "Visualizzazione",
+    "jesusInRed": "Parole di Gesù in rosso",
+    "jesusInRedHelp": "Nelle versioni che le segnalano",
+    "remove": "Rimuovi",
+    "readInBible": "Leggi nella Bibbia",
+    "concordance": "Concordanza",
+    "concordanceOf": "Concordanza di “{word}”",
+    "concordanceHint": "Una parola della Bibbia",
+    "concordanceTip": "Digita una parola: la concordanza mostra ogni versetto in cui compare, libro per libro.",
+    "concordanceNeedsDownload": "La concordanza scorre tutta la Bibbia: scaricala prima.",
+    "concordanceNone": "Questa parola non è in questa Bibbia.",
+    "exactWord": "Questa parola",
+    "startsWith": "Inizia con…",
+    "occurrences(plural, param=n)": {
+      "one": "occorrenza",
+      "other": "occorrenze"
+    },
+    "inVerses(plural, param=n)": {
+      "one": "in {n} versetto",
+      "other": "in {n} versetti"
+    },
+    "spread": "Dove compare questa parola",
+    "forms": "Forme trovate",
+    "bookCount": "{book}: {n}",
+    "allBooks": "Tutti i libri",
+    "pickWord": "Scegli una parola",
+    "pickWordHelp": "La concordanza mostra ogni versetto in cui compare.",
+    "more": "Altre opzioni",
+    "crossReferences": "Riferimenti incrociati",
+    "crossReferencesOf": "Riferimenti incrociati · {passage}",
+    "noCrossReferences": "Nessun riferimento incrociato per questo passo.",
+    "crossReferencesSource": "Fonte: OpenBible.info (CC-BY)",
+    "readOn": "Leggi su {site} (testo protetto da copyright)",
+    "listen": {
+      "chapter": "Ascolta questo capitolo",
+      "families": {
+        "pentateuch": "Pentateuco",
+        "historical": "Libri storici",
+        "poetic": "Libri poetici",
+        "prophets": "Profeti",
+        "gospels": "Vangeli",
+        "apostolic": "Atti e Lettere",
+        "revelation": "Apocalisse"
+      },
+      "back15": "Indietro di 15 secondi",
+      "forward15": "Avanti di 15 secondi",
+      "previousChapter": "Capitolo precedente",
+      "nextChapter": "Capitolo successivo",
+      "play": "Riproduci",
+      "pause": "Pausa",
+      "creditHint": "Apri il sito di Trésorsonore",
+      "progress": "Avanzamento del capitolo",
+      "progressValue": "{position} di {duration}",
+      "minutes": "{m} min {s} s",
+      "hours": "{h} h {m} min {s} s",
+      "cover": "{book} {chapter}",
+      "collapse": "Riduci",
+      "more": "Altre opzioni",
+      "share": "Condividi",
+      "shared": "{reference} · Trésorsonore",
+      "choose": "Scegli il libro e il capitolo",
+      "source": "LSG · Trésorsonore",
+      "sourceVoice": "LSG · Solo voce",
+      "variants": "Registrazione",
+      "variantMain": "Versione principale",
+      "variantVoice": "Solo voce",
+      "read": "Leggi",
+      "voiceChip": "Trésorsonore",
+      "voiceInfo": "La voce di Trésorsonore legge la Louis Segond 1910.",
+      "music": "Musica di sottofondo",
+      "noMusic": "Nessuna musica",
+      "musicLow": "Bassa",
+      "musicMedium": "Media",
+      "musicHigh": "Alta",
+      "previousMusic": "Musica precedente",
+      "nextMusic": "Musica successiva",
+      "musicLevel": "Volume della musica",
+      "speedShort": "×{speed}",
+      "speed": "Velocità ×{speed}",
+      "repeat": "Ripeti il capitolo",
+      "sleepTimer": "Timer di spegnimento",
+      "sleepIn(plural, param=n)": {
+        "one": "Tra {n} min",
+        "other": "Tra {n} min"
+      },
+      "sleepAtEnd": "Fine del capitolo",
+      "sleepOff": "Annulla",
+      "sleepUntil": "Si ferma alle {time}",
+      "sleepAfterThis": "Si ferma alla fine del capitolo",
+      "offline": "Nessuna rete",
+      "offlineText": "Questo capitolo non è ancora sul tuo telefono.",
+      "phoneVoice": "Ascolta con la voce del telefono",
+      "fromStart": "Trésorsonore legge il capitolo dall'inizio.",
+      "fromChapter": "Ascolta il capitolo",
+      "stopMusic": "Ferma la musica",
+      "open": "Apri il lettore",
+      "pill": "Ascolto e capitoli",
+      "titleShort": "{place} · {version}",
+      "downloadBook": "Scarica il libro",
+      "downloadAsk": "Scaricare {book} ({size})?",
+      "downloadText": "Per ascoltare senza rete. Puoi rimuoverlo in Impostazioni › Spazio.",
+      "download": "Scarica",
+      "downloading": "Download del libro · {percent}",
+      "cancelDownload": "Annulla il download",
+      "downloaded": "{book} è sul tuo telefono.",
+      "downloadStopped": "Download interrotto. I capitoli completati restano sul tuo telefono; puoi riprendere.",
+      "sizeMb": "{n} MB",
+      "storage": {
+        "title": "Bibbia audio scaricata",
+        "empty": "Nessun libro scaricato",
+        "emptyText": "Scarica un libro dalla schermata di ascolto (⋯) per ascoltarlo senza rete.",
+        "total": "Totale: {size}",
+        "row": "{book} · {size}",
+        "options": "Opzioni per {book}",
+        "delete": "Elimina",
+        "deleteAsk": "Eliminare {book}?",
+        "deleteText": "Potrai scaricarlo di nuovo.",
+        "resume": "Riprendi",
+        "partial": "Download non completo"
+      }
+    },
+    "listeningAt": "{place} · versetto {verse}",
+    "stopListening": "Interrompi la lettura",
+    "note": "Nota",
+    "noteOpen": "Mostra la nota",
+    "studyHome": {
+      "title": "Studio",
+      "eyebrow": "Bibbia · {version}",
+      "edit": "Modifica",
+      "done": "Fatto",
+      "editHint": "Tocca l'occhio per nascondere o ripristinare una sezione.",
+      "hidden": "Sezioni nascoste: {n}",
+      "hide": "Nascondi “{section}”",
+      "show": "Mostra “{section}”",
+      "back": "Torna a Studio",
+      "resume": "Riprendi la tua lettura",
+      "read": "Leggi",
+      "listen": "Ascolta",
+      "library": "La mia biblioteca",
+      "highlights": "Evidenziazioni",
+      "favorites": "Preferiti",
+      "tags": "Etichette",
+      "toReview": "Da ripassare",
+      "plan": "Il mio piano",
+      "planStart": "Inizia un piano di lettura",
+      "planStartText": "La Bibbia al tuo ritmo, ogni giorno.",
+      "planToday": "Oggi: {reading}",
+      "planDone": "Lettura di oggi fatta",
+      "explore": "Approfondisci",
+      "search": "Cerca",
+      "searchText": "Un passo o delle parole",
+      "concordance": "Concordanza",
+      "concordanceText": "Una parola in tutta la Bibbia",
+      "meditation": "Meditazione",
+      "meditationText": "Il versetto di oggi, meditato",
+      "versions": "Versioni",
+      "versionsText": "Scegli la tua Bibbia",
+      "offline": "Offline",
+      "offlineText": "Conserva questa Bibbia",
+      "offlineDone": "Questa Bibbia è conservata",
+      "listenTitle": "Ascolta la Bibbia",
+      "listenChapter": "Ascolta {place}",
+      "listenText": "Il capitolo letto ad alta voce, poi quello che segue",
+      "memory": "Memorizza",
+      "memoryDue": "Da ripassare oggi: {n}",
+      "memoryUpToDate": "Tutti i tuoi versetti sono ripassati.",
+      "review": "Ripassa",
+      "memoryOpen": "Vedi i miei versetti"
+    },
+    "v2": {
+      "annotate": "Annota",
+      "study": "Studia",
+      "share": "Condividi",
+      "note": "Nota",
+      "tag": "Etichetta",
+      "favorite": "Preferito",
+      "unfavorite": "Rimuovi dai preferiti",
+      "memorize": "Memorizza",
+      "copy": "Copia",
+      "around": "Attorno al versetto",
+      "compare": "Confronta",
+      "references": "Riferimenti",
+      "concordance": "Concordanza",
+      "image": "Immagine",
+      "text": "Testo",
+      "link": "Link",
+      "listenFrom": "Ascolta da qui",
+      "seeNote": "Vedi la nota",
+      "seeTags": "Vedi le etichette",
+      "tabs": "Cosa fai con questi versetti",
+      "editor": {
+        "title": "La mia nota",
+        "hint": "Scrivi cosa ti dice questo passo…",
+        "saved": "Nota salvata",
+        "deleted": "Nota eliminata",
+        "saveFailed": "Non è stato possibile salvare la nota. Riprova.",
+        "delete": "Elimina la nota",
+        "deleteTitle": "Eliminare questa nota?",
+        "deleteText": "Sarà cancellata dal tuo telefono.",
+        "draftTitle": "Conservare la bozza?",
+        "saveDraft": "Salva",
+        "discard": "Esci senza salvare",
+        "keepWriting": "Continua a scrivere",
+        "more": "Altre opzioni",
+        "quoteOffline": "Il testo del passo non è disponibile offline.",
+        "invalidLink": "Questo link non porta a nessun passo.",
+        "deleteFailed": "Non è stato possibile eliminare la nota. Riprova."
+      },
+      "compareSheet": {
+        "title": "Confronta · {passage}",
+        "choose": "Scegli le versioni",
+        "chooseTitle": "Versioni da confrontare",
+        "textOf": "Testo di {version}",
+        "download": "Scarica",
+        "downloadTip": "Scarica {version}",
+        "offline": "Non ancora sul tuo telefono.",
+        "error": "Non è stato possibile caricare questo testo.",
+        "retry": "Riprova",
+        "none": "Scegli le versioni da confrontare.",
+        "empty": "Questo passo non è in questa versione.",
+        "open": "Leggi in {version}"
+      },
+      "tags": {
+        "title": "Etichette",
+        "newTag": "Nuova etichetta",
+        "add": "Aggiungi",
+        "empty": "Ancora nessuna etichetta. Tocca un versetto, poi Etichetta.",
+        "noVerses": "Nessun versetto con questa etichetta.",
+        "rename": "Rinomina",
+        "renameTitle": "Rinomina l'etichetta",
+        "delete": "Elimina",
+        "deleteTitle": "Eliminare questa etichetta?",
+        "deleteText": "I versetti perdono solo l'etichetta.",
+        "more": "Opzioni per l'etichetta {name}",
+        "mergeTitle": "Unire due etichette?",
+        "mergeText": "\"{name}\" esiste già. I versetti delle due etichette saranno uniti.",
+        "merge": "Unisci",
+        "offline": "Testo non disponibile offline"
+      },
+      "aroundPage": {
+        "title": "Attorno a {passage}",
+        "readWhole": "Leggi tutto il capitolo",
+        "versions": "In altre versioni",
+        "noteHintVerse": "Scrivi cosa ti dice questo versetto…",
+        "noteHintPassage": "Scrivi cosa ti dice questo passo…",
+        "tags": "Le mie etichette",
+        "seeAll(plural, param=n)": {
+          "one": "Vedi {n} riferimento",
+          "other": "Vedi tutti i {n} riferimenti"
+        },
+        "review": "Ripassa",
+        "learn": "Impara a memoria"
+      }
+    }
+  },
+  "profilePhoto": {
+    "title": "Foto del profilo",
+    "add": "Aggiungi una foto del profilo",
+    "change": "Cambia la foto del profilo",
+    "seenBy": "Gli altri membri la vedono ovunque compaia il tuo nome.",
+    "camera": "Scatta una foto",
+    "gallery": "Scegli dalla galleria",
+    "remove": "Rimuovi la foto",
+    "cropTitle": "Ritaglia la tua foto",
+    "cropHint": "Sposta e ingrandisci la foto con le dita.",
+    "use": "Usa questa foto",
+    "unreadable": "Questa immagine non si può aprire. Scegline un'altra.",
+    "saved": "La tua foto del profilo è salvata.",
+    "removed": "La tua foto del profilo è stata rimossa."
+  },
+  "disciples": {
+    "title": "I miei discepoli",
+    "empty": "Ancora nessun discepolo",
+    "emptyText": "Quando un membro ti sceglie come suo discepolatore o come guida e tu accetti la richiesta, compare qui.",
+    "count(plural, param=n)": {
+      "one": "{n} discepolo",
+      "other": "{n} discepoli"
+    },
+    "notShared": "Non condivide i suoi rapporti",
+    "roleMaker": "Sei il suo discepolatore",
+    "roleAuthority": "Sei una delle sue guide",
+    "dayGoals": "Obiettivi {percent} %",
+    "dayItems": "{filled} voci su {total} · {percent} %",
+    "older": "Vedi i 30 giorni precedenti",
+    "noReports": "Nessun rapporto in questo periodo.",
+    "searchHint": "Nome o nome utente",
+    "noMatch": "Nessun discepolo corrisponde a “{search}”.",
+    "filter": "Filtra per data",
+    "filterPick": "Scegli un periodo",
+    "filterTooLong": "Scegli al massimo 92 giorni.",
+    "filterClear": "Rimuovi il filtro",
+    "overdueTitle": "Da sollecitare · {n}",
+    "upToDateTitle": "Tutti sono in regola",
+    "upToDate": "Tutti i tuoi discepoli hanno compilato di recente il loro rapporto.",
+    "daysShort": "{n} g",
+    "never": "Ancora nessun rapporto",
+    "since": "Niente da {days}",
+    "remind": "Sollecita",
+    "reminded": "Sollecitato",
+    "remindAll": "Sollecita tutti",
+    "remindSent": "Solleciti inviati: {n}",
+    "remindNone": "Già sollecitati oggi.",
+    "showAll": "Vedi gli altri {n}",
+    "showLess": "Vedi meno",
+    "overdueHidden": "{n} non condividono i loro rapporti: non si sa nulla di loro.",
+    "toSee": "Da guardare",
+    "lastToday": "Rapporto compilato oggi",
+    "lastYesterday": "Rapporto compilato ieri",
+    "lastAgo(plural, param=n)": {
+      "one": "Ultimo rapporto {n} giorno fa",
+      "other": "Ultimo rapporto {n} giorni fa"
+    },
+    "presence(plural, param=n)": {
+      "zero": "Nessun giorno compilato negli ultimi 14",
+      "one": "{n} giorno compilato negli ultimi 14",
+      "other": "{n} giorni compilati negli ultimi 14"
+    },
+    "threshold": "Nessun rapporto da",
+    "thresholdLabel": "Nessun rapporto da {days}",
+    "thresholdDays(plural, param=n)": {
+      "one": "{n} giorno",
+      "other": "{n} giorni"
+    },
+    "monthTitle": "Ultimi 30 giorni",
+    "filledOf30(plural, param=n)": {
+      "zero": "Nessun giorno compilato su 30",
+      "one": "{n} giorno compilato su 30",
+      "other": "{n} giorni compilati su 30"
+    },
+    "streakDays(plural, param=n)": {
+      "one": "Serie di {n} giorno",
+      "other": "Serie di {n} giorni"
+    },
+    "withGoals": "{items} · obiettivi {percent} %",
+    "noReportDay": "{date} · nessun rapporto",
+    "noReportDays(plural, param=n)": {
+      "one": "{n} giorno senza rapporto",
+      "other": "{n} giorni senza rapporto"
+    },
+    "finances": {
+      "title": "Finanze del mese",
+      "commitments": "Impegni: {list}",
+      "budget": "budget",
+      "tithe": "decima",
+      "offering": "offerta",
+      "separator": ", "
+    }
+  },
+  "weekStory": {
+    "title": "La tua settimana con Dio",
+    "range": "dal {from} al {to}",
+    "intro": "Ripercorri ciò che hai vissuto con il Signore questa settimana.",
+    "tapHint": "Tocca a destra per andare avanti, a sinistra per tornare indietro.",
+    "faithfulLead": "Sei stato fedele",
+    "emptyLead": "Ti aspetta una nuova settimana",
+    "days(plural, param=n)": {
+      "one": "{n} giorno\nsu {total}",
+      "other": "{n} giorni\nsu {total}"
+    },
+    "streak(plural, param=n)": {
+      "one": "{n} giorno di fila",
+      "other": "{n} giorni di fila"
+    },
+    "streakRecord(plural, param=n)": {
+      "one": "{n} giorno di fila: il tuo record!",
+      "other": "{n} giorni di fila: il tuo record!"
+    },
+    "emptyText": "Compila il tuo rapporto ogni giorno: la tua prossima settimana sarà scritta qui.",
+    "prayerLead": "Hai pregato",
+    "retreats(plural, param=n)": {
+      "one": "{n} ritiro",
+      "other": "{n} ritiri"
+    },
+    "retreatsTime": "da 15 minuti · {time} con il Signore",
+    "faithfulMoment(plural, param=n)": {
+      "one": "Il tuo momento più fedele: {moment} ({n} volta)",
+      "other": "Il tuo momento più fedele: {moment} ({n} volte)"
+    },
+    "noRetreat": "Nessun ritiro questa settimana",
+    "noRetreatText": "Il ritiro di mezzogiorno ti aspetta: 15 minuti con il Signore.",
+    "goalsLead": "I tuoi obiettivi",
+    "goalsReached": "raggiunti in media",
+    "bestDay": "Il tuo giorno migliore: {day} · {percent}",
+    "summaryTitle": "La mia settimana con Dio",
+    "statDays": "giorni compilati",
+    "statStreak(plural, param=n)": {
+      "one": "giorno di fila",
+      "other": "giorni di fila"
+    },
+    "statRetreats(plural, param=n)": {
+      "one": "ritiro",
+      "other": "ritiri"
+    },
+    "statGoals": "degli obiettivi",
+    "share": "Condividi la mia settimana",
+    "homeText": "La tua fedeltà, la tua preghiera e i tuoi obiettivi questa settimana.",
+    "open": "Vedi la mia settimana",
+    "notificationTitle": "La tua settimana con Dio è pronta",
+    "notificationBody": "Ripercorri la tua fedeltà di questa settimana e condividila.",
+    "channel": "La tua settimana con Dio",
+    "thisWeek": "Questa settimana",
+    "pastWeeks": "Settimane passate",
+    "weekOf": "Settimana del {date}",
+    "page": "{current} di {total}"
+  },
+  "yearStory": {
+    "title": "Il tuo anno con Dio",
+    "since": "Dal {date}",
+    "intro": "Ripercorri tutto ciò che hai vissuto con il Signore quest'anno.",
+    "tapHint": "Tocca a destra per andare avanti, a sinistra per tornare indietro.",
+    "page": "{current} di {total}",
+    "faithfulLead": "Sei stato fedele",
+    "days(plural, param=n)": {
+      "one": "{n} giorno\nsu {total}",
+      "other": "{n} giorni\nsu {total}"
+    },
+    "bestStreak(plural, param=n)": {
+      "one": "La tua serie più lunga: {n} giorno",
+      "other": "La tua serie più lunga: {n} giorni di fila"
+    },
+    "faithfulMonth(plural, param=n)": {
+      "one": "Il tuo mese più fedele: {month} ({n} giorno)",
+      "other": "Il tuo mese più fedele: {month} ({n} giorni)"
+    },
+    "prayerLead": "Hai pregato",
+    "retreats(plural, param=n)": {
+      "one": "{n} ritiro",
+      "other": "{n} ritiri"
+    },
+    "retreatsTime": "da 15 minuti · {time} con il Signore",
+    "prayerAlone": "{time} di preghiera personale",
+    "prayerAloneText": "di preghiera personale con il Signore",
+    "faithfulMoment(plural, param=n)": {
+      "one": "Il tuo momento più fedele: {moment} ({n} volta)",
+      "other": "Il tuo momento più fedele: {moment} ({n} volte)"
+    },
+    "wordLead": "Hai letto la Parola",
+    "memoryLead": "Hai custodito la Parola nel cuore",
+    "chapters(plural, param=n)": {
+      "one": "{n} capitolo",
+      "other": "{n} capitoli"
+    },
+    "bibleShare": "{percent} della Bibbia",
+    "wholeBible": "Quanto un'intera Bibbia!",
+    "versesKnown(plural, param=n)": {
+      "one": "versetto imparato a memoria",
+      "other": "versetti imparati a memoria"
+    },
+    "versesLearning(plural, param=n)": {
+      "one": "versetto in memorizzazione",
+      "other": "versetti in memorizzazione"
+    },
+    "fastLead": "Hai digiunato",
+    "fastDays(plural, param=n)": {
+      "one": "{n} giorno",
+      "other": "{n} giorni"
+    },
+    "fastText": "di digiuno davanti al Signore",
+    "fullFasts(plural, param=n)": {
+      "one": "giorno di digiuno completo",
+      "other": "giorni di digiuno completo"
+    },
+    "partialFasts(plural, param=n)": {
+      "one": "giorno di digiuno parziale",
+      "other": "giorni di digiuno parziale"
+    },
+    "goalsLead": "I tuoi obiettivi",
+    "goalsReached": "raggiunti in media",
+    "bestMonth": "Il tuo mese migliore: {month} · {percent}",
+    "yearWordLead": "La tua parola dell'anno",
+    "yearWords": {
+      "faithfulness": "Fedeltà",
+      "prayer": "Preghiera",
+      "word": "La Parola",
+      "consecration": "Consacrazione",
+      "perseverance": "Perseveranza",
+      "beginning": "Un nuovo inizio"
+    },
+    "yearWordGoals": "{percent} dei tuoi obiettivi raggiunti",
+    "summaryTitle": "Il mio anno con Dio",
+    "statDays": "giorni compilati",
+    "statStreak(plural, param=n)": {
+      "one": "giorno di fila, il tuo record",
+      "other": "giorni di fila, il tuo record"
+    },
+    "statRetreats(plural, param=n)": {
+      "one": "ritiro",
+      "other": "ritiri"
+    },
+    "statPrayer": "di preghiera personale",
+    "statChapters(plural, param=n)": {
+      "one": "capitolo letto",
+      "other": "capitoli letti"
+    },
+    "statFasts(plural, param=n)": {
+      "one": "giorno di digiuno",
+      "other": "giorni di digiuno"
+    },
+    "statGoals": "degli obiettivi",
+    "emptyText": "Compila il tuo rapporto ogni giorno: il tuo anno sarà scritto qui.",
+    "share": "Condividi il mio anno",
+    "homeText": "La tua fedeltà, la tua preghiera, la Parola: ripercorri tutto ciò che hai vissuto con Dio nel {year}.",
+    "open": "Vedi il mio anno",
+    "notificationTitle": "Il tuo anno con Dio è pronto",
+    "notificationBody": "Ripercorri tutto ciò che hai vissuto con il Signore nel {year} e condividilo.",
+    "channel": "Il tuo anno con Dio",
+    "moreTitle": "Il mio anno con Dio",
+    "moreSoFar": "{year} finora",
+    "moreDone": "Tutto il {year}"
+  },
+  "seekFirst": {
+    "title": "Cerca prima Dio",
+    "verse": "Cercate prima il regno e la giustizia di Dio, e tutte queste cose vi saranno date in più.",
+    "verseRef": "Matteo 6:33",
+    "intro": "Ogni giorno, le app che scegli restano chiuse finché il tuo rapporto giornaliero non è salvato. Inizia la giornata con Dio; il resto viene di conseguenza.",
+    "enable": "Attiva",
+    "apps": "App da tenere chiuse",
+    "appsNone": "Nessuna app scelta",
+    "appCount(plural, param=n)": {
+      "one": "{n} app",
+      "other": "{n} app"
+    },
+    "categoryCount(plural, param=n)": {
+      "one": "{n} categoria",
+      "other": "{n} categorie"
+    },
+    "siteCount(plural, param=n)": {
+      "one": "{n} sito",
+      "other": "{n} siti"
+    },
+    "start": "Chiuse dalle",
+    "pauses": "Pause di 5 minuti",
+    "pausesText": "3 al giorno, per un'emergenza",
+    "pausesLeft(plural, param=n)": {
+      "zero": "Nessuna pausa rimasta oggi",
+      "one": "{n} pausa rimasta oggi",
+      "other": "{n} pause rimaste oggi"
+    },
+    "todayOpen": "Oggi le tue app sono aperte: hai cercato Dio per primo.",
+    "todayLocked": "Le tue app restano chiuse fino al rapporto di oggi.",
+    "todayBefore": "Le tue app si chiuderanno alle {time} se il rapporto non è ancora salvato.",
+    "fillReport": "Compila il mio rapporto",
+    "denied": "Senza l'accesso a Tempo di utilizzo, CMFI Connect non può chiudere le app. Puoi consentirlo in Impostazioni › Tempo di utilizzo.",
+    "noApps": "Scegli almeno un'app da tenere chiusa.",
+    "unsupported": "Presto su questo telefono.",
+    "moreOn": "Dalle {time}, fino al tuo rapporto",
+    "moreOff": "Chiudi le app finché il rapporto non è fatto",
+    "privacy": "CMFI Connect non vede mai le app che scegli: il tuo iPhone le tiene per sé.",
+    "shield": {
+      "title": "Cerca prima Dio",
+      "subtitle": "{app} resta chiusa fino al rapporto di oggi.",
+      "thisApp": "Questa app",
+      "fill": "Compila il mio rapporto",
+      "pause": "Pausa di 5 min ({n}/3)",
+      "notificationTitle": "Cerca prima Dio",
+      "notificationBody": "Tocca qui per compilare il tuo rapporto.",
+      "serviceBody": "Le tue app si chiudono ogni giorno fino al tuo rapporto."
+    },
+    "permissionsAndroid": "Per chiudere le tue app, CMFI Connect ha bisogno di due autorizzazioni, da attivare nelle impostazioni che si apriranno: \"Accesso ai dati di utilizzo\" (per sapere quale app è aperta) e \"Visualizza sopra altre app\" (per mostrare la schermata Cerca prima Dio). Nulla lascia il tuo telefono.",
+    "permissionsContinue": "Continua",
+    "deniedAndroid": "Senza queste due autorizzazioni, CMFI Connect non può chiudere le app. Puoi attivarle in Impostazioni › App › Accesso speciale.",
+    "privacyAndroid": "Le app che scegli restano sul tuo telefono: CMFI Connect non le invia mai."
+  },
+  "documents": {
+    "title": "I nostri documenti",
+    "subtitle": "Insegnamenti, regolamenti, moduli…",
+    "moreSubtitle": "La biblioteca della comunità",
+    "search": "Cerca un documento",
+    "all": "Tutti",
+    "empty": "Ancora nessun documento. I documenti pubblicati dalla comunità compariranno qui.",
+    "none": "Nessun documento corrisponde alla tua ricerca.",
+    "sizeKb": "{n} KB",
+    "sizeMb": "{n} MB",
+    "pdf": "PDF",
+    "word": "Word",
+    "open": "Apri il documento",
+    "download": "Scarica",
+    "share": "Condividi",
+    "count(plural, param=n)": {
+      "one": "{n} documento",
+      "other": "{n} documenti"
+    },
+    "more": "Mostra altro",
+    "admin": {
+      "title": "Gestisci i documenti",
+      "manage": "Gestisci i documenti",
+      "create": "Nuovo documento",
+      "edit": "Modifica il documento",
+      "empty": "Ancora nessun documento. Tocca « Nuovo documento » per pubblicarne uno.",
+      "file": "File",
+      "pickFile": "Scegli un PDF o un file Word",
+      "fileHint": "Da File o dal tuo telefono · massimo 10 MB",
+      "replace": "Sostituisci",
+      "uploading": "Invio del file…",
+      "tooLarge": "Questo file è troppo grande (massimo 10 MB).",
+      "fileRequired": "Scegli il file del documento.",
+      "general": "Il documento",
+      "titleField": "Titolo",
+      "titleHint": "Es.: Regolamento interno",
+      "titleRequired": "Dai un titolo al documento.",
+      "description": "Descrizione (facoltativa)",
+      "category": "Categoria",
+      "noCategory": "Nessuna",
+      "newCategory": "Nuova categoria",
+      "newCategoryHint": "Nome della categoria",
+      "visibility": "Pubblicazione",
+      "published": "Pubblica ora",
+      "publishedHint": "I membri lo vedono in I nostri documenti.",
+      "notify": "Avvisa i membri",
+      "notifyHint": "Una notifica alla prima pubblicazione.",
+      "draft": "Bozza",
+      "saved": "Documento salvato",
+      "deleted": "Documento eliminato",
+      "delete": "Elimina",
+      "deleteTitle": "Eliminare questo documento?",
+      "deleteText": "Scompare per tutti i membri. Non si può annullare."
+    }
+  },
+  "biblePlan": {
+    "title": "Piano di lettura",
+    "duration": "Durata",
+    "months3": "3 mesi",
+    "months6": "6 mesi",
+    "year": "1 anno",
+    "custom": "Altro",
+    "unitMonths(plural, param=n)": {
+      "one": "mese",
+      "other": "mesi"
+    },
+    "unitYear": "anno",
+    "days(plural, param=n)": {
+      "one": "{n} giorno",
+      "other": "{n} giorni"
+    },
+    "scope": "Cosa leggi",
+    "scopes(map)": {
+      "bible": "Tutta la Bibbia",
+      "newTestament": "Il Nuovo Testamento",
+      "oldTestament": "L'Antico Testamento",
+      "psalmsProverbs": "Salmi e Proverbi"
+    },
+    "chaptersShort(plural, param=n)": {
+      "one": "{n} cap.",
+      "other": "{n} cap."
+    },
+    "oldTestament": "Antico Testamento",
+    "newTestament": "Nuovo Testamento",
+    "order": "Ordine",
+    "orders(map)": {
+      "canonical": "Libro per libro",
+      "parallel": "AT + NT ogni giorno"
+    },
+    "reminder": "Promemoria giornaliero",
+    "reminderAt": "Ora del promemoria",
+    "summary": "{chapters} capitoli in {days} giorni, circa {perDay} al giorno",
+    "chapterCount(plural, param=n)": {
+      "one": "{n} capitolo",
+      "other": "{n} capitoli"
+    },
+    "inDays": "in {days}",
+    "perDayAbout": "circa {perDay} al giorno",
+    "customDays": "Numero di giorni",
+    "customDaysHint": "Da 1 a 730 giorni",
+    "endsOn": "Finisce il {date}",
+    "startsOn": "Il piano inizia il {date}.",
+    "start": "Inizia il piano",
+    "dayOf": "Giorno {day} di {total}",
+    "today": "Lettura di oggi",
+    "todayDone": "La lettura di oggi è fatta. Bravo!",
+    "read": "Leggi",
+    "behind(plural, param=n)": {
+      "one": "{n} giorno di ritardo",
+      "other": "{n} giorni di ritardo"
+    },
+    "catchUp": "Tocca qui per vedere i capitoli da recuperare.",
+    "catchUpShort": "da recuperare",
+    "chaptersRead": "{read} capitoli su {total}",
+    "late": "In ritardo",
+    "upcoming": "In arrivo",
+    "dayNumber": "Giorno {n}",
+    "finished": "Piano completato! Hai letto tutto.",
+    "stop": "Interrompi il piano",
+    "stopTitle": "Interrompere questo piano?",
+    "stopText": "I tuoi progressi in questo piano saranno cancellati. I capitoli contati nei tuoi rapporti restano.",
+    "reminderTitle": "Lettura di oggi",
+    "reminderChannel": "Piano di lettura",
+    "homeTitle": "Lettura di oggi",
+    "check": "Segna {chapter} come letto",
+    "uncheck": "{chapter}: letto",
+    "listen": "Ascolta la lettura di oggi"
+  },
+  "teachings": {
+    "title": "Insegnamenti",
+    "subtitle": "Ascolta la Parola ovunque tu sia",
+    "search": "Cerca un messaggio, un relatore…",
+    "all": "Tutti",
+    "downloadedChip": "Scaricati",
+    "count(plural, param=n)": {
+      "one": "{n} messaggio",
+      "other": "{n} messaggi"
+    },
+    "empty": "Ancora nessun insegnamento.",
+    "none": "Nessun insegnamento corrisponde.",
+    "noneDownloaded": "Nessun messaggio scaricato. Tocca la nuvola di un messaggio per ascoltarlo senza rete.",
+    "more": "Vedi altro",
+    "offline": "Nessuna rete: ecco i messaggi conservati sul tuo telefono.",
+    "play": "Ascolta",
+    "pause": "Pausa",
+    "heard": "Ascoltato",
+    "download": "Scarica per ascoltare offline",
+    "downloaded": "Conservato sul tuo telefono",
+    "removed": "Rimosso dal telefono",
+    "cancelDownload": "Interrompi il download",
+    "removeDownload": "Rimuovi dal telefono",
+    "share": "Condividi",
+    "back15": "Indietro di 15 secondi",
+    "forward15": "Avanti di 15 secondi",
+    "speed": "Velocità {speed}",
+    "recordedOn": "Messaggio del {date}",
+    "moreSubtitle": "Prediche e insegnamenti da ascoltare",
+    "closePlayer": "Chiudi il lettore",
+    "downloadPremium": "Scarica con Premium",
+    "filters": "Filtri",
+    "filtersTitle": "Restringi l'elenco",
+    "speakerLabel": "Relatore",
+    "allSpeakers": "Tutti i relatori",
+    "yearLabel": "Anno",
+    "allYears": "Tutti gli anni",
+    "editionLabel": "Edizione",
+    "allEditions": "Tutte le edizioni",
+    "dayLabel": "Giorno",
+    "allDays": "Tutti i giorni",
+    "dayChip(n)": "Giorno {n}",
+    "clearFilters": "Cancella tutto",
+    "showResults": "Mostra",
+    "dayMessage": "Giorno {day}, messaggio {n}",
+    "minutes": "{n} min",
+    "hoursMinutes": "{h} h {m}",
+    "left": "{time} rimanenti",
+    "fresh": "Nuovo",
+    "nowPlaying": "In riproduzione",
+    "resume": "Riprendi",
+    "editions": "Edizioni",
+    "allOfCategory": "Tutti i messaggi",
+    "backToShelves": "Torna alle sezioni di {name}",
+    "shelvesCount(plural, param=n)": {
+      "one": "{n} sezione",
+      "other": "{n} sezioni"
+    },
+    "editionsCount(plural, param=n)": {
+      "one": "{n} edizione",
+      "other": "{n} edizioni"
+    },
+    "allOfShelves(plural, param=n)": {
+      "one": "Vedi il messaggio di {name}",
+      "other": "Vedi tutti i {n} messaggi di {name}"
+    },
+    "outsideEdition(plural, param=n)": {
+      "one": "1 altro messaggio, fuori da questa edizione",
+      "other": "{n} altri messaggi, fuori da questa edizione"
+    },
+    "batchDownload(plural, param=n)": {
+      "one": "Scarica questo messaggio",
+      "other": "Scarica i {n} messaggi"
+    },
+    "batchRest(plural, param=n)": {
+      "one": "Scarica il messaggio mancante",
+      "other": "Scarica i {n} messaggi mancanti"
+    },
+    "batchTitle": "Conservare sul telefono?",
+    "batchText(plural, param=n)": {
+      "one": "1 messaggio, {size}, da ascoltare senza rete. Meglio con il Wi-Fi.",
+      "other": "{n} messaggi, {size}, da ascoltare senza rete. Meglio con il Wi-Fi: si scaricano uno dopo l'altro."
+    },
+    "batchConfirm": "Scarica",
+    "batchProgress(plural, param=total)": {
+      "one": "Download: {done} su {total}",
+      "other": "Download: {done} su {total}"
+    },
+    "batchStop": "Interrompi",
+    "batchKept(plural, param=n)": {
+      "one": "Questo messaggio è sul tuo telefono",
+      "other": "I {n} messaggi sono sul tuo telefono"
+    },
+    "batchRemove": "Rimuovi",
+    "batchShort": "Scarica",
+    "batchShortProgress": "{done} / {total}",
+    "batchOffline": "Offline",
+    "batchBusy": "È in corso un altro download",
+    "batchRemoveTitle": "Rimuovere questi messaggi dal tuo telefono?",
+    "batchRemoveText(plural, param=n)": {
+      "one": "Non verrà più riprodotto senza rete. Puoi scaricarlo di nuovo.",
+      "other": "I {n} messaggi non verranno più riprodotti senza rete. Puoi scaricarli di nuovo."
+    },
+    "sizeMb": "{n} MB",
+    "sizeGb": "{n} GB",
+    "daysCount(plural, param=n)": {
+      "one": "{n} giorno",
+      "other": "{n} giorni"
+    },
+    "andOthers(plural, param=n)": {
+      "one": "{name} e 1 altro",
+      "other": "{name} e altri {n}"
+    },
+    "showCount(plural, param=n)": {
+      "one": "Mostra {n} messaggio",
+      "other": "Mostra {n} messaggi"
+    },
+    "searchOpen": "Cerca",
+    "searchClose": "Chiudi la ricerca",
+    "dayAll": "Tutti",
+    "previousMessage": "Messaggio precedente",
+    "nextMessage": "Messaggio successivo",
+    "upNext": "A seguire",
+    "continuous": "Riproduzione continua",
+    "sleepTimer": "Timer di spegnimento",
+    "sleepIn": "Tra {n} min",
+    "sleepInHour": "Tra 1 ora",
+    "sleepAtEnd": "Alla fine di questo messaggio",
+    "sleepOff": "Disattiva il timer",
+    "sleepUntil": "Si ferma alle {time}",
+    "sleepAfterThis": "Si ferma alla fine del messaggio",
+    "nextUnavailable": "Senza rete, il seguito non è disponibile."
+  },
+  "meditation": {
+    "title": "Meditazione di oggi",
+    "history": "Le mie meditazioni",
+    "questions": [
+      "Che cosa mi dice questo testo su Dio?",
+      "Una promessa, un comando, un peccato da lasciare?",
+      "Ciò che porto con me oggi"
+    ],
+    "answerHint": "La tua risposta (facoltativa)",
+    "finish": "Termina la mia meditazione",
+    "done": "Meditazione fatta · {time}",
+    "doneShort": "Fatta",
+    "undo": "Annulla",
+    "counted": "Aggiunta al tuo rapporto",
+    "kept": "Meditazione conservata",
+    "undone": "Tolta dal tuo rapporto",
+    "empty": "Le tue meditazioni compariranno qui.",
+    "openInBible": "Apri nella Bibbia"
+  },
+  "memorize": {
+    "title": "Memorizzazione",
+    "subtitle": "Custodisci la Parola nel cuore",
+    "toReview": "Da ripassare",
+    "learning": "In apprendimento",
+    "known": "Conosciuti",
+    "reviewCount(plural, param=n)": {
+      "one": "Ripassa {n} versetto",
+      "other": "Ripassa {n} versetti"
+    },
+    "nothingDue": "Niente da ripassare oggi.",
+    "nextOn": "Prossimo ripasso: {date}.",
+    "tomorrow": "domani",
+    "reminder": "Promemoria di ripasso",
+    "reminderAt": "Ora del promemoria",
+    "myVerses": "I miei versetti",
+    "howToAdd": "Per aggiungerne uno: nella Bibbia, tocca un versetto, poi il cervello nella barra.",
+    "empty": "Ancora nessun versetto da memorizzare.",
+    "openBible": "Apri la Bibbia",
+    "late": "In ritardo",
+    "today": "Oggi",
+    "dueIn(plural, param=n)": {
+      "one": "Tra {n} giorno",
+      "other": "Tra {n} giorni"
+    },
+    "stages(map)": {
+      "fresh": "Nuovo",
+      "learning": "In apprendimento",
+      "known": "Conosciuto"
+    },
+    "stats": "{stage} · dimenticato {lapses} volte",
+    "reviewNow": "Ripassa ora",
+    "remove": "Rimuovi",
+    "removeTitle": "Rimuovere questo versetto?",
+    "removeText": "I suoi progressi saranno cancellati.",
+    "removed": "Versetto rimosso",
+    "progress": "{done} / {total}",
+    "show": "Mostra il versetto",
+    "hints(map)": {
+      "full": "Testo",
+      "gaps": "Vuoti",
+      "initials": "Iniziali",
+      "none": "Nessuno"
+    },
+    "recite": "Recita il versetto, poi controlla.",
+    "grades(map)": {
+      "again": "Di nuovo",
+      "hard": "Difficile",
+      "good": "Bene",
+      "easy": "Facile"
+    },
+    "now": "Subito",
+    "later(plural, param=n)": {
+      "one": "{n} giorno",
+      "other": "{n} giorni"
+    },
+    "doneTitle": "Ripassi fatti!",
+    "doneText(plural, param=n)": {
+      "one": "Hai ripassato {n} versetto. Che la Parola dimori in te!",
+      "other": "Hai ripassato {n} versetti. Che la Parola dimori in te!"
+    },
+    "back": "Indietro",
+    "reminderTitle": "I tuoi versetti da ripassare",
+    "reminderBody(plural, param=n)": {
+      "one": "{n} versetto ti aspetta oggi.",
+      "other": "{n} versetti ti aspettano oggi."
+    },
+    "reminderChannel": "Memorizzazione",
+    "homeTitle": "Versetti da ripassare",
+    "homeText(plural, param=n)": {
+      "one": "{n} versetto in attesa",
+      "other": "{n} versetti in attesa"
+    },
+    "menu": "Memorizza versetti",
+    "memorize": "Memorizza",
+    "added": "Aggiunto ai tuoi versetti da memorizzare",
+    "already": "Questo passo è già nei tuoi versetti"
+  },
+  "souls": {
+    "title": "Cura delle anime",
+    "subtitle": "\"Chi guadagna anime è saggio.\" Proverbi 11:30",
+    "search": "Cerca una persona…",
+    "people": "Persone",
+    "received": "Hanno ricevuto Gesù",
+    "toContact": "Da contattare",
+    "all": "Tutti",
+    "stages(map)": {
+      "met": "Incontrato",
+      "interested": "Interessato",
+      "received": "Ha ricevuto Gesù",
+      "followUp": "In consolidamento",
+      "church": "Viene in chiesa",
+      "baptized": "Battezzato"
+    },
+    "contactSection": "Da ricontattare",
+    "everyone": "Tutti",
+    "contactToday": "Contatta oggi",
+    "contactLate(plural, param=n)": {
+      "one": "{n} giorno di ritardo",
+      "other": "{n} giorni di ritardo"
+    },
+    "contactOn": "Prossimo contatto il {date}",
+    "empty": "Annota qui le persone con cui condividi il Vangelo: prega per loro e accompagnale in chiesa.",
+    "none": "Nessuno corrisponde.",
+    "add": "Aggiungi",
+    "addTitle": "Nuova persona",
+    "editTitle": "Modifica",
+    "name": "Nome",
+    "nameRequired": "Scrivi il suo nome.",
+    "phone": "Telefono",
+    "place": "Dove l'hai incontrata",
+    "metOn": "Incontrata il",
+    "stage": "A che punto è questa persona?",
+    "firstNote": "Una nota (facoltativa)",
+    "noteHint": "Cosa è stato detto, motivi di preghiera…",
+    "save": "Salva",
+    "saved": "Salvato",
+    "call": "Chiama",
+    "whatsApp": "WhatsApp",
+    "sms": "SMS",
+    "edit": "Modifica",
+    "delete": "Elimina",
+    "deleteTitle": "Eliminare {name}?",
+    "deleteText": "Le sue note saranno cancellate.",
+    "deleted": "Eliminato",
+    "nextContact": "Prossimo contatto",
+    "plan": "Pianifica un promemoria",
+    "change": "Cambia la data",
+    "clear": "Rimuovi il promemoria",
+    "noContact": "Nessun promemoria pianificato",
+    "metAt": "Incontrata il {date}",
+    "notes": "Note",
+    "addNote": "Aggiungi la nota",
+    "noNotes": "Ancora nessuna nota.",
+    "deleteNote": "Elimina la nota",
+    "export": "Esporta (foglio di calcolo)",
+    "csv": {
+      "name": "Nome",
+      "phone": "Telefono",
+      "place": "Luogo",
+      "metOn": "Incontrata il",
+      "stage": "Fase",
+      "next": "Prossimo contatto",
+      "notes": "Note"
+    },
+    "lock": "Blocca con {method}",
+    "lockedTitle": "La tua cura delle anime è bloccata",
+    "unlock": "Sblocca",
+    "unlockReason": "Apri la tua cura delle anime",
+    "privacy": "Queste informazioni sono conservate nel tuo account, solo per te: nessun altro le vede, nemmeno le tue guide spirituali.",
+    "reminderTitle": "Cura delle anime",
+    "reminderBody(plural, param=n)": {
+      "one": "{n} persona da contattare oggi.",
+      "other": "{n} persone da contattare oggi."
+    },
+    "reminderChannel": "Cura delle anime",
+    "moreSubtitle": "Le persone con cui condividi il Vangelo",
+    "prayToday": "Oggi, prega per",
+    "prayerReminder": "Ricordamelo ogni mattina",
+    "prayerReminderAt": "Ora del promemoria di preghiera",
+    "prayerTitle": "Prega per un'anima",
+    "prayerBody": "Prenditi un momento per pregare per la persona di oggi.",
+    "prayerChannel": "Preghiera per le anime"
+  },
+  "finances": {
+    "reminderTitle": "Il tuo bilancio finanziario",
+    "reminderBody": "Il mese sta finendo: prenditi due minuti per rivederlo davanti a Dio.",
+    "reminderChannel": "Bilancio finanziario mensile",
+    "title": "Le mie finanze",
+    "moreSubtitle": "Decima, budget, risparmi e debiti",
+    "stepOf": "Passo {n} di {total}",
+    "next": "Avanti",
+    "commit": "Mi impegno",
+    "committed": "I tuoi impegni sono salvati. Che Dio ti fortifichi!",
+    "stepGive": "Dare a Dio",
+    "giveIntro": "Restituisco a Dio ciò che è Suo, su tutte le mie entrate.",
+    "tithe": "Do la decima",
+    "titheHint": "Il 10% di tutte le mie entrate",
+    "offering": "Aggiungo un'offerta",
+    "offeringHint": "Oltre la decima, come Dio me lo mette nel cuore",
+    "verseGive": "«Portate tutte le decime alla casa del tesoro… e mettetemi alla prova in questo, dice l'Eterno degli eserciti.»",
+    "verseGiveRef": "Malachia 3:10",
+    "stepSave": "Risparmio",
+    "saveIntro": "Metto da parte una quota di ogni entrata.",
+    "hasSavings": "Ho già dei risparmi",
+    "savingsStart": "Importo risparmiato oggi",
+    "savingsTarget": "Quota delle mie entrate da risparmiare",
+    "noTarget": "Non ancora",
+    "verseSave": "«In casa del savio c'è de' tesori preziosi e dell'olio, ma l'uomo stolto dà fondo a tutto.»",
+    "verseSaveRef": "Proverbi 21:20",
+    "stepDebts": "Debiti",
+    "debtsIntro": "Esco dai debiti, uno dopo l'altro, cominciando dal più piccolo.",
+    "inDebt": "Ho dei debiti in questo momento",
+    "verseDebts": "«Non abbiate altro debito con alcuno se non d'amarvi gli uni gli altri.»",
+    "verseDebtsRef": "Romani 13:8",
+    "stepBudget": "Budget e valuta",
+    "budgetIntro": "Ogni mese pianifico ciò che spenderò, busta per busta.",
+    "budget": "Tengo un budget ogni mese",
+    "currency": "Valuta",
+    "currencyHint": "Non potrà più cambiare dopo che avrai annotato i primi importi.",
+    "invalidAmount": "Inserisci un importo valido.",
+    "envelopes": {
+      "housing": "Casa",
+      "food": "Cibo",
+      "transport": "Trasporti",
+      "health": "Salute",
+      "family": "Famiglia",
+      "education": "Istruzione",
+      "other": "Altro",
+      "utilities": "Bollette",
+      "leisure": "Uscite"
+    },
+    "percent": "{n}%",
+    "income": "Entrate",
+    "titheDue": "Decima dovuta questo mese",
+    "titheAhead": "Decima: in anticipo",
+    "titheGiven": "Decima data",
+    "offeringGiven": "Offerta",
+    "faithful": "Fedele nella decima",
+    "left": "{amount} rimasti",
+    "over": "Superato di {amount}",
+    "plannedTitle": "Previsto per «{name}»",
+    "plannedLabel": "Importo previsto questo mese",
+    "addEnvelope": "Aggiungi una busta",
+    "envelopeName": "Nome della busta",
+    "savingsTitle": "Risparmi",
+    "savedThisMonth": "{percent} delle tue entrate questo mese",
+    "savingsGoal": "Obiettivo: {percent}",
+    "savingsBalance": "Totale risparmiato",
+    "entriesTitle": "Movimenti",
+    "noEntries": "Nessun movimento questo mese. Tocca + per annotare un'entrata, una decima o una spesa.",
+    "addEntry": "Annota un movimento",
+    "editEntry": "Modifica il movimento",
+    "amount": "Importo",
+    "day": "Giorno",
+    "envelope": "Busta",
+    "note": "Nota (facoltativa)",
+    "deleteEntry": "Elimina",
+    "deleteConfirm": "Eliminare questo movimento?",
+    "deleted": "Movimento eliminato",
+    "added": "Annotato!",
+    "hide": "Nascondi gli importi",
+    "show": "Mostra gli importi",
+    "lock": "Blocca con {method}",
+    "lockedTitle": "Le tue finanze sono bloccate",
+    "unlock": "Sblocca",
+    "unlockReason": "Apri le tue finanze",
+    "reminder": "Promemoria del bilancio di fine mese",
+    "commitments": "I miei impegni",
+    "previousMonth": "Mese precedente",
+    "nextMonth": "Mese successivo",
+    "noEnvelope": "Aggiungi prima una busta.",
+    "kinds": {
+      "income": "Entrata",
+      "tithe": "Decima",
+      "offering": "Offerta",
+      "expense": "Spesa",
+      "saving": "Risparmio",
+      "withdrawal": "Prelievo"
+    },
+    "debtsTitle": "Debiti",
+    "debtsLeft": "Da rimborsare",
+    "nextDebt": "Prossimo da rimborsare: {name}",
+    "noDebts": "Nessun debito annotato. Che Dio ti mantenga libero!",
+    "addDebt": "Aggiungi un debito",
+    "editDebt": "Modifica il debito",
+    "creditor": "A chi",
+    "debtAmount": "Importo preso in prestito",
+    "startedOn": "Dal",
+    "dueOn": "Da rimborsare entro",
+    "noDueOn": "Nessuna data",
+    "debtNote": "Nota (facoltativa)",
+    "deleteDebt": "Elimina il debito",
+    "deleteDebtConfirm": "Eliminare questo debito e i suoi rimborsi?",
+    "debtSaved": "Debito salvato",
+    "pay": "Annota un rimborso",
+    "payTitle": "Rimborso a {name}",
+    "payLabel": "Importo rimborsato",
+    "paid": "{paid} rimborsati su {amount}",
+    "debtLeft": "{amount} rimasti",
+    "dueBy": "Entro il {date}",
+    "closedDebts": "Saldati ({n})",
+    "debtClosed": "Debito saldato! Gloria a Dio 🎉",
+    "tooLarge": "È più di quanto resta da rimborsare.",
+    "stepsTitle": "I 6 passi per uscire dai debiti",
+    "stepsDone(plural, param=n)": {
+      "one": "{n} passo su 6",
+      "other": "{n} passi su 6"
+    },
+    "debtSteps": {
+      "list": "Elencare tutti i miei debiti",
+      "pray": "Pregare per ciascuno",
+      "repent": "Pentirmi di ciò che mi ci ha portato",
+      "means": "Pregare per i mezzi per rimborsare",
+      "plan": "Pianificare i rimborsi",
+      "repay": "Rimborsare un debito dopo l'altro"
+    },
+    "flowTitle": "Entrate e uscite",
+    "flowIn": "Entrate",
+    "flowOut": "Uscite",
+    "flowGiven": "Dato a Dio",
+    "flowSpent": "Speso",
+    "flowSaved": "Messo da parte",
+    "flowBalance": "Rimasto questo mese",
+    "flowOver": "Questo mese è uscito più di quanto è entrato.",
+    "flowPlanned": "su {amount} previsti",
+    "flowPlanHint": "Il tuo piano mette da parte degli importi ma non registra nulla: tocca una riga di «Il mio piano del mese» per annotare ciò che hai dato, speso o risparmiato.",
+    "flowTrend": "Ultimi mesi",
+    "flowColumn": "{month}: entrate {incoming}, uscite {outgoing}",
+    "titheDoneTitle": "Decima data per intero!",
+    "amen": "Amen",
+    "report": {
+      "title": "Riepilogo di {month}",
+      "textTitle": "Il mio riepilogo finanziario · {month}",
+      "line": "{label}: {value}",
+      "given": "Dato a Dio",
+      "faithful": "Fedele nella decima",
+      "offering": "Offerta",
+      "savings": "Risparmi",
+      "debts": "Debiti",
+      "budget": "Budget rispettato",
+      "yes": "sì",
+      "no": "no",
+      "noIncome": "nessuna entrata",
+      "noBudget": "nessun budget",
+      "savedYes": "sì ({percent})",
+      "debtsDown": "in calo",
+      "debtsSame": "nessun rimborso questo mese",
+      "noDebt": "nessun debito",
+      "income": "Entrate",
+      "tithe": "Decima",
+      "saved": "Risparmiato",
+      "withAmounts": "Includi gli importi",
+      "withAmountsHint": "Se disattivato, si condividono solo le percentuali e i sì o no.",
+      "share": "Condividi",
+      "asImage": "Come immagine",
+      "asText": "Come testo",
+      "brand": "CMFI Connect · Le mie finanze",
+      "closed(plural, param=n)": {
+        "one": "{n} saldato",
+        "other": "{n} saldati"
+      }
+    },
+    "seeReport": "Vedi il riepilogo del mese",
+    "wisdom": {
+      "title": "Saggezza finanziaria",
+      "intro": "Principi collaudati tratti dalla Bibbia e da grandi autori, con parole nostre: dare fedelmente, risparmiare, uscire dai debiti e amministrare bene.",
+      "today": "Principio del giorno",
+      "todayLine": "Oggi: {title}",
+      "themes": {
+        "all": "Tutto",
+        "heart": "Il cuore",
+        "give": "Dare",
+        "save": "Risparmiare",
+        "spend": "Spendere",
+        "debt": "Debiti"
+      },
+      "inspiredBy": "Ispirato a {author}",
+      "inApp": "Nell'app",
+      "source": "Versetti: Riveduta (Luzzi, 1924)",
+      "titles": [
+        "Tutto appartiene a Dio",
+        "Prima Dio",
+        "Dare con gioia",
+        "Mettere da parte subito dopo Dio",
+        "Un cuscinetto per gli imprevisti",
+        "Le piccole somme si sommano",
+        "Dai un compito a ogni moneta",
+        "Vivere al di sotto dei propri mezzi",
+        "Nessun nuovo debito",
+        "La palla di neve",
+        "L'appagamento",
+        "Guadagnare, risparmiare, dare"
+      ],
+      "texts": [
+        "Il tuo denaro non ti appartiene: lo amministri. Ciò che guadagni ti è affidato da Dio, e ogni spesa è una decisione presa nel suo nome. Amministrarlo con cura è già adorazione.",
+        "Il giorno in cui arriva un'entrata, metti da parte prima la decima, prima dell'affitto, prima della spesa. Ciò che diamo per primo mostra in chi confidiamo; ciò che diamo con gli avanzi spesso finisce per mancare.",
+        "Dio guarda il cuore più dell'importo. R. G. LeTourneau, industriale americano, arrivò a dare il 90% delle sue entrate; amava dire che la pala di Dio è più grande della sua. Dai liberamente, come si semina.",
+        "Il primo segreto de L'uomo più ricco di Babilonia: una parte di tutto ciò che guadagni deve restare a te. Dopo Dio, metti da parte una quota fissa di ogni entrata prima di spendere. Ciò che resta si spende; ciò che è messo da parte cresce.",
+        "Un guasto, una malattia, un funerale: l'imprevisto arriva sempre. Poco a poco, metti da parte un mese di spese, poi tre. Con questo cuscinetto, l'imprevisto non si trasforma più in debito.",
+        "«Attento alle piccole spese; una piccola falla affonda una grande nave», scriveva Benjamin Franklin. Un caffè ogni giorno, un abbonamento inutile… e, al contrario, una piccola somma messa da parte ogni settimana. Entrambi si sommano.",
+        "Prima che il mese cominci, dai un compito a ogni moneta: la decima, il risparmio, la casa, il cibo… finché nulla resta senza scopo. Un budget non è una prigione: è una decisione presa in anticipo, a mente lucida.",
+        "La maggior parte delle persone benestanti vive più semplicemente di quanto si pensi: spende meno di quanto guadagna, a lungo, senza cercare di fare colpo. Regola il tuo tenore di vita non su quello degli altri, ma su ciò che hai ricevuto.",
+        "Chi prende in prestito lavora per chi presta. Comincia col non aggiungere debiti: nessun nuovo prestito, nessun acquisto da pagare più tardi. Non si esce da una buca scavando più a fondo.",
+        "Elenca i tuoi debiti dal più piccolo al più grande. Paga il minimo su tutti, e tutto il resto sul più piccolo. Una volta estinto, aggiungi ciò che gli davi al successivo: la palla di neve cresce, e ogni vittoria incoraggia la seguente.",
+        "L'appagamento non è avere tutto, ma essere in pace con ciò che Dio dà oggi. Jeremiah Burroughs lo chiamava un «gioiello raro»: libera dagli acquisti che promettono la felicità e protegge dai debiti che la rubano.",
+        "John Wesley riassumeva l'uso del denaro in tre regole: guadagna tutto ciò che puoi, onestamente; risparmia tutto ciò che puoi, senza sprechi; dona tutto ciò che puoi. Il lavoro diligente alimenta gli altri due."
+      ],
+      "practices": [
+        "Annota ogni movimento: è il tuo rendiconto di amministratore.",
+        "Appena annoti un'entrata, compare la decima dovuta: dalla prima di ogni altra cosa.",
+        "Annota anche le tue offerte: contano nel riepilogo del mese.",
+        "Fissa il tuo obiettivo di risparmio in «I miei impegni» e annota ogni somma messa da parte come «Risparmio».",
+        "Fai di questo cuscinetto il tuo primo risparmio e toccalo solo per una vera emergenza («Prelievo»).",
+        "Guarda «Speso» in «Entrate e uscite»: le piccole righe fanno le grandi somme.",
+        "All'inizio del mese, dai un importo a ogni busta; il mese successivo li riprende.",
+        "Mantieni «Rimasto questo mese» sopra lo zero.",
+        "In «Debiti», spunta il primo dei 6 passi: «Elencare tutti i miei debiti».",
+        "In «Debiti», il più piccolo viene per primo: annota ciascuno dei tuoi rimborsi.",
+        "Prima di un acquisto che non rientra in nessuna busta, aspetta un giorno e prega.",
+        "Ogni mese, apri il tuo riepilogo: dare, risparmiare e spendere sono sulla stessa pagina."
+      ],
+      "verses": [
+        "«All'Eterno appartiene la terra e tutto quel ch'è in essa, il mondo e i suoi abitanti.»",
+        "«Onora l'Eterno con i tuoi beni e con le primizie d'ogni tua rendita…»",
+        "«Dia ciascuno secondo che ha deliberato in cuor suo; non di mala voglia, né per forza, perché Iddio ama un donatore allegro.»",
+        "«In casa del savio c'è de' tesori preziosi e dell'olio, ma l'uomo stolto dà fondo a tutto.»",
+        "«Le formiche, popolo senza forza, che si preparano il cibo durante l'estate…»",
+        "«La ricchezza male acquistata va scemando, ma chi accumula a poco a poco l'aumenta.»",
+        "«Chi di voi, infatti, volendo edificare una torre, non si siede prima a calcolar la spesa per vedere se ha da poterla finire?»",
+        "«Poi disse loro: Guardatevi e tenetevi lontani da ogni avarizia; perché non è dall'abbondanza de' beni che uno possiede, ch'egli ha la sua vita.»",
+        "«Il ricco signoreggia sui poveri, e chi prende in prestito è schiavo di chi presta.»",
+        "«L'empio prende in prestito e non restituisce; ma il giusto è pietoso e dona.»",
+        "«Or la pietà con animo contento del proprio stato, è un gran guadagno.»",
+        "«Chi lavora con mano pigra impoverisce, ma la mano dei diligenti arricchisce.»"
+      ],
+      "refs": [
+        "Salmo 24:1",
+        "Proverbi 3:9",
+        "2 Corinzi 9:7",
+        "Proverbi 21:20",
+        "Proverbi 30:25",
+        "Proverbi 13:11",
+        "Luca 14:28",
+        "Luca 12:15",
+        "Proverbi 22:7",
+        "Salmo 37:21",
+        "1 Timoteo 6:6",
+        "Proverbi 10:4"
+      ]
+    },
+    "categories": {
+      "housing": "Casa",
+      "food": "Cibo",
+      "transport": "Trasporti",
+      "utilities": "Bollette",
+      "health": "Salute",
+      "education": "Istruzione e figli",
+      "family": "Famiglia e sostegno",
+      "clothing": "Abbigliamento",
+      "leisure": "Uscite e svago",
+      "other": "Altro"
+    },
+    "plan": {
+      "title": "Il mio piano del mese",
+      "noIncome": "Annota le tue entrate: il piano si compila da solo.",
+      "fixed": "fisso",
+      "toGive": "Da dare: {amount}",
+      "given": "Dato",
+      "carried": "di cui {amount} riportati",
+      "toSave": "Da mettere da parte: {amount}",
+      "saved": "Messo da parte",
+      "choosePercent": "Scegli una percentuale",
+      "nothingPlanned": "Niente di previsto questo mese",
+      "paid": "Pagato",
+      "unassigned": "Non assegnato",
+      "overIncome": "Prevedi {amount} in più delle tue entrate.",
+      "advised": "Piano consigliato",
+      "aboveBenchmark": "Sopra il riferimento",
+      "titheToGive": "Da dare questo mese",
+      "planned": "Previsto",
+      "spent": "Speso",
+      "left": "Rimasto",
+      "note": "Annota {amount}",
+      "noteAmount": "Annota un importo",
+      "editEnvelope": "Modifica la busta",
+      "changePercent": "Cambia la percentuale",
+      "changeMonth": "Cambia l'importo di questo mese",
+      "backToAuto": "Torna all'importo automatico",
+      "adjustedHint": "Importo cambiato solo per questo mese",
+      "autoHint": "{percent} delle entrate del mese",
+      "fixedHint": "Importo fisso ogni mese",
+      "manualHint": "Previsto a mano, mese per mese",
+      "titheHint": "Sempre un decimo delle tue entrate",
+      "offeringTitle": "La tua offerta",
+      "savingTitle": "Il tuo risparmio",
+      "percentLabel": "Percentuale delle tue entrate",
+      "percentWorth": "cioè {amount} questo mese",
+      "percentFromGoal": "Suggerita dal tuo obiettivo «Offerte» nel rapporto",
+      "percentInvalid": "Tra 0 e 100.",
+      "percentSaved": "Percentuale salvata",
+      "monthSaved": "Importo del mese salvato"
+    },
+    "envelopeForm": {
+      "menu": "Opzioni per «{name}»",
+      "edit": "Modifica",
+      "remove": "Elimina",
+      "addTitle": "Nuova busta",
+      "editTitle": "Modifica la busta",
+      "nameRequired": "Dai un nome alla busta.",
+      "category": "Categoria",
+      "suggested": "Suggerita dal nome",
+      "share": "Previsto ogni mese",
+      "sharePercent": "% delle entrate",
+      "shareFixed": "Importo fisso",
+      "shareManual": "A mano",
+      "percentInvalid": "Tra 1 e 100.",
+      "amountLabel": "Importo ogni mese",
+      "manualHint": "Scrivi tu l'importo previsto, mese per mese.",
+      "noIncomeWorth": "L'importo seguirà le tue entrate ogni mese.",
+      "archive": "Elimina la busta",
+      "archiveConfirm": "Eliminare «{name}»?",
+      "archiveText": "Le spese già annotate restano nei loro mesi. Non verrà più proposta.",
+      "archived": "Busta eliminata",
+      "saved": "Busta salvata",
+      "pastHint": "I mesi passati conservano ciò che avevano previsto."
+    },
+    "advice": {
+      "benchmarkMax": "Riferimento: al massimo il {percent} delle tue entrate.",
+      "benchmarkRange": "Riferimento: dal {low} al {high} delle tue entrate.",
+      "benchmarkWants": "Riferimento: al massimo il {percent} per tutti i tuoi desideri (uscite, abbigliamento).",
+      "benchmarkFood": "Spesso dal 10 al 15% delle entrate; di più quando le entrate sono basse.",
+      "sourceRamsey": "Fonte: Ramsey Solutions.",
+      "sourceHousing": "Fonte: Ramsey Solutions. Oltre il 30%, una famiglia è detta «gravata dai costi» (standard HUD, Stati Uniti).",
+      "sourceWants": "Fonte: la regola 50/30/20 di E. Warren e A. Warren Tyagi, «All Your Worth» (2005).",
+      "sourceFood": "Un riferimento comune, senza una fonte unica.",
+      "disclaimer": "Sono riferimenti di autori, per lo più nordamericani: adattali alla tua realtà.",
+      "give": "Dare",
+      "save": "Risparmiare",
+      "live": "Vivere",
+      "benchmark": "riferimento {percent}",
+      "needsWants": "Per vivere: {needs} per i bisogni, {wants} per i desideri (uscite, abbigliamento).",
+      "rule503020": "Riferimento 50/30/20: 50% per i bisogni, 30% per i desideri, 20% per il risparmio.",
+      "rule101080": "Riferimento 10 · 10 · 80: dai il 10%, risparmia il 10%, vivi con l'80%.",
+      "saveMore": "Prevedi di risparmiare meno del {percent}: anche un piccolo passo in più conta.",
+      "understand": "Capire questi riferimenti",
+      "offerTitle": "Un piano consigliato per le tue entrate?",
+      "offerText": "Le tue entrate ripartite tra le tue buste, secondo riferimenti riconosciuti. Cambi ciò che vuoi prima di applicare.",
+      "offerSee": "Vedi il piano consigliato",
+      "offerLater": "Più tardi",
+      "advisedIntro": "Un modo di ripartire tutte le entrate del mese. Cambia ciò che vuoi, poi applica.",
+      "total": "Totale",
+      "over100": "Il totale supera il 100%: togli {percent}.",
+      "apply": "Applica",
+      "applied": "Piano applicato",
+      "needIncome": "Il piano consigliato ripartisce le entrate del mese: annota prima le tue.",
+      "noteIncome": "Annota le mie entrate",
+      "fixedKept": "Importo fisso mantenuto: {amount}",
+      "percentFor": "Percentuale: {name}"
+    },
+    "categoryWords": {
+      "housing": [
+        "affitto",
+        "casa",
+        "alloggio",
+        "locazione",
+        "appartamento",
+        "mutuo",
+        "abitazione"
+      ],
+      "food": [
+        "cibo",
+        "spesa",
+        "alimentari",
+        "pasto",
+        "mercato",
+        "mangiare"
+      ],
+      "transport": [
+        "trasporto",
+        "taxi",
+        "carburante",
+        "benzina",
+        "biglietto",
+        "auto",
+        "veicolo",
+        "pendolare"
+      ],
+      "utilities": [
+        "bolletta",
+        "elettricità",
+        "luce",
+        "acqua",
+        "telefono",
+        "internet",
+        "gas",
+        "ricarica"
+      ],
+      "health": [
+        "salute",
+        "medicine",
+        "ospedale",
+        "farmacia",
+        "medico",
+        "cure"
+      ],
+      "education": [
+        "scuola",
+        "retta",
+        "istruzione",
+        "figlio",
+        "bambini",
+        "libri",
+        "formazione",
+        "studi"
+      ],
+      "family": [
+        "famiglia",
+        "genitori",
+        "parenti",
+        "sostegno"
+      ],
+      "clothing": [
+        "vestiti",
+        "abbigliamento",
+        "scarpe",
+        "abiti"
+      ],
+      "leisure": [
+        "uscita",
+        "svago",
+        "ristorante",
+        "cinema",
+        "film",
+        "vacanza",
+        "ferie",
+        "divertimento"
+      ]
+    },
+    "export": {
+      "title": "Esporta in PDF",
+      "tileText": "Settimana, mese o anno",
+      "screenTitle": "Esporta il mio bilancio",
+      "week": "Settimana",
+      "month": "Mese",
+      "year": "Anno",
+      "previous": "Periodo precedente",
+      "next": "Periodo successivo",
+      "amountsHint": "Il PDF riporta sempre i tuoi importi: è il tuo documento.",
+      "missing": "Non è stato possibile leggere un mese di questo periodo. Riprova quando hai una connessione.",
+      "empty": "Nessun movimento in questo periodo.",
+      "entriesCount(plural, param=n)": {
+        "one": "{n} movimento",
+        "other": "{n} movimenti"
+      },
+      "doc": {
+        "title": "Bilancio finanziario",
+        "summary": "Riepilogo",
+        "ztf": "Scheda ZTF · Finanze",
+        "plan": "Il piano rispetto al reale",
+        "byEnvelope": "Speso per busta",
+        "savingsDebts": "Risparmi e debiti",
+        "debtsRepaid": "Rimborsato nel periodo",
+        "byMonth": "Mese per mese",
+        "monthColumn": "Mese",
+        "total": "Totale",
+        "kind": "Tipo",
+        "detail": "Dettaglio"
+      }
+    }
+  },
+  "fasts": {
+    "title": "I miei digiuni",
+    "intro": "Mettiti da parte per Dio: scegli il tuo digiuno e per cosa digiuni. Ogni giorno mantenuto conta nel tuo rapporto.",
+    "moreSubtitle": "Digiuno completo o parziale, contato ogni giorno",
+    "kind": "Il tuo digiuno",
+    "kinds(map)": {
+      "full": "Digiuno completo",
+      "partial": "Digiuno parziale"
+    },
+    "kindTexts(map)": {
+      "full": "Giorno e notte, 24 ore su 24, da adesso.",
+      "partial": "Ogni giorno fino all'ora che scegli, poi interrompi il digiuno."
+    },
+    "length": "Durata",
+    "days(plural, param=n)": {
+      "one": "{n} giorno",
+      "other": "{n} giorni"
+    },
+    "endEachDay": "Fine del digiuno ogni giorno",
+    "topics": "Digiuno per",
+    "topicHint": "Un motivo di preghiera…",
+    "addTopic": "Aggiungi il motivo",
+    "removeTopic": "Rimuovi il motivo",
+    "history": "I miei ultimi digiuni",
+    "kept": "{kept}/{days} giorni",
+    "start": "Inizia il digiuno",
+    "until": "Fino al {date}",
+    "hoursLeft": "{h} h {m}",
+    "minutesLeft": "{m} min",
+    "dayOf": "Giorno {day} di {total}",
+    "dayEnds": "Questo giorno finisce alle {time}",
+    "stop": "Interrompi il digiuno",
+    "stopTitle": "Interrompere il tuo digiuno?",
+    "stopText": "I giorni già mantenuti restano contati. Il giorno in corso no.",
+    "counted(plural, param=n)": {
+      "one": "{n} giorno di digiuno contato nel tuo rapporto",
+      "other": "{n} giorni di digiuno contati nel tuo rapporto"
+    },
+    "reportNote": "Ogni giorno mantenuto aggiunge 1 a \"{item}\" nel tuo rapporto.",
+    "items(map)": {
+      "full": "Digiuno completo",
+      "partial": "Digiuno parziale"
+    },
+    "dayTitle": "Giorno {day} di digiuno compiuto",
+    "dayBody": "Conta nel tuo rapporto. Coraggio, continua!",
+    "endTitle": "Il tuo digiuno è finito",
+    "endBody": "Il Signore risponda alle tue preghiere.",
+    "channel": "I miei digiuni",
+    "homeTitle": "Digiuno · giorno {day} di {total}",
+    "homeText": "Questo giorno finisce alle {time}"
+  },
+  "received": {
+    "title": "Rapporti ricevuti",
+    "subtitle": "Inviati dai tuoi discepoli nell'app",
+    "unreadCount(plural, param=n)": {
+      "one": "{n} nuovo",
+      "other": "{n} nuovi"
+    },
+    "empty": "Ancora nessun rapporto ricevuto. Quando un discepolo ti invia il suo nell'app, arriva qui.",
+    "day": "Il {date}",
+    "period": "dal {from} al {to}",
+    "unread": "Nuovo",
+    "yourReply": "La tua risposta: «{text}»",
+    "open": "Vedi",
+    "encourage": "Incoraggia",
+    "editReply": "Modifica",
+    "encourageTitle": "Una parola per {name}",
+    "suggestions": [
+      "Davvero fedele, continua così!",
+      "Prego per te.",
+      "Dio ti fortifichi!",
+      "Bravo per la tua perseveranza."
+    ],
+    "hint": "Scrivi il tuo incoraggiamento…",
+    "send": "Invia",
+    "sent": "{name} ha ricevuto la tua parola"
+  },
+  "update": {
+    "requiredTitle": "Aggiornamento necessario",
+    "requiredText": "Questa versione dell'app non è più supportata. Installa la nuova versione per continuare.",
+    "availableTitle": "Nuova versione disponibile",
+    "availableText": "La versione {version} è pronta, con miglioramenti e correzioni.",
+    "update": "Aggiorna",
+    "later": "Più tardi",
+    "versions": "La tua versione: {installed} · Nuova: {target}",
+    "downloading": "Download dell'aggiornamento…",
+    "readyTitle": "L'aggiornamento è pronto",
+    "readyText": "Riavvia l'app per installarlo. Altrimenti si installerà quando esci dall'app.",
+    "restart": "Riavvia",
+    "failed": "Non è stato possibile aprire lo store. Riprova più tardi.",
+    "moreButton": "Aggiorna alla versione {version}"
+  },
+  "journey": {
+    "title": "I miei passi",
+    "subtitle": "I passi del cammino, solo per te",
+    "count": "{n} su {total}",
+    "reachedOn": "Raggiunto il {date}",
+    "toReach": "Da raggiungere",
+    "newStep": "Nuovo passo",
+    "see": "Vedi i miei passi",
+    "go": "Continua",
+    "groups": {
+      "faithfulness": "Fedeltà",
+      "prayer": "Preghiera",
+      "word": "Parola",
+      "souls": "Anime",
+      "together": "Insieme"
+    },
+    "steps": {
+      "firstReport": {
+        "title": "Primo passo",
+        "text": "Salva il tuo primo rapporto."
+      },
+      "streak7": {
+        "title": "Una settimana fedele",
+        "text": "7 giorni di fila con un rapporto."
+      },
+      "streak30": {
+        "title": "Un mese con Dio",
+        "text": "30 giorni di fila con un rapporto."
+      },
+      "streak100": {
+        "title": "Cento giorni",
+        "text": "100 giorni di fila con un rapporto."
+      },
+      "streak365": {
+        "title": "Un anno intero",
+        "text": "365 giorni di fila con un rapporto."
+      },
+      "fullDay": {
+        "title": "Quattro passi",
+        "text": "Fai i 4 passi del giorno."
+      },
+      "sevenFullDays": {
+        "title": "Sette giorni completi",
+        "text": "Fai i 4 passi del giorno per sette volte."
+      },
+      "fourRetreats": {
+        "title": "Un giorno di preghiera",
+        "text": "Fai i 4 ritiri nello stesso giorno."
+      },
+      "planDone": {
+        "title": "Piano completato",
+        "text": "Finisci un piano di lettura della Bibbia."
+      },
+      "lyricsShared": {
+        "title": "Un canto condiviso",
+        "text": "Condividi il testo di un inno."
+      },
+      "firstSoul": {
+        "title": "Seminatore",
+        "text": "Segui la tua prima anima."
+      },
+      "tenSouls": {
+        "title": "Dieci anime seguite",
+        "text": "Segui 10 persone nella cura delle anime."
+      },
+      "soulBaptized": {
+        "title": "Un'anima battezzata",
+        "text": "Qualcuno che segui arriva al battesimo."
+      },
+      "firstSending": {
+        "title": "Responsabile",
+        "text": "Invia il tuo rapporto a una guida nell'app."
+      },
+      "firstEncouragement": {
+        "title": "Incoraggiatore",
+        "text": "Invia una parola di incoraggiamento a un discepolo."
+      }
+    },
+    "daily": {
+      "title": "I tuoi 4 passi del giorno",
+      "progress": "{n} su 4",
+      "report": "Compila il mio rapporto",
+      "prayer": "Fai un ritiro di preghiera",
+      "word": "Leggi un capitolo della Bibbia",
+      "wordPlan": "Leggi i capitoli del piano",
+      "meditation": "Medita sulla Parola",
+      "allDone": "Tutti e quattro i passi sono fatti. Buona giornata con Dio!",
+      "done": "Fatto"
+    },
+    "grace": {
+      "day": "Giorno di grazia",
+      "used": "Giorno di grazia {day}: la tua serie continua.",
+      "title": "Un giorno di grazia",
+      "text": "Non hai compilato {day}, ma la tua serie continua: ogni settimana, un giorno di grazia la protegge. Domani si ricomincia.",
+      "ok": "Grazie!"
+    }
+  },
+  "gamification": {
+    "tabs": {
+      "path": "Il cammino",
+      "cards": "Le mie carte"
+    },
+    "next": {
+      "title": "Il tuo prossimo traguardo",
+      "eyebrow": "Prossimo traguardo",
+      "family": "{done} su {total}",
+      "allReached": "Hai raggiunto tutti i traguardi aperti per te. Il cammino continua, giorno dopo giorno.",
+      "cardsCount(plural, param=n)": {
+        "one": "{n} carta su {total}",
+        "other": "{n} carte su {total}"
+      },
+      "remainingReports(plural, param=n)": {
+        "one": "Manca {n} rapporto",
+        "other": "Mancano {n} rapporti"
+      },
+      "remainingActions(plural, param=n)": {
+        "one": "Manca {n} passo",
+        "other": "Mancano {n} passi"
+      },
+      "remainingDays(plural, param=n)": {
+        "one": "Manca {n} giorno",
+        "other": "Mancano {n} giorni"
+      },
+      "remainingFullDays(plural, param=n)": {
+        "one": "Manca {n} giorno completo",
+        "other": "Mancano {n} giorni completi"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "one": "Manca {n} ritiro",
+        "other": "Mancano {n} ritiri"
+      },
+      "remainingChapters(plural, param=n)": {
+        "one": "Manca {n} capitolo",
+        "other": "Mancano {n} capitoli"
+      },
+      "remainingSouls(plural, param=n)": {
+        "one": "Manca {n} anima",
+        "other": "Mancano {n} anime"
+      }
+    },
+    "cap": {
+      "title": "L'obiettivo della settimana",
+      "intro": "Scegli un obiettivo per la settimana. È tuo, e finisce con la settimana, senza toglierti nulla.",
+      "none": "Nessun obiettivo questa settimana.",
+      "noneText": "Va bene anche così: puoi sceglierne uno quando vuoi.",
+      "choose": "Scegli un obiettivo",
+      "change": "Cambia",
+      "progress": "{done} su {target}",
+      "kept": "Obiettivo mantenuto. Bravo!",
+      "missed": "{done} su {target}: l'obiettivo finisce qui, senza alcuna penalità.",
+      "sheetTitle": "Il tuo obiettivo per la settimana",
+      "sheetText": "Un solo impegno, scelto da te. Puoi cambiarlo o lasciarlo: nessuno te ne farà una colpa.",
+      "skip": "Non questa settimana",
+      "remainingReports(plural, param=n)": {
+        "one": "Manca {n} giorno di rapporto",
+        "other": "Mancano {n} giorni di rapporto"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "one": "Manca {n} ritiro",
+        "other": "Mancano {n} ritiri"
+      },
+      "remainingChapters(plural, param=n)": {
+        "one": "Manca {n} capitolo",
+        "other": "Mancano {n} capitoli"
+      },
+      "suggestReports(plural, param=n)": {
+        "one": "{n} giorno di rapporto",
+        "other": "{n} giorni di rapporto"
+      },
+      "suggestRetreats(plural, param=n)": {
+        "one": "{n} ritiro",
+        "other": "{n} ritiri"
+      },
+      "suggestChapters(plural, param=n)": {
+        "one": "{n} capitolo",
+        "other": "{n} capitoli"
+      }
+    },
+    "cards": {
+      "subtitle": "Le carte dei traguardi che hai raggiunto, da conservare o condividere.",
+      "empty": "La tua prima carta ti aspetta: arriva con il tuo primo rapporto.",
+      "locked": "Da raggiungere",
+      "lockedTitle": "Questa carta ti aspetta",
+      "lockedText": "Raggiungi “{name}” per riceverla.",
+      "pageTitle": "La tua carta",
+      "share": "Condividi la carta",
+      "shareSubject": "Il mio traguardo “{name}” su CMFI Connect"
+    },
+    "collective": {
+      "title": "Il cammino del gruppo",
+      "sharedThisWeek(plural, param=n)": {
+        "one": "{n} discepolo su {total} ha condiviso un rapporto questa settimana",
+        "other": "{n} discepoli su {total} hanno condiviso un rapporto questa settimana"
+      },
+      "empty": "Nessuno ha ancora condiviso questa settimana. Ognuno cammina con i suoi tempi.",
+      "reports(plural, param=n)": {
+        "one": "{n} rapporto ricevuto questa settimana",
+        "other": "{n} rapporti ricevuti questa settimana"
+      },
+      "noDisciples": "Il cammino si percorre anche insieme: quando accompagni dei discepoli, il loro cammino della settimana comparirà qui, senza nomi.",
+      "anonymous": "Un totale per il gruppo, senza nomi e senza classifica."
+    }
+  },
+  "menu": {
+    "open": "Apri il menu",
+    "discover": "Scopri",
+    "seeProfile": "Vedi il mio profilo"
+  },
+  "me": {
+    "title": "Il mio profilo",
+    "firstDay": "Compila il tuo primo rapporto: la tua serie inizia oggi.",
+    "edit": "Modifica il mio profilo",
+    "journey": "Il mio percorso",
+    "streak": "Serie",
+    "steps": "Passi",
+    "timeMonth": "Con Dio questo mese",
+    "nextStep": "prossimo: {name}",
+    "soulsDue": "{n} da ricontattare",
+    "souls(plural, param=n)": {
+      "one": "{n} persona",
+      "other": "{n} persone"
+    }
+  },
+  "invite": {
+    "menuTitle": "Invita degli amici",
+    "menuSubtitle": "1 mese di Premium a testa dopo la loro prima settimana",
+    "renameWarning": "Se lo cambi, i link di invito che hai già inviato smetteranno di funzionare.",
+    "screen": {
+      "title": "Invita degli amici",
+      "discipleTitle": "Invita un discepolo",
+      "headline": "Porta i tuoi fratelli e sorelle",
+      "reward": "1 mese di Premium per te e per loro, quando avranno compilato 7 rapporti nel loro primo mese. Fino a 12 mesi offerti all'anno.",
+      "discipleHeadline": "Cammina con un nuovo discepolo",
+      "discipleText": "Il tuo futuro discepolo si iscrive con questo link: ti invia una richiesta di discepolatore, che accetti con un tocco. Dopo la sua prima settimana, un mese di Premium per ciascuno di voi.",
+      "toDisciple": "Cammini con qualcuno? Invia il tuo link da discepolatore",
+      "shareButton": "Condividi il mio link",
+      "share": "Ti invito su CMFI Connect, l'app della comunità per annotare ogni giorno il tuo cammino con Dio. Iscriviti con il mio link: {link}",
+      "discipleShare": "Ti invito su CMFI Connect per camminare con te con Dio. Iscriviti con questo link e scegli me come tuo discepolatore: {link}",
+      "invited(plural, param=n)": {
+        "one": "{n} persona invitata",
+        "other": "{n} persone invitate"
+      },
+      "active(plural, param=n)": {
+        "one": "{n} ha completato la prima settimana",
+        "other": "{n} hanno completato la prima settimana"
+      },
+      "months(plural, param=n)": {
+        "one": "{n} mese ricevuto quest'anno su {max}",
+        "other": "{n} mesi ricevuti quest'anno su {max}"
+      }
+    },
+    "field": {
+      "label": "Chi ti ha invitato?",
+      "hint": "il suo nome utente, es. paul.ngono",
+      "found": "Invitato da {name}",
+      "unknown": "Nome utente non trovato",
+      "disciple": "{name} diventa il mio discepolatore · vedrà i miei rapporti",
+      "request": "{name} riceverà la tua richiesta."
+    },
+    "alreadyMember": "Hai già un account: questo invito è per i nuovi membri."
+  },
+  "settings": {
+    "analytics": "Aiuta a migliorare l'app",
+    "analyticsText": "Statistiche d'uso, senza il tuo nome, il tuo numero o ciò che scrivi",
+    "title": "Impostazioni",
+    "practice": "La mia pratica",
+    "help": "Aiuto",
+    "contact": "Contattaci",
+    "privacy": "Privacy",
+    "terms": "Condizioni d'uso",
+    "storage": "Spazio",
+    "bibleAudio": "Bibbia audio scaricata"
+  },
+  "reading": {
+    "title": "Le mie letture",
+    "moreSubtitle": "I libri che leggi, pagina dopo pagina",
+    "moreCount(plural, param=n)": {
+      "one": "{n} libro in corso",
+      "other": "{n} libri in corso"
+    },
+    "add": "Aggiungi un libro",
+    "reading": "In corso",
+    "finished": "Finiti",
+    "setAside": "Messi da parte",
+    "empty": "Ancora nessun libro",
+    "emptyText": "Aggiungi il libro che stai leggendo: le pagine del tuo rapporto lo faranno avanzare.",
+    "page": "Pagina {page} di {total}",
+    "finishedOn": "Finito il {date}",
+    "monthBooks(plural, param=n)": {
+      "one": "libro a {month}",
+      "other": "libri a {month}"
+    },
+    "inYear": "nel {year}",
+    "pagesRead": "pagine lette",
+    "chart": "Libri finiti ogni mese del {year}",
+    "chartMonth(plural, param=n)": {
+      "one": "{month}: {n} libro",
+      "other": "{month}: {n} libri"
+    },
+    "pick": "Quale libro stai leggendo?",
+    "mine": "I miei libri in corso",
+    "choose": "Scegli il libro letto",
+    "change": "Cambia",
+    "current": "Libro attuale",
+    "readUpTo": "Già letto fino a pagina {page}",
+    "willReach": "Arrivi a pagina {page} di {total}",
+    "searchHint": "Titolo o autore",
+    "searchUnavailable": "La ricerca non risponde al momento. Scrivi il libro a mano.",
+    "noResult": "Nessun libro trovato. Scrivilo a mano.",
+    "manual": "Non lo trovi? Scrivi titolo, autore e pagine",
+    "fieldTitle": "Titolo",
+    "fieldAuthor": "Autore",
+    "fieldPages": "Numero di pagine",
+    "titleRequired": "Inserisci il titolo.",
+    "pagesRequired": "Inserisci il numero di pagine (da 1 a 20.000).",
+    "pages(plural, param=n)": {
+      "one": "{n} pagina",
+      "other": "{n} pagine"
+    },
+    "pagesUnknown": "pagine da inserire",
+    "added": "“{title}” aggiunto alle tue letture",
+    "finishedQuestion": "Hai finito questo libro?",
+    "finishedText": "Hai raggiunto pagina {page} di {total}.",
+    "finishedYes": "Sì, l'ho finito",
+    "finishedNo": "Non ancora, continuo",
+    "finishedToast": "Bravo, libro finito!",
+    "monthCount(plural, param=n)": {
+      "one": "Il tuo primo libro di {month}",
+      "other": "Libro numero {n} di {month}"
+    },
+    "markFinished": "Segna come finito",
+    "readAgain": "Rileggilo",
+    "putAside": "Mettilo da parte",
+    "remove": "Rimuovi dalle mie letture",
+    "removeTitle": "Rimuovere questo libro?",
+    "removeText": "“{title}” esce dalle tue letture. Le pagine dei tuoi rapporti restano.",
+    "booksFinished(plural, param=n)": {
+      "zero": "Nessun libro finito nel periodo",
+      "one": "{n} libro finito nel periodo",
+      "other": "{n} libri finiti nel periodo"
+    },
+    "bookOf": "Libro: {title}",
+    "edit": "Modifica",
+    "editTitle": "Modifica il libro",
+    "save": "Salva",
+    "saved": "Libro aggiornato."
+  },
+  "games": {
+    "soonTitle": "I giochi arrivano presto",
+    "soonText": "Impara la Parola giocando: livelli, punti e una classifica tra i membri. Ancora un po' di pazienza!",
+    "start": "Inizia",
+    "replay": "Gioca ancora",
+    "check": "Verifica",
+    "next": "Continua",
+    "locked": "Finisci prima la lezione che la precede.",
+    "right": "Bravo!",
+    "wrong": "Non proprio",
+    "rightAnswer": "La risposta giusta: {answer}",
+    "retry": "Rivediamola",
+    "quit": "Esci dalla lezione",
+    "quitTitle": "Uscire dalla lezione?",
+    "quitText": "Le tue risposte in questa lezione non saranno conservate.",
+    "quitConfirm": "Esci",
+    "done": "Lezione completata!",
+    "perfect": "Nessun errore!",
+    "replayDone": "Lezione ripassata!",
+    "points": "Punti",
+    "firstTry": "Al primo colpo",
+    "stars": "Stelle",
+    "streak(plural, param=n)": {
+      "one": "{n} giorno di fila",
+      "other": "{n} giorni di fila"
+    },
+    "levelUp": "Livello {n} raggiunto!",
+    "level": "Livello {n}",
+    "levelOf": "Livello {n} · {done} su {total}",
+    "goal": "{done} su {goal}",
+    "goalLabel": "Obiettivo del giorno: {done} punti su {goal}",
+    "pointsLabel": "{n} punti",
+    "streakLabel": "Serie di gioco",
+    "sending": "Invio della tua lezione…",
+    "sendFailed": "Non è stato possibile inviare la tua lezione. Non è persa: riprova quando torna la connessione.",
+    "sendRetry": "Riprova",
+    "lessonDone": "Lezione fatta",
+    "lessonLocked": "Lezione bloccata",
+    "leaderboard": "Classifica",
+    "week": "Questa settimana",
+    "ever": "Di sempre",
+    "scopeAll": "Tutti",
+    "scopeCircle": "La mia cerchia",
+    "joinTitle": "Comparire in classifica?",
+    "joinText": "Gli altri membri vedranno il tuo nome utente, la tua foto e i tuoi punti di gioco. Puoi cambiare idea in qualsiasi momento.",
+    "joinYes": "Sì, ci sto",
+    "joinNo": "No, grazie",
+    "appear": "Compari in classifica",
+    "boardEmpty": "Nessuno ha ancora giocato questa settimana. Sii il primo.",
+    "boardEmptyCircle": "Nessuno nella tua cerchia ha ancora punti qui.",
+    "notInBoard": "Non compari in classifica.",
+    "you": "Tu",
+    "dailyTitle": "Sfida del giorno",
+    "dailyText": "5 domande · +15 punti",
+    "dailyDone": "Sfida del giorno completata. A domani!",
+    "dailyEnd": "Sfida completata!",
+    "seeBoard": "Vedi la classifica",
+    "rank": "Posizione {n}",
+    "sendLater": "Puoi uscire: verrà inviata da sola appena torna la connessione.",
+    "readIn": "Leggi in “{place}”",
+    "levelStars": "Stelle: {stars} su {total}",
+    "combo(plural, param=n)": {
+      "one": "{n} di fila!",
+      "other": "{n} di fila!"
+    },
+    "letters": "ABCD",
+    "orderHint": "Tocca gli elementi nell'ordine giusto. Tocca un posto per svuotarlo.",
+    "matchHint": "Tocca un elemento a sinistra, poi quello che gli corrisponde a destra.",
+    "offlineTitle": "Gioca offline",
+    "offlineText(plural, param=n)": {
+      "one": "Scarica la lezione di questo corso",
+      "other": "Scarica le {n} lezioni di questo corso"
+    },
+    "offlineKept": "Corso conservato sul tuo telefono",
+    "offlineLoading": "Download in corso…",
+    "offlineUpdate": "Aggiorna",
+    "offlineRemove": "Rimuovi dal telefono",
+    "offlineDone": "Corso conservato: puoi giocare senza rete.",
+    "offlineBanner": "Offline: le tue lezioni saranno inviate appena torna la rete.",
+    "flightShort": "Bonus",
+    "offlineKeptShort": "Conservato",
+    "offlineShort(plural, param=n)": {
+      "one": "{n} lezione",
+      "other": "{n} lezioni"
+    },
+    "flightTitle": "Versetto in volo",
+    "flightText": "Bonus: cattura in ordine le parole di un versetto",
+    "flightHint": "Tocca sopra o sotto Zoé per farla volare e cattura le parole in ordine.",
+    "flightWon": "Versetto imparato!",
+    "flightLost": "Zoé ha perso i suoi cuori",
+    "flightLostText": "Non importa: il versetto ti aspetta. Riprova!",
+    "flightAgain": "Riprova",
+    "flightNext": "Un altro versetto",
+    "flightDone": "Fatto",
+    "journey": {
+      "title": "La conquista di Canaan",
+      "subtitle": "Dall'Egitto a Canaan, un versetto per ogni tappa",
+      "stage": "Tappa {n} di {total}",
+      "places": [
+        "Egitto",
+        "La via dell'uscita dall'Egitto",
+        "Il Mar Rosso",
+        "Elim",
+        "Refidim",
+        "Sinai",
+        "Il tabernacolo",
+        "Cades",
+        "Le pianure di Moab",
+        "Il Giordano",
+        "Gerico",
+        "Canaan"
+      ],
+      "stories": [
+        "Schiavo in Egitto, Israele grida e Dio ascolta.",
+        "Nella notte della Pasqua, il SIGNORE fa uscire il suo popolo.",
+        "Il mare si apre: Israele passa all'asciutto.",
+        "Dopo la sete, dodici sorgenti e settanta palme.",
+        "Amalec attacca; Mosè tiene le mani alzate.",
+        "Ai piedi del monte, Dio dà la sua legge.",
+        "La gloria del SIGNORE riempie la tenda.",
+        "Dieci esploratori hanno paura; Giosuè e Caleb credono.",
+        "Prima di entrare, Mosè ricorda a Israele di amare Dio.",
+        "Il fiume si ferma davanti all'arca del patto.",
+        "Sette giorni di marcia, e le mura crollano.",
+        "La terra promessa: Dio ha mantenuto tutte le sue parole."
+      ],
+      "won": "Tappa superata!",
+      "finished": "Sei entrato a Canaan!",
+      "finishedText": "Dall'Egitto a Canaan: hai custodito i dodici versetti del viaggio.",
+      "next": "Tappa successiva",
+      "map": "Vedi la mappa",
+      "play": "Gioca",
+      "free": "Volo libero",
+      "freeText": "Un versetto a caso, solo per il piacere di farlo",
+      "locked": "{place}, tappa chiusa",
+      "open": "{place}, tappa da giocare",
+      "done": "{place}, tappa superata",
+      "kept": "{n} su {total}"
+    },
+    "flightHearts(plural, param=n)": {
+      "one": "{n} cuore",
+      "other": "{n} cuori"
+    }
+  },
+  "sheetImport": {
+    "title": "Importa da Excel",
+    "intro": "Compila in una volta i tuoi giorni passati: un file Excel, una riga per giorno. Un giorno che ha già un rapporto non viene mai sostituito.",
+    "dateColumn": "Data",
+    "modelName": "modello_rapporto",
+    "modelTitle": "Ottieni il modello",
+    "modelText": "Un file Excel con le tue voci come colonne. Scrivi una riga per giorno: la data (2026-11-03 o 03/11/2026), poi i tuoi numeri. Le durate sono in minuti.",
+    "modelButton": "Scarica il modello",
+    "fileTitle": "Scegli il tuo file compilato",
+    "fileText": "Un file .xlsx nel formato del modello. Nulla viene salvato prima della tua conferma.",
+    "fileButton": "Scegli un file Excel",
+    "notExcel": "Questo file non è un file Excel leggibile (.xlsx).",
+    "toFill(plural, param=n)": {
+      "one": "{n} giorno da importare",
+      "other": "{n} giorni da importare"
+    },
+    "nothing": "Nessun giorno da importare in questo file.",
+    "alreadyFilled(plural, param=n)": {
+      "one": "{n} giorno già compilato, lasciato com'è",
+      "other": "{n} giorni già compilati, lasciati come sono"
+    },
+    "future(plural, param=n)": {
+      "one": "{n} riga nel futuro, ignorata",
+      "other": "{n} righe nel futuro, ignorate"
+    },
+    "badRows(plural, param=n)": {
+      "one": "{n} riga illeggibile (riga {rows}): una data o un numero da correggere",
+      "other": "{n} righe illeggibili (righe {rows}): una data o un numero da correggere"
+    },
+    "unknownColumns": "Colonne non riconosciute: {columns}",
+    "run(plural, param=n)": {
+      "one": "Importa {n} giorno",
+      "other": "Importa {n} giorni"
+    },
+    "progress": "{done} su {total}…",
+    "saved(plural, param=n)": {
+      "one": "{n} giorno importato.",
+      "other": "{n} giorni importati."
+    },
+    "failed(plural, param=n)": {
+      "one": "{n} giorno non ha potuto essere salvato.",
+      "other": "{n} giorni non hanno potuto essere salvati."
+    },
+    "exportTile": "Esporta",
+    "exportHint": "PDF, foglio di calcolo, WhatsApp",
+    "importTile": "Importa",
+    "importHint": "Da Excel"
+  },
+  "donation": {
+    "title": "Dona",
+    "menuHint": "Sostieni questa app, con l'importo che scegli",
+    "intro": "Sostieni questa app con un dono dell'importo che scegli. Paghi con Mobile Money o con carta, in sicurezza.",
+    "amount": "Importo",
+    "other": "Altro importo",
+    "bounds": "Tra {min} e {max}.",
+    "give": "Dona {amount}",
+    "giveCard": "Dona {amount} con carta",
+    "unavailable": "Il pagamento non è disponibile per ora. Riprova più tardi.",
+    "waitingSlow": "Siamo ancora in attesa. Il tuo dono sarà registrato appena arriva il pagamento, anche se chiudi questa pagina.",
+    "waitingCard": "Inserisci la tua carta sulla pagina di pagamento sicura. Il tuo dono viene confermato qui appena il pagamento è ricevuto.",
+    "thanksTitle": "Grazie per il tuo dono!",
+    "thanksText": "Il tuo dono di {amount} è stato ricevuto. Il Signore te lo renda al centuplo.",
+    "verse": "“Dio ama un donatore allegro.” (2 Corinzi 9:7)",
+    "done": "Fatto"
+  },
+  "tour": {
+    "skip": "Salta",
+    "next": "Avanti",
+    "done": "Ho capito",
+    "stepOf": "{n}/{total}",
+    "replay": "Mostra di nuovo i tour degli spazi",
+    "replayText": "Ogni spazio si presenta di nuovo",
+    "replayed": "Fatto: ogni spazio si presenterà di nuovo alla tua prossima visita.",
+    "spaces": {
+      "home": "Home",
+      "reports": "Rapporto",
+      "games": "Giochi",
+      "bible": "Bibbia",
+      "you": "Tu",
+      "prayer": "Preghiera",
+      "hymns": "Inni",
+      "teachings": "Insegnamenti",
+      "ministry": "Il nostro ministero",
+      "events": "Eventi",
+      "donate": "Dona",
+      "premium": "Premium",
+      "documents": "I nostri documenti",
+      "notifications": "Notifiche"
+    },
+    "steps": {
+      "homeDay": {
+        "title": "La tua giornata a colpo d'occhio",
+        "text": "L'anello dorato si riempie con il tuo rapporto giornaliero. Accanto: i tuoi obiettivi, i tuoi ritiri, la tua serie e i giorni della tua settimana."
+      },
+      "homeReport": {
+        "title": "Il rapporto di oggi",
+        "text": "Iniziarlo da qui, o riprendilo da dove eri rimasto. Si salva anche senza connessione."
+      },
+      "homeShortcuts": {
+        "title": "Inni e preghiera",
+        "text": "Gli innari della comunità e i tuoi ritiri di 15 minuti sono a un tocco."
+      },
+      "homeBell": {
+        "title": "Annunci",
+        "text": "La campanella ti porta le novità dei tuoi responsabili; un badge ti avvisa quando c'è qualcosa di nuovo."
+      },
+      "reportsViews": {
+        "title": "Oggi, Storico, Riepilogo",
+        "text": "Compila la tua giornata, ripercorri i giorni passati, poi guarda il tuo cammino nella settimana, nel mese o nell'anno."
+      },
+      "reportsDay": {
+        "title": "Un altro giorno",
+        "text": "Hai dimenticato di compilare ieri? Scegli il giorno nel calendario."
+      },
+      "reportsStopwatch": {
+        "title": "Il cronometro",
+        "text": "Cronometra la tua preghiera o la tua lettura: i minuti si aggiungono da soli al tuo rapporto."
+      },
+      "reportsItems": {
+        "title": "Le tue voci e i tuoi obiettivi",
+        "text": "Aggiungi le tue voci e fissa un obiettivo per ciascuna, con i tuoi ritmi."
+      },
+      "reportsExport": {
+        "title": "Esporta i tuoi rapporti",
+        "text": "In PDF da stampare o inviare, in foglio di calcolo per Excel, o in messaggio per WhatsApp, nel periodo che scegli. È una funzione Premium."
+      },
+      "gamesStats": {
+        "title": "I tuoi progressi",
+        "text": "La tua serie, i tuoi punti e l'obiettivo di oggi; più in basso, il tuo percorso di lezioni. I punti sono per il gioco, mai una misura della tua fede."
+      },
+      "gamesExtras": {
+        "title": "Classifica, volo e offline",
+        "text": "Entra in classifica se vuoi, vola verso Canaan con \"Versetto in volo\" e conserva un corso per giocare senza connessione."
+      },
+      "biblePassage": {
+        "title": "Libro e capitolo",
+        "text": "Tocca qui per scegliere un passo, o scorri per cambiare capitolo. Tocca un versetto per evidenziarlo, salvarlo o condividerlo."
+      },
+      "bibleVersion": {
+        "title": "La versione",
+        "text": "Cambia traduzione e scaricane una per leggere e cercare senza connessione."
+      },
+      "bibleListen": {
+        "title": "Ascolta la Parola",
+        "text": "La voce del tuo telefono ti legge il capitolo, versetto per versetto."
+      },
+      "bibleMore": {
+        "title": "E ancora di più",
+        "text": "Il tuo piano di lettura, la memorizzazione, I miei versetti, la concordanza e il segnalibro sono qui."
+      },
+      "youCard": {
+        "title": "La tua scheda",
+        "text": "La tua foto, il tuo nome e il tuo nome utente: i tuoi fratelli e le tue sorelle ti trovano con il tuo nome utente."
+      },
+      "youNumbers": {
+        "title": "Il tuo cammino",
+        "text": "La tua serie, i tuoi passi e il tuo tempo con Dio questo mese. Sono tuoi: scegli tu cosa condividere."
+      },
+      "youDiscover": {
+        "title": "Scopri",
+        "text": "Eventi, il nostro ministero, insegnamenti audio e documenti della comunità."
+      },
+      "youSettings": {
+        "title": "Impostazioni",
+        "text": "Promemoria, aspetto, lingua… e un modo per rivedere questi tour quando vuoi."
+      },
+      "prayerToday": {
+        "title": "La preghiera di oggi",
+        "text": "I giorni in cui hai pregato questa settimana, il tuo tempo di preghiera e il ritiro da iniziare adesso."
+      },
+      "prayerReminders": {
+        "title": "I tuoi promemoria",
+        "text": "Scegli un'ora per ogni ritiro: mattina, mezzogiorno, sera e notte."
+      },
+      "prayerRoutine": {
+        "title": "La tua routine quotidiana",
+        "text": "Quattro ritiri di 15 minuti, guidati punto per punto. Ognuno aggiunge il suo tempo al tuo rapporto."
+      },
+      "prayerTogether": {
+        "title": "Preghiamo insieme",
+        "text": "Crea un argomento di insistenza e invita fratelli e sorelle a portarlo con te."
+      },
+      "hymnsBook": {
+        "title": "L'innario",
+        "text": "Scorri la copertina o tocca il suo nome per cambiare innario. Tutto funziona offline."
+      },
+      "hymnsNumber": {
+        "title": "Vai al numero",
+        "text": "Digita il numero annunciato al culto e l'inno si apre."
+      },
+      "hymnsSearch": {
+        "title": "Cerca",
+        "text": "Trova un inno dal titolo o da qualche parola del testo."
+      },
+      "hymnsViews": {
+        "title": "Preferiti e recenti",
+        "text": "Tocca la stella di un inno per conservarlo; gli ultimi che hai cantato ti aspettano qui."
+      },
+      "teachingsSearch": {
+        "title": "Trova un messaggio",
+        "text": "Dal titolo, dal relatore o da una parola della descrizione."
+      },
+      "teachingsFilters": {
+        "title": "Filtra",
+        "text": "Scegli un relatore, un anno o un'edizione."
+      },
+      "teachingsCategories": {
+        "title": "Temi",
+        "text": "Passa da un tema all'altro; \"Scaricati\" conserva i tuoi messaggi da ascoltare offline."
+      },
+      "ministryNations": {
+        "title": "Le nazioni",
+        "text": "Fai girare il globo delle nazioni dove l'opera è presente e prega per ciascuna."
+      },
+      "ministryLives": {
+        "title": "Il nostro fondatore e il nostro responsabile",
+        "text": "Le loro vite, le loro date chiave e ciò che Dio ha fatto per mezzo di loro."
+      },
+      "ministryMenu": {
+        "title": "Il nostro scopo, i missionari e gli eroi",
+        "text": "I tre obiettivi del ministero e le vite di coloro che l'hanno servito."
+      },
+      "eventsNext": {
+        "title": "Eventi della comunità",
+        "text": "Il prossimo compare qui: toccalo per vedere il programma, iscriverti, ricevere un promemoria o aggiungerlo al calendario."
+      },
+      "donateAmounts": {
+        "title": "Il tuo dono",
+        "text": "Scegli un importo o inserisci il tuo. Il tuo sostegno mantiene in vita l'app per tutta la comunità."
+      },
+      "donateMethod": {
+        "title": "Il tuo metodo di pagamento",
+        "text": "Mobile Money o carta, nella valuta del tuo paese."
+      },
+      "donateGive": {
+        "title": "Dona",
+        "text": "Il pagamento passa da una pagina sicura. \"Dio ama un donatore allegro\" (2 Corinzi 9:7)."
+      },
+      "premiumBenefits": {
+        "title": "Cosa aggiunge Premium",
+        "text": "Comodità in più, come gli insegnamenti offline, il tuo anno con Dio o il widget. Il cuore dell'app resta gratuito."
+      },
+      "premiumPlans": {
+        "title": "I piani",
+        "text": "Scegli la durata che fa per te: mensile, semestrale, annuale o a vita."
+      },
+      "documentsSearch": {
+        "title": "Trova un documento",
+        "text": "Dal titolo, dalla descrizione o dalla categoria. Tocca un documento per aprirlo, la freccia per conservarlo."
+      },
+      "documentsCategories": {
+        "title": "Categorie",
+        "text": "Sfoglia la biblioteca tema per tema."
+      },
+      "notificationsInbox": {
+        "title": "Annunci",
+        "text": "Le novità dei tuoi responsabili arrivano qui, con le loro immagini e i loro PDF."
+      }
+    }
+  }
+}

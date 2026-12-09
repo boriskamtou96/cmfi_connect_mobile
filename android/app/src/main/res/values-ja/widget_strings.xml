@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home-screen widget in the launcher's list (TodayWidgetProvider) -->
+<resources>
+    <string name="today_widget_name">今日の報告</string>
+    <string name="today_widget_description">今日の報告と目標。</string>
+    <string name="today_widget_title">今日</string>
+    <string name="today_widget_todo">未記入</string>
+    <!-- the "Verset du jour" widget (VerseWidgetProvider) -->
+    <string name="verse_widget_name">今日の御言葉</string>
+    <string name="verse_widget_description">毎日ひとつ、聖書の御言葉。</string>
+    <string name="verse_widget_title">今日の御言葉</string>
+    <string name="verse_widget_empty">アプリを開いて、今日の御言葉を受け取ろう。</string>
+    <string name="verse_widget_sample">神は、その独り子をお与えになったほどに、世を愛された。</string>
+    <string name="verse_widget_sample_reference">ヨハネによる福音書 3:16</string>
+</resources>

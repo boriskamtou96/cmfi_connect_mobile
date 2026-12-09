@@ -9,7 +9,7 @@ part 'flight_verses.g.dart';
 
 /// The languages with a verse calendar (assets/verses); another one flies
 /// with the English verses.
-const _languages = {'fr', 'en', 'es', 'de', 'zh', 'ar', 'hi'};
+const _languages = {'fr', 'en', 'es', 'de', 'zh', 'ar', 'hi', 'pt', 'sw', 'ru'};
 
 /// The verses of « Verset en vol » in [language]: those of the verse of the
 /// day (366, in the Bibles of the app) short enough to fly through. Read from

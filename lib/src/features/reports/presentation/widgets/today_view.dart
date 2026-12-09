@@ -135,11 +135,11 @@ class TodayView extends ConsumerWidget {
         await ref.read(provider.future).then((_) {}, onError: (_) {});
       },
       child: ListView(
-        padding: const EdgeInsetsDirectional.fromSTEB(
+        padding: EdgeInsetsDirectional.fromSTEB(
           AppSpacing.lg,
           AppSpacing.md,
           AppSpacing.lg,
-          AppSpacing.xl,
+          AppSpacing.xl + MediaQuery.paddingOf(context).bottom,
         ),
         children: [
           header,
@@ -603,11 +603,16 @@ class SaveDayBar extends HookConsumerWidget {
 
     final saving = draft?.saving ?? false;
 
+    // iPhone: the button floats over the page, above the glass tab bar
+    // (a surface here was a band behind the bar)
+    final floating = context.isCupertino;
     return Container(
-      decoration: BoxDecoration(
-        color: scheme.surface,
-        border: Border(top: BorderSide(color: scheme.outlineVariant)),
-      ),
+      decoration: floating
+          ? null
+          : BoxDecoration(
+              color: scheme.surface,
+              border: Border(top: BorderSide(color: scheme.outlineVariant)),
+            ),
       padding: const EdgeInsetsDirectional.fromSTEB(
         AppSpacing.lg,
         AppSpacing.md,
@@ -618,8 +623,17 @@ class SaveDayBar extends HookConsumerWidget {
         style: FilledButton.styleFrom(
           minimumSize: const Size.fromHeight(54),
           // the day is saved (nothing left to save) but the check stays blue
-          disabledBackgroundColor: showCheck ? scheme.primary : null,
-          disabledForegroundColor: showCheck ? scheme.onPrimary : null,
+          // floating over the page: never see-through, even greyed
+          disabledBackgroundColor: showCheck
+              ? scheme.primary
+              : floating
+              ? scheme.surfaceContainerHighest
+              : null,
+          disabledForegroundColor: showCheck
+              ? scheme.onPrimary
+              : floating
+              ? scheme.onSurfaceVariant
+              : null,
         ),
         onPressed: draft != null && draft.dirty && !saving ? save : null,
         child: AnimatedSwitcher(

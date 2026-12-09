@@ -892,6 +892,15 @@
       "shareText": "Text teilen",
       "copy": "Kopieren",
       "reference": "— Lied {number}, {title}"
+    },
+    "audio": {
+      "listen": "Dieses Lied anhören",
+      "pause": "Pause",
+      "resume": "Fortsetzen",
+      "stop": "Wiedergabe beenden",
+      "offline": "Ohne Netz lässt sich dieses Lied noch nicht anhören. Einmal gehört, bleibt es auf deinem Handy.",
+      "hasAudio": "Zum Anhören",
+      "nowPlaying": "Wird abgespielt"
     }
   },
   "comingSoon": {

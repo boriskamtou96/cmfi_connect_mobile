@@ -1,0 +1,4333 @@
+{
+  "app": {
+    "name": "CMFI Connect",
+    "tagline": "Együtt növekedünk, nap mint nap.",
+    "languageName": "Magyar",
+    "shareInvite": "Töltsd le a CMFI Connect alkalmazást",
+    "shareOnApp": "{what} a CMFI Connectben",
+    "shareStores": "Android: {android}\niPhone: {ios}"
+  },
+  "common": {
+    "retry": "Újra",
+    "cancel": "Mégse",
+    "save": "Mentés",
+    "close": "Bezárás",
+    "back": "Vissza",
+    "soon": "Hamarosan",
+    "optional": "(nem kötelező)",
+    "and": "és",
+    "loading": "Betöltés…",
+    "done": "Kész",
+    "rangeStart": "Kezdete",
+    "rangeEnd": "Vége"
+  },
+  "errors": {
+    "network": "Nincs internetkapcsolat. Ellenőrizd a hálózatot, és próbáld újra.",
+    "unauthorized": "A munkameneted lejárt. Jelentkezz be újra.",
+    "invalidCredentials": "Hibás telefonszám vagy jelszó.",
+    "badRequest": "Néhány adat érvénytelen.",
+    "conflict": "Ez az elem már létezik.",
+    "notFound": "Az elem nem található.",
+    "server": "A szerveren hiba történt. Próbáld újra egy pillanat múlva.",
+    "unknown": "Valami elromlott. Próbáld újra.",
+    "forbidden": "Ehhez nincs jogosultságod.",
+    "eventFull": "Erre az eseményre már nincs szabad hely.",
+    "registrationClosed": "Az erre az eseményre szóló regisztráció lezárult.",
+    "mediaTooLarge": "Ez a kép túl nagy (legfeljebb 8 MB).",
+    "mediaUnsupported": "Válassz egy JPEG vagy PNG képet.",
+    "notParticipant": "Előbb csatlakozz ehhez a témához, hogy számolhasd a kijelentéseidet.",
+    "importunityClosed": "Ez a téma lezárult: a kijelentéseket már nem számolja.",
+    "usernameNotFound": "Nincs ilyen felhasználónév. Ellenőrizd a helyesírást.",
+    "ownerCannotLeave": "Te hoztad létre ezt a témát: kilépés helyett töröld.",
+    "tooManyPeople": "A listáid megteltek (legfeljebb 500 személy).",
+    "avatarInvalid": "Ez a fotó nem használható. Válassz másikat.",
+    "reportsNotShared": "Ez a tag már nem osztja meg a jelentéseit.",
+    "invalidPhone": "Ez a szám nem ismerhető fel. Add meg az országhívó számot is (+237…).",
+    "providerUnavailable": "Ez a szolgáltató most nem fogadja el ezt a fizetést.",
+    "amountOutOfBounds": "Ez az összeg meghaladja a szolgáltató által elfogadott keretet.",
+    "alreadyPaid": "A regisztrációd már ki van fizetve.",
+    "paymentsDisabled": "A mobilpénzes fizetés még nem érhető el.",
+    "paymentRequired": "Ez az esemény fizetős: fizesd ki a regisztrációdat mobilpénzzel.",
+    "paidRegistration": "Fizetett regisztráció: a lemondáshoz fordulj a szervezőkhöz.",
+    "eventHasPayments": "A tagok már fizettek: előbb térítsd vissza a befizetéseiket az admin oldalon.",
+    "peoplePaid": "A fizetett regisztráció létszáma már nem módosítható.",
+    "cardsDisabled": "A kártyás fizetés most nem érhető el.",
+    "cardMinimum": "Ez az összeg túl kevés kártyás fizetéshez: fizess mobilpénzzel."
+  },
+  "validation": {
+    "required": "Ez a mező kötelező",
+    "phoneRequired": "Add meg a számodat",
+    "passwordRequired": "Add meg a jelszavadat",
+    "passwordTooShort": "Legalább 6 karakter",
+    "invalidPhone": "Érvénytelen telefonszám",
+    "invalidEmail": "Érvénytelen e-mail-cím",
+    "invalidCode": "Csak betűk és számjegyek, szóköz nélkül"
+  },
+  "welcome": {
+    "seek": {
+      "before": "Keresd ",
+      "marked": "Istent",
+      "after": " először, minden nap",
+      "text": "Jegyezd fel a bibliaolvasásodat, imádságodat és böjtödet pár másodperc alatt… és kövesd a haladásodat hétről hétre."
+    },
+    "worship": {
+      "before": "Énekelj és ",
+      "marked": "imádkozz",
+      "after": ", bárhol vagy",
+      "text": "Találd meg a közösség énekeit, és hordozd az imatémákat testvéreiddel együtt minden nap."
+    },
+    "community": {
+      "before": "Maradj közel a ",
+      "marked": "közösségedhez",
+      "after": "",
+      "text": "A gyülekezeted eseményei és hírei egy helyen, hogy semmiről se maradj le."
+    },
+    "step": "{current}. képernyő, összesen {total}",
+    "sample": {
+      "name": "Grace",
+      "withGod": "Ma 1 óra 15 perc Istennel",
+      "streakDays": "24 nap",
+      "bibleReading": "Bibliaolvasás",
+      "chapters": "10 fej.",
+      "hymnNumber": "1. sz.",
+      "hymnTitle": "Donnons-Lui la gloire",
+      "hymnBook": "Chants d'édification, volume 1",
+      "hymnLines": "Alléluia, louez notre Dieu,\nLe Tout-Puissant qui a pris Son règne.",
+      "hymnChorus": "Donnons-Lui la gloire (2x)",
+      "praying": "12 ember imádkozik",
+      "retreat": "Ifjúsági lelkigyakorlat",
+      "place": "Yaoundé · 3 nap",
+      "register": "Regisztráció",
+      "announcement": "Hirdetés",
+      "notice": "A vasárnapi istentisztelet 9 órakor kezdődik."
+    },
+    "next": "Tovább",
+    "skip": "Kihagyom",
+    "createAccount": "Fiók létrehozása",
+    "haveAccount": "Már van fiókom"
+  },
+  "auth": {
+    "phone": "Telefon",
+    "dialCode": "Országhívó: {code}",
+    "password": "Jelszó",
+    "showPassword": "Jelszó megjelenítése",
+    "hidePassword": "Jelszó elrejtése",
+    "login": {
+      "title": "Üdv újra!",
+      "subtitle": "Jelentkezz be, hogy folytasd az utadat Istennel és a közösségeddel.",
+      "welcomeBack": "Örülünk, hogy itt vagy!",
+      "submit": "Bejelentkezés",
+      "noAccount": "Még nincs fiókod?",
+      "createAccount": "Fiók létrehozása"
+    },
+    "register": {
+      "step": "{current} / {total}",
+      "title": "Hozd létre a fiókodat",
+      "subtitle": "A telefonszámoddal fogsz bejelentkezni.",
+      "firstName": "Keresztnév",
+      "lastName": "Vezetéknév",
+      "passwordHelp": "Legalább 6 karakter",
+      "email": "E-mail",
+      "submit": "Tovább",
+      "haveAccount": "Már van fiókod?",
+      "login": "Bejelentkezés",
+      "alreadyUsed": "Ezzel a telefonszámmal vagy e-mail-címmel már van fiók. Inkább jelentkezz be.",
+      "emailHint": "te@pelda.hu"
+    },
+    "church": {
+      "title": "A gyülekezeted",
+      "subtitle": "Ez segít a vezetőidnek megtalálni téged. Később módosíthatod.",
+      "editTitle": "Profilom",
+      "editSubtitle": "Frissítsd a neved, az egyházad és a gyülekezeted adatait.",
+      "country": "Ország",
+      "countryHint": "Válaszd ki az országodat",
+      "city": "Város",
+      "cityHint": "Yaoundé",
+      "church": "Egyház",
+      "churchHint": "Az egyházad neve",
+      "assembly": "Gyülekezet",
+      "assemblyHint": "A gyülekezeted neve",
+      "info": "Elköltöztél vagy gyülekezetet váltottál? Mindent frissíthetsz a profilodban.",
+      "submit": "Befejezés",
+      "skip": "Kihagyom ezt a lépést",
+      "saved": "Profil mentve"
+    },
+    "forgot": {
+      "link": "Elfelejtetted a jelszavad?",
+      "title": "Elfelejtett jelszó",
+      "phoneText": "Add meg a számodat: SMS-ben küldünk egy kódot az új jelszó megadásához.",
+      "sendCode": "Kód kérése",
+      "codeTitle": "Add meg a kódot",
+      "codeText": "6 számjegyű kódot küldtünk a(z) {phone} számra.",
+      "code": "SMS-ben kapott kód",
+      "codeInvalid": "A kód 6 számjegyű",
+      "verify": "Ellenőrzés",
+      "resend": "Kód újraküldése",
+      "resendIn": "Újraküldés {seconds} mp múlva",
+      "changeNumber": "Szám módosítása",
+      "passwordTitle": "Új jelszó",
+      "passwordText": "Válassz új jelszót a fiókodhoz.",
+      "submit": "Mentés és bejelentkezés",
+      "done": "A jelszó megváltozott. Üdv újra!",
+      "remembered": "Eszedbe jutott?",
+      "invalidCode": "Ez a kód nem jó.",
+      "expired": "A kód lejárt. Kérj újat.",
+      "tooManyRequests": "Túl sok próbálkozás. Próbáld újra egy kis idő múlva.",
+      "unavailable": "A jelszó visszaállítása most nem érhető el.",
+      "noAccount": "Ezzel a számmal nincs fiók.",
+      "adminText": "Kérj ideiglenes jelszót a gyülekezeted egyik vezetőjétől vagy a CMFI Connect csapatától.",
+      "adminNext": "Jelentkezz be a számoddal és azzal a jelszóval: az alkalmazás rögtön új jelszót kér majd tőled.",
+      "writeTeam": "Írok a csapatnak",
+      "mailSubject": "Elfelejtett jelszó"
+    },
+    "biometric": {
+      "faceId": "Face ID",
+      "touchId": "Touch ID",
+      "fingerprint": "az ujjlenyomatod",
+      "face": "az arcod",
+      "signIn": "Bejelentkezés: {method}",
+      "askTitle": "Bejelentkezés: {method}?",
+      "askText": "Legközelebb nem kell begépelned a jelszavadat: a telefonod biztonságos tárolójában marad.",
+      "enable": "Bekapcsolom",
+      "later": "Később",
+      "reason": "Bejelentkezés a CMFI Connectbe",
+      "enableReason": "Gyors bejelentkezés bekapcsolása a CMFI Connectbe",
+      "changed": "A jelszavad megváltozott: jelentkezz be a jelszavaddal, majd kapcsold be újra ezt: {method}.",
+      "settings": "Bejelentkezés: {method}",
+      "settingsText": "Jelszó begépelése nélkül",
+      "passwordTitle": "A jelszavad",
+      "passwordLabel": "Jelszó",
+      "confirm": "Megerősítés",
+      "enabled": "A bejelentkezés ezzel bekapcsolva: {method}"
+    },
+    "social": {
+      "or": "vagy",
+      "orWith": "vagy folytasd ezzel:",
+      "continueWith": "Folytatás: {provider}",
+      "unavailable": "A Google- vagy Apple-fiókos bejelentkezés most nem érhető el.",
+      "failed": "A bejelentkezés nem sikerült. Próbáld újra.",
+      "expired": "A bejelentkezés lejárt. Kezdd újra a Google-lel vagy az Apple-lel.",
+      "completeTitle": "Még egy lépés",
+      "completeText": "A(z) {provider} fiókod ellenőrizve. Add meg a neved; a számod megadása nem kötelező.",
+      "create": "Fiók létrehozása",
+      "phoneTakenTitle": "Ezzel a számmal már van fiók",
+      "phoneTakenText": "Add meg a hozzá tartozó jelszót az összekapcsoláshoz: utána bejelentkezhetsz a(z) {provider} fiókoddal vagy a jelszavaddal is.",
+      "link": "Összekapcsolás és bejelentkezés",
+      "identityTaken": "Ez a(z) {provider} fiók már egy másik CMFI Connect fiókhoz van kapcsolva."
+    },
+    "change": {
+      "title": "Jelszó",
+      "text": "Válassz új jelszót a fiókodhoz.",
+      "setTitle": "Jelszó létrehozása",
+      "setText": "A fiókoddal Google- vagy Apple-fiókkal jelentkezel be. A jelszóval a számoddal is be tudsz jelentkezni.",
+      "forcedTitle": "Válaszd ki a jelszavadat",
+      "forcedText": "Ideiglenes jelszóval jelentkeztél be. A folytatáshoz válassz újat, amelyet csak te ismersz.",
+      "current": "Jelenlegi jelszó",
+      "newPassword": "Új jelszó",
+      "again": "Új jelszó megerősítése",
+      "mismatch": "A két jelszó nem egyezik.",
+      "same": "Válassz a jelenlegitől eltérő jelszót.",
+      "submit": "Mentés",
+      "done": "Jelszó elmentve.",
+      "wrongCurrent": "A jelenlegi jelszó nem helyes."
+    }
+  },
+  "countries": {
+    "dialCodeTitle": "Országhívó",
+    "title": "Az országod",
+    "search": "Ország vagy hívószám keresése",
+    "none": "Nincs találat",
+    "change": "Ország módosítása"
+  },
+  "nav": {
+    "home": "Kezdőlap",
+    "reports": "Jelentés",
+    "hymns": "Énekek",
+    "prayer": "Ima",
+    "bible": "Biblia",
+    "games": "Játékok",
+    "menu": "Te"
+  },
+  "globalSearch": {
+    "open": "Keresés",
+    "hint": "Ének, ige, tanítás…",
+    "tip": "Keress az egész alkalmazásban: énekek, Biblia, tanítások, dokumentumok, események, imatémák és oldalak.",
+    "recent": "Legutóbbi keresések",
+    "clearRecent": "Összes törlése",
+    "removeRecent": "„{query}” eltávolítása",
+    "all": "Összes",
+    "kinds": {
+      "pages": "Oldalak",
+      "bible": "Biblia",
+      "hymns": "Énekek",
+      "teachings": "Tanítások",
+      "documents": "Dokumentumok",
+      "events": "Események",
+      "prayer": "Imatémák"
+    },
+    "seeAll": "Összes megtekintése",
+    "none": "Nincs találat erre: „{query}”.",
+    "offline": "Offline: ez a rész visszatér, ha lesz hálózat.",
+    "offlineKept": "Offline: csak a letöltött üzenetek."
+  },
+  "home": {
+    "greeting": "Szia, {name}!",
+    "greetingNoName": "Szia!",
+    "progress": "{filled} / {total}",
+    "progressLabel": "elem kitöltve",
+    "goals": "célok",
+    "weekTitle": "A heted",
+    "community": "Most a CMFI-ben",
+    "eventsTitle": "Események",
+    "hymnsTitle": "Énekek",
+    "hymnsOpen": "Énekeskönyv megnyitása",
+    "continueMyReport": "Jelentésem folytatása",
+    "startMyReport": "Jelentésem megkezdése",
+    "items": "elem",
+    "goalsTitle": "Célok",
+    "retreatsTitle": "Lelkigyakorlatok",
+    "retreatsValue": "{n} / 4",
+    "streakTitle": "Sorozat",
+    "resume": "Folytasd, ahol abbahagytad",
+    "hymnNumber": "{number}. ének",
+    "seeAll": "Mind",
+    "retreatsDone": "A nap 4 lelkigyakorlata elkészült",
+    "days(plural, param=n)": {
+      "one": "{n} nap",
+      "other": "{n} nap"
+    },
+    "hideNumbers": "Számaim elrejtése",
+    "showNumbers": "Számaim megjelenítése",
+    "numbersHidden": "elrejtve",
+    "daysShort": "{n} nap",
+    "prayTogether": "Imádkozzunk együtt",
+    "invitedBy": "{name} imádkozásra hív",
+    "soulsTitle": "Lelkek, akiket újra fel kell keresni",
+    "listenTitle": "Tanítások",
+    "soulsText(plural, param=n)": {
+      "one": "{n} személy ma",
+      "other": "{n} személy ma"
+    },
+    "timeToday": "Ma {time} Istennel",
+    "timeTodayNone": "Ma még nincs feljegyzett idő Istennel",
+    "timeSpoken": "Idő Istennel: {time}"
+  },
+  "reports": {
+    "title": "Napi jelentés",
+    "myItems": "Elemeim",
+    "tabs": {
+      "today": "Ma",
+      "history": "Előzmények",
+      "summary": "Összegzés"
+    },
+    "pickDay": "Válaszd ki a napot",
+    "filled": "{filled} / {total} kitöltve",
+    "statusSaved": "Mentve",
+    "statusModified": "Nincs mentve",
+    "standard": "Alap",
+    "personal": "Elemeim",
+    "createItem": "Elem létrehozása",
+    "add": "{label} hozzáadása",
+    "note": "A nap jegyzete",
+    "noteHint": "Egy ige, valami, amiért hálás vagy…",
+    "save": "Nap mentése",
+    "saved": "Nap elmentve",
+    "measure": {
+      "quantity": "{unit}",
+      "duration": "időtartam",
+      "both": "{unit} és időtartam",
+      "quantityNoUnit": "mennyiség",
+      "bothNoUnit": "mennyiség és időtartam"
+    },
+    "times(plural, param=n)": {
+      "one": "{n} alkalom",
+      "other": "{n} alkalom"
+    },
+    "sheet": {
+      "quantity": "Mennyiség",
+      "duration": "Időtartam",
+      "minus1": "− 1 perc",
+      "plus1": "+ 1 perc",
+      "removeMinute": "Egy perc levonása",
+      "addMinute": "Egy perc hozzáadása",
+      "holdToRepeat": "Tartsd nyomva a gyorsításhoz",
+      "decrease": "Csökkentés",
+      "increase": "Növelés",
+      "clear": "Törlés",
+      "validate": "Kész"
+    },
+    "history": {
+      "daysFilled": "{filled} nap kitöltve {total} napból",
+      "legendFilled": "Kitöltve",
+      "legendMissing": "Nincs jelentés",
+      "none": "Nincs jelentés",
+      "fill": "Kitöltés",
+      "inProgress": "Folyamatban",
+      "previousMonth": "Előző hónap",
+      "nextMonth": "Következő hónap",
+      "today": "ma"
+    },
+    "summary": {
+      "week": "Hét",
+      "month": "Hónap",
+      "year": "Év",
+      "range": "{from} – {to}",
+      "regularity": "Rendszeresség",
+      "daysFilled": "nap kitöltve",
+      "missingDays(plural, param=n)": {
+        "one": "{n} nap jelentés nélkül: {days}",
+        "other": "{n} nap jelentés nélkül: {days}"
+      },
+      "missingCount(plural, param=n)": {
+        "one": "{n} nap jelentés nélkül",
+        "other": "{n} nap jelentés nélkül"
+      },
+      "noMissing": "Egy napot sem hagytál ki, szép munka!",
+      "perDay": "{value} kitöltött naponként",
+      "days(plural, param=n)": {
+        "one": "{n} nap",
+        "other": "{n} nap"
+      },
+      "notFilled": "Még nincs kitöltve",
+      "barsCaption": "Naponként · legmagasabb oszlop: {max}",
+      "barsCaptionMonthly": "Havonta · legmagasabb oszlop: {max}",
+      "empty": "Erre az időszakra nincs jelentés.",
+      "goalDays(plural, param=n)": {
+        "one": "A cél {total} napból {n} napon teljesült",
+        "other": "A cél {total} napból {n} napon teljesült"
+      },
+      "share": "Összegzés megosztása",
+      "goals": "Célok",
+      "goalsAverage": "Céljaid átlagos teljesítése",
+      "goalsHint": "Minden nap számít, az üres is. A mai nap a kitöltés után számít.",
+      "evolution": "Hogyan haladnak a céljaid",
+      "evolutionHint": "Hétről hétre, az utolsó 12 héten.",
+      "premiumYear": "Az éves összegzés és a céljaid haladása a Premium része.",
+      "time": {
+        "title": "Idő Istennel",
+        "perDay": "ez átlagosan napi {time}",
+        "none": "Erre az időszakra nincs feljegyzett idő."
+      }
+    },
+    "noItems": "Még nincs mit kitölteni.",
+    "statusPending": "Még nincs elküldve",
+    "savedOffline": "Nincs hálózat: a nap a telefonodon marad, és amint lehet, elküldjük.",
+    "pendingBanner(plural, param=n)": {
+      "one": "{n} nap hálózatra vár a küldéshez",
+      "other": "{n} nap hálózatra vár a küldéshez"
+    },
+    "export": "Jelentésem exportálása",
+    "goal": "Cél: {value}",
+    "goalReached": "Cél elérve",
+    "dayGoals": "A nap céljai",
+    "goalsReached": "Elérve: {reached} / {total}",
+    "standardItems": {
+      "lb": "Bibliaolvasás",
+      "ps": "Személyes ima",
+      "rdqad": "Elmélkedés",
+      "pg": "Csoportos ima",
+      "llc": "Keresztény irodalom olvasása",
+      "jc": "Teljes böjt",
+      "jp": "Részleges böjt",
+      "dimes": "Tized",
+      "off": "Adományok"
+    },
+    "units": {
+      "chapters": {
+        "name": "Fejezetek száma",
+        "label": "fejezet",
+        "symbol": "fejezet",
+        "count(plural, param=n)": {
+          "one": "{value} fejezet",
+          "other": "{value} fejezet"
+        }
+      },
+      "times": {
+        "name": "Alkalmak száma",
+        "label": "alkalom",
+        "symbol": "alkalom",
+        "count(plural, param=n)": {
+          "one": "{value} alkalom",
+          "other": "{value} alkalom"
+        }
+      },
+      "pages": {
+        "name": "Oldalak száma",
+        "label": "oldal",
+        "symbol": "oldal",
+        "count(plural, param=n)": {
+          "one": "{value} oldal",
+          "other": "{value} oldal"
+        }
+      },
+      "percent": {
+        "name": "Százalék",
+        "label": "százalék",
+        "symbol": "%",
+        "count": "{value}%"
+      }
+    },
+    "timer": {
+      "start": "Stopper indítása",
+      "running": "A stopper fut",
+      "startEnd": "Kezdet – vég",
+      "from": "Kezdési idő",
+      "to": "Befejezési idő",
+      "span": "{from} – {to}",
+      "pause": "Szünet",
+      "resume": "Folytatás",
+      "finish": "Befejezés",
+      "discard": "Stopper elvetése",
+      "paused": "Szüneteltetve",
+      "added": "{time} hozzáadva ehhez: \"{item}\"",
+      "noItem": "A stopper leállt, de ez az elem már nincs a jelentésedben.",
+      "replaceTitle": "Lecseréled a stoppert?",
+      "replaceText": "Már fut egy stopper ehhez: \"{item}\". Beleszámítás nélkül leáll.",
+      "replace": "Csere",
+      "channel": "Futó stopper",
+      "ongoingBody": "Koppints a szünethez vagy a befejezéshez",
+      "pickButton": "Stopper indítása",
+      "pickTitle": "Mit szeretnél mérni?",
+      "pickHint": "Amikor befejezed, a percek maguktól bekerülnek a mai jelentésbe.",
+      "pickEmpty": "A jelentésed egyik eleme sem időben mért.",
+      "todayMinutes": "Ma {time}",
+      "notYet": "Ma még nem"
+    }
+  },
+  "reminder": {
+    "comeback": {
+      "channel": "Szelíd emlékeztetők",
+      "day3Title": "Az Úr vár rád",
+      "day3Body": "Egy szó a napodról? Egyetlen elem is elég.",
+      "day7Title": "Eltelt egy hét",
+      "day7Body": "Folytasd, amikor csak szeretnéd, bárhol is vagy.",
+      "day21Title": "A helyed még itt van",
+      "day21Body": "A jelentésed vár rád, nincs mit bepótolnod.",
+      "setting": "Emlékeztess, ha pár napra abbahagyom",
+      "settingText": "Legfeljebb 3 rövid üzenet, utána semmi több"
+    },
+    "title": "A napi jelentésed",
+    "body": "Szánj egy percet az olvasásod, imádságod feljegyzésére… mielőtt véget ér a nap.",
+    "channel": "Jelentés-emlékeztető",
+    "settings": "Esti emlékeztető",
+    "off": "Ki",
+    "switchLabel": "Emlékeztess a napom kitöltésére",
+    "switchHint": "Csak ha a nap még nincs kitöltve.",
+    "time": "Emlékeztető ideje",
+    "offerTitle": "Emlékeztető minden este?",
+    "offerText": "Ha a napod még nincs kitöltve, az alkalmazás a választott időpontban emlékeztet. Ha már kész, nem szól.",
+    "offerAccept": "Emlékeztető bekapcsolása",
+    "offerLater": "Később",
+    "enabled": "Emlékeztető beállítva: {time}",
+    "denied": "A CMFI Connect értesítései le vannak tiltva. Engedélyezd őket a telefon beállításaiban."
+  },
+  "export": {
+    "title": "Exportálás",
+    "period": "Időszak",
+    "thisWeek": "Ez a hét",
+    "lastWeek": "Múlt hét",
+    "thisMonth": "Ez a hónap",
+    "lastMonth": "Múlt hónap",
+    "thisYear": "Ez az év",
+    "custom": "Más dátumok",
+    "customPick": "Válaszd ki a dátumokat",
+    "format": "Formátum",
+    "pdf": "PDF",
+    "pdfHint": "Küldhető vagy nyomtatható dokumentum",
+    "csv": "Táblázat",
+    "csvHint": "CSV-fájl Excelhez vagy Google Táblázatokhoz",
+    "text": "Üzenet",
+    "textHint": "Összefoglaló, amit beilleszthetsz a WhatsAppba",
+    "button": "Exportálás",
+    "shareButton": "Megosztás",
+    "preview(plural, param=filled)": {
+      "one": "{filled} nap kitöltve {total} napból · {items}",
+      "other": "{filled} nap kitöltve {total} napból · {items}"
+    },
+    "previewItems(plural, param=n)": {
+      "one": "{n} elem",
+      "other": "{n} elem"
+    },
+    "empty": "Ebben az időszakban nincs jelentés.",
+    "tooLong": "Legfeljebb 366 napot válassz.",
+    "fileName": "napi-jelentes",
+    "subject": "Napi jelentésem, {period}",
+    "doc": {
+      "title": "Napi jelentés",
+      "regularity": "Rendszeresség",
+      "daysFilled(plural, param=filled)": {
+        "one": "{filled} nap kitöltve {total} napból",
+        "other": "{filled} nap kitöltve {total} napból"
+      },
+      "totals": "Az időszak alatt",
+      "item": "Elem",
+      "total": "Összesen",
+      "days": "Napok",
+      "average": "Átlag / kitöltött nap",
+      "goal": "Cél elérve",
+      "detail": "Napról napra",
+      "date": "Dátum",
+      "values": "Kitöltve",
+      "note": "Jegyzet",
+      "noReport": "Nincs jelentés",
+      "generated": "Készült: {date}, CMFI Connect",
+      "page": "{n}. oldal / {total}",
+      "filledColumn": "Jelentés",
+      "yes": "igen",
+      "no": "nem",
+      "sentFrom": "Elküldve a CMFI Connectből"
+    }
+  },
+  "items": {
+    "title": "Elemeim",
+    "standardSection": "Alap · mindenkinek",
+    "personalSection": "Személyes elemeim",
+    "emptyPersonal": "Még nincs személyes elemed.",
+    "archive": "Archiválás",
+    "archiveTitle": "Archiválod ezt: {code}?",
+    "archiveText": "Többé nem jelenik meg a jelentésedben. Az adatai megmaradnak az előzményeidben.",
+    "archived": "{code} archiválva",
+    "create": "Elem létrehozása",
+    "footnote": "Az archivált elem többé nem jelenik meg a jelentésedben, de az adatai megmaradnak az előzményeidben.",
+    "measure": {
+      "quantity": "Mennyiség · {unit}",
+      "quantityNoUnit": "Mennyiség",
+      "duration": "Időtartam",
+      "both": "Mennyiség ({unit}) és időtartam",
+      "bothNoUnit": "Mennyiség és időtartam"
+    },
+    "goalAdd": "Cél hozzáadása",
+    "goal": "Cél: {value} naponta",
+    "goalTitle": "Napi cél",
+    "goalHint": "Amit minden napra kitűzöl. A telefonodon marad.",
+    "goalRemove": "Eltávolítás",
+    "goalSaved": "Cél elmentve",
+    "goalRemoved": "Cél eltávolítva",
+    "edit": "{code} szerkesztése",
+    "limit": {
+      "title": "Több elem a Premiummal",
+      "text(plural, param=n)": {
+        "one": "Premium nélkül legfeljebb {n} személyes elemet hozhatsz létre. A meglévők mind a tieid maradnak, és egy elem archiválása felszabadít egy helyet. A Premiummal annyit hozol létre, amennyit csak szeretnél, hogy nyomon kövess mindent, ami fontos az Istennel járó utadon.",
+        "other": "Premium nélkül legfeljebb {n} személyes elemet hozhatsz létre. A meglévők mind a tieid maradnak, és egy elem archiválása felszabadít egy helyet. A Premiummal annyit hozol létre, amennyit csak szeretnél, hogy nyomon kövess mindent, ami fontos az Istennel járó utadon."
+      },
+      "discover": "Premium megismerése",
+      "later": "Most nem",
+      "count": "{used} / {limit}",
+      "countLabel": "Személyes elemek: {used} / {limit}"
+    }
+  },
+  "newItem": {
+    "title": "Új elem",
+    "code": "Kód",
+    "label": "Név",
+    "help": "Betűk és számjegyek, legfeljebb 20. Az alap elemek kódja (LB, PS…) nem használható.",
+    "measures": "Mit mérsz",
+    "quantity": "Mennyiséget",
+    "quantityHint": "Fejezetek, oldalak, személyek…",
+    "unit": "A szám után megjelenő mértékegység",
+    "unitHint": "személy",
+    "duration": "Időtartamot",
+    "durationHint": "Órában és percben",
+    "noMeasure": "Válassz legalább egy mérést: mennyiséget, időtartamot vagy mindkettőt.",
+    "preview": "Előnézet a jelentésedben",
+    "previewCode": "KÓD",
+    "previewLabel": "Az elem neve",
+    "submit": "Elem létrehozása",
+    "created": "{code} létrehozva.",
+    "codeTaken": "Ezt a kódot már használja egy alap elem vagy valamelyik elemed (akár archivált is).",
+    "codeHint": "EVG",
+    "labelHint": "Evangelizáció",
+    "editTitle": "Elem szerkesztése",
+    "save": "Mentés",
+    "saved": "{code} frissítve.",
+    "measuresKept": "Az, hogy mit mér, nem változik: a már kitöltött napok megtartják."
+  },
+  "more": {
+    "title": "Továbbiak",
+    "editProfile": "Profilom szerkesztése",
+    "community": "Közösség",
+    "events": "Események",
+    "reports": "Napi jelentés",
+    "myItems": "Elemeim",
+    "app": "Alkalmazás",
+    "language": "Nyelv",
+    "appearance": "Megjelenés",
+    "themeSystem": "Automatikus",
+    "themeSystemHint": "Az automatikus mód a telefonod világos vagy sötét beállítását követi.",
+    "themeLight": "Világos",
+    "themeDark": "Sötét",
+    "logout": "Kijelentkezés",
+    "account": "Fiók",
+    "languageTitle": "Az alkalmazás nyelve",
+    "completeProfile": "Add meg a neved",
+    "accompaniment": "Lelki kísérés",
+    "exportReport": "Jelentésem exportálása",
+    "logoutPendingTitle": "Még el nem küldött napok",
+    "logoutPendingText(plural, param=n)": {
+      "one": "{n} hálózat nélkül elmentett nap még nincs elküldve. Ha most kijelentkezel, elvész.",
+      "other": "{n} hálózat nélkül elmentett nap még nincs elküldve. Ha most kijelentkezel, el fognak veszni."
+    },
+    "logoutAnyway": "Kijelentkezés",
+    "logoutSyncTitle": "Még nincs a fiókodban",
+    "logoutSyncText(plural, param=n)": {
+      "one": "{n} módosítás (Biblia, elmélkedések…) még nincs elmentve a fiókodba. A következő bejelentkezéskor küldjük el erről a telefonról.",
+      "other": "{n} módosítás (Biblia, elmélkedések…) még nincs elmentve a fiókodba. A következő bejelentkezéskor küldjük el őket erről a telefonról."
+    },
+    "admin": "Adminisztráció",
+    "staff": "Csapat és szerepkörök",
+    "manageEvents": "Események kezelése",
+    "manageDocuments": "Dokumentumok kezelése",
+    "disciples": "Tanítványaim",
+    "version": "{version} verzió",
+    "copyright": "© {year} Christian Missionary Fellowship International. Minden jog fenntartva."
+  },
+  "authorities": {
+    "title": "Lelki vezetőim",
+    "intro": "Azok, akik a hitedben veled járnak: a tanítványozód és a többi vezetőd.",
+    "discipleMaker": "Tanítványozó",
+    "discipleMakerOf": "Tanítványozó: {name}",
+    "noDiscipleMaker": "Még nincs tanítványozód",
+    "others": "Más vezetők",
+    "empty": "Még senkit sem adtál hozzá.",
+    "add": "Vezető hozzáadása",
+    "remove": "Eltávolítás",
+    "removeTitle": "Eltávolítod: {name}?",
+    "removeText": "{name} többé nem lesz a lelki vezetőid listáján.",
+    "removed": "{name} már nincs a listádon.",
+    "count(plural, param=n)": {
+      "zero": "Még senki",
+      "one": "{n} személy",
+      "other": "{n} személy"
+    },
+    "form": {
+      "title": "Új vezető",
+      "emailHint": "nev@pelda.hu",
+      "isDiscipleMaker": "Ő a tanítványozóm",
+      "isDiscipleMakerHelp": "Aki személyesen mentorál téged. Csak egy lehet.",
+      "discipleMakerTaken": "{name} már a tanítványozód. Ha mást szeretnél választani, előbb töröld a listáról.",
+      "submit": "Hozzáadás",
+      "added": "{name} mostantól a vezetőid egyike.",
+      "searchLabel": "Felhasználóneve",
+      "searchHint": "felhasznalonev",
+      "search": "Keresés",
+      "searchHelp": "Ha használja a CMFI Connectet, keresd meg a felhasználónevével. Megkapja a kérésedet, és az elfogadás után megjelennek az elérhetőségei.",
+      "notFound": "Nincs @{username} felhasználónevű személy.",
+      "invite": "Hívd meg a CMFI Connectre",
+      "inviteText": "Szia! A CMFI Connectet használom, hogy nyomon kövessem az utamat Istennel, és szeretném, ha kísérnél engem. Telepítsd az alkalmazást, hozd létre a fiókodat, aztán küldd el a felhasználónevedet, hogy hozzáadhassalak.",
+      "inviteMine": "A felhasználónevem: @{username}",
+      "manual": "Nincs az alkalmazásban? Add meg az adatait",
+      "backToSearch": "Inkább keresés felhasználónévvel",
+      "request": "Kérés elküldése",
+      "requested": "A kérés elküldve neki: {name}.",
+      "alreadyAdded": "Ez a személy már a vezetőid között van.",
+      "makerExists": "Már van tanítványozód.",
+      "yourself": "Ez a te saját felhasználóneved.",
+      "sharingHelp": "{name} látni fogja a jelentéseidet: a kitöltött elemeket, a rendszerességedet és a százalékaidat, a jegyzetedet soha. Ezt a kártyáján leállíthatod."
+    },
+    "statusPending": "Függőben",
+    "statusDeclined": "Elutasítva",
+    "pendingHelp": "Az elérhetőségei akkor jelennek meg, ha {name} elfogadja.",
+    "requests": "Kérések",
+    "requestDiscipleMaker": "Azt kéri, légy a tanítványozója",
+    "requestAuthority": "Azt kéri, kísérd őt",
+    "accept": "Elfogadás",
+    "decline": "Elutasítás",
+    "acceptedRequest": "Mostantól kíséred: {name}.",
+    "declinedRequest": "{name} kérése elutasítva.",
+    "requestsCount(plural, param=n)": {
+      "one": "{n} kérés vár megtekintésre",
+      "other": "{n} kérés vár megtekintésre"
+    },
+    "sharing": {
+      "title": "Jelentéseim megosztása",
+      "help": "{name} látja a jelentéseidet: a kitöltött elemeket, a rendszerességedet és a százalékaidat, a jegyzetedet soha.",
+      "on": "A jelentéseid meg vannak osztva vele: {name}.",
+      "off": "{name} többé nem látja a jelentéseidet."
+    },
+    "makeMaker": "Legyen a tanítványozóm",
+    "makeMakerTitle": "{name} legyen a tanítványozód?",
+    "makeMakerText": "{name} értesítést kap.",
+    "makeMakerTextFormer": "{name} értesítést kap. {former} továbbra is a vezetőid között marad.",
+    "madeMaker": "{name} mostantól a tanítványozód.",
+    "financeSharing": {
+      "title": "Pénzügyi összegzésem megosztása",
+      "help": "{name} a hónapod összegzését százalékokban és igen/nem formában látja: soha nem lát összeget, kiadást vagy hitelezőt.",
+      "on": "A pénzügyi összegzésed meg van osztva vele: {name}.",
+      "off": "{name} már nem látja a pénzügyi összegzésedet."
+    }
+  },
+  "members": {
+    "username": "Felhasználónév",
+    "usernameHint": "keresztnev.vezeteknev",
+    "usernameHelp": "Így találnak meg téged a többi tagok.",
+    "usernameChecking": "Ellenőrzés…",
+    "usernameFree": "@{username} szabad",
+    "usernameCurrent": "Ez a jelenlegi felhasználóneved",
+    "usernameTaken": "Ez a felhasználónév már foglalt.",
+    "usernameInvalid": "3–30 karakter: betűk, számjegyek, \".\" és \"_\", nem kezdődhet és nem végződhet jellel.",
+    "usernameReserved": "Ez a felhasználónév le van foglalva.",
+    "usernameSaved": "Felhasználónév elmentve: @{username}",
+    "deleteAccount": {
+      "button": "Fiókom törlése",
+      "title": "Fiókom törlése",
+      "intro": "Ez végleges. A fiókod és minden, ami hozzá tartozik, törlődik:",
+      "itemProfile": "a profilod, a fotód, a felhasználóneved és a jelszavad",
+      "itemReports": "minden jelentésed, elemed és célod",
+      "itemAuthorities": "a lelki vezetőid és a kapott kérések",
+      "itemEvents": "az eseményregisztrációid",
+      "itemPrayer": "az imalistáid, lelkigyakorlataid és kitartó könyörgés-témáid",
+      "kept": "Az adminként közzétett események, hírek, fotók és imatémák a közösség számára megmaradnak, a neved nélkül.",
+      "passwordHelp": "Annak megerősítésére, hogy tényleg te vagy az.",
+      "confirm": "Végleges törlés",
+      "done": "A fiókod törölve lett. Áldjon meg az Isten!",
+      "wrongPassword": "Hibás jelszó.",
+      "lastSuperadmin": "Te vagy az egyetlen szuperadmin: add át ezt a szerepkört valaki másnak, mielőtt törlöd a fiókodat.",
+      "socialHelp": "A fiókoddal Google- vagy Apple-fiókkal jelentkezel be: az erősíti meg a törlést, jelszó nélkül.",
+      "socialMissing": "Jelentkezz be újra Google- vagy Apple-fiókkal, aztán próbáld újra."
+    }
+  },
+  "admin": {
+    "title": "Csapat és szerepkörök",
+    "intro": "Az adminok kezelik mindazt, amit az egész közösség közösen használ. Szerepkört csak szuperadmin adhat vagy vonhat vissza.",
+    "roleUser": "Tag",
+    "roleAdmin": "Admin",
+    "roleSuperadmin": "Szuperadmin",
+    "giveRole": "Szerepkör adása",
+    "you": "te",
+    "roleFor": "@{username} szerepköre",
+    "roleChanged": "@{username}: {role}",
+    "memberUsername": "A tag felhasználóneve",
+    "empty": "Még nincs admin."
+  },
+  "hymns": {
+    "searchHint": "Szám, cím vagy szöveg",
+    "openNumber": "Ugrás egy számra",
+    "tabs": {
+      "all": "Mind",
+      "favorites": "Kedvencek",
+      "recent": "Legutóbbiak"
+    },
+    "chooseBook": "Válaszd ki az énekeskönyvet",
+    "count(plural, param=n)": {
+      "one": "{n} ének",
+      "other": "{n} ének"
+    },
+    "number": "{number}. sz.",
+    "emptyFavorites": "Koppints egy ének csillagára, hogy itt megtaláld.",
+    "emptyRecent": "A megnyitott énekek itt jelennek meg.",
+    "noResult": "Nincs találat erre: „{query}”.",
+    "otherBooks": "A többi énekeskönyvben",
+    "upToDate": "Az énekeskönyvek naprakészek.",
+    "updated": "Az énekeskönyvek frissültek.",
+    "chorus": "Refrén",
+    "chorusNumber": "{label}. refrén",
+    "verse": "{label}. versszak",
+    "times": "×{n}",
+    "loadFailed": "Az énekeskönyveket nem sikerült megnyitni.",
+    "reader": {
+      "smaller": "Kisebb szöveg",
+      "larger": "Nagyobb szöveg",
+      "display": "Megjelenítés",
+      "textSize": "Betűméret",
+      "typeface": "Betűtípus",
+      "typefaceAuto": "Automatikus",
+      "typefaceSans": "Modern",
+      "typefaceSerif": "Klasszikus",
+      "typefaceAutoHelp": "Klasszikus, ha a szöveg nagy",
+      "background": "Háttér",
+      "themeAuto": "Automatikus",
+      "themeLight": "Világos",
+      "themeSepia": "Szépia",
+      "themeDark": "Sötét",
+      "repeatChorus": "Refrén ismétlése minden versszak után",
+      "keepScreenOn": "Képernyő bekapcsolva tartása",
+      "addFavorite": "Hozzáadás a kedvencekhez",
+      "removeFavorite": "Eltávolítás a kedvencek közül",
+      "favoriteAdded": "Hozzáadva a kedvencekhez",
+      "favoriteRemoved": "Eltávolítva a kedvencek közül",
+      "more": "További lehetőségek",
+      "copy": "Szöveg másolása",
+      "copied": "Szöveg kimásolva",
+      "project": "Kivetítő mód",
+      "pinchHint": "Húzd szét vagy csípd össze az ujjaidat a szöveg nagyításához vagy kicsinyítéséhez.",
+      "notFound": "Ez az ének már nincs az énekeskönyvben.",
+      "share": "Szöveg megosztása",
+      "shareLines": "Részlet megosztása",
+      "themeBook": "Könyv",
+      "previous": "Előző ének",
+      "next": "Következő ének"
+    },
+    "projection": {
+      "exit": "Kilépés a kivetítő módból",
+      "previous": "Előző versszak",
+      "next": "Következő versszak",
+      "position": "{current} / {total}",
+      "hint": "Koppints jobbra a továbblépéshez, balra a visszalépéshez."
+    },
+    "pad": {
+      "title": "Ugrás az énekre",
+      "open": "Megnyitás",
+      "erase": "Törlés",
+      "notFound": "Ebben a könyvben nincs {number}. ének",
+      "placeholder": "Írj be egy számot"
+    },
+    "changeBook": "Énekeskönyv váltása",
+    "random": "Véletlen",
+    "lyrics": {
+      "hint": "Koppints egy sorra a hozzáadáshoz",
+      "chosen(plural, param=n)": {
+        "one": "{n} sor kiválasztva",
+        "other": "{n} sor kiválasztva"
+      },
+      "share": "Megosztás",
+      "clear": "Kijelölés törlése",
+      "image": "Kép",
+      "text": "Szöveg",
+      "color": "Kártya színe",
+      "save": "Mentés",
+      "saved": "A kép elmentve a fotóid közé",
+      "saveDenied": "Engedélyezd a fotókhoz való hozzáférést a kép mentéséhez.",
+      "saveFailed": "A képet nem sikerült elmenteni.",
+      "shareImage": "Kép megosztása",
+      "shareText": "Szöveg megosztása",
+      "copy": "Másolás",
+      "reference": "— {number}. ének, {title}"
+    },
+    "audio": {
+      "listen": "Ének meghallgatása",
+      "pause": "Szünet",
+      "resume": "Folytatás",
+      "stop": "Lejátszás leállítása",
+      "offline": "Ez az ének még nem hallgatható meg hálózat nélkül. Ha egyszer meghallgattad, a telefonodon marad.",
+      "hasAudio": "Meghallgatható",
+      "nowPlaying": "Most szól"
+    }
+  },
+  "comingSoon": {
+    "badge": "Hamarosan",
+    "backHome": "Vissza a kezdőlapra"
+  },
+  "events": {
+    "title": "Események",
+    "featured": "Kiemelt",
+    "upcoming": "Közelgő",
+    "past": "Korábbi alkalmak",
+    "emptyTitle": "Nincs közelgő esemény",
+    "emptyText": "A teljes közösség konferenciái és összejövetelei itt jelennek meg a programjukkal együtt.",
+    "manage": "Események kezelése",
+    "next": "Következő esemény",
+    "seeAll": "Minden esemény",
+    "homeText": "A közösség összejövetelei, programjaik és hírek.",
+    "today": "Ma",
+    "tomorrow": "Holnap",
+    "inDays(plural, param=n)": {
+      "one": "{n} nap múlva",
+      "other": "{n} nap múlva"
+    },
+    "daysLeft(plural, param=n)": {
+      "one": "{n} nap",
+      "other": "{n} nap"
+    },
+    "onNow": "Zajlik",
+    "over": "Véget ért",
+    "cancelled": "Elmarad",
+    "draft": "Vázlat",
+    "registered": "Regisztrálva",
+    "stateOpen": "Regisztráció nyitva",
+    "stateClosed": "Regisztráció lezárva",
+    "stateFull": "Betelt",
+    "registrations(plural, param=n)": {
+      "zero": "Legyél te az első regisztráló",
+      "one": "{count} regisztrált",
+      "other": "{count} regisztrált"
+    },
+    "people(plural, param=n)": {
+      "one": "{count} személy",
+      "other": "{count} személy"
+    },
+    "placesLeft(plural, param=n)": {
+      "zero": "nincs több szabad hely",
+      "one": "{count} szabad hely",
+      "other": "{count} szabad hely"
+    },
+    "oneDay": "{start} – {end}",
+    "severalDays": "Kezdődik: {startDay}, {start}; véget ér: {endDay}, {end}",
+    "venueTime": "{place} helyi ideje",
+    "addToCalendar": "Hozzáadás a naptárhoz",
+    "share": "Megosztás",
+    "directions": "Útvonal",
+    "viewPoster": "Plakát megtekintése",
+    "tabs": {
+      "program": "Program",
+      "news": "Hírek",
+      "info": "Infó",
+      "photos": "Fotók"
+    },
+    "noProgram": "A program hamarosan megjelenik.",
+    "noNews": "Ehhez az eseményhez még nincs hír.",
+    "pinned": "Kitűzve",
+    "now": "Épp zajlik",
+    "hymn": "{number}. ének",
+    "about": "Az eseményről",
+    "fees": "Részvételi díj",
+    "deadline": "Regisztráció eddig: {date}",
+    "contact": "Kapcsolat",
+    "call": "{name} hívása",
+    "otherEditions": "Más alkalmak",
+    "cancelledBanner": "Ez az esemény elmarad.",
+    "calendarFailed": "A telefon naptárát nem sikerült megnyitni.",
+    "linkFailed": "Ezt a hivatkozást nem sikerült megnyitni.",
+    "shareText": "{title}\n{dates} · {place}\nRegisztrálj a CMFI Connect alkalmazásban.",
+    "full": "Erre az eseményre már nincs szabad hely.",
+    "closed": "Az erre az eseményre szóló regisztráció lezárult.",
+    "register": {
+      "cta": "Ott leszek",
+      "title": "Ott leszek",
+      "people": "Hányan jöttök?",
+      "peopleHint": "Veled együtt, a családoddal vagy a csoportoddal.",
+      "less": "Eggyel kevesebb",
+      "more": "Eggyel több",
+      "lodging": "Szállásra van szükségem",
+      "lodgingHint": "A szervezők beosztják az ágyakat.",
+      "departure": "Indulási város",
+      "departureHint": "Pl. Douala",
+      "confirm": "Regisztrációm megerősítése",
+      "update": "Frissítés",
+      "cancel": "Regisztrációm lemondása",
+      "done": "Kész, regisztráltál! Az előző napon emlékeztetünk.",
+      "updated": "A regisztrációd naprakész.",
+      "cancelled": "A regisztrációdat lemondtad.",
+      "edit": "Módosítás",
+      "youAre": "Regisztráltál",
+      "cancelTitle": "Lemondod a regisztrációdat?",
+      "cancelText": "A helyedet más kapja meg.",
+      "keep": "Megtartom a helyem",
+      "lodgingShort": "szállás",
+      "youAreHint": "Várunk!"
+    },
+    "reminder": {
+      "channel": "Esemény-emlékeztetők",
+      "tomorrow": "Holnap: {title}",
+      "soon": "1 óra múlva: {title}"
+    },
+    "admin": {
+      "title": "Események kezelése",
+      "create": "Esemény létrehozása",
+      "edit": "Esemény szerkesztése",
+      "empty": "Még nincs esemény. Hozd létre az elsőt!",
+      "poster": "Plakát",
+      "posterAdd": "Plakát választása",
+      "posterChange": "Plakát cseréje",
+      "posterRemove": "Plakát eltávolítása",
+      "posterHint": "Álló 4:5 arány ajánlott (1080 × 1350), JPEG vagy PNG.",
+      "uploading": "Kép küldése…",
+      "general": "Az esemény",
+      "titleField": "Cím",
+      "titleHint": "Pl. Éves konferencia 2026",
+      "titleRequired": "Adj címet az eseménynek.",
+      "theme": "Téma",
+      "themeHint": "Pl. Járjunk a Lélek szerint",
+      "verse": "Alapige",
+      "description": "Bemutatás",
+      "when": "Időpontok",
+      "starts": "Kezdés",
+      "ends": "Befejezés",
+      "endsBeforeStart": "A befejezésnek a kezdés után kell lennie.",
+      "timeZone": "A helyszín ideje ({zone}).",
+      "where": "Helyszín",
+      "venue": "Helyszín",
+      "venueHint": "Pl. mvolyéi konferenciaközpont",
+      "address": "Cím",
+      "city": "Város",
+      "country": "Ország",
+      "mapsUrl": "Google Maps-hivatkozás",
+      "registration": "Regisztráció",
+      "registrationOpen": "Regisztráció nyitva",
+      "deadline": "Határidő",
+      "noDeadline": "Nincs határidő",
+      "capacity": "Helyek",
+      "capacityHint": "Üresen hagyva: korlátlan",
+      "asksLodging": "Rákérdez, kinek kell szállás",
+      "asksDeparture": "Rákérdez az indulási városra",
+      "fees": "Részvételi díj",
+      "feesHint": "Pl. Ingyenes belépés. Étkezés: napi 2000 FCFA.",
+      "contact": "Kapcsolat",
+      "contactName": "Kapcsolattartó neve",
+      "contactPhone": "Kapcsolattartó telefonszáma",
+      "visibility": "Láthatóság",
+      "statusDraft": "Vázlat",
+      "statusDraftHint": "Csak az adminok látják",
+      "statusPublished": "Közzétéve",
+      "statusPublishedHint": "Az egész közösség látja",
+      "statusCancelled": "Elmarad",
+      "statusCancelledHint": "Elmaradtként jelenik meg, regisztráció nélkül",
+      "saved": "Esemény elmentve.",
+      "menu": "Kezelés",
+      "program": "Program",
+      "registrants": "Regisztráltak",
+      "post": "Hír közzététele",
+      "photos": "Fotók hozzáadása",
+      "nextEdition": "Következő alkalom előkészítése",
+      "delete": "Esemény törlése",
+      "deleteTitle": "Törlöd ezt az eseményt?",
+      "deleteText": "A regisztrációi, hírei és fotói is törlődnek.",
+      "deleteConfirm": "Törlés",
+      "deleted": "Esemény törölve.",
+      "nextEditionTitle": "Előkészíted a következő alkalmat?",
+      "nextEditionText": "Egy évvel későbbi vázlat jön létre, ugyanazzal a helyszínnel és programmal. A közzététel előtt mindent módosíthatsz.",
+      "nextEditionConfirm": "Előkészítés",
+      "nextEditionDone": "A következő alkalom vázlatként elkészült.",
+      "programEmpty": "Add hozzá az esemény pillanatait: fogadás, istentiszteletek, tanítások, imaéjszaka…",
+      "addSession": "Programpont hozzáadása",
+      "editSession": "Programpont szerkesztése",
+      "sessionTitle": "Cím",
+      "sessionTitleHint": "Pl. Megnyitó istentisztelet",
+      "speaker": "Előadó",
+      "place": "Terem",
+      "day": "Nap",
+      "from": "Ettől",
+      "to": "Eddig",
+      "hymns": "Énekek",
+      "hymnsHint": "Számok, pl. 12, 45",
+      "removeSession": "Eltávolítás",
+      "saveProgram": "Program mentése",
+      "programSaved": "Program elmentve.",
+      "registrantsEmpty": "Még senki sem regisztrált.",
+      "totalRegistrations": "Regisztrációk",
+      "totalPeople": "Személyek",
+      "totalLodging": "Elszállásolandó",
+      "byCity": "Indulási város szerint",
+      "list": "Lista",
+      "exportCsv": "Lista exportálása (CSV)",
+      "csvHeader": "Név,Felhasználónév,Telefon,Egyház,Gyülekezet,Személyek,Szállás,Indulási város,Regisztráció dátuma",
+      "yes": "igen",
+      "no": "nem",
+      "postBody": "Üzenet",
+      "postBodyHint": "Pl. Megnyílt a regisztráció!",
+      "postImage": "Kép hozzáadása",
+      "postPinned": "Kitűzés felülre",
+      "postSend": "Közzététel",
+      "postDone": "Hír közzétéve.",
+      "postDelete": "Hír törlése",
+      "postDeleted": "Hír törölve.",
+      "photosAdded(plural, param=n)": {
+        "one": "{n} fotó hozzáadva.",
+        "other": "{n} fotó hozzáadva."
+      },
+      "photosSending": "Fotók küldése ({done}/{total})…",
+      "photoDelete": "Fotó törlése",
+      "photoDeleted": "Fotó törölve.",
+      "confirmDelete": "Törlés",
+      "price": "Ár személyenként (FCFA)",
+      "priceHint": "Üresen hagyva: ingyenes. Regisztrációkor mobilpénzzel fizetendő."
+    },
+    "upcomingCount(plural, param=n)": {
+      "one": "{n} közelgő esemény",
+      "other": "{n} közelgő esemény"
+    },
+    "slide": "{current}. esemény, összesen {total}",
+    "pay": {
+      "title": "Mobilpénzes fizetés",
+      "perPerson": "{price} személyenként",
+      "total": "Fizetendő összesen",
+      "phone": "Mobilpénz-szám",
+      "phoneHint": "+237 6 70 00 00 00",
+      "phoneHelp": "Országhívóval együtt. A fizetési kérés erre a telefonra érkezik.",
+      "operator": "Szolgáltató",
+      "pay": "{amount} kifizetése",
+      "waitingTitle": "Erősítsd meg a telefonodon",
+      "waitingText": "{amount} összegű kérés érkezik a telefonodra. Add meg a mobilpénz PIN-kódodat a jóváhagyáshoz.",
+      "waitingSlow": "Még várunk. A regisztrációd megerősítésre kerül, amint megérkezik a fizetés, akkor is, ha bezárod ezt az ablakot.",
+      "close": "Bezárás",
+      "retry": "Újra",
+      "done": "A fizetés megérkezett: regisztráltál!",
+      "failedTitle": "A fizetés nem sikerült",
+      "paidNote": "Regisztráció kifizetve. A lemondáshoz fordulj a szervezőkhöz: visszatérítik az összeget.",
+      "peopleLocked": "A kifizetett létszám már nem módosítható.",
+      "failures": {
+        "insufficientBalance": "Ezen a mobilpénz-számlán nincs elég egyenleg.",
+        "payerNotFound": "Ehhez a számhoz nem tartozik mobilpénz-számla ennél a szolgáltatónál.",
+        "limitReached": "Ez a mobilpénz-számla elérte a határát.",
+        "notApproved": "A fizetést nem hagyták jóvá: a PIN-kód nem lett megadva vagy elutasították.",
+        "unavailable": "A szolgáltató most nem érhető el. Próbáld újra később.",
+        "generic": "A fizetés nem sikerült. Próbáld újra, vagy használj másik számot.",
+        "sandbox": "Tesztmódban csak tesztszámokat fogad el: használd például ezt: 6 53 45 67 89."
+      },
+      "later": "Később fizetek",
+      "toPay": "Fizetendő: {amount}",
+      "payNow": "Fizetés",
+      "unavailable": "A mobilpénzes fizetés még nem érhető el: regisztrálj most, később fizethetsz.",
+      "laterDone": "Regisztráltál! Ne felejtsd el kifizetni a(z) {amount} összeget az esemény előtt.",
+      "paidShort": "kifizetve",
+      "how": "Hogyan szeretnél fizetni?",
+      "methodMobile": "Mobile Money",
+      "methodCard": "Bankkártya",
+      "cardNote": "Biztonságos fizetési oldalon fizetsz (Visa, Mastercard).",
+      "payCard": "{amount} fizetése kártyával",
+      "waitingCardTitle": "Fejezd be a fizetést a biztonságos oldalon",
+      "waitingCardText": "Add meg a kártyád adatait a biztonságos fizetési oldalon. A regisztrációd itt megerősítésre kerül, amint megérkezik a fizetés.",
+      "reopen": "Fizetési oldal újranyitása"
+    }
+  },
+  "notifications": {
+    "title": "Értesítések",
+    "channel": "Közösségi hirdetések",
+    "empty": "Még nincs értesítés",
+    "emptyHint": "A közösség hirdetései itt érkeznek meg.",
+    "unreadLabel": "Olvasatlan: {title}",
+    "documents(plural, param=n)": {
+      "one": "{n} PDF-dokumentum",
+      "other": "{n} PDF-dokumentum"
+    },
+    "unread(plural, param=n)": {
+      "one": "{n} olvasatlan",
+      "other": "{n} olvasatlan"
+    },
+    "image": "{n}. kép",
+    "document": "PDF-dokumentum",
+    "documentSize": "{kb} KB"
+  },
+  "premium": {
+    "name": "CMFI Connect Premium",
+    "pill": "Premium",
+    "subtitle": "Menj tovább az Istennel járó utadon, és támogasd a szolgálatot.",
+    "widgetTitle": "A kezdőképernyő-widget",
+    "widgetText": "A mai jelentésed és a céljaid a kezdőképernyőn, az alkalmazás megnyitása nélkül.",
+    "statsTitle": "A céljaid az év során",
+    "statsText": "Az éved összegzése és céljaid fejlődése, hétről hétre.",
+    "itemsTitle": "Korlátlan elemek",
+    "itemsText": "Annyi személyes elemet hozhatsz létre a jelentésedben, amennyit csak szeretnél.",
+    "supportTitle": "Támogatod a szolgálatot",
+    "supportText": "A támogatásod életben tartja az alkalmazást és az új funkciókat az egész közösség számára.",
+    "annual": "Éves",
+    "lifetime": "Élethosszig",
+    "monthly": "Havi",
+    "perYear": "{price} / év",
+    "once": "{price} egyszer",
+    "perMonth": "{price} / hó",
+    "annualPerMonth": "ez havi {price}",
+    "best": "Legjobb ár",
+    "trialDays(plural, param=n)": {
+      "one": "{n} napos ingyenes próba",
+      "other": "{n} napos ingyenes próba"
+    },
+    "trialMonths(plural, param=n)": {
+      "one": "{n} hónapos ingyenes próba",
+      "other": "{n} hónapos ingyenes próba"
+    },
+    "subscribe": "Előfizetés",
+    "startTrial": "Ingyenes próba indítása",
+    "restore": "Vásárlások visszaállítása",
+    "restored": "A Premium visszatért erre a telefonra",
+    "nothingToRestore": "Ehhez a fiókhoz nincs Premium vásárlás",
+    "thanks": "Köszönjük! A Premium aktív.",
+    "failed": "A vásárlás nem sikerült. Próbáld újra egy pillanat múlva.",
+    "pending": "A vásárlásod jóváhagyásra vár. A Premium azonnal megnyílik, amint elfogadják.",
+    "renews": "Az előfizetés automatikusan megújul. Bármikor lemondhatod a(z) {store} fiókbeállításaiban.",
+    "terms": "Felhasználási feltételek",
+    "trialThen": "{trial}, utána {price}",
+    "savePercent": "−{percent}",
+    "choose": "Válaszd ki a csomagodat",
+    "cancelAnytime": "Nincs kötelezettség, bármikor lemondható",
+    "restoreShort": "Visszaállítás",
+    "semiannual": "6 hónap",
+    "perSemester": "{price} / 6 hónap",
+    "buyLifetime": "Megvásárlás élethosszra",
+    "lifetimeNote": "Élethosszig: egyszeri fizetés, nincs előfizetés, semmi sem újul meg.",
+    "manage": "Előfizetésem kezelése",
+    "manageFailed": "Az előfizetés-kezelés nem nyílik meg. Próbáld újra később.",
+    "unavailable": "Az ajánlatok most nem érhetők el.",
+    "privacy": "Adatvédelem",
+    "activeTitle": "Van Premiumod",
+    "activeText": "Köszönjük, hogy támogatod a CMFI Connectet! A widget, az éved, az összegzésed, az offline tanítások és a korlátlan elemek megnyíltak.",
+    "staffText": "A Premiumot a CMFI Connect csapatának tagjaként kapod.",
+    "moreSubtitle": "Widget, az éved, offline tanítások, korlátlan elemek",
+    "become": "Premiumra váltok",
+    "moreActive": "Aktív",
+    "unlock": "Feloldás a Premiummal",
+    "termsShort": "Feltételek",
+    "crown": "Premium tag",
+    "offlineTitle": "Offline tanítások",
+    "offlineText": "Töltsd le az üzeneteket, és hallgasd bárhol, internetkapcsolat nélkül is.",
+    "yearTitle": "„Az évem Istennel”",
+    "yearText": "Az éved története: a hűséged, az imaidőd, a kiemelkedő pillanataid, megtartásra és megosztásra.",
+    "freeForAll": "A Biblia, az ima, a lelkigyakorlatok, a jelentés és az énekek mindenki számára ingyenesek maradnak.",
+    "includes": "A Premiummal",
+    "end": {
+      "channel": "A Premium vége",
+      "weekTitle": "A Premiumod hamarosan lejár",
+      "weekBody": "Még 7 nap van hátra, eddig: {date}. Hosszabbítsd meg, hogy megtartsd az évedet és a widgetedet.",
+      "dayTitle": "A Premiumod holnap lejár",
+      "dayBody": "Hosszabbítsd meg most, hogy semmit se veszíts el: az új időszak a végéhez adódik.",
+      "renewTitle": "A Premiumod hamarosan megújul",
+      "renewBody": "{date} napján fizetési kérés érkezik a telefonodra: hagyd jóvá a PIN-kóddal, hogy folytathasd."
+    },
+    "nudge": {
+      "title": "Kövesd nyomon az utadat",
+      "text": "Az éved Istennel, a céljaid fejlődése és a kezdőképernyő-widget.",
+      "action": "Premium megismerése",
+      "close": "Elrejtés"
+    },
+    "preview": "A céljaid előnézete a Premiummal",
+    "renewal": {
+      "line": "Automatikus megújulás: a következő fizetési kérés {date} napján érkezik, ide: {phone}.",
+      "stop": "Megújítás leállítása",
+      "stopTitle": "Leállítod a megújítást?",
+      "stopText": "Több fizetési kérést nem küldünk. A Premium az időszak végéig tart.",
+      "stopConfirm": "Leállítás",
+      "stopped": "Az automatikus megújítás leállítva."
+    },
+    "devCancel": "Előfizetés lemondása (dev)",
+    "devCancelTitle": "Előfizetés lemondása",
+    "devCancelText": "Az áruházban (Test Store) vásárolt Premiumot elfelejti ez a telefon, hogy új vásárlást tesztelhess. A weboldalon vásárolt vagy a csapatnak felajánlott Premium nem változik.",
+    "devCancelDone": "Előfizetés lemondva (dev)",
+    "exportTitle": "Jelentésed exportálása és importálása",
+    "exportText": "Hetente vagy havonta, PDF-ben vagy Excelben.",
+    "welcome": {
+      "titleBefore": "Lépj tovább az ",
+      "titleMarked": "Istennel",
+      "titleAfter": " való utadon",
+      "freeMonths(plural, param=n)": {
+        "one": "Az első hónapod ingyenes",
+        "other": "Az első {n} hónapod ingyenes"
+      },
+      "freeDays(plural, param=n)": {
+        "one": "Az első napod ingyenes",
+        "other": "Az első {n} napod ingyenes"
+      },
+      "monthsTag(plural, param=n)": {
+        "one": "{n} hónap ingyen",
+        "other": "{n} hónap ingyen"
+      },
+      "daysTag(plural, param=n)": {
+        "one": "{n} nap ingyen",
+        "other": "{n} nap ingyen"
+      },
+      "monthlyLine": "{price} havonta, kötelezettség nélkül",
+      "annualLine": "{price} évente, havi mindössze {perMonth}",
+      "subscribeAt": "Előfizetés · {price}",
+      "later": "Talán később",
+      "yearText": "A hűséged és a kiemelkedő pillanataid, megtartásra.",
+      "statsText": "Hogyan fejlődnek, hétről hétre.",
+      "offlineText": "Hallgasd az üzeneteket bárhol.",
+      "supportText": "Az alkalmazás él és növekszik az egész közösségért."
+    }
+  },
+  "homeWidget": {
+    "title": "Ma",
+    "done": "Kész",
+    "todo": "Kitöltendő",
+    "open": "Kitöltés",
+    "locked": "A widgetet a Premium kapcsolja be",
+    "signedOut": "Jelentkezz be az alkalmazásba"
+  },
+  "ministry": {
+    "title": "Szolgálatunk",
+    "tagline": "A föld végső határáig",
+    "count(plural, param=n)": {
+      "one": "{n} nemzet",
+      "other": "{n} nemzet"
+    },
+    "fromYaounde": "Yaoundéból az evangélium nemzetről nemzetre jut el.",
+    "dragHint": "Forgasd a földgömböt az ujjaddal, érints meg egy nemzetet.",
+    "globeLabel(plural, param=n)": {
+      "one": "Földgömb: {n} nemzet, ahol jelen van a szolgálat. Az alábbi lista felsorolja.",
+      "other": "Földgömb: {n} nemzet, ahol jelen van a szolgálat. Az alábbi lista mindet felsorolja."
+    },
+    "voyage": "Utazás",
+    "pause": "Szünet",
+    "previous": "Előző nemzet",
+    "next": "Következő nemzet",
+    "number": "{n}. nemzet",
+    "since": "{year} óta",
+    "pray": "Imádkozz",
+    "prayTitle": "Imádkozz ezért: {country}",
+    "prayThanks": "Adj hálát Isten munkájáért itt: {country}.",
+    "prayAssemblies": "Imádkozz a gyülekezetekért és vezetőikért itt: {country}.",
+    "prayUnreached": "Imádkozz, hogy akik itt: {country} még nem hittek, találkozzanak Jézussal.",
+    "purpose": "Célunk",
+    "nations": "A nemzetek",
+    "search": "Nemzet keresése",
+    "none": "Nincs találat",
+    "homeText(plural, param=n)": {
+      "one": "{n} nemzetben van jelen",
+      "other": "{n} nemzetben van jelen"
+    },
+    "nationsSubtitle": "A földgömb és az utazás nemzetről nemzetre",
+    "purposeSubtitle": "Három célunk",
+    "missionaries": "Missziós munkásaink",
+    "missionariesSubtitle": "Akiket az Úr a nemzetekhez küld",
+    "heroes": "Hőseink",
+    "heroesSubtitle": "Akiknek a hite inspirál minket",
+    "founder": "Alapítónk",
+    "founderSubtitle": "Prof. Zacharias Tanee Fomum",
+    "leader": "Vezetőnk",
+    "leaderSubtitle": "Theodore Andoseh",
+    "missionariesEmpty": "Missziós munkásaink portréi hamarosan megjelennek.",
+    "heroesEmpty": "Hőseink portréi hamarosan megjelennek.",
+    "personGone": "Ez a portré már nem érhető el.",
+    "photoOf": "{name} fotója",
+    "keyDates": "Fontos dátumok",
+    "life": "Élete",
+    "story": "Történetük",
+    "goalOf": "CÉLUNK · {n}/{total}",
+    "previousGoal": "Előző cél",
+    "nextGoal": "Következő cél",
+    "media(map)": {
+      "books": "Könyvek",
+      "tracts": "Traktátusok",
+      "magazines": "Magazinok",
+      "cds": "CD-k",
+      "dvds": "DVD-k",
+      "radio": "Rádió",
+      "tv": "Televízió",
+      "internet": "Internet"
+    },
+    "goals": {
+      "crusade": {
+        "title": "Az Evangélium minden teremtménynek hadjárat",
+        "text": "Hirdetni az evangéliumot mindenkinek, aki a mi nemzedékünkben él, hogy 10 milliárd emberhez eljusson a Szentlélek erejében hirdetett evangélium, minden kommunikációs eszközzel (könyveinkkel, traktátusainkkal, magazinjainkkal, CD-inkkel, DVD-inkkel, rádióval, televízióval és az interneten), a lehető legsürgetőbb módon.",
+        "reached": "ember, akihez eljutott az evangélium"
+      },
+      "disciples": {
+        "title": "Tanítványképzés",
+        "text": "1 milliárd embert 250 nemzetben elvezetni Jézus Krisztus Úrként és Szabadítóként való megismeréséhez, tanítvánnyá tenni őket, akik mindenben engedelmeskednek neki, és megszervezni őket, hogy 2065-re 25 millió házi gyülekezetben találkozzanak.",
+        "people": "tanítvány",
+        "nations": "nemzet",
+        "churches": "házi gyülekezet",
+        "by": "{year}-ig"
+      },
+      "revival": {
+        "title": "A világméretű ébredés siettetése",
+        "text": "Együttműködni Istennel böjtölés és közbenjárás által a világméretű ébredésért, amely megszaggatja az egeket, megrázza a földet, és megdicsőíti Krisztust a mi nemzedékünkben, hogy siettessük Urunk, Jézus Krisztus közeli visszatérését a mennyből, hogy találkozzon az elkészített Menyasszonyával.",
+        "fasting": "Böjt",
+        "intercession": "Közbenjárás",
+        "pray": "Imádkozz most"
+      }
+    },
+    "lives": {
+      "founder": {
+        "name": "Prof. Zacharias Tanee Fomum",
+        "line": "1945 – 2009 · A CMFI alapítója",
+        "facts": [
+          "a CMFI megalapítva",
+          "megírt könyv",
+          "meglátogatott nemzet"
+        ],
+        "dates": [
+          "Június 20-án születik Kamerunban, presbiteriánus családba.",
+          "Június 13-án átadja életét Jézus Krisztusnak egy traktátus által.",
+          "Október 1-jén teljesen átadja magát az Úrnak Sierra Leonéban.",
+          "Október 24-én betöltekezik Szentlélekkel hét nap imádság után.",
+          "Május 12-én megalapítja a CMFI-t Yaoundéban.",
+          "A Durhami Egyetem tudományok doktora címet adományoz neki.",
+          "Március 14-én az Úrhoz költözik."
+        ],
+        "story": [
+          "Zacharias Tanee Fomum 1945. június 20-án született Kamerunban, egy presbiteriánus családban, az északnyugati Batibóból. Még iskolásként, 1956. június 13-án átadta életét Jézus Krisztusnak egy „Valaki meghalt érted” című traktátus által.",
+          "A sierra leonei Fourah Bay Főiskola hallgatójaként 1966. október 1-jén fenntartás nélkül átadta magát az Úrnak és az Ő szolgálatának. 1970. október 24-én, hét nap imádság és böjt végén betöltekezett Szentlélekkel. Attól kezdve az imádság állt élete középpontjában.",
+          "Az ugandai Makerere Egyetemen szerzett szerves kémiai doktorátussal a yaoundéi egyetemen tanított, ahol professzor lett. Mintegy száz szakdolgozatot és disszertációt vezetett, és 2005-ben a nagy-britanniai Durhami Egyetem egész életművéért tudományok doktora címet adományozott neki.",
+          "1975. május 12-én Yaoundéban megalapította a Christian Missionary Fellowship Internationalt: mozgalmat a lelkek megnyerésére, tanítványképzésre, gyülekezetalapításra és missziós munkások kiküldésére. Több mint 700 missziós utat tett Kamerunban, és több mint 500-at több mint 70 nemzetbe, hat kontinensen.",
+          "Minden nap hosszú órákat töltött egyedül Istennel, számos imahadjáratot, ostromot és imajárást vezetett, és gyakran böjtölt. Több mint 150 könyvet írt az imádságról, a böjtről, a szentségről, a tanítványságról és a missziós szolgálatról, amelyeket sok nyelven olvasnak.",
+          "Feleségével, Prisca Zei Fomummal, aki gyermekekkel foglalkozó szolgáló, hét gyermeke született, mindannyian az evangélium munkájában vesznek részt. Együtt egyszerűen éltek, hogy jövedelmük legnagyobb részét az evangéliumra áldozhassák.",
+          "2009. március 14-én az Úrhoz költözött, és március 21-én temették el Yaoundéban. Az általa alapított munka tovább folyik a nemzetek között."
+        ]
+      },
+      "leader": {
+        "name": "Theodore Andoseh",
+        "line": "A CMFI vezetője 2009 óta",
+        "facts": [
+          "alapított gyülekezet",
+          "év Nigériában",
+          "a CMFI vezetésében"
+        ],
+        "dates": [
+          "Átadja életét Jézus Krisztusnak Prof. Fomum igehirdetése hallatán.",
+          "Püspökké szentelik Yaoundéban.",
+          "Feleségével, Adelával missziós munkásként Nigériába küldik.",
+          "Átveszi a CMFI vezetését.",
+          "Elhozza a 3. Világkonferencia üzeneteit 93 nemzet tagjainak."
+        ],
+        "story": [
+          "Theodore Andoseh 1978-ban adta át életét Jézus Krisztusnak, miközben Prof. Zacharias Tanee Fomum igehirdetését hallgatta, aki lelki atyja lett, és tanítványként nevelte őt.",
+          "Először mellette szolgált: laboratóriumi asszisztensként a yaoundéi egyetemen, majd személyi asszisztenseként és magántitkáraként. Ezekben az években adta ki az első ébredési traktátust, „Isten beszél ahhoz, aki hallani akar”, és elindította az első imaláncot Yaoundéban.",
+          "Nemzeti missziós munkásként több mint ötven gyülekezetet alapított Kamerunban. 1989-ben püspökké szentelték Yaoundéban.",
+          "1994-ben feleségével, Adelával missziós munkásként Nigériába ment. Tizennégy évig szolgáltak ott.",
+          "2009 óta, amióta Prof. Fomum az Úrhoz költözött, ő vezeti a CMFI-t a nemzetek között. 2019 decemberében a Bertoua melletti Koumében elhozta a harmadik Világkonferencia üzeneteit 93 nemzet tagjainak. Számos könyv szerzője is az Isten szolgálatáról és az Egyház építéséről."
+        ]
+      }
+    }
+  },
+  "prayer": {
+    "presence": {
+      "anyToday(plural, param=n)": {
+        "one": "{n} testvér ma már imádkozott",
+        "other": "{n} testvér ma már imádkozott"
+      },
+      "today(plural, param=n)": {
+        "one": "{n} testvér ma már imádkozta ezt a lelkigyakorlatot",
+        "other": "{n} testvér ma már imádkozta ezt a lelkigyakorlatot"
+      },
+      "reminder(plural, param=n)": {
+        "one": "Minden nap körülbelül {n} testvér imádkozik {when}.",
+        "other": "Minden nap körülbelül {n} testvér imádkozik {when}."
+      },
+      "when(map)": {
+        "morning": "reggel",
+        "noon": "délben",
+        "evening": "este",
+        "night": "éjszaka"
+      }
+    },
+    "moments(map)": {
+      "morning": "Reggel",
+      "noon": "Dél",
+      "evening": "Este",
+      "night": "Éjszaka"
+    },
+    "retreatOf(map)": {
+      "morning": "Reggeli lelkigyakorlat",
+      "noon": "Déli lelkigyakorlat",
+      "evening": "Esti lelkigyakorlat",
+      "night": "Éjszakai lelkigyakorlat"
+    },
+    "hero": {
+      "now": "{retreat} · most",
+      "title": "15 perc\naz Úrral",
+      "preview(map)": {
+        "morning": "Adj hálát, szenteld meg a napodat, a munkádat, a családodat…",
+        "noon": "A gyülekezeted, a vezetőid, 5 ember a listádról, a nemzetek…",
+        "evening": "Az imaéleted, a szolgálatod, a munkatársaid…",
+        "night": "A betegek, az evangélium a nemzetek között, oltalom az éjszakára…"
+      },
+      "meta": "15 pont · pontonként 1 perc",
+      "start": "Indítás",
+      "allDone": "A nap mind a 4 lelkigyakorlata elkészült. Az Isten hallgassa meg!",
+      "doneNow": "{retreat} kész. Következő: {next}"
+    },
+    "today": {
+      "toPray": "Imádkozni",
+      "week(plural, param=n)": {
+        "zero": "Ezen a héten nincs lelkigyakorlat",
+        "one": "{n} lelkigyakorlat ezen a héten",
+        "other": "{n} lelkigyakorlat ezen a héten"
+      }
+    },
+    "routine": {
+      "title": "A napi rutinod",
+      "count": "{done} / 4",
+      "days(plural, param=n)": {
+        "one": "{n} nap a 7-ből",
+        "other": "{n} nap a 7-ből"
+      },
+      "week": "{time} ezen a héten",
+      "done": "Kész · 15 perc",
+      "now": "Most · 15 perc",
+      "next": "Következő · 15 perc",
+      "reminder": "Emlékeztető: {time}",
+      "later(map)": {
+        "morning": "Reggel · 15 perc",
+        "noon": "Délben · 15 perc",
+        "evening": "Este · 15 perc",
+        "night": "Éjszaka · 15 perc"
+      }
+    },
+    "together": "Együtt imádkozunk",
+    "reminders": {
+      "title": "Lelkigyakorlat-emlékeztetők",
+      "intro": "Emlékeztető minden lelkigyakorlat idejében, csak ha még nincs kész.",
+      "off": "Ki",
+      "channel": "Imádsági lelkigyakorlatok",
+      "body": "15 perc az Úrral."
+    },
+    "retreat": {
+      "title": "15 perces lelkigyakorlatok",
+      "hours(map)": {
+        "morning": "Amikor felébredsz",
+        "noon": "12 és 14 óra között",
+        "evening": "Késő délután",
+        "night": "Lefekvés előtt"
+      },
+      "reminderAt": "emlékeztető: {time}",
+      "intro": "15 pont, pontonként egy perc, ha szeretnéd, halk zenével.",
+      "done": "Ma kész",
+      "start": "Indítás · 15 perc",
+      "selfPaced": "Olvasás a saját tempómban, időmérő nélkül",
+      "hints": {
+        "assembly": "A gyülekezeted: {name}",
+        "assemblyMissing": "Add hozzá a gyülekezetedet a profilodhoz",
+        "authorities": "A vezetőid: {names}",
+        "authoritiesMissing": "Add hozzá a lelki vezetőidet a Továbbiak menüben",
+        "list": "Listáim · {list}",
+        "listEmpty": "A(z) \"{list}\" listád üres: adj hozzá neveket",
+        "nation": "Ma: {name}",
+        "myCountry": "Az országod: {name}",
+        "hymn": "Énekek megnyitása"
+      }
+    },
+    "session": {
+      "point": "{n}. pont a 15-ből",
+      "remaining": "hátra",
+      "paused": "szünetel",
+      "inYourList": "A listádon · {list}",
+      "tomorrow": "Holnap a következők.",
+      "footer": "A képernyő bekapcsolva marad · pontonként egy perc",
+      "previous": "Előző pont",
+      "next": "Következő pont",
+      "pause": "Szünet",
+      "resume": "Folytatás",
+      "finish": "Lelkigyakorlat befejezése",
+      "quitTitle": "Megszakítod a lelkigyakorlatot?",
+      "quitText": "Nem számít bele a napodba.",
+      "quit": "Megszakítás",
+      "keepPraying": "Folytatom az imát",
+      "voiceOff": "Felolvasás",
+      "voiceOn": "Felolvasás folyamatban",
+      "musicOff": "Háttérzene",
+      "musicOn": "Háttérzene bekapcsolva"
+    },
+    "done": {
+      "title": "{retreat} befejezve",
+      "text": "15 perc az Úrral.\nMinden imádságodat meghallgatta.",
+      "report": "Hozzáadva a jelentésedhez",
+      "reportDetail": "Csak imádság: +{added} perc · ma {total} perc",
+      "undo": "Visszavonás",
+      "undone": "A lelkigyakorlat eltávolítva a napodból.",
+      "today": "Ma",
+      "count(plural, param=n)": {
+        "one": "{n} lelkigyakorlat a 4-ből",
+        "other": "{n} lelkigyakorlat a 4-ből"
+      },
+      "verse": "„Szüntelen imádkozzatok.”",
+      "reference": "1Thesszalonika 5,17",
+      "finish": "Befejezés",
+      "hymn": "Énekelj egy éneket"
+    },
+    "topics": {
+      "title": "Közösségi témák",
+      "all": "Mind",
+      "empty": "Jelenleg nincs téma. A vezetők itt teszik közzé a következőket.",
+      "categories(map)": {
+        "church": "Gyülekezet",
+        "nations": "Nemzetek",
+        "sick": "A betegek",
+        "event": "Esemény",
+        "fasting": "Böjt",
+        "other": "Téma"
+      },
+      "until": "eddig: {date}",
+      "archive": "Korábbi témák",
+      "archiveEmpty": "Nincs korábbi téma.",
+      "current": "Jelenleg",
+      "documentSize": "{kb} KB",
+      "download": "PDF letöltése",
+      "noDocument": "Nincs PDF",
+      "openDocument": "PDF megnyitása"
+    },
+    "lists": {
+      "title": "Imalistáim",
+      "private": "Csak neked",
+      "names(map)": {
+        "unbelievers": "Még nem hívők",
+        "believers": "Hívők",
+        "backsliders": "Elhidegültek",
+        "coworkers": "Munkatársak"
+      },
+      "uses(map)": {
+        "unbelievers": "A déli lelkigyakorlat minden nap 10 emberért imádkozik erről a listáról (5 + 5), sorban.",
+        "believers": "A déli lelkigyakorlat minden nap 5 emberért imádkozik erről a listáról, sorban.",
+        "backsliders": "A déli lelkigyakorlat minden nap 5 emberért imádkozik erről a listáról, sorban.",
+        "coworkers": "Az esti lelkigyakorlat minden nap 10 munkatársadért imádkozik (5 + 5), sorban."
+      },
+      "privateNote": "Csak te látod.",
+      "count(plural, param=n)": {
+        "zero": "Senki",
+        "one": "{n} személy",
+        "other": "{n} személy"
+      },
+      "empty": "Még senki. Add hozzá azokat, akikért imádkozol.",
+      "add": "Személy hozzáadása",
+      "prayedToday": "Ma",
+      "next": "Következők",
+      "answeredTitle(map)": {
+        "unbelievers": "Hittek az Úrban",
+        "believers": "Meghallgatott imák",
+        "backsliders": "Visszatértek az Úrhoz",
+        "coworkers": "Meghallgatott imák"
+      },
+      "answeredOn": {
+        "unbelievers": "Hitt az Úrban: {date}",
+        "believers": "Meghallgatva: {date}",
+        "backsliders": "Visszatért: {date}",
+        "coworkers": "Meghallgatva: {date}"
+      },
+      "markAnswered(map)": {
+        "unbelievers": "Hitt az Úrban!",
+        "believers": "Meghallgatott ima",
+        "backsliders": "Visszatért az Úrhoz!",
+        "coworkers": "Meghallgatott ima"
+      },
+      "answeredToast": "Dicsőség Istennek!",
+      "putBack": "Vissza a listára",
+      "answeredBanner(plural, param=n)": {
+        "one": "{n} meghallgatott ima ebben a hónapban",
+        "other": "{n} meghallgatott ima ebben a hónapban"
+      },
+      "lastAnswered": "{name}: {what}",
+      "sheet": {
+        "addTitle": "Személy hozzáadása",
+        "editTitle": "Szerkesztés",
+        "name": "Név",
+        "namePlaceholder": "Pál M.",
+        "note": "Megjegyzés",
+        "notePlaceholder": "Kolléga, szomszéd, unokatestvér…",
+        "list": "Lista",
+        "save": "Mentés",
+        "remove": "Eltávolítás a listáról",
+        "removeTitle": "Eltávolítod: {name}?",
+        "removeText": "A lelkigyakorlataidban többé nem imádkozol ezért a személyért."
+      },
+      "addShort": "Hozzáadás"
+    },
+    "importunity": {
+      "title": "Kitartó könyörgés témái",
+      "newTopic": "Új téma",
+      "intro": "Olyan téma, amelyet fáradhatatlanul az Úr elé viszel, amíg meg nem jön a válasz. Tűzz ki egy számot a kijelentésekre, és hívd meg testvéreidet, hogy imádkozzanak veled.",
+      "invitedBy": "{name} imádkozásra hív",
+      "join": "Veletek imádkozom",
+      "decline": "Most nem",
+      "joined": "Mostantól ezért a témáért imádkozol.",
+      "progress": "{total} / {goal}",
+      "total(plural, param=n)": {
+        "one": "{count} kijelentés",
+        "other": "{count} kijelentés"
+      },
+      "reached": "Cél elérve!",
+      "closed": "Lezárva",
+      "participants(plural, param=n)": {
+        "one": "{n} imádkozik",
+        "other": "{n} imádkozik"
+      },
+      "mine": "Te: {n}",
+      "tapHint": "Koppints minden kijelentésnél",
+      "addMany": "Kézi megadás",
+      "addManyTitle": "Hány kijelentést tettél?",
+      "addManyLabel": "Kijelentéseim",
+      "add": "Hozzáadás",
+      "pending(plural, param=n)": {
+        "one": "{n} küldésre vár",
+        "other": "{n} küldésre vár"
+      },
+      "invite": "Meghívás",
+      "members": "Imádkozók",
+      "waiting(plural, param=n)": {
+        "one": "{n} meghívás vár",
+        "other": "{n} meghívás vár"
+      },
+      "edit": "Szerkesztés",
+      "close": "Téma lezárása",
+      "reopen": "Téma újranyitása",
+      "delete": "Téma törlése",
+      "deleteTitle": "Törlöd ezt a témát?",
+      "deleteText": "Mindenki számára eltűnik, aki veled imádkozik.",
+      "leave": "Kilépés a témából",
+      "leaveTitle": "Kilépsz ebből a témából?",
+      "leaveText": "A kijelentéseid megmaradnak az összesítésben.",
+      "form": {
+        "newTitle": "Új kitartó könyörgés-téma",
+        "editTitle": "Téma szerkesztése",
+        "subject": "Téma",
+        "subjectPlaceholder": "Uram, szabadítsd meg Pált",
+        "description": "Részletek",
+        "descriptionPlaceholder": "Kiért, miért…",
+        "goal": "Cél",
+        "goalHint": "A közösen elérendő kijelentések száma. Hagyd üresen, ha cél nélkül szeretnél számolni.",
+        "goalPlaceholder": "10 000",
+        "create": "Létrehozás",
+        "save": "Mentés"
+      },
+      "inviteSheet": {
+        "title": "Meghívás imádkozásra",
+        "family": "Lelki családom",
+        "familyText(plural, param=n)": {
+          "one": "{name} és tanítványai: {n} személy",
+          "other": "{name} és tanítványai: {n} személy"
+        },
+        "familyMissing": "A lelki családod meghívásához kapcsold össze a tanítványozódat a Lelki vezetőim között.",
+        "byUsername": "Felhasználónévvel",
+        "usernameLabel": "Felhasználónév",
+        "addUsername": "Hozzáadás",
+        "send": "Meghívások elküldése",
+        "sent(plural, param=n)": {
+          "zero": "Őket már meghívták.",
+          "one": "{n} meghívás elküldve",
+          "other": "{n} meghívás elküldve"
+        }
+      },
+      "eyebrow": "Kitartó könyörgés témája",
+      "proclaim": "Kijelentem",
+      "timer": "Imám időzítése",
+      "timeLabel": "Imaidő ehhez a témához",
+      "mineTime": "Te: {n} · {time} ima",
+      "timerNote": "Az idő hozzáadódik a jelentésed „Személyes ima” eleméhez.",
+      "minusOne": "Egy kijelentés levonása",
+      "set": "Mentés"
+    },
+    "free": {
+      "title": "Személyes ima",
+      "text": "Nincs lelkigyakorlat: az idő a „Személyes ima” elembe számít.",
+      "start": "Időzítés",
+      "running": "Személyes ima folyamatban"
+    }
+  },
+  "sending": {
+    "title": "Küldés a vezetőimnek",
+    "moreOff": "Ki",
+    "intro": "A kiválasztott időpontban a CMFI Connect előkészíti a jelentésedet az adott időszakra. Neked csak el kell küldened a lelki vezetőidnek.",
+    "enabled": "Készítse elő nekem rendszeresen",
+    "rhythm": "Gyakoriság",
+    "weekly": "Minden héten",
+    "biweekly": "2 hetente",
+    "monthly": "Minden hónapban",
+    "day": "Nap",
+    "monthlyDay": "Minden hónap 1-jén, az előző hónapról",
+    "time": "Időpont",
+    "recipients": "Címzettek",
+    "noAuthorities": "Előbb add hozzá a lelki vezetőidet.",
+    "addAuthorities": "Vezetőim hozzáadása",
+    "viaWhatsApp": "WhatsAppon",
+    "viaEmail": "E-mailben",
+    "viaBoth": "WhatsAppon vagy e-mailben",
+    "viaShare": "Megosztással",
+    "next": "Következő: {date}",
+    "prepareNow": "Előkészítés most",
+    "history": "Legutóbb elküldve",
+    "notificationTitle": "A jelentésed kész",
+    "notificationBody": "Egy koppintással elküldheted a vezetőidnek.",
+    "channel": "Jelentés küldése",
+    "readyTitle": "A jelentésed kész",
+    "preview": "Üzenet előnézete",
+    "greeting": "Szia {name}!",
+    "whatsApp": "WhatsApp",
+    "email": "E-mail",
+    "sharePdf": "PDF megosztása",
+    "shareText": "Szöveg megosztása",
+    "sent": "Elküldve",
+    "shared": "Megosztva",
+    "noRecipients": "Válaszd ki a címzetteket a beállításokban, vagy oszd meg a PDF-et.",
+    "settings": "Beállítások",
+    "permissionDenied": "Engedélyezd az értesítéseket, hogy a megfelelő időben szóljunk.",
+    "inApp": "Küldés az alkalmazásban",
+    "viaApp": "Az alkalmazásban",
+    "inAppSent": "Elküldve neki az alkalmazásban: {name}",
+    "inAppUnavailable": "{name} egyelőre nem tudja fogadni az alkalmazásban.",
+    "inAppHistory": "Az alkalmazásban elküldve",
+    "replied": "Válaszolt",
+    "seen": "Elolvasta",
+    "formerAuthority": "Korábbi vezető",
+    "theirReply": "„{text}”"
+  },
+  "streak": {
+    "title(plural, param=n)": {
+      "one": "{n} nap egymás után!",
+      "other": "{n} nap egymás után!"
+    },
+    "cardDays(plural, param=n)": {
+      "one": "nap Istennel",
+      "other": "nap Istennel"
+    },
+    "lines": {
+      "week": "Egy egész hét az Úrral, napról napra. Szép munka, folytasd!",
+      "month": "Egy hónap hűség! Amit nap mint nap vetsz, gyümölcsöt terem.",
+      "hundred": "Száz nap Istennel! A kitartásod szép bizonyságtétel.",
+      "year": "Egy egész év Istennel! Dicsőség Neki a hűségedért."
+    },
+    "share": "Megosztás",
+    "close": "Tovább"
+  },
+  "shortcuts": {
+    "today": "Jelentésem kitöltése",
+    "hymns": "Énekek",
+    "retreat": "A pillanat lelkigyakorlata"
+  },
+  "blocking": {
+    "report": "Jelentés",
+    "block": "{name} letiltása",
+    "blockTitle": "Letiltod: {name}?",
+    "blockText": "Többé nem kapsz meghívást tőle: {name}. Ez a meghívás eltűnik.",
+    "blockAction": "Letiltás",
+    "blocked": "{name} többé nem hívhat meg.",
+    "reportTitle": "Meghívás jelentése",
+    "reportText": "Mondd el, mi a baj: a közösség vezetői utánajárnak.",
+    "reasons": {
+      "spam": "Nem kívánt",
+      "offensive": "Megbotránkoztató vagy sértő tartalom",
+      "other": "Egyéb"
+    },
+    "comment": "Megjegyzés",
+    "commentHint": "Amit a vezetőknek tudniuk kell",
+    "send": "Jelentés elküldése",
+    "reported": "Köszönjük, a vezetők utánajárnak.",
+    "listTitle": "Letiltott tagok",
+    "intro": "Az imádkozásra szóló meghívásaik már nem jutnak el hozzád.",
+    "empty": "Nem tiltottál le senkit.",
+    "unblock": "Letiltás feloldása",
+    "unblocked": "{name} újra meghívhat."
+  },
+  "verses": {
+    "title": "A nap igéje",
+    "share": "Ige megosztása",
+    "shareImage": "Kép megosztása",
+    "shareText": "Szöveg megosztása",
+    "background": "Háttér",
+    "photos": "Képek",
+    "colors": "Színek",
+    "photoN": "{n}. kép",
+    "colorN": "{n}. szín",
+    "ownPhoto": "A te fotód",
+    "youversionImages": "YouVersion-képek",
+    "youversionImage": "YouVersion-kép",
+    "youversionImageN": "YouVersion-kép {n}",
+    "style": "Stílus",
+    "styleQuote": "Idézet",
+    "styleCard": "Kártya"
+  },
+  "bibleStudy": {
+    "study": "Tanulmányozás",
+    "studyOf": "Tanulmányozás · {passage}",
+    "dictionary": "Szótár",
+    "original": "Görög és héber",
+    "dictionaryTitle": "Bibliai szótár",
+    "dictionaryHint": "Személy, hely, szó…",
+    "dictionaryTip": "Keress a Biblia egy személyére, helyére vagy szavára: Ábrahám, Jeruzsálem, kegyelem…",
+    "dictionaryNone": "Nincs találat a szótárban erre: „{query}”.",
+    "dictionaryOf": "Bibliai szótár: „{word}”",
+    "noEntries": "A szótárban nincs szócikk ezekről az igékről.",
+    "inEnglish": "A szócikkek egyelőre angolul vannak.",
+    "dictionarySource": "Easton's Bible Dictionary (1897, közkincs), a Theographic Bible Metadata révén (CC BY-SA 4.0)",
+    "hebrew": "Héber",
+    "greek": "Görög",
+    "verseIn": "{n}. vers · {language}",
+    "noOriginal": "Ehhez a vershez nincs eredeti szöveg.",
+    "tapWord": "Koppints egy szóra a jelentéséért.",
+    "glossesInEnglish": "A szó szerinti fordítás és a meghatározások angolul vannak.",
+    "originalSource": "Eredeti szöveg és elemzés: Berean Interlinear Bible (közkincs)",
+    "strong": "Strong {number}",
+    "lexiconMissing": "A szótárban nincs szócikk erről a szóról.",
+    "lexiconSource": "Szótár: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)"
+  },
+  "bible": {
+    "title": "Biblia",
+    "books": "Könyvek",
+    "oldTestament": "Ószövetség",
+    "newTestament": "Újszövetség",
+    "chapters(plural, param=n)": {
+      "one": "{n} fejezet",
+      "other": "{n} fejezet"
+    },
+    "chapter": "{n}. fejezet",
+    "version": "Fordítás",
+    "versions": "Bibliafordítás",
+    "search": "Keresés a Bibliában",
+    "searchHint": "Egy szó vagy „János 3,16”",
+    "searchTip": "Keress egy szót („szeretet”), vagy ugorj közvetlenül egy igeszakaszra („Zsoltárok 23”, „János 3,16”).",
+    "searchNone": "Egy vers sem tartalmazza ezeket a szavakat.",
+    "searchCount(plural, param=n)": {
+      "one": "{n} vers",
+      "other": "{n} vers"
+    },
+    "searchLimit": "Az első {n} vers",
+    "searchNeedsDownload": "Ha az egész Bibliában szavakra szeretnél keresni, töltsd le. Igehelyet már most beírhatsz: „János 3,16”.",
+    "searchThemes": "Ebben a témában",
+    "searchWords": "Ezekkel a szavakkal",
+    "searchThemesAll": "Összes megtekintése",
+    "open": "{reference} megnyitása",
+    "previous": "Előző fejezet",
+    "next": "Következő fejezet",
+    "markRead": "Elolvastam ezt a fejezetet",
+    "markedRead": "Ma elolvasva",
+    "markReadHint": "1 fejezetet ad a jelentésed „Bibliaolvasás” eleméhez.",
+    "addedToReport(plural, param=n)": {
+      "one": "Jelentés: {n} fejezet elolvasva ma",
+      "other": "Jelentés: {n} fejezet elolvasva ma"
+    },
+    "removedFromReport": "Eltávolítva a jelentésedből",
+    "noReadingItem": "A jelentésedben nincs „Bibliaolvasás” elem.",
+    "download": "Biblia letöltése",
+    "downloadHelp": "Kb. {size} MB, hálózat nélküli olvasáshoz és kereséshez.",
+    "downloading": "Letöltés… {percent}%",
+    "downloaded": "A telefonodon",
+    "downloadDone": "{version} a telefonodon van",
+    "removeDownload": "Eltávolítás a telefonról",
+    "removeDownloadTitle": "Eltávolítod a(z) {version} fordítást a telefonodról?",
+    "removeDownloadText": "A már elolvasott fejezetek offline is elérhetők maradnak.",
+    "offline": "Ez a fejezet még nincs a telefonodon. Kapcsolódj újra az internethez, vagy töltsd le ezt a Bibliát, hogy hálózat nélkül olvashasd.",
+    "notInVersion": "Ez az igeszakasz nincs ebben a fordításban.",
+    "marks": "Verseim",
+    "favorites": "Mentett",
+    "highlights": "Kiemelt",
+    "noFavorites": "Koppints egy versre, majd a „Mentés a Verseimbe” gombra, hogy itt megtaláld.",
+    "noHighlights": "Koppints egy versre, majd egy színre a kiemeléshez.",
+    "tapHint": "Koppints egy versre a kiemeléshez, mentéshez, másoláshoz vagy megosztáshoz.",
+    "highlight": "Kiemelés ({color})",
+    "colors": {
+      "yellow": "sárga",
+      "green": "zöld",
+      "blue": "kék",
+      "pink": "rózsaszín"
+    },
+    "removeHighlight": "Szín eltávolítása",
+    "addFavorite": "Mentés a Verseimbe",
+    "removeFavorite": "Eltávolítás a Verseimből",
+    "favoriteAdded": "Elmentve a Verseidbe",
+    "favoriteRemoved": "Eltávolítva a Verseidből",
+    "copy": "Másolás",
+    "copied": "Kimásolva",
+    "share": "Megosztás",
+    "closeSelection": "Kijelölés bezárása",
+    "markChapter": "Könyvjelző erre a fejezetre",
+    "unmarkChapter": "Könyvjelző eltávolítása",
+    "bookmarkSet": "Könyvjelző elhelyezve: {place}",
+    "bookmarkRemoved": "Könyvjelző eltávolítva",
+    "bookmark": "Könyvjelző",
+    "backToBookmark": "Vissza ide: {place}",
+    "display": "Megjelenítés",
+    "jesusInRed": "Jézus szavai pirossal",
+    "jesusInRedHelp": "Azokban a fordításokban, amelyek jelölik",
+    "remove": "Eltávolítás",
+    "readInBible": "Olvasás a Bibliában",
+    "concordance": "Konkordancia",
+    "concordanceOf": "A(z) „{word}” konkordanciája",
+    "concordanceHint": "Egy szó a Bibliából",
+    "concordanceTip": "Írj be egy szót: a konkordancia könyvenként megmutatja minden verset, ahol előfordul.",
+    "concordanceNeedsDownload": "A konkordancia az egész Bibliát átnézi: előbb töltsd le.",
+    "concordanceNone": "Ez a szó nincs ebben a Bibliában.",
+    "exactWord": "Pontosan ez a szó",
+    "startsWith": "Ezzel kezdődik…",
+    "occurrences(plural, param=n)": {
+      "one": "előfordulás",
+      "other": "előfordulás"
+    },
+    "inVerses(plural, param=n)": {
+      "one": "{n} versben",
+      "other": "{n} versben"
+    },
+    "spread": "Hol fordul elő ez a szó",
+    "forms": "Talált alakok",
+    "bookCount": "{book}: {n}",
+    "allBooks": "Minden könyv",
+    "pickWord": "Válassz egy szót",
+    "pickWordHelp": "A konkordancia megmutatja minden verset, ahol előfordul.",
+    "more": "További lehetőségek",
+    "crossReferences": "Párhuzamos helyek",
+    "crossReferencesOf": "Párhuzamos helyek · {passage}",
+    "noCrossReferences": "Ehhez az igeszakaszhoz nincs párhuzamos hely.",
+    "crossReferencesSource": "Forrás: OpenBible.info (CC-BY)",
+    "readOn": "Olvasás itt: {site} (szerzői jogvédett szöveg)",
+    "listen": {
+      "chapter": "Fejezet meghallgatása",
+      "families": {
+        "pentateuch": "Mózes öt könyve",
+        "historical": "Történeti könyvek",
+        "poetic": "Költői könyvek",
+        "prophets": "Próféták",
+        "gospels": "Evangéliumok",
+        "apostolic": "Apostolok cselekedetei és levelek",
+        "revelation": "Jelenések"
+      },
+      "back15": "15 másodperc vissza",
+      "forward15": "15 másodperc előre",
+      "previousChapter": "Előző fejezet",
+      "nextChapter": "Következő fejezet",
+      "play": "Lejátszás",
+      "pause": "Szünet",
+      "creditHint": "A Trésorsonore weboldalának megnyitása",
+      "progress": "A fejezet előrehaladása",
+      "progressValue": "{position} / {duration}",
+      "minutes": "{m} p {s} mp",
+      "hours": "{h} ó {m} p {s} mp",
+      "cover": "{book} {chapter}",
+      "collapse": "Összecsukás",
+      "more": "További lehetőségek",
+      "share": "Megosztás",
+      "shared": "{reference} · Trésorsonore",
+      "choose": "Válaszd ki a könyvet és a fejezetet",
+      "source": "LSG · Trésorsonore",
+      "sourceVoice": "LSG · Csak hang",
+      "variants": "Felvétel",
+      "variantMain": "Fő változat",
+      "variantVoice": "Csak hang",
+      "read": "Olvasás",
+      "voiceChip": "Trésorsonore",
+      "voiceInfo": "A Trésorsonore hangja a Louis Segond 1910 fordítást olvassa.",
+      "music": "Háttérzene",
+      "noMusic": "Nincs zene",
+      "musicLow": "Halk",
+      "musicMedium": "Közepes",
+      "musicHigh": "Hangos",
+      "previousMusic": "Előző zene",
+      "nextMusic": "Következő zene",
+      "musicLevel": "Zene hangereje",
+      "speedShort": "×{speed}",
+      "speed": "Sebesség ×{speed}",
+      "repeat": "Fejezet ismétlése",
+      "sleepTimer": "Alvásidőzítő",
+      "sleepIn(plural, param=n)": {
+        "one": "{n} perc múlva",
+        "other": "{n} perc múlva"
+      },
+      "sleepAtEnd": "A fejezet végén",
+      "sleepOff": "Mégse",
+      "sleepUntil": "Leáll: {time}",
+      "sleepAfterThis": "A fejezet végén leáll",
+      "offline": "Nincs hálózat",
+      "offlineText": "Ez a fejezet még nincs a telefonodon.",
+      "phoneVoice": "Hallgatás a telefon hangjával",
+      "fromStart": "A Trésorsonore az elejétől olvassa a fejezetet.",
+      "fromChapter": "Fejezet meghallgatása",
+      "stopMusic": "Zene leállítása",
+      "open": "Lejátszó megnyitása",
+      "pill": "Hallgatás és fejezetek",
+      "titleShort": "{place} · {version}",
+      "downloadBook": "Könyv letöltése",
+      "downloadAsk": "Letöltöd: {book} ({size})?",
+      "downloadText": "Hálózat nélküli hallgatáshoz. A Beállítások › Tárhely menüben eltávolíthatod.",
+      "download": "Letöltés",
+      "downloading": "Könyv letöltése · {percent}",
+      "cancelDownload": "Letöltés megszakítása",
+      "downloaded": "{book} a telefonodon van.",
+      "downloadStopped": "A letöltés leállt. A kész fejezetek a telefonodon maradnak; folytathatod.",
+      "sizeMb": "{n} MB",
+      "storage": {
+        "title": "Letöltött hangoskönyv-Biblia",
+        "empty": "Nincs letöltött könyv",
+        "emptyText": "Tölts le egy könyvet a hallgatás képernyőjéről (⋯), hogy hálózat nélkül hallgathasd.",
+        "total": "Összesen: {size}",
+        "row": "{book} · {size}",
+        "options": "{book} beállításai",
+        "delete": "Törlés",
+        "deleteAsk": "Törlöd: {book}?",
+        "deleteText": "Később újra letöltheted.",
+        "resume": "Folytatás",
+        "partial": "Nincs teljesen letöltve"
+      }
+    },
+    "listeningAt": "{place} · {verse}. vers",
+    "stopListening": "Olvasás leállítása",
+    "note": "Jegyzet",
+    "noteOpen": "Jegyzet megjelenítése",
+    "studyHome": {
+      "title": "Tanulmány",
+      "eyebrow": "Biblia · {version}",
+      "edit": "Szerkesztés",
+      "done": "Kész",
+      "editHint": "Koppints a szemre egy szakasz elrejtéséhez vagy visszahozásához.",
+      "hidden": "Rejtett szakaszok: {n}",
+      "hide": "„{section}” elrejtése",
+      "show": "„{section}” megjelenítése",
+      "back": "Vissza a Tanulmányhoz",
+      "resume": "Folytasd az olvasást",
+      "read": "Olvasás",
+      "listen": "Hallgatás",
+      "library": "Könyvtáram",
+      "highlights": "Kiemelések",
+      "favorites": "Kedvencek",
+      "tags": "Címkék",
+      "toReview": "Átismétlendő",
+      "plan": "Tervem",
+      "planStart": "Bibliaolvasási terv indítása",
+      "planStartText": "A Biblia a te tempódban, minden nap.",
+      "planToday": "Ma: {reading}",
+      "planDone": "A mai olvasás kész",
+      "explore": "Mélyebbre",
+      "search": "Keresés",
+      "searchText": "Igehely vagy szavak",
+      "concordance": "Konkordancia",
+      "concordanceText": "Egy szó az egész Bibliában",
+      "meditation": "Elmélkedés",
+      "meditationText": "A mai ige, átelmélkedve",
+      "versions": "Fordítások",
+      "versionsText": "Válaszd ki a Bibliádat",
+      "offline": "Offline",
+      "offlineText": "Biblia megtartása",
+      "offlineDone": "Ez a Biblia le van töltve",
+      "listenTitle": "A Biblia meghallgatása",
+      "listenChapter": "{place} meghallgatása",
+      "listenText": "A fejezet felolvasva, majd ami utána következik",
+      "memory": "Memorizálás",
+      "memoryDue": "Ma átismétlendő: {n}",
+      "memoryUpToDate": "Minden versed átismételted.",
+      "review": "Átismétlés",
+      "memoryOpen": "Verseim megtekintése"
+    },
+    "v2": {
+      "annotate": "Jegyzetelés",
+      "study": "Tanulmány",
+      "share": "Megosztás",
+      "note": "Jegyzet",
+      "tag": "Címke",
+      "favorite": "Kedvenc",
+      "unfavorite": "Eltávolítás a kedvencek közül",
+      "memorize": "Memorizálás",
+      "copy": "Másolás",
+      "around": "A vers környezete",
+      "compare": "Összehasonlítás",
+      "references": "Hivatkozások",
+      "concordance": "Konkordancia",
+      "image": "Kép",
+      "text": "Szöveg",
+      "link": "Hivatkozás",
+      "listenFrom": "Hallgatás innen",
+      "seeNote": "Jegyzet megtekintése",
+      "seeTags": "Címkék megtekintése",
+      "tabs": "Mit teszel ezekkel a versekkel",
+      "editor": {
+        "title": "Jegyzetem",
+        "hint": "Írd le, mit mond neked ez az igeszakasz…",
+        "saved": "Jegyzet elmentve",
+        "deleted": "Jegyzet törölve",
+        "saveFailed": "A jegyzetet nem sikerült elmenteni. Próbáld újra.",
+        "delete": "Jegyzet törlése",
+        "deleteTitle": "Törlöd ezt a jegyzetet?",
+        "deleteText": "Törlődik a telefonodról.",
+        "draftTitle": "Megtartod a vázlatot?",
+        "saveDraft": "Mentés",
+        "discard": "Kilépés mentés nélkül",
+        "keepWriting": "Írom tovább",
+        "more": "További lehetőségek",
+        "quoteOffline": "Az igeszakasz szövege offline nem érhető el.",
+        "invalidLink": "Ez a hivatkozás nem vezet egyetlen igeszakaszhoz sem.",
+        "deleteFailed": "A jegyzetet nem sikerült törölni. Próbáld újra."
+      },
+      "compareSheet": {
+        "title": "Összehasonlítás · {passage}",
+        "choose": "Fordítások kiválasztása",
+        "chooseTitle": "Összehasonlítandó fordítások",
+        "textOf": "{version} szövege",
+        "download": "Letöltés",
+        "downloadTip": "{version} letöltése",
+        "offline": "Még nincs a telefonodon.",
+        "error": "Ezt a szöveget nem sikerült betölteni.",
+        "retry": "Újra",
+        "none": "Válassz fordításokat az összehasonlításhoz.",
+        "empty": "Ez az igeszakasz nincs ebben a fordításban.",
+        "open": "Olvasás: {version}"
+      },
+      "tags": {
+        "title": "Címkék",
+        "newTag": "Új címke",
+        "add": "Hozzáadás",
+        "empty": "Még nincs címke. Koppints egy versre, majd a Címkére.",
+        "noVerses": "Nincs vers ezzel a címkével.",
+        "rename": "Átnevezés",
+        "renameTitle": "Címke átnevezése",
+        "delete": "Törlés",
+        "deleteTitle": "Törlöd ezt a címkét?",
+        "deleteText": "A versek csak a címkét veszítik el.",
+        "more": "A(z) {name} címke lehetőségei",
+        "mergeTitle": "Összevonod a két címkét?",
+        "mergeText": "A(z) \"{name}\" már létezik. A két címke versei összevonásra kerülnek.",
+        "merge": "Összevonás",
+        "offline": "A szöveg offline nem érhető el"
+      },
+      "aroundPage": {
+        "title": "{passage} környezete",
+        "readWhole": "Az egész fejezet elolvasása",
+        "versions": "Más fordításokban",
+        "noteHintVerse": "Írd le, mit mond neked ez a vers…",
+        "noteHintPassage": "Írd le, mit mond neked ez az igeszakasz…",
+        "tags": "Címkéim",
+        "seeAll(plural, param=n)": {
+          "one": "{n} hivatkozás megtekintése",
+          "other": "Mind a(z) {n} hivatkozás megtekintése"
+        },
+        "review": "Átismétlés",
+        "learn": "Kívülről tanulás"
+      }
+    }
+  },
+  "profilePhoto": {
+    "title": "Profilkép",
+    "add": "Profilkép hozzáadása",
+    "change": "Profilkép cseréje",
+    "seenBy": "A többi tag mindenhol látja, ahol a neved megjelenik.",
+    "camera": "Fotó készítése",
+    "gallery": "Választás a galériából",
+    "remove": "Fotó eltávolítása",
+    "cropTitle": "Fotó körbevágása",
+    "cropHint": "Mozgasd és nagyítsd a fotót az ujjaiddal.",
+    "use": "Ezt a fotót használom",
+    "unreadable": "Ez a kép nem nyitható meg. Válassz másikat.",
+    "saved": "A profilképed elmentve.",
+    "removed": "A profilképed eltávolítva."
+  },
+  "disciples": {
+    "title": "Tanítványaim",
+    "empty": "Még nincs tanítványod",
+    "emptyText": "Amikor egy tag téged választ tanítványozójának vagy lelki vezetőjének, és elfogadod a kérést, itt jelenik meg.",
+    "count(plural, param=n)": {
+      "one": "{n} tanítvány",
+      "other": "{n} tanítvány"
+    },
+    "notShared": "Nem osztja meg a jelentéseit",
+    "roleMaker": "Te vagy a tanítványozója",
+    "roleAuthority": "Te vagy az egyik lelki vezetője",
+    "dayGoals": "Célok {percent} %",
+    "dayItems": "{filled} / {total} elem · {percent} %",
+    "older": "Az előző 30 nap megtekintése",
+    "noReports": "Ebben az időszakban nincs jelentés.",
+    "searchHint": "Név vagy felhasználónév",
+    "noMatch": "Nincs találat erre: „{search}”.",
+    "filter": "Szűrés dátum szerint",
+    "filterPick": "Válassz időszakot",
+    "filterTooLong": "Legfeljebb 92 napot válassz.",
+    "filterClear": "Szűrő törlése",
+    "overdueTitle": "Emlékeztetendő · {n}",
+    "upToDateTitle": "Mindenki naprakész",
+    "upToDate": "Az összes tanítványod a közelmúltban kitöltötte a jelentését.",
+    "daysShort": "{n} nap",
+    "never": "Még nincs jelentés",
+    "since": "{days} óta semmi",
+    "remind": "Emlékeztetés",
+    "reminded": "Emlékeztetve",
+    "remindAll": "Mindenki emlékeztetése",
+    "remindSent": "Elküldött emlékeztetők: {n}",
+    "remindNone": "Ma már emlékeztetted őket.",
+    "showAll": "A másik {n} megtekintése",
+    "showLess": "Kevesebb",
+    "overdueHidden": "{n} tanítvány nem osztja meg a jelentéseit: róluk nem tudunk semmit.",
+    "toSee": "Megnézendő",
+    "lastToday": "A jelentés ma kitöltve",
+    "lastYesterday": "A jelentés tegnap kitöltve",
+    "lastAgo(plural, param=n)": {
+      "one": "Utolsó jelentés {n} napja",
+      "other": "Utolsó jelentés {n} napja"
+    },
+    "presence(plural, param=n)": {
+      "zero": "Az utolsó 14 napból egy sincs kitöltve",
+      "one": "Az utolsó 14 napból {n} nap kitöltve",
+      "other": "Az utolsó 14 napból {n} nap kitöltve"
+    },
+    "threshold": "Jelentés nélkül",
+    "thresholdLabel": "Jelentés nélkül: {days}",
+    "thresholdDays(plural, param=n)": {
+      "one": "{n} nap",
+      "other": "{n} nap"
+    },
+    "monthTitle": "Az utolsó 30 nap",
+    "filledOf30(plural, param=n)": {
+      "zero": "A 30 napból egy sincs kitöltve",
+      "one": "A 30 napból {n} nap kitöltve",
+      "other": "A 30 napból {n} nap kitöltve"
+    },
+    "streakDays(plural, param=n)": {
+      "one": "{n} napos sorozat",
+      "other": "{n} napos sorozat"
+    },
+    "withGoals": "{items} · célok {percent} %",
+    "noReportDay": "{date} · nincs jelentés",
+    "noReportDays(plural, param=n)": {
+      "one": "{n} nap jelentés nélkül",
+      "other": "{n} nap jelentés nélkül"
+    },
+    "finances": {
+      "title": "A hónap pénzügyei",
+      "commitments": "Vállalások: {list}",
+      "budget": "költségvetés",
+      "tithe": "tized",
+      "offering": "adomány",
+      "separator": ", "
+    }
+  },
+  "weekStory": {
+    "title": "A heted Istennel",
+    "range": "{from} – {to}",
+    "intro": "Tekints vissza arra, amit ezen a héten az Úrral éltél át.",
+    "tapHint": "Koppints jobbra a továbblépéshez, balra a visszalépéshez.",
+    "faithfulLead": "Hűséges voltál",
+    "emptyLead": "Új hét vár rád",
+    "days(plural, param=n)": {
+      "one": "{n} nap\na(z) {total} napból",
+      "other": "{n} nap\na(z) {total} napból"
+    },
+    "streak(plural, param=n)": {
+      "one": "{n} nap egymás után",
+      "other": "{n} nap egymás után"
+    },
+    "streakRecord(plural, param=n)": {
+      "one": "{n} nap egymás után: a rekordod!",
+      "other": "{n} nap egymás után: a rekordod!"
+    },
+    "emptyText": "Töltsd ki a jelentésedet minden nap: a következő heted itt íródik meg.",
+    "prayerLead": "Imádkoztál",
+    "retreats(plural, param=n)": {
+      "one": "{n} lelkigyakorlat",
+      "other": "{n} lelkigyakorlat"
+    },
+    "retreatsTime": "15 percesek · {time} az Úrral",
+    "faithfulMoment(plural, param=n)": {
+      "one": "Legkitartóbb időszakod: {moment} ({n} alkalom)",
+      "other": "Legkitartóbb időszakod: {moment} ({n} alkalom)"
+    },
+    "noRetreat": "Ezen a héten nincs lelkigyakorlat",
+    "noRetreatText": "A déli lelkigyakorlat vár rád: 15 perc az Úrral.",
+    "goalsLead": "A céljaid",
+    "goalsReached": "átlagosan teljesítve",
+    "bestDay": "A legjobb napod: {day} · {percent}",
+    "summaryTitle": "A hetem Istennel",
+    "statDays": "nap kitöltve",
+    "statStreak(plural, param=n)": {
+      "one": "nap egymás után",
+      "other": "nap egymás után"
+    },
+    "statRetreats(plural, param=n)": {
+      "one": "lelkigyakorlat",
+      "other": "lelkigyakorlat"
+    },
+    "statGoals": "a céljaidból",
+    "share": "Hetem megosztása",
+    "homeText": "A hűséged, az imádságod és a céljaid ezen a héten.",
+    "open": "Hetem megtekintése",
+    "notificationTitle": "Kész a heted Istennel",
+    "notificationBody": "Tekints vissza a heti hűségedre, és oszd meg.",
+    "channel": "A heted Istennel",
+    "thisWeek": "Ez a hét",
+    "pastWeeks": "Korábbi hetek",
+    "weekOf": "{date} hete",
+    "page": "{current} / {total}"
+  },
+  "yearStory": {
+    "title": "Az éved Istennel",
+    "since": "{date} óta",
+    "intro": "Tekints vissza mindarra, amit ebben az évben az Úrral éltél át.",
+    "tapHint": "Koppints jobbra a továbblépéshez, balra a visszalépéshez.",
+    "page": "{current} / {total}",
+    "faithfulLead": "Hűséges voltál",
+    "days(plural, param=n)": {
+      "one": "{n} nap\na(z) {total} napból",
+      "other": "{n} nap\na(z) {total} napból"
+    },
+    "bestStreak(plural, param=n)": {
+      "one": "Leghosszabb sorozatod: {n} nap",
+      "other": "Leghosszabb sorozatod: {n} nap egymás után"
+    },
+    "faithfulMonth(plural, param=n)": {
+      "one": "Legkitartóbb hónapod: {month} ({n} nap)",
+      "other": "Legkitartóbb hónapod: {month} ({n} nap)"
+    },
+    "prayerLead": "Imádkoztál",
+    "retreats(plural, param=n)": {
+      "one": "{n} lelkigyakorlat",
+      "other": "{n} lelkigyakorlat"
+    },
+    "retreatsTime": "15 percesek · {time} az Úrral",
+    "prayerAlone": "{time} személyes ima",
+    "prayerAloneText": "személyes ima az Úrral",
+    "faithfulMoment(plural, param=n)": {
+      "one": "Legkitartóbb időszakod: {moment} ({n} alkalom)",
+      "other": "Legkitartóbb időszakod: {moment} ({n} alkalom)"
+    },
+    "wordLead": "Olvastad az Igét",
+    "memoryLead": "Szívedbe rejtetted az Igét",
+    "chapters(plural, param=n)": {
+      "one": "{n} fejezet",
+      "other": "{n} fejezet"
+    },
+    "bibleShare": "a Biblia {percent}-a",
+    "wholeBible": "Annyi, mint az egész Biblia!",
+    "versesKnown(plural, param=n)": {
+      "one": "kívülről megtanult vers",
+      "other": "kívülről megtanult vers"
+    },
+    "versesLearning(plural, param=n)": {
+      "one": "tanulás alatt álló vers",
+      "other": "tanulás alatt álló vers"
+    },
+    "fastLead": "Böjtöltél",
+    "fastDays(plural, param=n)": {
+      "one": "{n} nap",
+      "other": "{n} nap"
+    },
+    "fastText": "böjt az Úr előtt",
+    "fullFasts(plural, param=n)": {
+      "one": "nap teljes böjt",
+      "other": "nap teljes böjt"
+    },
+    "partialFasts(plural, param=n)": {
+      "one": "nap részleges böjt",
+      "other": "nap részleges böjt"
+    },
+    "goalsLead": "A céljaid",
+    "goalsReached": "átlagosan teljesítve",
+    "bestMonth": "A legjobb hónapod: {month} · {percent}",
+    "yearWordLead": "Az éved szava",
+    "yearWords": {
+      "faithfulness": "Hűség",
+      "prayer": "Ima",
+      "word": "Az Ige",
+      "consecration": "Odaszánás",
+      "perseverance": "Kitartás",
+      "beginning": "Új kezdet"
+    },
+    "yearWordGoals": "A céljaid {percent}-a elérve",
+    "summaryTitle": "Az évem Istennel",
+    "statDays": "nap kitöltve",
+    "statStreak(plural, param=n)": {
+      "one": "nap egymás után, a rekordod",
+      "other": "nap egymás után, a rekordod"
+    },
+    "statRetreats(plural, param=n)": {
+      "one": "lelkigyakorlat",
+      "other": "lelkigyakorlat"
+    },
+    "statPrayer": "személyes ima",
+    "statChapters(plural, param=n)": {
+      "one": "elolvasott fejezet",
+      "other": "elolvasott fejezet"
+    },
+    "statFasts(plural, param=n)": {
+      "one": "nap böjt",
+      "other": "nap böjt"
+    },
+    "statGoals": "a céljaidból",
+    "emptyText": "Töltsd ki a jelentésedet minden nap: az éved itt íródik meg.",
+    "share": "Évem megosztása",
+    "homeText": "A hűséged, az imádságod, az Ige: tekints vissza mindarra, amit {year}-ben Istennel éltél át.",
+    "open": "Évem megtekintése",
+    "notificationTitle": "Kész az éved Istennel",
+    "notificationBody": "Tekints vissza mindarra, amit {year}-ben az Úrral éltél át, és oszd meg.",
+    "channel": "Az éved Istennel",
+    "moreTitle": "Az évem Istennel",
+    "moreSoFar": "{year} eddig",
+    "moreDone": "Egész {year}"
+  },
+  "seekFirst": {
+    "title": "Keresd először Istent",
+    "verse": "Hanem keressétek először az Isten országát és az ő igazságát, és ezek mind megadatnak néktek.",
+    "verseRef": "Máté 6,33",
+    "intro": "Minden nap a kiválasztott alkalmazások zárva maradnak, amíg el nem mented a napi jelentésedet. Kezdd a napodat Istennel; a többi követi.",
+    "enable": "Bekapcsolom",
+    "apps": "Zárva tartandó alkalmazások",
+    "appsNone": "Nincs kiválasztott alkalmazás",
+    "appCount(plural, param=n)": {
+      "one": "{n} alkalmazás",
+      "other": "{n} alkalmazás"
+    },
+    "categoryCount(plural, param=n)": {
+      "one": "{n} kategória",
+      "other": "{n} kategória"
+    },
+    "siteCount(plural, param=n)": {
+      "one": "{n} oldal",
+      "other": "{n} oldal"
+    },
+    "start": "Zárva ettől",
+    "pauses": "5 perces szünetek",
+    "pausesText": "naponta 3, vészhelyzetre",
+    "pausesLeft(plural, param=n)": {
+      "zero": "Ma nincs több szünet",
+      "one": "Ma még {n} szünet maradt",
+      "other": "Ma még {n} szünet maradt"
+    },
+    "todayOpen": "Ma nyitva vannak az alkalmazásaid: Istent kerested először.",
+    "todayLocked": "Az alkalmazásaid zárva maradnak a mai jelentésig.",
+    "todayBefore": "Az alkalmazásaid {time} órakor bezárulnak, ha a jelentésed még nincs elmentve.",
+    "fillReport": "Jelentésem kitöltése",
+    "denied": "Képernyőidő-hozzáférés nélkül a CMFI Connect nem tud alkalmazásokat zárolni. Engedélyezheted a Beállítások › Képernyőidő menüben.",
+    "noApps": "Válassz legalább egy zárva tartandó alkalmazást.",
+    "unsupported": "Hamarosan ezen a telefonon is.",
+    "moreOn": "{time}-tól a jelentésedig",
+    "moreOff": "Alkalmazások zárolása a jelentésed elkészültéig",
+    "privacy": "A CMFI Connect sosem látja a kiválasztott alkalmazásokat: az iPhone-od megtartja magának.",
+    "shield": {
+      "title": "Keresd először Istent",
+      "subtitle": "A(z) {app} zárva marad a mai jelentésig.",
+      "thisApp": "Ez az alkalmazás",
+      "fill": "Jelentésem kitöltése",
+      "pause": "5 perces szünet ({n}/3)",
+      "notificationTitle": "Keresd először Istent",
+      "notificationBody": "Koppints ide a jelentésed kitöltéséhez.",
+      "serviceBody": "Az alkalmazásaid minden nap zárva vannak a jelentésedig."
+    },
+    "permissionsAndroid": "Az alkalmazásaid zárolásához a CMFI Connectnek két engedélyre van szüksége, amelyeket a megnyíló beállításokban kell bekapcsolnod: „Használati hozzáférés” (hogy tudja, melyik alkalmazás van nyitva) és „Megjelenítés más alkalmazások felett” (hogy megjelenítse a Keresd először Istent képernyőt). Semmi sem hagyja el a telefonodat.",
+    "permissionsContinue": "Tovább",
+    "deniedAndroid": "E két engedély nélkül a CMFI Connect nem tud alkalmazásokat zárolni. Bekapcsolhatod őket a Beállítások › Alkalmazások › Speciális hozzáférés menüben.",
+    "privacyAndroid": "A kiválasztott alkalmazások a telefonodon maradnak: a CMFI Connect sosem küldi el őket."
+  },
+  "documents": {
+    "title": "Dokumentumaink",
+    "subtitle": "Tanítások, szabályzatok, űrlapok…",
+    "moreSubtitle": "A közösség könyvtára",
+    "search": "Dokumentum keresése",
+    "all": "Mind",
+    "empty": "Még nincs dokumentum. A közösség által közzétett dokumentumok itt jelennek meg.",
+    "none": "A keresésnek egy dokumentum sem felel meg.",
+    "sizeKb": "{n} KB",
+    "sizeMb": "{n} MB",
+    "pdf": "PDF",
+    "word": "Word",
+    "open": "Dokumentum megnyitása",
+    "download": "Letöltés",
+    "share": "Megosztás",
+    "count(plural, param=n)": {
+      "one": "{n} dokumentum",
+      "other": "{n} dokumentum"
+    },
+    "more": "Több megjelenítése",
+    "admin": {
+      "title": "Dokumentumok kezelése",
+      "manage": "Dokumentumok kezelése",
+      "create": "Új dokumentum",
+      "edit": "Dokumentum szerkesztése",
+      "empty": "Még nincs dokumentum. Koppints az „Új dokumentum” gombra egy közzétételhez.",
+      "file": "Fájl",
+      "pickFile": "Válassz egy PDF- vagy Word-fájlt",
+      "fileHint": "A Fájlokból vagy a telefonodról · legfeljebb 10 MB",
+      "replace": "Csere",
+      "uploading": "Fájl küldése…",
+      "tooLarge": "Ez a fájl túl nagy (legfeljebb 10 MB).",
+      "fileRequired": "Válaszd ki a dokumentum fájlját.",
+      "general": "A dokumentum",
+      "titleField": "Cím",
+      "titleHint": "Pl.: Belső szabályzat",
+      "titleRequired": "Adj címet a dokumentumnak.",
+      "description": "Leírás (nem kötelező)",
+      "category": "Kategória",
+      "noCategory": "Nincs",
+      "newCategory": "Új kategória",
+      "newCategoryHint": "A kategória neve",
+      "visibility": "Közzététel",
+      "published": "Közzététel most",
+      "publishedHint": "A tagok a Dokumentumainkban látják.",
+      "notify": "Tagok értesítése",
+      "notifyHint": "Értesítés az első közzétételkor.",
+      "draft": "Vázlat",
+      "saved": "Dokumentum elmentve",
+      "deleted": "Dokumentum törölve",
+      "delete": "Törlés",
+      "deleteTitle": "Törlöd ezt a dokumentumot?",
+      "deleteText": "Minden tag számára eltűnik. Ez nem vonható vissza."
+    }
+  },
+  "biblePlan": {
+    "title": "Olvasási terv",
+    "duration": "Időtartam",
+    "months3": "3 hónap",
+    "months6": "6 hónap",
+    "year": "1 év",
+    "custom": "Más",
+    "unitMonths(plural, param=n)": {
+      "one": "hónap",
+      "other": "hónap"
+    },
+    "unitYear": "év",
+    "days(plural, param=n)": {
+      "one": "{n} nap",
+      "other": "{n} nap"
+    },
+    "scope": "Amit olvasol",
+    "scopes(map)": {
+      "bible": "Az egész Biblia",
+      "newTestament": "Az Újszövetség",
+      "oldTestament": "Az Ószövetség",
+      "psalmsProverbs": "Zsoltárok és Példabeszédek"
+    },
+    "chaptersShort(plural, param=n)": {
+      "one": "{n} fej.",
+      "other": "{n} fej."
+    },
+    "oldTestament": "Ószövetség",
+    "newTestament": "Újszövetség",
+    "order": "Sorrend",
+    "orders(map)": {
+      "canonical": "Könyvről könyvre",
+      "parallel": "Ó- + Újszövetség naponta"
+    },
+    "reminder": "Napi emlékeztető",
+    "reminderAt": "Emlékeztető ideje",
+    "summary": "{chapters} fejezet {days} nap alatt, naponta kb. {perDay}",
+    "chapterCount(plural, param=n)": {
+      "one": "{n} fejezet",
+      "other": "{n} fejezet"
+    },
+    "inDays": "{days} alatt",
+    "perDayAbout": "naponta kb. {perDay}",
+    "customDays": "Napok száma",
+    "customDaysHint": "1-től 730 napig",
+    "endsOn": "Vége: {date}",
+    "startsOn": "A terv kezdete: {date}.",
+    "start": "Terv indítása",
+    "dayOf": "{day}. nap a {total}-ból",
+    "today": "A mai olvasás",
+    "todayDone": "A mai olvasás kész. Szép munka!",
+    "read": "Olvasás",
+    "behind(plural, param=n)": {
+      "one": "{n} napos lemaradás",
+      "other": "{n} napos lemaradás"
+    },
+    "catchUp": "Koppints ide a pótolandó fejezetek megtekintéséhez.",
+    "catchUpShort": "pótolandó",
+    "chaptersRead": "{read} / {total} fejezet",
+    "late": "Késik",
+    "upcoming": "Következők",
+    "dayNumber": "{n}. nap",
+    "finished": "A terv befejezve! Mindent elolvastál.",
+    "stop": "Terv leállítása",
+    "stopTitle": "Leállítod ezt a tervet?",
+    "stopText": "A tervben elért haladásod törlődik. A jelentéseidben beszámított fejezetek megmaradnak.",
+    "reminderTitle": "A mai olvasás",
+    "reminderChannel": "Olvasási terv",
+    "homeTitle": "A mai olvasás",
+    "check": "{chapter} megjelölése elolvasottként",
+    "uncheck": "{chapter}: elolvasva",
+    "listen": "A mai olvasás meghallgatása"
+  },
+  "teachings": {
+    "title": "Tanítások",
+    "subtitle": "Hallgasd az Igét bárhol",
+    "search": "Üzenet, előadó keresése…",
+    "all": "Mind",
+    "downloadedChip": "Letöltve",
+    "count(plural, param=n)": {
+      "one": "{n} üzenet",
+      "other": "{n} üzenet"
+    },
+    "empty": "Még nincs tanítás.",
+    "none": "Egy tanítás sem felel meg.",
+    "noneDownloaded": "Nincs letöltött üzenet. Koppints egy üzenet felhőjére, hogy hálózat nélkül hallgathasd.",
+    "more": "Továbbiak megtekintése",
+    "offline": "Nincs hálózat: itt vannak a telefonodon tárolt üzenetek.",
+    "play": "Hallgatás",
+    "pause": "Szünet",
+    "heard": "Meghallgatva",
+    "download": "Letöltés offline hallgatáshoz",
+    "downloaded": "A telefonodon tárolva",
+    "removed": "Eltávolítva a telefonról",
+    "cancelDownload": "Letöltés leállítása",
+    "removeDownload": "Eltávolítás a telefonról",
+    "share": "Megosztás",
+    "back15": "15 másodperc vissza",
+    "forward15": "15 másodperc előre",
+    "speed": "Sebesség: {speed}",
+    "recordedOn": "{date} üzenete",
+    "moreSubtitle": "Hallgatható prédikációk és tanítások",
+    "closePlayer": "Lejátszó bezárása",
+    "downloadPremium": "Letöltés a Premiummal",
+    "filters": "Szűrők",
+    "filtersTitle": "A lista szűkítése",
+    "speakerLabel": "Előadó",
+    "allSpeakers": "Minden előadó",
+    "yearLabel": "Év",
+    "allYears": "Minden év",
+    "editionLabel": "Alkalom",
+    "allEditions": "Minden alkalom",
+    "dayLabel": "Nap",
+    "allDays": "Minden nap",
+    "dayChip(n)": "{n}. nap",
+    "clearFilters": "Mind törlése",
+    "showResults": "Megjelenítés",
+    "dayMessage": "{day}. nap, {n}. üzenet",
+    "minutes": "{n} perc",
+    "hoursMinutes": "{h} ó {m} p",
+    "left": "{time} van hátra",
+    "fresh": "Új",
+    "nowPlaying": "Lejátszás",
+    "resume": "Folytatás",
+    "editions": "Alkalmak",
+    "allOfCategory": "Minden üzenet",
+    "backToShelves": "Vissza a(z) {name} szakaszaihoz",
+    "shelvesCount(plural, param=n)": {
+      "one": "{n} rovat",
+      "other": "{n} rovat"
+    },
+    "editionsCount(plural, param=n)": {
+      "one": "{n} alkalom",
+      "other": "{n} alkalom"
+    },
+    "allOfShelves(plural, param=n)": {
+      "one": "{name} üzenetének megtekintése",
+      "other": "{name} mind a(z) {n} üzenetének megtekintése"
+    },
+    "outsideEdition(plural, param=n)": {
+      "one": "Még 1 üzenet, ezen az alkalmon kívül",
+      "other": "Még {n} üzenet, ezen az alkalmon kívül"
+    },
+    "batchDownload(plural, param=n)": {
+      "one": "Üzenet letöltése",
+      "other": "A(z) {n} üzenet letöltése"
+    },
+    "batchRest(plural, param=n)": {
+      "one": "A hiányzó üzenet letöltése",
+      "other": "A(z) {n} hiányzó üzenet letöltése"
+    },
+    "batchTitle": "Megtartod a telefonodon?",
+    "batchText(plural, param=n)": {
+      "one": "1 üzenet, {size}, hálózat nélküli hallgatáshoz. Wi-Fin jobb.",
+      "other": "{n} üzenet, {size}, hálózat nélküli hallgatáshoz. Wi-Fin jobb: egymás után töltődnek le."
+    },
+    "batchConfirm": "Letöltés",
+    "batchProgress(plural, param=total)": {
+      "one": "Letöltés: {done} / {total}",
+      "other": "Letöltés: {done} / {total}"
+    },
+    "batchStop": "Leállítás",
+    "batchKept(plural, param=n)": {
+      "one": "Ez az üzenet a telefonodon van",
+      "other": "A(z) {n} üzenet a telefonodon van"
+    },
+    "batchRemove": "Eltávolítás",
+    "batchShort": "Letöltés",
+    "batchShortProgress": "{done} / {total}",
+    "batchOffline": "Offline",
+    "batchBusy": "Egy másik letöltés folyamatban van",
+    "batchRemoveTitle": "Eltávolítod ezeket az üzeneteket a telefonodról?",
+    "batchRemoveText(plural, param=n)": {
+      "one": "Hálózat nélkül már nem játszható le. Újra letöltheted.",
+      "other": "A(z) {n} üzenet hálózat nélkül már nem játszható le. Újra letöltheted őket."
+    },
+    "sizeMb": "{n} MB",
+    "sizeGb": "{n} GB",
+    "daysCount(plural, param=n)": {
+      "one": "{n} nap",
+      "other": "{n} nap"
+    },
+    "andOthers(plural, param=n)": {
+      "one": "{name} és még 1",
+      "other": "{name} és még {n}"
+    },
+    "showCount(plural, param=n)": {
+      "one": "{n} üzenet megjelenítése",
+      "other": "{n} üzenet megjelenítése"
+    },
+    "searchOpen": "Keresés",
+    "searchClose": "Keresés bezárása",
+    "dayAll": "Mind",
+    "previousMessage": "Előző üzenet",
+    "nextMessage": "Következő üzenet",
+    "upNext": "Következő",
+    "continuous": "Folyamatos lejátszás",
+    "sleepTimer": "Alvásidőzítő",
+    "sleepIn": "{n} perc múlva",
+    "sleepInHour": "1 óra múlva",
+    "sleepAtEnd": "Az üzenet végén",
+    "sleepOff": "Időzítő kikapcsolása",
+    "sleepUntil": "Leáll: {time}",
+    "sleepAfterThis": "Az üzenet végén leáll",
+    "nextUnavailable": "Hálózat nélkül a következő nem érhető el."
+  },
+  "meditation": {
+    "title": "A mai elmélkedés",
+    "history": "Elmélkedéseim",
+    "questions": [
+      "Mit mond ez a szöveg Istenről?",
+      "Ígéret, parancs, elhagyandó bűn?",
+      "Amit megtartok mára"
+    ],
+    "answerHint": "A válaszod (nem kötelező)",
+    "finish": "Elmélkedésem befejezése",
+    "done": "Elmélkedés kész · {time}",
+    "doneShort": "Kész",
+    "undo": "Visszavonás",
+    "counted": "Hozzáadva a jelentésedhez",
+    "kept": "Elmélkedés megtartva",
+    "undone": "Eltávolítva a jelentésedből",
+    "empty": "Az elmélkedéseid itt jelennek meg.",
+    "openInBible": "Megnyitás a Bibliában"
+  },
+  "memorize": {
+    "title": "Memorizálás",
+    "subtitle": "Rejtsd el az Igét a szívedben",
+    "toReview": "Átismétlendő",
+    "learning": "Tanulás alatt",
+    "known": "Megtanult",
+    "reviewCount(plural, param=n)": {
+      "one": "{n} vers átismétlése",
+      "other": "{n} vers átismétlése"
+    },
+    "nothingDue": "Ma nincs mit átismételni.",
+    "nextOn": "Következő átismétlés: {date}.",
+    "tomorrow": "holnap",
+    "reminder": "Átismétlés-emlékeztető",
+    "reminderAt": "Emlékeztető ideje",
+    "myVerses": "Verseim",
+    "howToAdd": "Hozzáadáshoz: a Bibliában koppints egy versre, majd az agyra az eszköztáron.",
+    "empty": "Még nincs memorizálandó vers.",
+    "openBible": "Biblia megnyitása",
+    "late": "Késik",
+    "today": "Ma",
+    "dueIn(plural, param=n)": {
+      "one": "{n} nap múlva",
+      "other": "{n} nap múlva"
+    },
+    "stages(map)": {
+      "fresh": "Új",
+      "learning": "Tanulás alatt",
+      "known": "Megtanult"
+    },
+    "stats": "{stage} · {lapses} alkalommal elfelejtve",
+    "reviewNow": "Átismétlés most",
+    "remove": "Eltávolítás",
+    "removeTitle": "Eltávolítod ezt a verset?",
+    "removeText": "A haladása törlődik.",
+    "removed": "Vers eltávolítva",
+    "progress": "{done} / {total}",
+    "show": "Vers megjelenítése",
+    "hints(map)": {
+      "full": "Szöveg",
+      "gaps": "Hiányok",
+      "initials": "Kezdőbetűk",
+      "none": "Nincs"
+    },
+    "recite": "Mondd el a verset, aztán ellenőrizd.",
+    "grades(map)": {
+      "again": "Újra",
+      "hard": "Nehéz",
+      "good": "Jó",
+      "easy": "Könnyű"
+    },
+    "now": "Azonnal",
+    "later(plural, param=n)": {
+      "one": "{n} nap",
+      "other": "{n} nap"
+    },
+    "doneTitle": "Az átismétlések kész!",
+    "doneText(plural, param=n)": {
+      "one": "{n} verset ismételtél át. Lakozzék benned az Ige!",
+      "other": "{n} verset ismételtél át. Lakozzék benned az Ige!"
+    },
+    "back": "Vissza",
+    "reminderTitle": "Átismétlendő verseid",
+    "reminderBody(plural, param=n)": {
+      "one": "{n} vers vár rád ma.",
+      "other": "{n} vers vár rád ma."
+    },
+    "reminderChannel": "Memorizálás",
+    "homeTitle": "Átismétlendő versek",
+    "homeText(plural, param=n)": {
+      "one": "{n} vers vár",
+      "other": "{n} vers vár"
+    },
+    "menu": "Versek memorizálása",
+    "memorize": "Memorizálás",
+    "added": "Hozzáadva a memorizálandó verseidhez",
+    "already": "Ez az igeszakasz már a verseid között van"
+  },
+  "souls": {
+    "title": "Lelkek gondozása",
+    "subtitle": "„A lelkek nyerője bölcs.” Példabeszédek 11,30",
+    "search": "Személy keresése…",
+    "people": "Emberek",
+    "received": "Befogadta Jézust",
+    "toContact": "Felkeresendő",
+    "all": "Mind",
+    "stages(map)": {
+      "met": "Megismerkedtünk",
+      "interested": "Érdeklődik",
+      "received": "Befogadta Jézust",
+      "followUp": "Megerősítés alatt",
+      "church": "Jár gyülekezetbe",
+      "baptized": "Megkeresztelkedett"
+    },
+    "contactSection": "Újra felkeresendő",
+    "everyone": "Mindenki",
+    "contactToday": "Mai felkeresés",
+    "contactLate(plural, param=n)": {
+      "one": "{n} napos késés",
+      "other": "{n} napos késés"
+    },
+    "contactOn": "Következő felkeresés: {date}",
+    "empty": "Jegyezd ide azokat, akikkel megosztod az evangéliumot: imádkozz értük, és kísérd el őket a gyülekezetbe.",
+    "none": "Senki sem felel meg.",
+    "add": "Hozzáadás",
+    "addTitle": "Új személy",
+    "editTitle": "Szerkesztés",
+    "name": "Név",
+    "nameRequired": "Írd be a nevét.",
+    "phone": "Telefon",
+    "place": "Hol találkoztatok",
+    "metOn": "Találkozás ideje",
+    "stage": "Hol tart ez a személy?",
+    "firstNote": "Jegyzet (nem kötelező)",
+    "noteHint": "Mi hangzott el, imakérések…",
+    "save": "Mentés",
+    "saved": "Elmentve",
+    "call": "Hívás",
+    "whatsApp": "WhatsApp",
+    "sms": "SMS",
+    "edit": "Szerkesztés",
+    "delete": "Törlés",
+    "deleteTitle": "Törlöd: {name}?",
+    "deleteText": "A jegyzetei törlődnek.",
+    "deleted": "Törölve",
+    "nextContact": "Következő felkeresés",
+    "plan": "Emlékeztető tervezése",
+    "change": "Dátum módosítása",
+    "clear": "Emlékeztető eltávolítása",
+    "noContact": "Nincs tervezett emlékeztető",
+    "metAt": "Találkozás: {date}",
+    "notes": "Jegyzetek",
+    "addNote": "Jegyzet hozzáadása",
+    "noNotes": "Még nincs jegyzet.",
+    "deleteNote": "Jegyzet törlése",
+    "export": "Exportálás (táblázat)",
+    "csv": {
+      "name": "Név",
+      "phone": "Telefon",
+      "place": "Hely",
+      "metOn": "Találkozás ideje",
+      "stage": "Szakasz",
+      "next": "Következő felkeresés",
+      "notes": "Jegyzetek"
+    },
+    "lock": "Zárolás: {method}",
+    "lockedTitle": "A lelkek gondozása zárolva van",
+    "unlock": "Feloldás",
+    "unlockReason": "A lelkek gondozásának megnyitása",
+    "privacy": "Ezeket az adatokat a fiókodban őrizzük, csak neked: senki más nem látja, még a lelki vezetőid sem.",
+    "reminderTitle": "Lelkek gondozása",
+    "reminderBody(plural, param=n)": {
+      "one": "{n} személyt kell ma felkeresni.",
+      "other": "{n} személyt kell ma felkeresni."
+    },
+    "reminderChannel": "Lelkek gondozása",
+    "moreSubtitle": "Akikkel megosztod az evangéliumot",
+    "prayToday": "Ma imádkozz érte",
+    "prayerReminder": "Emlékeztess minden reggel",
+    "prayerReminderAt": "Imaemlékeztető ideje",
+    "prayerTitle": "Imádkozz egy lelkért",
+    "prayerBody": "Szánj egy pillanatot a mai személyért való imára.",
+    "prayerChannel": "Ima a lelkekért"
+  },
+  "finances": {
+    "reminderTitle": "Pénzügyi áttekintésed",
+    "reminderBody": "Véget ér a hónap: szánj rá két percet, hogy Isten előtt áttekintsd.",
+    "reminderChannel": "Havi pénzügyi áttekintés",
+    "title": "Pénzügyeim",
+    "moreSubtitle": "Tized, költségvetés, megtakarítás és adósságok",
+    "stepOf": "{n}. lépés / {total}",
+    "next": "Tovább",
+    "commit": "Vállalom",
+    "committed": "A vállalásaid el vannak mentve. Isten erősítsen meg!",
+    "stepGive": "Adni Istennek",
+    "giveIntro": "Visszaadom Istennek, ami az Övé, minden jövedelmemből.",
+    "tithe": "Tizedet adok",
+    "titheHint": "Minden jövedelmem 10%-a",
+    "offering": "Adományt is adok",
+    "offeringHint": "A tizeden felül, ahogy Isten a szívemre helyezi",
+    "verseGive": "„Hozzátok be a tizedet mind az én tárházamba… És próbáljatok meg engem ebben, azt mondja a Seregeknek Ura.”",
+    "verseGiveRef": "Malakiás 3:10",
+    "stepSave": "Megtakarítás",
+    "saveIntro": "Minden jövedelmem egy részét félreteszem.",
+    "hasSavings": "Már van megtakarításom",
+    "savingsStart": "Ma megtakarított összeg",
+    "savingsTarget": "Jövedelmem megtakarítandó része",
+    "noTarget": "Még nem",
+    "verseSave": "„Kívánatos kincs és olaj van a bölcsnek lakásában; a bolond ember pedig elnyeli azt.”",
+    "verseSaveRef": "Példabeszédek 21:20",
+    "stepDebts": "Adósságok",
+    "debtsIntro": "Kijövök az adósságból, egyiket a másik után, a legkisebbel kezdve.",
+    "inDebt": "Jelenleg vannak adósságaim",
+    "verseDebts": "„Senkinek semmivel ne tartozzatok, hanem csak azzal, hogy egymást szeressétek.”",
+    "verseDebtsRef": "Róma 13:8",
+    "stepBudget": "Költségvetés és pénznem",
+    "budgetIntro": "Minden hónapban megtervezem, mit fogok költeni, borítékról borítékra.",
+    "budget": "Minden hónapban költségvetést készítek",
+    "currency": "Pénznem",
+    "currencyHint": "Az első összegek rögzítése után már nem módosítható.",
+    "invalidAmount": "Adj meg egy érvényes összeget.",
+    "envelopes": {
+      "housing": "Lakhatás",
+      "food": "Élelem",
+      "transport": "Közlekedés",
+      "health": "Egészség",
+      "family": "Család",
+      "education": "Oktatás",
+      "other": "Egyéb",
+      "utilities": "Számlák",
+      "leisure": "Kikapcsolódás"
+    },
+    "percent": "{n}%",
+    "income": "Jövedelem",
+    "titheDue": "E havi esedékes tized",
+    "titheAhead": "Tized: előre megadva",
+    "titheGiven": "Megadott tized",
+    "offeringGiven": "Adomány",
+    "faithful": "Hűséges a tizedben",
+    "left": "{amount} maradt",
+    "over": "Túllépés: {amount}",
+    "plannedTitle": "Tervezett: „{name}”",
+    "plannedLabel": "E hónapra tervezett összeg",
+    "addEnvelope": "Boríték hozzáadása",
+    "envelopeName": "Boríték neve",
+    "savingsTitle": "Megtakarítás",
+    "savedThisMonth": "A jövedelmed {percent}-a ebben a hónapban",
+    "savingsGoal": "Cél: {percent}",
+    "savingsBalance": "Összes megtakarítás",
+    "entriesTitle": "Tételek",
+    "noEntries": "Ebben a hónapban nincs tétel. Koppints a + gombra jövedelem, tized vagy kiadás rögzítéséhez.",
+    "addEntry": "Tétel rögzítése",
+    "editEntry": "Tétel szerkesztése",
+    "amount": "Összeg",
+    "day": "Nap",
+    "envelope": "Boríték",
+    "note": "Megjegyzés (nem kötelező)",
+    "deleteEntry": "Törlés",
+    "deleteConfirm": "Törlöd ezt a tételt?",
+    "deleted": "Tétel törölve",
+    "added": "Rögzítve!",
+    "hide": "Összegek elrejtése",
+    "show": "Összegek megjelenítése",
+    "lock": "Zárolás: {method}",
+    "lockedTitle": "A pénzügyeid zárolva vannak",
+    "unlock": "Feloldás",
+    "unlockReason": "Pénzügyeid megnyitása",
+    "reminder": "Hó végi áttekintés emlékeztető",
+    "commitments": "Vállalásaim",
+    "previousMonth": "Előző hónap",
+    "nextMonth": "Következő hónap",
+    "noEnvelope": "Előbb adj hozzá egy borítékot.",
+    "kinds": {
+      "income": "Jövedelem",
+      "tithe": "Tized",
+      "offering": "Adomány",
+      "expense": "Kiadás",
+      "saving": "Megtakarítás",
+      "withdrawal": "Kivét"
+    },
+    "debtsTitle": "Adósságok",
+    "debtsLeft": "Még visszafizetendő",
+    "nextDebt": "Következő visszafizetendő: {name}",
+    "noDebts": "Nincs rögzített adósság. Isten tartson meg szabadnak!",
+    "addDebt": "Adósság hozzáadása",
+    "editDebt": "Adósság szerkesztése",
+    "creditor": "Kinek",
+    "debtAmount": "Kölcsönvett összeg",
+    "startedOn": "Mióta",
+    "dueOn": "Visszafizetés határideje",
+    "noDueOn": "Nincs dátum",
+    "debtNote": "Megjegyzés (nem kötelező)",
+    "deleteDebt": "Adósság törlése",
+    "deleteDebtConfirm": "Törlöd ezt az adósságot és a törlesztéseit?",
+    "debtSaved": "Adósság elmentve",
+    "pay": "Törlesztés rögzítése",
+    "payTitle": "Törlesztés neki: {name}",
+    "payLabel": "Visszafizetett összeg",
+    "paid": "{paid} visszafizetve ebből: {amount}",
+    "debtLeft": "{amount} maradt",
+    "dueBy": "Határidő: {date}",
+    "closedDebts": "Rendezett ({n})",
+    "debtClosed": "Adósság rendezve! Dicsőség Istennek 🎉",
+    "tooLarge": "Ez több, mint amennyi még visszafizetendő.",
+    "stepsTitle": "6 lépés az adósságból",
+    "stepsDone(plural, param=n)": {
+      "one": "{n} / 6 lépés",
+      "other": "{n} / 6 lépés"
+    },
+    "debtSteps": {
+      "list": "Összes adósságom felsorolása",
+      "pray": "Imádkozni mindegyikért",
+      "repent": "Megtérni abból, ami idáig vezetett",
+      "means": "Imádkozni a visszafizetés eszközeiért",
+      "plan": "Megtervezni a törlesztéseket",
+      "repay": "Egyik adósságot a másik után visszafizetni"
+    },
+    "flowTitle": "Bevétel és kiadás",
+    "flowIn": "Be",
+    "flowOut": "Ki",
+    "flowGiven": "Istennek adva",
+    "flowSpent": "Elköltve",
+    "flowSaved": "Félretéve",
+    "flowBalance": "E hónapban maradt",
+    "flowOver": "Ebben a hónapban több ment ki, mint amennyi bejött.",
+    "flowPlanned": "/ {amount} tervezett",
+    "flowPlanHint": "A terved félretesz összegeket, de semmit sem rögzít: koppints a „Havi tervem” egy sorára, hogy rögzítsd, mit adtál, költöttél vagy tettél félre.",
+    "flowTrend": "Utóbbi hónapok",
+    "flowColumn": "{month}: be {incoming}, ki {outgoing}",
+    "titheDoneTitle": "A teljes tized megadva!",
+    "amen": "Ámen",
+    "report": {
+      "title": "{month} összegzése",
+      "textTitle": "Pénzügyi összegzésem · {month}",
+      "line": "{label}: {value}",
+      "given": "Istennek adva",
+      "faithful": "Hűséges a tizedben",
+      "offering": "Adomány",
+      "savings": "Megtakarítás",
+      "debts": "Adósságok",
+      "budget": "Költségvetés betartva",
+      "yes": "igen",
+      "no": "nem",
+      "noIncome": "nincs jövedelem",
+      "noBudget": "nincs költségvetés",
+      "savedYes": "igen ({percent})",
+      "debtsDown": "csökken",
+      "debtsSame": "ebben a hónapban nem volt törlesztés",
+      "noDebt": "nincs adósság",
+      "income": "Jövedelem",
+      "tithe": "Tized",
+      "saved": "Megtakarítva",
+      "withAmounts": "Összegekkel együtt",
+      "withAmountsHint": "Kikapcsolva csak a százalékok és az igen/nem válaszok kerülnek megosztásra.",
+      "share": "Megosztás",
+      "asImage": "Képként",
+      "asText": "Szövegként",
+      "brand": "CMFI Connect · Pénzügyeim",
+      "closed(plural, param=n)": {
+        "one": "{n} rendezve",
+        "other": "{n} rendezve"
+      }
+    },
+    "seeReport": "Havi összegzés megtekintése",
+    "wisdom": {
+      "title": "Pénzügyi bölcsesség",
+      "intro": "Bevált elvek a Bibliából és nagy szerzőktől, a saját szavainkkal: hűségesen adni, takarékoskodni, kijönni az adósságból és jól gazdálkodni.",
+      "today": "A nap elve",
+      "todayLine": "Ma: {title}",
+      "themes": {
+        "all": "Összes",
+        "heart": "A szív",
+        "give": "Adni",
+        "save": "Takarékoskodni",
+        "spend": "Költeni",
+        "debt": "Adósságok"
+      },
+      "inspiredBy": "Ihlette: {author}",
+      "inApp": "Az alkalmazásban",
+      "source": "Igék: Károli-fordítás",
+      "titles": [
+        "Minden Istené",
+        "Először Isten",
+        "Adj jókedvvel",
+        "Tégy félre rögtön Isten után",
+        "Tartalék a váratlanra",
+        "A kis összegek összeadódnak",
+        "Minden pénzérmének adj feladatot",
+        "Élj a lehetőségeid alatt",
+        "Nincs új adósság",
+        "A hógolyó",
+        "Megelégedés",
+        "Keress, takarékoskodj, adj"
+      ],
+      "texts": [
+        "A pénzed nem a tiéd; te sáfárkodsz vele. Amit keresel, azt Isten bízta rád, és minden kiadás az Ő nevében hozott döntés. Gondosan bánni vele már maga is istentisztelet.",
+        "Azon a napon, amikor megjön a jövedelem, először a tizedet tedd félre, a lakbér előtt, a bevásárlás előtt. Amit először adunk, megmutatja, kiben bízunk; amit a maradékból adunk, az gyakran végül hiányzik.",
+        "Isten inkább a szívet nézi, mint az összeget. R. G. LeTourneau amerikai gyáros végül jövedelme 90%-át adta oda; szívesen mondogatta, hogy Isten lapátja nagyobb, mint az övé. Adj szabadon, ahogy vetni szokás.",
+        "A babiloni leggazdagabb ember első titka: abból, amit keresel, egy résznek nálad kell maradnia. Isten után tégy félre minden jövedelemből egy állandó részt, mielőtt költenél. Ami megmarad, elköltődik; ami félre van téve, gyarapszik.",
+        "Egy meghibásodás, egy betegség, egy temetés: a váratlan mindig eljön. Lépésről lépésre tégy félre egy hónapnyi kiadást, aztán hármat. Ezzel a tartalékkal a váratlan többé nem válik adóssággá.",
+        "„Óvakodj a kis kiadásoktól; egy kis lék is elsüllyeszti a nagy hajót” – írta Benjamin Franklin. Egy kávé minden nap, egy fölösleges előfizetés… és fordítva, egy kis összeg félretéve minden héten. Mindkettő összeadódik.",
+        "Mielőtt elkezdődik a hónap, adj feladatot minden pénzérmének: tized, megtakarítás, lakhatás, élelem… amíg semmi sem marad cél nélkül. A költségvetés nem börtön: előre, tiszta fejjel meghozott döntés.",
+        "A legtöbb jómódú ember egyszerűbben él, mint gondolnánk: kevesebbet költ, mint amennyit keres, hosszú ideig, anélkül hogy le akarna nyűgözni bárkit. Az életmódodat ne mások életmódjához igazítsd, hanem ahhoz, amit kaptál.",
+        "Aki kölcsönt vesz, a kölcsönadónak dolgozik. Kezdd azzal, hogy nem veszel fel új adósságot: se új hitel, se később fizetendő vásárlás. A gödörből nem úgy jutsz ki, hogy mélyebbre ásol.",
+        "Sorold fel az adósságaidat a legkisebbtől a legnagyobbig. Mindegyikre fizesd a minimumot, a többit pedig a legkisebbre. Ha az kifizetve, amit rá fordítottál, add hozzá a következőhöz: a hógolyó nő, és minden győzelem bátorít a következőre.",
+        "A megelégedés nem azt jelenti, hogy mindened megvan, hanem hogy békében vagy azzal, amit Isten ma ad. Jeremiah Burroughs „ritka ékszernek” nevezte: megszabadít a boldogságot ígérő vásárlásoktól, és megvéd az azt elrabló adósságoktól.",
+        "John Wesley három szabályban foglalta össze a pénz használatát: keress, amennyit csak tudsz, becsületesen; takaríts meg, amennyit csak tudsz, pazarlás nélkül; adj, amennyit csak tudsz. A szorgalmas munka táplálja a másik kettőt."
+      ],
+      "practices": [
+        "Rögzíts minden tételt: ez a sáfárod beszámolója.",
+        "Amint rögzítesz egy jövedelmet, megjelenik az esedékes tized: add meg minden más előtt.",
+        "Az adományaidat is rögzítsd: számítanak a havi összegzésben.",
+        "Állítsd be a megtakarítási célodat a „Vállalásaim” alatt, és minden félretett összeget rögzíts „Megtakarításként”.",
+        "Ez a tartalék legyen az első megtakarításod, és csak valódi vészhelyzetben nyúlj hozzá („Kivét”).",
+        "Nézd meg az „Elköltve” sort a „Bevétel és kiadás” alatt: a kis tételek adják a nagy összegeket.",
+        "A hónap elején adj minden borítéknak egy összeget; a következő hónap átveszi őket.",
+        "Tartsd az „E hónapban maradt” értéket nulla felett.",
+        "Az „Adósságok” alatt pipáld ki a 6 lépés elsőjét: „Összes adósságom felsorolása”.",
+        "Az „Adósságok” alatt a legkisebb az első: rögzítsd minden törlesztésedet.",
+        "Egy olyan vásárlás előtt, amely egyik borítékba sem tartozik, várj egy napot és imádkozz.",
+        "Minden hónapban nyisd meg az összegzésedet: adás, takarékosság és költés egy oldalon."
+      ],
+      "verses": [
+        "„Az Úré a föld és annak teljessége; a földkerekség és annak lakosai.”",
+        "„Tiszteld az Urat a te vagyonodból, és minden jövedelmed zsengéjéből…”",
+        "„Kiki amint eltökélte szívében, nem kedvetlenül, vagy kényszerítésből; mert a jókedvű adakozót szereti az Isten.”",
+        "„Kívánatos kincs és olaj van a bölcsnek lakásában; a bolond ember pedig elnyeli azt.”",
+        "„A hangyák nem erős nép, mégis nyárban gyűjtik meg az ő eledelöket…”",
+        "„Az álnoksággal szerzett vagyon megfogy; aki pedig kézzel gyűjt, öregbíti azt.”",
+        "„Mert ki az közületek, aki tornyot akarván építeni, előbb le nem ül és ki nem számítja a költséget, ha van-é mivel elvégeznie?”",
+        "„Monda pedig nékik: Vigyázzatok és őrizkedjetek a telhetetlenségtől; mert ha bővölködik is valaki, nem a vagyonában van az ő élete.”",
+        "„A gazdag a szegényeken uralkodik, és szolgája a kölcsönvevő a kölcsönadónak.”",
+        "„Kölcsönt vesz az istentelen és meg nem fizeti; az igaz pedig könyörül és ad.”",
+        "„Pedig nagy nyereség az istenfélelem megelégedéssel.”",
+        "„Szegénnyé lesz, aki csalárd kézzel munkálkodik; a szorgalmatosnak keze pedig gazdagít.”"
+      ],
+      "refs": [
+        "Zsoltárok 24:1",
+        "Példabeszédek 3:9",
+        "2Korinthus 9:7",
+        "Példabeszédek 21:20",
+        "Példabeszédek 30:25",
+        "Példabeszédek 13:11",
+        "Lukács 14:28",
+        "Lukács 12:15",
+        "Példabeszédek 22:7",
+        "Zsoltárok 37:21",
+        "1Timóteus 6:6",
+        "Példabeszédek 10:4"
+      ]
+    },
+    "categories": {
+      "housing": "Lakhatás",
+      "food": "Élelem",
+      "transport": "Közlekedés",
+      "utilities": "Számlák",
+      "health": "Egészség",
+      "education": "Oktatás és gyerekek",
+      "family": "Család és támogatás",
+      "clothing": "Ruházat",
+      "leisure": "Kikapcsolódás és szabadidő",
+      "other": "Egyéb"
+    },
+    "plan": {
+      "title": "Havi tervem",
+      "noIncome": "Rögzítsd a jövedelmedet: a terved magától kitöltődik.",
+      "fixed": "fix",
+      "toGive": "Adandó: {amount}",
+      "given": "Megadva",
+      "carried": "ebből {amount} áthozva",
+      "toSave": "Félreteendő: {amount}",
+      "saved": "Félretéve",
+      "choosePercent": "Válassz százalékot",
+      "nothingPlanned": "Ebben a hónapban nincs semmi tervezve",
+      "paid": "Kifizetve",
+      "unassigned": "Nincs elosztva",
+      "overIncome": "A jövedelmednél {amount} összeggel többet tervezel.",
+      "advised": "Javasolt terv",
+      "aboveBenchmark": "Az irányérték felett",
+      "titheToGive": "E hónapban adandó",
+      "planned": "Tervezett",
+      "spent": "Elköltve",
+      "left": "Maradt",
+      "note": "{amount} rögzítése",
+      "noteAmount": "Összeg rögzítése",
+      "editEnvelope": "Boríték szerkesztése",
+      "changePercent": "Százalék módosítása",
+      "changeMonth": "E havi összeg módosítása",
+      "backToAuto": "Vissza az automatikus összeghez",
+      "adjustedHint": "Az összeg csak erre a hónapra módosult",
+      "autoHint": "A havi jövedelmed {percent}-a",
+      "fixedHint": "Fix összeg minden hónapban",
+      "manualHint": "Kézzel tervezve, hónapról hónapra",
+      "titheHint": "Mindig a jövedelmed tizede",
+      "offeringTitle": "Adományod",
+      "savingTitle": "Megtakarításod",
+      "percentLabel": "A jövedelmed százaléka",
+      "percentWorth": "vagyis {amount} ebben a hónapban",
+      "percentFromGoal": "A jelentésed „Adományok” céljából javasolva",
+      "percentInvalid": "0 és 100 között.",
+      "percentSaved": "Százalék elmentve",
+      "monthSaved": "Havi összeg elmentve"
+    },
+    "envelopeForm": {
+      "menu": "„{name}” beállításai",
+      "edit": "Szerkesztés",
+      "remove": "Törlés",
+      "addTitle": "Új boríték",
+      "editTitle": "Boríték szerkesztése",
+      "nameRequired": "Adj nevet a borítéknak.",
+      "category": "Kategória",
+      "suggested": "A név alapján javasolva",
+      "share": "Havonta tervezve",
+      "sharePercent": "a jövedelem %-a",
+      "shareFixed": "Fix összeg",
+      "shareManual": "Kézzel",
+      "percentInvalid": "1 és 100 között.",
+      "amountLabel": "Összeg havonta",
+      "manualHint": "A tervezett összeget te írod be, hónapról hónapra.",
+      "noIncomeWorth": "Az összeg minden hónapban a jövedelmedet követi.",
+      "archive": "Boríték törlése",
+      "archiveConfirm": "Törlöd ezt: „{name}”?",
+      "archiveText": "A már rögzített kiadások a hónapjukban maradnak. Többé nem lesz felajánlva.",
+      "archived": "Boríték törölve",
+      "saved": "Boríték elmentve",
+      "pastHint": "A korábbi hónapok megtartják, amit terveztek."
+    },
+    "advice": {
+      "benchmarkMax": "Irányérték: legfeljebb a jövedelmed {percent}-a.",
+      "benchmarkRange": "Irányérték: a jövedelmed {low}–{high}-a.",
+      "benchmarkWants": "Irányérték: legfeljebb {percent} az összes vágyadra (kikapcsolódás, ruházat).",
+      "benchmarkFood": "Gyakran a jövedelem 10–15%-a; több, ha kicsi a jövedelem.",
+      "sourceRamsey": "Forrás: Ramsey Solutions.",
+      "sourceHousing": "Forrás: Ramsey Solutions. 30% felett egy háztartást „költségekkel túlterheltnek” neveznek (HUD-szabvány, Egyesült Államok).",
+      "sourceWants": "Forrás: E. Warren és A. Warren Tyagi 50/30/20-as szabálya, „All Your Worth” (2005).",
+      "sourceFood": "Általános irányérték, egyetlen forrás nélkül.",
+      "disclaimer": "Ezek többnyire észak-amerikai szerzők irányértékei: igazítsd őket a saját valóságodhoz.",
+      "give": "Adni",
+      "save": "Takarékoskodni",
+      "live": "Élni",
+      "benchmark": "irányérték {percent}",
+      "needsWants": "Megélhetésre: {needs} a szükségletekre, {wants} a vágyakra (kikapcsolódás, ruházat).",
+      "rule503020": "50/30/20 irányérték: 50% a szükségletekre, 30% a vágyakra, 20% megtakarításra.",
+      "rule101080": "10 · 10 · 80 irányérték: adj 10%-ot, takaríts meg 10%-ot, élj 80%-ból.",
+      "saveMore": "Kevesebb mint {percent} megtakarítást tervezel: egy kis lépés is számít.",
+      "understand": "Irányértékek megértése",
+      "offerTitle": "Javasolt terv a jövedelmedhez?",
+      "offerText": "A jövedelmed elosztva a borítékjaid között, elismert irányértékek szerint. Alkalmazás előtt módosíthatod, amit szeretnél.",
+      "offerSee": "Javasolt terv megtekintése",
+      "offerLater": "Később",
+      "advisedIntro": "Egy mód a hónap teljes jövedelmének elosztására. Módosítsd, amit szeretnél, aztán alkalmazd.",
+      "total": "Összesen",
+      "over100": "Az összeg 100% felett van: csökkentsd {percent} értékkel.",
+      "apply": "Alkalmazás",
+      "applied": "Terv alkalmazva",
+      "needIncome": "A javasolt terv a hónap jövedelmét osztja el: előbb rögzítsd a sajátodat.",
+      "noteIncome": "Jövedelmem rögzítése",
+      "fixedKept": "Megtartott fix összeg: {amount}",
+      "percentFor": "Százalék: {name}"
+    },
+    "categoryWords": {
+      "housing": [
+        "lakbér",
+        "ház",
+        "lakás",
+        "albérlet",
+        "bérlet",
+        "jelzálog",
+        "otthon",
+        "rezsi"
+      ],
+      "food": [
+        "étel",
+        "élelmiszer",
+        "bevásárlás",
+        "kaja",
+        "étkezés",
+        "piac",
+        "ennivaló"
+      ],
+      "transport": [
+        "közlekedés",
+        "taxi",
+        "üzemanyag",
+        "benzin",
+        "jegy",
+        "bérletjegy",
+        "autó",
+        "busz"
+      ],
+      "utilities": [
+        "számla",
+        "villany",
+        "áram",
+        "víz",
+        "telefon",
+        "internet",
+        "gáz",
+        "egyenleg"
+      ],
+      "health": [
+        "egészség",
+        "gyógyszer",
+        "kórház",
+        "patika",
+        "gyógyszertár",
+        "orvos"
+      ],
+      "education": [
+        "iskola",
+        "tandíj",
+        "oktatás",
+        "gyerek",
+        "gyerekek",
+        "könyvek",
+        "képzés",
+        "tanulmányok"
+      ],
+      "family": [
+        "család",
+        "szülők",
+        "rokonok",
+        "támogatás"
+      ],
+      "clothing": [
+        "ruha",
+        "ruházat",
+        "cipő",
+        "öltözet"
+      ],
+      "leisure": [
+        "kirándulás",
+        "szabadidő",
+        "étterem",
+        "mozi",
+        "film",
+        "nyaralás",
+        "szabadság",
+        "szórakozás"
+      ]
+    },
+    "export": {
+      "title": "Exportálás PDF-be",
+      "tileText": "Hét, hónap vagy év",
+      "screenTitle": "Mérlegem exportálása",
+      "week": "Hét",
+      "month": "Hónap",
+      "year": "Év",
+      "previous": "Előző időszak",
+      "next": "Következő időszak",
+      "amountsHint": "A PDF mindig tartalmazza az összegeidet: ez a te dokumentumod.",
+      "missing": "Az időszak egyik hónapját nem sikerült beolvasni. Próbáld újra, amikor van kapcsolatod.",
+      "empty": "Ebben az időszakban nincs tétel.",
+      "entriesCount(plural, param=n)": {
+        "one": "{n} tétel",
+        "other": "{n} tétel"
+      },
+      "doc": {
+        "title": "Pénzügyi mérleg",
+        "summary": "Összegzés",
+        "ztf": "ZTF-lap · Pénzügyek",
+        "plan": "A terv és a valóság",
+        "byEnvelope": "Költés borítékonként",
+        "savingsDebts": "Megtakarítás és adósságok",
+        "debtsRepaid": "Visszafizetve az időszakban",
+        "byMonth": "Hónapról hónapra",
+        "monthColumn": "Hónap",
+        "total": "Összesen",
+        "kind": "Fajta",
+        "detail": "Részletek"
+      }
+    }
+  },
+  "fasts": {
+    "title": "Böjtjeim",
+    "intro": "Válaszd el magad Istennek: válaszd ki a böjtöd és azt, hogy miért böjtölsz. Minden megtartott nap beleszámít a jelentésedbe.",
+    "moreSubtitle": "Teljes vagy részleges böjt, naponta számolva",
+    "kind": "A böjtöd",
+    "kinds(map)": {
+      "full": "Teljes böjt",
+      "partial": "Részleges böjt"
+    },
+    "kindTexts(map)": {
+      "full": "Éjjel-nappal, napi 24 órán át, mostantól.",
+      "partial": "Minden nap a választott időpontig, aztán megtöröd a böjtöt."
+    },
+    "length": "Időtartam",
+    "days(plural, param=n)": {
+      "one": "{n} nap",
+      "other": "{n} nap"
+    },
+    "endEachDay": "A böjt vége minden nap",
+    "topics": "Ezért böjtölök",
+    "topicHint": "Egy imakérés…",
+    "addTopic": "Kérés hozzáadása",
+    "removeTopic": "Kérés eltávolítása",
+    "history": "Legutóbbi böjtjeim",
+    "kept": "{kept}/{days} nap",
+    "start": "Böjt indítása",
+    "until": "Eddig: {date}",
+    "hoursLeft": "{h} ó {m} p",
+    "minutesLeft": "{m} perc",
+    "dayOf": "{day}. nap a {total}-ból",
+    "dayEnds": "Ez a nap {time} órakor ér véget",
+    "stop": "Böjt megtörése",
+    "stopTitle": "Megtöröd a böjtödet?",
+    "stopText": "A már megtartott napok beszámítva maradnak. A folyamatban lévő nap nem.",
+    "counted(plural, param=n)": {
+      "one": "{n} nap böjt beszámítva a jelentésedbe",
+      "other": "{n} nap böjt beszámítva a jelentésedbe"
+    },
+    "reportNote": "Minden megtartott nap 1-et ad a jelentésed „{item}” eleméhez.",
+    "items(map)": {
+      "full": "Teljes böjt",
+      "partial": "Részleges böjt"
+    },
+    "dayTitle": "A böjt {day}. napja kész",
+    "dayBody": "Beleszámít a jelentésedbe. Bátorság, folytasd!",
+    "endTitle": "A böjtöd véget ért",
+    "endBody": "Az Úr hallgassa meg imáidat.",
+    "channel": "Böjtjeim",
+    "homeTitle": "Böjt · {day}. nap a {total}-ból",
+    "homeText": "Ez a nap {time} órakor ér véget"
+  },
+  "received": {
+    "title": "Kapott jelentések",
+    "subtitle": "A tanítványaid küldték az alkalmazásban",
+    "unreadCount(plural, param=n)": {
+      "one": "{n} új",
+      "other": "{n} új"
+    },
+    "empty": "Még nem kaptál jelentést. Amikor egy tanítványod elküldi a sajátját az alkalmazásban, itt érkezik meg.",
+    "day": "{date}",
+    "period": "{from} – {to}",
+    "unread": "Új",
+    "yourReply": "A válaszod: „{text}”",
+    "open": "Megtekintés",
+    "encourage": "Buzdítás",
+    "editReply": "Szerkesztés",
+    "encourageTitle": "Egy szó {name} számára",
+    "suggestions": [
+      "Valóban hűséges vagy, csak így tovább!",
+      "Imádkozom érted.",
+      "Erősítsen meg az Isten!",
+      "Szép munka, hogy kitartasz."
+    ],
+    "hint": "Írd meg a buzdításodat…",
+    "send": "Küldés",
+    "sent": "{name} megkapta az üzenetedet"
+  },
+  "update": {
+    "requiredTitle": "Frissítés szükséges",
+    "requiredText": "Az alkalmazás ezen verziója már nem támogatott. A folytatáshoz telepítsd az új verziót.",
+    "availableTitle": "Új verzió érhető el",
+    "availableText": "A(z) {version} verzió készen áll, fejlesztésekkel és javításokkal.",
+    "update": "Frissítés",
+    "later": "Később",
+    "versions": "A te verziód: {installed} · Új: {target}",
+    "downloading": "A frissítés letöltése…",
+    "readyTitle": "A frissítés készen áll",
+    "readyText": "Indítsd újra az alkalmazást a telepítéshez. Egyébként az alkalmazásból való kilépéskor települ.",
+    "restart": "Újraindítás",
+    "failed": "Az áruházat nem sikerült megnyitni. Próbáld újra később.",
+    "moreButton": "Frissítés a(z) {version} verzióra"
+  },
+  "journey": {
+    "title": "Lépéseim",
+    "subtitle": "Az út lépései, csak neked",
+    "count": "{n} / {total}",
+    "reachedOn": "Elérve: {date}",
+    "toReach": "Elérendő",
+    "newStep": "Új lépés",
+    "see": "Lépéseim megtekintése",
+    "go": "Tovább",
+    "groups": {
+      "faithfulness": "Hűség",
+      "prayer": "Ima",
+      "word": "Ige",
+      "souls": "Lelkek",
+      "together": "Együtt"
+    },
+    "steps": {
+      "firstReport": {
+        "title": "Első lépés",
+        "text": "Mentsd el az első jelentésedet."
+      },
+      "streak7": {
+        "title": "Egy hűséges hét",
+        "text": "7 nap egymás után jelentéssel."
+      },
+      "streak30": {
+        "title": "Egy hónap Istennel",
+        "text": "30 nap egymás után jelentéssel."
+      },
+      "streak100": {
+        "title": "Száz nap",
+        "text": "100 nap egymás után jelentéssel."
+      },
+      "streak365": {
+        "title": "Egy egész év",
+        "text": "365 nap egymás után jelentéssel."
+      },
+      "fullDay": {
+        "title": "Négy lépés",
+        "text": "Végezd el a nap 4 lépését."
+      },
+      "sevenFullDays": {
+        "title": "Hét teljes nap",
+        "text": "Hétszer végezd el a nap 4 lépését."
+      },
+      "fourRetreats": {
+        "title": "Egy imanap",
+        "text": "Végezd el mind a 4 lelkigyakorlatot ugyanazon a napon."
+      },
+      "planDone": {
+        "title": "Terv teljesítve",
+        "text": "Fejezz be egy bibliaolvasási tervet."
+      },
+      "lyricsShared": {
+        "title": "Megosztott ének",
+        "text": "Oszd meg egy ének szövegét."
+      },
+      "firstSoul": {
+        "title": "Magvető",
+        "text": "Kezdd el gondozni az első lelket."
+      },
+      "tenSouls": {
+        "title": "Tíz gondozott lélek",
+        "text": "Gondozz 10 embert a lelkek gondozásában."
+      },
+      "soulBaptized": {
+        "title": "Egy megkeresztelt lélek",
+        "text": "Valaki, akit gondozol, eljut a keresztségig."
+      },
+      "firstSending": {
+        "title": "Elszámoltatható",
+        "text": "Küldd el a jelentésedet egy vezetődnek az alkalmazásban."
+      },
+      "firstEncouragement": {
+        "title": "Buzdító",
+        "text": "Küldj egy buzdító szót egy tanítványnak."
+      }
+    },
+    "daily": {
+      "title": "A nap 4 lépése",
+      "progress": "{n} / 4",
+      "report": "Jelentésem kitöltése",
+      "prayer": "Imádsági lelkigyakorlat végzése",
+      "word": "Egy bibliai fejezet elolvasása",
+      "wordPlan": "A terv fejezeteinek elolvasása",
+      "meditation": "Elmélkedés az Igén",
+      "allDone": "Mind a négy lépés kész. Áldott napot Istennel!",
+      "done": "Kész"
+    },
+    "grace": {
+      "day": "Kegyelem napja",
+      "used": "Kegyelem napja ({day}): a sorozatod folytatódik.",
+      "title": "Kegyelem napja",
+      "text": "A(z) {day} napot nem töltötted ki, de a sorozatod folytatódik: minden héten egy kegyelem napja védi. Holnap új kezdet.",
+      "ok": "Köszönöm!"
+    }
+  },
+  "gamification": {
+    "tabs": {
+      "path": "Az út",
+      "cards": "Kártyáim"
+    },
+    "next": {
+      "title": "A következő mérföldköved",
+      "eyebrow": "Következő mérföldkő",
+      "family": "{done} / {total}",
+      "allReached": "Minden számodra elérhető mérföldkövet elértél. Az út folytatódik, napról napra.",
+      "cardsCount(plural, param=n)": {
+        "one": "{n} kártya a(z) {total}-ból",
+        "other": "{n} kártya a(z) {total}-ból"
+      },
+      "remainingReports(plural, param=n)": {
+        "one": "még {n} jelentés",
+        "other": "még {n} jelentés"
+      },
+      "remainingActions(plural, param=n)": {
+        "one": "még {n} lépés",
+        "other": "még {n} lépés"
+      },
+      "remainingDays(plural, param=n)": {
+        "one": "még {n} nap",
+        "other": "még {n} nap"
+      },
+      "remainingFullDays(plural, param=n)": {
+        "one": "még {n} teljes nap",
+        "other": "még {n} teljes nap"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "one": "még {n} lelkigyakorlat",
+        "other": "még {n} lelkigyakorlat"
+      },
+      "remainingChapters(plural, param=n)": {
+        "one": "még {n} fejezet",
+        "other": "még {n} fejezet"
+      },
+      "remainingSouls(plural, param=n)": {
+        "one": "még {n} lélek",
+        "other": "még {n} lélek"
+      }
+    },
+    "cap": {
+      "title": "A heti célod",
+      "intro": "Válassz egy célt a hétre. A tiéd, és a héttel véget ér, anélkül, hogy bármit elvenne.",
+      "none": "Ezen a héten nincs cél.",
+      "noneText": "Ez is rendben van: bármikor választhatsz egyet.",
+      "choose": "Válassz egy célt",
+      "change": "Módosítás",
+      "progress": "{done} / {target}",
+      "kept": "A cél teljesítve. Szép munka!",
+      "missed": "{done} / {target}: a cél itt véget ér, büntetés nélkül.",
+      "sheetTitle": "A heti célod",
+      "sheetText": "Csak egyetlen vállalás, amelyet te választasz. Módosíthatod vagy elengedheted: semmi sem fordul ellened.",
+      "skip": "Ezen a héten nem",
+      "remainingReports(plural, param=n)": {
+        "one": "még {n} jelentési nap",
+        "other": "még {n} jelentési nap"
+      },
+      "remainingRetreats(plural, param=n)": {
+        "one": "még {n} lelkigyakorlat",
+        "other": "még {n} lelkigyakorlat"
+      },
+      "remainingChapters(plural, param=n)": {
+        "one": "még {n} fejezet",
+        "other": "még {n} fejezet"
+      },
+      "suggestReports(plural, param=n)": {
+        "one": "{n} jelentési nap",
+        "other": "{n} jelentési nap"
+      },
+      "suggestRetreats(plural, param=n)": {
+        "one": "{n} lelkigyakorlat",
+        "other": "{n} lelkigyakorlat"
+      },
+      "suggestChapters(plural, param=n)": {
+        "one": "{n} fejezet",
+        "other": "{n} fejezet"
+      }
+    },
+    "cards": {
+      "subtitle": "Az elért lépéseid kártyái, megtartásra vagy megosztásra.",
+      "empty": "Az első kártyád már vár: az első jelentéseddel érkezik.",
+      "locked": "Elérendő",
+      "lockedTitle": "Ez a kártya rád vár",
+      "lockedText": "Érd el a(z) „{name}” lépést, hogy megkapd.",
+      "pageTitle": "A kártyád",
+      "share": "Kártya megosztása",
+      "shareSubject": "A(z) „{name}” lépésem a CMFI Connecten"
+    },
+    "collective": {
+      "title": "A csoport útja",
+      "sharedThisWeek(plural, param=n)": {
+        "one": "{total} tanítványból {n} osztott meg jelentést ezen a héten",
+        "other": "{total} tanítványból {n} osztott meg jelentést ezen a héten"
+      },
+      "empty": "Ezen a héten még senki sem osztott meg semmit. Mindenki a saját tempójában halad.",
+      "reports(plural, param=n)": {
+        "one": "{n} jelentés érkezett ezen a héten",
+        "other": "{n} jelentés érkezett ezen a héten"
+      },
+      "noDisciples": "Az utat együtt is járjuk: amikor tanítványokat kísérsz, a heti útjuk itt jelenik meg, nevek nélkül.",
+      "anonymous": "A csoport összesítése, nevek és rangsor nélkül."
+    }
+  },
+  "menu": {
+    "open": "Menü megnyitása",
+    "discover": "Felfedezés",
+    "seeProfile": "Profilom megtekintése"
+  },
+  "me": {
+    "title": "Profilom",
+    "firstDay": "Töltsd ki az első jelentésedet: a sorozatod ma kezdődik.",
+    "edit": "Profilom szerkesztése",
+    "journey": "Utam",
+    "streak": "Sorozat",
+    "steps": "Lépések",
+    "timeMonth": "Istennel ebben a hónapban",
+    "nextStep": "következő: {name}",
+    "soulsDue": "{n} újra felkeresendő",
+    "souls(plural, param=n)": {
+      "one": "{n} személy",
+      "other": "{n} személy"
+    }
+  },
+  "invite": {
+    "menuTitle": "Barátok meghívása",
+    "menuSubtitle": "1 hónap Premium mindkettőtöknek az első hetük után",
+    "renameWarning": "Ha módosítod, a már elküldött meghívólinkjeid nem fognak működni.",
+    "screen": {
+      "title": "Barátok meghívása",
+      "discipleTitle": "Tanítvány meghívása",
+      "headline": "Hozd el a testvéreidet",
+      "reward": "1 hónap Premium neked és nekik is, amint az első hónapjukban kitöltöttek 7 jelentést. Évente legfeljebb 12 ajándék hónap.",
+      "discipleHeadline": "Járj együtt egy új tanítvánnyal",
+      "discipleText": "A leendő tanítványod ezzel a linkkel regisztrál: tanítványozói kérést küld neked, amelyet egy koppintással elfogadsz. Az első hete után egy hónap Premium mindkettőtöknek.",
+      "toDisciple": "Valakivel együtt jársz? Küldd el a tanítványozói linkedet",
+      "shareButton": "Linkem megosztása",
+      "share": "Meghívlak a CMFI Connectbe, a közösség alkalmazásába, amellyel minden nap rögzítheted az utadat Istennel. Regisztrálj a linkemmel: {link}",
+      "discipleShare": "Meghívlak a CMFI Connectbe, hogy együtt járhassak veled Istennel. Regisztrálj ezzel a linkkel, és válassz engem tanítványozódnak: {link}",
+      "invited(plural, param=n)": {
+        "one": "{n} meghívott személy",
+        "other": "{n} meghívott személy"
+      },
+      "active(plural, param=n)": {
+        "one": "{n} teljesítette az első hetét",
+        "other": "{n} teljesítette az első hetét"
+      },
+      "months(plural, param=n)": {
+        "one": "{n} hónap kapva idén, legfeljebb {max}",
+        "other": "{n} hónap kapva idén, legfeljebb {max}"
+      }
+    },
+    "field": {
+      "label": "Ki hívott meg?",
+      "hint": "a felhasználóneve, pl. paul.ngono",
+      "found": "Meghívó: {name}",
+      "unknown": "Felhasználónév nem található",
+      "disciple": "{name} lesz a tanítványozóm · látni fogja a jelentéseimet",
+      "request": "{name} megkapja a kérésedet."
+    },
+    "alreadyMember": "Már van fiókod: ez a meghívó új tagoknak szól."
+  },
+  "settings": {
+    "analytics": "Segíts fejleszteni az alkalmazást",
+    "analyticsText": "Használati statisztikák, a neved, a számod és az általad írt tartalom nélkül",
+    "title": "Beállítások",
+    "practice": "Gyakorlatom",
+    "help": "Súgó",
+    "contact": "Kapcsolat",
+    "privacy": "Adatvédelem",
+    "terms": "Felhasználási feltételek",
+    "storage": "Tárhely",
+    "bibleAudio": "Letöltött hangoskönyv-Biblia"
+  },
+  "reading": {
+    "title": "Olvasmányaim",
+    "moreSubtitle": "A könyvek, amelyeket olvasol, oldalról oldalra",
+    "moreCount(plural, param=n)": {
+      "one": "{n} könyv folyamatban",
+      "other": "{n} könyv folyamatban"
+    },
+    "add": "Könyv hozzáadása",
+    "reading": "Folyamatban",
+    "finished": "Befejezett",
+    "setAside": "Félretett",
+    "empty": "Még nincs könyv",
+    "emptyText": "Add hozzá a könyvet, amelyet olvasol: a jelentésedben megadott oldalak előrébb viszik.",
+    "page": "{page}. oldal / {total}",
+    "finishedOn": "Befejezve: {date}",
+    "monthBooks(plural, param=n)": {
+      "one": "könyv {month} hónapban",
+      "other": "könyv {month} hónapban"
+    },
+    "inYear": "{year}-ben",
+    "pagesRead": "elolvasott oldal",
+    "chart": "A(z) {year} év hónapjaiban befejezett könyvek",
+    "chartMonth(plural, param=n)": {
+      "one": "{month}: {n} könyv",
+      "other": "{month}: {n} könyv"
+    },
+    "pick": "Melyik könyvet olvasod?",
+    "mine": "Folyamatban lévő könyveim",
+    "choose": "Válaszd ki az olvasott könyvet",
+    "change": "Módosítás",
+    "current": "Jelenlegi könyv",
+    "readUpTo": "Már elolvasva a(z) {page}. oldalig",
+    "willReach": "Eléred a(z) {page}. oldalt a(z) {total}-ból",
+    "searchHint": "Cím vagy szerző",
+    "searchUnavailable": "A keresés most nem válaszol. Írd be a könyvet.",
+    "noResult": "Nem található könyv. Írd be.",
+    "manual": "Nem találod? Írd be a címet, a szerzőt és az oldalszámot",
+    "fieldTitle": "Cím",
+    "fieldAuthor": "Szerző",
+    "fieldPages": "Oldalak száma",
+    "titleRequired": "Add meg a címet.",
+    "pagesRequired": "Add meg az oldalak számát (1-től 20 000-ig).",
+    "pages(plural, param=n)": {
+      "one": "{n} oldal",
+      "other": "{n} oldal"
+    },
+    "pagesUnknown": "oldalszám megadandó",
+    "added": "„{title}” hozzáadva az olvasmányaidhoz",
+    "finishedQuestion": "Befejezted ezt a könyvet?",
+    "finishedText": "Elérted a(z) {page}. oldalt a(z) {total}-ból.",
+    "finishedYes": "Igen, befejeztem",
+    "finishedNo": "Még nem, folytatom",
+    "finishedToast": "Szép munka, a könyv kész!",
+    "monthCount(plural, param=n)": {
+      "one": "Az első könyved {month} hónapban",
+      "other": "{n}. könyv {month} hónapban"
+    },
+    "markFinished": "Megjelölés befejezettként",
+    "readAgain": "Újraolvasás",
+    "putAside": "Félretétel",
+    "remove": "Eltávolítás az olvasmányaimból",
+    "removeTitle": "Eltávolítod ezt a könyvet?",
+    "removeText": "A(z) „{title}” kikerül az olvasmányaid közül. A jelentéseidben megadott oldalak megmaradnak.",
+    "booksFinished(plural, param=n)": {
+      "zero": "Az időszakban nincs befejezett könyv",
+      "one": "{n} könyv befejezve az időszakban",
+      "other": "{n} könyv befejezve az időszakban"
+    },
+    "bookOf": "Könyv: {title}",
+    "edit": "Szerkesztés",
+    "editTitle": "Könyv szerkesztése",
+    "save": "Mentés",
+    "saved": "Könyv frissítve."
+  },
+  "games": {
+    "soonTitle": "A játékok hamarosan érkeznek",
+    "soonText": "Tanuld az Igét játék közben: szintek, pontok és ranglista a tagok között. Még egy kis türelem!",
+    "start": "Indítás",
+    "replay": "Újra játszom",
+    "check": "Ellenőrzés",
+    "next": "Tovább",
+    "locked": "Előbb fejezd be az előtte lévő leckét.",
+    "right": "Szép munka!",
+    "wrong": "Nem egészen",
+    "rightAnswer": "A helyes válasz: {answer}",
+    "retry": "Nézzük meg újra",
+    "quit": "Kilépés a leckéből",
+    "quitTitle": "Kilépsz a leckéből?",
+    "quitText": "Az ebben a leckében adott válaszaid nem maradnak meg.",
+    "quitConfirm": "Kilépés",
+    "done": "A lecke kész!",
+    "perfect": "Hiba nélkül!",
+    "replayDone": "A lecke átismételve!",
+    "points": "Pontok",
+    "firstTry": "Elsőre",
+    "stars": "Csillagok",
+    "streak(plural, param=n)": {
+      "one": "{n} nap egymás után",
+      "other": "{n} nap egymás után"
+    },
+    "levelUp": "Elérted a(z) {n}. szintet!",
+    "level": "{n}. szint",
+    "levelOf": "{n}. szint · {done} / {total}",
+    "goal": "{done} / {goal}",
+    "goalLabel": "A nap célja: {done} pont a(z) {goal}-ból",
+    "pointsLabel": "{n} pont",
+    "streakLabel": "Játéksorozat",
+    "sending": "A lecke küldése…",
+    "sendFailed": "A leckét nem sikerült elküldeni. Nem veszett el: próbáld újra, ha visszatér a kapcsolat.",
+    "sendRetry": "Újra",
+    "lessonDone": "Lecke kész",
+    "lessonLocked": "Lecke zárolva",
+    "leaderboard": "Ranglista",
+    "week": "Ezen a héten",
+    "ever": "Összesen",
+    "scopeAll": "Mindenki",
+    "scopeCircle": "Köröm",
+    "joinTitle": "Megjelensz a ranglistán?",
+    "joinText": "A többi tag látni fogja a felhasználónevedet, a fotódat és a játékpontjaidat. Bármikor meggondolhatod magad.",
+    "joinYes": "Igen, benne vagyok",
+    "joinNo": "Köszönöm, nem",
+    "appear": "Megjelenés a ranglistán",
+    "boardEmpty": "Ezen a héten még senki sem játszott. Légy te az első.",
+    "boardEmptyCircle": "A körödben még senkinek nincs itt pontja.",
+    "notInBoard": "Nem jelensz meg a ranglistán.",
+    "you": "Te",
+    "dailyTitle": "A nap kihívása",
+    "dailyText": "5 kérdés · +15 pont",
+    "dailyDone": "A nap kihívása kész. Holnap találkozunk!",
+    "dailyEnd": "Kihívás teljesítve!",
+    "seeBoard": "Ranglista megtekintése",
+    "rank": "{n}. hely",
+    "sendLater": "Kiléphetsz: magától elküldődik, amint visszatér a kapcsolat.",
+    "readIn": "Olvasás itt: „{place}”",
+    "levelStars": "Csillagok: {stars} / {total}",
+    "combo(plural, param=n)": {
+      "one": "{n} egymás után!",
+      "other": "{n} egymás után!"
+    },
+    "letters": "ABCD",
+    "orderHint": "Koppints az elemekre a helyes sorrendben. Koppints egy helyre a kiürítéséhez.",
+    "matchHint": "Koppints egy elemre a bal oldalon, majd a hozzá illőre a jobb oldalon.",
+    "offlineTitle": "Játék offline",
+    "offlineText(plural, param=n)": {
+      "one": "A kurzus leckéjének letöltése",
+      "other": "A kurzus {n} leckéjének letöltése"
+    },
+    "offlineKept": "A kurzus a telefonodon van",
+    "offlineLoading": "Letöltés…",
+    "offlineUpdate": "Frissítés",
+    "offlineRemove": "Eltávolítás a telefonról",
+    "offlineDone": "A kurzus letöltve: hálózat nélkül is játszhatsz.",
+    "offlineBanner": "Offline: a leckéid elküldődnek, amint visszatér a hálózat.",
+    "flightShort": "Bónusz",
+    "offlineKeptShort": "Letöltve",
+    "offlineShort(plural, param=n)": {
+      "one": "{n} lecke",
+      "other": "{n} lecke"
+    },
+    "flightTitle": "Repülő vers",
+    "flightText": "Bónusz: kapd el egy vers szavait sorrendben",
+    "flightHint": "Koppints Zoé fölé vagy alá, hogy repüljön, és kapd el a szavakat sorrendben.",
+    "flightWon": "A vers megtanulva!",
+    "flightLost": "Zoé elvesztette a szíveit",
+    "flightLostText": "Nem baj: a vers vár. Próbáld újra!",
+    "flightAgain": "Újra",
+    "flightNext": "Másik vers",
+    "flightDone": "Kész",
+    "journey": {
+      "title": "Kánaán meghódítása",
+      "subtitle": "Egyiptomtól Kánaánig, szakaszonként egy vers",
+      "stage": "{n}. szakasz / {total}",
+      "places": [
+        "Egyiptom",
+        "Az Egyiptomból vezető út",
+        "A Vörös-tenger",
+        "Élim",
+        "Refidim",
+        "Sínai",
+        "A szent sátor",
+        "Kádes",
+        "Moáb síksága",
+        "A Jordán",
+        "Jerikó",
+        "Kánaán"
+      ],
+      "stories": [
+        "Izráel rabszolga Egyiptomban, kiált, és Isten meghallja.",
+        "A páska éjszakáján az ÚR kivezeti népét.",
+        "A tenger megnyílik: Izráel szárazon megy át rajta.",
+        "A szomjúság után tizenkét forrás és hetven pálmafa.",
+        "Amálek megtámadja őket; Mózes felemelt kézzel áll.",
+        "A hegy lábánál Isten megadja törvényét.",
+        "Az ÚR dicsősége betölti a sátrat.",
+        "Tíz kém fél; Józsué és Káleb hisznek.",
+        "Mielőtt bemennek, Mózes emlékezteti Izráelt, hogy szeresse Istent.",
+        "A folyó megáll a szövetség ládája előtt.",
+        "Hét napnyi menetelés, és leomlanak a falak.",
+        "Az ígéret földje: Isten minden szavát megtartotta."
+      ],
+      "won": "Szakasz teljesítve!",
+      "finished": "Beléptél Kánaánba!",
+      "finishedText": "Egyiptomtól Kánaánig: megtartottad az út tizenkét versét.",
+      "next": "Következő szakasz",
+      "map": "Térkép megtekintése",
+      "play": "Játék",
+      "free": "Szabad repülés",
+      "freeText": "Egy véletlen vers, csak az öröm kedvéért",
+      "locked": "{place}, zárolt szakasz",
+      "open": "{place}, játszható szakasz",
+      "done": "{place}, teljesített szakasz",
+      "kept": "{n} / {total}"
+    },
+    "flightHearts(plural, param=n)": {
+      "one": "{n} szív",
+      "other": "{n} szív"
+    }
+  },
+  "sheetImport": {
+    "title": "Importálás Excelből",
+    "intro": "Töltsd ki egyszerre a korábbi napjaidat: egy Excel-fájlból, naponta egy sor. A már jelentéssel rendelkező napot sosem írja felül.",
+    "dateColumn": "Dátum",
+    "modelName": "jelentes_sablon",
+    "modelTitle": "A sablon beszerzése",
+    "modelText": "Egy Excel-fájl, amelynek oszlopai az elemeid. Naponta írj egy sort: a dátumot (2026-11-03 vagy 03/11/2026), majd a számaidat. Az időtartamok percben vannak.",
+    "modelButton": "Sablon letöltése",
+    "fileTitle": "Válaszd ki a kitöltött fájlodat",
+    "fileText": "Egy .xlsx fájl a sablon formátumában. Megerősítésed előtt semmi sem kerül mentésre.",
+    "fileButton": "Excel-fájl kiválasztása",
+    "notExcel": "Ez a fájl nem olvasható Excel-fájl (.xlsx).",
+    "toFill(plural, param=n)": {
+      "one": "{n} nap importálandó",
+      "other": "{n} nap importálandó"
+    },
+    "nothing": "Ebben a fájlban nincs importálandó nap.",
+    "alreadyFilled(plural, param=n)": {
+      "one": "{n} nap már ki van töltve, változatlanul marad",
+      "other": "{n} nap már ki van töltve, változatlanul marad"
+    },
+    "future(plural, param=n)": {
+      "one": "{n} sor a jövőben, figyelmen kívül hagyva",
+      "other": "{n} sor a jövőben, figyelmen kívül hagyva"
+    },
+    "badRows(plural, param=n)": {
+      "one": "{n} olvashatatlan sor ({rows}. sor): egy dátumot vagy számot ki kell javítani",
+      "other": "{n} olvashatatlan sor ({rows}. sor): egy dátumot vagy számot ki kell javítani"
+    },
+    "unknownColumns": "Fel nem ismert oszlopok: {columns}",
+    "run(plural, param=n)": {
+      "one": "{n} nap importálása",
+      "other": "{n} nap importálása"
+    },
+    "progress": "{done} / {total}…",
+    "saved(plural, param=n)": {
+      "one": "{n} nap importálva.",
+      "other": "{n} nap importálva."
+    },
+    "failed(plural, param=n)": {
+      "one": "{n} napot nem sikerült elmenteni.",
+      "other": "{n} napot nem sikerült elmenteni."
+    },
+    "exportTile": "Exportálás",
+    "exportHint": "PDF, táblázat, WhatsApp",
+    "importTile": "Importálás",
+    "importHint": "Excelből"
+  },
+  "donation": {
+    "title": "Adományozás",
+    "menuHint": "Támogasd az alkalmazást az általad választott összeggel",
+    "intro": "Támogasd az alkalmazást a választott összegű adománnyal. Mobile Money-val vagy kártyával fizetsz, biztonságosan.",
+    "amount": "Összeg",
+    "other": "Más összeg",
+    "bounds": "{min} és {max} között.",
+    "give": "{amount} adományozása",
+    "giveCard": "{amount} adományozása kártyával",
+    "unavailable": "A fizetés egyelőre nem érhető el. Próbáld újra később.",
+    "waitingSlow": "Még várunk. Az adományod rögzítésre kerül, amint megérkezik a fizetés, akkor is, ha bezárod ezt az oldalt.",
+    "waitingCard": "Add meg a kártyád adatait a biztonságos fizetési oldalon. Az adományod itt megerősítésre kerül, amint megérkezik a fizetés.",
+    "thanksTitle": "Köszönjük az adományodat!",
+    "thanksText": "A(z) {amount} összegű adományod megérkezett. Az Úr fizessen meg neked százszorosan.",
+    "verse": "„A jókedvű adakozót szereti az Isten.” (2Korinthus 9,7)",
+    "done": "Kész"
+  },
+  "tour": {
+    "skip": "Kihagyom",
+    "next": "Tovább",
+    "done": "Értem",
+    "stepOf": "{n}/{total}",
+    "replay": "A területek bemutatóinak újramegjelenítése",
+    "replayText": "Minden terület újra bemutatkozik",
+    "replayed": "Kész: minden terület újra bemutatkozik a következő látogatásodkor.",
+    "spaces": {
+      "home": "Kezdőlap",
+      "reports": "Jelentés",
+      "games": "Játékok",
+      "bible": "Biblia",
+      "you": "Te",
+      "prayer": "Ima",
+      "hymns": "Énekek",
+      "teachings": "Tanítások",
+      "ministry": "Szolgálatunk",
+      "events": "Események",
+      "donate": "Adományozás",
+      "premium": "Premium",
+      "documents": "Dokumentumaink",
+      "notifications": "Értesítések"
+    },
+    "steps": {
+      "homeDay": {
+        "title": "A napod egy pillantásra",
+        "text": "Az aranygyűrű a napi jelentéseddel telik meg. Mellette: a céljaid, a lelkigyakorlataid, a sorozatod és a heted napjai."
+      },
+      "homeReport": {
+        "title": "A mai jelentés",
+        "text": "Itt kezdheted el, vagy folytathatod, ahol abbahagytad. Kapcsolat nélkül is elmentődik."
+      },
+      "homeShortcuts": {
+        "title": "Énekek és ima",
+        "text": "A közösség énekeskönyvei és a 15 perces lelkigyakorlataid egy koppintásra vannak."
+      },
+      "homeBell": {
+        "title": "Hirdetések",
+        "text": "A csengő a vezetőid híreit hozza; egy jelvény jelzi, ha van valami új."
+      },
+      "reportsViews": {
+        "title": "Ma, Előzmények, Összegzés",
+        "text": "Töltsd ki a napodat, tekints vissza a korábbi napokra, majd nézd meg az utadat hétre, hónapra vagy évre."
+      },
+      "reportsDay": {
+        "title": "Másik nap",
+        "text": "Elfelejtetted tegnap kitölteni? Válaszd ki a napot a naptárban."
+      },
+      "reportsStopwatch": {
+        "title": "A stopper",
+        "text": "Mérd az imádságodat vagy az olvasásodat: a percek maguktól bekerülnek a jelentésedbe."
+      },
+      "reportsItems": {
+        "title": "Elemeid és céljaid",
+        "text": "Adj hozzá saját elemeket, és tűzz ki mindegyikhez célt, a saját tempódban."
+      },
+      "reportsExport": {
+        "title": "Jelentéseid exportálása",
+        "text": "PDF-ként nyomtatáshoz vagy küldéshez, táblázatként Excelhez, vagy üzenetként WhatsAppra, a választott időszakról. Ez Premium funkció."
+      },
+      "gamesStats": {
+        "title": "A haladásod",
+        "text": "A sorozatod, a pontjaid és a mai cél; lejjebb a leckék útja. A pontok a játékhoz tartoznak, sosem a hited mércéi."
+      },
+      "gamesExtras": {
+        "title": "Ranglista, repülés és offline",
+        "text": "Csatlakozz a ranglistához, ha szeretnél, repülj Kánaánba a „Repülő verssel”, és tarts meg egy kurzust, hogy kapcsolat nélkül játszhass."
+      },
+      "biblePassage": {
+        "title": "Könyv és fejezet",
+        "text": "Koppints ide egy igeszakasz kiválasztásához, vagy húzd az ujjadat a fejezetváltáshoz. Koppints egy versre a kiemeléshez, mentéshez vagy megosztáshoz."
+      },
+      "bibleVersion": {
+        "title": "A fordítás",
+        "text": "Válts fordítást, és tölts le egyet, hogy kapcsolat nélkül olvashass és kereshess."
+      },
+      "bibleListen": {
+        "title": "Hallgasd az Igét",
+        "text": "A telefonod hangja felolvassa a fejezetet, versről versre."
+      },
+      "bibleMore": {
+        "title": "Még több",
+        "text": "Az olvasási terved, a memorizálás, a Verseim, a konkordancia és a könyvjelző itt vannak."
+      },
+      "youCard": {
+        "title": "A kártyád",
+        "text": "A fotód, a neved és a felhasználóneved: a testvéreid a felhasználóneveddel találnak meg."
+      },
+      "youNumbers": {
+        "title": "Az utad",
+        "text": "A sorozatod, a lépéseid és az ebben a hónapban Istennel töltött idő. A tieid: te döntöd el, mit osztasz meg."
+      },
+      "youDiscover": {
+        "title": "Felfedezés",
+        "text": "Események, szolgálatunk, hangos tanítások és a közösség dokumentumai."
+      },
+      "youSettings": {
+        "title": "Beállítások",
+        "text": "Emlékeztetők, megjelenés, nyelv… és egy mód, hogy bármikor újra megnézd ezeket a bemutatókat."
+      },
+      "prayerToday": {
+        "title": "A mai ima",
+        "text": "Azok a napok, amikor ezen a héten imádkoztál, az imaidőd, és az éppen indítható lelkigyakorlat."
+      },
+      "prayerReminders": {
+        "title": "Emlékeztetőid",
+        "text": "Válassz időpontot minden lelkigyakorlathoz: reggel, délben, este és éjszaka."
+      },
+      "prayerRoutine": {
+        "title": "A napi rutinod",
+        "text": "Négy 15 perces lelkigyakorlat, pontról pontra vezetve. Mindegyik hozzáadja az idejét a jelentésedhez."
+      },
+      "prayerTogether": {
+        "title": "Imádkozzunk együtt",
+        "text": "Hozz létre egy kitartó könyörgés-témát, és hívd meg a testvéreket, hogy hordozzák veled."
+      },
+      "hymnsBook": {
+        "title": "Az énekeskönyv",
+        "text": "Húzd el a borítót, vagy koppints a nevére az énekeskönyv váltásához. Minden offline működik."
+      },
+      "hymnsNumber": {
+        "title": "Ugrás számra",
+        "text": "Írd be az istentiszteleten bemondott számot, és megnyílik az ének."
+      },
+      "hymnsSearch": {
+        "title": "Keresés",
+        "text": "Találj meg egy éneket a címe vagy a szövegének néhány szava alapján."
+      },
+      "hymnsViews": {
+        "title": "Kedvencek és legutóbbiak",
+        "text": "Koppints egy ének csillagára a megtartásához; a legutóbb énekeltek itt várnak rád."
+      },
+      "teachingsSearch": {
+        "title": "Üzenet keresése",
+        "text": "A címe, az előadó vagy a leírásának egy szava alapján."
+      },
+      "teachingsFilters": {
+        "title": "Szűrés",
+        "text": "Válassz előadót, évet vagy alkalmat."
+      },
+      "teachingsCategories": {
+        "title": "Témák",
+        "text": "Válts egyik témáról a másikra; a „Letöltve” megtartja az üzeneteidet az offline hallgatáshoz."
+      },
+      "ministryNations": {
+        "title": "A nemzetek",
+        "text": "Forgasd a földgömböt azokkal a nemzetekkel, ahol jelen van a szolgálat, és imádkozz mindegyikért."
+      },
+      "ministryLives": {
+        "title": "Alapítónk és vezetőnk",
+        "text": "Életük, fontos dátumaik és amit Isten általuk tett."
+      },
+      "ministryMenu": {
+        "title": "Célunk, missziós munkásaink és hőseink",
+        "text": "A szolgálat három célja, és azok élete, akik szolgálták."
+      },
+      "eventsNext": {
+        "title": "Közösségi események",
+        "text": "A következő itt jelenik meg: koppints rá a programjáért, regisztrálj, kérj emlékeztetőt, vagy add hozzá a naptáradhoz."
+      },
+      "donateAmounts": {
+        "title": "Az adományod",
+        "text": "Válassz összeget, vagy add meg a sajátodat. A támogatásod életben tartja az alkalmazást az egész közösség számára."
+      },
+      "donateMethod": {
+        "title": "A fizetési módod",
+        "text": "Mobile Money vagy kártya, az országod pénznemében."
+      },
+      "donateGive": {
+        "title": "Adományozás",
+        "text": "A fizetés biztonságos oldalon keresztül történik. „A jókedvű adakozót szereti az Isten” (2Korinthus 9,7)."
+      },
+      "premiumBenefits": {
+        "title": "Amit a Premium hozzátesz",
+        "text": "Extra kényelem, például offline tanítások, az éved Istennel vagy a widget. Az alkalmazás szíve ingyenes marad."
+      },
+      "premiumPlans": {
+        "title": "A csomagok",
+        "text": "Válaszd a számodra megfelelő időtartamot: havi, féléves, éves vagy élethosszig tartó."
+      },
+      "documentsSearch": {
+        "title": "Dokumentum keresése",
+        "text": "A címe, leírása vagy kategóriája alapján. Koppints egy dokumentumra a megnyitáshoz, a nyílra a megtartáshoz."
+      },
+      "documentsCategories": {
+        "title": "Kategóriák",
+        "text": "Böngészd a könyvtárat témáról témára."
+      },
+      "notificationsInbox": {
+        "title": "Hirdetések",
+        "text": "A vezetőid hírei itt érkeznek meg, képeikkel és PDF-jeikkel."
+      }
+    }
+  }
+}

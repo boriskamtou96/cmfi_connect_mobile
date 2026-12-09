@@ -63,14 +63,14 @@ class VerseBackground {
 /// the colors, all dark enough for the white words. The member can also
 /// take their own photo (`VerseBackground.own`).
 const verseBackgrounds = [
-  VerseBackground.photo('ridge', 'assets/photos/dawn_ridge.jpg'),
-  VerseBackground.photo('rays', 'assets/photos/dawn_rays.jpg'),
-  VerseBackground.photo('valley', 'assets/photos/dawn_valley.jpg'),
-  VerseBackground.photo('peaks', 'assets/photos/dawn_peaks.jpg'),
-  VerseBackground.photo('haze', 'assets/photos/dawn_haze.jpg'),
-  VerseBackground.photo('sea', 'assets/photos/dawn_sea.jpg'),
-  VerseBackground.photo('clouds', 'assets/photos/dawn_clouds.jpg'),
-  VerseBackground.photo('field', 'assets/photos/dawn_field.jpg'),
+  VerseBackground.photo('ridge', 'assets/photos/dawn_ridge.webp'),
+  VerseBackground.photo('rays', 'assets/photos/dawn_rays.webp'),
+  VerseBackground.photo('valley', 'assets/photos/dawn_valley.webp'),
+  VerseBackground.photo('peaks', 'assets/photos/dawn_peaks.webp'),
+  VerseBackground.photo('haze', 'assets/photos/dawn_haze.webp'),
+  VerseBackground.photo('sea', 'assets/photos/dawn_sea.webp'),
+  VerseBackground.photo('clouds', 'assets/photos/dawn_clouds.webp'),
+  VerseBackground.photo('field', 'assets/photos/dawn_field.webp'),
   VerseBackground.colors('night', [Color(0xFF0D427C), AppColors.night]),
   VerseBackground.colors('wine', [Color(0xFF8E2440), Color(0xFF3D0A1A)]),
   VerseBackground.colors('forest', [Color(0xFF1F6B4F), Color(0xFF0A2A1F)]),

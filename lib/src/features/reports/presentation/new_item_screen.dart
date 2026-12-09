@@ -246,8 +246,8 @@ class NewItemScreen extends HookConsumerWidget {
                 ),
                 if (tracksQuantity.value)
                   Padding(
-                    padding: const EdgeInsets.only(
-                      right: AppSpacing.sm,
+                    padding: const EdgeInsetsDirectional.only(
+                      end: AppSpacing.sm,
                       bottom: AppSpacing.md,
                     ),
                     child: LabeledField(
@@ -270,8 +270,8 @@ class NewItemScreen extends HookConsumerWidget {
                 ),
                 if (editing)
                   Padding(
-                    padding: const EdgeInsets.only(
-                      right: AppSpacing.sm,
+                    padding: const EdgeInsetsDirectional.only(
+                      end: AppSpacing.sm,
                       bottom: AppSpacing.md,
                     ),
                     child: Text(

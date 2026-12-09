@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home-screen widget in the launcher's list (TodayWidgetProvider) -->
+<resources>
+    <string name="today_widget_name">Отчёт за день</string>
+    <string name="today_widget_description">Твой отчёт за день и твои цели.</string>
+    <string name="today_widget_title">Сегодня</string>
+    <string name="today_widget_todo">Заполнить</string>
+    <!-- the "Verset du jour" widget (VerseWidgetProvider) -->
+    <string name="verse_widget_name">Стих дня</string>
+    <string name="verse_widget_description">Стих из Библии каждый день.</string>
+    <string name="verse_widget_title">Стих дня</string>
+    <string name="verse_widget_empty">Открой приложение, чтобы получить стих дня.</string>
+    <string name="verse_widget_sample">Ибо так возлюбил Бог мир, что отдал Сына Своего Единородного.</string>
+    <string name="verse_widget_sample_reference">Иоанна 3:16</string>
+</resources>

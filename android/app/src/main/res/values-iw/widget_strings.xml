@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home-screen widget in the launcher's list (TodayWidgetProvider) -->
+<resources>
+    <string name="today_widget_name">הדוח של היום</string>
+    <string name="today_widget_description">הדוח של היום שלך והיעדים שלך.</string>
+    <string name="today_widget_title">היום</string>
+    <string name="today_widget_todo">למילוי</string>
+    <!-- the "Verset du jour" widget (VerseWidgetProvider) -->
+    <string name="verse_widget_name">פסוק היום</string>
+    <string name="verse_widget_description">פסוק מהמקרא בכל יום.</string>
+    <string name="verse_widget_title">פסוק היום</string>
+    <string name="verse_widget_empty">פתח את האפליקציה כדי לקבל את פסוק היום.</string>
+    <string name="verse_widget_sample">כִּי כֹה אָהַב אֱלֹהִים אֶת הָעוֹלָם, עַד אֲשֶׁר נָתַן אֶת בְּנוֹ יְחִידוֹ.</string>
+    <string name="verse_widget_sample_reference">יוחנן 3:16</string>
+</resources>

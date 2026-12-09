@@ -61,7 +61,11 @@ class HymnTile extends StatelessWidget {
         Expanded(
           child: Semantics(
             button: true,
-            label: '${t.hymns.number(number: hymn.number)}, ${hymn.title}',
+            label: [
+              t.hymns.number(number: hymn.number),
+              hymn.title,
+              if (hymn.audio != null) t.hymns.audio.hasAudio,
+            ].join(', '),
             excludeSemantics: true,
             child: InkWell(
               onTap: onTap,
@@ -94,16 +98,36 @@ class HymnTile extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          HighlightedText(
-                            hymn.title,
-                            query: query,
-                            // the star and the menu leave less room
-                            maxLines: 2,
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
-                              color: accent ?? scheme.onSurface,
-                            ),
+                          // a small headphone after the title: it can be heard
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Flexible(
+                                child: HighlightedText(
+                                  hymn.title,
+                                  query: query,
+                                  // the star and the menu leave less room
+                                  maxLines: 2,
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w700,
+                                    color: accent ?? scheme.onSurface,
+                                  ),
+                                ),
+                              ),
+                              if (hymn.audio != null)
+                                Padding(
+                                  padding: const EdgeInsetsDirectional.only(
+                                    start: 6,
+                                    top: 3,
+                                  ),
+                                  child: Icon(
+                                    AppIcons.listen,
+                                    size: 15,
+                                    color: module.onSoft,
+                                  ),
+                                ),
+                            ],
                           ),
                           if (second.isNotEmpty && second != hymn.title) ...[
                             const SizedBox(height: 2),

@@ -288,7 +288,10 @@ class _Path extends ConsumerWidget {
               child: RefreshIndicator.adaptive(
                 onRefresh: () => ref.refresh(gamePathProvider.future),
                 child: ListView(
-                  padding: const EdgeInsets.only(bottom: AppSpacing.xl),
+                  padding: EdgeInsets.only(
+                    bottom:
+                        AppSpacing.xl + MediaQuery.paddingOf(context).bottom,
+                  ),
                   children: [
                     TourTarget(
                       step: TourStep.gamesExtras,

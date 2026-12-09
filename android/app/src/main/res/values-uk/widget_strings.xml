@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home-screen widget in the launcher's list (TodayWidgetProvider) -->
+<resources>
+    <string name="today_widget_name">Звіт на сьогодні</string>
+    <string name="today_widget_description">Твій звіт дня та твої цілі.</string>
+    <string name="today_widget_title">Сьогодні</string>
+    <string name="today_widget_todo">Заповнити</string>
+    <!-- the "Verset du jour" widget (VerseWidgetProvider) -->
+    <string name="verse_widget_name">Вірш дня</string>
+    <string name="verse_widget_description">Біблійний вірш щодня.</string>
+    <string name="verse_widget_title">Вірш дня</string>
+    <string name="verse_widget_empty">Відкрий застосунок, щоб отримати вірш дня.</string>
+    <string name="verse_widget_sample">Бо так Бог полюбив світ, що дав Сина Свого Однородного.</string>
+    <string name="verse_widget_sample_reference">Івана 3:16</string>
+</resources>

@@ -1,0 +1,5 @@
+/* Siri phrases (SiriShortcuts.swift): ${applicationName} is the app's name */
+"Fill in my report in ${applicationName}" = "Jaza ripoti yangu katika ${applicationName}";
+"Open my report in ${applicationName}" = "Fungua ripoti yangu katika ${applicationName}";
+"Start the retreat in ${applicationName}" = "Anza mafungo katika ${applicationName}";
+"Pray with ${applicationName}" = "Omba na ${applicationName}";

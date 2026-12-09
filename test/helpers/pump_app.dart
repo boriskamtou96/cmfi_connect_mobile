@@ -58,6 +58,7 @@ import 'package:cmfi_connect/src/features/finances/infrastructure/finances_stora
 import 'package:cmfi_connect/src/features/games/infrastructure/game_storage.dart';
 import 'package:cmfi_connect/src/features/games/infrastructure/games_api.dart';
 import 'package:cmfi_connect/src/features/home/presentation/home_screen.dart';
+import 'package:cmfi_connect/src/features/hymns/infrastructure/hymn_audio_files.dart';
 import 'package:cmfi_connect/src/features/hymns/infrastructure/hymn_book_storage.dart';
 import 'package:cmfi_connect/src/features/hymns/infrastructure/hymns_api.dart';
 import 'package:cmfi_connect/src/features/members/infrastructure/members_api.dart';
@@ -148,6 +149,7 @@ class TestApp {
     required this.teachingsApi,
     required this.player,
     required this.teachingFiles,
+    required this.hymnAudioFiles,
     required this.soulsStorage,
     required this.soulsApi,
     required this.syncApi,
@@ -217,6 +219,7 @@ class TestApp {
   final FakeTeachingsApi teachingsApi;
   final FakeAudioPlayback player;
   final FakeTeachingFiles teachingFiles;
+  final FakeHymnAudioFiles hymnAudioFiles;
   final FakeSoulsStorage soulsStorage;
   final FakeSoulsApi soulsApi;
 
@@ -267,6 +270,7 @@ Future<TestApp> pumpApp(
   FakeSavedLoginStorage? savedLogin,
   FakeTeachingsApi? teachingsApi,
   FakeTeachingFiles? teachingFiles,
+  FakeHymnAudioFiles? hymnAudioFiles,
   FakeSoulsStorage? soulsStorage,
   FakeSoulsApi? soulsApi,
   FakeSyncApi? syncApi,
@@ -377,6 +381,7 @@ Future<TestApp> pumpApp(
   final teachings = teachingsApi ?? FakeTeachingsApi();
   final player = FakeAudioPlayback();
   final files = teachingFiles ?? FakeTeachingFiles();
+  final hymnAudio = hymnAudioFiles ?? FakeHymnAudioFiles();
   final souls = soulsStorage ?? FakeSoulsStorage();
   final soulsServer = soulsApi ?? FakeSoulsApi();
   final syncServer = syncApi ?? FakeSyncApi();
@@ -451,6 +456,7 @@ Future<TestApp> pumpApp(
       ambientPlayerProvider.overrideWithValue(FakeAmbientPlayer()),
       ambiencesProvider.overrideWith((ref) async => ambiences),
       teachingFilesProvider.overrideWithValue(files),
+      hymnAudioFilesProvider.overrideWithValue(hymnAudio),
       soulsStorageProvider.overrideWithValue(souls),
       soulsApiProvider.overrideWithValue(soulsServer),
       syncApiProvider.overrideWithValue(syncServer),
@@ -547,6 +553,7 @@ Future<TestApp> pumpApp(
     teachingsApi: teachings,
     player: player,
     teachingFiles: files,
+    hymnAudioFiles: hymnAudio,
     soulsStorage: souls,
     soulsApi: soulsServer,
     syncApi: syncServer,

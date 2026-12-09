@@ -1,0 +1,89 @@
+{
+  "morning": [
+    "Dá graças pela noite, pelo novo dia e pelas boas obras que o Senhor preparou de antemão para este dia.",
+    "Consagra-te ao Senhor. Pede para seres cheio do Espírito Santo.",
+    "Pede o teu pão de cada dia e as tuas outras necessidades básicas: o transporte, etc.",
+    "Coloca debaixo do sangue de Jesus o teu corpo, a tua vida, o teu trabalho, as tuas finanças, os teus sentimentos, o teu pensamento e a tua vontade. Coloca também debaixo do sangue de Jesus todos os que amas e tudo o que lhes pertence, para a sua proteção contra os ataques de Satanás.",
+    "Ora pelo teu emprego e por tudo o que nele acontecer hoje.",
+    "Ora mais uma vez pelo teu emprego.",
+    "Ora para teres uma atitude correta para com todos os que encontrares hoje.",
+    "Pede para seres conduzido à pessoa a quem darás testemunho hoje.",
+    "Pede que a pessoa a quem darás testemunho seja salva.",
+    "Ora por todos os teus compromissos do dia.",
+    "Ora pelos membros da tua família.",
+    "Ora pelo teu amigo, pelos teus amigos e por todos os que amas.",
+    "Ora pela tua aparência: o que vais usar e como te vais vestir.",
+    "Ora pela forma como vais usar o tempo hoje: como o empregar, como o remir e como te preparar para prestar contas dele diante do tribunal de Cristo.",
+    "Pede ao Senhor que prepare o teu coração para todos os acontecimentos e todas as pessoas imprevistas que surgirem no teu caminho hoje. Louva o Senhor."
+  ],
+  "noon": [
+    "Confessa todo o pecado cometido desde a manhã. Sê cheio do Espírito Santo.",
+    "Agradece a Deus por tudo o que aconteceu desde a manhã, ponto por ponto, e pelas orações respondidas.",
+    "Ora pela tua assembleia.",
+    "Ora por todos os dirigentes espirituais.",
+    "Ora por cinco pessoas que ainda não creram.",
+    "Ora pelas cinco pessoas seguintes da tua lista que ainda não creram no Senhor.",
+    "Ora por cinco crentes.",
+    "Ora por cinco desviados.",
+    "Ora por dois ministérios que servem o Senhor no teu país ou noutra parte do mundo.",
+    "Ora pelo ministério de que fazes parte, pela tua presença ou pelas tuas ofertas.",
+    "Continua a orar pelo ministério de que fazes parte.",
+    "Continua ainda a orar pelo ministério de que fazes parte.",
+    "Ora por uma região ou um país não evangelizado.",
+    "Ora pelos dirigentes políticos do teu país e pelo seu progresso: a paz, a estabilidade, etc.",
+    "Agradece ao Senhor o privilégio de orar e este momento de oração. Canta-Lhe um cântico."
+  ],
+  "evening": [
+    "Confessa todos os pecados cometidos esta tarde em pensamento, palavra e ação. Arrepende-te e abandona o pecado e o caminho pecaminoso. Sê cheio do Espírito Santo.",
+    "Ora pela tua vida de oração.",
+    "Ora pelas necessidades mais importantes do teu crescimento e do teu progresso espirituais, por exemplo as tuas dificuldades no jejum.",
+    "Ora mais uma vez pelas necessidades do teu crescimento e do teu progresso espirituais, por exemplo as tuas dificuldades no ministério.",
+    "Ora ainda pelas necessidades do teu crescimento e do teu progresso espirituais, por exemplo as tuas dificuldades no carácter cristão.",
+    "Ora pelo teu ministério para com o Senhor.",
+    "Ora pelo teu ministério para com o Corpo de Cristo.",
+    "Ora pelo teu ministério para com o mundo.",
+    "Pede ao Senhor a Sua direção para a expansão do teu ministério.",
+    "Ora pelos teus cooperadores.",
+    "Ora mais uma vez pelos teus cooperadores.",
+    "Ora pelo ministério do teu amigo ou de alguém que amas.",
+    "Ora pelos inimigos do teu ministério.",
+    "Ora pelo teu crescimento na experiência espiritual.",
+    "Dá graças por tudo o que aconteceu."
+  ],
+  "night": [
+    "Confessa todo o pecado cometido desde o teu último momento de oração. Dá graças ao Senhor por tudo o que foi realizado hoje, sobretudo desde a última oração.",
+    "Ora pelos sinais que devem acompanhar o teu ministério.",
+    "Ora pelos sinais que devem acompanhar o ministério dos outros.",
+    "Ora pela expansão do teu ministério.",
+    "Ora pela cura de alguns crentes.",
+    "Ora pela cura de alguns incrédulos.",
+    "Ora por toda a necessidade financeira.",
+    "Ora por todo o projeto material que empreendeste.",
+    "Ora pelas organizações de tradução e de edição da Bíblia.",
+    "Ora pelo avanço do Evangelho num país muçulmano.",
+    "Ora pelo avanço do Evangelho num país hindu.",
+    "Ora pelo avanço do Evangelho na China.",
+    "Ora pelo avanço do Evangelho numa tribo que o Evangelho ainda não alcançou.",
+    "Louva o Senhor pelas bênçãos que recebeste em Cristo.",
+    "Louva e agradece ao Senhor pelo que foi realizado hoje. Entrega-te a Ele, com todos os que amas, para a Sua proteção durante a noite."
+  ],
+  "nations": {
+    "unreached": [
+      "Afeganistão", "Argélia", "Arábia Saudita", "Butão", "Brunei", "Comores", "Coreia do Norte",
+      "Djibuti", "Emirados Árabes Unidos", "Gâmbia", "Guiné", "Iraque", "Irão", "Jordânia", "Kuwait",
+      "Laos", "Líbia", "Maldivas", "Mali", "Marrocos", "Mauritânia", "Níger", "Omã", "Usbequistão",
+      "Paquistão", "Catar", "Senegal", "Somália", "Sudão", "Síria", "Tajiquistão", "Tunísia",
+      "Turquemenistão", "Turquia", "Iémen"
+    ],
+    "muslim": [
+      "Argélia", "Arábia Saudita", "Azerbaijão", "Bangladesh", "Egito", "Indonésia", "Iraque", "Irão",
+      "Jordânia", "Líbia", "Malásia", "Mali", "Marrocos", "Mauritânia", "Níger", "Omã", "Paquistão",
+      "Senegal", "Somália", "Sudão", "Síria", "Tunísia", "Turquia", "Iémen"
+    ],
+    "hindu": ["Índia", "Nepal", "Maurícia", "Bali (Indonésia)"],
+    "peoples": [
+      "os fulas", "os haúças", "os tuaregues", "os uólofes", "os canúris", "os somalis",
+      "os berberes", "os árabes shuwa", "os mandingas", "os soninquês", "os songais", "os kotokos"
+    ]
+  }
+}

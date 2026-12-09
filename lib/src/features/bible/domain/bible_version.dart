@@ -153,6 +153,51 @@ const bibleVersions = [
         'Indian Revised Version, © 2017–2019 Bridge Connectivity Solutions, '
         'CC BY-SA 4.0',
   ),
+  // Portuguese: Almeida's wording, read in Angola and Mozambique
+  BibleVersion(
+    id: 'por_blj',
+    abbreviation: 'BL',
+    name: 'Bíblia Livre',
+    language: 'pt',
+    megabytes: 6,
+    attribution:
+        'Bíblia Livre, © 2018 Diego Santos, Mario Sérgio e Marco Teles, '
+        'CC BY 3.0',
+  ),
+  BibleVersion(
+    id: 'por_bsl',
+    abbreviation: 'BPM',
+    name: 'Bíblia Portuguesa Mundial',
+    language: 'pt',
+    megabytes: 8,
+  ),
+  BibleVersion(
+    id: 'swh_onmm',
+    abbreviation: 'NENO',
+    name: 'Neno: Maandiko Matakatifu',
+    language: 'sw',
+    megabytes: 7,
+    attribution:
+        'Neno: Maandiko Matakatifu, © 2018, 2024 Biblica, Inc., CC BY-SA 4.0',
+  ),
+  BibleVersion(
+    id: 'swh_ulb',
+    abbreviation: 'ULB',
+    name: 'Biblia Takatifu (ULB)',
+    language: 'sw',
+    megabytes: 6,
+    attribution:
+        'Swahili Unlocked Literal Bible, © 2019 Door43 World Missions '
+        'Community, CC BY-SA 4.0',
+  ),
+  // the Septuagint's numbering of the Psalms (our Psalm 23 is its 22)
+  BibleVersion(
+    id: 'rus_syn',
+    abbreviation: 'СП',
+    name: 'Синодальный перевод',
+    language: 'ru',
+    megabytes: 8,
+  ),
 ];
 
 /// The Bibles of Biblica's licence on the YouVersion Platform (the same

@@ -672,6 +672,7 @@ class _Translations$hymns$de extends Translations$hymns$fr {
 	@override String get changeBook => 'Liederbuch wechseln';
 	@override String get random => 'Zufällig';
 	@override late final _Translations$hymns$lyrics$de lyrics = _Translations$hymns$lyrics$de._(_root);
+	@override late final _Translations$hymns$audio$de audio = _Translations$hymns$audio$de._(_root);
 }
 
 // Path: comingSoon
@@ -3384,6 +3385,22 @@ class _Translations$hymns$lyrics$de extends Translations$hymns$lyrics$fr {
 	@override String get shareText => 'Text teilen';
 	@override String get copy => 'Kopieren';
 	@override String reference({required Object number, required Object title}) => '— Lied ${number}, ${title}';
+}
+
+// Path: hymns.audio
+class _Translations$hymns$audio$de extends Translations$hymns$audio$fr {
+	_Translations$hymns$audio$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get listen => 'Dieses Lied anhören';
+	@override String get pause => 'Pause';
+	@override String get resume => 'Fortsetzen';
+	@override String get stop => 'Wiedergabe beenden';
+	@override String get offline => 'Ohne Netz lässt sich dieses Lied noch nicht anhören. Einmal gehört, bleibt es auf deinem Handy.';
+	@override String get hasAudio => 'Zum Anhören';
+	@override String get nowPlaying => 'Wird abgespielt';
 }
 
 // Path: events.tabs
@@ -6941,6 +6958,13 @@ extension on TranslationsDe {
 			'hymns.lyrics.shareText' => 'Text teilen',
 			'hymns.lyrics.copy' => 'Kopieren',
 			'hymns.lyrics.reference' => ({required Object number, required Object title}) => '— Lied ${number}, ${title}',
+			'hymns.audio.listen' => 'Dieses Lied anhören',
+			'hymns.audio.pause' => 'Pause',
+			'hymns.audio.resume' => 'Fortsetzen',
+			'hymns.audio.stop' => 'Wiedergabe beenden',
+			'hymns.audio.offline' => 'Ohne Netz lässt sich dieses Lied noch nicht anhören. Einmal gehört, bleibt es auf deinem Handy.',
+			'hymns.audio.hasAudio' => 'Zum Anhören',
+			'hymns.audio.nowPlaying' => 'Wird abgespielt',
 			'comingSoon.badge' => 'Bald verfügbar',
 			'comingSoon.backHome' => 'Zurück zum Start',
 			'events.title' => 'Veranstaltungen',
@@ -7243,6 +7267,8 @@ extension on TranslationsDe {
 			'premium.end.dayTitle' => 'Dein Premium endet morgen',
 			'premium.end.dayBody' => 'Verlängere es jetzt, damit nichts verloren geht: Der neue Zeitraum kommt ans Ende.',
 			'premium.end.renewTitle' => 'Dein Premium verlängert sich bald',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => 'Am ${date} kommt eine Zahlungsanfrage auf dein Handy: Bestätige sie mit deiner PIN, um weiterzumachen.',
 			'premium.nudge.title' => 'Behalte deinen Weg im Blick',
 			'premium.nudge.text' => 'Dein Jahr mit Gott, die Entwicklung deiner Ziele und das Widget für den Startbildschirm.',
@@ -7250,8 +7276,6 @@ extension on TranslationsDe {
 			'premium.nudge.close' => 'Ausblenden',
 			'premium.preview' => 'Vorschau deiner Ziele mit Premium',
 			'premium.renewal.line' => ({required Object date, required Object phone}) => 'Automatische Verlängerung: nächste Zahlungsanfrage am ${date}, an ${phone}.',
-			_ => null,
-		} ?? switch (path) {
 			'premium.renewal.stop' => 'Verlängerung beenden',
 			'premium.renewal.stopTitle' => 'Verlängerung beenden?',
 			'premium.renewal.stopText' => 'Es werden keine Zahlungsanfragen mehr gesendet. Premium läuft bis zum Ende des Zeitraums weiter.',
@@ -7757,6 +7781,8 @@ extension on TranslationsDe {
 			'bible.highlights' => 'Markiert',
 			'bible.noFavorites' => 'Tippe auf einen Vers und dann auf „Zu Meine Verse hinzufügen“, um ihn hier wiederzufinden.',
 			'bible.noHighlights' => 'Tippe auf einen Vers und dann auf eine Farbe, um ihn zu markieren.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.tapHint' => 'Tippe auf einen Vers, um ihn zu markieren, zu merken, zu kopieren oder zu teilen.',
 			'bible.highlight' => ({required Object color}) => '${color} markieren',
 			'bible.colors.yellow' => 'Gelb',
@@ -7764,8 +7790,6 @@ extension on TranslationsDe {
 			'bible.colors.blue' => 'Blau',
 			'bible.colors.pink' => 'Rosa',
 			'bible.removeHighlight' => 'Farbe entfernen',
-			_ => null,
-		} ?? switch (path) {
 			'bible.addFavorite' => 'Zu Meine Verse hinzufügen',
 			'bible.removeFavorite' => 'Aus Meine Verse entfernen',
 			'bible.favoriteAdded' => 'Zu Meine Verse hinzugefügt',
@@ -8271,6 +8295,8 @@ extension on TranslationsDe {
 			'biblePlan.customDays' => 'Anzahl der Tage',
 			'biblePlan.customDaysHint' => 'Von 1 bis 730 Tagen',
 			'biblePlan.endsOn' => ({required Object date}) => 'Endet am ${date}',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'Der Plan beginnt am ${date}.',
 			'biblePlan.start' => 'Plan beginnen',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => 'Tag ${day} von ${total}',
@@ -8278,8 +8304,6 @@ extension on TranslationsDe {
 			'biblePlan.todayDone' => 'Die heutige Lesung ist erledigt. Bravo!',
 			'biblePlan.read' => 'Lesen',
 			'biblePlan.behind' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Tag im Rückstand', other: '${n} Tage im Rückstand', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.catchUp' => 'Tippe hier, um die offenen Kapitel zu sehen.',
 			'biblePlan.catchUpShort' => 'nachholen',
 			'biblePlan.chaptersRead' => ({required Object read, required Object total}) => '${read} von ${total} Kapiteln',
@@ -8785,6 +8809,8 @@ extension on TranslationsDe {
 			'finances.plan.choosePercent' => 'Prozentsatz wählen',
 			'finances.plan.nothingPlanned' => 'Diesen Monat nichts geplant',
 			'finances.plan.paid' => 'Bezahlt',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.unassigned' => 'Nicht verteilt',
 			'finances.plan.overIncome' => ({required Object amount}) => 'Du planst ${amount} mehr als dein Einkommen.',
 			'finances.plan.advised' => 'Empfohlener Plan',
@@ -8792,8 +8818,6 @@ extension on TranslationsDe {
 			'finances.plan.titheToGive' => 'Diesen Monat zu geben',
 			'finances.plan.planned' => 'Geplant',
 			'finances.plan.spent' => 'Ausgegeben',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.left' => 'Rest',
 			'finances.plan.note' => ({required Object amount}) => '${amount} eintragen',
 			'finances.plan.noteAmount' => 'Einen Betrag eintragen',
@@ -9299,6 +9323,8 @@ extension on TranslationsDe {
 			'games.journey.stage' => ({required Object n, required Object total}) => 'Etappe ${n} von ${total}',
 			'games.journey.places.0' => 'Ägypten',
 			'games.journey.places.1' => 'Der Auszug aus Ägypten',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.places.2' => 'Das Rote Meer',
 			'games.journey.places.3' => 'Elim',
 			'games.journey.places.4' => 'Raphidim',
@@ -9306,8 +9332,6 @@ extension on TranslationsDe {
 			'games.journey.places.6' => 'Die Stiftshütte',
 			'games.journey.places.7' => 'Kades',
 			'games.journey.places.8' => 'Die Ebenen Moabs',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.9' => 'Der Jordan',
 			'games.journey.places.10' => 'Jericho',
 			'games.journey.places.11' => 'Kanaan',

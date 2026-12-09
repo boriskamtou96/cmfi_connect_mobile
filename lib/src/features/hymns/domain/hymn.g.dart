@@ -37,6 +37,9 @@ _Hymn _$HymnFromJson(Map<String, dynamic> json) => _Hymn(
   parts: (json['parts'] as List<dynamic>)
       .map((e) => HymnPart.fromJson(e as Map<String, dynamic>))
       .toList(),
+  audio: json['audio'] == null
+      ? null
+      : HymnAudio.fromJson(json['audio'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$HymnToJson(_Hymn instance) => <String, dynamic>{
@@ -45,7 +48,21 @@ Map<String, dynamic> _$HymnToJson(_Hymn instance) => <String, dynamic>{
   'author': ?instance.author,
   'first_line': instance.firstLine,
   'parts': instance.parts.map((e) => e.toJson()).toList(),
+  'audio': ?instance.audio?.toJson(),
 };
+
+_HymnAudio _$HymnAudioFromJson(Map<String, dynamic> json) => _HymnAudio(
+  url: json['url'] as String,
+  durationSeconds: (json['duration_seconds'] as num?)?.toInt() ?? 0,
+  sizeBytes: (json['size_bytes'] as num?)?.toInt() ?? 0,
+);
+
+Map<String, dynamic> _$HymnAudioToJson(_HymnAudio instance) =>
+    <String, dynamic>{
+      'url': instance.url,
+      'duration_seconds': instance.durationSeconds,
+      'size_bytes': instance.sizeBytes,
+    };
 
 _HymnBook _$HymnBookFromJson(Map<String, dynamic> json) => _HymnBook(
   code: json['code'] as String,

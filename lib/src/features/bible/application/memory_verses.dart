@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/i18n/strings.g.dart';
 import '../../../core/services/local_notifications.dart';
+import '../../../core/storage/local_store.dart';
 import '../../../core/storage/preferences.dart';
 import '../../../core/sync/account_sync.dart';
 import '../../../core/utils/date_extensions.dart';
@@ -15,12 +16,13 @@ part 'memory_verses.g.dart';
 /// midnight).
 typedef MemoryReminder = ({bool on, int minutes});
 
-/// The verses learnt by heart, on the phone (key `memory_verses`), the
+/// The verses learnt by heart, on the phone (`LocalStore`) and the account, the
 /// newest first; the reviews of the day and their reminder (key
 /// `memory_reminder`, off until the member turns it on). Nothing goes to the
 /// report: the member chose to keep them apart.
 @Riverpod(keepAlive: true)
 class MemoryVerses extends _$MemoryVerses {
+  /// The key of shared_preferences that held them before the local store.
   static const key = 'memory_verses';
 
   /// On the account (`AccountSync`): one item per passage, with its progress.
@@ -33,18 +35,41 @@ class MemoryVerses extends _$MemoryVerses {
 
   @override
   List<MemoryVerse> build() {
-    final raw = ref.watch(sharedPreferencesProvider).getString(key);
-    if (raw == null) {
-      return const [];
+    final items = ref
+        .watch(localStoreProvider)
+        .adopt(
+          syncName,
+          preferences: ref.watch(sharedPreferencesProvider),
+          legacyKey: key,
+          // a JSON list, the newest first, before the local store: kept
+          // oldest first, like the verses added later
+          convert: (legacy) => {
+            for (final raw
+                in (jsonDecode(legacy as String) as List<dynamic>).reversed)
+              MemoryVerse.fromJson(raw as Map<String, dynamic>).id: raw,
+          },
+        );
+    final verses = <MemoryVerse>[];
+    // the store keeps them in the order they were added: the newest first
+    for (final value in items.values.toList().reversed) {
+      try {
+        verses.add(MemoryVerse.fromJson(value! as Map<String, dynamic>));
+      } on Object {
+        // unreadable: left out
+      }
     }
-    try {
-      return [
-        for (final json in jsonDecode(raw) as List<dynamic>)
-          MemoryVerse.fromJson(json as Map<String, dynamic>),
-      ];
-    } on Object {
-      return const [];
-    }
+    return _newestFirst(verses);
+  }
+
+  /// By day added, the newest first; added the same day, the latest first
+  /// ([verses] already are).
+  static List<MemoryVerse> _newestFirst(List<MemoryVerse> verses) {
+    final order = [...verses.indexed]
+      ..sort((a, b) {
+        final byDay = b.$2.added.compareTo(a.$2.added);
+        return byDay != 0 ? byDay : a.$1.compareTo(b.$1);
+      });
+    return [for (final (_, verse) in order) verse];
   }
 
   Future<void> _save(List<MemoryVerse> verses) async {
@@ -55,12 +80,10 @@ class MemoryVerses extends _$MemoryVerses {
 
   Future<void> _write(List<MemoryVerse> verses) async {
     state = verses;
-    await ref
-        .read(sharedPreferencesProvider)
-        .setString(
-          key,
-          jsonEncode([for (final verse in verses) verse.toJson()]),
-        );
+    // oldest first: a new verse is a new row at the end
+    await ref.read(localStoreProvider).save(syncName, {
+      for (final verse in verses.reversed) verse.id: verse.toJson(),
+    });
   }
 
   /// The verses as the account keeps them.
@@ -79,16 +102,14 @@ class MemoryVerses extends _$MemoryVerses {
       }
     }
     // the latest added first, as on the phone that added them
-    await _write(
-      byId.values.toList()..sort((a, b) => b.added.compareTo(a.added)),
-    );
+    await _write(_newestFirst(byId.values.toList()));
     await reschedule();
   }
 
   /// Signed out: the verses are on the account; their reminders stop.
   Future<void> clearSynced() async {
     state = const [];
-    await ref.read(sharedPreferencesProvider).remove(key);
+    await ref.read(localStoreProvider).clear(syncName);
     await forget();
   }
 

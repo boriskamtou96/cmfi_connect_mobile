@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:cmfi_connect/src/core/storage/local_store.dart';
 import 'package:cmfi_connect/src/core/storage/preferences.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_notes.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible.dart';
@@ -7,16 +10,28 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   late SharedPreferences prefs;
+  late LocalStore store;
   late ProviderContainer container;
 
-  Future<void> start([Map<String, Object> saved = const {}]) async {
+  /// The app launched with [saved] preferences, on [kept] (the store of a
+  /// launch before) or an empty store.
+  Future<void> start([
+    Map<String, Object> saved = const {},
+    LocalStore? kept,
+  ]) async {
     SharedPreferences.setMockInitialValues(saved);
     prefs = await SharedPreferences.getInstance();
+    store = kept ?? LocalStore.memory();
     container = ProviderContainer(
-      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        localStoreProvider.overrideWithValue(store),
+      ],
     );
     addTearDown(container.dispose);
   }
+
+  String kept() => jsonEncode(store.read(BibleNotes.syncName));
 
   setUp(start);
 
@@ -36,7 +51,7 @@ void main() {
     expect(notes.covering(const BibleRef('JHN', 3, 19)), isNull);
     expect(notes.versesWithNotes(const BibleRef('JHN', 3)), {16, 17, 18});
     expect(notes.versesWithNotes(const BibleRef('JHN', 4)), isEmpty);
-    expect(prefs.getString('bible_notes'), contains('Il a tant aimé'));
+    expect(kept(), contains('Il a tant aimé'));
   });
 
   test('a single verse has a short id, the earliest anchor wins', () async {
@@ -114,12 +129,44 @@ void main() {
     expect(container.read(bibleNotesProvider), isNotEmpty);
     await write('  ');
     expect(container.read(bibleNotesProvider), isEmpty);
-    expect(prefs.getString('bible_notes'), '[]');
+    expect(store.read(BibleNotes.syncName), isEmpty);
   });
 
   test('a broken stored value reads as no notes', () async {
     await start({'bible_notes': '{'});
     expect(container.read(bibleNotesProvider), isEmpty);
+  });
+
+  test('the notes of an older version move to the local store once', () async {
+    await start({
+      'bible_notes': jsonEncode([
+        {
+          'book': 'JHN',
+          'chapter': 3,
+          'first': 16,
+          'last': 16,
+          'text': 'Ancienne note',
+          'quote': 'q',
+          'version': 'LSG',
+          'created': '2026-11-01T08:00:00.000',
+          'updated': '2026-11-01T08:00:00.000',
+        },
+      ]),
+    });
+    expect(
+      container.read(bibleNotesProvider)['JHN.3.16']?.text,
+      'Ancienne note',
+    );
+    await pumpEventQueue();
+    expect(prefs.getString('bible_notes'), isNull);
+    expect(kept(), contains('Ancienne note'));
+
+    // the next launch reads the store
+    await start({}, store);
+    expect(
+      container.read(bibleNotesProvider)['JHN.3.16']?.text,
+      'Ancienne note',
+    );
   });
 
   test('notes come back from the phone', () async {
@@ -133,7 +180,7 @@ void main() {
       quote: 'q',
       version: 'LSG',
     );
-    await start({'bible_notes': prefs.getString('bible_notes')!});
+    await start({}, store);
     expect(container.read(bibleNotesProvider)['JHN.3.16']?.text, 'gardé');
   });
 }

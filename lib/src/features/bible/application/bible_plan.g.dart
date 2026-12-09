@@ -59,7 +59,7 @@ final class BiblePlanProvider
   }
 }
 
-String _$biblePlanHash() => r'd432490e605af9590eefc23af78f72f759c4c10f';
+String _$biblePlanHash() => r'604331697204c1e9145b1bd15cc92299b9641e3e';
 
 /// The Bible reading plan of the member (one at a time), kept on the phone
 /// and on the account (`AccountSync`): what was asked (`bible_plan`, one item

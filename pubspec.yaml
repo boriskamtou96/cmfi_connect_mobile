@@ -120,6 +120,11 @@ dependencies:
   archive: ^4.0.9
   xml: ^6.6.1
   showcaseview: ^5.1.0
+  # The member's growing data (Bible marks, notes, tags, plan, memory verses,
+  # meditations, listening progress, account sync): one SQLite row per item
+  # (core/storage/local_store.dart), not whole JSON blobs in shared_preferences
+  drift: ^2.31.0
+  drift_flutter: ^0.2.8
 
 dev_dependencies:
   flutter_test:
@@ -144,6 +149,9 @@ dev_dependencies:
   # Tests
   mocktail: ^1.0.4
   http_mock_adapter: ^0.6.1
+
+  # Drift tables (core/storage/local_database.dart)
+  drift_dev: ^2.31.0
 
 flutter:
   uses-material-design: true

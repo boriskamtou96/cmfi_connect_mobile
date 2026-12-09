@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../core/storage/local_store.dart';
 import '../../../core/storage/preferences.dart';
 import '../../../core/sync/account_sync.dart';
 import '../domain/bible.dart';
@@ -18,9 +19,11 @@ class BibleTagsState {
   final List<String> names;
 }
 
-/// The member's tags on verses, kept on the phone.
+/// The member's tags on verses, kept on the phone (`LocalStore`) and on the
+/// account.
 @Riverpod(keepAlive: true)
 class BibleTags extends _$BibleTags {
+  /// The key of shared_preferences that held them before the local store.
   static const _key = 'bible_tags';
 
   /// On the account: the tags of each verse, and the list of the names (in
@@ -36,26 +39,39 @@ class BibleTags extends _$BibleTags {
 
   @override
   BibleTagsState build() {
-    final json = ref.watch(sharedPreferencesProvider).getString(_key);
-    if (json == null) {
-      return const BibleTagsState();
+    final store = ref.watch(localStoreProvider)
+      ..adoptInto(
+        {
+          // {names, byVerse} in one JSON, before the local store
+          syncName: (legacy) => {
+            for (final MapEntry(:key, :value)
+                in (_legacy(legacy)['byVerse'] as Map<String, dynamic>).entries)
+              key: value as List<dynamic>,
+          },
+          syncNamesName: (legacy) => {'all': _legacy(legacy)['names'] as List},
+        },
+        preferences: ref.watch(sharedPreferencesProvider),
+        legacyKey: _key,
+      );
+    List<String> strings(Object? raw) => [
+      if (raw is List<dynamic>)
+        for (final item in raw)
+          if (item is String) item,
+    ];
+    final byVerse = <String, List<String>>{
+      for (final MapEntry(:key, :value) in store.read(syncName).entries)
+        if (strings(value) case final tags when tags.isNotEmpty) key: tags,
+    };
+    final names = strings(store.read(syncNamesName)['all']);
+    // a name on a verse is always in the list
+    for (final tags in byVerse.values) {
+      names.addAll(tags.where((tag) => !names.contains(tag)));
     }
-    try {
-      final data = jsonDecode(json) as Map<String, dynamic>;
-      final names = <String>[
-        for (final raw in data['names'] as List<dynamic>) raw as String,
-      ];
-      final byVerse = <String, List<String>>{
-        for (final entry in (data['byVerse'] as Map<String, dynamic>).entries)
-          if ([for (final raw in entry.value as List<dynamic>) raw as String]
-              case final tags when tags.isNotEmpty)
-            entry.key: tags,
-      };
-      return BibleTagsState(byVerse: byVerse, names: names);
-    } on Object {
-      return const BibleTagsState();
-    }
+    return BibleTagsState(byVerse: byVerse, names: names);
   }
+
+  static Map<String, dynamic> _legacy(Object legacy) =>
+      jsonDecode(legacy as String) as Map<String, dynamic>;
 
   String? _existing(String name) {
     final lower = name.toLowerCase();
@@ -254,7 +270,9 @@ class BibleTags extends _$BibleTags {
   /// Signed out: they are on the account.
   Future<void> clearSynced() async {
     state = const BibleTagsState();
-    await ref.read(sharedPreferencesProvider).remove(_key);
+    final store = ref.read(localStoreProvider);
+    await store.clear(syncName);
+    await store.clear(syncNamesName);
   }
 
   /// Name → number of verses carrying it (0 included).
@@ -270,10 +288,9 @@ class BibleTags extends _$BibleTags {
     await sync.changed(syncNamesName);
   }
 
-  Future<void> _write() => ref
-      .read(sharedPreferencesProvider)
-      .setString(
-        _key,
-        jsonEncode({'names': state.names, 'byVerse': state.byVerse}),
-      );
+  Future<void> _write() async {
+    final store = ref.read(localStoreProvider);
+    await store.save(syncName, synced());
+    await store.save(syncNamesName, syncedNames());
+  }
 }

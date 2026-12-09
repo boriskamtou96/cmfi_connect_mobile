@@ -12,6 +12,7 @@ import 'src/core/i18n/languages.dart';
 import 'src/core/i18n/strings.g.dart';
 import 'src/core/services/app_log.dart';
 import 'src/core/services/crash_reporting.dart';
+import 'src/core/storage/local_store.dart';
 import 'src/core/storage/preferences.dart';
 import 'src/core/sync/account_sync.dart';
 import 'src/features/update/presentation/app_update_gate.dart';
@@ -24,7 +25,12 @@ Future<void> bootstrap(Flavor flavor) async {
   FlutterNativeSplash.preserve(widgetsBinding: binding);
 
   setUpLanguages();
-  final preferences = await SharedPreferences.getInstance();
+  // read at once: the small settings, and the data that grows (SQLite,
+  // queried off the main isolate)
+  final (preferences, localStore) = await (
+    SharedPreferences.getInstance(),
+    LocalStore.open(),
+  ).wait;
   final language = preferences.getString(SavedLanguage.key);
   if (language != null) {
     await LocaleSettings.setLocaleRaw(language);
@@ -51,6 +57,7 @@ Future<void> bootstrap(Flavor flavor) async {
       overrides: [
         flavorProvider.overrideWithValue(flavor),
         sharedPreferencesProvider.overrideWithValue(preferences),
+        localStoreProvider.overrideWithValue(localStore),
         // the data kept on the account, which core doesn't know
         syncedCollectionsProvider.overrideWith(appSyncedCollections),
       ],

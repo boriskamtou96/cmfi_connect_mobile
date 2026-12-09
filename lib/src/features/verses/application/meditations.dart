@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/services/analytics.dart';
+import '../../../core/storage/local_store.dart';
 import '../../../core/storage/preferences.dart';
 import '../../../core/sync/account_sync.dart';
 import '../../reports/application/report_counts.dart';
@@ -14,30 +15,40 @@ part 'meditations.g.dart';
 const meditationCode = 'RDQAD';
 
 /// The guided meditations (04/12/2026), by day, kept on the phone
-/// (`meditations`) and on the account (`AccountSync`, one item a day: a
+/// (`LocalStore`) and on the account (`AccountSync`, one item a day: a
 /// meditation counted on one phone isn't counted again on another). « Terminer » adds one
 /// time and the minutes to « Méditation » in the day's report, once;
 /// « Annuler » takes them back.
 @Riverpod(keepAlive: true)
 class Meditations extends _$Meditations {
+  /// The key of shared_preferences that held them before the local store.
   static const key = 'meditations';
   static const syncName = 'meditations';
 
   @override
   Map<String, Meditation> build() {
-    final raw = ref.watch(sharedPreferencesProvider).getString(key);
-    if (raw == null) {
-      return const {};
+    final items = ref
+        .watch(localStoreProvider)
+        .adopt(
+          syncName,
+          preferences: ref.watch(sharedPreferencesProvider),
+          legacyKey: key,
+          // a JSON list, before the local store
+          convert: (legacy) => {
+            for (final raw in jsonDecode(legacy as String) as List<dynamic>)
+              Meditation.fromJson(raw as Map<String, dynamic>).key: raw,
+          },
+        );
+    final meditations = <String, Meditation>{};
+    for (final value in items.values) {
+      try {
+        final meditation = Meditation.fromJson(value! as Map<String, dynamic>);
+        meditations[meditation.key] = meditation;
+      } on Object {
+        // unreadable: left out
+      }
     }
-    try {
-      final list = [
-        for (final json in jsonDecode(raw) as List<dynamic>)
-          Meditation.fromJson(json as Map<String, dynamic>),
-      ];
-      return {for (final meditation in list) meditation.key: meditation};
-    } on Object {
-      return const {};
-    }
+    return meditations;
   }
 
   /// [day]'s meditation, a new one when none was started.
@@ -127,15 +138,8 @@ class Meditations extends _$Meditations {
   static bool _kept(Meditation meditation) =>
       !meditation.isBlank || meditation.openedAt != null;
 
-  Future<void> _write() => ref
-      .read(sharedPreferencesProvider)
-      .setString(
-        key,
-        jsonEncode([
-          for (final kept in state.values)
-            if (_kept(kept)) kept.toJson(),
-        ]),
-      );
+  Future<void> _write() =>
+      ref.read(localStoreProvider).save(syncName, synced());
 
   /// The meditations as the account keeps them.
   Map<String, Object> synced() => {
@@ -160,7 +164,7 @@ class Meditations extends _$Meditations {
   /// Signed out: they are on the account.
   Future<void> clearSynced() async {
     state = const {};
-    await ref.read(sharedPreferencesProvider).remove(key);
+    await ref.read(localStoreProvider).clear(syncName);
   }
 }
 

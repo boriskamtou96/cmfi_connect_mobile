@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
+import 'package:cmfi_connect/src/core/storage/local_store.dart';
 import 'package:cmfi_connect/src/core/utils/date_extensions.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_home.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_position.dart';
@@ -187,7 +188,10 @@ void main() {
     final app = await openMeditation(tester);
     await tester.enterText(find.byType(TextField).first, 'Il est fidèle');
     await tester.pump();
-    expect(app.preferences.getString('meditations'), contains('Il est fidèle'));
+    expect(
+      jsonEncode(app.container.read(localStoreProvider).read('meditations')),
+      contains('Il est fidèle'),
+    );
 
     await app.container.read(appRouterProvider).maybePop();
     await tester.pumpAndSettle();

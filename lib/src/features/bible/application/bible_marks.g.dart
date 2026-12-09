@@ -70,7 +70,7 @@ final class BibleMarksProvider
   }
 }
 
-String _$bibleMarksHash() => r'58d91ab2676f7ffdbebbaeda45d01a41b2f87f1c';
+String _$bibleMarksHash() => r'd89e96734b5e208d7c7f610eabec7d9b67da54e7';
 
 /// The highlights and favourite verses (by verse key), kept on the phone and
 /// on the account (`AccountSync`, collection [syncName]).

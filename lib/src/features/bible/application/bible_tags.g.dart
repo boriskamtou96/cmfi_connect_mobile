@@ -8,15 +8,18 @@ part of 'bible_tags.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The member's tags on verses, kept on the phone.
+/// The member's tags on verses, kept on the phone (`LocalStore`) and on the
+/// account.
 
 @ProviderFor(BibleTags)
 final bibleTagsProvider = BibleTagsProvider._();
 
-/// The member's tags on verses, kept on the phone.
+/// The member's tags on verses, kept on the phone (`LocalStore`) and on the
+/// account.
 final class BibleTagsProvider
     extends $NotifierProvider<BibleTags, BibleTagsState> {
-  /// The member's tags on verses, kept on the phone.
+  /// The member's tags on verses, kept on the phone (`LocalStore`) and on the
+  /// account.
   BibleTagsProvider._()
     : super(
         from: null,
@@ -44,9 +47,10 @@ final class BibleTagsProvider
   }
 }
 
-String _$bibleTagsHash() => r'eef240bab65ae03163974a1c1fb411b301c736fc';
+String _$bibleTagsHash() => r'4ac54424be8c9b860d4078fa77341156c87bfc57';
 
-/// The member's tags on verses, kept on the phone.
+/// The member's tags on verses, kept on the phone (`LocalStore`) and on the
+/// account.
 
 abstract class _$BibleTags extends $Notifier<BibleTagsState> {
   BibleTagsState build();

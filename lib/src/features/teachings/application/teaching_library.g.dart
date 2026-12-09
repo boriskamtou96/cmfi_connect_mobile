@@ -8,20 +8,20 @@ part of 'teaching_library.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// How far each teaching was heard (key `teaching_progress`: id → [position,
-/// duration] in seconds), to start again where it stopped and to show a bar
+/// How far each teaching was heard (`LocalStore`, collection
+/// `teaching_progress`: id → [position, duration] in seconds), to start again where it stopped and to show a bar
 /// in the list. Kept at sign-out: it is about public messages.
 
 @ProviderFor(TeachingProgress)
 final teachingProgressProvider = TeachingProgressProvider._();
 
-/// How far each teaching was heard (key `teaching_progress`: id → [position,
-/// duration] in seconds), to start again where it stopped and to show a bar
+/// How far each teaching was heard (`LocalStore`, collection
+/// `teaching_progress`: id → [position, duration] in seconds), to start again where it stopped and to show a bar
 /// in the list. Kept at sign-out: it is about public messages.
 final class TeachingProgressProvider
     extends $NotifierProvider<TeachingProgress, Map<int, Listened>> {
-  /// How far each teaching was heard (key `teaching_progress`: id → [position,
-  /// duration] in seconds), to start again where it stopped and to show a bar
+  /// How far each teaching was heard (`LocalStore`, collection
+  /// `teaching_progress`: id → [position, duration] in seconds), to start again where it stopped and to show a bar
   /// in the list. Kept at sign-out: it is about public messages.
   TeachingProgressProvider._()
     : super(
@@ -50,10 +50,10 @@ final class TeachingProgressProvider
   }
 }
 
-String _$teachingProgressHash() => r'f8e912d8d312a28fef438e1eb85832777391573b';
+String _$teachingProgressHash() => r'a5c8472f0b412a92c7cb02a395a186111233e6b4';
 
-/// How far each teaching was heard (key `teaching_progress`: id → [position,
-/// duration] in seconds), to start again where it stopped and to show a bar
+/// How far each teaching was heard (`LocalStore`, collection
+/// `teaching_progress`: id → [position, duration] in seconds), to start again where it stopped and to show a bar
 /// in the list. Kept at sign-out: it is about public messages.
 
 abstract class _$TeachingProgress extends $Notifier<Map<int, Listened>> {

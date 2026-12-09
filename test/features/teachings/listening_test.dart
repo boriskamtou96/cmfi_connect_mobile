@@ -1,5 +1,6 @@
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/core/services/audio_playback.dart';
+import 'package:cmfi_connect/src/core/storage/local_store.dart';
 import 'package:cmfi_connect/src/features/teachings/application/listening.dart';
 import 'package:cmfi_connect/src/features/teachings/application/now_playing.dart';
 import 'package:cmfi_connect/src/features/teachings/application/teaching_library.dart';
@@ -100,7 +101,10 @@ void main() {
     );
     app.player.emit(const PlayerSnapshot(item: _chapter, completed: true));
     await tester.pumpAndSettle();
-    expect(app.preferences.getString(TeachingProgress.key), isNull);
+    expect(
+      app.container.read(localStoreProvider).read(TeachingProgress.key),
+      isEmpty,
+    );
     expect(app.container.read(teachingProgressProvider), isEmpty);
   });
 

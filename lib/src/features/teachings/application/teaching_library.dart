@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/services/media_images.dart';
+import '../../../core/storage/local_store.dart';
 import '../../../core/storage/preferences.dart';
 import '../domain/teaching.dart';
 import '../infrastructure/teaching_files.dart';
@@ -17,8 +18,8 @@ bool isCancel(Object error) =>
 /// Where the member is in a teaching (seconds), and its length.
 typedef Listened = ({int position, int duration});
 
-/// How far each teaching was heard (key `teaching_progress`: id → [position,
-/// duration] in seconds), to start again where it stopped and to show a bar
+/// How far each teaching was heard (`LocalStore`, collection
+/// `teaching_progress`: id → [position, duration] in seconds), to start again where it stopped and to show a bar
 /// in the list. Kept at sign-out: it is about public messages.
 @Riverpod(keepAlive: true)
 class TeachingProgress extends _$TeachingProgress {
@@ -29,22 +30,29 @@ class TeachingProgress extends _$TeachingProgress {
 
   @override
   Map<int, Listened> build() {
-    final raw = ref.watch(sharedPreferencesProvider).getString(key);
-    if (raw == null) {
-      return const {};
+    final items = ref
+        .watch(localStoreProvider)
+        .adopt(
+          key,
+          preferences: ref.watch(sharedPreferencesProvider),
+          legacyKey: key,
+          // one JSON object (id → [position, duration]) before the local store
+          convert: (legacy) => {
+            ...(jsonDecode(legacy as String) as Map<String, dynamic>).map(
+              (id, value) => MapEntry(id, value as Object),
+            ),
+          },
+        );
+    final progress = <int, Listened>{};
+    for (final MapEntry(:key, :value) in items.entries) {
+      if ((int.tryParse(key), value) case (
+        final id?,
+        [final int position, final int duration],
+      )) {
+        progress[id] = (position: position, duration: duration);
+      }
     }
-    try {
-      return {
-        for (final MapEntry(:key, :value)
-            in (jsonDecode(raw) as Map<String, dynamic>).entries)
-          int.parse(key): (
-            position: (value as List<dynamic>)[0] as int,
-            duration: value[1] as int,
-          ),
-      };
-    } on Object {
-      return const {};
-    }
+    return progress;
   }
 
   Future<void> save(int id, Duration position, Duration? duration) async {
@@ -53,15 +61,11 @@ class TeachingProgress extends _$TeachingProgress {
       ...state,
       id: (position: position.inSeconds.clamp(0, 1 << 30), duration: length),
     };
-    await ref
-        .read(sharedPreferencesProvider)
-        .setString(
-          key,
-          jsonEncode({
-            for (final MapEntry(:key, :value) in state.entries)
-              '$key': [value.position, value.duration],
-          }),
-        );
+    // one row written, not the whole list (every 5 s while listening)
+    await ref.read(localStoreProvider).save(key, {
+      for (final MapEntry(:key, :value) in state.entries)
+        '$key': [value.position, value.duration],
+    });
   }
 
   /// From 0 to 1; 0 when never heard.

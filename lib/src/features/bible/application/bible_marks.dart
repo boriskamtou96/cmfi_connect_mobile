@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../core/storage/local_store.dart';
 import '../../../core/storage/preferences.dart';
 import '../../../core/sync/account_sync.dart';
 import '../domain/bible.dart';
@@ -40,6 +41,7 @@ abstract class BibleMark with _$BibleMark {
 /// on the account (`AccountSync`, collection [syncName]).
 @Riverpod(keepAlive: true)
 class BibleMarks extends _$BibleMarks {
+  /// The key of shared_preferences that held them before the local store.
   static const _key = 'bible_marks';
   static const syncName = 'bible_marks';
 
@@ -48,20 +50,31 @@ class BibleMarks extends _$BibleMarks {
 
   @override
   Map<String, BibleMark> build() {
-    final json = ref.watch(sharedPreferencesProvider).getString(_key);
-    if (json == null) {
-      return const {};
+    final items = ref
+        .watch(localStoreProvider)
+        .adopt(
+          syncName,
+          preferences: ref.watch(sharedPreferencesProvider),
+          legacyKey: _key,
+          // a JSON list of marks, before the local store
+          convert: (legacy) => {
+            for (final raw in jsonDecode(legacy as String) as List<dynamic>)
+              (raw as Map<String, dynamic>)['key'] as String: raw,
+          },
+        );
+    final marks = <String, BibleMark>{};
+    for (final MapEntry(:key, :value) in items.entries) {
+      try {
+        if (BibleRef.parse(key) != null) {
+          marks[key] = BibleMark.fromJson(
+            value! as Map<String, dynamic>,
+          ).copyWith(key: key);
+        }
+      } on Object {
+        // unreadable: left out
+      }
     }
-    try {
-      return {
-        for (final raw in jsonDecode(json) as List<dynamic>)
-          if (BibleMark.fromJson(raw as Map<String, dynamic>) case final mark
-              when BibleRef.parse(mark.key) != null)
-            mark.key: mark,
-      };
-    } on Object {
-      return const {};
-    }
+    return marks;
   }
 
   /// Highlights [verses] with [color] (null: removes the highlight).
@@ -106,7 +119,7 @@ class BibleMarks extends _$BibleMarks {
   /// Signed out: they are on the account.
   Future<void> clearSynced() async {
     state = const {};
-    await ref.read(sharedPreferencesProvider).remove(_key);
+    await ref.read(localStoreProvider).clear(syncName);
   }
 
   Future<void> _change(
@@ -143,10 +156,6 @@ class BibleMarks extends _$BibleMarks {
     await ref.read(accountSyncProvider.notifier).changed(syncName);
   }
 
-  Future<void> _write() => ref
-      .read(sharedPreferencesProvider)
-      .setString(
-        _key,
-        jsonEncode([for (final mark in state.values) mark.toJson()]),
-      );
+  Future<void> _write() =>
+      ref.read(localStoreProvider).save(syncName, synced());
 }

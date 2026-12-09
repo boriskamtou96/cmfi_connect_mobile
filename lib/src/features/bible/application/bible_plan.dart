@@ -5,6 +5,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/i18n/strings.g.dart';
 import '../../../core/services/local_notifications.dart';
+import '../../../core/storage/local_store.dart';
 import '../../../core/storage/preferences.dart';
 import '../../../core/sync/account_sync.dart';
 import '../../../core/utils/date_extensions.dart';
@@ -81,6 +82,7 @@ class PlanProgress {
 /// day's reading is done.
 @Riverpod(keepAlive: true)
 class BiblePlan extends _$BiblePlan {
+  /// The keys of shared_preferences that held them before the local store.
   static const _planKey = 'bible_plan';
   static const _readKey = 'bible_plan_read';
   static const syncName = 'bible_plan';
@@ -93,28 +95,57 @@ class BiblePlan extends _$BiblePlan {
   @override
   PlanProgress? build() {
     final preferences = ref.watch(sharedPreferencesProvider);
-    final raw = preferences.getString(_planKey);
-    if (raw == null) {
+    final store = ref.watch(localStoreProvider);
+    // before the local store: the plan in JSON, the chapters in a list
+    final current = store.adopt(
+      syncName,
+      preferences: preferences,
+      legacyKey: _planKey,
+      convert: (legacy) => {'current': jsonDecode(legacy as String) as Object},
+    )['current'];
+    store.adopt(
+      syncReadName,
+      preferences: preferences,
+      legacyKey: _readKey,
+      convert: (legacy) => {
+        for (final chapter in legacy as List<Object?>) '$chapter': true,
+      },
+    );
+    if (current is! Map<String, dynamic>) {
       return null;
     }
     try {
-      final plan = ReadingPlan.fromJson(
-        jsonDecode(raw) as Map<String, dynamic>,
-      );
-      final read = preferences.getStringList(_readKey) ?? const [];
-      return PlanProgress(plan: plan, read: read.toSet());
+      return PlanProgress(plan: ReadingPlan.fromJson(current), read: _read());
     } on Object {
       return null;
     }
   }
 
+  /// The chapters read, kept even before their plan comes (from the
+  /// account).
+  Set<String> _read() => {
+    for (final MapEntry(:key, :value)
+        in ref.read(localStoreProvider).read(syncReadName).entries)
+      if (value == true) key,
+  };
+
+  Future<void> _savePlan(ReadingPlan? plan) {
+    final store = ref.read(localStoreProvider);
+    return plan == null
+        ? store.clear(syncName)
+        : store.save(syncName, {'current': plan.toJson()});
+  }
+
+  Future<void> _saveRead(Set<String> chapters) => ref
+      .read(localStoreProvider)
+      .save(syncReadName, {for (final chapter in chapters) chapter: true});
+
   Future<void> start(ReadingPlan plan) async {
-    final preferences = ref.read(sharedPreferencesProvider);
     if (plan.reminder) {
       await ref.read(localNotificationsProvider).requestPermission();
     }
-    await preferences.setString(_planKey, jsonEncode(plan.toJson()));
-    await preferences.setStringList(_readKey, const []);
+    await _savePlan(plan);
+    await _saveRead(const {});
     state = PlanProgress(plan: plan, read: const {});
     await _changed();
     await reschedule();
@@ -145,15 +176,13 @@ class BiblePlan extends _$BiblePlan {
     if (!changes.containsKey('current')) {
       return;
     }
-    final preferences = ref.read(sharedPreferencesProvider);
     if (changes['current'] case final Map<String, dynamic> json) {
       final plan = ReadingPlan.fromJson(json);
-      await preferences.setString(_planKey, jsonEncode(plan.toJson()));
+      await _savePlan(plan);
       // the chapters read may have come first
-      final read = preferences.getStringList(_readKey) ?? const [];
-      state = PlanProgress(plan: plan, read: read.toSet());
+      state = PlanProgress(plan: plan, read: _read());
     } else {
-      await preferences.remove(_planKey);
+      await _savePlan(null);
       state = null;
     }
     await reschedule();
@@ -161,13 +190,12 @@ class BiblePlan extends _$BiblePlan {
 
   /// Chapters read (or unticked) on another phone.
   Future<void> applySyncedRead(Map<String, Object?> changes) async {
-    final read = {...?state?.read};
+    // the chapters kept, even without a plan yet
+    final read = _read();
     for (final MapEntry(:key, :value) in changes.entries) {
       value == true ? read.add(key) : read.remove(key);
     }
-    await ref
-        .read(sharedPreferencesProvider)
-        .setStringList(_readKey, read.toList());
+    await _saveRead(read);
     if (state case final current?) {
       state = PlanProgress(plan: current.plan, read: read);
       await reschedule();
@@ -176,9 +204,9 @@ class BiblePlan extends _$BiblePlan {
 
   /// Signed out (or stopped): the plan leaves the phone, its reminders too.
   Future<void> clearSynced() async {
-    final preferences = ref.read(sharedPreferencesProvider);
-    await preferences.remove(_planKey);
-    await preferences.remove(_readKey);
+    final store = ref.read(localStoreProvider);
+    await store.clear(syncName);
+    await store.clear(syncReadName);
     state = null;
     await ref
         .read(localNotificationsProvider)
@@ -194,9 +222,7 @@ class BiblePlan extends _$BiblePlan {
       await ref.read(localNotificationsProvider).requestPermission();
     }
     final plan = current.plan.copyWith(reminder: on, reminderMinutes: minutes);
-    await ref
-        .read(sharedPreferencesProvider)
-        .setString(_planKey, jsonEncode(plan.toJson()));
+    await _savePlan(plan);
     state = PlanProgress(plan: plan, read: current.read);
     await ref.read(accountSyncProvider.notifier).changed(syncName);
     await reschedule();
@@ -217,9 +243,7 @@ class BiblePlan extends _$BiblePlan {
     }
     final chapters = {...current.read};
     read ? chapters.add(key) : chapters.remove(key);
-    await ref
-        .read(sharedPreferencesProvider)
-        .setStringList(_readKey, chapters.toList());
+    await _saveRead(chapters);
     state = PlanProgress(plan: current.plan, read: chapters);
     await ref.read(accountSyncProvider.notifier).changed(syncReadName);
     await reschedule();

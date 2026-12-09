@@ -8,7 +8,7 @@ part of 'memory_verses.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The verses learnt by heart, on the phone (key `memory_verses`), the
+/// The verses learnt by heart, on the phone (`LocalStore`) and the account, the
 /// newest first; the reviews of the day and their reminder (key
 /// `memory_reminder`, off until the member turns it on). Nothing goes to the
 /// report: the member chose to keep them apart.
@@ -16,13 +16,13 @@ part of 'memory_verses.dart';
 @ProviderFor(MemoryVerses)
 final memoryVersesProvider = MemoryVersesProvider._();
 
-/// The verses learnt by heart, on the phone (key `memory_verses`), the
+/// The verses learnt by heart, on the phone (`LocalStore`) and the account, the
 /// newest first; the reviews of the day and their reminder (key
 /// `memory_reminder`, off until the member turns it on). Nothing goes to the
 /// report: the member chose to keep them apart.
 final class MemoryVersesProvider
     extends $NotifierProvider<MemoryVerses, List<MemoryVerse>> {
-  /// The verses learnt by heart, on the phone (key `memory_verses`), the
+  /// The verses learnt by heart, on the phone (`LocalStore`) and the account, the
   /// newest first; the reviews of the day and their reminder (key
   /// `memory_reminder`, off until the member turns it on). Nothing goes to the
   /// report: the member chose to keep them apart.
@@ -53,9 +53,9 @@ final class MemoryVersesProvider
   }
 }
 
-String _$memoryVersesHash() => r'e95d95594b8ad76b692b10066eca91cc4bb73aed';
+String _$memoryVersesHash() => r'd6913f3b0973f87efeaa34f26bffedff7fe5755d';
 
-/// The verses learnt by heart, on the phone (key `memory_verses`), the
+/// The verses learnt by heart, on the phone (`LocalStore`) and the account, the
 /// newest first; the reviews of the day and their reminder (key
 /// `memory_reminder`, off until the member turns it on). Nothing goes to the
 /// report: the member chose to keep them apart.

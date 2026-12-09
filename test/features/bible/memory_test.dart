@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/core/services/local_notifications.dart';
+import 'package:cmfi_connect/src/core/storage/local_store.dart';
 import 'package:cmfi_connect/src/core/utils/date_extensions.dart';
 import 'package:cmfi_connect/src/features/bible/domain/memory_verse.dart';
 import 'package:cmfi_connect/src/features/bible/presentation/memory_review_screen.dart';
@@ -107,10 +108,13 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(app.toasts.messages, contains('Ajouté à tes versets à mémoriser'));
-    final saved =
-        jsonDecode(app.preferences.getString('memory_verses')!) as List;
-    expect(saved.single['label'], 'Jean 3:16');
-    expect(saved.single['version'], 'LSG');
+    final saved = app.container
+        .read(localStoreProvider)
+        .read('memory_verses')
+        .values
+        .toList();
+    expect((saved.single! as Map)['label'], 'Jean 3:16');
+    expect((saved.single! as Map)['version'], 'LSG');
   });
 
   testWidgets('the reviews of the day, one verse at a time', (tester) async {

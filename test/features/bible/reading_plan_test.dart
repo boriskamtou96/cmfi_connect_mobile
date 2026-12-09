@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/core/services/local_notifications.dart';
+import 'package:cmfi_connect/src/core/storage/local_store.dart';
 import 'package:cmfi_connect/src/core/utils/date_extensions.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible.dart';
 import 'package:cmfi_connect/src/features/bible/domain/reading_plan.dart';
@@ -209,7 +210,10 @@ void main() {
           ?.quantity,
       1,
     );
-    expect(app.preferences.getStringList('bible_plan_read'), ['GEN.1']);
+    expect(
+      app.container.read(localStoreProvider).read('bible_plan_read').keys,
+      ['GEN.1'],
+    );
   });
 
   testWidgets('late: the days missed, and what is left to catch up', (
@@ -248,7 +252,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Commencer le plan'), findsWidgets);
-    expect(app.preferences.getString('bible_plan'), isNull);
+    expect(app.container.read(localStoreProvider).read('bible_plan'), isEmpty);
     expect(
       app.notifications.groups[NotificationGroup.biblePlan] ?? const [],
       isEmpty,

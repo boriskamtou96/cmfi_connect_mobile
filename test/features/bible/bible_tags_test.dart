@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:cmfi_connect/src/core/storage/local_store.dart';
 import 'package:cmfi_connect/src/core/storage/preferences.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_tags.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible.dart';
@@ -7,13 +10,18 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   late SharedPreferences prefs;
+  late LocalStore store;
   late ProviderContainer container;
 
   Future<void> start([Map<String, Object> saved = const {}]) async {
     SharedPreferences.setMockInitialValues(saved);
     prefs = await SharedPreferences.getInstance();
+    store = LocalStore.memory();
     container = ProviderContainer(
-      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        localStoreProvider.overrideWithValue(store),
+      ],
     );
     addTearDown(container.dispose);
   }
@@ -39,7 +47,7 @@ void main() {
       await tags.toggle(v, 'Promesses');
       expect(state().byVerse['JHN.3.16'], ['Promesses']);
       expect(state().byVerse['JHN.3.17'], ['Promesses']);
-      expect(prefs.getString('bible_tags'), contains('Promesses'));
+      expect(jsonEncode(store.read(BibleTags.syncName)), contains('Promesses'));
       await tags.toggle(v, 'Promesses');
       expect(state().byVerse, isEmpty);
       expect(state().names, ['Promesses']);

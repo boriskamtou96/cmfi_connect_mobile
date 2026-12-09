@@ -4,6 +4,7 @@ import 'package:cmfi_connect/src/core/services/local_notifications.dart';
 import 'package:cmfi_connect/src/core/services/network_status.dart';
 import 'package:cmfi_connect/src/core/session/account.dart';
 import 'package:cmfi_connect/src/core/storage/account_storage.dart';
+import 'package:cmfi_connect/src/core/storage/local_store.dart';
 import 'package:cmfi_connect/src/core/storage/preferences.dart';
 import 'package:cmfi_connect/src/core/sync/account_sync.dart';
 import 'package:cmfi_connect/src/core/sync/sync_api.dart';
@@ -28,12 +29,17 @@ class Phone {
     FakeSyncServer server, {
     Map<String, Object>? saved,
     Account account = sampleAccount,
+
+    /// The phone's local store, for a phone launched again.
+    LocalStore? store,
   }) : prefs = MemoryPreferences(saved),
+       store = store ?? LocalStore.memory(),
        api = FakeSyncApi(server),
        accounts = FakeAccountStorage(account) {
     container = ProviderContainer(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
+        localStoreProvider.overrideWithValue(this.store),
         accountStorageProvider.overrideWithValue(accounts),
         syncApiProvider.overrideWithValue(api),
         networkStatusProvider.overrideWithValue(network),
@@ -43,9 +49,13 @@ class Phone {
       ],
     );
     addTearDown(container.dispose);
+    if (store == null) {
+      addTearDown(this.store.close);
+    }
   }
 
   final MemoryPreferences prefs;
+  final LocalStore store;
   final FakeSyncApi api;
   final FakeAccountStorage accounts;
   final network = FakeNetworkStatus();
@@ -150,7 +160,7 @@ void main() {
     expect(await phone.sync.flush(), 2);
     // kept on the phone with their values
     expect(
-      phone.prefs.getString(AccountSync.outboxKey(1)),
+      jsonEncode(phone.store.read(AccountSync.outboxName(1))),
       contains('PSA.23.1'),
     );
 
@@ -230,7 +240,7 @@ void main() {
     await phone.sync.signedOut();
     expect(phone.marked, isEmpty);
     expect(phone.written, isEmpty);
-    expect(phone.prefs.getString(BibleMarks.syncName), isNull);
+    expect(phone.store.read(BibleMarks.syncName), isEmpty);
     expect(phone.prefs.getInt(AccountSync.ownerKey), isNull);
 
     // someone else signs in here: they see nothing of it, nor get it
@@ -265,7 +275,7 @@ void main() {
       phone.prefs.getKeys().where((key) => key.startsWith('sync_')),
       isEmpty,
     );
-    expect(phone.prefs.getString(BibleMarks.syncName), isNull);
+    expect(phone.store.read(BibleMarks.syncName), isEmpty);
   });
 
   test('a server without the sync: everything stays on the phone', () async {
@@ -282,7 +292,7 @@ void main() {
 
     // updated later: it all goes at the next launch
     server.missing = false;
-    final next = Phone(server, saved: phone.prefs.values);
+    final next = Phone(server, saved: phone.prefs.values, store: phone.store);
     await next.sync.start();
     expect(next.waiting, 0);
     expect(server.data(BibleNotes.syncName, 'JHN.3.16'), isNotNull);
@@ -316,7 +326,7 @@ void main() {
     expect(phone.marked, isEmpty);
     expect(server.items, isEmpty);
     expect(
-      phone.prefs.getString(AccountSync.outboxKey(7)),
+      jsonEncode(phone.store.read(AccountSync.outboxName(7))),
       contains('JHN.3.16'),
     );
   });

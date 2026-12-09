@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../core/storage/local_store.dart';
 import '../../../core/storage/preferences.dart';
 import '../../../core/sync/account_sync.dart';
 import '../domain/bible.dart';
@@ -12,25 +13,38 @@ part 'bible_notes.g.dart';
 /// The notes on passages, kept on the phone (by id, "JHN.3.16-18").
 @Riverpod(keepAlive: true)
 class BibleNotes extends _$BibleNotes {
+  /// The key of shared_preferences that held them before the local store.
   static const _key = 'bible_notes';
   static const syncName = 'bible_notes';
 
   @override
   Map<String, BibleNote> build() {
-    final json = ref.watch(sharedPreferencesProvider).getString(_key);
-    if (json == null) {
-      return const {};
+    final items = ref
+        .watch(localStoreProvider)
+        .adopt(
+          syncName,
+          preferences: ref.watch(sharedPreferencesProvider),
+          legacyKey: _key,
+          // a JSON list of notes, before the local store
+          convert: (legacy) => {
+            for (final raw in jsonDecode(legacy as String) as List<dynamic>)
+              if (BibleNote.fromJson(raw as Map<String, dynamic>)
+                  case final note)
+                note.id: raw,
+          },
+        );
+    final notes = <String, BibleNote>{};
+    for (final value in items.values) {
+      try {
+        final note = BibleNote.fromJson(value! as Map<String, dynamic>);
+        if (note.first <= note.last) {
+          notes[note.id] = note;
+        }
+      } on Object {
+        // unreadable: left out
+      }
     }
-    try {
-      return {
-        for (final raw in jsonDecode(json) as List<dynamic>)
-          if (BibleNote.fromJson(raw as Map<String, dynamic>) case final note
-              when note.first <= note.last)
-            note.id: note,
-      };
-    } on Object {
-      return const {};
-    }
+    return notes;
   }
 
   /// The note whose passage holds [verse] (the earliest if several do).
@@ -117,7 +131,7 @@ class BibleNotes extends _$BibleNotes {
   /// Signed out: they are on the account.
   Future<void> clearSynced() async {
     state = const {};
-    await ref.read(sharedPreferencesProvider).remove(_key);
+    await ref.read(localStoreProvider).clear(syncName);
   }
 
   /// The verse numbers of [chapter] that any note covers.
@@ -132,10 +146,6 @@ class BibleNotes extends _$BibleNotes {
     await ref.read(accountSyncProvider.notifier).changed(syncName);
   }
 
-  Future<void> _write() => ref
-      .read(sharedPreferencesProvider)
-      .setString(
-        _key,
-        jsonEncode([for (final note in state.values) note.toJson()]),
-      );
+  Future<void> _write() =>
+      ref.read(localStoreProvider).save(syncName, synced());
 }

@@ -8,6 +8,7 @@ import '../network/app_exception.dart';
 import '../services/app_log.dart';
 import '../services/network_status.dart';
 import '../storage/account_storage.dart';
+import '../storage/local_store.dart';
 import '../storage/preferences.dart';
 import 'sync_api.dart';
 import 'synced_collection.dart';
@@ -26,9 +27,9 @@ DateTime Function() syncClock(Ref ref) => DateTime.now;
 /// Keeps the member's data on their account (docs/superpowers/specs/
 /// 2026-12-08-sync-compte-design.md): each feature writes on the phone
 /// first, then says that a collection changed ([changed]); the items that
-/// differ from what the sync last saw (`sync_seen`: the date and a digest of
-/// each item on the phone) wait in the account's queue
-/// (`sync_outbox_<account>`, with their values) and go up in batches, then
+/// differ from what the sync last saw (`sync_seen:<collection>` in the
+/// `LocalStore`: the date and a digest of each item on the phone) wait in the
+/// account's queue (`sync_outbox:<account>`, with their values) and go up in batches, then
 /// the changes made on the other phones come down from where this one stopped
 /// (`sync_cursor_<account>`). The latest change of each item wins.
 ///
@@ -42,6 +43,9 @@ DateTime Function() syncClock(Ref ref) => DateTime.now;
 @Riverpod(keepAlive: true)
 class AccountSync extends _$AccountSync {
   static const ownerKey = 'sync_owner';
+
+  /// The keys of shared_preferences that held what the sync saw and the
+  /// queues before the local store (moved at the first read).
   static const seenKey = 'sync_seen';
   static String outboxKey(int account) => 'sync_outbox_$account';
   static String cursorKey(int account) => 'sync_cursor_$account';
@@ -83,6 +87,14 @@ class AccountSync extends _$AccountSync {
   }
 
   SharedPreferences get _prefs => ref.read(sharedPreferencesProvider);
+
+  LocalStore get _store => ref.read(localStoreProvider);
+
+  /// In the local store: what the sync saw of each collection
+  /// (`sync_seen:<collection>`, key → [date, digest]) and the queue of each
+  /// account (`sync_outbox:<account>`, id → item), one row per item.
+  static const _seenPrefix = 'sync_seen:';
+  static String outboxName(int account) => 'sync_outbox:$account';
 
   Map<String, SyncedCollection> get _collections => {
     for (final collection in ref.read(syncedCollectionsProvider))
@@ -228,6 +240,7 @@ class AccountSync extends _$AccountSync {
       await _prefs.remove(cursorKey(account));
       await _prefs.remove(knownKey(account));
       if (accountDeleted) {
+        await _store.clear(outboxName(account));
         await _prefs.remove(outboxKey(account));
       }
     }
@@ -243,6 +256,9 @@ class AccountSync extends _$AccountSync {
       await collection.clear();
     }
     _seenCache = {};
+    for (final name in _store.collectionsStartingWith(_seenPrefix)) {
+      await _store.clear(name);
+    }
     await _prefs.remove(seenKey);
   }
 
@@ -455,55 +471,91 @@ class AccountSync extends _$AccountSync {
   Map<String, Map<String, _Seen>> get _seen => _seenCache ??= _readSeen();
 
   Map<String, Map<String, _Seen>> _readSeen() {
+    _adoptSeen();
+    final seen = <String, Map<String, _Seen>>{};
+    for (final name in _store.collectionsStartingWith(_seenPrefix)) {
+      final items = seen[name.substring(_seenPrefix.length)] = {};
+      for (final MapEntry(:key, :value) in _store.read(name).entries) {
+        try {
+          items[key] = _Seen.fromJson(value! as List<dynamic>);
+        } on Object {
+          // unreadable: compared again, as never seen
+        }
+      }
+    }
+    return seen;
+  }
+
+  /// Before the local store, everything seen was one JSON in
+  /// shared_preferences (`sync_seen`): moved once.
+  void _adoptSeen() {
     final raw = _prefs.getString(seenKey);
     if (raw == null) {
-      return {};
+      return;
     }
-    try {
-      return {
+    if (_store.collectionsStartingWith(_seenPrefix).isEmpty) {
+      try {
         for (final MapEntry(:key, :value)
-            in (jsonDecode(raw) as Map<String, dynamic>).entries)
-          key: {
-            for (final item in (value as Map<String, dynamic>).entries)
-              item.key: _Seen.fromJson(item.value as List<dynamic>),
-          },
-      };
-    } on Object {
-      return {};
+            in (jsonDecode(raw) as Map<String, dynamic>).entries) {
+          unawaited(
+            _store.save('$_seenPrefix$key', {
+              ...(value as Map<String, dynamic>).map(
+                (item, seen) => MapEntry(item, seen as Object),
+              ),
+            }),
+          );
+        }
+      } on Object {
+        // unreadable: everything is compared again
+      }
     }
+    unawaited(_prefs.remove(seenKey));
   }
 
-  Future<void> _writeSeen() => _prefs.setString(
-    seenKey,
-    jsonEncode({
-      for (final MapEntry(:key, :value) in _seen.entries)
-        key: {for (final item in value.entries) item.key: item.value.toJson()},
-    }),
-  );
+  /// Only the items whose date or digest changed are written.
+  Future<void> _writeSeen() async {
+    final names = {for (final name in _seen.keys) '$_seenPrefix$name'};
+    for (final MapEntry(:key, :value) in _seen.entries) {
+      await _store.save('$_seenPrefix$key', {
+        for (final item in value.entries) item.key: item.value.toJson(),
+      });
+    }
+    for (final name in _store.collectionsStartingWith(_seenPrefix)) {
+      if (!names.contains(name)) {
+        await _store.clear(name);
+      }
+    }
+  }
 
   Map<String, SyncItem> _readOutbox(int account) {
-    final raw = _prefs.getString(outboxKey(account));
-    if (raw == null) {
-      return {};
-    }
-    try {
-      return {
-        for (final json in jsonDecode(raw) as List<dynamic>)
+    final items = _store.adopt(
+      outboxName(account),
+      preferences: _prefs,
+      legacyKey: outboxKey(account),
+      // a JSON list, before the local store
+      convert: (legacy) => {
+        for (final json in jsonDecode(legacy as String) as List<dynamic>)
           if (SyncItem.fromJson(json as Map<String, dynamic>) case final item)
-            _id(item.collection, item.key): item,
-      };
-    } on Object {
-      return {};
+            _id(item.collection, item.key): json,
+      },
+    );
+    final outbox = <String, SyncItem>{};
+    for (final MapEntry(:key, :value) in items.entries) {
+      try {
+        outbox[key] = SyncItem.fromJson(value! as Map<String, dynamic>);
+      } on Object {
+        // unreadable: dropped
+      }
     }
+    return outbox;
   }
 
+  /// Only the items added, changed or sent are written.
   Future<void> _writeOutbox(int account, Map<String, SyncItem> outbox) =>
-      outbox.isEmpty
-      ? _prefs.remove(outboxKey(account))
-      : _prefs.setString(
-          outboxKey(account),
-          jsonEncode([for (final item in outbox.values) item.toJson()]),
-        );
+      _store.save(outboxName(account), {
+        for (final MapEntry(:key, :value) in outbox.entries)
+          key: value.toJson(),
+      });
 
   void _publish() {
     if (ref.mounted) {

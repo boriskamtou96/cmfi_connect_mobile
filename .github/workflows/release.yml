@@ -15,6 +15,11 @@
 #   MATCH_GIT_URL               the private repository of match
 #   MATCH_PASSWORD              the passphrase of match
 #   MATCH_GIT_BASIC_AUTHORIZATION   base64 of "user:token" to read that repository
+#
+# iOS signs every target of fastlane's IOS_TARGETS (the app and its
+# extensions, NotificationService included) with its profile from match,
+# read only here: a new extension needs its identifier in Apple Developer and
+# `make match-setup` (and `make match-setup-dev`) run once on a Mac first.
 name: Release
 
 on:
@@ -80,6 +85,10 @@ jobs:
           grep -v '^REVENUE_CAT_GOOGLE_API_KEY=' .env > .env.tmp || true
           mv .env.tmp .env
           printf 'REVENUE_CAT_GOOGLE_API_KEY=%s\n' "$REVENUE_CAT_GOOGLE_API_KEY" >> .env
+          # the Bible reader v2 (Trésorsonore) on, unless Remote Config says off
+          grep -v '^BIBLE_READER_V2=' .env > .env.tmp || true
+          mv .env.tmp .env
+          echo 'BIBLE_READER_V2=on' >> .env
           echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/upload-keystore.jks
           printf '%s\n' "$ANDROID_KEY_PROPERTIES" > android/key.properties
       - run: flutter pub get
@@ -123,6 +132,10 @@ jobs:
           grep -v '^REVENUE_CAT_APPLE_API_KEY=' .env > .env.tmp || true
           mv .env.tmp .env
           printf 'REVENUE_CAT_APPLE_API_KEY=%s\n' "$REVENUE_CAT_APPLE_API_KEY" >> .env
+          # the Bible reader v2 (Trésorsonore) on, unless Remote Config says off
+          grep -v '^BIBLE_READER_V2=' .env > .env.tmp || true
+          mv .env.tmp .env
+          echo 'BIBLE_READER_V2=on' >> .env
       - run: flutter pub get
       - run: bundle exec fastlane ios beta
         env:

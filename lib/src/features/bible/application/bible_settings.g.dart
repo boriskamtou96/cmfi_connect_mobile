@@ -140,4 +140,4 @@ final class BibleVersionProvider
   }
 }
 
-String _$bibleVersionHash() => r'86f80176c51d5fb8d592f418db93e8e08a7cc1df';
+String _$bibleVersionHash() => r'fb7dc4b459f17715b3c27ba38cc1995b35bed254';

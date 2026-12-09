@@ -27,6 +27,7 @@ _Authority _$AuthorityFromJson(Map<String, dynamic> json) => _Authority(
       ? null
       : EventImage.fromJson(json['avatar'] as Map<String, dynamic>),
   sharesRegularity: json['shares_regularity'] as bool? ?? true,
+  sharesFinances: json['shares_finances'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$AuthorityToJson(_Authority instance) =>
@@ -43,6 +44,7 @@ Map<String, dynamic> _$AuthorityToJson(_Authority instance) =>
       'status': _$AuthorityStatusEnumMap[instance.status]!,
       'avatar': ?instance.avatar?.toJson(),
       'shares_regularity': instance.sharesRegularity,
+      'shares_finances': instance.sharesFinances,
     };
 
 const _$AuthorityStatusEnumMap = {

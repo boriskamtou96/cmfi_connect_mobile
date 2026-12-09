@@ -1,0 +1,262 @@
+<template>
+  <!-- Autorités (11–18 s) : dans le même téléphone, l'écran d'envoi du compte rendu. Zoé se pose
+       sur « Envoyer dans l'app », le bouton s'enfonce, un avion en papier doré part vers le haut ;
+       l'écran devient « Envoi à mes autorités », la notification « Paul t'a répondu » descend du
+       haut et la réponse de Paul s'éclaire. Paul est l'autorité de démo (fictive) : pas de visage. -->
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    /* Le bouton qui s'enfonce : un disque du fond de la carte (AppColors.surface) cache le
+       bouton de la capture ; par-dessus, le même bouton découpé dans l'image, qui rétrécit. */
+    .authorities-cover {
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+    .authorities-press {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background-repeat: no-repeat;
+    }
+    .authorities-ripple {
+      position: absolute;
+      opacity: 0;
+      inset: 0;
+      border-radius: 50%;
+      border: 4px solid rgba(10, 94, 168, 0.55);
+    }
+    /* L'avion en papier doré */
+    #authorities-plane {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    #authorities-plane > svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .authorities-spark {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--gold-light);
+    }
+    /* La notification, dessinée : l'icône de l'app (la marque sur la nuit), le titre, la réponse */
+    /* placée par le script : la largeur title-safe (80 % de l'image), sur le haut du téléphone */
+    #authorities-notif {
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      padding: 32px 36px;
+      border-radius: 52px;
+      background: rgba(255, 244, 224, 0.97);
+      box-shadow: 0 30px 70px rgba(6, 31, 64, 0.55), 0 2px 0 rgba(255, 244, 224, 0.6) inset;
+    }
+    #authorities-icon {
+      position: relative;
+      flex: none;
+      width: 128px;
+      height: 128px;
+      border-radius: 30px;
+      background: var(--night);
+      box-shadow: inset 0 0 0 3px rgba(226, 169, 59, 0.55);
+    }
+    #authorities-mark {
+      position: absolute;
+      inset: 0;
+    }
+    #authorities-notif-text {
+      min-width: 0;
+      flex: 1;
+    }
+    #authorities-notif-title {
+      margin: 0;
+      font-family: var(--font-text);
+      font-weight: 800;
+      font-size: 60px;
+      line-height: 1.1;
+      color: var(--night);
+    }
+    #authorities-notif-body {
+      margin: 8px 0 0;
+      font-family: var(--font-text);
+      font-weight: 500;
+      font-size: 48px;
+      line-height: 1.2;
+      color: rgba(6, 31, 64, 0.72);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    /* La réponse qui s'éclaire */
+    .authorities-glow {
+      position: absolute;
+      inset: -14px -18px;
+      border-radius: 26px;
+      border: 5px solid var(--gold-light);
+      background: rgba(246, 210, 122, 0.2);
+    }
+    .authorities-glow-ring {
+      position: absolute;
+      opacity: 0;
+      inset: -14px -18px;
+      border-radius: 26px;
+      border: 4px solid var(--gold);
+    }
+  </style>
+  <div id="root" data-composition-id="authorities" data-width="1080" data-height="1920">
+    <div class="film-night" id="authorities-night"></div>
+    <div id="authorities-stage" data-layout-allow-overflow></div>
+    <div id="authorities-sparks">
+      <div class="authorities-spark" id="authorities-spark-0"></div>
+      <div class="authorities-spark" id="authorities-spark-1"></div>
+      <div class="authorities-spark" id="authorities-spark-2"></div>
+    </div>
+    <div class="zoe" id="authorities-zoe"></div>
+    <div id="authorities-plane" data-layout-allow-overflow>
+      <svg viewBox="0 0 256 256" aria-hidden="true">
+        <!-- l'avion en papier du bouton (Phosphor « paper-plane-tilt », plein), en or -->
+        <defs>
+          <linearGradient id="authorities-plane-gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#F6D27A" />
+            <stop offset="1" stop-color="#E2A93B" />
+          </linearGradient>
+        </defs>
+        <path fill="url(#authorities-plane-gold)" d="M231.4 44.34s0 .1 0 .15l-58.2 191.94a15.88 15.88 0 0 1-14 11.51q-.69.06-1.38.06a15.86 15.86 0 0 1-14.42-9.15L107 164.15a4 4 0 0 1 .77-4.58l57.92-57.92a8 8 0 0 0-11.31-11.31L96.43 148.26a4 4 0 0 1-4.58.77L17.08 112.64a16 16 0 0 1 2.49-29.8l191.94-58.2l.15 0A16 16 0 0 1 231.4 44.34Z" />
+      </svg>
+    </div>
+    <div id="authorities-notif">
+      <div id="authorities-icon"><div class="film-mark" id="authorities-mark"></div></div>
+      <div id="authorities-notif-text">
+        <p id="authorities-notif-title">Paul t'a répondu</p>
+        <p id="authorities-notif-body">Que Dieu te fortifie, continue ainsi !</p>
+      </div>
+    </div>
+    <div class="title-card" id="authorities-title">
+      <span class="title-rule"></span>
+      <h1 class="title-text">Envoyé à tes autorités en un geste</h1>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const s = Film.scene("authorities", tl);
+      const M = Film.motion;
+      const E = Film.ease;
+
+      // Le téléphone commun (Film.PHONE), comme « report » : la coupe à 11 s change l'écran,
+      // pas sa place.
+      const send = s.phone("report_send");
+      const replied = s.phone("report_replied");
+      const f = Film.phoneFrame();
+      s.mark();
+
+      // ── Le bouton « Envoyer dans l'app » (avion en papier) qui s'enfonce
+      const btn = s.overlay("report_send", "inAppButton");
+      const b = s.at("report_send", "inAppButton");
+      const shot = send.querySelector("img");
+      btn.innerHTML =
+        '<div class="authorities-cover"></div>' +
+        '<div class="authorities-press" id="authorities-press"></div>' +
+        '<div class="authorities-ripple" id="authorities-ripple"></div>';
+      const press = document.getElementById("authorities-press");
+      press.style.backgroundImage = "url('" + shot.getAttribute("src") + "')";
+      press.style.backgroundSize = shot.width + "px " + shot.height + "px";
+      press.style.backgroundPosition = -b.left + "px " + -b.top + "px";
+
+      // ── La réponse de Paul, qui s'éclaire
+      const reply = s.overlay("report_replied", "reply");
+      reply.innerHTML =
+        '<div class="authorities-glow" id="authorities-glow"></div>' +
+        '<div class="authorities-glow-ring" id="authorities-glow-ring"></div>';
+
+      // ── Zoé : là où « report » l'a laissée (sur le bord haut du téléphone), puis sur le bouton
+      const start = Film.handoff.report();
+      s.zoe({ size: start.size });
+      s.zoeAt(start.x, start.y, 0);
+      const bf = s.atFrame("report_send", "inAppButton");
+      const pressAt = 1.25;
+      s.zoeTo(bf.cx, bf.top, pressAt, { flight: 0.8, lift: 70 });
+
+      s.titleCard(0.15);
+
+      // le bouton s'enfonce sous ses pattes, puis remonte ; une onde part du bouton
+      s.fromTo(press, { scale: 1 }, { scale: 0.84, duration: 0.12, ease: E.standard }, pressAt);
+      s.fromTo(press, { scale: 0.84 }, { scale: 1, duration: M.medium, ease: E.pop }, pressAt + 0.2);
+      s.fromTo("#authorities-ripple", { opacity: 0, scale: 1 }, { opacity: 1, scale: 1, duration: 0.05 }, pressAt + 0.05);
+      s.fromTo("#authorities-ripple", { scale: 1, opacity: 1 }, { scale: 1.9, opacity: 0, duration: M.slow, ease: E.standard, immediateRender: false }, pressAt + 0.1);
+
+      // ── L'avion part du bouton vers le haut, à droite, et sort de l'image
+      const plane = document.getElementById("authorities-plane");
+      const PLANE = 132; // le côté de l'avion
+      plane.style.width = plane.style.height = PLANE + "px";
+      gsap.set(plane, { xPercent: -50, yPercent: -50 });
+      // il sort de l'image en haut à droite, tout entier
+      const out = [Film.WIDTH + PLANE, -PLANE];
+      const go = pressAt + 0.25;
+      // il sort du bouton sur le côté droit (pas à travers Zoé, posée dessus) : 2,2 largeurs
+      // de bouton à droite, une hauteur au-dessus ; puis il file vers le haut
+      const pop = [bf.cx + 2.2 * bf.width, bf.cy - bf.height];
+      s.fromTo(plane, { x: bf.cx, y: bf.cy, scale: 0.3, opacity: 0, rotation: -10 },
+        { x: pop[0], y: pop[1], scale: 1, opacity: 1, rotation: 0, duration: M.medium, ease: E.pop }, go);
+      s.fromTo(plane, { x: pop[0] }, { x: out[0], duration: 0.85, ease: "power2.in" }, go + M.medium);
+      s.fromTo(plane, { y: pop[1] }, { y: out[1], duration: 0.85, ease: "power1.in" }, go + M.medium);
+      s.fromTo(plane, { scale: 1, rotation: 0 }, { scale: 0.7, rotation: 8, duration: 0.85, ease: "power1.in" }, go + M.medium);
+      // trois étincelles le suivent, un peu en retard, et s'éteignent
+      for (let i = 0; i < 3; i++) {
+        const sp = "#authorities-spark-" + i;
+        const lag = 0.07 * (i + 1);
+        gsap.set(sp, { xPercent: -50, yPercent: -50 });
+        s.fromTo(sp, { x: pop[0], y: pop[1], opacity: 0, scale: 1 - i * 0.2 },
+          { opacity: 0.9, duration: 0.05 }, go + M.medium + lag);
+        s.fromTo(sp, { x: pop[0] }, { x: out[0] - 0.45 * PLANE, duration: 0.85, ease: "power2.in", immediateRender: false }, go + M.medium + lag);
+        s.fromTo(sp, { y: pop[1] }, { y: out[1] + 0.45 * PLANE, duration: 0.85, ease: "power1.in", immediateRender: false }, go + M.medium + lag);
+        s.fromTo(sp, { opacity: 0.9 }, { opacity: 0, duration: 0.5, ease: E.standard, immediateRender: false }, go + M.medium + lag + 0.3);
+      }
+
+      // ── L'écran suivant : « Envoi à mes autorités », la réponse de Paul en bas
+      const cut = 2.55;
+      s.fromTo(replied, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: E.inOut }, cut);
+      s.fromTo(send, { opacity: 1 }, { opacity: 0, duration: 0.05 }, cut + 0.3);
+
+      // Zoé quitte le bouton et se pose à droite de la réponse (elle la regarde) : là où
+      // « prayer » la reprendra
+      const end = Film.handoff.authorities();
+      const zoeDown = s.zoeTo(end.x, end.y, 3.15, { flight: 0.75, lift: 40 });
+
+      // la notification : la largeur title-safe (80 % de l'image, centrée), son haut à 100 px
+      // au-dessus du téléphone (elle en recouvre le haut, sous la carte de titre)
+      const notif = document.getElementById("authorities-notif");
+      notif.style.left = 0.1 * Film.WIDTH + "px";
+      notif.style.width = 0.8 * Film.WIDTH + "px";
+      notif.style.top = f.top - 100 + "px";
+      // cachée tant qu'elle attend au-dessus de l'image (une demi-hauteur plus haut), puis elle tombe
+      s.fromTo(notif, { opacity: 0 }, { opacity: 1, duration: 0.01 }, 3.4);
+      s.fromTo(notif, { y: -0.5 * Film.HEIGHT }, { y: 0, duration: M.slow * 1.2, ease: E.emphasized }, 3.4);
+      s.fromTo("#authorities-icon", { scale: 1 }, { scale: 1.08, duration: 0.14, ease: E.standard }, 3.85);
+      s.fromTo("#authorities-icon", { scale: 1.08 }, { scale: 1, duration: M.medium, ease: E.pop }, 3.99);
+
+      // la réponse s'éclaire, une onde d'or en part
+      const lit = 4.2;
+      s.fromTo("#authorities-glow", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: M.slow, ease: E.pop }, lit);
+      s.fromTo("#authorities-glow-ring", { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 1.12, duration: M.celebration, ease: E.standard, immediateRender: false }, lit + 0.1);
+
+      s.zoeBlink(Math.max(zoeDown + 0.5, 5.3));
+
+      window.__timelines["authorities"] = tl;
+    })();
+  </script>
+</template>

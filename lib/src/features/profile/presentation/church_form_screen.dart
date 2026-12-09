@@ -275,6 +275,16 @@ class ChurchFormScreen extends HookConsumerWidget {
                             lastName: lastName,
                             current: account.username,
                           ),
+                          const SizedBox(height: AppSpacing.xs),
+                          Text(
+                            context.t.invite.renameWarning,
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.onSurfaceVariant,
+                            ),
+                          ),
                           const SizedBox(height: AppSpacing.lg),
                         ],
                       ],

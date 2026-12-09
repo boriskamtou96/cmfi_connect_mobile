@@ -1,8 +1,9 @@
 What's new in CMFI Connect
-• Premium: a free month to try the yearly plan
-• Teachings: sub-categories and series, heard in order
-• Prayer: see how many brothers and sisters prayed in each retreat of the day
-• A gentle word if you stop for a few days (can be turned off)
-• Profile: city, church and assembly
-• Share verses as a quote, on a soft photo
+• Bible: listen to it in audio (French voice by Trésorsonore) and a new home to study it
+• Bible dictionary, Greek and Hebrew word by word
+• Search verses by theme
+• Invite your friends and your disciples
+• Notifications with pictures on iPhone
+• New tab bar on iPhone
+• Shares now carry the Android and iPhone links of the app
 • Fixes

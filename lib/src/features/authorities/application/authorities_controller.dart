@@ -93,6 +93,23 @@ class AuthoritiesController extends _$AuthoritiesController {
     }
   }
 
+  /// Turns on or off the finance balance the authority sees; throws an
+  /// AppException on failure (nothing changes).
+  Future<void> setFinanceSharing(
+    Authority authority, {
+    required bool shares,
+  }) async {
+    final updated = await ref
+        .read(authoritiesApiProvider)
+        .setFinanceSharing(authority.id, shares: shares);
+    if (ref.mounted) {
+      state = AsyncData([
+        for (final other in state.value ?? const <Authority>[])
+          other.id == updated.id ? updated : other,
+      ]);
+    }
+  }
+
   static List<Authority> _sorted(List<Authority> authorities) => [
     ...authorities.where((authority) => authority.isDiscipleMaker),
     ...authorities.where((authority) => !authority.isDiscipleMaker),

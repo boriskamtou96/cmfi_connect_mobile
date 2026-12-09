@@ -16,6 +16,7 @@ import 'package:cmfi_connect/src/core/services/document_picking.dart';
 import 'package:cmfi_connect/src/core/services/game_sounds.dart';
 import 'package:cmfi_connect/src/core/services/home_widgets.dart';
 import 'package:cmfi_connect/src/core/services/image_picking.dart';
+import 'package:cmfi_connect/src/core/services/install_referrer.dart';
 import 'package:cmfi_connect/src/core/services/link_launcher.dart';
 import 'package:cmfi_connect/src/core/services/local_notifications.dart';
 import 'package:cmfi_connect/src/core/services/lock_screen_timer.dart';
@@ -36,6 +37,8 @@ import 'package:cmfi_connect/src/core/storage/account_storage.dart';
 import 'package:cmfi_connect/src/core/storage/preferences.dart';
 import 'package:cmfi_connect/src/core/storage/saved_login.dart';
 import 'package:cmfi_connect/src/core/storage/token_storage.dart';
+import 'package:cmfi_connect/src/core/sync/account_sync.dart';
+import 'package:cmfi_connect/src/core/sync/sync_api.dart';
 import 'package:cmfi_connect/src/core/widgets/app_toast.dart';
 import 'package:cmfi_connect/src/core/widgets/dove_mascot.dart';
 import 'package:cmfi_connect/src/core/widgets/tour/space_tour.dart';
@@ -50,6 +53,8 @@ import 'package:cmfi_connect/src/features/bible/presentation/listening/ambient_o
 import 'package:cmfi_connect/src/features/disciples/infrastructure/disciples_api.dart';
 import 'package:cmfi_connect/src/features/documents/infrastructure/documents_api.dart';
 import 'package:cmfi_connect/src/features/events/infrastructure/events_api.dart';
+import 'package:cmfi_connect/src/features/finances/infrastructure/finances_api.dart';
+import 'package:cmfi_connect/src/features/finances/infrastructure/finances_storage.dart';
 import 'package:cmfi_connect/src/features/games/infrastructure/game_storage.dart';
 import 'package:cmfi_connect/src/features/games/infrastructure/games_api.dart';
 import 'package:cmfi_connect/src/features/home/presentation/home_screen.dart';
@@ -70,12 +75,15 @@ import 'package:cmfi_connect/src/features/reports/infrastructure/activities_api.
 import 'package:cmfi_connect/src/features/reports/infrastructure/reading_api.dart';
 import 'package:cmfi_connect/src/features/reports/infrastructure/report_sendings_api.dart';
 import 'package:cmfi_connect/src/features/reports/infrastructure/reports_api.dart';
+import 'package:cmfi_connect/src/features/shell/presentation/app_shell_screen.dart';
+import 'package:cmfi_connect/src/features/shell/presentation/app_tab_bar.dart';
 import 'package:cmfi_connect/src/features/shell/presentation/menu_screen.dart';
 import 'package:cmfi_connect/src/features/souls/infrastructure/souls_api.dart';
 import 'package:cmfi_connect/src/features/souls/infrastructure/souls_storage.dart';
 import 'package:cmfi_connect/src/features/teachings/infrastructure/teaching_files.dart';
 import 'package:cmfi_connect/src/features/teachings/infrastructure/teachings_api.dart';
 import 'package:cmfi_connect/src/features/update/presentation/app_update_gate.dart';
+import 'package:cmfi_connect/synced_collections.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -84,6 +92,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'bible_fakes.dart';
 import 'fakes.dart';
+import 'sync_fakes.dart';
 
 // the teaching side of a snapshot (`app.player.snapshot.teaching`)
 export 'package:cmfi_connect/src/features/teachings/application/teaching_audio.dart'
@@ -143,6 +152,9 @@ class TestApp {
     required this.hymnAudioFiles,
     required this.soulsStorage,
     required this.soulsApi,
+    required this.syncApi,
+    required this.financesApi,
+    required this.financesStorage,
     required this.voice,
     required this.reportSendingsApi,
     required this.lockScreen,
@@ -210,6 +222,11 @@ class TestApp {
   final FakeHymnAudioFiles hymnAudioFiles;
   final FakeSoulsStorage soulsStorage;
   final FakeSoulsApi soulsApi;
+
+  /// The account's data on the server (/v1/sync).
+  final FakeSyncApi syncApi;
+  final FakeFinancesApi financesApi;
+  final FakeFinancesStorage financesStorage;
   final FakeVoiceReader voice;
   final FakeReportSendingsApi reportSendingsApi;
   final FakeLockScreenTimer lockScreen;
@@ -256,12 +273,16 @@ Future<TestApp> pumpApp(
   FakeHymnAudioFiles? hymnAudioFiles,
   FakeSoulsStorage? soulsStorage,
   FakeSoulsApi? soulsApi,
+  FakeSyncApi? syncApi,
+  FakeFinancesApi? financesApi,
+  FakeFinancesStorage? financesStorage,
   FakePhoneVerification? phoneVerification,
   FakeSocialSignIn? socialSignIn,
   FakePhotoDownloader? photoDownloader,
   FakeStoreReview? storeReview,
   FakeAppShortcuts? shortcuts,
   FakeIncomingLinks? incomingLinks,
+  FakeInstallReferrer? installReferrer,
   FakeDisciplesApi? disciplesApi,
   FakeReportSendingsApi? reportSendingsApi,
   FakeBibleApi? bibleApi,
@@ -289,9 +310,13 @@ Future<TestApp> pumpApp(
   List<Ambience> ambiences = const [],
   // overrides of a test, after the built-in ones
   List<Override> overrides = const [],
+  // the tab bar hiding on scroll (off: the tests tap the tabs after scrolls)
+  bool tabBarHides = false,
 }) async {
+  AppShellScreen.hidesOnScroll = tabBarHides;
   // Zoé breathes forever: still in the tests, so that they settle
   DoveMascot.lively = false;
+  AccountSync.sendsLater = false;
   // the orb of the background music breathes while it plays: still too
   AmbientOrb.lively = false;
   // the tours of the spaces would cover the screens the tests tap
@@ -359,6 +384,9 @@ Future<TestApp> pumpApp(
   final hymnAudio = hymnAudioFiles ?? FakeHymnAudioFiles();
   final souls = soulsStorage ?? FakeSoulsStorage();
   final soulsServer = soulsApi ?? FakeSoulsApi();
+  final syncServer = syncApi ?? FakeSyncApi();
+  final financesServer = financesApi ?? FakeFinancesApi();
+  final financesKept = financesStorage ?? FakeFinancesStorage();
   final voice = FakeVoiceReader();
   final lockScreen = FakeLockScreenTimer();
   final sendings = reportSendingsApi ?? FakeReportSendingsApi();
@@ -431,10 +459,17 @@ Future<TestApp> pumpApp(
       hymnAudioFilesProvider.overrideWithValue(hymnAudio),
       soulsStorageProvider.overrideWithValue(souls),
       soulsApiProvider.overrideWithValue(soulsServer),
+      syncApiProvider.overrideWithValue(syncServer),
+      syncedCollectionsProvider.overrideWith(appSyncedCollections),
+      financesApiProvider.overrideWithValue(financesServer),
+      financesStorageProvider.overrideWithValue(financesKept),
       voiceReaderProvider.overrideWithValue(voice),
       lockScreenTimerProvider.overrideWithValue(lockScreen),
       reportSendingsApiProvider.overrideWithValue(sendings),
       crashReportingProvider.overrideWithValue(const NoCrashReporting()),
+      installReferrerProvider.overrideWithValue(
+        installReferrer ?? FakeInstallReferrer(),
+      ),
       analyticsProvider.overrideWithValue(measured),
       updateRulesSourceProvider.overrideWithValue(rules),
       appInstallerProvider.overrideWithValue(appInstaller),
@@ -521,6 +556,9 @@ Future<TestApp> pumpApp(
     hymnAudioFiles: hymnAudio,
     soulsStorage: souls,
     soulsApi: soulsServer,
+    syncApi: syncServer,
+    financesApi: financesServer,
+    financesStorage: financesKept,
     voice: voice,
     reportSendingsApi: sendings,
     lockScreen: lockScreen,
@@ -539,7 +577,7 @@ Future<void> scrollToEnd(WidgetTester tester) async {
 
 /// Back to the tabs, when pages are open above them (Prière, a hymn).
 Future<void> backToTabs(WidgetTester tester) async {
-  for (var i = 0; i < 6 && find.byType(NavigationBar).evaluate().isEmpty; i++) {
+  for (var i = 0; i < 6 && find.byType(AppTabBar).evaluate().isEmpty; i++) {
     await tester.tap(find.byTooltip('Retour').last);
     await tester.pumpAndSettle();
   }
@@ -550,7 +588,7 @@ Future<void> backToTabs(WidgetTester tester) async {
 Future<void> openMenu(WidgetTester tester) async {
   await backToTabs(tester);
   final tab = find.descendant(
-    of: find.byType(NavigationBar),
+    of: find.byType(AppTabBar),
     matching: find.text('Vous'),
   );
   await tester.tap(tab, warnIfMissed: false);
@@ -571,10 +609,7 @@ Finder inMenu(String text) =>
 Future<void> openFromHome(WidgetTester tester, String name) async {
   await backToTabs(tester);
   await tester.tap(
-    find.descendant(
-      of: find.byType(NavigationBar),
-      matching: find.text('Accueil'),
-    ),
+    find.descendant(of: find.byType(AppTabBar), matching: find.text('Accueil')),
     warnIfMissed: false,
   );
   await tester.pumpAndSettle();
@@ -589,6 +624,9 @@ Future<void> openFromHome(WidgetTester tester, String name) async {
 /// Mon profil, from the top of the menu.
 Future<void> openProfile(WidgetTester tester) async {
   await openMenu(tester);
+  // « Vous » may be scrolled down already
+  await tester.ensureVisible(find.byTooltip('Voir mon profil'));
+  await tester.pumpAndSettle();
   await tester.tap(find.byTooltip('Voir mon profil'));
   await tester.pumpAndSettle();
 }

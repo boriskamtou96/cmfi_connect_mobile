@@ -60,9 +60,16 @@ class DisciplesScreen extends HookConsumerWidget {
       await ref.read(list.future).then((_) {}, onError: (Object _) {});
     }
 
+    // the link of a disciple maker: the one invited asks to be accompanied
+    final invite = IconButton(
+      tooltip: context.t.invite.screen.discipleTitle,
+      onPressed: () => context.router.push(InviteRoute(disciple: true)),
+      icon: const Icon(AppIcons.inviteDisciple),
+    );
+
     // nobody at all: no search to offer
     if (first case AsyncData(value: (items: [], total: 0)) when !searching) {
-      return SubPage(title: t.title, child: const _Empty());
+      return SubPage(title: t.title, actions: [invite], child: const _Empty());
     }
 
     final searchField = TextField(
@@ -83,6 +90,7 @@ class DisciplesScreen extends HookConsumerWidget {
 
     return SubPage(
       title: t.title,
+      actions: [invite],
       child: RefreshIndicator.adaptive(
         onRefresh: refresh,
         child: CustomScrollView(
@@ -237,6 +245,12 @@ class _Empty extends StatelessWidget {
                 height: 1.4,
                 color: scheme.onSurfaceVariant,
               ),
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            FilledButton.icon(
+              onPressed: () => context.router.push(InviteRoute(disciple: true)),
+              icon: const Icon(AppIcons.inviteDisciple, size: 18),
+              label: Text(context.t.invite.screen.discipleTitle),
             ),
           ],
         ),

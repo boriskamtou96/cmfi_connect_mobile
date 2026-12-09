@@ -37,7 +37,7 @@ final class AuthoritiesControllerProvider
 }
 
 String _$authoritiesControllerHash() =>
-    r'4d7f6ce87b9ed7ad668fc7874e8422fe4403aad3';
+    r'f077a2d29d75bfa49c371d24d0a69daff8ea28d4';
 
 /// The user's authorities, disciple maker first.
 

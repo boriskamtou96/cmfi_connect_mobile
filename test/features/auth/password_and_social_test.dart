@@ -117,7 +117,7 @@ void main() {
     await tester.tap(find.text('Continuer avec Google'));
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('(facultatif)'), findsOneWidget);
+    expect(find.text('Téléphone (facultatif)'), findsOneWidget);
     await tester.tap(find.widgetWithText(FilledButton, 'Créer mon compte'));
     await tester.pumpAndSettle();
     expect(app.authApi.socialRegistered, [('firebase:google', '')]);

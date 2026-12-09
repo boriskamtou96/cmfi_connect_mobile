@@ -15,6 +15,7 @@ import '../features/auth/presentation/register_screen.dart';
 import '../features/authorities/presentation/authorities_screen.dart';
 import '../features/authorities/presentation/authority_form_screen.dart';
 import '../features/bible/presentation/bible_audio_storage_screen.dart';
+import '../features/bible/presentation/bible_dictionary_screen.dart';
 import '../features/bible/presentation/bible_listen_screen.dart';
 import '../features/bible/presentation/bible_marks_screen.dart';
 import '../features/bible/presentation/bible_plan_screen.dart';
@@ -39,6 +40,15 @@ import '../features/events/presentation/admin/event_registrants_screen.dart';
 import '../features/events/presentation/event_screen.dart';
 import '../features/events/presentation/events_screen.dart';
 import '../features/fasts/presentation/fasts_screen.dart';
+import '../features/finances/domain/finance.dart';
+import '../features/finances/presentation/commitments_screen.dart';
+import '../features/finances/presentation/debt_form_screen.dart';
+import '../features/finances/presentation/debts_screen.dart';
+import '../features/finances/presentation/envelope_form_screen.dart';
+import '../features/finances/presentation/finance_export_screen.dart';
+import '../features/finances/presentation/finance_report_screen.dart';
+import '../features/finances/presentation/finance_wisdom_screen.dart';
+import '../features/finances/presentation/finances_screen.dart';
 import '../features/games/presentation/flight_journey_screen.dart';
 import '../features/games/presentation/games_screen.dart';
 import '../features/games/presentation/leaderboard_screen.dart';
@@ -52,6 +62,7 @@ import '../features/hymns/presentation/hymn_reader_screen.dart';
 import '../features/hymns/presentation/hymns_screen.dart';
 import '../features/journey/presentation/journey_screen.dart';
 import '../features/members/presentation/delete_account_screen.dart';
+import '../features/members/presentation/invite_screen.dart';
 import '../features/ministry/presentation/life_screen.dart';
 import '../features/ministry/presentation/ministry_people_screen.dart';
 import '../features/ministry/presentation/ministry_screen.dart';
@@ -85,6 +96,7 @@ import '../features/reports/presentation/reading/reading_screen.dart';
 import '../features/reports/presentation/report_send_screen.dart';
 import '../features/reports/presentation/report_sending_screen.dart';
 import '../features/reports/presentation/reports_screen.dart';
+import '../features/search/presentation/search_screen.dart';
 import '../features/seek_first/presentation/seek_first_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/shell/presentation/app_shell_screen.dart';
@@ -201,6 +213,8 @@ class AppRouter extends RootStackRouter {
     // the profile and the settings, from the menu
     AutoRoute(path: '/profile', page: ProfileRoute.page, guards: [authGuard]),
     AutoRoute(path: '/settings', page: SettingsRoute.page, guards: [authGuard]),
+    // the global search, from the magnifier of the home
+    AutoRoute(path: '/search', page: SearchRoute.page, guards: [authGuard]),
     AutoRoute(
       path: '/bible/search',
       page: BibleSearchRoute.page,
@@ -255,6 +269,21 @@ class AppRouter extends RootStackRouter {
       guards: [authGuard],
     ),
     AutoRoute(
+      path: '/bible/dictionary',
+      page: BibleDictionaryRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/bible/dictionary/entry',
+      page: DictionaryEntryRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/bible/lexicon/:strong',
+      page: LexiconRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
       path: '/bible/memory',
       page: MemoryRoute.page,
       guards: [authGuard],
@@ -292,6 +321,43 @@ class AppRouter extends RootStackRouter {
     ),
     AutoRoute(path: '/souls', page: SoulsRoute.page, guards: [authGuard]),
     AutoRoute(path: '/fasts', page: FastsRoute.page, guards: [authGuard]),
+    AutoRoute(path: '/finances', page: FinancesRoute.page, guards: [authGuard]),
+    AutoRoute(
+      path: '/finances/commitments',
+      page: CommitmentsRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/finances/debts',
+      page: DebtsRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/finances/debts/edit',
+      page: DebtFormRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/finances/envelope/:month',
+      page: EnvelopeFormRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/finances/report/:month',
+      page: FinanceReportRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/finances/wisdom',
+      page: FinanceWisdomRoute.page,
+      guards: [authGuard],
+    ),
+    // the balance of a week, a month or a year as a PDF (Premium)
+    AutoRoute(
+      path: '/finances/export',
+      page: FinanceExportRoute.page,
+      guards: [authGuard, premiumGuard],
+    ),
     AutoRoute(path: '/reading', page: ReadingRoute.page, guards: [authGuard]),
     AutoRoute(
       path: '/reading/add',
@@ -408,6 +474,8 @@ class AppRouter extends RootStackRouter {
       page: DisciplesRoute.page,
       guards: [authGuard],
     ),
+    // « Inviter des amis », « Inviter un disciple »
+    AutoRoute(path: '/invite', page: InviteRoute.page, guards: [authGuard]),
     AutoRoute(
       path: '/disciples/received',
       page: ReceivedReportsRoute.page,

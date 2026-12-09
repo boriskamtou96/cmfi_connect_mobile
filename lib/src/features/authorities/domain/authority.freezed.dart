@@ -20,7 +20,9 @@ mixin _$Authority {
  String? get username; String? get church; String? get assembly;@JsonKey(unknownEnumValue: AuthorityStatus.accepted) AuthorityStatus get status;/// The profile photo of a member found by pseudo, or null.
  EventImage? get avatar;/// A disciple maker found by pseudo sees the user's regularity (days
 /// filled in, streak, % of goals; never the reports), unless turned off.
- bool get sharesRegularity;
+ bool get sharesRegularity;/// The month's balance of Mes finances (percents and yes or no, never an
+/// amount), off until the user turns it on.
+ bool get sharesFinances;
 /// Create a copy of Authority
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -33,16 +35,16 @@ $AuthorityCopyWith<Authority> get copyWith => _$AuthorityCopyWithImpl<Authority>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Authority&&(identical(other.id, id) || other.id == id)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.email, email) || other.email == email)&&(identical(other.isDiscipleMaker, isDiscipleMaker) || other.isDiscipleMaker == isDiscipleMaker)&&(identical(other.username, username) || other.username == username)&&(identical(other.church, church) || other.church == church)&&(identical(other.assembly, assembly) || other.assembly == assembly)&&(identical(other.status, status) || other.status == status)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.sharesRegularity, sharesRegularity) || other.sharesRegularity == sharesRegularity));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Authority&&(identical(other.id, id) || other.id == id)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.email, email) || other.email == email)&&(identical(other.isDiscipleMaker, isDiscipleMaker) || other.isDiscipleMaker == isDiscipleMaker)&&(identical(other.username, username) || other.username == username)&&(identical(other.church, church) || other.church == church)&&(identical(other.assembly, assembly) || other.assembly == assembly)&&(identical(other.status, status) || other.status == status)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.sharesRegularity, sharesRegularity) || other.sharesRegularity == sharesRegularity)&&(identical(other.sharesFinances, sharesFinances) || other.sharesFinances == sharesFinances));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,firstName,lastName,phoneNumber,email,isDiscipleMaker,username,church,assembly,status,avatar,sharesRegularity);
+int get hashCode => Object.hash(runtimeType,id,firstName,lastName,phoneNumber,email,isDiscipleMaker,username,church,assembly,status,avatar,sharesRegularity,sharesFinances);
 
 @override
 String toString() {
-  return 'Authority(id: $id, firstName: $firstName, lastName: $lastName, phoneNumber: $phoneNumber, email: $email, isDiscipleMaker: $isDiscipleMaker, username: $username, church: $church, assembly: $assembly, status: $status, avatar: $avatar, sharesRegularity: $sharesRegularity)';
+  return 'Authority(id: $id, firstName: $firstName, lastName: $lastName, phoneNumber: $phoneNumber, email: $email, isDiscipleMaker: $isDiscipleMaker, username: $username, church: $church, assembly: $assembly, status: $status, avatar: $avatar, sharesRegularity: $sharesRegularity, sharesFinances: $sharesFinances)';
 }
 
 
@@ -53,7 +55,7 @@ abstract mixin class $AuthorityCopyWith<$Res>  {
   factory $AuthorityCopyWith(Authority value, $Res Function(Authority) _then) = _$AuthorityCopyWithImpl;
 @useResult
 $Res call({
- int id, String firstName, String? lastName, String? phoneNumber, String? email, bool isDiscipleMaker, String? username, String? church, String? assembly,@JsonKey(unknownEnumValue: AuthorityStatus.accepted) AuthorityStatus status, EventImage? avatar, bool sharesRegularity
+ int id, String firstName, String? lastName, String? phoneNumber, String? email, bool isDiscipleMaker, String? username, String? church, String? assembly,@JsonKey(unknownEnumValue: AuthorityStatus.accepted) AuthorityStatus status, EventImage? avatar, bool sharesRegularity, bool sharesFinances
 });
 
 
@@ -70,7 +72,7 @@ class _$AuthorityCopyWithImpl<$Res>
 
 /// Create a copy of Authority
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? firstName = null,Object? lastName = freezed,Object? phoneNumber = freezed,Object? email = freezed,Object? isDiscipleMaker = null,Object? username = freezed,Object? church = freezed,Object? assembly = freezed,Object? status = null,Object? avatar = freezed,Object? sharesRegularity = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? firstName = null,Object? lastName = freezed,Object? phoneNumber = freezed,Object? email = freezed,Object? isDiscipleMaker = null,Object? username = freezed,Object? church = freezed,Object? assembly = freezed,Object? status = null,Object? avatar = freezed,Object? sharesRegularity = null,Object? sharesFinances = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
@@ -84,6 +86,7 @@ as String?,assembly: freezed == assembly ? _self.assembly : assembly // ignore: 
 as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as AuthorityStatus,avatar: freezed == avatar ? _self.avatar : avatar // ignore: cast_nullable_to_non_nullable
 as EventImage?,sharesRegularity: null == sharesRegularity ? _self.sharesRegularity : sharesRegularity // ignore: cast_nullable_to_non_nullable
+as bool,sharesFinances: null == sharesFinances ? _self.sharesFinances : sharesFinances // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -181,10 +184,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String firstName,  String? lastName,  String? phoneNumber,  String? email,  bool isDiscipleMaker,  String? username,  String? church,  String? assembly, @JsonKey(unknownEnumValue: AuthorityStatus.accepted)  AuthorityStatus status,  EventImage? avatar,  bool sharesRegularity)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String firstName,  String? lastName,  String? phoneNumber,  String? email,  bool isDiscipleMaker,  String? username,  String? church,  String? assembly, @JsonKey(unknownEnumValue: AuthorityStatus.accepted)  AuthorityStatus status,  EventImage? avatar,  bool sharesRegularity,  bool sharesFinances)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Authority() when $default != null:
-return $default(_that.id,_that.firstName,_that.lastName,_that.phoneNumber,_that.email,_that.isDiscipleMaker,_that.username,_that.church,_that.assembly,_that.status,_that.avatar,_that.sharesRegularity);case _:
+return $default(_that.id,_that.firstName,_that.lastName,_that.phoneNumber,_that.email,_that.isDiscipleMaker,_that.username,_that.church,_that.assembly,_that.status,_that.avatar,_that.sharesRegularity,_that.sharesFinances);case _:
   return orElse();
 
 }
@@ -202,10 +205,10 @@ return $default(_that.id,_that.firstName,_that.lastName,_that.phoneNumber,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String firstName,  String? lastName,  String? phoneNumber,  String? email,  bool isDiscipleMaker,  String? username,  String? church,  String? assembly, @JsonKey(unknownEnumValue: AuthorityStatus.accepted)  AuthorityStatus status,  EventImage? avatar,  bool sharesRegularity)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String firstName,  String? lastName,  String? phoneNumber,  String? email,  bool isDiscipleMaker,  String? username,  String? church,  String? assembly, @JsonKey(unknownEnumValue: AuthorityStatus.accepted)  AuthorityStatus status,  EventImage? avatar,  bool sharesRegularity,  bool sharesFinances)  $default,) {final _that = this;
 switch (_that) {
 case _Authority():
-return $default(_that.id,_that.firstName,_that.lastName,_that.phoneNumber,_that.email,_that.isDiscipleMaker,_that.username,_that.church,_that.assembly,_that.status,_that.avatar,_that.sharesRegularity);case _:
+return $default(_that.id,_that.firstName,_that.lastName,_that.phoneNumber,_that.email,_that.isDiscipleMaker,_that.username,_that.church,_that.assembly,_that.status,_that.avatar,_that.sharesRegularity,_that.sharesFinances);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -222,10 +225,10 @@ return $default(_that.id,_that.firstName,_that.lastName,_that.phoneNumber,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String firstName,  String? lastName,  String? phoneNumber,  String? email,  bool isDiscipleMaker,  String? username,  String? church,  String? assembly, @JsonKey(unknownEnumValue: AuthorityStatus.accepted)  AuthorityStatus status,  EventImage? avatar,  bool sharesRegularity)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String firstName,  String? lastName,  String? phoneNumber,  String? email,  bool isDiscipleMaker,  String? username,  String? church,  String? assembly, @JsonKey(unknownEnumValue: AuthorityStatus.accepted)  AuthorityStatus status,  EventImage? avatar,  bool sharesRegularity,  bool sharesFinances)?  $default,) {final _that = this;
 switch (_that) {
 case _Authority() when $default != null:
-return $default(_that.id,_that.firstName,_that.lastName,_that.phoneNumber,_that.email,_that.isDiscipleMaker,_that.username,_that.church,_that.assembly,_that.status,_that.avatar,_that.sharesRegularity);case _:
+return $default(_that.id,_that.firstName,_that.lastName,_that.phoneNumber,_that.email,_that.isDiscipleMaker,_that.username,_that.church,_that.assembly,_that.status,_that.avatar,_that.sharesRegularity,_that.sharesFinances);case _:
   return null;
 
 }
@@ -237,7 +240,7 @@ return $default(_that.id,_that.firstName,_that.lastName,_that.phoneNumber,_that.
 @JsonSerializable()
 
 class _Authority extends Authority {
-  const _Authority({required this.id, required this.firstName, this.lastName, this.phoneNumber, this.email, this.isDiscipleMaker = false, this.username, this.church, this.assembly, @JsonKey(unknownEnumValue: AuthorityStatus.accepted) this.status = AuthorityStatus.accepted, this.avatar, this.sharesRegularity = true}): super._();
+  const _Authority({required this.id, required this.firstName, this.lastName, this.phoneNumber, this.email, this.isDiscipleMaker = false, this.username, this.church, this.assembly, @JsonKey(unknownEnumValue: AuthorityStatus.accepted) this.status = AuthorityStatus.accepted, this.avatar, this.sharesRegularity = true, this.sharesFinances = false}): super._();
   factory _Authority.fromJson(Map<String, dynamic> json) => _$AuthorityFromJson(json);
 
 @override final  int id;
@@ -257,6 +260,9 @@ class _Authority extends Authority {
 /// A disciple maker found by pseudo sees the user's regularity (days
 /// filled in, streak, % of goals; never the reports), unless turned off.
 @override@JsonKey() final  bool sharesRegularity;
+/// The month's balance of Mes finances (percents and yes or no, never an
+/// amount), off until the user turns it on.
+@override@JsonKey() final  bool sharesFinances;
 
 /// Create a copy of Authority
 /// with the given fields replaced by the non-null parameter values.
@@ -271,16 +277,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Authority&&(identical(other.id, id) || other.id == id)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.email, email) || other.email == email)&&(identical(other.isDiscipleMaker, isDiscipleMaker) || other.isDiscipleMaker == isDiscipleMaker)&&(identical(other.username, username) || other.username == username)&&(identical(other.church, church) || other.church == church)&&(identical(other.assembly, assembly) || other.assembly == assembly)&&(identical(other.status, status) || other.status == status)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.sharesRegularity, sharesRegularity) || other.sharesRegularity == sharesRegularity));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Authority&&(identical(other.id, id) || other.id == id)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.email, email) || other.email == email)&&(identical(other.isDiscipleMaker, isDiscipleMaker) || other.isDiscipleMaker == isDiscipleMaker)&&(identical(other.username, username) || other.username == username)&&(identical(other.church, church) || other.church == church)&&(identical(other.assembly, assembly) || other.assembly == assembly)&&(identical(other.status, status) || other.status == status)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.sharesRegularity, sharesRegularity) || other.sharesRegularity == sharesRegularity)&&(identical(other.sharesFinances, sharesFinances) || other.sharesFinances == sharesFinances));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,firstName,lastName,phoneNumber,email,isDiscipleMaker,username,church,assembly,status,avatar,sharesRegularity);
+int get hashCode => Object.hash(runtimeType,id,firstName,lastName,phoneNumber,email,isDiscipleMaker,username,church,assembly,status,avatar,sharesRegularity,sharesFinances);
 
 @override
 String toString() {
-  return 'Authority(id: $id, firstName: $firstName, lastName: $lastName, phoneNumber: $phoneNumber, email: $email, isDiscipleMaker: $isDiscipleMaker, username: $username, church: $church, assembly: $assembly, status: $status, avatar: $avatar, sharesRegularity: $sharesRegularity)';
+  return 'Authority(id: $id, firstName: $firstName, lastName: $lastName, phoneNumber: $phoneNumber, email: $email, isDiscipleMaker: $isDiscipleMaker, username: $username, church: $church, assembly: $assembly, status: $status, avatar: $avatar, sharesRegularity: $sharesRegularity, sharesFinances: $sharesFinances)';
 }
 
 
@@ -291,7 +297,7 @@ abstract mixin class _$AuthorityCopyWith<$Res> implements $AuthorityCopyWith<$Re
   factory _$AuthorityCopyWith(_Authority value, $Res Function(_Authority) _then) = __$AuthorityCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String firstName, String? lastName, String? phoneNumber, String? email, bool isDiscipleMaker, String? username, String? church, String? assembly,@JsonKey(unknownEnumValue: AuthorityStatus.accepted) AuthorityStatus status, EventImage? avatar, bool sharesRegularity
+ int id, String firstName, String? lastName, String? phoneNumber, String? email, bool isDiscipleMaker, String? username, String? church, String? assembly,@JsonKey(unknownEnumValue: AuthorityStatus.accepted) AuthorityStatus status, EventImage? avatar, bool sharesRegularity, bool sharesFinances
 });
 
 
@@ -308,7 +314,7 @@ class __$AuthorityCopyWithImpl<$Res>
 
 /// Create a copy of Authority
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? firstName = null,Object? lastName = freezed,Object? phoneNumber = freezed,Object? email = freezed,Object? isDiscipleMaker = null,Object? username = freezed,Object? church = freezed,Object? assembly = freezed,Object? status = null,Object? avatar = freezed,Object? sharesRegularity = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? firstName = null,Object? lastName = freezed,Object? phoneNumber = freezed,Object? email = freezed,Object? isDiscipleMaker = null,Object? username = freezed,Object? church = freezed,Object? assembly = freezed,Object? status = null,Object? avatar = freezed,Object? sharesRegularity = null,Object? sharesFinances = null,}) {
   return _then(_Authority(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
@@ -322,6 +328,7 @@ as String?,assembly: freezed == assembly ? _self.assembly : assembly // ignore: 
 as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as AuthorityStatus,avatar: freezed == avatar ? _self.avatar : avatar // ignore: cast_nullable_to_non_nullable
 as EventImage?,sharesRegularity: null == sharesRegularity ? _self.sharesRegularity : sharesRegularity // ignore: cast_nullable_to_non_nullable
+as bool,sharesFinances: null == sharesFinances ? _self.sharesFinances : sharesFinances // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }

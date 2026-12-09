@@ -124,7 +124,10 @@ class HomeScreen extends ConsumerWidget {
                 onRefresh: refresh,
                 edgeOffset: top,
                 child: ListView(
-                  padding: const EdgeInsets.only(bottom: 36),
+                  // under the tab bar of the iPhone, which floats over the page
+                  padding: EdgeInsets.only(
+                    bottom: 36 + MediaQuery.paddingOf(context).bottom,
+                  ),
                   children: [
                     FadeSlideIn(
                       child: _Summary(
@@ -339,6 +342,10 @@ class _Summary extends ConsumerWidget {
     // the eye: the numbers as •• (the ring empty, the days plain)
     final hidden = ref.watch(homeNumbersHiddenProvider);
     String shown(String value) => hidden ? _masked : value;
+    // with a large text, the ring grows a little and the three numbers go
+    // one under the other: nothing is cut
+    final textScale = MediaQuery.textScalerOf(context).scale(1);
+    final large = textScale > _largeText;
 
     return Container(
       padding: EdgeInsets.fromLTRB(20, top + 12, 20, 20),
@@ -432,6 +439,13 @@ class _Summary extends ConsumerWidget {
                         ref.read(homeNumbersHiddenProvider.notifier).toggle(),
                     icon: Icon(hidden ? AppIcons.hidden : AppIcons.visible),
                   ),
+                  // the global search (08/12/2026), left of the bell
+                  IconButton(
+                    tooltip: t.globalSearch.open,
+                    color: Colors.white,
+                    onPressed: () => context.router.push(const SearchRoute()),
+                    icon: const Icon(AppIcons.search),
+                  ),
                   const TourTarget(
                     step: TourStep.homeBell,
                     round: true,
@@ -457,7 +471,7 @@ class _Summary extends ConsumerWidget {
                                 '${t.home.progressLabel}',
                       excludeSemantics: true,
                       child: SizedBox.square(
-                        dimension: 78,
+                        dimension: _ringSize * textScale.clamp(1, _ringGrowth),
                         child: Stack(
                           alignment: Alignment.center,
                           children: [
@@ -480,29 +494,39 @@ class _Summary extends ConsumerWidget {
                                 ),
                               ),
                             ),
-                            Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  draft == null ? '—' : shown('$filled/$total'),
-                                  style: const TextStyle(
-                                    fontSize: 21,
-                                    fontWeight: FontWeight.w800,
-                                    letterSpacing: -0.6,
-                                    height: 1,
-                                    color: Colors.white,
-                                  ),
+                            // inside the ring whatever the size of the
+                            // text: it shrinks rather than spill over
+                            Padding(
+                              padding: const EdgeInsets.all(_ringInset),
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      draft == null
+                                          ? '—'
+                                          : shown('$filled/$total'),
+                                      style: const TextStyle(
+                                        fontSize: 21,
+                                        fontWeight: FontWeight.w800,
+                                        letterSpacing: -0.6,
+                                        height: 1,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      t.home.items,
+                                      style: const TextStyle(
+                                        fontSize: 10.5,
+                                        fontWeight: FontWeight.w600,
+                                        color: _Night.muted,
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  t.home.items,
-                                  style: const TextStyle(
-                                    fontSize: 10.5,
-                                    fontWeight: FontWeight.w600,
-                                    color: _Night.muted,
-                                  ),
-                                ),
-                              ],
+                              ),
                             ),
                           ],
                         ),
@@ -510,38 +534,37 @@ class _Summary extends ConsumerWidget {
                     ),
                     const SizedBox(width: 12),
                     Expanded(
-                      child: IntrinsicHeight(
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            _Stat(
-                              label: t.home.goalsTitle,
-                              value: goals == null
-                                  ? '—'
-                                  : shown(
-                                      '${(goals.progress * 100).round()}\u00a0%',
-                                    ),
-                              hidden: hidden,
-                              color: AppColors.goldLight,
-                            ),
-                            const _Hairline(),
-                            _Stat(
-                              label: t.home.retreatsTitle,
-                              value: shown(t.home.retreatsValue(n: retreats)),
-                              hidden: hidden,
-                              color: _Night.lavender,
-                            ),
-                            const _Hairline(),
-                            _Stat(
-                              label: t.home.streakTitle,
-                              value: shown(t.home.daysShort(n: streak)),
-                              spoken: t.home.days(n: streak),
-                              hidden: hidden,
-                              color: Colors.white,
-                              flame: !hidden && streak > 0,
-                            ),
-                          ],
-                        ),
+                      child: _Stats(
+                        large: large,
+                        stats: [
+                          _Stat(
+                            label: t.home.goalsTitle,
+                            value: goals == null
+                                ? '—'
+                                : shown(
+                                    '${(goals.progress * 100).round()}\u00a0%',
+                                  ),
+                            hidden: hidden,
+                            color: AppColors.goldLight,
+                            inLine: large,
+                          ),
+                          _Stat(
+                            label: t.home.retreatsTitle,
+                            value: shown(t.home.retreatsValue(n: retreats)),
+                            hidden: hidden,
+                            color: _Night.lavender,
+                            inLine: large,
+                          ),
+                          _Stat(
+                            label: t.home.streakTitle,
+                            value: shown(t.home.daysShort(n: streak)),
+                            spoken: t.home.days(n: streak),
+                            hidden: hidden,
+                            color: Colors.white,
+                            flame: !hidden && streak > 0,
+                            inLine: large,
+                          ),
+                        ],
                       ),
                     ),
                   ],
@@ -664,8 +687,56 @@ class _Hairline extends StatelessWidget {
   );
 }
 
-/// A number of the summary, its label above with a coloured dot; a third
-/// of the line.
+/// Beyond this size of text, the summary gives its numbers more room
+/// (their labels no longer fit in a third of the line).
+const _largeText = 1.2;
+
+/// The ring of the report at the usual size of text, and the room kept
+/// between its edge and what is written inside.
+const _ringSize = 78.0;
+const _ringInset = 10.0;
+
+/// How much the ring grows with the text, at most.
+const _ringGrowth = 1.3;
+
+/// With a large text, the most of its line the label of a number takes.
+const _labelShare = 0.55;
+
+/// The three numbers beside the ring: side by side, or one under the other
+/// with a [large] text (a third of the line would cut their labels).
+class _Stats extends StatelessWidget {
+  const _Stats({required this.stats, required this.large});
+
+  final List<_Stat> stats;
+  final bool large;
+
+  @override
+  Widget build(BuildContext context) => large
+      ? Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final (index, stat) in stats.indexed) ...[
+              if (index > 0) const SizedBox(height: AppSpacing.xs),
+              stat,
+            ],
+          ],
+        )
+      : IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (index, stat) in stats.indexed) ...[
+                if (index > 0) const _Hairline(),
+                Expanded(child: stat),
+              ],
+            ],
+          ),
+        );
+}
+
+/// A number of the summary, its label above with a coloured dot; [inLine],
+/// the label then the number on one line, both whole (they shrink rather
+/// than be cut).
 class _Stat extends StatelessWidget {
   const _Stat({
     required this.label,
@@ -674,6 +745,7 @@ class _Stat extends StatelessWidget {
     this.hidden = false,
     this.spoken,
     this.flame = false,
+    this.inLine = false,
   });
 
   final String label;
@@ -689,77 +761,104 @@ class _Stat extends StatelessWidget {
   /// The streak: a small flame before the number.
   final bool flame;
 
+  /// With a large text: the label and the number side by side.
+  final bool inLine;
+
   @override
-  Widget build(BuildContext context) => Expanded(
-    child: Semantics(
+  Widget build(BuildContext context) {
+    const labelStyle = TextStyle(
+      fontSize: 11.5,
+      fontWeight: FontWeight.w600,
+      color: _Night.muted,
+    );
+    final dot = Container(
+      width: 6,
+      height: 6,
+      decoration: BoxDecoration(shape: BoxShape.circle, color: color),
+    );
+    final number = [
+      if (flame) ...[
+        const Icon(AppIcons.streak, size: 15, color: AppColors.goldLight),
+        const SizedBox(width: 2),
+      ],
+      Flexible(
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: inLine
+              ? AlignmentDirectional.centerEnd
+              : AlignmentDirectional.centerStart,
+          child: Text(
+            value,
+            maxLines: 1,
+            style: const TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w800,
+              letterSpacing: -0.3,
+              color: Colors.white,
+            ),
+          ),
+        ),
+      ),
+    ];
+    return Semantics(
       label:
           '$label : ${hidden ? context.t.home.numbersHidden : spoken ?? value}',
       excludeSemantics: true,
       child: Padding(
         padding: const EdgeInsetsDirectional.only(start: 10),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Row(
-              children: [
-                Container(
-                  width: 6,
-                  height: 6,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: color,
-                  ),
-                ),
-                const SizedBox(width: 5),
-                Flexible(
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w600,
-                      color: _Night.muted,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 4),
-            Row(
-              children: [
-                if (flame) ...[
-                  const Icon(
-                    AppIcons.streak,
-                    size: 15,
-                    color: AppColors.goldLight,
-                  ),
-                  const SizedBox(width: 2),
-                ],
-                Flexible(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: AlignmentDirectional.centerStart,
-                    child: Text(
-                      value,
-                      maxLines: 1,
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: -0.3,
-                        color: Colors.white,
+        child: inLine
+            // the label keeps its size up to a good half of the line, the
+            // number takes the rest
+            ? LayoutBuilder(
+                builder: (context, box) => Row(
+                  children: [
+                    dot,
+                    const SizedBox(width: 5),
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: box.maxWidth * _labelShare,
+                      ),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text(label, maxLines: 1, style: labelStyle),
                       ),
                     ),
-                  ),
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: number,
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          ],
-        ),
+              )
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Row(
+                    children: [
+                      dot,
+                      const SizedBox(width: 5),
+                      Flexible(
+                        child: Text(
+                          label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: labelStyle,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Row(children: number),
+                ],
+              ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /// A day of the week: gold with a check once the report is in; a day of
@@ -1178,33 +1277,28 @@ class _Shortcuts extends StatelessWidget {
   }
 }
 
-/// « Enseignements »: the latest teachings, their covers in a row; the one
-/// begun and not finished comes first, with what is left of it. Each says
-/// where it comes from (its edition, else its category, else its speaker)
-/// and its length. A touch plays it, then the rest of the row, as on the
-/// Enseignements page (`openTeaching`). Nothing without teachings (or
-/// network).
+/// « Enseignements »: the last teachings added, their covers in a row, the
+/// last added first (08/12/2026: not the one begun first any more; it keeps
+/// its bar and what is left of it). One added less than 7 days ago says
+/// « Nouveau » on its cover. Each says where it comes from (its edition,
+/// else its category, else its speaker) and its length. A touch plays it,
+/// then the rest of the row, as on the Enseignements page (`openTeaching`).
+/// Nothing without teachings (or network).
 class _Listen extends ConsumerWidget {
   const _Listen();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.t;
-    final latest =
+    final shown =
         (ref.watch(latestTeachingsProvider).value ?? const <Teaching>[])
             .take(8)
             .toList();
-    if (latest.isEmpty) {
+    if (shown.isEmpty) {
       return const SizedBox.shrink();
     }
-    ref.watch(teachingProgressProvider);
-    final progress = ref.read(teachingProgressProvider.notifier);
-    bool begun(Teaching one) =>
-        progress.fraction(one.id) > 0 && !progress.finished(one.id);
-    final shown = [
-      ...latest.where(begun),
-      ...latest.where((one) => !begun(one)),
-    ];
+    // « Nouveau » goes after 7 days, even in an app left open
+    ref.watch(currentDayProvider);
     // what follows a message played from here: the rest of this row
     final row = TeachingList(shown);
 
@@ -1228,7 +1322,11 @@ class _Listen extends ConsumerWidget {
               children: [
                 for (final (i, teaching) in shown.indexed) ...[
                   if (i > 0) const SizedBox(width: AppSpacing.md),
-                  _ListenCard(teaching: teaching, row: row),
+                  _ListenCard(
+                    teaching: teaching,
+                    row: row,
+                    fresh: teaching.isFreshAt(DateTime.now()),
+                  ),
                 ],
               ],
             ),
@@ -1242,11 +1340,18 @@ class _Listen extends ConsumerWidget {
 /// A teaching of « Enseignements »: its cover (and how far it was heard),
 /// its title, where it comes from, its length or what is left of it.
 class _ListenCard extends ConsumerWidget {
-  const _ListenCard({required this.teaching, required this.row});
+  const _ListenCard({
+    required this.teaching,
+    required this.row,
+    required this.fresh,
+  });
 
   static const _width = 124.0;
 
   final Teaching teaching;
+
+  /// Added less than 7 days ago: « Nouveau » on the cover.
+  final bool fresh;
 
   /// The row it is in, played after it.
   final TeachingList row;
@@ -1292,7 +1397,17 @@ class _ListenCard extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              TeachingCover(teaching: teaching, size: _width),
+              Stack(
+                children: [
+                  TeachingCover(teaching: teaching, size: _width),
+                  if (fresh)
+                    PositionedDirectional(
+                      top: AppSpacing.sm,
+                      start: AppSpacing.sm,
+                      child: _FreshBadge(label: t.fresh),
+                    ),
+                ],
+              ),
               if (begun)
                 Padding(
                   padding: const EdgeInsets.only(top: AppSpacing.sm),
@@ -1350,6 +1465,47 @@ class _ListenCard extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// « Nouveau », a small gold pill on the cover of a teaching just added.
+/// Its words don't grow with a large text: the cover doesn't either.
+class _FreshBadge extends StatelessWidget {
+  const _FreshBadge({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => MediaQuery.withClampedTextScaling(
+    maxScaleFactor: 1.2,
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        color: AppColors.gold,
+        borderRadius: BorderRadius.circular(AppRadius.sm),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x33000000),
+            blurRadius: 4,
+            offset: Offset(0, 1),
+          ),
+        ],
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.sm,
+          vertical: 2,
+        ),
+        child: Text(
+          label.toUpperCase(),
+          style: const TextStyle(
+            color: AppColors.night,
+            fontSize: 11,
+            fontWeight: FontWeight.w800,
+            letterSpacing: .4,
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 class _Tile extends StatelessWidget {

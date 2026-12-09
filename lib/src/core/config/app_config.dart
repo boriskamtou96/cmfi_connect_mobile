@@ -27,6 +27,12 @@ class AppConfig {
 
   static const siteUrl = 'https://cmfi-connect.com';
 
+  /// The app in Google Play and the App Store, written under everything
+  /// shared with others (09/12/2026).
+  static const playStoreUrl =
+      'https://play.google.com/store/apps/details?id=com.cmficonnect.app';
+  static const appStoreUrl = 'https://apps.apple.com/app/id6826900337';
+
   /// « Faire un don » (since 30/11/2026): the Buy Me a Coffee page, opened in
   /// the browser on Android and iPhone. Apple wants donations collected
   /// outside the app for an organisation it has not approved (3.2.2).
@@ -40,6 +46,12 @@ class AppConfig {
   // app does while Remote Config has no value.
   static const youversionAppKey = String.fromEnvironment('YOUVERSION_APP_KEY');
   static const semeurByDefault = String.fromEnvironment('BIBLE_SEMEUR') == 'on';
+
+  // Biblica's other Bibles (NIV…) through the same platform and licence,
+  // switched by `bible_biblica` (see BiblicaInApp); BIBLE_BIBLICA=on in .env
+  // only says what the app does while Remote Config has no value.
+  static const biblicaByDefault =
+      String.fromEnvironment('BIBLE_BIBLICA') == 'on';
 
   // The new Bible reader (bible_reader_v2): BIBLE_READER_V2=on in .env only
   // says what the app does while Remote Config has no value.

@@ -22,9 +22,9 @@ export LC_ALL := en_US.UTF-8
 
 .DEFAULT_GOAL := help
 .PHONY: help setup gen gen-clean watch run run-dev run-staging run-prod run-device catalog \
-	analyze test check format brand mascots screenshots landing-screens \
+	analyze test check format brand mascots screenshots landing-screens promo-film \
 	build-apk build-aab build-ipa build-dev-apk pods clean \
-	lanes bump bump-dry ios-beta ios-beta-staging ios-metadata ios-release ios-submit android-beta match-setup match-refresh asc-env play-env ci-secrets publish
+	lanes bump bump-dry ios-beta ios-beta-staging ios-metadata ios-release ios-submit android-beta match-setup match-setup-dev match-refresh asc-env play-env ci-secrets publish
 
 help: ## Affiche cette aide
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
@@ -107,6 +107,11 @@ landing-screens: ## Refait les écrans du site vitrine dans les 7 langues (build
 	$(FLUTTER) test tool/store_screenshots_test.dart --plain-name "landing screens $$language" || exit 1; \
 	done
 
+promo-film: ## Refait le film promo vertical (promo/film/out/cmfi-connect-fr.mp4)
+	$(FLUTTER) test tool/promo_screens_test.dart
+	rm -f promo/film/out/cmfi-connect-fr.mp4
+	cd promo/film && npm ci && npm test && npm run render && npm test
+
 # ----- builds -------------------------------------------------------------------------
 
 build-apk: ## APK prod (build/app/outputs/flutter-apk)
@@ -162,6 +167,9 @@ android-beta: ## Envoie sur Google Play (TRACK=internal par défaut)
 
 match-setup: ## Une fois : crée certificat et profils iOS dans le dépôt de match (clé API et MATCH_* dans fastlane/.env)
 	$(FASTLANE) ios certificates
+
+match-setup-dev: ## Crée les profils iOS de l'app dev « CMFI Connect Test » dans le dépôt de match (après une extension ajoutée)
+	$(FASTLANE) ios certificates dev:true
 
 match-refresh: ## Refait les profils iOS de match après une capacité ajoutée (Sign in with Apple…)
 	$(FASTLANE) ios certificates force:true

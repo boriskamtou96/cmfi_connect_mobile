@@ -8,10 +8,10 @@ import '../domain/bible.dart';
 
 part 'youversion_bible.g.dart';
 
-/// The YouVersion Platform: the Bibles under licence (La Bible du Semeur,
-/// © Biblica, through Biblica's licence). Read with the network, a chapter
-/// at a time, never kept on the phone; the platform counts the readings for
-/// the publisher itself.
+/// The YouVersion Platform: the Bibles under licence (La Bible du Semeur, the
+/// NIV and Biblica's others, © Biblica, through Biblica's licence). Read with
+/// the network a chapter at a time, or downloaded whole; the platform counts
+/// the readings for the publisher itself.
 class YouVersionBible {
   YouVersionBible(this._dio);
 
@@ -109,6 +109,40 @@ class YouVersionBible {
       ],
     };
   }
+
+  /// The Bible the platform searches with: La Sainte Bible par Louis Segond
+  /// 1910 (public domain). The verses found are the same whatever the
+  /// Bible; only their places come back, read then in the version of the
+  /// reader.
+  static const searchBibleId = 93;
+
+  /// Whether the app has the key of the platform (in .env): no search by
+  /// theme without it.
+  bool get searchable => AppConfig.youversionAppKey.isNotEmpty;
+
+  /// The verses the platform finds on [query] in [language] ("fr"): a theme
+  /// ("peur") or words ("aimer ses ennemis"), the best first, 25 at most;
+  /// their places only, never their text. Empty when it finds none; an
+  /// error when it does not search that language.
+  Future<List<BiblePassage>> searchVerses(String query, String language) =>
+      apiCall(() async {
+        final response = await _dio.get<Map<String, dynamic>>(
+          '$base/search-unified',
+          queryParameters: {
+            'query': query,
+            'bible_id': searchBibleId,
+            'language_ranges[]': language,
+            'fields[]': 'verses',
+          },
+          options: _key,
+        );
+        return [
+          for (final verse
+              in (response.data?['verses'] as List<dynamic>?) ?? const [])
+            if (verse case {'reference': final String reference})
+              ?BiblePassage.parse(reference),
+        ];
+      });
 
   /// The copyright of [bibleId] as its publisher gives it (asked once).
   Future<String> _notice(int bibleId) =>

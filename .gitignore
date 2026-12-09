@@ -57,3 +57,11 @@ app.*.map.json
 
 # Maquettes et suivi des agents (superpowers)
 .superpowers/
+
+# promo film (HyperFrames) : outils, écrans copiés, rendus
+/promo/film/node_modules/
+/promo/film/assets/screens/
+/promo/film/out/
+/promo/film/renders/
+/promo/film/.hyperframes/
+/promo/film/.claude/skills/

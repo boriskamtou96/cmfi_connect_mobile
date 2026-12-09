@@ -53,6 +53,9 @@ abstract final class AppIcons {
   static const heartFilled = PhosphorIconsFill.heart;
   // « Faire un don »
   static const donateTile = PhosphorIconsDuotone.handHeart;
+  // « Inviter des amis » (« Vous ») and « Inviter un disciple »
+  static const inviteTile = PhosphorIconsDuotone.usersThree;
+  static const inviteDisciple = PhosphorIconsRegular.userPlus;
   static const streak = PhosphorIconsFill.flame;
   static const offline = PhosphorIconsRegular.cloudSlash;
 
@@ -107,6 +110,9 @@ abstract final class AppIcons {
   static const addCircle = PhosphorIconsRegular.plusCircle;
   static const remove = PhosphorIconsRegular.minus;
   static const search = PhosphorIconsRegular.magnifyingGlass;
+
+  /// A search made before (the recent searches of the global search).
+  static const recentSearch = PhosphorIconsRegular.clockCounterClockwise;
   static const retry = PhosphorIconsRegular.arrowClockwise;
   static const concordance = PhosphorIconsRegular.listMagnifyingGlass;
   static const share = PhosphorIconsRegular.export;
@@ -267,6 +273,9 @@ abstract final class AppIcons {
   static const backToMark = PhosphorIconsRegular.arrowUUpLeft;
   static const downloadOffline = PhosphorIconsRegular.cloudArrowDown;
   static const downloaded = PhosphorIconsRegular.cloudCheck;
+
+  /// Stops a download under way (a whole edition of teachings).
+  static const stopDownload = PhosphorIconsFill.stop;
   static const chapters = PhosphorIconsRegular.listNumbers;
   static const bibleVersion = PhosphorIconsRegular.translate;
 
@@ -306,6 +315,10 @@ abstract final class AppIcons {
   static const shareText = PhosphorIconsRegular.textAlignLeft;
   static const shareLink = PhosphorIconsRegular.link;
   static const listenFromHere = PhosphorIconsRegular.playCircle;
+  // Étude biblique : dictionnaire, grec et hébreu
+  static const study = PhosphorIconsRegular.graduationCap;
+  static const dictionary = PhosphorIconsRegular.books;
+  static const originalText = PhosphorIconsRegular.scroll;
 
   // Suivi des âmes
   static const soulsTile = PhosphorIconsDuotone.footprints;
@@ -314,6 +327,50 @@ abstract final class AppIcons {
 
   // Mes jeûnes
   static const fastsTile = PhosphorIconsDuotone.forkKnife;
+
+  // Mes finances
+  static const financesTile = PhosphorIconsDuotone.wallet;
+  static const financeGive = PhosphorIconsDuotone.handHeart;
+  static const financeSave = PhosphorIconsDuotone.piggyBank;
+  static const financeDebts = PhosphorIconsDuotone.handCoins;
+  static const financeBudget = PhosphorIconsDuotone.coins;
+  static const financeIncome = PhosphorIconsDuotone.arrowCircleDown;
+  static const financeOffering = PhosphorIconsDuotone.gift;
+  static const financeExpense = PhosphorIconsDuotone.receipt;
+  static const financeWithdrawal = PhosphorIconsDuotone.arrowCircleUp;
+
+  /// « Sagesse financière » and its principle of the day.
+  static const financeWisdom = PhosphorIconsDuotone.lightbulbFilament;
+
+  /// « Dans l'app »: how a principle is lived in Mes finances.
+  static const financeInApp = PhosphorIconsRegular.sparkle;
+
+  /// « Plan conseillé »: a way to place the income of the month.
+  static const financeAdvice = PhosphorIconsDuotone.compass;
+
+  /// A budget benchmark passed: worth a look, not an error.
+  static const financeBenchmark = PhosphorIconsFill.warning;
+
+  /// The percent of the income a line of the plan takes.
+  static const financePercent = PhosphorIconsRegular.percent;
+
+  /// The amount of one month only, and back to the share of the envelope.
+  static const financeMonthAmount = PhosphorIconsRegular.calendarDot;
+  static const financeAutoAmount = PhosphorIconsRegular.arrowCounterClockwise;
+
+  /// An envelope put away: kept in the months where it has expenses.
+
+  // What an envelope pays for
+  static const categoryHousing = PhosphorIconsDuotone.house;
+  static const categoryFood = PhosphorIconsDuotone.bowlFood;
+  static const categoryTransport = PhosphorIconsDuotone.bus;
+  static const categoryUtilities = PhosphorIconsDuotone.lightning;
+  static const categoryHealth = PhosphorIconsDuotone.firstAidKit;
+  static const categoryEducation = PhosphorIconsDuotone.graduationCap;
+  static const categoryFamily = PhosphorIconsDuotone.usersThree;
+  static const categoryClothing = PhosphorIconsDuotone.tShirt;
+  static const categoryLeisure = PhosphorIconsDuotone.confetti;
+  static const categoryOther = PhosphorIconsDuotone.envelopeSimple;
 
   /// Mes lectures: the books of the LLC item.
   static const readingTile = PhosphorIconsDuotone.bookOpen;

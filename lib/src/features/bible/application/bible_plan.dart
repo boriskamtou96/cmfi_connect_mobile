@@ -6,6 +6,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../core/i18n/strings.g.dart';
 import '../../../core/services/local_notifications.dart';
 import '../../../core/storage/preferences.dart';
+import '../../../core/sync/account_sync.dart';
 import '../../../core/utils/date_extensions.dart';
 import '../domain/bible.dart';
 import '../domain/reading_plan.dart';
@@ -72,8 +73,9 @@ class PlanProgress {
   double get progress => plan.total == 0 ? 0 : readCount / plan.total;
 }
 
-/// The Bible reading plan of the member (one at a time), kept on the phone:
-/// what was asked (`bible_plan`) and the chapters read (`bible_plan_read`).
+/// The Bible reading plan of the member (one at a time), kept on the phone
+/// and on the account (`AccountSync`): what was asked (`bible_plan`, one item
+/// `current`) and the chapters read (`bible_plan_read`, one item each).
 /// A chapter marked "J'ai lu ce chapitre" in the reader is read in the plan
 /// too. The reminder of each day is planned 14 days ahead, silent once the
 /// day's reading is done.
@@ -81,6 +83,8 @@ class PlanProgress {
 class BiblePlan extends _$BiblePlan {
   static const _planKey = 'bible_plan';
   static const _readKey = 'bible_plan_read';
+  static const syncName = 'bible_plan';
+  static const syncReadName = 'bible_plan_read';
   static const plannedDays = 14;
 
   /// Payload of the reminder: opens the plan.
@@ -112,10 +116,66 @@ class BiblePlan extends _$BiblePlan {
     await preferences.setString(_planKey, jsonEncode(plan.toJson()));
     await preferences.setStringList(_readKey, const []);
     state = PlanProgress(plan: plan, read: const {});
+    await _changed();
     await reschedule();
   }
 
   Future<void> stop() async {
+    await clearSynced();
+    await _changed();
+  }
+
+  Future<void> _changed() async {
+    final sync = ref.read(accountSyncProvider.notifier);
+    await sync.changed(syncName);
+    await sync.changed(syncReadName);
+  }
+
+  /// The plan as the account keeps it.
+  Map<String, Object> synced() => {
+    if (state case final current?) 'current': current.plan.toJson(),
+  };
+
+  Map<String, Object> syncedRead() => {
+    for (final chapter in state?.read ?? const <String>{}) chapter: true,
+  };
+
+  /// The plan started, changed or stopped on another phone.
+  Future<void> applySynced(Map<String, Object?> changes) async {
+    if (!changes.containsKey('current')) {
+      return;
+    }
+    final preferences = ref.read(sharedPreferencesProvider);
+    if (changes['current'] case final Map<String, dynamic> json) {
+      final plan = ReadingPlan.fromJson(json);
+      await preferences.setString(_planKey, jsonEncode(plan.toJson()));
+      // the chapters read may have come first
+      final read = preferences.getStringList(_readKey) ?? const [];
+      state = PlanProgress(plan: plan, read: read.toSet());
+    } else {
+      await preferences.remove(_planKey);
+      state = null;
+    }
+    await reschedule();
+  }
+
+  /// Chapters read (or unticked) on another phone.
+  Future<void> applySyncedRead(Map<String, Object?> changes) async {
+    final read = {...?state?.read};
+    for (final MapEntry(:key, :value) in changes.entries) {
+      value == true ? read.add(key) : read.remove(key);
+    }
+    await ref
+        .read(sharedPreferencesProvider)
+        .setStringList(_readKey, read.toList());
+    if (state case final current?) {
+      state = PlanProgress(plan: current.plan, read: read);
+      await reschedule();
+    }
+  }
+
+  /// Signed out (or stopped): the plan leaves the phone, its reminders too.
+  Future<void> clearSynced() async {
     final preferences = ref.read(sharedPreferencesProvider);
     await preferences.remove(_planKey);
     await preferences.remove(_readKey);
@@ -138,6 +198,7 @@ class BiblePlan extends _$BiblePlan {
         .read(sharedPreferencesProvider)
         .setString(_planKey, jsonEncode(plan.toJson()));
     state = PlanProgress(plan: plan, read: current.read);
+    await ref.read(accountSyncProvider.notifier).changed(syncName);
     await reschedule();
   }
 
@@ -160,6 +221,7 @@ class BiblePlan extends _$BiblePlan {
         .read(sharedPreferencesProvider)
         .setStringList(_readKey, chapters.toList());
     state = PlanProgress(plan: current.plan, read: chapters);
+    await ref.read(accountSyncProvider.notifier).changed(syncReadName);
     await reschedule();
   }
 

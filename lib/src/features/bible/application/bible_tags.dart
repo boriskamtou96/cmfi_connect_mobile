@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/storage/preferences.dart';
+import '../../../core/sync/account_sync.dart';
 import '../domain/bible.dart';
 import '../domain/reading_plan.dart';
 
@@ -21,6 +22,11 @@ class BibleTagsState {
 @Riverpod(keepAlive: true)
 class BibleTags extends _$BibleTags {
   static const _key = 'bible_tags';
+
+  /// On the account: the tags of each verse, and the list of the names (in
+  /// the member's order, one item).
+  static const syncName = 'bible_tags';
+  static const syncNamesName = 'bible_tag_names';
 
   /// Trimmed, inner spaces collapsed; null when blank.
   static String? normalize(String raw) {
@@ -196,13 +202,75 @@ class BibleTags extends _$BibleTags {
     return keys;
   }
 
+  /// The verses' tags as the account keeps them.
+  Map<String, Object> synced() => {
+    for (final MapEntry(:key, :value) in state.byVerse.entries) key: value,
+  };
+
+  Map<String, Object> syncedNames() => {
+    if (state.names.isNotEmpty) 'all': state.names,
+  };
+
+  /// Tags of verses changed on another phone (null: none left there).
+  Future<void> applySynced(Map<String, Object?> changes) async {
+    final byVerse = {...state.byVerse};
+    final names = [...state.names];
+    for (final MapEntry(:key, :value) in changes.entries) {
+      final tags = [
+        if (value is List<dynamic>)
+          for (final tag in value)
+            if (tag is String) tag,
+      ];
+      if (tags.isEmpty) {
+        byVerse.remove(key);
+      } else {
+        byVerse[key] = tags;
+        // a name the list doesn't have yet (it comes on its own)
+        names.addAll(tags.where((tag) => !names.contains(tag)));
+      }
+    }
+    state = BibleTagsState(byVerse: byVerse, names: names);
+    await _write();
+  }
+
+  /// The names, in the order of another phone.
+  Future<void> applySyncedNames(Map<String, Object?> changes) async {
+    if (!changes.containsKey('all')) {
+      return;
+    }
+    final names = [
+      if (changes['all'] case final List<dynamic> list)
+        for (final name in list)
+          if (name is String) name,
+    ];
+    // a name still on a verse stays
+    for (final tags in state.byVerse.values) {
+      names.addAll(tags.where((tag) => !names.contains(tag)));
+    }
+    state = BibleTagsState(byVerse: state.byVerse, names: names);
+    await _write();
+  }
+
+  /// Signed out: they are on the account.
+  Future<void> clearSynced() async {
+    state = const BibleTagsState();
+    await ref.read(sharedPreferencesProvider).remove(_key);
+  }
+
   /// Name → number of verses carrying it (0 included).
   Map<String, int> counts() => {
     for (final name in state.names)
       name: state.byVerse.values.where((tags) => tags.contains(name)).length,
   };
 
-  Future<void> _save() => ref
+  Future<void> _save() async {
+    await _write();
+    final sync = ref.read(accountSyncProvider.notifier);
+    await sync.changed(syncName);
+    await sync.changed(syncNamesName);
+  }
+
+  Future<void> _write() => ref
       .read(sharedPreferencesProvider)
       .setString(
         _key,

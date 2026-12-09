@@ -56,7 +56,7 @@ final class HymnListeningProvider
   }
 }
 
-String _$hymnListeningHash() => r'fb47357af8537fb0c08f2c4892dfb79d395b111c';
+String _$hymnListeningHash() => r'499da25d1bc3adef6b21870ce5afa10288faf798';
 
 /// Listening to the hymns that have a recording, free for everyone: one
 /// hymn, then the next one of its book that has one, until the last. The

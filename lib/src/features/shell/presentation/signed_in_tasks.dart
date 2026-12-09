@@ -19,7 +19,9 @@ import '../../../core/services/premium_store.dart';
 import '../../../core/services/push_messaging.dart';
 import '../../../core/services/social_photo.dart';
 import '../../../core/session/session.dart';
+import '../../../core/sync/account_sync.dart';
 import '../../../core/utils/date_extensions.dart';
+import '../../../core/widgets/app_toast.dart';
 import '../../../routing/app_router.dart';
 import '../../authorities/application/authorities_controller.dart';
 import '../../bible/application/bible_plan.dart';
@@ -30,6 +32,8 @@ import '../../disciples/application/disciples.dart';
 import '../../disciples/application/received_reports.dart';
 import '../../events/application/event_reminders.dart';
 import '../../fasts/application/fasts.dart';
+import '../../finances/application/finances.dart';
+import '../../finances/domain/finance.dart';
 import '../../home/application/week_story.dart';
 import '../../home/application/year_story.dart';
 import '../../home/domain/week_story.dart';
@@ -115,16 +119,28 @@ class SignedInTasks extends HookConsumerWidget {
       return null;
     }, [language]);
 
+    // the member's data kept on the account: up and down now, when the app
+    // comes back to the front and when it goes to the back
+    useEffect(() {
+      unawaited(ref.read(accountSyncProvider.notifier).start());
+      return null;
+    }, const []);
+    useOnAppLifecycleStateChange((_, state) {
+      if (state == AppLifecycleState.resumed ||
+          state == AppLifecycleState.paused) {
+        unawaited(ref.read(accountSyncProvider.notifier).sync());
+      }
+    });
+
     // Cherche d'abord Dieu: signing out opens every app, the settings go
     useEffect(() {
       final subscription = ref.listenManual(sessionProvider, (_, next) {
         if (next.value == SessionStatus.unauthenticated) {
           unawaited(ref.read(seekFirstProvider.notifier).forget());
-          // the reading plan was the account's
-          unawaited(ref.read(biblePlanProvider.notifier).stop());
-          // the verses and the souls stay on the phone, their reminders go;
-          // the teaching heard stops
-          unawaited(ref.read(memoryVersesProvider.notifier).forget());
+          // the reading plan and the verses leave the phone with the other
+          // data of the account (AccountSync, from App), their reminders
+          // too; the souls stay on the phone, their reminders go; the
+          // teaching heard stops
           unawaited(ref.read(soulsProvider.notifier).forget());
           unawaited(ref.read(nowPlayingProvider.notifier).stop());
           // and the messages downloading in a batch
@@ -236,6 +252,7 @@ class SignedInTasks extends HookConsumerWidget {
         final sendDay = sendingDayOf(payload);
         final week = weekStoryOf(payload);
         final year = yearStoryOf(payload);
+        final financeMonth = FinanceReminder.monthOf(payload);
         if (payload == ReportReminder.payload ||
             payload == ComebackNudges.payload) {
           openToday();
@@ -253,6 +270,10 @@ class SignedInTasks extends HookConsumerWidget {
           context.router.push(WeekStoryRoute(monday: week.toApiDate()));
         } else if (year != null && context.mounted) {
           context.router.push(YearStoryRoute(year: year));
+        } else if (financeMonth != null && context.mounted) {
+          context.router.push(
+            FinanceReportRoute(month: financeMonthKey(financeMonth)),
+          );
         } else if (sendDay != null && context.mounted) {
           context.router.push(ReportSendRoute(day: sendDay.toApiDate()));
         } else if (eventId != null) {
@@ -454,6 +475,12 @@ class SignedInTasks extends HookConsumerWidget {
             unawaited(openShortcut(AppShortcut.today));
           case BibleLink(:final reference):
             unawaited(openBible(BibleRef.parse(reference)));
+          case InviteLink():
+            // already a member: the invitation is for those who sign up
+            ref
+                .read(toasterProvider)
+                .of(context)
+                .info(context.t.invite.alreadyMember);
         }
       }
 

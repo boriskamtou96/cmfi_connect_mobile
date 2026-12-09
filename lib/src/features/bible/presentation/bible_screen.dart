@@ -68,6 +68,7 @@ import 'widgets/sliding_title.dart';
 import 'widgets/tag_sheet.dart';
 import 'widgets/verse_actions.dart';
 import 'widgets/verse_panel.dart';
+import 'widgets/verse_study_sheet.dart';
 
 /// The Bible tab: the chapter read last, in the version of the app's
 /// language (or the one chosen). Swipe to the next or previous chapter; the
@@ -379,6 +380,15 @@ class _Reader extends HookConsumerWidget {
     String label(List<BibleVerse> verses) =>
         bibleLabel(current, books, [for (final verse in verses) verse.number]);
 
+    // "JHN.3.16-17": the verses chosen, first to last (their pictures)
+    String passageOf(List<BibleVerse> verses) {
+      final numbers = [for (final verse in verses) verse.number];
+      final first = numbers.reduce(min);
+      final last = numbers.reduce(max);
+      return '${current.book}.${current.chapter}.$first'
+          '${last > first ? '-$last' : ''}';
+    }
+
     // "16 Car Dieu… 17 Dieu, en effet…", then "Jean 3:16-17 (LSG)"
     String asText(List<BibleVerse> verses) {
       final words = verses.length == 1
@@ -465,6 +475,13 @@ class _Reader extends HookConsumerWidget {
           } else if (context.mounted) {
             await showConcordanceWords(context, words);
           }
+        case StudyVerses():
+          await showVerseStudy(
+            context,
+            verses: [for (final (:ref, text: _) in marked(verses)) ref],
+            text: verses.map((verse) => verse.text).join(' '),
+            label: label(verses),
+          );
         case CrossReferenceVerses():
           await showCrossReferences(
             context,
@@ -508,6 +525,7 @@ class _Reader extends HookConsumerWidget {
               shareText: withAppInvite(t, BibleLink(key).under(asText(verses))),
               subject: reference,
               fileName: 'verset_${key.replaceAll('.', '-')}.png',
+              passage: passageOf(verses),
             ),
           );
         case ShareTextVerses():
@@ -600,6 +618,9 @@ class _Reader extends HookConsumerWidget {
           ]);
     void leaveAround() => around.value = null;
     void study() => ref.read(bibleTabProvider.notifier).study();
+    // iPhone: the glass tab bar floats over the chapter; what sits at the
+    // bottom of the reader stays above it
+    final underBar = MediaQuery.paddingOf(context).bottom;
 
     // the new reader: the system back comes back to « Étudier » (after the
     // passage of « Autour du verset », closed first)
@@ -751,12 +772,14 @@ class _Reader extends HookConsumerWidget {
                                 onTapOutside: v2 && selected.value.isNotEmpty
                                     ? () => selected.value = {}
                                     : null,
-                                bottomSpace: v2 && selected.value.isNotEmpty
-                                    ? max(
-                                        150,
-                                        panelHeight.value + AppSpacing.xl,
-                                      )
-                                    : 150,
+                                bottomSpace:
+                                    underBar +
+                                    (v2 && selected.value.isNotEmpty
+                                        ? max(
+                                            150,
+                                            panelHeight.value + AppSpacing.xl,
+                                          )
+                                        : 150),
                                 around:
                                     passage != null && pages[page] == current
                                     ? (
@@ -786,7 +809,7 @@ class _Reader extends HookConsumerWidget {
                         PositionedDirectional(
                           start: 0,
                           end: 0,
-                          bottom: 0,
+                          bottom: underBar,
                           child: AnimatedSwitcher(
                             duration: AppMotion.of(
                               context,
@@ -894,6 +917,7 @@ enum _MenuAction {
   memory,
   marks,
   concordance,
+  dictionary,
   download,
   display,
 }
@@ -1327,6 +1351,9 @@ class _TopBar extends ConsumerWidget {
                   _MenuAction.concordance => context.router.push(
                     ConcordanceRoute(),
                   ),
+                  _MenuAction.dictionary => context.router.push(
+                    BibleDictionaryRoute(),
+                  ),
                   _MenuAction.download => download(),
                   _MenuAction.display => showBibleSettings(context),
                 },
@@ -1357,6 +1384,11 @@ class _TopBar extends ConsumerWidget {
                     value: _MenuAction.concordance,
                     icon: AppIcons.concordance,
                     label: t.bible.concordance,
+                  ),
+                  AdaptiveAction(
+                    value: _MenuAction.dictionary,
+                    icon: AppIcons.dictionary,
+                    label: t.bibleStudy.dictionaryTitle,
                   ),
                   if (!downloaded)
                     AdaptiveAction(

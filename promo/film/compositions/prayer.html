@@ -1,0 +1,234 @@
+<template>
+  <!-- Prière (18–24 s) : pas d'écran (l'onglet Prière montre des photos de banque d'images).
+       Les 4 retraites de l'app en cartes plates, à leurs couleurs (RetreatMomentLook) et à leurs
+       noms (prayer.moments : Matin, Midi, Soirée, Nuit), « 15 min » sur chacune. Zoé saute de
+       carte en carte : chacune s'allume sous elle ; les trois premières sont faites (cochées),
+       la dernière, celle à prier, est bordée d'or (comme _RetreatCard). Aucune photo, aucun visage. -->
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    /* placées et dimensionnées par le script (la grille 2 × 2, voir CARD) */
+    .prayer-card {
+      position: absolute;
+      left: 0;
+      top: 0;
+      border-radius: 48px;
+      overflow: hidden;
+      box-shadow: 0 30px 60px rgba(6, 31, 64, 0.55);
+    }
+    .prayer-fill {
+      position: absolute;
+      inset: 0;
+    }
+    #prayer-card-morning .prayer-fill { background: linear-gradient(165deg, #f0a257 0%, #d9674c 100%); }
+    #prayer-card-noon .prayer-fill { background: linear-gradient(165deg, #e7ae35 0%, #cb741b 100%); }
+    #prayer-card-evening .prayer-fill { background: linear-gradient(165deg, #c0607e 0%, #7a4a98 100%); }
+    #prayer-card-night .prayer-fill { background: linear-gradient(165deg, #3a4da0 0%, #141e4a 100%); }
+    /* la lumière du haut de la carte, comme sur une photo éclairée */
+    .prayer-sheen {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 90% 60% at 30% 0%, rgba(255, 244, 224, 0.28) 0%, rgba(255, 244, 224, 0) 70%);
+    }
+    .prayer-icon {
+      position: absolute;
+      left: 36px;
+      top: 36px;
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: rgba(255, 244, 224, 0.22);
+    }
+    .prayer-icon > svg {
+      position: absolute;
+      left: 24px;
+      top: 24px;
+      width: 60px;
+      height: 60px;
+    }
+    .prayer-check {
+      position: absolute;
+      right: 32px;
+      top: 40px;
+      width: 84px;
+      height: 84px;
+    }
+    .prayer-label {
+      position: absolute;
+      left: 40px;
+      bottom: 112px;
+      margin: 0;
+      font-family: var(--font-text);
+      font-weight: 800;
+      font-size: 76px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+    }
+    .prayer-min {
+      position: absolute;
+      left: 40px;
+      bottom: 40px;
+      margin: 0;
+      font-family: var(--font-text);
+      font-weight: 600;
+      font-size: 54px;
+      line-height: 1;
+      color: rgba(255, 244, 224, 0.88);
+    }
+    #prayer-card-night .prayer-min {
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+    /* le voile de la nuit sur une carte pas encore allumée */
+    .prayer-veil {
+      position: absolute;
+      inset: 0;
+      background: rgba(6, 31, 64, 0.62);
+    }
+    /* le bord d'or de la retraite à prier */
+    #prayer-border {
+      position: absolute;
+      inset: 0;
+      border-radius: 48px;
+      border: 8px solid var(--gold-light);
+    }
+  </style>
+  <div id="root" data-composition-id="prayer" data-width="1080" data-height="1920">
+    <div class="film-night" id="prayer-night"></div>
+
+    <div class="prayer-card" id="prayer-card-morning">
+      <div class="prayer-fill"></div>
+      <div class="prayer-sheen"></div>
+      <div class="prayer-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><!-- le soleil sur l'horizon -->
+          <path d="M6.5 16.5a5.5 5.5 0 0 1 11 0Z" fill="#FFF4E0" />
+          <path d="M2.5 19.5h19M12 3.8v2.6M4.9 7.4l1.8 1.8M19.1 7.4l-1.8 1.8M1.8 13.6h2.4M19.8 13.6h2.4" stroke="#FFF4E0" stroke-width="2" stroke-linecap="round" fill="none" />
+        </svg>
+      </div>
+      <svg class="prayer-check" id="prayer-check-morning" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="11" fill="#FFF4E0" />
+        <path d="M7 12.4l3.3 3.2L17 8.8" fill="none" stroke="#D9674C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <p class="prayer-label">Matin</p>
+      <p class="prayer-min">15 min</p>
+      <div class="prayer-veil" id="prayer-veil-morning"></div>
+    </div>
+
+    <div class="prayer-card" id="prayer-card-noon">
+      <div class="prayer-fill"></div>
+      <div class="prayer-sheen"></div>
+      <div class="prayer-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><!-- le soleil de midi -->
+          <circle cx="12" cy="12" r="4.6" fill="#FFF4E0" />
+          <path d="M12 2.2v2.6M12 19.2v2.6M2.2 12h2.6M19.2 12h2.6M5.1 5.1l1.8 1.8M17.1 17.1l1.8 1.8M5.1 18.9l1.8-1.8M17.1 6.9l1.8-1.8" stroke="#FFF4E0" stroke-width="2" stroke-linecap="round" fill="none" />
+        </svg>
+      </div>
+      <svg class="prayer-check" id="prayer-check-noon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="11" fill="#FFF4E0" />
+        <path d="M7 12.4l3.3 3.2L17 8.8" fill="none" stroke="#CB741B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <p class="prayer-label">Midi</p>
+      <p class="prayer-min">15 min</p>
+      <div class="prayer-veil" id="prayer-veil-noon"></div>
+    </div>
+
+    <div class="prayer-card" id="prayer-card-evening">
+      <div class="prayer-fill"></div>
+      <div class="prayer-sheen"></div>
+      <div class="prayer-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><!-- le soleil derrière un nuage -->
+          <circle cx="9" cy="9" r="3.6" fill="#FFF4E0" />
+          <path d="M9 2.4v1.8M2.4 9h1.8M4.3 4.3l1.3 1.3M13.7 4.3l-1.3 1.3" stroke="#FFF4E0" stroke-width="1.8" stroke-linecap="round" fill="none" />
+          <path d="M8.5 20.5a4 4 0 0 1-.4-8a5.6 5.6 0 0 1 10.6 1.6a3.2 3.2 0 0 1-.2 6.4Z" fill="#FFF4E0" />
+        </svg>
+      </div>
+      <svg class="prayer-check" id="prayer-check-evening" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="11" fill="#FFF4E0" />
+        <path d="M7 12.4l3.3 3.2L17 8.8" fill="none" stroke="#7A4A98" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <p class="prayer-label">Soirée</p>
+      <p class="prayer-min">15 min</p>
+      <div class="prayer-veil" id="prayer-veil-evening"></div>
+    </div>
+
+    <div class="prayer-card" id="prayer-card-night">
+      <div class="prayer-fill"></div>
+      <div class="prayer-sheen"></div>
+      <div class="prayer-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><!-- la lune et les étoiles -->
+          <path d="M14.8 20.6A8.6 8.6 0 0 1 9.6 4.2a7 7 0 0 0 10.6 9.6a8.6 8.6 0 0 1-5.4 6.8Z" fill="#FFF4E0" />
+          <path d="M17.5 2.8l.7 1.6l1.6.7l-1.6.7l-.7 1.6l-.7-1.6l-1.6-.7l1.6-.7ZM21 7.8l.45 1l1 .45l-1 .45l-.45 1l-.45-1l-1-.45l1-.45Z" fill="#FFF4E0" />
+        </svg>
+      </div>
+      <p class="prayer-label">Nuit</p>
+      <p class="prayer-min">15 min</p>
+      <div class="prayer-veil" id="prayer-veil-night"></div>
+      <div id="prayer-border"></div>
+    </div>
+
+    <div class="zoe" id="prayer-zoe"></div>
+    <div class="title-card" id="prayer-title">
+      <span class="title-rule"></span>
+      <h1 class="title-text">Quatre retraites de 15 minutes</h1>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const s = Film.scene("prayer", tl);
+      const M = Film.motion;
+      const E = Film.ease;
+      const moments = ["morning", "noon", "evening", "night"];
+
+      // La grille 2 × 2 de _RetreatGrid (Film.prayerGrid : la scène suivante y reprend Zoé)
+      const grid = Film.prayerGrid();
+      const CARD = grid.card;
+      const cards = moments.map(function (m, i) {
+        const box = grid.cards[i];
+        const el = document.getElementById("prayer-card-" + m);
+        el.style.left = box.left + "px";
+        el.style.top = box.top + "px";
+        el.style.width = CARD.w + "px";
+        el.style.height = CARD.h + "px";
+        return box;
+      });
+
+      // Les cartes montent, voilées de nuit (déjà visibles à la coupe)
+      moments.forEach(function (m, i) {
+        s.fromTo("#prayer-card-" + m, { y: 90, opacity: 0.5 }, { y: 0, opacity: 1, duration: M.slow, ease: E.emphasized }, i * M.stagger);
+      });
+      s.titleCard(0.15);
+
+      // Zoé : là où « authorities » l'a laissée (à droite de la réponse de Paul), puis de carte
+      // en carte, à la place que donne Film.prayerGrid (à droite de l'icône, au-dessus du nom).
+      const start = Film.handoff.authorities();
+      s.zoe({ size: start.size });
+      s.zoeAt(start.x, start.y, 0);
+      const perches = grid.perches;
+
+      const landings = [1.05, 2.05, 3.05, 4.05];
+      moments.forEach(function (m, i) {
+        const t = landings[i];
+        s.zoeTo(perches[i][0], perches[i][1], t, { flight: i === 0 ? 0.85 : 0.6, lift: i === 2 ? 40 : 110 });
+        // la carte s'allume sous elle
+        s.fromTo("#prayer-veil-" + m, { opacity: 1 }, { opacity: 0, duration: M.slow, ease: E.standard }, t - 0.05);
+        s.fromTo("#prayer-card-" + m, { scale: 1 }, { scale: 1.05, duration: 0.14, ease: E.standard }, t);
+        s.fromTo("#prayer-card-" + m, { scale: 1.05 }, { scale: 1, duration: M.medium, ease: E.pop }, t + 0.14);
+        if (i < 3) {
+          // faite : la coche, quand Zoé repart
+          s.fromTo("#prayer-check-" + m, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: M.medium, ease: E.pop }, t + 0.45);
+        }
+      });
+      // la dernière, celle à prier : le bord d'or
+      s.fromTo("#prayer-border", { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: M.slow, ease: E.pop }, landings[3] + 0.15);
+
+      s.zoeBlink(5.0);
+
+      window.__timelines["prayer"] = tl;
+    })();
+  </script>
+</template>

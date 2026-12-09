@@ -16,9 +16,12 @@ import 'src/core/services/premium_reminder.dart';
 import 'src/core/services/premium_store.dart';
 import 'src/core/session/session.dart';
 import 'src/core/storage/preferences.dart';
+import 'src/core/sync/account_sync.dart';
 import 'src/core/theme/app_motion.dart';
 import 'src/core/theme/app_theme.dart';
+import 'src/features/auth/application/pending_invite.dart';
 import 'src/features/events/infrastructure/events_local_store.dart';
+import 'src/features/finances/application/finances.dart';
 import 'src/features/games/application/game_downloads.dart';
 import 'src/features/games/infrastructure/game_storage.dart';
 import 'src/features/journey/application/weekly_caps.dart';
@@ -38,6 +41,7 @@ import 'src/features/reports/application/reports_providers.dart';
 import 'src/features/reports/application/streak_milestones.dart';
 import 'src/features/reports/application/today_widget.dart';
 import 'src/features/reports/infrastructure/reports_local_store.dart';
+import 'src/features/search/application/recent_searches.dart';
 import 'src/features/verses/application/verse_widget.dart';
 import 'src/routing/analytics_observer.dart';
 import 'src/routing/app_router.dart';
@@ -51,7 +55,26 @@ class App extends ConsumerWidget {
     final analytics = ref.read(analyticsProvider);
     final trail = ScreenTrail();
 
-    ref.listen(pendingDeepLinkProvider, (_, _) {});
+    // read from the first start: what Google Play gives back (the
+    // invitation the member came from)
+    ref.listen(pendingInviteProvider, (_, _) {});
+
+    // an invitation opened without an account: it waits for the sign-up,
+    // which opens (signed in, SignedInTasks says it is for new members)
+    ref.listen(pendingDeepLinkProvider, (_, link) {
+      if (link is! InviteLink ||
+          ref.read(sessionProvider).value == SessionStatus.authenticated) {
+        return;
+      }
+      ref.read(pendingDeepLinkProvider.notifier).clear();
+      unawaited(
+        ref.read(pendingInviteProvider.notifier).set((
+          username: link.username,
+          disciple: link.disciple,
+        )),
+      );
+      unawaited(router.push(const RegisterRoute()));
+    });
 
     ref.listen(verseWidgetProvider, (_, next) {
       if (next.value case final verses?) {
@@ -69,12 +92,25 @@ class App extends ConsumerWidget {
             const LoginRoute(),
         ]);
 
+        // the data kept on the account leave the phone
+        unawaited(
+          ref
+              .read(accountSyncProvider.notifier)
+              .signedOut(
+                accountDeleted: ref
+                    .read(sessionProvider.notifier)
+                    .accountWasDeleted(),
+              ),
+        );
         unawaited(ref.read(reportsLocalStoreProvider).clear());
         unawaited(ref.read(eventsLocalStoreProvider).clear());
         unawaited(ref.read(inboxLocalStoreProvider).clear());
         unawaited(ref.read(prayerLocalStoreProvider).clear());
         // the paths kept show this account's progress: not another's
         unawaited(ref.read(gameStorageProvider).clear());
+        // amounts: none of this account's stays on the phone
+        unawaited(ref.read(financesCacheProvider).clear());
+        unawaited(ref.read(financeReminderProvider.notifier).forget());
         unawaited(ref.read(reportReminderProvider.notifier).cancelAll());
         unawaited(ref.read(comebackNudgesProvider.notifier).forget());
         unawaited(ref.read(reportSendingProvider.notifier).forget());
@@ -91,6 +127,8 @@ class App extends ConsumerWidget {
         unawaited(ref.read(premiumReminderProvider).clear());
 
         unawaited(ref.read(appShortcutsProvider).clear());
+        // what this account searched
+        unawaited(ref.read(recentSearchesProvider.notifier).clear());
         ref
           ..invalidate(pendingReportsProvider)
           ..invalidate(lastHistoryProvider)

@@ -31,6 +31,7 @@ void main() {
 
   Future<void> openJourney(WidgetTester tester) async {
     await openMenu(tester);
+    await scrollTo(tester, find.text('Mes étapes'));
     await tester.tap(find.text('Mes étapes'));
     await tester.pumpAndSettle();
   }

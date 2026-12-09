@@ -47,6 +47,7 @@ class TranslationsHi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$hi auth = _Translations$auth$hi._(_root);
 	@override late final _Translations$countries$hi countries = _Translations$countries$hi._(_root);
 	@override late final _Translations$nav$hi nav = _Translations$nav$hi._(_root);
+	@override late final _Translations$globalSearch$hi globalSearch = _Translations$globalSearch$hi._(_root);
 	@override late final _Translations$home$hi home = _Translations$home$hi._(_root);
 	@override late final _Translations$reports$hi reports = _Translations$reports$hi._(_root);
 	@override late final _Translations$reminder$hi reminder = _Translations$reminder$hi._(_root);
@@ -70,6 +71,7 @@ class TranslationsHi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shortcuts$hi shortcuts = _Translations$shortcuts$hi._(_root);
 	@override late final _Translations$blocking$hi blocking = _Translations$blocking$hi._(_root);
 	@override late final _Translations$verses$hi verses = _Translations$verses$hi._(_root);
+	@override late final _Translations$bibleStudy$hi bibleStudy = _Translations$bibleStudy$hi._(_root);
 	@override late final _Translations$bible$hi bible = _Translations$bible$hi._(_root);
 	@override late final _Translations$profilePhoto$hi profilePhoto = _Translations$profilePhoto$hi._(_root);
 	@override late final _Translations$disciples$hi disciples = _Translations$disciples$hi._(_root);
@@ -82,6 +84,7 @@ class TranslationsHi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$hi meditation = _Translations$meditation$hi._(_root);
 	@override late final _Translations$memorize$hi memorize = _Translations$memorize$hi._(_root);
 	@override late final _Translations$souls$hi souls = _Translations$souls$hi._(_root);
+	@override late final _Translations$finances$hi finances = _Translations$finances$hi._(_root);
 	@override late final _Translations$fasts$hi fasts = _Translations$fasts$hi._(_root);
 	@override late final _Translations$received$hi received = _Translations$received$hi._(_root);
 	@override late final _Translations$update$hi update = _Translations$update$hi._(_root);
@@ -89,6 +92,7 @@ class TranslationsHi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$gamification$hi gamification = _Translations$gamification$hi._(_root);
 	@override late final _Translations$menu$hi menu = _Translations$menu$hi._(_root);
 	@override late final _Translations$me$hi me = _Translations$me$hi._(_root);
+	@override late final _Translations$invite$hi invite = _Translations$invite$hi._(_root);
 	@override late final _Translations$settings$hi settings = _Translations$settings$hi._(_root);
 	@override late final _Translations$reading$hi reading = _Translations$reading$hi._(_root);
 	@override late final _Translations$games$hi games = _Translations$games$hi._(_root);
@@ -107,7 +111,9 @@ class _Translations$app$hi extends Translations$app$fr {
 	@override String get name => 'CMFI Connect';
 	@override String get tagline => 'साथ मिलकर बढ़ना, हर दिन।';
 	@override String get languageName => 'हिन्दी';
-	@override String shareInvite({required Object url}) => 'CMFI Connect ऐप डाउनलोड करो: ${url}';
+	@override String get shareInvite => 'CMFI Connect ऐप डाउनलोड करो';
+	@override String shareOnApp({required Object what}) => 'CMFI Connect पर ${what}';
+	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
 }
 
 // Path: common
@@ -254,6 +260,27 @@ class _Translations$nav$hi extends Translations$nav$fr {
 	@override String get bible => 'बाइबल';
 	@override String get games => 'खेल';
 	@override String get menu => 'तुम';
+}
+
+// Path: globalSearch
+class _Translations$globalSearch$hi extends Translations$globalSearch$fr {
+	_Translations$globalSearch$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get open => 'खोजें';
+	@override String get hint => 'भजन, पद, शिक्षा…';
+	@override String get tip => 'पूरे ऐप में खोजो: भजन, बाइबल, शिक्षाएँ, दस्तावेज़, कार्यक्रम, प्रार्थना विषय और पेज।';
+	@override String get recent => 'हाल की खोजें';
+	@override String get clearRecent => 'सब मिटाओ';
+	@override String removeRecent({required Object query}) => '“${query}” हटाओ';
+	@override String get all => 'सब';
+	@override late final _Translations$globalSearch$kinds$hi kinds = _Translations$globalSearch$kinds$hi._(_root);
+	@override String get seeAll => 'सब देखो';
+	@override String none({required Object query}) => '“${query}” के लिए कुछ नहीं मिला।';
+	@override String get offline => 'इंटरनेट नहीं: नेटवर्क आने पर यह हिस्सा लौट आएगा।';
+	@override String get offlineKept => 'इंटरनेट नहीं: सिर्फ़ डाउनलोड किए गए संदेश।';
 }
 
 // Path: home
@@ -510,6 +537,11 @@ class _Translations$more$hi extends Translations$more$fr {
 		other: 'बिना नेटवर्क के सेव किए गए ${n} दिन अभी तक भेजे नहीं गए हैं। अगर अभी लॉग आउट किया, तो वे खो जाएँगे।',
 	);
 	@override String get logoutAnyway => 'फिर भी लॉग आउट करो';
+	@override String get logoutSyncTitle => 'अभी तुम्हारे खाते में नहीं';
+	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} बदलाव (बाइबल, मनन…) अभी तुम्हारे खाते में सेव नहीं हुआ है। इस फ़ोन पर अगली बार लॉग इन करने पर वह भेज दिया जाएगा।',
+		other: '${n} बदलाव (बाइबल, मनन…) अभी तुम्हारे खाते में सेव नहीं हुए हैं। इस फ़ोन पर अगली बार लॉग इन करने पर वे भेज दिए जाएँगे।',
+	);
 	@override String get admin => 'प्रबंधन';
 	@override String get staff => 'टीम और भूमिकाएँ';
 	@override String get manageEvents => 'कार्यक्रम प्रबंधित करें';
@@ -564,6 +596,7 @@ class _Translations$authorities$hi extends Translations$authorities$fr {
 	@override String makeMakerText({required Object name}) => '${name} को सूचना दी जाएगी।';
 	@override String makeMakerTextFormer({required Object name, required Object former}) => '${name} को सूचना दी जाएगी। ${former} तुम्हारे अधिकारियों में बने रहेंगे।';
 	@override String madeMaker({required Object name}) => '${name} अब तुम्हारे चेला बनाने वाले हैं।';
+	@override late final _Translations$authorities$financeSharing$hi financeSharing = _Translations$authorities$financeSharing$hi._(_root);
 }
 
 // Path: members
@@ -1098,9 +1131,43 @@ class _Translations$verses$hi extends Translations$verses$fr {
 	@override String photoN({required Object n}) => 'चित्र ${n}';
 	@override String colorN({required Object n}) => 'रंग ${n}';
 	@override String get ownPhoto => 'तुम्हारी फ़ोटो';
+	@override String get youversionImages => 'YouVersion के चित्र';
+	@override String get youversionImage => 'YouVersion का चित्र';
+	@override String youversionImageN({required Object n}) => 'YouVersion का चित्र ${n}';
 	@override String get style => 'शैली';
 	@override String get styleQuote => 'उद्धरण';
 	@override String get styleCard => 'कार्ड';
+}
+
+// Path: bibleStudy
+class _Translations$bibleStudy$hi extends Translations$bibleStudy$fr {
+	_Translations$bibleStudy$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get study => 'अध्ययन';
+	@override String studyOf({required Object passage}) => 'अध्ययन · ${passage}';
+	@override String get dictionary => 'शब्दकोश';
+	@override String get original => 'यूनानी और इब्रानी';
+	@override String get dictionaryTitle => 'बाइबल शब्दकोश';
+	@override String get dictionaryHint => 'कोई व्यक्ति, स्थान, विचार…';
+	@override String get dictionaryTip => 'बाइबल का कोई व्यक्ति, स्थान या विचार खोजो: अब्राहम, यरूशलेम, अनुग्रह…';
+	@override String dictionaryNone({required Object query}) => 'शब्दकोश में “${query}” के लिए कुछ नहीं मिला।';
+	@override String dictionaryOf({required Object word}) => 'बाइबल शब्दकोश: “${word}”';
+	@override String get noEntries => 'शब्दकोश में इन पदों पर कोई लेख नहीं है।';
+	@override String get inEnglish => 'लेख अभी अंग्रेज़ी में हैं।';
+	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, सार्वजनिक डोमेन), Theographic Bible Metadata के माध्यम से (CC BY-SA 4.0)';
+	@override String get hebrew => 'इब्रानी';
+	@override String get greek => 'यूनानी';
+	@override String verseIn({required Object n, required Object language}) => 'पद ${n} · ${language}';
+	@override String get noOriginal => 'इस पद का मूल पाठ नहीं है।';
+	@override String get tapWord => 'किसी शब्द का अर्थ देखने के लिए उसे छुओ।';
+	@override String get glossesInEnglish => 'शब्दशः अनुवाद और परिभाषाएँ अंग्रेज़ी में हैं।';
+	@override String get originalSource => 'मूल पाठ और विश्लेषण: Berean Interlinear Bible (सार्वजनिक डोमेन)';
+	@override String strong({required Object number}) => 'स्ट्रॉन्ग ${number}';
+	@override String get lexiconMissing => 'शब्दकोश में इस शब्द का कोई लेख नहीं है।';
+	@override String get lexiconSource => 'शब्दकोश: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)';
 }
 
 // Path: bible
@@ -1122,8 +1189,8 @@ class _Translations$bible$hi extends Translations$bible$fr {
 	@override String get version => 'अनुवाद';
 	@override String get versions => 'बाइबल का अनुवाद';
 	@override String get search => 'बाइबल में खोजें';
-	@override String get searchHint => 'कोई शब्द, या “यूहन्ना 3:16”';
-	@override String get searchTip => 'कोई शब्द खोजें (“प्रेम”) या सीधे किसी अंश पर जाएँ (“भजन संहिता 23”, “यूहन्ना 3:16”)।';
+	@override String get searchHint => 'कोई विषय, कोई शब्द, या “यूहन्ना 3:16”';
+	@override String get searchTip => 'कोई विषय (“डर”), कोई शब्द (“प्रेम”) खोजो या सीधे किसी अंश पर जाओ (“भजन संहिता 23”, “यूहन्ना 3:16”).';
 	@override String get searchNone => 'किसी भी पद में ये शब्द नहीं हैं।';
 	@override String searchCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
 		one: '${n} पद',
@@ -1131,6 +1198,9 @@ class _Translations$bible$hi extends Translations$bible$fr {
 	);
 	@override String searchLimit({required Object n}) => 'पहले ${n} पद';
 	@override String get searchNeedsDownload => 'पूरी बाइबल में शब्द खोजने के लिए इसे डाउनलोड करें। आप अभी कोई अंश लिख सकते हैं: “यूहन्ना 3:16”।';
+	@override String get searchThemes => 'इस विषय पर';
+	@override String get searchWords => 'इन शब्दों के साथ';
+	@override String get searchThemesAll => 'सभी देखें';
 	@override String open({required Object reference}) => '${reference} खोलें';
 	@override String get previous => 'पिछला अध्याय';
 	@override String get next => 'अगला अध्याय';
@@ -1312,6 +1382,7 @@ class _Translations$disciples$hi extends Translations$disciples$fr {
 		one: '${n} दिन बिना रिपोर्ट',
 		other: '${n} दिन बिना रिपोर्ट',
 	);
+	@override late final _Translations$disciples$finances$hi finances = _Translations$disciples$finances$hi._(_root);
 }
 
 // Path: weekStory
@@ -1448,6 +1519,9 @@ class _Translations$yearStory$hi extends Translations$yearStory$fr {
 	@override String get goalsLead => 'तुम्हारे लक्ष्य';
 	@override String get goalsReached => 'औसतन पूरे हुए';
 	@override String bestMonth({required Object month, required Object percent}) => 'तुम्हारा सबसे अच्छा महीना: ${month} · ${percent}';
+	@override String get yearWordLead => 'तुम्हारे साल का शब्द';
+	@override late final _Translations$yearStory$yearWords$hi yearWords = _Translations$yearStory$yearWords$hi._(_root);
+	@override String yearWordGoals({required Object percent}) => '${percent} लक्ष्य पूरे हुए';
 	@override String get summaryTitle => 'परमेश्वर के साथ मेरा साल';
 	@override String get statDays => 'दिन भरे गए';
 	@override String statStreak({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
@@ -1694,11 +1768,16 @@ class _Translations$teachings$hi extends Translations$teachings$fr {
 	@override String minutes({required Object n}) => '${n} मिनट';
 	@override String hoursMinutes({required Object h, required Object m}) => '${h} घंटे ${m}';
 	@override String left({required Object time}) => '${time} बाकी';
+	@override String get fresh => 'नया';
 	@override String get nowPlaying => 'चल रहा है';
 	@override String get resume => 'फिर से शुरू करें';
 	@override String get editions => 'संस्करण';
 	@override String get allOfCategory => 'सभी संदेश';
 	@override String backToShelves({required Object name}) => '${name} के खंडों पर लौटें';
+	@override String shelvesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} खंड',
+		other: '${n} खंड',
+	);
 	@override String editionsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
 		one: '${n} संस्करण',
 		other: '${n} संस्करण',
@@ -1735,6 +1814,10 @@ class _Translations$teachings$hi extends Translations$teachings$fr {
 		other: 'सभी ${n} संदेश तुम्हारे फ़ोन पर हैं',
 	);
 	@override String get batchRemove => 'हटाएँ';
+	@override String get batchShort => 'डाउनलोड करो';
+	@override String batchShortProgress({required Object done, required Object total}) => '${done} / ${total}';
+	@override String get batchOffline => 'ऑफ़लाइन';
+	@override String get batchBusy => 'एक और डाउनलोड चल रहा है';
 	@override String get batchRemoveTitle => 'इन संदेशों को फ़ोन से हटाएँ?';
 	@override String batchRemoveText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
 		one: 'यह बिना नेटवर्क नहीं सुना जा सकेगा। तुम इसे फिर से डाउनलोड कर सकते हो।',
@@ -1794,6 +1877,7 @@ class _Translations$meditation$hi extends Translations$meditation$fr {
 	@override String get kept => 'मनन सहेजा गया';
 	@override String get undone => 'तुम्हारी रिपोर्ट से हटाया गया';
 	@override String get empty => 'तुम्हारे मनन यहाँ दिखेंगे।';
+	@override String get openInBible => 'बाइबल में खोलो';
 }
 
 // Path: memorize
@@ -1964,6 +2048,146 @@ class _Translations$souls$hi extends Translations$souls$fr {
 	@override String get prayerTitle => 'एक आत्मा के लिए प्रार्थना करो';
 	@override String get prayerBody => 'आज के व्यक्ति के लिए प्रार्थना करने को कुछ समय निकालो।';
 	@override String get prayerChannel => 'आत्माओं के लिए प्रार्थना';
+}
+
+// Path: finances
+class _Translations$finances$hi extends Translations$finances$fr {
+	_Translations$finances$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get reminderTitle => 'तुम्हारा वित्तीय हिसाब';
+	@override String get reminderBody => 'महीना ख़त्म हो रहा है: परमेश्वर के सामने अपना हिसाब देखने के लिए दो मिनट निकालो।';
+	@override String get reminderChannel => 'महीने का वित्तीय हिसाब';
+	@override String get title => 'मेरे वित्त';
+	@override String get moreSubtitle => 'दशमांश, बजट, बचत और कर्ज़';
+	@override String stepOf({required Object n, required Object total}) => 'चरण ${n} / ${total}';
+	@override String get next => 'आगे';
+	@override String get commit => 'मैं प्रतिबद्ध हूँ';
+	@override String get committed => 'तुम्हारी प्रतिबद्धताएँ सहेज ली गईं। परमेश्वर तुम्हें दृढ़ करे!';
+	@override String get stepGive => 'परमेश्वर को देना';
+	@override String get giveIntro => 'अपनी सारी आय में से जो परमेश्वर का है, वह उसे लौटाता हूँ।';
+	@override String get tithe => 'मैं दशमांश देता हूँ';
+	@override String get titheHint => 'मेरी सारी आय का 10%';
+	@override String get offering => 'मैं भेंट भी देता हूँ';
+	@override String get offeringHint => 'दशमांश के अलावा, जैसा परमेश्वर मन में डाले';
+	@override String get verseGive => '“सारे दशमांश भण्डार में ले आओ… और इस बात में मुझे परखो, सेनाओं के यहोवा का यही वचन है।”';
+	@override String get verseGiveRef => 'मलाकी 3:10';
+	@override String get stepSave => 'बचत';
+	@override String get saveIntro => 'मैं हर आय का एक हिस्सा अलग रखता हूँ।';
+	@override String get hasSavings => 'मेरे पास पहले से बचत है';
+	@override String get savingsStart => 'आज तक बचाई गई राशि';
+	@override String get savingsTarget => 'बचाने के लिए आय का हिस्सा';
+	@override String get noTarget => 'अभी नहीं';
+	@override String get verseSave => '“बुद्धिमान के घर में उत्तम धन और तेल पाए जाते हैं, परन्तु मूर्ख उनको उड़ा डालता है।”';
+	@override String get verseSaveRef => 'नीतिवचन 21:20';
+	@override String get stepDebts => 'कर्ज़';
+	@override String get debtsIntro => 'मैं अपने कर्ज़ों से निकलता हूँ, एक के बाद एक, सबसे छोटा पहले।';
+	@override String get inDebt => 'अभी मुझ पर कर्ज़ है';
+	@override String get verseDebts => '“आपस के प्रेम को छोड़ और किसी बात में किसी के कर्ज़दार न हो।”';
+	@override String get verseDebtsRef => 'रोमियों 13:8';
+	@override String get stepBudget => 'बजट और मुद्रा';
+	@override String get budgetIntro => 'हर महीने मैं योजना बनाता हूँ कि क्या खर्च करूँगा, लिफ़ाफ़े के हिसाब से।';
+	@override String get budget => 'मैं हर महीने बजट रखता हूँ';
+	@override String get currency => 'मुद्रा';
+	@override String get currencyHint => 'पहली राशियाँ दर्ज होने के बाद यह बदली नहीं जा सकेगी।';
+	@override String get invalidAmount => 'सही राशि लिखो।';
+	@override late final _Translations$finances$envelopes$hi envelopes = _Translations$finances$envelopes$hi._(_root);
+	@override String percent({required Object n}) => '${n}%';
+	@override String get income => 'आय';
+	@override String get titheDue => 'इस महीने बकाया दशमांश';
+	@override String get titheAhead => 'दशमांश: पहले से दिया';
+	@override String get titheGiven => 'दिया गया दशमांश';
+	@override String get offeringGiven => 'भेंट';
+	@override String get faithful => 'दशमांश में विश्वासयोग्य';
+	@override String left({required Object amount}) => '${amount} बाकी';
+	@override String over({required Object amount}) => '${amount} से ज़्यादा';
+	@override String plannedTitle({required Object name}) => '“${name}” के लिए तय';
+	@override String get plannedLabel => 'इस महीने तय राशि';
+	@override String get addEnvelope => 'लिफ़ाफ़ा जोड़ो';
+	@override String get envelopeName => 'लिफ़ाफ़े का नाम';
+	@override String get savingsTitle => 'बचत';
+	@override String savedThisMonth({required Object percent}) => 'इस महीने तुम्हारी आय का ${percent}';
+	@override String savingsGoal({required Object percent}) => 'लक्ष्य: ${percent}';
+	@override String get savingsBalance => 'कुल बचत';
+	@override String get entriesTitle => 'लेन-देन';
+	@override String get noEntries => 'इस महीने कोई लेन-देन नहीं। आय, दशमांश या खर्च दर्ज करने के लिए + छुओ।';
+	@override String get addEntry => 'लेन-देन दर्ज करो';
+	@override String get editEntry => 'लेन-देन बदलो';
+	@override String get amount => 'राशि';
+	@override String get day => 'दिन';
+	@override String get envelope => 'लिफ़ाफ़ा';
+	@override String get note => 'नोट (वैकल्पिक)';
+	@override String get deleteEntry => 'हटाओ';
+	@override String get deleteConfirm => 'यह लेन-देन हटाएँ?';
+	@override String get deleted => 'लेन-देन हटाया गया';
+	@override String get added => 'दर्ज हो गया!';
+	@override String get hide => 'राशियाँ छिपाओ';
+	@override String get show => 'राशियाँ दिखाओ';
+	@override String lock({required Object method}) => '${method} से लॉक करो';
+	@override String get lockedTitle => 'तुम्हारे वित्त लॉक हैं';
+	@override String get unlock => 'अनलॉक करो';
+	@override String get unlockReason => 'अपने वित्त खोलो';
+	@override String get reminder => 'महीने के अंत के हिसाब की याद';
+	@override String get commitments => 'मेरी प्रतिबद्धताएँ';
+	@override String get previousMonth => 'पिछला महीना';
+	@override String get nextMonth => 'अगला महीना';
+	@override String get noEnvelope => 'पहले एक लिफ़ाफ़ा जोड़ो।';
+	@override late final _Translations$finances$kinds$hi kinds = _Translations$finances$kinds$hi._(_root);
+	@override String get debtsTitle => 'कर्ज़';
+	@override String get debtsLeft => 'चुकाना बाकी';
+	@override String nextDebt({required Object name}) => 'अगला चुकाना है: ${name}';
+	@override String get noDebts => 'कोई कर्ज़ दर्ज नहीं। परमेश्वर तुम्हें मुक्त रखे!';
+	@override String get addDebt => 'कर्ज़ जोड़ो';
+	@override String get editDebt => 'कर्ज़ बदलो';
+	@override String get creditor => 'किसका';
+	@override String get debtAmount => 'उधार ली गई राशि';
+	@override String get startedOn => 'कब से';
+	@override String get dueOn => 'कब तक चुकाना है';
+	@override String get noDueOn => 'कोई तारीख नहीं';
+	@override String get debtNote => 'नोट (वैकल्पिक)';
+	@override String get deleteDebt => 'कर्ज़ हटाओ';
+	@override String get deleteDebtConfirm => 'यह कर्ज़ और इसकी किश्तें हटाएँ?';
+	@override String get debtSaved => 'कर्ज़ सहेजा गया';
+	@override String get pay => 'किश्त दर्ज करो';
+	@override String payTitle({required Object name}) => '${name} को किश्त';
+	@override String get payLabel => 'चुकाई गई राशि';
+	@override String paid({required Object amount, required Object paid}) => '${amount} में से ${paid} चुकाए';
+	@override String debtLeft({required Object amount}) => '${amount} बाकी';
+	@override String dueBy({required Object date}) => '${date} से पहले';
+	@override String closedDebts({required Object n}) => 'चुकता (${n})';
+	@override String get debtClosed => 'कर्ज़ चुकता! परमेश्वर की महिमा 🎉';
+	@override String get tooLarge => 'यह बाकी राशि से ज़्यादा है।';
+	@override String get stepsTitle => 'कर्ज़ से निकलने के 6 कदम';
+	@override String stepsDone({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '6 में से ${n} कदम',
+		other: '6 में से ${n} कदम',
+	);
+	@override late final _Translations$finances$debtSteps$hi debtSteps = _Translations$finances$debtSteps$hi._(_root);
+	@override String get flowTitle => 'आमद और खर्च';
+	@override String get flowIn => 'आमद';
+	@override String get flowOut => 'खर्च';
+	@override String get flowGiven => 'परमेश्वर को दिया';
+	@override String get flowSpent => 'खर्च किया';
+	@override String get flowSaved => 'बचाकर रखा';
+	@override String get flowBalance => 'इस महीने बाकी';
+	@override String get flowOver => 'इस महीने आमद से ज़्यादा खर्च हुआ।';
+	@override String flowPlanned({required Object amount}) => '${amount} में से तय';
+	@override String get flowPlanHint => 'तुम्हारी योजना अनुमान लगाती है, कुछ दर्ज नहीं करती: जो तुमने दिया, खर्च किया या बचाया, उसे दर्ज करने के लिए «इस महीने की मेरी योजना» की कोई पंक्ति छुओ।';
+	@override String get flowTrend => 'पिछले कुछ महीने';
+	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: आमद ${incoming}, खर्च ${outgoing}';
+	@override String get titheDoneTitle => 'पूरा दशमांश दे दिया!';
+	@override String get amen => 'आमीन';
+	@override late final _Translations$finances$report$hi report = _Translations$finances$report$hi._(_root);
+	@override String get seeReport => 'महीने का लेखा देखो';
+	@override late final _Translations$finances$wisdom$hi wisdom = _Translations$finances$wisdom$hi._(_root);
+	@override late final _Translations$finances$categories$hi categories = _Translations$finances$categories$hi._(_root);
+	@override late final _Translations$finances$plan$hi plan = _Translations$finances$plan$hi._(_root);
+	@override late final _Translations$finances$envelopeForm$hi envelopeForm = _Translations$finances$envelopeForm$hi._(_root);
+	@override late final _Translations$finances$advice$hi advice = _Translations$finances$advice$hi._(_root);
+	@override late final _Translations$finances$categoryWords$hi categoryWords = _Translations$finances$categoryWords$hi._(_root);
+	@override late final _Translations$finances$export$hi export = _Translations$finances$export$hi._(_root);
 }
 
 // Path: fasts
@@ -2146,6 +2370,21 @@ class _Translations$me$hi extends Translations$me$fr {
 		one: '${n} व्यक्ति',
 		other: '${n} व्यक्ति',
 	);
+}
+
+// Path: invite
+class _Translations$invite$hi extends Translations$invite$fr {
+	_Translations$invite$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get menuTitle => 'दोस्तों को आमंत्रित करो';
+	@override String get menuSubtitle => 'पहले हफ़्ते के बाद हर एक को 1 महीने का Premium';
+	@override String get renameWarning => 'अगर तुम इसे बदलोगे, तो पहले भेजे गए निमंत्रण लिंक काम नहीं करेंगे।';
+	@override late final _Translations$invite$screen$hi screen = _Translations$invite$screen$hi._(_root);
+	@override late final _Translations$invite$field$hi field = _Translations$invite$field$hi._(_root);
+	@override String get alreadyMember => 'तुम्हारा खाता पहले से है: यह निमंत्रण नए सदस्यों के लिए है।';
 }
 
 // Path: settings
@@ -2684,6 +2923,22 @@ class _Translations$auth$change$hi extends Translations$auth$change$fr {
 	@override String get wrongCurrent => 'मौजूदा पासवर्ड सही नहीं है।';
 }
 
+// Path: globalSearch.kinds
+class _Translations$globalSearch$kinds$hi extends Translations$globalSearch$kinds$fr {
+	_Translations$globalSearch$kinds$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get pages => 'पेज';
+	@override String get bible => 'बाइबल';
+	@override String get hymns => 'भजन';
+	@override String get teachings => 'शिक्षाएँ';
+	@override String get documents => 'दस्तावेज़';
+	@override String get events => 'कार्यक्रम';
+	@override String get prayer => 'प्रार्थना विषय';
+}
+
 // Path: reports.tabs
 class _Translations$reports$tabs$hi extends Translations$reports$tabs$fr {
 	_Translations$reports$tabs$hi._(TranslationsHi root) : this._root = root, super.internal(root);
@@ -2982,6 +3237,19 @@ class _Translations$authorities$sharing$hi extends Translations$authorities$shar
 	@override String help({required Object name}) => '${name} तुम्हारी रिपोर्ट देखता है: भरे गए आइटम, तुम्हारी नियमितता और प्रतिशत, तुम्हारा नोट कभी नहीं।';
 	@override String on({required Object name}) => 'तुम्हारी रिपोर्ट ${name} के साथ साझा है।';
 	@override String off({required Object name}) => '${name} अब तुम्हारी रिपोर्ट नहीं देखता।';
+}
+
+// Path: authorities.financeSharing
+class _Translations$authorities$financeSharing$hi extends Translations$authorities$financeSharing$fr {
+	_Translations$authorities$financeSharing$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'मेरा वित्तीय सारांश साझा करें';
+	@override String help({required Object name}) => '${name} तुम्हारे महीने का सारांश प्रतिशत और हाँ या ना में देखते हैं: कभी कोई राशि, खर्च या लेनदार नहीं।';
+	@override String on({required Object name}) => 'तुम्हारा वित्तीय सारांश ${name} के साथ साझा है।';
+	@override String off({required Object name}) => '${name} अब तुम्हारा वित्तीय सारांश नहीं देखते।';
 }
 
 // Path: members.deleteAccount
@@ -3983,6 +4251,36 @@ class _Translations$bible$v2$hi extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$aroundPage$hi aroundPage = _Translations$bible$v2$aroundPage$hi._(_root);
 }
 
+// Path: disciples.finances
+class _Translations$disciples$finances$hi extends Translations$disciples$finances$fr {
+	_Translations$disciples$finances$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'महीने का वित्त';
+	@override String commitments({required Object list}) => 'प्रतिबद्धताएँ: ${list}';
+	@override String get budget => 'बजट';
+	@override String get tithe => 'दशमांश';
+	@override String get offering => 'भेंट';
+	@override String get separator => ', ';
+}
+
+// Path: yearStory.yearWords
+class _Translations$yearStory$yearWords$hi extends Translations$yearStory$yearWords$fr {
+	_Translations$yearStory$yearWords$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get faithfulness => 'विश्वासयोग्यता';
+	@override String get prayer => 'प्रार्थना';
+	@override String get word => 'वचन';
+	@override String get consecration => 'समर्पण';
+	@override String get perseverance => 'धीरज';
+	@override String get beginning => 'नई शुरुआत';
+}
+
 // Path: seekFirst.shield
 class _Translations$seekFirst$shield$hi extends Translations$seekFirst$shield$fr {
 	_Translations$seekFirst$shield$hi._(TranslationsHi root) : this._root = root, super.internal(root);
@@ -4055,6 +4353,418 @@ class _Translations$souls$csv$hi extends Translations$souls$csv$fr {
 	@override String get stage => 'चरण';
 	@override String get next => 'अगला संपर्क';
 	@override String get notes => 'नोट';
+}
+
+// Path: finances.envelopes
+class _Translations$finances$envelopes$hi extends Translations$finances$envelopes$fr {
+	_Translations$finances$envelopes$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => 'घर';
+	@override String get food => 'भोजन';
+	@override String get transport => 'यातायात';
+	@override String get health => 'स्वास्थ्य';
+	@override String get family => 'परिवार';
+	@override String get education => 'शिक्षा';
+	@override String get other => 'अन्य';
+	@override String get utilities => 'बिल';
+	@override String get leisure => 'घूमना-फिरना';
+}
+
+// Path: finances.kinds
+class _Translations$finances$kinds$hi extends Translations$finances$kinds$fr {
+	_Translations$finances$kinds$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get income => 'आय';
+	@override String get tithe => 'दशमांश';
+	@override String get offering => 'भेंट';
+	@override String get expense => 'खर्च';
+	@override String get saving => 'बचत';
+	@override String get withdrawal => 'निकासी';
+}
+
+// Path: finances.debtSteps
+class _Translations$finances$debtSteps$hi extends Translations$finances$debtSteps$fr {
+	_Translations$finances$debtSteps$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get list => 'अपने सारे कर्ज़ों की सूची बनाऊँ';
+	@override String get pray => 'हर एक के लिए प्रार्थना करूँ';
+	@override String get repent => 'जिसने मुझे वहाँ पहुँचाया उससे मन फिराऊँ';
+	@override String get means => 'चुकाने के साधनों के लिए प्रार्थना करूँ';
+	@override String get plan => 'किश्तों की योजना बनाऊँ';
+	@override String get repay => 'एक के बाद एक कर्ज़ चुकाऊँ';
+}
+
+// Path: finances.report
+class _Translations$finances$report$hi extends Translations$finances$report$fr {
+	_Translations$finances$report$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object month}) => '${month} का लेखा';
+	@override String textTitle({required Object month}) => 'मेरा वित्तीय लेखा · ${month}';
+	@override String line({required Object label, required Object value}) => '${label}: ${value}';
+	@override String get given => 'परमेश्वर को दिया';
+	@override String get faithful => 'दशमांश में विश्वासयोग्य';
+	@override String get offering => 'भेंट';
+	@override String get savings => 'बचत';
+	@override String get debts => 'कर्ज़';
+	@override String get budget => 'बजट निभाया';
+	@override String get yes => 'हाँ';
+	@override String get no => 'नहीं';
+	@override String get noIncome => 'कोई आमद नहीं';
+	@override String get noBudget => 'कोई बजट नहीं';
+	@override String savedYes({required Object percent}) => 'हाँ (${percent})';
+	@override String get debtsDown => 'घट रहा है';
+	@override String get debtsSame => 'इस महीने कोई भुगतान नहीं';
+	@override String get noDebt => 'कोई कर्ज़ नहीं';
+	@override String get income => 'आमद';
+	@override String get tithe => 'दशमांश';
+	@override String get saved => 'बचाया';
+	@override String get withAmounts => 'रकम शामिल करो';
+	@override String get withAmountsHint => 'बंद होने पर केवल प्रतिशत और हाँ या नहीं साझा होते हैं।';
+	@override String get share => 'साझा करो';
+	@override String get asImage => 'चित्र के रूप में';
+	@override String get asText => 'पाठ के रूप में';
+	@override String get brand => 'CMFI Connect · मेरा पैसा';
+	@override String closed({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} चुकाया',
+		other: '${n} चुकाए',
+	);
+}
+
+// Path: finances.wisdom
+class _Translations$finances$wisdom$hi extends Translations$finances$wisdom$fr {
+	_Translations$finances$wisdom$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'धन की बुद्धि';
+	@override String get intro => 'बाइबल और महान लेखकों से लिए गए, परखे हुए सिद्धांत, हमारे अपने शब्दों में: विश्वासयोग्यता से देने, बचत करने, कर्ज़ से निकलने और अच्छा प्रबंध करने के लिए।';
+	@override String get today => 'आज का सिद्धांत';
+	@override String todayLine({required Object title}) => 'आज: ${title}';
+	@override late final _Translations$finances$wisdom$themes$hi themes = _Translations$finances$wisdom$themes$hi._(_root);
+	@override String inspiredBy({required Object author}) => '${author} से प्रेरित';
+	@override String get inApp => 'ऐप में';
+	@override String get source => 'पद: इंडियन रिवाइज्ड वर्जन (IRV), CC BY-SA 4.0';
+	@override List<String> get titles => [
+		'सब कुछ परमेश्वर का है',
+		'पहले परमेश्वर',
+		'आनन्द से दो',
+		'परमेश्वर के ठीक बाद बचाओ',
+		'अनपेक्षित के लिए एक सहारा',
+		'छोटी रकमें गिनती में आती हैं',
+		'हर सिक्के का एक काम',
+		'अपनी हैसियत से कम में जियो',
+		'कोई नया कर्ज़ नहीं',
+		'बर्फ़ का गोला',
+		'सन्तोष',
+		'कमाओ, बचाओ, दो',
+	];
+	@override List<String> get texts => [
+		'तुम अपने पैसे के मालिक नहीं, उसके भण्डारी हो। जो तुम कमाते हो वह परमेश्वर ने तुम्हें सौंपा है, और हर खर्च उसके नाम पर लिया गया एक निर्णय है। उसे सावधानी से सँभालना भी आराधना है।',
+		'जिस दिन आय आए, सबसे पहले दशमांश अलग करो, किराए से पहले, ख़रीदारी से पहले। जो हम पहले देते हैं वह दिखाता है कि हम किस पर भरोसा करते हैं; जो बचे हुए में से देते हैं वह अक्सर कम पड़ जाता है।',
+		'परमेश्वर रकम से ज़्यादा मन को देखता है। अमेरिकी उद्योगपति आर. जी. लेटर्नो अंत में अपनी आय का 90% देने लगे; वे कहा करते थे कि परमेश्वर का फावड़ा उनके फावड़े से बड़ा है। खुले मन से दो, जैसे बीज बोते हैं।',
+		'The Richest Man in Babylon का पहला रहस्य: जो कुछ तुम कमाते हो उसका एक भाग तुम्हारे पास रहना चाहिए। परमेश्वर के बाद, खर्च करने से पहले, हर आय का एक तय हिस्सा अलग रखो। जो बचता है वह खर्च होता है; जो अलग रखा जाता है वह बढ़ता है।',
+		'कोई ख़राबी, कोई बीमारी, कोई शोक: अनपेक्षित हमेशा आता है। थोड़ा-थोड़ा करके एक महीने का खर्च अलग रखो, फिर तीन महीनों का। इस सहारे के साथ अनपेक्षित कर्ज़ नहीं बनता।',
+		'बेंजामिन फ्रैंकलिन ने लिखा: “छोटे खर्चों से सावधान रहो; एक छोटा छेद बड़े जहाज़ को डुबो देता है।” रोज़ एक कप चाय, एक बेकार सदस्यता… और उलटे, हर हफ़्ते अलग रखी गई एक छोटी रकम। दोनों जुड़ते जाते हैं।',
+		'महीना शुरू होने से पहले हर सिक्के को एक काम दो: दशमांश, बचत, घर, भोजन… जब तक कुछ भी बिना ठिकाने के न रहे। बजट कोई क़ैद नहीं: यह शांत मन से पहले से लिया गया निर्णय है।',
+		'ज़्यादातर सम्पन्न लोग जितना सोचा जाता है उससे सादा जीते हैं: वे लम्बे समय तक कमाई से कम खर्च करते हैं, दिखावे की कोशिश किए बिना। अपना रहन-सहन दूसरों के हिसाब से नहीं, बल्कि जो तुम्हें मिला है उसके हिसाब से तय करो।',
+		'उधार लेनेवाला उधार देनेवाले के लिए काम करता है। शुरुआत इससे करो कि कोई नया कर्ज़ न जोड़ो: न नया लोन, न बाद में चुकाने वाली ख़रीदारी। गड्ढे से निकलने के लिए खोदते रहना ठीक नहीं।',
+		'अपने कर्ज़ों को सबसे छोटे से सबसे बड़े तक क्रम से रखो। सब पर न्यूनतम चुकाओ, और बाक़ी सब सबसे छोटे पर। जब वह चुक जाए, तो जो उसे देते थे वह अगले में जोड़ दो: बर्फ़ का गोला बड़ा होता जाता है, और हर जीत अगली का हौसला बढ़ाती है।',
+		'सन्तोष का अर्थ सब कुछ होना नहीं, बल्कि परमेश्वर आज जो देता है उसमें शान्ति पाना है। जेरेमायाह बरोज़ ने इसे “दुर्लभ रत्न” कहा: यह सुख का वादा करने वाली ख़रीदारी से छुड़ाता है और सुख चुराने वाले कर्ज़ से बचाता है।',
+		'जॉन वेस्ली ने पैसे के उपयोग को तीन नियमों में बताया: ईमानदारी से जितना कमा सको कमाओ; बिना बर्बादी के जितना बचा सको बचाओ; जितना दे सको दो। मेहनत से किया गया काम बाक़ी दोनों को पोषण देता है।',
+	];
+	@override List<String> get practices => [
+		'हर लेन-देन लिखो: यह भण्डारी के रूप में तुम्हारा लेखा है।',
+		'जैसे ही कोई आय लिखी जाती है, बकाया दशमांश दिखता है: उसे सबसे पहले दो।',
+		'अपनी भेंटें भी लिखो: वे तुम्हारे महीने के लेखे में गिनी जाती हैं।',
+		'“मेरी प्रतिबद्धताएँ” में अपना बचत लक्ष्य तय करो, और हर अलग रखी रकम को “बचत” के रूप में लिखो।',
+		'इस सहारे को अपनी पहली बचत बनाओ, और इसे केवल सच्ची आपात स्थिति में छुओ (“निकासी”)।',
+		'“आमद और खर्च” में “खर्च किया” देखो: छोटी पंक्तियाँ ही बड़ी रकम बनाती हैं।',
+		'महीने की शुरुआत में हर लिफ़ाफ़े को एक रकम दो; अगला महीना उन्हें फिर से ले लेता है।',
+		'“इस महीने बाकी” को शून्य से ऊपर रखो।',
+		'“कर्ज़” में 6 कदमों में से पहला चिह्नित करो: “अपने सारे कर्ज़ों की सूची बनाऊँ”।',
+		'“कर्ज़” में सबसे छोटा पहले आता है: अपनी हर अदायगी लिखो।',
+		'किसी ऐसी ख़रीदारी से पहले जो किसी लिफ़ाफ़े में नहीं है, एक दिन रुको और प्रार्थना करो।',
+		'हर महीने अपना लेखा खोलो: देना, बचाना और खर्च करना एक ही पन्ने पर हैं।',
+	];
+	@override List<String> get verses => [
+		'“पृथ्वी और जो कुछ उसमें है यहोवा ही का है; जगत और उसमें निवास करनेवाले भी।”',
+		'“अपनी सम्पत्ति के द्वारा और अपनी भूमि की सारी पहली उपज देकर यहोवा की प्रतिष्ठा करना…”',
+		'“हर एक जन जैसा मन में ठाने वैसा ही दान करे; न कुढ़-कुढ़ के, और न दबाव से, क्योंकि परमेश्वर हर्ष से देनेवाले से प्रेम रखता है।”',
+		'“बुद्धिमान के घर में उत्तम धन और तेल पाए जाते हैं, परन्तु मूर्ख उनको उड़ा डालता है।”',
+		'“चींटियाँ निर्बल जाति तो हैं, परन्तु धूपकाल में अपनी भोजनवस्तु बटोरती हैं…”',
+		'“धोखे से कमाया धन जल्दी घटता है, परन्तु जो अपने परिश्रम से बटोरता, उसकी बढ़ती होती है।”',
+		'“तुम में से कौन है कि गढ़ बनाना चाहता हो, और पहले बैठकर खर्च न जोड़े, कि पूरा करने की सामर्थ्य मेरे पास है कि नहीं?”',
+		'“और उसने उनसे कहा, “सावधान रहो, और हर प्रकार के लोभ से अपने आपको बचाए रखो; क्योंकि किसी का जीवन उसकी सम्पत्ति की बहुतायत से नहीं होता।”',
+		'“धनी, निर्धन लोगों पर प्रभुता करता है, और उधार लेनेवाला उधार देनेवाले का दास होता है।”',
+		'“दुष्ट ऋण लेता है, और भरता नहीं परन्तु धर्मी अनुग्रह करके दान देता है…”',
+		'“पर सन्तोष सहित भक्ति बड़ी लाभ है।”',
+		'“जो काम में ढिलाई करता है, वह निर्धन हो जाता है, परन्तु कामकाजी लोग अपने हाथों के द्वारा धनी होते हैं।”',
+	];
+	@override List<String> get refs => [
+		'भजन संहिता 24:1',
+		'नीतिवचन 3:9',
+		'2 कुरिन्थियों 9:7',
+		'नीतिवचन 21:20',
+		'नीतिवचन 30:25',
+		'नीतिवचन 13:11',
+		'लूका 14:28',
+		'लूका 12:15',
+		'नीतिवचन 22:7',
+		'भजन संहिता 37:21',
+		'1 तीमुथियुस 6:6',
+		'नीतिवचन 10:4',
+	];
+}
+
+// Path: finances.categories
+class _Translations$finances$categories$hi extends Translations$finances$categories$fr {
+	_Translations$finances$categories$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get housing => 'आवास';
+	@override String get food => 'भोजन';
+	@override String get transport => 'यातायात';
+	@override String get utilities => 'बिल';
+	@override String get health => 'स्वास्थ्य';
+	@override String get education => 'शिक्षा और बच्चे';
+	@override String get family => 'परिवार और सहायता';
+	@override String get clothing => 'कपड़े';
+	@override String get leisure => 'घूमना और मनोरंजन';
+	@override String get other => 'अन्य';
+}
+
+// Path: finances.plan
+class _Translations$finances$plan$hi extends Translations$finances$plan$fr {
+	_Translations$finances$plan$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'इस महीने की मेरी योजना';
+	@override String get noIncome => 'अपनी आय लिखो: तुम्हारी योजना अपने आप भर जाती है।';
+	@override String get fixed => 'तय';
+	@override String toGive({required Object amount}) => 'देना है: ${amount}';
+	@override String get given => 'दे दिया';
+	@override String carried({required Object amount}) => 'जिसमें ${amount} पिछला बकाया';
+	@override String toSave({required Object amount}) => 'बचाना है: ${amount}';
+	@override String get saved => 'बचा लिया';
+	@override String get choosePercent => 'प्रतिशत चुनो';
+	@override String get nothingPlanned => 'इस महीने कुछ तय नहीं';
+	@override String get paid => 'चुका दिया';
+	@override String get unassigned => 'बिना बाँटा';
+	@override String overIncome({required Object amount}) => 'तुम अपनी आय से ${amount} ज़्यादा की योजना बना रहे हो।';
+	@override String get advised => 'सुझाई गई योजना';
+	@override String get aboveBenchmark => 'मानक से ऊपर';
+	@override String get titheToGive => 'इस महीने देना है';
+	@override String get planned => 'तय';
+	@override String get spent => 'ख़र्च';
+	@override String get left => 'बाक़ी';
+	@override String note({required Object amount}) => '${amount} लिखो';
+	@override String get noteAmount => 'एक राशि लिखो';
+	@override String get editEnvelope => 'लिफ़ाफ़ा बदलो';
+	@override String get changePercent => 'प्रतिशत बदलो';
+	@override String get changeMonth => 'इस महीने की राशि बदलो';
+	@override String get backToAuto => 'अपने आप वाली राशि पर लौटो';
+	@override String get adjustedHint => 'राशि सिर्फ़ इस महीने के लिए बदली गई';
+	@override String autoHint({required Object percent}) => 'तुम्हारी महीने की आय का ${percent}';
+	@override String get fixedHint => 'हर महीने तय राशि';
+	@override String get manualHint => 'हाथ से तय, महीने दर महीने';
+	@override String get titheHint => 'हमेशा तुम्हारी आय का दसवाँ भाग';
+	@override String get offeringTitle => 'तुम्हारी भेंट';
+	@override String get savingTitle => 'तुम्हारी बचत';
+	@override String get percentLabel => 'तुम्हारी आय का प्रतिशत';
+	@override String percentWorth({required Object amount}) => 'यानी इस महीने ${amount}';
+	@override String get percentFromGoal => 'रिपोर्ट के «भेंट» लक्ष्य के अनुसार सुझाया गया';
+	@override String get percentInvalid => '0 से 100 के बीच।';
+	@override String get percentSaved => 'प्रतिशत सहेजा गया';
+	@override String get monthSaved => 'महीने की राशि सहेजी गई';
+}
+
+// Path: finances.envelopeForm
+class _Translations$finances$envelopeForm$hi extends Translations$finances$envelopeForm$fr {
+	_Translations$finances$envelopeForm$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String menu({required Object name}) => '“${name}” के विकल्प';
+	@override String get edit => 'बदलो';
+	@override String get remove => 'हटाओ';
+	@override String get addTitle => 'नया लिफ़ाफ़ा';
+	@override String get editTitle => 'लिफ़ाफ़ा बदलो';
+	@override String get nameRequired => 'लिफ़ाफ़े को एक नाम दो।';
+	@override String get category => 'श्रेणी';
+	@override String get suggested => 'नाम के अनुसार सुझाई गई';
+	@override String get share => 'हर महीने तय';
+	@override String get sharePercent => 'आय का %';
+	@override String get shareFixed => 'तय राशि';
+	@override String get shareManual => 'हाथ से';
+	@override String get percentInvalid => '1 से 100 के बीच।';
+	@override String get amountLabel => 'हर महीने की राशि';
+	@override String get manualHint => 'तय राशि तुम ख़ुद लिखते हो, महीने दर महीने।';
+	@override String get noIncomeWorth => 'राशि हर महीने तुम्हारी आय के अनुसार होगी।';
+	@override String get archive => 'लिफ़ाफ़ा हटाओ';
+	@override String archiveConfirm({required Object name}) => '“${name}” को हटाएँ?';
+	@override String get archiveText => 'पहले से दर्ज ख़र्च अपने महीनों में बने रहेंगे। यह आगे नहीं दिखेगा।';
+	@override String get archived => 'लिफ़ाफ़ा हटाया गया';
+	@override String get saved => 'लिफ़ाफ़ा सहेजा गया';
+	@override String get pastHint => 'पिछले महीने वही रखते हैं जो उनमें तय था।';
+}
+
+// Path: finances.advice
+class _Translations$finances$advice$hi extends Translations$finances$advice$fr {
+	_Translations$finances$advice$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String benchmarkMax({required Object percent}) => 'मानक: तुम्हारी आय का अधिकतम ${percent}।';
+	@override String benchmarkRange({required Object low, required Object high}) => 'मानक: तुम्हारी आय का ${low} से ${high}।';
+	@override String benchmarkWants({required Object percent}) => 'मानक: तुम्हारी सभी चाहतों (घूमना, कपड़े) के लिए अधिकतम ${percent}।';
+	@override String get benchmarkFood => 'अक्सर आय का 10 से 15%; आय कम हो तो ज़्यादा।';
+	@override String get sourceRamsey => 'स्रोत: Ramsey Solutions।';
+	@override String get sourceHousing => 'स्रोत: Ramsey Solutions। 30% से ऊपर परिवार को “बोझ तले” कहा जाता है (HUD मानक, अमेरिका)।';
+	@override String get sourceWants => 'स्रोत: E. Warren और A. Warren Tyagi का 50/30/20 नियम, “All Your Worth” (2005)।';
+	@override String get sourceFood => 'आम मानक, कोई एक स्रोत नहीं।';
+	@override String get disclaimer => 'ये लेखकों के मानक हैं, ज़्यादातर उत्तरी अमेरिका के: इन्हें अपनी स्थिति के अनुसार ढालो।';
+	@override String get give => 'देना';
+	@override String get save => 'बचाना';
+	@override String get live => 'जीना';
+	@override String benchmark({required Object percent}) => 'मानक ${percent}';
+	@override String needsWants({required Object needs, required Object wants}) => 'जीने के लिए: ज़रूरतों के लिए ${needs}, चाहतों (घूमना, कपड़े) के लिए ${wants}।';
+	@override String get rule503020 => '50/30/20 मानक: ज़रूरतों के लिए 50%, चाहतों के लिए 30%, बचत के लिए 20%।';
+	@override String get rule101080 => '10 · 10 · 80 मानक: 10% दो, 10% बचाओ, 80% से जियो।';
+	@override String saveMore({required Object percent}) => 'तुम ${percent} से कम बचाने की योजना बना रहे हो: एक छोटा कदम और भी मायने रखता है।';
+	@override String get understand => 'इन मानकों को समझो';
+	@override String get offerTitle => 'तुम्हारी आय के लिए सुझाई गई योजना?';
+	@override String get offerText => 'जाने-माने मानकों के अनुसार तुम्हारी आय तुम्हारे लिफ़ाफ़ों में बाँटी जाती है। लागू करने से पहले जो चाहो बदल लो।';
+	@override String get offerSee => 'सुझाई गई योजना देखो';
+	@override String get offerLater => 'बाद में';
+	@override String get advisedIntro => 'इस महीने की पूरी आय बाँटने का एक तरीका। जो चाहो बदलो, फिर लागू करो।';
+	@override String get total => 'कुल';
+	@override String over100({required Object percent}) => 'कुल 100% से ज़्यादा है: ${percent} घटाओ।';
+	@override String get apply => 'लागू करो';
+	@override String get applied => 'योजना लागू हो गई';
+	@override String get needIncome => 'सुझाई गई योजना महीने की आय बाँटती है: पहले अपनी आय दर्ज करो।';
+	@override String get noteIncome => 'मेरी आय दर्ज करो';
+	@override String fixedKept({required Object amount}) => 'तय राशि बनी रहेगी: ${amount}';
+	@override String percentFor({required Object name}) => 'प्रतिशत: ${name}';
+}
+
+// Path: finances.categoryWords
+class _Translations$finances$categoryWords$hi extends Translations$finances$categoryWords$fr {
+	_Translations$finances$categoryWords$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override List<String> get housing => [
+		'किराया',
+		'मकान',
+		'आवास',
+		'घर',
+	];
+	@override List<String> get food => [
+		'भोजन',
+		'खाना',
+		'राशन',
+		'किराना',
+		'बाज़ार',
+		'बाजार',
+	];
+	@override List<String> get transport => [
+		'परिवहन',
+		'यातायात',
+		'टैक्सी',
+		'पेट्रोल',
+		'ईंधन',
+		'गाड़ी',
+	];
+	@override List<String> get utilities => [
+		'बिल',
+		'बिजली',
+		'पानी',
+		'फ़ोन',
+		'फोन',
+		'इंटरनेट',
+		'गैस',
+		'मोबाइल',
+	];
+	@override List<String> get health => [
+		'स्वास्थ्य',
+		'दवा',
+		'अस्पताल',
+		'डॉक्टर',
+		'इलाज',
+	];
+	@override List<String> get education => [
+		'स्कूल',
+		'शिक्षा',
+		'बच्चे',
+		'बच्चों',
+		'पढ़ाई',
+		'फीस',
+		'फ़ीस',
+		'किताब',
+	];
+	@override List<String> get family => [
+		'परिवार',
+		'माता-पिता',
+		'रिश्तेदार',
+	];
+	@override List<String> get clothing => [
+		'कपड़े',
+		'वस्त्र',
+		'जूते',
+	];
+	@override List<String> get leisure => [
+		'घूमना',
+		'मनोरंजन',
+		'रेस्टोरेंट',
+		'सिनेमा',
+		'छुट्टी',
+		'यात्रा',
+	];
+}
+
+// Path: finances.export
+class _Translations$finances$export$hi extends Translations$finances$export$fr {
+	_Translations$finances$export$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'PDF में निर्यात करो';
+	@override String get tileText => 'सप्ताह, महीना या साल';
+	@override String get screenTitle => 'मेरा लेखा-जोखा निर्यात करो';
+	@override String get week => 'सप्ताह';
+	@override String get month => 'महीना';
+	@override String get year => 'साल';
+	@override String get previous => 'पिछली अवधि';
+	@override String get next => 'अगली अवधि';
+	@override String get amountsHint => 'PDF में हमेशा तुम्हारी राशियाँ होती हैं: यह तुम्हारा दस्तावेज़ है।';
+	@override String get missing => 'इस अवधि का एक महीना पढ़ा नहीं जा सका। नेटवर्क मिलने पर फिर कोशिश करो।';
+	@override String get empty => 'इस अवधि में कोई लेन-देन नहीं।';
+	@override String entriesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} लेन-देन',
+		other: '${n} लेन-देन',
+	);
+	@override late final _Translations$finances$export$doc$hi doc = _Translations$finances$export$doc$hi._(_root);
 }
 
 // Path: journey.groups
@@ -4264,6 +4974,52 @@ class _Translations$gamification$collective$hi extends Translations$gamification
 	);
 	@override String get noDisciples => 'रास्ता साथ मिलकर भी चला जाता है: जब तुम चेलों का साथ देते हो, उनका इस सप्ताह का सफ़र यहाँ दिखेगा, बिना नाम।';
 	@override String get anonymous => 'समूह का कुल, बिना नाम और बिना क्रम।';
+}
+
+// Path: invite.screen
+class _Translations$invite$screen$hi extends Translations$invite$screen$fr {
+	_Translations$invite$screen$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'दोस्तों को आमंत्रित करो';
+	@override String get discipleTitle => 'एक शिष्य को आमंत्रित करो';
+	@override String get headline => 'अपने भाई-बहनों को लाओ';
+	@override String get reward => 'जैसे ही वह अपने पहले महीने में 7 रिपोर्ट भर ले, तुम्हें और उसे 1 महीने का Premium। साल में 12 महीने तक उपहार।';
+	@override String get discipleHeadline => 'एक नए शिष्य के साथ चलो';
+	@override String get discipleText => 'तुम्हारा भावी शिष्य इस लिंक से रजिस्टर करता है: वह तुम्हें शिष्य-निर्माता का अनुरोध भेजता है, जिसे तुम एक टैप में स्वीकार करते हो। उसके पहले हफ़्ते के बाद, दोनों को एक महीने का Premium।';
+	@override String get toDisciple => 'किसी के साथ चल रहे हो? अपना शिष्य-निर्माता लिंक भेजो';
+	@override String get shareButton => 'मेरा लिंक साझा करो';
+	@override String share({required Object link}) => 'मैं तुम्हें CMFI Connect पर आमंत्रित करता हूँ, यह समुदाय का ऐप है जिसमें हर दिन परमेश्वर के साथ अपनी यात्रा लिखी जाती है। मेरे लिंक से रजिस्टर करो: ${link}';
+	@override String discipleShare({required Object link}) => 'मैं तुम्हें CMFI Connect पर आमंत्रित करता हूँ ताकि परमेश्वर के साथ तुम्हारी यात्रा में तुम्हारे साथ चल सकूँ। इस लिंक से रजिस्टर करो और मुझे अपना शिष्य-निर्माता चुनो: ${link}';
+	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} व्यक्ति आमंत्रित',
+		other: '${n} लोग आमंत्रित',
+	);
+	@override String active({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} ने अपना पहला हफ़्ता पूरा किया',
+		other: '${n} ने अपना पहला हफ़्ता पूरा किया',
+	);
+	@override String months({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: 'इस साल ${max} में से ${n} महीना मिला',
+		other: 'इस साल ${max} में से ${n} महीने मिले',
+	);
+}
+
+// Path: invite.field
+class _Translations$invite$field$hi extends Translations$invite$field$fr {
+	_Translations$invite$field$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'तुम्हें किसने आमंत्रित किया?';
+	@override String get hint => 'उनका उपनाम, जैसे paul.ngono';
+	@override String found({required Object name}) => '${name} ने आमंत्रित किया';
+	@override String get unknown => 'उपनाम नहीं मिला';
+	@override String disciple({required Object name}) => '${name} मेरे शिष्य-निर्माता बनेंगे · वे मेरी रिपोर्ट देखेंगे';
+	@override String request({required Object name}) => '${name} को तुम्हारा अनुरोध मिलेगा।';
 }
 
 // Path: games.journey
@@ -4807,6 +5563,42 @@ class _Translations$bible$v2$aroundPage$hi extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'दोहराओ';
 	@override String get learn => 'कंठस्थ करो';
+}
+
+// Path: finances.wisdom.themes
+class _Translations$finances$wisdom$themes$hi extends Translations$finances$wisdom$themes$fr {
+	_Translations$finances$wisdom$themes$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get all => 'सब';
+	@override String get heart => 'मन';
+	@override String get give => 'देना';
+	@override String get save => 'बचत';
+	@override String get spend => 'खर्च';
+	@override String get debt => 'कर्ज़';
+}
+
+// Path: finances.export.doc
+class _Translations$finances$export$doc$hi extends Translations$finances$export$doc$fr {
+	_Translations$finances$export$doc$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'वित्तीय लेखा-जोखा';
+	@override String get summary => 'सारांश';
+	@override String get ztf => 'ZTF पत्रक · वित्त';
+	@override String get plan => 'योजना बनाम असल';
+	@override String get byEnvelope => 'लिफ़ाफ़े के अनुसार खर्च';
+	@override String get savingsDebts => 'बचत और कर्ज़';
+	@override String get debtsRepaid => 'इस अवधि में चुकाया';
+	@override String get byMonth => 'महीना दर महीना';
+	@override String get monthColumn => 'महीना';
+	@override String get total => 'कुल';
+	@override String get kind => 'प्रकार';
+	@override String get detail => 'विवरण';
 }
 
 // Path: journey.steps.firstReport
@@ -5447,7 +6239,9 @@ extension on TranslationsHi {
 			'app.name' => 'CMFI Connect',
 			'app.tagline' => 'साथ मिलकर बढ़ना, हर दिन।',
 			'app.languageName' => 'हिन्दी',
-			'app.shareInvite' => ({required Object url}) => 'CMFI Connect ऐप डाउनलोड करो: ${url}',
+			'app.shareInvite' => 'CMFI Connect ऐप डाउनलोड करो',
+			'app.shareOnApp' => ({required Object what}) => 'CMFI Connect पर ${what}',
+			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
 			'common.retry' => 'फिर से कोशिश करो',
 			'common.cancel' => 'रद्द करो',
 			'common.save' => 'सेव करो',
@@ -5653,6 +6447,24 @@ extension on TranslationsHi {
 			'nav.bible' => 'बाइबल',
 			'nav.games' => 'खेल',
 			'nav.menu' => 'तुम',
+			'globalSearch.open' => 'खोजें',
+			'globalSearch.hint' => 'भजन, पद, शिक्षा…',
+			'globalSearch.tip' => 'पूरे ऐप में खोजो: भजन, बाइबल, शिक्षाएँ, दस्तावेज़, कार्यक्रम, प्रार्थना विषय और पेज।',
+			'globalSearch.recent' => 'हाल की खोजें',
+			'globalSearch.clearRecent' => 'सब मिटाओ',
+			'globalSearch.removeRecent' => ({required Object query}) => '“${query}” हटाओ',
+			'globalSearch.all' => 'सब',
+			'globalSearch.kinds.pages' => 'पेज',
+			'globalSearch.kinds.bible' => 'बाइबल',
+			'globalSearch.kinds.hymns' => 'भजन',
+			'globalSearch.kinds.teachings' => 'शिक्षाएँ',
+			'globalSearch.kinds.documents' => 'दस्तावेज़',
+			'globalSearch.kinds.events' => 'कार्यक्रम',
+			'globalSearch.kinds.prayer' => 'प्रार्थना विषय',
+			'globalSearch.seeAll' => 'सब देखो',
+			'globalSearch.none' => ({required Object query}) => '“${query}” के लिए कुछ नहीं मिला।',
+			'globalSearch.offline' => 'इंटरनेट नहीं: नेटवर्क आने पर यह हिस्सा लौट आएगा।',
+			'globalSearch.offlineKept' => 'इंटरनेट नहीं: सिर्फ़ डाउनलोड किए गए संदेश।',
 			'home.greeting' => ({required Object name}) => 'नमस्ते ${name}',
 			'home.greetingNoName' => 'नमस्ते',
 			'home.progress' => ({required Object total, required Object filled}) => '${total} में से ${filled}',
@@ -5936,6 +6748,8 @@ extension on TranslationsHi {
 			'newItem.measuresKept' => 'यह क्या मापता है, वह नहीं बदलता: पहले भरे गए दिन उसे रखते हैं।',
 			'more.title' => 'और',
 			'more.editProfile' => 'प्रोफ़ाइल बदलो',
+			_ => null,
+		} ?? switch (path) {
 			'more.community' => 'समुदाय',
 			'more.events' => 'कार्यक्रम',
 			'more.reports' => 'दैनिक रिपोर्ट',
@@ -5956,8 +6770,8 @@ extension on TranslationsHi {
 			'more.logoutPendingTitle' => 'कुछ दिन अभी भेजे नहीं गए',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'बिना नेटवर्क के सेव किया गया ${n} दिन अभी तक भेजा नहीं गया है। अगर अभी लॉग आउट किया, तो वह खो जाएगा।', other: 'बिना नेटवर्क के सेव किए गए ${n} दिन अभी तक भेजे नहीं गए हैं। अगर अभी लॉग आउट किया, तो वे खो जाएँगे।', ), 
 			'more.logoutAnyway' => 'फिर भी लॉग आउट करो',
-			_ => null,
-		} ?? switch (path) {
+			'more.logoutSyncTitle' => 'अभी तुम्हारे खाते में नहीं',
+			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} बदलाव (बाइबल, मनन…) अभी तुम्हारे खाते में सेव नहीं हुआ है। इस फ़ोन पर अगली बार लॉग इन करने पर वह भेज दिया जाएगा।', other: '${n} बदलाव (बाइबल, मनन…) अभी तुम्हारे खाते में सेव नहीं हुए हैं। इस फ़ोन पर अगली बार लॉग इन करने पर वे भेज दिए जाएँगे।', ), 
 			'more.admin' => 'प्रबंधन',
 			'more.staff' => 'टीम और भूमिकाएँ',
 			'more.manageEvents' => 'कार्यक्रम प्रबंधित करें',
@@ -6021,6 +6835,10 @@ extension on TranslationsHi {
 			'authorities.makeMakerText' => ({required Object name}) => '${name} को सूचना दी जाएगी।',
 			'authorities.makeMakerTextFormer' => ({required Object name, required Object former}) => '${name} को सूचना दी जाएगी। ${former} तुम्हारे अधिकारियों में बने रहेंगे।',
 			'authorities.madeMaker' => ({required Object name}) => '${name} अब तुम्हारे चेला बनाने वाले हैं।',
+			'authorities.financeSharing.title' => 'मेरा वित्तीय सारांश साझा करें',
+			'authorities.financeSharing.help' => ({required Object name}) => '${name} तुम्हारे महीने का सारांश प्रतिशत और हाँ या ना में देखते हैं: कभी कोई राशि, खर्च या लेनदार नहीं।',
+			'authorities.financeSharing.on' => ({required Object name}) => 'तुम्हारा वित्तीय सारांश ${name} के साथ साझा है।',
+			'authorities.financeSharing.off' => ({required Object name}) => '${name} अब तुम्हारा वित्तीय सारांश नहीं देखते।',
 			'members.username' => 'यूज़रनेम',
 			'members.usernameHint' => 'naam.surname',
 			'members.usernameHelp' => 'दूसरे सदस्य तुम्हें इसी नाम से ढूँढेंगे।',
@@ -6444,6 +7262,8 @@ extension on TranslationsHi {
 			'premium.end.dayTitle' => 'तुम्हारा Premium कल ख़त्म होगा',
 			'premium.end.dayBody' => 'कुछ भी न खोने के लिए इसे अभी आगे बढ़ाओ: नई अवधि आख़िर में जुड़ जाती है।',
 			'premium.end.renewTitle' => 'आपका Premium जल्द नवीनीकृत होगा',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => '${date} को आपके फ़ोन पर भुगतान अनुरोध आएगा: जारी रखने के लिए इसे अपने PIN से मंज़ूर करें।',
 			'premium.nudge.title' => 'अपनी यात्रा का हिसाब रखो',
 			'premium.nudge.text' => 'परमेश्वर के साथ तुम्हारा साल, तुम्हारे लक्ष्यों की प्रगति और होम स्क्रीन विजेट।',
@@ -6470,8 +7290,6 @@ extension on TranslationsHi {
 			'premium.welcome.monthsTag' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} महीना मुफ़्त', other: '${n} महीने मुफ़्त', ), 
 			'premium.welcome.daysTag' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दिन मुफ़्त', other: '${n} दिन मुफ़्त', ), 
 			'premium.welcome.monthlyLine' => ({required Object price}) => '${price} प्रति माह, कोई बंधन नहीं',
-			_ => null,
-		} ?? switch (path) {
 			'premium.welcome.annualLine' => ({required Object price, required Object perMonth}) => '${price} प्रति वर्ष, यानी ${perMonth} प्रति माह',
 			'premium.welcome.subscribeAt' => ({required Object price}) => 'सदस्यता लो · ${price}',
 			'premium.welcome.later' => 'बाद में',
@@ -6888,9 +7706,34 @@ extension on TranslationsHi {
 			'verses.photoN' => ({required Object n}) => 'चित्र ${n}',
 			'verses.colorN' => ({required Object n}) => 'रंग ${n}',
 			'verses.ownPhoto' => 'तुम्हारी फ़ोटो',
+			'verses.youversionImages' => 'YouVersion के चित्र',
+			'verses.youversionImage' => 'YouVersion का चित्र',
+			'verses.youversionImageN' => ({required Object n}) => 'YouVersion का चित्र ${n}',
 			'verses.style' => 'शैली',
 			'verses.styleQuote' => 'उद्धरण',
 			'verses.styleCard' => 'कार्ड',
+			'bibleStudy.study' => 'अध्ययन',
+			'bibleStudy.studyOf' => ({required Object passage}) => 'अध्ययन · ${passage}',
+			'bibleStudy.dictionary' => 'शब्दकोश',
+			'bibleStudy.original' => 'यूनानी और इब्रानी',
+			'bibleStudy.dictionaryTitle' => 'बाइबल शब्दकोश',
+			'bibleStudy.dictionaryHint' => 'कोई व्यक्ति, स्थान, विचार…',
+			'bibleStudy.dictionaryTip' => 'बाइबल का कोई व्यक्ति, स्थान या विचार खोजो: अब्राहम, यरूशलेम, अनुग्रह…',
+			'bibleStudy.dictionaryNone' => ({required Object query}) => 'शब्दकोश में “${query}” के लिए कुछ नहीं मिला।',
+			'bibleStudy.dictionaryOf' => ({required Object word}) => 'बाइबल शब्दकोश: “${word}”',
+			'bibleStudy.noEntries' => 'शब्दकोश में इन पदों पर कोई लेख नहीं है।',
+			'bibleStudy.inEnglish' => 'लेख अभी अंग्रेज़ी में हैं।',
+			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, सार्वजनिक डोमेन), Theographic Bible Metadata के माध्यम से (CC BY-SA 4.0)',
+			'bibleStudy.hebrew' => 'इब्रानी',
+			'bibleStudy.greek' => 'यूनानी',
+			'bibleStudy.verseIn' => ({required Object n, required Object language}) => 'पद ${n} · ${language}',
+			'bibleStudy.noOriginal' => 'इस पद का मूल पाठ नहीं है।',
+			'bibleStudy.tapWord' => 'किसी शब्द का अर्थ देखने के लिए उसे छुओ।',
+			'bibleStudy.glossesInEnglish' => 'शब्दशः अनुवाद और परिभाषाएँ अंग्रेज़ी में हैं।',
+			'bibleStudy.originalSource' => 'मूल पाठ और विश्लेषण: Berean Interlinear Bible (सार्वजनिक डोमेन)',
+			'bibleStudy.strong' => ({required Object number}) => 'स्ट्रॉन्ग ${number}',
+			'bibleStudy.lexiconMissing' => 'शब्दकोश में इस शब्द का कोई लेख नहीं है।',
+			'bibleStudy.lexiconSource' => 'शब्दकोश: STEPBible.org / Tyndale House, Cambridge (CC BY 4.0)',
 			'bible.title' => 'बाइबल',
 			'bible.books' => 'पुस्तकें',
 			'bible.oldTestament' => 'पुराना नियम',
@@ -6900,12 +7743,15 @@ extension on TranslationsHi {
 			'bible.version' => 'अनुवाद',
 			'bible.versions' => 'बाइबल का अनुवाद',
 			'bible.search' => 'बाइबल में खोजें',
-			'bible.searchHint' => 'कोई शब्द, या “यूहन्ना 3:16”',
-			'bible.searchTip' => 'कोई शब्द खोजें (“प्रेम”) या सीधे किसी अंश पर जाएँ (“भजन संहिता 23”, “यूहन्ना 3:16”)।',
+			'bible.searchHint' => 'कोई विषय, कोई शब्द, या “यूहन्ना 3:16”',
+			'bible.searchTip' => 'कोई विषय (“डर”), कोई शब्द (“प्रेम”) खोजो या सीधे किसी अंश पर जाओ (“भजन संहिता 23”, “यूहन्ना 3:16”).',
 			'bible.searchNone' => 'किसी भी पद में ये शब्द नहीं हैं।',
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} पद', other: '${n} पद', ), 
 			'bible.searchLimit' => ({required Object n}) => 'पहले ${n} पद',
 			'bible.searchNeedsDownload' => 'पूरी बाइबल में शब्द खोजने के लिए इसे डाउनलोड करें। आप अभी कोई अंश लिख सकते हैं: “यूहन्ना 3:16”।',
+			'bible.searchThemes' => 'इस विषय पर',
+			'bible.searchWords' => 'इन शब्दों के साथ',
+			'bible.searchThemesAll' => 'सभी देखें',
 			'bible.open' => ({required Object reference}) => '${reference} खोलें',
 			'bible.previous' => 'पिछला अध्याय',
 			'bible.next' => 'अगला अध्याय',
@@ -6930,6 +7776,8 @@ extension on TranslationsHi {
 			'bible.highlights' => 'हाइलाइट किए गए',
 			'bible.noFavorites' => 'किसी पद को छुएँ, फिर “मेरे पद में सहेजें” को, ताकि वह यहाँ मिले।',
 			'bible.noHighlights' => 'किसी पद को छुएँ, फिर कोई रंग चुनें, उसे हाइलाइट करने के लिए।',
+			_ => null,
+		} ?? switch (path) {
 			'bible.tapHint' => 'किसी पद को हाइलाइट करने, सहेजने, कॉपी करने या साझा करने के लिए उसे छुएँ।',
 			'bible.highlight' => ({required Object color}) => '${color} रंग से हाइलाइट करें',
 			'bible.colors.yellow' => 'पीले',
@@ -6984,8 +7832,6 @@ extension on TranslationsHi {
 			'bible.listen.families.poetic' => 'काव्य पुस्तकें',
 			'bible.listen.families.prophets' => 'भविष्यद्वक्ता',
 			'bible.listen.families.gospels' => 'सुसमाचार',
-			_ => null,
-		} ?? switch (path) {
 			'bible.listen.families.apostolic' => 'प्रेरितों के काम और पत्रियाँ',
 			'bible.listen.families.revelation' => 'प्रकाशितवाक्य',
 			'bible.listen.back15' => '15 सेकंड पीछे',
@@ -7235,6 +8081,12 @@ extension on TranslationsHi {
 			'disciples.withGoals' => ({required Object items, required Object percent}) => '${items} · लक्ष्य ${percent} %',
 			'disciples.noReportDay' => ({required Object date}) => '${date} · कोई रिपोर्ट नहीं',
 			'disciples.noReportDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दिन बिना रिपोर्ट', other: '${n} दिन बिना रिपोर्ट', ), 
+			'disciples.finances.title' => 'महीने का वित्त',
+			'disciples.finances.commitments' => ({required Object list}) => 'प्रतिबद्धताएँ: ${list}',
+			'disciples.finances.budget' => 'बजट',
+			'disciples.finances.tithe' => 'दशमांश',
+			'disciples.finances.offering' => 'भेंट',
+			'disciples.finances.separator' => ', ',
 			'weekStory.title' => 'परमेश्वर के साथ तुम्हारा हफ़्ता',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} से ${to} तक',
 			'weekStory.intro' => 'इस हफ़्ते प्रभु के साथ जो जिया, उसे फिर से देखो।',
@@ -7299,6 +8151,14 @@ extension on TranslationsHi {
 			'yearStory.goalsLead' => 'तुम्हारे लक्ष्य',
 			'yearStory.goalsReached' => 'औसतन पूरे हुए',
 			'yearStory.bestMonth' => ({required Object month, required Object percent}) => 'तुम्हारा सबसे अच्छा महीना: ${month} · ${percent}',
+			'yearStory.yearWordLead' => 'तुम्हारे साल का शब्द',
+			'yearStory.yearWords.faithfulness' => 'विश्वासयोग्यता',
+			'yearStory.yearWords.prayer' => 'प्रार्थना',
+			'yearStory.yearWords.word' => 'वचन',
+			'yearStory.yearWords.consecration' => 'समर्पण',
+			'yearStory.yearWords.perseverance' => 'धीरज',
+			'yearStory.yearWords.beginning' => 'नई शुरुआत',
+			'yearStory.yearWordGoals' => ({required Object percent}) => '${percent} लक्ष्य पूरे हुए',
 			'yearStory.summaryTitle' => 'परमेश्वर के साथ मेरा साल',
 			'yearStory.statDays' => 'दिन भरे गए',
 			'yearStory.statStreak' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'दिन लगातार, तुम्हारा रिकॉर्ड', other: 'दिन लगातार, तुम्हारा रिकॉर्ड', ), 
@@ -7430,6 +8290,8 @@ extension on TranslationsHi {
 			'biblePlan.customDays' => 'दिनों की संख्या',
 			'biblePlan.customDaysHint' => '1 से 730 दिन',
 			'biblePlan.endsOn' => ({required Object date}) => '${date} को समाप्त',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'योजना ${date} को शुरू होगी।',
 			'biblePlan.start' => 'योजना शुरू करें',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => 'दिन ${day} / ${total}',
@@ -7497,13 +8359,13 @@ extension on TranslationsHi {
 			'teachings.minutes' => ({required Object n}) => '${n} मिनट',
 			'teachings.hoursMinutes' => ({required Object h, required Object m}) => '${h} घंटे ${m}',
 			'teachings.left' => ({required Object time}) => '${time} बाकी',
+			'teachings.fresh' => 'नया',
 			'teachings.nowPlaying' => 'चल रहा है',
-			_ => null,
-		} ?? switch (path) {
 			'teachings.resume' => 'फिर से शुरू करें',
 			'teachings.editions' => 'संस्करण',
 			'teachings.allOfCategory' => 'सभी संदेश',
 			'teachings.backToShelves' => ({required Object name}) => '${name} के खंडों पर लौटें',
+			'teachings.shelvesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} खंड', other: '${n} खंड', ), 
 			'teachings.editionsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} संस्करण', other: '${n} संस्करण', ), 
 			'teachings.allOfShelves' => ({required num n, required Object name}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${name} का संदेश देखें', other: '${name} के सभी ${n} संदेश देखें', ), 
 			'teachings.outsideEdition' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'इस संस्करण के बाहर ${n} और संदेश', other: 'इस संस्करण के बाहर ${n} और संदेश', ), 
@@ -7516,6 +8378,10 @@ extension on TranslationsHi {
 			'teachings.batchStop' => 'रोकें',
 			'teachings.batchKept' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'यह संदेश तुम्हारे फ़ोन पर है', other: 'सभी ${n} संदेश तुम्हारे फ़ोन पर हैं', ), 
 			'teachings.batchRemove' => 'हटाएँ',
+			'teachings.batchShort' => 'डाउनलोड करो',
+			'teachings.batchShortProgress' => ({required Object done, required Object total}) => '${done} / ${total}',
+			'teachings.batchOffline' => 'ऑफ़लाइन',
+			'teachings.batchBusy' => 'एक और डाउनलोड चल रहा है',
 			'teachings.batchRemoveTitle' => 'इन संदेशों को फ़ोन से हटाएँ?',
 			'teachings.batchRemoveText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'यह बिना नेटवर्क नहीं सुना जा सकेगा। तुम इसे फिर से डाउनलोड कर सकते हो।', other: 'ये ${n} संदेश बिना नेटवर्क नहीं सुने जा सकेंगे। तुम इन्हें फिर से डाउनलोड कर सकते हो।', ), 
 			'teachings.sizeMb' => ({required Object n}) => '${n} MB',
@@ -7552,6 +8418,7 @@ extension on TranslationsHi {
 			'meditation.kept' => 'मनन सहेजा गया',
 			'meditation.undone' => 'तुम्हारी रिपोर्ट से हटाया गया',
 			'meditation.empty' => 'तुम्हारे मनन यहाँ दिखेंगे।',
+			'meditation.openInBible' => 'बाइबल में खोलो',
 			'memorize.title' => 'कंठस्थ करना',
 			'memorize.subtitle' => 'वचन को अपने हृदय में रखो',
 			'memorize.toReview' => 'दोहराने को',
@@ -7678,6 +8545,420 @@ extension on TranslationsHi {
 			'souls.prayerTitle' => 'एक आत्मा के लिए प्रार्थना करो',
 			'souls.prayerBody' => 'आज के व्यक्ति के लिए प्रार्थना करने को कुछ समय निकालो।',
 			'souls.prayerChannel' => 'आत्माओं के लिए प्रार्थना',
+			'finances.reminderTitle' => 'तुम्हारा वित्तीय हिसाब',
+			'finances.reminderBody' => 'महीना ख़त्म हो रहा है: परमेश्वर के सामने अपना हिसाब देखने के लिए दो मिनट निकालो।',
+			'finances.reminderChannel' => 'महीने का वित्तीय हिसाब',
+			'finances.title' => 'मेरे वित्त',
+			'finances.moreSubtitle' => 'दशमांश, बजट, बचत और कर्ज़',
+			'finances.stepOf' => ({required Object n, required Object total}) => 'चरण ${n} / ${total}',
+			'finances.next' => 'आगे',
+			'finances.commit' => 'मैं प्रतिबद्ध हूँ',
+			'finances.committed' => 'तुम्हारी प्रतिबद्धताएँ सहेज ली गईं। परमेश्वर तुम्हें दृढ़ करे!',
+			'finances.stepGive' => 'परमेश्वर को देना',
+			'finances.giveIntro' => 'अपनी सारी आय में से जो परमेश्वर का है, वह उसे लौटाता हूँ।',
+			'finances.tithe' => 'मैं दशमांश देता हूँ',
+			'finances.titheHint' => 'मेरी सारी आय का 10%',
+			'finances.offering' => 'मैं भेंट भी देता हूँ',
+			'finances.offeringHint' => 'दशमांश के अलावा, जैसा परमेश्वर मन में डाले',
+			'finances.verseGive' => '“सारे दशमांश भण्डार में ले आओ… और इस बात में मुझे परखो, सेनाओं के यहोवा का यही वचन है।”',
+			'finances.verseGiveRef' => 'मलाकी 3:10',
+			'finances.stepSave' => 'बचत',
+			'finances.saveIntro' => 'मैं हर आय का एक हिस्सा अलग रखता हूँ।',
+			'finances.hasSavings' => 'मेरे पास पहले से बचत है',
+			'finances.savingsStart' => 'आज तक बचाई गई राशि',
+			'finances.savingsTarget' => 'बचाने के लिए आय का हिस्सा',
+			'finances.noTarget' => 'अभी नहीं',
+			'finances.verseSave' => '“बुद्धिमान के घर में उत्तम धन और तेल पाए जाते हैं, परन्तु मूर्ख उनको उड़ा डालता है।”',
+			'finances.verseSaveRef' => 'नीतिवचन 21:20',
+			'finances.stepDebts' => 'कर्ज़',
+			'finances.debtsIntro' => 'मैं अपने कर्ज़ों से निकलता हूँ, एक के बाद एक, सबसे छोटा पहले।',
+			'finances.inDebt' => 'अभी मुझ पर कर्ज़ है',
+			'finances.verseDebts' => '“आपस के प्रेम को छोड़ और किसी बात में किसी के कर्ज़दार न हो।”',
+			'finances.verseDebtsRef' => 'रोमियों 13:8',
+			'finances.stepBudget' => 'बजट और मुद्रा',
+			'finances.budgetIntro' => 'हर महीने मैं योजना बनाता हूँ कि क्या खर्च करूँगा, लिफ़ाफ़े के हिसाब से।',
+			'finances.budget' => 'मैं हर महीने बजट रखता हूँ',
+			'finances.currency' => 'मुद्रा',
+			'finances.currencyHint' => 'पहली राशियाँ दर्ज होने के बाद यह बदली नहीं जा सकेगी।',
+			'finances.invalidAmount' => 'सही राशि लिखो।',
+			'finances.envelopes.housing' => 'घर',
+			'finances.envelopes.food' => 'भोजन',
+			'finances.envelopes.transport' => 'यातायात',
+			'finances.envelopes.health' => 'स्वास्थ्य',
+			'finances.envelopes.family' => 'परिवार',
+			'finances.envelopes.education' => 'शिक्षा',
+			'finances.envelopes.other' => 'अन्य',
+			'finances.envelopes.utilities' => 'बिल',
+			'finances.envelopes.leisure' => 'घूमना-फिरना',
+			'finances.percent' => ({required Object n}) => '${n}%',
+			'finances.income' => 'आय',
+			'finances.titheDue' => 'इस महीने बकाया दशमांश',
+			'finances.titheAhead' => 'दशमांश: पहले से दिया',
+			'finances.titheGiven' => 'दिया गया दशमांश',
+			'finances.offeringGiven' => 'भेंट',
+			'finances.faithful' => 'दशमांश में विश्वासयोग्य',
+			'finances.left' => ({required Object amount}) => '${amount} बाकी',
+			'finances.over' => ({required Object amount}) => '${amount} से ज़्यादा',
+			'finances.plannedTitle' => ({required Object name}) => '“${name}” के लिए तय',
+			'finances.plannedLabel' => 'इस महीने तय राशि',
+			'finances.addEnvelope' => 'लिफ़ाफ़ा जोड़ो',
+			'finances.envelopeName' => 'लिफ़ाफ़े का नाम',
+			'finances.savingsTitle' => 'बचत',
+			'finances.savedThisMonth' => ({required Object percent}) => 'इस महीने तुम्हारी आय का ${percent}',
+			'finances.savingsGoal' => ({required Object percent}) => 'लक्ष्य: ${percent}',
+			'finances.savingsBalance' => 'कुल बचत',
+			'finances.entriesTitle' => 'लेन-देन',
+			'finances.noEntries' => 'इस महीने कोई लेन-देन नहीं। आय, दशमांश या खर्च दर्ज करने के लिए + छुओ।',
+			'finances.addEntry' => 'लेन-देन दर्ज करो',
+			'finances.editEntry' => 'लेन-देन बदलो',
+			'finances.amount' => 'राशि',
+			'finances.day' => 'दिन',
+			'finances.envelope' => 'लिफ़ाफ़ा',
+			'finances.note' => 'नोट (वैकल्पिक)',
+			'finances.deleteEntry' => 'हटाओ',
+			'finances.deleteConfirm' => 'यह लेन-देन हटाएँ?',
+			'finances.deleted' => 'लेन-देन हटाया गया',
+			'finances.added' => 'दर्ज हो गया!',
+			'finances.hide' => 'राशियाँ छिपाओ',
+			'finances.show' => 'राशियाँ दिखाओ',
+			'finances.lock' => ({required Object method}) => '${method} से लॉक करो',
+			'finances.lockedTitle' => 'तुम्हारे वित्त लॉक हैं',
+			'finances.unlock' => 'अनलॉक करो',
+			'finances.unlockReason' => 'अपने वित्त खोलो',
+			'finances.reminder' => 'महीने के अंत के हिसाब की याद',
+			'finances.commitments' => 'मेरी प्रतिबद्धताएँ',
+			'finances.previousMonth' => 'पिछला महीना',
+			'finances.nextMonth' => 'अगला महीना',
+			'finances.noEnvelope' => 'पहले एक लिफ़ाफ़ा जोड़ो।',
+			'finances.kinds.income' => 'आय',
+			'finances.kinds.tithe' => 'दशमांश',
+			'finances.kinds.offering' => 'भेंट',
+			'finances.kinds.expense' => 'खर्च',
+			'finances.kinds.saving' => 'बचत',
+			'finances.kinds.withdrawal' => 'निकासी',
+			'finances.debtsTitle' => 'कर्ज़',
+			'finances.debtsLeft' => 'चुकाना बाकी',
+			'finances.nextDebt' => ({required Object name}) => 'अगला चुकाना है: ${name}',
+			'finances.noDebts' => 'कोई कर्ज़ दर्ज नहीं। परमेश्वर तुम्हें मुक्त रखे!',
+			'finances.addDebt' => 'कर्ज़ जोड़ो',
+			'finances.editDebt' => 'कर्ज़ बदलो',
+			'finances.creditor' => 'किसका',
+			'finances.debtAmount' => 'उधार ली गई राशि',
+			'finances.startedOn' => 'कब से',
+			'finances.dueOn' => 'कब तक चुकाना है',
+			'finances.noDueOn' => 'कोई तारीख नहीं',
+			'finances.debtNote' => 'नोट (वैकल्पिक)',
+			'finances.deleteDebt' => 'कर्ज़ हटाओ',
+			'finances.deleteDebtConfirm' => 'यह कर्ज़ और इसकी किश्तें हटाएँ?',
+			'finances.debtSaved' => 'कर्ज़ सहेजा गया',
+			'finances.pay' => 'किश्त दर्ज करो',
+			'finances.payTitle' => ({required Object name}) => '${name} को किश्त',
+			'finances.payLabel' => 'चुकाई गई राशि',
+			'finances.paid' => ({required Object amount, required Object paid}) => '${amount} में से ${paid} चुकाए',
+			'finances.debtLeft' => ({required Object amount}) => '${amount} बाकी',
+			'finances.dueBy' => ({required Object date}) => '${date} से पहले',
+			'finances.closedDebts' => ({required Object n}) => 'चुकता (${n})',
+			'finances.debtClosed' => 'कर्ज़ चुकता! परमेश्वर की महिमा 🎉',
+			'finances.tooLarge' => 'यह बाकी राशि से ज़्यादा है।',
+			'finances.stepsTitle' => 'कर्ज़ से निकलने के 6 कदम',
+			'finances.stepsDone' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '6 में से ${n} कदम', other: '6 में से ${n} कदम', ), 
+			'finances.debtSteps.list' => 'अपने सारे कर्ज़ों की सूची बनाऊँ',
+			'finances.debtSteps.pray' => 'हर एक के लिए प्रार्थना करूँ',
+			'finances.debtSteps.repent' => 'जिसने मुझे वहाँ पहुँचाया उससे मन फिराऊँ',
+			'finances.debtSteps.means' => 'चुकाने के साधनों के लिए प्रार्थना करूँ',
+			'finances.debtSteps.plan' => 'किश्तों की योजना बनाऊँ',
+			'finances.debtSteps.repay' => 'एक के बाद एक कर्ज़ चुकाऊँ',
+			'finances.flowTitle' => 'आमद और खर्च',
+			'finances.flowIn' => 'आमद',
+			'finances.flowOut' => 'खर्च',
+			'finances.flowGiven' => 'परमेश्वर को दिया',
+			'finances.flowSpent' => 'खर्च किया',
+			'finances.flowSaved' => 'बचाकर रखा',
+			'finances.flowBalance' => 'इस महीने बाकी',
+			'finances.flowOver' => 'इस महीने आमद से ज़्यादा खर्च हुआ।',
+			'finances.flowPlanned' => ({required Object amount}) => '${amount} में से तय',
+			'finances.flowPlanHint' => 'तुम्हारी योजना अनुमान लगाती है, कुछ दर्ज नहीं करती: जो तुमने दिया, खर्च किया या बचाया, उसे दर्ज करने के लिए «इस महीने की मेरी योजना» की कोई पंक्ति छुओ।',
+			'finances.flowTrend' => 'पिछले कुछ महीने',
+			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: आमद ${incoming}, खर्च ${outgoing}',
+			'finances.titheDoneTitle' => 'पूरा दशमांश दे दिया!',
+			'finances.amen' => 'आमीन',
+			'finances.report.title' => ({required Object month}) => '${month} का लेखा',
+			'finances.report.textTitle' => ({required Object month}) => 'मेरा वित्तीय लेखा · ${month}',
+			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
+			'finances.report.given' => 'परमेश्वर को दिया',
+			'finances.report.faithful' => 'दशमांश में विश्वासयोग्य',
+			'finances.report.offering' => 'भेंट',
+			'finances.report.savings' => 'बचत',
+			'finances.report.debts' => 'कर्ज़',
+			'finances.report.budget' => 'बजट निभाया',
+			'finances.report.yes' => 'हाँ',
+			'finances.report.no' => 'नहीं',
+			'finances.report.noIncome' => 'कोई आमद नहीं',
+			'finances.report.noBudget' => 'कोई बजट नहीं',
+			'finances.report.savedYes' => ({required Object percent}) => 'हाँ (${percent})',
+			'finances.report.debtsDown' => 'घट रहा है',
+			'finances.report.debtsSame' => 'इस महीने कोई भुगतान नहीं',
+			'finances.report.noDebt' => 'कोई कर्ज़ नहीं',
+			'finances.report.income' => 'आमद',
+			'finances.report.tithe' => 'दशमांश',
+			'finances.report.saved' => 'बचाया',
+			'finances.report.withAmounts' => 'रकम शामिल करो',
+			'finances.report.withAmountsHint' => 'बंद होने पर केवल प्रतिशत और हाँ या नहीं साझा होते हैं।',
+			'finances.report.share' => 'साझा करो',
+			'finances.report.asImage' => 'चित्र के रूप में',
+			'finances.report.asText' => 'पाठ के रूप में',
+			'finances.report.brand' => 'CMFI Connect · मेरा पैसा',
+			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} चुकाया', other: '${n} चुकाए', ), 
+			'finances.seeReport' => 'महीने का लेखा देखो',
+			'finances.wisdom.title' => 'धन की बुद्धि',
+			'finances.wisdom.intro' => 'बाइबल और महान लेखकों से लिए गए, परखे हुए सिद्धांत, हमारे अपने शब्दों में: विश्वासयोग्यता से देने, बचत करने, कर्ज़ से निकलने और अच्छा प्रबंध करने के लिए।',
+			'finances.wisdom.today' => 'आज का सिद्धांत',
+			'finances.wisdom.todayLine' => ({required Object title}) => 'आज: ${title}',
+			'finances.wisdom.themes.all' => 'सब',
+			'finances.wisdom.themes.heart' => 'मन',
+			'finances.wisdom.themes.give' => 'देना',
+			'finances.wisdom.themes.save' => 'बचत',
+			'finances.wisdom.themes.spend' => 'खर्च',
+			'finances.wisdom.themes.debt' => 'कर्ज़',
+			'finances.wisdom.inspiredBy' => ({required Object author}) => '${author} से प्रेरित',
+			'finances.wisdom.inApp' => 'ऐप में',
+			'finances.wisdom.source' => 'पद: इंडियन रिवाइज्ड वर्जन (IRV), CC BY-SA 4.0',
+			'finances.wisdom.titles.0' => 'सब कुछ परमेश्वर का है',
+			'finances.wisdom.titles.1' => 'पहले परमेश्वर',
+			'finances.wisdom.titles.2' => 'आनन्द से दो',
+			'finances.wisdom.titles.3' => 'परमेश्वर के ठीक बाद बचाओ',
+			'finances.wisdom.titles.4' => 'अनपेक्षित के लिए एक सहारा',
+			'finances.wisdom.titles.5' => 'छोटी रकमें गिनती में आती हैं',
+			'finances.wisdom.titles.6' => 'हर सिक्के का एक काम',
+			'finances.wisdom.titles.7' => 'अपनी हैसियत से कम में जियो',
+			'finances.wisdom.titles.8' => 'कोई नया कर्ज़ नहीं',
+			'finances.wisdom.titles.9' => 'बर्फ़ का गोला',
+			'finances.wisdom.titles.10' => 'सन्तोष',
+			'finances.wisdom.titles.11' => 'कमाओ, बचाओ, दो',
+			'finances.wisdom.texts.0' => 'तुम अपने पैसे के मालिक नहीं, उसके भण्डारी हो। जो तुम कमाते हो वह परमेश्वर ने तुम्हें सौंपा है, और हर खर्च उसके नाम पर लिया गया एक निर्णय है। उसे सावधानी से सँभालना भी आराधना है।',
+			'finances.wisdom.texts.1' => 'जिस दिन आय आए, सबसे पहले दशमांश अलग करो, किराए से पहले, ख़रीदारी से पहले। जो हम पहले देते हैं वह दिखाता है कि हम किस पर भरोसा करते हैं; जो बचे हुए में से देते हैं वह अक्सर कम पड़ जाता है।',
+			'finances.wisdom.texts.2' => 'परमेश्वर रकम से ज़्यादा मन को देखता है। अमेरिकी उद्योगपति आर. जी. लेटर्नो अंत में अपनी आय का 90% देने लगे; वे कहा करते थे कि परमेश्वर का फावड़ा उनके फावड़े से बड़ा है। खुले मन से दो, जैसे बीज बोते हैं।',
+			'finances.wisdom.texts.3' => 'The Richest Man in Babylon का पहला रहस्य: जो कुछ तुम कमाते हो उसका एक भाग तुम्हारे पास रहना चाहिए। परमेश्वर के बाद, खर्च करने से पहले, हर आय का एक तय हिस्सा अलग रखो। जो बचता है वह खर्च होता है; जो अलग रखा जाता है वह बढ़ता है।',
+			'finances.wisdom.texts.4' => 'कोई ख़राबी, कोई बीमारी, कोई शोक: अनपेक्षित हमेशा आता है। थोड़ा-थोड़ा करके एक महीने का खर्च अलग रखो, फिर तीन महीनों का। इस सहारे के साथ अनपेक्षित कर्ज़ नहीं बनता।',
+			'finances.wisdom.texts.5' => 'बेंजामिन फ्रैंकलिन ने लिखा: “छोटे खर्चों से सावधान रहो; एक छोटा छेद बड़े जहाज़ को डुबो देता है।” रोज़ एक कप चाय, एक बेकार सदस्यता… और उलटे, हर हफ़्ते अलग रखी गई एक छोटी रकम। दोनों जुड़ते जाते हैं।',
+			'finances.wisdom.texts.6' => 'महीना शुरू होने से पहले हर सिक्के को एक काम दो: दशमांश, बचत, घर, भोजन… जब तक कुछ भी बिना ठिकाने के न रहे। बजट कोई क़ैद नहीं: यह शांत मन से पहले से लिया गया निर्णय है।',
+			'finances.wisdom.texts.7' => 'ज़्यादातर सम्पन्न लोग जितना सोचा जाता है उससे सादा जीते हैं: वे लम्बे समय तक कमाई से कम खर्च करते हैं, दिखावे की कोशिश किए बिना। अपना रहन-सहन दूसरों के हिसाब से नहीं, बल्कि जो तुम्हें मिला है उसके हिसाब से तय करो।',
+			'finances.wisdom.texts.8' => 'उधार लेनेवाला उधार देनेवाले के लिए काम करता है। शुरुआत इससे करो कि कोई नया कर्ज़ न जोड़ो: न नया लोन, न बाद में चुकाने वाली ख़रीदारी। गड्ढे से निकलने के लिए खोदते रहना ठीक नहीं।',
+			'finances.wisdom.texts.9' => 'अपने कर्ज़ों को सबसे छोटे से सबसे बड़े तक क्रम से रखो। सब पर न्यूनतम चुकाओ, और बाक़ी सब सबसे छोटे पर। जब वह चुक जाए, तो जो उसे देते थे वह अगले में जोड़ दो: बर्फ़ का गोला बड़ा होता जाता है, और हर जीत अगली का हौसला बढ़ाती है।',
+			'finances.wisdom.texts.10' => 'सन्तोष का अर्थ सब कुछ होना नहीं, बल्कि परमेश्वर आज जो देता है उसमें शान्ति पाना है। जेरेमायाह बरोज़ ने इसे “दुर्लभ रत्न” कहा: यह सुख का वादा करने वाली ख़रीदारी से छुड़ाता है और सुख चुराने वाले कर्ज़ से बचाता है।',
+			'finances.wisdom.texts.11' => 'जॉन वेस्ली ने पैसे के उपयोग को तीन नियमों में बताया: ईमानदारी से जितना कमा सको कमाओ; बिना बर्बादी के जितना बचा सको बचाओ; जितना दे सको दो। मेहनत से किया गया काम बाक़ी दोनों को पोषण देता है।',
+			'finances.wisdom.practices.0' => 'हर लेन-देन लिखो: यह भण्डारी के रूप में तुम्हारा लेखा है।',
+			'finances.wisdom.practices.1' => 'जैसे ही कोई आय लिखी जाती है, बकाया दशमांश दिखता है: उसे सबसे पहले दो।',
+			'finances.wisdom.practices.2' => 'अपनी भेंटें भी लिखो: वे तुम्हारे महीने के लेखे में गिनी जाती हैं।',
+			'finances.wisdom.practices.3' => '“मेरी प्रतिबद्धताएँ” में अपना बचत लक्ष्य तय करो, और हर अलग रखी रकम को “बचत” के रूप में लिखो।',
+			'finances.wisdom.practices.4' => 'इस सहारे को अपनी पहली बचत बनाओ, और इसे केवल सच्ची आपात स्थिति में छुओ (“निकासी”)।',
+			'finances.wisdom.practices.5' => '“आमद और खर्च” में “खर्च किया” देखो: छोटी पंक्तियाँ ही बड़ी रकम बनाती हैं।',
+			'finances.wisdom.practices.6' => 'महीने की शुरुआत में हर लिफ़ाफ़े को एक रकम दो; अगला महीना उन्हें फिर से ले लेता है।',
+			'finances.wisdom.practices.7' => '“इस महीने बाकी” को शून्य से ऊपर रखो।',
+			'finances.wisdom.practices.8' => '“कर्ज़” में 6 कदमों में से पहला चिह्नित करो: “अपने सारे कर्ज़ों की सूची बनाऊँ”।',
+			'finances.wisdom.practices.9' => '“कर्ज़” में सबसे छोटा पहले आता है: अपनी हर अदायगी लिखो।',
+			'finances.wisdom.practices.10' => 'किसी ऐसी ख़रीदारी से पहले जो किसी लिफ़ाफ़े में नहीं है, एक दिन रुको और प्रार्थना करो।',
+			'finances.wisdom.practices.11' => 'हर महीने अपना लेखा खोलो: देना, बचाना और खर्च करना एक ही पन्ने पर हैं।',
+			'finances.wisdom.verses.0' => '“पृथ्वी और जो कुछ उसमें है यहोवा ही का है; जगत और उसमें निवास करनेवाले भी।”',
+			'finances.wisdom.verses.1' => '“अपनी सम्पत्ति के द्वारा और अपनी भूमि की सारी पहली उपज देकर यहोवा की प्रतिष्ठा करना…”',
+			'finances.wisdom.verses.2' => '“हर एक जन जैसा मन में ठाने वैसा ही दान करे; न कुढ़-कुढ़ के, और न दबाव से, क्योंकि परमेश्वर हर्ष से देनेवाले से प्रेम रखता है।”',
+			'finances.wisdom.verses.3' => '“बुद्धिमान के घर में उत्तम धन और तेल पाए जाते हैं, परन्तु मूर्ख उनको उड़ा डालता है।”',
+			'finances.wisdom.verses.4' => '“चींटियाँ निर्बल जाति तो हैं, परन्तु धूपकाल में अपनी भोजनवस्तु बटोरती हैं…”',
+			'finances.wisdom.verses.5' => '“धोखे से कमाया धन जल्दी घटता है, परन्तु जो अपने परिश्रम से बटोरता, उसकी बढ़ती होती है।”',
+			'finances.wisdom.verses.6' => '“तुम में से कौन है कि गढ़ बनाना चाहता हो, और पहले बैठकर खर्च न जोड़े, कि पूरा करने की सामर्थ्य मेरे पास है कि नहीं?”',
+			'finances.wisdom.verses.7' => '“और उसने उनसे कहा, “सावधान रहो, और हर प्रकार के लोभ से अपने आपको बचाए रखो; क्योंकि किसी का जीवन उसकी सम्पत्ति की बहुतायत से नहीं होता।”',
+			'finances.wisdom.verses.8' => '“धनी, निर्धन लोगों पर प्रभुता करता है, और उधार लेनेवाला उधार देनेवाले का दास होता है।”',
+			'finances.wisdom.verses.9' => '“दुष्ट ऋण लेता है, और भरता नहीं परन्तु धर्मी अनुग्रह करके दान देता है…”',
+			'finances.wisdom.verses.10' => '“पर सन्तोष सहित भक्ति बड़ी लाभ है।”',
+			'finances.wisdom.verses.11' => '“जो काम में ढिलाई करता है, वह निर्धन हो जाता है, परन्तु कामकाजी लोग अपने हाथों के द्वारा धनी होते हैं।”',
+			'finances.wisdom.refs.0' => 'भजन संहिता 24:1',
+			'finances.wisdom.refs.1' => 'नीतिवचन 3:9',
+			'finances.wisdom.refs.2' => '2 कुरिन्थियों 9:7',
+			'finances.wisdom.refs.3' => 'नीतिवचन 21:20',
+			'finances.wisdom.refs.4' => 'नीतिवचन 30:25',
+			'finances.wisdom.refs.5' => 'नीतिवचन 13:11',
+			'finances.wisdom.refs.6' => 'लूका 14:28',
+			'finances.wisdom.refs.7' => 'लूका 12:15',
+			'finances.wisdom.refs.8' => 'नीतिवचन 22:7',
+			'finances.wisdom.refs.9' => 'भजन संहिता 37:21',
+			'finances.wisdom.refs.10' => '1 तीमुथियुस 6:6',
+			'finances.wisdom.refs.11' => 'नीतिवचन 10:4',
+			'finances.categories.housing' => 'आवास',
+			'finances.categories.food' => 'भोजन',
+			'finances.categories.transport' => 'यातायात',
+			'finances.categories.utilities' => 'बिल',
+			'finances.categories.health' => 'स्वास्थ्य',
+			'finances.categories.education' => 'शिक्षा और बच्चे',
+			'finances.categories.family' => 'परिवार और सहायता',
+			'finances.categories.clothing' => 'कपड़े',
+			'finances.categories.leisure' => 'घूमना और मनोरंजन',
+			'finances.categories.other' => 'अन्य',
+			'finances.plan.title' => 'इस महीने की मेरी योजना',
+			'finances.plan.noIncome' => 'अपनी आय लिखो: तुम्हारी योजना अपने आप भर जाती है।',
+			'finances.plan.fixed' => 'तय',
+			'finances.plan.toGive' => ({required Object amount}) => 'देना है: ${amount}',
+			'finances.plan.given' => 'दे दिया',
+			'finances.plan.carried' => ({required Object amount}) => 'जिसमें ${amount} पिछला बकाया',
+			'finances.plan.toSave' => ({required Object amount}) => 'बचाना है: ${amount}',
+			'finances.plan.saved' => 'बचा लिया',
+			'finances.plan.choosePercent' => 'प्रतिशत चुनो',
+			'finances.plan.nothingPlanned' => 'इस महीने कुछ तय नहीं',
+			'finances.plan.paid' => 'चुका दिया',
+			_ => null,
+		} ?? switch (path) {
+			'finances.plan.unassigned' => 'बिना बाँटा',
+			'finances.plan.overIncome' => ({required Object amount}) => 'तुम अपनी आय से ${amount} ज़्यादा की योजना बना रहे हो।',
+			'finances.plan.advised' => 'सुझाई गई योजना',
+			'finances.plan.aboveBenchmark' => 'मानक से ऊपर',
+			'finances.plan.titheToGive' => 'इस महीने देना है',
+			'finances.plan.planned' => 'तय',
+			'finances.plan.spent' => 'ख़र्च',
+			'finances.plan.left' => 'बाक़ी',
+			'finances.plan.note' => ({required Object amount}) => '${amount} लिखो',
+			'finances.plan.noteAmount' => 'एक राशि लिखो',
+			'finances.plan.editEnvelope' => 'लिफ़ाफ़ा बदलो',
+			'finances.plan.changePercent' => 'प्रतिशत बदलो',
+			'finances.plan.changeMonth' => 'इस महीने की राशि बदलो',
+			'finances.plan.backToAuto' => 'अपने आप वाली राशि पर लौटो',
+			'finances.plan.adjustedHint' => 'राशि सिर्फ़ इस महीने के लिए बदली गई',
+			'finances.plan.autoHint' => ({required Object percent}) => 'तुम्हारी महीने की आय का ${percent}',
+			'finances.plan.fixedHint' => 'हर महीने तय राशि',
+			'finances.plan.manualHint' => 'हाथ से तय, महीने दर महीने',
+			'finances.plan.titheHint' => 'हमेशा तुम्हारी आय का दसवाँ भाग',
+			'finances.plan.offeringTitle' => 'तुम्हारी भेंट',
+			'finances.plan.savingTitle' => 'तुम्हारी बचत',
+			'finances.plan.percentLabel' => 'तुम्हारी आय का प्रतिशत',
+			'finances.plan.percentWorth' => ({required Object amount}) => 'यानी इस महीने ${amount}',
+			'finances.plan.percentFromGoal' => 'रिपोर्ट के «भेंट» लक्ष्य के अनुसार सुझाया गया',
+			'finances.plan.percentInvalid' => '0 से 100 के बीच।',
+			'finances.plan.percentSaved' => 'प्रतिशत सहेजा गया',
+			'finances.plan.monthSaved' => 'महीने की राशि सहेजी गई',
+			'finances.envelopeForm.menu' => ({required Object name}) => '“${name}” के विकल्प',
+			'finances.envelopeForm.edit' => 'बदलो',
+			'finances.envelopeForm.remove' => 'हटाओ',
+			'finances.envelopeForm.addTitle' => 'नया लिफ़ाफ़ा',
+			'finances.envelopeForm.editTitle' => 'लिफ़ाफ़ा बदलो',
+			'finances.envelopeForm.nameRequired' => 'लिफ़ाफ़े को एक नाम दो।',
+			'finances.envelopeForm.category' => 'श्रेणी',
+			'finances.envelopeForm.suggested' => 'नाम के अनुसार सुझाई गई',
+			'finances.envelopeForm.share' => 'हर महीने तय',
+			'finances.envelopeForm.sharePercent' => 'आय का %',
+			'finances.envelopeForm.shareFixed' => 'तय राशि',
+			'finances.envelopeForm.shareManual' => 'हाथ से',
+			'finances.envelopeForm.percentInvalid' => '1 से 100 के बीच।',
+			'finances.envelopeForm.amountLabel' => 'हर महीने की राशि',
+			'finances.envelopeForm.manualHint' => 'तय राशि तुम ख़ुद लिखते हो, महीने दर महीने।',
+			'finances.envelopeForm.noIncomeWorth' => 'राशि हर महीने तुम्हारी आय के अनुसार होगी।',
+			'finances.envelopeForm.archive' => 'लिफ़ाफ़ा हटाओ',
+			'finances.envelopeForm.archiveConfirm' => ({required Object name}) => '“${name}” को हटाएँ?',
+			'finances.envelopeForm.archiveText' => 'पहले से दर्ज ख़र्च अपने महीनों में बने रहेंगे। यह आगे नहीं दिखेगा।',
+			'finances.envelopeForm.archived' => 'लिफ़ाफ़ा हटाया गया',
+			'finances.envelopeForm.saved' => 'लिफ़ाफ़ा सहेजा गया',
+			'finances.envelopeForm.pastHint' => 'पिछले महीने वही रखते हैं जो उनमें तय था।',
+			'finances.advice.benchmarkMax' => ({required Object percent}) => 'मानक: तुम्हारी आय का अधिकतम ${percent}।',
+			'finances.advice.benchmarkRange' => ({required Object low, required Object high}) => 'मानक: तुम्हारी आय का ${low} से ${high}।',
+			'finances.advice.benchmarkWants' => ({required Object percent}) => 'मानक: तुम्हारी सभी चाहतों (घूमना, कपड़े) के लिए अधिकतम ${percent}।',
+			'finances.advice.benchmarkFood' => 'अक्सर आय का 10 से 15%; आय कम हो तो ज़्यादा।',
+			'finances.advice.sourceRamsey' => 'स्रोत: Ramsey Solutions।',
+			'finances.advice.sourceHousing' => 'स्रोत: Ramsey Solutions। 30% से ऊपर परिवार को “बोझ तले” कहा जाता है (HUD मानक, अमेरिका)।',
+			'finances.advice.sourceWants' => 'स्रोत: E. Warren और A. Warren Tyagi का 50/30/20 नियम, “All Your Worth” (2005)।',
+			'finances.advice.sourceFood' => 'आम मानक, कोई एक स्रोत नहीं।',
+			'finances.advice.disclaimer' => 'ये लेखकों के मानक हैं, ज़्यादातर उत्तरी अमेरिका के: इन्हें अपनी स्थिति के अनुसार ढालो।',
+			'finances.advice.give' => 'देना',
+			'finances.advice.save' => 'बचाना',
+			'finances.advice.live' => 'जीना',
+			'finances.advice.benchmark' => ({required Object percent}) => 'मानक ${percent}',
+			'finances.advice.needsWants' => ({required Object needs, required Object wants}) => 'जीने के लिए: ज़रूरतों के लिए ${needs}, चाहतों (घूमना, कपड़े) के लिए ${wants}।',
+			'finances.advice.rule503020' => '50/30/20 मानक: ज़रूरतों के लिए 50%, चाहतों के लिए 30%, बचत के लिए 20%।',
+			'finances.advice.rule101080' => '10 · 10 · 80 मानक: 10% दो, 10% बचाओ, 80% से जियो।',
+			'finances.advice.saveMore' => ({required Object percent}) => 'तुम ${percent} से कम बचाने की योजना बना रहे हो: एक छोटा कदम और भी मायने रखता है।',
+			'finances.advice.understand' => 'इन मानकों को समझो',
+			'finances.advice.offerTitle' => 'तुम्हारी आय के लिए सुझाई गई योजना?',
+			'finances.advice.offerText' => 'जाने-माने मानकों के अनुसार तुम्हारी आय तुम्हारे लिफ़ाफ़ों में बाँटी जाती है। लागू करने से पहले जो चाहो बदल लो।',
+			'finances.advice.offerSee' => 'सुझाई गई योजना देखो',
+			'finances.advice.offerLater' => 'बाद में',
+			'finances.advice.advisedIntro' => 'इस महीने की पूरी आय बाँटने का एक तरीका। जो चाहो बदलो, फिर लागू करो।',
+			'finances.advice.total' => 'कुल',
+			'finances.advice.over100' => ({required Object percent}) => 'कुल 100% से ज़्यादा है: ${percent} घटाओ।',
+			'finances.advice.apply' => 'लागू करो',
+			'finances.advice.applied' => 'योजना लागू हो गई',
+			'finances.advice.needIncome' => 'सुझाई गई योजना महीने की आय बाँटती है: पहले अपनी आय दर्ज करो।',
+			'finances.advice.noteIncome' => 'मेरी आय दर्ज करो',
+			'finances.advice.fixedKept' => ({required Object amount}) => 'तय राशि बनी रहेगी: ${amount}',
+			'finances.advice.percentFor' => ({required Object name}) => 'प्रतिशत: ${name}',
+			'finances.categoryWords.housing.0' => 'किराया',
+			'finances.categoryWords.housing.1' => 'मकान',
+			'finances.categoryWords.housing.2' => 'आवास',
+			'finances.categoryWords.housing.3' => 'घर',
+			'finances.categoryWords.food.0' => 'भोजन',
+			'finances.categoryWords.food.1' => 'खाना',
+			'finances.categoryWords.food.2' => 'राशन',
+			'finances.categoryWords.food.3' => 'किराना',
+			'finances.categoryWords.food.4' => 'बाज़ार',
+			'finances.categoryWords.food.5' => 'बाजार',
+			'finances.categoryWords.transport.0' => 'परिवहन',
+			'finances.categoryWords.transport.1' => 'यातायात',
+			'finances.categoryWords.transport.2' => 'टैक्सी',
+			'finances.categoryWords.transport.3' => 'पेट्रोल',
+			'finances.categoryWords.transport.4' => 'ईंधन',
+			'finances.categoryWords.transport.5' => 'गाड़ी',
+			'finances.categoryWords.utilities.0' => 'बिल',
+			'finances.categoryWords.utilities.1' => 'बिजली',
+			'finances.categoryWords.utilities.2' => 'पानी',
+			'finances.categoryWords.utilities.3' => 'फ़ोन',
+			'finances.categoryWords.utilities.4' => 'फोन',
+			'finances.categoryWords.utilities.5' => 'इंटरनेट',
+			'finances.categoryWords.utilities.6' => 'गैस',
+			'finances.categoryWords.utilities.7' => 'मोबाइल',
+			'finances.categoryWords.health.0' => 'स्वास्थ्य',
+			'finances.categoryWords.health.1' => 'दवा',
+			'finances.categoryWords.health.2' => 'अस्पताल',
+			'finances.categoryWords.health.3' => 'डॉक्टर',
+			'finances.categoryWords.health.4' => 'इलाज',
+			'finances.categoryWords.education.0' => 'स्कूल',
+			'finances.categoryWords.education.1' => 'शिक्षा',
+			'finances.categoryWords.education.2' => 'बच्चे',
+			'finances.categoryWords.education.3' => 'बच्चों',
+			'finances.categoryWords.education.4' => 'पढ़ाई',
+			'finances.categoryWords.education.5' => 'फीस',
+			'finances.categoryWords.education.6' => 'फ़ीस',
+			'finances.categoryWords.education.7' => 'किताब',
+			'finances.categoryWords.family.0' => 'परिवार',
+			'finances.categoryWords.family.1' => 'माता-पिता',
+			'finances.categoryWords.family.2' => 'रिश्तेदार',
+			'finances.categoryWords.clothing.0' => 'कपड़े',
+			'finances.categoryWords.clothing.1' => 'वस्त्र',
+			'finances.categoryWords.clothing.2' => 'जूते',
+			'finances.categoryWords.leisure.0' => 'घूमना',
+			'finances.categoryWords.leisure.1' => 'मनोरंजन',
+			'finances.categoryWords.leisure.2' => 'रेस्टोरेंट',
+			'finances.categoryWords.leisure.3' => 'सिनेमा',
+			'finances.categoryWords.leisure.4' => 'छुट्टी',
+			'finances.categoryWords.leisure.5' => 'यात्रा',
+			'finances.export.title' => 'PDF में निर्यात करो',
+			'finances.export.tileText' => 'सप्ताह, महीना या साल',
+			'finances.export.screenTitle' => 'मेरा लेखा-जोखा निर्यात करो',
+			'finances.export.week' => 'सप्ताह',
+			'finances.export.month' => 'महीना',
+			'finances.export.year' => 'साल',
+			'finances.export.previous' => 'पिछली अवधि',
+			'finances.export.next' => 'अगली अवधि',
+			'finances.export.amountsHint' => 'PDF में हमेशा तुम्हारी राशियाँ होती हैं: यह तुम्हारा दस्तावेज़ है।',
+			'finances.export.missing' => 'इस अवधि का एक महीना पढ़ा नहीं जा सका। नेटवर्क मिलने पर फिर कोशिश करो।',
+			'finances.export.empty' => 'इस अवधि में कोई लेन-देन नहीं।',
+			'finances.export.entriesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} लेन-देन', other: '${n} लेन-देन', ), 
+			'finances.export.doc.title' => 'वित्तीय लेखा-जोखा',
+			'finances.export.doc.summary' => 'सारांश',
+			'finances.export.doc.ztf' => 'ZTF पत्रक · वित्त',
+			'finances.export.doc.plan' => 'योजना बनाम असल',
+			'finances.export.doc.byEnvelope' => 'लिफ़ाफ़े के अनुसार खर्च',
+			'finances.export.doc.savingsDebts' => 'बचत और कर्ज़',
+			'finances.export.doc.debtsRepaid' => 'इस अवधि में चुकाया',
+			'finances.export.doc.byMonth' => 'महीना दर महीना',
+			'finances.export.doc.monthColumn' => 'महीना',
+			'finances.export.doc.total' => 'कुल',
+			'finances.export.doc.kind' => 'प्रकार',
+			'finances.export.doc.detail' => 'विवरण',
 			'fasts.title' => 'मेरे उपवास',
 			'fasts.intro' => 'परमेश्वर के लिए अलग हो जाओ: अपना उपवास और उसका कारण चुनो। हर पूरा दिन तुम्हारी रिपोर्ट में गिना जाता है।',
 			'fasts.moreSubtitle' => 'पूर्ण या आंशिक उपवास, हर दिन गिना जाता',
@@ -7863,6 +9144,29 @@ extension on TranslationsHi {
 			'me.nextStep' => ({required Object name}) => 'अगला: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} से फिर संपर्क करना है',
 			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} व्यक्ति', other: '${n} व्यक्ति', ), 
+			'invite.menuTitle' => 'दोस्तों को आमंत्रित करो',
+			'invite.menuSubtitle' => 'पहले हफ़्ते के बाद हर एक को 1 महीने का Premium',
+			'invite.renameWarning' => 'अगर तुम इसे बदलोगे, तो पहले भेजे गए निमंत्रण लिंक काम नहीं करेंगे।',
+			'invite.screen.title' => 'दोस्तों को आमंत्रित करो',
+			'invite.screen.discipleTitle' => 'एक शिष्य को आमंत्रित करो',
+			'invite.screen.headline' => 'अपने भाई-बहनों को लाओ',
+			'invite.screen.reward' => 'जैसे ही वह अपने पहले महीने में 7 रिपोर्ट भर ले, तुम्हें और उसे 1 महीने का Premium। साल में 12 महीने तक उपहार।',
+			'invite.screen.discipleHeadline' => 'एक नए शिष्य के साथ चलो',
+			'invite.screen.discipleText' => 'तुम्हारा भावी शिष्य इस लिंक से रजिस्टर करता है: वह तुम्हें शिष्य-निर्माता का अनुरोध भेजता है, जिसे तुम एक टैप में स्वीकार करते हो। उसके पहले हफ़्ते के बाद, दोनों को एक महीने का Premium।',
+			'invite.screen.toDisciple' => 'किसी के साथ चल रहे हो? अपना शिष्य-निर्माता लिंक भेजो',
+			'invite.screen.shareButton' => 'मेरा लिंक साझा करो',
+			'invite.screen.share' => ({required Object link}) => 'मैं तुम्हें CMFI Connect पर आमंत्रित करता हूँ, यह समुदाय का ऐप है जिसमें हर दिन परमेश्वर के साथ अपनी यात्रा लिखी जाती है। मेरे लिंक से रजिस्टर करो: ${link}',
+			'invite.screen.discipleShare' => ({required Object link}) => 'मैं तुम्हें CMFI Connect पर आमंत्रित करता हूँ ताकि परमेश्वर के साथ तुम्हारी यात्रा में तुम्हारे साथ चल सकूँ। इस लिंक से रजिस्टर करो और मुझे अपना शिष्य-निर्माता चुनो: ${link}',
+			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} व्यक्ति आमंत्रित', other: '${n} लोग आमंत्रित', ), 
+			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} ने अपना पहला हफ़्ता पूरा किया', other: '${n} ने अपना पहला हफ़्ता पूरा किया', ), 
+			'invite.screen.months' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'इस साल ${max} में से ${n} महीना मिला', other: 'इस साल ${max} में से ${n} महीने मिले', ), 
+			'invite.field.label' => 'तुम्हें किसने आमंत्रित किया?',
+			'invite.field.hint' => 'उनका उपनाम, जैसे paul.ngono',
+			'invite.field.found' => ({required Object name}) => '${name} ने आमंत्रित किया',
+			'invite.field.unknown' => 'उपनाम नहीं मिला',
+			'invite.field.disciple' => ({required Object name}) => '${name} मेरे शिष्य-निर्माता बनेंगे · वे मेरी रिपोर्ट देखेंगे',
+			'invite.field.request' => ({required Object name}) => '${name} को तुम्हारा अनुरोध मिलेगा।',
+			'invite.alreadyMember' => 'तुम्हारा खाता पहले से है: यह निमंत्रण नए सदस्यों के लिए है।',
 			'settings.analytics' => 'ऐप को बेहतर बनाने में मदद करो',
 			'settings.analyticsText' => 'उपयोग के आँकड़े, तुम्हारे नाम, नंबर या तुम्हारे लिखे बिना',
 			'settings.title' => 'सेटिंग्स',
@@ -8012,10 +9316,10 @@ extension on TranslationsHi {
 			'games.journey.stage' => ({required Object total, required Object n}) => '${total} में से पड़ाव ${n}',
 			'games.journey.places.0' => 'मिस्र',
 			'games.journey.places.1' => 'मिस्र से निकलना',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.2' => 'लाल समुद्र',
 			'games.journey.places.3' => 'एलीम',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.places.4' => 'रपीदीम',
 			'games.journey.places.5' => 'सीनै पर्वत',
 			'games.journey.places.6' => 'मिलापवाला तम्बू',

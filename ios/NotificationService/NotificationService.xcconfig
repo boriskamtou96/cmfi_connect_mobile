@@ -1,0 +1,6 @@
+// The version of the app (pubspec.yaml), which the extension must share.
+#include "../Flutter/Generated.xcconfig"
+
+// Plain Swift: not the bridging header of the app (set for the whole project
+// by flavorizr), which imports Flutter (see TodayWidget.xcconfig).
+SWIFT_OBJC_BRIDGING_HEADER =

@@ -9,20 +9,23 @@ part of 'bible_bookmark.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 /// The reading bookmark: one chapter where the member stopped ("MAT.5"), to
-/// come back to after browsing elsewhere. The same in every version; kept at
-/// sign-out, like the marks. Null: none placed (or an unreadable value).
+/// come back to after browsing elsewhere. The same in every version; kept on
+/// the account like the marks (one item, `current`). Null: none placed (or an
+/// unreadable value).
 
 @ProviderFor(BibleBookmark)
 final bibleBookmarkProvider = BibleBookmarkProvider._();
 
 /// The reading bookmark: one chapter where the member stopped ("MAT.5"), to
-/// come back to after browsing elsewhere. The same in every version; kept at
-/// sign-out, like the marks. Null: none placed (or an unreadable value).
+/// come back to after browsing elsewhere. The same in every version; kept on
+/// the account like the marks (one item, `current`). Null: none placed (or an
+/// unreadable value).
 final class BibleBookmarkProvider
     extends $NotifierProvider<BibleBookmark, BibleRef?> {
   /// The reading bookmark: one chapter where the member stopped ("MAT.5"), to
-  /// come back to after browsing elsewhere. The same in every version; kept at
-  /// sign-out, like the marks. Null: none placed (or an unreadable value).
+  /// come back to after browsing elsewhere. The same in every version; kept on
+  /// the account like the marks (one item, `current`). Null: none placed (or an
+  /// unreadable value).
   BibleBookmarkProvider._()
     : super(
         from: null,
@@ -50,11 +53,12 @@ final class BibleBookmarkProvider
   }
 }
 
-String _$bibleBookmarkHash() => r'04251ad8c1e0332f01cb5c085fe9a697d8f86837';
+String _$bibleBookmarkHash() => r'0b654c8fa5ed638beeadcfedb20541d5ce200f27';
 
 /// The reading bookmark: one chapter where the member stopped ("MAT.5"), to
-/// come back to after browsing elsewhere. The same in every version; kept at
-/// sign-out, like the marks. Null: none placed (or an unreadable value).
+/// come back to after browsing elsewhere. The same in every version; kept on
+/// the account like the marks (one item, `current`). Null: none placed (or an
+/// unreadable value).
 
 abstract class _$BibleBookmark extends $Notifier<BibleRef?> {
   BibleRef? build();

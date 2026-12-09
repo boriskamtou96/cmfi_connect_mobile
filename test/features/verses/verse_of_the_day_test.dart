@@ -3,22 +3,39 @@ import 'dart:io';
 
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/core/services/current_day.dart';
+import 'package:cmfi_connect/src/core/services/verse_images.dart';
 import 'package:cmfi_connect/src/core/theme/app_icons.dart';
 import 'package:cmfi_connect/src/core/widgets/verse_share/verse_share_background.dart';
 import 'package:cmfi_connect/src/core/widgets/verse_share/verse_share_style.dart';
 import 'package:cmfi_connect/src/features/home/presentation/home_screen.dart';
 import 'package:cmfi_connect/src/features/verses/application/verse_of_the_day.dart';
 import 'package:cmfi_connect/src/features/verses/domain/verse.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
+import '../../helpers/fakes.dart';
 import '../../helpers/pump_app.dart';
 
 /// A 1 × 1 PNG, as a photo of the member.
 final _png = base64Decode(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
 );
+
+/// « Partager l'image », then the wait for the image shared: drawn by the
+/// engine in real time (longer while the whole suite runs).
+Future<void> shareImage(WidgetTester tester, TestApp app) async {
+  // the sheet scrolls: the button may be under its bottom
+  await tester.ensureVisible(find.text("Partager l'image"));
+  await tester.pumpAndSettle();
+  await tester.runAsync(() async {
+    await tester.tap(find.text("Partager l'image"));
+    for (var i = 0; i < 100 && app.share.files.isEmpty; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    }
+  });
+  await tester.pumpAndSettle();
+}
 
 void main() {
   setUpAll(initializeDateFormatting);
@@ -147,7 +164,11 @@ void main() {
     // the last line invites to get the app
     expect(
       app.share.texts.single,
-      endsWith("Télécharge l'app CMFI Connect : https://cmfi-connect.com"),
+      endsWith(
+        'Verset du jour sur CMFI Connect\n'
+        'Android : https://play.google.com/store/apps/details?id=com.cmficonnect.app\n'
+        'iPhone : https://apps.apple.com/app/id6826900337',
+      ),
     );
     // shared: the sheet closes by itself
     expect(find.text('Partager le texte'), findsNothing);
@@ -159,16 +180,111 @@ void main() {
     await tester.tap(find.byTooltip('Partager le verset'));
     await tester.pumpAndSettle();
 
-    await tester.runAsync(() async {
-      await tester.tap(find.text("Partager l'image"));
-      await Future<void>.delayed(const Duration(seconds: 1));
-    });
-    await tester.pumpAndSettle();
+    await shareImage(tester, app);
 
     final caption = app.share.captions.single!;
     // the verse opens in the Bible of the app (or the site offers the stores)
     expect(caption, contains('https://cmfi-connect.com/open?to=bible/'));
-    expect(caption, endsWith('https://cmfi-connect.com'));
+    expect(
+      caption,
+      endsWith('iPhone : https://apps.apple.com/app/id6826900337'),
+    );
+  });
+
+  testWidgets("a picture of YouVersion, shared as it is, with the verse's "
+      'link', (tester) async {
+    final images = FakeVerseImages();
+    final app = await pumpApp(
+      tester,
+      token: 't',
+      overrides: [verseImagesProvider.overrideWithValue(images)],
+    );
+    await scrollTo(tester, find.byTooltip('Partager le verset'));
+    await tester.tap(find.byTooltip('Partager le verset'));
+    await tester.pumpAndSettle();
+
+    // the pictures of the verse of the day, in the language of the app
+    expect(find.text('Images YouVersion'), findsOneWidget);
+    expect(
+      images.asked.single,
+      matches(RegExp(r'^[1-3A-Z]{3}\.\d+\.\d+.* fr$')),
+    );
+    await tester.tap(find.bySemanticsLabel('Image YouVersion 2'));
+    await tester.pumpAndSettle();
+    expect(find.text('© YouVersion'), findsOneWidget);
+
+    await shareImage(tester, app);
+
+    final file = app.share.files.single;
+    expect(file.mimeType, 'image/jpeg');
+    expect(file.name, endsWith('.jpg'));
+    expect(utf8.decode(file.bytes), 'image-2');
+    expect(
+      app.share.captions.single,
+      contains('https://cmfi-connect.com/open?to=bible/'),
+    );
+  });
+
+  testWidgets('a background chosen after a picture: the card again', (
+    tester,
+  ) async {
+    final app = await pumpApp(
+      tester,
+      token: 't',
+      overrides: [verseImagesProvider.overrideWithValue(FakeVerseImages())],
+    );
+    await scrollTo(tester, find.byTooltip('Partager le verset'));
+    await tester.tap(find.byTooltip('Partager le verset'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.bySemanticsLabel('Image YouVersion 1'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Couleur 1'));
+    await tester.pumpAndSettle();
+    expect(find.text('© YouVersion'), findsNothing);
+
+    await shareImage(tester, app);
+    expect(app.share.files.single.mimeType, 'image/png');
+  });
+
+  testWidgets('with the pictures of YouVersion, the sheet still closes', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      token: 't',
+      overrides: [verseImagesProvider.overrideWithValue(FakeVerseImages())],
+    );
+    // an iPhone: the status bar and the home indicator
+    tester.view.padding = const FakeViewPadding(top: 59 * 3, bottom: 34 * 3);
+    tester.view.viewPadding = const FakeViewPadding(
+      top: 59 * 3,
+      bottom: 34 * 3,
+    );
+    addTearDown(tester.view.resetPadding);
+    addTearDown(tester.view.resetViewPadding);
+    await scrollTo(tester, find.byTooltip('Partager le verset'));
+    await tester.tap(find.byTooltip('Partager le verset'));
+    await tester.pumpAndSettle();
+    expect(find.text('Images YouVersion'), findsOneWidget);
+
+    // the taller sheet leaves the page above it, under the status bar
+    final sheet = tester.getRect(find.byType(BottomSheet));
+    expect(sheet.top, greaterThan(59 + 24));
+    // a tap above it closes it
+    await tester.tapAt(Offset(sheet.center.dx, sheet.top - 12));
+    await tester.pumpAndSettle();
+    expect(find.text('Images YouVersion'), findsNothing);
+  });
+
+  testWidgets('without the key of the platform, no picture is offered', (
+    tester,
+  ) async {
+    await pumpApp(tester, token: 't');
+    await scrollTo(tester, find.byTooltip('Partager le verset'));
+    await tester.tap(find.byTooltip('Partager le verset'));
+    await tester.pumpAndSettle();
+    expect(find.text('Images YouVersion'), findsNothing);
   });
 
   testWidgets('the next day, the verse changes without restarting the app', (

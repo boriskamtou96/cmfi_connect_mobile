@@ -504,7 +504,7 @@ void main() {
         allOf(
           startsWith('1. A Toi la gloire'),
           contains('/open?to=hymns/'),
-          endsWith('https://cmfi-connect.com'),
+          endsWith('iPhone : https://apps.apple.com/app/id6826900337'),
         ),
       );
       expect(find.byType(LyricsCard), findsNothing);

@@ -38,6 +38,10 @@ abstract class Authority with _$Authority {
     /// A disciple maker found by pseudo sees the user's regularity (days
     /// filled in, streak, % of goals; never the reports), unless turned off.
     @Default(true) bool sharesRegularity,
+
+    /// The month's balance of Mes finances (percents and yes or no, never an
+    /// amount), off until the user turns it on.
+    @Default(false) bool sharesFinances,
   }) = _Authority;
 
   const Authority._();

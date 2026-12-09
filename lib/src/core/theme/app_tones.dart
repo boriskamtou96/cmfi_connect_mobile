@@ -38,11 +38,14 @@ class AppTones extends ThemeExtension<AppTones> {
     required this.prayer,
     required this.events,
     required this.bible,
+    required this.finances,
     required this.personal,
     required this.personalSoft,
     required this.missing,
     required this.missingDash,
     required this.disabled,
+    required this.caution,
+    required this.cautionSoft,
   });
 
   static const light = AppTones(
@@ -73,11 +76,19 @@ class AppTones extends ThemeExtension<AppTones> {
       soft: Color(0xFFF8E6E8),
       onSoft: Color(0xFF8A2534),
     ),
+    // a field green (Mes finances), warmer than the teal of the hymns
+    finances: ModuleTone(
+      color: Color(0xFF4E7A1E),
+      soft: Color(0xFFEAF2DC),
+      onSoft: Color(0xFF43691A),
+    ),
     personal: Color(0xFF8A5A0F),
     personalSoft: Color(0xFFFBF1DC),
     missing: Color(0xFFA0562A),
     missingDash: Color(0xFFC69A7C),
     disabled: Color(0xFFA3AEBB),
+    caution: Color(0xFF9A6700),
+    cautionSoft: Color(0xFFFFF3D6),
   );
 
   // Same hues, dimmed backgrounds and lighter inks: nothing glows on a dark screen
@@ -107,11 +118,18 @@ class AppTones extends ThemeExtension<AppTones> {
       soft: Color(0xFF3B1D22),
       onSoft: Color(0xFFF2AEB7),
     ),
+    finances: ModuleTone(
+      color: Color(0xFF4E7A1E),
+      soft: Color(0xFF26321A),
+      onSoft: Color(0xFFC4DE9A),
+    ),
     personal: Color(0xFFE8C27E),
     personalSoft: Color(0xFF3A2C12),
     missing: Color(0xFFE3A27C),
     missingDash: Color(0xFF8A6450),
     disabled: Color(0xFF5E6A78),
+    caution: Color(0xFFF2C14E),
+    cautionSoft: Color(0xFF3B2F12),
   );
 
   final ModuleTone reports;
@@ -119,6 +137,7 @@ class AppTones extends ThemeExtension<AppTones> {
   final ModuleTone prayer;
   final ModuleTone events;
   final ModuleTone bible;
+  final ModuleTone finances;
 
   /// Personal items (vs standard ones): text / icons, and their background.
   final Color personal;
@@ -131,6 +150,11 @@ class AppTones extends ThemeExtension<AppTones> {
   /// Days still to come.
   final Color disabled;
 
+  /// Worth a look, without being an error (a budget benchmark passed): an
+  /// amber for the sign and its text, and their background.
+  final Color caution;
+  final Color cautionSoft;
+
   static AppTones of(BuildContext context) =>
       Theme.of(context).extension<AppTones>()!;
 
@@ -140,6 +164,7 @@ class AppTones extends ThemeExtension<AppTones> {
     AppModule.prayer => prayer,
     AppModule.events => events,
     AppModule.bible => bible,
+    AppModule.finances => finances,
   };
 
   @override
@@ -157,11 +182,14 @@ class AppTones extends ThemeExtension<AppTones> {
       prayer: ModuleTone.lerp(prayer, other.prayer, t),
       events: ModuleTone.lerp(events, other.events, t),
       bible: ModuleTone.lerp(bible, other.bible, t),
+      finances: ModuleTone.lerp(finances, other.finances, t),
       personal: mix(personal, other.personal),
       personalSoft: mix(personalSoft, other.personalSoft),
       missing: mix(missing, other.missing),
       missingDash: mix(missingDash, other.missingDash),
       disabled: mix(disabled, other.disabled),
+      caution: mix(caution, other.caution),
+      cautionSoft: mix(cautionSoft, other.cautionSoft),
     );
   }
 }

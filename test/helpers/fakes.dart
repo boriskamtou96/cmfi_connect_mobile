@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -18,6 +19,7 @@ import 'package:cmfi_connect/src/core/services/document_picking.dart';
 import 'package:cmfi_connect/src/core/services/game_sounds.dart';
 import 'package:cmfi_connect/src/core/services/home_widgets.dart';
 import 'package:cmfi_connect/src/core/services/image_picking.dart';
+import 'package:cmfi_connect/src/core/services/install_referrer.dart';
 import 'package:cmfi_connect/src/core/services/link_launcher.dart';
 import 'package:cmfi_connect/src/core/services/local_notifications.dart';
 import 'package:cmfi_connect/src/core/services/lock_screen_timer.dart';
@@ -32,6 +34,7 @@ import 'package:cmfi_connect/src/core/services/share_service.dart';
 import 'package:cmfi_connect/src/core/services/social_photo.dart';
 import 'package:cmfi_connect/src/core/services/social_sign_in.dart';
 import 'package:cmfi_connect/src/core/services/store_review.dart';
+import 'package:cmfi_connect/src/core/services/verse_images.dart';
 import 'package:cmfi_connect/src/core/services/voice_reader.dart';
 import 'package:cmfi_connect/src/core/session/account.dart';
 import 'package:cmfi_connect/src/core/storage/account_storage.dart';
@@ -44,6 +47,7 @@ import 'package:cmfi_connect/src/features/auth/infrastructure/login_response.dar
 import 'package:cmfi_connect/src/features/authorities/domain/authority.dart';
 import 'package:cmfi_connect/src/features/authorities/infrastructure/authorities_api.dart';
 import 'package:cmfi_connect/src/features/disciples/domain/disciple.dart';
+import 'package:cmfi_connect/src/features/disciples/domain/disciple_finances.dart';
 import 'package:cmfi_connect/src/features/disciples/domain/overdue.dart';
 import 'package:cmfi_connect/src/features/disciples/domain/received_report.dart';
 import 'package:cmfi_connect/src/features/disciples/infrastructure/disciples_api.dart';
@@ -54,6 +58,9 @@ import 'package:cmfi_connect/src/features/documents/infrastructure/documents_api
 import 'package:cmfi_connect/src/features/events/domain/event.dart';
 import 'package:cmfi_connect/src/features/events/domain/event_draft.dart';
 import 'package:cmfi_connect/src/features/events/infrastructure/events_api.dart';
+import 'package:cmfi_connect/src/features/finances/domain/finance.dart';
+import 'package:cmfi_connect/src/features/finances/infrastructure/finances_api.dart';
+import 'package:cmfi_connect/src/features/finances/infrastructure/finances_storage.dart';
 import 'package:cmfi_connect/src/features/games/domain/game.dart';
 import 'package:cmfi_connect/src/features/games/infrastructure/game_storage.dart';
 import 'package:cmfi_connect/src/features/games/infrastructure/games_api.dart';
@@ -62,6 +69,7 @@ import 'package:cmfi_connect/src/features/hymns/infrastructure/hymn_audio_files.
 import 'package:cmfi_connect/src/features/hymns/infrastructure/hymn_book_storage.dart';
 import 'package:cmfi_connect/src/features/hymns/infrastructure/hymns_api.dart';
 import 'package:cmfi_connect/src/features/members/domain/member.dart';
+import 'package:cmfi_connect/src/features/members/domain/referral_stats.dart';
 import 'package:cmfi_connect/src/features/members/infrastructure/members_api.dart';
 import 'package:cmfi_connect/src/features/ministry/domain/ministry_person.dart';
 import 'package:cmfi_connect/src/features/ministry/domain/nation.dart';
@@ -154,6 +162,15 @@ class FakeAuthApi implements AuthApi {
   final resets = <(String, String)>[];
   AppException? resetError;
 
+  /// The members an invitation can name: pseudo → first name.
+  final invitations = <String, String>{'paul': 'Paul'};
+
+  /// Who invited, as sent with the last sign-up (phone or Google/Apple).
+  ({String? invitedBy, bool asDisciple})? registeredInvite;
+
+  @override
+  Future<String?> invitation(String username) async => invitations[username];
+
   @override
   Future<void> register({
     required String firstName,
@@ -162,12 +179,15 @@ class FakeAuthApi implements AuthApi {
     required String password,
     required String username,
     String? email,
+    String? invitedBy,
+    bool asDisciple = false,
   }) async {
     if (registerError case final error?) {
       throw error;
     }
     registered.add(phoneNumber);
     registeredUsername = username;
+    registeredInvite = (invitedBy: invitedBy, asDisciple: asDisciple);
   }
 
   @override
@@ -237,10 +257,13 @@ class FakeAuthApi implements AuthApi {
     required String firstName,
     required String lastName,
     required String phoneNumber,
+    String? invitedBy,
+    bool asDisciple = false,
   }) async {
     if (takenPhones.contains(phoneNumber)) {
       throw const ApiException(status: 409, code: 'PHONE_TAKEN', message: '');
     }
+    registeredInvite = (invitedBy: invitedBy, asDisciple: asDisciple);
     socialAccounts.add(firebaseToken);
     socialRegistered.add((firebaseToken, phoneNumber));
     return _social(phoneNumber);
@@ -398,6 +421,16 @@ class FakeAuthoritiesApi implements AuthoritiesApi {
 
   /// The sharing turned on or off, by authority.
   final sharing = <int, bool>{};
+
+  /// The finance balance shared or not, by authority.
+  final financeSharing = <int, bool>{};
+
+  @override
+  Future<Authority> setFinanceSharing(int id, {required bool shares}) async {
+    financeSharing[id] = shares;
+    final at = authorities.indexWhere((authority) => authority.id == id);
+    return authorities[at] = authorities[at].copyWith(sharesFinances: shares);
+  }
 
   @override
   Future<Authority> setSharing(int id, {required bool shares}) async {
@@ -1236,6 +1269,12 @@ class FakeMembersApi implements MembersApi {
   @override
   Future<Account> me() async => account;
 
+  /// What the invitations gave (« Inviter des amis »).
+  ReferralStats referralStats = ReferralStats.none;
+
+  @override
+  Future<ReferralStats> referrals() async => referralStats;
+
   /// The password [deleteAccount] accepts; the passwords it was given.
   String password = 'Secret123';
   final deletions = <String>[];
@@ -1818,6 +1857,42 @@ class FakeMediaImages implements MediaImages {
 
   @override
   ImageProvider of(String url) => MemoryImage(images[url] ?? _pixel);
+}
+
+/// YouVersion's pictures of verses: two for any passage (a 1 × 1 PNG to
+/// look at; their id as the bytes shared), the passages asked kept
+/// (« JHN.3.16-17 fr »).
+class FakeVerseImages implements VerseImages {
+  final asked = <String>[];
+
+  @override
+  Future<List<VerseImage>> of(
+    String passage,
+    String language, {
+    int max = 12,
+  }) async {
+    asked.add('$passage $language');
+    return [
+      for (final n in [1, 2])
+        VerseImage(
+          id: 'image-$n',
+          url: 'https://cdn.youversion.com/images/base/$n',
+          attribution: '© YouVersion',
+        ),
+    ];
+  }
+
+  @override
+  ImageProvider thumbnail(VerseImage image) =>
+      MemoryImage(FakeMediaImages._pixel);
+
+  @override
+  ImageProvider preview(VerseImage image) =>
+      MemoryImage(FakeMediaImages._pixel);
+
+  @override
+  Future<Uint8List> bytes(VerseImage image) async =>
+      Uint8List.fromList(utf8.encode(image.id));
 }
 
 /// Records the entries added to the calendar.
@@ -2751,6 +2826,17 @@ class FakeDisciplesApi implements DisciplesApi {
     );
   }
 
+  /// The finance balance each disciple shares, by authority id (none: not
+  /// shared); the months asked.
+  final financesOf = <int, DiscipleFinances>{};
+  final financeMonths = <DateTime>[];
+
+  @override
+  Future<DiscipleFinances?> finances(int authorityId, DateTime month) async {
+    financeMonths.add(month);
+    return financesOf[authorityId];
+  }
+
   /// The reports of each disciple, by authority id; the ranges asked.
   final reportsOf = <int, DiscipleReports>{};
   final ranges = <({int id, DateTime from, DateTime to})>[];
@@ -2781,6 +2867,21 @@ class FakeDisciplesApi implements DisciplesApi {
 
 /// The links that open the app: [launchedWith] the one the app was opened
 /// with (given first, like app_links), [add] the next ones.
+/// What Google Play gives back at the first start ([referrer]), and how
+/// many times it was asked.
+class FakeInstallReferrer implements InstallReferrer {
+  FakeInstallReferrer([this.referrer]);
+
+  final String? referrer;
+  var reads = 0;
+
+  @override
+  Future<String?> read() async {
+    reads++;
+    return referrer;
+  }
+}
+
 class FakeIncomingLinks implements IncomingLinks {
   FakeIncomingLinks({Uri? launchedWith}) {
     if (launchedWith != null) {
@@ -3371,14 +3472,25 @@ class FakeTeachingsApi implements TeachingsApi {
     ),
   ];
 
+  /// How many lists were asked with `sort=latest`.
+  int latestAsked = 0;
+
+  /// Answers `sort=latest` like a server that knows it; false: like an
+  /// older one, which gives its own order.
+  bool sortsLatest = true;
+
   @override
   Future<TeachingsPage> list({
     TeachingQuery query = const TeachingQuery(),
     int page = 1,
     int size = 20,
+    bool latest = false,
   }) async {
     if (offline) {
       throw const NetworkException();
+    }
+    if (latest) {
+      latestAsked++;
     }
     final words = query.search
         .toLowerCase()
@@ -3405,6 +3517,12 @@ class FakeTeachingsApi implements TeachingsApi {
             ))
           teaching,
     ];
+    if (latest && sortsLatest) {
+      final epoch = DateTime.utc(1900);
+      kept.sort(
+        (a, b) => (b.publishedAt ?? epoch).compareTo(a.publishedAt ?? epoch),
+      );
+    }
     final start = (page - 1) * size;
     return (items: kept.skip(start).take(size).toList(), total: kept.length);
   }
@@ -4267,4 +4385,480 @@ class FakeAmbientPlayer implements AmbientPlayer {
 
   @override
   Future<void> dispose() async {}
+}
+
+/// The copy of Mes finances kept on the phone, by account.
+class FakeFinancesStorage implements FinancesStorage {
+  final saved = <int, String>{};
+
+  @override
+  Future<String?> read(int accountId) async => saved[accountId];
+
+  @override
+  Future<void> write(int accountId, String json) async =>
+      saved[accountId] = json;
+
+  @override
+  Future<void> clear() async => saved.clear();
+}
+
+/// Mes finances in memory, with a report computed the way the server does
+/// (tithe carried over, budget kept, debts going down), simplified.
+class FakeFinancesApi implements FinancesApi {
+  FinanceProfile? savedProfile;
+  final entries = <FinanceEntry>[];
+  final envelopeList = <FinanceEnvelope>[];
+  final archived = <int>{};
+
+  /// What is planned, by "2026-12" and envelope id. An envelope planned by
+  /// hand keeps it the months after; one with a share only that month.
+  final planned = <(String, int), int>{};
+  final debtList = <Debt>[];
+  var offline = false;
+
+  /// "saveProfile", "addEntry"…: each call that reached the server.
+  final calls = <String>[];
+  var starterEnvelopes = <StarterEnvelope>[];
+  var _lastId = 0;
+
+  /// An id no envelope, entry, debt or payment has yet: a test gives its
+  /// own to what it puts here.
+  int _newId() {
+    var id = _lastId;
+    for (final used in [
+      for (final envelope in envelopeList) envelope.id,
+      for (final entry in entries) entry.id ?? 0,
+      for (final debt in debtList) ...[
+        debt.id ?? 0,
+        for (final payment in debt.payments) payment.id ?? 0,
+      ],
+    ]) {
+      if (used > id) {
+        id = used;
+      }
+    }
+    return _lastId = id + 1;
+  }
+
+  /// The server's day: a share that changes leaves the months before it.
+  DateTime today = DateTime.now();
+
+  /// 'updateEnvelope': 2 makes the second call of that name fail, as a
+  /// server that breaks down midway.
+  final failAt = <String, int>{};
+
+  void _check(String call) {
+    if (offline) {
+      throw const NetworkException();
+    }
+    calls.add(call);
+    if (failAt[call] == calls.where((c) => c == call).length) {
+      throw const ApiException(
+        status: 500,
+        code: 'INTERNAL',
+        message: 'internal error',
+      );
+    }
+  }
+
+  static int _tenth(int amount) => (amount + 5) ~/ 10;
+
+  static double? _percent(int part, int whole) =>
+      whole == 0 ? null : (part * 1000 / whole).round() / 10;
+
+  @override
+  Future<FinanceProfile?> profile() async {
+    _check('profile');
+    return savedProfile;
+  }
+
+  @override
+  Future<FinanceProfile> saveProfile(
+    FinanceProfile profile, {
+    List<StarterEnvelope> starterEnvelopes = const [],
+  }) async {
+    _check('saveProfile');
+    final before = savedProfile;
+    if (before != null &&
+        before.currency != profile.currency &&
+        (entries.isNotEmpty || debtList.isNotEmpty)) {
+      throw const ApiException(
+        status: 409,
+        code: 'CURRENCY_LOCKED',
+        message: 'currency cannot change',
+      );
+    }
+    this.starterEnvelopes = [...starterEnvelopes];
+    if (envelopeList.isEmpty) {
+      for (final starter in starterEnvelopes) {
+        envelopeList.add(
+          FinanceEnvelope(
+            id: _newId(),
+            name: starter.name,
+            category: starter.category,
+            position: envelopeList.length + 1,
+          ),
+        );
+      }
+    }
+    final now = DateTime.utc(2026, 12, 7);
+    return savedProfile = profile.copyWith(
+      committedAt: before?.committedAt ?? now,
+      updatedAt: now,
+    );
+  }
+
+  int _incomeOf(String month) => entries
+      .where(
+        (e) => e.kind == EntryKind.income && financeMonthKey(e.day) == month,
+      )
+      .fold(0, (total, e) => total + e.amount);
+
+  /// What [envelope] plans in [month]: the amount of the month, else its
+  /// share; by hand, the last amount given up to that month.
+  int _plannedIn(String month, FinanceEnvelope envelope) {
+    final own = planned[(month, envelope.id)];
+    if (envelope.hasShare) {
+      return own ??
+          envelope.shareAmount ??
+          (_incomeOf(month) * envelope.sharePercent! + 50) ~/ 100;
+    }
+    final earlier =
+        planned.keys
+            .where((k) => k.$2 == envelope.id && k.$1.compareTo(month) <= 0)
+            .map((k) => k.$1)
+            .toList()
+          ..sort();
+    return earlier.isEmpty ? 0 : planned[(earlier.last, envelope.id)]!;
+  }
+
+  /// The months with something in them, up to [last] included.
+  List<String> _monthsUpTo(DateTime last) {
+    final end = financeMonthKey(last);
+    final known = {
+      for (final entry in entries) financeMonthKey(entry.day),
+      for (final key in planned.keys) key.$1,
+    }.where((key) => key.compareTo(end) <= 0);
+    if (known.isEmpty) {
+      return const [];
+    }
+    final first = (known.toList()..sort()).first;
+    final months = <String>[];
+    for (
+      var month = DateTime(
+        int.parse(first.substring(0, 4)),
+        int.parse(first.substring(5)),
+      );
+      financeMonthKey(month).compareTo(end) <= 0;
+      month = DateTime(month.year, month.month + 1)
+    ) {
+      months.add(financeMonthKey(month));
+    }
+    return months;
+  }
+
+  /// The months asked, as "2026-12".
+  final monthsAsked = <String>[];
+
+  /// The months ("2026-11") the server fails to give.
+  final unreadable = <String>{};
+
+  @override
+  Future<FinanceMonth> month(DateTime month) async {
+    _check('month');
+    monthsAsked.add(financeMonthKey(month));
+    if (unreadable.contains(financeMonthKey(month))) {
+      throw const ApiException(
+        status: 500,
+        code: 'INTERNAL',
+        message: 'internal error',
+      );
+    }
+    final profile = savedProfile;
+    if (profile == null) {
+      throw const ApiException(
+        status: 409,
+        code: 'NO_FINANCE_PROFILE',
+        message: 'no finance profile',
+      );
+    }
+    final key = financeMonthKey(month);
+    final start = DateTime(month.year, month.month);
+    final next = DateTime(month.year, month.month + 1);
+    bool inMonth(FinanceEntry e) =>
+        !e.day.isBefore(start) && e.day.isBefore(next);
+    int sum(EntryKind kind, bool Function(FinanceEntry) where) => entries
+        .where((e) => e.kind == kind && where(e))
+        .fold(0, (total, e) => total + e.amount);
+    bool toEnd(FinanceEntry e) => e.day.isBefore(next);
+    bool before(FinanceEntry e) => e.day.isBefore(start);
+
+    final income = sum(EntryKind.income, inMonth);
+    final tithe = sum(EntryKind.tithe, inMonth);
+    final offering = sum(EntryKind.offering, inMonth);
+    final saved =
+        sum(EntryKind.saving, inMonth) - sum(EntryKind.withdrawal, inMonth);
+    final incomeToEnd = sum(EntryKind.income, toEnd);
+    final titheToEnd = sum(EntryKind.tithe, toEnd);
+    final savingsBalance =
+        profile.savingsStart +
+        sum(EntryKind.saving, toEnd) -
+        sum(EntryKind.withdrawal, toEnd);
+
+    final envelopes = <EnvelopeMonth>[
+      for (final envelope in envelopeList)
+        if (!archived.contains(envelope.id) ||
+            entries.any((e) => e.envelopeId == envelope.id && inMonth(e)))
+          EnvelopeMonth(
+            id: envelope.id,
+            name: envelope.name,
+            position: envelope.position,
+            archived: archived.contains(envelope.id),
+            category: envelope.category,
+            sharePercent: envelope.sharePercent,
+            shareAmount: envelope.shareAmount,
+            adjusted:
+                envelope.hasShare && planned.containsKey((key, envelope.id)),
+            planned: _plannedIn(key, envelope),
+            spent: entries
+                .where((e) => e.envelopeId == envelope.id && inMonth(e))
+                .fold(0, (total, e) => total + e.amount),
+          ),
+    ];
+    final withBudget = envelopes.where((e) => e.planned > 0);
+    final open = debtList.where((d) => !d.closed).length;
+    final repaid = debtList
+        .expand((d) => d.payments)
+        .where((p) => !p.paidOn.isBefore(start) && p.paidOn.isBefore(next))
+        .fold(0, (total, p) => total + p.amount);
+
+    return FinanceMonth(
+      month: key,
+      currency: profile.currency,
+      report: FinanceReport(
+        income: income,
+        tithe: tithe,
+        offering: offering,
+        expenses: sum(EntryKind.expense, inMonth),
+        saved: saved,
+        givenPercent: _percent(tithe + offering, income),
+        titheDue: _tenth(incomeToEnd) - titheToEnd,
+        titheFaithful: incomeToEnd == 0
+            ? null
+            : titheToEnd >= _tenth(sum(EntryKind.income, before)),
+        savedPercent: _percent(saved, income),
+        savingsTargetPercent: profile.savingsPercent,
+        savingsBalance: savingsBalance,
+        hasSavings: savingsBalance > 0 || profile.hasSavings,
+        budgetKept: withBudget.isEmpty
+            ? null
+            : withBudget.every((e) => e.spent <= e.planned),
+        debtsLeft: debtList.fold(0, (total, d) => total + d.left),
+        debtsRepaid: repaid,
+        debtsGoingDown: repaid > 0,
+        debtsClosed: debtList.where((d) => d.closed).length,
+        inDebt: open > 0 || (debtList.isEmpty && profile.inDebt),
+      ),
+      entries: [
+        for (final entry in entries)
+          if (inMonth(entry)) entry,
+      ]..sort((a, b) => b.day.compareTo(a.day)),
+      envelopes: envelopes,
+    );
+  }
+
+  @override
+  Future<FinanceEntry> addEntry(FinanceEntry entry) async {
+    _check('addEntry');
+    final saved = entry.copyWith(id: _newId());
+    entries.add(saved);
+    return saved;
+  }
+
+  @override
+  Future<FinanceEntry> updateEntry(FinanceEntry entry) async {
+    _check('updateEntry');
+    final index = entries.indexWhere((e) => e.id == entry.id);
+    entries[index] = entry;
+    return entry;
+  }
+
+  @override
+  Future<void> deleteEntry(int id) async {
+    _check('deleteEntry');
+    entries.removeWhere((e) => e.id == id);
+  }
+
+  @override
+  Future<List<FinanceEnvelope>> envelopes() async {
+    _check('envelopes');
+    return [
+      for (final envelope in envelopeList)
+        if (!archived.contains(envelope.id)) envelope,
+    ];
+  }
+
+  void _checkShare(FinanceEnvelope envelope) {
+    final percent = envelope.sharePercent;
+    final amount = envelope.shareAmount;
+    if ((percent != null && amount != null) ||
+        (percent != null && (percent < 1 || percent > 100)) ||
+        (amount != null && amount <= 0)) {
+      throw const ApiException(
+        status: 400,
+        code: 'BAD_REQUEST',
+        message: 'share_percent or share_amount, not both',
+      );
+    }
+  }
+
+  @override
+  Future<FinanceEnvelope> addEnvelope(FinanceEnvelope envelope) async {
+    _check('addEnvelope');
+    _checkShare(envelope);
+    final saved = envelope.copyWith(
+      id: _newId(),
+      position: envelopeList.length + 1,
+    );
+    envelopeList.add(saved);
+    if (saved.hasShare) {
+      // nothing planned in the months before it existed
+      for (final month in _monthsUpTo(DateTime(today.year, today.month - 1))) {
+        planned[(month, saved.id)] = 0;
+      }
+    }
+    return saved;
+  }
+
+  @override
+  Future<FinanceEnvelope> updateEnvelope(FinanceEnvelope envelope) async {
+    _check('updateEnvelope');
+    _checkShare(envelope);
+    final index = envelopeList.indexWhere((e) => e.id == envelope.id);
+    final before = envelopeList[index];
+    if (before.sharePercent != envelope.sharePercent ||
+        before.shareAmount != envelope.shareAmount) {
+      // the months before keep what they showed; without a share any more,
+      // this month too
+      final last = envelope.hasShare
+          ? DateTime(today.year, today.month - 1)
+          : DateTime(today.year, today.month);
+      for (final month in _monthsUpTo(last)) {
+        planned[(month, before.id)] = _plannedIn(month, before);
+      }
+      if (envelope.hasShare) {
+        final current = financeMonthKey(today);
+        planned.removeWhere(
+          (key, _) => key.$2 == before.id && key.$1.compareTo(current) >= 0,
+        );
+      }
+    }
+    envelopeList[index] = envelope;
+    return envelope;
+  }
+
+  @override
+  Future<void> deleteEnvelope(int id) async {
+    _check('deleteEnvelope');
+    if (entries.any((e) => e.envelopeId == id)) {
+      archived.add(id);
+    } else {
+      envelopeList.removeWhere((e) => e.id == id);
+    }
+  }
+
+  @override
+  Future<void> setPlanned(DateTime month, int envelopeId, int? planned) async {
+    _check('setPlanned');
+    final key = (financeMonthKey(month), envelopeId);
+    if (planned != null) {
+      this.planned[key] = planned;
+      return;
+    }
+    if (!envelopeList.firstWhere((e) => e.id == envelopeId).hasShare) {
+      throw const ApiException(
+        status: 400,
+        code: 'BAD_REQUEST',
+        message: 'planned is required for an envelope without a share',
+      );
+    }
+    this.planned.remove(key);
+  }
+
+  @override
+  Future<List<Debt>> debts() async {
+    _check('debts');
+    return [...debtList]..sort((a, b) {
+      if (a.closed != b.closed) {
+        return a.closed ? 1 : -1;
+      }
+      return a.left.compareTo(b.left);
+    });
+  }
+
+  Debt _settled(Debt debt) {
+    final paid = debt.payments.fold(0, (total, p) => total + p.amount);
+    return debt.copyWith(
+      paid: paid,
+      left: debt.amount - paid,
+      closed: paid >= debt.amount,
+    );
+  }
+
+  @override
+  Future<Debt> saveDebt(Debt debt) async {
+    _check('saveDebt');
+    if (debt.id == null) {
+      final saved = _settled(debt.copyWith(id: _newId(), payments: []));
+      debtList.add(saved);
+      return saved;
+    }
+    final index = debtList.indexWhere((d) => d.id == debt.id);
+    return debtList[index] = _settled(
+      debt.copyWith(payments: debtList[index].payments),
+    );
+  }
+
+  @override
+  Future<void> deleteDebt(int id) async {
+    _check('deleteDebt');
+    debtList.removeWhere((d) => d.id == id);
+  }
+
+  @override
+  Future<Debt> addPayment(int debtId, int amount, DateTime paidOn) async {
+    _check('addPayment');
+    final index = debtList.indexWhere((d) => d.id == debtId);
+    final debt = debtList[index];
+    if (amount > debt.left) {
+      throw const ApiException(
+        status: 400,
+        code: 'PAYMENT_TOO_LARGE',
+        message: 'payment larger than what is left',
+      );
+    }
+    return debtList[index] = _settled(
+      debt.copyWith(
+        payments: [
+          ...debt.payments,
+          DebtPayment(id: _newId(), amount: amount, paidOn: paidOn),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Future<void> deletePayment(int debtId, int paymentId) async {
+    _check('deletePayment');
+    final index = debtList.indexWhere((d) => d.id == debtId);
+    final debt = debtList[index];
+    debtList[index] = _settled(
+      debt.copyWith(
+        payments: [
+          for (final payment in debt.payments)
+            if (payment.id != paymentId) payment,
+        ],
+      ),
+    );
+  }
 }

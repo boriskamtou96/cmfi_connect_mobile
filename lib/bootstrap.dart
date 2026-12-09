@@ -13,7 +13,9 @@ import 'src/core/i18n/strings.g.dart';
 import 'src/core/services/app_log.dart';
 import 'src/core/services/crash_reporting.dart';
 import 'src/core/storage/preferences.dart';
+import 'src/core/sync/account_sync.dart';
 import 'src/features/update/presentation/app_update_gate.dart';
+import 'synced_collections.dart';
 
 /// Everything that must happen before the first frame lives here.
 Future<void> bootstrap(Flavor flavor) async {
@@ -49,6 +51,8 @@ Future<void> bootstrap(Flavor flavor) async {
       overrides: [
         flavorProvider.overrideWithValue(flavor),
         sharedPreferencesProvider.overrideWithValue(preferences),
+        // the data kept on the account, which core doesn't know
+        syncedCollectionsProvider.overrideWith(appSyncedCollections),
       ],
       child: TranslationProvider(
         // a version no longer allowed shows only the update screen

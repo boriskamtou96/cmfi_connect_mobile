@@ -113,6 +113,16 @@ class AuthoritiesApi {
         );
         return Authority.fromJson(response.content);
       });
+
+  /// Whether the authority [id] sees the month's balance of Mes finances.
+  Future<Authority> setFinanceSharing(int id, {required bool shares}) =>
+      apiCall(() async {
+        final response = await _dio.put<Map<String, dynamic>>(
+          '/authorities/$id/finance-sharing',
+          data: {'shares': shares},
+        );
+        return Authority.fromJson(response.content);
+      });
 }
 
 @riverpod

@@ -279,7 +279,11 @@ enum NotificationGroup {
   premiumEnd(firstId: 11000, channelId: 'premium_end'),
 
   /// A few gentle words after 3, 7 and 21 days without a report.
-  comeback(firstId: 12000, channelId: 'comeback');
+  comeback(firstId: 12000, channelId: 'comeback'),
+
+  /// The month's finance balance is ready (Mes finances), the last day of
+  /// the month: no amount in it.
+  finances(firstId: 13000, channelId: 'finances');
 
   const NotificationGroup({required this.firstId, required this.channelId});
 

@@ -90,11 +90,11 @@ class BibleStudyHome extends HookConsumerWidget {
       body: SafeArea(
         bottom: false,
         child: ListView(
-          padding: const EdgeInsetsDirectional.fromSTEB(
+          padding: EdgeInsetsDirectional.fromSTEB(
             20,
             18,
             20,
-            AppSpacing.xxl,
+            AppSpacing.xxl + MediaQuery.paddingOf(context).bottom,
           ),
           children: [
             Row(
@@ -875,7 +875,12 @@ class _Memory extends StatelessWidget {
           const SizedBox(width: AppSpacing.sm),
           if (due > 0)
             FilledButton(
-              style: FilledButton.styleFrom(backgroundColor: tone.color),
+              // the theme's buttons fill the width (`Size.fromHeight`): in a
+              // row that left the text no room, a letter a line
+              style: FilledButton.styleFrom(
+                backgroundColor: tone.color,
+                minimumSize: const Size(0, 48),
+              ),
               onPressed: () =>
                   unawaited(context.router.push(MemoryReviewRoute())),
               child: Text(t.review),

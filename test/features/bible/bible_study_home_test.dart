@@ -9,6 +9,7 @@ import 'package:cmfi_connect/src/features/bible/application/reader_v2.dart';
 import 'package:cmfi_connect/src/features/bible/application/tresorsonore.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible_audio.dart';
+import 'package:cmfi_connect/src/features/bible/domain/memory_verse.dart';
 import 'package:cmfi_connect/src/features/bible/infrastructure/bible_audio_files.dart';
 import 'package:cmfi_connect/src/features/bible/presentation/bible_study_home.dart';
 import 'package:flutter/material.dart';
@@ -199,5 +200,38 @@ void main() {
     await tester.pumpAndSettle();
     expect(Directionality.of(tester.element(study)), TextDirection.rtl);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('« Mémoriser » leaves its text room beside the button', (
+    tester,
+  ) async {
+    final today = DateTime.now();
+    final due = MemoryVerse(
+      book: 'JHN',
+      chapter: 3,
+      first: 16,
+      last: 16,
+      label: 'Jean 3:16',
+      text: 'Car Dieu a tant aimé le monde',
+      version: 'fra_lsg',
+      added: today.subtract(const Duration(days: 3)),
+      due: DateTime(today.year, today.month, today.day),
+    );
+    await openBible(
+      tester,
+      preferences: {
+        'memory_verses': jsonEncode([due.toJson()]),
+      },
+    );
+    final line = find.text('À réviser aujourd\'hui : 1');
+    await scrollTo(tester, line, 200);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    // the theme's full-width buttons left the text no room: a letter a line
+    // (25 lines). The test font's square letters may wrap it on a few.
+    final text = tester.getSize(line);
+    expect(text.width, greaterThan(100));
+    expect(text.height, lessThan(150));
+    expect(find.text('Réviser'), findsOneWidget);
   });
 }

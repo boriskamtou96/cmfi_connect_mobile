@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
+import 'package:cmfi_connect/src/core/services/verse_images.dart';
 import 'package:cmfi_connect/src/core/utils/date_extensions.dart';
 import 'package:cmfi_connect/src/core/widgets/reader/reader_palette.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_listening.dart';
@@ -14,8 +15,10 @@ import 'package:cmfi_connect/src/features/bible/presentation/widgets/chapter_vie
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hooks_riverpod/misc.dart' show Override;
 import 'package:intl/date_symbol_data_local.dart';
 
+import '../../helpers/fakes.dart';
 import '../../helpers/pump_app.dart';
 
 void main() {
@@ -27,10 +30,12 @@ void main() {
     WidgetTester tester, {
     String? at,
     Map<String, Object> preferences = const {},
+    List<Override> overrides = const [],
   }) async {
     final app = await pumpApp(
       tester,
       token: 't',
+      overrides: overrides,
       initialPreferences: {
         'bible_tap_hint_seen': true,
         'bible_position': ?at,
@@ -174,8 +179,31 @@ void main() {
     // then the invitation to get the app
     expect(
       shared,
-      endsWith('Télécharge l\'app CMFI Connect : https://cmfi-connect.com'),
+      endsWith(
+        "Télécharge l'app CMFI Connect\n"
+        'Android : https://play.google.com/store/apps/details?id=com.cmficonnect.app\n'
+        'iPhone : https://apps.apple.com/app/id6826900337',
+      ),
     );
+  });
+
+  testWidgets("verses shared: YouVersion's pictures of the passage chosen", (
+    tester,
+  ) async {
+    final images = FakeVerseImages();
+    await openBible(
+      tester,
+      at: 'JHN.3',
+      overrides: [verseImagesProvider.overrideWithValue(images)],
+    );
+
+    await tapVerse(tester, 'Dieu, en effet');
+    await tapVerse(tester, 'Car Dieu a tant aimé');
+    await tester.tap(find.byTooltip('Partager'));
+    await tester.pumpAndSettle();
+
+    expect(images.asked, ['JHN.3.16-17 fr']);
+    expect(find.text('Images YouVersion'), findsOneWidget);
   });
 
   testWidgets('the words of Jesus in red, unless turned off', (tester) async {

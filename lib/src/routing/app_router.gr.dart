@@ -139,6 +139,58 @@ class BibleAudioStorageRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [BibleDictionaryScreen]
+class BibleDictionaryRoute extends PageRouteInfo<BibleDictionaryRouteArgs> {
+  BibleDictionaryRoute({
+    String query = '',
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         BibleDictionaryRoute.name,
+         args: BibleDictionaryRouteArgs(query: query, key: key),
+         rawQueryParams: {'query': query},
+         initialChildren: children,
+       );
+
+  static const String name = 'BibleDictionaryRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final queryParams = data.queryParams;
+      final args = data.argsAs<BibleDictionaryRouteArgs>(
+        orElse: () =>
+            BibleDictionaryRouteArgs(query: queryParams.getString('query', '')),
+      );
+      return BibleDictionaryScreen(query: args.query, key: args.key);
+    },
+  );
+}
+
+class BibleDictionaryRouteArgs {
+  const BibleDictionaryRouteArgs({this.query = '', this.key});
+
+  final String query;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'BibleDictionaryRouteArgs{query: $query, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! BibleDictionaryRouteArgs) return false;
+    return query == other.query && key == other.key;
+  }
+
+  @override
+  int get hashCode => query.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [BibleListenScreen]
 class BibleListenRoute extends PageRouteInfo<void> {
   const BibleListenRoute({List<PageRouteInfo>? children})
@@ -418,6 +470,55 @@ class ChurchFormRouteArgs {
 }
 
 /// generated route for
+/// [CommitmentsScreen]
+class CommitmentsRoute extends PageRouteInfo<CommitmentsRouteArgs> {
+  CommitmentsRoute({
+    FinanceProfile? initial,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         CommitmentsRoute.name,
+         args: CommitmentsRouteArgs(initial: initial, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'CommitmentsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<CommitmentsRouteArgs>(
+        orElse: () => const CommitmentsRouteArgs(),
+      );
+      return CommitmentsScreen(initial: args.initial, key: args.key);
+    },
+  );
+}
+
+class CommitmentsRouteArgs {
+  const CommitmentsRouteArgs({this.initial, this.key});
+
+  final FinanceProfile? initial;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'CommitmentsRouteArgs{initial: $initial, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! CommitmentsRouteArgs) return false;
+    return initial == other.initial && key == other.key;
+  }
+
+  @override
+  int get hashCode => initial.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [CompleteProfileScreen]
 class CompleteProfileRoute extends PageRouteInfo<CompleteProfileRouteArgs> {
   CompleteProfileRoute({
@@ -514,6 +615,68 @@ class ConcordanceRouteArgs {
 }
 
 /// generated route for
+/// [DebtFormScreen]
+class DebtFormRoute extends PageRouteInfo<DebtFormRouteArgs> {
+  DebtFormRoute({Debt? debt, Key? key, List<PageRouteInfo>? children})
+    : super(
+        DebtFormRoute.name,
+        args: DebtFormRouteArgs(debt: debt, key: key),
+        initialChildren: children,
+      );
+
+  static const String name = 'DebtFormRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<DebtFormRouteArgs>(
+        orElse: () => const DebtFormRouteArgs(),
+      );
+      return DebtFormScreen(debt: args.debt, key: args.key);
+    },
+  );
+}
+
+class DebtFormRouteArgs {
+  const DebtFormRouteArgs({this.debt, this.key});
+
+  final Debt? debt;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'DebtFormRouteArgs{debt: $debt, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! DebtFormRouteArgs) return false;
+    return debt == other.debt && key == other.key;
+  }
+
+  @override
+  int get hashCode => debt.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [DebtsScreen]
+class DebtsRoute extends PageRouteInfo<void> {
+  const DebtsRoute({List<PageRouteInfo>? children})
+    : super(DebtsRoute.name, initialChildren: children);
+
+  static const String name = 'DebtsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const DebtsScreen();
+    },
+  );
+}
+
+/// generated route for
 /// [DeleteAccountScreen]
 class DeleteAccountRoute extends PageRouteInfo<void> {
   const DeleteAccountRoute({List<PageRouteInfo>? children})
@@ -527,6 +690,54 @@ class DeleteAccountRoute extends PageRouteInfo<void> {
       return const DeleteAccountScreen();
     },
   );
+}
+
+/// generated route for
+/// [DictionaryEntryScreen]
+class DictionaryEntryRoute extends PageRouteInfo<DictionaryEntryRouteArgs> {
+  DictionaryEntryRoute({int id = 0, Key? key, List<PageRouteInfo>? children})
+    : super(
+        DictionaryEntryRoute.name,
+        args: DictionaryEntryRouteArgs(id: id, key: key),
+        rawQueryParams: {'id': id},
+        initialChildren: children,
+      );
+
+  static const String name = 'DictionaryEntryRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final queryParams = data.queryParams;
+      final args = data.argsAs<DictionaryEntryRouteArgs>(
+        orElse: () => DictionaryEntryRouteArgs(id: queryParams.getInt('id', 0)),
+      );
+      return DictionaryEntryScreen(id: args.id, key: args.key);
+    },
+  );
+}
+
+class DictionaryEntryRouteArgs {
+  const DictionaryEntryRouteArgs({this.id = 0, this.key});
+
+  final int id;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'DictionaryEntryRouteArgs{id: $id, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! DictionaryEntryRouteArgs) return false;
+    return id == other.id && key == other.key;
+  }
+
+  @override
+  int get hashCode => id.hashCode ^ key.hashCode;
 }
 
 /// generated route for
@@ -694,6 +905,75 @@ class DonationRoute extends PageRouteInfo<void> {
       return const DonationScreen();
     },
   );
+}
+
+/// generated route for
+/// [EnvelopeFormScreen]
+class EnvelopeFormRoute extends PageRouteInfo<EnvelopeFormRouteArgs> {
+  EnvelopeFormRoute({
+    required String month,
+    int? envelopeId,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         EnvelopeFormRoute.name,
+         args: EnvelopeFormRouteArgs(
+           month: month,
+           envelopeId: envelopeId,
+           key: key,
+         ),
+         rawPathParams: {'month': month},
+         rawQueryParams: {'id': envelopeId},
+         initialChildren: children,
+       );
+
+  static const String name = 'EnvelopeFormRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final pathParams = data.inheritedPathParams;
+      final queryParams = data.queryParams;
+      final args = data.argsAs<EnvelopeFormRouteArgs>(
+        orElse: () => EnvelopeFormRouteArgs(
+          month: pathParams.getString('month'),
+          envelopeId: queryParams.optInt('id'),
+        ),
+      );
+      return EnvelopeFormScreen(
+        month: args.month,
+        envelopeId: args.envelopeId,
+        key: args.key,
+      );
+    },
+  );
+}
+
+class EnvelopeFormRouteArgs {
+  const EnvelopeFormRouteArgs({required this.month, this.envelopeId, this.key});
+
+  final String month;
+
+  final int? envelopeId;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'EnvelopeFormRouteArgs{month: $month, envelopeId: $envelopeId, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! EnvelopeFormRouteArgs) return false;
+    return month == other.month &&
+        envelopeId == other.envelopeId &&
+        key == other.key;
+  }
+
+  @override
+  int get hashCode => month.hashCode ^ envelopeId.hashCode ^ key.hashCode;
 }
 
 /// generated route for
@@ -940,6 +1220,106 @@ class FastsRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return const FastsScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [FinanceExportScreen]
+class FinanceExportRoute extends PageRouteInfo<void> {
+  const FinanceExportRoute({List<PageRouteInfo>? children})
+    : super(FinanceExportRoute.name, initialChildren: children);
+
+  static const String name = 'FinanceExportRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const FinanceExportScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [FinanceReportScreen]
+class FinanceReportRoute extends PageRouteInfo<FinanceReportRouteArgs> {
+  FinanceReportRoute({
+    required String month,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         FinanceReportRoute.name,
+         args: FinanceReportRouteArgs(month: month, key: key),
+         rawPathParams: {'month': month},
+         initialChildren: children,
+       );
+
+  static const String name = 'FinanceReportRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<FinanceReportRouteArgs>(
+        orElse: () =>
+            FinanceReportRouteArgs(month: pathParams.getString('month')),
+      );
+      return FinanceReportScreen(month: args.month, key: args.key);
+    },
+  );
+}
+
+class FinanceReportRouteArgs {
+  const FinanceReportRouteArgs({required this.month, this.key});
+
+  final String month;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'FinanceReportRouteArgs{month: $month, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! FinanceReportRouteArgs) return false;
+    return month == other.month && key == other.key;
+  }
+
+  @override
+  int get hashCode => month.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [FinanceWisdomScreen]
+class FinanceWisdomRoute extends PageRouteInfo<void> {
+  const FinanceWisdomRoute({List<PageRouteInfo>? children})
+    : super(FinanceWisdomRoute.name, initialChildren: children);
+
+  static const String name = 'FinanceWisdomRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const FinanceWisdomScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [FinancesScreen]
+class FinancesRoute extends PageRouteInfo<void> {
+  const FinancesRoute({List<PageRouteInfo>? children})
+    : super(FinancesRoute.name, initialChildren: children);
+
+  static const String name = 'FinancesRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const FinancesScreen();
     },
   );
 }
@@ -1285,6 +1665,52 @@ class ImportunityRouteArgs {
 }
 
 /// generated route for
+/// [InviteScreen]
+class InviteRoute extends PageRouteInfo<InviteRouteArgs> {
+  InviteRoute({bool disciple = false, Key? key, List<PageRouteInfo>? children})
+    : super(
+        InviteRoute.name,
+        args: InviteRouteArgs(disciple: disciple, key: key),
+        initialChildren: children,
+      );
+
+  static const String name = 'InviteRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<InviteRouteArgs>(
+        orElse: () => const InviteRouteArgs(),
+      );
+      return InviteScreen(disciple: args.disciple, key: args.key);
+    },
+  );
+}
+
+class InviteRouteArgs {
+  const InviteRouteArgs({this.disciple = false, this.key});
+
+  final bool disciple;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'InviteRouteArgs{disciple: $disciple, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! InviteRouteArgs) return false;
+    return disciple == other.disciple && key == other.key;
+  }
+
+  @override
+  int get hashCode => disciple.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [ItemsScreen]
 class ItemsRoute extends PageRouteInfo<void> {
   const ItemsRoute({List<PageRouteInfo>? children})
@@ -1394,6 +1820,57 @@ class LessonRouteArgs {
 
   @override
   int get hashCode => lessonId.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [LexiconScreen]
+class LexiconRoute extends PageRouteInfo<LexiconRouteArgs> {
+  LexiconRoute({
+    required String strong,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         LexiconRoute.name,
+         args: LexiconRouteArgs(strong: strong, key: key),
+         rawPathParams: {'strong': strong},
+         initialChildren: children,
+       );
+
+  static const String name = 'LexiconRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<LexiconRouteArgs>(
+        orElse: () => LexiconRouteArgs(strong: pathParams.getString('strong')),
+      );
+      return LexiconScreen(strong: args.strong, key: args.key);
+    },
+  );
+}
+
+class LexiconRouteArgs {
+  const LexiconRouteArgs({required this.strong, this.key});
+
+  final String strong;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'LexiconRouteArgs{strong: $strong, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! LexiconRouteArgs) return false;
+    return strong == other.strong && key == other.key;
+  }
+
+  @override
+  int get hashCode => strong.hashCode ^ key.hashCode;
 }
 
 /// generated route for
@@ -2401,6 +2878,22 @@ class RetreatSessionRouteArgs {
 
   @override
   int get hashCode => moment.hashCode ^ timed.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [SearchScreen]
+class SearchRoute extends PageRouteInfo<void> {
+  const SearchRoute({List<PageRouteInfo>? children})
+    : super(SearchRoute.name, initialChildren: children);
+
+  static const String name = 'SearchRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const SearchScreen();
+    },
+  );
 }
 
 /// generated route for

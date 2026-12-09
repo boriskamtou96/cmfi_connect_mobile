@@ -10,8 +10,10 @@ import '../../i18n/strings.g.dart';
 import '../../network/app_exception_message.dart';
 import '../../services/image_picking.dart';
 import '../../services/share_service.dart';
+import '../../services/verse_images.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_icons.dart';
+import '../../theme/app_motion.dart';
 import '../../theme/app_spacing.dart';
 import '../../utils/widget_image.dart';
 import '../adaptive_menus.dart';
@@ -36,6 +38,7 @@ class VerseShare {
     required this.shareText,
     required this.subject,
     required this.fileName,
+    this.passage,
   });
 
   /// The words on the image.
@@ -59,6 +62,10 @@ class VerseShare {
 
   /// The name of the PNG shared.
   final String fileName;
+
+  /// The passage in USFM (« JHN.3.16 », « 1CO.13.4-7 »): its pictures from
+  /// YouVersion are offered first, when there are some.
+  final String? passage;
 }
 
 /// The verse as a square card to share (image or text): a background to
@@ -72,6 +79,17 @@ Future<void> showVerseShareSheet(
   context: context,
   isScrollControlled: true,
   showDragHandle: true,
+  // with the pictures of YouVersion the sheet grew taller than the screen:
+  // its handle went under the status bar and nothing was left to tap above
+  // it, so it no longer closed. It stays under the status bar, the page
+  // showing above it.
+  useSafeArea: true,
+  constraints: BoxConstraints(
+    maxHeight:
+        MediaQuery.sizeOf(context).height -
+        MediaQuery.paddingOf(context).top -
+        kMinInteractiveDimension,
+  ),
   builder: (context) => _VerseShareSheet(share: share, onShared: onShared),
 );
 
@@ -89,6 +107,21 @@ class _VerseShareSheet extends HookConsumerWidget {
     // the member's own photo, for this share only
     final own = useState<Uint8List?>(null);
     final ownChosen = useState(false);
+    // a picture of YouVersion, shared as it is (its words on it)
+    final picture = useState<VerseImage?>(null);
+    final pictures = switch (share.passage) {
+      final passage? =>
+        ref
+                .watch(
+                  verseImagesOfProvider(
+                    passage,
+                    LocaleSettings.currentLocale.languageCode,
+                  ),
+                )
+                .value ??
+            const <VerseImage>[],
+      null => const <VerseImage>[],
+    };
     final style = ref.watch(verseShareStyleChoiceProvider);
     final background = switch (own.value) {
       final bytes? when ownChosen.value => VerseBackground.own(bytes),
@@ -104,7 +137,17 @@ class _VerseShareSheet extends HookConsumerWidget {
           : box.localToGlobal(Offset.zero) & box.size;
       busy.value = true;
       try {
-        if (image) {
+        if (image && picture.value != null) {
+          final chosen = picture.value!;
+          await service.shareFile(
+            await ref.read(verseImagesProvider).bytes(chosen),
+            name: share.fileName.replaceFirst(RegExp(r'\.png$'), '.jpg'),
+            mimeType: 'image/jpeg',
+            subject: share.subject,
+            text: share.caption,
+            origin: origin,
+          );
+        } else if (image) {
           await service.shareFile(
             await pngOf(key, width: 1080),
             name: share.fileName,
@@ -138,6 +181,7 @@ class _VerseShareSheet extends HookConsumerWidget {
     }
 
     void choose(VerseBackground chosen) {
+      picture.value = null;
       ownChosen.value = false;
       unawaited(
         ref.read(verseShareBackgroundProvider.notifier).choose(chosen.id),
@@ -147,6 +191,7 @@ class _VerseShareSheet extends HookConsumerWidget {
     // « Ta photo »: chosen again if there is one, else taken or picked
     Future<void> chooseOwn() async {
       if (own.value != null && !ownChosen.value) {
+        picture.value = null;
         ownChosen.value = true;
         return;
       }
@@ -176,6 +221,7 @@ class _VerseShareSheet extends HookConsumerWidget {
             .pickOne(camera: camera);
         if (picked != null && context.mounted) {
           own.value = picked.bytes;
+          picture.value = null;
           ownChosen.value = true;
         }
       } on Object catch (error) {
@@ -205,21 +251,59 @@ class _VerseShareSheet extends HookConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // the preview is the image shared
-            Center(
-              child: RepaintBoundary(
-                key: key,
-                child: switch (style) {
-                  VerseShareStyle.quote => _QuoteImage(
-                    share: share,
-                    background: background,
-                  ),
-                  VerseShareStyle.card => _VerseImage(
-                    share: share,
-                    background: background,
-                  ),
-                },
+            if (picture.value case final chosen?) ...[
+              Center(
+                child: _Picture(
+                  image: ref.read(verseImagesProvider).preview(chosen),
+                  label: t.verses.youversionImage,
+                ),
               ),
-            ),
+              const SizedBox(height: AppSpacing.xs),
+              Text(
+                chosen.attribution,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 11.5,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ] else
+              Center(
+                child: RepaintBoundary(
+                  key: key,
+                  child: switch (style) {
+                    VerseShareStyle.quote => _QuoteImage(
+                      share: share,
+                      background: background,
+                    ),
+                    VerseShareStyle.card => _VerseImage(
+                      share: share,
+                      background: background,
+                    ),
+                  },
+                ),
+              ),
+            if (pictures.isNotEmpty) ...[
+              const SizedBox(height: AppSpacing.lg),
+              _BackgroundLabel(t.verses.youversionImages),
+              const SizedBox(height: AppSpacing.sm),
+              SizedBox(
+                height: 56,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: pictures.length,
+                  separatorBuilder: (_, _) => const SizedBox(width: 10),
+                  itemBuilder: (context, index) => _PictureChoice(
+                    image: ref
+                        .read(verseImagesProvider)
+                        .thumbnail(pictures[index]),
+                    label: t.verses.youversionImageN(n: index + 1),
+                    selected: picture.value == pictures[index],
+                    onTap: () => picture.value = pictures[index],
+                  ),
+                ),
+              ),
+            ],
             const SizedBox(height: AppSpacing.lg),
             _BackgroundLabel(t.verses.style),
             const SizedBox(height: AppSpacing.sm),
@@ -236,11 +320,14 @@ class _VerseShareSheet extends HookConsumerWidget {
                 ),
               ],
               selected: {style},
-              onSelectionChanged: (chosen) => unawaited(
-                ref
-                    .read(verseShareStyleChoiceProvider.notifier)
-                    .choose(chosen.single),
-              ),
+              onSelectionChanged: (chosen) {
+                picture.value = null;
+                unawaited(
+                  ref
+                      .read(verseShareStyleChoiceProvider.notifier)
+                      .choose(chosen.single),
+                );
+              },
             ),
             const SizedBox(height: AppSpacing.md),
             _BackgroundLabel(t.verses.photos),
@@ -300,6 +387,91 @@ class _VerseShareSheet extends HookConsumerWidget {
       ),
     );
   }
+}
+
+/// A picture of YouVersion, as large as the cards of the app, shown as it
+/// is (it is the image shared).
+class _Picture extends StatelessWidget {
+  const _Picture({required this.image, required this.label});
+
+  final ImageProvider image;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: 320,
+    child: Image(
+      image: image,
+      fit: BoxFit.cover,
+      semanticLabel: label,
+      gaplessPlayback: true,
+      loadingBuilder: (context, child, progress) => progress == null
+          ? child
+          : const ColoredBox(color: AppColors.night, child: SizedBox.expand()),
+      errorBuilder: (context, _, _) =>
+          const ColoredBox(color: AppColors.night, child: SizedBox.expand()),
+    ),
+  );
+}
+
+/// A picture of YouVersion to touch, like a photo of the backgrounds.
+class _PictureChoice extends StatelessWidget {
+  const _PictureChoice({
+    required this.image,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final ImageProvider image;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    selected: selected,
+    label: label,
+    excludeSemantics: true,
+    child: GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: AppMotion.of(context, AppMotion.fast),
+        width: 56,
+        height: 56,
+        padding: const EdgeInsets.all(3),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          border: Border.all(
+            color: selected ? AppColors.gold : Colors.transparent,
+            width: 2.5,
+          ),
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(AppRadius.md - 3),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Image(
+                image: image,
+                fit: BoxFit.cover,
+                excludeFromSemantics: true,
+                gaplessPlayback: true,
+                errorBuilder: (context, _, _) =>
+                    const ColoredBox(color: AppColors.night),
+              ),
+              if (selected)
+                const ColoredBox(
+                  color: Color(0x55061F40),
+                  child: Icon(AppIcons.check, size: 18, color: Colors.white),
+                ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 class _BackgroundLabel extends StatelessWidget {

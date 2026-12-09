@@ -44,7 +44,7 @@ final class BibleNotesProvider
   }
 }
 
-String _$bibleNotesHash() => r'5f18216cdfc2046136ce650d1a2ecfb359537c84';
+String _$bibleNotesHash() => r'96305960f0dada0fa32d1d181a602a8d6be21914';
 
 /// The notes on passages, kept on the phone (by id, "JHN.3.16-18").
 

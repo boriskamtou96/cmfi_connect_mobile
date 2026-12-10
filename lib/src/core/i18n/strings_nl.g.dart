@@ -1173,6 +1173,7 @@ class _Translations$bibleStudy$nl extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Bijbels woordenboek: “${word}”';
 	@override String get noEntries => 'Het woordenboek heeft geen artikel over deze verzen.';
 	@override String get inEnglish => 'De artikelen zijn voorlopig in het Engels.';
+	@override String get translatedByAi => 'Artikelen met kunstmatige intelligentie uit het Engels vertaald.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, publiek domein), via Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'Hebreeuws';
 	@override String get greek => 'Grieks';
@@ -4128,6 +4129,7 @@ class _Translations$bible$listen$nl extends Translations$bible$listen$fr {
 	@override String get play => 'Afspelen';
 	@override String get pause => 'Pauzeren';
 	@override String get creditHint => 'Open de website van Trésorsonore';
+	@override String get creditHintBsb => 'De website OpenBible.com openen';
 	@override String get progress => 'Voortgang van het hoofdstuk';
 	@override String progressValue({required Object position, required Object duration}) => '${position} van ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -4136,7 +4138,7 @@ class _Translations$bible$listen$nl extends Translations$bible$listen$fr {
 	@override String get collapse => 'Inklappen';
 	@override String get more => 'Meer opties';
 	@override String get share => 'Delen';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Kies het boek en het hoofdstuk';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Alleen stem';
@@ -4144,8 +4146,8 @@ class _Translations$bible$listen$nl extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Hoofdversie';
 	@override String get variantVoice => 'Alleen stem';
 	@override String get read => 'Lezen';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'De stem van Trésorsonore leest de Louis Segond 1910.';
+	@override String get voiceInfoBsb => 'Barry Hays leest de Berean Standard Bible (BSB) voor.';
 	@override String get music => 'Achtergrondmuziek';
 	@override String get noMusic => 'Geen muziek';
 	@override String get musicLow => 'Zacht';
@@ -4169,7 +4171,7 @@ class _Translations$bible$listen$nl extends Translations$bible$listen$fr {
 	@override String get offline => 'Geen netwerk';
 	@override String get offlineText => 'Dit hoofdstuk staat nog niet op je telefoon.';
 	@override String get phoneVoice => 'Luisteren met de stem van de telefoon';
-	@override String get fromStart => 'Trésorsonore leest het hoofdstuk vanaf het begin.';
+	@override String fromStart({required Object voice}) => '${voice} leest het hoofdstuk vanaf het begin.';
 	@override String get fromChapter => 'Naar het hoofdstuk luisteren';
 	@override String get stopMusic => 'De muziek stoppen';
 	@override String get open => 'De speler openen';
@@ -7778,6 +7780,7 @@ extension on TranslationsNl {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Bijbels woordenboek: “${word}”',
 			'bibleStudy.noEntries' => 'Het woordenboek heeft geen artikel over deze verzen.',
 			'bibleStudy.inEnglish' => 'De artikelen zijn voorlopig in het Engels.',
+			'bibleStudy.translatedByAi' => 'Artikelen met kunstmatige intelligentie uit het Engels vertaald.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, publiek domein), via Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Hebreeuws',
 			'bibleStudy.greek' => 'Grieks',
@@ -7825,9 +7828,9 @@ extension on TranslationsNl {
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version} van je telefoon verwijderen?',
 			'bible.removeDownloadText' => 'De hoofdstukken die je al hebt gelezen, blijven offline beschikbaar.',
 			'bible.offline' => 'Dit hoofdstuk staat nog niet op je telefoon. Ga weer online, of download deze Bijbel om hem zonder netwerk te lezen.',
-			'bible.notInVersion' => 'Deze passage staat niet in deze vertaling.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Deze passage staat niet in deze vertaling.',
 			'bible.marks' => 'Mijn verzen',
 			'bible.favorites' => 'Bewaard',
 			'bible.highlights' => 'Gemarkeerd',
@@ -7896,6 +7899,7 @@ extension on TranslationsNl {
 			'bible.listen.play' => 'Afspelen',
 			'bible.listen.pause' => 'Pauzeren',
 			'bible.listen.creditHint' => 'Open de website van Trésorsonore',
+			'bible.listen.creditHintBsb' => 'De website OpenBible.com openen',
 			'bible.listen.progress' => 'Voortgang van het hoofdstuk',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} van ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -7904,7 +7908,7 @@ extension on TranslationsNl {
 			'bible.listen.collapse' => 'Inklappen',
 			'bible.listen.more' => 'Meer opties',
 			'bible.listen.share' => 'Delen',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Kies het boek en het hoofdstuk',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Alleen stem',
@@ -7912,8 +7916,8 @@ extension on TranslationsNl {
 			'bible.listen.variantMain' => 'Hoofdversie',
 			'bible.listen.variantVoice' => 'Alleen stem',
 			'bible.listen.read' => 'Lezen',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'De stem van Trésorsonore leest de Louis Segond 1910.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays leest de Berean Standard Bible (BSB) voor.',
 			'bible.listen.music' => 'Achtergrondmuziek',
 			'bible.listen.noMusic' => 'Geen muziek',
 			'bible.listen.musicLow' => 'Zacht',
@@ -7934,7 +7938,7 @@ extension on TranslationsNl {
 			'bible.listen.offline' => 'Geen netwerk',
 			'bible.listen.offlineText' => 'Dit hoofdstuk staat nog niet op je telefoon.',
 			'bible.listen.phoneVoice' => 'Luisteren met de stem van de telefoon',
-			'bible.listen.fromStart' => 'Trésorsonore leest het hoofdstuk vanaf het begin.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} leest het hoofdstuk vanaf het begin.',
 			'bible.listen.fromChapter' => 'Naar het hoofdstuk luisteren',
 			'bible.listen.stopMusic' => 'De muziek stoppen',
 			'bible.listen.open' => 'De speler openen',
@@ -8338,10 +8342,10 @@ extension on TranslationsNl {
 			'biblePlan.order' => 'Volgorde',
 			'biblePlan.orders.canonical' => 'Boek voor boek',
 			'biblePlan.orders.parallel' => 'OT + NT elke dag',
-			'biblePlan.reminder' => 'Dagelijkse herinnering',
-			'biblePlan.reminderAt' => 'Tijd van de herinnering',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.reminder' => 'Dagelijkse herinnering',
+			'biblePlan.reminderAt' => 'Tijd van de herinnering',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} hoofdstukken in ${days} dagen, ongeveer ${perDay} per dag',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: '${n} hoofdstuk', other: '${n} hoofdstukken', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'in ${days}',
@@ -8852,10 +8856,10 @@ extension on TranslationsNl {
 			'finances.categories.other' => 'Overig',
 			'finances.plan.title' => 'Mijn plan voor de maand',
 			'finances.plan.noIncome' => 'Noteer je inkomen: je plan vult zichzelf in.',
-			'finances.plan.fixed' => 'vast',
-			'finances.plan.toGive' => ({required Object amount}) => 'Te geven: ${amount}',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.fixed' => 'vast',
+			'finances.plan.toGive' => ({required Object amount}) => 'Te geven: ${amount}',
 			'finances.plan.given' => 'Gegeven',
 			'finances.plan.carried' => ({required Object amount}) => 'waarvan ${amount} overgedragen',
 			'finances.plan.toSave' => ({required Object amount}) => 'Opzij te zetten: ${amount}',
@@ -9366,10 +9370,10 @@ extension on TranslationsNl {
 			'games.matchHint' => 'Tik links op een item en dan rechts op het item dat erbij hoort.',
 			'games.offlineTitle' => 'Offline spelen',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: 'De les van deze cursus downloaden', other: 'De ${n} lessen van deze cursus downloaden', ), 
-			'games.offlineKept' => 'Cursus bewaard op je telefoon',
-			'games.offlineLoading' => 'Downloaden…',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineKept' => 'Cursus bewaard op je telefoon',
+			'games.offlineLoading' => 'Downloaden…',
 			'games.offlineUpdate' => 'Bijwerken',
 			'games.offlineRemove' => 'Van de telefoon verwijderen',
 			'games.offlineDone' => 'Cursus bewaard: je kunt zonder netwerk spelen.',

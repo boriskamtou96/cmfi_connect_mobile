@@ -15,9 +15,10 @@ import '../infrastructure/bible_storage.dart';
 part 'bible_study.g.dart';
 
 /// The languages with their own dictionary in assets/bible
-/// (dictionary_<code>.json, made by tool/bible_dictionary.mjs); another one
-/// reads the English, saying so.
-const dictionaryLanguages = {'en'};
+/// (dictionary_<code>.json: the English made by tool/bible_dictionary.mjs,
+/// the French translated from it by machine, 10/12/2026); another one reads
+/// the English, saying so.
+const dictionaryLanguages = {'en', 'fr'};
 
 /// Where the original text and the lexicon are kept on the phone, as a
 /// version of the Bible ([BibleStorage]): read once, then without network.

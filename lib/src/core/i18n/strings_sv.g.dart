@@ -1173,6 +1173,7 @@ class _Translations$bibleStudy$sv extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Bibelordbok: ”${word}”';
 	@override String get noEntries => 'Ordboken har ingen artikel om de här verserna.';
 	@override String get inEnglish => 'Artiklarna är på engelska tills vidare.';
+	@override String get translatedByAi => 'Artiklar översatta från engelska med artificiell intelligens.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, allmän egendom), via Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'Hebreiska';
 	@override String get greek => 'Grekiska';
@@ -4128,6 +4129,7 @@ class _Translations$bible$listen$sv extends Translations$bible$listen$fr {
 	@override String get play => 'Spela';
 	@override String get pause => 'Pausa';
 	@override String get creditHint => 'Öppna webbplatsen Trésorsonore';
+	@override String get creditHintBsb => 'Öppna webbplatsen OpenBible.com';
 	@override String get progress => 'Kapitlets förlopp';
 	@override String progressValue({required Object position, required Object duration}) => '${position} av ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -4136,7 +4138,7 @@ class _Translations$bible$listen$sv extends Translations$bible$listen$fr {
 	@override String get collapse => 'Fäll ihop';
 	@override String get more => 'Fler alternativ';
 	@override String get share => 'Dela';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Välj bok och kapitel';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Enbart röst';
@@ -4144,8 +4146,8 @@ class _Translations$bible$listen$sv extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Huvudversion';
 	@override String get variantVoice => 'Enbart röst';
 	@override String get read => 'Läs';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Rösten från Trésorsonore läser Louis Segond 1910.';
+	@override String get voiceInfoBsb => 'Barry Hays läser Berean Standard Bible (BSB).';
 	@override String get music => 'Bakgrundsmusik';
 	@override String get noMusic => 'Ingen musik';
 	@override String get musicLow => 'Låg';
@@ -4169,7 +4171,7 @@ class _Translations$bible$listen$sv extends Translations$bible$listen$fr {
 	@override String get offline => 'Inget nätverk';
 	@override String get offlineText => 'Det här kapitlet finns inte på din telefon ännu.';
 	@override String get phoneVoice => 'Lyssna med telefonens röst';
-	@override String get fromStart => 'Trésorsonore läser kapitlet från början.';
+	@override String fromStart({required Object voice}) => '${voice} läser kapitlet från början.';
 	@override String get fromChapter => 'Lyssna på kapitlet';
 	@override String get stopMusic => 'Stoppa musiken';
 	@override String get open => 'Öppna spelaren';
@@ -7776,6 +7778,7 @@ extension on TranslationsSv {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Bibelordbok: ”${word}”',
 			'bibleStudy.noEntries' => 'Ordboken har ingen artikel om de här verserna.',
 			'bibleStudy.inEnglish' => 'Artiklarna är på engelska tills vidare.',
+			'bibleStudy.translatedByAi' => 'Artiklar översatta från engelska med artificiell intelligens.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, allmän egendom), via Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Hebreiska',
 			'bibleStudy.greek' => 'Grekiska',
@@ -7823,9 +7826,9 @@ extension on TranslationsSv {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Ta bort ${version} från din telefon?',
 			'bible.removeDownloadText' => 'De kapitel du redan har läst finns kvar offline.',
 			'bible.offline' => 'Det här kapitlet finns inte på din telefon ännu. Gå online igen, eller ladda ner den här Bibeln för att läsa den utan nätverk.',
-			'bible.notInVersion' => 'Det här textstället finns inte i den här översättningen.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Det här textstället finns inte i den här översättningen.',
 			'bible.marks' => 'Mina verser',
 			'bible.favorites' => 'Sparade',
 			'bible.highlights' => 'Markerade',
@@ -7894,6 +7897,7 @@ extension on TranslationsSv {
 			'bible.listen.play' => 'Spela',
 			'bible.listen.pause' => 'Pausa',
 			'bible.listen.creditHint' => 'Öppna webbplatsen Trésorsonore',
+			'bible.listen.creditHintBsb' => 'Öppna webbplatsen OpenBible.com',
 			'bible.listen.progress' => 'Kapitlets förlopp',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} av ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -7902,7 +7906,7 @@ extension on TranslationsSv {
 			'bible.listen.collapse' => 'Fäll ihop',
 			'bible.listen.more' => 'Fler alternativ',
 			'bible.listen.share' => 'Dela',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Välj bok och kapitel',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Enbart röst',
@@ -7910,8 +7914,8 @@ extension on TranslationsSv {
 			'bible.listen.variantMain' => 'Huvudversion',
 			'bible.listen.variantVoice' => 'Enbart röst',
 			'bible.listen.read' => 'Läs',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Rösten från Trésorsonore läser Louis Segond 1910.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays läser Berean Standard Bible (BSB).',
 			'bible.listen.music' => 'Bakgrundsmusik',
 			'bible.listen.noMusic' => 'Ingen musik',
 			'bible.listen.musicLow' => 'Låg',
@@ -7932,7 +7936,7 @@ extension on TranslationsSv {
 			'bible.listen.offline' => 'Inget nätverk',
 			'bible.listen.offlineText' => 'Det här kapitlet finns inte på din telefon ännu.',
 			'bible.listen.phoneVoice' => 'Lyssna med telefonens röst',
-			'bible.listen.fromStart' => 'Trésorsonore läser kapitlet från början.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} läser kapitlet från början.',
 			'bible.listen.fromChapter' => 'Lyssna på kapitlet',
 			'bible.listen.stopMusic' => 'Stoppa musiken',
 			'bible.listen.open' => 'Öppna spelaren',
@@ -8336,10 +8340,10 @@ extension on TranslationsSv {
 			'biblePlan.order' => 'Ordning',
 			'biblePlan.orders.canonical' => 'Bok för bok',
 			'biblePlan.orders.parallel' => 'GT + NT varje dag',
-			'biblePlan.reminder' => 'Daglig påminnelse',
-			'biblePlan.reminderAt' => 'Tid för påminnelsen',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.reminder' => 'Daglig påminnelse',
+			'biblePlan.reminderAt' => 'Tid för påminnelsen',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} kapitel på ${days} dagar, ungefär ${perDay} per dag',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} kapitel', other: '${n} kapitel', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'på ${days}',
@@ -8850,10 +8854,10 @@ extension on TranslationsSv {
 			'finances.categories.other' => 'Övrigt',
 			'finances.plan.title' => 'Min plan för månaden',
 			'finances.plan.noIncome' => 'Anteckna dina inkomster: din plan fylls i av sig själv.',
-			'finances.plan.fixed' => 'fast',
-			'finances.plan.toGive' => ({required Object amount}) => 'Att ge: ${amount}',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.fixed' => 'fast',
+			'finances.plan.toGive' => ({required Object amount}) => 'Att ge: ${amount}',
 			'finances.plan.given' => 'Givet',
 			'finances.plan.carried' => ({required Object amount}) => 'varav ${amount} överfört',
 			'finances.plan.toSave' => ({required Object amount}) => 'Att lägga undan: ${amount}',
@@ -9364,10 +9368,10 @@ extension on TranslationsSv {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: 'Ladda ner lektionen i den här kursen', other: 'Ladda ner de ${n} lektionerna i den här kursen', ), 
 			'games.offlineKept' => 'Kursen finns på din telefon',
 			'games.offlineLoading' => 'Laddar ner…',
-			'games.offlineUpdate' => 'Uppdatera',
-			'games.offlineRemove' => 'Ta bort från telefonen',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineUpdate' => 'Uppdatera',
+			'games.offlineRemove' => 'Ta bort från telefonen',
 			'games.offlineDone' => 'Kursen är sparad: du kan spela utan nätverk.',
 			'games.offlineBanner' => 'Offline: dina lektioner skickas så snart nätverket är tillbaka.',
 			'games.flightShort' => 'Bonus',

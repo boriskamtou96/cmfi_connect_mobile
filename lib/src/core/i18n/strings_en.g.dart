@@ -1173,6 +1173,7 @@ class _Translations$bibleStudy$en extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Bible dictionary: “${word}”';
 	@override String get noEntries => 'The dictionary has no article on these verses.';
 	@override String get inEnglish => 'The articles are in English for now.';
+	@override String get translatedByAi => 'Articles translated from English by artificial intelligence.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, public domain), via Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'Hebrew';
 	@override String get greek => 'Greek';
@@ -4128,6 +4129,7 @@ class _Translations$bible$listen$en extends Translations$bible$listen$fr {
 	@override String get play => 'Play';
 	@override String get pause => 'Pause';
 	@override String get creditHint => 'Open the Trésorsonore website';
+	@override String get creditHintBsb => 'Open the OpenBible.com website';
 	@override String get progress => 'Chapter progress';
 	@override String progressValue({required Object position, required Object duration}) => '${position} of ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -4136,7 +4138,7 @@ class _Translations$bible$listen$en extends Translations$bible$listen$fr {
 	@override String get collapse => 'Collapse';
 	@override String get more => 'More options';
 	@override String get share => 'Share';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Choose the book and chapter';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Voice only';
@@ -4144,8 +4146,8 @@ class _Translations$bible$listen$en extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Main version';
 	@override String get variantVoice => 'Voice only';
 	@override String get read => 'Read';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'The Trésorsonore voice reads the Louis Segond 1910.';
+	@override String get voiceInfoBsb => 'Barry Hays reads the Berean Standard Bible (BSB).';
 	@override String get music => 'Background music';
 	@override String get noMusic => 'No music';
 	@override String get musicLow => 'Low';
@@ -4169,7 +4171,7 @@ class _Translations$bible$listen$en extends Translations$bible$listen$fr {
 	@override String get offline => 'No network';
 	@override String get offlineText => 'This chapter is not on your phone yet.';
 	@override String get phoneVoice => 'Listen with the phone\'s voice';
-	@override String get fromStart => 'Trésorsonore reads the chapter from the start.';
+	@override String fromStart({required Object voice}) => '${voice} reads the chapter from the start.';
 	@override String get fromChapter => 'Listen to the chapter';
 	@override String get stopMusic => 'Stop the music';
 	@override String get open => 'Open the player';
@@ -7776,6 +7778,7 @@ extension on TranslationsEn {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Bible dictionary: “${word}”',
 			'bibleStudy.noEntries' => 'The dictionary has no article on these verses.',
 			'bibleStudy.inEnglish' => 'The articles are in English for now.',
+			'bibleStudy.translatedByAi' => 'Articles translated from English by artificial intelligence.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, public domain), via Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Hebrew',
 			'bibleStudy.greek' => 'Greek',
@@ -7823,9 +7826,9 @@ extension on TranslationsEn {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Remove ${version} from your phone?',
 			'bible.removeDownloadText' => 'The chapters you have already read stay available offline.',
 			'bible.offline' => 'This chapter is not on your phone yet. Get back online, or download this Bible to read it without network.',
-			'bible.notInVersion' => 'This passage is not in this version.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'This passage is not in this version.',
 			'bible.marks' => 'My verses',
 			'bible.favorites' => 'Saved',
 			'bible.highlights' => 'Highlighted',
@@ -7894,6 +7897,7 @@ extension on TranslationsEn {
 			'bible.listen.play' => 'Play',
 			'bible.listen.pause' => 'Pause',
 			'bible.listen.creditHint' => 'Open the Trésorsonore website',
+			'bible.listen.creditHintBsb' => 'Open the OpenBible.com website',
 			'bible.listen.progress' => 'Chapter progress',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} of ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -7902,7 +7906,7 @@ extension on TranslationsEn {
 			'bible.listen.collapse' => 'Collapse',
 			'bible.listen.more' => 'More options',
 			'bible.listen.share' => 'Share',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Choose the book and chapter',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Voice only',
@@ -7910,8 +7914,8 @@ extension on TranslationsEn {
 			'bible.listen.variantMain' => 'Main version',
 			'bible.listen.variantVoice' => 'Voice only',
 			'bible.listen.read' => 'Read',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'The Trésorsonore voice reads the Louis Segond 1910.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays reads the Berean Standard Bible (BSB).',
 			'bible.listen.music' => 'Background music',
 			'bible.listen.noMusic' => 'No music',
 			'bible.listen.musicLow' => 'Low',
@@ -7932,7 +7936,7 @@ extension on TranslationsEn {
 			'bible.listen.offline' => 'No network',
 			'bible.listen.offlineText' => 'This chapter is not on your phone yet.',
 			'bible.listen.phoneVoice' => 'Listen with the phone\'s voice',
-			'bible.listen.fromStart' => 'Trésorsonore reads the chapter from the start.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} reads the chapter from the start.',
 			'bible.listen.fromChapter' => 'Listen to the chapter',
 			'bible.listen.stopMusic' => 'Stop the music',
 			'bible.listen.open' => 'Open the player',
@@ -8336,10 +8340,10 @@ extension on TranslationsEn {
 			'biblePlan.order' => 'Order',
 			'biblePlan.orders.canonical' => 'Book by book',
 			'biblePlan.orders.parallel' => 'OT + NT each day',
-			'biblePlan.reminder' => 'Daily reminder',
-			'biblePlan.reminderAt' => 'Reminder time',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.reminder' => 'Daily reminder',
+			'biblePlan.reminderAt' => 'Reminder time',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} chapters in ${days} days, about ${perDay} a day',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} chapter', other: '${n} chapters', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'in ${days}',
@@ -8850,10 +8854,10 @@ extension on TranslationsEn {
 			'finances.categories.other' => 'Other',
 			'finances.plan.title' => 'My plan for the month',
 			'finances.plan.noIncome' => 'Note your income: your plan fills in by itself.',
-			'finances.plan.fixed' => 'fixed',
-			'finances.plan.toGive' => ({required Object amount}) => 'To give: ${amount}',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.fixed' => 'fixed',
+			'finances.plan.toGive' => ({required Object amount}) => 'To give: ${amount}',
 			'finances.plan.given' => 'Given',
 			'finances.plan.carried' => ({required Object amount}) => '${amount} of it carried over',
 			'finances.plan.toSave' => ({required Object amount}) => 'To set aside: ${amount}',
@@ -9364,10 +9368,10 @@ extension on TranslationsEn {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Download the lesson of this course', other: 'Download the ${n} lessons of this course', ), 
 			'games.offlineKept' => 'Course kept on your phone',
 			'games.offlineLoading' => 'Downloading…',
-			'games.offlineUpdate' => 'Update',
-			'games.offlineRemove' => 'Remove from the phone',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineUpdate' => 'Update',
+			'games.offlineRemove' => 'Remove from the phone',
 			'games.offlineDone' => 'Course kept: you can play without network.',
 			'games.offlineBanner' => 'Offline: your lessons will be sent as soon as the network is back.',
 			'games.flightShort' => 'Bonus',

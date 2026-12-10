@@ -62,7 +62,7 @@ final class BibleAudioProvider
   }
 }
 
-String _$bibleAudioHash() => r'b780eca5e6de8c398efe8ae2b6a90cc53dfe8580';
+String _$bibleAudioHash() => r'c28a2c370cfa3c3fc23cb9f7509cd76a268b2009';
 
 /// Plays the Bible chapter after chapter on the app's one player: from the
 /// file kept on the phone, else from the network (then kept in the

@@ -1225,6 +1225,7 @@ class _Translations$bibleStudy$ru extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Библейский словарь: «${word}»';
 	@override String get noEntries => 'В словаре нет статей об этих стихах.';
 	@override String get inEnglish => 'Пока статьи только на английском.';
+	@override String get translatedByAi => 'Статьи переведены с английского искусственным интеллектом.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, общественное достояние), через Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'Иврит';
 	@override String get greek => 'Греческий';
@@ -4406,6 +4407,7 @@ class _Translations$bible$listen$ru extends Translations$bible$listen$fr {
 	@override String get play => 'Слушать';
 	@override String get pause => 'Пауза';
 	@override String get creditHint => 'Открыть сайт Trésorsonore';
+	@override String get creditHintBsb => 'Открыть сайт OpenBible.com';
 	@override String get progress => 'Ход главы';
 	@override String progressValue({required Object position, required Object duration}) => '${position} из ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} мин ${s} с';
@@ -4414,7 +4416,7 @@ class _Translations$bible$listen$ru extends Translations$bible$listen$fr {
 	@override String get collapse => 'Свернуть';
 	@override String get more => 'Ещё';
 	@override String get share => 'Поделиться';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Выбрать книгу и главу';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Только голос';
@@ -4422,8 +4424,8 @@ class _Translations$bible$listen$ru extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Основная версия';
 	@override String get variantVoice => 'Только голос';
 	@override String get read => 'Читать';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Голос Trésorsonore читает французский перевод Луи Сегона 1910 года.';
+	@override String get voiceInfoBsb => 'Барри Хейз читает Berean Standard Bible (BSB).';
 	@override String get music => 'Фоновая музыка';
 	@override String get noMusic => 'Без музыки';
 	@override String get musicLow => 'Тихо';
@@ -4449,7 +4451,7 @@ class _Translations$bible$listen$ru extends Translations$bible$listen$fr {
 	@override String get offline => 'Нет сети';
 	@override String get offlineText => 'Этой главы ещё нет на твоём телефоне.';
 	@override String get phoneVoice => 'Слушать голосом телефона';
-	@override String get fromStart => 'Trésorsonore читает главу с начала.';
+	@override String fromStart({required Object voice}) => '${voice} читает главу с начала.';
 	@override String get fromChapter => 'Слушать главу';
 	@override String get stopMusic => 'Остановить музыку';
 	@override String get open => 'Открыть прослушивание';
@@ -8113,6 +8115,7 @@ extension on TranslationsRu {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Библейский словарь: «${word}»',
 			'bibleStudy.noEntries' => 'В словаре нет статей об этих стихах.',
 			'bibleStudy.inEnglish' => 'Пока статьи только на английском.',
+			'bibleStudy.translatedByAi' => 'Статьи переведены с английского искусственным интеллектом.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, общественное достояние), через Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Иврит',
 			'bibleStudy.greek' => 'Греческий',
@@ -8160,9 +8163,9 @@ extension on TranslationsRu {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Удалить ${version} с телефона?',
 			'bible.removeDownloadText' => 'Уже прочитанные главы останутся доступны без сети.',
 			'bible.offline' => 'Этой главы ещё нет на твоём телефоне. Подключись к сети или скачай эту Библию, чтобы читать без сети.',
-			'bible.notInVersion' => 'Этого отрывка нет в этом переводе.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Этого отрывка нет в этом переводе.',
 			'bible.marks' => 'Мои стихи',
 			'bible.favorites' => 'Избранное',
 			'bible.highlights' => 'Выделенные',
@@ -8231,6 +8234,7 @@ extension on TranslationsRu {
 			'bible.listen.play' => 'Слушать',
 			'bible.listen.pause' => 'Пауза',
 			'bible.listen.creditHint' => 'Открыть сайт Trésorsonore',
+			'bible.listen.creditHintBsb' => 'Открыть сайт OpenBible.com',
 			'bible.listen.progress' => 'Ход главы',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} из ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} мин ${s} с',
@@ -8239,7 +8243,7 @@ extension on TranslationsRu {
 			'bible.listen.collapse' => 'Свернуть',
 			'bible.listen.more' => 'Ещё',
 			'bible.listen.share' => 'Поделиться',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Выбрать книгу и главу',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Только голос',
@@ -8247,8 +8251,8 @@ extension on TranslationsRu {
 			'bible.listen.variantMain' => 'Основная версия',
 			'bible.listen.variantVoice' => 'Только голос',
 			'bible.listen.read' => 'Читать',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Голос Trésorsonore читает французский перевод Луи Сегона 1910 года.',
+			'bible.listen.voiceInfoBsb' => 'Барри Хейз читает Berean Standard Bible (BSB).',
 			'bible.listen.music' => 'Фоновая музыка',
 			'bible.listen.noMusic' => 'Без музыки',
 			'bible.listen.musicLow' => 'Тихо',
@@ -8269,7 +8273,7 @@ extension on TranslationsRu {
 			'bible.listen.offline' => 'Нет сети',
 			'bible.listen.offlineText' => 'Этой главы ещё нет на твоём телефоне.',
 			'bible.listen.phoneVoice' => 'Слушать голосом телефона',
-			'bible.listen.fromStart' => 'Trésorsonore читает главу с начала.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} читает главу с начала.',
 			'bible.listen.fromChapter' => 'Слушать главу',
 			'bible.listen.stopMusic' => 'Остановить музыку',
 			'bible.listen.open' => 'Открыть прослушивание',
@@ -8673,10 +8677,10 @@ extension on TranslationsRu {
 			'biblePlan.order' => 'Порядок',
 			'biblePlan.orders.canonical' => 'Книга за книгой',
 			'biblePlan.orders.parallel' => 'ВЗ + НЗ каждый день',
-			'biblePlan.reminder' => 'Ежедневное напоминание',
-			'biblePlan.reminderAt' => 'Время напоминания',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.reminder' => 'Ежедневное напоминание',
+			'biblePlan.reminderAt' => 'Время напоминания',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => 'Глав: ${chapters}, дней: ${days}, примерно ${perDay} в день',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} глава', few: '${n} главы', many: '${n} глав', other: '${n} главы', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'за ${days}',
@@ -9187,10 +9191,10 @@ extension on TranslationsRu {
 			'finances.categories.other' => 'Другое',
 			'finances.plan.title' => 'Мой план на месяц',
 			'finances.plan.noIncome' => 'Запиши свои доходы: план заполнится сам.',
-			'finances.plan.fixed' => 'фикс.',
-			'finances.plan.toGive' => ({required Object amount}) => 'Отдать: ${amount}',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.fixed' => 'фикс.',
+			'finances.plan.toGive' => ({required Object amount}) => 'Отдать: ${amount}',
 			'finances.plan.given' => 'Отдано',
 			'finances.plan.carried' => ({required Object amount}) => 'из них ${amount} перенесено',
 			'finances.plan.toSave' => ({required Object amount}) => 'Отложить: ${amount}',
@@ -9701,10 +9705,10 @@ extension on TranslationsRu {
 			'games.offlineTitle' => 'Играть офлайн',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: 'Скачай ${n} урок этого курса', few: 'Скачай ${n} урока этого курса', many: 'Скачай ${n} уроков этого курса', other: 'Скачай ${n} урока этого курса', ), 
 			'games.offlineKept' => 'Курс сохранён на телефоне',
-			'games.offlineLoading' => 'Загрузка…',
-			'games.offlineUpdate' => 'Обновить',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineLoading' => 'Загрузка…',
+			'games.offlineUpdate' => 'Обновить',
 			'games.offlineRemove' => 'Удалить с телефона',
 			'games.offlineDone' => 'Курс сохранён: можно играть без сети.',
 			'games.offlineBanner' => 'Офлайн: уроки отправятся, как только вернётся сеть.',

@@ -84,21 +84,30 @@ final class JourneyVersesFamily extends $Family
   String toString() => r'journeyVersesProvider';
 }
 
-/// Where the player stands on « La conquête de Canaan »: kept on the phone
-/// (key `flight_journey`), at sign-out too, like the bookmark of the Bible.
-/// No points from the server: the journey is played to keep the Word.
+/// Where the player stands on « La conquête de Canaan »: the stars of each
+/// stage won (« L'Exode », 10/12/2026), kept on the phone (key
+/// `exodus_journey`), at sign-out too, like the bookmark of the Bible. The
+/// journey of before (`flight_journey`, the hearts kept) is taken over, its
+/// hearts as stars, and no longer written. No points from the server: the
+/// journey is played to keep the Word.
 
 @ProviderFor(FlightJourney)
 final flightJourneyProvider = FlightJourneyProvider._();
 
-/// Where the player stands on « La conquête de Canaan »: kept on the phone
-/// (key `flight_journey`), at sign-out too, like the bookmark of the Bible.
-/// No points from the server: the journey is played to keep the Word.
+/// Where the player stands on « La conquête de Canaan »: the stars of each
+/// stage won (« L'Exode », 10/12/2026), kept on the phone (key
+/// `exodus_journey`), at sign-out too, like the bookmark of the Bible. The
+/// journey of before (`flight_journey`, the hearts kept) is taken over, its
+/// hearts as stars, and no longer written. No points from the server: the
+/// journey is played to keep the Word.
 final class FlightJourneyProvider
     extends $NotifierProvider<FlightJourney, JourneyProgress> {
-  /// Where the player stands on « La conquête de Canaan »: kept on the phone
-  /// (key `flight_journey`), at sign-out too, like the bookmark of the Bible.
-  /// No points from the server: the journey is played to keep the Word.
+  /// Where the player stands on « La conquête de Canaan »: the stars of each
+  /// stage won (« L'Exode », 10/12/2026), kept on the phone (key
+  /// `exodus_journey`), at sign-out too, like the bookmark of the Bible. The
+  /// journey of before (`flight_journey`, the hearts kept) is taken over, its
+  /// hearts as stars, and no longer written. No points from the server: the
+  /// journey is played to keep the Word.
   FlightJourneyProvider._()
     : super(
         from: null,
@@ -126,11 +135,14 @@ final class FlightJourneyProvider
   }
 }
 
-String _$flightJourneyHash() => r'b8faaf99bc7f8149350c0fc8fdde22a30703c814';
+String _$flightJourneyHash() => r'4095ca716cd457571c92d8a2f62654d04623e98c';
 
-/// Where the player stands on « La conquête de Canaan »: kept on the phone
-/// (key `flight_journey`), at sign-out too, like the bookmark of the Bible.
-/// No points from the server: the journey is played to keep the Word.
+/// Where the player stands on « La conquête de Canaan »: the stars of each
+/// stage won (« L'Exode », 10/12/2026), kept on the phone (key
+/// `exodus_journey`), at sign-out too, like the bookmark of the Bible. The
+/// journey of before (`flight_journey`, the hearts kept) is taken over, its
+/// hearts as stars, and no longer written. No points from the server: the
+/// journey is played to keep the Word.
 
 abstract class _$FlightJourney extends $Notifier<JourneyProgress> {
   JourneyProgress build();

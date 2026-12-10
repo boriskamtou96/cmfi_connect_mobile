@@ -204,7 +204,7 @@ void main() {
     final app = await openBible(tester);
     // read in an isolate: its skeleton would shimmer under pumpAndSettle
     await tester.runAsync(
-      () => app.container.read(bibleDictionaryProvider('en').future),
+      () => app.container.read(bibleDictionaryProvider('fr').future),
     );
     await scrollTo(tester, find.text('Approfondir'), 200);
     final card = find.text('Dictionnaire');

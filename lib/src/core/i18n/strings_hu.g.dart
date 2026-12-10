@@ -4221,6 +4221,8 @@ class _Translations$bible$studyHome$hu extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Igehely vagy szavak';
 	@override String get concordance => 'Konkordancia';
 	@override String get concordanceText => 'Egy szó az egész Bibliában';
+	@override String get dictionary => 'Szótár';
+	@override String get dictionaryText => 'A Biblia személyei, helyei és szavai';
 	@override String get meditation => 'Elmélkedés';
 	@override String get meditationText => 'A mai ige, átelmélkedve';
 	@override String get versions => 'Fordítások';
@@ -7989,6 +7991,8 @@ extension on TranslationsHu {
 			'bible.studyHome.searchText' => 'Igehely vagy szavak',
 			'bible.studyHome.concordance' => 'Konkordancia',
 			'bible.studyHome.concordanceText' => 'Egy szó az egész Bibliában',
+			'bible.studyHome.dictionary' => 'Szótár',
+			'bible.studyHome.dictionaryText' => 'A Biblia személyei, helyei és szavai',
 			'bible.studyHome.meditation' => 'Elmélkedés',
 			'bible.studyHome.meditationText' => 'A mai ige, átelmélkedve',
 			'bible.studyHome.versions' => 'Fordítások',
@@ -8336,10 +8340,10 @@ extension on TranslationsHu {
 			'biblePlan.orders.parallel' => 'Ó- + Újszövetség naponta',
 			'biblePlan.reminder' => 'Napi emlékeztető',
 			'biblePlan.reminderAt' => 'Emlékeztető ideje',
-			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} fejezet ${days} nap alatt, naponta kb. ${perDay}',
-			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} fejezet', other: '${n} fejezet', ), 
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} fejezet ${days} nap alatt, naponta kb. ${perDay}',
+			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} fejezet', other: '${n} fejezet', ), 
 			'biblePlan.inDays' => ({required Object days}) => '${days} alatt',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'naponta kb. ${perDay}',
 			'biblePlan.customDays' => 'Napok száma',
@@ -8850,10 +8854,10 @@ extension on TranslationsHu {
 			'finances.plan.noIncome' => 'Rögzítsd a jövedelmedet: a terved magától kitöltődik.',
 			'finances.plan.fixed' => 'fix',
 			'finances.plan.toGive' => ({required Object amount}) => 'Adandó: ${amount}',
-			'finances.plan.given' => 'Megadva',
-			'finances.plan.carried' => ({required Object amount}) => 'ebből ${amount} áthozva',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.given' => 'Megadva',
+			'finances.plan.carried' => ({required Object amount}) => 'ebből ${amount} áthozva',
 			'finances.plan.toSave' => ({required Object amount}) => 'Félreteendő: ${amount}',
 			'finances.plan.saved' => 'Félretéve',
 			'finances.plan.choosePercent' => 'Válassz százalékot',
@@ -9364,10 +9368,10 @@ extension on TranslationsHu {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'A kurzus leckéjének letöltése', other: 'A kurzus ${n} leckéjének letöltése', ), 
 			'games.offlineKept' => 'A kurzus a telefonodon van',
 			'games.offlineLoading' => 'Letöltés…',
-			'games.offlineUpdate' => 'Frissítés',
-			'games.offlineRemove' => 'Eltávolítás a telefonról',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineUpdate' => 'Frissítés',
+			'games.offlineRemove' => 'Eltávolítás a telefonról',
 			'games.offlineDone' => 'A kurzus letöltve: hálózat nélkül is játszhatsz.',
 			'games.offlineBanner' => 'Offline: a leckéid elküldődnek, amint visszatér a hálózat.',
 			'games.flightShort' => 'Bónusz',

@@ -4680,6 +4680,8 @@ class _Translations$bible$studyHome$ar extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'مقطع أو كلمات';
 	@override String get concordance => 'فهرس الكلمات';
 	@override String get concordanceText => 'كلمة في الكتاب المقدس كله';
+	@override String get dictionary => 'القاموس';
+	@override String get dictionaryText => 'أشخاص الكتاب المقدس وأماكنه وكلماته';
 	@override String get meditation => 'تأمل';
 	@override String get meditationText => 'آية اليوم، للتأمل';
 	@override String get versions => 'الترجمات';
@@ -8549,6 +8551,8 @@ extension on TranslationsAr {
 			'bible.studyHome.searchText' => 'مقطع أو كلمات',
 			'bible.studyHome.concordance' => 'فهرس الكلمات',
 			'bible.studyHome.concordanceText' => 'كلمة في الكتاب المقدس كله',
+			'bible.studyHome.dictionary' => 'القاموس',
+			'bible.studyHome.dictionaryText' => 'أشخاص الكتاب المقدس وأماكنه وكلماته',
 			'bible.studyHome.meditation' => 'تأمل',
 			'bible.studyHome.meditationText' => 'آية اليوم، للتأمل',
 			'bible.studyHome.versions' => 'الترجمات',
@@ -8896,10 +8900,10 @@ extension on TranslationsAr {
 			'biblePlan.orders.parallel' => 'العهدان كل يوم',
 			'biblePlan.reminder' => 'تذكير يومي',
 			'biblePlan.reminderAt' => 'وقت التذكير',
-			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} أصحاحًا في ${days} يومًا، نحو ${perDay} في اليوم',
-			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} أصحاح', one: 'أصحاح واحد', two: 'أصحاحان', few: '${n} أصحاحات', many: '${n} أصحاحًا', other: '${n} أصحاح', ), 
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} أصحاحًا في ${days} يومًا، نحو ${perDay} في اليوم',
+			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} أصحاح', one: 'أصحاح واحد', two: 'أصحاحان', few: '${n} أصحاحات', many: '${n} أصحاحًا', other: '${n} أصحاح', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'في ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'نحو ${perDay} في اليوم',
 			'biblePlan.customDays' => 'عدد الأيام',
@@ -9410,10 +9414,10 @@ extension on TranslationsAr {
 			'finances.plan.noIncome' => 'سجِّل دخلك: خطتك تمتلئ وحدها.',
 			'finances.plan.fixed' => 'ثابت',
 			'finances.plan.toGive' => ({required Object amount}) => 'للعطاء: ${amount}',
-			'finances.plan.given' => 'أُعطي',
-			'finances.plan.carried' => ({required Object amount}) => 'منها ${amount} مُرحَّلة',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.given' => 'أُعطي',
+			'finances.plan.carried' => ({required Object amount}) => 'منها ${amount} مُرحَّلة',
 			'finances.plan.toSave' => ({required Object amount}) => 'للادخار: ${amount}',
 			'finances.plan.saved' => 'ادُّخر',
 			'finances.plan.choosePercent' => 'اختر نسبة مئوية',
@@ -9924,10 +9928,10 @@ extension on TranslationsAr {
 			'games.offlineBanner' => 'دون اتصال: ستُرسل دروسك فور عودة الشبكة.',
 			'games.flightShort' => 'مكافأة',
 			'games.offlineKeptShort' => 'محفوظ',
-			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا دروس', one: 'درس واحد', two: 'درسان', few: '${n} دروس', many: '${n} درسًا', other: '${n} درس', ), 
-			'games.flightTitle' => 'آية في الطيران',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا دروس', one: 'درس واحد', two: 'درسان', few: '${n} دروس', many: '${n} درسًا', other: '${n} درس', ), 
+			'games.flightTitle' => 'آية في الطيران',
 			'games.flightText' => 'مكافأة: التقط كلمات الآية بالترتيب',
 			'games.flightHint' => 'المس فوق زوي أو تحتها لتطير، والتقط الكلمات بالترتيب.',
 			'games.flightWon' => 'حُفظت الآية!',

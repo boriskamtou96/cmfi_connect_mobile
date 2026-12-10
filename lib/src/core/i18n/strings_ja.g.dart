@@ -4081,6 +4081,8 @@ class _Translations$bible$studyHome$ja extends Translations$bible$studyHome$fr {
 	@override String get searchText => '箇所や言葉で';
 	@override String get concordance => 'コンコーダンス';
 	@override String get concordanceText => '聖書全体で言葉を探す';
+	@override String get dictionary => '辞典';
+	@override String get dictionaryText => '聖書の人物・地名・ことば';
 	@override String get meditation => '黙想';
 	@override String get meditationText => '今日の御言葉を黙想する';
 	@override String get versions => '訳';
@@ -7824,6 +7826,8 @@ extension on TranslationsJa {
 			'bible.studyHome.searchText' => '箇所や言葉で',
 			'bible.studyHome.concordance' => 'コンコーダンス',
 			'bible.studyHome.concordanceText' => '聖書全体で言葉を探す',
+			'bible.studyHome.dictionary' => '辞典',
+			'bible.studyHome.dictionaryText' => '聖書の人物・地名・ことば',
 			'bible.studyHome.meditation' => '黙想',
 			'bible.studyHome.meditationText' => '今日の御言葉を黙想する',
 			'bible.studyHome.versions' => '訳',
@@ -8171,10 +8175,10 @@ extension on TranslationsJa {
 			'biblePlan.orders.parallel' => '毎日 旧約+新約',
 			'biblePlan.reminder' => '毎日のリマインダー',
 			'biblePlan.reminderAt' => 'リマインダーの時刻',
-			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days}日で${chapters}章、1日あたり約${perDay}',
-			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}章', ), 
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days}日で${chapters}章、1日あたり約${perDay}',
+			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}章', ), 
 			'biblePlan.inDays' => ({required Object days}) => '${days}で',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => '1日あたり約${perDay}',
 			'biblePlan.customDays' => '日数',
@@ -8685,10 +8689,10 @@ extension on TranslationsJa {
 			'finances.plan.noIncome' => '収入を記録しよう。計画が自動で埋まります。',
 			'finances.plan.fixed' => '固定',
 			'finances.plan.toGive' => ({required Object amount}) => 'ささげる額: ${amount}',
-			'finances.plan.given' => 'ささげた',
-			'finances.plan.carried' => ({required Object amount}) => 'うち ${amount} は繰り越し',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.given' => 'ささげた',
+			'finances.plan.carried' => ({required Object amount}) => 'うち ${amount} は繰り越し',
 			'finances.plan.toSave' => ({required Object amount}) => '取り分ける額: ${amount}',
 			'finances.plan.saved' => '取り分けた',
 			'finances.plan.choosePercent' => '割合を選ぶ',
@@ -9199,10 +9203,10 @@ extension on TranslationsJa {
 			'games.orderHint' => '正しい順にタップしてね。場所をタップすると空になります。',
 			'games.matchHint' => '左の項目をタップして、対応する右の項目をタップしてね。',
 			'games.offlineTitle' => 'オフラインで遊ぶ',
-			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'このコースの${n}つのレッスンをダウンロード', ), 
-			'games.offlineKept' => 'コースをスマホに保存済み',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'このコースの${n}つのレッスンをダウンロード', ), 
+			'games.offlineKept' => 'コースをスマホに保存済み',
 			'games.offlineLoading' => 'ダウンロード中…',
 			'games.offlineUpdate' => '更新',
 			'games.offlineRemove' => 'スマホから削除',

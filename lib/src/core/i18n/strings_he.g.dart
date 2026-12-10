@@ -4361,6 +4361,8 @@ class _Translations$bible$studyHome$he extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'קטע או מילים';
 	@override String get concordance => 'מפתח מילים';
 	@override String get concordanceText => 'מילה בכל המקרא';
+	@override String get dictionary => 'מילון';
+	@override String get dictionaryText => 'אנשים, מקומות ומילים בכתבי הקודש';
 	@override String get meditation => 'הגות';
 	@override String get meditationText => 'פסוק היום, בהגות';
 	@override String get versions => 'תרגומים';
@@ -8157,6 +8159,8 @@ extension on TranslationsHe {
 			'bible.studyHome.searchText' => 'קטע או מילים',
 			'bible.studyHome.concordance' => 'מפתח מילים',
 			'bible.studyHome.concordanceText' => 'מילה בכל המקרא',
+			'bible.studyHome.dictionary' => 'מילון',
+			'bible.studyHome.dictionaryText' => 'אנשים, מקומות ומילים בכתבי הקודש',
 			'bible.studyHome.meditation' => 'הגות',
 			'bible.studyHome.meditationText' => 'פסוק היום, בהגות',
 			'bible.studyHome.versions' => 'תרגומים',
@@ -8504,10 +8508,10 @@ extension on TranslationsHe {
 			'biblePlan.orders.parallel' => 'ישנה + חדשה בכל יום',
 			'biblePlan.reminder' => 'תזכורת יומית',
 			'biblePlan.reminderAt' => 'שעת התזכורת',
-			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} פרקים ב-${days} ימים, בערך ${perDay} ביום',
-			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'פרק אחד', two: 'שני פרקים', other: '${n} פרקים', ), 
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} פרקים ב-${days} ימים, בערך ${perDay} ביום',
+			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'פרק אחד', two: 'שני פרקים', other: '${n} פרקים', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'ב-${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'בערך ${perDay} ביום',
 			'biblePlan.customDays' => 'מספר ימים',
@@ -9018,10 +9022,10 @@ extension on TranslationsHe {
 			'finances.plan.noIncome' => 'רשום את ההכנסות שלך: התוכנית תתמלא מעצמה.',
 			'finances.plan.fixed' => 'קבוע',
 			'finances.plan.toGive' => ({required Object amount}) => 'לתת: ${amount}',
-			'finances.plan.given' => 'ניתן',
-			'finances.plan.carried' => ({required Object amount}) => 'מתוכם ${amount} הועברו',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.given' => 'ניתן',
+			'finances.plan.carried' => ({required Object amount}) => 'מתוכם ${amount} הועברו',
 			'finances.plan.toSave' => ({required Object amount}) => 'להפריש: ${amount}',
 			'finances.plan.saved' => 'הופרש',
 			'finances.plan.choosePercent' => 'בחר אחוז',
@@ -9532,10 +9536,10 @@ extension on TranslationsHe {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'הורד את השיעור של הקורס הזה', two: 'הורד את שני השיעורים של הקורס הזה', other: 'הורד את ${n} השיעורים של הקורס הזה', ), 
 			'games.offlineKept' => 'הקורס שמור בטלפון שלך',
 			'games.offlineLoading' => 'מוריד…',
-			'games.offlineUpdate' => 'עדכן',
-			'games.offlineRemove' => 'הסר מהטלפון',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineUpdate' => 'עדכן',
+			'games.offlineRemove' => 'הסר מהטלפון',
 			'games.offlineDone' => 'הקורס נשמר: אפשר לשחק בלי רשת.',
 			'games.offlineBanner' => 'לא מקוון: השיעורים שלך יישלחו ברגע שהרשת תחזור.',
 			'games.flightShort' => 'בונוס',

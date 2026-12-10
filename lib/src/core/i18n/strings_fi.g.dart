@@ -4221,6 +4221,8 @@ class _Translations$bible$studyHome$fi extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Kohta tai sanoja';
 	@override String get concordance => 'Konkordanssi';
 	@override String get concordanceText => 'Sana koko Raamatussa';
+	@override String get dictionary => 'Sanakirja';
+	@override String get dictionaryText => 'Raamatun henkilöt, paikat ja sanat';
 	@override String get meditation => 'Mietiskely';
 	@override String get meditationText => 'Päivän jae, mietiskelty';
 	@override String get versions => 'Käännökset';
@@ -7987,6 +7989,8 @@ extension on TranslationsFi {
 			'bible.studyHome.searchText' => 'Kohta tai sanoja',
 			'bible.studyHome.concordance' => 'Konkordanssi',
 			'bible.studyHome.concordanceText' => 'Sana koko Raamatussa',
+			'bible.studyHome.dictionary' => 'Sanakirja',
+			'bible.studyHome.dictionaryText' => 'Raamatun henkilöt, paikat ja sanat',
 			'bible.studyHome.meditation' => 'Mietiskely',
 			'bible.studyHome.meditationText' => 'Päivän jae, mietiskelty',
 			'bible.studyHome.versions' => 'Käännökset',
@@ -8334,10 +8338,10 @@ extension on TranslationsFi {
 			'biblePlan.orders.parallel' => 'VT + UT joka päivä',
 			'biblePlan.reminder' => 'Päivittäinen muistutus',
 			'biblePlan.reminderAt' => 'Muistutuksen aika',
-			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} lukua ${days} päivässä, noin ${perDay} päivässä',
-			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} luku', other: '${n} lukua', ), 
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} lukua ${days} päivässä, noin ${perDay} päivässä',
+			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} luku', other: '${n} lukua', ), 
 			'biblePlan.inDays' => ({required Object days}) => '${days} aikana',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'noin ${perDay} päivässä',
 			'biblePlan.customDays' => 'Päivien määrä',
@@ -8848,10 +8852,10 @@ extension on TranslationsFi {
 			'finances.plan.noIncome' => 'Kirjaa tulosi: suunnitelmasi täyttyy itsestään.',
 			'finances.plan.fixed' => 'kiinteä',
 			'finances.plan.toGive' => ({required Object amount}) => 'Annettavaa: ${amount}',
-			'finances.plan.given' => 'Annettu',
-			'finances.plan.carried' => ({required Object amount}) => 'josta ${amount} siirretty',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.given' => 'Annettu',
+			'finances.plan.carried' => ({required Object amount}) => 'josta ${amount} siirretty',
 			'finances.plan.toSave' => ({required Object amount}) => 'Säästettävää: ${amount}',
 			'finances.plan.saved' => 'Pantu sivuun',
 			'finances.plan.choosePercent' => 'Valitse prosentti',
@@ -9362,10 +9366,10 @@ extension on TranslationsFi {
 			'games.offlineLoading' => 'Ladataan…',
 			'games.offlineUpdate' => 'Päivitä',
 			'games.offlineRemove' => 'Poista puhelimesta',
-			'games.offlineDone' => 'Kurssi tallennettu: voit pelata ilman verkkoyhteyttä.',
-			'games.offlineBanner' => 'Offline: oppituntisi lähetetään heti kun verkkoyhteys palaa.',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineDone' => 'Kurssi tallennettu: voit pelata ilman verkkoyhteyttä.',
+			'games.offlineBanner' => 'Offline: oppituntisi lähetetään heti kun verkkoyhteys palaa.',
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Tallennettu',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} oppitunti', other: '${n} oppituntia', ), 

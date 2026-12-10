@@ -4082,6 +4082,8 @@ class _Translations$bible$studyHome$zh_Hant extends Translations$bible$studyHome
 	@override String get searchText => '一段經文或幾個詞';
 	@override String get concordance => '詞彙索引';
 	@override String get concordanceText => '一個詞在整本聖經中的出現處';
+	@override String get dictionary => '詞典';
+	@override String get dictionaryText => '聖經中的人物、地名和詞語';
 	@override String get meditation => '默想';
 	@override String get meditationText => '默想今天的經文';
 	@override String get versions => '譯本';
@@ -7821,6 +7823,8 @@ extension on TranslationsZhHant {
 			'bible.studyHome.searchText' => '一段經文或幾個詞',
 			'bible.studyHome.concordance' => '詞彙索引',
 			'bible.studyHome.concordanceText' => '一個詞在整本聖經中的出現處',
+			'bible.studyHome.dictionary' => '詞典',
+			'bible.studyHome.dictionaryText' => '聖經中的人物、地名和詞語',
 			'bible.studyHome.meditation' => '默想',
 			'bible.studyHome.meditationText' => '默想今天的經文',
 			'bible.studyHome.versions' => '譯本',
@@ -8168,10 +8172,10 @@ extension on TranslationsZhHant {
 			'biblePlan.orders.parallel' => '每天新舊約並讀',
 			'biblePlan.reminder' => '每日提醒',
 			'biblePlan.reminderAt' => '提醒時間',
-			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} 天讀 ${chapters} 章，每天約 ${perDay}',
-			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 章', ), 
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} 天讀 ${chapters} 章，每天約 ${perDay}',
+			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 章', ), 
 			'biblePlan.inDays' => ({required Object days}) => '${days}內',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => '每天約 ${perDay}',
 			'biblePlan.customDays' => '天數',
@@ -8682,10 +8686,10 @@ extension on TranslationsZhHant {
 			'finances.plan.noIncome' => '記下你的收入：計畫會自動填好。',
 			'finances.plan.fixed' => '固定',
 			'finances.plan.toGive' => ({required Object amount}) => '應奉獻：${amount}',
-			'finances.plan.given' => '已奉獻',
-			'finances.plan.carried' => ({required Object amount}) => '其中 ${amount} 從上月轉入',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.given' => '已奉獻',
+			'finances.plan.carried' => ({required Object amount}) => '其中 ${amount} 從上月轉入',
 			'finances.plan.toSave' => ({required Object amount}) => '應存下：${amount}',
 			'finances.plan.saved' => '已存下',
 			'finances.plan.choosePercent' => '選擇百分比',
@@ -9196,10 +9200,10 @@ extension on TranslationsZhHant {
 			'games.offlineKept' => '課程已保存在你的手機上',
 			'games.offlineLoading' => '下載中…',
 			'games.offlineUpdate' => '更新',
-			'games.offlineRemove' => '從手機移除',
-			'games.offlineDone' => '課程已保存：沒有網路也能玩。',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineRemove' => '從手機移除',
+			'games.offlineDone' => '課程已保存：沒有網路也能玩。',
 			'games.offlineBanner' => '離線中：等網路恢復後，你的課程會馬上傳送。',
 			'games.flightShort' => '加分關卡',
 			'games.offlineKeptShort' => '已保存',

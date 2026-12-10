@@ -2090,6 +2090,8 @@
       "searchText": "一段經文或幾個詞",
       "concordance": "詞彙索引",
       "concordanceText": "一個詞在整本聖經中的出現處",
+      "dictionary": "詞典",
+      "dictionaryText": "聖經中的人物、地名和詞語",
       "meditation": "默想",
       "meditationText": "默想今天的經文",
       "versions": "譯本",

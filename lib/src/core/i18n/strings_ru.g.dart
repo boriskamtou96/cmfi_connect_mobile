@@ -4501,6 +4501,8 @@ class _Translations$bible$studyHome$ru extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Отрывок или слова';
 	@override String get concordance => 'Симфония';
 	@override String get concordanceText => 'Слово во всей Библии';
+	@override String get dictionary => 'Словарь';
+	@override String get dictionaryText => 'Люди, места и слова Библии';
 	@override String get meditation => 'Размышление';
 	@override String get meditationText => 'Размышление над стихом дня';
 	@override String get versions => 'Переводы';
@@ -8324,6 +8326,8 @@ extension on TranslationsRu {
 			'bible.studyHome.searchText' => 'Отрывок или слова',
 			'bible.studyHome.concordance' => 'Симфония',
 			'bible.studyHome.concordanceText' => 'Слово во всей Библии',
+			'bible.studyHome.dictionary' => 'Словарь',
+			'bible.studyHome.dictionaryText' => 'Люди, места и слова Библии',
 			'bible.studyHome.meditation' => 'Размышление',
 			'bible.studyHome.meditationText' => 'Размышление над стихом дня',
 			'bible.studyHome.versions' => 'Переводы',
@@ -8671,10 +8675,10 @@ extension on TranslationsRu {
 			'biblePlan.orders.parallel' => 'ВЗ + НЗ каждый день',
 			'biblePlan.reminder' => 'Ежедневное напоминание',
 			'biblePlan.reminderAt' => 'Время напоминания',
-			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => 'Глав: ${chapters}, дней: ${days}, примерно ${perDay} в день',
-			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} глава', few: '${n} главы', many: '${n} глав', other: '${n} главы', ), 
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => 'Глав: ${chapters}, дней: ${days}, примерно ${perDay} в день',
+			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} глава', few: '${n} главы', many: '${n} глав', other: '${n} главы', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'за ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'примерно ${perDay} в день',
 			'biblePlan.customDays' => 'Число дней',
@@ -9185,10 +9189,10 @@ extension on TranslationsRu {
 			'finances.plan.noIncome' => 'Запиши свои доходы: план заполнится сам.',
 			'finances.plan.fixed' => 'фикс.',
 			'finances.plan.toGive' => ({required Object amount}) => 'Отдать: ${amount}',
-			'finances.plan.given' => 'Отдано',
-			'finances.plan.carried' => ({required Object amount}) => 'из них ${amount} перенесено',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.given' => 'Отдано',
+			'finances.plan.carried' => ({required Object amount}) => 'из них ${amount} перенесено',
 			'finances.plan.toSave' => ({required Object amount}) => 'Отложить: ${amount}',
 			'finances.plan.saved' => 'Отложено',
 			'finances.plan.choosePercent' => 'Выбрать процент',
@@ -9699,10 +9703,10 @@ extension on TranslationsRu {
 			'games.offlineKept' => 'Курс сохранён на телефоне',
 			'games.offlineLoading' => 'Загрузка…',
 			'games.offlineUpdate' => 'Обновить',
-			'games.offlineRemove' => 'Удалить с телефона',
-			'games.offlineDone' => 'Курс сохранён: можно играть без сети.',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineRemove' => 'Удалить с телефона',
+			'games.offlineDone' => 'Курс сохранён: можно играть без сети.',
 			'games.offlineBanner' => 'Офлайн: уроки отправятся, как только вернётся сеть.',
 			'games.flightShort' => 'Бонус',
 			'games.offlineKeptShort' => 'Сохранён',

@@ -2091,6 +2091,8 @@
       "searchText": "经文或词语",
       "concordance": "经文汇编",
       "concordanceText": "一个词在整本圣经中",
+      "dictionary": "词典",
+      "dictionaryText": "圣经中的人物、地名和词语",
       "meditation": "默想",
       "meditationText": "默想今日经文",
       "versions": "译本",

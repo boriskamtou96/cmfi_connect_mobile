@@ -2151,6 +2151,8 @@
       "searchText": "En tekst eller ord",
       "concordance": "Konkordans",
       "concordanceText": "Et ord gjennom hele Bibelen",
+      "dictionary": "Ordbok",
+      "dictionaryText": "Personer, steder og ord i Bibelen",
       "meditation": "Meditasjon",
       "meditationText": "Dagens vers, meditert over",
       "versions": "Oversettelser",

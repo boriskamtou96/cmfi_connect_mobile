@@ -2151,6 +2151,8 @@
       "searchText": "Kohta tai sanoja",
       "concordance": "Konkordanssi",
       "concordanceText": "Sana koko Raamatussa",
+      "dictionary": "Sanakirja",
+      "dictionaryText": "Raamatun henkilöt, paikat ja sanat",
       "meditation": "Mietiskely",
       "meditationText": "Päivän jae, mietiskelty",
       "versions": "Käännökset",

@@ -4221,6 +4221,8 @@ class _Translations$bible$studyHome$nb extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'En tekst eller ord';
 	@override String get concordance => 'Konkordans';
 	@override String get concordanceText => 'Et ord gjennom hele Bibelen';
+	@override String get dictionary => 'Ordbok';
+	@override String get dictionaryText => 'Personer, steder og ord i Bibelen';
 	@override String get meditation => 'Meditasjon';
 	@override String get meditationText => 'Dagens vers, meditert over';
 	@override String get versions => 'Oversettelser';
@@ -7984,6 +7986,8 @@ extension on TranslationsNb {
 			'bible.studyHome.searchText' => 'En tekst eller ord',
 			'bible.studyHome.concordance' => 'Konkordans',
 			'bible.studyHome.concordanceText' => 'Et ord gjennom hele Bibelen',
+			'bible.studyHome.dictionary' => 'Ordbok',
+			'bible.studyHome.dictionaryText' => 'Personer, steder og ord i Bibelen',
 			'bible.studyHome.meditation' => 'Meditasjon',
 			'bible.studyHome.meditationText' => 'Dagens vers, meditert over',
 			'bible.studyHome.versions' => 'Oversettelser',
@@ -8331,10 +8335,10 @@ extension on TranslationsNb {
 			'biblePlan.orders.parallel' => 'GT + NT hver dag',
 			'biblePlan.reminder' => 'Daglig påminnelse',
 			'biblePlan.reminderAt' => 'Tidspunkt for påminnelsen',
-			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} kapitler på ${days} dager, omtrent ${perDay} om dagen',
-			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} kapittel', other: '${n} kapitler', ), 
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} kapitler på ${days} dager, omtrent ${perDay} om dagen',
+			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} kapittel', other: '${n} kapitler', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'på ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'omtrent ${perDay} om dagen',
 			'biblePlan.customDays' => 'Antall dager',
@@ -8845,10 +8849,10 @@ extension on TranslationsNb {
 			'finances.plan.noIncome' => 'Før inntekten din: planen fyller seg ut av seg selv.',
 			'finances.plan.fixed' => 'fast',
 			'finances.plan.toGive' => ({required Object amount}) => 'Å gi: ${amount}',
-			'finances.plan.given' => 'Gitt',
-			'finances.plan.carried' => ({required Object amount}) => '${amount} av det overført',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.given' => 'Gitt',
+			'finances.plan.carried' => ({required Object amount}) => '${amount} av det overført',
 			'finances.plan.toSave' => ({required Object amount}) => 'Å sette av: ${amount}',
 			'finances.plan.saved' => 'Satt av',
 			'finances.plan.choosePercent' => 'Velg en prosent',
@@ -9359,10 +9363,10 @@ extension on TranslationsNb {
 			'games.offlineDone' => 'Kurset er lagret: du kan spille uten nett.',
 			'games.offlineBanner' => 'Uten nett: leksjonene dine sendes så snart nettverket er tilbake.',
 			'games.flightShort' => 'Bonus',
-			'games.offlineKeptShort' => 'Lagret',
-			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} leksjon', other: '${n} leksjoner', ), 
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineKeptShort' => 'Lagret',
+			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} leksjon', other: '${n} leksjoner', ), 
 			'games.flightTitle' => 'Vers på flukt',
 			'games.flightText' => 'Bonus: fang ordene i et vers i riktig rekkefølge',
 			'games.flightHint' => 'Trykk over eller under Zoé for å få henne til å fly, og fang ordene i rekkefølge.',

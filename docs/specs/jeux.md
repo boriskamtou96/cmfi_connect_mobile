@@ -130,6 +130,16 @@ Demandé le 13/11/2026 après les essais sur téléphone (« les titres des leç
 - Un parcours de questions du tout débutant au maître : 10 niveaux (Premiers pas, Débutant, Apprenti, Initié, Intermédiaire, Confirmé, Avancé, Expert, Érudit, Maître), 6 leçons chacun, 480 questions (choix, vrai/faux, versets à trou, ordre, paires). Code `parcours`, `data/games/parcours.fr.json` côté serveur, publié dès le déploiement (choix de l'utilisateur), importé au démarrage comme les autres parcours livrés.
 - Écrit et relu par l'IA, chaque fait et chaque citation vérifiés dans la Segond 1910 ; pas de relecture humaine avant publication : une erreur se corrige dans le back-office.
 
+### I. « L'Exode » (10/12/2026)
+
+- Conception : `docs/superpowers/specs/2026-12-10-exode-design.md`, plan : `docs/superpowers/plans/2026-12-10-exode.md`. L'utilisateur voulait « un jeu d'aventure biblique, pas une simple détermination de verset » : les 4 premières étapes du voyage (l'Égypte, la sortie d'Égypte, la mer Rouge, Élim) deviennent des épisodes vécus par un jeune Israélite, Zoé racontant (`ExodusScreen`, `/games/exodus?stage=`).
+- Un épisode : le récit (3 pages, « Passer le récit ») et la promesse de l'étape (son verset), une décision, une épreuve, une seconde décision, puis la promesse à graver (60 % des mots masqués, à retrouver dans l'ordre parmi des étiquettes). Trois jauges du peuple, Foi, Vivres et Unité (de 0 à 5, 3 au départ de chaque étape), bougent avec les choix (trois par décision) et l'épreuve (réussie +1, passée 0, ratée −2 sur sa jauge).
+- Une jauge à 0 fait vaciller le peuple : réciter la promesse (40 % masqués, 2 erreurs au plus) la relève à 2, une fois par étape ; une récitation ratée ou une seconde chute fait perdre l'étape (« Recommencer l'étape »).
+- Étoiles (1 à 3) : l'étape gagnée, sans invocation avec 9 points de jauges au moins, et la gravure sans faute. Elles remplacent les cœurs sur la carte (clé `exodus_journey`, qui reprend `flight_journey` : les cœurs y deviennent des étoiles).
+- Épreuves : les briques (Égypte, Flame : lâcher les briques sur la pile, 8 à poser), la colonne de feu et la mer (Flame : marcher sur trois files, éviter les rochers, rassembler les familles, 24 s), les douze sources (Élim, grille Flutter de canaux à tourner pour mener l'eau aux palmiers, 45 s). Avec un lecteur d'écran, l'épreuve est passée pour le joueur (résultat moyen).
+- Les étapes 5 à 12 se jouent encore en vol ; leur score s'écrit en étoiles. « Mes promesses » (sur la carte) liste les versets des étapes gagnées.
+- Logique pure et testée : `domain/exodus.dart` (jauges, épisodes, déroulé `ExodusRun`, étoiles), `domain/recitation.dart`, `domain/exodus_trials.dart`. Textes `games.exodus` dans les 32 langues (récits fidèles à la Segond 1910 : Exode 5 ; 12 ; 14 ; 15.22-27 ; traductions par IA à faire relire).
+
 ---
 
 ## 1. Vocabulaire

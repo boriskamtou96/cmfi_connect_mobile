@@ -2115,6 +2115,7 @@ class _Translations$finances$zh_Hant extends Translations$finances$zh {
 	@override late final _Translations$finances$advice$zh_Hant advice = _Translations$finances$advice$zh_Hant._(_root);
 	@override late final _Translations$finances$categoryWords$zh_Hant categoryWords = _Translations$finances$categoryWords$zh_Hant._(_root);
 	@override late final _Translations$finances$export$zh_Hant export = _Translations$finances$export$zh_Hant._(_root);
+	@override late final _Translations$finances$offline$zh_Hant offline = _Translations$finances$offline$zh_Hant._(_root);
 }
 
 // Path: fasts
@@ -4654,6 +4655,21 @@ class _Translations$finances$export$zh_Hant extends Translations$finances$export
 		other: '${n} 筆紀錄',
 	);
 	@override late final _Translations$finances$export$doc$zh_Hant doc = _Translations$finances$export$doc$zh_Hant._(_root);
+}
+
+// Path: finances.offline
+class _Translations$finances$offline$zh_Hant extends Translations$finances$offline$zh {
+	_Translations$finances$offline$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '${n} 項變更正在等待網路以便傳送',
+	);
+	@override String get refused => '一項在沒有網路時做的變更未被接受，已經撤銷。';
+	@override String get logoutTitle => '我的財務尚未傳送';
+	@override String get logoutText => '在沒有網路時於「我的財務」所做的變更尚未傳送。如果現在登出，這些變更將會遺失。';
 }
 
 // Path: journey.groups
@@ -8839,6 +8855,10 @@ extension on TranslationsZhHant {
 			'finances.export.doc.total' => '總計',
 			'finances.export.doc.kind' => '類型',
 			'finances.export.doc.detail' => '明細',
+			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 項變更正在等待網路以便傳送', ), 
+			'finances.offline.refused' => '一項在沒有網路時做的變更未被接受，已經撤銷。',
+			'finances.offline.logoutTitle' => '我的財務尚未傳送',
+			'finances.offline.logoutText' => '在沒有網路時於「我的財務」所做的變更尚未傳送。如果現在登出，這些變更將會遺失。',
 			'fasts.title' => '我的禁食',
 			'fasts.intro' => '為神分別出來：選擇你的禁食方式和禁食的目的。每守住一天，都會計入你的報告。',
 			'fasts.moreSubtitle' => '完全禁食或部分禁食，每天計算',
@@ -9178,12 +9198,12 @@ extension on TranslationsZhHant {
 			'games.offlineUpdate' => '更新',
 			'games.offlineRemove' => '從手機移除',
 			'games.offlineDone' => '課程已保存：沒有網路也能玩。',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineBanner' => '離線中：等網路恢復後，你的課程會馬上傳送。',
 			'games.flightShort' => '加分關卡',
 			'games.offlineKeptShort' => '已保存',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 堂課', ), 
-			_ => null,
-		} ?? switch (path) {
 			'games.flightTitle' => '飛行中的經文',
 			'games.flightText' => '加分關卡：依順序接住一節經文的字詞',
 			'games.flightHint' => '點 Zoé 的上方或下方讓她飛起來，並依順序接住字詞。',

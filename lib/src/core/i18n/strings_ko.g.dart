@@ -2114,6 +2114,7 @@ class _Translations$finances$ko extends Translations$finances$fr {
 	@override late final _Translations$finances$advice$ko advice = _Translations$finances$advice$ko._(_root);
 	@override late final _Translations$finances$categoryWords$ko categoryWords = _Translations$finances$categoryWords$ko._(_root);
 	@override late final _Translations$finances$export$ko export = _Translations$finances$export$ko._(_root);
+	@override late final _Translations$finances$offline$ko offline = _Translations$finances$offline$ko._(_root);
 }
 
 // Path: fasts
@@ -4656,6 +4657,21 @@ class _Translations$finances$export$ko extends Translations$finances$export$fr {
 		other: '기록 ${n}건',
 	);
 	@override late final _Translations$finances$export$doc$ko doc = _Translations$finances$export$doc$ko._(_root);
+}
+
+// Path: finances.offline
+class _Translations$finances$offline$ko extends Translations$finances$offline$fr {
+	_Translations$finances$offline$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
+		other: '${n}개의 변경 사항이 전송을 위해 네트워크를 기다리고 있어요',
+	);
+	@override String get refused => '네트워크 없이 한 변경이 받아들여지지 않아 취소되었어요.';
+	@override String get logoutTitle => '내 재정이 아직 전송되지 않았어요';
+	@override String get logoutText => '네트워크 없이 내 재정에서 한 변경이 아직 전송되지 않았어요. 지금 로그아웃하면 사라져요.';
 }
 
 // Path: journey.groups
@@ -8844,6 +8860,10 @@ extension on TranslationsKo {
 			'finances.export.doc.total' => '합계',
 			'finances.export.doc.kind' => '종류',
 			'finances.export.doc.detail' => '내용',
+			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}개의 변경 사항이 전송을 위해 네트워크를 기다리고 있어요', ), 
+			'finances.offline.refused' => '네트워크 없이 한 변경이 받아들여지지 않아 취소되었어요.',
+			'finances.offline.logoutTitle' => '내 재정이 아직 전송되지 않았어요',
+			'finances.offline.logoutText' => '네트워크 없이 내 재정에서 한 변경이 아직 전송되지 않았어요. 지금 로그아웃하면 사라져요.',
 			'fasts.title' => '나의 금식',
 			'fasts.intro' => '하나님을 위해 자신을 구별해요. 금식의 종류와 금식하는 이유를 정해 보세요. 지킨 날마다 보고서에 기록돼요.',
 			'fasts.moreSubtitle' => '완전 금식 또는 부분 금식, 날마다 기록',
@@ -9180,12 +9200,12 @@ extension on TranslationsKo {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '이 과정의 레슨 ${n}개 내려받기', ), 
 			'games.offlineKept' => '과정을 휴대폰에 보관했어요',
 			'games.offlineLoading' => '내려받는 중…',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineUpdate' => '업데이트',
 			'games.offlineRemove' => '휴대폰에서 삭제',
 			'games.offlineDone' => '과정을 보관했어요. 네트워크 없이도 할 수 있어요.',
 			'games.offlineBanner' => '오프라인: 네트워크가 돌아오면 레슨이 바로 전송돼요.',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightShort' => '보너스',
 			'games.offlineKeptShort' => '보관함',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '레슨 ${n}개', ), 

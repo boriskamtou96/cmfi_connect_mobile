@@ -16,6 +16,7 @@ import '../../../core/utils/date_format.dart';
 import '../../../core/utils/money.dart';
 import '../../../core/widgets/animated_progress_bar.dart';
 import '../../../core/widgets/app_back_button.dart';
+import '../../../core/widgets/app_toast.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/fade_slide_in.dart';
 import '../../../core/widgets/motion.dart';
@@ -23,6 +24,7 @@ import '../../../core/widgets/section_card.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/sub_page.dart';
 import '../../../routing/app_router.dart';
+import '../application/finance_ledger.dart';
 import '../application/finances.dart';
 import '../domain/budget_benchmarks.dart';
 import '../domain/finance.dart';
@@ -70,6 +72,55 @@ class FinancesScreen extends ConsumerWidget {
       ),
       _ => SubPage(title: t.title, child: const _Loading()),
     };
+  }
+}
+
+/// The changes made without network, still on the phone.
+class _Waiting extends StatelessWidget {
+  const _Waiting({required this.count, required this.onRetry});
+
+  final int count;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t;
+    final scheme = Theme.of(context).colorScheme;
+
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        AppSpacing.lg,
+        AppSpacing.md,
+        AppSpacing.lg,
+        0,
+      ),
+      child: Semantics(
+        liveRegion: true,
+        child: Container(
+          padding: const EdgeInsetsDirectional.fromSTEB(14, 4, 4, 4),
+          decoration: BoxDecoration(
+            color: scheme.surfaceContainerHighest,
+            borderRadius: BorderRadius.circular(AppRadius.md),
+          ),
+          child: Row(
+            children: [
+              Icon(AppIcons.offline, size: 18, color: scheme.onSurfaceVariant),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  t.finances.offline.waiting(n: count),
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+              TextButton(onPressed: onRetry, child: Text(t.common.retry)),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
 
@@ -200,6 +251,11 @@ class _MonthPage extends HookConsumerWidget {
         afterEntry(await showAdvisedPlanSheet(context, month: shown.value));
 
     final trend = ref.watch(financeTrendProvider(shown.value)).value;
+    final waiting = ref.watch(financeWaitingProvider);
+    // a change made without network that the server refused, undone
+    ref.listen(financeRefusalsProvider, (_, _) {
+      ref.read(toasterProvider).of(context).error(t.offline.refused);
+    });
 
     final data = month.value;
     return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -211,8 +267,12 @@ class _MonthPage extends HookConsumerWidget {
           child: const Icon(AppIcons.add),
         ),
         body: RefreshIndicator(
-          onRefresh: () =>
-              ref.refresh(financeMonthControllerProvider(shown.value).future),
+          onRefresh: () async {
+            await ref.read(financeLedgerProvider.notifier).send();
+            await ref
+                .read(financeLedgerProvider.notifier)
+                .readMonth(shown.value);
+          },
           child: CustomScrollView(
             slivers: [
               SliverToBoxAdapter(
@@ -264,6 +324,13 @@ class _MonthPage extends HookConsumerWidget {
                   ],
                 ),
               ),
+              if (waiting > 0)
+                SliverToBoxAdapter(
+                  child: _Waiting(
+                    count: waiting,
+                    onRetry: ref.read(financeLedgerProvider.notifier).send,
+                  ),
+                ),
               switch (month) {
                 AsyncError(:final error) => SliverFillRemaining(
                   hasScrollBody: false,

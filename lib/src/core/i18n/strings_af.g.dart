@@ -2207,6 +2207,7 @@ class _Translations$finances$af extends Translations$finances$fr {
 	@override late final _Translations$finances$advice$af advice = _Translations$finances$advice$af._(_root);
 	@override late final _Translations$finances$categoryWords$af categoryWords = _Translations$finances$categoryWords$af._(_root);
 	@override late final _Translations$finances$export$af export = _Translations$finances$export$af._(_root);
+	@override late final _Translations$finances$offline$af offline = _Translations$finances$offline$af._(_root);
 }
 
 // Path: fasts
@@ -4794,6 +4795,22 @@ class _Translations$finances$export$af extends Translations$finances$export$fr {
 		other: '${n} inskrywings',
 	);
 	@override late final _Translations$finances$export$doc$af doc = _Translations$finances$export$doc$af._(_root);
+}
+
+// Path: finances.offline
+class _Translations$finances$offline$af extends Translations$finances$offline$fr {
+	_Translations$finances$offline$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n,
+		one: '${n} verandering wag vir die netwerk om gestuur te word',
+		other: '${n} veranderinge wag vir die netwerk om gestuur te word',
+	);
+	@override String get refused => '\'n Verandering wat sonder netwerk gemaak is, is nie aanvaar nie. Dit is ongedaan gemaak.';
+	@override String get logoutTitle => 'My finansies nog nie gestuur nie';
+	@override String get logoutText => 'Veranderinge wat sonder netwerk in My finansies gemaak is, is nog nie gestuur nie. As jy nou afmeld, sal hulle verlore gaan.';
 }
 
 // Path: journey.groups
@@ -9003,6 +9020,10 @@ extension on TranslationsAf {
 			'finances.export.doc.total' => 'Totaal',
 			'finances.export.doc.kind' => 'Soort',
 			'finances.export.doc.detail' => 'Besonderhede',
+			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} verandering wag vir die netwerk om gestuur te word', other: '${n} veranderinge wag vir die netwerk om gestuur te word', ), 
+			'finances.offline.refused' => '\'n Verandering wat sonder netwerk gemaak is, is nie aanvaar nie. Dit is ongedaan gemaak.',
+			'finances.offline.logoutTitle' => 'My finansies nog nie gestuur nie',
+			'finances.offline.logoutText' => 'Veranderinge wat sonder netwerk in My finansies gemaak is, is nog nie gestuur nie. As jy nou afmeld, sal hulle verlore gaan.',
 			'fasts.title' => 'My vasdae',
 			'fasts.intro' => 'Sonder jou af vir God: kies jou vas en waarvoor jy vas. Elke dag wat jy hou, tel in jou verslag.',
 			'fasts.moreSubtitle' => 'Volle of gedeeltelike vas, elke dag getel',
@@ -9343,12 +9364,12 @@ extension on TranslationsAf {
 			'games.offlineRemove' => 'Verwyder van die foon',
 			'games.offlineDone' => 'Kursus bewaar: jy kan sonder netwerk speel.',
 			'games.offlineBanner' => 'Aflyn: jou lesse sal gestuur word sodra die netwerk terug is.',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Bewaar',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} les', other: '${n} lesse', ), 
 			'games.flightTitle' => 'Vers in vlug',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightText' => 'Bonus: vang die woorde van \'n vers in volgorde',
 			'games.flightHint' => 'Tik bo of onder Zoé om haar te laat vlieg, en vang die woorde in volgorde.',
 			'games.flightWon' => 'Vers geleer!',

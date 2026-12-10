@@ -3365,6 +3365,14 @@
         "kind": "類型",
         "detail": "明細"
       }
+    },
+    "offline": {
+      "waiting(plural, param=n)": {
+        "other": "{n} 項變更正在等待網路以便傳送"
+      },
+      "refused": "一項在沒有網路時做的變更未被接受，已經撤銷。",
+      "logoutTitle": "我的財務尚未傳送",
+      "logoutText": "在沒有網路時於「我的財務」所做的變更尚未傳送。如果現在登出，這些變更將會遺失。"
     }
   },
   "fasts": {

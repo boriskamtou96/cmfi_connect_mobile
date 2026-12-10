@@ -34,6 +34,7 @@ import 'package:cmfi_connect/src/core/services/store_review.dart';
 import 'package:cmfi_connect/src/core/services/voice_reader.dart';
 import 'package:cmfi_connect/src/core/session/account.dart';
 import 'package:cmfi_connect/src/core/storage/account_storage.dart';
+import 'package:cmfi_connect/src/core/storage/local_store.dart';
 import 'package:cmfi_connect/src/core/storage/preferences.dart';
 import 'package:cmfi_connect/src/core/storage/saved_login.dart';
 import 'package:cmfi_connect/src/core/storage/token_storage.dart';
@@ -276,6 +277,9 @@ Future<TestApp> pumpApp(
   FakeSyncApi? syncApi,
   FakeFinancesApi? financesApi,
   FakeFinancesStorage? financesStorage,
+  // the SQLite of the phone (LocalStore): the same one "relaunches" the app
+  // with its data
+  LocalStore? localStore,
   FakePhoneVerification? phoneVerification,
   FakeSocialSignIn? socialSignIn,
   FakePhotoDownloader? photoDownloader,
@@ -463,6 +467,7 @@ Future<TestApp> pumpApp(
       syncedCollectionsProvider.overrideWith(appSyncedCollections),
       financesApiProvider.overrideWithValue(financesServer),
       financesStorageProvider.overrideWithValue(financesKept),
+      if (localStore != null) localStoreProvider.overrideWithValue(localStore),
       voiceReaderProvider.overrideWithValue(voice),
       lockScreenTimerProvider.overrideWithValue(lockScreen),
       reportSendingsApiProvider.overrideWithValue(sendings),

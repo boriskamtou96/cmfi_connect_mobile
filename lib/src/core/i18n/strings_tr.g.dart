@@ -2207,6 +2207,7 @@ class _Translations$finances$tr extends Translations$finances$fr {
 	@override late final _Translations$finances$advice$tr advice = _Translations$finances$advice$tr._(_root);
 	@override late final _Translations$finances$categoryWords$tr categoryWords = _Translations$finances$categoryWords$tr._(_root);
 	@override late final _Translations$finances$export$tr export = _Translations$finances$export$tr._(_root);
+	@override late final _Translations$finances$offline$tr offline = _Translations$finances$offline$tr._(_root);
 }
 
 // Path: fasts
@@ -4795,6 +4796,22 @@ class _Translations$finances$export$tr extends Translations$finances$export$fr {
 		other: '${n} kayıt',
 	);
 	@override late final _Translations$finances$export$doc$tr doc = _Translations$finances$export$doc$tr._(_root);
+}
+
+// Path: finances.offline
+class _Translations$finances$offline$tr extends Translations$finances$offline$fr {
+	_Translations$finances$offline$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
+		one: '${n} değişiklik gönderilmek için ağı bekliyor',
+		other: '${n} değişiklik gönderilmek için ağı bekliyor',
+	);
+	@override String get refused => 'Ağ olmadan yapılan bir değişiklik kabul edilmedi. Geri alındı.';
+	@override String get logoutTitle => 'Finanslarım henüz gönderilmedi';
+	@override String get logoutText => 'Finanslarım\'da ağ olmadan yapılan değişiklikler henüz gönderilmedi. Şimdi çıkış yaparsan kaybolacaklar.';
 }
 
 // Path: journey.groups
@@ -9005,6 +9022,10 @@ extension on TranslationsTr {
 			'finances.export.doc.total' => 'Toplam',
 			'finances.export.doc.kind' => 'Tür',
 			'finances.export.doc.detail' => 'Ayrıntı',
+			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} değişiklik gönderilmek için ağı bekliyor', other: '${n} değişiklik gönderilmek için ağı bekliyor', ), 
+			'finances.offline.refused' => 'Ağ olmadan yapılan bir değişiklik kabul edilmedi. Geri alındı.',
+			'finances.offline.logoutTitle' => 'Finanslarım henüz gönderilmedi',
+			'finances.offline.logoutText' => 'Finanslarım\'da ağ olmadan yapılan değişiklikler henüz gönderilmedi. Şimdi çıkış yaparsan kaybolacaklar.',
 			'fasts.title' => 'Oruçlarım',
 			'fasts.intro' => 'Kendini Tanrı için ayır: orucunu ve ne için oruç tuttuğunu seç. Tutulan her gün raporunda sayılır.',
 			'fasts.moreSubtitle' => 'Tam ya da kısmi oruç, her gün sayılır',
@@ -9344,12 +9365,12 @@ extension on TranslationsTr {
 			'games.offlineUpdate' => 'Güncelle',
 			'games.offlineRemove' => 'Telefondan kaldır',
 			'games.offlineDone' => 'Kurs saklandı: ağ olmadan oynayabilirsin.',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineBanner' => 'Çevrimdışı: derslerin ağ gelir gelmez gönderilecek.',
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Saklandı',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} ders', other: '${n} ders', ), 
-			_ => null,
-		} ?? switch (path) {
 			'games.flightTitle' => 'Uçan ayet',
 			'games.flightText' => 'Bonus: bir ayetin sözcüklerini sırayla yakala',
 			'games.flightHint' => 'Zoé\'yi uçurmak için üstüne ya da altına dokun ve sözcükleri sırayla yakala.',

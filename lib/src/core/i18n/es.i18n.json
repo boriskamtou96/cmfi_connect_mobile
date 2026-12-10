@@ -3485,6 +3485,15 @@
         "kind": "Tipo",
         "detail": "Detalle"
       }
+    },
+    "offline": {
+      "waiting(plural, param=n)": {
+        "one": "{n} cambio espera la red para enviarse",
+        "other": "{n} cambios esperan la red para enviarse"
+      },
+      "refused": "Un cambio hecho sin red no fue aceptado. Se ha deshecho.",
+      "logoutTitle": "Mis finanzas aún no enviadas",
+      "logoutText": "Los cambios hechos sin red en Mis finanzas aún no se han enviado. Si cierras sesión ahora, se perderán."
     }
   },
   "fasts": {

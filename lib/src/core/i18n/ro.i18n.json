@@ -3618,6 +3618,16 @@
         "kind": "Tip",
         "detail": "Detaliu"
       }
+    },
+    "offline": {
+      "waiting(plural, param=n)": {
+        "one": "{n} modificare așteaptă rețeaua pentru a fi trimisă",
+        "few": "{n} modificări așteaptă rețeaua pentru a fi trimise",
+        "other": "{n} de modificări așteaptă rețeaua pentru a fi trimise"
+      },
+      "refused": "O modificare făcută fără rețea nu a fost acceptată. A fost anulată.",
+      "logoutTitle": "Finanțele mele încă netrimise",
+      "logoutText": "Modificările făcute fără rețea în Finanțele mele nu au fost încă trimise. Dacă te deconectezi acum, se vor pierde."
     }
   },
   "fasts": {

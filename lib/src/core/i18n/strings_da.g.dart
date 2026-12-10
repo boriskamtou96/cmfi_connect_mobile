@@ -2207,6 +2207,7 @@ class _Translations$finances$da extends Translations$finances$fr {
 	@override late final _Translations$finances$advice$da advice = _Translations$finances$advice$da._(_root);
 	@override late final _Translations$finances$categoryWords$da categoryWords = _Translations$finances$categoryWords$da._(_root);
 	@override late final _Translations$finances$export$da export = _Translations$finances$export$da._(_root);
+	@override late final _Translations$finances$offline$da offline = _Translations$finances$offline$da._(_root);
 }
 
 // Path: fasts
@@ -4794,6 +4795,22 @@ class _Translations$finances$export$da extends Translations$finances$export$fr {
 		other: '${n} posteringer',
 	);
 	@override late final _Translations$finances$export$doc$da doc = _Translations$finances$export$doc$da._(_root);
+}
+
+// Path: finances.offline
+class _Translations$finances$offline$da extends Translations$finances$offline$fr {
+	_Translations$finances$offline$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n,
+		one: '${n} ændring venter på netværk for at blive sendt',
+		other: '${n} ændringer venter på netværk for at blive sendt',
+	);
+	@override String get refused => 'En ændring lavet uden netværk blev ikke accepteret. Den er fortrudt.';
+	@override String get logoutTitle => 'Min økonomi er ikke sendt endnu';
+	@override String get logoutText => 'Ændringer lavet uden netværk i Min økonomi er ikke sendt endnu. Hvis du logger ud nu, går de tabt.';
 }
 
 // Path: journey.groups
@@ -9003,6 +9020,10 @@ extension on TranslationsDa {
 			'finances.export.doc.total' => 'I alt',
 			'finances.export.doc.kind' => 'Type',
 			'finances.export.doc.detail' => 'Detaljer',
+			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} ændring venter på netværk for at blive sendt', other: '${n} ændringer venter på netværk for at blive sendt', ), 
+			'finances.offline.refused' => 'En ændring lavet uden netværk blev ikke accepteret. Den er fortrudt.',
+			'finances.offline.logoutTitle' => 'Min økonomi er ikke sendt endnu',
+			'finances.offline.logoutText' => 'Ændringer lavet uden netværk i Min økonomi er ikke sendt endnu. Hvis du logger ud nu, går de tabt.',
 			'fasts.title' => 'Mine faster',
 			'fasts.intro' => 'Sæt dig selv til side for Gud: vælg din faste, og hvad du faster for. Hver dag, du holder, tæller i din rapport.',
 			'fasts.moreSubtitle' => 'Hel eller delvis faste, talt hver dag',
@@ -9343,12 +9364,12 @@ extension on TranslationsDa {
 			'games.offlineRemove' => 'Fjern fra telefonen',
 			'games.offlineDone' => 'Forløb gemt: du kan spille uden netværk.',
 			'games.offlineBanner' => 'Offline: dine lektioner sendes, så snart netværket er tilbage.',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Gemt',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} lektion', other: '${n} lektioner', ), 
 			'games.flightTitle' => 'Vers på flugt',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightText' => 'Bonus: fang versets ord i rækkefølge',
 			'games.flightHint' => 'Tryk over eller under Zoé for at få hende til at flyve, og fang ordene i rækkefølge.',
 			'games.flightWon' => 'Vers lært!',

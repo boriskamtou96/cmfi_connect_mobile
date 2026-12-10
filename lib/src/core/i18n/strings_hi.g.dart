@@ -2203,6 +2203,7 @@ class _Translations$finances$hi extends Translations$finances$fr {
 	@override late final _Translations$finances$advice$hi advice = _Translations$finances$advice$hi._(_root);
 	@override late final _Translations$finances$categoryWords$hi categoryWords = _Translations$finances$categoryWords$hi._(_root);
 	@override late final _Translations$finances$export$hi export = _Translations$finances$export$hi._(_root);
+	@override late final _Translations$finances$offline$hi offline = _Translations$finances$offline$hi._(_root);
 }
 
 // Path: fasts
@@ -4780,6 +4781,22 @@ class _Translations$finances$export$hi extends Translations$finances$export$fr {
 		other: '${n} लेन-देन',
 	);
 	@override late final _Translations$finances$export$doc$hi doc = _Translations$finances$export$doc$hi._(_root);
+}
+
+// Path: finances.offline
+class _Translations$finances$offline$hi extends Translations$finances$offline$fr {
+	_Translations$finances$offline$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} बदलाव भेजे जाने के लिए नेटवर्क का इंतज़ार कर रहा है',
+		other: '${n} बदलाव भेजे जाने के लिए नेटवर्क का इंतज़ार कर रहे हैं',
+	);
+	@override String get refused => 'बिना नेटवर्क के किया गया एक बदलाव स्वीकार नहीं हुआ। उसे वापस ले लिया गया है।';
+	@override String get logoutTitle => 'मेरे वित्त अभी भेजे नहीं गए';
+	@override String get logoutText => 'मेरे वित्त में बिना नेटवर्क के किए गए बदलाव अभी भेजे नहीं गए हैं। अगर आप अभी साइन आउट करते हैं, तो वे खो जाएँगे।';
 }
 
 // Path: journey.groups
@@ -8979,6 +8996,10 @@ extension on TranslationsHi {
 			'finances.export.doc.total' => 'कुल',
 			'finances.export.doc.kind' => 'प्रकार',
 			'finances.export.doc.detail' => 'विवरण',
+			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} बदलाव भेजे जाने के लिए नेटवर्क का इंतज़ार कर रहा है', other: '${n} बदलाव भेजे जाने के लिए नेटवर्क का इंतज़ार कर रहे हैं', ), 
+			'finances.offline.refused' => 'बिना नेटवर्क के किया गया एक बदलाव स्वीकार नहीं हुआ। उसे वापस ले लिया गया है।',
+			'finances.offline.logoutTitle' => 'मेरे वित्त अभी भेजे नहीं गए',
+			'finances.offline.logoutText' => 'मेरे वित्त में बिना नेटवर्क के किए गए बदलाव अभी भेजे नहीं गए हैं। अगर आप अभी साइन आउट करते हैं, तो वे खो जाएँगे।',
 			'fasts.title' => 'मेरे उपवास',
 			'fasts.intro' => 'परमेश्वर के लिए अलग हो जाओ: अपना उपवास और उसका कारण चुनो। हर पूरा दिन तुम्हारी रिपोर्ट में गिना जाता है।',
 			'fasts.moreSubtitle' => 'पूर्ण या आंशिक उपवास, हर दिन गिना जाता',
@@ -9329,12 +9350,12 @@ extension on TranslationsHi {
 			'games.flightLost' => 'ज़ोए के दिल ख़त्म हो गए',
 			'games.flightLostText' => 'कोई बात नहीं: वचन तुम्हारा इंतज़ार कर रहा है। फिर से कोशिश करो!',
 			'games.flightAgain' => 'फिर से',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightNext' => 'दूसरा वचन',
 			'games.flightDone' => 'पूरा',
 			'games.journey.title' => 'कनान की विजय',
 			'games.journey.subtitle' => 'मिस्र से कनान तक, हर पड़ाव पर एक वचन',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.stage' => ({required Object total, required Object n}) => '${total} में से पड़ाव ${n}',
 			'games.journey.places.0' => 'मिस्र',
 			'games.journey.places.1' => 'मिस्र से निकलना',

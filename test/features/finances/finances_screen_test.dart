@@ -177,16 +177,35 @@ void main() {
     variant: TargetPlatformVariant.only(TargetPlatform.iOS),
   );
 
-  testWidgets('without network, noting an entry says so', (tester) async {
+  testWidgets('without network, an entry is noted and waits for the network', (
+    tester,
+  ) async {
     final api = server();
     final app = await openMonth(tester, api: api);
     api.offline = true;
 
     await note(tester, kind: 'Revenu', amount: '100 000');
 
-    expect(app.toasts.errors.single, contains('Pas de connexion'));
-    expect(find.text('Noter un mouvement'), findsOneWidget, reason: 'kept');
+    expect(app.toasts.errors, isEmpty);
     expect(api.entries, isEmpty);
+    expect(find.text(fcfa(100000)), findsWidgets);
+    // the income brought the plan into view: the banner is at the top
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, 3000));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('1 changement attend le réseau pour être envoyé'),
+      findsOneWidget,
+    );
+
+    api.offline = false;
+    app.network.controller.add(true);
+    await tester.pumpAndSettle();
+
+    expect(api.entries.single.amount, 100000);
+    expect(
+      find.text('1 changement attend le réseau pour être envoyé'),
+      findsNothing,
+    );
   });
 
   testWidgets('the month shows what came in, what went out, what is left', (

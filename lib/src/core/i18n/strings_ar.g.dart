@@ -2497,6 +2497,7 @@ class _Translations$finances$ar extends Translations$finances$fr {
 	@override late final _Translations$finances$advice$ar advice = _Translations$finances$advice$ar._(_root);
 	@override late final _Translations$finances$categoryWords$ar categoryWords = _Translations$finances$categoryWords$ar._(_root);
 	@override late final _Translations$finances$export$ar export = _Translations$finances$export$ar._(_root);
+	@override late final _Translations$finances$offline$ar offline = _Translations$finances$offline$ar._(_root);
 }
 
 // Path: fasts
@@ -5257,6 +5258,26 @@ class _Translations$finances$export$ar extends Translations$finances$export$fr {
 		other: '${n} حركة',
 	);
 	@override late final _Translations$finances$export$doc$ar doc = _Translations$finances$export$doc$ar._(_root);
+}
+
+// Path: finances.offline
+class _Translations$finances$offline$ar extends Translations$finances$offline$fr {
+	_Translations$finances$offline$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: '${n} تغيير بانتظار الشبكة لإرساله',
+		one: 'تغيير واحد بانتظار الشبكة لإرساله',
+		two: 'تغييران بانتظار الشبكة لإرسالهما',
+		few: '${n} تغييرات بانتظار الشبكة لإرسالها',
+		many: '${n} تغييرًا بانتظار الشبكة لإرسالها',
+		other: '${n} تغيير بانتظار الشبكة لإرسالها',
+	);
+	@override String get refused => 'لم يُقبل تغيير أُجري دون شبكة، وقد أُلغي.';
+	@override String get logoutTitle => 'أموالي لم تُرسل بعد';
+	@override String get logoutText => 'لم تُرسل بعد تغييرات أُجريت دون شبكة في أموالي. إذا سجّلت الخروج الآن، فستضيع.';
 }
 
 // Path: journey.groups
@@ -9557,6 +9578,10 @@ extension on TranslationsAr {
 			'finances.export.doc.total' => 'المجموع',
 			'finances.export.doc.kind' => 'النوع',
 			'finances.export.doc.detail' => 'التفصيل',
+			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} تغيير بانتظار الشبكة لإرساله', one: 'تغيير واحد بانتظار الشبكة لإرساله', two: 'تغييران بانتظار الشبكة لإرسالهما', few: '${n} تغييرات بانتظار الشبكة لإرسالها', many: '${n} تغييرًا بانتظار الشبكة لإرسالها', other: '${n} تغيير بانتظار الشبكة لإرسالها', ), 
+			'finances.offline.refused' => 'لم يُقبل تغيير أُجري دون شبكة، وقد أُلغي.',
+			'finances.offline.logoutTitle' => 'أموالي لم تُرسل بعد',
+			'finances.offline.logoutText' => 'لم تُرسل بعد تغييرات أُجريت دون شبكة في أموالي. إذا سجّلت الخروج الآن، فستضيع.',
 			'fasts.title' => 'أصوامي',
 			'fasts.intro' => 'تفرّغ لله: اختر صومك ولأجل ماذا تصوم. كل يوم تتمّه يُحتسب في تقريرك.',
 			'fasts.moreSubtitle' => 'صوم كامل أو جزئي، يُحتسب كل يوم',
@@ -9901,12 +9926,12 @@ extension on TranslationsAr {
 			'games.offlineKeptShort' => 'محفوظ',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا دروس', one: 'درس واحد', two: 'درسان', few: '${n} دروس', many: '${n} درسًا', other: '${n} درس', ), 
 			'games.flightTitle' => 'آية في الطيران',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightText' => 'مكافأة: التقط كلمات الآية بالترتيب',
 			'games.flightHint' => 'المس فوق زوي أو تحتها لتطير، والتقط الكلمات بالترتيب.',
 			'games.flightWon' => 'حُفظت الآية!',
 			'games.flightLost' => 'فقدت زوي قلوبها',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightLostText' => 'لا بأس: الآية في انتظارك. أعد المحاولة!',
 			'games.flightAgain' => 'أعد المحاولة',
 			'games.flightNext' => 'آية أخرى',

@@ -2114,6 +2114,7 @@ class _Translations$finances$ja extends Translations$finances$fr {
 	@override late final _Translations$finances$advice$ja advice = _Translations$finances$advice$ja._(_root);
 	@override late final _Translations$finances$categoryWords$ja categoryWords = _Translations$finances$categoryWords$ja._(_root);
 	@override late final _Translations$finances$export$ja export = _Translations$finances$export$ja._(_root);
+	@override late final _Translations$finances$offline$ja offline = _Translations$finances$offline$ja._(_root);
 }
 
 // Path: fasts
@@ -4657,6 +4658,21 @@ class _Translations$finances$export$ja extends Translations$finances$export$fr {
 		other: '${n}件',
 	);
 	@override late final _Translations$finances$export$doc$ja doc = _Translations$finances$export$doc$ja._(_root);
+}
+
+// Path: finances.offline
+class _Translations$finances$offline$ja extends Translations$finances$offline$fr {
+	_Translations$finances$offline$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
+		other: '${n} 件の変更が送信のためネットワークを待っています',
+	);
+	@override String get refused => 'ネットワークなしで行った変更が受け付けられませんでした。取り消されました。';
+	@override String get logoutTitle => 'わたしの家計はまだ送信されていません';
+	@override String get logoutText => 'ネットワークなしで「わたしの家計」に行った変更がまだ送信されていません。今ログアウトすると失われます。';
 }
 
 // Path: journey.groups
@@ -8846,6 +8862,10 @@ extension on TranslationsJa {
 			'finances.export.doc.total' => '合計',
 			'finances.export.doc.kind' => '種類',
 			'finances.export.doc.detail' => '詳細',
+			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n} 件の変更が送信のためネットワークを待っています', ), 
+			'finances.offline.refused' => 'ネットワークなしで行った変更が受け付けられませんでした。取り消されました。',
+			'finances.offline.logoutTitle' => 'わたしの家計はまだ送信されていません',
+			'finances.offline.logoutText' => 'ネットワークなしで「わたしの家計」に行った変更がまだ送信されていません。今ログアウトすると失われます。',
 			'fasts.title' => '私の断食',
 			'fasts.intro' => '神のために自分を聖別しよう。断食の種類と、何のために断食するかを選んでね。守った日は報告に数えられます。',
 			'fasts.moreSubtitle' => '完全断食か部分断食、毎日数えます',
@@ -9181,12 +9201,12 @@ extension on TranslationsJa {
 			'games.offlineTitle' => 'オフラインで遊ぶ',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'このコースの${n}つのレッスンをダウンロード', ), 
 			'games.offlineKept' => 'コースをスマホに保存済み',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineLoading' => 'ダウンロード中…',
 			'games.offlineUpdate' => '更新',
 			'games.offlineRemove' => 'スマホから削除',
 			'games.offlineDone' => 'コースを保存しました。ネットワークなしで遊べます。',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineBanner' => 'オフラインです。レッスンは、ネットワークが戻り次第送信されます。',
 			'games.flightShort' => 'ボーナス',
 			'games.offlineKeptShort' => '保存済み',

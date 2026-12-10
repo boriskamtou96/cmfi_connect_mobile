@@ -2207,6 +2207,7 @@ class Translations$finances$pt extends Translations$finances$fr {
 	@override late final Translations$finances$advice$pt advice = Translations$finances$advice$pt.internal(_root);
 	@override late final Translations$finances$categoryWords$pt categoryWords = Translations$finances$categoryWords$pt.internal(_root);
 	@override late final Translations$finances$export$pt export = Translations$finances$export$pt.internal(_root);
+	@override late final Translations$finances$offline$pt offline = Translations$finances$offline$pt.internal(_root);
 }
 
 // Path: fasts
@@ -4796,6 +4797,22 @@ class Translations$finances$export$pt extends Translations$finances$export$fr {
 		other: '${n} movimentos',
 	);
 	@override late final Translations$finances$export$doc$pt doc = Translations$finances$export$doc$pt.internal(_root);
+}
+
+// Path: finances.offline
+class Translations$finances$offline$pt extends Translations$finances$offline$fr {
+	Translations$finances$offline$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} alteração aguarda a rede para ser enviada',
+		other: '${n} alterações aguardam a rede para serem enviadas',
+	);
+	@override String get refused => 'Uma alteração feita sem rede não foi aceite. Foi anulada.';
+	@override String get logoutTitle => 'As minhas finanças ainda não enviadas';
+	@override String get logoutText => 'As alterações feitas sem rede em As minhas finanças ainda não foram enviadas. Se terminares a sessão agora, serão perdidas.';
 }
 
 // Path: journey.groups
@@ -9007,6 +9024,10 @@ extension on TranslationsPt {
 			'finances.export.doc.total' => 'Total',
 			'finances.export.doc.kind' => 'Tipo',
 			'finances.export.doc.detail' => 'Detalhe',
+			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} alteração aguarda a rede para ser enviada', other: '${n} alterações aguardam a rede para serem enviadas', ), 
+			'finances.offline.refused' => 'Uma alteração feita sem rede não foi aceite. Foi anulada.',
+			'finances.offline.logoutTitle' => 'As minhas finanças ainda não enviadas',
+			'finances.offline.logoutText' => 'As alterações feitas sem rede em As minhas finanças ainda não foram enviadas. Se terminares a sessão agora, serão perdidas.',
 			'fasts.title' => 'Os meus jejuns',
 			'fasts.intro' => 'Separa-te para Deus: escolhe o teu jejum e aquilo pelo qual jejuas. Cada dia cumprido conta no teu relatório.',
 			'fasts.moreSubtitle' => 'Jejum completo ou parcial, contado cada dia',
@@ -9345,12 +9366,12 @@ extension on TranslationsPt {
 			'games.offlineLoading' => 'A descarregar…',
 			'games.offlineUpdate' => 'Atualizar',
 			'games.offlineRemove' => 'Remover do telemóvel',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineDone' => 'Percurso guardado: podes jogar sem rede.',
 			'games.offlineBanner' => 'Offline: as tuas lições serão enviadas quando a rede voltar.',
 			'games.flightShort' => 'Bónus',
 			'games.offlineKeptShort' => 'Guardado',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} lição', other: '${n} lições', ), 
 			'games.flightTitle' => 'Versículo em voo',
 			'games.flightText' => 'Bónus: apanha as palavras de um versículo pela ordem',

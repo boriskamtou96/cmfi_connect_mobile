@@ -4452,14 +4452,26 @@ class FakeFinancesApi implements FinancesApi {
       throw const NetworkException();
     }
     calls.add(call);
-    if (failAt[call] == calls.where((c) => c == call).length) {
+    final count = calls.where((c) => c == call).length;
+    if (failAt[call] == count) {
       throw const ApiException(
         status: 500,
         code: 'INTERNAL',
         message: 'internal error',
       );
     }
+    if (refuseAt[call] == count) {
+      throw const ApiException(
+        status: 400,
+        code: 'BAD_REQUEST',
+        message: 'refused',
+      );
+    }
   }
+
+  /// 'addEntry': 1 makes the first call of that name refused for good
+  /// (400), as a change the server does not accept.
+  final refuseAt = <String, int>{};
 
   static int _tenth(int amount) => (amount + 5) ~/ 10;
 
@@ -4670,10 +4682,18 @@ class FakeFinancesApi implements FinancesApi {
   @override
   Future<FinanceEntry> addEntry(FinanceEntry entry) async {
     _check('addEntry');
-    final saved = entry.copyWith(id: _newId());
+    final saved = entry.copyWith(id: _newId(), note: entry.note.trim());
     entries.add(saved);
+    if (answerLost.remove('addEntry')) {
+      // noted, but the answer never reached the phone
+      throw const NetworkException();
+    }
     return saved;
   }
+
+  /// The calls ('addEntry') whose next answer is lost on the way back:
+  /// the server did it, the phone hears nothing.
+  final answerLost = <String>{};
 
   @override
   Future<FinanceEntry> updateEntry(FinanceEntry entry) async {

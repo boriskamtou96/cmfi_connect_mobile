@@ -3481,6 +3481,15 @@
         "kind": "Art",
         "detail": "Einzelheit"
       }
+    },
+    "offline": {
+      "waiting(plural, param=n)": {
+        "one": "{n} Änderung wartet auf das Netz, um gesendet zu werden",
+        "other": "{n} Änderungen warten auf das Netz, um gesendet zu werden"
+      },
+      "refused": "Eine ohne Netz gemachte Änderung wurde nicht angenommen. Sie wurde rückgängig gemacht.",
+      "logoutTitle": "Meine Finanzen noch nicht gesendet",
+      "logoutText": "Ohne Netz gemachte Änderungen in Meine Finanzen wurden noch nicht gesendet. Wenn du dich jetzt abmeldest, gehen sie verloren."
     }
   },
   "fasts": {

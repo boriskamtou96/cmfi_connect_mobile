@@ -2207,6 +2207,7 @@ class _Translations$finances$hu extends Translations$finances$fr {
 	@override late final _Translations$finances$advice$hu advice = _Translations$finances$advice$hu._(_root);
 	@override late final _Translations$finances$categoryWords$hu categoryWords = _Translations$finances$categoryWords$hu._(_root);
 	@override late final _Translations$finances$export$hu export = _Translations$finances$export$hu._(_root);
+	@override late final _Translations$finances$offline$hu offline = _Translations$finances$offline$hu._(_root);
 }
 
 // Path: fasts
@@ -4796,6 +4797,22 @@ class _Translations$finances$export$hu extends Translations$finances$export$fr {
 		other: '${n} tétel',
 	);
 	@override late final _Translations$finances$export$doc$hu doc = _Translations$finances$export$doc$hu._(_root);
+}
+
+// Path: finances.offline
+class _Translations$finances$offline$hu extends Translations$finances$offline$fr {
+	_Translations$finances$offline$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
+		one: '${n} módosítás vár a hálózatra, hogy elküldhessük',
+		other: '${n} módosítás vár a hálózatra, hogy elküldhessük',
+	);
+	@override String get refused => 'Egy hálózat nélkül végzett módosítást nem fogadtak el. Visszavontuk.';
+	@override String get logoutTitle => 'Pénzügyeim még nincsenek elküldve';
+	@override String get logoutText => 'A Pénzügyeimben hálózat nélkül végzett módosítások még nincsenek elküldve. Ha most kijelentkezel, elvesznek.';
 }
 
 // Path: journey.groups
@@ -9007,6 +9024,10 @@ extension on TranslationsHu {
 			'finances.export.doc.total' => 'Összesen',
 			'finances.export.doc.kind' => 'Fajta',
 			'finances.export.doc.detail' => 'Részletek',
+			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} módosítás vár a hálózatra, hogy elküldhessük', other: '${n} módosítás vár a hálózatra, hogy elküldhessük', ), 
+			'finances.offline.refused' => 'Egy hálózat nélkül végzett módosítást nem fogadtak el. Visszavontuk.',
+			'finances.offline.logoutTitle' => 'Pénzügyeim még nincsenek elküldve',
+			'finances.offline.logoutText' => 'A Pénzügyeimben hálózat nélkül végzett módosítások még nincsenek elküldve. Ha most kijelentkezel, elvesznek.',
 			'fasts.title' => 'Böjtjeim',
 			'fasts.intro' => 'Válaszd el magad Istennek: válaszd ki a böjtöd és azt, hogy miért böjtölsz. Minden megtartott nap beleszámít a jelentésedbe.',
 			'fasts.moreSubtitle' => 'Teljes vagy részleges böjt, naponta számolva',
@@ -9345,12 +9366,12 @@ extension on TranslationsHu {
 			'games.offlineLoading' => 'Letöltés…',
 			'games.offlineUpdate' => 'Frissítés',
 			'games.offlineRemove' => 'Eltávolítás a telefonról',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineDone' => 'A kurzus letöltve: hálózat nélkül is játszhatsz.',
 			'games.offlineBanner' => 'Offline: a leckéid elküldődnek, amint visszatér a hálózat.',
 			'games.flightShort' => 'Bónusz',
 			'games.offlineKeptShort' => 'Letöltve',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} lecke', other: '${n} lecke', ), 
 			'games.flightTitle' => 'Repülő vers',
 			'games.flightText' => 'Bónusz: kapd el egy vers szavait sorrendben',

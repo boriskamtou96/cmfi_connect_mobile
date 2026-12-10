@@ -2207,6 +2207,7 @@ class _Translations$finances$sw extends Translations$finances$fr {
 	@override late final _Translations$finances$advice$sw advice = _Translations$finances$advice$sw._(_root);
 	@override late final _Translations$finances$categoryWords$sw categoryWords = _Translations$finances$categoryWords$sw._(_root);
 	@override late final _Translations$finances$export$sw export = _Translations$finances$export$sw._(_root);
+	@override late final _Translations$finances$offline$sw offline = _Translations$finances$offline$sw._(_root);
 }
 
 // Path: fasts
@@ -4794,6 +4795,22 @@ class _Translations$finances$export$sw extends Translations$finances$export$fr {
 		other: 'maingizo ${n}',
 	);
 	@override late final _Translations$finances$export$doc$sw doc = _Translations$finances$export$doc$sw._(_root);
+}
+
+// Path: finances.offline
+class _Translations$finances$offline$sw extends Translations$finances$offline$fr {
+	_Translations$finances$offline$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n,
+		one: 'Badiliko ${n} linasubiri mtandao ili litumwe',
+		other: 'Mabadiliko ${n} yanasubiri mtandao ili yatumwe',
+	);
+	@override String get refused => 'Badiliko lililofanywa bila mtandao halikukubaliwa. Limefutwa.';
+	@override String get logoutTitle => 'Fedha zangu bado hazijatumwa';
+	@override String get logoutText => 'Mabadiliko yaliyofanywa bila mtandao katika Fedha zangu bado hayajatumwa. Ukitoka sasa, yatapotea.';
 }
 
 // Path: journey.groups
@@ -9003,6 +9020,10 @@ extension on TranslationsSw {
 			'finances.export.doc.total' => 'Jumla',
 			'finances.export.doc.kind' => 'Aina',
 			'finances.export.doc.detail' => 'Maelezo',
+			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Badiliko ${n} linasubiri mtandao ili litumwe', other: 'Mabadiliko ${n} yanasubiri mtandao ili yatumwe', ), 
+			'finances.offline.refused' => 'Badiliko lililofanywa bila mtandao halikukubaliwa. Limefutwa.',
+			'finances.offline.logoutTitle' => 'Fedha zangu bado hazijatumwa',
+			'finances.offline.logoutText' => 'Mabadiliko yaliyofanywa bila mtandao katika Fedha zangu bado hayajatumwa. Ukitoka sasa, yatapotea.',
 			'fasts.title' => 'Mifungo yangu',
 			'fasts.intro' => 'Jitenge kwa ajili ya Mungu: chagua mfungo wako na sababu ya kufunga. Kila siku unayoikamilisha inahesabiwa kwenye ripoti yako.',
 			'fasts.moreSubtitle' => 'Mfungo kamili au wa sehemu, unahesabiwa kila siku',
@@ -9343,12 +9364,12 @@ extension on TranslationsSw {
 			'games.offlineRemove' => 'Ondoa kwenye simu',
 			'games.offlineDone' => 'Njia imehifadhiwa: unaweza kucheza bila mtandao.',
 			'games.offlineBanner' => 'Nje ya mtandao: masomo yako yatatumwa mtandao utakaporudi.',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightShort' => 'Ziada',
 			'games.offlineKeptShort' => 'Imehifadhiwa',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Somo ${n}', other: 'Masomo ${n}', ), 
 			'games.flightTitle' => 'Mstari angani',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightText' => 'Ziada: kamata maneno ya mstari kwa mpangilio',
 			'games.flightHint' => 'Gusa juu au chini ya Zoé ili aruke, na ukamate maneno kwa mpangilio.',
 			'games.flightWon' => 'Mstari umekaririwa!',

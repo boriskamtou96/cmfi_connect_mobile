@@ -2206,6 +2206,7 @@ class _Translations$finances$de extends Translations$finances$fr {
 	@override late final _Translations$finances$advice$de advice = _Translations$finances$advice$de._(_root);
 	@override late final _Translations$finances$categoryWords$de categoryWords = _Translations$finances$categoryWords$de._(_root);
 	@override late final _Translations$finances$export$de export = _Translations$finances$export$de._(_root);
+	@override late final _Translations$finances$offline$de offline = _Translations$finances$offline$de._(_root);
 }
 
 // Path: fasts
@@ -4785,6 +4786,22 @@ class _Translations$finances$export$de extends Translations$finances$export$fr {
 		other: '${n} Bewegungen',
 	);
 	@override late final _Translations$finances$export$doc$de doc = _Translations$finances$export$doc$de._(_root);
+}
+
+// Path: finances.offline
+class _Translations$finances$offline$de extends Translations$finances$offline$fr {
+	_Translations$finances$offline$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
+		one: '${n} Änderung wartet auf das Netz, um gesendet zu werden',
+		other: '${n} Änderungen warten auf das Netz, um gesendet zu werden',
+	);
+	@override String get refused => 'Eine ohne Netz gemachte Änderung wurde nicht angenommen. Sie wurde rückgängig gemacht.';
+	@override String get logoutTitle => 'Meine Finanzen noch nicht gesendet';
+	@override String get logoutText => 'Ohne Netz gemachte Änderungen in Meine Finanzen wurden noch nicht gesendet. Wenn du dich jetzt abmeldest, gehen sie verloren.';
 }
 
 // Path: journey.groups
@@ -8986,6 +9003,10 @@ extension on TranslationsDe {
 			'finances.export.doc.total' => 'Summe',
 			'finances.export.doc.kind' => 'Art',
 			'finances.export.doc.detail' => 'Einzelheit',
+			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Änderung wartet auf das Netz, um gesendet zu werden', other: '${n} Änderungen warten auf das Netz, um gesendet zu werden', ), 
+			'finances.offline.refused' => 'Eine ohne Netz gemachte Änderung wurde nicht angenommen. Sie wurde rückgängig gemacht.',
+			'finances.offline.logoutTitle' => 'Meine Finanzen noch nicht gesendet',
+			'finances.offline.logoutText' => 'Ohne Netz gemachte Änderungen in Meine Finanzen wurden noch nicht gesendet. Wenn du dich jetzt abmeldest, gehen sie verloren.',
 			'fasts.title' => 'Mein Fasten',
 			'fasts.intro' => 'Sondere dich für Gott ab: Wähle dein Fasten und wofür du fastest. Jeder durchgehaltene Tag zählt in deinem Bericht.',
 			'fasts.moreSubtitle' => 'Volles oder teilweises Fasten, täglich gezählt',
@@ -9334,12 +9355,12 @@ extension on TranslationsDe {
 			'games.flightHint' => 'Tippe über oder unter Zoé, um sie fliegen zu lassen, und fange die Wörter der Reihe nach.',
 			'games.flightWon' => 'Vers eingeprägt!',
 			'games.flightLost' => 'Zoé hat ihre Herzen verloren',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightLostText' => 'Macht nichts: Der Vers wartet auf dich. Versuch es noch einmal!',
 			'games.flightAgain' => 'Nochmal',
 			'games.flightNext' => 'Ein anderer Vers',
 			'games.flightDone' => 'Fertig',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.title' => 'Die Eroberung Kanaans',
 			'games.journey.subtitle' => 'Von Ägypten nach Kanaan, ein Vers pro Etappe',
 			'games.journey.stage' => ({required Object n, required Object total}) => 'Etappe ${n} von ${total}',

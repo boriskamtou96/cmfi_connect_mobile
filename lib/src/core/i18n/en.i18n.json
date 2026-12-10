@@ -3490,6 +3490,15 @@
         "kind": "Kind",
         "detail": "Detail"
       }
+    },
+    "offline": {
+      "waiting(plural, param=n)": {
+        "one": "{n} change is waiting for the network to be sent",
+        "other": "{n} changes are waiting for the network to be sent"
+      },
+      "refused": "A change made without network was not accepted. It has been undone.",
+      "logoutTitle": "My finances not sent yet",
+      "logoutText": "Changes made without network in My finances have not been sent yet. If you sign out now, they will be lost."
     }
   },
   "fasts": {

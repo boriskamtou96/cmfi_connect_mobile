@@ -1,5 +1,6 @@
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/core/widgets/animated_progress_bar.dart';
+import 'package:cmfi_connect/src/features/finances/application/finance_ledger.dart';
 import 'package:cmfi_connect/src/features/finances/domain/finance.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -355,25 +356,29 @@ void main() {
     );
   });
 
-  testWidgets('a failure midway says so and reads the month again', (
+  testWidgets('a server failure midway keeps the plan and sends it later', (
     tester,
   ) async {
-    final api = server()..failAt['updateEnvelope'] = 2;
+    final api = server()..failAt['updateEnvelope'] = 3;
     final app = await openFinances(tester, api: api, preferences: offered);
 
     await openAdvised(tester);
     await touch(tester, find.widgetWithText(FilledButton, 'Appliquer'));
 
-    expect(app.toasts.errors, hasLength(1));
-    expect(app.toasts.messages, isNot(contains('Plan appliqué')));
-    // what was written before the failure shows; the rest did not change
-    expect(
-      [for (final e in api.envelopeList) e.sharePercent],
-      [25, null, null],
-    );
-    await scrollTo(tester, planLine('envelope-1'));
-    expect(inLine('envelope-1', fcfa(50000)), findsOneWidget);
-    expect(inLine('envelope-2', 'Rien de prévu ce mois'), findsOneWidget);
+    // the whole plan shows on the phone; the server missed the last envelope
+    expect(app.toasts.errors, isEmpty);
+    expect(api.envelopeList.last.sharePercent, isNull);
+    await scrollTo(tester, planLine('envelope-3'));
+    expect(inLine('envelope-3', 'Rien de prévu ce mois'), findsNothing);
+    expect(app.container.read(financeWaitingProvider), greaterThan(0));
+
+    // the next try sends the rest
+    await app.container.read(financeLedgerProvider.notifier).send();
+    await tester.pumpAndSettle();
+    expect([
+      for (final e in api.envelopeList) e.sharePercent,
+    ], everyElement(isNotNull));
+    expect(app.container.read(financeWaitingProvider), 0);
   });
 
   testWidgets('the advised plan is offered once', (tester) async {

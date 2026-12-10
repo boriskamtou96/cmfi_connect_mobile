@@ -1,6 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
-
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/i18n/strings.g.dart';
@@ -8,138 +6,50 @@ import '../../../core/network/app_exception.dart';
 import '../../../core/services/biometrics.dart';
 import '../../../core/services/local_notifications.dart';
 import '../../../core/session/session.dart';
-import '../../../core/storage/account_storage.dart';
 import '../../../core/storage/preferences.dart';
 import '../../reports/application/report_goals.dart';
 import '../../reports/application/reports_providers.dart';
 import '../../reports/domain/standard_item.dart';
 import '../domain/finance.dart';
-import '../infrastructure/finances_api.dart';
-import '../infrastructure/finances_storage.dart';
+import '../domain/finance_book.dart';
+import 'finance_ledger.dart';
 
 part 'finances.g.dart';
 
-/// The last copy of what was read on the server, for the signed-in account
-/// (FinancesStorage): shown when there is no network. Writing needs the
-/// network: offline, a change fails (the screen says so) and nothing is
-/// kept to send later, so that no amount is ever counted twice.
-class FinancesCache {
-  FinancesCache(this._ref);
-
-  final Ref _ref;
-
-  /// The months kept: the latest of the calendar, whatever the order they
-  /// were read in (a year exported reads twelve at once).
-  static const maxMonths = 6;
-
-  /// One write at a time: each reads the copy, changes it and writes it
-  /// back, and two together would lose what the other kept.
-  Future<void> _writing = Future.value();
-
-  Future<int> _account() async =>
-      (await _ref.read(accountStorageProvider).read())?.id ?? 0;
-
-  Future<Map<String, dynamic>> _all() async {
-    final raw = await _ref.read(financesStorageProvider).read(await _account());
-    if (raw == null) {
-      return {};
-    }
+/// Without a copy of [read]'s data yet: the server, then (no network)
+/// what the phone can tell; with one, the copy at once, read again from
+/// the server behind it.
+Future<T> _localFirst<T>(
+  Ref ref, {
+  required bool kept,
+  required Future<void> Function() read,
+  required T? Function(FinanceBook book) local,
+}) async {
+  if (kept) {
+    _reread(read);
+  } else {
     try {
-      return jsonDecode(raw) as Map<String, dynamic>;
-    } on Object {
-      return {};
+      await read();
+    } on NetworkException {
+      final copy = local(await ref.read(financeLedgerProvider.future));
+      if (copy != null) {
+        return copy;
+      }
+      rethrow;
     }
   }
-
-  Future<void> _queued(Future<void> Function() write) {
-    final done = _writing.then((_) => write());
-    // a write that failed does not stop the ones after it
-    _writing = done.then<void>((_) {}, onError: (Object _) {});
-    return done;
-  }
-
-  Future<void> _put(void Function(Map<String, dynamic> all) change) =>
-      _queued(() async {
-        final all = await _all();
-        change(all);
-        await _ref
-            .read(financesStorageProvider)
-            .write(await _account(), jsonEncode(all));
-      });
-
-  Future<FinanceMonth?> month(String key) async {
-    final json = (await _all())['months']?[key];
-    return json == null
-        ? null
-        : FinanceMonth.fromJson(json as Map<String, dynamic>);
-  }
-
-  Future<void> keepMonth(FinanceMonth month) => _put((all) {
-    final months = {...?(all['months'] as Map<String, dynamic>?)};
-    months[month.month] = month.toJson();
-    // "2026-12" sorts as the calendar does
-    final keys = months.keys.toList()..sort();
-    all['months'] = {
-      for (final key in keys.skip(
-        keys.length > maxMonths ? keys.length - maxMonths : 0,
-      ))
-        key: months[key],
-    };
-  });
-
-  Future<List<Debt>?> debts() async {
-    final json = (await _all())['debts'] as List<dynamic>?;
-    return json == null
-        ? null
-        : [
-            for (final debt in json)
-              Debt.fromJson(debt as Map<String, dynamic>),
-          ];
-  }
-
-  Future<void> keepDebts(List<Debt> debts) =>
-      _put((all) => all['debts'] = [for (final debt in debts) debt.toJson()]);
-
-  Future<FinanceProfile?> profile() async {
-    final json = (await _all())['profile'];
-    return json == null
-        ? null
-        : FinanceProfile.fromJson(json as Map<String, dynamic>);
-  }
-
-  Future<void> keepProfile(FinanceProfile? profile) =>
-      _put((all) => all['profile'] = profile?.toJson());
-
-  /// Signing out: no account's amounts stay on the phone.
-  Future<void> clear() =>
-      _queued(() => _ref.read(financesStorageProvider).clear());
+  final book = await ref.read(financeLedgerProvider.future);
+  return local(book) ?? (throw const NetworkException());
 }
 
-@Riverpod(keepAlive: true)
-FinancesCache financesCache(Ref ref) => FinancesCache(ref);
-
-/// [read] from the server, kept; without network, the copy kept (or the
-/// error when there is none).
-Future<T> _orKept<T>(
-  Future<T> Function() read,
-  Future<void> Function(T value) keep,
-  Future<T?> Function() kept,
-) async {
-  try {
-    final value = await read();
-    await keep(value);
-    return value;
-  } on NetworkException {
-    final copy = await kept();
-    if (copy != null) {
-      return copy;
-    }
-    rethrow;
-  }
-}
+/// [read] from the server behind the copy; without network, the copy
+/// stays.
+void _reread(Future<void> Function() read) =>
+    unawaited(read().catchError((Object _) {}));
 
 /// The member's commitments: null until they committed ("Je m'engage"),
-/// which is what "Mes finances" opens on.
+/// which is what "Mes finances" opens on. Read on the phone first
+/// ([FinanceLedger]), from the server behind it.
 @Riverpod(keepAlive: true)
 class FinanceProfileController extends _$FinanceProfileController {
   @override
@@ -148,13 +58,30 @@ class FinanceProfileController extends _$FinanceProfileController {
     if (status != SessionStatus.authenticated) {
       return null;
     }
-    final cache = ref.read(financesCacheProvider);
-    return _orKept(
-      ref.read(financesApiProvider).profile,
-      cache.keepProfile,
-      cache.profile,
+    await ref.read(financeLedgerProvider.future);
+    final ledger = ref.read(financeLedgerProvider.notifier);
+    final profile = await _localFirst<(FinanceProfile?,)>(
+      ref,
+      kept: ledger.kept().profileKnown,
+      read: () async {
+        await ledger.readProfile();
+        // the year's months, kept for an export without network
+        unawaited(ledger.keepTheYear().catchError((Object _) {}));
+      },
+      local: (book) => book.profileKnown ? (book.profile,) : null,
     );
+    ref
+      ..listen(financeLedgerProvider, (_, next) {
+        final book = next.value;
+        if (book != null && book.profileKnown && state.value != book.profile) {
+          state = AsyncData(book.profile);
+        }
+      })
+      ..listen(financeSentProvider, (_, _) => _reread(ledger.readProfile));
+    return profile.$1;
   }
+
+  FinanceLedger get _ledger => ref.read(financeLedgerProvider.notifier);
 
   /// "Je m'engage": the profile, with [starterEnvelopes] (in the app's
   /// language) when the member has none yet.
@@ -162,90 +89,117 @@ class FinanceProfileController extends _$FinanceProfileController {
     FinanceProfile profile,
     List<StarterEnvelope> starterEnvelopes,
   ) async {
-    final saved = await ref
-        .read(financesApiProvider)
-        .saveProfile(profile, starterEnvelopes: starterEnvelopes);
-    await _saved(saved);
+    await ref.read(financeLedgerProvider.future);
+    final ledger = _ledger;
+    await ledger.change(
+      CommitProfile(
+        at: DateTime.now(),
+        profile: profile,
+        starters: [
+          for (final (i, starter) in starterEnvelopes.indexed)
+            FinanceEnvelope(
+              id: ledger.newId(),
+              name: starter.name,
+              category: starter.category,
+              position: i + 1,
+            ),
+        ],
+      ),
+    );
   }
 
   /// Changed afterwards (a debt step ticked, the savings target).
   Future<void> save(FinanceProfile profile) async {
-    final saved = await ref.read(financesApiProvider).saveProfile(profile);
-    await _saved(saved);
-  }
-
-  Future<void> _saved(FinanceProfile saved) async {
-    await ref.read(financesCacheProvider).keepProfile(saved);
-    state = AsyncData(saved);
-    // the balances depend on it (savings target, in debt)
-    ref.invalidate(financeMonthControllerProvider);
+    await ref.read(financeLedgerProvider.future);
+    await _ledger.change(SaveProfile(at: DateTime.now(), profile: profile));
   }
 }
 
-/// One month of accounts (pass its first day). Read again after each change,
-/// and every month too, since an entry or a debt changes the months after
-/// it (tithe carried over, savings, debts left).
+/// One month of accounts (pass its first day), read on the phone first
+/// ([FinanceLedger]: the copy, with the changes that wait), from the
+/// server behind it. A month never read shows, without network, what it
+/// holds after the last one known.
 @Riverpod(keepAlive: true)
 class FinanceMonthController extends _$FinanceMonthController {
   @override
   Future<FinanceMonth> build(DateTime month) async {
     final status = await ref.watch(sessionProvider.future);
+    final key = financeMonthKey(month);
     if (status != SessionStatus.authenticated) {
-      return FinanceMonth(month: financeMonthKey(month));
+      return FinanceMonth(month: key);
     }
-    final cache = ref.read(financesCacheProvider);
-    return _orKept(
-      () => ref.read(financesApiProvider).month(month),
-      cache.keepMonth,
-      () => cache.month(financeMonthKey(month)),
+    await ref.read(financeLedgerProvider.future);
+    final ledger = ref.read(financeLedgerProvider.notifier);
+    final read = await _localFirst(
+      ref,
+      kept: ledger.kept().months.containsKey(key),
+      read: () => ledger.readMonth(month),
+      local: (book) => book.month(key),
+    );
+    ref
+      ..listen(financeLedgerProvider, (_, next) {
+        final copy = next.value?.month(key);
+        if (copy != null && state.value != copy) {
+          state = AsyncData(copy);
+        }
+      })
+      ..listen(financeSentProvider, (_, _) {
+        _reread(() => ledger.readMonth(month));
+      });
+    return read;
+  }
+
+  Future<void> _change(FinanceChange change) async {
+    await ref.read(financeLedgerProvider.future);
+    await ref.read(financeLedgerProvider.notifier).change(change);
+  }
+
+  FinanceLedger get _ledger => ref.read(financeLedgerProvider.notifier);
+
+  Future<void> add(FinanceEntry entry) async {
+    await ref.read(financeLedgerProvider.future);
+    await _change(
+      AddEntry(
+        at: DateTime.now(),
+        entry: entry.copyWith(id: _ledger.newId(), createdAt: DateTime.now()),
+      ),
     );
   }
 
-  FinancesApi get _api => ref.read(financesApiProvider);
+  Future<void> edit(FinanceEntry entry) =>
+      _change(EditEntry(at: DateTime.now(), entry: entry));
 
-  Future<void> _changed() async {
-    ref.invalidate(financeMonthControllerProvider);
-    await future;
-  }
-
-  Future<void> add(FinanceEntry entry) async {
-    await _api.addEntry(entry);
-    await _changed();
-  }
-
-  Future<void> edit(FinanceEntry entry) async {
-    await _api.updateEntry(entry);
-    await _changed();
-  }
-
-  Future<void> remove(int id) async {
-    await _api.deleteEntry(id);
-    await _changed();
-  }
+  Future<void> remove(int id) =>
+      _change(RemoveEntry(at: DateTime.now(), id: id));
 
   /// What is planned in [envelopeId] this month (0: nothing); null gives
   /// the month back to the share of the envelope.
-  Future<void> setPlanned(int envelopeId, int? planned) async {
-    await _api.setPlanned(month, envelopeId, planned);
-    await _changed();
-  }
+  Future<void> setPlanned(int envelopeId, int? planned) => _change(
+    SetPlanned(
+      at: DateTime.now(),
+      month: financeMonthKey(month),
+      envelopeId: envelopeId,
+      planned: planned,
+    ),
+  );
 
   Future<void> addEnvelope(FinanceEnvelope envelope) async {
-    await _api.addEnvelope(envelope);
-    await _changed();
+    await ref.read(financeLedgerProvider.future);
+    await _change(
+      AddEnvelope(
+        at: DateTime.now(),
+        envelope: envelope.copyWith(id: _ledger.newId()),
+      ),
+    );
   }
 
   /// Its name, category or share changed.
-  Future<void> saveEnvelope(FinanceEnvelope envelope) async {
-    await _api.updateEnvelope(envelope);
-    await _changed();
-  }
+  Future<void> saveEnvelope(FinanceEnvelope envelope) =>
+      _change(SaveEnvelope(at: DateTime.now(), envelope: envelope));
 
   /// Deleted, or archived when it has expenses (kept in their months).
-  Future<void> removeEnvelope(int id) async {
-    await _api.deleteEnvelope(id);
-    await _changed();
-  }
+  Future<void> removeEnvelope(int id) =>
+      _change(RemoveEnvelope(at: DateTime.now(), id: id));
 
   /// The advised plan as the member left it: the percents of the offering
   /// and of the savings on the profile, then the share of each envelope of
@@ -253,61 +207,61 @@ class FinanceMonthController extends _$FinanceMonthController {
   /// change is left alone; at 0, one that had a percent loses it and plans
   /// nothing from this month on (a month gone by keeps what it showed,
   /// even when the plan is applied from it), one planned by hand or with a
-  /// fixed amount keeps what it had. Stops at the first failure, which is
-  /// thrown: the month is read again even then, since what came before it
-  /// was written.
+  /// fixed amount keeps what it had. Stops at the first refusal, which is
+  /// thrown (what came before it stays).
   Future<void> applyPlan({
     required int offeringPercent,
     required int savingsPercent,
     required Map<int, int> envelopePercents,
   }) async {
-    final api = _api;
     final profiles = ref.read(financeProfileControllerProvider.notifier);
     final profile = await ref.read(financeProfileControllerProvider.future);
     final envelopes = (await future).envelopes;
     final now = DateTime.now();
     final thisMonth = DateTime(now.year, now.month);
     final emptied = month.isBefore(thisMonth) ? thisMonth : month;
-    try {
-      if (profile != null &&
-          (profile.offeringPercent != offeringPercent ||
-              profile.savingsPercent != savingsPercent)) {
-        await profiles.save(
-          profile.copyWith(
-            offeringPercent: offeringPercent,
-            savingsPercent: savingsPercent,
-          ),
-        );
+    if (profile != null &&
+        (profile.offeringPercent != offeringPercent ||
+            profile.savingsPercent != savingsPercent)) {
+      await profiles.save(
+        profile.copyWith(
+          offeringPercent: offeringPercent,
+          savingsPercent: savingsPercent,
+        ),
+      );
+    }
+    for (final envelope in envelopes) {
+      final percent = envelopePercents[envelope.id];
+      if (percent == null ||
+          envelope.archived ||
+          envelope.shareAmount != null ||
+          percent == (envelope.sharePercent ?? 0)) {
+        continue;
       }
-      for (final envelope in envelopes) {
-        final percent = envelopePercents[envelope.id];
-        if (percent == null ||
-            envelope.archived ||
-            envelope.shareAmount != null ||
-            percent == (envelope.sharePercent ?? 0)) {
-          continue;
-        }
-        await api.updateEnvelope(
-          envelope.envelope.copyWith(
+      await _change(
+        SaveEnvelope(
+          at: DateTime.now(),
+          envelope: envelope.envelope.copyWith(
             sharePercent: percent > 0 ? percent : null,
           ),
+        ),
+      );
+      if (percent <= 0) {
+        await _change(
+          SetPlanned(
+            at: DateTime.now(),
+            month: financeMonthKey(emptied),
+            envelopeId: envelope.id,
+            planned: 0,
+          ),
         );
-        if (percent <= 0) {
-          await api.setPlanned(emptied, envelope.id, 0);
-        }
-      }
-    } finally {
-      ref.invalidate(financeMonthControllerProvider);
-      try {
-        await future;
-      } on Object {
-        // the failure of the plan, if any, is the one to tell
       }
     }
   }
 }
 
-/// The member's debts: the open ones first, the smallest left first.
+/// The member's debts: the open ones first, the smallest left first. Read
+/// on the phone first ([FinanceLedger]), from the server behind it.
 @Riverpod(keepAlive: true)
 class FinanceDebts extends _$FinanceDebts {
   @override
@@ -316,45 +270,64 @@ class FinanceDebts extends _$FinanceDebts {
     if (status != SessionStatus.authenticated) {
       return const [];
     }
-    final cache = ref.read(financesCacheProvider);
-    return _orKept(
-      ref.read(financesApiProvider).debts,
-      cache.keepDebts,
-      cache.debts,
+    await ref.read(financeLedgerProvider.future);
+    final ledger = ref.read(financeLedgerProvider.notifier);
+    final debts = await _localFirst(
+      ref,
+      kept: ledger.kept().debts != null,
+      read: ledger.readDebts,
+      local: (book) => book.debts,
     );
+    ref
+      ..listen(financeLedgerProvider, (_, next) {
+        final copy = next.value?.debts;
+        if (copy != null && state.value != copy) {
+          state = AsyncData(copy);
+        }
+      })
+      ..listen(financeSentProvider, (_, _) => _reread(ledger.readDebts));
+    return debts;
   }
 
-  FinancesApi get _api => ref.read(financesApiProvider);
-
-  Future<void> _changed() async {
-    // the months show what is left and what was repaid
-    ref
-      ..invalidate(financeMonthControllerProvider)
-      ..invalidateSelf();
-    await future;
+  Future<void> _change(FinanceChange change) async {
+    await ref.read(financeLedgerProvider.future);
+    await ref.read(financeLedgerProvider.notifier).change(change);
   }
 
   /// Added when it has no id, changed otherwise.
   Future<void> save(Debt debt) async {
-    await _api.saveDebt(debt);
-    await _changed();
+    await ref.read(financeLedgerProvider.future);
+    final ledger = ref.read(financeLedgerProvider.notifier);
+    final added = debt.id == null;
+    await _change(
+      SaveDebt(
+        at: DateTime.now(),
+        debt: added ? debt.copyWith(id: ledger.newId()) : debt,
+        added: added,
+      ),
+    );
   }
 
-  Future<void> remove(int id) async {
-    await _api.deleteDebt(id);
-    await _changed();
-  }
+  Future<void> remove(int id) =>
+      _change(RemoveDebt(at: DateTime.now(), id: id));
 
   /// A repayment; ApiException PAYMENT_TOO_LARGE above what is left.
   Future<void> pay(int debtId, int amount, DateTime paidOn) async {
-    await _api.addPayment(debtId, amount, paidOn);
-    await _changed();
+    await ref.read(financeLedgerProvider.future);
+    await _change(
+      PayDebt(
+        at: DateTime.now(),
+        debtId: debtId,
+        paymentId: ref.read(financeLedgerProvider.notifier).newId(),
+        amount: amount,
+        paidOn: paidOn,
+      ),
+    );
   }
 
-  Future<void> removePayment(int debtId, int paymentId) async {
-    await _api.deletePayment(debtId, paymentId);
-    await _changed();
-  }
+  Future<void> removePayment(int debtId, int paymentId) => _change(
+    RemovePayment(at: DateTime.now(), debtId: debtId, paymentId: paymentId),
+  );
 }
 
 /// The percent of the income the member aims to offer, read in the goal of

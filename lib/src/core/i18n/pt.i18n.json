@@ -3492,6 +3492,15 @@
         "kind": "Tipo",
         "detail": "Detalhe"
       }
+    },
+    "offline": {
+      "waiting(plural, param=n)": {
+        "one": "{n} alteração aguarda a rede para ser enviada",
+        "other": "{n} alterações aguardam a rede para serem enviadas"
+      },
+      "refused": "Uma alteração feita sem rede não foi aceite. Foi anulada.",
+      "logoutTitle": "As minhas finanças ainda não enviadas",
+      "logoutText": "As alterações feitas sem rede em As minhas finanças ainda não foram enviadas. Se terminares a sessão agora, serão perdidas."
     }
   },
   "fasts": {

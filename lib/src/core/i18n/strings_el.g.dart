@@ -2207,6 +2207,7 @@ class _Translations$finances$el extends Translations$finances$fr {
 	@override late final _Translations$finances$advice$el advice = _Translations$finances$advice$el._(_root);
 	@override late final _Translations$finances$categoryWords$el categoryWords = _Translations$finances$categoryWords$el._(_root);
 	@override late final _Translations$finances$export$el export = _Translations$finances$export$el._(_root);
+	@override late final _Translations$finances$offline$el offline = _Translations$finances$offline$el._(_root);
 }
 
 // Path: fasts
@@ -4794,6 +4795,22 @@ class _Translations$finances$export$el extends Translations$finances$export$fr {
 		other: '${n} κινήσεις',
 	);
 	@override late final _Translations$finances$export$doc$el doc = _Translations$finances$export$doc$el._(_root);
+}
+
+// Path: finances.offline
+class _Translations$finances$offline$el extends Translations$finances$offline$fr {
+	_Translations$finances$offline$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
+		one: '${n} αλλαγή περιμένει το δίκτυο για να σταλεί',
+		other: '${n} αλλαγές περιμένουν το δίκτυο για να σταλούν',
+	);
+	@override String get refused => 'Μια αλλαγή χωρίς δίκτυο δεν έγινε δεκτή. Αναιρέθηκε.';
+	@override String get logoutTitle => 'Τα οικονομικά μου δεν έχουν σταλεί ακόμα';
+	@override String get logoutText => 'Αλλαγές που έγιναν χωρίς δίκτυο στα Οικονομικά μου δεν έχουν σταλεί ακόμα. Αν αποσυνδεθείς τώρα, θα χαθούν.';
 }
 
 // Path: journey.groups
@@ -9003,6 +9020,10 @@ extension on TranslationsEl {
 			'finances.export.doc.total' => 'Σύνολο',
 			'finances.export.doc.kind' => 'Είδος',
 			'finances.export.doc.detail' => 'Λεπτομέρειες',
+			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} αλλαγή περιμένει το δίκτυο για να σταλεί', other: '${n} αλλαγές περιμένουν το δίκτυο για να σταλούν', ), 
+			'finances.offline.refused' => 'Μια αλλαγή χωρίς δίκτυο δεν έγινε δεκτή. Αναιρέθηκε.',
+			'finances.offline.logoutTitle' => 'Τα οικονομικά μου δεν έχουν σταλεί ακόμα',
+			'finances.offline.logoutText' => 'Αλλαγές που έγιναν χωρίς δίκτυο στα Οικονομικά μου δεν έχουν σταλεί ακόμα. Αν αποσυνδεθείς τώρα, θα χαθούν.',
 			'fasts.title' => 'Οι νηστείες μου',
 			'fasts.intro' => 'Αφιερώσου στον Θεό: διάλεξε τη νηστεία σου και για ποιον σκοπό νηστεύεις. Κάθε ημέρα που τηρείς μετράει στην αναφορά σου.',
 			'fasts.moreSubtitle' => 'Πλήρης ή μερική νηστεία, μετρημένη κάθε ημέρα',
@@ -9343,12 +9364,12 @@ extension on TranslationsEl {
 			'games.offlineRemove' => 'Αφαίρεση από το τηλέφωνο',
 			'games.offlineDone' => 'Η πορεία αποθηκεύτηκε: μπορείς να παίζεις χωρίς δίκτυο.',
 			'games.offlineBanner' => 'Εκτός σύνδεσης: τα μαθήματά σου θα σταλούν μόλις επανέλθει το δίκτυο.',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightShort' => 'Μπόνους',
 			'games.offlineKeptShort' => 'Αποθηκευμένη',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} μάθημα', other: '${n} μαθήματα', ), 
 			'games.flightTitle' => 'Στίχος σε πτήση',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightText' => 'Μπόνους: πιάσε με τη σειρά τις λέξεις ενός στίχου',
 			'games.flightHint' => 'Πάτησε πάνω ή κάτω από τη Zoé για να πετάξει και πιάσε τις λέξεις με τη σειρά.',
 			'games.flightWon' => 'Ο στίχος μαθεύτηκε!',

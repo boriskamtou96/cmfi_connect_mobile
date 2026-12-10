@@ -2206,6 +2206,7 @@ class _Translations$finances$es extends Translations$finances$fr {
 	@override late final _Translations$finances$advice$es advice = _Translations$finances$advice$es._(_root);
 	@override late final _Translations$finances$categoryWords$es categoryWords = _Translations$finances$categoryWords$es._(_root);
 	@override late final _Translations$finances$export$es export = _Translations$finances$export$es._(_root);
+	@override late final _Translations$finances$offline$es offline = _Translations$finances$offline$es._(_root);
 }
 
 // Path: fasts
@@ -4789,6 +4790,22 @@ class _Translations$finances$export$es extends Translations$finances$export$fr {
 		other: '${n} movimientos',
 	);
 	@override late final _Translations$finances$export$doc$es doc = _Translations$finances$export$doc$es._(_root);
+}
+
+// Path: finances.offline
+class _Translations$finances$offline$es extends Translations$finances$offline$fr {
+	_Translations$finances$offline$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: '${n} cambio espera la red para enviarse',
+		other: '${n} cambios esperan la red para enviarse',
+	);
+	@override String get refused => 'Un cambio hecho sin red no fue aceptado. Se ha deshecho.';
+	@override String get logoutTitle => 'Mis finanzas aún no enviadas';
+	@override String get logoutText => 'Los cambios hechos sin red en Mis finanzas aún no se han enviado. Si cierras sesión ahora, se perderán.';
 }
 
 // Path: journey.groups
@@ -8994,6 +9011,10 @@ extension on TranslationsEs {
 			'finances.export.doc.total' => 'Total',
 			'finances.export.doc.kind' => 'Tipo',
 			'finances.export.doc.detail' => 'Detalle',
+			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} cambio espera la red para enviarse', other: '${n} cambios esperan la red para enviarse', ), 
+			'finances.offline.refused' => 'Un cambio hecho sin red no fue aceptado. Se ha deshecho.',
+			'finances.offline.logoutTitle' => 'Mis finanzas aún no enviadas',
+			'finances.offline.logoutText' => 'Los cambios hechos sin red en Mis finanzas aún no se han enviado. Si cierras sesión ahora, se perderán.',
 			'fasts.title' => 'Mis ayunos',
 			'fasts.intro' => 'Apártate para Dios: elige tu ayuno y por qué ayunas. Cada día cumplido cuenta en tu informe.',
 			'fasts.moreSubtitle' => 'Ayuno completo o parcial, contado cada día',
@@ -9338,12 +9359,12 @@ extension on TranslationsEs {
 			'games.offlineKeptShort' => 'Guardado',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} lección', other: '${n} lecciones', ), 
 			'games.flightTitle' => 'Versículo en vuelo',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightText' => 'Extra: atrapa las palabras de un versículo en orden',
 			'games.flightHint' => 'Toca encima o debajo de Zoé para hacerla volar y atrapa las palabras en orden.',
 			'games.flightWon' => '¡Versículo grabado!',
 			'games.flightLost' => 'Zoé perdió sus corazones',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightLostText' => 'No pasa nada: el versículo te espera. ¡Inténtalo otra vez!',
 			'games.flightAgain' => 'Reintentar',
 			'games.flightNext' => 'Otro versículo',

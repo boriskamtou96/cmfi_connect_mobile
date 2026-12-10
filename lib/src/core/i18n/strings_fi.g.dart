@@ -2207,6 +2207,7 @@ class _Translations$finances$fi extends Translations$finances$fr {
 	@override late final _Translations$finances$advice$fi advice = _Translations$finances$advice$fi._(_root);
 	@override late final _Translations$finances$categoryWords$fi categoryWords = _Translations$finances$categoryWords$fi._(_root);
 	@override late final _Translations$finances$export$fi export = _Translations$finances$export$fi._(_root);
+	@override late final _Translations$finances$offline$fi offline = _Translations$finances$offline$fi._(_root);
 }
 
 // Path: fasts
@@ -4794,6 +4795,22 @@ class _Translations$finances$export$fi extends Translations$finances$export$fr {
 		other: '${n} kirjausta',
 	);
 	@override late final _Translations$finances$export$doc$fi doc = _Translations$finances$export$doc$fi._(_root);
+}
+
+// Path: finances.offline
+class _Translations$finances$offline$fi extends Translations$finances$offline$fr {
+	_Translations$finances$offline$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n,
+		one: '${n} muutos odottaa verkkoa lähettämistä varten',
+		other: '${n} muutosta odottaa verkkoa lähettämistä varten',
+	);
+	@override String get refused => 'Ilman verkkoa tehtyä muutosta ei hyväksytty. Se peruttiin.';
+	@override String get logoutTitle => 'Talouteni ei vielä lähetetty';
+	@override String get logoutText => 'Ilman verkkoa Talouteni-osioon tehtyjä muutoksia ei ole vielä lähetetty. Jos kirjaudut nyt ulos, ne menetetään.';
 }
 
 // Path: journey.groups
@@ -9003,6 +9020,10 @@ extension on TranslationsFi {
 			'finances.export.doc.total' => 'Yhteensä',
 			'finances.export.doc.kind' => 'Laji',
 			'finances.export.doc.detail' => 'Tiedot',
+			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} muutos odottaa verkkoa lähettämistä varten', other: '${n} muutosta odottaa verkkoa lähettämistä varten', ), 
+			'finances.offline.refused' => 'Ilman verkkoa tehtyä muutosta ei hyväksytty. Se peruttiin.',
+			'finances.offline.logoutTitle' => 'Talouteni ei vielä lähetetty',
+			'finances.offline.logoutText' => 'Ilman verkkoa Talouteni-osioon tehtyjä muutoksia ei ole vielä lähetetty. Jos kirjaudut nyt ulos, ne menetetään.',
 			'fasts.title' => 'Paastoni',
 			'fasts.intro' => 'Erota itsesi Jumalalle: valitse paastosi ja se, minkä puolesta paastoat. Jokainen pidetty päivä lasketaan raportissasi.',
 			'fasts.moreSubtitle' => 'Täydellinen tai osittainen paasto, lasketaan päivittäin',
@@ -9343,12 +9364,12 @@ extension on TranslationsFi {
 			'games.offlineRemove' => 'Poista puhelimesta',
 			'games.offlineDone' => 'Kurssi tallennettu: voit pelata ilman verkkoyhteyttä.',
 			'games.offlineBanner' => 'Offline: oppituntisi lähetetään heti kun verkkoyhteys palaa.',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Tallennettu',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} oppitunti', other: '${n} oppituntia', ), 
 			'games.flightTitle' => 'Jae lennossa',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightText' => 'Bonus: napsi jakeen sanat oikeassa järjestyksessä',
 			'games.flightHint' => 'Napauta Zoén ylä- tai alapuolelta saadaksesi hänet lentämään ja napsi sanat oikeassa järjestyksessä.',
 			'games.flightWon' => 'Jae opittu!',

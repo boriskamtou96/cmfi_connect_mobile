@@ -8,60 +8,21 @@ part of 'finances.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-
-@ProviderFor(financesCache)
-final financesCacheProvider = FinancesCacheProvider._();
-
-final class FinancesCacheProvider
-    extends $FunctionalProvider<FinancesCache, FinancesCache, FinancesCache>
-    with $Provider<FinancesCache> {
-  FinancesCacheProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'financesCacheProvider',
-        isAutoDispose: false,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$financesCacheHash();
-
-  @$internal
-  @override
-  $ProviderElement<FinancesCache> $createElement($ProviderPointer pointer) =>
-      $ProviderElement(pointer);
-
-  @override
-  FinancesCache create(Ref ref) {
-    return financesCache(ref);
-  }
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(FinancesCache value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<FinancesCache>(value),
-    );
-  }
-}
-
-String _$financesCacheHash() => r'170f40cb8bf5704d42b51e6e0b806eb7243159ef';
-
 /// The member's commitments: null until they committed ("Je m'engage"),
-/// which is what "Mes finances" opens on.
+/// which is what "Mes finances" opens on. Read on the phone first
+/// ([FinanceLedger]), from the server behind it.
 
 @ProviderFor(FinanceProfileController)
 final financeProfileControllerProvider = FinanceProfileControllerProvider._();
 
 /// The member's commitments: null until they committed ("Je m'engage"),
-/// which is what "Mes finances" opens on.
+/// which is what "Mes finances" opens on. Read on the phone first
+/// ([FinanceLedger]), from the server behind it.
 final class FinanceProfileControllerProvider
     extends $AsyncNotifierProvider<FinanceProfileController, FinanceProfile?> {
   /// The member's commitments: null until they committed ("Je m'engage"),
-  /// which is what "Mes finances" opens on.
+  /// which is what "Mes finances" opens on. Read on the phone first
+  /// ([FinanceLedger]), from the server behind it.
   FinanceProfileControllerProvider._()
     : super(
         from: null,
@@ -82,10 +43,11 @@ final class FinanceProfileControllerProvider
 }
 
 String _$financeProfileControllerHash() =>
-    r'ad45928fc0be46e7e847a3fd00778586c4169a6e';
+    r'82d94a2d06cc59bce65c9d54caa01c8ff008d37a';
 
 /// The member's commitments: null until they committed ("Je m'engage"),
-/// which is what "Mes finances" opens on.
+/// which is what "Mes finances" opens on. Read on the phone first
+/// ([FinanceLedger]), from the server behind it.
 
 abstract class _$FinanceProfileController
     extends $AsyncNotifier<FinanceProfile?> {
@@ -106,21 +68,24 @@ abstract class _$FinanceProfileController
   }
 }
 
-/// One month of accounts (pass its first day). Read again after each change,
-/// and every month too, since an entry or a debt changes the months after
-/// it (tithe carried over, savings, debts left).
+/// One month of accounts (pass its first day), read on the phone first
+/// ([FinanceLedger]: the copy, with the changes that wait), from the
+/// server behind it. A month never read shows, without network, what it
+/// holds after the last one known.
 
 @ProviderFor(FinanceMonthController)
 final financeMonthControllerProvider = FinanceMonthControllerFamily._();
 
-/// One month of accounts (pass its first day). Read again after each change,
-/// and every month too, since an entry or a debt changes the months after
-/// it (tithe carried over, savings, debts left).
+/// One month of accounts (pass its first day), read on the phone first
+/// ([FinanceLedger]: the copy, with the changes that wait), from the
+/// server behind it. A month never read shows, without network, what it
+/// holds after the last one known.
 final class FinanceMonthControllerProvider
     extends $AsyncNotifierProvider<FinanceMonthController, FinanceMonth> {
-  /// One month of accounts (pass its first day). Read again after each change,
-  /// and every month too, since an entry or a debt changes the months after
-  /// it (tithe carried over, savings, debts left).
+  /// One month of accounts (pass its first day), read on the phone first
+  /// ([FinanceLedger]: the copy, with the changes that wait), from the
+  /// server behind it. A month never read shows, without network, what it
+  /// holds after the last one known.
   FinanceMonthControllerProvider._({
     required FinanceMonthControllerFamily super.from,
     required DateTime super.argument,
@@ -159,11 +124,12 @@ final class FinanceMonthControllerProvider
 }
 
 String _$financeMonthControllerHash() =>
-    r'a53e4338734bf11cee3a217ae501488d5018d6e8';
+    r'0f2b763c24071e461b9893146e88d75fe5c10596';
 
-/// One month of accounts (pass its first day). Read again after each change,
-/// and every month too, since an entry or a debt changes the months after
-/// it (tithe carried over, savings, debts left).
+/// One month of accounts (pass its first day), read on the phone first
+/// ([FinanceLedger]: the copy, with the changes that wait), from the
+/// server behind it. A month never read shows, without network, what it
+/// holds after the last one known.
 
 final class FinanceMonthControllerFamily extends $Family
     with
@@ -183,9 +149,10 @@ final class FinanceMonthControllerFamily extends $Family
         isAutoDispose: false,
       );
 
-  /// One month of accounts (pass its first day). Read again after each change,
-  /// and every month too, since an entry or a debt changes the months after
-  /// it (tithe carried over, savings, debts left).
+  /// One month of accounts (pass its first day), read on the phone first
+  /// ([FinanceLedger]: the copy, with the changes that wait), from the
+  /// server behind it. A month never read shows, without network, what it
+  /// holds after the last one known.
 
   FinanceMonthControllerProvider call(DateTime month) =>
       FinanceMonthControllerProvider._(argument: month, from: this);
@@ -194,9 +161,10 @@ final class FinanceMonthControllerFamily extends $Family
   String toString() => r'financeMonthControllerProvider';
 }
 
-/// One month of accounts (pass its first day). Read again after each change,
-/// and every month too, since an entry or a debt changes the months after
-/// it (tithe carried over, savings, debts left).
+/// One month of accounts (pass its first day), read on the phone first
+/// ([FinanceLedger]: the copy, with the changes that wait), from the
+/// server behind it. A month never read shows, without network, what it
+/// holds after the last one known.
 
 abstract class _$FinanceMonthController extends $AsyncNotifier<FinanceMonth> {
   late final _$args = ref.$arg as DateTime;
@@ -219,15 +187,18 @@ abstract class _$FinanceMonthController extends $AsyncNotifier<FinanceMonth> {
   }
 }
 
-/// The member's debts: the open ones first, the smallest left first.
+/// The member's debts: the open ones first, the smallest left first. Read
+/// on the phone first ([FinanceLedger]), from the server behind it.
 
 @ProviderFor(FinanceDebts)
 final financeDebtsProvider = FinanceDebtsProvider._();
 
-/// The member's debts: the open ones first, the smallest left first.
+/// The member's debts: the open ones first, the smallest left first. Read
+/// on the phone first ([FinanceLedger]), from the server behind it.
 final class FinanceDebtsProvider
     extends $AsyncNotifierProvider<FinanceDebts, List<Debt>> {
-  /// The member's debts: the open ones first, the smallest left first.
+  /// The member's debts: the open ones first, the smallest left first. Read
+  /// on the phone first ([FinanceLedger]), from the server behind it.
   FinanceDebtsProvider._()
     : super(
         from: null,
@@ -247,9 +218,10 @@ final class FinanceDebtsProvider
   FinanceDebts create() => FinanceDebts();
 }
 
-String _$financeDebtsHash() => r'06cc16441e4a4c70b908b68ddb14dc0ed772b557';
+String _$financeDebtsHash() => r'e84f0530209d29baa3110aa7f27661391f3843dc';
 
-/// The member's debts: the open ones first, the smallest left first.
+/// The member's debts: the open ones first, the smallest left first. Read
+/// on the phone first ([FinanceLedger]), from the server behind it.
 
 abstract class _$FinanceDebts extends $AsyncNotifier<List<Debt>> {
   FutureOr<List<Debt>> build();

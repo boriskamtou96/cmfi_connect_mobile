@@ -4771,6 +4771,7 @@ class Translations$finances$fr {
 	late final Translations$finances$advice$fr advice = Translations$finances$advice$fr.internal(_root);
 	late final Translations$finances$categoryWords$fr categoryWords = Translations$finances$categoryWords$fr.internal(_root);
 	late final Translations$finances$export$fr export = Translations$finances$export$fr.internal(_root);
+	late final Translations$finances$offline$fr offline = Translations$finances$offline$fr.internal(_root);
 }
 
 // Path: fasts
@@ -10067,6 +10068,30 @@ class Translations$finances$export$fr {
 	late final Translations$finances$export$doc$fr doc = Translations$finances$export$doc$fr.internal(_root);
 }
 
+// Path: finances.offline
+class Translations$finances$offline$fr {
+	Translations$finances$offline$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: '(one) {{n} changement attend le réseau pour être envoyé} (other) {{n} changements attendent le réseau pour être envoyés}'
+	String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: '${n} changement attend le réseau pour être envoyé',
+		other: '${n} changements attendent le réseau pour être envoyés',
+	);
+
+	/// fr: 'Un changement fait sans réseau n'a pas été accepté. Il a été annulé.'
+	String get refused => 'Un changement fait sans réseau n\'a pas été accepté. Il a été annulé.';
+
+	/// fr: 'Mes finances pas encore envoyées'
+	String get logoutTitle => 'Mes finances pas encore envoyées';
+
+	/// fr: 'Des changements faits sans réseau dans Mes finances n'ont pas encore été envoyés. Si tu te déconnectes maintenant, ils seront perdus.'
+	String get logoutText => 'Des changements faits sans réseau dans Mes finances n\'ont pas encore été envoyés. Si tu te déconnectes maintenant, ils seront perdus.';
+}
+
 // Path: journey.groups
 class Translations$journey$groups$fr {
 	Translations$journey$groups$fr.internal(this._root);
@@ -15083,6 +15108,10 @@ extension on Translations {
 			'finances.export.doc.total' => 'Total',
 			'finances.export.doc.kind' => 'Nature',
 			'finances.export.doc.detail' => 'Détail',
+			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} changement attend le réseau pour être envoyé', other: '${n} changements attendent le réseau pour être envoyés', ), 
+			'finances.offline.refused' => 'Un changement fait sans réseau n\'a pas été accepté. Il a été annulé.',
+			'finances.offline.logoutTitle' => 'Mes finances pas encore envoyées',
+			'finances.offline.logoutText' => 'Des changements faits sans réseau dans Mes finances n\'ont pas encore été envoyés. Si tu te déconnectes maintenant, ils seront perdus.',
 			'fasts.title' => 'Mes jeûnes',
 			'fasts.intro' => 'Mets-toi à part pour Dieu : choisis ton jeûne et ce pour quoi tu jeûnes. Chaque jour tenu compte dans ton compte rendu.',
 			'fasts.moreSubtitle' => 'Jeûne complet ou partiel, compté chaque jour',
@@ -15423,12 +15452,12 @@ extension on Translations {
 			'games.offlineRemove' => 'Retirer du téléphone',
 			'games.offlineDone' => 'Parcours gardé : tu peux jouer sans réseau.',
 			'games.offlineBanner' => 'Hors ligne : tes leçons partiront dès le retour du réseau.',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Gardé',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} leçon', other: '${n} leçons', ), 
 			'games.flightTitle' => 'Verset en vol',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightText' => 'Bonus : attrape les mots d’un verset dans l’ordre',
 			'games.flightHint' => 'Touche au-dessus ou au-dessous de Zoé pour la faire voler, et attrape les mots dans l’ordre.',
 			'games.flightWon' => 'Verset gravé !',

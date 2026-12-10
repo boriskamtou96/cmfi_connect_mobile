@@ -2300,6 +2300,7 @@ class _Translations$finances$ro extends Translations$finances$fr {
 	@override late final _Translations$finances$advice$ro advice = _Translations$finances$advice$ro._(_root);
 	@override late final _Translations$finances$categoryWords$ro categoryWords = _Translations$finances$categoryWords$ro._(_root);
 	@override late final _Translations$finances$export$ro export = _Translations$finances$export$ro._(_root);
+	@override late final _Translations$finances$offline$ro offline = _Translations$finances$offline$ro._(_root);
 }
 
 // Path: fasts
@@ -4938,6 +4939,23 @@ class _Translations$finances$export$ro extends Translations$finances$export$fr {
 		other: '${n} de înregistrări',
 	);
 	@override late final _Translations$finances$export$doc$ro doc = _Translations$finances$export$doc$ro._(_root);
+}
+
+// Path: finances.offline
+class _Translations$finances$offline$ro extends Translations$finances$offline$fr {
+	_Translations$finances$offline$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
+		one: '${n} modificare așteaptă rețeaua pentru a fi trimisă',
+		few: '${n} modificări așteaptă rețeaua pentru a fi trimise',
+		other: '${n} de modificări așteaptă rețeaua pentru a fi trimise',
+	);
+	@override String get refused => 'O modificare făcută fără rețea nu a fost acceptată. A fost anulată.';
+	@override String get logoutTitle => 'Finanțele mele încă netrimise';
+	@override String get logoutText => 'Modificările făcute fără rețea în Finanțele mele nu au fost încă trimise. Dacă te deconectezi acum, se vor pierde.';
 }
 
 // Path: journey.groups
@@ -9174,6 +9192,10 @@ extension on TranslationsRo {
 			'finances.export.doc.total' => 'Total',
 			'finances.export.doc.kind' => 'Tip',
 			'finances.export.doc.detail' => 'Detaliu',
+			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} modificare așteaptă rețeaua pentru a fi trimisă', few: '${n} modificări așteaptă rețeaua pentru a fi trimise', other: '${n} de modificări așteaptă rețeaua pentru a fi trimise', ), 
+			'finances.offline.refused' => 'O modificare făcută fără rețea nu a fost acceptată. A fost anulată.',
+			'finances.offline.logoutTitle' => 'Finanțele mele încă netrimise',
+			'finances.offline.logoutText' => 'Modificările făcute fără rețea în Finanțele mele nu au fost încă trimise. Dacă te deconectezi acum, se vor pierde.',
 			'fasts.title' => 'Posturile mele',
 			'fasts.intro' => 'Pune-te deoparte pentru Dumnezeu: alege-ți postul și pentru ce postești. Fiecare zi ținută contează în raportul tău.',
 			'fasts.moreSubtitle' => 'Post complet sau parțial, numărat în fiecare zi',
@@ -9512,12 +9534,12 @@ extension on TranslationsRo {
 			'games.offlineLoading' => 'Se descarcă…',
 			'games.offlineUpdate' => 'Actualizează',
 			'games.offlineRemove' => 'Elimină de pe telefon',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineDone' => 'Curs păstrat: poți juca fără rețea.',
 			'games.offlineBanner' => 'Offline: lecțiile tale vor fi trimise de îndată ce revine rețeaua.',
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Păstrat',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} lecție', few: '${n} lecții', other: '${n} de lecții', ), 
 			'games.flightTitle' => 'Versetul în zbor',
 			'games.flightText' => 'Bonus: prinde în ordine cuvintele unui verset',

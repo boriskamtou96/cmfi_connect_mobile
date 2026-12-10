@@ -2207,6 +2207,7 @@ class _Translations$finances$it extends Translations$finances$fr {
 	@override late final _Translations$finances$advice$it advice = _Translations$finances$advice$it._(_root);
 	@override late final _Translations$finances$categoryWords$it categoryWords = _Translations$finances$categoryWords$it._(_root);
 	@override late final _Translations$finances$export$it export = _Translations$finances$export$it._(_root);
+	@override late final _Translations$finances$offline$it offline = _Translations$finances$offline$it._(_root);
 }
 
 // Path: fasts
@@ -4794,6 +4795,22 @@ class _Translations$finances$export$it extends Translations$finances$export$fr {
 		other: '${n} movimenti',
 	);
 	@override late final _Translations$finances$export$doc$it doc = _Translations$finances$export$doc$it._(_root);
+}
+
+// Path: finances.offline
+class _Translations$finances$offline$it extends Translations$finances$offline$fr {
+	_Translations$finances$offline$it._(TranslationsIt root) : this._root = root, super.internal(root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n,
+		one: '${n} modifica attende la rete per essere inviata',
+		other: '${n} modifiche attendono la rete per essere inviate',
+	);
+	@override String get refused => 'Una modifica fatta senza rete non è stata accettata. È stata annullata.';
+	@override String get logoutTitle => 'Le mie finanze non ancora inviate';
+	@override String get logoutText => 'Le modifiche fatte senza rete in Le mie finanze non sono ancora state inviate. Se esci ora, andranno perse.';
 }
 
 // Path: journey.groups
@@ -9003,6 +9020,10 @@ extension on TranslationsIt {
 			'finances.export.doc.total' => 'Totale',
 			'finances.export.doc.kind' => 'Tipo',
 			'finances.export.doc.detail' => 'Dettaglio',
+			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n, one: '${n} modifica attende la rete per essere inviata', other: '${n} modifiche attendono la rete per essere inviate', ), 
+			'finances.offline.refused' => 'Una modifica fatta senza rete non è stata accettata. È stata annullata.',
+			'finances.offline.logoutTitle' => 'Le mie finanze non ancora inviate',
+			'finances.offline.logoutText' => 'Le modifiche fatte senza rete in Le mie finanze non sono ancora state inviate. Se esci ora, andranno perse.',
 			'fasts.title' => 'I miei digiuni',
 			'fasts.intro' => 'Mettiti da parte per Dio: scegli il tuo digiuno e per cosa digiuni. Ogni giorno mantenuto conta nel tuo rapporto.',
 			'fasts.moreSubtitle' => 'Digiuno completo o parziale, contato ogni giorno',
@@ -9343,12 +9364,12 @@ extension on TranslationsIt {
 			'games.offlineRemove' => 'Rimuovi dal telefono',
 			'games.offlineDone' => 'Corso conservato: puoi giocare senza rete.',
 			'games.offlineBanner' => 'Offline: le tue lezioni saranno inviate appena torna la rete.',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Conservato',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n, one: '${n} lezione', other: '${n} lezioni', ), 
 			'games.flightTitle' => 'Versetto in volo',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightText' => 'Bonus: cattura in ordine le parole di un versetto',
 			'games.flightHint' => 'Tocca sopra o sotto Zoé per farla volare e cattura le parole in ordine.',
 			'games.flightWon' => 'Versetto imparato!',

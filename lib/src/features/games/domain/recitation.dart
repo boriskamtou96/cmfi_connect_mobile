@@ -19,7 +19,9 @@ class Recitation {
 
   /// [text] cut as « Verset en vol » cuts it (words; pieces of three
   /// characters in Chinese), with [hidden] of its pieces hidden (at least
-  /// two). A word of a single letter is never hidden, outside Chinese.
+  /// two). A piece without a letter (a lone punctuation mark of Chinese) is
+  /// never hidden nor offered; a word of a single letter is never hidden,
+  /// outside Chinese.
   factory Recitation.of(
     String text, {
     required String language,
@@ -31,7 +33,7 @@ class Recitation {
     final pieces = flightWords(text, language: language);
     final hideable = [
       for (var i = 0; i < pieces.length; i++)
-        if (language == 'zh' || _letters(pieces[i]) > 1) i,
+        if (_letters(pieces[i]) > (language == 'zh' ? 0 : 1)) i,
     ]..shuffle(dice);
     final count = math
         .max(2, (pieces.length * hidden).round())
@@ -40,7 +42,7 @@ class Recitation {
     final hiddenWords = [for (final i in blanks) pieces[i]];
     final others = {
       for (final piece in pieces)
-        if (!hiddenWords.contains(piece)) piece,
+        if (!hiddenWords.contains(piece) && _letters(piece) > 0) piece,
     }.toList()..shuffle(dice);
     final chips = [...hiddenWords, ...others.take(2)]..shuffle(dice);
     return Recitation._(

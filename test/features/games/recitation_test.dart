@@ -130,4 +130,34 @@ void main() {
     expect(recitation.pieces.first.runes, hasLength(3));
     expect(recitation.blanks.length, (recitation.pieces.length * 0.6).round());
   });
+
+  test('Chinese never hides nor offers a lone punctuation mark', () {
+    const verses = [
+      '神听见他们的哀声，就记念他与亚伯拉罕、以撒、雅各所立的约。',
+      '正当那日，耶和华将以色列人按着他们的军队，从埃及地领出来。',
+      '耶和华必为你们争战；你们只管静默，不要作声。',
+      '他们到了以琳，在那里有十二股水泉，七十棵棕树；他们就在那里的水边安营。',
+    ];
+    final letter = RegExp(r'[\p{L}\p{N}]', unicode: true);
+    for (final verse in verses) {
+      for (var seed = 0; seed < 50; seed++) {
+        final recitation = Recitation.of(
+          verse,
+          language: 'zh',
+          hidden: 0.6,
+          random: math.Random(seed),
+        );
+        for (final blank in recitation.blanks) {
+          expect(
+            recitation.pieces[blank],
+            matches(letter),
+            reason: '$verse $seed',
+          );
+        }
+        for (final chip in recitation.chips) {
+          expect(chip, matches(letter), reason: '$verse $seed');
+        }
+      }
+    }
+  });
 }

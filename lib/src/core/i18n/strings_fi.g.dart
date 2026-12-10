@@ -5039,7 +5039,7 @@ class _Translations$invite$screen$fi extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Tuleva opetuslapsesi rekisteröityy tällä linkillä: hän lähettää sinulle opetuslapseuttajapyynnön, jonka hyväksyt yhdellä napautuksella. Hänen ensimmäisen viikkonsa jälkeen kuukausi Premiumia kummallekin.';
 	@override String get toDisciple => 'Kuljetko jonkun rinnalla? Lähetä opetuslapseuttajalinkkisi';
 	@override String get shareButton => 'Jaa linkkini';
-	@override String share({required Object link}) => 'Kutsun sinut CMFI Connectiin, yhteisön sovellukseen, jolla voit kirjata vaelluksesi Jumalan kanssa joka päivä. Rekisteröidy linkilläni: ${link}';
+	@override String share({required Object link}) => 'Kutsun sinut CMFI Connectiin, CMFI:n sovellukseen, jonka avulla kasvat Jumalan yhteydessä joka päivä: Raamattu luettavaksi, kuunneltavaksi ja tutkittavaksi, laulut, rukous ja hiljentymiset, opetukset, raamattupelit, tapahtumat ja jopa päiväraporttisi ja raha-asiasi. Rekisteröidy linkilläni: ${link}';
 	@override String discipleShare({required Object link}) => 'Kutsun sinut CMFI Connectiin, jotta voin kulkea rinnallasi Jumalan kanssa. Rekisteröidy tällä linkillä ja valitse minut opetuslapseuttajaksesi: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n,
 		one: '${n} henkilö kutsuttu',
@@ -9224,7 +9224,7 @@ extension on TranslationsFi {
 			'invite.screen.discipleText' => 'Tuleva opetuslapsesi rekisteröityy tällä linkillä: hän lähettää sinulle opetuslapseuttajapyynnön, jonka hyväksyt yhdellä napautuksella. Hänen ensimmäisen viikkonsa jälkeen kuukausi Premiumia kummallekin.',
 			'invite.screen.toDisciple' => 'Kuljetko jonkun rinnalla? Lähetä opetuslapseuttajalinkkisi',
 			'invite.screen.shareButton' => 'Jaa linkkini',
-			'invite.screen.share' => ({required Object link}) => 'Kutsun sinut CMFI Connectiin, yhteisön sovellukseen, jolla voit kirjata vaelluksesi Jumalan kanssa joka päivä. Rekisteröidy linkilläni: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Kutsun sinut CMFI Connectiin, CMFI:n sovellukseen, jonka avulla kasvat Jumalan yhteydessä joka päivä: Raamattu luettavaksi, kuunneltavaksi ja tutkittavaksi, laulut, rukous ja hiljentymiset, opetukset, raamattupelit, tapahtumat ja jopa päiväraporttisi ja raha-asiasi. Rekisteröidy linkilläni: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Kutsun sinut CMFI Connectiin, jotta voin kulkea rinnallasi Jumalan kanssa. Rekisteröidy tällä linkillä ja valitse minut opetuslapseuttajaksesi: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} henkilö kutsuttu', other: '${n} henkilöä kutsuttu', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} on tehnyt ensimmäisen viikkonsa', other: '${n} on tehnyt ensimmäisen viikkonsa', ), 

@@ -3696,7 +3696,7 @@
       "discipleText": "你未来的门徒用这个链接注册：他会向你发送门徒培育者请求，你轻点一下即可接受。他完成第一周后，你们各得一个月 Premium。",
       "toDisciple": "你在陪伴某人吗？发送你的门徒培育者链接",
       "shareButton": "分享我的链接",
-      "share": "我邀请你加入 CMFI Connect，这是团契的应用，每天记录你与神同行的脚步。用我的链接注册：{link}",
+      "share": "我邀请你加入 CMFI Connect，这是 CMFI 的应用，帮助你每天与神一同成长：阅读、聆听和研读圣经，诗歌，祷告与退修，讲道，圣经游戏，活动，还有你的每日记录和财务。用我的链接注册：{link}",
       "discipleShare": "我邀请你加入 CMFI Connect，好在你与神同行的路上陪伴你。用这个链接注册，并选择我作为你的门徒培育者：{link}",
       "invited(plural, param=n)": {
         "other": "已邀请 {n} 人"

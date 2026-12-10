@@ -5039,7 +5039,7 @@ class _Translations$invite$screen$af extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Jou toekomstige dissipel teken aan met hierdie skakel: hulle stuur vir jou \'n dissipelmaker-versoek, wat jy met een tik aanvaar. Ná hul eerste week, \'n maand Premium vir elkeen van julle.';
 	@override String get toDisciple => 'Loop jy saam met iemand? Stuur jou dissipelmaker-skakel';
 	@override String get shareButton => 'Deel my skakel';
-	@override String share({required Object link}) => 'Ek nooi jou na CMFI Connect, die gemeenskap se toep om elke dag jou wandel met God aan te teken. Teken aan met my skakel: ${link}';
+	@override String share({required Object link}) => 'Ek nooi jou na CMFI Connect, die CMFI-app om elke dag saam met God te groei: die Bybel om te lees, na te luister en te bestudeer, gesange, gebed en afsonderingstye, preke, Bybelspeletjies, geleenthede, en selfs jou daaglikse verslag en jou finansies. Registreer met my skakel: ${link}';
 	@override String discipleShare({required Object link}) => 'Ek nooi jou na CMFI Connect sodat ek saam met jou in jou wandel met God kan loop. Teken aan met hierdie skakel en kies my as jou dissipelmaker: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n,
 		one: '${n} persoon genooi',
@@ -9224,7 +9224,7 @@ extension on TranslationsAf {
 			'invite.screen.discipleText' => 'Jou toekomstige dissipel teken aan met hierdie skakel: hulle stuur vir jou \'n dissipelmaker-versoek, wat jy met een tik aanvaar. Ná hul eerste week, \'n maand Premium vir elkeen van julle.',
 			'invite.screen.toDisciple' => 'Loop jy saam met iemand? Stuur jou dissipelmaker-skakel',
 			'invite.screen.shareButton' => 'Deel my skakel',
-			'invite.screen.share' => ({required Object link}) => 'Ek nooi jou na CMFI Connect, die gemeenskap se toep om elke dag jou wandel met God aan te teken. Teken aan met my skakel: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Ek nooi jou na CMFI Connect, die CMFI-app om elke dag saam met God te groei: die Bybel om te lees, na te luister en te bestudeer, gesange, gebed en afsonderingstye, preke, Bybelspeletjies, geleenthede, en selfs jou daaglikse verslag en jou finansies. Registreer met my skakel: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Ek nooi jou na CMFI Connect sodat ek saam met jou in jou wandel met God kan loop. Teken aan met hierdie skakel en kies my as jou dissipelmaker: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} persoon genooi', other: '${n} mense genooi', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} het hul eerste week voltooi', other: '${n} het hul eerste week voltooi', ), 

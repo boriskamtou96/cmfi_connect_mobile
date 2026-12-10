@@ -5570,7 +5570,7 @@ class _Translations$invite$screen$ar extends Translations$invite$screen$fr {
 	@override String get discipleText => 'يسجّل تلميذك المقبل بهذا الرابط: يرسل إليك طلبًا لتكون صانع التلاميذ له، فتقبله بلمسة. بعد أسبوعه الأول، شهر من Premium لكلٍّ منكما.';
 	@override String get toDisciple => 'ترافق أحدًا؟ أرسل رابطك كصانع للتلاميذ';
 	@override String get shareButton => 'شارك رابطي';
-	@override String share({required Object link}) => 'أدعوك إلى CMFI Connect، تطبيق الجماعة لتدوّن كل يوم مسيرتك مع الله. سجّل برابطي: ${link}';
+	@override String share({required Object link}) => 'أدعوك إلى CMFI Connect، تطبيق CMFI لتنمو مع الله كل يوم: الكتاب المقدس لتقرأه وتسمعه وتدرسه، والترانيم، والصلاة والخلوات، والتعاليم، وألعاب من الكتاب المقدس، والفعاليات، وحتى تقريرك اليومي وأموالك. سجّل برابطي: ${link}';
 	@override String discipleShare({required Object link}) => 'أدعوك إلى CMFI Connect لأرافقك في مسيرتك مع الله. سجّل بهذا الرابط واخترني صانع التلاميذ لك: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
 		zero: '${n} من المدعوين',
@@ -9782,7 +9782,7 @@ extension on TranslationsAr {
 			'invite.screen.discipleText' => 'يسجّل تلميذك المقبل بهذا الرابط: يرسل إليك طلبًا لتكون صانع التلاميذ له، فتقبله بلمسة. بعد أسبوعه الأول، شهر من Premium لكلٍّ منكما.',
 			'invite.screen.toDisciple' => 'ترافق أحدًا؟ أرسل رابطك كصانع للتلاميذ',
 			'invite.screen.shareButton' => 'شارك رابطي',
-			'invite.screen.share' => ({required Object link}) => 'أدعوك إلى CMFI Connect، تطبيق الجماعة لتدوّن كل يوم مسيرتك مع الله. سجّل برابطي: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'أدعوك إلى CMFI Connect، تطبيق CMFI لتنمو مع الله كل يوم: الكتاب المقدس لتقرأه وتسمعه وتدرسه، والترانيم، والصلاة والخلوات، والتعاليم، وألعاب من الكتاب المقدس، والفعاليات، وحتى تقريرك اليومي وأموالك. سجّل برابطي: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'أدعوك إلى CMFI Connect لأرافقك في مسيرتك مع الله. سجّل بهذا الرابط واخترني صانع التلاميذ لك: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} من المدعوين', one: '${n} من المدعوين', two: '${n} من المدعوين', few: '${n} من المدعوين', many: '${n} من المدعوين', other: '${n} من المدعوين', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} أتمّوا أسبوعهم الأول', one: '${n} أتمّوا أسبوعهم الأول', two: '${n} أتمّوا أسبوعهم الأول', few: '${n} أتمّوا أسبوعهم الأول', many: '${n} أتمّوا أسبوعهم الأول', other: '${n} أتمّوا أسبوعهم الأول', ), 

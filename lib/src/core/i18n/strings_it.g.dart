@@ -5039,7 +5039,7 @@ class _Translations$invite$screen$it extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Il tuo futuro discepolo si iscrive con questo link: ti invia una richiesta di discepolatore, che accetti con un tocco. Dopo la sua prima settimana, un mese di Premium per ciascuno di voi.';
 	@override String get toDisciple => 'Cammini con qualcuno? Invia il tuo link da discepolatore';
 	@override String get shareButton => 'Condividi il mio link';
-	@override String share({required Object link}) => 'Ti invito su CMFI Connect, l\'app della comunità per annotare ogni giorno il tuo cammino con Dio. Iscriviti con il mio link: ${link}';
+	@override String share({required Object link}) => 'Ti invito su CMFI Connect, l\'app della CMFI per crescere con Dio ogni giorno: la Bibbia da leggere, ascoltare e studiare, inni, preghiera e ritiri, insegnamenti, giochi biblici, eventi, e persino il tuo resoconto quotidiano e le tue finanze. Iscriviti con il mio link: ${link}';
 	@override String discipleShare({required Object link}) => 'Ti invito su CMFI Connect per camminare con te con Dio. Iscriviti con questo link e scegli me come tuo discepolatore: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n,
 		one: '${n} persona invitata',
@@ -9224,7 +9224,7 @@ extension on TranslationsIt {
 			'invite.screen.discipleText' => 'Il tuo futuro discepolo si iscrive con questo link: ti invia una richiesta di discepolatore, che accetti con un tocco. Dopo la sua prima settimana, un mese di Premium per ciascuno di voi.',
 			'invite.screen.toDisciple' => 'Cammini con qualcuno? Invia il tuo link da discepolatore',
 			'invite.screen.shareButton' => 'Condividi il mio link',
-			'invite.screen.share' => ({required Object link}) => 'Ti invito su CMFI Connect, l\'app della comunità per annotare ogni giorno il tuo cammino con Dio. Iscriviti con il mio link: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Ti invito su CMFI Connect, l\'app della CMFI per crescere con Dio ogni giorno: la Bibbia da leggere, ascoltare e studiare, inni, preghiera e ritiri, insegnamenti, giochi biblici, eventi, e persino il tuo resoconto quotidiano e le tue finanze. Iscriviti con il mio link: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Ti invito su CMFI Connect per camminare con te con Dio. Iscriviti con questo link e scegli me come tuo discepolatore: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n, one: '${n} persona invitata', other: '${n} persone invitate', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n, one: '${n} ha completato la prima settimana', other: '${n} hanno completato la prima settimana', ), 

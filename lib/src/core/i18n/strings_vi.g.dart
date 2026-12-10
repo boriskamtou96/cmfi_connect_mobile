@@ -4881,7 +4881,7 @@ class _Translations$invite$screen$vi extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Môn đồ tương lai của bạn đăng ký bằng liên kết này: họ gửi cho bạn một yêu cầu người đào tạo môn đồ, bạn chấp nhận chỉ với một chạm. Sau tuần đầu tiên của họ, mỗi người được một tháng Premium.';
 	@override String get toDisciple => 'Bạn đang đồng hành với ai đó? Gửi liên kết người đào tạo môn đồ của bạn';
 	@override String get shareButton => 'Chia sẻ liên kết của tôi';
-	@override String share({required Object link}) => 'Mình mời bạn dùng CMFI Connect, ứng dụng của cộng đồng để ghi lại bước đi với Đức Chúa Trời mỗi ngày. Hãy đăng ký bằng liên kết của mình: ${link}';
+	@override String share({required Object link}) => 'Mình mời bạn dùng CMFI Connect, ứng dụng của CMFI để lớn lên cùng Đức Chúa Trời mỗi ngày: Kinh Thánh để đọc, nghe và học, thánh ca, cầu nguyện và tĩnh tâm, bài giảng, trò chơi Kinh Thánh, sự kiện, và cả báo cáo hằng ngày lẫn tài chính của bạn. Đăng ký bằng liên kết của mình: ${link}';
 	@override String discipleShare({required Object link}) => 'Mình mời bạn dùng CMFI Connect để mình có thể đồng hành với bạn trong bước đi với Đức Chúa Trời. Hãy đăng ký bằng liên kết này và chọn mình làm người đào tạo môn đồ của bạn: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
 		other: 'Đã mời ${n} người',
@@ -9058,7 +9058,7 @@ extension on TranslationsVi {
 			'invite.screen.discipleText' => 'Môn đồ tương lai của bạn đăng ký bằng liên kết này: họ gửi cho bạn một yêu cầu người đào tạo môn đồ, bạn chấp nhận chỉ với một chạm. Sau tuần đầu tiên của họ, mỗi người được một tháng Premium.',
 			'invite.screen.toDisciple' => 'Bạn đang đồng hành với ai đó? Gửi liên kết người đào tạo môn đồ của bạn',
 			'invite.screen.shareButton' => 'Chia sẻ liên kết của tôi',
-			'invite.screen.share' => ({required Object link}) => 'Mình mời bạn dùng CMFI Connect, ứng dụng của cộng đồng để ghi lại bước đi với Đức Chúa Trời mỗi ngày. Hãy đăng ký bằng liên kết của mình: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Mình mời bạn dùng CMFI Connect, ứng dụng của CMFI để lớn lên cùng Đức Chúa Trời mỗi ngày: Kinh Thánh để đọc, nghe và học, thánh ca, cầu nguyện và tĩnh tâm, bài giảng, trò chơi Kinh Thánh, sự kiện, và cả báo cáo hằng ngày lẫn tài chính của bạn. Đăng ký bằng liên kết của mình: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Mình mời bạn dùng CMFI Connect để mình có thể đồng hành với bạn trong bước đi với Đức Chúa Trời. Hãy đăng ký bằng liên kết này và chọn mình làm người đào tạo môn đồ của bạn: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Đã mời ${n} người', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} người đã hoàn thành tuần đầu tiên', ), 

@@ -4882,7 +4882,7 @@ class _Translations$invite$screen$ko extends Translations$invite$screen$fr {
 	@override String get discipleText => '미래의 제자가 이 링크로 가입하면 나에게 제자 삼는 분 요청을 보내요. 한 번 눌러 수락하면 돼요. 첫 주가 지나면 서로 Premium 1개월을 받아요.';
 	@override String get toDisciple => '누군가와 동행하고 있나요? 제자 삼는 분 링크를 보내세요';
 	@override String get shareButton => '내 링크 공유';
-	@override String share({required Object link}) => 'CMFI Connect에 초대할게요. 매일 하나님과 동행한 기록을 남기는 공동체 앱이에요. 내 링크로 가입하세요: ${link}';
+	@override String share({required Object link}) => 'CMFI Connect에 초대할게요. 매일 하나님과 함께 자라도록 돕는 CMFI 앱이에요. 성경 읽기·듣기·공부, 찬송가, 기도와 수련회, 설교, 성경 게임, 행사, 그리고 하루 기록과 재정 관리까지. 내 링크로 가입해 보세요: ${link}';
 	@override String discipleShare({required Object link}) => '하나님과 동행하는 길을 함께 걷고 싶어서 CMFI Connect에 초대할게요. 이 링크로 가입하고 나를 제자 삼는 분으로 선택해 주세요: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
 		other: '${n}명 초대함',
@@ -9060,7 +9060,7 @@ extension on TranslationsKo {
 			'invite.screen.discipleText' => '미래의 제자가 이 링크로 가입하면 나에게 제자 삼는 분 요청을 보내요. 한 번 눌러 수락하면 돼요. 첫 주가 지나면 서로 Premium 1개월을 받아요.',
 			'invite.screen.toDisciple' => '누군가와 동행하고 있나요? 제자 삼는 분 링크를 보내세요',
 			'invite.screen.shareButton' => '내 링크 공유',
-			'invite.screen.share' => ({required Object link}) => 'CMFI Connect에 초대할게요. 매일 하나님과 동행한 기록을 남기는 공동체 앱이에요. 내 링크로 가입하세요: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'CMFI Connect에 초대할게요. 매일 하나님과 함께 자라도록 돕는 CMFI 앱이에요. 성경 읽기·듣기·공부, 찬송가, 기도와 수련회, 설교, 성경 게임, 행사, 그리고 하루 기록과 재정 관리까지. 내 링크로 가입해 보세요: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => '하나님과 동행하는 길을 함께 걷고 싶어서 CMFI Connect에 초대할게요. 이 링크로 가입하고 나를 제자 삼는 분으로 선택해 주세요: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}명 초대함', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}명이 첫 주를 마침', ), 

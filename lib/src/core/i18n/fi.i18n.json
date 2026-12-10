@@ -3829,7 +3829,7 @@
       "discipleText": "Tuleva opetuslapsesi rekisteröityy tällä linkillä: hän lähettää sinulle opetuslapseuttajapyynnön, jonka hyväksyt yhdellä napautuksella. Hänen ensimmäisen viikkonsa jälkeen kuukausi Premiumia kummallekin.",
       "toDisciple": "Kuljetko jonkun rinnalla? Lähetä opetuslapseuttajalinkkisi",
       "shareButton": "Jaa linkkini",
-      "share": "Kutsun sinut CMFI Connectiin, yhteisön sovellukseen, jolla voit kirjata vaelluksesi Jumalan kanssa joka päivä. Rekisteröidy linkilläni: {link}",
+      "share": "Kutsun sinut CMFI Connectiin, CMFI:n sovellukseen, jonka avulla kasvat Jumalan yhteydessä joka päivä: Raamattu luettavaksi, kuunneltavaksi ja tutkittavaksi, laulut, rukous ja hiljentymiset, opetukset, raamattupelit, tapahtumat ja jopa päiväraporttisi ja raha-asiasi. Rekisteröidy linkilläni: {link}",
       "discipleShare": "Kutsun sinut CMFI Connectiin, jotta voin kulkea rinnallasi Jumalan kanssa. Rekisteröidy tällä linkillä ja valitse minut opetuslapseuttajaksesi: {link}",
       "invited(plural, param=n)": {
         "one": "{n} henkilö kutsuttu",

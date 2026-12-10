@@ -10463,8 +10463,8 @@ class Translations$invite$screen$fr {
 	/// fr: 'Partager mon lien'
 	String get shareButton => 'Partager mon lien';
 
-	/// fr: 'Je t'invite sur CMFI Connect, l'app de la communauté pour noter chaque jour ta marche avec Dieu. Inscris-toi avec mon lien : {link}'
-	String share({required Object link}) => 'Je t\'invite sur CMFI Connect, l\'app de la communauté pour noter chaque jour ta marche avec Dieu. Inscris-toi avec mon lien : ${link}';
+	/// fr: 'Je t'invite sur CMFI Connect, l'app de la CMCI pour grandir avec Dieu chaque jour : la Bible à lire, écouter et étudier, les cantiques, la prière et les retraites, les enseignements, des jeux bibliques, les évènements, et même ton compte rendu et tes finances. Inscris-toi avec mon lien : {link}'
+	String share({required Object link}) => 'Je t\'invite sur CMFI Connect, l\'app de la CMCI pour grandir avec Dieu chaque jour : la Bible à lire, écouter et étudier, les cantiques, la prière et les retraites, les enseignements, des jeux bibliques, les évènements, et même ton compte rendu et tes finances. Inscris-toi avec mon lien : ${link}';
 
 	/// fr: 'Je t'invite sur CMFI Connect pour t'accompagner dans ta marche avec Dieu. Inscris-toi avec ce lien et choisis-moi comme faiseur de disciples : {link}'
 	String discipleShare({required Object link}) => 'Je t\'invite sur CMFI Connect pour t\'accompagner dans ta marche avec Dieu. Inscris-toi avec ce lien et choisis-moi comme faiseur de disciples : ${link}';
@@ -15308,7 +15308,7 @@ extension on Translations {
 			'invite.screen.discipleText' => 'Ton futur disciple s\'inscrit avec ce lien : il t\'envoie une demande de faiseur de disciples, que tu acceptes d\'un toucher. Après sa première semaine, un mois de Premium pour chacun.',
 			'invite.screen.toDisciple' => 'Tu accompagnes quelqu\'un ? Envoie ton lien de faiseur de disciples',
 			'invite.screen.shareButton' => 'Partager mon lien',
-			'invite.screen.share' => ({required Object link}) => 'Je t\'invite sur CMFI Connect, l\'app de la communauté pour noter chaque jour ta marche avec Dieu. Inscris-toi avec mon lien : ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Je t\'invite sur CMFI Connect, l\'app de la CMCI pour grandir avec Dieu chaque jour : la Bible à lire, écouter et étudier, les cantiques, la prière et les retraites, les enseignements, des jeux bibliques, les évènements, et même ton compte rendu et tes finances. Inscris-toi avec mon lien : ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Je t\'invite sur CMFI Connect pour t\'accompagner dans ta marche avec Dieu. Inscris-toi avec ce lien et choisis-moi comme faiseur de disciples : ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} personne invitée', other: '${n} personnes invitées', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} a fait sa première semaine', other: '${n} ont fait leur première semaine', ), 

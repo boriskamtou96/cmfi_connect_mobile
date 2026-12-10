@@ -4883,7 +4883,7 @@ class _Translations$invite$screen$ja extends Translations$invite$screen$fr {
 	@override String get discipleText => '未来の弟子がこのリンクで登録すると、あなたに弟子づくりの師のリクエストが届きます。ワンタップで承認できます。相手の最初の1週間のあと、お二人それぞれにPremium 1か月。';
 	@override String get toDisciple => 'だれかとともに歩んでいる? 弟子づくりの師のリンクを送ろう';
 	@override String get shareButton => 'リンクを共有';
-	@override String share({required Object link}) => 'CMFI Connectに招待します。神との歩みを毎日記録できる、共同体のアプリです。わたしのリンクから登録してね: ${link}';
+	@override String share({required Object link}) => 'CMFI Connect に招待します。CMFI のアプリで、毎日神さまとともに成長できます。聖書を読む・聴く・学ぶ、賛美歌、祈りとリトリート、メッセージ、聖書ゲーム、イベント、そして毎日の記録や家計の管理まで。私のリンクから登録してね：${link}';
 	@override String discipleShare({required Object link}) => 'CMFI Connectに招待します。神とともに、あなたと一緒に歩むためです。このリンクから登録して、わたしを弟子づくりの師に選んでね: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
 		other: '${n}人を招待',
@@ -9062,7 +9062,7 @@ extension on TranslationsJa {
 			'invite.screen.discipleText' => '未来の弟子がこのリンクで登録すると、あなたに弟子づくりの師のリクエストが届きます。ワンタップで承認できます。相手の最初の1週間のあと、お二人それぞれにPremium 1か月。',
 			'invite.screen.toDisciple' => 'だれかとともに歩んでいる? 弟子づくりの師のリンクを送ろう',
 			'invite.screen.shareButton' => 'リンクを共有',
-			'invite.screen.share' => ({required Object link}) => 'CMFI Connectに招待します。神との歩みを毎日記録できる、共同体のアプリです。わたしのリンクから登録してね: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'CMFI Connect に招待します。CMFI のアプリで、毎日神さまとともに成長できます。聖書を読む・聴く・学ぶ、賛美歌、祈りとリトリート、メッセージ、聖書ゲーム、イベント、そして毎日の記録や家計の管理まで。私のリンクから登録してね：${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'CMFI Connectに招待します。神とともに、あなたと一緒に歩むためです。このリンクから登録して、わたしを弟子づくりの師に選んでね: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}人を招待', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}人が最初の1週間を達成', ), 

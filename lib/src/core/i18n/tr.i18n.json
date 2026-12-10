@@ -3830,7 +3830,7 @@
       "discipleText": "Gelecekteki müridin bu bağlantıyla kaydolur: sana bir mürit yetiştiren isteği gönderir, sen de tek dokunuşla kabul edersin. İlk haftasından sonra her birinize bir ay Premium.",
       "toDisciple": "Biriyle mi yürüyorsun? Mürit yetiştiren bağlantını gönder",
       "shareButton": "Bağlantımı paylaş",
-      "share": "Seni CMFI Connect'e davet ediyorum; Tanrı ile yürüyüşünü her gün kaydetmen için cemaatin uygulaması. Bağlantımla kaydol: {link}",
+      "share": "Seni CMFI Connect'e davet ediyorum; her gün Tanrı'yla birlikte büyümen için CMFI'nin uygulaması: okumak, dinlemek ve incelemek için Kutsal Kitap, ilahiler, dua ve inziva zamanları, vaazlar, Kutsal Kitap oyunları, etkinlikler, hatta günlük raporun ve bütçen. Bağlantımla kaydol: {link}",
       "discipleShare": "Tanrı ile yürüyüşünde sana eşlik edebilmem için seni CMFI Connect'e davet ediyorum. Bu bağlantıyla kaydol ve beni mürit yetiştirenin olarak seç: {link}",
       "invited(plural, param=n)": {
         "one": "{n} kişi davet edildi",

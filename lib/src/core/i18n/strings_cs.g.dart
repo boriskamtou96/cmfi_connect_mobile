@@ -5196,7 +5196,7 @@ class _Translations$invite$screen$cs extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Tvůj budoucí učedník se zaregistruje přes tento odkaz: pošle ti žádost, abys byl jeho mentorem, a ty ji přijmeš jedním klepnutím. Po jeho prvním týdnu měsíc Premium pro každého z vás.';
 	@override String get toDisciple => 'Doprovázíš někoho? Pošli svůj odkaz mentora';
 	@override String get shareButton => 'Sdílet můj odkaz';
-	@override String share({required Object link}) => 'Zvu tě do CMFI Connect, aplikace společenství, kde si každý den zapisuješ svou cestu s Bohem. Zaregistruj se přes můj odkaz: ${link}';
+	@override String share({required Object link}) => 'Zvu tě do CMFI Connect, aplikace CMFI, abys každý den rostl s Bohem: Bible ke čtení, poslechu i studiu, písně, modlitba a ztišení, vyučování, biblické hry, akce, a dokonce i tvůj denní záznam a tvoje finance. Zaregistruj se přes můj odkaz: ${link}';
 	@override String discipleShare({required Object link}) => 'Zvu tě do CMFI Connect, abych tě mohl doprovázet na tvé cestě s Bohem. Zaregistruj se přes tento odkaz a vyber si mě jako svého mentora: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n,
 		one: '${n} pozvaná osoba',
@@ -9388,7 +9388,7 @@ extension on TranslationsCs {
 			'invite.screen.discipleText' => 'Tvůj budoucí učedník se zaregistruje přes tento odkaz: pošle ti žádost, abys byl jeho mentorem, a ty ji přijmeš jedním klepnutím. Po jeho prvním týdnu měsíc Premium pro každého z vás.',
 			'invite.screen.toDisciple' => 'Doprovázíš někoho? Pošli svůj odkaz mentora',
 			'invite.screen.shareButton' => 'Sdílet můj odkaz',
-			'invite.screen.share' => ({required Object link}) => 'Zvu tě do CMFI Connect, aplikace společenství, kde si každý den zapisuješ svou cestu s Bohem. Zaregistruj se přes můj odkaz: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Zvu tě do CMFI Connect, aplikace CMFI, abys každý den rostl s Bohem: Bible ke čtení, poslechu i studiu, písně, modlitba a ztišení, vyučování, biblické hry, akce, a dokonce i tvůj denní záznam a tvoje finance. Zaregistruj se přes můj odkaz: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Zvu tě do CMFI Connect, abych tě mohl doprovázet na tvé cestě s Bohem. Zaregistruj se přes tento odkaz a vyber si mě jako svého mentora: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} pozvaná osoba', few: '${n} pozvané osoby', other: '${n} pozvaných osob', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} má za sebou první týden', few: '${n} mají za sebou první týden', other: '${n} má za sebou první týden', ), 

@@ -4889,7 +4889,7 @@ class Translations$invite$screen$zh extends Translations$invite$screen$fr {
 	@override String get discipleText => '你未来的门徒用这个链接注册：他会向你发送门徒培育者请求，你轻点一下即可接受。他完成第一周后，你们各得一个月 Premium。';
 	@override String get toDisciple => '你在陪伴某人吗？发送你的门徒培育者链接';
 	@override String get shareButton => '分享我的链接';
-	@override String share({required Object link}) => '我邀请你加入 CMFI Connect，这是团契的应用，每天记录你与神同行的脚步。用我的链接注册：${link}';
+	@override String share({required Object link}) => '我邀请你加入 CMFI Connect，这是 CMFI 的应用，帮助你每天与神一同成长：阅读、聆听和研读圣经，诗歌，祷告与退修，讲道，圣经游戏，活动，还有你的每日记录和财务。用我的链接注册：${link}';
 	@override String discipleShare({required Object link}) => '我邀请你加入 CMFI Connect，好在你与神同行的路上陪伴你。用这个链接注册，并选择我作为你的门徒培育者：${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '已邀请 ${n} 人',
@@ -9060,7 +9060,7 @@ extension on TranslationsZh {
 			'invite.screen.discipleText' => '你未来的门徒用这个链接注册：他会向你发送门徒培育者请求，你轻点一下即可接受。他完成第一周后，你们各得一个月 Premium。',
 			'invite.screen.toDisciple' => '你在陪伴某人吗？发送你的门徒培育者链接',
 			'invite.screen.shareButton' => '分享我的链接',
-			'invite.screen.share' => ({required Object link}) => '我邀请你加入 CMFI Connect，这是团契的应用，每天记录你与神同行的脚步。用我的链接注册：${link}',
+			'invite.screen.share' => ({required Object link}) => '我邀请你加入 CMFI Connect，这是 CMFI 的应用，帮助你每天与神一同成长：阅读、聆听和研读圣经，诗歌，祷告与退修，讲道，圣经游戏，活动，还有你的每日记录和财务。用我的链接注册：${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => '我邀请你加入 CMFI Connect，好在你与神同行的路上陪伴你。用这个链接注册，并选择我作为你的门徒培育者：${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '已邀请 ${n} 人', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 人完成了第一周', ), 

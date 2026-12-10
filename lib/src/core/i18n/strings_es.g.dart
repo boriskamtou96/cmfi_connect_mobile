@@ -5032,7 +5032,7 @@ class _Translations$invite$screen$es extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Tu futuro discípulo se registra con este enlace: te envía una solicitud de hacedor de discípulos, que aceptas con un toque. Tras su primera semana, un mes de Premium para cada uno.';
 	@override String get toDisciple => '¿Acompañas a alguien? Envía tu enlace de hacedor de discípulos';
 	@override String get shareButton => 'Compartir mi enlace';
-	@override String share({required Object link}) => 'Te invito a CMFI Connect, la app de la comunidad para anotar cada día tu camino con Dios. Regístrate con mi enlace: ${link}';
+	@override String share({required Object link}) => 'Te invito a CMFI Connect, la app de la CMFI para crecer con Dios cada día: la Biblia para leer, escuchar y estudiar, himnos, oración y retiros, enseñanzas, juegos bíblicos, eventos, e incluso tu informe diario y tus finanzas. Regístrate con mi enlace: ${link}';
 	@override String discipleShare({required Object link}) => 'Te invito a CMFI Connect para acompañarte en tu camino con Dios. Regístrate con este enlace y elígeme como hacedor de discípulos: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
 		one: '${n} persona invitada',
@@ -9211,7 +9211,7 @@ extension on TranslationsEs {
 			'invite.screen.discipleText' => 'Tu futuro discípulo se registra con este enlace: te envía una solicitud de hacedor de discípulos, que aceptas con un toque. Tras su primera semana, un mes de Premium para cada uno.',
 			'invite.screen.toDisciple' => '¿Acompañas a alguien? Envía tu enlace de hacedor de discípulos',
 			'invite.screen.shareButton' => 'Compartir mi enlace',
-			'invite.screen.share' => ({required Object link}) => 'Te invito a CMFI Connect, la app de la comunidad para anotar cada día tu camino con Dios. Regístrate con mi enlace: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Te invito a CMFI Connect, la app de la CMFI para crecer con Dios cada día: la Biblia para leer, escuchar y estudiar, himnos, oración y retiros, enseñanzas, juegos bíblicos, eventos, e incluso tu informe diario y tus finanzas. Regístrate con mi enlace: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Te invito a CMFI Connect para acompañarte en tu camino con Dios. Regístrate con este enlace y elígeme como hacedor de discípulos: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} persona invitada', other: '${n} personas invitadas', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} hizo su primera semana', other: '${n} hicieron su primera semana', ), 

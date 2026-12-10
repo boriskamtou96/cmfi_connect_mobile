@@ -3829,7 +3829,7 @@
       "discipleText": "El teu futur deixeble es registra amb aquest enllaç: t'envia una sol·licitud de mentor de discipulat, que acceptes amb un toc. Després de la seva primera setmana, un mes de Premium per a cadascun de vosaltres.",
       "toDisciple": "Acompanyes algú? Envia el teu enllaç de mentor de discipulat",
       "shareButton": "Comparteix el meu enllaç",
-      "share": "Et convido a CMFI Connect, l'app de la comunitat per anotar cada dia el teu camí amb Déu. Registra't amb el meu enllaç: {link}",
+      "share": "Et convido a CMFI Connect, l'app de la CMFI per créixer amb Déu cada dia: la Bíblia per llegir, escoltar i estudiar, himnes, pregària i recessos, ensenyaments, jocs bíblics, esdeveniments, i fins i tot el teu informe diari i les teves finances. Registra't amb el meu enllaç: {link}",
       "discipleShare": "Et convido a CMFI Connect per acompanyar-te en el teu camí amb Déu. Registra't amb aquest enllaç i tria'm com a mentor de discipulat: {link}",
       "invited(plural, param=n)": {
         "one": "{n} persona convidada",

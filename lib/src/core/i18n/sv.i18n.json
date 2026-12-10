@@ -3829,7 +3829,7 @@
       "discipleText": "Din blivande lärjunge registrerar sig med den här länken: hen skickar dig en förfrågan om lärjungaledare, som du accepterar med ett tryck. Efter hens första vecka får ni båda en månad Premium.",
       "toDisciple": "Vandrar du med någon? Skicka din länk som lärjungaledare",
       "shareButton": "Dela min länk",
-      "share": "Jag bjuder in dig till CMFI Connect, gemenskapens app för att varje dag anteckna din vandring med Gud. Registrera dig med min länk: {link}",
+      "share": "Jag bjuder in dig till CMFI Connect, CMFI:s app för att växa med Gud varje dag: Bibeln att läsa, lyssna på och studera, sånger, bön och stilla stunder, undervisning, bibelspel, evenemang och till och med din dagliga rapport och din ekonomi. Registrera dig med min länk: {link}",
       "discipleShare": "Jag bjuder in dig till CMFI Connect så att jag kan vandra med dig med Gud. Registrera dig med den här länken och välj mig som din lärjungaledare: {link}",
       "invited(plural, param=n)": {
         "one": "{n} person inbjuden",

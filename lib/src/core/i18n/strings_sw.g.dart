@@ -5037,7 +5037,7 @@ class _Translations$invite$screen$sw extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Mwanafunzi wako wa baadaye anajisajili kwa kiungo hiki: anakutumia ombi la mfanya wanafunzi, unalikubali kwa mguso mmoja. Baada ya wiki yao ya kwanza, mwezi wa Premium kwa kila mmoja wenu.';
 	@override String get toDisciple => 'Unatembea na mtu? Tuma kiungo chako cha mfanya wanafunzi';
 	@override String get shareButton => 'Shiriki kiungo changu';
-	@override String share({required Object link}) => 'Nakualika kwenye CMFI Connect, programu ya jumuiya ya kuandika safari yako na Mungu kila siku. Jisajili kwa kiungo changu: ${link}';
+	@override String share({required Object link}) => 'Nakualika kwenye CMFI Connect, programu ya CMFI ya kukua na Mungu kila siku: Biblia ya kusoma, kusikiliza na kujifunza, nyimbo, maombi na mafungo, mafundisho, michezo ya Biblia, matukio, na hata ripoti yako ya kila siku na fedha zako. Jisajili kwa kiungo changu: ${link}';
 	@override String discipleShare({required Object link}) => 'Nakualika kwenye CMFI Connect ili nitembee nawe pamoja na Mungu. Jisajili kwa kiungo hiki na unichague kama mfanya wanafunzi wako: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n,
 		one: 'Mtu ${n} amealikwa',
@@ -9220,7 +9220,7 @@ extension on TranslationsSw {
 			'invite.screen.discipleText' => 'Mwanafunzi wako wa baadaye anajisajili kwa kiungo hiki: anakutumia ombi la mfanya wanafunzi, unalikubali kwa mguso mmoja. Baada ya wiki yao ya kwanza, mwezi wa Premium kwa kila mmoja wenu.',
 			'invite.screen.toDisciple' => 'Unatembea na mtu? Tuma kiungo chako cha mfanya wanafunzi',
 			'invite.screen.shareButton' => 'Shiriki kiungo changu',
-			'invite.screen.share' => ({required Object link}) => 'Nakualika kwenye CMFI Connect, programu ya jumuiya ya kuandika safari yako na Mungu kila siku. Jisajili kwa kiungo changu: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Nakualika kwenye CMFI Connect, programu ya CMFI ya kukua na Mungu kila siku: Biblia ya kusoma, kusikiliza na kujifunza, nyimbo, maombi na mafungo, mafundisho, michezo ya Biblia, matukio, na hata ripoti yako ya kila siku na fedha zako. Jisajili kwa kiungo changu: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Nakualika kwenye CMFI Connect ili nitembee nawe pamoja na Mungu. Jisajili kwa kiungo hiki na unichague kama mfanya wanafunzi wako: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Mtu ${n} amealikwa', other: 'Watu ${n} wamealikwa', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: '${n} amekamilisha wiki yake ya kwanza', other: '${n} wamekamilisha wiki yao ya kwanza', ), 

@@ -5197,7 +5197,7 @@ class _Translations$invite$screen$sr extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Твој будући ученик се региструје преко овог линка: шаље ти захтев за духовног ментора, који прихваташ једним додиром. После његове прве недеље, месец Premium-а за сваког од вас.';
 	@override String get toDisciple => 'Пратиш некога? Пошаљи свој линк духовног ментора';
 	@override String get shareButton => 'Подели мој линк';
-	@override String share({required Object link}) => 'Позивам те на CMFI Connect, апликацију заједнице у којој сваког дана бележиш свој ход са Богом. Региструј се преко мог линка: ${link}';
+	@override String share({required Object link}) => 'Позивам те у CMFI Connect, апликацију CMFI да сваког дана растеш с Богом: Библија за читање, слушање и проучавање, песме, молитва и повлачења, учења, библијске игре, догађаји, па чак и твој дневни извештај и твоје финансије. Региструј се преко мог линка: ${link}';
 	@override String discipleShare({required Object link}) => 'Позивам те на CMFI Connect да бих те пратио у ходу са Богом. Региструј се преко овог линка и изабери мене за свог духовног ментора: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
 		one: '${n} позвана особа',
@@ -9390,7 +9390,7 @@ extension on TranslationsSr {
 			'invite.screen.discipleText' => 'Твој будући ученик се региструје преко овог линка: шаље ти захтев за духовног ментора, који прихваташ једним додиром. После његове прве недеље, месец Premium-а за сваког од вас.',
 			'invite.screen.toDisciple' => 'Пратиш некога? Пошаљи свој линк духовног ментора',
 			'invite.screen.shareButton' => 'Подели мој линк',
-			'invite.screen.share' => ({required Object link}) => 'Позивам те на CMFI Connect, апликацију заједнице у којој сваког дана бележиш свој ход са Богом. Региструј се преко мог линка: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Позивам те у CMFI Connect, апликацију CMFI да сваког дана растеш с Богом: Библија за читање, слушање и проучавање, песме, молитва и повлачења, учења, библијске игре, догађаји, па чак и твој дневни извештај и твоје финансије. Региструј се преко мог линка: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Позивам те на CMFI Connect да бих те пратио у ходу са Богом. Региструј се преко овог линка и изабери мене за свог духовног ментора: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} позвана особа', few: '${n} позване особе', other: '${n} позваних особа', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} је прошао прву недељу', few: '${n} су прошла прву недељу', other: '${n} је прошло прву недељу', ), 

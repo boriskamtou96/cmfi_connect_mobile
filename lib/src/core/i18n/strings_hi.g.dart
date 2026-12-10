@@ -5023,7 +5023,7 @@ class _Translations$invite$screen$hi extends Translations$invite$screen$fr {
 	@override String get discipleText => 'तुम्हारा भावी शिष्य इस लिंक से रजिस्टर करता है: वह तुम्हें शिष्य-निर्माता का अनुरोध भेजता है, जिसे तुम एक टैप में स्वीकार करते हो। उसके पहले हफ़्ते के बाद, दोनों को एक महीने का Premium।';
 	@override String get toDisciple => 'किसी के साथ चल रहे हो? अपना शिष्य-निर्माता लिंक भेजो';
 	@override String get shareButton => 'मेरा लिंक साझा करो';
-	@override String share({required Object link}) => 'मैं तुम्हें CMFI Connect पर आमंत्रित करता हूँ, यह समुदाय का ऐप है जिसमें हर दिन परमेश्वर के साथ अपनी यात्रा लिखी जाती है। मेरे लिंक से रजिस्टर करो: ${link}';
+	@override String share({required Object link}) => 'तुम्हें CMFI Connect पर मेरा निमंत्रण है, CMFI का ऐप जिससे हर दिन परमेश्वर के साथ बढ़ते जाओ: बाइबल पढ़ने, सुनने और अध्ययन करने के लिए, भजन, प्रार्थना और एकांत समय, शिक्षाएँ, बाइबल के खेल, कार्यक्रम, और तुम्हारी दैनिक रिपोर्ट और तुम्हारा हिसाब-किताब भी। मेरे लिंक से रजिस्टर करो: ${link}';
 	@override String discipleShare({required Object link}) => 'मैं तुम्हें CMFI Connect पर आमंत्रित करता हूँ ताकि परमेश्वर के साथ तुम्हारी यात्रा में तुम्हारे साथ चल सकूँ। इस लिंक से रजिस्टर करो और मुझे अपना शिष्य-निर्माता चुनो: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
 		one: '${n} व्यक्ति आमंत्रित',
@@ -9196,7 +9196,7 @@ extension on TranslationsHi {
 			'invite.screen.discipleText' => 'तुम्हारा भावी शिष्य इस लिंक से रजिस्टर करता है: वह तुम्हें शिष्य-निर्माता का अनुरोध भेजता है, जिसे तुम एक टैप में स्वीकार करते हो। उसके पहले हफ़्ते के बाद, दोनों को एक महीने का Premium।',
 			'invite.screen.toDisciple' => 'किसी के साथ चल रहे हो? अपना शिष्य-निर्माता लिंक भेजो',
 			'invite.screen.shareButton' => 'मेरा लिंक साझा करो',
-			'invite.screen.share' => ({required Object link}) => 'मैं तुम्हें CMFI Connect पर आमंत्रित करता हूँ, यह समुदाय का ऐप है जिसमें हर दिन परमेश्वर के साथ अपनी यात्रा लिखी जाती है। मेरे लिंक से रजिस्टर करो: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'तुम्हें CMFI Connect पर मेरा निमंत्रण है, CMFI का ऐप जिससे हर दिन परमेश्वर के साथ बढ़ते जाओ: बाइबल पढ़ने, सुनने और अध्ययन करने के लिए, भजन, प्रार्थना और एकांत समय, शिक्षाएँ, बाइबल के खेल, कार्यक्रम, और तुम्हारी दैनिक रिपोर्ट और तुम्हारा हिसाब-किताब भी। मेरे लिंक से रजिस्टर करो: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'मैं तुम्हें CMFI Connect पर आमंत्रित करता हूँ ताकि परमेश्वर के साथ तुम्हारी यात्रा में तुम्हारे साथ चल सकूँ। इस लिंक से रजिस्टर करो और मुझे अपना शिष्य-निर्माता चुनो: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} व्यक्ति आमंत्रित', other: '${n} लोग आमंत्रित', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} ने अपना पहला हफ़्ता पूरा किया', other: '${n} ने अपना पहला हफ़्ता पूरा किया', ), 

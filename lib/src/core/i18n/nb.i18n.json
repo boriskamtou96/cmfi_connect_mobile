@@ -3826,7 +3826,7 @@
       "discipleText": "Den fremtidige disippelen din registrerer seg med denne lenken: de sender deg en forespørsel om å bli disippelgiver, som du godtar med ett trykk. Etter deres første uke får dere begge en måned Premium.",
       "toDisciple": "Følger du opp noen? Send lenken din som disippelgiver",
       "shareButton": "Del lenken min",
-      "share": "Jeg inviterer deg til CMFI Connect, fellesskapets app for å skrive ned vandringen din med Gud hver dag. Registrer deg med lenken min: {link}",
+      "share": "Jeg inviterer deg til CMFI Connect, CMFIs app for å vokse med Gud hver dag: Bibelen til å lese, lytte til og studere, sanger, bønn og stille stunder, undervisning, bibelspill, arrangementer og til og med den daglige rapporten din og økonomien din. Registrer deg med lenken min: {link}",
       "discipleShare": "Jeg inviterer deg til CMFI Connect, så jeg kan gå sammen med deg i vandringen med Gud. Registrer deg med denne lenken og velg meg som disippelgiver: {link}",
       "invited(plural, param=n)": {
         "one": "{n} person invitert",

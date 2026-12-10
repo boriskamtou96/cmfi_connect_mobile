@@ -10,7 +10,7 @@ import '../../../core/services/audio_playback.dart';
 import '../../../core/storage/preferences.dart';
 import '../domain/ambience.dart';
 import '../domain/bible_audio.dart';
-import 'tresorsonore.dart';
+import 'bible_recordings.dart';
 
 part 'ambient_music.g.dart';
 

@@ -49,7 +49,7 @@ class BibleStudyHome extends HookConsumerWidget {
     final tone = AppModule.bible.tone(context);
     final editing = useState(false);
     final hidden = ref.watch(bibleHomeHiddenProvider);
-    final tresor = tresorsonoreFor(ref);
+    final tresor = recordedBibleFor(ref);
     final day = ref.watch(currentDayProvider);
     final memory = ref.watch(memoryVersesProvider);
     final due = [
@@ -305,7 +305,7 @@ class _Card extends StatelessWidget {
 /// Opens the listening of [chapter] (or of what is already heard).
 void _listen(BuildContext context, WidgetRef ref, BibleRef chapter) {
   if (ref.read(bibleAudioProvider) == null) {
-    playTresorsonore(ref, chapter);
+    playRecordedBible(ref, chapter);
   }
   unawaited(context.router.root.push(const BibleListenRoute()));
 }
@@ -329,7 +329,7 @@ class _Resume extends ConsumerWidget {
         )
         .value;
     final excerpt = chapter?.verses.firstOrNull?.text;
-    final tresor = tresorsonoreFor(ref);
+    final tresor = recordedBibleFor(ref);
     void read() => ref.read(bibleTabProvider.notifier).read();
 
     return Material(

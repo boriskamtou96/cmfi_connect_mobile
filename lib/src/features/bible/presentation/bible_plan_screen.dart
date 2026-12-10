@@ -616,7 +616,7 @@ class _Progress extends HookConsumerWidget {
     // the bookmark: the book of today's reading (else of the next chapter)
     final marked = todayChapters.firstOrNull ?? next;
     // the casque: Trésorsonore (v2, a French version), else the phone's voice
-    final tresor = tresorsonoreFor(ref);
+    final tresor = recordedBibleFor(ref);
 
     Future<void> stop() async {
       final yes = await showConfirmDialog(
@@ -849,7 +849,7 @@ class _Progress extends HookConsumerWidget {
                     final queue = unread.isEmpty ? [next] : unread;
                     if (tresor) {
                       // Trésorsonore, one chapter after the other
-                      playTresorsonore(ref, queue.first, queue: queue);
+                      playRecordedBible(ref, queue.first, queue: queue);
                     } else {
                       ref.read(bibleListeningProvider.notifier).start(queue);
                     }

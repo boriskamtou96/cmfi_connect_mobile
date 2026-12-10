@@ -4,9 +4,9 @@ import 'dart:io';
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_home.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_position.dart';
+import 'package:cmfi_connect/src/features/bible/application/bible_recordings.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_settings.dart';
 import 'package:cmfi_connect/src/features/bible/application/reader_v2.dart';
-import 'package:cmfi_connect/src/features/bible/application/tresorsonore.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible_audio.dart';
 import 'package:cmfi_connect/src/features/bible/domain/memory_verse.dart';
@@ -20,14 +20,18 @@ import '../../helpers/bible_fakes.dart';
 import '../../helpers/pump_app.dart';
 
 void main() {
-  late TresorsonoreManifest manifest;
+  late BibleRecordings manifest;
 
   setUpAll(() async {
     await initializeDateFormatting();
-    manifest = TresorsonoreManifest.parse(
-      jsonDecode(File('assets/bible/tresorsonore.json').readAsStringSync())
-          as Map<String, dynamic>,
-    );
+    // the recorded Bibles as kept in the app: Trésorsonore, the BSB
+    manifest = BibleRecordings.merge([
+      for (final file in ['tresorsonore', 'audio_bsb'])
+        BibleRecordings.parse(
+          jsonDecode(File('assets/bible/$file.json').readAsStringSync())
+              as Map<String, dynamic>,
+        ),
+    ]);
   });
   setUp(() => LocaleSettings.setLocale(AppLocale.fr));
 
@@ -48,7 +52,7 @@ void main() {
       overrides: [
         bibleReaderV2Provider.overrideWithBuild((ref, _) => v2),
         bibleAudioFilesProvider.overrideWithValue(FakeBibleAudioFiles()),
-        tresorsonoreProvider.overrideWith((ref) async => manifest),
+        bibleRecordingsProvider.overrideWith((ref) async => manifest),
       ],
     );
     await tester.tap(
@@ -172,7 +176,9 @@ void main() {
     expect(find.text('Rubriques masquées : 1'), findsNothing);
   });
 
-  testWidgets('Écouter only for a French Bible (Trésorsonore)', (tester) async {
+  testWidgets('Écouter only for a recorded Bible (French, English)', (
+    tester,
+  ) async {
     final app = await openBible(tester);
     expect(find.text('Écouter'), findsOneWidget);
     await scrollTo(tester, find.text('Écouter la Bible'), 200);
@@ -181,6 +187,13 @@ void main() {
     await app.container
         .read(bibleSettingsControllerProvider.notifier)
         .update((settings) => settings.copyWith(version: 'ENGWEBP'));
+    await tester.pumpAndSettle();
+    await scrollTo(tester, find.text('Écouter la Bible'), 200);
+    expect(find.text('Écouter la Bible'), findsOneWidget);
+
+    await app.container
+        .read(bibleSettingsControllerProvider.notifier)
+        .update((settings) => settings.copyWith(version: 'deu_l12'));
     await tester.pumpAndSettle();
     expect(find.text('Écouter'), findsNothing);
     expect(find.text('Écouter la Bible'), findsNothing);

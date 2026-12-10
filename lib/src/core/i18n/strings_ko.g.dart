@@ -1147,6 +1147,7 @@ class _Translations$bibleStudy$ko extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => '성경 사전: “${word}”';
 	@override String get noEntries => '이 구절들에 대한 사전 항목이 없어요.';
 	@override String get inEnglish => '지금은 항목이 영어로만 제공돼요.';
+	@override String get translatedByAi => '항목은 인공지능이 영어에서 번역했습니다.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, 퍼블릭 도메인), Theographic Bible Metadata 제공 (CC BY-SA 4.0)';
 	@override String get hebrew => '히브리어';
 	@override String get greek => '헬라어';
@@ -3989,6 +3990,7 @@ class _Translations$bible$listen$ko extends Translations$bible$listen$fr {
 	@override String get play => '재생';
 	@override String get pause => '일시정지';
 	@override String get creditHint => 'Trésorsonore 웹사이트 열기';
+	@override String get creditHintBsb => 'OpenBible.com 사이트 열기';
 	@override String get progress => '장 진행 상황';
 	@override String progressValue({required Object duration, required Object position}) => '${duration} 중 ${position}';
 	@override String minutes({required Object m, required Object s}) => '${m}분 ${s}초';
@@ -3997,7 +3999,7 @@ class _Translations$bible$listen$ko extends Translations$bible$listen$fr {
 	@override String get collapse => '접기';
 	@override String get more => '더 보기';
 	@override String get share => '공유';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => '책과 장 선택';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · 음성만';
@@ -4005,8 +4007,8 @@ class _Translations$bible$listen$ko extends Translations$bible$listen$fr {
 	@override String get variantMain => '기본 버전';
 	@override String get variantVoice => '음성만';
 	@override String get read => '읽기';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Trésorsonore의 목소리가 루이 스공 1910(프랑스어 성경)을 읽어 줘요.';
+	@override String get voiceInfoBsb => 'Barry Hays가 Berean Standard Bible(BSB)을 낭독합니다.';
 	@override String get music => '배경 음악';
 	@override String get noMusic => '음악 없음';
 	@override String get musicLow => '낮게';
@@ -4029,7 +4031,7 @@ class _Translations$bible$listen$ko extends Translations$bible$listen$fr {
 	@override String get offline => '네트워크 없음';
 	@override String get offlineText => '이 장은 아직 휴대폰에 없어요.';
 	@override String get phoneVoice => '휴대폰 음성으로 듣기';
-	@override String get fromStart => 'Trésorsonore가 장을 처음부터 읽어 줘요.';
+	@override String fromStart({required Object voice}) => '${voice}가 장을 처음부터 읽어 줘요.';
 	@override String get fromChapter => '장 듣기';
 	@override String get stopMusic => '음악 끄기';
 	@override String get open => '플레이어 열기';
@@ -7610,6 +7612,7 @@ extension on TranslationsKo {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => '성경 사전: “${word}”',
 			'bibleStudy.noEntries' => '이 구절들에 대한 사전 항목이 없어요.',
 			'bibleStudy.inEnglish' => '지금은 항목이 영어로만 제공돼요.',
+			'bibleStudy.translatedByAi' => '항목은 인공지능이 영어에서 번역했습니다.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, 퍼블릭 도메인), Theographic Bible Metadata 제공 (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => '히브리어',
 			'bibleStudy.greek' => '헬라어',
@@ -7657,9 +7660,9 @@ extension on TranslationsKo {
 			'bible.removeDownloadTitle' => ({required Object version}) => '휴대폰에서 ${version}을(를) 삭제할까요?',
 			'bible.removeDownloadText' => '이미 읽은 장은 오프라인에서도 계속 볼 수 있어요.',
 			'bible.offline' => '이 장은 아직 휴대폰에 없어요. 다시 온라인에 연결하거나, 이 성경을 내려받아 네트워크 없이 읽어 보세요.',
-			'bible.notInVersion' => '이 구절은 이 번역본에 없어요.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => '이 구절은 이 번역본에 없어요.',
 			'bible.marks' => '내 구절',
 			'bible.favorites' => '저장함',
 			'bible.highlights' => '형광펜',
@@ -7728,6 +7731,7 @@ extension on TranslationsKo {
 			'bible.listen.play' => '재생',
 			'bible.listen.pause' => '일시정지',
 			'bible.listen.creditHint' => 'Trésorsonore 웹사이트 열기',
+			'bible.listen.creditHintBsb' => 'OpenBible.com 사이트 열기',
 			'bible.listen.progress' => '장 진행 상황',
 			'bible.listen.progressValue' => ({required Object duration, required Object position}) => '${duration} 중 ${position}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m}분 ${s}초',
@@ -7736,7 +7740,7 @@ extension on TranslationsKo {
 			'bible.listen.collapse' => '접기',
 			'bible.listen.more' => '더 보기',
 			'bible.listen.share' => '공유',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => '책과 장 선택',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · 음성만',
@@ -7744,8 +7748,8 @@ extension on TranslationsKo {
 			'bible.listen.variantMain' => '기본 버전',
 			'bible.listen.variantVoice' => '음성만',
 			'bible.listen.read' => '읽기',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Trésorsonore의 목소리가 루이 스공 1910(프랑스어 성경)을 읽어 줘요.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays가 Berean Standard Bible(BSB)을 낭독합니다.',
 			'bible.listen.music' => '배경 음악',
 			'bible.listen.noMusic' => '음악 없음',
 			'bible.listen.musicLow' => '낮게',
@@ -7766,7 +7770,7 @@ extension on TranslationsKo {
 			'bible.listen.offline' => '네트워크 없음',
 			'bible.listen.offlineText' => '이 장은 아직 휴대폰에 없어요.',
 			'bible.listen.phoneVoice' => '휴대폰 음성으로 듣기',
-			'bible.listen.fromStart' => 'Trésorsonore가 장을 처음부터 읽어 줘요.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice}가 장을 처음부터 읽어 줘요.',
 			'bible.listen.fromChapter' => '장 듣기',
 			'bible.listen.stopMusic' => '음악 끄기',
 			'bible.listen.open' => '플레이어 열기',
@@ -8170,10 +8174,10 @@ extension on TranslationsKo {
 			'biblePlan.orders.parallel' => '매일 구약 + 신약',
 			'biblePlan.reminder' => '매일 알림',
 			'biblePlan.reminderAt' => '알림 시간',
-			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days}일 동안 ${chapters}장, 하루 약 ${perDay}',
-			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}장', ), 
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days}일 동안 ${chapters}장, 하루 약 ${perDay}',
+			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}장', ), 
 			'biblePlan.inDays' => ({required Object days}) => '${days} 동안',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => '하루 약 ${perDay}',
 			'biblePlan.customDays' => '일수',
@@ -8684,10 +8688,10 @@ extension on TranslationsKo {
 			'finances.plan.noIncome' => '수입을 기록하면 계획이 저절로 채워져요.',
 			'finances.plan.fixed' => '고정',
 			'finances.plan.toGive' => ({required Object amount}) => '드릴 금액: ${amount}',
-			'finances.plan.given' => '드림',
-			'finances.plan.carried' => ({required Object amount}) => '그중 ${amount} 이월',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.given' => '드림',
+			'finances.plan.carried' => ({required Object amount}) => '그중 ${amount} 이월',
 			'finances.plan.toSave' => ({required Object amount}) => '떼어 둘 금액: ${amount}',
 			'finances.plan.saved' => '떼어 둠',
 			'finances.plan.choosePercent' => '비율 선택',
@@ -9198,10 +9202,10 @@ extension on TranslationsKo {
 			'games.matchHint' => '왼쪽 항목을 누른 뒤, 오른쪽에서 짝이 되는 항목을 누르세요.',
 			'games.offlineTitle' => '오프라인으로 하기',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '이 과정의 레슨 ${n}개 내려받기', ), 
-			'games.offlineKept' => '과정을 휴대폰에 보관했어요',
-			'games.offlineLoading' => '내려받는 중…',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineKept' => '과정을 휴대폰에 보관했어요',
+			'games.offlineLoading' => '내려받는 중…',
 			'games.offlineUpdate' => '업데이트',
 			'games.offlineRemove' => '휴대폰에서 삭제',
 			'games.offlineDone' => '과정을 보관했어요. 네트워크 없이도 할 수 있어요.',

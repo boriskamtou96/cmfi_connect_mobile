@@ -1147,6 +1147,7 @@ class Translations$bibleStudy$zh extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => '圣经词典：“${word}”';
 	@override String get noEntries => '词典中没有关于这些经文的条目。';
 	@override String get inEnglish => '条目目前为英文。';
+	@override String get translatedByAi => '条目由人工智能从英文翻译。';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary（1897，公有领域），来自 Theographic Bible Metadata（CC BY-SA 4.0）';
 	@override String get hebrew => '希伯来文';
 	@override String get greek => '希腊文';
@@ -4003,6 +4004,7 @@ class Translations$bible$listen$zh extends Translations$bible$listen$fr {
 	@override String get play => '收听';
 	@override String get pause => '暂停';
 	@override String get creditHint => '打开 Trésorsonore 网站';
+	@override String get creditHintBsb => '打开 OpenBible.com 网站';
 	@override String get progress => '本章进度';
 	@override String progressValue({required Object position, required Object duration}) => '${position}，共 ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} 分 ${s} 秒';
@@ -4011,7 +4013,7 @@ class Translations$bible$listen$zh extends Translations$bible$listen$fr {
 	@override String get collapse => '收起';
 	@override String get more => '更多选项';
 	@override String get share => '分享';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => '选择书卷和章';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · 纯人声';
@@ -4019,8 +4021,8 @@ class Translations$bible$listen$zh extends Translations$bible$listen$fr {
 	@override String get variantMain => '主版本';
 	@override String get variantVoice => '纯人声';
 	@override String get read => '阅读';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Trésorsonore 的声音朗读路易·瑟贡 1910 译本。';
+	@override String get voiceInfoBsb => 'Barry Hays 朗读 Berean Standard Bible（BSB）。';
 	@override String get music => '背景音乐';
 	@override String get noMusic => '无音乐';
 	@override String get musicLow => '低';
@@ -4043,7 +4045,7 @@ class Translations$bible$listen$zh extends Translations$bible$listen$fr {
 	@override String get offline => '没有网络';
 	@override String get offlineText => '本章还没有保存在你的手机上。';
 	@override String get phoneVoice => '用手机的声音收听';
-	@override String get fromStart => 'Trésorsonore 从头朗读本章。';
+	@override String fromStart({required Object voice}) => '${voice} 从头朗读本章。';
 	@override String get fromChapter => '收听本章';
 	@override String get stopMusic => '停止音乐';
 	@override String get open => '打开播放器';
@@ -7617,6 +7619,7 @@ extension on TranslationsZh {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => '圣经词典：“${word}”',
 			'bibleStudy.noEntries' => '词典中没有关于这些经文的条目。',
 			'bibleStudy.inEnglish' => '条目目前为英文。',
+			'bibleStudy.translatedByAi' => '条目由人工智能从英文翻译。',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary（1897，公有领域），来自 Theographic Bible Metadata（CC BY-SA 4.0）',
 			'bibleStudy.hebrew' => '希伯来文',
 			'bibleStudy.greek' => '希腊文',
@@ -7664,9 +7667,9 @@ extension on TranslationsZh {
 			'bible.removeDownloadTitle' => ({required Object version}) => '从手机移除 ${version}？',
 			'bible.removeDownloadText' => '你已读过的章节仍可离线阅读。',
 			'bible.offline' => '这一章还不在你的手机上。请重新联网，或下载这本圣经以便离线阅读。',
-			'bible.notInVersion' => '这个译本中没有这段经文。',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => '这个译本中没有这段经文。',
 			'bible.marks' => '我的经文',
 			'bible.favorites' => '收藏',
 			'bible.highlights' => '标记',
@@ -7735,6 +7738,7 @@ extension on TranslationsZh {
 			'bible.listen.play' => '收听',
 			'bible.listen.pause' => '暂停',
 			'bible.listen.creditHint' => '打开 Trésorsonore 网站',
+			'bible.listen.creditHintBsb' => '打开 OpenBible.com 网站',
 			'bible.listen.progress' => '本章进度',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position}，共 ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} 分 ${s} 秒',
@@ -7743,7 +7747,7 @@ extension on TranslationsZh {
 			'bible.listen.collapse' => '收起',
 			'bible.listen.more' => '更多选项',
 			'bible.listen.share' => '分享',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => '选择书卷和章',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · 纯人声',
@@ -7751,8 +7755,8 @@ extension on TranslationsZh {
 			'bible.listen.variantMain' => '主版本',
 			'bible.listen.variantVoice' => '纯人声',
 			'bible.listen.read' => '阅读',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Trésorsonore 的声音朗读路易·瑟贡 1910 译本。',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays 朗读 Berean Standard Bible（BSB）。',
 			'bible.listen.music' => '背景音乐',
 			'bible.listen.noMusic' => '无音乐',
 			'bible.listen.musicLow' => '低',
@@ -7773,7 +7777,7 @@ extension on TranslationsZh {
 			'bible.listen.offline' => '没有网络',
 			'bible.listen.offlineText' => '本章还没有保存在你的手机上。',
 			'bible.listen.phoneVoice' => '用手机的声音收听',
-			'bible.listen.fromStart' => 'Trésorsonore 从头朗读本章。',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} 从头朗读本章。',
 			'bible.listen.fromChapter' => '收听本章',
 			'bible.listen.stopMusic' => '停止音乐',
 			'bible.listen.open' => '打开播放器',
@@ -8177,10 +8181,10 @@ extension on TranslationsZh {
 			'biblePlan.orders.parallel' => '新旧约每天',
 			'biblePlan.reminder' => '每日提醒',
 			'biblePlan.reminderAt' => '提醒时间',
-			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} 天读 ${chapters} 章，每天约 ${perDay} 章',
-			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 章', ), 
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} 天读 ${chapters} 章，每天约 ${perDay} 章',
+			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 章', ), 
 			'biblePlan.inDays' => ({required Object days}) => '${days}读完',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => '每天约 ${perDay} 章',
 			'biblePlan.customDays' => '天数',
@@ -8691,10 +8695,10 @@ extension on TranslationsZh {
 			'finances.plan.noIncome' => '记下你的收入：计划会自动填好。',
 			'finances.plan.fixed' => '固定',
 			'finances.plan.toGive' => ({required Object amount}) => '待奉献：${amount}',
-			'finances.plan.given' => '已奉献',
-			'finances.plan.carried' => ({required Object amount}) => '其中 ${amount} 为结转',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.given' => '已奉献',
+			'finances.plan.carried' => ({required Object amount}) => '其中 ${amount} 为结转',
 			'finances.plan.toSave' => ({required Object amount}) => '待存入：${amount}',
 			'finances.plan.saved' => '已存入',
 			'finances.plan.choosePercent' => '选择百分比',
@@ -9205,10 +9209,10 @@ extension on TranslationsZh {
 			'games.offlineDone' => '课程已保存：没有网络也能玩。',
 			'games.offlineBanner' => '离线：网络恢复后会立即发送你的课程。',
 			'games.flightShort' => '额外',
-			'games.offlineKeptShort' => '已保存',
-			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 节课', ), 
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineKeptShort' => '已保存',
+			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 节课', ), 
 			'games.flightTitle' => '飞翔的经文',
 			'games.flightText' => '额外游戏：按顺序接住经文的词语',
 			'games.flightHint' => '点击佐伊上方或下方让她飞起来，按顺序接住词语。',

@@ -1147,6 +1147,7 @@ class _Translations$bibleStudy$ja extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => '聖書辞典: 「${word}」';
 	@override String get noEntries => 'これらの聖句についての項目は辞典にありません。';
 	@override String get inEnglish => '項目は今のところ英語です。';
+	@override String get translatedByAi => '項目は人工知能によって英語から翻訳されています。';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary(1897年、パブリックドメイン)、Theographic Bible Metadata経由(CC BY-SA 4.0)';
 	@override String get hebrew => 'ヘブライ語';
 	@override String get greek => 'ギリシャ語';
@@ -3989,6 +3990,7 @@ class _Translations$bible$listen$ja extends Translations$bible$listen$fr {
 	@override String get play => '再生';
 	@override String get pause => '一時停止';
 	@override String get creditHint => 'Trésorsonoreのウェブサイトを開く';
+	@override String get creditHintBsb => 'OpenBible.com のサイトを開く';
 	@override String get progress => '章の進み具合';
 	@override String progressValue({required Object duration, required Object position}) => '${duration}中${position}';
 	@override String minutes({required Object m, required Object s}) => '${m}分${s}秒';
@@ -3997,7 +3999,7 @@ class _Translations$bible$listen$ja extends Translations$bible$listen$fr {
 	@override String get collapse => '閉じる';
 	@override String get more => 'その他のオプション';
 	@override String get share => '共有';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => '書と章を選ぶ';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · 声のみ';
@@ -4005,8 +4007,8 @@ class _Translations$bible$listen$ja extends Translations$bible$listen$fr {
 	@override String get variantMain => '標準版';
 	@override String get variantVoice => '声のみ';
 	@override String get read => '読む';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Trésorsonoreの声が、ルイ・セゴン訳1910年版を朗読します。';
+	@override String get voiceInfoBsb => 'Barry Hays が Berean Standard Bible（BSB）を朗読します。';
 	@override String get music => 'BGM';
 	@override String get noMusic => '音楽なし';
 	@override String get musicLow => '小';
@@ -4029,7 +4031,7 @@ class _Translations$bible$listen$ja extends Translations$bible$listen$fr {
 	@override String get offline => 'ネットワークなし';
 	@override String get offlineText => 'この章はまだスマホにありません。';
 	@override String get phoneVoice => 'スマホの音声で聴く';
-	@override String get fromStart => 'Trésorsonoreが章を最初から朗読します。';
+	@override String fromStart({required Object voice}) => '${voice}が章を最初から朗読します。';
 	@override String get fromChapter => '章を聴く';
 	@override String get stopMusic => '音楽を止める';
 	@override String get open => 'プレーヤーを開く';
@@ -7611,6 +7613,7 @@ extension on TranslationsJa {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => '聖書辞典: 「${word}」',
 			'bibleStudy.noEntries' => 'これらの聖句についての項目は辞典にありません。',
 			'bibleStudy.inEnglish' => '項目は今のところ英語です。',
+			'bibleStudy.translatedByAi' => '項目は人工知能によって英語から翻訳されています。',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary(1897年、パブリックドメイン)、Theographic Bible Metadata経由(CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'ヘブライ語',
 			'bibleStudy.greek' => 'ギリシャ語',
@@ -7658,9 +7661,9 @@ extension on TranslationsJa {
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version}をスマホから削除しますか?',
 			'bible.removeDownloadText' => 'すでに読んだ章は、オフラインでも読めます。',
 			'bible.offline' => 'この章はまだスマホにありません。オンラインに戻るか、この聖書をダウンロードしてネットワークなしで読んでね。',
-			'bible.notInVersion' => 'この箇所は、この訳にはありません。',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'この箇所は、この訳にはありません。',
 			'bible.marks' => '私の御言葉',
 			'bible.favorites' => '保存した節',
 			'bible.highlights' => 'ハイライト',
@@ -7729,6 +7732,7 @@ extension on TranslationsJa {
 			'bible.listen.play' => '再生',
 			'bible.listen.pause' => '一時停止',
 			'bible.listen.creditHint' => 'Trésorsonoreのウェブサイトを開く',
+			'bible.listen.creditHintBsb' => 'OpenBible.com のサイトを開く',
 			'bible.listen.progress' => '章の進み具合',
 			'bible.listen.progressValue' => ({required Object duration, required Object position}) => '${duration}中${position}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m}分${s}秒',
@@ -7737,7 +7741,7 @@ extension on TranslationsJa {
 			'bible.listen.collapse' => '閉じる',
 			'bible.listen.more' => 'その他のオプション',
 			'bible.listen.share' => '共有',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => '書と章を選ぶ',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · 声のみ',
@@ -7745,8 +7749,8 @@ extension on TranslationsJa {
 			'bible.listen.variantMain' => '標準版',
 			'bible.listen.variantVoice' => '声のみ',
 			'bible.listen.read' => '読む',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Trésorsonoreの声が、ルイ・セゴン訳1910年版を朗読します。',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays が Berean Standard Bible（BSB）を朗読します。',
 			'bible.listen.music' => 'BGM',
 			'bible.listen.noMusic' => '音楽なし',
 			'bible.listen.musicLow' => '小',
@@ -7767,7 +7771,7 @@ extension on TranslationsJa {
 			'bible.listen.offline' => 'ネットワークなし',
 			'bible.listen.offlineText' => 'この章はまだスマホにありません。',
 			'bible.listen.phoneVoice' => 'スマホの音声で聴く',
-			'bible.listen.fromStart' => 'Trésorsonoreが章を最初から朗読します。',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice}が章を最初から朗読します。',
 			'bible.listen.fromChapter' => '章を聴く',
 			'bible.listen.stopMusic' => '音楽を止める',
 			'bible.listen.open' => 'プレーヤーを開く',
@@ -8171,10 +8175,10 @@ extension on TranslationsJa {
 			'biblePlan.orders.parallel' => '毎日 旧約+新約',
 			'biblePlan.reminder' => '毎日のリマインダー',
 			'biblePlan.reminderAt' => 'リマインダーの時刻',
-			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days}日で${chapters}章、1日あたり約${perDay}',
-			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}章', ), 
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days}日で${chapters}章、1日あたり約${perDay}',
+			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}章', ), 
 			'biblePlan.inDays' => ({required Object days}) => '${days}で',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => '1日あたり約${perDay}',
 			'biblePlan.customDays' => '日数',
@@ -8685,10 +8689,10 @@ extension on TranslationsJa {
 			'finances.plan.noIncome' => '収入を記録しよう。計画が自動で埋まります。',
 			'finances.plan.fixed' => '固定',
 			'finances.plan.toGive' => ({required Object amount}) => 'ささげる額: ${amount}',
-			'finances.plan.given' => 'ささげた',
-			'finances.plan.carried' => ({required Object amount}) => 'うち ${amount} は繰り越し',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.given' => 'ささげた',
+			'finances.plan.carried' => ({required Object amount}) => 'うち ${amount} は繰り越し',
 			'finances.plan.toSave' => ({required Object amount}) => '取り分ける額: ${amount}',
 			'finances.plan.saved' => '取り分けた',
 			'finances.plan.choosePercent' => '割合を選ぶ',
@@ -9199,10 +9203,10 @@ extension on TranslationsJa {
 			'games.orderHint' => '正しい順にタップしてね。場所をタップすると空になります。',
 			'games.matchHint' => '左の項目をタップして、対応する右の項目をタップしてね。',
 			'games.offlineTitle' => 'オフラインで遊ぶ',
-			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'このコースの${n}つのレッスンをダウンロード', ), 
-			'games.offlineKept' => 'コースをスマホに保存済み',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'このコースの${n}つのレッスンをダウンロード', ), 
+			'games.offlineKept' => 'コースをスマホに保存済み',
 			'games.offlineLoading' => 'ダウンロード中…',
 			'games.offlineUpdate' => '更新',
 			'games.offlineRemove' => 'スマホから削除',

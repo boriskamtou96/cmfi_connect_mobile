@@ -2412,6 +2412,9 @@ class Translations$bibleStudy$fr {
 	/// fr: 'Les articles sont en anglais pour l'instant.'
 	String get inEnglish => 'Les articles sont en anglais pour l\'instant.';
 
+	/// fr: 'Articles traduits de l’anglais par intelligence artificielle.'
+	String get translatedByAi => 'Articles traduits de l’anglais par intelligence artificielle.';
+
 	/// fr: 'Easton's Bible Dictionary (1897, domaine public), via Theographic Bible Metadata (CC BY-SA 4.0)'
 	String get dictionarySource => 'Easton\'s Bible Dictionary (1897, domaine public), via Theographic Bible Metadata (CC BY-SA 4.0)';
 
@@ -8711,6 +8714,9 @@ class Translations$bible$listen$fr {
 	/// fr: 'Ouvrir le site de Trésorsonore'
 	String get creditHint => 'Ouvrir le site de Trésorsonore';
 
+	/// fr: 'Ouvrir le site OpenBible.com'
+	String get creditHintBsb => 'Ouvrir le site OpenBible.com';
+
 	/// fr: 'Progression du chapitre'
 	String get progress => 'Progression du chapitre';
 
@@ -8735,8 +8741,8 @@ class Translations$bible$listen$fr {
 	/// fr: 'Partager'
 	String get share => 'Partager';
 
-	/// fr: '{reference} · Trésorsonore'
-	String shared({required Object reference}) => '${reference} · Trésorsonore';
+	/// fr: '{reference} · {voice}'
+	String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 
 	/// fr: 'Choisir le livre et le chapitre'
 	String get choose => 'Choisir le livre et le chapitre';
@@ -8759,11 +8765,11 @@ class Translations$bible$listen$fr {
 	/// fr: 'Lire'
 	String get read => 'Lire';
 
-	/// fr: 'Trésorsonore'
-	String get voiceChip => 'Trésorsonore';
-
 	/// fr: 'La voix de Trésorsonore lit la Louis Segond 1910.'
 	String get voiceInfo => 'La voix de Trésorsonore lit la Louis Segond 1910.';
+
+	/// fr: 'Barry Hays lit la Berean Standard Bible (BSB).'
+	String get voiceInfoBsb => 'Barry Hays lit la Berean Standard Bible (BSB).';
 
 	/// fr: 'Musique de fond'
 	String get music => 'Musique de fond';
@@ -8828,8 +8834,8 @@ class Translations$bible$listen$fr {
 	/// fr: 'Écouter avec la voix du téléphone'
 	String get phoneVoice => 'Écouter avec la voix du téléphone';
 
-	/// fr: 'Trésorsonore lit le chapitre depuis le début.'
-	String get fromStart => 'Trésorsonore lit le chapitre depuis le début.';
+	/// fr: '{voice} lit le chapitre depuis le début.'
+	String fromStart({required Object voice}) => '${voice} lit le chapitre depuis le début.';
 
 	/// fr: 'Écouter le chapitre'
 	String get fromChapter => 'Écouter le chapitre';
@@ -13862,6 +13868,7 @@ extension on Translations {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Dictionnaire biblique : « ${word} »',
 			'bibleStudy.noEntries' => 'Le dictionnaire n\'a pas d\'article sur ces versets.',
 			'bibleStudy.inEnglish' => 'Les articles sont en anglais pour l\'instant.',
+			'bibleStudy.translatedByAi' => 'Articles traduits de l’anglais par intelligence artificielle.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, domaine public), via Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Hébreu',
 			'bibleStudy.greek' => 'Grec',
@@ -13909,9 +13916,9 @@ extension on Translations {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Retirer ${version} du téléphone ?',
 			'bible.removeDownloadText' => 'Les chapitres que tu as déjà lus restent disponibles sans réseau.',
 			'bible.offline' => 'Ce chapitre n\'est pas encore sur ton téléphone. Reconnecte-toi, ou télécharge cette Bible pour la lire sans réseau.',
-			'bible.notInVersion' => 'Ce passage n\'est pas dans cette version.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Ce passage n\'est pas dans cette version.',
 			'bible.marks' => 'Mes versets',
 			'bible.favorites' => 'Favoris',
 			'bible.highlights' => 'Surlignés',
@@ -13980,6 +13987,7 @@ extension on Translations {
 			'bible.listen.play' => 'Écouter',
 			'bible.listen.pause' => 'Pause',
 			'bible.listen.creditHint' => 'Ouvrir le site de Trésorsonore',
+			'bible.listen.creditHintBsb' => 'Ouvrir le site OpenBible.com',
 			'bible.listen.progress' => 'Progression du chapitre',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} sur ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -13988,7 +13996,7 @@ extension on Translations {
 			'bible.listen.collapse' => 'Réduire',
 			'bible.listen.more' => 'Plus d\'options',
 			'bible.listen.share' => 'Partager',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Choisir le livre et le chapitre',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Voix seule',
@@ -13996,8 +14004,8 @@ extension on Translations {
 			'bible.listen.variantMain' => 'Version principale',
 			'bible.listen.variantVoice' => 'Voix seule',
 			'bible.listen.read' => 'Lire',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'La voix de Trésorsonore lit la Louis Segond 1910.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays lit la Berean Standard Bible (BSB).',
 			'bible.listen.music' => 'Musique de fond',
 			'bible.listen.noMusic' => 'Sans musique',
 			'bible.listen.musicLow' => 'Faible',
@@ -14018,7 +14026,7 @@ extension on Translations {
 			'bible.listen.offline' => 'Pas de réseau',
 			'bible.listen.offlineText' => 'Ce chapitre n\'est pas encore sur ton téléphone.',
 			'bible.listen.phoneVoice' => 'Écouter avec la voix du téléphone',
-			'bible.listen.fromStart' => 'Trésorsonore lit le chapitre depuis le début.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} lit le chapitre depuis le début.',
 			'bible.listen.fromChapter' => 'Écouter le chapitre',
 			'bible.listen.stopMusic' => 'Arrêter la musique',
 			'bible.listen.open' => 'Ouvrir l\'écoute',
@@ -14422,10 +14430,10 @@ extension on Translations {
 			'biblePlan.orders.parallel' => 'AT + NT chaque jour',
 			'biblePlan.reminder' => 'Rappel chaque jour',
 			'biblePlan.reminderAt' => 'Heure du rappel',
-			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} chapitres en ${days} jours, environ ${perDay} par jour',
-			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} chapitre', other: '${n} chapitres', ), 
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} chapitres en ${days} jours, environ ${perDay} par jour',
+			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} chapitre', other: '${n} chapitres', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'en ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'environ ${perDay} par jour',
 			'biblePlan.customDays' => 'Nombre de jours',
@@ -14936,10 +14944,10 @@ extension on Translations {
 			'finances.plan.noIncome' => 'Note ton revenu : ton plan se remplit tout seul.',
 			'finances.plan.fixed' => 'fixe',
 			'finances.plan.toGive' => ({required Object amount}) => 'À donner : ${amount}',
-			'finances.plan.given' => 'Donné',
-			'finances.plan.carried' => ({required Object amount}) => 'dont ${amount} reportés',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.given' => 'Donné',
+			'finances.plan.carried' => ({required Object amount}) => 'dont ${amount} reportés',
 			'finances.plan.toSave' => ({required Object amount}) => 'À mettre de côté : ${amount}',
 			'finances.plan.saved' => 'Mis de côté',
 			'finances.plan.choosePercent' => 'Choisir un pourcentage',
@@ -15450,10 +15458,10 @@ extension on Translations {
 			'games.offlineLoading' => 'Téléchargement…',
 			'games.offlineUpdate' => 'Mettre à jour',
 			'games.offlineRemove' => 'Retirer du téléphone',
-			'games.offlineDone' => 'Parcours gardé : tu peux jouer sans réseau.',
-			'games.offlineBanner' => 'Hors ligne : tes leçons partiront dès le retour du réseau.',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineDone' => 'Parcours gardé : tu peux jouer sans réseau.',
+			'games.offlineBanner' => 'Hors ligne : tes leçons partiront dès le retour du réseau.',
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Gardé',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} leçon', other: '${n} leçons', ), 

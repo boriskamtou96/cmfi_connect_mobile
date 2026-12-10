@@ -1172,6 +1172,7 @@ class _Translations$bibleStudy$hi extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'बाइबल शब्दकोश: “${word}”';
 	@override String get noEntries => 'शब्दकोश में इन पदों पर कोई लेख नहीं है।';
 	@override String get inEnglish => 'लेख अभी अंग्रेज़ी में हैं।';
+	@override String get translatedByAi => 'लेख कृत्रिम बुद्धिमत्ता द्वारा अंग्रेज़ी से अनूदित।';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, सार्वजनिक डोमेन), Theographic Bible Metadata के माध्यम से (CC BY-SA 4.0)';
 	@override String get hebrew => 'इब्रानी';
 	@override String get greek => 'यूनानी';
@@ -4124,6 +4125,7 @@ class _Translations$bible$listen$hi extends Translations$bible$listen$fr {
 	@override String get play => 'सुनें';
 	@override String get pause => 'रोकें';
 	@override String get creditHint => 'Trésorsonore की वेबसाइट खोलें';
+	@override String get creditHintBsb => 'OpenBible.com वेबसाइट खोलें';
 	@override String get progress => 'अध्याय की प्रगति';
 	@override String progressValue({required Object duration, required Object position}) => '${duration} में से ${position}';
 	@override String minutes({required Object m, required Object s}) => '${m} मि. ${s} से.';
@@ -4132,7 +4134,7 @@ class _Translations$bible$listen$hi extends Translations$bible$listen$fr {
 	@override String get collapse => 'छोटा करो';
 	@override String get more => 'और विकल्प';
 	@override String get share => 'साझा करो';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'पुस्तक और अध्याय चुनो';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · केवल आवाज़';
@@ -4140,8 +4142,8 @@ class _Translations$bible$listen$hi extends Translations$bible$listen$fr {
 	@override String get variantMain => 'मुख्य संस्करण';
 	@override String get variantVoice => 'केवल आवाज़';
 	@override String get read => 'पढ़ो';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Trésorsonore की आवाज़ लुई सेगोंड 1910 पढ़ती है।';
+	@override String get voiceInfoBsb => 'बैरी हेज़ Berean Standard Bible (BSB) पढ़ते हैं।';
 	@override String get music => 'पृष्ठभूमि संगीत';
 	@override String get noMusic => 'बिना संगीत';
 	@override String get musicLow => 'धीमा';
@@ -4165,7 +4167,7 @@ class _Translations$bible$listen$hi extends Translations$bible$listen$fr {
 	@override String get offline => 'नेटवर्क नहीं है';
 	@override String get offlineText => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है।';
 	@override String get phoneVoice => 'फ़ोन की आवाज़ में सुनो';
-	@override String get fromStart => 'Trésorsonore अध्याय को शुरू से पढ़ता है।';
+	@override String fromStart({required Object voice}) => '${voice} अध्याय को शुरू से पढ़ता है।';
 	@override String get fromChapter => 'अध्याय सुनो';
 	@override String get stopMusic => 'संगीत बंद करो';
 	@override String get open => 'प्लेयर खोलो';
@@ -7760,6 +7762,7 @@ extension on TranslationsHi {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'बाइबल शब्दकोश: “${word}”',
 			'bibleStudy.noEntries' => 'शब्दकोश में इन पदों पर कोई लेख नहीं है।',
 			'bibleStudy.inEnglish' => 'लेख अभी अंग्रेज़ी में हैं।',
+			'bibleStudy.translatedByAi' => 'लेख कृत्रिम बुद्धिमत्ता द्वारा अंग्रेज़ी से अनूदित।',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, सार्वजनिक डोमेन), Theographic Bible Metadata के माध्यम से (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'इब्रानी',
 			'bibleStudy.greek' => 'यूनानी',
@@ -7807,9 +7810,9 @@ extension on TranslationsHi {
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version} को फ़ोन से हटाएँ?',
 			'bible.removeDownloadText' => 'जो अध्याय आप पढ़ चुके हैं, वे बिना नेटवर्क के उपलब्ध रहेंगे।',
 			'bible.offline' => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है। फिर से ऑनलाइन आओ, या बिना नेटवर्क के पढ़ने के लिए यह बाइबल डाउनलोड करो।',
-			'bible.notInVersion' => 'यह अंश इस अनुवाद में नहीं है।',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'यह अंश इस अनुवाद में नहीं है।',
 			'bible.marks' => 'मेरे पद',
 			'bible.favorites' => 'सहेजे गए',
 			'bible.highlights' => 'हाइलाइट किए गए',
@@ -7878,6 +7881,7 @@ extension on TranslationsHi {
 			'bible.listen.play' => 'सुनें',
 			'bible.listen.pause' => 'रोकें',
 			'bible.listen.creditHint' => 'Trésorsonore की वेबसाइट खोलें',
+			'bible.listen.creditHintBsb' => 'OpenBible.com वेबसाइट खोलें',
 			'bible.listen.progress' => 'अध्याय की प्रगति',
 			'bible.listen.progressValue' => ({required Object duration, required Object position}) => '${duration} में से ${position}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} मि. ${s} से.',
@@ -7886,7 +7890,7 @@ extension on TranslationsHi {
 			'bible.listen.collapse' => 'छोटा करो',
 			'bible.listen.more' => 'और विकल्प',
 			'bible.listen.share' => 'साझा करो',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'पुस्तक और अध्याय चुनो',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · केवल आवाज़',
@@ -7894,8 +7898,8 @@ extension on TranslationsHi {
 			'bible.listen.variantMain' => 'मुख्य संस्करण',
 			'bible.listen.variantVoice' => 'केवल आवाज़',
 			'bible.listen.read' => 'पढ़ो',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Trésorsonore की आवाज़ लुई सेगोंड 1910 पढ़ती है।',
+			'bible.listen.voiceInfoBsb' => 'बैरी हेज़ Berean Standard Bible (BSB) पढ़ते हैं।',
 			'bible.listen.music' => 'पृष्ठभूमि संगीत',
 			'bible.listen.noMusic' => 'बिना संगीत',
 			'bible.listen.musicLow' => 'धीमा',
@@ -7916,7 +7920,7 @@ extension on TranslationsHi {
 			'bible.listen.offline' => 'नेटवर्क नहीं है',
 			'bible.listen.offlineText' => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है।',
 			'bible.listen.phoneVoice' => 'फ़ोन की आवाज़ में सुनो',
-			'bible.listen.fromStart' => 'Trésorsonore अध्याय को शुरू से पढ़ता है।',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} अध्याय को शुरू से पढ़ता है।',
 			'bible.listen.fromChapter' => 'अध्याय सुनो',
 			'bible.listen.stopMusic' => 'संगीत बंद करो',
 			'bible.listen.open' => 'प्लेयर खोलो',
@@ -8320,10 +8324,10 @@ extension on TranslationsHi {
 			'biblePlan.orders.parallel' => 'पुराना + नया हर दिन',
 			'biblePlan.reminder' => 'रोज़ का रिमाइंडर',
 			'biblePlan.reminderAt' => 'रिमाइंडर का समय',
-			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} दिनों में ${chapters} अध्याय, रोज़ लगभग ${perDay}',
-			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} अध्याय', other: '${n} अध्याय', ), 
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} दिनों में ${chapters} अध्याय, रोज़ लगभग ${perDay}',
+			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} अध्याय', other: '${n} अध्याय', ), 
 			'biblePlan.inDays' => ({required Object days}) => '${days} में',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'रोज़ लगभग ${perDay}',
 			'biblePlan.customDays' => 'दिनों की संख्या',
@@ -8834,10 +8838,10 @@ extension on TranslationsHi {
 			'finances.plan.noIncome' => 'अपनी आय लिखो: तुम्हारी योजना अपने आप भर जाती है।',
 			'finances.plan.fixed' => 'तय',
 			'finances.plan.toGive' => ({required Object amount}) => 'देना है: ${amount}',
-			'finances.plan.given' => 'दे दिया',
-			'finances.plan.carried' => ({required Object amount}) => 'जिसमें ${amount} पिछला बकाया',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.given' => 'दे दिया',
+			'finances.plan.carried' => ({required Object amount}) => 'जिसमें ${amount} पिछला बकाया',
 			'finances.plan.toSave' => ({required Object amount}) => 'बचाना है: ${amount}',
 			'finances.plan.saved' => 'बचा लिया',
 			'finances.plan.choosePercent' => 'प्रतिशत चुनो',
@@ -9348,10 +9352,10 @@ extension on TranslationsHi {
 			'games.flightHint' => 'ज़ोए को उड़ाने के लिए उसके ऊपर या नीचे छुओ, और शब्दों को क्रम से पकड़ो।',
 			'games.flightWon' => 'वचन याद हो गया!',
 			'games.flightLost' => 'ज़ोए के दिल ख़त्म हो गए',
-			'games.flightLostText' => 'कोई बात नहीं: वचन तुम्हारा इंतज़ार कर रहा है। फिर से कोशिश करो!',
-			'games.flightAgain' => 'फिर से',
 			_ => null,
 		} ?? switch (path) {
+			'games.flightLostText' => 'कोई बात नहीं: वचन तुम्हारा इंतज़ार कर रहा है। फिर से कोशिश करो!',
+			'games.flightAgain' => 'फिर से',
 			'games.flightNext' => 'दूसरा वचन',
 			'games.flightDone' => 'पूरा',
 			'games.journey.title' => 'कनान की विजय',

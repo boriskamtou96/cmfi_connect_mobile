@@ -1274,6 +1274,7 @@ class _Translations$bibleStudy$ar extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'القاموس الكتابي: «${word}»';
 	@override String get noEntries => 'لا يحتوي القاموس على مقالات عن هذه الآيات.';
 	@override String get inEnglish => 'المقالات باللغة الإنجليزية حاليًا.';
+	@override String get translatedByAi => 'مقالات مترجمة من الإنجليزية بالذكاء الاصطناعي.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897، ملكية عامة)، عبر Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'العبرية';
 	@override String get greek => 'اليونانية';
@@ -4583,6 +4584,7 @@ class _Translations$bible$listen$ar extends Translations$bible$listen$fr {
 	@override String get play => 'استمع';
 	@override String get pause => 'إيقاف مؤقت';
 	@override String get creditHint => 'فتح موقع Trésorsonore';
+	@override String get creditHintBsb => 'فتح موقع OpenBible.com';
 	@override String get progress => 'التقدّم في الأصحاح';
 	@override String progressValue({required Object position, required Object duration}) => '${position} من ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} د ${s} ث';
@@ -4591,7 +4593,7 @@ class _Translations$bible$listen$ar extends Translations$bible$listen$fr {
 	@override String get collapse => 'تصغير';
 	@override String get more => 'خيارات أخرى';
 	@override String get share => 'مشاركة';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'اختر السفر والأصحاح';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · الصوت فقط';
@@ -4599,8 +4601,8 @@ class _Translations$bible$listen$ar extends Translations$bible$listen$fr {
 	@override String get variantMain => 'النسخة الرئيسية';
 	@override String get variantVoice => 'الصوت فقط';
 	@override String get read => 'اقرأ';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'صوت Trésorsonore يقرأ ترجمة لوي سيغون 1910.';
+	@override String get voiceInfoBsb => 'باري هايز يقرأ ترجمة Berean Standard Bible (BSB).';
 	@override String get music => 'موسيقى خلفية';
 	@override String get noMusic => 'بدون موسيقى';
 	@override String get musicLow => 'منخفض';
@@ -4628,7 +4630,7 @@ class _Translations$bible$listen$ar extends Translations$bible$listen$fr {
 	@override String get offline => 'لا توجد شبكة';
 	@override String get offlineText => 'هذا الأصحاح ليس على هاتفك بعد.';
 	@override String get phoneVoice => 'استمع بصوت الهاتف';
-	@override String get fromStart => 'يقرأ Trésorsonore الأصحاح من بدايته.';
+	@override String fromStart({required Object voice}) => 'يقرأ ${voice} الأصحاح من بدايته.';
 	@override String get fromChapter => 'استمع إلى الأصحاح';
 	@override String get stopMusic => 'أوقف الموسيقى';
 	@override String get open => 'افتح المشغّل';
@@ -8336,6 +8338,7 @@ extension on TranslationsAr {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'القاموس الكتابي: «${word}»',
 			'bibleStudy.noEntries' => 'لا يحتوي القاموس على مقالات عن هذه الآيات.',
 			'bibleStudy.inEnglish' => 'المقالات باللغة الإنجليزية حاليًا.',
+			'bibleStudy.translatedByAi' => 'مقالات مترجمة من الإنجليزية بالذكاء الاصطناعي.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897، ملكية عامة)، عبر Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'العبرية',
 			'bibleStudy.greek' => 'اليونانية',
@@ -8383,9 +8386,9 @@ extension on TranslationsAr {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'إزالة ${version} من الهاتف؟',
 			'bible.removeDownloadText' => 'الأصحاحات التي قرأتها تبقى متاحة دون اتصال.',
 			'bible.offline' => 'هذا الأصحاح ليس على هاتفك بعد. أعد الاتصال، أو نزّل هذا الكتاب المقدس لقراءته دون اتصال.',
-			'bible.notInVersion' => 'هذا المقطع غير موجود في هذه الترجمة.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'هذا المقطع غير موجود في هذه الترجمة.',
 			'bible.marks' => 'آياتي',
 			'bible.favorites' => 'المحفوظة',
 			'bible.highlights' => 'المظللة',
@@ -8454,6 +8457,7 @@ extension on TranslationsAr {
 			'bible.listen.play' => 'استمع',
 			'bible.listen.pause' => 'إيقاف مؤقت',
 			'bible.listen.creditHint' => 'فتح موقع Trésorsonore',
+			'bible.listen.creditHintBsb' => 'فتح موقع OpenBible.com',
 			'bible.listen.progress' => 'التقدّم في الأصحاح',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} من ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} د ${s} ث',
@@ -8462,7 +8466,7 @@ extension on TranslationsAr {
 			'bible.listen.collapse' => 'تصغير',
 			'bible.listen.more' => 'خيارات أخرى',
 			'bible.listen.share' => 'مشاركة',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'اختر السفر والأصحاح',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · الصوت فقط',
@@ -8470,8 +8474,8 @@ extension on TranslationsAr {
 			'bible.listen.variantMain' => 'النسخة الرئيسية',
 			'bible.listen.variantVoice' => 'الصوت فقط',
 			'bible.listen.read' => 'اقرأ',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'صوت Trésorsonore يقرأ ترجمة لوي سيغون 1910.',
+			'bible.listen.voiceInfoBsb' => 'باري هايز يقرأ ترجمة Berean Standard Bible (BSB).',
 			'bible.listen.music' => 'موسيقى خلفية',
 			'bible.listen.noMusic' => 'بدون موسيقى',
 			'bible.listen.musicLow' => 'منخفض',
@@ -8492,7 +8496,7 @@ extension on TranslationsAr {
 			'bible.listen.offline' => 'لا توجد شبكة',
 			'bible.listen.offlineText' => 'هذا الأصحاح ليس على هاتفك بعد.',
 			'bible.listen.phoneVoice' => 'استمع بصوت الهاتف',
-			'bible.listen.fromStart' => 'يقرأ Trésorsonore الأصحاح من بدايته.',
+			'bible.listen.fromStart' => ({required Object voice}) => 'يقرأ ${voice} الأصحاح من بدايته.',
 			'bible.listen.fromChapter' => 'استمع إلى الأصحاح',
 			'bible.listen.stopMusic' => 'أوقف الموسيقى',
 			'bible.listen.open' => 'افتح المشغّل',
@@ -8896,10 +8900,10 @@ extension on TranslationsAr {
 			'biblePlan.orders.parallel' => 'العهدان كل يوم',
 			'biblePlan.reminder' => 'تذكير يومي',
 			'biblePlan.reminderAt' => 'وقت التذكير',
-			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} أصحاحًا في ${days} يومًا، نحو ${perDay} في اليوم',
-			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} أصحاح', one: 'أصحاح واحد', two: 'أصحاحان', few: '${n} أصحاحات', many: '${n} أصحاحًا', other: '${n} أصحاح', ), 
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} أصحاحًا في ${days} يومًا، نحو ${perDay} في اليوم',
+			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} أصحاح', one: 'أصحاح واحد', two: 'أصحاحان', few: '${n} أصحاحات', many: '${n} أصحاحًا', other: '${n} أصحاح', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'في ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'نحو ${perDay} في اليوم',
 			'biblePlan.customDays' => 'عدد الأيام',
@@ -9410,10 +9414,10 @@ extension on TranslationsAr {
 			'finances.plan.noIncome' => 'سجِّل دخلك: خطتك تمتلئ وحدها.',
 			'finances.plan.fixed' => 'ثابت',
 			'finances.plan.toGive' => ({required Object amount}) => 'للعطاء: ${amount}',
-			'finances.plan.given' => 'أُعطي',
-			'finances.plan.carried' => ({required Object amount}) => 'منها ${amount} مُرحَّلة',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.given' => 'أُعطي',
+			'finances.plan.carried' => ({required Object amount}) => 'منها ${amount} مُرحَّلة',
 			'finances.plan.toSave' => ({required Object amount}) => 'للادخار: ${amount}',
 			'finances.plan.saved' => 'ادُّخر',
 			'finances.plan.choosePercent' => 'اختر نسبة مئوية',
@@ -9924,10 +9928,10 @@ extension on TranslationsAr {
 			'games.offlineBanner' => 'دون اتصال: ستُرسل دروسك فور عودة الشبكة.',
 			'games.flightShort' => 'مكافأة',
 			'games.offlineKeptShort' => 'محفوظ',
-			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا دروس', one: 'درس واحد', two: 'درسان', few: '${n} دروس', many: '${n} درسًا', other: '${n} درس', ), 
-			'games.flightTitle' => 'آية في الطيران',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا دروس', one: 'درس واحد', two: 'درسان', few: '${n} دروس', many: '${n} درسًا', other: '${n} درس', ), 
+			'games.flightTitle' => 'آية في الطيران',
 			'games.flightText' => 'مكافأة: التقط كلمات الآية بالترتيب',
 			'games.flightHint' => 'المس فوق زوي أو تحتها لتطير، والتقط الكلمات بالترتيب.',
 			'games.flightWon' => 'حُفظت الآية!',

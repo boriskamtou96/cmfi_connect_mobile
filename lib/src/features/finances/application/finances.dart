@@ -161,6 +161,7 @@ class FinanceMonthController extends _$FinanceMonthController {
     await _change(
       AddEntry(
         at: DateTime.now(),
+        clientId: newFinanceClientId(),
         entry: entry.copyWith(id: _ledger.newId(), createdAt: DateTime.now()),
       ),
     );
@@ -188,6 +189,7 @@ class FinanceMonthController extends _$FinanceMonthController {
     await _change(
       AddEnvelope(
         at: DateTime.now(),
+        clientId: newFinanceClientId(),
         envelope: envelope.copyWith(id: _ledger.newId()),
       ),
     );
@@ -304,6 +306,7 @@ class FinanceDebts extends _$FinanceDebts {
         at: DateTime.now(),
         debt: added ? debt.copyWith(id: ledger.newId()) : debt,
         added: added,
+        clientId: added ? newFinanceClientId() : null,
       ),
     );
   }
@@ -317,6 +320,7 @@ class FinanceDebts extends _$FinanceDebts {
     await _change(
       PayDebt(
         at: DateTime.now(),
+        clientId: newFinanceClientId(),
         debtId: debtId,
         paymentId: ref.read(financeLedgerProvider.notifier).newId(),
         amount: amount,

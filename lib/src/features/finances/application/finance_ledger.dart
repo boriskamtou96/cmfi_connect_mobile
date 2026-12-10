@@ -404,10 +404,15 @@ class FinanceLedger extends _$FinanceLedger {
           profile: await api.saveProfile(profile),
         );
       case AddEntry(:final entry):
-        final already = tried ? await _alreadyNoted(entry) : null;
-        final saved = already ?? await api.addEntry(entry);
+        // with its client id, the server itself gives back an entry it
+        // already noted; a change queued by an older version has none
+        final already = tried && change.clientId == null
+            ? await _alreadyNoted(entry)
+            : null;
+        final saved =
+            already ?? await api.addEntry(entry, clientId: change.clientId);
         _ids[entry.id!] = saved.id!;
-        return AddEntry(at: change.at, entry: saved);
+        return AddEntry(at: change.at, entry: saved, clientId: change.clientId);
       case EditEntry(:final entry):
         return EditEntry(at: change.at, entry: await api.updateEntry(entry));
       case RemoveEntry(:final id):
@@ -415,9 +420,16 @@ class FinanceLedger extends _$FinanceLedger {
       case SetPlanned(:final month, :final envelopeId, :final planned):
         await api.setPlanned(financeMonthOf(month), envelopeId, planned);
       case AddEnvelope(:final envelope):
-        final saved = await api.addEnvelope(envelope);
+        final saved = await api.addEnvelope(
+          envelope,
+          clientId: change.clientId,
+        );
         _ids[envelope.id] = saved.id;
-        return AddEnvelope(at: change.at, envelope: saved);
+        return AddEnvelope(
+          at: change.at,
+          envelope: saved,
+          clientId: change.clientId,
+        );
       case SaveEnvelope(:final envelope):
         return SaveEnvelope(
           at: change.at,
@@ -428,11 +440,17 @@ class FinanceLedger extends _$FinanceLedger {
       case SaveDebt(:final debt, :final added):
         final saved = await api.saveDebt(
           added ? debt.copyWith(id: null) : debt,
+          clientId: added ? change.clientId : null,
         );
         if (added) {
           _ids[debt.id!] = saved.id!;
         }
-        return SaveDebt(at: change.at, debt: saved, added: added);
+        return SaveDebt(
+          at: change.at,
+          debt: saved,
+          added: added,
+          clientId: change.clientId,
+        );
       case RemoveDebt(:final id):
         await api.deleteDebt(id);
       case PayDebt(
@@ -446,7 +464,12 @@ class FinanceLedger extends _$FinanceLedger {
             if (debt.id == debtId)
               for (final payment in debt.payments) payment.id,
         };
-        final saved = await api.addPayment(debtId, amount, paidOn);
+        final saved = await api.addPayment(
+          debtId,
+          amount,
+          paidOn,
+          clientId: change.clientId,
+        );
         final payment = saved.payments.firstWhere(
           (p) => !before.contains(p.id),
           orElse: () => saved.payments.first,
@@ -458,6 +481,7 @@ class FinanceLedger extends _$FinanceLedger {
           paymentId: payment.id!,
           amount: amount,
           paidOn: paidOn,
+          clientId: change.clientId,
         );
       case RemovePayment(:final debtId, :final paymentId):
         await api.deletePayment(debtId, paymentId);

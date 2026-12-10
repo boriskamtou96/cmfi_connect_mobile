@@ -2613,6 +2613,7 @@ class _Translations$games$it extends Translations$games$fr {
 		one: '${n} cuore',
 		other: '${n} cuori',
 	);
+	@override late final _Translations$games$exodus$it exodus = _Translations$games$exodus$it._(_root);
 }
 
 // Path: sheetImport
@@ -5124,6 +5125,206 @@ class _Translations$games$journey$it extends Translations$games$journey$fr {
 	@override String kept({required Object n, required Object total}) => '${n} su ${total}';
 }
 
+// Path: games.exodus
+class _Translations$games$exodus$it extends Translations$games$exodus$fr {
+	_Translations$games$exodus$it._(TranslationsIt root) : this._root = root, super.internal(root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Fede';
+	@override String get supplies => 'Viveri';
+	@override String get unity => 'Unità';
+	@override String gauge({required Object name, required Object n, required Object total}) => '${name}, ${n} su ${total}';
+	@override String get promiseTitle => 'La promessa della tappa';
+	@override String get promiseKeep => 'Custodiscila: ti servirà.';
+	@override String get next => 'Continua';
+	@override String get skipStory => 'Salta il racconto';
+	@override String get trialStart => 'Inizia la prova';
+	@override String get trialPassed => 'Prova superata!';
+	@override String get trialFair => 'Prova passata';
+	@override String get trialFailed => 'Prova fallita';
+	@override String get trialSkipped => 'La prova è stata saltata per te.';
+	@override String get falterTitle => 'Il popolo vacilla';
+	@override String get falterText => 'Recita la promessa per rialzare il popolo.';
+	@override late final _Translations$games$exodus$fallen$it fallen = _Translations$games$exodus$fallen$it._(_root);
+	@override String get invoke => 'Recita la promessa';
+	@override String get invokeDone => 'La promessa rialza il popolo!';
+	@override String get lostTitle => 'Il popolo si è scoraggiato';
+	@override String get lostText => 'Ricomincia la tappa dall’inizio: la promessa ti aspetta.';
+	@override String get retry => 'Ricomincia la tappa';
+	@override String get engraveTitle => 'Incidi la promessa';
+	@override String get engraveHint => 'Tocca le parole che mancano, in ordine.';
+	@override String get engraveFlawless => 'Incisa senza errori!';
+	@override String mistakes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n,
+		one: '${n} errore',
+		other: '${n} errori',
+	);
+	@override String stars({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n,
+		one: '${n} stella su 3',
+		other: '${n} stelle su 3',
+	);
+	@override String seconds({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n,
+		one: '${n} secondo',
+		other: '${n} secondi',
+	);
+	@override String get promises => 'Le mie promesse';
+	@override String get promisesEmpty => 'Supera una tappa per incidere la tua prima promessa.';
+	@override String get bricksHint => 'Tocca lo schermo per lasciar cadere il mattone proprio sopra la pila.';
+	@override String get marchHint => 'Tocca sopra o sotto di te per cambiare fila. Evita le rocce, raduna le famiglie.';
+	@override String get springsHint => 'Tocca i canali per girarli e porta l’acqua delle sorgenti fino alle palme.';
+	@override List<String> get trials => [
+		'I mattoni',
+		'La colonna di fuoco',
+		'Tra le acque',
+		'Le dodici sorgenti',
+	];
+	@override List<List<String>> get story => [
+		[
+			'In Egitto, il faraone ha reso schiavo il tuo popolo: mattoni, malta e percosse.',
+			'Mosè e Aaronne gli chiedono di lasciar partire Israele. Il faraone rifiuta.',
+			'Peggio ancora: toglie la paglia, ma pretende tanti mattoni quanti prima.',
+		],
+		[
+			'Dieci piaghe hanno colpito l’Egitto. Questa notte è l’ultima.',
+			'Ogni famiglia mangia l’agnello della Pasqua, pronta a partire, col bastone in mano.',
+			'Al mattino, il faraone cede: Israele lascia l’Egitto.',
+		],
+		[
+			'Il faraone si pente di aver lasciato partire Israele: i suoi carri vi inseguono.',
+			'Davanti a voi, il mare. Dietro di voi, l’esercito d’Egitto.',
+			'Mosè stende la mano, e un vento orientale soffia tutta la notte.',
+		],
+		[
+			'Tre giorni nel deserto di Sur, senza trovare acqua.',
+			'A Mara l’acqua è amara: nessuno può berla.',
+			'Il popolo mormora contro Mosè: «Che berremo?»',
+		],
+	];
+	@override List<List<String>> get questions => [
+		[
+			'Il sorvegliante urla: mancano dei mattoni. Che cosa fai?',
+			'Il tuo vicino non ha finito il suo numero di mattoni. Sarà battuto.',
+		],
+		[
+			'Mosè ha detto di mangiare la Pasqua in fretta, vestiti per partire. Tuo fratello lo trova inutile.',
+			'Lungo la strada, degli stranieri chiedono di partire con Israele.',
+		],
+		[
+			'Il popolo è nel panico: «Mancavano forse sepolcri in Egitto?» E tu?',
+			'Siete sull’altra riva. Le acque sono tornate sui carri.',
+		],
+		[
+			'La sete ti brucia la gola. Che cosa fai?',
+			'A Elim ci sono dodici sorgenti e settanta palme. Il campo si sistema.',
+		],
+	];
+	@override List<List<List<String>>> get choices => [
+		[
+			[
+				'Gridare a Dio con i tuoi',
+				'Raccogliere stoppia di nascosto',
+				'Accusare Mosè e Aaronne',
+			],
+			[
+				'Dargli una parte dei tuoi mattoni',
+				'Pensare che Dio vi abbia dimenticati',
+				'Ricordargli la promessa fatta ad Abramo',
+			],
+		],
+		[
+			[
+				'Fare esattamente ciò che Dio ha detto',
+				'Riempire prima i vostri sacchi',
+				'Prenderti gioco di queste istruzioni',
+			],
+			[
+				'Accoglierli nel campo',
+				'Dar loro le tue provviste per il viaggio',
+				'Pregare per loro e condurli da Mosè',
+			],
+		],
+		[
+			[
+				'Gridare con loro contro Mosè',
+				'Tacere e aspettare il SIGNORE',
+				'Calmare la tua famiglia e tenerla vicina',
+			],
+			[
+				'Cantare con Mosè e Miriam',
+				'Raccogliere ciò che l’Egitto ha lasciato sulla riva',
+				'Temere già il resto del viaggio',
+			],
+		],
+		[
+			[
+				'Mormorare con gli altri',
+				'Gridare al SIGNORE, come Mosè',
+				'Tenere il tuo otre per te',
+			],
+			[
+				'Far bere prima i più deboli',
+				'Ringraziare il SIGNORE che guarisce',
+				'Sprecare l’acqua: ce n’è abbastanza',
+			],
+		],
+	];
+	@override List<List<List<String>>> get outcomes => [
+		[
+			[
+				'Pregate fino a notte fonda. Meno riposo, ma Dio ascolta.',
+				'Fai il tuo numero, ma ognuno ormai pensa solo a sé.',
+				'Come i capi d’Israele, te la prendi con Mosè. Il popolo si divide.',
+			],
+			[
+				'Ti sfinisci, ma il tuo vicino è risparmiato. Il popolo resta unito.',
+				'Lo scoraggiamento ti assale. Eppure Dio si ricorda del suo patto.',
+				'Rialzate la testa: Dio ha promesso un paese ai vostri padri.',
+			],
+		],
+		[
+			[
+				'La tua famiglia è pronta, col bastone in mano, come Dio ha ordinato.',
+				'I sacchi sono pieni, ma le tue cose sono venute prima della parola di Dio.',
+				'La tua derisione semina il dubbio in famiglia.',
+			],
+			[
+				'Una folla di gente d’ogni sorta sale con Israele. Il campo cresce.',
+				'Mangiano a sazietà, ma la strada è lunga e le tue scorte si esauriscono.',
+				'Mosè li accoglie. Condividi un po’, e la tua fede cresce.',
+			],
+		],
+		[
+			[
+				'La paura prende il sopravvento. Dimentichi tutto ciò che Dio ha già fatto.',
+				'Resti calmo, ma intorno a te qualcuno ti trova ingenuo.',
+				'I tuoi si stringono a te. Aspettate insieme.',
+			],
+			[
+				'Il canto si leva: «Il SIGNORE è la mia forza e l’oggetto del mio cantico.»',
+				'I tuoi sacchi si riempiono mentre gli altri lodano Dio. Te lo rimproverano.',
+				'Hai appena visto il mare aprirsi, e già dubiti.',
+			],
+		],
+		[
+			[
+				'I mormorii crescono e il campo si solleva contro Mosè.',
+				'Il SIGNORE mostra a Mosè un legno: gettato nell’acqua, la rende dolce.',
+				'Il tuo otre è ancora pieno, ma la tua fiducia si è chiusa.',
+			],
+			[
+				'Gli anziani e i bambini bevono per primi. Il campo ritrova la pace.',
+				'Ti ricordi la sua parola: «Io sono il SIGNORE, colui che ti guarisce.»',
+				'Oggi l’acqua non manca, ma gli otri per il viaggio sono vuoti.',
+			],
+		],
+	];
+	@override String starCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n,
+		one: '${n} stella',
+		other: '${n} stelle',
+	);
+}
+
 // Path: tour.spaces
 class _Translations$tour$spaces$it extends Translations$tour$spaces$fr {
 	_Translations$tour$spaces$it._(TranslationsIt root) : this._root = root, super.internal(root);
@@ -5814,6 +6015,18 @@ class _Translations$journey$steps$firstEncouragement$it extends Translations$jou
 	// Translations
 	@override String get title => 'Incoraggiatore';
 	@override String get text => 'Invia una parola di incoraggiamento a un discepolo.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$it extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$it._(TranslationsIt root) : this._root = root, super.internal(root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'La fede del popolo è allo stremo.';
+	@override String get supplies => 'Le provviste sono finite.';
+	@override String get unity => 'Il popolo si divide.';
 }
 
 // Path: tour.steps.homeDay
@@ -9426,6 +9639,113 @@ extension on TranslationsIt {
 			'games.journey.done' => ({required Object place}) => '${place}, tappa superata',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} su ${total}',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n, one: '${n} cuore', other: '${n} cuori', ), 
+			'games.exodus.faith' => 'Fede',
+			'games.exodus.supplies' => 'Viveri',
+			'games.exodus.unity' => 'Unità',
+			'games.exodus.gauge' => ({required Object name, required Object n, required Object total}) => '${name}, ${n} su ${total}',
+			'games.exodus.promiseTitle' => 'La promessa della tappa',
+			'games.exodus.promiseKeep' => 'Custodiscila: ti servirà.',
+			'games.exodus.next' => 'Continua',
+			'games.exodus.skipStory' => 'Salta il racconto',
+			'games.exodus.trialStart' => 'Inizia la prova',
+			'games.exodus.trialPassed' => 'Prova superata!',
+			'games.exodus.trialFair' => 'Prova passata',
+			'games.exodus.trialFailed' => 'Prova fallita',
+			'games.exodus.trialSkipped' => 'La prova è stata saltata per te.',
+			'games.exodus.falterTitle' => 'Il popolo vacilla',
+			'games.exodus.falterText' => 'Recita la promessa per rialzare il popolo.',
+			'games.exodus.fallen.faith' => 'La fede del popolo è allo stremo.',
+			'games.exodus.fallen.supplies' => 'Le provviste sono finite.',
+			'games.exodus.fallen.unity' => 'Il popolo si divide.',
+			'games.exodus.invoke' => 'Recita la promessa',
+			'games.exodus.invokeDone' => 'La promessa rialza il popolo!',
+			'games.exodus.lostTitle' => 'Il popolo si è scoraggiato',
+			'games.exodus.lostText' => 'Ricomincia la tappa dall’inizio: la promessa ti aspetta.',
+			'games.exodus.retry' => 'Ricomincia la tappa',
+			'games.exodus.engraveTitle' => 'Incidi la promessa',
+			'games.exodus.engraveHint' => 'Tocca le parole che mancano, in ordine.',
+			'games.exodus.engraveFlawless' => 'Incisa senza errori!',
+			'games.exodus.mistakes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n, one: '${n} errore', other: '${n} errori', ), 
+			'games.exodus.stars' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n, one: '${n} stella su 3', other: '${n} stelle su 3', ), 
+			'games.exodus.seconds' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n, one: '${n} secondo', other: '${n} secondi', ), 
+			'games.exodus.promises' => 'Le mie promesse',
+			'games.exodus.promisesEmpty' => 'Supera una tappa per incidere la tua prima promessa.',
+			'games.exodus.bricksHint' => 'Tocca lo schermo per lasciar cadere il mattone proprio sopra la pila.',
+			'games.exodus.marchHint' => 'Tocca sopra o sotto di te per cambiare fila. Evita le rocce, raduna le famiglie.',
+			'games.exodus.springsHint' => 'Tocca i canali per girarli e porta l’acqua delle sorgenti fino alle palme.',
+			'games.exodus.trials.0' => 'I mattoni',
+			'games.exodus.trials.1' => 'La colonna di fuoco',
+			'games.exodus.trials.2' => 'Tra le acque',
+			'games.exodus.trials.3' => 'Le dodici sorgenti',
+			'games.exodus.story.0.0' => 'In Egitto, il faraone ha reso schiavo il tuo popolo: mattoni, malta e percosse.',
+			'games.exodus.story.0.1' => 'Mosè e Aaronne gli chiedono di lasciar partire Israele. Il faraone rifiuta.',
+			'games.exodus.story.0.2' => 'Peggio ancora: toglie la paglia, ma pretende tanti mattoni quanti prima.',
+			'games.exodus.story.1.0' => 'Dieci piaghe hanno colpito l’Egitto. Questa notte è l’ultima.',
+			'games.exodus.story.1.1' => 'Ogni famiglia mangia l’agnello della Pasqua, pronta a partire, col bastone in mano.',
+			'games.exodus.story.1.2' => 'Al mattino, il faraone cede: Israele lascia l’Egitto.',
+			'games.exodus.story.2.0' => 'Il faraone si pente di aver lasciato partire Israele: i suoi carri vi inseguono.',
+			'games.exodus.story.2.1' => 'Davanti a voi, il mare. Dietro di voi, l’esercito d’Egitto.',
+			'games.exodus.story.2.2' => 'Mosè stende la mano, e un vento orientale soffia tutta la notte.',
+			'games.exodus.story.3.0' => 'Tre giorni nel deserto di Sur, senza trovare acqua.',
+			'games.exodus.story.3.1' => 'A Mara l’acqua è amara: nessuno può berla.',
+			'games.exodus.story.3.2' => 'Il popolo mormora contro Mosè: «Che berremo?»',
+			'games.exodus.questions.0.0' => 'Il sorvegliante urla: mancano dei mattoni. Che cosa fai?',
+			'games.exodus.questions.0.1' => 'Il tuo vicino non ha finito il suo numero di mattoni. Sarà battuto.',
+			'games.exodus.questions.1.0' => 'Mosè ha detto di mangiare la Pasqua in fretta, vestiti per partire. Tuo fratello lo trova inutile.',
+			'games.exodus.questions.1.1' => 'Lungo la strada, degli stranieri chiedono di partire con Israele.',
+			'games.exodus.questions.2.0' => 'Il popolo è nel panico: «Mancavano forse sepolcri in Egitto?» E tu?',
+			'games.exodus.questions.2.1' => 'Siete sull’altra riva. Le acque sono tornate sui carri.',
+			'games.exodus.questions.3.0' => 'La sete ti brucia la gola. Che cosa fai?',
+			'games.exodus.questions.3.1' => 'A Elim ci sono dodici sorgenti e settanta palme. Il campo si sistema.',
+			'games.exodus.choices.0.0.0' => 'Gridare a Dio con i tuoi',
+			'games.exodus.choices.0.0.1' => 'Raccogliere stoppia di nascosto',
+			'games.exodus.choices.0.0.2' => 'Accusare Mosè e Aaronne',
+			'games.exodus.choices.0.1.0' => 'Dargli una parte dei tuoi mattoni',
+			'games.exodus.choices.0.1.1' => 'Pensare che Dio vi abbia dimenticati',
+			'games.exodus.choices.0.1.2' => 'Ricordargli la promessa fatta ad Abramo',
+			'games.exodus.choices.1.0.0' => 'Fare esattamente ciò che Dio ha detto',
+			'games.exodus.choices.1.0.1' => 'Riempire prima i vostri sacchi',
+			'games.exodus.choices.1.0.2' => 'Prenderti gioco di queste istruzioni',
+			'games.exodus.choices.1.1.0' => 'Accoglierli nel campo',
+			'games.exodus.choices.1.1.1' => 'Dar loro le tue provviste per il viaggio',
+			'games.exodus.choices.1.1.2' => 'Pregare per loro e condurli da Mosè',
+			'games.exodus.choices.2.0.0' => 'Gridare con loro contro Mosè',
+			'games.exodus.choices.2.0.1' => 'Tacere e aspettare il SIGNORE',
+			'games.exodus.choices.2.0.2' => 'Calmare la tua famiglia e tenerla vicina',
+			'games.exodus.choices.2.1.0' => 'Cantare con Mosè e Miriam',
+			'games.exodus.choices.2.1.1' => 'Raccogliere ciò che l’Egitto ha lasciato sulla riva',
+			'games.exodus.choices.2.1.2' => 'Temere già il resto del viaggio',
+			'games.exodus.choices.3.0.0' => 'Mormorare con gli altri',
+			'games.exodus.choices.3.0.1' => 'Gridare al SIGNORE, come Mosè',
+			'games.exodus.choices.3.0.2' => 'Tenere il tuo otre per te',
+			'games.exodus.choices.3.1.0' => 'Far bere prima i più deboli',
+			'games.exodus.choices.3.1.1' => 'Ringraziare il SIGNORE che guarisce',
+			'games.exodus.choices.3.1.2' => 'Sprecare l’acqua: ce n’è abbastanza',
+			'games.exodus.outcomes.0.0.0' => 'Pregate fino a notte fonda. Meno riposo, ma Dio ascolta.',
+			'games.exodus.outcomes.0.0.1' => 'Fai il tuo numero, ma ognuno ormai pensa solo a sé.',
+			'games.exodus.outcomes.0.0.2' => 'Come i capi d’Israele, te la prendi con Mosè. Il popolo si divide.',
+			'games.exodus.outcomes.0.1.0' => 'Ti sfinisci, ma il tuo vicino è risparmiato. Il popolo resta unito.',
+			'games.exodus.outcomes.0.1.1' => 'Lo scoraggiamento ti assale. Eppure Dio si ricorda del suo patto.',
+			'games.exodus.outcomes.0.1.2' => 'Rialzate la testa: Dio ha promesso un paese ai vostri padri.',
+			'games.exodus.outcomes.1.0.0' => 'La tua famiglia è pronta, col bastone in mano, come Dio ha ordinato.',
+			'games.exodus.outcomes.1.0.1' => 'I sacchi sono pieni, ma le tue cose sono venute prima della parola di Dio.',
+			'games.exodus.outcomes.1.0.2' => 'La tua derisione semina il dubbio in famiglia.',
+			'games.exodus.outcomes.1.1.0' => 'Una folla di gente d’ogni sorta sale con Israele. Il campo cresce.',
+			'games.exodus.outcomes.1.1.1' => 'Mangiano a sazietà, ma la strada è lunga e le tue scorte si esauriscono.',
+			'games.exodus.outcomes.1.1.2' => 'Mosè li accoglie. Condividi un po’, e la tua fede cresce.',
+			'games.exodus.outcomes.2.0.0' => 'La paura prende il sopravvento. Dimentichi tutto ciò che Dio ha già fatto.',
+			'games.exodus.outcomes.2.0.1' => 'Resti calmo, ma intorno a te qualcuno ti trova ingenuo.',
+			'games.exodus.outcomes.2.0.2' => 'I tuoi si stringono a te. Aspettate insieme.',
+			'games.exodus.outcomes.2.1.0' => 'Il canto si leva: «Il SIGNORE è la mia forza e l’oggetto del mio cantico.»',
+			'games.exodus.outcomes.2.1.1' => 'I tuoi sacchi si riempiono mentre gli altri lodano Dio. Te lo rimproverano.',
+			'games.exodus.outcomes.2.1.2' => 'Hai appena visto il mare aprirsi, e già dubiti.',
+			'games.exodus.outcomes.3.0.0' => 'I mormorii crescono e il campo si solleva contro Mosè.',
+			'games.exodus.outcomes.3.0.1' => 'Il SIGNORE mostra a Mosè un legno: gettato nell’acqua, la rende dolce.',
+			'games.exodus.outcomes.3.0.2' => 'Il tuo otre è ancora pieno, ma la tua fiducia si è chiusa.',
+			'games.exodus.outcomes.3.1.0' => 'Gli anziani e i bambini bevono per primi. Il campo ritrova la pace.',
+			'games.exodus.outcomes.3.1.1' => 'Ti ricordi la sua parola: «Io sono il SIGNORE, colui che ti guarisce.»',
+			'games.exodus.outcomes.3.1.2' => 'Oggi l’acqua non manca, ma gli otri per il viaggio sono vuoti.',
+			'games.exodus.starCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n, one: '${n} stella', other: '${n} stelle', ), 
 			'sheetImport.title' => 'Importa da Excel',
 			'sheetImport.intro' => 'Compila in una volta i tuoi giorni passati: un file Excel, una riga per giorno. Un giorno che ha già un rapporto non viene mai sostituito.',
 			'sheetImport.dateColumn' => 'Data',

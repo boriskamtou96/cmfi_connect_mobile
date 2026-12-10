@@ -2613,6 +2613,7 @@ class _Translations$games$sw extends Translations$games$fr {
 		one: 'Moyo ${n}',
 		other: 'Mioyo ${n}',
 	);
+	@override late final _Translations$games$exodus$sw exodus = _Translations$games$exodus$sw._(_root);
 }
 
 // Path: sheetImport
@@ -5124,6 +5125,206 @@ class _Translations$games$journey$sw extends Translations$games$journey$fr {
 	@override String kept({required Object n, required Object total}) => '${n} kati ya ${total}';
 }
 
+// Path: games.exodus
+class _Translations$games$exodus$sw extends Translations$games$exodus$fr {
+	_Translations$games$exodus$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Imani';
+	@override String get supplies => 'Chakula';
+	@override String get unity => 'Umoja';
+	@override String gauge({required Object name, required Object n, required Object total}) => '${name}, ${n} kati ya ${total}';
+	@override String get promiseTitle => 'Ahadi ya hatua hii';
+	@override String get promiseKeep => 'Ishike: utaihitaji.';
+	@override String get next => 'Endelea';
+	@override String get skipStory => 'Ruka simulizi';
+	@override String get trialStart => 'Anza jaribu';
+	@override String get trialPassed => 'Umeshinda jaribu!';
+	@override String get trialFair => 'Umepita jaribu';
+	@override String get trialFailed => 'Jaribu limeshindikana';
+	@override String get trialSkipped => 'Jaribu limerukwa kwa ajili yako.';
+	@override String get falterTitle => 'Watu wanayumba';
+	@override String get falterText => 'Kariri ahadi ili kuwainua watu.';
+	@override late final _Translations$games$exodus$fallen$sw fallen = _Translations$games$exodus$fallen$sw._(_root);
+	@override String get invoke => 'Kariri ahadi';
+	@override String get invokeDone => 'Ahadi inawainua watu!';
+	@override String get lostTitle => 'Watu wamevunjika moyo';
+	@override String get lostText => 'Anza hatua upya tangu mwanzo: ahadi inakusubiri.';
+	@override String get retry => 'Anza hatua upya';
+	@override String get engraveTitle => 'Chonga ahadi';
+	@override String get engraveHint => 'Gusa maneno yanayokosekana, kwa mpangilio.';
+	@override String get engraveFlawless => 'Imechongwa bila kosa!';
+	@override String mistakes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n,
+		one: 'Kosa ${n}',
+		other: 'Makosa ${n}',
+	);
+	@override String stars({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n,
+		one: 'Nyota ${n} kati ya 3',
+		other: 'Nyota ${n} kati ya 3',
+	);
+	@override String seconds({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n,
+		one: 'Sekunde ${n}',
+		other: 'Sekunde ${n}',
+	);
+	@override String get promises => 'Ahadi zangu';
+	@override String get promisesEmpty => 'Vuka hatua moja ili kuchonga ahadi yako ya kwanza.';
+	@override String get bricksHint => 'Gusa skrini ili kuachia tofali juu kabisa ya rundo.';
+	@override String get marchHint => 'Gusa juu au chini yako ili kubadilisha mstari. Epuka miamba, kusanya familia.';
+	@override String get springsHint => 'Gusa mifereji ili kuigeuza, na ulete maji ya chemchemi hadi kwenye mitende.';
+	@override List<String> get trials => [
+		'Matofali',
+		'Nguzo ya moto',
+		'Katikati ya maji',
+		'Chemchemi kumi na mbili',
+	];
+	@override List<List<String>> get story => [
+		[
+			'Huko Misri, Farao amewafanya watu wako watumwa: matofali, chokaa na mapigo.',
+			'Musa na Haruni wanamwomba awape Israeli ruhusa waende. Farao anakataa.',
+			'Zaidi ya hayo: anaondoa majani, lakini anataka matofali mengi kama zamani.',
+		],
+		[
+			'Mapigo kumi yameipiga Misri. Usiku huu ni wa mwisho.',
+			'Kila familia inakula mwana-kondoo wa Pasaka, tayari kuondoka, fimbo mkononi.',
+			'Asubuhi, Farao anakubali: Israeli wanatoka Misri.',
+		],
+		[
+			'Farao anajuta kuwaachia Israeli: magari yake ya vita yanawafuatia.',
+			'Mbele yenu, bahari. Nyuma yenu, jeshi la Misri.',
+			'Musa ananyosha mkono wake, na upepo wa mashariki unavuma usiku kucha.',
+		],
+		[
+			'Siku tatu katika jangwa la Shuri, bila kupata maji.',
+			'Huko Mara, maji ni machungu: hakuna anayeweza kuyanywa.',
+			'Watu wanamnung’unikia Musa: “Tunywe nini?”',
+		],
+	];
+	@override List<List<String>> get questions => [
+		[
+			'Msimamizi wa kazi anapiga kelele: matofali yamepungua. Unafanya nini?',
+			'Jirani yako hajamaliza hesabu yake ya matofali. Atapigwa.',
+		],
+		[
+			'Musa amesema mle Pasaka kwa haraka, mkiwa mmevaa tayari kuondoka. Ndugu yako anaona haina maana.',
+			'Njiani, wageni wanaomba kuondoka pamoja na Israeli.',
+		],
+		[
+			'Watu wanaogopa: “Je! Hapakuwa na makaburi katika Misri?” Na wewe?',
+			'Mko ng’ambo ya pili. Maji yamerudi juu ya magari ya vita.',
+		],
+		[
+			'Kiu inakuunguza koo. Unafanya nini?',
+			'Huko Elimu kuna chemchemi kumi na mbili na mitende sabini. Kambi inatua hapo.',
+		],
+	];
+	@override List<List<List<String>>> get choices => [
+		[
+			[
+				'Kumlilia Mungu pamoja na watu wako',
+				'Kukusanya mabua kwa siri',
+				'Kuwalaumu Musa na Haruni',
+			],
+			[
+				'Kumpa sehemu ya matofali yako',
+				'Kujiambia kwamba Mungu amewasahau',
+				'Kumkumbusha ahadi aliyopewa Ibrahimu',
+			],
+		],
+		[
+			[
+				'Kufanya sawasawa na alivyosema Mungu',
+				'Kujaza mifuko yenu kwanza',
+				'Kudhihaki maagizo haya',
+			],
+			[
+				'Kuwakaribisha kambini',
+				'Kuwapa chakula chako cha safari',
+				'Kuwaombea na kuwapeleka kwa Musa',
+			],
+		],
+		[
+			[
+				'Kupiga kelele pamoja nao dhidi ya Musa',
+				'Kunyamaza na kumngoja BWANA',
+				'Kuituliza familia yako na kuiweka karibu nawe',
+			],
+			[
+				'Kuimba pamoja na Musa na Miriamu',
+				'Kuokota kile Misri ilichoacha ufuoni',
+				'Kuanza kuiogopa safari iliyo mbele',
+			],
+		],
+		[
+			[
+				'Kunung’unika pamoja na wengine',
+				'Kumlilia BWANA, kama Musa',
+				'Kujiwekea kiriba chako',
+			],
+			[
+				'Kuwanywesha kwanza walio dhaifu',
+				'Kumshukuru BWANA anayeponya',
+				'Kupoteza maji: yapo ya kutosha',
+			],
+		],
+	];
+	@override List<List<List<String>>> get outcomes => [
+		[
+			[
+				'Mnaomba hadi usiku wa manane. Mapumziko machache, lakini Mungu anasikia.',
+				'Unatimiza hesabu yako, lakini sasa kila mtu anajifikiria mwenyewe tu.',
+				'Kama wasimamizi wa Israeli, unamlaumu Musa. Watu wanagawanyika.',
+			],
+			[
+				'Unachoka sana, lakini jirani yako ameepushwa. Watu wanashikamana.',
+				'Kukata tamaa kunakuvamia. Hata hivyo, Mungu analikumbuka agano lake.',
+				'Mnainua vichwa: Mungu aliwaahidi baba zenu nchi.',
+			],
+		],
+		[
+			[
+				'Familia yako iko tayari, fimbo mkononi, kama Mungu alivyoamuru.',
+				'Mifuko imejaa, lakini mali zako zimetangulia neno la Mungu.',
+				'Dhihaka yako inapanda shaka katika familia.',
+			],
+			[
+				'Kundi kubwa la watu wa kila aina linapanda pamoja na Israeli. Kambi inakua.',
+				'Wanakula na kushiba, lakini njia ni ndefu na akiba yako inapungua.',
+				'Musa anawapokea. Unagawa kidogo, na imani yako inakua.',
+			],
+		],
+		[
+			[
+				'Hofu inakushinda. Unasahau yote ambayo Mungu ameshafanya.',
+				'Unabaki mtulivu, lakini baadhi ya walio karibu nawe wanakuona mjinga.',
+				'Watu wako wanakushikilia karibu. Mnasubiri pamoja.',
+			],
+			[
+				'Wimbo unapanda: “BWANA ni nguvu zangu, na wimbo wangu.”',
+				'Mifuko yako inajaa wakati wengine wanamsifu Mungu. Wanakulaumu kwa hilo.',
+				'Umetoka tu kuona bahari ikigawanyika, na tayari unatia shaka.',
+			],
+		],
+		[
+			[
+				'Manung’uniko yanaongezeka na kambi inainuka dhidi ya Musa.',
+				'BWANA anamwonyesha Musa mti: ukitupwa majini, maji yanakuwa matamu.',
+				'Kiriba chako bado kimejaa, lakini tumaini lako limefungika.',
+			],
+			[
+				'Wazee na watoto wanakunywa kwanza. Kambi inapata amani tena.',
+				'Unakumbuka neno lake: “Mimi ni BWANA nikuponyaye.”',
+				'Maji hayakosekani leo, lakini viriba vya safari ni vitupu.',
+			],
+		],
+	];
+	@override String starCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n,
+		one: 'nyota ${n}',
+		other: 'nyota ${n}',
+	);
+}
+
 // Path: tour.spaces
 class _Translations$tour$spaces$sw extends Translations$tour$spaces$fr {
 	_Translations$tour$spaces$sw._(TranslationsSw root) : this._root = root, super.internal(root);
@@ -5814,6 +6015,18 @@ class _Translations$journey$steps$firstEncouragement$sw extends Translations$jou
 	// Translations
 	@override String get title => 'Mtia moyo';
 	@override String get text => 'Tuma neno la kutia moyo kwa mwanafunzi.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$sw extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Imani ya watu imekaribia kwisha.';
+	@override String get supplies => 'Chakula kimekwisha.';
+	@override String get unity => 'Watu wanagawanyika.';
 }
 
 // Path: tour.steps.homeDay
@@ -9426,6 +9639,113 @@ extension on TranslationsSw {
 			'games.journey.done' => ({required Object place}) => '${place}, hatua imevukwa',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} kati ya ${total}',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Moyo ${n}', other: 'Mioyo ${n}', ), 
+			'games.exodus.faith' => 'Imani',
+			'games.exodus.supplies' => 'Chakula',
+			'games.exodus.unity' => 'Umoja',
+			'games.exodus.gauge' => ({required Object name, required Object n, required Object total}) => '${name}, ${n} kati ya ${total}',
+			'games.exodus.promiseTitle' => 'Ahadi ya hatua hii',
+			'games.exodus.promiseKeep' => 'Ishike: utaihitaji.',
+			'games.exodus.next' => 'Endelea',
+			'games.exodus.skipStory' => 'Ruka simulizi',
+			'games.exodus.trialStart' => 'Anza jaribu',
+			'games.exodus.trialPassed' => 'Umeshinda jaribu!',
+			'games.exodus.trialFair' => 'Umepita jaribu',
+			'games.exodus.trialFailed' => 'Jaribu limeshindikana',
+			'games.exodus.trialSkipped' => 'Jaribu limerukwa kwa ajili yako.',
+			'games.exodus.falterTitle' => 'Watu wanayumba',
+			'games.exodus.falterText' => 'Kariri ahadi ili kuwainua watu.',
+			'games.exodus.fallen.faith' => 'Imani ya watu imekaribia kwisha.',
+			'games.exodus.fallen.supplies' => 'Chakula kimekwisha.',
+			'games.exodus.fallen.unity' => 'Watu wanagawanyika.',
+			'games.exodus.invoke' => 'Kariri ahadi',
+			'games.exodus.invokeDone' => 'Ahadi inawainua watu!',
+			'games.exodus.lostTitle' => 'Watu wamevunjika moyo',
+			'games.exodus.lostText' => 'Anza hatua upya tangu mwanzo: ahadi inakusubiri.',
+			'games.exodus.retry' => 'Anza hatua upya',
+			'games.exodus.engraveTitle' => 'Chonga ahadi',
+			'games.exodus.engraveHint' => 'Gusa maneno yanayokosekana, kwa mpangilio.',
+			'games.exodus.engraveFlawless' => 'Imechongwa bila kosa!',
+			'games.exodus.mistakes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Kosa ${n}', other: 'Makosa ${n}', ), 
+			'games.exodus.stars' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Nyota ${n} kati ya 3', other: 'Nyota ${n} kati ya 3', ), 
+			'games.exodus.seconds' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Sekunde ${n}', other: 'Sekunde ${n}', ), 
+			'games.exodus.promises' => 'Ahadi zangu',
+			'games.exodus.promisesEmpty' => 'Vuka hatua moja ili kuchonga ahadi yako ya kwanza.',
+			'games.exodus.bricksHint' => 'Gusa skrini ili kuachia tofali juu kabisa ya rundo.',
+			'games.exodus.marchHint' => 'Gusa juu au chini yako ili kubadilisha mstari. Epuka miamba, kusanya familia.',
+			'games.exodus.springsHint' => 'Gusa mifereji ili kuigeuza, na ulete maji ya chemchemi hadi kwenye mitende.',
+			'games.exodus.trials.0' => 'Matofali',
+			'games.exodus.trials.1' => 'Nguzo ya moto',
+			'games.exodus.trials.2' => 'Katikati ya maji',
+			'games.exodus.trials.3' => 'Chemchemi kumi na mbili',
+			'games.exodus.story.0.0' => 'Huko Misri, Farao amewafanya watu wako watumwa: matofali, chokaa na mapigo.',
+			'games.exodus.story.0.1' => 'Musa na Haruni wanamwomba awape Israeli ruhusa waende. Farao anakataa.',
+			'games.exodus.story.0.2' => 'Zaidi ya hayo: anaondoa majani, lakini anataka matofali mengi kama zamani.',
+			'games.exodus.story.1.0' => 'Mapigo kumi yameipiga Misri. Usiku huu ni wa mwisho.',
+			'games.exodus.story.1.1' => 'Kila familia inakula mwana-kondoo wa Pasaka, tayari kuondoka, fimbo mkononi.',
+			'games.exodus.story.1.2' => 'Asubuhi, Farao anakubali: Israeli wanatoka Misri.',
+			'games.exodus.story.2.0' => 'Farao anajuta kuwaachia Israeli: magari yake ya vita yanawafuatia.',
+			'games.exodus.story.2.1' => 'Mbele yenu, bahari. Nyuma yenu, jeshi la Misri.',
+			'games.exodus.story.2.2' => 'Musa ananyosha mkono wake, na upepo wa mashariki unavuma usiku kucha.',
+			'games.exodus.story.3.0' => 'Siku tatu katika jangwa la Shuri, bila kupata maji.',
+			'games.exodus.story.3.1' => 'Huko Mara, maji ni machungu: hakuna anayeweza kuyanywa.',
+			'games.exodus.story.3.2' => 'Watu wanamnung’unikia Musa: “Tunywe nini?”',
+			'games.exodus.questions.0.0' => 'Msimamizi wa kazi anapiga kelele: matofali yamepungua. Unafanya nini?',
+			'games.exodus.questions.0.1' => 'Jirani yako hajamaliza hesabu yake ya matofali. Atapigwa.',
+			'games.exodus.questions.1.0' => 'Musa amesema mle Pasaka kwa haraka, mkiwa mmevaa tayari kuondoka. Ndugu yako anaona haina maana.',
+			'games.exodus.questions.1.1' => 'Njiani, wageni wanaomba kuondoka pamoja na Israeli.',
+			'games.exodus.questions.2.0' => 'Watu wanaogopa: “Je! Hapakuwa na makaburi katika Misri?” Na wewe?',
+			'games.exodus.questions.2.1' => 'Mko ng’ambo ya pili. Maji yamerudi juu ya magari ya vita.',
+			'games.exodus.questions.3.0' => 'Kiu inakuunguza koo. Unafanya nini?',
+			'games.exodus.questions.3.1' => 'Huko Elimu kuna chemchemi kumi na mbili na mitende sabini. Kambi inatua hapo.',
+			'games.exodus.choices.0.0.0' => 'Kumlilia Mungu pamoja na watu wako',
+			'games.exodus.choices.0.0.1' => 'Kukusanya mabua kwa siri',
+			'games.exodus.choices.0.0.2' => 'Kuwalaumu Musa na Haruni',
+			'games.exodus.choices.0.1.0' => 'Kumpa sehemu ya matofali yako',
+			'games.exodus.choices.0.1.1' => 'Kujiambia kwamba Mungu amewasahau',
+			'games.exodus.choices.0.1.2' => 'Kumkumbusha ahadi aliyopewa Ibrahimu',
+			'games.exodus.choices.1.0.0' => 'Kufanya sawasawa na alivyosema Mungu',
+			'games.exodus.choices.1.0.1' => 'Kujaza mifuko yenu kwanza',
+			'games.exodus.choices.1.0.2' => 'Kudhihaki maagizo haya',
+			'games.exodus.choices.1.1.0' => 'Kuwakaribisha kambini',
+			'games.exodus.choices.1.1.1' => 'Kuwapa chakula chako cha safari',
+			'games.exodus.choices.1.1.2' => 'Kuwaombea na kuwapeleka kwa Musa',
+			'games.exodus.choices.2.0.0' => 'Kupiga kelele pamoja nao dhidi ya Musa',
+			'games.exodus.choices.2.0.1' => 'Kunyamaza na kumngoja BWANA',
+			'games.exodus.choices.2.0.2' => 'Kuituliza familia yako na kuiweka karibu nawe',
+			'games.exodus.choices.2.1.0' => 'Kuimba pamoja na Musa na Miriamu',
+			'games.exodus.choices.2.1.1' => 'Kuokota kile Misri ilichoacha ufuoni',
+			'games.exodus.choices.2.1.2' => 'Kuanza kuiogopa safari iliyo mbele',
+			'games.exodus.choices.3.0.0' => 'Kunung’unika pamoja na wengine',
+			'games.exodus.choices.3.0.1' => 'Kumlilia BWANA, kama Musa',
+			'games.exodus.choices.3.0.2' => 'Kujiwekea kiriba chako',
+			'games.exodus.choices.3.1.0' => 'Kuwanywesha kwanza walio dhaifu',
+			'games.exodus.choices.3.1.1' => 'Kumshukuru BWANA anayeponya',
+			'games.exodus.choices.3.1.2' => 'Kupoteza maji: yapo ya kutosha',
+			'games.exodus.outcomes.0.0.0' => 'Mnaomba hadi usiku wa manane. Mapumziko machache, lakini Mungu anasikia.',
+			'games.exodus.outcomes.0.0.1' => 'Unatimiza hesabu yako, lakini sasa kila mtu anajifikiria mwenyewe tu.',
+			'games.exodus.outcomes.0.0.2' => 'Kama wasimamizi wa Israeli, unamlaumu Musa. Watu wanagawanyika.',
+			'games.exodus.outcomes.0.1.0' => 'Unachoka sana, lakini jirani yako ameepushwa. Watu wanashikamana.',
+			'games.exodus.outcomes.0.1.1' => 'Kukata tamaa kunakuvamia. Hata hivyo, Mungu analikumbuka agano lake.',
+			'games.exodus.outcomes.0.1.2' => 'Mnainua vichwa: Mungu aliwaahidi baba zenu nchi.',
+			'games.exodus.outcomes.1.0.0' => 'Familia yako iko tayari, fimbo mkononi, kama Mungu alivyoamuru.',
+			'games.exodus.outcomes.1.0.1' => 'Mifuko imejaa, lakini mali zako zimetangulia neno la Mungu.',
+			'games.exodus.outcomes.1.0.2' => 'Dhihaka yako inapanda shaka katika familia.',
+			'games.exodus.outcomes.1.1.0' => 'Kundi kubwa la watu wa kila aina linapanda pamoja na Israeli. Kambi inakua.',
+			'games.exodus.outcomes.1.1.1' => 'Wanakula na kushiba, lakini njia ni ndefu na akiba yako inapungua.',
+			'games.exodus.outcomes.1.1.2' => 'Musa anawapokea. Unagawa kidogo, na imani yako inakua.',
+			'games.exodus.outcomes.2.0.0' => 'Hofu inakushinda. Unasahau yote ambayo Mungu ameshafanya.',
+			'games.exodus.outcomes.2.0.1' => 'Unabaki mtulivu, lakini baadhi ya walio karibu nawe wanakuona mjinga.',
+			'games.exodus.outcomes.2.0.2' => 'Watu wako wanakushikilia karibu. Mnasubiri pamoja.',
+			'games.exodus.outcomes.2.1.0' => 'Wimbo unapanda: “BWANA ni nguvu zangu, na wimbo wangu.”',
+			'games.exodus.outcomes.2.1.1' => 'Mifuko yako inajaa wakati wengine wanamsifu Mungu. Wanakulaumu kwa hilo.',
+			'games.exodus.outcomes.2.1.2' => 'Umetoka tu kuona bahari ikigawanyika, na tayari unatia shaka.',
+			'games.exodus.outcomes.3.0.0' => 'Manung’uniko yanaongezeka na kambi inainuka dhidi ya Musa.',
+			'games.exodus.outcomes.3.0.1' => 'BWANA anamwonyesha Musa mti: ukitupwa majini, maji yanakuwa matamu.',
+			'games.exodus.outcomes.3.0.2' => 'Kiriba chako bado kimejaa, lakini tumaini lako limefungika.',
+			'games.exodus.outcomes.3.1.0' => 'Wazee na watoto wanakunywa kwanza. Kambi inapata amani tena.',
+			'games.exodus.outcomes.3.1.1' => 'Unakumbuka neno lake: “Mimi ni BWANA nikuponyaye.”',
+			'games.exodus.outcomes.3.1.2' => 'Maji hayakosekani leo, lakini viriba vya safari ni vitupu.',
+			'games.exodus.starCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'nyota ${n}', other: 'nyota ${n}', ), 
 			'sheetImport.title' => 'Leta kutoka Excel',
 			'sheetImport.intro' => 'Jaza siku zako zilizopita kwa mara moja: faili la Excel, mstari mmoja kwa kila siku. Siku ambayo tayari ina ripoti haibadilishwi kamwe.',
 			'sheetImport.dateColumn' => 'Tarehe',

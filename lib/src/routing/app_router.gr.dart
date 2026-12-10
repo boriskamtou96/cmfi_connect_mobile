@@ -1193,6 +1193,54 @@ class EventsRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [ExodusScreen]
+class ExodusRoute extends PageRouteInfo<ExodusRouteArgs> {
+  ExodusRoute({int stage = 0, Key? key, List<PageRouteInfo>? children})
+    : super(
+        ExodusRoute.name,
+        args: ExodusRouteArgs(stage: stage, key: key),
+        rawQueryParams: {'stage': stage},
+        initialChildren: children,
+      );
+
+  static const String name = 'ExodusRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final queryParams = data.queryParams;
+      final args = data.argsAs<ExodusRouteArgs>(
+        orElse: () => ExodusRouteArgs(stage: queryParams.getInt('stage', 0)),
+      );
+      return ExodusScreen(stage: args.stage, key: args.key);
+    },
+  );
+}
+
+class ExodusRouteArgs {
+  const ExodusRouteArgs({this.stage = 0, this.key});
+
+  final int stage;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'ExodusRouteArgs{stage: $stage, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! ExodusRouteArgs) return false;
+    return stage == other.stage && key == other.key;
+  }
+
+  @override
+  int get hashCode => stage.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [ExportReportScreen]
 class ExportReportRoute extends PageRouteInfo<void> {
   const ExportReportRoute({List<PageRouteInfo>? children})

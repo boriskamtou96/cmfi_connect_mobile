@@ -4247,6 +4247,207 @@
       "one": "{n} srdce",
       "few": "{n} srdce",
       "other": "{n} srdcí"
+    },
+    "exodus": {
+      "faith": "Víra",
+      "supplies": "Zásoby",
+      "unity": "Jednota",
+      "gauge": "{name}: {n} z {total}",
+      "promiseTitle": "Zaslíbení etapy",
+      "promiseKeep": "Uchovej si ho: budeš ho potřebovat.",
+      "next": "Pokračovat",
+      "skipStory": "Přeskočit příběh",
+      "trialStart": "Začít zkoušku",
+      "trialPassed": "Zkouška zvládnuta!",
+      "trialFair": "Zkouška splněna",
+      "trialFailed": "Zkouška nevyšla",
+      "trialSkipped": "Zkoušku jsme za tebe přeskočili.",
+      "falterTitle": "Lid kolísá",
+      "falterText": "Odříkej zaslíbení a pozvedni lid.",
+      "fallen": {
+        "faith": "Víra lidu dochází.",
+        "supplies": "Zásoby došly.",
+        "unity": "Lid se rozděluje."
+      },
+      "invoke": "Odříkat zaslíbení",
+      "invokeDone": "Zaslíbení pozvedá lid!",
+      "lostTitle": "Lid ztratil odvahu",
+      "lostText": "Začni etapu znovu od začátku: zaslíbení na tebe čeká.",
+      "retry": "Začít etapu znovu",
+      "engraveTitle": "Vyryj zaslíbení",
+      "engraveHint": "Ťukej na chybějící slova, v pořadí.",
+      "engraveFlawless": "Vyryto bez chyby!",
+      "mistakes(plural, param=n)": {
+        "one": "{n} chyba",
+        "few": "{n} chyby",
+        "other": "{n} chyb"
+      },
+      "stars(plural, param=n)": {
+        "one": "{n} hvězda ze 3",
+        "few": "{n} hvězdy ze 3",
+        "other": "{n} hvězd ze 3"
+      },
+      "seconds(plural, param=n)": {
+        "one": "{n} sekunda",
+        "few": "{n} sekundy",
+        "other": "{n} sekund"
+      },
+      "promises": "Moje zaslíbení",
+      "promisesEmpty": "Projdi etapu a vyryj své první zaslíbení.",
+      "bricksHint": "Ťukni na obrazovku a pusť cihlu přesně nad hromadu.",
+      "marchHint": "Ťukni nad sebe nebo pod sebe a změň řadu. Vyhýbej se skalám, sbírej rodiny.",
+      "springsHint": "Ťukej na kanály, otáčej je a doveď vodu z pramenů až k palmám.",
+      "trials": [
+        "Cihly",
+        "Ohnivý sloup",
+        "Mezi vodami",
+        "Dvanáct pramenů"
+      ],
+      "story": [
+        [
+          "V Egyptě udělal farao z tvého lidu otroky: cihly, malta a rány.",
+          "Mojžíš a Áron ho žádají, aby propustil Izraele. Farao odmítá.",
+          "Ještě hůř: bere vám slámu, ale žádá stejně cihel jako dřív."
+        ],
+        [
+          "Deset ran postihlo Egypt. Tato noc je poslední.",
+          "Každá rodina jí velikonočního beránka, připravená k odchodu, s holí v ruce.",
+          "Ráno farao povolí: Izrael odchází z Egypta."
+        ],
+        [
+          "Farao lituje, že Izraele propustil: jeho vozy vás pronásledují.",
+          "Před vámi moře. Za vámi egyptské vojsko.",
+          "Mojžíš vztáhne ruku a celou noc vane východní vítr."
+        ],
+        [
+          "Tři dny v poušti Šúr, a voda nikde.",
+          "V Maře je voda hořká: nikdo ji nemůže pít.",
+          "Lid reptá proti Mojžíšovi: „Co budeme pít?“"
+        ]
+      ],
+      "questions": [
+        [
+          "Poháněč křičí: chybí cihly. Co uděláš?",
+          "Tvůj soused nesplnil svůj počet cihel. Bude bit."
+        ],
+        [
+          "Mojžíš řekl, ať jíte hod beránka ve spěchu, oblečení na cestu. Tvůj bratr to považuje za zbytečné.",
+          "Na cestě žádají cizinci, aby mohli odejít s Izraelem."
+        ],
+        [
+          "Lid propadá panice: „Což nebylo hrobů v Egyptě?“ A ty?",
+          "Jste na druhém břehu. Vody se vrátily a zakryly vozy."
+        ],
+        [
+          "Žízeň ti pálí hrdlo. Co uděláš?",
+          "V Élimu je dvanáct pramenů a sedmdesát palem. Tábor se tam usazuje."
+        ]
+      ],
+      "choices": [
+        [
+          [
+            "Volat k Bohu se svými",
+            "Potajmu sbírat strniště",
+            "Obvinit Mojžíše a Árona"
+          ],
+          [
+            "Dát mu část svých cihel",
+            "Říct si, že Bůh na vás zapomněl",
+            "Připomenout mu zaslíbení dané Abrahamovi"
+          ]
+        ],
+        [
+          [
+            "Udělat přesně, co řekl Bůh",
+            "Nejdřív naplnit pytle",
+            "Vysmívat se těm pokynům"
+          ],
+          [
+            "Přijmout je do tábora",
+            "Dát jim své zásoby na cestu",
+            "Modlit se za ně a přivést je k Mojžíšovi"
+          ]
+        ],
+        [
+          [
+            "Křičet s nimi proti Mojžíšovi",
+            "Mlčet a čekat na Hospodina",
+            "Uklidnit rodinu a držet ji u sebe"
+          ],
+          [
+            "Zpívat s Mojžíšem a Mirjam",
+            "Sbírat, co Egypt nechal na břehu",
+            "Už se bát další cesty"
+          ]
+        ],
+        [
+          [
+            "Reptat s ostatními",
+            "Volat k Hospodinu jako Mojžíš",
+            "Nechat si měch pro sebe"
+          ],
+          [
+            "Napojit nejdřív ty nejslabší",
+            "Děkovat Hospodinu, který uzdravuje",
+            "Plýtvat vodou: je jí dost"
+          ]
+        ]
+      ],
+      "outcomes": [
+        [
+          [
+            "Modlíte se dlouho do noci. Méně odpočinku, ale Bůh slyší.",
+            "Svůj počet splníš, ale každý teď myslí jen na sebe.",
+            "Jako dozorci Izraele obviňuješ Mojžíše. Lid se rozděluje."
+          ],
+          [
+            "Jsi vyčerpaný, ale soused unikl ranám. Lid drží při sobě.",
+            "Zmocňuje se tě sklíčenost. Bůh si však na svou smlouvu pamatuje.",
+            "Zvedáte hlavu: Bůh zaslíbil vašim otcům zemi."
+          ]
+        ],
+        [
+          [
+            "Tvoje rodina je připravená, s holí v ruce, jak Bůh přikázal.",
+            "Pytle jsou plné, ale tvé věci dostaly přednost před Božím slovem.",
+            "Tvůj posměch zasévá v rodině pochybnost."
+          ],
+          [
+            "S Izraelem táhne velká směsice lidí všeho druhu. Tábor roste.",
+            "Najedí se dosyta, ale cesta je dlouhá a tvé zásoby mizí.",
+            "Mojžíš je přijímá. Trochu se rozdělíš a tvá víra roste."
+          ]
+        ],
+        [
+          [
+            "Strach vítězí. Zapomínáš na všechno, co už Bůh udělal.",
+            "Zůstáváš klidný, ale někteří kolem tě mají za naivního.",
+            "Tvoji blízcí se k tobě tisknou. Čekáte spolu."
+          ],
+          [
+            "Zní píseň: „Hospodin je má síla a má píseň.“",
+            "Tvé pytle se plní, zatímco ostatní chválí Boha. Vyčítají ti to.",
+            "Právě jsi viděl, jak se moře rozestoupilo, a už pochybuješ."
+          ]
+        ],
+        [
+          [
+            "Reptání sílí a tábor se staví proti Mojžíšovi.",
+            "Hospodin ukáže Mojžíšovi dřevo: hozené do vody ji udělá sladkou.",
+            "Tvůj měch je ještě plný, ale tvá důvěra vyhasla."
+          ],
+          [
+            "Starci a děti pijí první. Do tábora se vrací pokoj.",
+            "Vzpomínáš na jeho slovo: „Já jsem Hospodin, já tě uzdravuji.“",
+            "Dnes voda nechybí, ale měchy na cestu jsou prázdné."
+          ]
+        ]
+      ],
+      "starCount(plural, param=n)": {
+        "one": "{n} hvězda",
+        "few": "{n} hvězdy",
+        "other": "{n} hvězd"
+      }
     }
   },
   "sheetImport": {

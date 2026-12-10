@@ -4085,6 +4085,203 @@
     "flightHearts(plural, param=n)": {
       "one": "{n} cœur",
       "other": "{n} cœurs"
+    },
+    "exodus": {
+      "faith": "Foi",
+      "supplies": "Vivres",
+      "unity": "Unité",
+      "gauge": "{name}, {n} sur {total}",
+      "promiseTitle": "La promesse de l’étape",
+      "promiseKeep": "Garde-la : tu en auras besoin.",
+      "next": "Continuer",
+      "skipStory": "Passer le récit",
+      "trialStart": "Commencer l’épreuve",
+      "trialPassed": "Épreuve réussie !",
+      "trialFair": "Épreuve passée",
+      "trialFailed": "Épreuve ratée",
+      "trialSkipped": "L’épreuve est passée pour toi.",
+      "falterTitle": "Le peuple vacille",
+      "falterText": "Récite la promesse pour relever le peuple.",
+      "fallen": {
+        "faith": "La foi du peuple est à bout.",
+        "supplies": "Les vivres sont épuisés.",
+        "unity": "Le peuple se divise."
+      },
+      "invoke": "Réciter la promesse",
+      "invokeDone": "La promesse relève le peuple !",
+      "lostTitle": "Le peuple s’est découragé",
+      "lostText": "Reprends l’étape depuis le début : la promesse t’attend.",
+      "retry": "Recommencer l’étape",
+      "engraveTitle": "Grave la promesse",
+      "engraveHint": "Touche les mots qui manquent, dans l’ordre.",
+      "engraveFlawless": "Gravée sans faute !",
+      "mistakes(plural, param=n)": {
+        "one": "{n} erreur",
+        "other": "{n} erreurs"
+      },
+      "stars(plural, param=n)": {
+        "one": "{n} étoile sur 3",
+        "other": "{n} étoiles sur 3"
+      },
+      "seconds(plural, param=n)": {
+        "one": "{n} seconde",
+        "other": "{n} secondes"
+      },
+      "promises": "Mes promesses",
+      "promisesEmpty": "Franchis une étape pour graver ta première promesse.",
+      "bricksHint": "Touche l’écran pour lâcher la brique juste au-dessus de la pile.",
+      "marchHint": "Touche au-dessus ou au-dessous de toi pour changer de file. Évite les rochers, rassemble les familles.",
+      "springsHint": "Touche les canaux pour les tourner et amène l’eau des sources jusqu’aux palmiers.",
+      "trials": [
+        "Les briques",
+        "La colonne de feu",
+        "Entre les eaux",
+        "Les douze sources"
+      ],
+      "story": [
+        [
+          "En Égypte, Pharaon a fait de ton peuple des esclaves : briques, mortier et coups.",
+          "Moïse et Aaron lui demandent de laisser partir Israël. Pharaon refuse.",
+          "Pire : il retire la paille, mais exige autant de briques qu’avant."
+        ],
+        [
+          "Dix plaies ont frappé l’Égypte. Cette nuit est la dernière.",
+          "Chaque famille mange l’agneau de la Pâque, prête à partir, le bâton à la main.",
+          "Au matin, Pharaon cède : Israël quitte l’Égypte."
+        ],
+        [
+          "Pharaon regrette d’avoir laissé partir Israël : ses chars vous poursuivent.",
+          "Devant vous, la mer. Derrière vous, l’armée d’Égypte.",
+          "Moïse étend la main, et un vent d’est souffle toute la nuit."
+        ],
+        [
+          "Trois jours dans le désert de Schur, sans trouver d’eau.",
+          "À Mara, l’eau est amère : personne ne peut la boire.",
+          "Le peuple murmure contre Moïse : « Que boirons-nous ? »"
+        ]
+      ],
+      "questions": [
+        [
+          "Le chef de corvée crie : il manque des briques. Que fais-tu ?",
+          "Ton voisin n’a pas fini son compte de briques. Il va être battu."
+        ],
+        [
+          "Moïse a dit de manger la Pâque à la hâte, habillés pour partir. Ton frère trouve ça inutile.",
+          "Sur la route, des étrangers demandent à partir avec Israël."
+        ],
+        [
+          "Le peuple panique : « N’y avait-il pas de sépulcres en Égypte ? » Et toi ?",
+          "Vous êtes sur l’autre rive. Les eaux sont revenues sur les chars."
+        ],
+        [
+          "La soif te brûle la gorge. Que fais-tu ?",
+          "À Élim, il y a douze sources et soixante-dix palmiers. Le camp s’installe."
+        ]
+      ],
+      "choices": [
+        [
+          [
+            "Crier à Dieu avec les tiens",
+            "Ramasser du chaume en cachette",
+            "Accuser Moïse et Aaron"
+          ],
+          [
+            "Lui donner une part de tes briques",
+            "Te dire que Dieu vous a oubliés",
+            "Lui rappeler la promesse faite à Abraham"
+          ]
+        ],
+        [
+          [
+            "Faire exactement ce que Dieu a dit",
+            "Remplir d’abord vos sacs",
+            "Te moquer de ces consignes"
+          ],
+          [
+            "Les accueillir dans le camp",
+            "Leur donner tes provisions de route",
+            "Prier pour eux et les conduire à Moïse"
+          ]
+        ],
+        [
+          [
+            "Crier avec eux contre Moïse",
+            "Te taire et attendre l’Éternel",
+            "Calmer ta famille et la garder près de toi"
+          ],
+          [
+            "Chanter avec Moïse et Miriam",
+            "Ramasser ce que l’Égypte a laissé sur la rive",
+            "Craindre déjà la suite du voyage"
+          ]
+        ],
+        [
+          [
+            "Murmurer avec les autres",
+            "Crier à l’Éternel, comme Moïse",
+            "Garder ton outre pour toi"
+          ],
+          [
+            "Faire boire d’abord les plus faibles",
+            "Remercier l’Éternel qui guérit",
+            "Gaspiller l’eau : il y en a assez"
+          ]
+        ]
+      ],
+      "outcomes": [
+        [
+          [
+            "Vous priez tard dans la nuit. Moins de repos, mais Dieu entend.",
+            "Tu tiens ton compte, mais chacun ne pense plus qu’à soi.",
+            "Comme les chefs d’Israël, tu t’en prends à Moïse. Le peuple se divise."
+          ],
+          [
+            "Tu t’épuises, mais ton voisin est épargné. Le peuple se serre les coudes.",
+            "Le découragement te gagne. Pourtant, Dieu se souvient de son alliance.",
+            "Vous relevez la tête : Dieu a promis un pays à vos pères."
+          ]
+        ],
+        [
+          [
+            "Ta famille est prête, le bâton à la main, comme Dieu l’a ordonné.",
+            "Les sacs sont pleins, mais tes affaires sont passées avant la parole de Dieu.",
+            "Ta moquerie sème le doute dans la famille."
+          ],
+          [
+            "Une foule de gens de toute sorte monte avec Israël. Le camp grandit.",
+            "Ils mangent à leur faim, mais la route est longue et tes réserves fondent.",
+            "Moïse les reçoit. Tu partages un peu, et ta foi grandit."
+          ]
+        ],
+        [
+          [
+            "La peur prend le dessus. Tu oublies tout ce que Dieu a déjà fait.",
+            "Tu restes calme, mais autour de toi certains te trouvent naïf.",
+            "Les tiens se serrent contre toi. Vous attendez ensemble."
+          ],
+          [
+            "Le chant monte : « L’Éternel est ma force et le sujet de mes louanges. »",
+            "Tes sacs se remplissent pendant que les autres louent Dieu. On te le reproche.",
+            "Tu viens de voir la mer s’ouvrir, et déjà tu doutes."
+          ]
+        ],
+        [
+          [
+            "Les murmures enflent et le camp se dresse contre Moïse.",
+            "L’Éternel montre un bois à Moïse : jeté dans l’eau, il la rend douce.",
+            "Ton outre est encore pleine, mais ta confiance s’est refermée."
+          ],
+          [
+            "Les anciens et les enfants boivent les premiers. Le camp retrouve la paix.",
+            "Tu te souviens de sa parole : « Je suis l’Éternel, qui te guérit. »",
+            "L’eau ne manque pas aujourd’hui, mais les outres de route sont vides."
+          ]
+        ]
+      ],
+      "starCount(plural, param=n)": {
+        "one": "{n} étoile",
+        "other": "{n} étoiles"
+      }
     }
   },
   "sheetImport": {

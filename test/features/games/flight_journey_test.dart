@@ -6,6 +6,7 @@ import 'package:cmfi_connect/src/features/games/application/flight_journey.dart'
 import 'package:cmfi_connect/src/features/games/domain/flight_journey.dart';
 import 'package:cmfi_connect/src/features/games/domain/game.dart';
 import 'package:cmfi_connect/src/features/games/domain/verse_flight.dart';
+import 'package:cmfi_connect/src/features/games/presentation/exodus/exodus_screen.dart';
 import 'package:cmfi_connect/src/features/games/presentation/flight_journey_screen.dart';
 import 'package:cmfi_connect/src/features/games/presentation/verse_flight_screen.dart';
 import 'package:cmfi_connect/src/routing/app_router.dart';
@@ -188,28 +189,75 @@ void main() {
     expect(find.text('JOUER · LA MER ROUGE'), findsOneWidget);
   });
 
-  testWidgets('playing a stage flies its verse, under the name of its place', (
+  testWidgets('the first four stages are lived as episodes of the Exodus', (
     tester,
   ) async {
     final app = await pumpApp(tester, token: 't');
-    await app.preferences.setString('flight_journey', '3,2');
+    await app.preferences.setString('exodus_journey', '3,2');
     // ignore: unawaited_futures
     app.container.read(appRouterProvider).push(const FlightJourneyRoute());
     await tester.pumpAndSettle();
 
+    expect(find.bySemanticsLabel('5 étoiles'), findsOneWidget);
     await tester.tap(find.text('JOUER · LA MER ROUGE'));
     await _frames(tester);
 
-    expect(find.byType(VerseFlightScreen), findsOneWidget);
+    expect(find.byType(ExodusScreen), findsOneWidget);
+    expect(find.byType(VerseFlightScreen), findsNothing);
     expect(find.text('La mer Rouge'), findsOneWidget);
     expect(find.text('Étape 3 sur 12'), findsOneWidget);
-    expect(find.text('Exode 14.14'), findsOneWidget);
-    expect(find.bySemanticsLabel('3 cœurs'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Terminer'));
     await _frames(tester, 30);
-    expect(find.byType(VerseFlightScreen), findsNothing);
+    expect(find.byType(ExodusScreen), findsNothing);
     expect(find.byType(FlightJourneyScreen), findsOneWidget);
+  });
+
+  testWidgets('the fifth stage still flies its verse', (tester) async {
+    final app = await pumpApp(tester, token: 't');
+    await app.preferences.setString('exodus_journey', '3,2,3,1');
+    // ignore: unawaited_futures
+    app.container.read(appRouterProvider).push(const FlightJourneyRoute());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('JOUER · REPHIDIM'));
+    await _frames(tester);
+
+    expect(find.byType(VerseFlightScreen), findsOneWidget);
+    expect(find.text('Rephidim'), findsOneWidget);
+    expect(find.text('Étape 5 sur 12'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Terminer'));
+    await _frames(tester, 30);
+    expect(find.byType(FlightJourneyScreen), findsOneWidget);
+  });
+
+  testWidgets('« Mes promesses » lists the verses of the stages won', (
+    tester,
+  ) async {
+    final app = await pumpApp(tester, token: 't');
+    // ignore: unawaited_futures
+    app.container.read(appRouterProvider).push(const FlightJourneyRoute());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Mes promesses'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Franchis une étape pour graver ta première promesse.'),
+      findsOneWidget,
+    );
+    await tester.tapAt(const Offset(20, 20));
+    await tester.pumpAndSettle();
+
+    await app.container.read(flightJourneyProvider.notifier).won(0, 3);
+    await app.container.read(flightJourneyProvider.notifier).won(1, 2);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Mes promesses'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('se souvint de son alliance'), findsOneWidget);
+    expect(find.text('Exode 2.24'), findsWidgets);
+    expect(find.text('Exode 12.51'), findsWidgets);
+    expect(find.textContaining('L’Éternel combattra'), findsNothing);
   });
 
   testWidgets('a stage not open yet is flown as a free flight', (tester) async {
@@ -234,13 +282,31 @@ void main() {
 
     await journey.won(0, 2);
     expect(app.container.read(flightJourneyProvider).current, 1);
-    expect(app.preferences.getString('flight_journey'), '2');
+    expect(app.preferences.getString('exodus_journey'), '2');
 
     // a worse score changes nothing, a better one is kept
     await journey.won(0, 1);
-    expect(app.preferences.getString('flight_journey'), '2');
+    expect(app.preferences.getString('exodus_journey'), '2');
     await journey.won(0, 3);
-    expect(app.preferences.getString('flight_journey'), '3');
+    expect(app.preferences.getString('exodus_journey'), '3');
+  });
+
+  testWidgets('an old journey is taken over, its hearts as stars', (
+    tester,
+  ) async {
+    final app = await pumpApp(
+      tester,
+      token: 't',
+      initialPreferences: const {'flight_journey': '3,1'},
+    );
+    final progress = app.container.read(flightJourneyProvider);
+    expect(progress.reached, 2);
+    expect(progress.heartsOf(1), 1);
+
+    await app.container.read(flightJourneyProvider.notifier).won(2, 2);
+    expect(app.preferences.getString('exodus_journey'), '3,1,2');
+    // the old key is no longer written
+    expect(app.preferences.getString('flight_journey'), '3,1');
   });
 
   testWidgets('the tile of the games tab tells the stage reached', (

@@ -2613,6 +2613,7 @@ class _Translations$games$el extends Translations$games$fr {
 		one: '${n} καρδιά',
 		other: '${n} καρδιές',
 	);
+	@override late final _Translations$games$exodus$el exodus = _Translations$games$exodus$el._(_root);
 }
 
 // Path: sheetImport
@@ -5124,6 +5125,206 @@ class _Translations$games$journey$el extends Translations$games$journey$fr {
 	@override String kept({required Object n, required Object total}) => '${n} από ${total}';
 }
 
+// Path: games.exodus
+class _Translations$games$exodus$el extends Translations$games$exodus$fr {
+	_Translations$games$exodus$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Πίστη';
+	@override String get supplies => 'Τρόφιμα';
+	@override String get unity => 'Ενότητα';
+	@override String gauge({required Object name, required Object n, required Object total}) => '${name}, ${n} από ${total}';
+	@override String get promiseTitle => 'Η υπόσχεση του σταθμού';
+	@override String get promiseKeep => 'Κράτησέ την: θα τη χρειαστείς.';
+	@override String get next => 'Συνέχεια';
+	@override String get skipStory => 'Παράλειψη αφήγησης';
+	@override String get trialStart => 'Ξεκίνα τη δοκιμασία';
+	@override String get trialPassed => 'Η δοκιμασία πέτυχε!';
+	@override String get trialFair => 'Η δοκιμασία πέρασε';
+	@override String get trialFailed => 'Η δοκιμασία απέτυχε';
+	@override String get trialSkipped => 'Η δοκιμασία παραλείφθηκε για σένα.';
+	@override String get falterTitle => 'Ο λαός κλονίζεται';
+	@override String get falterText => 'Απάγγειλε την υπόσχεση για να ξανασηκώσεις τον λαό.';
+	@override late final _Translations$games$exodus$fallen$el fallen = _Translations$games$exodus$fallen$el._(_root);
+	@override String get invoke => 'Απάγγειλε την υπόσχεση';
+	@override String get invokeDone => 'Η υπόσχεση ξανασηκώνει τον λαό!';
+	@override String get lostTitle => 'Ο λαός αποθαρρύνθηκε';
+	@override String get lostText => 'Ξεκίνα τον σταθμό από την αρχή: η υπόσχεση σε περιμένει.';
+	@override String get retry => 'Ξεκίνα ξανά τον σταθμό';
+	@override String get engraveTitle => 'Χάραξε την υπόσχεση';
+	@override String get engraveHint => 'Άγγιξε τις λέξεις που λείπουν, με τη σειρά.';
+	@override String get engraveFlawless => 'Χαράχτηκε χωρίς λάθος!';
+	@override String mistakes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
+		one: '${n} λάθος',
+		other: '${n} λάθη',
+	);
+	@override String stars({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
+		one: '${n} αστέρι από 3',
+		other: '${n} αστέρια από 3',
+	);
+	@override String seconds({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
+		one: '${n} δευτερόλεπτο',
+		other: '${n} δευτερόλεπτα',
+	);
+	@override String get promises => 'Οι υποσχέσεις μου';
+	@override String get promisesEmpty => 'Πέρασε έναν σταθμό για να χαράξεις την πρώτη σου υπόσχεση.';
+	@override String get bricksHint => 'Άγγιξε την οθόνη για να ρίξεις το τούβλο ακριβώς πάνω από τη στοίβα.';
+	@override String get marchHint => 'Άγγιξε πάνω ή κάτω από σένα για να αλλάξεις σειρά. Απόφυγε τους βράχους, μάζεψε τις οικογένειες.';
+	@override String get springsHint => 'Άγγιξε τα κανάλια για να τα γυρίσεις και φέρε το νερό των πηγών ως τους φοίνικες.';
+	@override List<String> get trials => [
+		'Τα τούβλα',
+		'Ο στύλος της φωτιάς',
+		'Ανάμεσα στα νερά',
+		'Οι δώδεκα πηγές',
+	];
+	@override List<List<String>> get story => [
+		[
+			'Στην Αίγυπτο, ο Φαραώ έκανε τον λαό σου δούλους: τούβλα, λάσπη και ξύλο.',
+			'Ο Μωυσής και ο Ααρών του ζητούν να αφήσει τον Ισραήλ να φύγει. Ο Φαραώ αρνείται.',
+			'Χειρότερα: δεν δίνει πια άχυρο, αλλά ζητά τόσα τούβλα όσα και πριν.',
+		],
+		[
+			'Δέκα πληγές χτύπησαν την Αίγυπτο. Απόψε είναι η τελευταία νύχτα.',
+			'Κάθε οικογένεια τρώει το αρνί του Πάσχα, έτοιμη να φύγει, με το ραβδί στο χέρι.',
+			'Το πρωί, ο Φαραώ υποχωρεί: ο Ισραήλ φεύγει από την Αίγυπτο.',
+		],
+		[
+			'Ο Φαραώ μετάνιωσε που άφησε τον Ισραήλ να φύγει: τα άρματά του σας καταδιώκουν.',
+			'Μπροστά σας, η θάλασσα. Πίσω σας, ο στρατός της Αιγύπτου.',
+			'Ο Μωυσής απλώνει το χέρι, και ανατολικός άνεμος φυσά όλη τη νύχτα.',
+		],
+		[
+			'Τρεις μέρες στην έρημο Σουρ, χωρίς να βρείτε νερό.',
+			'Στη Μερρά, το νερό είναι πικρό: κανείς δεν μπορεί να το πιει.',
+			'Ο λαός γογγύζει κατά του Μωυσή: «Τι θέλομεν πίει;»',
+		],
+	];
+	@override List<List<String>> get questions => [
+		[
+			'Ο επιστάτης φωνάζει: λείπουν τούβλα. Τι κάνεις;',
+			'Ο γείτονάς σου δεν έβγαλε τα τούβλα του. Θα τον δείρουν.',
+		],
+		[
+			'Ο Μωυσής είπε να φάτε το Πάσχα βιαστικά, ντυμένοι για δρόμο. Ο αδελφός σου το βρίσκει άσκοπο.',
+			'Στον δρόμο, κάποιοι ξένοι ζητούν να φύγουν μαζί με τον Ισραήλ.',
+		],
+		[
+			'Ο λαός πανικοβάλλεται: «Επειδή δεν ήσαν μνήματα εν τη Αιγύπτω, διά τούτο έφερες ημάς να αποθάνωμεν εν τη ερήμω;» Κι εσύ;',
+			'Είστε στην άλλη όχθη. Τα νερά γύρισαν και σκέπασαν τα άρματα.',
+		],
+		[
+			'Η δίψα σού καίει τον λαιμό. Τι κάνεις;',
+			'Στο Ελείμ υπάρχουν δώδεκα πηγές και εβδομήντα φοίνικες. Το στρατόπεδο στήνεται.',
+		],
+	];
+	@override List<List<List<String>>> get choices => [
+		[
+			[
+				'Να κράξεις στον Θεό μαζί με τους δικούς σου',
+				'Να μαζέψεις κρυφά καλαμιές',
+				'Να κατηγορήσεις τον Μωυσή και τον Ααρών',
+			],
+			[
+				'Να του δώσεις μερικά από τα τούβλα σου',
+				'Να πεις ότι ο Θεός σάς ξέχασε',
+				'Να του θυμίσεις την υπόσχεση στον Αβραάμ',
+			],
+		],
+		[
+			[
+				'Να κάνεις ακριβώς ό,τι είπε ο Θεός',
+				'Να γεμίσετε πρώτα τα σακιά σας',
+				'Να κοροϊδέψεις αυτές τις οδηγίες',
+			],
+			[
+				'Να τους δεχτείς στο στρατόπεδο',
+				'Να τους δώσεις τα τρόφιμα του δρόμου',
+				'Να προσευχηθείς γι\' αυτούς και να τους πας στον Μωυσή',
+			],
+		],
+		[
+			[
+				'Να φωνάξεις μαζί τους κατά του Μωυσή',
+				'Να σωπάσεις και να περιμένεις τον Κύριο',
+				'Να ηρεμήσεις την οικογένειά σου και να την κρατήσεις κοντά σου',
+			],
+			[
+				'Να ψάλεις με τον Μωυσή και τη Μαριάμ',
+				'Να μαζέψεις ό,τι άφησε η Αίγυπτος στην ακτή',
+				'Να φοβάσαι ήδη τη συνέχεια του ταξιδιού',
+			],
+		],
+		[
+			[
+				'Να γογγύσεις μαζί με τους άλλους',
+				'Να κράξεις στον Κύριο, όπως ο Μωυσής',
+				'Να κρατήσεις το ασκί σου για σένα',
+			],
+			[
+				'Να ποτίσεις πρώτα τους πιο αδύναμους',
+				'Να ευχαριστήσεις τον Κύριο που θεραπεύει',
+				'Να σπαταλήσεις το νερό: φτάνει για όλους',
+			],
+		],
+	];
+	@override List<List<List<String>>> get outcomes => [
+		[
+			[
+				'Προσεύχεστε ως αργά τη νύχτα. Λιγότερη ξεκούραση, αλλά ο Θεός ακούει.',
+				'Βγάζεις τον αριθμό σου, αλλά ο καθένας σκέφτεται μόνο τον εαυτό του.',
+				'Όπως οι επιστάτες του Ισραήλ, τα βάζεις με τον Μωυσή. Ο λαός διχάζεται.',
+			],
+			[
+				'Εξαντλείσαι, αλλά ο γείτονάς σου γλιτώνει. Ο λαός μένει ενωμένος.',
+				'Η απογοήτευση σε κυριεύει. Όμως ο Θεός θυμάται τη διαθήκη του.',
+				'Σηκώνετε το κεφάλι: ο Θεός υποσχέθηκε μια χώρα στους πατέρες σας.',
+			],
+		],
+		[
+			[
+				'Η οικογένειά σου είναι έτοιμη, με το ραβδί στο χέρι, όπως πρόσταξε ο Θεός.',
+				'Τα σακιά γέμισαν, αλλά έβαλες τα πράγματά σου πριν από τον λόγο του Θεού.',
+				'Η κοροϊδία σου σπέρνει αμφιβολία στην οικογένεια.',
+			],
+			[
+				'Πολύς ανάμικτος λαός ανεβαίνει μαζί με τον Ισραήλ. Το στρατόπεδο μεγαλώνει.',
+				'Τρώνε και χορταίνουν, αλλά ο δρόμος είναι μακρύς και τα αποθέματά σου λιγοστεύουν.',
+				'Ο Μωυσής τούς δέχεται. Μοιράζεσαι λίγα, και η πίστη σου μεγαλώνει.',
+			],
+		],
+		[
+			[
+				'Ο φόβος υπερισχύει. Ξεχνάς όλα όσα έχει ήδη κάνει ο Θεός.',
+				'Κρατάς την ψυχραιμία σου, αλλά κάποιοι γύρω σου σε θεωρούν αφελή.',
+				'Οι δικοί σου σφίγγονται πάνω σου. Περιμένετε μαζί.',
+			],
+			[
+				'Το άσμα υψώνεται: «Ο Κύριος είναι ισχύς μου και άσμα μου».',
+				'Γεμίζεις τα σακιά σου ενώ οι άλλοι υμνούν τον Θεό. Σε κατηγορούν.',
+				'Μόλις είδες τη θάλασσα να ανοίγει, και ήδη αμφιβάλλεις.',
+			],
+		],
+		[
+			[
+				'Οι γογγυσμοί φουντώνουν και το στρατόπεδο ξεσηκώνεται κατά του Μωυσή.',
+				'Ο Κύριος δείχνει στον Μωυσή ένα ξύλο: ριγμένο στο νερό, το κάνει γλυκό.',
+				'Το ασκί σου είναι ακόμη γεμάτο, αλλά η εμπιστοσύνη σου έκλεισε.',
+			],
+			[
+				'Οι γέροντες και τα παιδιά πίνουν πρώτοι. Το στρατόπεδο βρίσκει ξανά την ειρήνη.',
+				'Θυμάσαι τον λόγο του: «Εγώ είμαι ο Κύριος ο ιατρεύων σε».',
+				'Σήμερα το νερό δεν λείπει, αλλά τα ασκιά του δρόμου είναι άδεια.',
+			],
+		],
+	];
+	@override String starCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
+		one: '${n} αστέρι',
+		other: '${n} αστέρια',
+	);
+}
+
 // Path: tour.spaces
 class _Translations$tour$spaces$el extends Translations$tour$spaces$fr {
 	_Translations$tour$spaces$el._(TranslationsEl root) : this._root = root, super.internal(root);
@@ -5814,6 +6015,18 @@ class _Translations$journey$steps$firstEncouragement$el extends Translations$jou
 	// Translations
 	@override String get title => 'Ενθαρρυντής';
 	@override String get text => 'Στείλε έναν λόγο ενθάρρυνσης σε έναν μαθητή.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$el extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Η πίστη του λαού στερεύει.';
+	@override String get supplies => 'Οι προμήθειες τελείωσαν.';
+	@override String get unity => 'Ο λαός διχάζεται.';
 }
 
 // Path: tour.steps.homeDay
@@ -9426,6 +9639,113 @@ extension on TranslationsEl {
 			'games.journey.done' => ({required Object place}) => '${place}, στάδιο ολοκληρωμένο',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} από ${total}',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} καρδιά', other: '${n} καρδιές', ), 
+			'games.exodus.faith' => 'Πίστη',
+			'games.exodus.supplies' => 'Τρόφιμα',
+			'games.exodus.unity' => 'Ενότητα',
+			'games.exodus.gauge' => ({required Object name, required Object n, required Object total}) => '${name}, ${n} από ${total}',
+			'games.exodus.promiseTitle' => 'Η υπόσχεση του σταθμού',
+			'games.exodus.promiseKeep' => 'Κράτησέ την: θα τη χρειαστείς.',
+			'games.exodus.next' => 'Συνέχεια',
+			'games.exodus.skipStory' => 'Παράλειψη αφήγησης',
+			'games.exodus.trialStart' => 'Ξεκίνα τη δοκιμασία',
+			'games.exodus.trialPassed' => 'Η δοκιμασία πέτυχε!',
+			'games.exodus.trialFair' => 'Η δοκιμασία πέρασε',
+			'games.exodus.trialFailed' => 'Η δοκιμασία απέτυχε',
+			'games.exodus.trialSkipped' => 'Η δοκιμασία παραλείφθηκε για σένα.',
+			'games.exodus.falterTitle' => 'Ο λαός κλονίζεται',
+			'games.exodus.falterText' => 'Απάγγειλε την υπόσχεση για να ξανασηκώσεις τον λαό.',
+			'games.exodus.fallen.faith' => 'Η πίστη του λαού στερεύει.',
+			'games.exodus.fallen.supplies' => 'Οι προμήθειες τελείωσαν.',
+			'games.exodus.fallen.unity' => 'Ο λαός διχάζεται.',
+			'games.exodus.invoke' => 'Απάγγειλε την υπόσχεση',
+			'games.exodus.invokeDone' => 'Η υπόσχεση ξανασηκώνει τον λαό!',
+			'games.exodus.lostTitle' => 'Ο λαός αποθαρρύνθηκε',
+			'games.exodus.lostText' => 'Ξεκίνα τον σταθμό από την αρχή: η υπόσχεση σε περιμένει.',
+			'games.exodus.retry' => 'Ξεκίνα ξανά τον σταθμό',
+			'games.exodus.engraveTitle' => 'Χάραξε την υπόσχεση',
+			'games.exodus.engraveHint' => 'Άγγιξε τις λέξεις που λείπουν, με τη σειρά.',
+			'games.exodus.engraveFlawless' => 'Χαράχτηκε χωρίς λάθος!',
+			'games.exodus.mistakes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} λάθος', other: '${n} λάθη', ), 
+			'games.exodus.stars' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} αστέρι από 3', other: '${n} αστέρια από 3', ), 
+			'games.exodus.seconds' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} δευτερόλεπτο', other: '${n} δευτερόλεπτα', ), 
+			'games.exodus.promises' => 'Οι υποσχέσεις μου',
+			'games.exodus.promisesEmpty' => 'Πέρασε έναν σταθμό για να χαράξεις την πρώτη σου υπόσχεση.',
+			'games.exodus.bricksHint' => 'Άγγιξε την οθόνη για να ρίξεις το τούβλο ακριβώς πάνω από τη στοίβα.',
+			'games.exodus.marchHint' => 'Άγγιξε πάνω ή κάτω από σένα για να αλλάξεις σειρά. Απόφυγε τους βράχους, μάζεψε τις οικογένειες.',
+			'games.exodus.springsHint' => 'Άγγιξε τα κανάλια για να τα γυρίσεις και φέρε το νερό των πηγών ως τους φοίνικες.',
+			'games.exodus.trials.0' => 'Τα τούβλα',
+			'games.exodus.trials.1' => 'Ο στύλος της φωτιάς',
+			'games.exodus.trials.2' => 'Ανάμεσα στα νερά',
+			'games.exodus.trials.3' => 'Οι δώδεκα πηγές',
+			'games.exodus.story.0.0' => 'Στην Αίγυπτο, ο Φαραώ έκανε τον λαό σου δούλους: τούβλα, λάσπη και ξύλο.',
+			'games.exodus.story.0.1' => 'Ο Μωυσής και ο Ααρών του ζητούν να αφήσει τον Ισραήλ να φύγει. Ο Φαραώ αρνείται.',
+			'games.exodus.story.0.2' => 'Χειρότερα: δεν δίνει πια άχυρο, αλλά ζητά τόσα τούβλα όσα και πριν.',
+			'games.exodus.story.1.0' => 'Δέκα πληγές χτύπησαν την Αίγυπτο. Απόψε είναι η τελευταία νύχτα.',
+			'games.exodus.story.1.1' => 'Κάθε οικογένεια τρώει το αρνί του Πάσχα, έτοιμη να φύγει, με το ραβδί στο χέρι.',
+			'games.exodus.story.1.2' => 'Το πρωί, ο Φαραώ υποχωρεί: ο Ισραήλ φεύγει από την Αίγυπτο.',
+			'games.exodus.story.2.0' => 'Ο Φαραώ μετάνιωσε που άφησε τον Ισραήλ να φύγει: τα άρματά του σας καταδιώκουν.',
+			'games.exodus.story.2.1' => 'Μπροστά σας, η θάλασσα. Πίσω σας, ο στρατός της Αιγύπτου.',
+			'games.exodus.story.2.2' => 'Ο Μωυσής απλώνει το χέρι, και ανατολικός άνεμος φυσά όλη τη νύχτα.',
+			'games.exodus.story.3.0' => 'Τρεις μέρες στην έρημο Σουρ, χωρίς να βρείτε νερό.',
+			'games.exodus.story.3.1' => 'Στη Μερρά, το νερό είναι πικρό: κανείς δεν μπορεί να το πιει.',
+			'games.exodus.story.3.2' => 'Ο λαός γογγύζει κατά του Μωυσή: «Τι θέλομεν πίει;»',
+			'games.exodus.questions.0.0' => 'Ο επιστάτης φωνάζει: λείπουν τούβλα. Τι κάνεις;',
+			'games.exodus.questions.0.1' => 'Ο γείτονάς σου δεν έβγαλε τα τούβλα του. Θα τον δείρουν.',
+			'games.exodus.questions.1.0' => 'Ο Μωυσής είπε να φάτε το Πάσχα βιαστικά, ντυμένοι για δρόμο. Ο αδελφός σου το βρίσκει άσκοπο.',
+			'games.exodus.questions.1.1' => 'Στον δρόμο, κάποιοι ξένοι ζητούν να φύγουν μαζί με τον Ισραήλ.',
+			'games.exodus.questions.2.0' => 'Ο λαός πανικοβάλλεται: «Επειδή δεν ήσαν μνήματα εν τη Αιγύπτω, διά τούτο έφερες ημάς να αποθάνωμεν εν τη ερήμω;» Κι εσύ;',
+			'games.exodus.questions.2.1' => 'Είστε στην άλλη όχθη. Τα νερά γύρισαν και σκέπασαν τα άρματα.',
+			'games.exodus.questions.3.0' => 'Η δίψα σού καίει τον λαιμό. Τι κάνεις;',
+			'games.exodus.questions.3.1' => 'Στο Ελείμ υπάρχουν δώδεκα πηγές και εβδομήντα φοίνικες. Το στρατόπεδο στήνεται.',
+			'games.exodus.choices.0.0.0' => 'Να κράξεις στον Θεό μαζί με τους δικούς σου',
+			'games.exodus.choices.0.0.1' => 'Να μαζέψεις κρυφά καλαμιές',
+			'games.exodus.choices.0.0.2' => 'Να κατηγορήσεις τον Μωυσή και τον Ααρών',
+			'games.exodus.choices.0.1.0' => 'Να του δώσεις μερικά από τα τούβλα σου',
+			'games.exodus.choices.0.1.1' => 'Να πεις ότι ο Θεός σάς ξέχασε',
+			'games.exodus.choices.0.1.2' => 'Να του θυμίσεις την υπόσχεση στον Αβραάμ',
+			'games.exodus.choices.1.0.0' => 'Να κάνεις ακριβώς ό,τι είπε ο Θεός',
+			'games.exodus.choices.1.0.1' => 'Να γεμίσετε πρώτα τα σακιά σας',
+			'games.exodus.choices.1.0.2' => 'Να κοροϊδέψεις αυτές τις οδηγίες',
+			'games.exodus.choices.1.1.0' => 'Να τους δεχτείς στο στρατόπεδο',
+			'games.exodus.choices.1.1.1' => 'Να τους δώσεις τα τρόφιμα του δρόμου',
+			'games.exodus.choices.1.1.2' => 'Να προσευχηθείς γι\' αυτούς και να τους πας στον Μωυσή',
+			'games.exodus.choices.2.0.0' => 'Να φωνάξεις μαζί τους κατά του Μωυσή',
+			'games.exodus.choices.2.0.1' => 'Να σωπάσεις και να περιμένεις τον Κύριο',
+			'games.exodus.choices.2.0.2' => 'Να ηρεμήσεις την οικογένειά σου και να την κρατήσεις κοντά σου',
+			'games.exodus.choices.2.1.0' => 'Να ψάλεις με τον Μωυσή και τη Μαριάμ',
+			'games.exodus.choices.2.1.1' => 'Να μαζέψεις ό,τι άφησε η Αίγυπτος στην ακτή',
+			'games.exodus.choices.2.1.2' => 'Να φοβάσαι ήδη τη συνέχεια του ταξιδιού',
+			'games.exodus.choices.3.0.0' => 'Να γογγύσεις μαζί με τους άλλους',
+			'games.exodus.choices.3.0.1' => 'Να κράξεις στον Κύριο, όπως ο Μωυσής',
+			'games.exodus.choices.3.0.2' => 'Να κρατήσεις το ασκί σου για σένα',
+			'games.exodus.choices.3.1.0' => 'Να ποτίσεις πρώτα τους πιο αδύναμους',
+			'games.exodus.choices.3.1.1' => 'Να ευχαριστήσεις τον Κύριο που θεραπεύει',
+			'games.exodus.choices.3.1.2' => 'Να σπαταλήσεις το νερό: φτάνει για όλους',
+			'games.exodus.outcomes.0.0.0' => 'Προσεύχεστε ως αργά τη νύχτα. Λιγότερη ξεκούραση, αλλά ο Θεός ακούει.',
+			'games.exodus.outcomes.0.0.1' => 'Βγάζεις τον αριθμό σου, αλλά ο καθένας σκέφτεται μόνο τον εαυτό του.',
+			'games.exodus.outcomes.0.0.2' => 'Όπως οι επιστάτες του Ισραήλ, τα βάζεις με τον Μωυσή. Ο λαός διχάζεται.',
+			'games.exodus.outcomes.0.1.0' => 'Εξαντλείσαι, αλλά ο γείτονάς σου γλιτώνει. Ο λαός μένει ενωμένος.',
+			'games.exodus.outcomes.0.1.1' => 'Η απογοήτευση σε κυριεύει. Όμως ο Θεός θυμάται τη διαθήκη του.',
+			'games.exodus.outcomes.0.1.2' => 'Σηκώνετε το κεφάλι: ο Θεός υποσχέθηκε μια χώρα στους πατέρες σας.',
+			'games.exodus.outcomes.1.0.0' => 'Η οικογένειά σου είναι έτοιμη, με το ραβδί στο χέρι, όπως πρόσταξε ο Θεός.',
+			'games.exodus.outcomes.1.0.1' => 'Τα σακιά γέμισαν, αλλά έβαλες τα πράγματά σου πριν από τον λόγο του Θεού.',
+			'games.exodus.outcomes.1.0.2' => 'Η κοροϊδία σου σπέρνει αμφιβολία στην οικογένεια.',
+			'games.exodus.outcomes.1.1.0' => 'Πολύς ανάμικτος λαός ανεβαίνει μαζί με τον Ισραήλ. Το στρατόπεδο μεγαλώνει.',
+			'games.exodus.outcomes.1.1.1' => 'Τρώνε και χορταίνουν, αλλά ο δρόμος είναι μακρύς και τα αποθέματά σου λιγοστεύουν.',
+			'games.exodus.outcomes.1.1.2' => 'Ο Μωυσής τούς δέχεται. Μοιράζεσαι λίγα, και η πίστη σου μεγαλώνει.',
+			'games.exodus.outcomes.2.0.0' => 'Ο φόβος υπερισχύει. Ξεχνάς όλα όσα έχει ήδη κάνει ο Θεός.',
+			'games.exodus.outcomes.2.0.1' => 'Κρατάς την ψυχραιμία σου, αλλά κάποιοι γύρω σου σε θεωρούν αφελή.',
+			'games.exodus.outcomes.2.0.2' => 'Οι δικοί σου σφίγγονται πάνω σου. Περιμένετε μαζί.',
+			'games.exodus.outcomes.2.1.0' => 'Το άσμα υψώνεται: «Ο Κύριος είναι ισχύς μου και άσμα μου».',
+			'games.exodus.outcomes.2.1.1' => 'Γεμίζεις τα σακιά σου ενώ οι άλλοι υμνούν τον Θεό. Σε κατηγορούν.',
+			'games.exodus.outcomes.2.1.2' => 'Μόλις είδες τη θάλασσα να ανοίγει, και ήδη αμφιβάλλεις.',
+			'games.exodus.outcomes.3.0.0' => 'Οι γογγυσμοί φουντώνουν και το στρατόπεδο ξεσηκώνεται κατά του Μωυσή.',
+			'games.exodus.outcomes.3.0.1' => 'Ο Κύριος δείχνει στον Μωυσή ένα ξύλο: ριγμένο στο νερό, το κάνει γλυκό.',
+			'games.exodus.outcomes.3.0.2' => 'Το ασκί σου είναι ακόμη γεμάτο, αλλά η εμπιστοσύνη σου έκλεισε.',
+			'games.exodus.outcomes.3.1.0' => 'Οι γέροντες και τα παιδιά πίνουν πρώτοι. Το στρατόπεδο βρίσκει ξανά την ειρήνη.',
+			'games.exodus.outcomes.3.1.1' => 'Θυμάσαι τον λόγο του: «Εγώ είμαι ο Κύριος ο ιατρεύων σε».',
+			'games.exodus.outcomes.3.1.2' => 'Σήμερα το νερό δεν λείπει, αλλά τα ασκιά του δρόμου είναι άδεια.',
+			'games.exodus.starCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} αστέρι', other: '${n} αστέρια', ), 
 			'sheetImport.title' => 'Εισαγωγή από Excel',
 			'sheetImport.intro' => 'Συμπλήρωσε μονομιάς τις περασμένες ημέρες σου: ένα αρχείο Excel, μία γραμμή ανά ημέρα. Μια ημέρα που έχει ήδη αναφορά δεν αντικαθίσταται ποτέ.',
 			'sheetImport.dateColumn' => 'Ημερομηνία',

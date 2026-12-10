@@ -49,6 +49,7 @@ import '../features/finances/presentation/finance_export_screen.dart';
 import '../features/finances/presentation/finance_report_screen.dart';
 import '../features/finances/presentation/finance_wisdom_screen.dart';
 import '../features/finances/presentation/finances_screen.dart';
+import '../features/games/presentation/exodus/exodus_screen.dart';
 import '../features/games/presentation/flight_journey_screen.dart';
 import '../features/games/presentation/games_screen.dart';
 import '../features/games/presentation/leaderboard_screen.dart';
@@ -207,6 +208,12 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       path: '/games/verse-flight',
       page: VerseFlightRoute.page,
+      guards: [authGuard],
+      fullscreenDialog: true,
+    ),
+    AutoRoute(
+      path: '/games/exodus',
+      page: ExodusRoute.page,
       guards: [authGuard],
       fullscreenDialog: true,
     ),

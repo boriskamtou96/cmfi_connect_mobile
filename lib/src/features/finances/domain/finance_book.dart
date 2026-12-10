@@ -1,5 +1,22 @@
+import 'dart:math';
+
 import 'finance.dart';
 import 'month_plan.dart';
+
+final _random = Random.secure();
+
+/// A new id for a creation made on the phone (a uuid v4): sent with it each
+/// time it is tried, so the server gives back what it already made when an
+/// answer was lost, instead of making it twice.
+String newFinanceClientId() {
+  final bytes = [for (var i = 0; i < 16; i++) _random.nextInt(256)];
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  final hex = [for (final b in bytes) b.toRadixString(16).padLeft(2, '0')];
+  return '${hex.sublist(0, 4).join()}-${hex.sublist(4, 6).join()}-'
+      '${hex.sublist(6, 8).join()}-${hex.sublist(8, 10).join()}-'
+      '${hex.sublist(10).join()}';
+}
 
 /// Mes finances as the phone knows it: the last copies the server gave
 /// (the profile, the months read, the debts), with the changes made since
@@ -673,10 +690,15 @@ Debt _settled(Debt debt) {
 /// the server takes it; the ids below 0 are those of things made on the
 /// phone, replaced by the server's once it gave them ([withIds]).
 sealed class FinanceChange {
-  const FinanceChange({required this.at});
+  const FinanceChange({required this.at, this.clientId});
 
   /// When it was made: "this month" for a share that changes.
   final DateTime at;
+
+  /// For a creation (an entry, an envelope, a debt, a repayment): the id
+  /// the phone chose for it ([newFinanceClientId]), sent each time it is
+  /// tried. Null for a change queued by an older version.
+  final String? clientId;
 
   String get type;
 
@@ -685,12 +707,14 @@ sealed class FinanceChange {
   Map<String, Object?> toJson() => {
     'type': type,
     'at': at.toIso8601String(),
+    'client_id': ?clientId,
     ..._fields,
   };
 
   /// Null for a change this version doesn't know (written by a later one).
   static FinanceChange? fromJson(Map<String, dynamic> json) {
     final at = DateTime.parse(json['at'] as String);
+    final clientId = json['client_id'] as String?;
     Map<String, dynamic> map(String key) => json[key] as Map<String, dynamic>;
     return switch (json['type']) {
       'commit' => CommitProfile(
@@ -707,6 +731,7 @@ sealed class FinanceChange {
       ),
       'addEntry' => AddEntry(
         at: at,
+        clientId: clientId,
         entry: FinanceEntry.fromJson(map('entry')),
       ),
       'editEntry' => EditEntry(
@@ -722,6 +747,7 @@ sealed class FinanceChange {
       ),
       'addEnvelope' => AddEnvelope(
         at: at,
+        clientId: clientId,
         envelope: FinanceEnvelope.fromJson(map('envelope')),
       ),
       'saveEnvelope' => SaveEnvelope(
@@ -731,12 +757,14 @@ sealed class FinanceChange {
       'removeEnvelope' => RemoveEnvelope(at: at, id: json['id'] as int),
       'saveDebt' => SaveDebt(
         at: at,
+        clientId: clientId,
         debt: Debt.fromJson(map('debt')),
         added: json['added'] as bool,
       ),
       'removeDebt' => RemoveDebt(at: at, id: json['id'] as int),
       'payDebt' => PayDebt(
         at: at,
+        clientId: clientId,
         debtId: json['debt_id'] as int,
         paymentId: json['payment_id'] as int,
         amount: json['amount'] as int,
@@ -823,7 +851,7 @@ class SaveProfile extends FinanceChange {
 }
 
 class AddEntry extends FinanceChange {
-  const AddEntry({required super.at, required this.entry});
+  const AddEntry({required super.at, required this.entry, super.clientId});
 
   final FinanceEntry entry;
 
@@ -842,6 +870,7 @@ class AddEntry extends FinanceChange {
   @override
   FinanceChange withIds(Map<int, int> ids) => AddEntry(
     at: at,
+    clientId: clientId,
     entry: entry.copyWith(
       id: _optionalId(ids, entry.id),
       envelopeId: _optionalId(ids, entry.envelopeId),
@@ -929,7 +958,11 @@ class SetPlanned extends FinanceChange {
 }
 
 class AddEnvelope extends FinanceChange {
-  const AddEnvelope({required super.at, required this.envelope});
+  const AddEnvelope({
+    required super.at,
+    required this.envelope,
+    super.clientId,
+  });
 
   final FinanceEnvelope envelope;
 
@@ -948,6 +981,7 @@ class AddEnvelope extends FinanceChange {
   @override
   FinanceChange withIds(Map<int, int> ids) => AddEnvelope(
     at: at,
+    clientId: clientId,
     envelope: envelope.copyWith(id: _id(ids, envelope.id)),
   );
 }
@@ -994,7 +1028,12 @@ class RemoveEnvelope extends FinanceChange {
 
 /// A debt [added] (its id one of the phone's) or changed.
 class SaveDebt extends FinanceChange {
-  const SaveDebt({required super.at, required this.debt, required this.added});
+  const SaveDebt({
+    required super.at,
+    required this.debt,
+    required this.added,
+    super.clientId,
+  });
 
   final Debt debt;
   final bool added;
@@ -1014,6 +1053,7 @@ class SaveDebt extends FinanceChange {
   @override
   FinanceChange withIds(Map<int, int> ids) => SaveDebt(
     at: at,
+    clientId: clientId,
     debt: debt.copyWith(id: _optionalId(ids, debt.id)),
     added: added,
   );
@@ -1045,6 +1085,7 @@ class PayDebt extends FinanceChange {
     required this.paymentId,
     required this.amount,
     required this.paidOn,
+    super.clientId,
   });
 
   final int debtId;
@@ -1074,6 +1115,7 @@ class PayDebt extends FinanceChange {
   @override
   FinanceChange withIds(Map<int, int> ids) => PayDebt(
     at: at,
+    clientId: clientId,
     debtId: _id(ids, debtId),
     paymentId: _id(ids, paymentId),
     amount: amount,

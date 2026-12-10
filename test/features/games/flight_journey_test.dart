@@ -234,13 +234,31 @@ void main() {
 
     await journey.won(0, 2);
     expect(app.container.read(flightJourneyProvider).current, 1);
-    expect(app.preferences.getString('flight_journey'), '2');
+    expect(app.preferences.getString('exodus_journey'), '2');
 
     // a worse score changes nothing, a better one is kept
     await journey.won(0, 1);
-    expect(app.preferences.getString('flight_journey'), '2');
+    expect(app.preferences.getString('exodus_journey'), '2');
     await journey.won(0, 3);
-    expect(app.preferences.getString('flight_journey'), '3');
+    expect(app.preferences.getString('exodus_journey'), '3');
+  });
+
+  testWidgets('an old journey is taken over, its hearts as stars', (
+    tester,
+  ) async {
+    final app = await pumpApp(
+      tester,
+      token: 't',
+      initialPreferences: const {'flight_journey': '3,1'},
+    );
+    final progress = app.container.read(flightJourneyProvider);
+    expect(progress.reached, 2);
+    expect(progress.heartsOf(1), 1);
+
+    await app.container.read(flightJourneyProvider.notifier).won(2, 2);
+    expect(app.preferences.getString('exodus_journey'), '3,1,2');
+    // the old key is no longer written
+    expect(app.preferences.getString('flight_journey'), '3,1');
   });
 
   testWidgets('the tile of the games tab tells the stage reached', (

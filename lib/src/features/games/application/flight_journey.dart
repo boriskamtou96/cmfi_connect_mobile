@@ -41,23 +41,31 @@ Future<JourneyVerses> journeyVerses(Ref ref, String language) async {
   );
 }
 
-/// Where the player stands on « La conquête de Canaan »: kept on the phone
-/// (key `flight_journey`), at sign-out too, like the bookmark of the Bible.
-/// No points from the server: the journey is played to keep the Word.
+/// Where the player stands on « La conquête de Canaan »: the stars of each
+/// stage won (« L'Exode », 10/12/2026), kept on the phone (key
+/// `exodus_journey`), at sign-out too, like the bookmark of the Bible. The
+/// journey of before (`flight_journey`, the hearts kept) is taken over, its
+/// hearts as stars, and no longer written. No points from the server: the
+/// journey is played to keep the Word.
 @Riverpod(keepAlive: true)
 class FlightJourney extends _$FlightJourney {
-  static const _key = 'flight_journey';
+  static const _key = 'exodus_journey';
+  static const _before = 'flight_journey';
 
   @override
-  JourneyProgress build() => JourneyProgress.parse(
-    ref.watch(sharedPreferencesProvider).getString(_key),
-    length: canaanStages.length,
-  );
+  JourneyProgress build() {
+    final preferences = ref.watch(sharedPreferencesProvider);
+    return JourneyProgress.parse(
+      preferences.getString(_key) ?? preferences.getString(_before),
+      length: canaanStages.length,
+    );
+  }
 
-  /// [stage] won with [hearts] left: the next stage opens, the best score
-  /// of a stage played again stays.
-  Future<void> won(int stage, int hearts) async {
-    final after = state.won(stage, hearts);
+  /// [stage] won with [stars] (an episode) or the hearts left (a stage
+  /// still flown): the next stage opens, the best score of a stage played
+  /// again stays.
+  Future<void> won(int stage, int stars) async {
+    final after = state.won(stage, stars);
     if (identical(after, state)) {
       return;
     }

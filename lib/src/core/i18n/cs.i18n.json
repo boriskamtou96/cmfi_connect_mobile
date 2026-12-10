@@ -4259,7 +4259,12 @@
       "trialFailed": "Zkouška nevyšla",
       "trialSkipped": "Zkoušku jsme za tebe přeskočili.",
       "falterTitle": "Lid kolísá",
-      "falterText": "{gauge} dochází. Odříkej zaslíbení a pozvedni lid.",
+      "falterText": "Odříkej zaslíbení a pozvedni lid.",
+      "fallen": {
+        "faith": "Víra lidu dochází.",
+        "supplies": "Zásoby došly.",
+        "unity": "Lid se rozděluje."
+      },
       "invoke": "Odříkat zaslíbení",
       "invokeDone": "Zaslíbení pozvedá lid!",
       "lostTitle": "Lid ztratil odvahu",

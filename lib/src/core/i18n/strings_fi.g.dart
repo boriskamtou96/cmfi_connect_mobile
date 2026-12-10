@@ -5142,7 +5142,8 @@ class _Translations$games$exodus$fi extends Translations$games$exodus$fr {
 	@override String get trialFailed => 'Koetus epäonnistui';
 	@override String get trialSkipped => 'Koetus ohitettiin puolestasi.';
 	@override String get falterTitle => 'Kansa horjuu';
-	@override String falterText({required Object gauge}) => '${gauge} on loppumassa. Lausu lupaus nostaaksesi kansan.';
+	@override String get falterText => 'Lausu lupaus nostaaksesi kansan.';
+	@override late final _Translations$games$exodus$fallen$fi fallen = _Translations$games$exodus$fallen$fi._(_root);
 	@override String get invoke => 'Lausu lupaus';
 	@override String get invokeDone => 'Lupaus nostaa kansan!';
 	@override String get lostTitle => 'Kansa on lannistunut';
@@ -6010,6 +6011,18 @@ class _Translations$journey$steps$firstEncouragement$fi extends Translations$jou
 	// Translations
 	@override String get title => 'Rohkaisija';
 	@override String get text => 'Lähetä rohkaiseva sana opetuslapselle.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$fi extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Kansan usko on loppumassa.';
+	@override String get supplies => 'Ruokavarat ovat lopussa.';
+	@override String get unity => 'Kansa hajaantuu.';
 }
 
 // Path: tour.steps.homeDay
@@ -9632,7 +9645,10 @@ extension on TranslationsFi {
 			'games.exodus.trialFailed' => 'Koetus epäonnistui',
 			'games.exodus.trialSkipped' => 'Koetus ohitettiin puolestasi.',
 			'games.exodus.falterTitle' => 'Kansa horjuu',
-			'games.exodus.falterText' => ({required Object gauge}) => '${gauge} on loppumassa. Lausu lupaus nostaaksesi kansan.',
+			'games.exodus.falterText' => 'Lausu lupaus nostaaksesi kansan.',
+			'games.exodus.fallen.faith' => 'Kansan usko on loppumassa.',
+			'games.exodus.fallen.supplies' => 'Ruokavarat ovat lopussa.',
+			'games.exodus.fallen.unity' => 'Kansa hajaantuu.',
 			'games.exodus.invoke' => 'Lausu lupaus',
 			'games.exodus.invokeDone' => 'Lupaus nostaa kansan!',
 			'games.exodus.lostTitle' => 'Kansa on lannistunut',

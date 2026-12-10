@@ -4099,7 +4099,12 @@
       "trialFailed": "Sınav başarısız",
       "trialSkipped": "Bu sınav senin için geçildi.",
       "falterTitle": "Halk sarsılıyor",
-      "falterText": "{gauge} tükenmek üzere. Halkı ayağa kaldırmak için vaadi söyle.",
+      "falterText": "Halkı ayağa kaldırmak için vaadi söyle.",
+      "fallen": {
+        "faith": "Halkın imanı tükenmek üzere.",
+        "supplies": "Erzak tükendi.",
+        "unity": "Halk bölünüyor."
+      },
       "invoke": "Vaadi söyle",
       "invokeDone": "Vaat halkı ayağa kaldırıyor!",
       "lostTitle": "Halk cesaretini yitirdi",

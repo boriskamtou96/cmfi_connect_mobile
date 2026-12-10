@@ -3941,7 +3941,12 @@
       "trialFailed": "시험 실패",
       "trialSkipped": "이 시험은 건너뛰었어요.",
       "falterTitle": "백성이 흔들려요",
-      "falterText": "{gauge} 수치가 바닥났어요. 약속을 외워서 백성을 다시 일으켜요.",
+      "falterText": "약속을 외워서 백성을 다시 일으켜요.",
+      "fallen": {
+        "faith": "백성의 믿음이 바닥났어요.",
+        "supplies": "식량이 다 떨어졌어요.",
+        "unity": "백성이 흩어지고 있어요."
+      },
       "invoke": "약속 외우기",
       "invokeDone": "약속이 백성을 다시 일으켰어요!",
       "lostTitle": "백성이 낙심했어요",

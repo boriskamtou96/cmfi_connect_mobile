@@ -5467,7 +5467,8 @@ class _Translations$games$exodus$ru extends Translations$games$exodus$fr {
 	@override String get trialFailed => 'Испытание провалено';
 	@override String get trialSkipped => 'Испытание пропущено за тебя.';
 	@override String get falterTitle => 'Народ колеблется';
-	@override String falterText({required Object gauge}) => '${gauge} на исходе. Произнеси обетование, чтобы поднять народ.';
+	@override String get falterText => 'Произнеси обетование, чтобы поднять народ.';
+	@override late final _Translations$games$exodus$fallen$ru fallen = _Translations$games$exodus$fallen$ru._(_root);
 	@override String get invoke => 'Произнести обетование';
 	@override String get invokeDone => 'Обетование поднимает народ!';
 	@override String get lostTitle => 'Народ пал духом';
@@ -6355,6 +6356,18 @@ class _Translations$journey$steps$firstEncouragement$ru extends Translations$jou
 	// Translations
 	@override String get title => 'Ободряющий';
 	@override String get text => 'Отправить ученику слово ободрения.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$ru extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Вера народа на исходе.';
+	@override String get supplies => 'Припасы кончились.';
+	@override String get unity => 'Народ разделился.';
 }
 
 // Path: tour.steps.homeDay
@@ -9978,7 +9991,10 @@ extension on TranslationsRu {
 			'games.exodus.trialFailed' => 'Испытание провалено',
 			'games.exodus.trialSkipped' => 'Испытание пропущено за тебя.',
 			'games.exodus.falterTitle' => 'Народ колеблется',
-			'games.exodus.falterText' => ({required Object gauge}) => '${gauge} на исходе. Произнеси обетование, чтобы поднять народ.',
+			'games.exodus.falterText' => 'Произнеси обетование, чтобы поднять народ.',
+			'games.exodus.fallen.faith' => 'Вера народа на исходе.',
+			'games.exodus.fallen.supplies' => 'Припасы кончились.',
+			'games.exodus.fallen.unity' => 'Народ разделился.',
 			'games.exodus.invoke' => 'Произнести обетование',
 			'games.exodus.invokeDone' => 'Обетование поднимает народ!',
 			'games.exodus.lostTitle' => 'Народ пал духом',

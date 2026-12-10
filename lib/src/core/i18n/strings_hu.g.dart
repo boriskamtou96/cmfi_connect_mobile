@@ -5144,7 +5144,8 @@ class _Translations$games$exodus$hu extends Translations$games$exodus$fr {
 	@override String get trialFailed => 'Sikertelen próba';
 	@override String get trialSkipped => 'A próbát átugrottuk helyetted.';
 	@override String get falterTitle => 'A nép inog';
-	@override String falterText({required Object gauge}) => 'Elfogyóban: ${gauge}. Mondd el az ígéretet, hogy talpra állítsd a népet.';
+	@override String get falterText => 'Mondd el az ígéretet, hogy talpra állítsd a népet.';
+	@override late final _Translations$games$exodus$fallen$hu fallen = _Translations$games$exodus$fallen$hu._(_root);
 	@override String get invoke => 'Ígéret elmondása';
 	@override String get invokeDone => 'Az ígéret talpra állítja a népet!';
 	@override String get lostTitle => 'A nép elcsüggedt';
@@ -6012,6 +6013,18 @@ class _Translations$journey$steps$firstEncouragement$hu extends Translations$jou
 	// Translations
 	@override String get title => 'Buzdító';
 	@override String get text => 'Küldj egy buzdító szót egy tanítványnak.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$hu extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'A nép hite elfogyóban.';
+	@override String get supplies => 'Elfogyott az élelem.';
+	@override String get unity => 'A nép széthúz.';
 }
 
 // Path: tour.steps.homeDay
@@ -9636,7 +9649,10 @@ extension on TranslationsHu {
 			'games.exodus.trialFailed' => 'Sikertelen próba',
 			'games.exodus.trialSkipped' => 'A próbát átugrottuk helyetted.',
 			'games.exodus.falterTitle' => 'A nép inog',
-			'games.exodus.falterText' => ({required Object gauge}) => 'Elfogyóban: ${gauge}. Mondd el az ígéretet, hogy talpra állítsd a népet.',
+			'games.exodus.falterText' => 'Mondd el az ígéretet, hogy talpra állítsd a népet.',
+			'games.exodus.fallen.faith' => 'A nép hite elfogyóban.',
+			'games.exodus.fallen.supplies' => 'Elfogyott az élelem.',
+			'games.exodus.fallen.unity' => 'A nép széthúz.',
 			'games.exodus.invoke' => 'Ígéret elmondása',
 			'games.exodus.invokeDone' => 'Az ígéret talpra állítja a népet!',
 			'games.exodus.lostTitle' => 'A nép elcsüggedt',

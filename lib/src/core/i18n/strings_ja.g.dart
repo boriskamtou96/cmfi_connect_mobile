@@ -4985,7 +4985,8 @@ class _Translations$games$exodus$ja extends Translations$games$exodus$fr {
 	@override String get trialFailed => '試練に失敗';
 	@override String get trialSkipped => 'この試練はスキップされた。';
 	@override String get falterTitle => '民がくじけそうだ';
-	@override String falterText({required Object gauge}) => '${gauge}が尽きかけている。約束を唱えて民を立ち上がらせよう。';
+	@override String get falterText => '約束を唱えて民を立ち上がらせよう。';
+	@override late final _Translations$games$exodus$fallen$ja fallen = _Translations$games$exodus$fallen$ja._(_root);
 	@override String get invoke => '約束を唱える';
 	@override String get invokeDone => '約束が民を立ち上がらせた！';
 	@override String get lostTitle => '民は気落ちしてしまった';
@@ -5843,6 +5844,18 @@ class _Translations$journey$steps$firstEncouragement$ja extends Translations$jou
 	// Translations
 	@override String get title => '励ます人';
 	@override String get text => '弟子に励ましの言葉を送る。';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$ja extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => '民の信仰が尽きかけている。';
+	@override String get supplies => '食料が尽きた。';
+	@override String get unity => '民がばらばらになっている。';
 }
 
 // Path: tour.steps.homeDay
@@ -9470,7 +9483,10 @@ extension on TranslationsJa {
 			'games.exodus.trialFailed' => '試練に失敗',
 			'games.exodus.trialSkipped' => 'この試練はスキップされた。',
 			'games.exodus.falterTitle' => '民がくじけそうだ',
-			'games.exodus.falterText' => ({required Object gauge}) => '${gauge}が尽きかけている。約束を唱えて民を立ち上がらせよう。',
+			'games.exodus.falterText' => '約束を唱えて民を立ち上がらせよう。',
+			'games.exodus.fallen.faith' => '民の信仰が尽きかけている。',
+			'games.exodus.fallen.supplies' => '食料が尽きた。',
+			'games.exodus.fallen.unity' => '民がばらばらになっている。',
 			'games.exodus.invoke' => '約束を唱える',
 			'games.exodus.invokeDone' => '約束が民を立ち上がらせた！',
 			'games.exodus.lostTitle' => '民は気落ちしてしまった',

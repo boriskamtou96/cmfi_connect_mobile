@@ -3942,7 +3942,12 @@
       "trialFailed": "試練に失敗",
       "trialSkipped": "この試練はスキップされた。",
       "falterTitle": "民がくじけそうだ",
-      "falterText": "{gauge}が尽きかけている。約束を唱えて民を立ち上がらせよう。",
+      "falterText": "約束を唱えて民を立ち上がらせよう。",
+      "fallen": {
+        "faith": "民の信仰が尽きかけている。",
+        "supplies": "食料が尽きた。",
+        "unity": "民がばらばらになっている。"
+      },
       "invoke": "約束を唱える",
       "invokeDone": "約束が民を立ち上がらせた！",
       "lostTitle": "民は気落ちしてしまった",

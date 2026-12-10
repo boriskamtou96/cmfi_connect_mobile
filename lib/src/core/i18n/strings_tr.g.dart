@@ -5143,7 +5143,8 @@ class _Translations$games$exodus$tr extends Translations$games$exodus$fr {
 	@override String get trialFailed => 'Sınav başarısız';
 	@override String get trialSkipped => 'Bu sınav senin için geçildi.';
 	@override String get falterTitle => 'Halk sarsılıyor';
-	@override String falterText({required Object gauge}) => '${gauge} tükenmek üzere. Halkı ayağa kaldırmak için vaadi söyle.';
+	@override String get falterText => 'Halkı ayağa kaldırmak için vaadi söyle.';
+	@override late final _Translations$games$exodus$fallen$tr fallen = _Translations$games$exodus$fallen$tr._(_root);
 	@override String get invoke => 'Vaadi söyle';
 	@override String get invokeDone => 'Vaat halkı ayağa kaldırıyor!';
 	@override String get lostTitle => 'Halk cesaretini yitirdi';
@@ -6011,6 +6012,18 @@ class _Translations$journey$steps$firstEncouragement$tr extends Translations$jou
 	// Translations
 	@override String get title => 'Cesaretlendiren';
 	@override String get text => 'Bir müride cesaretlendirme sözü gönder.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$tr extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Halkın imanı tükenmek üzere.';
+	@override String get supplies => 'Erzak tükendi.';
+	@override String get unity => 'Halk bölünüyor.';
 }
 
 // Path: tour.steps.homeDay
@@ -9634,7 +9647,10 @@ extension on TranslationsTr {
 			'games.exodus.trialFailed' => 'Sınav başarısız',
 			'games.exodus.trialSkipped' => 'Bu sınav senin için geçildi.',
 			'games.exodus.falterTitle' => 'Halk sarsılıyor',
-			'games.exodus.falterText' => ({required Object gauge}) => '${gauge} tükenmek üzere. Halkı ayağa kaldırmak için vaadi söyle.',
+			'games.exodus.falterText' => 'Halkı ayağa kaldırmak için vaadi söyle.',
+			'games.exodus.fallen.faith' => 'Halkın imanı tükenmek üzere.',
+			'games.exodus.fallen.supplies' => 'Erzak tükendi.',
+			'games.exodus.fallen.unity' => 'Halk bölünüyor.',
 			'games.exodus.invoke' => 'Vaadi söyle',
 			'games.exodus.invokeDone' => 'Vaat halkı ayağa kaldırıyor!',
 			'games.exodus.lostTitle' => 'Halk cesaretini yitirdi',

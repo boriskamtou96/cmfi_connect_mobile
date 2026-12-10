@@ -5142,7 +5142,8 @@ class _Translations$games$exodus$el extends Translations$games$exodus$fr {
 	@override String get trialFailed => 'Η δοκιμασία απέτυχε';
 	@override String get trialSkipped => 'Η δοκιμασία παραλείφθηκε για σένα.';
 	@override String get falterTitle => 'Ο λαός κλονίζεται';
-	@override String falterText({required Object gauge}) => '${gauge}: στο όριο. Απάγγειλε την υπόσχεση για να ξανασηκώσεις τον λαό.';
+	@override String get falterText => 'Απάγγειλε την υπόσχεση για να ξανασηκώσεις τον λαό.';
+	@override late final _Translations$games$exodus$fallen$el fallen = _Translations$games$exodus$fallen$el._(_root);
 	@override String get invoke => 'Απάγγειλε την υπόσχεση';
 	@override String get invokeDone => 'Η υπόσχεση ξανασηκώνει τον λαό!';
 	@override String get lostTitle => 'Ο λαός αποθαρρύνθηκε';
@@ -6010,6 +6011,18 @@ class _Translations$journey$steps$firstEncouragement$el extends Translations$jou
 	// Translations
 	@override String get title => 'Ενθαρρυντής';
 	@override String get text => 'Στείλε έναν λόγο ενθάρρυνσης σε έναν μαθητή.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$el extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Η πίστη του λαού στερεύει.';
+	@override String get supplies => 'Οι προμήθειες τελείωσαν.';
+	@override String get unity => 'Ο λαός διχάζεται.';
 }
 
 // Path: tour.steps.homeDay
@@ -9632,7 +9645,10 @@ extension on TranslationsEl {
 			'games.exodus.trialFailed' => 'Η δοκιμασία απέτυχε',
 			'games.exodus.trialSkipped' => 'Η δοκιμασία παραλείφθηκε για σένα.',
 			'games.exodus.falterTitle' => 'Ο λαός κλονίζεται',
-			'games.exodus.falterText' => ({required Object gauge}) => '${gauge}: στο όριο. Απάγγειλε την υπόσχεση για να ξανασηκώσεις τον λαό.',
+			'games.exodus.falterText' => 'Απάγγειλε την υπόσχεση για να ξανασηκώσεις τον λαό.',
+			'games.exodus.fallen.faith' => 'Η πίστη του λαού στερεύει.',
+			'games.exodus.fallen.supplies' => 'Οι προμήθειες τελείωσαν.',
+			'games.exodus.fallen.unity' => 'Ο λαός διχάζεται.',
 			'games.exodus.invoke' => 'Απάγγειλε την υπόσχεση',
 			'games.exodus.invokeDone' => 'Η υπόσχεση ξανασηκώνει τον λαό!',
 			'games.exodus.lostTitle' => 'Ο λαός αποθαρρύνθηκε',

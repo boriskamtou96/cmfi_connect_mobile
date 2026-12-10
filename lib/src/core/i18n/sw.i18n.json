@@ -4098,7 +4098,12 @@
       "trialFailed": "Jaribu limeshindikana",
       "trialSkipped": "Jaribu limerukwa kwa ajili yako.",
       "falterTitle": "Watu wanayumba",
-      "falterText": "{gauge} imekaribia kwisha. Kariri ahadi ili kuwainua watu.",
+      "falterText": "Kariri ahadi ili kuwainua watu.",
+      "fallen": {
+        "faith": "Imani ya watu imekaribia kwisha.",
+        "supplies": "Chakula kimekwisha.",
+        "unity": "Watu wanagawanyika."
+      },
       "invoke": "Kariri ahadi",
       "invokeDone": "Ahadi inawainua watu!",
       "lostTitle": "Watu wamevunjika moyo",

@@ -5142,7 +5142,8 @@ class _Translations$games$exodus$sw extends Translations$games$exodus$fr {
 	@override String get trialFailed => 'Jaribu limeshindikana';
 	@override String get trialSkipped => 'Jaribu limerukwa kwa ajili yako.';
 	@override String get falterTitle => 'Watu wanayumba';
-	@override String falterText({required Object gauge}) => '${gauge} imekaribia kwisha. Kariri ahadi ili kuwainua watu.';
+	@override String get falterText => 'Kariri ahadi ili kuwainua watu.';
+	@override late final _Translations$games$exodus$fallen$sw fallen = _Translations$games$exodus$fallen$sw._(_root);
 	@override String get invoke => 'Kariri ahadi';
 	@override String get invokeDone => 'Ahadi inawainua watu!';
 	@override String get lostTitle => 'Watu wamevunjika moyo';
@@ -6010,6 +6011,18 @@ class _Translations$journey$steps$firstEncouragement$sw extends Translations$jou
 	// Translations
 	@override String get title => 'Mtia moyo';
 	@override String get text => 'Tuma neno la kutia moyo kwa mwanafunzi.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$sw extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Imani ya watu imekaribia kwisha.';
+	@override String get supplies => 'Chakula kimekwisha.';
+	@override String get unity => 'Watu wanagawanyika.';
 }
 
 // Path: tour.steps.homeDay
@@ -9632,7 +9645,10 @@ extension on TranslationsSw {
 			'games.exodus.trialFailed' => 'Jaribu limeshindikana',
 			'games.exodus.trialSkipped' => 'Jaribu limerukwa kwa ajili yako.',
 			'games.exodus.falterTitle' => 'Watu wanayumba',
-			'games.exodus.falterText' => ({required Object gauge}) => '${gauge} imekaribia kwisha. Kariri ahadi ili kuwainua watu.',
+			'games.exodus.falterText' => 'Kariri ahadi ili kuwainua watu.',
+			'games.exodus.fallen.faith' => 'Imani ya watu imekaribia kwisha.',
+			'games.exodus.fallen.supplies' => 'Chakula kimekwisha.',
+			'games.exodus.fallen.unity' => 'Watu wanagawanyika.',
 			'games.exodus.invoke' => 'Kariri ahadi',
 			'games.exodus.invokeDone' => 'Ahadi inawainua watu!',
 			'games.exodus.lostTitle' => 'Watu wamevunjika moyo',

@@ -4095,7 +4095,12 @@
       "trialFailed": "Prøvelsen mislyktes",
       "trialSkipped": "Prøvelsen er hoppet over for deg.",
       "falterTitle": "Folket vakler",
-      "falterText": "{gauge} holder på å ta slutt. Si fram løftet for å reise opp folket.",
+      "falterText": "Si fram løftet for å reise opp folket.",
+      "fallen": {
+        "faith": "Folkets tro holder på å ta slutt.",
+        "supplies": "Forsyningene er brukt opp.",
+        "unity": "Folket er splittet."
+      },
       "invoke": "Si fram løftet",
       "invokeDone": "Løftet reiser opp folket!",
       "lostTitle": "Folket har mistet motet",

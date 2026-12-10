@@ -5144,7 +5144,8 @@ class _Translations$games$exodus$nl extends Translations$games$exodus$fr {
 	@override String get trialFailed => 'Beproeving mislukt';
 	@override String get trialSkipped => 'De beproeving is voor je overgeslagen.';
 	@override String get falterTitle => 'Het volk wankelt';
-	@override String falterText({required Object gauge}) => '${gauge} is op. Zeg de belofte op om het volk op te richten.';
+	@override String get falterText => 'Zeg de belofte op om het volk op te richten.';
+	@override late final _Translations$games$exodus$fallen$nl fallen = _Translations$games$exodus$fallen$nl._(_root);
 	@override String get invoke => 'De belofte opzeggen';
 	@override String get invokeDone => 'De belofte richt het volk op!';
 	@override String get lostTitle => 'Het volk heeft de moed verloren';
@@ -6012,6 +6013,18 @@ class _Translations$journey$steps$firstEncouragement$nl extends Translations$jou
 	// Translations
 	@override String get title => 'Bemoediger';
 	@override String get text => 'Stuur een bemoedigend woord naar een discipel.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$nl extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Het geloof van het volk is op.';
+	@override String get supplies => 'De voorraad is op.';
+	@override String get unity => 'Het volk valt uiteen.';
 }
 
 // Path: tour.steps.homeDay
@@ -9636,7 +9649,10 @@ extension on TranslationsNl {
 			'games.exodus.trialFailed' => 'Beproeving mislukt',
 			'games.exodus.trialSkipped' => 'De beproeving is voor je overgeslagen.',
 			'games.exodus.falterTitle' => 'Het volk wankelt',
-			'games.exodus.falterText' => ({required Object gauge}) => '${gauge} is op. Zeg de belofte op om het volk op te richten.',
+			'games.exodus.falterText' => 'Zeg de belofte op om het volk op te richten.',
+			'games.exodus.fallen.faith' => 'Het geloof van het volk is op.',
+			'games.exodus.fallen.supplies' => 'De voorraad is op.',
+			'games.exodus.fallen.unity' => 'Het volk valt uiteen.',
 			'games.exodus.invoke' => 'De belofte opzeggen',
 			'games.exodus.invokeDone' => 'De belofte richt het volk op!',
 			'games.exodus.lostTitle' => 'Het volk heeft de moed verloren',

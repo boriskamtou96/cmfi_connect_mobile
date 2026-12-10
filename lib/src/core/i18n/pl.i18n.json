@@ -4421,7 +4421,12 @@
       "trialFailed": "Próba nieudana",
       "trialSkipped": "Pominęliśmy za ciebie tę próbę.",
       "falterTitle": "Lud się chwieje",
-      "falterText": "{gauge} na wyczerpaniu. Wyrecytuj obietnicę, aby podnieść lud.",
+      "falterText": "Wyrecytuj obietnicę, aby podnieść lud.",
+      "fallen": {
+        "faith": "Wiara ludu jest na wyczerpaniu.",
+        "supplies": "Zapasy się skończyły.",
+        "unity": "Lud się dzieli."
+      },
       "invoke": "Wyrecytuj obietnicę",
       "invokeDone": "Obietnica podnosi lud!",
       "lostTitle": "Lud stracił ducha",

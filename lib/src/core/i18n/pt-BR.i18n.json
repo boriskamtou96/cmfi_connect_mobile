@@ -4101,7 +4101,12 @@
       "trialFailed": "Prova perdida",
       "trialSkipped": "A prova foi pulada para você.",
       "falterTitle": "O povo vacila",
-      "falterText": "{gauge} chegou ao limite. Recite a promessa para reerguer o povo.",
+      "falterText": "Recite a promessa para reerguer o povo.",
+      "fallen": {
+        "faith": "A fé do povo chegou ao limite.",
+        "supplies": "Os mantimentos acabaram.",
+        "unity": "O povo está dividido."
+      },
       "invoke": "Recitar a promessa",
       "invokeDone": "A promessa reergue o povo!",
       "lostTitle": "O povo desanimou",

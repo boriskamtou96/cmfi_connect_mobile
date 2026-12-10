@@ -4089,7 +4089,12 @@
       "trialFailed": "Prüfung nicht bestanden",
       "trialSkipped": "Die Prüfung wurde für dich übersprungen.",
       "falterTitle": "Das Volk wankt",
-      "falterText": "{gauge} ist erschöpft. Sprich die Verheißung, um das Volk aufzurichten.",
+      "falterText": "Sprich die Verheißung, um das Volk aufzurichten.",
+      "fallen": {
+        "faith": "Der Glaube des Volkes ist erschöpft.",
+        "supplies": "Die Vorräte sind aufgebraucht.",
+        "unity": "Das Volk ist zerstritten."
+      },
       "invoke": "Verheißung sprechen",
       "invokeDone": "Die Verheißung richtet das Volk auf!",
       "lostTitle": "Das Volk hat den Mut verloren",

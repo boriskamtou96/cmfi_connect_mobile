@@ -5142,7 +5142,8 @@ class _Translations$games$exodus$sv extends Translations$games$exodus$fr {
 	@override String get trialFailed => 'Prövningen misslyckades';
 	@override String get trialSkipped => 'Prövningen har hoppats över åt dig.';
 	@override String get falterTitle => 'Folket vacklar';
-	@override String falterText({required Object gauge}) => '${gauge} håller på att ta slut. Läs upp löftet för att resa upp folket.';
+	@override String get falterText => 'Läs upp löftet för att resa upp folket.';
+	@override late final _Translations$games$exodus$fallen$sv fallen = _Translations$games$exodus$fallen$sv._(_root);
 	@override String get invoke => 'Läs upp löftet';
 	@override String get invokeDone => 'Löftet reser upp folket!';
 	@override String get lostTitle => 'Folket har tappat modet';
@@ -6010,6 +6011,18 @@ class _Translations$journey$steps$firstEncouragement$sv extends Translations$jou
 	// Translations
 	@override String get title => 'Uppmuntrare';
 	@override String get text => 'Skicka ett uppmuntrande ord till en lärjunge.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$sv extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Folkets tro håller på att ta slut.';
+	@override String get supplies => 'Förråden är slut.';
+	@override String get unity => 'Folket är splittrat.';
 }
 
 // Path: tour.steps.homeDay
@@ -9632,7 +9645,10 @@ extension on TranslationsSv {
 			'games.exodus.trialFailed' => 'Prövningen misslyckades',
 			'games.exodus.trialSkipped' => 'Prövningen har hoppats över åt dig.',
 			'games.exodus.falterTitle' => 'Folket vacklar',
-			'games.exodus.falterText' => ({required Object gauge}) => '${gauge} håller på att ta slut. Läs upp löftet för att resa upp folket.',
+			'games.exodus.falterText' => 'Läs upp löftet för att resa upp folket.',
+			'games.exodus.fallen.faith' => 'Folkets tro håller på att ta slut.',
+			'games.exodus.fallen.supplies' => 'Förråden är slut.',
+			'games.exodus.fallen.unity' => 'Folket är splittrat.',
 			'games.exodus.invoke' => 'Läs upp löftet',
 			'games.exodus.invokeDone' => 'Löftet reser upp folket!',
 			'games.exodus.lostTitle' => 'Folket har tappat modet',

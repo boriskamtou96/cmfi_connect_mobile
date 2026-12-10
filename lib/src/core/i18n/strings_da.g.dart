@@ -5142,7 +5142,8 @@ class _Translations$games$exodus$da extends Translations$games$exodus$fr {
 	@override String get trialFailed => 'Prøvelsen mislykkedes';
 	@override String get trialSkipped => 'Prøvelsen er sprunget over for dig.';
 	@override String get falterTitle => 'Folket vakler';
-	@override String falterText({required Object gauge}) => '${gauge} er ved at slippe op. Fremsig løftet for at rejse folket.';
+	@override String get falterText => 'Fremsig løftet for at rejse folket.';
+	@override late final _Translations$games$exodus$fallen$da fallen = _Translations$games$exodus$fallen$da._(_root);
 	@override String get invoke => 'Fremsig løftet';
 	@override String get invokeDone => 'Løftet rejser folket!';
 	@override String get lostTitle => 'Folket har mistet modet';
@@ -6010,6 +6011,18 @@ class _Translations$journey$steps$firstEncouragement$da extends Translations$jou
 	// Translations
 	@override String get title => 'Opmuntrer';
 	@override String get text => 'Send et opmuntrende ord til en discipel.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$da extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Folkets tro er ved at slippe op.';
+	@override String get supplies => 'Forsyningerne er sluppet op.';
+	@override String get unity => 'Folket er splittet.';
 }
 
 // Path: tour.steps.homeDay
@@ -9632,7 +9645,10 @@ extension on TranslationsDa {
 			'games.exodus.trialFailed' => 'Prøvelsen mislykkedes',
 			'games.exodus.trialSkipped' => 'Prøvelsen er sprunget over for dig.',
 			'games.exodus.falterTitle' => 'Folket vakler',
-			'games.exodus.falterText' => ({required Object gauge}) => '${gauge} er ved at slippe op. Fremsig løftet for at rejse folket.',
+			'games.exodus.falterText' => 'Fremsig løftet for at rejse folket.',
+			'games.exodus.fallen.faith' => 'Folkets tro er ved at slippe op.',
+			'games.exodus.fallen.supplies' => 'Forsyningerne er sluppet op.',
+			'games.exodus.fallen.unity' => 'Folket er splittet.',
 			'games.exodus.invoke' => 'Fremsig løftet',
 			'games.exodus.invokeDone' => 'Løftet rejser folket!',
 			'games.exodus.lostTitle' => 'Folket har mistet modet',

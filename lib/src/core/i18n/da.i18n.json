@@ -4098,7 +4098,12 @@
       "trialFailed": "Prøvelsen mislykkedes",
       "trialSkipped": "Prøvelsen er sprunget over for dig.",
       "falterTitle": "Folket vakler",
-      "falterText": "{gauge} er ved at slippe op. Fremsig løftet for at rejse folket.",
+      "falterText": "Fremsig løftet for at rejse folket.",
+      "fallen": {
+        "faith": "Folkets tro er ved at slippe op.",
+        "supplies": "Forsyningerne er sluppet op.",
+        "unity": "Folket er splittet."
+      },
       "invoke": "Fremsig løftet",
       "invokeDone": "Løftet rejser folket!",
       "lostTitle": "Folket har mistet modet",

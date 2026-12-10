@@ -4093,7 +4093,12 @@
       "trialFailed": "Prueba fallida",
       "trialSkipped": "La prueba se ha saltado por ti.",
       "falterTitle": "El pueblo vacila",
-      "falterText": "{gauge} está al límite. Recita la promesa para levantar al pueblo.",
+      "falterText": "Recita la promesa para levantar al pueblo.",
+      "fallen": {
+        "faith": "La fe del pueblo está al límite.",
+        "supplies": "Los víveres se han agotado.",
+        "unity": "El pueblo se divide."
+      },
       "invoke": "Recitar la promesa",
       "invokeDone": "¡La promesa levanta al pueblo!",
       "lostTitle": "El pueblo se ha desanimado",

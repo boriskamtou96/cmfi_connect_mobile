@@ -4098,7 +4098,12 @@
       "trialFailed": "Beproewing misluk",
       "trialSkipped": "Die beproewing is vir jou oorgeslaan.",
       "falterTitle": "Die volk wankel",
-      "falterText": "{gauge} is amper op. Sê die belofte op om die volk weer op te rig.",
+      "falterText": "Sê die belofte op om die volk weer op te rig.",
+      "fallen": {
+        "faith": "Die volk se geloof is amper op.",
+        "supplies": "Die voorraad is op.",
+        "unity": "Die volk val uitmekaar."
+      },
       "invoke": "Sê die belofte op",
       "invokeDone": "Die belofte rig die volk op!",
       "lostTitle": "Die volk het moed verloor",

@@ -4098,7 +4098,12 @@
       "trialFailed": "Prova fallita",
       "trialSkipped": "La prova è stata saltata per te.",
       "falterTitle": "Il popolo vacilla",
-      "falterText": "{gauge} è allo stremo. Recita la promessa per rialzare il popolo.",
+      "falterText": "Recita la promessa per rialzare il popolo.",
+      "fallen": {
+        "faith": "La fede del popolo è allo stremo.",
+        "supplies": "Le provviste sono finite.",
+        "unity": "Il popolo si divide."
+      },
       "invoke": "Recita la promessa",
       "invokeDone": "La promessa rialza il popolo!",
       "lostTitle": "Il popolo si è scoraggiato",

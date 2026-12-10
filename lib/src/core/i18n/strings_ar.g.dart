@@ -5685,7 +5685,8 @@ class _Translations$games$exodus$ar extends Translations$games$exodus$fr {
 	@override String get trialFailed => 'لم تنجح في الاختبار';
 	@override String get trialSkipped => 'تخطّينا الاختبار من أجلك.';
 	@override String get falterTitle => 'الشعب يترنّح';
-	@override String falterText({required Object gauge}) => '${gauge} على وشك النفاد. ردِّد الوعد لتُنهض الشعب.';
+	@override String get falterText => 'ردِّد الوعد لتُنهض الشعب.';
+	@override late final _Translations$games$exodus$fallen$ar fallen = _Translations$games$exodus$fallen$ar._(_root);
 	@override String get invoke => 'ردِّد الوعد';
 	@override String get invokeDone => 'الوعد يُنهض الشعب!';
 	@override String get lostTitle => 'خارت عزيمة الشعب';
@@ -6588,6 +6589,18 @@ class _Translations$journey$steps$firstEncouragement$ar extends Translations$jou
 	// Translations
 	@override String get title => 'المشجِّع';
 	@override String get text => 'أرسل كلمة تشجيع إلى تلميذ.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$ar extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'إيمان الشعب على وشك النفاد.';
+	@override String get supplies => 'نفدت المؤونة.';
+	@override String get unity => 'الشعب ينقسم.';
 }
 
 // Path: tour.steps.homeDay
@@ -10206,7 +10219,10 @@ extension on TranslationsAr {
 			'games.exodus.trialFailed' => 'لم تنجح في الاختبار',
 			'games.exodus.trialSkipped' => 'تخطّينا الاختبار من أجلك.',
 			'games.exodus.falterTitle' => 'الشعب يترنّح',
-			'games.exodus.falterText' => ({required Object gauge}) => '${gauge} على وشك النفاد. ردِّد الوعد لتُنهض الشعب.',
+			'games.exodus.falterText' => 'ردِّد الوعد لتُنهض الشعب.',
+			'games.exodus.fallen.faith' => 'إيمان الشعب على وشك النفاد.',
+			'games.exodus.fallen.supplies' => 'نفدت المؤونة.',
+			'games.exodus.fallen.unity' => 'الشعب ينقسم.',
 			'games.exodus.invoke' => 'ردِّد الوعد',
 			'games.exodus.invokeDone' => 'الوعد يُنهض الشعب!',
 			'games.exodus.lostTitle' => 'خارت عزيمة الشعب',

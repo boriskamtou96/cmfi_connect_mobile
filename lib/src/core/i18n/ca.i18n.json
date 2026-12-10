@@ -4098,7 +4098,12 @@
       "trialFailed": "Prova fallida",
       "trialSkipped": "La prova s’ha saltat per tu.",
       "falterTitle": "El poble vacil·la",
-      "falterText": "{gauge} és al límit. Recita la promesa per aixecar el poble.",
+      "falterText": "Recita la promesa per aixecar el poble.",
+      "fallen": {
+        "faith": "La fe del poble és al límit.",
+        "supplies": "Els queviures s'han acabat.",
+        "unity": "El poble es divideix."
+      },
       "invoke": "Recita la promesa",
       "invokeDone": "La promesa aixeca el poble!",
       "lostTitle": "El poble s’ha desanimat",

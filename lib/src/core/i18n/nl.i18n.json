@@ -4100,7 +4100,12 @@
       "trialFailed": "Beproeving mislukt",
       "trialSkipped": "De beproeving is voor je overgeslagen.",
       "falterTitle": "Het volk wankelt",
-      "falterText": "{gauge} is op. Zeg de belofte op om het volk op te richten.",
+      "falterText": "Zeg de belofte op om het volk op te richten.",
+      "fallen": {
+        "faith": "Het geloof van het volk is op.",
+        "supplies": "De voorraad is op.",
+        "unity": "Het volk valt uiteen."
+      },
       "invoke": "De belofte opzeggen",
       "invokeDone": "De belofte richt het volk op!",
       "lostTitle": "Het volk heeft de moed verloren",

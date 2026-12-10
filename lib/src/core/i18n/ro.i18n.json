@@ -4261,7 +4261,12 @@
       "trialFailed": "Încercare ratată",
       "trialSkipped": "Încercarea a fost sărită pentru tine.",
       "falterTitle": "Poporul se clatină",
-      "falterText": "{gauge} e pe sfârșite. Rostește promisiunea ca să ridici poporul.",
+      "falterText": "Rostește promisiunea ca să ridici poporul.",
+      "fallen": {
+        "faith": "Credința poporului e pe sfârșite.",
+        "supplies": "Proviziile s-au terminat.",
+        "unity": "Poporul se dezbină."
+      },
       "invoke": "Rostește promisiunea",
       "invokeDone": "Promisiunea ridică poporul!",
       "lostTitle": "Poporul s-a descurajat",

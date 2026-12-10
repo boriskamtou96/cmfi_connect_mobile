@@ -173,6 +173,11 @@ void main() {
     await _tapText(tester, 'Continuer');
 
     expect(find.text('Le peuple vacille'), findsOneWidget);
+    expect(find.text('La foi du peuple est à bout.'), findsOneWidget);
+    expect(
+      find.text('Récite la promesse pour relever le peuple.'),
+      findsOneWidget,
+    );
     await _tapText(tester, 'Réciter la promesse');
     await _recite(tester, _sea);
     await _frames(tester);

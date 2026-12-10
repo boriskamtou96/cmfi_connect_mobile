@@ -5305,7 +5305,8 @@ class _Translations$games$exodus$sr extends Translations$games$exodus$fr {
 	@override String get trialFailed => 'Искушење неуспешно';
 	@override String get trialSkipped => 'Искушење је прескочено за тебе.';
 	@override String get falterTitle => 'Народ посрће';
-	@override String falterText({required Object gauge}) => '${gauge} је на измаку. Изговори обећање да подигнеш народ.';
+	@override String get falterText => 'Изговори обећање да подигнеш народ.';
+	@override late final _Translations$games$exodus$fallen$sr fallen = _Translations$games$exodus$fallen$sr._(_root);
 	@override String get invoke => 'Изговори обећање';
 	@override String get invokeDone => 'Обећање подиже народ!';
 	@override String get lostTitle => 'Народ је клонуо духом';
@@ -6183,6 +6184,18 @@ class _Translations$journey$steps$firstEncouragement$sr extends Translations$jou
 	// Translations
 	@override String get title => 'Охрабритељ';
 	@override String get text => 'Пошаљи реч охрабрења једном ученику.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$sr extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Вера народа је на измаку.';
+	@override String get supplies => 'Залихе су потрошене.';
+	@override String get unity => 'Народ се дели.';
 }
 
 // Path: tour.steps.homeDay
@@ -9806,7 +9819,10 @@ extension on TranslationsSr {
 			'games.exodus.trialFailed' => 'Искушење неуспешно',
 			'games.exodus.trialSkipped' => 'Искушење је прескочено за тебе.',
 			'games.exodus.falterTitle' => 'Народ посрће',
-			'games.exodus.falterText' => ({required Object gauge}) => '${gauge} је на измаку. Изговори обећање да подигнеш народ.',
+			'games.exodus.falterText' => 'Изговори обећање да подигнеш народ.',
+			'games.exodus.fallen.faith' => 'Вера народа је на измаку.',
+			'games.exodus.fallen.supplies' => 'Залихе су потрошене.',
+			'games.exodus.fallen.unity' => 'Народ се дели.',
 			'games.exodus.invoke' => 'Изговори обећање',
 			'games.exodus.invokeDone' => 'Обећање подиже народ!',
 			'games.exodus.lostTitle' => 'Народ је клонуо духом',

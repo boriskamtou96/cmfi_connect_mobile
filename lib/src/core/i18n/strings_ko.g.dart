@@ -4984,7 +4984,8 @@ class _Translations$games$exodus$ko extends Translations$games$exodus$fr {
 	@override String get trialFailed => '시험 실패';
 	@override String get trialSkipped => '이 시험은 건너뛰었어요.';
 	@override String get falterTitle => '백성이 흔들려요';
-	@override String falterText({required Object gauge}) => '${gauge} 수치가 바닥났어요. 약속을 외워서 백성을 다시 일으켜요.';
+	@override String get falterText => '약속을 외워서 백성을 다시 일으켜요.';
+	@override late final _Translations$games$exodus$fallen$ko fallen = _Translations$games$exodus$fallen$ko._(_root);
 	@override String get invoke => '약속 외우기';
 	@override String get invokeDone => '약속이 백성을 다시 일으켰어요!';
 	@override String get lostTitle => '백성이 낙심했어요';
@@ -5842,6 +5843,18 @@ class _Translations$journey$steps$firstEncouragement$ko extends Translations$jou
 	// Translations
 	@override String get title => '격려자';
 	@override String get text => '제자에게 격려의 말을 보내세요.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$ko extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => '백성의 믿음이 바닥났어요.';
+	@override String get supplies => '식량이 다 떨어졌어요.';
+	@override String get unity => '백성이 흩어지고 있어요.';
 }
 
 // Path: tour.steps.homeDay
@@ -9468,7 +9481,10 @@ extension on TranslationsKo {
 			'games.exodus.trialFailed' => '시험 실패',
 			'games.exodus.trialSkipped' => '이 시험은 건너뛰었어요.',
 			'games.exodus.falterTitle' => '백성이 흔들려요',
-			'games.exodus.falterText' => ({required Object gauge}) => '${gauge} 수치가 바닥났어요. 약속을 외워서 백성을 다시 일으켜요.',
+			'games.exodus.falterText' => '약속을 외워서 백성을 다시 일으켜요.',
+			'games.exodus.fallen.faith' => '백성의 믿음이 바닥났어요.',
+			'games.exodus.fallen.supplies' => '식량이 다 떨어졌어요.',
+			'games.exodus.fallen.unity' => '백성이 흩어지고 있어요.',
 			'games.exodus.invoke' => '약속 외우기',
 			'games.exodus.invokeDone' => '약속이 백성을 다시 일으켰어요!',
 			'games.exodus.lostTitle' => '백성이 낙심했어요',

@@ -5306,7 +5306,8 @@ class _Translations$games$exodus$he extends Translations$games$exodus$fr {
 	@override String get trialFailed => 'המבחן נכשל';
 	@override String get trialSkipped => 'דילגנו בשבילך על המבחן.';
 	@override String get falterTitle => 'העם מתנודד';
-	@override String falterText({required Object gauge}) => '${gauge} אוזל. אמור את ההבטחה כדי להקים את העם.';
+	@override String get falterText => 'אמור את ההבטחה כדי להקים את העם.';
+	@override late final _Translations$games$exodus$fallen$he fallen = _Translations$games$exodus$fallen$he._(_root);
 	@override String get invoke => 'אמור את ההבטחה';
 	@override String get invokeDone => 'ההבטחה מקימה את העם!';
 	@override String get lostTitle => 'רוח העם נשברה';
@@ -6184,6 +6185,18 @@ class _Translations$journey$steps$firstEncouragement$he extends Translations$jou
 	// Translations
 	@override String get title => 'מעודד';
 	@override String get text => 'שלח דברי עידוד לתלמיד.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$he extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'אמונת העם אוזלת.';
+	@override String get supplies => 'הצידה אזלה.';
+	@override String get unity => 'העם מתפלג.';
 }
 
 // Path: tour.steps.homeDay
@@ -9808,7 +9821,10 @@ extension on TranslationsHe {
 			'games.exodus.trialFailed' => 'המבחן נכשל',
 			'games.exodus.trialSkipped' => 'דילגנו בשבילך על המבחן.',
 			'games.exodus.falterTitle' => 'העם מתנודד',
-			'games.exodus.falterText' => ({required Object gauge}) => '${gauge} אוזל. אמור את ההבטחה כדי להקים את העם.',
+			'games.exodus.falterText' => 'אמור את ההבטחה כדי להקים את העם.',
+			'games.exodus.fallen.faith' => 'אמונת העם אוזלת.',
+			'games.exodus.fallen.supplies' => 'הצידה אזלה.',
+			'games.exodus.fallen.unity' => 'העם מתפלג.',
 			'games.exodus.invoke' => 'אמור את ההבטחה',
 			'games.exodus.invokeDone' => 'ההבטחה מקימה את העם!',
 			'games.exodus.lostTitle' => 'רוח העם נשברה',

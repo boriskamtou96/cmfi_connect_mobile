@@ -10650,8 +10650,10 @@ class Translations$games$exodus$fr {
 	/// fr: 'Le peuple vacille'
 	String get falterTitle => 'Le peuple vacille';
 
-	/// fr: '{gauge} est à bout. Récite la promesse pour relever le peuple.'
-	String falterText({required Object gauge}) => '${gauge} est à bout. Récite la promesse pour relever le peuple.';
+	/// fr: 'Récite la promesse pour relever le peuple.'
+	String get falterText => 'Récite la promesse pour relever le peuple.';
+
+	late final Translations$games$exodus$fallen$fr fallen = Translations$games$exodus$fallen$fr.internal(_root);
 
 	/// fr: 'Réciter la promesse'
 	String get invoke => 'Réciter la promesse';
@@ -11996,6 +11998,24 @@ class Translations$journey$steps$firstEncouragement$fr {
 
 	/// fr: 'Envoyer un mot d'encouragement à un disciple.'
 	String get text => 'Envoyer un mot d\'encouragement à un disciple.';
+}
+
+// Path: games.exodus.fallen
+class Translations$games$exodus$fallen$fr {
+	Translations$games$exodus$fallen$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'La foi du peuple est à bout.'
+	String get faith => 'La foi du peuple est à bout.';
+
+	/// fr: 'Les vivres sont épuisés.'
+	String get supplies => 'Les vivres sont épuisés.';
+
+	/// fr: 'Le peuple se divise.'
+	String get unity => 'Le peuple se divise.';
 }
 
 // Path: tour.steps.homeDay
@@ -15786,7 +15806,10 @@ extension on Translations {
 			'games.exodus.trialFailed' => 'Épreuve ratée',
 			'games.exodus.trialSkipped' => 'L’épreuve est passée pour toi.',
 			'games.exodus.falterTitle' => 'Le peuple vacille',
-			'games.exodus.falterText' => ({required Object gauge}) => '${gauge} est à bout. Récite la promesse pour relever le peuple.',
+			'games.exodus.falterText' => 'Récite la promesse pour relever le peuple.',
+			'games.exodus.fallen.faith' => 'La foi du peuple est à bout.',
+			'games.exodus.fallen.supplies' => 'Les vivres sont épuisés.',
+			'games.exodus.fallen.unity' => 'Le peuple se divise.',
 			'games.exodus.invoke' => 'Réciter la promesse',
 			'games.exodus.invokeDone' => 'La promesse relève le peuple !',
 			'games.exodus.lostTitle' => 'Le peuple s’est découragé',

@@ -4981,7 +4981,8 @@ class _Translations$games$exodus$vi extends Translations$games$exodus$fr {
 	@override String get trialFailed => 'Thử thách thất bại';
 	@override String get trialSkipped => 'Thử thách này đã được bỏ qua cho bạn.';
 	@override String get falterTitle => 'Dân sự chao đảo';
-	@override String falterText({required Object gauge}) => '${gauge} đã cạn. Hãy đọc lời hứa để vực dân sự dậy.';
+	@override String get falterText => 'Hãy đọc lời hứa để vực dân sự dậy.';
+	@override late final _Translations$games$exodus$fallen$vi fallen = _Translations$games$exodus$fallen$vi._(_root);
 	@override String get invoke => 'Đọc lời hứa';
 	@override String get invokeDone => 'Lời hứa vực dân sự dậy!';
 	@override String get lostTitle => 'Dân sự đã ngã lòng';
@@ -5839,6 +5840,18 @@ class _Translations$journey$steps$firstEncouragement$vi extends Translations$jou
 	// Translations
 	@override String get title => 'Người khích lệ';
 	@override String get text => 'Gửi một lời khích lệ cho một môn đồ.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$vi extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Đức tin của dân sự đã cạn.';
+	@override String get supplies => 'Lương thực đã hết.';
+	@override String get unity => 'Dân sự đang chia rẽ.';
 }
 
 // Path: tour.steps.homeDay
@@ -9462,7 +9475,10 @@ extension on TranslationsVi {
 			'games.exodus.trialFailed' => 'Thử thách thất bại',
 			'games.exodus.trialSkipped' => 'Thử thách này đã được bỏ qua cho bạn.',
 			'games.exodus.falterTitle' => 'Dân sự chao đảo',
-			'games.exodus.falterText' => ({required Object gauge}) => '${gauge} đã cạn. Hãy đọc lời hứa để vực dân sự dậy.',
+			'games.exodus.falterText' => 'Hãy đọc lời hứa để vực dân sự dậy.',
+			'games.exodus.fallen.faith' => 'Đức tin của dân sự đã cạn.',
+			'games.exodus.fallen.supplies' => 'Lương thực đã hết.',
+			'games.exodus.fallen.unity' => 'Dân sự đang chia rẽ.',
 			'games.exodus.invoke' => 'Đọc lời hứa',
 			'games.exodus.invokeDone' => 'Lời hứa vực dân sự dậy!',
 			'games.exodus.lostTitle' => 'Dân sự đã ngã lòng',

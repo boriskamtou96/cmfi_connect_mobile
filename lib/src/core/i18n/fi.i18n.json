@@ -4098,7 +4098,12 @@
       "trialFailed": "Koetus epäonnistui",
       "trialSkipped": "Koetus ohitettiin puolestasi.",
       "falterTitle": "Kansa horjuu",
-      "falterText": "{gauge} on loppumassa. Lausu lupaus nostaaksesi kansan.",
+      "falterText": "Lausu lupaus nostaaksesi kansan.",
+      "fallen": {
+        "faith": "Kansan usko on loppumassa.",
+        "supplies": "Ruokavarat ovat lopussa.",
+        "unity": "Kansa hajaantuu."
+      },
       "invoke": "Lausu lupaus",
       "invokeDone": "Lupaus nostaa kansan!",
       "lostTitle": "Kansa on lannistunut",

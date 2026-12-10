@@ -5128,7 +5128,8 @@ class _Translations$games$exodus$hi extends Translations$games$exodus$fr {
 	@override String get trialFailed => 'परीक्षा में असफल';
 	@override String get trialSkipped => 'यह परीक्षा तुम्हारे लिए छोड़ दी गई।';
 	@override String get falterTitle => 'लोग डगमगा रहे हैं';
-	@override String falterText({required Object gauge}) => '${gauge} ख़त्म होने को है। लोगों को फिर से खड़ा करने के लिए प्रतिज्ञा दोहराओ।';
+	@override String get falterText => 'लोगों को फिर से खड़ा करने के लिए प्रतिज्ञा दोहराओ।';
+	@override late final _Translations$games$exodus$fallen$hi fallen = _Translations$games$exodus$fallen$hi._(_root);
 	@override String get invoke => 'प्रतिज्ञा दोहराओ';
 	@override String get invokeDone => 'प्रतिज्ञा ने लोगों को फिर खड़ा किया!';
 	@override String get lostTitle => 'लोगों का हौसला टूट गया';
@@ -5996,6 +5997,18 @@ class _Translations$journey$steps$firstEncouragement$hi extends Translations$jou
 	// Translations
 	@override String get title => 'प्रोत्साहक';
 	@override String get text => 'किसी चेले को प्रोत्साहन का संदेश भेजो।';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$hi extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'लोगों का विश्वास ख़त्म होने को है।';
+	@override String get supplies => 'रसद ख़त्म हो गई है।';
+	@override String get unity => 'लोग बँट रहे हैं।';
 }
 
 // Path: tour.steps.homeDay
@@ -9608,7 +9621,10 @@ extension on TranslationsHi {
 			'games.exodus.trialFailed' => 'परीक्षा में असफल',
 			'games.exodus.trialSkipped' => 'यह परीक्षा तुम्हारे लिए छोड़ दी गई।',
 			'games.exodus.falterTitle' => 'लोग डगमगा रहे हैं',
-			'games.exodus.falterText' => ({required Object gauge}) => '${gauge} ख़त्म होने को है। लोगों को फिर से खड़ा करने के लिए प्रतिज्ञा दोहराओ।',
+			'games.exodus.falterText' => 'लोगों को फिर से खड़ा करने के लिए प्रतिज्ञा दोहराओ।',
+			'games.exodus.fallen.faith' => 'लोगों का विश्वास ख़त्म होने को है।',
+			'games.exodus.fallen.supplies' => 'रसद ख़त्म हो गई है।',
+			'games.exodus.fallen.unity' => 'लोग बँट रहे हैं।',
 			'games.exodus.invoke' => 'प्रतिज्ञा दोहराओ',
 			'games.exodus.invokeDone' => 'प्रतिज्ञा ने लोगों को फिर खड़ा किया!',
 			'games.exodus.lostTitle' => 'लोगों का हौसला टूट गया',

@@ -4098,7 +4098,12 @@
       "trialFailed": "Trial failed",
       "trialSkipped": "The trial was skipped for you.",
       "falterTitle": "The people falter",
-      "falterText": "{gauge} has run out. Recite the promise to lift the people up.",
+      "falterText": "Recite the promise to lift the people up.",
+      "fallen": {
+        "faith": "The people's faith has run out.",
+        "supplies": "The supplies have run out.",
+        "unity": "The people are falling apart."
+      },
       "invoke": "Recite the promise",
       "invokeDone": "The promise lifts the people up!",
       "lostTitle": "The people lost heart",

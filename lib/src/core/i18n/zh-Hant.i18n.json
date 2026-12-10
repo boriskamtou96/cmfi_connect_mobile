@@ -3938,7 +3938,12 @@
       "trialFailed": "考驗失敗",
       "trialSkipped": "這次考驗已為你跳過。",
       "falterTitle": "百姓動搖了",
-      "falterText": "{gauge}快耗盡了。背出應許，讓百姓重新站起來。",
+      "falterText": "背出應許，讓百姓重新站起來。",
+      "fallen": {
+        "faith": "百姓的信心快耗盡了。",
+        "supplies": "糧食吃完了。",
+        "unity": "百姓四分五裂。"
+      },
       "invoke": "背出應許",
       "invokeDone": "應許讓百姓重新站起來了！",
       "lostTitle": "百姓灰心了",

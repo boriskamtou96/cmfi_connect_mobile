@@ -5146,7 +5146,8 @@ class _Translations$games$exodus$pt_BR extends Translations$games$exodus$pt {
 	@override String get trialFailed => 'Prova perdida';
 	@override String get trialSkipped => 'A prova foi pulada para você.';
 	@override String get falterTitle => 'O povo vacila';
-	@override String falterText({required Object gauge}) => '${gauge} chegou ao limite. Recite a promessa para reerguer o povo.';
+	@override String get falterText => 'Recite a promessa para reerguer o povo.';
+	@override late final _Translations$games$exodus$fallen$pt_BR fallen = _Translations$games$exodus$fallen$pt_BR._(_root);
 	@override String get invoke => 'Recitar a promessa';
 	@override String get invokeDone => 'A promessa reergue o povo!';
 	@override String get lostTitle => 'O povo desanimou';
@@ -6014,6 +6015,18 @@ class _Translations$journey$steps$firstEncouragement$pt_BR extends Translations$
 	// Translations
 	@override String get title => 'Encorajador';
 	@override String get text => 'Envie uma palavra de encorajamento a um discípulo.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$pt_BR extends Translations$games$exodus$fallen$pt {
+	_Translations$games$exodus$fallen$pt_BR._(TranslationsPtBr root) : this._root = root, super.internal(root);
+
+	final TranslationsPtBr _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'A fé do povo chegou ao limite.';
+	@override String get supplies => 'Os mantimentos acabaram.';
+	@override String get unity => 'O povo está dividido.';
 }
 
 // Path: tour.steps.homeDay
@@ -9639,7 +9652,10 @@ extension on TranslationsPtBr {
 			'games.exodus.trialFailed' => 'Prova perdida',
 			'games.exodus.trialSkipped' => 'A prova foi pulada para você.',
 			'games.exodus.falterTitle' => 'O povo vacila',
-			'games.exodus.falterText' => ({required Object gauge}) => '${gauge} chegou ao limite. Recite a promessa para reerguer o povo.',
+			'games.exodus.falterText' => 'Recite a promessa para reerguer o povo.',
+			'games.exodus.fallen.faith' => 'A fé do povo chegou ao limite.',
+			'games.exodus.fallen.supplies' => 'Os mantimentos acabaram.',
+			'games.exodus.fallen.unity' => 'O povo está dividido.',
 			'games.exodus.invoke' => 'Recitar a promessa',
 			'games.exodus.invokeDone' => 'A promessa reergue o povo!',
 			'games.exodus.lostTitle' => 'O povo desanimou',

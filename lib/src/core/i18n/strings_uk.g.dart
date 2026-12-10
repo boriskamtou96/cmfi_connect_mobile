@@ -5467,7 +5467,8 @@ class _Translations$games$exodus$uk extends Translations$games$exodus$fr {
 	@override String get trialFailed => 'Випробування провалено';
 	@override String get trialSkipped => 'Випробування пропущено за тебе.';
 	@override String get falterTitle => 'Народ хитається';
-	@override String falterText({required Object gauge}) => '${gauge} на межі. Промов обітницю, щоб підняти народ.';
+	@override String get falterText => 'Промов обітницю, щоб підняти народ.';
+	@override late final _Translations$games$exodus$fallen$uk fallen = _Translations$games$exodus$fallen$uk._(_root);
 	@override String get invoke => 'Промовити обітницю';
 	@override String get invokeDone => 'Обітниця підіймає народ!';
 	@override String get lostTitle => 'Народ занепав духом';
@@ -6355,6 +6356,18 @@ class _Translations$journey$steps$firstEncouragement$uk extends Translations$jou
 	// Translations
 	@override String get title => 'Підбадьорювач';
 	@override String get text => 'Надішли слово підбадьорення учневі.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$uk extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Віра народу на межі.';
+	@override String get supplies => 'Запаси скінчилися.';
+	@override String get unity => 'Народ розділяється.';
 }
 
 // Path: tour.steps.homeDay
@@ -9978,7 +9991,10 @@ extension on TranslationsUk {
 			'games.exodus.trialFailed' => 'Випробування провалено',
 			'games.exodus.trialSkipped' => 'Випробування пропущено за тебе.',
 			'games.exodus.falterTitle' => 'Народ хитається',
-			'games.exodus.falterText' => ({required Object gauge}) => '${gauge} на межі. Промов обітницю, щоб підняти народ.',
+			'games.exodus.falterText' => 'Промов обітницю, щоб підняти народ.',
+			'games.exodus.fallen.faith' => 'Віра народу на межі.',
+			'games.exodus.fallen.supplies' => 'Запаси скінчилися.',
+			'games.exodus.fallen.unity' => 'Народ розділяється.',
 			'games.exodus.invoke' => 'Промовити обітницю',
 			'games.exodus.invokeDone' => 'Обітниця підіймає народ!',
 			'games.exodus.lostTitle' => 'Народ занепав духом',

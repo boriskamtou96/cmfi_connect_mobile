@@ -5306,7 +5306,8 @@ class _Translations$games$exodus$ro extends Translations$games$exodus$fr {
 	@override String get trialFailed => 'Încercare ratată';
 	@override String get trialSkipped => 'Încercarea a fost sărită pentru tine.';
 	@override String get falterTitle => 'Poporul se clatină';
-	@override String falterText({required Object gauge}) => '${gauge} e pe sfârșite. Rostește promisiunea ca să ridici poporul.';
+	@override String get falterText => 'Rostește promisiunea ca să ridici poporul.';
+	@override late final _Translations$games$exodus$fallen$ro fallen = _Translations$games$exodus$fallen$ro._(_root);
 	@override String get invoke => 'Rostește promisiunea';
 	@override String get invokeDone => 'Promisiunea ridică poporul!';
 	@override String get lostTitle => 'Poporul s-a descurajat';
@@ -6184,6 +6185,18 @@ class _Translations$journey$steps$firstEncouragement$ro extends Translations$jou
 	// Translations
 	@override String get title => 'Încurajator';
 	@override String get text => 'Trimite un cuvânt de încurajare unui ucenic.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$ro extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Credința poporului e pe sfârșite.';
+	@override String get supplies => 'Proviziile s-au terminat.';
+	@override String get unity => 'Poporul se dezbină.';
 }
 
 // Path: tour.steps.homeDay
@@ -9808,7 +9821,10 @@ extension on TranslationsRo {
 			'games.exodus.trialFailed' => 'Încercare ratată',
 			'games.exodus.trialSkipped' => 'Încercarea a fost sărită pentru tine.',
 			'games.exodus.falterTitle' => 'Poporul se clatină',
-			'games.exodus.falterText' => ({required Object gauge}) => '${gauge} e pe sfârșite. Rostește promisiunea ca să ridici poporul.',
+			'games.exodus.falterText' => 'Rostește promisiunea ca să ridici poporul.',
+			'games.exodus.fallen.faith' => 'Credința poporului e pe sfârșite.',
+			'games.exodus.fallen.supplies' => 'Proviziile s-au terminat.',
+			'games.exodus.fallen.unity' => 'Poporul se dezbină.',
 			'games.exodus.invoke' => 'Rostește promisiunea',
 			'games.exodus.invokeDone' => 'Promisiunea ridică poporul!',
 			'games.exodus.lostTitle' => 'Poporul s-a descurajat',

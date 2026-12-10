@@ -4098,7 +4098,12 @@
       "trialFailed": "Prövningen misslyckades",
       "trialSkipped": "Prövningen har hoppats över åt dig.",
       "falterTitle": "Folket vacklar",
-      "falterText": "{gauge} håller på att ta slut. Läs upp löftet för att resa upp folket.",
+      "falterText": "Läs upp löftet för att resa upp folket.",
+      "fallen": {
+        "faith": "Folkets tro håller på att ta slut.",
+        "supplies": "Förråden är slut.",
+        "unity": "Folket är splittrat."
+      },
       "invoke": "Läs upp löftet",
       "invokeDone": "Löftet reser upp folket!",
       "lostTitle": "Folket har tappat modet",

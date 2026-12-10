@@ -344,7 +344,13 @@ class _Episode extends HookConsumerWidget {
               const SizedBox(height: 14),
               _Title(texts.falterTitle),
               const SizedBox(height: 10),
-              _Story(texts.falterText(gauge: gaugeName(t, current.falling!))),
+              _Story(switch (current.falling!) {
+                Gauge.faith => texts.fallen.faith,
+                Gauge.supplies => texts.fallen.supplies,
+                Gauge.unity => texts.fallen.unity,
+              }),
+              const SizedBox(height: 8),
+              _Hint(texts.falterText),
             ],
           );
         case ExodusPhase.engrave:

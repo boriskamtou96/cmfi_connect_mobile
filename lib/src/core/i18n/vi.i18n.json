@@ -3938,7 +3938,12 @@
       "trialFailed": "Thử thách thất bại",
       "trialSkipped": "Thử thách này đã được bỏ qua cho bạn.",
       "falterTitle": "Dân sự chao đảo",
-      "falterText": "{gauge} đã cạn. Hãy đọc lời hứa để vực dân sự dậy.",
+      "falterText": "Hãy đọc lời hứa để vực dân sự dậy.",
+      "fallen": {
+        "faith": "Đức tin của dân sự đã cạn.",
+        "supplies": "Lương thực đã hết.",
+        "unity": "Dân sự đang chia rẽ."
+      },
       "invoke": "Đọc lời hứa",
       "invokeDone": "Lời hứa vực dân sự dậy!",
       "lostTitle": "Dân sự đã ngã lòng",

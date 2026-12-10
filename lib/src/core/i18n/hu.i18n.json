@@ -4100,7 +4100,12 @@
       "trialFailed": "Sikertelen próba",
       "trialSkipped": "A próbát átugrottuk helyetted.",
       "falterTitle": "A nép inog",
-      "falterText": "Elfogyóban: {gauge}. Mondd el az ígéretet, hogy talpra állítsd a népet.",
+      "falterText": "Mondd el az ígéretet, hogy talpra állítsd a népet.",
+      "fallen": {
+        "faith": "A nép hite elfogyóban.",
+        "supplies": "Elfogyott az élelem.",
+        "unity": "A nép széthúz."
+      },
       "invoke": "Ígéret elmondása",
       "invokeDone": "Az ígéret talpra állítja a népet!",
       "lostTitle": "A nép elcsüggedt",

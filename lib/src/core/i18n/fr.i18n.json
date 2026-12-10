@@ -4097,7 +4097,12 @@
       "trialFailed": "Épreuve ratée",
       "trialSkipped": "L’épreuve est passée pour toi.",
       "falterTitle": "Le peuple vacille",
-      "falterText": "{gauge} est à bout. Récite la promesse pour relever le peuple.",
+      "falterText": "Récite la promesse pour relever le peuple.",
+      "fallen": {
+        "faith": "La foi du peuple est à bout.",
+        "supplies": "Les vivres sont épuisés.",
+        "unity": "Le peuple se divise."
+      },
       "invoke": "Réciter la promesse",
       "invokeDone": "La promesse relève le peuple !",
       "lostTitle": "Le peuple s’est découragé",

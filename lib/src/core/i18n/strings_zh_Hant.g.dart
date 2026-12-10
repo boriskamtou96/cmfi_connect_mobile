@@ -4982,7 +4982,8 @@ class _Translations$games$exodus$zh_Hant extends Translations$games$exodus$zh {
 	@override String get trialFailed => '考驗失敗';
 	@override String get trialSkipped => '這次考驗已為你跳過。';
 	@override String get falterTitle => '百姓動搖了';
-	@override String falterText({required Object gauge}) => '${gauge}快耗盡了。背出應許，讓百姓重新站起來。';
+	@override String get falterText => '背出應許，讓百姓重新站起來。';
+	@override late final _Translations$games$exodus$fallen$zh_Hant fallen = _Translations$games$exodus$fallen$zh_Hant._(_root);
 	@override String get invoke => '背出應許';
 	@override String get invokeDone => '應許讓百姓重新站起來了！';
 	@override String get lostTitle => '百姓灰心了';
@@ -5840,6 +5841,18 @@ class _Translations$journey$steps$firstEncouragement$zh_Hant extends Translation
 	// Translations
 	@override String get title => '鼓勵者';
 	@override String get text => '傳一句鼓勵的話給一位門徒。';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$zh_Hant extends Translations$games$exodus$fallen$zh {
+	_Translations$games$exodus$fallen$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => '百姓的信心快耗盡了。';
+	@override String get supplies => '糧食吃完了。';
+	@override String get unity => '百姓四分五裂。';
 }
 
 // Path: tour.steps.homeDay
@@ -9463,7 +9476,10 @@ extension on TranslationsZhHant {
 			'games.exodus.trialFailed' => '考驗失敗',
 			'games.exodus.trialSkipped' => '這次考驗已為你跳過。',
 			'games.exodus.falterTitle' => '百姓動搖了',
-			'games.exodus.falterText' => ({required Object gauge}) => '${gauge}快耗盡了。背出應許，讓百姓重新站起來。',
+			'games.exodus.falterText' => '背出應許，讓百姓重新站起來。',
+			'games.exodus.fallen.faith' => '百姓的信心快耗盡了。',
+			'games.exodus.fallen.supplies' => '糧食吃完了。',
+			'games.exodus.fallen.unity' => '百姓四分五裂。',
 			'games.exodus.invoke' => '背出應許',
 			'games.exodus.invokeDone' => '應許讓百姓重新站起來了！',
 			'games.exodus.lostTitle' => '百姓灰心了',

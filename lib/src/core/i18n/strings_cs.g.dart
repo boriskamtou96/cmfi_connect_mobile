@@ -5304,7 +5304,8 @@ class _Translations$games$exodus$cs extends Translations$games$exodus$fr {
 	@override String get trialFailed => 'Zkouška nevyšla';
 	@override String get trialSkipped => 'Zkoušku jsme za tebe přeskočili.';
 	@override String get falterTitle => 'Lid kolísá';
-	@override String falterText({required Object gauge}) => '${gauge} dochází. Odříkej zaslíbení a pozvedni lid.';
+	@override String get falterText => 'Odříkej zaslíbení a pozvedni lid.';
+	@override late final _Translations$games$exodus$fallen$cs fallen = _Translations$games$exodus$fallen$cs._(_root);
 	@override String get invoke => 'Odříkat zaslíbení';
 	@override String get invokeDone => 'Zaslíbení pozvedá lid!';
 	@override String get lostTitle => 'Lid ztratil odvahu';
@@ -6182,6 +6183,18 @@ class _Translations$journey$steps$firstEncouragement$cs extends Translations$jou
 	// Translations
 	@override String get title => 'Povzbuzovatel';
 	@override String get text => 'Pošli povzbuzující slovo učedníkovi.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$cs extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Víra lidu dochází.';
+	@override String get supplies => 'Zásoby došly.';
+	@override String get unity => 'Lid se rozděluje.';
 }
 
 // Path: tour.steps.homeDay
@@ -9804,7 +9817,10 @@ extension on TranslationsCs {
 			'games.exodus.trialFailed' => 'Zkouška nevyšla',
 			'games.exodus.trialSkipped' => 'Zkoušku jsme za tebe přeskočili.',
 			'games.exodus.falterTitle' => 'Lid kolísá',
-			'games.exodus.falterText' => ({required Object gauge}) => '${gauge} dochází. Odříkej zaslíbení a pozvedni lid.',
+			'games.exodus.falterText' => 'Odříkej zaslíbení a pozvedni lid.',
+			'games.exodus.fallen.faith' => 'Víra lidu dochází.',
+			'games.exodus.fallen.supplies' => 'Zásoby došly.',
+			'games.exodus.fallen.unity' => 'Lid se rozděluje.',
 			'games.exodus.invoke' => 'Odříkat zaslíbení',
 			'games.exodus.invokeDone' => 'Zaslíbení pozvedá lid!',
 			'games.exodus.lostTitle' => 'Lid ztratil odvahu',

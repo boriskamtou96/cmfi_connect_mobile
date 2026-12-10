@@ -5133,7 +5133,8 @@ class _Translations$games$exodus$de extends Translations$games$exodus$fr {
 	@override String get trialFailed => 'Prüfung nicht bestanden';
 	@override String get trialSkipped => 'Die Prüfung wurde für dich übersprungen.';
 	@override String get falterTitle => 'Das Volk wankt';
-	@override String falterText({required Object gauge}) => '${gauge} ist erschöpft. Sprich die Verheißung, um das Volk aufzurichten.';
+	@override String get falterText => 'Sprich die Verheißung, um das Volk aufzurichten.';
+	@override late final _Translations$games$exodus$fallen$de fallen = _Translations$games$exodus$fallen$de._(_root);
 	@override String get invoke => 'Verheißung sprechen';
 	@override String get invokeDone => 'Die Verheißung richtet das Volk auf!';
 	@override String get lostTitle => 'Das Volk hat den Mut verloren';
@@ -6001,6 +6002,18 @@ class _Translations$journey$steps$firstEncouragement$de extends Translations$jou
 	// Translations
 	@override String get title => 'Ermutiger';
 	@override String get text => 'Einem Jünger ein ermutigendes Wort senden.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$de extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Der Glaube des Volkes ist erschöpft.';
+	@override String get supplies => 'Die Vorräte sind aufgebraucht.';
+	@override String get unity => 'Das Volk ist zerstritten.';
 }
 
 // Path: tour.steps.homeDay
@@ -9615,7 +9628,10 @@ extension on TranslationsDe {
 			'games.exodus.trialFailed' => 'Prüfung nicht bestanden',
 			'games.exodus.trialSkipped' => 'Die Prüfung wurde für dich übersprungen.',
 			'games.exodus.falterTitle' => 'Das Volk wankt',
-			'games.exodus.falterText' => ({required Object gauge}) => '${gauge} ist erschöpft. Sprich die Verheißung, um das Volk aufzurichten.',
+			'games.exodus.falterText' => 'Sprich die Verheißung, um das Volk aufzurichten.',
+			'games.exodus.fallen.faith' => 'Der Glaube des Volkes ist erschöpft.',
+			'games.exodus.fallen.supplies' => 'Die Vorräte sind aufgebraucht.',
+			'games.exodus.fallen.unity' => 'Das Volk ist zerstritten.',
 			'games.exodus.invoke' => 'Verheißung sprechen',
 			'games.exodus.invokeDone' => 'Die Verheißung richtet das Volk auf!',
 			'games.exodus.lostTitle' => 'Das Volk hat den Mut verloren',

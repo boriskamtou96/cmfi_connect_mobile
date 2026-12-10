@@ -5142,7 +5142,8 @@ class _Translations$games$exodus$en extends Translations$games$exodus$fr {
 	@override String get trialFailed => 'Trial failed';
 	@override String get trialSkipped => 'The trial was skipped for you.';
 	@override String get falterTitle => 'The people falter';
-	@override String falterText({required Object gauge}) => '${gauge} has run out. Recite the promise to lift the people up.';
+	@override String get falterText => 'Recite the promise to lift the people up.';
+	@override late final _Translations$games$exodus$fallen$en fallen = _Translations$games$exodus$fallen$en._(_root);
 	@override String get invoke => 'Recite the promise';
 	@override String get invokeDone => 'The promise lifts the people up!';
 	@override String get lostTitle => 'The people lost heart';
@@ -6010,6 +6011,18 @@ class _Translations$journey$steps$firstEncouragement$en extends Translations$jou
 	// Translations
 	@override String get title => 'Encourager';
 	@override String get text => 'Send a word of encouragement to a disciple.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$en extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'The people\'s faith has run out.';
+	@override String get supplies => 'The supplies have run out.';
+	@override String get unity => 'The people are falling apart.';
 }
 
 // Path: tour.steps.homeDay
@@ -9632,7 +9645,10 @@ extension on TranslationsEn {
 			'games.exodus.trialFailed' => 'Trial failed',
 			'games.exodus.trialSkipped' => 'The trial was skipped for you.',
 			'games.exodus.falterTitle' => 'The people falter',
-			'games.exodus.falterText' => ({required Object gauge}) => '${gauge} has run out. Recite the promise to lift the people up.',
+			'games.exodus.falterText' => 'Recite the promise to lift the people up.',
+			'games.exodus.fallen.faith' => 'The people\'s faith has run out.',
+			'games.exodus.fallen.supplies' => 'The supplies have run out.',
+			'games.exodus.fallen.unity' => 'The people are falling apart.',
 			'games.exodus.invoke' => 'Recite the promise',
 			'games.exodus.invokeDone' => 'The promise lifts the people up!',
 			'games.exodus.lostTitle' => 'The people lost heart',

@@ -5467,7 +5467,8 @@ class _Translations$games$exodus$pl extends Translations$games$exodus$fr {
 	@override String get trialFailed => 'Próba nieudana';
 	@override String get trialSkipped => 'Pominęliśmy za ciebie tę próbę.';
 	@override String get falterTitle => 'Lud się chwieje';
-	@override String falterText({required Object gauge}) => '${gauge} na wyczerpaniu. Wyrecytuj obietnicę, aby podnieść lud.';
+	@override String get falterText => 'Wyrecytuj obietnicę, aby podnieść lud.';
+	@override late final _Translations$games$exodus$fallen$pl fallen = _Translations$games$exodus$fallen$pl._(_root);
 	@override String get invoke => 'Wyrecytuj obietnicę';
 	@override String get invokeDone => 'Obietnica podnosi lud!';
 	@override String get lostTitle => 'Lud stracił ducha';
@@ -6355,6 +6356,18 @@ class _Translations$journey$steps$firstEncouragement$pl extends Translations$jou
 	// Translations
 	@override String get title => 'Zachęcający';
 	@override String get text => 'Wyślij słowo zachęty uczniowi.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$pl extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$pl._(TranslationsPl root) : this._root = root, super.internal(root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Wiara ludu jest na wyczerpaniu.';
+	@override String get supplies => 'Zapasy się skończyły.';
+	@override String get unity => 'Lud się dzieli.';
 }
 
 // Path: tour.steps.homeDay
@@ -9978,7 +9991,10 @@ extension on TranslationsPl {
 			'games.exodus.trialFailed' => 'Próba nieudana',
 			'games.exodus.trialSkipped' => 'Pominęliśmy za ciebie tę próbę.',
 			'games.exodus.falterTitle' => 'Lud się chwieje',
-			'games.exodus.falterText' => ({required Object gauge}) => '${gauge} na wyczerpaniu. Wyrecytuj obietnicę, aby podnieść lud.',
+			'games.exodus.falterText' => 'Wyrecytuj obietnicę, aby podnieść lud.',
+			'games.exodus.fallen.faith' => 'Wiara ludu jest na wyczerpaniu.',
+			'games.exodus.fallen.supplies' => 'Zapasy się skończyły.',
+			'games.exodus.fallen.unity' => 'Lud się dzieli.',
 			'games.exodus.invoke' => 'Wyrecytuj obietnicę',
 			'games.exodus.invokeDone' => 'Obietnica podnosi lud!',
 			'games.exodus.lostTitle' => 'Lud stracił ducha',

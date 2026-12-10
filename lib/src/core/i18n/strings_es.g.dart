@@ -5137,7 +5137,8 @@ class _Translations$games$exodus$es extends Translations$games$exodus$fr {
 	@override String get trialFailed => 'Prueba fallida';
 	@override String get trialSkipped => 'La prueba se ha saltado por ti.';
 	@override String get falterTitle => 'El pueblo vacila';
-	@override String falterText({required Object gauge}) => '${gauge} está al límite. Recita la promesa para levantar al pueblo.';
+	@override String get falterText => 'Recita la promesa para levantar al pueblo.';
+	@override late final _Translations$games$exodus$fallen$es fallen = _Translations$games$exodus$fallen$es._(_root);
 	@override String get invoke => 'Recitar la promesa';
 	@override String get invokeDone => '¡La promesa levanta al pueblo!';
 	@override String get lostTitle => 'El pueblo se ha desanimado';
@@ -6005,6 +6006,18 @@ class _Translations$journey$steps$firstEncouragement$es extends Translations$jou
 	// Translations
 	@override String get title => 'Alentador';
 	@override String get text => 'Enviar una palabra de aliento a un discípulo.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$es extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'La fe del pueblo está al límite.';
+	@override String get supplies => 'Los víveres se han agotado.';
+	@override String get unity => 'El pueblo se divide.';
 }
 
 // Path: tour.steps.homeDay
@@ -9623,7 +9636,10 @@ extension on TranslationsEs {
 			'games.exodus.trialFailed' => 'Prueba fallida',
 			'games.exodus.trialSkipped' => 'La prueba se ha saltado por ti.',
 			'games.exodus.falterTitle' => 'El pueblo vacila',
-			'games.exodus.falterText' => ({required Object gauge}) => '${gauge} está al límite. Recita la promesa para levantar al pueblo.',
+			'games.exodus.falterText' => 'Recita la promesa para levantar al pueblo.',
+			'games.exodus.fallen.faith' => 'La fe del pueblo está al límite.',
+			'games.exodus.fallen.supplies' => 'Los víveres se han agotado.',
+			'games.exodus.fallen.unity' => 'El pueblo se divide.',
 			'games.exodus.invoke' => 'Recitar la promesa',
 			'games.exodus.invokeDone' => '¡La promesa levanta al pueblo!',
 			'games.exodus.lostTitle' => 'El pueblo se ha desanimado',

@@ -5142,7 +5142,8 @@ class _Translations$games$exodus$ca extends Translations$games$exodus$fr {
 	@override String get trialFailed => 'Prova fallida';
 	@override String get trialSkipped => 'La prova s’ha saltat per tu.';
 	@override String get falterTitle => 'El poble vacil·la';
-	@override String falterText({required Object gauge}) => '${gauge} és al límit. Recita la promesa per aixecar el poble.';
+	@override String get falterText => 'Recita la promesa per aixecar el poble.';
+	@override late final _Translations$games$exodus$fallen$ca fallen = _Translations$games$exodus$fallen$ca._(_root);
 	@override String get invoke => 'Recita la promesa';
 	@override String get invokeDone => 'La promesa aixeca el poble!';
 	@override String get lostTitle => 'El poble s’ha desanimat';
@@ -6010,6 +6011,18 @@ class _Translations$journey$steps$firstEncouragement$ca extends Translations$jou
 	// Translations
 	@override String get title => 'Animador';
 	@override String get text => 'Envia unes paraules d\'ànim a un deixeble.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$ca extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'La fe del poble és al límit.';
+	@override String get supplies => 'Els queviures s\'han acabat.';
+	@override String get unity => 'El poble es divideix.';
 }
 
 // Path: tour.steps.homeDay
@@ -9632,7 +9645,10 @@ extension on TranslationsCa {
 			'games.exodus.trialFailed' => 'Prova fallida',
 			'games.exodus.trialSkipped' => 'La prova s’ha saltat per tu.',
 			'games.exodus.falterTitle' => 'El poble vacil·la',
-			'games.exodus.falterText' => ({required Object gauge}) => '${gauge} és al límit. Recita la promesa per aixecar el poble.',
+			'games.exodus.falterText' => 'Recita la promesa per aixecar el poble.',
+			'games.exodus.fallen.faith' => 'La fe del poble és al límit.',
+			'games.exodus.fallen.supplies' => 'Els queviures s\'han acabat.',
+			'games.exodus.fallen.unity' => 'El poble es divideix.',
 			'games.exodus.invoke' => 'Recita la promesa',
 			'games.exodus.invokeDone' => 'La promesa aixeca el poble!',
 			'games.exodus.lostTitle' => 'El poble s’ha desanimat',

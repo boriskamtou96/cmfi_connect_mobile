@@ -78,6 +78,7 @@ Règles de dépendance :
 - JSON en snake_case automatique (`build.yaml`). Exception connue : `accessToken` au login (`@JsonKey`).
 - Dates vers l'API : `date.toApiDate()` (`YYYY-MM-DD`). Durées : minutes en `int`, affichées avec `toDurationLabel()`.
 - Un repository seulement s'il apporte quelque chose (cache, combinaison de sources, conversion DTO vers domaine). Sinon le notifier appelle l'API directement.
+- Toute image réseau passe par le cache disque (cached_network_image, son `DefaultCacheManager`) : `MediaPicture` ou `MediaImages.of(url)` pour les images du serveur (photos des membres par `MemberAvatar`, affiches des évènements, pochettes des enseignements et des recueils, images des annonces), `VerseImages` pour celles de YouVersion. Jamais `Image.network`, `NetworkImage` ni `FadeInImage.network` : `test/core/network_images_cached_test.dart` échoue. L'adresse est la clé du cache : le serveur donne à chaque fichier un nom aléatoire jamais réutilisé (`Cache-Control: public, max-age=31536000, immutable`), donc une photo de profil changée a une nouvelle adresse et s'affiche tout de suite (`gaplessPlayback` garde l'ancienne pendant le chargement). Une image dont l'adresse changerait d'un appel à l'autre (jeton signé, `?v=`) demanderait un `cacheKey` stable. La pochette d'un enseignement sur l'écran verrouillé (`artUri`) passe par le même cache (audio_service utilise aussi `DefaultCacheManager`).
 
 ## Accueil
 

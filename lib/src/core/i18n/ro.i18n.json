@@ -4245,6 +4245,202 @@
       "one": "{n} inimă",
       "few": "{n} inimi",
       "other": "{n} de inimi"
+    },
+    "exodus": {
+      "faith": "Credință",
+      "supplies": "Provizii",
+      "unity": "Unitate",
+      "gauge": "{name}, {n} din {total}",
+      "promiseTitle": "Promisiunea etapei",
+      "promiseKeep": "Păstreaz-o: vei avea nevoie de ea.",
+      "next": "Continuă",
+      "skipStory": "Sari peste poveste",
+      "trialStart": "Începe încercarea",
+      "trialPassed": "Încercare reușită!",
+      "trialFair": "Încercare trecută",
+      "trialFailed": "Încercare ratată",
+      "trialSkipped": "Încercarea a fost sărită pentru tine.",
+      "falterTitle": "Poporul se clatină",
+      "falterText": "{gauge} e pe sfârșite. Rostește promisiunea ca să ridici poporul.",
+      "invoke": "Rostește promisiunea",
+      "invokeDone": "Promisiunea ridică poporul!",
+      "lostTitle": "Poporul s-a descurajat",
+      "lostText": "Reia etapa de la început: promisiunea te așteaptă.",
+      "retry": "Reia etapa",
+      "engraveTitle": "Gravează promisiunea",
+      "engraveHint": "Atinge cuvintele care lipsesc, în ordine.",
+      "engraveFlawless": "Gravată fără greșeală!",
+      "mistakes(plural, param=n)": {
+        "one": "{n} greșeală",
+        "few": "{n} greșeli",
+        "other": "{n} de greșeli"
+      },
+      "stars(plural, param=n)": {
+        "one": "{n} stea din 3",
+        "few": "{n} stele din 3",
+        "other": "{n} de stele din 3"
+      },
+      "seconds(plural, param=n)": {
+        "one": "{n} secundă",
+        "few": "{n} secunde",
+        "other": "{n} de secunde"
+      },
+      "promises": "Promisiunile mele",
+      "promisesEmpty": "Treci o etapă ca să-ți gravezi prima promisiune.",
+      "bricksHint": "Atinge ecranul ca să lași cărămida exact deasupra stivei.",
+      "marchHint": "Atinge deasupra sau dedesubtul tău ca să schimbi șirul. Ocolește stâncile, adună familiile.",
+      "springsHint": "Atinge canalele ca să le rotești și du apa izvoarelor până la finici.",
+      "trials": [
+        "Cărămizile",
+        "Stâlpul de foc",
+        "Printre ape",
+        "Cele douăsprezece izvoare"
+      ],
+      "story": [
+        [
+          "În Egipt, Faraon a făcut din poporul tău robi: cărămizi, lut și lovituri.",
+          "Moise și Aaron îi cer să lase pe Israel să plece. Faraon refuză.",
+          "Mai rău: nu le mai dă paie, dar cere tot atâtea cărămizi ca înainte."
+        ],
+        [
+          "Zece urgii au lovit Egiptul. Noaptea aceasta e ultima.",
+          "Fiecare familie mănâncă mielul de Paște, gata de drum, cu toiagul în mână.",
+          "Dimineața, Faraon cedează: Israel iese din Egipt."
+        ],
+        [
+          "Faraon regretă că a lăsat pe Israel să plece: carele lui vă urmăresc.",
+          "Înaintea voastră, marea. În urma voastră, oastea Egiptului.",
+          "Moise își întinde mâna, și un vânt de răsărit suflă toată noaptea."
+        ],
+        [
+          "Trei zile în pustia Șur, fără să găsiți apă.",
+          "La Mara, apa e amară: nimeni nu o poate bea.",
+          "Poporul cârtește împotriva lui Moise: „Ce vom bea?”"
+        ]
+      ],
+      "questions": [
+        [
+          "Vătaful strigă: lipsesc cărămizi. Ce faci?",
+          "Vecinul tău nu și-a terminat numărul de cărămizi. Va fi bătut."
+        ],
+        [
+          "Moise a spus să mâncați Paștele în grabă, îmbrăcați de drum. Fratele tău crede că nu are rost.",
+          "Pe drum, niște străini cer să plece împreună cu Israel."
+        ],
+        [
+          "Poporul intră în panică: „Nu erau oare morminte în Egipt, de ne-ai adus să murim în pustiu?” Dar tu?",
+          "Sunteți pe celălalt mal. Apele s-au întors peste care."
+        ],
+        [
+          "Setea îți arde gâtul. Ce faci?",
+          "La Elim sunt douăsprezece izvoare și șaptezeci de finici. Tabăra se așază."
+        ]
+      ],
+      "choices": [
+        [
+          [
+            "Să strigi la Dumnezeu cu ai tăi",
+            "Să aduni pe ascuns miriște",
+            "Să dai vina pe Moise și Aaron"
+          ],
+          [
+            "Să-i dai o parte din cărămizile tale",
+            "Să-ți spui că Dumnezeu v-a uitat",
+            "Să-i amintești promisiunea făcută lui Avraam"
+          ]
+        ],
+        [
+          [
+            "Să faci exact ce a spus Dumnezeu",
+            "Să vă umpleți întâi sacii",
+            "Să-ți bați joc de aceste porunci"
+          ],
+          [
+            "Să-i primești în tabără",
+            "Să le dai proviziile tale de drum",
+            "Să te rogi pentru ei și să-i duci la Moise"
+          ]
+        ],
+        [
+          [
+            "Să strigi cu ei împotriva lui Moise",
+            "Să taci și să aștepți pe Domnul",
+            "Să-ți liniștești familia și s-o ții lângă tine"
+          ],
+          [
+            "Să cânți cu Moise și Maria",
+            "Să aduni ce a lăsat Egiptul pe țărm",
+            "Să te temi deja de restul drumului"
+          ]
+        ],
+        [
+          [
+            "Să cârtești cu ceilalți",
+            "Să strigi către Domnul, ca Moise",
+            "Să-ți păstrezi burduful pentru tine"
+          ],
+          [
+            "Să dai întâi de băut celor mai slabi",
+            "Să mulțumești Domnului care vindecă",
+            "Să risipești apa: e destulă"
+          ]
+        ]
+      ],
+      "outcomes": [
+        [
+          [
+            "Vă rugați până târziu în noapte. Mai puțină odihnă, dar Dumnezeu aude.",
+            "Îți faci numărul, dar fiecare se gândește doar la sine.",
+            "Ca logofeții lui Israel, te legi de Moise. Poporul se dezbină."
+          ],
+          [
+            "Te istovești, dar vecinul tău scapă. Poporul ține unul cu altul.",
+            "Descurajarea te cuprinde. Totuși, Dumnezeu Își aduce aminte de legământul Său.",
+            "Vă ridicați capul: Dumnezeu a făgăduit o țară părinților voștri."
+          ]
+        ],
+        [
+          [
+            "Familia ta e gata, cu toiagul în mână, cum a poruncit Dumnezeu.",
+            "Sacii sunt plini, dar ai pus lucrurile tale înaintea cuvântului lui Dumnezeu.",
+            "Batjocura ta seamănă îndoială în familie."
+          ],
+          [
+            "O mulțime de oameni de tot felul se suie împreună cu Israel. Tabăra crește.",
+            "Mănâncă pe săturate, dar drumul e lung și proviziile tale se topesc.",
+            "Moise îi primește. Împarți puțin, și credința ta crește."
+          ]
+        ],
+        [
+          [
+            "Frica pune stăpânire pe tine. Uiți tot ce a făcut deja Dumnezeu.",
+            "Rămâi calm, dar unii din jur te cred naiv.",
+            "Ai tăi se strâng lângă tine. Așteptați împreună."
+          ],
+          [
+            "Cântarea se înalță: „Domnul este tăria mea și pricina laudelor mele.”",
+            "Îți umpli sacii în timp ce ceilalți Îl laudă pe Dumnezeu. Ți se reproșează.",
+            "Abia ai văzut marea despărțindu-se, și deja te îndoiești."
+          ]
+        ],
+        [
+          [
+            "Cârtirile cresc și tabăra se ridică împotriva lui Moise.",
+            "Domnul îi arată lui Moise un lemn: aruncat în apă, o face dulce.",
+            "Burduful tău e încă plin, dar încrederea ta s-a închis."
+          ],
+          [
+            "Bătrânii și copiii beau primii. Tabăra își regăsește pacea.",
+            "Îți amintești cuvântul Lui: „Eu sunt Domnul, care te vindecă.”",
+            "Azi nu lipsește apa, dar burdufurile de drum sunt goale."
+          ]
+        ]
+      ],
+      "starCount(plural, param=n)": {
+        "one": "{n} stea",
+        "few": "{n} stele",
+        "other": "{n} de stele"
+      }
     }
   },
   "sheetImport": {

@@ -4082,6 +4082,198 @@
     "flightHearts(plural, param=n)": {
       "one": "{n} hjerte",
       "other": "{n} hjerter"
+    },
+    "exodus": {
+      "faith": "Tro",
+      "supplies": "Forråd",
+      "unity": "Enhed",
+      "gauge": "{name}, {n} af {total}",
+      "promiseTitle": "Etapens løfte",
+      "promiseKeep": "Gem det: du får brug for det.",
+      "next": "Fortsæt",
+      "skipStory": "Spring fortællingen over",
+      "trialStart": "Begynd prøvelsen",
+      "trialPassed": "Prøvelsen lykkedes!",
+      "trialFair": "Prøvelsen klaret",
+      "trialFailed": "Prøvelsen mislykkedes",
+      "trialSkipped": "Prøvelsen er sprunget over for dig.",
+      "falterTitle": "Folket vakler",
+      "falterText": "{gauge} er ved at slippe op. Fremsig løftet for at rejse folket.",
+      "invoke": "Fremsig løftet",
+      "invokeDone": "Løftet rejser folket!",
+      "lostTitle": "Folket har mistet modet",
+      "lostText": "Tag etapen forfra: løftet venter på dig.",
+      "retry": "Start etapen forfra",
+      "engraveTitle": "Indgravér løftet",
+      "engraveHint": "Tryk på de ord, der mangler, i rækkefølge.",
+      "engraveFlawless": "Indgraveret uden fejl!",
+      "mistakes(plural, param=n)": {
+        "one": "{n} fejl",
+        "other": "{n} fejl"
+      },
+      "stars(plural, param=n)": {
+        "one": "{n} stjerne ud af 3",
+        "other": "{n} stjerner ud af 3"
+      },
+      "seconds(plural, param=n)": {
+        "one": "{n} sekund",
+        "other": "{n} sekunder"
+      },
+      "promises": "Mine løfter",
+      "promisesEmpty": "Klar en etape for at indgravere dit første løfte.",
+      "bricksHint": "Tryk på skærmen for at slippe murstenen lige over stablen.",
+      "marchHint": "Tryk over eller under dig for at skifte række. Undgå klipperne, saml familierne.",
+      "springsHint": "Tryk på kanalerne for at dreje dem, og led vandet fra kilderne hen til palmerne.",
+      "trials": [
+        "Murstenene",
+        "Ildstøtten",
+        "Mellem vandene",
+        "De tolv kilder"
+      ],
+      "story": [
+        [
+          "I Egypten har Farao gjort dit folk til slaver: mursten, mørtel og slag.",
+          "Moses og Aron beder ham lade Israel drage bort. Farao nægter.",
+          "Værre endnu: han tager halmen fra dem, men kræver lige så mange mursten som før."
+        ],
+        [
+          "Ti plager har ramt Egypten. I nat er den sidste.",
+          "Hver familie spiser påskelammet, klar til at drage af sted, med staven i hånden.",
+          "Om morgenen giver Farao efter: Israel forlader Egypten."
+        ],
+        [
+          "Farao fortryder, at han lod Israel gå: hans vogne forfølger jer.",
+          "Foran jer havet. Bag jer Egyptens hær.",
+          "Moses rækker hånden ud, og en østenvind blæser hele natten."
+        ],
+        [
+          "Tre dage i Shurs ørken uden at finde vand.",
+          "I Mara er vandet bittert: ingen kan drikke det.",
+          "Folket knurrer mod Moses: »Hvad skal vi drikke?«"
+        ]
+      ],
+      "questions": [
+        [
+          "Slavefogeden råber: der mangler mursten. Hvad gør du?",
+          "Din nabo har ikke nået sit antal mursten. Han vil blive slået."
+        ],
+        [
+          "Moses har sagt, at I skal spise påskemåltidet i hast, klædt på til at drage af sted. Din bror synes, det er unødvendigt.",
+          "På vejen beder fremmede om at drage med Israel."
+        ],
+        [
+          "Folket går i panik: »Var der ikke grave nok i Egypten?« Og du?",
+          "I er på den anden bred. Vandet er vendt tilbage over vognene."
+        ],
+        [
+          "Tørsten brænder i din hals. Hvad gør du?",
+          "I Elim er der tolv kilder og halvfjerds palmer. Lejren slår sig ned."
+        ]
+      ],
+      "choices": [
+        [
+          [
+            "Råbe til Gud sammen med dine",
+            "Samle strå i al hemmelighed",
+            "Anklage Moses og Aron"
+          ],
+          [
+            "Give ham nogle af dine mursten",
+            "Tænke, at Gud har glemt jer",
+            "Minde ham om løftet til Abraham"
+          ]
+        ],
+        [
+          [
+            "Gøre præcis, som Gud har sagt",
+            "Fylde jeres sække først",
+            "Gøre nar af de anvisninger"
+          ],
+          [
+            "Tage imod dem i lejren",
+            "Give dem din rejseproviant",
+            "Bede for dem og føre dem til Moses"
+          ]
+        ],
+        [
+          [
+            "Råbe med dem mod Moses",
+            "Tie og vente på HERREN",
+            "Berolige din familie og holde den tæt ved dig"
+          ],
+          [
+            "Synge med Moses og Mirjam",
+            "Samle det op, Egypten har efterladt på bredden",
+            "Allerede frygte resten af rejsen"
+          ]
+        ],
+        [
+          [
+            "Knurre med de andre",
+            "Råbe til HERREN ligesom Moses",
+            "Beholde din vandsæk for dig selv"
+          ],
+          [
+            "Lade de svageste drikke først",
+            "Takke HERREN, som helbreder",
+            "Sløse med vandet: der er nok"
+          ]
+        ]
+      ],
+      "outcomes": [
+        [
+          [
+            "I beder til langt ud på natten. Mindre hvile, men Gud hører.",
+            "Du når dit antal, men alle tænker kun på sig selv.",
+            "Ligesom Israels tilsynsmænd går du løs på Moses. Folket splittes."
+          ],
+          [
+            "Du slider dig op, men din nabo bliver skånet. Folket holder sammen.",
+            "Modløsheden tager fat i dig. Alligevel husker Gud sin pagt.",
+            "I løfter hovedet: Gud har lovet jeres fædre et land."
+          ]
+        ],
+        [
+          [
+            "Din familie er klar, med staven i hånden, som Gud har befalet.",
+            "Sækkene er fulde, men dine ting kom før Guds ord.",
+            "Din spot sår tvivl i familien."
+          ],
+          [
+            "En stor skare af alle slags folk drager op med Israel. Lejren vokser.",
+            "De spiser sig mætte, men vejen er lang, og dit forråd svinder.",
+            "Moses tager imod dem. Du deler lidt, og din tro vokser."
+          ]
+        ],
+        [
+          [
+            "Frygten tager over. Du glemmer alt, hvad Gud allerede har gjort.",
+            "Du bevarer roen, men omkring dig synes nogle, at du er naiv.",
+            "Dine egne trykker sig ind til dig. I venter sammen."
+          ],
+          [
+            "Sangen stiger: »HERREN er min styrke og min lovsang.«",
+            "Dine sække fyldes, mens de andre lovsynger Gud. Du får det at høre.",
+            "Du har lige set havet åbne sig, og allerede tvivler du."
+          ]
+        ],
+        [
+          [
+            "Knurren vokser, og lejren rejser sig mod Moses.",
+            "HERREN viser Moses et stykke træ: kastet i vandet gør det vandet sødt.",
+            "Din vandsæk er stadig fuld, men din tillid har lukket sig."
+          ],
+          [
+            "De gamle og børnene drikker først. Lejren finder fred igen.",
+            "Du husker hans ord: »Jeg er HERREN, din læge.«",
+            "Der mangler ikke vand i dag, men vandsækkene til rejsen er tomme."
+          ]
+        ]
+      ],
+      "starCount(plural, param=n)": {
+        "one": "{n} stjerne",
+        "other": "{n} stjerner"
+      }
     }
   },
   "sheetImport": {

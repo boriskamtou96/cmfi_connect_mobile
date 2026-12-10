@@ -3922,6 +3922,194 @@
     },
     "flightHearts(plural, param=n)": {
       "other": "{n} tim"
+    },
+    "exodus": {
+      "faith": "Đức tin",
+      "supplies": "Lương thực",
+      "unity": "Đoàn kết",
+      "gauge": "{name}, {n} trên {total}",
+      "promiseTitle": "Lời hứa của chặng",
+      "promiseKeep": "Hãy giữ lấy: bạn sẽ cần đến.",
+      "next": "Tiếp tục",
+      "skipStory": "Bỏ qua câu chuyện",
+      "trialStart": "Bắt đầu thử thách",
+      "trialPassed": "Vượt qua thử thách!",
+      "trialFair": "Đã qua thử thách",
+      "trialFailed": "Thử thách thất bại",
+      "trialSkipped": "Thử thách này đã được bỏ qua cho bạn.",
+      "falterTitle": "Dân sự chao đảo",
+      "falterText": "{gauge} đã cạn. Hãy đọc lời hứa để vực dân sự dậy.",
+      "invoke": "Đọc lời hứa",
+      "invokeDone": "Lời hứa vực dân sự dậy!",
+      "lostTitle": "Dân sự đã ngã lòng",
+      "lostText": "Hãy chơi lại chặng từ đầu: lời hứa đang chờ bạn.",
+      "retry": "Chơi lại chặng",
+      "engraveTitle": "Khắc ghi lời hứa",
+      "engraveHint": "Chạm vào các từ còn thiếu, theo đúng thứ tự.",
+      "engraveFlawless": "Khắc không sai chữ nào!",
+      "mistakes(plural, param=n)": {
+        "other": "{n} lỗi"
+      },
+      "stars(plural, param=n)": {
+        "other": "{n}/3 sao"
+      },
+      "seconds(plural, param=n)": {
+        "other": "{n} giây"
+      },
+      "promises": "Lời hứa của tôi",
+      "promisesEmpty": "Vượt qua một chặng để khắc lời hứa đầu tiên.",
+      "bricksHint": "Chạm màn hình để thả viên gạch ngay trên chồng gạch.",
+      "marchHint": "Chạm phía trên hoặc phía dưới bạn để đổi hàng. Tránh đá, tập hợp các gia đình.",
+      "springsHint": "Chạm vào các con kênh để xoay, dẫn nước từ các suối đến những cây chà là.",
+      "trials": [
+        "Những viên gạch",
+        "Trụ lửa",
+        "Giữa lòng biển",
+        "Mười hai suối nước"
+      ],
+      "story": [
+        [
+          "Tại Ai Cập, Pha-ra-ôn bắt dân tộc bạn làm nô lệ: gạch, hồ vữa và đòn roi.",
+          "Môi-se và A-rôn xin vua để Y-sơ-ra-ên ra đi. Pha-ra-ôn từ chối.",
+          "Tệ hơn: vua không phát rơm nữa, mà vẫn đòi đủ số gạch như trước."
+        ],
+        [
+          "Mười tai vạ đã giáng trên Ai Cập. Đêm nay là đêm cuối.",
+          "Mỗi gia đình ăn chiên con Lễ Vượt Qua, sẵn sàng lên đường, gậy cầm nơi tay.",
+          "Sáng ra, Pha-ra-ôn nhượng bộ: Y-sơ-ra-ên rời Ai Cập."
+        ],
+        [
+          "Pha-ra-ôn hối tiếc vì đã để Y-sơ-ra-ên đi: xe binh của vua đuổi theo các bạn.",
+          "Trước mặt là biển. Sau lưng là quân Ai Cập.",
+          "Môi-se giơ tay ra, và gió đông thổi suốt đêm."
+        ],
+        [
+          "Ba ngày trong đồng vắng Su-rơ mà không tìm được nước.",
+          "Tại Ma-ra, nước đắng: không ai uống được.",
+          "Dân sự lằm bằm cùng Môi-se: “Chúng tôi lấy chi uống?”"
+        ]
+      ],
+      "questions": [
+        [
+          "Viên đốc công quát: thiếu gạch rồi. Bạn làm gì?",
+          "Người hàng xóm chưa làm đủ số gạch. Anh ấy sắp bị đánh."
+        ],
+        [
+          "Môi-se dặn phải ăn Lễ Vượt Qua cách vội vàng, mặc sẵn đồ đi đường. Anh em bạn thấy điều đó vô ích.",
+          "Trên đường, có những người ngoại xin đi theo Y-sơ-ra-ên."
+        ],
+        [
+          "Dân sự hoảng loạn: “Xứ Ê-díp-tô há chẳng có nơi mồ mả, nên nỗi người mới dẫn chúng tôi vào đồng vắng đặng chết sao?” Còn bạn?",
+          "Các bạn đã sang bờ bên kia. Nước đã trở lại phủ lấp xe binh."
+        ],
+        [
+          "Cơn khát đốt cháy cổ họng bạn. Bạn làm gì?",
+          "Tại Ê-lim có mười hai suối nước và bảy mươi cây chà là. Dân sự đóng trại."
+        ]
+      ],
+      "choices": [
+        [
+          [
+            "Cùng gia đình kêu cầu Đức Chúa Trời",
+            "Lén đi gom gốc rạ",
+            "Đổ lỗi cho Môi-se và A-rôn"
+          ],
+          [
+            "Chia cho anh ấy một phần gạch của bạn",
+            "Nghĩ rằng Đức Chúa Trời đã quên các bạn",
+            "Nhắc anh ấy lời hứa với Áp-ra-ham"
+          ]
+        ],
+        [
+          [
+            "Làm đúng như lời Đức Chúa Trời phán",
+            "Lo chất đầy bao trước đã",
+            "Chế giễu những lời dặn ấy"
+          ],
+          [
+            "Đón họ vào trại",
+            "Cho họ lương thực đi đường của bạn",
+            "Cầu nguyện cho họ và dẫn họ đến Môi-se"
+          ]
+        ],
+        [
+          [
+            "Cùng họ la lối với Môi-se",
+            "Im lặng chờ đợi Đức Giê-hô-va",
+            "Trấn an gia đình và giữ họ bên mình"
+          ],
+          [
+            "Hát cùng Môi-se và Mi-ri-am",
+            "Nhặt những gì quân Ai Cập bỏ lại trên bờ",
+            "Đã lo sợ chặng đường phía trước"
+          ]
+        ],
+        [
+          [
+            "Lằm bằm cùng những người khác",
+            "Kêu cầu Đức Giê-hô-va như Môi-se",
+            "Giữ bầu nước cho riêng mình"
+          ],
+          [
+            "Cho người yếu nhất uống trước",
+            "Cảm tạ Đức Giê-hô-va, Đấng chữa lành",
+            "Phung phí nước: còn nhiều mà"
+          ]
+        ]
+      ],
+      "outcomes": [
+        [
+          [
+            "Các bạn cầu nguyện đến khuya. Ít nghỉ ngơi hơn, nhưng Đức Chúa Trời nghe.",
+            "Bạn đủ số gạch, nhưng ai cũng chỉ nghĩ đến mình.",
+            "Như các viên chức Y-sơ-ra-ên, bạn trách Môi-se. Dân sự chia rẽ."
+          ],
+          [
+            "Bạn kiệt sức, nhưng người hàng xóm thoát đòn. Dân sự đùm bọc nhau.",
+            "Bạn dần ngã lòng. Thế nhưng Đức Chúa Trời nhớ lại giao ước Ngài.",
+            "Các bạn ngẩng đầu lên: Đức Chúa Trời đã hứa ban xứ cho tổ phụ."
+          ]
+        ],
+        [
+          [
+            "Gia đình bạn đã sẵn sàng, gậy cầm nơi tay, như Đức Chúa Trời đã truyền.",
+            "Bao đã đầy, nhưng bạn đặt đồ đạc mình trước lời Đức Chúa Trời.",
+            "Lời chế giễu của bạn gieo nghi ngờ trong gia đình."
+          ],
+          [
+            "Một đám đông đủ hạng người cùng đi lên với Y-sơ-ra-ên. Trại lớn thêm.",
+            "Họ được ăn no, nhưng đường còn dài và lương thực của bạn vơi dần.",
+            "Môi-se tiếp nhận họ. Bạn chia sẻ một chút, và đức tin bạn lớn lên."
+          ]
+        ],
+        [
+          [
+            "Nỗi sợ lấn át. Bạn quên hết những gì Đức Chúa Trời đã làm.",
+            "Bạn vẫn bình tĩnh, nhưng vài người xung quanh cho rằng bạn ngây thơ.",
+            "Người nhà nép sát bên bạn. Mọi người cùng nhau chờ đợi."
+          ],
+          [
+            "Bài ca vang lên: “Đức Giê-hô-va là sức mạnh và sự ca tụng của tôi.”",
+            "Bạn chất đầy bao trong khi người khác ngợi khen Đức Chúa Trời. Người ta trách bạn.",
+            "Bạn vừa thấy biển rẽ ra, vậy mà đã nghi ngờ."
+          ]
+        ],
+        [
+          [
+            "Tiếng lằm bằm lớn dần và cả trại nổi lên chống Môi-se.",
+            "Đức Giê-hô-va chỉ cho Môi-se một khúc cây: ném xuống nước, nước liền ngọt.",
+            "Bầu nước của bạn vẫn đầy, nhưng lòng tin cậy đã khép lại."
+          ],
+          [
+            "Người già và trẻ em uống trước. Trại tìm lại bình an.",
+            "Bạn nhớ lời Ngài: “Ta là Đức Giê-hô-va, Đấng chữa bịnh cho ngươi.”",
+            "Hôm nay không thiếu nước, nhưng các bầu nước đi đường đều trống rỗng."
+          ]
+        ]
+      ],
+      "starCount(plural, param=n)": {
+        "other": "{n} sao"
+      }
     }
   },
   "sheetImport": {

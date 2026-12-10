@@ -4083,6 +4083,198 @@
     "flightHearts(plural, param=n)": {
       "one": "{n} kalp",
       "other": "{n} kalp"
+    },
+    "exodus": {
+      "faith": "İman",
+      "supplies": "Erzak",
+      "unity": "Birlik",
+      "gauge": "{name}, {total} üzerinden {n}",
+      "promiseTitle": "Bu aşamanın vaadi",
+      "promiseKeep": "Onu sakla: ona ihtiyacın olacak.",
+      "next": "Devam",
+      "skipStory": "Öyküyü geç",
+      "trialStart": "Sınavı başlat",
+      "trialPassed": "Sınav başarılı!",
+      "trialFair": "Sınav geçildi",
+      "trialFailed": "Sınav başarısız",
+      "trialSkipped": "Bu sınav senin için geçildi.",
+      "falterTitle": "Halk sarsılıyor",
+      "falterText": "{gauge} tükenmek üzere. Halkı ayağa kaldırmak için vaadi söyle.",
+      "invoke": "Vaadi söyle",
+      "invokeDone": "Vaat halkı ayağa kaldırıyor!",
+      "lostTitle": "Halk cesaretini yitirdi",
+      "lostText": "Aşamayı baştan oyna: vaat seni bekliyor.",
+      "retry": "Aşamayı yeniden başlat",
+      "engraveTitle": "Vaadi kazı",
+      "engraveHint": "Eksik sözcüklere sırayla dokun.",
+      "engraveFlawless": "Hatasız kazındı!",
+      "mistakes(plural, param=n)": {
+        "one": "{n} hata",
+        "other": "{n} hata"
+      },
+      "stars(plural, param=n)": {
+        "one": "3 üzerinden {n} yıldız",
+        "other": "3 üzerinden {n} yıldız"
+      },
+      "seconds(plural, param=n)": {
+        "one": "{n} saniye",
+        "other": "{n} saniye"
+      },
+      "promises": "Vaatlerim",
+      "promisesEmpty": "İlk vaadini kazımak için bir aşamayı geç.",
+      "bricksHint": "Tuğlayı yığının tam üstüne bırakmak için ekrana dokun.",
+      "marchHint": "Sıra değiştirmek için üstüne ya da altına dokun. Kayalardan kaçın, aileleri topla.",
+      "springsHint": "Kanalları çevirmek için onlara dokun ve pınarların suyunu hurma ağaçlarına ulaştır.",
+      "trials": [
+        "Tuğlalar",
+        "Ateş sütunu",
+        "Suların arasında",
+        "On iki pınar"
+      ],
+      "story": [
+        [
+          "Mısır'da firavun halkını köle yaptı: tuğla, harç ve dayak.",
+          "Musa ile Harun, İsrail'i salıvermesini istiyor. Firavun reddediyor.",
+          "Daha kötüsü: samanı kesiyor ama eskisi kadar tuğla istiyor."
+        ],
+        [
+          "On bela Mısır'ı vurdu. Bu gece sonuncusu.",
+          "Her aile Fısıh kuzusunu yiyor; yola hazır, değnek elde.",
+          "Sabah firavun boyun eğiyor: İsrail Mısır'dan çıkıyor."
+        ],
+        [
+          "Firavun İsrail'i salıverdiğine pişman: savaş arabaları peşinizde.",
+          "Önünüzde deniz. Arkanızda Mısır ordusu.",
+          "Musa elini uzatıyor ve bütün gece doğu rüzgârı esiyor."
+        ],
+        [
+          "Şur Çölü'nde üç gün geçiyor, su yok.",
+          "Mara'da su acı: kimse içemiyor.",
+          "Halk Musa'ya söyleniyor: “Ne içeceğiz?”"
+        ]
+      ],
+      "questions": [
+        [
+          "Angarya başı bağırıyor: tuğla eksik. Ne yaparsın?",
+          "Komşun tuğla sayısını tamamlayamadı. Dövülecek."
+        ],
+        [
+          "Musa, yola çıkacak gibi giyinip Fısıh'ı aceleyle yemenizi söyledi. Kardeşin bunu gereksiz buluyor.",
+          "Yolda bazı yabancılar İsrail'le birlikte gitmek istiyor."
+        ],
+        [
+          "Halk panik içinde: “Mısır'da mezar yok muydu da bizi çölde ölelim diye buraya getirdin?” Ya sen?",
+          "Karşı kıyıdasınız. Sular geri dönüp savaş arabalarını kapladı."
+        ],
+        [
+          "Susuzluk boğazını yakıyor. Ne yaparsın?",
+          "Elim'de on iki pınar ve yetmiş hurma ağacı var. Ordugâh kuruluyor."
+        ]
+      ],
+      "choices": [
+        [
+          [
+            "Ailenle birlikte Tanrı'ya yakarmak",
+            "Gizlice anız toplamak",
+            "Musa ile Harun'u suçlamak"
+          ],
+          [
+            "Tuğlalarından bir kısmını ona vermek",
+            "Tanrı'nın sizi unuttuğunu düşünmek",
+            "Ona İbrahim'e verilen vaadi hatırlatmak"
+          ]
+        ],
+        [
+          [
+            "Tanrı ne dediyse tam olarak onu yapmak",
+            "Önce çuvallarınızı doldurmak",
+            "Bu talimatlarla alay etmek"
+          ],
+          [
+            "Onları ordugâha kabul etmek",
+            "Yol erzakını onlara vermek",
+            "Onlar için dua edip Musa'ya götürmek"
+          ]
+        ],
+        [
+          [
+            "Onlarla birlikte Musa'ya bağırmak",
+            "Susup RAB'bi beklemek",
+            "Aileni yatıştırıp yanında tutmak"
+          ],
+          [
+            "Musa ve Miryam'la birlikte ezgi söylemek",
+            "Mısır'ın kıyıda bıraktıklarını toplamak",
+            "Yolun devamından şimdiden korkmak"
+          ]
+        ],
+        [
+          [
+            "Ötekilerle birlikte söylenmek",
+            "Musa gibi RAB'be yakarmak",
+            "Tulumunu kendine saklamak"
+          ],
+          [
+            "Önce en zayıflara su içirmek",
+            "Şifa veren RAB'be şükretmek",
+            "Suyu israf etmek: nasılsa yeterince var"
+          ]
+        ]
+      ],
+      "outcomes": [
+        [
+          [
+            "Gece geç saatlere kadar dua ediyorsunuz. Daha az dinlendiniz ama Tanrı duyuyor.",
+            "Sayını tutturdun ama artık herkes yalnızca kendini düşünüyor.",
+            "İsrailli yöneticiler gibi sen de Musa'ya çatıyorsun. Halk bölünüyor."
+          ],
+          [
+            "Tükendin ama komşun dayaktan kurtuldu. Halk birbirine kenetleniyor.",
+            "Umutsuzluk seni sarıyor. Yine de Tanrı antlaşmasını anımsıyor.",
+            "Başınızı kaldırıyorsunuz: Tanrı atalarınıza bir ülke vaat etti."
+          ]
+        ],
+        [
+          [
+            "Ailen hazır, değnek elde, tıpkı Tanrı'nın buyurduğu gibi.",
+            "Çuvallar dolu ama eşyaların Tanrı'nın sözünün önüne geçti.",
+            "Alayın ailede kuşku tohumları ekiyor."
+          ],
+          [
+            "Her türden kalabalık bir topluluk İsrail'le birlikte yola çıkıyor. Ordugâh büyüyor.",
+            "Karınları doyuyor ama yol uzun ve erzakın eriyor.",
+            "Musa onları kabul ediyor. Biraz paylaşıyorsun ve imanın büyüyor."
+          ]
+        ],
+        [
+          [
+            "Korku ağır basıyor. Tanrı'nın şimdiye dek yaptığı her şeyi unutuyorsun.",
+            "Sakin kalıyorsun ama çevrendekilerden bazıları seni saf buluyor.",
+            "Ailen sana sokuluyor. Birlikte bekliyorsunuz."
+          ],
+          [
+            "Ezgi yükseliyor: “RAB gücüm ve ezgimdir.”",
+            "Başkaları Tanrı'yı överken sen çuvallarını dolduruyorsun. Seni kınıyorlar.",
+            "Denizin yarıldığını az önce gördün, ama şimdiden kuşkudasın."
+          ]
+        ],
+        [
+          [
+            "Söylenmeler büyüyor ve ordugâh Musa'ya karşı ayaklanıyor.",
+            "RAB Musa'ya bir ağaç parçası gösteriyor: suya atılınca su tatlanıyor.",
+            "Tulumun hâlâ dolu ama güvenin kapandı."
+          ],
+          [
+            "Yaşlılar ve çocuklar önce içiyor. Ordugâh huzura kavuşuyor.",
+            "O'nun sözünü hatırlıyorsun: “Size şifa veren RAB benim.”",
+            "Bugün su eksik değil ama yol tulumları boş."
+          ]
+        ]
+      ],
+      "starCount(plural, param=n)": {
+        "one": "{n} yıldız",
+        "other": "{n} yıldız"
+      }
     }
   },
   "sheetImport": {

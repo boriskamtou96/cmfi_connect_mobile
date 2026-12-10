@@ -2828,6 +2828,7 @@ class _Translations$games$ru extends Translations$games$fr {
 		many: '${n} сердечек',
 		other: '${n} сердечка',
 	);
+	@override late final _Translations$games$exodus$ru exodus = _Translations$games$exodus$ru._(_root);
 }
 
 // Path: sheetImport
@@ -5443,6 +5444,213 @@ class _Translations$games$journey$ru extends Translations$games$journey$fr {
 	@override String open({required Object place}) => '${place}, этап открыт';
 	@override String done({required Object place}) => '${place}, этап пройден';
 	@override String kept({required Object n, required Object total}) => '${n} из ${total}';
+}
+
+// Path: games.exodus
+class _Translations$games$exodus$ru extends Translations$games$exodus$fr {
+	_Translations$games$exodus$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Вера';
+	@override String get supplies => 'Припасы';
+	@override String get unity => 'Единство';
+	@override String gauge({required Object name, required Object n, required Object total}) => '${name}: ${n} из ${total}';
+	@override String get promiseTitle => 'Обетование этапа';
+	@override String get promiseKeep => 'Сохрани его: оно тебе понадобится.';
+	@override String get next => 'Дальше';
+	@override String get skipStory => 'Пропустить рассказ';
+	@override String get trialStart => 'Начать испытание';
+	@override String get trialPassed => 'Испытание пройдено!';
+	@override String get trialFair => 'Испытание засчитано';
+	@override String get trialFailed => 'Испытание провалено';
+	@override String get trialSkipped => 'Испытание пропущено за тебя.';
+	@override String get falterTitle => 'Народ колеблется';
+	@override String falterText({required Object gauge}) => '${gauge} на исходе. Произнеси обетование, чтобы поднять народ.';
+	@override String get invoke => 'Произнести обетование';
+	@override String get invokeDone => 'Обетование поднимает народ!';
+	@override String get lostTitle => 'Народ пал духом';
+	@override String get lostText => 'Пройди этап заново: обетование ждёт тебя.';
+	@override String get retry => 'Начать этап заново';
+	@override String get engraveTitle => 'Высеки обетование';
+	@override String get engraveHint => 'Нажимай на пропущенные слова по порядку.';
+	@override String get engraveFlawless => 'Высечено без ошибок!';
+	@override String mistakes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
+		one: '${n} ошибка',
+		few: '${n} ошибки',
+		many: '${n} ошибок',
+		other: '${n} ошибки',
+	);
+	@override String stars({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
+		one: '${n} звезда из 3',
+		few: '${n} звезды из 3',
+		many: '${n} звёзд из 3',
+		other: '${n} звезды из 3',
+	);
+	@override String seconds({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
+		one: '${n} секунда',
+		few: '${n} секунды',
+		many: '${n} секунд',
+		other: '${n} секунды',
+	);
+	@override String get promises => 'Мои обетования';
+	@override String get promisesEmpty => 'Пройди этап, чтобы высечь своё первое обетование.';
+	@override String get bricksHint => 'Коснись экрана, чтобы опустить кирпич точно над стопкой.';
+	@override String get marchHint => 'Коснись выше или ниже себя, чтобы сменить ряд. Обходи камни, собирай семьи.';
+	@override String get springsHint => 'Касайся каналов, чтобы поворачивать их, и проведи воду от источников к пальмам.';
+	@override List<String> get trials => [
+		'Кирпичи',
+		'Огненный столп',
+		'Среди вод',
+		'Двенадцать источников',
+	];
+	@override List<List<String>> get story => [
+		[
+			'В Египте фараон сделал твой народ рабами: кирпичи, глина и побои.',
+			'Моисей и Аарон просят его отпустить Израиль. Фараон отказывает.',
+			'Хуже того: он больше не даёт соломы, но требует столько же кирпичей, как прежде.',
+		],
+		[
+			'Десять казней поразили Египет. Эта ночь — последняя.',
+			'Каждая семья ест пасхального агнца, готовая к пути, с посохом в руке.',
+			'Утром фараон уступает: Израиль выходит из Египта.',
+		],
+		[
+			'Фараон жалеет, что отпустил Израиль: его колесницы гонятся за вами.',
+			'Впереди — море. Позади — египетское войско.',
+			'Моисей простирает руку, и всю ночь дует восточный ветер.',
+		],
+		[
+			'Три дня в пустыне Сур, и нигде нет воды.',
+			'В Мерре вода горькая: никто не может её пить.',
+			'Народ ропщет на Моисея: «Что нам пить?»',
+		],
+	];
+	@override List<List<String>> get questions => [
+		[
+			'Надсмотрщик кричит: кирпичей не хватает. Что ты сделаешь?',
+			'Твой сосед не набрал своё число кирпичей. Его будут бить.',
+		],
+		[
+			'Моисей велел есть Пасху поспешно, одетыми в дорогу. Твой брат считает, что это лишнее.',
+			'В пути чужеземцы просят уйти вместе с Израилем.',
+		],
+		[
+			'Народ в панике: «Разве нет гробов в Египте?» А ты?',
+			'Вы на другом берегу. Воды вернулись и покрыли колесницы.',
+		],
+		[
+			'Жажда жжёт тебе горло. Что ты сделаешь?',
+			'В Елиме двенадцать источников воды и семьдесят финиковых пальм. Стан располагается там.',
+		],
+	];
+	@override List<List<List<String>>> get choices => [
+		[
+			[
+				'Воззвать к Богу вместе со своими',
+				'Тайком собирать жнивьё',
+				'Обвинить Моисея и Аарона',
+			],
+			[
+				'Отдать ему часть своих кирпичей',
+				'Решить, что Бог вас забыл',
+				'Напомнить ему обетование Аврааму',
+			],
+		],
+		[
+			[
+				'Сделать в точности, как сказал Бог',
+				'Сначала набить мешки',
+				'Посмеяться над этими указаниями',
+			],
+			[
+				'Принять их в стан',
+				'Отдать им свои дорожные припасы',
+				'Помолиться за них и привести их к Моисею',
+			],
+		],
+		[
+			[
+				'Кричать с ними против Моисея',
+				'Молчать и ждать Господа',
+				'Успокоить семью и держать её рядом',
+			],
+			[
+				'Петь с Моисеем и Мариам',
+				'Собирать то, что Египет оставил на берегу',
+				'Уже бояться дальнейшего пути',
+			],
+		],
+		[
+			[
+				'Роптать вместе с другими',
+				'Воззвать к Господу, как Моисей',
+				'Оставить свой мех себе',
+			],
+			[
+				'Сначала напоить самых слабых',
+				'Благодарить Господа, Который исцеляет',
+				'Тратить воду впустую: её хватает',
+			],
+		],
+	];
+	@override List<List<List<String>>> get outcomes => [
+		[
+			[
+				'Вы молитесь до поздней ночи. Отдыха меньше, но Бог слышит.',
+				'Ты выполняешь своё число, но теперь каждый думает только о себе.',
+				'Как и надзиратели Израиля, ты обвиняешь Моисея. Народ раскалывается.',
+			],
+			[
+				'Ты выбиваешься из сил, но сосед избежал побоев. Народ держится вместе.',
+				'Тебя охватывает уныние. И всё же Бог помнит Свой завет.',
+				'Вы поднимаете голову: Бог обещал землю вашим отцам.',
+			],
+		],
+		[
+			[
+				'Твоя семья готова, с посохом в руке, как повелел Бог.',
+				'Мешки полны, но твои вещи оказались важнее слова Божьего.',
+				'Твоя насмешка сеет сомнение в семье.',
+			],
+			[
+				'Множество разноплеменных людей выходит с Израилем. Стан растёт.',
+				'Они едят досыта, но путь долог, и твои запасы тают.',
+				'Моисей принимает их. Ты немного делишься, и твоя вера растёт.',
+			],
+		],
+		[
+			[
+				'Страх берёт верх. Ты забываешь всё, что Бог уже сделал.',
+				'Ты сохраняешь спокойствие, но некоторые вокруг считают тебя наивным.',
+				'Твои близкие жмутся к тебе. Вы ждёте вместе.',
+			],
+			[
+				'Звучит песнь: «Господь крепость моя и слава моя».',
+				'Твои мешки наполняются, пока другие славят Бога. Тебя упрекают.',
+				'Ты только что видел, как расступилось море, — и уже сомневаешься.',
+			],
+		],
+		[
+			[
+				'Ропот растёт, и стан восстаёт против Моисея.',
+				'Господь показывает Моисею дерево: брошенное в воду, оно делает её сладкой.',
+				'Твой мех ещё полон, но твоё доверие угасло.',
+			],
+			[
+				'Старики и дети пьют первыми. В стане снова мир.',
+				'Ты вспоминаешь Его слово: «Я Господь, целитель твой».',
+				'Сегодня воды хватает, но дорожные мехи пусты.',
+			],
+		],
+	];
+	@override String starCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
+		one: '${n} звезда',
+		few: '${n} звезды',
+		many: '${n} звёзд',
+		other: '${n} звезды',
+	);
 }
 
 // Path: tour.spaces
@@ -9756,6 +9964,110 @@ extension on TranslationsRu {
 			'games.journey.done' => ({required Object place}) => '${place}, этап пройден',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} из ${total}',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} сердечко', few: '${n} сердечка', many: '${n} сердечек', other: '${n} сердечка', ), 
+			'games.exodus.faith' => 'Вера',
+			'games.exodus.supplies' => 'Припасы',
+			'games.exodus.unity' => 'Единство',
+			'games.exodus.gauge' => ({required Object name, required Object n, required Object total}) => '${name}: ${n} из ${total}',
+			'games.exodus.promiseTitle' => 'Обетование этапа',
+			'games.exodus.promiseKeep' => 'Сохрани его: оно тебе понадобится.',
+			'games.exodus.next' => 'Дальше',
+			'games.exodus.skipStory' => 'Пропустить рассказ',
+			'games.exodus.trialStart' => 'Начать испытание',
+			'games.exodus.trialPassed' => 'Испытание пройдено!',
+			'games.exodus.trialFair' => 'Испытание засчитано',
+			'games.exodus.trialFailed' => 'Испытание провалено',
+			'games.exodus.trialSkipped' => 'Испытание пропущено за тебя.',
+			'games.exodus.falterTitle' => 'Народ колеблется',
+			'games.exodus.falterText' => ({required Object gauge}) => '${gauge} на исходе. Произнеси обетование, чтобы поднять народ.',
+			'games.exodus.invoke' => 'Произнести обетование',
+			'games.exodus.invokeDone' => 'Обетование поднимает народ!',
+			'games.exodus.lostTitle' => 'Народ пал духом',
+			'games.exodus.lostText' => 'Пройди этап заново: обетование ждёт тебя.',
+			'games.exodus.retry' => 'Начать этап заново',
+			'games.exodus.engraveTitle' => 'Высеки обетование',
+			'games.exodus.engraveHint' => 'Нажимай на пропущенные слова по порядку.',
+			'games.exodus.engraveFlawless' => 'Высечено без ошибок!',
+			'games.exodus.mistakes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} ошибка', few: '${n} ошибки', many: '${n} ошибок', other: '${n} ошибки', ), 
+			'games.exodus.stars' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} звезда из 3', few: '${n} звезды из 3', many: '${n} звёзд из 3', other: '${n} звезды из 3', ), 
+			'games.exodus.seconds' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} секунда', few: '${n} секунды', many: '${n} секунд', other: '${n} секунды', ), 
+			'games.exodus.promises' => 'Мои обетования',
+			'games.exodus.promisesEmpty' => 'Пройди этап, чтобы высечь своё первое обетование.',
+			'games.exodus.bricksHint' => 'Коснись экрана, чтобы опустить кирпич точно над стопкой.',
+			'games.exodus.marchHint' => 'Коснись выше или ниже себя, чтобы сменить ряд. Обходи камни, собирай семьи.',
+			'games.exodus.springsHint' => 'Касайся каналов, чтобы поворачивать их, и проведи воду от источников к пальмам.',
+			'games.exodus.trials.0' => 'Кирпичи',
+			'games.exodus.trials.1' => 'Огненный столп',
+			'games.exodus.trials.2' => 'Среди вод',
+			'games.exodus.trials.3' => 'Двенадцать источников',
+			'games.exodus.story.0.0' => 'В Египте фараон сделал твой народ рабами: кирпичи, глина и побои.',
+			'games.exodus.story.0.1' => 'Моисей и Аарон просят его отпустить Израиль. Фараон отказывает.',
+			'games.exodus.story.0.2' => 'Хуже того: он больше не даёт соломы, но требует столько же кирпичей, как прежде.',
+			'games.exodus.story.1.0' => 'Десять казней поразили Египет. Эта ночь — последняя.',
+			'games.exodus.story.1.1' => 'Каждая семья ест пасхального агнца, готовая к пути, с посохом в руке.',
+			'games.exodus.story.1.2' => 'Утром фараон уступает: Израиль выходит из Египта.',
+			'games.exodus.story.2.0' => 'Фараон жалеет, что отпустил Израиль: его колесницы гонятся за вами.',
+			'games.exodus.story.2.1' => 'Впереди — море. Позади — египетское войско.',
+			'games.exodus.story.2.2' => 'Моисей простирает руку, и всю ночь дует восточный ветер.',
+			'games.exodus.story.3.0' => 'Три дня в пустыне Сур, и нигде нет воды.',
+			'games.exodus.story.3.1' => 'В Мерре вода горькая: никто не может её пить.',
+			'games.exodus.story.3.2' => 'Народ ропщет на Моисея: «Что нам пить?»',
+			'games.exodus.questions.0.0' => 'Надсмотрщик кричит: кирпичей не хватает. Что ты сделаешь?',
+			'games.exodus.questions.0.1' => 'Твой сосед не набрал своё число кирпичей. Его будут бить.',
+			'games.exodus.questions.1.0' => 'Моисей велел есть Пасху поспешно, одетыми в дорогу. Твой брат считает, что это лишнее.',
+			'games.exodus.questions.1.1' => 'В пути чужеземцы просят уйти вместе с Израилем.',
+			'games.exodus.questions.2.0' => 'Народ в панике: «Разве нет гробов в Египте?» А ты?',
+			'games.exodus.questions.2.1' => 'Вы на другом берегу. Воды вернулись и покрыли колесницы.',
+			'games.exodus.questions.3.0' => 'Жажда жжёт тебе горло. Что ты сделаешь?',
+			'games.exodus.questions.3.1' => 'В Елиме двенадцать источников воды и семьдесят финиковых пальм. Стан располагается там.',
+			'games.exodus.choices.0.0.0' => 'Воззвать к Богу вместе со своими',
+			'games.exodus.choices.0.0.1' => 'Тайком собирать жнивьё',
+			'games.exodus.choices.0.0.2' => 'Обвинить Моисея и Аарона',
+			'games.exodus.choices.0.1.0' => 'Отдать ему часть своих кирпичей',
+			'games.exodus.choices.0.1.1' => 'Решить, что Бог вас забыл',
+			'games.exodus.choices.0.1.2' => 'Напомнить ему обетование Аврааму',
+			'games.exodus.choices.1.0.0' => 'Сделать в точности, как сказал Бог',
+			'games.exodus.choices.1.0.1' => 'Сначала набить мешки',
+			'games.exodus.choices.1.0.2' => 'Посмеяться над этими указаниями',
+			'games.exodus.choices.1.1.0' => 'Принять их в стан',
+			'games.exodus.choices.1.1.1' => 'Отдать им свои дорожные припасы',
+			'games.exodus.choices.1.1.2' => 'Помолиться за них и привести их к Моисею',
+			'games.exodus.choices.2.0.0' => 'Кричать с ними против Моисея',
+			'games.exodus.choices.2.0.1' => 'Молчать и ждать Господа',
+			'games.exodus.choices.2.0.2' => 'Успокоить семью и держать её рядом',
+			'games.exodus.choices.2.1.0' => 'Петь с Моисеем и Мариам',
+			'games.exodus.choices.2.1.1' => 'Собирать то, что Египет оставил на берегу',
+			'games.exodus.choices.2.1.2' => 'Уже бояться дальнейшего пути',
+			'games.exodus.choices.3.0.0' => 'Роптать вместе с другими',
+			'games.exodus.choices.3.0.1' => 'Воззвать к Господу, как Моисей',
+			'games.exodus.choices.3.0.2' => 'Оставить свой мех себе',
+			'games.exodus.choices.3.1.0' => 'Сначала напоить самых слабых',
+			'games.exodus.choices.3.1.1' => 'Благодарить Господа, Который исцеляет',
+			'games.exodus.choices.3.1.2' => 'Тратить воду впустую: её хватает',
+			'games.exodus.outcomes.0.0.0' => 'Вы молитесь до поздней ночи. Отдыха меньше, но Бог слышит.',
+			'games.exodus.outcomes.0.0.1' => 'Ты выполняешь своё число, но теперь каждый думает только о себе.',
+			'games.exodus.outcomes.0.0.2' => 'Как и надзиратели Израиля, ты обвиняешь Моисея. Народ раскалывается.',
+			'games.exodus.outcomes.0.1.0' => 'Ты выбиваешься из сил, но сосед избежал побоев. Народ держится вместе.',
+			'games.exodus.outcomes.0.1.1' => 'Тебя охватывает уныние. И всё же Бог помнит Свой завет.',
+			'games.exodus.outcomes.0.1.2' => 'Вы поднимаете голову: Бог обещал землю вашим отцам.',
+			'games.exodus.outcomes.1.0.0' => 'Твоя семья готова, с посохом в руке, как повелел Бог.',
+			'games.exodus.outcomes.1.0.1' => 'Мешки полны, но твои вещи оказались важнее слова Божьего.',
+			'games.exodus.outcomes.1.0.2' => 'Твоя насмешка сеет сомнение в семье.',
+			'games.exodus.outcomes.1.1.0' => 'Множество разноплеменных людей выходит с Израилем. Стан растёт.',
+			'games.exodus.outcomes.1.1.1' => 'Они едят досыта, но путь долог, и твои запасы тают.',
+			'games.exodus.outcomes.1.1.2' => 'Моисей принимает их. Ты немного делишься, и твоя вера растёт.',
+			'games.exodus.outcomes.2.0.0' => 'Страх берёт верх. Ты забываешь всё, что Бог уже сделал.',
+			'games.exodus.outcomes.2.0.1' => 'Ты сохраняешь спокойствие, но некоторые вокруг считают тебя наивным.',
+			'games.exodus.outcomes.2.0.2' => 'Твои близкие жмутся к тебе. Вы ждёте вместе.',
+			'games.exodus.outcomes.2.1.0' => 'Звучит песнь: «Господь крепость моя и слава моя».',
+			'games.exodus.outcomes.2.1.1' => 'Твои мешки наполняются, пока другие славят Бога. Тебя упрекают.',
+			'games.exodus.outcomes.2.1.2' => 'Ты только что видел, как расступилось море, — и уже сомневаешься.',
+			'games.exodus.outcomes.3.0.0' => 'Ропот растёт, и стан восстаёт против Моисея.',
+			'games.exodus.outcomes.3.0.1' => 'Господь показывает Моисею дерево: брошенное в воду, оно делает её сладкой.',
+			'games.exodus.outcomes.3.0.2' => 'Твой мех ещё полон, но твоё доверие угасло.',
+			'games.exodus.outcomes.3.1.0' => 'Старики и дети пьют первыми. В стане снова мир.',
+			'games.exodus.outcomes.3.1.1' => 'Ты вспоминаешь Его слово: «Я Господь, целитель твой».',
+			'games.exodus.outcomes.3.1.2' => 'Сегодня воды хватает, но дорожные мехи пусты.',
+			'games.exodus.starCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} звезда', few: '${n} звезды', many: '${n} звёзд', other: '${n} звезды', ), 
 			'sheetImport.title' => 'Импорт из Excel',
 			'sheetImport.intro' => 'Заполни прошедшие дни разом: файл Excel, одна строка на день. День, у которого уже есть отчёт, никогда не заменяется.',
 			'sheetImport.dateColumn' => 'Дата',

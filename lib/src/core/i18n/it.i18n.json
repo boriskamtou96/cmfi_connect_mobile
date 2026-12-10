@@ -4082,6 +4082,198 @@
     "flightHearts(plural, param=n)": {
       "one": "{n} cuore",
       "other": "{n} cuori"
+    },
+    "exodus": {
+      "faith": "Fede",
+      "supplies": "Viveri",
+      "unity": "Unità",
+      "gauge": "{name}, {n} su {total}",
+      "promiseTitle": "La promessa della tappa",
+      "promiseKeep": "Custodiscila: ti servirà.",
+      "next": "Continua",
+      "skipStory": "Salta il racconto",
+      "trialStart": "Inizia la prova",
+      "trialPassed": "Prova superata!",
+      "trialFair": "Prova passata",
+      "trialFailed": "Prova fallita",
+      "trialSkipped": "La prova è stata saltata per te.",
+      "falterTitle": "Il popolo vacilla",
+      "falterText": "{gauge} è allo stremo. Recita la promessa per rialzare il popolo.",
+      "invoke": "Recita la promessa",
+      "invokeDone": "La promessa rialza il popolo!",
+      "lostTitle": "Il popolo si è scoraggiato",
+      "lostText": "Ricomincia la tappa dall’inizio: la promessa ti aspetta.",
+      "retry": "Ricomincia la tappa",
+      "engraveTitle": "Incidi la promessa",
+      "engraveHint": "Tocca le parole che mancano, in ordine.",
+      "engraveFlawless": "Incisa senza errori!",
+      "mistakes(plural, param=n)": {
+        "one": "{n} errore",
+        "other": "{n} errori"
+      },
+      "stars(plural, param=n)": {
+        "one": "{n} stella su 3",
+        "other": "{n} stelle su 3"
+      },
+      "seconds(plural, param=n)": {
+        "one": "{n} secondo",
+        "other": "{n} secondi"
+      },
+      "promises": "Le mie promesse",
+      "promisesEmpty": "Supera una tappa per incidere la tua prima promessa.",
+      "bricksHint": "Tocca lo schermo per lasciar cadere il mattone proprio sopra la pila.",
+      "marchHint": "Tocca sopra o sotto di te per cambiare fila. Evita le rocce, raduna le famiglie.",
+      "springsHint": "Tocca i canali per girarli e porta l’acqua delle sorgenti fino alle palme.",
+      "trials": [
+        "I mattoni",
+        "La colonna di fuoco",
+        "Tra le acque",
+        "Le dodici sorgenti"
+      ],
+      "story": [
+        [
+          "In Egitto, il faraone ha reso schiavo il tuo popolo: mattoni, malta e percosse.",
+          "Mosè e Aaronne gli chiedono di lasciar partire Israele. Il faraone rifiuta.",
+          "Peggio ancora: toglie la paglia, ma pretende tanti mattoni quanti prima."
+        ],
+        [
+          "Dieci piaghe hanno colpito l’Egitto. Questa notte è l’ultima.",
+          "Ogni famiglia mangia l’agnello della Pasqua, pronta a partire, col bastone in mano.",
+          "Al mattino, il faraone cede: Israele lascia l’Egitto."
+        ],
+        [
+          "Il faraone si pente di aver lasciato partire Israele: i suoi carri vi inseguono.",
+          "Davanti a voi, il mare. Dietro di voi, l’esercito d’Egitto.",
+          "Mosè stende la mano, e un vento orientale soffia tutta la notte."
+        ],
+        [
+          "Tre giorni nel deserto di Sur, senza trovare acqua.",
+          "A Mara l’acqua è amara: nessuno può berla.",
+          "Il popolo mormora contro Mosè: «Che berremo?»"
+        ]
+      ],
+      "questions": [
+        [
+          "Il sorvegliante urla: mancano dei mattoni. Che cosa fai?",
+          "Il tuo vicino non ha finito il suo numero di mattoni. Sarà battuto."
+        ],
+        [
+          "Mosè ha detto di mangiare la Pasqua in fretta, vestiti per partire. Tuo fratello lo trova inutile.",
+          "Lungo la strada, degli stranieri chiedono di partire con Israele."
+        ],
+        [
+          "Il popolo è nel panico: «Mancavano forse sepolcri in Egitto?» E tu?",
+          "Siete sull’altra riva. Le acque sono tornate sui carri."
+        ],
+        [
+          "La sete ti brucia la gola. Che cosa fai?",
+          "A Elim ci sono dodici sorgenti e settanta palme. Il campo si sistema."
+        ]
+      ],
+      "choices": [
+        [
+          [
+            "Gridare a Dio con i tuoi",
+            "Raccogliere stoppia di nascosto",
+            "Accusare Mosè e Aaronne"
+          ],
+          [
+            "Dargli una parte dei tuoi mattoni",
+            "Pensare che Dio vi abbia dimenticati",
+            "Ricordargli la promessa fatta ad Abramo"
+          ]
+        ],
+        [
+          [
+            "Fare esattamente ciò che Dio ha detto",
+            "Riempire prima i vostri sacchi",
+            "Prenderti gioco di queste istruzioni"
+          ],
+          [
+            "Accoglierli nel campo",
+            "Dar loro le tue provviste per il viaggio",
+            "Pregare per loro e condurli da Mosè"
+          ]
+        ],
+        [
+          [
+            "Gridare con loro contro Mosè",
+            "Tacere e aspettare il SIGNORE",
+            "Calmare la tua famiglia e tenerla vicina"
+          ],
+          [
+            "Cantare con Mosè e Miriam",
+            "Raccogliere ciò che l’Egitto ha lasciato sulla riva",
+            "Temere già il resto del viaggio"
+          ]
+        ],
+        [
+          [
+            "Mormorare con gli altri",
+            "Gridare al SIGNORE, come Mosè",
+            "Tenere il tuo otre per te"
+          ],
+          [
+            "Far bere prima i più deboli",
+            "Ringraziare il SIGNORE che guarisce",
+            "Sprecare l’acqua: ce n’è abbastanza"
+          ]
+        ]
+      ],
+      "outcomes": [
+        [
+          [
+            "Pregate fino a notte fonda. Meno riposo, ma Dio ascolta.",
+            "Fai il tuo numero, ma ognuno ormai pensa solo a sé.",
+            "Come i capi d’Israele, te la prendi con Mosè. Il popolo si divide."
+          ],
+          [
+            "Ti sfinisci, ma il tuo vicino è risparmiato. Il popolo resta unito.",
+            "Lo scoraggiamento ti assale. Eppure Dio si ricorda del suo patto.",
+            "Rialzate la testa: Dio ha promesso un paese ai vostri padri."
+          ]
+        ],
+        [
+          [
+            "La tua famiglia è pronta, col bastone in mano, come Dio ha ordinato.",
+            "I sacchi sono pieni, ma le tue cose sono venute prima della parola di Dio.",
+            "La tua derisione semina il dubbio in famiglia."
+          ],
+          [
+            "Una folla di gente d’ogni sorta sale con Israele. Il campo cresce.",
+            "Mangiano a sazietà, ma la strada è lunga e le tue scorte si esauriscono.",
+            "Mosè li accoglie. Condividi un po’, e la tua fede cresce."
+          ]
+        ],
+        [
+          [
+            "La paura prende il sopravvento. Dimentichi tutto ciò che Dio ha già fatto.",
+            "Resti calmo, ma intorno a te qualcuno ti trova ingenuo.",
+            "I tuoi si stringono a te. Aspettate insieme."
+          ],
+          [
+            "Il canto si leva: «Il SIGNORE è la mia forza e l’oggetto del mio cantico.»",
+            "I tuoi sacchi si riempiono mentre gli altri lodano Dio. Te lo rimproverano.",
+            "Hai appena visto il mare aprirsi, e già dubiti."
+          ]
+        ],
+        [
+          [
+            "I mormorii crescono e il campo si solleva contro Mosè.",
+            "Il SIGNORE mostra a Mosè un legno: gettato nell’acqua, la rende dolce.",
+            "Il tuo otre è ancora pieno, ma la tua fiducia si è chiusa."
+          ],
+          [
+            "Gli anziani e i bambini bevono per primi. Il campo ritrova la pace.",
+            "Ti ricordi la sua parola: «Io sono il SIGNORE, colui che ti guarisce.»",
+            "Oggi l’acqua non manca, ma gli otri per il viaggio sono vuoti."
+          ]
+        ]
+      ],
+      "starCount(plural, param=n)": {
+        "one": "{n} stella",
+        "other": "{n} stelle"
+      }
     }
   },
   "sheetImport": {

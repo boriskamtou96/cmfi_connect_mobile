@@ -2720,6 +2720,7 @@ class _Translations$games$ro extends Translations$games$fr {
 		few: '${n} inimi',
 		other: '${n} de inimi',
 	);
+	@override late final _Translations$games$exodus$ro exodus = _Translations$games$exodus$ro._(_root);
 }
 
 // Path: sheetImport
@@ -5282,6 +5283,209 @@ class _Translations$games$journey$ro extends Translations$games$journey$fr {
 	@override String open({required Object place}) => '${place}, etapă de jucat';
 	@override String done({required Object place}) => '${place}, etapă încheiată';
 	@override String kept({required Object n, required Object total}) => '${n} din ${total}';
+}
+
+// Path: games.exodus
+class _Translations$games$exodus$ro extends Translations$games$exodus$fr {
+	_Translations$games$exodus$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Credință';
+	@override String get supplies => 'Provizii';
+	@override String get unity => 'Unitate';
+	@override String gauge({required Object name, required Object n, required Object total}) => '${name}, ${n} din ${total}';
+	@override String get promiseTitle => 'Promisiunea etapei';
+	@override String get promiseKeep => 'Păstreaz-o: vei avea nevoie de ea.';
+	@override String get next => 'Continuă';
+	@override String get skipStory => 'Sari peste poveste';
+	@override String get trialStart => 'Începe încercarea';
+	@override String get trialPassed => 'Încercare reușită!';
+	@override String get trialFair => 'Încercare trecută';
+	@override String get trialFailed => 'Încercare ratată';
+	@override String get trialSkipped => 'Încercarea a fost sărită pentru tine.';
+	@override String get falterTitle => 'Poporul se clatină';
+	@override String falterText({required Object gauge}) => '${gauge} e pe sfârșite. Rostește promisiunea ca să ridici poporul.';
+	@override String get invoke => 'Rostește promisiunea';
+	@override String get invokeDone => 'Promisiunea ridică poporul!';
+	@override String get lostTitle => 'Poporul s-a descurajat';
+	@override String get lostText => 'Reia etapa de la început: promisiunea te așteaptă.';
+	@override String get retry => 'Reia etapa';
+	@override String get engraveTitle => 'Gravează promisiunea';
+	@override String get engraveHint => 'Atinge cuvintele care lipsesc, în ordine.';
+	@override String get engraveFlawless => 'Gravată fără greșeală!';
+	@override String mistakes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
+		one: '${n} greșeală',
+		few: '${n} greșeli',
+		other: '${n} de greșeli',
+	);
+	@override String stars({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
+		one: '${n} stea din 3',
+		few: '${n} stele din 3',
+		other: '${n} de stele din 3',
+	);
+	@override String seconds({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
+		one: '${n} secundă',
+		few: '${n} secunde',
+		other: '${n} de secunde',
+	);
+	@override String get promises => 'Promisiunile mele';
+	@override String get promisesEmpty => 'Treci o etapă ca să-ți gravezi prima promisiune.';
+	@override String get bricksHint => 'Atinge ecranul ca să lași cărămida exact deasupra stivei.';
+	@override String get marchHint => 'Atinge deasupra sau dedesubtul tău ca să schimbi șirul. Ocolește stâncile, adună familiile.';
+	@override String get springsHint => 'Atinge canalele ca să le rotești și du apa izvoarelor până la finici.';
+	@override List<String> get trials => [
+		'Cărămizile',
+		'Stâlpul de foc',
+		'Printre ape',
+		'Cele douăsprezece izvoare',
+	];
+	@override List<List<String>> get story => [
+		[
+			'În Egipt, Faraon a făcut din poporul tău robi: cărămizi, lut și lovituri.',
+			'Moise și Aaron îi cer să lase pe Israel să plece. Faraon refuză.',
+			'Mai rău: nu le mai dă paie, dar cere tot atâtea cărămizi ca înainte.',
+		],
+		[
+			'Zece urgii au lovit Egiptul. Noaptea aceasta e ultima.',
+			'Fiecare familie mănâncă mielul de Paște, gata de drum, cu toiagul în mână.',
+			'Dimineața, Faraon cedează: Israel iese din Egipt.',
+		],
+		[
+			'Faraon regretă că a lăsat pe Israel să plece: carele lui vă urmăresc.',
+			'Înaintea voastră, marea. În urma voastră, oastea Egiptului.',
+			'Moise își întinde mâna, și un vânt de răsărit suflă toată noaptea.',
+		],
+		[
+			'Trei zile în pustia Șur, fără să găsiți apă.',
+			'La Mara, apa e amară: nimeni nu o poate bea.',
+			'Poporul cârtește împotriva lui Moise: „Ce vom bea?”',
+		],
+	];
+	@override List<List<String>> get questions => [
+		[
+			'Vătaful strigă: lipsesc cărămizi. Ce faci?',
+			'Vecinul tău nu și-a terminat numărul de cărămizi. Va fi bătut.',
+		],
+		[
+			'Moise a spus să mâncați Paștele în grabă, îmbrăcați de drum. Fratele tău crede că nu are rost.',
+			'Pe drum, niște străini cer să plece împreună cu Israel.',
+		],
+		[
+			'Poporul intră în panică: „Nu erau oare morminte în Egipt, de ne-ai adus să murim în pustiu?” Dar tu?',
+			'Sunteți pe celălalt mal. Apele s-au întors peste care.',
+		],
+		[
+			'Setea îți arde gâtul. Ce faci?',
+			'La Elim sunt douăsprezece izvoare și șaptezeci de finici. Tabăra se așază.',
+		],
+	];
+	@override List<List<List<String>>> get choices => [
+		[
+			[
+				'Să strigi la Dumnezeu cu ai tăi',
+				'Să aduni pe ascuns miriște',
+				'Să dai vina pe Moise și Aaron',
+			],
+			[
+				'Să-i dai o parte din cărămizile tale',
+				'Să-ți spui că Dumnezeu v-a uitat',
+				'Să-i amintești promisiunea făcută lui Avraam',
+			],
+		],
+		[
+			[
+				'Să faci exact ce a spus Dumnezeu',
+				'Să vă umpleți întâi sacii',
+				'Să-ți bați joc de aceste porunci',
+			],
+			[
+				'Să-i primești în tabără',
+				'Să le dai proviziile tale de drum',
+				'Să te rogi pentru ei și să-i duci la Moise',
+			],
+		],
+		[
+			[
+				'Să strigi cu ei împotriva lui Moise',
+				'Să taci și să aștepți pe Domnul',
+				'Să-ți liniștești familia și s-o ții lângă tine',
+			],
+			[
+				'Să cânți cu Moise și Maria',
+				'Să aduni ce a lăsat Egiptul pe țărm',
+				'Să te temi deja de restul drumului',
+			],
+		],
+		[
+			[
+				'Să cârtești cu ceilalți',
+				'Să strigi către Domnul, ca Moise',
+				'Să-ți păstrezi burduful pentru tine',
+			],
+			[
+				'Să dai întâi de băut celor mai slabi',
+				'Să mulțumești Domnului care vindecă',
+				'Să risipești apa: e destulă',
+			],
+		],
+	];
+	@override List<List<List<String>>> get outcomes => [
+		[
+			[
+				'Vă rugați până târziu în noapte. Mai puțină odihnă, dar Dumnezeu aude.',
+				'Îți faci numărul, dar fiecare se gândește doar la sine.',
+				'Ca logofeții lui Israel, te legi de Moise. Poporul se dezbină.',
+			],
+			[
+				'Te istovești, dar vecinul tău scapă. Poporul ține unul cu altul.',
+				'Descurajarea te cuprinde. Totuși, Dumnezeu Își aduce aminte de legământul Său.',
+				'Vă ridicați capul: Dumnezeu a făgăduit o țară părinților voștri.',
+			],
+		],
+		[
+			[
+				'Familia ta e gata, cu toiagul în mână, cum a poruncit Dumnezeu.',
+				'Sacii sunt plini, dar ai pus lucrurile tale înaintea cuvântului lui Dumnezeu.',
+				'Batjocura ta seamănă îndoială în familie.',
+			],
+			[
+				'O mulțime de oameni de tot felul se suie împreună cu Israel. Tabăra crește.',
+				'Mănâncă pe săturate, dar drumul e lung și proviziile tale se topesc.',
+				'Moise îi primește. Împarți puțin, și credința ta crește.',
+			],
+		],
+		[
+			[
+				'Frica pune stăpânire pe tine. Uiți tot ce a făcut deja Dumnezeu.',
+				'Rămâi calm, dar unii din jur te cred naiv.',
+				'Ai tăi se strâng lângă tine. Așteptați împreună.',
+			],
+			[
+				'Cântarea se înalță: „Domnul este tăria mea și pricina laudelor mele.”',
+				'Îți umpli sacii în timp ce ceilalți Îl laudă pe Dumnezeu. Ți se reproșează.',
+				'Abia ai văzut marea despărțindu-se, și deja te îndoiești.',
+			],
+		],
+		[
+			[
+				'Cârtirile cresc și tabăra se ridică împotriva lui Moise.',
+				'Domnul îi arată lui Moise un lemn: aruncat în apă, o face dulce.',
+				'Burduful tău e încă plin, dar încrederea ta s-a închis.',
+			],
+			[
+				'Bătrânii și copiii beau primii. Tabăra își regăsește pacea.',
+				'Îți amintești cuvântul Lui: „Eu sunt Domnul, care te vindecă.”',
+				'Azi nu lipsește apa, dar burdufurile de drum sunt goale.',
+			],
+		],
+	];
+	@override String starCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
+		one: '${n} stea',
+		few: '${n} stele',
+		other: '${n} de stele',
+	);
 }
 
 // Path: tour.spaces
@@ -9590,6 +9794,110 @@ extension on TranslationsRo {
 			'games.journey.done' => ({required Object place}) => '${place}, etapă încheiată',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} din ${total}',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} inimă', few: '${n} inimi', other: '${n} de inimi', ), 
+			'games.exodus.faith' => 'Credință',
+			'games.exodus.supplies' => 'Provizii',
+			'games.exodus.unity' => 'Unitate',
+			'games.exodus.gauge' => ({required Object name, required Object n, required Object total}) => '${name}, ${n} din ${total}',
+			'games.exodus.promiseTitle' => 'Promisiunea etapei',
+			'games.exodus.promiseKeep' => 'Păstreaz-o: vei avea nevoie de ea.',
+			'games.exodus.next' => 'Continuă',
+			'games.exodus.skipStory' => 'Sari peste poveste',
+			'games.exodus.trialStart' => 'Începe încercarea',
+			'games.exodus.trialPassed' => 'Încercare reușită!',
+			'games.exodus.trialFair' => 'Încercare trecută',
+			'games.exodus.trialFailed' => 'Încercare ratată',
+			'games.exodus.trialSkipped' => 'Încercarea a fost sărită pentru tine.',
+			'games.exodus.falterTitle' => 'Poporul se clatină',
+			'games.exodus.falterText' => ({required Object gauge}) => '${gauge} e pe sfârșite. Rostește promisiunea ca să ridici poporul.',
+			'games.exodus.invoke' => 'Rostește promisiunea',
+			'games.exodus.invokeDone' => 'Promisiunea ridică poporul!',
+			'games.exodus.lostTitle' => 'Poporul s-a descurajat',
+			'games.exodus.lostText' => 'Reia etapa de la început: promisiunea te așteaptă.',
+			'games.exodus.retry' => 'Reia etapa',
+			'games.exodus.engraveTitle' => 'Gravează promisiunea',
+			'games.exodus.engraveHint' => 'Atinge cuvintele care lipsesc, în ordine.',
+			'games.exodus.engraveFlawless' => 'Gravată fără greșeală!',
+			'games.exodus.mistakes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} greșeală', few: '${n} greșeli', other: '${n} de greșeli', ), 
+			'games.exodus.stars' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} stea din 3', few: '${n} stele din 3', other: '${n} de stele din 3', ), 
+			'games.exodus.seconds' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} secundă', few: '${n} secunde', other: '${n} de secunde', ), 
+			'games.exodus.promises' => 'Promisiunile mele',
+			'games.exodus.promisesEmpty' => 'Treci o etapă ca să-ți gravezi prima promisiune.',
+			'games.exodus.bricksHint' => 'Atinge ecranul ca să lași cărămida exact deasupra stivei.',
+			'games.exodus.marchHint' => 'Atinge deasupra sau dedesubtul tău ca să schimbi șirul. Ocolește stâncile, adună familiile.',
+			'games.exodus.springsHint' => 'Atinge canalele ca să le rotești și du apa izvoarelor până la finici.',
+			'games.exodus.trials.0' => 'Cărămizile',
+			'games.exodus.trials.1' => 'Stâlpul de foc',
+			'games.exodus.trials.2' => 'Printre ape',
+			'games.exodus.trials.3' => 'Cele douăsprezece izvoare',
+			'games.exodus.story.0.0' => 'În Egipt, Faraon a făcut din poporul tău robi: cărămizi, lut și lovituri.',
+			'games.exodus.story.0.1' => 'Moise și Aaron îi cer să lase pe Israel să plece. Faraon refuză.',
+			'games.exodus.story.0.2' => 'Mai rău: nu le mai dă paie, dar cere tot atâtea cărămizi ca înainte.',
+			'games.exodus.story.1.0' => 'Zece urgii au lovit Egiptul. Noaptea aceasta e ultima.',
+			'games.exodus.story.1.1' => 'Fiecare familie mănâncă mielul de Paște, gata de drum, cu toiagul în mână.',
+			'games.exodus.story.1.2' => 'Dimineața, Faraon cedează: Israel iese din Egipt.',
+			'games.exodus.story.2.0' => 'Faraon regretă că a lăsat pe Israel să plece: carele lui vă urmăresc.',
+			'games.exodus.story.2.1' => 'Înaintea voastră, marea. În urma voastră, oastea Egiptului.',
+			'games.exodus.story.2.2' => 'Moise își întinde mâna, și un vânt de răsărit suflă toată noaptea.',
+			'games.exodus.story.3.0' => 'Trei zile în pustia Șur, fără să găsiți apă.',
+			'games.exodus.story.3.1' => 'La Mara, apa e amară: nimeni nu o poate bea.',
+			'games.exodus.story.3.2' => 'Poporul cârtește împotriva lui Moise: „Ce vom bea?”',
+			'games.exodus.questions.0.0' => 'Vătaful strigă: lipsesc cărămizi. Ce faci?',
+			'games.exodus.questions.0.1' => 'Vecinul tău nu și-a terminat numărul de cărămizi. Va fi bătut.',
+			'games.exodus.questions.1.0' => 'Moise a spus să mâncați Paștele în grabă, îmbrăcați de drum. Fratele tău crede că nu are rost.',
+			'games.exodus.questions.1.1' => 'Pe drum, niște străini cer să plece împreună cu Israel.',
+			'games.exodus.questions.2.0' => 'Poporul intră în panică: „Nu erau oare morminte în Egipt, de ne-ai adus să murim în pustiu?” Dar tu?',
+			'games.exodus.questions.2.1' => 'Sunteți pe celălalt mal. Apele s-au întors peste care.',
+			'games.exodus.questions.3.0' => 'Setea îți arde gâtul. Ce faci?',
+			'games.exodus.questions.3.1' => 'La Elim sunt douăsprezece izvoare și șaptezeci de finici. Tabăra se așază.',
+			'games.exodus.choices.0.0.0' => 'Să strigi la Dumnezeu cu ai tăi',
+			'games.exodus.choices.0.0.1' => 'Să aduni pe ascuns miriște',
+			'games.exodus.choices.0.0.2' => 'Să dai vina pe Moise și Aaron',
+			'games.exodus.choices.0.1.0' => 'Să-i dai o parte din cărămizile tale',
+			'games.exodus.choices.0.1.1' => 'Să-ți spui că Dumnezeu v-a uitat',
+			'games.exodus.choices.0.1.2' => 'Să-i amintești promisiunea făcută lui Avraam',
+			'games.exodus.choices.1.0.0' => 'Să faci exact ce a spus Dumnezeu',
+			'games.exodus.choices.1.0.1' => 'Să vă umpleți întâi sacii',
+			'games.exodus.choices.1.0.2' => 'Să-ți bați joc de aceste porunci',
+			'games.exodus.choices.1.1.0' => 'Să-i primești în tabără',
+			'games.exodus.choices.1.1.1' => 'Să le dai proviziile tale de drum',
+			'games.exodus.choices.1.1.2' => 'Să te rogi pentru ei și să-i duci la Moise',
+			'games.exodus.choices.2.0.0' => 'Să strigi cu ei împotriva lui Moise',
+			'games.exodus.choices.2.0.1' => 'Să taci și să aștepți pe Domnul',
+			'games.exodus.choices.2.0.2' => 'Să-ți liniștești familia și s-o ții lângă tine',
+			'games.exodus.choices.2.1.0' => 'Să cânți cu Moise și Maria',
+			'games.exodus.choices.2.1.1' => 'Să aduni ce a lăsat Egiptul pe țărm',
+			'games.exodus.choices.2.1.2' => 'Să te temi deja de restul drumului',
+			'games.exodus.choices.3.0.0' => 'Să cârtești cu ceilalți',
+			'games.exodus.choices.3.0.1' => 'Să strigi către Domnul, ca Moise',
+			'games.exodus.choices.3.0.2' => 'Să-ți păstrezi burduful pentru tine',
+			'games.exodus.choices.3.1.0' => 'Să dai întâi de băut celor mai slabi',
+			'games.exodus.choices.3.1.1' => 'Să mulțumești Domnului care vindecă',
+			'games.exodus.choices.3.1.2' => 'Să risipești apa: e destulă',
+			'games.exodus.outcomes.0.0.0' => 'Vă rugați până târziu în noapte. Mai puțină odihnă, dar Dumnezeu aude.',
+			'games.exodus.outcomes.0.0.1' => 'Îți faci numărul, dar fiecare se gândește doar la sine.',
+			'games.exodus.outcomes.0.0.2' => 'Ca logofeții lui Israel, te legi de Moise. Poporul se dezbină.',
+			'games.exodus.outcomes.0.1.0' => 'Te istovești, dar vecinul tău scapă. Poporul ține unul cu altul.',
+			'games.exodus.outcomes.0.1.1' => 'Descurajarea te cuprinde. Totuși, Dumnezeu Își aduce aminte de legământul Său.',
+			'games.exodus.outcomes.0.1.2' => 'Vă ridicați capul: Dumnezeu a făgăduit o țară părinților voștri.',
+			'games.exodus.outcomes.1.0.0' => 'Familia ta e gata, cu toiagul în mână, cum a poruncit Dumnezeu.',
+			'games.exodus.outcomes.1.0.1' => 'Sacii sunt plini, dar ai pus lucrurile tale înaintea cuvântului lui Dumnezeu.',
+			'games.exodus.outcomes.1.0.2' => 'Batjocura ta seamănă îndoială în familie.',
+			'games.exodus.outcomes.1.1.0' => 'O mulțime de oameni de tot felul se suie împreună cu Israel. Tabăra crește.',
+			'games.exodus.outcomes.1.1.1' => 'Mănâncă pe săturate, dar drumul e lung și proviziile tale se topesc.',
+			'games.exodus.outcomes.1.1.2' => 'Moise îi primește. Împarți puțin, și credința ta crește.',
+			'games.exodus.outcomes.2.0.0' => 'Frica pune stăpânire pe tine. Uiți tot ce a făcut deja Dumnezeu.',
+			'games.exodus.outcomes.2.0.1' => 'Rămâi calm, dar unii din jur te cred naiv.',
+			'games.exodus.outcomes.2.0.2' => 'Ai tăi se strâng lângă tine. Așteptați împreună.',
+			'games.exodus.outcomes.2.1.0' => 'Cântarea se înalță: „Domnul este tăria mea și pricina laudelor mele.”',
+			'games.exodus.outcomes.2.1.1' => 'Îți umpli sacii în timp ce ceilalți Îl laudă pe Dumnezeu. Ți se reproșează.',
+			'games.exodus.outcomes.2.1.2' => 'Abia ai văzut marea despărțindu-se, și deja te îndoiești.',
+			'games.exodus.outcomes.3.0.0' => 'Cârtirile cresc și tabăra se ridică împotriva lui Moise.',
+			'games.exodus.outcomes.3.0.1' => 'Domnul îi arată lui Moise un lemn: aruncat în apă, o face dulce.',
+			'games.exodus.outcomes.3.0.2' => 'Burduful tău e încă plin, dar încrederea ta s-a închis.',
+			'games.exodus.outcomes.3.1.0' => 'Bătrânii și copiii beau primii. Tabăra își regăsește pacea.',
+			'games.exodus.outcomes.3.1.1' => 'Îți amintești cuvântul Lui: „Eu sunt Domnul, care te vindecă.”',
+			'games.exodus.outcomes.3.1.2' => 'Azi nu lipsește apa, dar burdufurile de drum sunt goale.',
+			'games.exodus.starCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} stea', few: '${n} stele', other: '${n} de stele', ), 
 			'sheetImport.title' => 'Importă din Excel',
 			'sheetImport.intro' => 'Completează dintr-odată zilele tale trecute: un fișier Excel, un rând pe zi. O zi care are deja un raport nu este niciodată înlocuită.',
 			'sheetImport.dateColumn' => 'Data',

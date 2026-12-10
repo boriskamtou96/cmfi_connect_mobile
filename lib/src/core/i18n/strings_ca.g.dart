@@ -2612,6 +2612,7 @@ class _Translations$games$ca extends Translations$games$fr {
 		one: '${n} cor',
 		other: '${n} cors',
 	);
+	@override late final _Translations$games$exodus$ca exodus = _Translations$games$exodus$ca._(_root);
 }
 
 // Path: sheetImport
@@ -5118,6 +5119,205 @@ class _Translations$games$journey$ca extends Translations$games$journey$fr {
 	@override String open({required Object place}) => '${place}, etapa per jugar';
 	@override String done({required Object place}) => '${place}, etapa superada';
 	@override String kept({required Object n, required Object total}) => '${n} de ${total}';
+}
+
+// Path: games.exodus
+class _Translations$games$exodus$ca extends Translations$games$exodus$fr {
+	_Translations$games$exodus$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Fe';
+	@override String get supplies => 'Queviures';
+	@override String get unity => 'Unitat';
+	@override String gauge({required Object name, required Object n, required Object total}) => '${name}, ${n} de ${total}';
+	@override String get promiseTitle => 'La promesa de l’etapa';
+	@override String get promiseKeep => 'Guarda-la: la necessitaràs.';
+	@override String get next => 'Continua';
+	@override String get skipStory => 'Salta el relat';
+	@override String get trialStart => 'Comença la prova';
+	@override String get trialPassed => 'Prova superada!';
+	@override String get trialFair => 'Prova passada';
+	@override String get trialFailed => 'Prova fallida';
+	@override String get trialSkipped => 'La prova s’ha saltat per tu.';
+	@override String get falterTitle => 'El poble vacil·la';
+	@override String falterText({required Object gauge}) => '${gauge} és al límit. Recita la promesa per aixecar el poble.';
+	@override String get invoke => 'Recita la promesa';
+	@override String get invokeDone => 'La promesa aixeca el poble!';
+	@override String get lostTitle => 'El poble s’ha desanimat';
+	@override String get lostText => 'Torna a començar l’etapa: la promesa t’espera.';
+	@override String get retry => 'Torna a començar l’etapa';
+	@override String get engraveTitle => 'Grava la promesa';
+	@override String get engraveHint => 'Toca les paraules que falten, en ordre.';
+	@override String get engraveFlawless => 'Gravada sense cap error!';
+	@override String mistakes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n,
+		one: '${n} error',
+		other: '${n} errors',
+	);
+	@override String stars({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n,
+		one: '${n} estrella de 3',
+		other: '${n} estrelles de 3',
+	);
+	@override String seconds({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n,
+		one: '${n} segon',
+		other: '${n} segons',
+	);
+	@override String get promises => 'Les meves promeses';
+	@override String get promisesEmpty => 'Supera una etapa per gravar la teva primera promesa.';
+	@override String get bricksHint => 'Toca la pantalla per deixar caure el maó just a sobre de la pila.';
+	@override String get marchHint => 'Toca per sobre o per sota teu per canviar de fila. Esquiva les roques, aplega les famílies.';
+	@override String get springsHint => 'Toca els canals per girar-los i porta l’aigua de les fonts fins a les palmeres.';
+	@override List<String> get trials => [
+		'Els maons',
+		'La columna de foc',
+		'Entre les aigües',
+		'Les dotze fonts',
+	];
+	@override List<List<String>> get story => [
+		[
+			'A Egipte, el faraó ha fet esclau el teu poble: maons, morter i cops.',
+			'Moisès i Aaron li demanen que deixi marxar Israel. El faraó s’hi nega.',
+			'Encara pitjor: els treu la palla, però exigeix tants maons com abans.',
+		],
+		[
+			'Deu plagues han colpit Egipte. Aquesta nit és l’última.',
+			'Cada família menja l’anyell de la Pasqua, a punt per marxar, amb el bastó a la mà.',
+			'Al matí, el faraó cedeix: Israel surt d’Egipte.',
+		],
+		[
+			'El faraó es penedeix d’haver deixat marxar Israel: els seus carros us persegueixen.',
+			'Davant vostre, el mar. Darrere vostre, l’exèrcit d’Egipte.',
+			'Moisès estén la mà, i un vent de llevant bufa tota la nit.',
+		],
+		[
+			'Tres dies pel desert de Sur, sense trobar aigua.',
+			'A Marà l’aigua és amarga: ningú no la pot beure.',
+			'El poble murmura contra Moisès: «Què beurem?»',
+		],
+	];
+	@override List<List<String>> get questions => [
+		[
+			'El capatàs crida: falten maons. Què fas?',
+			'Al teu veí li falten maons per arribar al compte. L’apallissaran.',
+		],
+		[
+			'Moisès ha dit que mengeu la Pasqua de pressa, vestits per marxar. El teu germà ho troba inútil.',
+			'Pel camí, uns estrangers demanen de marxar amb Israel.',
+		],
+		[
+			'El poble s’espanta: «Que no hi havia tombes a Egipte?» I tu?',
+			'Sou a l’altra riba. Les aigües han tornat sobre els carros.',
+		],
+		[
+			'La set et crema la gola. Què fas?',
+			'A Elim hi ha dotze fonts i setanta palmeres. El campament s’hi instal·la.',
+		],
+	];
+	@override List<List<List<String>>> get choices => [
+		[
+			[
+				'Clamar a Déu amb els teus',
+				'Collir rostoll d’amagat',
+				'Acusar Moisès i Aaron',
+			],
+			[
+				'Donar-li una part dels teus maons',
+				'Pensar que Déu us ha oblidat',
+				'Recordar-li la promesa feta a Abraham',
+			],
+		],
+		[
+			[
+				'Fer exactament el que Déu ha dit',
+				'Omplir primer els vostres sacs',
+				'Riure’t d’aquestes instruccions',
+			],
+			[
+				'Acollir-los al campament',
+				'Donar-los les teves provisions del camí',
+				'Pregar per ells i portar-los a Moisès',
+			],
+		],
+		[
+			[
+				'Cridar amb ells contra Moisès',
+				'Callar i esperar el SENYOR',
+				'Calmar la teva família i tenir-la a prop',
+			],
+			[
+				'Cantar amb Moisès i Míriam',
+				'Recollir el que Egipte ha deixat a la riba',
+				'Témer ja la resta del viatge',
+			],
+		],
+		[
+			[
+				'Murmurar amb els altres',
+				'Clamar al SENYOR, com Moisès',
+				'Guardar-te el bot per a tu',
+			],
+			[
+				'Fer beure primer els més febles',
+				'Donar gràcies al SENYOR que guareix',
+				'Malbaratar l’aigua: n’hi ha prou',
+			],
+		],
+	];
+	@override List<List<List<String>>> get outcomes => [
+		[
+			[
+				'Pregueu fins ben entrada la nit. Menys descans, però Déu escolta.',
+				'Arribes al teu compte, però cadascú ja només pensa en ell mateix.',
+				'Com els caps d’Israel, te la prens amb Moisès. El poble es divideix.',
+			],
+			[
+				'T’esgotes, però el teu veí se salva. El poble es manté unit.',
+				'El desànim s’apodera de tu. Però Déu es recorda de la seva aliança.',
+				'Aixequeu el cap: Déu va prometre un país als vostres pares.',
+			],
+		],
+		[
+			[
+				'La teva família és a punt, amb el bastó a la mà, com Déu ha manat.',
+				'Els sacs són plens, però les teves coses han passat davant la paraula de Déu.',
+				'La teva burla sembra el dubte a la família.',
+			],
+			[
+				'Una gentada de tota mena puja amb Israel. El campament creix.',
+				'Mengen fins que s’atipen, però el camí és llarg i les teves reserves s’esgoten.',
+				'Moisès els rep. Comparteixes una mica, i la teva fe creix.',
+			],
+		],
+		[
+			[
+				'La por guanya. Oblides tot el que Déu ja ha fet.',
+				'Et mantens tranquil, però alguns del teu voltant et troben ingenu.',
+				'Els teus s’arrauleixen al teu costat. Espereu junts.',
+			],
+			[
+				'El cant s’alça: «El SENYOR és la meva força i el meu cant.»',
+				'Els teus sacs s’omplen mentre els altres lloen Déu. T’ho retreuen.',
+				'Acabes de veure el mar obrir-se, i ja dubtes.',
+			],
+		],
+		[
+			[
+				'Les murmuracions creixen i el campament s’alça contra Moisès.',
+				'El SENYOR mostra a Moisès un tros de fusta: llançat a l’aigua, la torna dolça.',
+				'El teu bot encara és ple, però la teva confiança s’ha tancat.',
+			],
+			[
+				'Els ancians i els infants beuen primer. El campament recobra la pau.',
+				'Recordes la seva paraula: «Jo soc el SENYOR, que et guareix.»',
+				'Avui no falta aigua, però els bots del camí són buits.',
+			],
+		],
+	];
+	@override String starCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n,
+		one: '${n} estel',
+		other: '${n} estels',
+	);
 }
 
 // Path: tour.spaces
@@ -9418,6 +9618,110 @@ extension on TranslationsCa {
 			'games.journey.done' => ({required Object place}) => '${place}, etapa superada',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} de ${total}',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} cor', other: '${n} cors', ), 
+			'games.exodus.faith' => 'Fe',
+			'games.exodus.supplies' => 'Queviures',
+			'games.exodus.unity' => 'Unitat',
+			'games.exodus.gauge' => ({required Object name, required Object n, required Object total}) => '${name}, ${n} de ${total}',
+			'games.exodus.promiseTitle' => 'La promesa de l’etapa',
+			'games.exodus.promiseKeep' => 'Guarda-la: la necessitaràs.',
+			'games.exodus.next' => 'Continua',
+			'games.exodus.skipStory' => 'Salta el relat',
+			'games.exodus.trialStart' => 'Comença la prova',
+			'games.exodus.trialPassed' => 'Prova superada!',
+			'games.exodus.trialFair' => 'Prova passada',
+			'games.exodus.trialFailed' => 'Prova fallida',
+			'games.exodus.trialSkipped' => 'La prova s’ha saltat per tu.',
+			'games.exodus.falterTitle' => 'El poble vacil·la',
+			'games.exodus.falterText' => ({required Object gauge}) => '${gauge} és al límit. Recita la promesa per aixecar el poble.',
+			'games.exodus.invoke' => 'Recita la promesa',
+			'games.exodus.invokeDone' => 'La promesa aixeca el poble!',
+			'games.exodus.lostTitle' => 'El poble s’ha desanimat',
+			'games.exodus.lostText' => 'Torna a començar l’etapa: la promesa t’espera.',
+			'games.exodus.retry' => 'Torna a començar l’etapa',
+			'games.exodus.engraveTitle' => 'Grava la promesa',
+			'games.exodus.engraveHint' => 'Toca les paraules que falten, en ordre.',
+			'games.exodus.engraveFlawless' => 'Gravada sense cap error!',
+			'games.exodus.mistakes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} error', other: '${n} errors', ), 
+			'games.exodus.stars' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} estrella de 3', other: '${n} estrelles de 3', ), 
+			'games.exodus.seconds' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} segon', other: '${n} segons', ), 
+			'games.exodus.promises' => 'Les meves promeses',
+			'games.exodus.promisesEmpty' => 'Supera una etapa per gravar la teva primera promesa.',
+			'games.exodus.bricksHint' => 'Toca la pantalla per deixar caure el maó just a sobre de la pila.',
+			'games.exodus.marchHint' => 'Toca per sobre o per sota teu per canviar de fila. Esquiva les roques, aplega les famílies.',
+			'games.exodus.springsHint' => 'Toca els canals per girar-los i porta l’aigua de les fonts fins a les palmeres.',
+			'games.exodus.trials.0' => 'Els maons',
+			'games.exodus.trials.1' => 'La columna de foc',
+			'games.exodus.trials.2' => 'Entre les aigües',
+			'games.exodus.trials.3' => 'Les dotze fonts',
+			'games.exodus.story.0.0' => 'A Egipte, el faraó ha fet esclau el teu poble: maons, morter i cops.',
+			'games.exodus.story.0.1' => 'Moisès i Aaron li demanen que deixi marxar Israel. El faraó s’hi nega.',
+			'games.exodus.story.0.2' => 'Encara pitjor: els treu la palla, però exigeix tants maons com abans.',
+			'games.exodus.story.1.0' => 'Deu plagues han colpit Egipte. Aquesta nit és l’última.',
+			'games.exodus.story.1.1' => 'Cada família menja l’anyell de la Pasqua, a punt per marxar, amb el bastó a la mà.',
+			'games.exodus.story.1.2' => 'Al matí, el faraó cedeix: Israel surt d’Egipte.',
+			'games.exodus.story.2.0' => 'El faraó es penedeix d’haver deixat marxar Israel: els seus carros us persegueixen.',
+			'games.exodus.story.2.1' => 'Davant vostre, el mar. Darrere vostre, l’exèrcit d’Egipte.',
+			'games.exodus.story.2.2' => 'Moisès estén la mà, i un vent de llevant bufa tota la nit.',
+			'games.exodus.story.3.0' => 'Tres dies pel desert de Sur, sense trobar aigua.',
+			'games.exodus.story.3.1' => 'A Marà l’aigua és amarga: ningú no la pot beure.',
+			'games.exodus.story.3.2' => 'El poble murmura contra Moisès: «Què beurem?»',
+			'games.exodus.questions.0.0' => 'El capatàs crida: falten maons. Què fas?',
+			'games.exodus.questions.0.1' => 'Al teu veí li falten maons per arribar al compte. L’apallissaran.',
+			'games.exodus.questions.1.0' => 'Moisès ha dit que mengeu la Pasqua de pressa, vestits per marxar. El teu germà ho troba inútil.',
+			'games.exodus.questions.1.1' => 'Pel camí, uns estrangers demanen de marxar amb Israel.',
+			'games.exodus.questions.2.0' => 'El poble s’espanta: «Que no hi havia tombes a Egipte?» I tu?',
+			'games.exodus.questions.2.1' => 'Sou a l’altra riba. Les aigües han tornat sobre els carros.',
+			'games.exodus.questions.3.0' => 'La set et crema la gola. Què fas?',
+			'games.exodus.questions.3.1' => 'A Elim hi ha dotze fonts i setanta palmeres. El campament s’hi instal·la.',
+			'games.exodus.choices.0.0.0' => 'Clamar a Déu amb els teus',
+			'games.exodus.choices.0.0.1' => 'Collir rostoll d’amagat',
+			'games.exodus.choices.0.0.2' => 'Acusar Moisès i Aaron',
+			'games.exodus.choices.0.1.0' => 'Donar-li una part dels teus maons',
+			'games.exodus.choices.0.1.1' => 'Pensar que Déu us ha oblidat',
+			'games.exodus.choices.0.1.2' => 'Recordar-li la promesa feta a Abraham',
+			'games.exodus.choices.1.0.0' => 'Fer exactament el que Déu ha dit',
+			'games.exodus.choices.1.0.1' => 'Omplir primer els vostres sacs',
+			'games.exodus.choices.1.0.2' => 'Riure’t d’aquestes instruccions',
+			'games.exodus.choices.1.1.0' => 'Acollir-los al campament',
+			'games.exodus.choices.1.1.1' => 'Donar-los les teves provisions del camí',
+			'games.exodus.choices.1.1.2' => 'Pregar per ells i portar-los a Moisès',
+			'games.exodus.choices.2.0.0' => 'Cridar amb ells contra Moisès',
+			'games.exodus.choices.2.0.1' => 'Callar i esperar el SENYOR',
+			'games.exodus.choices.2.0.2' => 'Calmar la teva família i tenir-la a prop',
+			'games.exodus.choices.2.1.0' => 'Cantar amb Moisès i Míriam',
+			'games.exodus.choices.2.1.1' => 'Recollir el que Egipte ha deixat a la riba',
+			'games.exodus.choices.2.1.2' => 'Témer ja la resta del viatge',
+			'games.exodus.choices.3.0.0' => 'Murmurar amb els altres',
+			'games.exodus.choices.3.0.1' => 'Clamar al SENYOR, com Moisès',
+			'games.exodus.choices.3.0.2' => 'Guardar-te el bot per a tu',
+			'games.exodus.choices.3.1.0' => 'Fer beure primer els més febles',
+			'games.exodus.choices.3.1.1' => 'Donar gràcies al SENYOR que guareix',
+			'games.exodus.choices.3.1.2' => 'Malbaratar l’aigua: n’hi ha prou',
+			'games.exodus.outcomes.0.0.0' => 'Pregueu fins ben entrada la nit. Menys descans, però Déu escolta.',
+			'games.exodus.outcomes.0.0.1' => 'Arribes al teu compte, però cadascú ja només pensa en ell mateix.',
+			'games.exodus.outcomes.0.0.2' => 'Com els caps d’Israel, te la prens amb Moisès. El poble es divideix.',
+			'games.exodus.outcomes.0.1.0' => 'T’esgotes, però el teu veí se salva. El poble es manté unit.',
+			'games.exodus.outcomes.0.1.1' => 'El desànim s’apodera de tu. Però Déu es recorda de la seva aliança.',
+			'games.exodus.outcomes.0.1.2' => 'Aixequeu el cap: Déu va prometre un país als vostres pares.',
+			'games.exodus.outcomes.1.0.0' => 'La teva família és a punt, amb el bastó a la mà, com Déu ha manat.',
+			'games.exodus.outcomes.1.0.1' => 'Els sacs són plens, però les teves coses han passat davant la paraula de Déu.',
+			'games.exodus.outcomes.1.0.2' => 'La teva burla sembra el dubte a la família.',
+			'games.exodus.outcomes.1.1.0' => 'Una gentada de tota mena puja amb Israel. El campament creix.',
+			'games.exodus.outcomes.1.1.1' => 'Mengen fins que s’atipen, però el camí és llarg i les teves reserves s’esgoten.',
+			'games.exodus.outcomes.1.1.2' => 'Moisès els rep. Comparteixes una mica, i la teva fe creix.',
+			'games.exodus.outcomes.2.0.0' => 'La por guanya. Oblides tot el que Déu ja ha fet.',
+			'games.exodus.outcomes.2.0.1' => 'Et mantens tranquil, però alguns del teu voltant et troben ingenu.',
+			'games.exodus.outcomes.2.0.2' => 'Els teus s’arrauleixen al teu costat. Espereu junts.',
+			'games.exodus.outcomes.2.1.0' => 'El cant s’alça: «El SENYOR és la meva força i el meu cant.»',
+			'games.exodus.outcomes.2.1.1' => 'Els teus sacs s’omplen mentre els altres lloen Déu. T’ho retreuen.',
+			'games.exodus.outcomes.2.1.2' => 'Acabes de veure el mar obrir-se, i ja dubtes.',
+			'games.exodus.outcomes.3.0.0' => 'Les murmuracions creixen i el campament s’alça contra Moisès.',
+			'games.exodus.outcomes.3.0.1' => 'El SENYOR mostra a Moisès un tros de fusta: llançat a l’aigua, la torna dolça.',
+			'games.exodus.outcomes.3.0.2' => 'El teu bot encara és ple, però la teva confiança s’ha tancat.',
+			'games.exodus.outcomes.3.1.0' => 'Els ancians i els infants beuen primer. El campament recobra la pau.',
+			'games.exodus.outcomes.3.1.1' => 'Recordes la seva paraula: «Jo soc el SENYOR, que et guareix.»',
+			'games.exodus.outcomes.3.1.2' => 'Avui no falta aigua, però els bots del camí són buits.',
+			'games.exodus.starCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} estel', other: '${n} estels', ), 
 			'sheetImport.title' => 'Importa des d\'Excel',
 			'sheetImport.intro' => 'Omple els teus dies passats d\'un cop: un fitxer Excel, una fila per dia. Un dia que ja té informe no se substitueix mai.',
 			'sheetImport.dateColumn' => 'Data',

@@ -3490,6 +3490,15 @@
         "kind": "Tipus",
         "detail": "Detall"
       }
+    },
+    "offline": {
+      "waiting(plural, param=n)": {
+        "one": "{n} canvi espera la xarxa per enviar-se",
+        "other": "{n} canvis esperen la xarxa per enviar-se"
+      },
+      "refused": "Un canvi fet sense xarxa no s'ha acceptat. S'ha desfet.",
+      "logoutTitle": "Les meves finances encara no enviades",
+      "logoutText": "Els canvis fets sense xarxa a Les meves finances encara no s'han enviat. Si tanques la sessió ara, es perdran."
     }
   },
   "fasts": {

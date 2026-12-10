@@ -3743,6 +3743,17 @@
         "kind": "Rodzaj",
         "detail": "Szczegóły"
       }
+    },
+    "offline": {
+      "waiting(plural, param=n)": {
+        "one": "{n} zmiana czeka na sieć, aby ją wysłać",
+        "few": "{n} zmiany czekają na sieć, aby je wysłać",
+        "many": "{n} zmian czeka na sieć, aby je wysłać",
+        "other": "{n} zmiany czekają na sieć, aby je wysłać"
+      },
+      "refused": "Zmiana wprowadzona bez sieci nie została przyjęta. Została cofnięta.",
+      "logoutTitle": "Moje finanse jeszcze niewysłane",
+      "logoutText": "Zmiany wprowadzone bez sieci w Moje finanse nie zostały jeszcze wysłane. Jeśli wylogujesz się teraz, zostaną utracone."
     }
   },
   "fasts": {

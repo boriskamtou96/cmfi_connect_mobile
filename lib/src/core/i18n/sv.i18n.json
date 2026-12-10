@@ -3490,6 +3490,15 @@
         "kind": "Typ",
         "detail": "Detalj"
       }
+    },
+    "offline": {
+      "waiting(plural, param=n)": {
+        "one": "{n} ändring väntar på nätverk för att skickas",
+        "other": "{n} ändringar väntar på nätverk för att skickas"
+      },
+      "refused": "En ändring som gjordes utan nätverk godtogs inte. Den har ångrats.",
+      "logoutTitle": "Min ekonomi inte skickad än",
+      "logoutText": "Ändringar som gjorts utan nätverk i Min ekonomi har inte skickats än. Om du loggar ut nu går de förlorade."
     }
   },
   "fasts": {

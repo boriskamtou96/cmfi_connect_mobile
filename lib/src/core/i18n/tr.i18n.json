@@ -3491,6 +3491,15 @@
         "kind": "Tür",
         "detail": "Ayrıntı"
       }
+    },
+    "offline": {
+      "waiting(plural, param=n)": {
+        "one": "{n} değişiklik gönderilmek için ağı bekliyor",
+        "other": "{n} değişiklik gönderilmek için ağı bekliyor"
+      },
+      "refused": "Ağ olmadan yapılan bir değişiklik kabul edilmedi. Geri alındı.",
+      "logoutTitle": "Finanslarım henüz gönderilmedi",
+      "logoutText": "Finanslarım'da ağ olmadan yapılan değişiklikler henüz gönderilmedi. Şimdi çıkış yaparsan kaybolacaklar."
     }
   },
   "fasts": {

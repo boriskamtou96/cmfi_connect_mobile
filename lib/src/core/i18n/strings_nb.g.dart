@@ -2207,6 +2207,7 @@ class _Translations$finances$nb extends Translations$finances$fr {
 	@override late final _Translations$finances$advice$nb advice = _Translations$finances$advice$nb._(_root);
 	@override late final _Translations$finances$categoryWords$nb categoryWords = _Translations$finances$categoryWords$nb._(_root);
 	@override late final _Translations$finances$export$nb export = _Translations$finances$export$nb._(_root);
+	@override late final _Translations$finances$offline$nb offline = _Translations$finances$offline$nb._(_root);
 }
 
 // Path: fasts
@@ -4791,6 +4792,22 @@ class _Translations$finances$export$nb extends Translations$finances$export$fr {
 		other: '${n} føringer',
 	);
 	@override late final _Translations$finances$export$doc$nb doc = _Translations$finances$export$doc$nb._(_root);
+}
+
+// Path: finances.offline
+class _Translations$finances$offline$nb extends Translations$finances$offline$fr {
+	_Translations$finances$offline$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n,
+		one: '${n} endring venter på nettverk for å bli sendt',
+		other: '${n} endringer venter på nettverk for å bli sendt',
+	);
+	@override String get refused => 'En endring gjort uten nettverk ble ikke godtatt. Den er angret.';
+	@override String get logoutTitle => 'Min økonomi er ikke sendt ennå';
+	@override String get logoutText => 'Endringer gjort uten nettverk i Min økonomi er ikke sendt ennå. Hvis du logger ut nå, går de tapt.';
 }
 
 // Path: journey.groups
@@ -8997,6 +9014,10 @@ extension on TranslationsNb {
 			'finances.export.doc.total' => 'Totalt',
 			'finances.export.doc.kind' => 'Type',
 			'finances.export.doc.detail' => 'Detaljer',
+			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} endring venter på nettverk for å bli sendt', other: '${n} endringer venter på nettverk for å bli sendt', ), 
+			'finances.offline.refused' => 'En endring gjort uten nettverk ble ikke godtatt. Den er angret.',
+			'finances.offline.logoutTitle' => 'Min økonomi er ikke sendt ennå',
+			'finances.offline.logoutText' => 'Endringer gjort uten nettverk i Min økonomi er ikke sendt ennå. Hvis du logger ut nå, går de tapt.',
 			'fasts.title' => 'Mine faster',
 			'fasts.intro' => 'Sett deg selv til side for Gud: velg fasten din og hva du faster for. Hver dag du holder ut, teller i rapporten din.',
 			'fasts.moreSubtitle' => 'Full eller delvis faste, regnet dag for dag',
@@ -9340,12 +9361,12 @@ extension on TranslationsNb {
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Lagret',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} leksjon', other: '${n} leksjoner', ), 
+			_ => null,
+		} ?? switch (path) {
 			'games.flightTitle' => 'Vers på flukt',
 			'games.flightText' => 'Bonus: fang ordene i et vers i riktig rekkefølge',
 			'games.flightHint' => 'Trykk over eller under Zoé for å få henne til å fly, og fang ordene i rekkefølge.',
 			'games.flightWon' => 'Verset er lært!',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightLost' => 'Zoé mistet hjertene sine',
 			'games.flightLostText' => 'Ingen fare: verset venter. Prøv igjen!',
 			'games.flightAgain' => 'Prøv igjen',

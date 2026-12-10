@@ -32,6 +32,7 @@ import '../../disciples/application/disciples.dart';
 import '../../disciples/application/received_reports.dart';
 import '../../events/application/event_reminders.dart';
 import '../../fasts/application/fasts.dart';
+import '../../finances/application/finance_ledger.dart';
 import '../../finances/application/finances.dart';
 import '../../finances/domain/finance.dart';
 import '../../home/application/week_story.dart';
@@ -129,6 +130,10 @@ class SignedInTasks extends HookConsumerWidget {
       if (state == AppLifecycleState.resumed ||
           state == AppLifecycleState.paused) {
         unawaited(ref.read(accountSyncProvider.notifier).sync());
+      }
+      // Mes finances noted without network
+      if (state == AppLifecycleState.resumed) {
+        unawaited(ref.read(financeLedgerProvider.notifier).send());
       }
     });
 

@@ -2300,6 +2300,7 @@ class _Translations$finances$he extends Translations$finances$fr {
 	@override late final _Translations$finances$advice$he advice = _Translations$finances$advice$he._(_root);
 	@override late final _Translations$finances$categoryWords$he categoryWords = _Translations$finances$categoryWords$he._(_root);
 	@override late final _Translations$finances$export$he export = _Translations$finances$export$he._(_root);
+	@override late final _Translations$finances$offline$he offline = _Translations$finances$offline$he._(_root);
 }
 
 // Path: fasts
@@ -4938,6 +4939,23 @@ class _Translations$finances$export$he extends Translations$finances$export$fr {
 		other: '${n} תנועות',
 	);
 	@override late final _Translations$finances$export$doc$he doc = _Translations$finances$export$doc$he._(_root);
+}
+
+// Path: finances.offline
+class _Translations$finances$offline$he extends Translations$finances$offline$fr {
+	_Translations$finances$offline$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n,
+		one: 'שינוי אחד ממתין לרשת כדי להישלח',
+		two: 'שני שינויים ממתינים לרשת כדי להישלח',
+		other: '${n} שינויים ממתינים לרשת כדי להישלח',
+	);
+	@override String get refused => 'שינוי שנעשה בלי רשת לא התקבל. הוא בוטל.';
+	@override String get logoutTitle => 'הכספים שלי עדיין לא נשלחו';
+	@override String get logoutText => 'שינויים שנעשו בלי רשת בכספים שלי עדיין לא נשלחו. אם תתנתק עכשיו, הם יאבדו.';
 }
 
 // Path: journey.groups
@@ -9174,6 +9192,10 @@ extension on TranslationsHe {
 			'finances.export.doc.total' => 'סך הכול',
 			'finances.export.doc.kind' => 'סוג',
 			'finances.export.doc.detail' => 'פירוט',
+			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'שינוי אחד ממתין לרשת כדי להישלח', two: 'שני שינויים ממתינים לרשת כדי להישלח', other: '${n} שינויים ממתינים לרשת כדי להישלח', ), 
+			'finances.offline.refused' => 'שינוי שנעשה בלי רשת לא התקבל. הוא בוטל.',
+			'finances.offline.logoutTitle' => 'הכספים שלי עדיין לא נשלחו',
+			'finances.offline.logoutText' => 'שינויים שנעשו בלי רשת בכספים שלי עדיין לא נשלחו. אם תתנתק עכשיו, הם יאבדו.',
 			'fasts.title' => 'הצומות שלי',
 			'fasts.intro' => 'הבדל את עצמך לאלוהים: בחר את הצום שלך ואת מה שאתה צם עבורו. כל יום שנשמר נספר בדוח שלך.',
 			'fasts.moreSubtitle' => 'צום מלא או חלקי, נספר בכל יום',
@@ -9512,12 +9534,12 @@ extension on TranslationsHe {
 			'games.offlineLoading' => 'מוריד…',
 			'games.offlineUpdate' => 'עדכן',
 			'games.offlineRemove' => 'הסר מהטלפון',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineDone' => 'הקורס נשמר: אפשר לשחק בלי רשת.',
 			'games.offlineBanner' => 'לא מקוון: השיעורים שלך יישלחו ברגע שהרשת תחזור.',
 			'games.flightShort' => 'בונוס',
 			'games.offlineKeptShort' => 'שמור',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'שיעור אחד', two: 'שני שיעורים', other: '${n} שיעורים', ), 
 			'games.flightTitle' => 'פסוק בטיסה',
 			'games.flightText' => 'בונוס: תפוס את מילות הפסוק לפי הסדר',

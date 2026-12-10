@@ -3490,6 +3490,15 @@
         "kind": "Tipo",
         "detail": "Dettaglio"
       }
+    },
+    "offline": {
+      "waiting(plural, param=n)": {
+        "one": "{n} modifica attende la rete per essere inviata",
+        "other": "{n} modifiche attendono la rete per essere inviate"
+      },
+      "refused": "Una modifica fatta senza rete non è stata accettata. È stata annullata.",
+      "logoutTitle": "Le mie finanze non ancora inviate",
+      "logoutText": "Le modifiche fatte senza rete in Le mie finanze non sono ancora state inviate. Se esci ora, andranno perse."
     }
   },
   "fasts": {

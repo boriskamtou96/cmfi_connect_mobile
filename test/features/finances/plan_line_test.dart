@@ -353,7 +353,7 @@ void main() {
     expect(noted.day, DateTime(now.year, now.month, 0));
   });
 
-  testWidgets('without network, a change says so and changes nothing', (
+  testWidgets('without network, a change shows at once and waits', (
     tester,
   ) async {
     final api = server()..planned[(thisMonth, 1)] = 50000;
@@ -364,7 +364,7 @@ void main() {
     await tester.tap(find.text('Revenir au montant automatique'));
     await tester.pumpAndSettle();
 
-    expect(app.toasts.errors.single, contains('Pas de connexion'));
+    expect(app.toasts.errors, isEmpty);
     expect(api.planned[(thisMonth, 1)], 50000);
 
     await openLine(tester, 'saving');
@@ -374,8 +374,15 @@ void main() {
     await tester.tap(find.text('Enregistrer'));
     await tester.pumpAndSettle();
 
-    expect(app.toasts.errors, hasLength(2));
+    expect(app.toasts.errors, isEmpty);
     expect(api.savedProfile!.savingsPercent, 10);
+
+    api.offline = false;
+    app.network.controller.add(true);
+    await tester.pumpAndSettle();
+
+    expect(api.planned[(thisMonth, 1)], isNull);
+    expect(api.savedProfile!.savingsPercent, 15);
   });
 
   testWidgets('at 200 % and in Arabic, the line cuts nothing', (tester) async {

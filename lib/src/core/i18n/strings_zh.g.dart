@@ -2125,6 +2125,7 @@ class Translations$finances$zh extends Translations$finances$fr {
 	@override late final Translations$finances$advice$zh advice = Translations$finances$advice$zh.internal(_root);
 	@override late final Translations$finances$categoryWords$zh categoryWords = Translations$finances$categoryWords$zh.internal(_root);
 	@override late final Translations$finances$export$zh export = Translations$finances$export$zh.internal(_root);
+	@override late final Translations$finances$offline$zh offline = Translations$finances$offline$zh.internal(_root);
 }
 
 // Path: fasts
@@ -4663,6 +4664,21 @@ class Translations$finances$export$zh extends Translations$finances$export$fr {
 		other: '${n} 条记录',
 	);
 	@override late final Translations$finances$export$doc$zh doc = Translations$finances$export$doc$zh.internal(_root);
+}
+
+// Path: finances.offline
+class Translations$finances$offline$zh extends Translations$finances$offline$fr {
+	Translations$finances$offline$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '${n} 项更改正在等待网络以便发送',
+	);
+	@override String get refused => '一项在没有网络时做的更改未被接受，已被撤销。';
+	@override String get logoutTitle => '我的财务尚未发送';
+	@override String get logoutText => '在没有网络时于“我的财务”所做的更改尚未发送。如果现在退出登录，这些更改将会丢失。';
 }
 
 // Path: journey.groups
@@ -8844,6 +8860,10 @@ extension on TranslationsZh {
 			'finances.export.doc.total' => '合计',
 			'finances.export.doc.kind' => '类别',
 			'finances.export.doc.detail' => '明细',
+			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 项更改正在等待网络以便发送', ), 
+			'finances.offline.refused' => '一项在没有网络时做的更改未被接受，已被撤销。',
+			'finances.offline.logoutTitle' => '我的财务尚未发送',
+			'finances.offline.logoutText' => '在没有网络时于“我的财务”所做的更改尚未发送。如果现在退出登录，这些更改将会丢失。',
 			'fasts.title' => '我的禁食',
 			'fasts.intro' => '为神分别出来：选择你的禁食和代祷事项。每坚持一天都会计入你的报告。',
 			'fasts.moreSubtitle' => '完全或部分禁食，每天计入',
@@ -9187,12 +9207,12 @@ extension on TranslationsZh {
 			'games.flightShort' => '额外',
 			'games.offlineKeptShort' => '已保存',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 节课', ), 
+			_ => null,
+		} ?? switch (path) {
 			'games.flightTitle' => '飞翔的经文',
 			'games.flightText' => '额外游戏：按顺序接住经文的词语',
 			'games.flightHint' => '点击佐伊上方或下方让她飞起来，按顺序接住词语。',
 			'games.flightWon' => '经文记住了！',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightLost' => '佐伊失去了所有的心',
 			'games.flightLostText' => '没关系：经文在等你。再试一次！',
 			'games.flightAgain' => '再试一次',

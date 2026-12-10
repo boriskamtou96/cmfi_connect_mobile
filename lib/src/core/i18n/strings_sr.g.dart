@@ -2300,6 +2300,7 @@ class _Translations$finances$sr extends Translations$finances$fr {
 	@override late final _Translations$finances$advice$sr advice = _Translations$finances$advice$sr._(_root);
 	@override late final _Translations$finances$categoryWords$sr categoryWords = _Translations$finances$categoryWords$sr._(_root);
 	@override late final _Translations$finances$export$sr export = _Translations$finances$export$sr._(_root);
+	@override late final _Translations$finances$offline$sr offline = _Translations$finances$offline$sr._(_root);
 }
 
 // Path: fasts
@@ -4937,6 +4938,23 @@ class _Translations$finances$export$sr extends Translations$finances$export$fr {
 		other: '${n} ставки',
 	);
 	@override late final _Translations$finances$export$doc$sr doc = _Translations$finances$export$doc$sr._(_root);
+}
+
+// Path: finances.offline
+class _Translations$finances$offline$sr extends Translations$finances$offline$fr {
+	_Translations$finances$offline$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
+		one: '${n} измена чека мрежу да би била послата',
+		few: '${n} измене чекају мрежу да би биле послате',
+		other: '${n} измена чека мрежу да би биле послате',
+	);
+	@override String get refused => 'Измена направљена без мреже није прихваћена. Поништена је.';
+	@override String get logoutTitle => 'Моје финансије још нису послате';
+	@override String get logoutText => 'Измене направљене без мреже у Мојим финансијама још нису послате. Ако се сада одјавиш, биће изгубљене.';
 }
 
 // Path: journey.groups
@@ -9172,6 +9190,10 @@ extension on TranslationsSr {
 			'finances.export.doc.total' => 'Укупно',
 			'finances.export.doc.kind' => 'Врста',
 			'finances.export.doc.detail' => 'Детаљ',
+			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} измена чека мрежу да би била послата', few: '${n} измене чекају мрежу да би биле послате', other: '${n} измена чека мрежу да би биле послате', ), 
+			'finances.offline.refused' => 'Измена направљена без мреже није прихваћена. Поништена је.',
+			'finances.offline.logoutTitle' => 'Моје финансије још нису послате',
+			'finances.offline.logoutText' => 'Измене направљене без мреже у Мојим финансијама још нису послате. Ако се сада одјавиш, биће изгубљене.',
 			'fasts.title' => 'Моји постови',
 			'fasts.intro' => 'Одвој се за Бога: изабери свој пост и за шта постиш. Сваки одржани дан рачуна се у твом извештају.',
 			'fasts.moreSubtitle' => 'Потпуни или делимични пост, рачуна се сваког дана',
@@ -9511,12 +9533,12 @@ extension on TranslationsSr {
 			'games.offlineUpdate' => 'Ажурирај',
 			'games.offlineRemove' => 'Уклони са телефона',
 			'games.offlineDone' => 'Курс је сачуван: можеш играти без мреже.',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineBanner' => 'Без мреже: твоје лекције биће послате чим се мрежа врати.',
 			'games.flightShort' => 'Бонус',
 			'games.offlineKeptShort' => 'Сачувано',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} лекција', few: '${n} лекције', other: '${n} лекција', ), 
-			_ => null,
-		} ?? switch (path) {
 			'games.flightTitle' => 'Стих у лету',
 			'games.flightText' => 'Бонус: ухвати речи стиха редом',
 			'games.flightHint' => 'Додирни изнад или испод Зое да би полетела и хватај речи редом.',

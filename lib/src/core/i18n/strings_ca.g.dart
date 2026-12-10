@@ -2207,6 +2207,7 @@ class _Translations$finances$ca extends Translations$finances$fr {
 	@override late final _Translations$finances$advice$ca advice = _Translations$finances$advice$ca._(_root);
 	@override late final _Translations$finances$categoryWords$ca categoryWords = _Translations$finances$categoryWords$ca._(_root);
 	@override late final _Translations$finances$export$ca export = _Translations$finances$export$ca._(_root);
+	@override late final _Translations$finances$offline$ca offline = _Translations$finances$offline$ca._(_root);
 }
 
 // Path: fasts
@@ -4794,6 +4795,22 @@ class _Translations$finances$export$ca extends Translations$finances$export$fr {
 		other: '${n} moviments',
 	);
 	@override late final _Translations$finances$export$doc$ca doc = _Translations$finances$export$doc$ca._(_root);
+}
+
+// Path: finances.offline
+class _Translations$finances$offline$ca extends Translations$finances$offline$fr {
+	_Translations$finances$offline$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n,
+		one: '${n} canvi espera la xarxa per enviar-se',
+		other: '${n} canvis esperen la xarxa per enviar-se',
+	);
+	@override String get refused => 'Un canvi fet sense xarxa no s\'ha acceptat. S\'ha desfet.';
+	@override String get logoutTitle => 'Les meves finances encara no enviades';
+	@override String get logoutText => 'Els canvis fets sense xarxa a Les meves finances encara no s\'han enviat. Si tanques la sessió ara, es perdran.';
 }
 
 // Path: journey.groups
@@ -9003,6 +9020,10 @@ extension on TranslationsCa {
 			'finances.export.doc.total' => 'Total',
 			'finances.export.doc.kind' => 'Tipus',
 			'finances.export.doc.detail' => 'Detall',
+			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} canvi espera la xarxa per enviar-se', other: '${n} canvis esperen la xarxa per enviar-se', ), 
+			'finances.offline.refused' => 'Un canvi fet sense xarxa no s\'ha acceptat. S\'ha desfet.',
+			'finances.offline.logoutTitle' => 'Les meves finances encara no enviades',
+			'finances.offline.logoutText' => 'Els canvis fets sense xarxa a Les meves finances encara no s\'han enviat. Si tanques la sessió ara, es perdran.',
 			'fasts.title' => 'Els meus dejunis',
 			'fasts.intro' => 'Aparta\'t per a Déu: tria el teu dejuni i per què dejunes. Cada dia complert compta al teu informe.',
 			'fasts.moreSubtitle' => 'Dejuni complet o parcial, comptat cada dia',
@@ -9343,12 +9364,12 @@ extension on TranslationsCa {
 			'games.offlineRemove' => 'Treu del telèfon',
 			'games.offlineDone' => 'Curs guardat: pots jugar sense xarxa.',
 			'games.offlineBanner' => 'Sense connexió: les teves lliçons s\'enviaran tan bon punt torni la xarxa.',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Guardat',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} lliçó', other: '${n} lliçons', ), 
 			'games.flightTitle' => 'Vers en vol',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightText' => 'Bonus: atrapa en ordre les paraules d\'un vers',
 			'games.flightHint' => 'Toca a sobre o a sota de la Zoé perquè voli, i atrapa les paraules en ordre.',
 			'games.flightWon' => 'Vers après!',

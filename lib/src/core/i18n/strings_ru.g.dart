@@ -2393,6 +2393,7 @@ class _Translations$finances$ru extends Translations$finances$fr {
 	@override late final _Translations$finances$advice$ru advice = _Translations$finances$advice$ru._(_root);
 	@override late final _Translations$finances$categoryWords$ru categoryWords = _Translations$finances$categoryWords$ru._(_root);
 	@override late final _Translations$finances$export$ru export = _Translations$finances$export$ru._(_root);
+	@override late final _Translations$finances$offline$ru offline = _Translations$finances$offline$ru._(_root);
 }
 
 // Path: fasts
@@ -5079,6 +5080,24 @@ class _Translations$finances$export$ru extends Translations$finances$export$fr {
 		other: '${n} записи',
 	);
 	@override late final _Translations$finances$export$doc$ru doc = _Translations$finances$export$doc$ru._(_root);
+}
+
+// Path: finances.offline
+class _Translations$finances$offline$ru extends Translations$finances$offline$fr {
+	_Translations$finances$offline$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
+		one: '${n} изменение ждёт сети для отправки',
+		few: '${n} изменения ждут сети для отправки',
+		many: '${n} изменений ждут сети для отправки',
+		other: '${n} изменения ждут сети для отправки',
+	);
+	@override String get refused => 'Изменение, сделанное без сети, не было принято. Оно отменено.';
+	@override String get logoutTitle => 'Мои финансы ещё не отправлены';
+	@override String get logoutText => 'Изменения, сделанные без сети в разделе «Мои финансы», ещё не отправлены. Если выйти сейчас, они будут потеряны.';
 }
 
 // Path: journey.groups
@@ -9339,6 +9358,10 @@ extension on TranslationsRu {
 			'finances.export.doc.total' => 'Итого',
 			'finances.export.doc.kind' => 'Тип',
 			'finances.export.doc.detail' => 'Подробности',
+			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} изменение ждёт сети для отправки', few: '${n} изменения ждут сети для отправки', many: '${n} изменений ждут сети для отправки', other: '${n} изменения ждут сети для отправки', ), 
+			'finances.offline.refused' => 'Изменение, сделанное без сети, не было принято. Оно отменено.',
+			'finances.offline.logoutTitle' => 'Мои финансы ещё не отправлены',
+			'finances.offline.logoutText' => 'Изменения, сделанные без сети в разделе «Мои финансы», ещё не отправлены. Если выйти сейчас, они будут потеряны.',
 			'fasts.title' => 'Мои посты',
 			'fasts.intro' => 'Отделись для Бога: выбери вид поста и то, ради чего постишься. Каждый выдержанный день учитывается в отчёте.',
 			'fasts.moreSubtitle' => 'Полный или частичный пост, учёт каждый день',
@@ -9678,12 +9701,12 @@ extension on TranslationsRu {
 			'games.offlineUpdate' => 'Обновить',
 			'games.offlineRemove' => 'Удалить с телефона',
 			'games.offlineDone' => 'Курс сохранён: можно играть без сети.',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineBanner' => 'Офлайн: уроки отправятся, как только вернётся сеть.',
 			'games.flightShort' => 'Бонус',
 			'games.offlineKeptShort' => 'Сохранён',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} урок', few: '${n} урока', many: '${n} уроков', other: '${n} урока', ), 
-			_ => null,
-		} ?? switch (path) {
 			'games.flightTitle' => 'Стих в полёте',
 			'games.flightText' => 'Бонус: лови слова стиха по порядку',
 			'games.flightHint' => 'Нажимай выше или ниже Zoé, чтобы она летела, и лови слова по порядку.',

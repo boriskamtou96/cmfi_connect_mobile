@@ -3492,6 +3492,15 @@
         "kind": "Fajta",
         "detail": "Részletek"
       }
+    },
+    "offline": {
+      "waiting(plural, param=n)": {
+        "one": "{n} módosítás vár a hálózatra, hogy elküldhessük",
+        "other": "{n} módosítás vár a hálózatra, hogy elküldhessük"
+      },
+      "refused": "Egy hálózat nélkül végzett módosítást nem fogadtak el. Visszavontuk.",
+      "logoutTitle": "Pénzügyeim még nincsenek elküldve",
+      "logoutText": "A Pénzügyeimben hálózat nélkül végzett módosítások még nincsenek elküldve. Ha most kijelentkezel, elvesznek."
     }
   },
   "fasts": {

@@ -345,7 +345,7 @@ void main() {
     expect(find.byTooltip('Options de « Nourriture »'), findsOneWidget);
   });
 
-  testWidgets('without network, the envelope is kept on the form', (
+  testWidgets('without network, the envelope shows and leaves later', (
     tester,
   ) async {
     final api = server();
@@ -357,9 +357,19 @@ void main() {
     await tester.enterText(field('Pourcentage de ton revenu'), '20');
     await save(tester);
 
-    expect(app.toasts.errors.single, contains('Pas de connexion'));
-    expect(form, findsOneWidget);
+    expect(app.toasts.errors, isEmpty);
+    expect(form, findsNothing);
     expect(api.envelopeList, hasLength(1));
+    await scrollTo(tester, find.text('Maison'));
+    expect(find.text('Maison'), findsOneWidget);
+
+    api.offline = false;
+    app.network.controller.add(true);
+    await tester.pumpAndSettle();
+
+    expect(api.envelopeList, hasLength(2));
+    expect(api.envelopeList.last.name, 'Maison');
+    expect(api.envelopeList.last.sharePercent, 20);
   });
 
   testWidgets('at 200 % and in Arabic, the form cuts nothing', (tester) async {

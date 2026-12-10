@@ -3489,6 +3489,15 @@
         "kind": "Nature",
         "detail": "Détail"
       }
+    },
+    "offline": {
+      "waiting(plural, param=n)": {
+        "one": "{n} changement attend le réseau pour être envoyé",
+        "other": "{n} changements attendent le réseau pour être envoyés"
+      },
+      "refused": "Un changement fait sans réseau n'a pas été accepté. Il a été annulé.",
+      "logoutTitle": "Mes finances pas encore envoyées",
+      "logoutText": "Des changements faits sans réseau dans Mes finances n'ont pas encore été envoyés. Si tu te déconnectes maintenant, ils seront perdus."
     }
   },
   "fasts": {

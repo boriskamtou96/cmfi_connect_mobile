@@ -3490,6 +3490,15 @@
         "kind": "Laji",
         "detail": "Tiedot"
       }
+    },
+    "offline": {
+      "waiting(plural, param=n)": {
+        "one": "{n} muutos odottaa verkkoa lähettämistä varten",
+        "other": "{n} muutosta odottaa verkkoa lähettämistä varten"
+      },
+      "refused": "Ilman verkkoa tehtyä muutosta ei hyväksytty. Se peruttiin.",
+      "logoutTitle": "Talouteni ei vielä lähetetty",
+      "logoutText": "Ilman verkkoa Talouteni-osioon tehtyjä muutoksia ei ole vielä lähetetty. Jos kirjaudut nyt ulos, ne menetetään."
     }
   },
   "fasts": {

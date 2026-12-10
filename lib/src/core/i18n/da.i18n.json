@@ -3490,6 +3490,15 @@
         "kind": "Type",
         "detail": "Detaljer"
       }
+    },
+    "offline": {
+      "waiting(plural, param=n)": {
+        "one": "{n} ændring venter på netværk for at blive sendt",
+        "other": "{n} ændringer venter på netværk for at blive sendt"
+      },
+      "refused": "En ændring lavet uden netværk blev ikke accepteret. Den er fortrudt.",
+      "logoutTitle": "Min økonomi er ikke sendt endnu",
+      "logoutText": "Ændringer lavet uden netværk i Min økonomi er ikke sendt endnu. Hvis du logger ud nu, går de tabt."
     }
   },
   "fasts": {

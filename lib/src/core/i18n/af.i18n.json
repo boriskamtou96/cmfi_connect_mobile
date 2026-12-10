@@ -3490,6 +3490,15 @@
         "kind": "Soort",
         "detail": "Besonderhede"
       }
+    },
+    "offline": {
+      "waiting(plural, param=n)": {
+        "one": "{n} verandering wag vir die netwerk om gestuur te word",
+        "other": "{n} veranderinge wag vir die netwerk om gestuur te word"
+      },
+      "refused": "'n Verandering wat sonder netwerk gemaak is, is nie aanvaar nie. Dit is ongedaan gemaak.",
+      "logoutTitle": "My finansies nog nie gestuur nie",
+      "logoutText": "Veranderinge wat sonder netwerk in My finansies gemaak is, is nog nie gestuur nie. As jy nou afmeld, sal hulle verlore gaan."
     }
   },
   "fasts": {

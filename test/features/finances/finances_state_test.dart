@@ -1,9 +1,7 @@
-import 'dart:convert';
-
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/core/network/app_exception.dart';
 import 'package:cmfi_connect/src/core/services/local_notifications.dart';
-import 'package:cmfi_connect/src/core/session/session.dart';
+import 'package:cmfi_connect/src/features/finances/application/finance_ledger.dart';
 import 'package:cmfi_connect/src/features/finances/application/finances.dart';
 import 'package:cmfi_connect/src/features/finances/domain/finance.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -18,101 +16,6 @@ void main() {
 
   FakeFinancesApi committed() =>
       FakeFinancesApi()..savedProfile = const FinanceProfile();
-
-  testWidgets('the last copy of a month shows without network', (tester) async {
-    final storage = FakeFinancesStorage()
-      ..saved[sampleAccount.id] = jsonEncode({
-        'months': {
-          '2026-12': const FinanceMonth(
-            month: '2026-12',
-            report: FinanceReport(income: 150000, titheDue: 15000),
-          ).toJson(),
-        },
-      });
-    final app = await pumpApp(
-      tester,
-      token: 't',
-      account: sampleAccount,
-      financesApi: committed()..offline = true,
-      financesStorage: storage,
-    );
-
-    final month = await app.container.read(
-      financeMonthControllerProvider(december).future,
-    );
-    expect(month.report.income, 150000);
-    expect(month.report.titheDue, 15000);
-  });
-
-  testWidgets('a month read on the server is kept for later', (tester) async {
-    final storage = FakeFinancesStorage();
-    final app = await pumpApp(
-      tester,
-      token: 't',
-      account: sampleAccount,
-      financesApi: committed(),
-      financesStorage: storage,
-    );
-
-    await app.container.read(financeMonthControllerProvider(december).future);
-    final kept = jsonDecode(storage.saved[sampleAccount.id]!) as Map;
-    expect((kept['months'] as Map).keys, contains('2026-12'));
-  });
-
-  testWidgets('a year read at once keeps its last six months', (tester) async {
-    final storage = FakeFinancesStorage();
-    final app = await pumpApp(
-      tester,
-      token: 't',
-      account: sampleAccount,
-      financesApi: committed(),
-      financesStorage: storage,
-    );
-
-    // the export of a year reads its twelve months together
-    await Future.wait([
-      for (var month = 1; month <= 12; month++)
-        app.container.read(
-          financeMonthControllerProvider(DateTime(2026, month)).future,
-        ),
-    ]);
-
-    final kept = jsonDecode(storage.saved[sampleAccount.id]!) as Map;
-    expect((kept['months'] as Map).keys, [
-      '2026-07',
-      '2026-08',
-      '2026-09',
-      '2026-10',
-      '2026-11',
-      '2026-12',
-    ]);
-  });
-
-  testWidgets('older months read later do not push out the recent ones', (
-    tester,
-  ) async {
-    final storage = FakeFinancesStorage();
-    final app = await pumpApp(
-      tester,
-      token: 't',
-      account: sampleAccount,
-      financesApi: committed(),
-      financesStorage: storage,
-    );
-    await app.container.read(financeMonthControllerProvider(december).future);
-
-    // the export of the year before
-    await Future.wait([
-      for (var month = 1; month <= 12; month++)
-        app.container.read(
-          financeMonthControllerProvider(DateTime(2025, month)).future,
-        ),
-    ]);
-
-    final kept = jsonDecode(storage.saved[sampleAccount.id]!) as Map;
-    expect((kept['months'] as Map).keys, contains('2026-12'));
-    expect((kept['months'] as Map).keys, hasLength(FinancesCache.maxMonths));
-  });
 
   testWidgets('an income added reads the month again', (tester) async {
     final server = committed();
@@ -139,35 +42,6 @@ void main() {
     expect(month.report.income, 100000);
     expect(month.report.titheDue, 10000);
     expect(server.calls.where((c) => c == 'month'), hasLength(2));
-  });
-
-  testWidgets('without network, an entry fails and nothing changes', (
-    tester,
-  ) async {
-    final server = committed();
-    final app = await pumpApp(
-      tester,
-      token: 't',
-      account: sampleAccount,
-      financesApi: server,
-    );
-    final provider = financeMonthControllerProvider(december);
-    await app.container.read(provider.future);
-    server.offline = true;
-
-    await expectLater(
-      app.container
-          .read(provider.notifier)
-          .add(
-            FinanceEntry(
-              kind: EntryKind.income,
-              amount: 100000,
-              day: DateTime(2026, 12, 3),
-            ),
-          ),
-      throwsA(anything),
-    );
-    expect(server.entries, isEmpty);
   });
 
   testWidgets('the end-of-month reminder names no amount', (tester) async {
@@ -219,24 +93,6 @@ void main() {
 
     expect(app.preferences.getBool(FinanceAmountsHidden.key), isTrue);
     expect(app.preferences.getBool(FinancesLock.key), isTrue);
-  });
-
-  testWidgets('signing out forgets the copy', (tester) async {
-    final storage = FakeFinancesStorage();
-    final app = await pumpApp(
-      tester,
-      token: 't',
-      account: sampleAccount,
-      financesApi: committed(),
-      financesStorage: storage,
-    );
-    await app.container.read(financeMonthControllerProvider(december).future);
-    expect(storage.saved, isNotEmpty);
-
-    await app.container.read(sessionProvider.notifier).signOut();
-    await tester.pumpAndSettle();
-
-    expect(storage.saved, isEmpty);
   });
 
   group('the plan of the shares', () {
@@ -361,6 +217,10 @@ void main() {
           income(100000, DateTime(2026, 11, 3)).copyWith(id: 51),
           income(152500, DateTime(2026, 12, 3)).copyWith(id: 52),
         ]);
+      // the phone reads both months as the screen would
+      final ledger = app.container.read(financeLedgerProvider.notifier);
+      await ledger.readMonth(december);
+      await ledger.readMonth(november);
       final notifier = app.container.read(
         financeMonthControllerProvider(december).notifier,
       );

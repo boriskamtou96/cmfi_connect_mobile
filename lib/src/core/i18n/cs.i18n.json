@@ -3616,6 +3616,16 @@
         "kind": "Druh",
         "detail": "Podrobnosti"
       }
+    },
+    "offline": {
+      "waiting(plural, param=n)": {
+        "one": "{n} změna čeká na síť, aby se odeslala",
+        "few": "{n} změny čekají na síť, aby se odeslaly",
+        "other": "{n} změn čeká na síť, aby se odeslaly"
+      },
+      "refused": "Změna provedená bez sítě nebyla přijata. Byla vrácena.",
+      "logoutTitle": "Moje finance ještě nejsou odeslané",
+      "logoutText": "Změny provedené bez sítě v Moje finance ještě nebyly odeslány. Pokud se teď odhlásíš, ztratí se."
     }
   },
   "fasts": {

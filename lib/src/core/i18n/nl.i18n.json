@@ -3492,6 +3492,15 @@
         "kind": "Soort",
         "detail": "Details"
       }
+    },
+    "offline": {
+      "waiting(plural, param=n)": {
+        "one": "{n} wijziging wacht op netwerk om verzonden te worden",
+        "other": "{n} wijzigingen wachten op netwerk om verzonden te worden"
+      },
+      "refused": "Een wijziging zonder netwerk is niet geaccepteerd. Ze is ongedaan gemaakt.",
+      "logoutTitle": "Mijn financiën nog niet verzonden",
+      "logoutText": "Wijzigingen die zonder netwerk in Mijn financiën zijn gemaakt, zijn nog niet verzonden. Als je je nu afmeldt, gaan ze verloren."
     }
   },
   "fasts": {

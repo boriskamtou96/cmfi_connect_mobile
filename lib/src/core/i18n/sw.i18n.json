@@ -3490,6 +3490,15 @@
         "kind": "Aina",
         "detail": "Maelezo"
       }
+    },
+    "offline": {
+      "waiting(plural, param=n)": {
+        "one": "Badiliko {n} linasubiri mtandao ili litumwe",
+        "other": "Mabadiliko {n} yanasubiri mtandao ili yatumwe"
+      },
+      "refused": "Badiliko lililofanywa bila mtandao halikukubaliwa. Limefutwa.",
+      "logoutTitle": "Fedha zangu bado hazijatumwa",
+      "logoutText": "Mabadiliko yaliyofanywa bila mtandao katika Fedha zangu bado hayajatumwa. Ukitoka sasa, yatapotea."
     }
   },
   "fasts": {

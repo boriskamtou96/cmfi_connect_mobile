@@ -3493,6 +3493,15 @@
         "kind": "Tipo",
         "detail": "Detalhe"
       }
+    },
+    "offline": {
+      "waiting(plural, param=n)": {
+        "one": "{n} alteração aguarda a rede para ser enviada",
+        "other": "{n} alterações aguardam a rede para serem enviadas"
+      },
+      "refused": "Uma alteração feita sem rede não foi aceita. Ela foi desfeita.",
+      "logoutTitle": "Minhas finanças ainda não enviadas",
+      "logoutText": "Alterações feitas sem rede em Minhas finanças ainda não foram enviadas. Se você sair agora, elas serão perdidas."
     }
   },
   "fasts": {

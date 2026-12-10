@@ -84,6 +84,10 @@ class LocalStore {
 
   final LocalDatabase _db;
 
+  /// The file itself, for the modules that keep their own tables in it
+  /// (OfflineStore).
+  LocalDatabase get database => _db;
+
   /// In memory because the file couldn't open: the old keys stay where
   /// they are, for the next launch.
   final bool _fallback;

@@ -3365,6 +3365,14 @@
         "kind": "Loại",
         "detail": "Chi tiết"
       }
+    },
+    "offline": {
+      "waiting(plural, param=n)": {
+        "other": "{n} thay đổi đang chờ mạng để được gửi"
+      },
+      "refused": "Một thay đổi thực hiện khi không có mạng đã không được chấp nhận. Thay đổi đó đã được hủy.",
+      "logoutTitle": "Tài chính của tôi chưa được gửi",
+      "logoutText": "Các thay đổi thực hiện khi không có mạng trong Tài chính của tôi chưa được gửi. Nếu bạn đăng xuất bây giờ, chúng sẽ bị mất."
     }
   },
   "fasts": {

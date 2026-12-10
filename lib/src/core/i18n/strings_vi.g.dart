@@ -2114,6 +2114,7 @@ class _Translations$finances$vi extends Translations$finances$fr {
 	@override late final _Translations$finances$advice$vi advice = _Translations$finances$advice$vi._(_root);
 	@override late final _Translations$finances$categoryWords$vi categoryWords = _Translations$finances$categoryWords$vi._(_root);
 	@override late final _Translations$finances$export$vi export = _Translations$finances$export$vi._(_root);
+	@override late final _Translations$finances$offline$vi offline = _Translations$finances$offline$vi._(_root);
 }
 
 // Path: fasts
@@ -4653,6 +4654,21 @@ class _Translations$finances$export$vi extends Translations$finances$export$fr {
 		other: '${n} khoản ghi',
 	);
 	@override late final _Translations$finances$export$doc$vi doc = _Translations$finances$export$doc$vi._(_root);
+}
+
+// Path: finances.offline
+class _Translations$finances$offline$vi extends Translations$finances$offline$fr {
+	_Translations$finances$offline$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
+		other: '${n} thay đổi đang chờ mạng để được gửi',
+	);
+	@override String get refused => 'Một thay đổi thực hiện khi không có mạng đã không được chấp nhận. Thay đổi đó đã được hủy.';
+	@override String get logoutTitle => 'Tài chính của tôi chưa được gửi';
+	@override String get logoutText => 'Các thay đổi thực hiện khi không có mạng trong Tài chính của tôi chưa được gửi. Nếu bạn đăng xuất bây giờ, chúng sẽ bị mất.';
 }
 
 // Path: journey.groups
@@ -8838,6 +8854,10 @@ extension on TranslationsVi {
 			'finances.export.doc.total' => 'Tổng',
 			'finances.export.doc.kind' => 'Loại',
 			'finances.export.doc.detail' => 'Chi tiết',
+			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} thay đổi đang chờ mạng để được gửi', ), 
+			'finances.offline.refused' => 'Một thay đổi thực hiện khi không có mạng đã không được chấp nhận. Thay đổi đó đã được hủy.',
+			'finances.offline.logoutTitle' => 'Tài chính của tôi chưa được gửi',
+			'finances.offline.logoutText' => 'Các thay đổi thực hiện khi không có mạng trong Tài chính của tôi chưa được gửi. Nếu bạn đăng xuất bây giờ, chúng sẽ bị mất.',
 			'fasts.title' => 'Các kỳ kiêng ăn của tôi',
 			'fasts.intro' => 'Hãy biệt riêng mình cho Đức Chúa Trời: chọn cách kiêng ăn và điều bạn kiêng ăn vì. Mỗi ngày giữ được đều được tính vào báo cáo của bạn.',
 			'fasts.moreSubtitle' => 'Kiêng ăn hoàn toàn hoặc một phần, tính theo từng ngày',
@@ -9177,12 +9197,12 @@ extension on TranslationsVi {
 			'games.offlineUpdate' => 'Cập nhật',
 			'games.offlineRemove' => 'Xóa khỏi điện thoại',
 			'games.offlineDone' => 'Đã lưu khóa học: bạn có thể chơi khi không có mạng.',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineBanner' => 'Ngoại tuyến: các bài học của bạn sẽ được gửi ngay khi có mạng trở lại.',
 			'games.flightShort' => 'Thưởng',
 			'games.offlineKeptShort' => 'Đã lưu',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} bài học', ), 
-			_ => null,
-		} ?? switch (path) {
 			'games.flightTitle' => 'Câu Kinh Thánh bay',
 			'games.flightText' => 'Phần thưởng: bắt các từ của một câu Kinh Thánh theo đúng thứ tự',
 			'games.flightHint' => 'Chạm phía trên hoặc phía dưới Zoé để bạn ấy bay, và bắt các từ theo thứ tự.',

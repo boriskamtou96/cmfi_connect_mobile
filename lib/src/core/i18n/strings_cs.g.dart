@@ -2300,6 +2300,7 @@ class _Translations$finances$cs extends Translations$finances$fr {
 	@override late final _Translations$finances$advice$cs advice = _Translations$finances$advice$cs._(_root);
 	@override late final _Translations$finances$categoryWords$cs categoryWords = _Translations$finances$categoryWords$cs._(_root);
 	@override late final _Translations$finances$export$cs export = _Translations$finances$export$cs._(_root);
+	@override late final _Translations$finances$offline$cs offline = _Translations$finances$offline$cs._(_root);
 }
 
 // Path: fasts
@@ -4936,6 +4937,23 @@ class _Translations$finances$export$cs extends Translations$finances$export$fr {
 		other: '${n} záznamů',
 	);
 	@override late final _Translations$finances$export$doc$cs doc = _Translations$finances$export$doc$cs._(_root);
+}
+
+// Path: finances.offline
+class _Translations$finances$offline$cs extends Translations$finances$offline$fr {
+	_Translations$finances$offline$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n,
+		one: '${n} změna čeká na síť, aby se odeslala',
+		few: '${n} změny čekají na síť, aby se odeslaly',
+		other: '${n} změn čeká na síť, aby se odeslaly',
+	);
+	@override String get refused => 'Změna provedená bez sítě nebyla přijata. Byla vrácena.';
+	@override String get logoutTitle => 'Moje finance ještě nejsou odeslané';
+	@override String get logoutText => 'Změny provedené bez sítě v Moje finance ještě nebyly odeslány. Pokud se teď odhlásíš, ztratí se.';
 }
 
 // Path: journey.groups
@@ -9170,6 +9188,10 @@ extension on TranslationsCs {
 			'finances.export.doc.total' => 'Celkem',
 			'finances.export.doc.kind' => 'Druh',
 			'finances.export.doc.detail' => 'Podrobnosti',
+			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} změna čeká na síť, aby se odeslala', few: '${n} změny čekají na síť, aby se odeslaly', other: '${n} změn čeká na síť, aby se odeslaly', ), 
+			'finances.offline.refused' => 'Změna provedená bez sítě nebyla přijata. Byla vrácena.',
+			'finances.offline.logoutTitle' => 'Moje finance ještě nejsou odeslané',
+			'finances.offline.logoutText' => 'Změny provedené bez sítě v Moje finance ještě nebyly odeslány. Pokud se teď odhlásíš, ztratí se.',
 			'fasts.title' => 'Mé posty',
 			'fasts.intro' => 'Oddělte se pro Boha: vyber si svůj půst a za co se postíš. Každý dodržený den se počítá do tvého hlášení.',
 			'fasts.moreSubtitle' => 'Úplný nebo částečný půst, počítaný po dnech',
@@ -9510,12 +9532,12 @@ extension on TranslationsCs {
 			'games.offlineRemove' => 'Odebrat z telefonu',
 			'games.offlineDone' => 'Kurz uložen: můžeš hrát bez připojení.',
 			'games.offlineBanner' => 'Offline: tvé lekce se odešlou, jakmile se vrátí připojení.',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Uloženo',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} lekce', few: '${n} lekce', other: '${n} lekcí', ), 
 			'games.flightTitle' => 'Verš za letu',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightText' => 'Bonus: chytej slova verše ve správném pořadí',
 			'games.flightHint' => 'Klepni nad Zoé nebo pod ní, aby letěla, a chytej slova v pořadí.',
 			'games.flightWon' => 'Verš se naučen!',

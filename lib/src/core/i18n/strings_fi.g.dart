@@ -47,6 +47,7 @@ class TranslationsFi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$fi auth = _Translations$auth$fi._(_root);
 	@override late final _Translations$countries$fi countries = _Translations$countries$fi._(_root);
 	@override late final _Translations$nav$fi nav = _Translations$nav$fi._(_root);
+	@override late final _Translations$miniPlayer$fi miniPlayer = _Translations$miniPlayer$fi._(_root);
 	@override late final _Translations$globalSearch$fi globalSearch = _Translations$globalSearch$fi._(_root);
 	@override late final _Translations$home$fi home = _Translations$home$fi._(_root);
 	@override late final _Translations$reports$fi reports = _Translations$reports$fi._(_root);
@@ -260,6 +261,20 @@ class _Translations$nav$fi extends Translations$nav$fr {
 	@override String get bible => 'Raamattu';
 	@override String get games => 'Pelit';
 	@override String get menu => 'Sinä';
+}
+
+// Path: miniPlayer
+class _Translations$miniPlayer$fi extends Translations$miniPlayer$fr {
+	_Translations$miniPlayer$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Nyt soi';
+	@override String get open => 'Avaa soitin';
+	@override String get resume => 'Jatka';
+	@override String get pause => 'Keskeytä';
+	@override String get close => 'Sulje soitin';
 }
 
 // Path: globalSearch
@@ -6461,6 +6476,11 @@ extension on TranslationsFi {
 			'nav.bible' => 'Raamattu',
 			'nav.games' => 'Pelit',
 			'nav.menu' => 'Sinä',
+			'miniPlayer.label' => 'Nyt soi',
+			'miniPlayer.open' => 'Avaa soitin',
+			'miniPlayer.resume' => 'Jatka',
+			'miniPlayer.pause' => 'Keskeytä',
+			'miniPlayer.close' => 'Sulje soitin',
 			'globalSearch.open' => 'Haku',
 			'globalSearch.hint' => 'Virsi, jae, opetus…',
 			'globalSearch.tip' => 'Hae koko sovelluksesta: virret, Raamattu, opetukset, asiakirjat, tapahtumat, rukousaiheet ja sivut.',
@@ -6757,13 +6777,13 @@ extension on TranslationsFi {
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evankeliointi',
 			'newItem.editTitle' => 'Muokkaa kohtaa',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.save' => 'Tallenna',
 			'newItem.saved' => ({required Object code}) => '${code} päivitetty.',
 			'newItem.measuresKept' => 'Mitattava asia ei muutu: jo täytetyt päivät säilyttävät sen.',
 			'more.title' => 'Lisää',
 			'more.editProfile' => 'Muokkaa profiiliani',
-			_ => null,
-		} ?? switch (path) {
 			'more.community' => 'Yhteisö',
 			'more.events' => 'Tapahtumat',
 			'more.reports' => 'Päiväraportti',
@@ -7271,13 +7291,13 @@ extension on TranslationsFi {
 			'premium.freeForAll' => 'Raamattu, rukous, retriitit, raportti ja virret pysyvät ilmaisina kaikille.',
 			'premium.includes' => 'Premiumin mukana',
 			'premium.end.channel' => 'Premiumin päättyminen',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.weekTitle' => 'Premiumisi päättyy pian',
 			'premium.end.weekBody' => ({required Object date}) => '7 päivää jäljellä, ${date} asti. Jatka sitä säilyttääksesi vuotesi ja widgetisi.',
 			'premium.end.dayTitle' => 'Premiumisi päättyy huomenna',
 			'premium.end.dayBody' => 'Jatka sitä nyt, niin et menetä mitään: uusi jakso lisätään loppuun.',
 			'premium.end.renewTitle' => 'Premiumisi uusiutuu pian',
-			_ => null,
-		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => '${date} puhelimeesi tulee maksupyyntö: hyväksy se PIN-koodillasi jatkaaksesi.',
 			'premium.nudge.title' => 'Seuraa vaellustasi',
 			'premium.nudge.text' => 'Vuotesi Jumalan kanssa, tavoitteidesi edistyminen ja aloitusnäytön widget.',
@@ -7785,13 +7805,13 @@ extension on TranslationsFi {
 			'bible.removeDownloadText' => 'Jo lukemasi luvut pysyvät käytettävissä offline-tilassa.',
 			'bible.offline' => 'Tämä luku ei ole vielä puhelimessasi. Palaa verkkoon tai lataa tämä Raamattu lukeaksesi sen ilman verkkoyhteyttä.',
 			'bible.notInVersion' => 'Tätä kohtaa ei ole tässä käännöksessä.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.marks' => 'Jakeeni',
 			'bible.favorites' => 'Tallennetut',
 			'bible.highlights' => 'Korostetut',
 			'bible.noFavorites' => 'Napauta jaetta ja sitten “Tallenna jakeisiini”, niin löydät sen täältä.',
 			'bible.noHighlights' => 'Napauta jaetta ja sitten väriä korostaaksesi sen.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.tapHint' => 'Napauta jaetta korostaaksesi, tallentaaksesi, kopioidaksesi tai jakaaksesi sen.',
 			'bible.highlight' => ({required Object color}) => 'Korosta: ${color}',
 			'bible.colors.yellow' => 'keltainen',
@@ -8299,13 +8319,13 @@ extension on TranslationsFi {
 			'biblePlan.reminderAt' => 'Muistutuksen aika',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} lukua ${days} päivässä, noin ${perDay} päivässä',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} luku', other: '${n} lukua', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => '${days} aikana',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'noin ${perDay} päivässä',
 			'biblePlan.customDays' => 'Päivien määrä',
 			'biblePlan.customDaysHint' => '1–730 päivää',
 			'biblePlan.endsOn' => ({required Object date}) => 'Päättyy ${date}',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'Suunnitelma alkaa ${date}.',
 			'biblePlan.start' => 'Aloita suunnitelma',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => 'Päivä ${day}/${total}',
@@ -8813,13 +8833,13 @@ extension on TranslationsFi {
 			'finances.plan.toGive' => ({required Object amount}) => 'Annettavaa: ${amount}',
 			'finances.plan.given' => 'Annettu',
 			'finances.plan.carried' => ({required Object amount}) => 'josta ${amount} siirretty',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'Säästettävää: ${amount}',
 			'finances.plan.saved' => 'Pantu sivuun',
 			'finances.plan.choosePercent' => 'Valitse prosentti',
 			'finances.plan.nothingPlanned' => 'Ei mitään suunniteltua tässä kuussa',
 			'finances.plan.paid' => 'Maksettu',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.unassigned' => 'Kohdentamatta',
 			'finances.plan.overIncome' => ({required Object amount}) => 'Suunnittelet ${amount} enemmän kuin tulosi.',
 			'finances.plan.advised' => 'Suositeltu suunnitelma',
@@ -9327,13 +9347,13 @@ extension on TranslationsFi {
 			'games.offlineKeptShort' => 'Tallennettu',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} oppitunti', other: '${n} oppituntia', ), 
 			'games.flightTitle' => 'Jae lennossa',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightText' => 'Bonus: napsi jakeen sanat oikeassa järjestyksessä',
 			'games.flightHint' => 'Napauta Zoén ylä- tai alapuolelta saadaksesi hänet lentämään ja napsi sanat oikeassa järjestyksessä.',
 			'games.flightWon' => 'Jae opittu!',
 			'games.flightLost' => 'Zoé menetti sydämensä',
 			'games.flightLostText' => 'Ei haittaa: jae odottaa. Yritä uudelleen!',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightAgain' => 'Yritä uudelleen',
 			'games.flightNext' => 'Toinen jae',
 			'games.flightDone' => 'Valmis',

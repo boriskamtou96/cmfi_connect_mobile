@@ -47,6 +47,7 @@ class TranslationsRo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$ro auth = _Translations$auth$ro._(_root);
 	@override late final _Translations$countries$ro countries = _Translations$countries$ro._(_root);
 	@override late final _Translations$nav$ro nav = _Translations$nav$ro._(_root);
+	@override late final _Translations$miniPlayer$ro miniPlayer = _Translations$miniPlayer$ro._(_root);
 	@override late final _Translations$globalSearch$ro globalSearch = _Translations$globalSearch$ro._(_root);
 	@override late final _Translations$home$ro home = _Translations$home$ro._(_root);
 	@override late final _Translations$reports$ro reports = _Translations$reports$ro._(_root);
@@ -260,6 +261,20 @@ class _Translations$nav$ro extends Translations$nav$fr {
 	@override String get bible => 'Biblia';
 	@override String get games => 'Jocuri';
 	@override String get menu => 'Tu';
+}
+
+// Path: miniPlayer
+class _Translations$miniPlayer$ro extends Translations$miniPlayer$fr {
+	_Translations$miniPlayer$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Se redă acum';
+	@override String get open => 'Deschide playerul';
+	@override String get resume => 'Reia';
+	@override String get pause => 'Pune pe pauză';
+	@override String get close => 'Închide playerul';
 }
 
 // Path: globalSearch
@@ -6630,6 +6645,11 @@ extension on TranslationsRo {
 			'nav.bible' => 'Biblia',
 			'nav.games' => 'Jocuri',
 			'nav.menu' => 'Tu',
+			'miniPlayer.label' => 'Se redă acum',
+			'miniPlayer.open' => 'Deschide playerul',
+			'miniPlayer.resume' => 'Reia',
+			'miniPlayer.pause' => 'Pune pe pauză',
+			'miniPlayer.close' => 'Închide playerul',
 			'globalSearch.open' => 'Caută',
 			'globalSearch.hint' => 'Cântare, verset, învățătură…',
 			'globalSearch.tip' => 'Caută în toată aplicația: cântări, Biblie, învățături, documente, evenimente, subiecte de rugăciune și pagini.',
@@ -6926,13 +6946,13 @@ extension on TranslationsRo {
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evanghelizare',
 			'newItem.editTitle' => 'Modifică elementul',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.save' => 'Salvează',
 			'newItem.saved' => ({required Object code}) => '${code} a fost actualizat.',
 			'newItem.measuresKept' => 'Ce măsoară nu se schimbă: zilele deja completate îl păstrează.',
 			'more.title' => 'Mai mult',
 			'more.editProfile' => 'Modifică profilul meu',
-			_ => null,
-		} ?? switch (path) {
 			'more.community' => 'Comunitate',
 			'more.events' => 'Evenimente',
 			'more.reports' => 'Raport zilnic',
@@ -7440,13 +7460,13 @@ extension on TranslationsRo {
 			'premium.freeForAll' => 'Biblia, rugăciunea, retragerile, raportul și cântările rămân gratuite pentru toți.',
 			'premium.includes' => 'Cu Premium',
 			'premium.end.channel' => 'Sfârșitul Premium',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.weekTitle' => 'Premium se termină în curând',
 			'premium.end.weekBody' => ({required Object date}) => 'Au mai rămas 7 zile, până pe ${date}. Prelungește-l ca să-ți păstrezi anul și widgetul.',
 			'premium.end.dayTitle' => 'Premium se termină mâine',
 			'premium.end.dayBody' => 'Prelungește-l acum ca să nu pierzi nimic: noua perioadă se adaugă la sfârșit.',
 			'premium.end.renewTitle' => 'Premium se reînnoiește în curând',
-			_ => null,
-		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => 'Pe ${date}, o cerere de plată va veni pe telefonul tău: aprob-o cu PIN-ul ca să continui.',
 			'premium.nudge.title' => 'Urmărește-ți drumul',
 			'premium.nudge.text' => 'Anul tău cu Dumnezeu, cum evoluează obiectivele tale și widgetul de pe ecranul principal.',
@@ -7954,13 +7974,13 @@ extension on TranslationsRo {
 			'bible.removeDownloadText' => 'Capitolele pe care le-ai citit deja rămân disponibile offline.',
 			'bible.offline' => 'Acest capitol nu este încă pe telefonul tău. Reconectează-te la internet sau descarcă această Biblie ca s-o citești fără rețea.',
 			'bible.notInVersion' => 'Acest pasaj nu se află în această versiune.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.marks' => 'Versetele mele',
 			'bible.favorites' => 'Salvate',
 			'bible.highlights' => 'Evidențiate',
 			'bible.noFavorites' => 'Atinge un verset, apoi „Salvează în Versetele mele”, ca să-l găsești aici.',
 			'bible.noHighlights' => 'Atinge un verset, apoi o culoare, ca să-l evidențiezi.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.tapHint' => 'Atinge un verset ca să-l evidențiezi, să-l salvezi, să-l copiezi sau să-l distribui.',
 			'bible.highlight' => ({required Object color}) => 'Evidențiază cu ${color}',
 			'bible.colors.yellow' => 'galben',
@@ -8468,13 +8488,13 @@ extension on TranslationsRo {
 			'biblePlan.reminderAt' => 'Ora mementoului',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} capitole în ${days} zile, aproximativ ${perDay} pe zi',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} capitol', few: '${n} capitole', other: '${n} de capitole', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'în ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'aproximativ ${perDay} pe zi',
 			'biblePlan.customDays' => 'Număr de zile',
 			'biblePlan.customDaysHint' => 'De la 1 la 730 de zile',
 			'biblePlan.endsOn' => ({required Object date}) => 'Se termină pe ${date}',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'Planul începe pe ${date}.',
 			'biblePlan.start' => 'Începe planul',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => 'Ziua ${day} din ${total}',
@@ -8982,13 +9002,13 @@ extension on TranslationsRo {
 			'finances.plan.toGive' => ({required Object amount}) => 'De dat: ${amount}',
 			'finances.plan.given' => 'Dat',
 			'finances.plan.carried' => ({required Object amount}) => 'din care ${amount} reportați',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'De pus deoparte: ${amount}',
 			'finances.plan.saved' => 'Pus deoparte',
 			'finances.plan.choosePercent' => 'Alege un procent',
 			'finances.plan.nothingPlanned' => 'Nimic planificat luna aceasta',
 			'finances.plan.paid' => 'Plătit',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.unassigned' => 'Nealocat',
 			'finances.plan.overIncome' => ({required Object amount}) => 'Planifici cu ${amount} mai mult decât veniturile tale.',
 			'finances.plan.advised' => 'Plan recomandat',
@@ -9496,13 +9516,13 @@ extension on TranslationsRo {
 			'games.offlineBanner' => 'Offline: lecțiile tale vor fi trimise de îndată ce revine rețeaua.',
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Păstrat',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} lecție', few: '${n} lecții', other: '${n} de lecții', ), 
 			'games.flightTitle' => 'Versetul în zbor',
 			'games.flightText' => 'Bonus: prinde în ordine cuvintele unui verset',
 			'games.flightHint' => 'Atinge deasupra sau dedesubtul lui Zoé ca s-o faci să zboare și prinde cuvintele în ordine.',
 			'games.flightWon' => 'Verset învățat!',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightLost' => 'Zoé și-a pierdut inimile',
 			'games.flightLostText' => 'Nu-i nimic: versetul te așteaptă. Încearcă din nou!',
 			'games.flightAgain' => 'Încearcă din nou',

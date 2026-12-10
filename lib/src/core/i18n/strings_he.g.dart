@@ -47,6 +47,7 @@ class TranslationsHe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$he auth = _Translations$auth$he._(_root);
 	@override late final _Translations$countries$he countries = _Translations$countries$he._(_root);
 	@override late final _Translations$nav$he nav = _Translations$nav$he._(_root);
+	@override late final _Translations$miniPlayer$he miniPlayer = _Translations$miniPlayer$he._(_root);
 	@override late final _Translations$globalSearch$he globalSearch = _Translations$globalSearch$he._(_root);
 	@override late final _Translations$home$he home = _Translations$home$he._(_root);
 	@override late final _Translations$reports$he reports = _Translations$reports$he._(_root);
@@ -260,6 +261,20 @@ class _Translations$nav$he extends Translations$nav$fr {
 	@override String get bible => 'מקרא';
 	@override String get games => 'משחקים';
 	@override String get menu => 'אני';
+}
+
+// Path: miniPlayer
+class _Translations$miniPlayer$he extends Translations$miniPlayer$fr {
+	_Translations$miniPlayer$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'מתנגן עכשיו';
+	@override String get open => 'פתח את הנגן';
+	@override String get resume => 'המשך';
+	@override String get pause => 'השהה';
+	@override String get close => 'סגור את הנגן';
 }
 
 // Path: globalSearch
@@ -6630,6 +6645,11 @@ extension on TranslationsHe {
 			'nav.bible' => 'מקרא',
 			'nav.games' => 'משחקים',
 			'nav.menu' => 'אני',
+			'miniPlayer.label' => 'מתנגן עכשיו',
+			'miniPlayer.open' => 'פתח את הנגן',
+			'miniPlayer.resume' => 'המשך',
+			'miniPlayer.pause' => 'השהה',
+			'miniPlayer.close' => 'סגור את הנגן',
 			'globalSearch.open' => 'חיפוש',
 			'globalSearch.hint' => 'שיר, פסוק, הוראה…',
 			'globalSearch.tip' => 'חפש בכל האפליקציה: שירים, מקרא, הוראות, מסמכים, אירועים, נושאי תפילה ודפים.',
@@ -6926,13 +6946,13 @@ extension on TranslationsHe {
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'בשורה',
 			'newItem.editTitle' => 'ערוך את הפריט',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.save' => 'שמור',
 			'newItem.saved' => ({required Object code}) => '${code} עודכן.',
 			'newItem.measuresKept' => 'מה שהוא מודד אינו משתנה: הימים שכבר מולאו שומרים עליו.',
 			'more.title' => 'עוד',
 			'more.editProfile' => 'ערוך את הפרופיל שלי',
-			_ => null,
-		} ?? switch (path) {
 			'more.community' => 'קהילה',
 			'more.events' => 'אירועים',
 			'more.reports' => 'דוח יומי',
@@ -7440,13 +7460,13 @@ extension on TranslationsHe {
 			'premium.freeForAll' => 'המקרא, התפילה, הריטריטים, הדוח והשירים נשארים חינם לכולם.',
 			'premium.includes' => 'עם Premium',
 			'premium.end.channel' => 'סיום Premium',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.weekTitle' => 'ה-Premium שלך מסתיים בקרוב',
 			'premium.end.weekBody' => ({required Object date}) => 'נותרו 7 ימים, עד ${date}. הארך אותו כדי לשמור על השנה ועל הווידג׳ט שלך.',
 			'premium.end.dayTitle' => 'ה-Premium שלך מסתיים מחר',
 			'premium.end.dayBody' => 'הארך אותו עכשיו כדי לא לאבד דבר: התקופה החדשה מתווספת בסוף.',
 			'premium.end.renewTitle' => 'ה-Premium שלך מתחדש בקרוב',
-			_ => null,
-		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => 'ב-${date} תגיע לטלפון שלך בקשת תשלום: אשר אותה עם קוד ה-PIN כדי להמשיך.',
 			'premium.nudge.title' => 'עקוב אחרי ההליכה שלך',
 			'premium.nudge.text' => 'השנה שלך עם אלוהים, איך היעדים שלך מתקדמים והווידג׳ט במסך הבית.',
@@ -7954,13 +7974,13 @@ extension on TranslationsHe {
 			'bible.removeDownloadText' => 'הפרקים שכבר קראת נשארים זמינים במצב לא מקוון.',
 			'bible.offline' => 'הפרק הזה עדיין לא בטלפון שלך. התחבר שוב לרשת, או הורד את המקרא הזה כדי לקרוא אותו בלי רשת.',
 			'bible.notInVersion' => 'הקטע הזה אינו בתרגום הזה.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.marks' => 'הפסוקים שלי',
 			'bible.favorites' => 'שמורים',
 			'bible.highlights' => 'מסומנים',
 			'bible.noFavorites' => 'הקש על פסוק, ואז על “שמור בפסוקים שלי”, כדי למצוא אותו כאן.',
 			'bible.noHighlights' => 'הקש על פסוק, ואז על צבע, כדי לסמן אותו.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.tapHint' => 'הקש על פסוק כדי לסמן, לשמור, להעתיק או לשתף אותו.',
 			'bible.highlight' => ({required Object color}) => 'סמן ב${color}',
 			'bible.colors.yellow' => 'צהוב',
@@ -8468,13 +8488,13 @@ extension on TranslationsHe {
 			'biblePlan.reminderAt' => 'שעת התזכורת',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} פרקים ב-${days} ימים, בערך ${perDay} ביום',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'פרק אחד', two: 'שני פרקים', other: '${n} פרקים', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'ב-${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'בערך ${perDay} ביום',
 			'biblePlan.customDays' => 'מספר ימים',
 			'biblePlan.customDaysHint' => 'מיום אחד עד 730 ימים',
 			'biblePlan.endsOn' => ({required Object date}) => 'מסתיים ב-${date}',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'התוכנית מתחילה ב-${date}.',
 			'biblePlan.start' => 'התחל את התוכנית',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => 'יום ${day} מתוך ${total}',
@@ -8982,13 +9002,13 @@ extension on TranslationsHe {
 			'finances.plan.toGive' => ({required Object amount}) => 'לתת: ${amount}',
 			'finances.plan.given' => 'ניתן',
 			'finances.plan.carried' => ({required Object amount}) => 'מתוכם ${amount} הועברו',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'להפריש: ${amount}',
 			'finances.plan.saved' => 'הופרש',
 			'finances.plan.choosePercent' => 'בחר אחוז',
 			'finances.plan.nothingPlanned' => 'לא תוכנן דבר החודש',
 			'finances.plan.paid' => 'שולם',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.unassigned' => 'לא הוקצה',
 			'finances.plan.overIncome' => ({required Object amount}) => 'אתה מתכנן ${amount} יותר מההכנסות שלך.',
 			'finances.plan.advised' => 'תוכנית מומלצת',
@@ -9496,13 +9516,13 @@ extension on TranslationsHe {
 			'games.offlineBanner' => 'לא מקוון: השיעורים שלך יישלחו ברגע שהרשת תחזור.',
 			'games.flightShort' => 'בונוס',
 			'games.offlineKeptShort' => 'שמור',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'שיעור אחד', two: 'שני שיעורים', other: '${n} שיעורים', ), 
 			'games.flightTitle' => 'פסוק בטיסה',
 			'games.flightText' => 'בונוס: תפוס את מילות הפסוק לפי הסדר',
 			'games.flightHint' => 'הקש מעל או מתחת לזואי כדי להטיס אותה, ותפוס את המילים לפי הסדר.',
 			'games.flightWon' => 'הפסוק נלמד!',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightLost' => 'זואי איבדה את הלבבות שלה',
 			'games.flightLostText' => 'לא נורא: הפסוק מחכה. נסה שוב!',
 			'games.flightAgain' => 'נסה שוב',

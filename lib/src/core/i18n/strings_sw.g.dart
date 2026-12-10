@@ -47,6 +47,7 @@ class TranslationsSw extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$sw auth = _Translations$auth$sw._(_root);
 	@override late final _Translations$countries$sw countries = _Translations$countries$sw._(_root);
 	@override late final _Translations$nav$sw nav = _Translations$nav$sw._(_root);
+	@override late final _Translations$miniPlayer$sw miniPlayer = _Translations$miniPlayer$sw._(_root);
 	@override late final _Translations$globalSearch$sw globalSearch = _Translations$globalSearch$sw._(_root);
 	@override late final _Translations$home$sw home = _Translations$home$sw._(_root);
 	@override late final _Translations$reports$sw reports = _Translations$reports$sw._(_root);
@@ -260,6 +261,20 @@ class _Translations$nav$sw extends Translations$nav$fr {
 	@override String get bible => 'Biblia';
 	@override String get games => 'Michezo';
 	@override String get menu => 'Wewe';
+}
+
+// Path: miniPlayer
+class _Translations$miniPlayer$sw extends Translations$miniPlayer$fr {
+	_Translations$miniPlayer$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Kinachocheza sasa';
+	@override String get open => 'Fungua kicheza sauti';
+	@override String get resume => 'Endelea';
+	@override String get pause => 'Sitisha';
+	@override String get close => 'Funga kicheza sauti';
 }
 
 // Path: globalSearch
@@ -6461,6 +6476,11 @@ extension on TranslationsSw {
 			'nav.bible' => 'Biblia',
 			'nav.games' => 'Michezo',
 			'nav.menu' => 'Wewe',
+			'miniPlayer.label' => 'Kinachocheza sasa',
+			'miniPlayer.open' => 'Fungua kicheza sauti',
+			'miniPlayer.resume' => 'Endelea',
+			'miniPlayer.pause' => 'Sitisha',
+			'miniPlayer.close' => 'Funga kicheza sauti',
 			'globalSearch.open' => 'Tafuta',
 			'globalSearch.hint' => 'Wimbo, mstari, fundisho…',
 			'globalSearch.tip' => 'Tafuta katika programu nzima: nyimbo, Biblia, mafundisho, nyaraka, matukio, hoja za maombi na kurasa.',
@@ -6757,13 +6777,13 @@ extension on TranslationsSw {
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Uinjilisti',
 			'newItem.editTitle' => 'Hariri kipengele',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.save' => 'Hifadhi',
 			'newItem.saved' => ({required Object code}) => '${code} kimehaririwa.',
 			'newItem.measuresKept' => 'Kile kinachopima hakibadiliki: siku zilizokwisha jazwa zinabaki nacho kama kilivyo.',
 			'more.title' => 'Zaidi',
 			'more.editProfile' => 'Hariri wasifu wangu',
-			_ => null,
-		} ?? switch (path) {
 			'more.community' => 'Jumuiya',
 			'more.events' => 'Matukio',
 			'more.reports' => 'Ripoti',
@@ -7271,13 +7291,13 @@ extension on TranslationsSw {
 			'premium.freeForAll' => 'Biblia, maombi, mafungo, ripoti na nyimbo zinabaki bure kwa wote.',
 			'premium.includes' => 'Ukiwa na Premium',
 			'premium.end.channel' => 'Mwisho wa Premium',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.weekTitle' => 'Premium yako inaisha hivi karibuni',
 			'premium.end.weekBody' => ({required Object date}) => 'Zimebaki siku 7, hadi ${date}. Iongeze ili uhifadhi mwaka wako na wijeti yako.',
 			'premium.end.dayTitle' => 'Premium yako inaisha kesho',
 			'premium.end.dayBody' => 'Iongeze sasa ili usipoteze chochote: kipindi kipya kinaongezwa mwishoni.',
 			'premium.end.renewTitle' => 'Premium yako itajisasisha hivi karibuni',
-			_ => null,
-		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => 'Tarehe ${date}, ombi la malipo litafika kwenye simu yako: lithibitishe kwa PIN yako ili kuendelea.',
 			'premium.nudge.title' => 'Hifadhi kumbukumbu ya mwenendo wako',
 			'premium.nudge.text' => 'Mwaka wako na Mungu, maendeleo ya malengo yako na wijeti ya skrini ya mwanzo.',
@@ -7785,13 +7805,13 @@ extension on TranslationsSw {
 			'bible.removeDownloadText' => 'Sura ulizokwisha kusoma zinabaki kupatikana bila mtandao.',
 			'bible.offline' => 'Sura hii bado haiko kwenye simu yako. Unganisha tena, au pakua Biblia hii ili uisome bila mtandao.',
 			'bible.notInVersion' => 'Kifungu hiki hakimo katika toleo hili.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.marks' => 'Mistari yangu',
 			'bible.favorites' => 'Vipendwa',
 			'bible.highlights' => 'Iliyoangaziwa',
 			'bible.noFavorites' => 'Gusa mstari, kisha « Ongeza kwenye Mistari yangu », ili uupate hapa.',
 			'bible.noHighlights' => 'Gusa mstari, kisha rangi, ili uuangazie.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.tapHint' => 'Gusa mstari ili uuangazie, uuhifadhi, unakili au uushiriki.',
 			'bible.highlight' => ({required Object color}) => 'Angazia kwa ${color}',
 			'bible.colors.yellow' => 'manjano',
@@ -8299,13 +8319,13 @@ extension on TranslationsSw {
 			'biblePlan.reminderAt' => 'Saa ya kikumbusho',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => 'Sura ${chapters} kwa siku ${days}, takriban ${perDay} kwa siku',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'sura ${n}', other: 'sura ${n}', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'kwa ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'takriban ${perDay} kwa siku',
 			'biblePlan.customDays' => 'Idadi ya siku',
 			'biblePlan.customDaysHint' => 'Kuanzia siku 1 hadi 730',
 			'biblePlan.endsOn' => ({required Object date}) => 'Unaisha ${date}',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'Mpango unaanza ${date}.',
 			'biblePlan.start' => 'Anza mpango',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => 'Siku ${day} kati ya ${total}',
@@ -8813,13 +8833,13 @@ extension on TranslationsSw {
 			'finances.plan.toGive' => ({required Object amount}) => 'Ya kutoa: ${amount}',
 			'finances.plan.given' => 'Imetolewa',
 			'finances.plan.carried' => ({required Object amount}) => '${amount} kati yake kimehamishwa',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'Ya kuweka kando: ${amount}',
 			'finances.plan.saved' => 'Imewekwa kando',
 			'finances.plan.choosePercent' => 'Chagua asilimia',
 			'finances.plan.nothingPlanned' => 'Hakuna kilichopangwa mwezi huu',
 			'finances.plan.paid' => 'Imelipwa',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.unassigned' => 'Bila mgao',
 			'finances.plan.overIncome' => ({required Object amount}) => 'Umepanga ${amount} zaidi ya mapato yako.',
 			'finances.plan.advised' => 'Mpango unaoshauriwa',
@@ -9327,13 +9347,13 @@ extension on TranslationsSw {
 			'games.offlineKeptShort' => 'Imehifadhiwa',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Somo ${n}', other: 'Masomo ${n}', ), 
 			'games.flightTitle' => 'Mstari angani',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightText' => 'Ziada: kamata maneno ya mstari kwa mpangilio',
 			'games.flightHint' => 'Gusa juu au chini ya Zoé ili aruke, na ukamate maneno kwa mpangilio.',
 			'games.flightWon' => 'Mstari umekaririwa!',
 			'games.flightLost' => 'Zoé amepoteza mioyo yake',
 			'games.flightLostText' => 'Si neno: mstari unakusubiri. Anza tena!',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightAgain' => 'Anza tena',
 			'games.flightNext' => 'Mstari mwingine',
 			'games.flightDone' => 'Maliza',

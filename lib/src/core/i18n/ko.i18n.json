@@ -248,6 +248,13 @@
     "games": "게임",
     "menu": "나"
   },
+  "miniPlayer": {
+    "label": "재생 중",
+    "open": "플레이어 열기",
+    "resume": "다시 재생",
+    "pause": "일시정지",
+    "close": "플레이어 닫기"
+  },
   "globalSearch": {
     "open": "검색",
     "hint": "찬송가, 성경 구절, 말씀 가르침…",

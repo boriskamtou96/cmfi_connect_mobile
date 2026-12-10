@@ -47,6 +47,7 @@ class TranslationsEl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$el auth = _Translations$auth$el._(_root);
 	@override late final _Translations$countries$el countries = _Translations$countries$el._(_root);
 	@override late final _Translations$nav$el nav = _Translations$nav$el._(_root);
+	@override late final _Translations$miniPlayer$el miniPlayer = _Translations$miniPlayer$el._(_root);
 	@override late final _Translations$globalSearch$el globalSearch = _Translations$globalSearch$el._(_root);
 	@override late final _Translations$home$el home = _Translations$home$el._(_root);
 	@override late final _Translations$reports$el reports = _Translations$reports$el._(_root);
@@ -260,6 +261,20 @@ class _Translations$nav$el extends Translations$nav$fr {
 	@override String get bible => 'Βίβλος';
 	@override String get games => 'Παιχνίδια';
 	@override String get menu => 'Εσύ';
+}
+
+// Path: miniPlayer
+class _Translations$miniPlayer$el extends Translations$miniPlayer$fr {
+	_Translations$miniPlayer$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Αναπαράγεται τώρα';
+	@override String get open => 'Άνοιγμα του αναπαραγωγέα';
+	@override String get resume => 'Συνέχιση';
+	@override String get pause => 'Παύση';
+	@override String get close => 'Κλείσιμο του αναπαραγωγέα';
 }
 
 // Path: globalSearch
@@ -6461,6 +6476,11 @@ extension on TranslationsEl {
 			'nav.bible' => 'Βίβλος',
 			'nav.games' => 'Παιχνίδια',
 			'nav.menu' => 'Εσύ',
+			'miniPlayer.label' => 'Αναπαράγεται τώρα',
+			'miniPlayer.open' => 'Άνοιγμα του αναπαραγωγέα',
+			'miniPlayer.resume' => 'Συνέχιση',
+			'miniPlayer.pause' => 'Παύση',
+			'miniPlayer.close' => 'Κλείσιμο του αναπαραγωγέα',
 			'globalSearch.open' => 'Αναζήτηση',
 			'globalSearch.hint' => 'Ύμνος, στίχος, διδασκαλία…',
 			'globalSearch.tip' => 'Αναζήτησε σε όλη την εφαρμογή: ύμνους, Βίβλο, διδασκαλίες, έγγραφα, εκδηλώσεις, θέματα προσευχής και σελίδες.',
@@ -6757,13 +6777,13 @@ extension on TranslationsEl {
 			'newItem.codeHint' => 'ΕΥΑΓ',
 			'newItem.labelHint' => 'Ευαγγελισμός',
 			'newItem.editTitle' => 'Επεξεργασία στοιχείου',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.save' => 'Αποθήκευση',
 			'newItem.saved' => ({required Object code}) => 'Το ${code} ενημερώθηκε.',
 			'newItem.measuresKept' => 'Αυτό που μετράει δεν αλλάζει: οι ημέρες που έχουν ήδη συμπληρωθεί το κρατούν.',
 			'more.title' => 'Περισσότερα',
 			'more.editProfile' => 'Επεξεργασία του προφίλ μου',
-			_ => null,
-		} ?? switch (path) {
 			'more.community' => 'Κοινότητα',
 			'more.events' => 'Εκδηλώσεις',
 			'more.reports' => 'Ημερήσια αναφορά',
@@ -7271,13 +7291,13 @@ extension on TranslationsEl {
 			'premium.freeForAll' => 'Η Βίβλος, η προσευχή, οι αναχωρήσεις, η αναφορά και οι ύμνοι μένουν δωρεάν για όλους.',
 			'premium.includes' => 'Με το Premium',
 			'premium.end.channel' => 'Λήξη του Premium',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.weekTitle' => 'Το Premium σου λήγει σύντομα',
 			'premium.end.weekBody' => ({required Object date}) => 'Απομένουν 7 ημέρες, έως τις ${date}. Παράτεινέ το για να κρατήσεις τη χρονιά σου και το widget σου.',
 			'premium.end.dayTitle' => 'Το Premium σου λήγει αύριο',
 			'premium.end.dayBody' => 'Παράτεινέ το τώρα για να μη χάσεις τίποτα: η νέα περίοδος προστίθεται στο τέλος.',
 			'premium.end.renewTitle' => 'Το Premium σου ανανεώνεται σύντομα',
-			_ => null,
-		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => 'Στις ${date}, ένα αίτημα πληρωμής θα έρθει στο τηλέφωνό σου: έγκρινέ το με το PIN σου για να συνεχίσεις.',
 			'premium.nudge.title' => 'Παρακολούθησε την πορεία σου',
 			'premium.nudge.text' => 'Η χρονιά σου με τον Θεό, η πρόοδος των στόχων σου και το widget της αρχικής οθόνης.',
@@ -7785,13 +7805,13 @@ extension on TranslationsEl {
 			'bible.removeDownloadText' => 'Τα κεφάλαια που έχεις ήδη διαβάσει μένουν διαθέσιμα εκτός σύνδεσης.',
 			'bible.offline' => 'Αυτό το κεφάλαιο δεν είναι ακόμη στο τηλέφωνό σου. Συνδέσου ξανά ή κατέβασε αυτή τη Βίβλο για να το διαβάσεις χωρίς δίκτυο.',
 			'bible.notInVersion' => 'Αυτό το χωρίο δεν υπάρχει σε αυτή τη μετάφραση.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.marks' => 'Οι στίχοι μου',
 			'bible.favorites' => 'Αποθηκευμένοι',
 			'bible.highlights' => 'Επισημασμένοι',
 			'bible.noFavorites' => 'Πάτησε έναν στίχο και μετά «Αποθήκευση στους στίχους μου» για να τον βρίσκεις εδώ.',
 			'bible.noHighlights' => 'Πάτησε έναν στίχο και μετά ένα χρώμα για να τον επισημάνεις.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.tapHint' => 'Πάτησε έναν στίχο για να τον επισημάνεις, να τον αποθηκεύσεις, να τον αντιγράψεις ή να τον κοινοποιήσεις.',
 			'bible.highlight' => ({required Object color}) => 'Επισήμανση σε ${color}',
 			'bible.colors.yellow' => 'κίτρινο',
@@ -8299,13 +8319,13 @@ extension on TranslationsEl {
 			'biblePlan.reminderAt' => 'Ώρα υπενθύμισης',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} κεφάλαια σε ${days} ημέρες, περίπου ${perDay} την ημέρα',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} κεφάλαιο', other: '${n} κεφάλαια', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'σε ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'περίπου ${perDay} την ημέρα',
 			'biblePlan.customDays' => 'Αριθμός ημερών',
 			'biblePlan.customDaysHint' => 'Από 1 έως 730 ημέρες',
 			'biblePlan.endsOn' => ({required Object date}) => 'Τελειώνει στις ${date}',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'Το πρόγραμμα ξεκινά στις ${date}.',
 			'biblePlan.start' => 'Ξεκίνα το πρόγραμμα',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => 'Ημέρα ${day} από ${total}',
@@ -8813,13 +8833,13 @@ extension on TranslationsEl {
 			'finances.plan.toGive' => ({required Object amount}) => 'Προς απόδοση: ${amount}',
 			'finances.plan.given' => 'Δόθηκε',
 			'finances.plan.carried' => ({required Object amount}) => 'εκ των οποίων ${amount} μεταφέρθηκαν',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'Για την άκρη: ${amount}',
 			'finances.plan.saved' => 'Μπήκε στην άκρη',
 			'finances.plan.choosePercent' => 'Διάλεξε ένα ποσοστό',
 			'finances.plan.nothingPlanned' => 'Τίποτα προγραμματισμένο αυτόν τον μήνα',
 			'finances.plan.paid' => 'Πληρώθηκε',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.unassigned' => 'Χωρίς κατανομή',
 			'finances.plan.overIncome' => ({required Object amount}) => 'Προγραμματίζεις ${amount} περισσότερα από το εισόδημά σου.',
 			'finances.plan.advised' => 'Προτεινόμενο πλάνο',
@@ -9327,13 +9347,13 @@ extension on TranslationsEl {
 			'games.offlineKeptShort' => 'Αποθηκευμένη',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} μάθημα', other: '${n} μαθήματα', ), 
 			'games.flightTitle' => 'Στίχος σε πτήση',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightText' => 'Μπόνους: πιάσε με τη σειρά τις λέξεις ενός στίχου',
 			'games.flightHint' => 'Πάτησε πάνω ή κάτω από τη Zoé για να πετάξει και πιάσε τις λέξεις με τη σειρά.',
 			'games.flightWon' => 'Ο στίχος μαθεύτηκε!',
 			'games.flightLost' => 'Η Zoé έχασε τις καρδιές της',
 			'games.flightLostText' => 'Δεν πειράζει: ο στίχος σε περιμένει. Δοκίμασε ξανά!',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightAgain' => 'Δοκίμασε ξανά',
 			'games.flightNext' => 'Άλλος στίχος',
 			'games.flightDone' => 'Τέλος',

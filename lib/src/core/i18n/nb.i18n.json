@@ -248,6 +248,13 @@
     "games": "Spill",
     "menu": "Deg"
   },
+  "miniPlayer": {
+    "label": "Spilles nå",
+    "open": "Åpne spilleren",
+    "resume": "Fortsett",
+    "pause": "Sett på pause",
+    "close": "Lukk spilleren"
+  },
   "globalSearch": {
     "open": "Søk",
     "hint": "Salme, vers, undervisning …",

@@ -47,6 +47,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$ko auth = _Translations$auth$ko._(_root);
 	@override late final _Translations$countries$ko countries = _Translations$countries$ko._(_root);
 	@override late final _Translations$nav$ko nav = _Translations$nav$ko._(_root);
+	@override late final _Translations$miniPlayer$ko miniPlayer = _Translations$miniPlayer$ko._(_root);
 	@override late final _Translations$globalSearch$ko globalSearch = _Translations$globalSearch$ko._(_root);
 	@override late final _Translations$home$ko home = _Translations$home$ko._(_root);
 	@override late final _Translations$reports$ko reports = _Translations$reports$ko._(_root);
@@ -260,6 +261,20 @@ class _Translations$nav$ko extends Translations$nav$fr {
 	@override String get bible => '성경';
 	@override String get games => '게임';
 	@override String get menu => '나';
+}
+
+// Path: miniPlayer
+class _Translations$miniPlayer$ko extends Translations$miniPlayer$fr {
+	_Translations$miniPlayer$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => '재생 중';
+	@override String get open => '플레이어 열기';
+	@override String get resume => '다시 재생';
+	@override String get pause => '일시정지';
+	@override String get close => '플레이어 닫기';
 }
 
 // Path: globalSearch
@@ -6298,6 +6313,11 @@ extension on TranslationsKo {
 			'nav.bible' => '성경',
 			'nav.games' => '게임',
 			'nav.menu' => '나',
+			'miniPlayer.label' => '재생 중',
+			'miniPlayer.open' => '플레이어 열기',
+			'miniPlayer.resume' => '다시 재생',
+			'miniPlayer.pause' => '일시정지',
+			'miniPlayer.close' => '플레이어 닫기',
 			'globalSearch.open' => '검색',
 			'globalSearch.hint' => '찬송가, 성경 구절, 말씀 가르침…',
 			'globalSearch.tip' => '앱 전체에서 찾아보세요: 찬송가, 성경, 말씀 가르침, 문서, 행사, 기도 제목과 페이지까지.',
@@ -6594,13 +6614,13 @@ extension on TranslationsKo {
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => '전도',
 			'newItem.editTitle' => '항목 수정',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.save' => '저장',
 			'newItem.saved' => ({required Object code}) => '${code}을(를) 수정했어요.',
 			'newItem.measuresKept' => '측정 대상은 바꿀 수 없어요. 이미 작성한 날들의 기록이 그대로 유지돼요.',
 			'more.title' => '더 보기',
 			'more.editProfile' => '내 프로필 수정',
-			_ => null,
-		} ?? switch (path) {
 			'more.community' => '공동체',
 			'more.events' => '행사',
 			'more.reports' => '일일 보고서',
@@ -7108,13 +7128,13 @@ extension on TranslationsKo {
 			'premium.freeForAll' => '성경, 기도, 수양회, 보고서, 찬송가는 모두에게 계속 무료예요.',
 			'premium.includes' => 'Premium에서는',
 			'premium.end.channel' => 'Premium 종료',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.weekTitle' => 'Premium이 곧 끝나요',
 			'premium.end.weekBody' => ({required Object date}) => '${date}까지 7일 남았어요. 연장하면 한 해 돌아보기와 위젯을 계속 쓸 수 있어요.',
 			'premium.end.dayTitle' => 'Premium이 내일 끝나요',
 			'premium.end.dayBody' => '지금 연장하면 손해 없이 이어져요. 새 기간은 끝나는 날부터 더해져요.',
 			'premium.end.renewTitle' => 'Premium이 곧 갱신돼요',
-			_ => null,
-		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => '${date}에 휴대폰으로 결제 요청이 가요. PIN으로 승인하면 계속 이용할 수 있어요.',
 			'premium.nudge.title' => '동행의 발자취를 기록해 보세요',
 			'premium.nudge.text' => '하나님과 함께한 한 해, 목표 진행 상황, 홈 화면 위젯을 만나 보세요.',
@@ -7622,13 +7642,13 @@ extension on TranslationsKo {
 			'bible.removeDownloadText' => '이미 읽은 장은 오프라인에서도 계속 볼 수 있어요.',
 			'bible.offline' => '이 장은 아직 휴대폰에 없어요. 다시 온라인에 연결하거나, 이 성경을 내려받아 네트워크 없이 읽어 보세요.',
 			'bible.notInVersion' => '이 구절은 이 번역본에 없어요.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.marks' => '내 구절',
 			'bible.favorites' => '저장함',
 			'bible.highlights' => '형광펜',
 			'bible.noFavorites' => '구절을 누르고 "내 구절에 저장"을 선택하면 여기서 볼 수 있어요.',
 			'bible.noHighlights' => '구절을 누르고 색상을 선택하면 형광펜으로 표시돼요.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.tapHint' => '구절을 눌러 형광펜 표시, 저장, 복사, 공유를 할 수 있어요.',
 			'bible.highlight' => ({required Object color}) => '${color}으로 표시',
 			'bible.colors.yellow' => '노란색',
@@ -8136,13 +8156,13 @@ extension on TranslationsKo {
 			'biblePlan.reminderAt' => '알림 시간',
 			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days}일 동안 ${chapters}장, 하루 약 ${perDay}',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}장', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => '${days} 동안',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => '하루 약 ${perDay}',
 			'biblePlan.customDays' => '일수',
 			'biblePlan.customDaysHint' => '1일에서 730일까지',
 			'biblePlan.endsOn' => ({required Object date}) => '${date}에 끝나요',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => '계획은 ${date}에 시작해요.',
 			'biblePlan.start' => '계획 시작',
 			'biblePlan.dayOf' => ({required Object total, required Object day}) => '${total}일 중 ${day}일째',
@@ -8650,13 +8670,13 @@ extension on TranslationsKo {
 			'finances.plan.toGive' => ({required Object amount}) => '드릴 금액: ${amount}',
 			'finances.plan.given' => '드림',
 			'finances.plan.carried' => ({required Object amount}) => '그중 ${amount} 이월',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => '떼어 둘 금액: ${amount}',
 			'finances.plan.saved' => '떼어 둠',
 			'finances.plan.choosePercent' => '비율 선택',
 			'finances.plan.nothingPlanned' => '이번 달 계획 없음',
 			'finances.plan.paid' => '지불함',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.unassigned' => '미배정',
 			'finances.plan.overIncome' => ({required Object amount}) => '수입보다 ${amount} 더 많이 계획했어요.',
 			'finances.plan.advised' => '추천 계획',
@@ -9164,13 +9184,13 @@ extension on TranslationsKo {
 			'games.offlineRemove' => '휴대폰에서 삭제',
 			'games.offlineDone' => '과정을 보관했어요. 네트워크 없이도 할 수 있어요.',
 			'games.offlineBanner' => '오프라인: 네트워크가 돌아오면 레슨이 바로 전송돼요.',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightShort' => '보너스',
 			'games.offlineKeptShort' => '보관함',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '레슨 ${n}개', ), 
 			'games.flightTitle' => '날아가는 말씀',
 			'games.flightText' => '보너스: 말씀의 단어를 순서대로 잡아요',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightHint' => '조에의 위나 아래를 눌러 날게 하고, 단어를 순서대로 잡아 보세요.',
 			'games.flightWon' => '말씀을 외웠어요!',
 			'games.flightLost' => '조에가 하트를 모두 잃었어요',

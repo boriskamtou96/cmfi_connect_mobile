@@ -47,6 +47,7 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$tr auth = _Translations$auth$tr._(_root);
 	@override late final _Translations$countries$tr countries = _Translations$countries$tr._(_root);
 	@override late final _Translations$nav$tr nav = _Translations$nav$tr._(_root);
+	@override late final _Translations$miniPlayer$tr miniPlayer = _Translations$miniPlayer$tr._(_root);
 	@override late final _Translations$globalSearch$tr globalSearch = _Translations$globalSearch$tr._(_root);
 	@override late final _Translations$home$tr home = _Translations$home$tr._(_root);
 	@override late final _Translations$reports$tr reports = _Translations$reports$tr._(_root);
@@ -260,6 +261,20 @@ class _Translations$nav$tr extends Translations$nav$fr {
 	@override String get bible => 'Kutsal Kitap';
 	@override String get games => 'Oyunlar';
 	@override String get menu => 'Sen';
+}
+
+// Path: miniPlayer
+class _Translations$miniPlayer$tr extends Translations$miniPlayer$fr {
+	_Translations$miniPlayer$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Şimdi çalıyor';
+	@override String get open => 'Oynatıcıyı aç';
+	@override String get resume => 'Devam et';
+	@override String get pause => 'Duraklat';
+	@override String get close => 'Oynatıcıyı kapat';
 }
 
 // Path: globalSearch
@@ -6462,6 +6477,11 @@ extension on TranslationsTr {
 			'nav.bible' => 'Kutsal Kitap',
 			'nav.games' => 'Oyunlar',
 			'nav.menu' => 'Sen',
+			'miniPlayer.label' => 'Şimdi çalıyor',
+			'miniPlayer.open' => 'Oynatıcıyı aç',
+			'miniPlayer.resume' => 'Devam et',
+			'miniPlayer.pause' => 'Duraklat',
+			'miniPlayer.close' => 'Oynatıcıyı kapat',
 			'globalSearch.open' => 'Ara',
 			'globalSearch.hint' => 'İlahi, ayet, öğreti…',
 			'globalSearch.tip' => 'Uygulamanın tamamında ara: ilahiler, Kutsal Kitap, öğretiler, belgeler, etkinlikler, dua konuları ve sayfalar.',
@@ -6758,13 +6778,13 @@ extension on TranslationsTr {
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Müjdecilik',
 			'newItem.editTitle' => 'Öğeyi düzenle',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.save' => 'Kaydet',
 			'newItem.saved' => ({required Object code}) => '${code} güncellendi.',
 			'newItem.measuresKept' => 'Ölçtüğü şey değişmez: önceden doldurulan günler onu korur.',
 			'more.title' => 'Daha fazla',
 			'more.editProfile' => 'Profilimi düzenle',
-			_ => null,
-		} ?? switch (path) {
 			'more.community' => 'Cemaat',
 			'more.events' => 'Etkinlikler',
 			'more.reports' => 'Günlük rapor',
@@ -7272,13 +7292,13 @@ extension on TranslationsTr {
 			'premium.freeForAll' => 'Kutsal Kitap, dua, inziva zamanları, rapor ve ilahiler herkes için ücretsiz kalır.',
 			'premium.includes' => 'Premium ile',
 			'premium.end.channel' => 'Premium\'un sonu',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.weekTitle' => 'Premium\'un yakında bitiyor',
 			'premium.end.weekBody' => ({required Object date}) => '${date} tarihine kadar 7 gün kaldı. Yılını ve widget\'ını korumak için uzat.',
 			'premium.end.dayTitle' => 'Premium\'un yarın bitiyor',
 			'premium.end.dayBody' => 'Hiçbir şey kaybetmemek için şimdi uzat: yeni süre sonuna eklenir.',
 			'premium.end.renewTitle' => 'Premium\'un yakında yenileniyor',
-			_ => null,
-		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => '${date} tarihinde telefonuna bir ödeme isteği gelecek: devam etmek için PIN\'inle onayla.',
 			'premium.nudge.title' => 'Yürüyüşünü takip et',
 			'premium.nudge.text' => 'Tanrı ile yılın, hedeflerinin ilerleyişi ve ana ekran widget\'ı.',
@@ -7786,13 +7806,13 @@ extension on TranslationsTr {
 			'bible.removeDownloadText' => 'Daha önce okuduğun bölümler çevrimdışı erişilebilir kalır.',
 			'bible.offline' => 'Bu bölüm henüz telefonunda değil. Yeniden çevrimiçi ol ya da ağ olmadan okumak için bu Kutsal Kitap\'ı indir.',
 			'bible.notInVersion' => 'Bu bölüm bu çeviride yok.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.marks' => 'Ayetlerim',
 			'bible.favorites' => 'Kaydedilenler',
 			'bible.highlights' => 'Vurgulananlar',
 			'bible.noFavorites' => 'Burada bulmak için bir ayete dokun, sonra “Ayetlerime kaydet”e dokun.',
 			'bible.noHighlights' => 'Vurgulamak için bir ayete, sonra bir renge dokun.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.tapHint' => 'Vurgulamak, kaydetmek, kopyalamak ya da paylaşmak için bir ayete dokun.',
 			'bible.highlight' => ({required Object color}) => '${color} ile vurgula',
 			'bible.colors.yellow' => 'sarı',
@@ -8300,13 +8320,13 @@ extension on TranslationsTr {
 			'biblePlan.reminderAt' => 'Hatırlatma saati',
 			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} günde ${chapters} bölüm, günde yaklaşık ${perDay}',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} bölüm', other: '${n} bölüm', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => '${days} içinde',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'günde yaklaşık ${perDay}',
 			'biblePlan.customDays' => 'Gün sayısı',
 			'biblePlan.customDaysHint' => '1 ile 730 gün arası',
 			'biblePlan.endsOn' => ({required Object date}) => '${date} tarihinde biter',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'Plan ${date} tarihinde başlar.',
 			'biblePlan.start' => 'Planı başlat',
 			'biblePlan.dayOf' => ({required Object total, required Object day}) => '${total} günün ${day}. günü',
@@ -8814,13 +8834,13 @@ extension on TranslationsTr {
 			'finances.plan.toGive' => ({required Object amount}) => 'Verilecek: ${amount}',
 			'finances.plan.given' => 'Verildi',
 			'finances.plan.carried' => ({required Object amount}) => '${amount} kadarı devredildi',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'Kenara ayrılacak: ${amount}',
 			'finances.plan.saved' => 'Kenara ayrıldı',
 			'finances.plan.choosePercent' => 'Bir yüzde seç',
 			'finances.plan.nothingPlanned' => 'Bu ay planlanan bir şey yok',
 			'finances.plan.paid' => 'Ödendi',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.unassigned' => 'Atanmamış',
 			'finances.plan.overIncome' => ({required Object amount}) => 'Gelirinden ${amount} fazla planlıyorsun.',
 			'finances.plan.advised' => 'Önerilen plan',
@@ -9328,13 +9348,13 @@ extension on TranslationsTr {
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Saklandı',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} ders', other: '${n} ders', ), 
+			_ => null,
+		} ?? switch (path) {
 			'games.flightTitle' => 'Uçan ayet',
 			'games.flightText' => 'Bonus: bir ayetin sözcüklerini sırayla yakala',
 			'games.flightHint' => 'Zoé\'yi uçurmak için üstüne ya da altına dokun ve sözcükleri sırayla yakala.',
 			'games.flightWon' => 'Ayet öğrenildi!',
 			'games.flightLost' => 'Zoé kalplerini kaybetti',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightLostText' => 'Önemli değil: ayet seni bekliyor. Tekrar dene!',
 			'games.flightAgain' => 'Tekrar dene',
 			'games.flightNext' => 'Başka bir ayet',

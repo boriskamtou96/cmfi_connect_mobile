@@ -47,6 +47,7 @@ class TranslationsHi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$hi auth = _Translations$auth$hi._(_root);
 	@override late final _Translations$countries$hi countries = _Translations$countries$hi._(_root);
 	@override late final _Translations$nav$hi nav = _Translations$nav$hi._(_root);
+	@override late final _Translations$miniPlayer$hi miniPlayer = _Translations$miniPlayer$hi._(_root);
 	@override late final _Translations$globalSearch$hi globalSearch = _Translations$globalSearch$hi._(_root);
 	@override late final _Translations$home$hi home = _Translations$home$hi._(_root);
 	@override late final _Translations$reports$hi reports = _Translations$reports$hi._(_root);
@@ -260,6 +261,20 @@ class _Translations$nav$hi extends Translations$nav$fr {
 	@override String get bible => 'बाइबल';
 	@override String get games => 'खेल';
 	@override String get menu => 'तुम';
+}
+
+// Path: miniPlayer
+class _Translations$miniPlayer$hi extends Translations$miniPlayer$fr {
+	_Translations$miniPlayer$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'अभी चल रहा है';
+	@override String get open => 'प्लेयर खोलें';
+	@override String get resume => 'फिर से चलाएँ';
+	@override String get pause => 'रोकें';
+	@override String get close => 'प्लेयर बंद करें';
 }
 
 // Path: globalSearch
@@ -6447,6 +6462,11 @@ extension on TranslationsHi {
 			'nav.bible' => 'बाइबल',
 			'nav.games' => 'खेल',
 			'nav.menu' => 'तुम',
+			'miniPlayer.label' => 'अभी चल रहा है',
+			'miniPlayer.open' => 'प्लेयर खोलें',
+			'miniPlayer.resume' => 'फिर से चलाएँ',
+			'miniPlayer.pause' => 'रोकें',
+			'miniPlayer.close' => 'प्लेयर बंद करें',
 			'globalSearch.open' => 'खोजें',
 			'globalSearch.hint' => 'भजन, पद, शिक्षा…',
 			'globalSearch.tip' => 'पूरे ऐप में खोजो: भजन, बाइबल, शिक्षाएँ, दस्तावेज़, कार्यक्रम, प्रार्थना विषय और पेज।',
@@ -6743,13 +6763,13 @@ extension on TranslationsHi {
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'सुसमाचार प्रचार',
 			'newItem.editTitle' => 'आइटम बदलें',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.save' => 'सहेजें',
 			'newItem.saved' => ({required Object code}) => '${code} बदला गया',
 			'newItem.measuresKept' => 'यह क्या मापता है, वह नहीं बदलता: पहले भरे गए दिन उसे रखते हैं।',
 			'more.title' => 'और',
 			'more.editProfile' => 'प्रोफ़ाइल बदलो',
-			_ => null,
-		} ?? switch (path) {
 			'more.community' => 'समुदाय',
 			'more.events' => 'कार्यक्रम',
 			'more.reports' => 'दैनिक रिपोर्ट',
@@ -7257,13 +7277,13 @@ extension on TranslationsHi {
 			'premium.freeForAll' => 'बाइबल, प्रार्थना, रिट्रीट, रिपोर्ट और भजन सभी के लिए हमेशा मुफ़्त हैं।',
 			'premium.includes' => 'Premium के साथ',
 			'premium.end.channel' => 'Premium की समाप्ति',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.weekTitle' => 'तुम्हारा Premium जल्द ख़त्म होगा',
 			'premium.end.weekBody' => ({required Object date}) => '7 दिन बाक़ी हैं, ${date} तक। अपना साल और विजेट बनाए रखने के लिए इसे आगे बढ़ाओ।',
 			'premium.end.dayTitle' => 'तुम्हारा Premium कल ख़त्म होगा',
 			'premium.end.dayBody' => 'कुछ भी न खोने के लिए इसे अभी आगे बढ़ाओ: नई अवधि आख़िर में जुड़ जाती है।',
 			'premium.end.renewTitle' => 'आपका Premium जल्द नवीनीकृत होगा',
-			_ => null,
-		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => '${date} को आपके फ़ोन पर भुगतान अनुरोध आएगा: जारी रखने के लिए इसे अपने PIN से मंज़ूर करें।',
 			'premium.nudge.title' => 'अपनी यात्रा का हिसाब रखो',
 			'premium.nudge.text' => 'परमेश्वर के साथ तुम्हारा साल, तुम्हारे लक्ष्यों की प्रगति और होम स्क्रीन विजेट।',
@@ -7771,13 +7791,13 @@ extension on TranslationsHi {
 			'bible.removeDownloadText' => 'जो अध्याय आप पढ़ चुके हैं, वे बिना नेटवर्क के उपलब्ध रहेंगे।',
 			'bible.offline' => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है। फिर से ऑनलाइन आओ, या बिना नेटवर्क के पढ़ने के लिए यह बाइबल डाउनलोड करो।',
 			'bible.notInVersion' => 'यह अंश इस अनुवाद में नहीं है।',
+			_ => null,
+		} ?? switch (path) {
 			'bible.marks' => 'मेरे पद',
 			'bible.favorites' => 'सहेजे गए',
 			'bible.highlights' => 'हाइलाइट किए गए',
 			'bible.noFavorites' => 'किसी पद को छुएँ, फिर “मेरे पद में सहेजें” को, ताकि वह यहाँ मिले।',
 			'bible.noHighlights' => 'किसी पद को छुएँ, फिर कोई रंग चुनें, उसे हाइलाइट करने के लिए।',
-			_ => null,
-		} ?? switch (path) {
 			'bible.tapHint' => 'किसी पद को हाइलाइट करने, सहेजने, कॉपी करने या साझा करने के लिए उसे छुएँ।',
 			'bible.highlight' => ({required Object color}) => '${color} रंग से हाइलाइट करें',
 			'bible.colors.yellow' => 'पीले',
@@ -8285,13 +8305,13 @@ extension on TranslationsHi {
 			'biblePlan.reminderAt' => 'रिमाइंडर का समय',
 			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} दिनों में ${chapters} अध्याय, रोज़ लगभग ${perDay}',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} अध्याय', other: '${n} अध्याय', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => '${days} में',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'रोज़ लगभग ${perDay}',
 			'biblePlan.customDays' => 'दिनों की संख्या',
 			'biblePlan.customDaysHint' => '1 से 730 दिन',
 			'biblePlan.endsOn' => ({required Object date}) => '${date} को समाप्त',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'योजना ${date} को शुरू होगी।',
 			'biblePlan.start' => 'योजना शुरू करें',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => 'दिन ${day} / ${total}',
@@ -8799,13 +8819,13 @@ extension on TranslationsHi {
 			'finances.plan.toGive' => ({required Object amount}) => 'देना है: ${amount}',
 			'finances.plan.given' => 'दे दिया',
 			'finances.plan.carried' => ({required Object amount}) => 'जिसमें ${amount} पिछला बकाया',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'बचाना है: ${amount}',
 			'finances.plan.saved' => 'बचा लिया',
 			'finances.plan.choosePercent' => 'प्रतिशत चुनो',
 			'finances.plan.nothingPlanned' => 'इस महीने कुछ तय नहीं',
 			'finances.plan.paid' => 'चुका दिया',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.unassigned' => 'बिना बाँटा',
 			'finances.plan.overIncome' => ({required Object amount}) => 'तुम अपनी आय से ${amount} ज़्यादा की योजना बना रहे हो।',
 			'finances.plan.advised' => 'सुझाई गई योजना',
@@ -9313,13 +9333,13 @@ extension on TranslationsHi {
 			'games.flightDone' => 'पूरा',
 			'games.journey.title' => 'कनान की विजय',
 			'games.journey.subtitle' => 'मिस्र से कनान तक, हर पड़ाव पर एक वचन',
+			_ => null,
+		} ?? switch (path) {
 			'games.journey.stage' => ({required Object total, required Object n}) => '${total} में से पड़ाव ${n}',
 			'games.journey.places.0' => 'मिस्र',
 			'games.journey.places.1' => 'मिस्र से निकलना',
 			'games.journey.places.2' => 'लाल समुद्र',
 			'games.journey.places.3' => 'एलीम',
-			_ => null,
-		} ?? switch (path) {
 			'games.journey.places.4' => 'रपीदीम',
 			'games.journey.places.5' => 'सीनै पर्वत',
 			'games.journey.places.6' => 'मिलापवाला तम्बू',

@@ -248,6 +248,13 @@
     "games": "Jeux",
     "menu": "Vous"
   },
+  "miniPlayer": {
+    "label": "En cours de lecture",
+    "open": "Ouvrir le lecteur",
+    "resume": "Reprendre",
+    "pause": "Mettre en pause",
+    "close": "Fermer le lecteur"
+  },
   "globalSearch": {
     "open": "Rechercher",
     "hint": "Cantique, verset, enseignement…",

@@ -248,6 +248,13 @@
     "games": "Spiele",
     "menu": "Du"
   },
+  "miniPlayer": {
+    "label": "Wird gerade abgespielt",
+    "open": "Player öffnen",
+    "resume": "Fortsetzen",
+    "pause": "Pausieren",
+    "close": "Player schließen"
+  },
   "globalSearch": {
     "open": "Suchen",
     "hint": "Lied, Vers, Lehre…",

@@ -248,6 +248,13 @@
     "games": "Jocuri",
     "menu": "Tu"
   },
+  "miniPlayer": {
+    "label": "Se redă acum",
+    "open": "Deschide playerul",
+    "resume": "Reia",
+    "pause": "Pune pe pauză",
+    "close": "Închide playerul"
+  },
   "globalSearch": {
     "open": "Caută",
     "hint": "Cântare, verset, învățătură…",

@@ -248,6 +248,13 @@
     "games": "Michezo",
     "menu": "Wewe"
   },
+  "miniPlayer": {
+    "label": "Kinachocheza sasa",
+    "open": "Fungua kicheza sauti",
+    "resume": "Endelea",
+    "pause": "Sitisha",
+    "close": "Funga kicheza sauti"
+  },
   "globalSearch": {
     "open": "Tafuta",
     "hint": "Wimbo, mstari, fundisho…",

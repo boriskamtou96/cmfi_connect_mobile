@@ -47,6 +47,7 @@ class TranslationsVi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$vi auth = _Translations$auth$vi._(_root);
 	@override late final _Translations$countries$vi countries = _Translations$countries$vi._(_root);
 	@override late final _Translations$nav$vi nav = _Translations$nav$vi._(_root);
+	@override late final _Translations$miniPlayer$vi miniPlayer = _Translations$miniPlayer$vi._(_root);
 	@override late final _Translations$globalSearch$vi globalSearch = _Translations$globalSearch$vi._(_root);
 	@override late final _Translations$home$vi home = _Translations$home$vi._(_root);
 	@override late final _Translations$reports$vi reports = _Translations$reports$vi._(_root);
@@ -260,6 +261,20 @@ class _Translations$nav$vi extends Translations$nav$fr {
 	@override String get bible => 'Kinh Thánh';
 	@override String get games => 'Trò chơi';
 	@override String get menu => 'Bạn';
+}
+
+// Path: miniPlayer
+class _Translations$miniPlayer$vi extends Translations$miniPlayer$fr {
+	_Translations$miniPlayer$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Đang phát';
+	@override String get open => 'Mở trình phát';
+	@override String get resume => 'Tiếp tục';
+	@override String get pause => 'Tạm dừng';
+	@override String get close => 'Đóng trình phát';
 }
 
 // Path: globalSearch
@@ -6295,6 +6310,11 @@ extension on TranslationsVi {
 			'nav.bible' => 'Kinh Thánh',
 			'nav.games' => 'Trò chơi',
 			'nav.menu' => 'Bạn',
+			'miniPlayer.label' => 'Đang phát',
+			'miniPlayer.open' => 'Mở trình phát',
+			'miniPlayer.resume' => 'Tiếp tục',
+			'miniPlayer.pause' => 'Tạm dừng',
+			'miniPlayer.close' => 'Đóng trình phát',
 			'globalSearch.open' => 'Tìm kiếm',
 			'globalSearch.hint' => 'Thánh ca, câu Kinh Thánh, bài giảng…',
 			'globalSearch.tip' => 'Tìm trong toàn bộ ứng dụng: thánh ca, Kinh Thánh, bài giảng, tài liệu, sự kiện, đề tài cầu nguyện và các trang.',
@@ -6591,13 +6611,13 @@ extension on TranslationsVi {
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Truyền giảng',
 			'newItem.editTitle' => 'Sửa mục',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.save' => 'Lưu',
 			'newItem.saved' => ({required Object code}) => 'Đã cập nhật ${code}.',
 			'newItem.measuresKept' => 'Cách đo không thay đổi: những ngày đã điền vẫn giữ nguyên.',
 			'more.title' => 'Thêm',
 			'more.editProfile' => 'Sửa hồ sơ của tôi',
-			_ => null,
-		} ?? switch (path) {
 			'more.community' => 'Cộng đồng',
 			'more.events' => 'Sự kiện',
 			'more.reports' => 'Báo cáo hằng ngày',
@@ -7105,13 +7125,13 @@ extension on TranslationsVi {
 			'premium.freeForAll' => 'Kinh Thánh, cầu nguyện, giờ tĩnh nguyện, báo cáo và thánh ca vẫn miễn phí cho mọi người.',
 			'premium.includes' => 'Với Premium',
 			'premium.end.channel' => 'Premium sắp hết hạn',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.weekTitle' => 'Premium của bạn sắp hết hạn',
 			'premium.end.weekBody' => ({required Object date}) => 'Còn 7 ngày, đến ${date}. Hãy gia hạn để giữ năm của bạn và tiện ích.',
 			'premium.end.dayTitle' => 'Premium của bạn hết hạn vào ngày mai',
 			'premium.end.dayBody' => 'Hãy gia hạn ngay để không mất gì: thời gian mới sẽ được cộng vào cuối kỳ.',
 			'premium.end.renewTitle' => 'Premium của bạn sắp gia hạn',
-			_ => null,
-		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => 'Vào ngày ${date}, một yêu cầu thanh toán sẽ gửi đến điện thoại của bạn: hãy chấp thuận bằng mã PIN để tiếp tục.',
 			'premium.nudge.title' => 'Theo dõi hành trình của bạn',
 			'premium.nudge.text' => 'Năm của bạn với Đức Chúa Trời, các mục tiêu tiến triển ra sao và tiện ích trên màn hình chính.',
@@ -7619,13 +7639,13 @@ extension on TranslationsVi {
 			'bible.removeDownloadText' => 'Những chương bạn đã đọc vẫn dùng được khi ngoại tuyến.',
 			'bible.offline' => 'Chương này chưa có trên điện thoại của bạn. Hãy kết nối lại mạng, hoặc tải bản Kinh Thánh này về để đọc khi không có mạng.',
 			'bible.notInVersion' => 'Đoạn này không có trong bản dịch này.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.marks' => 'Các câu của tôi',
 			'bible.favorites' => 'Đã lưu',
 			'bible.highlights' => 'Đã tô màu',
 			'bible.noFavorites' => 'Chạm vào một câu, rồi “Lưu vào Các câu của tôi”, để tìm lại ở đây.',
 			'bible.noHighlights' => 'Chạm vào một câu, rồi chọn một màu để tô.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.tapHint' => 'Chạm vào một câu để tô màu, lưu, sao chép hoặc chia sẻ.',
 			'bible.highlight' => ({required Object color}) => 'Tô màu ${color}',
 			'bible.colors.yellow' => 'vàng',
@@ -8133,13 +8153,13 @@ extension on TranslationsVi {
 			'biblePlan.reminderAt' => 'Giờ nhắc',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} chương trong ${days} ngày, khoảng ${perDay} mỗi ngày',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} chương', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'trong ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'khoảng ${perDay} mỗi ngày',
 			'biblePlan.customDays' => 'Số ngày',
 			'biblePlan.customDaysHint' => 'Từ 1 đến 730 ngày',
 			'biblePlan.endsOn' => ({required Object date}) => 'Kết thúc ngày ${date}',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'Kế hoạch bắt đầu ngày ${date}.',
 			'biblePlan.start' => 'Bắt đầu kế hoạch',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => 'Ngày ${day}/${total}',
@@ -8647,13 +8667,13 @@ extension on TranslationsVi {
 			'finances.plan.toGive' => ({required Object amount}) => 'Cần dâng: ${amount}',
 			'finances.plan.given' => 'Đã dâng',
 			'finances.plan.carried' => ({required Object amount}) => 'trong đó ${amount} chuyển từ tháng trước',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'Cần để dành: ${amount}',
 			'finances.plan.saved' => 'Đã để dành',
 			'finances.plan.choosePercent' => 'Chọn một tỷ lệ phần trăm',
 			'finances.plan.nothingPlanned' => 'Tháng này chưa dự trù gì',
 			'finances.plan.paid' => 'Đã trả',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.unassigned' => 'Chưa phân bổ',
 			'finances.plan.overIncome' => ({required Object amount}) => 'Bạn dự trù nhiều hơn thu nhập ${amount}.',
 			'finances.plan.advised' => 'Kế hoạch gợi ý',
@@ -9161,13 +9181,13 @@ extension on TranslationsVi {
 			'games.flightShort' => 'Thưởng',
 			'games.offlineKeptShort' => 'Đã lưu',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} bài học', ), 
+			_ => null,
+		} ?? switch (path) {
 			'games.flightTitle' => 'Câu Kinh Thánh bay',
 			'games.flightText' => 'Phần thưởng: bắt các từ của một câu Kinh Thánh theo đúng thứ tự',
 			'games.flightHint' => 'Chạm phía trên hoặc phía dưới Zoé để bạn ấy bay, và bắt các từ theo thứ tự.',
 			'games.flightWon' => 'Đã học xong câu Kinh Thánh!',
 			'games.flightLost' => 'Zoé hết tim',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightLostText' => 'Không sao đâu: câu Kinh Thánh vẫn đang chờ. Thử lại nhé!',
 			'games.flightAgain' => 'Thử lại',
 			'games.flightNext' => 'Một câu khác',

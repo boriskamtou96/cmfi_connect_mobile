@@ -248,6 +248,13 @@
     "games": "Juegos",
     "menu": "Tú"
   },
+  "miniPlayer": {
+    "label": "Reproduciendo",
+    "open": "Abrir el reproductor",
+    "resume": "Reanudar",
+    "pause": "Pausar",
+    "close": "Cerrar el reproductor"
+  },
   "globalSearch": {
     "open": "Buscar",
     "hint": "Himno, versículo, enseñanza…",

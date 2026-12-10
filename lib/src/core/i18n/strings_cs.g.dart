@@ -47,6 +47,7 @@ class TranslationsCs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$cs auth = _Translations$auth$cs._(_root);
 	@override late final _Translations$countries$cs countries = _Translations$countries$cs._(_root);
 	@override late final _Translations$nav$cs nav = _Translations$nav$cs._(_root);
+	@override late final _Translations$miniPlayer$cs miniPlayer = _Translations$miniPlayer$cs._(_root);
 	@override late final _Translations$globalSearch$cs globalSearch = _Translations$globalSearch$cs._(_root);
 	@override late final _Translations$home$cs home = _Translations$home$cs._(_root);
 	@override late final _Translations$reports$cs reports = _Translations$reports$cs._(_root);
@@ -260,6 +261,20 @@ class _Translations$nav$cs extends Translations$nav$fr {
 	@override String get bible => 'Bible';
 	@override String get games => 'Hry';
 	@override String get menu => 'Ty';
+}
+
+// Path: miniPlayer
+class _Translations$miniPlayer$cs extends Translations$miniPlayer$fr {
+	_Translations$miniPlayer$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Právě hraje';
+	@override String get open => 'Otevřít přehrávač';
+	@override String get resume => 'Pokračovat';
+	@override String get pause => 'Pozastavit';
+	@override String get close => 'Zavřít přehrávač';
 }
 
 // Path: globalSearch
@@ -6628,6 +6643,11 @@ extension on TranslationsCs {
 			'nav.bible' => 'Bible',
 			'nav.games' => 'Hry',
 			'nav.menu' => 'Ty',
+			'miniPlayer.label' => 'Právě hraje',
+			'miniPlayer.open' => 'Otevřít přehrávač',
+			'miniPlayer.resume' => 'Pokračovat',
+			'miniPlayer.pause' => 'Pozastavit',
+			'miniPlayer.close' => 'Zavřít přehrávač',
 			'globalSearch.open' => 'Hledat',
 			'globalSearch.hint' => 'Píseň, verš, vyučování…',
 			'globalSearch.tip' => 'Hledej v celé aplikaci: písně, Bible, vyučování, dokumenty, události, modlitební předměty a stránky.',
@@ -6924,13 +6944,13 @@ extension on TranslationsCs {
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evangelizace',
 			'newItem.editTitle' => 'Upravit položku',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.save' => 'Uložit',
 			'newItem.saved' => ({required Object code}) => '${code} je upraveno.',
 			'newItem.measuresKept' => 'Co se měří, se nemění: už vyplněné dny si to zachovají.',
 			'more.title' => 'Více',
 			'more.editProfile' => 'Upravit profil',
-			_ => null,
-		} ?? switch (path) {
 			'more.community' => 'Společenství',
 			'more.events' => 'Události',
 			'more.reports' => 'Denní hlášení',
@@ -7438,13 +7458,13 @@ extension on TranslationsCs {
 			'premium.freeForAll' => 'Bible, modlitba, chvíle modlitby, hlášení a písně zůstávají zdarma pro všechny.',
 			'premium.includes' => 'S Premium',
 			'premium.end.channel' => 'Konec Premium',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.weekTitle' => 'Tvé Premium brzy skončí',
 			'premium.end.weekBody' => ({required Object date}) => 'Zbývá 7 dní, do ${date}. Prodluž ho, abys zachoval svůj rok a widget.',
 			'premium.end.dayTitle' => 'Tvé Premium zítra končí',
 			'premium.end.dayBody' => 'Prodluž ho hned, ať o nic nepřijdeš: nové období se přidá na konec.',
 			'premium.end.renewTitle' => 'Tvé Premium se brzy obnoví',
-			_ => null,
-		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => 'Dne ${date} ti na telefon přijde žádost o platbu: schval ji svým PINem, abys mohl pokračovat.',
 			'premium.nudge.title' => 'Měj svou cestu přehledně',
 			'premium.nudge.text' => 'Tvůj rok s Bohem, vývoj tvých cílů a widget na úvodní obrazovce.',
@@ -7952,13 +7972,13 @@ extension on TranslationsCs {
 			'bible.removeDownloadText' => 'Kapitoly, které jsi už četl, zůstanou k dispozici offline.',
 			'bible.offline' => 'Tato kapitola ještě není v tvém telefonu. Připoj se znovu, nebo si tuto Bibli stáhni, abys ji mohl číst bez připojení.',
 			'bible.notInVersion' => 'Toto místo v tomto překladu není.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.marks' => 'Mé verše',
 			'bible.favorites' => 'Uložené',
 			'bible.highlights' => 'Zvýrazněné',
 			'bible.noFavorites' => 'Klepni na verš a pak na „Uložit do Mých veršů“, aby se zobrazil tady.',
 			'bible.noHighlights' => 'Klepni na verš a pak na barvu, abys ho zvýraznil.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.tapHint' => 'Klepnutím na verš ho můžeš zvýraznit, uložit, zkopírovat nebo sdílet.',
 			'bible.highlight' => ({required Object color}) => 'Zvýraznit barvou: ${color}',
 			'bible.colors.yellow' => 'žlutá',
@@ -8466,13 +8486,13 @@ extension on TranslationsCs {
 			'biblePlan.reminderAt' => 'Čas připomínky',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} kapitol za ${days} dní, asi ${perDay} denně',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} kapitola', few: '${n} kapitoly', other: '${n} kapitol', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'za ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'asi ${perDay} denně',
 			'biblePlan.customDays' => 'Počet dnů',
 			'biblePlan.customDaysHint' => 'Od 1 do 730 dnů',
 			'biblePlan.endsOn' => ({required Object date}) => 'Končí ${date}',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'Plán začíná ${date}.',
 			'biblePlan.start' => 'Začít plán',
 			'biblePlan.dayOf' => ({required Object day, required Object total}) => 'Den ${day} z ${total}',
@@ -8980,13 +9000,13 @@ extension on TranslationsCs {
 			'finances.plan.toGive' => ({required Object amount}) => 'K dání: ${amount}',
 			'finances.plan.given' => 'Dáno',
 			'finances.plan.carried' => ({required Object amount}) => 'z toho ${amount} převedeno',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'K odložení: ${amount}',
 			'finances.plan.saved' => 'Odloženo',
 			'finances.plan.choosePercent' => 'Vyber procento',
 			'finances.plan.nothingPlanned' => 'Tento měsíc nic plánováno',
 			'finances.plan.paid' => 'Zaplaceno',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.unassigned' => 'Nepřiděleno',
 			'finances.plan.overIncome' => ({required Object amount}) => 'Plánuješ o ${amount} víc, než jsou tvé příjmy.',
 			'finances.plan.advised' => 'Doporučený plán',
@@ -9494,13 +9514,13 @@ extension on TranslationsCs {
 			'games.offlineKeptShort' => 'Uloženo',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} lekce', few: '${n} lekce', other: '${n} lekcí', ), 
 			'games.flightTitle' => 'Verš za letu',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightText' => 'Bonus: chytej slova verše ve správném pořadí',
 			'games.flightHint' => 'Klepni nad Zoé nebo pod ní, aby letěla, a chytej slova v pořadí.',
 			'games.flightWon' => 'Verš se naučen!',
 			'games.flightLost' => 'Zoé přišla o srdce',
 			'games.flightLostText' => 'Nevadí: verš na tebe čeká. Zkus to znovu!',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightAgain' => 'Zkusit znovu',
 			'games.flightNext' => 'Další verš',
 			'games.flightDone' => 'Hotovo',

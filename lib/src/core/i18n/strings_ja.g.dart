@@ -47,6 +47,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$auth$ja auth = _Translations$auth$ja._(_root);
 	@override late final _Translations$countries$ja countries = _Translations$countries$ja._(_root);
 	@override late final _Translations$nav$ja nav = _Translations$nav$ja._(_root);
+	@override late final _Translations$miniPlayer$ja miniPlayer = _Translations$miniPlayer$ja._(_root);
 	@override late final _Translations$globalSearch$ja globalSearch = _Translations$globalSearch$ja._(_root);
 	@override late final _Translations$home$ja home = _Translations$home$ja._(_root);
 	@override late final _Translations$reports$ja reports = _Translations$reports$ja._(_root);
@@ -260,6 +261,20 @@ class _Translations$nav$ja extends Translations$nav$fr {
 	@override String get bible => '聖書';
 	@override String get games => 'ゲーム';
 	@override String get menu => 'マイページ';
+}
+
+// Path: miniPlayer
+class _Translations$miniPlayer$ja extends Translations$miniPlayer$fr {
+	_Translations$miniPlayer$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => '再生中';
+	@override String get open => 'プレーヤーを開く';
+	@override String get resume => '再開';
+	@override String get pause => '一時停止';
+	@override String get close => 'プレーヤーを閉じる';
 }
 
 // Path: globalSearch
@@ -6299,6 +6314,11 @@ extension on TranslationsJa {
 			'nav.bible' => '聖書',
 			'nav.games' => 'ゲーム',
 			'nav.menu' => 'マイページ',
+			'miniPlayer.label' => '再生中',
+			'miniPlayer.open' => 'プレーヤーを開く',
+			'miniPlayer.resume' => '再開',
+			'miniPlayer.pause' => '一時停止',
+			'miniPlayer.close' => 'プレーヤーを閉じる',
 			'globalSearch.open' => '検索',
 			'globalSearch.hint' => '賛美歌、聖句、教え…',
 			'globalSearch.tip' => 'アプリ全体を検索: 賛美歌、聖書、教え、資料、イベント、祈りの課題、ページ。',
@@ -6595,13 +6615,13 @@ extension on TranslationsJa {
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => '伝道',
 			'newItem.editTitle' => '項目を編集',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.save' => '保存',
 			'newItem.saved' => ({required Object code}) => '${code}を更新しました。',
 			'newItem.measuresKept' => '記録するものは変更できません。記入済みの日はそのまま残ります。',
 			'more.title' => 'その他',
 			'more.editProfile' => 'プロフィールを編集',
-			_ => null,
-		} ?? switch (path) {
 			'more.community' => '共同体',
 			'more.events' => 'イベント',
 			'more.reports' => '日々の報告',
@@ -7109,13 +7129,13 @@ extension on TranslationsJa {
 			'premium.freeForAll' => '聖書、祈り、リトリート、報告、賛美歌は、これからもみんな無料です。',
 			'premium.includes' => 'Premiumの内容',
 			'premium.end.channel' => 'Premiumの終了',
+			_ => null,
+		} ?? switch (path) {
 			'premium.end.weekTitle' => 'まもなくPremiumが終了します',
 			'premium.end.weekBody' => ({required Object date}) => '${date}まで、あと7日です。1年の振り返りとウィジェットを使い続けるには延長してね。',
 			'premium.end.dayTitle' => 'Premiumは明日終了します',
 			'premium.end.dayBody' => '何も失わないよう、今のうちに延長してね。新しい期間は終了日のあとに加わります。',
 			'premium.end.renewTitle' => 'まもなくPremiumが更新されます',
-			_ => null,
-		} ?? switch (path) {
 			'premium.end.renewBody' => ({required Object date}) => '${date}に、スマホへ支払いのリクエストが届きます。PINで承認すると続けられます。',
 			'premium.nudge.title' => '歩みを記録に残そう',
 			'premium.nudge.text' => '神とともに歩んだ1年、目標の推移、ホーム画面ウィジェット。',
@@ -7623,13 +7643,13 @@ extension on TranslationsJa {
 			'bible.removeDownloadText' => 'すでに読んだ章は、オフラインでも読めます。',
 			'bible.offline' => 'この章はまだスマホにありません。オンラインに戻るか、この聖書をダウンロードしてネットワークなしで読んでね。',
 			'bible.notInVersion' => 'この箇所は、この訳にはありません。',
+			_ => null,
+		} ?? switch (path) {
 			'bible.marks' => '私の御言葉',
 			'bible.favorites' => '保存した節',
 			'bible.highlights' => 'ハイライト',
 			'bible.noFavorites' => '節をタップして「私の御言葉に保存」を選ぶと、ここに表示されます。',
 			'bible.noHighlights' => '節をタップして色を選ぶと、ハイライトできます。',
-			_ => null,
-		} ?? switch (path) {
 			'bible.tapHint' => '節をタップすると、ハイライト、保存、コピー、共有ができます。',
 			'bible.highlight' => ({required Object color}) => '${color}でハイライト',
 			'bible.colors.yellow' => '黄色',
@@ -8137,13 +8157,13 @@ extension on TranslationsJa {
 			'biblePlan.reminderAt' => 'リマインダーの時刻',
 			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days}日で${chapters}章、1日あたり約${perDay}',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}章', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => '${days}で',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => '1日あたり約${perDay}',
 			'biblePlan.customDays' => '日数',
 			'biblePlan.customDaysHint' => '1日から730日まで',
 			'biblePlan.endsOn' => ({required Object date}) => '${date}に終了',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.startsOn' => ({required Object date}) => 'プランは${date}に始まります。',
 			'biblePlan.start' => 'プランを始める',
 			'biblePlan.dayOf' => ({required Object total, required Object day}) => '${total}日中${day}日目',
@@ -8651,13 +8671,13 @@ extension on TranslationsJa {
 			'finances.plan.toGive' => ({required Object amount}) => 'ささげる額: ${amount}',
 			'finances.plan.given' => 'ささげた',
 			'finances.plan.carried' => ({required Object amount}) => 'うち ${amount} は繰り越し',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => '取り分ける額: ${amount}',
 			'finances.plan.saved' => '取り分けた',
 			'finances.plan.choosePercent' => '割合を選ぶ',
 			'finances.plan.nothingPlanned' => '今月の予定はありません',
 			'finances.plan.paid' => '支払済み',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.unassigned' => '未配分',
 			'finances.plan.overIncome' => ({required Object amount}) => '収入より${amount}多く計画しています。',
 			'finances.plan.advised' => 'おすすめの計画',
@@ -9165,13 +9185,13 @@ extension on TranslationsJa {
 			'games.offlineUpdate' => '更新',
 			'games.offlineRemove' => 'スマホから削除',
 			'games.offlineDone' => 'コースを保存しました。ネットワークなしで遊べます。',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineBanner' => 'オフラインです。レッスンは、ネットワークが戻り次第送信されます。',
 			'games.flightShort' => 'ボーナス',
 			'games.offlineKeptShort' => '保存済み',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}レッスン', ), 
 			'games.flightTitle' => '空飛ぶ御言葉',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightText' => 'ボーナス: 御言葉の言葉を順番につかまえよう',
 			'games.flightHint' => 'ゾエの上か下をタップして飛ばし、言葉を順番につかまえてね。',
 			'games.flightWon' => '御言葉を覚えました!',

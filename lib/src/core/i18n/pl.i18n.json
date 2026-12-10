@@ -248,6 +248,13 @@
     "games": "Gry",
     "menu": "Ty"
   },
+  "miniPlayer": {
+    "label": "Teraz odtwarzane",
+    "open": "Otwórz odtwarzacz",
+    "resume": "Wznów",
+    "pause": "Wstrzymaj",
+    "close": "Zamknij odtwarzacz"
+  },
   "globalSearch": {
     "open": "Szukaj",
     "hint": "Pieśń, werset, nauczanie…",

@@ -4221,6 +4221,8 @@ class _Translations$bible$studyHome$tr extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Bir bölüm ya da sözcükler';
 	@override String get concordance => 'Konkordans';
 	@override String get concordanceText => 'Tüm Kutsal Kitap\'ta bir sözcük';
+	@override String get dictionary => 'Sözlük';
+	@override String get dictionaryText => 'Kutsal Kitap\'taki kişiler, yerler ve sözcükler';
 	@override String get meditation => 'Tefekkür';
 	@override String get meditationText => 'Günün ayeti üzerine tefekkür';
 	@override String get versions => 'Çeviriler';
@@ -7988,6 +7990,8 @@ extension on TranslationsTr {
 			'bible.studyHome.searchText' => 'Bir bölüm ya da sözcükler',
 			'bible.studyHome.concordance' => 'Konkordans',
 			'bible.studyHome.concordanceText' => 'Tüm Kutsal Kitap\'ta bir sözcük',
+			'bible.studyHome.dictionary' => 'Sözlük',
+			'bible.studyHome.dictionaryText' => 'Kutsal Kitap\'taki kişiler, yerler ve sözcükler',
 			'bible.studyHome.meditation' => 'Tefekkür',
 			'bible.studyHome.meditationText' => 'Günün ayeti üzerine tefekkür',
 			'bible.studyHome.versions' => 'Çeviriler',
@@ -8335,10 +8339,10 @@ extension on TranslationsTr {
 			'biblePlan.orders.parallel' => 'Her gün EA + YA',
 			'biblePlan.reminder' => 'Günlük hatırlatma',
 			'biblePlan.reminderAt' => 'Hatırlatma saati',
-			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} günde ${chapters} bölüm, günde yaklaşık ${perDay}',
-			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} bölüm', other: '${n} bölüm', ), 
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} günde ${chapters} bölüm, günde yaklaşık ${perDay}',
+			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} bölüm', other: '${n} bölüm', ), 
 			'biblePlan.inDays' => ({required Object days}) => '${days} içinde',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'günde yaklaşık ${perDay}',
 			'biblePlan.customDays' => 'Gün sayısı',
@@ -8849,10 +8853,10 @@ extension on TranslationsTr {
 			'finances.plan.noIncome' => 'Gelirini kaydet: planın kendiliğinden dolar.',
 			'finances.plan.fixed' => 'sabit',
 			'finances.plan.toGive' => ({required Object amount}) => 'Verilecek: ${amount}',
-			'finances.plan.given' => 'Verildi',
-			'finances.plan.carried' => ({required Object amount}) => '${amount} kadarı devredildi',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.given' => 'Verildi',
+			'finances.plan.carried' => ({required Object amount}) => '${amount} kadarı devredildi',
 			'finances.plan.toSave' => ({required Object amount}) => 'Kenara ayrılacak: ${amount}',
 			'finances.plan.saved' => 'Kenara ayrıldı',
 			'finances.plan.choosePercent' => 'Bir yüzde seç',
@@ -9363,10 +9367,10 @@ extension on TranslationsTr {
 			'games.offlineKept' => 'Kurs telefonunda saklanıyor',
 			'games.offlineLoading' => 'İndiriliyor…',
 			'games.offlineUpdate' => 'Güncelle',
-			'games.offlineRemove' => 'Telefondan kaldır',
-			'games.offlineDone' => 'Kurs saklandı: ağ olmadan oynayabilirsin.',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineRemove' => 'Telefondan kaldır',
+			'games.offlineDone' => 'Kurs saklandı: ağ olmadan oynayabilirsin.',
 			'games.offlineBanner' => 'Çevrimdışı: derslerin ağ gelir gelmez gönderilecek.',
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Saklandı',

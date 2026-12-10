@@ -4095,6 +4095,8 @@ class Translations$bible$studyHome$zh extends Translations$bible$studyHome$fr {
 	@override String get searchText => '经文或词语';
 	@override String get concordance => '经文汇编';
 	@override String get concordanceText => '一个词在整本圣经中';
+	@override String get dictionary => '词典';
+	@override String get dictionaryText => '圣经中的人物、地名和词语';
 	@override String get meditation => '默想';
 	@override String get meditationText => '默想今日经文';
 	@override String get versions => '译本';
@@ -7830,6 +7832,8 @@ extension on TranslationsZh {
 			'bible.studyHome.searchText' => '经文或词语',
 			'bible.studyHome.concordance' => '经文汇编',
 			'bible.studyHome.concordanceText' => '一个词在整本圣经中',
+			'bible.studyHome.dictionary' => '词典',
+			'bible.studyHome.dictionaryText' => '圣经中的人物、地名和词语',
 			'bible.studyHome.meditation' => '默想',
 			'bible.studyHome.meditationText' => '默想今日经文',
 			'bible.studyHome.versions' => '译本',
@@ -8177,10 +8181,10 @@ extension on TranslationsZh {
 			'biblePlan.orders.parallel' => '新旧约每天',
 			'biblePlan.reminder' => '每日提醒',
 			'biblePlan.reminderAt' => '提醒时间',
-			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} 天读 ${chapters} 章，每天约 ${perDay} 章',
-			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 章', ), 
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} 天读 ${chapters} 章，每天约 ${perDay} 章',
+			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 章', ), 
 			'biblePlan.inDays' => ({required Object days}) => '${days}读完',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => '每天约 ${perDay} 章',
 			'biblePlan.customDays' => '天数',
@@ -8691,10 +8695,10 @@ extension on TranslationsZh {
 			'finances.plan.noIncome' => '记下你的收入：计划会自动填好。',
 			'finances.plan.fixed' => '固定',
 			'finances.plan.toGive' => ({required Object amount}) => '待奉献：${amount}',
-			'finances.plan.given' => '已奉献',
-			'finances.plan.carried' => ({required Object amount}) => '其中 ${amount} 为结转',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.given' => '已奉献',
+			'finances.plan.carried' => ({required Object amount}) => '其中 ${amount} 为结转',
 			'finances.plan.toSave' => ({required Object amount}) => '待存入：${amount}',
 			'finances.plan.saved' => '已存入',
 			'finances.plan.choosePercent' => '选择百分比',
@@ -9205,10 +9209,10 @@ extension on TranslationsZh {
 			'games.offlineDone' => '课程已保存：没有网络也能玩。',
 			'games.offlineBanner' => '离线：网络恢复后会立即发送你的课程。',
 			'games.flightShort' => '额外',
-			'games.offlineKeptShort' => '已保存',
-			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 节课', ), 
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineKeptShort' => '已保存',
+			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 节课', ), 
 			'games.flightTitle' => '飞翔的经文',
 			'games.flightText' => '额外游戏：按顺序接住经文的词语',
 			'games.flightHint' => '点击佐伊上方或下方让她飞起来，按顺序接住词语。',

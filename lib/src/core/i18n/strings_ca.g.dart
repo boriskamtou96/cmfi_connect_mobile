@@ -4221,6 +4221,8 @@ class _Translations$bible$studyHome$ca extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Un passatge o paraules';
 	@override String get concordance => 'Concordança';
 	@override String get concordanceText => 'Una paraula en tota la Bíblia';
+	@override String get dictionary => 'Diccionari';
+	@override String get dictionaryText => 'Persones, llocs i paraules de la Bíblia';
 	@override String get meditation => 'Meditació';
 	@override String get meditationText => 'El vers d\'avui, meditat';
 	@override String get versions => 'Versions';
@@ -7987,6 +7989,8 @@ extension on TranslationsCa {
 			'bible.studyHome.searchText' => 'Un passatge o paraules',
 			'bible.studyHome.concordance' => 'Concordança',
 			'bible.studyHome.concordanceText' => 'Una paraula en tota la Bíblia',
+			'bible.studyHome.dictionary' => 'Diccionari',
+			'bible.studyHome.dictionaryText' => 'Persones, llocs i paraules de la Bíblia',
 			'bible.studyHome.meditation' => 'Meditació',
 			'bible.studyHome.meditationText' => 'El vers d\'avui, meditat',
 			'bible.studyHome.versions' => 'Versions',
@@ -8334,10 +8338,10 @@ extension on TranslationsCa {
 			'biblePlan.orders.parallel' => 'AT + NT cada dia',
 			'biblePlan.reminder' => 'Recordatori diari',
 			'biblePlan.reminderAt' => 'Hora del recordatori',
-			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} capítols en ${days} dies, uns ${perDay} al dia',
-			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} capítol', other: '${n} capítols', ), 
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} capítols en ${days} dies, uns ${perDay} al dia',
+			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} capítol', other: '${n} capítols', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'en ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'uns ${perDay} al dia',
 			'biblePlan.customDays' => 'Nombre de dies',
@@ -8848,10 +8852,10 @@ extension on TranslationsCa {
 			'finances.plan.noIncome' => 'Anota els teus ingressos: el pla s\'omple sol.',
 			'finances.plan.fixed' => 'fix',
 			'finances.plan.toGive' => ({required Object amount}) => 'A donar: ${amount}',
-			'finances.plan.given' => 'Donat',
-			'finances.plan.carried' => ({required Object amount}) => 'dels quals ${amount} traspassats',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.given' => 'Donat',
+			'finances.plan.carried' => ({required Object amount}) => 'dels quals ${amount} traspassats',
 			'finances.plan.toSave' => ({required Object amount}) => 'A apartar: ${amount}',
 			'finances.plan.saved' => 'Apartat',
 			'finances.plan.choosePercent' => 'Tria un percentatge',
@@ -9362,10 +9366,10 @@ extension on TranslationsCa {
 			'games.offlineLoading' => 'Descarregant…',
 			'games.offlineUpdate' => 'Actualitza',
 			'games.offlineRemove' => 'Treu del telèfon',
-			'games.offlineDone' => 'Curs guardat: pots jugar sense xarxa.',
-			'games.offlineBanner' => 'Sense connexió: les teves lliçons s\'enviaran tan bon punt torni la xarxa.',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineDone' => 'Curs guardat: pots jugar sense xarxa.',
+			'games.offlineBanner' => 'Sense connexió: les teves lliçons s\'enviaran tan bon punt torni la xarxa.',
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Guardat',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} lliçó', other: '${n} lliçons', ), 

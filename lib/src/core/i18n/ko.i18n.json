@@ -790,6 +790,7 @@
   "hymns": {
     "searchHint": "번호, 제목 또는 가사",
     "openNumber": "번호로 이동",
+    "backToTop": "맨 위로",
     "tabs": {
       "all": "전체",
       "favorites": "즐겨찾기",

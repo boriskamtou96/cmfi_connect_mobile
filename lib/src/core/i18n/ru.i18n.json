@@ -847,6 +847,7 @@
   "hymns": {
     "searchHint": "Номер, название или слова",
     "openNumber": "Перейти к номеру",
+    "backToTop": "Наверх",
     "tabs": {
       "all": "Все",
       "favorites": "Избранное",

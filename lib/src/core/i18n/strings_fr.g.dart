@@ -1310,6 +1310,9 @@ class Translations$hymns$fr {
 	/// fr: 'Aller à un numéro'
 	String get openNumber => 'Aller à un numéro';
 
+	/// fr: 'Revenir en haut'
+	String get backToTop => 'Revenir en haut';
+
 	late final Translations$hymns$tabs$fr tabs = Translations$hymns$tabs$fr.internal(_root);
 
 	/// fr: 'Choisir le recueil'
@@ -13017,6 +13020,7 @@ extension on Translations {
 			'admin.empty' => 'Aucun admin pour l\'instant.',
 			'hymns.searchHint' => 'Numéro, titre ou paroles',
 			'hymns.openNumber' => 'Aller à un numéro',
+			'hymns.backToTop' => 'Revenir en haut',
 			'hymns.tabs.all' => 'Tous',
 			'hymns.tabs.favorites' => 'Favoris',
 			'hymns.tabs.recent' => 'Récents',
@@ -13395,9 +13399,9 @@ extension on Translations {
 			'premium.yearText' => 'Ton récit de l\'année : ta fidélité, tes temps de prière, tes moments forts, à garder et partager.',
 			'premium.freeForAll' => 'La Bible, la prière, les retraites, le compte rendu et les cantiques restent gratuits pour tous.',
 			'premium.includes' => 'Avec Premium',
-			'premium.end.channel' => 'Fin de Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Fin de Premium',
 			'premium.end.weekTitle' => 'Ton Premium se termine bientôt',
 			'premium.end.weekBody' => ({required Object date}) => 'Il reste 7 jours, jusqu\'au ${date}. Prolonge-le pour garder ton année et ton widget.',
 			'premium.end.dayTitle' => 'Ton Premium se termine demain',
@@ -13909,9 +13913,9 @@ extension on Translations {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Retirer ${version} du téléphone ?',
 			'bible.removeDownloadText' => 'Les chapitres que tu as déjà lus restent disponibles sans réseau.',
 			'bible.offline' => 'Ce chapitre n\'est pas encore sur ton téléphone. Reconnecte-toi, ou télécharge cette Bible pour la lire sans réseau.',
-			'bible.notInVersion' => 'Ce passage n\'est pas dans cette version.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Ce passage n\'est pas dans cette version.',
 			'bible.marks' => 'Mes versets',
 			'bible.favorites' => 'Favoris',
 			'bible.highlights' => 'Surlignés',
@@ -14423,9 +14427,9 @@ extension on Translations {
 			'biblePlan.reminder' => 'Rappel chaque jour',
 			'biblePlan.reminderAt' => 'Heure du rappel',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} chapitres en ${days} jours, environ ${perDay} par jour',
-			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} chapitre', other: '${n} chapitres', ), 
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} chapitre', other: '${n} chapitres', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'en ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'environ ${perDay} par jour',
 			'biblePlan.customDays' => 'Nombre de jours',
@@ -14937,9 +14941,9 @@ extension on Translations {
 			'finances.plan.fixed' => 'fixe',
 			'finances.plan.toGive' => ({required Object amount}) => 'À donner : ${amount}',
 			'finances.plan.given' => 'Donné',
-			'finances.plan.carried' => ({required Object amount}) => 'dont ${amount} reportés',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.carried' => ({required Object amount}) => 'dont ${amount} reportés',
 			'finances.plan.toSave' => ({required Object amount}) => 'À mettre de côté : ${amount}',
 			'finances.plan.saved' => 'Mis de côté',
 			'finances.plan.choosePercent' => 'Choisir un pourcentage',
@@ -15451,9 +15455,9 @@ extension on Translations {
 			'games.offlineUpdate' => 'Mettre à jour',
 			'games.offlineRemove' => 'Retirer du téléphone',
 			'games.offlineDone' => 'Parcours gardé : tu peux jouer sans réseau.',
-			'games.offlineBanner' => 'Hors ligne : tes leçons partiront dès le retour du réseau.',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineBanner' => 'Hors ligne : tes leçons partiront dès le retour du réseau.',
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Gardé',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} leçon', other: '${n} leçons', ), 

@@ -790,6 +790,7 @@
   "hymns": {
     "searchHint": "番号、タイトル、歌詞",
     "openNumber": "番号で開く",
+    "backToTop": "トップへ戻る",
     "tabs": {
       "all": "すべて",
       "favorites": "お気に入り",

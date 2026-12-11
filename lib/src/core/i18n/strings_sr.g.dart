@@ -673,6 +673,7 @@ class _Translations$hymns$sr extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Број, наслов или речи';
 	@override String get openNumber => 'Иди на број';
+	@override String get backToTop => 'Назад на врх';
 	@override late final _Translations$hymns$tabs$sr tabs = _Translations$hymns$tabs$sr._(_root);
 	@override String get chooseBook => 'Изабери песмарицу';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
@@ -7098,6 +7099,7 @@ extension on TranslationsSr {
 			'admin.empty' => 'Још нема администратора.',
 			'hymns.searchHint' => 'Број, наслов или речи',
 			'hymns.openNumber' => 'Иди на број',
+			'hymns.backToTop' => 'Назад на врх',
 			'hymns.tabs.all' => 'Све',
 			'hymns.tabs.favorites' => 'Омиљене',
 			'hymns.tabs.recent' => 'Недавне',
@@ -7476,9 +7478,9 @@ extension on TranslationsSr {
 			'premium.yearText' => 'Прича твоје године: твоја верност, твоје време у молитви, твоји најлепши тренуци, да их сачуваш и поделиш.',
 			'premium.freeForAll' => 'Библија, молитва, ретрити, извештај и песме остају бесплатни за све.',
 			'premium.includes' => 'Уз Premium',
-			'premium.end.channel' => 'Крај Premium-а',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Крај Premium-а',
 			'premium.end.weekTitle' => 'Твој Premium ускоро истиче',
 			'premium.end.weekBody' => ({required Object date}) => 'Остало је 7 дана, до ${date}. Продужи га да задржиш своју годину и свој виџет.',
 			'premium.end.dayTitle' => 'Твој Premium истиче сутра',
@@ -7990,9 +7992,9 @@ extension on TranslationsSr {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Уклонити ${version} са телефона?',
 			'bible.removeDownloadText' => 'Поглавља која си већ прочитао/ла остају доступна без интернета.',
 			'bible.offline' => 'Ово поглавље још није на твом телефону. Поново се повежи или преузми ову Библију да је читаш без мреже.',
-			'bible.notInVersion' => 'Овај одломак није у овом преводу.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Овај одломак није у овом преводу.',
 			'bible.marks' => 'Моји стихови',
 			'bible.favorites' => 'Сачувано',
 			'bible.highlights' => 'Истакнуто',
@@ -8504,9 +8506,9 @@ extension on TranslationsSr {
 			'biblePlan.reminder' => 'Дневни подсетник',
 			'biblePlan.reminderAt' => 'Време подсетника',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} поглавља за ${days} дана, око ${perDay} дневно',
-			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} поглавље', few: '${n} поглавља', other: '${n} поглавља', ), 
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} поглавље', few: '${n} поглавља', other: '${n} поглавља', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'за ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'око ${perDay} дневно',
 			'biblePlan.customDays' => 'Број дана',
@@ -9018,9 +9020,9 @@ extension on TranslationsSr {
 			'finances.plan.fixed' => 'фиксно',
 			'finances.plan.toGive' => ({required Object amount}) => 'За давање: ${amount}',
 			'finances.plan.given' => 'Дато',
-			'finances.plan.carried' => ({required Object amount}) => 'од тога ${amount} пренето',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.carried' => ({required Object amount}) => 'од тога ${amount} пренето',
 			'finances.plan.toSave' => ({required Object amount}) => 'За одвајање: ${amount}',
 			'finances.plan.saved' => 'Одвојено',
 			'finances.plan.choosePercent' => 'Изабери проценат',
@@ -9532,9 +9534,9 @@ extension on TranslationsSr {
 			'games.offlineLoading' => 'Преузимање…',
 			'games.offlineUpdate' => 'Ажурирај',
 			'games.offlineRemove' => 'Уклони са телефона',
-			'games.offlineDone' => 'Курс је сачуван: можеш играти без мреже.',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineDone' => 'Курс је сачуван: можеш играти без мреже.',
 			'games.offlineBanner' => 'Без мреже: твоје лекције биће послате чим се мрежа врати.',
 			'games.flightShort' => 'Бонус',
 			'games.offlineKeptShort' => 'Сачувано',

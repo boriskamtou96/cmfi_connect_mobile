@@ -653,6 +653,7 @@ class _Translations$hymns$ko extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => '번호, 제목 또는 가사';
 	@override String get openNumber => '번호로 이동';
+	@override String get backToTop => '맨 위로';
 	@override late final _Translations$hymns$tabs$ko tabs = _Translations$hymns$tabs$ko._(_root);
 	@override String get chooseBook => '찬송가집 선택';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
@@ -6765,6 +6766,7 @@ extension on TranslationsKo {
 			'admin.empty' => '아직 관리자가 없어요.',
 			'hymns.searchHint' => '번호, 제목 또는 가사',
 			'hymns.openNumber' => '번호로 이동',
+			'hymns.backToTop' => '맨 위로',
 			'hymns.tabs.all' => '전체',
 			'hymns.tabs.favorites' => '즐겨찾기',
 			'hymns.tabs.recent' => '최근',
@@ -7143,9 +7145,9 @@ extension on TranslationsKo {
 			'premium.yearText' => '한 해의 이야기를 간직하고 나눠 보세요. 꾸준함, 기도 시간, 소중한 순간들이 담겨 있어요.',
 			'premium.freeForAll' => '성경, 기도, 수양회, 보고서, 찬송가는 모두에게 계속 무료예요.',
 			'premium.includes' => 'Premium에서는',
-			'premium.end.channel' => 'Premium 종료',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Premium 종료',
 			'premium.end.weekTitle' => 'Premium이 곧 끝나요',
 			'premium.end.weekBody' => ({required Object date}) => '${date}까지 7일 남았어요. 연장하면 한 해 돌아보기와 위젯을 계속 쓸 수 있어요.',
 			'premium.end.dayTitle' => 'Premium이 내일 끝나요',
@@ -7657,9 +7659,9 @@ extension on TranslationsKo {
 			'bible.removeDownloadTitle' => ({required Object version}) => '휴대폰에서 ${version}을(를) 삭제할까요?',
 			'bible.removeDownloadText' => '이미 읽은 장은 오프라인에서도 계속 볼 수 있어요.',
 			'bible.offline' => '이 장은 아직 휴대폰에 없어요. 다시 온라인에 연결하거나, 이 성경을 내려받아 네트워크 없이 읽어 보세요.',
-			'bible.notInVersion' => '이 구절은 이 번역본에 없어요.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => '이 구절은 이 번역본에 없어요.',
 			'bible.marks' => '내 구절',
 			'bible.favorites' => '저장함',
 			'bible.highlights' => '형광펜',
@@ -8171,9 +8173,9 @@ extension on TranslationsKo {
 			'biblePlan.reminder' => '매일 알림',
 			'biblePlan.reminderAt' => '알림 시간',
 			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days}일 동안 ${chapters}장, 하루 약 ${perDay}',
-			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}장', ), 
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}장', ), 
 			'biblePlan.inDays' => ({required Object days}) => '${days} 동안',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => '하루 약 ${perDay}',
 			'biblePlan.customDays' => '일수',
@@ -8685,9 +8687,9 @@ extension on TranslationsKo {
 			'finances.plan.fixed' => '고정',
 			'finances.plan.toGive' => ({required Object amount}) => '드릴 금액: ${amount}',
 			'finances.plan.given' => '드림',
-			'finances.plan.carried' => ({required Object amount}) => '그중 ${amount} 이월',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.carried' => ({required Object amount}) => '그중 ${amount} 이월',
 			'finances.plan.toSave' => ({required Object amount}) => '떼어 둘 금액: ${amount}',
 			'finances.plan.saved' => '떼어 둠',
 			'finances.plan.choosePercent' => '비율 선택',
@@ -9199,9 +9201,9 @@ extension on TranslationsKo {
 			'games.offlineTitle' => '오프라인으로 하기',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '이 과정의 레슨 ${n}개 내려받기', ), 
 			'games.offlineKept' => '과정을 휴대폰에 보관했어요',
-			'games.offlineLoading' => '내려받는 중…',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineLoading' => '내려받는 중…',
 			'games.offlineUpdate' => '업데이트',
 			'games.offlineRemove' => '휴대폰에서 삭제',
 			'games.offlineDone' => '과정을 보관했어요. 네트워크 없이도 할 수 있어요.',

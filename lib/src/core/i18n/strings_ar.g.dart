@@ -702,6 +702,7 @@ class _Translations$hymns$ar extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'الرقم أو العنوان أو الكلمات';
 	@override String get openNumber => 'الانتقال إلى رقم';
+	@override String get backToTop => 'العودة إلى الأعلى';
 	@override late final _Translations$hymns$tabs$ar tabs = _Translations$hymns$tabs$ar._(_root);
 	@override String get chooseBook => 'اختر كتاب الترانيم';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
@@ -7491,6 +7492,7 @@ extension on TranslationsAr {
 			'admin.empty' => 'لا يوجد مشرفون حتى الآن.',
 			'hymns.searchHint' => 'الرقم أو العنوان أو الكلمات',
 			'hymns.openNumber' => 'الانتقال إلى رقم',
+			'hymns.backToTop' => 'العودة إلى الأعلى',
 			'hymns.tabs.all' => 'الكل',
 			'hymns.tabs.favorites' => 'المفضلة',
 			'hymns.tabs.recent' => 'الأخيرة',
@@ -7869,9 +7871,9 @@ extension on TranslationsAr {
 			'premium.yearText' => 'قصة سنتك: أمانتك، وأوقات صلاتك، ولحظاتك المميزة، لتحتفظ بها وتشاركها.',
 			'premium.freeForAll' => 'الكتاب المقدس والصلاة والخلوات والتقرير والترانيم تبقى مجانية للجميع.',
 			'premium.includes' => 'مع Premium',
-			'premium.end.channel' => 'انتهاء Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'انتهاء Premium',
 			'premium.end.weekTitle' => 'ينتهي Premium قريبًا',
 			'premium.end.weekBody' => ({required Object date}) => 'بقيت 7 أيام، حتى ${date}. مدِّده لتحتفظ بسنتك وأداتك.',
 			'premium.end.dayTitle' => 'ينتهي Premium غدًا',
@@ -8383,9 +8385,9 @@ extension on TranslationsAr {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'إزالة ${version} من الهاتف؟',
 			'bible.removeDownloadText' => 'الأصحاحات التي قرأتها تبقى متاحة دون اتصال.',
 			'bible.offline' => 'هذا الأصحاح ليس على هاتفك بعد. أعد الاتصال، أو نزّل هذا الكتاب المقدس لقراءته دون اتصال.',
-			'bible.notInVersion' => 'هذا المقطع غير موجود في هذه الترجمة.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'هذا المقطع غير موجود في هذه الترجمة.',
 			'bible.marks' => 'آياتي',
 			'bible.favorites' => 'المحفوظة',
 			'bible.highlights' => 'المظللة',
@@ -8897,9 +8899,9 @@ extension on TranslationsAr {
 			'biblePlan.reminder' => 'تذكير يومي',
 			'biblePlan.reminderAt' => 'وقت التذكير',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} أصحاحًا في ${days} يومًا، نحو ${perDay} في اليوم',
-			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} أصحاح', one: 'أصحاح واحد', two: 'أصحاحان', few: '${n} أصحاحات', many: '${n} أصحاحًا', other: '${n} أصحاح', ), 
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} أصحاح', one: 'أصحاح واحد', two: 'أصحاحان', few: '${n} أصحاحات', many: '${n} أصحاحًا', other: '${n} أصحاح', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'في ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'نحو ${perDay} في اليوم',
 			'biblePlan.customDays' => 'عدد الأيام',
@@ -9411,9 +9413,9 @@ extension on TranslationsAr {
 			'finances.plan.fixed' => 'ثابت',
 			'finances.plan.toGive' => ({required Object amount}) => 'للعطاء: ${amount}',
 			'finances.plan.given' => 'أُعطي',
-			'finances.plan.carried' => ({required Object amount}) => 'منها ${amount} مُرحَّلة',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.carried' => ({required Object amount}) => 'منها ${amount} مُرحَّلة',
 			'finances.plan.toSave' => ({required Object amount}) => 'للادخار: ${amount}',
 			'finances.plan.saved' => 'ادُّخر',
 			'finances.plan.choosePercent' => 'اختر نسبة مئوية',
@@ -9925,9 +9927,9 @@ extension on TranslationsAr {
 			'games.flightShort' => 'مكافأة',
 			'games.offlineKeptShort' => 'محفوظ',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا دروس', one: 'درس واحد', two: 'درسان', few: '${n} دروس', many: '${n} درسًا', other: '${n} درس', ), 
-			'games.flightTitle' => 'آية في الطيران',
 			_ => null,
 		} ?? switch (path) {
+			'games.flightTitle' => 'آية في الطيران',
 			'games.flightText' => 'مكافأة: التقط كلمات الآية بالترتيب',
 			'games.flightHint' => 'المس فوق زوي أو تحتها لتطير، والتقط الكلمات بالترتيب.',
 			'games.flightWon' => 'حُفظت الآية!',

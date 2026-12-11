@@ -809,6 +809,7 @@
   "hymns": {
     "searchHint": "Numero, nimi tai sanat",
     "openNumber": "Siirry numeroon",
+    "backToTop": "Takaisin ylös",
     "tabs": {
       "all": "Kaikki",
       "favorites": "Suosikit",

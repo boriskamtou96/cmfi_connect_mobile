@@ -663,6 +663,7 @@ class _Translations$hymns$hu extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Szám, cím vagy szöveg';
 	@override String get openNumber => 'Ugrás egy számra';
+	@override String get backToTop => 'Vissza a tetejére';
 	@override late final _Translations$hymns$tabs$hu tabs = _Translations$hymns$tabs$hu._(_root);
 	@override String get chooseBook => 'Válaszd ki az énekeskönyvet';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
@@ -6931,6 +6932,7 @@ extension on TranslationsHu {
 			'admin.empty' => 'Még nincs admin.',
 			'hymns.searchHint' => 'Szám, cím vagy szöveg',
 			'hymns.openNumber' => 'Ugrás egy számra',
+			'hymns.backToTop' => 'Vissza a tetejére',
 			'hymns.tabs.all' => 'Mind',
 			'hymns.tabs.favorites' => 'Kedvencek',
 			'hymns.tabs.recent' => 'Legutóbbiak',
@@ -7309,9 +7311,9 @@ extension on TranslationsHu {
 			'premium.yearText' => 'Az éved története: a hűséged, az imaidőd, a kiemelkedő pillanataid, megtartásra és megosztásra.',
 			'premium.freeForAll' => 'A Biblia, az ima, a lelkigyakorlatok, a jelentés és az énekek mindenki számára ingyenesek maradnak.',
 			'premium.includes' => 'A Premiummal',
-			'premium.end.channel' => 'A Premium vége',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'A Premium vége',
 			'premium.end.weekTitle' => 'A Premiumod hamarosan lejár',
 			'premium.end.weekBody' => ({required Object date}) => 'Még 7 nap van hátra, eddig: ${date}. Hosszabbítsd meg, hogy megtartsd az évedet és a widgetedet.',
 			'premium.end.dayTitle' => 'A Premiumod holnap lejár',
@@ -7823,9 +7825,9 @@ extension on TranslationsHu {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Eltávolítod a(z) ${version} fordítást a telefonodról?',
 			'bible.removeDownloadText' => 'A már elolvasott fejezetek offline is elérhetők maradnak.',
 			'bible.offline' => 'Ez a fejezet még nincs a telefonodon. Kapcsolódj újra az internethez, vagy töltsd le ezt a Bibliát, hogy hálózat nélkül olvashasd.',
-			'bible.notInVersion' => 'Ez az igeszakasz nincs ebben a fordításban.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Ez az igeszakasz nincs ebben a fordításban.',
 			'bible.marks' => 'Verseim',
 			'bible.favorites' => 'Mentett',
 			'bible.highlights' => 'Kiemelt',
@@ -8337,9 +8339,9 @@ extension on TranslationsHu {
 			'biblePlan.reminder' => 'Napi emlékeztető',
 			'biblePlan.reminderAt' => 'Emlékeztető ideje',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} fejezet ${days} nap alatt, naponta kb. ${perDay}',
-			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} fejezet', other: '${n} fejezet', ), 
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} fejezet', other: '${n} fejezet', ), 
 			'biblePlan.inDays' => ({required Object days}) => '${days} alatt',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'naponta kb. ${perDay}',
 			'biblePlan.customDays' => 'Napok száma',
@@ -8851,9 +8853,9 @@ extension on TranslationsHu {
 			'finances.plan.fixed' => 'fix',
 			'finances.plan.toGive' => ({required Object amount}) => 'Adandó: ${amount}',
 			'finances.plan.given' => 'Megadva',
-			'finances.plan.carried' => ({required Object amount}) => 'ebből ${amount} áthozva',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.carried' => ({required Object amount}) => 'ebből ${amount} áthozva',
 			'finances.plan.toSave' => ({required Object amount}) => 'Félreteendő: ${amount}',
 			'finances.plan.saved' => 'Félretéve',
 			'finances.plan.choosePercent' => 'Válassz százalékot',
@@ -9365,9 +9367,9 @@ extension on TranslationsHu {
 			'games.offlineKept' => 'A kurzus a telefonodon van',
 			'games.offlineLoading' => 'Letöltés…',
 			'games.offlineUpdate' => 'Frissítés',
-			'games.offlineRemove' => 'Eltávolítás a telefonról',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineRemove' => 'Eltávolítás a telefonról',
 			'games.offlineDone' => 'A kurzus letöltve: hálózat nélkül is játszhatsz.',
 			'games.offlineBanner' => 'Offline: a leckéid elküldődnek, amint visszatér a hálózat.',
 			'games.flightShort' => 'Bónusz',

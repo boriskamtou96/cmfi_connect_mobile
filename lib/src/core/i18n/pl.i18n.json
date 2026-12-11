@@ -847,6 +847,7 @@
   "hymns": {
     "searchHint": "Numer, tytuł lub słowa",
     "openNumber": "Przejdź do numeru",
+    "backToTop": "Wróć na górę",
     "tabs": {
       "all": "Wszystkie",
       "favorites": "Ulubione",

@@ -663,6 +663,7 @@ class _Translations$hymns$hi extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'नंबर, शीर्षक या बोल';
 	@override String get openNumber => 'नंबर पर जाओ';
+	@override String get backToTop => 'ऊपर जाएँ';
 	@override late final _Translations$hymns$tabs$hi tabs = _Translations$hymns$tabs$hi._(_root);
 	@override String get chooseBook => 'भजन संग्रह चुनो';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
@@ -6915,6 +6916,7 @@ extension on TranslationsHi {
 			'admin.empty' => 'अभी तक कोई एडमिन नहीं है।',
 			'hymns.searchHint' => 'नंबर, शीर्षक या बोल',
 			'hymns.openNumber' => 'नंबर पर जाओ',
+			'hymns.backToTop' => 'ऊपर जाएँ',
 			'hymns.tabs.all' => 'सभी',
 			'hymns.tabs.favorites' => 'पसंदीदा',
 			'hymns.tabs.recent' => 'हाल के',
@@ -7293,9 +7295,9 @@ extension on TranslationsHi {
 			'premium.yearText' => 'आपके साल की कहानी: आपकी विश्वासयोग्यता, प्रार्थना का समय, खास पल — सहेजने और बाँटने के लिए।',
 			'premium.freeForAll' => 'बाइबल, प्रार्थना, रिट्रीट, रिपोर्ट और भजन सभी के लिए हमेशा मुफ़्त हैं।',
 			'premium.includes' => 'Premium के साथ',
-			'premium.end.channel' => 'Premium की समाप्ति',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Premium की समाप्ति',
 			'premium.end.weekTitle' => 'तुम्हारा Premium जल्द ख़त्म होगा',
 			'premium.end.weekBody' => ({required Object date}) => '7 दिन बाक़ी हैं, ${date} तक। अपना साल और विजेट बनाए रखने के लिए इसे आगे बढ़ाओ।',
 			'premium.end.dayTitle' => 'तुम्हारा Premium कल ख़त्म होगा',
@@ -7807,9 +7809,9 @@ extension on TranslationsHi {
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version} को फ़ोन से हटाएँ?',
 			'bible.removeDownloadText' => 'जो अध्याय आप पढ़ चुके हैं, वे बिना नेटवर्क के उपलब्ध रहेंगे।',
 			'bible.offline' => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है। फिर से ऑनलाइन आओ, या बिना नेटवर्क के पढ़ने के लिए यह बाइबल डाउनलोड करो।',
-			'bible.notInVersion' => 'यह अंश इस अनुवाद में नहीं है।',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'यह अंश इस अनुवाद में नहीं है।',
 			'bible.marks' => 'मेरे पद',
 			'bible.favorites' => 'सहेजे गए',
 			'bible.highlights' => 'हाइलाइट किए गए',
@@ -8321,9 +8323,9 @@ extension on TranslationsHi {
 			'biblePlan.reminder' => 'रोज़ का रिमाइंडर',
 			'biblePlan.reminderAt' => 'रिमाइंडर का समय',
 			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} दिनों में ${chapters} अध्याय, रोज़ लगभग ${perDay}',
-			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} अध्याय', other: '${n} अध्याय', ), 
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} अध्याय', other: '${n} अध्याय', ), 
 			'biblePlan.inDays' => ({required Object days}) => '${days} में',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'रोज़ लगभग ${perDay}',
 			'biblePlan.customDays' => 'दिनों की संख्या',
@@ -8835,9 +8837,9 @@ extension on TranslationsHi {
 			'finances.plan.fixed' => 'तय',
 			'finances.plan.toGive' => ({required Object amount}) => 'देना है: ${amount}',
 			'finances.plan.given' => 'दे दिया',
-			'finances.plan.carried' => ({required Object amount}) => 'जिसमें ${amount} पिछला बकाया',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.carried' => ({required Object amount}) => 'जिसमें ${amount} पिछला बकाया',
 			'finances.plan.toSave' => ({required Object amount}) => 'बचाना है: ${amount}',
 			'finances.plan.saved' => 'बचा लिया',
 			'finances.plan.choosePercent' => 'प्रतिशत चुनो',
@@ -9349,9 +9351,9 @@ extension on TranslationsHi {
 			'games.flightWon' => 'वचन याद हो गया!',
 			'games.flightLost' => 'ज़ोए के दिल ख़त्म हो गए',
 			'games.flightLostText' => 'कोई बात नहीं: वचन तुम्हारा इंतज़ार कर रहा है। फिर से कोशिश करो!',
-			'games.flightAgain' => 'फिर से',
 			_ => null,
 		} ?? switch (path) {
+			'games.flightAgain' => 'फिर से',
 			'games.flightNext' => 'दूसरा वचन',
 			'games.flightDone' => 'पूरा',
 			'games.journey.title' => 'कनान की विजय',

@@ -809,6 +809,7 @@
   "hymns": {
     "searchHint": "Nummer, titel of woorden",
     "openNumber": "Naar een nummer gaan",
+    "backToTop": "Terug naar boven",
     "tabs": {
       "all": "Alle",
       "favorites": "Favorieten",

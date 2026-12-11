@@ -809,6 +809,7 @@
   "hymns": {
     "searchHint": "Numéro, titre ou paroles",
     "openNumber": "Aller à un numéro",
+    "backToTop": "Revenir en haut",
     "tabs": {
       "all": "Tous",
       "favorites": "Favoris",

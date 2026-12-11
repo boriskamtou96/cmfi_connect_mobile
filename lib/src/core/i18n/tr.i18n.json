@@ -809,6 +809,7 @@
   "hymns": {
     "searchHint": "Numara, başlık ya da sözler",
     "openNumber": "Bir numaraya git",
+    "backToTop": "Başa dön",
     "tabs": {
       "all": "Tümü",
       "favorites": "Favoriler",

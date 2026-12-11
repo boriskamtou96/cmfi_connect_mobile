@@ -828,6 +828,7 @@
   "hymns": {
     "searchHint": "מספר, כותרת או מילים",
     "openNumber": "עבור למספר",
+    "backToTop": "חזרה למעלה",
     "tabs": {
       "all": "הכול",
       "favorites": "מועדפים",

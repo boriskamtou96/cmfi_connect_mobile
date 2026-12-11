@@ -147,11 +147,14 @@ class _Tabs extends HookConsumerWidget {
       return false;
     }
 
-    // the teaching heard and the stopwatch stay when the tabs go: they take
+    // what is heard and the stopwatch stay when the tabs go: they take
     // their place, above the home indicator
     final timing = ref.watch(reportTimerProvider.select((t) => t != null));
-    final listening = ref.watch(
-      playerNowProvider.select(ListeningBar.showsFor),
+    final tab = tabsRouter.current.name;
+    final listening = ListeningBar.showsFor(
+      ref,
+      tab,
+      ref.watch(playerNowProvider.select((now) => now.item)),
     );
     final floating = timing || listening;
     final bottomInset = MediaQuery.paddingOf(context).bottom;
@@ -175,10 +178,13 @@ class _Tabs extends HookConsumerWidget {
               ),
               child: bars,
             ),
-            // the teaching above the stopwatch, both above the tabs
-            child: const Column(
+            // what is heard above the stopwatch, both above the tabs
+            child: Column(
               mainAxisSize: MainAxisSize.min,
-              children: [ListeningBar(), TimerBanner()],
+              children: [
+                ListeningBar(tab: tab),
+                const TimerBanner(),
+              ],
             ),
           ),
           // slides down under the edge of the screen, its top last

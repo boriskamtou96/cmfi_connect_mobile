@@ -790,6 +790,7 @@
   "hymns": {
     "searchHint": "编号、标题或歌词",
     "openNumber": "按编号查找",
+    "backToTop": "返回顶部",
     "tabs": {
       "all": "全部",
       "favorites": "收藏",

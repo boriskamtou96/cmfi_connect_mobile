@@ -847,6 +847,7 @@
   "hymns": {
     "searchHint": "Номер, назва або слова",
     "openNumber": "Перейти до номера",
+    "backToTop": "Нагору",
     "tabs": {
       "all": "Усі",
       "favorites": "Обране",

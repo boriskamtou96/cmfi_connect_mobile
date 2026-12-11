@@ -673,6 +673,7 @@ class _Translations$hymns$he extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'מספר, כותרת או מילים';
 	@override String get openNumber => 'עבור למספר';
+	@override String get backToTop => 'חזרה למעלה';
 	@override late final _Translations$hymns$tabs$he tabs = _Translations$hymns$tabs$he._(_root);
 	@override String get chooseBook => 'בחר את השירון';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n,
@@ -7099,6 +7100,7 @@ extension on TranslationsHe {
 			'admin.empty' => 'עדיין אין מנהל.',
 			'hymns.searchHint' => 'מספר, כותרת או מילים',
 			'hymns.openNumber' => 'עבור למספר',
+			'hymns.backToTop' => 'חזרה למעלה',
 			'hymns.tabs.all' => 'הכול',
 			'hymns.tabs.favorites' => 'מועדפים',
 			'hymns.tabs.recent' => 'אחרונים',
@@ -7477,9 +7479,9 @@ extension on TranslationsHe {
 			'premium.yearText' => 'סיפור השנה שלך: הנאמנות שלך, זמן התפילה שלך, רגעי השיא שלך, לשמירה ולשיתוף.',
 			'premium.freeForAll' => 'המקרא, התפילה, הריטריטים, הדוח והשירים נשארים חינם לכולם.',
 			'premium.includes' => 'עם Premium',
-			'premium.end.channel' => 'סיום Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'סיום Premium',
 			'premium.end.weekTitle' => 'ה-Premium שלך מסתיים בקרוב',
 			'premium.end.weekBody' => ({required Object date}) => 'נותרו 7 ימים, עד ${date}. הארך אותו כדי לשמור על השנה ועל הווידג׳ט שלך.',
 			'premium.end.dayTitle' => 'ה-Premium שלך מסתיים מחר',
@@ -7991,9 +7993,9 @@ extension on TranslationsHe {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'להסיר את ${version} מהטלפון שלך?',
 			'bible.removeDownloadText' => 'הפרקים שכבר קראת נשארים זמינים במצב לא מקוון.',
 			'bible.offline' => 'הפרק הזה עדיין לא בטלפון שלך. התחבר שוב לרשת, או הורד את המקרא הזה כדי לקרוא אותו בלי רשת.',
-			'bible.notInVersion' => 'הקטע הזה אינו בתרגום הזה.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'הקטע הזה אינו בתרגום הזה.',
 			'bible.marks' => 'הפסוקים שלי',
 			'bible.favorites' => 'שמורים',
 			'bible.highlights' => 'מסומנים',
@@ -8505,9 +8507,9 @@ extension on TranslationsHe {
 			'biblePlan.reminder' => 'תזכורת יומית',
 			'biblePlan.reminderAt' => 'שעת התזכורת',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} פרקים ב-${days} ימים, בערך ${perDay} ביום',
-			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'פרק אחד', two: 'שני פרקים', other: '${n} פרקים', ), 
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'פרק אחד', two: 'שני פרקים', other: '${n} פרקים', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'ב-${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'בערך ${perDay} ביום',
 			'biblePlan.customDays' => 'מספר ימים',
@@ -9019,9 +9021,9 @@ extension on TranslationsHe {
 			'finances.plan.fixed' => 'קבוע',
 			'finances.plan.toGive' => ({required Object amount}) => 'לתת: ${amount}',
 			'finances.plan.given' => 'ניתן',
-			'finances.plan.carried' => ({required Object amount}) => 'מתוכם ${amount} הועברו',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.carried' => ({required Object amount}) => 'מתוכם ${amount} הועברו',
 			'finances.plan.toSave' => ({required Object amount}) => 'להפריש: ${amount}',
 			'finances.plan.saved' => 'הופרש',
 			'finances.plan.choosePercent' => 'בחר אחוז',
@@ -9533,9 +9535,9 @@ extension on TranslationsHe {
 			'games.offlineKept' => 'הקורס שמור בטלפון שלך',
 			'games.offlineLoading' => 'מוריד…',
 			'games.offlineUpdate' => 'עדכן',
-			'games.offlineRemove' => 'הסר מהטלפון',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineRemove' => 'הסר מהטלפון',
 			'games.offlineDone' => 'הקורס נשמר: אפשר לשחק בלי רשת.',
 			'games.offlineBanner' => 'לא מקוון: השיעורים שלך יישלחו ברגע שהרשת תחזור.',
 			'games.flightShort' => 'בונוס',

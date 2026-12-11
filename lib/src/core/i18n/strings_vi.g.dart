@@ -653,6 +653,7 @@ class _Translations$hymns$vi extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Số, tựa đề hoặc lời bài hát';
 	@override String get openNumber => 'Đến một số';
+	@override String get backToTop => 'Lên đầu trang';
 	@override late final _Translations$hymns$tabs$vi tabs = _Translations$hymns$tabs$vi._(_root);
 	@override String get chooseBook => 'Chọn sách thánh ca';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
@@ -6762,6 +6763,7 @@ extension on TranslationsVi {
 			'admin.empty' => 'Chưa có quản trị viên nào.',
 			'hymns.searchHint' => 'Số, tựa đề hoặc lời bài hát',
 			'hymns.openNumber' => 'Đến một số',
+			'hymns.backToTop' => 'Lên đầu trang',
 			'hymns.tabs.all' => 'Tất cả',
 			'hymns.tabs.favorites' => 'Yêu thích',
 			'hymns.tabs.recent' => 'Gần đây',
@@ -7140,9 +7142,9 @@ extension on TranslationsVi {
 			'premium.yearText' => 'Câu chuyện về năm của bạn: sự thành tín, thời gian cầu nguyện, những điểm nổi bật, để lưu giữ và chia sẻ.',
 			'premium.freeForAll' => 'Kinh Thánh, cầu nguyện, giờ tĩnh nguyện, báo cáo và thánh ca vẫn miễn phí cho mọi người.',
 			'premium.includes' => 'Với Premium',
-			'premium.end.channel' => 'Premium sắp hết hạn',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Premium sắp hết hạn',
 			'premium.end.weekTitle' => 'Premium của bạn sắp hết hạn',
 			'premium.end.weekBody' => ({required Object date}) => 'Còn 7 ngày, đến ${date}. Hãy gia hạn để giữ năm của bạn và tiện ích.',
 			'premium.end.dayTitle' => 'Premium của bạn hết hạn vào ngày mai',
@@ -7654,9 +7656,9 @@ extension on TranslationsVi {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Xóa ${version} khỏi điện thoại?',
 			'bible.removeDownloadText' => 'Những chương bạn đã đọc vẫn dùng được khi ngoại tuyến.',
 			'bible.offline' => 'Chương này chưa có trên điện thoại của bạn. Hãy kết nối lại mạng, hoặc tải bản Kinh Thánh này về để đọc khi không có mạng.',
-			'bible.notInVersion' => 'Đoạn này không có trong bản dịch này.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Đoạn này không có trong bản dịch này.',
 			'bible.marks' => 'Các câu của tôi',
 			'bible.favorites' => 'Đã lưu',
 			'bible.highlights' => 'Đã tô màu',
@@ -8168,9 +8170,9 @@ extension on TranslationsVi {
 			'biblePlan.reminder' => 'Nhắc nhở hằng ngày',
 			'biblePlan.reminderAt' => 'Giờ nhắc',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} chương trong ${days} ngày, khoảng ${perDay} mỗi ngày',
-			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} chương', ), 
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} chương', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'trong ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'khoảng ${perDay} mỗi ngày',
 			'biblePlan.customDays' => 'Số ngày',
@@ -8682,9 +8684,9 @@ extension on TranslationsVi {
 			'finances.plan.fixed' => 'cố định',
 			'finances.plan.toGive' => ({required Object amount}) => 'Cần dâng: ${amount}',
 			'finances.plan.given' => 'Đã dâng',
-			'finances.plan.carried' => ({required Object amount}) => 'trong đó ${amount} chuyển từ tháng trước',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.carried' => ({required Object amount}) => 'trong đó ${amount} chuyển từ tháng trước',
 			'finances.plan.toSave' => ({required Object amount}) => 'Cần để dành: ${amount}',
 			'finances.plan.saved' => 'Đã để dành',
 			'finances.plan.choosePercent' => 'Chọn một tỷ lệ phần trăm',
@@ -9196,9 +9198,9 @@ extension on TranslationsVi {
 			'games.offlineLoading' => 'Đang tải…',
 			'games.offlineUpdate' => 'Cập nhật',
 			'games.offlineRemove' => 'Xóa khỏi điện thoại',
-			'games.offlineDone' => 'Đã lưu khóa học: bạn có thể chơi khi không có mạng.',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineDone' => 'Đã lưu khóa học: bạn có thể chơi khi không có mạng.',
 			'games.offlineBanner' => 'Ngoại tuyến: các bài học của bạn sẽ được gửi ngay khi có mạng trở lại.',
 			'games.flightShort' => 'Thưởng',
 			'games.offlineKeptShort' => 'Đã lưu',

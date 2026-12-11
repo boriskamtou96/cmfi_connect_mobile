@@ -663,6 +663,7 @@ class _Translations$hymns$el extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Αριθμός, τίτλος ή λόγια';
 	@override String get openNumber => 'Μετάβαση σε αριθμό';
+	@override String get backToTop => 'Επιστροφή στην κορυφή';
 	@override late final _Translations$hymns$tabs$el tabs = _Translations$hymns$tabs$el._(_root);
 	@override String get chooseBook => 'Διάλεξε το βιβλίο ύμνων';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
@@ -6929,6 +6930,7 @@ extension on TranslationsEl {
 			'admin.empty' => 'Δεν υπάρχει ακόμη διαχειριστής.',
 			'hymns.searchHint' => 'Αριθμός, τίτλος ή λόγια',
 			'hymns.openNumber' => 'Μετάβαση σε αριθμό',
+			'hymns.backToTop' => 'Επιστροφή στην κορυφή',
 			'hymns.tabs.all' => 'Όλοι',
 			'hymns.tabs.favorites' => 'Αγαπημένοι',
 			'hymns.tabs.recent' => 'Πρόσφατοι',
@@ -7307,9 +7309,9 @@ extension on TranslationsEl {
 			'premium.yearText' => 'Η ιστορία της χρονιάς σου: η πιστότητά σου, ο χρόνος προσευχής σου, οι κορυφαίες στιγμές σου, για να τα κρατήσεις και να τα μοιραστείς.',
 			'premium.freeForAll' => 'Η Βίβλος, η προσευχή, οι αναχωρήσεις, η αναφορά και οι ύμνοι μένουν δωρεάν για όλους.',
 			'premium.includes' => 'Με το Premium',
-			'premium.end.channel' => 'Λήξη του Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Λήξη του Premium',
 			'premium.end.weekTitle' => 'Το Premium σου λήγει σύντομα',
 			'premium.end.weekBody' => ({required Object date}) => 'Απομένουν 7 ημέρες, έως τις ${date}. Παράτεινέ το για να κρατήσεις τη χρονιά σου και το widget σου.',
 			'premium.end.dayTitle' => 'Το Premium σου λήγει αύριο',
@@ -7821,9 +7823,9 @@ extension on TranslationsEl {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Αφαίρεση της μετάφρασης ${version} από το τηλέφωνό σου;',
 			'bible.removeDownloadText' => 'Τα κεφάλαια που έχεις ήδη διαβάσει μένουν διαθέσιμα εκτός σύνδεσης.',
 			'bible.offline' => 'Αυτό το κεφάλαιο δεν είναι ακόμη στο τηλέφωνό σου. Συνδέσου ξανά ή κατέβασε αυτή τη Βίβλο για να το διαβάσεις χωρίς δίκτυο.',
-			'bible.notInVersion' => 'Αυτό το χωρίο δεν υπάρχει σε αυτή τη μετάφραση.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Αυτό το χωρίο δεν υπάρχει σε αυτή τη μετάφραση.',
 			'bible.marks' => 'Οι στίχοι μου',
 			'bible.favorites' => 'Αποθηκευμένοι',
 			'bible.highlights' => 'Επισημασμένοι',
@@ -8335,9 +8337,9 @@ extension on TranslationsEl {
 			'biblePlan.reminder' => 'Ημερήσια υπενθύμιση',
 			'biblePlan.reminderAt' => 'Ώρα υπενθύμισης',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} κεφάλαια σε ${days} ημέρες, περίπου ${perDay} την ημέρα',
-			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} κεφάλαιο', other: '${n} κεφάλαια', ), 
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} κεφάλαιο', other: '${n} κεφάλαια', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'σε ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'περίπου ${perDay} την ημέρα',
 			'biblePlan.customDays' => 'Αριθμός ημερών',
@@ -8849,9 +8851,9 @@ extension on TranslationsEl {
 			'finances.plan.fixed' => 'σταθερό',
 			'finances.plan.toGive' => ({required Object amount}) => 'Προς απόδοση: ${amount}',
 			'finances.plan.given' => 'Δόθηκε',
-			'finances.plan.carried' => ({required Object amount}) => 'εκ των οποίων ${amount} μεταφέρθηκαν',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.carried' => ({required Object amount}) => 'εκ των οποίων ${amount} μεταφέρθηκαν',
 			'finances.plan.toSave' => ({required Object amount}) => 'Για την άκρη: ${amount}',
 			'finances.plan.saved' => 'Μπήκε στην άκρη',
 			'finances.plan.choosePercent' => 'Διάλεξε ένα ποσοστό',
@@ -9363,9 +9365,9 @@ extension on TranslationsEl {
 			'games.offlineUpdate' => 'Ενημέρωση',
 			'games.offlineRemove' => 'Αφαίρεση από το τηλέφωνο',
 			'games.offlineDone' => 'Η πορεία αποθηκεύτηκε: μπορείς να παίζεις χωρίς δίκτυο.',
-			'games.offlineBanner' => 'Εκτός σύνδεσης: τα μαθήματά σου θα σταλούν μόλις επανέλθει το δίκτυο.',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineBanner' => 'Εκτός σύνδεσης: τα μαθήματά σου θα σταλούν μόλις επανέλθει το δίκτυο.',
 			'games.flightShort' => 'Μπόνους',
 			'games.offlineKeptShort' => 'Αποθηκευμένη',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} μάθημα', other: '${n} μαθήματα', ), 

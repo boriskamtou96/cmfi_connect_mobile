@@ -663,6 +663,7 @@ class _Translations$hymns$fi extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Numero, nimi tai sanat';
 	@override String get openNumber => 'Siirry numeroon';
+	@override String get backToTop => 'Takaisin ylös';
 	@override late final _Translations$hymns$tabs$fi tabs = _Translations$hymns$tabs$fi._(_root);
 	@override String get chooseBook => 'Valitse virsikirja';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n,
@@ -6929,6 +6930,7 @@ extension on TranslationsFi {
 			'admin.empty' => 'Ei vielä ylläpitäjiä.',
 			'hymns.searchHint' => 'Numero, nimi tai sanat',
 			'hymns.openNumber' => 'Siirry numeroon',
+			'hymns.backToTop' => 'Takaisin ylös',
 			'hymns.tabs.all' => 'Kaikki',
 			'hymns.tabs.favorites' => 'Suosikit',
 			'hymns.tabs.recent' => 'Viimeisimmät',
@@ -7307,9 +7309,9 @@ extension on TranslationsFi {
 			'premium.yearText' => 'Vuotesi tarina: uskollisuutesi, rukousaikasi ja kohokohtasi, talteen ja jaettavaksi.',
 			'premium.freeForAll' => 'Raamattu, rukous, retriitit, raportti ja virret pysyvät ilmaisina kaikille.',
 			'premium.includes' => 'Premiumin mukana',
-			'premium.end.channel' => 'Premiumin päättyminen',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Premiumin päättyminen',
 			'premium.end.weekTitle' => 'Premiumisi päättyy pian',
 			'premium.end.weekBody' => ({required Object date}) => '7 päivää jäljellä, ${date} asti. Jatka sitä säilyttääksesi vuotesi ja widgetisi.',
 			'premium.end.dayTitle' => 'Premiumisi päättyy huomenna',
@@ -7821,9 +7823,9 @@ extension on TranslationsFi {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Poistetaanko ${version} puhelimestasi?',
 			'bible.removeDownloadText' => 'Jo lukemasi luvut pysyvät käytettävissä offline-tilassa.',
 			'bible.offline' => 'Tämä luku ei ole vielä puhelimessasi. Palaa verkkoon tai lataa tämä Raamattu lukeaksesi sen ilman verkkoyhteyttä.',
-			'bible.notInVersion' => 'Tätä kohtaa ei ole tässä käännöksessä.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Tätä kohtaa ei ole tässä käännöksessä.',
 			'bible.marks' => 'Jakeeni',
 			'bible.favorites' => 'Tallennetut',
 			'bible.highlights' => 'Korostetut',
@@ -8335,9 +8337,9 @@ extension on TranslationsFi {
 			'biblePlan.reminder' => 'Päivittäinen muistutus',
 			'biblePlan.reminderAt' => 'Muistutuksen aika',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} lukua ${days} päivässä, noin ${perDay} päivässä',
-			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} luku', other: '${n} lukua', ), 
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} luku', other: '${n} lukua', ), 
 			'biblePlan.inDays' => ({required Object days}) => '${days} aikana',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'noin ${perDay} päivässä',
 			'biblePlan.customDays' => 'Päivien määrä',
@@ -8849,9 +8851,9 @@ extension on TranslationsFi {
 			'finances.plan.fixed' => 'kiinteä',
 			'finances.plan.toGive' => ({required Object amount}) => 'Annettavaa: ${amount}',
 			'finances.plan.given' => 'Annettu',
-			'finances.plan.carried' => ({required Object amount}) => 'josta ${amount} siirretty',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.carried' => ({required Object amount}) => 'josta ${amount} siirretty',
 			'finances.plan.toSave' => ({required Object amount}) => 'Säästettävää: ${amount}',
 			'finances.plan.saved' => 'Pantu sivuun',
 			'finances.plan.choosePercent' => 'Valitse prosentti',
@@ -9363,9 +9365,9 @@ extension on TranslationsFi {
 			'games.offlineUpdate' => 'Päivitä',
 			'games.offlineRemove' => 'Poista puhelimesta',
 			'games.offlineDone' => 'Kurssi tallennettu: voit pelata ilman verkkoyhteyttä.',
-			'games.offlineBanner' => 'Offline: oppituntisi lähetetään heti kun verkkoyhteys palaa.',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineBanner' => 'Offline: oppituntisi lähetetään heti kun verkkoyhteys palaa.',
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Tallennettu',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} oppitunti', other: '${n} oppituntia', ), 

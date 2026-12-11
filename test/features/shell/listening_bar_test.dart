@@ -6,8 +6,8 @@ import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/core/services/audio_playback.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_audio.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_home.dart';
+import 'package:cmfi_connect/src/features/bible/application/bible_recordings.dart';
 import 'package:cmfi_connect/src/features/bible/application/reader_v2.dart';
-import 'package:cmfi_connect/src/features/bible/application/tresorsonore.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible_audio.dart';
 import 'package:cmfi_connect/src/features/bible/infrastructure/bible_audio_files.dart';
@@ -163,9 +163,9 @@ void main() {
   });
 
   group('the Bible heard', () {
-    late TresorsonoreManifest manifest;
+    late BibleRecordings manifest;
     setUpAll(() {
-      manifest = TresorsonoreManifest.parse(
+      manifest = BibleRecordings.parse(
         jsonDecode(File('assets/bible/tresorsonore.json').readAsStringSync())
             as Map<String, dynamic>,
       );
@@ -187,7 +187,7 @@ void main() {
           bibleReaderV2Provider.overrideWithBuild((ref, _) => true),
           bibleTabProvider.overrideWithBuild((ref, _) => page),
           bibleAudioFilesProvider.overrideWithValue(FakeBibleAudioFiles()),
-          tresorsonoreProvider.overrideWith((ref) async => manifest),
+          bibleRecordingsProvider.overrideWith((ref) async => manifest),
         ],
       );
       await app.container

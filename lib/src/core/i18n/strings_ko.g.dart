@@ -2504,6 +2504,7 @@ class _Translations$games$ko extends Translations$games$fr {
 	@override String flightHearts({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
 		other: '하트 ${n}개',
 	);
+	@override late final _Translations$games$exodus$ko exodus = _Translations$games$exodus$ko._(_root);
 }
 
 // Path: sheetImport
@@ -4962,6 +4963,202 @@ class _Translations$games$journey$ko extends Translations$games$journey$fr {
 	@override String kept({required Object total, required Object n}) => '${total}개 중 ${n}개';
 }
 
+// Path: games.exodus
+class _Translations$games$exodus$ko extends Translations$games$exodus$fr {
+	_Translations$games$exodus$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => '믿음';
+	@override String get supplies => '양식';
+	@override String get unity => '연합';
+	@override String gauge({required Object name, required Object total, required Object n}) => '${name}, ${total} 중 ${n}';
+	@override String get promiseTitle => '이 단계의 약속';
+	@override String get promiseKeep => '잘 간직해요. 꼭 필요할 거예요.';
+	@override String get next => '계속';
+	@override String get skipStory => '이야기 건너뛰기';
+	@override String get trialStart => '시험 시작';
+	@override String get trialPassed => '시험 성공!';
+	@override String get trialFair => '시험 통과';
+	@override String get trialFailed => '시험 실패';
+	@override String get trialSkipped => '이 시험은 건너뛰었어요.';
+	@override String get falterTitle => '백성이 흔들려요';
+	@override String get falterText => '약속을 외워서 백성을 다시 일으켜요.';
+	@override late final _Translations$games$exodus$fallen$ko fallen = _Translations$games$exodus$fallen$ko._(_root);
+	@override String get invoke => '약속 외우기';
+	@override String get invokeDone => '약속이 백성을 다시 일으켰어요!';
+	@override String get lostTitle => '백성이 낙심했어요';
+	@override String get lostText => '이 단계를 처음부터 다시 해요. 약속이 기다리고 있어요.';
+	@override String get retry => '단계 다시 시작';
+	@override String get engraveTitle => '약속 새기기';
+	@override String get engraveHint => '빠진 단어를 순서대로 눌러요.';
+	@override String get engraveFlawless => '실수 없이 새겼어요!';
+	@override String mistakes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
+		other: '실수 ${n}개',
+	);
+	@override String stars({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
+		other: '별 3개 중 ${n}개',
+	);
+	@override String seconds({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
+		other: '${n}초',
+	);
+	@override String get promises => '나의 약속';
+	@override String get promisesEmpty => '단계를 통과해서 첫 약속을 새겨 봐요.';
+	@override String get bricksHint => '화면을 눌러 벽돌 더미 바로 위에 벽돌을 떨어뜨려요.';
+	@override String get marchHint => '내 위나 아래를 눌러 줄을 바꿔요. 바위를 피하고 가족들을 모아요.';
+	@override String get springsHint => '수로를 눌러 돌리고, 샘물을 종려나무까지 끌어와요.';
+	@override List<String> get trials => [
+		'벽돌',
+		'불기둥',
+		'물 사이로',
+		'열두 샘',
+	];
+	@override List<List<String>> get story => [
+		[
+			'애굽에서 바로가 우리 민족을 노예로 삼았어요. 벽돌, 흙 반죽, 그리고 매질.',
+			'모세와 아론이 이스라엘을 보내 달라고 해요. 바로는 거절해요.',
+			'더 나빠졌어요. 짚은 주지 않으면서 벽돌은 전처럼 만들라고 해요.',
+		],
+		[
+			'열 가지 재앙이 애굽을 쳤어요. 오늘 밤이 마지막이에요.',
+			'가족마다 유월절 어린양을 먹어요. 손에 지팡이를 들고 떠날 채비를 한 채로요.',
+			'아침에 바로가 굴복해요. 이스라엘이 애굽을 떠나요.',
+		],
+		[
+			'바로는 이스라엘을 보낸 것을 후회해요. 그의 병거들이 뒤쫓아 와요.',
+			'앞에는 바다, 뒤에는 애굽 군대.',
+			'모세가 손을 내밀자, 밤새도록 동풍이 불어요.',
+		],
+		[
+			'수르 광야에서 사흘 동안 물을 찾지 못해요.',
+			'마라의 물은 써서 아무도 마실 수 없어요.',
+			'백성이 모세를 원망해요. “우리가 무엇을 마실까”',
+		],
+	];
+	@override List<List<String>> get questions => [
+		[
+			'감독이 소리쳐요. 벽돌이 모자라요. 어떻게 할래요?',
+			'이웃이 벽돌 수를 다 채우지 못했어요. 매를 맞게 생겼어요.',
+		],
+		[
+			'모세는 떠날 차림으로 유월절을 급히 먹으라고 했어요. 형제는 쓸데없는 일이라고 생각해요.',
+			'길에서 이방 사람들이 이스라엘과 함께 가겠다고 해요.',
+		],
+		[
+			'백성이 겁에 질렸어요. “애굽에 매장지가 없으므로 당신이 우리를 이끌어 내어 광야에서 죽게 하느냐” 나는요?',
+			'건너편에 도착했어요. 바닷물이 돌아와 병거들을 덮었어요.',
+		],
+		[
+			'목이 타는 듯 말라요. 어떻게 할래요?',
+			'엘림에는 샘 열둘과 종려나무 일흔 그루가 있어요. 진을 쳐요.',
+		],
+	];
+	@override List<List<List<String>>> get choices => [
+		[
+			[
+				'가족과 함께 하나님께 부르짖기',
+				'몰래 그루터기 모으기',
+				'모세와 아론 탓하기',
+			],
+			[
+				'내 벽돌을 조금 나눠 주기',
+				'하나님이 우리를 잊으셨다고 생각하기',
+				'아브라함에게 하신 약속을 일깨워 주기',
+			],
+		],
+		[
+			[
+				'하나님 말씀대로 정확히 하기',
+				'먼저 자루부터 채우기',
+				'이 지시를 비웃기',
+			],
+			[
+				'진 안으로 맞아들이기',
+				'길에서 먹을 양식을 주기',
+				'그들을 위해 기도하고 모세에게 데려가기',
+			],
+		],
+		[
+			[
+				'그들과 함께 모세에게 소리치기',
+				'잠잠히 여호와를 기다리기',
+				'가족을 진정시키고 곁에 두기',
+			],
+			[
+				'모세와 미리암과 함께 노래하기',
+				'애굽 군대가 물가에 남긴 것 줍기',
+				'벌써 남은 여정을 두려워하기',
+			],
+		],
+		[
+			[
+				'다른 사람들과 함께 원망하기',
+				'모세처럼 여호와께 부르짖기',
+				'내 가죽 부대는 혼자 갖기',
+			],
+			[
+				'가장 약한 사람부터 마시게 하기',
+				'치료하시는 여호와께 감사하기',
+				'물을 낭비하기: 충분하니까',
+			],
+		],
+	];
+	@override List<List<List<String>>> get outcomes => [
+		[
+			[
+				'밤늦게까지 기도해요. 쉬는 시간은 줄었지만 하나님이 들으세요.',
+				'내 몫은 채웠지만, 다들 자기만 생각해요.',
+				'이스라엘 자손의 기록원들처럼 모세를 탓해요. 백성이 갈라져요.',
+			],
+			[
+				'지쳤지만 이웃은 매를 면했어요. 백성이 서로 힘을 모아요.',
+				'낙심이 몰려와요. 그래도 하나님은 그분의 언약을 기억하세요.',
+				'모두 고개를 들어요. 하나님이 조상들에게 땅을 약속하셨어요.',
+			],
+		],
+		[
+			[
+				'가족이 하나님 명령대로 손에 지팡이를 들고 준비를 마쳤어요.',
+				'자루는 가득하지만, 내 짐이 하나님 말씀보다 앞섰어요.',
+				'나의 비웃음이 가족 안에 의심을 심었어요.',
+			],
+			[
+				'수많은 잡족이 이스라엘과 함께 올라가요. 진이 커져요.',
+				'그들은 배불리 먹었지만, 길은 멀고 내 양식은 줄어들어요.',
+				'모세가 그들을 맞아요. 조금 나누었더니 믿음이 자라요.',
+			],
+		],
+		[
+			[
+				'두려움에 지고 말았어요. 하나님이 이미 하신 일을 다 잊어요.',
+				'침착하게 있지만, 주변 몇몇은 순진하다고 생각해요.',
+				'가족이 곁에 꼭 붙어요. 함께 기다려요.',
+			],
+			[
+				'노래가 울려 퍼져요. “여호와는 나의 힘이요 노래시며”',
+				'다른 사람들이 하나님을 찬양하는 동안 자루를 채웠어요. 사람들이 나무라요.',
+				'바다가 갈라지는 걸 방금 봤는데, 벌써 의심하고 있어요.',
+			],
+		],
+		[
+			[
+				'원망이 커지고, 온 진이 모세를 거슬러 일어나요.',
+				'여호와께서 모세에게 한 나무를 보여 주셨어요. 물에 던지니 물이 달게 됐어요.',
+				'가죽 부대는 아직 가득하지만, 신뢰하는 마음은 닫혀 버렸어요.',
+			],
+			[
+				'노인과 아이들이 먼저 마셔요. 진에 평화가 돌아와요.',
+				'그분의 말씀이 떠올라요. “나는 너희를 치료하는 여호와임이니라”',
+				'오늘은 물이 넉넉하지만, 길에서 쓸 가죽 부대는 비었어요.',
+			],
+		],
+	];
+	@override String starCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
+		other: '별 ${n}개',
+	);
+}
+
 // Path: tour.spaces
 class _Translations$tour$spaces$ko extends Translations$tour$spaces$fr {
 	_Translations$tour$spaces$ko._(TranslationsKo root) : this._root = root, super.internal(root);
@@ -5646,6 +5843,18 @@ class _Translations$journey$steps$firstEncouragement$ko extends Translations$jou
 	// Translations
 	@override String get title => '격려자';
 	@override String get text => '제자에게 격려의 말을 보내세요.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$ko extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => '백성의 믿음이 바닥났어요.';
+	@override String get supplies => '식량이 다 떨어졌어요.';
+	@override String get unity => '백성이 흩어지고 있어요.';
 }
 
 // Path: tour.steps.homeDay
@@ -9258,6 +9467,113 @@ extension on TranslationsKo {
 			'games.journey.done' => ({required Object place}) => '${place}, 통과한 단계',
 			'games.journey.kept' => ({required Object total, required Object n}) => '${total}개 중 ${n}개',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '하트 ${n}개', ), 
+			'games.exodus.faith' => '믿음',
+			'games.exodus.supplies' => '양식',
+			'games.exodus.unity' => '연합',
+			'games.exodus.gauge' => ({required Object name, required Object total, required Object n}) => '${name}, ${total} 중 ${n}',
+			'games.exodus.promiseTitle' => '이 단계의 약속',
+			'games.exodus.promiseKeep' => '잘 간직해요. 꼭 필요할 거예요.',
+			'games.exodus.next' => '계속',
+			'games.exodus.skipStory' => '이야기 건너뛰기',
+			'games.exodus.trialStart' => '시험 시작',
+			'games.exodus.trialPassed' => '시험 성공!',
+			'games.exodus.trialFair' => '시험 통과',
+			'games.exodus.trialFailed' => '시험 실패',
+			'games.exodus.trialSkipped' => '이 시험은 건너뛰었어요.',
+			'games.exodus.falterTitle' => '백성이 흔들려요',
+			'games.exodus.falterText' => '약속을 외워서 백성을 다시 일으켜요.',
+			'games.exodus.fallen.faith' => '백성의 믿음이 바닥났어요.',
+			'games.exodus.fallen.supplies' => '식량이 다 떨어졌어요.',
+			'games.exodus.fallen.unity' => '백성이 흩어지고 있어요.',
+			'games.exodus.invoke' => '약속 외우기',
+			'games.exodus.invokeDone' => '약속이 백성을 다시 일으켰어요!',
+			'games.exodus.lostTitle' => '백성이 낙심했어요',
+			'games.exodus.lostText' => '이 단계를 처음부터 다시 해요. 약속이 기다리고 있어요.',
+			'games.exodus.retry' => '단계 다시 시작',
+			'games.exodus.engraveTitle' => '약속 새기기',
+			'games.exodus.engraveHint' => '빠진 단어를 순서대로 눌러요.',
+			'games.exodus.engraveFlawless' => '실수 없이 새겼어요!',
+			'games.exodus.mistakes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '실수 ${n}개', ), 
+			'games.exodus.stars' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '별 3개 중 ${n}개', ), 
+			'games.exodus.seconds' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}초', ), 
+			'games.exodus.promises' => '나의 약속',
+			'games.exodus.promisesEmpty' => '단계를 통과해서 첫 약속을 새겨 봐요.',
+			'games.exodus.bricksHint' => '화면을 눌러 벽돌 더미 바로 위에 벽돌을 떨어뜨려요.',
+			'games.exodus.marchHint' => '내 위나 아래를 눌러 줄을 바꿔요. 바위를 피하고 가족들을 모아요.',
+			'games.exodus.springsHint' => '수로를 눌러 돌리고, 샘물을 종려나무까지 끌어와요.',
+			'games.exodus.trials.0' => '벽돌',
+			'games.exodus.trials.1' => '불기둥',
+			'games.exodus.trials.2' => '물 사이로',
+			'games.exodus.trials.3' => '열두 샘',
+			'games.exodus.story.0.0' => '애굽에서 바로가 우리 민족을 노예로 삼았어요. 벽돌, 흙 반죽, 그리고 매질.',
+			'games.exodus.story.0.1' => '모세와 아론이 이스라엘을 보내 달라고 해요. 바로는 거절해요.',
+			'games.exodus.story.0.2' => '더 나빠졌어요. 짚은 주지 않으면서 벽돌은 전처럼 만들라고 해요.',
+			'games.exodus.story.1.0' => '열 가지 재앙이 애굽을 쳤어요. 오늘 밤이 마지막이에요.',
+			'games.exodus.story.1.1' => '가족마다 유월절 어린양을 먹어요. 손에 지팡이를 들고 떠날 채비를 한 채로요.',
+			'games.exodus.story.1.2' => '아침에 바로가 굴복해요. 이스라엘이 애굽을 떠나요.',
+			'games.exodus.story.2.0' => '바로는 이스라엘을 보낸 것을 후회해요. 그의 병거들이 뒤쫓아 와요.',
+			'games.exodus.story.2.1' => '앞에는 바다, 뒤에는 애굽 군대.',
+			'games.exodus.story.2.2' => '모세가 손을 내밀자, 밤새도록 동풍이 불어요.',
+			'games.exodus.story.3.0' => '수르 광야에서 사흘 동안 물을 찾지 못해요.',
+			'games.exodus.story.3.1' => '마라의 물은 써서 아무도 마실 수 없어요.',
+			'games.exodus.story.3.2' => '백성이 모세를 원망해요. “우리가 무엇을 마실까”',
+			'games.exodus.questions.0.0' => '감독이 소리쳐요. 벽돌이 모자라요. 어떻게 할래요?',
+			'games.exodus.questions.0.1' => '이웃이 벽돌 수를 다 채우지 못했어요. 매를 맞게 생겼어요.',
+			'games.exodus.questions.1.0' => '모세는 떠날 차림으로 유월절을 급히 먹으라고 했어요. 형제는 쓸데없는 일이라고 생각해요.',
+			'games.exodus.questions.1.1' => '길에서 이방 사람들이 이스라엘과 함께 가겠다고 해요.',
+			'games.exodus.questions.2.0' => '백성이 겁에 질렸어요. “애굽에 매장지가 없으므로 당신이 우리를 이끌어 내어 광야에서 죽게 하느냐” 나는요?',
+			'games.exodus.questions.2.1' => '건너편에 도착했어요. 바닷물이 돌아와 병거들을 덮었어요.',
+			'games.exodus.questions.3.0' => '목이 타는 듯 말라요. 어떻게 할래요?',
+			'games.exodus.questions.3.1' => '엘림에는 샘 열둘과 종려나무 일흔 그루가 있어요. 진을 쳐요.',
+			'games.exodus.choices.0.0.0' => '가족과 함께 하나님께 부르짖기',
+			'games.exodus.choices.0.0.1' => '몰래 그루터기 모으기',
+			'games.exodus.choices.0.0.2' => '모세와 아론 탓하기',
+			'games.exodus.choices.0.1.0' => '내 벽돌을 조금 나눠 주기',
+			'games.exodus.choices.0.1.1' => '하나님이 우리를 잊으셨다고 생각하기',
+			'games.exodus.choices.0.1.2' => '아브라함에게 하신 약속을 일깨워 주기',
+			'games.exodus.choices.1.0.0' => '하나님 말씀대로 정확히 하기',
+			'games.exodus.choices.1.0.1' => '먼저 자루부터 채우기',
+			'games.exodus.choices.1.0.2' => '이 지시를 비웃기',
+			'games.exodus.choices.1.1.0' => '진 안으로 맞아들이기',
+			'games.exodus.choices.1.1.1' => '길에서 먹을 양식을 주기',
+			'games.exodus.choices.1.1.2' => '그들을 위해 기도하고 모세에게 데려가기',
+			'games.exodus.choices.2.0.0' => '그들과 함께 모세에게 소리치기',
+			'games.exodus.choices.2.0.1' => '잠잠히 여호와를 기다리기',
+			'games.exodus.choices.2.0.2' => '가족을 진정시키고 곁에 두기',
+			'games.exodus.choices.2.1.0' => '모세와 미리암과 함께 노래하기',
+			'games.exodus.choices.2.1.1' => '애굽 군대가 물가에 남긴 것 줍기',
+			'games.exodus.choices.2.1.2' => '벌써 남은 여정을 두려워하기',
+			'games.exodus.choices.3.0.0' => '다른 사람들과 함께 원망하기',
+			'games.exodus.choices.3.0.1' => '모세처럼 여호와께 부르짖기',
+			'games.exodus.choices.3.0.2' => '내 가죽 부대는 혼자 갖기',
+			'games.exodus.choices.3.1.0' => '가장 약한 사람부터 마시게 하기',
+			'games.exodus.choices.3.1.1' => '치료하시는 여호와께 감사하기',
+			'games.exodus.choices.3.1.2' => '물을 낭비하기: 충분하니까',
+			'games.exodus.outcomes.0.0.0' => '밤늦게까지 기도해요. 쉬는 시간은 줄었지만 하나님이 들으세요.',
+			'games.exodus.outcomes.0.0.1' => '내 몫은 채웠지만, 다들 자기만 생각해요.',
+			'games.exodus.outcomes.0.0.2' => '이스라엘 자손의 기록원들처럼 모세를 탓해요. 백성이 갈라져요.',
+			'games.exodus.outcomes.0.1.0' => '지쳤지만 이웃은 매를 면했어요. 백성이 서로 힘을 모아요.',
+			'games.exodus.outcomes.0.1.1' => '낙심이 몰려와요. 그래도 하나님은 그분의 언약을 기억하세요.',
+			'games.exodus.outcomes.0.1.2' => '모두 고개를 들어요. 하나님이 조상들에게 땅을 약속하셨어요.',
+			'games.exodus.outcomes.1.0.0' => '가족이 하나님 명령대로 손에 지팡이를 들고 준비를 마쳤어요.',
+			'games.exodus.outcomes.1.0.1' => '자루는 가득하지만, 내 짐이 하나님 말씀보다 앞섰어요.',
+			'games.exodus.outcomes.1.0.2' => '나의 비웃음이 가족 안에 의심을 심었어요.',
+			'games.exodus.outcomes.1.1.0' => '수많은 잡족이 이스라엘과 함께 올라가요. 진이 커져요.',
+			'games.exodus.outcomes.1.1.1' => '그들은 배불리 먹었지만, 길은 멀고 내 양식은 줄어들어요.',
+			'games.exodus.outcomes.1.1.2' => '모세가 그들을 맞아요. 조금 나누었더니 믿음이 자라요.',
+			'games.exodus.outcomes.2.0.0' => '두려움에 지고 말았어요. 하나님이 이미 하신 일을 다 잊어요.',
+			'games.exodus.outcomes.2.0.1' => '침착하게 있지만, 주변 몇몇은 순진하다고 생각해요.',
+			'games.exodus.outcomes.2.0.2' => '가족이 곁에 꼭 붙어요. 함께 기다려요.',
+			'games.exodus.outcomes.2.1.0' => '노래가 울려 퍼져요. “여호와는 나의 힘이요 노래시며”',
+			'games.exodus.outcomes.2.1.1' => '다른 사람들이 하나님을 찬양하는 동안 자루를 채웠어요. 사람들이 나무라요.',
+			'games.exodus.outcomes.2.1.2' => '바다가 갈라지는 걸 방금 봤는데, 벌써 의심하고 있어요.',
+			'games.exodus.outcomes.3.0.0' => '원망이 커지고, 온 진이 모세를 거슬러 일어나요.',
+			'games.exodus.outcomes.3.0.1' => '여호와께서 모세에게 한 나무를 보여 주셨어요. 물에 던지니 물이 달게 됐어요.',
+			'games.exodus.outcomes.3.0.2' => '가죽 부대는 아직 가득하지만, 신뢰하는 마음은 닫혀 버렸어요.',
+			'games.exodus.outcomes.3.1.0' => '노인과 아이들이 먼저 마셔요. 진에 평화가 돌아와요.',
+			'games.exodus.outcomes.3.1.1' => '그분의 말씀이 떠올라요. “나는 너희를 치료하는 여호와임이니라”',
+			'games.exodus.outcomes.3.1.2' => '오늘은 물이 넉넉하지만, 길에서 쓸 가죽 부대는 비었어요.',
+			'games.exodus.starCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '별 ${n}개', ), 
 			'sheetImport.title' => 'Excel에서 가져오기',
 			'sheetImport.intro' => '지난 날들을 한꺼번에 채워요. Excel 파일에 하루를 한 줄씩 적어 주세요. 이미 보고서가 있는 날은 절대 덮어쓰지 않아요.',
 			'sheetImport.dateColumn' => '날짜',

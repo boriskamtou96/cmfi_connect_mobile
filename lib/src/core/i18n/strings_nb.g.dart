@@ -2612,6 +2612,7 @@ class _Translations$games$nb extends Translations$games$fr {
 		one: '${n} hjerte',
 		other: '${n} hjerter',
 	);
+	@override late final _Translations$games$exodus$nb exodus = _Translations$games$exodus$nb._(_root);
 }
 
 // Path: sheetImport
@@ -5117,6 +5118,206 @@ class _Translations$games$journey$nb extends Translations$games$journey$fr {
 	@override String kept({required Object n, required Object total}) => '${n} av ${total}';
 }
 
+// Path: games.exodus
+class _Translations$games$exodus$nb extends Translations$games$exodus$fr {
+	_Translations$games$exodus$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Tro';
+	@override String get supplies => 'Forråd';
+	@override String get unity => 'Enhet';
+	@override String gauge({required Object name, required Object n, required Object total}) => '${name}, ${n} av ${total}';
+	@override String get promiseTitle => 'Etappens løfte';
+	@override String get promiseKeep => 'Ta vare på det: du kommer til å trenge det.';
+	@override String get next => 'Fortsett';
+	@override String get skipStory => 'Hopp over fortellingen';
+	@override String get trialStart => 'Start prøvelsen';
+	@override String get trialPassed => 'Prøvelsen lyktes!';
+	@override String get trialFair => 'Prøvelsen klart';
+	@override String get trialFailed => 'Prøvelsen mislyktes';
+	@override String get trialSkipped => 'Prøvelsen er hoppet over for deg.';
+	@override String get falterTitle => 'Folket vakler';
+	@override String get falterText => 'Si fram løftet for å reise opp folket.';
+	@override late final _Translations$games$exodus$fallen$nb fallen = _Translations$games$exodus$fallen$nb._(_root);
+	@override String get invoke => 'Si fram løftet';
+	@override String get invokeDone => 'Løftet reiser opp folket!';
+	@override String get lostTitle => 'Folket har mistet motet';
+	@override String get lostText => 'Ta etappen fra begynnelsen: løftet venter på deg.';
+	@override String get retry => 'Start etappen på nytt';
+	@override String get engraveTitle => 'Gravér inn løftet';
+	@override String get engraveHint => 'Trykk på ordene som mangler, i riktig rekkefølge.';
+	@override String get engraveFlawless => 'Gravert inn uten feil!';
+	@override String mistakes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n,
+		one: '${n} feil',
+		other: '${n} feil',
+	);
+	@override String stars({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n,
+		one: '${n} stjerne av 3',
+		other: '${n} stjerner av 3',
+	);
+	@override String seconds({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n,
+		one: '${n} sekund',
+		other: '${n} sekunder',
+	);
+	@override String get promises => 'Mine løfter';
+	@override String get promisesEmpty => 'Fullfør en etappe for å gravere inn ditt første løfte.';
+	@override String get bricksHint => 'Trykk på skjermen for å slippe mursteinen rett over stabelen.';
+	@override String get marchHint => 'Trykk over eller under deg for å bytte rekke. Unngå steinene, samle familiene.';
+	@override String get springsHint => 'Trykk på kanalene for å snu dem, og led vannet fra kildene fram til palmene.';
+	@override List<String> get trials => [
+		'Mursteinene',
+		'Ildstøtten',
+		'Mellom vannene',
+		'De tolv kildene',
+	];
+	@override List<List<String>> get story => [
+		[
+			'I Egypt har farao gjort folket ditt til slaver: murstein, mørtel og slag.',
+			'Moses og Aron ber ham la Israel dra. Farao nekter.',
+			'Verre: han tar fra dem halmen, men krever like mange murstein som før.',
+		],
+		[
+			'Ti plager har rammet Egypt. Denne natten er den siste.',
+			'Hver familie spiser påskelammet, klar til å dra, med staven i hånden.',
+			'Om morgenen gir farao etter: Israel forlater Egypt.',
+		],
+		[
+			'Farao angrer på at han lot Israel dra: vognene hans forfølger dere.',
+			'Foran dere havet. Bak dere Egypts hær.',
+			'Moses rekker ut hånden, og en østavind blåser hele natten.',
+		],
+		[
+			'Tre dager i Sjur-ørkenen uten å finne vann.',
+			'I Mara er vannet bittert: ingen kan drikke det.',
+			'Folket murrer mot Moses: «Hva skal vi drikke?»',
+		],
+	];
+	@override List<List<String>> get questions => [
+		[
+			'Slavefogden roper: det mangler murstein. Hva gjør du?',
+			'Naboen din har ikke nådd antallet sitt. Han kommer til å bli slått.',
+		],
+		[
+			'Moses har sagt at dere skal spise påskemåltidet i hast, kledd for å dra. Broren din synes det er unødvendig.',
+			'På veien spør noen fremmede om å få dra sammen med Israel.',
+		],
+		[
+			'Folket får panikk: «Var det ikke graver nok i Egypt?» Og du?',
+			'Dere er på den andre bredden. Vannet har vendt tilbake over vognene.',
+		],
+		[
+			'Tørsten brenner i halsen din. Hva gjør du?',
+			'I Elim er det tolv kilder og sytti palmer. Leiren slår seg ned.',
+		],
+	];
+	@override List<List<List<String>>> get choices => [
+		[
+			[
+				'Rope til Gud sammen med dine',
+				'Sanke strå i all hemmelighet',
+				'Anklage Moses og Aron',
+			],
+			[
+				'Gi ham noen av mursteinene dine',
+				'Tenke at Gud har glemt dere',
+				'Minne ham om løftet til Abraham',
+			],
+		],
+		[
+			[
+				'Gjøre akkurat som Gud har sagt',
+				'Fylle sekkene deres først',
+				'Gjøre narr av påbudene',
+			],
+			[
+				'Ta imot dem i leiren',
+				'Gi dem nisten din',
+				'Be for dem og føre dem til Moses',
+			],
+		],
+		[
+			[
+				'Rope med dem mot Moses',
+				'Tie og vente på Herren',
+				'Roe ned familien din og holde den nær deg',
+			],
+			[
+				'Synge med Moses og Mirjam',
+				'Sanke det Egypt har etterlatt på bredden',
+				'Allerede frykte resten av reisen',
+			],
+		],
+		[
+			[
+				'Murre med de andre',
+				'Rope til Herren, slik Moses gjør',
+				'Beholde vannsekken din for deg selv',
+			],
+			[
+				'La de svakeste drikke først',
+				'Takke Herren som leger',
+				'Sløse med vannet: det er nok',
+			],
+		],
+	];
+	@override List<List<List<String>>> get outcomes => [
+		[
+			[
+				'Dere ber til langt på natt. Mindre hvile, men Gud hører.',
+				'Du når antallet ditt, men alle tenker bare på seg selv.',
+				'Som Israels oppsynsmenn går du løs på Moses. Folket splittes.',
+			],
+			[
+				'Du sliter deg ut, men naboen din blir spart. Folket holder sammen.',
+				'Motløsheten tar tak i deg. Likevel husker Gud sin pakt.',
+				'Dere løfter hodet: Gud har lovet fedrene deres et land.',
+			],
+		],
+		[
+			[
+				'Familien din er klar, med staven i hånden, slik Gud har befalt.',
+				'Sekkene er fulle, men tingene dine kom foran Guds ord.',
+				'Spotten din sår tvil i familien.',
+			],
+			[
+				'En stor flokk av alle slags folk drar opp med Israel. Leiren vokser.',
+				'De spiser seg mette, men veien er lang og forrådet ditt minker.',
+				'Moses tar imot dem. Du deler litt, og troen din vokser.',
+			],
+		],
+		[
+			[
+				'Frykten tar overhånd. Du glemmer alt Gud allerede har gjort.',
+				'Du holder deg rolig, men rundt deg synes noen at du er naiv.',
+				'De dine trykker seg inntil deg. Dere venter sammen.',
+			],
+			[
+				'Sangen stiger: «Herren er min styrke og min lovsang.»',
+				'Sekkene dine fylles mens de andre lovpriser Gud. Du får høre det.',
+				'Du har nettopp sett havet åpne seg, og allerede tviler du.',
+			],
+		],
+		[
+			[
+				'Murringen vokser, og leiren reiser seg mot Moses.',
+				'Herren viser Moses et trestykke: kastet i vannet gjør det vannet søtt.',
+				'Vannsekken din er fortsatt full, men tilliten din har lukket seg.',
+			],
+			[
+				'De gamle og barna drikker først. Leiren finner fred igjen.',
+				'Du husker ordet hans: «Jeg er Herren som leger deg.»',
+				'Vannet mangler ikke i dag, men vannsekkene til reisen er tomme.',
+			],
+		],
+	];
+	@override String starCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n,
+		one: '${n} stjerne',
+		other: '${n} stjerner',
+	);
+}
+
 // Path: tour.spaces
 class _Translations$tour$spaces$nb extends Translations$tour$spaces$fr {
 	_Translations$tour$spaces$nb._(TranslationsNb root) : this._root = root, super.internal(root);
@@ -5807,6 +6008,18 @@ class _Translations$journey$steps$firstEncouragement$nb extends Translations$jou
 	// Translations
 	@override String get title => 'Oppmuntrer';
 	@override String get text => 'Send et oppmuntrende ord til en disippel.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$nb extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Folkets tro holder på å ta slutt.';
+	@override String get supplies => 'Forsyningene er brukt opp.';
+	@override String get unity => 'Folket er splittet.';
 }
 
 // Path: tour.steps.homeDay
@@ -9412,6 +9625,113 @@ extension on TranslationsNb {
 			'games.journey.done' => ({required Object place}) => '${place}, etappe fullført',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} av ${total}',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} hjerte', other: '${n} hjerter', ), 
+			'games.exodus.faith' => 'Tro',
+			'games.exodus.supplies' => 'Forråd',
+			'games.exodus.unity' => 'Enhet',
+			'games.exodus.gauge' => ({required Object name, required Object n, required Object total}) => '${name}, ${n} av ${total}',
+			'games.exodus.promiseTitle' => 'Etappens løfte',
+			'games.exodus.promiseKeep' => 'Ta vare på det: du kommer til å trenge det.',
+			'games.exodus.next' => 'Fortsett',
+			'games.exodus.skipStory' => 'Hopp over fortellingen',
+			'games.exodus.trialStart' => 'Start prøvelsen',
+			'games.exodus.trialPassed' => 'Prøvelsen lyktes!',
+			'games.exodus.trialFair' => 'Prøvelsen klart',
+			'games.exodus.trialFailed' => 'Prøvelsen mislyktes',
+			'games.exodus.trialSkipped' => 'Prøvelsen er hoppet over for deg.',
+			'games.exodus.falterTitle' => 'Folket vakler',
+			'games.exodus.falterText' => 'Si fram løftet for å reise opp folket.',
+			'games.exodus.fallen.faith' => 'Folkets tro holder på å ta slutt.',
+			'games.exodus.fallen.supplies' => 'Forsyningene er brukt opp.',
+			'games.exodus.fallen.unity' => 'Folket er splittet.',
+			'games.exodus.invoke' => 'Si fram løftet',
+			'games.exodus.invokeDone' => 'Løftet reiser opp folket!',
+			'games.exodus.lostTitle' => 'Folket har mistet motet',
+			'games.exodus.lostText' => 'Ta etappen fra begynnelsen: løftet venter på deg.',
+			'games.exodus.retry' => 'Start etappen på nytt',
+			'games.exodus.engraveTitle' => 'Gravér inn løftet',
+			'games.exodus.engraveHint' => 'Trykk på ordene som mangler, i riktig rekkefølge.',
+			'games.exodus.engraveFlawless' => 'Gravert inn uten feil!',
+			'games.exodus.mistakes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} feil', other: '${n} feil', ), 
+			'games.exodus.stars' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} stjerne av 3', other: '${n} stjerner av 3', ), 
+			'games.exodus.seconds' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} sekund', other: '${n} sekunder', ), 
+			'games.exodus.promises' => 'Mine løfter',
+			'games.exodus.promisesEmpty' => 'Fullfør en etappe for å gravere inn ditt første løfte.',
+			'games.exodus.bricksHint' => 'Trykk på skjermen for å slippe mursteinen rett over stabelen.',
+			'games.exodus.marchHint' => 'Trykk over eller under deg for å bytte rekke. Unngå steinene, samle familiene.',
+			'games.exodus.springsHint' => 'Trykk på kanalene for å snu dem, og led vannet fra kildene fram til palmene.',
+			'games.exodus.trials.0' => 'Mursteinene',
+			'games.exodus.trials.1' => 'Ildstøtten',
+			'games.exodus.trials.2' => 'Mellom vannene',
+			'games.exodus.trials.3' => 'De tolv kildene',
+			'games.exodus.story.0.0' => 'I Egypt har farao gjort folket ditt til slaver: murstein, mørtel og slag.',
+			'games.exodus.story.0.1' => 'Moses og Aron ber ham la Israel dra. Farao nekter.',
+			'games.exodus.story.0.2' => 'Verre: han tar fra dem halmen, men krever like mange murstein som før.',
+			'games.exodus.story.1.0' => 'Ti plager har rammet Egypt. Denne natten er den siste.',
+			'games.exodus.story.1.1' => 'Hver familie spiser påskelammet, klar til å dra, med staven i hånden.',
+			'games.exodus.story.1.2' => 'Om morgenen gir farao etter: Israel forlater Egypt.',
+			'games.exodus.story.2.0' => 'Farao angrer på at han lot Israel dra: vognene hans forfølger dere.',
+			'games.exodus.story.2.1' => 'Foran dere havet. Bak dere Egypts hær.',
+			'games.exodus.story.2.2' => 'Moses rekker ut hånden, og en østavind blåser hele natten.',
+			'games.exodus.story.3.0' => 'Tre dager i Sjur-ørkenen uten å finne vann.',
+			'games.exodus.story.3.1' => 'I Mara er vannet bittert: ingen kan drikke det.',
+			'games.exodus.story.3.2' => 'Folket murrer mot Moses: «Hva skal vi drikke?»',
+			'games.exodus.questions.0.0' => 'Slavefogden roper: det mangler murstein. Hva gjør du?',
+			'games.exodus.questions.0.1' => 'Naboen din har ikke nådd antallet sitt. Han kommer til å bli slått.',
+			'games.exodus.questions.1.0' => 'Moses har sagt at dere skal spise påskemåltidet i hast, kledd for å dra. Broren din synes det er unødvendig.',
+			'games.exodus.questions.1.1' => 'På veien spør noen fremmede om å få dra sammen med Israel.',
+			'games.exodus.questions.2.0' => 'Folket får panikk: «Var det ikke graver nok i Egypt?» Og du?',
+			'games.exodus.questions.2.1' => 'Dere er på den andre bredden. Vannet har vendt tilbake over vognene.',
+			'games.exodus.questions.3.0' => 'Tørsten brenner i halsen din. Hva gjør du?',
+			'games.exodus.questions.3.1' => 'I Elim er det tolv kilder og sytti palmer. Leiren slår seg ned.',
+			'games.exodus.choices.0.0.0' => 'Rope til Gud sammen med dine',
+			'games.exodus.choices.0.0.1' => 'Sanke strå i all hemmelighet',
+			'games.exodus.choices.0.0.2' => 'Anklage Moses og Aron',
+			'games.exodus.choices.0.1.0' => 'Gi ham noen av mursteinene dine',
+			'games.exodus.choices.0.1.1' => 'Tenke at Gud har glemt dere',
+			'games.exodus.choices.0.1.2' => 'Minne ham om løftet til Abraham',
+			'games.exodus.choices.1.0.0' => 'Gjøre akkurat som Gud har sagt',
+			'games.exodus.choices.1.0.1' => 'Fylle sekkene deres først',
+			'games.exodus.choices.1.0.2' => 'Gjøre narr av påbudene',
+			'games.exodus.choices.1.1.0' => 'Ta imot dem i leiren',
+			'games.exodus.choices.1.1.1' => 'Gi dem nisten din',
+			'games.exodus.choices.1.1.2' => 'Be for dem og føre dem til Moses',
+			'games.exodus.choices.2.0.0' => 'Rope med dem mot Moses',
+			'games.exodus.choices.2.0.1' => 'Tie og vente på Herren',
+			'games.exodus.choices.2.0.2' => 'Roe ned familien din og holde den nær deg',
+			'games.exodus.choices.2.1.0' => 'Synge med Moses og Mirjam',
+			'games.exodus.choices.2.1.1' => 'Sanke det Egypt har etterlatt på bredden',
+			'games.exodus.choices.2.1.2' => 'Allerede frykte resten av reisen',
+			'games.exodus.choices.3.0.0' => 'Murre med de andre',
+			'games.exodus.choices.3.0.1' => 'Rope til Herren, slik Moses gjør',
+			'games.exodus.choices.3.0.2' => 'Beholde vannsekken din for deg selv',
+			'games.exodus.choices.3.1.0' => 'La de svakeste drikke først',
+			'games.exodus.choices.3.1.1' => 'Takke Herren som leger',
+			'games.exodus.choices.3.1.2' => 'Sløse med vannet: det er nok',
+			'games.exodus.outcomes.0.0.0' => 'Dere ber til langt på natt. Mindre hvile, men Gud hører.',
+			'games.exodus.outcomes.0.0.1' => 'Du når antallet ditt, men alle tenker bare på seg selv.',
+			'games.exodus.outcomes.0.0.2' => 'Som Israels oppsynsmenn går du løs på Moses. Folket splittes.',
+			'games.exodus.outcomes.0.1.0' => 'Du sliter deg ut, men naboen din blir spart. Folket holder sammen.',
+			'games.exodus.outcomes.0.1.1' => 'Motløsheten tar tak i deg. Likevel husker Gud sin pakt.',
+			'games.exodus.outcomes.0.1.2' => 'Dere løfter hodet: Gud har lovet fedrene deres et land.',
+			'games.exodus.outcomes.1.0.0' => 'Familien din er klar, med staven i hånden, slik Gud har befalt.',
+			'games.exodus.outcomes.1.0.1' => 'Sekkene er fulle, men tingene dine kom foran Guds ord.',
+			'games.exodus.outcomes.1.0.2' => 'Spotten din sår tvil i familien.',
+			'games.exodus.outcomes.1.1.0' => 'En stor flokk av alle slags folk drar opp med Israel. Leiren vokser.',
+			'games.exodus.outcomes.1.1.1' => 'De spiser seg mette, men veien er lang og forrådet ditt minker.',
+			'games.exodus.outcomes.1.1.2' => 'Moses tar imot dem. Du deler litt, og troen din vokser.',
+			'games.exodus.outcomes.2.0.0' => 'Frykten tar overhånd. Du glemmer alt Gud allerede har gjort.',
+			'games.exodus.outcomes.2.0.1' => 'Du holder deg rolig, men rundt deg synes noen at du er naiv.',
+			'games.exodus.outcomes.2.0.2' => 'De dine trykker seg inntil deg. Dere venter sammen.',
+			'games.exodus.outcomes.2.1.0' => 'Sangen stiger: «Herren er min styrke og min lovsang.»',
+			'games.exodus.outcomes.2.1.1' => 'Sekkene dine fylles mens de andre lovpriser Gud. Du får høre det.',
+			'games.exodus.outcomes.2.1.2' => 'Du har nettopp sett havet åpne seg, og allerede tviler du.',
+			'games.exodus.outcomes.3.0.0' => 'Murringen vokser, og leiren reiser seg mot Moses.',
+			'games.exodus.outcomes.3.0.1' => 'Herren viser Moses et trestykke: kastet i vannet gjør det vannet søtt.',
+			'games.exodus.outcomes.3.0.2' => 'Vannsekken din er fortsatt full, men tilliten din har lukket seg.',
+			'games.exodus.outcomes.3.1.0' => 'De gamle og barna drikker først. Leiren finner fred igjen.',
+			'games.exodus.outcomes.3.1.1' => 'Du husker ordet hans: «Jeg er Herren som leger deg.»',
+			'games.exodus.outcomes.3.1.2' => 'Vannet mangler ikke i dag, men vannsekkene til reisen er tomme.',
+			'games.exodus.starCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} stjerne', other: '${n} stjerner', ), 
 			'sheetImport.title' => 'Importer fra Excel',
 			'sheetImport.intro' => 'Fyll ut de tidligere dagene dine på én gang: en Excel-fil, én rad per dag. En dag som allerede har en rapport, blir aldri erstattet.',
 			'sheetImport.dateColumn' => 'Dato',

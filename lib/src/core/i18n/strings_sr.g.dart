@@ -2720,6 +2720,7 @@ class _Translations$games$sr extends Translations$games$fr {
 		few: '${n} срца',
 		other: '${n} срца',
 	);
+	@override late final _Translations$games$exodus$sr exodus = _Translations$games$exodus$sr._(_root);
 }
 
 // Path: sheetImport
@@ -5283,6 +5284,210 @@ class _Translations$games$journey$sr extends Translations$games$journey$fr {
 	@override String kept({required Object n, required Object total}) => '${n} од ${total}';
 }
 
+// Path: games.exodus
+class _Translations$games$exodus$sr extends Translations$games$exodus$fr {
+	_Translations$games$exodus$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Вера';
+	@override String get supplies => 'Храна';
+	@override String get unity => 'Јединство';
+	@override String gauge({required Object name, required Object n, required Object total}) => '${name}, ${n} од ${total}';
+	@override String get promiseTitle => 'Обећање етапе';
+	@override String get promiseKeep => 'Чувај га: требаће ти.';
+	@override String get next => 'Настави';
+	@override String get skipStory => 'Прескочи причу';
+	@override String get trialStart => 'Почни искушење';
+	@override String get trialPassed => 'Искушење успешно!';
+	@override String get trialFair => 'Искушење пређено';
+	@override String get trialFailed => 'Искушење неуспешно';
+	@override String get trialSkipped => 'Искушење је прескочено за тебе.';
+	@override String get falterTitle => 'Народ посрће';
+	@override String get falterText => 'Изговори обећање да подигнеш народ.';
+	@override late final _Translations$games$exodus$fallen$sr fallen = _Translations$games$exodus$fallen$sr._(_root);
+	@override String get invoke => 'Изговори обећање';
+	@override String get invokeDone => 'Обећање подиже народ!';
+	@override String get lostTitle => 'Народ је клонуо духом';
+	@override String get lostText => 'Почни етапу од почетка: обећање те чека.';
+	@override String get retry => 'Почни етапу поново';
+	@override String get engraveTitle => 'Уреж обећање';
+	@override String get engraveHint => 'Додирни речи које недостају, редом.';
+	@override String get engraveFlawless => 'Урезано без грешке!';
+	@override String mistakes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
+		one: '${n} грешка',
+		few: '${n} грешке',
+		other: '${n} грешака',
+	);
+	@override String stars({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
+		one: '${n} звездица од 3',
+		few: '${n} звездице од 3',
+		other: '${n} звездица од 3',
+	);
+	@override String seconds({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
+		one: '${n} секунда',
+		few: '${n} секунде',
+		other: '${n} секунди',
+	);
+	@override String get promises => 'Моја обећања';
+	@override String get promisesEmpty => 'Пређи етапу да урежеш своје прво обећање.';
+	@override String get bricksHint => 'Додирни екран да испустиш циглу тачно изнад гомиле.';
+	@override String get marchHint => 'Додирни изнад или испод себе да промениш колону. Избегавај стене, окупљај породице.';
+	@override String get springsHint => 'Додирни канале да их окренеш и доведи воду из извора до палми.';
+	@override List<String> get trials => [
+		'Цигле',
+		'Огњени стуб',
+		'Између вода',
+		'Дванаест извора',
+	];
+	@override List<List<String>> get story => [
+		[
+			'У Египту је фараон од твог народа начинио робове: цигле, малтер и батине.',
+			'Мојсије и Арон траже од њега да пусти Израиљ. Фараон одбија.',
+			'Још горе: одузима им сламу, а тражи исто толико цигала као пре.',
+		],
+		[
+			'Десет пошасти је погодило Египат. Ова ноћ је последња.',
+			'Свака породица једе пасхално јагње, спремна за пут, са штапом у руци.',
+			'Ујутру фараон попушта: Израиљ излази из Египта.',
+		],
+		[
+			'Фараон се каје што је пустио Израиљ: његова кола вас гоне.',
+			'Пред вама море. Иза вас египатска војска.',
+			'Мојсије пружа руку, и источни ветар дува целу ноћ.',
+		],
+		[
+			'Три дана у пустињи Сур, а воде нигде.',
+			'У Мери је вода горка: нико не може да је пије.',
+			'Народ виче на Мојсија: „Шта ћемо пити?“',
+		],
+	];
+	@override List<List<String>> get questions => [
+		[
+			'Надгледник виче: недостаје цигала. Шта радиш?',
+			'Твој комшија није испунио свој број цигала. Биће пребијен.',
+		],
+		[
+			'Мојсије је рекао да једете пасху на брзину, обучени за пут. Твој брат мисли да је то непотребно.',
+			'На путу странци траже да пођу са Израиљем.',
+		],
+		[
+			'Народ је у паници: „Зар не беше гробова у Египту?“ А ти?',
+			'На другој сте обали. Воде су се вратиле на кола.',
+		],
+		[
+			'Жеђ ти пече грло. Шта радиш?',
+			'У Елиму има дванаест извора и седамдесет палми. Табор се смешта.',
+		],
+	];
+	@override List<List<List<String>>> get choices => [
+		[
+			[
+				'Вапити Богу са својима',
+				'Кришом скупљати стрњику',
+				'Оптужити Мојсија и Арона',
+			],
+			[
+				'Дати му део својих цигала',
+				'Помислити да вас је Бог заборавио',
+				'Подсетити га на обећање дато Авраму',
+			],
+		],
+		[
+			[
+				'Учинити тачно како је Бог рекао',
+				'Прво напунити вреће',
+				'Ругати се тим упутствима',
+			],
+			[
+				'Примити их у табор',
+				'Дати им своју храну за пут',
+				'Молити се за њих и одвести их Мојсију',
+			],
+		],
+		[
+			[
+				'Викати с њима на Мојсија',
+				'Ћутати и чекати Господа',
+				'Смирити породицу и држати је уз себе',
+			],
+			[
+				'Певати с Мојсијем и Мирјам',
+				'Скупљати оно што је Египат оставио на обали',
+				'Већ се плашити наставка пута',
+			],
+		],
+		[
+			[
+				'Викати с осталима',
+				'Вапити Господу, као Мојсије',
+				'Задржати мешину за себе',
+			],
+			[
+				'Прво напојити најслабије',
+				'Захвалити Господу који лечи',
+				'Расипати воду: има је довољно',
+			],
+		],
+	];
+	@override List<List<List<String>>> get outcomes => [
+		[
+			[
+				'Молите се до касно у ноћ. Мање одмора, али Бог чује.',
+				'Испуњаваш свој број, али свако мисли само на себе.',
+				'Као надзорници Израиљеви, нападаш Мојсија. Народ се дели.',
+			],
+			[
+				'Исцрпљујеш се, али комшија је поштеђен. Народ се држи заједно.',
+				'Обузима те малодушност. Ипак, Бог се сећа свог завета.',
+				'Подижете главу: Бог је обећао земљу вашим оцима.',
+			],
+		],
+		[
+			[
+				'Твоја породица је спремна, са штапом у руци, како је Бог заповедио.',
+				'Вреће су пуне, али твоје ствари су биле пре Божје речи.',
+				'Твоје ругање сеје сумњу у породици.',
+			],
+			[
+				'Мноштво разног народа полази са Израиљем. Табор расте.',
+				'Једу до ситости, али пут је дуг и твоје залихе се топе.',
+				'Мојсије их прима. Делиш мало, и твоја вера расте.',
+			],
+		],
+		[
+			[
+				'Страх надвладава. Заборављаш све што је Бог већ учинио.',
+				'Чуваш мир, али неки око тебе твоју веру сматрају наивном.',
+				'Твоји се привијају уз тебе. Чекате заједно.',
+			],
+			[
+				'Песма се диже: „Господ је сила моја и песма моја.“',
+				'Твоје вреће се пуне док други славе Бога. Пребацују ти то.',
+				'Море се управо отворило пред твојим очима, а ти већ сумњаш.',
+			],
+		],
+		[
+			[
+				'Викање расте и табор се диже против Мојсија.',
+				'Господ показује Мојсију дрво: бачено у воду, чини је слатком.',
+				'Твоја мешина је још пуна, али твоје поверење се затворило.',
+			],
+			[
+				'Старци и деца пију први. Табор поново налази мир.',
+				'Сећаш се његове речи: „Ја сам Господ, који те лечим.“',
+				'Данас воде не недостаје, али мешине за пут су празне.',
+			],
+		],
+	];
+	@override String starCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
+		one: '${n} звезда',
+		few: '${n} звезде',
+		other: '${n} звезда',
+	);
+}
+
 // Path: tour.spaces
 class _Translations$tour$spaces$sr extends Translations$tour$spaces$fr {
 	_Translations$tour$spaces$sr._(TranslationsSr root) : this._root = root, super.internal(root);
@@ -5979,6 +6184,18 @@ class _Translations$journey$steps$firstEncouragement$sr extends Translations$jou
 	// Translations
 	@override String get title => 'Охрабритељ';
 	@override String get text => 'Пошаљи реч охрабрења једном ученику.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$sr extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Вера народа је на измаку.';
+	@override String get supplies => 'Залихе су потрошене.';
+	@override String get unity => 'Народ се дели.';
 }
 
 // Path: tour.steps.homeDay
@@ -9588,6 +9805,113 @@ extension on TranslationsSr {
 			'games.journey.done' => ({required Object place}) => '${place}, етапа пређена',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} од ${total}',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} срце', few: '${n} срца', other: '${n} срца', ), 
+			'games.exodus.faith' => 'Вера',
+			'games.exodus.supplies' => 'Храна',
+			'games.exodus.unity' => 'Јединство',
+			'games.exodus.gauge' => ({required Object name, required Object n, required Object total}) => '${name}, ${n} од ${total}',
+			'games.exodus.promiseTitle' => 'Обећање етапе',
+			'games.exodus.promiseKeep' => 'Чувај га: требаће ти.',
+			'games.exodus.next' => 'Настави',
+			'games.exodus.skipStory' => 'Прескочи причу',
+			'games.exodus.trialStart' => 'Почни искушење',
+			'games.exodus.trialPassed' => 'Искушење успешно!',
+			'games.exodus.trialFair' => 'Искушење пређено',
+			'games.exodus.trialFailed' => 'Искушење неуспешно',
+			'games.exodus.trialSkipped' => 'Искушење је прескочено за тебе.',
+			'games.exodus.falterTitle' => 'Народ посрће',
+			'games.exodus.falterText' => 'Изговори обећање да подигнеш народ.',
+			'games.exodus.fallen.faith' => 'Вера народа је на измаку.',
+			'games.exodus.fallen.supplies' => 'Залихе су потрошене.',
+			'games.exodus.fallen.unity' => 'Народ се дели.',
+			'games.exodus.invoke' => 'Изговори обећање',
+			'games.exodus.invokeDone' => 'Обећање подиже народ!',
+			'games.exodus.lostTitle' => 'Народ је клонуо духом',
+			'games.exodus.lostText' => 'Почни етапу од почетка: обећање те чека.',
+			'games.exodus.retry' => 'Почни етапу поново',
+			'games.exodus.engraveTitle' => 'Уреж обећање',
+			'games.exodus.engraveHint' => 'Додирни речи које недостају, редом.',
+			'games.exodus.engraveFlawless' => 'Урезано без грешке!',
+			'games.exodus.mistakes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} грешка', few: '${n} грешке', other: '${n} грешака', ), 
+			'games.exodus.stars' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} звездица од 3', few: '${n} звездице од 3', other: '${n} звездица од 3', ), 
+			'games.exodus.seconds' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} секунда', few: '${n} секунде', other: '${n} секунди', ), 
+			'games.exodus.promises' => 'Моја обећања',
+			'games.exodus.promisesEmpty' => 'Пређи етапу да урежеш своје прво обећање.',
+			'games.exodus.bricksHint' => 'Додирни екран да испустиш циглу тачно изнад гомиле.',
+			'games.exodus.marchHint' => 'Додирни изнад или испод себе да промениш колону. Избегавај стене, окупљај породице.',
+			'games.exodus.springsHint' => 'Додирни канале да их окренеш и доведи воду из извора до палми.',
+			'games.exodus.trials.0' => 'Цигле',
+			'games.exodus.trials.1' => 'Огњени стуб',
+			'games.exodus.trials.2' => 'Између вода',
+			'games.exodus.trials.3' => 'Дванаест извора',
+			'games.exodus.story.0.0' => 'У Египту је фараон од твог народа начинио робове: цигле, малтер и батине.',
+			'games.exodus.story.0.1' => 'Мојсије и Арон траже од њега да пусти Израиљ. Фараон одбија.',
+			'games.exodus.story.0.2' => 'Још горе: одузима им сламу, а тражи исто толико цигала као пре.',
+			'games.exodus.story.1.0' => 'Десет пошасти је погодило Египат. Ова ноћ је последња.',
+			'games.exodus.story.1.1' => 'Свака породица једе пасхално јагње, спремна за пут, са штапом у руци.',
+			'games.exodus.story.1.2' => 'Ујутру фараон попушта: Израиљ излази из Египта.',
+			'games.exodus.story.2.0' => 'Фараон се каје што је пустио Израиљ: његова кола вас гоне.',
+			'games.exodus.story.2.1' => 'Пред вама море. Иза вас египатска војска.',
+			'games.exodus.story.2.2' => 'Мојсије пружа руку, и источни ветар дува целу ноћ.',
+			'games.exodus.story.3.0' => 'Три дана у пустињи Сур, а воде нигде.',
+			'games.exodus.story.3.1' => 'У Мери је вода горка: нико не може да је пије.',
+			'games.exodus.story.3.2' => 'Народ виче на Мојсија: „Шта ћемо пити?“',
+			'games.exodus.questions.0.0' => 'Надгледник виче: недостаје цигала. Шта радиш?',
+			'games.exodus.questions.0.1' => 'Твој комшија није испунио свој број цигала. Биће пребијен.',
+			'games.exodus.questions.1.0' => 'Мојсије је рекао да једете пасху на брзину, обучени за пут. Твој брат мисли да је то непотребно.',
+			'games.exodus.questions.1.1' => 'На путу странци траже да пођу са Израиљем.',
+			'games.exodus.questions.2.0' => 'Народ је у паници: „Зар не беше гробова у Египту?“ А ти?',
+			'games.exodus.questions.2.1' => 'На другој сте обали. Воде су се вратиле на кола.',
+			'games.exodus.questions.3.0' => 'Жеђ ти пече грло. Шта радиш?',
+			'games.exodus.questions.3.1' => 'У Елиму има дванаест извора и седамдесет палми. Табор се смешта.',
+			'games.exodus.choices.0.0.0' => 'Вапити Богу са својима',
+			'games.exodus.choices.0.0.1' => 'Кришом скупљати стрњику',
+			'games.exodus.choices.0.0.2' => 'Оптужити Мојсија и Арона',
+			'games.exodus.choices.0.1.0' => 'Дати му део својих цигала',
+			'games.exodus.choices.0.1.1' => 'Помислити да вас је Бог заборавио',
+			'games.exodus.choices.0.1.2' => 'Подсетити га на обећање дато Авраму',
+			'games.exodus.choices.1.0.0' => 'Учинити тачно како је Бог рекао',
+			'games.exodus.choices.1.0.1' => 'Прво напунити вреће',
+			'games.exodus.choices.1.0.2' => 'Ругати се тим упутствима',
+			'games.exodus.choices.1.1.0' => 'Примити их у табор',
+			'games.exodus.choices.1.1.1' => 'Дати им своју храну за пут',
+			'games.exodus.choices.1.1.2' => 'Молити се за њих и одвести их Мојсију',
+			'games.exodus.choices.2.0.0' => 'Викати с њима на Мојсија',
+			'games.exodus.choices.2.0.1' => 'Ћутати и чекати Господа',
+			'games.exodus.choices.2.0.2' => 'Смирити породицу и држати је уз себе',
+			'games.exodus.choices.2.1.0' => 'Певати с Мојсијем и Мирјам',
+			'games.exodus.choices.2.1.1' => 'Скупљати оно што је Египат оставио на обали',
+			'games.exodus.choices.2.1.2' => 'Већ се плашити наставка пута',
+			'games.exodus.choices.3.0.0' => 'Викати с осталима',
+			'games.exodus.choices.3.0.1' => 'Вапити Господу, као Мојсије',
+			'games.exodus.choices.3.0.2' => 'Задржати мешину за себе',
+			'games.exodus.choices.3.1.0' => 'Прво напојити најслабије',
+			'games.exodus.choices.3.1.1' => 'Захвалити Господу који лечи',
+			'games.exodus.choices.3.1.2' => 'Расипати воду: има је довољно',
+			'games.exodus.outcomes.0.0.0' => 'Молите се до касно у ноћ. Мање одмора, али Бог чује.',
+			'games.exodus.outcomes.0.0.1' => 'Испуњаваш свој број, али свако мисли само на себе.',
+			'games.exodus.outcomes.0.0.2' => 'Као надзорници Израиљеви, нападаш Мојсија. Народ се дели.',
+			'games.exodus.outcomes.0.1.0' => 'Исцрпљујеш се, али комшија је поштеђен. Народ се држи заједно.',
+			'games.exodus.outcomes.0.1.1' => 'Обузима те малодушност. Ипак, Бог се сећа свог завета.',
+			'games.exodus.outcomes.0.1.2' => 'Подижете главу: Бог је обећао земљу вашим оцима.',
+			'games.exodus.outcomes.1.0.0' => 'Твоја породица је спремна, са штапом у руци, како је Бог заповедио.',
+			'games.exodus.outcomes.1.0.1' => 'Вреће су пуне, али твоје ствари су биле пре Божје речи.',
+			'games.exodus.outcomes.1.0.2' => 'Твоје ругање сеје сумњу у породици.',
+			'games.exodus.outcomes.1.1.0' => 'Мноштво разног народа полази са Израиљем. Табор расте.',
+			'games.exodus.outcomes.1.1.1' => 'Једу до ситости, али пут је дуг и твоје залихе се топе.',
+			'games.exodus.outcomes.1.1.2' => 'Мојсије их прима. Делиш мало, и твоја вера расте.',
+			'games.exodus.outcomes.2.0.0' => 'Страх надвладава. Заборављаш све што је Бог већ учинио.',
+			'games.exodus.outcomes.2.0.1' => 'Чуваш мир, али неки око тебе твоју веру сматрају наивном.',
+			'games.exodus.outcomes.2.0.2' => 'Твоји се привијају уз тебе. Чекате заједно.',
+			'games.exodus.outcomes.2.1.0' => 'Песма се диже: „Господ је сила моја и песма моја.“',
+			'games.exodus.outcomes.2.1.1' => 'Твоје вреће се пуне док други славе Бога. Пребацују ти то.',
+			'games.exodus.outcomes.2.1.2' => 'Море се управо отворило пред твојим очима, а ти већ сумњаш.',
+			'games.exodus.outcomes.3.0.0' => 'Викање расте и табор се диже против Мојсија.',
+			'games.exodus.outcomes.3.0.1' => 'Господ показује Мојсију дрво: бачено у воду, чини је слатком.',
+			'games.exodus.outcomes.3.0.2' => 'Твоја мешина је још пуна, али твоје поверење се затворило.',
+			'games.exodus.outcomes.3.1.0' => 'Старци и деца пију први. Табор поново налази мир.',
+			'games.exodus.outcomes.3.1.1' => 'Сећаш се његове речи: „Ја сам Господ, који те лечим.“',
+			'games.exodus.outcomes.3.1.2' => 'Данас воде не недостаје, али мешине за пут су празне.',
+			'games.exodus.starCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} звезда', few: '${n} звезде', other: '${n} звезда', ), 
 			'sheetImport.title' => 'Увоз из Excel-а',
 			'sheetImport.intro' => 'Попуни своје прошле дане одједном: Excel датотека, један ред по дану. Дан који већ има извештај никада се не мења.',
 			'sheetImport.dateColumn' => 'Датум',

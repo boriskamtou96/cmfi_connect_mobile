@@ -4082,6 +4082,203 @@
     "flightHearts(plural, param=n)": {
       "one": "{n} heart",
       "other": "{n} hearts"
+    },
+    "exodus": {
+      "faith": "Faith",
+      "supplies": "Food",
+      "unity": "Unity",
+      "gauge": "{name}, {n} of {total}",
+      "promiseTitle": "This stage’s promise",
+      "promiseKeep": "Keep it: you’ll need it.",
+      "next": "Continue",
+      "skipStory": "Skip the story",
+      "trialStart": "Start the trial",
+      "trialPassed": "Trial won!",
+      "trialFair": "Trial passed",
+      "trialFailed": "Trial failed",
+      "trialSkipped": "The trial was skipped for you.",
+      "falterTitle": "The people falter",
+      "falterText": "Recite the promise to lift the people up.",
+      "fallen": {
+        "faith": "The people's faith has run out.",
+        "supplies": "The supplies have run out.",
+        "unity": "The people are falling apart."
+      },
+      "invoke": "Recite the promise",
+      "invokeDone": "The promise lifts the people up!",
+      "lostTitle": "The people lost heart",
+      "lostText": "Start the stage over: the promise is waiting for you.",
+      "retry": "Restart the stage",
+      "engraveTitle": "Engrave the promise",
+      "engraveHint": "Tap the missing words, in order.",
+      "engraveFlawless": "Engraved without a mistake!",
+      "mistakes(plural, param=n)": {
+        "one": "{n} mistake",
+        "other": "{n} mistakes"
+      },
+      "stars(plural, param=n)": {
+        "one": "{n} star out of 3",
+        "other": "{n} stars out of 3"
+      },
+      "seconds(plural, param=n)": {
+        "one": "{n} second",
+        "other": "{n} seconds"
+      },
+      "promises": "My promises",
+      "promisesEmpty": "Clear a stage to engrave your first promise.",
+      "bricksHint": "Tap the screen to drop the brick right above the stack.",
+      "marchHint": "Tap above or below you to change lanes. Avoid the rocks, gather the families.",
+      "springsHint": "Tap the channels to turn them and bring the water from the springs to the palm trees.",
+      "trials": [
+        "The bricks",
+        "The pillar of fire",
+        "Between the waters",
+        "The twelve springs"
+      ],
+      "story": [
+        [
+          "In Egypt, Pharaoh has made your people slaves: bricks, mortar and beatings.",
+          "Moses and Aaron ask him to let Israel go. Pharaoh refuses.",
+          "Worse: he takes away the straw, yet demands as many bricks as before."
+        ],
+        [
+          "Ten plagues have struck Egypt. Tonight is the last.",
+          "Each family eats the Passover lamb, ready to leave, staff in hand.",
+          "In the morning, Pharaoh gives in: Israel leaves Egypt."
+        ],
+        [
+          "Pharaoh regrets letting Israel go: his chariots are chasing you.",
+          "Ahead of you, the sea. Behind you, Egypt’s army.",
+          "Moses stretches out his hand, and an east wind blows all night."
+        ],
+        [
+          "Three days in the wilderness of Shur, and no water to be found.",
+          "At Marah, the water is bitter: no one can drink it.",
+          "The people grumble against Moses: “What are we to drink?”"
+        ]
+      ],
+      "questions": [
+        [
+          "The taskmaster shouts: bricks are missing. What do you do?",
+          "Your neighbor hasn’t made his count of bricks. He’s going to be beaten."
+        ],
+        [
+          "Moses said to eat the Passover in haste, dressed to leave. Your brother thinks it’s pointless.",
+          "On the road, foreigners ask to leave with Israel."
+        ],
+        [
+          "The people panic: “Was it because there were no graves in Egypt that you brought us into the wilderness to die?” And you?",
+          "You’re on the other shore. The waters have come back over the chariots."
+        ],
+        [
+          "Thirst burns your throat. What do you do?",
+          "At Elim, there are twelve springs and seventy palm trees. The camp settles in."
+        ]
+      ],
+      "choices": [
+        [
+          [
+            "Cry out to God with your family",
+            "Gather stubble in secret",
+            "Blame Moses and Aaron"
+          ],
+          [
+            "Give him some of your bricks",
+            "Tell yourself God has forgotten you",
+            "Remind him of the promise made to Abraham"
+          ]
+        ],
+        [
+          [
+            "Do exactly what God said",
+            "Fill your bags first",
+            "Mock these instructions"
+          ],
+          [
+            "Welcome them into the camp",
+            "Give them your food for the road",
+            "Pray for them and lead them to Moses"
+          ]
+        ],
+        [
+          [
+            "Cry out with them against Moses",
+            "Keep quiet and wait for the LORD",
+            "Calm your family and keep them close"
+          ],
+          [
+            "Sing with Moses and Miriam",
+            "Pick up what Egypt left on the shore",
+            "Already fear the rest of the journey"
+          ]
+        ],
+        [
+          [
+            "Grumble with the others",
+            "Cry out to the LORD, like Moses",
+            "Keep your waterskin to yourself"
+          ],
+          [
+            "Let the weakest drink first",
+            "Thank the LORD who heals",
+            "Waste the water: there’s plenty"
+          ]
+        ]
+      ],
+      "outcomes": [
+        [
+          [
+            "You pray late into the night. Less rest, but God hears.",
+            "You make your count, but everyone thinks only of themselves now.",
+            "Like the leaders of Israel, you turn on Moses. The people are divided."
+          ],
+          [
+            "You wear yourself out, but your neighbor is spared. The people stick together.",
+            "Discouragement creeps in. Yet God remembers his covenant.",
+            "You lift your heads: God promised your fathers a land."
+          ]
+        ],
+        [
+          [
+            "Your family is ready, staff in hand, as God commanded.",
+            "The bags are full, but your things came before God’s word.",
+            "Your mockery sows doubt in the family."
+          ],
+          [
+            "A mixed crowd goes up with Israel. The camp grows.",
+            "They eat their fill, but the road is long and your supplies are melting away.",
+            "Moses receives them. You share a little, and your faith grows."
+          ]
+        ],
+        [
+          [
+            "Fear takes over. You forget everything God has already done.",
+            "You stay calm, but some around you think you’re naive.",
+            "Your family huddles close to you. You wait together."
+          ],
+          [
+            "The song rises: “The LORD is my strength and my song.”",
+            "Your bags fill up while the others praise God. People hold it against you.",
+            "You just saw the sea open, and already you doubt."
+          ]
+        ],
+        [
+          [
+            "The grumbling swells and the camp rises up against Moses.",
+            "The LORD shows Moses a piece of wood: thrown into the water, it makes it sweet.",
+            "Your waterskin is still full, but your trust has closed up."
+          ],
+          [
+            "The elders and the children drink first. Peace returns to the camp.",
+            "You remember his word: “I am the LORD who heals you.”",
+            "There’s no lack of water today, but the waterskins for the road are empty."
+          ]
+        ]
+      ],
+      "starCount(plural, param=n)": {
+        "one": "{n} star",
+        "other": "{n} stars"
+      }
     }
   },
   "sheetImport": {

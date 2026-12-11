@@ -2517,6 +2517,7 @@ class Translations$games$zh extends Translations$games$fr {
 	@override String flightHearts({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '${n} 颗心',
 	);
+	@override late final Translations$games$exodus$zh exodus = Translations$games$exodus$zh.internal(_root);
 }
 
 // Path: sheetImport
@@ -4969,6 +4970,202 @@ class Translations$games$journey$zh extends Translations$games$journey$fr {
 	@override String kept({required Object n, required Object total}) => '${n} / ${total}';
 }
 
+// Path: games.exodus
+class Translations$games$exodus$zh extends Translations$games$exodus$fr {
+	Translations$games$exodus$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => '信心';
+	@override String get supplies => '粮食';
+	@override String get unity => '团结';
+	@override String gauge({required Object name, required Object n, required Object total}) => '${name}，${n}/${total}';
+	@override String get promiseTitle => '这一站的应许';
+	@override String get promiseKeep => '记住它：你会用得着。';
+	@override String get next => '继续';
+	@override String get skipStory => '跳过故事';
+	@override String get trialStart => '开始考验';
+	@override String get trialPassed => '考验成功！';
+	@override String get trialFair => '考验通过';
+	@override String get trialFailed => '考验失败';
+	@override String get trialSkipped => '这次考验已为你跳过。';
+	@override String get falterTitle => '百姓动摇了';
+	@override String get falterText => '背出应许，让百姓重新站起来。';
+	@override late final Translations$games$exodus$fallen$zh fallen = Translations$games$exodus$fallen$zh.internal(_root);
+	@override String get invoke => '背出应许';
+	@override String get invokeDone => '应许让百姓重新站起来了！';
+	@override String get lostTitle => '百姓灰心了';
+	@override String get lostText => '从头再走这一站：应许在等着你。';
+	@override String get retry => '重新开始这一站';
+	@override String get engraveTitle => '刻下应许';
+	@override String get engraveHint => '按顺序点出缺少的词。';
+	@override String get engraveFlawless => '一字不差地刻好了！';
+	@override String mistakes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '${n} 处错误',
+	);
+	@override String stars({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '${n}/3 颗星',
+	);
+	@override String seconds({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '${n} 秒',
+	);
+	@override String get promises => '我的应许';
+	@override String get promisesEmpty => '走完一站，刻下你的第一个应许。';
+	@override String get bricksHint => '点击屏幕，让砖块正好落在砖堆上方。';
+	@override String get marchHint => '点击你的上方或下方来换行。避开岩石，把各家聚集起来。';
+	@override String get springsHint => '点击水渠来转动它们，把泉水引到棕树那里。';
+	@override List<String> get trials => [
+		'砖块',
+		'火柱',
+		'海中的路',
+		'十二股水泉',
+	];
+	@override List<List<String>> get story => [
+		[
+			'在埃及，法老使你的同胞作奴隶：砖头、灰泥和鞭打。',
+			'摩西和亚伦求他让以色列人走。法老不肯。',
+			'更糟的是：他不再给草，却要砖的数目和从前一样。',
+		],
+		[
+			'十样灾殃已经击打了埃及。今夜是最后一夜。',
+			'每家都吃逾越节的羊羔，准备启程，手中拿杖。',
+			'到了早晨，法老让步了：以色列人离开埃及。',
+		],
+		[
+			'法老后悔让以色列人走了：他的车辆追赶你们。',
+			'前面是海，后面是埃及的军队。',
+			'摩西伸手，东风刮了一整夜。',
+		],
+		[
+			'在书珥的旷野走了三天，找不到水。',
+			'到了玛拉，水是苦的，谁也不能喝。',
+			'百姓向摩西发怨言：“我们喝什么呢？”',
+		],
+	];
+	@override List<List<String>> get questions => [
+		[
+			'督工大喊：砖不够数。你怎么办？',
+			'你的邻居没做够砖的数目，他要挨打了。',
+		],
+		[
+			'摩西说要穿好出门的衣服，赶紧吃逾越节的羊羔。你的兄弟觉得没必要。',
+			'路上，一些外族人请求跟以色列人一起走。',
+		],
+		[
+			'百姓惊慌失措：“难道在埃及没有坟地，你把我们带来死在旷野吗？”你呢？',
+			'你们到了对岸。海水已经回流，淹没了车辆。',
+		],
+		[
+			'你渴得喉咙像火烧。你怎么办？',
+			'以琳有十二股水泉、七十棵棕树。众人在那里安营。',
+		],
+	];
+	@override List<List<List<String>>> get choices => [
+		[
+			[
+				'和家人一起向神呼求',
+				'偷偷去捡碎秸',
+				'指责摩西和亚伦',
+			],
+			[
+				'把你的砖分给他一些',
+				'心想神已经忘了你们',
+				'提醒他神对亚伯拉罕的应许',
+			],
+		],
+		[
+			[
+				'完全照神的吩咐去做',
+				'先把你们的口袋装满',
+				'嘲笑这些吩咐',
+			],
+			[
+				'接他们进营',
+				'把你路上的干粮给他们',
+				'为他们祷告，带他们去见摩西',
+			],
+		],
+		[
+			[
+				'跟他们一起向摩西喊叫',
+				'安静等候耶和华',
+				'安抚家人，让他们待在你身边',
+			],
+			[
+				'和摩西、米利暗一同歌唱',
+				'捡拾埃及人留在岸上的东西',
+				'已经开始害怕接下来的路',
+			],
+		],
+		[
+			[
+				'跟别人一起发怨言',
+				'像摩西一样向耶和华呼求',
+				'把你的皮袋留给自己',
+			],
+			[
+				'先让最软弱的人喝',
+				'感谢医治人的耶和华',
+				'随意浪费水：反正够用',
+			],
+		],
+	];
+	@override List<List<List<String>>> get outcomes => [
+		[
+			[
+				'你们祷告到深夜。休息少了，但神垂听。',
+				'你交够了数，可是人人只顾自己。',
+				'你像以色列的官长一样怪罪摩西。百姓分裂了。',
+			],
+			[
+				'你累坏了，但邻居免了一顿打。百姓彼此扶持。',
+				'你心灰意冷。然而，神记念他的约。',
+				'你们抬起头来：神曾应许把地赐给你们的祖先。',
+			],
+		],
+		[
+			[
+				'你家已准备好，手中拿杖，正如神所吩咐的。',
+				'口袋装满了，可你把自己的东西放在神的话之前。',
+				'你的嘲笑在家里撒下了怀疑。',
+			],
+			[
+				'许多闲杂人跟以色列人一同上去。营地扩大了。',
+				'他们吃饱了，但路途遥远，你的存粮越来越少。',
+				'摩西接待了他们。你分出一点，你的信心增长了。',
+			],
+		],
+		[
+			[
+				'恐惧占了上风。你忘了神已经做过的一切。',
+				'你保持平静，可身边有人觉得你太天真。',
+				'家人紧靠着你。你们一起等候。',
+			],
+			[
+				'歌声响起：“耶和华是我的力量，是我的诗歌。”',
+				'别人在赞美神，你却在装满口袋。大家都责备你。',
+				'你刚看见海分开，却已经在怀疑。',
+			],
+		],
+		[
+			[
+				'怨言越来越多，全营都起来反对摩西。',
+				'耶和华指示摩西一棵树，丢在水里，水就变甜了。',
+				'你的皮袋还是满的，但你的心已不再信靠。',
+			],
+			[
+				'老人和孩子先喝。营中重得平安。',
+				'你想起他的话：“我耶和华是医治你的。”',
+				'今天不缺水，但路上用的皮袋全空了。',
+			],
+		],
+	];
+	@override String starCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '${n} 颗星',
+	);
+}
+
 // Path: tour.spaces
 class Translations$tour$spaces$zh extends Translations$tour$spaces$fr {
 	Translations$tour$spaces$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
@@ -5653,6 +5850,18 @@ class Translations$journey$steps$firstEncouragement$zh extends Translations$jour
 	// Translations
 	@override String get title => '鼓励者';
 	@override String get text => '给门徒发送一句鼓励的话。';
+}
+
+// Path: games.exodus.fallen
+class Translations$games$exodus$fallen$zh extends Translations$games$exodus$fallen$fr {
+	Translations$games$exodus$fallen$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => '百姓的信心快耗尽了。';
+	@override String get supplies => '粮食吃完了。';
+	@override String get unity => '百姓四分五裂。';
 }
 
 // Path: tour.steps.homeDay
@@ -9258,6 +9467,113 @@ extension on TranslationsZh {
 			'games.journey.done' => ({required Object place}) => '${place}，已过关',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} / ${total}',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 颗心', ), 
+			'games.exodus.faith' => '信心',
+			'games.exodus.supplies' => '粮食',
+			'games.exodus.unity' => '团结',
+			'games.exodus.gauge' => ({required Object name, required Object n, required Object total}) => '${name}，${n}/${total}',
+			'games.exodus.promiseTitle' => '这一站的应许',
+			'games.exodus.promiseKeep' => '记住它：你会用得着。',
+			'games.exodus.next' => '继续',
+			'games.exodus.skipStory' => '跳过故事',
+			'games.exodus.trialStart' => '开始考验',
+			'games.exodus.trialPassed' => '考验成功！',
+			'games.exodus.trialFair' => '考验通过',
+			'games.exodus.trialFailed' => '考验失败',
+			'games.exodus.trialSkipped' => '这次考验已为你跳过。',
+			'games.exodus.falterTitle' => '百姓动摇了',
+			'games.exodus.falterText' => '背出应许，让百姓重新站起来。',
+			'games.exodus.fallen.faith' => '百姓的信心快耗尽了。',
+			'games.exodus.fallen.supplies' => '粮食吃完了。',
+			'games.exodus.fallen.unity' => '百姓四分五裂。',
+			'games.exodus.invoke' => '背出应许',
+			'games.exodus.invokeDone' => '应许让百姓重新站起来了！',
+			'games.exodus.lostTitle' => '百姓灰心了',
+			'games.exodus.lostText' => '从头再走这一站：应许在等着你。',
+			'games.exodus.retry' => '重新开始这一站',
+			'games.exodus.engraveTitle' => '刻下应许',
+			'games.exodus.engraveHint' => '按顺序点出缺少的词。',
+			'games.exodus.engraveFlawless' => '一字不差地刻好了！',
+			'games.exodus.mistakes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 处错误', ), 
+			'games.exodus.stars' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n}/3 颗星', ), 
+			'games.exodus.seconds' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 秒', ), 
+			'games.exodus.promises' => '我的应许',
+			'games.exodus.promisesEmpty' => '走完一站，刻下你的第一个应许。',
+			'games.exodus.bricksHint' => '点击屏幕，让砖块正好落在砖堆上方。',
+			'games.exodus.marchHint' => '点击你的上方或下方来换行。避开岩石，把各家聚集起来。',
+			'games.exodus.springsHint' => '点击水渠来转动它们，把泉水引到棕树那里。',
+			'games.exodus.trials.0' => '砖块',
+			'games.exodus.trials.1' => '火柱',
+			'games.exodus.trials.2' => '海中的路',
+			'games.exodus.trials.3' => '十二股水泉',
+			'games.exodus.story.0.0' => '在埃及，法老使你的同胞作奴隶：砖头、灰泥和鞭打。',
+			'games.exodus.story.0.1' => '摩西和亚伦求他让以色列人走。法老不肯。',
+			'games.exodus.story.0.2' => '更糟的是：他不再给草，却要砖的数目和从前一样。',
+			'games.exodus.story.1.0' => '十样灾殃已经击打了埃及。今夜是最后一夜。',
+			'games.exodus.story.1.1' => '每家都吃逾越节的羊羔，准备启程，手中拿杖。',
+			'games.exodus.story.1.2' => '到了早晨，法老让步了：以色列人离开埃及。',
+			'games.exodus.story.2.0' => '法老后悔让以色列人走了：他的车辆追赶你们。',
+			'games.exodus.story.2.1' => '前面是海，后面是埃及的军队。',
+			'games.exodus.story.2.2' => '摩西伸手，东风刮了一整夜。',
+			'games.exodus.story.3.0' => '在书珥的旷野走了三天，找不到水。',
+			'games.exodus.story.3.1' => '到了玛拉，水是苦的，谁也不能喝。',
+			'games.exodus.story.3.2' => '百姓向摩西发怨言：“我们喝什么呢？”',
+			'games.exodus.questions.0.0' => '督工大喊：砖不够数。你怎么办？',
+			'games.exodus.questions.0.1' => '你的邻居没做够砖的数目，他要挨打了。',
+			'games.exodus.questions.1.0' => '摩西说要穿好出门的衣服，赶紧吃逾越节的羊羔。你的兄弟觉得没必要。',
+			'games.exodus.questions.1.1' => '路上，一些外族人请求跟以色列人一起走。',
+			'games.exodus.questions.2.0' => '百姓惊慌失措：“难道在埃及没有坟地，你把我们带来死在旷野吗？”你呢？',
+			'games.exodus.questions.2.1' => '你们到了对岸。海水已经回流，淹没了车辆。',
+			'games.exodus.questions.3.0' => '你渴得喉咙像火烧。你怎么办？',
+			'games.exodus.questions.3.1' => '以琳有十二股水泉、七十棵棕树。众人在那里安营。',
+			'games.exodus.choices.0.0.0' => '和家人一起向神呼求',
+			'games.exodus.choices.0.0.1' => '偷偷去捡碎秸',
+			'games.exodus.choices.0.0.2' => '指责摩西和亚伦',
+			'games.exodus.choices.0.1.0' => '把你的砖分给他一些',
+			'games.exodus.choices.0.1.1' => '心想神已经忘了你们',
+			'games.exodus.choices.0.1.2' => '提醒他神对亚伯拉罕的应许',
+			'games.exodus.choices.1.0.0' => '完全照神的吩咐去做',
+			'games.exodus.choices.1.0.1' => '先把你们的口袋装满',
+			'games.exodus.choices.1.0.2' => '嘲笑这些吩咐',
+			'games.exodus.choices.1.1.0' => '接他们进营',
+			'games.exodus.choices.1.1.1' => '把你路上的干粮给他们',
+			'games.exodus.choices.1.1.2' => '为他们祷告，带他们去见摩西',
+			'games.exodus.choices.2.0.0' => '跟他们一起向摩西喊叫',
+			'games.exodus.choices.2.0.1' => '安静等候耶和华',
+			'games.exodus.choices.2.0.2' => '安抚家人，让他们待在你身边',
+			'games.exodus.choices.2.1.0' => '和摩西、米利暗一同歌唱',
+			'games.exodus.choices.2.1.1' => '捡拾埃及人留在岸上的东西',
+			'games.exodus.choices.2.1.2' => '已经开始害怕接下来的路',
+			'games.exodus.choices.3.0.0' => '跟别人一起发怨言',
+			'games.exodus.choices.3.0.1' => '像摩西一样向耶和华呼求',
+			'games.exodus.choices.3.0.2' => '把你的皮袋留给自己',
+			'games.exodus.choices.3.1.0' => '先让最软弱的人喝',
+			'games.exodus.choices.3.1.1' => '感谢医治人的耶和华',
+			'games.exodus.choices.3.1.2' => '随意浪费水：反正够用',
+			'games.exodus.outcomes.0.0.0' => '你们祷告到深夜。休息少了，但神垂听。',
+			'games.exodus.outcomes.0.0.1' => '你交够了数，可是人人只顾自己。',
+			'games.exodus.outcomes.0.0.2' => '你像以色列的官长一样怪罪摩西。百姓分裂了。',
+			'games.exodus.outcomes.0.1.0' => '你累坏了，但邻居免了一顿打。百姓彼此扶持。',
+			'games.exodus.outcomes.0.1.1' => '你心灰意冷。然而，神记念他的约。',
+			'games.exodus.outcomes.0.1.2' => '你们抬起头来：神曾应许把地赐给你们的祖先。',
+			'games.exodus.outcomes.1.0.0' => '你家已准备好，手中拿杖，正如神所吩咐的。',
+			'games.exodus.outcomes.1.0.1' => '口袋装满了，可你把自己的东西放在神的话之前。',
+			'games.exodus.outcomes.1.0.2' => '你的嘲笑在家里撒下了怀疑。',
+			'games.exodus.outcomes.1.1.0' => '许多闲杂人跟以色列人一同上去。营地扩大了。',
+			'games.exodus.outcomes.1.1.1' => '他们吃饱了，但路途遥远，你的存粮越来越少。',
+			'games.exodus.outcomes.1.1.2' => '摩西接待了他们。你分出一点，你的信心增长了。',
+			'games.exodus.outcomes.2.0.0' => '恐惧占了上风。你忘了神已经做过的一切。',
+			'games.exodus.outcomes.2.0.1' => '你保持平静，可身边有人觉得你太天真。',
+			'games.exodus.outcomes.2.0.2' => '家人紧靠着你。你们一起等候。',
+			'games.exodus.outcomes.2.1.0' => '歌声响起：“耶和华是我的力量，是我的诗歌。”',
+			'games.exodus.outcomes.2.1.1' => '别人在赞美神，你却在装满口袋。大家都责备你。',
+			'games.exodus.outcomes.2.1.2' => '你刚看见海分开，却已经在怀疑。',
+			'games.exodus.outcomes.3.0.0' => '怨言越来越多，全营都起来反对摩西。',
+			'games.exodus.outcomes.3.0.1' => '耶和华指示摩西一棵树，丢在水里，水就变甜了。',
+			'games.exodus.outcomes.3.0.2' => '你的皮袋还是满的，但你的心已不再信靠。',
+			'games.exodus.outcomes.3.1.0' => '老人和孩子先喝。营中重得平安。',
+			'games.exodus.outcomes.3.1.1' => '你想起他的话：“我耶和华是医治你的。”',
+			'games.exodus.outcomes.3.1.2' => '今天不缺水，但路上用的皮袋全空了。',
+			'games.exodus.starCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 颗星', ), 
 			'sheetImport.title' => '从 Excel 导入',
 			'sheetImport.intro' => '一次填好过去的日子：一个 Excel 文件，每天一行。已有记录的日子绝不会被替换。',
 			'sheetImport.dateColumn' => '日期',

@@ -2612,6 +2612,7 @@ class _Translations$games$af extends Translations$games$fr {
 		one: '${n} hart',
 		other: '${n} harte',
 	);
+	@override late final _Translations$games$exodus$af exodus = _Translations$games$exodus$af._(_root);
 }
 
 // Path: sheetImport
@@ -5120,6 +5121,206 @@ class _Translations$games$journey$af extends Translations$games$journey$fr {
 	@override String kept({required Object n, required Object total}) => '${n} van ${total}';
 }
 
+// Path: games.exodus
+class _Translations$games$exodus$af extends Translations$games$exodus$fr {
+	_Translations$games$exodus$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Geloof';
+	@override String get supplies => 'Voorraad';
+	@override String get unity => 'Eenheid';
+	@override String gauge({required Object name, required Object n, required Object total}) => '${name}, ${n} van ${total}';
+	@override String get promiseTitle => 'Die belofte van die stadium';
+	@override String get promiseKeep => 'Hou dit vas: jy gaan dit nodig hê.';
+	@override String get next => 'Gaan voort';
+	@override String get skipStory => 'Slaan die verhaal oor';
+	@override String get trialStart => 'Begin die beproewing';
+	@override String get trialPassed => 'Beproewing geslaag!';
+	@override String get trialFair => 'Beproewing deurgekom';
+	@override String get trialFailed => 'Beproewing misluk';
+	@override String get trialSkipped => 'Die beproewing is vir jou oorgeslaan.';
+	@override String get falterTitle => 'Die volk wankel';
+	@override String get falterText => 'Sê die belofte op om die volk weer op te rig.';
+	@override late final _Translations$games$exodus$fallen$af fallen = _Translations$games$exodus$fallen$af._(_root);
+	@override String get invoke => 'Sê die belofte op';
+	@override String get invokeDone => 'Die belofte rig die volk op!';
+	@override String get lostTitle => 'Die volk het moed verloor';
+	@override String get lostText => 'Begin die stadium van voor af: die belofte wag vir jou.';
+	@override String get retry => 'Begin die stadium oor';
+	@override String get engraveTitle => 'Graveer die belofte';
+	@override String get engraveHint => 'Tik die woorde wat ontbreek, in die regte volgorde.';
+	@override String get engraveFlawless => 'Sonder \'n fout gegraveer!';
+	@override String mistakes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n,
+		one: '${n} fout',
+		other: '${n} foute',
+	);
+	@override String stars({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n,
+		one: '${n} ster uit 3',
+		other: '${n} sterre uit 3',
+	);
+	@override String seconds({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n,
+		one: '${n} sekonde',
+		other: '${n} sekondes',
+	);
+	@override String get promises => 'My beloftes';
+	@override String get promisesEmpty => 'Voltooi \'n stadium om jou eerste belofte te graveer.';
+	@override String get bricksHint => 'Tik op die skerm om die baksteen reg bo die stapel te laat val.';
+	@override String get marchHint => 'Tik bo of onder jou om van ry te verander. Vermy die rotse, maak die gesinne bymekaar.';
+	@override String get springsHint => 'Tik op die kanale om hulle te draai, en lei die water van die fonteine tot by die palmbome.';
+	@override List<String> get trials => [
+		'Die bakstene',
+		'Die vuurkolom',
+		'Tussen die waters',
+		'Die twaalf fonteine',
+	];
+	@override List<List<String>> get story => [
+		[
+			'In Egipte het Farao van jou volk slawe gemaak: bakstene, klei en houe.',
+			'Moses en Aäron vra hom om Israel te laat gaan. Farao weier.',
+			'Nog erger: hy neem die strooi weg, maar eis net soveel bakstene as voorheen.',
+		],
+		[
+			'Tien plae het Egipte getref. Vannag is die laaste.',
+			'Elke gesin eet die Pasgalam, reg om te vertrek, met die staf in die hand.',
+			'Die oggend gee Farao toe: Israel trek uit Egipte.',
+		],
+		[
+			'Farao is spyt dat hy Israel laat gaan het: sy strydwaens agtervolg julle.',
+			'Voor julle die see. Agter julle die leër van Egipte.',
+			'Moses steek sy hand uit, en \'n oostewind waai die hele nag.',
+		],
+		[
+			'Drie dae in die woestyn Sur, sonder om water te kry.',
+			'By Mara is die water bitter: niemand kan dit drink nie.',
+			'Die volk murmureer teen Moses: “Wat moet ons drink?”',
+		],
+	];
+	@override List<List<String>> get questions => [
+		[
+			'Die drywer skreeu: daar kort bakstene. Wat doen jy?',
+			'Jou buurman het nie sy getal bakstene klaar nie. Hy gaan geslaan word.',
+		],
+		[
+			'Moses het gesê julle moet die Pasga haastig eet, aangetrek om te vertrek. Jou broer dink dis onnodig.',
+			'Langs die pad vra vreemdelinge om saam met Israel te trek.',
+		],
+		[
+			'Die volk raak paniekerig: “Was daar dan geen grafte in Egipte nie?” En jy?',
+			'Julle is aan die oorkant. Die water het oor die strydwaens teruggekeer.',
+		],
+		[
+			'Die dors brand in jou keel. Wat doen jy?',
+			'By Elim is daar twaalf fonteine en sewentig palmbome. Die laer slaan kamp op.',
+		],
+	];
+	@override List<List<List<String>>> get choices => [
+		[
+			[
+				'Saam met jou mense tot God roep',
+				'Stilletjies stoppels bymekaarmaak',
+				'Moses en Aäron beskuldig',
+			],
+			[
+				'Hom van jou bakstene gee',
+				'Vir jouself sê God het julle vergeet',
+				'Hom herinner aan die belofte aan Abraham',
+			],
+		],
+		[
+			[
+				'Presies doen wat God gesê het',
+				'Eers julle sakke volmaak',
+				'Met dié voorskrifte spot',
+			],
+			[
+				'Hulle in die laer verwelkom',
+				'Hulle jou padkos gee',
+				'Vir hulle bid en hulle na Moses bring',
+			],
+		],
+		[
+			[
+				'Saam met hulle teen Moses skreeu',
+				'Stilbly en op die HERE wag',
+				'Jou gesin kalmeer en naby jou hou',
+			],
+			[
+				'Saam met Moses en Mirjam sing',
+				'Optel wat Egipte op die oewer gelos het',
+				'Nou al bang wees vir die res van die reis',
+			],
+		],
+		[
+			[
+				'Saam met die ander murmureer',
+				'Tot die HERE roep, soos Moses',
+				'Jou watersak vir jouself hou',
+			],
+			[
+				'Die swakstes eerste laat drink',
+				'Die HERE dank wat genees',
+				'Die water mors: daar is genoeg',
+			],
+		],
+	];
+	@override List<List<List<String>>> get outcomes => [
+		[
+			[
+				'Julle bid tot laat in die nag. Minder rus, maar God hoor.',
+				'Jy haal jou getal, maar elkeen dink net nog aan homself.',
+				'Soos die opsigters van Israel val jy Moses aan. Die volk raak verdeeld.',
+			],
+			[
+				'Jy put jouself uit, maar jou buurman word gespaar. Die volk staan saam.',
+				'Moedeloosheid kry jou beet. Tog onthou God sy verbond.',
+				'Julle lig julle koppe op: God het julle vaders \'n land beloof.',
+			],
+		],
+		[
+			[
+				'Jou gesin is gereed, met die staf in die hand, soos God beveel het.',
+				'Die sakke is vol, maar jou besittings het voor God se woord gekom.',
+				'Jou spot saai twyfel in die gesin.',
+			],
+			[
+				'\'n Gemengde menigte trek saam met Israel op. Die laer groei.',
+				'Hulle eet hulle versadig, maar die pad is lank en jou voorraad krimp.',
+				'Moses ontvang hulle. Jy deel \'n bietjie, en jou geloof groei.',
+			],
+		],
+		[
+			[
+				'Die vrees kry die oorhand. Jy vergeet alles wat God al gedoen het.',
+				'Jy bly kalm, maar rondom jou dink sommige jy is naïef.',
+				'Jou mense druk teen jou aan. Julle wag saam.',
+			],
+			[
+				'Die lied styg op: “Die HERE is my sterkte en psalm.”',
+				'Jou sakke word vol terwyl die ander God loof. Hulle verwyt jou.',
+				'Jy het pas gesien hoe die see oopgaan, en reeds twyfel jy.',
+			],
+		],
+		[
+			[
+				'Die murmurering swel aan en die laer kom in opstand teen Moses.',
+				'Die HERE wys Moses \'n stuk hout: in die water gegooi, maak dit die water soet.',
+				'Jou watersak is nog vol, maar jou vertroue het toegegaan.',
+			],
+			[
+				'Die oues en die kinders drink eerste. Die laer vind weer vrede.',
+				'Jy onthou sy woord: “Ek is die HERE wat jou gesond maak.”',
+				'Daar is vandag genoeg water, maar die watersakke vir die pad is leeg.',
+			],
+		],
+	];
+	@override String starCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n,
+		one: '${n} ster',
+		other: '${n} sterre',
+	);
+}
+
 // Path: tour.spaces
 class _Translations$tour$spaces$af extends Translations$tour$spaces$fr {
 	_Translations$tour$spaces$af._(TranslationsAf root) : this._root = root, super.internal(root);
@@ -5810,6 +6011,18 @@ class _Translations$journey$steps$firstEncouragement$af extends Translations$jou
 	// Translations
 	@override String get title => 'Aanmoediger';
 	@override String get text => 'Stuur \'n woord van aanmoediging aan \'n dissipel.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$af extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Die volk se geloof is amper op.';
+	@override String get supplies => 'Die voorraad is op.';
+	@override String get unity => 'Die volk val uitmekaar.';
 }
 
 // Path: tour.steps.homeDay
@@ -9418,6 +9631,113 @@ extension on TranslationsAf {
 			'games.journey.done' => ({required Object place}) => '${place}, stadium voltooi',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} van ${total}',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} hart', other: '${n} harte', ), 
+			'games.exodus.faith' => 'Geloof',
+			'games.exodus.supplies' => 'Voorraad',
+			'games.exodus.unity' => 'Eenheid',
+			'games.exodus.gauge' => ({required Object name, required Object n, required Object total}) => '${name}, ${n} van ${total}',
+			'games.exodus.promiseTitle' => 'Die belofte van die stadium',
+			'games.exodus.promiseKeep' => 'Hou dit vas: jy gaan dit nodig hê.',
+			'games.exodus.next' => 'Gaan voort',
+			'games.exodus.skipStory' => 'Slaan die verhaal oor',
+			'games.exodus.trialStart' => 'Begin die beproewing',
+			'games.exodus.trialPassed' => 'Beproewing geslaag!',
+			'games.exodus.trialFair' => 'Beproewing deurgekom',
+			'games.exodus.trialFailed' => 'Beproewing misluk',
+			'games.exodus.trialSkipped' => 'Die beproewing is vir jou oorgeslaan.',
+			'games.exodus.falterTitle' => 'Die volk wankel',
+			'games.exodus.falterText' => 'Sê die belofte op om die volk weer op te rig.',
+			'games.exodus.fallen.faith' => 'Die volk se geloof is amper op.',
+			'games.exodus.fallen.supplies' => 'Die voorraad is op.',
+			'games.exodus.fallen.unity' => 'Die volk val uitmekaar.',
+			'games.exodus.invoke' => 'Sê die belofte op',
+			'games.exodus.invokeDone' => 'Die belofte rig die volk op!',
+			'games.exodus.lostTitle' => 'Die volk het moed verloor',
+			'games.exodus.lostText' => 'Begin die stadium van voor af: die belofte wag vir jou.',
+			'games.exodus.retry' => 'Begin die stadium oor',
+			'games.exodus.engraveTitle' => 'Graveer die belofte',
+			'games.exodus.engraveHint' => 'Tik die woorde wat ontbreek, in die regte volgorde.',
+			'games.exodus.engraveFlawless' => 'Sonder \'n fout gegraveer!',
+			'games.exodus.mistakes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} fout', other: '${n} foute', ), 
+			'games.exodus.stars' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} ster uit 3', other: '${n} sterre uit 3', ), 
+			'games.exodus.seconds' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} sekonde', other: '${n} sekondes', ), 
+			'games.exodus.promises' => 'My beloftes',
+			'games.exodus.promisesEmpty' => 'Voltooi \'n stadium om jou eerste belofte te graveer.',
+			'games.exodus.bricksHint' => 'Tik op die skerm om die baksteen reg bo die stapel te laat val.',
+			'games.exodus.marchHint' => 'Tik bo of onder jou om van ry te verander. Vermy die rotse, maak die gesinne bymekaar.',
+			'games.exodus.springsHint' => 'Tik op die kanale om hulle te draai, en lei die water van die fonteine tot by die palmbome.',
+			'games.exodus.trials.0' => 'Die bakstene',
+			'games.exodus.trials.1' => 'Die vuurkolom',
+			'games.exodus.trials.2' => 'Tussen die waters',
+			'games.exodus.trials.3' => 'Die twaalf fonteine',
+			'games.exodus.story.0.0' => 'In Egipte het Farao van jou volk slawe gemaak: bakstene, klei en houe.',
+			'games.exodus.story.0.1' => 'Moses en Aäron vra hom om Israel te laat gaan. Farao weier.',
+			'games.exodus.story.0.2' => 'Nog erger: hy neem die strooi weg, maar eis net soveel bakstene as voorheen.',
+			'games.exodus.story.1.0' => 'Tien plae het Egipte getref. Vannag is die laaste.',
+			'games.exodus.story.1.1' => 'Elke gesin eet die Pasgalam, reg om te vertrek, met die staf in die hand.',
+			'games.exodus.story.1.2' => 'Die oggend gee Farao toe: Israel trek uit Egipte.',
+			'games.exodus.story.2.0' => 'Farao is spyt dat hy Israel laat gaan het: sy strydwaens agtervolg julle.',
+			'games.exodus.story.2.1' => 'Voor julle die see. Agter julle die leër van Egipte.',
+			'games.exodus.story.2.2' => 'Moses steek sy hand uit, en \'n oostewind waai die hele nag.',
+			'games.exodus.story.3.0' => 'Drie dae in die woestyn Sur, sonder om water te kry.',
+			'games.exodus.story.3.1' => 'By Mara is die water bitter: niemand kan dit drink nie.',
+			'games.exodus.story.3.2' => 'Die volk murmureer teen Moses: “Wat moet ons drink?”',
+			'games.exodus.questions.0.0' => 'Die drywer skreeu: daar kort bakstene. Wat doen jy?',
+			'games.exodus.questions.0.1' => 'Jou buurman het nie sy getal bakstene klaar nie. Hy gaan geslaan word.',
+			'games.exodus.questions.1.0' => 'Moses het gesê julle moet die Pasga haastig eet, aangetrek om te vertrek. Jou broer dink dis onnodig.',
+			'games.exodus.questions.1.1' => 'Langs die pad vra vreemdelinge om saam met Israel te trek.',
+			'games.exodus.questions.2.0' => 'Die volk raak paniekerig: “Was daar dan geen grafte in Egipte nie?” En jy?',
+			'games.exodus.questions.2.1' => 'Julle is aan die oorkant. Die water het oor die strydwaens teruggekeer.',
+			'games.exodus.questions.3.0' => 'Die dors brand in jou keel. Wat doen jy?',
+			'games.exodus.questions.3.1' => 'By Elim is daar twaalf fonteine en sewentig palmbome. Die laer slaan kamp op.',
+			'games.exodus.choices.0.0.0' => 'Saam met jou mense tot God roep',
+			'games.exodus.choices.0.0.1' => 'Stilletjies stoppels bymekaarmaak',
+			'games.exodus.choices.0.0.2' => 'Moses en Aäron beskuldig',
+			'games.exodus.choices.0.1.0' => 'Hom van jou bakstene gee',
+			'games.exodus.choices.0.1.1' => 'Vir jouself sê God het julle vergeet',
+			'games.exodus.choices.0.1.2' => 'Hom herinner aan die belofte aan Abraham',
+			'games.exodus.choices.1.0.0' => 'Presies doen wat God gesê het',
+			'games.exodus.choices.1.0.1' => 'Eers julle sakke volmaak',
+			'games.exodus.choices.1.0.2' => 'Met dié voorskrifte spot',
+			'games.exodus.choices.1.1.0' => 'Hulle in die laer verwelkom',
+			'games.exodus.choices.1.1.1' => 'Hulle jou padkos gee',
+			'games.exodus.choices.1.1.2' => 'Vir hulle bid en hulle na Moses bring',
+			'games.exodus.choices.2.0.0' => 'Saam met hulle teen Moses skreeu',
+			'games.exodus.choices.2.0.1' => 'Stilbly en op die HERE wag',
+			'games.exodus.choices.2.0.2' => 'Jou gesin kalmeer en naby jou hou',
+			'games.exodus.choices.2.1.0' => 'Saam met Moses en Mirjam sing',
+			'games.exodus.choices.2.1.1' => 'Optel wat Egipte op die oewer gelos het',
+			'games.exodus.choices.2.1.2' => 'Nou al bang wees vir die res van die reis',
+			'games.exodus.choices.3.0.0' => 'Saam met die ander murmureer',
+			'games.exodus.choices.3.0.1' => 'Tot die HERE roep, soos Moses',
+			'games.exodus.choices.3.0.2' => 'Jou watersak vir jouself hou',
+			'games.exodus.choices.3.1.0' => 'Die swakstes eerste laat drink',
+			'games.exodus.choices.3.1.1' => 'Die HERE dank wat genees',
+			'games.exodus.choices.3.1.2' => 'Die water mors: daar is genoeg',
+			'games.exodus.outcomes.0.0.0' => 'Julle bid tot laat in die nag. Minder rus, maar God hoor.',
+			'games.exodus.outcomes.0.0.1' => 'Jy haal jou getal, maar elkeen dink net nog aan homself.',
+			'games.exodus.outcomes.0.0.2' => 'Soos die opsigters van Israel val jy Moses aan. Die volk raak verdeeld.',
+			'games.exodus.outcomes.0.1.0' => 'Jy put jouself uit, maar jou buurman word gespaar. Die volk staan saam.',
+			'games.exodus.outcomes.0.1.1' => 'Moedeloosheid kry jou beet. Tog onthou God sy verbond.',
+			'games.exodus.outcomes.0.1.2' => 'Julle lig julle koppe op: God het julle vaders \'n land beloof.',
+			'games.exodus.outcomes.1.0.0' => 'Jou gesin is gereed, met die staf in die hand, soos God beveel het.',
+			'games.exodus.outcomes.1.0.1' => 'Die sakke is vol, maar jou besittings het voor God se woord gekom.',
+			'games.exodus.outcomes.1.0.2' => 'Jou spot saai twyfel in die gesin.',
+			'games.exodus.outcomes.1.1.0' => '\'n Gemengde menigte trek saam met Israel op. Die laer groei.',
+			'games.exodus.outcomes.1.1.1' => 'Hulle eet hulle versadig, maar die pad is lank en jou voorraad krimp.',
+			'games.exodus.outcomes.1.1.2' => 'Moses ontvang hulle. Jy deel \'n bietjie, en jou geloof groei.',
+			'games.exodus.outcomes.2.0.0' => 'Die vrees kry die oorhand. Jy vergeet alles wat God al gedoen het.',
+			'games.exodus.outcomes.2.0.1' => 'Jy bly kalm, maar rondom jou dink sommige jy is naïef.',
+			'games.exodus.outcomes.2.0.2' => 'Jou mense druk teen jou aan. Julle wag saam.',
+			'games.exodus.outcomes.2.1.0' => 'Die lied styg op: “Die HERE is my sterkte en psalm.”',
+			'games.exodus.outcomes.2.1.1' => 'Jou sakke word vol terwyl die ander God loof. Hulle verwyt jou.',
+			'games.exodus.outcomes.2.1.2' => 'Jy het pas gesien hoe die see oopgaan, en reeds twyfel jy.',
+			'games.exodus.outcomes.3.0.0' => 'Die murmurering swel aan en die laer kom in opstand teen Moses.',
+			'games.exodus.outcomes.3.0.1' => 'Die HERE wys Moses \'n stuk hout: in die water gegooi, maak dit die water soet.',
+			'games.exodus.outcomes.3.0.2' => 'Jou watersak is nog vol, maar jou vertroue het toegegaan.',
+			'games.exodus.outcomes.3.1.0' => 'Die oues en die kinders drink eerste. Die laer vind weer vrede.',
+			'games.exodus.outcomes.3.1.1' => 'Jy onthou sy woord: “Ek is die HERE wat jou gesond maak.”',
+			'games.exodus.outcomes.3.1.2' => 'Daar is vandag genoeg water, maar die watersakke vir die pad is leeg.',
+			'games.exodus.starCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} ster', other: '${n} sterre', ), 
 			'sheetImport.title' => 'Voer in vanaf Excel',
 			'sheetImport.intro' => 'Vul jou vorige dae in een slag in: \'n Excel-lêer, een ry per dag. \'n Dag wat reeds \'n verslag het, word nooit vervang nie.',
 			'sheetImport.dateColumn' => 'Datum',

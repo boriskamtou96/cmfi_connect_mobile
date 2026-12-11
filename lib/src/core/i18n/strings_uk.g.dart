@@ -2828,6 +2828,7 @@ class _Translations$games$uk extends Translations$games$fr {
 		many: '${n} сердець',
 		other: '${n} серця',
 	);
+	@override late final _Translations$games$exodus$uk exodus = _Translations$games$exodus$uk._(_root);
 }
 
 // Path: sheetImport
@@ -5445,6 +5446,214 @@ class _Translations$games$journey$uk extends Translations$games$journey$fr {
 	@override String kept({required Object n, required Object total}) => '${n} з ${total}';
 }
 
+// Path: games.exodus
+class _Translations$games$exodus$uk extends Translations$games$exodus$fr {
+	_Translations$games$exodus$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Віра';
+	@override String get supplies => 'Харчі';
+	@override String get unity => 'Єдність';
+	@override String gauge({required Object name, required Object n, required Object total}) => '${name}: ${n} з ${total}';
+	@override String get promiseTitle => 'Обітниця етапу';
+	@override String get promiseKeep => 'Збережи її: вона тобі знадобиться.';
+	@override String get next => 'Далі';
+	@override String get skipStory => 'Пропустити розповідь';
+	@override String get trialStart => 'Почати випробування';
+	@override String get trialPassed => 'Випробування пройдено!';
+	@override String get trialFair => 'Випробування зараховано';
+	@override String get trialFailed => 'Випробування провалено';
+	@override String get trialSkipped => 'Випробування пропущено за тебе.';
+	@override String get falterTitle => 'Народ хитається';
+	@override String get falterText => 'Промов обітницю, щоб підняти народ.';
+	@override late final _Translations$games$exodus$fallen$uk fallen = _Translations$games$exodus$fallen$uk._(_root);
+	@override String get invoke => 'Промовити обітницю';
+	@override String get invokeDone => 'Обітниця підіймає народ!';
+	@override String get lostTitle => 'Народ занепав духом';
+	@override String get lostText => 'Пройди етап спочатку: обітниця чекає на тебе.';
+	@override String get retry => 'Почати етап заново';
+	@override String get engraveTitle => 'Викарбуй обітницю';
+	@override String get engraveHint => 'Торкайся пропущених слів по черзі.';
+	@override String get engraveFlawless => 'Викарбувано без помилок!';
+	@override String mistakes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n,
+		one: '${n} помилка',
+		few: '${n} помилки',
+		many: '${n} помилок',
+		other: '${n} помилки',
+	);
+	@override String stars({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n,
+		one: '${n} зірка з 3',
+		few: '${n} зірки з 3',
+		many: '${n} зірок з 3',
+		other: '${n} зірки з 3',
+	);
+	@override String seconds({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n,
+		one: '${n} секунда',
+		few: '${n} секунди',
+		many: '${n} секунд',
+		other: '${n} секунди',
+	);
+	@override String get promises => 'Мої обітниці';
+	@override String get promisesEmpty => 'Пройди етап, щоб викарбувати свою першу обітницю.';
+	@override String get bricksHint => 'Торкнися екрана, щоб відпустити цеглину точно над стосом.';
+	@override String get marchHint => 'Торкнися вище або нижче себе, щоб змінити ряд. Оминай скелі, збирай родини.';
+	@override String get springsHint => 'Торкайся каналів, щоб повертати їх, і доведи воду від джерел до пальм.';
+	@override List<String> get trials => [
+		'Цегла',
+		'Вогняний стовп',
+		'Серед вод',
+		'Дванадцять джерел',
+	];
+	@override List<List<String>> get story => [
+		[
+			'У Єгипті фараон зробив твій народ рабами: цегла, глина й побої.',
+			'Мойсей та Аарон просять його відпустити Ізраїля. Фараон відмовляє.',
+			'Гірше того: він забирає солому, але вимагає стільки ж цегли, як раніше.',
+		],
+		[
+			'Десять кар уразили Єгипет. Ця ніч — остання.',
+			'Кожна родина їсть пасхальне ягня, готова вирушати, з палицею в руці.',
+			'Уранці фараон поступається: Ізраїль виходить з Єгипту.',
+		],
+		[
+			'Фараон шкодує, що відпустив Ізраїля: його колесниці женуться за вами.',
+			'Попереду — море. Позаду — єгипетське військо.',
+			'Мойсей простягає руку, і всю ніч віє східний вітер.',
+		],
+		[
+			'Три дні в пустині Шур, і ніде немає води.',
+			'У Марі вода гірка: ніхто не може її пити.',
+			'Народ ремствує на Мойсея: «Що ми будемо пити?»',
+		],
+	];
+	@override List<List<String>> get questions => [
+		[
+			'Наглядач кричить: бракує цегли. Що ти зробиш?',
+			'Твій сусід не виконав свого числа цегли. Його битимуть.',
+		],
+		[
+			'Мойсей звелів їсти Пасху поспіхом, одягненими в дорогу. Твій брат вважає, що це зайве.',
+			'У дорозі чужинці просяться йти разом з Ізраїлем.',
+		],
+		[
+			'Народ у паніці: «Чи нема гробів у Єгипті?» А ти?',
+			'Ви на іншому березі. Води повернулися й накрили колесниці.',
+		],
+		[
+			'Спрага пече тобі горло. Що ти зробиш?',
+			'В Елімі дванадцять джерел води й сімдесят пальм. Табір стає там.',
+		],
+	];
+	@override List<List<List<String>>> get choices => [
+		[
+			[
+				'Кликати до Бога разом зі своїми',
+				'Потай збирати стерню',
+				'Звинуватити Мойсея та Аарона',
+			],
+			[
+				'Віддати йому частину своєї цегли',
+				'Вирішити, що Бог вас забув',
+				'Нагадати йому обітницю Авраамові',
+			],
+		],
+		[
+			[
+				'Зробити точно так, як сказав Бог',
+				'Спершу наповнити мішки',
+				'Глузувати з цих вказівок',
+			],
+			[
+				'Прийняти їх у таборі',
+				'Віддати їм свої харчі на дорогу',
+				'Помолитися за них і привести їх до Мойсея',
+			],
+		],
+		[
+			[
+				'Кричати з ними проти Мойсея',
+				'Мовчати й чекати на Господа',
+				'Заспокоїти родину й тримати її поруч',
+			],
+			[
+				'Співати з Мойсеєм і Міріям',
+				'Збирати те, що Єгипет лишив на березі',
+				'Уже боятися подальшої дороги',
+			],
+		],
+		[
+			[
+				'Ремствувати разом з іншими',
+				'Кликати до Господа, як Мойсей',
+				'Залишити свій бурдюк собі',
+			],
+			[
+				'Спершу напоїти найслабших',
+				'Дякувати Господу, що зціляє',
+				'Марнувати воду: її досить',
+			],
+		],
+	];
+	@override List<List<List<String>>> get outcomes => [
+		[
+			[
+				'Ви молитеся до пізньої ночі. Менше відпочинку, але Бог чує.',
+				'Ти виконуєш своє число, але тепер кожен думає лише про себе.',
+				'Як і наглядачі Ізраїля, ти звинувачуєш Мойсея. Народ розколюється.',
+			],
+			[
+				'Ти вибиваєшся з сил, але сусіда не побито. Народ тримається разом.',
+				'Тебе охоплює зневіра. Та все ж Бог пам’ятає Свій заповіт.',
+				'Ви підводите голову: Бог обіцяв землю вашим батькам.',
+			],
+		],
+		[
+			[
+				'Твоя родина готова, з палицею в руці, як наказав Бог.',
+				'Мішки повні, але твої речі стали важливішими за Боже слово.',
+				'Твоє глузування сіє сумнів у родині.',
+			],
+			[
+				'Багато різного люду виходить з Ізраїлем. Табір росте.',
+				'Вони їдять досхочу, але дорога довга, і твої запаси тануть.',
+				'Мойсей приймає їх. Ти трохи ділишся, і твоя віра росте.',
+			],
+		],
+		[
+			[
+				'Страх бере гору. Ти забуваєш усе, що Бог уже зробив.',
+				'Ти лишаєшся спокійним, але дехто довкола вважає тебе наївним.',
+				'Твої рідні тиснуться до тебе. Ви чекаєте разом.',
+			],
+			[
+				'Лунає пісня: «Моя сила та пісня — Господь».',
+				'Твої мішки наповнюються, поки інші славлять Бога. Тобі дорікають.',
+				'Ти щойно бачив, як розступилося море, — і вже сумніваєшся.',
+			],
+		],
+		[
+			[
+				'Ремство зростає, і табір повстає проти Мойсея.',
+				'Господь показує Мойсеєві дерево: кинуте у воду, воно робить її солодкою.',
+				'Твій бурдюк ще повний, але твоя довіра згасла.',
+			],
+			[
+				'Старі й діти п’ють першими. До табору вертається мир.',
+				'Ти згадуєш Його слово: «Я Господь, Лікар твій».',
+				'Сьогодні води не бракує, але дорожні бурдюки порожні.',
+			],
+		],
+	];
+	@override String starCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n,
+		one: '${n} зірка',
+		few: '${n} зірки',
+		many: '${n} зірок',
+		other: '${n} зірки',
+	);
+}
+
 // Path: tour.spaces
 class _Translations$tour$spaces$uk extends Translations$tour$spaces$fr {
 	_Translations$tour$spaces$uk._(TranslationsUk root) : this._root = root, super.internal(root);
@@ -6147,6 +6356,18 @@ class _Translations$journey$steps$firstEncouragement$uk extends Translations$jou
 	// Translations
 	@override String get title => 'Підбадьорювач';
 	@override String get text => 'Надішли слово підбадьорення учневі.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$uk extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Віра народу на межі.';
+	@override String get supplies => 'Запаси скінчилися.';
+	@override String get unity => 'Народ розділяється.';
 }
 
 // Path: tour.steps.homeDay
@@ -9756,6 +9977,113 @@ extension on TranslationsUk {
 			'games.journey.done' => ({required Object place}) => '${place}, етап пройдено',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} з ${total}',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} серце', few: '${n} серця', many: '${n} сердець', other: '${n} серця', ), 
+			'games.exodus.faith' => 'Віра',
+			'games.exodus.supplies' => 'Харчі',
+			'games.exodus.unity' => 'Єдність',
+			'games.exodus.gauge' => ({required Object name, required Object n, required Object total}) => '${name}: ${n} з ${total}',
+			'games.exodus.promiseTitle' => 'Обітниця етапу',
+			'games.exodus.promiseKeep' => 'Збережи її: вона тобі знадобиться.',
+			'games.exodus.next' => 'Далі',
+			'games.exodus.skipStory' => 'Пропустити розповідь',
+			'games.exodus.trialStart' => 'Почати випробування',
+			'games.exodus.trialPassed' => 'Випробування пройдено!',
+			'games.exodus.trialFair' => 'Випробування зараховано',
+			'games.exodus.trialFailed' => 'Випробування провалено',
+			'games.exodus.trialSkipped' => 'Випробування пропущено за тебе.',
+			'games.exodus.falterTitle' => 'Народ хитається',
+			'games.exodus.falterText' => 'Промов обітницю, щоб підняти народ.',
+			'games.exodus.fallen.faith' => 'Віра народу на межі.',
+			'games.exodus.fallen.supplies' => 'Запаси скінчилися.',
+			'games.exodus.fallen.unity' => 'Народ розділяється.',
+			'games.exodus.invoke' => 'Промовити обітницю',
+			'games.exodus.invokeDone' => 'Обітниця підіймає народ!',
+			'games.exodus.lostTitle' => 'Народ занепав духом',
+			'games.exodus.lostText' => 'Пройди етап спочатку: обітниця чекає на тебе.',
+			'games.exodus.retry' => 'Почати етап заново',
+			'games.exodus.engraveTitle' => 'Викарбуй обітницю',
+			'games.exodus.engraveHint' => 'Торкайся пропущених слів по черзі.',
+			'games.exodus.engraveFlawless' => 'Викарбувано без помилок!',
+			'games.exodus.mistakes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} помилка', few: '${n} помилки', many: '${n} помилок', other: '${n} помилки', ), 
+			'games.exodus.stars' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} зірка з 3', few: '${n} зірки з 3', many: '${n} зірок з 3', other: '${n} зірки з 3', ), 
+			'games.exodus.seconds' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} секунда', few: '${n} секунди', many: '${n} секунд', other: '${n} секунди', ), 
+			'games.exodus.promises' => 'Мої обітниці',
+			'games.exodus.promisesEmpty' => 'Пройди етап, щоб викарбувати свою першу обітницю.',
+			'games.exodus.bricksHint' => 'Торкнися екрана, щоб відпустити цеглину точно над стосом.',
+			'games.exodus.marchHint' => 'Торкнися вище або нижче себе, щоб змінити ряд. Оминай скелі, збирай родини.',
+			'games.exodus.springsHint' => 'Торкайся каналів, щоб повертати їх, і доведи воду від джерел до пальм.',
+			'games.exodus.trials.0' => 'Цегла',
+			'games.exodus.trials.1' => 'Вогняний стовп',
+			'games.exodus.trials.2' => 'Серед вод',
+			'games.exodus.trials.3' => 'Дванадцять джерел',
+			'games.exodus.story.0.0' => 'У Єгипті фараон зробив твій народ рабами: цегла, глина й побої.',
+			'games.exodus.story.0.1' => 'Мойсей та Аарон просять його відпустити Ізраїля. Фараон відмовляє.',
+			'games.exodus.story.0.2' => 'Гірше того: він забирає солому, але вимагає стільки ж цегли, як раніше.',
+			'games.exodus.story.1.0' => 'Десять кар уразили Єгипет. Ця ніч — остання.',
+			'games.exodus.story.1.1' => 'Кожна родина їсть пасхальне ягня, готова вирушати, з палицею в руці.',
+			'games.exodus.story.1.2' => 'Уранці фараон поступається: Ізраїль виходить з Єгипту.',
+			'games.exodus.story.2.0' => 'Фараон шкодує, що відпустив Ізраїля: його колесниці женуться за вами.',
+			'games.exodus.story.2.1' => 'Попереду — море. Позаду — єгипетське військо.',
+			'games.exodus.story.2.2' => 'Мойсей простягає руку, і всю ніч віє східний вітер.',
+			'games.exodus.story.3.0' => 'Три дні в пустині Шур, і ніде немає води.',
+			'games.exodus.story.3.1' => 'У Марі вода гірка: ніхто не може її пити.',
+			'games.exodus.story.3.2' => 'Народ ремствує на Мойсея: «Що ми будемо пити?»',
+			'games.exodus.questions.0.0' => 'Наглядач кричить: бракує цегли. Що ти зробиш?',
+			'games.exodus.questions.0.1' => 'Твій сусід не виконав свого числа цегли. Його битимуть.',
+			'games.exodus.questions.1.0' => 'Мойсей звелів їсти Пасху поспіхом, одягненими в дорогу. Твій брат вважає, що це зайве.',
+			'games.exodus.questions.1.1' => 'У дорозі чужинці просяться йти разом з Ізраїлем.',
+			'games.exodus.questions.2.0' => 'Народ у паніці: «Чи нема гробів у Єгипті?» А ти?',
+			'games.exodus.questions.2.1' => 'Ви на іншому березі. Води повернулися й накрили колесниці.',
+			'games.exodus.questions.3.0' => 'Спрага пече тобі горло. Що ти зробиш?',
+			'games.exodus.questions.3.1' => 'В Елімі дванадцять джерел води й сімдесят пальм. Табір стає там.',
+			'games.exodus.choices.0.0.0' => 'Кликати до Бога разом зі своїми',
+			'games.exodus.choices.0.0.1' => 'Потай збирати стерню',
+			'games.exodus.choices.0.0.2' => 'Звинуватити Мойсея та Аарона',
+			'games.exodus.choices.0.1.0' => 'Віддати йому частину своєї цегли',
+			'games.exodus.choices.0.1.1' => 'Вирішити, що Бог вас забув',
+			'games.exodus.choices.0.1.2' => 'Нагадати йому обітницю Авраамові',
+			'games.exodus.choices.1.0.0' => 'Зробити точно так, як сказав Бог',
+			'games.exodus.choices.1.0.1' => 'Спершу наповнити мішки',
+			'games.exodus.choices.1.0.2' => 'Глузувати з цих вказівок',
+			'games.exodus.choices.1.1.0' => 'Прийняти їх у таборі',
+			'games.exodus.choices.1.1.1' => 'Віддати їм свої харчі на дорогу',
+			'games.exodus.choices.1.1.2' => 'Помолитися за них і привести їх до Мойсея',
+			'games.exodus.choices.2.0.0' => 'Кричати з ними проти Мойсея',
+			'games.exodus.choices.2.0.1' => 'Мовчати й чекати на Господа',
+			'games.exodus.choices.2.0.2' => 'Заспокоїти родину й тримати її поруч',
+			'games.exodus.choices.2.1.0' => 'Співати з Мойсеєм і Міріям',
+			'games.exodus.choices.2.1.1' => 'Збирати те, що Єгипет лишив на березі',
+			'games.exodus.choices.2.1.2' => 'Уже боятися подальшої дороги',
+			'games.exodus.choices.3.0.0' => 'Ремствувати разом з іншими',
+			'games.exodus.choices.3.0.1' => 'Кликати до Господа, як Мойсей',
+			'games.exodus.choices.3.0.2' => 'Залишити свій бурдюк собі',
+			'games.exodus.choices.3.1.0' => 'Спершу напоїти найслабших',
+			'games.exodus.choices.3.1.1' => 'Дякувати Господу, що зціляє',
+			'games.exodus.choices.3.1.2' => 'Марнувати воду: її досить',
+			'games.exodus.outcomes.0.0.0' => 'Ви молитеся до пізньої ночі. Менше відпочинку, але Бог чує.',
+			'games.exodus.outcomes.0.0.1' => 'Ти виконуєш своє число, але тепер кожен думає лише про себе.',
+			'games.exodus.outcomes.0.0.2' => 'Як і наглядачі Ізраїля, ти звинувачуєш Мойсея. Народ розколюється.',
+			'games.exodus.outcomes.0.1.0' => 'Ти вибиваєшся з сил, але сусіда не побито. Народ тримається разом.',
+			'games.exodus.outcomes.0.1.1' => 'Тебе охоплює зневіра. Та все ж Бог пам’ятає Свій заповіт.',
+			'games.exodus.outcomes.0.1.2' => 'Ви підводите голову: Бог обіцяв землю вашим батькам.',
+			'games.exodus.outcomes.1.0.0' => 'Твоя родина готова, з палицею в руці, як наказав Бог.',
+			'games.exodus.outcomes.1.0.1' => 'Мішки повні, але твої речі стали важливішими за Боже слово.',
+			'games.exodus.outcomes.1.0.2' => 'Твоє глузування сіє сумнів у родині.',
+			'games.exodus.outcomes.1.1.0' => 'Багато різного люду виходить з Ізраїлем. Табір росте.',
+			'games.exodus.outcomes.1.1.1' => 'Вони їдять досхочу, але дорога довга, і твої запаси тануть.',
+			'games.exodus.outcomes.1.1.2' => 'Мойсей приймає їх. Ти трохи ділишся, і твоя віра росте.',
+			'games.exodus.outcomes.2.0.0' => 'Страх бере гору. Ти забуваєш усе, що Бог уже зробив.',
+			'games.exodus.outcomes.2.0.1' => 'Ти лишаєшся спокійним, але дехто довкола вважає тебе наївним.',
+			'games.exodus.outcomes.2.0.2' => 'Твої рідні тиснуться до тебе. Ви чекаєте разом.',
+			'games.exodus.outcomes.2.1.0' => 'Лунає пісня: «Моя сила та пісня — Господь».',
+			'games.exodus.outcomes.2.1.1' => 'Твої мішки наповнюються, поки інші славлять Бога. Тобі дорікають.',
+			'games.exodus.outcomes.2.1.2' => 'Ти щойно бачив, як розступилося море, — і вже сумніваєшся.',
+			'games.exodus.outcomes.3.0.0' => 'Ремство зростає, і табір повстає проти Мойсея.',
+			'games.exodus.outcomes.3.0.1' => 'Господь показує Мойсеєві дерево: кинуте у воду, воно робить її солодкою.',
+			'games.exodus.outcomes.3.0.2' => 'Твій бурдюк ще повний, але твоя довіра згасла.',
+			'games.exodus.outcomes.3.1.0' => 'Старі й діти п’ють першими. До табору вертається мир.',
+			'games.exodus.outcomes.3.1.1' => 'Ти згадуєш Його слово: «Я Господь, Лікар твій».',
+			'games.exodus.outcomes.3.1.2' => 'Сьогодні води не бракує, але дорожні бурдюки порожні.',
+			'games.exodus.starCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} зірка', few: '${n} зірки', many: '${n} зірок', other: '${n} зірки', ), 
 			'sheetImport.title' => 'Імпорт з Excel',
 			'sheetImport.intro' => 'Заповни свої минулі дні одразу: файл Excel, один рядок на день. День, за який уже є звіт, ніколи не замінюється.',
 			'sheetImport.dateColumn' => 'Дата',

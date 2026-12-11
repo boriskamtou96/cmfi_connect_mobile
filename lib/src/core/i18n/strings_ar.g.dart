@@ -2949,6 +2949,7 @@ class _Translations$games$ar extends Translations$games$fr {
 		many: '${n} قلبًا',
 		other: '${n} قلب',
 	);
+	@override late final _Translations$games$exodus$ar exodus = _Translations$games$exodus$ar._(_root);
 }
 
 // Path: sheetImport
@@ -5663,6 +5664,222 @@ class _Translations$games$journey$ar extends Translations$games$journey$fr {
 	@override String kept({required Object n, required Object total}) => '${n} من ${total}';
 }
 
+// Path: games.exodus
+class _Translations$games$exodus$ar extends Translations$games$exodus$fr {
+	_Translations$games$exodus$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'الإيمان';
+	@override String get supplies => 'المؤن';
+	@override String get unity => 'الوحدة';
+	@override String gauge({required Object name, required Object n, required Object total}) => '${name}، ${n} من ${total}';
+	@override String get promiseTitle => 'وعد المرحلة';
+	@override String get promiseKeep => 'احفظه: ستحتاج إليه.';
+	@override String get next => 'متابعة';
+	@override String get skipStory => 'تخطَّ القصة';
+	@override String get trialStart => 'ابدأ الاختبار';
+	@override String get trialPassed => 'نجحت في الاختبار!';
+	@override String get trialFair => 'اجتزت الاختبار';
+	@override String get trialFailed => 'لم تنجح في الاختبار';
+	@override String get trialSkipped => 'تخطّينا الاختبار من أجلك.';
+	@override String get falterTitle => 'الشعب يترنّح';
+	@override String get falterText => 'ردِّد الوعد لتُنهض الشعب.';
+	@override late final _Translations$games$exodus$fallen$ar fallen = _Translations$games$exodus$fallen$ar._(_root);
+	@override String get invoke => 'ردِّد الوعد';
+	@override String get invokeDone => 'الوعد يُنهض الشعب!';
+	@override String get lostTitle => 'خارت عزيمة الشعب';
+	@override String get lostText => 'أعد المرحلة من بدايتها: الوعد ينتظرك.';
+	@override String get retry => 'أعد المرحلة';
+	@override String get engraveTitle => 'انقش الوعد';
+	@override String get engraveHint => 'المس الكلمات الناقصة بالترتيب.';
+	@override String get engraveFlawless => 'نُقش بلا خطأ!';
+	@override String mistakes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'لا أخطاء',
+		one: 'خطأ واحد',
+		two: 'خطآن',
+		few: '${n} أخطاء',
+		many: '${n} خطأً',
+		other: '${n} خطأ',
+	);
+	@override String stars({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'لا نجوم من 3',
+		one: 'نجمة واحدة من 3',
+		two: 'نجمتان من 3',
+		few: '${n} نجوم من 3',
+		many: '${n} نجمة من 3',
+		other: '${n} نجمة من 3',
+	);
+	@override String seconds({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: '${n} ثانية',
+		one: 'ثانية واحدة',
+		two: 'ثانيتان',
+		few: '${n} ثوانٍ',
+		many: '${n} ثانية',
+		other: '${n} ثانية',
+	);
+	@override String get promises => 'وعودي';
+	@override String get promisesEmpty => 'اجتز مرحلة لتنقش وعدك الأول.';
+	@override String get bricksHint => 'المس الشاشة لتُسقط اللَّبِنة فوق الكومة تمامًا.';
+	@override String get marchHint => 'المس فوقك أو تحتك لتغيّر الصف. تجنّب الصخور واجمع العائلات.';
+	@override String get springsHint => 'المس القنوات لتديرها، وأوصل ماء الينابيع إلى النخيل.';
+	@override List<String> get trials => [
+		'اللِّبن',
+		'عمود النار',
+		'بين المياه',
+		'الاثنتا عشرة عين ماء',
+	];
+	@override List<List<String>> get story => [
+		[
+			'في مصر، جعل فرعون شعبك عبيدًا: لِبنٌ وطين وضرب.',
+			'موسى وهارون يطلبان منه أن يطلق إسرائيل. فرعون يرفض.',
+			'والأسوأ: يمنع عنكم التبن، ويطلب عدد اللِّبن نفسه كما من قبل.',
+		],
+		[
+			'ضربت عشر ضربات مصر. هذه الليلة هي الأخيرة.',
+			'كل عائلة تأكل خروف الفصح، مستعدة للرحيل، والعصا في اليد.',
+			'في الصباح، يرضخ فرعون: إسرائيل يخرج من مصر.',
+		],
+		[
+			'ندم فرعون لأنه أطلق إسرائيل: مركباته تطاردكم.',
+			'أمامكم البحر. ووراءكم جيش مصر.',
+			'يمدّ موسى يده، فتهبّ ريح شرقية الليل كله.',
+		],
+		[
+			'ثلاثة أيام في برية شور، بلا ماء.',
+			'في مارة، الماء مُرّ: لا أحد يقدر أن يشربه.',
+			'يتذمّر الشعب على موسى: «ماذا نشرب؟»',
+		],
+	];
+	@override List<List<String>> get questions => [
+		[
+			'مسخِّر العمل يصرخ: اللِّبن ناقص. ماذا تفعل؟',
+			'جارك لم يُكمل عدد لِبنه. سيُضرب.',
+		],
+		[
+			'قال موسى أن تأكلوا الفصح بعجلة، لابسين للرحيل. أخوك يرى ذلك بلا فائدة.',
+			'في الطريق، غرباء يطلبون أن يرحلوا مع إسرائيل.',
+		],
+		[
+			'الشعب في ذعر: «هل لأنه ليست قبور في مصر؟» وأنت؟',
+			'أنتم على الشاطئ الآخر. رجعت المياه وغطّت المركبات.',
+		],
+		[
+			'العطش يحرق حلقك. ماذا تفعل؟',
+			'في إيليم اثنتا عشرة عين ماء وسبعون نخلة. ينزل المخيّم هناك.',
+		],
+	];
+	@override List<List<List<String>>> get choices => [
+		[
+			[
+				'اصرخ إلى الله مع أهلك',
+				'اجمع القشّ سرًّا',
+				'اتّهم موسى وهارون',
+			],
+			[
+				'أعطه جزءًا من لِبنك',
+				'قل لنفسك إن الله نسيكم',
+				'ذكّره بالوعد المعطى لإبراهيم',
+			],
+		],
+		[
+			[
+				'افعل تمامًا ما قاله الله',
+				'املأ أكياسكم أولًا',
+				'اسخر من هذه التعليمات',
+			],
+			[
+				'استقبلهم في المخيّم',
+				'أعطهم زاد طريقك',
+				'صلِّ لأجلهم وخذهم إلى موسى',
+			],
+		],
+		[
+			[
+				'اصرخ معهم على موسى',
+				'اصمت وانتظر الرب',
+				'هدّئ عائلتك وأبقها قربك',
+			],
+			[
+				'رنّم مع موسى ومريم',
+				'اجمع ما تركته مصر على الشاطئ',
+				'اخشَ منذ الآن بقية الرحلة',
+			],
+		],
+		[
+			[
+				'تذمّر مع الآخرين',
+				'اصرخ إلى الرب مثل موسى',
+				'احتفظ بقربتك لنفسك',
+			],
+			[
+				'اسقِ الأضعف أولًا',
+				'اشكر الرب الذي يشفي',
+				'بذّر الماء: هناك ما يكفي',
+			],
+		],
+	];
+	@override List<List<List<String>>> get outcomes => [
+		[
+			[
+				'تصلّون حتى وقت متأخر من الليل. راحة أقل، لكن الله يسمع.',
+				'تُكمل عددك، لكن كل واحد صار لا يفكّر إلا في نفسه.',
+				'مثل مدبّري بني إسرائيل، تلوم موسى. ينقسم الشعب.',
+			],
+			[
+				'تُنهك نفسك، لكن جارك ينجو. الشعب يتكاتف.',
+				'يتسلّل إليك اليأس. ومع ذلك، الله يذكر عهده.',
+				'ترفعون رؤوسكم: الله وعد آباءكم بأرض.',
+			],
+		],
+		[
+			[
+				'عائلتك مستعدة، والعصا في اليد، كما أمر الله.',
+				'الأكياس ممتلئة، لكن أغراضك سبقت كلمة الله.',
+				'سخريتك تزرع الشك في العائلة.',
+			],
+			[
+				'لفيف كثير من كل نوع يصعد مع إسرائيل. المخيّم يكبر.',
+				'يأكلون حتى يشبعوا، لكن الطريق طويل وزادك ينفد.',
+				'يستقبلهم موسى. تشاركهم قليلًا، فينمو إيمانك.',
+			],
+		],
+		[
+			[
+				'يغلبك الخوف. تنسى كل ما صنعه الله من قبل.',
+				'تبقى هادئًا، لكن بعض من حولك يرونك ساذجًا.',
+				'يلتصق أهلك بك. تنتظرون معًا.',
+			],
+			[
+				'يرتفع الترنيم: «الرب قوتي ونشيدي.»',
+				'تمتلئ أكياسك بينما يسبّح الآخرون الله. يلومونك على ذلك.',
+				'رأيت للتو البحر ينشقّ، وها أنت تشكّ من جديد.',
+			],
+		],
+		[
+			[
+				'يتعاظم التذمّر ويقوم المخيّم على موسى.',
+				'يُري الرب موسى شجرة: طُرحت في الماء فصار عذبًا.',
+				'قربتك ما زالت ملأى، لكن ثقتك انغلقت.',
+			],
+			[
+				'يشرب الشيوخ والأطفال أولًا. يعود السلام إلى المخيّم.',
+				'تتذكّر كلمته: «أنا الرب شافيك.»',
+				'الماء لا ينقص اليوم، لكن قِرَب الطريق فارغة.',
+			],
+		],
+	];
+	@override String starCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: '${n} نجمة',
+		one: 'نجمة واحدة',
+		two: 'نجمتان',
+		few: '${n} نجوم',
+		many: '${n} نجمة',
+		other: '${n} نجمة',
+	);
+}
+
 // Path: tour.spaces
 class _Translations$tour$spaces$ar extends Translations$tour$spaces$fr {
 	_Translations$tour$spaces$ar._(TranslationsAr root) : this._root = root, super.internal(root);
@@ -6372,6 +6589,18 @@ class _Translations$journey$steps$firstEncouragement$ar extends Translations$jou
 	// Translations
 	@override String get title => 'المشجِّع';
 	@override String get text => 'أرسل كلمة تشجيع إلى تلميذ.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$ar extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'إيمان الشعب على وشك النفاد.';
+	@override String get supplies => 'نفدت المؤونة.';
+	@override String get unity => 'الشعب ينقسم.';
 }
 
 // Path: tour.steps.homeDay
@@ -9976,6 +10205,113 @@ extension on TranslationsAr {
 			'games.journey.done' => ({required Object place}) => '${place}، مرحلة مُجتازة',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} من ${total}',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا قلوب', one: 'قلب واحد', two: 'قلبان', few: '${n} قلوب', many: '${n} قلبًا', other: '${n} قلب', ), 
+			'games.exodus.faith' => 'الإيمان',
+			'games.exodus.supplies' => 'المؤن',
+			'games.exodus.unity' => 'الوحدة',
+			'games.exodus.gauge' => ({required Object name, required Object n, required Object total}) => '${name}، ${n} من ${total}',
+			'games.exodus.promiseTitle' => 'وعد المرحلة',
+			'games.exodus.promiseKeep' => 'احفظه: ستحتاج إليه.',
+			'games.exodus.next' => 'متابعة',
+			'games.exodus.skipStory' => 'تخطَّ القصة',
+			'games.exodus.trialStart' => 'ابدأ الاختبار',
+			'games.exodus.trialPassed' => 'نجحت في الاختبار!',
+			'games.exodus.trialFair' => 'اجتزت الاختبار',
+			'games.exodus.trialFailed' => 'لم تنجح في الاختبار',
+			'games.exodus.trialSkipped' => 'تخطّينا الاختبار من أجلك.',
+			'games.exodus.falterTitle' => 'الشعب يترنّح',
+			'games.exodus.falterText' => 'ردِّد الوعد لتُنهض الشعب.',
+			'games.exodus.fallen.faith' => 'إيمان الشعب على وشك النفاد.',
+			'games.exodus.fallen.supplies' => 'نفدت المؤونة.',
+			'games.exodus.fallen.unity' => 'الشعب ينقسم.',
+			'games.exodus.invoke' => 'ردِّد الوعد',
+			'games.exodus.invokeDone' => 'الوعد يُنهض الشعب!',
+			'games.exodus.lostTitle' => 'خارت عزيمة الشعب',
+			'games.exodus.lostText' => 'أعد المرحلة من بدايتها: الوعد ينتظرك.',
+			'games.exodus.retry' => 'أعد المرحلة',
+			'games.exodus.engraveTitle' => 'انقش الوعد',
+			'games.exodus.engraveHint' => 'المس الكلمات الناقصة بالترتيب.',
+			'games.exodus.engraveFlawless' => 'نُقش بلا خطأ!',
+			'games.exodus.mistakes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا أخطاء', one: 'خطأ واحد', two: 'خطآن', few: '${n} أخطاء', many: '${n} خطأً', other: '${n} خطأ', ), 
+			'games.exodus.stars' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا نجوم من 3', one: 'نجمة واحدة من 3', two: 'نجمتان من 3', few: '${n} نجوم من 3', many: '${n} نجمة من 3', other: '${n} نجمة من 3', ), 
+			'games.exodus.seconds' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} ثانية', one: 'ثانية واحدة', two: 'ثانيتان', few: '${n} ثوانٍ', many: '${n} ثانية', other: '${n} ثانية', ), 
+			'games.exodus.promises' => 'وعودي',
+			'games.exodus.promisesEmpty' => 'اجتز مرحلة لتنقش وعدك الأول.',
+			'games.exodus.bricksHint' => 'المس الشاشة لتُسقط اللَّبِنة فوق الكومة تمامًا.',
+			'games.exodus.marchHint' => 'المس فوقك أو تحتك لتغيّر الصف. تجنّب الصخور واجمع العائلات.',
+			'games.exodus.springsHint' => 'المس القنوات لتديرها، وأوصل ماء الينابيع إلى النخيل.',
+			'games.exodus.trials.0' => 'اللِّبن',
+			'games.exodus.trials.1' => 'عمود النار',
+			'games.exodus.trials.2' => 'بين المياه',
+			'games.exodus.trials.3' => 'الاثنتا عشرة عين ماء',
+			'games.exodus.story.0.0' => 'في مصر، جعل فرعون شعبك عبيدًا: لِبنٌ وطين وضرب.',
+			'games.exodus.story.0.1' => 'موسى وهارون يطلبان منه أن يطلق إسرائيل. فرعون يرفض.',
+			'games.exodus.story.0.2' => 'والأسوأ: يمنع عنكم التبن، ويطلب عدد اللِّبن نفسه كما من قبل.',
+			'games.exodus.story.1.0' => 'ضربت عشر ضربات مصر. هذه الليلة هي الأخيرة.',
+			'games.exodus.story.1.1' => 'كل عائلة تأكل خروف الفصح، مستعدة للرحيل، والعصا في اليد.',
+			'games.exodus.story.1.2' => 'في الصباح، يرضخ فرعون: إسرائيل يخرج من مصر.',
+			'games.exodus.story.2.0' => 'ندم فرعون لأنه أطلق إسرائيل: مركباته تطاردكم.',
+			'games.exodus.story.2.1' => 'أمامكم البحر. ووراءكم جيش مصر.',
+			'games.exodus.story.2.2' => 'يمدّ موسى يده، فتهبّ ريح شرقية الليل كله.',
+			'games.exodus.story.3.0' => 'ثلاثة أيام في برية شور، بلا ماء.',
+			'games.exodus.story.3.1' => 'في مارة، الماء مُرّ: لا أحد يقدر أن يشربه.',
+			'games.exodus.story.3.2' => 'يتذمّر الشعب على موسى: «ماذا نشرب؟»',
+			'games.exodus.questions.0.0' => 'مسخِّر العمل يصرخ: اللِّبن ناقص. ماذا تفعل؟',
+			'games.exodus.questions.0.1' => 'جارك لم يُكمل عدد لِبنه. سيُضرب.',
+			'games.exodus.questions.1.0' => 'قال موسى أن تأكلوا الفصح بعجلة، لابسين للرحيل. أخوك يرى ذلك بلا فائدة.',
+			'games.exodus.questions.1.1' => 'في الطريق، غرباء يطلبون أن يرحلوا مع إسرائيل.',
+			'games.exodus.questions.2.0' => 'الشعب في ذعر: «هل لأنه ليست قبور في مصر؟» وأنت؟',
+			'games.exodus.questions.2.1' => 'أنتم على الشاطئ الآخر. رجعت المياه وغطّت المركبات.',
+			'games.exodus.questions.3.0' => 'العطش يحرق حلقك. ماذا تفعل؟',
+			'games.exodus.questions.3.1' => 'في إيليم اثنتا عشرة عين ماء وسبعون نخلة. ينزل المخيّم هناك.',
+			'games.exodus.choices.0.0.0' => 'اصرخ إلى الله مع أهلك',
+			'games.exodus.choices.0.0.1' => 'اجمع القشّ سرًّا',
+			'games.exodus.choices.0.0.2' => 'اتّهم موسى وهارون',
+			'games.exodus.choices.0.1.0' => 'أعطه جزءًا من لِبنك',
+			'games.exodus.choices.0.1.1' => 'قل لنفسك إن الله نسيكم',
+			'games.exodus.choices.0.1.2' => 'ذكّره بالوعد المعطى لإبراهيم',
+			'games.exodus.choices.1.0.0' => 'افعل تمامًا ما قاله الله',
+			'games.exodus.choices.1.0.1' => 'املأ أكياسكم أولًا',
+			'games.exodus.choices.1.0.2' => 'اسخر من هذه التعليمات',
+			'games.exodus.choices.1.1.0' => 'استقبلهم في المخيّم',
+			'games.exodus.choices.1.1.1' => 'أعطهم زاد طريقك',
+			'games.exodus.choices.1.1.2' => 'صلِّ لأجلهم وخذهم إلى موسى',
+			'games.exodus.choices.2.0.0' => 'اصرخ معهم على موسى',
+			'games.exodus.choices.2.0.1' => 'اصمت وانتظر الرب',
+			'games.exodus.choices.2.0.2' => 'هدّئ عائلتك وأبقها قربك',
+			'games.exodus.choices.2.1.0' => 'رنّم مع موسى ومريم',
+			'games.exodus.choices.2.1.1' => 'اجمع ما تركته مصر على الشاطئ',
+			'games.exodus.choices.2.1.2' => 'اخشَ منذ الآن بقية الرحلة',
+			'games.exodus.choices.3.0.0' => 'تذمّر مع الآخرين',
+			'games.exodus.choices.3.0.1' => 'اصرخ إلى الرب مثل موسى',
+			'games.exodus.choices.3.0.2' => 'احتفظ بقربتك لنفسك',
+			'games.exodus.choices.3.1.0' => 'اسقِ الأضعف أولًا',
+			'games.exodus.choices.3.1.1' => 'اشكر الرب الذي يشفي',
+			'games.exodus.choices.3.1.2' => 'بذّر الماء: هناك ما يكفي',
+			'games.exodus.outcomes.0.0.0' => 'تصلّون حتى وقت متأخر من الليل. راحة أقل، لكن الله يسمع.',
+			'games.exodus.outcomes.0.0.1' => 'تُكمل عددك، لكن كل واحد صار لا يفكّر إلا في نفسه.',
+			'games.exodus.outcomes.0.0.2' => 'مثل مدبّري بني إسرائيل، تلوم موسى. ينقسم الشعب.',
+			'games.exodus.outcomes.0.1.0' => 'تُنهك نفسك، لكن جارك ينجو. الشعب يتكاتف.',
+			'games.exodus.outcomes.0.1.1' => 'يتسلّل إليك اليأس. ومع ذلك، الله يذكر عهده.',
+			'games.exodus.outcomes.0.1.2' => 'ترفعون رؤوسكم: الله وعد آباءكم بأرض.',
+			'games.exodus.outcomes.1.0.0' => 'عائلتك مستعدة، والعصا في اليد، كما أمر الله.',
+			'games.exodus.outcomes.1.0.1' => 'الأكياس ممتلئة، لكن أغراضك سبقت كلمة الله.',
+			'games.exodus.outcomes.1.0.2' => 'سخريتك تزرع الشك في العائلة.',
+			'games.exodus.outcomes.1.1.0' => 'لفيف كثير من كل نوع يصعد مع إسرائيل. المخيّم يكبر.',
+			'games.exodus.outcomes.1.1.1' => 'يأكلون حتى يشبعوا، لكن الطريق طويل وزادك ينفد.',
+			'games.exodus.outcomes.1.1.2' => 'يستقبلهم موسى. تشاركهم قليلًا، فينمو إيمانك.',
+			'games.exodus.outcomes.2.0.0' => 'يغلبك الخوف. تنسى كل ما صنعه الله من قبل.',
+			'games.exodus.outcomes.2.0.1' => 'تبقى هادئًا، لكن بعض من حولك يرونك ساذجًا.',
+			'games.exodus.outcomes.2.0.2' => 'يلتصق أهلك بك. تنتظرون معًا.',
+			'games.exodus.outcomes.2.1.0' => 'يرتفع الترنيم: «الرب قوتي ونشيدي.»',
+			'games.exodus.outcomes.2.1.1' => 'تمتلئ أكياسك بينما يسبّح الآخرون الله. يلومونك على ذلك.',
+			'games.exodus.outcomes.2.1.2' => 'رأيت للتو البحر ينشقّ، وها أنت تشكّ من جديد.',
+			'games.exodus.outcomes.3.0.0' => 'يتعاظم التذمّر ويقوم المخيّم على موسى.',
+			'games.exodus.outcomes.3.0.1' => 'يُري الرب موسى شجرة: طُرحت في الماء فصار عذبًا.',
+			'games.exodus.outcomes.3.0.2' => 'قربتك ما زالت ملأى، لكن ثقتك انغلقت.',
+			'games.exodus.outcomes.3.1.0' => 'يشرب الشيوخ والأطفال أولًا. يعود السلام إلى المخيّم.',
+			'games.exodus.outcomes.3.1.1' => 'تتذكّر كلمته: «أنا الرب شافيك.»',
+			'games.exodus.outcomes.3.1.2' => 'الماء لا ينقص اليوم، لكن قِرَب الطريق فارغة.',
+			'games.exodus.starCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} نجمة', one: 'نجمة واحدة', two: 'نجمتان', few: '${n} نجوم', many: '${n} نجمة', other: '${n} نجمة', ), 
 			'sheetImport.title' => 'استيراد من Excel',
 			'sheetImport.intro' => 'املأ أيامك الماضية دفعة واحدة: ملف Excel، سطر لكل يوم. اليوم الذي له تقرير لا يُستبدل أبدًا.',
 			'sheetImport.dateColumn' => 'التاريخ',

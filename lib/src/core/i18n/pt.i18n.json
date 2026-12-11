@@ -4084,6 +4084,203 @@
     "flightHearts(plural, param=n)": {
       "one": "{n} coração",
       "other": "{n} corações"
+    },
+    "exodus": {
+      "faith": "Fé",
+      "supplies": "Víveres",
+      "unity": "Unidade",
+      "gauge": "{name}, {n} de {total}",
+      "promiseTitle": "A promessa da etapa",
+      "promiseKeep": "Guarda-a: vais precisar dela.",
+      "next": "Continuar",
+      "skipStory": "Saltar a história",
+      "trialStart": "Começar a prova",
+      "trialPassed": "Prova superada!",
+      "trialFair": "Prova passada",
+      "trialFailed": "Prova falhada",
+      "trialSkipped": "A prova foi saltada por ti.",
+      "falterTitle": "O povo vacila",
+      "falterText": "Recita a promessa para levantar o povo.",
+      "fallen": {
+        "faith": "A fé do povo está no limite.",
+        "supplies": "Os mantimentos acabaram.",
+        "unity": "O povo está dividido."
+      },
+      "invoke": "Recitar a promessa",
+      "invokeDone": "A promessa levanta o povo!",
+      "lostTitle": "O povo desanimou",
+      "lostText": "Recomeça a etapa desde o início: a promessa espera por ti.",
+      "retry": "Recomeçar a etapa",
+      "engraveTitle": "Grava a promessa",
+      "engraveHint": "Toca nas palavras que faltam, pela ordem.",
+      "engraveFlawless": "Gravada sem erros!",
+      "mistakes(plural, param=n)": {
+        "one": "{n} erro",
+        "other": "{n} erros"
+      },
+      "stars(plural, param=n)": {
+        "one": "{n} estrela em 3",
+        "other": "{n} estrelas em 3"
+      },
+      "seconds(plural, param=n)": {
+        "one": "{n} segundo",
+        "other": "{n} segundos"
+      },
+      "promises": "As minhas promessas",
+      "promisesEmpty": "Supera uma etapa para gravar a tua primeira promessa.",
+      "bricksHint": "Toca no ecrã para largar o tijolo mesmo por cima da pilha.",
+      "marchHint": "Toca acima ou abaixo de ti para mudar de fila. Evita as rochas, reúne as famílias.",
+      "springsHint": "Toca nos canais para os rodar e leva a água das fontes até às palmeiras.",
+      "trials": [
+        "Os tijolos",
+        "A coluna de fogo",
+        "Entre as águas",
+        "As doze fontes"
+      ],
+      "story": [
+        [
+          "No Egito, Faraó fez do teu povo escravos: tijolos, barro e pancadas.",
+          "Moisés e Arão pedem-lhe que deixe ir Israel. Faraó recusa.",
+          "Pior ainda: tira-lhes a palha, mas exige tantos tijolos como antes."
+        ],
+        [
+          "Dez pragas feriram o Egito. Esta noite é a última.",
+          "Cada família come o cordeiro da Páscoa, pronta a partir, de cajado na mão.",
+          "De manhã, Faraó cede: Israel sai do Egito."
+        ],
+        [
+          "Faraó arrepende-se de ter deixado ir Israel: os seus carros perseguem-vos.",
+          "À vossa frente, o mar. Atrás, o exército do Egito.",
+          "Moisés estende a mão, e um forte vento oriental sopra toda a noite."
+        ],
+        [
+          "Três dias no deserto de Sur, sem encontrar água.",
+          "Em Mara, a água é amarga: ninguém a consegue beber.",
+          "O povo murmura contra Moisés: «Que havemos de beber?»"
+        ]
+      ],
+      "questions": [
+        [
+          "O capataz grita: faltam tijolos. O que fazes?",
+          "O teu vizinho não acabou a sua conta de tijolos. Vai ser espancado."
+        ],
+        [
+          "Moisés mandou comer a Páscoa à pressa, vestidos para partir. O teu irmão acha isso inútil.",
+          "No caminho, estrangeiros pedem para partir com Israel."
+        ],
+        [
+          "O povo entra em pânico: «Não havia sepulcros no Egito?» E tu?",
+          "Estão na outra margem. As águas voltaram sobre os carros."
+        ],
+        [
+          "A sede queima-te a garganta. O que fazes?",
+          "Em Elim há doze fontes de água e setenta palmeiras. O acampamento instala-se."
+        ]
+      ],
+      "choices": [
+        [
+          [
+            "Clamar a Deus com os teus",
+            "Apanhar restolho às escondidas",
+            "Acusar Moisés e Arão"
+          ],
+          [
+            "Dar-lhe uma parte dos teus tijolos",
+            "Pensar que Deus vos esqueceu",
+            "Lembrá-lo da promessa feita a Abraão"
+          ]
+        ],
+        [
+          [
+            "Fazer exatamente o que Deus disse",
+            "Encher primeiro os vossos sacos",
+            "Troçar dessas instruções"
+          ],
+          [
+            "Acolhê-los no acampamento",
+            "Dar-lhes as tuas provisões da viagem",
+            "Orar por eles e levá-los a Moisés"
+          ]
+        ],
+        [
+          [
+            "Gritar com eles contra Moisés",
+            "Calar-te e esperar no Senhor",
+            "Acalmar a tua família e mantê-la junto de ti"
+          ],
+          [
+            "Cantar com Moisés e Miriã",
+            "Apanhar o que o Egito deixou na margem",
+            "Temer já o resto da viagem"
+          ]
+        ],
+        [
+          [
+            "Murmurar com os outros",
+            "Clamar ao Senhor, como Moisés",
+            "Guardar o teu odre para ti"
+          ],
+          [
+            "Dar de beber primeiro aos mais fracos",
+            "Agradecer ao Senhor que cura",
+            "Desperdiçar a água: há que chegue"
+          ]
+        ]
+      ],
+      "outcomes": [
+        [
+          [
+            "Oram até tarde na noite. Menos descanso, mas Deus ouve.",
+            "Cumpres a tua conta, mas cada um já só pensa em si.",
+            "Como os oficiais de Israel, viras-te contra Moisés. O povo divide-se."
+          ],
+          [
+            "Esgotas-te, mas o teu vizinho é poupado. O povo mantém-se unido.",
+            "O desânimo apodera-se de ti. Mas Deus lembra-se da Sua aliança.",
+            "Levantam a cabeça: Deus prometeu uma terra aos vossos pais."
+          ]
+        ],
+        [
+          [
+            "A tua família está pronta, de cajado na mão, como Deus ordenou.",
+            "Os sacos estão cheios, mas as tuas coisas passaram à frente da palavra de Deus.",
+            "A tua troça semeia a dúvida na família."
+          ],
+          [
+            "Uma mistura de gente sobe com Israel. O acampamento cresce.",
+            "Comem até se fartar, mas o caminho é longo e as tuas reservas acabam-se.",
+            "Moisés recebe-os. Partilhas um pouco, e a tua fé cresce."
+          ]
+        ],
+        [
+          [
+            "O medo vence. Esqueces tudo o que Deus já fez.",
+            "Ficas calmo, mas alguns à tua volta acham-te ingénuo.",
+            "Os teus apertam-se contra ti. Esperam juntos."
+          ],
+          [
+            "O cântico sobe: «O Senhor é a minha força e o meu cântico.»",
+            "Os teus sacos enchem-se enquanto os outros louvam a Deus. Censuram-te por isso.",
+            "Acabaste de ver o mar abrir-se, e já duvidas."
+          ]
+        ],
+        [
+          [
+            "As murmurações aumentam e o acampamento levanta-se contra Moisés.",
+            "O Senhor mostra a Moisés um lenho: lançado na água, torna-a doce.",
+            "O teu odre ainda está cheio, mas a tua confiança fechou-se."
+          ],
+          [
+            "Os anciãos e as crianças bebem primeiro. O acampamento volta a ter paz.",
+            "Lembras-te da Sua palavra: «Eu sou o Senhor que te sara.»",
+            "Hoje não falta água, mas os odres da viagem estão vazios."
+          ]
+        ]
+      ],
+      "starCount(plural, param=n)": {
+        "one": "{n} estrela",
+        "other": "{n} estrelas"
+      }
     }
   },
   "sheetImport": {
